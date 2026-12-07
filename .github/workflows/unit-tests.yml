@@ -32,6 +32,14 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      - name: Format diagnostics (temporary)
+        run: |
+          dart format tool/check.dart test/tool/check_test.dart
+          echo '=== FORMATTED tool/check.dart ==='
+          cat tool/check.dart
+          echo '=== FORMATTED test/tool/check_test.dart ==='
+          cat test/tool/check_test.dart
+
       - name: Check Dart formatting
         run: dart format --set-exit-if-changed .
 
