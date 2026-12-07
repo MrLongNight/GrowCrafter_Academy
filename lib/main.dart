@@ -13,11 +13,11 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Grow Academy',
+      title: 'GrowCrafter Academy',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFFF28C28)),
       ),
-      home: const Scaffold(body: Center(child: Text('Grow Academy'))),
+      home: const Scaffold(body: Center(child: Text('GrowCrafter Academy'))),
     );
   }
 }
