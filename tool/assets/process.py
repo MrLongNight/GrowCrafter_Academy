@@ -2,11 +2,90 @@
 """Crop transparent sprite sheets and normalize PNGs without background removal."""
 from __future__ import annotations
 import argparse, json
+from array import array
 from pathlib import Path
 from typing import Any
 from PIL import Image, ImageDraw, ImageFont
 
 RESAMPLE = Image.Resampling.LANCZOS
+
+def remove_magenta_background(image: Image.Image, options: dict[str, Any] | None = None) -> Image.Image:
+    """Remove edge-connected magenta and magenta-tinted cast shadows, preserving enclosed magenta details."""
+    options = options or {}
+    key = tuple(options.get("color", [255, 0, 255]))
+    threshold = int(options.get("shadow_threshold", 8))
+    balance_ratio = float(options.get("channel_balance_ratio", 0.28))
+    rgba = image.convert("RGBA")
+    rgb = rgba.convert("RGB")
+    width, height = rgb.size
+    pixels = list(rgb.getdata())
+    total = width * height
+    candidate = bytearray(total)
+    for i, (r, g, b) in enumerate(pixels):
+        hi, lo = max(r, b), min(r, b)
+        # Magenta remains recognisable under dimmed/shadowed lighting:
+        # red and blue stay close while both remain above green.
+        if lo - g >= threshold and abs(r - b) <= max(24, int(hi * balance_ratio)):
+            candidate[i] = 1
+
+    # Flood-fill only candidate pixels connected to the image boundary.
+    # This avoids deleting magenta details fully enclosed by the foreground object.
+    background = bytearray(total)
+    queue = array("I")
+    def seed(i: int) -> None:
+        if candidate[i] and not background[i]:
+            background[i] = 1
+            queue.append(i)
+    for x in range(width):
+        seed(x)
+        seed((height - 1) * width + x)
+    for y in range(height):
+        seed(y * width)
+        seed(y * width + width - 1)
+    cursor = 0
+    while cursor < len(queue):
+        i = queue[cursor]
+        cursor += 1
+        x = i % width
+        if x and candidate[i - 1] and not background[i - 1]:
+            background[i - 1] = 1; queue.append(i - 1)
+        if x + 1 < width and candidate[i + 1] and not background[i + 1]:
+            background[i + 1] = 1; queue.append(i + 1)
+        if i >= width and candidate[i - width] and not background[i - width]:
+            background[i - width] = 1; queue.append(i - width)
+        if i + width < total and candidate[i + width] and not background[i + width]:
+            background[i + width] = 1; queue.append(i + width)
+
+    out = list(rgba.getdata())
+    # Remove the keyed background. Decontaminate only the immediate antialiased
+    # edge, not the device interior.
+    for i, is_bg in enumerate(background):
+        if is_bg:
+            r, g, b, _ = out[i]
+            out[i] = (r, g, b, 0)
+    for y in range(height):
+        for x in range(width):
+            i = y * width + x
+            if background[i]:
+                continue
+            if not (x and background[i-1] or x+1 < width and background[i+1]
+                    or y and background[i-width] or y+1 < height and background[i+width]):
+                continue
+            r, g, b, a = out[i]
+            magenta_score = max(0, min(r, b) - g)
+            if magenta_score:
+                alpha = max(1, min(255, 255 - magenta_score * 10))
+                # Approximate removal of the magenta spill from the antialiased edge.
+                inv = 255 / alpha
+                nr = max(0, min(255, round((r - key[0] * (1 - alpha/255)) * inv)))
+                ng = max(0, min(255, round((g - key[1] * (1 - alpha/255)) * inv)))
+                nb = max(0, min(255, round((b - key[2] * (1 - alpha/255)) * inv)))
+                out[i] = (nr, ng, nb, alpha)
+    result = Image.new("RGBA", (width, height))
+    result.putdata(out)
+    if result.getchannel("A").getbbox() is None:
+        raise ValueError("Background removal erased the complete image; check key settings")
+    return result
 
 def split_grid(image: Image.Image, rows: int, columns: int) -> list[Image.Image]:
     """Split a regular grid in row-major order without losing remainder pixels."""
@@ -66,7 +145,7 @@ def _validate_sources_have_alpha(specs: list[dict[str, Any]]) -> None:
         with Image.open(source) as image:
             alpha=image.convert("RGBA").getchannel("A")
             minimum,_=alpha.getextrema()
-        if minimum == 255:
+        if minimum == 255 and not spec.get("background_removal"):
             raise ValueError(f"{source}: no transparent pixels; refusing to create sprite outputs")
 
 def make_contact_sheet(entries: list[tuple[str, Image.Image]], output: Path) -> None:
@@ -92,6 +171,11 @@ def process_config(config_path: Path, manifest_path: Path, qa_dir: Path) -> dict
     for spec in config["assets"]:
         source=Path(spec["source"])
         with Image.open(source) as im: master=im.convert("RGBA")
+        if spec.get("background_removal"):
+            master=remove_magenta_background(master, spec["background_removal"])
+            # Save the keyed master back to the source archive so the processed
+            # result can be inspected and re-used without repeating the key step.
+            master.save(source, "PNG", optimize=True)
         parent=by_id.get(spec["id"])
         if parent is None: raise ValueError(f"Manifest is missing source asset id: {spec['id']}")
         size,padding=int(spec.get("canvas_size",256)),int(spec.get("padding",16))
@@ -117,7 +201,7 @@ def process_config(config_path: Path, manifest_path: Path, qa_dir: Path) -> dict
             parent["file"],parent["role"],parent["derivedFiles"]=source.as_posix(),"source_sheet",derived
         else: raise ValueError(f"Unsupported mode: {spec['mode']}")
         parent["sourceFile"]=source.as_posix()
-        parent["status"],parent["transferStatus"],parent["processing"]="draft","in_repo","cropped_and_normalized"
+        parent["status"],parent["transferStatus"],parent["processing"]="draft","in_repo",("background_removed_then_cropped_and_normalized" if spec.get("background_removal") else "cropped_and_normalized")
         make_contact_sheet([(n,s) for n,_,s in output_entries],qa_dir/f"{spec['id']}_contact.png")
         summary["processed"].append(spec["id"]); summary["outputs"].extend(p for _,p,_ in output_entries)
     manifest_path.write_text(json.dumps(manifest,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
