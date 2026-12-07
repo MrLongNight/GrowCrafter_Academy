@@ -13,7 +13,7 @@ final class GameState {
     required SeededRng rng,
   }) {
     final timestamp = nowUtc.toUtc().toIso8601String();
-    return fromJson(<String, Object?>{
+    return GameState.fromJson(<String, Object?>{
       'schemaVersion': SaveMigrator.currentVersion,
       'createdAtUtc': timestamp,
       'lastSeenUtc': timestamp,
@@ -54,7 +54,7 @@ final class GameState {
     final rng = _readMap(migrated['rng'], 'rng');
     SeededRng.fromJson(rng);
 
-    return _(
+    return GameState._(
       schemaVersion: SaveMigrator.currentVersion,
       createdAtUtc: createdAtUtc,
       lastSeenUtc: lastSeenUtc,
@@ -72,7 +72,7 @@ final class GameState {
     );
   }
 
-  new _({
+  GameState._({
     required this.schemaVersion,
     required this.createdAtUtc,
     required this.lastSeenUtc,
