@@ -108,9 +108,7 @@ void main() {
         nowUtc: DateTime.utc(2026, 12, 7),
         rng: SeededRng(4),
       ).toJson();
-      json['futureOptionalField'] = <String, Object?>{
-        'enabled': true,
-      };
+      json['futureOptionalField'] = <String, Object?>{'enabled': true};
 
       expect(
         GameState.fromJson(json).schemaVersion,
@@ -126,22 +124,14 @@ void main() {
       final invalidTimestamp = Map<String, Object?>.from(valid);
       invalidTimestamp['createdAtUtc'] = 'not-a-date';
 
-      expect(
-        () => GameState.fromJson(invalidTimestamp),
-        throwsFormatException,
-      );
+      expect(() => GameState.fromJson(invalidTimestamp), throwsFormatException);
       final invalidRng = Map<String, Object?>.from(valid);
       invalidRng['rng'] = <String, Object?>{};
-      expect(
-        () => GameState.fromJson(invalidRng),
-        throwsFormatException,
-      );
+      expect(() => GameState.fromJson(invalidRng), throwsFormatException);
     });
 
     test('loads the frozen v1 JSON fixture and migrates it to v2', () async {
-      final fixture = await File(
-        'test/fixtures/save/v1.json',
-      ).readAsString();
+      final fixture = await File('test/fixtures/save/v1.json').readAsString();
       final source = jsonDecode(fixture) as Map<String, Object?>;
 
       final migrated = SaveMigrator.migrate(source);
@@ -156,25 +146,17 @@ void main() {
 
     test('rejects a save created by a newer app version', () {
       expect(
-        () => SaveMigrator.migrate(<String, Object?>{
-          'schemaVersion': 99,
-        }),
+        () => SaveMigrator.migrate(<String, Object?>{'schemaVersion': 99}),
         throwsFormatException,
       );
     });
 
     test('does not mutate the source map during migration', () {
-      final source = <String, Object?>{
-        'schemaVersion': 1,
-        'unknown': 'keep',
-      };
+      final source = <String, Object?>{'schemaVersion': 1, 'unknown': 'keep'};
 
       final migrated = SaveMigrator.migrate(source);
 
-      expect(source, <String, Object?>{
-        'schemaVersion': 1,
-        'unknown': 'keep',
-      });
+      expect(source, <String, Object?>{'schemaVersion': 1, 'unknown': 'keep'});
       expect(migrated['unknown'], 'keep');
       expect(migrated['schemaVersion'], 2);
     });
