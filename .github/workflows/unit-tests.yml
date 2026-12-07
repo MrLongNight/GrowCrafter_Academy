@@ -1,4 +1,4 @@
-name: Flutter Unit Tests
+name: Flutter Quality Checks
 
 on:
   push:
@@ -12,13 +12,9 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: flutter-tests-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  test:
-    name: Run Flutter Tests
+  quality:
+    name: Format, Analyze, Test and Guardrails
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -36,5 +32,50 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Run unit and widget tests
-        run: flutter test --reporter expanded
+      - name: Check Dart formatting
+        run: dart format --set-exit-if-changed .
+
+      - name: Analyze Flutter project
+        run: flutter analyze --fatal-infos
+
+      - name: Run unit and widget tests with coverage
+        run: flutter test --coverage --reporter expanded
+
+      - name: Enforce 90 percent Core line coverage
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import sys
+
+          report = Path("coverage/lcov.info")
+          if not report.exists():
+              print("Coverage report was not generated.")
+              sys.exit(1)
+
+          in_core = False
+          total = 0
+          covered = 0
+          for line in report.read_text(encoding="utf-8").splitlines():
+              if line.startswith("SF:"):
+                  source = line[3:].replace("\\", "/")
+                  in_core = source.startswith("lib/core/") or "/lib/core/" in source
+              elif in_core and line.startswith("DA:"):
+                  fields = line[3:].split(",")
+                  if len(fields) >= 2:
+                      total += 1
+                      if int(fields[1]) > 0:
+                          covered += 1
+
+          if total == 0:
+              print("No executable Core lines yet; coverage gate activates with the first Core implementation.")
+              sys.exit(0)
+
+          percentage = 100 * covered / total
+          print(f"Core line coverage: {covered}/{total} ({percentage:.1f}%)")
+          if percentage < 90:
+              print("Core line coverage must be at least 90%.")
+              sys.exit(1)
+          PY
+
+      - name: Run project guardrails
+        run: dart run tool/check.dart
