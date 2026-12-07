@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from PIL import Image, ImageDraw
-from process import normalize_shared_sprites, normalize_sprite, process_config, remove_magenta_background, split_grid
+from process import generate_rotor_frames, normalize_shared_sprites, normalize_sprite, process_config, remove_magenta_background, remove_small_alpha_components, split_grid
 
 class GridSplitTests(unittest.TestCase):
     def test_splits_row_major_and_keeps_remainder_pixels(self):
@@ -54,6 +54,44 @@ class TransparencyPreservationTests(unittest.TestCase):
         for value in (0,-0.1,1.01):
             with self.subTest(value=value), self.assertRaises(ValueError):
                 normalize_sprite(image,64,content_scale=value)
+
+
+class SmallComponentRemovalTests(unittest.TestCase):
+    def test_removes_tiny_isolated_alpha_specks_and_preserves_main_sprite(self):
+        image=Image.new("RGBA",(24,24),(0,0,0,0))
+        d=ImageDraw.Draw(image)
+        d.rectangle((7,7,16,16),fill=(45,50,55,255))
+        d.point((1,1),fill=(190,40,140,255))
+        result=remove_small_alpha_components(image,5)
+        self.assertEqual(result.getpixel((1,1))[3],0)
+        self.assertEqual(result.getpixel((10,10))[3],255)
+        self.assertEqual(result.getchannel("A").getbbox(),(7,7,17,17))
+
+    def test_rejects_removing_the_entire_sprite(self):
+        image=Image.new("RGBA",(4,4),(0,0,0,0))
+        ImageDraw.Draw(image).point((1,1),fill=(40,40,40,255))
+        with self.assertRaises(ValueError):
+            remove_small_alpha_components(image,2)
+
+
+class RotorAnimationTests(unittest.TestCase):
+    def test_rotates_only_inner_disk_and_keeps_housing_fixed(self):
+        image=Image.new("RGBA",(64,64),(0,0,0,0))
+        d=ImageDraw.Draw(image)
+        d.ellipse((6,6,58,58),fill=(35,35,40,255))
+        d.polygon([(31,11),(37,30),(32,32),(27,30)],fill=(180,180,185,255))
+        d.rectangle((57,25,62,39),fill=(55,55,60,255))
+        frames=generate_rotor_frames(image,(32,32),18,8)
+        self.assertEqual(len(frames),8)
+        self.assertTrue(all(frame.size==(64,64) for frame in frames))
+        self.assertNotEqual(list(frames[0].getdata()),list(frames[1].getdata()))
+        self.assertEqual(frames[0].getpixel((60,32)),frames[1].getpixel((60,32)))
+        self.assertEqual(frames[0].getpixel((1,1))[3],frames[1].getpixel((1,1))[3])
+
+    def test_rejects_rotor_region_outside_canvas(self):
+        image=Image.new("RGBA",(32,32),(20,20,20,255))
+        with self.assertRaises(ValueError):
+            generate_rotor_frames(image,(2,2),8,8)
 
 class ChromaKeyTests(unittest.TestCase):
     def test_removes_magenta_background_and_connected_shadow_but_preserves_enclosed_magenta_detail(self):
@@ -115,5 +153,32 @@ class PipelineIntegrationTests(unittest.TestCase):
             self.assertEqual(entries["test_sheet"]["processing"],"cropped_and_normalized")
             self.assertEqual(entries["red"]["status"],"draft")
             self.assertEqual(Image.open(root/"sprites/red.png").getpixel((0,0))[3],0)
+
+
+    def test_single_asset_can_generate_eight_rotor_frames(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td); source=root/"fan.png"
+            image=Image.new("RGBA",(64,64),(0,0,0,0))
+            d=ImageDraw.Draw(image)
+            d.ellipse((8,8,56,56),fill=(35,35,40,255))
+            d.polygon([(31,10),(37,30),(32,32),(27,30)],fill=(180,180,185,255))
+            d.point((1,1),fill=(190,40,140,255))
+            image.save(source)
+            manifest=root/"manifest.json"
+            manifest.write_text(json.dumps({"assets":[{"id":"fan_base","phase":"MVP","status":"draft","promptId":"p","source":"game_asset_studio","date":"2026-12-07"}]}),encoding="utf-8")
+            names=[f"fan_anim_{i:02d}" for i in range(1,9)]
+            config=root/"processing.json"
+            config.write_text(json.dumps({"assets":[{
+                "id":"fan_base","source":str(source),"mode":"single","output":str(root/"base.png"),
+                "canvas_size":64,"padding":4,"min_component_area":5,
+                "rotor_animation":{"frame_count":8,"center":[32,32],"radius":18,"names":names,"output_dir":str(root/"frames")}
+            }]}),encoding="utf-8")
+            result=process_config(config,manifest,root/"qa")
+            entries={a["id"]:a for a in json.loads(manifest.read_text(encoding="utf-8"))["assets"]}
+            self.assertEqual(len(result["outputs"]),9)
+            self.assertEqual(len([name for name in names if (root/"frames"/f"{name}.png").is_file()]),8)
+            self.assertEqual(len([name for name in names if entries[name]["sourceId"]=="fan_base"]),8)
+            self.assertEqual(Image.open(root/"base.png").getpixel((0,0))[3],0)
+            self.assertTrue((root/"qa"/"fan_base_contact.png").is_file())
 
 if __name__=="__main__": unittest.main()

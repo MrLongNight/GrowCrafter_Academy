@@ -132,6 +132,86 @@ def normalize_sprite(image: Image.Image, canvas_size: int, padding: int = 16, tr
     canvas.alpha_composite(resized, ((canvas_size-size[0])//2, (canvas_size-size[1])//2))
     return canvas
 
+
+def remove_small_alpha_components(image: Image.Image, min_area: int = 2) -> Image.Image:
+    """Remove isolated alpha components smaller than min_area pixels."""
+    if min_area < 1:
+        raise ValueError("min_area must be at least 1")
+    rgba = image.convert("RGBA")
+    if min_area == 1:
+        return rgba
+    width, height = rgba.size
+    total = width * height
+    pixels = list(rgba.getdata())
+    foreground = bytearray(1 if pixel[3] > 0 else 0 for pixel in pixels)
+    visited = bytearray(total)
+    for start in range(total):
+        if not foreground[start] or visited[start]:
+            continue
+        component = array("I", [start])
+        visited[start] = 1
+        cursor = 0
+        while cursor < len(component):
+            index = component[cursor]
+            cursor += 1
+            x = index % width
+            neighbors = []
+            if x:
+                neighbors.append(index - 1)
+            if x + 1 < width:
+                neighbors.append(index + 1)
+            if index >= width:
+                neighbors.append(index - width)
+            if index + width < total:
+                neighbors.append(index + width)
+            for neighbor in neighbors:
+                if foreground[neighbor] and not visited[neighbor]:
+                    visited[neighbor] = 1
+                    component.append(neighbor)
+        if len(component) < min_area:
+            for index in component:
+                r, g, b, _ = pixels[index]
+                pixels[index] = (r, g, b, 0)
+    result = Image.new("RGBA", (width, height))
+    result.putdata(pixels)
+    if result.getchannel("A").getbbox() is None:
+        raise ValueError("Removing small components erased the complete image")
+    return result
+
+
+def generate_rotor_frames(
+    image: Image.Image,
+    center: tuple[int, int],
+    radius: int,
+    frame_count: int = 8,
+) -> list[Image.Image]:
+    """Rotate only a circular rotor region while keeping the housing fixed."""
+    if frame_count < 2:
+        raise ValueError("frame_count must be at least 2")
+    if radius < 2:
+        raise ValueError("radius must be at least 2")
+    rgba = image.convert("RGBA")
+    cx, cy = int(center[0]), int(center[1])
+    left, top, right, bottom = cx - radius, cy - radius, cx + radius, cy + radius
+    if left < 0 or top < 0 or right > rgba.width or bottom > rgba.height:
+        raise ValueError("Rotor region must fit inside the sprite canvas")
+    region = rgba.crop((left, top, right, bottom))
+    mask = Image.new("L", (radius * 2, radius * 2), 0)
+    ImageDraw.Draw(mask).ellipse((0, 0, radius * 2 - 1, radius * 2 - 1), fill=255)
+    frames = []
+    for frame_index in range(frame_count):
+        angle = frame_index * 360.0 / frame_count
+        rotated = region.rotate(
+            angle,
+            resample=Image.Resampling.BICUBIC,
+            center=(radius, radius),
+            expand=False,
+        )
+        frame = rgba.copy()
+        frame.paste(rotated, (left, top), mask)
+        frames.append(frame)
+    return frames
+
 def normalize_shared_sprites(images: list[Image.Image], canvas_size: int, padding: int = 16) -> list[Image.Image]:
     """Normalize a set with one shared scale, preserving relative object sizes."""
     if not images:
@@ -192,6 +272,8 @@ def process_config(config_path: Path, manifest_path: Path, qa_dir: Path, only_id
         with Image.open(source) as im: master=im.convert("RGBA")
         if spec.get("background_removal"):
             master=remove_magenta_background(master, spec["background_removal"])
+        if spec.get("min_component_area"):
+            master=remove_small_alpha_components(master, int(spec["min_component_area"]))
         parent=by_id.get(spec["id"])
         if parent is None: raise ValueError(f"Manifest is missing source asset id: {spec['id']}")
         size,padding=int(spec.get("canvas_size",256)),int(spec.get("padding",16))
@@ -200,7 +282,34 @@ def process_config(config_path: Path, manifest_path: Path, qa_dir: Path, only_id
             sprite=normalize_sprite(master,size,padding,trim,float(spec.get("content_scale",1.0)))
             out=Path(spec["output"]); out.parent.mkdir(parents=True,exist_ok=True); sprite.save(out,"PNG",optimize=True)
             output_entries.append((spec["id"],out.as_posix(),sprite))
-            parent["file"],parent["role"]=out.as_posix(),"sprite"; parent.pop("derivedFiles",None)
+            animation=spec.get("rotor_animation")
+            if animation:
+                names=animation["names"]
+                frames=generate_rotor_frames(
+                    sprite,
+                    tuple(animation["center"]),
+                    int(animation["radius"]),
+                    int(animation.get("frame_count",len(names))),
+                )
+                if len(names)!=len(frames):
+                    raise ValueError(f"{spec['id']}: rotor frames={len(frames)}, names={len(names)}")
+                derived=[]
+                for name,frame in zip(names,frames):
+                    frame_path=Path(animation["output_dir"])/f"{name}.png"
+                    frame_path.parent.mkdir(parents=True,exist_ok=True)
+                    frame.save(frame_path,"PNG",optimize=True)
+                    output_entries.append((name,frame_path.as_posix(),frame))
+                    derived.append(frame_path.as_posix())
+                    child=by_id.get(name)
+                    if child is None:
+                        child={"id":name,"phase":parent.get("phase","MVP"),"status":"draft","promptId":parent.get("promptId"),"source":parent.get("source","chatgpt"),"date":parent.get("date"),"sourceId":parent["id"]}
+                        assets.append(child); by_id[name]=child
+                    child["file"],child["role"],child["status"]=frame_path.as_posix(),"sprite","draft"
+                    child["sourceId"],child["transferStatus"],child["processing"]=parent["id"],"in_repo","rotor_frame_generated"
+                    child["notes"]=f"Rotor frame generated from {parent['id']}; housing and mount remain fixed."
+                parent["file"],parent["role"],parent["derivedFiles"]=out.as_posix(),"sprite",derived
+            else:
+                parent["file"],parent["role"]=out.as_posix(),"sprite"; parent.pop("derivedFiles",None)
         elif spec["mode"]=="grid":
             names=spec["names"]; cells=split_grid(master,int(spec["rows"]),int(spec["columns"]))
             if len(cells)!=len(names): raise ValueError(f"{spec['id']}: grid cells={len(cells)}, names={len(names)}")

@@ -89,6 +89,7 @@ jobs:
             assets/sprites/equipment/equip_umluftventilator_shop.png
             assets/source/generated/equipment/umluftventilator_ingame_base.png
             assets/sprites/equipment/equip_umluftventilator_ingame_base.png
+            assets/sprites/equipment/umluftventilator/
           if-no-files-found: error
           retention-days: 14
       - name: Commit sources and cropped sprites directly to main
