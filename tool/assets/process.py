@@ -161,14 +161,19 @@ def make_contact_sheet(entries: list[tuple[str, Image.Image]], output: Path) -> 
         draw.text((x+5,y+thumb+4),name[:26],fill=(30,30,30,255),font=font)
     output.parent.mkdir(parents=True,exist_ok=True); sheet.convert("RGB").save(output,"PNG",optimize=True)
 
-def process_config(config_path: Path, manifest_path: Path, qa_dir: Path) -> dict[str, Any]:
+def process_config(config_path: Path, manifest_path: Path, qa_dir: Path, only_ids: list[str] | None = None) -> dict[str, Any]:
     config=json.loads(config_path.read_text(encoding="utf-8"))
-    # Validate every input first, so an opaque source cannot leave partial outputs behind.
-    _validate_sources_have_alpha(config["assets"])
+    specs=config["assets"]
+    if only_ids:
+        specs=[spec for spec in specs if spec["id"] in only_ids]
+        missing=set(only_ids)-{spec["id"] for spec in specs}
+        if missing: raise ValueError(f"Unknown asset ids requested: {sorted(missing)}")
+    # Validate selected inputs first, so an opaque source cannot leave partial outputs behind.
+    _validate_sources_have_alpha(specs)
     manifest=json.loads(manifest_path.read_text(encoding="utf-8"))
     assets=manifest.setdefault("assets",[]); by_id={a["id"]:a for a in assets}
     summary={"processed":[],"outputs":[]}
-    for spec in config["assets"]:
+    for spec in specs:
         source=Path(spec["source"])
         with Image.open(source) as im: master=im.convert("RGBA")
         if spec.get("background_removal"):
@@ -214,7 +219,8 @@ def main() -> None:
     parser.add_argument("--config",type=Path,default=Path("assets/processing.json"))
     parser.add_argument("--manifest",type=Path,default=Path("assets/manifest.json"))
     parser.add_argument("--qa-dir",type=Path,default=Path("build/asset-qa"))
+    parser.add_argument("--only",action="append",default=None,help="Process only this asset id; may be repeated")
     args=parser.parse_args()
-    print(json.dumps(process_config(args.config,args.manifest,args.qa_dir),indent=2,ensure_ascii=False))
+    print(json.dumps(process_config(args.config,args.manifest,args.qa_dir,args.only),indent=2,ensure_ascii=False))
 
 if __name__=="__main__": main()
