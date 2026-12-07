@@ -201,38 +201,6 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35
       }
-    },
-    {
-      "id": "umluftventilator_ingame_anim_sheet",
-      "source": "assets/source/generated/equipment/umluftventilator_ingame_anim_sheet.png",
-      "mode": "grid",
-      "rows": 2,
-      "columns": 4,
-      "names": [
-        "equip_umluftventilator_anim_01",
-        "equip_umluftventilator_anim_02",
-        "equip_umluftventilator_anim_03",
-        "equip_umluftventilator_anim_04",
-        "equip_umluftventilator_anim_05",
-        "equip_umluftventilator_anim_06",
-        "equip_umluftventilator_anim_07",
-        "equip_umluftventilator_anim_08"
-      ],
-      "output_dir": "assets/sprites/equipment/umluftventilator",
-      "canvas_size": 256,
-      "padding": 18,
-      "trim": true,
-      "scale_mode": "shared",
-      "background_removal": {
-        "color": [
-          236,
-          19,
-          145
-        ],
-        "chroma_tolerance": 0.1,
-        "edge_tolerance": 0.22,
-        "min_brightness": 35
-      }
     }
   ]
 }
