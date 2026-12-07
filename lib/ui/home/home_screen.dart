@@ -7,7 +7,7 @@ class HomeScreen extends StatelessWidget {
   const new({required this.onOpenSettings, super.key});
 
   /// Opens the language and application settings.
-  final VoidCallback onOpenSettings;
+  final ValueChanged<BuildContext> onOpenSettings;
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +18,7 @@ class HomeScreen extends StatelessWidget {
         title: Text(localizations.app_shell_title),
         actions: [
           IconButton(
-            onPressed: onOpenSettings,
+            onPressed: () => onOpenSettings(context),
             tooltip: localizations.home_screen_settings_action,
             icon: const Icon(Icons.settings),
           ),
