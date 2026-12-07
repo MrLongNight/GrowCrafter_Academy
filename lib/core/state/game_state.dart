@@ -177,8 +177,7 @@ Map<String, Object?> _readMap(Object? value, String field) {
 
 Map<String, Object?> _freezeMap(Map<String, Object?> value) =>
     Map<String, Object?>.unmodifiable({
-      for (final entry in value.entries)
-        entry.key: _freezeValue(entry.value),
+      for (final entry in value.entries) entry.key: _freezeValue(entry.value),
     });
 
 List<Object?> _freezeList(Object? value, String field) {
