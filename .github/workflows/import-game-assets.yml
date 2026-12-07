@@ -2,6 +2,14 @@ name: Import and crop game assets
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "assets/downloads.json"
+      - "assets/processing.json"
+      - "assets/manifest.json"
+      - "tool/assets/**"
+      - ".github/workflows/import-game-assets.yml"
 
 permissions:
   contents: write
@@ -49,7 +57,7 @@ jobs:
             if [[ "$signature" != "89504e470d0a1a0a" ]]; then echo "Invalid PNG: $path"; exit 1; fi
             test -s "$path"
           done < <(jq -c '.assets[]' assets/downloads.json)
-      - name: Crop sheets and normalize sprites (alpha required; no background removal)
+      - name: Remove configured magenta backgrounds, crop sheets and normalize sprites
         run: python tool/assets/process.py --config assets/processing.json --manifest assets/manifest.json --qa-dir build/asset-qa
       - name: Publish QA contact sheets
         uses: actions/upload-artifact@v4
