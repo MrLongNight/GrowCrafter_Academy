@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from PIL import Image, ImageDraw
-from process import normalize_shared_sprites, normalize_sprite, process_config, split_grid
+from process import normalize_shared_sprites, normalize_sprite, process_config, remove_magenta_background, split_grid
 
 class GridSplitTests(unittest.TestCase):
     def test_splits_row_major_and_keeps_remainder_pixels(self):
@@ -39,6 +39,39 @@ class TransparencyPreservationTests(unittest.TestCase):
         self.assertAlmostEqual(heights[1]/heights[0],2.0,delta=0.15)
     def test_rejects_fully_transparent_sprite(self):
         with self.assertRaises(ValueError): normalize_sprite(Image.new("RGBA",(10,10),(0,0,0,0)),64)
+
+class ChromaKeyTests(unittest.TestCase):
+    def test_removes_magenta_background_and_connected_shadow_but_preserves_enclosed_magenta_detail(self):
+        image=Image.new("RGB",(32,24),(255,0,255))
+        d=ImageDraw.Draw(image)
+        # A dimmed magenta shadow connected to the outer background.
+        d.rectangle((2,2,10,5),fill=(90,8,90))
+        # Foreground device with an enclosed magenta detail.
+        d.rectangle((12,7,25,19),fill=(55,58,62))
+        d.rectangle((17,11,19,13),fill=(255,0,255))
+        result=remove_magenta_background(image)
+        self.assertEqual(result.getpixel((0,0))[3],0)
+        self.assertEqual(result.getpixel((5,3))[3],0)
+        self.assertEqual(result.getpixel((13,8))[3],255)
+        self.assertEqual(result.getpixel((18,12))[3],255)
+
+    def test_pipeline_accepts_opaque_magenta_source_only_when_keying_is_configured(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td); source=root/"thermometer.png"
+            image=Image.new("RGB",(40,30),(255,0,255))
+            ImageDraw.Draw(image).rounded_rectangle((12,5,28,25),radius=3,fill=(60,65,70))
+            image.save(source)
+            manifest=root/"manifest.json"
+            manifest.write_text(json.dumps({"assets":[{"id":"thermometer"}]}),encoding="utf-8")
+            config=root/"config.json"
+            config.write_text(json.dumps({"assets":[{
+                "id":"thermometer","source":str(source),"mode":"single","output":str(root/"out.png"),
+                "canvas_size":64,"padding":4,"background_removal":{"color":[255,0,255],"shadow_threshold":8}
+            }]}),encoding="utf-8")
+            process_config(config,manifest,root/"qa")
+            output=Image.open(root/"out.png").convert("RGBA")
+            self.assertEqual(output.getpixel((0,0))[3],0)
+            self.assertGreater(output.getchannel("A").getbbox()[2],0)
 
 class PipelineIntegrationTests(unittest.TestCase):
     def test_opaque_source_is_rejected_before_outputs_are_written(self):
