@@ -82,10 +82,7 @@ void main() {
         rng: SeededRng(2),
       );
 
-      expect(
-        () => state.settings['language'] = 'en',
-        throwsUnsupportedError,
-      );
+      expect(() => state.settings['language'] = 'en', throwsUnsupportedError);
       final appearance = state.player['appearance']! as Map<String, Object?>;
       expect(
         () => appearance.addAll(<String, Object?>{'hair': 'long'}),
