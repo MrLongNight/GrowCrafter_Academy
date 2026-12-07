@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-final RegExp _tokenPattern = RegExp(r'[A-Za-z0-9_]+');
+final RegExp _tokenPattern = RegExp('[A-Za-z0-9_]+');
 final RegExp _importPattern = RegExp(
   r'''^\s*import\s+['"]([^'"]+)['"]''',
   multiLine: true,
@@ -42,7 +42,7 @@ void main() {
   }
 
   stderr.writeln(
-    'Guardrail check failed: ' + violations.length.toString() + ' violation(s).',
+    'Guardrail check failed: ${violations.length} violation(s).',
   );
   for (final violation in violations) {
     stderr.writeln('- ' + violation);
@@ -56,7 +56,9 @@ List<String> _loadForbiddenWords(
 ) {
   final file = File(_join(root, 'tool/forbidden_words.txt'));
   if (!file.existsSync()) {
-    violations.add('tool/forbidden_words.txt: forbidden-word list is missing');
+    violations.add(
+      'tool/forbidden_words.txt: forbidden-word list is missing',
+    );
     return const [];
   }
 
@@ -88,7 +90,7 @@ void _checkCoreImports(Directory root, List<String> violations) {
           uri == 'dart:io';
       if (forbidden) {
         violations.add(
-          relativePath + ': forbidden Core import "' + uri + '"',
+          '${relativePath}: forbidden Core import "${uri}"',
         );
       }
     }
@@ -153,7 +155,7 @@ void _checkArbIdentifiers(
   try {
     final decoded = jsonDecode(file.readAsStringSync());
     if (decoded is! Map<String, Object?>) {
-      violations.add(relativePath + ': ARB root must be a JSON object');
+      violations.add('${relativePath}: ARB root must be a JSON object');
       return;
     }
 
@@ -169,7 +171,7 @@ void _checkArbIdentifiers(
       );
     }
   } on FormatException {
-    violations.add(relativePath + ': invalid JSON/ARB file');
+    violations.add('${relativePath}: invalid JSON/ARB file');
   }
 }
 
@@ -184,22 +186,19 @@ void _addForbiddenTokens(
     final token = match.group(0);
     if (token != null && _isForbiddenToken(token, forbiddenWords)) {
       violations.add(
-        relativePath +
-            ': forbidden ' +
-            (isPath ? 'path token "' : 'identifier "') +
-            token +
-            '"',
+        '${relativePath}: forbidden '
+        '${isPath ? 'path token' : 'identifier'} "${token}"',
       );
     }
   }
 
   for (final word in forbiddenWords.where((entry) => entry.contains(' '))) {
     final pattern = RegExp(
-      '\\b' + RegExp.escape(word) + '\\b',
+      r'\b' + RegExp.escape(word) + r'\b',
       caseSensitive: false,
     );
     if (pattern.hasMatch(content)) {
-      violations.add(relativePath + ': forbidden phrase "' + word + '"');
+      violations.add('${relativePath}: forbidden phrase "${word}"');
     }
   }
 }
@@ -237,8 +236,8 @@ void _checkHardcodedUiStrings(
       for (final match in _textLiteralPattern.allMatches(content)) {
         if (!_hasL10nIgnoreBefore(content, match.start)) {
           violations.add(
-            relativePath +
-                ': hardcoded Text literal; use an ARB key or add // l10n-ignore: reason',
+            '${relativePath}: hardcoded Text literal; '
+            'use an ARB key or add // l10n-ignore: reason',
           );
         }
       }
@@ -268,7 +267,9 @@ void _checkLocalizationParity(
     return;
   }
   if (german.existsSync() != english.existsSync()) {
-    violations.add('lib/l10n: app_de.arb and app_en.arb must both exist');
+    violations.add(
+      'lib/l10n: app_de.arb and app_en.arb must both exist',
+    );
     return;
   }
 
@@ -287,10 +288,10 @@ void _checkLocalizationParity(
         englishJson.keys.where((key) => !key.startsWith('@')).toSet();
 
     for (final key in germanSet.difference(englishSet)) {
-      violations.add('lib/l10n/app_en.arb: missing key "' + key + '"');
+      violations.add('lib/l10n/app_en.arb: missing key "${key}"');
     }
     for (final key in englishSet.difference(germanSet)) {
-      violations.add('lib/l10n/app_de.arb: missing key "' + key + '"');
+      violations.add('lib/l10n/app_de.arb: missing key "${key}"');
     }
   } on FormatException {
     violations.add('lib/l10n: invalid JSON/ARB file');
@@ -309,8 +310,7 @@ void _checkAssetNames(
     if (name.toLowerCase().endsWith('.png') &&
         !_assetNamePattern.hasMatch(name)) {
       violations.add(
-        _relative(root, file) +
-            ': PNG asset must use scene_object_variant.png',
+        '${_relative(root, file)}: PNG asset must use scene_object_variant.png',
       );
     }
   }
@@ -327,8 +327,7 @@ void _checkRandomUsage(
     }
     if (_randomPattern.hasMatch(file.readAsStringSync())) {
       violations.add(
-        _relative(root, file) +
-            ': use SeededRng instead of Random() in Core',
+        '${_relative(root, file)}: use SeededRng instead of Random() in Core',
       );
     }
   }
@@ -345,9 +344,8 @@ List<File> _filesIn(Directory directory) {
 }
 
 String _join(Directory root, String relativePath) {
-  return root.path +
-      Platform.pathSeparator +
-      relativePath.replaceAll('/', Platform.pathSeparator);
+  return '${root.path}${Platform.pathSeparator}'
+      '${relativePath.replaceAll('/', Platform.pathSeparator)}';
 }
 
 String _relative(Directory root, File file) {

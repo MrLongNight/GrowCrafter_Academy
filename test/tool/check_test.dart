@@ -9,7 +9,7 @@ void main() {
 
   setUp(() async {
     project = await Directory.systemTemp.createTemp('growcrafter_check_');
-    final words = File(project.path + '/tool/forbidden_words.txt');
+    final words = File('${project.path}/tool/forbidden_words.txt');
     await words.parent.create(recursive: true);
     await words.writeAsString(
       'sell*\nvend*\ndeal*\ntrade\ntraffic*\nprice per gram\n'
@@ -23,7 +23,7 @@ void main() {
   });
 
   Future<void> writeFile(String relativePath, String content) async {
-    final file = File(project.path + '/' + relativePath);
+    final file = File('${project.path}/${relativePath}');
     await file.parent.create(recursive: true);
     await file.writeAsString(content);
   }
@@ -42,9 +42,7 @@ void main() {
 
     expect(
       violations,
-      contains(
-        contains('forbidden Core import "dart:io"'),
-      ),
+      contains(contains('forbidden Core import "dart:io"')),
     );
   });
 
@@ -61,7 +59,10 @@ void main() {
     final violations = checkProject(project);
 
     expect(violations, contains(contains('forbidden path token "seller"')));
-    expect(violations, contains(contains('forbidden identifier "sellerCount"')));
+    expect(
+      violations,
+      contains(contains('forbidden identifier "sellerCount"')),
+    );
     expect(violations, contains(contains('forbidden identifier "dealFlow"')));
   });
 
@@ -69,9 +70,10 @@ void main() {
       () async {
     await writeFile(
       'lib/ui/home_screen.dart',
-      "Widget build() => const Text('Hardcoded title');\n"
-      "// l10n-ignore: static developer-only preview\n"
-      "Widget preview() => const Text('Preview');\n",
+      r"""Widget build() => const Text('Hardcoded title');
+// l10n-ignore: static developer-only preview
+Widget preview() => const Text('Preview');
+""",
     );
 
     final violations = checkProject(project);
@@ -83,7 +85,8 @@ void main() {
   test('rejects missing ARB keys between German and English', () async {
     await writeFile(
       'lib/l10n/app_de.arb',
-      '{"@@locale":"de","homeTitle":"Startseite","settingsTitle":"Einstellungen"}',
+      '{"@@locale":"de","homeTitle":"Startseite",'
+      '"settingsTitle":"Einstellungen"}',
     );
     await writeFile(
       'lib/l10n/app_en.arb',
