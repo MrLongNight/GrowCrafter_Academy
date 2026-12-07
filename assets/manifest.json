@@ -43,21 +43,6 @@
       "processing": "source_only_requires_alpha"
     },
     {
-      "id": "core_equipment_master_sheet",
-      "file": "assets/source/generated/core_equipment_master_sheet.png",
-      "phase": "MVP",
-      "status": "draft",
-      "promptId": "cmxcwf32g002ejw079p0vxv7x",
-      "source": "chatgpt",
-      "date": "2026-12-07",
-      "sourceUrl": "https://nebulacafe.studio/api/image/cmxcwf32g002ejw079p0vxv7x?i=0",
-      "transferStatus": "in_repo",
-      "notes": "Nine separate shop-purchasable equipment concepts. Equipment remains independent of the tent base and is installed only after purchase.",
-      "role": "source_sheet",
-      "sourceFile": "assets/source/generated/core_equipment_master_sheet.png",
-      "processing": "source_only_requires_alpha"
-    },
-    {
       "id": "game_status_icon_master_sheet",
       "file": "assets/source/generated/game_status_icon_master_sheet.png",
       "phase": "MVP",
@@ -110,6 +95,13 @@
       "id": "wohnung_bg_nacht",
       "status": "rejected",
       "reason": "Out of scope: generated without matching the approved reference scenes; not part of current asset group."
+    },
+    {
+      "id": "core_equipment_master_sheet",
+      "promptId": "cmxcwf32g002ejw079p0vxv7x",
+      "sourceUrl": "https://nebulacafe.studio/api/image/cmxcwf32g002ejw079p0vxv7x?i=0",
+      "status": "rejected",
+      "reason": "Vom Nutzer verworfen: alle neun Objekte zeigen unerwünschte Außenschatten; Schatten sind nicht zuverlässig entfernbar. Nicht importieren oder weiterverarbeiten."
     }
   ]
 }
