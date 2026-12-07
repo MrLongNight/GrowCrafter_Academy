@@ -1,11 +1,11 @@
-import 'package:material_ui/material_ui.dart';
-
+import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Settings screen with an immediate German/English locale switch.
 class SettingsScreen extends StatelessWidget {
   /// Creates the settings screen.
-  const SettingsScreen({
+  const new({
     required this.selectedLocale,
     required this.onLocaleChanged,
     super.key,
@@ -22,7 +22,7 @@ class SettingsScreen extends StatelessWidget {
     return ValueListenableBuilder<Locale?>(
       valueListenable: selectedLocale,
       builder: (context, locale, _) {
-        final localizations = AppLocalizations.of(context);
+        final localizations = AppLocalizations.of(context)!;
 
         return Scaffold(
           appBar: AppBar(
@@ -61,7 +61,7 @@ class SettingsScreen extends StatelessWidget {
 }
 
 class _LocaleTile extends StatelessWidget {
-  const _LocaleTile({
+  const new({
     required this.title,
     required this.isSelected,
     required this.onTap,

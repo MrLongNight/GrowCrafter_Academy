@@ -1,6 +1,5 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// First screen of the Academy.
 class HomeScreen extends StatelessWidget {
@@ -15,7 +14,7 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context);
+    final localizations = AppLocalizations.of(context)!;
 
     return Scaffold(
       appBar: AppBar(

@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart' show Locale;
-
 import 'package:growcrafter_academy/main.dart';
+import 'package:material_ui/material_ui.dart' show Locale;
 
 void main() {
   testWidgets('falls back to German when the system locale is unsupported', (
