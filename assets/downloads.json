@@ -13,11 +13,6 @@
       "path": "assets/source/generated/core_equipment_master_sheet.png"
     },
     {
-      "id": "grow_supplies_master_sheet",
-      "url": "https://nebulacafe.studio/api/image/cmxcwf9z0002gjw07ph4o1sof?download=1",
-      "path": "assets/source/generated/grow_supplies_master_sheet.png"
-    },
-    {
       "id": "game_status_icon_master_sheet",
       "url": "https://nebulacafe.studio/api/image/cmxcwfh02002ljw07py5ne4ci?download=1",
       "path": "assets/source/generated/game_status_icon_master_sheet.png"
