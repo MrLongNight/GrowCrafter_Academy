@@ -36,13 +36,13 @@ final class SeededRng {
     nextUint32();
   }
 
-  new _restore({
-    required this._state,
-    required this._increment,
-    required this._rootSeed,
-    required this._streamKey,
-    required double? gaussianSpare,
-  }) : _gaussianSpare = gaussianSpare;
+  new _restore(
+    this._state,
+    this._increment,
+    this._rootSeed,
+    this._streamKey,
+    this._gaussianSpare,
+  );
 
   /// Restores a random stream from a previously serialized state.
   factory fromJson(Map<String, Object?> json) {
@@ -68,11 +68,11 @@ final class SeededRng {
     }
 
     return SeededRng._restore(
-      state: state,
-      increment: increment,
-      rootSeed: rootSeed,
-      streamKey: streamKey,
-      gaussianSpare: spare,
+      state,
+      increment,
+      rootSeed,
+      streamKey,
+      spare,
     );
   }
 
