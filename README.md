@@ -14,6 +14,13 @@ ohne Server, Account oder Tracking im MVP.
 - [Feature-Roadmap](docs/Features-Implementierungsplan.md)
 - [Entscheidungen](docs/DECISIONS.md)
 
+## Entwicklungsworkflow
+
+- Ausschließlich direkt auf `main` arbeiten und committen.
+- Keine Feature-Branches und keine Pull Requests erstellen oder verwenden.
+- Nach jedem Task die lokalen Qualitätsprüfungen und GitHub Actions auf `main` kontrollieren.
+- Details und verbindliche Regeln stehen in [agents.md](agents.md).
+
 ## Entwicklung
 
 ```bash
