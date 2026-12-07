@@ -105,6 +105,24 @@
       "canvas_size": 256,
       "padding": 18,
       "trim": true
+    },
+    {
+      "id": "thermo_hygrometer_background_removal_test",
+      "source": "assets/source/generated/thermo_hygrometer_background_removal_test.png",
+      "mode": "single",
+      "output": "assets/sprites/equipment/thermo_hygrometer_background_removal_test.png",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "background_removal": {
+        "color": [
+          255,
+          0,
+          255
+        ],
+        "shadow_threshold": 8,
+        "channel_balance_ratio": 0.28
+      }
     }
   ]
 }
