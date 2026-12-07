@@ -10,34 +10,109 @@ from PIL import Image, ImageDraw, ImageFont
 
 RESAMPLE = Image.Resampling.LANCZOS
 
-def remove_chroma_background(image: Image.Image, key_color=(255, 0, 255), edge_threshold=150):
-    """Remove key-color regions connected to the canvas edge; clean AA fringes."""
+def remove_chroma_background(
+    image: Image.Image,
+    key_color: tuple[int, int, int] | None = (255, 0, 255),
+    edge_threshold: int = 150,
+) -> Image.Image:
+    """Remove large flat backgrounds and decontaminate their edge pixels.
+
+    key_color=None detects the dominant flat colors per image/cell. This is
+    required because generated assets can use different pastel backgrounds.
+    """
     if not 1 <= int(edge_threshold) <= 255:
         raise ValueError("edge_threshold must be between 1 and 255")
     rgba = np.asarray(image.convert("RGBA"), dtype=np.uint8).copy()
     rgb = rgba[:, :, :3].astype(np.int16)
-    key = np.asarray(key_color, dtype=np.int16).reshape((1, 1, 3))
-    delta = np.max(np.abs(rgb - key), axis=2).astype(np.float32)
-    near = (delta <= int(edge_threshold)).astype(np.uint8)
-    count, labels = cv2.connectedComponents(near, connectivity=8)
-    if count <= 1:
-        return Image.fromarray(rgba)
-    border_ids = np.unique(np.concatenate((labels[0], labels[-1], labels[:, 0], labels[:, -1])))
-    border_ids = border_ids[border_ids != 0]
-    if not border_ids.size:
-        return Image.fromarray(rgba)
-    bg = np.isin(labels, border_ids)
-    alpha_est = np.clip(delta / 255.0, 0.0, 1.0)
-    original_alpha = rgba[:, :, 3].astype(np.float32) / 255.0
-    final_alpha = original_alpha.copy()
-    final_alpha[bg] *= alpha_est[bg]
-    partial = bg & (alpha_est > 0) & (alpha_est < 1)
-    if np.any(partial):
-        a = alpha_est[partial, None]
-        cleaned = (rgb[partial].astype(np.float32) - (1 - a) * key) / np.maximum(a, 1e-6)
-        rgba[partial, :3] = np.clip(np.rint(cleaned), 0, 255).astype(np.uint8)
-    rgba[:, :, 3] = np.clip(np.rint(final_alpha * 255), 0, 255).astype(np.uint8)
-    return Image.fromarray(rgba)
+    alpha = rgba[:, :, 3].astype(np.uint8)
+    height, width = alpha.shape
+    total = max(1, width * height)
+
+    if key_color is not None:
+        candidates = [tuple(int(v) for v in key_color)]
+    else:
+        visible = rgb[alpha > 0]
+        if visible.size == 0:
+            return Image.fromarray(rgba, mode="RGBA")
+        quantized = (visible // 16) * 16
+        colors, counts = np.unique(quantized, axis=0, return_counts=True)
+        order = np.argsort(counts)[::-1][:24]
+        candidates = [tuple(int(v) for v in colors[index]) for index in order]
+
+    for candidate in candidates:
+        visible_mask = alpha > 0
+        if not np.any(visible_mask):
+            break
+        key = np.asarray(candidate, dtype=np.int16).reshape((1, 1, 3))
+        delta = np.max(np.abs(rgb - key), axis=2).astype(np.float32)
+        core = ((delta <= 24) & visible_mask).astype(np.uint8)
+        if not np.any(core):
+            continue
+        count, labels, stats, _ = cv2.connectedComponentsWithStats(core, connectivity=8)
+        if count <= 1:
+            continue
+
+        remove = np.zeros((height, width), dtype=bool)
+        for label in range(1, count):
+            x, y, w, h, area = (int(value) for value in stats[label])
+            touches_edge = x == 0 or y == 0 or x + w >= width or y + h >= height
+            spans_cell = (w >= int(width * 0.70) and h >= int(height * 0.70)
+                          and area >= int(total * 0.025))
+            if touches_edge and area >= max(4, int(total * 0.0005)):
+                remove |= labels == label
+            elif key_color is None and spans_cell:
+                remove |= labels == label
+
+        if not np.any(remove):
+            continue
+        expanded = cv2.dilate(remove.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
+        fringe = expanded & visible_mask & (delta <= edge_threshold)
+        fringe_only = fringe & ~remove
+        alpha_estimate = np.clip(delta / 255.0, 0.0, 1.0)
+        partial = fringe_only & (alpha_estimate > 0.0) & (alpha_estimate < 1.0)
+        if np.any(partial):
+            a = alpha_estimate[partial, None]
+            observed = rgb[partial].astype(np.float32)
+            cleaned = (observed - (1.0 - a) * key.astype(np.float32)) / np.maximum(a, 1e-6)
+            rgba[partial, :3] = np.clip(np.rint(cleaned), 0, 255).astype(np.uint8)
+        rgba[remove, 3] = 0
+        rgba[fringe_only, 3] = np.clip(
+            np.rint(alpha[fringe_only].astype(np.float32) * alpha_estimate[fringe_only]),
+            0, 255
+        ).astype(np.uint8)
+        alpha = rgba[:, :, 3]
+    return Image.fromarray(rgba, mode="RGBA")
+
+
+def normalize_shared_sprites(
+    images: list[Image.Image], canvas_size: int, padding: int = 16
+) -> list[Image.Image]:
+    """Normalize a set with one shared scale, preserving relative object sizes."""
+    if not images:
+        return []
+    if canvas_size < 1 or padding < 0 or padding * 2 >= canvas_size:
+        raise ValueError("Invalid canvas_size or padding")
+    crops = []
+    max_w = max_h = 0
+    for image in images:
+        rgba = image.convert("RGBA")
+        bbox = rgba.getchannel("A").getbbox()
+        if bbox is None:
+            raise ValueError("Sprite is empty after background removal")
+        crop = rgba.crop(bbox)
+        crops.append(crop)
+        max_w, max_h = max(max_w, crop.width), max(max_h, crop.height)
+    available = canvas_size - 2 * padding
+    scale = min(available / max_w, available / max_h)
+    output = []
+    for crop in crops:
+        size = (max(1, round(crop.width * scale)), max(1, round(crop.height * scale)))
+        resized = crop.resize(size, RESAMPLE)
+        canvas = Image.new("RGBA", (canvas_size, canvas_size), (0, 0, 0, 0))
+        canvas.alpha_composite(resized, ((canvas_size-size[0])//2, (canvas_size-size[1])//2))
+        output.append(canvas)
+    return output
+
 
 def split_grid(image: Image.Image, rows: int, columns: int):
     """Split a regular grid in row-major order, including uneven pixel widths."""
@@ -100,7 +175,8 @@ def process_config(config_path: Path, manifest_path: Path, qa_dir: Path) -> dict
         parent = by_id.get(spec["id"])
         if parent is None:
             raise ValueError(f"Manifest is missing source asset id: {spec['id']}")
-        color = tuple(spec.get("key_color", config.get("key_color", [255,0,255])))
+        raw_color = spec.get("key_color", config.get("key_color", "auto"))
+        color = None if raw_color in (None, "auto") else tuple(raw_color)
         threshold = int(spec.get("edge_threshold", config.get("edge_threshold", 150)))
         size, padding = int(spec.get("canvas_size",256)), int(spec.get("padding",16))
         trim = bool(spec.get("trim", True))
@@ -118,8 +194,12 @@ def process_config(config_path: Path, manifest_path: Path, qa_dir: Path) -> dict
             if len(cells) != len(names):
                 raise ValueError(f"{spec['id']}: grid cells={len(cells)}, names={len(names)}")
             derived = []
-            for name, cell in zip(names, cells):
-                sprite = normalize_sprite(remove_chroma_background(cell, color, threshold), size, padding, trim)
+            keyed_cells = [remove_chroma_background(cell, color, threshold) for cell in cells]
+            if spec.get("scale_mode") == "shared":
+                sprites = normalize_shared_sprites(keyed_cells, size, padding)
+            else:
+                sprites = [normalize_sprite(cell, size, padding, trim) for cell in keyed_cells]
+            for name, sprite in zip(names, sprites):
                 out = Path(spec["output_dir"]) / f"{name}.png"
                 out.parent.mkdir(parents=True, exist_ok=True); sprite.save(out, "PNG", optimize=True)
                 output_entries.append((name, out.as_posix(), sprite)); derived.append(out.as_posix())
