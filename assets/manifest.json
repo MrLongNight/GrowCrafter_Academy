@@ -136,7 +136,7 @@
       "id": "aktivkohlefilter_shop",
       "file": "assets/sprites/equipment/equip_aktivkohlefilter_shop.png",
       "phase": "MVP",
-      "status": "approved",
+      "status": "draft",
       "promptId": "cmxdqerbf003fl6089w3xprla",
       "source": "game_asset_studio",
       "date": "2026-12-07",
@@ -149,18 +149,18 @@
     },
     {
       "id": "umluftventilator_shop",
-      "file": "assets/source/generated/equipment/umluftventilator_shop.png",
+      "file": "assets/sprites/equipment/equip_umluftventilator_shop.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxdqiawc002ric08wgaletmd",
       "source": "game_asset_studio",
       "date": "2026-12-07",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxdqiawc002ric08wgaletmd?i=0",
-      "transferStatus": "pending",
+      "transferStatus": "in_repo",
       "notes": "Shop-Ansicht des Umluftventilators. Noch nicht freigegeben; Außenschatten, Form und Transparenz werden per CI-QA geprüft.",
-      "role": "source_image",
+      "role": "sprite",
       "sourceFile": "assets/source/generated/equipment/umluftventilator_shop.png",
-      "processing": "pending_visual_qa"
+      "processing": "background_removed_then_cropped_and_normalized"
     }
   ],
   "rejected": [
