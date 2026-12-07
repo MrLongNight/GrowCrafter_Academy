@@ -67,13 +67,7 @@ final class SeededRng {
       spare = spareValue.toDouble();
     }
 
-    return SeededRng._restore(
-      state,
-      increment,
-      rootSeed,
-      streamKey,
-      spare,
-    );
+    return SeededRng._restore(state, increment, rootSeed, streamKey, spare);
   }
 
   static final BigInt _mask64 = (BigInt.one << 64) - BigInt.one;
