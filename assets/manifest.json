@@ -127,7 +127,7 @@
       "date": "2026-12-07",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxdqaod6002ql608j381xtmg?i=0",
       "transferStatus": "in_repo",
-      "notes": "Überarbeitete Shop-Ansicht ohne oberen Haltebügel, damit kein eingeschlossener Magenta-Hintergrundrest verbleibt. Erneute Transparenz- und Sichtprüfung läuft.",
+      "notes": "Bereinigte Shop-Ansicht ohne oberen Haltebügel. CI-Vorschau geprüft: keine magentafarbene Innenfläche, transparenter Hintergrund, keine Außenschatten. Noch nicht freigegeben, bis die endgültige Importversion bestätigt ist.",
       "role": "sprite",
       "sourceFile": "assets/source/generated/equipment/abluftventilator_shop.png",
       "processing": "background_removed_then_cropped_and_normalized"

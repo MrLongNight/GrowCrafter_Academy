@@ -159,7 +159,8 @@
         "chroma_tolerance": 0.1,
         "edge_tolerance": 0.22,
         "min_brightness": 35
-      }
+      },
+      "qa_note": "Regenerated without the top mounting loop to eliminate the enclosed magenta-key artifact; verify final sprite before approval."
     }
   ]
 }
