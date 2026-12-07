@@ -16,7 +16,7 @@ Stand 07.12.2026 · Phasen M0–M11 · jeder Task ist ein fertiger Prompt für d
 ## Phase M0 – Projekt-Setup und Leitplanken
 
 ### M0.1 Flutter-Projekt und Ordnerstruktur
-**Prompt:** Lege ein neues Flutter-Projekt (Android-first, Arbeitstitel „Grow Academy“, Platzhalter-Package `com.example.growacademy`) an. Erzeuge die Ordnerstruktur aus agents.md §6 (`lib/core|data|game|ui|app|l10n`, `assets/images|content|data|audio`, `test/` gespiegelt, `tool/`, `docs/`). Füge in `pubspec.yaml` nur `flutter_riverpod`, `flame`, `logging`, `path_provider`, `meta`, `collection` hinzu und begründe jede Dependency in `DECISIONS.md`. Setze Android `minSdk`/`targetSdk` gemäß aktuellen Google-Play-Anforderungen (prüfen!) und hinterlege die Begründung. App nur im Hochformat (Entscheidung ❓ in ANFORDERUNGEN §3 als TBD notieren). Starte mit einem leeren Home-Screen.
+**Prompt:** Lege ein neues Flutter-Projekt (Android-first, Arbeitstitel „GrowCrafter Academy“, Platzhalter-Package `com.example.growacademy`) an. Erzeuge die Ordnerstruktur aus agents.md §6 (`lib/core|data|game|ui|app|l10n`, `assets/images|content|data|audio`, `test/` gespiegelt, `tool/`, `docs/`). Füge in `pubspec.yaml` nur `flutter_riverpod`, `flame`, `logging`, `path_provider`, `meta`, `collection` hinzu und begründe jede Dependency in `DECISIONS.md`. Setze Android `minSdk`/`targetSdk` gemäß aktuellen Google-Play-Anforderungen (prüfen!) und hinterlege die Begründung. App nur im Hochformat (Entscheidung ❓ in ANFORDERUNGEN §3 als TBD notieren). Starte mit einem leeren Home-Screen.
 **Fertig wenn:** App startet auf Android-Emulator, `flutter analyze` und `flutter test` laufen grün, DECISIONS.md enthält D-001 (Stack) und D-002 (Package-Name TBD).
 
 ### M0.2 Lints, Formatierung, CI
