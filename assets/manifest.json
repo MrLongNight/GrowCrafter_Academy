@@ -161,6 +161,21 @@
       "role": "sprite",
       "sourceFile": "assets/source/generated/equipment/umluftventilator_shop.png",
       "processing": "background_removed_then_cropped_and_normalized"
+    },
+    {
+      "id": "umluftventilator_ingame_anim_sheet",
+      "file": "assets/source/generated/equipment/umluftventilator_ingame_anim_sheet.png",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxdqn54e0007l908rv8tjgrx",
+      "source": "game_asset_studio",
+      "date": "2026-12-07",
+      "sourceUrl": "https://nebulacafe.studio/api/image/cmxdqn54e0007l908rv8tjgrx?i=0",
+      "transferStatus": "pending",
+      "notes": "8-Frame-Sprite-Sheet für den montierten Umluftventilator. Housing und Montageplatte bleiben statisch; nur der Rotor dreht. Noch nicht freigegeben; Zellenausrichtung, identische Skalierung und Alpha werden geprüft.",
+      "role": "source_sheet",
+      "sourceFile": "assets/source/generated/equipment/umluftventilator_ingame_anim_sheet.png",
+      "processing": "pending_visual_qa"
     }
   ],
   "rejected": [

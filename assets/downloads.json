@@ -46,6 +46,11 @@
       "id": "umluftventilator_shop",
       "url": "https://nebulacafe.studio/api/image/cmxdqkip9002yic08zvxjnntg?i=0&download=1",
       "path": "assets/source/generated/equipment/umluftventilator_shop.png"
+    },
+    {
+      "id": "umluftventilator_ingame_anim_sheet",
+      "url": "https://nebulacafe.studio/api/image/cmxdqn54e0007l908rv8tjgrx?i=0&download=1",
+      "path": "assets/source/generated/equipment/umluftventilator_ingame_anim_sheet.png"
     }
   ],
   "processing": "assets/processing.json"
