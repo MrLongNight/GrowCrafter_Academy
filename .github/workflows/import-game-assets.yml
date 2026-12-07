@@ -96,4 +96,15 @@ jobs:
           git add -A assets/ tool/assets/
           if git diff --cached --quiet; then echo "No asset changes to commit."; exit 0; fi
           git commit -m "Import and crop game assets"
-          git push origin "HEAD:${{ github.ref_name }}"
+          original_head="$(git rev-parse HEAD)"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin "${{ github.ref_name }}"
+            git reset --hard "$original_head"
+            git rebase "origin/${{ github.ref_name }}"
+            if git push origin "HEAD:${{ github.ref_name }}"; then
+              exit 0
+            fi
+            echo "Push raced with another main commit (attempt $attempt/5); retrying on latest main."
+          done
+          echo "Could not publish asset import after five attempts."
+          exit 1
