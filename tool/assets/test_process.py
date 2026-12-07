@@ -41,6 +41,22 @@ class ChromaKeyTests(unittest.TestCase):
         self.assertEqual(int(result[5,5,3]),255)
         self.assertEqual(int(result[14,14,3]),255)
 
+    def test_auto_removes_large_inset_rectangular_background_card(self):
+        image=Image.new("RGB",(100,100),(240,240,240))
+        draw=ImageDraw.Draw(image)
+        draw.rectangle((18,12,82,88),fill=(190,75,135))
+        draw.ellipse((35,35,65,65),fill=(35,95,45))
+        result=np.asarray(remove_chroma_background(image,key_color=None))
+        self.assertEqual(int(result[20,20,3]),0)
+        self.assertEqual(int(result[50,50,3]),255)
+
+    def test_auto_preserves_irregular_magenta_object_shadow(self):
+        image=Image.new("RGB",(100,100),(245,245,245))
+        draw=ImageDraw.Draw(image)
+        draw.polygon([(40,30),(75,40),(68,72),(50,66),(35,52)],fill=(190,75,135))
+        result=np.asarray(remove_chroma_background(image,key_color=None))
+        self.assertEqual(int(result[48,47,3]),255)
+
 class GridSplitTests(unittest.TestCase):
     def test_row_major_split_and_transparent_normalization(self):
         sheet=Image.new("RGB",(40,20),(255,0,255)); draw=ImageDraw.Draw(sheet)
