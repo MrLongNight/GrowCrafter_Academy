@@ -86,6 +86,21 @@
       "role": "sprite",
       "sourceFile": "assets/source/generated/equipment/led_lampe_shop_candidate.png",
       "processing": "background_removed_then_cropped_and_normalized"
+    },
+    {
+      "id": "led_lampe_ingame_off",
+      "file": "assets/source/generated/equipment/led_lampe_ingame_off.png",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxdpv7aq0015jr084n6blja4",
+      "source": "game_asset_studio",
+      "date": "2026-12-07",
+      "sourceUrl": "https://nebulacafe.studio/api/image/cmxdpv7aq0015jr084n6blja4?i=0",
+      "transferStatus": "pending",
+      "notes": "Montierte In-Game-Ansicht der LED-Lampe, OFF-Zustand, aus der Growraum-Referenz abgeleitet. Noch nicht freigegeben; Perspektive, Außenschatten und Transparenz werden geprüft.",
+      "role": "source_image",
+      "sourceFile": "assets/source/generated/equipment/led_lampe_ingame_off.png",
+      "processing": "pending_visual_qa"
     }
   ],
   "rejected": [
