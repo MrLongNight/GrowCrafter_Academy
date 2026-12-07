@@ -1,6 +1,6 @@
 # agents.md – Arbeitsanweisungen für KI-Coding-Agents
 
-Version 2.0 · Stand 07.12.2026 · App-Name: „GrowCrafter Academy“
+Version 2.1 · Stand 07.12.2026 · App-Name: „GrowCrafter Academy“
 
 ## 1. Projekt in Kürze
 
@@ -20,6 +20,15 @@ Sprachen: DE + EN. Offline-fähig, lokale Speicherung, kein Server, kein Account
 
 **Vorrang bei Widerspruch:** docs/COMPLIANCE.md > agents.md > docs/ANFORDERUNGEN.md > Task-Prompt.
 Bei Widerspruch zwischen Task und diesen Dokumenten: **STOPP und konkrete Frage stellen**, nicht raten.
+
+## 2.1 Verbindlicher Git-Workflow
+
+- `main` ist der **einzige** Arbeits- und Integrationsbranch. Jeder Task wird direkt auf `main` umgesetzt.
+- Keine Task-, Feature- oder Release-Branches anlegen. Keine Pull Requests erstellen oder verwenden.
+- Änderungen in kleinen, nachvollziehbaren Commits direkt auf `main` speichern und pushen. Commit-Message: `[<Phase>] <TaskID>: <kurz was>` (z. B. `[M3] M3.2: Klimamodell Zelt`).
+- Vor Änderungen den aktuellen `main`-Stand synchronisieren und den Arbeitsbaum prüfen. Keine fremden oder nicht zugehörigen Änderungen überschreiben.
+- Nach jedem Task lokal alle DoD-Prüfungen ausführen und anschließend die GitHub-Actions auf `main` kontrollieren. Bei Fehlern direkt auf `main` korrigieren; keine fehlerhaften Ergebnisse als fertig melden.
+- Niemals `main` per Force-Push überschreiben oder Commit-Historie umschreiben. Bei Konflikten oder unklaren Änderungen stoppen und Rückfrage stellen.
 
 ## 3. Begriffe (in den Plänen verwendet)
 
@@ -132,8 +141,12 @@ Abhängigkeitsrichtung: `ui/game/app → data → core`. Nie umgekehrt.
 - Minimale Berechtigungen (INTERNET für Ads, POST_NOTIFICATIONS auf Abfrage). Kein Klartext-Traffic (`network_security_config`). R8/Minify im Release.
 - Altersabfrage: nur Bestätigung „18+“, kein Geburtsdatum speichern.
 
-**Git & Prozess**
-- Branch pro Task `feat/<TaskID>-kurzname`, kleine Commits. Commit-Message: `[<Phase>] <TaskID>: <kurz was>` (z. B. `[M3] M3.2: Klimamodell Zelt`).
+**Git & Prozess (verbindlich: ausschließlich `main`)**
+- `main` ist der einzige Branch für sämtliche Entwicklungsarbeiten. Direkt auf `main` committen und pushen.
+- Keine Feature-/Task-Branches, keine Pull Requests und keine PR-basierten Reviews.
+- Kleine, logisch abgeschlossene Commits mit Message `[<Phase>] <TaskID>: <kurz was>` (z. B. `[M3] M3.2: Klimamodell Zelt`).
+- Nach jedem Task CI auf `main` prüfen; bei Fehlern direkt auf `main` beheben und erneut verifizieren.
+- Keine Force-Pushes und kein Umschreiben der `main`-Historie.
 - CI (GitHub Actions): format, analyze, test + Coverage-Gate, `tool/check.dart`.
 - `CHANGELOG.md` pflegen, SemVer, Build-Nummer automatisch.
 
@@ -152,10 +165,12 @@ Abhängigkeitsrichtung: `ui/game/app → data → core`. Nie umgekehrt.
 ## 9. Workflow pro Task
 
 1. Pflichtlektüre (§2) und Task-Prompt lesen; Abhängigkeiten prüfen.
-2. Bei Unklarheit **eine** konkrete Frage stellen (mit Vorschlag), sonst weiter.
-3. Test zuerst oder parallel schreiben, dann implementieren.
-4. Fehlende Assets: Platzhalter-PNG nach Namensschema verwenden und im Commit vermerken (siehe docs/ASSETS.md §8).
-5. Definition of Done prüfen, committen.
+2. `main` aktualisieren und Arbeitsbaum prüfen. Ausschließlich direkt auf `main` arbeiten; keine Branches und keine Pull Requests.
+3. Bei Unklarheit **eine** konkrete Frage stellen (mit Vorschlag), sonst weiter.
+4. Test zuerst oder parallel schreiben, dann implementieren.
+5. Fehlende Assets: Platzhalter-PNG nach Namensschema verwenden und im Commit vermerken (siehe docs/ASSETS.md §8).
+6. Alle lokalen Prüfungen ausführen, Änderungen in kleinen Commits direkt auf `main` pushen und anschließend GitHub Actions kontrollieren. Bei CI-Fehlern direkt auf `main` korrigieren.
+7. Definition of Done prüfen und den verifizierten Commit dokumentieren.
 
 **Definition of Done**
 - [ ] `dart format`, `flutter analyze`, `flutter test`, `dart run tool/check.dart` grün
