@@ -42,7 +42,7 @@ class _MyAppState extends State<MyApp> {
             ),
           ),
           home: HomeScreen(
-            onOpenSettings: () {
+            onOpenSettings: (context) {
               Navigator.of(context).push(
                 MaterialPageRoute<void>(
                   builder: (_) => SettingsScreen(
