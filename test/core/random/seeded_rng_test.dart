@@ -56,8 +56,14 @@ void main() {
     test('chance handles boundaries and validates its probability', () {
       final rng = SeededRng(11);
 
-      expect(List<bool>.generate(20, (_) => rng.chance(0)), everyElement(false));
-      expect(List<bool>.generate(20, (_) => rng.chance(1)), everyElement(true));
+      expect(
+        List<bool>.generate(20, (_) => rng.chance(0)),
+        everyElement(false),
+      );
+      expect(
+        List<bool>.generate(20, (_) => rng.chance(1)),
+        everyElement(true),
+      );
       expect(() => rng.chance(-0.1), throwsArgumentError);
       expect(() => rng.chance(1.1), throwsArgumentError);
       expect(() => rng.chance(double.nan), throwsArgumentError);
@@ -104,7 +110,9 @@ void main() {
       expect(rng.gaussian(), restored.gaussian());
     });
 
-    test('Gaussian values are deterministic with approximately normal moments', () {
+    test(
+      'Gaussian values are deterministic with approximately normal moments',
+      () {
       final first = SeededRng(808);
       final second = SeededRng(808);
       const sampleCount = 20000;
