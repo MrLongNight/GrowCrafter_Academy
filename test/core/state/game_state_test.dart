@@ -140,7 +140,9 @@ void main() {
       );
     });
 
-    test('loads the frozen v1 JSON fixture and migrates it to v2', () async {
+    test(
+      'loads the frozen v1 JSON fixture and migrates it to v2',
+      () async {
       final fixture = await File(
         'test/fixtures/save/v1.json',
       ).readAsString();
@@ -153,8 +155,9 @@ void main() {
       expect(migrated['progress'], <String, Object?>{'xp': 0});
       expect(state.schemaVersion, 2);
       expect(state.progress['xp'], 0);
-      expect(state.wallet['coins'], 500);
-    });
+        expect(state.wallet['coins'], 500);
+      },
+    );
 
     test('rejects a save created by a newer app version', () {
       expect(
