@@ -41,9 +41,10 @@ final class SeededRng {
     required this._increment,
     required this._rootSeed,
     required this._streamKey,
-    required this._gaussianSpare,
-  });
+    required double? gaussianSpare,
+  }) : _gaussianSpare = gaussianSpare;
 
+  /// Restores a random stream from a previously serialized state.
   factory fromJson(Map<String, Object?> json) {
     if (json['algorithm'] != 'pcg32-xsh-rr-64/32' || json['version'] != 1) {
       throw const FormatException('Unsupported random generator state.');
@@ -71,7 +72,7 @@ final class SeededRng {
       increment: increment,
       rootSeed: rootSeed,
       streamKey: streamKey,
-      _gaussianSpare: spare,
+      gaussianSpare: spare,
     );
   }
 
