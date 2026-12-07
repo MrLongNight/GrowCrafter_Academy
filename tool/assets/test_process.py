@@ -32,13 +32,13 @@ class ChromaKeyTests(unittest.TestCase):
         self.assertEqual(int(result[0,0,3]),0)
         self.assertEqual(int(result[10,10,3]),255)
 
-    def test_auto_detects_white_frame_then_colored_card_background(self):
+    def test_auto_removes_only_outer_frame_and_preserves_inset_color_regions(self):
         image=Image.new("RGB",(30,30),(255,255,255))
         draw=ImageDraw.Draw(image); draw.rectangle((3,3,26,26),fill=(190,75,135))
         draw.rectangle((10,10,19,19),fill=(35,40,35))
         result=np.asarray(remove_chroma_background(image,key_color=None))
         self.assertEqual(int(result[0,0,3]),0)
-        self.assertEqual(int(result[5,5,3]),0)
+        self.assertEqual(int(result[5,5,3]),255)
         self.assertEqual(int(result[14,14,3]),255)
 
 class GridSplitTests(unittest.TestCase):
