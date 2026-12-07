@@ -233,17 +233,18 @@ the cutting change. No text.
 
 Bei Fehlschlag: Prompt vereinfachen, weniger Objekte, Referenz erneut hochladen; sonst manuell korrigieren oder neu zeichnen lassen.
 
-## 7. Verarbeitungs-Pipeline (ohne Hintergrundentfernung)
+## 7. Verarbeitungs-Pipeline (mit optionaler Hintergrundentfernung)
 
-Der Import-Workflow liegt unter `.github/workflows/import-game-assets.yml`. Unveränderte Original-PNGs bleiben unter `assets/source/generated/`. Raster-Sheets werden mit `tool/assets/process.py` ausschließlich zugeschnitten und auf Zielgrößen normiert.
+Der Import-Workflow liegt unter `.github/workflows/import-game-assets.yml`. Unveränderte Original-PNGs bleiben unter `assets/source/generated/`. `tool/assets/process.py` kann vorhandene Alpha-Transparenz übernehmen oder bei ausdrücklich konfigurierten Quellen vor dem Zuschnitt einen Chroma-Key-Hintergrund entfernen.
 
-### 7.1 Transparenz
+### 7.1 Transparenz und Chroma-Key
 
-- Die Pipeline entfernt **keine** Hintergründe und erkennt keine Hintergrundfarben.
-- Ein vorhandener Alpha-Kanal wird als Transparenzgrundlage übernommen; beim Skalieren werden Alpha-Kanten interpoliert.
-- Bilder ohne Alpha-Kanal bleiben vollständig opak. Eine farbige Fläche wird ausdrücklich **nicht** als Hintergrund interpretiert oder entfernt.
-- Für freigestellte Sprites müssen Quelldateien bereits echte Transparenz enthalten (PNG mit Alpha). Der Processor prüft alle Quellen vorab und bricht ab, sobald eine Quelle vollständig opak ist.
-- Es gibt keine Chroma-Key-Farbe, keine automatische Segmentierung und keine Pixel-Löschung.
+- Bereits vorhandene Alpha-Transparenz wird unverändert übernommen; Alpha-Kanten werden beim Skalieren interpoliert.
+- Opaque Quellen werden standardmäßig abgelehnt. Eine Hintergrundfarbe wird nur entfernt, wenn die jeweilige Quelle in `assets/processing.json` explizit `background_removal` konfiguriert hat.
+- Der Chroma-Key vergleicht normalisierte Farbkanal-Verhältnisse statt nur einen exakten RGB-Wert. Dadurch können auch abgedunkelte, farblich passende Schatten erkannt werden.
+- Entfernt werden nur passende Pixel, die mit dem Bildrand verbunden sind. Eingeschlossene gleichfarbige Details im Objekt bleiben erhalten.
+- Die Quell-Masterdatei bleibt unverändert; die Freistellung landet im verarbeiteten Sprite.
+- Die Testquelle `thermo_hygrometer_background_removal_test` hat im generierten Bild den gemessenen Hintergrundfarbton RGB `(236, 19, 145)`, nicht den im Prompt verlangten Wert `#FF00FF`. Die Konfiguration und QA prüfen den resultierenden Alpha-Kanal.
 
 ### 7.2 Master-Sheets trennen
 
@@ -267,7 +268,7 @@ Die Zeltvarianten sind Einzelbilder. Einzelbilder und Rasterzellen werden auf PN
 
 ### 7.4 Tests und Ausführung
 
-Der Workflow führt vor dem Zuschnitt `python -m unittest discover -s tool/assets -p 'test_*.py' -v` aus. Die Tests prüfen Rasterteilung, Erhalt opaker Pixel, Erhalt vorhandener Alpha-Transparenz, Normierung und Manifest-Ausgaben. Es gibt keine Tests oder Funktionen zur Hintergrundentfernung.
+Der Workflow führt vor dem Zuschnitt `python -m unittest discover -s tool/assets -p 'test_*.py' -v` aus. Die Tests prüfen Rasterteilung, Erhalt opaker Pixel, vorhandene Alpha-Transparenz, Chroma-Key-Freistellung einschließlich abgedunkelter Schatten, Erhalt eingeschlossener Objektpixel, unveränderte Quell-Master, Normierung und Manifest-Ausgaben.
 
 **A1 Asset-Spike Charakter** (siehe 4.1), Entscheidung in DECISIONS.md.
 **A2 Asset-Check in `tool/check.dart`:** Namensschema, Manifest-Konsistenz, Alpha-Kanal vorhanden, keine unerwünschten opaken Hintergrundflächen bei Sprite-Assets, maximale Dateigröße (z. B. 500 KB pro Sprite).
