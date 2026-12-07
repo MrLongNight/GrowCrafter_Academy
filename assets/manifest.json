@@ -74,18 +74,18 @@
     },
     {
       "id": "led_lampe_shop_candidate",
-      "file": "assets/source/generated/equipment/led_lampe_shop_candidate.png",
+      "file": "assets/sprites/equipment/led_lampe_shop_candidate.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxdpm3dd000hjr08e3i0od4g",
       "source": "game_asset_studio",
       "date": "2026-12-07",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxdpm3dd000hjr08e3i0od4g?i=0",
-      "transferStatus": "pending",
+      "transferStatus": "in_repo",
       "notes": "LED-Lampe Shop-Ansicht als einzelner Kandidat. Noch nicht freigegeben; Außenschatten und Transparenz müssen im CI-Artefakt visuell geprüft werden.",
-      "role": "source_image",
+      "role": "sprite",
       "sourceFile": "assets/source/generated/equipment/led_lampe_shop_candidate.png",
-      "processing": "pending_visual_qa"
+      "processing": "background_removed_then_cropped_and_normalized"
     }
   ],
   "rejected": [
