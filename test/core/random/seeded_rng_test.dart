@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 
@@ -125,7 +123,7 @@ void main() {
 
       expect(mean.abs(), lessThan(0.04));
       expect((variance - 1).abs(), lessThan(0.06));
-      expect(mean, isNot(math.isNaN));
+      expect(mean.isNaN, isFalse);
     });
 
     test('fromJson rejects unsupported or malformed state', () {
