@@ -7,7 +7,7 @@ abstract interface class Clock {
 /// Clock backed by the device's system clock.
 final class SystemClock implements Clock {
   /// Creates a system clock.
-  const SystemClock();
+  new();
 
   @override
   DateTime nowUtc() => DateTime.now().toUtc();
@@ -16,7 +16,7 @@ final class SystemClock implements Clock {
 /// Mutable deterministic clock intended for tests and simulations.
 final class FakeClock implements Clock {
   /// Creates a fake clock at [initialTime].
-  FakeClock(DateTime initialTime) : _nowUtc = initialTime.toUtc();
+  new(DateTime initialTime) : _nowUtc = initialTime.toUtc();
 
   DateTime _nowUtc;
 
