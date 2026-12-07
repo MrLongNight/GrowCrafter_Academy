@@ -257,7 +257,7 @@ Der Processor schneidet Rasterzellen in Leserichtung links→rechts und oben→u
 | Grow-Zubehör | 3 × 3 | 9 Zubehör-Sprites |
 | Status-Icons | 3 × 4 | 12 UI-Icons |
 
-Die Zeltvarianten sind Einzelbilder. Einzelbilder und Rasterzellen werden auf PNG-Quadrate normiert; vorhandene Quelltransparenz bleibt erhalten. Die fünf Pflanzenzellen werden mit einer gemeinsamen Skalierung normiert.
+Die Zeltvarianten sind Einzelbilder. Einzelbilder und Rasterzellen werden auf PNG-Quadrate normiert; vorhandene Quelltransparenz bleibt erhalten. Die fünf Pflanzenzellen werden mit einer gemeinsamen Skalierung normiert. Für einzelne Motive kann `content_scale` (Werte größer 0 bis maximal 1) in `assets/processing.json` gesetzt werden. Damit bleibt die PNG-Canvas-Größe gleich, aber das sichtbare Objekt wird innerhalb der transparenten Fläche gezielt kleiner gesetzt. Standard ist `1.0`; es wird nur nach Sichtprüfung für tatsächlich überdimensionierte Einzelmotive reduziert.
 
 ### 7.3 QA und Freigabe
 
