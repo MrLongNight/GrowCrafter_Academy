@@ -27,12 +27,13 @@ void main() {
   });
 
   test('debounces foreground saves and persists the latest state', () async {
-    final trigger = DebouncedSaveTrigger(
-      repository: repository,
-      debounceDuration: const Duration(milliseconds: 10),
-    )
-      ..schedule(createState(1))
-      ..schedule(createState(2));
+    final trigger =
+        DebouncedSaveTrigger(
+            repository: repository,
+            debounceDuration: const Duration(milliseconds: 10),
+          )
+          ..schedule(createState(1))
+          ..schedule(createState(2));
     await Future<void>.delayed(const Duration(milliseconds: 30));
 
     expect((await repository.load())?.toJson(), createState(2).toJson());
