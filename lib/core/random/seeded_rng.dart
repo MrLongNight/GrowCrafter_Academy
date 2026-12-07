@@ -10,7 +10,7 @@ final class SeededRng {
   ///
   /// The same seed always produces the same sequence on every supported
   /// platform. Use [fork] to derive independent streams for separate systems.
-  factory SeededRng(int seed) {
+  factory(int seed) {
     if (seed < 0 || seed > _maxSafeInteger) {
       throw ArgumentError.value(
         seed,
@@ -20,7 +20,7 @@ final class SeededRng {
     }
 
     final seedValue = BigInt.from(seed);
-    return SeededRng._seeded(
+    return new _seeded(
       seedValue,
       BigInt.from(54),
       seedValue,
@@ -35,20 +35,49 @@ final class SeededRng {
     this._streamKey,
   ) : _state = BigInt.zero,
       _increment = (sequence << 1) | BigInt.one {
-    _nextUint32();
+    nextUint32();
     _state = (_state + seed) & _mask64;
     _nextUint32();
   }
 
-  SeededRng._restore({
-    required BigInt state,
-    required BigInt increment,
+  new _restore({
+    required this._state,
+    required this._increment,
     required this._rootSeed,
     required this._streamKey,
-    required double? gaussianSpare,
-  }) : _state = state,
-       _increment = increment,
-       _gaussianSpare = gaussianSpare;
+    required this._gaussianSpare,
+  }) : _gaussianSpare = gaussianSpare;
+
+  factory fromJson(Map<String, Object?> json) {
+    if (json['algorithm'] != 'pcg32-xsh-rr-64/32' || json['version'] != 1) {
+      throw const FormatException('Unsupported random generator state.');
+    }
+
+    final state = _parseHex(json['state'], 'state');
+    final increment = _parseHex(json['increment'], 'increment');
+    final rootSeed = _parseHex(json['rootSeed'], 'rootSeed');
+    final streamKey = _parseHex(json['streamKey'], 'streamKey');
+    if (increment.isEven) {
+      throw const FormatException('PCG increment must be odd.');
+    }
+
+    final spareValue = json['gaussianSpare'];
+    double? spare;
+    if (spareValue != null) {
+      if (spareValue is! num || !spareValue.isFinite) {
+        throw const FormatException('Invalid cached Gaussian value.');
+      }
+      spare = spareValue.toDouble();
+    }
+
+    return SeededRng._restore(
+      state: state,
+      increment: increment,
+      rootSeed: rootSeed,
+      streamKey: streamKey,
+      gaussianSpare: spare,
+    );
+  }
 
   static final BigInt _mask64 = (BigInt.one << 64) - BigInt.one;
   static final BigInt _maxSequence = (BigInt.one << 63) - BigInt.one;
@@ -56,7 +85,7 @@ final class SeededRng {
   static final BigInt _fnvPrime = BigInt.parse('100000001b3', radix: 16);
   static const int _maxSafeInteger = 9007199254740991;
   static const int _twoTo53 = 9007199254740992;
-  static final BigInt _multiplier = BigInt.from(6364136223846793005);
+  static final BigInt _multiplier = BigInt.parse('6364136223846793005');
 
   BigInt _state;
   final BigInt _increment;
@@ -176,36 +205,7 @@ final class SeededRng {
   ///
   /// Unsupported versions, algorithms, or malformed state throw
   /// [FormatException].
-  factory SeededRng.fromJson(Map<String, Object?> json) {
-    if (json['algorithm'] != 'pcg32-xsh-rr-64/32' || json['version'] != 1) {
-      throw const FormatException('Unsupported random generator state.');
-    }
-
-    final state = _parseHex(json['state'], 'state');
-    final increment = _parseHex(json['increment'], 'increment');
-    final rootSeed = _parseHex(json['rootSeed'], 'rootSeed');
-    final streamKey = _parseHex(json['streamKey'], 'streamKey');
-    if (increment.isEven) {
-      throw const FormatException('PCG increment must be odd.');
-    }
-
-    final spareValue = json['gaussianSpare'];
-    double? spare;
-    if (spareValue != null) {
-      if (spareValue is! num || !spareValue.isFinite) {
-        throw const FormatException('Invalid cached Gaussian value.');
-      }
-      spare = spareValue.toDouble();
-    }
-
-    return SeededRng._restore(
-      state: state,
-      increment: increment,
-      rootSeed: rootSeed,
-      streamKey: streamKey,
-      gaussianSpare: spare,
-    );
-  }
+  */
 
   int _next53Bits() {
     final high = nextUint32() >> 5;

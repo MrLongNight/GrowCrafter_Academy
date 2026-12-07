@@ -72,8 +72,9 @@ void main() {
       final firstParent = SeededRng(99);
       final secondParent = SeededRng(99);
       final firstFork = firstParent.fork('plant/1');
-      secondParent.nextUint32();
-      secondParent.nextUint32();
+      secondParent
+        ..nextUint32()
+        ..nextUint32();
       final secondFork = secondParent.fork('plant/1');
 
       expect(
@@ -103,8 +104,7 @@ void main() {
 
     test('JSON round-trip preserves the cached Gaussian sample', () {
       final rng = SeededRng(314);
-      rng.gaussian();
-      final restored = SeededRng.fromJson(rng.toJson());
+      final restored = SeededRng.fromJson((rng..gaussian()).toJson());
 
       expect(rng.gaussian(), restored.gaussian());
     });
