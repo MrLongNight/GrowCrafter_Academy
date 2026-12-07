@@ -7,7 +7,7 @@ abstract interface class Clock {
 /// Clock backed by the device's system clock.
 final class SystemClock implements Clock {
   /// Creates a system clock.
-  new();
+  const SystemClock();
 
   @override
   DateTime nowUtc() => DateTime.now().toUtc();
