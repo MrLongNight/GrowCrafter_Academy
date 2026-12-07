@@ -116,12 +116,13 @@
       "trim": true,
       "background_removal": {
         "color": [
-          255,
-          0,
-          255
+          236,
+          19,
+          145
         ],
-        "shadow_threshold": 8,
-        "channel_balance_ratio": 0.28
+        "chroma_tolerance": 0.08,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35
       }
     }
   ]
