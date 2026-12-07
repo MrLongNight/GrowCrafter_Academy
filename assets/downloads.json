@@ -21,6 +21,21 @@
       "id": "thermo_hygrometer_background_removal_test",
       "url": "https://nebulacafe.studio/api/image/cmxdilwbw001il508vb4qzyje?i=0&download=1",
       "path": "assets/source/generated/thermo_hygrometer_background_removal_test.png"
+    },
+    {
+      "id": "wohnung_bg_tag",
+      "url": "https://nebulacafe.studio/api/image/cmxdnq6vo001njq084c3j7hd9?i=0&download=1",
+      "path": "assets/source/generated/wohnung_bg_tag.png"
+    },
+    {
+      "id": "wohnung_bg_abend",
+      "url": "https://nebulacafe.studio/api/image/cmxdnqdky001pjq08ei8zqnd0?i=0&download=1",
+      "path": "assets/source/generated/wohnung_bg_abend.png"
+    },
+    {
+      "id": "wohnung_bg_nacht",
+      "url": "https://nebulacafe.studio/api/image/cmxdnqk09001rjq08d64ry7rg?i=0&download=1",
+      "path": "assets/source/generated/wohnung_bg_nacht.png"
     }
   ],
   "processing": "assets/processing.json"
