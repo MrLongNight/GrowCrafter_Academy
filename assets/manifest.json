@@ -157,6 +157,62 @@
       "sourceFile": "assets/source/generated/icon_temperatur.png",
       "processing": "background_removed_then_normalized",
       "notes": "Analog thermometer status icon. Generated as a single icon in a matched four-icon set. Requires visual QA and alpha verification before approval."
+    },
+    {
+      "id": "icon_luftfeuchte",
+      "file": "assets/ui/icons/icon_luftfeuchte.png",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxdmx9bw004rl9072kwisz49",
+      "source": "game_asset_studio",
+      "date": "2026-12-07",
+      "sourceUrl": "https://nebulacafe.studio/api/image/cmxdmx9bw004rl9072kwisz49?i=0",
+      "role": "sprite",
+      "sourceFile": "assets/source/generated/icon_luftfeuchte.png",
+      "processing": "background_removed_then_normalized",
+      "notes": "Three-droplet humidity status icon. Generated as a single icon in a matched four-icon set. Requires visual QA and alpha verification before approval."
+    },
+    {
+      "id": "icon_gesundheit",
+      "file": "assets/ui/icons/icon_gesundheit.png",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxdmxfwz004tl907i9zfdknz",
+      "source": "game_asset_studio",
+      "date": "2026-12-07",
+      "sourceUrl": "https://nebulacafe.studio/api/image/cmxdmxfwz004tl907i9zfdknz?i=0",
+      "role": "sprite",
+      "sourceFile": "assets/source/generated/icon_gesundheit.png",
+      "processing": "background_removed_then_normalized",
+      "notes": "Green heart plant-health status icon. Generated as a single icon in a matched four-icon set. Requires visual QA and alpha verification before approval."
+    },
+    {
+      "id": "icon_stress",
+      "file": "assets/ui/icons/icon_stress.png",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxdmxmzg004yl907etifcf8p",
+      "source": "game_asset_studio",
+      "date": "2026-12-07",
+      "sourceUrl": "https://nebulacafe.studio/api/image/cmxdmxmzg004yl907etifcf8p?i=0",
+      "role": "sprite",
+      "sourceFile": "assets/source/generated/icon_stress.png",
+      "processing": "background_removed_then_normalized",
+      "notes": "Orange lightning-bolt plant-stress status icon. Generated as a single icon in a matched four-icon set. Requires visual QA and alpha verification before approval."
+    },
+    {
+      "id": "icon_coins",
+      "file": "assets/ui/icons/icon_coins.png",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxdmxtrq0050l9077mei8hqy",
+      "source": "game_asset_studio",
+      "date": "2026-12-07",
+      "sourceUrl": "https://nebulacafe.studio/api/image/cmxdmxtrq0050l9077mei8hqy?i=0",
+      "role": "sprite",
+      "sourceFile": "assets/source/generated/icon_coins.png",
+      "processing": "background_removed_then_normalized",
+      "notes": "Golden coin status icon with a star symbol. Generated as a single icon in a matched four-icon set. Requires visual QA and alpha verification before approval."
     }
   ],
   "rejected": [
