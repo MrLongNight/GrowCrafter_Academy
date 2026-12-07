@@ -4,10 +4,7 @@ import 'package:material_ui/material_ui.dart';
 /// First screen of the Academy.
 class HomeScreen extends StatelessWidget {
   /// Creates the home screen.
-  const new({
-    required this.onOpenSettings,
-    super.key,
-  });
+  const new({required this.onOpenSettings, super.key});
 
   /// Opens the language and application settings.
   final VoidCallback onOpenSettings;
@@ -27,9 +24,7 @@ class HomeScreen extends StatelessWidget {
           ),
         ],
       ),
-      body: Center(
-        child: Text(localizations.home_screen_active_plants(2)),
-      ),
+      body: Center(child: Text(localizations.home_screen_active_plants(2))),
     );
   }
 }

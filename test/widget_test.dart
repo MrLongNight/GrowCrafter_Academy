@@ -52,11 +52,14 @@ void main() {
     expect(find.byTooltip('Settings'), findsOneWidget);
   });
 
-  test('generates German and English plural messages with placeholders', () async {
-    final german = await AppLocalizations.delegate.load(const Locale('de'));
-    final english = await AppLocalizations.delegate.load(const Locale('en'));
+  test(
+    'generates German and English plural messages with placeholders',
+    () async {
+      final german = await AppLocalizations.delegate.load(const Locale('de'));
+      final english = await AppLocalizations.delegate.load(const Locale('en'));
 
-    expect(german.home_screen_active_plants(2), '2 aktive Pflanzen');
-    expect(english.home_screen_active_plants(2), '2 active plants');
-  });
+      expect(german.home_screen_active_plants(2), '2 aktive Pflanzen');
+      expect(english.home_screen_active_plants(2), '2 active plants');
+    },
+  );
 }

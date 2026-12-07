@@ -25,9 +25,7 @@ class SettingsScreen extends StatelessWidget {
         final localizations = AppLocalizations.of(context)!;
 
         return Scaffold(
-          appBar: AppBar(
-            title: Text(localizations.settings_screen_title),
-          ),
+          appBar: AppBar(title: Text(localizations.settings_screen_title)),
           body: ListView(
             children: [
               Padding(

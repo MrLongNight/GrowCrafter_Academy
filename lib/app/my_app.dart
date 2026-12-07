@@ -15,8 +15,6 @@ class MyApp extends StatefulWidget {
 class _MyAppState extends State<MyApp> {
   final ValueNotifier<Locale?> _selectedLocale = ValueNotifier(null);
 
-
-
   @override
   void dispose() {
     _selectedLocale.dispose();
@@ -63,10 +61,7 @@ class _MyAppState extends State<MyApp> {
   }
 }
 
-Locale _resolveLocale(
-  Locale? systemLocale,
-  Iterable<Locale> supportedLocales,
-) {
+Locale _resolveLocale(Locale? systemLocale, Iterable<Locale> supportedLocales) {
   if (systemLocale != null) {
     for (final supportedLocale in supportedLocales) {
       if (supportedLocale.languageCode == systemLocale.languageCode) {
