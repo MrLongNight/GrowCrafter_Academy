@@ -56,6 +56,11 @@
       "id": "flexschlauch_shop",
       "url": "https://nebulacafe.studio/api/image/cmxdr3nhk0024l908hkxn6udh?i=0&download=1",
       "path": "assets/source/generated/equipment/flexschlauch_shop.png"
+    },
+    {
+      "id": "flexschlauch_ingame",
+      "url": "https://nebulacafe.studio/api/image/cmxdr9cfv0009l20839uvv2bn?i=0&download=1",
+      "path": "assets/source/generated/equipment/flexschlauch_ingame.png"
     }
   ],
   "processing": "assets/processing.json"
