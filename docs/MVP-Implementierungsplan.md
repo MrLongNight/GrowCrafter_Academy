@@ -232,7 +232,7 @@ Stand 07.12.2026 · Phasen M0–M11 · jeder Task ist ein fertiger Prompt für d
 **Fertig wenn:** Tests: gesperrte Kategorie kaufbar? Nein; Katalog-Schema-Test; Preissumme Basis-Setup ≤ `startingMoney`.
 
 ### M7.3 Angebotsrotation und Rabatte (ohne Server)
-**Prompt:** `ShopRotation(seed = realWeekIndex, playerSeed)` bestimmt das Samen-Angebot je Woche deterministisch aus dem Katalog (große Auswahl, wechselnd) und gelegentliche Rabattaktionen (z. B. −15…−30 %, an Tag/Woche gebunden). Kleine, stabile Auswahl für Stecklinge ist vorbereitet (aktiv in F1). Nutze lokale Zeit; bei Zeitmanipulation (rückwärts) bleibt das letzte Angebot.
+**Prompt:** Der MVP-Growshop enthält eine kleine, feste Auswahl der für den vollständigen Spielablauf benötigten Samen und Stecklinge. Keine wöchentlich wechselnde Großauswahl, keine Angebotsrotation und keine Rabattaktionen im MVP. Zusätzliche Sortimente sind nicht erforderlich.
 **Fertig wenn:** Gleiche Woche = gleiches Angebot (Determinismus-Test), unterschiedliche Wochen unterscheiden sich, Rabatte reproduzierbar.
 
 ### M7.4 Kauf, Inventar, Platzierung
@@ -268,7 +268,7 @@ Stand 07.12.2026 · Phasen M0–M11 · jeder Task ist ein fertiger Prompt für d
 **Fertig wenn:** Widget-Tests für Bestehen/Nichtbestehen/Zeitablauf.
 
 ### M8.6 Shop-UI
-**Prompt:** Growshop-Screen: Kategorien (gesperrte mit Hinweis auf den Kursteil), Artikelkarten (Preis in Coins, Spezifikationen, Rabatt-Badge), Kauf-Dialog, Inventar-Ansicht. Keine echten Marken oder Hersteller erforderlich.
+**Prompt:** Growshop-Screen: Kategorien (gesperrte mit Hinweis auf den Kursteil), Artikelkarten (Preis in Coins, erforderliche Spezifikationen), Kauf-Dialog, Inventar-Ansicht. Keine Angebots- oder Rabattmechanik im MVP. Keine echten Marken oder Hersteller erforderlich.
 **Fertig wenn:** Kauf-Flow vollständig, gesperrte Kategorie zeigt „Kursteil X abschließen“.
 
 ### M8.7 Pflanzen- und Zelt-Management
