@@ -10,26 +10,37 @@ from PIL import Image, ImageDraw, ImageFont
 RESAMPLE = Image.Resampling.LANCZOS
 
 def remove_magenta_background(image: Image.Image, options: dict[str, Any] | None = None) -> Image.Image:
-    """Remove edge-connected magenta and magenta-tinted cast shadows, preserving enclosed magenta details."""
+    """Remove edge-connected background by chromaticity, including dimmed shadows."""
     options = options or {}
-    key = tuple(options.get("color", [255, 0, 255]))
-    threshold = int(options.get("shadow_threshold", 8))
-    balance_ratio = float(options.get("channel_balance_ratio", 0.28))
+    key = tuple(options.get("color", [236, 19, 145]))
+    chroma_tolerance = float(options.get("chroma_tolerance", 0.08))
+    edge_tolerance = float(options.get("edge_tolerance", 0.22))
+    min_brightness = int(options.get("min_brightness", 35))
+    key_sum = max(1, sum(key))
+    key_ratio = tuple(channel / key_sum for channel in key)
+
     rgba = image.convert("RGBA")
     rgb = rgba.convert("RGB")
     width, height = rgb.size
     pixels = list(rgb.getdata())
     total = width * height
     candidate = bytearray(total)
-    for i, (r, g, b) in enumerate(pixels):
-        hi, lo = max(r, b), min(r, b)
-        # Magenta remains recognisable under dimmed/shadowed lighting:
-        # red and blue stay close while both remain above green.
-        if lo - g >= threshold and abs(r - b) <= max(24, int(hi * balance_ratio)):
+
+    def chroma_distance(pixel: tuple[int, int, int]) -> float:
+        pixel_sum = sum(pixel)
+        if pixel_sum <= 0:
+            return 1.0
+        return max(abs(pixel[i] / pixel_sum - key_ratio[i]) for i in range(3))
+
+    # Compare normalized channel ratios rather than absolute RGB values.
+    # This still recognises a dimmed version of the same pink backdrop,
+    # which is how cast shadows on a colored background appear.
+    for i, pixel in enumerate(pixels):
+        if sum(pixel) >= min_brightness and chroma_distance(pixel) <= chroma_tolerance:
             candidate[i] = 1
 
     # Flood-fill only candidate pixels connected to the image boundary.
-    # This avoids deleting magenta details fully enclosed by the foreground object.
+    # Enclosed pixels of a similar color remain part of the foreground.
     background = bytearray(total)
     queue = array("I")
     def seed(i: int) -> None:
@@ -57,12 +68,12 @@ def remove_magenta_background(image: Image.Image, options: dict[str, Any] | None
             background[i + width] = 1; queue.append(i + width)
 
     out = list(rgba.getdata())
-    # Remove the keyed background. Decontaminate only the immediate antialiased
-    # edge, not the device interior.
     for i, is_bg in enumerate(background):
         if is_bg:
             r, g, b, _ = out[i]
             out[i] = (r, g, b, 0)
+
+    # Decontaminate the immediate antialiased edge using the sampled key color.
     for y in range(height):
         for x in range(width):
             i = y * width + x
@@ -72,15 +83,16 @@ def remove_magenta_background(image: Image.Image, options: dict[str, Any] | None
                     or y and background[i-width] or y+1 < height and background[i+width]):
                 continue
             r, g, b, a = out[i]
-            magenta_score = max(0, min(r, b) - g)
-            if magenta_score:
-                alpha = max(1, min(255, 255 - magenta_score * 10))
-                # Approximate removal of the magenta spill from the antialiased edge.
+            distance = chroma_distance((r, g, b))
+            if distance < edge_tolerance:
+                alpha = max(1, min(255, round(distance / edge_tolerance * 255)))
                 inv = 255 / alpha
-                nr = max(0, min(255, round((r - key[0] * (1 - alpha/255)) * inv)))
-                ng = max(0, min(255, round((g - key[1] * (1 - alpha/255)) * inv)))
-                nb = max(0, min(255, round((b - key[2] * (1 - alpha/255)) * inv)))
+                blend = 1 - alpha / 255
+                nr = max(0, min(255, round((r - key[0] * blend) * inv)))
+                ng = max(0, min(255, round((g - key[1] * blend) * inv)))
+                nb = max(0, min(255, round((b - key[2] * blend) * inv)))
                 out[i] = (nr, ng, nb, alpha)
+
     result = Image.new("RGBA", (width, height))
     result.putdata(out)
     if result.getchannel("A").getbbox() is None:
