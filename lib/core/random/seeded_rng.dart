@@ -69,11 +69,10 @@ final class SeededRng {
     final oldState = _state;
     _state = (oldState * _multiplier + _increment) & _mask64;
 
-    final shifted = ((((oldState >> 18) ^ oldState) >> 27).toInt()) &
-        0xffffffff;
+    final shifted =
+        ((((oldState >> 18) ^ oldState) >> 27).toInt()) & 0xffffffff;
     final rotation = (oldState >> 59).toInt();
-    return ((shifted >> rotation) |
-            (shifted << ((-rotation) & 31))) &
+    return ((shifted >> rotation) | (shifted << ((-rotation) & 31))) &
         0xffffffff;
   }
 
@@ -87,11 +86,7 @@ final class SeededRng {
   /// JavaScript-safe integer.
   int nextInt(int max) {
     if (max < 1 || max > _maxSafeInteger) {
-      throw ArgumentError.value(
-        max,
-        'max',
-        'Must be a positive safe integer.',
-      );
+      throw ArgumentError.value(max, 'max', 'Must be a positive safe integer.');
     }
 
     final limit = (_twoTo53 ~/ max) * max;
@@ -161,12 +156,7 @@ final class SeededRng {
 
     final childSeed = hash & BigInt.from(_maxSafeInteger);
     final childSequence = (hash >> 1) & _maxSequence;
-    return SeededRng._seeded(
-      childSeed,
-      childSequence,
-      _rootSeed,
-      hash,
-    );
+    return SeededRng._seeded(childSeed, childSequence, _rootSeed, hash);
   }
 
   /// Serializes the complete generator state for exact continuation.
@@ -187,8 +177,7 @@ final class SeededRng {
   /// Unsupported versions, algorithms, or malformed state throw
   /// [FormatException].
   factory SeededRng.fromJson(Map<String, Object?> json) {
-    if (json['algorithm'] != 'pcg32-xsh-rr-64/32' ||
-        json['version'] != 1) {
+    if (json['algorithm'] != 'pcg32-xsh-rr-64/32' || json['version'] != 1) {
       throw const FormatException('Unsupported random generator state.');
     }
 

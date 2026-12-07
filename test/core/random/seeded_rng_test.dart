@@ -6,10 +6,12 @@ void main() {
     test('matches the PCG32 reference sequence for seed 42', () {
       final rng = SeededRng(42);
 
-      expect(
-        List<int>.generate(4, (_) => rng.nextUint32()),
-        <int>[0xa15c02b7, 0x7b47f409, 0xba1d3330, 0x83d2f293],
-      );
+      expect(List<int>.generate(4, (_) => rng.nextUint32()), <int>[
+        0xa15c02b7,
+        0x7b47f409,
+        0xba1d3330,
+        0x83d2f293,
+      ]);
     });
 
     test('equal seeds produce equal sequences', () {
@@ -60,10 +62,7 @@ void main() {
         List<bool>.generate(20, (_) => rng.chance(0)),
         everyElement(false),
       );
-      expect(
-        List<bool>.generate(20, (_) => rng.chance(1)),
-        everyElement(true),
-      );
+      expect(List<bool>.generate(20, (_) => rng.chance(1)), everyElement(true));
       expect(() => rng.chance(-0.1), throwsArgumentError);
       expect(() => rng.chance(1.1), throwsArgumentError);
       expect(() => rng.chance(double.nan), throwsArgumentError);
