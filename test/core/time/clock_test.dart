@@ -12,9 +12,9 @@ void main() {
 
   group('FakeClock', () {
     test('normalizes the initial timestamp to UTC', () {
-      final clock = FakeClock(DateTime(2026, 12, 7, 12));
+      final clock = FakeClock(DateTime.parse('2026-12-07T12:00:00+02:00'));
 
-      expect(clock.nowUtc(), DateTime.utc(2026, 12, 7, 12));
+      expect(clock.nowUtc(), DateTime.utc(2026, 12, 7, 10));
       expect(clock.nowUtc().isUtc, isTrue);
     });
 
