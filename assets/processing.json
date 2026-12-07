@@ -1,8 +1,8 @@
 {
   "assets": [
     {
-      "id": "grow_tent_closed_empty",
-      "source": "assets/source/generated/grow_tent_closed_empty.png",
+      "id": "grow_tent_closed",
+      "source": "assets/source/generated/grow_tent_closed.png",
       "mode": "single",
       "output": "assets/sprites/equipment/growzelt_geschlossen_leer.png",
       "canvas_size": 512,
@@ -10,8 +10,8 @@
       "trim": true
     },
     {
-      "id": "grow_tent_open_empty",
-      "source": "assets/source/generated/grow_tent_open_empty.png",
+      "id": "grow_tent_open",
+      "source": "assets/source/generated/grow_tent_open.png",
       "mode": "single",
       "output": "assets/sprites/equipment/growzelt_offen_leer.png",
       "canvas_size": 512,
