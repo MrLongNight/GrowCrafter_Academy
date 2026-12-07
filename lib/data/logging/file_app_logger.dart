@@ -13,30 +13,34 @@ import 'package:logging/logging.dart' as logging;
 /// Each file is limited to 1 MiB by default.
 class FileAppLogger implements AppLogger {
   /// Creates a file logger using the supplied directory.
-  factory FileAppLogger({
-    required Directory logDirectory,
+  FileAppLogger.new({
+    required this.logDirectory,
     String loggerName = 'GrowCrafterAcademy',
     bool releaseMode = false,
     int maxEntries = 2000,
     int maxFileBytes = 1024 * 1024,
     int maxFiles = 3,
     LogRedactor redactor = redactSensitiveData,
-  }) {
+  }) : _backend = logging.Logger(loggerName)
+         ..level = releaseMode ? logging.Level.INFO : logging.Level.ALL,
+       _maxEntries = maxEntries,
+       _maxFileBytes = maxFileBytes,
+       _maxFiles = maxFiles {
     if (maxEntries < 1) {
       throw ArgumentError.value(maxEntries, 'maxEntries', 'Must be positive.');
     }
     if (maxFileBytes < 1) {
-      throw ArgumentError.value(maxFileBytes, 'maxFileBytes', 'Must be positive.');
+      throw ArgumentError.value(
+        maxFileBytes,
+        'maxFileBytes',
+        'Must be positive.',
+      );
     }
     if (maxFiles < 1) {
       throw ArgumentError.value(maxFiles, 'maxFiles', 'Must be positive.');
     }
 
-    final backend = logging.Logger(loggerName)
-      ..level = releaseMode ? logging.Level.INFO : logging.Level.ALL;
-
-    late final FileAppLogger instance;
-    final subscription = backend.onRecord.listen((record) {
+    _subscription = _backend.onRecord.listen((record) {
       final buffer = StringBuffer()
         ..write(record.time.toUtc().toIso8601String())
         ..write(' ')
@@ -55,43 +59,19 @@ class FileAppLogger implements AppLogger {
           ..write(record.stackTrace);
       }
 
-      instance._acceptRecord(redactor(buffer.toString()));
+      _acceptRecord(redactor(buffer.toString()));
     });
-
-    instance = FileAppLogger._(
-      directory: logDirectory,
-      backend: backend,
-      subscription: subscription,
-      maxEntries: maxEntries,
-      maxFileBytes: maxFileBytes,
-      maxFiles: maxFiles,
-    );
-    return instance;
   }
-
-  FileAppLogger._({
-    required Directory directory,
-    required logging.Logger backend,
-    required StreamSubscription<logging.LogRecord> subscription,
-    required int maxEntries,
-    required int maxFileBytes,
-    required int maxFiles,
-  }) : logDirectory = directory,
-       _backend = backend,
-       _subscription = subscription,
-       _maxEntries = maxEntries,
-       _maxFileBytes = maxFileBytes,
-       _maxFiles = maxFiles;
 
   /// Directory containing the active and rotated log files.
   final Directory logDirectory;
 
   final logging.Logger _backend;
-  final StreamSubscription<logging.LogRecord> _subscription;
   final int _maxEntries;
   final int _maxFileBytes;
   final int _maxFiles;
   final Queue<String> _entries = Queue<String>();
+  late final StreamSubscription<logging.LogRecord> _subscription;
 
   Future<void> _pendingWrites = Future<void>.value();
   Object? _lastWriteError;
@@ -102,26 +82,70 @@ class FileAppLogger implements AppLogger {
 
   /// The active log file.
   File get activeLogFile =>
-      File(logDirectory.path + Platform.pathSeparator + 'app.log');
+      File(logDirectory.uri.resolve('app.log').toFilePath());
 
   @override
-  void debug(String message, {required String tag, Object? error, StackTrace? stackTrace}) {
-    _record(logging.Level.FINE, message, tag: tag, error: error, stackTrace: stackTrace);
+  void debug(
+    String message, {
+    required String tag,
+    Object? error,
+    StackTrace? stackTrace,
+  }) {
+    _record(
+      logging.Level.FINE,
+      message,
+      tag: tag,
+      error: error,
+      stackTrace: stackTrace,
+    );
   }
 
   @override
-  void info(String message, {required String tag, Object? error, StackTrace? stackTrace}) {
-    _record(logging.Level.INFO, message, tag: tag, error: error, stackTrace: stackTrace);
+  void info(
+    String message, {
+    required String tag,
+    Object? error,
+    StackTrace? stackTrace,
+  }) {
+    _record(
+      logging.Level.INFO,
+      message,
+      tag: tag,
+      error: error,
+      stackTrace: stackTrace,
+    );
   }
 
   @override
-  void warning(String message, {required String tag, Object? error, StackTrace? stackTrace}) {
-    _record(logging.Level.WARNING, message, tag: tag, error: error, stackTrace: stackTrace);
+  void warning(
+    String message, {
+    required String tag,
+    Object? error,
+    StackTrace? stackTrace,
+  }) {
+    _record(
+      logging.Level.WARNING,
+      message,
+      tag: tag,
+      error: error,
+      stackTrace: stackTrace,
+    );
   }
 
   @override
-  void error(String message, {required String tag, Object? error, StackTrace? stackTrace}) {
-    _record(logging.Level.SEVERE, message, tag: tag, error: error, stackTrace: stackTrace);
+  void error(
+    String message, {
+    required String tag,
+    Object? error,
+    StackTrace? stackTrace,
+  }) {
+    _record(
+      logging.Level.SEVERE,
+      message,
+      tag: tag,
+      error: error,
+      stackTrace: stackTrace,
+    );
   }
 
   /// Waits until all queued records have been written.
@@ -137,12 +161,14 @@ class FileAppLogger implements AppLogger {
   }
 
   /// Returns the active log file after pending records are written.
+  ///
+  /// The returned file can be handed to the platform share sheet.
   Future<File> exportLogFile() async {
     await flush();
     await logDirectory.create(recursive: true);
     final file = activeLogFile;
-    if (!await file.exists()) {
-      await file.create(recursive: true);
+    if (!file.existsSync()) {
+      file.createSync(recursive: true);
     }
     return file;
   }
@@ -192,32 +218,39 @@ class FileAppLogger implements AppLogger {
     final data = utf8.encode('$entry\n');
     final activeFile = activeLogFile;
 
-    if (await activeFile.exists()) {
-      final currentLength = await activeFile.length();
+    if (activeFile.existsSync()) {
+      final currentLength = activeFile.lengthSync();
       if (currentLength > 0 && currentLength + data.length > _maxFileBytes) {
-        await _rotateFiles();
+        _rotateFiles();
       }
     }
 
-    await activeLogFile.writeAsBytes(data, mode: FileMode.append, flush: true);
+    await activeLogFile.writeAsBytes(
+      data,
+      mode: FileMode.append,
+      flush: true,
+    );
   }
 
-  Future<void> _rotateFiles() async {
+  void _rotateFiles() {
     for (var index = _maxFiles - 1; index >= 1; index--) {
-      final source = index == 1 ? activeLogFile : _backupFile(index - 1);
+      final source = index == 1
+          ? activeLogFile
+          : _backupFile(index - 1);
       final destination = _backupFile(index);
-      if (await destination.exists()) {
-        await destination.delete();
+
+      if (destination.existsSync()) {
+        destination.deleteSync();
       }
-      if (await source.exists()) {
-        await source.rename(destination.path);
+      if (source.existsSync()) {
+        source.renameSync(destination.path);
       }
     }
-    if (_maxFiles == 1 && await activeLogFile.exists()) {
-      await activeLogFile.delete();
+    if (_maxFiles == 1 && activeLogFile.existsSync()) {
+      activeLogFile.deleteSync();
     }
   }
 
   File _backupFile(int index) =>
-      File(logDirectory.path + Platform.pathSeparator + 'app.' + index.toString() + '.log');
+      File(logDirectory.uri.resolve('app.$index.log').toFilePath());
 }

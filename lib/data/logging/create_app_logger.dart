@@ -1,10 +1,9 @@
 import 'dart:io';
 
 import 'package:flutter/foundation.dart' show kReleaseMode;
-import 'package:path_provider/path_provider.dart';
-
 import 'package:growcrafter_academy/data/logging/file_app_logger.dart';
 import 'package:growcrafter_academy/data/logging/log_redactor.dart';
+import 'package:path_provider/path_provider.dart';
 
 /// Creates the production logger below the application support directory.
 Future<FileAppLogger> createAppLogger({
@@ -13,9 +12,9 @@ Future<FileAppLogger> createAppLogger({
 }) async {
   final supportDirectory = await getApplicationSupportDirectory();
   final logDirectory = Directory(
-    supportDirectory.path + Platform.pathSeparator + 'logs',
+    supportDirectory.uri.resolve('logs').toFilePath(),
   );
-  return FileAppLogger(
+  return FileAppLogger.new(
     logDirectory: logDirectory,
     releaseMode: releaseMode,
     redactor: redactor,
