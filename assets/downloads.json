@@ -33,6 +33,6 @@
       "path": "assets/source/generated/game_status_icon_master_sheet.png"
     }
   ],
-  "importBatch": "edge-only-background-and-shared-plant-scale-r3",
+  "importBatch": "edge-plus-rectangular-card-background-r4",
   "processing": "assets/processing.json"
 }
