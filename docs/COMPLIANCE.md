@@ -52,7 +52,7 @@ Status: KCanG und MedCanG sind seit Juni 2024 unverändert. Die Evaluation läuf
 
 ## 4. Namen, Marken, Urheberrecht
 
-- **App-Name/Package:** Kein „Weed“, „420“, „Cannabis“, „Kush“ im App-Namen, Package-Namen oder Icon. Neutral („Grow Academy“ o. Ä.), vor Release Markenrecherche (DPMA/EUIPO).
+- **App-Name/Package:** Kein „Weed“, „420“, „Cannabis“, „Kush“ im App-Namen, Package-Namen oder Icon. Neutral („GrowCrafter Academy“), vor Release Markenrecherche (DPMA/EUIPO).
 - **Samenbanken:** ausschließlich fiktive Namen und Logos. **Hardware:** fiktive Hersteller.
 - **Echte Sortennamen:** Viele klassische Namen sind frei nutzbar, einige sind Marken (z. B. Gorilla Glue/GG4, Girl Scout Cookies, Zkittlez, Runtz; Liste ist beispielhaft, nicht vollständig). → `assets/data/strains.json` führt pro Sorte `status` (`approved/pending/rejected`) und `reviewNote`. Beim Start nur Sorten, die ohne Bedenken sind; Rest mit Phantasienamen. Personennamen (z. B. Sorten, die nach realen Personen benannt sind) ebenfalls prüfen.
 - **Easter Eggs „Weedify“/„GrowTube“:** Parodie-Namen als reiner Bildinhalt sind meist unkritisch, bleiben aber ein Restrisiko (Markenrecht, Store-Review „Impersonation“). Regeln: keine Logos/Farbschemata der Originale, Namen nur im Spiel (nicht in Store-Text, Package, Code-Bezeichnern), zentral austauschbar. Empfehlung: neutrale Arbeitsnamen im Code (`video_platform`, `podcast_player`), Anzeigenamen in `brand_registry.json`.
