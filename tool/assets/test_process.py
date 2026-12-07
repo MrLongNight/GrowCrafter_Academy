@@ -72,6 +72,8 @@ class ChromaKeyTests(unittest.TestCase):
             output=Image.open(root/"out.png").convert("RGBA")
             self.assertEqual(output.getpixel((0,0))[3],0)
             self.assertGreater(output.getchannel("A").getbbox()[2],0)
+            # The downloaded master remains an untouched opaque source archive.
+            self.assertEqual(Image.open(source).convert("RGBA").getchannel("A").getextrema(),(255,255))
 
 class PipelineIntegrationTests(unittest.TestCase):
     def test_opaque_source_is_rejected_before_outputs_are_written(self):
