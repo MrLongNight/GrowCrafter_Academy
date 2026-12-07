@@ -46,6 +46,26 @@
       "id": "icon_temperatur",
       "url": "https://nebulacafe.studio/api/image/cmxdmvqdk000kl308a4e6jj8g?i=0&download=1",
       "path": "assets/source/generated/icon_temperatur.png"
+    },
+    {
+      "id": "icon_luftfeuchte",
+      "url": "https://nebulacafe.studio/api/image/cmxdmx9bw004rl9072kwisz49?i=0&download=1",
+      "path": "assets/source/generated/icon_luftfeuchte.png"
+    },
+    {
+      "id": "icon_gesundheit",
+      "url": "https://nebulacafe.studio/api/image/cmxdmxfwz004tl907i9zfdknz?i=0&download=1",
+      "path": "assets/source/generated/icon_gesundheit.png"
+    },
+    {
+      "id": "icon_stress",
+      "url": "https://nebulacafe.studio/api/image/cmxdmxmzg004yl907etifcf8p?i=0&download=1",
+      "path": "assets/source/generated/icon_stress.png"
+    },
+    {
+      "id": "icon_coins",
+      "url": "https://nebulacafe.studio/api/image/cmxdmxtrq0050l9077mei8hqy?i=0&download=1",
+      "path": "assets/source/generated/icon_coins.png"
     }
   ],
   "processing": "assets/processing.json"
