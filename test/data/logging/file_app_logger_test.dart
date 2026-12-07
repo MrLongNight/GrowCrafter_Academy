@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:ui' show PlatformDispatcher;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/app/global_error_handlers.dart';
@@ -29,7 +30,7 @@ void main() {
   }) {
     logger = FileAppLogger(
       logDirectory: Directory(
-        temporaryDirectory.path + Platform.pathSeparator + 'logs',
+        temporaryDirectory.uri.resolve('logs').toFilePath(),
       ),
       loggerName: 'GrowCrafterAcademyTest',
       releaseMode: releaseMode,
@@ -76,12 +77,11 @@ void main() {
   });
 
   test('redacts email addresses and phone numbers before buffering', () async {
-    final log = createLogger();
-
-    log.info(
-      'contact alice@example.com or +49 170 1234567',
-      tag: 'privacy',
-    );
+    final log = createLogger()
+      ..info(
+        'contact alice@example.com or +49 170 1234567',
+        tag: 'privacy',
+      );
 
     final entry = log.recentEntries.single;
     expect(entry, contains('[REDACTED_EMAIL]'));
@@ -91,29 +91,26 @@ void main() {
   });
 
   test('release mode filters debug entries but retains info', () async {
-    final log = createLogger(releaseMode: true);
-
-    log.debug('debug-only', tag: 'level');
-    log.info('release-info', tag: 'level');
+    final log = createLogger(releaseMode: true)
+      ..debug('debug-only', tag: 'level')
+      ..info('release-info', tag: 'level');
 
     expect(log.recentEntries, hasLength(1));
     expect(log.recentEntries.single, contains('release-info'));
   });
 
   test('exports the active file after all pending writes complete', () async {
-    final log = createLogger();
-
-    log.info('exportable entry', tag: 'export');
+    final log = createLogger()..info('exportable entry', tag: 'export');
     final file = await log.exportLogFile();
 
-    expect(await file.exists(), isTrue);
-    expect(await file.readAsString(), contains('exportable entry'));
+    expect(file.existsSync(), isTrue);
+    expect(file.readAsStringSync(), contains('exportable entry'));
   });
 
   test('captures a forced Flutter framework error', () async {
     final log = createLogger();
     final registration = registerGlobalErrorHandlers(log);
-    addTearDown(registration.dispose);
+    addTearDown(registration);
 
     FlutterError.onError?.call(
       FlutterErrorDetails(
@@ -129,10 +126,30 @@ void main() {
     );
   });
 
+  test('captures an uncaught asynchronous platform error', () async {
+    final log = createLogger();
+    final restoreHandlers = registerGlobalErrorHandlers(log);
+    addTearDown(restoreHandlers);
+
+    final handled = PlatformDispatcher.instance.onError!(
+      StateError('forced asynchronous failure'),
+      StackTrace.current,
+    );
+    await log.flush();
+
+    expect(handled, isTrue);
+    expect(
+      log.recentEntries.any(
+        (entry) => entry.contains('forced asynchronous failure'),
+      ),
+      isTrue,
+    );
+  });
+
   test('supports a custom redaction hook', () async {
     final log = FileAppLogger(
       logDirectory: Directory(
-        temporaryDirectory.path + Platform.pathSeparator + 'custom',
+        temporaryDirectory.uri.resolve('custom').toFilePath(),
       ),
       loggerName: 'GrowCrafterAcademyCustomRedactorTest',
       redactor: (value) => value.replaceAll('SECRET', '[MASKED]'),

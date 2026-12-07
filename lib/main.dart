@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:growcrafter_academy/app/global_error_handlers.dart';
 import 'package:growcrafter_academy/app/my_app.dart';
 import 'package:growcrafter_academy/core/services/app_logger.dart';
