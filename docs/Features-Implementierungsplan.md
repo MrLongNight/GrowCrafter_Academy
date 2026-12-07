@@ -1,6 +1,6 @@
 # Features-Implementierungsplan (nach dem MVP)
 
-Stand 07.12.2026 · Phasen F1–F16 · gleiche Regeln wie im MVP-Plan: Pflichtlektüre aus `agents.md` §2, Goldene Regeln, Definition of Done, Commit-Schema `[F2] F2.3: …`.
+Stand 07.12.2026 · Phasen F1–F16 · gleiche Regeln wie im MVP-Plan: Pflichtlektüre aus `agents.md` §2, Goldene Regeln, Definition of Done und verbindlicher Git-Workflow aus `agents.md` §2.1. Ausschließlich direkt auf `main` arbeiten, committen und pushen; keine Branches und keine Pull Requests.
 
 **Voraussetzung für alle Phasen:** MVP (M0–M11) abgeschlossen und im Beta-Test bestätigt.
 **Empfohlene Reihenfolge:** F2 → F1 → F8 → F3 → F7 → F4 → F5 → F6 → F10 → F9 → F11 → F12 → F13 → F14 → F15 → F16 (F2 früh, damit die Einnahmen-Seite und der Store-Check getestet werden).
