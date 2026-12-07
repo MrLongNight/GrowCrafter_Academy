@@ -58,21 +58,6 @@
       "processing": "source_only_requires_alpha"
     },
     {
-      "id": "grow_supplies_master_sheet",
-      "file": "assets/source/generated/grow_supplies_master_sheet.png",
-      "phase": "MVP",
-      "status": "draft",
-      "promptId": "cmxcwf9z0002gjw07ph4o1sof",
-      "source": "chatgpt",
-      "date": "2026-12-07",
-      "sourceUrl": "https://nebulacafe.studio/api/image/cmxcwf9z0002gjw07ph4o1sof?i=0",
-      "transferStatus": "in_repo",
-      "notes": "Nine separate generic grow-supply and harvest-object concepts.",
-      "role": "source_sheet",
-      "sourceFile": "assets/source/generated/grow_supplies_master_sheet.png",
-      "processing": "source_only_requires_alpha"
-    },
-    {
       "id": "game_status_icon_master_sheet",
       "file": "assets/source/generated/game_status_icon_master_sheet.png",
       "phase": "MVP",
