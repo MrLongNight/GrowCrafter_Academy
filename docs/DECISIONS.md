@@ -13,6 +13,7 @@
 | D-009 | 2026-12-07 | Rewarded Ads | 10 Coins pro Video; gemeinsames Tageslimit 5 inkl. Boost-Videos | In M7/F2 konfigurieren | TBD nach Playtest |
 | D-010 | 2026-12-07 | UI-Material-Paket | `material_ui` 1.12.0 fuer Flutter 3.50+ | Ersetzt das ab Flutter 3.50 deprecierte `flutter/material.dart` | fest |
 | D-011 | 2026-12-07 | Android SDK-Level | `compileSdk` und `targetSdk` auf API 36; `minSdk` folgt dem Flutter-SDK-Default | Google Play verlangt fuer neue Apps und Updates seit 31.08.2026 mindestens Android 16 / API 36; bei kuenftigen Policy-Aenderungen erneut pruefen. Quelle: https://developer.android.com/google/play/requirements/target-sdk | fest |
+| D-012 | 2026-12-07 | Lokalisierung | `gen_l10n` mit ARB-Dateien `app_de.arb` und `app_en.arb`; Schlüssel `feature_screen_element`; Fallback Deutsch, unterstützte Systemsprache sonst bevorzugt; Laufzeitwahl in Einstellungen | `intl` 0.20.3 direkt gebunden; die Auswahl bleibt bis M1.3 im Arbeitsspeicher und wird danach mit den Spieleinstellungen persistiert. `material_ui`-Delegates werden explizit eingebunden, statt die von Flutter 3.50 generierten `flutter_localizations`-Delegates zu verwenden. Quelle: https://docs.flutter.dev/ui/internationalization | fest |
 
 ## Open TBD
 

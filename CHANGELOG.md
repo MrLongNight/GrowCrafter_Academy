@@ -10,3 +10,5 @@ All notable changes to this project will be documented in this file.
 - [M0.1] Projektstruktur, Portrait-Dokumentation und Android API 36 vorbereitet.
 - [M0.2] CI um Formatierung, Analyse, Tests mit Coverage, Core-Coverage-Gate und PR-DoD ergänzt.
 - [M0.3] Guardrail-CLI mit Negativtests für Architektur-, Wortwahl-, l10n-, Asset- und RNG-Regeln ergänzt.
+- [M0.4] DE/EN-gen_l10n mit App-ARB-Dateien, Plural-/Platzhalterbeispiel und sofortiger Sprachwahl in den Einstellungen ergänzt.
+- [M0.4] L10n-Schlüsselkonvention `feature_screen_element` und Material-UI-Delegates dokumentiert.

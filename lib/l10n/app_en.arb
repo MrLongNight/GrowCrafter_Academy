@@ -1,0 +1,23 @@
+{
+  "@@locale": "en",
+  "app_shell_title": "GrowCrafter Academy",
+  "@app_shell_title": {
+    "description": "App name shown in the main app bar."
+  },
+  "home_screen_settings_action": "Settings",
+  "home_screen_active_plants": "{count, plural, =0{No active plants} one{{count} active plant} other{{count} active plants}}",
+  "@home_screen_active_plants": {
+    "description": "Count of active plant slots shown on the home screen.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "settings_screen_title": "Settings",
+  "settings_screen_language_label": "Language",
+  "settings_screen_language_system": "System default",
+  "settings_screen_language_german": "German",
+  "settings_screen_language_english": "English"
+}
