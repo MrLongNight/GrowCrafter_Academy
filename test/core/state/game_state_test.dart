@@ -86,16 +86,12 @@ void main() {
         () => state.settings['language'] = 'en',
         throwsUnsupportedError,
       );
-      final appearance =
-          state.player['appearance']! as Map<String, Object?>;
+      final appearance = state.player['appearance']! as Map<String, Object?>;
       expect(
         () => appearance.addAll(<String, Object?>{'hair': 'long'}),
         throwsUnsupportedError,
       );
-      expect(
-        () => state.inventory.add('item'),
-        throwsUnsupportedError,
-      );
+      expect(() => state.inventory.add('item'), throwsUnsupportedError);
     });
 
     test('toJson returns independent mutable collections', () {
