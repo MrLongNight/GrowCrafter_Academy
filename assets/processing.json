@@ -276,6 +276,82 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35
       }
+    },
+    {
+      "id": "icon_pruefung",
+      "source": "assets/source/generated/icon_pruefung.png",
+      "mode": "single",
+      "output": "assets/ui/icons/icon_pruefung.png",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "background_removal": {
+        "color": [
+          236,
+          19,
+          145
+        ],
+        "chroma_tolerance": 0.08,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35
+      }
+    },
+    {
+      "id": "icon_tagebuch",
+      "source": "assets/source/generated/icon_tagebuch.png",
+      "mode": "single",
+      "output": "assets/ui/icons/icon_tagebuch.png",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "background_removal": {
+        "color": [
+          236,
+          19,
+          145
+        ],
+        "chroma_tolerance": 0.08,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35
+      }
+    },
+    {
+      "id": "icon_stern_voll",
+      "source": "assets/source/generated/icon_stern_voll.png",
+      "mode": "single",
+      "output": "assets/ui/icons/icon_stern_voll.png",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "background_removal": {
+        "color": [
+          236,
+          19,
+          145
+        ],
+        "chroma_tolerance": 0.08,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35
+      }
+    },
+    {
+      "id": "icon_stern_leer",
+      "source": "assets/source/generated/icon_stern_leer.png",
+      "mode": "single",
+      "output": "assets/ui/icons/icon_stern_leer.png",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "background_removal": {
+        "color": [
+          236,
+          19,
+          145
+        ],
+        "chroma_tolerance": 0.08,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35
+      }
     }
   ]
 }
