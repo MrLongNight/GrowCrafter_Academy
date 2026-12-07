@@ -7,8 +7,8 @@ void main() {
   testWidgets('falls back to German when the system locale is unsupported', (
     tester,
   ) async {
-    tester.binding.platformDispatcher.localeTestValue = const Locale('fr');
-    addTearDown(tester.binding.platformDispatcher.clearLocaleTestValue);
+    tester.binding.platformDispatcher.localesTestValue = const [Locale('fr')];
+    addTearDown(tester.binding.platformDispatcher.clearLocalesTestValue);
 
     await tester.pumpWidget(const MyApp());
     await tester.pumpAndSettle();
@@ -20,8 +20,8 @@ void main() {
   testWidgets('follows the system locale and switches language at runtime', (
     tester,
   ) async {
-    tester.binding.platformDispatcher.localeTestValue = const Locale('de');
-    addTearDown(tester.binding.platformDispatcher.clearLocaleTestValue);
+    tester.binding.platformDispatcher.localesTestValue = const [Locale('de')];
+    addTearDown(tester.binding.platformDispatcher.clearLocalesTestValue);
 
     await tester.pumpWidget(const MyApp());
     await tester.pumpAndSettle();
