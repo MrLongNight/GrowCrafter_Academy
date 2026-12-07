@@ -30,10 +30,9 @@ void main() {
     final trigger = DebouncedSaveTrigger(
       repository: repository,
       debounceDuration: const Duration(milliseconds: 10),
-    );
-
-    trigger.schedule(createState(1));
-    trigger.schedule(createState(2));
+    )
+      ..schedule(createState(1))
+      ..schedule(createState(2));
     await Future<void>.delayed(const Duration(milliseconds: 30));
 
     expect((await repository.load())?.toJson(), createState(2).toJson());
@@ -44,9 +43,7 @@ void main() {
     final trigger = DebouncedSaveTrigger(
       repository: repository,
       debounceDuration: const Duration(milliseconds: 20),
-    );
-
-    trigger.schedule(createState(1));
+    )..schedule(createState(1));
     await trigger.saveImmediately(createState(2));
     await Future<void>.delayed(const Duration(milliseconds: 40));
 
@@ -58,9 +55,7 @@ void main() {
     final trigger = DebouncedSaveTrigger(
       repository: repository,
       debounceDuration: const Duration(seconds: 1),
-    );
-
-    trigger.schedule(createState(3));
+    )..schedule(createState(3));
     await trigger.dispose();
 
     expect((await repository.load())?.toJson(), createState(3).toJson());

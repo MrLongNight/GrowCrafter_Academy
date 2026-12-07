@@ -18,7 +18,7 @@ abstract interface class SaveTrigger {
 /// Debounces foreground saves and serializes all writes through one queue.
 final class DebouncedSaveTrigger implements SaveTrigger {
   /// Creates a trigger with a 60-second foreground debounce by default.
-  DebouncedSaveTrigger({
+  new({
     required this.repository,
     this.debounceDuration = const Duration(seconds: 60),
   });
@@ -81,7 +81,7 @@ final class DebouncedSaveTrigger implements SaveTrigger {
 
   Future<void> _persist(GameState state) {
     final write = _writeQueue.then((_) => repository.save(state));
-    _writeQueue = write.catchError((Object _, StackTrace __) {});
+    _writeQueue = write.catchError((Object _, StackTrace _) {});
     return write;
   }
 }
