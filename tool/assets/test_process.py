@@ -39,6 +39,21 @@ class TransparencyPreservationTests(unittest.TestCase):
         self.assertAlmostEqual(heights[1]/heights[0],2.0,delta=0.15)
     def test_rejects_fully_transparent_sprite(self):
         with self.assertRaises(ValueError): normalize_sprite(Image.new("RGBA",(10,10),(0,0,0,0)),64)
+    def test_content_scale_reduces_visible_sprite_without_changing_canvas(self):
+        image=Image.new("RGBA",(100,100),(0,0,0,0))
+        ImageDraw.Draw(image).rectangle((10,10,89,89),fill=(20,150,30,255))
+        normal=normalize_sprite(image,128,8)
+        reduced=normalize_sprite(image,128,8,content_scale=0.7)
+        self.assertEqual(reduced.size,(128,128))
+        normal_box=normal.getchannel("A").getbbox()
+        reduced_box=reduced.getchannel("A").getbbox()
+        self.assertLess(reduced_box[2]-reduced_box[0],normal_box[2]-normal_box[0])
+        self.assertLess(reduced_box[3]-reduced_box[1],normal_box[3]-normal_box[1])
+    def test_content_scale_rejects_invalid_values(self):
+        image=Image.new("RGBA",(10,10),(255,0,0,255))
+        for value in (0,-0.1,1.01):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                normalize_sprite(image,64,content_scale=value)
 
 class ChromaKeyTests(unittest.TestCase):
     def test_removes_magenta_background_and_connected_shadow_but_preserves_enclosed_magenta_detail(self):
