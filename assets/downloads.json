@@ -21,6 +21,11 @@
       "id": "game_status_icon_master_sheet",
       "url": "https://nebulacafe.studio/api/image/cmxcwfh02002ljw07py5ne4ci?download=1",
       "path": "assets/source/generated/game_status_icon_master_sheet.png"
+    },
+    {
+      "id": "thermo_hygrometer_background_removal_test",
+      "url": "https://nebulacafe.studio/api/image/cmxdilwbw001il508vb4qzyje?i=0&download=1",
+      "path": "assets/source/generated/thermo_hygrometer_background_removal_test.png"
     }
   ],
   "processing": "assets/processing.json"
