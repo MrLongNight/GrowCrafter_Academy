@@ -66,6 +66,26 @@
       "id": "icon_coins",
       "url": "https://nebulacafe.studio/api/image/cmxdmxtrq0050l9077mei8hqy?i=0&download=1",
       "path": "assets/source/generated/icon_coins.png"
+    },
+    {
+      "id": "icon_pruefung",
+      "url": "https://nebulacafe.studio/api/image/cmxdmz2sd005dl907mcqh9gyx?i=0&download=1",
+      "path": "assets/source/generated/icon_pruefung.png"
+    },
+    {
+      "id": "icon_tagebuch",
+      "url": "https://nebulacafe.studio/api/image/cmxdmz97z005fl9078n9eigsw?i=0&download=1",
+      "path": "assets/source/generated/icon_tagebuch.png"
+    },
+    {
+      "id": "icon_stern_voll",
+      "url": "https://nebulacafe.studio/api/image/cmxdmzfoc005hl90763uquujl?i=0&download=1",
+      "path": "assets/source/generated/icon_stern_voll.png"
+    },
+    {
+      "id": "icon_stern_leer",
+      "url": "https://nebulacafe.studio/api/image/cmxdmzmpc005jl907s55i3vdg?i=0&download=1",
+      "path": "assets/source/generated/icon_stern_leer.png"
     }
   ],
   "processing": "assets/processing.json"
