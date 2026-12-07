@@ -143,18 +143,18 @@ void main() {
     test(
       'loads the frozen v1 JSON fixture and migrates it to v2',
       () async {
-      final fixture = await File(
-        'test/fixtures/save/v1.json',
-      ).readAsString();
-      final source = jsonDecode(fixture) as Map<String, Object?>;
+        final fixture = await File(
+          'test/fixtures/save/v1.json',
+        ).readAsString();
+        final source = jsonDecode(fixture) as Map<String, Object?>;
 
-      final migrated = SaveMigrator.migrate(source);
-      final state = GameState.fromJson(source);
+        final migrated = SaveMigrator.migrate(source);
+        final state = GameState.fromJson(source);
 
-      expect(migrated['schemaVersion'], 2);
-      expect(migrated['progress'], <String, Object?>{'xp': 0});
-      expect(state.schemaVersion, 2);
-      expect(state.progress['xp'], 0);
+        expect(migrated['schemaVersion'], 2);
+        expect(migrated['progress'], <String, Object?>{'xp': 0});
+        expect(state.schemaVersion, 2);
+        expect(state.progress['xp'], 0);
         expect(state.wallet['coins'], 500);
       },
     );
