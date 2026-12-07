@@ -1,7 +1,7 @@
 /// Base type for typed game events consumed by the application layer.
 sealed class GameEvent {
   /// Creates a game event.
-  const();
+  const new();
 }
 
 /// Emitted when a corrupted primary save is recovered from its backup.
