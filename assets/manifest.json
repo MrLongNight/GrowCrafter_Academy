@@ -86,21 +86,6 @@
       "role": "sprite",
       "sourceFile": "assets/source/generated/equipment/led_lampe_shop_candidate.png",
       "processing": "background_removed_then_cropped_and_normalized"
-    },
-    {
-      "id": "led_lampe_ingame_off_candidate",
-      "file": "assets/source/generated/equipment/led_lampe_ingame_off_candidate.png",
-      "phase": "MVP",
-      "status": "draft",
-      "promptId": "cmxdprhyp000tjr08m2m4mmst",
-      "source": "game_asset_studio",
-      "date": "2026-12-07",
-      "sourceUrl": "https://nebulacafe.studio/api/image/cmxdprhyp000tjr08m2m4mmst?i=0",
-      "transferStatus": "pending",
-      "notes": "Separat montierte In-Game-Ansicht der LED-Lampe, OFF-Zustand. Noch nicht freigegeben; Außenschatten und Transparenz müssen im CI-Artefakt visuell geprüft werden.",
-      "role": "source_image",
-      "sourceFile": "assets/source/generated/equipment/led_lampe_ingame_off_candidate.png",
-      "processing": "pending_visual_qa"
     }
   ],
   "rejected": [
@@ -132,6 +117,13 @@
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxcwf32g002ejw079p0vxv7x?i=0",
       "status": "rejected",
       "reason": "Vom Nutzer verworfen: alle neun Objekte zeigen unerwünschte Außenschatten; Schatten sind nicht zuverlässig entfernbar. Nicht importieren oder weiterverarbeiten."
+    },
+    {
+      "id": "led_lampe_ingame_off_candidate",
+      "promptId": "cmxdprhyp000tjr08m2m4mmst",
+      "sourceUrl": "https://nebulacafe.studio/api/image/cmxdprhyp000tjr08m2m4mmst?i=0",
+      "status": "rejected",
+      "reason": "Vom Nutzer freigegebene Shop-Ansicht wurde nahezu unverändert wiederholt; keine eigenständige montierte In-Game-Perspektive. Nicht importieren."
     }
   ]
 }
