@@ -2,9 +2,11 @@
 
 ## Version 2
 
-The persisted save is a UTF-8 JSON object. Timestamps are ISO-8601 UTC strings.
-The current schema version is `2`; unsupported future versions are rejected
-rather than silently rewritten.
+The persisted save is a UTF-8 JSON envelope containing `formatVersion`, a
+32-bit FNV-1a `checksum`, and the complete state in `payload`. The checksum is
+for accidental-corruption detection, not cryptographic authenticity. Timestamps
+inside the payload are ISO-8601 UTC strings. The current schema version is `2`;
+unsupported future versions are rejected rather than silently rewritten.
 
 | Field | Type | Purpose |
 |---|---|---|
@@ -27,7 +29,7 @@ dedicated domain models are introduced by the corresponding later MVP tasks.
 Unknown optional fields are tolerated during loading. Known fields with invalid
 types, invalid timestamps or an invalid RNG state fail with `FormatException`.
 
-## Migration history
+## File envelope\n\n`SaveRepository` writes a temporary file and flushes it before replacing the active save. The previous valid file is retained as `save.json.bak`. Loading validates the checksum and state schema; if the active file is invalid, the repository attempts recovery from the backup. Export copies the validated persisted envelope; import accepts either the envelope or a raw state JSON object and validates it before saving.\n\n## Migration history
 
 - **v1 → v2:** Adds the `progress` object with `xp: 0` when absent and updates
   `schemaVersion` to `2`. Existing and unknown fields are preserved.
