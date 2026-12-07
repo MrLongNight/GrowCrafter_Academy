@@ -35,7 +35,7 @@ NO watermark, NO signature. Side view or slight 3/4 view, consistent camera angl
 
 1. **Ein Projekt, ein Stil.** Lege in ChatGPT ein „Projekt“ (oder eine feste Konversation) an und hinterlege die Stilbibel als Anweisung. Beginne jede Session mit dem Hochladen von 1–2 freigegebenen Referenzbildern („Master Sheets“).
 2. **Master Sheets zuerst.** Erzeuge je Kategorie zuerst ein *Master Sheet* (z. B. Pflanze Phase „veg2 gesund“, Zelt, Charakter-Referenz) und gib es frei. Alle weiteren Bilder werden **aus dem Master abgeleitet** („Use the attached image as exact style and proportion reference“).
-3. **Einzelassets als Standard.** Große, komplexe und charakterkritische Assets immer einzeln generieren. Mittlere, eng zusammengehörige Motive höchstens zu zweit. Nur sehr kleine, einfache und stilistisch zusammengehörige Icons/Gegenstände dürfen zu zweit oder zu viert in einer Generierung entstehen. Die Gruppengröße wird pro Motiv entschieden, nicht pauschal. Jedes Motiv muss klar getrennt, vollständig sichtbar und mit ausreichend Abstand angelegt sein. So bleiben Form, Details und spätere Freistellung kontrollierbar.
+3. **Generierungsgröße nach tatsächlicher Spielgröße.** Große, komplexe, charakterkritische oder detailreiche Assets einzeln generieren. Mittlere, zusammengehörige Motive als 2er-Sheet. Sehr kleine UI-Icons und Gegenstände (z. B. Sterne, Klemmbrett, Buch, Statussymbole) als 2er- oder 4er-Sheet; bei gleicher Größe und Stil auch größere Raster-Sheets. Maßgeblich sind die geplante Darstellung im Spiel und die Lesbarkeit bei Zielgröße, nicht die bloße Motivart. WICHTIG: Im Game Asset Studio erzeugt jeder Eintrag im Feld `items` ein eigenes Bild. Mehrere Einträge sparen daher keine Ausgaben. Für ein gemeinsames Sheet genau EINEN `items`-Eintrag verwenden und darin alle Rasterzellen beschreiben. Zellen mit klaren Grenzen, gleichmäßiger Größe und ausreichendem Abstand anlegen; anschließend automatisiert per `mode: grid` ausschneiden.
 4. **Varianten per Bild-Bearbeitung.** Pflanzenzustände (welk, Brand, Schimmel …) nicht neu erzeugen, sondern am gesunden Sprite editieren („Same plant, same pose, same size and outline; change only: …“). Dadurch bleibt die Silhouette gleich und Frames passen.
 5. **Ein Ziel pro Prompt.** Kein „und außerdem“. Maximal ein Thema (z. B. 9 Equipment-Icons).
 6. **Qualitätstor:** Jedes Ergebnis wird mit der QA-Checkliste (Abschnitt 6) bewertet; nur `approved` kommt ins Spiel (Manifest-Status). Maximal 3 Versuche pro Sheet, dann Prompt vereinfachen oder manuell korrigieren.
@@ -130,7 +130,7 @@ Mit Material Icons beginnen, nur eigene Icons für Spielspezifisches: `ui_icon_w
 | Endziel | Hersteller-Anlage (Gewächshaus-Halle, tausende Pflanzen), Angebotsbrief, Endszene (ca. 8) |
 | Sortenbuch | Kartenrahmen, Sterne, Silhouetten je Wuchsform (ca. 15) |
 
-**Gesamtmenge MVP:** ca. 140 Einzelbilder, entspricht rund 25–35 ChatGPT-Generierungen (Sheets) plus Nacharbeit.
+**Gesamtmenge MVP:** ca. 140 Laufzeit-Sprites; durch sinnvolle Sheets deutlich weniger Bildgenerierungen. Ein Sheet zählt als eine Ausgabe, sofern es als ein einzelner Bildauftrag erzeugt wird.
 
 ## 5. Prompt-Vorlagen (Englisch für beste Ergebnisse)
 
