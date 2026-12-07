@@ -7,7 +7,7 @@
 final class LocalTimeView {
   /// Creates a local-time view of [utcDateTime] using [utcOffset].
   LocalTimeView(DateTime utcDateTime, this.utcOffset)
-      : dateTime = utcDateTime.toUtc().add(utcOffset);
+    : dateTime = utcDateTime.toUtc().add(utcOffset);
 
   /// Local wall-clock fields represented in a UTC DateTime container.
   final DateTime dateTime;
