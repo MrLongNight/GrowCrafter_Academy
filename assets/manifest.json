@@ -73,8 +73,8 @@
       "processing": "background_removed_then_cropped_and_normalized"
     },
     {
-      "id": "led_lampe_shop_candidate",
-      "file": "assets/sprites/equipment/led_lampe_shop_candidate.png",
+      "id": "led_lampe_shop",
+      "file": "assets/sprites/equipment/equip_led_lampe_shop.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxdpm3dd000hjr08e3i0od4g",
@@ -82,9 +82,9 @@
       "date": "2026-12-07",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxdpm3dd000hjr08e3i0od4g?i=0",
       "transferStatus": "in_repo",
-      "notes": "Freigegebene Shop-Ansicht: kompakte schwarze LED-Platte mit neun sichtbaren LED-Linsen. CI-QA geprüft: Hintergrund entfernt, echte Transparenz im Laufzeit-Sprite, keine Außenschatten erkennbar. Shop-Asset; die separate montierte In-Game-Ansicht und EIN/AUS-Zustände folgen.",
+      "notes": "LED-Lampe Shop-Ansicht. QA geprüft: transparenter Laufzeit-Sprite, klare Silhouette, keine Außenschatten. Eigenständige Produktansicht; die montierte Ansicht und EIN/AUS-Zustände liegen separat vor.",
       "role": "sprite",
-      "sourceFile": "assets/source/generated/equipment/led_lampe_shop_candidate.png",
+      "sourceFile": "assets/source/generated/equipment/led_lampe_shop.png",
       "processing": "background_removed_then_cropped_and_normalized"
     },
     {

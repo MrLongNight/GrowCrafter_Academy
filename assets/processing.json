@@ -82,10 +82,10 @@
       }
     },
     {
-      "id": "led_lampe_shop_candidate",
-      "source": "assets/source/generated/equipment/led_lampe_shop_candidate.png",
+      "id": "led_lampe_shop",
+      "source": "assets/source/generated/equipment/led_lampe_shop.png",
       "mode": "single",
-      "output": "assets/sprites/equipment/led_lampe_shop_candidate.png",
+      "output": "assets/sprites/equipment/equip_led_lampe_shop.png",
       "canvas_size": 256,
       "padding": 18,
       "trim": true,

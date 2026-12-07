@@ -193,9 +193,9 @@ final class SeededRng {
   };
 
   int _next53Bits() {
-    final high = nextUint32() >> 5;
+    final upperBits = nextUint32() >> 5;
     final low = nextUint32() >> 6;
-    return high * 67108864 + low;
+    return upperBits * 67108864 + low;
   }
 
   static BigInt _hashBigInt(BigInt hash, BigInt value) {
