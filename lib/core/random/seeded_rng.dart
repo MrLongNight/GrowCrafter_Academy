@@ -12,7 +12,11 @@ final class SeededRng {
   /// platform. Use [fork] to derive independent streams for separate systems.
   factory SeededRng(int seed) {
     if (seed < 0 || seed > _maxSafeInteger) {
-      throw ArgumentError.value(seed, 'seed', 'Must be a non-negative safe integer.');
+      throw ArgumentError.value(
+        seed,
+        'seed',
+        'Must be a non-negative safe integer.',
+      );
     }
 
     final seedValue = BigInt.from(seed);
