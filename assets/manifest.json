@@ -16,7 +16,7 @@
       "notes": "Empty dark-charcoal tent shell, closed front. No lamp, fan, filter, duct, cable, thermometer, pot, plant or accessory.",
       "role": "sprite",
       "sourceFile": "assets/source/generated/grow_tent_closed_empty.png",
-      "processing": "processed"
+      "processing": "cropped_and_normalized"
     },
     {
       "id": "grow_tent_open_empty",
@@ -31,7 +31,7 @@
       "notes": "Open-flap variant derived by editing the closed dark-charcoal master. Must retain exact shell colour/material and show only bare silver lining inside. No equipment.",
       "role": "sprite",
       "sourceFile": "assets/source/generated/grow_tent_open_empty.png",
-      "processing": "processed"
+      "processing": "cropped_and_normalized"
     },
     {
       "id": "plant_growth_master_sheet",
@@ -53,7 +53,7 @@
         "assets/sprites/pflanzen/pflanze_phase_05.png"
       ],
       "sourceFile": "assets/source/generated/plant_growth_master_sheet.png",
-      "processing": "processed"
+      "processing": "cropped_and_normalized"
     },
     {
       "id": "core_equipment_master_sheet",
@@ -79,7 +79,7 @@
         "assets/sprites/equipment/stromkabel.png"
       ],
       "sourceFile": "assets/source/generated/core_equipment_master_sheet.png",
-      "processing": "processed"
+      "processing": "cropped_and_normalized"
     },
     {
       "id": "grow_supplies_master_sheet",
@@ -105,7 +105,7 @@
         "assets/sprites/gegenstaende/waage.png"
       ],
       "sourceFile": "assets/source/generated/grow_supplies_master_sheet.png",
-      "processing": "processed"
+      "processing": "cropped_and_normalized"
     },
     {
       "id": "game_status_icon_master_sheet",
@@ -134,7 +134,7 @@
         "assets/ui/icons/icon_stern_leer.png"
       ],
       "sourceFile": "assets/source/generated/game_status_icon_master_sheet.png",
-      "processing": "processed"
+      "processing": "cropped_and_normalized"
     },
     {
       "id": "pflanze_phase_01",
