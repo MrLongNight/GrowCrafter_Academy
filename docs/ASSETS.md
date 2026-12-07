@@ -239,11 +239,13 @@ Der Import läuft über `.github/workflows/import-game-assets.yml`. Die Original
 
 ### 7.1 Hintergrund entfernen
 
-- Standard-Keyfarbe: Magenta `#FF00FF`, konfigurierbare Toleranz.
-- Entfernt werden nur passende Farbflächen, die mit dem äußeren Bildrand verbunden sind. Eingeschlossene magentafarbene Details im Objekt bleiben dadurch erhalten.
-- Halbtransparente Antialias-Kanten werden farblich vom Magenta-Key entmischt, damit kein sichtbarer Magenta-Saum bleibt.
-- Szene-Hintergründe werden **nicht** per Chroma-Key behandelt. Nur freigestellte Sprites/Items verwenden diese Verarbeitung.
-- Bei Objekten mit echten Magenta-Anteilen (z. B. pinke Blüten) muss im Prompt eine andere Keyfarbe festgelegt und in `processing.json` eingetragen werden.
+Die Generierungen halten sich nicht immer an die im Prompt gewünschte Magenta-Farbe. Die aktuelle Verarbeitung erkennt deshalb **pro Einzelbild bzw. Rasterzelle** die dominanten, flächigen Hintergrundfarben automatisch (z. B. Mintgrün, Hellgrün, Rosa oder Beige).
+
+- Entfernt werden große, gleichmäßige Farbflächen am Rand sowie klar erkennbare, randnahe Kartenhintergründe.
+- Halbtransparente Antialias-Kanten werden farblich vom erkannten Hintergrund entmischt, damit kein sichtbarer Farbsaum bleibt.
+- Die Erkennung arbeitet auf einzelnen Rasterzellen. Ein Hintergrund in Zelle 1 kann daher eine andere Farbe haben als in Zelle 2.
+- Szene-Hintergründe werden **nicht** freigestellt. Nur einzelne Sprites und Items verwenden diese Verarbeitung.
+- Eingeschlossene Farbdetails im Objekt bleiben erhalten. Bei Objekten, die selbst große Flächen in derselben Farbe wie der Hintergrund enthalten, ist weiterhin eine visuelle QA nötig.
 
 ### 7.2 Master-Sheets trennen
 
@@ -256,7 +258,7 @@ Die aktuellen Sheets haben definierte Raster. Der Processor schneidet jede Zelle
 | Grow-Zubehör | 3 × 3 | 9 Zubehör-Sprites |
 | Status-Icons | 3 × 4 | 12 UI-Icons |
 
-Die Zeltvarianten sind Einzelbilder und werden nur freigestellt, nicht aufgeteilt. Die einzelnen Rasterfelder werden auf transparente PNG-Quadrate normiert. Bei den Pflanzen bleibt die Zellskalierung erhalten, damit Größenunterschiede zwischen Wachstumsphasen nicht verloren gehen.
+Die Zeltvarianten sind Einzelbilder und werden nur freigestellt, nicht aufgeteilt. Die einzelnen Rasterfelder werden auf transparente PNG-Quadrate normiert. Die fünf Pflanzenzellen werden mit einer gemeinsamen Skalierung normiert, damit Größenunterschiede zwischen Wachstumsphasen erhalten bleiben.
 
 ### 7.3 QA und Freigabe
 
