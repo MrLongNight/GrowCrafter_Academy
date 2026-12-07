@@ -241,9 +241,9 @@ Der Import läuft über `.github/workflows/import-game-assets.yml`. Die Original
 
 Die Generierungen halten sich nicht immer an die im Prompt gewünschte Magenta-Farbe. Die aktuelle Verarbeitung erkennt deshalb **pro Einzelbild bzw. Rasterzelle** die dominanten, flächigen Hintergrundfarben automatisch (z. B. Mintgrün, Hellgrün, Rosa oder Beige).
 
-- Entfernt werden große, gleichmäßige Farbflächen am Rand sowie klar erkennbare, randnahe Kartenhintergründe.
+- Entfernt werden große, gleichmäßige Farbflächen, die bis an den äußeren Rand der jeweiligen Einzelbild-/Rasterzelle reichen.
 - Halbtransparente Antialias-Kanten werden farblich vom erkannten Hintergrund entmischt, damit kein sichtbarer Farbsaum bleibt.
-- Die Erkennung arbeitet auf einzelnen Rasterzellen. Ein Hintergrund in Zelle 1 kann daher eine andere Farbe haben als in Zelle 2.
+- Die Erkennung arbeitet auf einzelnen Rasterzellen. Ein Hintergrund in Zelle 1 kann daher eine andere Farbe haben als in Zelle 2. Eingeschlossene Farbflächen innerhalb einer Zelle werden bewusst nicht automatisch entfernt, damit keine großen Objektteile versehentlich verschwinden.
 - Szene-Hintergründe werden **nicht** freigestellt. Nur einzelne Sprites und Items verwenden diese Verarbeitung.
 - Eingeschlossene Farbdetails im Objekt bleiben erhalten. Bei Objekten, die selbst große Flächen in derselben Farbe wie der Hintergrund enthalten, ist weiterhin eine visuelle QA nötig.
 
