@@ -36,8 +36,10 @@ class GridSplitTests(unittest.TestCase):
         self.assertEqual(sprite.mode,"RGBA"); self.assertEqual(int(pixels[0,0,3]),0)
         self.assertGreater(int(pixels[:,:,3].max()),0)
 
-    def test_rejects_non_divisible_grid(self):
-        with self.assertRaises(ValueError): split_grid(Image.new("RGB",(41,20)),1,2)
+    def test_splits_non_divisible_dimensions_without_losing_edge_pixels(self):
+        cells = split_grid(Image.new("RGB",(41,20)),1,2)
+        self.assertEqual([cell.width for cell in cells],[20,21])
+        self.assertEqual(sum(cell.width for cell in cells),41)
 
 class PipelineIntegrationTests(unittest.TestCase):
     def test_grid_processing_creates_draft_children_and_contact_sheet(self):
