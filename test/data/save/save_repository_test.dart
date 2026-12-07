@@ -3,6 +3,8 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/core/events/game_event.dart';
+import 'package:growcrafter_academy/core/services/app_logger.dart';
+import 'package:growcrafter_academy/data/logging/memory_app_logger.dart';
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/data/save/save_repository.dart';
@@ -11,6 +13,7 @@ void main() {
   late Directory temporaryDirectory;
   late SaveRepository repository;
   late List<GameEvent> events;
+  late MemoryAppLogger logger;
 
   GameState createState(int seed) => GameState.initial(
     nowUtc: DateTime.utc(2026, 12, 7, 12),
@@ -22,9 +25,11 @@ void main() {
       'growcrafter_save_test_',
     );
     events = <GameEvent>[];
+    logger = MemoryAppLogger();
     repository = SaveRepository(
       directory: temporaryDirectory,
       onEvent: events.add,
+      logger: logger,
     );
   });
 
@@ -39,6 +44,33 @@ void main() {
     final restored = await repository.load();
 
     expect(restored?.toJson(), state.toJson());
+  });
+
+  test('emits a warning for implausible restored timestamps', () async {
+    final json = createState(13).toJson()
+      ..['lastSeenUtc'] = DateTime.utc(2026, 12, 7, 12, 10).toIso8601String();
+    final restored = GameState.fromJson(json);
+
+    final warnings = repository.validateRestore(
+      restored,
+      nowUtc: DateTime.utc(2026, 12, 7, 12),
+    );
+
+    expect(warnings, [SaveRestoreWarningReason.lastSeenInFuture]);
+    expect(events, contains(isA<SaveRestoreWarning>()));
+  });
+
+  test('logs save size and keeps it below the Android backup quota', () async {
+    await repository.save(createState(18));
+    final size = await repository.saveFile.length();
+
+    expect(size, lessThan(25 * 1024 * 1024));
+    expect(
+      logger.recentEntries.any(
+        (entry) => entry.contains('Savegame size: $size bytes'),
+      ),
+      isTrue,
+    );
   });
 
   test('keeps the previous valid save as a backup', () async {
