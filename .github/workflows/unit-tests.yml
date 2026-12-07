@@ -35,14 +35,6 @@ jobs:
       - name: Generate localizations
         run: flutter gen-l10n
 
-      - name: Format diagnostics (temporary)
-        run: |
-          dart format lib/core/services/app_logger.dart lib/data/logging/*.dart lib/app/global_error_handlers.dart lib/main.dart test/data/logging/file_app_logger_test.dart
-          for file in lib/core/services/app_logger.dart lib/data/logging/*.dart lib/app/global_error_handlers.dart lib/main.dart test/data/logging/file_app_logger_test.dart; do
-            echo "=== $file ==="
-            cat "$file"
-          done
-
       - name: Check Dart formatting
         run: dart format --set-exit-if-changed .
 

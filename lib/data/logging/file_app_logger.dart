@@ -230,18 +230,12 @@ class FileAppLogger implements AppLogger {
       }
     }
 
-    await activeLogFile.writeAsBytes(
-      data,
-      mode: FileMode.append,
-      flush: true,
-    );
+    await activeLogFile.writeAsBytes(data, mode: FileMode.append, flush: true);
   }
 
   void _rotateFiles() {
     for (var index = _maxFiles - 1; index >= 1; index--) {
-      final source = index == 1
-          ? activeLogFile
-          : _backupFile(index - 1);
+      final source = index == 1 ? activeLogFile : _backupFile(index - 1);
       final destination = _backupFile(index);
 
       if (destination.existsSync()) {

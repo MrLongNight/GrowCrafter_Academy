@@ -5,7 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/app/global_error_handlers.dart';
 import 'package:growcrafter_academy/data/logging/file_app_logger.dart';
 import 'package:growcrafter_academy/data/logging/log_redactor.dart';
-import 'package:material_ui/material_ui.dart' show FlutterError, FlutterErrorDetails;
+import 'package:material_ui/material_ui.dart'
+    show FlutterError, FlutterErrorDetails;
 
 void main() {
   late Directory temporaryDirectory;
@@ -78,10 +79,7 @@ void main() {
 
   test('redacts email addresses and phone numbers before buffering', () async {
     final log = createLogger()
-      ..info(
-        'contact alice@example.com or +49 170 1234567',
-        tag: 'privacy',
-      );
+      ..info('contact alice@example.com or +49 170 1234567', tag: 'privacy');
 
     final entry = log.recentEntries.single;
     expect(entry, contains('[REDACTED_EMAIL]'));
