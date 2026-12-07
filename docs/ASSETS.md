@@ -122,13 +122,6 @@ Ein Shop-Sprite darf für die In-Game-Ansicht wiederverwendet werden, wenn Persp
 - `product_id` ist eindeutig, kleingeschrieben, ASCII, snake_case und bleibt stabil. Keine Dateinamen mit wechselnden Anzeigenamen, Preisen oder Hersteller-Marketingnamen.
 - Quelldateien und Laufzeitdateien bleiben getrennt. Nur freigegebene, geprüfte Laufzeitdateien werden importiert; keine losen Dateien direkt in Sammelordnern ablegen.
 
-**Drei Produkt- und Preisklassen für den finalen Growshop (Katalogstruktur, keine MVP-Asset-Pflicht):**
-
-Der finale Shop soll je Equipment-Kategorie drei klar unterscheidbare Klassen anbieten: `entry`, `standard`, `premium`. Jede konkrete Produktvariante erhält eine stabile `product_id`, eine `tier`-Zuordnung, eine fiktive `manufacturer_id`, Anzeigename, Preis, technische Werte und eine explizite Referenz auf ihr Asset-Set. Hersteller-/Produktnamen sind Katalogdaten, keine Dateinamen.
-
-- Produktdaten werden zentral in `assets/data/equipment_catalog.json` gepflegt; fiktive Hersteller-IDs und Anzeigenamen werden dort bzw. in einer zentralen Hersteller-Registry verwaltet. Keine Herstellerdaten verstreut in Dart-Code oder Asset-Dateinamen.
-- Ein Produkt bekommt ein eigenes Asset-Set, wenn es visuell tatsächlich anders aussieht oder andere Montage-/Formvarianten benötigt. Produkte dürfen ein gemeinsames Sprite-Set referenzieren, wenn sie im Spiel visuell identisch dargestellt werden; nicht für jede Preisklasse blind Bilder duplizieren.
-- Der MVP braucht noch nicht alle drei Klassen oder alle Hersteller. Die Datenstruktur soll sie später sauber aufnehmen können, ohne die Asset-Ablage umzubauen.
 
 **QA- und Konsistenzregeln für Varianten:**
 - Alle Zustands-/Animationsframes eines Sets haben identische Canvas-Größe, Pivot-/Ankerposition, Perspektive und Objekt-Skalierung.
