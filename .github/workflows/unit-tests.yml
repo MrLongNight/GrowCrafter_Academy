@@ -80,5 +80,16 @@ jobs:
               sys.exit(1)
           PY
 
+      - name: Set up Python for asset tooling
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install asset test dependency
+        run: python -m pip install --disable-pip-version-check Pillow
+
+      - name: Test asset import and alpha preservation
+        run: python -m unittest discover -s tool/assets -p 'test_*.py' -v
+
       - name: Run project guardrails
         run: dart run tool/check.dart
