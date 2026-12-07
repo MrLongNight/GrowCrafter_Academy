@@ -35,9 +35,6 @@ jobs:
       - name: Generate localizations
         run: flutter gen-l10n
 
-      - name: Print formatted M1 sources for diagnosis
-        run: dart format --output=show lib/core/state/game_state.dart lib/data/save/save_repository.dart test/data/save/save_repository_test.dart
-
       - name: Check Dart formatting
         run: dart format --set-exit-if-changed .
 

@@ -59,8 +59,9 @@ void main() {
 
   test('detects payload changes when the checksum is not updated', () async {
     await repository.save(createState(12));
-    final envelope = jsonDecode(await repository.saveFile.readAsString())
-        as Map<String, Object?>;
+    final envelope = jsonDecode(
+      await repository.saveFile.readAsString(),
+    ) as Map<String, Object?>;
     final payload = envelope['payload']! as Map<String, Object?>;
     final wallet = payload['wallet']! as Map<String, Object?>;
     wallet['coins'] = 999999;
@@ -83,7 +84,10 @@ void main() {
     await repository.exportToFile(destination);
 
     expect(destination.existsSync(), isTrue);
-    expect(jsonDecode(await destination.readAsString()), isA<Map<String, Object?>>());
+    expect(
+      jsonDecode(await destination.readAsString()),
+      isA<Map<String, Object?>>(),
+    );
   });
 
   test('imports a valid exported save and persists it', () async {
@@ -107,7 +111,10 @@ void main() {
     );
     await invalid.writeAsString('{invalid');
 
-    await expectLater(repository.importFromFile(invalid), throwsFormatException);
+    await expectLater(
+      repository.importFromFile(invalid),
+      throwsFormatException,
+    );
     expect((await repository.load())?.toJson(), original.toJson());
   });
 }

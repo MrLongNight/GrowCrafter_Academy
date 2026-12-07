@@ -8,10 +8,7 @@ import 'package:growcrafter_academy/core/state/save_migrator.dart';
 /// immutable so callers cannot mutate a saved snapshot through a reference.
 final class GameState {
   /// Creates the initial game state for a new player.
-  factory initial({
-    required DateTime nowUtc,
-    required SeededRng rng,
-  }) {
+  factory initial({required DateTime nowUtc, required SeededRng rng}) {
     final timestamp = nowUtc.toUtc().toIso8601String();
     return GameState.fromJson(<String, Object?>{
       'schemaVersion': SaveMigrator.currentVersion,

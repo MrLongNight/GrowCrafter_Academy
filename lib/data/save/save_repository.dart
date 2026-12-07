@@ -24,7 +24,8 @@ final class SaveRepository {
   File get saveFile => File(directory.uri.resolve('save.json').toFilePath());
 
   /// Previous valid save file.
-  File get backupFile => File(directory.uri.resolve('save.json.bak').toFilePath());
+  File get backupFile =>
+      File(directory.uri.resolve('save.json.bak').toFilePath());
 
   /// Writes [state] through a flushed temporary file before replacing the save.
   Future<void> save(GameState state) async {
@@ -36,9 +37,7 @@ final class SaveRepository {
       'checksum': _checksum(payloadJson),
       'payload': payload,
     };
-    final temporary = File(
-      directory.uri.resolve('save.json.tmp').toFilePath(),
-    );
+    final temporary = File(directory.uri.resolve('save.json.tmp').toFilePath());
 
     await temporary.writeAsString(jsonEncode(envelope), flush: true);
 
