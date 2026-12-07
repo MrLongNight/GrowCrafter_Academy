@@ -1,4 +1,4 @@
-name: Import and process Game Asset Studio images
+name: Import and crop game assets
 
 on:
   workflow_dispatch:
@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  import-process-and-commit:
+  import-and-crop:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout main
@@ -22,18 +22,14 @@ jobs:
         with:
           ref: ${{ github.ref_name }}
           fetch-depth: 0
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
-      - name: Install image-processing dependencies
-        run: python -m pip install --disable-pip-version-check Pillow numpy opencv-python-headless
-
+      - name: Install image tools
+        run: python -m pip install --disable-pip-version-check Pillow
       - name: Run pipeline unit tests
         run: python -m unittest discover -s tool/assets -p 'test_*.py' -v
-
       - name: Download original PNG master files
         shell: bash
         run: |
@@ -42,7 +38,6 @@ jobs:
             url="$(jq -r '.url' <<< "$asset")"
             path="$(jq -r '.path' <<< "$asset")"
             id="$(jq -r '.id' <<< "$asset")"
-
             case "$url" in
               https://nebulacafe.studio/api/image/*\?download=1) ;;
               *) echo "Rejected unexpected download URL for $id"; exit 1 ;;
@@ -51,23 +46,14 @@ jobs:
               assets/source/generated/*.png) ;;
               *) echo "Rejected unsafe source path: $path"; exit 1 ;;
             esac
-
             mkdir -p "$(dirname "$path")"
-            echo "Downloading original $id -> $path"
-            curl --fail --location --silent --show-error --retry 3 --retry-delay 2 \
-              --output "$path" "$url"
-
+            curl --fail --location --silent --show-error --retry 3 --retry-delay 2 --output "$path" "$url"
             signature="$(od -An -tx1 -N8 "$path" | tr -d ' \n')"
-            if [[ "$signature" != "89504e470d0a1a0a" ]]; then
-              echo "Downloaded file is not a valid PNG: $path"
-              exit 1
-            fi
+            if [[ "$signature" != "89504e470d0a1a0a" ]]; then echo "Invalid PNG: $path"; exit 1; fi
             test -s "$path"
           done < <(jq -c '.assets[]' assets/downloads.json)
-
-      - name: Remove backgrounds and split sprite sheets
+      - name: Crop sheets and normalize sprites (no background removal)
         run: python tool/assets/process.py --config assets/processing.json --manifest assets/manifest.json --qa-dir build/asset-qa
-
       - name: Publish QA contact sheets
         uses: actions/upload-artifact@v4
         with:
@@ -75,17 +61,13 @@ jobs:
           path: build/asset-qa/
           if-no-files-found: error
           retention-days: 14
-
-      - name: Commit original sources and processed sprites to main
+      - name: Commit sources and cropped sprites directly to main
         shell: bash
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A assets/ tool/assets/
-          if git diff --cached --quiet; then
-            echo "No asset changes to commit."
-            exit 0
-          fi
-          git commit -m "Process and split Game Asset Studio assets"
+          if git diff --cached --quiet; then echo "No asset changes to commit."; exit 0; fi
+          git commit -m "Import and crop game assets"
           git push origin "HEAD:${{ github.ref_name }}"

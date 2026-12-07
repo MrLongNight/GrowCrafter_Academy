@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "GrowCrafter Academy",
-  "notes": "Original Game Asset Studio PNGs are kept under assets/source/generated/. Single sprites and split-sheet children are stored with transparent backgrounds; derivedFiles lists the extracted sprites. All generated assets remain draft until human visual QA.",
+  "notes": "Original PNG master files are archived under assets/source/generated/. The import pipeline only crops sprite sheets and normalizes dimensions; it never removes or guesses backgrounds. Existing alpha transparency is preserved. Original masters are not runtime assets.",
   "assets": [
     {
       "id": "grow_tent_closed_empty",

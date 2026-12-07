@@ -29,7 +29,7 @@ no gradients (except very subtle), NO text, NO letters, NO logos, NO brand names
 NO watermark, NO signature. Side view or slight 3/4 view, consistent camera angle for the whole set.
 ```
 
-**Hintergrund für freigestellte Objekte:** Immer `solid flat magenta background #FF00FF, no shadow on the background, object fully inside the frame with margin` verlangen. ChatGPT liefert meist keine echte Transparenz (Schachbrett-Muster sind echte Pixel, keine Transparenz). Magenta wird per Skript entfernt (Abschnitt 7). Bei pinken/magentafarbenen Objekten (z. B. Blüten-Details) vorher Hintergrundfarbe auf `#00B7FF` wechseln und Skript-Parameter anpassen.
+**Hintergrund für freigestellte Objekte:** Immer `solid flat magenta background #FF00FF, no shadow on the background, object fully inside the frame with margin` verlangen. Freigestellte Objekte müssen als PNG mit echtem Alpha-Kanal erzeugt werden. Die Import-Pipeline entfernt keine Hintergründe und verändert keine Hintergrundfarben.
 
 ## 3. Workflow mit ChatGPT (damit Ergebnisse konsistent und fehlerarm werden)
 
@@ -40,7 +40,7 @@ NO watermark, NO signature. Side view or slight 3/4 view, consistent camera angl
 5. **Ein Ziel pro Prompt.** Kein „und außerdem“. Maximal ein Thema (z. B. 9 Equipment-Icons).
 6. **Qualitätstor:** Jedes Ergebnis wird mit der QA-Checkliste (Abschnitt 6) bewertet; nur `approved` kommt ins Spiel (Manifest-Status). Maximal 3 Versuche pro Sheet, dann Prompt vereinfachen oder manuell korrigieren.
 7. **Dokumentation:** Prompt-ID, Datum und Ergebnis im Manifest, Rohbild in `_source/`.
-8. **Automatik:** Skript (Abschnitt 7) schneidet aus, entfernt Hintergrund, normiert Größe und prüft Kanten.
+8. **Import:** Das Skript (Abschnitt 7) schneidet Rasterzellen aus und normiert die Größe. Es entfernt keine Hintergründe.
 
 ## 4. Asset-Übersicht
 
@@ -233,23 +233,21 @@ the cutting change. No text.
 
 Bei Fehlschlag: Prompt vereinfachen, weniger Objekte, Referenz erneut hochladen; sonst manuell korrigieren oder neu zeichnen lassen.
 
-## 7. Verarbeitungs-Pipeline (implementiert)
+## 7. Verarbeitungs-Pipeline (ohne Hintergrundentfernung)
 
-Der Import läuft über `.github/workflows/import-game-assets.yml`. Die Original-PNGs werden unverändert unter `assets/source/generated/` archiviert. Anschließend verarbeitet `tool/assets/process.py` die Master-Sheets. Die Raster und Dateinamen stehen zentral in `assets/processing.json`.
+Der Import-Workflow liegt unter `.github/workflows/import-game-assets.yml`. Unveränderte Original-PNGs bleiben unter `assets/source/generated/`. Raster-Sheets werden mit `tool/assets/process.py` ausschließlich zugeschnitten und auf Zielgrößen normiert.
 
-### 7.1 Hintergrund entfernen
+### 7.1 Transparenz
 
-Die Generierungen halten sich nicht immer an die im Prompt gewünschte Magenta-Farbe. Die aktuelle Verarbeitung erkennt deshalb **pro Einzelbild bzw. Rasterzelle** die dominanten, flächigen Hintergrundfarben automatisch (z. B. Mintgrün, Hellgrün, Rosa oder Beige).
-
-- Entfernt werden große, gleichmäßige Farbflächen, die bis an den äußeren Rand der jeweiligen Einzelbild-/Rasterzelle reichen, sowie klar rechteckige, flächige Hintergrundkarten innerhalb einer Zelle.
-- Halbtransparente Antialias-Kanten werden farblich vom erkannten Hintergrund entmischt, damit kein sichtbarer Farbsaum bleibt.
-- Die Erkennung arbeitet auf einzelnen Rasterzellen. Ein Hintergrund in Zelle 1 kann daher eine andere Farbe haben als in Zelle 2. Eingeschlossene Farbflächen innerhalb einer Zelle werden bewusst nicht automatisch entfernt, damit keine großen Objektteile versehentlich verschwinden.
-- Szene-Hintergründe werden **nicht** freigestellt. Nur einzelne Sprites und Items verwenden diese Verarbeitung.
-- Eingeschlossene Farbdetails im Objekt bleiben erhalten. Bei Objekten, die selbst große Flächen in derselben Farbe wie der Hintergrund enthalten, ist weiterhin eine visuelle QA nötig.
+- Die Pipeline entfernt **keine** Hintergründe und erkennt keine Hintergrundfarben.
+- Ein vorhandener Alpha-Kanal wird als Transparenzgrundlage übernommen; beim Skalieren werden Alpha-Kanten interpoliert.
+- Bilder ohne Alpha-Kanal bleiben vollständig opak. Eine farbige Fläche wird ausdrücklich **nicht** als Hintergrund interpretiert oder entfernt.
+- Für freigestellte Sprites müssen Quelldateien bereits echte Transparenz enthalten (PNG mit Alpha).
+- Es gibt keine Chroma-Key-Farbe, keine automatische Segmentierung und keine Pixel-Löschung.
 
 ### 7.2 Master-Sheets trennen
 
-Die aktuellen Sheets haben definierte Raster. Der Processor schneidet jede Zelle in Leserichtung links→rechts und oben→unten aus. Das ist bei gleichmäßigen Sheets zuverlässiger als Connected Components: Ein Icon kann aus mehreren voneinander getrennten Bildteilen bestehen, die sonst fälschlich als separate Assets erkannt würden.
+Der Processor schneidet Rasterzellen in Leserichtung links→rechts und oben→unten aus. Die Rasterdefinitionen und Dateinamen stehen in `assets/processing.json`.
 
 | Master-Sheet | Raster | Ausgabe |
 |---|---:|---:|
@@ -258,21 +256,21 @@ Die aktuellen Sheets haben definierte Raster. Der Processor schneidet jede Zelle
 | Grow-Zubehör | 3 × 3 | 9 Zubehör-Sprites |
 | Status-Icons | 3 × 4 | 12 UI-Icons |
 
-Die Zeltvarianten sind Einzelbilder und werden nur freigestellt, nicht aufgeteilt. Die einzelnen Rasterfelder werden auf transparente PNG-Quadrate normiert. Die fünf Pflanzenzellen werden mit einer gemeinsamen Skalierung normiert, damit Größenunterschiede zwischen Wachstumsphasen erhalten bleiben.
+Die Zeltvarianten sind Einzelbilder. Einzelbilder und Rasterzellen werden auf PNG-Quadrate normiert; vorhandene Quelltransparenz bleibt erhalten. Die fünf Pflanzenzellen werden mit einer gemeinsamen Skalierung normiert.
 
 ### 7.3 QA und Freigabe
 
-- Für jede Gruppe wird ein beschrifteter Kontaktbogen erstellt und als GitHub-Actions-Artefakt `growcrafter-asset-qa` für 14 Tage bereitgestellt.
-- Jede erzeugte Datei wird im Manifest einzeln eingetragen und bleibt zunächst `status: draft`.
-- **Kein Asset wird automatisch freigegeben.** Erst nach Sichtprüfung (Kanten, fehlende Teile, falsche Zellzuordnung, Stil) wird der Manifest-Status manuell auf `approved` gesetzt.
-- Die Original-Master bleiben unter `assets/source/generated/` erhalten, damit Zuschnitt oder Keyfarbe später ohne Neugenerierung korrigiert werden können.
+- Für jede Gruppe wird ein beschrifteter Kontaktbogen als GitHub-Actions-Artefakt `growcrafter-asset-qa` für 14 Tage bereitgestellt.
+- Jede erzeugte Datei bleibt zunächst `status: draft`; kein Asset wird automatisch freigegeben.
+- Original-Master bleiben als Archiv und zur erneuten Rasterteilung erhalten. Sie werden nicht in das Spiel eingebunden.
+- Vor der Freigabe ist zu prüfen, ob die Quelldatei echte Transparenz besitzt und ob Zuschnitt, Kanten und Objektvollständigkeit stimmen.
 
 ### 7.4 Tests und Ausführung
 
-Der Workflow führt vor der Verarbeitung `python -m unittest discover -s tool/assets -p 'test_*.py' -v` aus. Getestet werden Chroma-Key, Kantenentmischung, Rasterteilung, ungültige Rastergrößen und das Schreiben abgeleiteter Manifest-Einträge. Ein unerwartetes Raster oder eine leere Zelle stoppt den Import, statt fehlerhafte Sprites stillschweigend einzuchecken.
+Der Workflow führt vor dem Zuschnitt `python -m unittest discover -s tool/assets -p 'test_*.py' -v` aus. Die Tests prüfen Rasterteilung, Erhalt opaker Pixel, Erhalt vorhandener Alpha-Transparenz, Normierung und Manifest-Ausgaben. Es gibt keine Tests oder Funktionen zur Hintergrundentfernung.
 
 **A1 Asset-Spike Charakter** (siehe 4.1), Entscheidung in DECISIONS.md.
-**A2 Asset-Check in `tool/check.dart`:** Namensschema, Manifest-Konsistenz, Alpha-Kanal vorhanden, keine Magenta-Pixel am Rand (Toleranz), maximale Dateigröße (z. B. 500 KB pro Sprite).
+**A2 Asset-Check in `tool/check.dart`:** Namensschema, Manifest-Konsistenz, Alpha-Kanal vorhanden, keine unerwünschten opaken Hintergrundflächen bei Sprite-Assets, maximale Dateigröße (z. B. 500 KB pro Sprite).
 **A3 Atlas-Erzeugung:** Sprites zu Atlanten bündeln (Flame-kompatibel) für Pflanzen, UI, Items (Speicher/Performance).
 
 ## 8. Platzhalter-Strategie
