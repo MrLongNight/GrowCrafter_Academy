@@ -63,7 +63,7 @@ def remove_chroma_background(
                 and area >= max(500, int(total * 0.04))
                 and w >= max(30, int(width * 0.35))
                 and h >= max(30, int(height * 0.08))
-                and rectangularity >= 0.90
+                and rectangularity >= 0.72
             )
             if touches_edge and area >= max(4, int(total * 0.0005)):
                 remove |= labels == label
