@@ -2,7 +2,7 @@
 
 Stand 07.12.2026 · Phasen M0–M11 · jeder Task ist ein fertiger Prompt für den Coding-Agent.
 
-**Umsetzungsstand:** M0.1-Grundgeruest (Ordnerstruktur, Portrait-Dokumentation, Android API 36) vorbereitet. Build-/Emulator-Verifikation steht noch aus.
+**Umsetzungsstand:** M0.1–M0.3 umgesetzt: Projektstruktur, Android API 36, Qualitäts-CI und Guardrail-CLI mit Negativtests. CI-Prüfungen waren im temporären Formatter-Lauf erfolgreich; der finale Commit ohne Diagnose-Schritt wird erneut geprüft. Android-Emulatorprüfung bleibt offen.
 
 ## So benutzt du diese Datei
 

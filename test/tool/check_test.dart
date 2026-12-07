@@ -63,14 +63,11 @@ void main() {
   test(
     'rejects hardcoded Text literals but accepts justified exceptions',
     () async {
-      await writeFile(
-        'lib/ui/home_screen.dart',
-        """
+      await writeFile('lib/ui/home_screen.dart', """
 Widget build() => const Text('Hardcoded title');
 // l10n-ignore: static developer-only preview
 Widget preview() => const Text('Preview');
-""",
-      );
+""");
 
       final violations = checkProject(project);
 
