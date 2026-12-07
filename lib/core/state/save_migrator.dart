@@ -35,9 +35,9 @@ abstract final class SaveMigrator {
   static Map<String, Object?> _migrateV1ToV2(
     Map<String, Object?> source,
   ) {
-    final migrated = Map<String, Object?>.from(source)
-      ..putIfAbsent('progress', () => <String, Object?>{'xp': 0})
-      ..['schemaVersion'] = 2;
+    final migrated = Map<String, Object?>.from(source);
+    migrated.putIfAbsent('progress', () => <String, Object?>{'xp': 0});
+    migrated['schemaVersion'] = 2;
     return migrated;
   }
 }

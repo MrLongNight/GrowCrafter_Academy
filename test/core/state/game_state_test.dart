@@ -32,29 +32,29 @@ void main() {
         nowUtc: DateTime.utc(2026, 12, 7),
         rng: SeededRng(123),
       );
-      final json = original.toJson()
-        ..['settings'] = <String, Object?>{
-          'language': 'en',
-          'examsEnabled': false,
-          'permanentSpeedFactor': 'x1',
-          'reminderIntervalHours': 24,
-        }
-        ..['player'] = <String, Object?>{
-          'appearance': <String, Object?>{'hair': 'short'},
-          'jobId': 'warehouse',
-        }
-        ..['inventory'] = <Object?>[
-          <String, Object?>{'itemId': 'tent', 'quantity': 1},
-        ]
-        ..['plants'] = <Object?>[
-          <String, Object?>{'id': 'plant-1', 'stage': 'seedling'},
-        ]
-        ..['harvests'] = <Object?>[
-          <String, Object?>{'id': 'harvest-1', 'dryWeightGrams': 12.5},
-        ]
-        ..['journal'] = <Object?>[
-          <String, Object?>{'atUtc': '2026-12-07T12:00:00.000Z'},
-        ];
+      final json = original.toJson();
+      json['settings'] = <String, Object?>{
+        'language': 'en',
+        'examsEnabled': false,
+        'permanentSpeedFactor': 'x1',
+        'reminderIntervalHours': 24,
+      };
+      json['player'] = <String, Object?>{
+        'appearance': <String, Object?>{'hair': 'short'},
+        'jobId': 'warehouse',
+      };
+      json['inventory'] = <Object?>[
+        <String, Object?>{'itemId': 'tent', 'quantity': 1},
+      ];
+      json['plants'] = <Object?>[
+        <String, Object?>{'id': 'plant-1', 'stage': 'seedling'},
+      ];
+      json['harvests'] = <Object?>[
+        <String, Object?>{'id': 'harvest-1', 'dryWeightGrams': 12.5},
+      ];
+      json['journal'] = <Object?>[
+        <String, Object?>{'atUtc': '2026-12-07T12:00:00.000Z'},
+      ];
 
       final restored = GameState.fromJson(json);
 
@@ -65,9 +65,9 @@ void main() {
       final json = GameState.initial(
         nowUtc: DateTime.utc(2026, 12, 7),
         rng: SeededRng(1),
-      ).toJson()
-        ..['createdAtUtc'] = '2026-12-07T14:00:00+02:00'
-        ..['lastSeenUtc'] = '2026-12-07T15:00:00+02:00';
+      ).toJson();
+      json['createdAtUtc'] = '2026-12-07T14:00:00+02:00';
+      json['lastSeenUtc'] = '2026-12-07T15:00:00+02:00';
 
       final state = GameState.fromJson(json);
 
@@ -110,7 +110,8 @@ void main() {
       final json = GameState.initial(
         nowUtc: DateTime.utc(2026, 12, 7),
         rng: SeededRng(4),
-      ).toJson()..['futureOptionalField'] = <String, Object?>{'enabled': true};
+      ).toJson();
+      json['futureOptionalField'] = <String, Object?>{'enabled': true};
 
       expect(GameState.fromJson(json).schemaVersion, currentSaveSchemaVersion);
     });
@@ -120,18 +121,25 @@ void main() {
         nowUtc: DateTime.utc(2026, 12, 7),
         rng: SeededRng(5),
       ).toJson();
+      final invalidTimestamp = Map<String, Object?>.from(valid);
+      invalidTimestamp['createdAtUtc'] = 'not-a-date';
 
       expect(
-        () => GameState.fromJson(valid..['createdAtUtc'] = 'not-a-date'),
+        () => GameState.fromJson(invalidTimestamp),
         throwsFormatException,
       );
-      final invalidRng = Map<String, Object?>.from(valid)
-        ..['rng'] = <String, Object?>{};
-      expect(() => GameState.fromJson(invalidRng), throwsFormatException);
+      final invalidRng = Map<String, Object?>.from(valid);
+      invalidRng['rng'] = <String, Object?>{};
+      expect(
+        () => GameState.fromJson(invalidRng),
+        throwsFormatException,
+      );
     });
 
-    test('loads the frozen v1 JSON fixture and migrates it to v2', () {
-      final fixture = File('test/fixtures/save/v1.json').readAsStringSync();
+    test('loads the frozen v1 JSON fixture and migrates it to v2', () async {
+      final fixture = await File(
+        'test/fixtures/save/v1.json',
+      ).readAsString();
       final source = jsonDecode(fixture) as Map<String, Object?>;
 
       final migrated = SaveMigrator.migrate(source);
