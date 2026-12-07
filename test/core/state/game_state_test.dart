@@ -92,7 +92,10 @@ void main() {
         () => appearance.addAll(<String, Object?>{'hair': 'long'}),
         throwsUnsupportedError,
       );
-      expect(() => state.inventory.add('item'), throwsUnsupportedError);
+      expect(
+        () => state.inventory.add('item'),
+        throwsUnsupportedError,
+      );
     });
 
     test('toJson returns independent mutable collections', () {
@@ -112,7 +115,9 @@ void main() {
         nowUtc: DateTime.utc(2026, 12, 7),
         rng: SeededRng(4),
       ).toJson();
-      json['futureOptionalField'] = <String, Object?>{'enabled': true};
+      json['futureOptionalField'] = <String, Object?>{
+        'enabled': true,
+      };
 
       expect(
         GameState.fromJson(json).schemaVersion,
