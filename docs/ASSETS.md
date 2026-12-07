@@ -91,30 +91,50 @@ Spätere Varianten (P2): Auto-Wuchsform (kompakt), Sativa-Wuchsform (hoch), Indi
 
 **Verbindliche Varianten- und Animationsplanung für Equipment (MVP):**
 
-| Gegenstand | Growshop-Darstellung | Eingebaut/benutzt im Spiel | Zustände/Animation |
-|---|---|---|---|
-| LED-Lampe | eigenständige Produktansicht, leicht 3/4 | montierte Ansicht passend zur Zeltperspektive | mindestens AUS und EIN; identische Perspektive/Silhouette, EIN mit sichtbarer aktiver Lichtfläche (kein äußerer Schlagschatten/Glow als Teil des freigestellten Sprites) |
-| Abluftventilator | Produktansicht | montiert im Abluftweg | statisch, sofern Rotor nicht sichtbar; bei sichtbarem Rotor Animationsframes |
-| Aktivkohlefilter | Produktansicht | montierte Ansicht, mit Anschlüssen passend zum Schlauch | statisch |
-| Umluftventilator | Produktansicht | Clip-/Wand-/Stangenmontage im Zelt | Rotor-Animation mit 6–8 gleichmäßigen Frames; Abspielgeschwindigkeit steuert die simulierte Drehzahl. Optional separate Oszillations-Positionen, falls das Modell sichtbar schwenkt |
-| Flexschlauch | kompakte Verkaufs-/Produktansicht (z. B. gerollt) | installierte, gebogene/gestreckte Verbindungsform; bei Bedarf mehrere Verlaufsteile | keine Frame-Animation nötig; passende Formvarianten oder segmentierbare Stücke für unterschiedliche Einbauwege |
-| Thermo-Hygrometer | Produktansicht | montierte Ansicht im Zelt | Display bleibt als transparente/blanke Fläche oder sauberer Overlay-Bereich; Messwerte werden im Spiel gerendert, nicht in das Bild eingebrannt |
-| Zeitschaltuhr | Produktansicht | eingesteckt/platziert, sofern in der Szene sichtbar | Schaltzustand bei Bedarf über UI/Overlay; keine Bildserie nötig |
-| Zeltschloss | Produktansicht | am Zelt angebracht | geschlossen/offen nur dann als getrennte Sprites, wenn die Interaktion in der Szene sichtbar ist |
-| Stromkabel | ordentlich aufgerollte Produktansicht | verlegte/angeschlossene Form im Zelt | mehrere Verlauf-/Längenvarianten oder segmentierbare Kabelstücke; nicht das aufgerollte Shop-Bild wiederverwenden |
+Der MVP bekommt nur Animationen, die für die Kerninteraktion sichtbar etwas bringen:
+- **LED-Lampe:** zwei deckungsgleiche In-Game-Zustände AUS/EIN. Gleiche Kamera, Canvas-Größe, Silhouette und Position; nur die aktive Lichtfläche ändert sich. Ein zusätzlicher Glow wird – falls gewünscht – als einfacher Laufzeit-Effekt umgesetzt, nicht in den Sprite-Schatten eingebrannt.
+- **Umluftventilator:** 6–8 gleichmäßige Rotorframes. Die Abspielgeschwindigkeit bildet die gewählte Drehzahl ab; Stufe 0 stoppt die Animation. Das Gehäuse bleibt stehen. Eine separate Schwenkanimation ist kein MVP-Muss.
+- **Alle übrigen MVP-Equipment-Assets:** zunächst statisch. Keine vorsorglichen Frame-Serien oder Zustandsbilder ohne konkrete, sichtbare Gameplay-Anforderung.
 
-**Perspektiven-Regeln:** Für jeden Gegenstand werden die benötigten Ansichten vor der Generierung festgelegt. Shop-Sprites zeigen das Produkt verständlich und attraktiv; In-Game-Sprites müssen zur tatsächlichen Kamera, Montageposition und Anschlussgeometrie der Szene passen. Ein Shop-Sprite darf nur wiederverwendet werden, wenn Perspektive, Maßstab und Silhouette in der Einbausituation wirklich stimmen. Bei Schläuchen und Kabeln sind Form-/Verlaufvarianten wichtiger als bloße Drehungen desselben Bildes.
+**Perspektiven/Formvarianten werden pro Gegenstand begründet – nicht pauschal vervielfacht:**
 
-**Zustands- und Animations-Regeln:**
-- Schaltzustände (z. B. LED AUS/EIN) werden als getrennte Frames mit identischer Kamera, Größe, Silhouette und Position angelegt. Nur der Zustand ändert sich.
-- Bewegte Teile (z. B. Ventilatorrotor) werden als gleich große, gleich ausgerichtete Einzelbilder in zeitlich korrekter Reihenfolge angelegt. Für eine volle Rotorumdrehung sind 6–8 Frames der MVP-Standard; Drehzahl wird durch die Abspielrate gesteuert.
-- Sichtbares Schwenken/Oszillieren braucht bei Bedarf eine eigene Positionsanimation; Rotorrotation und Gehäusebewegung nicht vermischen.
-- Zustände, die sich zuverlässiger und sauberer zur Laufzeit darstellen lassen (z. B. Zahlen auf Displays, UI-Indikatoren, Helligkeits-/Licht-Overlay), werden im Code gerendert statt in Bilddateien eingebrannt.
-- Alle Frames eines Sets müssen dieselbe Canvas-Größe, Pivot-/Ankerposition, Perspektive und Objekt-Skalierung besitzen. Kein Frame darf abgeschnitten sein oder einen anderen Außen-/Kontaktschatten haben.
-- Keine Animation durch bloßes Drehen eines asymmetrischen Gesamt-Sprites vortäuschen, wenn dadurch Montage, Anschlüsse oder Gehäuse mitrotieren würden.
+| Gegenstand | MVP-Ansichten/Formen | Begründung |
+|---|---|---|
+| LED-Lampe | Shop-Produktansicht + montierte In-Game-Ansicht | Die Shop-Ansicht soll das Produkt verständlich zeigen; im Zelt muss die Montageperspektive stimmen. Die zwei EIN/AUS-Frames gelten nur für die In-Game-Ansicht. |
+| Abluftventilator | Shop-Ansicht; In-Game-Ansicht nur dann separat, wenn die Montageperspektive nicht passt | Kein Animationsset im MVP, sofern kein sichtbarer Rotor gebraucht wird. |
+| Aktivkohlefilter | Shop-Ansicht; bei Bedarf eine passende montierte Ansicht | Anschlüsse und Schlauchverbindung müssen im Zelt plausibel sein. |
+| Umluftventilator | Shop-Produktansicht + montierte In-Game-Ansicht | Clip-/Wand-/Stangenmontage ist eine andere Darstellung. Rotorframes gehören nur zur In-Game-Ansicht. |
+| Flexschlauch | Shop-Ansicht (z. B. gerollt) + benötigte Einbauform(en) | Gerollte Ware ist nicht als installierter Schlauchverlauf verwendbar. Nur tatsächlich benötigte Verläufe anlegen. |
+| Thermo-Hygrometer | Shop-Ansicht + montierte In-Game-Ansicht, falls Perspektive/Größe abweichen | Messwerte werden dynamisch als UI-Overlay gerendert; sie werden nicht in die Textur geschrieben. |
+| Zeitschaltuhr | Eine Shop-Ansicht; In-Game-Sprite nur falls im Szenenbild sichtbar und abweichend | Schaltlogik/Anzeige möglichst über UI statt zusätzliche Bildzustände. |
+| Zeltschloss | Eine Ansicht; zweite nur wenn die sichtbare Interaktion „offen/geschlossen“ sie erfordert | Keine vorsorglichen Varianten. |
+| Stromkabel | Shop-Ansicht (aufgerollt) + tatsächlich benötigter Anschluss-/Verlauf im Zelt | Keine beliebige Sammlung von Längen; nur die im MVP verwendete Verlegung abbilden. |
 
-**Asset-Namensschema:** `shop_item_<name>.png`, `equip_<name>_ingame.png`, Zustände als `equip_<name>_<zustand>.png`, Animationsframes als `equip_<name>_anim_01.png` … `_08.png`, Formvarianten als `equip_<name>_form_<variante>.png`. Die konkreten benötigten Varianten werden je Asset im Manifest dokumentiert; fehlende Varianten bleiben sichtbar als offen und dürfen nicht durch unpassende Shop-Sprites ersetzt werden.
+Ein Shop-Sprite darf für die In-Game-Ansicht wiederverwendet werden, wenn Perspektive, Maßstab, Silhouette und Montage plausibel übereinstimmen. Bei Schläuchen und Kabeln ist eine passende Form wichtiger als künstlich viele Drehwinkel.
 
+**Einheitliche Ablage, Produkt-IDs und Dateinamen:**
+
+- Quell-Master: `assets/source/generated/equipment/<product_id>/`
+- Freigegebene Laufzeit-Sprites: `assets/sprites/equipment/<product_id>/`
+- Statische Produkt-/Einbauansicht: `equip_<product_id>_shop.png` und `equip_<product_id>_ingame.png`
+- Schaltzustände: `equip_<product_id>_state_off.png`, `equip_<product_id>_state_on.png`
+- Animationsframes: `equip_<product_id>_anim_01.png` … `_08.png`
+- `product_id` ist eindeutig, kleingeschrieben, ASCII, snake_case und bleibt stabil. Keine Dateinamen mit wechselnden Anzeigenamen, Preisen oder Hersteller-Marketingnamen.
+- Quelldateien und Laufzeitdateien bleiben getrennt. Nur freigegebene, geprüfte Laufzeitdateien werden importiert; keine losen Dateien direkt in Sammelordnern ablegen.
+
+**Drei Produkt- und Preisklassen für den finalen Growshop (Katalogstruktur, keine MVP-Asset-Pflicht):**
+
+Der finale Shop soll je Equipment-Kategorie drei klar unterscheidbare Klassen anbieten: `entry`, `standard`, `premium`. Jede konkrete Produktvariante erhält eine stabile `product_id`, eine `tier`-Zuordnung, eine fiktive `manufacturer_id`, Anzeigename, Preis, technische Werte und eine explizite Referenz auf ihr Asset-Set. Hersteller-/Produktnamen sind Katalogdaten, keine Dateinamen.
+
+- Produktdaten werden zentral in `assets/data/equipment_catalog.json` gepflegt; fiktive Hersteller-IDs und Anzeigenamen werden dort bzw. in einer zentralen Hersteller-Registry verwaltet. Keine Herstellerdaten verstreut in Dart-Code oder Asset-Dateinamen.
+- Ein Produkt bekommt ein eigenes Asset-Set, wenn es visuell tatsächlich anders aussieht oder andere Montage-/Formvarianten benötigt. Produkte dürfen ein gemeinsames Sprite-Set referenzieren, wenn sie im Spiel visuell identisch dargestellt werden; nicht für jede Preisklasse blind Bilder duplizieren.
+- Der MVP braucht noch nicht alle drei Klassen oder alle Hersteller. Die Datenstruktur soll sie später sauber aufnehmen können, ohne die Asset-Ablage umzubauen.
+
+**QA- und Konsistenzregeln für Varianten:**
+- Alle Zustands-/Animationsframes eines Sets haben identische Canvas-Größe, Pivot-/Ankerposition, Perspektive und Objekt-Skalierung.
+- Nur das beabsichtigte Merkmal ändert sich. Gehäuse, Anschlüsse, Montage und Außenkontur bleiben stabil.
+- Keine Animation durch Rotation des gesamten Ventilator-Sprites, wenn dadurch Gehäuse oder Halterung mitrotieren würden.
+- Keine zusätzlichen Perspektiven, Formen oder Animationen erstellen, solange sie keinen klaren Zweck im MVP oder finalen Shop erfüllen.
 ### 4.5 Growshop (MVP)
 
 | ID | Inhalt |
