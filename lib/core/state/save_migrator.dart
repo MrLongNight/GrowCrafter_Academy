@@ -6,22 +6,22 @@ abstract final class SaveMigrator {
   /// Latest supported game-state schema version.
   static const int currentVersion = 2;
 
-  /// Applies migrations until [currentSaveSchemaVersion] is reached.
+  /// Applies migrations until [currentVersion] is reached.
   static Map<String, Object?> migrate(Map<String, Object?> source) {
     final version = source['schemaVersion'];
     if (version is! int || version < 1) {
       throw const FormatException('Invalid save schema version.');
     }
-    if (version > currentSaveSchemaVersion) {
+    if (version > currentVersion) {
       throw FormatException(
         'Save schema $version is newer than supported schema '
-        '$currentSaveSchemaVersion.',
+        '$currentVersion.',
       );
     }
 
     var result = Map<String, Object?>.from(source);
     var currentVersion = version;
-    while (currentVersion < currentSaveSchemaVersion) {
+    while (currentVersion < currentVersion) {
       switch (currentVersion) {
         case 1:
           result = _migrateV1ToV2(result);
@@ -36,9 +36,8 @@ abstract final class SaveMigrator {
   }
 
   static Map<String, Object?> _migrateV1ToV2(Map<String, Object?> source) {
-    final migrated = Map<String, Object?>.from(source);
-    migrated.putIfAbsent('progress', () => <String, Object?>{'xp': 0});
-    migrated['schemaVersion'] = 2;
-    return migrated;
+    return Map<String, Object?>.from(source)
+      ..putIfAbsent('progress', () => <String, Object?>{'xp': 0})
+      ..['schemaVersion'] = 2;
   }
 }

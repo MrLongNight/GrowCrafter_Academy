@@ -13,7 +13,7 @@ final class GameState {
     required SeededRng rng,
   }) {
     final timestamp = nowUtc.toUtc().toIso8601String();
-    return GameState.fromJson(<String, Object?>{
+    return fromJson(<String, Object?>{
       'schemaVersion': SaveMigrator.currentVersion,
       'createdAtUtc': timestamp,
       'lastSeenUtc': timestamp,
@@ -54,7 +54,7 @@ final class GameState {
     final rng = _readMap(migrated['rng'], 'rng');
     SeededRng.fromJson(rng);
 
-    return GameState._(
+    return _(
       schemaVersion: SaveMigrator.currentVersion,
       createdAtUtc: createdAtUtc,
       lastSeenUtc: lastSeenUtc,
@@ -176,13 +176,16 @@ Map<String, Object?> _readMap(Object? value, String field) {
 }
 
 Map<String, Object?> _freezeMap(Map<String, Object?> value) =>
-    _freezeValue(value) as Map<String, Object?>;
+    Map<String, Object?>.unmodifiable({
+      for (final entry in value.entries)
+        entry.key: _freezeValue(entry.value),
+    });
 
 List<Object?> _freezeList(Object? value, String field) {
   if (value is! List) {
     throw FormatException('Missing or invalid $field array.');
   }
-  return _freezeValue(value) as List<Object?>;
+  return List<Object?>.unmodifiable(value.map(_freezeValue));
 }
 
 Object? _freezeValue(Object? value) {
@@ -209,10 +212,13 @@ Object? _freezeValue(Object? value) {
 }
 
 Map<String, Object?> _copyMap(Map<String, Object?> value) =>
-    _copyValue(value) as Map<String, Object?>;
+    <String, Object?>{
+      for (final entry in value.entries)
+        entry.key: _copyValue(entry.value),
+    };
 
 List<Object?> _copyList(List<Object?> value) =>
-    _copyValue(value) as List<Object?>;
+    value.map(_copyValue).toList();
 
 Object? _copyValue(Object? value) {
   if (value is Map) {

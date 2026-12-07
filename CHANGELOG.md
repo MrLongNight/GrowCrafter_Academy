@@ -17,3 +17,4 @@ All notable changes to this project will be documented in this file.
 - [M1.1] UTC-/Fake-Clock, lokale Zeitansicht und fester Simulationsschritt ergänzt; Quality- und Android-APK-Actions erfolgreich.
 - [M1.2] Plattformübergreifenden PCG32-Generator mit deterministischen Forks, Verteilungsfunktionen und serialisierbarem Zustand ergänzt; Flutter Quality Checks erfolgreich.
 - [M1.3] Unveränderliches GameState-Snapshotmodell, JSON-Roundtrip und v1→v2-Migration ergänzt.
+- [M1.3] CI-Analysefehler im Savegame-Modell und Migrator behoben.
