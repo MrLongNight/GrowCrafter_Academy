@@ -3,7 +3,7 @@
 | ID | Datum | Frage | Entscheidung | Konsequenz | Status |
 |---|---|---|---|---|---|
 | D-001 | 2026-12-07 | Tech-Stack | Flutter stable, Dart 3, Flame, Riverpod, reine-Dart-Core-Schicht | Architektur folgt agents.md §4 und §6 | fest |
-| D-002 | 2026-12-07 | Android-Package | Platzhalter `com.example.growacademy` bis Marken-/Package-Recherche | Vor Store-Release ersetzen und die APP-ID zentral pruefen | TBD |
+| D-002 | 2026-12-07 | Android-Package | `com.mrlongnight.growcrafteracademy` (Android Application ID und Namespace) | Vor Store-Release Marken-/Package-Verfügbarkeit prüfen; nach Veröffentlichung nicht mehr ändern | TBD |
 | D-003 | 2026-12-07 | Ausrichtung | Hochformat/Portrait | Android-Activity auf Portrait festgelegt | fest |
 | D-004 | 2026-12-07 | Lints | `very_good_analysis` 11.1.0 statt nur Standard-Flutter-Lints | Strengeres Analyseprofil ab M0.2 | fest |
 | D-005 | 2026-12-07 | Starting Coins | 500 Coins | Vollstaendiges Basis-Setup als MVP-Start erreichbar; Playtest-Balancing offen | TBD nach Playtest |
@@ -17,4 +17,4 @@
 
 - Verbrauchsraten fuer Wasser und Nährstoffe
 - Ertrags- und Qualitaetskoeffizienten
-- finaler App-Name und Android-Package
+- Marken-/Package-Verfügbarkeit von `com.mrlongnight.growcrafteracademy` vor Store-Release prüfen
