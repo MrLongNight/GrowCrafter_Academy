@@ -2,6 +2,8 @@
 
 Stand 07.12.2026 · Phasen M0–M11 · jeder Task ist ein fertiger Prompt für den Coding-Agent.
 
+**Umsetzungsstand:** M0.1-Grundgeruest (Ordnerstruktur, Portrait-Dokumentation, Android API 36) vorbereitet. Build-/Emulator-Verifikation steht noch aus.
+
 ## So benutzt du diese Datei
 
 1. Reihenfolge einhalten (Abhängigkeiten stehen bei jeder Phase).

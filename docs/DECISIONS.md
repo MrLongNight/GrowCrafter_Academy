@@ -12,6 +12,7 @@
 | D-008 | 2026-12-07 | Jobwechsel | 50 Prozent Lohn; vorheriger Job 48 Stunden gesperrt | In M2.4 implementieren | TBD nach Playtest |
 | D-009 | 2026-12-07 | Rewarded Ads | 10 Coins pro Video; gemeinsames Tageslimit 5 inkl. Boost-Videos | In M7/F2 konfigurieren | TBD nach Playtest |
 | D-010 | 2026-12-07 | UI-Material-Paket | `material_ui` 1.12.0 fuer Flutter 3.50+ | Ersetzt das ab Flutter 3.50 deprecierte `flutter/material.dart` | fest |
+| D-011 | 2026-12-07 | Android SDK-Level | `compileSdk` und `targetSdk` auf API 36; `minSdk` folgt dem Flutter-SDK-Default | Google Play verlangt fuer neue Apps und Updates seit 31.08.2026 mindestens Android 16 / API 36; bei kuenftigen Policy-Aenderungen erneut pruefen. Quelle: https://developer.android.com/google/play/requirements/target-sdk | fest |
 
 ## Open TBD
 
