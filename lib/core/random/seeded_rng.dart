@@ -20,7 +20,7 @@ final class SeededRng {
     }
 
     final seedValue = BigInt.from(seed);
-    return new _seeded(
+    return SeededRng._seeded(
       seedValue,
       BigInt.from(54),
       seedValue,
@@ -28,7 +28,7 @@ final class SeededRng {
     );
   }
 
-  SeededRng._seeded(
+  new _seeded(
     BigInt seed,
     BigInt sequence,
     this._rootSeed,
@@ -37,7 +37,7 @@ final class SeededRng {
       _increment = (sequence << 1) | BigInt.one {
     nextUint32();
     _state = (_state + seed) & _mask64;
-    _nextUint32();
+    nextUint32();
   }
 
   new _restore({
@@ -46,7 +46,7 @@ final class SeededRng {
     required this._rootSeed,
     required this._streamKey,
     required this._gaussianSpare,
-  }) : _gaussianSpare = gaussianSpare;
+  });
 
   factory fromJson(Map<String, Object?> json) {
     if (json['algorithm'] != 'pcg32-xsh-rr-64/32' || json['version'] != 1) {
