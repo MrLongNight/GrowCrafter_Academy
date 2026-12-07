@@ -80,6 +80,25 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35
       }
+    },
+    {
+      "id": "led_lampe_shop_candidate",
+      "source": "assets/source/generated/equipment/led_lampe_shop_candidate.png",
+      "mode": "single",
+      "output": "assets/sprites/equipment/led_lampe_shop_candidate.png",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "background_removal": {
+        "color": [
+          236,
+          19,
+          145
+        ],
+        "chroma_tolerance": 0.08,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35
+      }
     }
   ]
 }
