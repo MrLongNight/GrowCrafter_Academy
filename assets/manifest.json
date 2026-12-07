@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "GrowCrafter Academy",
-  "notes": "Original PNG master files are archived under assets/source/generated/. The sprite import pipeline requires real PNG transparency, then only crops sprite sheets and normalizes dimensions. It never removes or guesses backgrounds. Original masters are not runtime assets.",
+  "notes": "Original PNG master files are archived under assets/source/generated/. The sprite import pipeline can preserve existing alpha or, for explicitly configured magenta-background tests, remove edge-connected magenta and magenta-tinted shadows before cropping and normalization. Original masters are not runtime assets.",
   "assets": [
     {
       "id": "grow_tent_closed",
@@ -86,6 +86,21 @@
       "role": "source_sheet",
       "sourceFile": "assets/source/generated/game_status_icon_master_sheet.png",
       "processing": "source_only_requires_alpha"
+    },
+    {
+      "id": "thermo_hygrometer_background_removal_test",
+      "file": "assets/source/generated/thermo_hygrometer_background_removal_test.png",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxdilwbw001il508vb4qzyje",
+      "source": "game_asset_studio",
+      "date": "2026-12-07",
+      "sourceUrl": "https://nebulacafe.studio/api/image/cmxdilwbw001il508vb4qzyje?i=0",
+      "transferStatus": "pending",
+      "notes": "Single digital thermo-hygrometer test image on solid magenta background; configured for GitHub Actions chroma-key and shadow-removal QA. LCD intentionally blank.",
+      "role": "source_image",
+      "sourceFile": "assets/source/generated/thermo_hygrometer_background_removal_test.png",
+      "processing": "pending_background_removal_test"
     }
   ],
   "rejected": [
