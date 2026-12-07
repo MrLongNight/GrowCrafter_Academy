@@ -64,6 +64,19 @@ void main() {
     expect(events, contains(isA<SaveRecovered>()));
   });
 
+  test('recovers the backup when the primary file is missing', () async {
+    final original = createState(20);
+    await repository.save(original);
+    await repository.save(createState(21));
+    await repository.saveFile.delete();
+
+    final restored = await repository.load();
+
+    expect(restored?.toJson(), original.toJson());
+    expect(repository.saveFile.existsSync(), isTrue);
+    expect(events, contains(isA<SaveRecovered>()));
+  });
+
   test('detects payload changes when the checksum is not updated', () async {
     await repository.save(createState(12));
     final envelope = jsonDecode(

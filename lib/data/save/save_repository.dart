@@ -84,7 +84,10 @@ final class SaveRepository {
       }
     }
     if (await backupFile.exists()) {
-      return await _readSave(backupFile);
+      final recovered = await _readSave(backupFile);
+      await backupFile.copy(saveFile.path);
+      onEvent?.call(const SaveRecovered());
+      return recovered;
     }
     return null;
   }

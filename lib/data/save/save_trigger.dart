@@ -60,6 +60,7 @@ final class DebouncedSaveTrigger implements SaveTrigger {
   Future<void> flush() async {
     _timer?.cancel();
     await _flushPending();
+    await _writeQueue;
   }
 
   @override
