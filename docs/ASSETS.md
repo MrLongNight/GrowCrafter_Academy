@@ -29,7 +29,7 @@ no gradients (except very subtle), NO text, NO letters, NO logos, NO brand names
 NO watermark, NO signature. Side view or slight 3/4 view, consistent camera angle for the whole set.
 ```
 
-**Hintergrund für freigestellte Objekte:** Immer `solid flat magenta background #FF00FF, no shadow on the background, object fully inside the frame with margin` verlangen. Freigestellte Objekte müssen als PNG mit echtem Alpha-Kanal erzeugt werden. Die Import-Pipeline entfernt keine Hintergründe und verändert keine Hintergrundfarben.
+**Hintergrund für freigestellte Objekte:** Wenn kein echtes Alpha geliefert wird, kann ein einfarbiger Chroma-Key-Hintergrund als Notlösung verwendet werden. Die Import-Pipeline entfernt ausschließlich randverbundene Pixel der explizit konfigurierten Key-Farbe. **Eingebackene Objekt-/Kontaktschatten sind damit nicht zuverlässig entfernbar** (insbesondere graue/schwarze Schatten oder Schatten mit anderer Farbe). Solche Bilder gelten als Ausschuss und werden nicht importiert. Keine nachträgliche Schattenentfernung versprechen oder durch bloßes Chroma-Keying vortäuschen. Bevorzugt werden echte transparente PNGs ohne äußere Schatten.
 
 ## 3. Workflow mit ChatGPT (damit Ergebnisse konsistent und fehlerarm werden)
 
@@ -40,7 +40,7 @@ NO watermark, NO signature. Side view or slight 3/4 view, consistent camera angl
 5. **Ein Ziel pro Prompt.** Kein „und außerdem“. Maximal ein Thema (z. B. 9 Equipment-Icons).
 6. **Qualitätstor:** Jedes Ergebnis wird mit der QA-Checkliste (Abschnitt 6) bewertet; nur `approved` kommt ins Spiel (Manifest-Status). Maximal 3 Versuche pro Sheet, dann Prompt vereinfachen oder manuell korrigieren.
 7. **Dokumentation:** Prompt-ID, Datum und Ergebnis im Manifest, Rohbild in `_source/`.
-8. **Import:** Das Skript (Abschnitt 7) verarbeitet Einzelbilder und vorhandene Rasterzellen, entfernt nur bei expliziter Konfiguration den Magenta-Hintergrund und normiert anschließend die Größe.
+8. **Import:** Das Skript (Abschnitt 7) verarbeitet Einzelbilder und vorhandene Rasterzellen, entfernt nur bei expliziter Konfiguration randverbundene Chroma-Key-Hintergründe und normiert anschließend die Größe. Es entfernt keine zuverlässig erkennbaren, bereits ins Bild gerenderten Objekt- oder Kontaktschatten. Bei sichtbaren Außenschatten: Quelle verwerfen, nicht importieren.
 
 ## 4. Asset-Übersicht
 
@@ -301,3 +301,8 @@ Der Workflow führt vor dem Zuschnitt `python -m unittest discover -s tool/asset
 - Konsistenz schlecht: Prompt auf weniger Objekte reduzieren, mehr Referenzbilder, Pflanzenzustände per Bearbeitung statt Neu-Erzeugung.
 - Weiterhin schlecht: Einzelne Kernassets (Charakter, Pflanzen) von einer Illustratorin/einem Illustrator anfertigen lassen und den Rest per KI ergänzen (Stilvorlage = freigegebene Master).
 - Rechtlich: KI-Bilder sind in der Regel nicht urheberrechtlich geschützt (siehe COMPLIANCE §4); eigene Nachbearbeitung und Zusammenstellung dokumentieren.
+
+
+## 9. Verworfenes Material
+
+- `grow_supplies_master_sheet` (3×3, 07.12.2026) wurde wegen sichtbarer, in die Bildpixel eingebrannter Außenschatten verworfen und aus Manifest, Downloadliste und Repository-Quelle entfernt. Die enthaltenen Objekte werden nicht als Runtime-Sprites verwendet.
