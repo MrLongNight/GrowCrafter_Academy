@@ -16,6 +16,11 @@
       "id": "thermo_hygrometer_background_removal_test",
       "url": "https://nebulacafe.studio/api/image/cmxdilwbw001il508vb4qzyje?i=0&download=1",
       "path": "assets/source/generated/thermo_hygrometer_background_removal_test.png"
+    },
+    {
+      "id": "led_lampe_shop_candidate",
+      "url": "https://nebulacafe.studio/api/image/cmxdpm3dd000hjr08e3i0od4g?i=0&download=1",
+      "path": "assets/source/generated/equipment/led_lampe_shop_candidate.png"
     }
   ],
   "processing": "assets/processing.json"
