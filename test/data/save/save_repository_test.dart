@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:growcrafter_academy/core/events/game_event.dart';
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/data/save/save_repository.dart';
@@ -9,6 +10,7 @@ import 'package:growcrafter_academy/data/save/save_repository.dart';
 void main() {
   late Directory temporaryDirectory;
   late SaveRepository repository;
+  late List<GameEvent> events;
 
   GameState createState(int seed) => GameState.initial(
     nowUtc: DateTime.utc(2026, 12, 7, 12),
@@ -19,7 +21,11 @@ void main() {
     temporaryDirectory = await Directory.systemTemp.createTemp(
       'growcrafter_save_test_',
     );
-    repository = SaveRepository(directory: temporaryDirectory);
+    events = <GameEvent>[];
+    repository = SaveRepository(
+      directory: temporaryDirectory,
+      onEvent: events.add,
+    );
   });
 
   tearDown(() async {
@@ -55,6 +61,7 @@ void main() {
     final restored = await repository.load();
 
     expect(restored?.toJson(), original.toJson());
+    expect(events, contains(isA<SaveRecovered>()));
   });
 
   test('detects payload changes when the checksum is not updated', () async {
@@ -118,3 +125,4 @@ void main() {
     expect((await repository.load())?.toJson(), original.toJson());
   });
 }
+
