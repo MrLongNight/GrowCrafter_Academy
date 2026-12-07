@@ -44,7 +44,7 @@ jobs:
             path="$(jq -r '.path' <<< "$asset")"
             id="$(jq -r '.id' <<< "$asset")"
             case "$url" in
-              https://nebulacafe.studio/api/image/*\?download=1) ;;
+              https://nebulacafe.studio/api/image/*download=1) ;;
               *) echo "Rejected unexpected download URL for $id"; exit 1 ;;
             esac
             case "$path" in
