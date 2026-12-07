@@ -26,66 +26,6 @@
       "id": "thermo_hygrometer_background_removal_test",
       "url": "https://nebulacafe.studio/api/image/cmxdilwbw001il508vb4qzyje?i=0&download=1",
       "path": "assets/source/generated/thermo_hygrometer_background_removal_test.png"
-    },
-    {
-      "id": "icon_wasser",
-      "url": "https://nebulacafe.studio/api/image/cmxdmv5y7000el308gq65gym7?i=0&download=1",
-      "path": "assets/source/generated/icon_wasser.png"
-    },
-    {
-      "id": "icon_naehrstoffe",
-      "url": "https://nebulacafe.studio/api/image/cmxdmvczr000gl308whi4rini?i=0&download=1",
-      "path": "assets/source/generated/icon_naehrstoffe.png"
-    },
-    {
-      "id": "icon_licht",
-      "url": "https://nebulacafe.studio/api/image/cmxdmvjpw000il308ws5pchzd?i=0&download=1",
-      "path": "assets/source/generated/icon_licht.png"
-    },
-    {
-      "id": "icon_temperatur",
-      "url": "https://nebulacafe.studio/api/image/cmxdmvqdk000kl308a4e6jj8g?i=0&download=1",
-      "path": "assets/source/generated/icon_temperatur.png"
-    },
-    {
-      "id": "icon_luftfeuchte",
-      "url": "https://nebulacafe.studio/api/image/cmxdmx9bw004rl9072kwisz49?i=0&download=1",
-      "path": "assets/source/generated/icon_luftfeuchte.png"
-    },
-    {
-      "id": "icon_gesundheit",
-      "url": "https://nebulacafe.studio/api/image/cmxdmxfwz004tl907i9zfdknz?i=0&download=1",
-      "path": "assets/source/generated/icon_gesundheit.png"
-    },
-    {
-      "id": "icon_stress",
-      "url": "https://nebulacafe.studio/api/image/cmxdmxmzg004yl907etifcf8p?i=0&download=1",
-      "path": "assets/source/generated/icon_stress.png"
-    },
-    {
-      "id": "icon_coins",
-      "url": "https://nebulacafe.studio/api/image/cmxdmxtrq0050l9077mei8hqy?i=0&download=1",
-      "path": "assets/source/generated/icon_coins.png"
-    },
-    {
-      "id": "icon_pruefung",
-      "url": "https://nebulacafe.studio/api/image/cmxdmz2sd005dl907mcqh9gyx?i=0&download=1",
-      "path": "assets/source/generated/icon_pruefung.png"
-    },
-    {
-      "id": "icon_tagebuch",
-      "url": "https://nebulacafe.studio/api/image/cmxdmz97z005fl9078n9eigsw?i=0&download=1",
-      "path": "assets/source/generated/icon_tagebuch.png"
-    },
-    {
-      "id": "icon_stern_voll",
-      "url": "https://nebulacafe.studio/api/image/cmxdmzfoc005hl90763uquujl?i=0&download=1",
-      "path": "assets/source/generated/icon_stern_voll.png"
-    },
-    {
-      "id": "icon_stern_leer",
-      "url": "https://nebulacafe.studio/api/image/cmxdmzmpc005jl907s55i3vdg?i=0&download=1",
-      "path": "assets/source/generated/icon_stern_leer.png"
     }
   ],
   "processing": "assets/processing.json"
