@@ -35,21 +35,6 @@ jobs:
       - name: Generate localizations
         run: flutter gen-l10n
 
-      - name: Show generated localization files (temporary)
-        run: |
-          find lib/l10n/generated -type f -maxdepth 2 -print
-          for file in lib/l10n/generated/*.dart; do echo "=== $file ==="; cat "$file"; done
-
-      - name: Format diagnostics (temporary)
-        run: |
-          dart format lib/app/my_app.dart lib/ui/home/home_screen.dart lib/ui/settings/settings_screen.dart
-          echo '=== MY APP ==='
-          cat lib/app/my_app.dart
-          echo '=== HOME SCREEN ==='
-          cat lib/ui/home/home_screen.dart
-          echo '=== SETTINGS SCREEN ==='
-          cat lib/ui/settings/settings_screen.dart
-
       - name: Check Dart formatting
         run: dart format --set-exit-if-changed .
 

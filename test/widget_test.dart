@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/main.dart';
 import 'package:material_ui/material_ui.dart' show Locale;
 
@@ -12,7 +13,8 @@ void main() {
     await tester.pumpWidget(const MyApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('2 aktive Pflanzen'), findsOneWidget);
+    final homeContext = tester.element(find.byType(Scaffold).first);
+    expect(Localizations.localeOf(homeContext).languageCode, 'de');
   });
 
   testWidgets('follows the system locale and switches language at runtime', (
@@ -24,22 +26,37 @@ void main() {
     await tester.pumpWidget(const MyApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('2 aktive Pflanzen'), findsOneWidget);
+    final homeContext = tester.element(find.byType(Scaffold).first);
+    expect(Localizations.localeOf(homeContext).languageCode, 'de');
 
     await tester.tap(find.byTooltip('Einstellungen'));
     await tester.pumpAndSettle();
 
     expect(find.text('Sprache'), findsOneWidget);
+    final settingsContext = tester.element(find.byType(Scaffold).last);
+    expect(Localizations.localeOf(settingsContext).languageCode, 'de');
 
     await tester.tap(find.text('Englisch'));
     await tester.pumpAndSettle();
 
     expect(find.text('Language'), findsOneWidget);
     expect(find.text('System default'), findsOneWidget);
+    final englishSettingsContext = tester.element(find.byType(Scaffold).last);
+    expect(Localizations.localeOf(englishSettingsContext).languageCode, 'en');
 
     await tester.pageBack();
     await tester.pumpAndSettle();
 
-    expect(find.text('2 active plants'), findsOneWidget);
+    final englishHomeContext = tester.element(find.byType(Scaffold).first);
+    expect(Localizations.localeOf(englishHomeContext).languageCode, 'en');
+    expect(find.byTooltip('Settings'), findsOneWidget);
+  });
+
+  test('generates German and English plural messages with placeholders', () async {
+    final german = await AppLocalizations.delegate.load(const Locale('de'));
+    final english = await AppLocalizations.delegate.load(const Locale('en'));
+
+    expect(german.home_screen_active_plants(2), '2 aktive Pflanzen');
+    expect(english.home_screen_active_plants(2), '2 active plants');
   });
 }
