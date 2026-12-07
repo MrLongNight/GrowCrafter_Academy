@@ -77,16 +77,19 @@ void main() {
     await expectLater(repository.load(), throwsFormatException);
   });
 
-  test('keeps the previous save readable after an interrupted temp write', () async {
-    final original = createState(15);
-    await repository.save(original);
-    final temporary = File(
-      temporaryDirectory.uri.resolve('save.json.tmp').toFilePath(),
-    );
-    await temporary.writeAsString('{incomplete');
+  test(
+    'keeps the previous save readable after an interrupted temp write',
+    () async {
+      final original = createState(15);
+      await repository.save(original);
+      final temporary = File(
+        temporaryDirectory.uri.resolve('save.json.tmp').toFilePath(),
+      );
+      await temporary.writeAsString('{incomplete');
 
-    expect((await repository.load())?.toJson(), original.toJson());
-  });
+      expect((await repository.load())?.toJson(), original.toJson());
+    },
+  );
 
   test('returns null when no primary or backup save exists', () async {
     expect(await repository.load(), isNull);
