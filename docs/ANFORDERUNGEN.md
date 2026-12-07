@@ -58,11 +58,11 @@ Autoflowering: insgesamt ca. 10–12 Wochen, Lichtzyklus 18/6 bis 20/4. Erde-pH 
 
 ## 6. Genetik: Samen und Stecklinge
 
-Echte Sorten in mehreren Preisklassen, angeboten von **fiktiven** Samenbanken im lokalen Growshop. Sortennamen nur nach Prüfung (COMPLIANCE.md §4). ✅
+Echte Sorten werden im späteren Ausbau in mehreren Preisklassen und über **fiktive** Samenbanken angeboten. Der MVP benötigt weder mehrere Preisklassen noch ein großes Sortiment: Er enthält nur eine kleine feste Samenauswahl für den vollständigen Spielablauf. Sortennamen nur nach Prüfung (COMPLIANCE.md §4). ✅
 
 | | Samen | Stecklinge |
 |---|---|---|
-| Angebot | groß, wechselt im Spielverlauf, gelegentlich Rabatte | deutlich kleiner, selten wechselnd, gelegentlich Rabatte |
+| Angebot | MVP: kleine feste Auswahl; größere, wechselnde Auswahl und Rabatte erst nach dem MVP | Nicht im MVP; später optional |
 | Recht | 100 % legal, kein Risiko | Rechtslage umstritten (BGH-Linie: unverwurzelt/ohne Medium); Ingame kein Risiko, Lerntext mit Stand-Datum |
 | Kosten | günstiger | teurer |
 | Zeit bis Ernte | länger (Keimung nötig) | kürzer (startet in Vegetation) |
@@ -123,7 +123,7 @@ Echte Sorten in mehreren Preisklassen, angeboten von **fiktiven** Samenbanken im
 - 🔶 Während der Schicht sind Wohnung/Shop-Aktionen gesperrt, Geräte laufen automatisch weiter. **Lernen (Kurse, Prüfungen) bleibt immer möglich.**
 - 🔶 Defaults: Jobwechsel in der Schicht = 50 % Lohn + 48 h Sperre.
 
-**Growshop:** lokal, mit Kategorien aus Kurs-Freischaltungen. Samen-Angebot wechselt (deterministische Rotation ohne Server), Rabattaktionen gelegentlich. ✅
+**Growshop:** lokal, mit Kategorien aus Kurs-Freischaltungen. Im MVP gibt es eine kleine feste Auswahl notwendiger Samen ohne Rotation oder Rabattaktionen. Ein wachsendes Sortiment, mehrere Preisklassen und Angebotsrotation sind optionale spätere Ausbaustufen. ✅
 
 ## 10. Ernte, Belohnung, Progression 🔶 (Design für dich ausgearbeitet)
 
