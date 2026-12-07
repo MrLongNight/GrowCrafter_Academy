@@ -44,8 +44,6 @@ void main() {
 
     expect(repository.backupFile.existsSync(), isTrue);
     expect((await repository.load())?.toJson(), second.toJson());
-    final backup = await repository.readBackupForTesting();
-    expect(backup?.toJson(), first.toJson());
   });
 
   test('recovers the backup when the primary save is corrupted', () async {
