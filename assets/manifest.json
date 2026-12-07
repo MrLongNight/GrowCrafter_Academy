@@ -101,6 +101,62 @@
       "role": "sprite",
       "sourceFile": "assets/source/generated/thermo_hygrometer_background_removal_test.png",
       "processing": "background_removed_then_cropped_and_normalized"
+    },
+    {
+      "id": "icon_wasser",
+      "file": "assets/ui/icons/icon_wasser.png",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxdmv5y7000el308gq65gym7",
+      "source": "game_asset_studio",
+      "date": "2026-12-07",
+      "sourceUrl": "https://nebulacafe.studio/api/image/cmxdmv5y7000el308gq65gym7?i=0",
+      "role": "sprite",
+      "sourceFile": "assets/source/generated/icon_wasser.png",
+      "processing": "background_removed_then_normalized",
+      "notes": "Blue water droplet status icon. Generated as a single icon in a matched four-icon set. Requires visual QA and alpha verification before approval."
+    },
+    {
+      "id": "icon_naehrstoffe",
+      "file": "assets/ui/icons/icon_naehrstoffe.png",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxdmvczr000gl308whi4rini",
+      "source": "game_asset_studio",
+      "date": "2026-12-07",
+      "sourceUrl": "https://nebulacafe.studio/api/image/cmxdmvczr000gl308whi4rini?i=0",
+      "role": "sprite",
+      "sourceFile": "assets/source/generated/icon_naehrstoffe.png",
+      "processing": "background_removed_then_normalized",
+      "notes": "Generic nutrient bottle status icon. Generated as a single icon in a matched four-icon set. Requires visual QA and alpha verification before approval."
+    },
+    {
+      "id": "icon_licht",
+      "file": "assets/ui/icons/icon_licht.png",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxdmvjpw000il308ws5pchzd",
+      "source": "game_asset_studio",
+      "date": "2026-12-07",
+      "sourceUrl": "https://nebulacafe.studio/api/image/cmxdmvjpw000il308ws5pchzd?i=0",
+      "role": "sprite",
+      "sourceFile": "assets/source/generated/icon_licht.png",
+      "processing": "background_removed_then_normalized",
+      "notes": "Yellow sun/light status icon. Generated as a single icon in a matched four-icon set. Requires visual QA and alpha verification before approval."
+    },
+    {
+      "id": "icon_temperatur",
+      "file": "assets/ui/icons/icon_temperatur.png",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxdmvqdk000kl308a4e6jj8g",
+      "source": "game_asset_studio",
+      "date": "2026-12-07",
+      "sourceUrl": "https://nebulacafe.studio/api/image/cmxdmvqdk000kl308a4e6jj8g?i=0",
+      "role": "sprite",
+      "sourceFile": "assets/source/generated/icon_temperatur.png",
+      "processing": "background_removed_then_normalized",
+      "notes": "Analog thermometer status icon. Generated as a single icon in a matched four-icon set. Requires visual QA and alpha verification before approval."
     }
   ],
   "rejected": [
