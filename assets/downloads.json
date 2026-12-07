@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "source": "Game Asset Studio",
+  "assets": [
+    {
+      "id": "grow_tent_closed_empty",
+      "url": "https://nebulacafe.studio/api/image/cmxcwdr59003fkz089vzkfttq?download=1",
+      "path": "assets/sprites/equipment/growzelt_geschlossen_leer.png"
+    },
+    {
+      "id": "grow_tent_open_empty",
+      "url": "https://nebulacafe.studio/api/image/cmxcwgove0007jz08wsfo6xai?download=1",
+      "path": "assets/sprites/equipment/growzelt_offen_leer.png"
+    },
+    {
+      "id": "plant_growth_master_sheet",
+      "url": "https://nebulacafe.studio/api/image/cmxcwevbe002cjw077d14n8g3?download=1",
+      "path": "assets/sprites/pflanzen/pflanzen_wachstumsphasen_master.png"
+    },
+    {
+      "id": "core_equipment_master_sheet",
+      "url": "https://nebulacafe.studio/api/image/cmxcwf32g002ejw079p0vxv7x?download=1",
+      "path": "assets/sprites/equipment/core_equipment_master.png"
+    },
+    {
+      "id": "grow_supplies_master_sheet",
+      "url": "https://nebulacafe.studio/api/image/cmxcwf9z0002gjw07ph4o1sof?download=1",
+      "path": "assets/sprites/gegenstaende/grow_supplies_master.png"
+    },
+    {
+      "id": "game_status_icon_master_sheet",
+      "url": "https://nebulacafe.studio/api/image/cmxcwfh02002ljw07py5ne4ci?download=1",
+      "path": "assets/ui/icons/game_status_icons_master.png"
+    }
+  ]
+}
