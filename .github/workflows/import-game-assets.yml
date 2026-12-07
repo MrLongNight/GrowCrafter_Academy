@@ -1,0 +1,89 @@
+name: Import Game Asset Studio images
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "assets/downloads.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-game-assets-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  download-and-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+
+      - name: Download and validate PNG assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS= read -r asset; do
+            url="$(jq -r '.url' <<< "$asset")"
+            path="$(jq -r '.path' <<< "$asset")"
+            id="$(jq -r '.id' <<< "$asset")"
+
+            case "$url" in
+              https://nebulacafe.studio/api/image/*\?download=1) ;;
+              *) echo "Rejected unexpected download URL for $id"; exit 1 ;;
+            esac
+            case "$path" in
+              assets/*.png) ;;
+              *) echo "Rejected unsafe asset path: $path"; exit 1 ;;
+            esac
+
+            mkdir -p "$(dirname "$path")"
+            echo "Downloading $id -> $path"
+            curl --fail --location --silent --show-error --retry 3 --retry-delay 2 \
+              --output "$path" "$url"
+
+            signature="$(od -An -tx1 -N8 "$path" | tr -d ' \n')"
+            if [[ "$signature" != "89504e470d0a1a0a" ]]; then
+              echo "Downloaded file is not a valid PNG: $path"
+              exit 1
+            fi
+            test -s "$path"
+          done < <(jq -c '.assets[]' assets/downloads.json)
+
+      - name: Mark source assets as imported
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          downloads = json.loads(Path("assets/downloads.json").read_text())
+          manifest_path = Path("assets/manifest.json")
+          manifest = json.loads(manifest_path.read_text())
+          by_id = {item["id"]: item for item in downloads["assets"]}
+
+          for item in manifest.get("assets", []):
+              source = by_id.get(item.get("id"))
+              if source:
+                  item["file"] = source["path"]
+                  item["transferStatus"] = "in_repo"
+
+          manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")
+          PY
+
+      - name: Commit imported assets to the current branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/
+          if git diff --cached --quiet; then
+            echo "No asset changes to commit."
+            exit 0
+          fi
+          git commit -m "Import Game Asset Studio PNG assets"
+          git push origin "HEAD:${{ github.ref_name }}"
