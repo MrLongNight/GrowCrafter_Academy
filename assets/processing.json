@@ -1,10 +1,4 @@
 {
-  "obsolete_files": [
-    "assets/sprites/pflanzen/pflanzen_wachstumsphasen_master.png",
-    "assets/sprites/equipment/core_equipment_master.png",
-    "assets/sprites/gegenstaende/grow_supplies_master.png",
-    "assets/ui/icons/game_status_icons_master.png"
-  ],
   "assets": [
     {
       "id": "grow_tent_closed_empty",

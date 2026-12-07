@@ -144,7 +144,7 @@ all planted in the SAME simple terracotta pot, same camera angle (front view), s
 stage heights scaled realistically relative to each other. Stages from left to right: [seedling, early vegetative,
 late vegetative, early flowering, late flowering with swollen buds]. Cannabis leaf anatomy: palmate compound leaves,
 odd number of serrated leaflets (3, 5, 7 or 9), opposite leaf pairs on the stem during vegetation, thin white pistils on flower buds.
-Solid flat magenta background #FF00FF, no shadow on the background, each stage fully inside its own cell with margin,
+Transparent background with a real alpha channel; no checkerboard pattern, no shadow on the background, each stage fully inside its own cell with margin,
 no text, no labels.
 ```
 
@@ -155,7 +155,7 @@ Use the attached plant image as exact reference (same pose, same size, same pot,
 Change ONLY the plant condition to: [wilting with drooping leaves / overwatered with drooping heavy leaves and dark soil /
 nutrient deficiency with yellowing lower leaves / nutrient burn with brown crispy leaf tips / heat stress with upward curled leaf edges /
 mold with grey-white fuzzy patches on buds]. Keep everything else identical.
-Solid flat magenta background #FF00FF.
+Transparent background with a real alpha channel; no checkerboard pattern.
 ```
 
 **T3 – Equipment-Icon-Sheet (3×3)**
@@ -164,7 +164,7 @@ Solid flat magenta background #FF00FF.
 Create a 3x3 grid of simple game item icons, each centered in its own cell with equal size and generous spacing, all in the same style and angle:
 [1 grow tent, 2 LED grow lamp, 3 inline exhaust fan, 4 carbon filter, 5 clip-on fan, 6 thermometer-hygrometer,
 7 timer plug, 8 watering can, 9 plant pot]. Generic unbranded objects, no logos, no text.
-Solid flat magenta background #FF00FF.
+Transparent background with a real alpha channel; no checkerboard pattern.
 ```
 
 **T4 – Innenraum-Hintergrund**
@@ -182,14 +182,14 @@ and floor so they can be extended.
 Create a paper-doll cut-out sheet for a friendly adult cartoon character (neutral light-gray skin tone for later tinting,
 simple rounded proportions). Separate body parts arranged on a grid with space between them, no overlaps:
 head with neutral face (no hair), torso, upper arm, lower arm, hand, upper leg, lower leg, foot (left and right variants where they differ).
-Front/side view consistent, joints designed to overlap smoothly. Solid flat magenta background #FF00FF, no text.
+Front/side view consistent, joints designed to overlap smoothly. Transparent background with a real alpha channel; no checkerboard pattern, no text.
 ```
 
 **T6 – Portrait-Emotionen**
 ```
 [STYLE BIBLE]
 Use the attached character as exact reference. Create 3 head-and-shoulder portrait variants in one row:
-neutral, happy, worried. Same outfit, same outline, same proportions. Solid flat magenta background #FF00FF.
+neutral, happy, worried. Same outfit, same outline, same proportions. Transparent background with a real alpha channel; no checkerboard pattern.
 ```
 
 **T7 – UI-Icon-Sheet**
@@ -197,7 +197,7 @@ neutral, happy, worried. Same outfit, same outline, same proportions. Solid flat
 [STYLE BIBLE]
 Create a sheet of 12 small, very simple game UI icons in a 4x3 grid: water drop, nutrient bottle, sun/lamp, thermometer, humidity droplets,
 heart (health), stress lightning bolt, coin, exam checklist, journal book, star (filled), star (empty). Thick outlines, readable at 64 px,
-same style, no text. Solid flat magenta background #FF00FF.
+same style, no text. Transparent background with a real alpha channel; no checkerboard pattern.
 ```
 
 **T8 – Szene Klon-Schneiden (P2)**
@@ -214,7 +214,7 @@ the cutting change. No text.
 - [ ] Stil passt zur Stilbibel (Linienstärke, Palette, Schattenton, Lichtrichtung)
 - [ ] Keine Texte, Buchstaben, Logos, Marken, Wasserzeichen
 - [ ] Gleiche Perspektive/Skalierung im Set; nichts am Rand abgeschnitten
-- [ ] Sauberer Rand nach Freistellung (kein Magenta-Saum), keine Löcher im Objekt
+- [ ] Saubere Alpha-Kanten, keine Löcher im Objekt und keine abgeschnittenen Bildteile
 - [ ] Keine verzerrten Hände/Finger, keine doppelten/fehlenden Teile, Symmetrie plausibel
 - [ ] Inhalte sind jugendschutz- und store-konform (keine Rauchwolken, Joints, Konsumszenen, Verkaufsszenen)
 
