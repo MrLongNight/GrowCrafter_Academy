@@ -1,6 +1,6 @@
 # ANFORDERUNGEN.md – Überblick und Ziel
 
-Stand 07.12.2026 · Arbeitstitel „Grow Academy“ · primär für dich (Überblick), vom Agent als Quelle gelesen.
+Stand 07.12.2026 · App-Name „GrowCrafter Academy“ · primär für dich (Überblick), vom Agent als Quelle gelesen.
 
 **Legende:** ✅ von dir festgelegt · 🔶 Vorschlag von Claude (bitte bestätigen oder ändern) · ❓ offen
 
