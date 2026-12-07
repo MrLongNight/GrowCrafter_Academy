@@ -21,6 +21,11 @@
       "id": "led_lampe_shop_candidate",
       "url": "https://nebulacafe.studio/api/image/cmxdpm3dd000hjr08e3i0od4g?i=0&download=1",
       "path": "assets/source/generated/equipment/led_lampe_shop_candidate.png"
+    },
+    {
+      "id": "led_lampe_ingame_off_candidate",
+      "url": "https://nebulacafe.studio/api/image/cmxdprhyp000tjr08m2m4mmst?i=0&download=1",
+      "path": "assets/source/generated/equipment/led_lampe_ingame_off_candidate.png"
     }
   ],
   "processing": "assets/processing.json"
