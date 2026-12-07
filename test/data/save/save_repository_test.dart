@@ -57,6 +57,18 @@ void main() {
     expect(restored?.toJson(), original.toJson());
   });
 
+  test('detects payload changes when the checksum is not updated', () async {
+    await repository.save(createState(12));
+    final envelope = jsonDecode(await repository.saveFile.readAsString())
+        as Map<String, Object?>;
+    final payload = envelope['payload']! as Map<String, Object?>;
+    final wallet = payload['wallet']! as Map<String, Object?>;
+    wallet['coins'] = 999999;
+    await repository.saveFile.writeAsString(jsonEncode(envelope));
+
+    await expectLater(repository.load(), throwsFormatException);
+  });
+
   test('returns null when no primary or backup save exists', () async {
     expect(await repository.load(), isNull);
   });
