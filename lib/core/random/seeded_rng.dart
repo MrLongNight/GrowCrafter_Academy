@@ -201,11 +201,6 @@ final class SeededRng {
     'gaussianSpare': _gaussianSpare,
   };
 
-  /// Restores a generator created by [toJson].
-  ///
-  /// Unsupported versions, algorithms, or malformed state throw
-  /// [FormatException].
-  */
 
   int _next53Bits() {
     final high = nextUint32() >> 5;
