@@ -28,12 +28,8 @@ final class SeededRng {
     );
   }
 
-  new _seeded(
-    BigInt seed,
-    BigInt sequence,
-    this._rootSeed,
-    this._streamKey,
-  ) : _state = BigInt.zero,
+  new _seeded(BigInt seed, BigInt sequence, this._rootSeed, this._streamKey)
+    : _state = BigInt.zero,
       _increment = (sequence << 1) | BigInt.one {
     nextUint32();
     _state = (_state + seed) & _mask64;
