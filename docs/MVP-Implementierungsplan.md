@@ -7,7 +7,7 @@ Stand 07.12.2026 · Phasen M0–M11 · jeder Task ist ein fertiger Prompt für d
 ## So benutzt du diese Datei
 
 1. Reihenfolge einhalten (Abhängigkeiten stehen bei jeder Phase).
-2. Prompt-Text eines Tasks 1:1 an den Agent geben. **Zusätzlich gilt immer** (steht nicht in jedem Prompt): Pflichtlektüre aus `agents.md` §2, Goldene Regeln, Definition of Done (agents.md §9), Commit-Schema `[M3] M3.2: …`.
+2. Prompt-Text eines Tasks 1:1 an den Agent geben. **Zusätzlich gilt immer**: Pflichtlektüre aus `agents.md` §2, Goldene Regeln, Definition of Done (agents.md §9) und der verbindliche Git-Workflow aus `agents.md` §2.1: ausschließlich direkt auf `main` arbeiten, committen und pushen; keine Branches und keine Pull Requests.
 3. Nach jeder Phase kurz selbst spielen/prüfen („Phasen-Check“ am Ende).
 4. Bei Rückfragen des Agents: Antwort in `DECISIONS.md` festhalten lassen.
 
@@ -22,8 +22,8 @@ Stand 07.12.2026 · Phasen M0–M11 · jeder Task ist ein fertiger Prompt für d
 **Fertig wenn:** App startet auf Android-Emulator, `flutter analyze` und `flutter test` laufen grün, DECISIONS.md enthält D-001 (Stack) und D-002 (Android-Package festgelegt).
 
 ### M0.2 Lints, Formatierung, CI
-**Prompt:** Aktiviere `very_good_analysis` (oder `flutter_lints` + strenge Zusatzregeln, begründen). Richte GitHub Actions ein: `dart format --set-exit-if-changed`, `flutter analyze`, `flutter test --coverage`, Coverage-Gate für `lib/core/` ≥ 90 %, `dart run tool/check.dart`. Füge `CHANGELOG.md` und ein PR-Template mit der DoD-Checkliste hinzu.
-**Fertig wenn:** CI läuft auf einem Test-PR grün; ein absichtlich schlecht formatierter Commit lässt CI rot werden.
+**Prompt:** Aktiviere `very_good_analysis` (oder `flutter_lints` + strenge Zusatzregeln, begründen). Richte GitHub Actions ein: `dart format --set-exit-if-changed`, `flutter analyze`, `flutter test --coverage`, Coverage-Gate für `lib/core/` ≥ 90 %, `dart run tool/check.dart`. Füge `CHANGELOG.md` und eine Task-Checkliste für direkte Commits auf `main` hinzu. Es werden keine PR-Templates oder PR-Workflows verwendet.
+**Fertig wenn:** GitHub Actions laufen nach einem direkten Commit auf `main` grün; ein absichtlich schlecht formatierter Commit lässt CI rot werden.
 
 ### M0.3 Guardrail-Skript `tool/check.dart`
 **Prompt:** Schreibe `tool/check.dart` (Dart-CLI), das fehlschlägt bei: (1) Imports von `flutter`, `flame`, `dart:ui`, `dart:io` in `lib/core/`; (2) Bezeichnern/Dateinamen/Asset-IDs mit Wörtern aus der Verbotsliste (COMPLIANCE.md §5, Liste in `tool/forbidden_words.txt`); (3) hartkodierten, sichtbaren Strings in `lib/ui/` und `lib/game/` (Heuristik: Text-Widgets mit String-Literal; Ausnahmen per `// l10n-ignore: Grund`); (4) fehlenden Keys zwischen `app_de.arb` und `app_en.arb`; (5) Assets, die nicht dem Schema `szene_objekt_variante.png` entsprechen; (6) `Random()` in `lib/core/`. Schreibe Tests mit Negativbeispielen in `test/tool/`.
