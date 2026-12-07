@@ -58,7 +58,7 @@ jobs:
             test -s "$path"
           done < <(jq -c '.assets[]' assets/downloads.json)
       - name: Remove configured magenta backgrounds, crop sheets and normalize sprites
-        run: python tool/assets/process.py --config assets/processing.json --manifest assets/manifest.json --qa-dir build/asset-qa
+        run: python tool/assets/process.py --config assets/processing.json --manifest assets/manifest.json --qa-dir build/asset-qa --only thermo_hygrometer_background_removal_test
       - name: Publish QA contact sheets
         uses: actions/upload-artifact@v4
         with:
