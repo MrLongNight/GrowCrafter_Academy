@@ -152,10 +152,10 @@ final class SaveRepository {
   }
 
   static String _checksum(String value) {
-    const mask = 0xffffffffffffffff;
-    var hash = 0xcbf29ce484222325;
+    const mask = 0xffffffff;
+    var hash = 0x811c9dc5;
     for (final byte in utf8.encode(value)) {
-      hash = ((hash ^ byte) * 0x100000001b3) & mask;
+      hash = ((hash ^ byte) * 0x01000193) & mask;
     }
     return hash.toRadixString(16).padLeft(16, '0');
   }
