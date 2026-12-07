@@ -139,4 +139,3 @@ void main() {
     expect((await repository.load())?.toJson(), original.toJson());
   });
 }
-
