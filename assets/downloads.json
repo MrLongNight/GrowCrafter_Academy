@@ -8,11 +8,6 @@
       "path": "assets/source/generated/plant_growth_master_sheet.png"
     },
     {
-      "id": "core_equipment_master_sheet",
-      "url": "https://nebulacafe.studio/api/image/cmxcwf32g002ejw079p0vxv7x?download=1",
-      "path": "assets/source/generated/core_equipment_master_sheet.png"
-    },
-    {
       "id": "game_status_icon_master_sheet",
       "url": "https://nebulacafe.studio/api/image/cmxcwfh02002ljw07py5ne4ci?download=1",
       "path": "assets/source/generated/game_status_icon_master_sheet.png"
