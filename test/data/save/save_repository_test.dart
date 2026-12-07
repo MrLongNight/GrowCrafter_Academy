@@ -3,9 +3,8 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/core/events/game_event.dart';
-import 'package:growcrafter_academy/core/services/app_logger.dart';
-import 'package:growcrafter_academy/data/logging/memory_app_logger.dart';
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
+import 'package:growcrafter_academy/data/logging/memory_app_logger.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/data/save/save_repository.dart';
 
@@ -64,7 +63,7 @@ void main() {
     await repository.save(createState(18));
     final size = await repository.saveFile.length();
 
-    expect(size, lessThan(25 * 1024 * 1024));
+    expect(size, lessThan(SaveRepository.androidBackupQuotaBytes));
     expect(
       logger.recentEntries.any(
         (entry) => entry.contains('Savegame size: $size bytes'),

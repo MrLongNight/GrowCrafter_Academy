@@ -5,13 +5,15 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:growcrafter_academy/core/events/game_event.dart';
+import 'package:growcrafter_academy/core/services/app_logger.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
+import 'package:growcrafter_academy/core/state/save_restore_validator.dart';
 import 'package:path_provider/path_provider.dart';
 
 /// Persists immutable game snapshots with atomic replacement and one backup.
 final class SaveRepository {
   /// Creates a repository in an injected directory (also used by tests).
-  new({required this.directory, this.onEvent});
+  new({required this.directory, this.onEvent, this.logger});
 
   /// Resolves the platform application-support directory.
   static Future<SaveRepository> inApplicationSupport() async {
@@ -24,8 +26,14 @@ final class SaveRepository {
   /// Directory containing the active save and its backup.
   final Directory directory;
 
-  /// Receives typed events produced by save recovery.
+  /// Receives typed events produced by save recovery or restore validation.
   final void Function(GameEvent event)? onEvent;
+
+  /// Optional logger for non-sensitive persistence diagnostics.
+  final AppLogger? logger;
+
+  /// Android Auto Backup's documented per-app backup quota.
+  static const androidBackupQuotaBytes = 25 * 1024 * 1024;
 
   /// Active save file.
   File get saveFile => File(directory.uri.resolve('save.json').toFilePath());
@@ -47,6 +55,8 @@ final class SaveRepository {
     final temporary = File(directory.uri.resolve('save.json.tmp').toFilePath());
 
     await temporary.writeAsString(jsonEncode(envelope), flush: true);
+    final sizeBytes = await temporary.length();
+    logger?.info('Savegame size: $sizeBytes bytes', tag: 'SaveRepository');
 
     try {
       if (await saveFile.exists()) {
@@ -90,6 +100,33 @@ final class SaveRepository {
       return recovered;
     }
     return null;
+  }
+
+  /// Loads a save and checks its UTC timestamps against the injected clock.
+  ///
+  /// Call this from application startup after Android Auto Backup may have
+  /// restored the application-support directory.
+  Future<GameState?> loadAndValidate({required DateTime nowUtc}) async {
+    final state = await load();
+    if (state != null) {
+      validateRestore(state, nowUtc: nowUtc);
+    }
+    return state;
+  }
+
+  /// Validates restored timestamps and emits one typed event per warning.
+  List<SaveRestoreWarningReason> validateRestore(
+    GameState state, {
+    required DateTime nowUtc,
+  }) {
+    final warnings = SaveRestoreValidator.inspect(
+      state: state,
+      nowUtc: nowUtc,
+    );
+    for (final warning in warnings) {
+      onEvent?.call(SaveRestoreWarning(reason: warning));
+    }
+    return warnings;
   }
 
   /// Copies the current persisted save to [destination].
