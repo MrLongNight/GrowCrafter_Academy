@@ -4,7 +4,8 @@ import 'package:flutter/foundation.dart'
     show FlutterError, FlutterExceptionHandler, VoidCallback;
 import 'package:growcrafter_academy/core/services/app_logger.dart';
 
-/// Sends uncaught Flutter framework and asynchronous platform errors to [logger].
+/// Sends uncaught Flutter framework and asynchronous platform errors to
+/// [logger].
 ///
 /// The returned callback restores the previous handlers when disposed.
 VoidCallback registerGlobalErrorHandlers(AppLogger logger) {

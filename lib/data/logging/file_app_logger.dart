@@ -13,7 +13,7 @@ import 'package:logging/logging.dart' as logging;
 /// Each file is limited to 1 MiB by default.
 class FileAppLogger implements AppLogger {
   /// Creates a file logger using the supplied directory.
-  FileAppLogger.new({
+  new({
     required this.logDirectory,
     String loggerName = 'GrowCrafterAcademy',
     bool releaseMode = false,

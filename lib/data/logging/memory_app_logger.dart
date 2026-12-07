@@ -6,7 +6,7 @@ import 'package:growcrafter_academy/data/logging/log_redactor.dart';
 /// In-memory fallback used when the platform support directory is unavailable.
 class MemoryAppLogger implements AppLogger {
   /// Creates a bounded in-memory logger.
-  MemoryAppLogger.new({
+  new({
     this.releaseMode = const bool.fromEnvironment('dart.vm.product'),
     int maxEntries = 2000,
     this.redactor = redactSensitiveData,

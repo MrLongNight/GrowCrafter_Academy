@@ -14,7 +14,7 @@ Future<FileAppLogger> createAppLogger({
   final logDirectory = Directory(
     supportDirectory.uri.resolve('logs').toFilePath(),
   );
-  return FileAppLogger.new(
+  return FileAppLogger(
     logDirectory: logDirectory,
     releaseMode: releaseMode,
     redactor: redactor,

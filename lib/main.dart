@@ -15,7 +15,7 @@ Future<void> main() async {
   try {
     logger = await createAppLogger();
   } on Object catch (error, stackTrace) {
-    logger = MemoryAppLogger.new()
+    logger = MemoryAppLogger()
       ..error(
         'File logger initialization failed; using in-memory logging',
         tag: 'bootstrap',
