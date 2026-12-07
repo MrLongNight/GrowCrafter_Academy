@@ -40,14 +40,13 @@ def remove_chroma_background(image: Image.Image, key_color=(255, 0, 255), edge_t
     return Image.fromarray(rgba)
 
 def split_grid(image: Image.Image, rows: int, columns: int):
-    """Split evenly-sized cells in row-major order."""
+    """Split a regular grid in row-major order, including uneven pixel widths."""
     if rows < 1 or columns < 1:
         raise ValueError("rows and columns must be positive")
     w, h = image.size
-    if w % columns or h % rows:
-        raise ValueError(f"Sheet {w}x{h} is not divisible by grid {columns}x{rows}")
-    cw, ch = w // columns, h // rows
-    return [image.crop((c*cw, r*ch, (c+1)*cw, (r+1)*ch))
+    xs = [(i * w) // columns for i in range(columns + 1)]
+    ys = [(i * h) // rows for i in range(rows + 1)]
+    return [image.crop((xs[c], ys[r], xs[c+1], ys[r+1]))
             for r in range(rows) for c in range(columns)]
 
 def normalize_sprite(image: Image.Image, canvas_size: int, padding: int = 16, trim: bool = True):
