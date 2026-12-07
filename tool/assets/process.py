@@ -190,9 +190,6 @@ def process_config(config_path: Path, manifest_path: Path, qa_dir: Path, only_id
         with Image.open(source) as im: master=im.convert("RGBA")
         if spec.get("background_removal"):
             master=remove_magenta_background(master, spec["background_removal"])
-            # Save the keyed master back to the source archive so the processed
-            # result can be inspected and re-used without repeating the key step.
-            master.save(source, "PNG", optimize=True)
         parent=by_id.get(spec["id"])
         if parent is None: raise ValueError(f"Manifest is missing source asset id: {spec['id']}")
         size,padding=int(spec.get("canvas_size",256)),int(spec.get("padding",16))
