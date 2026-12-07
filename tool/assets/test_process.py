@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
-from process import remove_chroma_background, split_grid, normalize_sprite, process_config
+from process import remove_chroma_background, split_grid, normalize_sprite, normalize_shared_sprites, process_config
 
 class ChromaKeyTests(unittest.TestCase):
     def test_removes_edge_connected_magenta_but_preserves_disconnected_detail(self):
@@ -25,6 +25,22 @@ class ChromaKeyTests(unittest.TestCase):
         self.assertGreater(int(pixel[3]),0); self.assertLess(int(pixel[3]),255)
         self.assertGreater(int(pixel[1]),240)
 
+    def test_auto_detects_a_flat_green_background(self):
+        image=Image.new("RGB",(24,24),(178,225,133))
+        ImageDraw.Draw(image).rectangle((7,7,16,16),fill=(55,85,45))
+        result=np.asarray(remove_chroma_background(image,key_color=None))
+        self.assertEqual(int(result[0,0,3]),0)
+        self.assertEqual(int(result[10,10,3]),255)
+
+    def test_auto_detects_white_frame_then_colored_card_background(self):
+        image=Image.new("RGB",(30,30),(255,255,255))
+        draw=ImageDraw.Draw(image); draw.rectangle((3,3,26,26),fill=(190,75,135))
+        draw.rectangle((10,10,19,19),fill=(35,40,35))
+        result=np.asarray(remove_chroma_background(image,key_color=None))
+        self.assertEqual(int(result[0,0,3]),0)
+        self.assertEqual(int(result[5,5,3]),0)
+        self.assertEqual(int(result[14,14,3]),255)
+
 class GridSplitTests(unittest.TestCase):
     def test_row_major_split_and_transparent_normalization(self):
         sheet=Image.new("RGB",(40,20),(255,0,255)); draw=ImageDraw.Draw(sheet)
@@ -40,6 +56,17 @@ class GridSplitTests(unittest.TestCase):
         cells = split_grid(Image.new("RGB",(41,20)),1,2)
         self.assertEqual([cell.width for cell in cells],[20,21])
         self.assertEqual(sum(cell.width for cell in cells),41)
+
+class SharedScaleTests(unittest.TestCase):
+    def test_shared_scale_preserves_relative_sprite_heights(self):
+        small=Image.new("RGBA",(40,40),(0,0,0,0))
+        large=Image.new("RGBA",(40,40),(0,0,0,0))
+        ImageDraw.Draw(small).rectangle((15,20,24,29),fill=(20,150,30,255))
+        ImageDraw.Draw(large).rectangle((10,10,29,29),fill=(20,150,30,255))
+        out=normalize_shared_sprites([small,large],100,10)
+        heights=[im.getchannel("A").getbbox()[3]-im.getchannel("A").getbbox()[1] for im in out]
+        self.assertAlmostEqual(heights[1]/heights[0],2.0,delta=0.15)
+
 
 class PipelineIntegrationTests(unittest.TestCase):
     def test_grid_processing_creates_draft_children_and_contact_sheet(self):
