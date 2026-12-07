@@ -200,6 +200,82 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35
       }
+    },
+    {
+      "id": "icon_luftfeuchte",
+      "source": "assets/source/generated/icon_luftfeuchte.png",
+      "mode": "single",
+      "output": "assets/ui/icons/icon_luftfeuchte.png",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "background_removal": {
+        "color": [
+          236,
+          19,
+          145
+        ],
+        "chroma_tolerance": 0.08,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35
+      }
+    },
+    {
+      "id": "icon_gesundheit",
+      "source": "assets/source/generated/icon_gesundheit.png",
+      "mode": "single",
+      "output": "assets/ui/icons/icon_gesundheit.png",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "background_removal": {
+        "color": [
+          236,
+          19,
+          145
+        ],
+        "chroma_tolerance": 0.08,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35
+      }
+    },
+    {
+      "id": "icon_stress",
+      "source": "assets/source/generated/icon_stress.png",
+      "mode": "single",
+      "output": "assets/ui/icons/icon_stress.png",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "background_removal": {
+        "color": [
+          236,
+          19,
+          145
+        ],
+        "chroma_tolerance": 0.08,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35
+      }
+    },
+    {
+      "id": "icon_coins",
+      "source": "assets/source/generated/icon_coins.png",
+      "mode": "single",
+      "output": "assets/ui/icons/icon_coins.png",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "background_removal": {
+        "color": [
+          236,
+          19,
+          145
+        ],
+        "chroma_tolerance": 0.08,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35
+      }
     }
   ]
 }
