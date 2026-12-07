@@ -56,7 +56,18 @@ def remove_chroma_background(
         for label in range(1, count):
             x, y, w, h, area = (int(value) for value in stats[label])
             touches_edge = x == 0 or y == 0 or x + w >= width or y + h >= height
+            bbox_area = max(1, w * h)
+            rectangularity = area / bbox_area
+            is_inset_background_card = (
+                key_color is None
+                and area >= max(500, int(total * 0.04))
+                and w >= max(30, int(width * 0.35))
+                and h >= max(30, int(height * 0.08))
+                and rectangularity >= 0.90
+            )
             if touches_edge and area >= max(4, int(total * 0.0005)):
+                remove |= labels == label
+            elif is_inset_background_card:
                 remove |= labels == label
 
         if not np.any(remove):
