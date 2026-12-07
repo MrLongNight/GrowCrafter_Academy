@@ -124,6 +124,82 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35
       }
+    },
+    {
+      "id": "icon_wasser",
+      "source": "assets/source/generated/icon_wasser.png",
+      "mode": "single",
+      "output": "assets/ui/icons/icon_wasser.png",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "background_removal": {
+        "color": [
+          236,
+          19,
+          145
+        ],
+        "chroma_tolerance": 0.08,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35
+      }
+    },
+    {
+      "id": "icon_naehrstoffe",
+      "source": "assets/source/generated/icon_naehrstoffe.png",
+      "mode": "single",
+      "output": "assets/ui/icons/icon_naehrstoffe.png",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "background_removal": {
+        "color": [
+          236,
+          19,
+          145
+        ],
+        "chroma_tolerance": 0.08,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35
+      }
+    },
+    {
+      "id": "icon_licht",
+      "source": "assets/source/generated/icon_licht.png",
+      "mode": "single",
+      "output": "assets/ui/icons/icon_licht.png",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "background_removal": {
+        "color": [
+          236,
+          19,
+          145
+        ],
+        "chroma_tolerance": 0.08,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35
+      }
+    },
+    {
+      "id": "icon_temperatur",
+      "source": "assets/source/generated/icon_temperatur.png",
+      "mode": "single",
+      "output": "assets/ui/icons/icon_temperatur.png",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "background_removal": {
+        "color": [
+          236,
+          19,
+          145
+        ],
+        "chroma_tolerance": 0.08,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35
+      }
     }
   ]
 }
