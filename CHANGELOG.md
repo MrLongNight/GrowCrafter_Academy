@@ -13,3 +13,4 @@ All notable changes to this project will be documented in this file.
 - [M0.4] DE/EN-gen_l10n mit App-ARB-Dateien, Plural-/Platzhalterbeispiel und sofortiger Sprachwahl in den Einstellungen ergänzt.
 - [M0.4] L10n-Schlüsselkonvention `feature_screen_element` und Material-UI-Delegates dokumentiert.
 - [M0.4] CI-Verifikation erfolgreich: `flutter gen-l10n`, Formatierung, strenge Analyse, Locale-/Plural-Widgets-Tests, Coverage-Gate und Guardrails.
+- [M0.5] AppLogger-Interface, dateibasierter Adapter mit Ringpuffer/Rotation/Redaction und globale Fehlerhandler ergänzt; Tests folgen im CI.

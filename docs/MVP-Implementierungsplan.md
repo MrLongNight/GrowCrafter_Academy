@@ -2,7 +2,7 @@
 
 Stand 07.12.2026 · Phasen M0–M11 · jeder Task ist ein fertiger Prompt für den Coding-Agent.
 
-**Umsetzungsstand (07.12.2026):** M0.1–M0.4 umgesetzt. Projektstruktur, Android API 36, Qualitäts-CI, Guardrails und DE/EN-Lokalisierung sind im Pull Request #2 enthalten. Quality-Workflow auf Commit `d25d0e9` vollständig grün (Format, Analyse, Widget-/Unit-Tests, Core-Coverage-Gate und Guardrails). Android-APK-Workflow und Emulatorprüfung noch offen.
+**Umsetzungsstand (07.12.2026):** M0.1–M0.4 umgesetzt und auf GitHub CI verifiziert. M0.5 Logging-Gerüst und Tests implementiert; CI-Verifikation läuft. Android-APK-Workflow und Emulatorprüfung noch offen.
 
 ## So benutzt du diese Datei
 
