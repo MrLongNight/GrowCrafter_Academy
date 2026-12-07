@@ -210,13 +210,11 @@ Object? _freezeValue(Object? value) {
   throw const FormatException('Save contains a non-JSON value.');
 }
 
-Map<String, Object?> _copyMap(Map<String, Object?> value) =>
-    <String, Object?>{
-      for (final entry in value.entries) entry.key: _copyValue(entry.value),
-    };
+Map<String, Object?> _copyMap(Map<String, Object?> value) => <String, Object?>{
+  for (final entry in value.entries) entry.key: _copyValue(entry.value),
+};
 
-List<Object?> _copyList(List<Object?> value) =>
-    value.map(_copyValue).toList();
+List<Object?> _copyList(List<Object?> value) => value.map(_copyValue).toList();
 
 Object? _copyValue(Object? value) {
   if (value is Map) {
