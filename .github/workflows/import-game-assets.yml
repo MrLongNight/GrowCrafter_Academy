@@ -7,7 +7,6 @@ on:
     paths:
       - "assets/downloads.json"
       - "assets/processing.json"
-      - "assets/manifest.json"
       - "tool/assets/**"
       - ".github/workflows/import-game-assets.yml"
 
