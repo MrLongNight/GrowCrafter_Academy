@@ -6,7 +6,7 @@ import 'package:growcrafter_academy/core/time/sim_time.dart';
 void main() {
   group('SystemClock', () {
     test('returns a UTC timestamp', () {
-      expect(SystemClock().nowUtc().isUtc, isTrue);
+      expect(const SystemClock().nowUtc().isUtc, isTrue);
     });
   });
 
@@ -19,17 +19,15 @@ void main() {
     });
 
     test('can be advanced deterministically', () {
-      final clock = FakeClock(DateTime.utc(2026, 12, 7));
-
-      clock.advance(const Duration(hours: 3));
+      final clock = FakeClock(DateTime.utc(2026, 12, 7))
+        ..advance(const Duration(hours: 3));
 
       expect(clock.nowUtc(), DateTime.utc(2026, 12, 7, 3));
     });
 
     test('can represent the system clock moving backwards', () {
-      final clock = FakeClock(DateTime.utc(2026, 12, 7, 12));
-
-      clock.set(DateTime.utc(2026, 12, 7, 10));
+      final clock = FakeClock(DateTime.utc(2026, 12, 7, 12))
+        ..set(DateTime.utc(2026, 12, 7, 10));
 
       expect(clock.nowUtc(), DateTime.utc(2026, 12, 7, 10));
     });
