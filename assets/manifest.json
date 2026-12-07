@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "GrowCrafter Academy",
-  "notes": "MCP-generated PNG concepts are tracked here. A draft is not runtime-approved. sourceUrl points to the saved Game Asset Studio media; transferStatus remains remote_only until the PNG bytes are imported into the repository. Processed assets must pass the pipeline and QA before status approved.",
+  "notes": "Original Game Asset Studio PNGs are kept under assets/source/generated/. Single sprites and split-sheet children are stored with transparent backgrounds; derivedFiles lists the extracted sprites. All generated assets remain draft until human visual QA.",
   "assets": [
     {
       "id": "grow_tent_closed_empty",
