@@ -228,7 +228,7 @@ Stand 07.12.2026 · Phasen M0–M11 · jeder Task ist ein fertiger Prompt für d
 **Fertig wenn:** Tests inklusive Verbotsfälle (Boost/XP/Kurs lassen sich nicht über Wallet bezahlen).
 
 ### M7.2 Katalog und Kategorie-Gating
-**Prompt:** `assets/data/catalog.json` mit `ShopItem {id, categoryId, nameKey, tier (basic|advanced|pro), basePrice, specs…, brandId (fiktiv)}`. Kategorien laut Mapping in ANFORDERUNGEN §7. Richtpreise (Coins, TBD): Zelt 90, LED-Lampe 120, Abluft 45, AKF 40, Umluft 15, Thermo-/Hygrometer 8, Zeitschaltuhr 8, Zeltschloss 10, Töpfe 10, Erde 15, Gießkanne 6, Dünger 20, Schere 6, Trockennetz 12, Gläser 10, Waage 15, Box 12, Samen 15–60. Summe Basis-Setup ca. 400 (passt zum Startgeld 500). `ShopService.canBuy(item)` prüft Freischaltung (Kategorie) + Guthaben.
+**Prompt:** `assets/data/catalog.json` mit `ShopItem {id, categoryId, nameKey, basePrice, specs…}`. Kategorien laut Mapping in ANFORDERUNGEN §7. Richtpreise (Coins, TBD): Zelt 90, LED-Lampe 120, Abluft 45, AKF 40, Umluft 15, Thermo-/Hygrometer 8, Zeitschaltuhr 8, Zeltschloss 10, Töpfe 10, Erde 15, Gießkanne 6, Dünger 20, Schere 6, Trockennetz 12, Gläser 10, Waage 15, Box 12, Samen 15–60. Summe Basis-Setup ca. 400 (passt zum Startgeld 500). `ShopService.canBuy(item)` prüft Freischaltung (Kategorie) + Guthaben.
 **Fertig wenn:** Tests: gesperrte Kategorie kaufbar? Nein; Katalog-Schema-Test; Preissumme Basis-Setup ≤ `startingMoney`.
 
 ### M7.3 Angebotsrotation und Rabatte (ohne Server)
@@ -236,7 +236,7 @@ Stand 07.12.2026 · Phasen M0–M11 · jeder Task ist ein fertiger Prompt für d
 **Fertig wenn:** Gleiche Woche = gleiches Angebot (Determinismus-Test), unterschiedliche Wochen unterscheiden sich, Rabatte reproduzierbar.
 
 ### M7.4 Kauf, Inventar, Platzierung
-**Prompt:** `Inventory` und `purchase(item)` (Wallet-Abzug, Inventar-Eintrag). `equipItem(slot)`: Zelt, Lampe, Abluft, AKF, Umluft, Messgeräte, Töpfe usw. in die Wohnung/Zelt-Struktur legen; Kompatibilität (Zeltgröße vs. Lampe/Abluft) wird geprüft und mit Lern-Hinweis begründet. Verbrauchsmaterial (Erde, Dünger) hat Mengen/Reste. Equipment-Assets erhalten nur dann getrennte Shop- und Einbauansichten, wenn Perspektive, Maßstab oder Form dies erfordern (siehe ASSETS.md §4.4). Im MVP werden nur LED-Lampe (AUS/EIN) und Umluftventilator (Rotorframes, Drehzahl über Abspielrate) animiert; übriges Equipment bleibt statisch. Das Inventar/Equipment-Modell stellt die dafür benötigten Zustände bereit, damit Darstellung und Simulation synchron bleiben. Der spätere Shop-Katalog unterstützt drei Preisklassen und fiktive Hersteller zentral über Produktdaten, ohne Asset-Dateinamen an Anzeigenamen oder Hersteller zu koppeln.
+**Prompt:** `Inventory` und `purchase(item)` (Wallet-Abzug, Inventar-Eintrag). `equipItem(slot)`: Zelt, Lampe, Abluft, AKF, Umluft, Messgeräte, Töpfe usw. in die Wohnung/Zelt-Struktur legen; Kompatibilität (Zeltgröße vs. Lampe/Abluft) wird geprüft und mit Lern-Hinweis begründet. Verbrauchsmaterial (Erde, Dünger) hat Mengen/Reste. Equipment-Assets erhalten nur dann getrennte Shop- und Einbauansichten, wenn Perspektive, Maßstab oder Form dies erfordern (siehe ASSETS.md §4.4). Im MVP werden nur LED-Lampe (AUS/EIN) und Umluftventilator (Rotorframes, Drehzahl über Abspielrate) animiert; übriges Equipment bleibt statisch. Das Inventar/Equipment-Modell stellt die dafür benötigten Zustände bereit, damit Darstellung und Simulation synchron bleiben. Der MVP-Shop bleibt bei der festgelegten Grundausstattung; zusätzliche Produktvarianten und Preisklassen sind nicht Bestandteil des MVP.
 **Fertig wenn:** Tests für Kompatibilität (zu große Lampe → Warnung, nicht Blocker), Verbrauchsabnahme.
 
 ### M7.5 Job-Einkommen (1 Job)
@@ -268,7 +268,7 @@ Stand 07.12.2026 · Phasen M0–M11 · jeder Task ist ein fertiger Prompt für d
 **Fertig wenn:** Widget-Tests für Bestehen/Nichtbestehen/Zeitablauf.
 
 ### M8.6 Shop-UI
-**Prompt:** Growshop-Screen: Kategorien (gesperrte mit Hinweis auf den Kursteil), Artikelkarten (Preis in Coins, Spezifikationen, Rabatt-Badge), Kauf-Dialog, Inventar-Ansicht. Keine echten Marken (nur fiktive Brand-IDs).
+**Prompt:** Growshop-Screen: Kategorien (gesperrte mit Hinweis auf den Kursteil), Artikelkarten (Preis in Coins, Spezifikationen, Rabatt-Badge), Kauf-Dialog, Inventar-Ansicht. Keine echten Marken oder Hersteller erforderlich.
 **Fertig wenn:** Kauf-Flow vollständig, gesperrte Kategorie zeigt „Kursteil X abschließen“.
 
 ### M8.7 Pflanzen- und Zelt-Management
