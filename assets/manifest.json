@@ -303,7 +303,7 @@
       "id": "flexschlauch_shop",
       "file": "assets/sprites/equipment/equip_flexschlauch_shop.png",
       "phase": "MVP",
-      "status": "approved",
+      "status": "draft",
       "promptId": "cmxdr3nhk0024l908hkxn6udh",
       "source": "game_asset_studio",
       "date": "2026-12-07",
@@ -316,18 +316,18 @@
     },
     {
       "id": "flexschlauch_ingame",
-      "file": "assets/source/generated/equipment/flexschlauch_ingame.png",
+      "file": "assets/sprites/equipment/equip_flexschlauch_ingame.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxdr9cfv0009l20839uvv2bn",
       "source": "game_asset_studio",
       "date": "2026-12-07",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxdr9cfv0009l20839uvv2bn?i=0",
-      "transferStatus": "pending",
+      "transferStatus": "in_repo",
       "notes": "Installierte Routing-Form des Flexschlauchs als breite S-Kurve. Noch nicht freigegeben; Alpha, Innenflächen und Außenschatten werden per QA geprüft.",
-      "role": "source_image",
+      "role": "sprite",
       "sourceFile": "assets/source/generated/equipment/flexschlauch_ingame.png",
-      "processing": "pending_visual_qa"
+      "processing": "background_removed_then_cropped_and_normalized"
     }
   ],
   "rejected": [
