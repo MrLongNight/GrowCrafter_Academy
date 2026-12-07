@@ -98,7 +98,8 @@
         "chroma_tolerance": 0.05,
         "edge_tolerance": 0.22,
         "min_brightness": 35
-      }
+      },
+      "content_scale": 0.85
     }
   ]
 }
