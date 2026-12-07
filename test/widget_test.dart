@@ -4,6 +4,6 @@ import 'package:growacademy/main.dart';
 void main() {
   testWidgets('App renders empty home screen', (tester) async {
     await tester.pumpWidget(const MyApp());
-    expect(find.text('Grow Academy'), findsOneWidget);
+    expect(find.text('GrowCrafter Academy'), findsOneWidget);
   });
 }
