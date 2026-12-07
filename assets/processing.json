@@ -140,6 +140,26 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35
       }
+    },
+    {
+      "id": "abluftventilator_shop",
+      "source": "assets/source/generated/equipment/abluftventilator_shop.png",
+      "mode": "single",
+      "output": "assets/sprites/equipment/equip_abluftventilator_shop.png",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "content_scale": 0.85,
+      "background_removal": {
+        "color": [
+          236,
+          19,
+          145
+        ],
+        "chroma_tolerance": 0.1,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35
+      }
     }
   ]
 }

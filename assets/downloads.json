@@ -31,6 +31,11 @@
       "id": "led_lampe_ingame_on",
       "url": "https://nebulacafe.studio/api/image/cmxdpy1ce000nl608qkm2mulp?i=0&download=1",
       "path": "assets/source/generated/equipment/led_lampe_ingame_on.png"
+    },
+    {
+      "id": "abluftventilator_shop",
+      "url": "https://nebulacafe.studio/api/image/cmxdq5pgs001el608tam29phi?i=0&download=1",
+      "path": "assets/source/generated/equipment/abluftventilator_shop.png"
     }
   ],
   "processing": "assets/processing.json"
