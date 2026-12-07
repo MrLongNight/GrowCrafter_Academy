@@ -221,14 +221,14 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35
       },
-      "min_component_area": 5,
+      "min_component_area": 30,
       "rotor_animation": {
         "frame_count": 8,
         "center": [
-          96,
-          128
+          97,
+          127
         ],
-        "radius": 38,
+        "radius": 60,
         "names": [
           "equip_umluftventilator_anim_01",
           "equip_umluftventilator_anim_02",
