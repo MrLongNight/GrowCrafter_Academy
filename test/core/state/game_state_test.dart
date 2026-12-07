@@ -86,9 +86,10 @@ void main() {
         () => state.settings['language'] = 'en',
         throwsUnsupportedError,
       );
+      final appearance =
+          state.player['appearance']! as Map<String, Object?>;
       expect(
-        () => (state.player['appearance']! as Map<String, Object?>)['hair'] =
-            'long',
+        () => appearance.addAll(<String, Object?>{'hair': 'long'}),
         throwsUnsupportedError,
       );
       expect(() => state.inventory.add('item'), throwsUnsupportedError);
@@ -113,7 +114,10 @@ void main() {
       ).toJson();
       json['futureOptionalField'] = <String, Object?>{'enabled': true};
 
-      expect(GameState.fromJson(json).schemaVersion, SaveMigrator.currentVersion);
+      expect(
+        GameState.fromJson(json).schemaVersion,
+        SaveMigrator.currentVersion,
+      );
     });
 
     test('rejects malformed timestamps and random state', () {
@@ -154,7 +158,9 @@ void main() {
 
     test('rejects a save created by a newer app version', () {
       expect(
-        () => SaveMigrator.migrate(<String, Object?>{'schemaVersion': 99}),
+        () => SaveMigrator.migrate(<String, Object?>{
+          'schemaVersion': 99,
+        }),
         throwsFormatException,
       );
     });
