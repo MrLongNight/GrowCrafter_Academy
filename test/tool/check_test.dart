@@ -23,7 +23,7 @@ void main() {
   });
 
   Future<void> writeFile(String relativePath, String content) async {
-    final file = File('${project.path}/${relativePath}');
+    final file = File('${project.path}/$relativePath');
     await file.parent.create(recursive: true);
     await file.writeAsString(content);
   }
@@ -40,17 +40,11 @@ void main() {
 
     final violations = checkProject(project);
 
-    expect(
-      violations,
-      contains(contains('forbidden Core import "dart:io"')),
-    );
+    expect(violations, contains(contains('forbidden Core import "dart:io"')));
   });
 
   test('rejects prohibited identifiers and asset IDs', () async {
-    await writeFile(
-      'lib/core/economy/seller.dart',
-      'const sellerCount = 1;\n',
-    );
+    await writeFile('lib/core/economy/seller.dart', 'const sellerCount = 1;\n');
     await writeFile(
       'assets/data/catalog.json',
       '{"items":[{"id":"dealFlow"}]}',
@@ -66,27 +60,30 @@ void main() {
     expect(violations, contains(contains('forbidden identifier "dealFlow"')));
   });
 
-  test('rejects hardcoded Text literals but accepts justified exceptions',
-      () async {
-    await writeFile(
-      'lib/ui/home_screen.dart',
-      r"""Widget build() => const Text('Hardcoded title');
+  test(
+    'rejects hardcoded Text literals but accepts justified exceptions',
+    () async {
+      await writeFile(
+        'lib/ui/home_screen.dart',
+        """
+Widget build() => const Text('Hardcoded title');
 // l10n-ignore: static developer-only preview
 Widget preview() => const Text('Preview');
 """,
-    );
+      );
 
-    final violations = checkProject(project);
+      final violations = checkProject(project);
 
-    expect(violations, hasLength(1));
-    expect(violations.single, contains('hardcoded Text literal'));
-  });
+      expect(violations, hasLength(1));
+      expect(violations.single, contains('hardcoded Text literal'));
+    },
+  );
 
   test('rejects missing ARB keys between German and English', () async {
     await writeFile(
       'lib/l10n/app_de.arb',
       '{"@@locale":"de","homeTitle":"Startseite",'
-      '"settingsTitle":"Einstellungen"}',
+          '"settingsTitle":"Einstellungen"}',
     );
     await writeFile(
       'lib/l10n/app_en.arb',
@@ -113,10 +110,7 @@ Widget preview() => const Text('Preview');
   });
 
   test('rejects Random() in Core', () async {
-    await writeFile(
-      'lib/core/sim/growth.dart',
-      'final random = Random();\n',
-    );
+    await writeFile('lib/core/sim/growth.dart', 'final random = Random();\n');
 
     final violations = checkProject(project);
 

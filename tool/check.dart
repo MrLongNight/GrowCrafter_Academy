@@ -15,11 +15,8 @@ final RegExp _assetNamePattern = RegExp(
   r'^[a-z0-9]+_[a-z0-9]+_[a-z0-9]+\.png$',
 );
 
-/// Checks the project against architecture, localization, asset, and wording rules.
-List<String> checkProject(
-  Directory root, {
-  List<String>? forbiddenWords,
-}) {
+/// Checks architecture, localization, asset, and wording rules.
+List<String> checkProject(Directory root, {List<String>? forbiddenWords}) {
   final violations = <String>[];
   final words = forbiddenWords ?? _loadForbiddenWords(root, violations);
 
@@ -41,24 +38,17 @@ void main() {
     return;
   }
 
-  stderr.writeln(
-    'Guardrail check failed: ${violations.length} violation(s).',
-  );
+  stderr.writeln('Guardrail check failed: ${violations.length} violation(s).');
   for (final violation in violations) {
-    stderr.writeln('- ' + violation);
+    stderr.writeln('- $violation');
   }
   exitCode = 1;
 }
 
-List<String> _loadForbiddenWords(
-  Directory root,
-  List<String> violations,
-) {
+List<String> _loadForbiddenWords(Directory root, List<String> violations) {
   final file = File(_join(root, 'tool/forbidden_words.txt'));
   if (!file.existsSync()) {
-    violations.add(
-      'tool/forbidden_words.txt: forbidden-word list is missing',
-    );
+    violations.add('tool/forbidden_words.txt: forbidden-word list is missing');
     return const [];
   }
 
@@ -84,14 +74,13 @@ void _checkCoreImports(Directory root, List<String> violations) {
         continue;
       }
 
-      final forbidden = uri.startsWith('package:flutter/') ||
+      final forbidden =
+          uri.startsWith('package:flutter/') ||
           uri.startsWith('package:flame/') ||
           uri == 'dart:ui' ||
           uri == 'dart:io';
       if (forbidden) {
-        violations.add(
-          '${relativePath}: forbidden Core import "${uri}"',
-        );
+        violations.add('$relativePath: forbidden Core import "$uri"');
       }
     }
   }
@@ -123,7 +112,8 @@ void _checkForbiddenIdentifiers(
 
     final isDartSource =
         relativePath.startsWith('lib/') && relativePath.endsWith('.dart');
-    final isAssetData = relativePath.startsWith('assets/data/') &&
+    final isAssetData =
+        relativePath.startsWith('assets/data/') &&
         relativePath.endsWith('.json');
     final isArb =
         relativePath.startsWith('lib/l10n/') && relativePath.endsWith('.arb');
@@ -136,12 +126,7 @@ void _checkForbiddenIdentifiers(
         violations,
       );
     } else if (isArb) {
-      _checkArbIdentifiers(
-        relativePath,
-        file,
-        forbiddenWords,
-        violations,
-      );
+      _checkArbIdentifiers(relativePath, file, forbiddenWords, violations);
     }
   }
 }
@@ -155,7 +140,7 @@ void _checkArbIdentifiers(
   try {
     final decoded = jsonDecode(file.readAsStringSync());
     if (decoded is! Map<String, Object?>) {
-      violations.add('${relativePath}: ARB root must be a JSON object');
+      violations.add('$relativePath: ARB root must be a JSON object');
       return;
     }
 
@@ -163,15 +148,10 @@ void _checkArbIdentifiers(
       if (key.startsWith('@')) {
         continue;
       }
-      _addForbiddenTokens(
-        relativePath,
-        key,
-        forbiddenWords,
-        violations,
-      );
+      _addForbiddenTokens(relativePath, key, forbiddenWords, violations);
     }
   } on FormatException {
-    violations.add('${relativePath}: invalid JSON/ARB file');
+    violations.add('$relativePath: invalid JSON/ARB file');
   }
 }
 
@@ -186,8 +166,8 @@ void _addForbiddenTokens(
     final token = match.group(0);
     if (token != null && _isForbiddenToken(token, forbiddenWords)) {
       violations.add(
-        '${relativePath}: forbidden '
-        '${isPath ? 'path token' : 'identifier'} "${token}"',
+        '$relativePath: forbidden '
+        '${isPath ? 'path token' : 'identifier'} "$token"',
       );
     }
   }
@@ -198,7 +178,7 @@ void _addForbiddenTokens(
       caseSensitive: false,
     );
     if (pattern.hasMatch(content)) {
-      violations.add('${relativePath}: forbidden phrase "${word}"');
+      violations.add('$relativePath: forbidden phrase "$word"');
     }
   }
 }
@@ -220,10 +200,7 @@ bool _isForbiddenToken(String token, List<String> forbiddenWords) {
   return false;
 }
 
-void _checkHardcodedUiStrings(
-  Directory root,
-  List<String> violations,
-) {
+void _checkHardcodedUiStrings(Directory root, List<String> violations) {
   for (final relativeDirectory in ['lib/ui', 'lib/game']) {
     final directory = Directory(_join(root, relativeDirectory));
     for (final file in _filesIn(directory)) {
@@ -236,7 +213,7 @@ void _checkHardcodedUiStrings(
       for (final match in _textLiteralPattern.allMatches(content)) {
         if (!_hasL10nIgnoreBefore(content, match.start)) {
           violations.add(
-            '${relativePath}: hardcoded Text literal; '
+            '$relativePath: hardcoded Text literal; '
             'use an ARB key or add // l10n-ignore: reason',
           );
         }
@@ -257,19 +234,14 @@ bool _hasL10nIgnoreBefore(String content, int offset) {
       previousLine.trim().length > '// l10n-ignore:'.length;
 }
 
-void _checkLocalizationParity(
-  Directory root,
-  List<String> violations,
-) {
+void _checkLocalizationParity(Directory root, List<String> violations) {
   final german = File(_join(root, 'lib/l10n/app_de.arb'));
   final english = File(_join(root, 'lib/l10n/app_en.arb'));
   if (!german.existsSync() && !english.existsSync()) {
     return;
   }
   if (german.existsSync() != english.existsSync()) {
-    violations.add(
-      'lib/l10n: app_de.arb and app_en.arb must both exist',
-    );
+    violations.add('lib/l10n: app_de.arb and app_en.arb must both exist');
     return;
   }
 
@@ -282,26 +254,25 @@ void _checkLocalizationParity(
       return;
     }
 
-    final germanSet =
-        germanJson.keys.where((key) => !key.startsWith('@')).toSet();
-    final englishSet =
-        englishJson.keys.where((key) => !key.startsWith('@')).toSet();
+    final germanSet = germanJson.keys
+        .where((key) => !key.startsWith('@'))
+        .toSet();
+    final englishSet = englishJson.keys
+        .where((key) => !key.startsWith('@'))
+        .toSet();
 
     for (final key in germanSet.difference(englishSet)) {
-      violations.add('lib/l10n/app_en.arb: missing key "${key}"');
+      violations.add('lib/l10n/app_en.arb: missing key "$key"');
     }
     for (final key in englishSet.difference(germanSet)) {
-      violations.add('lib/l10n/app_de.arb: missing key "${key}"');
+      violations.add('lib/l10n/app_de.arb: missing key "$key"');
     }
   } on FormatException {
     violations.add('lib/l10n: invalid JSON/ARB file');
   }
 }
 
-void _checkAssetNames(
-  Directory root,
-  List<String> violations,
-) {
+void _checkAssetNames(Directory root, List<String> violations) {
   final imageDirectory = Directory(_join(root, 'assets/images'));
   for (final file in _filesIn(imageDirectory)) {
     final name = file.uri.pathSegments.isEmpty
@@ -316,10 +287,7 @@ void _checkAssetNames(
   }
 }
 
-void _checkRandomUsage(
-  Directory root,
-  List<String> violations,
-) {
+void _checkRandomUsage(Directory root, List<String> violations) {
   final coreDirectory = Directory(_join(root, 'lib/core'));
   for (final file in _filesIn(coreDirectory)) {
     if (!file.path.endsWith('.dart')) {
