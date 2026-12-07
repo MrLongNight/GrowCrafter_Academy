@@ -65,7 +65,7 @@ final class SeededRng {
     final oldState = _state;
     _state = (oldState * _multiplier + _increment) & _mask64;
 
-    final shifted = (((oldState >> 18) ^ oldState) >> 27).toInt();
+    final shifted = ((((oldState >> 18) ^ oldState) >> 27).toInt()) &\n        0xffffffff;
     final rotation = (oldState >> 59).toInt();
     return ((shifted >> rotation) |
             (shifted << ((-rotation) & 31))) &
