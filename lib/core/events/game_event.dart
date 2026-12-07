@@ -7,5 +7,5 @@ sealed class GameEvent {
 /// Emitted when a corrupted primary save is recovered from its backup.
 final class SaveRecovered extends GameEvent {
   /// Creates a save-recovery event.
-  const();
+  const new();
 }
