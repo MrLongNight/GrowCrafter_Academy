@@ -4,13 +4,14 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:growcrafter_academy/core/events/game_event.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:path_provider/path_provider.dart';
 
 /// Persists immutable game snapshots with atomic replacement and one backup.
 final class SaveRepository {
   /// Creates a repository in an injected directory (also used by tests).
-  new({required this.directory});
+  new({required this.directory, this.onEvent});
 
   /// Resolves the platform application-support directory.
   static Future<SaveRepository> inApplicationSupport() async {
@@ -22,6 +23,9 @@ final class SaveRepository {
 
   /// Directory containing the active save and its backup.
   final Directory directory;
+
+  /// Receives typed events produced by save recovery.
+  final void Function(GameEvent event)? onEvent;
 
   /// Active save file.
   File get saveFile => File(directory.uri.resolve('save.json').toFilePath());
@@ -75,6 +79,7 @@ final class SaveRepository {
         }
         final recovered = await _readSave(backupFile);
         await backupFile.copy(saveFile.path);
+        onEvent?.call(const SaveRecovered());
         return recovered;
       }
     }
