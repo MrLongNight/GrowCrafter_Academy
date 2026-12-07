@@ -298,6 +298,21 @@
       "transferStatus": "in_repo",
       "processing": "rotor_frame_generated",
       "notes": "Freigegebener Rotorframe. 256x256 RGBA; Housing und Montageplatte bleiben pixelstabil, nur die innere Rotorfläche rotiert. Acht Frames, gleichmäßige 45°-Schritte."
+    },
+    {
+      "id": "flexschlauch_shop",
+      "file": "assets/source/generated/equipment/flexschlauch_shop.png",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxdr3nhk0024l908hkxn6udh",
+      "source": "game_asset_studio",
+      "date": "2026-12-07",
+      "sourceUrl": "https://nebulacafe.studio/api/image/cmxdr3nhk0024l908hkxn6udh?i=0",
+      "transferStatus": "pending",
+      "notes": "Shop-Ansicht des flexiblen Lüftungsschlauchs in offener U-Form. Noch nicht freigegeben; Hintergrund, Innenflächen und Außenschatten werden per QA geprüft.",
+      "role": "source_image",
+      "sourceFile": "assets/source/generated/equipment/flexschlauch_shop.png",
+      "processing": "pending_visual_qa"
     }
   ],
   "rejected": [

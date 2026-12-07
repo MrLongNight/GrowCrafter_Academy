@@ -51,6 +51,11 @@
       "id": "umluftventilator_ingame_base",
       "url": "https://nebulacafe.studio/api/image/cmxdqt0iy000al9084q16tkkh?i=0&download=1",
       "path": "assets/source/generated/equipment/umluftventilator_ingame_base.png"
+    },
+    {
+      "id": "flexschlauch_shop",
+      "url": "https://nebulacafe.studio/api/image/cmxdr3nhk0024l908hkxn6udh?i=0&download=1",
+      "path": "assets/source/generated/equipment/flexschlauch_shop.png"
     }
   ],
   "processing": "assets/processing.json"
