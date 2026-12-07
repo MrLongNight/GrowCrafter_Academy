@@ -161,6 +161,21 @@
       "role": "sprite",
       "sourceFile": "assets/source/generated/equipment/umluftventilator_shop.png",
       "processing": "background_removed_then_cropped_and_normalized"
+    },
+    {
+      "id": "umluftventilator_ingame_base",
+      "file": "assets/source/generated/equipment/umluftventilator_ingame_base.png",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxdqt0iy000al9084q16tkkh",
+      "source": "game_asset_studio",
+      "date": "2026-12-07",
+      "sourceUrl": "https://nebulacafe.studio/api/image/cmxdqt0iy000al9084q16tkkh?i=0",
+      "transferStatus": "pending",
+      "notes": "Montierte In-Game-Basisansicht des Umluftventilators. Wird als statisches Housing für die deterministische 8-Frame-Rotoranimation verwendet; noch nicht freigegeben.",
+      "role": "source_image",
+      "sourceFile": "assets/source/generated/equipment/umluftventilator_ingame_base.png",
+      "processing": "pending_visual_qa"
     }
   ],
   "rejected": [
