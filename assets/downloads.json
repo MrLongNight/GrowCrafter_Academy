@@ -36,6 +36,11 @@
       "id": "abluftventilator_shop",
       "url": "https://nebulacafe.studio/api/image/cmxdqaod6002ql608j381xtmg?i=0&download=1",
       "path": "assets/source/generated/equipment/abluftventilator_shop.png"
+    },
+    {
+      "id": "aktivkohlefilter_shop",
+      "url": "https://nebulacafe.studio/api/image/cmxdqerbf003fl6089w3xprla?i=0&download=1",
+      "path": "assets/source/generated/equipment/aktivkohlefilter_shop.png"
     }
   ],
   "processing": "assets/processing.json"
