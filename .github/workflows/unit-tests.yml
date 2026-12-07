@@ -38,6 +38,10 @@ jobs:
       - name: Check Dart formatting
         run: dart format --set-exit-if-changed .
 
+      - name: Diagnostic formatted GameState test
+        if: always()
+        run: dart format --output=show test/core/state/game_state_test.dart
+
 
       - name: Analyze Flutter project
         run: flutter analyze --fatal-infos
