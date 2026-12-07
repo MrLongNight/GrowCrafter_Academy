@@ -62,7 +62,7 @@ jobs:
           set -euo pipefail
           if [[ "${{ github.event_name }}" == "push" ]]; then
             # Push-triggered QA runs isolate the single background-removal trial.
-            python tool/assets/process.py --config assets/processing.json --manifest assets/manifest.json --qa-dir build/asset-qa --only thermo_hygrometer_background_removal_test --only led_lampe_shop --only led_lampe_ingame_off --only led_lampe_ingame_on --only abluftventilator_shop --only aktivkohlefilter_shop
+            python tool/assets/process.py --config assets/processing.json --manifest assets/manifest.json --qa-dir build/asset-qa --only thermo_hygrometer_background_removal_test --only led_lampe_shop --only led_lampe_ingame_off --only led_lampe_ingame_on --only abluftventilator_shop --only aktivkohlefilter_shop --only umluftventilator_shop
           else
             # Manual imports process the full configured asset set.
             python tool/assets/process.py --config assets/processing.json --manifest assets/manifest.json --qa-dir build/asset-qa
@@ -85,6 +85,8 @@ jobs:
             assets/sprites/equipment/equip_abluftventilator_shop.png
             assets/source/generated/equipment/aktivkohlefilter_shop.png
             assets/sprites/equipment/equip_aktivkohlefilter_shop.png
+            assets/source/generated/equipment/umluftventilator_shop.png
+            assets/sprites/equipment/equip_umluftventilator_shop.png
           if-no-files-found: error
           retention-days: 14
       - name: Commit sources and cropped sprites directly to main

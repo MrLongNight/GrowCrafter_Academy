@@ -41,6 +41,11 @@
       "id": "aktivkohlefilter_shop",
       "url": "https://nebulacafe.studio/api/image/cmxdqerbf003fl6089w3xprla?i=0&download=1",
       "path": "assets/source/generated/equipment/aktivkohlefilter_shop.png"
+    },
+    {
+      "id": "umluftventilator_shop",
+      "url": "https://nebulacafe.studio/api/image/cmxdqiawc002ric08wgaletmd?i=0&download=1",
+      "path": "assets/source/generated/equipment/umluftventilator_shop.png"
     }
   ],
   "processing": "assets/processing.json"

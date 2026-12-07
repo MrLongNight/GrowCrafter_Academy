@@ -146,6 +146,21 @@
       "role": "sprite",
       "sourceFile": "assets/source/generated/equipment/aktivkohlefilter_shop.png",
       "processing": "background_removed_then_cropped_and_normalized"
+    },
+    {
+      "id": "umluftventilator_shop",
+      "file": "assets/source/generated/equipment/umluftventilator_shop.png",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxdqiawc002ric08wgaletmd",
+      "source": "game_asset_studio",
+      "date": "2026-12-07",
+      "sourceUrl": "https://nebulacafe.studio/api/image/cmxdqiawc002ric08wgaletmd?i=0",
+      "transferStatus": "pending",
+      "notes": "Shop-Ansicht des Umluftventilators. Noch nicht freigegeben; Außenschatten, Form und Transparenz werden per CI-QA geprüft.",
+      "role": "source_image",
+      "sourceFile": "assets/source/generated/equipment/umluftventilator_shop.png",
+      "processing": "pending_visual_qa"
     }
   ],
   "rejected": [
