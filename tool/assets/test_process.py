@@ -42,13 +42,13 @@ class TransparencyPreservationTests(unittest.TestCase):
 
 class ChromaKeyTests(unittest.TestCase):
     def test_removes_magenta_background_and_connected_shadow_but_preserves_enclosed_magenta_detail(self):
-        image=Image.new("RGB",(32,24),(255,0,255))
+        image=Image.new("RGB",(32,24),(236,19,145))
         d=ImageDraw.Draw(image)
-        # A dimmed magenta shadow connected to the outer background.
-        d.rectangle((2,2,10,5),fill=(90,8,90))
-        # Foreground device with an enclosed magenta detail.
+        # A dimmed version of the same pink hue, connected to the backdrop.
+        d.rectangle((2,2,10,5),fill=(90,7,55))
+        # Foreground device with an enclosed pink detail.
         d.rectangle((12,7,25,19),fill=(55,58,62))
-        d.rectangle((17,11,19,13),fill=(255,0,255))
+        d.rectangle((17,11,19,13),fill=(236,19,145))
         result=remove_magenta_background(image)
         self.assertEqual(result.getpixel((0,0))[3],0)
         self.assertEqual(result.getpixel((5,3))[3],0)
@@ -58,7 +58,7 @@ class ChromaKeyTests(unittest.TestCase):
     def test_pipeline_accepts_opaque_magenta_source_only_when_keying_is_configured(self):
         with tempfile.TemporaryDirectory() as td:
             root=Path(td); source=root/"thermometer.png"
-            image=Image.new("RGB",(40,30),(255,0,255))
+            image=Image.new("RGB",(40,30),(236,19,145))
             ImageDraw.Draw(image).rounded_rectangle((12,5,28,25),radius=3,fill=(60,65,70))
             image.save(source)
             manifest=root/"manifest.json"
@@ -66,7 +66,7 @@ class ChromaKeyTests(unittest.TestCase):
             config=root/"config.json"
             config.write_text(json.dumps({"assets":[{
                 "id":"thermometer","source":str(source),"mode":"single","output":str(root/"out.png"),
-                "canvas_size":64,"padding":4,"background_removal":{"color":[255,0,255],"shadow_threshold":8}
+                "canvas_size":64,"padding":4,"background_removal":{"color":[236,19,145],"chroma_tolerance":0.08,"edge_tolerance":0.22}
             }]}),encoding="utf-8")
             process_config(config,manifest,root/"qa")
             output=Image.open(root/"out.png").convert("RGBA")
