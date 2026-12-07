@@ -14,3 +14,5 @@ All notable changes to this project will be documented in this file.
 - [M0.4] L10n-Schlüsselkonvention `feature_screen_element` und Material-UI-Delegates dokumentiert.
 - [M0.4] CI-Verifikation erfolgreich: `flutter gen-l10n`, Formatierung, strenge Analyse, Locale-/Plural-Widgets-Tests, Coverage-Gate und Guardrails.
 - [M0.5] AppLogger-Interface, dateibasierter Adapter mit Ringpuffer/Rotation/Redaction und globale Fehlerhandler ergänzt; CI-Tests erfolgreich.
+- [M1.1] UTC-/Fake-Clock, lokale Zeitansicht und fester Simulationsschritt ergänzt; Quality- und Android-APK-Actions erfolgreich.
+- [M1.2] Plattformübergreifenden PCG32-Generator mit deterministischen Forks, Verteilungsfunktionen und serialisierbarem Zustand ergänzt.
