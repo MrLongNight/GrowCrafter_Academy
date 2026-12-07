@@ -35,6 +35,9 @@ jobs:
       - name: Generate localizations
         run: flutter gen-l10n
 
+      - name: Show SeededRng formatted output for diagnosis
+        run: dart format --output=show lib/core/random/seeded_rng.dart
+
       - name: Check Dart formatting
         run: dart format --set-exit-if-changed .
 
