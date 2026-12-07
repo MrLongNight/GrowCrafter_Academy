@@ -236,7 +236,7 @@ Stand 07.12.2026 · Phasen M0–M11 · jeder Task ist ein fertiger Prompt für d
 **Fertig wenn:** Gleiche Woche = gleiches Angebot (Determinismus-Test), unterschiedliche Wochen unterscheiden sich, Rabatte reproduzierbar.
 
 ### M7.4 Kauf, Inventar, Platzierung
-**Prompt:** `Inventory` und `purchase(item)` (Wallet-Abzug, Inventar-Eintrag). `equipItem(slot)`: Zelt, Lampe, Abluft, AKF, Umluft, Messgeräte, Töpfe usw. in die Wohnung/Zelt-Struktur legen; Kompatibilität (Zeltgröße vs. Lampe/Abluft) wird geprüft und mit Lern-Hinweis begründet. Verbrauchsmaterial (Erde, Dünger) hat Mengen/Reste.
+**Prompt:** `Inventory` und `purchase(item)` (Wallet-Abzug, Inventar-Eintrag). `equipItem(slot)`: Zelt, Lampe, Abluft, AKF, Umluft, Messgeräte, Töpfe usw. in die Wohnung/Zelt-Struktur legen; Kompatibilität (Zeltgröße vs. Lampe/Abluft) wird geprüft und mit Lern-Hinweis begründet. Verbrauchsmaterial (Erde, Dünger) hat Mengen/Reste. Equipment-Assets müssen Shop- und Einbauansicht getrennt unterstützen (siehe ASSETS.md §4.4); Schaltzustände und bewegte Teile werden als passende Sprite-Frames oder als Laufzeit-Overlays umgesetzt. Das Inventar/Equipment-Modell stellt den Gerätezustand (z. B. ein/aus und bei Lüftern Drehzahl) bereit, damit Darstellung und Simulation synchron bleiben.
 **Fertig wenn:** Tests für Kompatibilität (zu große Lampe → Warnung, nicht Blocker), Verbrauchsabnahme.
 
 ### M7.5 Job-Einkommen (1 Job)
@@ -300,7 +300,7 @@ Stand 07.12.2026 · Phasen M0–M11 · jeder Task ist ein fertiger Prompt für d
 **Fertig wenn:** Platzhalter-Szene läuft mit 60 fps.
 
 ### M9.2 Wohnung und Zelt
-**Prompt:** Wohnungsszene aus Layern (Hintergrund Tag/Abend/Nacht nach echter lokaler Zeit, Zelt geschlossen/offen, Pflanzen je Phase/Zustand, Equipment-Sprites, Tablet für „Lernen“, Biotonne). Pflanzen-Sprites nach Namensschema `pflanze_<phase>_<zustand>.png`; fehlende Assets durch Platzhalter. Interaktion per Tippen auf Objekte öffnet Panels (M8.7).
+**Prompt:** Wohnungsszene aus Layern (Hintergrund Tag/Abend/Nacht nach echter lokaler Zeit, Zelt geschlossen/offen, Pflanzen je Phase/Zustand, Equipment-Sprites, Tablet für „Lernen“, Biotonne). Pflanzen-Sprites nach Namensschema `pflanze_<phase>_<zustand>.png`; fehlende Assets durch Platzhalter. Equipment verwendet jeweils die passende In-Game-Perspektive, nicht automatisch das Shop-Produktbild. LED-Schalter zeigt sichtbar AUS/EIN; Umluftventilator spielt Rotorframes abhängig von der eingestellten Drehzahl ab (bei 0 aus, höhere Stufe schneller). Weitere sichtbare Schwenkbewegungen werden separat animiert. Flexschlauch und Stromkabel nutzen passende Einbau-/Verlaufsformen. Displaywerte werden als dynamisches UI-Overlay gerendert. Interaktion per Tippen auf Objekte öffnet Panels (M8.7).
 **Fertig wenn:** Alle Phasen/Zustände sichtbar, Tag/Nacht wechselt.
 
 ### M9.3 Charakter
