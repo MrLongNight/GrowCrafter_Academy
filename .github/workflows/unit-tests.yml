@@ -38,6 +38,15 @@ jobs:
       - name: Check Dart formatting
         run: dart format --set-exit-if-changed .
 
+      - name: Temporary formatter output
+        if: always()
+        run: |
+          dart format .
+          echo '--- FORMATTED SOURCE ---'
+          cat lib/core/random/seeded_rng.dart
+          echo '--- FORMATTED TEST ---'
+          cat test/core/random/seeded_rng_test.dart
+
       - name: Analyze Flutter project
         run: flutter analyze --fatal-infos
 
