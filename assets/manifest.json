@@ -89,18 +89,18 @@
     },
     {
       "id": "thermo_hygrometer_background_removal_test",
-      "file": "assets/source/generated/thermo_hygrometer_background_removal_test.png",
+      "file": "assets/sprites/equipment/thermo_hygrometer_background_removal_test.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxdilwbw001il508vb4qzyje",
       "source": "game_asset_studio",
       "date": "2026-12-07",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxdilwbw001il508vb4qzyje?i=0",
-      "transferStatus": "pending",
+      "transferStatus": "in_repo",
       "notes": "Single digital thermo-hygrometer test image on solid magenta background; configured for GitHub Actions chroma-key and shadow-removal QA. LCD intentionally blank.",
-      "role": "source_image",
+      "role": "sprite",
       "sourceFile": "assets/source/generated/thermo_hygrometer_background_removal_test.png",
-      "processing": "pending_background_removal_test"
+      "processing": "background_removed_then_cropped_and_normalized"
     }
   ],
   "rejected": [
