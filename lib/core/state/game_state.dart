@@ -1,9 +1,6 @@
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/state/save_migrator.dart';
 
-/// Current on-disk save schema version.
-const int SaveMigrator.currentVersion = 2;
-
 /// Immutable, JSON-compatible snapshot of the complete MVP game state.
 ///
 /// Domain sections remain typed JSON maps/lists until their owning MVP tasks
