@@ -89,33 +89,33 @@
     },
     {
       "id": "led_lampe_ingame_off",
-      "file": "assets/source/generated/equipment/led_lampe_ingame_off.png",
+      "file": "assets/sprites/equipment/equip_led_lampe_ingame_off.png",
       "phase": "MVP",
-      "status": "approved",
+      "status": "draft",
       "promptId": "cmxdpv7aq0015jr084n6blja4",
       "source": "game_asset_studio",
       "date": "2026-12-07",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxdpv7aq0015jr084n6blja4?i=0",
-      "transferStatus": "pending",
+      "transferStatus": "in_repo",
       "notes": "Freigegebene montierte In-Game-Ansicht im OFF-Zustand. QA-Artefakt geprüft: längliche Unterseitenperspektive unterscheidet sich klar von der Shop-Ansicht; Alpha-Hintergrund entfernt, keine Außenschatten erkennbar. Gleiche Silhouette als Vorlage für ON-Zustand.",
-      "role": "source_image",
+      "role": "sprite",
       "sourceFile": "assets/source/generated/equipment/led_lampe_ingame_off.png",
-      "processing": "pending_visual_qa"
+      "processing": "background_removed_then_cropped_and_normalized"
     },
     {
       "id": "led_lampe_ingame_on",
-      "file": "assets/source/generated/equipment/led_lampe_ingame_on.png",
+      "file": "assets/sprites/equipment/equip_led_lampe_ingame_on.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxdpy1ce000nl608qkm2mulp",
       "source": "game_asset_studio",
       "date": "2026-12-07",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxdpy1ce000nl608qkm2mulp?i=0",
-      "transferStatus": "pending",
+      "transferStatus": "in_repo",
       "notes": "Montierte In-Game-Ansicht der LED-Lampe, ON-Zustand. Soll exakt deckungsgleich mit OFF bleiben; nur LED-Linsen leuchten. Noch nicht freigegeben.",
-      "role": "source_image",
+      "role": "sprite",
       "sourceFile": "assets/source/generated/equipment/led_lampe_ingame_on.png",
-      "processing": "pending_visual_qa"
+      "processing": "background_removed_then_cropped_and_normalized"
     }
   ],
   "rejected": [
