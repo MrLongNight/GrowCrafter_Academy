@@ -213,6 +213,62 @@
       "sourceFile": "assets/source/generated/icon_coins.png",
       "processing": "background_removed_then_normalized",
       "notes": "Golden coin status icon with a star symbol. Generated as a single icon in a matched four-icon set. Requires visual QA and alpha verification before approval."
+    },
+    {
+      "id": "icon_pruefung",
+      "file": "assets/ui/icons/icon_pruefung.png",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxdmz2sd005dl907mcqh9gyx",
+      "source": "game_asset_studio",
+      "date": "2026-12-07",
+      "sourceUrl": "https://nebulacafe.studio/api/image/cmxdmz2sd005dl907mcqh9gyx?i=0",
+      "role": "sprite",
+      "sourceFile": "assets/source/generated/icon_pruefung.png",
+      "processing": "background_removed_then_normalized",
+      "notes": "Exam checklist icon. Generated as a single icon in a matched four-icon set. Requires visual QA and alpha verification before approval."
+    },
+    {
+      "id": "icon_tagebuch",
+      "file": "assets/ui/icons/icon_tagebuch.png",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxdmz97z005fl9078n9eigsw",
+      "source": "game_asset_studio",
+      "date": "2026-12-07",
+      "sourceUrl": "https://nebulacafe.studio/api/image/cmxdmz97z005fl9078n9eigsw?i=0",
+      "role": "sprite",
+      "sourceFile": "assets/source/generated/icon_tagebuch.png",
+      "processing": "background_removed_then_normalized",
+      "notes": "Closed journal icon. Generated as a single icon in a matched four-icon set. Requires visual QA and alpha verification before approval."
+    },
+    {
+      "id": "icon_stern_voll",
+      "file": "assets/ui/icons/icon_stern_voll.png",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxdmzfoc005hl90763uquujl",
+      "source": "game_asset_studio",
+      "date": "2026-12-07",
+      "sourceUrl": "https://nebulacafe.studio/api/image/cmxdmzfoc005hl90763uquujl?i=0",
+      "role": "sprite",
+      "sourceFile": "assets/source/generated/icon_stern_voll.png",
+      "processing": "background_removed_then_normalized",
+      "notes": "Filled gold star rating icon. Generated as a single icon in a matched four-icon set. Requires visual QA and alpha verification before approval."
+    },
+    {
+      "id": "icon_stern_leer",
+      "file": "assets/ui/icons/icon_stern_leer.png",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxdmzmpc005jl907s55i3vdg",
+      "source": "game_asset_studio",
+      "date": "2026-12-07",
+      "sourceUrl": "https://nebulacafe.studio/api/image/cmxdmzmpc005jl907s55i3vdg?i=0",
+      "role": "sprite",
+      "sourceFile": "assets/source/generated/icon_stern_leer.png",
+      "processing": "background_removed_then_normalized",
+      "notes": "Empty star outline rating icon. Generated as a single icon in a matched four-icon set. Requires visual QA and alpha verification before approval."
     }
   ],
   "rejected": [
