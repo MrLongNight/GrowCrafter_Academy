@@ -75,7 +75,7 @@ final class SeededRng {
       increment: increment,
       rootSeed: rootSeed,
       streamKey: streamKey,
-      gaussianSpare: spare,
+      _gaussianSpare: spare,
     );
   }
 
