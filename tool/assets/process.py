@@ -56,11 +56,7 @@ def remove_chroma_background(
         for label in range(1, count):
             x, y, w, h, area = (int(value) for value in stats[label])
             touches_edge = x == 0 or y == 0 or x + w >= width or y + h >= height
-            spans_cell = (w >= int(width * 0.70) and h >= int(height * 0.70)
-                          and area >= int(total * 0.025))
             if touches_edge and area >= max(4, int(total * 0.0005)):
-                remove |= labels == label
-            elif key_color is None and spans_cell:
                 remove |= labels == label
 
         if not np.any(remove):
