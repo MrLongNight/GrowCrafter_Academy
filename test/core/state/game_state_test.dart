@@ -1,0 +1,170 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:growcrafter_academy/core/random/seeded_rng.dart';
+import 'package:growcrafter_academy/core/state/game_state.dart';
+import 'package:growcrafter_academy/core/state/save_migrator.dart';
+
+void main() {
+  group('GameState', () {
+    test('creates an initial state with MVP defaults', () {
+      final state = GameState.initial(
+        nowUtc: DateTime.parse('2026-12-07T12:00:00+02:00'),
+        rng: SeededRng(42),
+      );
+
+      expect(state.schemaVersion, currentSaveSchemaVersion);
+      expect(state.createdAtUtc, DateTime.utc(2026, 12, 7, 10));
+      expect(state.lastSeenUtc, state.createdAtUtc);
+      expect(state.settings['language'], 'de');
+      expect(state.settings['examsEnabled'], isTrue);
+      expect(state.settings['permanentSpeedFactor'], 'x2');
+      expect(state.wallet['coins'], 500);
+      expect(state.room['plantSlots'], 3);
+      expect(state.progress['xp'], 0);
+      expect(state.inventory, isEmpty);
+      expect(state.plants, isEmpty);
+    });
+
+    test('JSON round-trip preserves every save section', () {
+      final original = GameState.initial(
+        nowUtc: DateTime.utc(2026, 12, 7),
+        rng: SeededRng(123),
+      );
+      final json = original.toJson()
+        ..['settings'] = <String, Object?>{
+          'language': 'en',
+          'examsEnabled': false,
+          'permanentSpeedFactor': 'x1',
+          'reminderIntervalHours': 24,
+        }
+        ..['player'] = <String, Object?>{
+          'appearance': <String, Object?>{'hair': 'short'},
+          'jobId': 'warehouse',
+        }
+        ..['inventory'] = <Object?>[
+          <String, Object?>{'itemId': 'tent', 'quantity': 1},
+        ]
+        ..['plants'] = <Object?>[
+          <String, Object?>{'id': 'plant-1', 'stage': 'seedling'},
+        ]
+        ..['harvests'] = <Object?>[
+          <String, Object?>{'id': 'harvest-1', 'dryWeightGrams': 12.5},
+        ]
+        ..['journal'] = <Object?>[
+          <String, Object?>{'atUtc': '2026-12-07T12:00:00.000Z'},
+        ];
+
+      final restored = GameState.fromJson(json);
+
+      expect(restored.toJson(), json);
+    });
+
+    test('normalizes timestamps to UTC when loading', () {
+      final json = GameState.initial(
+        nowUtc: DateTime.utc(2026, 12, 7),
+        rng: SeededRng(1),
+      ).toJson()
+        ..['createdAtUtc'] = '2026-12-07T14:00:00+02:00'
+        ..['lastSeenUtc'] = '2026-12-07T15:00:00+02:00';
+
+      final state = GameState.fromJson(json);
+
+      expect(state.createdAtUtc, DateTime.utc(2026, 12, 7, 12));
+      expect(state.lastSeenUtc, DateTime.utc(2026, 12, 7, 13));
+      expect(state.createdAtUtc.isUtc, isTrue);
+    });
+
+    test('deeply freezes nested state collections', () {
+      final state = GameState.initial(
+        nowUtc: DateTime.utc(2026, 12, 7),
+        rng: SeededRng(2),
+      );
+
+      expect(
+        () => state.settings['language'] = 'en',
+        throwsUnsupportedError,
+      );
+      expect(
+        () => (state.player['appearance']! as Map<String, Object?>)['hair'] =
+            'long',
+        throwsUnsupportedError,
+      );
+      expect(() => state.inventory.add('item'), throwsUnsupportedError);
+    });
+
+    test('toJson returns independent mutable collections', () {
+      final state = GameState.initial(
+        nowUtc: DateTime.utc(2026, 12, 7),
+        rng: SeededRng(3),
+      );
+
+      final json = state.toJson();
+      (json['settings']! as Map<String, Object?>)['language'] = 'en';
+
+      expect(state.settings['language'], 'de');
+    });
+
+    test('tolerates unknown top-level fields', () {
+      final json = GameState.initial(
+        nowUtc: DateTime.utc(2026, 12, 7),
+        rng: SeededRng(4),
+      ).toJson()..['futureOptionalField'] = <String, Object?>{'enabled': true};
+
+      expect(GameState.fromJson(json).schemaVersion, currentSaveSchemaVersion);
+    });
+
+    test('rejects malformed timestamps and random state', () {
+      final valid = GameState.initial(
+        nowUtc: DateTime.utc(2026, 12, 7),
+        rng: SeededRng(5),
+      ).toJson();
+
+      expect(
+        () => GameState.fromJson(valid..['createdAtUtc'] = 'not-a-date'),
+        throwsFormatException,
+      );
+      final invalidRng = Map<String, Object?>.from(valid)
+        ..['rng'] = <String, Object?>{};
+      expect(() => GameState.fromJson(invalidRng), throwsFormatException);
+    });
+
+    test('loads the frozen v1 JSON fixture and migrates it to v2', () {
+      final fixture = File('test/fixtures/save/v1.json').readAsStringSync();
+      final source = jsonDecode(fixture) as Map<String, Object?>;
+
+      final migrated = SaveMigrator.migrate(source);
+      final state = GameState.fromJson(source);
+
+      expect(migrated['schemaVersion'], 2);
+      expect(migrated['progress'], <String, Object?>{'xp': 0});
+      expect(state.schemaVersion, 2);
+      expect(state.progress['xp'], 0);
+      expect(state.wallet['coins'], 500);
+    });
+
+    test('rejects a save created by a newer app version', () {
+      expect(
+        () => SaveMigrator.migrate(<String, Object?>{'schemaVersion': 99}),
+        throwsFormatException,
+      );
+    });
+
+    test('does not mutate the source map during migration', () {
+      final source = <String, Object?>{
+        'schemaVersion': 1,
+        'unknown': 'keep',
+      };
+
+      final migrated = SaveMigrator.migrate(source);
+
+      expect(source, <String, Object?>{
+        'schemaVersion': 1,
+        'unknown': 'keep',
+      });
+      expect(migrated['unknown'], 'keep');
+      expect(migrated['schemaVersion'], 2);
+    });
+  });
+}
