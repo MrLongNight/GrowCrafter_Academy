@@ -35,9 +35,11 @@ jobs:
       - name: Generate localizations
         run: flutter gen-l10n
 
+      - name: Print formatted GameState for diagnosis
+        run: dart format --output=show lib/core/state/game_state.dart
+
       - name: Check Dart formatting
         run: dart format --set-exit-if-changed .
-
 
       - name: Analyze Flutter project
         run: flutter analyze --fatal-infos

@@ -8,29 +8,29 @@ abstract final class SaveMigrator {
 
   /// Applies migrations until [currentVersion] is reached.
   static Map<String, Object?> migrate(Map<String, Object?> source) {
-    final version = source['schemaVersion'];
-    if (version is! int || version < 1) {
+    final sourceVersion = source['schemaVersion'];
+    if (sourceVersion is! int || sourceVersion < 1) {
       throw const FormatException('Invalid save schema version.');
     }
-    if (version > currentVersion) {
+    if (sourceVersion > currentVersion) {
       throw FormatException(
-        'Save schema $version is newer than supported schema '
+        'Save schema $sourceVersion is newer than supported schema '
         '$currentVersion.',
       );
     }
 
     var result = Map<String, Object?>.from(source);
-    var currentVersion = version;
-    while (currentVersion < currentVersion) {
-      switch (currentVersion) {
+    var version = sourceVersion;
+    while (version < currentVersion) {
+      switch (version) {
         case 1:
           result = _migrateV1ToV2(result);
         default:
           throw FormatException(
-            'No migration exists for save schema $currentVersion.',
+            'No migration exists for save schema $version.',
           );
       }
-      currentVersion = result['schemaVersion']! as int;
+      version = result['schemaVersion']! as int;
     }
     return result;
   }
