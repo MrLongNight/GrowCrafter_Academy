@@ -91,11 +91,11 @@
       "trim": true,
       "background_removal": {
         "color": [
-          236,
-          19,
-          145
+          197,
+          47,
+          150
         ],
-        "chroma_tolerance": 0.08,
+        "chroma_tolerance": 0.05,
         "edge_tolerance": 0.22,
         "min_brightness": 35
       }
