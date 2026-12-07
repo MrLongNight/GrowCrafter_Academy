@@ -26,6 +26,11 @@
       "id": "led_lampe_ingame_off",
       "url": "https://nebulacafe.studio/api/image/cmxdpv7aq0015jr084n6blja4?i=0&download=1",
       "path": "assets/source/generated/equipment/led_lampe_ingame_off.png"
+    },
+    {
+      "id": "led_lampe_ingame_on",
+      "url": "https://nebulacafe.studio/api/image/cmxdpy1ce000nl608qkm2mulp?i=0&download=1",
+      "path": "assets/source/generated/equipment/led_lampe_ingame_on.png"
     }
   ],
   "processing": "assets/processing.json"
