@@ -212,8 +212,7 @@ Object? _freezeValue(Object? value) {
 
 Map<String, Object?> _copyMap(Map<String, Object?> value) =>
     <String, Object?>{
-      for (final entry in value.entries)
-        entry.key: _copyValue(entry.value),
+      for (final entry in value.entries) entry.key: _copyValue(entry.value),
     };
 
 List<Object?> _copyList(List<Object?> value) =>
