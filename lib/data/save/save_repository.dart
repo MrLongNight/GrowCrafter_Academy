@@ -1,3 +1,6 @@
+// File operations stay asynchronous to avoid blocking the Flutter UI isolate.
+// ignore_for_file: avoid_slow_async_io
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -7,7 +10,7 @@ import 'package:path_provider/path_provider.dart';
 /// Persists immutable game snapshots with atomic replacement and one backup.
 final class SaveRepository {
   /// Creates a repository in an injected directory (also used by tests).
-  SaveRepository({required this.directory});
+  new({required this.directory});
 
   /// Resolves the platform application-support directory.
   static Future<SaveRepository> inApplicationSupport() async {
@@ -76,7 +79,7 @@ final class SaveRepository {
       }
     }
     if (await backupFile.exists()) {
-      return _readSave(backupFile);
+      return await _readSave(backupFile);
     }
     return null;
   }
@@ -87,7 +90,7 @@ final class SaveRepository {
       throw const FileSystemException('No save file exists to export.');
     }
     await destination.parent.create(recursive: true);
-    return saveFile.copy(destination.path);
+    return await saveFile.copy(destination.path);
   }
 
   /// Validates [source] before replacing the current save.
