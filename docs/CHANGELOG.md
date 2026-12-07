@@ -1,9 +1,3 @@
 # Changelog
 
-All notable changes to this project will be documented in this file.
-
-## Unreleased
-
-- Flutter/Android project scaffold
-- MVP planning documents
-- Initial DECISIONS and compliance documentation
+The maintained changelog is at the repository root: [CHANGELOG.md](../CHANGELOG.md).

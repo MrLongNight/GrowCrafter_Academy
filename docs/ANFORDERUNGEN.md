@@ -20,7 +20,7 @@ Das Spiel ist so realistisch wie möglich: Zeit läuft in Echtzeit, Pflanzen ste
 ## 3. Plattform
 
 Flutter + Flame, Android zuerst, iOS später. Kein Server, kein Account im MVP, lokale Speicherung, offline-fähig. ✅
-Ausrichtung: ❓ **Hochformat (Portrait)** empfohlen (einhändig, passt zu Wohnung/Zelt als vertikaler Ausschnitt). Referenz-Canvas 1080×1920.
+Ausrichtung: **Hochformat (Portrait)** (einhändig, passt zu Wohnung/Zelt als vertikaler Ausschnitt). Referenz-Canvas 1080×1920. Entscheidung D-003.
 
 ## 4. Zeitmodell
 

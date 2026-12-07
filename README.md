@@ -7,12 +7,12 @@ ohne Server, Account oder Tracking im MVP.
 ## Dokumente
 
 - [Arbeitsanweisungen](agents.md)
-- [Anforderungen](ANFORDERUNGEN.md)
-- [Compliance](COMPLIANCE.md)
-- [Asset-Vorgaben](ASSETS.md)
-- [MVP-Plan](MVP-Implementierungsplan.md)
-- [Feature-Roadmap](Features-Implementierungsplan.md)
-- [Entscheidungen](DECISIONS.md)
+- [Anforderungen](docs/ANFORDERUNGEN.md)
+- [Compliance](docs/COMPLIANCE.md)
+- [Asset-Vorgaben](docs/ASSETS.md)
+- [MVP-Plan](docs/MVP-Implementierungsplan.md)
+- [Feature-Roadmap](docs/Features-Implementierungsplan.md)
+- [Entscheidungen](docs/DECISIONS.md)
 
 ## Entwicklung
 
