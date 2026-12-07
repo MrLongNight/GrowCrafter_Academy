@@ -3,6 +3,9 @@
 /// Migrations copy their input and never mutate the caller's map. Unknown
 /// fields are retained so newer optional metadata can survive older readers.
 abstract final class SaveMigrator {
+  /// Latest supported game-state schema version.
+  static const int currentVersion = 2;
+
   /// Applies migrations until [currentSaveSchemaVersion] is reached.
   static Map<String, Object?> migrate(Map<String, Object?> source) {
     final version = source['schemaVersion'];

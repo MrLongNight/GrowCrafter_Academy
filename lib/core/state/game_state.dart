@@ -2,7 +2,7 @@ import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/state/save_migrator.dart';
 
 /// Current on-disk save schema version.
-const int currentSaveSchemaVersion = 2;
+const int SaveMigrator.currentVersion = 2;
 
 /// Immutable, JSON-compatible snapshot of the complete MVP game state.
 ///
@@ -17,7 +17,7 @@ final class GameState {
   }) {
     final timestamp = nowUtc.toUtc().toIso8601String();
     return GameState.fromJson(<String, Object?>{
-      'schemaVersion': currentSaveSchemaVersion,
+      'schemaVersion': SaveMigrator.currentVersion,
       'createdAtUtc': timestamp,
       'lastSeenUtc': timestamp,
       'rng': rng.toJson(),
@@ -58,7 +58,7 @@ final class GameState {
     SeededRng.fromJson(rng);
 
     return GameState._(
-      schemaVersion: currentSaveSchemaVersion,
+      schemaVersion: SaveMigrator.currentVersion,
       createdAtUtc: createdAtUtc,
       lastSeenUtc: lastSeenUtc,
       rng: _freezeMap(rng),

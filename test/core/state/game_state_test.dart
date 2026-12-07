@@ -14,7 +14,7 @@ void main() {
         rng: SeededRng(42),
       );
 
-      expect(state.schemaVersion, currentSaveSchemaVersion);
+      expect(state.schemaVersion, SaveMigrator.currentVersion);
       expect(state.createdAtUtc, DateTime.utc(2026, 12, 7, 10));
       expect(state.lastSeenUtc, state.createdAtUtc);
       expect(state.settings['language'], 'de');
@@ -113,7 +113,7 @@ void main() {
       ).toJson();
       json['futureOptionalField'] = <String, Object?>{'enabled': true};
 
-      expect(GameState.fromJson(json).schemaVersion, currentSaveSchemaVersion);
+      expect(GameState.fromJson(json).schemaVersion, SaveMigrator.currentVersion);
     });
 
     test('rejects malformed timestamps and random state', () {
