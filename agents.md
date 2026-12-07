@@ -1,6 +1,6 @@
 # agents.md – Arbeitsanweisungen für KI-Coding-Agents
 
-Version 2.0 · Stand 07.12.2026 · Arbeitstitel: „Grow Academy“ (Name nicht final, siehe COMPLIANCE.md §4)
+Version 2.0 · Stand 07.12.2026 · App-Name: „GrowCrafter Academy“
 
 ## 1. Projekt in Kürze
 
