@@ -63,7 +63,10 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: growcrafter-asset-qa
-          path: build/asset-qa/
+          path: |
+            build/asset-qa/
+            assets/source/generated/thermo_hygrometer_background_removal_test.png
+            assets/sprites/equipment/thermo_hygrometer_background_removal_test.png
           if-no-files-found: error
           retention-days: 14
       - name: Commit sources and cropped sprites directly to main
