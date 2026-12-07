@@ -113,26 +113,27 @@ void main() {
     test(
       'Gaussian values are deterministic with approximately normal moments',
       () {
-      final first = SeededRng(808);
-      final second = SeededRng(808);
-      const sampleCount = 20000;
-      var sum = 0.0;
-      var sumOfSquares = 0.0;
+        final first = SeededRng(808);
+        final second = SeededRng(808);
+        const sampleCount = 20000;
+        var sum = 0.0;
+        var sumOfSquares = 0.0;
 
-      for (var i = 0; i < sampleCount; i++) {
-        final value = first.gaussian();
-        expect(value, second.gaussian());
-        sum += value;
-        sumOfSquares += value * value;
-      }
+        for (var i = 0; i < sampleCount; i++) {
+          final value = first.gaussian();
+          expect(value, second.gaussian());
+          sum += value;
+          sumOfSquares += value * value;
+        }
 
-      final mean = sum / sampleCount;
-      final variance = sumOfSquares / sampleCount - mean * mean;
+        final mean = sum / sampleCount;
+        final variance = sumOfSquares / sampleCount - mean * mean;
 
-      expect(mean.abs(), lessThan(0.04));
-      expect((variance - 1).abs(), lessThan(0.06));
-      expect(mean.isNaN, isFalse);
-    });
+        expect(mean.abs(), lessThan(0.04));
+        expect((variance - 1).abs(), lessThan(0.06));
+        expect(mean.isNaN, isFalse);
+      },
+    );
 
     test('fromJson rejects unsupported or malformed state', () {
       expect(
