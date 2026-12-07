@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Crop sprite sheets and normalize PNGs without removing or guessing backgrounds."""
+"""Crop transparent sprite sheets and normalize PNGs without background removal."""
 from __future__ import annotations
 import argparse, json
 from pathlib import Path
@@ -35,7 +35,7 @@ def normalize_sprite(image: Image.Image, canvas_size: int, padding: int = 16, tr
     scale = min(available / crop.width, available / crop.height)
     size = (max(1, round(crop.width * scale)), max(1, round(crop.height * scale)))
     resized = crop.resize(size, RESAMPLE)
-    canvas = Image.new("RGBA", (canvas_size, canvas_size), (0, 0, 0, 0))
+    canvas = Image.new("RGBA", (canvas_size, canvas_size), (0,0,0,0))
     canvas.alpha_composite(resized, ((canvas_size-size[0])//2, (canvas_size-size[1])//2))
     return canvas
 
@@ -48,39 +48,49 @@ def normalize_shared_sprites(images: list[Image.Image], canvas_size: int, paddin
     crops = [_trim_alpha(image, True) for image in images]
     max_w, max_h = max(i.width for i in crops), max(i.height for i in crops)
     scale = min((canvas_size-2*padding)/max_w, (canvas_size-2*padding)/max_h)
-    output = []
+    output=[]
     for crop in crops:
-        size = (max(1, round(crop.width*scale)), max(1, round(crop.height*scale)))
-        resized = crop.resize(size, RESAMPLE)
-        canvas = Image.new("RGBA", (canvas_size, canvas_size), (0,0,0,0))
-        canvas.alpha_composite(resized, ((canvas_size-size[0])//2, (canvas_size-size[1])//2))
+        size=(max(1,round(crop.width*scale)),max(1,round(crop.height*scale)))
+        resized=crop.resize(size,RESAMPLE)
+        canvas=Image.new("RGBA",(canvas_size,canvas_size),(0,0,0,0))
+        canvas.alpha_composite(resized,((canvas_size-size[0])//2,(canvas_size-size[1])//2))
         output.append(canvas)
     return output
 
+def _validate_sources_have_alpha(specs: list[dict[str, Any]]) -> None:
+    """Fail before writing anything if a source has no transparent pixels."""
+    for spec in specs:
+        source=Path(spec["source"])
+        if not source.is_file():
+            raise FileNotFoundError(f"Missing source image: {source}")
+        with Image.open(source) as image:
+            alpha=image.convert("RGBA").getchannel("A")
+            minimum,_=alpha.getextrema()
+        if minimum == 255:
+            raise ValueError(f"{source}: no transparent pixels; refusing to create sprite outputs")
+
 def make_contact_sheet(entries: list[tuple[str, Image.Image]], output: Path) -> None:
     if not entries: return
-    thumb, label_h = 180, 28
-    cols = min(4, len(entries)); rows = (len(entries)+cols-1)//cols
-    sheet = Image.new("RGBA", (cols*thumb, rows*(thumb+label_h)), (238,238,238,255))
-    draw = ImageDraw.Draw(sheet)
-    try: font = ImageFont.truetype("DejaVuSans.ttf", 12)
-    except OSError: font = ImageFont.load_default()
+    thumb,label_h=180,28; cols=min(4,len(entries)); rows=(len(entries)+cols-1)//cols
+    sheet=Image.new("RGBA",(cols*thumb,rows*(thumb+label_h)),(238,238,238,255)); draw=ImageDraw.Draw(sheet)
+    try: font=ImageFont.truetype("DejaVuSans.ttf",12)
+    except OSError: font=ImageFont.load_default()
     for i,(name,sprite) in enumerate(entries):
         r,c=divmod(i,cols); x,y=c*thumb,r*(thumb+label_h)
         preview=sprite.copy(); preview.thumbnail((thumb-12,thumb-12),RESAMPLE)
         sheet.alpha_composite(preview,(x+(thumb-preview.width)//2,y+(thumb-preview.height)//2))
         draw.text((x+5,y+thumb+4),name[:26],fill=(30,30,30,255),font=font)
-    output.parent.mkdir(parents=True,exist_ok=True)
-    sheet.convert("RGB").save(output,"PNG",optimize=True)
+    output.parent.mkdir(parents=True,exist_ok=True); sheet.convert("RGB").save(output,"PNG",optimize=True)
 
 def process_config(config_path: Path, manifest_path: Path, qa_dir: Path) -> dict[str, Any]:
     config=json.loads(config_path.read_text(encoding="utf-8"))
+    # Validate every input first, so an opaque source cannot leave partial outputs behind.
+    _validate_sources_have_alpha(config["assets"])
     manifest=json.loads(manifest_path.read_text(encoding="utf-8"))
     assets=manifest.setdefault("assets",[]); by_id={a["id"]:a for a in assets}
     summary={"processed":[],"outputs":[]}
     for spec in config["assets"]:
         source=Path(spec["source"])
-        if not source.is_file(): raise FileNotFoundError(f"Missing source image: {source}")
         with Image.open(source) as im: master=im.convert("RGBA")
         parent=by_id.get(spec["id"])
         if parent is None: raise ValueError(f"Manifest is missing source asset id: {spec['id']}")

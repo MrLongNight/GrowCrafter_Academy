@@ -2,9 +2,6 @@ name: Import and crop game assets
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - "assets/downloads.json"
 
 permissions:
   contents: write
@@ -52,7 +49,7 @@ jobs:
             if [[ "$signature" != "89504e470d0a1a0a" ]]; then echo "Invalid PNG: $path"; exit 1; fi
             test -s "$path"
           done < <(jq -c '.assets[]' assets/downloads.json)
-      - name: Crop sheets and normalize sprites (no background removal)
+      - name: Crop sheets and normalize sprites (alpha required; no background removal)
         run: python tool/assets/process.py --config assets/processing.json --manifest assets/manifest.json --qa-dir build/asset-qa
       - name: Publish QA contact sheets
         uses: actions/upload-artifact@v4

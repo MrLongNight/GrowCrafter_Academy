@@ -15,21 +15,19 @@ class GridSplitTests(unittest.TestCase):
         with self.assertRaises(ValueError): split_grid(Image.new("RGB",(10,10)),0,2)
 
 class TransparencyPreservationTests(unittest.TestCase):
-    def test_opaque_background_pixels_are_preserved(self):
+    def test_opaque_background_pixels_are_preserved_by_normalizer(self):
         image=Image.new("RGB",(20,20),(255,0,255))
         ImageDraw.Draw(image).rectangle((5,5,14,14),fill=(40,150,70))
         result=normalize_sprite(image,64,4)
         self.assertEqual(result.mode,"RGBA")
         self.assertEqual(result.getchannel("A").getbbox(),(4,4,60,60))
-        colors=set(result.getdata())
-        self.assertIn((255,0,255,255),colors)
+        self.assertIn((255,0,255,255),set(result.getdata()))
     def test_existing_alpha_transparency_is_preserved(self):
         image=Image.new("RGBA",(20,20),(0,0,0,0))
         ImageDraw.Draw(image).rectangle((5,5,14,14),fill=(40,150,70,255))
         result=normalize_sprite(image,64,4)
         bbox=result.getchannel("A").getbbox()
-        self.assertIsNotNone(bbox)
-        self.assertGreater(bbox[0],0); self.assertGreater(bbox[1],0)
+        self.assertIsNotNone(bbox); self.assertGreater(bbox[0],0); self.assertGreater(bbox[1],0)
         self.assertEqual(result.getpixel((0,0))[3],0)
     def test_shared_scale_preserves_relative_sizes(self):
         small=Image.new("RGBA",(40,40),(0,0,0,0)); large=Image.new("RGBA",(40,40),(0,0,0,0))
@@ -43,23 +41,29 @@ class TransparencyPreservationTests(unittest.TestCase):
         with self.assertRaises(ValueError): normalize_sprite(Image.new("RGBA",(10,10),(0,0,0,0)),64)
 
 class PipelineIntegrationTests(unittest.TestCase):
-    def test_grid_processing_creates_draft_children_without_removing_background(self):
+    def test_opaque_source_is_rejected_before_outputs_are_written(self):
         with tempfile.TemporaryDirectory() as td:
-            root=Path(td); source=root/"source.png"
-            sheet=Image.new("RGB",(40,20),(255,0,255))
-            d=ImageDraw.Draw(sheet); d.rectangle((2,2,8,17),fill=(220,20,20)); d.rectangle((22,2,28,17),fill=(20,20,220)); sheet.save(source)
+            root=Path(td); source=root/"opaque.png"; Image.new("RGB",(20,20),(255,0,255)).save(source)
+            manifest=root/"manifest.json"; manifest.write_text(json.dumps({"assets":[{"id":"sheet"}]}),encoding="utf-8")
+            config=root/"config.json"; config.write_text(json.dumps({"assets":[{"id":"sheet","source":str(source),"mode":"single","output":str(root/"out.png")}]}),encoding="utf-8")
+            with self.assertRaisesRegex(ValueError,"no transparent pixels"):
+                process_config(config,manifest,root/"qa")
+            self.assertFalse((root/"out.png").exists())
+    def test_grid_processing_creates_draft_children_from_transparent_sheet(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td); source=root/"sheet.png"
+            sheet=Image.new("RGBA",(40,20),(0,0,0,0)); d=ImageDraw.Draw(sheet)
+            d.rectangle((2,2,8,17),fill=(220,20,20,255)); d.rectangle((22,2,28,17),fill=(20,20,220,255)); sheet.save(source)
             manifest=root/"manifest.json"
             manifest.write_text(json.dumps({"assets":[{"id":"test_sheet","phase":"MVP","status":"draft","promptId":"p","source":"chatgpt","date":"2026-12-07"}]}),encoding="utf-8")
             config=root/"processing.json"
             config.write_text(json.dumps({"assets":[{"id":"test_sheet","source":str(source),"mode":"grid","rows":1,"columns":2,"names":["red","blue"],"output_dir":str(root/"sprites"),"canvas_size":64,"padding":4}]}),encoding="utf-8")
             qa=root/"qa"; result=process_config(config,manifest,qa)
             entries={a["id"]:a for a in json.loads(manifest.read_text(encoding="utf-8"))["assets"]}
-            self.assertEqual(len(result["outputs"]),2)
-            self.assertTrue((root/"sprites/red.png").is_file())
+            self.assertEqual(len(result["outputs"]),2); self.assertTrue((root/"sprites/red.png").is_file())
             self.assertTrue((qa/"test_sheet_contact.png").is_file())
             self.assertEqual(entries["test_sheet"]["processing"],"cropped_and_normalized")
             self.assertEqual(entries["red"]["status"],"draft")
-            # Opaque magenta is intentionally retained, never key-ed out.
-            self.assertEqual(Image.open(root/"sprites/red.png").getpixel((4,4))[3],255)
+            self.assertEqual(Image.open(root/"sprites/red.png").getpixel((0,0))[3],0)
 
 if __name__=="__main__": unittest.main()

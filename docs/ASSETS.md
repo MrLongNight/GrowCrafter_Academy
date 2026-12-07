@@ -242,7 +242,7 @@ Der Import-Workflow liegt unter `.github/workflows/import-game-assets.yml`. Unve
 - Die Pipeline entfernt **keine** Hintergründe und erkennt keine Hintergrundfarben.
 - Ein vorhandener Alpha-Kanal wird als Transparenzgrundlage übernommen; beim Skalieren werden Alpha-Kanten interpoliert.
 - Bilder ohne Alpha-Kanal bleiben vollständig opak. Eine farbige Fläche wird ausdrücklich **nicht** als Hintergrund interpretiert oder entfernt.
-- Für freigestellte Sprites müssen Quelldateien bereits echte Transparenz enthalten (PNG mit Alpha).
+- Für freigestellte Sprites müssen Quelldateien bereits echte Transparenz enthalten (PNG mit Alpha). Der Processor prüft alle Quellen vorab und bricht ab, sobald eine Quelle vollständig opak ist.
 - Es gibt keine Chroma-Key-Farbe, keine automatische Segmentierung und keine Pixel-Löschung.
 
 ### 7.2 Master-Sheets trennen
