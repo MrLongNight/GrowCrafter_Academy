@@ -1,5 +1,5 @@
 {
-  "key_color": [255, 0, 255],
+  "key_color": "auto",
   "edge_threshold": 150,
   "obsolete_files": [
     "assets/sprites/pflanzen/pflanzen_wachstumsphasen_master.png",
@@ -32,11 +32,18 @@
       "mode": "grid",
       "rows": 1,
       "columns": 5,
-      "names": ["pflanze_phase_01", "pflanze_phase_02", "pflanze_phase_03", "pflanze_phase_04", "pflanze_phase_05"],
+      "names": [
+        "pflanze_phase_01",
+        "pflanze_phase_02",
+        "pflanze_phase_03",
+        "pflanze_phase_04",
+        "pflanze_phase_05"
+      ],
       "output_dir": "assets/sprites/pflanzen",
       "canvas_size": 512,
       "padding": 20,
-      "trim": false
+      "trim": true,
+      "scale_mode": "shared"
     },
     {
       "id": "core_equipment_master_sheet",
@@ -44,7 +51,17 @@
       "mode": "grid",
       "rows": 3,
       "columns": 3,
-      "names": ["lampe_led", "abluftventilator", "aktivkohlefilter", "umluftventilator", "flexschlauch", "thermo_hygrometer", "zeitschaltuhr", "zeltschloss", "stromkabel"],
+      "names": [
+        "lampe_led",
+        "abluftventilator",
+        "aktivkohlefilter",
+        "umluftventilator",
+        "flexschlauch",
+        "thermo_hygrometer",
+        "zeitschaltuhr",
+        "zeltschloss",
+        "stromkabel"
+      ],
       "output_dir": "assets/sprites/equipment",
       "canvas_size": 256,
       "padding": 18,
@@ -56,7 +73,17 @@
       "mode": "grid",
       "rows": 3,
       "columns": 3,
-      "names": ["stofftopf", "plastiktopf", "substratbeutel", "giesskanne", "duengerflasche", "schere", "trockennetz", "curingglas", "waage"],
+      "names": [
+        "stofftopf",
+        "plastiktopf",
+        "substratbeutel",
+        "giesskanne",
+        "duengerflasche",
+        "schere",
+        "trockennetz",
+        "curingglas",
+        "waage"
+      ],
       "output_dir": "assets/sprites/gegenstaende",
       "canvas_size": 256,
       "padding": 18,
@@ -68,7 +95,20 @@
       "mode": "grid",
       "rows": 3,
       "columns": 4,
-      "names": ["icon_wasser", "icon_naehrstoffe", "icon_licht", "icon_temperatur", "icon_luftfeuchte", "icon_gesundheit", "icon_stress", "icon_coins", "icon_pruefung", "icon_tagebuch", "icon_stern_voll", "icon_stern_leer"],
+      "names": [
+        "icon_wasser",
+        "icon_naehrstoffe",
+        "icon_licht",
+        "icon_temperatur",
+        "icon_luftfeuchte",
+        "icon_gesundheit",
+        "icon_stress",
+        "icon_coins",
+        "icon_pruefung",
+        "icon_tagebuch",
+        "icon_stern_voll",
+        "icon_stern_leer"
+      ],
       "output_dir": "assets/ui/icons",
       "canvas_size": 256,
       "padding": 18,
