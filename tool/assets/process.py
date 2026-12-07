@@ -117,12 +117,14 @@ def _trim_alpha(image: Image.Image, trim: bool) -> Image.Image:
         raise ValueError("Sprite is fully transparent")
     return rgba.crop(bbox)
 
-def normalize_sprite(image: Image.Image, canvas_size: int, padding: int = 16, trim: bool = True) -> Image.Image:
-    """Center a sprite on a transparent square, preserving source alpha."""
+def normalize_sprite(image: Image.Image, canvas_size: int, padding: int = 16, trim: bool = True, content_scale: float = 1.0) -> Image.Image:
+    """Center a sprite on a transparent square, optionally reducing its visible size."""
     if canvas_size < 1 or padding < 0 or padding * 2 >= canvas_size:
         raise ValueError("Invalid canvas_size or padding")
+    if not 0 < content_scale <= 1:
+        raise ValueError("content_scale must be greater than 0 and at most 1")
     crop = _trim_alpha(image, trim)
-    available = canvas_size - 2 * padding
+    available = (canvas_size - 2 * padding) * content_scale
     scale = min(available / crop.width, available / crop.height)
     size = (max(1, round(crop.width * scale)), max(1, round(crop.height * scale)))
     resized = crop.resize(size, RESAMPLE)
@@ -195,7 +197,7 @@ def process_config(config_path: Path, manifest_path: Path, qa_dir: Path, only_id
         size,padding=int(spec.get("canvas_size",256)),int(spec.get("padding",16))
         trim=bool(spec.get("trim",True)); output_entries=[]
         if spec["mode"]=="single":
-            sprite=normalize_sprite(master,size,padding,trim)
+            sprite=normalize_sprite(master,size,padding,trim,float(spec.get("content_scale",1.0)))
             out=Path(spec["output"]); out.parent.mkdir(parents=True,exist_ok=True); sprite.save(out,"PNG",optimize=True)
             output_entries.append((spec["id"],out.as_posix(),sprite))
             parent["file"],parent["role"]=out.as_posix(),"sprite"; parent.pop("derivedFiles",None)
