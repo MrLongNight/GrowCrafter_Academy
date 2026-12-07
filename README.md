@@ -1,6 +1,6 @@
-# Grow Academy
+# GrowCrafter Academy
 
-Grow Academy ist ein mobiles Lernspiel und eine realistische Anbausimulation im Comic-Stil.
+GrowCrafter Academy ist ein mobiles Lernspiel und eine realistische Anbausimulation im Comic-Stil.
 Das Projekt richtet sich an Erwachsene ab 18 Jahren und verwendet zuerst Deutsch und Englisch,
 ohne Server, Account oder Tracking im MVP.
 
