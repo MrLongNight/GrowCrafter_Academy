@@ -38,28 +38,6 @@
       "scale_mode": "shared"
     },
     {
-      "id": "core_equipment_master_sheet",
-      "source": "assets/source/generated/core_equipment_master_sheet.png",
-      "mode": "grid",
-      "rows": 3,
-      "columns": 3,
-      "names": [
-        "lampe_led",
-        "abluftventilator",
-        "aktivkohlefilter",
-        "umluftventilator",
-        "flexschlauch",
-        "thermo_hygrometer",
-        "zeitschaltuhr",
-        "zeltschloss",
-        "stromkabel"
-      ],
-      "output_dir": "assets/sprites/equipment",
-      "canvas_size": 256,
-      "padding": 18,
-      "trim": true
-    },
-    {
       "id": "game_status_icon_master_sheet",
       "source": "assets/source/generated/game_status_icon_master_sheet.png",
       "mode": "grid",
