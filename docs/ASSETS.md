@@ -233,10 +233,41 @@ the cutting change. No text.
 
 Bei Fehlschlag: Prompt vereinfachen, weniger Objekte, Referenz erneut hochladen; sonst manuell korrigieren oder neu zeichnen lassen.
 
-## 7. Verarbeitungs-Pipeline (Asset-Tasks für den Coding-Agent)
+## 7. Verarbeitungs-Pipeline (implementiert)
 
-**A0 Pipeline-Skript `tool/assets/process.py` (Python, Pillow/NumPy):**
-> Schreibe ein Skript, das (1) Rohbilder aus `assets/images/_source/` liest, (2) Hintergrundfarbe (Parameter, Default `#FF00FF`, Toleranz) per Chroma-Key entfernt inkl. Entfernung von Farbsäumen, (3) das Bild per Connected-Components in einzelne Objekte schneidet (Sortierung links→rechts, oben→unten), (4) jedes Objekt auf Bounding Box trimmt, auf Zielhöhe skaliert (Parameter, Lanczos), mit konstantem Padding auf ein Quadrat/Zielgröße zentriert, (5) nach einer Namensliste benennt (`--names a,b,c`), (6) PNG optimiert speichert, (7) das Manifest aktualisiert (Status `draft`) und (8) einen Kontaktbogen (Contact Sheet) zur schnellen Sichtprüfung erzeugt. Gib Warnungen bei unerwarteter Objektanzahl.
+Der Import läuft über `.github/workflows/import-game-assets.yml`. Die Original-PNGs werden unverändert unter `assets/source/generated/` archiviert. Anschließend verarbeitet `tool/assets/process.py` die Master-Sheets. Die Raster und Dateinamen stehen zentral in `assets/processing.json`.
+
+### 7.1 Hintergrund entfernen
+
+- Standard-Keyfarbe: Magenta `#FF00FF`, konfigurierbare Toleranz.
+- Entfernt werden nur passende Farbflächen, die mit dem äußeren Bildrand verbunden sind. Eingeschlossene magentafarbene Details im Objekt bleiben dadurch erhalten.
+- Halbtransparente Antialias-Kanten werden farblich vom Magenta-Key entmischt, damit kein sichtbarer Magenta-Saum bleibt.
+- Szene-Hintergründe werden **nicht** per Chroma-Key behandelt. Nur freigestellte Sprites/Items verwenden diese Verarbeitung.
+- Bei Objekten mit echten Magenta-Anteilen (z. B. pinke Blüten) muss im Prompt eine andere Keyfarbe festgelegt und in `processing.json` eingetragen werden.
+
+### 7.2 Master-Sheets trennen
+
+Die aktuellen Sheets haben definierte Raster. Der Processor schneidet jede Zelle in Leserichtung links→rechts und oben→unten aus. Das ist bei gleichmäßigen Sheets zuverlässiger als Connected Components: Ein Icon kann aus mehreren voneinander getrennten Bildteilen bestehen, die sonst fälschlich als separate Assets erkannt würden.
+
+| Master-Sheet | Raster | Ausgabe |
+|---|---:|---:|
+| Pflanzen-Wachstumsphasen | 1 × 5 | 5 Pflanzensprites |
+| Core-Equipment | 3 × 3 | 9 Equipment-Sprites |
+| Grow-Zubehör | 3 × 3 | 9 Zubehör-Sprites |
+| Status-Icons | 3 × 4 | 12 UI-Icons |
+
+Die Zeltvarianten sind Einzelbilder und werden nur freigestellt, nicht aufgeteilt. Die einzelnen Rasterfelder werden auf transparente PNG-Quadrate normiert. Bei den Pflanzen bleibt die Zellskalierung erhalten, damit Größenunterschiede zwischen Wachstumsphasen nicht verloren gehen.
+
+### 7.3 QA und Freigabe
+
+- Für jede Gruppe wird ein beschrifteter Kontaktbogen erstellt und als GitHub-Actions-Artefakt `growcrafter-asset-qa` für 14 Tage bereitgestellt.
+- Jede erzeugte Datei wird im Manifest einzeln eingetragen und bleibt zunächst `status: draft`.
+- **Kein Asset wird automatisch freigegeben.** Erst nach Sichtprüfung (Kanten, fehlende Teile, falsche Zellzuordnung, Stil) wird der Manifest-Status manuell auf `approved` gesetzt.
+- Die Original-Master bleiben unter `assets/source/generated/` erhalten, damit Zuschnitt oder Keyfarbe später ohne Neugenerierung korrigiert werden können.
+
+### 7.4 Tests und Ausführung
+
+Der Workflow führt vor der Verarbeitung `python -m unittest discover -s tool/assets -p 'test_*.py' -v` aus. Getestet werden Chroma-Key, Kantenentmischung, Rasterteilung, ungültige Rastergrößen und das Schreiben abgeleiteter Manifest-Einträge. Ein unerwartetes Raster oder eine leere Zelle stoppt den Import, statt fehlerhafte Sprites stillschweigend einzuchecken.
 
 **A1 Asset-Spike Charakter** (siehe 4.1), Entscheidung in DECISIONS.md.
 **A2 Asset-Check in `tool/check.dart`:** Namensschema, Manifest-Konsistenz, Alpha-Kanal vorhanden, keine Magenta-Pixel am Rand (Toleranz), maximale Dateigröße (z. B. 500 KB pro Sprite).
