@@ -3,16 +3,6 @@
   "source": "Game Asset Studio",
   "assets": [
     {
-      "id": "grow_tent_closed_empty",
-      "url": "https://nebulacafe.studio/api/image/cmxcwdr59003fkz089vzkfttq?download=1",
-      "path": "assets/source/generated/grow_tent_closed_empty.png"
-    },
-    {
-      "id": "grow_tent_open_empty",
-      "url": "https://nebulacafe.studio/api/image/cmxcwgove0007jz08wsfo6xai?download=1",
-      "path": "assets/source/generated/grow_tent_open_empty.png"
-    },
-    {
       "id": "plant_growth_master_sheet",
       "url": "https://nebulacafe.studio/api/image/cmxcwevbe002cjw077d14n8g3?download=1",
       "path": "assets/source/generated/plant_growth_master_sheet.png"

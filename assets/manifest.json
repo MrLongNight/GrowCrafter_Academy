@@ -4,32 +4,28 @@
   "notes": "Original PNG master files are archived under assets/source/generated/. The sprite import pipeline requires real PNG transparency, then only crops sprite sheets and normalizes dimensions. It never removes or guesses backgrounds. Original masters are not runtime assets.",
   "assets": [
     {
-      "id": "grow_tent_closed_empty",
-      "file": "assets/source/generated/grow_tent_closed_empty.png",
+      "id": "grow_tent_closed",
+      "file": "assets/source/generated/grow_tent_closed.png",
       "phase": "MVP",
       "status": "draft",
-      "promptId": "cmxcwdr59003fkz089vzkfttq",
-      "source": "chatgpt",
+      "source": "user_uploaded_transparent_png",
       "date": "2026-12-07",
-      "sourceUrl": "https://nebulacafe.studio/api/image/cmxcwdr59003fkz089vzkfttq?i=0",
       "transferStatus": "in_repo",
-      "notes": "Empty dark-charcoal tent shell, closed front. No lamp, fan, filter, duct, cable, thermometer, pot, plant or accessory.",
+      "notes": "Transparent source image uploaded by the user. Closed front flaps; empty tent shell with no installed equipment.",
       "role": "source_image",
-      "sourceFile": "assets/source/generated/grow_tent_closed_empty.png"
+      "sourceFile": "assets/source/generated/grow_tent_closed.png"
     },
     {
-      "id": "grow_tent_open_empty",
-      "file": "assets/source/generated/grow_tent_open_empty.png",
+      "id": "grow_tent_open",
+      "file": "assets/source/generated/grow_tent_open.png",
       "phase": "MVP",
       "status": "draft",
-      "promptId": "cmxcwgove0007jz08wsfo6xai",
-      "source": "chatgpt",
+      "source": "user_uploaded_transparent_png",
       "date": "2026-12-07",
-      "sourceUrl": "https://nebulacafe.studio/api/image/cmxcwgove0007jz08wsfo6xai?i=0",
       "transferStatus": "in_repo",
-      "notes": "Open-flap variant derived by editing the closed dark-charcoal master. Must retain exact shell colour/material and show only bare silver lining inside. No equipment.",
+      "notes": "Transparent source image uploaded by the user. Open front flaps; same empty tent model as the closed variant.",
       "role": "source_image",
-      "sourceFile": "assets/source/generated/grow_tent_open_empty.png"
+      "sourceFile": "assets/source/generated/grow_tent_open.png"
     },
     {
       "id": "plant_growth_master_sheet",
