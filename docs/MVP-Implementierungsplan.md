@@ -291,6 +291,20 @@ Stand 07.12.2026 · Phasen M0–M11 · jeder Task ist ein fertiger Prompt für d
 **Prompt:** Textskalierung 1,3, Kontraste, Semantics-Labels, Farbenblind-Check (Icons + Text bei Gesundheit/Stress), Haptik sparsam. Behebe Funde.
 **Fertig wenn:** Checkliste in `docs/a11y.md` abgehakt.
 
+### M8.12 Audio-Assets und Audio-Integration
+**Prompt:** Erstelle eine kleine, lizenzrechtlich dokumentierte Audio-Bibliothek für das MVP. Benötigte SFX/Samples:
+- UI: kurzer, dezenter Button-/Klick-Sound (wiederverwendbar für Menüs, Dialoge und Auswahl).
+- Pflegeaktion: kurzes Wasser-Gieß-/Ausgießgeräusch.
+- Geräteaktion: dezentes mechanisches Schalt-Klicken für Licht/Lüfter EIN/AUS (optional mit UI-Klick zusammenlegen, falls kein eigener Klang nötig ist).
+- Feedback: kurzer positiver Erfolgs-Sound für abgeschlossene Aktionen/Abschnitte.
+- Fortschritt: klar unterscheidbarer, kurzer Level-up-/Kursabschluss-Jingle.
+- Atmosphäre: sehr leises, loopfähiges Growroom-/Raum-Ambiente (z. B. sanftes Lüfterrauschen); nur wenn es nicht vom Gameplay ablenkt.
+
+**Musik:** Ein ruhiger, warmer, weitgehend instrumentaler und nahtlos loopfähiger Hintergrund-Track für die Wohnung/Hauptszene. Keine separate Musik je Szene im MVP. Musik und SFX müssen unabhängig voneinander abschaltbar sein.
+
+**Umsetzung:** Assets unter `assets/audio/music/` und `assets/audio/sfx/` ablegen; kurze, mobile-taugliche Dateien verwenden, Lautheit/Spitzenpegel angleichen und Loops auf hörbare Übergänge prüfen. Audio-Wiedergabe zentral kapseln, wiederholte UI-Sounds begrenzen, Audio-Lifecycle/Fokus beim App-Wechsel berücksichtigen und Einstellungen für Musik/SFX persistent speichern. Geeignete Flutter/Flame-Audio-Dependency erst nach Prüfung auswählen und in `DECISIONS.md` begründen. Für jedes Asset Quelle, Titel/ID, Lizenz, erforderliche Attribution und Download-/Belegdatum in `docs/licenses.md` dokumentieren; keine Nutzung, bevor die Lizenz die kommerzielle App-Nutzung ausdrücklich abdeckt.
+**Fertig wenn:** Alle aufgeführten MVP-Sounds vorhanden oder bewusst als nicht benötigt markiert; Musik/SFX separat schaltbar; Lautstärke und Loop geprüft; Audio funktioniert nach Pause/Resume; Lizenznachweise vollständig; Tests für Settings und Audio-Service vorhanden.
+
 ---
 
 ## Phase M9 – Flame-Szenen
