@@ -21,8 +21,7 @@ class FileAppLogger implements AppLogger {
     int maxFileBytes = 1024 * 1024,
     int maxFiles = 3,
     LogRedactor redactor = redactSensitiveData,
-  }) : _backend = logging.Logger(loggerName)
-         ..level = releaseMode ? logging.Level.INFO : logging.Level.ALL,
+  }) : _backend = _createBackend(loggerName, releaseMode),
        _maxEntries = maxEntries,
        _maxFileBytes = maxFileBytes,
        _maxFiles = maxFiles {
@@ -61,6 +60,12 @@ class FileAppLogger implements AppLogger {
 
       _acceptRecord(redactor(buffer.toString()));
     });
+  }
+
+  static logging.Logger _createBackend(String loggerName, bool releaseMode) {
+    logging.hierarchicalLoggingEnabled = true;
+    return logging.Logger(loggerName)
+      ..level = releaseMode ? logging.Level.INFO : logging.Level.ALL;
   }
 
   /// Directory containing the active and rotated log files.
