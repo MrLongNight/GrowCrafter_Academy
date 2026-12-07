@@ -201,7 +201,6 @@ final class SeededRng {
     'gaussianSpare': _gaussianSpare,
   };
 
-
   int _next53Bits() {
     final high = nextUint32() >> 5;
     final low = nextUint32() >> 6;
