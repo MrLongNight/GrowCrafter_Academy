@@ -1,7 +1,7 @@
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:growcrafter_academy/ui/home/home_screen.dart';
 import 'package:growcrafter_academy/ui/settings/settings_screen.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Root widget and runtime locale owner for GrowCrafter Academy.
 class MyApp extends StatefulWidget {
@@ -15,7 +15,7 @@ class MyApp extends StatefulWidget {
 class _MyAppState extends State<MyApp> {
   final ValueNotifier<Locale?> _selectedLocale = ValueNotifier(null);
 
-  set _locale(Locale? locale) => _selectedLocale.value = locale;
+
 
   @override
   void dispose() {
@@ -49,7 +49,9 @@ class _MyAppState extends State<MyApp> {
                 MaterialPageRoute<void>(
                   builder: (_) => SettingsScreen(
                     selectedLocale: _selectedLocale,
-                    onLocaleChanged: (locale) => _locale = locale,
+                    onLocaleChanged: (locale) {
+                      _selectedLocale.value = locale;
+                    },
                   ),
                 ),
               );

@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 /// First screen of the Academy.
 class HomeScreen extends StatelessWidget {
   /// Creates the home screen.
-  const HomeScreen({
+  const new({
     required this.onOpenSettings,
     super.key,
   });
