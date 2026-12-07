@@ -60,28 +60,6 @@
       "trim": true
     },
     {
-      "id": "grow_supplies_master_sheet",
-      "source": "assets/source/generated/grow_supplies_master_sheet.png",
-      "mode": "grid",
-      "rows": 3,
-      "columns": 3,
-      "names": [
-        "stofftopf",
-        "plastiktopf",
-        "substratbeutel",
-        "giesskanne",
-        "duengerflasche",
-        "schere",
-        "trockennetz",
-        "curingglas",
-        "waage"
-      ],
-      "output_dir": "assets/sprites/gegenstaende",
-      "canvas_size": 256,
-      "padding": 18,
-      "trim": true
-    },
-    {
       "id": "game_status_icon_master_sheet",
       "source": "assets/source/generated/game_status_icon_master_sheet.png",
       "mode": "grid",
