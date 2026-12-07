@@ -253,14 +253,22 @@
       "content_scale": 0.85,
       "background_removal": {
         "color": [
-          236,
-          19,
-          145
+          196,
+          45,
+          149
         ],
-        "chroma_tolerance": 0.1,
+        "chroma_tolerance": 0.04,
         "edge_tolerance": 0.22,
         "min_brightness": 35
-      }
+      },
+      "remove_chroma_regions": [
+        [
+          80,
+          80,
+          176,
+          176
+        ]
+      ]
     }
   ]
 }

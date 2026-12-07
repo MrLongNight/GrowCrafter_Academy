@@ -179,6 +179,41 @@ def remove_small_alpha_components(image: Image.Image, min_area: int = 2) -> Imag
     return result
 
 
+
+def remove_chroma_regions(
+    image: Image.Image,
+    regions: list[list[int]],
+    color: list[int],
+    tolerance: float = 0.08,
+    min_brightness: int = 35,
+) -> Image.Image:
+    """Remove chroma-key pixels inside explicitly configured enclosed regions."""
+    if len(color) != 3 or sum(color) <= 0:
+        raise ValueError("color must contain three positive RGB values")
+    if tolerance < 0:
+        raise ValueError("tolerance must be non-negative")
+    key_total = float(sum(color))
+    key_ratios = [channel / key_total for channel in color]
+    rgba = image.convert("RGBA")
+    pixels = rgba.load()
+    for region in regions:
+        if len(region) != 4:
+            raise ValueError("each chroma region must be [left, top, right, bottom]")
+        left, top, right, bottom = map(int, region)
+        if left < 0 or top < 0 or right > rgba.width or bottom > rgba.height or left >= right or top >= bottom:
+            raise ValueError("chroma region must be a non-empty rectangle inside the image")
+        for y in range(top, bottom):
+            for x in range(left, right):
+                r, g, b, alpha = pixels[x, y]
+                total = r + g + b
+                if alpha == 0 or total < min_brightness:
+                    continue
+                ratios = (r / total, g / total, b / total)
+                if max(abs(ratios[i] - key_ratios[i]) for i in range(3)) <= tolerance:
+                    pixels[x, y] = (r, g, b, 0)
+    return rgba
+
+
 def generate_rotor_frames(
     image: Image.Image,
     center: tuple[int, int],
@@ -280,6 +315,15 @@ def process_config(config_path: Path, manifest_path: Path, qa_dir: Path, only_id
         trim=bool(spec.get("trim",True)); output_entries=[]
         if spec["mode"]=="single":
             sprite=normalize_sprite(master,size,padding,trim,float(spec.get("content_scale",1.0)))
+            if spec.get("remove_chroma_regions"):
+                key=spec.get("background_removal",{})
+                sprite=remove_chroma_regions(
+                    sprite,
+                    spec["remove_chroma_regions"],
+                    key.get("color",[236,19,145]),
+                    float(key.get("chroma_tolerance",0.08)),
+                    int(key.get("min_brightness",35)),
+                )
             out=Path(spec["output"]); out.parent.mkdir(parents=True,exist_ok=True); sprite.save(out,"PNG",optimize=True)
             output_entries.append((spec["id"],out.as_posix(),sprite))
             animation=spec.get("rotor_animation")

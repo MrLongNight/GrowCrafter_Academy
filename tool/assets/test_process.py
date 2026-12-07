@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from PIL import Image, ImageDraw
-from process import generate_rotor_frames, normalize_shared_sprites, normalize_sprite, process_config, remove_magenta_background, remove_small_alpha_components, split_grid
+from process import generate_rotor_frames, normalize_shared_sprites, normalize_sprite, process_config, remove_chroma_regions, remove_magenta_background, remove_small_alpha_components, split_grid
 
 class GridSplitTests(unittest.TestCase):
     def test_splits_row_major_and_keeps_remainder_pixels(self):
@@ -92,6 +92,25 @@ class RotorAnimationTests(unittest.TestCase):
         image=Image.new("RGBA",(32,32),(20,20,20,255))
         with self.assertRaises(ValueError):
             generate_rotor_frames(image,(2,2),8,8)
+
+
+class EnclosedChromaRegionTests(unittest.TestCase):
+    def test_removes_only_key_colored_pixels_inside_configured_region(self):
+        image=Image.new("RGBA",(24,24),(0,0,0,0))
+        d=ImageDraw.Draw(image)
+        d.ellipse((3,3,21,21),fill=(196,45,149,255))
+        d.ellipse((3,3,21,21),outline=(40,40,45,255),width=4)
+        d.point((1,1),fill=(196,45,149,255))
+        result=remove_chroma_regions(image,[[7,7,17,17]],[196,45,149],0.04,35)
+        self.assertEqual(result.getpixel((12,12))[3],0)
+        self.assertEqual(result.getpixel((3,12))[3],255)
+        self.assertEqual(result.getpixel((1,1))[3],255)
+
+    def test_rejects_regions_outside_canvas(self):
+        image=Image.new("RGBA",(10,10),(0,0,0,0))
+        with self.assertRaises(ValueError):
+            remove_chroma_regions(image,[[-1,0,5,5]],[196,45,149],0.04,35)
+
 
 class ChromaKeyTests(unittest.TestCase):
     def test_removes_magenta_background_and_connected_shadow_but_preserves_enclosed_magenta_detail(self):
