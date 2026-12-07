@@ -76,7 +76,7 @@
       "id": "led_lampe_shop",
       "file": "assets/sprites/equipment/equip_led_lampe_shop.png",
       "phase": "MVP",
-      "status": "draft",
+      "status": "approved",
       "promptId": "cmxdpm3dd000hjr08e3i0od4g",
       "source": "game_asset_studio",
       "date": "2026-12-07",
@@ -91,7 +91,7 @@
       "id": "led_lampe_ingame_off",
       "file": "assets/sprites/equipment/equip_led_lampe_ingame_off.png",
       "phase": "MVP",
-      "status": "draft",
+      "status": "approved",
       "promptId": "cmxdpv7aq0015jr084n6blja4",
       "source": "game_asset_studio",
       "date": "2026-12-07",
@@ -106,7 +106,7 @@
       "id": "led_lampe_ingame_on",
       "file": "assets/sprites/equipment/equip_led_lampe_ingame_on.png",
       "phase": "MVP",
-      "status": "draft",
+      "status": "approved",
       "promptId": "cmxdpy1ce000nl608qkm2mulp",
       "source": "game_asset_studio",
       "date": "2026-12-07",
@@ -121,7 +121,7 @@
       "id": "abluftventilator_shop",
       "file": "assets/sprites/equipment/equip_abluftventilator_shop.png",
       "phase": "MVP",
-      "status": "draft",
+      "status": "approved",
       "promptId": "cmxdqaod6002ql608j381xtmg",
       "source": "game_asset_studio",
       "date": "2026-12-07",
@@ -136,7 +136,7 @@
       "id": "aktivkohlefilter_shop",
       "file": "assets/sprites/equipment/equip_aktivkohlefilter_shop.png",
       "phase": "MVP",
-      "status": "draft",
+      "status": "approved",
       "promptId": "cmxdqerbf003fl6089w3xprla",
       "source": "game_asset_studio",
       "date": "2026-12-07",
@@ -151,7 +151,7 @@
       "id": "umluftventilator_shop",
       "file": "assets/sprites/equipment/equip_umluftventilator_shop.png",
       "phase": "MVP",
-      "status": "draft",
+      "status": "approved",
       "promptId": "cmxdqkip9002yic08zvxjnntg",
       "source": "game_asset_studio",
       "date": "2026-12-07",
@@ -166,13 +166,13 @@
       "id": "umluftventilator_ingame_base",
       "file": "assets/sprites/equipment/equip_umluftventilator_ingame_base.png",
       "phase": "MVP",
-      "status": "draft",
+      "status": "approved",
       "promptId": "cmxdqt0iy000al9084q16tkkh",
       "source": "game_asset_studio",
       "date": "2026-12-07",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxdqt0iy000al9084q16tkkh?i=0",
       "transferStatus": "in_repo",
-      "notes": "Montierte In-Game-Basisansicht des Umluftventilators. Wird als statisches Housing für die deterministische 8-Frame-Rotoranimation verwendet; noch nicht freigegeben.",
+      "notes": "Freigegebene montierte In-Game-Basisansicht des Umluftventilators. Alpha-QA geprüft; statisches Housing und Montageplatte bilden die Grundlage der Rotoranimation.",
       "role": "sprite",
       "sourceFile": "assets/source/generated/equipment/umluftventilator_ingame_base.png",
       "processing": "background_removed_then_cropped_and_normalized",
@@ -190,7 +190,7 @@
     {
       "id": "equip_umluftventilator_anim_01",
       "phase": "MVP",
-      "status": "draft",
+      "status": "approved",
       "promptId": "cmxdqt0iy000al9084q16tkkh",
       "source": "game_asset_studio",
       "date": "2026-12-07",
@@ -199,12 +199,12 @@
       "role": "sprite",
       "transferStatus": "in_repo",
       "processing": "rotor_frame_generated",
-      "notes": "Rotor frame generated from umluftventilator_ingame_base; housing and mount remain fixed."
+      "notes": "Freigegebener Rotorframe. 256x256 RGBA; Housing und Montageplatte bleiben pixelstabil, nur die innere Rotorfläche rotiert. Acht Frames, gleichmäßige 45°-Schritte."
     },
     {
       "id": "equip_umluftventilator_anim_02",
       "phase": "MVP",
-      "status": "draft",
+      "status": "approved",
       "promptId": "cmxdqt0iy000al9084q16tkkh",
       "source": "game_asset_studio",
       "date": "2026-12-07",
@@ -213,12 +213,12 @@
       "role": "sprite",
       "transferStatus": "in_repo",
       "processing": "rotor_frame_generated",
-      "notes": "Rotor frame generated from umluftventilator_ingame_base; housing and mount remain fixed."
+      "notes": "Freigegebener Rotorframe. 256x256 RGBA; Housing und Montageplatte bleiben pixelstabil, nur die innere Rotorfläche rotiert. Acht Frames, gleichmäßige 45°-Schritte."
     },
     {
       "id": "equip_umluftventilator_anim_03",
       "phase": "MVP",
-      "status": "draft",
+      "status": "approved",
       "promptId": "cmxdqt0iy000al9084q16tkkh",
       "source": "game_asset_studio",
       "date": "2026-12-07",
@@ -227,12 +227,12 @@
       "role": "sprite",
       "transferStatus": "in_repo",
       "processing": "rotor_frame_generated",
-      "notes": "Rotor frame generated from umluftventilator_ingame_base; housing and mount remain fixed."
+      "notes": "Freigegebener Rotorframe. 256x256 RGBA; Housing und Montageplatte bleiben pixelstabil, nur die innere Rotorfläche rotiert. Acht Frames, gleichmäßige 45°-Schritte."
     },
     {
       "id": "equip_umluftventilator_anim_04",
       "phase": "MVP",
-      "status": "draft",
+      "status": "approved",
       "promptId": "cmxdqt0iy000al9084q16tkkh",
       "source": "game_asset_studio",
       "date": "2026-12-07",
@@ -241,12 +241,12 @@
       "role": "sprite",
       "transferStatus": "in_repo",
       "processing": "rotor_frame_generated",
-      "notes": "Rotor frame generated from umluftventilator_ingame_base; housing and mount remain fixed."
+      "notes": "Freigegebener Rotorframe. 256x256 RGBA; Housing und Montageplatte bleiben pixelstabil, nur die innere Rotorfläche rotiert. Acht Frames, gleichmäßige 45°-Schritte."
     },
     {
       "id": "equip_umluftventilator_anim_05",
       "phase": "MVP",
-      "status": "draft",
+      "status": "approved",
       "promptId": "cmxdqt0iy000al9084q16tkkh",
       "source": "game_asset_studio",
       "date": "2026-12-07",
@@ -255,12 +255,12 @@
       "role": "sprite",
       "transferStatus": "in_repo",
       "processing": "rotor_frame_generated",
-      "notes": "Rotor frame generated from umluftventilator_ingame_base; housing and mount remain fixed."
+      "notes": "Freigegebener Rotorframe. 256x256 RGBA; Housing und Montageplatte bleiben pixelstabil, nur die innere Rotorfläche rotiert. Acht Frames, gleichmäßige 45°-Schritte."
     },
     {
       "id": "equip_umluftventilator_anim_06",
       "phase": "MVP",
-      "status": "draft",
+      "status": "approved",
       "promptId": "cmxdqt0iy000al9084q16tkkh",
       "source": "game_asset_studio",
       "date": "2026-12-07",
@@ -269,12 +269,12 @@
       "role": "sprite",
       "transferStatus": "in_repo",
       "processing": "rotor_frame_generated",
-      "notes": "Rotor frame generated from umluftventilator_ingame_base; housing and mount remain fixed."
+      "notes": "Freigegebener Rotorframe. 256x256 RGBA; Housing und Montageplatte bleiben pixelstabil, nur die innere Rotorfläche rotiert. Acht Frames, gleichmäßige 45°-Schritte."
     },
     {
       "id": "equip_umluftventilator_anim_07",
       "phase": "MVP",
-      "status": "draft",
+      "status": "approved",
       "promptId": "cmxdqt0iy000al9084q16tkkh",
       "source": "game_asset_studio",
       "date": "2026-12-07",
@@ -283,12 +283,12 @@
       "role": "sprite",
       "transferStatus": "in_repo",
       "processing": "rotor_frame_generated",
-      "notes": "Rotor frame generated from umluftventilator_ingame_base; housing and mount remain fixed."
+      "notes": "Freigegebener Rotorframe. 256x256 RGBA; Housing und Montageplatte bleiben pixelstabil, nur die innere Rotorfläche rotiert. Acht Frames, gleichmäßige 45°-Schritte."
     },
     {
       "id": "equip_umluftventilator_anim_08",
       "phase": "MVP",
-      "status": "draft",
+      "status": "approved",
       "promptId": "cmxdqt0iy000al9084q16tkkh",
       "source": "game_asset_studio",
       "date": "2026-12-07",
@@ -297,7 +297,7 @@
       "role": "sprite",
       "transferStatus": "in_repo",
       "processing": "rotor_frame_generated",
-      "notes": "Rotor frame generated from umluftventilator_ingame_base; housing and mount remain fixed."
+      "notes": "Freigegebener Rotorframe. 256x256 RGBA; Housing und Montageplatte bleiben pixelstabil, nur die innere Rotorfläche rotiert. Acht Frames, gleichmäßige 45°-Schritte."
     }
   ],
   "rejected": [
