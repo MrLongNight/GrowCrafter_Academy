@@ -1,6 +1,6 @@
 """Arrangement map for the original GrowCrafter playtest music."""
 BPM = 100.0
-BAR_COUNT = 128
+BAR_COUNT = 120
 BAR_SECONDS = 60.0 / BPM * 4
 DURATION_SECONDS = BAR_COUNT * BAR_SECONDS
 
@@ -9,9 +9,9 @@ SECTIONS = (
     (0, 16, "intro"),
     (16, 48, "groove_a"),
     (48, 64, "breakdown"),
-    (64, 96, "groove_b"),
-    (96, 112, "bridge"),
-    (112, 128, "outro"),
+    (64, 88, "groove_b"),
+    (88, 104, "bridge"),
+    (104, 120, "outro"),
 )
 
 
