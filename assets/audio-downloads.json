@@ -23,6 +23,42 @@
       "license": "CC0-1.0",
       "source_page": "https://uncommonear.com/t/fd-728880493e/water-splash-by-blukotek",
       "notes": "4.8 s source recording by blukotek; track page explicitly marks CC0 1.0 and links Freesound source ID 269271. Converted to assets/audio/sfx/water-splash.ogg; provisional pending listening/mix QA."
+    },
+    {
+      "id": "kenney-interface-sounds-cc0",
+      "url": "https://github.com/ETdoFresh/kenney.nl/tree/master/kenney_interfacesounds",
+      "filename": "kenney_interfacesounds/",
+      "license": "CC0-1.0",
+      "source_page": "https://kenney.nl/assets/interface-sounds",
+      "status": "candidate",
+      "notes": "Unofficial GitHub mirror used only as a download transport because the official Kenney CDN returned HTTP 403 to the CI runner. Includes upstream License.txt; official Kenney page declares CC0. Candidate files are not runtime imports."
+    },
+    {
+      "id": "kenney-music-jingles-cc0",
+      "url": "https://github.com/ETdoFresh/kenney.nl/tree/master/kenney_musicjingles",
+      "filename": "kenney_musicjingles/",
+      "license": "CC0-1.0",
+      "source_page": "https://kenney.nl/assets/music-jingles",
+      "status": "candidate",
+      "notes": "Unofficial GitHub mirror used only as a download transport because the official Kenney CDN returned HTTP 403 to the CI runner. Includes upstream License.txt; official Kenney page declares CC0. Candidate files are short jingles, not background music."
+    },
+    {
+      "id": "opengameart-40-cc0-water-splash-slime",
+      "url": "https://opengameart.org/sites/default/files/water-splash-slime-sfx.zip",
+      "filename": "water-splash-slime-sfx.zip",
+      "license": "CC0-1.0",
+      "source_page": "https://opengameart.org/content/40-cc0-water-splash-slime-sfx",
+      "status": "candidate",
+      "notes": "40 CC0 water/bubble/splash/loop effects by rubberduck. Candidate archive for audition; no files imported yet."
+    },
+    {
+      "id": "opengameart-level-up-power-up-13",
+      "url": "https://opengameart.org/sites/default/files/SoundPack01.zip",
+      "filename": "SoundPack01.zip",
+      "license": "CC0-1.0",
+      "source_page": "https://opengameart.org/content/level-up-power-up-coin-get-13-sounds",
+      "status": "candidate",
+      "notes": "13 CC0 game feedback/level-up cues by wobbleboxx. Candidate archive for audition; no files imported yet."
     }
   ]
 }
