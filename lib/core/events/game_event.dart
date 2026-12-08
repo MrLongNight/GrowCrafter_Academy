@@ -23,6 +23,12 @@ enum GameEventMessageKey {
 
   /// A time boost expired.
   boostExpired,
+
+  /// The device clock moved backwards during offline catch-up.
+  clockMovedBackwards,
+
+  /// Offline catch-up was limited by the maximum allowed duration.
+  catchUpCapped,
 }
 
 /// Presentation severity for a game event.
@@ -169,6 +175,15 @@ final class SaveRecovered extends GameEvent {
   Map<String, Object?> get parameters => const {};
 }
 
+/// Reasons why offline simulation may have been limited or flagged.
+enum CatchUpWarningReason {
+  /// The supplied device time is earlier than the saved last-seen time.
+  clockMovedBackwards,
+
+  /// The elapsed time exceeded the maximum catch-up duration.
+  catchUpCapped,
+}
+
 /// Emitted after offline simulation has been applied.
 final class OfflineSummary extends GameEvent {
   /// Creates an offline summary event.
@@ -177,6 +192,8 @@ final class OfflineSummary extends GameEvent {
     required this.simulatedTime,
     required this.coinsEarned,
     required this.phaseChanges,
+    this.warnings = const [],
+    this.deaths = const [],
     super.learnLinkId,
   });
 
@@ -192,6 +209,12 @@ final class OfflineSummary extends GameEvent {
   /// Number of plant stage changes while offline.
   final int phaseChanges;
 
+  /// Warnings raised while processing the offline interval.
+  final List<CatchUpWarningReason> warnings;
+
+  /// Plant death causes encountered while processing the offline interval.
+  final List<PlantDeathCause> deaths;
+
   @override
   GameEventMessageKey get messageKey => GameEventMessageKey.offlineSummary;
 
@@ -204,6 +227,8 @@ final class OfflineSummary extends GameEvent {
     'simulatedMinutes': simulatedTime.inMinutes,
     'coinsEarned': coinsEarned,
     'phaseChanges': phaseChanges,
+    'warnings': warnings,
+    'deaths': deaths,
   });
 }
 
@@ -276,6 +301,37 @@ final class BoostExpired extends GameEvent {
 
   @override
   GameEventSeverity get severity => GameEventSeverity.info;
+
+  @override
+  Map<String, Object?> get parameters => const {};
+}
+
+
+/// Emitted when the device clock is earlier than the saved timestamp.
+final class ClockMovedBackwards extends GameEvent {
+  /// Creates a backwards-clock warning.
+  const new({super.learnLinkId});
+
+  @override
+  GameEventMessageKey get messageKey => GameEventMessageKey.clockMovedBackwards;
+
+  @override
+  GameEventSeverity get severity => GameEventSeverity.warning;
+
+  @override
+  Map<String, Object?> get parameters => const {};
+}
+
+/// Emitted when offline simulation is limited by the catch-up cap.
+final class CatchUpCapped extends GameEvent {
+  /// Creates a catch-up-cap warning.
+  const new({super.learnLinkId});
+
+  @override
+  GameEventMessageKey get messageKey => GameEventMessageKey.catchUpCapped;
+
+  @override
+  GameEventSeverity get severity => GameEventSeverity.warning;
 
   @override
   Map<String, Object?> get parameters => const {};

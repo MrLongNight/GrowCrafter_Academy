@@ -16,6 +16,8 @@ String localizeGameEvent(AppLocalizations localizations, GameEvent event) {
       localizations.game_event_harvest_ready(dryWeightGrams, qualityScore),
     SaveRecovered() => localizations.game_event_save_recovered,
     BoostExpired() => localizations.game_event_boost_expired,
+    ClockMovedBackwards() => localizations.game_event_clock_moved_backwards,
+    CatchUpCapped() => localizations.game_event_catch_up_capped,
     OfflineSummary(
       :final realTime,
       :final simulatedTime,
@@ -27,6 +29,8 @@ String localizeGameEvent(AppLocalizations localizations, GameEvent event) {
         simulatedTime.inMinutes,
         coinsEarned,
         phaseChanges,
+        warnings.length,
+        deaths.length,
       ),
     SurplusDisposed(:final disposedGrams, :final remainingGrams) =>
       localizations.game_event_surplus_disposed(disposedGrams, remainingGrams),
