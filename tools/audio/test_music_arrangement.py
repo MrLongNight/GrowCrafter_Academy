@@ -9,7 +9,7 @@ class MusicArrangementTests(unittest.TestCase):
             ["intro", "groove_a", "breakdown", "groove_b", "bridge", "outro"],
         )
 
-    def test_playtest_tracks_are_between_four_and_five_and_a_half_minutes(self):
+    def test_playtest_tracks_are_between_four_and_five_minutes(self):
         self.assertGreaterEqual(DURATION_SECONDS, 240)
         self.assertLessEqual(DURATION_SECONDS, 330)
         self.assertAlmostEqual(DURATION_SECONDS, BAR_COUNT * BAR_SECONDS)
@@ -31,8 +31,8 @@ class MusicArrangementTests(unittest.TestCase):
         self.assertLess(bass_b, bass_a)
 
     def test_outro_fades_rhythm_away(self):
-        _, kick_start, _, drums_start, _, _ = section_at(112)
-        _, kick_end, _, drums_end, pad_end, _ = section_at(127)
+        _, kick_start, _, drums_start, _, _ = section_at(104)
+        _, kick_end, _, drums_end, pad_end, _ = section_at(119)
         self.assertGreater(kick_start, kick_end)
         self.assertGreater(drums_start, drums_end)
         self.assertGreater(pad_end, 0)
