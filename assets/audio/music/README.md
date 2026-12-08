@@ -5,6 +5,7 @@
 - Style target: chilled deep house / dub techno / slow house
 - Tempo: 100 BPM, 4/4
 - Duration: 3:50.4
+- Runtime format: OGG Vorbis, 44.1 kHz, stereo; target loudness -18 LUFS / -1.5 dBTP
 - Key centre / progression: D minor, Dm9 – Bbmaj7 – Fmaj9 – Cadd9
 - Sound palette: soft four-on-the-floor kick, muted clap and hats, warm sub-bass, analogue-style pad, dub chord stabs and ping-pong delay
 - No vocals, no third-party samples, no external soundfont and no paid music service
