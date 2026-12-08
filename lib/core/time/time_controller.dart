@@ -132,11 +132,10 @@ abstract final class TimeController {
     for (var index = 0; index < boundaries.length - 1; index++) {
       final segmentStart = boundaries[index];
       final segmentEnd = boundaries[index + 1];
-      final boostIsActive =
+      final factor =
           boost != null &&
-          !segmentStart.isBefore(boost.startsAtUtc) &&
-          segmentStart.isBefore(boost.endsAtUtc);
-      final factor = boostIsActive &&
+              !segmentStart.isBefore(boost.startsAtUtc) &&
+              segmentStart.isBefore(boost.endsAtUtc) &&
               boost.factor.multiplier > settings.permanentFactor.multiplier
           ? boost.factor
           : settings.permanentFactor;
