@@ -31,11 +31,14 @@ void main() {
   test('blocks package exports and parts', () async {
     await writeFile(
       'lib/core/blocked.dart',
-      "export 'package:flutter/widgets.dart';\n"
+      "import 'package:flutter/widgets.dart';\n"
+      "export 'package:growcrafter_academy/ui/private.dart';\n"
       "part 'package:growcrafter_academy/ui/private.dart';\n",
     );
 
-    expectViolation('forbidden Core directive "package:flutter/widgets.dart"');
+    expectViolation(
+      'forbidden Core directive "package:flutter/widgets.dart"',
+    );
     expectViolation(
       'forbidden Core directive "package:growcrafter_academy/ui/private.dart"',
     );
@@ -100,7 +103,7 @@ void main() {
 
   test('blocks source and test PNG asset declarations', () async {
     await writeFile('assets/source/source.png', 'source');
-    await writeFile('assets/sprites/sample_test.png', 'test');
+    await writeFile('assets/sprites/sample_item_test.png', 'test');
     await writeFile(
       'pubspec.yaml',
       'flutter:\n'

@@ -41,7 +41,7 @@ void main() {
     final violations = checkProject(project);
 
     expect(
-      violations.join('\\n'),
+      violations.join('\n'),
       contains('forbidden Core directive "dart:io"'),
     );
   });
@@ -104,7 +104,7 @@ Widget preview() => const Text('Preview');
     final violations = checkProject(project);
 
     expect(
-      violations,
+      violations.join('\n'),
       contains('PNG asset must use at least three snake_case components'),
     );
   });
@@ -115,7 +115,7 @@ Widget preview() => const Text('Preview');
     final violations = checkProject(project);
 
     expect(
-      violations,
+      violations.join('\n'),
       contains('Random and Random.secure() are forbidden in Core'),
     );
   });
