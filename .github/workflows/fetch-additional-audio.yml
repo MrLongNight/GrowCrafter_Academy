@@ -47,6 +47,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
           mkdir -p candidates/incompetech
           for spec in "Limit-70|Limit%2070.mp3" "Secrets-of-the-Schoolyard|Secrets%20of%20the%20Schoolyard.mp3"; do
             name="${spec%%|*}"
