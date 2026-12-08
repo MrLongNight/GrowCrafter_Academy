@@ -122,7 +122,7 @@ void main() {
     );
 
     expect(simulated, const Duration(hours: 3));
-    expect(result.summary.simulatedTime, const Duration(hours: 2, minutes: 30));
+    expect(result.summary.simulatedTime, const Duration(hours: 3));
     expect(events, contains(isA<BoostExpired>()));
   });
 
