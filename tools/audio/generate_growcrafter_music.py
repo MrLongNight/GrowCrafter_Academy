@@ -92,12 +92,6 @@ for delay,fb,swap in [(.45,.42,True),(.90,.25,False),(1.35,.14,True)]:
  stabs+=echo*fb
 mix+=stabs*.72
 
-# Very quiet filtered room-noise bed; deterministic and sample-generated.
-noise=rng.normal(0,1,N); room=np.zeros(N)
-for i in range(1,N):room[i]=room[i-1]*.985+noise[i]*.015
-room=room/max(1e-9,np.max(np.abs(room)))*.006
-mix[:,0]+=room; mix[:,1]+=np.roll(room,int(.021*SR))
-
 # Soft bus saturation, conservative headroom, and click-safe loop edges.
 mix=np.tanh(mix*1.30)/1.30
 peak=np.max(np.abs(mix))
