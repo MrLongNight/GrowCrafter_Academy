@@ -33,7 +33,10 @@ void main() {
   }
 
   test('blocks package imports', () async {
-    await writeFile('lib/core/i.dart', "import 'package:flutter/widgets.dart';");
+    await writeFile(
+      'lib/core/i.dart',
+      "import 'package:flutter/widgets.dart';",
+    );
     expectViolation('forbidden Core directive "package:flutter/widgets.dart"');
   });
 
@@ -47,7 +50,10 @@ void main() {
   test('allows approved Core directives', () async {
     await writeFile('lib/core/d.dart', "import 'dart:async';");
     await writeFile('lib/core/m.dart', "import 'package:meta/meta.dart';");
-    await writeFile('lib/core/c.dart', "import 'package:collection/collection.dart';");
+    await writeFile(
+      'lib/core/c.dart',
+      "import 'package:collection/collection.dart';",
+    );
     const uri = 'package:growcrafter_academy/core/time.dart';
     await writeFile('lib/core/g.dart', "import '$uri';");
     await writeFile('lib/core/r.dart', "export '../shared.dart';");
@@ -69,7 +75,10 @@ void main() {
     await writeFile('assets/source/icon.png', 'source');
     final violations = checkProject(project).join('\n');
     expect(violations, contains('assets/nested/icon.png'));
-    expect(violations, isNot(contains('assets/nested/shop_item_lampe_led.png')));
+    expect(
+      violations,
+      isNot(contains('assets/nested/shop_item_lampe_led.png')),
+    );
     expect(violations, isNot(contains('assets/source/icon.png')));
   });
 
