@@ -153,6 +153,12 @@ jobs:
           - oga-Rise03.ogg — 1.56 s
           - oga-Coin01.ogg — 2.55 s
 
+          ## Incompetech / Kevin MacLeod — CC BY 4.0
+          The optional MP3 candidates are included only if the direct source downloads succeed:
+          - Limit 70 — 102.65 BPM, 5:02, electric piano/synths/percussion, calm/grooving
+          - Secrets of the Schoolyard — 100 BPM, 2:58, synths/percussion, dark/mysterious
+          Required attribution text is in incompetech/ATTRIBUTION.txt. These are comparison candidates, not approved background music.
+
           All candidates require listening, volume matching and style review before runtime use. The water pack contains splashes and loops, not a realistic watering-can pour. No candidate has been promoted into assets/audio/sfx/.
           EOF
           find "$out" -type f -printf '%p %s bytes\\n'
