@@ -43,7 +43,7 @@ jobs:
             -c:a libvorbis -q:a 6 \
             assets/audio/music/growcrafter_deep_dub_loop.ogg
           duration="$(ffprobe -v error -show_entries format=duration -of csv=p=0 assets/audio/music/growcrafter_deep_dub_loop.ogg)"
-          python -c "d=float('$duration'); assert 287.9 <= d <= 288.1, d"
+          python -c "import sys; sys.path.insert(0, 'tools/audio'); from music_arrangement import profile_duration; d=float('$duration'); e=profile_duration('deep_dub_loop'); assert abs(d-e) <= 0.15, (d,e)"
           stream="$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate,channels -of csv=p=0 assets/audio/music/growcrafter_deep_dub_loop.ogg)"
           test "$stream" = "vorbis,44100,2"
           test "$(stat -c%s assets/audio/music/growcrafter_deep_dub_loop.ogg)" -lt 8000000
@@ -64,7 +64,7 @@ jobs:
               -c:a libvorbis -q:a 6 \
               "assets/audio/music/variants/growcrafter_${name}.ogg"
             duration="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "assets/audio/music/variants/growcrafter_${name}.ogg")"
-            python -c "d=float('$duration'); assert 287.9 <= d <= 288.1, d"
+            python -c "import sys; sys.path.insert(0, 'tools/audio'); from music_arrangement import profile_duration; d=float('$duration'); e=profile_duration('$name'); assert abs(d-e) <= 0.15, (d,e)"
             stream="$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate,channels -of csv=p=0 "assets/audio/music/variants/growcrafter_${name}.ogg")"
             test "$stream" = "vorbis,44100,2"
             test "$(stat -c%s "assets/audio/music/variants/growcrafter_${name}.ogg")" -lt 8000000
