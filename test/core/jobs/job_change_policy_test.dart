@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/core/jobs/job_change_policy.dart';
 
 void main() {
-  final policy = const JobChangePolicy();
+  const policy = JobChangePolicy();
   final now = DateTime.utc(2026, 12, 8, 12);
 
   test(
