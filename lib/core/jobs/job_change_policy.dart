@@ -9,7 +9,7 @@ enum JobChangeBlockReason {
 /// Result of evaluating a job change.
 final class JobChangeDecision {
   /// Creates an immutable job-change decision.
-  const ({
+  const new({
     required this.allowed,
     required this.payout,
     required this.cooldownUntilUtc,

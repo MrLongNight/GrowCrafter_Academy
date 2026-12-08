@@ -13,7 +13,7 @@ enum PlayerAvailability {
 /// Calculates recurring weekday shifts and completed-shift pay.
 final class JobSchedule {
   /// Creates a schedule for [currentJob].
-  const ({required this.currentJob});
+  const new({required this.currentJob});
 
   /// Current job definition.
   final JobDef currentJob;
