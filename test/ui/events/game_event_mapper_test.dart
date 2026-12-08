@@ -6,17 +6,17 @@ import 'package:growcrafter_academy/ui/events/game_event_mapper.dart';
 
 void main() {
   final events = <GameEvent>[
-    PlantStageChanged(fromStageIndex: 1, toStageIndex: 2),
-    PlantDied(cause: PlantDeathCause.mold),
-    HarvestReady(dryWeightGrams: 12.5, qualityScore: 87),
+    const PlantStageChanged(fromStageIndex: 1, toStageIndex: 2),
+    const const PlantDied(cause: PlantDeathCause.mold),
+    const HarvestReady(dryWeightGrams: 12.5, qualityScore: 87),
     const SaveRecovered(),
-    OfflineSummary(
+    const OfflineSummary(
       realTime: const Duration(hours: 8),
       simulatedTime: const Duration(days: 1),
       coinsEarned: 30,
       phaseChanges: 2,
     ),
-    SurplusDisposed(disposedGrams: 10, remainingGrams: 50),
+    const SurplusDisposed(disposedGrams: 10, remainingGrams: 50),
     const SaveRestoreWarning(reason: SaveRestoreWarningReason.lastSeenInFuture),
   ];
 

@@ -4,21 +4,21 @@ import 'package:growcrafter_academy/core/events/game_event.dart';
 void main() {
   test('event variants expose typed keys, severity, and parameters', () {
     final events = <GameEvent>[
-      PlantStageChanged(
+      const PlantStageChanged(
         fromStageIndex: 1,
         toStageIndex: 2,
         learnLinkId: 'plant-stages',
       ),
-      PlantDied(cause: PlantDeathCause.mold),
-      HarvestReady(dryWeightGrams: 12.5, qualityScore: 87),
+      const PlantDied(cause: PlantDeathCause.mold),
+      const HarvestReady(dryWeightGrams: 12.5, qualityScore: 87),
       const SaveRecovered(),
-      OfflineSummary(
+      const OfflineSummary(
         realTime: const Duration(hours: 8),
         simulatedTime: const Duration(days: 1),
         coinsEarned: 30,
         phaseChanges: 2,
       ),
-      SurplusDisposed(disposedGrams: 10, remainingGrams: 50),
+      const SurplusDisposed(disposedGrams: 10, remainingGrams: 50),
       const SaveRestoreWarning(
         reason: SaveRestoreWarningReason.lastSeenInFuture,
       ),

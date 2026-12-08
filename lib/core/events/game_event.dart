@@ -1,37 +1,76 @@
 /// Stable localization keys for typed game events.
 enum GameEventMessageKey {
+  /// A plant advanced to another growth stage.
   plantStageChanged,
+
+  /// A plant died.
   plantDied,
+
+  /// A harvest became ready.
   harvestReady,
+
+  /// A save was recovered from its backup.
   saveRecovered,
+
+  /// Offline simulation was applied.
   offlineSummary,
+
+  /// Surplus was disposed of.
   surplusDisposed,
+
+  /// Restored save timestamps need attention.
   saveRestoreWarning,
 }
 
 /// Presentation severity for a game event.
-enum GameEventSeverity { info, success, warning, error }
+enum GameEventSeverity {
+  /// Informational event.
+  info,
+
+  /// Positive outcome.
+  success,
+
+  /// Event requiring attention.
+  warning,
+
+  /// Negative outcome.
+  error,
+}
 
 /// Causes that can end a plant's life in the simulation.
-enum PlantDeathCause { neglect, rootRot, nutrientBurn, mold, heat, other }
+enum PlantDeathCause {
+  /// The plant was neglected.
+  neglect,
+
+  /// The roots were damaged by rot.
+  rootRot,
+
+  /// Nutrient concentration caused a burn.
+  nutrientBurn,
+
+  /// The plant was lost to mold.
+  mold,
+
+  /// Excessive heat caused the death.
+  heat,
+
+  /// The cause is not classified.
+  other,
+}
 
 /// Base type for deterministic, localized game events.
 sealed class GameEvent {
-  /// Creates an event with a localization key and presentation metadata.
-  const new({
-    required this.messageKey,
-    required this.severity,
-    this.learnLinkId,
-  });
-
-  /// Stable key mapped to a localized ARB message by the UI.
-  final GameEventMessageKey messageKey;
-
-  /// Visual severity used by the event presentation layer.
-  final GameEventSeverity severity;
+  /// Creates an event with optional learning-content metadata.
+  const GameEvent({this.learnLinkId});
 
   /// Optional learning-content identifier.
   final String? learnLinkId;
+
+  /// Stable key mapped to a localized ARB message by the UI.
+  GameEventMessageKey get messageKey;
+
+  /// Visual severity used by the event presentation layer.
+  GameEventSeverity get severity;
 
   /// Typed event parameters exposed for diagnostics and UI mapping.
   Map<String, Object?> get parameters;
@@ -43,18 +82,20 @@ final class PlantStageChanged extends GameEvent {
   const new({
     required this.fromStageIndex,
     required this.toStageIndex,
-    String? learnLinkId,
-  }) : super(
-         messageKey: GameEventMessageKey.plantStageChanged,
-         severity: GameEventSeverity.info,
-         learnLinkId: learnLinkId,
-       );
+    super.learnLinkId,
+  });
 
   /// Previous stage index.
   final int fromStageIndex;
 
   /// New stage index.
   final int toStageIndex;
+
+  @override
+  GameEventMessageKey get messageKey => GameEventMessageKey.plantStageChanged;
+
+  @override
+  GameEventSeverity get severity => GameEventSeverity.info;
 
   @override
   Map<String, Object?> get parameters => Map<String, Object?>.unmodifiable({
@@ -66,15 +107,16 @@ final class PlantStageChanged extends GameEvent {
 /// Emitted when a plant dies.
 final class PlantDied extends GameEvent {
   /// Creates a plant-death event.
-  const new({required this.cause, String? learnLinkId})
-    : super(
-        messageKey: GameEventMessageKey.plantDied,
-        severity: GameEventSeverity.error,
-        learnLinkId: learnLinkId,
-      );
+  const new({required this.cause, super.learnLinkId});
 
   /// Typed cause of death.
   final PlantDeathCause cause;
+
+  @override
+  GameEventMessageKey get messageKey => GameEventMessageKey.plantDied;
+
+  @override
+  GameEventSeverity get severity => GameEventSeverity.error;
 
   @override
   Map<String, Object?> get parameters =>
@@ -87,18 +129,20 @@ final class HarvestReady extends GameEvent {
   const new({
     required this.dryWeightGrams,
     required this.qualityScore,
-    String? learnLinkId,
-  }) : super(
-         messageKey: GameEventMessageKey.harvestReady,
-         severity: GameEventSeverity.success,
-         learnLinkId: learnLinkId,
-       );
+    super.learnLinkId,
+  });
 
   /// Dry harvest weight in grams.
   final double dryWeightGrams;
 
   /// Quality score from 0 to 100.
   final int qualityScore;
+
+  @override
+  GameEventMessageKey get messageKey => GameEventMessageKey.harvestReady;
+
+  @override
+  GameEventSeverity get severity => GameEventSeverity.success;
 
   @override
   Map<String, Object?> get parameters => Map<String, Object?>.unmodifiable({
@@ -110,11 +154,13 @@ final class HarvestReady extends GameEvent {
 /// Emitted when a corrupted or missing primary save is recovered.
 final class SaveRecovered extends GameEvent {
   /// Creates a save-recovery event.
-  const new()
-    : super(
-        messageKey: GameEventMessageKey.saveRecovered,
-        severity: GameEventSeverity.warning,
-      );
+  const new({super.learnLinkId});
+
+  @override
+  GameEventMessageKey get messageKey => GameEventMessageKey.saveRecovered;
+
+  @override
+  GameEventSeverity get severity => GameEventSeverity.warning;
 
   @override
   Map<String, Object?> get parameters => const {};
@@ -128,12 +174,8 @@ final class OfflineSummary extends GameEvent {
     required this.simulatedTime,
     required this.coinsEarned,
     required this.phaseChanges,
-    String? learnLinkId,
-  }) : super(
-         messageKey: GameEventMessageKey.offlineSummary,
-         severity: GameEventSeverity.info,
-         learnLinkId: learnLinkId,
-       );
+    super.learnLinkId,
+  });
 
   /// Real time elapsed while the app was inactive.
   final Duration realTime;
@@ -146,6 +188,12 @@ final class OfflineSummary extends GameEvent {
 
   /// Number of plant stage changes while offline.
   final int phaseChanges;
+
+  @override
+  GameEventMessageKey get messageKey => GameEventMessageKey.offlineSummary;
+
+  @override
+  GameEventSeverity get severity => GameEventSeverity.info;
 
   @override
   Map<String, Object?> get parameters => Map<String, Object?>.unmodifiable({
@@ -162,18 +210,20 @@ final class SurplusDisposed extends GameEvent {
   const new({
     required this.disposedGrams,
     required this.remainingGrams,
-    String? learnLinkId,
-  }) : super(
-         messageKey: GameEventMessageKey.surplusDisposed,
-         severity: GameEventSeverity.info,
-         learnLinkId: learnLinkId,
-       );
+    super.learnLinkId,
+  });
 
   /// Amount disposed of in grams.
   final double disposedGrams;
 
   /// Amount remaining in storage in grams.
   final double remainingGrams;
+
+  @override
+  GameEventMessageKey get messageKey => GameEventMessageKey.surplusDisposed;
+
+  @override
+  GameEventSeverity get severity => GameEventSeverity.info;
 
   @override
   Map<String, Object?> get parameters => Map<String, Object?>.unmodifiable({
@@ -197,14 +247,16 @@ enum SaveRestoreWarningReason {
 /// Emitted when restored save timestamps need the player's attention.
 final class SaveRestoreWarning extends GameEvent {
   /// Creates a timestamp warning.
-  const new({required this.reason})
-    : super(
-        messageKey: GameEventMessageKey.saveRestoreWarning,
-        severity: GameEventSeverity.warning,
-      );
+  const new({required this.reason, super.learnLinkId});
 
   /// Typed reason for the warning.
   final SaveRestoreWarningReason reason;
+
+  @override
+  GameEventMessageKey get messageKey => GameEventMessageKey.saveRestoreWarning;
+
+  @override
+  GameEventSeverity get severity => GameEventSeverity.warning;
 
   @override
   Map<String, Object?> get parameters =>
