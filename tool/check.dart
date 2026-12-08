@@ -295,8 +295,7 @@ void _checkAssetNames(Directory root, List<String> violations) {
     if (name.toLowerCase().endsWith('.png') &&
         !_assetNamePattern.hasMatch(name)) {
       violations.add(
-        '$relativePath: PNG asset must use at least three '
-        'snake_case components',
+        '$relativePath: PNG asset must use at least three snake_case components',
       );
     }
   }
@@ -374,8 +373,7 @@ void _checkDeclaredAssets(Directory root, List<String> violations) {
         normalized.startsWith('assets/source/') ||
         'assets/source'.startsWith('$normalized/')) {
       violations.add(
-        'pubspec.yaml: assets/source/ must not be declared '
-        'under flutter.assets',
+        'pubspec.yaml: assets/source/ must not be declared under flutter.assets',
       );
     }
 
@@ -407,8 +405,7 @@ void _checkRandomUsage(Directory root, List<String> violations) {
 
     if (_randomPattern.hasMatch(file.readAsStringSync())) {
       violations.add(
-        '${_relative(root, file)}: Random and Random.secure() '
-        'are forbidden in Core; use SeededRng instead',
+        '${_relative(root, file)}: Random and Random.secure() are forbidden in Core; use SeededRng instead',
       );
     }
   }
