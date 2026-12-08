@@ -74,22 +74,25 @@ void main() {
     expect(schedule.earnedPay(from, to), 300);
   });
 
-  test('night shift is paid when its end falls inside the offline interval', () {
-    final nightSchedule = JobSchedule(
-      currentJob: JobDef(
-        id: 'night',
-        shiftStart: const Duration(hours: 22),
-        shiftEnd: const Duration(hours: 6),
-        payPerShift: 150,
-      ),
-    );
+  test(
+    'night shift is paid when its end falls inside the offline interval',
+    () {
+      final nightSchedule = JobSchedule(
+        currentJob: JobDef(
+          id: 'night',
+          shiftStart: const Duration(hours: 22),
+          shiftEnd: const Duration(hours: 6),
+          payPerShift: 150,
+        ),
+      );
 
-    final from = localTime(2026, 12, 11, 21);
-    final to = localTime(2026, 12, 12, 7);
+      final from = localTime(2026, 12, 11, 21);
+      final to = localTime(2026, 12, 12, 7);
 
-    expect(nightSchedule.completedShifts(from, to), 1);
-    expect(nightSchedule.earnedPay(from, to), 150);
-  });
+      expect(nightSchedule.completedShifts(from, to), 1);
+      expect(nightSchedule.earnedPay(from, to), 150);
+    },
+  );
 
   test('DST Sunday does not count as a completed work shift', () {
     final beforeShiftEnd = LocalTimeView(

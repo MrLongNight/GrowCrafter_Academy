@@ -12,16 +12,28 @@ final class JobDef {
       throw ArgumentError.value(id, 'id', 'Must not be empty.');
     }
     if (shiftStart.isNegative || shiftStart >= day) {
-      throw ArgumentError.value(shiftStart, 'shiftStart', 'Must be within a day.');
+      throw ArgumentError.value(
+        shiftStart,
+        'shiftStart',
+        'Must be within a day.',
+      );
     }
     if (shiftEnd.isNegative || shiftEnd >= day) {
-      throw ArgumentError.value(shiftEnd, 'shiftEnd', 'Must be within a day.');
+      throw ArgumentError.value(
+        shiftEnd,
+        'shiftEnd',
+        'Must be within a day.',
+      );
     }
     if (shiftStart == shiftEnd) {
       throw ArgumentError('A shift must have a non-zero duration.');
     }
     if (payPerShift < 0) {
-      throw ArgumentError.value(payPerShift, 'payPerShift', 'Must not be negative.');
+      throw ArgumentError.value(
+        payPerShift,
+        'payPerShift',
+        'Must not be negative.',
+      );
     }
   }
 

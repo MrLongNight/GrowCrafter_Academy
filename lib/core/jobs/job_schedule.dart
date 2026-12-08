@@ -53,8 +53,11 @@ final class JobSchedule {
     if (!end.isAfter(start)) return 0;
 
     var count = 0;
-    var shiftDate = DateTime.utc(start.year, start.month, start.day)
-        .subtract(const Duration(days: 1));
+    var shiftDate = DateTime.utc(
+      start.year,
+      start.month,
+      start.day,
+    ).subtract(const Duration(days: 1));
     final lastDate = DateTime.utc(end.year, end.month, end.day);
 
     while (!shiftDate.isAfter(lastDate)) {

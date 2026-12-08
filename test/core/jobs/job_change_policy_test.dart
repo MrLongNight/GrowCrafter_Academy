@@ -5,19 +5,22 @@ void main() {
   final policy = JobChangePolicy();
   final now = DateTime.utc(2026, 12, 8, 12);
 
-  test('mid-shift change pays half and locks the previous job for 48 hours', () {
-    final decision = policy.evaluate(
-      nowUtc: now,
-      lastChangeAtUtc: null,
-      isMidShift: true,
-      currentShiftPay: 101,
-    );
+  test(
+    'mid-shift change pays half and locks the previous job for 48 hours',
+    () {
+      final decision = policy.evaluate(
+        nowUtc: now,
+        lastChangeAtUtc: null,
+        isMidShift: true,
+        currentShiftPay: 101,
+      );
 
-    expect(decision.allowed, isTrue);
-    expect(decision.payout, 50);
-    expect(decision.cooldownUntilUtc, now.add(const Duration(hours: 48)));
-    expect(decision.blockReason, isNull);
-  });
+      expect(decision.allowed, isTrue);
+      expect(decision.payout, 50);
+      expect(decision.cooldownUntilUtc, now.add(const Duration(hours: 48)));
+      expect(decision.blockReason, isNull);
+    },
+  );
 
   test('blocks another change during the previous job cooldown', () {
     final lastChange = now.subtract(const Duration(hours: 24));
