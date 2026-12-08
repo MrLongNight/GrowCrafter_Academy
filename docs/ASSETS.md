@@ -331,7 +331,12 @@ Der Workflow führt vor dem Zuschnitt `python -m unittest discover -s tool/asset
 
 ## 10. Audio und Fonts (kurz)
 
-- SFX/Musik nur aus Quellen mit kommerziell erlaubter Lizenz (CC0, CC-BY mit Attribution), Liste in `docs/licenses.md`. Wenige, kurze Effekte (Wasser, Klick, Erfolg, Level-Up), leise Hintergrundmusik, immer abschaltbar.
+- SFX/Musik nur aus Quellen mit kommerziell erlaubter Lizenz (bevorzugt CC0), jede Quelle und Lizenz in `docs/licenses.md`.
+- Importierte CC0-SFX-Kandidaten liegen in `assets/audio/sfx/`; Dateiliste, Zweck und technische Metadaten: `assets/audio/README.md`. Sie sind noch nicht final mix-freigegeben.
+- MVP-SFX-Abdeckung: UI-Klick, Bestätigen, Abbrechen, Fehler, Popup/Menu, Level-up/Kursabschluss und mechanische Interaktion. Noch offen: realistische Wasser-/Gießkanne, Growroom-Lüfter-Ambience und die Musik.
+- Musikrichtung: Deep House / Dub Techno / Slow House, ruhig und smooth, bevorzugt 95–110 BPM, warmer Subbass, zurückhaltender Kick und Percussion, Dub-Chords mit Delay/Echo, analoge Pads, instrumental ohne Vocals oder harte Drops. Ziel: 3–5 Minuten, sauberer Loop.
+- Musik und SFX müssen getrennt abschaltbar sein. Musik leise unter dem Gameplay; UI-Sounds nicht bei jeder wiederholten Animation erneut auslösen.
+- Vor Integration: auf Smartphone-Lautsprechern und Kopfhörern abhören, Lautheit angleichen, Loop-Naht prüfen, Lifecycle/Pause/Resume testen.
 - Fonts: lizenzfreie Schrift (z. B. OFL), mit guter Lesbarkeit auch in kleinen Größen.
 
 ## 11. Alternativen, falls ChatGPT nicht reicht
