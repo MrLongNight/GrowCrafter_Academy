@@ -1,0 +1,65 @@
+name: Fetch audio source packs
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "assets/audio-downloads.json"
+      - ".github/workflows/fetch-audio-sources.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fetch-audio-sources-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  fetch-audio:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Download declared CC0 source archives
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/audio-source-downloads
+          count="$(jq '.downloads | length' assets/audio-downloads.json)"
+          test "$count" -gt 0
+          while IFS= read -r item; do
+            id="$(jq -r '.id' <<< "$item")"
+            url="$(jq -r '.url' <<< "$item")"
+            filename="$(jq -r '.filename' <<< "$item")"
+            license="$(jq -r '.license' <<< "$item")"
+            case "$license" in
+              CC0-1.0) ;;
+              *) echo "Refusing non-CC0 source: $id"; exit 1 ;;
+            esac
+            case "$url" in
+              https://pixelartvfx.com/*) ;;
+              *) echo "Refusing unapproved download host for $id"; exit 1 ;;
+            esac
+            case "$filename" in
+              *.zip) ;;
+              *) echo "Only ZIP source archives are accepted in this fetch step"; exit 1 ;;
+            esac
+            curl --fail --location --silent --show-error --retry 3 --retry-delay 2 --max-filesize 20000000 --output "build/audio-source-downloads/$filename" "$url"
+            signature="$(od -An -tx1 -N4 "build/audio-source-downloads/$filename" | tr -d ' \\n')"
+            if [[ "$signature" != "504b0304" && "$signature" != "504b0506" ]]; then
+              echo "Invalid ZIP archive: $filename"
+              exit 1
+            fi
+            test -s "build/audio-source-downloads/$filename"
+            echo "Downloaded $id ($filename), declared license $license"
+          done < <(jq -c '.downloads[]' assets/audio-downloads.json)
+      - name: Publish downloaded source archives for inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: growcrafter-audio-source-downloads
+          path: build/audio-source-downloads/
+          if-no-files-found: error
+          retention-days: 7
