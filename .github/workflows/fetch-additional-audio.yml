@@ -1,0 +1,73 @@
+name: Fetch additional CC0 audio sources
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/fetch-additional-audio.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  fetch-audio:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch Kenney CC0 packs
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p candidates/kenney candidates/opengameart
+          curl --fail --location --retry 3 --silent --show-error \
+            https://kenney.nl/media/pages/assets/ui-audio/490d233f68-1677590494/kenney_ui-audio.zip \
+            --output candidates/kenney/kenney-ui-audio.zip
+          curl --fail --location --retry 3 --silent --show-error \
+            https://kenney.nl/media/pages/assets/music-jingles/f37e530b9e-1677590399/kenney_music-jingles.zip \
+            --output candidates/kenney/kenney-music-jingles.zip
+          unzip -t candidates/kenney/kenney-ui-audio.zip
+          unzip -t candidates/kenney/kenney-music-jingles.zip
+      - name: Resolve and fetch OpenGameArt CC0 packs
+        shell: bash
+        run: |
+          set -euo pipefail
+          fetch_oga_zip() {
+            local page="$1"
+            local filename="$2"
+            local html url
+            html="$(mktemp)"
+            curl --fail --location --retry 3 --silent --show-error "$page" -o "$html"
+            url="$(python - "$html" "$filename" <<'PY'
+          import html, re, sys
+          source = open(sys.argv[1], encoding="utf-8", errors="replace").read()
+          name = re.escape(sys.argv[2])
+          matches = re.findall(r'href=["\']([^"\']*' + name + r'[^"\']*)["\']', source, re.I)
+          if not matches:
+              raise SystemExit("Could not resolve OpenGameArt download URL for " + sys.argv[2])
+          print(html.unescape(matches[0]))
+          PY
+          )"
+            curl --fail --location --retry 3 --silent --show-error "$url" \
+              --output "candidates/opengameart/$filename"
+            rm "$html"
+          }
+          fetch_oga_zip https://opengameart.org/content/40-cc0-water-splash-slime-sfx water-splash-slime-sfx.zip
+          fetch_oga_zip https://opengameart.org/content/level-up-power-up-coin-get-13-sounds SoundPack01.zip
+          unzip -t candidates/opengameart/water-splash-slime-sfx.zip
+          unzip -t candidates/opengameart/SoundPack01.zip
+      - name: Inventory archives and license files
+        shell: bash
+        run: |
+          set -euo pipefail
+          for archive in candidates/*/*.zip; do
+            echo "===== $archive ====="
+            unzip -l "$archive"
+          done
+          find candidates -type f -printf '%p %s bytes\n'
+      - name: Publish source archives for inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: growcrafter-additional-cc0-audio-sources
+          path: candidates/
+          if-no-files-found: error
+          retention-days: 14
