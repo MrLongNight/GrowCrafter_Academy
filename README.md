@@ -25,7 +25,9 @@ ohne Server, Account oder Tracking im MVP.
 
 ```bash
 flutter pub get
+flutter gen-l10n
 dart format --set-exit-if-changed .
-flutter analyze
+flutter analyze --fatal-infos
 flutter test
+dart run tool/check.dart
 ```

@@ -164,13 +164,15 @@ Abhängigkeitsrichtung: `ui/game/app → data → core`. Nie umgekehrt.
 
 ## 9. Workflow pro Task
 
-1. Pflichtlektüre (§2) und Task-Prompt lesen; Abhängigkeiten prüfen.
+1. Pflichtlektüre (§2) und Task-Prompt lesen; Abhängigkeiten und die verbindliche Reihenfolge in den Projektplänen prüfen. Keine späteren Tasks ohne Freigabe vorziehen.
 2. `main` aktualisieren und Arbeitsbaum prüfen. Ausschließlich direkt auf `main` arbeiten; keine Branches und keine Pull Requests.
 3. Bei Unklarheit **eine** konkrete Frage stellen (mit Vorschlag), sonst weiter.
 4. Test zuerst oder parallel schreiben, dann implementieren.
 5. Fehlende Assets: Platzhalter-PNG nach Namensschema verwenden und im Commit vermerken (siehe docs/ASSETS.md §8).
-6. Alle lokalen Prüfungen ausführen, Änderungen in kleinen Commits direkt auf `main` pushen und anschließend GitHub Actions kontrollieren. Bei CI-Fehlern direkt auf `main` korrigieren.
-7. Definition of Done prüfen und den verifizierten Commit dokumentieren.
+6. Änderungen in logisch abgeschlossenen Commits direkt auf `main` pushen. Jede Commit-Message folgt `[<Phase>] <TaskID>: <kurze Beschreibung>`; Korrektur-Tasks verwenden `[K] Kx: …`, Asset-/Audio-Tasks `[A] A1.x: …`, reine Dokumentations-Tasks `[D] Dx: …`.
+7. GitHub Actions auf `main` nach jedem Task prüfen. Workflows niemals temporär verändern oder zur Umgehung von Fehlern deaktivieren; Änderungen an Workflows sind ein eigener Task mit Begründung in `docs/DECISIONS.md`.
+8. Bei CI-Fehlern Ursache ermitteln, im zuständigen Task korrigieren und erneut verifizieren. Keine fehlerhaften Ergebnisse als fertig melden.
+9. Definition of Done prüfen und den verifizierten Commit dokumentieren.
 
 **Definition of Done**
 - [ ] `dart format`, `flutter analyze`, `flutter test`, `dart run tool/check.dart` grün
