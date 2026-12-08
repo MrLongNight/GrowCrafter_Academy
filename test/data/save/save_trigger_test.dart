@@ -35,6 +35,7 @@ void main() {
           ..schedule(createState(1))
           ..schedule(createState(2));
     await Future<void>.delayed(const Duration(milliseconds: 30));
+    await trigger.flush();
 
     expect((await repository.load())?.toJson(), createState(2).toJson());
     await trigger.dispose();
