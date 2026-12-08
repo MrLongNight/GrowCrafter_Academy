@@ -29,3 +29,5 @@
 | D-018 | 2026-12-08 | GameEvent-Lokalisierung | Core-Events verwenden typisierte Message-Key-Enums und Parameter; UI-Mapper liefert DE/EN-ARB-Text | Keine sichtbaren Strings im Core; Severity und optionale Lerninhalt-ID bleiben Event-Metadaten. | fest |
 
 | D-019 | 2026-12-08 | Simulationsuhr | SimClock hält `simNow` in UTC und akkumuliert ausschließlich injizierte Simulationsdauer in festen 1-Minuten-Schritten | Keine RealClock-/Systemzeit-Abhängigkeit im Simulations-Core; negative Dauer wird abgelehnt; Reste bleiben für den nächsten Aufruf erhalten. | fest |
+
+| D-020 | 2026-12-08 | Speed-Faktoren und Boosts | Effektiver Faktor ist max(permanentFactor, activeBoost.factor); Boost-Zeitfenster werden in UTC segmentiert | Es gibt genau einen activeBoost; ein neuer Boost ersetzt den alten nach UI-Bestätigung und wird nie multipliziert. | fest |

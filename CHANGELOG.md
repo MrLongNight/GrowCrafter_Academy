@@ -21,3 +21,5 @@ All notable changes to this project will be documented in this file.
 - [M1.3] v1→v2-Migrationsschleife korrigiert und GameState-Formatierung an Dart 3.14 angepasst.
 
 - [M2.1] Deterministische SimClock mit festem Minuten-Tick, Restakkumulator und Chunking-Gleichheit implementiert.
+
+- [M2.2] SpeedFactor, einzelner UTC-Boost, TimeSettings und TimeController-Segmentierung mit BoostExpired-Event ergänzt.
