@@ -34,11 +34,10 @@ Author: wobbleboxx. AIFF sources converted to OGG Vorbis, 44.1 kHz:
 - oga-Rise03.ogg — 1.56 s
 - oga-Coin01.ogg — 2.55 s
 
-All candidates require listening, volume matching and style review before runtime use. The water pack contains splashes and loops, not a realistic watering-can pour. No candidate has been promoted into assets/audio/sfx/.
-
 ## Incompetech / Kevin MacLeod — CC BY 4.0
+The optional MP3 candidates are included only if the direct source downloads succeed:
+- Limit 70 — 102.65 BPM, 5:02, electric piano/synths/percussion, calm/grooving
+- Secrets of the Schoolyard — 100 BPM, 2:58, synths/percussion, dark/mysterious
+Required attribution text is in incompetech/ATTRIBUTION.txt. These are comparison candidates, not approved background music.
 
-The direct MP3 downloads are stored only as comparison candidates; they are not approved background music.
-- Limit-70.mp3 — 102.65 BPM, 5:02, electric piano/synths/percussion, calm/grooving
-- Secrets-of-the-Schoolyard.mp3 — 100 BPM, 2:58, synths/percussion, dark/mysterious
-- Required credits: see incompetech/ATTRIBUTION.txt. Official track pages: https://incompetech.com/music/royalty-free/index.html?Search=Search&isrc=USUAN1900042 and https://incompetech.com/music/royalty-free/index.html?Search=Search&isrc=USUAN1500013
+All candidates require listening, volume matching and style review before runtime use. The water pack contains splashes and loops, not a realistic watering-can pour. No candidate has been promoted into assets/audio/sfx/.
