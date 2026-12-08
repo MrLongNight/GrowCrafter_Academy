@@ -298,7 +298,7 @@ Stand 07.12.2026 · Phasen M0–M11 · jeder Task ist ein fertiger Prompt für d
 - Geräteaktion: dezentes mechanisches Schalt-Klicken (`lever-pull.ogg`); der allgemeine UI-Klick darf bei Bedarf wiederverwendet werden.
 - Feedback: Bestätigung/Erfolg (`confirm.ogg`), Abbruch (`cancel.ogg`), Fehler (`error.ogg`) und Popup/Menu (`popup.ogg`, `menu-open.ogg`).
 - Fortschritt: kurzer Level-up-/Kursabschluss-Jingle (`level-up.ogg`).
-- Atmosphäre: sehr leises, loopfähiges Growroom-/Raum-Ambiente (z. B. sanftes Lüfterrauschen); optional und nur, wenn es nicht vom Gameplay ablenkt. Noch nicht importiert.
+- Atmosphäre: Growroom-/Lüfter-Ambience wird im MVP bewusst weggelassen; Musik und UI-/Interaktions-SFX decken den Bedarf ab. Bei späterem Bedarf ergänzen.
 - Musik: ein eigener, instrumentaler Track unter `assets/audio/music/growcrafter_deep_dub_loop.ogg`. Zielstil Deep House / Dub Techno / Slow House, ruhig und smooth, 100 BPM, warmer Subbass, zurückhaltender Kick und Percussion, Dub-Chords mit Delay/Echo und analoge Pads; keine Vocals oder harten Drops. Dauer 3:50 min.
 
 **Quellen und Lizenzstatus:** Acht kurze SFX aus dem PixelArtVFX-Paket sowie zwei Wasser-SFX von Uncommon Ear/Freesound sind importiert. Die PixelArtVFX-Dateien stehen unter CC0 1.0; die beiden Wasseraufnahmen sind ebenfalls als CC0 1.0 ausgewiesen. Die Musik wird reproduzierbar aus eigenen Oszillatoren und synthetisiertem Rauschen erzeugt, ohne Drittanbieter-Samples oder Soundfont. Quellen, Belege und Dateien sind in `docs/licenses.md`, `assets/audio/README.md` und `assets/audio/music/README.md` dokumentiert. Alle Dateien sind zunächst Kandidaten und noch nicht klanglich final freigegeben.
