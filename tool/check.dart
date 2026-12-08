@@ -199,9 +199,9 @@ class _ProjectChecker {
         final source = file.readAsStringSync();
         final code = _maskCommentsAndStrings(source);
         final lines = source.split('\n');
-        final textCall = RegExp(r'\bText\s*\(\s*(?:const\s+)?');
+        final textCall = RegExp(r'\bText\s*\(');
         final literal = RegExp(
-          r'''^\s*(?:(?:'(?:\\.|[^'\\\n])*')|(?:"(?:\\.|[^"\\\n])*"))''',
+          r'''^(?:\s*const\s*)?\s*(?:(?:'(?:\\.|[^'\\\n])*')|(?:"(?:\\.|[^"\\\n])*"))''',
         );
         for (final match in textCall.allMatches(code)) {
           final textArgument = literal.firstMatch(source.substring(match.end));
