@@ -83,17 +83,19 @@ bool _isAllowedCoreDirective(String uri) {
   if (uri.startsWith('dart:')) {
     return !const {'dart:io', 'dart:ui', 'dart:html'}.contains(uri);
   }
-  if (uri.startsWith('.') ||
-      (!uri.contains(':') && !uri.startsWith('/'))) {
-    return true;
+  if (uri.startsWith('.') || !uri.contains(':')) {
+    return !uri.startsWith('/');
   }
   if (uri.startsWith('package:growcrafter_academy/core/')) {
     return true;
   }
-  return uri == 'package:meta' ||
-      uri.startsWith('package:meta/') ||
-      uri == 'package:collection' ||
-      uri.startsWith('package:collection/');
+
+  for (final package in const ['package:meta', 'package:collection']) {
+    if (uri == package || uri.startsWith('$package/')) {
+      return true;
+    }
+  }
+  return false;
 }
 
 void _checkForbiddenIdentifiers(
@@ -286,7 +288,7 @@ void _checkAssetNames(Directory root, List<String> violations) {
   final assetDirectory = Directory(_join(root, 'assets'));
   for (final file in _filesIn(assetDirectory)) {
     final relativePath = _relative(root, file);
-    if (relativePath.startsWith('assets/source/')) {
+    if (_isSourceAssetPath(relativePath)) {
       continue;
     }
 
@@ -300,6 +302,12 @@ void _checkAssetNames(Directory root, List<String> violations) {
       );
     }
   }
+}
+
+bool _isSourceAssetPath(String path) {
+  return path == 'assets/source' ||
+      path.startsWith('assets/source/') ||
+      'assets/source'.startsWith('$path/');
 }
 
 void _checkDeclaredAssets(Directory root, List<String> violations) {
