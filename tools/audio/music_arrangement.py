@@ -23,8 +23,11 @@ def section_at(bar):
         if start <= bar < end:
             offset = bar - start
             if name == "intro":
-                ramp = min(1.0, max(0.0, (offset - 7) / 8))
-                return name, 0.28 * ramp, 0.45 * ramp, 0.22 * ramp, 0.48 + 0.22 * min(1.0, offset / 15), 0.35
+                pad = 0.34 + 0.28 * min(1.0, offset / 15)
+                if offset < 8:
+                    return name, 0.0, 0.0, 0.0, pad, 0.0
+                ramp = (offset - 7) / 8
+                return name, 0.28 * ramp, 0.45 * ramp, 0.22 * ramp, pad, 0.35 * ramp
             if name == "groove_a":
                 return name, 1.0, 1.0, 0.9, 0.72, 0.9
             if name == "breakdown":
@@ -34,6 +37,9 @@ def section_at(bar):
                 return name, 1.0, 1.0, 1.0, 0.68, 1.0
             if name == "bridge":
                 return name, 0.58, 0.72, 0.48, 0.86, 0.78
-            fade = max(0.0, 1.0 - offset / 16)
-            return name, 0.72 * fade, 0.78 * fade, 0.42 * fade, 0.82 * fade, 0.62 * fade
+            if offset < 8:
+                fade = 1.0 - offset / 16
+                return name, 0.72 * fade, 0.78 * fade, 0.42 * fade, 0.82 * fade, 0.62 * fade
+            pad_fade = max(0.0, 1.0 - (offset - 8) / 8)
+            return "outro_pad", 0.0, 0.0, 0.0, 0.62 * pad_fade, 0.0
     raise AssertionError("unreachable arrangement section")
