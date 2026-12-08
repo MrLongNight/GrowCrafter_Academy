@@ -86,16 +86,11 @@ bool _isAllowedCoreDirective(String uri) {
   if (uri.startsWith('.') || !uri.contains(':')) {
     return !uri.startsWith('/');
   }
-  if (uri.startsWith('package:growcrafter_academy/core/')) {
-    return true;
-  }
-
-  for (final package in const ['package:meta', 'package:collection']) {
-    if (uri == package || uri.startsWith('$package/')) {
-      return true;
-    }
-  }
-  return false;
+  return uri.startsWith('package:growcrafter_academy/core/') ||
+      uri == 'package:meta' ||
+      uri.startsWith('package:meta/') ||
+      uri == 'package:collection' ||
+      uri.startsWith('package:collection/');
 }
 
 void _checkForbiddenIdentifiers(
@@ -305,9 +300,7 @@ void _checkAssetNames(Directory root, List<String> violations) {
 }
 
 bool _isSourceAssetPath(String path) {
-  return path == 'assets/source' ||
-      path.startsWith('assets/source/') ||
-      'assets/source'.startsWith('$path/');
+  return path == 'assets/source' || path.startsWith('assets/source/');
 }
 
 void _checkDeclaredAssets(Directory root, List<String> violations) {
