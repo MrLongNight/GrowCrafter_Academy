@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate four arranged, original GrowCrafter dub-house instrumentals.
 
-100 BPM, 128 bars (5:07.2), with an intro, two developed groove sections,
+100 BPM, 120 bars (4:48.0), with an intro, two developed groove sections,
 a breakdown, bridge and outro. All sounds are synthesized; no third-party
 samples, loops, soundfonts or external recordings are used.
 """
@@ -73,7 +73,7 @@ def render(name, seed, chords, stab_beats, kick_gain, hat_gain, motif, rotation)
     for bar in range(BARS):
         _, kick_level, _, _, _, _ = section_at(bar)
         for beat in range(4):
-            if bar in (31, 47, 63, 95, 111) and beat == 3:
+            if bar in (31, 47, 63, 87, 103) and beat == 3:
                 continue
             add(mix, int((bar * 4 + beat) * BEAT * SR), kick,
                 kick_gain * kick_level * (1.0 if beat else .96))
@@ -107,7 +107,7 @@ def render(name, seed, chords, stab_beats, kick_gain, hat_gain, motif, rotation)
             hat_gain * drum_level, position=(-.18 if eighth % 4 else .18))
 
     # Warm bass with phrase-end pickups and section-aware dynamics.
-    for bar in range(8, 120):
+    for bar in range(8, 112):
         _, _, bass_level, _, _, _ = section_at(bar)
         root = chord_for(bar, chords, rotation)[0]
         events = [(0.0, root, .82, .19), (2.5, root + 7, .34, .085)]
@@ -178,7 +178,7 @@ def render(name, seed, chords, stab_beats, kick_gain, hat_gain, motif, rotation)
 
     # A quiet, track-specific melodic motif appears in later sections,
     # adding identity without turning the music into a lead-heavy dance track.
-    for bar in range(64, 112, 4):
+    for bar in range(64, 104, 4):
         section, _, _, _, _, _ = section_at(bar)
         if section not in ("groove_b", "bridge"):
             continue
