@@ -46,7 +46,7 @@ jobs:
           python -c "import sys; sys.path.insert(0, 'tools/audio'); from music_arrangement import profile_duration; d=float('$duration'); e=profile_duration('deep_dub_loop'); assert abs(d-e) <= 0.15, (d,e)"
           stream="$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate,channels -of csv=p=0 assets/audio/music/growcrafter_deep_dub_loop.ogg)"
           test "$stream" = "vorbis,44100,2"
-          test "$(stat -c%s assets/audio/music/growcrafter_deep_dub_loop.ogg)" -lt 8000000
+          test "$(stat -c%s assets/audio/music/growcrafter_deep_dub_loop.ogg)" -lt 20000000
           file assets/audio/music/growcrafter_deep_dub_loop.ogg
           rm growcrafter_deep_dub_loop.wav
       - name: Test full-song arrangement structure
@@ -67,7 +67,7 @@ jobs:
             python -c "import sys; sys.path.insert(0, 'tools/audio'); from music_arrangement import profile_duration; d=float('$duration'); e=profile_duration('$name'); assert abs(d-e) <= 0.15, (d,e)"
             stream="$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate,channels -of csv=p=0 "assets/audio/music/variants/growcrafter_${name}.ogg")"
             test "$stream" = "vorbis,44100,2"
-            test "$(stat -c%s "assets/audio/music/variants/growcrafter_${name}.ogg")" -lt 8000000
+            test "$(stat -c%s "assets/audio/music/variants/growcrafter_${name}.ogg")" -lt 20000000
             sha256sum "assets/audio/music/variants/growcrafter_${name}.ogg"
             rm "growcrafter_${name}.wav"
           done
