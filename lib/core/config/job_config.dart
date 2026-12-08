@@ -1,5 +1,6 @@
 /// Balancing values for the work calendar and job changes.
 /// Percentage of shift pay awarded for a mid-shift job change.
 const int kMidShiftJobChangePayoutPercent = 50;
+
 /// Cooldown applied after a mid-shift job change.
 const Duration kJobChangeCooldown = Duration(hours: 48);
