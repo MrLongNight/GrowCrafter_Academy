@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
-import 'package:growcrafter_academy/core/time/sim_time.dart';
 import 'package:growcrafter_academy/core/time/sim_clock.dart';
+import 'package:growcrafter_academy/core/time/sim_time.dart';
 
 void main() {
   final start = DateTime.utc(2026, 12, 8);
