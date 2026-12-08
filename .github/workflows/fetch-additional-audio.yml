@@ -14,19 +14,18 @@ jobs:
   fetch-audio:
     runs-on: ubuntu-latest
     steps:
-      - name: Fetch Kenney CC0 packs
+      - name: Fetch Kenney CC0 packs from an extracted mirror
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p candidates/kenney candidates/opengameart
-          curl --fail --location --retry 3 --silent --show-error \
-            https://kenney.nl/media/pages/assets/ui-audio/490d233f68-1677590494/kenney_ui-audio.zip \
-            --output candidates/kenney/kenney-ui-audio.zip
-          curl --fail --location --retry 3 --silent --show-error \
-            https://kenney.nl/media/pages/assets/music-jingles/f37e530b9e-1677590399/kenney_music-jingles.zip \
-            --output candidates/kenney/kenney-music-jingles.zip
-          unzip -t candidates/kenney/kenney-ui-audio.zip
-          unzip -t candidates/kenney/kenney-music-jingles.zip
+          mkdir -p candidates/kenney
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/ETdoFresh/kenney.nl.git /tmp/kenney-mirror
+          git -C /tmp/kenney-mirror sparse-checkout set kenney_interfacesounds kenney_musicjingles
+          cp -a /tmp/kenney-mirror/kenney_interfacesounds candidates/kenney/
+          cp -a /tmp/kenney-mirror/kenney_musicjingles candidates/kenney/
+          test -s candidates/kenney/kenney_interfacesounds/License.txt
+          test -s candidates/kenney/kenney_musicjingles/License.txt
+          find candidates/kenney -type f -printf '%p %s bytes\\n'
       - name: Resolve and fetch OpenGameArt CC0 packs
         shell: bash
         run: |
