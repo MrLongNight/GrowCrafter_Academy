@@ -16,4 +16,4 @@ The piece is a first production candidate. It still requires listening on headph
 
 ## Additional CC0 music candidates
 
-Four additional full-length background tracks are being imported for playtest variety. Their source pages and exact licensing metadata will be recorded in `candidates/README.md` after the download workflow completes. They remain optional listening candidates until reviewed.
+Four additional full-length background tracks have been downloaded and converted to OGG for playtest variety. They are stored in `candidates/` and remain optional listening candidates until reviewed. Track details, source pages and CC0 licensing evidence are documented in `candidates/README.md`. The import workflow completed successfully in GitHub Actions run 47970370286.
