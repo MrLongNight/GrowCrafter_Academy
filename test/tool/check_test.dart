@@ -1,7 +1,8 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:growacademy/tool/check.dart';
+
+import '../../tool/check.dart';
 
 void main() {
   late Directory root;
@@ -22,7 +23,8 @@ void main() {
   });
 
   test('detects forbidden identifiers and asset ids', () {
-    _write(root, 'lib/core/banned_model.dart', 'class SafeName {}\n');
+    _write(root, 'lib/core/model.dart', 'class BannedType {}\n');
+    _write(root, 'assets/manifest.json', '[{"id":"bannedAsset"}]');
     expect(_checkCodes(root), contains('forbidden_word'));
   });
 

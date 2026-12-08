@@ -4,6 +4,7 @@ import 'dart:io';
 /// A single violation found by the project guardrail checks.
 class CheckIssue {
   /// Creates a guardrail issue.
+  // ignore: unnecessary_type_name_in_constructor
   const CheckIssue({
     required this.code,
     required this.file,
@@ -49,6 +50,8 @@ Future<void> main() async {
 }
 
 class _ProjectChecker {
+  // Keep the explicit type name for consistency with the project style.
+  // ignore: unnecessary_type_name_in_constructor
   _ProjectChecker(this.root);
 
   final Directory root;
@@ -341,18 +344,20 @@ class _ProjectChecker {
   }
 }
 
-String _join(String first, String second) =>
-    '$first${Platform.pathSeparator}${second.replaceAll('/', Platform.pathSeparator)}';
+String _join(String first, String second) {
+  final separator = Platform.pathSeparator;
+  return '$first$separator${second.replaceAll('/', separator)}';
+}
 
 int _lineAt(String source, int offset) =>
     '\n'.allMatches(source.substring(0, offset)).length + 1;
 
 List<String> _splitIdentifier(String value) {
   final separated = value.replaceAllMapped(
-    RegExp(r'([a-z0-9])([A-Z])'),
+    RegExp('([a-z0-9])([A-Z])'),
     (match) => '${match[1]} ${match[2]}',
   );
-  return RegExp(r'[A-Za-z0-9]+')
+  return RegExp('[A-Za-z0-9]+')
       .allMatches(separated)
       .map((match) => match.group(0)!.toLowerCase())
       .toList();
