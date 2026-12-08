@@ -24,7 +24,7 @@ void main() {
     () async {
       final state = createState(start);
       final liveClock = SimClock(initialSimTime: start);
-      final result = await CatchUpService().run(
+      final result = await const CatchUpService().run(
         state: state,
         nowUtc: start.add(const Duration(days: 1)),
         settings: TimeSettings(permanentFactor: SpeedFactor.x1),

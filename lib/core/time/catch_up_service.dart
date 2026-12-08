@@ -158,8 +158,8 @@ final class CatchUpService {
     events.add(summary);
 
     final immutableEvents = List<GameEvent>.unmodifiable(events);
-    for (final event in immutableEvents) {
-      onEvent?.call(event);
+    if (onEvent != null) {
+      immutableEvents.forEach(onEvent);
     }
 
     return CatchUpResult(
