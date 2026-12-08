@@ -36,7 +36,7 @@ jobs:
           mkdir -p assets/audio/music
           ffmpeg -hide_banner -loglevel error -y \
             -i growcrafter_deep_dub_loop.wav \
-            -af loudnorm=I=-18:TP=-1.5:LRA=11 \
+            -af loudnorm=I=-18:TP=-1.5:LRA=11 -ar 44100 \
             -c:a libvorbis -q:a 6 \
             assets/audio/music/growcrafter_deep_dub_loop.ogg
           duration="$(ffprobe -v error -show_entries format=duration -of csv=p=0 assets/audio/music/growcrafter_deep_dub_loop.ogg)"
