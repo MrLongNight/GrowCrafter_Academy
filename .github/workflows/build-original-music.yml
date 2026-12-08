@@ -47,6 +47,8 @@ jobs:
           test "$(stat -c%s assets/audio/music/growcrafter_deep_dub_loop.ogg)" -lt 8000000
           file assets/audio/music/growcrafter_deep_dub_loop.ogg
           rm growcrafter_deep_dub_loop.wav
+      - name: Test full-song arrangement structure
+        run: python -m unittest discover -s tools/audio -p "test_*.py" -v
       - name: Generate and validate four additional original playtest tracks
         shell: bash
         run: |
@@ -60,7 +62,7 @@ jobs:
               -c:a libvorbis -q:a 6 \
               "assets/audio/music/variants/growcrafter_${name}.ogg"
             duration="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "assets/audio/music/variants/growcrafter_${name}.ogg")"
-            python -c "d=float('$duration'); assert 230.3 <= d <= 230.5, d"
+            python -c "d=float('$duration'); assert 307.1 <= d <= 307.3, d"
             stream="$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate,channels -of csv=p=0 "assets/audio/music/variants/growcrafter_${name}.ogg")"
             test "$stream" = "vorbis,44100,2"
             test "$(stat -c%s "assets/audio/music/variants/growcrafter_${name}.ogg")" -lt 8000000
