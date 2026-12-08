@@ -43,7 +43,7 @@ void main() {
     );
     expect(
       localizeGameEvent(english, const PlantDied(cause: PlantDeathCause.mold)),
-      contains('mold'),
+      contains('Mold'),
     );
   });
 }
