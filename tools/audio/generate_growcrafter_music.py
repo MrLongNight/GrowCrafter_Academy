@@ -60,7 +60,7 @@ for bar in range(BARS):
  for off,note,dur,g in [(0.,root,.78,.20),(2.5,root+7,.38,.105)]:
   L=int(dur*BAR*SR); t=np.arange(L)/SR; f=hz(note)
   env=(1-np.exp(-t/.018))*np.exp(-t/(dur*BAR*.68))
-  bass=(np.sin(2*np.pi*f*t)+.22*np.sin(4*np.pi*f*t+.2))*env
+  bass=(.35*np.sin(2*np.pi*(f/2)*t)+.75*np.sin(2*np.pi*f*t)+.18*np.sin(4*np.pi*f*t+.2))*env
   add(mix,int((bar+off/4)*BAR*SR),bass,g)
 
 # Warm wide analogue pad, four slowly changing ninth/major-seventh chords.
