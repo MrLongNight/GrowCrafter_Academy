@@ -106,9 +106,7 @@ Widget preview() => const Text('Preview');
     expect(
       violations,
       contains(
-        contains(
-          'PNG asset must use at least three snake_case components',
-        ),
+        contains('PNG asset must use at least three snake_case components'),
       ),
     );
   });
@@ -120,9 +118,7 @@ Widget preview() => const Text('Preview');
 
     expect(
       violations,
-      contains(
-        contains('Random and Random.secure() are forbidden in Core'),
-      ),
+      contains(contains('Random and Random.secure() are forbidden in Core')),
     );
   });
 
