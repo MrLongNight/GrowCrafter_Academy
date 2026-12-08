@@ -146,7 +146,9 @@ def render(name, seed, chords, stab_beats, kick_gain, hat_gain, motif, rotation)
         section, _, _, _, _, stab_level = section_at(bar)
         chord = chord_for(bar, chords, rotation)
         if section == "intro":
-            beats = [3.5] if bar % 2 == 1 else []
+            beats = [3.5] if bar >= 8 and bar % 2 == 1 else []
+        elif section == "outro_pad":
+            beats = []
         elif section == "breakdown":
             beats = [2.75] if bar % 2 == 1 else []
         elif section == "outro":
