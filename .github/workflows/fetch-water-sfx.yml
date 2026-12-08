@@ -1,0 +1,43 @@
+name: Fetch CC0 water SFX candidates
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/fetch-water-sfx.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  fetch-water:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch declared CC0 water effects
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p water-sfx
+          curl --fail --location --silent --show-error --retry 3 \
+            https://uncommonear.com/a/fd-c7ba268e0d \
+            --output water-sfx/water-pouring.audio
+          curl --fail --location --silent --show-error --retry 3 \
+            https://uncommonear.com/a/fd-728880493e \
+            --output water-sfx/water-splash.audio
+          test -s water-sfx/water-pouring.audio
+          test -s water-sfx/water-splash.audio
+          file water-sfx/*
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          for f in water-sfx/*.audio; do
+            echo "Metadata for $f"
+            ffprobe -v error -show_entries format=duration,size,format_name -of default=noprint_wrappers=1 "$f"
+          done
+      - name: Publish water candidates for inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: growcrafter-cc0-water-sfx
+          path: water-sfx/
+          if-no-files-found: error
+          retention-days: 7
