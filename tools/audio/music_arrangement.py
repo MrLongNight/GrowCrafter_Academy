@@ -16,9 +16,9 @@ PROFILES = {
     "night_shift": {
         "bars": 176, "beatless_intro": 12, "beatless_outro": 8,
         "sections": (
-            (0, 24, "intro"), (24, 56, "groove_a"), (56, 80, "breakdown"),
-            (80, 120, "groove_b"), (120, 136, "bridge"),
-            (136, 160, "groove_c"), (160, 176, "outro"),
+            (0, 24, "intro"), (24, 56, "groove_a"), (56, 72, "bridge"),
+            (72, 96, "breakdown"), (96, 128, "groove_b"),
+            (128, 152, "interlude"), (152, 160, "groove_c"), (160, 176, "outro"),
         ),
     },
     "glass_garden": {
