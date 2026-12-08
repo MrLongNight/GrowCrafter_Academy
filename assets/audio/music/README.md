@@ -17,7 +17,7 @@ The five original instrumental tracks are procedural compositions generated spec
 | Runtime file | Duration | Distinct arrangement / character |
 |---|---:|---|
 | `growcrafter_deep_dub_loop.ogg` | 6:24 | D-minor dub palette; intro, long first groove, breakdown, extended second groove, bridge, third groove and outro |
-| `variants/growcrafter_night_shift.ogg` | 7:02 | Late-night D-minor palette; longer pad intro, two extended groove movements, breakdown, bridge and third groove |
+| `variants/growcrafter_night_shift.ogg` | 7:02 | Late-night D-minor palette; longer pad intro, early bridge, breakdown, second groove, interlude and short third groove |
 | `variants/growcrafter_glass_garden.ogg` | 8:00 | Brighter major-seventh harmony; texture prelude, groove, breakdown, second groove, bridge, reprise and long beatless outro |
 | `variants/growcrafter_soft_circuit.ogg` | 8:58 | Deeper minor harmony; long groove, short breakdown, second groove, interlude, third groove and extended transition outro |
 | `variants/growcrafter_blue_hour.ogg` | 11:12 | Spacious suspended harmony; long intro, multiple groove arcs, two contrasting breakdowns, bridge, reprise and final transition |
