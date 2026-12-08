@@ -43,10 +43,11 @@ final class PlantStageChanged extends GameEvent {
   const new({
     required this.fromStageIndex,
     required this.toStageIndex,
-    super.learnLinkId,
+    String? learnLinkId,
   }) : super(
          messageKey: GameEventMessageKey.plantStageChanged,
          severity: GameEventSeverity.info,
+         learnLinkId: learnLinkId,
        );
 
   /// Previous stage index.
@@ -65,10 +66,11 @@ final class PlantStageChanged extends GameEvent {
 /// Emitted when a plant dies.
 final class PlantDied extends GameEvent {
   /// Creates a plant-death event.
-  const new({required this.cause, super.learnLinkId})
+  const new({required this.cause, String? learnLinkId})
     : super(
         messageKey: GameEventMessageKey.plantDied,
         severity: GameEventSeverity.error,
+        learnLinkId: learnLinkId,
       );
 
   /// Typed cause of death.
@@ -85,10 +87,11 @@ final class HarvestReady extends GameEvent {
   const new({
     required this.dryWeightGrams,
     required this.qualityScore,
-    super.learnLinkId,
+    String? learnLinkId,
   }) : super(
          messageKey: GameEventMessageKey.harvestReady,
          severity: GameEventSeverity.success,
+         learnLinkId: learnLinkId,
        );
 
   /// Dry harvest weight in grams.
@@ -125,10 +128,11 @@ final class OfflineSummary extends GameEvent {
     required this.simulatedTime,
     required this.coinsEarned,
     required this.phaseChanges,
-    super.learnLinkId,
+    String? learnLinkId,
   }) : super(
          messageKey: GameEventMessageKey.offlineSummary,
          severity: GameEventSeverity.info,
+         learnLinkId: learnLinkId,
        );
 
   /// Real time elapsed while the app was inactive.
@@ -158,10 +162,11 @@ final class SurplusDisposed extends GameEvent {
   const new({
     required this.disposedGrams,
     required this.remainingGrams,
-    super.learnLinkId,
+    String? learnLinkId,
   }) : super(
          messageKey: GameEventMessageKey.surplusDisposed,
          severity: GameEventSeverity.info,
+         learnLinkId: learnLinkId,
        );
 
   /// Amount disposed of in grams.
