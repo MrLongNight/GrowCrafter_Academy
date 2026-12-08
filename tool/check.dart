@@ -5,11 +5,7 @@ final RegExp _tokenPattern = RegExp('[A-Za-z0-9_]+');
 final RegExp _directivePattern = RegExp(
   r'''\b(import|export|part)\s+(?:of\s+)?['"]([^'"]+)['"]''',
 );
-final RegExp _mathImportPattern = RegExp(
-  r'''\bimport\s+['"]dart:math['"]'''
-  r'''(?:\s+deferred)?(?:\s+as\s+([A-Za-z_$][\w$]*))?''',
-);
-final RegExp _randomPattern = RegExp(r'\bRandom\s*(?:\.\s*secure\s*)?\(');
+final RegExp _randomPattern = RegExp(r'\bRandom\b');
 final RegExp _textLiteralPattern = RegExp(
   r'''\bText\s*\(\s*(['"])(.*?)\1''',
   multiLine: true,
@@ -409,20 +405,7 @@ void _checkRandomUsage(Directory root, List<String> violations) {
       continue;
     }
 
-    final content = file.readAsStringSync();
-    var usesUnseededRandom = _randomPattern.hasMatch(content);
-    for (final match in _mathImportPattern.allMatches(content)) {
-      final prefix = match.group(1);
-      final randomReferencePattern = prefix == null
-          ? RegExp(r'\bRandom\b')
-          : RegExp(
-              r'\b' + RegExp.escape(prefix) + r'\s*\.\s*Random\b',
-            );
-      usesUnseededRandom =
-          usesUnseededRandom || randomReferencePattern.hasMatch(content);
-    }
-
-    if (usesUnseededRandom) {
+    if (_randomPattern.hasMatch(file.readAsStringSync())) {
       violations.add(
         '${_relative(root, file)}: Random and Random.secure() '
         'are forbidden in Core; use SeededRng instead',
