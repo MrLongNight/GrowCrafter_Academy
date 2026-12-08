@@ -77,7 +77,10 @@ void main() {
     final violations = checkProject(project).join('\n');
 
     expect(violations, contains('assets/nested/icon.png'));
-    expect(violations, isNot(contains('assets/nested/shop_item_lampe_led.png')));
+    expect(
+      violations,
+      isNot(contains('assets/nested/shop_item_lampe_led.png')),
+    );
     expect(violations, isNot(contains('assets/source/icon.png')));
   });
 
