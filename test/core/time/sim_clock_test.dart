@@ -34,32 +34,29 @@ void main() {
     expect(chunked.accumulator, single.accumulator);
   });
 
-  test(
-    'random deterministic chunks produce the same state as one advance',
-    () {
-      final rng = SeededRng(42);
-      final chunks = List<Duration>.generate(
-        200,
-        (_) => Duration(seconds: 1 + rng.nextInt(300)),
-      );
-      final total = chunks.fold<Duration>(
-        Duration.zero,
-        (sum, chunk) => sum + chunk,
-      );
-      final reference = SimClock(initialSimTime: start);
-      final actual = SimClock(initialSimTime: start);
+  test('random deterministic chunks produce the same state as one advance', () {
+    final rng = SeededRng(42);
+    final chunks = List<Duration>.generate(
+      200,
+      (_) => Duration(seconds: 1 + rng.nextInt(300)),
+    );
+    final total = chunks.fold<Duration>(
+      Duration.zero,
+      (sum, chunk) => sum + chunk,
+    );
+    final reference = SimClock(initialSimTime: start);
+    final actual = SimClock(initialSimTime: start);
 
-      final referenceSteps = reference.advance(total, (_) {});
-      var actualSteps = 0;
-      for (final chunk in chunks) {
-        actualSteps += actual.advance(chunk, (_) {});
-      }
+    final referenceSteps = reference.advance(total, (_) {});
+    var actualSteps = 0;
+    for (final chunk in chunks) {
+      actualSteps += actual.advance(chunk, (_) {});
+    }
 
-      expect(actualSteps, referenceSteps);
-      expect(actual.simNow, reference.simNow);
-      expect(actual.accumulator, reference.accumulator);
-    },
-  );
+    expect(actualSteps, referenceSteps);
+    expect(actual.simNow, reference.simNow);
+    expect(actual.accumulator, reference.accumulator);
+  });
 
   test('normalizes the initial simulation instant to UTC', () {
     final clock = SimClock(
