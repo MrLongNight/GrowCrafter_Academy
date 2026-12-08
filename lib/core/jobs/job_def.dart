@@ -19,11 +19,7 @@ final class JobDef {
       );
     }
     if (shiftEnd.isNegative || shiftEnd >= day) {
-      throw ArgumentError.value(
-        shiftEnd,
-        'shiftEnd',
-        'Must be within a day.',
-      );
+      throw ArgumentError.value(shiftEnd, 'shiftEnd', 'Must be within a day.');
     }
     if (shiftStart == shiftEnd) {
       throw ArgumentError('A shift must have a non-zero duration.');
