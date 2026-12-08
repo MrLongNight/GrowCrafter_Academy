@@ -20,6 +20,9 @@ enum GameEventMessageKey {
 
   /// Restored save timestamps need attention.
   saveRestoreWarning,
+
+  /// A time boost expired.
+  boostExpired,
 }
 
 /// Presentation severity for a game event.
@@ -261,4 +264,20 @@ final class SaveRestoreWarning extends GameEvent {
   @override
   Map<String, Object?> get parameters =>
       Map<String, Object?>.unmodifiable({'reason': reason});
+}
+
+
+/// Emitted when an active time boost expires.
+final class BoostExpired extends GameEvent {
+  /// Creates a boost-expired event.
+  const new({super.learnLinkId});
+
+  @override
+  GameEventMessageKey get messageKey => GameEventMessageKey.boostExpired;
+
+  @override
+  GameEventSeverity get severity => GameEventSeverity.info;
+
+  @override
+  Map<String, Object?> get parameters => const {};
 }
