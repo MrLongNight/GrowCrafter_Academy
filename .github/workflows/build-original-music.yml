@@ -55,6 +55,14 @@ jobs:
             exit 0
           fi
           git commit -m "Add original procedural dub-house game music"
-          git fetch origin main
-          git rebase origin/main
-          git push origin HEAD:main
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "main moved during push; retry $attempt/5"
+            sleep $((attempt * 2))
+          done
+          echo "Could not push after five rebase attempts."
+          exit 1
