@@ -8,7 +8,7 @@ on:
       - ".github/workflows/fetch-water-sfx.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   fetch-water:
