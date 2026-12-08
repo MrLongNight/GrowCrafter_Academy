@@ -86,7 +86,7 @@
   "@game_event_save_recovered": {
     "description": "Save recovery notice."
   },
-  "game_event_offline_summary": "Während deiner Abwesenheit: {realMinutes} min real, {simulatedMinutes} min Simulation, {coinsEarned} Coins verdient, {phaseChanges} Phasenwechsel.",
+  "game_event_offline_summary": "Während deiner Abwesenheit: {realMinutes} min real, {simulatedMinutes} min Simulation, {coinsEarned} Coins verdient, {phaseChanges} Phasenwechsel, {warnings} Warnungen, {deaths} Pflanzenverluste.",
   "@game_event_offline_summary": {
     "description": "Offline simulation summary.",
     "placeholders": {
@@ -105,6 +105,14 @@
       "phaseChanges": {
         "type": "int",
         "example": "2"
+      },
+      "warnings": {
+        "type": "int",
+        "example": "1"
+      },
+      "deaths": {
+        "type": "int",
+        "example": "0"
       }
     }
   },
@@ -137,5 +145,13 @@
   "game_event_boost_expired": "Dein Zeit-Boost ist abgelaufen. Die Simulation läuft mit deinem permanenten Faktor weiter.",
   "@game_event_boost_expired": {
     "description": "Notice that a temporary simulation speed boost expired."
+  },
+  "game_event_clock_moved_backwards": "Die Geräteuhr liegt vor dem letzten Spielzeitpunkt. Es wurde keine Offline-Zeit berechnet.",
+  "@game_event_clock_moved_backwards": {
+    "description": "Warning that the device clock moved backwards."
+  },
+  "game_event_catch_up_capped": "Die Offline-Simulation wurde auf maximal 60 Tage begrenzt.",
+  "@game_event_catch_up_capped": {
+    "description": "Warning that offline catch-up was capped."
   }
 }

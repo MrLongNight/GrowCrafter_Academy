@@ -86,7 +86,7 @@
   "@game_event_save_recovered": {
     "description": "Save recovery notice."
   },
-  "game_event_offline_summary": "While you were away: {realMinutes} min real time, {simulatedMinutes} min simulated, {coinsEarned} coins earned, {phaseChanges} stage changes.",
+  "game_event_offline_summary": "While you were away: {realMinutes} min real time, {simulatedMinutes} min simulated, {coinsEarned} coins earned, {phaseChanges} stage changes, {warnings} warnings, {deaths} plant losses.",
   "@game_event_offline_summary": {
     "description": "Offline simulation summary.",
     "placeholders": {
@@ -105,6 +105,14 @@
       "phaseChanges": {
         "type": "int",
         "example": "2"
+      },
+      "warnings": {
+        "type": "int",
+        "example": "1"
+      },
+      "deaths": {
+        "type": "int",
+        "example": "0"
       }
     }
   },
@@ -137,5 +145,13 @@
   "game_event_boost_expired": "Your time boost expired. The simulation continues at your permanent factor.",
   "@game_event_boost_expired": {
     "description": "Notice that a temporary simulation speed boost expired."
+  },
+  "game_event_clock_moved_backwards": "Your device clock is earlier than the last saved play time. No offline time was applied.",
+  "@game_event_clock_moved_backwards": {
+    "description": "Warning that the device clock moved backwards."
+  },
+  "game_event_catch_up_capped": "Offline simulation was capped at 60 days.",
+  "@game_event_catch_up_capped": {
+    "description": "Warning that offline catch-up was capped."
   }
 }
