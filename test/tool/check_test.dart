@@ -47,10 +47,7 @@ void main() {
   });
 
   test('rejects prohibited identifiers and asset IDs', () async {
-    await writeFile(
-      'lib/core/economy/seller.dart',
-      'const sellerCount = 1;\n',
-    );
+    await writeFile('lib/core/economy/seller.dart', 'const sellerCount = 1;\n');
     await writeFile(
       'assets/data/catalog.json',
       '{"items":[{"id":"dealFlow"}]}',
@@ -59,10 +56,7 @@ void main() {
     final violations = checkProject(project);
 
     expect(violations, contains(contains('forbidden path token "seller"')));
-    expect(
-      violations,
-      contains(contains('forbidden identifier "sellerCount"')),
-    );
+    expect(violations, contains(contains('forbidden identifier "sellerCount"')));
     expect(violations, contains(contains('forbidden identifier "dealFlow"')));
   });
 
@@ -88,17 +82,11 @@ Widget preview() => const Text('Preview');
       '{"@@locale":"de","homeTitle":"Startseite",'
       '"settingsTitle":"Einstellungen"}',
     );
-    await writeFile(
-      'lib/l10n/app_en.arb',
-      '{"@@locale":"en","homeTitle":"Home"}',
-    );
+    await writeFile('lib/l10n/app_en.arb', '{"@@locale":"en","homeTitle":"Home"}');
 
     final violations = checkProject(project);
 
-    expect(
-      violations,
-      contains(contains('app_en.arb: missing key "settingsTitle"')),
-    );
+    expect(violations, contains(contains('app_en.arb: missing key "settingsTitle"')));
   });
 
   test('rejects PNG assets outside the required naming schema', () async {
@@ -117,10 +105,7 @@ Widget preview() => const Text('Preview');
   });
 
   test('rejects Random() in Core', () async {
-    await writeFile(
-      'lib/core/sim/growth.dart',
-      'final random = Random();\n',
-    );
+    await writeFile('lib/core/sim/growth.dart', 'final random = Random();\n');
 
     final violations = checkProject(project);
 
@@ -179,10 +164,7 @@ Widget preview() => const Text('Preview');
   );
 
   test('rejects dart:html directives in Core', () async {
-    await writeFile(
-      'lib/core/time/clock.dart',
-      "import 'dart:html';\n",
-    );
+    await writeFile('lib/core/time/clock.dart', "import 'dart:html';\n");
 
     final violations = checkProject(project);
 
@@ -194,29 +176,14 @@ Widget preview() => const Text('Preview');
 
   test('checks PNG naming recursively outside assets/source', () async {
     await writeFile('assets/sprites/nested/icon.png', 'placeholder');
-    await writeFile(
-      'assets/sprites/shop_item_lampe_led.png',
-      'valid name',
-    );
-    await writeFile(
-      'assets/source/generated/icon.png',
-      'source files are exempt',
-    );
+    await writeFile('assets/sprites/shop_item_lampe_led.png', 'valid name');
+    await writeFile('assets/source/generated/icon.png', 'source files are exempt');
 
     final violations = checkProject(project);
 
-    expect(
-      violations,
-      contains(contains('assets/sprites/nested/icon.png')),
-    );
-    expect(
-      violations,
-      isNot(contains(contains('assets/sprites/shop_item_lampe_led.png'))),
-    );
-    expect(
-      violations,
-      isNot(contains(contains('assets/source/generated/icon.png'))),
-    );
+    expect(violations, contains(contains('assets/sprites/nested/icon.png')));
+    expect(violations, isNot(contains(contains('assets/sprites/shop_item_lampe_led.png'))));
+    expect(violations, isNot(contains(contains('assets/source/generated/icon.png'))));
   });
 
   test('rejects Random.secure and dart:math Random in Core', () async {
@@ -245,10 +212,7 @@ Widget preview() => const Text('Preview');
   });
 
   test('rejects source and test PNGs declared in Flutter assets', () async {
-    await writeFile(
-      'assets/source/generated/test_image.png',
-      'source file',
-    );
+    await writeFile('assets/source/generated/test_image.png', 'source file');
     await writeFile(
       'assets/sprites/equipment/test_image_test.png',
       'test file',

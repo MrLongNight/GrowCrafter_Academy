@@ -6,7 +6,8 @@ final RegExp _directivePattern = RegExp(
   r'''\b(import|export|part)\s+(?:of\s+)?['"]([^'"]+)['"]''',
 );
 final RegExp _mathImportPattern = RegExp(
-  r'''\bimport\s+['"]dart:math['"](?:\s+deferred)?(?:\s+as\s+([A-Za-z_$][\w$]*))?''',
+  r'''\bimport\s+['"]dart:math['"]'''
+  r'''(?:\s+deferred)?(?:\s+as\s+([A-Za-z_$][\w$]*))?''',
 );
 final RegExp _randomPattern = RegExp(r'\bRandom\s*(?:\.\s*secure\s*)?\(');
 final RegExp _textLiteralPattern = RegExp(
@@ -86,8 +87,7 @@ bool _isAllowedCoreDirective(String uri) {
   if (uri.startsWith('dart:')) {
     return !const {'dart:io', 'dart:ui', 'dart:html'}.contains(uri);
   }
-  if (uri.startsWith('.') ||
-      (!uri.contains(':') && !uri.startsWith('/'))) {
+  if (uri.startsWith('.') || (!uri.contains(':') && !uri.startsWith('/'))) {
     return true;
   }
   if (uri.startsWith('package:growcrafter_academy/core/')) {
@@ -378,7 +378,8 @@ void _checkDeclaredAssets(Directory root, List<String> violations) {
         normalized.startsWith('assets/source/') ||
         'assets/source'.startsWith('$normalized/')) {
       violations.add(
-        'pubspec.yaml: assets/source/ must not be declared under flutter.assets',
+        'pubspec.yaml: assets/source/ must not be declared '
+        'under flutter.assets',
       );
     }
 
