@@ -83,7 +83,8 @@ bool _isAllowedCoreDirective(String uri) {
   if (uri.startsWith('dart:')) {
     return !const {'dart:io', 'dart:ui', 'dart:html'}.contains(uri);
   }
-  if (uri.startsWith('.') || (!uri.contains(':') && !uri.startsWith('/'))) {
+  if (uri.startsWith('.') ||
+      (!uri.contains(':') && !uri.startsWith('/'))) {
     return true;
   }
   if (uri.startsWith('package:growcrafter_academy/core/')) {
@@ -355,8 +356,11 @@ void _checkDeclaredAssets(Directory root, List<String> violations) {
 
     var declaredPath = trimmed.substring(2).trim();
     declaredPath = declaredPath.replaceFirst(RegExp(r'\s+#.*$'), '');
-    if ((declaredPath.startsWith("'") && declaredPath.endsWith("'")) ||
-        (declaredPath.startsWith('"') && declaredPath.endsWith('"'))) {
+    final isSingleQuoted =
+        declaredPath.startsWith("'") && declaredPath.endsWith("'");
+    final isDoubleQuoted =
+        declaredPath.startsWith('"') && declaredPath.endsWith('"');
+    if (isSingleQuoted || isDoubleQuoted) {
       declaredPath = declaredPath.substring(1, declaredPath.length - 1);
     }
     declaredPath = declaredPath
