@@ -37,6 +37,9 @@ void main() {
     expect(events[2].parameters['qualityScore'], 87);
     expect(events[4].parameters['coinsEarned'], 30);
     expect(events[5].parameters['disposedGrams'], 10);
-    expect(events[6].parameters['reason'], SaveRestoreWarningReason.lastSeenInFuture);
+    expect(
+      events[6].parameters['reason'],
+      SaveRestoreWarningReason.lastSeenInFuture,
+    );
   });
 }

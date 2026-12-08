@@ -17,20 +17,21 @@ void main() {
       phaseChanges: 2,
     ),
     SurplusDisposed(disposedGrams: 10, remainingGrams: 50),
-    const SaveRestoreWarning(
-      reason: SaveRestoreWarningReason.lastSeenInFuture,
-    ),
+    const SaveRestoreWarning(reason: SaveRestoreWarningReason.lastSeenInFuture),
   ];
 
-  test('exhaustively maps every event to German and English ARB text', () async {
-    final german = await AppLocalizations.delegate.load(const Locale('de'));
-    final english = await AppLocalizations.delegate.load(const Locale('en'));
+  test(
+    'exhaustively maps every event to German and English ARB text',
+    () async {
+      final german = await AppLocalizations.delegate.load(const Locale('de'));
+      final english = await AppLocalizations.delegate.load(const Locale('en'));
 
-    for (final event in events) {
-      expect(localizeGameEvent(german, event), isNotEmpty);
-      expect(localizeGameEvent(english, event), isNotEmpty);
-    }
-  });
+      for (final event in events) {
+        expect(localizeGameEvent(german, event), isNotEmpty);
+        expect(localizeGameEvent(english, event), isNotEmpty);
+      }
+    },
+  );
 
   test('localizes typed death causes instead of exposing enum names', () async {
     final german = await AppLocalizations.delegate.load(const Locale('de'));

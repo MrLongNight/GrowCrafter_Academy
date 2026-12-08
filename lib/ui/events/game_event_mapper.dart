@@ -4,10 +4,7 @@ import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 /// Converts a typed core event into the active locale's ARB message.
 String localizeGameEvent(AppLocalizations localizations, GameEvent event) {
   return switch (event) {
-    PlantStageChanged(
-      :final fromStageIndex,
-      :final toStageIndex,
-    ) =>
+    PlantStageChanged(:final fromStageIndex, :final toStageIndex) =>
       localizations.game_event_plant_stage_changed(
         fromStageIndex,
         toStageIndex,
@@ -15,14 +12,8 @@ String localizeGameEvent(AppLocalizations localizations, GameEvent event) {
     PlantDied(:final cause) => localizations.game_event_plant_died(
       _localizeDeathCause(localizations, cause),
     ),
-    HarvestReady(
-      :final dryWeightGrams,
-      :final qualityScore,
-    ) =>
-      localizations.game_event_harvest_ready(
-        dryWeightGrams,
-        qualityScore,
-      ),
+    HarvestReady(:final dryWeightGrams, :final qualityScore) =>
+      localizations.game_event_harvest_ready(dryWeightGrams, qualityScore),
     SaveRecovered() => localizations.game_event_save_recovered,
     OfflineSummary(
       :final realTime,
@@ -36,14 +27,8 @@ String localizeGameEvent(AppLocalizations localizations, GameEvent event) {
         coinsEarned,
         phaseChanges,
       ),
-    SurplusDisposed(
-      :final disposedGrams,
-      :final remainingGrams,
-    ) =>
-      localizations.game_event_surplus_disposed(
-        disposedGrams,
-        remainingGrams,
-      ),
+    SurplusDisposed(:final disposedGrams, :final remainingGrams) =>
+      localizations.game_event_surplus_disposed(disposedGrams, remainingGrams),
     SaveRestoreWarning(:final reason) => switch (reason) {
       SaveRestoreWarningReason.createdAtInFuture =>
         localizations.game_event_save_restore_warning_created_at_future,

@@ -36,11 +36,7 @@ jobs:
         run: flutter gen-l10n
 
       - name: Check Dart formatting
-        run: |
-          dart format --output=show lib/ui/events/game_event_mapper.dart
-          dart format --output=show test/core/events/game_event_test.dart
-          dart format --output=show test/ui/events/game_event_mapper_test.dart
-          dart format --set-exit-if-changed .
+        run: dart format --set-exit-if-changed .
 
       - name: Analyze Flutter project
         run: flutter analyze --fatal-infos
