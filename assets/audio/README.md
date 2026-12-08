@@ -28,6 +28,8 @@ Both recordings are marked CC0 1.0 on Uncommon Ear; no attribution is required. 
 
 Sources: [Water pouring by lolamadeus](https://uncommonear.com/creators/lolamadeus) (track `fd-c7ba268e0d`; creator catalog lists all 21 tracks as CC0) and [Water splash by blukotek](https://uncommonear.com/t/fd-728880493e/water-splash-by-blukotek) (CC0 1.0; Freesound source ID 269271).
 
+The water-pouring recording is 12.5 seconds and should be auditioned and trimmed to the actual watering action; do not automatically play the full recording as a short one-shot. Uncommon Ear rates the water-splash recording as fair quality, so it remains a replaceable candidate.
+
 ## Review status
 
 All imported cues are candidates, not yet final mix-approved. Before wiring them into gameplay, audition on phone speakers and headphones, check perceived loudness against one another, trim only if needed, and confirm the sound character fits the game. Do not play both `click` and `menu-open` for the same UI event. Grow-room fan ambience remains optional and not yet included; background music is tracked separately in `assets/audio/music/`.
