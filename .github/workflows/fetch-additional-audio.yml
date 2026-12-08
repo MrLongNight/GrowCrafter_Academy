@@ -43,6 +43,24 @@ jobs:
             --output candidates/opengameart/SoundPack01.zip
           unzip -t candidates/opengameart/water-splash-slime-sfx.zip
           unzip -t candidates/opengameart/SoundPack01.zip
+      - name: Fetch optional Incompetech music candidates
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p candidates/incompetech
+          for spec in "Limit-70|Limit%2070.mp3" "Secrets-of-the-Schoolyard|Secrets%20of%20the%20Schoolyard.mp3"; do
+            name="${spec%%|*}"
+            file="${spec#*|}"
+            if curl --fail --location --retry 2 --silent --show-error \
+              "https://incompetech.com/music/royalty-free/mp3-royaltyfree/$file" \
+              --output "candidates/incompetech/$name.mp3"; then
+              ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 \
+                "candidates/incompetech/$name.mp3"
+            else
+              rm -f "candidates/incompetech/$name.mp3"
+              echo "Track download unavailable through this URL: $name"
+            fi
+          done
       - name: Inventory archives and license files
         shell: bash
         run: |
@@ -76,6 +94,21 @@ jobs:
           cp /tmp/oga-water/bubble_01.ogg "$out/opengameart-water/oga-bubble-01.ogg"
           cp /tmp/oga-water/loop_water_01.ogg "$out/opengameart-water/oga-water-loop-01.ogg"
           unzip -q candidates/opengameart/SoundPack01.zip -d /tmp/oga-levelup
+          if compgen -G "candidates/incompetech/*.mp3" > /dev/null; then
+            mkdir -p "$out/incompetech"
+            cp candidates/incompetech/*.mp3 "$out/incompetech/"
+            cat > "$out/incompetech/ATTRIBUTION.txt" <<'EOF'
+          Limit 70 Kevin MacLeod (incompetech.com)
+          Licensed under Creative Commons: By Attribution 4.0
+          https://creativecommons.org/licenses/by/4.0/
+          Source: https://incompetech.com/music/royalty-free/index.html?Search=Search&isrc=USUAN1900042
+
+          Secrets of the Schoolyard Kevin MacLeod (incompetech.com)
+          Licensed under Creative Commons: By Attribution 4.0
+          https://creativecommons.org/licenses/by/4.0/
+          Source: https://incompetech.com/music/royalty-free/index.html?Search=Search&isrc=USUAN1500013
+          EOF
+          fi
           for name in Rise01 Rise02 Rise03 Coin01; do
             ffmpeg -hide_banner -loglevel error -y -i "/tmp/oga-levelup/$name.aif" \
               -af loudnorm=I=-21:TP=-2:LRA=10 -ar 44100 -c:a libvorbis -q:a 5 \
