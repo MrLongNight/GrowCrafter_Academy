@@ -289,6 +289,33 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35
       }
+    },
+    {
+      "id": "gegenstaende_master_sheet",
+      "source": "assets/source/generated/gegenstaende/master_sheet.png",
+      "mode": "grid",
+      "rows": 1,
+      "columns": 4,
+      "names": [
+        "gegenstand_buch_lernen",
+        "gegenstand_stern_voll",
+        "gegenstand_stern_leer",
+        "gegenstand_klemmbrett"
+      ],
+      "output_dir": "assets/sprites/gegenstaende",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "background_removal": {
+        "color": [
+          236,
+          19,
+          145
+        ],
+        "chroma_tolerance": 0.08,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35
+      }
     }
   ]
 }

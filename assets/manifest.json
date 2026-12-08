@@ -328,6 +328,20 @@
       "role": "sprite",
       "sourceFile": "assets/source/generated/equipment/flexschlauch_ingame.png",
       "processing": "background_removed_then_cropped_and_normalized"
+    },
+    {
+      "id": "gegenstaende_master_sheet",
+      "file": "assets/source/generated/gegenstaende/master_sheet.png",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxf4larl0003la08z3og46k9",
+      "source": "game_asset_studio",
+      "date": "2026-12-08",
+      "sourceUrl": "https://nebulacafe.studio/api/image/cmxf4larl0003la08z3og46k9?i=0",
+      "transferStatus": "awaiting_pipeline",
+      "role": "source_sheet",
+      "sourceFile": "assets/source/generated/gegenstaende/master_sheet.png",
+      "notes": "4-cell 4x1 master sheet: learning book, filled star, empty star, clipboard. Style referenced from the existing GrowCrafter comic scene. Flat magenta chroma-key background; outer cast/drop/contact/ambient shadows explicitly excluded. Visual inspection pending."
     }
   ],
   "rejected": [
