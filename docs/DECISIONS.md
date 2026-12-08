@@ -19,6 +19,10 @@
 | D-015 | 2026-12-07 | Zufallszahlengenerator | Plattformübergreifender PCG32 (`pcg32-xsh-rr-64/32`) mit 64-Bit-Zustand, 53-Bit-Double/Integer-Ausgabe, Box-Muller-Gaussian und deterministischen, labelbasierten FNV-1a-Forks | Core-Zufall ausschließlich über `SeededRng`; Seed ist ein nicht-negativer JavaScript-sicherer Integer. JSON speichert Algorithmusversion, Zustand, Stream-Identität und ggf. gecachten Gaussian-Wert. Änderungen am Algorithmus benötigen Versions-/Save-Migrationsprüfung. | fest |
 | D-016 | 2026-12-07 | Savegame-Schema | Versioniertes JSON-Schema mit aktueller Version 2; v1→v2 ergänzt vorbereitete Progress-Felder | Core-Snapshot tief unveränderlich; RNG wird als vollständiger SeededRng-Zustand gespeichert; unbekannte optionale Felder werden beim Laden toleriert. | fest |
 | D-017 | 2026-12-08 | Restore-Zeitprüfung | UTC-Zeitstempel mit fünf Minuten Future-Skew-Toleranz validieren | Zeitzonenwechsel verändern UTC-Zeitstempel nicht. Es werden keine Geräte-IDs gespeichert; Gerätewechsel werden nur bei Zeitstempel-Anomalien gemeldet. | fest |
+| D-018 | 2026-12-08 | GameEvent-Lokalisierung | Core-Events verwenden typisierte Message-Key-Enums und Parameter; UI-Mapper liefert DE/EN-ARB-Text | Keine sichtbaren Strings im Core; Severity und optionale Lerninhalt-ID bleiben Event-Metadaten. | fest |
+| D-019 | 2026-12-08 | Simulationsuhr | SimClock hält `simNow` in UTC und akkumuliert ausschließlich injizierte Simulationsdauer in festen 1-Minuten-Schritten | Keine RealClock-/Systemzeit-Abhängigkeit im Simulations-Core; negative Dauer wird abgelehnt; Reste bleiben für den nächsten Aufruf erhalten. | fest |
+| D-020 | 2026-12-08 | Speed-Faktoren und Boosts | Effektiver Faktor ist max(permanentFactor, activeBoost.factor); Boost-Zeitfenster werden in UTC segmentiert | Es gibt genau einen activeBoost; ein neuer Boost ersetzt den alten nach UI-Bestätigung und wird nie multipliziert. | fest |
+| D-021 | 2026-12-08 | Offline-Catch-up-Ausführung | Maximal 6 Stunden je Simulationschunk; ab mehr als einem Tag alle 8 Chunks kooperativ yielden | 60-Tage-Cap bleibt D-006; Simulator wird als deterministischer Callback injiziert, damit Core keine UI-/Isolate-Abhängigkeit erhält. | fest |
 
 ## Open TBD
 
@@ -26,8 +30,5 @@
 - Ertrags- und Qualitaetskoeffizienten
 - Marken-/Package-Verfügbarkeit von `com.mrlongnight.growcrafteracademy` vor Store-Release prüfen
 
-| D-018 | 2026-12-08 | GameEvent-Lokalisierung | Core-Events verwenden typisierte Message-Key-Enums und Parameter; UI-Mapper liefert DE/EN-ARB-Text | Keine sichtbaren Strings im Core; Severity und optionale Lerninhalt-ID bleiben Event-Metadaten. | fest |
 
-| D-019 | 2026-12-08 | Simulationsuhr | SimClock hält `simNow` in UTC und akkumuliert ausschließlich injizierte Simulationsdauer in festen 1-Minuten-Schritten | Keine RealClock-/Systemzeit-Abhängigkeit im Simulations-Core; negative Dauer wird abgelehnt; Reste bleiben für den nächsten Aufruf erhalten. | fest |
 
-| D-020 | 2026-12-08 | Speed-Faktoren und Boosts | Effektiver Faktor ist max(permanentFactor, activeBoost.factor); Boost-Zeitfenster werden in UTC segmentiert | Es gibt genau einen activeBoost; ein neuer Boost ersetzt den alten nach UI-Bestätigung und wird nie multipliziert. | fest |

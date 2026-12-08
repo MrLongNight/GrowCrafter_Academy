@@ -23,3 +23,5 @@ All notable changes to this project will be documented in this file.
 - [M2.1] Deterministische SimClock mit festem Minuten-Tick, Restakkumulator und Chunking-Gleichheit implementiert.
 
 - [M2.2] SpeedFactor, einzelner UTC-Boost, TimeSettings und TimeController-Segmentierung mit BoostExpired-Event ergänzt.
+
+- [M2.3] CatchUpService mit 60-Tage-Cap, Boost-Segmentierung, Rückwärtsuhr-Warnung, 6-Stunden-Chunks und OfflineSummary ergänzt.
