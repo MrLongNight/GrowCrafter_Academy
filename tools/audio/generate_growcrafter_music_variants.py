@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Generate four arranged, original GrowCrafter dub-house instrumentals.
 
-100 BPM, 120 bars (4:48.0), with an intro, two developed groove sections,
-a breakdown, bridge and outro. All sounds are synthesized; no third-party
+100 BPM, individually arranged 6:24–11:12 tracks with distinct section maps. All sounds are synthesized; no third-party
 samples, loops, soundfonts or external recordings are used.
 """
 from pathlib import Path
@@ -47,11 +46,11 @@ def pan(signal, position=0.0):
 
 
 def add(destination, start, signal, gain=1.0, position=0.0):
-    if start >= N or gain == 0:
+    if start >= len(destination) or gain == 0:
         return
     if signal.ndim == 1:
         signal = pan(signal, position)
-    end = min(N, start + len(signal))
+    end = min(len(destination), start + len(signal))
     if end > start:
         destination[start:end] += signal[:end - start] * gain
 
@@ -126,7 +125,7 @@ def render(name, seed, chords, stab_beats, kick_gain, hat_gain, motif, rotation)
     # Slow analogue pad, with a different voicing on each phrase.
     for start_bar in range(0, BARS, 8):
         notes = chord_for(start_bar, chords, rotation)
-        _, _, _, _, pad_level, _ = section_at(start_bar + 4)
+        _, _, _, _, pad_level, _ = section_at(start_bar + 4, name)
         length = 8 * int(BAR * SR)
         t = np.arange(length) / SR
         envelope = np.minimum(1, t / 3.2) * np.minimum(1, (length / SR - t) / 2.4)
@@ -146,7 +145,7 @@ def render(name, seed, chords, stab_beats, kick_gain, hat_gain, motif, rotation)
         section, _, _, _, _, stab_level = section_at(bar)
         chord = chord_for(bar, chords, rotation)
         if section == "intro":
-            beats = [3.5] if bar >= 8 and bar % 2 == 1 else []
+            beats = [3.5] if bar >= PROFILES[name]["beatless_intro"] and bar % 2 == 1 else []
         elif section == "outro_pad":
             beats = []
         elif section == "breakdown":
