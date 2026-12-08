@@ -21,4 +21,5 @@ flutter pub get
 dart format --set-exit-if-changed .
 flutter analyze
 flutter test
+dart run tool/check.dart
 ```
