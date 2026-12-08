@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - "tools/audio/generate_growcrafter_music.py"
+      - "tools/audio/generate_growcrafter_music_variants.py"
       - ".github/workflows/build-original-music.yml"
 
 permissions:
@@ -46,13 +47,33 @@ jobs:
           test "$(stat -c%s assets/audio/music/growcrafter_deep_dub_loop.ogg)" -lt 8000000
           file assets/audio/music/growcrafter_deep_dub_loop.ogg
           rm growcrafter_deep_dub_loop.wav
+      - name: Generate and validate four additional original playtest tracks
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/audio/generate_growcrafter_music_variants.py
+          mkdir -p assets/audio/music/variants
+          for name in night_shift glass_garden soft_circuit blue_hour; do
+            ffmpeg -hide_banner -loglevel error -y \
+              -i "growcrafter_${name}.wav" \
+              -af loudnorm=I=-18:TP=-1.5:LRA=11 -ar 44100 \
+              -c:a libvorbis -q:a 6 \
+              "assets/audio/music/variants/growcrafter_${name}.ogg"
+            duration="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "assets/audio/music/variants/growcrafter_${name}.ogg")"
+            python -c "d=float('$duration'); assert 230.3 <= d <= 230.5, d"
+            stream="$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate,channels -of csv=p=0 "assets/audio/music/variants/growcrafter_${name}.ogg")"
+            test "$stream" = "vorbis,44100,2"
+            test "$(stat -c%s "assets/audio/music/variants/growcrafter_${name}.ogg")" -lt 8000000
+            sha256sum "assets/audio/music/variants/growcrafter_${name}.ogg"
+            rm "growcrafter_${name}.wav"
+          done
       - name: Commit generated runtime music
         shell: bash
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/audio/music/growcrafter_deep_dub_loop.ogg
+          git add assets/audio/music/growcrafter_deep_dub_loop.ogg assets/audio/music/variants/
           if git diff --cached --quiet; then
             echo "No music changes to commit."
             exit 0
