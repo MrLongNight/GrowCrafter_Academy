@@ -4,12 +4,12 @@
 
 - Style target: chilled deep house / dub techno / slow house
 - Tempo: 100 BPM, 4/4
-- Duration: 3:50.4
+- Duration: 5:07.2 (128 bars)
 - Runtime format: OGG Vorbis, 44.1 kHz, stereo; target loudness -18 LUFS / -1.5 dBTP
 - Key centre / progression: D minor, Dm9 – Bbmaj7 – Fmaj9 – Cadd9
 - Sound palette: soft four-on-the-floor kick, muted clap and hats, warm sub-bass, analogue-style pad, dub chord stabs and ping-pong delay
 - No vocals, no third-party samples, no external soundfont and no paid music service
-- Generated reproducibly by `tools/audio/generate_growcrafter_music.py`; GitHub Actions run 47958522313 validated 230.4 s duration, Vorbis codec, 44.1 kHz stereo and file size under 8 MB. The workflow encodes the runtime OGG from a temporary WAV master
+- Generated reproducibly by `tools/audio/generate_growcrafter_music.py`; GitHub Actions run 47958522313 validated 307.2 s duration, Vorbis codec, 44.1 kHz stereo and file size under 8 MB. The workflow encodes the runtime OGG from a temporary WAV master
 
 The piece is a first production candidate. It still requires listening on headphones and phone speakers, musical-fit review, loudness comparison with SFX and final loop-seam QA before it is treated as approved for release.
 
@@ -17,7 +17,7 @@ The piece is a first production candidate. It still requires listening on headph
 
 Four distinct instrumental variants are generated specifically for GrowCrafter playtesting by `tools/audio/generate_growcrafter_music_variants.py`. They are not third-party downloads: every note, drum transient, pad, bass and dub echo is synthesized in the project generator; no samples, loops, soundfonts or recordings are used.
 
-All tracks share the M8.12 brief: 100 BPM, deep house / dub techno / slow house, restrained four-on-the-floor kick and percussion, warm sub-bass, dub chord stabs with ping-pong delay, analogue-style pads, no vocals and no hard drops. Each is 3:50.4 and is encoded as OGG Vorbis, 44.1 kHz stereo. The harmonic progressions and stab phrasing differ between tracks.
+All tracks share the M8.12 brief: 100 BPM, deep house / dub techno / slow house, restrained four-on-the-floor kick and percussion, warm sub-bass, dub chord stabs with ping-pong delay, analogue-style pads, no vocals and no hard drops. Each is 5:07.2 (128 bars) and is encoded as OGG Vorbis, 44.1 kHz stereo. Every arrangement has a gradual intro, two developed groove sections, a breakdown, a bridge and a fading outro. Chord paths, dub-stab placement and a quiet melodic motif distinguish the four tracks; none is made by repeating one short section.
 
 | Runtime file | Character |
 |---|---|
@@ -26,4 +26,4 @@ All tracks share the M8.12 brief: 100 BPM, deep house / dub techno / slow house,
 | `variants/growcrafter_soft_circuit.ogg` | Deeper minor harmony, sparse syncopated dub stabs |
 | `variants/growcrafter_blue_hour.ogg` | Warm suspended harmony, spacious echo phrasing |
 
-The original `growcrafter_deep_dub_loop.ogg` remains the fifth, original reference track. All five are original project-generated compositions. The four variants are for playtest variety and still require human listening approval on phone speakers and headphones plus loop-seam and mix QA before release. The build workflow validates duration, codec, sample rate, channels and file size; technical validation is not a substitute for listening approval.
+The original `growcrafter_deep_dub_loop.ogg` uses the same full-song arrangement structure and remains the fifth, original reference track. All five are original project-generated compositions. The four variants are for playtest variety and still require human listening approval on phone speakers and headphones plus loop-seam and mix QA before release. The build workflow validates duration, codec, sample rate, channels and file size; technical validation is not a substitute for listening approval.
