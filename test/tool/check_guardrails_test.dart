@@ -28,42 +28,41 @@ void main() {
     expect(checkProject(project).join('\n'), contains(expected));
   }
 
-  test('blocks package exports and parts', () async {
+  test('blocks package imports', () async {
     await writeFile(
-      'lib/core/blocked.dart',
-      "import 'package:flutter/widgets.dart';\n"
-      "export 'package:growcrafter_academy/ui/private.dart';\n"
-      "part 'package:growcrafter_academy/ui/private.dart';\n",
+      'lib/core/i.dart',
+      "import 'package:flutter/widgets.dart';",
     );
+    expectViolation('forbidden Core directive "package:flutter/widgets.dart"');
+  });
 
-    expectViolation(
-      'forbidden Core directive "package:flutter/widgets.dart"',
-    );
-    expectViolation(
-      'forbidden Core directive "package:growcrafter_academy/ui/private.dart"',
-    );
+  test('blocks package exports and parts', () async {
+    const uri = 'package:growcrafter_academy/ui/x.dart';
+    await writeFile('lib/core/e.dart', "export '$uri';");
+    await writeFile('lib/core/p.dart', "part '$uri';");
+    expectViolation('forbidden Core directive "$uri"');
   });
 
   test('allows approved Core directives', () async {
+    await writeFile('lib/core/dart.dart', "import 'dart:async';");
+    await writeFile('lib/core/meta.dart', "import 'package:meta/meta.dart';");
     await writeFile(
-      'lib/core/allowed.dart',
-      "import 'dart:async';\n"
-      "import 'package:meta/meta.dart';\n"
-      "import 'package:collection/collection.dart';\n"
-      "import 'package:growcrafter_academy/core/time.dart';\n"
-      "export '../shared.dart';\n"
-      "part 'allowed_part.dart';\n",
+      'lib/core/collection.dart',
+      "import 'package:collection/collection.dart';",
     );
+    await writeFile(
+      'lib/core/package.dart',
+      "import 'package:growcrafter_academy/core/time.dart';",
+    );
+    await writeFile('lib/core/relative.dart', "export '../shared.dart';");
+    await writeFile('lib/core/part.dart', "part 'allowed_part.dart';");
 
     expect(checkProject(project), isEmpty);
   });
 
   test('blocks dart:html and dart:ui', () async {
-    await writeFile(
-      'lib/core/blocked.dart',
-      "import 'dart:html';\n"
-      "export 'dart:ui';\n",
-    );
+    await writeFile('lib/core/html.dart', "import 'dart:html';");
+    await writeFile('lib/core/ui.dart', "export 'dart:ui';");
 
     expectViolation('forbidden Core directive "dart:html"');
     expectViolation('forbidden Core directive "dart:ui"');
@@ -86,15 +85,15 @@ void main() {
 
   test('blocks dart:math Random and Random.secure', () async {
     await writeFile(
-      'lib/core/random/prefixed.dart',
+      'lib/core/random_prefixed.dart',
       "import 'dart:math' as math;\n"
       'final secure = math.Random.secure();\n'
-      'final math.Random? typed;\n',
+      'final math.Random? typed;',
     );
     await writeFile(
-      'lib/core/random/unprefixed.dart',
+      'lib/core/random_unprefixed.dart',
       "import 'dart:math';\n"
-      'final Random? typed;\n',
+      'final Random? typed;',
     );
 
     final violations = checkProject(project)
