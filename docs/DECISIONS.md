@@ -25,3 +25,5 @@
 - Verbrauchsraten fuer Wasser und Nährstoffe
 - Ertrags- und Qualitaetskoeffizienten
 - Marken-/Package-Verfügbarkeit von `com.mrlongnight.growcrafteracademy` vor Store-Release prüfen
+
+| D-018 | 2026-12-08 | GameEvent-Lokalisierung | Core-Events verwenden typisierte Message-Key-Enums und Parameter; UI-Mapper liefert DE/EN-ARB-Text | Keine sichtbaren Strings im Core; Severity und optionale Lerninhalt-ID bleiben Event-Metadaten. | fest |
