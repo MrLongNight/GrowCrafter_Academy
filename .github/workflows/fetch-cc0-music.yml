@@ -8,32 +8,81 @@ on:
       - ".github/workflows/fetch-cc0-music.yml"
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: fetch-cc0-music-candidates
+  cancel-in-progress: false
 
 jobs:
   fetch-music:
     runs-on: ubuntu-latest
     steps:
-      - name: Fetch candidate tracks for listening and loop QA
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and convert CC0 background tracks
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p music-candidates
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          mkdir -p assets/audio/music/candidates
           fetch() {
-            local id="$1" url="$2" output="$3"
-            curl --fail --location --silent --show-error --retry 3 "$url" --output "music-candidates/$output"
-            test -s "music-candidates/$output"
-            file "music-candidates/$output"
-            sha256sum "music-candidates/$output"
+            local id="$1" source="$2" output="$3"
+            curl --fail --location --silent --show-error --retry 3 "$source" --output "/tmp/${id}.audio"
+            test -s "/tmp/${id}.audio"
+            ffmpeg -hide_banner -loglevel error -y -i "/tmp/${id}.audio" \
+              -vn -ar 44100 -ac 2 -c:a libvorbis -q:a 5 "assets/audio/music/candidates/${output}"
+            test -s "assets/audio/music/candidates/${output}"
+            ffprobe -v error -show_entries format=duration -of csv=p=0 "assets/audio/music/candidates/${output}"
+            sha256sum "assets/audio/music/candidates/${output}"
           }
-          fetch summers https://uncommonear.com/a/og-d3e070c9d1 summers.audio
-          fetch phenix https://uncommonear.com/a/fm-6056df4f01 phenix.audio
-          fetch charm68 https://uncommonear.com/a/og-40f6b0b401 charm68.audio
-          fetch at-the-end-of-hope https://uncommonear.com/a/og-926ce16720 at-the-end-of-hope.audio
-      - name: Publish candidates
-        uses: actions/upload-artifact@v4
-        with:
-          name: growcrafter-cc0-music-candidates
-          path: music-candidates/
-          if-no-files-found: error
-          retention-days: 7
+          fetch summers https://uncommonear.com/a/og-d3e070c9d1 summers.ogg
+          fetch phenix https://uncommonear.com/a/fm-6056df4f01 phenix.ogg
+          fetch charm68 https://uncommonear.com/a/og-40f6b0b401 the-charm-68.ogg
+          fetch at-the-end-of-hope https://uncommonear.com/a/og-926ce16720 at-the-end-of-hope.ogg
+      - name: Write candidate provenance
+        shell: bash
+        run: |
+          cat > assets/audio/music/candidates/README.md <<'EOF'
+          # Background music candidates — CC0
+
+          These four additional tracks were downloaded for listening, variety and loop QA. They are candidates, not yet approved as the game's default soundtrack. All source pages explicitly identify CC0 1.0; commercial use and modification are permitted without attribution.
+
+          | File | Track / creator | Duration / tempo | Style | Source |
+          |---|---|---:|---|---|
+          | `summers.ogg` | Summers — symphony | 2:54 / 103 BPM | Electronic | https://opengameart.org/content/summers |
+          | `phenix.ogg` | Phenix — Koi-discovery | 5:19 / 96 BPM | Electronic, upbeat | https://freemusicarchive.org/music/koi-discovery/post-morphose/phenixmp3/ |
+          | `the-charm-68.ogg` | The Charm 68 — cynicmusic | 6:32 / 99 BPM | Electronic | https://opengameart.org/content/the-charm-68 |
+          | `at-the-end-of-hope.ogg` | At the end of hope 0 — Emma_MA | 3:02 / 108 BPM | Calm ambient | https://opengameart.org/content/at-the-end-of-hope |
+
+          License: CC0 1.0 Universal — https://creativecommons.org/publicdomain/zero/1.0/
+          Source/license verification pages:
+          - https://uncommonear.com/t/og-d3e070c9d1/summers-by-symphony
+          - https://uncommonear.com/t/fm-6056df4f01/phenix-by-koi-discovery
+          - https://uncommonear.com/t/og-40f6b0b401/the-charm-68-by-cynicmusic
+          - https://uncommonear.com/t/og-926ce16720/at-the-end-of-hope-0-by-emma-ma
+
+          Files are converted to OGG Vorbis 44.1 kHz stereo for the Flutter game. No source audio is altered beyond format conversion.
+          EOF
+      - name: Commit downloaded candidates
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/audio/music/candidates
+          git commit -m "Add four CC0 background music candidates"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "main moved during push; retry $attempt/5"
+            sleep $((attempt * 2))
+          done
+          echo "Could not push after five rebase attempts."
+          exit 1
