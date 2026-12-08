@@ -109,7 +109,9 @@ Widget preview() => const Text('Preview');
     expect(
       violations,
       contains(
-        contains('PNG asset must use at least three snake_case components'),
+        contains(
+          'PNG asset must use at least three snake_case components',
+        ),
       ),
     );
   });

@@ -86,7 +86,8 @@ bool _isAllowedCoreDirective(String uri) {
   if (uri.startsWith('dart:')) {
     return !const {'dart:io', 'dart:ui', 'dart:html'}.contains(uri);
   }
-  if (uri.startsWith('.') || (!uri.contains(':') && !uri.startsWith('/'))) {
+  if (uri.startsWith('.') ||
+      (!uri.contains(':') && !uri.startsWith('/'))) {
     return true;
   }
   if (uri.startsWith('package:growcrafter_academy/core/')) {
@@ -298,7 +299,8 @@ void _checkAssetNames(Directory root, List<String> violations) {
     if (name.toLowerCase().endsWith('.png') &&
         !_assetNamePattern.hasMatch(name)) {
       violations.add(
-        '$relativePath: PNG asset must use at least three snake_case components',
+        '$relativePath: PNG asset must use at least three '
+        'snake_case components',
       );
     }
   }
@@ -410,9 +412,6 @@ void _checkRandomUsage(Directory root, List<String> violations) {
     var usesUnseededRandom = _randomPattern.hasMatch(content);
     for (final match in _mathImportPattern.allMatches(content)) {
       final prefix = match.group(1);
-      if (prefix == null) {
-        continue;
-      }
       final randomReferencePattern = prefix == null
           ? RegExp(r'\bRandom\b')
           : RegExp(
