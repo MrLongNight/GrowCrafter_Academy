@@ -26,32 +26,17 @@ jobs:
           test -s candidates/kenney/kenney_interfacesounds/License.txt
           test -s candidates/kenney/kenney_musicjingles/License.txt
           find candidates/kenney -type f -printf '%p %s bytes\\n'
-      - name: Resolve and fetch OpenGameArt CC0 packs
+      - name: Fetch OpenGameArt CC0 packs
         shell: bash
         run: |
           set -euo pipefail
-          fetch_oga_zip() {
-            local page="$1"
-            local filename="$2"
-            local html url
-            html="$(mktemp)"
-            curl --fail --location --retry 3 --silent --show-error "$page" -o "$html"
-            url="$(python - "$html" "$filename" <<'PY'
-          import html, re, sys
-          source = open(sys.argv[1], encoding="utf-8", errors="replace").read()
-          name = re.escape(sys.argv[2])
-          matches = re.findall(r'href=["\']([^"\']*' + name + r'[^"\']*)["\']', source, re.I)
-          if not matches:
-              raise SystemExit("Could not resolve OpenGameArt download URL for " + sys.argv[2])
-          print(html.unescape(matches[0]))
-          PY
-          )"
-            curl --fail --location --retry 3 --silent --show-error "$url" \
-              --output "candidates/opengameart/$filename"
-            rm "$html"
-          }
-          fetch_oga_zip https://opengameart.org/content/40-cc0-water-splash-slime-sfx water-splash-slime-sfx.zip
-          fetch_oga_zip https://opengameart.org/content/level-up-power-up-coin-get-13-sounds SoundPack01.zip
+          mkdir -p candidates/opengameart
+          curl --fail --location --retry 3 --silent --show-error \
+            https://opengameart.org/sites/default/files/water-splash-slime-sfx.zip \
+            --output candidates/opengameart/water-splash-slime-sfx.zip
+          curl --fail --location --retry 3 --silent --show-error \
+            https://opengameart.org/sites/default/files/SoundPack01.zip \
+            --output candidates/opengameart/SoundPack01.zip
           unzip -t candidates/opengameart/water-splash-slime-sfx.zip
           unzip -t candidates/opengameart/SoundPack01.zip
       - name: Inventory archives and license files
