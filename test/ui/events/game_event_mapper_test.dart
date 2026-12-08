@@ -10,6 +10,7 @@ void main() {
     const PlantDied(cause: PlantDeathCause.mold),
     const HarvestReady(dryWeightGrams: 12.5, qualityScore: 87),
     const SaveRecovered(),
+    const BoostExpired(),
     const OfflineSummary(
       realTime: Duration(hours: 8),
       simulatedTime: Duration(days: 1),
