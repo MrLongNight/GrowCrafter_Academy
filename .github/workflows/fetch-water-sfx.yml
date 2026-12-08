@@ -14,6 +14,10 @@ jobs:
   fetch-water:
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Fetch declared CC0 water effects
         shell: bash
         run: |
