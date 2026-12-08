@@ -23,6 +23,8 @@ void main() {
       const SaveRestoreWarning(
         reason: SaveRestoreWarningReason.lastSeenInFuture,
       ),
+      const ClockMovedBackwards(),
+      const CatchUpCapped(),
     ];
 
     expect(
@@ -34,6 +36,8 @@ void main() {
     expect(events[2].severity, GameEventSeverity.success);
     expect(events[3].severity, GameEventSeverity.warning);
     expect(events[4].severity, GameEventSeverity.info);
+    expect(events[8].severity, GameEventSeverity.warning);
+    expect(events[9].severity, GameEventSeverity.warning);
     expect(events[0].learnLinkId, 'plant-stages');
     expect(events[1].parameters['cause'], PlantDeathCause.mold);
     expect(events[2].parameters['qualityScore'], 87);
