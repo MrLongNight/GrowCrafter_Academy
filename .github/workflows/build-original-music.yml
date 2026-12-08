@@ -55,4 +55,6 @@ jobs:
             exit 0
           fi
           git commit -m "Add original procedural dub-house game music"
-          git push origin main
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
