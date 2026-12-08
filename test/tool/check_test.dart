@@ -12,9 +12,9 @@ void main() {
     final words = File('${project.path}/tool/forbidden_words.txt');
     await words.parent.create(recursive: true);
     await words.writeAsString(
-      'sell*\\nvend*\\ndeal*\\ntrade\\ntraffic*\\nprice per gram\\n'
-      'dispensary\\norder weed\\ndelivery\\nsmoke\\nhigh\\nstoner\\n'
-      '420\\nblunt\\nbong\\nGras kaufen\\n',
+      'sell*\nvend*\ndeal*\ntrade\ntraffic*\nprice per gram\n'
+      'dispensary\norder weed\ndelivery\nsmoke\nhigh\nstoner\n'
+      '420\nblunt\nbong\nGras kaufen\n',
     );
   });
 
@@ -35,7 +35,7 @@ void main() {
   test('rejects Flutter and dart:io imports in Core', () async {
     await writeFile(
       'lib/core/time/clock.dart',
-      "import 'dart:io';\\nclass Clock {}\\n",
+      "import 'dart:io';\nclass Clock {}\n",
     );
 
     final violations = checkProject(project);
@@ -47,7 +47,7 @@ void main() {
   });
 
   test('rejects prohibited identifiers and asset IDs', () async {
-    await writeFile('lib/core/economy/seller.dart', 'const sellerCount = 1;\\n');
+    await writeFile('lib/core/economy/seller.dart', 'const sellerCount = 1;\n');
     await writeFile(
       'assets/data/catalog.json',
       '{"items":[{"id":"dealFlow"}]}',
@@ -110,7 +110,7 @@ Widget preview() => const Text('Preview');
   });
 
   test('rejects Random() in Core', () async {
-    await writeFile('lib/core/sim/growth.dart', 'final random = Random();\\n');
+    await writeFile('lib/core/sim/growth.dart', 'final random = Random();\n');
 
     final violations = checkProject(project);
 
@@ -123,8 +123,8 @@ Widget preview() => const Text('Preview');
   test('rejects disallowed package imports, exports, and parts in Core', () async {
     await writeFile(
       'lib/core/time/clock.dart',
-      "export 'package:flutter/widgets.dart';\\n"
-      "part 'package:growcrafter_academy/ui/private.dart';\\n",
+      "export 'package:flutter/widgets.dart';\n"
+      "part 'package:growcrafter_academy/ui/private.dart';\n",
     );
 
     final violations = checkProject(project);
@@ -149,12 +149,12 @@ Widget preview() => const Text('Preview');
   test('allows approved Core package imports and relative directives', () async {
     await writeFile(
       'lib/core/time/clock.dart',
-      "import 'dart:async';\\n"
-      "import 'package:meta/meta.dart';\\n"
-      "import 'package:collection/collection.dart';\\n"
-      "import 'package:growcrafter_academy/core/time/sim_time.dart';\\n"
-      "export '../shared.dart';\\n"
-      "part 'clock_part.dart';\\n",
+      "import 'dart:async';\n"
+      "import 'package:meta/meta.dart';\n"
+      "import 'package:collection/collection.dart';\n"
+      "import 'package:growcrafter_academy/core/time/sim_time.dart';\n"
+      "export '../shared.dart';\n"
+      "part 'clock_part.dart';\n",
     );
 
     expect(checkProject(project), isEmpty);
@@ -163,7 +163,7 @@ Widget preview() => const Text('Preview');
   test('rejects dart:html directives in Core', () async {
     await writeFile(
       'lib/core/time/clock.dart',
-      "import 'dart:html';\\n",
+      "import 'dart:html';\n",
     );
 
     final violations = checkProject(project);
@@ -196,13 +196,13 @@ Widget preview() => const Text('Preview');
   test('rejects Random.secure and dart:math Random in Core', () async {
     await writeFile(
       'lib/core/random/secure_rng.dart',
-      "import 'dart:math' as math;\\n"
-      'final secure = math.Random.secure();\\n',
+      "import 'dart:math' as math;\n"
+      'final secure = math.Random.secure();\n',
     );
     await writeFile(
       'lib/core/random/unseeded_rng.dart',
-      "import 'dart:math';\\n"
-      'final random = Random();\\n',
+      "import 'dart:math';\n"
+      'final random = Random();\n',
     );
 
     final violations = checkProject(project);
@@ -224,10 +224,10 @@ Widget preview() => const Text('Preview');
     );
     await writeFile(
       'pubspec.yaml',
-      'flutter:\\n'
-      '  assets:\\n'
-      '    - assets/source/\\n'
-      '    - assets/sprites/equipment/test_image_test.png\\n',
+      'flutter:\n'
+      '  assets:\n'
+      '    - assets/source/\n'
+      '    - assets/sprites/equipment/test_image_test.png\n',
     );
 
     final violations = checkProject(project);
