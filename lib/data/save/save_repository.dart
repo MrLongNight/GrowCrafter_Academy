@@ -1,3 +1,4 @@
+// File operations stay asynchronous to avoid blocking the Flutter UI isolate.
 // ignore_for_file: avoid_slow_async_io
 
 import 'dart:convert';
