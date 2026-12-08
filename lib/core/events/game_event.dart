@@ -266,7 +266,6 @@ final class SaveRestoreWarning extends GameEvent {
       Map<String, Object?>.unmodifiable({'reason': reason});
 }
 
-
 /// Emitted when an active time boost expires.
 final class BoostExpired extends GameEvent {
   /// Creates a boost-expired event.
