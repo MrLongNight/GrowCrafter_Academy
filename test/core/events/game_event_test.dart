@@ -13,8 +13,8 @@ void main() {
       const HarvestReady(dryWeightGrams: 12.5, qualityScore: 87),
       const SaveRecovered(),
       const OfflineSummary(
-        realTime: const Duration(hours: 8),
-        simulatedTime: const Duration(days: 1),
+        realTime: Duration(hours: 8),
+        simulatedTime: Duration(days: 1),
         coinsEarned: 30,
         phaseChanges: 2,
       ),

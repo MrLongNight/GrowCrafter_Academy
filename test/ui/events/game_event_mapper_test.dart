@@ -7,12 +7,12 @@ import 'package:growcrafter_academy/ui/events/game_event_mapper.dart';
 void main() {
   final events = <GameEvent>[
     const PlantStageChanged(fromStageIndex: 1, toStageIndex: 2),
-    const const PlantDied(cause: PlantDeathCause.mold),
+    const PlantDied(cause: PlantDeathCause.mold),
     const HarvestReady(dryWeightGrams: 12.5, qualityScore: 87),
     const SaveRecovered(),
     const OfflineSummary(
-      realTime: const Duration(hours: 8),
-      simulatedTime: const Duration(days: 1),
+      realTime: Duration(hours: 8),
+      simulatedTime: Duration(days: 1),
       coinsEarned: 30,
       phaseChanges: 2,
     ),
@@ -38,11 +38,11 @@ void main() {
     final english = await AppLocalizations.delegate.load(const Locale('en'));
 
     expect(
-      localizeGameEvent(german, PlantDied(cause: PlantDeathCause.mold)),
+      localizeGameEvent(german, const PlantDied(cause: PlantDeathCause.mold)),
       contains('Schimmel'),
     );
     expect(
-      localizeGameEvent(english, PlantDied(cause: PlantDeathCause.mold)),
+      localizeGameEvent(english, const PlantDied(cause: PlantDeathCause.mold)),
       contains('mold'),
     );
   });
