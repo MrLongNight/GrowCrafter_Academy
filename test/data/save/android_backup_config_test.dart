@@ -4,19 +4,15 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('manifest enables Android Auto Backup with both rule sets', () async {
-    final manifest = await File(
-      'android/app/src/main/AndroidManifest.xml',
-    ).readAsString();
+    final manifest = await File('android/app/src/main/AndroidManifest.xml')
+        .readAsString();
 
     expect(manifest, contains('android:allowBackup="true"'));
     expect(
       manifest,
       contains('android:dataExtractionRules="@xml/data_extraction_rules"'),
     );
-    expect(
-      manifest,
-      contains('android:fullBackupContent="@xml/backup_rules"'),
-    );
+    expect(manifest, contains('android:fullBackupContent="@xml/backup_rules"'));
   });
 
   test('Android 12+ rules include saves and exclude temporary data', () async {
@@ -37,9 +33,8 @@ void main() {
   test(
     'legacy Android rules include saves and exclude temporary data',
     () async {
-      final rules = await File(
-        'android/app/src/main/res/xml/backup_rules.xml',
-      ).readAsString();
+      final rules = await File('android/app/src/main/res/xml/backup_rules.xml')
+          .readAsString();
 
       expect(rules, contains('<include domain="file" path="saves/"/>'));
       expect(

@@ -1,6 +1,3 @@
-// File operations stay asynchronous to avoid blocking the Flutter UI isolate.
-// ignore_for_file: avoid_slow_async_io
-
 import 'dart:convert';
 import 'dart:io';
 
@@ -56,7 +53,6 @@ final class SaveRepository {
 
     await temporary.writeAsString(jsonEncode(envelope), flush: true);
     final sizeBytes = await temporary.length();
-    logger?.info('Savegame size: $sizeBytes bytes', tag: 'SaveRepository');
 
     try {
       if (await saveFile.exists()) {
@@ -76,6 +72,7 @@ final class SaveRepository {
         await temporary.delete();
       }
     }
+    logger?.info('Savegame size: $sizeBytes bytes', tag: 'SaveRepository');
   }
 
   /// Loads the active save, recovering from the backup if it is corrupt.
@@ -119,10 +116,7 @@ final class SaveRepository {
     GameState state, {
     required DateTime nowUtc,
   }) {
-    final warnings = SaveRestoreValidator.inspect(
-      state: state,
-      nowUtc: nowUtc,
-    );
+    final warnings = SaveRestoreValidator.inspect(state: state, nowUtc: nowUtc);
     for (final warning in warnings) {
       onEvent?.call(SaveRestoreWarning(reason: warning));
     }
