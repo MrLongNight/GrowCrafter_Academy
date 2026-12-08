@@ -1,0 +1,39 @@
+name: Fetch CC0 music candidates
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/fetch-cc0-music.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  fetch-music:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch candidate tracks for listening and loop QA
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p music-candidates
+          fetch() {
+            local id="$1" url="$2" output="$3"
+            curl --fail --location --silent --show-error --retry 3 "$url" --output "music-candidates/$output"
+            test -s "music-candidates/$output"
+            file "music-candidates/$output"
+            sha256sum "music-candidates/$output"
+          }
+          fetch summers https://uncommonear.com/a/og-d3e070c9d1 summers.audio
+          fetch phenix https://uncommonear.com/a/fm-6056df4f01 phenix.audio
+          fetch charm68 https://uncommonear.com/a/og-40f6b0b401 charm68.audio
+          fetch at-the-end-of-hope https://uncommonear.com/a/og-926ce16720 at-the-end-of-hope.audio
+      - name: Publish candidates
+        uses: actions/upload-artifact@v4
+        with:
+          name: growcrafter-cc0-music-candidates
+          path: music-candidates/
+          if-no-files-found: error
+          retention-days: 7
