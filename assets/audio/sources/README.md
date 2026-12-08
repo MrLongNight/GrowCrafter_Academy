@@ -33,7 +33,10 @@ The official Godot documentation confirms that browsing and downloading do not r
 
 - Browsing and limited anonymous downloads are available; anonymous limits can change.
 - [Water, Slime & Mud SFX](https://soundza.com/packs/water-slime-and-mud-sfx) includes water pours, splashes, drips and loops. The individual page identifies CC0 source material and a commercial-use license.
-- [Chime Level Up](https://soundza.com/sound/chime-level-up) is a 1.8 s, 44 kHz WAV, marked CC0 and free for commercial use.
+- [Water Pour Into Glass Long](https://soundza.com/sound/water-pour-into-glass-long) — 25 s, 24-bit WAV, 44 kHz, 6.3 MB, CC0, commercial use. Possible source for trimming a watering interaction.
+- [Clean Water Splash](https://soundza.com/sound/clean-water-splash) — 2.0 s, 24-bit WAV, 44 kHz, 445 KB, CC0, commercial use.
+- [Chime Level Up](https://soundza.com/sound/chime-level-up) — 1.8 s, 24-bit WAV, 44 kHz, 417.5 KB, CC0, commercial use.
+- These are shortlist references only; no Soundza file has been imported because automated agent/API downloads require a free account API key. Anonymous browser downloads are limited under the service terms.
 - Soundza's Standard License permits commercial game embedding, modification and redistribution as part of a game, but forbids standalone redistribution, claiming ownership and AI training. The service terms also state that anonymous downloads are limited and may require a free account after the threshold.
 - Agent/API downloads require an account API key; this workflow does not use or create one. No Soundza asset has been imported.
 
