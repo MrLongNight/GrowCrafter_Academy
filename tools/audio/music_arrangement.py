@@ -22,11 +22,11 @@ PROFILES = {
         ),
     },
     "glass_garden": {
-        "bars": 200, "beatless_intro": 8, "beatless_outro": 12,
+        "bars": 200, "beatless_intro": 8, "beatless_outro": 16,
         "sections": (
             (0, 16, "intro"), (16, 40, "texture"), (40, 72, "groove_a"),
             (72, 96, "breakdown"), (96, 136, "groove_b"),
-            (136, 160, "bridge"), (160, 184, "reprise"), (184, 200, "outro"),
+            (136, 160, "bridge"), (160, 176, "reprise"), (176, 200, "outro"),
         ),
     },
     "soft_circuit": {
