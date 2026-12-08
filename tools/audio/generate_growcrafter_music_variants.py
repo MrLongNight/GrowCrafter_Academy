@@ -216,5 +216,6 @@ def render(name, seed, chords, stab_beats, kick_gain, hat_gain, motif, rotation)
     print(f"{path}: {len(mix) / SR:.3f}s, {SR}Hz stereo, arranged {BARS} bars")
 
 
-for track in TRACKS:
-    render(*track)
+if __name__ == "__main__":
+    for track in TRACKS:
+        render(*track)
