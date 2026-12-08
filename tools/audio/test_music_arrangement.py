@@ -11,7 +11,8 @@ class MusicArrangementTests(unittest.TestCase):
 
     def test_playtest_tracks_are_between_four_and_five_minutes(self):
         self.assertGreaterEqual(DURATION_SECONDS, 240)
-        self.assertLessEqual(DURATION_SECONDS, 330)
+        self.assertLessEqual(DURATION_SECONDS, 300)
+        self.assertAlmostEqual(DURATION_SECONDS, 288.0)
         self.assertAlmostEqual(DURATION_SECONDS, BAR_COUNT * BAR_SECONDS)
 
     def test_intro_starts_without_rhythm_and_builds_in(self):
