@@ -13,7 +13,3 @@
 
 The piece is a first production candidate. It still requires listening on headphones and phone speakers, musical-fit review, loudness comparison with SFX and final loop-seam QA before it is treated as approved for release.
 
-
-## Additional CC0 music candidates
-
-Four additional full-length background tracks have been downloaded and converted to OGG for playtest variety. They are stored in `candidates/` and remain optional listening candidates until reviewed. Track details, source pages and CC0 licensing evidence are documented in `candidates/README.md`. The import workflow completed successfully in GitHub Actions run 47970370286.
