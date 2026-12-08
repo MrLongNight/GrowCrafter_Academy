@@ -40,7 +40,7 @@ void main() {
     expect(events[5].parameters['coinsEarned'], 30);
     expect(events[6].parameters['disposedGrams'], 10);
     expect(
-      events[6].parameters['reason'],
+      events[7].parameters['reason'],
       SaveRestoreWarningReason.lastSeenInFuture,
     );
   });
