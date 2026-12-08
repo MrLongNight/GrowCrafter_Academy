@@ -35,7 +35,7 @@ All imported cues are candidates, not yet final mix-approved. Before wiring them
 ## Source and verification
 
 - PixelArtVFX source archive downloaded/imported through GitHub Actions on 2026-12-08 (run 47957372778).
-- Uncommon Ear water recordings fetched through GitHub Actions on 2026-12-08; converted to OGG with FFmpeg for runtime use.
+- Uncommon Ear water recordings fetched and converted through GitHub Actions run 47958503698 on 2026-12-08; output validated as OGG Vorbis, 44.1 kHz mono.
 - Audio metadata checked with ffprobe.
 - No paid subscription, one-time purchase or royalty requirement; CC0 cues do not require attribution.
 - License records: `docs/licenses.md`.
