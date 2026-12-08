@@ -61,7 +61,7 @@ enum PlantDeathCause {
 /// Base type for deterministic, localized game events.
 sealed class GameEvent {
   /// Creates an event with optional learning-content metadata.
-  const GameEvent({this.learnLinkId});
+  const new({this.learnLinkId});
 
   /// Optional learning-content identifier.
   final String? learnLinkId;
