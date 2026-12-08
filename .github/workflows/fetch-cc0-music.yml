@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/fetch-cc0-music.yml"
+      - "assets/audio/music/README.md"
 
 permissions:
   contents: write
