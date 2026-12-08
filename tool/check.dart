@@ -6,7 +6,7 @@ final RegExp _directivePattern = RegExp(
   r'''\b(import|export|part)\s+(?:of\s+)?['"]([^'"]+)['"]''',
 );
 final RegExp _mathImportPattern = RegExp(
-  r'''\bimport\s+['"]dart:math['"](?:\s+as\s+([A-Za-z_$][\w$]*))?''',
+  r'''\bimport\s+['"]dart:math['"](?:\s+deferred)?(?:\s+as\s+([A-Za-z_$][\w$]*))?''',
 );
 final RegExp _randomPattern = RegExp(r'\bRandom\s*(?:\.\s*secure\s*)?\(');
 final RegExp _textLiteralPattern = RegExp(
@@ -298,8 +298,7 @@ void _checkAssetNames(Directory root, List<String> violations) {
     if (name.toLowerCase().endsWith('.png') &&
         !_assetNamePattern.hasMatch(name)) {
       violations.add(
-        '$relativePath: PNG asset must match '
-        '^[a-z0-9]+(_[a-z0-9]+){2,}\\.png$',
+        '$relativePath: PNG asset must use at least three snake_case components',
       );
     }
   }
@@ -414,11 +413,13 @@ void _checkRandomUsage(Directory root, List<String> violations) {
       if (prefix == null) {
         continue;
       }
-      final prefixedRandomPattern = RegExp(
-        r'\b' + RegExp.escape(prefix) + r'\s*\.\s*Random\s*(?:\.\s*secure\s*)?\(',
-      );
+      final randomReferencePattern = prefix == null
+          ? RegExp(r'\bRandom\b')
+          : RegExp(
+              r'\b' + RegExp.escape(prefix) + r'\s*\.\s*Random\b',
+            );
       usesUnseededRandom =
-          usesUnseededRandom || prefixedRandomPattern.hasMatch(content);
+          usesUnseededRandom || randomReferencePattern.hasMatch(content);
     }
 
     if (usesUnseededRandom) {
