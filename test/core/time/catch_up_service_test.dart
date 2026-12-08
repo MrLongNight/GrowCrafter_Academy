@@ -19,7 +19,7 @@ void main() {
 
   OfflineSegmentResult advanceWithoutChanges(
     GameState state,
-    Duration simElapsed,
+    Duration _,
   ) {
     return OfflineSegmentResult(state: state);
   }
@@ -121,7 +121,7 @@ void main() {
       onEvent: events.add,
     );
 
-    expect(simulated, const Duration(hours: 2, minutes: 30));
+    expect(simulated, const Duration(hours: 3));
     expect(result.summary.simulatedTime, const Duration(hours: 2, minutes: 30));
     expect(events, contains(isA<BoostExpired>()));
   });

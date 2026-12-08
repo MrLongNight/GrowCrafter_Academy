@@ -23,6 +23,8 @@ String localizeGameEvent(AppLocalizations localizations, GameEvent event) {
       :final simulatedTime,
       :final coinsEarned,
       :final phaseChanges,
+      :final warnings,
+      :final deaths,
     ) =>
       localizations.game_event_offline_summary(
         realTime.inMinutes,
