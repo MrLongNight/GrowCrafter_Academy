@@ -34,7 +34,9 @@ void main() {
     expect(chunked.accumulator, single.accumulator);
   });
 
-  test('random deterministic chunks produce the same state as one advance', () {
+  test(
+    'random deterministic chunks produce the same state as one advance',
+    () {
     final rng = SeededRng(42);
     final chunks = List<Duration>.generate(
       200,
@@ -55,8 +57,9 @@ void main() {
 
     expect(actualSteps, referenceSteps);
     expect(actual.simNow, reference.simNow);
-    expect(actual.accumulator, reference.accumulator);
-  });
+      expect(actual.accumulator, reference.accumulator);
+    },
+  );
 
   test('normalizes the initial simulation instant to UTC', () {
     final clock = SimClock(
