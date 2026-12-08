@@ -293,18 +293,19 @@ Stand 07.12.2026 · Phasen M0–M11 · jeder Task ist ein fertiger Prompt für d
 
 ### M8.12 Audio-Assets und Audio-Integration
 **Prompt:** Erstelle eine kleine, lizenzrechtlich dokumentierte Audio-Bibliothek für das MVP. Benötigte SFX/Samples:
-- UI: kurzer, dezenter Button-/Klick-Sound (wiederverwendbar für Menüs, Dialoge und Auswahl).
-- Pflegeaktion: kurzes Wasser-Gieß-/Ausgießgeräusch.
-- Geräteaktion: dezentes mechanisches Schalt-Klicken für Licht/Lüfter EIN/AUS (optional mit UI-Klick zusammenlegen, falls kein eigener Klang nötig ist).
-- Feedback: kurzer positiver Erfolgs-Sound für abgeschlossene Aktionen/Abschnitte.
-- Fortschritt: klar unterscheidbarer, kurzer Level-up-/Kursabschluss-Jingle.
-- Atmosphäre: sehr leises, loopfähiges Growroom-/Raum-Ambiente (z. B. sanftes Lüfterrauschen); nur wenn es nicht vom Gameplay ablenkt.
+- UI: kurzer, dezenter Button-/Klick-Sound (`assets/audio/sfx/click.ogg`).
+- Pflegeaktion: Wasser-Gieß-/Ausgießgeräusch (`water-pouring.ogg`); optionaler Splash-Akzent (`water-splash.ogg`).
+- Geräteaktion: dezentes mechanisches Schalt-Klicken (`lever-pull.ogg`); der allgemeine UI-Klick darf bei Bedarf wiederverwendet werden.
+- Feedback: Bestätigung/Erfolg (`confirm.ogg`), Abbruch (`cancel.ogg`), Fehler (`error.ogg`) und Popup/Menu (`popup.ogg`, `menu-open.ogg`).
+- Fortschritt: kurzer Level-up-/Kursabschluss-Jingle (`level-up.ogg`).
+- Atmosphäre: sehr leises, loopfähiges Growroom-/Raum-Ambiente (z. B. sanftes Lüfterrauschen); optional und nur, wenn es nicht vom Gameplay ablenkt. Noch nicht importiert.
+- Musik: ein eigener, instrumentaler Track unter `assets/audio/music/growcrafter_deep_dub_loop.ogg`. Zielstil Deep House / Dub Techno / Slow House, ruhig und smooth, 100 BPM, warmer Subbass, zurückhaltender Kick und Percussion, Dub-Chords mit Delay/Echo und analoge Pads; keine Vocals oder harten Drops. Dauer 3:50 min.
 
-**Musik:** Ein ruhiger, warmer, weitgehend instrumentaler und nahtlos loopfähiger Hintergrund-Track für die Wohnung/Hauptszene. Keine separate Musik je Szene im MVP. Musik und SFX müssen unabhängig voneinander abschaltbar sein.
+**Quellen und Lizenzstatus:** Acht kurze SFX aus dem PixelArtVFX-Paket sowie zwei Wasser-SFX von Uncommon Ear/Freesound sind importiert. Die PixelArtVFX-Dateien stehen unter CC0 1.0; die beiden Wasseraufnahmen sind ebenfalls als CC0 1.0 ausgewiesen. Die Musik wird reproduzierbar aus eigenen Oszillatoren und synthetisiertem Rauschen erzeugt, ohne Drittanbieter-Samples oder Soundfont. Quellen, Belege und Dateien sind in `docs/licenses.md`, `assets/audio/README.md` und `assets/audio/music/README.md` dokumentiert. Alle Dateien sind zunächst Kandidaten und noch nicht klanglich final freigegeben.
 
-**Umsetzung:** Assets unter `assets/audio/music/` und `assets/audio/sfx/` ablegen; kurze, mobile-taugliche Dateien verwenden, Lautheit/Spitzenpegel angleichen und Loops auf hörbare Übergänge prüfen. Audio-Wiedergabe zentral kapseln, wiederholte UI-Sounds begrenzen, Audio-Lifecycle/Fokus beim App-Wechsel berücksichtigen und Einstellungen für Musik/SFX persistent speichern. Geeignete Flutter/Flame-Audio-Dependency erst nach Prüfung auswählen und in `DECISIONS.md` begründen. Für jedes Asset Quelle, Titel/ID, Lizenz, erforderliche Attribution und Download-/Belegdatum in `docs/licenses.md` dokumentieren; keine Nutzung, bevor die Lizenz die kommerzielle App-Nutzung ausdrücklich abdeckt.
-**Fertig wenn:** Alle aufgeführten MVP-Sounds vorhanden oder bewusst als nicht benötigt markiert; Musik/SFX separat schaltbar; Lautstärke und Loop geprüft; Audio funktioniert nach Pause/Resume; Lizenznachweise vollständig; Tests für Settings und Audio-Service vorhanden.
+**Umsetzung:** Assets unter `assets/audio/music/` und `assets/audio/sfx/` ablegen; kurze, mobile-taugliche Dateien verwenden, Lautheit/Spitzenpegel angleichen und Loops auf hörbare Übergänge prüfen. Audio-Wiedergabe zentral kapseln, wiederholte UI-Sounds begrenzen, Audio-Lifecycle/Fokus beim App-Wechsel berücksichtigen und Einstellungen für Musik/SFX persistent speichern. Geeignete Flutter/Flame-Audio-Dependency erst nach Prüfung auswählen und in `DECISIONS.md` begründen. Musik und SFX müssen unabhängig voneinander abschaltbar sein.
 
+**Fertig wenn:** Alle aufgeführten MVP-Sounds vorhanden oder bewusst als nicht benötigt markiert; Kandidaten auf Smartphone-Lautsprechern und Kopfhörern abgehört und Mix freigegeben; Loop-Naht geprüft; Musik/SFX separat schaltbar; Audio funktioniert nach Pause/Resume; Lizenznachweise vollständig; Tests für Settings und Audio-Service vorhanden.
 ---
 
 ## Phase M9 – Flame-Szenen
