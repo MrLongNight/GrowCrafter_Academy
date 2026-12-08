@@ -18,6 +18,7 @@
 | D-014 | 2026-12-07 | Git- und Integrationsworkflow | Ausschließlich direkt auf `main` entwickeln; keine weiteren Arbeitsbranches und keine Pull Requests | Alle Tasks werden in kleinen, nachvollziehbaren Commits auf `main` umgesetzt. Lokale Qualitätsprüfungen und GitHub Actions auf `main` bleiben verpflichtend. Keine Force-Pushes oder History-Rewrites. | fest |
 | D-015 | 2026-12-07 | Zufallszahlengenerator | Plattformübergreifender PCG32 (`pcg32-xsh-rr-64/32`) mit 64-Bit-Zustand, 53-Bit-Double/Integer-Ausgabe, Box-Muller-Gaussian und deterministischen, labelbasierten FNV-1a-Forks | Core-Zufall ausschließlich über `SeededRng`; Seed ist ein nicht-negativer JavaScript-sicherer Integer. JSON speichert Algorithmusversion, Zustand, Stream-Identität und ggf. gecachten Gaussian-Wert. Änderungen am Algorithmus benötigen Versions-/Save-Migrationsprüfung. | fest |
 | D-016 | 2026-12-07 | Savegame-Schema | Versioniertes JSON-Schema mit aktueller Version 2; v1→v2 ergänzt vorbereitete Progress-Felder | Core-Snapshot tief unveränderlich; RNG wird als vollständiger SeededRng-Zustand gespeichert; unbekannte optionale Felder werden beim Laden toleriert. | fest |
+| D-017 | 2026-12-08 | Restore-Zeitprüfung | UTC-Zeitstempel mit fünf Minuten Future-Skew-Toleranz validieren | Zeitzonenwechsel verändern UTC-Zeitstempel nicht. Es werden keine Geräte-IDs gespeichert; Gerätewechsel werden nur bei Zeitstempel-Anomalien gemeldet. | fest |
 
 ## Open TBD
 

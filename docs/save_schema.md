@@ -29,7 +29,7 @@ dedicated domain models are introduced by the corresponding later MVP tasks.
 Unknown optional fields are tolerated during loading. Known fields with invalid
 types, invalid timestamps or an invalid RNG state fail with `FormatException`.
 
-## File envelope\n\n`SaveRepository` writes a temporary file and flushes it before replacing the active save. The previous valid file is retained as `save.json.bak`. Loading validates the checksum and state schema; if the active file is invalid, the repository attempts recovery from the backup. Export copies the validated persisted envelope; import accepts either the envelope or a raw state JSON object and validates it before saving.\n\n## Migration history
+## File envelope\n\n`SaveRepository` writes a temporary file and flushes it before replacing the active save. The previous valid file is retained as `save.json.bak`. Loading validates the checksum and state schema; if the active file is invalid or missing after an interrupted rename, the repository attempts recovery from the backup and emits `SaveRecovered`. Export copies the validated persisted envelope; import accepts either the envelope or a raw state JSON object and validates it before saving.\n\n## Migration history
 
 - **v1 → v2:** Adds the `progress` object with `xp: 0` when absent and updates
   `schemaVersion` to `2`. Existing and unknown fields are preserved.
@@ -40,3 +40,10 @@ types, invalid timestamps or an invalid RNG state fail with `FormatException`.
 
 The in-memory snapshot deeply freezes maps and lists. `toJson()` returns fresh,
 mutable JSON collections so serialization callers cannot mutate the snapshot.
+
+
+## Android Auto Backup
+
+Android Auto Backup includes only `files/saves/`; `save.json.tmp` and `logs/` are excluded. Android cache, code-cache and no-backup locations are excluded by the platform. Both cloud backup and device-to-device transfer use the Android 12+ extraction rules; Android 11 and lower use the legacy full-backup rules.
+
+After startup, call `SaveRepository.loadAndValidate(nowUtc: clock.nowUtc)`. The validator compares timestamps in UTC with a five-minute future-skew tolerance and emits typed `SaveRestoreWarning` events for future or internally inconsistent timestamps. A time-zone change alone is harmless because UTC is stored. The app deliberately stores no device identifier; a device change cannot be positively identified without adding tracking data, so only timestamp anomalies are flagged. The current serialized save is logged in bytes and tested against Android's 25 MiB per-app backup quota.
