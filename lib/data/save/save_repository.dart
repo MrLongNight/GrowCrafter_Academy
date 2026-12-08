@@ -13,10 +13,15 @@ final class SaveRepository {
   new({required this.directory, this.onEvent, this.logger});
 
   /// Resolves the platform application-support directory.
-  static Future<SaveRepository> inApplicationSupport() async {
+  static Future<SaveRepository> inApplicationSupport({
+    AppLogger? logger,
+    void Function(GameEvent event)? onEvent,
+  }) async {
     final support = await getApplicationSupportDirectory();
     return SaveRepository(
       directory: Directory(support.uri.resolve('saves/').toFilePath()),
+      logger: logger,
+      onEvent: onEvent,
     );
   }
 
@@ -30,7 +35,7 @@ final class SaveRepository {
   final AppLogger? logger;
 
   /// Android Auto Backup's documented per-app backup quota.
-  static const androidBackupQuotaBytes = 25 * 1024 * 1024;
+  static const int androidBackupQuotaBytes = 25 * 1024 * 1024;
 
   /// Active save file.
   File get saveFile => File(directory.uri.resolve('save.json').toFilePath());
