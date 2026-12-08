@@ -333,7 +333,7 @@ Der Workflow führt vor dem Zuschnitt `python -m unittest discover -s tool/asset
 
 - SFX/Musik nur aus Quellen mit kommerziell erlaubter Lizenz (bevorzugt CC0), jede Quelle und Lizenz in `docs/licenses.md`.
 - Importierte CC0-SFX-Kandidaten liegen in `assets/audio/sfx/`; Dateiliste, Zweck und technische Metadaten: `assets/audio/README.md`. Sie sind noch nicht final mix-freigegeben.
-- MVP-SFX-Abdeckung: UI-Klick, Bestätigen, Abbrechen, Fehler, Popup/Menu, Level-up/Kursabschluss und mechanische Interaktion. Wasser-/Gießgeräusche sind als CC0-Kandidaten importiert; Growroom-Lüfter-Ambience bleibt optional, die Musik wird separat als Eigenproduktion geführt.
+- MVP-SFX-Abdeckung: UI-Klick, Bestätigen, Abbrechen, Fehler, Popup/Menu, Level-up/Kursabschluss und mechanische Interaktion. Wasser-/Gießgeräusche sind als CC0-Kandidaten importiert; Growroom-Lüfter-Ambience wird im MVP bewusst weggelassen; die Musik wird separat als Eigenproduktion geführt.
 - Musikrichtung: Deep House / Dub Techno / Slow House, ruhig und smooth, bevorzugt 95–110 BPM, warmer Subbass, zurückhaltender Kick und Percussion, Dub-Chords mit Delay/Echo, analoge Pads, instrumental ohne Vocals oder harte Drops. Ziel: 3–5 Minuten, sauberer Loop.
 - Ein eigener, prozedural erzeugter Instrumental-Track (100 BPM, 3:50 min, Dm9–Bbmaj7–Fmaj9–Cadd9, ohne externe Samples) wird unter `assets/audio/music/` abgelegt; reproduzierbare Generierung: `tools/audio/generate_growcrafter_music.py`. Er bleibt bis zur Hör- und Loop-Abnahme ein Kandidat.
 - Musik und SFX müssen getrennt abschaltbar sein. Musik leise unter dem Gameplay; UI-Sounds nicht bei jeder wiederholten Animation erneut auslösen.
