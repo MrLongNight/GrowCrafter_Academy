@@ -12,7 +12,7 @@ EXPECTED_DURATIONS = {
 
 EXPECTED_SECTIONS = {
     "deep_dub_loop": ["intro", "groove_a", "breakdown", "groove_b", "bridge", "groove_c", "outro"],
-    "night_shift": ["intro", "groove_a", "breakdown", "groove_b", "bridge", "groove_c", "outro"],
+    "night_shift": ["intro", "groove_a", "bridge", "breakdown", "groove_b", "interlude", "groove_c", "outro"],
     "glass_garden": ["intro", "texture", "groove_a", "breakdown", "groove_b", "bridge", "reprise", "outro"],
     "soft_circuit": ["intro", "groove_a", "breakdown", "groove_b", "interlude", "groove_c", "bridge", "outro"],
     "blue_hour": ["intro", "groove_a", "breakdown", "groove_b", "bridge", "groove_c", "breakdown_b", "reprise", "outro"],
