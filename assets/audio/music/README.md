@@ -12,3 +12,8 @@
 - Generated reproducibly by `tools/audio/generate_growcrafter_music.py`; GitHub Actions run 47958522313 validated 230.4 s duration, Vorbis codec, 44.1 kHz stereo and file size under 8 MB. The workflow encodes the runtime OGG from a temporary WAV master
 
 The piece is a first production candidate. It still requires listening on headphones and phone speakers, musical-fit review, loudness comparison with SFX and final loop-seam QA before it is treated as approved for release.
+
+
+## Additional CC0 music candidates
+
+Four additional full-length background tracks are being imported for playtest variety. Their source pages and exact licensing metadata will be recorded in `candidates/README.md` after the download workflow completes. They remain optional listening candidates until reviewed.
