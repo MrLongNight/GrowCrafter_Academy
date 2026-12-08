@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "source": "Game Asset Studio",
+  "assets": [
+    {
+      "id": "plant_growth_master_sheet",
+      "url": "https://nebulacafe.studio/api/image/cmxcwevbe002cjw077d14n8g3?download=1",
+      "path": "assets/source/generated/plant_growth_master_sheet.png"
+    },
+    {
+      "id": "game_status_icon_master_sheet",
+      "url": "https://nebulacafe.studio/api/image/cmxcwfh02002ljw07py5ne4ci?download=1",
+      "path": "assets/source/generated/game_status_icon_master_sheet.png"
+    },
+    {
+      "id": "thermo_hygrometer_background_removal_test",
+      "url": "https://nebulacafe.studio/api/image/cmxdilwbw001il508vb4qzyje?i=0&download=1",
+      "path": "assets/source/generated/thermo_hygrometer_background_removal_test.png"
+    },
+    {
+      "id": "led_lampe_shop",
+      "url": "https://nebulacafe.studio/api/image/cmxdpm3dd000hjr08e3i0od4g?i=0&download=1",
+      "path": "assets/source/generated/equipment/led_lampe_shop.png"
+    },
+    {
+      "id": "led_lampe_ingame_off",
+      "url": "https://nebulacafe.studio/api/image/cmxdpv7aq0015jr084n6blja4?i=0&download=1",
+      "path": "assets/source/generated/equipment/led_lampe_ingame_off.png"
+    },
+    {
+      "id": "led_lampe_ingame_on",
+      "url": "https://nebulacafe.studio/api/image/cmxdpy1ce000nl608qkm2mulp?i=0&download=1",
+      "path": "assets/source/generated/equipment/led_lampe_ingame_on.png"
+    },
+    {
+      "id": "abluftventilator_shop",
+      "url": "https://nebulacafe.studio/api/image/cmxdqaod6002ql608j381xtmg?i=0&download=1",
+      "path": "assets/source/generated/equipment/abluftventilator_shop.png"
+    },
+    {
+      "id": "aktivkohlefilter_shop",
+      "url": "https://nebulacafe.studio/api/image/cmxdqerbf003fl6089w3xprla?i=0&download=1",
+      "path": "assets/source/generated/equipment/aktivkohlefilter_shop.png"
+    },
+    {
+      "id": "umluftventilator_shop",
+      "url": "https://nebulacafe.studio/api/image/cmxdqkip9002yic08zvxjnntg?i=0&download=1",
+      "path": "assets/source/generated/equipment/umluftventilator_shop.png"
+    },
+    {
+      "id": "umluftventilator_ingame_base",
+      "url": "https://nebulacafe.studio/api/image/cmxdqt0iy000al9084q16tkkh?i=0&download=1",
+      "path": "assets/source/generated/equipment/umluftventilator_ingame_base.png"
+    },
+    {
+      "id": "flexschlauch_shop",
+      "url": "https://nebulacafe.studio/api/image/cmxdr3nhk0024l908hkxn6udh?i=0&download=1",
+      "path": "assets/source/generated/equipment/flexschlauch_shop.png"
+    },
+    {
+      "id": "flexschlauch_ingame",
+      "url": "https://nebulacafe.studio/api/image/cmxdr9cfv0009l20839uvv2bn?i=0&download=1",
+      "path": "assets/source/generated/equipment/flexschlauch_ingame.png"
+    }
+  ],
+  "processing": "assets/processing.json"
+}

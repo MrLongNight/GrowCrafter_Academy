@@ -1,0 +1,82 @@
+{
+  "downloads": [
+    {
+      "id": "pixelartvfx-cc0-game-sfx-pack",
+      "url": "https://pixelartvfx.com/sfx-library/packs/all-sfx.zip",
+      "filename": "pixelartvfx-all-sfx.zip",
+      "license": "CC0-1.0",
+      "source_page": "https://pixelartvfx.com/free-assets/sounds/",
+      "notes": "Downloaded and inspected 2026-12-08. Selected OGG files are imported into assets/audio/sfx/: click, confirm, cancel, error, popup, level-up, menu-open, lever-pull. Original CC0 license and README are stored alongside the files. Remaining clips were not copied; imported cues remain provisional until listening and in-game mix QA."
+    },
+    {
+      "id": "uncommonear-water-pouring-cc0",
+      "url": "https://uncommonear.com/a/fd-c7ba268e0d",
+      "filename": "water-pouring.audio",
+      "license": "CC0-1.0",
+      "source_page": "https://uncommonear.com/creators/lolamadeus",
+      "notes": "12.49 s source recording by lolamadeus; creator catalog lists all 21 tracks as CC0 1.0. Converted to assets/audio/sfx/water-pouring.ogg; provisional pending listening/mix QA."
+    },
+    {
+      "id": "uncommonear-water-splash-cc0",
+      "url": "https://uncommonear.com/a/fd-728880493e",
+      "filename": "water-splash.audio",
+      "license": "CC0-1.0",
+      "source_page": "https://uncommonear.com/t/fd-728880493e/water-splash-by-blukotek",
+      "notes": "4.8 s source recording by blukotek; track page explicitly marks CC0 1.0 and links Freesound source ID 269271. Converted to assets/audio/sfx/water-splash.ogg; provisional pending listening/mix QA."
+    },
+    {
+      "id": "kenney-interface-sounds-cc0",
+      "url": "https://github.com/ETdoFresh/kenney.nl/tree/master/kenney_interfacesounds",
+      "filename": "kenney_interfacesounds/",
+      "license": "CC0-1.0",
+      "source_page": "https://kenney.nl/assets/interface-sounds",
+      "status": "candidate",
+      "notes": "Unofficial GitHub mirror used only as a download transport because the official Kenney CDN returned HTTP 403 to the CI runner. Includes upstream License.txt; official Kenney page declares CC0. Candidate files are not runtime imports."
+    },
+    {
+      "id": "kenney-music-jingles-cc0",
+      "url": "https://github.com/ETdoFresh/kenney.nl/tree/master/kenney_musicjingles",
+      "filename": "kenney_musicjingles/",
+      "license": "CC0-1.0",
+      "source_page": "https://kenney.nl/assets/music-jingles",
+      "status": "candidate",
+      "notes": "Unofficial GitHub mirror used only as a download transport because the official Kenney CDN returned HTTP 403 to the CI runner. Includes upstream License.txt; official Kenney page declares CC0. Candidate files are short jingles, not background music."
+    },
+    {
+      "id": "opengameart-40-cc0-water-splash-slime",
+      "url": "https://opengameart.org/sites/default/files/water-splash-slime-sfx.zip",
+      "filename": "water-splash-slime-sfx.zip",
+      "license": "CC0-1.0",
+      "source_page": "https://opengameart.org/content/40-cc0-water-splash-slime-sfx",
+      "status": "candidate",
+      "notes": "40 CC0 water/bubble/splash/loop effects by rubberduck. Candidate archive for audition; no files imported yet."
+    },
+    {
+      "id": "opengameart-level-up-power-up-13",
+      "url": "https://opengameart.org/sites/default/files/SoundPack01.zip",
+      "filename": "SoundPack01.zip",
+      "license": "CC0-1.0",
+      "source_page": "https://opengameart.org/content/level-up-power-up-coin-get-13-sounds",
+      "status": "candidate",
+      "notes": "13 CC0 game feedback/level-up cues by wobbleboxx. Candidate archive for audition; no files imported yet."
+    },
+    {
+      "id": "incompetech-limit-70-ccby4",
+      "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Limit%2070.mp3",
+      "filename": "Limit-70.mp3",
+      "license": "CC-BY-4.0",
+      "source_page": "https://incompetech.com/music/royalty-free/index.html?Search=Search&isrc=USUAN1900042",
+      "status": "candidate",
+      "notes": "Kevin MacLeod. 102.65 BPM, 5:02, electric piano/synths/percussion, calm/grooving. Attribution required; credit text in assets/audio/candidates/incompetech/ATTRIBUTION.txt. Candidate-only."
+    },
+    {
+      "id": "incompetech-secrets-of-the-schoolyard-ccby4",
+      "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Secrets%20of%20the%20Schoolyard.mp3",
+      "filename": "Secrets-of-the-Schoolyard.mp3",
+      "license": "CC-BY-4.0",
+      "source_page": "https://incompetech.com/music/royalty-free/index.html?Search=Search&isrc=USUAN1500013",
+      "status": "candidate",
+      "notes": "Kevin MacLeod. 100 BPM, 2:58, synths/percussion, dark/mysterious. Attribution required; credit text in assets/audio/candidates/incompetech/ATTRIBUTION.txt. Candidate-only."
+    }
+  ]
+}

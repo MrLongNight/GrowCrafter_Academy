@@ -5,82 +5,118 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../tool/check.dart';
 
 void main() {
-  late Directory root;
+  late Directory project;
 
-  setUp(() {
-    root = Directory.systemTemp.createTempSync('growacademy-check-');
-    _createProjectFolders(root);
-    File('${root.path}/tool/forbidden_words.txt').writeAsStringSync('banned\n');
-  });
-
-  tearDown(() {
-    root.deleteSync(recursive: true);
-  });
-
-  test('detects restricted imports in core', () {
-    _write(root, 'lib/core/sample.dart', "import 'dart:io';\n");
-    expect(_checkCodes(root), contains('core_import'));
-  });
-
-  test('detects forbidden identifiers and asset ids', () {
-    _write(root, 'lib/core/model.dart', 'class BannedType {}\n');
-    _write(root, 'assets/manifest.json', '[{"id":"bannedAsset"}]');
-    expect(_checkCodes(root), contains('forbidden_word'));
-  });
-
-  test('detects visible string literals in text widgets', () {
-    _write(root, 'lib/ui/sample.dart', "Text('Visible label');\n");
-    expect(_checkCodes(root), contains('hardcoded_string'));
-  });
-
-  test('allows visible strings with an explicit l10n ignore reason', () {
-    _write(
-      root,
-      'lib/ui/sample.dart',
-      "// l10n-ignore: test fixture\nText('Visible label');\n",
+  setUp(() async {
+    project = await Directory.systemTemp.createTemp('growcrafter_check_');
+    final words = File('${project.path}/tool/forbidden_words.txt');
+    await words.parent.create(recursive: true);
+    await words.writeAsString(
+      'sell*\nvend*\ndeal*\ntrade\ntraffic*\nprice per gram\n'
+      'dispensary\norder weed\ndelivery\nsmoke\nhigh\nstoner\n'
+      '420\nblunt\nbong\nGras kaufen\n',
     );
-    expect(_checkCodes(root), isNot(contains('hardcoded_string')));
   });
 
-  test('detects keys missing from the English ARB file', () {
-    _write(root, 'lib/l10n/app_de.arb', '{"home_title":"Start"}');
-    _write(root, 'lib/l10n/app_en.arb', '{"other_title":"Home"}');
-    expect(_checkCodes(root), contains('arb_keys'));
+  tearDown(() async {
+    await project.delete(recursive: true);
   });
 
-  test('detects asset names outside the required convention', () {
-    _write(root, 'assets/images/wrong.png', 'placeholder');
-    expect(_checkCodes(root), contains('asset_name'));
-  });
-
-  test('detects Random calls in core but ignores comments and strings', () {
-    _write(
-      root,
-      'lib/core/sample.dart',
-      "final text = 'Random()';\n// Random()\nfinal value = Random();\n",
-    );
-    expect(_checkCodes(root), contains('core_random'));
-  });
-}
-
-Set<String> _checkCodes(Directory root) =>
-    checkProject(root).map((issue) => issue.code).toSet();
-
-void _createProjectFolders(Directory root) {
-  for (final path in [
-    'tool',
-    'lib/core',
-    'lib/ui',
-    'lib/game',
-    'lib/l10n',
-    'assets/images',
-  ]) {
-    Directory('${root.path}/$path').createSync(recursive: true);
+  Future<void> writeFile(String relativePath, String content) async {
+    final file = File('${project.path}/$relativePath');
+    await file.parent.create(recursive: true);
+    await file.writeAsString(content);
   }
-}
 
-void _write(Directory root, String path, String contents) {
-  File('${root.path}/$path')
-    ..createSync(recursive: true)
-    ..writeAsStringSync(contents);
+  test('passes when the project has no violations', () {
+    expect(checkProject(project), isEmpty);
+  });
+
+  test('rejects Flutter and dart:io imports in Core', () async {
+    await writeFile(
+      'lib/core/time/clock.dart',
+      "import 'dart:io';\nclass Clock {}\n",
+    );
+
+    final violations = checkProject(project);
+
+    expect(
+      violations.join('\n'),
+      contains('forbidden Core directive "dart:io"'),
+    );
+  });
+
+  test('rejects prohibited identifiers and asset IDs', () async {
+    await writeFile('lib/core/economy/seller.dart', 'const sellerCount = 1;\n');
+    await writeFile(
+      'assets/data/catalog.json',
+      '{"items":[{"id":"dealFlow"}]}',
+    );
+
+    final violations = checkProject(project);
+
+    expect(violations, contains(contains('forbidden path token "seller"')));
+    expect(
+      violations,
+      contains(contains('forbidden identifier "sellerCount"')),
+    );
+    expect(violations, contains(contains('forbidden identifier "dealFlow"')));
+  });
+
+  test(
+    'rejects hardcoded Text literals but accepts justified exceptions',
+    () async {
+      await writeFile('lib/ui/home_screen.dart', """
+Widget build() => const Text('Hardcoded title');
+// l10n-ignore: static developer-only preview
+Widget preview() => const Text('Preview');
+""");
+
+      final violations = checkProject(project);
+
+      expect(violations, hasLength(1));
+      expect(violations.single, contains('hardcoded Text literal'));
+    },
+  );
+
+  test('rejects missing ARB keys between German and English', () async {
+    await writeFile(
+      'lib/l10n/app_de.arb',
+      '{"@@locale":"de","homeTitle":"Startseite",'
+          '"settingsTitle":"Einstellungen"}',
+    );
+    await writeFile(
+      'lib/l10n/app_en.arb',
+      '{"@@locale":"en","homeTitle":"Home"}',
+    );
+
+    final violations = checkProject(project);
+
+    expect(
+      violations,
+      contains(contains('app_en.arb: missing key "settingsTitle"')),
+    );
+  });
+
+  test('rejects PNG assets outside the required naming schema', () async {
+    await writeFile('assets/images/scene.png', 'placeholder');
+
+    final violations = checkProject(project);
+
+    expect(
+      violations.join('\n'),
+      contains('PNG asset must use at least three snake_case components'),
+    );
+  });
+
+  test('rejects Random() in Core', () async {
+    await writeFile('lib/core/sim/growth.dart', 'final random = Random();\n');
+
+    final violations = checkProject(project);
+
+    expect(
+      violations.join('\n'),
+      contains('Random and Random.secure() are forbidden in Core'),
+    );
+  });
 }

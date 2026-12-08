@@ -1,0 +1,157 @@
+{
+  "@@locale": "en",
+  "app_shell_title": "GrowCrafter Academy",
+  "@app_shell_title": {
+    "description": "App name shown in the main app bar."
+  },
+  "home_screen_settings_action": "Settings",
+  "home_screen_active_plants": "{count, plural, =0{No active plants} one{{count} active plant} other{{count} active plants}}",
+  "@home_screen_active_plants": {
+    "description": "Count of active plant slots shown on the home screen.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "settings_screen_title": "Settings",
+  "settings_screen_language_label": "Language",
+  "settings_screen_language_system": "System default",
+  "settings_screen_language_german": "German",
+  "settings_screen_language_english": "English",
+  "game_event_plant_stage_changed": "Plant stage changed: {fromStage} → {toStage}",
+  "@game_event_plant_stage_changed": {
+    "description": "Plant stage transition.",
+    "placeholders": {
+      "fromStage": {
+        "type": "int",
+        "example": "1"
+      },
+      "toStage": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "game_event_plant_died": "Plant died: {cause}",
+  "@game_event_plant_died": {
+    "description": "Plant death with localized cause.",
+    "placeholders": {
+      "cause": {
+        "type": "String",
+        "example": "Schimmel"
+      }
+    }
+  },
+  "game_event_death_cause_neglect": "Neglect",
+  "@game_event_death_cause_neglect": {
+    "description": "Plant death cause: neglect."
+  },
+  "game_event_death_cause_root_rot": "Root rot",
+  "@game_event_death_cause_root_rot": {
+    "description": "Plant death cause: root rot."
+  },
+  "game_event_death_cause_nutrient_burn": "Nutrient burn",
+  "@game_event_death_cause_nutrient_burn": {
+    "description": "Plant death cause: nutrient burn."
+  },
+  "game_event_death_cause_mold": "Mold",
+  "@game_event_death_cause_mold": {
+    "description": "Plant death cause: mold."
+  },
+  "game_event_death_cause_heat": "Heat",
+  "@game_event_death_cause_heat": {
+    "description": "Plant death cause: heat."
+  },
+  "game_event_death_cause_other": "Unknown cause",
+  "@game_event_death_cause_other": {
+    "description": "Plant death cause: other."
+  },
+  "game_event_harvest_ready": "Harvest ready: {dryWeightGrams} g, quality {qualityScore}/100",
+  "@game_event_harvest_ready": {
+    "description": "Harvest-ready summary.",
+    "placeholders": {
+      "dryWeightGrams": {
+        "type": "double",
+        "example": "24.5"
+      },
+      "qualityScore": {
+        "type": "int",
+        "example": "87"
+      }
+    }
+  },
+  "game_event_save_recovered": "A damaged save was recovered from its backup.",
+  "@game_event_save_recovered": {
+    "description": "Save recovery notice."
+  },
+  "game_event_offline_summary": "While you were away: {realMinutes} min real time, {simulatedMinutes} min simulated, {coinsEarned} coins earned, {phaseChanges} stage changes, {warnings} warnings, {deaths} plant losses.",
+  "@game_event_offline_summary": {
+    "description": "Offline simulation summary.",
+    "placeholders": {
+      "realMinutes": {
+        "type": "int",
+        "example": "480"
+      },
+      "simulatedMinutes": {
+        "type": "int",
+        "example": "1440"
+      },
+      "coinsEarned": {
+        "type": "int",
+        "example": "30"
+      },
+      "phaseChanges": {
+        "type": "int",
+        "example": "2"
+      },
+      "warnings": {
+        "type": "int",
+        "example": "1"
+      },
+      "deaths": {
+        "type": "int",
+        "example": "0"
+      }
+    }
+  },
+  "game_event_surplus_disposed": "{disposedGrams} g of surplus disposed; {remainingGrams} g remain.",
+  "@game_event_surplus_disposed": {
+    "description": "Surplus disposal summary.",
+    "placeholders": {
+      "disposedGrams": {
+        "type": "double",
+        "example": "10"
+      },
+      "remainingGrams": {
+        "type": "double",
+        "example": "50"
+      }
+    }
+  },
+  "game_event_save_restore_warning_created_at_future": "The save creation time is in the future. Check your device date and time.",
+  "@game_event_save_restore_warning_created_at_future": {
+    "description": "Restore warning: creation timestamp is in the future."
+  },
+  "game_event_save_restore_warning_last_seen_future": "The last play time is in the future. Check your device date and time.",
+  "@game_event_save_restore_warning_last_seen_future": {
+    "description": "Restore warning: last-seen timestamp is in the future."
+  },
+  "game_event_save_restore_warning_invalid_order": "The save timestamps are inconsistent.",
+  "@game_event_save_restore_warning_invalid_order": {
+    "description": "Restore warning: last-seen precedes creation."
+  },
+  "game_event_boost_expired": "Your time boost expired. The simulation continues at your permanent factor.",
+  "@game_event_boost_expired": {
+    "description": "Notice that a temporary simulation speed boost expired."
+  },
+  "game_event_clock_moved_backwards": "Your device clock is earlier than the last saved play time. No offline time was applied.",
+  "@game_event_clock_moved_backwards": {
+    "description": "Warning that the device clock moved backwards."
+  },
+  "game_event_catch_up_capped": "Offline simulation was capped at 60 days.",
+  "@game_event_catch_up_capped": {
+    "description": "Warning that offline catch-up was capped."
+  }
+}

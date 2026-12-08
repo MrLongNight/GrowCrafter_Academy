@@ -1,3 +1,5 @@
+# Forbidden terms from docs/COMPLIANCE.md section 5.
+# Prefix entries end in *; all other entries are exact tokens or phrases.
 sell*
 vend*
 deal*
@@ -14,3 +16,4 @@ stoner
 420
 blunt
 bong
+Gras kaufen

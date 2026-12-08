@@ -1,0 +1,113 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../tool/check.dart';
+
+void main() {
+  late Directory project;
+
+  setUp(() async {
+    project = await Directory.systemTemp.createTemp('guardrails_test_');
+    final words = File('${project.path}/tool/forbidden_words.txt');
+    await words.parent.create(recursive: true);
+    await words.writeAsString('sell*\ndeal*\ntrade\n');
+  });
+
+  tearDown(() async {
+    await project.delete(recursive: true);
+  });
+
+  Future<void> writeFile(String path, String content) async {
+    final file = File('${project.path}/$path');
+    await file.parent.create(recursive: true);
+    await file.writeAsString(content);
+  }
+
+  Future<void> writeLines(String path, List<String> lines) {
+    return writeFile(path, lines.join('\n'));
+  }
+
+  void expectViolation(String expected) {
+    expect(checkProject(project).join('\n'), contains(expected));
+  }
+
+  test('blocks package imports', () async {
+    await writeFile(
+      'lib/core/i.dart',
+      "import 'package:flutter/widgets.dart';",
+    );
+    expectViolation('forbidden Core directive "package:flutter/widgets.dart"');
+  });
+
+  test('blocks package exports and parts', () async {
+    const uri = 'package:growcrafter_academy/ui/x.dart';
+    await writeFile('lib/core/e.dart', "export '$uri';");
+    await writeFile('lib/core/p.dart', "part '$uri';");
+    expectViolation('forbidden Core directive "$uri"');
+  });
+
+  test('allows approved Core directives', () async {
+    await writeFile('lib/core/d.dart', "import 'dart:async';");
+    await writeFile('lib/core/m.dart', "import 'package:meta/meta.dart';");
+    await writeFile(
+      'lib/core/c.dart',
+      "import 'package:collection/collection.dart';",
+    );
+    const uri = 'package:growcrafter_academy/core/time.dart';
+    await writeFile('lib/core/g.dart', "import '$uri';");
+    await writeFile('lib/core/r.dart', "export '../shared.dart';");
+    await writeFile('lib/core/p.dart', "part 'allowed_part.dart';");
+
+    expect(checkProject(project), isEmpty);
+  });
+
+  test('blocks dart:html and dart:ui', () async {
+    await writeFile('lib/core/h.dart', "import 'dart:html';");
+    await writeFile('lib/core/u.dart', "export 'dart:ui';");
+    expectViolation('forbidden Core directive "dart:html"');
+    expectViolation('forbidden Core directive "dart:ui"');
+  });
+
+  test('checks nested PNG names and exempts source', () async {
+    await writeFile('assets/nested/icon.png', 'bad');
+    await writeFile('assets/nested/shop_item_lampe_led.png', 'good');
+    await writeFile('assets/source/icon.png', 'source');
+    final violations = checkProject(project).join('\n');
+    expect(violations, contains('assets/nested/icon.png'));
+    expect(
+      violations,
+      isNot(contains('assets/nested/shop_item_lampe_led.png')),
+    );
+    expect(violations, isNot(contains('assets/source/icon.png')));
+  });
+
+  test('blocks dart:math Random and Random.secure', () async {
+    await writeLines('lib/core/r1.dart', [
+      "import 'dart:math' as math;",
+      'final secure = math.Random.secure();',
+      'final math.Random? typed;',
+    ]);
+    await writeLines('lib/core/r2.dart', [
+      "import 'dart:math';",
+      'final Random? typed;',
+    ]);
+    final violations = checkProject(project)
+        .where((v) => v.contains('Random and Random.secure()'))
+        .toList();
+    expect(violations, hasLength(2));
+  });
+
+  test('blocks source and test PNG asset declarations', () async {
+    await writeFile('assets/source/source.png', 'source');
+    await writeFile('assets/sprites/sample_item_test.png', 'test');
+    await writeLines('pubspec.yaml', [
+      'flutter:',
+      '  assets:',
+      '    - assets/source/',
+      '    - assets/sprites/',
+    ]);
+    expectViolation('assets/source/ must not be declared under flutter.assets');
+    expectViolation('*_test.png must not be declared under flutter.assets');
+  });
+}

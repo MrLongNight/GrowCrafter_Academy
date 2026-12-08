@@ -1,0 +1,373 @@
+# MVP-Implementierungsplan
+
+Stand 07.12.2026 · Phasen M0–M11 · jeder Task ist ein fertiger Prompt für den Coding-Agent.
+
+**Umsetzungsstand (07.12.2026):** M0.1–M0.4 umgesetzt und auf GitHub CI verifiziert. M0.5 Logging-Gerüst und Tests implementiert und auf GitHub CI verifiziert (Commit `4149950`). Android-APK-Workflow und Emulatorprüfung noch offen.
+
+## So benutzt du diese Datei
+
+1. Reihenfolge einhalten (Abhängigkeiten stehen bei jeder Phase).
+2. Prompt-Text eines Tasks 1:1 an den Agent geben. **Zusätzlich gilt immer**: Pflichtlektüre aus `agents.md` §2, Goldene Regeln, Definition of Done (agents.md §9) und der verbindliche Git-Workflow aus `agents.md` §2.1: ausschließlich direkt auf `main` arbeiten, committen und pushen; keine Branches und keine Pull Requests.
+3. Nach jeder Phase kurz selbst spielen/prüfen („Phasen-Check“ am Ende).
+4. Bei Rückfragen des Agents: Antwort in `DECISIONS.md` festhalten lassen.
+
+**MVP-Ziel:** Indoor-Basics-Kurs (7 Teile + Abschlussprüfung) abschließbar, ein vollständiger Grow (Keimung bis Curing) durchspielbar, Überschuss legal entsorgbar, Speichern/Laden/Offline funktioniert.
+
+---
+
+## Phase M0 – Projekt-Setup und Leitplanken
+
+### M0.1 Flutter-Projekt und Ordnerstruktur
+**Prompt:** Lege ein neues Flutter-Projekt (Android-first, Arbeitstitel „GrowCrafter Academy“, Android-Package `com.mrlongnight.growcrafteracademy`) an. Erzeuge die Ordnerstruktur aus agents.md §6 (`lib/core|data|game|ui|app|l10n`, `assets/images|content|data|audio`, `test/` gespiegelt, `tool/`, `docs/`). Füge in `pubspec.yaml` nur `flutter_riverpod`, `flame`, `logging`, `path_provider`, `meta`, `collection` hinzu und begründe jede Dependency in `DECISIONS.md`. Setze Android `minSdk`/`targetSdk` gemäß aktuellen Google-Play-Anforderungen (prüfen!) und hinterlege die Begründung. App nur im Hochformat (Entscheidung ❓ in ANFORDERUNGEN §3 als TBD notieren). Starte mit einem leeren Home-Screen.
+**Fertig wenn:** App startet auf Android-Emulator, `flutter analyze` und `flutter test` laufen grün, DECISIONS.md enthält D-001 (Stack) und D-002 (Android-Package festgelegt).
+
+### M0.2 Lints, Formatierung, CI
+**Prompt:** Aktiviere `very_good_analysis` (oder `flutter_lints` + strenge Zusatzregeln, begründen). Richte GitHub Actions ein: `dart format --set-exit-if-changed`, `flutter analyze`, `flutter test --coverage`, Coverage-Gate für `lib/core/` ≥ 90 %, `dart run tool/check.dart`. Füge `CHANGELOG.md` und eine Task-Checkliste für direkte Commits auf `main` hinzu. Es werden keine PR-Templates oder PR-Workflows verwendet.
+**Fertig wenn:** GitHub Actions laufen nach einem direkten Commit auf `main` grün; ein absichtlich schlecht formatierter Commit lässt CI rot werden.
+
+### M0.3 Guardrail-Skript `tool/check.dart`
+**Prompt:** Schreibe `tool/check.dart` (Dart-CLI), das fehlschlägt bei: (1) Imports von `flutter`, `flame`, `dart:ui`, `dart:io` in `lib/core/`; (2) Bezeichnern/Dateinamen/Asset-IDs mit Wörtern aus der Verbotsliste (COMPLIANCE.md §5, Liste in `tool/forbidden_words.txt`); (3) hartkodierten, sichtbaren Strings in `lib/ui/` und `lib/game/` (Heuristik: Text-Widgets mit String-Literal; Ausnahmen per `// l10n-ignore: Grund`); (4) fehlenden Keys zwischen `app_de.arb` und `app_en.arb`; (5) Assets, die nicht dem Schema `szene_objekt_variante.png` entsprechen; (6) `Random()` in `lib/core/`. Schreibe Tests mit Negativbeispielen in `test/tool/`.
+**Fertig wenn:** Skript erkennt je einen absichtlich eingebauten Verstoß pro Regel, läuft in CI.
+
+### M0.4 l10n-Gerüst DE/EN
+**Prompt:** Richte `gen_l10n` mit `app_de.arb` und `app_en.arb` ein (Default Deutsch, Sprachwahl in den Einstellungen, folgt sonst Systemsprache). Lege Namenskonvention für Keys fest (`feature_screen_element`), dokumentiere sie in DECISIONS.md. Ein Beispiel-Screen nutzt Plural und Platzhalter. Core-Texte laufen über `GameEvent`-Keys (kommt in M1.6).
+**Fertig wenn:** Sprachwechsel zur Laufzeit funktioniert, Check M0.3 meldet Key-Parität.
+
+### M0.5 Logging-Gerüst
+**Prompt:** Definiere in `lib/core/services/` das Interface `AppLogger` (debug/info/warning/error, Tag, optional Error+StackTrace). Implementiere in `lib/data/logging/` eine Version auf Basis `logging` mit Ringpuffer (2000 Einträge), Dateirotation (3 × 1 MB, in `getApplicationSupportDirectory()`), Release-Level `info`, Debug-Level `debug`, Redaction-Hook (keine personenbezogenen Daten). Registriere globale Fehler-Handler (`FlutterError.onError`, `PlatformDispatcher.onError`). Methode `exportLogFile()` liefert eine Datei für das Share-Sheet (UI kommt in M8.10).
+**Fertig wenn:** Tests für Rotation/Ringpuffer, ein erzwungener Fehler landet im Log.
+
+### M0.6 DECISIONS.md und Docs
+**Prompt:** Erzeuge `DECISIONS.md` (Format aus agents.md §7), `docs/legal_status.md` (Stand-Datum, Änderungsprotokoll, leere Tabelle „CanG-Regeländerungen“), `docs/licenses.md`, `docs/content_review/README.md` (Review-Prozess aus M6.1). Trage die TBD-Defaults aus agents.md §11 ein.
+**Fertig wenn:** Alle Dateien vorhanden und verlinkt.
+
+**Phasen-Check M0:** Repo klonen → `flutter run` → CI grün → Guardrail schlägt bei Fehlern an.
+
+---
+
+## Phase M1 – Core-Fundament (Zeitquelle, Zufall, Spielstand)
+
+### M1.1 Zeit-Abstraktionen
+**Prompt:** Implementiere in `lib/core/time/`: `abstract interface class Clock { DateTime nowUtc(); }`, `SystemClock`, `FakeClock` (für Tests, manuell vorstellbar). Hilfsfunktion `LocalTimeView` zum Umrechnen von UTC in lokale Zeit (Zeitzonen-Offset wird injiziert, nicht `DateTime.toLocal()` im Core, damit Tests deterministisch bleiben). Konstante `kSimStep = Duration(minutes: 1)`.
+**Fertig wenn:** Tests für DST-Übergänge (Offset-Wechsel) und Zeit-zurück-Fall.
+
+### M1.2 SeededRng
+**Prompt:** Implementiere `SeededRng` (PCG32 oder xorshift128+) mit `nextDouble()`, `nextInt(max)`, `chance(p)`, `gaussian()`, `fork(label)` für unabhängige Teil-Streams. Zustand serialisierbar (`toJson/fromJson`). Dokumentiere, dass alle Zufälle im Core nur darüber laufen.
+**Fertig wenn:** Gleicher Seed = gleiche Folge; Zustand nach Serialisierung setzt Folge fort; Verteilungstest (Mittelwert/Varianz).
+
+### M1.3 Spielstand-Modell, JSON, Migrationen
+**Prompt:** Definiere immutable `GameState` in `lib/core/state/` mit: `schemaVersion`, `createdAtUtc`, `lastSeenUtc`, `rng`, `settings` (Sprache, Prüfung an/aus, Zeitfaktor-Präferenz, Erinnerungsintervall), `player` (Aussehen, Job), `wallet` (Coins), `inventory`, `unlocks` (Kursfortschritt, Kategorien), `room` (Zelt, Equipment, Pflanzen-Slots max. 3), `plants`, `harvests` (Lager inkl. Trockengewicht), `journal`, `progress` (XP-Felder vorbereitet, leer). Handgeschriebenes `toJson/fromJson` (kein Codegen). Baue `Migrator` mit Versionskette `v1→v2…` und Beispielmigration. Dokumentiere Schema in `docs/save_schema.md`.
+**Fertig wenn:** Roundtrip-Test, Migrationstest mit eingefrorener v1-JSON-Datei, unbekannte Felder werden toleriert, zu neue Version wird sauber abgelehnt.
+
+### M1.4 SaveRepository (atomar, mit .bak)
+**Prompt:** In `lib/data/save/`: `SaveRepository` mit `load()`, `save(GameState)`, `exportToFile()`, `importFromFile()`. Atomares Schreiben (Temp → flush → rename), `.bak` des vorherigen Stands, Korruptionserkennung (Parse-Fehler/Prüfsumme) mit Fallback auf `.bak` und Ereignis `GameEvent.saveRecovered`. Speichern debounced (60 s im Vordergrund), sofort bei App-Pause und wichtigen Ereignissen (über Interface `SaveTrigger`).
+**Fertig wenn:** Tests mit simuliertem Abbruch mitten im Schreiben (Datei bleibt lesbar), Korruptionsfall, Import ungültiger Datei zeigt Fehler statt Absturz.
+
+### M1.5 Android Auto Backup und Export/Import
+**Prompt:** Konfiguriere in `AndroidManifest.xml` und `res/xml/`: `android:allowBackup="true"`, `android:dataExtractionRules` (Android 12+) und `android:fullBackupContent` (Android ≤ 11), die den Spielstand einschließen und Logs/Cache/Temp ausschließen. Teste mit `adb shell bmgr` laut Android-Doku und beschreibe die Schritte in `docs/backup_test.md`. Nach Restore: Plausibilitätsprüfung der Zeitstempel (Zukunftsdatum, Zeitzonenwechsel, Gerätewechsel) und Hinweis-Event. Beachte 25-MB-Limit (Savegame bleibt weit darunter, Test).
+**Fertig wenn:** Dokumentiertes Backup-/Restore-Verfahren funktioniert auf Emulator; Savegame-Größe wird im Log ausgegeben.
+
+### M1.6 GameEvent-System
+**Prompt:** Definiere `sealed class GameEvent` in `lib/core/events/` (Message-Key + typisierte Parameter, Schweregrad, optional `learnLinkId`). Beispiele: `PlantStageChanged`, `PlantDied(cause)`, `HarvestReady`, `SaveRecovered`, `OfflineSummary`, `SurplusDisposed`. Die UI mappt Event → ARB-Key. Keine Strings im Core.
+**Fertig wenn:** Exhaustive-Switch-Test in UI-Mapper, Check M0.3 grün.
+
+**Phasen-Check M1:** Spielstand speichern, App killen, laden; JSON-Datei beschädigen, Fallback beobachten.
+
+---
+
+## Phase M2 – Zeit, Boost-Modell, Offline, Schichten
+
+### M2.1 Simulations-Uhr
+**Prompt:** Implementiere `SimClock` in `lib/core/time/`: hält `simNow` und `accumulator`. `advance(Duration simElapsed, void Function(Duration step) onStep)` ruft `onStep(kSimStep)` für jeden vollen Schritt auf und behält den Rest. Kein Zugriff auf reale Zeit.
+**Fertig wenn:** `advance(1h)` ergibt identisch viele Schritte wie 60 × `advance(1min)`; Reste addieren sich korrekt; Property-Test mit zufälligen Chunk-Größen.
+
+### M2.2 Speed-Faktor und Boost-Modell (Domäne)
+**Prompt:** `enum SpeedFactor {x1, x2, x3, x4, x6, x10}`; `BoostState {factor, startsAtUtc, endsAtUtc}`; `TimeSettings {permanentFactor (x1 oder x2), activeBoost?}`. `TimeController.segments(fromUtc, toUtc, settings)` liefert Liste `TimeSegment(realDelta, factor)`, geteilt an Boost-Ende. Der aktive Faktor ist das Maximum aus `permanentFactor` und Boost-Faktor (nicht multiplikativ). Keine Kauf-/Ad-Logik (kommt in F2). Boost-Ablauf wird als `GameEvent` gemeldet.
+**Fertig wenn:** Tests: Boost endet mitten im Offline-Zeitraum, Boost überspannt Mitternacht, zwei Boosts nicht stapelbar (Ersatz mit Bestätigung durch UI), Zeitzone-unabhängig.
+
+### M2.3 Offline-Nachholen
+**Prompt:** `CatchUpService.run(state, nowUtc)`: berechnet `realDelta = clamp(now - lastSeen, 0, maxCatchUp)`, teilt per `TimeController`, ruft Simulation je Segment mit `simElapsed = realDelta × Faktor`. Liefert neuen State plus `OfflineSummary` (verstrichene Real-/Simzeit, Phasenwechsel, Warnungen, Tod, verdiente Schicht-Coins). Läuft im Hintergrund-Isolate/Chunks, wenn Dauer > Schwelle (Messung im Test; Ziel < 1 s für 30 Tage). Rückwärts laufende Uhr: Delta 0 + Warn-Event.
+**Fertig wenn:** Test „1 Tag Offline gleich 1 Tag live getickt“; Performance-Test; Cap-Test; Boost+Offline-Test.
+
+### M2.4 Arbeitszeit-Kalender
+**Prompt:** In `lib/core/jobs/`: `JobDef {id, shiftStart, shiftEnd, payPerShift}` (MVP: ein Job, Modell für mehrere), `JobSchedule.availability(localTime)` → `PlayerAvailability.{atHome, atWork}`; werktags (Mo–Fr) ist der Charakter 8 h bei der Arbeit, am Wochenende zuhause. Lokale Zeit wird injiziert (M1.1). Schichtlohn wird pro abgeschlossener Schicht gutgeschrieben (auch offline). Jobwechsel-API vorbereiten (`JobChangePolicy`: Mitte der Schicht = 50 % Lohn + 48 h Sperre, Defaults in DECISIONS).
+**Fertig wenn:** Tests für Wochentage, Schichten über Mitternacht (Nachtschicht), Zeitumstellung, Offline-Lohnberechnung.
+
+### M2.5 Lifecycle-Service
+**Prompt:** In `lib/app/`: `AppLifecycleService` (WidgetsBindingObserver): bei `resumed` → `CatchUpService`, Zusammenfassung-Event; bei `paused/detached` → `lastSeenUtc` setzen und speichern. Verhindere doppelte Ausführung (Re-Entrancy-Guard). Foreground-Ticker: Zeit pro Sekunde über `TimeController` → Simulation (nur wenn Szene sichtbar; Rechenstand bleibt konsistent).
+**Fertig wenn:** Widget-Test mit simuliertem Lifecycle; Debug-Log zeigt Nachholen.
+
+**Phasen-Check M2:** Debug: Zeit 3 Tage vorstellen → Nachholen → Zusammenfassung. 2x-Faktor aktivieren und Pflanzenalter vergleichen.
+
+---
+
+## Phase M3 – Simulation (Pflanze, Klima, Fehler)
+
+### M3.1 Genetik-Daten und Phänotypen
+**Prompt:** In `lib/core/sim/genetics/`: `StrainDef {id, nameKey, type (regular|feminized|auto), floweringDays, vegRecommendedDays, yieldFactor, potencyFactor, terpeneProfile, heightFactor, stressTolerance, moldSusceptibility, price tier}` und `Phenotype {…}` als Abweichung (± Bandbreite je Strain) aus Seed-RNG. Lade Strains aus `assets/data/strains.json` mit Feldern `status` und `reviewNote` (COMPLIANCE §4). **Beim Start nur 6 Sorten mit Status `approved` oder fiktive Phantasienamen.** Keimrate: realistisch < 100 % (Default 85–95 %, abhängig von Keimbedingungen), Regular-Samen mit 50 % männlich (Gender-Event; Behandlung der Männchen in F8/F5, im MVP nur feminisiert + auto im Katalog).
+**Fertig wenn:** Gleicher Seed → gleicher Phänotyp; Tests für Verteilung/Bandbreiten; Strain-Datei validiert (Schema-Test).
+
+### M3.2 Raum- und Zeltklima
+**Prompt:** `lib/core/sim/climate/`: `RoomClimate` (Basis Temperatur/Luftfeuchte der Wohnung, Tagesgang über Sim-Zeit, Saison optional), `TentClimate` aus Raum + Lampenwärme + Abluft-Leistung (Zelt-Volumen vs. Luftdurchsatz) + Umluft + Pflanzen-Transpiration. Equipment-Modelle (Basis-Tier): LED-Lampe (Watt, Effizienz, Wärme), Abluft (m³/h), AKF (Geruch, Strömungswiderstand), Umluft, Thermo-/Hygrometer (Messfehler ± klein, damit Messen sinnvoll bleibt), Zeitschaltuhr. Alle Werte in `lib/core/config/climate_config.dart`. Referenzwerte aus ANFORDERUNGEN §5, Defaults in DECISIONS (TBD).
+**Fertig wenn:** Szenario-Tests („zu kleine Abluft → Hitze“, „Lampe aus → Temperatur fällt“); Werte bleiben in Grenzen (Invarianten).
+
+### M3.3 Pflanzenphysiologie
+**Prompt:** `lib/core/sim/plant/`: `Plant {id, strainId, phenotype, stage, ageSim, size, rootHealth, substrate (moisture, nutrients, pH-Platzhalter), potSize, careHistory}` und Phasen (Samen → Keimung → Sämling → Wachstum → Vorblüte → Blüte → Reife; Auto: feste Zeitachse). Wachstum hängt von Licht (Lichtmenge × Abstand), Temperatur, Luftfeuchte, Wasser, Nährstoffen ab. Verbrauch: Wasser nach Größe/Temperatur/Luftfeuchte/Licht; Nährstoffe nach Phase. Substrat „vorgedüngt“ vs. „leicht“ (Nährstoffvorrat). Blütephase wird bei Photoperiod-Sorten durch 12/12-Lichtzyklus ausgelöst (Spielerentscheidung!). `careHistory` sammelt Zeit im optimalen Bereich je Phase (für Qualität in M4.3).
+**Fertig wenn:** Szenario-Tests (perfekte Pflege durchläuft alle Phasen, 12/12-Umstellung löst Blüte aus, Auto blüht ohne Umstellung); Determinismus- und Chunking-Tests.
+
+### M3.4 Gesundheit, Stress, Fehlerbilder, Tod
+**Prompt:** `PlantHealth {health 0–100, stress 0–100}`. Stress-Quellen: Unter-/Überwässerung, Mangel, Überschuss (Nährstoffbrand), Hitze, Kälte, zu hohe/niedrige Luftfeuchte, Licht zu nah. Schimmel: Wahrscheinlichkeit steigt bei Luftfeuchte > Schwelle in Blüte + schlechter Luftzirkulation (RNG-gesteuert, Strain-Anfälligkeit). `enum DeathCause {neglect, rootRot, nutrientBurn, mold, heat, other}`. Tod, wenn Gesundheit 0 oder Wasser zu lange 0 (Schwellen in Config). Jede Todesursache erzeugt `PlantDied(cause, contributingFactors)`.
+**Fertig wenn:** Szenario-Tests: 5 Tage nicht gießen (bei 1x) → welk, später Tod; Dauerüberwässerung → Wurzelprobleme; Schimmel nur unter passenden Bedingungen; Gesundheit regeneriert langsam bei guten Bedingungen.
+
+### M3.5 Spieleraktionen
+**Prompt:** `PlayerActions` in `lib/core/sim/actions/`: `water(plantId, amountMl)`, `feed(plantId, fertilizerId, dose)`, `setLightSchedule(onHour, offHour)`, `setLampHeight`, `setFan(level)`, `plantSeed(slot, seed, pot, substrate)` (respektiert max. 3 lebende Pflanzen laut `cang_rules.dart`), `harvest(plantId)`, `removeDeadPlant`. Jede Aktion validiert Voraussetzungen (Equipment vorhanden, Spieler zuhause laut JobSchedule, Kategorie freigeschaltet) und gibt `ActionResult` (Erfolg/Grund) plus Events zurück. Anlegen von `lib/core/legal/cang_rules.dart` (Konstanten: 25 g, 50 g, 60 g, 3 Pflanzen, Stand-Datum).
+**Fertig wenn:** Test: 4. Pflanze wird abgelehnt (Lerntext-Key), Aktion während Schicht abgelehnt, doppelte Ausführung idempotent.
+
+### M3.6 Diagnose-API
+**Prompt:** `Diagnosis.forPlant(plant, climate)` liefert sichtbare Symptome als Enum-Liste (`droopy`, `crispyTips`, `yellowLowerLeaves`, `clawing`, `whiteFuzz` …) mit `confidence` und Link auf Lerninhalt-ID. Symptome sind eindeutig genug, dass richtige Diagnose möglich, aber nicht trivial (mehrdeutige Fälle wie Über-/Unterwässerung). Keine Textausgabe im Core.
+**Fertig wenn:** Zuordnungstests Ursache → Symptom, Mehrdeutigkeit dokumentiert.
+
+### M3.7 Balancing-Harness (CLI)
+**Prompt:** `tool/sim_balance.dart`: simuliert komplette Grows (Keimung bis Curing) für Strategien: perfekt, solide, nachlässig, immer zu viel Wasser, zu hohe Luftfeuchte, Nährstoffbrand. Gibt Tabelle (Ertrag g, Score, Todesrate, Dauer) über 200 Seeds aus. Dient zum Einstellen der TBD-Werte (Ertragsrahmen aus ANFORDERUNGEN §5).
+**Fertig wenn:** Reproduzierbare Ausgabe, Ergebnisse in `docs/balance_report.md`, Defaults nachjustiert.
+
+**Phasen-Check M3:** Harness-Report ansehen: perfekte Strategie liefert Basis-Ertrag im Zielrahmen, nachlässige Strategie stirbt/liefert wenig.
+
+---
+
+## Phase M4 – Ernte, Nachernte, CanG-Besitz, Auswertungen
+
+### M4.1 `calculateHarvest`
+**Prompt:** `HarvestResult calculateHarvest({plant, strain, phenotype, equipment, careHistory, ripeness})` in `lib/core/sim/harvest/`. Nasse Menge aus: Lichtenergie über den Grow (Watt × Effizienz × Stunden × Abdeckung), Genetik-Ertragsfaktor, Pflege (Zeit im optimalen Bereich je Phase, gewichtet), Stressstrafen, Pflanzenzahl/Topfgröße. Erntezeitpunkt (`ripeness` 0–1 aus Trichom-Modell: klar/milchig/bernstein) beeinflusst Ertrag und Qualitätsprofil. **Alle Koeffizienten in `harvest_config.dart`, TBD in DECISIONS.** Zielrahmen: Basis-Setup 20–45 g trocken bei guter Pflege, mittleres Setup 50–90 g (Anpassung in M3.7).
+**Fertig wenn:** Tests: monotone Zusammenhänge (mehr Licht/Pflege → mehr Ertrag), Unter-/Überreife senkt Qualität, Determinismus.
+
+### M4.2 Trocknung und Curing
+**Prompt:** `DryingBatch`/`CuringJar`: Trocknung 7–14 Sim-Tage bei Temperatur/Luftfeuchte des Trockenorts (Wohnung/Zelt/Trockennetz), Gewichtsverlust bis ca. 15–25 % des Nassgewichts; Fehler: zu schnell/zu feucht → Qualitätsverlust bzw. Schimmelrisiko. Curing im Glas: Luftfeuchte im Glas, tägliches Lüften in den ersten Tagen (Spieleraktion `burpJar`), 2–8 Wochen verbessern Qualität (abnehmender Ertrag der Verbesserung). Trockengewicht wird im Lager geführt.
+**Fertig wenn:** Szenario-Tests (zu feucht → Schimmel, zu schnell → Qualitätsabzug, Curing verbessert), Chunking-Test.
+
+### M4.3 Qualitätsscore und Ernte-Report
+**Prompt:** `QualityBreakdown {genetics, care, harvestTiming, dryCure, cleanliness, equipment}` → Gesamtscore 0–100 und 1–5 Sterne (Schwellen in Config). `HarvestReport` mit Komponenten, Ertrag, Dauer, Fehlerliste und **Lernempfehlungen** (Lerninhalt-IDs, abgeleitet aus den schwächsten Komponenten und Ereignissen).
+**Fertig wenn:** Tests: Gewichtung ergibt 0–100; Empfehlung zeigt auf passenden Lerninhalt je Komponente.
+
+### M4.4 CanG-Besitzlogik und `disposeSurplus()`
+**Prompt:** In `lib/core/legal/`: `PossessionStatus` aus getrocknetem Gesamtgewicht (inkl. Blätter) mit Stufen: `legal (≤50 g)`, `administrativeOffense (50–60 g)`, `criminal (>60 g)` plus Warnereignisse. Funktion `disposeSurplus(state)`: reduziert Lager auf maximal 50 g; Auswahl des Teils (Spieler wählt, was bleibt); erzeugt `SurplusDisposed`-Event mit Lerntext-Keys (Vernichtung, Schutz vor Zugriff Dritter, lokale Vorgaben). Ernteabfälle (Stängel, Wurzeln, große Blätter) werden separat entsorgt (`disposeWaste`). **Im MVP gibt es keine Sanktionen und keine Weitergabe-Funktion**; bei >60 g unbehandelt zeigt das Spiel Warnungen und blockiert „Ernte abschließen“, bis der Überschuss entsorgt ist (Lernmoment, keine Strafe). Rechtswerte nur aus `cang_rules.dart`.
+**Fertig wenn:** Tests für alle Schwellen, Blätter zählen mit, Entsorgung ändert Lager exakt; kein Code mit verbotenen Wörtern (Check).
+
+### M4.5 Tod-Auswertung
+**Prompt:** `DeathReport` aus `PlantDied`: Ursache, Zeitachse der letzten Tage (Wasser, Temperatur, Luftfeuchte, Stress), Top-3 Faktoren und passende Lerninhalte. Mapping-Tabelle `assets/data/death_learning_map.json` (Ursache → Kursteil/Abschnitt-IDs). Nach Tod: Optionen „Auswertung ansehen“, „Neuen Grow starten“ (Pflanze entfernen).
+**Fertig wenn:** Mapping validiert (alle IDs existieren), Tests je Todesursache.
+
+### M4.6 Grow-Tagebuch
+**Prompt:** `JournalEntry`-Modell und `Journal` pro Grow: stündliche/tägliche Messwerte (Temperatur, Luftfeuchte, Wasser, Stress) in verdichteter Form (maximal ~2 Punkte/Tag, Größenlimit wegen Backup 25 MB), Ereignisse, Spieleraktionen, Fotos/Phasenbilder-IDs. API für Diagramme (UI in M8.7).
+**Fertig wenn:** Speicherbedarf pro Grow < 200 KB (Test), Roundtrip-Test.
+
+**Phasen-Check M4:** Harness: Ernte → Trocknung → Curing → Report; >50 g Ernte → Entsorgung erzwungen.
+
+---
+
+## Phase M5 – Kurs- und Prüfungs-Engine
+
+### M5.1 Content-Modelle und Loader
+**Prompt:** `lib/core/courses/`: `Course {id, type (basic|advanced|expert|seminar), track (indoor|outdoor|…), parts[]}`, `CoursePart {id, titleKey, base (Pflichtabschnitte), deepDive (optional), unlocksCategory, questionPoolId}`, `Section {id, kind, contentRef, reviewStatus, sources[]}`. Loader in `lib/data/content/` liest `assets/content/<lang>/<course>/<part>.md` mit Front-Matter (Titel, Lernziele, Quellen, Status). Fallback auf DE, wenn EN fehlt (mit Log-Warnung). Content-Validator prüft: IDs eindeutig, Quellenpflicht, nur `approved` im Release-Build.
+**Fertig wenn:** Validator-Tests, Fallback-Test.
+
+### M5.2 Fortschritt und Freischaltung
+**Prompt:** `CourseProgress` (Abschnitte gelesen, „Verstanden“, Prüfungsstatus je Teil). `UnlockService`: bestandener Kursteil (oder – bei deaktivierter Prüfung – vollständig abgeschlossen) schaltet **genau eine** Kategorie frei laut `assets/data/course_unlock_map.json` (Tabelle aus ANFORDERUNGEN §7). Abschlussprüfung bestanden → `growModeUnlocked = true`. Nach Abschluss des ersten Basis-Kurses: Folgekurse freischalten (nur Platzhalter-Einträge „bald verfügbar“).
+**Fertig wenn:** Tests: Prüfung an/aus-Pfade, doppelte Freischaltung idempotent, Mapping vollständig (jede Kategorie genau einmal).
+
+### M5.3 Prüfungs-Engine
+**Prompt:** `ExamEngine`: zieht je Kursteil 3–5 zufällige Fragen aus dem Pool (≥ 15 Fragen; Pool-Größe wird validiert), ohne Wiederholungen innerhalb eines Versuchs, aufeinanderfolgende Versuche mischen neu; Antwortreihenfolge zufällig; Zeitlimit 3 Min. (Zeit kommt von außen als `Clock`, nicht von der Simulation); Bestehensgrenze 70 % (Config). Ergebnis enthält falsch beantwortete Fragen mit Lern-Link. Nichtbestehen = beliebig oft wiederholbar, keine Strafe.
+**Fertig wenn:** Tests mit `FakeClock` für Zeitablauf, Seed-Tests für Fragenwahl, Pool zu klein → Validator schlägt an.
+
+### M5.4 Prüfung deaktivierbar
+**Prompt:** Setting `examsEnabled` (Default an). Bei aus: Kursteil gilt als abgeschlossen, wenn alle Basiswissen-Abschnitte bis zum Ende geöffnet und mit „Verstanden“ bestätigt wurden; Freischaltungen identisch. Wechsel der Einstellung ändert bereits erreichte Freischaltungen nicht (nur künftige Teile). Dokumentiere Verhalten in DECISIONS.
+**Fertig wenn:** Tests für alle Kombinationen; UI-Hinweis-Key vorhanden.
+
+### M5.5 Abschlussprüfung
+**Prompt:** Abschlussprüfung Indoor Basics: 8 Fragen aus separatem Pool (≥ 30 Fragen, Mischung aller 7 Teile), 5 Min., Bestehen 70 %. Bestehen setzt `growModeUnlocked`. Ohne Prüfung (Setting aus): alle 7 Teile abgeschlossen genügt.
+**Fertig wenn:** Tests für beide Pfade, Wiederholung ohne Strafe, Event `GrowModeUnlocked`.
+
+**Phasen-Check M5:** Mit Test-Content (Dummy-Fragen) kompletten Pfad im Debug durchspielen.
+
+---
+
+## Phase M6 – Lerninhalte Indoor Basics (DE)
+
+### M6.1 Prozess und Vorlage
+**Prompt:** Lege `docs/content_review/` mit Vorlage `part_template.md` an: Front-Matter (id, Titel, Lernziele, Quellen ≥ 2, reviewStatus, Stand), Abschnitt „Basiswissen“ (**nur das Wichtigste**, ca. 600–900 Wörter, kurze Absätze, Humor-Boxen „Merke“, Warn-Boxen „Fehler vermeiden“), Abschnitt „Vertiefung“ (optional, ca. 800–1200 Wörter). Schreibe einen KI-Prompt-Baustein für die Content-Erstellung (siehe unten) und einen Review-Prozess: (1) KI-Entwurf, (2) Faktencheck gegen ≥ 2 unabhängige Quellen (Fachliteratur, Hersteller-/Hochschul-Quellen), (3) deine Freigabe, (4) Status `approved`. Zahlenangaben immer als Bereiche mit Quelle. **Keine Konsum-Aussagen, keine Gesundheits-/Wirkversprechen, keine Bezugsquellen, keine Marken.**
+**Fertig wenn:** Vorlage und Prozess vorhanden; ein Beispielteil als Muster.
+
+**KI-Prompt-Baustein (für die Content-Erstellung):**
+> Schreibe für ein Lernspiel zum legalen Eigenanbau in Deutschland (KCanG, Stand 12/2026) den Kursteil „<Titel>“ als Basiswissen für Anfänger. Zielgruppe Erwachsene ab 18. Nenne nur das Wichtigste (max. 800 Wörter), klare kurze Absätze, ein bis zwei humorvolle „Merke“-Boxen, eine „Fehler vermeiden“-Box, 3–5 Lernziele am Anfang. Zahlen als Bereiche. Keine Markennamen, keine Konsum- oder Wirkbeschreibungen, keine Gesundheitsversprechen, keine Hinweise auf Bezugsquellen. Weise bei Unsicherheit auf Quellen hin und liste am Ende 3 überprüfbare Quellen. Erzeuge zusätzlich 20 Multiple-Choice-Fragen (4 Antworten, genau eine richtig, kurze Erklärung, Schwierigkeit leicht/mittel) mit Verweis auf den Abschnitt.
+
+### M6.2 Die sieben Kursteile (Basiswissen, nur Essentielles)
+**Prompt:** Erstelle mit dem Baustein aus M6.1 die sieben Teile (jeweils Basiswissen + Vertiefung, DE) in `assets/content/de/indoor_basics/`. Pflicht-Lernziele je Teil:
+1. **Seeds & Genetics:** Samen vs. Steckling; regular/feminisiert/autoflowering; Photoperiode vs. Auto; Keimung (feucht, warm, dunkel, Geduld, nicht jeder Samen keimt); Genotyp vs. Phänotyp; **Pflanzenlimit 3 und Zählung ab Einpflanzen**; Rechtslage Stecklinge kurz mit Stand-Datum.
+2. **Erde & Töpfe:** leichte vs. vorgedüngte Erde; Drainage (Perlite); pH-Grundidee (ca. 6,0–6,5); Topfgröße (klein starten/umtopfen vs. direkt final); Stoff- vs. Plastiktopf.
+3. **Licht:** Lichtzyklen 18/6 und 12/12; Abstand/Lichtstress; Watt vs. Fläche; Zeitschaltuhr; Lichtdichtigkeit in der Dunkelphase.
+4. **Klima:** Temperatur und Luftfeuchte je Phase; Abluft, Umluft, Aktivkohlefilter; Schimmelvorbeugung; Messgeräte richtig platzieren; **Schutz vor Zugriff Dritter (Zeltschloss)**.
+5. **Gießen:** wann (Topfgewicht/Fingerprobe); wie viel (Drainage anstreben); Wasserqualität/Temperatur; Überwässerung als Anfängerfehler Nr. 1; welk vs. „ertrunken“.
+6. **Düngen:** N-P-K-Grundlagen; Wuchs- vs. Blütedünger; vorgedüngte Erde; „weniger ist mehr“; Nährstoffbrand vs. Mangel erkennen.
+7. **Ernte:** Reifezeichen (Pistillen, Trichome mit Lupe); Erntezeitpunkt; Trocknen (Bedingungen, Dauer); Curing im Glas; Lagerung; **50-g-Besitzgrenze, Überschuss vernichten, Weitergabe verboten, Entsorgung**.
+**Fertig wenn:** 7 Dateien `status: needsReview`, alle mit Quellen, Wortlisten-/Marken-Check grün.
+
+### M6.3 Fragenpools
+**Prompt:** Lege `assets/content/de/indoor_basics/questions/` an: je Kursteil ≥ 15 Fragen (Schwierigkeitsmix), Abschlusspool ≥ 30 Fragen. Jede Frage: `id`, `partId`, `sectionRef`, `text`, 4 Antworten, `correctIndex`, `explanation`, `difficulty`. Validator (M5.1) prüft Struktur und Duplikate.
+**Fertig wenn:** Pools vollständig, Validator grün.
+
+### M6.4 Review und Freigabe
+**Prompt:** Erstelle `docs/content_review/checklist.md` (Fakten, Zahlen, Rechtsangaben mit Stand-Datum, Tonalität, Wortliste, Marken, Quellenqualität) und trage je Kursteil ein Review-Protokoll ein (Quelle, Prüfer, Datum). Setze `approved` erst nach deiner Freigabe. EN-Übersetzung ist ein separater Task vor Release (KI-Übersetzung + Review, ID `M6.5`).
+**Fertig wenn:** Alle 7 Teile geprüft/approved oder offene Punkte dokumentiert.
+
+---
+
+## Phase M7 – Wirtschaft und Shop
+
+### M7.1 Coins und Ledger
+**Prompt:** `Wallet` mit Kontostand und `Ledger` (Einnahmen/Ausgaben mit Grund-Enum: `jobPay`, `adReward` (F2), `iap` (F2), `shopPurchase`, `fine`, `achievement`). Methoden `credit`, `debit` (nie unter 0, Ergebnis `InsufficientFunds`). Coins sind **ausschließlich** für Shop und gesetzliche Abzüge nutzbar (G7): `debit` verlangt `SpendReason`, andere Gründe werden im Core abgelehnt. `startingMoney` aus Config (Default 500).
+**Fertig wenn:** Tests inklusive Verbotsfälle (Boost/XP/Kurs lassen sich nicht über Wallet bezahlen).
+
+### M7.2 Katalog und Kategorie-Gating
+**Prompt:** `assets/data/catalog.json` mit `ShopItem {id, categoryId, nameKey, basePrice, specs…}`. Kategorien laut Mapping in ANFORDERUNGEN §7. Richtpreise (Coins, TBD): Zelt 90, LED-Lampe 120, Abluft 45, AKF 40, Umluft 15, Thermo-/Hygrometer 8, Zeitschaltuhr 8, Zeltschloss 10, Töpfe 10, Erde 15, Gießkanne 6, Dünger 20, Schere 6, Trockennetz 12, Gläser 10, Waage 15, Box 12, Samen 15–60. Summe Basis-Setup ca. 400 (passt zum Startgeld 500). `ShopService.canBuy(item)` prüft Freischaltung (Kategorie) + Guthaben.
+**Fertig wenn:** Tests: gesperrte Kategorie kaufbar? Nein; Katalog-Schema-Test; Preissumme Basis-Setup ≤ `startingMoney`.
+
+### M7.3 Angebotsrotation und Rabatte (ohne Server)
+**Prompt:** Der MVP-Growshop enthält eine kleine, feste Auswahl der für den vollständigen Spielablauf benötigten Samen und Stecklinge. Keine wöchentlich wechselnde Großauswahl, keine Angebotsrotation und keine Rabattaktionen im MVP. Zusätzliche Sortimente sind nicht erforderlich.
+**Fertig wenn:** Gleiche Woche = gleiches Angebot (Determinismus-Test), unterschiedliche Wochen unterscheiden sich, Rabatte reproduzierbar.
+
+### M7.4 Kauf, Inventar, Platzierung
+**Prompt:** `Inventory` und `purchase(item)` (Wallet-Abzug, Inventar-Eintrag). `equipItem(slot)`: Zelt, Lampe, Abluft, AKF, Umluft, Messgeräte, Töpfe usw. in die Wohnung/Zelt-Struktur legen; Kompatibilität (Zeltgröße vs. Lampe/Abluft) wird geprüft und mit Lern-Hinweis begründet. Verbrauchsmaterial (Erde, Dünger) hat Mengen/Reste. Equipment-Assets erhalten nur dann getrennte Shop- und Einbauansichten, wenn Perspektive, Maßstab oder Form dies erfordern (siehe ASSETS.md §4.4). Im MVP werden nur LED-Lampe (AUS/EIN) und Umluftventilator (Rotorframes, Drehzahl über Abspielrate) animiert; übriges Equipment bleibt statisch. Das Inventar/Equipment-Modell stellt die dafür benötigten Zustände bereit, damit Darstellung und Simulation synchron bleiben. Der MVP-Shop bleibt bei der festgelegten Grundausstattung; zusätzliche Produktvarianten und Preisklassen sind nicht Bestandteil des MVP.
+**Fertig wenn:** Tests für Kompatibilität (zu große Lampe → Warnung, nicht Blocker), Verbrauchsabnahme.
+
+### M7.5 Job-Einkommen (1 Job)
+**Prompt:** Integriere `JobSchedule` (M2.4) mit einem MVP-Job (z. B. „Lagerhelfer“, Früh 06–14, 55 Coins/Schicht, TBD). Gutschrift am Schichtende, auch beim Offline-Nachholen; Zusammenfassung zeigt Verdienst. Jobwechsel-Policy (M2.4) vorbereitet, UI später.
+**Fertig wenn:** Offline-Test mit 3 Tagen Arbeit, Wochenende ohne Lohn.
+
+---
+
+## Phase M8 – App-Shell und UI
+
+### M8.1 Theme, Navigation, Design-System
+**Prompt:** `lib/ui/theme/` (Farben aus der Comic-Palette in ASSETS.md, Typografie mit lizenzfreier Schrift, Abstände, Buttons, Karten, Dialoge). Navigation mit `go_router` (begründen) oder `Navigator 2`; Bottom-Navigation: Zuhause, Lernen, Shop, Tagebuch, Menü. Alle Screens barrierefrei (Semantics, 48 dp).
+**Fertig wenn:** Screens-Skelette vorhanden, Lint/Check grün.
+
+### M8.2 Altersabfrage, Rechtshinweis, Onboarding
+**Prompt:** Erststart: Altersbestätigung „Ich bin mindestens 18 Jahre alt“ (nur Bool + Zeitstempel), Rechtshinweis (virtuelles Deutschland, KCanG, Stand-Datum, Lernspiel, kein Aufruf zu illegalen Handlungen), Datenschutz-/Impressum-Links (Platzhalter), kurzes Onboarding (Charakter, Sprache). Ablehnung → App-Hinweis, keine Daten speichern.
+**Fertig wenn:** Widget-Tests, Flow ohne Absturz bei Ablehnung.
+
+### M8.3 Hauptmenü und HUD
+**Prompt:** HUD: Coins, Zeitfaktor, Uhrzeit (real), Aufgabenhinweise („Pflanze braucht Aufmerksamkeit“ als Symbol im HUD, keine Push). Zeitfaktor-Umschalter (1x/2x) im Menü (Boosts erst in F2).
+**Fertig wenn:** HUD aktualisiert sich ohne Frame-Drops.
+
+### M8.4 eBook-Reader
+**Prompt:** Reader für Markdown-Content (Basiswissen/Vertiefung als Tabs, Fortschrittsanzeige, Schriftgröße, Dark-Mode, „Verstanden“-Button je Pflichtabschnitt, Lesezeichen). Offline, schnelle Ladezeit. Wähle ein gewartetes Markdown-Paket und begründe es in DECISIONS.
+**Fertig wenn:** Alle 7 Teile lesbar, Abschlussstatus wird gespeichert.
+
+### M8.5 Prüfungs-UI
+**Prompt:** Prüfungsscreen mit Frage-für-Frage, Timer, Fortschritt, Ergebnisseite mit falschen Antworten und Lern-Link; Wiederholen jederzeit; Ablauf bei Hintergrund-Wechsel (Timer pausiert nicht, Hinweis). Respektiere `examsEnabled`.
+**Fertig wenn:** Widget-Tests für Bestehen/Nichtbestehen/Zeitablauf.
+
+### M8.6 Shop-UI
+**Prompt:** Growshop-Screen: Kategorien (gesperrte mit Hinweis auf den Kursteil), Artikelkarten (Preis in Coins, erforderliche Spezifikationen), Kauf-Dialog, Inventar-Ansicht. Keine Angebots- oder Rabattmechanik im MVP. Keine echten Marken oder Hersteller erforderlich.
+**Fertig wenn:** Kauf-Flow vollständig, gesperrte Kategorie zeigt „Kursteil X abschließen“.
+
+### M8.7 Pflanzen- und Zelt-Management
+**Prompt:** Zelt-Detail: Slots (max. 3), Pflanzenkarte (Phase, Alter, Gesundheit, Stress, Wasser, Nährstoffe, Diagnose-Symptome), Aktionen (gießen mit Menge, düngen, Lichtzyklus, Lampenhöhe, Lüfter), Klimawerte (Thermo/Hygro), Tagebuch-Diagramme. Aktionen während der Arbeitsschicht gesperrt (Hinweis).
+**Fertig wenn:** Alle Aktionen aus M3.5 bedienbar, Sperre sichtbar.
+
+### M8.8 Offline-Zusammenfassung und Tod-Auswertung
+**Prompt:** Dialog „Während du weg warst“ (Real-/Simzeit, Phasenwechsel, Warnungen, Verdienst). Tod-Screen mit Zeitachse, Ursachen und Link-Buttons zu Lerninhalten, „Neuen Grow starten“.
+**Fertig wenn:** Screens zeigen korrekte Daten aus M2.3/M4.5.
+
+### M8.9 Ernte, Report, Entsorgung
+**Prompt:** Ernte-Flow: ernten → Trocknung (Zeit/Bedingungen) → Curing-Gläser → Ernte-Report (Score, Sterne, Komponenten, Lernempfehlungen). Entsorgungs-Dialog für Überschuss und Abfälle mit Lern-Infos (CanG), Waage-Anzeige. „Ernte abschließen“ erst nach Entsorgung des Überschusses (M4.4).
+**Fertig wenn:** Flow komplett spielbar, Lerntexte vorhanden.
+
+### M8.10 Einstellungen
+**Prompt:** Sprache, Prüfung an/aus, Zeitfaktor (1x/2x), **Erinnerung** (siehe M10.1), Log-Export (Share-Sheet), Spielstand-Export/Import, Rechtsstand-Anzeige (Datum), Impressum/Datenschutz, App-Version, Löschen des Spielstands (mit Doppelbestätigung).
+**Fertig wenn:** Alle Optionen funktionieren und sind dokumentiert.
+
+### M8.11 Barrierefreiheit und UX-Pass
+**Prompt:** Textskalierung 1,3, Kontraste, Semantics-Labels, Farbenblind-Check (Icons + Text bei Gesundheit/Stress), Haptik sparsam. Behebe Funde.
+**Fertig wenn:** Checkliste in `docs/a11y.md` abgehakt.
+
+### M8.12 Audio-Assets und Audio-Integration
+**Prompt:** Erstelle eine kleine, lizenzrechtlich dokumentierte Audio-Bibliothek für das MVP. Benötigte SFX/Samples:
+- UI: kurzer, dezenter Button-/Klick-Sound (`assets/audio/sfx/click.ogg`).
+- Pflegeaktion: Wasser-Gieß-/Ausgießgeräusch (`water-pouring.ogg`); optionaler Splash-Akzent (`water-splash.ogg`).
+- Geräteaktion: dezentes mechanisches Schalt-Klicken (`lever-pull.ogg`); der allgemeine UI-Klick darf bei Bedarf wiederverwendet werden.
+- Feedback: Bestätigung/Erfolg (`confirm.ogg`), Abbruch (`cancel.ogg`), Fehler (`error.ogg`) und Popup/Menu (`popup.ogg`, `menu-open.ogg`).
+- Fortschritt: kurzer Level-up-/Kursabschluss-Jingle (`level-up.ogg`).
+- Atmosphäre: Growroom-/Lüfter-Ambience wird im MVP bewusst weggelassen; Musik und UI-/Interaktions-SFX decken den Bedarf ab. Bei späterem Bedarf ergänzen.
+- Musik: ein eigener, instrumentaler Track unter `assets/audio/music/growcrafter_deep_dub_loop.ogg`. Zielstil Deep House / Dub Techno / Slow House, ruhig und smooth, 100 BPM, warmer Subbass, zurückhaltender Kick und Percussion, Dub-Chords mit Delay/Echo und analoge Pads; keine Vocals oder harten Drops. Dauer 3:50 min.
+
+**Quellen und Lizenzstatus:** Acht kurze SFX aus dem PixelArtVFX-Paket sowie zwei Wasser-SFX von Uncommon Ear/Freesound sind als MVP-Kandidaten importiert. Die PixelArtVFX-Dateien und Wasseraufnahmen sind als CC0 1.0 ausgewiesen. Die Musik wird reproduzierbar aus eigenen Oszillatoren und synthetisiertem Rauschen erzeugt, ohne Drittanbieter-Samples oder Soundfont. Zusätzliche, noch nicht für die Laufzeit freigegebene Vergleichskandidaten liegen in `assets/audio/candidates/`: fünf Kenney-Interface-Sounds und drei Kenney-Jingles (CC0), vier OpenGameArt-Wasser-/Splash-Effekte und vier OpenGameArt-Level-up-Sounds (CC0) sowie zwei Incompetech-Tracks (CC BY 4.0, Attribution erforderlich). Die Incompetech-Tracks sind nur Musikvergleiche und ersetzen die Eigenkomposition nicht automatisch. Soundza wurde als Quelle geprüft, aber es wurden keine Sounds importiert. Godot Asset Library ist keine priorisierte Quelle für eigenständige Audio-Dateien; Lizenzprüfung wäre pro Asset erforderlich. Quellen, Belege und Dateien sind in `docs/licenses.md`, `assets/audio/README.md`, `assets/audio/candidates/README.md` und `assets/audio/music/README.md` dokumentiert. Kein Kandidat ist klanglich final freigegeben, bevor er probegehört und im Spiel gemischt wurde.
+
+**Umsetzung:** Assets unter `assets/audio/music/` und `assets/audio/sfx/` ablegen; kurze, mobile-taugliche Dateien verwenden, Lautheit/Spitzenpegel angleichen und Loops auf hörbare Übergänge prüfen. Audio-Wiedergabe zentral kapseln, wiederholte UI-Sounds begrenzen, Audio-Lifecycle/Fokus beim App-Wechsel berücksichtigen und Einstellungen für Musik/SFX persistent speichern. Geeignete Flutter/Flame-Audio-Dependency erst nach Prüfung auswählen und in `DECISIONS.md` begründen. Musik und SFX müssen unabhängig voneinander abschaltbar sein.
+
+**Fertig wenn:** Alle aufgeführten MVP-Sounds vorhanden oder bewusst als nicht benötigt markiert; Kandidaten auf Smartphone-Lautsprechern und Kopfhörern abgehört und Mix freigegeben; Loop-Naht geprüft; Musik/SFX separat schaltbar; Audio funktioniert nach Pause/Resume; Lizenznachweise vollständig; Tests für Settings und Audio-Service vorhanden.
+---
+
+## Phase M9 – Flame-Szenen
+
+### M9.1 Flame-Integration
+**Prompt:** `GameWidget` in `lib/game/` einbinden, Szenen-Manager (Wohnung, Growshop, Job-Overlay, Entsorgung). Das Spiel liest Zustand über Provider (nur Lesen) und sendet Aktionen als Intents an den Core (keine Regeln im Game). Kamera/Viewport für Portrait-Canvas 1080×1920 mit Safe-Area.
+**Fertig wenn:** Platzhalter-Szene läuft mit 60 fps.
+
+### M9.2 Wohnung und Zelt
+**Prompt:** Wohnungsszene aus Layern (Hintergrund Tag/Abend/Nacht nach echter lokaler Zeit, Zelt geschlossen/offen, Pflanzen je Phase/Zustand, Equipment-Sprites, Tablet für „Lernen“, Biotonne). Pflanzen-Sprites nach Namensschema `pflanze_<phase>_<zustand>.png`; fehlende Assets durch Platzhalter. Equipment verwendet nur dann eine separate In-Game-Perspektive, wenn die Shop-Ansicht für Montage, Maßstab oder Form nicht passt. Im MVP zeigt die LED-Lampe AUS/EIN über zwei deckungsgleiche Zustandsbilder. Der Umluftventilator spielt Rotorframes abhängig von der eingestellten Drehzahl ab (bei 0 aus, höhere Stufe schneller); das Gehäuse bleibt stehen. Alle übrigen Equipment-Assets bleiben statisch. Flexschlauch und Stromkabel erhalten nur die tatsächlich benötigten Einbau-/Verlaufsformen. Displaywerte werden als dynamisches UI-Overlay gerendert. Interaktion per Tippen auf Objekte öffnet Panels (M8.7).
+**Fertig wenn:** Alle Phasen/Zustände sichtbar, Tag/Nacht wechselt.
+
+### M9.3 Charakter
+**Prompt:** Charakter-Komponente nach Entscheidung des Asset-Spikes A1 (ASSETS.md §4.1): Teile-Puppe (Körperteile, Haare, Kleidung als Layer mit Tint) oder Frame-Sets. Animationen Stehen, Laufen, Interagieren (4–8 Frames bzw. Transform-Animation). Kleidung/Haare/Hautfarbe anpassbar. Charakter geht zum Zelt/Tablet/Biotonne; während der Arbeitszeit nicht in der Wohnung sichtbar.
+**Fertig wenn:** Laufen/Stehen/Interagieren, Anpassung gespeichert.
+
+### M9.4 Growshop-Szene
+**Prompt:** Statische Szene mit Verkäufer-Portrait, Regalen je Kategorie (Hotspots), Übergang zur Shop-UI (M8.6). Humorvolle Dialogzeilen aus ARB (mindestens 10 Varianten).
+**Fertig wenn:** Szene verlinkt mit Shop-UI.
+
+### M9.5 Job-Overlay
+**Prompt:** Während der Schicht zeigt die Hauptszene den Job-Ort (Hintergrund + Charakter-Animation), Wohnungsaktionen gesperrt, Lernen weiter möglich. Fortschrittsbalken der Schicht (lokale Uhr).
+**Fertig wenn:** Wechsel zwischen Zuhause/Arbeit entspricht dem Kalender (M2.4).
+
+### M9.6 Entsorgungs-Szene
+**Prompt:** Kurze Szene/Animation: Überschuss und Abfälle werden unbrauchbar gemacht (zerkleinern/vermischen) und in die Biotonne gebracht (Texte aus ARB, kein „Wegwerfen auf Straße“). Zeigt Lern-Eintrag „Warum?“ (CanG).
+**Fertig wenn:** Szene wird nach `disposeSurplus` abgespielt, überspringbar.
+
+---
+
+## Phase M10 – Erinnerungen, Debug, Backup-UI
+
+### M10.1 Nutzerkonfigurierte Erinnerung
+**Prompt:** Optionale wiederkehrende Erinnerung (Intervall vom Spieler gewählt, z. B. alle 12/24 h, Uhrzeit), über `flutter_local_notifications`. Standard: **aus**. Textinhalt neutral („Zeit, kurz nach deinem Grow zu sehen“). POST_NOTIFICATIONS erst auf Nutzeraktion anfragen. Keine automatischen Hinweise zu Gießen/Zustand (G11). Beim Deaktivieren alle geplanten Benachrichtigungen entfernen; nach Neustart des Geräts wiederherstellen (BOOT-Handling prüfen).
+**Fertig wenn:** Tests mit Fake-Scheduler, manueller Geräte-Test.
+
+### M10.2 Debug-Menü (nur Debug-Build)
+**Prompt:** Debug-Screen: Debug-Zeitfaktor (bis 1000x) **nur im Debug-Build** (Release-Check im Test), Zeit vorstellen (+1 h/+1 Tag/+1 Woche), Pflanzen-Phase setzen, Werte setzen, Coins hinzufügen, Seed ansehen, Spielstand dumpen, Log ansehen. Kein Zugriff in Release (Compile-Flag + Test).
+**Fertig wenn:** Release-Build enthält das Menü nicht (Test).
+
+### M10.3 Backup-UI
+**Prompt:** Export als Datei (Share-Sheet) und Import (File-Picker) mit Validierung/Migration, Warnung vor Überschreiben, Hinweis, dass Coins im Spielstand liegen. Informationstext zu Android Auto Backup (Aktivierung im System).
+**Fertig wenn:** Export/Import-Roundtrip auf Gerät.
+
+---
+
+## Phase M11 – Qualität und Beta
+
+### M11.1 Integrationstest Erfolgskriterium
+**Prompt:** `integration_test`: Neustart → Altersabfrage → Kursteil 1–7 (mit Prüfungen, im Test Fragen deterministisch) → Abschlussprüfung → Kauf Basis-Setup → Samen pflanzen → (Debug-Zeitvorlauf) Wachstum → Ernte → Trocknung → Curing → Report → Überschuss entsorgen → Spielstand speichern/laden. Ein zweiter Test deckt den Todes-Pfad und Auswertung ab.
+**Fertig wenn:** Beide Tests grün auf Emulator.
+
+### M11.2 Performance und Stabilität
+**Prompt:** Profil auf Mittelklasse-Gerät: Frame-Zeiten, Speicher, Start-Zeit, Offline-Nachholen 30 Tage, Savegame-Größe. Behebe Engpässe, dokumentiere Ergebnisse in `docs/perf.md`. Teste Lebenszyklus (Kill, Rotation gesperrt, Low-Memory).
+**Fertig wenn:** Ziele aus agents.md §7 erreicht oder Abweichung begründet.
+
+### M11.3 Beta-Vorbereitung (20 Tester)
+**Prompt:** Erstelle `docs/beta_plan.md`: Play-Console Internal/Closed Testing Track einrichten, Tester-Gruppe (20 Personen: Anfänger, Fortgeschrittene, mindestens 3 Personen mit echter Grow-Erfahrung für den Faktencheck), Feedback-Formular (Verständlichkeit der Lerninhalte, Balancing, Bugs), Anleitung zum Log-Export, Auswertungsvorlage. Füge ein In-App-Feedback-Menü (E-Mail-Intent mit optionalem Log-Anhang, nur nach Zustimmung) hinzu.
+**Fertig wenn:** Testing-Track bereit, Dokumente vorhanden, App-Version in Beta geladen.
+
+### M11.4 Compliance-Durchlauf
+**Prompt:** Gehe COMPLIANCE.md §8 Punkt für Punkt durch, hake ab oder dokumentiere offene Punkte in `docs/compliance_report.md` (Wortlisten-Check, Strain-/Brand-Registry, Lerninhalte `approved`, Datenschutzerklärung, Impressum, Data-Safety-Entwurf, Altersfreigabe-Entwurf). Entscheide mit mir über Flag `kEnableIllegalPath` (MVP: aus, nicht enthalten).
+**Fertig wenn:** Report vollständig, offene Punkte priorisiert.
+
+**Erfolgs-Check MVP:** Kurs + Prüfung abschließbar, ein Grow vollständig durchspielbar, Speichern/Laden/Offline funktioniert, Beta-Tester konnten ohne Hilfe spielen.

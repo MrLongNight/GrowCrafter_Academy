@@ -7,3 +7,21 @@ All notable changes to this project will be documented in this file.
 - Flutter/Android project scaffold
 - MVP planning documents
 - Initial DECISIONS and compliance documentation
+- [M0.1] Projektstruktur, Portrait-Dokumentation und Android API 36 vorbereitet.
+- [M0.2] CI um Formatierung, Analyse, Tests mit Coverage, Core-Coverage-Gate und PR-DoD ergänzt.
+- [M0.3] Guardrail-CLI mit Negativtests für Architektur-, Wortwahl-, l10n-, Asset- und RNG-Regeln ergänzt.
+- [M0.4] DE/EN-gen_l10n mit App-ARB-Dateien, Plural-/Platzhalterbeispiel und sofortiger Sprachwahl in den Einstellungen ergänzt.
+- [M0.4] L10n-Schlüsselkonvention `feature_screen_element` und Material-UI-Delegates dokumentiert.
+- [M0.4] CI-Verifikation erfolgreich: `flutter gen-l10n`, Formatierung, strenge Analyse, Locale-/Plural-Widgets-Tests, Coverage-Gate und Guardrails.
+- [M0.5] AppLogger-Interface, dateibasierter Adapter mit Ringpuffer/Rotation/Redaction und globale Fehlerhandler ergänzt; CI-Tests erfolgreich.
+- [M1.1] UTC-/Fake-Clock, lokale Zeitansicht und fester Simulationsschritt ergänzt; Quality- und Android-APK-Actions erfolgreich.
+- [M1.2] Plattformübergreifenden PCG32-Generator mit deterministischen Forks, Verteilungsfunktionen und serialisierbarem Zustand ergänzt; Flutter Quality Checks erfolgreich.
+- [M1.3] Unveränderliches GameState-Snapshotmodell, JSON-Roundtrip und v1→v2-Migration ergänzt.
+- [M1.3] CI-Analysefehler im Savegame-Modell und Migrator behoben.
+- [M1.3] v1→v2-Migrationsschleife korrigiert und GameState-Formatierung an Dart 3.14 angepasst.
+
+- [M2.1] Deterministische SimClock mit festem Minuten-Tick, Restakkumulator und Chunking-Gleichheit implementiert.
+
+- [M2.2] SpeedFactor, einzelner UTC-Boost, TimeSettings und TimeController-Segmentierung mit BoostExpired-Event ergänzt.
+
+- [M2.3] CatchUpService mit 60-Tage-Cap, Boost-Segmentierung, Rückwärtsuhr-Warnung, 6-Stunden-Chunks und OfflineSummary ergänzt.

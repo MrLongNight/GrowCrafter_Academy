@@ -1,0 +1,197 @@
+name: Fetch additional CC0 audio sources
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/fetch-additional-audio.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fetch-additional-audio-sources
+  cancel-in-progress: false
+
+jobs:
+  fetch-audio:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Fetch Kenney CC0 packs from an extracted mirror
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p candidates/kenney
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/ETdoFresh/kenney.nl.git /tmp/kenney-mirror
+          git -C /tmp/kenney-mirror sparse-checkout set kenney_interfacesounds kenney_musicjingles
+          cp -a /tmp/kenney-mirror/kenney_interfacesounds candidates/kenney/
+          cp -a /tmp/kenney-mirror/kenney_musicjingles candidates/kenney/
+          test -s candidates/kenney/kenney_interfacesounds/License.txt
+          test -s candidates/kenney/kenney_musicjingles/License.txt
+          find candidates/kenney -type f -printf '%p %s bytes\\n'
+      - name: Fetch OpenGameArt CC0 packs
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p candidates/opengameart
+          curl --fail --location --retry 3 --silent --show-error \
+            https://opengameart.org/sites/default/files/water-splash-slime-sfx.zip \
+            --output candidates/opengameart/water-splash-slime-sfx.zip
+          curl --fail --location --retry 3 --silent --show-error \
+            https://opengameart.org/sites/default/files/SoundPack01.zip \
+            --output candidates/opengameart/SoundPack01.zip
+          unzip -t candidates/opengameart/water-splash-slime-sfx.zip
+          unzip -t candidates/opengameart/SoundPack01.zip
+      - name: Fetch optional Incompetech music candidates
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          mkdir -p candidates/incompetech
+          for spec in "Limit-70|Limit%2070.mp3" "Secrets-of-the-Schoolyard|Secrets%20of%20the%20Schoolyard.mp3"; do
+            name="${spec%%|*}"
+            file="${spec#*|}"
+            if curl --fail --location --retry 2 --silent --show-error \
+              "https://incompetech.com/music/royalty-free/mp3-royaltyfree/$file" \
+              --output "candidates/incompetech/$name.mp3"; then
+              ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 \
+                "candidates/incompetech/$name.mp3"
+            else
+              rm -f "candidates/incompetech/$name.mp3"
+              echo "Track download unavailable through this URL: $name"
+            fi
+          done
+      - name: Inventory archives and license files
+        shell: bash
+        run: |
+          set -euo pipefail
+          for archive in candidates/*/*.zip; do
+            echo "===== $archive ====="
+            unzip -l "$archive"
+          done
+          find candidates -type f -printf '%p %s bytes\n'
+      - name: Prepare selected review candidates
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          out=assets/audio/candidates
+          mkdir -p "$out/kenney-interface" "$out/kenney-jingles" "$out/opengameart-water" "$out/opengameart-levelup"
+          cp candidates/kenney/kenney_interfacesounds/License.txt "$out/kenney-interface/LICENSE.txt"
+          cp candidates/kenney/kenney_musicjingles/License.txt "$out/kenney-jingles/LICENSE.txt"
+          cp candidates/kenney/kenney_interfacesounds/Audio/click_001.ogg "$out/kenney-interface/kenney-click-001.ogg"
+          cp candidates/kenney/kenney_interfacesounds/Audio/confirmation_001.ogg "$out/kenney-interface/kenney-confirmation-001.ogg"
+          cp candidates/kenney/kenney_interfacesounds/Audio/error_001.ogg "$out/kenney-interface/kenney-error-001.ogg"
+          cp candidates/kenney/kenney_interfacesounds/Audio/open_001.ogg "$out/kenney-interface/kenney-open-001.ogg"
+          cp candidates/kenney/kenney_interfacesounds/Audio/switch_001.ogg "$out/kenney-interface/kenney-switch-001.ogg"
+          cp "candidates/kenney/kenney_musicjingles/Audio/Pizzicato jingles/jingles_PIZZI00.ogg" "$out/kenney-jingles/kenney-pizzicato-00.ogg"
+          cp "candidates/kenney/kenney_musicjingles/Audio/Steel jingles/jingles_STEEL00.ogg" "$out/kenney-jingles/kenney-steel-00.ogg"
+          cp "candidates/kenney/kenney_musicjingles/Audio/8-Bit jingles/jingles_NES09.ogg" "$out/kenney-jingles/kenney-8bit-nes09.ogg"
+          unzip -q candidates/opengameart/water-splash-slime-sfx.zip -d /tmp/oga-water
+          cp /tmp/oga-water/splash_01.ogg "$out/opengameart-water/oga-splash-01.ogg"
+          cp /tmp/oga-water/splash_02.ogg "$out/opengameart-water/oga-splash-02.ogg"
+          cp /tmp/oga-water/bubble_01.ogg "$out/opengameart-water/oga-bubble-01.ogg"
+          cp /tmp/oga-water/loop_water_01.ogg "$out/opengameart-water/oga-water-loop-01.ogg"
+          unzip -q candidates/opengameart/SoundPack01.zip -d /tmp/oga-levelup
+          if compgen -G "candidates/incompetech/*.mp3" > /dev/null; then
+            mkdir -p "$out/incompetech"
+            cp candidates/incompetech/*.mp3 "$out/incompetech/"
+            cat > "$out/incompetech/ATTRIBUTION.txt" <<'EOF'
+          Limit 70 Kevin MacLeod (incompetech.com)
+          Licensed under Creative Commons: By Attribution 4.0
+          https://creativecommons.org/licenses/by/4.0/
+          Source: https://incompetech.com/music/royalty-free/index.html?Search=Search&isrc=USUAN1900042
+
+          Secrets of the Schoolyard Kevin MacLeod (incompetech.com)
+          Licensed under Creative Commons: By Attribution 4.0
+          https://creativecommons.org/licenses/by/4.0/
+          Source: https://incompetech.com/music/royalty-free/index.html?Search=Search&isrc=USUAN1500013
+          EOF
+          fi
+          for name in Rise01 Rise02 Rise03 Coin01; do
+            ffmpeg -hide_banner -loglevel error -y -i "/tmp/oga-levelup/$name.aif" \
+              -af loudnorm=I=-21:TP=-2:LRA=10 -ar 44100 -c:a libvorbis -q:a 5 \
+              "$out/opengameart-levelup/oga-$name.ogg"
+          done
+          cat > "$out/README.md" <<'EOF'
+          # Additional audio review candidates
+
+          These files are NOT runtime assets. They are a small audition shortlist; none replaces an MVP sound until a human has listened and approved the mix.
+
+          ## Kenney Interface Sounds — CC0 1.0
+          Source: https://kenney.nl/assets/interface-sounds
+          Upstream license file is preserved in kenney-interface/LICENSE.txt.
+          - kenney-click-001.ogg — 0.10 s, UI click
+          - kenney-confirmation-001.ogg — 0.29 s, confirmation
+          - kenney-error-001.ogg — 0.16 s, error
+          - kenney-open-001.ogg — 0.15 s, opening
+          - kenney-switch-001.ogg — 0.62 s, switch
+
+          ## Kenney Music Jingles — CC0 1.0
+          Source: https://kenney.nl/assets/music-jingles
+          Upstream license file is preserved in kenney-jingles/LICENSE.txt.
+          - kenney-pizzicato-00.ogg — 0.49 s
+          - kenney-steel-00.ogg — 0.93 s
+          - kenney-8bit-nes09.ogg — 0.44 s
+
+          ## OpenGameArt water/splash — CC0
+          Source: https://opengameart.org/content/40-cc0-water-splash-slime-sfx
+          Author: rubberduck. Four samples selected from the 40-file pack:
+          - oga-splash-01.ogg — 1.38 s
+          - oga-splash-02.ogg — 0.72 s
+          - oga-bubble-01.ogg — 0.70 s
+          - oga-water-loop-01.ogg — 3.38 s
+
+          ## OpenGameArt level-up — CC0
+          Source: https://opengameart.org/content/level-up-power-up-coin-get-13-sounds
+          Author: wobbleboxx. AIFF sources converted to OGG Vorbis, 44.1 kHz:
+          - oga-Rise01.ogg — 1.76 s
+          - oga-Rise02.ogg — 1.60 s
+          - oga-Rise03.ogg — 1.56 s
+          - oga-Coin01.ogg — 2.55 s
+
+          ## Incompetech / Kevin MacLeod — CC BY 4.0
+          The optional MP3 candidates are included only if the direct source downloads succeed:
+          - Limit 70 — 102.65 BPM, 5:02, electric piano/synths/percussion, calm/grooving
+          - Secrets of the Schoolyard — 100 BPM, 2:58, synths/percussion, dark/mysterious
+          Required attribution text is in incompetech/ATTRIBUTION.txt. These are comparison candidates, not approved background music.
+
+          All candidates require listening, volume matching and style review before runtime use. The water pack contains splashes and loops, not a realistic watering-can pour. No candidate has been promoted into assets/audio/sfx/.
+          EOF
+          find "$out" -type f -printf '%p %s bytes\\n'
+      - name: Commit candidate shortlist to main
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/audio/candidates/
+          if git diff --cached --quiet; then
+            echo "No candidate changes."
+            exit 0
+          fi
+          git commit -m "Add additional CC0 audio review candidates"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "main moved during push; retry $attempt/5"
+            sleep $((attempt * 2))
+          done
+          exit 1
+      - name: Publish source archives for inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: growcrafter-additional-cc0-audio-sources
+          path: candidates/
+          if-no-files-found: error
+          retention-days: 14

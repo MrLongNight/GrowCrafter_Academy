@@ -1,0 +1,2 @@
+# Buttons
+Spielbuttons und Zustandsvarianten.

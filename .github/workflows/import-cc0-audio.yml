@@ -1,0 +1,53 @@
+name: Import approved CC0 game SFX
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/import-cc0-audio.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-cc0-audio
+  cancel-in-progress: false
+
+jobs:
+  import-sfx:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and extract CC0 pack
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/audio-pack assets/audio/sfx
+          curl --fail --location --silent --show-error --retry 3 \
+            https://pixelartvfx.com/sfx-library/packs/all-sfx.zip \
+            --output /tmp/audio-pack/all-sfx.zip
+          unzip -t /tmp/audio-pack/all-sfx.zip
+          unzip -p /tmp/audio-pack/all-sfx.zip LICENSE.txt > assets/audio/sfx/PIXELARTVFX-CC0-LICENSE.txt
+          unzip -p /tmp/audio-pack/all-sfx.zip README.txt > assets/audio/sfx/PIXELARTVFX-README.txt
+          for name in click confirm cancel error popup level-up menu-open lever-pull; do
+            unzip -p /tmp/audio-pack/all-sfx.zip "OGG/${name}.ogg" > "assets/audio/sfx/${name}.ogg"
+            test -s "assets/audio/sfx/${name}.ogg"
+          done
+          file assets/audio/sfx/*.ogg
+      - name: Commit selected OGG files and license
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/audio/sfx
+          if git diff --cached --quiet; then
+            echo "No audio changes to commit."
+            exit 0
+          fi
+          git commit -m "Add selected CC0 game sound effects"
+          git push origin main

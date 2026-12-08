@@ -1,0 +1,96 @@
+name: Build original GrowCrafter music
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "tools/audio/generate_growcrafter_music.py"
+      - "tools/audio/generate_growcrafter_music_variants.py"
+      - "tools/audio/music_arrangement.py"
+      - "tools/audio/test_music_arrangement.py"
+      - ".github/workflows/build-original-music.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-original-growcrafter-music
+  cancel-in-progress: false
+
+jobs:
+  build-music:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Generate original instrumental loop
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check numpy
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+          python tools/audio/generate_growcrafter_music.py
+          mkdir -p assets/audio/music
+          ffmpeg -hide_banner -loglevel error -y \
+            -i growcrafter_deep_dub_loop.wav \
+            -af loudnorm=I=-18:TP=-1.5:LRA=11 -ar 44100 \
+            -c:a libvorbis -q:a 6 \
+            assets/audio/music/growcrafter_deep_dub_loop.ogg
+          duration="$(ffprobe -v error -show_entries format=duration -of csv=p=0 assets/audio/music/growcrafter_deep_dub_loop.ogg)"
+          python -c "import sys; sys.path.insert(0, 'tools/audio'); from music_arrangement import profile_duration; d=float('$duration'); e=profile_duration('deep_dub_loop'); assert abs(d-e) <= 0.15, (d,e)"
+          stream="$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate,channels -of csv=p=0 assets/audio/music/growcrafter_deep_dub_loop.ogg)"
+          test "$stream" = "vorbis,44100,2"
+          test "$(stat -c%s assets/audio/music/growcrafter_deep_dub_loop.ogg)" -lt 20000000
+          file assets/audio/music/growcrafter_deep_dub_loop.ogg
+          rm growcrafter_deep_dub_loop.wav
+      - name: Test full-song arrangement structure
+        run: python -m unittest discover -s tools/audio -p "test_*.py" -v
+      - name: Generate and validate four additional original playtest tracks
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/audio/generate_growcrafter_music_variants.py
+          mkdir -p assets/audio/music/variants
+          for name in night_shift glass_garden soft_circuit blue_hour; do
+            ffmpeg -hide_banner -loglevel error -y \
+              -i "growcrafter_${name}.wav" \
+              -af loudnorm=I=-18:TP=-1.5:LRA=11 -ar 44100 \
+              -c:a libvorbis -q:a 6 \
+              "assets/audio/music/variants/growcrafter_${name}.ogg"
+            duration="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "assets/audio/music/variants/growcrafter_${name}.ogg")"
+            python -c "import sys; sys.path.insert(0, 'tools/audio'); from music_arrangement import profile_duration; d=float('$duration'); e=profile_duration('$name'); assert abs(d-e) <= 0.15, (d,e)"
+            stream="$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate,channels -of csv=p=0 "assets/audio/music/variants/growcrafter_${name}.ogg")"
+            test "$stream" = "vorbis,44100,2"
+            test "$(stat -c%s "assets/audio/music/variants/growcrafter_${name}.ogg")" -lt 20000000
+            sha256sum "assets/audio/music/variants/growcrafter_${name}.ogg"
+            rm "growcrafter_${name}.wav"
+          done
+      - name: Commit generated runtime music
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/audio/music/growcrafter_deep_dub_loop.ogg assets/audio/music/variants/
+          if git diff --cached --quiet; then
+            echo "No music changes to commit."
+            exit 0
+          fi
+          git commit -m "Add original procedural dub-house game music"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "main moved during push; retry $attempt/5"
+            sleep $((attempt * 2))
+          done
+          echo "Could not push after five rebase attempts."
+          exit 1

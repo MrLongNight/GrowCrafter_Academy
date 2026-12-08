@@ -1,0 +1,294 @@
+{
+  "assets": [
+    {
+      "id": "grow_tent_closed",
+      "source": "assets/source/generated/grow_tent_closed.png",
+      "mode": "single",
+      "output": "assets/sprites/equipment/growzelt_geschlossen_leer.png",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true
+    },
+    {
+      "id": "grow_tent_open",
+      "source": "assets/source/generated/grow_tent_open.png",
+      "mode": "single",
+      "output": "assets/sprites/equipment/growzelt_offen_leer.png",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true
+    },
+    {
+      "id": "plant_growth_master_sheet",
+      "source": "assets/source/generated/plant_growth_master_sheet.png",
+      "mode": "grid",
+      "rows": 1,
+      "columns": 5,
+      "names": [
+        "pflanze_phase_01",
+        "pflanze_phase_02",
+        "pflanze_phase_03",
+        "pflanze_phase_04",
+        "pflanze_phase_05"
+      ],
+      "output_dir": "assets/sprites/pflanzen",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "scale_mode": "shared"
+    },
+    {
+      "id": "game_status_icon_master_sheet",
+      "source": "assets/source/generated/game_status_icon_master_sheet.png",
+      "mode": "grid",
+      "rows": 3,
+      "columns": 4,
+      "names": [
+        "icon_wasser",
+        "icon_naehrstoffe",
+        "icon_licht",
+        "icon_temperatur",
+        "icon_luftfeuchte",
+        "icon_gesundheit",
+        "icon_stress",
+        "icon_coins",
+        "icon_pruefung",
+        "icon_tagebuch",
+        "icon_stern_voll",
+        "icon_stern_leer"
+      ],
+      "output_dir": "assets/ui/icons",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true
+    },
+    {
+      "id": "thermo_hygrometer_background_removal_test",
+      "source": "assets/source/generated/thermo_hygrometer_background_removal_test.png",
+      "mode": "single",
+      "output": "assets/sprites/equipment/thermo_hygrometer_background_removal_test.png",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "background_removal": {
+        "color": [
+          236,
+          19,
+          145
+        ],
+        "chroma_tolerance": 0.08,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35
+      }
+    },
+    {
+      "id": "led_lampe_shop",
+      "source": "assets/source/generated/equipment/led_lampe_shop.png",
+      "mode": "single",
+      "output": "assets/sprites/equipment/equip_led_lampe_shop.png",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "background_removal": {
+        "color": [
+          197,
+          47,
+          150
+        ],
+        "chroma_tolerance": 0.05,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35
+      },
+      "content_scale": 0.85
+    },
+    {
+      "id": "led_lampe_ingame_off",
+      "source": "assets/source/generated/equipment/led_lampe_ingame_off.png",
+      "mode": "single",
+      "output": "assets/sprites/equipment/equip_led_lampe_ingame_off.png",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "content_scale": 0.85,
+      "background_removal": {
+        "color": [
+          236,
+          19,
+          145
+        ],
+        "chroma_tolerance": 0.1,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35
+      }
+    },
+    {
+      "id": "led_lampe_ingame_on",
+      "source": "assets/source/generated/equipment/led_lampe_ingame_on.png",
+      "mode": "single",
+      "output": "assets/sprites/equipment/equip_led_lampe_ingame_on.png",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "content_scale": 0.85,
+      "background_removal": {
+        "color": [
+          236,
+          19,
+          145
+        ],
+        "chroma_tolerance": 0.1,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35
+      }
+    },
+    {
+      "id": "abluftventilator_shop",
+      "source": "assets/source/generated/equipment/abluftventilator_shop.png",
+      "mode": "single",
+      "output": "assets/sprites/equipment/equip_abluftventilator_shop.png",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "content_scale": 0.85,
+      "background_removal": {
+        "color": [
+          236,
+          19,
+          145
+        ],
+        "chroma_tolerance": 0.1,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35
+      },
+      "qa_note": "Regenerated without the top mounting loop to eliminate the enclosed magenta-key artifact; verify final sprite before approval."
+    },
+    {
+      "id": "aktivkohlefilter_shop",
+      "source": "assets/source/generated/equipment/aktivkohlefilter_shop.png",
+      "mode": "single",
+      "output": "assets/sprites/equipment/equip_aktivkohlefilter_shop.png",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "content_scale": 0.85,
+      "background_removal": {
+        "color": [
+          236,
+          19,
+          145
+        ],
+        "chroma_tolerance": 0.1,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35
+      }
+    },
+    {
+      "id": "umluftventilator_shop",
+      "source": "assets/source/generated/equipment/umluftventilator_shop.png",
+      "mode": "single",
+      "output": "assets/sprites/equipment/equip_umluftventilator_shop.png",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "content_scale": 0.85,
+      "background_removal": {
+        "color": [
+          236,
+          19,
+          145
+        ],
+        "chroma_tolerance": 0.1,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35
+      }
+    },
+    {
+      "id": "umluftventilator_ingame_base",
+      "source": "assets/source/generated/equipment/umluftventilator_ingame_base.png",
+      "mode": "single",
+      "output": "assets/sprites/equipment/equip_umluftventilator_ingame_base.png",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "content_scale": 0.85,
+      "background_removal": {
+        "color": [
+          236,
+          19,
+          145
+        ],
+        "chroma_tolerance": 0.1,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35
+      },
+      "min_component_area": 30,
+      "rotor_animation": {
+        "frame_count": 8,
+        "center": [
+          97,
+          127
+        ],
+        "radius": 60,
+        "names": [
+          "equip_umluftventilator_anim_01",
+          "equip_umluftventilator_anim_02",
+          "equip_umluftventilator_anim_03",
+          "equip_umluftventilator_anim_04",
+          "equip_umluftventilator_anim_05",
+          "equip_umluftventilator_anim_06",
+          "equip_umluftventilator_anim_07",
+          "equip_umluftventilator_anim_08"
+        ],
+        "output_dir": "assets/sprites/equipment/umluftventilator"
+      }
+    },
+    {
+      "id": "flexschlauch_shop",
+      "source": "assets/source/generated/equipment/flexschlauch_shop.png",
+      "mode": "single",
+      "output": "assets/sprites/equipment/equip_flexschlauch_shop.png",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "content_scale": 0.85,
+      "background_removal": {
+        "color": [
+          196,
+          45,
+          149
+        ],
+        "chroma_tolerance": 0.04,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35
+      },
+      "remove_chroma_regions": [
+        [
+          80,
+          80,
+          176,
+          176
+        ]
+      ]
+    },
+    {
+      "id": "flexschlauch_ingame",
+      "source": "assets/source/generated/equipment/flexschlauch_ingame.png",
+      "mode": "single",
+      "output": "assets/sprites/equipment/equip_flexschlauch_ingame.png",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "content_scale": 0.85,
+      "background_removal": {
+        "color": [
+          196,
+          45,
+          149
+        ],
+        "chroma_tolerance": 0.04,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35
+      }
+    }
+  ]
+}

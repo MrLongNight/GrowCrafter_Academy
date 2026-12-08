@@ -1,0 +1,203 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from PIL import Image, ImageDraw
+from process import generate_rotor_frames, normalize_shared_sprites, normalize_sprite, process_config, remove_chroma_regions, remove_magenta_background, remove_small_alpha_components, split_grid
+
+class GridSplitTests(unittest.TestCase):
+    def test_splits_row_major_and_keeps_remainder_pixels(self):
+        cells=split_grid(Image.new("RGB",(41,20),(12,34,56)),1,2)
+        self.assertEqual([c.width for c in cells],[20,21])
+        self.assertEqual(sum(c.width for c in cells),41)
+        self.assertEqual(cells[0].getpixel((0,0)),(12,34,56))
+    def test_rejects_invalid_grid(self):
+        with self.assertRaises(ValueError): split_grid(Image.new("RGB",(10,10)),0,2)
+
+class TransparencyPreservationTests(unittest.TestCase):
+    def test_opaque_background_pixels_are_preserved_by_normalizer(self):
+        image=Image.new("RGB",(20,20),(255,0,255))
+        ImageDraw.Draw(image).rectangle((5,5,14,14),fill=(40,150,70))
+        result=normalize_sprite(image,64,4)
+        self.assertEqual(result.mode,"RGBA")
+        self.assertEqual(result.getchannel("A").getbbox(),(4,4,60,60))
+        self.assertIn((255,0,255,255),set(result.getdata()))
+    def test_existing_alpha_transparency_is_preserved(self):
+        image=Image.new("RGBA",(20,20),(0,0,0,0))
+        ImageDraw.Draw(image).rectangle((5,5,14,14),fill=(40,150,70,255))
+        result=normalize_sprite(image,64,4)
+        bbox=result.getchannel("A").getbbox()
+        self.assertIsNotNone(bbox); self.assertGreater(bbox[0],0); self.assertGreater(bbox[1],0)
+        self.assertEqual(result.getpixel((0,0))[3],0)
+    def test_shared_scale_preserves_relative_sizes(self):
+        small=Image.new("RGBA",(40,40),(0,0,0,0)); large=Image.new("RGBA",(40,40),(0,0,0,0))
+        ImageDraw.Draw(small).rectangle((15,20,24,29),fill=(20,150,30,255))
+        ImageDraw.Draw(large).rectangle((10,10,29,29),fill=(20,150,30,255))
+        outputs=normalize_shared_sprites([small,large],100,10)
+        boxes=[im.getchannel("A").getbbox() for im in outputs]
+        heights=[b[3]-b[1] for b in boxes]
+        self.assertAlmostEqual(heights[1]/heights[0],2.0,delta=0.15)
+    def test_rejects_fully_transparent_sprite(self):
+        with self.assertRaises(ValueError): normalize_sprite(Image.new("RGBA",(10,10),(0,0,0,0)),64)
+    def test_content_scale_reduces_visible_sprite_without_changing_canvas(self):
+        image=Image.new("RGBA",(100,100),(0,0,0,0))
+        ImageDraw.Draw(image).rectangle((10,10,89,89),fill=(20,150,30,255))
+        normal=normalize_sprite(image,128,8)
+        reduced=normalize_sprite(image,128,8,content_scale=0.7)
+        self.assertEqual(reduced.size,(128,128))
+        normal_box=normal.getchannel("A").getbbox()
+        reduced_box=reduced.getchannel("A").getbbox()
+        self.assertLess(reduced_box[2]-reduced_box[0],normal_box[2]-normal_box[0])
+        self.assertLess(reduced_box[3]-reduced_box[1],normal_box[3]-normal_box[1])
+    def test_content_scale_rejects_invalid_values(self):
+        image=Image.new("RGBA",(10,10),(255,0,0,255))
+        for value in (0,-0.1,1.01):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                normalize_sprite(image,64,content_scale=value)
+
+
+class SmallComponentRemovalTests(unittest.TestCase):
+    def test_removes_tiny_isolated_alpha_specks_and_preserves_main_sprite(self):
+        image=Image.new("RGBA",(24,24),(0,0,0,0))
+        d=ImageDraw.Draw(image)
+        d.rectangle((7,7,16,16),fill=(45,50,55,255))
+        d.point((1,1),fill=(190,40,140,255))
+        result=remove_small_alpha_components(image,5)
+        self.assertEqual(result.getpixel((1,1))[3],0)
+        self.assertEqual(result.getpixel((10,10))[3],255)
+        self.assertEqual(result.getchannel("A").getbbox(),(7,7,17,17))
+
+    def test_rejects_removing_the_entire_sprite(self):
+        image=Image.new("RGBA",(4,4),(0,0,0,0))
+        ImageDraw.Draw(image).point((1,1),fill=(40,40,40,255))
+        with self.assertRaises(ValueError):
+            remove_small_alpha_components(image,2)
+
+
+class RotorAnimationTests(unittest.TestCase):
+    def test_rotates_only_inner_disk_and_keeps_housing_fixed(self):
+        image=Image.new("RGBA",(64,64),(0,0,0,0))
+        d=ImageDraw.Draw(image)
+        d.ellipse((6,6,58,58),fill=(35,35,40,255))
+        d.polygon([(31,11),(37,30),(32,32),(27,30)],fill=(180,180,185,255))
+        d.rectangle((57,25,62,39),fill=(55,55,60,255))
+        frames=generate_rotor_frames(image,(32,32),18,8)
+        self.assertEqual(len(frames),8)
+        self.assertTrue(all(frame.size==(64,64) for frame in frames))
+        self.assertNotEqual(list(frames[0].getdata()),list(frames[1].getdata()))
+        self.assertEqual(frames[0].getpixel((60,32)),frames[1].getpixel((60,32)))
+        self.assertEqual(frames[0].getpixel((1,1))[3],frames[1].getpixel((1,1))[3])
+
+    def test_rejects_rotor_region_outside_canvas(self):
+        image=Image.new("RGBA",(32,32),(20,20,20,255))
+        with self.assertRaises(ValueError):
+            generate_rotor_frames(image,(2,2),8,8)
+
+
+class EnclosedChromaRegionTests(unittest.TestCase):
+    def test_removes_only_key_colored_pixels_inside_configured_region(self):
+        image=Image.new("RGBA",(24,24),(0,0,0,0))
+        d=ImageDraw.Draw(image)
+        d.ellipse((3,3,21,21),fill=(196,45,149,255))
+        d.ellipse((3,3,21,21),outline=(40,40,45,255),width=4)
+        d.point((1,1),fill=(196,45,149,255))
+        result=remove_chroma_regions(image,[[7,7,17,17]],[196,45,149],0.04,35)
+        self.assertEqual(result.getpixel((12,12))[3],0)
+        self.assertEqual(result.getpixel((3,12))[3],255)
+        self.assertEqual(result.getpixel((1,1))[3],255)
+
+    def test_rejects_regions_outside_canvas(self):
+        image=Image.new("RGBA",(10,10),(0,0,0,0))
+        with self.assertRaises(ValueError):
+            remove_chroma_regions(image,[[-1,0,5,5]],[196,45,149],0.04,35)
+
+
+class ChromaKeyTests(unittest.TestCase):
+    def test_removes_magenta_background_and_connected_shadow_but_preserves_enclosed_magenta_detail(self):
+        image=Image.new("RGB",(32,24),(236,19,145))
+        d=ImageDraw.Draw(image)
+        # A dimmed version of the same pink hue, connected to the backdrop.
+        d.rectangle((2,2,10,5),fill=(90,7,55))
+        # Foreground device with an enclosed pink detail.
+        d.rectangle((12,7,25,19),fill=(55,58,62))
+        d.rectangle((17,11,19,13),fill=(236,19,145))
+        result=remove_magenta_background(image)
+        self.assertEqual(result.getpixel((0,0))[3],0)
+        self.assertEqual(result.getpixel((5,3))[3],0)
+        self.assertEqual(result.getpixel((13,8))[3],255)
+        self.assertEqual(result.getpixel((18,12))[3],255)
+
+    def test_pipeline_accepts_opaque_magenta_source_only_when_keying_is_configured(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td); source=root/"thermometer.png"
+            image=Image.new("RGB",(40,30),(236,19,145))
+            ImageDraw.Draw(image).rounded_rectangle((12,5,28,25),radius=3,fill=(60,65,70))
+            image.save(source)
+            manifest=root/"manifest.json"
+            manifest.write_text(json.dumps({"assets":[{"id":"thermometer"}]}),encoding="utf-8")
+            config=root/"config.json"
+            config.write_text(json.dumps({"assets":[{
+                "id":"thermometer","source":str(source),"mode":"single","output":str(root/"out.png"),
+                "canvas_size":64,"padding":4,"background_removal":{"color":[236,19,145],"chroma_tolerance":0.08,"edge_tolerance":0.22}
+            }]}),encoding="utf-8")
+            process_config(config,manifest,root/"qa")
+            output=Image.open(root/"out.png").convert("RGBA")
+            self.assertEqual(output.getpixel((0,0))[3],0)
+            self.assertGreater(output.getchannel("A").getbbox()[2],0)
+            # The downloaded master remains an untouched opaque source archive.
+            self.assertEqual(Image.open(source).convert("RGBA").getchannel("A").getextrema(),(255,255))
+
+class PipelineIntegrationTests(unittest.TestCase):
+    def test_opaque_source_is_rejected_before_outputs_are_written(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td); source=root/"opaque.png"; Image.new("RGB",(20,20),(255,0,255)).save(source)
+            manifest=root/"manifest.json"; manifest.write_text(json.dumps({"assets":[{"id":"sheet"}]}),encoding="utf-8")
+            config=root/"config.json"; config.write_text(json.dumps({"assets":[{"id":"sheet","source":str(source),"mode":"single","output":str(root/"out.png")}]}),encoding="utf-8")
+            with self.assertRaisesRegex(ValueError,"no transparent pixels"):
+                process_config(config,manifest,root/"qa")
+            self.assertFalse((root/"out.png").exists())
+    def test_grid_processing_creates_draft_children_from_transparent_sheet(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td); source=root/"sheet.png"
+            sheet=Image.new("RGBA",(40,20),(0,0,0,0)); d=ImageDraw.Draw(sheet)
+            d.rectangle((2,2,8,17),fill=(220,20,20,255)); d.rectangle((22,2,28,17),fill=(20,20,220,255)); sheet.save(source)
+            manifest=root/"manifest.json"
+            manifest.write_text(json.dumps({"assets":[{"id":"test_sheet","phase":"MVP","status":"draft","promptId":"p","source":"chatgpt","date":"2026-12-07"}]}),encoding="utf-8")
+            config=root/"processing.json"
+            config.write_text(json.dumps({"assets":[{"id":"test_sheet","source":str(source),"mode":"grid","rows":1,"columns":2,"names":["red","blue"],"output_dir":str(root/"sprites"),"canvas_size":64,"padding":4}]}),encoding="utf-8")
+            qa=root/"qa"; result=process_config(config,manifest,qa)
+            entries={a["id"]:a for a in json.loads(manifest.read_text(encoding="utf-8"))["assets"]}
+            self.assertEqual(len(result["outputs"]),2); self.assertTrue((root/"sprites/red.png").is_file())
+            self.assertTrue((qa/"test_sheet_contact.png").is_file())
+            self.assertEqual(entries["test_sheet"]["processing"],"cropped_and_normalized")
+            self.assertEqual(entries["red"]["status"],"draft")
+            self.assertEqual(Image.open(root/"sprites/red.png").getpixel((0,0))[3],0)
+
+
+    def test_single_asset_can_generate_eight_rotor_frames(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td); source=root/"fan.png"
+            image=Image.new("RGBA",(64,64),(0,0,0,0))
+            d=ImageDraw.Draw(image)
+            d.ellipse((8,8,56,56),fill=(35,35,40,255))
+            d.polygon([(31,10),(37,30),(32,32),(27,30)],fill=(180,180,185,255))
+            d.point((1,1),fill=(190,40,140,255))
+            image.save(source)
+            manifest=root/"manifest.json"
+            manifest.write_text(json.dumps({"assets":[{"id":"fan_base","phase":"MVP","status":"draft","promptId":"p","source":"game_asset_studio","date":"2026-12-07"}]}),encoding="utf-8")
+            names=[f"fan_anim_{i:02d}" for i in range(1,9)]
+            config=root/"processing.json"
+            config.write_text(json.dumps({"assets":[{
+                "id":"fan_base","source":str(source),"mode":"single","output":str(root/"base.png"),
+                "canvas_size":64,"padding":4,"min_component_area":5,
+                "rotor_animation":{"frame_count":8,"center":[32,32],"radius":18,"names":names,"output_dir":str(root/"frames")}
+            }]}),encoding="utf-8")
+            result=process_config(config,manifest,root/"qa")
+            entries={a["id"]:a for a in json.loads(manifest.read_text(encoding="utf-8"))["assets"]}
+            self.assertEqual(len(result["outputs"]),9)
+            self.assertEqual(len([name for name in names if (root/"frames"/f"{name}.png").is_file()]),8)
+            self.assertEqual(len([name for name in names if entries[name]["sourceId"]=="fan_base"]),8)
+            self.assertEqual(Image.open(root/"base.png").getpixel((0,0))[3],0)
+            self.assertTrue((root/"qa"/"fan_base_contact.png").is_file())
+
+if __name__=="__main__": unittest.main()

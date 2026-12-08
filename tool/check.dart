@@ -1,470 +1,438 @@
 import 'dart:convert';
 import 'dart:io';
 
-/// A single violation found by the project guardrail checks.
-class CheckIssue {
-  /// Creates a guardrail issue.
-  // ignore: unnecessary_type_name_in_constructor
-  const CheckIssue({
-    required this.code,
-    required this.file,
-    required this.line,
-    required this.message,
-  });
+final RegExp _tokenPattern = RegExp('[A-Za-z0-9_]+');
+final RegExp _directivePattern = RegExp(
+  r'''\b(import|export|part)\s+(?:of\s+)?['"]([^'"]+)['"]''',
+);
+final RegExp _randomPattern = RegExp(r'\bRandom\b');
+final RegExp _textLiteralPattern = RegExp(
+  r'''\bText\s*\(\s*(['"])(.*?)\1''',
+  multiLine: true,
+);
+final RegExp _assetNamePattern = RegExp(r'^[a-z0-9]+(_[a-z0-9]+){2,}\.png$');
 
-  /// Machine-readable category for this violation.
-  final String code;
+/// Checks architecture, localization, asset, and wording rules.
+List<String> checkProject(Directory root, {List<String>? forbiddenWords}) {
+  final violations = <String>[];
+  final words = forbiddenWords ?? _loadForbiddenWords(root, violations);
 
-  /// Repository-relative file path containing this violation.
-  final String file;
+  _checkCoreImports(root, violations);
+  _checkForbiddenIdentifiers(root, words, violations);
+  _checkHardcodedUiStrings(root, violations);
+  _checkLocalizationParity(root, violations);
+  _checkAssetNames(root, violations);
+  _checkDeclaredAssets(root, violations);
+  _checkRandomUsage(root, violations);
 
-  /// One-based line number, or 1 for path-level violations.
-  final int line;
-
-  /// Human-readable explanation.
-  final String message;
-
-  @override
-  String toString() => '$file:$line: $message';
+  violations.sort();
+  return violations;
 }
 
-/// Runs all repository guardrail checks against [root].
-List<CheckIssue> checkProject(Directory root) {
-  final checker = _ProjectChecker(root);
-  return checker.run();
-}
-
-Future<void> main() async {
-  final root = File.fromUri(Platform.script).parent.parent;
-  final issues = checkProject(root);
-  if (issues.isEmpty) {
-    stdout.writeln('Project checks passed.');
+void main() {
+  final violations = checkProject(Directory.current);
+  if (violations.isEmpty) {
+    stdout.writeln('Guardrail check passed.');
     return;
   }
 
-  for (final issue in issues) {
-    stderr.writeln('${issue.code}: $issue');
+  stderr.writeln('Guardrail check failed: ${violations.length} violation(s).');
+  for (final violation in violations) {
+    stderr.writeln('- $violation');
   }
-  stderr.writeln('${issues.length} project check(s) failed.');
   exitCode = 1;
 }
 
-class _ProjectChecker {
-  // Keep the explicit type name for consistency with the project style.
-  // ignore: unnecessary_type_name_in_constructor
-  _ProjectChecker(this.root);
-
-  final Directory root;
-  final List<CheckIssue> _issues = [];
-
-  List<CheckIssue> run() {
-    _checkCoreImports();
-    _checkForbiddenWords();
-    _checkVisibleStrings();
-    _checkArbParity();
-    _checkAssetNames();
-    _checkCoreRandomCalls();
-    return List.unmodifiable(_issues);
+List<String> _loadForbiddenWords(Directory root, List<String> violations) {
+  final file = File(_join(root, 'tool/forbidden_words.txt'));
+  if (!file.existsSync()) {
+    violations.add('tool/forbidden_words.txt: forbidden-word list is missing');
+    return const [];
   }
 
-  void _checkCoreImports() {
-    final coreDirectory = _directory('lib/core');
-    if (!coreDirectory.existsSync()) {
-      return;
+  return file
+      .readAsLinesSync()
+      .map((line) => line.trim().toLowerCase())
+      .where((line) => line.isNotEmpty && !line.startsWith('#'))
+      .toList();
+}
+
+void _checkCoreImports(Directory root, List<String> violations) {
+  final coreDirectory = Directory(_join(root, 'lib/core'));
+  for (final file in _filesIn(coreDirectory)) {
+    if (!file.path.endsWith('.dart')) {
+      continue;
     }
 
-    final restrictedImport = RegExp(
-      r'''^\s*(?:import|export|part)\s+['"](?:package:(?:flutter|flame)/|dart:(?:ui|io)['"])''',
-      multiLine: true,
-    );
-    for (final file in _dartFiles(coreDirectory)) {
-      final source = file.readAsStringSync();
-      for (final match in restrictedImport.allMatches(source)) {
-        _add(
-          'core_import',
-          file,
-          _lineAt(source, match.start),
-          'Core must not depend on Flutter, Flame, dart:ui, or dart:io.',
-        );
-      }
-    }
-  }
-
-  void _checkForbiddenWords() {
-    final listFile = _file('tool/forbidden_words.txt');
-    if (!listFile.existsSync()) {
-      _add(
-        'forbidden_list',
-        listFile,
-        1,
-        'Required forbidden-word list is missing.',
-      );
-      return;
-    }
-
-    final rules = listFile
-        .readAsLinesSync()
-        .map((line) => line.trim().toLowerCase())
-        .where((line) => line.isNotEmpty && !line.startsWith('#'))
-        .toList();
-
-    final libDirectory = _directory('lib');
-    if (libDirectory.existsSync()) {
-      for (final file in _allFiles(libDirectory)) {
-        _checkForbiddenValue(file.uri.pathSegments.last, file, 1, rules);
-        if (file.path.endsWith('.dart')) {
-          final source = file.readAsStringSync();
-          final code = _maskCommentsAndStrings(source);
-          final identifierPattern = RegExp(r'[A-Za-z_$][A-Za-z0-9_$]*');
-          for (final match in identifierPattern.allMatches(code)) {
-            _checkForbiddenValue(
-              match.group(0)!,
-              file,
-              _lineAt(source, match.start),
-              rules,
-            );
-          }
-        }
-      }
-    }
-
-    final imageDirectory = _directory('assets/images');
-    if (imageDirectory.existsSync()) {
-      for (final file in _allFiles(imageDirectory)) {
-        if (file.uri.pathSegments.contains('_source')) {
-          continue;
-        }
-        _checkForbiddenValue(file.uri.pathSegments.last, file, 1, rules);
-      }
-    }
-
-    final manifest = _file('assets/manifest.json');
-    if (manifest.existsSync()) {
-      try {
-        final decoded = jsonDecode(manifest.readAsStringSync());
-        final entries = switch (decoded) {
-          final Map<String, dynamic> value => value['assets'],
-          final List<dynamic> value => value,
-          _ => null,
-        };
-        if (entries is List<dynamic>) {
-          for (final entry in entries) {
-            if (entry is Map<String, dynamic>) {
-              final id = entry['id'];
-              if (id is String) {
-                _checkForbiddenValue(id, manifest, 1, rules);
-              }
-            }
-          }
-        }
-      } on FormatException catch (error) {
-        _add('asset_manifest', manifest, 1, 'Invalid JSON: ${error.message}');
-      }
-    }
-  }
-
-  void _checkForbiddenValue(
-    String value,
-    File file,
-    int line,
-    List<String> rules,
-  ) {
-    final words = _splitIdentifier(value);
-    final normalized = words.join(' ');
-    for (final rule in rules) {
-      final ruleWords = rule.replaceAll('*', '').split(RegExp(r'\s+'));
-      final matches = rule.endsWith('*')
-          ? words.any((word) => word.startsWith(ruleWords.first))
-          : _containsPhrase(words, ruleWords);
-      if (matches) {
-        _add(
-          'forbidden_word',
-          file,
-          line,
-          'Forbidden term "${rule.replaceAll('*', '')}" in "$normalized".',
-        );
-        return;
-      }
-    }
-  }
-
-  void _checkVisibleStrings() {
-    for (final directoryPath in ['lib/ui', 'lib/game']) {
-      final directory = _directory(directoryPath);
-      if (!directory.existsSync()) {
+    final relativePath = _relative(root, file);
+    final content = file.readAsStringSync();
+    for (final match in _directivePattern.allMatches(content)) {
+      final uri = match.group(2);
+      if (uri == null || _isAllowedCoreDirective(uri)) {
         continue;
       }
 
-      for (final file in _dartFiles(directory)) {
-        final source = file.readAsStringSync();
-        final code = _maskCommentsAndStrings(source);
-        final lines = source.split('\n');
-        final textCall = RegExp(r'\bText\s*\(');
-        final literal = RegExp(
-          r'''^(?:\s*const\s*)?\s*(?:(?:'(?:\\.|[^'\\\n])*')|(?:"(?:\\.|[^"\\\n])*"))''',
-        );
-        for (final match in textCall.allMatches(code)) {
-          final textArgument = literal.firstMatch(source.substring(match.end));
-          if (textArgument == null) {
-            continue;
-          }
-          final line = _lineAt(source, match.start);
-          final currentLine = lines[line - 1];
-          final previousLine = line > 1 ? lines[line - 2] : '';
-          final ignore = RegExp(r'//\s*l10n-ignore:\s*\S+');
-          if (!ignore.hasMatch(currentLine) && !ignore.hasMatch(previousLine)) {
-            _add(
-              'hardcoded_string',
-              file,
-              line,
-              'Text widget has a string literal; use a localized value or '
-                  '// l10n-ignore: reason.',
-            );
-          }
-        }
-      }
+      violations.add('$relativePath: forbidden Core directive "$uri"');
     }
   }
+}
 
-  void _checkArbParity() {
-    final directory = _directory('lib/l10n');
-    if (!directory.existsSync()) {
-      return;
+bool _isAllowedCoreDirective(String uri) {
+  if (uri.startsWith('dart:')) {
+    return !const {'dart:io', 'dart:ui', 'dart:html'}.contains(uri);
+  }
+  if (uri.startsWith('.') || !uri.contains(':')) {
+    return !uri.startsWith('/');
+  }
+  return uri.startsWith('package:growcrafter_academy/core/') ||
+      uri == 'package:meta' ||
+      uri.startsWith('package:meta/') ||
+      uri == 'package:collection' ||
+      uri.startsWith('package:collection/');
+}
+
+void _checkForbiddenIdentifiers(
+  Directory root,
+  List<String> forbiddenWords,
+  List<String> violations,
+) {
+  final sourceFiles = <File>[
+    ..._filesIn(Directory(_join(root, 'lib'))),
+    ..._filesIn(Directory(_join(root, 'assets'))),
+  ];
+
+  for (final file in sourceFiles) {
+    final relativePath = _relative(root, file);
+    if (relativePath.endsWith('/.gitkeep')) {
+      continue;
     }
 
-    final german = _file('lib/l10n/app_de.arb');
-    final english = _file('lib/l10n/app_en.arb');
-    if (!german.existsSync() && !english.existsSync()) {
-      return;
-    }
-    if (!german.existsSync() || !english.existsSync()) {
-      _add(
-        'arb_keys',
-        !german.existsSync() ? german : english,
-        1,
-        'Both app_de.arb and app_en.arb are required.',
+    _addForbiddenTokens(
+      relativePath,
+      relativePath,
+      forbiddenWords,
+      violations,
+      isPath: true,
+    );
+
+    final isDartSource =
+        relativePath.startsWith('lib/') && relativePath.endsWith('.dart');
+    final isAssetData =
+        relativePath.startsWith('assets/data/') &&
+        relativePath.endsWith('.json');
+    final isArb =
+        relativePath.startsWith('lib/l10n/') && relativePath.endsWith('.arb');
+
+    if (isDartSource || isAssetData) {
+      _addForbiddenTokens(
+        relativePath,
+        file.readAsStringSync(),
+        forbiddenWords,
+        violations,
       );
-      return;
-    }
-
-    try {
-      final germanKeys = _arbKeys(german);
-      final englishKeys = _arbKeys(english);
-      final missingInEnglish = germanKeys.difference(englishKeys);
-      final missingInGerman = englishKeys.difference(germanKeys);
-      for (final key in missingInEnglish) {
-        _add('arb_keys', english, 1, 'Missing translation key "$key".');
-      }
-      for (final key in missingInGerman) {
-        _add('arb_keys', german, 1, 'Missing translation key "$key".');
-      }
-    } on FormatException catch (error) {
-      _add('arb_keys', german, 1, 'Invalid ARB JSON: ${error.message}');
+    } else if (isArb) {
+      _checkArbIdentifiers(relativePath, file, forbiddenWords, violations);
     }
   }
+}
 
-  Set<String> _arbKeys(File file) {
+void _checkArbIdentifiers(
+  String relativePath,
+  File file,
+  List<String> forbiddenWords,
+  List<String> violations,
+) {
+  try {
     final decoded = jsonDecode(file.readAsStringSync());
-    if (decoded is! Map<String, dynamic>) {
-      throw const FormatException('ARB root must be a JSON object.');
-    }
-    return decoded.keys.where((key) => !key.startsWith('@')).toSet();
-  }
-
-  void _checkAssetNames() {
-    final directory = _directory('assets/images');
-    if (!directory.existsSync()) {
+    if (decoded is! Map<String, Object?>) {
+      violations.add('$relativePath: ARB root must be a JSON object');
       return;
     }
 
-    final validName = RegExp(r'^[a-z0-9]+(?:_[a-z0-9]+){2,}\.png$');
-    for (final file in _allFiles(directory)) {
-      if (file.uri.pathSegments.contains('_source') ||
-          !file.path.toLowerCase().endsWith('.png')) {
+    for (final key in decoded.keys) {
+      if (key.startsWith('@')) {
         continue;
       }
-      final name = file.uri.pathSegments.last;
-      if (name == 'app_icon.png') {
-        continue;
-      }
-      if (!validName.hasMatch(name)) {
-        _add(
-          'asset_name',
-          file,
-          1,
-          'Asset filename must follow szene_objekt_variante.png.',
-        );
-      }
+      _addForbiddenTokens(relativePath, key, forbiddenWords, violations);
+    }
+  } on FormatException {
+    violations.add('$relativePath: invalid JSON/ARB file');
+  }
+}
+
+void _addForbiddenTokens(
+  String relativePath,
+  String content,
+  List<String> forbiddenWords,
+  List<String> violations, {
+  bool isPath = false,
+}) {
+  for (final match in _tokenPattern.allMatches(content)) {
+    final token = match.group(0);
+    if (token != null && _isForbiddenToken(token, forbiddenWords)) {
+      violations.add(
+        '$relativePath: forbidden '
+        '${isPath ? 'path token' : 'identifier'} "$token"',
+      );
     }
   }
 
-  void _checkCoreRandomCalls() {
-    final coreDirectory = _directory('lib/core');
-    if (!coreDirectory.existsSync()) {
-      return;
-    }
-
-    final randomCall = RegExp(r'\bRandom\s*\(');
-    for (final file in _dartFiles(coreDirectory)) {
-      final source = file.readAsStringSync();
-      final code = _maskCommentsAndStrings(source);
-      for (final match in randomCall.allMatches(code)) {
-        _add(
-          'core_random',
-          file,
-          _lineAt(source, match.start),
-          'Use SeededRng instead of Random() in Core.',
-        );
-      }
-    }
-  }
-
-  Directory _directory(String relativePath) =>
-      Directory(_join(root.path, relativePath));
-
-  File _file(String relativePath) => File(_join(root.path, relativePath));
-
-  List<File> _dartFiles(Directory directory) =>
-      _allFiles(directory)
-          .where((file) => file.path.endsWith('.dart'))
-          .toList();
-
-  List<File> _allFiles(Directory directory) => directory
-      .listSync(recursive: true, followLinks: false)
-      .whereType<File>()
-      .toList();
-
-  void _add(String code, File file, int line, String message) {
-    final path = file.path.startsWith('${root.path}${Platform.pathSeparator}')
-        ? file.path.substring(root.path.length + 1)
-        : file.path;
-    _issues.add(
-      CheckIssue(code: code, file: path, line: line, message: message),
+  for (final word in forbiddenWords.where((entry) => entry.contains(' '))) {
+    final pattern = RegExp(
+      r'\b' + RegExp.escape(word) + r'\b',
+      caseSensitive: false,
     );
-  }
-}
-
-String _join(String first, String second) {
-  final separator = Platform.pathSeparator;
-  return '$first$separator${second.replaceAll('/', separator)}';
-}
-
-int _lineAt(String source, int offset) =>
-    '\n'.allMatches(source.substring(0, offset)).length + 1;
-
-List<String> _splitIdentifier(String value) {
-  final separated = value.replaceAllMapped(
-    RegExp('([a-z0-9])([A-Z])'),
-    (match) => '${match[1]} ${match[2]}',
-  );
-  return RegExp('[A-Za-z0-9]+')
-      .allMatches(separated)
-      .map((match) => match.group(0)!.toLowerCase())
-      .toList();
-}
-
-bool _containsPhrase(List<String> words, List<String> phrase) {
-  if (phrase.isEmpty || phrase.length > words.length) {
-    return false;
-  }
-  for (var start = 0; start <= words.length - phrase.length; start++) {
-    var matches = true;
-    for (var index = 0; index < phrase.length; index++) {
-      if (words[start + index] != phrase[index]) {
-        matches = false;
-        break;
-      }
+    if (pattern.hasMatch(content)) {
+      violations.add('$relativePath: forbidden phrase "$word"');
     }
-    if (matches) {
+  }
+}
+
+bool _isForbiddenToken(String token, List<String> forbiddenWords) {
+  final normalized = token.toLowerCase();
+  for (final entry in forbiddenWords) {
+    if (entry.contains(' ')) {
+      continue;
+    }
+    if (entry.endsWith('*')) {
+      if (normalized.startsWith(entry.substring(0, entry.length - 1))) {
+        return true;
+      }
+    } else if (normalized == entry) {
       return true;
     }
   }
   return false;
 }
 
-String _maskCommentsAndStrings(String source) =>
-    _maskNonCode(source, maskStrings: true);
-
-String _maskNonCode(String source, {required bool maskStrings}) {
-  final output = StringBuffer();
-  var index = 0;
-  var inString = false;
-  var quote = '';
-  var tripleQuoted = false;
-
-  while (index < source.length) {
-    final character = source[index];
-    if (inString) {
-      if (maskStrings && character != '\n') {
-        output.write(' ');
-      } else {
-        output.write(character);
+void _checkHardcodedUiStrings(Directory root, List<String> violations) {
+  for (final relativeDirectory in ['lib/ui', 'lib/game']) {
+    final directory = Directory(_join(root, relativeDirectory));
+    for (final file in _filesIn(directory)) {
+      if (!file.path.endsWith('.dart')) {
+        continue;
       }
-      if (character == r'\') {
-        index++;
-        if (index < source.length) {
-          output.write(
-            maskStrings && source[index] != '\n' ? ' ' : source[index],
+
+      final relativePath = _relative(root, file);
+      final content = file.readAsStringSync();
+      for (final match in _textLiteralPattern.allMatches(content)) {
+        if (!_hasL10nIgnoreBefore(content, match.start)) {
+          violations.add(
+            '$relativePath: hardcoded Text literal; '
+            'use an ARB key or add // l10n-ignore: reason',
           );
         }
-      } else if (tripleQuoted &&
-          source.startsWith('$quote$quote$quote', index)) {
-        if (maskStrings) {
-          output.write('  ');
-        } else {
-          output.write('$quote$quote');
-        }
-        index += 2;
-        inString = false;
-      } else if (!tripleQuoted && character == quote) {
-        inString = false;
       }
-      index++;
-      continue;
     }
-
-    if (source.startsWith('//', index)) {
-      while (index < source.length && source[index] != '\n') {
-        output.write(' ');
-        index++;
-      }
-      continue;
-    }
-    if (source.startsWith('/*', index)) {
-      output.write('  ');
-      index += 2;
-      while (index < source.length && !source.startsWith('*/', index)) {
-        output.write(source[index] == '\n' ? '\n' : ' ');
-        index++;
-      }
-      if (index < source.length) {
-        output.write('  ');
-        index += 2;
-      }
-      continue;
-    }
-
-    if (character == "'" || character == '"') {
-      quote = character;
-      tripleQuoted = source.startsWith('$quote$quote$quote', index);
-      inString = true;
-      if (maskStrings) {
-        output.write(' ');
-      } else {
-        output.write(character);
-      }
-      if (tripleQuoted) {
-        if (maskStrings) {
-          output.write('  ');
-        } else {
-          output.write('$quote$quote');
-        }
-        index += 2;
-      }
-    } else {
-      output.write(character);
-    }
-    index++;
   }
-  return output.toString();
+}
+
+bool _hasL10nIgnoreBefore(String content, int offset) {
+  final currentLineStart = content.lastIndexOf('\n', offset);
+  if (currentLineStart < 0) {
+    return false;
+  }
+
+  final previousLineStart = content.lastIndexOf('\n', currentLineStart - 1) + 1;
+  final previousLine = content.substring(previousLineStart, currentLineStart);
+  return previousLine.trim().startsWith('// l10n-ignore:') &&
+      previousLine.trim().length > '// l10n-ignore:'.length;
+}
+
+void _checkLocalizationParity(Directory root, List<String> violations) {
+  final german = File(_join(root, 'lib/l10n/app_de.arb'));
+  final english = File(_join(root, 'lib/l10n/app_en.arb'));
+  if (!german.existsSync() && !english.existsSync()) {
+    return;
+  }
+  if (german.existsSync() != english.existsSync()) {
+    violations.add('lib/l10n: app_de.arb and app_en.arb must both exist');
+    return;
+  }
+
+  try {
+    final germanJson = jsonDecode(german.readAsStringSync());
+    final englishJson = jsonDecode(english.readAsStringSync());
+    if (germanJson is! Map<String, Object?> ||
+        englishJson is! Map<String, Object?>) {
+      violations.add('lib/l10n: ARB roots must be JSON objects');
+      return;
+    }
+
+    final germanSet = germanJson.keys
+        .where((key) => !key.startsWith('@'))
+        .toSet();
+    final englishSet = englishJson.keys
+        .where((key) => !key.startsWith('@'))
+        .toSet();
+
+    for (final key in germanSet.difference(englishSet)) {
+      violations.add('lib/l10n/app_en.arb: missing key "$key"');
+    }
+    for (final key in englishSet.difference(germanSet)) {
+      violations.add('lib/l10n/app_de.arb: missing key "$key"');
+    }
+  } on FormatException {
+    violations.add('lib/l10n: invalid JSON/ARB file');
+  }
+}
+
+void _checkAssetNames(Directory root, List<String> violations) {
+  final assetDirectory = Directory(_join(root, 'assets'));
+  for (final file in _filesIn(assetDirectory)) {
+    final relativePath = _relative(root, file);
+    if (_isSourceAssetPath(relativePath)) {
+      continue;
+    }
+
+    final name = file.uri.pathSegments.isEmpty
+        ? file.path
+        : file.uri.pathSegments.last;
+    if (name.toLowerCase().endsWith('.png') &&
+        !_assetNamePattern.hasMatch(name)) {
+      violations.add(
+        '$relativePath: PNG asset must use at least three '
+        'snake_case components',
+      );
+    }
+  }
+}
+
+bool _isSourceAssetPath(String path) {
+  return path == 'assets/source' || path.startsWith('assets/source/');
+}
+
+void _checkDeclaredAssets(Directory root, List<String> violations) {
+  final pubspec = File(_join(root, 'pubspec.yaml'));
+  if (!pubspec.existsSync()) {
+    return;
+  }
+
+  final lines = pubspec.readAsLinesSync();
+  var flutterIndent = -1;
+  var assetsIndent = -1;
+  var assetsStart = -1;
+
+  for (var index = 0; index < lines.length; index++) {
+    final line = lines[index];
+    final trimmed = line.trim();
+    if (trimmed.isEmpty || trimmed.startsWith('#')) {
+      continue;
+    }
+    final indent = line.length - line.trimLeft().length;
+
+    if (flutterIndent < 0 &&
+        RegExp(r'^flutter:\s*(?:#.*)?$').hasMatch(trimmed)) {
+      flutterIndent = indent;
+      continue;
+    }
+    if (flutterIndent >= 0 && indent <= flutterIndent) {
+      break;
+    }
+    if (flutterIndent >= 0 && assetsIndent < 0 && trimmed == 'assets:') {
+      assetsIndent = indent;
+      assetsStart = index + 1;
+      break;
+    }
+  }
+
+  if (assetsStart < 0) {
+    return;
+  }
+
+  for (var index = assetsStart; index < lines.length; index++) {
+    final line = lines[index];
+    final trimmed = line.trim();
+    if (trimmed.isEmpty || trimmed.startsWith('#')) {
+      continue;
+    }
+    final indent = line.length - line.trimLeft().length;
+    if (indent <= assetsIndent) {
+      break;
+    }
+    if (!trimmed.startsWith('- ')) {
+      continue;
+    }
+
+    var declaredPath = trimmed.substring(2).trim();
+    declaredPath = declaredPath.replaceFirst(RegExp(r'\s+#.*$'), '');
+    final isSingleQuoted =
+        declaredPath.startsWith("'") && declaredPath.endsWith("'");
+    final isDoubleQuoted =
+        declaredPath.startsWith('"') && declaredPath.endsWith('"');
+    if (isSingleQuoted || isDoubleQuoted) {
+      declaredPath = declaredPath.substring(1, declaredPath.length - 1);
+    }
+    declaredPath = declaredPath
+        .replaceAll(r'\', '/')
+        .replaceAll(RegExp(r'/+$'), '');
+    if (declaredPath.isEmpty) {
+      continue;
+    }
+
+    final normalized = declaredPath.startsWith('./')
+        ? declaredPath.substring(2)
+        : declaredPath;
+    if (normalized == 'assets/source' ||
+        normalized.startsWith('assets/source/') ||
+        'assets/source'.startsWith('$normalized/')) {
+      violations.add(
+        'pubspec.yaml: assets/source/ must not be declared '
+        'under flutter.assets',
+      );
+    }
+
+    final declaredFile = File(_join(root, normalized));
+    final declaredDirectory = Directory(_join(root, normalized));
+    var containsTestPng = normalized.toLowerCase().endsWith('_test.png');
+    if (!containsTestPng && declaredDirectory.existsSync()) {
+      containsTestPng = _filesIn(declaredDirectory)
+          .any((file) => file.path.toLowerCase().endsWith('_test.png'));
+    }
+    if (!containsTestPng && declaredFile.existsSync()) {
+      containsTestPng = declaredFile.path.toLowerCase().endsWith('_test.png');
+    }
+    if (containsTestPng) {
+      violations.add(
+        'pubspec.yaml: *_test.png must not be declared under flutter.assets',
+      );
+    }
+  }
+}
+
+void _checkRandomUsage(Directory root, List<String> violations) {
+  final coreDirectory = Directory(_join(root, 'lib/core'));
+  for (final file in _filesIn(coreDirectory)) {
+    if (!file.path.endsWith('.dart')) {
+      continue;
+    }
+
+    if (_randomPattern.hasMatch(file.readAsStringSync())) {
+      violations.add(
+        '${_relative(root, file)}: Random and Random.secure() '
+        'are forbidden in Core; use SeededRng instead',
+      );
+    }
+  }
+}
+
+List<File> _filesIn(Directory directory) {
+  if (!directory.existsSync()) {
+    return const [];
+  }
+  return directory
+      .listSync(recursive: true, followLinks: false)
+      .whereType<File>()
+      .toList();
+}
+
+String _join(Directory root, String relativePath) {
+  return '${root.path}${Platform.pathSeparator}'
+      '${relativePath.replaceAll('/', Platform.pathSeparator)}';
+}
+
+String _relative(Directory root, File file) {
+  return file.path
+      .substring(root.path.length + 1)
+      .replaceAll(Platform.pathSeparator, '/');
 }

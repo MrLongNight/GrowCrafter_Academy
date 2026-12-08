@@ -1,0 +1,78 @@
+name: Fetch CC0 water SFX candidates
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/fetch-water-sfx.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-water:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Fetch declared CC0 water effects
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p water-sfx
+          curl --fail --location --silent --show-error --retry 3 \
+            https://uncommonear.com/a/fd-c7ba268e0d \
+            --output water-sfx/water-pouring.audio
+          curl --fail --location --silent --show-error --retry 3 \
+            https://uncommonear.com/a/fd-728880493e \
+            --output water-sfx/water-splash.audio
+          test -s water-sfx/water-pouring.audio
+          test -s water-sfx/water-splash.audio
+          file water-sfx/*
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          mkdir -p assets/audio/sfx
+          ffmpeg -hide_banner -loglevel error -y -i water-sfx/water-pouring.audio \
+            -af loudnorm=I=-21:TP=-2:LRA=10 -ar 44100 -c:a libvorbis -q:a 5 \
+            assets/audio/sfx/water-pouring.ogg
+          ffmpeg -hide_banner -loglevel error -y -i water-sfx/water-splash.audio \
+            -af loudnorm=I=-21:TP=-2:LRA=10 -ar 44100 -c:a libvorbis -q:a 5 \
+            assets/audio/sfx/water-splash.ogg
+          for f in assets/audio/sfx/water-*.ogg; do
+            stream="$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate,channels -of csv=p=0 "$f")"
+            test "$stream" = "vorbis,44100,1"
+            echo "Validated $f: $stream"
+          done
+          for f in water-sfx/*.audio; do
+            echo "Metadata for $f"
+            ffprobe -v error -show_entries format=duration,size,format_name -of default=noprint_wrappers=1 "$f"
+          done
+      - name: Publish source recordings for inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: growcrafter-cc0-water-sfx
+          path: water-sfx/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Commit converted CC0 water effects
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/audio/sfx/water-pouring.ogg assets/audio/sfx/water-splash.ogg
+          git commit -m "Add CC0 water interaction sound effects"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "main moved during push; retry $attempt/5"
+            sleep $((attempt * 2))
+          done
+          echo "Could not push after five rebase attempts."
+          exit 1
