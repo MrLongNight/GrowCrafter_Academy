@@ -23,7 +23,7 @@ The OpenGameArt pages state the license per submission. Preserve the source page
 - [Music library](https://incompetech.com/music/royalty-free/music.html) offers direct MP3 downloads.
 - Free CC BY 4.0 use requires visible, accessible attribution in the game credits; the site specifically describes a Credits screen as a common video-game placement.
 - [Music FAQ and attribution format](https://incompetech.com/music/royalty-free/faq.html).
-- Early candidates include **Limit 70** (about 103 BPM, 5:02, calm/grooving; older listing states CC BY 3.0) and **Secrets of the Schoolyard** (100 BPM, 2:58, synths/percussion, dark/mysterious, CC BY 4.0). Neither is approved or imported; the existing original procedural track is currently a closer match to the requested dub-house direction.
+- Early candidates include **Limit 70** (102.65 BPM, 5:02, electric piano/synths/percussion, calm/grooving; the current official track page gives CC BY 4.0) and **Secrets of the Schoolyard** (100 BPM, 2:58, synths/percussion, dark/mysterious, CC BY 4.0). Neither is approved or imported; the existing original procedural track is currently a closer match to the requested dub-house direction.
 
 ## Godot Asset Library
 
@@ -40,3 +40,8 @@ The official Godot documentation confirms that browsing and downloading do not r
 ## Selection rule
 
 No source archive is automatically copied into the runtime folder. Candidate assets must first be inventoried, listened to, checked for duplicate roles, converted to mobile-friendly OGG where appropriate, and documented in `docs/licenses.md`. The current runtime assets remain unchanged until a candidate is demonstrably better.
+
+
+## Download execution notes
+
+The first direct Kenney CDN request returned HTTP 403 from the GitHub-hosted runner. The acquisition workflow therefore uses a sparse checkout of an unofficial GitHub mirror for the two Kenney folders, while retaining the upstream `License.txt` files and official Kenney source-page references. This is a transport workaround, not a change of license. The OpenGameArt candidate archives are fetched from the files linked on their individual source pages.
