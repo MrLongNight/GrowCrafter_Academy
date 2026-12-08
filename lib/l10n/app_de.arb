@@ -133,5 +133,9 @@
   "game_event_save_restore_warning_invalid_order": "Die Zeitstempel des Spielstands sind widersprüchlich.",
   "@game_event_save_restore_warning_invalid_order": {
     "description": "Restore warning: last-seen precedes creation."
+  },
+  "game_event_boost_expired": "Dein Zeit-Boost ist abgelaufen. Die Simulation läuft mit deinem permanenten Faktor weiter.",
+  "@game_event_boost_expired": {
+    "description": "Notice that a temporary simulation speed boost expired."
   }
 }

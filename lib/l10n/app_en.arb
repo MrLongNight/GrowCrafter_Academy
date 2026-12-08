@@ -133,5 +133,9 @@
   "game_event_save_restore_warning_invalid_order": "The save timestamps are inconsistent.",
   "@game_event_save_restore_warning_invalid_order": {
     "description": "Restore warning: last-seen precedes creation."
+  },
+  "game_event_boost_expired": "Your time boost expired. The simulation continues at your permanent factor.",
+  "@game_event_boost_expired": {
+    "description": "Notice that a temporary simulation speed boost expired."
   }
 }
