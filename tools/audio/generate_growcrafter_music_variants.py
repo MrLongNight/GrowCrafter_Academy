@@ -8,14 +8,12 @@ from pathlib import Path
 import math
 import wave
 import numpy as np
-from music_arrangement import BAR_COUNT, BAR_SECONDS, section_at
+from music_arrangement import BAR_SECONDS, PROFILES, section_at
 
 SR = 44100
 BPM = 100.0
 BEAT = 60.0 / BPM
 BAR = BAR_SECONDS
-BARS = BAR_COUNT
-N = int(round(BAR * BARS * SR))
 OUT = Path("assets/audio/music/variants")
 OUT.mkdir(parents=True, exist_ok=True)
 
@@ -61,16 +59,18 @@ def chord_for(bar, chords, rotation):
 
 
 def render(name, seed, chords, stab_beats, kick_gain, hat_gain, motif, rotation):
+    bars = PROFILES[name]["bars"]
+    n = int(round(BAR * bars * SR))
     rng = np.random.default_rng(seed)
-    mix = np.zeros((N, 2), dtype=np.float64)
+    mix = np.zeros((n, 2), dtype=np.float64)
 
     # Soft kick: the arrangement map controls when it enters and leaves.
     length = int(.34 * SR)
     t = np.arange(length) / SR
     kick = np.sin(2 * np.pi * (47 * t + 34 * .055 * (1 - np.exp(-t / .055)))) * np.exp(-t / .112)
     kick += .075 * np.sin(2 * np.pi * 165 * t) * np.exp(-t / .010)
-    for bar in range(BARS):
-        _, kick_level, _, _, _, _ = section_at(bar)
+    for bar in range(bars):
+        _, kick_level, _, _, _, _ = section_at(bar, name)
         for beat in range(4):
             if bar in (31, 47, 63, 87, 103) and beat == 3:
                 continue
@@ -78,8 +78,8 @@ def render(name, seed, chords, stab_beats, kick_gain, hat_gain, motif, rotation)
                 kick_gain * kick_level * (1.0 if beat else .96))
 
     # Muted clap: sparse in the intro/breakdown and gradually removed at the end.
-    for bar in range(BARS):
-        _, _, _, drum_level, _, _ = section_at(bar)
+    for bar in range(bars):
+        _, _, _, drum_level, _, _ = section_at(bar, name)
         for beat in (1, 3):
             if drum_level <= 0 or (bar % 8 == 7 and beat == 3):
                 continue
@@ -95,9 +95,9 @@ def render(name, seed, chords, stab_beats, kick_gain, hat_gain, motif, rotation)
     # Dark offbeat hats, with small phrase-end omissions.
     length = int(.065 * SR)
     t = np.arange(length) / SR
-    for eighth in range(BARS * 8):
+    for eighth in range(bars * 8):
         bar = eighth // 8
-        _, _, _, drum_level, _, _ = section_at(bar)
+        _, _, _, drum_level, _, _ = section_at(bar, name)
         if eighth % 2 == 0 or drum_level == 0 or (bar % 8 == 7 and eighth % 8 == 7):
             continue
         noise = rng.normal(0, 1, length)
@@ -106,8 +106,8 @@ def render(name, seed, chords, stab_beats, kick_gain, hat_gain, motif, rotation)
             hat_gain * drum_level, position=(-.18 if eighth % 4 else .18))
 
     # Warm bass with phrase-end pickups and section-aware dynamics.
-    for bar in range(8, 112):
-        _, _, bass_level, _, _, _ = section_at(bar)
+    for bar in range(8, bars):
+        _, _, bass_level, _, _, _ = section_at(bar, name)
         root = chord_for(bar, chords, rotation)[0]
         events = [(0.0, root, .82, .19), (2.5, root + 7, .34, .085)]
         if bar % 8 in (3, 7) and bass_level > .4:
@@ -123,7 +123,7 @@ def render(name, seed, chords, stab_beats, kick_gain, hat_gain, motif, rotation)
             add(mix, int((bar + beat / 4) * BAR * SR), bass, gain * bass_level)
 
     # Slow analogue pad, with a different voicing on each phrase.
-    for start_bar in range(0, BARS, 8):
+    for start_bar in range(0, bars, 8):
         notes = chord_for(start_bar, chords, rotation)
         _, _, _, _, pad_level, _ = section_at(start_bar + 4, name)
         length = 8 * int(BAR * SR)
@@ -140,20 +140,20 @@ def render(name, seed, chords, stab_beats, kick_gain, hat_gain, motif, rotation)
         add(mix, start_bar * int(BAR * SR), stereo, .105 * pad_level)
 
     # Dub stabs change placement by section; ping-pong repeats are kept soft.
-    stabs = np.zeros((N, 2), dtype=np.float64)
-    for bar in range(BARS):
-        section, _, _, _, _, stab_level = section_at(bar)
+    stabs = np.zeros((n, 2), dtype=np.float64)
+    for bar in range(bars):
+        section, _, _, _, _, stab_level = section_at(bar, name)
         chord = chord_for(bar, chords, rotation)
         if section == "intro":
             beats = [3.5] if bar >= PROFILES[name]["beatless_intro"] and bar % 2 == 1 else []
         elif section == "outro_pad":
             beats = []
-        elif section == "breakdown":
+        elif section in ("breakdown", "breakdown_b"):
             beats = [2.75] if bar % 2 == 1 else []
         elif section == "outro":
             beats = [1.5] if bar % 2 == 0 else []
-        elif section == "bridge":
-            beats = [1.0, 3.25] if bar % 2 == 0 else [2.5]
+        elif section in ("bridge", "interlude", "texture"):
+            beats = ([1.0, 3.25] if bar % 2 == 0 else [2.5]) if section == "bridge" else ([2.75] if bar % 2 else [])
         else:
             beats = stab_beats if bar % 4 != 3 else [stab_beats[0]]
         for beat in beats:
@@ -179,9 +179,9 @@ def render(name, seed, chords, stab_beats, kick_gain, hat_gain, motif, rotation)
 
     # A quiet, track-specific melodic motif appears in later sections,
     # adding identity without turning the music into a lead-heavy dance track.
-    for bar in range(64, 104, 4):
-        section, _, _, _, _, _ = section_at(bar)
-        if section not in ("groove_b", "bridge"):
+    for bar in range(0, bars, 4):
+        section, _, _, _, _, _ = section_at(bar, name)
+        if section not in ("groove_b", "bridge", "groove_c", "reprise", "texture", "interlude"):
             continue
         for step, note in enumerate(motif):
             if step in (2, 6) and bar % 8:
@@ -214,7 +214,7 @@ def render(name, seed, chords, stab_beats, kick_gain, hat_gain, motif, rotation)
         output.setsampwidth(2)
         output.setframerate(SR)
         output.writeframes((mix * 32767).astype("<i2").tobytes())
-    print(f"{path}: {len(mix) / SR:.3f}s, {SR}Hz stereo, arranged {BARS} bars")
+    print(f"{path}: {len(mix) / SR:.3f}s, {SR}Hz stereo, arranged {bars} bars")
 
 
 if __name__ == "__main__":
