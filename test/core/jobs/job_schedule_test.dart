@@ -120,7 +120,7 @@ void main() {
       const Duration(hours: 2),
     );
 
-    expect(from.dateTime, DateTime.utc(2026, 3, 27, 0));
+    expect(from.dateTime, DateTime.utc(2026, 3, 27));
     expect(to.dateTime, DateTime.utc(2026, 3, 30, 18));
     expect(schedule.completedShifts(from, to), 2);
     expect(schedule.earnedPay(from, to), 200);

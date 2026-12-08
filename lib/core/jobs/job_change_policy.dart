@@ -1,4 +1,4 @@
-import '../config/job_config.dart';
+import 'package:growcrafter_academy/core/config/job_config.dart';
 
 /// Reason a requested job change cannot currently be completed.
 enum JobChangeBlockReason {
@@ -9,7 +9,7 @@ enum JobChangeBlockReason {
 /// Result of evaluating a job change.
 final class JobChangeDecision {
   /// Creates an immutable job-change decision.
-  const JobChangeDecision({
+  const ({
     required this.allowed,
     required this.payout,
     required this.cooldownUntilUtc,
@@ -32,7 +32,7 @@ final class JobChangeDecision {
 /// Applies the mid-shift payout and previous-job cooldown rules.
 final class JobChangePolicy {
   /// Creates a policy using the configured balancing values.
-  const JobChangePolicy();
+  const new();
 
   /// Evaluates a job change at [nowUtc].
   JobChangeDecision evaluate({

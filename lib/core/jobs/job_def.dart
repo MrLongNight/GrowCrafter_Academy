@@ -1,7 +1,7 @@
 /// Immutable definition of a recurring weekday job.
 final class JobDef {
   /// Creates a job with a local wall-clock shift and fixed pay per shift.
-  JobDef({
+  new({
     required this.id,
     required this.shiftStart,
     required this.shiftEnd,

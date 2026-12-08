@@ -1,5 +1,5 @@
-import 'job_def.dart';
-import '../time/local_time_view.dart';
+import 'package:growcrafter_academy/core/jobs/job_def.dart';
+import 'package:growcrafter_academy/core/time/local_time_view.dart';
 
 /// Whether the player is currently at home or working.
 enum PlayerAvailability {
@@ -13,7 +13,7 @@ enum PlayerAvailability {
 /// Calculates recurring weekday shifts and completed-shift pay.
 final class JobSchedule {
   /// Creates a schedule for [currentJob].
-  const JobSchedule({required this.currentJob});
+  const ({required this.currentJob});
 
   /// Current job definition.
   final JobDef currentJob;
