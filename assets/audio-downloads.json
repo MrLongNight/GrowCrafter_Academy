@@ -6,7 +6,7 @@
       "filename": "pixelartvfx-all-sfx.zip",
       "license": "CC0-1.0",
       "source_page": "https://pixelartvfx.com/free-assets/sounds/",
-      "notes": "60 synthesized game sound clips; archive is fetched for inspection only. Select and copy only MVP-relevant files into assets/audio/sfx/ after listening and technical QA."
+      "notes": "Downloaded and inspected 2026-12-08. Selected OGG files are imported into assets/audio/sfx/: click, confirm, cancel, error, popup, level-up, menu-open, lever-pull. Original CC0 license and README are stored alongside the files. Remaining clips were not copied; imported cues remain provisional until listening and in-game mix QA."
     }
   ]
 }
