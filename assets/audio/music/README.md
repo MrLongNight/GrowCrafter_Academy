@@ -1,29 +1,27 @@
 # Original GrowCrafter music
 
-`growcrafter_deep_dub_loop.ogg` is an original procedural instrumental composition generated specifically for this project.
+The five original instrumental tracks are procedural compositions generated specifically for this project. Every note, drum transient, pad, bass part and dub echo is synthesized by the repository's Python generators; no third-party samples, loops, soundfonts or external recordings are used.
 
 - Style target: chilled deep house / dub techno / slow house
 - Tempo: 100 BPM, 4/4
-- Duration: 4:48.0 (120 bars)
 - Runtime format: OGG Vorbis, 44.1 kHz, stereo; target loudness -18 LUFS / -1.5 dBTP
-- Key centre / progression: D minor, Dm9 – Bbmaj7 – Fmaj9 – Cadd9
-- Sound palette: soft four-on-the-floor kick, muted clap and hats, warm sub-bass, analogue-style pad, dub chord stabs and ping-pong delay
-- No vocals, no third-party samples, no external soundfont and no paid music service
-- Generated reproducibly by `tools/audio/generate_growcrafter_music.py`; the music workflow validates 288.0 s duration, Vorbis codec, 44.1 kHz stereo and file size under 8 MB. It encodes the runtime OGG from a temporary WAV master
+- Sound palette: restrained kick and percussion, warm sub-bass, analogue-style pads, dub chord stabs and soft delay
+- No vocals and no hard drops
+- All five tracks have their own section sequence, energy curve, chord path, dub-stab placement and melodic development
+- Track lengths intentionally vary from 6:24 to 11:12; they are not copies with a shared fixed arrangement
+- Every track opens and closes with a pad-only, beatless transition section for DJ-style crossfades. The lengths of these windows differ by track.
+- The build workflow validates each exact duration against its arrangement profile, Vorbis codec, 44.1 kHz stereo and file size under 20 MB. It encodes runtime OGGs from temporary WAV masters.
 
-The piece is a first production candidate. It still requires listening on headphones and phone speakers, musical-fit review, loudness comparison with SFX and final loop-seam QA before it is treated as approved for release.
+## Tracks and arrangements
 
-## Additional original playtest soundtrack
+| Runtime file | Duration | Distinct arrangement / character |
+|---|---:|---|
+| `growcrafter_deep_dub_loop.ogg` | 6:24 | D-minor dub palette; intro, long first groove, breakdown, extended second groove, bridge, third groove and outro |
+| `variants/growcrafter_night_shift.ogg` | 7:02 | Late-night D-minor palette; longer pad intro, two extended groove movements, breakdown, bridge and third groove |
+| `variants/growcrafter_glass_garden.ogg` | 8:00 | Brighter major-seventh harmony; texture prelude, groove, breakdown, second groove, bridge, reprise and long beatless outro |
+| `variants/growcrafter_soft_circuit.ogg` | 8:58 | Deeper minor harmony; long groove, short breakdown, second groove, interlude, third groove and extended transition outro |
+| `variants/growcrafter_blue_hour.ogg` | 11:12 | Spacious suspended harmony; long intro, multiple groove arcs, two contrasting breakdowns, bridge, reprise and final transition |
 
-Four distinct instrumental variants are generated specifically for GrowCrafter playtesting by `tools/audio/generate_growcrafter_music_variants.py`. They are not third-party downloads: every note, drum transient, pad, bass and dub echo is synthesized in the project generator; no samples, loops, soundfonts or recordings are used.
+The four variants are for playtest variety alongside the original reference track. The arrangements and durations are intentionally different so repeated testing does not play the same structure every time.
 
-All tracks share the M8.12 brief: 100 BPM, deep house / dub techno / slow house, restrained four-on-the-floor kick and percussion, warm sub-bass, dub chord stabs with ping-pong delay, analogue-style pads, no vocals and no hard drops. Each is 4:48.0 (120 bars) and is encoded as OGG Vorbis, 44.1 kHz stereo. Every arrangement begins with 8 bars (19.2 seconds) of atmospheric pad only, with no beat, bass or dub stabs; the rhythm then fades in. The final 8 bars (19.2 seconds) return to pad only, with the pad fading away at the end. This leaves clean, beatless transition windows for DJ-style crossfades between tracks. Between these windows are two developed groove sections, a breakdown and a bridge. Chord paths, dub-stab placement and a quiet melodic motif distinguish the four tracks; none is made by repeating one short section.
-
-| Runtime file | Character |
-|---|---|
-| `variants/growcrafter_night_shift.ogg` | D-minor dub palette, restrained late-night groove |
-| `variants/growcrafter_glass_garden.ogg` | Brighter major-seventh harmony, soft floating pads |
-| `variants/growcrafter_soft_circuit.ogg` | Deeper minor harmony, sparse syncopated dub stabs |
-| `variants/growcrafter_blue_hour.ogg` | Warm suspended harmony, spacious echo phrasing |
-
-The original `growcrafter_deep_dub_loop.ogg` uses the same full-song arrangement structure and remains the fifth, original reference track. All five are original project-generated compositions. The four variants are for playtest variety and still require human listening approval on phone speakers and headphones plus loop-seam and mix QA before release. The build workflow validates duration, codec, sample rate, channels and file size; technical validation is not a substitute for listening approval.
+Technical validation does not replace human listening approval. Before release, audition each track on phone speakers and headphones, check perceived loudness against SFX, and review the DJ transition windows and final fade.
