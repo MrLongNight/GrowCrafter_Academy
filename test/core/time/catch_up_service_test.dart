@@ -59,7 +59,7 @@ void main() {
     final events = <GameEvent>[];
     final now = start.add(const Duration(days: 100));
 
-    final result = await CatchUpService().run(
+    final result = await const CatchUpService().run(
       state: state,
       nowUtc: now,
       settings: TimeSettings(permanentFactor: SpeedFactor.x1),
@@ -77,7 +77,7 @@ void main() {
     final state = createState(start);
     final events = <GameEvent>[];
 
-    final result = await CatchUpService().run(
+    final result = await const CatchUpService().run(
       state: state,
       nowUtc: start.subtract(const Duration(hours: 1)),
       settings: TimeSettings(permanentFactor: SpeedFactor.x1),
@@ -102,7 +102,7 @@ void main() {
     final events = <GameEvent>[];
     var simulated = Duration.zero;
 
-    final result = await CatchUpService().run(
+    final result = await const CatchUpService().run(
       state: state,
       nowUtc: start.add(const Duration(hours: 2)),
       settings: TimeSettings(
@@ -125,7 +125,7 @@ void main() {
     final state = createState(start);
     final stopwatch = Stopwatch()..start();
 
-    final result = await CatchUpService().run(
+    final result = await const CatchUpService().run(
       state: state,
       nowUtc: start.add(const Duration(days: 30)),
       settings: TimeSettings(permanentFactor: SpeedFactor.x1),
