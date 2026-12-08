@@ -1,0 +1,12 @@
+{
+  "downloads": [
+    {
+      "id": "pixelartvfx-cc0-game-sfx-pack",
+      "url": "https://pixelartvfx.com/sfx-library/packs/all-sfx.zip",
+      "filename": "pixelartvfx-all-sfx.zip",
+      "license": "CC0-1.0",
+      "source_page": "https://pixelartvfx.com/free-assets/sounds/",
+      "notes": "60 synthesized game sound clips; archive is fetched for inspection only. Select and copy only MVP-relevant files into assets/audio/sfx/ after listening and technical QA."
+    }
+  ]
+}
