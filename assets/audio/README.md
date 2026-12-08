@@ -30,6 +30,10 @@ Sources: [Water pouring by lolamadeus](https://uncommonear.com/creators/lolamade
 
 The water-pouring recording is 12.5 seconds and should be auditioned and trimmed to the actual watering action; do not automatically play the full recording as a short one-shot. Uncommon Ear rates the water-splash recording as fair quality, so it remains a replaceable candidate.
 
+## Additional source candidates
+
+A small shortlist from Kenney and OpenGameArt is stored under [assets/audio/candidates](candidates/README.md). These files are deliberately separate from runtime SFX; they are not yet auditioned or approved. See the candidate README for file roles, durations and individual source pages.
+
 ## Review status
 
 All imported cues are candidates, not yet final mix-approved. Before wiring them into gameplay, audition on phone speakers and headphones, check perceived loudness against one another, trim only if needed, and confirm the sound character fits the game. Do not play both `click` and `menu-open` for the same UI event. Grow-room fan ambience is deliberately omitted from the MVP; background music is tracked separately in `assets/audio/music/`.
