@@ -15,14 +15,17 @@ class MusicArrangementTests(unittest.TestCase):
         self.assertAlmostEqual(DURATION_SECONDS, 288.0)
         self.assertAlmostEqual(DURATION_SECONDS, BAR_COUNT * BAR_SECONDS)
 
-    def test_intro_starts_without_rhythm_and_builds_in(self):
-        name0, kick0, bass0, drums0, _, _ = section_at(0)
-        name15, kick15, bass15, drums15, _, _ = section_at(15)
-        self.assertEqual(name0, "intro")
-        self.assertEqual((kick0, bass0, drums0), (0.0, 0.0, 0.0))
-        self.assertGreater(kick15, kick0)
-        self.assertGreater(bass15, bass0)
-        self.assertGreater(drums15, drums0)
+    def test_first_eight_bars_are_pad_only_then_rhythm_builds(self):
+        for bar in range(8):
+            name, kick, bass, drums, pad, stabs = section_at(bar)
+            self.assertEqual(name, "intro")
+            self.assertEqual((kick, bass, drums, stabs), (0.0, 0.0, 0.0, 0.0))
+            self.assertGreater(pad, 0.0)
+        _, kick_in, bass_in, drums_in, _, stabs_in = section_at(8)
+        self.assertGreater(kick_in, 0.0)
+        self.assertGreater(bass_in, 0.0)
+        self.assertGreater(drums_in, 0.0)
+        self.assertGreater(stabs_in, 0.0)
 
     def test_breakdown_is_less_dense_than_main_groove(self):
         _, kick_a, bass_a, drums_a, _, _ = section_at(24)
@@ -31,12 +34,18 @@ class MusicArrangementTests(unittest.TestCase):
         self.assertLess(drums_b, drums_a)
         self.assertLess(bass_b, bass_a)
 
-    def test_outro_fades_rhythm_away(self):
-        _, kick_start, _, drums_start, _, _ = section_at(104)
-        _, kick_end, _, drums_end, pad_end, _ = section_at(119)
-        self.assertGreater(kick_start, kick_end)
-        self.assertGreater(drums_start, drums_end)
-        self.assertGreater(pad_end, 0)
+    def test_final_eight_bars_are_pad_only_and_fade_out(self):
+        pad_levels = []
+        for bar in range(112, 120):
+            name, kick, bass, drums, pad, stabs = section_at(bar)
+            self.assertEqual(name, "outro_pad")
+            self.assertEqual((kick, bass, drums, stabs), (0.0, 0.0, 0.0, 0.0))
+            self.assertGreater(pad, 0.0)
+            pad_levels.append(pad)
+        self.assertGreater(pad_levels[0], pad_levels[-1])
+        _, kick_before, _, drums_before, _, _ = section_at(111)
+        self.assertGreater(kick_before, 0.0)
+        self.assertGreater(drums_before, 0.0)
 
 
 if __name__ == "__main__":
