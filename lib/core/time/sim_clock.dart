@@ -3,7 +3,7 @@ import 'package:growcrafter_academy/core/time/sim_time.dart';
 /// Deterministic simulation clock driven only by elapsed simulation time.
 final class SimClock {
   /// Creates a simulation clock at [initialSimTime].
-  SimClock({required DateTime initialSimTime})
+  new({required DateTime initialSimTime})
     : _simNow = initialSimTime.toUtc();
 
   DateTime _simNow;
