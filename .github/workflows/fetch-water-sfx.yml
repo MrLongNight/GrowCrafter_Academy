@@ -39,7 +39,7 @@ jobs:
             -af loudnorm=I=-21:TP=-2:LRA=10 -ar 44100 -c:a libvorbis -q:a 5 \
             assets/audio/sfx/water-pouring.ogg
           ffmpeg -hide_banner -loglevel error -y -i water-sfx/water-splash.audio \
-            -af loudnorm=I=-21:TP=-2:LRA=10 -c:a libvorbis -q:a 5 \
+            -af loudnorm=I=-21:TP=-2:LRA=10 -ar 44100 -c:a libvorbis -q:a 5 \
             assets/audio/sfx/water-splash.ogg
           for f in assets/audio/sfx/water-*.ogg; do
             stream="$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate,channels -of csv=p=0 "$f")"
