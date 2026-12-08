@@ -11,6 +11,18 @@ class GridSplitTests(unittest.TestCase):
         self.assertEqual([c.width for c in cells],[20,21])
         self.assertEqual(sum(c.width for c in cells),41)
         self.assertEqual(cells[0].getpixel((0,0)),(12,34,56))
+    def test_cell_inset_removes_grid_borders_from_each_cell(self):
+        image=Image.new("RGB",(40,40),(184,87,145))
+        draw=ImageDraw.Draw(image)
+        for top in (0,20):
+            for left in (0,20):
+                draw.rectangle((left,top,left+19,top+19),outline=(35,35,40),width=3)
+                draw.rectangle((left+7,top+7,left+12,top+12),fill=(220,180,80))
+        cells=split_grid(image,2,2,cell_inset=3)
+        self.assertEqual([cell.size for cell in cells],[(14,14)]*4)
+        self.assertTrue(all(cell.getpixel((0,0))!=(35,35,40) for cell in cells))
+        self.assertTrue(all(cell.getpixel((13,13))!=(35,35,40) for cell in cells))
+
     def test_rejects_invalid_grid(self):
         with self.assertRaises(ValueError): split_grid(Image.new("RGB",(10,10)),0,2)
 
