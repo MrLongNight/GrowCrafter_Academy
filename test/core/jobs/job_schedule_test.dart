@@ -91,7 +91,7 @@ void main() {
     expect(nightSchedule.earnedPay(from, to), 150);
   });
 
-  test('uses injected local offsets across a daylight-saving transition', () {
+  test('DST Sunday does not count as a completed work shift', () {
     final beforeShiftEnd = LocalTimeView(
       DateTime.utc(2026, 3, 29, 5),
       const Duration(hours: 1),
@@ -103,7 +103,24 @@ void main() {
 
     expect(beforeShiftEnd.dateTime, DateTime.utc(2026, 3, 29, 6));
     expect(afterShiftEnd.dateTime, DateTime.utc(2026, 3, 29, 17));
-    expect(schedule.completedShifts(beforeShiftEnd, afterShiftEnd), 1);
+    expect(schedule.completedShifts(beforeShiftEnd, afterShiftEnd), 0);
+    expect(schedule.earnedPay(beforeShiftEnd, afterShiftEnd), 0);
+  });
+
+  test('counts Friday and Monday shifts across the DST offset change', () {
+    final from = LocalTimeView(
+      DateTime.utc(2026, 3, 26, 23),
+      const Duration(hours: 1),
+    );
+    final to = LocalTimeView(
+      DateTime.utc(2026, 3, 30, 16),
+      const Duration(hours: 2),
+    );
+
+    expect(from.dateTime, DateTime.utc(2026, 3, 27, 0));
+    expect(to.dateTime, DateTime.utc(2026, 3, 30, 18));
+    expect(schedule.completedShifts(from, to), 2);
+    expect(schedule.earnedPay(from, to), 200);
   });
 
   test('rejects invalid shift definitions', () {
