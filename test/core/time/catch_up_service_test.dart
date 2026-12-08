@@ -10,51 +10,49 @@ void main() {
   final start = DateTime.utc(2026, 12, 8);
 
   GameState createState(DateTime lastSeenUtc) {
-    final json = GameState.initial(
-      nowUtc: start,
-      rng: SeededRng(7),
-    ).toJson()..['lastSeenUtc'] = lastSeenUtc.toIso8601String();
+    final json = GameState.initial(nowUtc: start, rng: SeededRng(7)).toJson()
+      ..['lastSeenUtc'] = lastSeenUtc.toIso8601String();
     return GameState.fromJson(json);
   }
 
-  OfflineSegmentResult advanceWithoutChanges(
-    GameState state,
-    Duration _,
-  ) {
+  OfflineSegmentResult advanceWithoutChanges(GameState state, Duration _) {
     return OfflineSegmentResult(state: state);
   }
 
-  test('one day offline advances the same simulation time as live ticks', () async {
-    final state = createState(start);
-    final liveClock = SimClock(initialSimTime: start);
-    final result = await CatchUpService().run(
-      state: state,
-      nowUtc: start.add(const Duration(days: 1)),
-      settings: TimeSettings(permanentFactor: SpeedFactor.x1),
-      simulateSegment: (segmentState, simElapsed) {
-        liveClock.advance(simElapsed, (_) {});
-        return OfflineSegmentResult(
-          state: segmentState,
-          phaseChanges: 1,
-          coinsEarned: 5,
-          deaths: const [PlantDeathCause.mold],
-        );
-      },
-    );
+  test(
+    'one day offline advances the same simulation time as live ticks',
+    () async {
+      final state = createState(start);
+      final liveClock = SimClock(initialSimTime: start);
+      final result = await CatchUpService().run(
+        state: state,
+        nowUtc: start.add(const Duration(days: 1)),
+        settings: TimeSettings(permanentFactor: SpeedFactor.x1),
+        simulateSegment: (segmentState, simElapsed) {
+          liveClock.advance(simElapsed, (_) {});
+          return OfflineSegmentResult(
+            state: segmentState,
+            phaseChanges: 1,
+            coinsEarned: 5,
+            deaths: const [PlantDeathCause.mold],
+          );
+        },
+      );
 
-    expect(liveClock.simNow, start.add(const Duration(days: 1)));
-    expect(result.summary.realTime, const Duration(days: 1));
-    expect(result.summary.simulatedTime, const Duration(days: 1));
-    expect(result.summary.phaseChanges, 4);
-    expect(result.summary.coinsEarned, 20);
-    expect(result.summary.deaths, [
-      PlantDeathCause.mold,
-      PlantDeathCause.mold,
-      PlantDeathCause.mold,
-      PlantDeathCause.mold,
-    ]);
-    expect(result.state.lastSeenUtc, start.add(const Duration(days: 1)));
-  });
+      expect(liveClock.simNow, start.add(const Duration(days: 1)));
+      expect(result.summary.realTime, const Duration(days: 1));
+      expect(result.summary.simulatedTime, const Duration(days: 1));
+      expect(result.summary.phaseChanges, 4);
+      expect(result.summary.coinsEarned, 20);
+      expect(result.summary.deaths, [
+        PlantDeathCause.mold,
+        PlantDeathCause.mold,
+        PlantDeathCause.mold,
+        PlantDeathCause.mold,
+      ]);
+      expect(result.state.lastSeenUtc, start.add(const Duration(days: 1)));
+    },
+  );
 
   test('caps catch-up at sixty days and emits a cap warning', () async {
     final state = createState(start);
@@ -70,10 +68,7 @@ void main() {
     );
 
     expect(result.summary.realTime, const Duration(days: 60));
-    expect(
-      result.summary.warnings,
-      [CatchUpWarningReason.catchUpCapped],
-    );
+    expect(result.summary.warnings, [CatchUpWarningReason.catchUpCapped]);
     expect(events, contains(isA<CatchUpCapped>()));
     expect(result.state.lastSeenUtc, now);
   });

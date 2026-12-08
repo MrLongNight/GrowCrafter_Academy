@@ -26,17 +26,15 @@ final class OfflineSegmentResult {
 }
 
 /// Applies one simulation chunk and returns its updated state and metrics.
-typedef OfflineSegmentSimulator =
-    OfflineSegmentResult Function(GameState state, Duration simElapsed);
+typedef OfflineSegmentSimulator = OfflineSegmentResult Function(
+  GameState state,
+  Duration simElapsed,
+);
 
 /// Result of applying offline simulation to a saved game.
 final class CatchUpResult {
   /// Creates a catch-up result.
-  const new({
-    required this.state,
-    required this.summary,
-    required this.events,
-  });
+  const new({required this.state, required this.summary, required this.events});
 
   /// Updated immutable game state.
   final GameState state;

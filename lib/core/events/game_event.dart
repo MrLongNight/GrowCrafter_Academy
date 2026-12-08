@@ -306,7 +306,6 @@ final class BoostExpired extends GameEvent {
   Map<String, Object?> get parameters => const {};
 }
 
-
 /// Emitted when the device clock is earlier than the saved timestamp.
 final class ClockMovedBackwards extends GameEvent {
   /// Creates a backwards-clock warning.
