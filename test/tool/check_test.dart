@@ -12,9 +12,9 @@ void main() {
     final words = File('${project.path}/tool/forbidden_words.txt');
     await words.parent.create(recursive: true);
     await words.writeAsString(
-      'sell*\nvend*\ndeal*\ntrade\ntraffic*\nprice per gram\n'
-      'dispensary\norder weed\ndelivery\nsmoke\nhigh\nstoner\n'
-      '420\nblunt\nbong\nGras kaufen\n',
+      'sell*\\nvend*\\ndeal*\\ntrade\\ntraffic*\\nprice per gram\\n'
+      'dispensary\\norder weed\\ndelivery\\nsmoke\\nhigh\\nstoner\\n'
+      '420\\nblunt\\nbong\\nGras kaufen\\n',
     );
   });
 
@@ -35,7 +35,7 @@ void main() {
   test('rejects Flutter and dart:io imports in Core', () async {
     await writeFile(
       'lib/core/time/clock.dart',
-      "import 'dart:io';\nclass Clock {}\n",
+      "import 'dart:io';\\nclass Clock {}\\n",
     );
 
     final violations = checkProject(project);
@@ -47,7 +47,10 @@ void main() {
   });
 
   test('rejects prohibited identifiers and asset IDs', () async {
-    await writeFile('lib/core/economy/seller.dart', 'const sellerCount = 1;\n');
+    await writeFile(
+      'lib/core/economy/seller.dart',
+      'const sellerCount = 1;\\n',
+    );
     await writeFile(
       'assets/data/catalog.json',
       '{"items":[{"id":"dealFlow"}]}',
@@ -105,65 +108,78 @@ Widget preview() => const Text('Preview');
 
     expect(
       violations,
-      contains(contains('PNG asset must match')),
+      contains(
+        contains('PNG asset must use at least three snake_case components'),
+      ),
     );
   });
 
   test('rejects Random() in Core', () async {
-    await writeFile('lib/core/sim/growth.dart', 'final random = Random();\n');
+    await writeFile(
+      'lib/core/sim/growth.dart',
+      'final random = Random();\\n',
+    );
 
     final violations = checkProject(project);
 
     expect(
       violations,
-      contains(contains('Random and Random.secure() are forbidden in Core')),
+      contains(
+        contains('Random and Random.secure() are forbidden in Core'),
+      ),
     );
   });
 
-  test('rejects disallowed package imports, exports, and parts in Core', () async {
-    await writeFile(
-      'lib/core/time/clock.dart',
-      "export 'package:flutter/widgets.dart';\n"
-      "part 'package:growcrafter_academy/ui/private.dart';\n",
-    );
+  test(
+    'rejects disallowed package imports, exports, and parts in Core',
+    () async {
+      await writeFile(
+        'lib/core/time/clock.dart',
+        "export 'package:flutter/widgets.dart';\\n"
+        "part 'package:growcrafter_academy/ui/private.dart';\\n",
+      );
 
-    final violations = checkProject(project);
+      final violations = checkProject(project);
 
-    expect(
-      violations,
-      contains(
-        contains('forbidden Core directive "package:flutter/widgets.dart"'),
-      ),
-    );
-    expect(
-      violations,
-      contains(
+      expect(
+        violations,
         contains(
-          'forbidden Core directive '
-          '"package:growcrafter_academy/ui/private.dart"',
+          contains('forbidden Core directive "package:flutter/widgets.dart"'),
         ),
-      ),
-    );
-  });
+      );
+      expect(
+        violations,
+        contains(
+          contains(
+            'forbidden Core directive '
+            '"package:growcrafter_academy/ui/private.dart"',
+          ),
+        ),
+      );
+    },
+  );
 
-  test('allows approved Core package imports and relative directives', () async {
-    await writeFile(
-      'lib/core/time/clock.dart',
-      "import 'dart:async';\n"
-      "import 'package:meta/meta.dart';\n"
-      "import 'package:collection/collection.dart';\n"
-      "import 'package:growcrafter_academy/core/time/sim_time.dart';\n"
-      "export '../shared.dart';\n"
-      "part 'clock_part.dart';\n",
-    );
+  test(
+    'allows approved Core package imports and relative directives',
+    () async {
+      await writeFile(
+        'lib/core/time/clock.dart',
+        "import 'dart:async';\\n"
+        "import 'package:meta/meta.dart';\\n"
+        "import 'package:collection/collection.dart';\\n"
+        "import 'package:growcrafter_academy/core/time/sim_time.dart';\\n"
+        "export '../shared.dart';\\n"
+        "part 'clock_part.dart';\\n",
+      );
 
-    expect(checkProject(project), isEmpty);
-  });
+      expect(checkProject(project), isEmpty);
+    },
+  );
 
   test('rejects dart:html directives in Core', () async {
     await writeFile(
       'lib/core/time/clock.dart',
-      "import 'dart:html';\n",
+      "import 'dart:html';\\n",
     );
 
     final violations = checkProject(project);
@@ -177,6 +193,10 @@ Widget preview() => const Text('Preview');
   test('checks PNG naming recursively outside assets/source', () async {
     await writeFile('assets/sprites/nested/icon.png', 'placeholder');
     await writeFile(
+      'assets/sprites/shop_item_lampe_led.png',
+      'valid name',
+    );
+    await writeFile(
       'assets/source/generated/icon.png',
       'source files are exempt',
     );
@@ -189,6 +209,10 @@ Widget preview() => const Text('Preview');
     );
     expect(
       violations,
+      isNot(contains(contains('assets/sprites/shop_item_lampe_led.png'))),
+    );
+    expect(
+      violations,
       isNot(contains(contains('assets/source/generated/icon.png'))),
     );
   });
@@ -196,13 +220,14 @@ Widget preview() => const Text('Preview');
   test('rejects Random.secure and dart:math Random in Core', () async {
     await writeFile(
       'lib/core/random/secure_rng.dart',
-      "import 'dart:math' as math;\n"
-      'final secure = math.Random.secure();\n',
+      "import 'dart:math' as math;\\n"
+      'final secure = math.Random.secure();\\n'
+      'final math.Random? typedRandom;\\n',
     );
     await writeFile(
       'lib/core/random/unseeded_rng.dart',
-      "import 'dart:math';\n"
-      'final random = Random();\n',
+      "import 'dart:math';\\n"
+      'final random = Random();\\n',
     );
 
     final violations = checkProject(project);
@@ -223,11 +248,15 @@ Widget preview() => const Text('Preview');
       'source file',
     );
     await writeFile(
+      'assets/sprites/equipment/test_image_test.png',
+      'test file',
+    );
+    await writeFile(
       'pubspec.yaml',
-      'flutter:\n'
-      '  assets:\n'
-      '    - assets/source/\n'
-      '    - assets/sprites/equipment/test_image_test.png\n',
+      'flutter:\\n'
+      '  assets:\\n'
+      '    - assets/source/\\n'
+      '    - assets/sprites/\\n',
     );
 
     final violations = checkProject(project);
