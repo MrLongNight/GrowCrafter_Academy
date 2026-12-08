@@ -3,7 +3,7 @@
 from generate_growcrafter_music_variants import render
 
 # Original D-minor / Bb-major / F-major / C progression, arranged with the
-# shared 128-bar intro, breakdown, bridge and outro structure.
+# shared 120-bar intro, breakdown, bridge and outro structure.
 render(
     "deep_dub_loop",
     20261208,
