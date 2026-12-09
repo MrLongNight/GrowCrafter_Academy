@@ -85,8 +85,10 @@ abstract final class SimBalanceHarness {
       '',
       'Generated deterministically by tool/sim_balance.dart.',
       '',
-      '| Strategy | Seeds | Completed | Death rate | Avg. days | '
-          'Avg. final health | Avg. optimal-care hours |',
+      (
+        '| Strategy | Seeds | Completed | Death rate | Avg. days | ' +
+        'Avg. final health | Avg. optimal-care hours |'
+      ),
       '|---|---:|---:|---:|---:|---:|---:|',
       ...rows,
       '',
@@ -175,20 +177,15 @@ _simulate({
         if (plant.nutrients < 35) {
           plant = plant.copyWith(nutrients: 55);
         }
-        break;
       case BalanceStrategy.neglect:
-        break;
       case BalanceStrategy.overwater:
         plant = plant.copyWith(moisture: 100);
-        break;
       case BalanceStrategy.highHumidity:
         if (plant.moisture < 40) {
           plant = plant.copyWith(moisture: 58);
         }
-        break;
       case BalanceStrategy.nutrientBurn:
         plant = plant.copyWith(moisture: 60, nutrients: 100);
-        break;
     }
     if (plant.health <= 0 || plant.rootHealth <= 0) break;
     if (plant.stage == PlantStage.ripe) break;
