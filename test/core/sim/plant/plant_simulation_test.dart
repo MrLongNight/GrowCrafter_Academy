@@ -24,10 +24,6 @@ void main() {
     ''').strains.first,
   ]).strains.first;
   final autoStrain = strain;
-  final photoperiodStrain = StrainDef.fromJson({
-    ...strain.toJson(),
-    'type': 'feminized',
-  });
 
   final climate = TentClimate.calculate(
     room: RoomClimate.at(
