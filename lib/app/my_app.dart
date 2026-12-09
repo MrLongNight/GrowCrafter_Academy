@@ -7,7 +7,6 @@ import 'package:growcrafter_academy/app/foreground_ticker.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
 import 'package:growcrafter_academy/core/sim/genetics/strain_catalog.dart';
 import 'package:growcrafter_academy/core/sim/simulation_engine.dart';
-import 'package:growcrafter_academy/core/time/clock.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/ui/home/home_screen.dart';
 import 'package:growcrafter_academy/ui/settings/settings_screen.dart';
