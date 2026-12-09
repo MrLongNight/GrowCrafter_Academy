@@ -36,9 +36,7 @@ final class RoomClimate {
         ? math.sin(
                 2 *
                     math.pi *
-                    (instant
-                            .difference(DateTime.utc(instant.year))
-                            .inDays /
+                    (instant.difference(DateTime.utc(instant.year)).inDays /
                         365.25),
               ) *
               roomSeasonalTemperatureAmplitudeCelsius
