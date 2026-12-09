@@ -23,7 +23,7 @@ void main() {
         nowUtc: start,
         rng: SeededRng(7),
       ).copyWith(time: TimeSettings(permanentFactor: factor));
-      session.applyState(initial);
+      session.currentState = initial;
       final ticker = ForegroundTicker(session: session, clock: clock);
 
       ticker.start();
