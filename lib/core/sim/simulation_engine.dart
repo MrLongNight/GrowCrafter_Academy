@@ -38,6 +38,31 @@ final class SimulationEngine {
   /// Basic equipment values used when no upgraded equipment is installed.
   final ClimateEquipmentSetup baseEquipment;
 
+  /// Serializes the deterministic configuration needed by a worker isolate.
+  Map<String, Object?> toJson() => {
+    'strains': strains.values.map((strain) => strain.toJson()).toList(),
+  };
+
+  /// Restores an engine configuration in a worker isolate.
+  factory SimulationEngine.fromJson(Map<String, Object?> json) {
+    final rawStrains = json['strains'];
+    if (rawStrains is! List) {
+      throw const FormatException('Invalid simulation engine strain config.');
+    }
+    final strains = <String, StrainDef>{};
+    for (final entry in rawStrains) {
+      if (entry is! Map) {
+        throw const FormatException('Invalid simulation engine strain entry.');
+      }
+      final strain = StrainDef.fromJson(Map<String, Object?>.from(entry));
+      if (strains.containsKey(strain.id)) {
+        throw FormatException('Duplicate simulation strain id: ${strain.id}');
+      }
+      strains[strain.id] = strain;
+    }
+    return SimulationEngine(strains: Map.unmodifiable(strains));
+  }
+
   /// Advances [state] by [simElapsed], retaining any unfinished fixed step.
   SimulationOutput advance(GameState state, Duration simElapsed) {
     final clock = SimClock.fromState(state.sim);
