@@ -1503,7 +1503,7 @@
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxfoefqe001vl708u7enocz2?i=0",
       "transferStatus": "pending_github_action",
-      "notes": "Replacement for the old magenta light-cone icon. Re-generated with a pale warm cream-yellow light beam; visual approval pending.",
+      "notes": "Replacement source with pale warm cream-yellow light beam. Processing id matches runtime asset id; visual approval pending.",
       "role": "sprite",
       "sourceFile": "assets/source/generated/courses/kurs_teil_2_icon_replacement.png",
       "processing": "background_removed_then_cropped_and_normalized"

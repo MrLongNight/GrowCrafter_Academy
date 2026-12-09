@@ -1432,7 +1432,7 @@
       }
     },
     {
-      "id": "course_lesson_2_tent_icon",
+      "id": "kurs_teil_2_icon",
       "source": "assets/source/generated/courses/kurs_teil_2_icon_replacement.png",
       "mode": "single",
       "output": "assets/sprites/courses/kurs_teil_2_icon.png",
