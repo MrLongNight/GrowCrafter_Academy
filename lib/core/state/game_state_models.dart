@@ -90,10 +90,8 @@ final class GameSettings {
 /// Immutable wallet balance and forward-compatible wallet metadata.
 final class Wallet {
   /// Creates a wallet with a non-negative coin balance.
-  new({
-    required this.coins,
-    Map<String, Object?> additionalFields = const {},
-  }) : additionalFields = freezeJsonObject(additionalFields) {
+  new({required this.coins, Map<String, Object?> additionalFields = const {}})
+    : additionalFields = freezeJsonObject(additionalFields) {
     if (coins < 0) {
       throw ArgumentError.value(coins, 'coins');
     }
