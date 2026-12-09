@@ -1,4 +1,5 @@
 import 'package:growcrafter_academy/core/config/climate_config.dart';
+import 'package:growcrafter_academy/core/sim/climate/climate_equipment.dart';
 import 'package:growcrafter_academy/core/sim/climate/room_climate.dart';
 
 /// Abstract equipment inputs for the tent climate simulation.
@@ -54,6 +55,33 @@ final class TentClimate {
 
   /// Effective air exchange after filter resistance.
   final double airExchangeEffectiveness;
+
+  /// Advances tent climate by one minute without overshooting its target.
+  static TentClimate advanceMinute({
+    required RoomClimate room,
+    required ClimateEquipmentSetup equipment,
+    required DateTime simTimeUtc,
+    required double plantTranspirationLoad,
+    TentClimate? previous,
+  }) {
+    final target = TentClimate.calculate(
+      room: room,
+      equipment: equipment.toClimateProfile(),
+      lampOn: equipment.timer.isOnAt(simTimeUtc.toUtc().hour),
+      plantTranspirationLoad: plantTranspirationLoad,
+    );
+    if (previous == null) return target;
+    return TentClimate(
+      temperatureCelsius: previous.temperatureCelsius +
+          (target.temperatureCelsius - previous.temperatureCelsius) *
+              climateSmoothingFactor,
+      relativeHumidityPercent: previous.relativeHumidityPercent +
+          (target.relativeHumidityPercent -
+                  previous.relativeHumidityPercent) *
+              climateSmoothingFactor,
+      airExchangeEffectiveness: target.airExchangeEffectiveness,
+    );
+  }
 
   /// Calculates tent climate from the room and equipment profile.
   factory TentClimate.calculate({
