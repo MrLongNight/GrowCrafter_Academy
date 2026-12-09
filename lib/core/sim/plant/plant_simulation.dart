@@ -174,6 +174,7 @@ final class PlantSimulation {
         temperature: climate.temperatureCelsius,
         humidity: climate.relativeHumidityPercent,
         lightFactor: lightFactor,
+        lightOn: lightOn,
         mold: moldDetected,
         germinationFailed: germinationFailed,
       );
@@ -266,6 +267,7 @@ List<String> _contributingFactors({
   required double temperature,
   required double humidity,
   required double lightFactor,
+  required bool lightOn,
   required bool mold,
   required bool germinationFailed,
 }) {
@@ -288,7 +290,10 @@ List<String> _contributingFactors({
   if (humidity > plantHighHumidityStressPercent) {
     factors.add('highHumidity');
   }
-  if (lightFactor > 1.5) factors.add('lightTooClose');
+  if (lightOn && lightFactor < plantLowLightStressFactor) {
+    factors.add('lightInsufficient');
+  }
+  if (lightFactor > plantHighLightStressFactor) factors.add('lightTooClose');
   return List<String>.unmodifiable(factors);
 }
 
