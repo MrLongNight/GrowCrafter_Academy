@@ -17,6 +17,7 @@ final class AppLifecycleService with WidgetsBindingObserver {
     required this.ticker,
     this.catchUpService = const CatchUpService(),
     this.onEvent,
+    this.saveState,
   });
 
   /// Current game session.
@@ -33,6 +34,9 @@ final class AppLifecycleService with WidgetsBindingObserver {
 
   /// Receives lifecycle and catch-up events.
   final void Function(GameEvent event)? onEvent;
+
+  /// Optional persistence seam for deterministic lifecycle tests.
+  final Future<void> Function(GameState state)? saveState;
 
   bool _attached = false;
   bool _catchUpRunning = false;
@@ -77,7 +81,7 @@ final class AppLifecycleService with WidgetsBindingObserver {
         for (final event in result.events) {
           onEvent?.call(event);
         }
-        await session.saveImmediately(result.state);
+        await _save(result.state);
       }
     } finally {
       _catchUpRunning = false;
@@ -95,9 +99,18 @@ final class AppLifecycleService with WidgetsBindingObserver {
       if (current == null) return;
       final updated = current.copyWith(lastSeenUtc: clock.nowUtc());
       session.applyState(updated);
-      await session.saveImmediately(updated);
+      await _save(updated);
     } finally {
       _pauseRunning = false;
+    }
+  }
+
+  Future<void> _save(GameState state) async {
+    final persist = saveState;
+    if (persist == null) {
+      await session.saveImmediately(state);
+    } else {
+      await persist(state);
     }
   }
 
