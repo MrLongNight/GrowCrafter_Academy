@@ -322,15 +322,15 @@ def process_config(config_path: Path, manifest_path: Path, qa_dir: Path, only_id
     for spec in specs:
         source=Path(spec["source"])
         with Image.open(source) as im: master=im.convert("RGBA")
-        if spec.get("background_removal"):
-            master=remove_magenta_background(master, spec["background_removal"])
-        if spec.get("min_component_area"):
-            master=remove_small_alpha_components(master, int(spec["min_component_area"]))
         parent=by_id.get(spec["id"])
         if parent is None: raise ValueError(f"Manifest is missing source asset id: {spec['id']}")
         size,padding=int(spec.get("canvas_size",256)),int(spec.get("padding",16))
         trim=bool(spec.get("trim",True)); output_entries=[]
         if spec["mode"]=="single":
+            if spec.get("background_removal"):
+                master=remove_magenta_background(master, spec["background_removal"])
+            if spec.get("min_component_area"):
+                master=remove_small_alpha_components(master, int(spec["min_component_area"]))
             sprite=normalize_sprite(master,size,padding,trim,float(spec.get("content_scale",1.0)))
             if spec.get("remove_chroma_regions"):
                 key=spec.get("background_removal",{})
@@ -380,6 +380,10 @@ def process_config(config_path: Path, manifest_path: Path, qa_dir: Path, only_id
                 int(spec.get("cell_inset", 0)),
             )
             if len(cells)!=len(names): raise ValueError(f"{spec['id']}: grid cells={len(cells)}, names={len(names)}")
+            if spec.get("background_removal"):
+                cells=[remove_magenta_background(cell, spec["background_removal"]) for cell in cells]
+            if spec.get("min_component_area"):
+                cells=[remove_small_alpha_components(cell, int(spec["min_component_area"])) for cell in cells]
             sprites=normalize_shared_sprites(cells,size,padding) if spec.get("scale_mode")=="shared" else [normalize_sprite(c,size,padding,trim) for c in cells]
             derived=[]
             for name,sprite in zip(names,sprites):
