@@ -52,9 +52,9 @@ void main() {
     expect(find.byTooltip('Settings'), findsOneWidget);
   });
 
-  testWidgets('home and settings stay constrained in landscape and split view', (
-    tester,
-  ) async {
+  testWidgets(
+    'home and settings stay constrained in landscape and split view',
+    (tester) async {
     tester.view.physicalSize = const Size(1920, 1080);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
@@ -79,8 +79,9 @@ void main() {
 
     tester.view.physicalSize = const Size(520, 800);
     await tester.pumpAndSettle();
-    expect(tester.takeException(), isNull);
-  });
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   test(
     'generates German and English plural messages with placeholders',
