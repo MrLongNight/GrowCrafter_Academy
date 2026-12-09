@@ -2,7 +2,16 @@ import 'package:growcrafter_academy/core/events/game_event.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
 
 /// Result state of a player action.
-enum ActionStatus { success, duplicate, rejected }
+enum ActionStatus {
+  /// Action changed the game state.
+  success,
+
+  /// Action identifier was already applied.
+  duplicate,
+
+  /// Action was rejected without changing the state.
+  rejected,
+}
 
 /// Stable failure reasons returned by the simulation core.
 enum ActionFailure {
