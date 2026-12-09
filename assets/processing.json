@@ -904,6 +904,86 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35
       }
+    },
+    {
+      "id": "nutrient_growth_bottle_shop",
+      "source": "assets/source/generated/equipment/nutrient_growth_bottle_shop.png",
+      "mode": "single",
+      "output": "assets/sprites/equipment/equip_nutrient_growth_bottle_shop.png",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "content_scale": 0.85,
+      "background_removal": {
+        "color": [
+          255,
+          0,
+          255
+        ],
+        "chroma_tolerance": 0.06,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35
+      }
+    },
+    {
+      "id": "nutrient_bloom_bottle_shop",
+      "source": "assets/source/generated/equipment/nutrient_bloom_bottle_shop.png",
+      "mode": "single",
+      "output": "assets/sprites/equipment/equip_nutrient_bloom_bottle_shop.png",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "content_scale": 0.85,
+      "background_removal": {
+        "color": [
+          255,
+          0,
+          255
+        ],
+        "chroma_tolerance": 0.06,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35
+      }
+    },
+    {
+      "id": "storage_jar_shop",
+      "source": "assets/source/generated/equipment/storage_jar_shop.png",
+      "mode": "single",
+      "output": "assets/sprites/equipment/equip_storage_jar_shop.png",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "content_scale": 0.85,
+      "background_removal": {
+        "color": [
+          255,
+          0,
+          255
+        ],
+        "chroma_tolerance": 0.06,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35
+      }
+    },
+    {
+      "id": "digital_scale_shop",
+      "source": "assets/source/generated/equipment/digital_scale_shop.png",
+      "mode": "single",
+      "output": "assets/sprites/equipment/equip_digital_scale_shop.png",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "content_scale": 0.85,
+      "background_removal": {
+        "color": [
+          255,
+          0,
+          255
+        ],
+        "chroma_tolerance": 0.06,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35
+      }
     }
   ]
 }

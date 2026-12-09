@@ -196,6 +196,26 @@
       "id": "drying_net_shop",
       "url": "https://nebulacafe.studio/api/image/cmxfm3ril002llc08hmhyfrg9?i=0&download=1",
       "path": "assets/source/generated/equipment/drying_net_shop.png"
+    },
+    {
+      "id": "nutrient_growth_bottle_shop",
+      "url": "https://nebulacafe.studio/api/image/cmxfmi53w002vlc08tv7wv7hw?i=0&download=1",
+      "path": "assets/source/generated/equipment/nutrient_growth_bottle_shop.png"
+    },
+    {
+      "id": "nutrient_bloom_bottle_shop",
+      "url": "https://nebulacafe.studio/api/image/cmxfmibjf002xlc08dsmxtvw1?i=0&download=1",
+      "path": "assets/source/generated/equipment/nutrient_bloom_bottle_shop.png"
+    },
+    {
+      "id": "storage_jar_shop",
+      "url": "https://nebulacafe.studio/api/image/cmxfmiiej002zlc08f8ts4x1d?i=0&download=1",
+      "path": "assets/source/generated/equipment/storage_jar_shop.png"
+    },
+    {
+      "id": "digital_scale_shop",
+      "url": "https://nebulacafe.studio/api/image/cmxfmip320031lc08dfca1w17?i=0&download=1",
+      "path": "assets/source/generated/equipment/digital_scale_shop.png"
     }
   ],
   "processing": "assets/processing.json"
