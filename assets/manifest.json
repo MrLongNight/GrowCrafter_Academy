@@ -1856,6 +1856,19 @@
       "sourceId": "plant_harvest_assets_master_sheet",
       "sourceFile": "assets/source/generated/pflanzen/plant_harvest_assets_master_sheet.png",
       "processing": "cropped_and_normalized_from_master_sheet"
+    },
+    {
+      "id": "plant_growth_blue_key_test",
+      "file": "assets/source/generated/pflanzen/plant_growth_blue_test.png",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxg34q9w0033gw08wd0lfgdc",
+      "source": "game_asset_studio",
+      "date": "2026-12-09",
+      "sourceUrl": "https://nebulacafe.studio/api/image/cmxg34q9w0033gw08wd0lfgdc?i=0",
+      "role": "qa_test_only",
+      "transferStatus": "pending",
+      "notes": "Isolated real-image test of blue RGB(0,70,255) background removal. Not an approved game asset. Keep out of gameplay until full visual QA."
     }
   ],
   "rejected": [

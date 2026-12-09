@@ -276,6 +276,11 @@
       "id": "plant_harvest_assets_master_sheet",
       "url": "https://nebulacafe.studio/api/image/cmxfwnwv70001k708f0q6vrx3?i=0&download=1",
       "path": "assets/source/generated/pflanzen/plant_harvest_assets_master_sheet.png"
+    },
+    {
+      "id": "plant_growth_blue_key_test",
+      "url": "https://nebulacafe.studio/api/image/cmxg34q9w0033gw08wd0lfgdc?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/plant_growth_blue_test.png"
     }
   ],
   "processing": "assets/processing.json"

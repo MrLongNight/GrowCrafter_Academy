@@ -1525,6 +1525,28 @@
           828
         ]
       ]
+    },
+    {
+      "id": "plant_growth_blue_key_test",
+      "source": "assets/source/generated/pflanzen/plant_growth_blue_test.png",
+      "mode": "single",
+      "output": "build/asset-qa/plant_growth_blue_test_processed.png",
+      "canvas_size": 1024,
+      "padding": 0,
+      "trim": false,
+      "background_removal": {
+        "color": [
+          0,
+          70,
+          255
+        ],
+        "chroma_tolerance": 0.08,
+        "edge_tolerance": 0.45,
+        "min_brightness": 35,
+        "min_removed_fraction": 0.025,
+        "max_residual_edge_fraction": 0.025,
+        "remove_interior_key": true
+      }
     }
   ]
 }

@@ -529,4 +529,41 @@ class PipelineIntegrationTests(unittest.TestCase):
             self.assertEqual(Image.open(root/"base.png").getpixel((0,0))[3],0)
             self.assertTrue((root/"qa"/"fan_base_contact.png").is_file())
 
+
+    def test_blue_chroma_key_removes_enclosed_background_and_preserves_plant_colors(self):
+        key = (0, 70, 255)
+        image = Image.new("RGBA", (64, 64), (*key, 255))
+        draw = ImageDraw.Draw(image)
+        outline = (59, 42, 32, 255)
+        green = (95, 174, 75, 255)
+
+        # Plant stem and leaves in the project palette.
+        draw.line((32, 56, 32, 8), fill=outline, width=5)
+        draw.ellipse((17, 12, 27, 22), fill=green)
+        draw.ellipse((37, 12, 47, 22), fill=green)
+
+        # A closed outline creates a blue pocket that edge-only removal misses.
+        draw.rectangle((18, 30, 46, 48), outline=outline, width=3)
+
+        result = remove_magenta_background(
+            image,
+            {
+                "color": list(key),
+                "chroma_tolerance": 0.08,
+                "edge_tolerance": 0.45,
+                "min_brightness": 35,
+                "min_removed_fraction": 0.025,
+                "max_residual_edge_fraction": 0.025,
+                "remove_interior_key": True,
+            },
+        )
+
+        self.assertEqual(result.getpixel((0, 0))[3], 0)
+        self.assertEqual(result.getpixel((32, 54))[3], 255)
+        self.assertEqual(result.getpixel((22, 16))[3], 255)
+        self.assertEqual(result.getpixel((30, 38))[3], 0)
+        self.assertFalse(
+            any(pixel[:3] == key and pixel[3] > 0 for pixel in result.getdata())
+        )
+
 if __name__=="__main__": unittest.main()
