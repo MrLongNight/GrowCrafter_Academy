@@ -1974,7 +1974,9 @@
       "transferStatus": "in_repo",
       "file": "assets/sprites/pflanzen/pflanze_topf_kunststoff_klein_erde.png",
       "notes": "Extracted from master sheet topf_kunststoff_klein_medien_master_v1; pending visual QA.",
-      "sourceFile": "assets/source/generated/pflanzen/topf_kunststoff_klein_medien_master_v1.png"
+      "sourceFile": "assets/source/generated/pflanzen/topf_kunststoff_klein_medien_master_v1.png",
+      "role": "sprite",
+      "processing": "background_removed_then_cropped_and_normalized"
     },
     {
       "id": "pflanze_topf_kunststoff_klein_kokos",
@@ -1987,7 +1989,9 @@
       "transferStatus": "in_repo",
       "file": "assets/sprites/pflanzen/pflanze_topf_kunststoff_klein_kokos.png",
       "notes": "Extracted from master sheet topf_kunststoff_klein_medien_master_v1; pending visual QA.",
-      "sourceFile": "assets/source/generated/pflanzen/topf_kunststoff_klein_medien_master_v1.png"
+      "sourceFile": "assets/source/generated/pflanzen/topf_kunststoff_klein_medien_master_v1.png",
+      "role": "sprite",
+      "processing": "background_removed_then_cropped_and_normalized"
     },
     {
       "id": "pflanze_topf_kunststoff_klein_tonkugeln",
@@ -2000,7 +2004,9 @@
       "transferStatus": "in_repo",
       "file": "assets/sprites/pflanzen/pflanze_topf_kunststoff_klein_tonkugeln.png",
       "notes": "Extracted from master sheet topf_kunststoff_klein_medien_master_v1; pending visual QA.",
-      "sourceFile": "assets/source/generated/pflanzen/topf_kunststoff_klein_medien_master_v1.png"
+      "sourceFile": "assets/source/generated/pflanzen/topf_kunststoff_klein_medien_master_v1.png",
+      "role": "sprite",
+      "processing": "background_removed_then_cropped_and_normalized"
     },
     {
       "id": "pflanze_topf_kunststoff_klein_perlit_erde",
@@ -2013,7 +2019,9 @@
       "transferStatus": "in_repo",
       "file": "assets/sprites/pflanzen/pflanze_topf_kunststoff_klein_perlit_erde.png",
       "notes": "Extracted from master sheet topf_kunststoff_klein_medien_master_v1; pending visual QA.",
-      "sourceFile": "assets/source/generated/pflanzen/topf_kunststoff_klein_medien_master_v1.png"
+      "sourceFile": "assets/source/generated/pflanzen/topf_kunststoff_klein_medien_master_v1.png",
+      "role": "sprite",
+      "processing": "background_removed_then_cropped_and_normalized"
     },
     {
       "id": "pflanze_topf_kunststoff_gross_erde",
@@ -2026,7 +2034,9 @@
       "transferStatus": "in_repo",
       "file": "assets/sprites/pflanzen/pflanze_topf_kunststoff_gross_erde.png",
       "notes": "Extracted from master sheet topf_kunststoff_gross_medien_master_v1; pending visual QA.",
-      "sourceFile": "assets/source/generated/pflanzen/topf_kunststoff_gross_medien_master_v1.png"
+      "sourceFile": "assets/source/generated/pflanzen/topf_kunststoff_gross_medien_master_v1.png",
+      "role": "sprite",
+      "processing": "background_removed_then_cropped_and_normalized"
     },
     {
       "id": "pflanze_topf_kunststoff_gross_kokos",
@@ -2039,7 +2049,9 @@
       "transferStatus": "in_repo",
       "file": "assets/sprites/pflanzen/pflanze_topf_kunststoff_gross_kokos.png",
       "notes": "Extracted from master sheet topf_kunststoff_gross_medien_master_v1; pending visual QA.",
-      "sourceFile": "assets/source/generated/pflanzen/topf_kunststoff_gross_medien_master_v1.png"
+      "sourceFile": "assets/source/generated/pflanzen/topf_kunststoff_gross_medien_master_v1.png",
+      "role": "sprite",
+      "processing": "background_removed_then_cropped_and_normalized"
     },
     {
       "id": "pflanze_topf_kunststoff_gross_tonkugeln",
@@ -2052,7 +2064,9 @@
       "transferStatus": "in_repo",
       "file": "assets/sprites/pflanzen/pflanze_topf_kunststoff_gross_tonkugeln.png",
       "notes": "Extracted from master sheet topf_kunststoff_gross_medien_master_v1; pending visual QA.",
-      "sourceFile": "assets/source/generated/pflanzen/topf_kunststoff_gross_medien_master_v1.png"
+      "sourceFile": "assets/source/generated/pflanzen/topf_kunststoff_gross_medien_master_v1.png",
+      "role": "sprite",
+      "processing": "background_removed_then_cropped_and_normalized"
     },
     {
       "id": "pflanze_topf_kunststoff_gross_perlit_erde",
@@ -2065,7 +2079,9 @@
       "transferStatus": "in_repo",
       "file": "assets/sprites/pflanzen/pflanze_topf_kunststoff_gross_perlit_erde.png",
       "notes": "Extracted from master sheet topf_kunststoff_gross_medien_master_v1; pending visual QA.",
-      "sourceFile": "assets/source/generated/pflanzen/topf_kunststoff_gross_medien_master_v1.png"
+      "sourceFile": "assets/source/generated/pflanzen/topf_kunststoff_gross_medien_master_v1.png",
+      "role": "sprite",
+      "processing": "background_removed_then_cropped_and_normalized"
     },
     {
       "id": "pflanze_topf_stoff_klein_erde",
@@ -2078,7 +2094,9 @@
       "transferStatus": "in_repo",
       "file": "assets/sprites/pflanzen/pflanze_topf_stoff_klein_erde.png",
       "notes": "Extracted from master sheet topf_stoff_klein_medien_master_v1; pending visual QA.",
-      "sourceFile": "assets/source/generated/pflanzen/topf_stoff_klein_medien_master_v1.png"
+      "sourceFile": "assets/source/generated/pflanzen/topf_stoff_klein_medien_master_v1.png",
+      "role": "sprite",
+      "processing": "background_removed_then_cropped_and_normalized"
     },
     {
       "id": "pflanze_topf_stoff_klein_kokos",
@@ -2091,7 +2109,9 @@
       "transferStatus": "in_repo",
       "file": "assets/sprites/pflanzen/pflanze_topf_stoff_klein_kokos.png",
       "notes": "Extracted from master sheet topf_stoff_klein_medien_master_v1; pending visual QA.",
-      "sourceFile": "assets/source/generated/pflanzen/topf_stoff_klein_medien_master_v1.png"
+      "sourceFile": "assets/source/generated/pflanzen/topf_stoff_klein_medien_master_v1.png",
+      "role": "sprite",
+      "processing": "background_removed_then_cropped_and_normalized"
     },
     {
       "id": "pflanze_topf_stoff_klein_tonkugeln",
@@ -2104,7 +2124,9 @@
       "transferStatus": "in_repo",
       "file": "assets/sprites/pflanzen/pflanze_topf_stoff_klein_tonkugeln.png",
       "notes": "Extracted from master sheet topf_stoff_klein_medien_master_v1; pending visual QA.",
-      "sourceFile": "assets/source/generated/pflanzen/topf_stoff_klein_medien_master_v1.png"
+      "sourceFile": "assets/source/generated/pflanzen/topf_stoff_klein_medien_master_v1.png",
+      "role": "sprite",
+      "processing": "background_removed_then_cropped_and_normalized"
     },
     {
       "id": "pflanze_topf_stoff_klein_perlit_erde",
@@ -2117,7 +2139,9 @@
       "transferStatus": "in_repo",
       "file": "assets/sprites/pflanzen/pflanze_topf_stoff_klein_perlit_erde.png",
       "notes": "Extracted from master sheet topf_stoff_klein_medien_master_v1; pending visual QA.",
-      "sourceFile": "assets/source/generated/pflanzen/topf_stoff_klein_medien_master_v1.png"
+      "sourceFile": "assets/source/generated/pflanzen/topf_stoff_klein_medien_master_v1.png",
+      "role": "sprite",
+      "processing": "background_removed_then_cropped_and_normalized"
     },
     {
       "id": "pflanze_topf_stoff_gross_erde",
@@ -2130,7 +2154,9 @@
       "transferStatus": "in_repo",
       "file": "assets/sprites/pflanzen/pflanze_topf_stoff_gross_erde.png",
       "notes": "Extracted from master sheet topf_stoff_gross_medien_master_v1; pending visual QA.",
-      "sourceFile": "assets/source/generated/pflanzen/topf_stoff_gross_medien_master_v1.png"
+      "sourceFile": "assets/source/generated/pflanzen/topf_stoff_gross_medien_master_v1.png",
+      "role": "sprite",
+      "processing": "background_removed_then_cropped_and_normalized"
     },
     {
       "id": "pflanze_topf_stoff_gross_kokos",
@@ -2143,7 +2169,9 @@
       "transferStatus": "in_repo",
       "file": "assets/sprites/pflanzen/pflanze_topf_stoff_gross_kokos.png",
       "notes": "Extracted from master sheet topf_stoff_gross_medien_master_v1; pending visual QA.",
-      "sourceFile": "assets/source/generated/pflanzen/topf_stoff_gross_medien_master_v1.png"
+      "sourceFile": "assets/source/generated/pflanzen/topf_stoff_gross_medien_master_v1.png",
+      "role": "sprite",
+      "processing": "background_removed_then_cropped_and_normalized"
     },
     {
       "id": "pflanze_topf_stoff_gross_tonkugeln",
@@ -2156,7 +2184,9 @@
       "transferStatus": "in_repo",
       "file": "assets/sprites/pflanzen/pflanze_topf_stoff_gross_tonkugeln.png",
       "notes": "Extracted from master sheet topf_stoff_gross_medien_master_v1; pending visual QA.",
-      "sourceFile": "assets/source/generated/pflanzen/topf_stoff_gross_medien_master_v1.png"
+      "sourceFile": "assets/source/generated/pflanzen/topf_stoff_gross_medien_master_v1.png",
+      "role": "sprite",
+      "processing": "background_removed_then_cropped_and_normalized"
     },
     {
       "id": "pflanze_topf_stoff_gross_perlit_erde",
@@ -2169,7 +2199,9 @@
       "transferStatus": "in_repo",
       "file": "assets/sprites/pflanzen/pflanze_topf_stoff_gross_perlit_erde.png",
       "notes": "Extracted from master sheet topf_stoff_gross_medien_master_v1; pending visual QA.",
-      "sourceFile": "assets/source/generated/pflanzen/topf_stoff_gross_medien_master_v1.png"
+      "sourceFile": "assets/source/generated/pflanzen/topf_stoff_gross_medien_master_v1.png",
+      "role": "sprite",
+      "processing": "background_removed_then_cropped_and_normalized"
     }
   ],
   "rejected": [
