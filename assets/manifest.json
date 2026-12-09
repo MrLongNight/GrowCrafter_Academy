@@ -1829,16 +1829,16 @@
       "transferStatus": "in_repo",
       "notes": "Four separate empty in-game pot layers: small/large black plastic and small/large breathable fabric. No plants or medium inside; independent compositing layers. Two measured blue background colors configured; crop/alpha QA pending.",
       "derivedFiles": [
-        "assets/sprites/pflanzen/gefaesse/pflanze_topf_kunststoff_klein_final.png",
-        "assets/sprites/pflanzen/gefaesse/pflanze_topf_kunststoff_gross_final.png",
-        "assets/sprites/pflanzen/gefaesse/pflanze_topf_stoff_klein_final.png",
-        "assets/sprites/pflanzen/gefaesse/pflanze_topf_stoff_gross_final.png"
+        "assets/sprites/pflanzen/pflanze_topf_kunststoff_klein_final.png",
+        "assets/sprites/pflanzen/pflanze_topf_kunststoff_gross_final.png",
+        "assets/sprites/pflanzen/pflanze_topf_stoff_klein_final.png",
+        "assets/sprites/pflanzen/pflanze_topf_stoff_gross_final.png"
       ],
       "processing": "background_removed_then_cropped_and_normalized"
     },
     {
       "id": "pflanze_topf_kunststoff_klein",
-      "file": "assets/sprites/pflanzen/gefaesse/pflanze_topf_kunststoff_klein_final.png",
+      "file": "assets/sprites/pflanzen/pflanze_topf_kunststoff_klein_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxg4sntg0015jt07hcj57qc6",
@@ -1851,7 +1851,7 @@
     },
     {
       "id": "pflanze_topf_kunststoff_gross",
-      "file": "assets/sprites/pflanzen/gefaesse/pflanze_topf_kunststoff_gross_final.png",
+      "file": "assets/sprites/pflanzen/pflanze_topf_kunststoff_gross_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxg4sntg0015jt07hcj57qc6",
@@ -1864,7 +1864,7 @@
     },
     {
       "id": "pflanze_topf_stoff_klein",
-      "file": "assets/sprites/pflanzen/gefaesse/pflanze_topf_stoff_klein_final.png",
+      "file": "assets/sprites/pflanzen/pflanze_topf_stoff_klein_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxg4sntg0015jt07hcj57qc6",
@@ -1877,7 +1877,7 @@
     },
     {
       "id": "pflanze_topf_stoff_gross",
-      "file": "assets/sprites/pflanzen/gefaesse/pflanze_topf_stoff_gross_final.png",
+      "file": "assets/sprites/pflanzen/pflanze_topf_stoff_gross_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxg4sntg0015jt07hcj57qc6",
