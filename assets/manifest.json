@@ -1732,7 +1732,7 @@
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxfoefqe001vl708u7enocz2?i=0",
-      "transferStatus": "pending_github_action",
+      "transferStatus": "in_repo",
       "notes": "Replacement source for kurs_teil_2_icon. Uses a pale warm cream-yellow light beam instead of a magenta/pink beam; original 3x3 sheet cell 3 is no longer used for this runtime icon.",
       "role": "source_image",
       "sourceFile": "assets/source/generated/courses/kurs_teil_2_icon_replacement.png",

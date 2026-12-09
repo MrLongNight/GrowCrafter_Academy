@@ -1,6 +1,6 @@
 # MVP Asset-Status – GrowCrafter Academy
 
-Stand: 09.12.2026 · Letzter erfolgreicher Asset-Import: **GitHub Actions Nr. 120**.
+Stand: 09.12.2026 · Letzter erfolgreicher Asset-Import: [GitHub Actions Run 48235328321](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48235328321); erzeugter Import-Commit: [a361b28](https://github.com/MrLongNight/GrowCrafter_Academy/commit/a361b28c9cdca053366757ae3695e128c69f95f8).
 
 Dieser Tracker wird anhand des aktuellen GitHub-Repositories und des Asset-Manifests geführt. Er trennt Laufzeit-PNGs von den Quell-/Masterbildern und unterscheidet technische Verarbeitung von visueller Freigabe.
 
@@ -10,11 +10,11 @@ Dieser Tracker wird anhand des aktuellen GitHub-Repositories und des Asset-Manif
 |---|---:|
 | Laufzeit-PNGs in `assets/sprites/**` und `assets/ui/**` | **100 / ca. 140** |
 | Grober Laufzeit-Fortschritt | **71,4 %** |
-| Quell-/Master-PNGs in `assets/source/generated/**` | **70** |
-| Manifest-Einträge | **112** |
-| Manifest-Einträge mit Datei im Repo | **112 / 112** |
+| Quell-/Master-PNGs in `assets/source/generated/**` | **71** |
+| Manifest-Einträge | **113** |
+| Manifest-Einträge mit Datei im Repo | **113 / 113** |
 | Visuell final freigegeben | **0** |
-| Sichtprüfung offen (`draft`) | **112** |
+| Sichtprüfung offen (`draft`) | **113** |
 
 ## Laufzeit-Assets nach Kategorie
 
@@ -36,11 +36,11 @@ Dieser Tracker wird anhand des aktuellen GitHub-Repositories und des Asset-Manif
 
 | Bereich | Status | Nachweis |
 |---|---|---|
-| GitHub-Asset-Pipeline | Erfolgreich | [Run Nr. 120](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48234067088) |
-| Unit-Tests der Asset-Pipeline | Erfolgreich | Im Workflow-Lauf Nr. 120 |
-| Download der Originalquellen | Erfolgreich | Alle konfigurierten Quellen für Lauf Nr. 120 geladen |
-| Freistellung, Zuschnitt, Normalisierung | Erfolgreich | Pipeline-Schritt in Lauf Nr. 120 erfolgreich |
-| QA-Kontaktbogen | Hochgeladen | Workflow-Artefakt im Lauf Nr. 120 |
+| GitHub-Asset-Pipeline | Erfolgreich | [Run 48235328321](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48235328321); Ergebnis-Commit [a361b28](https://github.com/MrLongNight/GrowCrafter_Academy/commit/a361b28c9cdca053366757ae3695e128c69f95f8) |
+| Unit-Tests der Asset-Pipeline | Erfolgreich | Im Workflow-Run 48235328321 |
+| Download der Originalquellen | Erfolgreich | Alle konfigurierten Quellen für Run 48235328321 geladen |
+| Freistellung, Zuschnitt, Normalisierung | Erfolgreich | Pipeline-Schritt in Run 48235328321 erfolgreich |
+| QA-Kontaktbogen | Hochgeladen | Workflow-Artefakt im Run 48235328321 |
 | Transparenz-Sichtprüfung | Teilweise durchgeführt | Zuvor magentafarbene Problemgruppen stichprobenartig direkt aus `main` geöffnet; große Magenta-Flächen in den geprüften Beispielen entfernt |
 | Visuelle Endfreigabe | Offen | Kleine Kanten-/Pixelartefakte einzelner Portraits noch prüfen; alle Manifest-Assets bleiben `draft` |
 
@@ -62,7 +62,7 @@ Dieser Tracker wird anhand des aktuellen GitHub-Repositories und des Asset-Manif
 
 ## Letzter geprüfter Commit
 
-- Main-Commit mit den durch Lauf Nr. 120 importierten Dateien: `ddb8e1081dc7afee5a3aa11c743607093b0ba39c`
+- Main-Commit mit den durch Run 48235328321 importierten Dateien: `ddb8e1081dc7afee5a3aa11c743607093b0ba39c`
 - Lauf: [Import and crop game assets – Nr. 120](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48234067088)
 
 ## Vollständige Einzelübersicht

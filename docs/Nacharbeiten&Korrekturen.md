@@ -13,7 +13,7 @@
 | K7 | Offen | Catch-up läuft ohne Isolate; Startfaktor ist weiterhin x2 statt x1. |
 | K8 | Offen | Logger-Fehlerzustand wird nicht zurückgesetzt; Schreiben/Flush erfolgt weiterhin zeilenweise. |
 | K9 | Offen | Coverage-Gate zählt nicht importierte Core-Dateien nicht zuverlässig als 0 %. |
-| K10 | Teilweise umgesetzt | D-023 Landscape 1920×1080, `sensorLandscape`/Game-Kategorie, Save+Log-Backups, temporäre Datei ausgeschlossen, QA-Quelle aus Runtime entfernt, Asset-Namen normiert und Vollimport Nr. 120 erfolgreich. Dependency-Abgleich wird mit diesem Commit korrigiert. Offen bleiben realer Auto-Backup-Restore-Test und Layoutprüfung auf Tablet/Foldable. |
+| K10 | Teilweise umgesetzt | D-023 Landscape 1920×1080, `sensorLandscape`/Game-Kategorie, Save+Log-Backups, temporäre Datei ausgeschlossen, QA-Quelle aus Runtime entfernt, Asset-Namen normiert und Asset-Import-Run 48235328321 erfolgreich (Ergebnis-Commit a361b28). Dependency-Abgleich ist mit D-025 erledigt. Offen bleiben realer Auto-Backup-Restore-Test und Layoutprüfung auf Tablet/Foldable. |
 | K11 | Offen | Lizenznachweise und `licenseVerified`-Feld fehlen weiterhin; alle Asset-Einträge bleiben bis zur visuellen und rechtlichen Freigabe auf `draft`. |
 | K12 | Blockiert | Erst nach K1–K11 und vollständig grüner CI freigeben. |
 
