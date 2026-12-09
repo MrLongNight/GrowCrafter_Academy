@@ -46,12 +46,18 @@ def evaluate_coverage(core_root: Path, report: Path) -> tuple[bool, list[str]]:
 
     for source_file in core_files:
         relative_path = source_file.relative_to(project_root).as_posix()
-        line_hits = coverage.get(relative_path, {})
-        if not line_hits:
+        if relative_path not in coverage:
             output.append(
                 f"{relative_path}: 0.0% (missing from LCOV; treated as untested)"
             )
             failures.append(relative_path)
+            continue
+
+        line_hits = coverage[relative_path]
+        if not line_hits:
+            output.append(
+                f"{relative_path}: N/A (imported; no executable lines)"
+            )
             continue
 
         file_total = len(line_hits)
