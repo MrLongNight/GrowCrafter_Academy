@@ -566,4 +566,99 @@ class PipelineIntegrationTests(unittest.TestCase):
             any(pixel[:3] == key and pixel[3] > 0 for pixel in result.getdata())
         )
 
+
+class BackgroundRemovalLayerTests(unittest.TestCase):
+    def test_second_chroma_key_does_not_restore_pixels_removed_by_first_key(self):
+        image = Image.new("RGBA", (16, 16), (64, 139, 184, 255))
+        draw = ImageDraw.Draw(image)
+        draw.rectangle((0, 0, 15, 2), fill=(27, 66, 138, 255))
+
+        first = remove_magenta_background(
+            image,
+            {
+                "color": [64, 139, 184],
+                "chroma_tolerance": 0.08,
+                "edge_tolerance": 0.45,
+                "min_removed_fraction": 0.025,
+                "residual_chroma_tolerance": 0.08,
+                "max_residual_edge_fraction": 0.025,
+                "remove_interior_key": True,
+            },
+        )
+        second = remove_magenta_background(
+            first,
+            {
+                "color": [27, 66, 138],
+                "chroma_tolerance": 0.08,
+                "edge_tolerance": 0.45,
+                "remove_interior_key": True,
+            },
+        )
+
+        self.assertEqual(first.getpixel((8, 3))[3], 0)
+        self.assertEqual(second.getpixel((8, 3))[3], 0)
+        self.assertEqual(second.getpixel((8, 0))[3], 0)
+
+    def test_process_config_applies_multiple_background_keys_to_a_single_sprite(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            source = root / "layered_blue.png"
+            image = Image.new("RGBA", (64, 64), (64, 139, 184, 255))
+            draw = ImageDraw.Draw(image)
+            draw.rectangle((0, 0, 63, 4), fill=(27, 66, 138, 255))
+            draw.line((32, 58, 32, 10), fill=(59, 42, 32, 255), width=5)
+            draw.ellipse((18, 15, 28, 25), fill=(95, 174, 75, 255))
+            draw.ellipse((36, 15, 46, 25), fill=(95, 174, 75, 255))
+            image.save(source)
+
+            manifest = root / "manifest.json"
+            manifest.write_text(
+                json.dumps({"assets": [{
+                    "id": "layered_blue",
+                    "phase": "MVP",
+                    "status": "draft",
+                    "promptId": "p",
+                    "source": "game_asset_studio",
+                    "date": "2026-12-09",
+                }]}),
+                encoding="utf-8",
+            )
+            config = root / "processing.json"
+            config.write_text(
+                json.dumps({"assets": [{
+                    "id": "layered_blue",
+                    "source": str(source),
+                    "mode": "single",
+                    "output": str(root / "output.png"),
+                    "canvas_size": 64,
+                    "padding": 0,
+                    "trim": False,
+                    "background_removal_layers": [
+                        {
+                            "color": [64, 139, 184],
+                            "chroma_tolerance": 0.08,
+                            "edge_tolerance": 0.45,
+                            "min_removed_fraction": 0.025,
+                            "residual_chroma_tolerance": 0.08,
+                            "max_residual_edge_fraction": 0.025,
+                            "remove_interior_key": True,
+                        },
+                        {
+                            "color": [27, 66, 138],
+                            "chroma_tolerance": 0.08,
+                            "edge_tolerance": 0.45,
+                            "remove_interior_key": True,
+                        },
+                    ],
+                }]}),
+                encoding="utf-8",
+            )
+
+            process_config(config, manifest, root / "qa")
+            result = Image.open(root / "output.png").convert("RGBA")
+            self.assertEqual(result.getpixel((0, 0))[3], 0)
+            self.assertEqual(result.getpixel((10, 10))[3], 0)
+            self.assertEqual(result.getpixel((32, 55))[3], 255)
+            self.assertEqual(result.getpixel((23, 20))[3], 255)
+
 if __name__=="__main__": unittest.main()
