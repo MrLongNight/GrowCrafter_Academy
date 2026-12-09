@@ -43,10 +43,10 @@ void main() {
     expect(events[0].learnLinkId, 'plant-stages');
     expect(events[1].parameters['cause'], PlantDeathCause.mold);
     expect(events[2].parameters['qualityScore'], 87);
-    expect(events[5].parameters['coinsEarned'], 30);
-    expect(events[6].parameters['disposedGrams'], 10);
+    expect(events[6].parameters['coinsEarned'], 30);
+    expect(events[7].parameters['disposedGrams'], 10);
     expect(
-      events[7].parameters['reason'],
+      events[8].parameters['reason'],
       SaveRestoreWarningReason.lastSeenInFuture,
     );
   });
