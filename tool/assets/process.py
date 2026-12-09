@@ -54,8 +54,9 @@ def remove_magenta_background(image: Image.Image, options: dict[str, Any] | None
         key = _estimate_border_color(rgba)
     else:
         key = tuple(int(channel) for channel in configured_color)
-    if len(key) != 3 or sum(key) <= 0 or any(channel < 0 or channel > 255 for channel in key):
+    if len(key) != 3 or any(channel < 0 or channel > 255 for channel in key):
         raise ValueError("Chroma key color must contain three valid RGB channels")
+    black_key = sum(key) == 0
 
     chroma_tolerance = float(options.get("chroma_tolerance", 0.08))
     if auto_color:
@@ -78,6 +79,10 @@ def remove_magenta_background(image: Image.Image, options: dict[str, Any] | None
     candidate = bytearray(total)
 
     def chroma_distance(pixel: tuple[int, int, int]) -> float:
+        if black_key:
+            # Black has no usable chroma ratio. Use normalized RGB distance instead;
+            # edge-connected flooding still protects isolated dark comic linework.
+            return max(abs(pixel[i] - key[i]) for i in range(3)) / 255.0
         pixel_sum = sum(pixel)
         if pixel_sum <= 0:
             return 1.0

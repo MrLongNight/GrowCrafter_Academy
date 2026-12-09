@@ -1200,28 +1200,16 @@
       "background_removal_layers": [
         {
           "color": [
-            64,
-            139,
-            184
+            0,
+            0,
+            0
           ],
-          "chroma_tolerance": 0.08,
-          "edge_tolerance": 0.45,
-          "min_brightness": 35,
-          "min_removed_fraction": 0.025,
-          "residual_chroma_tolerance": 0.08,
-          "max_residual_edge_fraction": 0.025,
-          "remove_interior_key": true
-        },
-        {
-          "color": [
-            27,
-            66,
-            138
-          ],
-          "chroma_tolerance": 0.08,
-          "edge_tolerance": 0.45,
-          "min_brightness": 35,
-          "remove_interior_key": true
+          "chroma_tolerance": 0.012,
+          "edge_tolerance": 0.04,
+          "min_brightness": 0,
+          "min_removed_fraction": 0.3,
+          "residual_chroma_tolerance": 0.02,
+          "max_residual_edge_fraction": 0.01
         }
       ]
     }
