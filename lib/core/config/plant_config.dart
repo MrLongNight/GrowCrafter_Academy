@@ -80,32 +80,32 @@ const double plantFloweringTargetHumidityPercent = 45;
 /// Temperature bounds that add environmental stress.
 const double plantLowTemperatureStressCelsius = 16;
 
-/// Configured plant high temperature stress celsius.
-const double plantHighTemperatureStressCelsius = 30;
+/// Configured plant upper temperature stress celsius.
+const double plantUpperTemperatureStressCelsius = 30;
 
 /// Relative humidity bounds that add environmental stress.
 const double plantLowHumidityStressPercent = 25;
 
-/// Configured plant high humidity stress percent.
-const double plantHighHumidityStressPercent = 80;
+/// Configured plant upper humidity stress percent.
+const double plantUpperHumidityStressPercent = 80;
 
 /// Moisture boundaries that add stress.
 const double plantLowMoistureStressPercent = 25;
 
-/// Configured plant high moisture stress percent.
-const double plantHighMoistureStressPercent = 88;
+/// Configured plant upper moisture stress percent.
+const double plantUpperMoistureStressPercent = 88;
 
 /// Nutrient boundaries that add stress.
 const double plantLowNutrientStressPercent = 18;
 
-/// Configured plant high nutrient stress percent.
-const double plantHighNutrientStressPercent = 92;
+/// Configured plant upper nutrient stress percent.
+const double plantUpperNutrientStressPercent = 92;
 
 /// Light-factor boundaries that add stress.
 const double plantLowLightStressFactor = 0.35;
 
-/// Configured plant high light stress factor.
-const double plantHighLightStressFactor = 1.5;
+/// Configured plant upper light stress factor.
+const double plantUpperLightStressFactor = 1.5;
 
 /// Optimal moisture and nutrient centers used by the growth model.
 const double plantOptimalMoisturePercent = 58;
@@ -161,8 +161,8 @@ const double plantTemperatureStressWeight = 1;
 /// Configured plant low humidity stress weight.
 const double plantLowHumidityStressWeight = 0.8;
 
-/// Configured plant high humidity stress weight.
-const double plantHighHumidityStressWeight = 0.05;
+/// Configured plant upper humidity stress weight.
+const double plantUpperHumidityStressWeight = 0.05;
 
 /// Configured plant light stress weight.
 const double plantLightStressWeight = 0.7;
@@ -197,8 +197,8 @@ const double plantSubstratePhGrowthTolerance = 1.5;
 /// Substrate pH bounds that add stress.
 const double plantLowSubstratePhStress = 5.5;
 
-/// Configured plant high substrate ph stress.
-const double plantHighSubstratePhStress = 7.5;
+/// Configured plant upper substrate ph stress.
+const double plantUpperSubstratePhStress = 7.5;
 
 /// Configured plant substrate ph stress weight.
 const double plantSubstratePhStressWeight = 0.8;
