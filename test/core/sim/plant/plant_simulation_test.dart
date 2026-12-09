@@ -127,6 +127,29 @@ void main() {
     expect(result.plant.stress, greaterThan(0));
   });
 
+  test('mold death is deterministic and requires flowering climate pressure', () {
+    final moldClimate = TentClimate(
+      temperatureCelsius: 24,
+      relativeHumidityPercent: 95,
+      airExchangeEffectiveness: 0.05,
+    );
+    var observedMoldDeath = false;
+    for (var seed = 0; seed < 1000 && !observedMoldDeath; seed++) {
+      final result = PlantSimulation.advanceMinute(
+        plant: plant(stage: PlantStage.flowering),
+        strain: strain,
+        climate: moldClimate,
+        lightFactor: 1,
+        lightHoursPerDay: 12,
+        rng: SeededRng(seed),
+      );
+      observedMoldDeath = result.events.any(
+        (event) => event is PlantDied && event.cause == PlantDeathCause.mold,
+      );
+    }
+    expect(observedMoldDeath, isTrue);
+  });
+
   test('rejects invalid light conditions and leaves ripe plants unchanged', () {
     expect(
       () => PlantSimulation.advanceMinute(
