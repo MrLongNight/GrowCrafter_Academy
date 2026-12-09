@@ -14,8 +14,7 @@ adb shell bmgr transport com.android.localtransport/.LocalTransport
 adb shell settings put secure backup_local_transport_parameters 'is_encrypted=true'
 adb install "$APK"
 
-adb shell run-as "$PACKAGE" sh -c \
-  "mkdir -p files/saves files/logs && printf '%s' '$SAVE_PROBE' > files/saves/ci-restore-probe.txt && printf '%s' '$LOG_PROBE' > files/logs/ci-restore-probe.log && printf '%s' 'must-not-restore' > files/saves/save.json.tmp"
+adb shell "run-as $PACKAGE sh -c 'mkdir -p files/saves files/logs && printf \"%s\" \"$SAVE_PROBE\" > files/saves/ci-restore-probe.txt && printf \"%s\" \"$LOG_PROBE\" > files/logs/ci-restore-probe.log && printf \"%s\" must-not-restore > files/saves/save.json.tmp'"
 
 backup_output="$(adb shell bmgr backupnow "$PACKAGE" 2>&1)"
 printf '%s\n' "$backup_output"
