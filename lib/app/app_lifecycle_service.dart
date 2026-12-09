@@ -17,6 +17,7 @@ final class AppLifecycleService with WidgetsBindingObserver {
     required this.clock,
     required this.ticker,
     this.catchUpService = const CatchUpService(),
+    this.engine = const SimulationEngine(),
     this.onEvent,
     this.saveState,
   });
@@ -32,6 +33,9 @@ final class AppLifecycleService with WidgetsBindingObserver {
 
   /// Offline catch-up implementation.
   final CatchUpService catchUpService;
+
+  /// Configured pure simulation engine shared with foreground and offline work.
+  final SimulationEngine engine;
 
   /// Receives lifecycle and catch-up events.
   final void Function(GameEvent event)? onEvent;
@@ -77,7 +81,7 @@ final class AppLifecycleService with WidgetsBindingObserver {
         final result = await catchUpService.run(
           state: current,
           nowUtc: clock.nowUtc(),
-          simulateSegment: _advanceWithSimulationEngine,
+          engine: engine,
         );
         session.applyState(result.state);
         session.handleEvents(result.events);
@@ -131,10 +135,3 @@ final class AppLifecycleService with WidgetsBindingObserver {
   }
 }
 
-OfflineSegmentResult _advanceWithSimulationEngine(
-  GameState state,
-  Duration elapsed,
-) {
-  final output = const SimulationEngine().advance(state, elapsed);
-  return OfflineSegmentResult(state: output.state, events: output.events);
-}
