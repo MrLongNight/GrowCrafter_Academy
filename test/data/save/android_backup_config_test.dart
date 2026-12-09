@@ -4,8 +4,9 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('manifest enables Android Auto Backup with both rule sets', () async {
-    final manifest = await File('android/app/src/main/AndroidManifest.xml')
-        .readAsString();
+    final manifest = await File(
+      'android/app/src/main/AndroidManifest.xml',
+    ).readAsString();
 
     expect(manifest, contains('android:allowBackup="true"'));
     expect(
@@ -13,6 +14,15 @@ void main() {
       contains('android:dataExtractionRules="@xml/data_extraction_rules"'),
     );
     expect(manifest, contains('android:fullBackupContent="@xml/backup_rules"'));
+  });
+
+  test('Android app requests landscape orientation as a game', () async {
+    final manifest = await File(
+      'android/app/src/main/AndroidManifest.xml',
+    ).readAsString();
+
+    expect(manifest, contains('android:appCategory="game"'));
+    expect(manifest, contains('android:screenOrientation="sensorLandscape"'));
   });
 
   test(
@@ -40,8 +50,9 @@ void main() {
   test(
     'legacy Android rules include saves and logs, excluding temp data',
     () async {
-      final rules = await File('android/app/src/main/res/xml/backup_rules.xml')
-          .readAsString();
+      final rules = await File(
+        'android/app/src/main/res/xml/backup_rules.xml',
+      ).readAsString();
 
       expect(rules, contains('<include domain="file" path="saves/"/>'));
       expect(rules, contains('<include domain="file" path="logs/"/>'));
