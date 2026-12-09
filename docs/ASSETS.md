@@ -182,26 +182,35 @@ Mit Material Icons beginnen, nur eigene Icons für Spielspezifisches: `ui_icon_w
 
 Jede Vorlage beginnt mit der **Stilbibel (Abschnitt 2)**. Platzhalter in `[…]`.
 
-**T1 – Pflanzen-Phasen-Sheet (Master)**
+**T1 – Pflanzen-Master ohne Topf**
+
 ```
 [STYLE BIBLE]
-Create a sprite sheet of ONE cannabis seedling-to-harvest plant in 5 growth stages shown side by side,
-all planted in the SAME simple terracotta pot, same camera angle (front view), same pot size,
-stage heights scaled realistically relative to each other. Stages from left to right: [seedling, early vegetative,
-late vegetative, early flowering, late flowering with swollen buds]. Cannabis leaf anatomy: palmate compound leaves,
-odd number of serrated leaflets (3, 5, 7 or 9), opposite leaf pairs on the stem during vegetation, thin white pistils on flower buds.
-Transparent background with a real alpha channel; no checkerboard pattern, no shadow on the background, each stage fully inside its own cell with margin,
-no text, no labels.
+Create a same-plant cannabis sprite sheet in distinct growth stages. Plant body only:
+no pot, container, substrate, soil, roots-in-soil, ground, floor or cast shadow.
+Preserve one clearly visible central main stem and separated lateral stems with open gaps.
+Cannabis leaf anatomy must be unmistakable: palmate compound leaves with narrow serrated leaflets.
+For flowering stages, attach separate elongated cannabis bud/cola clusters directly to the ends
+of the main stem and each lateral stem; show fine cream-white pistils, no red ornamental flowers.
+All cells equal size, same camera, base anchor and line weight. Use a real alpha channel when
+available. If a chroma background is needed, run the real-image color test before importing.
+No text, labels or watermark.
 ```
 
 **T2 – Pflanzenzustand aus Referenz**
+
 ```
 [STYLE BIBLE]
-Use the attached plant image as exact reference (same pose, same size, same pot, same outline).
-Change ONLY the plant condition to: [wilting with drooping leaves / overwatered with drooping heavy leaves and dark soil /
-nutrient deficiency with yellowing lower leaves / nutrient burn with brown crispy leaf tips / heat stress with upward curled leaf edges /
-mold with grey-white fuzzy patches on buds]. Keep everything else identical.
-Transparent background with a real alpha channel; no checkerboard pattern.
+Use the approved healthy pot-free plant sprite as the exact reference. Preserve the same
+central stem, branch positions, leaf anatomy, camera, scale, canvas, outline and base anchor.
+Change only the specified symptom, with clear, botanically plausible visual cues:
+[wilting: leaves visibly droop; overwatering: heavy droop and slightly darker foliage;
+nutrient deficiency: distinct interveinal paling or yellowing on older/lower leaves;
+nutrient burn: crisp brown tips and margins only; heat stress: upward-curled leaf edges;
+mold: localized grey-white fuzzy growth on selected affected tissue].
+Keep healthy parts green and unchanged. Do not invent extra branches, buds, flowers, pots,
+soil or background objects. Use a real alpha channel when available; otherwise test the
+actual rendered background color before pipeline import. No text or labels.
 ```
 
 **T3 – Equipment-Icon-Sheet (3×3)**

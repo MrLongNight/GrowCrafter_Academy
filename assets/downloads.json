@@ -186,6 +186,16 @@
       "id": "plant_growth_vegetative_master_v1",
       "url": "https://nebulacafe.studio/api/image/cmxg34q9w0033gw08wd0lfgdc?i=0&download=1",
       "path": "assets/source/generated/pflanzen/plant_growth_vegetative_master_v1.png"
+    },
+    {
+      "id": "plant_growth_early_master_v1",
+      "url": "https://nebulacafe.studio/api/image/cmxg3vt3i0003jt07e5wsz6sd?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/plant_growth_early_master_v1.png"
+    },
+    {
+      "id": "plant_growth_flowering_master_v1",
+      "url": "https://nebulacafe.studio/api/image/cmxg3wkct0005jt07hudct8cl?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/plant_growth_flowering_master_v1.png"
     }
   ],
   "processing": "assets/processing.json"

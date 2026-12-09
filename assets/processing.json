@@ -1044,6 +1044,96 @@
           "remove_interior_key": true
         }
       ]
+    },
+    {
+      "id": "plant_growth_early_master_v1",
+      "source": "assets/source/generated/pflanzen/plant_growth_early_master_v1.png",
+      "mode": "grid",
+      "rows": 1,
+      "columns": 3,
+      "cell_inset": 18,
+      "names": [
+        "pflanze_samen_gesund",
+        "pflanze_keimling_gesund",
+        "pflanze_saemling_gesund"
+      ],
+      "output_dir": "assets/sprites/pflanzen",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "scale_mode": "shared",
+      "background_removal_layers": [
+        {
+          "color": [
+            64,
+            139,
+            184
+          ],
+          "chroma_tolerance": 0.08,
+          "edge_tolerance": 0.45,
+          "min_brightness": 35,
+          "min_removed_fraction": 0.025,
+          "residual_chroma_tolerance": 0.08,
+          "max_residual_edge_fraction": 0.025,
+          "remove_interior_key": true
+        },
+        {
+          "color": [
+            27,
+            66,
+            138
+          ],
+          "chroma_tolerance": 0.08,
+          "edge_tolerance": 0.45,
+          "min_brightness": 35,
+          "remove_interior_key": true
+        }
+      ]
+    },
+    {
+      "id": "plant_growth_flowering_master_v1",
+      "source": "assets/source/generated/pflanzen/plant_growth_flowering_master_v1.png",
+      "mode": "grid",
+      "rows": 1,
+      "columns": 3,
+      "cell_inset": 18,
+      "names": [
+        "pflanze_bluete1_gesund",
+        "pflanze_bluete2_gesund",
+        "pflanze_bluete3_gesund"
+      ],
+      "output_dir": "assets/sprites/pflanzen",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "scale_mode": "shared",
+      "background_removal_layers": [
+        {
+          "color": [
+            64,
+            139,
+            184
+          ],
+          "chroma_tolerance": 0.08,
+          "edge_tolerance": 0.45,
+          "min_brightness": 35,
+          "min_removed_fraction": 0.025,
+          "residual_chroma_tolerance": 0.08,
+          "max_residual_edge_fraction": 0.025,
+          "remove_interior_key": true
+        },
+        {
+          "color": [
+            27,
+            66,
+            138
+          ],
+          "chroma_tolerance": 0.08,
+          "edge_tolerance": 0.45,
+          "min_brightness": 35,
+          "remove_interior_key": true
+        }
+      ]
     }
   ]
 }
