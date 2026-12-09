@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Crop transparent sprite sheets and normalize PNGs without background removal."""
 from __future__ import annotations
-import argparse, json
+import argparse, json, statistics
 from array import array
 from pathlib import Path
 from typing import Any
@@ -9,17 +9,64 @@ from PIL import Image, ImageDraw, ImageFont
 
 RESAMPLE = Image.Resampling.LANCZOS
 
+def _estimate_border_color(image: Image.Image) -> tuple[int, int, int]:
+    """Estimate the rendered background color from the opaque image perimeter."""
+    rgba = image.convert("RGBA")
+    pixels = rgba.load()
+    width, height = rgba.size
+    border: list[tuple[int, int, int]] = []
+
+    for x in range(width):
+        for y in (0, height - 1):
+            r, g, b, alpha = pixels[x, y]
+            if alpha > 0:
+                border.append((r, g, b))
+    for y in range(1, max(1, height - 1)):
+        for x in (0, width - 1):
+            r, g, b, alpha = pixels[x, y]
+            if alpha > 0:
+                border.append((r, g, b))
+
+    if not border:
+        raise ValueError("Cannot estimate background color: image perimeter is fully transparent")
+
+    return tuple(
+        int(statistics.median(pixel[channel] for pixel in border))
+        for channel in range(3)
+    )
+
+
 def remove_magenta_background(image: Image.Image, options: dict[str, Any] | None = None) -> Image.Image:
-    """Remove edge-connected background by chromaticity, including dimmed shadows."""
+    """Remove an edge-connected chroma background and reject incomplete removals."""
     options = options or {}
-    key = tuple(options.get("color", [236, 19, 145]))
+    rgba = image.convert("RGBA")
+    original_alpha_min, _ = rgba.getchannel("A").getextrema()
+    auto_color = bool(options.get("auto_color_from_border", False))
+    configured_color = options.get("color", [236, 19, 145])
+    if isinstance(configured_color, str) and configured_color.lower() == "auto":
+        auto_color = True
+
+    if auto_color:
+        key = _estimate_border_color(rgba)
+    else:
+        key = tuple(int(channel) for channel in configured_color)
+    if len(key) != 3 or sum(key) <= 0 or any(channel < 0 or channel > 255 for channel in key):
+        raise ValueError("Chroma key color must contain three valid RGB channels")
+
     chroma_tolerance = float(options.get("chroma_tolerance", 0.08))
+    if auto_color:
+        chroma_tolerance = max(
+            chroma_tolerance,
+            float(options.get("auto_chroma_tolerance", 0.18)),
+        )
     edge_tolerance = float(options.get("edge_tolerance", 0.22))
     min_brightness = int(options.get("min_brightness", 35))
+    if chroma_tolerance < 0 or edge_tolerance <= 0:
+        raise ValueError("Chroma and edge tolerances must be non-negative, with edge tolerance above zero")
+
     key_sum = max(1, sum(key))
     key_ratio = tuple(channel / key_sum for channel in key)
 
-    rgba = image.convert("RGBA")
     rgb = rgba.convert("RGB")
     width, height = rgb.size
     pixels = list(rgb.getdata())
@@ -32,44 +79,80 @@ def remove_magenta_background(image: Image.Image, options: dict[str, Any] | None
             return 1.0
         return max(abs(pixel[i] / pixel_sum - key_ratio[i]) for i in range(3))
 
-    # Compare normalized channel ratios rather than absolute RGB values.
-    # This still recognises a dimmed version of the same pink backdrop,
-    # which is how cast shadows on a colored background appear.
     for i, pixel in enumerate(pixels):
         if sum(pixel) >= min_brightness and chroma_distance(pixel) <= chroma_tolerance:
             candidate[i] = 1
 
-    # Normally remove only key-colored pixels connected to the crop boundary.
-    # Some sprite sheets contain trapped backdrop-colored holes between leaves;
-    # remove_interior_key opts into clearing every exact chroma candidate there.
     if options.get("remove_interior_key", False):
         background = bytearray(candidate)
     else:
         background = bytearray(total)
         queue = array("I")
-        def seed(i: int) -> None:
-            if candidate[i] and not background[i]:
-                background[i] = 1
-                queue.append(i)
+
+        def seed(index: int) -> None:
+            if candidate[index] and not background[index]:
+                background[index] = 1
+                queue.append(index)
+
         for x in range(width):
             seed(x)
             seed((height - 1) * width + x)
         for y in range(height):
             seed(y * width)
             seed(y * width + width - 1)
+
         cursor = 0
         while cursor < len(queue):
-            i = queue[cursor]
+            index = queue[cursor]
             cursor += 1
-            x = i % width
-            if x and candidate[i - 1] and not background[i - 1]:
-                background[i - 1] = 1; queue.append(i - 1)
-            if x + 1 < width and candidate[i + 1] and not background[i + 1]:
-                background[i + 1] = 1; queue.append(i + 1)
-            if i >= width and candidate[i - width] and not background[i - width]:
-                background[i - width] = 1; queue.append(i - width)
-            if i + width < total and candidate[i + width] and not background[i + width]:
-                background[i + width] = 1; queue.append(i + width)
+            x = index % width
+            if x and candidate[index - 1] and not background[index - 1]:
+                background[index - 1] = 1
+                queue.append(index - 1)
+            if x + 1 < width and candidate[index + 1] and not background[index + 1]:
+                background[index + 1] = 1
+                queue.append(index + 1)
+            if index >= width and candidate[index - width] and not background[index - width]:
+                background[index - width] = 1
+                queue.append(index - width)
+            if index + width < total and candidate[index + width] and not background[index + width]:
+                background[index + width] = 1
+                queue.append(index + width)
+
+    removed_count = sum(background)
+    if original_alpha_min == 255:
+        removed_fraction = removed_count / total
+        minimum_fraction = float(options.get("min_removed_fraction", 0.025))
+        if removed_fraction < minimum_fraction:
+            raise ValueError(
+                "Chroma-key QA failed: removed only "
+                f"{removed_fraction:.1%} of opaque source pixels; "
+                "the configured key does not match the rendered background"
+            )
+
+        residual_tolerance = float(
+            options.get("residual_chroma_tolerance", max(chroma_tolerance + 0.08, 0.24))
+        )
+        max_residual_edge_fraction = float(options.get("max_residual_edge_fraction", 0.025))
+        edge_indices = (
+            [*range(width)]
+            + [((height - 1) * width + x) for x in range(width)]
+            + [y * width for y in range(1, max(1, height - 1))]
+            + [y * width + width - 1 for y in range(1, max(1, height - 1))]
+        )
+        residual_edge_count = sum(
+            1
+            for index in edge_indices
+            if not background[index]
+            and chroma_distance(pixels[index]) <= residual_tolerance
+        )
+        residual_edge_fraction = residual_edge_count / max(1, len(edge_indices))
+        if residual_edge_fraction > max_residual_edge_fraction:
+            raise ValueError(
+                "Chroma-key QA failed: "
+                f"{residual_edge_fraction:.1%} of the image perimeter still matches "
+                "the background color; refusing to publish a magenta-framed sprite"
+            )
 
     out = list(rgba.getdata())
     for i, is_bg in enumerate(background):
@@ -77,25 +160,29 @@ def remove_magenta_background(image: Image.Image, options: dict[str, Any] | None
             r, g, b, _ = out[i]
             out[i] = (r, g, b, 0)
 
-    # Decontaminate the immediate antialiased edge using the sampled key color.
+    # Decontaminate antialiased edge pixels using the measured background color.
     for y in range(height):
         for x in range(width):
-            i = y * width + x
-            if background[i]:
+            index = y * width + x
+            if background[index]:
                 continue
-            if not (x and background[i-1] or x+1 < width and background[i+1]
-                    or y and background[i-width] or y+1 < height and background[i+width]):
+            if not (
+                (x and background[index - 1])
+                or (x + 1 < width and background[index + 1])
+                or (y and background[index - width])
+                or (y + 1 < height and background[index + width])
+            ):
                 continue
-            r, g, b, a = out[i]
+            r, g, b, _ = out[index]
             distance = chroma_distance((r, g, b))
             if distance < edge_tolerance:
                 alpha = max(1, min(255, round(distance / edge_tolerance * 255)))
-                inv = 255 / alpha
+                inverse_alpha = 255 / alpha
                 blend = 1 - alpha / 255
-                nr = max(0, min(255, round((r - key[0] * blend) * inv)))
-                ng = max(0, min(255, round((g - key[1] * blend) * inv)))
-                nb = max(0, min(255, round((b - key[2] * blend) * inv)))
-                out[i] = (nr, ng, nb, alpha)
+                nr = max(0, min(255, round((r - key[0] * blend) * inverse_alpha)))
+                ng = max(0, min(255, round((g - key[1] * blend) * inverse_alpha)))
+                nb = max(0, min(255, round((b - key[2] * blend) * inverse_alpha)))
+                out[index] = (nr, ng, nb, alpha)
 
     result = Image.new("RGBA", (width, height))
     result.putdata(out)

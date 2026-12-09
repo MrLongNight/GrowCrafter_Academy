@@ -136,6 +136,71 @@ class EnclosedChromaRegionTests(unittest.TestCase):
 
 
 class ChromaKeyTests(unittest.TestCase):
+
+    def test_auto_border_key_removes_actual_rendered_magenta_not_prompt_hex(self):
+        image = Image.new("RGB", (48, 32), (246, 28, 173))
+        draw = ImageDraw.Draw(image)
+        draw.rectangle((2, 2, 10, 6), fill=(120, 13, 87))  # connected tinted backdrop
+        draw.rectangle((14, 7, 35, 25), fill=(52, 57, 63))
+        draw.rectangle((20, 12, 24, 16), fill=(246, 28, 173))  # enclosed object detail
+
+        result = remove_magenta_background(image, {
+            "color": [255, 0, 255],  # prompt color is deliberately not the rendered color
+            "auto_color_from_border": True,
+            "chroma_tolerance": 0.06,
+            "auto_chroma_tolerance": 0.18,
+            "edge_tolerance": 0.24,
+            "min_removed_fraction": 0.05,
+        })
+
+        self.assertEqual(result.getpixel((0, 0))[3], 0)
+        self.assertEqual(result.getpixel((5, 3))[3], 0)
+        self.assertEqual(result.getpixel((15, 8))[3], 255)
+        self.assertEqual(result.getpixel((22, 14))[3], 255)
+
+    def test_fixed_wrong_key_fails_instead_of_silently_publishing_opaque_background(self):
+        image = Image.new("RGB", (40, 30), (246, 28, 173))
+        ImageDraw.Draw(image).rounded_rectangle((12, 5, 28, 25), radius=3, fill=(60, 65, 70))
+
+        with self.assertRaisesRegex(ValueError, "configured key does not match"):
+            remove_magenta_background(image, {
+                "color": [255, 0, 255],
+                "chroma_tolerance": 0.02,
+                "min_removed_fraction": 0.025,
+            })
+
+    def test_auto_key_is_estimated_independently_for_each_grid_cell(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            source = root / "sheet.png"
+            sheet = Image.new("RGB", (80, 40), (246, 28, 173))
+            draw = ImageDraw.Draw(sheet)
+            draw.rectangle((12, 10, 27, 30), fill=(50, 60, 70))
+            draw.rectangle((40, 0, 79, 39), fill=(228, 15, 158))
+            draw.rectangle((52, 10, 67, 30), fill=(65, 70, 75))
+            sheet.save(source)
+
+            manifest = root / "manifest.json"
+            manifest.write_text(json.dumps({"assets": [{"id": "test_sheet"}]}), encoding="utf-8")
+            config = root / "config.json"
+            config.write_text(json.dumps({"assets": [{
+                "id": "test_sheet", "source": str(source), "mode": "grid",
+                "rows": 1, "columns": 2, "names": ["first", "second"],
+                "output_dir": str(root / "sprites"), "canvas_size": 64, "padding": 4,
+                "background_removal": {
+                    "color": [255, 0, 255], "auto_color_from_border": True,
+                    "chroma_tolerance": 0.06, "auto_chroma_tolerance": 0.18,
+                    "min_removed_fraction": 0.05
+                }
+            }]}), encoding="utf-8")
+
+            process_config(config, manifest, root / "qa")
+            for name in ("first", "second"):
+                output = Image.open(root / "sprites" / f"{name}.png").convert("RGBA")
+                self.assertEqual(output.getpixel((0, 0))[3], 0)
+                self.assertEqual(output.getpixel((32, 32))[3], 255)
+
+
     def test_removes_magenta_background_and_connected_shadow_but_preserves_enclosed_magenta_detail(self):
         image=Image.new("RGB",(32,24),(236,19,145))
         d=ImageDraw.Draw(image)
