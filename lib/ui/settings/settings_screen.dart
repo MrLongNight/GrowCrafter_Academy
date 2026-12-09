@@ -26,31 +26,39 @@ class SettingsScreen extends StatelessWidget {
 
         return Scaffold(
           appBar: AppBar(title: Text(localizations.settings_screen_title)),
-          body: ListView(
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 24, 16, 8),
-                child: Text(
-                  localizations.settings_screen_language_label,
-                  style: Theme.of(context).textTheme.titleMedium,
+          body: SafeArea(
+            child: Center(
+              child: ConstrainedBox(
+                key: const Key('settings-content-constraints'),
+                constraints: const BoxConstraints(maxWidth: 720),
+                child: ListView(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 24, 16, 8),
+                      child: Text(
+                        localizations.settings_screen_language_label,
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                    ),
+                    _LocaleTile(
+                      title: localizations.settings_screen_language_system,
+                      isSelected: locale == null,
+                      onTap: () => onLocaleChanged(null),
+                    ),
+                    _LocaleTile(
+                      title: localizations.settings_screen_language_german,
+                      isSelected: locale == const Locale('de'),
+                      onTap: () => onLocaleChanged(const Locale('de')),
+                    ),
+                    _LocaleTile(
+                      title: localizations.settings_screen_language_english,
+                      isSelected: locale == const Locale('en'),
+                      onTap: () => onLocaleChanged(const Locale('en')),
+                    ),
+                  ],
                 ),
               ),
-              _LocaleTile(
-                title: localizations.settings_screen_language_system,
-                isSelected: locale == null,
-                onTap: () => onLocaleChanged(null),
-              ),
-              _LocaleTile(
-                title: localizations.settings_screen_language_german,
-                isSelected: locale == const Locale('de'),
-                onTap: () => onLocaleChanged(const Locale('de')),
-              ),
-              _LocaleTile(
-                title: localizations.settings_screen_language_english,
-                isSelected: locale == const Locale('en'),
-                onTap: () => onLocaleChanged(const Locale('en')),
-              ),
-            ],
+            ),
           ),
         );
       },
