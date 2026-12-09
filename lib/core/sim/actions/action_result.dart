@@ -7,10 +7,8 @@ enum ActionStatus {
   /// Action changed the game state.
   success,
 
-
   /// Action identifier was already applied.
   duplicate,
-
 
   /// Action was rejected without changing the state.
   rejected,
