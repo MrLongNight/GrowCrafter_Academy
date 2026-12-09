@@ -25,7 +25,7 @@ final class RoomClimate {
   }) {
     final instant = simTimeUtc.toUtc();
     final hour = instant.hour + instant.minute / 60;
-    final dailyAngle = 2 * math.pi * (hour - 15) / 24;
+    final dailyAngle = 2 * math.pi * (hour - 9) / 24;
     final dailyTemperature = math.sin(dailyAngle) *
         roomDailyTemperatureAmplitudeCelsius;
     final dailyHumidity = -math.sin(dailyAngle) *
