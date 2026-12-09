@@ -427,7 +427,10 @@ def process_config(config_path: Path, manifest_path: Path, qa_dir: Path, only_id
                     raise ValueError(f"{spec['id']}: crop_box {box} is outside the source or empty")
                 master=master.crop((left,top,right,bottom))
             if spec.get("background_removal"):
-                master=remove_magenta_background(master, spec["background_removal"])
+                try:
+                    master=remove_magenta_background(master, spec["background_removal"])
+                except ValueError as exc:
+                    raise ValueError(f"{spec['id']}: {exc}") from exc
             if spec.get("min_component_area"):
                 master=remove_small_alpha_components(master, int(spec["min_component_area"]))
             sprite=normalize_sprite(master,size,padding,trim,float(spec.get("content_scale",1.0)))
@@ -472,12 +475,15 @@ def process_config(config_path: Path, manifest_path: Path, qa_dir: Path, only_id
                 parent["file"],parent["role"]=out.as_posix(),"sprite"; parent.pop("derivedFiles",None)
         elif spec["mode"]=="grid":
             names=spec["names"]
-            sheet_background_removed = False
-            # Explicit cell boxes may tightly crop around foreground artwork.
-            # Estimate/remove the key on the complete master before cropping those cells.
-            if spec.get("background_removal") and "cell_boxes" in spec:
-                master = remove_magenta_background(master, spec["background_removal"])
-                sheet_background_removed = True
+            grid_key_options = None
+            # A sprite sheet has one common backdrop. Estimate its key once from
+            # the full master perimeter, never from each cropped cell (which may
+            # be mostly foreground artwork at its own perimeter).
+            if spec.get("background_removal"):
+                grid_key_options = dict(spec["background_removal"])
+                if grid_key_options.get("auto_color_from_border"):
+                    grid_key_options["color"] = list(_estimate_border_color(master))
+                    grid_key_options["auto_color_from_border"] = False
             if "cell_boxes" in spec:
                 boxes=spec["cell_boxes"]
                 if len(boxes)!=len(names):
@@ -503,8 +509,14 @@ def process_config(config_path: Path, manifest_path: Path, qa_dir: Path, only_id
             cells=[cell for _,cell in selected]
             if not names:
                 raise ValueError(f"{spec['id']}: grid has no named cells to process")
-            if spec.get("background_removal") and not sheet_background_removed:
-                cells=[remove_magenta_background(cell, spec["background_removal"]) for cell in cells]
+            if grid_key_options:
+                keyed_cells = []
+                for name, cell in zip(names, cells):
+                    try:
+                        keyed_cells.append(remove_magenta_background(cell, grid_key_options))
+                    except ValueError as exc:
+                        raise ValueError(f"{spec['id']}/{name}: {exc}") from exc
+                cells = keyed_cells
             if spec.get("min_component_area"):
                 cells=[remove_small_alpha_components(cell, int(spec["min_component_area"])) for cell in cells]
             sprites=normalize_shared_sprites(cells,size,padding) if spec.get("scale_mode")=="shared" else [normalize_sprite(c,size,padding,trim) for c in cells]

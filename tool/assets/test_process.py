@@ -169,14 +169,13 @@ class ChromaKeyTests(unittest.TestCase):
                 "min_removed_fraction": 0.025,
             })
 
-    def test_auto_key_is_estimated_independently_for_each_grid_cell(self):
+    def test_auto_key_is_estimated_once_from_master_for_all_grid_cells(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             source = root / "sheet.png"
             sheet = Image.new("RGB", (80, 40), (246, 28, 173))
             draw = ImageDraw.Draw(sheet)
             draw.rectangle((12, 10, 27, 30), fill=(50, 60, 70))
-            draw.rectangle((40, 0, 79, 39), fill=(228, 15, 158))
             draw.rectangle((52, 10, 67, 30), fill=(65, 70, 75))
             sheet.save(source)
 
@@ -199,6 +198,7 @@ class ChromaKeyTests(unittest.TestCase):
                 output = Image.open(root / "sprites" / f"{name}.png").convert("RGBA")
                 self.assertEqual(output.getpixel((0, 0))[3], 0)
                 self.assertEqual(output.getpixel((32, 32))[3], 255)
+                self.assertIsNotNone(output.getchannel("A").getbbox())
 
 
     def test_removes_magenta_background_and_connected_shadow_but_preserves_enclosed_magenta_detail(self):
@@ -344,13 +344,16 @@ class PipelineIntegrationTests(unittest.TestCase):
             entries={a["id"]:a for a in json.loads(manifest.read_text(encoding="utf-8"))["assets"]}
             self.assertEqual(entries["test_sheet"]["derivedFiles"],[(root/"sprites"/"present.png").as_posix()])
 
-    def test_grid_processing_chroma_keys_each_enclosed_cell_after_inset(self):
+    def test_grid_processing_reuses_master_key_for_every_cropped_cell(self):
         with tempfile.TemporaryDirectory() as td:
             root=Path(td); source=root/"sheet.png"
-            sheet=Image.new("RGB",(80,40),(193,83,152)); draw=ImageDraw.Draw(sheet)
+            sheet=Image.new("RGB",(80,40),(246,28,173)); draw=ImageDraw.Draw(sheet)
             for left in (0,40):
                 draw.rectangle((left,0,left+39,39),outline=(35,35,40),width=3)
                 draw.rectangle((left+15,14,left+24,25),fill=(40,100,180))
+            # The second icon is deliberately wider and approaches the cell edge,
+            # so estimating a separate key from that cell's perimeter would be unsafe.
+            draw.rectangle((52,6,76,33),fill=(65,70,75))
             sheet.save(source)
             manifest=root/"manifest.json"
             manifest.write_text(json.dumps({"assets":[{"id":"test_sheet","phase":"MVP","status":"draft","promptId":"p","source":"game_asset_studio","date":"2026-12-09"}]}),encoding="utf-8")
@@ -359,14 +362,19 @@ class PipelineIntegrationTests(unittest.TestCase):
                 "id":"test_sheet","source":str(source),"mode":"grid","rows":1,"columns":2,
                 "cell_inset":4,"names":["first","second"],"output_dir":str(root/"sprites"),
                 "canvas_size":64,"padding":4,
-                "background_removal":{"color":[193,83,152],"chroma_tolerance":0.02,"edge_tolerance":0.22,"min_brightness":35}
+                "background_removal":{
+                    "color":[255,0,255],"auto_color_from_border":True,
+                    "chroma_tolerance":0.06,"auto_chroma_tolerance":0.18,
+                    "edge_tolerance":0.22,"min_brightness":35,
+                    "min_removed_fraction":0.025,"max_residual_edge_fraction":0.025
+                }
             }]}),encoding="utf-8")
             result=process_config(config,manifest,root/"qa")
             self.assertEqual(len(result["outputs"]),2)
             for name in ("first","second"):
                 output=Image.open(root/"sprites"/f"{name}.png").convert("RGBA")
                 self.assertEqual(output.getpixel((0,0))[3],0)
-                self.assertGreater(output.getchannel("A").getbbox()[2],0)
+                self.assertIsNotNone(output.getchannel("A").getbbox())
                 self.assertEqual(output.getpixel((32,32))[3],255)
 
     def test_single_asset_crop_box_removes_external_bars_before_normalization(self):
