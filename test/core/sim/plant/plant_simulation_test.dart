@@ -141,7 +141,11 @@ void main() {
       var current = plant(age: 10 * 86400);
       final rng = SeededRng(777);
       PlantDied? deathEvent;
-      for (var minute = 0; minute < 5 * 24 * 60 && deathEvent == null; minute++) {
+      for (
+        var minute = 0;
+        minute < 5 * 24 * 60 && deathEvent == null;
+        minute++
+      ) {
         final result = PlantSimulation.advanceMinute(
           plant: current,
           strain: strain,
@@ -153,7 +157,7 @@ void main() {
         current = result.plant;
         deathEvent = result.events.whereType<PlantDied>().firstOrNull;
       }
-  
+
       expect(current.moisture, 0);
       expect(current.health, 0);
       expect(deathEvent, isNotNull);
