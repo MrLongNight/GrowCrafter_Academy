@@ -1,3 +1,5 @@
+import 'package:growcrafter_academy/core/config/plant_config.dart';
+
 /// Applies ordered migrations to persisted game-state JSON.
 ///
 /// Migrations copy their input and never mutate the caller's map. Unknown
