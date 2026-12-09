@@ -1,5 +1,4 @@
 import 'package:growcrafter_academy/core/config/climate_config.dart';
-import 'package:growcrafter_academy/core/sim/climate/tent_climate.dart';
 
 /// LED lamp settings used by the basic equipment tier.
 final class LedLamp {
@@ -146,15 +145,16 @@ final class ClimateEquipmentSetup {
   );
 
   /// Returns a sensor reading with its configured, bounded measurement offsets.
-  ClimateMeasurement measure(TentClimate climate) {
+  ClimateMeasurement measure({
+    required double temperatureCelsius,
+    required double relativeHumidityPercent,
+  }) {
     _validate();
     return ClimateMeasurement(
-      temperatureCelsius: (climate.temperatureCelsius +
-              sensor.temperatureErrorCelsius)
+      temperatureCelsius: (temperatureCelsius + sensor.temperatureErrorCelsius)
           .clamp(-10, 60)
           .toDouble(),
-      relativeHumidityPercent: (climate.relativeHumidityPercent +
-              sensor.humidityErrorPercent)
+      relativeHumidityPercent: (relativeHumidityPercent + sensor.humidityErrorPercent)
           .clamp(0, 100)
           .toDouble(),
     );
