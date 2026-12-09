@@ -26,7 +26,9 @@ void main() {
     tester.binding.platformDispatcher.localesTestValue = const [Locale('de')];
     addTearDown(tester.binding.platformDispatcher.clearLocalesTestValue);
 
-    await tester.pumpWidget(const MyApp());
+    await tester.pumpWidget(
+      const ProviderScope(child: MyApp(enableLifecycle: false)),
+    );
     await tester.pumpAndSettle();
 
     final homeContext = tester.element(find.byType(Scaffold).first);
@@ -63,7 +65,9 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
 
-      await tester.pumpWidget(const MyApp());
+      await tester.pumpWidget(
+      const ProviderScope(child: MyApp(enableLifecycle: false)),
+    );
       await tester.pumpAndSettle();
 
       final homeConstraints = tester.widget<ConstrainedBox>(
