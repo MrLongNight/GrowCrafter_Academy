@@ -169,7 +169,7 @@ void main() {
   test('tent climate remains bounded and rejects invalid equipment values', () {
     final room = RoomClimate.at(
       baseline: baseline,
-      simTimeUtc: DateTime.utc(2026, 1, 1),
+      simTimeUtc: DateTime.utc(2026),
     );
     expect(
       () => TentClimate.calculate(
