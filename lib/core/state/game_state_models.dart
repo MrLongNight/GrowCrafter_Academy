@@ -13,10 +13,7 @@ final class GameSettings {
       throw ArgumentError.value(language, 'language');
     }
     if (reminderIntervalHours != null && reminderIntervalHours! < 1) {
-      throw ArgumentError.value(
-        reminderIntervalHours,
-        'reminderIntervalHours',
-      );
+      throw ArgumentError.value(reminderIntervalHours, 'reminderIntervalHours');
     }
   }
 
