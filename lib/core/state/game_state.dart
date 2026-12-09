@@ -16,14 +16,8 @@ final class GameState {
       'schemaVersion': SaveMigrator.currentVersion,
       'createdAtUtc': timestamp,
       'lastSeenUtc': timestamp,
-      'sim': <String, Object?>{
-        'nowUtc': timestamp,
-        'accumulatorMicros': 0,
-      },
-      'time': <String, Object?>{
-        'permanentFactor': 'x2',
-        'activeBoost': null,
-      },
+      'sim': <String, Object?>{'nowUtc': timestamp, 'accumulatorMicros': 0},
+      'time': <String, Object?>{'permanentFactor': 'x2', 'activeBoost': null},
       'rng': rng.toJson(),
       'settings': <String, Object?>{
         'language': 'de',
@@ -58,10 +52,7 @@ final class GameState {
     final rawCreatedAtUtc = migrated['createdAtUtc'];
     final createdAtUtc = _readUtcDate(rawCreatedAtUtc, 'createdAtUtc');
     final rawLastSeenUtc = migrated['lastSeenUtc'];
-    final lastSeenUtc = _readUtcDate(
-      rawLastSeenUtc,
-      'lastSeenUtc',
-    );
+    final lastSeenUtc = _readUtcDate(rawLastSeenUtc, 'lastSeenUtc');
     final rng = _readMap(migrated['rng'], 'rng');
     SeededRng.fromJson(rng);
     final sim = _readMap(migrated['sim'], 'sim');
