@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 4,
+  "createdAtUtc": "2026-12-08T10:00:00.000Z",
+  "lastSeenUtc": "2026-12-08T12:00:00.000Z",
+  "sim": {
+    "nowUtc": "2026-12-08T12:00:00.000Z",
+    "accumulatorMicros": 0
+  },
+  "time": {
+    "permanentFactor": "x1",
+    "activeBoost": null
+  },
+  "rng": {
+    "algorithm": "pcg32-xsh-rr-64/32",
+    "version": 1,
+    "state": "853c49e6748fea9b",
+    "increment": "000000000000006d",
+    "rootSeed": "000000000000002a",
+    "streamKey": "0000000000000000",
+    "gaussianSpare": null
+  },
+  "settings": {
+    "language": "de",
+    "examsEnabled": true,
+    "reminderIntervalHours": null
+  },
+  "player": {
+    "appearance": {},
+    "jobId": null
+  },
+  "wallet": {"coins": 500},
+  "inventory": [],
+  "unlocks": {"courseProgress": {}, "categories": []},
+  "room": {
+    "plantSlots": 3,
+    "tent": null,
+    "equipment": {
+      "lamp": {
+        "id": "lamp",
+        "type": "ledLamp",
+        "tier": "basic",
+        "attributes": {"enabled": true}
+      }
+    },
+    "environment": {
+      "temperatureCelsius": 22.0,
+      "relativeHumidityPercent": 55.0
+    }
+  },
+  "plants": [
+    {
+      "id": "plant-v4",
+      "strainId": "amber_drift",
+      "phenotype": {},
+      "stage": "seedling",
+      "ageSimSeconds": 86400,
+      "size": 0.1,
+      "moisture": 60.0,
+      "nutrients": 55.0,
+      "health": 100.0,
+      "stress": 0.0,
+      "potSizeLiters": 10.0,
+      "rootHealth": 100.0,
+      "substratePh": 6.5,
+      "careStats": {}
+    }
+  ],
+  "harvests": [],
+  "journal": [],
+  "progress": {"xp": 0}
+}
