@@ -84,3 +84,35 @@ const double plantHighLightStressFactor = 1.5;
 /// Optimal moisture and nutrient centers used by the growth model.
 const double plantOptimalMoisturePercent = 58;
 const double plantOptimalNutrientPercent = 55;
+
+/// Fixed offsets and multipliers used by water and nutrient consumption.
+const double plantBaseWaterUseOffset = 0.4;
+const double plantBaseNutrientUseOffset = 0.5;
+const double plantTemperatureWaterRangeCelsius = 15;
+const double plantTemperatureWaterDivisor = 30;
+const double plantHumidityWaterOffset = 0.7;
+const double plantLightWaterOffset = 0.5;
+const double plantRootRecoveryFactor = 0.25;
+const double plantHealthRecoveryFactor = 0.2;
+
+/// Growth-response radii around phase-specific climate targets.
+const double plantMoistureGrowthTolerance = 45;
+const double plantNutrientGrowthTolerance = 55;
+const double plantTemperatureGrowthToleranceCelsius = 12;
+const double plantHumidityGrowthTolerancePercent = 45;
+
+/// Relative stress contribution of each modeled environmental mismatch.
+const double plantMoistureStressWeight = 1;
+const double plantNutrientStressWeight = 0.8;
+const double plantTemperatureStressWeight = 1;
+const double plantHumidityStressWeight = 0.8;
+const double plantLightStressWeight = 0.7;
+
+/// Nutrient-use multipliers by growth phase.
+const double plantSeedNutrientMultiplier = 0.6;
+const double plantGerminationNutrientMultiplier = 0.6;
+const double plantSeedlingNutrientMultiplier = 0.8;
+const double plantVegetativeNutrientMultiplier = 1;
+const double plantPreflowerNutrientMultiplier = 1.2;
+const double plantFloweringNutrientMultiplier = 1.5;
+const double plantRipeNutrientMultiplier = 0;
