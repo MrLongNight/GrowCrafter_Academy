@@ -4,6 +4,7 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+- [M2] M2.5: Riverpod-GameSession, Lifecycle-Service mit Resume-Catch-up/Foreground-Pause und sekündlichen ForegroundTicker ergänzt; FakeClock-Tests für x1/x2 hinzugefügt.\n
 - [K5] Typisierte, unveränderliche Domänenmodelle für Einstellungen, Wallet, Zeit, Spieler, Freischaltungen und Raum; `GameState.copyWith` ersetzt JSON-Roundtrips im Catch-up.
 - [A] Vier Topf-Master-Sheets erfolgreich verarbeitet; 16 befüllte Topfvarianten ins Runtime-Manifest importiert. Perlit-Austritt am großen Stofftopf korrigiert und erneut importiert.
 - [K2] Quality-CI prüft Formatierung ohne Quellcode-Umschreibung oder automatische Fix-Commits; Lockfile-Synchronität wird direkt nach `flutter pub get` geprüft.
