@@ -13,25 +13,26 @@ Verbindliche Spezifikation und vollständige Zielplanung: [ASSETS.md](ASSETS.md)
 
 ## Verifizierter Transparenz- und Fortschrittsstand
 
-**Stand: 09.12.2026 · letzter erfolgreicher Asset-Import: `5bf072c`**
+**Stand: 09.12.2026 · letzter erfolgreicher Asset-Import: `3964b62`**
 
-- **46 PNG-Dateien mit echter Alpha-Transparenz liegen im Repository.**
-- Davon **44 aufbereitete Laufzeit-Sprites**: 18 Equipment-Dateien, 4 Gegenstands-Sprites, 12 UI-Statussymbole und 10 gesunde Pflanzen-Wachstumsphasen.
+- **58 PNG-Dateien mit echter Alpha-Transparenz liegen im Repository.**
+- Davon **56 aufbereitete Laufzeit-Sprites**: 18 Equipment-Dateien, 4 Gegenstands-Sprites, 12 UI-Statussymbole, 10 gesunde Pflanzenphasen und 12 Pflanzen-Zustandsvarianten.
 - Die 18 Equipment-Dateien umfassen 9 reguläre Sprite-Kandidaten, 8 Rotorframes aus einem verworfenen Animationssatz und 1 Thermo-Hygrometer-QA-Test. Rotorframes bleiben verworfen; der Thermo-Hygrometer ist kein finales Shop-/Ingame-Asset.
 - Zusätzlich liegen **2 transparente Growzelt-Originale** unter `assets/source/generated/`; sie sind noch nicht zu normierten Laufzeit-Sprites verarbeitet.
-- **Formell freigegeben: 0 von 51 Manifest-Einträgen.** Alle 51 Einträge bleiben `draft`; erfolgreiche Verarbeitung und Alpha-Transparenz ersetzen keine manuelle Sichtfreigabe.
+- Das Manifest enthält **63 aktive Einträge**; alle 63 sind im Repository. **Formell freigegeben: 0 von 63.** Transparenz und erfolgreicher Import ersetzen keine manuelle Sichtfreigabe.
 
-Die 26 neuen MVP-Kandidaten, die auf dem kombinierten Kontaktbogen zu sehen sind, bestehen aus 4 Gegenständen, 12 UI-Symbolen und 10 Pflanzenphasen. Die zehn gesunden Pflanzenphasen sind vollständig vorhanden: Samen, Keimling, Sämling, Vegetation 1, Vegetation 2, Vorblüte, Blüte 1, Blüte 2, Blüte 3 und Erntereife. Alle Pflanzen-Sprites liegen als 512×512-RGBA-PNGs vor.
+Die **38 neuen MVP-Kandidaten** für die Sichtkontrolle bestehen aus 4 Gegenständen, 12 UI-Symbolen, 10 gesunden Pflanzenphasen und 12 Pflanzen-Zustandsvarianten. Alle 56 Laufzeit-Sprites sind technisch als RGBA-PNG mit echtem Alpha-Kanal geprüft: 34 Dateien à 256×256 und 22 Dateien à 512×512.
+
+Die zwölf Zustandsvarianten sind für `veg2` und `bluete2` vorhanden. Vier Motive wurden nach der ersten Sichtkontrolle neu generiert, die Welk-Grafik erhielt zusätzlich einen Crop-Box-Zuschnitt gegen schwarze Randstreifen. Die Zustände Überwässerung, Mangel und Blütenschimmel sind visuell klar; die beiden Hitze-Varianten sind weiterhin zu subtil und müssen vor einer Freigabe nachgebessert werden. Alle zwölf bleiben `draft`.
 
 Die neue UI-Quelle liefert elf Statussymbole aus dem 4×3-Sheet; der leere Stern wird aus dem passenden Gegenstands-Sprite wiederverwendet. Das alte opake Statussymbol-Sheet bleibt als Altquelle archiviert. Das alte ungleichmäßige Pflanzen-Master ist ebenfalls archiviert; die neue 1×5-Quelle wurde mit expliziten Zellkoordinaten, Randbereinigung und Chroma-Key verarbeitet.
 
 **Letzte erfolgreiche gezielte Importe:**
-- Kleine Gegenstände: [GitHub Action #48216598536](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48216598536), Import-Commit [d82bc6e](https://github.com/MrLongNight/GrowCrafter_Academy/commit/d82bc6e7933bf8f521f42c4a52da3c25ca858245).
+- Kleine Gegenstände: [GitHub Action #48216598536](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48216598536).
 - UI-Statussymbole: [GitHub Action #48218171745](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48218171745).
-- Erste fünf Pflanzenphasen: [GitHub Action #48219958928](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48219958928).
-- Fünf ergänzte Pflanzenphasen und Bereinigung der Alpha-Ränder: [GitHub Action #48221194458](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48221194458). Das QA-Artefakt `growcrafter-asset-qa` ist bis **23.12.2026** verfügbar.
-
-**Separates Projekt-CI:** Die Flutter-Qualitätsprüfung [#48221194451](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48221194451) ist unabhängig von der Asset-Pipeline fehlgeschlagen: `dart format --set-exit-if-changed .` würde `test/data/save/android_backup_config_test.dart` ändern. Analyze, Tests und Guardrails wurden deshalb in diesem Lauf übersprungen; der Asset-Import selbst ist erfolgreich. Der Android-APK-Build [#48221194456](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48221194456) läuft separat.
+- Gesunde Pflanzenphasen: [GitHub Action #48221194458](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48221194458).
+- Zwölf Zustandsvarianten, einschließlich nachgeschärfter Versionen: [GitHub Action #48223401589](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48223401589).
+- Schwarze Randstreifen aus `veg2_welk` entfernt; Crop-Box-Regressionstest und erneuter Import erfolgreich: [GitHub Action #48223948195](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48223948195).
 
 ## Aktueller Stand nach Asset-Gruppe
 
@@ -40,7 +41,7 @@ Die neue UI-Quelle liefert elf Statussymbole aus dem 4×3-Sheet; der leere Stern
 | Kleine Gegenstände | Neues 4er-Master-Sheet: Lernbuch, voller Stern, leerer Stern, Klemmbrett (2×2) | **Importiert** nach `assets/sprites/gegenstaende/`; 4 Dateien à 256×256, Alpha-Kanal technisch geprüft | **Sichtprüfung offen** – die Kontaktbogen-Vorschau ist sauber; finale Freigabe bleibt beim Nutzer |
 | UI-Statussymbole | Neue 4×3-Generierung (`cmxfjmxdf0009lc084hbyf916`); elf Symbole aus dem Sheet, leerer Stern aus dem Gegenstands-Asset | **Importiert** nach `assets/ui/icons/`; 12 PNGs à 256×256, Alpha-Kanal technisch geprüft | **Sichtprüfung offen** – die 12 Symbole sind importiert und im Kontaktbogen geprüft; finale Freigabe bleibt beim Nutzer |
 | Pflanzen-Wachstum | Zehn gesunde Phasen vollständig vorhanden; 5 aus dem 1×5-Master, 5 als Einzel-Sprites | **Importiert** nach `assets/sprites/pflanzen/`; 10 Dateien à 512×512, RGBA mit echtem Alpha-Kanal | **Sichtprüfung offen** – Silhouetten, Stufenabstände, identische Topfgröße und Blütenprogression prüfen |
-| Pflanzen-Zustände | 12 Varianten generiert: 6 Zustände für `veg2`, 6 Zustände für `bluete2` (welk, ueberwaessert, mangel, brand, hitze, schimmel) | **In Pipeline vorbereitet** als Einzelbilder mit Referenz auf die jeweilige gesunde Phase; Ziel `assets/sprites/pflanzen/` | **Pipeline-Lauf ausstehend** – Alpha-Kanal, identische Pose/Topf und die jeweils einzige Zustandsänderung prüfen |
+| Pflanzen-Zustände | 12 Varianten vorhanden: 6 Zustände für `veg2`, 6 Zustände für `bluete2` (welk, ueberwaessert, mangel, brand, hitze, schimmel) | **Importiert** nach `assets/sprites/pflanzen/`; 12 Dateien à 512×512, RGBA mit echtem Alpha-Kanal | **Sichtprüfung offen** – Überwässerung, Mangel und Blütenschimmel klar; beide Hitze-Varianten noch zu subtil und nachzubessern |
 | Growzelt | Geschlossene und offene Rohbilder vorhanden | Einzelverarbeitung nach `assets/sprites/equipment/growzelt_geschlossen_leer.png` und `growzelt_offen_leer.png` konfiguriert | **Offen** – Geometrie, Variantenkonsistenz und Alpha prüfen |
 | Equipment | LED-Shop + Ingame AUS/EIN; Abluftventilator-Shop; Aktivkohlefilter-Shop; Umluftventilator-Shop + Ingame-Basis; Flexschlauch-Shop + Ingame-Form vorhanden | Laufzeitdateien liegen unter `assets/sprites/equipment/`; Umluft-Rotorframes sind über die Pipeline aus der Ingame-Basis vorgesehen | **Gemischt / offen** – die vorhandenen Manifest-Einträge sind überwiegend noch `draft`; Rotorframes nicht ohne erneute Sichtprüfung freigeben. Der Thermo-Hygrometer ist bisher nur ein Hintergrundentfernungs-Test, kein finaler Shop-/Ingame-Sprite |
 | Wohnung / Szenen | Noch kein freigegebener Satz für Tag/Abend/Nacht und Wohnungsdekoration im aktiven Manifest | Zielstruktur laut ASSETS.md | **Fehlt / nicht begonnen** |
@@ -91,13 +92,30 @@ Die neue UI-Quelle liefert elf Statussymbole aus dem 4×3-Sheet; der leere Stern
 | `pflanze_bluete3_gesund` | `assets/sprites/pflanzen/pflanze_bluete3_gesund.png` | Einzel-Sprite | Importiert, 512×512, Alpha geprüft; isolierte Partikel entfernt | Offen – Blütendichte und Blattanteil prüfen |
 | `pflanze_erntereif_gesund` | `assets/sprites/pflanzen/pflanze_erntereif_gesund.png` | Einzel-Sprite | Importiert, 512×512, Alpha geprüft; isolierte Partikel entfernt | Offen – Ernte-Reife klar von Blüte 3 trennen |
  
+## Sichtprüfung – Pflanzen-Zustandsvarianten
+
+| ID | Datei | Referenz | Import | Sichtprüfung |
+|---|---|---|---|---|
+| `pflanze_veg2_welk` | `assets/sprites/pflanzen/pflanze_veg2_welk.png` | Vegetation 2 gesund | Importiert, 512×512, Alpha geprüft; schwarze Randstreifen per Crop-Box entfernt | Offen – stärkere Blatt-Hängung gegen gesund prüfen |
+| `pflanze_veg2_ueberwaessert` | `assets/sprites/pflanzen/pflanze_veg2_ueberwaessert.png` | Vegetation 2 gesund | Importiert, 512×512, Alpha geprüft | Offen – abgesenkte Blätter und nasse Erde gut erkennbar |
+| `pflanze_veg2_mangel` | `assets/sprites/pflanzen/pflanze_veg2_mangel.png` | Vegetation 2 gesund | Importiert, 512×512, Alpha geprüft | Offen – gelbe untere Blätter klar erkennbar |
+| `pflanze_veg2_brand` | `assets/sprites/pflanzen/pflanze_veg2_brand.png` | Vegetation 2 gesund | Importiert, 512×512, Alpha geprüft | Offen – braune Blattspitzen bei Zielgröße prüfen |
+| `pflanze_veg2_hitze` | `assets/sprites/pflanzen/pflanze_veg2_hitze.png` | Vegetation 2 gesund | Importiert, 512×512, Alpha geprüft | **Nachbesserung** – Blatt-Curling im Kontaktbogen zu schwach |
+| `pflanze_veg2_schimmel` | `assets/sprites/pflanzen/pflanze_veg2_schimmel.png` | Vegetation 2 gesund | Importiert, 512×512, Alpha geprüft | Offen – weiße/graue Blattbeläge sichtbar |
+| `pflanze_bluete2_welk` | `assets/sprites/pflanzen/pflanze_bluete2_welk.png` | Blüte 2 gesund | Importiert, 512×512, Alpha geprüft | Offen – Blatt-Hängung gegen gesund prüfen |
+| `pflanze_bluete2_ueberwaessert` | `assets/sprites/pflanzen/pflanze_bluete2_ueberwaessert.png` | Blüte 2 gesund | Importiert, 512×512, Alpha geprüft | Offen – hängende Fächerblätter gut erkennbar |
+| `pflanze_bluete2_mangel` | `assets/sprites/pflanzen/pflanze_bluete2_mangel.png` | Blüte 2 gesund | Importiert, 512×512, Alpha geprüft | Offen – gelbe untere Blätter klar erkennbar |
+| `pflanze_bluete2_brand` | `assets/sprites/pflanzen/pflanze_bluete2_brand.png` | Blüte 2 gesund | Importiert, 512×512, Alpha geprüft | Offen – braune Blattspitzen bei Zielgröße prüfen |
+| `pflanze_bluete2_hitze` | `assets/sprites/pflanzen/pflanze_bluete2_hitze.png` | Blüte 2 gesund | Importiert, 512×512, Alpha geprüft | **Nachbesserung** – Blatt-Curling im Kontaktbogen zu schwach |
+| `pflanze_bluete2_schimmel` | `assets/sprites/pflanzen/pflanze_bluete2_schimmel.png` | Blüte 2 gesund | Importiert, 512×512, Alpha geprüft | Offen – weiße/graue Blütenbeläge deutlich sichtbar |
+ 
 **Prüfkriterien:** Comic-Stil passend zu den vorhandenen Szenen; keine Außen-/Kontaktschatten; keine Magenta-Reste; echte Transparenz außerhalb der Objektkontur; vollständige Silhouette; zentriert und bei Zielgröße lesbar. Erst nach dieser Prüfung Status in `assets/manifest.json` auf `approved` setzen.
 
 ## Nächste Asset-Pakete
 
-1. Den kombinierten 26er-Kontaktbogen (4 Gegenstände, 12 UI-Symbole, 10 Pflanzenphasen) durch den Nutzer sichtprüfen lassen; bis dahin bleiben alle Einträge `draft`.
-2. Die 12 geplanten Pflanzen-Zustandsvarianten gemäß `ASSETS.md` generieren und gezielt importieren.
-3. Growzelt-Quellbilder als normierte Laufzeit-Sprites verarbeiten und die Variantenkonsistenz prüfen.
+1. Den kombinierten **38er-Kontaktbogen** und den separaten 12er-Zustandsbogen sichtprüfen; bis dahin bleiben alle 63 Manifest-Einträge `draft`.
+2. Die beiden transparenten Growzelt-Originale in die normierten Laufzeitdateien überführen und die Geometrie vergleichen.
+3. Die beiden Hitze-Zustände visuell verstärken und erneut importieren.
 4. Restliches MVP-Equipment priorisiert nach tatsächlichem Bedarf der Shop- und Wohnungsszene ergänzen.
 5. Wohnung, Charakter, Growshop, Ernte/Entsorgung, Kurse und Job-Szene nach den Vorgaben aus `ASSETS.md` vervollständigen.
 
