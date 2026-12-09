@@ -311,7 +311,7 @@
         "ui_icon_pruefung",
         "ui_icon_tagebuch",
         "ui_icon_stern_voll",
-        "ui_icon_stern_leer"
+        null
       ],
       "output_dir": "assets/ui/icons",
       "canvas_size": 256,
@@ -328,6 +328,15 @@
         "min_brightness": 35
       },
       "cell_inset": 28
+    },
+    {
+      "id": "ui_icon_stern_leer",
+      "source": "assets/sprites/gegenstaende/gegenstand_stern_leer.png",
+      "mode": "single",
+      "output": "assets/ui/icons/ui_icon_stern_leer.png",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true
     }
   ]
 }

@@ -563,13 +563,13 @@
       "id": "ui_icon_stern_leer",
       "phase": "MVP",
       "status": "draft",
-      "promptId": "cmxfjb4i90001lc08fbo6d3p2",
+      "promptId": "cmxf4larl0003la08z3og46k9",
       "source": "game_asset_studio",
       "date": "2026-12-09",
-      "sourceId": "ui_status_icons_master_sheet",
+      "sourceId": "gegenstaende_master_sheet",
       "transferStatus": "in_repo",
       "file": "assets/ui/icons/ui_icon_stern_leer.png",
-      "notes": "Extracted from master sheet ui_status_icons_master_sheet; pending visual QA."
+      "notes": "Reused from the matching hand-drawn filled/empty star asset pair in the objects set; copied and normalized for the UI icon target. Pending visual QA."
     }
   ],
   "rejected": [

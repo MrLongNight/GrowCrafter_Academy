@@ -380,6 +380,11 @@ def process_config(config_path: Path, manifest_path: Path, qa_dir: Path, only_id
                 int(spec.get("cell_inset", 0)),
             )
             if len(cells)!=len(names): raise ValueError(f"{spec['id']}: grid cells={len(cells)}, names={len(names)}")
+            selected=[(name,cell) for name,cell in zip(names,cells) if name is not None]
+            names=[name for name,_ in selected]
+            cells=[cell for _,cell in selected]
+            if not names:
+                raise ValueError(f"{spec['id']}: grid has no named cells to process")
             if spec.get("background_removal"):
                 cells=[remove_magenta_background(cell, spec["background_removal"]) for cell in cells]
             if spec.get("min_component_area"):

@@ -186,6 +186,28 @@ class PipelineIntegrationTests(unittest.TestCase):
             self.assertEqual(Image.open(root/"sprites/red.png").getpixel((0,0))[3],0)
 
 
+    def test_grid_processing_skips_unnamed_blank_cell(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td); source=root/"sheet.png"
+            sheet=Image.new("RGB",(80,40),(193,83,152)); draw=ImageDraw.Draw(sheet)
+            draw.rectangle((4,4,35,35),fill=(45,95,170))
+            sheet.save(source)
+            manifest=root/"manifest.json"
+            manifest.write_text(json.dumps({"assets":[{"id":"test_sheet","phase":"MVP","status":"draft","promptId":"p","source":"game_asset_studio","date":"2026-12-09"}]}),encoding="utf-8")
+            config=root/"processing.json"
+            config.write_text(json.dumps({"assets":[{
+                "id":"test_sheet","source":str(source),"mode":"grid","rows":1,"columns":2,
+                "cell_inset":2,"names":["present",None],"output_dir":str(root/"sprites"),
+                "canvas_size":64,"padding":4,
+                "background_removal":{"color":[193,83,152],"chroma_tolerance":0.02,"edge_tolerance":0.22,"min_brightness":35}
+            }]}),encoding="utf-8")
+            result=process_config(config,manifest,root/"qa")
+            self.assertEqual(len(result["outputs"]),1)
+            self.assertTrue((root/"sprites"/"present.png").is_file())
+            self.assertFalse((root/"sprites"/"None.png").exists())
+            entries={a["id"]:a for a in json.loads(manifest.read_text(encoding="utf-8"))["assets"]}
+            self.assertEqual(entries["test_sheet"]["derivedFiles"],[(root/"sprites"/"present.png").as_posix()])
+
     def test_grid_processing_chroma_keys_each_enclosed_cell_after_inset(self):
         with tempfile.TemporaryDirectory() as td:
             root=Path(td); source=root/"sheet.png"
