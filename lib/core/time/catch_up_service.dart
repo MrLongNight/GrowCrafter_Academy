@@ -219,6 +219,13 @@ final class CatchUpService {
         coinsEarned += outcome.coinsEarned;
         deaths.addAll(outcome.deaths);
         events.addAll(outcome.events);
+        for (final cause in outcome.deaths) {
+          if (!outcome.events.whereType<PlantDied>().any(
+            (event) => event.cause == cause,
+          )) {
+            events.add(PlantDied(cause: cause));
+          }
+        }
         remaining -= realChunk;
 
         if (yieldEverySimulationSteps != null) {
@@ -249,10 +256,6 @@ final class CatchUpService {
           events.add(const CatchUpCapped());
       }
     }
-    for (final death in deaths) {
-      events.add(PlantDied(cause: death));
-    }
-
     final lastSeen = requestedDelta.isNegative ? state.lastSeenUtc : now;
     final updatedState = currentState.copyWith(
       lastSeenUtc: lastSeen,
