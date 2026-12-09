@@ -1,6 +1,6 @@
 # MVP Asset-Status – GrowCrafter Academy
 
-Stand: 09.12.2026 · Letzter erfolgreicher Pflanzen-Import: [GitHub Actions Run 48308673368](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48308673368); Import-Commit: [2dcfaa0](https://github.com/MrLongNight/GrowCrafter_Academy/commit/2dcfaa0bb6c4e9d886f1013406fba0a4f9fdc94e).
+Stand: 09.12.2026 · Letzter erfolgreicher Gefäß-Import: [GitHub Actions Run 48330347238](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48330347238); vollständiger 16er-Gefäß-Import: [Run 48328892747](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48328892747).
 
 Dieser Tracker wird anhand des aktuellen GitHub-Repositories und des Asset-Manifests abgeleitet. Technische Verarbeitung und visuelle Freigabe werden getrennt gezählt.
 
@@ -8,13 +8,13 @@ Dieser Tracker wird anhand des aktuellen GitHub-Repositories und des Asset-Manif
 
 | Kennzahl | Stand |
 |---|---:|
-| Laufzeit-PNGs in `assets/sprites/**` und `assets/ui/**` | **113** |
-| Laufzeit-Fortschritt gegen bisherigen Richtwert von ca. 140 | **80.7 %** |
-| Quell-/Master-PNGs in `assets/source/generated/**` | **70** |
-| Manifest-Einträge | **129** |
-| Manifest-Einträge mit aktueller Datei im Repo | **129 / 129** |
+| Laufzeit-PNGs in `assets/sprites/**` und `assets/ui/**` | **125** |
+| Laufzeit-Fortschritt gegen bisherigen Richtwert von ca. 140 | **89.3 %** |
+| Quell-/Master-PNGs in `assets/source/generated/**` | **74** |
+| Manifest-Einträge | **145** |
+| Manifest-Einträge mit aktueller Datei im Repo | **145 / 145** |
 | Visuell final freigegeben | **0** |
-| Sichtprüfung offen (`draft`) | **129** |
+| Sichtprüfung offen (`draft`) | **145** |
 
 ## Laufzeit-Assets nach Kategorie
 
@@ -22,8 +22,8 @@ Dieser Tracker wird anhand des aktuellen GitHub-Repositories und des Asset-Manif
 |---|---:|---|
 | Equipment | 35 | Offen |
 | Pflanzenkörper | 23 | Offen |
-| Topf-Layer | 4 | Offen |
-| Medium-Layer | 4 | Offen |
+| Leere Gefäße | 4 | Offen |
+| Gefäße mit Medium | 16 | Offen |
 | Ernte-Props | 4 | Offen |
 | UI-Icons | 12 | Offen |
 | Gegenstände | 4 | Offen |
@@ -41,13 +41,15 @@ Dieser Tracker wird anhand des aktuellen GitHub-Repositories und des Asset-Manif
 |---|---:|
 | Gesunde Pflanzenphasen | **11** – Samen, Keimling, Sämling, vier vegetative Größen, drei Blühstadien, Erntereife |
 | Referenzbasierte Mangel-/Krankheitszustände | **12** – sechs Zustände für `veg2` und dieselben sechs für `bluete2` |
-| Eigenständige In-Game-Topf-Layer | **4** – Kunststoff/Stoff, jeweils klein/groß |
-| Eigenständige Medium-Oberflächen | **4** – Erde, Kokos, Tonkugeln, Perlit-Erde |
+| Leere In-Game-Gefäße | **4** – Kunststoff/Stoff, jeweils klein/groß |
+| Fertige Gefäße mit Medium | **16** – alle vier Gefäßtypen jeweils mit Erde, Kokos, Tonkugeln und Perlit-Erde |
 | Nachernte-Props | **4** – Trocknung, leeres/volles Glas, Trockennetz-Rahmen |
 
-**Modularer Aufbau:** Kein Pflanzenkörper enthält mehr einen Topf oder ein Medium. Die alten Pflanzenbilder wurden vollständig aus dem Repository und dem Manifest entfernt und nicht archiviert. Topf, Medium und Pflanzenkörper werden in der Szene getrennt positioniert; die Medium-Oberfläche wird an die Innenöffnung des gewählten Topfs angepasst.
+**Gefäß-Aufbau:** Pflanzenkörper bleiben vollständig topf- und mediumfrei. Für die Gefäße gibt es vier leere Varianten sowie 16 fertige Gefäß-mit-Medium-Sprites (Kunststoff/Stoff × klein/groß × vier Medien). Im Spiel wird genau ein leeres oder gefülltes Gefäß-Sprite gewählt; das Medium wird nicht als separates Layer gerendert. Die früheren vier isolierten Medium-Sprites und ihr Master-Sheet wurden aus Repo und Manifest gelöscht. Keine Archivkopien dieser verworfenen Laufzeit-Assets.
 
-**Wichtig:** Alle **129** Manifest-Einträge stehen weiterhin auf `draft`. Die technischen Importe und Kontaktbogen-Kontrollen ersetzen nicht die abschließende Sichtfreigabe durch den Projektverantwortlichen.
+**Charakter-Spike:** Das am 09.12. erzeugte Paper-Doll-Set wurde wegen des beanstandeten Stil-Mismatches vollständig aus Repo und Manifest entfernt. Es gibt derzeit keine Charakter-Sprites im Laufzeitordner; neue Charaktergenerierung muss zuerst exakt an die bestehenden Adult-Comic-Referenzen angepasst werden.
+
+**Wichtig:** Alle **145** Manifest-Einträge stehen weiterhin auf `draft`. Die technischen Importe und Kontaktbogen-Kontrollen ersetzen nicht die abschließende Sichtfreigabe durch den Projektverantwortlichen.
 
 ## Technische Verifikation der Pflanzen-Pipeline
 
@@ -59,7 +61,8 @@ Dieser Tracker wird anhand des aktuellen GitHub-Repositories und des Asset-Manif
 | Frühe und Blüte-Master | Erfolgreich | [Run 48303095764](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48303095764) |
 | Vegetative Zustände | Erfolgreich | [Runs 48304430107](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48304430107), [48305550413](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48305550413), [48305961698](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48305961698) |
 | Blüte-Zustände | Erfolgreich | [Run 48306638162](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48306638162) |
-| Topf-/Medium-Layer | Erfolgreich | [Run 48307244682](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48307244682), [48308194842](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48308194842) |
+| Leere Gefäße | Erfolgreich | Vier leere Gefäße Kunststoff/Stoff × klein/groß; [Run 48327713996](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48327713996) |
+| Gefäße mit Medium | Erfolgreich | 16 freigestellte 512×512-RGBA-Sprites; pro Gefäßtyp alle vier Medien; Ersatz der großen Stofftopf-Perlit-Variante in [Run 48330347238](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48330347238) |
 | Erntereife Pflanze | Erfolgreich | [Run 48308673368](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48308673368) |
 | Einheitliche Laufzeitgröße | Erfolgreich | Alle importierten Pflanzen-/Layer-Sprites werden auf 512×512 RGBA normiert |
 | Visuelle Endfreigabe | Offen | Die Kontaktbögen sind für die Sichtkontrolle vorbereitet; alle Einträge bleiben `draft` |
@@ -70,7 +73,7 @@ Dieser Tracker wird anhand des aktuellen GitHub-Repositories und des Asset-Manif
 - Frühe Stadien und gesunde Blüte: [Run 48303095764](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48303095764)
 - Vegetative Zustandsvarianten: [Runs 48304430107](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48304430107), [48305550413](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48305550413), [48305961698](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48305961698)
 - Blüte-Zustände: [Run 48306638162](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48306638162)
-- Topf- und Medium-Layer: [Runs 48307244682](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48307244682), [48308194842](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48308194842)
+- Gefäßvarianten leer/gefüllt: [Run 48328892747](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48328892747); korrigierte große Stofftopf-Perlit-Variante: [Run 48330347238](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48330347238)
 - Erntereife Pflanzenstufe: [Run 48308673368](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48308673368)
 
 ## Status-Legende
@@ -203,14 +206,30 @@ Dieser Tracker wird anhand des aktuellen GitHub-Repositories und des Asset-Manif
 | `pflanze_bluete2_hitze` | Pflanzenkörper | `assets/sprites/pflanzen/pflanze_bluete2_hitze.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
 | `pflanze_bluete2_schimmel` | Pflanzenkörper | `assets/sprites/pflanzen/pflanze_bluete2_schimmel.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
 | `plant_pots_ingame_master_v1` | Master-/Quellbilder | `assets/source/generated/pflanzen/plant_pots_ingame_master_v1.png` | Game Asset Studio | Quell-/Master-PNG | Offen (`draft`) |
-| `pflanze_topf_kunststoff_klein` | Topf-Layer | `assets/sprites/pflanzen/pflanze_topf_kunststoff_klein.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `pflanze_topf_kunststoff_gross` | Topf-Layer | `assets/sprites/pflanzen/pflanze_topf_kunststoff_gross.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `pflanze_topf_stoff_klein` | Topf-Layer | `assets/sprites/pflanzen/pflanze_topf_stoff_klein.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `pflanze_topf_stoff_gross` | Topf-Layer | `assets/sprites/pflanzen/pflanze_topf_stoff_gross.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `plant_medium_surface_master_v1` | Master-/Quellbilder | `assets/source/generated/pflanzen/plant_medium_surface_master_v1.png` | Game Asset Studio | Quell-/Master-PNG | Offen (`draft`) |
-| `pflanze_medium_erde` | Medium-Layer | `assets/sprites/pflanzen/pflanze_medium_erde.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `pflanze_medium_kokos` | Medium-Layer | `assets/sprites/pflanzen/pflanze_medium_kokos.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `pflanze_medium_tonkugeln` | Medium-Layer | `assets/sprites/pflanzen/pflanze_medium_tonkugeln.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `pflanze_medium_perlit_erde` | Medium-Layer | `assets/sprites/pflanzen/pflanze_medium_perlit_erde.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `topf_kunststoff_klein_medien_master_v1` | Master-/Quellbilder | `assets/source/generated/pflanzen/topf_kunststoff_klein_medien_master_v1.png` | Game Asset Studio | Quell-/Master-PNG | Offen (`draft`) |
+| `topf_kunststoff_gross_medien_master_v1` | Master-/Quellbilder | `assets/source/generated/pflanzen/topf_kunststoff_gross_medien_master_v1.png` | Game Asset Studio | Quell-/Master-PNG | Offen (`draft`) |
+| `topf_stoff_klein_medien_master_v1` | Master-/Quellbilder | `assets/source/generated/pflanzen/topf_stoff_klein_medien_master_v1.png` | Game Asset Studio | Quell-/Master-PNG | Offen (`draft`) |
+| `topf_stoff_gross_medien_master_v1` | Master-/Quellbilder | `assets/source/generated/pflanzen/topf_stoff_gross_medien_master_v1.png` | Game Asset Studio | Quell-/Master-PNG | Offen (`draft`) |
+| `topf_stoff_gross_perlit_erde_single_v1` | Master-/Quellbilder | `assets/source/generated/pflanzen/topf_stoff_gross_perlit_erde_single_v1.png` | Game Asset Studio | Quell-/Master-PNG | Offen (`draft`) |
+| `pflanze_topf_kunststoff_klein` | Leere Gefäße | `assets/sprites/pflanzen/pflanze_topf_kunststoff_klein.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `pflanze_topf_kunststoff_gross` | Leere Gefäße | `assets/sprites/pflanzen/pflanze_topf_kunststoff_gross.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `pflanze_topf_stoff_klein` | Leere Gefäße | `assets/sprites/pflanzen/pflanze_topf_stoff_klein.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `pflanze_topf_stoff_gross` | Leere Gefäße | `assets/sprites/pflanzen/pflanze_topf_stoff_gross.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `pflanze_topf_kunststoff_klein_erde` | Gefäße mit Medium | `assets/sprites/pflanzen/pflanze_topf_kunststoff_klein_erde.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `pflanze_topf_kunststoff_klein_kokos` | Gefäße mit Medium | `assets/sprites/pflanzen/pflanze_topf_kunststoff_klein_kokos.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `pflanze_topf_kunststoff_klein_tonkugeln` | Gefäße mit Medium | `assets/sprites/pflanzen/pflanze_topf_kunststoff_klein_tonkugeln.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `pflanze_topf_kunststoff_klein_perlit_erde` | Gefäße mit Medium | `assets/sprites/pflanzen/pflanze_topf_kunststoff_klein_perlit_erde.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `pflanze_topf_kunststoff_gross_erde` | Gefäße mit Medium | `assets/sprites/pflanzen/pflanze_topf_kunststoff_gross_erde.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `pflanze_topf_kunststoff_gross_kokos` | Gefäße mit Medium | `assets/sprites/pflanzen/pflanze_topf_kunststoff_gross_kokos.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `pflanze_topf_kunststoff_gross_tonkugeln` | Gefäße mit Medium | `assets/sprites/pflanzen/pflanze_topf_kunststoff_gross_tonkugeln.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `pflanze_topf_kunststoff_gross_perlit_erde` | Gefäße mit Medium | `assets/sprites/pflanzen/pflanze_topf_kunststoff_gross_perlit_erde.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `pflanze_topf_stoff_klein_erde` | Gefäße mit Medium | `assets/sprites/pflanzen/pflanze_topf_stoff_klein_erde.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `pflanze_topf_stoff_klein_kokos` | Gefäße mit Medium | `assets/sprites/pflanzen/pflanze_topf_stoff_klein_kokos.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `pflanze_topf_stoff_klein_tonkugeln` | Gefäße mit Medium | `assets/sprites/pflanzen/pflanze_topf_stoff_klein_tonkugeln.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `pflanze_topf_stoff_klein_perlit_erde` | Gefäße mit Medium | `assets/sprites/pflanzen/pflanze_topf_stoff_klein_perlit_erde.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `pflanze_topf_stoff_gross_erde` | Gefäße mit Medium | `assets/sprites/pflanzen/pflanze_topf_stoff_gross_erde.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `pflanze_topf_stoff_gross_kokos` | Gefäße mit Medium | `assets/sprites/pflanzen/pflanze_topf_stoff_gross_kokos.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `pflanze_topf_stoff_gross_tonkugeln` | Gefäße mit Medium | `assets/sprites/pflanzen/pflanze_topf_stoff_gross_tonkugeln.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `pflanze_topf_stoff_gross_perlit_erde` | Gefäße mit Medium | `assets/sprites/pflanzen/pflanze_topf_stoff_gross_perlit_erde.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
 | `pflanze_erntereif_gesund` | Pflanzenkörper | `assets/sprites/pflanzen/pflanze_erntereif_gesund.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
 
