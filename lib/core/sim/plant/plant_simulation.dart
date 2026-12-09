@@ -37,7 +37,9 @@ final class PlantSimulation {
         lightHoursPerDay > 24) {
       throw ArgumentError('Invalid plant light conditions.');
     }
-    if (plant.stage == PlantStage.ripe) {
+    if (plant.stage == PlantStage.ripe ||
+        plant.health <= 0 ||
+        plant.rootHealth <= 0) {
       return PlantSimulationResult(plant: plant, events: const []);
     }
 
