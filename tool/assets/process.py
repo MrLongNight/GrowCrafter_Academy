@@ -99,14 +99,31 @@ def remove_magenta_background(image: Image.Image, options: dict[str, Any] | None
         raise ValueError("Background removal erased the complete image; check key settings")
     return result
 
-def split_grid(image: Image.Image, rows: int, columns: int) -> list[Image.Image]:
-    """Split a regular grid in row-major order without losing remainder pixels."""
+def split_grid(
+    image: Image.Image,
+    rows: int,
+    columns: int,
+    cell_inset: int = 0,
+) -> list[Image.Image]:
+    """Split a regular grid in row-major order, optionally trimming cell borders."""
     if rows < 1 or columns < 1:
         raise ValueError("rows and columns must be positive")
+    if cell_inset < 0:
+        raise ValueError("cell_inset must be non-negative")
     width, height = image.size
     xs = [(i * width) // columns for i in range(columns + 1)]
     ys = [(i * height) // rows for i in range(rows + 1)]
-    return [image.crop((xs[c], ys[r], xs[c+1], ys[r+1])) for r in range(rows) for c in range(columns)]
+    cells = []
+    for row in range(rows):
+        for column in range(columns):
+            left = xs[column] + cell_inset
+            top = ys[row] + cell_inset
+            right = xs[column + 1] - cell_inset
+            bottom = ys[row + 1] - cell_inset
+            if left >= right or top >= bottom:
+                raise ValueError("cell_inset leaves an empty grid cell")
+            cells.append(image.crop((left, top, right, bottom)))
+    return cells
 
 def _trim_alpha(image: Image.Image, trim: bool) -> Image.Image:
     rgba = image.convert("RGBA")
@@ -355,7 +372,13 @@ def process_config(config_path: Path, manifest_path: Path, qa_dir: Path, only_id
             else:
                 parent["file"],parent["role"]=out.as_posix(),"sprite"; parent.pop("derivedFiles",None)
         elif spec["mode"]=="grid":
-            names=spec["names"]; cells=split_grid(master,int(spec["rows"]),int(spec["columns"]))
+            names=spec["names"]
+            cells=split_grid(
+                master,
+                int(spec["rows"]),
+                int(spec["columns"]),
+                int(spec.get("cell_inset", 0)),
+            )
             if len(cells)!=len(names): raise ValueError(f"{spec['id']}: grid cells={len(cells)}, names={len(names)}")
             sprites=normalize_shared_sprites(cells,size,padding) if spec.get("scale_mode")=="shared" else [normalize_sprite(c,size,padding,trim) for c in cells]
             derived=[]
