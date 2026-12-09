@@ -89,7 +89,10 @@ void main() {
 
     expect(result.summary.realTime, Duration.zero);
     expect(result.summary.simulatedTime, Duration.zero);
-    expect(result.summary.warnings, [CatchUpWarningReason.clockMovedBackwards]);
+    expect(
+      result.summary.warnings,
+      [CatchUpWarningReason.clockMovedBackwards],
+    );
     expect(events, contains(isA<ClockMovedBackwards>()));
     expect(result.state.lastSeenUtc, start);
   });

@@ -55,10 +55,8 @@ final class GameState {
   /// Restores a state, applying every required save migration first.
   factory fromJson(Map<String, Object?> json) {
     final migrated = SaveMigrator.migrate(json);
-    final createdAtUtc = _readUtcDate(
-      migrated['createdAtUtc'],
-      'createdAtUtc',
-    );
+    final rawCreatedAtUtc = migrated['createdAtUtc'];
+    final createdAtUtc = _readUtcDate(rawCreatedAtUtc, 'createdAtUtc');
     final lastSeenUtc = _readUtcDate(migrated['lastSeenUtc'], 'lastSeenUtc');
     final rng = _readMap(migrated['rng'], 'rng');
     SeededRng.fromJson(rng);
