@@ -1538,7 +1538,7 @@
     },
     {
       "id": "umluftventilator_variante_01",
-      "source": "assets/sprites/equipment/umluftventilator/1796838088674.jpg",
+      "source": "assets/source/generated/equipment/umluftventilator/1796838088674.jpg",
       "mode": "grid",
       "rows": 2,
       "columns": 4,
@@ -1577,7 +1577,7 @@
     },
     {
       "id": "umluftventilator_variante_02",
-      "source": "assets/sprites/equipment/umluftventilator/1796838744030.jpg",
+      "source": "assets/source/generated/equipment/umluftventilator/1796838744030.jpg",
       "mode": "grid",
       "rows": 2,
       "columns": 4,
@@ -1616,7 +1616,7 @@
     },
     {
       "id": "umluftventilator_variante_03",
-      "source": "assets/sprites/equipment/umluftventilator/1796838752251.jpg",
+      "source": "assets/source/generated/equipment/umluftventilator/1796838752251.jpg",
       "mode": "grid",
       "rows": 2,
       "columns": 4,
@@ -1655,7 +1655,7 @@
     },
     {
       "id": "umluftventilator_variante_04",
-      "source": "assets/sprites/equipment/umluftventilator/1796838895051.jpg",
+      "source": "assets/source/generated/equipment/umluftventilator/1796838895051.jpg",
       "mode": "grid",
       "rows": 2,
       "columns": 4,
@@ -1694,7 +1694,7 @@
     },
     {
       "id": "umluftventilator_variante_05",
-      "source": "assets/sprites/equipment/umluftventilator/1796839603162.jpg",
+      "source": "assets/source/generated/equipment/umluftventilator/1796839603162.jpg",
       "mode": "grid",
       "rows": 2,
       "columns": 4,
