@@ -104,6 +104,10 @@ final class SimulationEngine {
       previous: previousClimate,
     );
 
+    final measurement = equipment.measure(
+      temperatureCelsius: tentClimate.temperatureCelsius,
+      relativeHumidityPercent: tentClimate.relativeHumidityPercent,
+    );
     final plants = <PlantState>[];
     for (final plant in state.plants) {
       final strain = strains[plant.strainId];
@@ -129,6 +133,10 @@ final class SimulationEngine {
       additionalFields: {
         ...state.room.additionalFields,
         'tentClimate': tentClimate.toJson(),
+        'measuredClimate': {
+          'temperatureCelsius': measurement.temperatureCelsius,
+          'relativeHumidityPercent': measurement.relativeHumidityPercent,
+        },
       },
     );
     return state.copyWith(plants: plants, room: room);
