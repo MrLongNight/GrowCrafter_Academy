@@ -4,13 +4,24 @@ import 'package:growcrafter_academy/core/sim/genetics/strain_def.dart';
 /// Immutable seed-specific expression of a strain's genetic traits.
 final class Phenotype {
   /// Creates a validated phenotype.
-  const Phenotype({
+  Phenotype({
     required this.heightFactor,
     required this.yieldFactor,
     required this.potencyFactor,
     required this.stressTolerance,
     required this.moldSusceptibility,
-  });
+  }) {
+    for (final value in [heightFactor, yieldFactor, potencyFactor]) {
+      if (!value.isFinite || value <= 0) {
+        throw ArgumentError('Phenotype multipliers must be finite and positive.');
+      }
+    }
+    for (final value in [stressTolerance, moldSusceptibility]) {
+      if (!value.isFinite || value < 0 || value > 1) {
+        throw ArgumentError('Phenotype resilience values must be between 0 and 1.');
+      }
+    }
+  }
 
   /// Relative height multiplier.
   final double heightFactor;
