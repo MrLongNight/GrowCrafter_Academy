@@ -24,7 +24,7 @@ void main() {
         state.settings.toJson().containsKey('permanentSpeedFactor'),
         isFalse,
       );
-      expect(state.time.permanentFactor, SpeedFactor.x2);
+      expect(state.time.permanentFactor, SpeedFactor.x1);
       expect(state.time.activeBoost, isNull);
       expect(state.sim['nowUtc'], state.createdAtUtc.toIso8601String());
       expect(state.sim['accumulatorMicros'], 0);
