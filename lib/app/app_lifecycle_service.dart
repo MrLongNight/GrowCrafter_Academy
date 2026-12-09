@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:growcrafter_academy/app/foreground_ticker.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
 import 'package:growcrafter_academy/core/events/game_event.dart';
+import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/core/time/catch_up_service.dart';
 import 'package:growcrafter_academy/core/time/clock.dart';
 
@@ -35,6 +36,7 @@ final class AppLifecycleService with WidgetsBindingObserver {
 
   bool _attached = false;
   bool _catchUpRunning = false;
+  bool _pauseRunning = false;
 
   /// Registers this observer once.
   void attach() {
@@ -62,10 +64,9 @@ final class AppLifecycleService with WidgetsBindingObserver {
     _catchUpRunning = true;
     ticker.stop();
     try {
+      if (session.state == null) await session.load();
       final current = session.state;
-      if (current == null) {
-        await session.load();
-      } else {
+      if (current != null) {
         final result = await catchUpService.run(
           state: current,
           nowUtc: clock.nowUtc(),
@@ -86,12 +87,18 @@ final class AppLifecycleService with WidgetsBindingObserver {
 
   /// Stops foreground work and persists the latest UTC lifecycle timestamp.
   Future<void> pause() async {
+    if (_pauseRunning) return;
+    _pauseRunning = true;
     ticker.stop();
-    final current = session.state;
-    if (current == null) return;
-    final updated = current.copyWith(lastSeenUtc: clock.nowUtc());
-    session.applyState(updated);
-    await session.saveImmediately(updated);
+    try {
+      final current = session.state;
+      if (current == null) return;
+      final updated = current.copyWith(lastSeenUtc: clock.nowUtc());
+      session.applyState(updated);
+      await session.saveImmediately(updated);
+    } finally {
+      _pauseRunning = false;
+    }
   }
 
   /// Removes the observer and releases the ticker.
@@ -106,5 +113,5 @@ final class AppLifecycleService with WidgetsBindingObserver {
 
 OfflineSegmentResult _advanceWithoutPlantRules(
   GameState state,
-  Duration elapsed,
+  Duration _,
 ) => OfflineSegmentResult(state: state);
