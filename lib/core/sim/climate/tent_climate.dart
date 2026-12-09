@@ -66,36 +66,48 @@ final class TentClimate {
     if (!plantTranspirationLoad.isFinite ||
         plantTranspirationLoad < 0 ||
         plantTranspirationLoad > 1) {
-      throw ArgumentError.value(plantTranspirationLoad, 'plantTranspirationLoad');
+      throw ArgumentError.value(
+        plantTranspirationLoad,
+        'plantTranspirationLoad',
+      );
     }
 
-    final exchange = (equipment.exhaustEffectiveness *
-            (1 - equipment.filterResistance))
-        .clamp(0, 1)
-        .toDouble();
+    final exchange =
+        (equipment.exhaustEffectiveness * (1 - equipment.filterResistance))
+            .clamp(0, 1)
+            .toDouble();
     final heat = lampOn ? equipment.lampHeatLoad : 0.0;
-    final retainedHeat = heat *
+    final retainedHeat =
+        heat *
         (1 - exchange * climateVentilationHeatRelief) /
         equipment.tentVolumeCubicMeters;
     final circulationCooling =
         equipment.circulationEffectiveness * climateCirculationCooling;
-    final humidityLoad = plantTranspirationLoad *
+    final humidityLoad =
+        plantTranspirationLoad *
         (1 - exchange * climateVentilationHumidityRelief);
-    final humidityRelief = exchange *
+    final humidityRelief =
+        exchange *
         (room.relativeHumidityPercent - climateTargetHumidityPercent) *
         climateVentilationHumidityRelief;
 
     return TentClimate(
-      temperatureCelsius: (room.temperatureCelsius +
-              retainedHeat -
-              circulationCooling)
-          .clamp(minimumClimateTemperatureCelsius, maximumClimateTemperatureCelsius)
-          .toDouble(),
-      relativeHumidityPercent: (room.relativeHumidityPercent +
-              humidityLoad * climateTranspirationHumidityGain -
-              humidityRelief)
-          .clamp(minimumClimateHumidityPercent, maximumClimateHumidityPercent)
-          .toDouble(),
+      temperatureCelsius:
+          (room.temperatureCelsius + retainedHeat - circulationCooling)
+              .clamp(
+                minimumClimateTemperatureCelsius,
+                maximumClimateTemperatureCelsius,
+              )
+              .toDouble(),
+      relativeHumidityPercent:
+          (room.relativeHumidityPercent +
+                  humidityLoad * climateTranspirationHumidityGain -
+                  humidityRelief)
+              .clamp(
+                minimumClimateHumidityPercent,
+                maximumClimateHumidityPercent,
+              )
+              .toDouble(),
       airExchangeEffectiveness: exchange,
     );
   }
