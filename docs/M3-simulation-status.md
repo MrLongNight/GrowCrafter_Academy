@@ -23,6 +23,14 @@
 - Photoperiod varieties enter flowering after the short-day schedule is selected; auto varieties use an age-based transition.
 - Tests cover deterministic steps, resource consumption, both flowering paths, root damage and invalid inputs.
 
+## M3.4 Plant health and disease pressure
+
+- Health rules classify death causes in a stable priority order.
+- Stress accumulates from modeled water, nutrient, temperature, humidity and light mismatches; root health reacts to persistent excess moisture.
+- Mold probability is deterministic through the persisted seeded RNG and only becomes non-zero for flowering plants under high humidity and poor air exchange.
+- Typed death events are emitted on the transition to a fatal state, not repeatedly on subsequent steps.
+- Tests cover risk prerequisites, probability bounds, death-cause precedence and deterministic mold outcomes.
+
 ## Remaining M3 work
 
 - M3.3 Plant physiology and growth phase progression.
