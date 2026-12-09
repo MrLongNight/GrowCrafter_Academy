@@ -1,3 +1,4 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:growcrafter_academy/app/global_error_handlers.dart';
 import 'package:growcrafter_academy/app/my_app.dart';
 import 'package:growcrafter_academy/core/services/app_logger.dart';
@@ -26,5 +27,5 @@ Future<void> main() async {
 
   registerGlobalErrorHandlers(logger);
   logger.info('Application started', tag: 'bootstrap');
-  runApp(const MyApp());
+  runApp(const ProviderScope(child: MyApp()));
 }
