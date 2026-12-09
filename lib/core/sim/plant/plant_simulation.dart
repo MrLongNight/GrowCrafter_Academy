@@ -290,7 +290,7 @@ Map<String, Object?> _updatedCareStats(
 
 double _phenotypeValue(PlantState plant, String key, double fallback) {
   final value = plant.phenotype[key];
-  return value is num && value.toDouble().isFinite && value > 0
+  return value is num && value.toDouble().isFinite && value >= 0
       ? value.toDouble()
       : fallback;
 }
