@@ -1802,8 +1802,15 @@
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxg4sntg0015jt07hcj57qc6",
       "role": "source_sheet",
-      "transferStatus": "pending",
-      "notes": "Four separate empty in-game pot layers: small/large black plastic and small/large breathable fabric. No plants or medium inside; independent compositing layers. Two measured blue background colors configured; crop/alpha QA pending."
+      "transferStatus": "in_repo",
+      "notes": "Four separate empty in-game pot layers: small/large black plastic and small/large breathable fabric. No plants or medium inside; independent compositing layers. Two measured blue background colors configured; crop/alpha QA pending.",
+      "derivedFiles": [
+        "assets/sprites/pflanzen/pflanze_topf_kunststoff_klein.png",
+        "assets/sprites/pflanzen/pflanze_topf_kunststoff_gross.png",
+        "assets/sprites/pflanzen/pflanze_topf_stoff_klein.png",
+        "assets/sprites/pflanzen/pflanze_topf_stoff_gross.png"
+      ],
+      "processing": "background_removed_then_cropped_and_normalized"
     },
     {
       "id": "pflanze_topf_kunststoff_klein",
@@ -1815,7 +1822,7 @@
       "date": "2026-12-09",
       "sourceId": "plant_pots_ingame_master_v1",
       "role": "sprite",
-      "transferStatus": "pending",
+      "transferStatus": "in_repo",
       "notes": "Independent compositing layer; verify scale/perspective and alpha before approval."
     },
     {
@@ -1828,7 +1835,7 @@
       "date": "2026-12-09",
       "sourceId": "plant_pots_ingame_master_v1",
       "role": "sprite",
-      "transferStatus": "pending",
+      "transferStatus": "in_repo",
       "notes": "Independent compositing layer; verify scale/perspective and alpha before approval."
     },
     {
@@ -1841,7 +1848,7 @@
       "date": "2026-12-09",
       "sourceId": "plant_pots_ingame_master_v1",
       "role": "sprite",
-      "transferStatus": "pending",
+      "transferStatus": "in_repo",
       "notes": "Independent compositing layer; verify scale/perspective and alpha before approval."
     },
     {
@@ -1854,7 +1861,7 @@
       "date": "2026-12-09",
       "sourceId": "plant_pots_ingame_master_v1",
       "role": "sprite",
-      "transferStatus": "pending",
+      "transferStatus": "in_repo",
       "notes": "Independent compositing layer; verify scale/perspective and alpha before approval."
     },
     {
@@ -1868,8 +1875,15 @@
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxg4t3j40017jt072ci9ny5j",
       "role": "source_sheet",
-      "transferStatus": "pending",
-      "notes": "Four separate oval medium surface layers with equal dimensions/perspective to overlay pot openings: soil, coco coir, expanded clay pebbles, perlite/soil. No pot or plant. Two measured blue background colors configured; crop/alpha QA pending."
+      "transferStatus": "in_repo",
+      "notes": "Four separate oval medium surface layers with equal dimensions/perspective to overlay pot openings: soil, coco coir, expanded clay pebbles, perlite/soil. No pot or plant. Two measured blue background colors configured; crop/alpha QA pending.",
+      "derivedFiles": [
+        "assets/sprites/pflanzen/pflanze_medium_erde.png",
+        "assets/sprites/pflanzen/pflanze_medium_kokos.png",
+        "assets/sprites/pflanzen/pflanze_medium_tonkugeln.png",
+        "assets/sprites/pflanzen/pflanze_medium_perlit_erde.png"
+      ],
+      "processing": "background_removed_then_cropped_and_normalized"
     },
     {
       "id": "pflanze_medium_erde",
@@ -1881,7 +1895,7 @@
       "date": "2026-12-09",
       "sourceId": "plant_medium_surface_master_v1",
       "role": "sprite",
-      "transferStatus": "pending",
+      "transferStatus": "in_repo",
       "notes": "Independent compositing layer; verify scale/perspective and alpha before approval."
     },
     {
@@ -1894,7 +1908,7 @@
       "date": "2026-12-09",
       "sourceId": "plant_medium_surface_master_v1",
       "role": "sprite",
-      "transferStatus": "pending",
+      "transferStatus": "in_repo",
       "notes": "Independent compositing layer; verify scale/perspective and alpha before approval."
     },
     {
@@ -1907,7 +1921,7 @@
       "date": "2026-12-09",
       "sourceId": "plant_medium_surface_master_v1",
       "role": "sprite",
-      "transferStatus": "pending",
+      "transferStatus": "in_repo",
       "notes": "Independent compositing layer; verify scale/perspective and alpha before approval."
     },
     {
@@ -1920,7 +1934,7 @@
       "date": "2026-12-09",
       "sourceId": "plant_medium_surface_master_v1",
       "role": "sprite",
-      "transferStatus": "pending",
+      "transferStatus": "in_repo",
       "notes": "Independent compositing layer; verify scale/perspective and alpha before approval."
     }
   ],
