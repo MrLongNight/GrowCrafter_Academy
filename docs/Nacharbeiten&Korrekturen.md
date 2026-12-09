@@ -7,7 +7,7 @@
 | K1 | Implementiert | Arbeitszeit-Kalender, Jobwechsel-Policy und Tests vorhanden; zuletzt durch die grüne Flutter Quality CI geprüft. |
 | K2 | Abgeschlossen | GitHub Actions sind die einzige Entwicklungs-, Test-, Qualitäts- und Build-Umgebung; lokale Flutter-/Dart-/Android-SDK-Installationen sind nicht Bestandteil des Ablaufs. |
 | K3 | Abgeschlossen | Core-Allowlist, Asset-Namensregeln und Negativtests vorhanden; Quality CI inklusive Guardrails grün. PNG-Namen sind korrigiert, QA-Testbilder bleiben nur Quellen. |
-| K4 | Offen | Spielstand bleibt Schema v2; Simulationszeit und Boost-Zustand fehlen im Save. |
+| K4 | Teilweise umgesetzt | Schema v3 und Migration v2→v3 sind implementiert; `GameState` validiert und persistiert `sim`/`time`, `SimClock` kann den JSON-Zustand wiederherstellen, Catch-up speichert den Rest-Akkumulator und entfernt abgelaufene Boosts. GitHub-Actions müssen die aktualisierten Migration-/Chunking-/Catch-up-Tests noch bestätigen. |
 | K5 | Offen | `GameState` verwendet weiterhin JSON-Maps statt dedizierter Domain-Modelle. |
 | K6 | Offen | SaveTrigger ist weiterhin Debounce statt Throttle; Speicherfehlerpfad und Schreibwarteschlange müssen korrigiert werden. |
 | K7 | Offen | Catch-up läuft ohne Isolate; Startfaktor ist weiterhin x2 statt x1. |
