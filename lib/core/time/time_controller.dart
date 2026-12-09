@@ -60,10 +60,11 @@ final class BoostState {
       factor: factor,
       startsAtUtc: startsAtUtc,
       endsAtUtc: endsAtUtc,
-      additionalFields: jsonAdditionalFields(
-        json,
-        const {'factor', 'startsAtUtc', 'endsAtUtc'},
-      ),
+      additionalFields: jsonAdditionalFields(json, const {
+        'factor',
+        'startsAtUtc',
+        'endsAtUtc',
+      }),
     );
   }
 
@@ -132,10 +133,10 @@ final class TimeSettings {
     return TimeSettings(
       permanentFactor: permanentFactor,
       activeBoost: activeBoost,
-      additionalFields: jsonAdditionalFields(
-        json,
-        const {'permanentFactor', 'activeBoost'},
-      ),
+      additionalFields: jsonAdditionalFields(json, const {
+        'permanentFactor',
+        'activeBoost',
+      }),
     );
   }
 
@@ -212,12 +213,10 @@ abstract final class TimeController {
     final boost = settings.activeBoost;
     final boundaries = <DateTime>[start, end];
     if (boost != null) {
-      if (boost.startsAtUtc.isAfter(start) &&
-          boost.startsAtUtc.isBefore(end)) {
+      if (boost.startsAtUtc.isAfter(start) && boost.startsAtUtc.isBefore(end)) {
         boundaries.add(boost.startsAtUtc);
       }
-      if (boost.endsAtUtc.isAfter(start) &&
-          boost.endsAtUtc.isBefore(end)) {
+      if (boost.endsAtUtc.isAfter(start) && boost.endsAtUtc.isBefore(end)) {
         boundaries.add(boost.endsAtUtc);
       }
     }
@@ -230,8 +229,7 @@ abstract final class TimeController {
           boost != null &&
               !segmentStart.isBefore(boost.startsAtUtc) &&
               segmentStart.isBefore(boost.endsAtUtc) &&
-              boost.factor.multiplier >
-                  settings.permanentFactor.multiplier
+              boost.factor.multiplier > settings.permanentFactor.multiplier
           ? boost.factor
           : settings.permanentFactor;
       result.add(
