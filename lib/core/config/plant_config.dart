@@ -68,3 +68,19 @@ const double plantHighTemperatureStressCelsius = 30;
 /// Relative humidity bounds that add environmental stress.
 const double plantLowHumidityStressPercent = 25;
 const double plantHighHumidityStressPercent = 80;
+
+/// Moisture boundaries that add stress.
+const double plantLowMoistureStressPercent = 25;
+const double plantHighMoistureStressPercent = 88;
+
+/// Nutrient boundaries that add stress.
+const double plantLowNutrientStressPercent = 18;
+const double plantHighNutrientStressPercent = 92;
+
+/// Light-factor boundaries that add stress.
+const double plantLowLightStressFactor = 0.35;
+const double plantHighLightStressFactor = 1.5;
+
+/// Optimal moisture and nutrient centers used by the growth model.
+const double plantOptimalMoisturePercent = 58;
+const double plantOptimalNutrientPercent = 55;
