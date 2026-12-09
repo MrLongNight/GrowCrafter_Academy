@@ -26,25 +26,37 @@ final class RoomClimate {
     final instant = simTimeUtc.toUtc();
     final hour = instant.hour + instant.minute / 60;
     final dailyAngle = 2 * math.pi * (hour - 9) / 24;
-    final dailyTemperature = math.sin(dailyAngle) *
-        roomDailyTemperatureAmplitudeCelsius;
-    final dailyHumidity = -math.sin(dailyAngle) *
-        roomDailyHumidityAmplitudePercent;
+    final dailyTemperature =
+        math.sin(dailyAngle) * roomDailyTemperatureAmplitudeCelsius;
+    final dailyHumidity =
+        -math.sin(dailyAngle) * roomDailyHumidityAmplitudePercent;
     final seasonalTemperature = includeSeasonalCycle
-        ? math.sin(2 * math.pi * (instant.difference(DateTime.utc(instant.year, 1, 1)).inDays / 365.25)) *
-            roomSeasonalTemperatureAmplitudeCelsius
+        ? math.sin(
+                2 *
+                    math.pi *
+                    (instant
+                            .difference(DateTime.utc(instant.year, 1, 1))
+                            .inDays /
+                        365.25),
+              ) *
+              roomSeasonalTemperatureAmplitudeCelsius
         : 0.0;
 
     return RoomClimate(
-      temperatureCelsius: (baseline.temperatureCelsius +
-              dailyTemperature +
-              seasonalTemperature)
-          .clamp(minimumClimateTemperatureCelsius, maximumClimateTemperatureCelsius)
-          .toDouble(),
-      relativeHumidityPercent: (baseline.relativeHumidityPercent +
-              dailyHumidity)
-          .clamp(minimumClimateHumidityPercent, maximumClimateHumidityPercent)
-          .toDouble(),
+      temperatureCelsius:
+          (baseline.temperatureCelsius + dailyTemperature + seasonalTemperature)
+              .clamp(
+                minimumClimateTemperatureCelsius,
+                maximumClimateTemperatureCelsius,
+              )
+              .toDouble(),
+      relativeHumidityPercent:
+          (baseline.relativeHumidityPercent + dailyHumidity)
+              .clamp(
+                minimumClimateHumidityPercent,
+                maximumClimateHumidityPercent,
+              )
+              .toDouble(),
     );
   }
 }
