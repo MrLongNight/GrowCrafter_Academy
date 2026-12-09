@@ -1,8 +1,8 @@
 # MVP-Implementierungsplan
 
-Stand 07.12.2026 · Phasen M0–M11 · jeder Task ist ein fertiger Prompt für den Coding-Agent.
+Stand 09.12.2026 · Phasen M0–M11 · jeder Task ist ein fertiger Prompt für den Coding-Agent.
 
-**Umsetzungsstand (07.12.2026):** M0.1–M0.4 umgesetzt und auf GitHub CI verifiziert. M0.5 Logging-Gerüst und Tests implementiert und auf GitHub CI verifiziert (Commit `4149950`). Android-APK-Workflow und Emulatorprüfung noch offen.
+**Umsetzungsstand auf `main` (09.12.2026):** M0-Grundlage inklusive Logging und Projektdokumentation ist vorhanden. M1.1–M1.6 (Zeitquelle, RNG, GameState v2, SaveRepository, Android-Backup-Regeln und GameEvents) sind im Code angelegt; K4–K9 zeigen jedoch noch wesentliche Nacharbeiten am Save-Schema, den Domänenmodellen, SaveTrigger, Catch-up, Logger und Coverage-Gate. M2.1–M2.4 (SimClock, Speed/Boost, Catch-up und Arbeitszeit-Kalender) sind vorhanden; M2.5 ist offen. M3–M7 sind noch nicht als implementierte MVP-Phasen nachgewiesen. M8/M9 (App-Shell, UI und Flame-Szenen) sind noch nicht umgesetzt; Assets und Audio werden separat vorbereitet. Der Android-APK-Build war auf einem vorherigen Main-Stand erfolgreich; die Quality-Runs vom 09.12. scheiterten bisher am Dart-Formatcheck der Backup-Testdatei, bevor Analyse und Tests starteten. Maßgeblich bleibt ein vollständig grüner CI-Lauf auf dem aktuellen Main-Stand.
 
 ## So benutzt du diese Datei
 
@@ -18,7 +18,7 @@ Stand 07.12.2026 · Phasen M0–M11 · jeder Task ist ein fertiger Prompt für d
 ## Phase M0 – Projekt-Setup und Leitplanken
 
 ### M0.1 Flutter-Projekt und Ordnerstruktur
-**Prompt:** Lege ein neues Flutter-Projekt (Android-first, Arbeitstitel „GrowCrafter Academy“, Android-Package `com.mrlongnight.growcrafteracademy`) an. Erzeuge die Ordnerstruktur aus agents.md §6 (`lib/core|data|game|ui|app|l10n`, `assets/images|content|data|audio`, `test/` gespiegelt, `tool/`, `docs/`). Füge in `pubspec.yaml` nur `flutter_riverpod`, `flame`, `logging`, `path_provider`, `meta`, `collection` hinzu und begründe jede Dependency in `DECISIONS.md`. Setze Android `minSdk`/`targetSdk` gemäß aktuellen Google-Play-Anforderungen (prüfen!) und hinterlege die Begründung. App nur im Hochformat (Entscheidung ❓ in ANFORDERUNGEN §3 als TBD notieren). Starte mit einem leeren Home-Screen.
+**Prompt:** Lege ein neues Flutter-Projekt (Android-first, Arbeitstitel „GrowCrafter Academy“, Android-Package `com.mrlongnight.growcrafteracademy`) an. Erzeuge die Ordnerstruktur aus agents.md §6 (`lib/core|data|game|ui|app|l10n`, `assets/images|content|data|audio`, `test/` gespiegelt, `tool/`, `docs/`). Füge in `pubspec.yaml` nur `flutter_riverpod`, `flame`, `logging`, `path_provider`, `meta`, `collection` hinzu und begründe jede Dependency in `DECISIONS.md`. Setze Android `minSdk`/`targetSdk` gemäß aktuellen Google-Play-Anforderungen (prüfen!) und hinterlege die Begründung. App im Querformat (Landscape), Referenz-Canvas 1920×1080 gemäß D-023. Starte mit einem leeren Home-Screen.
 **Fertig wenn:** App startet auf Android-Emulator, `flutter analyze` und `flutter test` laufen grün, DECISIONS.md enthält D-001 (Stack) und D-002 (Android-Package festgelegt).
 
 ### M0.2 Lints, Formatierung, CI
@@ -248,7 +248,7 @@ Stand 07.12.2026 · Phasen M0–M11 · jeder Task ist ein fertiger Prompt für d
 ## Phase M8 – App-Shell und UI
 
 ### M8.1 Theme, Navigation, Design-System
-**Prompt:** `lib/ui/theme/` (Farben aus der Comic-Palette in ASSETS.md, Typografie mit lizenzfreier Schrift, Abstände, Buttons, Karten, Dialoge). Navigation mit `go_router` (begründen) oder `Navigator 2`; Bottom-Navigation: Zuhause, Lernen, Shop, Tagebuch, Menü. Alle Screens barrierefrei (Semantics, 48 dp).
+**Prompt:** `lib/ui/theme/` (Farben aus der Comic-Palette in ASSETS.md, Typografie mit lizenzfreier Schrift, Abstände, Buttons, Karten, Dialoge). Baue eine responsive Landscape-Shell: kompakte seitliche Navigation für Zuhause, Lernen, Shop, Tagebuch und Menü; der verbleibende Hauptbereich zeigt Szene bzw. Screen mit kompaktem HUD und kontextbezogenen Aktionen. Navigation mit `go_router` (begründen) oder `Navigator 2`. `LayoutBuilder`, Safe Areas und `ConstrainedBox` so einsetzen, dass Telefone im Querformat, Tablets, Foldables und veränderliche Fenstergrößen nicht überlaufen. Alle Screens barrierefrei (Semantics, Touch-Ziele ≥48 dp).
 **Fertig wenn:** Screens-Skelette vorhanden, Lint/Check grün.
 
 ### M8.2 Altersabfrage, Rechtshinweis, Onboarding
@@ -311,11 +311,11 @@ Stand 07.12.2026 · Phasen M0–M11 · jeder Task ist ein fertiger Prompt für d
 ## Phase M9 – Flame-Szenen
 
 ### M9.1 Flame-Integration
-**Prompt:** `GameWidget` in `lib/game/` einbinden, Szenen-Manager (Wohnung, Growshop, Job-Overlay, Entsorgung). Das Spiel liest Zustand über Provider (nur Lesen) und sendet Aktionen als Intents an den Core (keine Regeln im Game). Kamera/Viewport für Portrait-Canvas 1080×1920 mit Safe-Area.
+**Prompt:** `GameWidget` in `lib/game/` einbinden, Szenen-Manager (Wohnung, Growshop, Job-Overlay, Entsorgung). Das Spiel liest Zustand über Provider (nur Lesen) und sendet Aktionen als Intents an den Core (keine Regeln im Game). Kamera/Viewport auf Landscape-Canvas 1920×1080 (16:9) mit Safe-Area auslegen; bei abweichendem Seitenverhältnis Inhalt skaliert und ohne abgeschnittene Touch-Ziele darstellen.
 **Fertig wenn:** Platzhalter-Szene läuft mit 60 fps.
 
 ### M9.2 Wohnung und Zelt
-**Prompt:** Wohnungsszene aus Layern (Hintergrund Tag/Abend/Nacht nach echter lokaler Zeit, Zelt geschlossen/offen, Pflanzen je Phase/Zustand, Equipment-Sprites, Tablet für „Lernen“, Biotonne). Pflanzen-Sprites nach Namensschema `pflanze_<phase>_<zustand>.png`; fehlende Assets durch Platzhalter. Equipment verwendet nur dann eine separate In-Game-Perspektive, wenn die Shop-Ansicht für Montage, Maßstab oder Form nicht passt. Im MVP zeigt die LED-Lampe AUS/EIN über zwei deckungsgleiche Zustandsbilder. Der Umluftventilator spielt Rotorframes abhängig von der eingestellten Drehzahl ab (bei 0 aus, höhere Stufe schneller); das Gehäuse bleibt stehen. Alle übrigen Equipment-Assets bleiben statisch. Flexschlauch und Stromkabel erhalten nur die tatsächlich benötigten Einbau-/Verlaufsformen. Displaywerte werden als dynamisches UI-Overlay gerendert. Interaktion per Tippen auf Objekte öffnet Panels (M8.7).
+**Prompt:** Horizontale Wohnungsszene im Landscape-Viewport: Layer für Hintergrund Tag/Abend/Nacht nach echter lokaler Zeit, Zelt geschlossen/offen, Pflanzen je Phase/Zustand, Equipment-Sprites, Tablet für „Lernen“ und Biotonne. Die Szene nutzt die 1920×1080-Referenzfläche, ordnet Zelt und Wohnraum nebeneinander an und hält HUD-/Touch-Bereiche frei. Pflanzen-Sprites nach Namensschema `pflanze_<phase>_<zustand>.png`; fehlende Assets durch Platzhalter. Equipment verwendet nur dann eine separate In-Game-Perspektive, wenn die Shop-Ansicht für Montage, Maßstab oder Form nicht passt. Im MVP zeigt die LED-Lampe AUS/EIN über zwei deckungsgleiche Zustandsbilder. Der Umluftventilator spielt Rotorframes abhängig von der eingestellten Drehzahl ab (bei 0 aus, höhere Stufe schneller); das Gehäuse bleibt stehen. Alle übrigen Equipment-Assets bleiben statisch. Flexschlauch und Stromkabel erhalten nur die tatsächlich benötigten Einbau-/Verlaufsformen. Displaywerte werden als dynamisches UI-Overlay gerendert. Interaktion per Tippen auf Objekte öffnet Panels (M8.7).
 **Fertig wenn:** Alle Phasen/Zustände sichtbar, Tag/Nacht wechselt.
 
 ### M9.3 Charakter
