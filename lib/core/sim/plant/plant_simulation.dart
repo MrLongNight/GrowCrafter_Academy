@@ -293,7 +293,8 @@ List<String> _contributingFactors({
   }
   if (moisture < plantLowMoistureStressPercent) factors.add('underwatering');
   if (moisture > plantHighMoistureStressPercent) factors.add('overwatering');
-  if (nutrients < plantLowNutrientStressPercent) factors.add('nutrientDeficiency');
+  if (nutrients < plantLowNutrientStressPercent)
+    factors.add('nutrientDeficiency');
   if (nutrients > plantHighNutrientStressPercent) factors.add('nutrientBurn');
   if (temperature < plantLowTemperatureStressCelsius) {
     factors.add('coldStress');
