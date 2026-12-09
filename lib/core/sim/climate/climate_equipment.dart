@@ -161,7 +161,8 @@ final class ClimateEquipmentSetup {
     );
   }
 
-  /// Converts physical equipment values to the climate solver's normalized inputs.
+  /// Converts physical equipment values to the climate solver's normalized
+  /// inputs.
   ClimateEquipmentProfile toClimateProfile() {
     _validate();
     final airExchange =
