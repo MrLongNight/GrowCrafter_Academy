@@ -41,3 +41,5 @@
 
 
 
+
+| D-030 | 2026-12-09 | Gebufferter FileAppLogger | Logeinträge werden bis zu 250 ms oder 50 Einträge gepuffert; `flush()` und Export erzwingen den Drain | Batches werden je Rotationssegment mit einem Append-/Flush-Zyklus geschrieben. Fehlgeschlagene Einträge bleiben in Reihenfolge im Speicher und werden beim nächsten Flush/Batch erneut versucht; Erfolg setzt den Fehlerzustand zurück und protokolliert die Recovery im In-Memory-Ringpuffer. | fest |
