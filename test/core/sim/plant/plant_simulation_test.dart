@@ -98,7 +98,7 @@ void main() {
       }]}
     ''').strains.first;
     final result = PlantSimulation.advanceMinute(
-      plant(age: 30 * 86400),
+      plant: plant(age: 30 * 86400),
       strain: photoperiod,
       climate: climate,
       lightFactor: 1,
@@ -110,7 +110,7 @@ void main() {
 
   test('excess moisture damages roots and severe stress damages health', () {
     final result = PlantSimulation.advanceMinute(
-      plant(moisture: 99, nutrients: 0),
+      plant: plant(moisture: 99, nutrients: 0),
       strain: strain,
       climate: climate,
       lightFactor: 2,
