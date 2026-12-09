@@ -20,7 +20,7 @@ abstract interface class SaveTrigger {
 /// Throttles foreground saves and serializes writes through one queue.
 final class DebouncedSaveTrigger implements SaveTrigger {
   /// Creates a trigger with a 60-second foreground interval by default.
-  DebouncedSaveTrigger({
+  new({
     required this.repository,
     this.debounceDuration = const Duration(seconds: 60),
     this.onEvent,
