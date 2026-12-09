@@ -32,6 +32,8 @@ void main() {
       throwsUnsupportedError,
     );
     expect(restored.copyWith(health: 80).health, 80);
+    expect(restored.copyWith(slotIndex: 2).slotIndex, 2);
+    expect(restored.copyWith(slotIndex: 2).copyWith(clearSlotIndex: true).slotIndex, isNull);
   });
 
   test('rejects out-of-range physiology values and invalid identifiers', () {
@@ -43,6 +45,7 @@ void main() {
     expect(() => plant.copyWith(rootHealth: 101), throwsArgumentError);
     expect(() => plant.copyWith(substratePh: 14.1), throwsArgumentError);
     expect(() => plant.copyWith(id: ''), throwsArgumentError);
+    expect(() => plant.copyWith(slotIndex: 3), throwsArgumentError);
   });
 
   test('rejects malformed serialized plant values', () {
