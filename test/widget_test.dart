@@ -60,6 +60,8 @@ void main() {
   testWidgets(
     'home and settings stay constrained in landscape and split view',
     (tester) async {
+      tester.binding.platformDispatcher.localesTestValue = const [Locale('de')];
+      addTearDown(tester.binding.platformDispatcher.clearLocalesTestValue);
       tester.view.physicalSize = const Size(1920, 1080);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.resetPhysicalSize);
