@@ -21,9 +21,12 @@ final class EquipmentItemState {
     final id = json['id'];
     final type = json['type'];
     final tier = json['tier'];
-    if (id is! String || id.isEmpty ||
-        type is! String || type.isEmpty ||
-        tier is! String || tier.isEmpty) {
+    if (id is! String ||
+        id.isEmpty ||
+        type is! String ||
+        type.isEmpty ||
+        tier is! String ||
+        tier.isEmpty) {
       throw const FormatException('Invalid equipment identity or tier.');
     }
     return EquipmentItemState(
@@ -45,12 +48,16 @@ final class EquipmentItemState {
 
   /// Stable inventory identifier.
   final String id;
+
   /// Equipment kind, such as an LED lamp or exhaust fan.
   final String type;
+
   /// Quality tier.
   final String tier;
+
   /// Feature-specific values added by later simulation tasks.
   final Map<String, Object?> attributes;
+
   /// Unrecognized optional fields.
   final Map<String, Object?> additionalFields;
 
