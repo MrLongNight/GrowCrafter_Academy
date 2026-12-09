@@ -27,7 +27,9 @@ final class StrainCatalog {
     if (decoded is! Map ||
         decoded['schemaVersion'] != 1 ||
         decoded['strains'] is! List) {
-      throw const FormatException('Invalid strain catalog root or schema version.');
+      throw const FormatException(
+        'Invalid strain catalog root or schema version.',
+      );
     }
     final parsed = (decoded['strains'] as List)
         .map((entry) {
