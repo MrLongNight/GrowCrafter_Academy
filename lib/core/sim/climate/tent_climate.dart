@@ -1,9 +1,8 @@
 import 'package:growcrafter_academy/core/config/climate_config.dart';
 import 'package:growcrafter_academy/core/sim/climate/climate_equipment.dart';
-import 'package:growcrafter_academy/core/sim/climate/climate_equipment_profile.dart';
+import 'package:growcrafter_academy/core/sim/climate/room_climate.dart';
 
 export 'package:growcrafter_academy/core/sim/climate/climate_equipment_profile.dart';
-import 'package:growcrafter_academy/core/sim/climate/room_climate.dart';
 
 /// Calculated tent conditions after equipment and plant load are applied.
 final class TentClimate {
@@ -59,7 +58,7 @@ final class TentClimate {
   }
 
   /// Advances tent climate by one minute without overshooting its target.
-  static TentClimate advanceMinute({
+  factory TentClimate.advanceMinute({
     required RoomClimate room,
     required ClimateEquipmentSetup equipment,
     required DateTime simTimeUtc,
