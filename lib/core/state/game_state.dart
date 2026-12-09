@@ -90,7 +90,7 @@ final class GameState {
     );
   }
 
-  new._({
+  new _({
     required this.schemaVersion,
     required this.createdAtUtc,
     required this.lastSeenUtc,
