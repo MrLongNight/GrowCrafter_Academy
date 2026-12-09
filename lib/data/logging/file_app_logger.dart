@@ -291,8 +291,7 @@ class FileAppLogger implements AppLogger {
     var consumed = 0;
     for (final entry in batch) {
       final data = utf8.encode('$entry\\n');
-      if (consumed > 0 &&
-          currentLength + data.length > _maxFileBytes) {
+      if (consumed > 0 && currentLength + data.length > _maxFileBytes) {
         break;
       }
       segment.add(data);
