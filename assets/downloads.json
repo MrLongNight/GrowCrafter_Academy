@@ -221,6 +221,26 @@
       "id": "shop_category_icons_master_sheet",
       "url": "https://nebulacafe.studio/api/image/cmxfmkker0033lc08s6u363cd?i=0&download=1",
       "path": "assets/source/generated/shop/shop_category_icons_master_sheet.png"
+    },
+    {
+      "id": "tent_padlock_shop",
+      "url": "https://nebulacafe.studio/api/image/cmxfmo74x0035lc08lihkl96b?i=0&download=1",
+      "path": "assets/source/generated/equipment/tent_padlock_shop.png"
+    },
+    {
+      "id": "lockable_storage_box_shop",
+      "url": "https://nebulacafe.studio/api/image/cmxfmodcz0037lc082s3l3dd3?i=0&download=1",
+      "path": "assets/source/generated/equipment/lockable_storage_box_shop.png"
+    },
+    {
+      "id": "seed_packet_regular_shop",
+      "url": "https://nebulacafe.studio/api/image/cmxfmokcd0039lc087frbpjc2?i=0&download=1",
+      "path": "assets/source/generated/equipment/seed_packet_regular_shop.png"
+    },
+    {
+      "id": "seed_packet_violet_variant_shop",
+      "url": "https://nebulacafe.studio/api/image/cmxfmorg3003blc08zwy5ojs9?i=0&download=1",
+      "path": "assets/source/generated/equipment/seed_packet_violet_variant_shop.png"
     }
   ],
   "processing": "assets/processing.json"

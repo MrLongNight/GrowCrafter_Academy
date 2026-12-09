@@ -1017,6 +1017,86 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35
       }
+    },
+    {
+      "id": "tent_padlock_shop",
+      "source": "assets/source/generated/equipment/tent_padlock_shop.png",
+      "mode": "single",
+      "output": "assets/sprites/equipment/equip_tent_padlock_shop.png",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "content_scale": 0.85,
+      "background_removal": {
+        "color": [
+          255,
+          0,
+          255
+        ],
+        "chroma_tolerance": 0.06,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35
+      }
+    },
+    {
+      "id": "lockable_storage_box_shop",
+      "source": "assets/source/generated/equipment/lockable_storage_box_shop.png",
+      "mode": "single",
+      "output": "assets/sprites/equipment/equip_lockable_storage_box_shop.png",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "content_scale": 0.85,
+      "background_removal": {
+        "color": [
+          255,
+          0,
+          255
+        ],
+        "chroma_tolerance": 0.06,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35
+      }
+    },
+    {
+      "id": "seed_packet_regular_shop",
+      "source": "assets/source/generated/equipment/seed_packet_regular_shop.png",
+      "mode": "single",
+      "output": "assets/sprites/equipment/equip_seed_packet_regular_shop.png",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "content_scale": 0.85,
+      "background_removal": {
+        "color": [
+          255,
+          0,
+          255
+        ],
+        "chroma_tolerance": 0.06,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35
+      }
+    },
+    {
+      "id": "seed_packet_violet_variant_shop",
+      "source": "assets/source/generated/equipment/seed_packet_violet_variant_shop.png",
+      "mode": "single",
+      "output": "assets/sprites/equipment/equip_seed_packet_violet_variant_shop.png",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "content_scale": 0.85,
+      "background_removal": {
+        "color": [
+          255,
+          0,
+          255
+        ],
+        "chroma_tolerance": 0.06,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35
+      }
     }
   ]
 }
