@@ -45,3 +45,6 @@ const int plantAutoFloweringAgeSeconds = 30 * 86400;
 
 /// Maximum daily light hours that trigger photoperiod flowering.
 const double plantPhotoperiodFloweringHours = 12;
+
+/// Maximum number of plant slots in the MVP room.
+const int plantSlotCount = 3;
