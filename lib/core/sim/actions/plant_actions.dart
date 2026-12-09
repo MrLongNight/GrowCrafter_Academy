@@ -89,6 +89,7 @@ abstract final class PlantActions {
       'plantSeed',
       context.realNowUtc,
       plants: [...state.plants, plant],
+      inventory: ActionSupport.consumeInventoryItem(state.inventory, seedId),
     );
     return ActionResult(
       state: next,
