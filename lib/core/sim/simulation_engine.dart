@@ -1,4 +1,11 @@
 import 'package:growcrafter_academy/core/events/game_event.dart';
+import 'package:growcrafter_academy/core/random/seeded_rng.dart';
+import 'package:growcrafter_academy/core/sim/climate/climate_equipment.dart';
+import 'package:growcrafter_academy/core/sim/climate/room_climate.dart';
+import 'package:growcrafter_academy/core/sim/climate/tent_climate.dart';
+import 'package:growcrafter_academy/core/sim/genetics/strain_def.dart';
+import 'package:growcrafter_academy/core/sim/plant/plant_simulation.dart';
+import 'package:growcrafter_academy/core/sim/plant_state.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/core/time/sim_clock.dart';
 import 'package:growcrafter_academy/core/time/sim_time.dart';
@@ -18,25 +25,142 @@ final class SimulationOutput {
 
 /// Deterministic simulation runner using fixed one-minute steps.
 final class SimulationEngine {
-  /// Creates a stateless simulation engine.
-  const SimulationEngine();
+  /// Creates a simulation engine with an optional approved strain registry.
+  const SimulationEngine({
+    this.strains = const {},
+    this.baseEquipment = ClimateEquipmentSetup.basic,
+  });
+
+  /// Approved strain definitions keyed by stable identifier.
+  final Map<String, StrainDef> strains;
+
+  /// Basic equipment values used when no upgraded equipment is installed.
+  final ClimateEquipmentSetup baseEquipment;
 
   /// Advances [state] by [simElapsed], retaining any unfinished fixed step.
   SimulationOutput advance(GameState state, Duration simElapsed) {
     final clock = SimClock.fromState(state.sim);
+    final rng = SeededRng.fromJson(state.rng);
     var nextState = state;
+    final events = <GameEvent>[];
     clock.advance(simElapsed, (step) {
-      nextState = _step(nextState, step);
+      nextState = _step(nextState, step, clock.simNow, rng, events);
     });
-    nextState = nextState.copyWith(sim: clock.toState());
-    return SimulationOutput(state: nextState, events: const []);
+    nextState = nextState.copyWith(sim: clock.toState(), rng: rng.toJson());
+    return SimulationOutput(state: nextState, events: events);
   }
 
-  GameState _step(GameState state, Duration step) {
-    // M3.0 establishes fixed-step progression; domain rules are added later.
+  GameState _step(
+    GameState state,
+    Duration step,
+    DateTime simNow,
+    SeededRng rng,
+    List<GameEvent> events,
+  ) {
     if (step != kSimStep) {
       throw ArgumentError.value(step, 'step');
     }
-    return state;
+    final equipment = _equipmentFor(state);
+    final roomClimate = RoomClimate.at(
+      baseline: state.room.environment,
+      simTimeUtc: simNow,
+    );
+    final transpiration = state.plants.fold<double>(
+      0,
+      (total, plant) => total + plant.size * 0.08,
+    ).clamp(0, 1).toDouble();
+    final previousClimate = _previousClimate(state);
+    final tentClimate = TentClimate.advanceMinute(
+      room: roomClimate,
+      equipment: equipment,
+      simTimeUtc: simNow,
+      plantTranspirationLoad: transpiration,
+      previous: previousClimate,
+    );
+
+    final plants = <PlantState>[];
+    for (final plant in state.plants) {
+      final strain = strains[plant.strainId];
+      if (strain == null) {
+        plants.add(plant);
+        continue;
+      }
+      final lightOn = equipment.timer.isOnAt(simNow.hour);
+      final result = PlantSimulation.advanceMinute(
+        plant: plant,
+        strain: strain,
+        climate: tentClimate,
+        lightFactor: lightOn ? equipment.lamp.lightFactor : 0,
+        lightHoursPerDay: equipment.timer.hoursOn.toDouble(),
+        rng: rng,
+      );
+      plants.add(result.plant);
+      events.addAll(result.events);
+    }
+
+    final room = state.room.copyWith(
+      additionalFields: {
+        ...state.room.additionalFields,
+        'tentClimate': tentClimate.toJson(),
+      },
+    );
+    return state.copyWith(plants: plants, room: room);
   }
+
+  ClimateEquipmentSetup _equipmentFor(GameState state) {
+    final basic = baseEquipment;
+    final timer = _itemOfType(state, 'timer');
+    final lamp = _itemOfType(state, 'ledLamp');
+    final exhaust = _itemOfType(state, 'exhaustFan');
+    final circulation = _itemOfType(state, 'circulationFan');
+    final onHour = _integer(timer?.attributes['onHour'], basic.timer.onHour);
+    final offHour = _integer(timer?.attributes['offHour'], basic.timer.offHour);
+    final distance = _number(
+      lamp?.attributes['distanceCentimeters'],
+      basic.lamp.distanceCentimeters,
+    );
+    final exhaustSpeed = _number(exhaust?.attributes['speed'], 1);
+    final circulationSpeed = _number(circulation?.attributes['speed'], 1);
+    return ClimateEquipmentSetup(
+      tentVolumeCubicMeters: basic.tentVolumeCubicMeters,
+      lamp: LedLamp(
+        powerWatts: basic.lamp.powerWatts,
+        efficiency: basic.lamp.efficiency,
+        distanceCentimeters: distance,
+      ),
+      exhaust: ExhaustFan(
+        airflowCubicMetersPerHour:
+            basic.exhaust.airflowCubicMetersPerHour * exhaustSpeed,
+      ),
+      filter: basic.filter,
+      circulation: CirculationFan(
+        airMovement: basic.circulation.airMovement * circulationSpeed,
+      ),
+      sensor: basic.sensor,
+      timer: LightTimer(onHour: onHour, offHour: offHour),
+    );
+  }
+
+  TentClimate? _previousClimate(GameState state) {
+    final raw = state.room.additionalFields['tentClimate'];
+    if (raw is! Map) return null;
+    try {
+      return TentClimate.fromJson(Map<String, Object?>.from(raw));
+    } on FormatException {
+      return null;
+    }
+  }
+
+  EquipmentItemState? _itemOfType(GameState state, String type) {
+    for (final item in state.room.equipment.items.values) {
+      if (item.type == type) return item;
+    }
+    return null;
+  }
+
+  int _integer(Object? value, int fallback) =>
+      value is int ? value : fallback;
+
+  double _number(Object? value, double fallback) =>
+      value is num && value.toDouble().isFinite ? value.toDouble() : fallback;
 }
