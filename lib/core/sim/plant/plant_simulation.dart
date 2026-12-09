@@ -281,31 +281,31 @@ List<String> _contributingFactors({
   if (germinationFailed) factors.add('germinationFailed');
   if (mold) factors.add('moldPressure');
   if (substratePh < plantLowSubstratePhStress ||
-      substratePh > plantHighSubstratePhStress) {
+      substratePh > plantUpperSubstratePhStress) {
     factors.add('substratePhStress');
   }
   if (moisture < plantLowMoistureStressPercent) factors.add('underwatering');
-  if (moisture > plantHighMoistureStressPercent) factors.add('overwatering');
+  if (moisture > plantUpperMoistureStressPercent) factors.add('overwatering');
   if (nutrients < plantLowNutrientStressPercent) {
     factors.add('nutrientDeficiency');
   }
-  if (nutrients > plantHighNutrientStressPercent) factors.add('nutrientBurn');
+  if (nutrients > plantUpperNutrientStressPercent) factors.add('nutrientBurn');
   if (temperature < plantLowTemperatureStressCelsius) {
     factors.add('coldStress');
   }
-  if (temperature > plantHighTemperatureStressCelsius) {
+  if (temperature > plantUpperTemperatureStressCelsius) {
     factors.add('heatStress');
   }
   if (humidity < plantLowHumidityStressPercent) {
     factors.add('lowHumidity');
   }
-  if (humidity > plantHighHumidityStressPercent) {
+  if (humidity > plantUpperHumidityStressPercent) {
     factors.add('highHumidity');
   }
   if (lightOn && lightFactor < plantLowLightStressFactor) {
     factors.add('lightInsufficient');
   }
-  if (lightFactor > plantHighLightStressFactor) {
+  if (lightFactor > plantUpperLightStressFactor) {
     factors.add('lightTooClose');
   }
   return List<String>.unmodifiable(factors);
@@ -332,29 +332,29 @@ double _stressPressure({
 }) {
   var pressure = 0.0;
   if (moisture < plantLowMoistureStressPercent ||
-      moisture > plantHighMoistureStressPercent) {
+      moisture > plantUpperMoistureStressPercent) {
     pressure += plantMoistureStressWeight;
   }
   if (nutrients < plantLowNutrientStressPercent ||
-      nutrients > plantHighNutrientStressPercent) {
+      nutrients > plantUpperNutrientStressPercent) {
     pressure += plantNutrientStressWeight;
   }
   if (temperature < plantLowTemperatureStressCelsius ||
-      temperature > plantHighTemperatureStressCelsius) {
+      temperature > plantUpperTemperatureStressCelsius) {
     pressure += plantTemperatureStressWeight;
   }
   if (humidity < plantLowHumidityStressPercent) {
     pressure += plantLowHumidityStressWeight;
   }
-  if (humidity > plantHighHumidityStressPercent) {
-    pressure += plantHighHumidityStressWeight;
+  if (humidity > plantUpperHumidityStressPercent) {
+    pressure += plantUpperHumidityStressWeight;
   }
   if (substratePh < plantLowSubstratePhStress ||
-      substratePh > plantHighSubstratePhStress) {
+      substratePh > plantUpperSubstratePhStress) {
     pressure += plantSubstratePhStressWeight;
   }
   if ((lightOn && lightFactor < plantLowLightStressFactor) ||
-      lightFactor > plantHighLightStressFactor) {
+      lightFactor > plantUpperLightStressFactor) {
     pressure += plantLightStressWeight;
   }
   return pressure;
