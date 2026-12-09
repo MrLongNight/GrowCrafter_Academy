@@ -1,6 +1,5 @@
 import 'package:growcrafter_academy/core/config/economy_config.dart';
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
-import 'package:growcrafter_academy/core/state/game_settings.dart';
 import 'package:growcrafter_academy/core/state/game_state_models.dart';
 import 'package:growcrafter_academy/core/state/json_value.dart';
 import 'package:growcrafter_academy/core/state/save_migrator.dart';
