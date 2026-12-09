@@ -21,6 +21,10 @@ final class ActionContext {
   /// Selected job definition, if the player has one.
   final JobDef? currentJob;
 
+  /// Whether the current job context matches the selected job.
+  bool hasValidJob(GameState state) =>
+      state.player.jobId == null || currentJob?.id == state.player.jobId;
+
   /// Whether the player is at home according to the real local work schedule.
   bool isAtHome(GameState state) {
     final selectedJobId = state.player.jobId;
