@@ -50,7 +50,10 @@ void main() {
 
     expect(oneChunk.state.toJson(), minuteChunks.toJson());
     expect(oneChunk.events, isEmpty);
-    expect(oneChunk.state.room.additionalFields['tentClimate'], isA<Map<String, Object?>>());
+    expect(
+      oneChunk.state.room.additionalFields['tentClimate'],
+      isA<Map<String, Object?>>(),
+    );
     expect(oneChunk.state.room.additionalFields['measuredClimate'], isA<Map>());
   });
 
