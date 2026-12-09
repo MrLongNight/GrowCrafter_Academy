@@ -94,10 +94,12 @@ final class CatchUpService {
     final requestedDelta = nowUtc.toUtc().difference(state.lastSeenUtc);
     if (!requestedDelta.isNegative && requestedDelta >= isolateThreshold) {
       try {
+        final stateJson = state.toJson();
+        final nowUtcIso = nowUtc.toUtc().toIso8601String();
         final payload = await Isolate.run<Map<String, Object?>>(
           () => _runCatchUpIsolate(
-            stateJson: state.toJson(),
-            nowUtcIso: nowUtc.toUtc().toIso8601String(),
+            stateJson: stateJson,
+            nowUtcIso: nowUtcIso,
             simulateSegment: simulateSegment,
           ),
         );
