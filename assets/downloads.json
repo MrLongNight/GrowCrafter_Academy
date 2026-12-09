@@ -256,6 +256,16 @@
       "id": "pflanze_bluete2_schimmel",
       "url": "https://nebulacafe.studio/api/image/cmxg4r8hp0013jt07egssjbck?i=0&download=1",
       "path": "assets/source/generated/pflanzen/pflanze_bluete2_schimmel_refine_v1.png"
+    },
+    {
+      "id": "plant_pots_ingame_master_v1",
+      "url": "https://nebulacafe.studio/api/image/cmxg4sntg0015jt07hcj57qc6?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/plant_pots_ingame_master_v1.png"
+    },
+    {
+      "id": "plant_medium_surface_master_v1",
+      "url": "https://nebulacafe.studio/api/image/cmxg4t3j40017jt072ci9ny5j?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/plant_medium_surface_master_v1.png"
     }
   ],
   "processing": "assets/processing.json"
