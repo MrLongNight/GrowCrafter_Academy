@@ -1588,233 +1588,465 @@
       ]
     },
     {
-      "id": "topf_kunststoff_klein_medien_master_v1",
+      "id": "pflanze_topf_kunststoff_klein_erde",
       "source": "assets/source/generated/pflanzen/topf_kunststoff_klein_medien_master_v1.png",
-      "mode": "grid",
-      "rows": 2,
-      "columns": 2,
-      "names": [
-        "pflanze_topf_kunststoff_klein_erde",
-        "pflanze_topf_kunststoff_klein_kokos",
-        "pflanze_topf_kunststoff_klein_tonkugeln",
-        "pflanze_topf_kunststoff_klein_perlit_erde"
+      "mode": "single",
+      "crop_box": [
+        45,
+        45,
+        483,
+        483
       ],
-      "output_dir": "assets/sprites/pflanzen",
+      "output": "assets/sprites/pflanzen/pflanze_topf_kunststoff_klein_erde.png",
       "canvas_size": 512,
       "padding": 20,
       "trim": true,
-      "scale_mode": "shared",
-      "cell_boxes": [
-        [
-          45,
-          45,
-          483,
-          483
-        ],
-        [
-          541,
-          45,
-          979,
-          483
-        ],
-        [
-          45,
-          541,
-          483,
-          979
-        ],
-        [
-          541,
-          541,
-          979,
-          979
-        ]
-      ],
       "background_removal": {
         "color": [
           203,
-          23,
-          132
+          73,
+          154
         ],
-        "chroma_tolerance": 0.05,
-        "edge_tolerance": 0.12,
+        "chroma_tolerance": 0.06,
+        "edge_tolerance": 0.1,
         "min_brightness": 35,
-        "min_removed_fraction": 0.025,
-        "residual_chroma_tolerance": 0.07,
+        "min_removed_fraction": 0.1,
+        "residual_chroma_tolerance": 0.08,
         "max_residual_edge_fraction": 0.025,
         "remove_interior_key": true
       }
     },
     {
-      "id": "topf_kunststoff_gross_medien_master_v1",
+      "id": "pflanze_topf_kunststoff_klein_kokos",
+      "source": "assets/source/generated/pflanzen/topf_kunststoff_klein_medien_master_v1.png",
+      "mode": "single",
+      "crop_box": [
+        541,
+        45,
+        979,
+        483
+      ],
+      "output": "assets/sprites/pflanzen/pflanze_topf_kunststoff_klein_kokos.png",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "background_removal": {
+        "color": [
+          204,
+          73,
+          154
+        ],
+        "chroma_tolerance": 0.06,
+        "edge_tolerance": 0.1,
+        "min_brightness": 35,
+        "min_removed_fraction": 0.1,
+        "residual_chroma_tolerance": 0.08,
+        "max_residual_edge_fraction": 0.025,
+        "remove_interior_key": true
+      }
+    },
+    {
+      "id": "pflanze_topf_kunststoff_klein_tonkugeln",
+      "source": "assets/source/generated/pflanzen/topf_kunststoff_klein_medien_master_v1.png",
+      "mode": "single",
+      "crop_box": [
+        45,
+        541,
+        483,
+        979
+      ],
+      "output": "assets/sprites/pflanzen/pflanze_topf_kunststoff_klein_tonkugeln.png",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "background_removal": {
+        "color": [
+          204,
+          75,
+          155
+        ],
+        "chroma_tolerance": 0.06,
+        "edge_tolerance": 0.1,
+        "min_brightness": 35,
+        "min_removed_fraction": 0.1,
+        "residual_chroma_tolerance": 0.08,
+        "max_residual_edge_fraction": 0.025,
+        "remove_interior_key": true
+      }
+    },
+    {
+      "id": "pflanze_topf_kunststoff_klein_perlit_erde",
+      "source": "assets/source/generated/pflanzen/topf_kunststoff_klein_medien_master_v1.png",
+      "mode": "single",
+      "crop_box": [
+        541,
+        541,
+        979,
+        979
+      ],
+      "output": "assets/sprites/pflanzen/pflanze_topf_kunststoff_klein_perlit_erde.png",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "background_removal": {
+        "color": [
+          205,
+          74,
+          155
+        ],
+        "chroma_tolerance": 0.06,
+        "edge_tolerance": 0.1,
+        "min_brightness": 35,
+        "min_removed_fraction": 0.1,
+        "residual_chroma_tolerance": 0.08,
+        "max_residual_edge_fraction": 0.025,
+        "remove_interior_key": true
+      }
+    },
+    {
+      "id": "pflanze_topf_kunststoff_gross_erde",
       "source": "assets/source/generated/pflanzen/topf_kunststoff_gross_medien_master_v1.png",
-      "mode": "grid",
-      "rows": 2,
-      "columns": 2,
-      "names": [
-        "pflanze_topf_kunststoff_gross_erde",
-        "pflanze_topf_kunststoff_gross_kokos",
-        "pflanze_topf_kunststoff_gross_tonkugeln",
-        "pflanze_topf_kunststoff_gross_perlit_erde"
+      "mode": "single",
+      "crop_box": [
+        45,
+        45,
+        483,
+        483
       ],
-      "output_dir": "assets/sprites/pflanzen",
+      "output": "assets/sprites/pflanzen/pflanze_topf_kunststoff_gross_erde.png",
       "canvas_size": 512,
       "padding": 20,
       "trim": true,
-      "scale_mode": "shared",
-      "cell_boxes": [
-        [
-          45,
-          45,
-          483,
-          483
-        ],
-        [
-          541,
-          45,
-          979,
-          483
-        ],
-        [
-          45,
-          541,
-          483,
-          979
-        ],
-        [
-          541,
-          541,
-          979,
-          979
-        ]
-      ],
       "background_removal": {
         "color": [
-          181,
-          36,
-          121
+          201,
+          72,
+          150
         ],
-        "chroma_tolerance": 0.05,
-        "edge_tolerance": 0.12,
+        "chroma_tolerance": 0.06,
+        "edge_tolerance": 0.1,
         "min_brightness": 35,
-        "min_removed_fraction": 0.025,
-        "residual_chroma_tolerance": 0.07,
+        "min_removed_fraction": 0.1,
+        "residual_chroma_tolerance": 0.08,
         "max_residual_edge_fraction": 0.025,
         "remove_interior_key": true
       }
     },
     {
-      "id": "topf_stoff_klein_medien_master_v1",
+      "id": "pflanze_topf_kunststoff_gross_kokos",
+      "source": "assets/source/generated/pflanzen/topf_kunststoff_gross_medien_master_v1.png",
+      "mode": "single",
+      "crop_box": [
+        541,
+        45,
+        979,
+        483
+      ],
+      "output": "assets/sprites/pflanzen/pflanze_topf_kunststoff_gross_kokos.png",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "background_removal": {
+        "color": [
+          202,
+          72,
+          150
+        ],
+        "chroma_tolerance": 0.06,
+        "edge_tolerance": 0.1,
+        "min_brightness": 35,
+        "min_removed_fraction": 0.1,
+        "residual_chroma_tolerance": 0.08,
+        "max_residual_edge_fraction": 0.025,
+        "remove_interior_key": true
+      }
+    },
+    {
+      "id": "pflanze_topf_kunststoff_gross_tonkugeln",
+      "source": "assets/source/generated/pflanzen/topf_kunststoff_gross_medien_master_v1.png",
+      "mode": "single",
+      "crop_box": [
+        45,
+        541,
+        483,
+        979
+      ],
+      "output": "assets/sprites/pflanzen/pflanze_topf_kunststoff_gross_tonkugeln.png",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "background_removal": {
+        "color": [
+          202,
+          73,
+          151
+        ],
+        "chroma_tolerance": 0.06,
+        "edge_tolerance": 0.1,
+        "min_brightness": 35,
+        "min_removed_fraction": 0.1,
+        "residual_chroma_tolerance": 0.08,
+        "max_residual_edge_fraction": 0.025,
+        "remove_interior_key": true
+      }
+    },
+    {
+      "id": "pflanze_topf_kunststoff_gross_perlit_erde",
+      "source": "assets/source/generated/pflanzen/topf_kunststoff_gross_medien_master_v1.png",
+      "mode": "single",
+      "crop_box": [
+        541,
+        541,
+        979,
+        979
+      ],
+      "output": "assets/sprites/pflanzen/pflanze_topf_kunststoff_gross_perlit_erde.png",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "background_removal": {
+        "color": [
+          202,
+          72,
+          151
+        ],
+        "chroma_tolerance": 0.06,
+        "edge_tolerance": 0.1,
+        "min_brightness": 35,
+        "min_removed_fraction": 0.1,
+        "residual_chroma_tolerance": 0.08,
+        "max_residual_edge_fraction": 0.025,
+        "remove_interior_key": true
+      }
+    },
+    {
+      "id": "pflanze_topf_stoff_klein_erde",
       "source": "assets/source/generated/pflanzen/topf_stoff_klein_medien_master_v1.png",
-      "mode": "grid",
-      "rows": 2,
-      "columns": 2,
-      "names": [
-        "pflanze_topf_stoff_klein_erde",
-        "pflanze_topf_stoff_klein_kokos",
-        "pflanze_topf_stoff_klein_tonkugeln",
-        "pflanze_topf_stoff_klein_perlit_erde"
+      "mode": "single",
+      "crop_box": [
+        45,
+        45,
+        483,
+        483
       ],
-      "output_dir": "assets/sprites/pflanzen",
+      "output": "assets/sprites/pflanzen/pflanze_topf_stoff_klein_erde.png",
       "canvas_size": 512,
       "padding": 20,
       "trim": true,
-      "scale_mode": "shared",
-      "cell_boxes": [
-        [
-          45,
-          45,
-          483,
-          483
-        ],
-        [
-          541,
-          45,
-          979,
-          483
-        ],
-        [
-          45,
-          541,
-          483,
-          979
-        ],
-        [
-          541,
-          541,
-          979,
-          979
-        ]
-      ],
       "background_removal": {
         "color": [
-          185,
-          38,
-          109
+          200,
+          77,
+          140
         ],
-        "chroma_tolerance": 0.05,
-        "edge_tolerance": 0.12,
+        "chroma_tolerance": 0.06,
+        "edge_tolerance": 0.1,
         "min_brightness": 35,
-        "min_removed_fraction": 0.025,
-        "residual_chroma_tolerance": 0.07,
+        "min_removed_fraction": 0.1,
+        "residual_chroma_tolerance": 0.08,
         "max_residual_edge_fraction": 0.025,
         "remove_interior_key": true
       }
     },
     {
-      "id": "topf_stoff_gross_medien_master_v1",
-      "source": "assets/source/generated/pflanzen/topf_stoff_gross_medien_master_v1.png",
-      "mode": "grid",
-      "rows": 2,
-      "columns": 2,
-      "names": [
-        "pflanze_topf_stoff_gross_erde",
-        "pflanze_topf_stoff_gross_kokos",
-        "pflanze_topf_stoff_gross_tonkugeln",
-        "pflanze_topf_stoff_gross_perlit_erde"
+      "id": "pflanze_topf_stoff_klein_kokos",
+      "source": "assets/source/generated/pflanzen/topf_stoff_klein_medien_master_v1.png",
+      "mode": "single",
+      "crop_box": [
+        541,
+        45,
+        979,
+        483
       ],
-      "output_dir": "assets/sprites/pflanzen",
+      "output": "assets/sprites/pflanzen/pflanze_topf_stoff_klein_kokos.png",
       "canvas_size": 512,
       "padding": 20,
       "trim": true,
-      "scale_mode": "shared",
-      "cell_boxes": [
-        [
-          45,
-          45,
-          483,
-          483
-        ],
-        [
-          541,
-          45,
-          979,
-          483
-        ],
-        [
-          45,
-          541,
-          483,
-          979
-        ],
-        [
-          541,
-          541,
-          979,
-          979
-        ]
-      ],
       "background_removal": {
         "color": [
-          207,
-          32,
-          130
+          200,
+          77,
+          141
         ],
-        "chroma_tolerance": 0.05,
-        "edge_tolerance": 0.12,
+        "chroma_tolerance": 0.06,
+        "edge_tolerance": 0.1,
         "min_brightness": 35,
-        "min_removed_fraction": 0.025,
-        "residual_chroma_tolerance": 0.07,
+        "min_removed_fraction": 0.1,
+        "residual_chroma_tolerance": 0.08,
+        "max_residual_edge_fraction": 0.025,
+        "remove_interior_key": true
+      }
+    },
+    {
+      "id": "pflanze_topf_stoff_klein_tonkugeln",
+      "source": "assets/source/generated/pflanzen/topf_stoff_klein_medien_master_v1.png",
+      "mode": "single",
+      "crop_box": [
+        45,
+        541,
+        483,
+        979
+      ],
+      "output": "assets/sprites/pflanzen/pflanze_topf_stoff_klein_tonkugeln.png",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "background_removal": {
+        "color": [
+          200,
+          78,
+          141
+        ],
+        "chroma_tolerance": 0.06,
+        "edge_tolerance": 0.1,
+        "min_brightness": 35,
+        "min_removed_fraction": 0.1,
+        "residual_chroma_tolerance": 0.08,
+        "max_residual_edge_fraction": 0.025,
+        "remove_interior_key": true
+      }
+    },
+    {
+      "id": "pflanze_topf_stoff_klein_perlit_erde",
+      "source": "assets/source/generated/pflanzen/topf_stoff_klein_medien_master_v1.png",
+      "mode": "single",
+      "crop_box": [
+        541,
+        541,
+        979,
+        979
+      ],
+      "output": "assets/sprites/pflanzen/pflanze_topf_stoff_klein_perlit_erde.png",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "background_removal": {
+        "color": [
+          201,
+          78,
+          141
+        ],
+        "chroma_tolerance": 0.06,
+        "edge_tolerance": 0.1,
+        "min_brightness": 35,
+        "min_removed_fraction": 0.1,
+        "residual_chroma_tolerance": 0.08,
+        "max_residual_edge_fraction": 0.025,
+        "remove_interior_key": true
+      }
+    },
+    {
+      "id": "pflanze_topf_stoff_gross_erde",
+      "source": "assets/source/generated/pflanzen/topf_stoff_gross_medien_master_v1.png",
+      "mode": "single",
+      "crop_box": [
+        45,
+        45,
+        483,
+        483
+      ],
+      "output": "assets/sprites/pflanzen/pflanze_topf_stoff_gross_erde.png",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "background_removal": {
+        "color": [
+          218,
+          69,
+          158
+        ],
+        "chroma_tolerance": 0.06,
+        "edge_tolerance": 0.1,
+        "min_brightness": 35,
+        "min_removed_fraction": 0.1,
+        "residual_chroma_tolerance": 0.08,
+        "max_residual_edge_fraction": 0.025,
+        "remove_interior_key": true
+      }
+    },
+    {
+      "id": "pflanze_topf_stoff_gross_kokos",
+      "source": "assets/source/generated/pflanzen/topf_stoff_gross_medien_master_v1.png",
+      "mode": "single",
+      "crop_box": [
+        541,
+        45,
+        979,
+        483
+      ],
+      "output": "assets/sprites/pflanzen/pflanze_topf_stoff_gross_kokos.png",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "background_removal": {
+        "color": [
+          218,
+          69,
+          158
+        ],
+        "chroma_tolerance": 0.06,
+        "edge_tolerance": 0.1,
+        "min_brightness": 35,
+        "min_removed_fraction": 0.1,
+        "residual_chroma_tolerance": 0.08,
+        "max_residual_edge_fraction": 0.025,
+        "remove_interior_key": true
+      }
+    },
+    {
+      "id": "pflanze_topf_stoff_gross_tonkugeln",
+      "source": "assets/source/generated/pflanzen/topf_stoff_gross_medien_master_v1.png",
+      "mode": "single",
+      "crop_box": [
+        45,
+        541,
+        483,
+        979
+      ],
+      "output": "assets/sprites/pflanzen/pflanze_topf_stoff_gross_tonkugeln.png",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "background_removal": {
+        "color": [
+          218,
+          69,
+          158
+        ],
+        "chroma_tolerance": 0.06,
+        "edge_tolerance": 0.1,
+        "min_brightness": 35,
+        "min_removed_fraction": 0.1,
+        "residual_chroma_tolerance": 0.08,
+        "max_residual_edge_fraction": 0.025,
+        "remove_interior_key": true
+      }
+    },
+    {
+      "id": "pflanze_topf_stoff_gross_perlit_erde",
+      "source": "assets/source/generated/pflanzen/topf_stoff_gross_medien_master_v1.png",
+      "mode": "single",
+      "crop_box": [
+        541,
+        541,
+        979,
+        979
+      ],
+      "output": "assets/sprites/pflanzen/pflanze_topf_stoff_gross_perlit_erde.png",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "background_removal": {
+        "color": [
+          218,
+          69,
+          158
+        ],
+        "chroma_tolerance": 0.06,
+        "edge_tolerance": 0.1,
+        "min_brightness": 35,
+        "min_removed_fraction": 0.1,
+        "residual_chroma_tolerance": 0.08,
         "max_residual_edge_fraction": 0.025,
         "remove_interior_key": true
       }
