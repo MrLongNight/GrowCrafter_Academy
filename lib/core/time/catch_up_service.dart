@@ -183,9 +183,7 @@ final class CatchUpService {
           if (realMicrosUntilYield < 1) {
             realMicrosUntilYield = 1;
           }
-          final yieldChunkLimit = Duration(
-            microseconds: realMicrosUntilYield,
-          );
+          final yieldChunkLimit = Duration(microseconds: realMicrosUntilYield);
           if (yieldChunkLimit < realChunkLimit) {
             realChunkLimit = yieldChunkLimit;
           }
