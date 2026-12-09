@@ -105,16 +105,19 @@ void main() {
           ),
         ],
       );
-  
+
       final result = await const CatchUpService().run(
         state: state,
         nowUtc: start.add(const Duration(hours: 24)),
         engine: engine,
       );
-  
+
       expect(result.state.plants.single.ageSimSeconds, 86400);
       expect(result.state.plants.single.moisture, lessThan(60));
-      expect(result.state.sim['nowUtc'], start.add(const Duration(days: 1)).toIso8601String());
+      expect(
+        result.state.sim['nowUtc'],
+        start.add(const Duration(days: 1)).toIso8601String(),
+      );
     },
   );
 
