@@ -234,7 +234,6 @@ final class PlantSimulation {
       if (stageAge >= plantSeedGerminationSeconds) {
         return transition(PlantStage.germination);
       }
-      break;
     case PlantStage.germination:
       if (stageAge >= plantGerminationSeedlingSeconds) {
         return transition(PlantStage.seedling);
@@ -293,8 +292,9 @@ List<String> _contributingFactors({
   }
   if (moisture < plantLowMoistureStressPercent) factors.add('underwatering');
   if (moisture > plantHighMoistureStressPercent) factors.add('overwatering');
-  if (nutrients < plantLowNutrientStressPercent)
+  if (nutrients < plantLowNutrientStressPercent) {
     factors.add('nutrientDeficiency');
+  }
   if (nutrients > plantHighNutrientStressPercent) factors.add('nutrientBurn');
   if (temperature < plantLowTemperatureStressCelsius) {
     factors.add('coldStress');
@@ -311,7 +311,9 @@ List<String> _contributingFactors({
   if (lightOn && lightFactor < plantLowLightStressFactor) {
     factors.add('lightInsufficient');
   }
-  if (lightFactor > plantHighLightStressFactor) factors.add('lightTooClose');
+  if (lightFactor > plantHighLightStressFactor) {
+    factors.add('lightTooClose');
+  }
   return List<String>.unmodifiable(factors);
 }
 
