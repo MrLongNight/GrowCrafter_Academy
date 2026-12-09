@@ -148,7 +148,6 @@ void main() {
           strain: strain,
           climate: climate,
           lightFactor: 1,
-          lightHoursPerDay: 18,
           rng: rng,
         );
         current = result.plant;
