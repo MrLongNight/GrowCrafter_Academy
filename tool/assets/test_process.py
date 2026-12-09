@@ -196,6 +196,29 @@ class ChromaKeyTests(unittest.TestCase):
             self.assertEqual(output.getpixel((0, 0))[3], 0)
             self.assertEqual(output.getpixel((32, 32))[3], 255)
 
+    def test_interior_auto_key_removes_magenta_and_preserves_brown_pot_and_seed(self):
+        image = Image.new("RGB", (64, 64), (195, 42, 150))
+        draw = ImageDraw.Draw(image)
+        # Brown foreground stays distinct from a vivid magenta background at 0.12 chroma tolerance.
+        draw.rounded_rectangle((15, 25, 49, 55), radius=7, fill=(139, 76, 58), outline=(65, 35, 29), width=3)
+        draw.ellipse((26, 13, 38, 29), fill=(110, 64, 44), outline=(65, 35, 29), width=2)
+        draw.rectangle((18, 30, 46, 37), fill=(85, 55, 42))
+
+        result = remove_magenta_background(image, {
+            "color": [255, 0, 255],
+            "auto_color_from_border": True,
+            "chroma_tolerance": 0.12,
+            "auto_chroma_tolerance": 0.12,
+            "remove_interior_key": True,
+            "min_removed_fraction": 0.05,
+        })
+
+        self.assertEqual(result.getpixel((0, 0))[3], 0)
+        self.assertEqual(result.getpixel((5, 5))[3], 0)
+        self.assertEqual(result.getpixel((32, 45))[3], 255)
+        self.assertEqual(result.getpixel((32, 20))[3], 255)
+        self.assertEqual(result.getpixel((32, 33))[3], 255)
+
     def test_edge_connected_auto_key_preserves_brown_pot_close_to_pink_background(self):
         image = Image.new("RGB", (64, 64), (195, 79, 132))
         draw = ImageDraw.Draw(image)
