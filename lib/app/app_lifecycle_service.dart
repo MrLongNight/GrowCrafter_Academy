@@ -65,9 +65,9 @@ final class AppLifecycleService with WidgetsBindingObserver {
 
   /// Runs one guarded offline catch-up and starts the foreground ticker.
   Future<void> resume() async {
+    _isForeground = true;
     if (_catchUpRunning) return;
     _catchUpRunning = true;
-    _isForeground = true;
     ticker.stop();
     try {
       if (session.state == null) await session.load();
@@ -98,6 +98,9 @@ final class AppLifecycleService with WidgetsBindingObserver {
     _pauseRunning = true;
     ticker.stop();
     try {
+      while (_catchUpRunning) {
+        await Future<void>.delayed(Duration.zero);
+      }
       final current = session.state;
       if (current == null) return;
       final updated = current.copyWith(lastSeenUtc: clock.nowUtc());
