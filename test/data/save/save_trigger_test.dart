@@ -28,12 +28,13 @@ void main() {
   });
 
   test('throttles foreground saves and persists the latest state', () async {
-    final trigger = DebouncedSaveTrigger(
-      repository: repository,
-      debounceDuration: const Duration(milliseconds: 10),
-    )
-      ..schedule(createState(1))
-      ..schedule(createState(2));
+    final trigger =
+        DebouncedSaveTrigger(
+            repository: repository,
+            debounceDuration: const Duration(milliseconds: 10),
+          )
+          ..schedule(createState(1))
+          ..schedule(createState(2));
     await Future<void>.delayed(const Duration(milliseconds: 30));
     await trigger.flush();
 
@@ -114,9 +115,7 @@ void main() {
       temporaryDirectory.uri.resolve('blocked_directory').toFilePath(),
     );
     await blocker.writeAsString('occupied');
-    final retryRepository = SaveRepository(
-      directory: Directory(blocker.path),
-    );
+    final retryRepository = SaveRepository(directory: Directory(blocker.path));
     final events = <GameEvent>[];
     final trigger = DebouncedSaveTrigger(
       repository: retryRepository,
@@ -131,10 +130,7 @@ void main() {
     await Future<void>.delayed(const Duration(milliseconds: 30));
 
     expect(retryRepository.saveFile.existsSync(), isTrue);
-    expect(
-      (await retryRepository.load())?.toJson(),
-      createState(42).toJson(),
-    );
+    expect((await retryRepository.load())?.toJson(), createState(42).toJson());
     await trigger.dispose();
   });
 }
