@@ -83,6 +83,7 @@ void main() {
       climate: climate,
       lightFactor: 1,
       lightHoursPerDay: 18,
+      rng: SeededRng(42),
     );
 
     expect(result.plant.stage, PlantStage.flowering);
@@ -119,6 +120,7 @@ void main() {
       climate: climate,
       lightFactor: 2,
       lightHoursPerDay: 18,
+      rng: SeededRng(42),
     );
 
     expect(result.plant.rootHealth, lessThan(100));
