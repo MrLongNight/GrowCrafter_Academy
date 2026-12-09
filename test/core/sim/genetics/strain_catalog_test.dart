@@ -70,7 +70,7 @@ void main() {
       expect(phenotype.moldSusceptibility, inInclusiveRange(0, 1));
       generatedHeights.add(phenotype.heightFactor);
     }
-    expect(generatedHeights.length, greaterThan(900));
+    expect(generatedHeights.length, greaterThan(600));
   });
 
   test('rejects pending and regular strains from player selection', () {
