@@ -22,6 +22,7 @@ void main() {
       }]}
     ''').strains.first,
   ]).strains.first;
+  final autoStrain = strain;
 
   final climate = TentClimate.calculate(
     room: RoomClimate.at(
