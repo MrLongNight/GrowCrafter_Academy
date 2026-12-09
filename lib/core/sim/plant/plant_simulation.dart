@@ -1,6 +1,6 @@
 import 'package:growcrafter_academy/core/config/plant_config.dart';
-import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/events/game_event.dart';
+import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/sim/climate/tent_climate.dart';
 import 'package:growcrafter_academy/core/sim/genetics/seed_germination.dart';
 import 'package:growcrafter_academy/core/sim/genetics/strain_def.dart';
@@ -141,7 +141,9 @@ final class PlantSimulation {
       plant.stage,
       growthConditions >= 0.75,
     );
-    final nextCareStats = nextStage.careStats ?? careStats;
+    final nextCareStats = nextStage.careStats == null
+        ? careStats
+        : {...careStats, ...nextStage.careStats!};
     final next = plant.copyWith(
       ageSimSeconds: age,
       size: size,
@@ -304,11 +306,26 @@ double _stressPressure({
   required double lightFactor,
 }) {
   var pressure = 0.0;
-  if (moisture < 25 || moisture > 88) pressure += 1;
-  if (nutrients < 18 || nutrients > 92) pressure += 0.8;
-  if (temperature < 16 || temperature > 30) pressure += 1;
-  if (humidity < 25 || humidity > 80) pressure += 0.8;
-  if (lightFactor < 0.35 || lightFactor > 1.5) pressure += 0.7;
+  if (moisture < plantLowMoistureStressPercent ||
+      moisture > plantHighMoistureStressPercent) {
+    pressure += 1;
+  }
+  if (nutrients < plantLowNutrientStressPercent ||
+      nutrients > plantHighNutrientStressPercent) {
+    pressure += 0.8;
+  }
+  if (temperature < plantLowTemperatureStressCelsius ||
+      temperature > plantHighTemperatureStressCelsius) {
+    pressure += 1;
+  }
+  if (humidity < plantLowHumidityStressPercent ||
+      humidity > plantHighHumidityStressPercent) {
+    pressure += 0.8;
+  }
+  if (lightFactor < plantLowLightStressFactor ||
+      lightFactor > plantHighLightStressFactor) {
+    pressure += 0.7;
+  }
   return pressure;
 }
 
@@ -319,13 +336,40 @@ double _growthFactor({
   required double humidity,
   required double lightFactor,
   required double health,
+  required PlantStage stage,
 }) {
   double closeness(double value, double center, double radius) =>
       (1 - (value - center).abs() / radius).clamp(0, 1).toDouble();
-  final moistureFactor = closeness(moisture, 58, 45);
-  final nutrientFactor = closeness(nutrients, 55, 55);
-  final temperatureFactor = closeness(temperature, 23, 12);
-  final humidityFactor = closeness(humidity, 55, 45);
+  final moistureFactor = closeness(
+    moisture,
+    plantOptimalMoisturePercent,
+    45,
+  );
+  final nutrientFactor = closeness(
+    nutrients,
+    plantOptimalNutrientPercent,
+    55,
+  );
+  final temperatureTarget = switch (stage) {
+    PlantStage.seed || PlantStage.germination =>
+      plantGerminationTargetTemperatureCelsius,
+    PlantStage.seedling => plantSeedlingTargetTemperatureCelsius,
+    PlantStage.vegetative || PlantStage.preflower =>
+      plantVegetativeTargetTemperatureCelsius,
+    PlantStage.flowering || PlantStage.ripe =>
+      plantFloweringTargetTemperatureCelsius,
+  };
+  final humidityTarget = switch (stage) {
+    PlantStage.seed || PlantStage.germination =>
+      plantGerminationTargetHumidityPercent,
+    PlantStage.seedling => plantSeedlingTargetHumidityPercent,
+    PlantStage.vegetative || PlantStage.preflower =>
+      plantVegetativeTargetHumidityPercent,
+    PlantStage.flowering || PlantStage.ripe =>
+      plantFloweringTargetHumidityPercent,
+  };
+  final temperatureFactor = closeness(temperature, temperatureTarget, 12);
+  final humidityFactor = closeness(humidity, humidityTarget, 45);
   final light = lightFactor.clamp(0, 1).toDouble();
   final healthFactor = health / 100;
   return moistureFactor *
