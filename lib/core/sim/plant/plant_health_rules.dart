@@ -11,6 +11,7 @@ final class PlantHealthRules {
     required PlantStage stage,
     required StrainDef strain,
     required TentClimate climate,
+    double? susceptibilityOverride,
   }) {
     if (stage != PlantStage.flowering ||
         climate.relativeHumidityPercent <= moldHumidityThresholdPercent ||
@@ -24,7 +25,11 @@ final class PlantHealthRules {
         (moldMaximumAirExchangeForRisk -
             climate.airExchangeEffectiveness) /
         moldMaximumAirExchangeForRisk;
-    return (strain.moldSusceptibility *
+    final susceptibility = susceptibilityOverride ?? strain.moldSusceptibility;
+    if (!susceptibility.isFinite || susceptibility < 0 || susceptibility > 1) {
+      throw ArgumentError.value(susceptibility, 'susceptibilityOverride');
+    }
+    return (susceptibility *
             humidityPressure *
             airflowPressure *
             moldMaximumProbabilityPerMinute)
