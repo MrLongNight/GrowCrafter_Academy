@@ -1,28 +1,28 @@
 # MVP Asset-Status – GrowCrafter Academy
 
-Stand: 09.12.2026 · Letzter erfolgreicher Pflanzen-Import: [GitHub Actions Run 48301750830](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48301750830); Import-Commit: [ef6c093](https://github.com/MrLongNight/GrowCrafter_Academy/commit/ef6c093688c2994cbcfc95534c66030738d4deac).
+Stand: 09.12.2026 · Letzter erfolgreicher Pflanzen-Import: [GitHub Actions Run 48303095764](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48303095764); Import-Commit: [005be0a](https://github.com/MrLongNight/GrowCrafter_Academy/commit/005be0a04ee4b961da769d6167c198750dcfda6c).
 
-Dieser Tracker wird anhand des aktuellen GitHub-Repositories und des Asset-Manifests geführt. Technische Verarbeitung und visuelle Freigabe werden getrennt gezählt.
+Der Tracker wird aus aktuellem Repository-Tree und Manifest abgeleitet. Technische Verarbeitung und visuelle Freigabe werden getrennt gezählt.
 
 ## Gesamtfortschritt
 
 | Kennzahl | Stand |
 |---|---:|
-| Laufzeit-PNGs in `assets/sprites/**` und `assets/ui/**` | **86** |
-| Grober Laufzeit-Fortschritt gegen bisherigen Richtwert von ca. 140 | **61.4 %** |
-| Quell-/Master-PNGs in `assets/source/generated/**` | **53** |
-| Manifest-Einträge | **100** |
-| Manifest-Einträge mit aktueller Datei im Repo | **98 / 100** |
+| Laufzeit-PNGs in `assets/sprites/**` und `assets/ui/**` | **92** |
+| Laufzeit-Fortschritt gegen bisherigen Richtwert von ca. 140 | **65.7 %** |
+| Quell-/Master-PNGs in `assets/source/generated/**` | **55** |
+| Manifest-Einträge | **106** |
+| Manifest-Einträge mit aktueller Datei im Repo | **106 / 106** |
 | Visuell final freigegeben | **0** |
-| Sichtprüfung offen (`draft`) | **100** |
+| Sichtprüfung offen (`draft`) | **106** |
 
 ## Laufzeit-Assets nach Kategorie
 
 | Kategorie | PNG-Dateien | Sichtprüfung |
 |---|---:|---|
 | Equipment | 35 | Offen |
-| Pflanzen | 4 | Offen |
-| Ernte | 4 | Offen |
+| Pflanzenkörper | 10 | Offen |
+| Ernte-Props | 4 | Offen |
 | UI-Icons | 12 | Offen |
 | Gegenstände | 4 | Offen |
 | Shop-Kategorien | 7 | Offen |
@@ -31,35 +31,38 @@ Dieser Tracker wird anhand des aktuellen GitHub-Repositories und des Asset-Manif
 | Kurs-Icons | 8 | Offen |
 | Job-Props | 3 | Offen |
 | Entsorgung | 3 | Offen |
-| **Gesamt** | **86** | **Offen** |
+| **Gesamt** | **92** | **Offen** |
 
 ## Pflanzen-Neuaufbau
 
 | Asset-Gruppe | Aktueller Stand |
 |---|---|
-| Vegetative Wachstumsstufen | 4 topflose Sprites im Repo: `pflanze_veg1_gesund`, `pflanze_veg2_gesund`, `pflanze_veg3_gesund`, `pflanze_vorbluete_gesund` |
-| Frühe Phasen (Samen, Keimling, Sämling) | Neue Master-Generierung vorhanden, Import ausstehend |
-| Blüte 1–3 | Neue Master-Generierung vorhanden, Import ausstehend |
-| Krankheiten/Mängel | Altbestand vollständig gelöscht; Neugenerierung aus freigegebenen gesunden Referenzbildern ausstehend |
-| Topf-/Medium-Layer | Bestehende Shop-Topfobjekte bleiben separat; passende In-Game-Layer noch zu prüfen/ergänzen |
-| Ernte-Props | 4 separate `ernte_*` Laufzeit-PNGs erhalten |
+| Samen / Keimung / Sämling | 3 topflose Sprites im Repo |
+| Vegetatives Wachstum | 4 topflose Sprites derselben Pflanzenfamilie im Repo |
+| Blüte | 3 topflose Sprites im Repo; einzelne Colas sitzen sichtbar an Haupt- und Seitentrieben |
+| Erntereife | Noch offen |
+| Krankheiten / Mängel | Altbestand gelöscht; präzise Varianten aus gesunden Referenzbildern noch offen |
+| Topf-Layer | Bestehende Shop-Topfobjekte bleiben getrennt; passende In-Game-Topf-Sprites noch offen |
+| Medium-Layer | Separate Medium-Oberflächen noch offen |
+| Ernte-Props | 4 eigenständige `ernte_*` Sprites erhalten |
 
-**Wichtig:** Der frühere Pflanzenbestand wurde gelöscht und nicht archiviert. Es sind keine alten Pflanzenkörper mehr im Repository. Die vier neuen vegetativen Sprites sind technisch transparent und zugeschnitten, bleiben aber `draft`, bis die visuelle Freigabe erfolgt.
+**Wichtig:** Der frühere Pflanzenbestand wurde vollständig gelöscht und nicht archiviert. Es gibt keine alten Pflanzenkörper mehr im Repository. Die zehn neuen Pflanzensprites sind technisch freigestellt und zugeschnitten, bleiben aber `draft`, bis die visuelle Freigabe erfolgt.
 
-## Technische Verifikation der neuen Pflanzen
+## Technische Verifikation
 
 | Bereich | Status | Nachweis |
 |---|---|---|
-| Hintergrundtest | Erfolgreich | Der Generator lieferte kein einheitliches Prompt-Blau, sondern zwei reale Blautöne; beide wurden anhand der Bilddatei gemessen |
+| Hintergrundtest | Erfolgreich | Der Renderer lieferte zwei tatsächliche Blautöne; beide wurden anhand der Quell-PNGs gemessen und entfernt |
 | Mehrstufige Hintergrundentfernung | Erfolgreich | Zwei-Key-Verarbeitung mit Innenflächen-Entfernung; Regressionstests bestanden |
-| Pflanzen-Import | Erfolgreich | [Run 48301750830](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48301750830) |
-| Zuschnitt und Normalisierung | Erfolgreich | Vier einzelne 512×512 RGBA-PNGs erzeugt |
-| Alpha-Transparenz | Erfolgreich | Transparente Ecken, saubere Alpha-Kanten im QA-Kontaktbogen |
-| Visuelle Endfreigabe | Offen | Sichtprüfung der vier Wachstums-Sprites steht aus |
+| Vegetative Master | Erfolgreich | [Run 48301750830](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48301750830) |
+| Frühe und Blüte-Master | Erfolgreich | [Run 48303095764](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48303095764) |
+| Zuschnitt / Normalisierung | Erfolgreich | 10 einzelne 512×512 RGBA-PNGs erzeugt |
+| Alpha-Transparenz | Erfolgreich | Alle zehn Bilder haben transparente Ecken; gemessene Hintergrund-Key-Farben haben 0 verbleibende deckende Pixel |
+| Visuelle Endfreigabe | Offen | Sichtprüfung durch Projektverantwortlichen steht aus |
 
-## QA-Kontaktbogen
+## QA-Kontaktbögen
 
-Der Kontaktbogen liegt als Artifact `growcrafter-asset-qa` im [erfolgreichen Import-Run 48301750830](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48301750830). Die vier Pflanzen sind im Kontaktbogen nebeneinander aufgeführt und für die manuelle Sichtprüfung gedacht.
+Der aktuelle Kontaktbogen liegt als Artifact `growcrafter-asset-qa` im [erfolgreichen Import-Run 48303095764](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48303095764). Er enthält die korrigiert zugeschnittenen Samen-, Keimungs-, Sämlings- und Blüte-Sprites. Der vegetative Kontaktbogen liegt im [Run 48301750830](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48301750830).
 
 ## Status-Legende
 
@@ -161,13 +164,21 @@ Der Kontaktbogen liegt als Artifact `growcrafter-asset-qa` im [erfolgreichen Imp
 | `entsorgung_garten_sack` | Entsorgung | `assets/sprites/entsorgung/entsorgung_garten_sack.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
 | `entsorgung_zerkleinern_icon` | Entsorgung | `assets/sprites/entsorgung/entsorgung_zerkleinern_icon.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
 | `course_lesson_2_tent_icon_source` | Master-/Quellbilder | `assets/source/generated/courses/kurs_teil_2_icon_replacement.png` | Game Asset Studio | Quell-/Master-PNG | Offen (`draft`) |
-| `ernte_trocknung_haengend` | Ernte | `assets/sprites/pflanzen/ernte_trocknung_haengend.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `ernte_glas_leer` | Ernte | `assets/sprites/pflanzen/ernte_glas_leer.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `ernte_glas_voll` | Ernte | `assets/sprites/pflanzen/ernte_glas_voll.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `ernte_trockennetz_rahmen` | Ernte | `assets/sprites/pflanzen/ernte_trockennetz_rahmen.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `ernte_trocknung_haengend` | Ernte-Props | `assets/sprites/pflanzen/ernte_trocknung_haengend.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `ernte_glas_leer` | Ernte-Props | `assets/sprites/pflanzen/ernte_glas_leer.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `ernte_glas_voll` | Ernte-Props | `assets/sprites/pflanzen/ernte_glas_voll.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `ernte_trockennetz_rahmen` | Ernte-Props | `assets/sprites/pflanzen/ernte_trockennetz_rahmen.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
 | `plant_growth_vegetative_master_v1` | Master-/Quellbilder | `assets/source/generated/pflanzen/plant_growth_vegetative_master_v1.png` | Game Asset Studio | Quell-/Master-PNG | Offen (`draft`) |
-| `pflanze_veg1_gesund` | Pflanzen | `assets/sprites/pflanzen/pflanze_veg1_gesund.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `pflanze_veg2_gesund` | Pflanzen | `assets/sprites/pflanzen/pflanze_veg2_gesund.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `pflanze_veg3_gesund` | Pflanzen | `assets/sprites/pflanzen/pflanze_veg3_gesund.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `pflanze_vorbluete_gesund` | Pflanzen | `assets/sprites/pflanzen/pflanze_vorbluete_gesund.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `pflanze_veg1_gesund` | Pflanzenkörper | `assets/sprites/pflanzen/pflanze_veg1_gesund.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `pflanze_veg2_gesund` | Pflanzenkörper | `assets/sprites/pflanzen/pflanze_veg2_gesund.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `pflanze_veg3_gesund` | Pflanzenkörper | `assets/sprites/pflanzen/pflanze_veg3_gesund.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `pflanze_vorbluete_gesund` | Pflanzenkörper | `assets/sprites/pflanzen/pflanze_vorbluete_gesund.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `plant_growth_early_master_v1` | Master-/Quellbilder | `assets/source/generated/pflanzen/plant_growth_early_master_v1.png` | Game Asset Studio | Quell-/Master-PNG | Offen (`draft`) |
+| `plant_growth_flowering_master_v1` | Master-/Quellbilder | `assets/source/generated/pflanzen/plant_growth_flowering_master_v1.png` | Game Asset Studio | Quell-/Master-PNG | Offen (`draft`) |
+| `pflanze_samen_gesund` | Pflanzenkörper | `assets/sprites/pflanzen/pflanze_samen_gesund.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `pflanze_keimling_gesund` | Pflanzenkörper | `assets/sprites/pflanzen/pflanze_keimling_gesund.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `pflanze_saemling_gesund` | Pflanzenkörper | `assets/sprites/pflanzen/pflanze_saemling_gesund.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `pflanze_bluete1_gesund` | Pflanzenkörper | `assets/sprites/pflanzen/pflanze_bluete1_gesund.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `pflanze_bluete2_gesund` | Pflanzenkörper | `assets/sprites/pflanzen/pflanze_bluete2_gesund.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `pflanze_bluete3_gesund` | Pflanzenkörper | `assets/sprites/pflanzen/pflanze_bluete3_gesund.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
 
