@@ -59,6 +59,17 @@ final class StrainCatalog {
     return List<StrainDef>.unmodifiable(approved);
   }
 
+  /// Returns a playable approved strain or rejects the catalog entry.
+  StrainDef selectableById(String id) {
+    final strain = byId(id);
+    if (strain == null ||
+        strain.status != StrainReviewStatus.approved ||
+        strain.type == StrainType.regular) {
+      throw StateError('Strain is not approved for MVP selection: $id');
+    }
+    return strain;
+  }
+
   /// Looks up a strain by stable identifier.
   StrainDef? byId(String id) {
     for (final strain in strains) {
