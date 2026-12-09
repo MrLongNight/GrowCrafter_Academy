@@ -13,7 +13,7 @@ unsupported future versions are rejected rather than silently rewritten.
 | `schemaVersion` | integer | Migration version |
 | `createdAtUtc`, `lastSeenUtc` | string | UTC lifecycle timestamps |
 | `sim` | object | `nowUtc` UTC simulation instant and `accumulatorMicros` below one fixed simulation step |
-| `time` | `TimeState` object | `permanentFactor` (`x1` or `x2`) and optional single `activeBoost` |
+| `time` | `TimeState` object | `permanentFactor` (`x1` or `x2`; new saves default to `x1`) and optional single `activeBoost` |
 | `time.activeBoost` | object or null | Boost factor and inclusive-start/exclusive-end UTC timestamps |
 | `rng` | object | Complete versioned PCG32 state from `SeededRng` |
 | `settings` | `GameSettings` object | Language, exam preference and reminder interval |
@@ -55,7 +55,7 @@ validates it before saving.
 - **v1 → v2:** Adds the `progress` object with `xp: 0` when absent and updates
   `schemaVersion` to `2`. Existing and unknown fields are preserved.
 - **v2 → v3:** Moves `settings.permanentSpeedFactor` into
-  `time.permanentFactor`, initializes `time.activeBoost` to null, and
+  `time.permanentFactor` (defaults to `x1` only when the legacy field is absent), initializes `time.activeBoost` to null, and
   initializes `sim.nowUtc` from `lastSeenUtc` with
   `sim.accumulatorMicros: 0`. Existing and unknown fields are preserved.
 - Frozen v1 and v2 examples are stored in `test/fixtures/save/` and covered by
