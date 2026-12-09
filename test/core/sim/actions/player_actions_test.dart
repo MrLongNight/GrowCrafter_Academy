@@ -92,7 +92,7 @@ void main() {
       );
       expect(lockedResult.failure, ActionFailure.categoryLocked);
       expect(identical(lockedResult.state, locked), isTrue);
-  
+
       final missingEquipment = createState(
         categories: ['watering'],
         plants: [plant()],
@@ -134,12 +134,16 @@ void main() {
       final state = createState(
         categories: ['genetics'],
         equipmentTypes: ['pot'],
-        plants: [plant(), plant(id: 'plant-2', slot: 1), plant(id: 'plant-3', slot: 2)],
+        plants: [
+          plant(),
+          plant(id: 'plant-2', slot: 1),
+          plant(id: 'plant-3', slot: 2),
+        ],
         inventory: [
           {'itemId': 'seed-4', 'quantity': 1},
         ],
       );
-  
+
       final result = PlayerActions.plantSeed(
         state: state,
         context: home,
@@ -150,7 +154,7 @@ void main() {
         potSizeLiters: 10,
         substrate: SubstrateType.light,
       );
-  
+
       expect(result.status, ActionStatus.rejected);
       expect(result.failure, ActionFailure.plantLimitReached);
       expect(result.messageKey, ActionMessageKey.actionPlantLimitReached);
@@ -253,7 +257,7 @@ void main() {
           {'itemId': 'seed-001', 'quantity': 1},
         ],
       );
-  
+
       final result = PlayerActions.plantSeed(
         state: state,
         context: home,
@@ -264,10 +268,13 @@ void main() {
         potSizeLiters: 11,
         substrate: SubstrateType.preFertilized,
       );
-  
+
       expect(result.succeeded, isTrue);
       expect(result.state.plants.single.slotIndex, 1);
-      expect(result.state.plants.single.substrateType, SubstrateType.preFertilized);
+      expect(
+        result.state.plants.single.substrateType,
+        SubstrateType.preFertilized,
+      );
       expect(result.state.plants.single.nutrients, 75);
       expect(result.state.inventory, isEmpty);
     },
