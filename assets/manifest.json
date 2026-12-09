@@ -1610,6 +1610,20 @@
       "transferStatus": "in_repo",
       "file": "assets/sprites/pflanzen/pflanze_bluete3_gesund.png",
       "notes": "Extracted from master sheet plant_growth_flowering_master_v1; pending visual QA."
+    },
+    {
+      "id": "pflanze_veg2_mangel",
+      "file": "assets/source/generated/pflanzen/pflanze_veg2_mangel_refine_v1.png",
+      "sourceFile": "assets/source/generated/pflanzen/pflanze_veg2_mangel_refine_v1.png",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxg475d30007jt07x4xsyad1",
+      "source": "game_asset_studio",
+      "date": "2026-12-09",
+      "sourceUrl": "https://nebulacafe.studio/api/image/cmxg475d30007jt07x4xsyad1",
+      "role": "sprite",
+      "transferStatus": "pending",
+      "notes": "Condition-only edit of approved pot-free veg2 reference: distinct lower-leaf interveinal chlorosis; same stem, branch layout, silhouette and camera. Background/alpha verification pending."
     }
   ],
   "rejected": [
