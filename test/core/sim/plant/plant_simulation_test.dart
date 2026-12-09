@@ -244,7 +244,7 @@ void main() {
       health: 0.05,
       stress: 100,
     ).copyWith(rootHealth: 0.02, substratePh: 8);
-    final hotDryClimate = TentClimate(
+    const hotDryClimate = TentClimate(
       temperatureCelsius: 35,
       relativeHumidityPercent: 20,
       airExchangeEffectiveness: 0.5,
@@ -280,7 +280,7 @@ void main() {
       health: 0.05,
       stress: 100,
     ).copyWith(substratePh: 5);
-    final coldDryClimate = TentClimate(
+    const coldDryClimate = TentClimate(
       temperatureCelsius: 5,
       relativeHumidityPercent: 20,
       airExchangeEffectiveness: 0.5,
@@ -292,7 +292,6 @@ void main() {
       lightFactor: 0.1,
       lightHoursPerDay: 18,
       rng: SeededRng(19),
-      lightOn: true,
     );
     final death = result.events.whereType<PlantDied>().single;
 
@@ -359,7 +358,7 @@ void main() {
   test(
     'mold death is deterministic and requires flowering climate pressure',
     () {
-      final moldClimate = TentClimate(
+      const moldClimate = TentClimate(
         temperatureCelsius: 24,
         relativeHumidityPercent: 95,
         airExchangeEffectiveness: 0.05,
