@@ -5,7 +5,6 @@ import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/sim/climate/room_climate.dart';
 import 'package:growcrafter_academy/core/sim/climate/tent_climate.dart';
 import 'package:growcrafter_academy/core/sim/genetics/strain_catalog.dart';
-import 'package:growcrafter_academy/core/sim/genetics/strain_def.dart';
 import 'package:growcrafter_academy/core/sim/plant/plant_simulation.dart';
 import 'package:growcrafter_academy/core/sim/plant_state.dart';
 import 'package:growcrafter_academy/core/sim/room_environment.dart';
