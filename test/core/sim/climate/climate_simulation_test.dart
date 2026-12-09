@@ -99,6 +99,24 @@ void main() {
     expect(high.relativeHumidityPercent, lessThan(low.relativeHumidityPercent));
   });
 
+  test('tent climate snapshot round-trips with bounded values', () {
+    final climate = TentClimate(
+      temperatureCelsius: 24,
+      relativeHumidityPercent: 58,
+      airExchangeEffectiveness: 0.72,
+    );
+
+    expect(TentClimate.fromJson(climate.toJson()).toJson(), climate.toJson());
+    expect(
+      () => TentClimate.fromJson({
+        'temperatureCelsius': 80,
+        'relativeHumidityPercent': 55,
+        'airExchangeEffectiveness': 0.5,
+      }),
+      throwsFormatException,
+    );
+  });
+
   test('basic equipment maps physical values and smooths minute updates', () {
     const equipment = ClimateEquipmentSetup.basic;
     expect(equipment.lamp.lightFactor, 1);
