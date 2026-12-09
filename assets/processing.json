@@ -1049,13 +1049,13 @@
       "id": "plant_growth_early_master_v1",
       "source": "assets/source/generated/pflanzen/plant_growth_early_master_v1.png",
       "mode": "grid",
-      "rows": 1,
-      "columns": 3,
-      "cell_inset": 18,
+      "rows": 2,
+      "columns": 2,
       "names": [
         "pflanze_samen_gesund",
         "pflanze_keimling_gesund",
-        "pflanze_saemling_gesund"
+        "pflanze_saemling_gesund",
+        null
       ],
       "output_dir": "assets/sprites/pflanzen",
       "canvas_size": 512,
@@ -1089,18 +1089,44 @@
           "remove_interior_key": true
         }
       ],
-      "notes": "Source sheet for the three top-free early growth states. Import via selected GitHub Actions ID."
+      "notes": "Source sheet for the three top-free early growth states. Import via selected GitHub Actions ID.",
+      "cell_boxes": [
+        [
+          45,
+          45,
+          483,
+          483
+        ],
+        [
+          541,
+          45,
+          979,
+          483
+        ],
+        [
+          45,
+          541,
+          483,
+          979
+        ],
+        [
+          541,
+          541,
+          979,
+          979
+        ]
+      ]
     },
     {
       "id": "plant_growth_flowering_master_v1",
       "source": "assets/source/generated/pflanzen/plant_growth_flowering_master_v1.png",
       "mode": "grid",
-      "rows": 1,
-      "columns": 3,
-      "cell_inset": 18,
+      "rows": 2,
+      "columns": 2,
       "names": [
         "pflanze_bluete1_gesund",
         "pflanze_bluete2_gesund",
+        null,
         "pflanze_bluete3_gesund"
       ],
       "output_dir": "assets/sprites/pflanzen",
@@ -1134,6 +1160,32 @@
           "min_brightness": 35,
           "remove_interior_key": true
         }
+      ],
+      "cell_boxes": [
+        [
+          45,
+          45,
+          483,
+          483
+        ],
+        [
+          541,
+          45,
+          979,
+          483
+        ],
+        [
+          45,
+          541,
+          483,
+          979
+        ],
+        [
+          541,
+          541,
+          979,
+          979
+        ]
       ]
     }
   ]
