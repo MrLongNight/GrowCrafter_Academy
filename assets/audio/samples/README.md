@@ -27,3 +27,10 @@ Author: rubberduck.
 - sample_water_loop_001.ogg — 3.38 s
 
 All samples require listening and mix review. The water loop is a candidate for scene ambience; verify seamless looping before use.
+## Progression — OpenGameArt (CC0 1.0)
+Source: https://opengameart.org/content/level-up-power-up-coin-get-13-sounds
+Author: wobbleboxx. AIFF masters converted to OGG Vorbis at 44.1 kHz.
+- sample_progression_coin_001.ogg
+- sample_progression_rise_001.ogg
+- sample_progression_rise_002.ogg
+- sample_progression_rise_003.ogg
