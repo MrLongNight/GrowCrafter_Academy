@@ -126,3 +126,12 @@ const double plantSubstratePhGrowthTolerance = 1.5;
 const double plantLowSubstratePhStress = 5.5;
 const double plantHighSubstratePhStress = 7.5;
 const double plantSubstratePhStressWeight = 0.8;
+
+/// Relative humidity above which flowering plants gain mold pressure.
+const double moldHumidityThresholdPercent = 85;
+
+/// Air-exchange effectiveness below which mold pressure can develop.
+const double moldMaximumAirExchangeForRisk = 0.35;
+
+/// Maximum deterministic mold probability per simulation minute.
+const double moldMaximumProbabilityPerMinute = 0.1;
