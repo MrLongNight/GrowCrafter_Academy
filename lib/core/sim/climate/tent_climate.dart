@@ -1,3 +1,4 @@
+// Climate factories stay grouped with their calculation and JSON behavior.
 // ignore_for_file: sort_constructors_first
 
 import 'package:growcrafter_academy/core/config/climate_config.dart';
