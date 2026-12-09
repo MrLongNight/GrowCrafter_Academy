@@ -1,4 +1,5 @@
 import 'package:collection/collection.dart';
+import 'package:growcrafter_academy/core/config/plant_config.dart';
 import 'package:growcrafter_academy/core/legal/cang_rules.dart';
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/sim/actions/action_context.dart';
@@ -62,9 +63,10 @@ abstract final class PlantActions {
     }
     final rng = SeededRng.fromJson(state.rng);
     final phenotype = Phenotype.generate(strain, rng, seedId: seedId);
-    final initialNutrients = substrate == SubstrateType.preFertilized
-        ? 75.0
-        : 45.0;
+    final initialNutrients =
+        substrate == SubstrateType.preFertilized
+        ? plantPreFertilizedSubstrateInitialNutrients
+        : plantLightSubstrateInitialNutrients;
     final plant = PlantState(
       id: 'plant-$seedId',
       strainId: strain.id,
