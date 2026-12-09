@@ -2,7 +2,6 @@ import 'package:growcrafter_academy/core/config/economy_config.dart';
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/sim/plant_state.dart';
 import 'package:growcrafter_academy/core/sim/room_environment.dart';
-import 'package:growcrafter_academy/core/sim/equipment_setup.dart';
 import 'package:growcrafter_academy/core/state/game_state_models.dart';
 import 'package:growcrafter_academy/core/state/json_value.dart';
 import 'package:growcrafter_academy/core/state/save_migrator.dart';
@@ -11,9 +10,8 @@ import 'package:growcrafter_academy/core/time/time_controller.dart';
 
 /// Immutable, typed snapshot of the complete MVP game state.
 ///
-/// Domain sections with established MVP fields use dedicated immutable
-/// models. Flexible simulation records remain deeply immutable JSON values
-/// until their owning feature tasks define their domain schemas.
+/// Persisted domains use immutable models; only not-yet-modeled feature
+/// records remain deeply immutable JSON-compatible values.
 final class GameState {
   /// Creates the initial game state for a new player.
   factory initial({required DateTime nowUtc, required SeededRng rng}) {
