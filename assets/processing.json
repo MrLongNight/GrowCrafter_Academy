@@ -1632,16 +1632,15 @@
       ],
       "background_removal": {
         "color": [
-          255,
-          0,
-          255
+          203,
+          23,
+          132
         ],
-        "chroma_tolerance": 0.08,
-        "edge_tolerance": 0.22,
+        "chroma_tolerance": 0.05,
+        "edge_tolerance": 0.12,
         "min_brightness": 35,
-        "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
+        "residual_chroma_tolerance": 0.07,
         "max_residual_edge_fraction": 0.025,
         "remove_interior_key": true
       }
@@ -1691,16 +1690,15 @@
       ],
       "background_removal": {
         "color": [
-          255,
-          0,
-          255
+          181,
+          36,
+          121
         ],
-        "chroma_tolerance": 0.08,
-        "edge_tolerance": 0.22,
+        "chroma_tolerance": 0.05,
+        "edge_tolerance": 0.12,
         "min_brightness": 35,
-        "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
+        "residual_chroma_tolerance": 0.07,
         "max_residual_edge_fraction": 0.025,
         "remove_interior_key": true
       }
@@ -1750,16 +1748,15 @@
       ],
       "background_removal": {
         "color": [
-          255,
-          0,
-          255
+          185,
+          38,
+          109
         ],
-        "chroma_tolerance": 0.08,
-        "edge_tolerance": 0.22,
+        "chroma_tolerance": 0.05,
+        "edge_tolerance": 0.12,
         "min_brightness": 35,
-        "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
+        "residual_chroma_tolerance": 0.07,
         "max_residual_edge_fraction": 0.025,
         "remove_interior_key": true
       }
@@ -1809,16 +1806,15 @@
       ],
       "background_removal": {
         "color": [
-          255,
-          0,
-          255
+          207,
+          32,
+          130
         ],
-        "chroma_tolerance": 0.08,
-        "edge_tolerance": 0.22,
+        "chroma_tolerance": 0.05,
+        "edge_tolerance": 0.12,
         "min_brightness": 35,
-        "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
+        "residual_chroma_tolerance": 0.07,
         "max_residual_edge_fraction": 0.025,
         "remove_interior_key": true
       }
