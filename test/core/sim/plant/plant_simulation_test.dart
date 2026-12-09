@@ -172,7 +172,7 @@ void main() {
       moisture: 60,
       nutrients: 60,
     );
-    final rng = SeededRng(321);
+    final rng = SeededRng(42);
     for (var minute = 0; minute < 35 * 24 * 60; minute++) {
       final result = PlantSimulation.advanceMinute(
         plant: current,
