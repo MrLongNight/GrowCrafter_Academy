@@ -1,5 +1,6 @@
 import 'package:growcrafter_academy/core/config/climate_config.dart';
 import 'package:growcrafter_academy/core/sim/climate/climate_equipment.dart';
+import 'package:growcrafter_academy/core/sim/climate/climate_equipment_profile.dart';
 import 'package:growcrafter_academy/core/sim/climate/room_climate.dart';
 
 export 'package:growcrafter_academy/core/sim/climate/climate_equipment_profile.dart';
