@@ -185,8 +185,10 @@ final class TimeSegment {
 
   /// Elapsed real time represented by this segment.
   final Duration realDelta;
+
   /// Effective factor for this segment.
   final SpeedFactor factor;
+
   /// Simulation time produced by this segment.
   Duration get simDelta => realDelta * factor.multiplier;
 }
@@ -228,7 +230,8 @@ abstract final class TimeController {
           boost != null &&
               !segmentStart.isBefore(boost.startsAtUtc) &&
               segmentStart.isBefore(boost.endsAtUtc) &&
-              boost.factor.multiplier > settings.permanentFactor.multiplier
+              boost.factor.multiplier >
+                  settings.permanentFactor.multiplier
           ? boost.factor
           : settings.permanentFactor;
       result.add(
