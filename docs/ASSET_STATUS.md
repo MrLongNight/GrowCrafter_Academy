@@ -24,7 +24,7 @@ Diese Liste ist der aktuelle Asset-Tracker. Der verbindliche Sollwert von ca. 14
 | Pflanzen | 22 | 22 | Laufzeit-Assets und zugehörige Master vorhanden | Offen |
 | UI-Icons | 12 | 12 | Laufzeit-Assets und zugehörige Master vorhanden | Offen |
 | Gegenstände | 5 | 5 | Laufzeit-Assets und zugehörige Master vorhanden | Offen |
-| Shop-Kategorien | 7 | 7 | Laufzeit-Assets und zugehörige Master vorhanden | Offen |
+| Shop-Kategorien | 7 | 7 | 3×3-Master: Ernte-Icon liegt in Zelle 8; Zellen 7 und 9 bleiben leer | Offen |
 | Master/Quellbild | 6 | 6 | Originale/Archivdateien vorhanden | Offen |
 
 ## Status-Legende

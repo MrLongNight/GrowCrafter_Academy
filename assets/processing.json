@@ -1138,8 +1138,8 @@
         "shop_kategorie_klima",
         "shop_kategorie_bewaesserung",
         "shop_kategorie_naehrstoffe",
-        "shop_kategorie_ernte",
         null,
+        "shop_kategorie_ernte",
         null
       ],
       "output_dir": "assets/sprites/shop/categories",

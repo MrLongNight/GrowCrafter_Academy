@@ -1114,7 +1114,7 @@
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxfmkker0033lc08s6u363cd?i=0",
       "transferStatus": "in_repo",
-      "notes": "3x3 shop-category icon master sheet. Seven filled cells (genetik, substrat, licht, klima, bewaesserung, naehrstoffe, ernte); cells 8 and 9 intentionally empty. Visual inspection pending.",
+      "notes": "3x3 shop-category icon master sheet. Seven filled cells: positions 1-6 and 8 (genetik, substrat, licht, klima, bewaesserung, naehrstoffe, ernte); cells 7 and 9 are intentionally empty. The harvest icon is in cell 8. Visual inspection pending.",
       "role": "source_sheet",
       "sourceFile": "assets/source/generated/shop/shop_category_icons_master_sheet.png",
       "processing": "background_removed_then_cropped_and_normalized",

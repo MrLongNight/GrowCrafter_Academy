@@ -5,6 +5,34 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 from process import generate_rotor_frames, normalize_shared_sprites, normalize_sprite, process_config, remove_chroma_regions, remove_magenta_background, remove_small_alpha_components, split_grid
 
+class ProductionAssetConfigTests(unittest.TestCase):
+    def test_shop_harvest_category_uses_eighth_master_cell(self):
+        config = json.loads(
+            Path("assets/processing.json").read_text(encoding="utf-8")
+        )
+        spec = next(
+            asset
+            for asset in config["assets"]
+            if asset["id"] == "shop_category_icons_master_sheet"
+        )
+
+        self.assertEqual(len(spec["names"]), 9)
+        self.assertEqual(
+            spec["names"][:6],
+            [
+                "shop_kategorie_genetik",
+                "shop_kategorie_substrat",
+                "shop_kategorie_licht",
+                "shop_kategorie_klima",
+                "shop_kategorie_bewaesserung",
+                "shop_kategorie_naehrstoffe",
+            ],
+        )
+        self.assertIsNone(spec["names"][6])
+        self.assertEqual(spec["names"][7], "shop_kategorie_ernte")
+        self.assertIsNone(spec["names"][8])
+
+
 class GridSplitTests(unittest.TestCase):
     def test_splits_row_major_and_keeps_remainder_pixels(self):
         cells=split_grid(Image.new("RGB",(41,20),(12,34,56)),1,2)
