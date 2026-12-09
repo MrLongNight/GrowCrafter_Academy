@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:collection';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:growcrafter_academy/core/services/app_logger.dart';
 import 'package:growcrafter_academy/data/logging/log_redactor.dart';
@@ -49,12 +50,12 @@ class FileAppLogger implements AppLogger {
 
       if (record.error != null) {
         buffer
-          ..write('\\nerror: ')
+          ..write('\nerror: ')
           ..write(record.error);
       }
       if (record.stackTrace != null) {
         buffer
-          ..write('\\n')
+          ..write('\n')
           ..write(record.stackTrace);
       }
 
@@ -279,7 +280,7 @@ class FileAppLogger implements AppLogger {
     var currentLength = activeLogFile.existsSync()
         ? activeLogFile.lengthSync()
         : 0;
-    final firstEntry = utf8.encode('${batch.first}\\n');
+    final firstEntry = utf8.encode('${batch.first}\n');
 
     if (currentLength > 0 &&
         currentLength + firstEntry.length > _maxFileBytes) {
@@ -290,7 +291,7 @@ class FileAppLogger implements AppLogger {
     final segment = BytesBuilder(copy: false);
     var consumed = 0;
     for (final entry in batch) {
-      final data = utf8.encode('$entry\\n');
+      final data = utf8.encode('$entry\n');
       if (consumed > 0 && currentLength + data.length > _maxFileBytes) {
         break;
       }
