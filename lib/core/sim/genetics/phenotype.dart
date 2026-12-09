@@ -1,0 +1,76 @@
+import 'package:growcrafter_academy/core/random/seeded_rng.dart';
+import 'package:growcrafter_academy/core/sim/genetics/strain_def.dart';
+
+/// Immutable seed-specific expression of a strain's genetic traits.
+final class Phenotype {
+  /// Creates a validated phenotype.
+  const Phenotype({
+    required this.heightFactor,
+    required this.yieldFactor,
+    required this.potencyFactor,
+    required this.stressTolerance,
+    required this.moldSusceptibility,
+  });
+
+  /// Relative height multiplier.
+  final double heightFactor;
+
+  /// Relative yield multiplier.
+  final double yieldFactor;
+
+  /// Relative potency multiplier.
+  final double potencyFactor;
+
+  /// Stress tolerance from 0 to 1.
+  final double stressTolerance;
+
+  /// Mold susceptibility from 0 to 1.
+  final double moldSusceptibility;
+
+  /// Generates bounded, reproducible trait variation from [rng].
+  factory Phenotype.generate(StrainDef strain, SeededRng rng) {
+    double vary(double base, double spread) =>
+        (base * (1 + (rng.gaussian() * spread).clamp(-spread, spread)))
+            .clamp(base * (1 - spread), base * (1 + spread))
+            .toDouble();
+    double varyRatio(double base, double spread) =>
+        vary(base, spread).clamp(0, 1).toDouble();
+
+    return Phenotype(
+      heightFactor: vary(strain.heightFactor, 0.12),
+      yieldFactor: vary(strain.yieldFactor, 0.10),
+      potencyFactor: vary(strain.potencyFactor, 0.08),
+      stressTolerance: varyRatio(strain.stressTolerance, 0.10),
+      moldSusceptibility: varyRatio(strain.moldSusceptibility, 0.10),
+    );
+  }
+
+  /// Serializes phenotype values for the savegame.
+  Map<String, Object?> toJson() => {
+    'heightFactor': heightFactor,
+    'yieldFactor': yieldFactor,
+    'potencyFactor': potencyFactor,
+    'stressTolerance': stressTolerance,
+    'moldSusceptibility': moldSusceptibility,
+  };
+
+  /// Restores phenotype values from JSON.
+  factory Phenotype.fromJson(Map<String, Object?> json) {
+    double read(String key, {double minimum = 0}) {
+      final value = json[key];
+      if (value is! num || !value.toDouble().isFinite ||
+          value < minimum || (minimum == 0 && value > 1 && key.endsWith('Tolerance'))) {
+        throw FormatException('Invalid phenotype.$key.');
+      }
+      return value.toDouble();
+    }
+
+    return Phenotype(
+      heightFactor: read('heightFactor', minimum: 0.01),
+      yieldFactor: read('yieldFactor', minimum: 0.01),
+      potencyFactor: read('potencyFactor', minimum: 0.01),
+      stressTolerance: read('stressTolerance'),
+      moldSusceptibility: read('moldSusceptibility'),
+    );
+  }
+}
