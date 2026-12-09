@@ -373,12 +373,25 @@ def process_config(config_path: Path, manifest_path: Path, qa_dir: Path, only_id
                 parent["file"],parent["role"]=out.as_posix(),"sprite"; parent.pop("derivedFiles",None)
         elif spec["mode"]=="grid":
             names=spec["names"]
-            cells=split_grid(
-                master,
-                int(spec["rows"]),
-                int(spec["columns"]),
-                int(spec.get("cell_inset", 0)),
-            )
+            if "cell_boxes" in spec:
+                boxes=spec["cell_boxes"]
+                if len(boxes)!=len(names):
+                    raise ValueError(f"{spec['id']}: cell boxes={len(boxes)}, names={len(names)}")
+                cells=[]
+                for box in boxes:
+                    if not isinstance(box,list) or len(box)!=4:
+                        raise ValueError(f"{spec['id']}: each cell box must be [left, top, right, bottom]")
+                    left,top,right,bottom=(int(value) for value in box)
+                    if left<0 or top<0 or right>master.width or bottom>master.height or right<=left or bottom<=top:
+                        raise ValueError(f"{spec['id']}: cell box {box} is outside the source or empty")
+                    cells.append(master.crop((left,top,right,bottom)))
+            else:
+                cells=split_grid(
+                    master,
+                    int(spec["rows"]),
+                    int(spec["columns"]),
+                    int(spec.get("cell_inset", 0)),
+                )
             if len(cells)!=len(names): raise ValueError(f"{spec['id']}: grid cells={len(cells)}, names={len(names)}")
             selected=[(name,cell) for name,cell in zip(names,cells) if name is not None]
             names=[name for name,_ in selected]

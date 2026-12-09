@@ -186,6 +186,33 @@ class PipelineIntegrationTests(unittest.TestCase):
             self.assertEqual(Image.open(root/"sprites/red.png").getpixel((0,0))[3],0)
 
 
+    def test_grid_processing_uses_explicit_cell_boxes_to_remove_panel_frames(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td); source=root/"sheet.png"
+            sheet=Image.new("RGB",(200,100),(193,83,152)); draw=ImageDraw.Draw(sheet)
+            draw.rectangle((10,10,90,90),outline=(35,35,40),width=3)
+            draw.rectangle((110,10,190,90),outline=(35,35,40),width=3)
+            draw.ellipse((35,35,65,65),fill=(45,100,170))
+            draw.ellipse((135,35,165,65),fill=(45,100,170))
+            sheet.save(source)
+            manifest=root/"manifest.json"
+            manifest.write_text(json.dumps({"assets":[{"id":"test_sheet","phase":"MVP","status":"draft","promptId":"p","source":"game_asset_studio","date":"2026-12-09"}]}),encoding="utf-8")
+            config=root/"processing.json"
+            config.write_text(json.dumps({"assets":[{
+                "id":"test_sheet","source":str(source),"mode":"grid","rows":1,"columns":2,
+                "cell_boxes":[[14,14,86,86],[114,14,186,86]],
+                "names":["first","second"],"output_dir":str(root/"sprites"),
+                "canvas_size":64,"padding":4,
+                "background_removal":{"color":[193,83,152],"chroma_tolerance":0.02,"edge_tolerance":0.22,"min_brightness":35}
+            }]}),encoding="utf-8")
+            result=process_config(config,manifest,root/"qa")
+            self.assertEqual(len(result["outputs"]),2)
+            for name in ("first","second"):
+                output=Image.open(root/"sprites"/f"{name}.png").convert("RGBA")
+                self.assertEqual(output.getpixel((0,0))[3],0)
+                self.assertGreater(output.getchannel("A").getbbox()[2],0)
+                self.assertEqual(output.getpixel((32,32))[3],255)
+
     def test_grid_processing_skips_unnamed_blank_cell(self):
         with tempfile.TemporaryDirectory() as td:
             root=Path(td); source=root/"sheet.png"

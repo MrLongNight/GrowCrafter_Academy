@@ -585,8 +585,8 @@
       "transferStatus": "in_repo",
       "role": "source_sheet",
       "sourceFile": "assets/source/generated/plant_growth_master_sheet_v2.png",
-      "processing": "background_removed_then_cropped_and_normalized",
-      "notes": "Refined from legacy plant sheet as a strict 1x5 equal-cell master. Shared terracotta pot and front-view camera; five healthy stages from keimling through mid-flowering. Flat RGB(193,83,152) key background. Awaiting successful alpha extraction and visual QA.",
+      "processing": "explicit_cell_boxes_then_background_removed_and_shared_scaled",
+      "notes": "Five individual panel interiors are cropped by explicit pixel boxes to exclude the rendered black frames. Chroma-key uses the source pink's measured chromaticity; connected dark-pink floor shadows are removed with the background. Awaiting successful reprocessing and visual QA.",
       "derivedFiles": [
         "assets/sprites/pflanzen/pflanze_keimling_gesund.png",
         "assets/sprites/pflanzen/pflanze_saemling_gesund.png",
