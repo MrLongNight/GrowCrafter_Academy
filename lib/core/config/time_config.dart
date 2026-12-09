@@ -1,3 +1,4 @@
+// coverage: declaration-only
 /// Maximum real-time interval simulated after an offline session.
 const Duration maxCatchUpDuration = Duration(days: 60);
 
