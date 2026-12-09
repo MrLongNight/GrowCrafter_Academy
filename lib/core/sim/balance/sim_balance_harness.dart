@@ -85,10 +85,8 @@ abstract final class SimBalanceHarness {
       '',
       'Generated deterministically by tool/sim_balance.dart.',
       '',
-      (
-        '| Strategy | Seeds | Completed | Death rate | Avg. days | ' +
-        'Avg. final health | Avg. optimal-care hours |'
-      ),
+      ('| Strategy | Seeds | Completed | Death rate | Avg. days | ' +
+          'Avg. final health | Avg. optimal-care hours |'),
       '|---|---:|---:|---:|---:|---:|---:|',
       ...rows,
       '',
