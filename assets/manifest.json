@@ -582,11 +582,78 @@
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxfjw3am000blc08ems5px4k?i=0",
-      "transferStatus": "awaiting_pipeline",
+      "transferStatus": "in_repo",
       "role": "source_sheet",
       "sourceFile": "assets/source/generated/plant_growth_master_sheet_v2.png",
-      "processing": "pending_background_removal_and_shared_scale_extraction",
-      "notes": "Refined from legacy plant sheet as a strict 1x5 equal-cell master. Shared terracotta pot and front-view camera; five healthy stages from keimling through mid-flowering. Flat RGB(193,83,152) key background. Awaiting successful alpha extraction and visual QA."
+      "processing": "background_removed_then_cropped_and_normalized",
+      "notes": "Refined from legacy plant sheet as a strict 1x5 equal-cell master. Shared terracotta pot and front-view camera; five healthy stages from keimling through mid-flowering. Flat RGB(193,83,152) key background. Awaiting successful alpha extraction and visual QA.",
+      "derivedFiles": [
+        "assets/sprites/pflanzen/pflanze_keimling_gesund.png",
+        "assets/sprites/pflanzen/pflanze_saemling_gesund.png",
+        "assets/sprites/pflanzen/pflanze_veg1_gesund.png",
+        "assets/sprites/pflanzen/pflanze_veg2_gesund.png",
+        "assets/sprites/pflanzen/pflanze_bluete2_gesund.png"
+      ]
+    },
+    {
+      "id": "pflanze_keimling_gesund",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxfjw3am000blc08ems5px4k",
+      "source": "game_asset_studio",
+      "date": "2026-12-09",
+      "sourceId": "plant_growth_master_sheet_v2",
+      "transferStatus": "in_repo",
+      "file": "assets/sprites/pflanzen/pflanze_keimling_gesund.png",
+      "notes": "Extracted from master sheet plant_growth_master_sheet_v2; pending visual QA."
+    },
+    {
+      "id": "pflanze_saemling_gesund",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxfjw3am000blc08ems5px4k",
+      "source": "game_asset_studio",
+      "date": "2026-12-09",
+      "sourceId": "plant_growth_master_sheet_v2",
+      "transferStatus": "in_repo",
+      "file": "assets/sprites/pflanzen/pflanze_saemling_gesund.png",
+      "notes": "Extracted from master sheet plant_growth_master_sheet_v2; pending visual QA."
+    },
+    {
+      "id": "pflanze_veg1_gesund",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxfjw3am000blc08ems5px4k",
+      "source": "game_asset_studio",
+      "date": "2026-12-09",
+      "sourceId": "plant_growth_master_sheet_v2",
+      "transferStatus": "in_repo",
+      "file": "assets/sprites/pflanzen/pflanze_veg1_gesund.png",
+      "notes": "Extracted from master sheet plant_growth_master_sheet_v2; pending visual QA."
+    },
+    {
+      "id": "pflanze_veg2_gesund",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxfjw3am000blc08ems5px4k",
+      "source": "game_asset_studio",
+      "date": "2026-12-09",
+      "sourceId": "plant_growth_master_sheet_v2",
+      "transferStatus": "in_repo",
+      "file": "assets/sprites/pflanzen/pflanze_veg2_gesund.png",
+      "notes": "Extracted from master sheet plant_growth_master_sheet_v2; pending visual QA."
+    },
+    {
+      "id": "pflanze_bluete2_gesund",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxfjw3am000blc08ems5px4k",
+      "source": "game_asset_studio",
+      "date": "2026-12-09",
+      "sourceId": "plant_growth_master_sheet_v2",
+      "transferStatus": "in_repo",
+      "file": "assets/sprites/pflanzen/pflanze_bluete2_gesund.png",
+      "notes": "Extracted from master sheet plant_growth_master_sheet_v2; pending visual QA."
     }
   ],
   "rejected": [
