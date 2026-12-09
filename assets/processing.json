@@ -399,7 +399,9 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "remove_interior_key": true
-      }
+      },
+      "min_component_area": 100,
+      "content_scale": 0.7
     },
     {
       "id": "pflanze_vorbluete_gesund",
@@ -419,7 +421,8 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "remove_interior_key": true
-      }
+      },
+      "min_component_area": 200
     },
     {
       "id": "pflanze_bluete1_gesund",
@@ -439,7 +442,8 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "remove_interior_key": true
-      }
+      },
+      "min_component_area": 8000
     },
     {
       "id": "pflanze_bluete3_gesund",
@@ -459,7 +463,8 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "remove_interior_key": true
-      }
+      },
+      "min_component_area": 200
     },
     {
       "id": "pflanze_erntereif_gesund",
@@ -479,7 +484,8 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "remove_interior_key": true
-      }
+      },
+      "min_component_area": 200
     }
   ]
 }
