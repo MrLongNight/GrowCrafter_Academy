@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+- [K2] GitHub Actions sind die einzige verbindliche Qualitäts- und Build-Umgebung; lokale Flutter-/Dart-Toolchain ist optional.
+- [D-023] Frühere Hochkant-Fehlplanung aufgehoben: App, Android-Manifest, UI- und Asset-Planung auf Landscape 1920×1080 (16:9) umgestellt.
+- [K10] Android-App deklariert `android:appCategory="game"`, fordert `sensorLandscape` an und sichert Logs zusätzlich zum Spielstand.
+
 - Flutter/Android project scaffold
 - MVP planning documents
 - Initial DECISIONS and compliance documentation

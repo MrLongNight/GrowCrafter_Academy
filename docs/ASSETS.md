@@ -8,7 +8,7 @@ Stand 07.12.2026 · Ziel: konsistenter 2D-Comic-Stil, keine Highend-Grafik, Fehl
 |---|---|
 | Format | PNG mit Alpha, sRGB, keine eingebetteten Profile |
 | Referenz-Canvas | **1920×1080 (Querformat, 16:9)** |
-| Hintergründe | in ChatGPT als 1024×1536 (2:3) erzeugen, Wichtiges in die mittlere „Safe Area“, oben/unten dehnbare Randzonen (Wand/Boden), im Spiel per Skalierung/Fortsetzung gefüllt |
+| Hintergründe | Szenen-Hintergründe im Querformat mit Ziel-Seitenverhältnis 16:9 generieren; Wohnung, Zelt und Möbel horizontal komponieren, HUD-/Touch-Bereiche freihalten und bei abweichenden Geräte-Seitenverhältnissen adaptiv skalieren oder beschneiden |
 | Sprites/Items | als Sheets (Raster) erzeugen, danach automatisch ausschneiden, Zielhöhe: Pflanzen 512 px, Items/Icons 256 px, Charakterteile 512 px (Spiel skaliert) |
 | Namensschema | `szene_objekt_variante.png`, kleingeschrieben, ohne Umlaute (z. B. `wohnung_zelt_offen.png`, `pflanze_veg2_gesund.png`, `shop_item_zelt.png`) |
 | Ordner | `assets/images/<szene>/…` + `assets/images/_source/` (Rohbilder, nicht im Build) |
