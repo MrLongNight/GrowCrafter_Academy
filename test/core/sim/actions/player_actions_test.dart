@@ -82,31 +82,32 @@ void main() {
   test(
     'locked category and missing equipment reject without state changes',
     () {
-    final locked = createState(plants: [plant()]);
-    final lockedResult = PlayerActions.water(
-      state: locked,
-      context: home,
-      actionId: 'locked-water',
-      plantId: 'plant-1',
-      amountMilliliters: 500,
-    );
-    expect(lockedResult.failure, ActionFailure.categoryLocked);
-    expect(identical(lockedResult.state, locked), isTrue);
-
-    final missingEquipment = createState(
-      categories: ['watering'],
-      plants: [plant()],
-    );
-    final equipmentResult = PlayerActions.water(
-      state: missingEquipment,
-      context: home,
-      actionId: 'no-can',
-      plantId: 'plant-1',
-      amountMilliliters: 500,
-    );
-    expect(equipmentResult.failure, ActionFailure.equipmentMissing);
-    expect(equipmentResult.state.plants.single.moisture, 50);
-  });
+      final locked = createState(plants: [plant()]);
+      final lockedResult = PlayerActions.water(
+        state: locked,
+        context: home,
+        actionId: 'locked-water',
+        plantId: 'plant-1',
+        amountMilliliters: 500,
+      );
+      expect(lockedResult.failure, ActionFailure.categoryLocked);
+      expect(identical(lockedResult.state, locked), isTrue);
+  
+      final missingEquipment = createState(
+        categories: ['watering'],
+        plants: [plant()],
+      );
+      final equipmentResult = PlayerActions.water(
+        state: missingEquipment,
+        context: home,
+        actionId: 'no-can',
+        plantId: 'plant-1',
+        amountMilliliters: 500,
+      );
+      expect(equipmentResult.failure, ActionFailure.equipmentMissing);
+      expect(equipmentResult.state.plants.single.moisture, 50);
+    },
+  );
 
   test('missing selected job definition is rejected explicitly', () {
     final state = createState(
@@ -130,31 +131,32 @@ void main() {
   test(
     'fourth living plant is rejected with the legal learning message key',
     () {
-    final state = createState(
-      categories: ['genetics'],
-      equipmentTypes: ['pot'],
-      plants: [plant(), plant(id: 'plant-2', slot: 1), plant(id: 'plant-3', slot: 2)],
-      inventory: [
-        {'itemId': 'seed-4', 'quantity': 1},
-      ],
-    );
-
-    final result = PlayerActions.plantSeed(
-      state: state,
-      context: home,
-      actionId: 'plant-four',
-      slot: 0,
-      seedId: 'seed-4',
-      strain: strain,
-      potSizeLiters: 10,
-      substrate: SubstrateType.light,
-    );
-
-    expect(result.status, ActionStatus.rejected);
-    expect(result.failure, ActionFailure.plantLimitReached);
-    expect(result.messageKey, ActionMessageKey.actionPlantLimitReached);
-    expect(identical(result.state, state), isTrue);
-  });
+      final state = createState(
+        categories: ['genetics'],
+        equipmentTypes: ['pot'],
+        plants: [plant(), plant(id: 'plant-2', slot: 1), plant(id: 'plant-3', slot: 2)],
+        inventory: [
+          {'itemId': 'seed-4', 'quantity': 1},
+        ],
+      );
+  
+      final result = PlayerActions.plantSeed(
+        state: state,
+        context: home,
+        actionId: 'plant-four',
+        slot: 0,
+        seedId: 'seed-4',
+        strain: strain,
+        potSizeLiters: 10,
+        substrate: SubstrateType.light,
+      );
+  
+      expect(result.status, ActionStatus.rejected);
+      expect(result.failure, ActionFailure.plantLimitReached);
+      expect(result.messageKey, ActionMessageKey.actionPlantLimitReached);
+      expect(identical(result.state, state), isTrue);
+    },
+  );
 
   test('action during a scheduled work shift is rejected', () {
     final state = createState(
@@ -244,31 +246,32 @@ void main() {
   test(
     'planting consumes a seed and persists phenotype, substrate and slot',
     () {
-    final state = createState(
-      categories: ['genetics'],
-      equipmentTypes: ['pot'],
-      inventory: [
-        {'itemId': 'seed-001', 'quantity': 1},
-      ],
-    );
-
-    final result = PlayerActions.plantSeed(
-      state: state,
-      context: home,
-      actionId: 'plant-001',
-      slot: 1,
-      seedId: 'seed-001',
-      strain: strain,
-      potSizeLiters: 11,
-      substrate: SubstrateType.preFertilized,
-    );
-
-    expect(result.succeeded, isTrue);
-    expect(result.state.plants.single.slotIndex, 1);
-    expect(result.state.plants.single.substrateType, SubstrateType.preFertilized);
-    expect(result.state.plants.single.nutrients, 75);
-    expect(result.state.inventory, isEmpty);
-  });
+      final state = createState(
+        categories: ['genetics'],
+        equipmentTypes: ['pot'],
+        inventory: [
+          {'itemId': 'seed-001', 'quantity': 1},
+        ],
+      );
+  
+      final result = PlayerActions.plantSeed(
+        state: state,
+        context: home,
+        actionId: 'plant-001',
+        slot: 1,
+        seedId: 'seed-001',
+        strain: strain,
+        potSizeLiters: 11,
+        substrate: SubstrateType.preFertilized,
+      );
+  
+      expect(result.succeeded, isTrue);
+      expect(result.state.plants.single.slotIndex, 1);
+      expect(result.state.plants.single.substrateType, SubstrateType.preFertilized);
+      expect(result.state.plants.single.nutrients, 75);
+      expect(result.state.inventory, isEmpty);
+    },
+  );
 
   test('equipment actions update the timer, lamp and fan immutably', () {
     final state = createState(
