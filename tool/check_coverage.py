@@ -4,6 +4,11 @@
 from pathlib import Path
 import sys
 
+# Dart VM coverage omits compile-time constants and abstract interface
+# declarations entirely. These files intentionally contain declarations only.
+# Remove the marker when executable logic is added so the normal gate applies.
+DECLARATION_ONLY_MARKER = "// coverage: declaration-only"
+
 
 def read_lcov(report: Path) -> dict[str, dict[int, int]]:
     coverage: dict[str, dict[int, int]] = {}
@@ -29,6 +34,10 @@ def read_lcov(report: Path) -> dict[str, dict[int, int]]:
     return coverage
 
 
+def is_declaration_only(source_file: Path) -> bool:
+    return DECLARATION_ONLY_MARKER in source_file.read_text(encoding="utf-8").splitlines()[:5]
+
+
 def evaluate_coverage(core_root: Path, report: Path) -> tuple[bool, list[str]]:
     output: list[str] = []
     if not report.is_file():
@@ -47,6 +56,9 @@ def evaluate_coverage(core_root: Path, report: Path) -> tuple[bool, list[str]]:
     for source_file in core_files:
         relative_path = source_file.relative_to(project_root).as_posix()
         if relative_path not in coverage:
+            if is_declaration_only(source_file):
+                output.append(f"{relative_path}: N/A (marked declaration-only; omitted by Dart coverage)")
+                continue
             output.append(
                 f"{relative_path}: 0.0% (missing from LCOV; treated as untested)"
             )
@@ -55,9 +67,11 @@ def evaluate_coverage(core_root: Path, report: Path) -> tuple[bool, list[str]]:
 
         line_hits = coverage[relative_path]
         if not line_hits:
-            output.append(
-                f"{relative_path}: N/A (imported; no executable lines)"
-            )
+            if is_declaration_only(source_file):
+                output.append(f"{relative_path}: N/A (declaration-only; no executable lines)")
+                continue
+            output.append(f"{relative_path}: 0.0% (empty LCOV entry; treated as untested)")
+            failures.append(relative_path)
             continue
 
         file_total = len(line_hits)
@@ -81,13 +95,13 @@ def evaluate_coverage(core_root: Path, report: Path) -> tuple[bool, list[str]]:
         f"Core line coverage: {covered_lines}/{total_lines} ({overall:.1f}%)"
     )
     if overall < 90:
-        output.append("Overall Core line coverage must be at least 90%.")
+        output.append("Overall Core coverage must be at least 90%.")
         failures.append("overall coverage")
 
     if failures:
         output.append(
-            "Coverage gate failed: every lib/core/*.dart file must be present "
-            "in LCOV and reach 80%; aggregate Core coverage must reach 90%."
+            "Coverage gate failed: every executable lib/core/*.dart file "
+            "must reach 80%; aggregate Core coverage must reach 90%."
         )
         return False, output
 
