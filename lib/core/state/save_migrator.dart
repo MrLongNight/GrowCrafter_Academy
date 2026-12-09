@@ -249,7 +249,8 @@ Map<String, Object?> _migrateV5Plant(Object? rawPlant, int index) {
     }
     plant[entry.key as String] = entry.value;
   }
-  plant.putIfAbsent('slotIndex', () => index < plantSlotCount ? index : null);
+  plant
+    ..putIfAbsent('slotIndex', () => index < plantSlotCount ? index : null)
   final rawCareStats = plant['careStats'];
   final careStats = rawCareStats is Map
       ? Map<String, Object?>.from(rawCareStats)
@@ -258,6 +259,6 @@ Map<String, Object?> _migrateV5Plant(Object? rawPlant, int index) {
     'stageStartedAtSeconds',
     () => plant['ageSimSeconds'] is int ? plant['ageSimSeconds'] : 0,
   );
-  plant['careStats'] = careStats;
+    ..['careStats'] = careStats;
   return plant;
 }
