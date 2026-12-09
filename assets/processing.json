@@ -36,7 +36,7 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       },
@@ -61,7 +61,7 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       }
@@ -85,7 +85,7 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       }
@@ -109,7 +109,7 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       },
@@ -134,7 +134,7 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       }
@@ -158,7 +158,7 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       }
@@ -182,7 +182,7 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       },
@@ -226,7 +226,7 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       },
@@ -258,7 +258,7 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       }
@@ -289,7 +289,7 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       },
@@ -329,7 +329,7 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       },
@@ -373,7 +373,7 @@
         "min_brightness": 35,
         "remove_interior_key": true,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       },
@@ -424,12 +424,12 @@
           83,
           152
         ],
-        "chroma_tolerance": 0.08,
+        "chroma_tolerance": 0.04,
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "remove_interior_key": true,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.04,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       },
@@ -455,7 +455,7 @@
         "min_brightness": 35,
         "remove_interior_key": true,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       },
@@ -480,7 +480,7 @@
         "min_brightness": 35,
         "remove_interior_key": true,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       },
@@ -505,7 +505,7 @@
         "min_brightness": 35,
         "remove_interior_key": true,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       },
@@ -530,7 +530,7 @@
         "min_brightness": 35,
         "remove_interior_key": true,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       },
@@ -556,7 +556,7 @@
         "min_brightness": 35,
         "remove_interior_key": true,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       },
@@ -587,7 +587,7 @@
         "min_brightness": 35,
         "remove_interior_key": true,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       }
@@ -612,7 +612,7 @@
         "min_brightness": 35,
         "remove_interior_key": true,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       }
@@ -637,7 +637,7 @@
         "min_brightness": 35,
         "remove_interior_key": true,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       }
@@ -662,7 +662,7 @@
         "min_brightness": 35,
         "remove_interior_key": true,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       }
@@ -687,7 +687,7 @@
         "min_brightness": 35,
         "remove_interior_key": true,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       }
@@ -712,7 +712,7 @@
         "min_brightness": 35,
         "remove_interior_key": true,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       }
@@ -737,7 +737,7 @@
         "min_brightness": 35,
         "remove_interior_key": true,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       }
@@ -762,7 +762,7 @@
         "min_brightness": 35,
         "remove_interior_key": true,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       }
@@ -787,7 +787,7 @@
         "min_brightness": 35,
         "remove_interior_key": true,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       }
@@ -812,7 +812,7 @@
         "min_brightness": 35,
         "remove_interior_key": true,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       }
@@ -837,7 +837,7 @@
         "min_brightness": 35,
         "remove_interior_key": true,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       }
@@ -861,7 +861,7 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       }
@@ -885,7 +885,7 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       }
@@ -909,7 +909,7 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       }
@@ -933,7 +933,7 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       }
@@ -957,7 +957,7 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       }
@@ -981,7 +981,7 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       }
@@ -1005,7 +1005,7 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       }
@@ -1029,7 +1029,7 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       }
@@ -1053,7 +1053,7 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       }
@@ -1077,7 +1077,7 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       }
@@ -1101,7 +1101,7 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       }
@@ -1125,7 +1125,7 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       }
@@ -1162,7 +1162,7 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       }
@@ -1186,7 +1186,7 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       }
@@ -1210,7 +1210,7 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       }
@@ -1234,7 +1234,7 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       }
@@ -1258,7 +1258,7 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       }
@@ -1290,7 +1290,7 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       }
@@ -1322,7 +1322,7 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       }
@@ -1359,7 +1359,7 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       }
@@ -1391,7 +1391,7 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       }
@@ -1423,7 +1423,7 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.18,
+        "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       }

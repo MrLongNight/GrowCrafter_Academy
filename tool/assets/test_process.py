@@ -137,6 +137,28 @@ class EnclosedChromaRegionTests(unittest.TestCase):
 
 class ChromaKeyTests(unittest.TestCase):
 
+    def test_auto_border_key_preserves_brown_pot_against_pink_background(self):
+        image = Image.new("RGB", (64, 64), (195, 79, 132))
+        draw = ImageDraw.Draw(image)
+        # Brown pot and seed tones are intentionally close in hue to the pink backdrop.
+        draw.rounded_rectangle((15, 25, 49, 55), radius=7, fill=(139, 76, 58), outline=(65, 35, 29), width=3)
+        draw.ellipse((26, 13, 38, 29), fill=(110, 64, 44), outline=(65, 35, 29), width=2)
+        draw.rectangle((18, 30, 46, 37), fill=(85, 55, 42))
+
+        result = remove_magenta_background(image, {
+            "color": [255, 0, 255],
+            "auto_color_from_border": True,
+            "chroma_tolerance": 0.04,
+            "auto_chroma_tolerance": 0.04,
+            "remove_interior_key": True,
+            "min_removed_fraction": 0.05,
+        })
+
+        self.assertEqual(result.getpixel((0, 0))[3], 0)
+        self.assertEqual(result.getpixel((32, 45))[3], 255)
+        self.assertEqual(result.getpixel((32, 20))[3], 255)
+        self.assertEqual(result.getpixel((32, 33))[3], 255)
+
     def test_auto_border_key_removes_actual_rendered_magenta_not_prompt_hex(self):
         image = Image.new("RGB", (48, 32), (246, 28, 173))
         draw = ImageDraw.Draw(image)
