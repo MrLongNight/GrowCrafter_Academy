@@ -186,6 +186,31 @@ class PipelineIntegrationTests(unittest.TestCase):
             self.assertEqual(Image.open(root/"sprites/red.png").getpixel((0,0))[3],0)
 
 
+    def test_grid_processing_chroma_keys_each_enclosed_cell_after_inset(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td); source=root/"sheet.png"
+            sheet=Image.new("RGB",(80,40),(193,83,152)); draw=ImageDraw.Draw(sheet)
+            for left in (0,40):
+                draw.rectangle((left,0,left+39,39),outline=(35,35,40),width=3)
+                draw.rectangle((left+15,14,left+24,25),fill=(40,100,180))
+            sheet.save(source)
+            manifest=root/"manifest.json"
+            manifest.write_text(json.dumps({"assets":[{"id":"test_sheet","phase":"MVP","status":"draft","promptId":"p","source":"game_asset_studio","date":"2026-12-09"}]}),encoding="utf-8")
+            config=root/"processing.json"
+            config.write_text(json.dumps({"assets":[{
+                "id":"test_sheet","source":str(source),"mode":"grid","rows":1,"columns":2,
+                "cell_inset":4,"names":["first","second"],"output_dir":str(root/"sprites"),
+                "canvas_size":64,"padding":4,
+                "background_removal":{"color":[193,83,152],"chroma_tolerance":0.02,"edge_tolerance":0.22,"min_brightness":35}
+            }]}),encoding="utf-8")
+            result=process_config(config,manifest,root/"qa")
+            self.assertEqual(len(result["outputs"]),2)
+            for name in ("first","second"):
+                output=Image.open(root/"sprites"/f"{name}.png").convert("RGBA")
+                self.assertEqual(output.getpixel((0,0))[3],0)
+                self.assertGreater(output.getchannel("A").getbbox()[2],0)
+                self.assertEqual(output.getpixel((32,32))[3],255)
+
     def test_single_asset_can_generate_eight_rotor_frames(self):
         with tempfile.TemporaryDirectory() as td:
             root=Path(td); source=root/"fan.png"
