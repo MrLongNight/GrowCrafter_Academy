@@ -1,6 +1,6 @@
 # MVP Asset-Status – GrowCrafter Academy
 
-Stand: 09.12.2026 · Letzter erfolgreicher Asset-Import: [GitHub Actions Run 48265823948](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48265823948); erzeugter Import-Commit: [02d19ec](https://github.com/MrLongNight/GrowCrafter_Academy/commit/02d19ec30c75a9eb005cc28e2c8a173c2ca2bca7).
+Stand: 09.12.2026 · Letzter erfolgreicher Asset-Import: [GitHub Actions Run 48268071537](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48268071537); erzeugter Import-Commit: [7eb9134](https://github.com/MrLongNight/GrowCrafter_Academy/commit/7eb9134621f2555b6ab284721d8d94e65c4cdf30).
 
 Dieser Tracker wird anhand des aktuellen GitHub-Repositories und des Asset-Manifests geführt. Er trennt Laufzeit-PNGs von den Quell-/Masterbildern und unterscheidet technische Verarbeitung von visueller Freigabe.
 
@@ -8,11 +8,11 @@ Dieser Tracker wird anhand des aktuellen GitHub-Repositories und des Asset-Manif
 
 | Kennzahl | Stand |
 |---|---:|
-| Laufzeit-PNGs in `assets/sprites/**` und `assets/ui/**` | **100 / ca. 140** |
-| Grober Laufzeit-Fortschritt | **71,4 %** |
-| Quell-/Master-PNGs in `assets/source/generated/**` | **71 im Repo (+1 im Import vorgemerkt)** |
+| Laufzeit-PNGs in `assets/sprites/**` und `assets/ui/**` | **106 / ca. 140** |
+| Grober Laufzeit-Fortschritt | **75,7 %** |
+| Quell-/Master-PNGs in `assets/source/generated/**` | **72** |
 | Manifest-Einträge | **120** |
-| Manifest-Einträge mit Datei im Repo | **113 / 120** |
+| Manifest-Einträge mit Datei im Repo | **120 / 120** |
 | Visuell final freigegeben | **0** |
 | Sichtprüfung offen (`draft`) | **120** |
 
@@ -21,7 +21,7 @@ Dieser Tracker wird anhand des aktuellen GitHub-Repositories und des Asset-Manif
 | Kategorie | PNG-Dateien im Repo | Sichtprüfung |
 |---|---:|---|
 | Equipment | 35 | Offen |
-| Pflanzen | 22 (+2 vorgemerkt) | Offen |
+| Pflanzen | 24 | Offen |
 | UI-Icons | 12 | Offen |
 | Gegenstände | 4 | Offen |
 | Shop-Kategorien | 7 | Offen |
@@ -29,22 +29,22 @@ Dieser Tracker wird anhand des aktuellen GitHub-Repositories und des Asset-Manif
 | Samenbank-Symbole | 3 | Offen |
 | Kurs-Icons | 8 | Offen |
 | Job-Props | 3 | Offen |
-| Ernte | 0 (+4 vorgemerkt) | Offen |
+| Ernte | 4 | Offen |
 | Entsorgung | 3 | Offen |
-| **Gesamt** | **100 (+6 vorgemerkt)** | **Offen** |
+| **Gesamt** | **106** | **Offen** |
 
-> **Neuer Asset-Satz vorgemerkt:** Das Master-Sheet `plant_harvest_assets_master_sheet` (Game Asset Studio, `cmxfwnwv70001k708f0q6vrx3`) ist für den nächsten GitHub-Actions-Import registriert. Zwei tote Pflanzen-Sprites und vier Nachernte-Sprites sind noch nicht als Laufzeitdateien im Repo gezählt. Der Importstatus der sieben neuen Manifest-Einträge steht bis zum erfolgreichen Workflow auf `pending_github_action`.
+> **Neu importiert:** Das Master-Sheet `plant_harvest_assets_master_sheet` wurde mit GitHub Actions Run 48268071537 verarbeitet. Zwei tote Pflanzen-Sprites und vier Nachernte-Sprites liegen jetzt als Runtime-PNGs im Repo. Der vollständige Sicht- und Qualitätscheck dieser sechs Motive steht noch aus; alle bleiben `draft`.
 
 ## Technischer Status
 
 | Bereich | Status | Nachweis |
 |---|---|---|
-| GitHub-Asset-Pipeline | Erfolgreich | [Run 48265823948](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48265823948); Ergebnis-Commit [a361b28](https://github.com/MrLongNight/GrowCrafter_Academy/commit/a361b28c9cdca053366757ae3695e128c69f95f8) |
-| Unit-Tests der Asset-Pipeline | Erfolgreich | Im Workflow-Run 48265823948 |
-| Download der Originalquellen | Erfolgreich | Alle konfigurierten Quellen für Run 48265823948 geladen |
-| Freistellung, Zuschnitt, Normalisierung | Erfolgreich | Pipeline-Schritt in Run 48265823948 erfolgreich |
-| QA-Kontaktbogen | Hochgeladen | Workflow-Artefakt im Run 48265823948 |
-| Transparenz-Sichtprüfung | Teilweise durchgeführt | Zuvor magentafarbene Problemgruppen stichprobenartig direkt aus `main` geöffnet; große Magenta-Flächen in den geprüften Beispielen entfernt |
+| GitHub-Asset-Pipeline | Erfolgreich | [Run 48268071537](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48268071537); Ergebnis-Commit [7eb9134](https://github.com/MrLongNight/GrowCrafter_Academy/commit/7eb9134621f2555b6ab284721d8d94e65c4cdf30) |
+| Unit-Tests der Asset-Pipeline | Erfolgreich | Im Workflow-Run 48268071537 |
+| Download der Originalquellen | Erfolgreich | Alle konfigurierten Quellen für Run 48268071537 geladen |
+| Freistellung, Zuschnitt, Normalisierung | Erfolgreich | Pipeline-Schritt in Run 48268071537 erfolgreich; sechs neue Runtime-PNGs erzeugt |
+| QA-Kontaktbogen | Hochgeladen | `growcrafter-asset-qa` im Run 48268071537 |
+| Transparenz-Sichtprüfung | Offen | Pipeline-Freistellung erfolgreich; die sechs neu erzeugten Pflanzen-/Ernte-Sprites müssen visuell auf Magenta-Reste, Löcher und Kanten geprüft werden |
 | Visuelle Endfreigabe | Offen | Kleine Kanten-/Pixelartefakte einzelner Portraits noch prüfen; alle Manifest-Assets bleiben `draft` |
 
 ## Was der Transparenz-Fix geändert hat
@@ -65,8 +65,8 @@ Dieser Tracker wird anhand des aktuellen GitHub-Repositories und des Asset-Manif
 
 ## Letzter geprüfter Commit
 
-- Main-Commit mit den durch Run 48265823948 importierten Dateien: `ddb8e1081dc7afee5a3aa11c743607093b0ba39c`
-- Lauf: [Import and crop game assets – Nr. 120](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48234067088)
+- Main-Commit mit den durch Run 48268071537 importierten Dateien: `7eb9134621f2555b6ab284721d8d94e65c4cdf30`
+- Lauf: [Import and crop game assets – Run 48268071537](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48268071537)
 
 ## Vollständige Einzelübersicht
 
@@ -184,12 +184,12 @@ Dieser Tracker wird anhand des aktuellen GitHub-Repositories und des Asset-Manif
 | `entsorgung_biotonne_offen` | Entsorgung | `assets/sprites/entsorgung/entsorgung_biotonne_offen.png` | Game Asset Studio | Laufzeit-PNG im Repo | Offen (draft) |
 | `entsorgung_garten_sack` | Entsorgung | `assets/sprites/entsorgung/entsorgung_garten_sack.png` | Game Asset Studio | Laufzeit-PNG im Repo | Offen (draft) |
 | `entsorgung_zerkleinern_icon` | Entsorgung | `assets/sprites/entsorgung/entsorgung_zerkleinern_icon.png` | Game Asset Studio | Laufzeit-PNG im Repo | Offen (draft) |
-| `plant_harvest_assets_master_sheet` | Master-/Quellbilder | `assets/source/generated/pflanzen/plant_harvest_assets_master_sheet.png` | Game Asset Studio | Für GitHub-Actions-Import vorgemerkt | Offen (draft) |
-| `pflanze_tot_veg` | Pflanzen | `assets/sprites/pflanzen/pflanze_tot_veg.png` | Game Asset Studio | Für GitHub-Actions-Import vorgemerkt | Offen (draft) |
-| `pflanze_tot_bluete` | Pflanzen | `assets/sprites/pflanzen/pflanze_tot_bluete.png` | Game Asset Studio | Für GitHub-Actions-Import vorgemerkt | Offen (draft) |
-| `ernte_trocknung_haengend` | Ernte | `assets/sprites/pflanzen/ernte_trocknung_haengend.png` | Game Asset Studio | Für GitHub-Actions-Import vorgemerkt | Offen (draft) |
-| `ernte_glas_leer` | Ernte | `assets/sprites/pflanzen/ernte_glas_leer.png` | Game Asset Studio | Für GitHub-Actions-Import vorgemerkt | Offen (draft) |
-| `ernte_glas_voll` | Ernte | `assets/sprites/pflanzen/ernte_glas_voll.png` | Game Asset Studio | Für GitHub-Actions-Import vorgemerkt | Offen (draft) |
-| `ernte_trockennetz` | Ernte | `assets/sprites/pflanzen/ernte_trockennetz.png` | Game Asset Studio | Für GitHub-Actions-Import vorgemerkt | Offen (draft) |
+| `plant_harvest_assets_master_sheet` | Master-/Quellbilder | `assets/source/generated/pflanzen/plant_harvest_assets_master_sheet.png` | Game Asset Studio | Quell-PNG im Repo | Offen (draft) |
+| `pflanze_tot_veg` | Pflanzen | `assets/sprites/pflanzen/pflanze_tot_veg.png` | Game Asset Studio | Laufzeit-PNG im Repo | Offen (draft) |
+| `pflanze_tot_bluete` | Pflanzen | `assets/sprites/pflanzen/pflanze_tot_bluete.png` | Game Asset Studio | Laufzeit-PNG im Repo | Offen (draft) |
+| `ernte_trocknung_haengend` | Ernte | `assets/sprites/pflanzen/ernte_trocknung_haengend.png` | Game Asset Studio | Laufzeit-PNG im Repo | Offen (draft) |
+| `ernte_glas_leer` | Ernte | `assets/sprites/pflanzen/ernte_glas_leer.png` | Game Asset Studio | Laufzeit-PNG im Repo | Offen (draft) |
+| `ernte_glas_voll` | Ernte | `assets/sprites/pflanzen/ernte_glas_voll.png` | Game Asset Studio | Laufzeit-PNG im Repo | Offen (draft) |
+| `ernte_trockennetz` | Ernte | `assets/sprites/pflanzen/ernte_trockennetz.png` | Game Asset Studio | Laufzeit-PNG im Repo | Offen (draft) |
 
-**Wichtig:** 100 Laufzeit-PNGs sind technisch im Repo vorhanden. Der grobe Zielwert liegt bei ca. 140. Noch keine Asset-Grafik ist im Manifest visuell endgültig freigegeben; alle 120 Einträge stehen weiterhin auf `draft`.
+**Wichtig:** 106 Laufzeit-PNGs sind technisch im Repo vorhanden. Der grobe Zielwert liegt bei ca. 140. Noch keine Asset-Grafik ist im Manifest visuell endgültig freigegeben; alle 120 Einträge stehen weiterhin auf `draft`.
