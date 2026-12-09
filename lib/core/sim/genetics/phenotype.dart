@@ -1,3 +1,5 @@
+// ignore_for_file: sort_constructors_first
+
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/sim/genetics/strain_def.dart';
 
