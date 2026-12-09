@@ -1656,7 +1656,7 @@
     },
     {
       "id": "pflanze_veg2_brand",
-      "file": "assets/source/generated/pflanzen/pflanze_veg2_brand_refine_v1.png",
+      "file": "assets/sprites/pflanzen/pflanze_veg2_brand.png",
       "sourceFile": "assets/source/generated/pflanzen/pflanze_veg2_brand_refine_v1.png",
       "phase": "MVP",
       "status": "draft",
@@ -1665,8 +1665,9 @@
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxg4j8yc000pjt07pjhjrtl4",
       "role": "sprite",
-      "transferStatus": "pending",
-      "notes": "Nutrient burn with tan-brown crispy leaflet tips. Refined replacement uses solid black background, not checkerboard. Background/alpha verification pending."
+      "transferStatus": "in_repo",
+      "notes": "Nutrient burn with tan-brown crispy leaflet tips. Refined replacement uses solid black background, not checkerboard. Background/alpha verification pending.",
+      "processing": "background_removed_then_cropped_and_normalized"
     },
     {
       "id": "pflanze_veg2_hitze",
@@ -1684,7 +1685,7 @@
     },
     {
       "id": "pflanze_veg2_schimmel",
-      "file": "assets/source/generated/pflanzen/pflanze_veg2_schimmel_refine_v1.png",
+      "file": "assets/sprites/pflanzen/pflanze_veg2_schimmel.png",
       "sourceFile": "assets/source/generated/pflanzen/pflanze_veg2_schimmel_refine_v1.png",
       "phase": "MVP",
       "status": "draft",
@@ -1693,8 +1694,9 @@
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxg4jkmr000rjt073j7icfpd",
       "role": "sprite",
-      "transferStatus": "pending",
-      "notes": "Localized grey-white powdery mildew on selected leaves. Refined replacement uses solid black background, not checkerboard. Background/alpha verification pending."
+      "transferStatus": "in_repo",
+      "notes": "Localized grey-white powdery mildew on selected leaves. Refined replacement uses solid black background, not checkerboard. Background/alpha verification pending.",
+      "processing": "background_removed_then_cropped_and_normalized"
     }
   ],
   "rejected": [
