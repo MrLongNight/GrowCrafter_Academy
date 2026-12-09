@@ -1,11 +1,11 @@
 # Savegame-Schema
 
-## Version 4
+## Version 5
 
 The persisted save is a UTF-8 JSON envelope containing `formatVersion`, a
 32-bit FNV-1a `checksum`, and the complete state in `payload`. The checksum is
 for accidental-corruption detection, not cryptographic authenticity. Timestamps
-inside the payload are ISO-8601 UTC strings. The current schema version is `4`;
+inside the payload are ISO-8601 UTC strings. The current schema version is `5`;
 unsupported future versions are rejected rather than silently rewritten.
 
 | Field | Type | Purpose |
@@ -22,7 +22,7 @@ unsupported future versions are rejected rather than silently rewritten.
 | `inventory` | array | Purchased equipment and consumables |
 | `unlocks` | `UnlockState` object | Course progress and unlocked categories |
 | `room` | `RoomState` object | Tent, typed equipment setup, baseline room environment and three plant slots |
-| `plants` | array of `PlantState` | Typed plant records with phenotype, growth phase, physiology and care statistics |
+| `plants` | array of `PlantState` | Typed plant records with phenotype, growth phase, physiology, substrate preset and care statistics |
 | `harvests` | array | Harvest, drying and curing records |
 | `journal` | array | Grow journal records |
 | `progress` | object | Prepared XP/progression fields; starts with `xp: 0` |
@@ -38,7 +38,7 @@ single active boost factor. A boost is serialized with `factor`,
 exclusive. Catch-up uses the saved time settings and clears the active boost
 when its end is reached, while preserving the permanent factor.
 
-Settings, player, wallet, unlock, room, time, equipment, room environment and plant sections are represented in memory by immutable `GameSettings`, `PlayerState`, `Wallet`, `UnlockState`, `RoomState`, `TimeState`, `EquipmentSetup`, `RoomEnvironment` and `PlantState` models. Each model validates its known fields, offers `copyWith`, and preserves unrecognized optional JSON fields for forward compatibility. Flexible inventory, plant, harvest, journal, progress, RNG and simulation records remain deeply immutable JSON-compatible values until their owning feature tasks define their schemas. Known fields with invalid types, invalid timestamps, invalid balances, unsupported languages or an invalid RNG state fail with `FormatException`.
+Settings, player, wallet, unlock, room, time, equipment, room environment and plant sections are represented in memory by immutable `GameSettings`, `PlayerState`, `Wallet`, `UnlockState`, `RoomState`, `TimeState`, `EquipmentSetup`, `RoomEnvironment` and `PlantState` models. Each model validates its known fields, offers `copyWith`, and preserves unrecognized optional JSON fields for forward compatibility. `PlantState.substrateType` is either `light` or `preFertilized`. Flexible inventory, harvest, journal, progress, RNG and simulation records remain deeply immutable JSON-compatible values until their owning feature tasks define their schemas. Known fields with invalid types, invalid timestamps, invalid balances, unsupported languages or an invalid RNG state fail with `FormatException`.
 
 ## File envelope
 
@@ -59,7 +59,8 @@ validates it before saving.
   initializes `sim.nowUtc` from `lastSeenUtc` with
   `sim.accumulatorMicros: 0`. Existing and unknown fields are preserved.
 - **v3 → v4:** Converts plant JSON records into typed `PlantState` records, wraps legacy room equipment entries in typed `EquipmentItemState` values, and adds a baseline `RoomEnvironment` (22 °C / 55 % relative humidity). Existing plant fields are preserved; missing fields receive explicit migration defaults.
-- Frozen v1, v2 and v3 examples are stored in `test/fixtures/save/` and covered by migration tests.
+- **v4 → v5:** Adds `substrateType` to each plant record. Existing saves default to `light`; new plants may persist `preFertilized`. Unknown plant fields remain preserved.
+- Frozen v1, v2, v3 and v4 examples are stored in `test/fixtures/save/` and covered by migration tests.
 
 ## Immutability
 
