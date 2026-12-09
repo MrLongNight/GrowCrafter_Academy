@@ -1,17 +1,29 @@
 /// Stable strain classification used by the simulation catalog.
 enum StrainType {
+  /// Seed may produce either sex.
   /// Seed may produce either sex; selectable only after the later genetics phase.
   regular,
 
   /// Photoperiod-dependent fictional cultivar.
+  /// Photoperiod-dependent feminized variety.
   feminized,
 
   /// Automatically transitions according to its age.
+  /// Automatically flowering variety.
   auto,
 }
 
 /// Review state required for catalog content.
-enum StrainReviewStatus { approved, pending, rejected }
+enum StrainReviewStatus {
+  /// Approved for the selectable catalog.
+  approved,
+
+  /// Awaiting content review.
+  pending,
+
+  /// Rejected and unavailable for gameplay.
+  rejected,
+}
 
 /// Immutable definition for one fictional plant variety.
 final class StrainDef {
