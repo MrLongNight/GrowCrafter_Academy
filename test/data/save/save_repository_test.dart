@@ -194,7 +194,6 @@ void main() {
     ]);
 
     expect((await repository.load())?.toJson(), third.toJson());
-    expect((await repository.load())?.toJson(), isNot(first.toJson()));
   });
 
 }
