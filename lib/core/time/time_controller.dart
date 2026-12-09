@@ -34,7 +34,7 @@ enum SpeedFactor {
 /// A single, non-stacking time boost with an explicit UTC interval.
 final class BoostState {
   /// Creates a boost and normalizes its interval to UTC.
-  new({
+  BoostState({
     required this.factor,
     required DateTime startsAtUtc,
     required DateTime endsAtUtc,
@@ -42,6 +42,22 @@ final class BoostState {
        endsAtUtc = endsAtUtc.toUtc() {
     if (!this.endsAtUtc.isAfter(this.startsAtUtc)) {
       throw ArgumentError.value(endsAtUtc, 'endsAtUtc');
+    }
+  }
+
+  /// Restores a boost from its persistent JSON representation.
+  factory BoostState.fromJson(Map<String, Object?> json) {
+    final factor = _readSpeedFactor(json['factor'], 'boost.factor');
+    final startsAtUtc = _readUtcDate(json['startsAtUtc'], 'boost.startsAtUtc');
+    final endsAtUtc = _readUtcDate(json['endsAtUtc'], 'boost.endsAtUtc');
+    try {
+      return BoostState(
+        factor: factor,
+        startsAtUtc: startsAtUtc,
+        endsAtUtc: endsAtUtc,
+      );
+    } on ArgumentError {
+      throw const FormatException('Invalid active boost interval.');
     }
   }
 
@@ -53,16 +69,44 @@ final class BoostState {
 
   /// Exclusive end instant in UTC.
   final DateTime endsAtUtc;
+
+  /// Serializes this boost to JSON-compatible values.
+  Map<String, Object?> toJson() => <String, Object?>{
+    'factor': factor.name,
+    'startsAtUtc': startsAtUtc.toIso8601String(),
+    'endsAtUtc': endsAtUtc.toIso8601String(),
+  };
 }
 
 /// Persistent time settings with at most one active boost.
 final class TimeSettings {
   /// Creates time settings with a permanent x1 or x2 factor.
-  new({required this.permanentFactor, this.activeBoost}) {
+  TimeSettings({required this.permanentFactor, this.activeBoost}) {
     if (permanentFactor != SpeedFactor.x1 &&
         permanentFactor != SpeedFactor.x2) {
       throw ArgumentError.value(permanentFactor, 'permanentFactor');
     }
+  }
+
+  /// Restores permanent and temporary time settings from JSON.
+  factory TimeSettings.fromJson(Map<String, Object?> json) {
+    final permanentFactor = _readSpeedFactor(
+      json['permanentFactor'],
+      'time.permanentFactor',
+    );
+    if (permanentFactor != SpeedFactor.x1 &&
+        permanentFactor != SpeedFactor.x2) {
+      throw const FormatException('Invalid time.permanentFactor value.');
+    }
+
+    final rawBoost = json['activeBoost'];
+    final activeBoost = rawBoost == null
+        ? null
+        : BoostState.fromJson(_readJsonMap(rawBoost, 'time.activeBoost'));
+    return TimeSettings(
+      permanentFactor: permanentFactor,
+      activeBoost: activeBoost,
+    );
   }
 
   /// Permanent factor, restricted to x1 or x2.
@@ -70,6 +114,12 @@ final class TimeSettings {
 
   /// Optional single boost; a replacement never stacks with the old boost.
   final BoostState? activeBoost;
+
+  /// Serializes the permanent factor and optional boost to JSON.
+  Map<String, Object?> toJson() => <String, Object?>{
+    'permanentFactor': permanentFactor.name,
+    'activeBoost': activeBoost?.toJson(),
+  };
 
   /// Returns settings with [boost] replacing any existing active boost.
   TimeSettings withActiveBoost(BoostState boost) {
@@ -85,7 +135,7 @@ final class TimeSettings {
 /// One contiguous real-time interval evaluated at a single speed factor.
 final class TimeSegment {
   /// Creates a time segment.
-  const new({required this.realDelta, required this.factor});
+  const TimeSegment({required this.realDelta, required this.factor});
 
   /// Elapsed real time represented by this segment.
   final Duration realDelta;
@@ -155,5 +205,42 @@ abstract final class TimeController {
     }
 
     return List<TimeSegment>.unmodifiable(result);
+  }
+}
+
+Map<String, Object?> _readJsonMap(Object? value, String field) {
+  if (value is! Map) {
+    throw FormatException('Missing or invalid $field object.');
+  }
+  final result = <String, Object?>{};
+  for (final entry in value.entries) {
+    if (entry.key is! String) {
+      throw FormatException('Invalid key in $field object.');
+    }
+    result[entry.key as String] = entry.value;
+  }
+  return result;
+}
+
+SpeedFactor _readSpeedFactor(Object? value, String field) {
+  if (value is! String) {
+    throw FormatException('Missing or invalid $field value.');
+  }
+  for (final factor in SpeedFactor.values) {
+    if (factor.name == value) {
+      return factor;
+    }
+  }
+  throw FormatException('Unknown $field value: $value.');
+}
+
+DateTime _readUtcDate(Object? value, String field) {
+  if (value is! String) {
+    throw FormatException('Missing or invalid $field timestamp.');
+  }
+  try {
+    return DateTime.parse(value).toUtc();
+  } on FormatException {
+    throw FormatException('Missing or invalid $field timestamp.');
   }
 }

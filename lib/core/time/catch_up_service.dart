@@ -1,5 +1,6 @@
 import 'package:growcrafter_academy/core/events/game_event.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
+import 'package:growcrafter_academy/core/time/sim_clock.dart';
 import 'package:growcrafter_academy/core/time/time_controller.dart';
 
 /// Result produced by one offline simulation chunk.
@@ -34,7 +35,12 @@ typedef OfflineSegmentSimulator = OfflineSegmentResult Function(
 /// Result of applying offline simulation to a saved game.
 final class CatchUpResult {
   /// Creates a catch-up result.
-  const new({required this.state, required this.summary, required this.events});
+  const new({
+    required this.state,
+    required this.summary,
+    required this.events,
+    required this.remainingAccumulator,
+  });
 
   /// Updated immutable game state.
   final GameState state;
@@ -44,6 +50,9 @@ final class CatchUpResult {
 
   /// Events emitted during catch-up, including the summary event.
   final List<GameEvent> events;
+
+  /// Simulated time below one fixed tick that must carry into the next run.
+  final Duration remainingAccumulator;
 }
 
 /// Applies elapsed offline time in deterministic, bounded chunks.
@@ -65,13 +74,12 @@ final class CatchUpService {
 
   /// Applies elapsed time since [GameState.lastSeenUtc].
   ///
-  /// The interval is clamped to [maxCatchUp], split at boost boundaries, and
-  /// passed to [simulateSegment] in chunks no larger than [maxChunkRealTime].
+  /// The interval is clamped to [maxCatchUp], split at persisted boost
+  /// boundaries, and passed to [simulateSegment] in bounded real-time chunks.
   /// Long intervals yield to the event loop every [yieldEveryChunks] chunks.
   Future<CatchUpResult> run({
     required GameState state,
     required DateTime nowUtc,
-    required TimeSettings settings,
     required OfflineSegmentSimulator simulateSegment,
     void Function(GameEvent event)? onEvent,
   }) async {
@@ -91,10 +99,12 @@ final class CatchUpService {
 
     final end = state.lastSeenUtc.add(realDelta);
     final events = <GameEvent>[];
+    final simClock = SimClock.fromState(state.sim);
+    var timeSettings = TimeSettings.fromJson(state.time);
     final segments = TimeController.segments(
       state.lastSeenUtc,
       end,
-      settings,
+      timeSettings,
       onEvent: events.add,
     );
 
@@ -114,6 +124,7 @@ final class CatchUpService {
             : remaining;
         final simChunk = realChunk * segment.factor.multiplier;
         final outcome = simulateSegment(currentState, simChunk);
+        simClock.advance(simChunk, (_) {});
 
         currentState = outcome.state;
         processedRealTime += realChunk;
@@ -131,6 +142,14 @@ final class CatchUpService {
       }
     }
 
+    final activeBoost = timeSettings.activeBoost;
+    if (activeBoost != null && !activeBoost.endsAtUtc.isAfter(now)) {
+      if (!events.any((event) => event is BoostExpired)) {
+        events.add(const BoostExpired());
+      }
+      timeSettings = timeSettings.withoutActiveBoost();
+    }
+
     for (final warning in warnings) {
       switch (warning) {
         case CatchUpWarningReason.clockMovedBackwards:
@@ -145,7 +164,9 @@ final class CatchUpService {
 
     final lastSeen = requestedDelta.isNegative ? state.lastSeenUtc : now;
     final updatedJson = currentState.toJson()
-      ..['lastSeenUtc'] = lastSeen.toIso8601String();
+      ..['lastSeenUtc'] = lastSeen.toIso8601String()
+      ..['sim'] = simClock.toState()
+      ..['time'] = timeSettings.toJson();
     final updatedState = GameState.fromJson(updatedJson);
     final summary = OfflineSummary(
       realTime: processedRealTime,
@@ -166,6 +187,7 @@ final class CatchUpService {
       state: updatedState,
       summary: summary,
       events: immutableEvents,
+      remainingAccumulator: simClock.accumulator,
     );
   }
 }

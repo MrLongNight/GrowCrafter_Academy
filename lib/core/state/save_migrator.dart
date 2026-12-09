@@ -4,7 +4,7 @@
 /// fields are retained so newer optional metadata can survive older readers.
 abstract final class SaveMigrator {
   /// Latest supported game-state schema version.
-  static const int currentVersion = 2;
+  static const int currentVersion = 3;
 
   /// Applies migrations until [currentVersion] is reached.
   static Map<String, Object?> migrate(Map<String, Object?> source) {
@@ -25,6 +25,8 @@ abstract final class SaveMigrator {
       switch (version) {
         case 1:
           result = _migrateV1ToV2(result);
+        case 2:
+          result = _migrateV2ToV3(result);
         default:
           throw FormatException(
             'No migration exists for save schema $version.',
@@ -39,5 +41,40 @@ abstract final class SaveMigrator {
     return Map<String, Object?>.from(source)
       ..putIfAbsent('progress', () => <String, Object?>{'xp': 0})
       ..['schemaVersion'] = 2;
+  }
+
+  static Map<String, Object?> _migrateV2ToV3(Map<String, Object?> source) {
+    final result = Map<String, Object?>.from(source);
+    final rawSettings = source['settings'];
+    final settings = <String, Object?>{};
+    if (rawSettings is Map) {
+      for (final entry in rawSettings.entries) {
+        if (entry.key is! String) {
+          throw const FormatException('Invalid settings object key.');
+        }
+        settings[entry.key as String] = entry.value;
+      }
+    } else if (rawSettings != null) {
+      throw const FormatException('Invalid settings object.');
+    }
+    final permanentFactor = settings.remove('permanentSpeedFactor') ?? 'x2';
+
+    result['settings'] = settings;
+    result.putIfAbsent(
+      'sim',
+      () => <String, Object?>{
+        'nowUtc': source['lastSeenUtc'],
+        'accumulatorMicros': 0,
+      },
+    );
+    result.putIfAbsent(
+      'time',
+      () => <String, Object?>{
+        'permanentFactor': permanentFactor,
+        'activeBoost': null,
+      },
+    );
+    result['schemaVersion'] = 3;
+    return result;
   }
 }

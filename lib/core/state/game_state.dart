@@ -1,5 +1,7 @@
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/state/save_migrator.dart';
+import 'package:growcrafter_academy/core/time/sim_clock.dart';
+import 'package:growcrafter_academy/core/time/time_controller.dart';
 
 /// Immutable, JSON-compatible snapshot of the complete MVP game state.
 ///
@@ -14,11 +16,18 @@ final class GameState {
       'schemaVersion': SaveMigrator.currentVersion,
       'createdAtUtc': timestamp,
       'lastSeenUtc': timestamp,
+      'sim': <String, Object?>{
+        'nowUtc': timestamp,
+        'accumulatorMicros': 0,
+      },
+      'time': <String, Object?>{
+        'permanentFactor': 'x2',
+        'activeBoost': null,
+      },
       'rng': rng.toJson(),
       'settings': <String, Object?>{
         'language': 'de',
         'examsEnabled': true,
-        'permanentSpeedFactor': 'x2',
         'reminderIntervalHours': null,
       },
       'player': <String, Object?>{
@@ -50,12 +59,18 @@ final class GameState {
     final lastSeenUtc = _readUtcDate(migrated['lastSeenUtc'], 'lastSeenUtc');
     final rng = _readMap(migrated['rng'], 'rng');
     SeededRng.fromJson(rng);
+    final sim = _readMap(migrated['sim'], 'sim');
+    SimClock.fromState(sim);
+    final time = _readMap(migrated['time'], 'time');
+    TimeSettings.fromJson(time);
 
     return GameState._(
       schemaVersion: SaveMigrator.currentVersion,
       createdAtUtc: createdAtUtc,
       lastSeenUtc: lastSeenUtc,
       rng: _freezeMap(rng),
+      sim: _freezeMap(sim),
+      time: _freezeMap(time),
       settings: _freezeMap(_readMap(migrated['settings'], 'settings')),
       player: _freezeMap(_readMap(migrated['player'], 'player')),
       wallet: _freezeMap(_readMap(migrated['wallet'], 'wallet')),
@@ -74,6 +89,8 @@ final class GameState {
     required this.createdAtUtc,
     required this.lastSeenUtc,
     required this.rng,
+    required this.sim,
+    required this.time,
     required this.settings,
     required this.player,
     required this.wallet,
@@ -98,7 +115,13 @@ final class GameState {
   /// Complete serializable PCG32 state, including its stream identity.
   final Map<String, Object?> rng;
 
-  /// Language, exam preference, time factor and reminder settings.
+  /// Persisted simulation instant and unfinished fixed-step accumulator.
+  final Map<String, Object?> sim;
+
+  /// Permanent speed factor and optional boost interval.
+  final Map<String, Object?> time;
+
+  /// Language, exam preference and reminder settings.
   final Map<String, Object?> settings;
 
   /// Player appearance and selected job.
@@ -133,6 +156,8 @@ final class GameState {
     'schemaVersion': schemaVersion,
     'createdAtUtc': createdAtUtc.toIso8601String(),
     'lastSeenUtc': lastSeenUtc.toIso8601String(),
+    'sim': _copyMap(sim),
+    'time': _copyMap(time),
     'rng': _copyMap(rng),
     'settings': _copyMap(settings),
     'player': _copyMap(player),
