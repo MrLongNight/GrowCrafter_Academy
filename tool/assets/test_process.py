@@ -137,6 +137,37 @@ class EnclosedChromaRegionTests(unittest.TestCase):
 
 class ChromaKeyTests(unittest.TestCase):
 
+    def test_enclosed_magenta_square_is_removed_from_alpha_bordered_asset(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            source = root / "enclosed_square.png"
+            image = Image.new("RGBA", (100, 100), (0, 0, 0, 0))
+            draw = ImageDraw.Draw(image)
+            draw.rectangle((8, 8, 92, 92), fill=(195, 79, 132, 255))
+            draw.rounded_rectangle((30, 30, 70, 70), radius=6, fill=(55, 60, 65, 255))
+            image.save(source)
+
+            manifest = root / "manifest.json"
+            manifest.write_text(json.dumps({"assets": [{
+                "id": "enclosed_square", "phase": "MVP", "status": "draft",
+                "promptId": "p", "source": "game_asset_studio", "date": "2026-12-09"
+            }]}), encoding="utf-8")
+            config = root / "processing.json"
+            config.write_text(json.dumps({"assets": [{
+                "id": "enclosed_square", "source": str(source), "mode": "single",
+                "output": str(root / "output.png"), "canvas_size": 64, "padding": 4,
+                "background_removal": {
+                    "color": [255, 0, 255], "auto_color_from_border": True,
+                    "chroma_tolerance": 0.04, "auto_chroma_tolerance": 0.04,
+                    "remove_interior_key": True, "min_removed_fraction": 0.025
+                }
+            }]}), encoding="utf-8")
+
+            process_config(config, manifest, root / "qa")
+            output = Image.open(root / "output.png").convert("RGBA")
+            self.assertEqual(output.getpixel((0, 0))[3], 0)
+            self.assertEqual(output.getpixel((32, 32))[3], 255)
+
     def test_edge_connected_auto_key_preserves_brown_pot_close_to_pink_background(self):
         image = Image.new("RGB", (64, 64), (195, 79, 132))
         draw = ImageDraw.Draw(image)
