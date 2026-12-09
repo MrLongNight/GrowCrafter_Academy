@@ -1,3 +1,4 @@
+// The worker factory remains beside its JSON isolate configuration.
 // ignore_for_file: sort_constructors_first
 
 import 'package:growcrafter_academy/core/events/game_event.dart';
