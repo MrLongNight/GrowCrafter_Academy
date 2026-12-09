@@ -15,6 +15,11 @@ void main() {
     expect(first.relativeHumidityPercent, second.relativeHumidityPercent);
     expect(first.temperatureCelsius, inInclusiveRange(-10, 60));
     expect(first.relativeHumidityPercent, inInclusiveRange(0, 100));
+    final early = RoomClimate.at(
+      baseline: baseline,
+      simTimeUtc: DateTime.utc(2026, 6, 21, 3),
+    );
+    expect(first.temperatureCelsius, greaterThan(early.temperatureCelsius));
   });
 
   test('lamp heat increases tent temperature and ventilation reduces it', () {
