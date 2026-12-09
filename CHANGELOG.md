@@ -4,13 +4,19 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
-- [M3] M3.4: Stress-, Wurzel- und Schimmelrisiken mit deterministischem RNG, Ursachenklassifikation und einmaligen Todesereignissen ergänzt.
+- [M3] M3.7: Reproduzierbaren 200-Seed-Balancing-Harness, Markdown-Kennzahlentabelle, Mini-Regressionstest und separaten manuellen GitHub-Actions-Workflow ergänzt.
 
-- [M3] M3.3: Pflanzenmodell um Wurzelgesundheit und Substrat-pH erweitert; deterministische Minuten-Simulation für Wachstum, Ressourcenverbrauch, Stress, Pflegezeit und Phasenwechsel ergänzt.
+- [M3] M3.6: Deterministische Diagnose-API mit Symptom-, Confidence- und Learning-Link-Ergebnissen sowie Tests für mehrdeutige Symptome ergänzt.
 
-- [M3] M3.1–M3.2: Sechs fiktive, freigegebene Sorten, deterministische Phänotypen und Keimraten sowie Raum-/Zeltklima mit zentralen Konfigurationswerten und Szenario-Tests ergänzt.
+- [M3] M3.5: Spieleraktionen mit JobSchedule-, Equipment-, Unlock-, Inventar-, Slot- und Idempotenzprüfungen sowie zentralen CanG-Grenzen ergänzt.
 
-- [M3] M3.0: PlantState, RoomEnvironment und EquipmentSetup typisiert, Savegame-Schema v4 mit v3→v4-Migration ergänzt und SimulationEngine in Offline- sowie Foreground-Fortschritt verdrahtet; Chunking-, Migrations- und Modelltests hinzugefügt.
+- [M3] M3.4: Stress-, Wurzel- und Schimmelrisiken mit deterministischem RNG, Ursachenklassifikation, contributingFactors und einmaligen Todesereignissen ergänzt.
+
+- [M3] M3.3: Pflanzenmodell um Wurzelgesundheit, Substrat-pH/-typ, Topfgröße, Slot und Phasenstart erweitert; Keimung, phasenbezogenes Wachstum, Pflegezeit und 5-Tage-Vernachlässigung modelliert.
+
+- [M3] M3.1–M3.2: Sechs fiktive MVP-Sorten (4 feminisiert/2 Auto), phänotypische RNG-Forks, temperatur-/feuchteabhängige Keimung sowie typisierte Klima-Hardware, Sensorfehler, Timer und geglättete Raum-/Zeltklima-Simulation ergänzt.
+
+- [M3] M3.0: PlantState, RoomEnvironment und EquipmentSetup typisiert, Savegame-Schema schrittweise auf v6 migriert (v3→v6) und SimulationEngine in Offline- sowie Foreground-Fortschritt verdrahtet; Chunking-, Migrations- und Modelltests hinzugefügt.
 
 - [M2] M2.5: Riverpod-GameSession, Lifecycle-Service mit Resume-Catch-up/Foreground-Pause und sekündlichen ForegroundTicker ergänzt; FakeClock-Tests für x1/x2 hinzugefügt.
 
