@@ -20,7 +20,7 @@ Dieser Tracker wird anhand des aktuellen GitHub-Repositories und des Asset-Manif
 
 | Kategorie | PNG-Dateien | Sichtprüfung |
 |---|---:|---|
-| Equipment | 35 | Offen |
+| Equipment | 33 | Offen |
 | Pflanzenkörper aktiv | 0 | Neuaufbau erforderlich; 23 Altbestand-Sprites in assets/draft/pflanzen/altbestand/ |
 | Leere Gefäße | 4 | Offen |
 | Gefäße mit Medium | 16 | Offen |
@@ -33,6 +33,7 @@ Dieser Tracker wird anhand des aktuellen GitHub-Repositories und des Asset-Manif
 | Kurs-Icons | 8 | Offen |
 | Job-Props | 3 | Offen |
 | Entsorgung | 3 | Offen |
+| Wohnung/Zelt | 2 | Offen |
 | **Gesamt** | **102** | **Offen** |
 
 ## Pflanzen-Neuaufbau
@@ -93,17 +94,17 @@ Die vier v2-Fehlversuche wurden aus Downloadliste, Verarbeitungsregeln und Manif
 
 | Asset-ID | Kategorie | Datei im Repo | Quelle | Dateityp | Sichtprüfung |
 |---|---|---|---|---|---|
-| `grow_tent_closed` | Equipment | `assets/sprites/equipment/growzelt_geschlossen_leer_final.png` | user_uploaded_transparent_png | Laufzeit-PNG | Offen (`draft`) |
-| `grow_tent_open` | Equipment | `assets/sprites/equipment/growzelt_offen_leer_final.png` | user_uploaded_transparent_png | Laufzeit-PNG | Offen (`draft`) |
+| `grow_tent_closed` | Equipment | `assets/sprites/wohnung/wohnung_zelt_geschlossen_final.png` | user_uploaded_transparent_png | Laufzeit-PNG | Offen (`draft`) |
+| `grow_tent_open` | Equipment | `assets/sprites/wohnung/wohnung_zelt_offen_final.png` | user_uploaded_transparent_png | Laufzeit-PNG | Offen (`draft`) |
 | `game_status_icon_master_sheet` | Master-/Quellbilder | `assets/draft/legacy/game_status_icon_master_sheet_draft.png` | ChatGPT | Quell-/Master-PNG | Offen (`draft`) |
 | `thermo_hygrometer_background_removal_test` | Master-/Quellbilder | `assets/draft/legacy/thermo_hygrometer_background_removal_test_draft.png` | Game Asset Studio | Quell-/Master-PNG | Offen (`draft`) |
-| `led_lampe_shop` | Equipment | `assets/sprites/equipment/equip_led_lampe_shop_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `led_lampe_ingame_off` | Equipment | `assets/sprites/equipment/equip_led_lampe_ingame_off_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `led_lampe_ingame_on` | Equipment | `assets/sprites/equipment/equip_led_lampe_ingame_on_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `abluftventilator_shop` | Equipment | `assets/sprites/equipment/equip_abluftventilator_shop_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `aktivkohlefilter_shop` | Equipment | `assets/sprites/equipment/equip_aktivkohlefilter_shop_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `umluftventilator_shop` | Equipment | `assets/sprites/equipment/equip_umluftventilator_shop_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `umluftventilator_ingame_base` | Equipment | `assets/sprites/equipment/equip_umluftventilator_ingame_base_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `led_lampe_shop` | Equipment | `assets/sprites/equipment/led_lampe/equip_led_lampe_shop_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `led_lampe_ingame_off` | Equipment | `assets/sprites/equipment/led_lampe/equip_led_lampe_ingame_off_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `led_lampe_ingame_on` | Equipment | `assets/sprites/equipment/led_lampe/equip_led_lampe_ingame_on_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `abluftventilator_shop` | Equipment | `assets/sprites/equipment/abluftventilator/equip_abluftventilator_shop_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `aktivkohlefilter_shop` | Equipment | `assets/sprites/equipment/aktivkohlefilter/equip_aktivkohlefilter_shop_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `umluftventilator_shop` | Equipment | `assets/sprites/equipment/umluftventilator/equip_umluftventilator_shop_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `umluftventilator_ingame_base` | Equipment | `assets/sprites/equipment/umluftventilator/equip_umluftventilator_ingame_base_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
 | `equip_umluftventilator_anim_01` | Equipment | `assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_01_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
 | `equip_umluftventilator_anim_02` | Equipment | `assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_02_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
 | `equip_umluftventilator_anim_03` | Equipment | `assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_03_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
@@ -112,8 +113,8 @@ Die vier v2-Fehlversuche wurden aus Downloadliste, Verarbeitungsregeln und Manif
 | `equip_umluftventilator_anim_06` | Equipment | `assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_06_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
 | `equip_umluftventilator_anim_07` | Equipment | `assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_07_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
 | `equip_umluftventilator_anim_08` | Equipment | `assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_08_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `flexschlauch_shop` | Equipment | `assets/sprites/equipment/equip_flexschlauch_shop_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `flexschlauch_ingame` | Equipment | `assets/sprites/equipment/equip_flexschlauch_ingame_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `flexschlauch_shop` | Equipment | `assets/sprites/equipment/flexschlauch/equip_flexschlauch_shop_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `flexschlauch_ingame` | Equipment | `assets/sprites/equipment/flexschlauch/equip_flexschlauch_ingame_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
 | `gegenstaende_master_sheet` | Master-/Quellbilder | `assets/source/generated/gegenstaende/master_sheet.png` | Game Asset Studio | Quell-/Master-PNG | Offen (`draft`) |
 | `gegenstand_buch_lernen` | Gegenstände | `assets/sprites/gegenstaende/gegenstand_buch_lernen_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
 | `gegenstand_stern_voll` | Gegenstände | `assets/sprites/gegenstaende/gegenstand_stern_voll_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
@@ -132,18 +133,18 @@ Die vier v2-Fehlversuche wurden aus Downloadliste, Verarbeitungsregeln und Manif
 | `ui_icon_tagebuch` | UI-Icons | `assets/ui/icons/ui_icon_tagebuch_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
 | `ui_icon_stern_voll` | UI-Icons | `assets/ui/icons/ui_icon_stern_voll_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
 | `ui_icon_stern_leer` | UI-Icons | `assets/ui/icons/ui_icon_stern_leer_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `thermo_hygrometer_shop` | Equipment | `assets/sprites/equipment/equip_thermo_hygrometer_shop_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `timer_switch_shop` | Equipment | `assets/sprites/equipment/equip_timer_switch_shop_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `plant_pot_small_shop` | Equipment | `assets/sprites/equipment/equip_plant_pot_small_shop_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `plant_pot_large_shop` | Equipment | `assets/sprites/equipment/equip_plant_pot_large_shop_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `watering_can_shop` | Equipment | `assets/sprites/equipment/equip_watering_can_shop_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `soil_bag_shop` | Equipment | `assets/sprites/equipment/equip_soil_bag_shop_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `pruning_scissors_shop` | Equipment | `assets/sprites/equipment/equip_pruning_scissors_shop_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `drying_net_shop` | Equipment | `assets/sprites/equipment/equip_drying_net_shop_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `nutrient_growth_bottle_shop` | Equipment | `assets/sprites/equipment/equip_nutrient_growth_bottle_shop_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `nutrient_bloom_bottle_shop` | Equipment | `assets/sprites/equipment/equip_nutrient_bloom_bottle_shop_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `storage_jar_shop` | Equipment | `assets/sprites/equipment/equip_storage_jar_shop_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `digital_scale_shop` | Equipment | `assets/sprites/equipment/equip_digital_scale_shop_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `thermo_hygrometer_shop` | Equipment | `assets/sprites/equipment/thermo_hygrometer/equip_thermo_hygrometer_shop_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `timer_switch_shop` | Equipment | `assets/sprites/equipment/timer_switch/equip_timer_switch_shop_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `plant_pot_small_shop` | Equipment | `assets/sprites/equipment/plant_pot_small/equip_plant_pot_small_shop_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `plant_pot_large_shop` | Equipment | `assets/sprites/equipment/plant_pot_large/equip_plant_pot_large_shop_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `watering_can_shop` | Equipment | `assets/sprites/equipment/watering_can/equip_watering_can_shop_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `soil_bag_shop` | Equipment | `assets/sprites/equipment/soil_bag/equip_soil_bag_shop_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `pruning_scissors_shop` | Equipment | `assets/sprites/equipment/pruning_scissors/equip_pruning_scissors_shop_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `drying_net_shop` | Equipment | `assets/sprites/equipment/drying_net/equip_drying_net_shop_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `nutrient_growth_bottle_shop` | Equipment | `assets/sprites/equipment/nutrient_growth_bottle/equip_nutrient_growth_bottle_shop_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `nutrient_bloom_bottle_shop` | Equipment | `assets/sprites/equipment/nutrient_bloom_bottle/equip_nutrient_bloom_bottle_shop_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `storage_jar_shop` | Equipment | `assets/sprites/equipment/storage_jar/equip_storage_jar_shop_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `digital_scale_shop` | Equipment | `assets/sprites/equipment/digital_scale/equip_digital_scale_shop_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
 | `shop_category_icons_master_sheet` | Master-/Quellbilder | `assets/source/generated/shop/shop_category_icons_master_sheet.png` | Game Asset Studio | Quell-/Master-PNG | Offen (`draft`) |
 | `shop_kategorie_genetik` | Shop-Kategorien | `assets/sprites/shop/categories/shop_kategorie_genetik_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
 | `shop_kategorie_substrat` | Shop-Kategorien | `assets/sprites/shop/categories/shop_kategorie_substrat_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
@@ -152,10 +153,10 @@ Die vier v2-Fehlversuche wurden aus Downloadliste, Verarbeitungsregeln und Manif
 | `shop_kategorie_bewaesserung` | Shop-Kategorien | `assets/sprites/shop/categories/shop_kategorie_bewaesserung_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
 | `shop_kategorie_naehrstoffe` | Shop-Kategorien | `assets/sprites/shop/categories/shop_kategorie_naehrstoffe_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
 | `shop_kategorie_ernte` | Shop-Kategorien | `assets/sprites/shop/categories/shop_kategorie_ernte_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `tent_padlock_shop` | Equipment | `assets/sprites/equipment/equip_tent_padlock_shop_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `lockable_storage_box_shop` | Equipment | `assets/sprites/equipment/equip_lockable_storage_box_shop_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `seed_packet_regular_shop` | Equipment | `assets/sprites/equipment/equip_seed_packet_regular_shop_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `seed_packet_violet_variant_shop` | Equipment | `assets/sprites/equipment/equip_seed_packet_violet_variant_shop_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `tent_padlock_shop` | Equipment | `assets/sprites/equipment/tent_padlock/equip_tent_padlock_shop_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `lockable_storage_box_shop` | Equipment | `assets/sprites/equipment/lockable_storage_box/equip_lockable_storage_box_shop_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `seed_packet_regular_shop` | Equipment | `assets/sprites/equipment/seed_packet/equip_seed_packet_regular_shop_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `seed_packet_violet_variant_shop` | Equipment | `assets/sprites/equipment/seed_packet/equip_seed_packet_violet_variant_shop_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
 | `shop_npc_portraits_master_sheet` | Master-/Quellbilder | `assets/source/generated/shop/shop_npc_portraits_master_sheet.png` | Game Asset Studio | Quell-/Master-PNG | Offen (`draft`) |
 | `shop_npc_neutral` | Shop-Porträts | `assets/sprites/shop/npc/shop_npc_neutral_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
 | `shop_npc_happy` | Shop-Porträts | `assets/sprites/shop/npc/shop_npc_happy_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
@@ -182,10 +183,10 @@ Die vier v2-Fehlversuche wurden aus Downloadliste, Verarbeitungsregeln und Manif
 | `entsorgung_garten_sack` | Entsorgung | `assets/sprites/entsorgung/entsorgung_garten_sack_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
 | `entsorgung_zerkleinern_icon` | Entsorgung | `assets/sprites/entsorgung/entsorgung_zerkleinern_icon_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
 | `course_lesson_2_tent_icon_source` | Master-/Quellbilder | `assets/source/generated/courses/kurs_teil_2_icon_replacement.png` | Game Asset Studio | Quell-/Master-PNG | Offen (`draft`) |
-| `ernte_trocknung_haengend` | Ernte-Props | `assets/sprites/pflanzen/ernte_trocknung_haengend_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `ernte_glas_leer` | Ernte-Props | `assets/sprites/pflanzen/ernte_glas_leer_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `ernte_glas_voll` | Ernte-Props | `assets/sprites/pflanzen/ernte_glas_voll_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `ernte_trockennetz_rahmen` | Ernte-Props | `assets/sprites/pflanzen/ernte_trockennetz_rahmen_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `ernte_trocknung_haengend` | Ernte-Props | `assets/sprites/pflanzen/ernte/ernte_trocknung_haengend_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `ernte_glas_leer` | Ernte-Props | `assets/sprites/pflanzen/ernte/ernte_glas_leer_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `ernte_glas_voll` | Ernte-Props | `assets/sprites/pflanzen/ernte/ernte_glas_voll_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `ernte_trockennetz_rahmen` | Ernte-Props | `assets/sprites/pflanzen/ernte/ernte_trockennetz_rahmen_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
 | `plant_growth_vegetative_master_v1` | Master-/Quellbilder | `assets/draft/pflanzen/altbestand/quellen/plant_growth_vegetative_master_v1_draft.png` | Game Asset Studio | Quell-/Master-PNG | Offen (`draft`) |
 | `pflanze_veg1_gesund` | Pflanzenkörper | `assets/draft/pflanzen/altbestand/sprites/pflanze_veg1_gesund_draft.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
 | `pflanze_veg2_gesund` | Pflanzenkörper | `assets/draft/pflanzen/altbestand/sprites/pflanze_veg2_gesund_draft.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
@@ -211,32 +212,32 @@ Die vier v2-Fehlversuche wurden aus Downloadliste, Verarbeitungsregeln und Manif
 | `pflanze_bluete2_brand` | Pflanzenkörper | `assets/draft/pflanzen/altbestand/sprites/pflanze_bluete2_brand_draft.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
 | `pflanze_bluete2_hitze` | Pflanzenkörper | `assets/draft/pflanzen/altbestand/sprites/pflanze_bluete2_hitze_draft.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
 | `pflanze_bluete2_schimmel` | Pflanzenkörper | `assets/draft/pflanzen/altbestand/sprites/pflanze_bluete2_schimmel_draft.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `plant_pots_ingame_master_v1` | Master-/Quellbilder | `assets/source/generated/pflanzen/plant_pots_ingame_master_v1.png` | Game Asset Studio | Quell-/Master-PNG | Offen (`draft`) |
-| `topf_kunststoff_klein_medien_master_v1` | Master-/Quellbilder | `assets/source/generated/pflanzen/topf_kunststoff_klein_medien_master_v1.png` | Game Asset Studio | Quell-/Master-PNG | Offen (`draft`) |
-| `topf_kunststoff_gross_medien_master_v1` | Master-/Quellbilder | `assets/source/generated/pflanzen/topf_kunststoff_gross_medien_master_v1.png` | Game Asset Studio | Quell-/Master-PNG | Offen (`draft`) |
-| `topf_stoff_klein_medien_master_v1` | Master-/Quellbilder | `assets/source/generated/pflanzen/topf_stoff_klein_medien_master_v1.png` | Game Asset Studio | Quell-/Master-PNG | Offen (`draft`) |
-| `topf_stoff_gross_medien_master_v1` | Master-/Quellbilder | `assets/source/generated/pflanzen/topf_stoff_gross_medien_master_v1.png` | Game Asset Studio | Quell-/Master-PNG | Offen (`draft`) |
-| `topf_stoff_gross_perlit_erde_single_v1` | Master-/Quellbilder | `assets/source/generated/pflanzen/topf_stoff_gross_perlit_erde_single_v1.png` | Game Asset Studio | Quell-/Master-PNG | Offen (`draft`) |
-| `pflanze_topf_kunststoff_klein` | Leere Gefäße | `assets/sprites/pflanzen/pflanze_topf_kunststoff_klein_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `pflanze_topf_kunststoff_gross` | Leere Gefäße | `assets/sprites/pflanzen/pflanze_topf_kunststoff_gross_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `pflanze_topf_stoff_klein` | Leere Gefäße | `assets/sprites/pflanzen/pflanze_topf_stoff_klein_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `pflanze_topf_stoff_gross` | Leere Gefäße | `assets/sprites/pflanzen/pflanze_topf_stoff_gross_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `pflanze_topf_kunststoff_klein_erde` | Gefäße mit Medium | `assets/sprites/pflanzen/pflanze_topf_kunststoff_klein_erde_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `pflanze_topf_kunststoff_klein_kokos` | Gefäße mit Medium | `assets/sprites/pflanzen/pflanze_topf_kunststoff_klein_kokos_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `pflanze_topf_kunststoff_klein_tonkugeln` | Gefäße mit Medium | `assets/sprites/pflanzen/pflanze_topf_kunststoff_klein_tonkugeln_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `pflanze_topf_kunststoff_klein_perlit_erde` | Gefäße mit Medium | `assets/sprites/pflanzen/pflanze_topf_kunststoff_klein_perlit_erde_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `pflanze_topf_kunststoff_gross_erde` | Gefäße mit Medium | `assets/sprites/pflanzen/pflanze_topf_kunststoff_gross_erde_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `pflanze_topf_kunststoff_gross_kokos` | Gefäße mit Medium | `assets/sprites/pflanzen/pflanze_topf_kunststoff_gross_kokos_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `pflanze_topf_kunststoff_gross_tonkugeln` | Gefäße mit Medium | `assets/sprites/pflanzen/pflanze_topf_kunststoff_gross_tonkugeln_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `pflanze_topf_kunststoff_gross_perlit_erde` | Gefäße mit Medium | `assets/sprites/pflanzen/pflanze_topf_kunststoff_gross_perlit_erde_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `pflanze_topf_stoff_klein_erde` | Gefäße mit Medium | `assets/sprites/pflanzen/pflanze_topf_stoff_klein_erde_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `pflanze_topf_stoff_klein_kokos` | Gefäße mit Medium | `assets/sprites/pflanzen/pflanze_topf_stoff_klein_kokos_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `pflanze_topf_stoff_klein_tonkugeln` | Gefäße mit Medium | `assets/sprites/pflanzen/pflanze_topf_stoff_klein_tonkugeln_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `pflanze_topf_stoff_klein_perlit_erde` | Gefäße mit Medium | `assets/sprites/pflanzen/pflanze_topf_stoff_klein_perlit_erde_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `pflanze_topf_stoff_gross_erde` | Gefäße mit Medium | `assets/sprites/pflanzen/pflanze_topf_stoff_gross_erde_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `pflanze_topf_stoff_gross_kokos` | Gefäße mit Medium | `assets/sprites/pflanzen/pflanze_topf_stoff_gross_kokos_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `pflanze_topf_stoff_gross_tonkugeln` | Gefäße mit Medium | `assets/sprites/pflanzen/pflanze_topf_stoff_gross_tonkugeln_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
-| `pflanze_topf_stoff_gross_perlit_erde` | Gefäße mit Medium | `assets/sprites/pflanzen/pflanze_topf_stoff_gross_perlit_erde_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `plant_pots_ingame_master_v1` | Master-/Quellbilder | `assets/source/generated/pflanzen/gefaesse/plant_pots_ingame_master_v1.png` | Game Asset Studio | Quell-/Master-PNG | Offen (`draft`) |
+| `topf_kunststoff_klein_medien_master_v1` | Master-/Quellbilder | `assets/source/generated/pflanzen/gefaesse/topf_kunststoff_klein_medien_master_v1.png` | Game Asset Studio | Quell-/Master-PNG | Offen (`draft`) |
+| `topf_kunststoff_gross_medien_master_v1` | Master-/Quellbilder | `assets/source/generated/pflanzen/gefaesse/topf_kunststoff_gross_medien_master_v1.png` | Game Asset Studio | Quell-/Master-PNG | Offen (`draft`) |
+| `topf_stoff_klein_medien_master_v1` | Master-/Quellbilder | `assets/source/generated/pflanzen/gefaesse/topf_stoff_klein_medien_master_v1.png` | Game Asset Studio | Quell-/Master-PNG | Offen (`draft`) |
+| `topf_stoff_gross_medien_master_v1` | Master-/Quellbilder | `assets/source/generated/pflanzen/gefaesse/topf_stoff_gross_medien_master_v1.png` | Game Asset Studio | Quell-/Master-PNG | Offen (`draft`) |
+| `topf_stoff_gross_perlit_erde_single_v1` | Master-/Quellbilder | `assets/source/generated/pflanzen/gefaesse/topf_stoff_gross_perlit_erde_single_v1.png` | Game Asset Studio | Quell-/Master-PNG | Offen (`draft`) |
+| `pflanze_topf_kunststoff_klein` | Leere Gefäße | `assets/sprites/pflanzen/gefaesse/pflanze_topf_kunststoff_klein_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `pflanze_topf_kunststoff_gross` | Leere Gefäße | `assets/sprites/pflanzen/gefaesse/pflanze_topf_kunststoff_gross_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `pflanze_topf_stoff_klein` | Leere Gefäße | `assets/sprites/pflanzen/gefaesse/pflanze_topf_stoff_klein_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `pflanze_topf_stoff_gross` | Leere Gefäße | `assets/sprites/pflanzen/gefaesse/pflanze_topf_stoff_gross_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `pflanze_topf_kunststoff_klein_erde` | Gefäße mit Medium | `assets/sprites/pflanzen/gefaesse/pflanze_topf_kunststoff_klein_erde_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `pflanze_topf_kunststoff_klein_kokos` | Gefäße mit Medium | `assets/sprites/pflanzen/gefaesse/pflanze_topf_kunststoff_klein_kokos_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `pflanze_topf_kunststoff_klein_tonkugeln` | Gefäße mit Medium | `assets/sprites/pflanzen/gefaesse/pflanze_topf_kunststoff_klein_tonkugeln_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `pflanze_topf_kunststoff_klein_perlit_erde` | Gefäße mit Medium | `assets/sprites/pflanzen/gefaesse/pflanze_topf_kunststoff_klein_perlit_erde_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `pflanze_topf_kunststoff_gross_erde` | Gefäße mit Medium | `assets/sprites/pflanzen/gefaesse/pflanze_topf_kunststoff_gross_erde_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `pflanze_topf_kunststoff_gross_kokos` | Gefäße mit Medium | `assets/sprites/pflanzen/gefaesse/pflanze_topf_kunststoff_gross_kokos_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `pflanze_topf_kunststoff_gross_tonkugeln` | Gefäße mit Medium | `assets/sprites/pflanzen/gefaesse/pflanze_topf_kunststoff_gross_tonkugeln_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `pflanze_topf_kunststoff_gross_perlit_erde` | Gefäße mit Medium | `assets/sprites/pflanzen/gefaesse/pflanze_topf_kunststoff_gross_perlit_erde_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `pflanze_topf_stoff_klein_erde` | Gefäße mit Medium | `assets/sprites/pflanzen/gefaesse/pflanze_topf_stoff_klein_erde_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `pflanze_topf_stoff_klein_kokos` | Gefäße mit Medium | `assets/sprites/pflanzen/gefaesse/pflanze_topf_stoff_klein_kokos_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `pflanze_topf_stoff_klein_tonkugeln` | Gefäße mit Medium | `assets/sprites/pflanzen/gefaesse/pflanze_topf_stoff_klein_tonkugeln_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `pflanze_topf_stoff_klein_perlit_erde` | Gefäße mit Medium | `assets/sprites/pflanzen/gefaesse/pflanze_topf_stoff_klein_perlit_erde_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `pflanze_topf_stoff_gross_erde` | Gefäße mit Medium | `assets/sprites/pflanzen/gefaesse/pflanze_topf_stoff_gross_erde_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `pflanze_topf_stoff_gross_kokos` | Gefäße mit Medium | `assets/sprites/pflanzen/gefaesse/pflanze_topf_stoff_gross_kokos_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `pflanze_topf_stoff_gross_tonkugeln` | Gefäße mit Medium | `assets/sprites/pflanzen/gefaesse/pflanze_topf_stoff_gross_tonkugeln_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
+| `pflanze_topf_stoff_gross_perlit_erde` | Gefäße mit Medium | `assets/sprites/pflanzen/gefaesse/pflanze_topf_stoff_gross_perlit_erde_final.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
 | `pflanze_erntereif_gesund` | Pflanzenkörper | `assets/draft/pflanzen/altbestand/sprites/pflanze_erntereif_gesund_draft.png` | Game Asset Studio | Laufzeit-PNG | Offen (`draft`) |
 
 

@@ -1,2 +1,5 @@
-# Generierte Equipment-Master
-Unveränderte MCP-Originale vor der Pipeline ablegen. Equipment bleibt separat vom Growzelt und wird erst nach Kauf als installiert markiert.
+# Equipment-Quellen
+
+Quellbilder liegen pro Produkt unter assets/source/generated/equipment/<product_id>/. Die zugehörigen Laufzeit-Sprites liegen unter assets/sprites/equipment/<product_id>/.
+
+Die Quellbilder dürfen Chroma-Key-Hintergründe enthalten, wenn diese im Verarbeitungsmanifest explizit konfiguriert sind. Nur die einzeln freigestellten Ausgaben mit _final.png gehören in die Laufzeitordner.

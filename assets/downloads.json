@@ -5,47 +5,47 @@
     {
       "id": "led_lampe_shop",
       "url": "https://nebulacafe.studio/api/image/cmxdpm3dd000hjr08e3i0od4g?i=0&download=1",
-      "path": "assets/source/generated/equipment/led_lampe_shop.png"
+      "path": "assets/source/generated/equipment/led_lampe/led_lampe_shop.png"
     },
     {
       "id": "led_lampe_ingame_off",
       "url": "https://nebulacafe.studio/api/image/cmxdpv7aq0015jr084n6blja4?i=0&download=1",
-      "path": "assets/source/generated/equipment/led_lampe_ingame_off.png"
+      "path": "assets/source/generated/equipment/led_lampe/led_lampe_ingame_off.png"
     },
     {
       "id": "led_lampe_ingame_on",
       "url": "https://nebulacafe.studio/api/image/cmxdpy1ce000nl608qkm2mulp?i=0&download=1",
-      "path": "assets/source/generated/equipment/led_lampe_ingame_on.png"
+      "path": "assets/source/generated/equipment/led_lampe/led_lampe_ingame_on.png"
     },
     {
       "id": "abluftventilator_shop",
       "url": "https://nebulacafe.studio/api/image/cmxdqaod6002ql608j381xtmg?i=0&download=1",
-      "path": "assets/source/generated/equipment/abluftventilator_shop.png"
+      "path": "assets/source/generated/equipment/abluftventilator/abluftventilator_shop.png"
     },
     {
       "id": "aktivkohlefilter_shop",
       "url": "https://nebulacafe.studio/api/image/cmxdqerbf003fl6089w3xprla?i=0&download=1",
-      "path": "assets/source/generated/equipment/aktivkohlefilter_shop.png"
+      "path": "assets/source/generated/equipment/aktivkohlefilter/aktivkohlefilter_shop.png"
     },
     {
       "id": "umluftventilator_shop",
       "url": "https://nebulacafe.studio/api/image/cmxdqkip9002yic08zvxjnntg?i=0&download=1",
-      "path": "assets/source/generated/equipment/umluftventilator_shop.png"
+      "path": "assets/source/generated/equipment/umluftventilator/umluftventilator_shop.png"
     },
     {
       "id": "umluftventilator_ingame_base",
       "url": "https://nebulacafe.studio/api/image/cmxdqt0iy000al9084q16tkkh?i=0&download=1",
-      "path": "assets/source/generated/equipment/umluftventilator_ingame_base.png"
+      "path": "assets/source/generated/equipment/umluftventilator/umluftventilator_ingame_base.png"
     },
     {
       "id": "flexschlauch_shop",
       "url": "https://nebulacafe.studio/api/image/cmxdr3nhk0024l908hkxn6udh?i=0&download=1",
-      "path": "assets/source/generated/equipment/flexschlauch_shop.png"
+      "path": "assets/source/generated/equipment/flexschlauch/flexschlauch_shop.png"
     },
     {
       "id": "flexschlauch_ingame",
       "url": "https://nebulacafe.studio/api/image/cmxdr9cfv0009l20839uvv2bn?i=0&download=1",
-      "path": "assets/source/generated/equipment/flexschlauch_ingame.png"
+      "path": "assets/source/generated/equipment/flexschlauch/flexschlauch_ingame.png"
     },
     {
       "id": "gegenstaende_master_sheet",
@@ -60,62 +60,62 @@
     {
       "id": "thermo_hygrometer_shop",
       "url": "https://nebulacafe.studio/api/image/cmxflz3br0027lc08jfoanwgv?i=0&download=1",
-      "path": "assets/source/generated/equipment/thermo_hygrometer_shop.png"
+      "path": "assets/source/generated/equipment/thermo_hygrometer/thermo_hygrometer_shop.png"
     },
     {
       "id": "timer_switch_shop",
       "url": "https://nebulacafe.studio/api/image/cmxflz9xk0029lc08k17ls6w3?i=0&download=1",
-      "path": "assets/source/generated/equipment/timer_switch_shop.png"
+      "path": "assets/source/generated/equipment/timer_switch/timer_switch_shop.png"
     },
     {
       "id": "plant_pot_small_shop",
       "url": "https://nebulacafe.studio/api/image/cmxflzgem002blc089wzmyuz4?i=0&download=1",
-      "path": "assets/source/generated/equipment/plant_pot_small_shop.png"
+      "path": "assets/source/generated/equipment/plant_pot_small/plant_pot_small_shop.png"
     },
     {
       "id": "plant_pot_large_shop",
       "url": "https://nebulacafe.studio/api/image/cmxflzmu9002dlc08w2dmgyu1?i=0&download=1",
-      "path": "assets/source/generated/equipment/plant_pot_large_shop.png"
+      "path": "assets/source/generated/equipment/plant_pot_large/plant_pot_large_shop.png"
     },
     {
       "id": "watering_can_shop",
       "url": "https://nebulacafe.studio/api/image/cmxfm38nq002flc08kc338es7?i=0&download=1",
-      "path": "assets/source/generated/equipment/watering_can_shop.png"
+      "path": "assets/source/generated/equipment/watering_can/watering_can_shop.png"
     },
     {
       "id": "soil_bag_shop",
       "url": "https://nebulacafe.studio/api/image/cmxfm3f74002hlc08ifwhdcnx?i=0&download=1",
-      "path": "assets/source/generated/equipment/soil_bag_shop.png"
+      "path": "assets/source/generated/equipment/soil_bag/soil_bag_shop.png"
     },
     {
       "id": "pruning_scissors_shop",
       "url": "https://nebulacafe.studio/api/image/cmxfm3lik002jlc08ssqs3k9c?i=0&download=1",
-      "path": "assets/source/generated/equipment/pruning_scissors_shop.png"
+      "path": "assets/source/generated/equipment/pruning_scissors/pruning_scissors_shop.png"
     },
     {
       "id": "drying_net_shop",
       "url": "https://nebulacafe.studio/api/image/cmxfm3ril002llc08hmhyfrg9?i=0&download=1",
-      "path": "assets/source/generated/equipment/drying_net_shop.png"
+      "path": "assets/source/generated/equipment/drying_net/drying_net_shop.png"
     },
     {
       "id": "nutrient_growth_bottle_shop",
       "url": "https://nebulacafe.studio/api/image/cmxfmi53w002vlc08tv7wv7hw?i=0&download=1",
-      "path": "assets/source/generated/equipment/nutrient_growth_bottle_shop.png"
+      "path": "assets/source/generated/equipment/nutrient_growth_bottle/nutrient_growth_bottle_shop.png"
     },
     {
       "id": "nutrient_bloom_bottle_shop",
       "url": "https://nebulacafe.studio/api/image/cmxfmibjf002xlc08dsmxtvw1?i=0&download=1",
-      "path": "assets/source/generated/equipment/nutrient_bloom_bottle_shop.png"
+      "path": "assets/source/generated/equipment/nutrient_bloom_bottle/nutrient_bloom_bottle_shop.png"
     },
     {
       "id": "storage_jar_shop",
       "url": "https://nebulacafe.studio/api/image/cmxfmiiej002zlc08f8ts4x1d?i=0&download=1",
-      "path": "assets/source/generated/equipment/storage_jar_shop.png"
+      "path": "assets/source/generated/equipment/storage_jar/storage_jar_shop.png"
     },
     {
       "id": "digital_scale_shop",
       "url": "https://nebulacafe.studio/api/image/cmxfmip320031lc08dfca1w17?i=0&download=1",
-      "path": "assets/source/generated/equipment/digital_scale_shop.png"
+      "path": "assets/source/generated/equipment/digital_scale/digital_scale_shop.png"
     },
     {
       "id": "shop_category_icons_master_sheet",
@@ -125,22 +125,22 @@
     {
       "id": "tent_padlock_shop",
       "url": "https://nebulacafe.studio/api/image/cmxfmo74x0035lc08lihkl96b?i=0&download=1",
-      "path": "assets/source/generated/equipment/tent_padlock_shop.png"
+      "path": "assets/source/generated/equipment/tent_padlock/tent_padlock_shop.png"
     },
     {
       "id": "lockable_storage_box_shop",
       "url": "https://nebulacafe.studio/api/image/cmxfmodcz0037lc082s3l3dd3?i=0&download=1",
-      "path": "assets/source/generated/equipment/lockable_storage_box_shop.png"
+      "path": "assets/source/generated/equipment/lockable_storage_box/lockable_storage_box_shop.png"
     },
     {
       "id": "seed_packet_regular_shop",
       "url": "https://nebulacafe.studio/api/image/cmxfmokcd0039lc087frbpjc2?i=0&download=1",
-      "path": "assets/source/generated/equipment/seed_packet_regular_shop.png"
+      "path": "assets/source/generated/equipment/seed_packet/seed_packet_regular_shop.png"
     },
     {
       "id": "seed_packet_violet_variant_shop",
       "url": "https://nebulacafe.studio/api/image/cmxfmorg3003blc08zwy5ojs9?i=0&download=1",
-      "path": "assets/source/generated/equipment/seed_packet_violet_variant_shop.png"
+      "path": "assets/source/generated/equipment/seed_packet/seed_packet_violet_variant_shop.png"
     },
     {
       "id": "shop_npc_portraits_master_sheet",
@@ -175,87 +175,87 @@
     {
       "id": "plant_pots_ingame_master_v1",
       "url": "https://nebulacafe.studio/api/image/cmxg4sntg0015jt07hcj57qc6?i=0&download=1",
-      "path": "assets/source/generated/pflanzen/plant_pots_ingame_master_v1.png"
+      "path": "assets/source/generated/pflanzen/gefaesse/plant_pots_ingame_master_v1.png"
     },
     {
       "id": "pflanze_topf_kunststoff_klein_erde",
       "url": "https://nebulacafe.studio/api/image/cmxg8gcbs0001l207pyqrudvd?i=0&download=1",
-      "path": "assets/source/generated/pflanzen/topf_kunststoff_klein_medien_master_v1.png"
+      "path": "assets/source/generated/pflanzen/gefaesse/topf_kunststoff_klein_medien_master_v1.png"
     },
     {
       "id": "pflanze_topf_kunststoff_klein_kokos",
       "url": "https://nebulacafe.studio/api/image/cmxg8gcbs0001l207pyqrudvd?i=0&download=1",
-      "path": "assets/source/generated/pflanzen/topf_kunststoff_klein_medien_master_v1.png"
+      "path": "assets/source/generated/pflanzen/gefaesse/topf_kunststoff_klein_medien_master_v1.png"
     },
     {
       "id": "pflanze_topf_kunststoff_klein_tonkugeln",
       "url": "https://nebulacafe.studio/api/image/cmxg8gcbs0001l207pyqrudvd?i=0&download=1",
-      "path": "assets/source/generated/pflanzen/topf_kunststoff_klein_medien_master_v1.png"
+      "path": "assets/source/generated/pflanzen/gefaesse/topf_kunststoff_klein_medien_master_v1.png"
     },
     {
       "id": "pflanze_topf_kunststoff_klein_perlit_erde",
       "url": "https://nebulacafe.studio/api/image/cmxg8gcbs0001l207pyqrudvd?i=0&download=1",
-      "path": "assets/source/generated/pflanzen/topf_kunststoff_klein_medien_master_v1.png"
+      "path": "assets/source/generated/pflanzen/gefaesse/topf_kunststoff_klein_medien_master_v1.png"
     },
     {
       "id": "pflanze_topf_kunststoff_gross_erde",
       "url": "https://nebulacafe.studio/api/image/cmxg8gjmz0003l2071j6hw7ja?i=0&download=1",
-      "path": "assets/source/generated/pflanzen/topf_kunststoff_gross_medien_master_v1.png"
+      "path": "assets/source/generated/pflanzen/gefaesse/topf_kunststoff_gross_medien_master_v1.png"
     },
     {
       "id": "pflanze_topf_kunststoff_gross_kokos",
       "url": "https://nebulacafe.studio/api/image/cmxg8gjmz0003l2071j6hw7ja?i=0&download=1",
-      "path": "assets/source/generated/pflanzen/topf_kunststoff_gross_medien_master_v1.png"
+      "path": "assets/source/generated/pflanzen/gefaesse/topf_kunststoff_gross_medien_master_v1.png"
     },
     {
       "id": "pflanze_topf_kunststoff_gross_tonkugeln",
       "url": "https://nebulacafe.studio/api/image/cmxg8gjmz0003l2071j6hw7ja?i=0&download=1",
-      "path": "assets/source/generated/pflanzen/topf_kunststoff_gross_medien_master_v1.png"
+      "path": "assets/source/generated/pflanzen/gefaesse/topf_kunststoff_gross_medien_master_v1.png"
     },
     {
       "id": "pflanze_topf_kunststoff_gross_perlit_erde",
       "url": "https://nebulacafe.studio/api/image/cmxg8gjmz0003l2071j6hw7ja?i=0&download=1",
-      "path": "assets/source/generated/pflanzen/topf_kunststoff_gross_medien_master_v1.png"
+      "path": "assets/source/generated/pflanzen/gefaesse/topf_kunststoff_gross_medien_master_v1.png"
     },
     {
       "id": "pflanze_topf_stoff_klein_erde",
       "url": "https://nebulacafe.studio/api/image/cmxg8gr3q0005l207y8dbmp9s?i=0&download=1",
-      "path": "assets/source/generated/pflanzen/topf_stoff_klein_medien_master_v1.png"
+      "path": "assets/source/generated/pflanzen/gefaesse/topf_stoff_klein_medien_master_v1.png"
     },
     {
       "id": "pflanze_topf_stoff_klein_kokos",
       "url": "https://nebulacafe.studio/api/image/cmxg8gr3q0005l207y8dbmp9s?i=0&download=1",
-      "path": "assets/source/generated/pflanzen/topf_stoff_klein_medien_master_v1.png"
+      "path": "assets/source/generated/pflanzen/gefaesse/topf_stoff_klein_medien_master_v1.png"
     },
     {
       "id": "pflanze_topf_stoff_klein_tonkugeln",
       "url": "https://nebulacafe.studio/api/image/cmxg8gr3q0005l207y8dbmp9s?i=0&download=1",
-      "path": "assets/source/generated/pflanzen/topf_stoff_klein_medien_master_v1.png"
+      "path": "assets/source/generated/pflanzen/gefaesse/topf_stoff_klein_medien_master_v1.png"
     },
     {
       "id": "pflanze_topf_stoff_klein_perlit_erde",
       "url": "https://nebulacafe.studio/api/image/cmxg8gr3q0005l207y8dbmp9s?i=0&download=1",
-      "path": "assets/source/generated/pflanzen/topf_stoff_klein_medien_master_v1.png"
+      "path": "assets/source/generated/pflanzen/gefaesse/topf_stoff_klein_medien_master_v1.png"
     },
     {
       "id": "pflanze_topf_stoff_gross_erde",
       "url": "https://nebulacafe.studio/api/image/cmxg90gce000fl207zfeo5rea?i=0&download=1",
-      "path": "assets/source/generated/pflanzen/topf_stoff_gross_medien_master_v1.png"
+      "path": "assets/source/generated/pflanzen/gefaesse/topf_stoff_gross_medien_master_v1.png"
     },
     {
       "id": "pflanze_topf_stoff_gross_kokos",
       "url": "https://nebulacafe.studio/api/image/cmxg90gce000fl207zfeo5rea?i=0&download=1",
-      "path": "assets/source/generated/pflanzen/topf_stoff_gross_medien_master_v1.png"
+      "path": "assets/source/generated/pflanzen/gefaesse/topf_stoff_gross_medien_master_v1.png"
     },
     {
       "id": "pflanze_topf_stoff_gross_tonkugeln",
       "url": "https://nebulacafe.studio/api/image/cmxg90gce000fl207zfeo5rea?i=0&download=1",
-      "path": "assets/source/generated/pflanzen/topf_stoff_gross_medien_master_v1.png"
+      "path": "assets/source/generated/pflanzen/gefaesse/topf_stoff_gross_medien_master_v1.png"
     },
     {
       "id": "pflanze_topf_stoff_gross_perlit_erde",
       "url": "https://nebulacafe.studio/api/image/cmxg92wjm000hl207z3ieqwo0?i=0&download=1",
-      "path": "assets/source/generated/pflanzen/topf_stoff_gross_perlit_erde_single_v1.png"
+      "path": "assets/source/generated/pflanzen/gefaesse/topf_stoff_gross_perlit_erde_single_v1.png"
     }
   ],
   "processing": "assets/processing.json"

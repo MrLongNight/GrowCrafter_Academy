@@ -147,25 +147,25 @@ jobs:
             assets/ui/icons/
             assets/sprites/entsorgung/
             assets/source/generated/thermo_hygrometer_background_removal_test.png
-            assets/source/generated/equipment/led_lampe_shop.png
-            assets/sprites/equipment/equip_led_lampe_shop_final.png
-            assets/source/generated/equipment/led_lampe_ingame_off.png
-            assets/sprites/equipment/equip_led_lampe_ingame_off_final.png
-            assets/source/generated/equipment/led_lampe_ingame_on.png
-            assets/sprites/equipment/equip_led_lampe_ingame_on_final.png
-            assets/source/generated/equipment/abluftventilator_shop.png
-            assets/sprites/equipment/equip_abluftventilator_shop_final.png
-            assets/source/generated/equipment/aktivkohlefilter_shop.png
-            assets/sprites/equipment/equip_aktivkohlefilter_shop_final.png
-            assets/source/generated/equipment/umluftventilator_shop.png
-            assets/sprites/equipment/equip_umluftventilator_shop_final.png
-            assets/source/generated/equipment/umluftventilator_ingame_base.png
-            assets/sprites/equipment/equip_umluftventilator_ingame_base_final.png
+            assets/source/generated/equipment/led_lampe/led_lampe_shop.png
+            assets/sprites/equipment/led_lampe/equip_led_lampe_shop_final.png
+            assets/source/generated/equipment/led_lampe/led_lampe_ingame_off.png
+            assets/sprites/equipment/led_lampe/equip_led_lampe_ingame_off_final.png
+            assets/source/generated/equipment/led_lampe/led_lampe_ingame_on.png
+            assets/sprites/equipment/led_lampe/equip_led_lampe_ingame_on_final.png
+            assets/source/generated/equipment/abluftventilator/abluftventilator_shop.png
+            assets/sprites/equipment/abluftventilator/equip_abluftventilator_shop_final.png
+            assets/source/generated/equipment/aktivkohlefilter/aktivkohlefilter_shop.png
+            assets/sprites/equipment/aktivkohlefilter/equip_aktivkohlefilter_shop_final.png
+            assets/source/generated/equipment/umluftventilator/umluftventilator_shop.png
+            assets/sprites/equipment/umluftventilator/equip_umluftventilator_shop_final.png
+            assets/source/generated/equipment/umluftventilator/umluftventilator_ingame_base.png
+            assets/sprites/equipment/umluftventilator/equip_umluftventilator_ingame_base_final.png
             assets/sprites/equipment/umluftventilator/
-            assets/source/generated/equipment/flexschlauch_shop.png
-            assets/sprites/equipment/equip_flexschlauch_shop_final.png
-            assets/source/generated/equipment/flexschlauch_ingame.png
-            assets/sprites/equipment/equip_flexschlauch_ingame_final.png
+            assets/source/generated/equipment/flexschlauch/flexschlauch_shop.png
+            assets/sprites/equipment/flexschlauch/equip_flexschlauch_shop_final.png
+            assets/source/generated/equipment/flexschlauch/flexschlauch_ingame.png
+            assets/sprites/equipment/flexschlauch/equip_flexschlauch_ingame_final.png
           if-no-files-found: error
           retention-days: 14
       - name: Commit sources and cropped sprites directly to main

@@ -131,9 +131,9 @@ Ein Shop-Sprite darf für die In-Game-Ansicht wiederverwendet werden, wenn Persp
 
 - Quell-Master: `assets/source/generated/equipment/<product_id>/`
 - Freigegebene Laufzeit-Sprites: `assets/sprites/equipment/<product_id>/`
-- Statische Produkt-/Einbauansicht: `equip_<product_id>_shop.png` und `equip_<product_id>_ingame.png`
-- Schaltzustände: `equip_<product_id>_state_off.png`, `equip_<product_id>_state_on.png`
-- Animationsframes: `equip_<product_id>_anim_01.png` … `_08.png`
+- Statische Produkt-/Einbauansicht: `equip_<product_id>_shop_final.png` und `equip_<product_id>_ingame_final.png`
+- Schaltzustände: `equip_<product_id>_state_off_final.png`, `equip_<product_id>_state_on_final.png`
+- Animationsframes: `equip_<product_id>_anim_01_final.png` … `_08.png`
 - `product_id` ist eindeutig, kleingeschrieben, ASCII, snake_case und bleibt stabil. Keine Dateinamen mit wechselnden Anzeigenamen, Preisen oder Hersteller-Marketingnamen.
 - Quelldateien und Laufzeitdateien bleiben getrennt. Nur einzeln freigestellte Laufzeitdateien mit _final.png werden importiert; Draft-Dateien tragen _draft.png und liegen ausschließlich unter assets/draft/.
 
