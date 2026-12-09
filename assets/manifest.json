@@ -162,17 +162,7 @@
       "notes": "Freigegebene montierte In-Game-Basisansicht des Umluftventilators. Alpha-QA geprüft; statisches Housing und Montageplatte bilden die Grundlage der Rotoranimation.",
       "role": "sprite",
       "sourceFile": "assets/source/generated/equipment/umluftventilator/umluftventilator_ingame_base.png",
-      "processing": "background_removed_then_cropped_and_normalized",
-      "derivedFiles": [
-        "assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_01_final.png",
-        "assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_02_final.png",
-        "assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_03_final.png",
-        "assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_04_final.png",
-        "assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_05_final.png",
-        "assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_06_final.png",
-        "assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_07_final.png",
-        "assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_08_final.png"
-      ]
+      "processing": "background_removed_then_cropped_and_normalized"
     },
     {
       "id": "equip_umluftventilator_anim_01",
