@@ -60,7 +60,7 @@ validates it before saving.
   `sim.accumulatorMicros: 0`. Existing and unknown fields are preserved.
 - **v3 → v4:** Converts plant JSON records into typed `PlantState` records, wraps legacy room equipment entries in typed `EquipmentItemState` values, and adds a baseline `RoomEnvironment` (22 °C / 55 % relative humidity). Existing plant fields are preserved; missing fields receive explicit migration defaults.
 - **v4 → v5:** Adds `substrateType` to each plant record. Existing saves default to `light`; new plants may persist `preFertilized`. Unknown plant fields remain preserved.
-- **v5 → v6:** Adds `slotIndex` to each plant record. Existing plants receive their stable list index as their slot; new plants persist the explicitly selected slot.
+- **v5 → v6:** Adds `slotIndex` and `careStats.stageStartedAtSeconds` to each plant record. Existing plants receive their stable list index as their slot and use their saved age as the start of the current phase; new plants persist the explicitly selected slot and start the first phase at zero.
 - Frozen v1, v2, v3, v4 and v5 examples are stored in `test/fixtures/save/` and covered by migration tests.
 
 ## Immutability
