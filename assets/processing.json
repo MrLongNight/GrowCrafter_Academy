@@ -294,8 +294,8 @@
       "id": "gegenstaende_master_sheet",
       "source": "assets/source/generated/gegenstaende/master_sheet.png",
       "mode": "grid",
-      "rows": 1,
-      "columns": 4,
+      "rows": 2,
+      "columns": 2,
       "names": [
         "gegenstand_buch_lernen",
         "gegenstand_stern_voll",
@@ -308,14 +308,15 @@
       "trim": true,
       "background_removal": {
         "color": [
-          236,
-          19,
-          145
+          193,
+          83,
+          152
         ],
-        "chroma_tolerance": 0.08,
+        "chroma_tolerance": 0.02,
         "edge_tolerance": 0.22,
         "min_brightness": 35
-      }
+      },
+      "cell_inset": 28
     }
   ]
 }
