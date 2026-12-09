@@ -46,7 +46,7 @@ void main() {
   test('rejects a catalogue without selectable MVP strains', () {
     expect(
       () => SimBalanceHarness.run(
-        catalog: StrainCatalog(const []),
+        catalog: StrainCatalog([]),
         seedCount: 1,
         strategies: [BalanceStrategy.perfect],
       ),
