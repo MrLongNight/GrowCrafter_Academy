@@ -66,10 +66,17 @@ final class PlantSimulation {
       humidity: climate.relativeHumidityPercent,
       lightFactor: lightFactor,
     );
+    final stressTolerance = _phenotypeValue(
+      plant,
+      'stressTolerance',
+      strain.stressTolerance,
+    );
+    final adjustedStressPressure =
+        stressPressure * (1 - stressTolerance * 0.35);
     final stress =
         (plant.stress +
-                stressPressure * plantStressGainPerMinute -
-                (stressPressure == 0 ? plantStressRecoveryPerMinute : 0))
+                adjustedStressPressure * plantStressGainPerMinute -
+                (adjustedStressPressure == 0 ? plantStressRecoveryPerMinute : 0))
             .clamp(0, 100)
             .toDouble();
     final rootDamage = moisture > 88
@@ -80,6 +87,11 @@ final class PlantSimulation {
       stage: plant.stage,
       strain: strain,
       climate: climate,
+      susceptibilityOverride: _phenotypeValue(
+        plant,
+        'moldSusceptibility',
+        strain.moldSusceptibility,
+      ),
     );
     final moldDetected = rng.chance(moldProbability);
     final health = moldDetected
@@ -98,7 +110,11 @@ final class PlantSimulation {
       lightFactor: lightFactor,
       health: health,
     );
-    final size = plant.size + plantMaximumGrowthPerMinute * growthConditions;
+    final size = plant.size +
+        plantMaximumGrowthPerMinute *
+            growthConditions *
+            _phenotypeValue(plant, 'yieldFactor', 1) *
+            _phenotypeValue(plant, 'heightFactor', 1);
     final stageCareStats =
         plant.stage == PlantStage.flowering &&
             plant.careStats['floweringStartedAtSeconds'] is! int
@@ -270,4 +286,11 @@ Map<String, Object?> _updatedCareStats(
   final existing = current[stage.name];
   final seconds = existing is int ? existing : 0;
   return {...current, stage.name: seconds + (optimal ? 60 : 0)};
+}
+
+double _phenotypeValue(PlantState plant, String key, double fallback) {
+  final value = plant.phenotype[key];
+  return value is num && value.toDouble().isFinite && value > 0
+      ? value.toDouble()
+      : fallback;
 }
