@@ -71,29 +71,34 @@ Phase: **MVP** = M-Plan, **P2** = Features F1–F8, **P3** = Features F9–F16.
 | `wohnung_biotonne_zu`, `_offen` | Biotonne |
 | `wohnung_deko_<name>` | 4–6 Deko-Objekte (Sofa, Regal, Pflanze, Poster-Rahmen leer, Teppich) |
 
-### 4.3 Pflanzen (MVP, fertige Gefäß-Kombinationen)
+### 4.3 Pflanzen (MVP, vollständiger Lebenszyklus)
 
-**Verbindliche Grundregel:** Pflanzenkörper werden immer ohne Topf, Untersetzer, Substrat/Medium, Boden und Kontaktschatten erzeugt. Gefäße werden dagegen als fertige Einzel-Sprites erzeugt: vier leere Gefäße und für jeden Gefäßtyp alle vier Medien als direkt eingefüllte Kombination. Es gibt keine isolierten Medium-Textur-Sprites mehr.
+Verbindliche Ordner- und Namenskonvention: [`docs/ASSET_NAMING.md`](ASSET_NAMING.md). Der bisherige flache Pflanzenordner ist Altbestand; neue finale Grafiken werden nach Wachstum, Stecklingen, Zuständen, Gefäßen und Ernte getrennt abgelegt. Die atomare Migration der alten Pfade erfolgt erst, wenn der vollständige neue Satz vorliegt.
+
+**Grundregel:** Pflanzenkörper werden ohne Topf, Untersetzer, Substrat/Medium, Boden und Kontaktschatten erzeugt. Gefäße sind vollständig eigene Layer. Kein Schatten darf in Pflanzenkörpern, Gefäßen oder Ernte-Props eingebrannt sein.
 
 | Asset-Gruppe | Inhalt | Anzahl |
 |---|---|---:|
-| Samen und frühe Phasen | `pflanze_samen_gesund`, `pflanze_keimling_gesund`, `pflanze_saemling_gesund` | 3 |
-| Vegetatives Wachstum | `pflanze_veg1_gesund`, `pflanze_veg2_gesund`, `pflanze_veg3_gesund`, `pflanze_vorbluete_gesund` – vier Größen derselben Pflanze vom Jungpflanzenstadium bis unmittelbar vor Blüteeinleitung | 4 |
-| Blüte | `pflanze_bluete1_gesund`, `pflanze_bluete2_gesund`, `pflanze_bluete3_gesund` – Hauptstamm und getrennte tragende Seitentriebe bleiben sichtbar; einzelne Bud-/Cola-Strukturen sitzen direkt an den Triebspitzen | 3 |
-| Erntereife | `pflanze_erntereif_gesund` – reife, verdichtete Colas mit dezent bernsteinfarbenen Pistillen | 1 |
-| Vegetative Mangel-/Krankheitszustände | `pflanze_veg2_<zustand>` | 6 |
-| Blüte-Mangel-/Krankheitszustände | `pflanze_bluete2_<zustand>` | 6 |
-| Leere Gefäße | `pflanze_topf_kunststoff_klein`, `pflanze_topf_kunststoff_gross`, `pflanze_topf_stoff_klein`, `pflanze_topf_stoff_gross` | 4 |
-| Gefäße mit Medium | Je Gefäßtyp je eine fertige Variante mit `erde`, `kokos`, `tonkugeln`, `perlit_erde`; IDs nach Muster `pflanze_topf_<typ>_<medium>` | 16 |
-| Nachernte-Props | `ernte_trocknung_haengend`, `ernte_glas_leer`, `ernte_glas_voll`, `ernte_trockennetz_rahmen` | 4 |
+| Samen und frühe Phasen | Samen, Keimung, Keimling, Jungpflanze | 4 |
+| Vegetatives Wachstum | Früh, mittel, spät, Vorblüte | 4 |
+| Blüte | Früh, mittel, spät | 3 |
+| Erntereife | Voll entwickelte, reife Pflanze | 1 |
+| Stecklingsstart | Frisch geschnitten, in Bewurzelung, bewurzelt; danach Übergang in denselben Pflanzenzyklus | 3 |
+| Vegetative Mangel-/Krankheitszustände | Sechs Varianten derselben mittleren Vegetationsstufe | 6 |
+| Blüte-Mangel-/Krankheitszustände | Sechs Varianten derselben mittleren Blütestufe | 6 |
+| Leere Gefäße | Kunststoff/Stoff, jeweils klein/groß | 4 |
+| Gefäße mit Medium | Vier Gefäßtypen mit Erde, Kokos, Tonkugeln und Perlit-Erde | 16 |
+| Nachernte-Props | Hängende Trocknung, Trockennetz-Rahmen, leeres/volles Vorratsglas | 4 |
 
-**Zustände:** Für jede der beiden Referenzphasen `veg2` und `bluete2` gibt es dieselben sechs Zustände: `welk`, `ueberwaessert`, `mangel`, `brand`, `hitze`, `schimmel`. Alle Varianten werden aus dem passenden gesunden Sprite bearbeitet. Stamm, Seitenäste, Kamera, Größe und Basispunkt bleiben stabil; nur das definierte Symptom verändert sich. Bei Blüte-Zuständen bleiben die einzelnen Colas und Pistillen erhalten; nur Schimmel darf einzelne Bud-Oberflächen gezielt verändern.
+**Durchgängige Pflanzenidentität:** Die gesunden Wachstumsbilder werden als eine einzige zusammenhängende Entwicklungsreihe gestaltet. Der Basispunkt und die Kamera bleiben stabil. Wuchshöhe, Stängelstärke, Nodienabstände, Blattgröße, Blattfinger und Seitentriebe wachsen schrittweise mit. Eine spätere Stufe darf nicht plötzlich eine andere Grundform oder ein anderes Verhältnis von Hauptstamm zu Seitentrieben haben. Buds sind anatomisch erkennbare, kompakte Cannabis-Blütencluster aus Kelchen, feinen Pistillen und kleinen Zuckerblättern – keine Hopfen-Zapfen oder Getreideähren.
 
-**Botanik und Lesbarkeit:** Cannabis-Blätter sind handförmig/palmat mit schmalen, gezähnten Einzelblättchen. Der zentrale Hauptstamm muss vom Pflanzenansatz bis zur Spitze lesbar bleiben. Seitentriebe müssen getrennt sein und erkennbare Zwischenräume haben. Blütenstände müssen als einzelne längliche, dichte Bud-/Cola-Stränge direkt an Haupt- und Seitentrieben erkennbar sein. Keine roten Zierblüten und keine undifferenzierte runde Buschkrone.
+**Stecklinge:** Es werden nur drei zusätzliche Anfangsbilder erzeugt. Der bewurzelte Steckling wird optisch in dieselbe Jungpflanzen-/frühe Vegetationsstufe überführt; ein zweiter kompletter Lebenszyklus wird nicht angelegt.
 
-**Gefäß-Auswahl im Spiel:** Pro Gefäßtyp stehen das leere Gefäß und vier fertige Füllvarianten bereit. Die 16 Kombinationen decken Kunststoff/Stoff × klein/groß × Erde/Kokos/Tonkugeln/Perlit-Erde vollständig ab. Medium liegt sichtbar innerhalb des Topfrands; es gibt keine separate Medium-Fläche, kein Laufzeit-Clipping und keine nachträgliche Skalierung einzelner Texturen.
+**Zustände:** Zustandsbilder erhalten Stamm, Seitenäste, Kamera, Größe, Basispunkt und Außenkontur der gesunden Referenz. Nur das jeweilige Symptom ändert sich. Die Phasen-/Zustandsnamen folgen der nummerierten Namenskonvention, z. B. `pflanze_05_vegetativ_mittel_welk.png` und `pflanze_09_bluete_mittel_schimmel.png`.
 
-**Render-Reihenfolge:** ausgewähltes leeres oder gefülltes Gefäß-Sprite → Pflanzenkörper. Der Pflanzenkörper bleibt unabhängig und wird je nach Wachstumsphase skaliert. Alle Bestandteile verwenden dieselbe 3/4-Kameraperspektive und denselben Comic-Stil. Die vier vegetativen Stufen behalten einen gemeinsamen Basispunkt, damit das Wachstum im Spiel ohne Positionssprung animiert werden kann. Nur freigestellte RGBA-PNGs ohne Außenhintergrundschatten kommen in den Laufzeitordner.
+**Gefäße und Ernte:** Für vier Gefäßtypen werden je ein leeres und vier gefüllte Gefäße verwendet. Die gefüllten Medien bleiben innerhalb des Topfrands. Die Ernte-Props umfassen hängende Zweige, Trockennetz, leeres Glas und volles Glas; alle werden isoliert und schattenfrei erzeugt.
+
+**Qualitätstor:** Keine Laufzeit-PNG ohne visuelle Prüfung der gesamten Silhouette, Key-Farbe, Alpha-Kanten und Schattenfreiheit. Bei sichtbaren Schatten, Key-Farbhalos, beschädigten dunkelgrünen Konturen oder nicht passenden Wachstumsproportionen wird die Quelle verworfen; die Key-Schwellen werden nicht gelockert, um mangelhafte Motive zu erzwingen. Technische Verarbeitung und visuelle Freigabe bleiben getrennte Status.
 
 ### 4.4 Equipment und Shop-Items (MVP)
 

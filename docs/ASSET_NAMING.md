@@ -1,0 +1,130 @@
+# Pflanzen-Assets: verbindliche Ordner- und Namenskonvention
+
+Stand: 09.12.2026. Diese Konvention gilt für alle neuen Pflanzen-, Stecklings-, Gefäß- und Erntegrafiken.
+
+## Grundregeln
+
+- Dateinamen bestehen aus kleingeschriebenen ASCII-Begriffen, getrennt durch Unterstriche; Umlaute werden transliteriert (`ae`, `oe`, `ue`, `ss`).
+- PNG-Dateinamen enthalten mindestens drei semantische Bestandteile und erfüllen damit den Projekt-Guardrail.
+- Keine wechselnden Sprachmischungen, Abkürzungen wie `veg1` oder unklare Variantenbezeichnungen wie `refine_v1` in Laufzeitnamen.
+- Die Wachstumsnummer ist eine feste Sortiernummer im Lebenszyklus und wird nicht bei jedem neuen Export neu vergeben.
+- `gesund` kennzeichnet nur den symptomfreien Basiszustand. Zustände stehen immer am Ende des Namens.
+- Versionsnummern gehören ausschließlich an Quell-Master (`_master_v02`), niemals an Laufzeit-Sprites.
+- Quellen und Laufzeit-Sprites liegen strikt getrennt. Nur freigestellte 512×512-RGBA-Dateien gelangen in `assets/sprites/`.
+- Dateien werden erst dann in die aktiven Ordner übernommen, wenn Kontur, Transparenz, Maßstab und Schattenfreiheit visuell geprüft und die GitHub-Action erfolgreich war.
+
+## Ziel-Ordnerstruktur
+
+```text
+assets/
+  source/generated/pflanzen/
+    wachstum/
+    stecklinge/
+    zustaende/
+      vegetativ/
+      bluete/
+    gefaesse/
+    ernte/
+  sprites/pflanzen/
+    wachstum/
+    stecklinge/
+    zustaende/
+      vegetativ/
+      bluete/
+    gefaesse/
+    ernte/
+```
+
+Die Quellordner enthalten ausschließlich unveränderte Generierungs-Master und Referenzquellen. Die Sprite-Ordner enthalten ausschließlich daraus abgeleitete, normalisierte Laufzeit-PNGs. Kontaktbögen und QA-Berichte gehören in GitHub-Action-Artefakte, nicht zwischen die Laufzeit-Sprites.
+
+## Pflanzen-Lebenszyklus
+
+Alle Stufen zeigen dieselbe Pflanzenidentität mit gemeinsamem Basispunkt und gleicher Kamera. Die Stufen steigen optisch und botanisch schrittweise an; Stammstärke, Internodien, Nodien, Blattgröße und Seitenäste entwickeln sich kontinuierlich.
+
+| Reihenfolge | Phase | Laufzeit-Dateiname |
+|---:|---|---|
+| 00 | Samen | `pflanze_00_samen_gesund.png` |
+| 01 | Keimung | `pflanze_01_keimung_gesund.png` |
+| 02 | Keimling | `pflanze_02_keimling_gesund.png` |
+| 03 | Jungpflanze | `pflanze_03_jungpflanze_gesund.png` |
+| 04 | Vegetation früh | `pflanze_04_vegetativ_frueh_gesund.png` |
+| 05 | Vegetation mittel | `pflanze_05_vegetativ_mittel_gesund.png` |
+| 06 | Vegetation spät | `pflanze_06_vegetativ_spaet_gesund.png` |
+| 07 | Vorblüte | `pflanze_07_vorbluete_gesund.png` |
+| 08 | Blüte früh | `pflanze_08_bluete_frueh_gesund.png` |
+| 09 | Blüte mittel | `pflanze_09_bluete_mittel_gesund.png` |
+| 10 | Blüte spät | `pflanze_10_bluete_spaet_gesund.png` |
+| 11 | Erntereif | `pflanze_11_erntereif_gesund.png` |
+
+Pfad aller Basisphasen: `assets/sprites/pflanzen/wachstum/`. Die korrespondierenden Master-Dateien liegen in `assets/source/generated/pflanzen/wachstum/`, zum Beispiel `pflanzen_wachstum_master_v02.png`.
+
+## Stecklings-Start
+
+Der Stecklingsweg ergänzt nur die frühen Phasen und mündet anschließend in denselben Lebenszyklus ab der Jungpflanzen-/frühen Vegetationsphase. Es wird kein zweiter vollständiger Zyklus angelegt.
+
+| Reihenfolge | Stecklingszustand | Laufzeit-Dateiname |
+|---:|---|---|
+| 00 | Frisch geschnittener Steckling | `pflanze_steckling_00_frisch_geschnitten.png` |
+| 01 | Steckling in Bewurzelung | `pflanze_steckling_01_in_bewurzelung.png` |
+| 02 | Bewurzelter Steckling | `pflanze_steckling_02_bewurzelt.png` |
+
+Pfad: `assets/sprites/pflanzen/stecklinge/`; Quell-Master: `assets/source/generated/pflanzen/stecklinge/pflanzen_stecklinge_master_v01.png`.
+
+## Zustände und Schäden
+
+Zustandsbilder erhalten den gesunden Referenzkörper exakt in Kamera, Größe, Position, Stamm-/Astverlauf und Außenkontur. Nur das definierte Symptom wird verändert. Das Muster lautet:
+
+`pflanze_<stufennummer>_<phase>_<zustand>.png`
+
+Beispiele:
+- `pflanze_05_vegetativ_mittel_welk.png`
+- `pflanze_05_vegetativ_mittel_mangel.png`
+- `pflanze_09_bluete_mittel_schimmel.png`
+
+Vegetative Zustände liegen in `assets/sprites/pflanzen/zustaende/vegetativ/`, Blütezustände in `assets/sprites/pflanzen/zustaende/bluete/`. Die entsprechenden Quell-Master liegen unter den gleichnamigen Unterordnern von `assets/source/generated/pflanzen/zustaende/`.
+
+## Gefäße und Medien
+
+Pflanzenkörper bleiben topf- und substratfrei. Gefäße werden als eigene vollständige Layer geführt. Das Muster lautet:
+
+`topf_<material>_<groesse>_<medium-oder-leer>.png`
+
+Beispiele:
+- `topf_kunststoff_klein_leer.png`
+- `topf_stoff_gross_leer.png`
+- `topf_stoff_gross_perlit_erde.png`
+
+Pfad: `assets/sprites/pflanzen/gefaesse/`; Quell-Master: `assets/source/generated/pflanzen/gefaesse/pflanzen_gefaesse_master_v02.png`.
+
+## Ernte und Nachernte-Props
+
+| Motiv | Laufzeit-Dateiname |
+|---|---|
+| Hängende Trocknung | `ernte_trocknung_haengend.png` |
+| Trockennetz-Rahmen | `ernte_trockennetz_rahmen.png` |
+| Leeres Vorratsglas | `ernte_vorratsglas_leer.png` |
+| Volles Vorratsglas | `ernte_vorratsglas_voll.png` |
+
+Pfad: `assets/sprites/pflanzen/ernte/`; Quell-Master: `assets/source/generated/pflanzen/ernte/pflanzen_ernte_master_v02.png`.
+
+## Qualitätsregeln für Pflanzenbilder
+
+1. Kein Boden, keine Plattform, kein Bodenschatten, kein Kontaktschatten und kein Objekt-/Außenschatten. Die Pflanze bzw. das Objekt muss vollständig isoliert sein.
+2. Master-Hintergrund muss nach dem tatsächlichen Rendern geprüft werden. Der im Prompt genannte RGB-Key ist kein Nachweis der realen Farbe.
+3. Keine automatische Lockerung der Chroma-Key-Schwellen, um einen fehlgeschlagenen Import zu erzwingen. Ein falscher oder unzuverlässiger Hintergrund-Key führt zur Zurückweisung der Quelle.
+4. Bei sichtbaren Schatten, Farbhalos oder zerstörten dunklen Blatt-/Stielkonturen wird das Motiv verworfen und neu erstellt.
+5. Cannabis-Blüten müssen als kompakte, unregelmäßige Calyx-/Pistillen-Cluster mit erkennbaren Zuckerblättern lesbar sein, nicht als Hopfen-Zapfen oder Getreideähren.
+6. Jedes neue Wachstumsbild wird gegen seine direkte Vor- und Nachstufe verglichen. Nodien, Internodien, Seitentriebe, Stängelstärke, Höhe und Blattform müssen zusammenpassen.
+
+## Migrationsregel für den aktuellen Altbestand
+
+Die vorhandenen Dateien im bisherigen flachen Ordner `assets/sprites/pflanzen/` sind Altbestand und keine freigegebene Vorlage für die Neugenerierung. Sie werden bei vollständiger Lieferung des neuen Satzes in einem atomaren Schritt in die oben definierten Unterordner verschoben bzw. ersetzt. Dabei werden Manifest, `assets/processing.json`, Dokumentation und alle Code-/Konfigurationsreferenzen gemeinsam aktualisiert. Bis dahin werden bestehende Pfade nicht halbseitig umbenannt.
+
+## Quell-Master-Benennung
+
+- `pflanzen_wachstum_master_v02.png`
+- `pflanzen_stecklinge_master_v01.png`
+- `pflanzen_zustand_vegetativ_master_v01.png`
+- `pflanzen_zustand_bluete_master_v01.png`
+- `pflanzen_gefaesse_master_v02.png`
+- `pflanzen_ernte_master_v02.png`

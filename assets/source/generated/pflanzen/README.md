@@ -1,18 +1,15 @@
 # Pflanzen-Master
 
-Hier liegen unveränderte PNG-Originale der generierten Pflanzen- und Gefäß-Master.
+Verbindliche Zielstruktur und Namenskonvention: [docs/ASSET_NAMING.md](../../../../docs/ASSET_NAMING.md).
 
-- Pflanzenkörper-Master bleiben ohne Topf, Medium, Boden und Kontaktschatten.
-- Gefäß-Master zeigen dagegen fertige Gefäße mit bereits eingefülltem Medium: Kunststoff/Stoff, klein/groß, jeweils Erde, Kokos, Tonkugeln und Perlit-Erde.
-- Für jeden Gefäßtyp bleiben zusätzlich die vier separat verfügbaren leeren Gefäße erhalten.
-- Einzelne Medium-Swatches werden nicht mehr erzeugt oder importiert.
-- Die Quell-PNGs bleiben unverändert, damit Rastergrenzen und Laufzeit-Sprites reproduzierbar neu ausgeschnitten werden können.
-- Die CI-Pipeline muss zuerst den tatsächlich gerenderten Hintergrund prüfen. Ein im Prompt gewünschter RGB-Wert ist kein Nachweis der realen Bildfarbe.
-- Freistellung und Kantentest müssen in GitHub Actions erfolgreich sein.
-- Freigegebene Laufzeit-Sprites liegen in `assets/sprites/pflanzen/`; Quell-Master bleiben hier.
+Dieser Quellordner enthält ausschließlich unveränderte Generierungs-Master und Referenzbilder. Neue Quellen werden nach Themen getrennt abgelegt:
 
-## Pflanzenzyklus v2 – im Aufbau (09.12.2026)
+- `wachstum/`: zusammenhängende Pflanzen-Lebenszyklus-Master.
+- `stecklinge/`: nur die drei zusätzlichen Stecklings-Startstufen.
+- `zustaende/vegetativ/` und `zustaende/bluete/`: Referenzen für Symptomvarianten.
+- `gefaesse/`: leere und vollständig gefüllte Gefäße.
+- `ernte/`: hängende Trocknung, Trockennetz, Vorratsgläser.
 
-Vier neue Einzelbild-Master für die aufeinanderfolgenden Stadien frühe Vegetation, mittlere Vegetation, späte Vegetation/Vorblüte und frühe Blüte liegen in diesem Ordner als separate Quellen. Sie werden in `assets/sprites/pflanzen/v2/` freigestellt und normiert. Diese v2-Ausgaben bleiben zunächst isolierte Prüfassets; die alten Spielpfade werden erst umgestellt, wenn die komplette Samen-/Keimlings-/Sämlings-, Vegetations-, Blüte- und Stecklingsreihe samt Ernte-Props konsistent vorliegt und die CI-QA bestanden ist.
+Quellen bleiben unverändert. Freistellung, Zuschnitt, 512×512-Normalisierung und Alpha-QA erfolgen ausschließlich über die GitHub-Actions-Pipeline. Ein Key-Farbwert wird aus dem tatsächlich gerenderten Bild abgeleitet bzw. im CI geprüft; der Promptwert allein genügt nicht.
 
-Die neue Bildreihe nutzt einen einheitlichen, randlosen blauen Key-Hintergrund (RGB 64,139,184). Die CI muss Rest-Key-Pixel und beschädigte grüne Konturen weiterhin strikt zurückweisen.
+Die bisher flach abgelegten Masterdateien sind Altbestand und werden zusammen mit den Laufzeit-Sprites migriert, sobald der vollständige neue Bildsatz erstellt und visuell geprüft wurde. Verworfene Generierungsversuche kommen nicht in Downloadliste, Verarbeitungsregeln oder Manifest.
