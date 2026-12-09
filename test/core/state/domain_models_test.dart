@@ -178,26 +178,27 @@ void main() {
   test(
     'GameState exposes typed domains and copies without JSON round-trips',
     () {
-    final original = GameState.initial(
+      final original = GameState.initial(
       nowUtc: DateTime.utc(2026, 12, 9),
       rng: SeededRng(42),
     );
-    final changed = original.copyWith(
+      final changed = original.copyWith(
       wallet: original.wallet.copyWith(coins: 725),
       settings: original.settings.copyWith(language: 'en'),
       room: original.room.copyWith(plantSlots: 2),
     );
 
-    expect(changed.settings, isA<GameSettings>());
-    expect(changed.wallet, isA<Wallet>());
-    expect(changed.time, isA<TimeState>());
-    expect(changed.player, isA<PlayerState>());
-    expect(changed.unlocks, isA<UnlockState>());
-    expect(changed.room, isA<RoomState>());
-    expect(changed.wallet.coins, 725);
-    expect(changed.settings.language, 'en');
-    expect(changed.room.plantSlots, 2);
-    expect(original.wallet.coins, 500);
-    expect(GameState.fromJson(changed.toJson()).toJson(), changed.toJson());
-  });
+      expect(changed.settings, isA<GameSettings>());
+      expect(changed.wallet, isA<Wallet>());
+      expect(changed.time, isA<TimeState>());
+      expect(changed.player, isA<PlayerState>());
+      expect(changed.unlocks, isA<UnlockState>());
+      expect(changed.room, isA<RoomState>());
+      expect(changed.wallet.coins, 725);
+      expect(changed.settings.language, 'en');
+      expect(changed.room.plantSlots, 2);
+      expect(original.wallet.coins, 500);
+      expect(GameState.fromJson(changed.toJson()).toJson(), changed.toJson());
+    },
+  );
 }
