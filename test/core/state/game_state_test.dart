@@ -173,6 +173,24 @@ void main() {
       expect(state.wallet.coins, 500);
     });
 
+    test('migrates the frozen v3 fixture to typed schema v4', () async {
+      final fixture = await File('test/fixtures/save/v3.json').readAsString();
+      final source = jsonDecode(fixture) as Map<String, Object?>;
+
+      final state = GameState.fromJson(source);
+
+      expect(state.schemaVersion, 4);
+      expect(state.plants, hasLength(1));
+      expect(state.plants.single.id, 'plant-old');
+      expect(state.plants.single.strainId, 'legacy_unknown');
+      expect(state.plants.single.stage.name, 'seedling');
+      expect(state.plants.single.health, 100);
+      expect(state.room.equipment.items['lamp']?.tier, 'basic');
+      expect(state.room.equipment.items['lamp']?.attributes['enabled'], true);
+      expect(state.room.environment.temperatureCelsius, 22);
+      expect(state.room.environment.relativeHumidityPercent, 55);
+    });
+
     test('rejects a save created by a newer app version', () {
       expect(
         () => SaveMigrator.migrate(<String, Object?>{'schemaVersion': 99}),
