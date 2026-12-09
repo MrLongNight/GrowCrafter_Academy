@@ -11,10 +11,10 @@ Dieser Tracker wird anhand des aktuellen GitHub-Repositories und des Asset-Manif
 | Laufzeit-PNGs in `assets/sprites/**` und `assets/ui/**` | **102** |
 | Laufzeit-Fortschritt gegen bisherigen Richtwert von ca. 140 | **72.9 %** |
 | Quell-/Master-PNGs in `assets/source/generated/**` | **47** |
-| Manifest-Einträge | **161** |
-| Manifest-Einträge mit aktueller Datei im Repo | **161 / 161** |
+| Manifest-Einträge | **181** |
+| Manifest-Einträge mit aktueller Datei im Repo | **181 / 181** |
 | Visuell final freigegeben | **0** |
-| Sichtprüfung offen (`draft`) | **161** |
+| Sichtprüfung offen (`draft`) | **181** |
 
 ## Laufzeit-Assets nach Kategorie
 
@@ -46,9 +46,9 @@ Dieser Tracker wird anhand des aktuellen GitHub-Repositories und des Asset-Manif
 | Fertige Gefäße mit Medium | **16** – alle vier Gefäßtypen jeweils mit Erde, Kokos, Tonkugeln und Perlit-Erde |
 | Nachernte-Props | **4** – Trocknung, leeres/volles Glas, Trockennetz-Rahmen |
 
-**Gefäß-Aufbau:** Pflanzenkörper bleiben vollständig topf- und mediumfrei. Für die Gefäße gibt es vier leere Varianten sowie 16 fertige Gefäß-mit-Medium-Sprites (Kunststoff/Stoff × klein/groß × vier Medien). Im Spiel wird genau ein leeres oder gefülltes Gefäß-Sprite gewählt; das Medium wird nicht als separates Layer gerendert. Die früheren vier isolierten Medium-Sprites und ihr Master-Sheet wurden aus Repo und Manifest gelöscht. Keine Archivkopien dieser verworfenen Laufzeit-Assets.
+**Gefäß-Aufbau:** Pflanzenkörper bleiben vollständig topf- und mediumfrei. Für die Gefäße gibt es vier leere Varianten sowie 16 fertige Gefäß-mit-Medium-Sprites (Kunststoff/Stoff × klein/groß × vier Medien). Im Spiel wird genau ein leeres oder gefülltes Gefäß-Sprite gewählt; das Medium wird nicht als separates Layer gerendert. Die vier früheren isolierten Medium-Sprites und ihr Master-Sheet wurden aus der Git-Historie in assets/draft/legacy/medium/ wiederhergestellt. Sie bleiben Draft-Altlasten und werden nicht als separate Laufzeit-Layer verwendet.
 
-**Charakter-Spike:** Das am 09.12. erzeugte Paper-Doll-Set wurde wegen des beanstandeten Stil-Mismatches vollständig aus Repo und Manifest entfernt. Es gibt derzeit keine Charakter-Sprites im Laufzeitordner; neue Charaktergenerierung muss zuerst exakt an die bestehenden Adult-Comic-Referenzen angepasst werden.
+**Charakter-Spike:** Das verworfene Paper-Doll-Set (14 Körperteile plus Master-Sheet) wurde aus der Git-Historie in assets/draft/legacy/characters/ wiederhergestellt. Es gibt weiterhin keine Charakter-Sprites im Laufzeitordner; neue Charaktergenerierung muss zuerst exakt an die bestehenden Adult-Comic-Referenzen angepasst werden.
 
 **Wichtig:** Alle **157** Manifest-Einträge stehen weiterhin auf `draft`. Die technischen Importe und Kontaktbogen-Kontrollen ersetzen nicht die abschließende Sichtfreigabe durch den Projektverantwortlichen.
 
