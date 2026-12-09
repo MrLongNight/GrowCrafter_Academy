@@ -37,7 +37,7 @@ class TransparencyPreservationTests(unittest.TestCase):
     def test_magenta_key_can_remove_enclosed_background_holes_when_enabled(self):
         image=Image.new("RGB",(40,40),(45,120,70))
         ImageDraw.Draw(image).rectangle((12,12,27,27),fill=(193,83,152))
-        options={"color":[193,83,152],"chroma_tolerance":0.02,"edge_tolerance":0.22,"min_brightness":35}
+        options={"color":[193,83,152],"chroma_tolerance":0.02,"edge_tolerance":0.22,"min_brightness":35,"require_background_at_border":False}
         default_result=remove_magenta_background(image,options)
         self.assertEqual(default_result.getpixel((20,20))[3],255)
         options["remove_interior_key"]=True
