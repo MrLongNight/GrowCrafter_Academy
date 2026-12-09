@@ -244,6 +244,20 @@ class ChromaKeyTests(unittest.TestCase):
         self.assertEqual(result.getpixel((32, 20))[3], 255)
         self.assertEqual(result.getpixel((32, 33))[3], 255)
 
+    def test_border_estimator_chooses_dominant_backdrop_not_mixed_channel_median(self):
+        image = Image.new("RGB", (100, 60), (246, 28, 173))
+        draw = ImageDraw.Draw(image)
+        # A substantial secondary pink object touches the perimeter band.
+        draw.rectangle((0, 0, 11, 59), fill=(195, 79, 132))
+        draw.rectangle((35, 18, 65, 42), fill=(55, 60, 65))
+
+        from process import _estimate_border_color
+        key = _estimate_border_color(image)
+
+        self.assertGreater(key[0], 230)
+        self.assertLess(key[1], 40)
+        self.assertGreater(key[2], 160)
+
     def test_auto_border_key_removes_actual_rendered_magenta_not_prompt_hex(self):
         image = Image.new("RGB", (48, 32), (246, 28, 173))
         draw = ImageDraw.Draw(image)
