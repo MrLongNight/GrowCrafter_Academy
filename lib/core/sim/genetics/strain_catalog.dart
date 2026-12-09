@@ -1,3 +1,4 @@
+// Catalog factories are grouped with their validation and lookup methods.
 // ignore_for_file: sort_constructors_first
 
 import 'dart:convert';
