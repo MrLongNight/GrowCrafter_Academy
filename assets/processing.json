@@ -2024,7 +2024,7 @@
     },
     {
       "id": "pflanze_topf_stoff_gross_perlit_erde",
-      "source": "assets/source/generated/pflanzen/topf_stoff_gross_medien_master_v1.png",
+      "source": "assets/source/generated/pflanzen/topf_stoff_gross_perlit_erde_single_v1.png",
       "mode": "single",
       "crop_box": [
         541,
@@ -2038,18 +2038,21 @@
       "trim": true,
       "background_removal": {
         "color": [
-          218,
-          69,
-          158
+          255,
+          0,
+          255
         ],
+        "auto_color_from_border": true,
+        "auto_chroma_tolerance": 0.12,
         "chroma_tolerance": 0.06,
-        "edge_tolerance": 0.1,
+        "edge_tolerance": 0.22,
         "min_brightness": 35,
         "min_removed_fraction": 0.1,
         "residual_chroma_tolerance": 0.08,
         "max_residual_edge_fraction": 0.025,
         "remove_interior_key": true
-      }
+      },
+      "content_scale": 1
     }
   ]
 }

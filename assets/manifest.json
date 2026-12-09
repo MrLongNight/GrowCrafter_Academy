@@ -2192,16 +2192,31 @@
       "id": "pflanze_topf_stoff_gross_perlit_erde",
       "phase": "MVP",
       "status": "draft",
-      "promptId": "cmxg8gxi60007l207aww0k58i",
+      "promptId": "cmxg92wjm000hl207z3ieqwo0",
       "source": "game_asset_studio",
       "date": "2026-12-09",
-      "sourceId": "topf_stoff_gross_medien_master_v1",
+      "sourceId": "topf_stoff_gross_perlit_erde_single_v1",
       "transferStatus": "in_repo",
       "file": "assets/sprites/pflanzen/pflanze_topf_stoff_gross_perlit_erde.png",
-      "notes": "Extracted from master sheet topf_stoff_gross_medien_master_v1; pending visual QA.",
-      "sourceFile": "assets/source/generated/pflanzen/topf_stoff_gross_medien_master_v1.png",
+      "notes": "Single-image replacement of the large fabric pot with perlite-soil; white granules restricted to the inner medium, outer fabric kept clean. Draft pending visual QA.",
+      "sourceFile": "assets/source/generated/pflanzen/topf_stoff_gross_perlit_erde_single_v1.png",
       "role": "sprite",
-      "processing": "background_removed_then_cropped_and_normalized"
+      "processing": "background_removed_then_cropped_and_normalized",
+      "sourceUrl": "https://nebulacafe.studio/api/image/cmxg92wjm000hl207z3ieqwo0?i=0"
+    },
+    {
+      "id": "topf_stoff_gross_perlit_erde_single_v1",
+      "file": "assets/source/generated/pflanzen/topf_stoff_gross_perlit_erde_single_v1.png",
+      "sourceFile": "assets/source/generated/pflanzen/topf_stoff_gross_perlit_erde_single_v1.png",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxg92wjm000hl207z3ieqwo0",
+      "source": "game_asset_studio",
+      "date": "2026-12-09",
+      "sourceUrl": "https://nebulacafe.studio/api/image/cmxg92wjm000hl207z3ieqwo0?i=0",
+      "role": "source_single",
+      "transferStatus": "pending",
+      "notes": "Replacement master for the single large fabric pot with perlite soil. Replaces the flawed bottom-right source cell where granules spilled onto the fabric exterior. Draft pending visual QA."
     }
   ],
   "rejected": [
