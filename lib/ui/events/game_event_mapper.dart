@@ -59,6 +59,7 @@ String _localizeDeathCause(
       localizations.game_event_death_cause_nutrient_burn,
     PlantDeathCause.mold => localizations.game_event_death_cause_mold,
     PlantDeathCause.heat => localizations.game_event_death_cause_heat,
+    PlantDeathCause.cold => localizations.game_event_death_cause_cold,
     PlantDeathCause.other => localizations.game_event_death_cause_other,
   };
 }
