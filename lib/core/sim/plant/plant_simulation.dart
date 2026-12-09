@@ -73,6 +73,7 @@ final class PlantSimulation {
       humidity: climate.relativeHumidityPercent,
       lightFactor: lightFactor,
       lightOn: lightOn,
+      substratePh: plant.substratePh,
     );
     final stressTolerance = _phenotypeValue(
       plant,
@@ -128,6 +129,7 @@ final class PlantSimulation {
       lightFactor: lightFactor,
       health: health,
       stage: plant.stage,
+      substratePh: plant.substratePh,
     );
     final size = plant.size +
         plantMaximumGrowthPerMinute *
@@ -317,6 +319,7 @@ double _stressPressure({
   required double humidity,
   required double lightFactor,
   required bool lightOn,
+  required double substratePh,
 }) {
   var pressure = 0.0;
   if (moisture < plantLowMoistureStressPercent ||
@@ -335,6 +338,10 @@ double _stressPressure({
       humidity > plantHighHumidityStressPercent) {
     pressure += plantHumidityStressWeight;
   }
+  if (substratePh < plantLowSubstratePhStress ||
+      substratePh > plantHighSubstratePhStress) {
+    pressure += plantSubstratePhStressWeight;
+  }
   if ((lightOn && lightFactor < plantLowLightStressFactor) ||
       lightFactor > plantHighLightStressFactor) {
     pressure += plantLightStressWeight;
@@ -350,6 +357,7 @@ double _growthFactor({
   required double lightFactor,
   required double health,
   required PlantStage stage,
+  required double substratePh,
 }) {
   double closeness(double value, double center, double radius) =>
       (1 - (value - center).abs() / radius).clamp(0, 1).toDouble();
@@ -390,6 +398,11 @@ double _growthFactor({
     humidity,
     humidityTarget,
     plantHumidityGrowthTolerancePercent,
+  );
+  final substratePhFactor = closeness(
+    substratePh,
+    plantOptimalSubstratePh,
+    plantSubstratePhGrowthTolerance,
   );
   final light = lightFactor.clamp(0, 1).toDouble();
   final healthFactor = health / 100;
