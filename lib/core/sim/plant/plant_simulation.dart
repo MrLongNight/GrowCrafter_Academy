@@ -2,6 +2,7 @@ import 'package:growcrafter_academy/core/config/plant_config.dart';
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/events/game_event.dart';
 import 'package:growcrafter_academy/core/sim/climate/tent_climate.dart';
+import 'package:growcrafter_academy/core/sim/genetics/seed_germination.dart';
 import 'package:growcrafter_academy/core/sim/genetics/strain_def.dart';
 import 'package:growcrafter_academy/core/sim/plant/plant_health_rules.dart';
 import 'package:growcrafter_academy/core/sim/plant_state.dart';
@@ -94,7 +95,17 @@ final class PlantSimulation {
       ),
     );
     final moldDetected = rng.chance(moldProbability);
-    final health = moldDetected
+    final stageStartedAt = plant.careStats['stageStartedAtSeconds'];
+    final stageElapsed = age -
+        (stageStartedAt is int ? stageStartedAt : 0);
+    final germinationFailed = plant.stage == PlantStage.seed &&
+        stageElapsed >= plantSeedGerminationSeconds &&
+        !SeedGermination.attempt(
+          rng: rng,
+          temperatureCelsius: climate.temperatureCelsius,
+          moisturePercent: moisture,
+        ).germinated;
+    final health = moldDetected || germinationFailed
         ? 0.0
         : (plant.health -
                   (stress > 75 ? plantHealthDamagePerMinute : 0) +
@@ -109,29 +120,28 @@ final class PlantSimulation {
       humidity: climate.relativeHumidityPercent,
       lightFactor: lightFactor,
       health: health,
+      stage: plant.stage,
     );
     final size = plant.size +
         plantMaximumGrowthPerMinute *
             growthConditions *
             _phenotypeValue(plant, 'yieldFactor', 1) *
             _phenotypeValue(plant, 'heightFactor', 1);
-    final stageCareStats =
-        plant.stage == PlantStage.flowering &&
-            plant.careStats['floweringStartedAtSeconds'] is! int
-        ? {...plant.careStats, 'floweringStartedAtSeconds': plant.ageSimSeconds}
-        : plant.careStats;
-    final nextStage = _nextStage(
-      current: plant.stage,
-      ageSeconds: age,
-      strain: strain,
-      lightHoursPerDay: lightHoursPerDay,
-      careStats: stageCareStats,
-    );
+    final nextStage = germinationFailed
+        ? (stage: plant.stage, careStats: plant.careStats)
+        : _nextStage(
+            current: plant.stage,
+            ageSeconds: age,
+            strain: strain,
+            lightHoursPerDay: lightHoursPerDay,
+            careStats: plant.careStats,
+          );
     final careStats = _updatedCareStats(
-      stageCareStats,
+      plant.careStats,
       plant.stage,
       growthConditions >= 0.75,
     );
+    final nextCareStats = nextStage.careStats ?? careStats;
     final next = plant.copyWith(
       ageSimSeconds: age,
       size: size,
@@ -141,7 +151,7 @@ final class PlantSimulation {
       stress: stress,
       rootHealth: rootHealth,
       stage: nextStage.stage,
-      careStats: nextStage.careStats ?? careStats,
+      careStats: nextCareStats,
     );
     final events = <GameEvent>[];
     if (nextStage.stage != plant.stage) {
@@ -154,14 +164,26 @@ final class PlantSimulation {
     }
     if ((plant.health > 0 && health <= 0) ||
         (plant.rootHealth > 0 && rootHealth <= 0)) {
+      final factors = _contributingFactors(
+        moisture: moisture,
+        nutrients: nutrients,
+        temperature: climate.temperatureCelsius,
+        humidity: climate.relativeHumidityPercent,
+        lightFactor: lightFactor,
+        mold: moldDetected,
+        germinationFailed: germinationFailed,
+      );
       events.add(
         PlantDied(
-          cause: PlantHealthRules.deathCause(
-            mold: moldDetected,
-            rootHealth: rootHealth,
-            nutrients: plant.nutrients,
-            temperatureCelsius: climate.temperatureCelsius,
-          ),
+          cause: germinationFailed
+              ? PlantDeathCause.other
+              : PlantHealthRules.deathCause(
+                  mold: moldDetected,
+                  rootHealth: rootHealth,
+                  nutrients: plant.nutrients,
+                  temperatureCelsius: climate.temperatureCelsius,
+                ),
+          contributingFactors: factors,
         ),
       );
     }
@@ -176,58 +198,94 @@ final class PlantSimulation {
   required double lightHoursPerDay,
   required Map<String, Object?> careStats,
 }) {
-  final floweringStartedAt = careStats['floweringStartedAtSeconds'];
+  final rawStart = careStats['stageStartedAtSeconds'];
+  final stageStartedAt = rawStart is int ? rawStart : 0;
+  final stageAge = ageSeconds - stageStartedAt;
+
+  ({PlantStage stage, Map<String, Object?>? careStats}) transition(
+    PlantStage next,
+  ) => (
+    stage: next,
+    careStats: {
+      ...careStats,
+      'stageStartedAtSeconds': ageSeconds,
+    },
+  );
+
   switch (current) {
     case PlantStage.seed:
-      if (ageSeconds >= plantSeedGerminationSeconds) {
-        return (stage: PlantStage.germination, careStats: null);
+      if (stageAge >= plantSeedGerminationSeconds) {
+        return transition(PlantStage.germination);
       }
       break;
     case PlantStage.germination:
-      if (ageSeconds >= plantGerminationSeedlingSeconds) {
-        return (stage: PlantStage.seedling, careStats: null);
+      if (stageAge >= plantGerminationSeedlingSeconds) {
+        return transition(PlantStage.seedling);
       }
       break;
     case PlantStage.seedling:
-      if (ageSeconds >= plantSeedlingVegetativeSeconds) {
-        return (stage: PlantStage.vegetative, careStats: null);
+      if (stageAge >= plantSeedlingVegetativeSeconds) {
+        return transition(PlantStage.vegetative);
       }
       break;
     case PlantStage.vegetative:
-      if (strain.type == StrainType.auto && ageSeconds >= plantAutoFloweringAgeSeconds) {
-        return (
-          stage: PlantStage.flowering,
-          careStats: {...careStats, 'floweringStartedAtSeconds': ageSeconds},
-        );
+      if (strain.type == StrainType.auto &&
+          stageAge >= plantAutoFloweringAgeSeconds) {
+        return transition(PlantStage.flowering);
       }
-      if (ageSeconds >= strain.vegRecommendedDays * 86400) {
+      if (stageAge >= strain.vegRecommendedDays * 86400) {
         if (lightHoursPerDay <= plantPhotoperiodFloweringHours) {
-          return (
-            stage: PlantStage.flowering,
-            careStats: {...careStats, 'floweringStartedAtSeconds': ageSeconds},
-          );
+          return transition(PlantStage.flowering);
         }
-        return (stage: PlantStage.preflower, careStats: null);
+        return transition(PlantStage.preflower);
       }
       break;
     case PlantStage.preflower:
-      if (lightHoursPerDay <= 12) {
-        return (
-          stage: PlantStage.flowering,
-          careStats: {...careStats, 'floweringStartedAtSeconds': ageSeconds},
-        );
+      if (lightHoursPerDay <= plantPhotoperiodFloweringHours) {
+        return transition(PlantStage.flowering);
       }
       break;
     case PlantStage.flowering:
-      final start = floweringStartedAt is int ? floweringStartedAt : ageSeconds;
-      if (ageSeconds - start >= strain.floweringDays * 86400) {
-        return (stage: PlantStage.ripe, careStats: null);
+      if (stageAge >= strain.floweringDays * 86400) {
+        return transition(PlantStage.ripe);
       }
       break;
     case PlantStage.ripe:
       break;
   }
   return (stage: current, careStats: null);
+}
+
+List<String> _contributingFactors({
+  required double moisture,
+  required double nutrients,
+  required double temperature,
+  required double humidity,
+  required double lightFactor,
+  required bool mold,
+  required bool germinationFailed,
+}) {
+  final factors = <String>[];
+  if (germinationFailed) factors.add('germinationFailed');
+  if (mold) factors.add('moldPressure');
+  if (moisture < 25) factors.add('underwatering');
+  if (moisture > 88) factors.add('overwatering');
+  if (nutrients < 18) factors.add('nutrientDeficiency');
+  if (nutrients > 92) factors.add('nutrientBurn');
+  if (temperature < plantLowTemperatureStressCelsius) {
+    factors.add('coldStress');
+  }
+  if (temperature > plantHighTemperatureStressCelsius) {
+    factors.add('heatStress');
+  }
+  if (humidity < plantLowHumidityStressPercent) {
+    factors.add('lowHumidity');
+  }
+  if (humidity > plantHighHumidityStressPercent) {
+    factors.add('highHumidity');
+  }
+  if (lightFactor > 1.5) factors.add('lightTooClose');
+  return List<String>.unmodifiable(factors);
 }
 
 double _nutrientPhaseMultiplier(PlantStage stage) => switch (stage) {
