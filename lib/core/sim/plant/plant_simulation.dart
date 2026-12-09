@@ -84,15 +84,22 @@ final class PlantSimulation {
     );
     final size = plant.size +
         plantMaximumGrowthPerMinute * growthConditions;
+    final stageCareStats = plant.stage == PlantStage.flowering &&
+            plant.careStats['floweringStartedAtSeconds'] is! int
+        ? {
+            ...plant.careStats,
+            'floweringStartedAtSeconds': plant.ageSimSeconds,
+          }
+        : plant.careStats;
     final nextStage = _nextStage(
       current: plant.stage,
       ageSeconds: age,
       strain: strain,
       lightHoursPerDay: lightHoursPerDay,
-      careStats: plant.careStats,
+      careStats: stageCareStats,
     );
     final careStats = _updatedCareStats(
-      plant.careStats,
+      stageCareStats,
       plant.stage,
       growthConditions >= 0.75,
     );
@@ -116,7 +123,8 @@ final class PlantSimulation {
         ),
       );
     }
-    if (health <= 0 || rootHealth <= 0) {
+    if ((plant.health > 0 && health <= 0) ||
+        (plant.rootHealth > 0 && rootHealth <= 0)) {
       events.add(
         PlantDied(
           cause: rootHealth <= 0 ? PlantDeathCause.rootRot : PlantDeathCause.neglect,
