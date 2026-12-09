@@ -587,7 +587,7 @@
       "transferStatus": "in_repo",
       "role": "source_sheet",
       "sourceFile": "assets/source/generated/plant_growth_master_sheet_v2.png",
-      "processing": "explicit_cell_boxes_global_key_then_shared_scale",
+      "processing": "background_removed_then_cropped_and_normalized",
       "notes": "Five clean plant stage sprites extracted from five explicit panel interiors. Panel frames and floor shadows are excluded; interior and exterior RGB(193,83,152) chroma-key pixels removed. All five outputs are 512×512 RGBA with alpha. These cover keimling, saemling, veg1, veg2 and bluete2; the remaining five healthy phases are generated as separate individual sprites. Manual visual approval pending.",
       "derivedFiles": [
         "assets/sprites/pflanzen/pflanze_keimling_gesund.png",
