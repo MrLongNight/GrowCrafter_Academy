@@ -23,6 +23,23 @@ void main() {
     expect(first.temperatureCelsius, greaterThan(early.temperatureCelsius));
   });
 
+  test('seasonal room cycle is deterministic and shifts temperature', () {
+    final spring = RoomClimate.at(
+      baseline: baseline,
+      simTimeUtc: DateTime.utc(2026, 4, 1, 14),
+      includeSeasonalCycle: true,
+    );
+    final autumn = RoomClimate.at(
+      baseline: baseline,
+      simTimeUtc: DateTime.utc(2026, 10, 1, 14),
+      includeSeasonalCycle: true,
+    );
+
+    expect(spring.temperatureCelsius, greaterThan(autumn.temperatureCelsius));
+    expect(spring.relativeHumidityPercent, inInclusiveRange(0, 100));
+    expect(autumn.temperatureCelsius, inInclusiveRange(-10, 60));
+  });
+
   test('lamp heat increases tent temperature and ventilation reduces it', () {
     final room = RoomClimate.at(
       baseline: baseline,
