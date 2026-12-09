@@ -338,10 +338,65 @@
       "source": "game_asset_studio",
       "date": "2026-12-08",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxf4larl0003la08z3og46k9?i=0",
-      "transferStatus": "awaiting_pipeline",
+      "transferStatus": "in_repo",
       "role": "source_sheet",
       "sourceFile": "assets/source/generated/gegenstaende/master_sheet.png",
-      "notes": "4-cell 4x1 master sheet: learning book, filled star, empty star, clipboard. Style referenced from the existing GrowCrafter comic scene. Flat magenta chroma-key background; outer cast/drop/contact/ambient shadows explicitly excluded. Visual inspection pending."
+      "notes": "4-cell 4x1 master sheet: learning book, filled star, empty star, clipboard. Style referenced from the existing GrowCrafter comic scene. Flat magenta chroma-key background; outer cast/drop/contact/ambient shadows explicitly excluded. Visual inspection pending.",
+      "derivedFiles": [
+        "assets/sprites/gegenstaende/gegenstand_buch_lernen.png",
+        "assets/sprites/gegenstaende/gegenstand_stern_voll.png",
+        "assets/sprites/gegenstaende/gegenstand_stern_leer.png",
+        "assets/sprites/gegenstaende/gegenstand_klemmbrett.png"
+      ],
+      "processing": "background_removed_then_cropped_and_normalized"
+    },
+    {
+      "id": "gegenstand_buch_lernen",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxf4larl0003la08z3og46k9",
+      "source": "game_asset_studio",
+      "date": "2026-12-08",
+      "sourceId": "gegenstaende_master_sheet",
+      "transferStatus": "in_repo",
+      "file": "assets/sprites/gegenstaende/gegenstand_buch_lernen.png",
+      "notes": "Extracted from master sheet gegenstaende_master_sheet; pending visual QA."
+    },
+    {
+      "id": "gegenstand_stern_voll",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxf4larl0003la08z3og46k9",
+      "source": "game_asset_studio",
+      "date": "2026-12-08",
+      "sourceId": "gegenstaende_master_sheet",
+      "transferStatus": "in_repo",
+      "file": "assets/sprites/gegenstaende/gegenstand_stern_voll.png",
+      "notes": "Extracted from master sheet gegenstaende_master_sheet; pending visual QA."
+    },
+    {
+      "id": "gegenstand_stern_leer",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxf4larl0003la08z3og46k9",
+      "source": "game_asset_studio",
+      "date": "2026-12-08",
+      "sourceId": "gegenstaende_master_sheet",
+      "transferStatus": "in_repo",
+      "file": "assets/sprites/gegenstaende/gegenstand_stern_leer.png",
+      "notes": "Extracted from master sheet gegenstaende_master_sheet; pending visual QA."
+    },
+    {
+      "id": "gegenstand_klemmbrett",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxf4larl0003la08z3og46k9",
+      "source": "game_asset_studio",
+      "date": "2026-12-08",
+      "sourceId": "gegenstaende_master_sheet",
+      "transferStatus": "in_repo",
+      "file": "assets/sprites/gegenstaende/gegenstand_klemmbrett.png",
+      "notes": "Extracted from master sheet gegenstaende_master_sheet; pending visual QA."
     }
   ],
   "rejected": [
