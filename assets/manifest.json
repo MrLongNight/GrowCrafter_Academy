@@ -1660,13 +1660,13 @@
       "sourceFile": "assets/source/generated/pflanzen/pflanze_veg2_brand_refine_v1.png",
       "phase": "MVP",
       "status": "draft",
-      "promptId": "cmxg4ewsw000jjt07sk6aztgt",
+      "promptId": "cmxg4j8yc000pjt07pjhjrtl4",
       "source": "game_asset_studio",
       "date": "2026-12-09",
-      "sourceUrl": "https://nebulacafe.studio/api/image/cmxg4ewsw000jjt07sk6aztgt",
+      "sourceUrl": "https://nebulacafe.studio/api/image/cmxg4j8yc000pjt07pjhjrtl4",
       "role": "sprite",
       "transferStatus": "pending",
-      "notes": "Condition-only edit of pot-free veg2 reference: tan-brown crispy leaflet tips and margins; main foliage remains green and upright. Background processing uses a measured near-black key; alpha verification pending."
+      "notes": "Nutrient burn with tan-brown crispy leaflet tips. Refined replacement uses solid black background, not checkerboard. Background/alpha verification pending."
     },
     {
       "id": "pflanze_veg2_hitze",
@@ -1688,13 +1688,13 @@
       "sourceFile": "assets/source/generated/pflanzen/pflanze_veg2_schimmel_refine_v1.png",
       "phase": "MVP",
       "status": "draft",
-      "promptId": "cmxg4flq4000njt07xx19pbr1",
+      "promptId": "cmxg4jkmr000rjt073j7icfpd",
       "source": "game_asset_studio",
       "date": "2026-12-09",
-      "sourceUrl": "https://nebulacafe.studio/api/image/cmxg4flq4000njt07xx19pbr1",
+      "sourceUrl": "https://nebulacafe.studio/api/image/cmxg4jkmr000rjt073j7icfpd",
       "role": "sprite",
       "transferStatus": "pending",
-      "notes": "Condition-only edit of pot-free veg2 reference: localized grey-white powdery mildew on selected fan leaves; most foliage remains green. Background processing uses a measured near-black key; alpha verification pending."
+      "notes": "Localized grey-white powdery mildew on selected leaves. Refined replacement uses solid black background, not checkerboard. Background/alpha verification pending."
     }
   ],
   "rejected": [
