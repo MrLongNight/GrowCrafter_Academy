@@ -41,10 +41,30 @@ const double plantLightSubstrateInitialNutrients = 45;
 const double plantPreFertilizedSubstrateInitialNutrients = 75;
 
 /// Age in seconds at which an auto variety enters flowering.
-const int plantAutoFloweringAgeSeconds = 30 * 86400;
+const int plantAutoFloweringAgeSeconds = 14 * 86400;
 
 /// Maximum daily light hours that trigger photoperiod flowering.
 const double plantPhotoperiodFloweringHours = 12;
 
 /// Maximum number of plant slots in the MVP room.
 const int plantSlotCount = 3;
+
+/// Reference temperature targets by growth phase in degrees Celsius.
+const double plantGerminationTargetTemperatureCelsius = 24;
+const double plantSeedlingTargetTemperatureCelsius = 24;
+const double plantVegetativeTargetTemperatureCelsius = 25;
+const double plantFloweringTargetTemperatureCelsius = 23;
+
+/// Reference humidity targets by growth phase in percent.
+const double plantGerminationTargetHumidityPercent = 75;
+const double plantSeedlingTargetHumidityPercent = 68;
+const double plantVegetativeTargetHumidityPercent = 58;
+const double plantFloweringTargetHumidityPercent = 45;
+
+/// Temperature bounds that add environmental stress.
+const double plantLowTemperatureStressCelsius = 16;
+const double plantHighTemperatureStressCelsius = 30;
+
+/// Relative humidity bounds that add environmental stress.
+const double plantLowHumidityStressPercent = 25;
+const double plantHighHumidityStressPercent = 80;
