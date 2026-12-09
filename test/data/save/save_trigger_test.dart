@@ -25,7 +25,7 @@ final class FailOnceSaveWriter implements SaveWriter {
   Future<void> save(GameState state) async {
     if (_failNext) {
       _failNext = false;
-      throw FileSystemException('Temporary storage failure');
+      throw const FileSystemException('Temporary storage failure');
     }
     snapshots.add(state);
   }
@@ -111,16 +111,21 @@ void main() {
         debounceDuration: const Duration(milliseconds: 40),
       )..schedule(createState(30));
 
-      async.elapse(const Duration(milliseconds: 25));
-      trigger.schedule(createState(31));
-      async.elapse(const Duration(milliseconds: 14));
-      async.flushMicrotasks();
+      async
+        ..elapse(const Duration(milliseconds: 25));
+      trigger..schedule(createState(31));
+      async
+        ..elapse(const Duration(milliseconds: 14))
+        ..flushMicrotasks();
       expect(writer.snapshots, isEmpty);
 
-      async.elapse(const Duration(milliseconds: 1));
-      async.flushMicrotasks();
+      async
+        ..elapse(const Duration(milliseconds: 1))
+        ..flushMicrotasks();
       expect(writer.snapshots, hasLength(1));
       expect(writer.snapshots.single.toJson(), createState(31).toJson());
+      trigger.dispose();
+      async.flushMicrotasks();
     });
   });
 
@@ -162,15 +167,19 @@ void main() {
         onEvent: events.add,
       )..schedule(createState(42));
 
-      async.elapse(const Duration(milliseconds: 10));
-      async.flushMicrotasks();
+      async
+        ..elapse(const Duration(milliseconds: 10))
+        ..flushMicrotasks();
       expect(events, contains(isA<SaveFailed>()));
       expect(writer.snapshots, isEmpty);
 
-      async.elapse(const Duration(milliseconds: 10));
-      async.flushMicrotasks();
+      async
+        ..elapse(const Duration(milliseconds: 10))
+        ..flushMicrotasks();
       expect(writer.snapshots, hasLength(1));
       expect(writer.snapshots.single.toJson(), createState(42).toJson());
+      trigger.dispose();
+      async.flushMicrotasks();
     });
   });
 }
