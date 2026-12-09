@@ -58,6 +58,25 @@ class CoverageGateTest(unittest.TestCase):
         self.assertIn("Core line coverage: 18/20 (90.0%)", output)
         self.assertIn("Coverage gate passed.", output)
 
+    def test_imported_declaration_only_file_is_not_scored(self):
+        self.write_core_file("declarations.dart")
+        self.write_core_file("logic.dart")
+        self.write_report(
+            "SF:lib/core/declarations.dart",
+            "end_of_record",
+            "SF:lib/core/logic.dart",
+            *(f"DA:{line},1" for line in range(1, 11)),
+            "end_of_record",
+        )
+
+        passed, output = evaluate_coverage(self.core, self.report)
+
+        self.assertTrue(passed)
+        self.assertIn(
+            "lib/core/declarations.dart: N/A (imported; no executable lines)",
+            output,
+        )
+
     def test_per_file_threshold_fails_even_when_aggregate_is_high(self):
         self.write_core_file("weak.dart")
         self.write_core_file("strong.dart")
