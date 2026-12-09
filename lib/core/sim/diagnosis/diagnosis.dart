@@ -66,12 +66,17 @@ abstract final class Diagnosis {
         ),
       );
     }
-    if (plant.nutrients > diagnosisHighNutrientThreshold) {
+    if (plant.nutrients > diagnosisHighNutrientThreshold ||
+        climate.relativeHumidityPercent < diagnosisDryAirThresholdPercent) {
       findings.add(
-        const DiagnosisFinding(
+        DiagnosisFinding(
           symptom: PlantSymptom.crispyTips,
-          confidence: 0.78,
-          learnLinkId: 'plant-care-nutrient-burn',
+          confidence: plant.nutrients > diagnosisHighNutrientThreshold
+              ? 0.78
+              : 0.65,
+          learnLinkId: plant.nutrients > diagnosisHighNutrientThreshold
+              ? 'plant-care-nutrient-burn'
+              : 'plant-care-climate',
         ),
       );
     }
@@ -81,15 +86,6 @@ abstract final class Diagnosis {
           symptom: PlantSymptom.curledUp,
           confidence: 0.8,
           learnLinkId: 'plant-care-heat',
-        ),
-      );
-    }
-    if (climate.relativeHumidityPercent < diagnosisDryAirThresholdPercent) {
-      findings.add(
-        const DiagnosisFinding(
-          symptom: PlantSymptom.crispyTips,
-          confidence: 0.65,
-          learnLinkId: 'plant-care-climate',
         ),
       );
     }
