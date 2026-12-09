@@ -51,11 +51,10 @@ final class RoomClimate {
                 maximumClimateTemperatureCelsius,
               ),
       relativeHumidityPercent:
-          (baseline.relativeHumidityPercent + dailyHumidity)
-              .clamp(
-                minimumClimateHumidityPercent,
-                maximumClimateHumidityPercent,
-              ),
+          (baseline.relativeHumidityPercent + dailyHumidity).clamp(
+            minimumClimateHumidityPercent,
+            maximumClimateHumidityPercent,
+          ),
     );
   }
 }
