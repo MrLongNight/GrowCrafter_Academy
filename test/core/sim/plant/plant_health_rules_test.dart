@@ -17,10 +17,10 @@ void main() {
 
   TentClimate climate({required double humidity, required double airflow}) =>
       TentClimate(
-    temperatureCelsius: 24,
-    relativeHumidityPercent: humidity,
-    airExchangeEffectiveness: airflow,
-  );
+        temperatureCelsius: 24,
+        relativeHumidityPercent: humidity,
+        airExchangeEffectiveness: airflow,
+      );
 
   test('mold risk requires flowering, high humidity and poor air exchange', () {
     expect(
