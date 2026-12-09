@@ -58,8 +58,10 @@ final class Phenotype {
   factory Phenotype.fromJson(Map<String, Object?> json) {
     double read(String key, {double minimum = 0}) {
       final value = json[key];
-      if (value is! num || !value.toDouble().isFinite ||
-          value < minimum || (minimum == 0 && value > 1 && key.endsWith('Tolerance'))) {
+      if (value is! num ||
+          !value.toDouble().isFinite ||
+          value < minimum ||
+          (minimum == 0 && value > 1 && key.endsWith('Tolerance'))) {
         throw FormatException('Invalid phenotype.$key.');
       }
       return value.toDouble();
