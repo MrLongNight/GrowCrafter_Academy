@@ -49,7 +49,8 @@ final class GameSession extends Notifier<GameState?> {
   set currentState(GameState nextState) => state = nextState;
 
   /// Events queued for the UI to consume.
-  List<GameEvent> get pendingEvents => List<GameEvent>.unmodifiable(_pendingEvents);
+  List<GameEvent> get pendingEvents =>
+      List<GameEvent>.unmodifiable(_pendingEvents);
 
   /// Queues typed domain events for the UI to consume.
   set pendingEvents(List<GameEvent> events) => _pendingEvents.addAll(events);
