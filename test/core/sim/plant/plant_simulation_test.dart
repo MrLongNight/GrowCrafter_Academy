@@ -44,6 +44,8 @@ void main() {
     int age = 10 * 86400,
     double moisture = 60,
     double nutrients = 60,
+    double health = 100,
+    double stress = 0,
   }) => PlantState(
     id: 'plant-1',
     strainId: 'test_auto',
@@ -53,8 +55,8 @@ void main() {
     size: 1,
     moisture: moisture,
     nutrients: nutrients,
-    health: 100,
-    stress: 0,
+    health: health,
+    stress: stress,
     potSizeLiters: 10,
     careStats: const {},
   );
