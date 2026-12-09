@@ -196,6 +196,30 @@ void main() {
     expect(deathEvent?.contributingFactors, contains('overwatering'));
   });
 
+  test('substrate pH outside the target reduces growth and adds stress', () {
+    final normal = plant();
+    final alkaline = normal.copyWith(substratePh: 8);
+    final normalResult = PlantSimulation.advanceMinute(
+      plant: normal,
+      strain: strain,
+      climate: climate,
+      lightFactor: 1,
+      lightHoursPerDay: 18,
+      rng: SeededRng(18),
+    );
+    final alkalineResult = PlantSimulation.advanceMinute(
+      plant: alkaline,
+      strain: strain,
+      climate: climate,
+      lightFactor: 1,
+      lightHoursPerDay: 18,
+      rng: SeededRng(18),
+    );
+
+    expect(alkalineResult.plant.size, lessThan(normalResult.plant.size));
+    expect(alkalineResult.plant.stress, greaterThan(normalResult.plant.stress));
+  });
+
   test('healthy conditions slowly recover health and reduce stress', () {
     final stressed = plant().copyWith(health: 80, stress: 40);
     final result = PlantSimulation.advanceMinute(
