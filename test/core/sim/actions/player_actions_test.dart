@@ -1,0 +1,278 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:growcrafter_academy/core/jobs/job_def.dart';
+import 'package:growcrafter_academy/core/random/seeded_rng.dart';
+import 'package:growcrafter_academy/core/sim/actions/action_context.dart';
+import 'package:growcrafter_academy/core/sim/actions/action_result.dart';
+import 'package:growcrafter_academy/core/sim/actions/player_actions.dart';
+import 'package:growcrafter_academy/core/sim/equipment_setup.dart';
+import 'package:growcrafter_academy/core/sim/genetics/strain_catalog.dart';
+import 'package:growcrafter_academy/core/sim/plant_state.dart';
+import 'package:growcrafter_academy/core/state/game_state.dart';
+
+void main() {
+  final strain = StrainCatalog.fromJsonString(
+    File('assets/data/strains.json').readAsStringSync(),
+  ).availableForMvp.first;
+
+  final home = ActionContext(
+    realNowUtc: DateTime.utc(2026, 12, 9, 10),
+    utcOffset: Duration.zero,
+  );
+
+  GameState createState({
+    List<String> categories = const [],
+    List<String> equipmentTypes = const [],
+    List<PlantState> plants = const [],
+    List<Object?> inventory = const [],
+    String? jobId,
+  }) {
+    final initial = GameState.initial(
+      nowUtc: DateTime.utc(2026, 12, 9),
+      rng: SeededRng(42),
+    );
+    final equipment = EquipmentSetup(
+      items: {
+        for (final type in equipmentTypes)
+          type: EquipmentItemState(
+            id: type,
+            type: type,
+            tier: 'basic',
+          ),
+      },
+    );
+    return initial.copyWith(
+      player: initial.player.copyWith(jobId: jobId),
+      unlocks: initial.unlocks.copyWith(categories: categories),
+      room: initial.room.copyWith(tent: 'starter_tent', equipment: equipment),
+      plants: plants,
+      inventory: inventory,
+    );
+  }
+
+  PlantState plant({
+    String id = 'plant-1',
+    int slot = 0,
+    PlantStage stage = PlantStage.vegetative,
+    double moisture = 50,
+    double nutrients = 45,
+    double health = 100,
+  }) => PlantState(
+    id: id,
+    strainId: strain.id,
+    phenotype: const {},
+    stage: stage,
+    ageSimSeconds: 86400,
+    size: 0.2,
+    moisture: moisture,
+    nutrients: nutrients,
+    health: health,
+    stress: 0,
+    potSizeLiters: 10,
+    slotIndex: slot,
+    careStats: const {},
+  );
+
+  test('fourth living plant is rejected with the legal learning message key', () {
+    final state = createState(
+      categories: ['genetics'],
+      equipmentTypes: ['pot'],
+      plants: [plant(), plant(id: 'plant-2', slot: 1), plant(id: 'plant-3', slot: 2)],
+      inventory: [
+        {'itemId': 'seed-4', 'quantity': 1},
+      ],
+    );
+
+    final result = PlayerActions.plantSeed(
+      state: state,
+      context: home,
+      actionId: 'plant-four',
+      slot: 0,
+      seedId: 'seed-4',
+      strain: strain,
+      potSizeLiters: 10,
+      substrate: SubstrateType.light,
+    );
+
+    expect(result.status, ActionStatus.rejected);
+    expect(result.failure, ActionFailure.plantLimitReached);
+    expect(result.messageKey, ActionMessageKey.actionPlantLimitReached);
+    expect(identical(result.state, state), isTrue);
+  });
+
+  test('action during a scheduled work shift is rejected', () {
+    final state = createState(
+      categories: ['watering'],
+      equipmentTypes: ['wateringCan'],
+      plants: [plant()],
+      jobId: 'warehouse',
+    );
+    final workContext = ActionContext(
+      realNowUtc: DateTime.utc(2026, 12, 9, 10),
+      utcOffset: Duration.zero,
+      currentJob: JobDef(
+        id: 'warehouse',
+        shiftStart: const Duration(hours: 9),
+        shiftEnd: const Duration(hours: 17),
+        payPerShift: 100,
+      ),
+    );
+
+    final result = PlayerActions.water(
+      state: state,
+      context: workContext,
+      actionId: 'water-at-work',
+      plantId: 'plant-1',
+      amountMilliliters: 500,
+    );
+
+    expect(result.failure, ActionFailure.playerAtWork);
+    expect(result.messageKey, ActionMessageKey.actionPlayerAtWork);
+    expect(result.state.plants.single.moisture, 50);
+  });
+
+  test('watering is plausible and duplicate action IDs are idempotent', () {
+    final state = createState(
+      categories: ['watering'],
+      equipmentTypes: ['wateringCan'],
+      plants: [plant()],
+    );
+    final first = PlayerActions.water(
+      state: state,
+      context: home,
+      actionId: 'water-001',
+      plantId: 'plant-1',
+      amountMilliliters: 500,
+    );
+    final duplicate = PlayerActions.water(
+      state: first.state,
+      context: home,
+      actionId: 'water-001',
+      plantId: 'plant-1',
+      amountMilliliters: 500,
+    );
+
+    expect(first.succeeded, isTrue);
+    expect(first.state.plants.single.moisture, 55);
+    expect(duplicate.status, ActionStatus.duplicate);
+    expect(duplicate.state.plants.single.moisture, 55);
+    expect(duplicate.state.journal, hasLength(1));
+  });
+
+  test('feeding consumes one fertilizer and updates nutrient reserve', () {
+    final state = createState(
+      categories: ['nutrients'],
+      plants: [plant()],
+      inventory: [
+        {'itemId': 'fertilizer-basic', 'quantity': 2},
+      ],
+    );
+
+    final result = PlayerActions.feed(
+      state: state,
+      context: home,
+      actionId: 'feed-001',
+      plantId: 'plant-1',
+      fertilizerId: 'fertilizer-basic',
+      nutrientPoints: 10,
+    );
+
+    expect(result.succeeded, isTrue);
+    expect(result.state.plants.single.nutrients, 55);
+    expect(
+      (result.state.inventory.single as Map<String, Object?>)['quantity'],
+      1,
+    );
+  });
+
+  test('planting consumes a seed and persists phenotype, substrate and slot', () {
+    final state = createState(
+      categories: ['genetics'],
+      equipmentTypes: ['pot'],
+      inventory: [
+        {'itemId': 'seed-001', 'quantity': 1},
+      ],
+    );
+
+    final result = PlayerActions.plantSeed(
+      state: state,
+      context: home,
+      actionId: 'plant-001',
+      slot: 1,
+      seedId: 'seed-001',
+      strain: strain,
+      potSizeLiters: 11,
+      substrate: SubstrateType.preFertilized,
+    );
+
+    expect(result.succeeded, isTrue);
+    expect(result.state.plants.single.slotIndex, 1);
+    expect(result.state.plants.single.substrateType, SubstrateType.preFertilized);
+    expect(result.state.plants.single.nutrients, 75);
+    expect(result.state.inventory, isEmpty);
+  });
+
+  test('equipment actions update the timer, lamp and fan immutably', () {
+    final state = createState(
+      categories: ['lighting', 'climate'],
+      equipmentTypes: ['timer', 'ledLamp', 'exhaustFan'],
+    );
+    final schedule = PlayerActions.setLightSchedule(
+      state: state,
+      context: home,
+      actionId: 'timer-001',
+      onHour: 18,
+      offHour: 6,
+    );
+    final lamp = PlayerActions.setLampHeight(
+      state: schedule.state,
+      context: home,
+      actionId: 'lamp-001',
+      distanceCentimeters: 45,
+    );
+    final fan = PlayerActions.setFan(
+      state: lamp.state,
+      context: home,
+      actionId: 'fan-001',
+      equipmentId: 'exhaustFan',
+      speed: 0.75,
+    );
+
+    expect(schedule.succeeded, isTrue);
+    expect(schedule.state.room.equipment.items['timer']?.attributes['onHour'], 18);
+    expect(lamp.state.room.equipment.items['ledLamp']?.attributes['distanceCentimeters'], 45);
+    expect(fan.state.room.equipment.items['exhaustFan']?.attributes['speed'], 0.75);
+    expect(state.room.equipment.items['timer']?.attributes, isEmpty);
+  });
+
+  test('harvest and dead-plant removal update state only when allowed', () {
+    final harvestState = createState(
+      categories: ['harvest'],
+      equipmentTypes: ['shears'],
+      plants: [plant(stage: PlantStage.ripe)],
+    );
+    final harvest = PlayerActions.harvest(
+      state: harvestState,
+      context: home,
+      actionId: 'harvest-001',
+      plantId: 'plant-1',
+    );
+    expect(harvest.succeeded, isTrue);
+    expect(harvest.state.plants, isEmpty);
+    expect(harvest.state.harvests, hasLength(1));
+
+    final deadState = createState(
+      categories: ['genetics'],
+      plants: [plant(health: 0)],
+    );
+    final removal = PlayerActions.removeDeadPlant(
+      state: deadState,
+      context: home,
+      actionId: 'remove-001',
+      plantId: 'plant-1',
+    );
+    expect(removal.succeeded, isTrue);
+    expect(removal.state.plants, isEmpty);
+  });
+}
