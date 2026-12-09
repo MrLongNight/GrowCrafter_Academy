@@ -231,11 +231,21 @@ void main() {
     });
 
     test('does not mutate the source map during migration', () {
-      final source = <String, Object?>{'schemaVersion': 1, 'unknown': 'keep'};
+      final source = <String, Object?>{
+        'schemaVersion': 1,
+        'unknown': 'keep',
+        'room': {'equipment': <String, Object?>{}},
+        'plants': <Object?>[],
+      };
 
       final migrated = SaveMigrator.migrate(source);
 
-      expect(source, <String, Object?>{'schemaVersion': 1, 'unknown': 'keep'});
+      expect(source, <String, Object?>{
+        'schemaVersion': 1,
+        'unknown': 'keep',
+        'room': {'equipment': <String, Object?>{}},
+        'plants': <Object?>[],
+      });
       expect(migrated['unknown'], 'keep');
       expect(migrated['schemaVersion'], 6);
     });
