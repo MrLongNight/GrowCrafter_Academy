@@ -28,7 +28,7 @@ void main() {
       session: session,
       clock: clock,
       ticker: ticker,
-      saveState: (_) async => saves++,
+      saveState: (_) async { saves++; },
     )..attach();
     addTearDown(service.dispose);
 
