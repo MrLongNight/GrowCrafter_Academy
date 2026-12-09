@@ -15,6 +15,7 @@ String localizeGameEvent(AppLocalizations localizations, GameEvent event) {
     HarvestReady(:final dryWeightGrams, :final qualityScore) =>
       localizations.game_event_harvest_ready(dryWeightGrams, qualityScore),
     SaveRecovered() => localizations.game_event_save_recovered,
+    SaveFailed() => localizations.game_event_save_failed,
     BoostExpired() => localizations.game_event_boost_expired,
     ClockMovedBackwards() => localizations.game_event_clock_moved_backwards,
     CatchUpCapped() => localizations.game_event_catch_up_capped,
