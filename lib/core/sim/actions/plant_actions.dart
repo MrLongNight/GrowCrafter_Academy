@@ -1,3 +1,4 @@
+import 'package:collection/collection.dart';
 import 'package:growcrafter_academy/core/legal/cang_rules.dart';
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/sim/actions/action_context.dart';
