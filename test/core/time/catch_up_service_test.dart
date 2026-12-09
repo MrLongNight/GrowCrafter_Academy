@@ -180,7 +180,6 @@ void main() {
     expect(stopwatch.elapsed, lessThan(const Duration(seconds: 1)));
   });
 
-
   test(
     'long catch-up runs off the main isolate without blocking its timer',
     () async {
