@@ -342,7 +342,7 @@ final class CatchUpCapped extends GameEvent {
 /// Emitted when a scheduled save fails and will be retried.
 final class SaveFailed extends GameEvent {
   /// Creates a save-failure event.
-  const SaveFailed({super.learnLinkId});
+  const new({super.learnLinkId});
 
   @override
   GameEventMessageKey get messageKey => GameEventMessageKey.saveFailed;
