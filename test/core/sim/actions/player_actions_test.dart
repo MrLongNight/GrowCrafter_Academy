@@ -264,6 +264,7 @@ void main() {
 
     final deadState = createState(
       categories: ['genetics'],
+      equipmentTypes: ['shears'],
       plants: [plant(health: 0)],
     );
     final removal = PlayerActions.removeDeadPlant(
