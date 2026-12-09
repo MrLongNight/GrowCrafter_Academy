@@ -60,7 +60,20 @@ void main() {
         <String, Object?>{'itemId': 'tent', 'quantity': 1},
       ];
       json['plants'] = <Object?>[
-        <String, Object?>{'id': 'plant-1', 'stage': 'seedling'},
+        <String, Object?>{
+          'id': 'plant-1',
+          'strainId': 'legacy_unknown',
+          'phenotype': <String, Object?>{},
+          'stage': 'seedling',
+          'ageSimSeconds': 0,
+          'size': 0.0,
+          'moisture': 50.0,
+          'nutrients': 50.0,
+          'health': 100.0,
+          'stress': 0.0,
+          'potSizeLiters': 1.0,
+          'careStats': <String, Object?>{},
+        },
       ];
       json['harvests'] = <Object?>[
         <String, Object?>{'id': 'harvest-1', 'dryWeightGrams': 12.5},
