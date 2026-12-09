@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:growcrafter_academy/core/sim/climate/climate_equipment.dart';
 import 'package:growcrafter_academy/core/sim/climate/room_climate.dart';
 import 'package:growcrafter_academy/core/sim/climate/tent_climate.dart';
 import 'package:growcrafter_academy/core/sim/room_environment.dart';
@@ -63,6 +64,52 @@ void main() {
 
     expect(hot.temperatureCelsius, greaterThan(ventilated.temperatureCelsius));
     expect(hot.temperatureCelsius, greaterThan(lampOff.temperatureCelsius));
+  });
+
+  test('basic equipment maps physical values and smooths minute updates', () {
+    const equipment = ClimateEquipmentSetup.basic;
+    expect(equipment.lamp.lightFactor, 1);
+    expect(equipment.timer.hoursOn, 18);
+    expect(equipment.timer.isOnAt(12), isTrue);
+    expect(equipment.timer.isOnAt(2), isFalse);
+
+    final room = RoomClimate.at(
+      baseline: baseline,
+      simTimeUtc: DateTime.utc(2026, 6, 21, 12),
+    );
+    final target = TentClimate.calculate(
+      room: room,
+      equipment: equipment.toClimateProfile(),
+      lampOn: true,
+      plantTranspirationLoad: 0.2,
+    );
+    const previous = TentClimate(
+      temperatureCelsius: 20,
+      relativeHumidityPercent: 50,
+      airExchangeEffectiveness: 0.2,
+    );
+    final smoothed = TentClimate.advanceMinute(
+      room: room,
+      equipment: equipment,
+      simTimeUtc: DateTime.utc(2026, 6, 21, 12),
+      plantTranspirationLoad: 0.2,
+      previous: previous,
+    );
+
+    expect(
+      smoothed.temperatureCelsius,
+      inInclusiveRange(20, target.temperatureCelsius),
+    );
+    expect(
+      smoothed.relativeHumidityPercent,
+      inInclusiveRange(50, target.relativeHumidityPercent),
+    );
+    final measurement = equipment.measure(
+      temperatureCelsius: target.temperatureCelsius,
+      relativeHumidityPercent: target.relativeHumidityPercent,
+    );
+    expect(measurement.temperatureCelsius, target.temperatureCelsius + 0.2);
+    expect(measurement.relativeHumidityPercent, target.relativeHumidityPercent - 1);
   });
 
   test('tent climate remains bounded and rejects invalid equipment values', () {
