@@ -1159,8 +1159,7 @@
         "auto_color_from_border": true,
         "auto_chroma_tolerance": 0.12,
         "min_removed_fraction": 0.025,
-        "max_residual_edge_fraction": 0.04,
-        "remove_interior_key": true
+        "max_residual_edge_fraction": 0.04
       }
     },
     {
