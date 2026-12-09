@@ -40,7 +40,7 @@ final class PlantState {
   PlantState({
     required this.id,
     required this.strainId,
-    required this.phenotype,
+    required Map<String, Object?> phenotype,
     required this.stage,
     required this.ageSimSeconds,
     required this.size,
@@ -53,7 +53,7 @@ final class PlantState {
     this.substratePh = 6.5,
     this.substrateType = SubstrateType.light,
     this.slotIndex,
-    required this.careStats,
+    required Map<String, Object?> careStats,
     Map<String, Object?> additionalFields = const {},
   }) : phenotype = freezeJsonObject(phenotype),
        careStats = freezeJsonObject(careStats),
