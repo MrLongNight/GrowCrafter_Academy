@@ -9,6 +9,8 @@ import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/core/time/catch_up_service.dart';
 import 'package:growcrafter_academy/core/time/clock.dart';
 
+void _ignoreEvent(GameEvent event) {}
+
 /// Coordinates save and simulation work across application lifecycle changes.
 final class AppLifecycleService with WidgetsBindingObserver {
   /// Creates the lifecycle coordinator.
@@ -75,7 +77,7 @@ final class AppLifecycleService with WidgetsBindingObserver {
     _catchUpRunning = true;
     ticker.stop();
     try {
-      if (session.state == null) await session.load();
+      if (session.currentState == null) await session.load();
       final current = session.state;
       if (current != null) {
         final result = await catchUpService.run(
@@ -83,11 +85,9 @@ final class AppLifecycleService with WidgetsBindingObserver {
           nowUtc: clock.nowUtc(),
           engine: engine,
         );
-        session.applyState(result.state);
-        session.handleEvents(result.events);
-        for (final event in result.events) {
-          onEvent?.call(event);
-        }
+        session.currentState = result.state;
+        session.pendingEvents = result.events;
+        result.events.forEach(onEvent ?? _ignoreEvent);
         await _save(result.state);
       }
     } finally {
@@ -109,7 +109,7 @@ final class AppLifecycleService with WidgetsBindingObserver {
       final current = session.state;
       if (current == null) return;
       final updated = current.copyWith(lastSeenUtc: clock.nowUtc());
-      session.applyState(updated);
+      session.currentState = updated;
       await _save(updated);
     } finally {
       _pauseRunning = false;
