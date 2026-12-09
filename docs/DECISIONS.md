@@ -33,7 +33,7 @@
 | D-028 | 2026-12-09 | Startgeschwindigkeit | Neue Spielstände starten mit permanentem Faktor x1 | x1 bleibt Standard, bis Mr.LongNight ausdrücklich einen anderen Startfaktor festlegt. Bestehende gespeicherte Faktoren werden nicht automatisch verändert. | TBD |
 | D-029 | 2026-12-09 | Dart-Formatierungsdiagnose in Quality CI | Bei fehlgeschlagener Formatprüfung wird ein nicht-mutierender Unified-Diff ausgegeben | `dart format --output=show` wird nur zur Diagnose verwendet; Dateien werden weder geändert noch committed. | fest |
 
-## Open TBD
+| D-033 | 2026-12-09 | Foreground-Ticker-Taktung | Einsekündiger Realzeit-Tick im Vordergrund; Simulationszeit wird über `TimeController.segments` und den festen `SimClock`-Schritt abgeleitet | Der Ticker pausiert bei jedem nicht-resumed Lifecycle-Zustand; Catch-up wird beim Resume vor dem Neustart des Tickers ausgeführt. | fest |\n\n## Open TBD
 
 - Verbrauchsraten fuer Wasser und Nährstoffe
 - Ertrags- und Qualitaetskoeffizienten
