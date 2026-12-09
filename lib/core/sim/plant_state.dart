@@ -1,5 +1,14 @@
 import 'package:growcrafter_academy/core/state/json_value.dart';
 
+/// Substrate presets supported by the MVP.
+enum SubstrateType {
+  /// Low initial nutrient reserve.
+  light,
+
+  /// Higher initial nutrient reserve.
+  preFertilized,
+}
+
 /// Growth phase persisted for one plant.
 enum PlantStage {
   /// Seed has not germinated.
@@ -41,6 +50,7 @@ final class PlantState {
     required this.potSizeLiters,
     this.rootHealth = 100,
     this.substratePh = 6.5,
+    this.substrateType = SubstrateType.light,
     required this.careStats,
     Map<String, Object?> additionalFields = const {},
   }) : phenotype = freezeJsonObject(phenotype),
@@ -86,6 +96,7 @@ final class PlantState {
     substratePh: json['substratePh'] == null
         ? 6.5
         : _readNumber(json['substratePh'], 'plants.substratePh'),
+    substrateType: _readSubstrateType(json['substrateType']),
     careStats: readJsonObject(json['careStats'], 'plants.careStats'),
     additionalFields: jsonAdditionalFields(json, const {
       'id',
@@ -101,6 +112,7 @@ final class PlantState {
       'potSizeLiters',
       'rootHealth',
       'substratePh',
+      'substrateType',
       'careStats',
     }),
   );
@@ -144,6 +156,9 @@ final class PlantState {
   /// Substrate pH placeholder on the 0 to 14 scale.
   final double substratePh;
 
+  /// Substrate nutrient-reserve preset.
+  final SubstrateType substrateType;
+
   /// Time spent in care ranges, keyed by phase and metric.
   final Map<String, Object?> careStats;
 
@@ -165,6 +180,7 @@ final class PlantState {
     double? potSizeLiters,
     double? rootHealth,
     double? substratePh,
+    SubstrateType? substrateType,
     Map<String, Object?>? careStats,
     Map<String, Object?>? additionalFields,
   }) => PlantState(
@@ -181,6 +197,7 @@ final class PlantState {
     potSizeLiters: potSizeLiters ?? this.potSizeLiters,
     rootHealth: rootHealth ?? this.rootHealth,
     substratePh: substratePh ?? this.substratePh,
+    substrateType: substrateType ?? this.substrateType,
     careStats: careStats ?? this.careStats,
     additionalFields: additionalFields ?? this.additionalFields,
   );
@@ -201,6 +218,7 @@ final class PlantState {
     'potSizeLiters': potSizeLiters,
     'rootHealth': rootHealth,
     'substratePh': substratePh,
+    'substrateType': substrateType.name,
     'careStats': copyJsonObject(careStats),
   };
 }
@@ -237,5 +255,16 @@ PlantStage _readStage(Object? value) {
   return PlantStage.values.firstWhere(
     (stage) => stage.name == value,
     orElse: () => throw const FormatException('Unknown plants.stage value.'),
+  );
+}
+
+SubstrateType _readSubstrateType(Object? value) {
+  if (value == null) return SubstrateType.light;
+  if (value is! String) {
+    throw const FormatException('Invalid plants.substrateType.');
+  }
+  return SubstrateType.values.firstWhere(
+    (type) => type.name == value,
+    orElse: () => throw const FormatException('Unknown plants.substrateType.'),
   );
 }
