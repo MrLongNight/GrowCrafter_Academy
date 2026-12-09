@@ -41,7 +41,6 @@ const double climateTargetHumidityPercent = 55;
 /// Humidity contribution per normalized plant transpiration unit.
 const double climateTranspirationHumidityGain = 12;
 
-
 /// Normalized lamp heat contribution per watt after efficiency is applied.
 const double climateLampHeatPerWattScale = 0.001;
 
