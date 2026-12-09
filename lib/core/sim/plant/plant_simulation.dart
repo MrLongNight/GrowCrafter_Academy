@@ -416,6 +416,7 @@ double _growthFactor({
       nutrientFactor *
       temperatureFactor *
       humidityFactor *
+      substratePhFactor *
       light *
       healthFactor;
 }
