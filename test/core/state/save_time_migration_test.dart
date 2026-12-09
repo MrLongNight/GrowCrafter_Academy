@@ -17,7 +17,7 @@ void main() {
       'accumulatorMicros': 0,
     });
     expect(state['time'], <String, Object?>{
-      'permanentFactor': 'x2',
+      'permanentFactor': 'x1',
       'activeBoost': null,
     });
     expect(
