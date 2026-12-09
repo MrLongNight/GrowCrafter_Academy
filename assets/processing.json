@@ -1466,7 +1466,7 @@
         "ernte_trocknung_haengend",
         "ernte_glas_leer",
         "ernte_glas_voll",
-        "ernte_trockennetz"
+        "ernte_trockennetz_rahmen"
       ],
       "output_dir": "assets/sprites/pflanzen",
       "canvas_size": 512,

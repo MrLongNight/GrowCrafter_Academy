@@ -1758,7 +1758,7 @@
         "assets/sprites/pflanzen/ernte_trocknung_haengend.png",
         "assets/sprites/pflanzen/ernte_glas_leer.png",
         "assets/sprites/pflanzen/ernte_glas_voll.png",
-        "assets/sprites/pflanzen/ernte_trockennetz.png"
+        "assets/sprites/pflanzen/ernte_trockennetz_rahmen.png"
       ]
     },
     {
@@ -1842,8 +1842,8 @@
       "processing": "cropped_and_normalized_from_master_sheet"
     },
     {
-      "id": "ernte_trockennetz",
-      "file": "assets/sprites/pflanzen/ernte_trockennetz.png",
+      "id": "ernte_trockennetz_rahmen",
+      "file": "assets/sprites/pflanzen/ernte_trockennetz_rahmen.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxfwnwv70001k708f0q6vrx3",

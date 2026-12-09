@@ -21,8 +21,9 @@ void main() {
       'activeBoost': null,
     });
     expect(
-      (state['settings']! as Map<String, Object?>)
-          .containsKey('permanentSpeedFactor'),
+      (state['settings']! as Map<String, Object?>).containsKey(
+        'permanentSpeedFactor',
+      ),
       isFalse,
     );
   });
@@ -44,8 +45,9 @@ void main() {
       'activeBoost': null,
     });
     expect(
-      (migrated['settings']! as Map<String, Object?>)
-          .containsKey('permanentSpeedFactor'),
+      (migrated['settings']! as Map<String, Object?>).containsKey(
+        'permanentSpeedFactor',
+      ),
       isFalse,
     );
     expect(state.schemaVersion, 3);

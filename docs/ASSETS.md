@@ -80,7 +80,7 @@ Alle Sprites im selben Topf (Referenzgröße), gleiche Kameraperspektive, gleich
 | `pflanze_<phase>_gesund` | Phasen: `samen`, `keimling`, `saemling`, `veg1`, `veg2`, `vorbluete`, `bluete1`, `bluete2`, `bluete3`, `erntereif` | 10 |
 | `pflanze_veg2_<zustand>`, `pflanze_bluete2_<zustand>` | Zustände: `welk`, `ueberwaessert`, `mangel`, `brand`, `hitze`, `schimmel` (je 2 Phasen) | 12 |
 | `pflanze_tot_<phase>` | tote Pflanze (veg, bluete) | 2 |
-| `ernte_trocknung_haengend`, `ernte_glas_leer`, `ernte_glas_voll`, `ernte_trockennetz` | Nachernte | 4 |
+| `ernte_trocknung_haengend`, `ernte_glas_leer`, `ernte_glas_voll`, `ernte_trockennetz_rahmen` | Nachernte | 4 |
 | `pflanze_topf_<variante>` | Töpfe (Plastik, Stoff) | 2 |
 
 Spätere Varianten (P2): Auto-Wuchsform (kompakt), Sativa-Wuchsform (hoch), Indica-Wuchsform (buschig); Stecklinge (`steckling_<zustand>`), Mutterpflanze, Männchen (F5), Schädlinge (F13).

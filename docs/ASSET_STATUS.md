@@ -190,6 +190,6 @@ Dieser Tracker wird anhand des aktuellen GitHub-Repositories und des Asset-Manif
 | `ernte_trocknung_haengend` | Ernte | `assets/sprites/pflanzen/ernte_trocknung_haengend.png` | Game Asset Studio | Laufzeit-PNG im Repo | Offen (draft) |
 | `ernte_glas_leer` | Ernte | `assets/sprites/pflanzen/ernte_glas_leer.png` | Game Asset Studio | Laufzeit-PNG im Repo | Offen (draft) |
 | `ernte_glas_voll` | Ernte | `assets/sprites/pflanzen/ernte_glas_voll.png` | Game Asset Studio | Laufzeit-PNG im Repo | Offen (draft) |
-| `ernte_trockennetz` | Ernte | `assets/sprites/pflanzen/ernte_trockennetz.png` | Game Asset Studio | Laufzeit-PNG im Repo | Offen (draft) |
+| `ernte_trockennetz_rahmen` | Ernte | `assets/sprites/pflanzen/ernte_trockennetz_rahmen.png` | Game Asset Studio | Laufzeit-PNG im Repo | Offen (draft) |
 
 **Wichtig:** 106 Laufzeit-PNGs sind technisch im Repo vorhanden. Der grobe Zielwert liegt bei ca. 140. Noch keine Asset-Grafik ist im Manifest visuell endgültig freigegeben; alle 120 Einträge stehen weiterhin auf `draft`.
