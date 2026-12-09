@@ -67,6 +67,7 @@ void main() {
       climate: climate,
       lightFactor: 1,
       lightHoursPerDay: 18,
+      rng: SeededRng(42),
     );
 
     expect(first.plant.toJson(), second.plant.toJson());
