@@ -18,16 +18,9 @@ ohne Server, Account oder Tracking im MVP.
 
 - Ausschließlich direkt auf `main` arbeiten und committen.
 - Keine Feature-Branches und keine Pull Requests erstellen oder verwenden.
-- Nach jedem Task die lokalen Qualitätsprüfungen und GitHub Actions auf `main` kontrollieren.
+- Nach jedem Task die GitHub Actions auf `main` als verbindliche Qualitätsprüfung kontrollieren. Eine lokale Flutter-/Dart-Toolchain ist nicht erforderlich.
 - Details und verbindliche Regeln stehen in [agents.md](agents.md).
 
-## Entwicklung
+## Qualitätsprüfung
 
-```bash
-flutter pub get
-flutter gen-l10n
-dart format --set-exit-if-changed .
-flutter analyze --fatal-infos
-flutter test
-dart run tool/check.dart
-```
+GitHub Actions führen nach jedem Push auf `main` automatisch die verbindlichen Prüfungen aus: Abhängigkeiten installieren, Lokalisierungen generieren, Dart-Formatierung, strenge Flutter-Analyse, Unit-/Widget-Tests mit Coverage, Core-Coverage-Gate, Projekt-Guardrails und Android-APK-Build. Maßgeblich ist ein vollständig grüner Run. Eine lokale Flutter-/Dart-Installation ist optional und kein Bestandteil des Entwicklungs-DoD.
