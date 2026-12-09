@@ -48,15 +48,20 @@ final class PlantSimulation {
     final age = plant.ageSimSeconds + 60;
     final waterUse =
         plantBaseWaterConsumption *
-        (0.4 + plant.size) *
-        (1 + (climate.temperatureCelsius - 20).clamp(0, 15) / 30) *
-        (0.7 + climate.relativeHumidityPercent / 100) *
-        (0.5 + lightFactor.clamp(0, 2)) *
+        (plantBaseWaterUseOffset + plant.size) *
+        (1 +
+            (climate.temperatureCelsius - 20).clamp(
+              0,
+              plantTemperatureWaterRangeCelsius,
+            ) /
+                plantTemperatureWaterDivisor) *
+        (plantHumidityWaterOffset + climate.relativeHumidityPercent / 100) *
+        (plantLightWaterOffset + lightFactor.clamp(0, 2)) *
         (plantReferencePotSizeLiters / plant.potSizeLiters)
             .clamp(plantMinimumPotWaterFactor, plantMaximumPotWaterFactor);
     final nutrientUse =
         plantBaseNutrientConsumption *
-        (0.5 + plant.size) *
+        (plantBaseNutrientUseOffset + plant.size) *
         _nutrientPhaseMultiplier(plant.stage);
     final moisture = (plant.moisture - waterUse).clamp(0, 100).toDouble();
     final nutrients = (plant.nutrients - nutrientUse).clamp(0, 100).toDouble();
@@ -84,7 +89,7 @@ final class PlantSimulation {
             .toDouble();
     final rootDamage = moisture > 88
         ? plantRootDamagePerMinute
-        : -plantRootDamagePerMinute * 0.25;
+        : -plantRootDamagePerMinute * plantRootRecoveryFactor;
     final rootHealth = (plant.rootHealth - rootDamage).clamp(0, 100).toDouble();
     final moldProbability = PlantHealthRules.moldProbability(
       stage: plant.stage,
@@ -111,7 +116,7 @@ final class PlantSimulation {
         ? 0.0
         : (plant.health -
                   (stress > 75 ? plantHealthDamagePerMinute : 0) +
-                  (stress < 20 ? plantStressRecoveryPerMinute * 0.2 : 0))
+                  (stress < 20 ? plantStressRecoveryPerMinute * plantHealthRecoveryFactor : 0))
               .clamp(0, 100)
               .toDouble();
 
@@ -316,23 +321,23 @@ double _stressPressure({
   var pressure = 0.0;
   if (moisture < plantLowMoistureStressPercent ||
       moisture > plantHighMoistureStressPercent) {
-    pressure += 1;
+    pressure += plantMoistureStressWeight;
   }
   if (nutrients < plantLowNutrientStressPercent ||
       nutrients > plantHighNutrientStressPercent) {
-    pressure += 0.8;
+    pressure += plantNutrientStressWeight;
   }
   if (temperature < plantLowTemperatureStressCelsius ||
       temperature > plantHighTemperatureStressCelsius) {
-    pressure += 1;
+    pressure += plantTemperatureStressWeight;
   }
   if (humidity < plantLowHumidityStressPercent ||
       humidity > plantHighHumidityStressPercent) {
-    pressure += 0.8;
+    pressure += plantHumidityStressWeight;
   }
   if ((lightOn && lightFactor < plantLowLightStressFactor) ||
       lightFactor > plantHighLightStressFactor) {
-    pressure += 0.7;
+    pressure += plantLightStressWeight;
   }
   return pressure;
 }
@@ -351,12 +356,12 @@ double _growthFactor({
   final moistureFactor = closeness(
     moisture,
     plantOptimalMoisturePercent,
-    45,
+    plantMoistureGrowthTolerance,
   );
   final nutrientFactor = closeness(
     nutrients,
     plantOptimalNutrientPercent,
-    55,
+    plantNutrientGrowthTolerance,
   );
   final temperatureTarget = switch (stage) {
     PlantStage.seed || PlantStage.germination =>
@@ -376,8 +381,16 @@ double _growthFactor({
     PlantStage.flowering || PlantStage.ripe =>
       plantFloweringTargetHumidityPercent,
   };
-  final temperatureFactor = closeness(temperature, temperatureTarget, 12);
-  final humidityFactor = closeness(humidity, humidityTarget, 45);
+  final temperatureFactor = closeness(
+    temperature,
+    temperatureTarget,
+    plantTemperatureGrowthToleranceCelsius,
+  );
+  final humidityFactor = closeness(
+    humidity,
+    humidityTarget,
+    plantHumidityGrowthTolerancePercent,
+  );
   final light = lightFactor.clamp(0, 1).toDouble();
   final healthFactor = health / 100;
   return moistureFactor *
