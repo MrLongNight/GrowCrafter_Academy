@@ -10,18 +10,18 @@ Dieser Tracker wird anhand des aktuellen GitHub-Repositories und des Asset-Manif
 |---|---:|
 | Laufzeit-PNGs in `assets/sprites/**` und `assets/ui/**` | **100 / ca. 140** |
 | Grober Laufzeit-Fortschritt | **71,4 %** |
-| Quell-/Master-PNGs in `assets/source/generated/**` | **71** |
-| Manifest-Einträge | **113** |
-| Manifest-Einträge mit Datei im Repo | **113 / 113** |
+| Quell-/Master-PNGs in `assets/source/generated/**` | **71 im Repo (+1 im Import vorgemerkt)** |
+| Manifest-Einträge | **120** |
+| Manifest-Einträge mit Datei im Repo | **113 / 120** |
 | Visuell final freigegeben | **0** |
-| Sichtprüfung offen (`draft`) | **113** |
+| Sichtprüfung offen (`draft`) | **120** |
 
 ## Laufzeit-Assets nach Kategorie
 
 | Kategorie | PNG-Dateien im Repo | Sichtprüfung |
 |---|---:|---|
 | Equipment | 35 | Offen |
-| Pflanzen | 22 | Offen |
+| Pflanzen | 22 (+2 vorgemerkt) | Offen |
 | UI-Icons | 12 | Offen |
 | Gegenstände | 4 | Offen |
 | Shop-Kategorien | 7 | Offen |
@@ -29,8 +29,11 @@ Dieser Tracker wird anhand des aktuellen GitHub-Repositories und des Asset-Manif
 | Samenbank-Symbole | 3 | Offen |
 | Kurs-Icons | 8 | Offen |
 | Job-Props | 3 | Offen |
+| Ernte | 0 (+4 vorgemerkt) | Offen |
 | Entsorgung | 3 | Offen |
-| **Gesamt** | **100** | **Offen** |
+| **Gesamt** | **100 (+6 vorgemerkt)** | **Offen** |
+
+> **Neuer Asset-Satz vorgemerkt:** Das Master-Sheet `plant_harvest_assets_master_sheet` (Game Asset Studio, `cmxfwnwv70001k708f0q6vrx3`) ist für den nächsten GitHub-Actions-Import registriert. Zwei tote Pflanzen-Sprites und vier Nachernte-Sprites sind noch nicht als Laufzeitdateien im Repo gezählt. Der Importstatus der sieben neuen Manifest-Einträge steht bis zum erfolgreichen Workflow auf `pending_github_action`.
 
 ## Technischer Status
 
@@ -181,5 +184,12 @@ Dieser Tracker wird anhand des aktuellen GitHub-Repositories und des Asset-Manif
 | `entsorgung_biotonne_offen` | Entsorgung | `assets/sprites/entsorgung/entsorgung_biotonne_offen.png` | Game Asset Studio | Laufzeit-PNG im Repo | Offen (draft) |
 | `entsorgung_garten_sack` | Entsorgung | `assets/sprites/entsorgung/entsorgung_garten_sack.png` | Game Asset Studio | Laufzeit-PNG im Repo | Offen (draft) |
 | `entsorgung_zerkleinern_icon` | Entsorgung | `assets/sprites/entsorgung/entsorgung_zerkleinern_icon.png` | Game Asset Studio | Laufzeit-PNG im Repo | Offen (draft) |
+| `plant_harvest_assets_master_sheet` | Master-/Quellbilder | `assets/source/generated/pflanzen/plant_harvest_assets_master_sheet.png` | Game Asset Studio | Für GitHub-Actions-Import vorgemerkt | Offen (draft) |
+| `pflanze_tot_veg` | Pflanzen | `assets/sprites/pflanzen/pflanze_tot_veg.png` | Game Asset Studio | Für GitHub-Actions-Import vorgemerkt | Offen (draft) |
+| `pflanze_tot_bluete` | Pflanzen | `assets/sprites/pflanzen/pflanze_tot_bluete.png` | Game Asset Studio | Für GitHub-Actions-Import vorgemerkt | Offen (draft) |
+| `ernte_trocknung_haengend` | Ernte | `assets/sprites/pflanzen/ernte_trocknung_haengend.png` | Game Asset Studio | Für GitHub-Actions-Import vorgemerkt | Offen (draft) |
+| `ernte_glas_leer` | Ernte | `assets/sprites/pflanzen/ernte_glas_leer.png` | Game Asset Studio | Für GitHub-Actions-Import vorgemerkt | Offen (draft) |
+| `ernte_glas_voll` | Ernte | `assets/sprites/pflanzen/ernte_glas_voll.png` | Game Asset Studio | Für GitHub-Actions-Import vorgemerkt | Offen (draft) |
+| `ernte_trockennetz` | Ernte | `assets/sprites/pflanzen/ernte_trockennetz.png` | Game Asset Studio | Für GitHub-Actions-Import vorgemerkt | Offen (draft) |
 
-**Wichtig:** 100 Laufzeit-PNGs sind technisch im Repo vorhanden. Der grobe Zielwert liegt bei ca. 140. Noch keine Asset-Grafik ist im Manifest visuell endgültig freigegeben; alle 112 Einträge stehen weiterhin auf `draft`.
+**Wichtig:** 100 Laufzeit-PNGs sind technisch im Repo vorhanden. Der grobe Zielwert liegt bei ca. 140. Noch keine Asset-Grafik ist im Manifest visuell endgültig freigegeben; alle 120 Einträge stehen weiterhin auf `draft`.

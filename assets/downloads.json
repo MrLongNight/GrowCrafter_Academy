@@ -271,6 +271,11 @@
       "id": "kurs_teil_2_icon",
       "url": "https://nebulacafe.studio/api/image/cmxfoefqe001vl708u7enocz2?i=0&download=1",
       "path": "assets/source/generated/courses/kurs_teil_2_icon_replacement.png"
+    },
+    {
+      "id": "plant_harvest_assets_master_sheet",
+      "url": "https://nebulacafe.studio/api/image/cmxfwnwv70001k708f0q6vrx3?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/plant_harvest_assets_master_sheet.png"
     }
   ],
   "processing": "assets/processing.json"

@@ -1453,6 +1453,39 @@
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.04
       }
+    },
+    {
+      "id": "plant_harvest_assets_master_sheet",
+      "source": "assets/source/generated/pflanzen/plant_harvest_assets_master_sheet.png",
+      "mode": "grid",
+      "rows": 2,
+      "columns": 3,
+      "names": [
+        "pflanze_tot_veg",
+        "pflanze_tot_bluete",
+        "ernte_trocknung_haengend",
+        "ernte_glas_leer",
+        "ernte_glas_voll",
+        "ernte_trockennetz"
+      ],
+      "output_dir": "assets/sprites/pflanzen",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "background_removal": {
+        "color": [
+          255,
+          0,
+          255
+        ],
+        "chroma_tolerance": 0.08,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35,
+        "auto_color_from_border": true,
+        "auto_chroma_tolerance": 0.1,
+        "min_removed_fraction": 0.025,
+        "max_residual_edge_fraction": 0.025
+      }
     }
   ]
 }
