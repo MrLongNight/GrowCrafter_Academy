@@ -34,6 +34,7 @@ class _MyAppState extends ConsumerState<MyApp> {
 
   Future<void> _initializeLifecycle() async {
     final source = await rootBundle.loadString('assets/data/strains.json');
+    if (!mounted) return;
     final catalog = StrainCatalog.fromJsonString(source);
     final engine = SimulationEngine(
       strains: Map.unmodifiable({
