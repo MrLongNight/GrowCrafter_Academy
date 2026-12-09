@@ -42,15 +42,14 @@ final class GameSession extends Notifier<GameState?> {
         GameState.initial(nowUtc: clock.nowUtc(), rng: SeededRng(0));
   }
 
+  /// Current immutable game snapshot for lifecycle and ticker services.
+  GameState? get currentState => state;
+
   /// Replaces the active immutable game snapshot.
-  void applyState(GameState nextState) {
-    state = nextState;
-  }
+  set currentState(GameState nextState) => state = nextState;
 
   /// Queues typed domain events for the UI to consume.
-  void handleEvents(List<GameEvent> events) {
-    _pendingEvents.addAll(events);
-  }
+  set pendingEvents(List<GameEvent> events) => _pendingEvents.addAll(events);
 
   /// Returns and clears events accumulated since the previous read.
   List<GameEvent> takeEvents() {
