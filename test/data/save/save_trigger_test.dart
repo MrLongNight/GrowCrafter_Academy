@@ -28,14 +28,14 @@ void main() {
   });
 
   test('throttles foreground saves and persists the latest state', () async {
-    final trigger =
-        DebouncedSaveTrigger(
-            repository: repository,
-              debounceDuration: const Duration(milliseconds: 10),
-          )
-          ..schedule(createState(1))
-          ..schedule(createState(2));
-      await Future<void>.delayed(const Duration(milliseconds: 30));
+    final trigger = DebouncedSaveTrigger(
+      repository: repository,
+      debounceDuration: const Duration(milliseconds: 10),
+    );
+    trigger.schedule(createState(1));
+    trigger.schedule(createState(2));
+
+    await Future<void>.delayed(const Duration(milliseconds: 30));
     await trigger.flush();
 
     expect((await repository.load())?.toJson(), createState(2).toJson());
@@ -43,7 +43,7 @@ void main() {
   });
 
   test('immediate saves cancel a pending debounced save', () async {
-      final trigger = DebouncedSaveTrigger(
+    final trigger = DebouncedSaveTrigger(
       repository: repository,
       debounceDuration: const Duration(milliseconds: 20),
     )..schedule(createState(1));
@@ -68,13 +68,13 @@ void main() {
     'throttles repeated updates without resetting the first interval',
     () async {
       final trigger = DebouncedSaveTrigger(
-      repository: repository,
-      debounceDuration: const Duration(milliseconds: 40),
-    )..schedule(createState(30));
+        repository: repository,
+        debounceDuration: const Duration(milliseconds: 40),
+      )..schedule(createState(30));
 
       await Future<void>.delayed(const Duration(milliseconds: 25));
       trigger.schedule(createState(31));
-    await Future<void>.delayed(const Duration(milliseconds: 25));
+      await Future<void>.delayed(const Duration(milliseconds: 25));
 
       expect(repository.saveFile.existsSync(), isTrue);
       expect((await repository.load())?.toJson(), createState(31).toJson());
@@ -86,20 +86,20 @@ void main() {
     'reports scheduled failures and propagates immediate failures',
     () async {
       final blocker = File(
-      temporaryDirectory.uri.resolve('not_a_directory').toFilePath(),
-    );
+        temporaryDirectory.uri.resolve('not_a_directory').toFilePath(),
+      );
       await blocker.writeAsString('occupied');
       final failingRepository = SaveRepository(
         directory: Directory(blocker.path),
-    );
+      );
       final events = <GameEvent>[];
-    final trigger = DebouncedSaveTrigger(
+      final trigger = DebouncedSaveTrigger(
         repository: failingRepository,
-      debounceDuration: const Duration(milliseconds: 10),
+        debounceDuration: const Duration(milliseconds: 10),
         onEvent: events.add,
       )..schedule(createState(40));
 
-    await Future<void>.delayed(const Duration(milliseconds: 30));
+      await Future<void>.delayed(const Duration(milliseconds: 30));
 
       expect(events, contains(isA<SaveFailed>()));
       await expectLater(
@@ -109,6 +109,7 @@ void main() {
       await trigger.dispose();
     },
   );
+
   test('retries a scheduled save after storage becomes available', () async {
     final blocker = File(
       temporaryDirectory.uri.resolve('blocked_directory').toFilePath(),
@@ -137,5 +138,4 @@ void main() {
     );
     await trigger.dispose();
   });
-
 }
