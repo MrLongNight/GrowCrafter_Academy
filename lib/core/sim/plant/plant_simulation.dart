@@ -1,0 +1,244 @@
+import 'package:growcrafter_academy/core/config/climate_config.dart';
+import 'package:growcrafter_academy/core/events/game_event.dart';
+import 'package:growcrafter_academy/core/sim/climate/tent_climate.dart';
+import 'package:growcrafter_academy/core/sim/genetics/strain_def.dart';
+import 'package:growcrafter_academy/core/sim/plant_state.dart';
+
+/// Result of advancing one plant by one fixed simulation minute.
+final class PlantSimulationResult {
+  /// Creates a plant simulation result.
+  PlantSimulationResult({
+    required this.plant,
+    required List<GameEvent> events,
+  }) : events = List<GameEvent>.unmodifiable(events);
+
+  /// Updated plant state.
+  final PlantState plant;
+
+  /// Events emitted during this step.
+  final List<GameEvent> events;
+}
+
+/// Deterministic one-minute plant physiology and growth rules.
+final class PlantSimulation {
+  /// Advances [plant] by exactly one simulation minute.
+  static PlantSimulationResult advanceMinute({
+    required PlantState plant,
+    required StrainDef strain,
+    required TentClimate climate,
+    required double lightFactor,
+    required double lightHoursPerDay,
+  }) {
+    if (!lightFactor.isFinite || lightFactor < 0 ||
+        !lightHoursPerDay.isFinite ||
+        lightHoursPerDay < 0 || lightHoursPerDay > 24) {
+      throw ArgumentError('Invalid plant light conditions.');
+    }
+    if (plant.stage == PlantStage.ripe) {
+      return PlantSimulationResult(plant: plant, events: const []);
+    }
+
+    final age = plant.ageSimSeconds + 60;
+    final waterUse = plantBaseWaterConsumption *
+        (0.4 + plant.size) *
+        (1 + (climate.temperatureCelsius - 20).clamp(0, 15) / 30) *
+        (0.7 + climate.relativeHumidityPercent / 100) *
+        (0.5 + lightFactor.clamp(0, 2));
+    final nutrientUse = plantBaseNutrientConsumption *
+        (0.5 + plant.size) *
+        _nutrientPhaseMultiplier(plant.stage);
+    final moisture = (plant.moisture - waterUse).clamp(0, 100).toDouble();
+    final nutrients = (plant.nutrients - nutrientUse)
+        .clamp(0, 100)
+        .toDouble();
+
+    final stressPressure = _stressPressure(
+      moisture: moisture,
+      nutrients: nutrients,
+      temperature: climate.temperatureCelsius,
+      humidity: climate.relativeHumidityPercent,
+      lightFactor: lightFactor,
+    );
+    final stress = (plant.stress +
+            stressPressure * plantStressGainPerMinute -
+            (stressPressure == 0 ? plantStressRecoveryPerMinute : 0))
+        .clamp(0, 100)
+        .toDouble();
+    final rootDamage = moisture > 88
+        ? plantRootDamagePerMinute
+        : -plantRootDamagePerMinute * 0.25;
+    final rootHealth = (plant.rootHealth - rootDamage).clamp(0, 100).toDouble();
+    final health = (plant.health -
+            (stress > 75 ? plantHealthDamagePerMinute : 0) +
+            (stress < 20 ? plantStressRecoveryPerMinute * 0.2 : 0))
+        .clamp(0, 100)
+        .toDouble();
+
+    final growthConditions = _growthFactor(
+      moisture: moisture,
+      nutrients: nutrients,
+      temperature: climate.temperatureCelsius,
+      humidity: climate.relativeHumidityPercent,
+      lightFactor: lightFactor,
+      health: health,
+    );
+    final size = plant.size +
+        plantMaximumGrowthPerMinute * growthConditions;
+    final nextStage = _nextStage(
+      current: plant.stage,
+      ageSeconds: age,
+      strain: strain,
+      lightHoursPerDay: lightHoursPerDay,
+      careStats: plant.careStats,
+    );
+    final careStats = _updatedCareStats(
+      plant.careStats,
+      plant.stage,
+      growthConditions >= 0.75,
+    );
+    final next = plant.copyWith(
+      ageSimSeconds: age,
+      size: size,
+      moisture: moisture,
+      nutrients: nutrients,
+      health: health,
+      stress: stress,
+      rootHealth: rootHealth,
+      stage: nextStage.stage,
+      careStats: nextStage.careStats ?? careStats,
+    );
+    final events = <GameEvent>[];
+    if (nextStage.stage != plant.stage) {
+      events.add(
+        PlantStageChanged(
+          fromStageIndex: plant.stage.index,
+          toStageIndex: nextStage.stage.index,
+        ),
+      );
+    }
+    if (health <= 0 || rootHealth <= 0) {
+      events.add(
+        PlantDied(
+          cause: rootHealth <= 0 ? PlantDeathCause.rootRot : PlantDeathCause.neglect,
+        ),
+      );
+    }
+    return PlantSimulationResult(plant: next, events: events);
+  }
+}
+
+({PlantStage stage, Map<String, Object?>? careStats}) _nextStage({
+  required PlantStage current,
+  required int ageSeconds,
+  required StrainDef strain,
+  required double lightHoursPerDay,
+  required Map<String, Object?> careStats,
+}) {
+  final floweringStartedAt = careStats['floweringStartedAtSeconds'];
+  switch (current) {
+    case PlantStage.seed:
+      if (ageSeconds >= plantSeedGerminationSeconds) {
+        return (stage: PlantStage.germination, careStats: null);
+      }
+    case PlantStage.germination:
+      if (ageSeconds >= plantGerminationSeedlingSeconds) {
+        return (stage: PlantStage.seedling, careStats: null);
+      }
+    case PlantStage.seedling:
+      if (ageSeconds >= plantSeedlingVegetativeSeconds) {
+        return (stage: PlantStage.vegetative, careStats: null);
+      }
+    case PlantStage.vegetative:
+      if (strain.type == StrainType.auto && ageSeconds >= 30 * 86400) {
+        return (
+          stage: PlantStage.flowering,
+          careStats: {...careStats, 'floweringStartedAtSeconds': ageSeconds},
+        );
+      }
+      if (ageSeconds >= strain.vegRecommendedDays * 86400) {
+        if (lightHoursPerDay <= 12) {
+          return (
+            stage: PlantStage.flowering,
+            careStats: {...careStats, 'floweringStartedAtSeconds': ageSeconds},
+          );
+        }
+        return (stage: PlantStage.preflower, careStats: null);
+      }
+    case PlantStage.preflower:
+      if (lightHoursPerDay <= 12) {
+        return (
+          stage: PlantStage.flowering,
+          careStats: {...careStats, 'floweringStartedAtSeconds': ageSeconds},
+        );
+      }
+    case PlantStage.flowering:
+      final start = floweringStartedAt is int ? floweringStartedAt : ageSeconds;
+      if (ageSeconds - start >= strain.floweringDays * 86400) {
+        return (stage: PlantStage.ripe, careStats: null);
+      }
+    case PlantStage.ripe:
+      break;
+  }
+  return (stage: current, careStats: null);
+}
+
+double _nutrientPhaseMultiplier(PlantStage stage) => switch (stage) {
+  PlantStage.seed || PlantStage.germination => 0.2,
+  PlantStage.seedling => 0.5,
+  PlantStage.vegetative || PlantStage.preflower => 1,
+  PlantStage.flowering => 1.15,
+  PlantStage.ripe => 0.2,
+};
+
+double _stressPressure({
+  required double moisture,
+  required double nutrients,
+  required double temperature,
+  required double humidity,
+  required double lightFactor,
+}) {
+  var pressure = 0.0;
+  if (moisture < 25 || moisture > 88) pressure += 1;
+  if (nutrients < 18 || nutrients > 92) pressure += 0.8;
+  if (temperature < 16 || temperature > 30) pressure += 1;
+  if (humidity < 25 || humidity > 80) pressure += 0.8;
+  if (lightFactor < 0.35 || lightFactor > 1.5) pressure += 0.7;
+  return pressure;
+}
+
+double _growthFactor({
+  required double moisture,
+  required double nutrients,
+  required double temperature,
+  required double humidity,
+  required double lightFactor,
+  required double health,
+}) {
+  double closeness(double value, double center, double radius) =>
+      (1 - (value - center).abs() / radius).clamp(0, 1).toDouble();
+  final moistureFactor = closeness(moisture, 58, 45);
+  final nutrientFactor = closeness(nutrients, 55, 55);
+  final temperatureFactor = closeness(temperature, 23, 12);
+  final humidityFactor = closeness(humidity, 55, 45);
+  final light = lightFactor.clamp(0, 1).toDouble();
+  final healthFactor = health / 100;
+  return moistureFactor *
+      nutrientFactor *
+      temperatureFactor *
+      humidityFactor *
+      light *
+      healthFactor;
+}
+
+Map<String, Object?> _updatedCareStats(
+  Map<String, Object?> current,
+  PlantStage stage,
+  bool optimal,
+) {
+  final existing = current[stage.name];
+  final seconds = existing is int ? existing : 0;
+  return {
+    ...current,
+    stage.name: seconds + (optimal ? 60 : 0),
+  };
+}
