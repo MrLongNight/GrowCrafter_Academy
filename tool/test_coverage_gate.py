@@ -16,10 +16,10 @@ class CoverageGateTest(unittest.TestCase):
     def tearDown(self):
         self.temporary_directory.cleanup()
 
-    def write_core_file(self, name):
+    def write_core_file(self, name, content="// fixture\n"):
         path = self.core / name
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text("// fixture\n", encoding="utf-8")
+        path.write_text(content, encoding="utf-8")
         return path
 
     def write_report(self, *sources):
@@ -38,7 +38,7 @@ class CoverageGateTest(unittest.TestCase):
 
         self.assertFalse(passed)
         self.assertTrue(any("untested.dart: 0.0%" in line for line in output))
-        self.assertIn("Coverage gate failed: every lib/core/*.dart file must be present in LCOV and reach 80%; aggregate Core coverage must reach 90%.", output)
+        self.assertTrue(any("Coverage gate failed:" in line for line in output))
 
     def test_all_files_meet_per_file_and_aggregate_thresholds(self):
         self.write_core_file("first.dart")
@@ -58,12 +58,13 @@ class CoverageGateTest(unittest.TestCase):
         self.assertIn("Core line coverage: 18/20 (90.0%)", output)
         self.assertIn("Coverage gate passed.", output)
 
-    def test_imported_declaration_only_file_is_not_scored(self):
-        self.write_core_file("declarations.dart")
+    def test_marked_declaration_only_file_can_be_omitted_from_lcov(self):
+        self.write_core_file(
+            "declarations.dart",
+            "// coverage: declaration-only\nconst int answer = 42;\n",
+        )
         self.write_core_file("logic.dart")
         self.write_report(
-            "SF:lib/core/declarations.dart",
-            "end_of_record",
             "SF:lib/core/logic.dart",
             *(f"DA:{line},1" for line in range(1, 11)),
             "end_of_record",
@@ -73,9 +74,25 @@ class CoverageGateTest(unittest.TestCase):
 
         self.assertTrue(passed)
         self.assertIn(
-            "lib/core/declarations.dart: N/A (imported; no executable lines)",
+            "lib/core/declarations.dart: N/A (marked declaration-only; omitted by Dart coverage)",
             output,
         )
+
+    def test_unmarked_file_with_empty_lcov_entry_fails(self):
+        self.write_core_file("empty.dart")
+        self.write_core_file("logic.dart")
+        self.write_report(
+            "SF:lib/core/empty.dart",
+            "end_of_record",
+            "SF:lib/core/logic.dart",
+            *(f"DA:{line},1" for line in range(1, 11)),
+            "end_of_record",
+        )
+
+        passed, output = evaluate_coverage(self.core, self.report)
+
+        self.assertFalse(passed)
+        self.assertTrue(any("empty.dart: 0.0%" in line for line in output))
 
     def test_per_file_threshold_fails_even_when_aggregate_is_high(self):
         self.write_core_file("weak.dart")
