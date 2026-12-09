@@ -13,7 +13,10 @@ void main() {
       manifest,
       contains('android:dataExtractionRules="@xml/data_extraction_rules"'),
     );
-    expect(manifest, contains('android:fullBackupContent="@xml/backup_rules"'));
+    expect(
+      manifest,
+      contains('android:fullBackupContent="@xml/backup_rules"'),
+    );
   });
 
   test('Android app requests landscape orientation as a game', () async {
