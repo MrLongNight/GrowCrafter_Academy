@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:growcrafter_academy/app/game_session.dart';
 import 'package:growcrafter_academy/core/events/game_event.dart';
 import 'package:growcrafter_academy/core/time/clock.dart';
-import 'package:growcrafter_academy/core/time/sim_clock.dart';
+import 'package:growcrafter_academy/core/sim/simulation_engine.dart';
 import 'package:growcrafter_academy/core/time/time_controller.dart';
 
 /// Advances simulation time once per foreground second.
@@ -13,6 +13,7 @@ final class ForegroundTicker {
     required this.session,
     required this.clock,
     this.onEvent,
+    this.engine = const SimulationEngine(),
   });
 
   /// Session receiving updated snapshots.
@@ -23,6 +24,9 @@ final class ForegroundTicker {
 
   /// Receives boost and simulation events.
   final void Function(GameEvent event)? onEvent;
+
+  /// Pure simulation engine used for each elapsed time segment.
+  final SimulationEngine engine;
 
   Timer? _timer;
   DateTime? _lastTickUtc;
@@ -58,7 +62,7 @@ final class ForegroundTicker {
       return;
     }
 
-    final simClock = SimClock.fromState(current.sim);
+    var nextState = current;
     var timeSettings = current.time;
     final events = <GameEvent>[];
     final segments = TimeController.segments(
@@ -68,7 +72,9 @@ final class ForegroundTicker {
       onEvent: events.add,
     );
     for (final segment in segments) {
-      simClock.advance(segment.simDelta, (_) {});
+      final output = engine.advance(nextState, segment.simDelta);
+      nextState = output.state;
+      events.addAll(output.events);
     }
 
     final boost = timeSettings.activeBoost;
@@ -79,9 +85,8 @@ final class ForegroundTicker {
       }
     }
 
-    final updated = current.copyWith(
+    final updated = nextState.copyWith(
       lastSeenUtc: now,
-      sim: simClock.toState(),
       time: timeSettings,
     );
     session.applyState(updated);
