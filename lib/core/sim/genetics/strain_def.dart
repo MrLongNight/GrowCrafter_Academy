@@ -1,3 +1,4 @@
+// Parsing stays beside serialization so the validated schema is easy to review.
 // ignore_for_file: sort_constructors_first
 
 /// Stable strain classification used by the simulation
