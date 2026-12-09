@@ -82,6 +82,10 @@
       }
     }
   },
+  "game_event_save_failed": "Der Spielstand konnte nicht gespeichert werden. Prüfe den freien Speicherplatz. Der erneute Versuch erfolgt automatisch.",
+  "@game_event_save_failed": {
+    "description": "Scheduled save failure with automatic retry notice."
+  },
   "game_event_save_recovered": "Beschädigter Spielstand wurde aus der Sicherung wiederhergestellt.",
   "@game_event_save_recovered": {
     "description": "Save recovery notice."
