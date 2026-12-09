@@ -51,7 +51,7 @@ abstract final class Diagnosis {
     if (plant.moisture < diagnosisDryMoistureThreshold ||
         plant.moisture > diagnosisWetMoistureThreshold) {
       findings.add(
-        DiagnosisFinding(
+        const DiagnosisFinding(
           symptom: PlantSymptom.droopy,
           confidence: 0.86,
           learnLinkId: 'plant-care-watering',
