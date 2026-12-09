@@ -7,10 +7,8 @@ import 'package:growcrafter_academy/core/sim/plant_state.dart';
 /// Result of advancing one plant by one fixed simulation minute.
 final class PlantSimulationResult {
   /// Creates a plant simulation result.
-  PlantSimulationResult({
-    required this.plant,
-    required List<GameEvent> events,
-  }) : events = List<GameEvent>.unmodifiable(events);
+  PlantSimulationResult({required this.plant, required List<GameEvent> events})
+    : events = List<GameEvent>.unmodifiable(events);
 
   /// Updated plant state.
   final PlantState plant;
@@ -29,9 +27,11 @@ final class PlantSimulation {
     required double lightFactor,
     required double lightHoursPerDay,
   }) {
-    if (!lightFactor.isFinite || lightFactor < 0 ||
+    if (!lightFactor.isFinite ||
+        lightFactor < 0 ||
         !lightHoursPerDay.isFinite ||
-        lightHoursPerDay < 0 || lightHoursPerDay > 24) {
+        lightHoursPerDay < 0 ||
+        lightHoursPerDay > 24) {
       throw ArgumentError('Invalid plant light conditions.');
     }
     if (plant.stage == PlantStage.ripe) {
@@ -39,18 +39,18 @@ final class PlantSimulation {
     }
 
     final age = plant.ageSimSeconds + 60;
-    final waterUse = plantBaseWaterConsumption *
+    final waterUse =
+        plantBaseWaterConsumption *
         (0.4 + plant.size) *
         (1 + (climate.temperatureCelsius - 20).clamp(0, 15) / 30) *
         (0.7 + climate.relativeHumidityPercent / 100) *
         (0.5 + lightFactor.clamp(0, 2));
-    final nutrientUse = plantBaseNutrientConsumption *
+    final nutrientUse =
+        plantBaseNutrientConsumption *
         (0.5 + plant.size) *
         _nutrientPhaseMultiplier(plant.stage);
     final moisture = (plant.moisture - waterUse).clamp(0, 100).toDouble();
-    final nutrients = (plant.nutrients - nutrientUse)
-        .clamp(0, 100)
-        .toDouble();
+    final nutrients = (plant.nutrients - nutrientUse).clamp(0, 100).toDouble();
 
     final stressPressure = _stressPressure(
       moisture: moisture,
@@ -59,20 +59,22 @@ final class PlantSimulation {
       humidity: climate.relativeHumidityPercent,
       lightFactor: lightFactor,
     );
-    final stress = (plant.stress +
-            stressPressure * plantStressGainPerMinute -
-            (stressPressure == 0 ? plantStressRecoveryPerMinute : 0))
-        .clamp(0, 100)
-        .toDouble();
+    final stress =
+        (plant.stress +
+                stressPressure * plantStressGainPerMinute -
+                (stressPressure == 0 ? plantStressRecoveryPerMinute : 0))
+            .clamp(0, 100)
+            .toDouble();
     final rootDamage = moisture > 88
         ? plantRootDamagePerMinute
         : -plantRootDamagePerMinute * 0.25;
     final rootHealth = (plant.rootHealth - rootDamage).clamp(0, 100).toDouble();
-    final health = (plant.health -
-            (stress > 75 ? plantHealthDamagePerMinute : 0) +
-            (stress < 20 ? plantStressRecoveryPerMinute * 0.2 : 0))
-        .clamp(0, 100)
-        .toDouble();
+    final health =
+        (plant.health -
+                (stress > 75 ? plantHealthDamagePerMinute : 0) +
+                (stress < 20 ? plantStressRecoveryPerMinute * 0.2 : 0))
+            .clamp(0, 100)
+            .toDouble();
 
     final growthConditions = _growthFactor(
       moisture: moisture,
@@ -82,14 +84,11 @@ final class PlantSimulation {
       lightFactor: lightFactor,
       health: health,
     );
-    final size = plant.size +
-        plantMaximumGrowthPerMinute * growthConditions;
-    final stageCareStats = plant.stage == PlantStage.flowering &&
+    final size = plant.size + plantMaximumGrowthPerMinute * growthConditions;
+    final stageCareStats =
+        plant.stage == PlantStage.flowering &&
             plant.careStats['floweringStartedAtSeconds'] is! int
-        ? {
-            ...plant.careStats,
-            'floweringStartedAtSeconds': plant.ageSimSeconds,
-          }
+        ? {...plant.careStats, 'floweringStartedAtSeconds': plant.ageSimSeconds}
         : plant.careStats;
     final nextStage = _nextStage(
       current: plant.stage,
@@ -127,7 +126,9 @@ final class PlantSimulation {
         (plant.rootHealth > 0 && rootHealth <= 0)) {
       events.add(
         PlantDied(
-          cause: rootHealth <= 0 ? PlantDeathCause.rootRot : PlantDeathCause.neglect,
+          cause: rootHealth <= 0
+              ? PlantDeathCause.rootRot
+              : PlantDeathCause.neglect,
         ),
       );
     }
@@ -251,8 +252,5 @@ Map<String, Object?> _updatedCareStats(
 ) {
   final existing = current[stage.name];
   final seconds = existing is int ? existing : 0;
-  return {
-    ...current,
-    stage.name: seconds + (optimal ? 60 : 0),
-  };
+  return {...current, stage.name: seconds + (optimal ? 60 : 0)};
 }
