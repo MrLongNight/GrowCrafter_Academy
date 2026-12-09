@@ -1,3 +1,5 @@
+import 'package:growcrafter_academy/core/sim/equipment_setup.dart';
+import 'package:growcrafter_academy/core/sim/room_environment.dart';
 import 'package:growcrafter_academy/core/state/json_value.dart';
 
 /// Immutable player preferences persisted with the game state.
@@ -242,9 +244,10 @@ final class RoomState {
   new({
     required this.plantSlots,
     required this.tent,
-    required Map<String, Object?> equipment,
+    required this.equipment,
+    required this.environment,
     Map<String, Object?> additionalFields = const {},
-  }) : equipment = freezeJsonObject(equipment),
+  }) :
        additionalFields = freezeJsonObject(additionalFields) {
     if (plantSlots < 0 || plantSlots > 3) {
       throw ArgumentError.value(plantSlots, 'plantSlots');
@@ -264,11 +267,17 @@ final class RoomState {
     return RoomState(
       plantSlots: plantSlots,
       tent: rawTent as String?,
-      equipment: readJsonObject(json['equipment'], 'room.equipment'),
+      equipment: EquipmentSetup.fromJson(
+        readJsonObject(json['equipment'], 'room.equipment'),
+      ),
+      environment: RoomEnvironment.fromJson(
+        readJsonObject(json['environment'], 'room.environment'),
+      ),
       additionalFields: jsonAdditionalFields(json, const {
         'plantSlots',
         'tent',
         'equipment',
+        'environment',
       }),
     );
   }
@@ -280,7 +289,10 @@ final class RoomState {
   final String? tent;
 
   /// Equipment installation and placement data.
-  final Map<String, Object?> equipment;
+  final EquipmentSetup equipment;
+
+  /// Baseline temperature and humidity of the player's room.
+  final RoomEnvironment environment;
 
   /// Forward-compatible fields not yet modeled by this app version.
   final Map<String, Object?> additionalFields;
@@ -290,12 +302,14 @@ final class RoomState {
     int? plantSlots,
     String? tent,
     bool clearTent = false,
-    Map<String, Object?>? equipment,
+    EquipmentSetup? equipment,
+    RoomEnvironment? environment,
     Map<String, Object?>? additionalFields,
   }) => RoomState(
     plantSlots: plantSlots ?? this.plantSlots,
     tent: clearTent ? null : tent ?? this.tent,
     equipment: equipment ?? this.equipment,
+    environment: environment ?? this.environment,
     additionalFields: additionalFields ?? this.additionalFields,
   );
 
@@ -304,6 +318,7 @@ final class RoomState {
     ...copyJsonObject(additionalFields),
     'plantSlots': plantSlots,
     'tent': tent,
-    'equipment': copyJsonObject(equipment),
+    'equipment': equipment.toJson(),
+    'environment': environment.toJson(),
   };
 }
