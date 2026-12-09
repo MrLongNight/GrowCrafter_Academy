@@ -1,3 +1,5 @@
+import 'dart:isolate';
+
 import 'package:growcrafter_academy/core/config/time_config.dart';
 import 'package:growcrafter_academy/core/events/game_event.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
@@ -28,6 +30,9 @@ final class OfflineSegmentResult {
 }
 
 /// Applies one simulation chunk and returns its updated state and metrics.
+///
+/// Implementations used by long catch-ups must be top-level functions (not
+/// closures capturing UI or service objects) so they can be sent to an isolate.
 typedef OfflineSegmentSimulator = OfflineSegmentResult Function(
   GameState state,
   Duration simElapsed,
@@ -67,23 +72,66 @@ final class CatchUpService {
   /// Maximum real-time size of a single simulation chunk.
   static const maxChunkRealTime = maxCatchUpChunkRealTime;
 
-  /// Long catch-ups yield cooperatively between groups of chunks.
-  static const cooperativeYieldThreshold =
-      catchUpCooperativeYieldThreshold;
+  /// Minimum real-time duration moved to a worker isolate.
+  static const isolateThreshold = catchUpIsolateThreshold;
 
-  /// Number of chunks processed between cooperative yields.
-  static const yieldEveryChunks = catchUpYieldEveryChunks;
+  /// Maximum simulated fixed steps between fallback event-loop yields.
+  static const fallbackYieldEverySimulationSteps =
+      catchUpYieldEverySimulationSteps;
 
   /// Applies elapsed time since [GameState.lastSeenUtc].
   ///
-  /// The interval is clamped to [maxCatchUp], split at persisted boost
-  /// boundaries, and passed to [simulateSegment] in bounded real-time chunks.
-  /// Long intervals yield to the event loop every [yieldEveryChunks] chunks.
+  /// Intervals shorter than one hour run synchronously. Longer intervals run
+  /// in a worker isolate and exchange only JSON-compatible state/results.
+  /// If isolate creation is unavailable, the inline fallback yields after
+  /// [fallbackYieldEverySimulationSteps] simulated one-minute steps.
   Future<CatchUpResult> run({
     required GameState state,
     required DateTime nowUtc,
     required OfflineSegmentSimulator simulateSegment,
     void Function(GameEvent event)? onEvent,
+  }) async {
+    final requestedDelta = nowUtc.toUtc().difference(state.lastSeenUtc);
+    if (!requestedDelta.isNegative && requestedDelta >= isolateThreshold) {
+      try {
+        final payload = await Isolate.run<Map<String, Object?>>(
+          () => _runCatchUpIsolate(
+            stateJson: state.toJson(),
+            nowUtcIso: nowUtc.toUtc().toIso8601String(),
+            simulateSegment: simulateSegment,
+          ),
+        );
+        final result = _decodeCatchUpResult(payload);
+        if (onEvent != null) {
+          result.events.forEach(onEvent);
+        }
+        return result;
+      } on IsolateSpawnException {
+        // Continue below using the bounded inline fallback.
+      } on UnsupportedError {
+        // Platforms without isolate support use the bounded inline fallback.
+      }
+    }
+
+    final result = await _runInline(
+      state: state,
+      nowUtc: nowUtc,
+      simulateSegment: simulateSegment,
+      yieldEverySimulationSteps: requestedDelta >= isolateThreshold
+          ? fallbackYieldEverySimulationSteps
+          : null,
+    );
+    if (onEvent != null) {
+      result.events.forEach(onEvent);
+    }
+    return result;
+  }
+
+  Future<CatchUpResult> _runInline({
+    required GameState state,
+    required DateTime nowUtc,
+    required OfflineSegmentSimulator simulateSegment,
+    required int? yieldEverySimulationSteps,
   }) async {
     final now = nowUtc.toUtc();
     final requestedDelta = now.difference(state.lastSeenUtc);
@@ -115,7 +163,7 @@ final class CatchUpService {
     var simulatedTime = Duration.zero;
     var phaseChanges = 0;
     var coinsEarned = 0;
-    var chunksProcessed = 0;
+    var simulatedStepsSinceYield = 0;
     final deaths = <PlantDeathCause>[];
 
     for (final segment in segments) {
@@ -125,6 +173,7 @@ final class CatchUpService {
             ? maxChunkRealTime
             : remaining;
         final simChunk = realChunk * segment.factor.multiplier;
+        final previousSimNow = simClock.simNow;
         final outcome = simulateSegment(currentState, simChunk);
         simClock.advance(simChunk, (_) {});
 
@@ -135,11 +184,14 @@ final class CatchUpService {
         coinsEarned += outcome.coinsEarned;
         deaths.addAll(outcome.deaths);
         remaining -= realChunk;
-        chunksProcessed++;
 
-        if (realDelta > cooperativeYieldThreshold &&
-            chunksProcessed % yieldEveryChunks == 0) {
-          await Future<void>.delayed(Duration.zero);
+        if (yieldEverySimulationSteps != null) {
+          simulatedStepsSinceYield +=
+              simClock.simNow.difference(previousSimNow).inMinutes;
+          if (simulatedStepsSinceYield >= yieldEverySimulationSteps) {
+            await Future<void>.delayed(Duration.zero);
+            simulatedStepsSinceYield = 0;
+          }
         }
       }
     }
@@ -180,16 +232,87 @@ final class CatchUpService {
     );
     events.add(summary);
 
-    final immutableEvents = List<GameEvent>.unmodifiable(events);
-    if (onEvent != null) {
-      immutableEvents.forEach(onEvent);
-    }
-
     return CatchUpResult(
       state: updatedState,
       summary: summary,
-      events: immutableEvents,
+      events: List<GameEvent>.unmodifiable(events),
       remainingAccumulator: simClock.accumulator,
     );
   }
+}
+
+Future<Map<String, Object?>> _runCatchUpIsolate({
+  required Map<String, Object?> stateJson,
+  required String nowUtcIso,
+  required OfflineSegmentSimulator simulateSegment,
+}) async {
+  final state = GameState.fromJson(stateJson);
+  final result = await const CatchUpService()._runInline(
+    state: state,
+    nowUtc: DateTime.parse(nowUtcIso),
+    simulateSegment: simulateSegment,
+    yieldEverySimulationSteps: null,
+  );
+  return _encodeCatchUpResult(result);
+}
+
+Map<String, Object?> _encodeCatchUpResult(CatchUpResult result) =>
+    <String, Object?>{
+      'state': result.state.toJson(),
+      'realTimeMicros': result.summary.realTime.inMicroseconds,
+      'simulatedTimeMicros': result.summary.simulatedTime.inMicroseconds,
+      'coinsEarned': result.summary.coinsEarned,
+      'phaseChanges': result.summary.phaseChanges,
+      'warnings': result.summary.warnings.map((warning) => warning.name).toList(),
+      'deaths': result.summary.deaths.map((death) => death.name).toList(),
+      'boostExpired': result.events.any((event) => event is BoostExpired),
+      'remainingAccumulatorMicros':
+          result.remainingAccumulator.inMicroseconds,
+    };
+
+CatchUpResult _decodeCatchUpResult(Map<String, Object?> payload) {
+  final stateJson = payload['state']! as Map<String, Object?>;
+  final warnings = (payload['warnings']! as List<Object?>)
+      .cast<String>()
+      .map(CatchUpWarningReason.values.byName)
+      .toList(growable: false);
+  final deaths = (payload['deaths']! as List<Object?>)
+      .cast<String>()
+      .map(PlantDeathCause.values.byName)
+      .toList(growable: false);
+  final summary = OfflineSummary(
+    realTime: Duration(microseconds: payload['realTimeMicros']! as int),
+    simulatedTime: Duration(
+      microseconds: payload['simulatedTimeMicros']! as int,
+    ),
+    coinsEarned: payload['coinsEarned']! as int,
+    phaseChanges: payload['phaseChanges']! as int,
+    warnings: List<CatchUpWarningReason>.unmodifiable(warnings),
+    deaths: List<PlantDeathCause>.unmodifiable(deaths),
+  );
+  final events = <GameEvent>[];
+  if (payload['boostExpired'] == true) {
+    events.add(const BoostExpired());
+  }
+  for (final warning in warnings) {
+    switch (warning) {
+      case CatchUpWarningReason.clockMovedBackwards:
+        events.add(const ClockMovedBackwards());
+      case CatchUpWarningReason.catchUpCapped:
+        events.add(const CatchUpCapped());
+    }
+  }
+  for (final death in deaths) {
+    events.add(PlantDied(cause: death));
+  }
+  events.add(summary);
+
+  return CatchUpResult(
+    state: GameState.fromJson(stateJson),
+    summary: summary,
+    events: List<GameEvent>.unmodifiable(events),
+    remainingAccumulator: Duration(
+      microseconds: payload['remainingAccumulatorMicros']! as int,
+    ),
+  );
 }
