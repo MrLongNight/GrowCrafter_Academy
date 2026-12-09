@@ -72,7 +72,8 @@ final class Phenotype {
       if (value is! num ||
           !value.toDouble().isFinite ||
           value < minimum ||
-          (minimum == 0 && value > 1 && key.endsWith('Tolerance'))) {
+          (minimum == 0 && value > 1 &&
+              (key == 'stressTolerance' || key == 'moldSusceptibility'))) {
         throw FormatException('Invalid phenotype.$key.');
       }
       return value.toDouble();
