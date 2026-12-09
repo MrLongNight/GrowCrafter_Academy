@@ -119,6 +119,7 @@ final class SimulationEngine {
         lightFactor: lightOn ? equipment.lamp.lightFactor : 0,
         lightHoursPerDay: equipment.timer.hoursOn.toDouble(),
         rng: rng,
+        lightOn: lightOn,
       );
       plants.add(result.plant);
       events.addAll(result.events);
