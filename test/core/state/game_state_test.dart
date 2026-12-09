@@ -19,8 +19,14 @@ void main() {
       expect(state.lastSeenUtc, state.createdAtUtc);
       expect(state.settings['language'], 'de');
       expect(state.settings['examsEnabled'], isTrue);
-      expect(state.settings['permanentSpeedFactor'], 'x2');
+      expect(state.settings.containsKey('permanentSpeedFactor'), isFalse);
+      expect(state.time['permanentFactor'], 'x2');
+      expect(state.time['activeBoost'], isNull);
+      expect(state.sim['nowUtc'], state.createdAtUtc.toIso8601String());
+      expect(state.sim['accumulatorMicros'], 0);
       expect(state.wallet['coins'], 500);
+      expect(state.time['permanentFactor'], 'x2');
+      expect(state.sim['nowUtc'], state.lastSeenUtc.toIso8601String());
       expect(state.room['plantSlots'], 3);
       expect(state.progress['xp'], 0);
       expect(state.inventory, isEmpty);
@@ -36,8 +42,11 @@ void main() {
       json['settings'] = <String, Object?>{
         'language': 'en',
         'examsEnabled': false,
-        'permanentSpeedFactor': 'x1',
         'reminderIntervalHours': 24,
+      };
+      json['time'] = <String, Object?>{
+        'permanentFactor': 'x1',
+        'activeBoost': null,
       };
       json['player'] = <String, Object?>{
         'appearance': <String, Object?>{'hair': 'short'},
@@ -130,16 +139,16 @@ void main() {
       expect(() => GameState.fromJson(invalidRng), throwsFormatException);
     });
 
-    test('loads the frozen v1 JSON fixture and migrates it to v2', () async {
+    test('loads the frozen v1 JSON fixture and migrates it to v3', () async {
       final fixture = await File('test/fixtures/save/v1.json').readAsString();
       final source = jsonDecode(fixture) as Map<String, Object?>;
 
       final migrated = SaveMigrator.migrate(source);
       final state = GameState.fromJson(source);
 
-      expect(migrated['schemaVersion'], 2);
+      expect(migrated['schemaVersion'], 3);
       expect(migrated['progress'], <String, Object?>{'xp': 0});
-      expect(state.schemaVersion, 2);
+      expect(state.schemaVersion, 3);
       expect(state.progress['xp'], 0);
       expect(state.wallet['coins'], 500);
     });
@@ -158,7 +167,7 @@ void main() {
 
       expect(source, <String, Object?>{'schemaVersion': 1, 'unknown': 'keep'});
       expect(migrated['unknown'], 'keep');
-      expect(migrated['schemaVersion'], 2);
+      expect(migrated['schemaVersion'], 3);
     });
   });
 }

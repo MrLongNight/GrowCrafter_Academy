@@ -86,6 +86,47 @@ void main() {
     expect(segments.single.simDelta, const Duration(hours: 3));
   });
 
+  test('persists permanent factor and active boost as JSON', () {
+    final boost = BoostState(
+      factor: SpeedFactor.x6,
+      startsAtUtc: start.add(const Duration(minutes: 5)),
+      endsAtUtc: start.add(const Duration(minutes: 45)),
+    );
+    final settings = TimeSettings(
+      permanentFactor: SpeedFactor.x2,
+      activeBoost: boost,
+    );
+
+    final json = settings.toJson();
+    final restored = TimeSettings.fromJson(json);
+
+    expect(restored.toJson(), json);
+    expect(restored.activeBoost?.factor, SpeedFactor.x6);
+    expect(restored.activeBoost?.startsAtUtc, boost.startsAtUtc);
+    expect(restored.activeBoost?.endsAtUtc, boost.endsAtUtc);
+  });
+
+  test('rejects invalid persisted time settings', () {
+    expect(
+      () => TimeSettings.fromJson(<String, Object?>{
+        'permanentFactor': 'x3',
+        'activeBoost': null,
+      }),
+      throwsFormatException,
+    );
+    expect(
+      () => TimeSettings.fromJson(<String, Object?>{
+        'permanentFactor': 'x1',
+        'activeBoost': <String, Object?>{
+          'factor': 'x3',
+          'startsAtUtc': start.toIso8601String(),
+          'endsAtUtc': start.toIso8601String(),
+        },
+      }),
+      throwsFormatException,
+    );
+  });
+
   test('permanent factor accepts only x1 or x2', () {
     expect(
       () => TimeSettings(permanentFactor: SpeedFactor.x3),

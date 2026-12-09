@@ -58,6 +58,30 @@ void main() {
     expect(actual.accumulator, reference.accumulator);
   });
 
+  test('serializes and restores the clock remainder before advancing', () {
+    final uninterrupted = SimClock(initialSimTime: start);
+    final saved = SimClock(initialSimTime: start);
+
+    uninterrupted.advance(const Duration(seconds: 120), (_) {});
+    saved.advance(const Duration(seconds: 75), (_) {});
+    final restored = SimClock.fromState(saved.toState());
+    restored.advance(const Duration(seconds: 45), (_) {});
+
+    expect(restored.simNow, uninterrupted.simNow);
+    expect(restored.accumulator, uninterrupted.accumulator);
+    expect(restored.toState(), uninterrupted.toState());
+  });
+
+  test('rejects invalid serialized clock remainders', () {
+    expect(
+      () => SimClock.fromState(<String, Object?>{
+        'nowUtc': start.toIso8601String(),
+        'accumulatorMicros': kSimStep.inMicroseconds,
+      }),
+      throwsFormatException,
+    );
+  });
+
   test('normalizes the initial simulation instant to UTC', () {
     final clock = SimClock(
       initialSimTime: DateTime.parse('2026-12-08T13:00:00+01:00'),

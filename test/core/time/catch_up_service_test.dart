@@ -9,9 +9,12 @@ import 'package:growcrafter_academy/core/time/time_controller.dart';
 void main() {
   final start = DateTime.utc(2026, 12, 8);
 
-  GameState createState(DateTime lastSeenUtc) {
-    final json = GameState.initial(nowUtc: start, rng: SeededRng(7)).toJson()
-      ..['lastSeenUtc'] = lastSeenUtc.toIso8601String();
+  GameState createState(DateTime lastSeenUtc, {TimeSettings? timeSettings}) {
+    final effectiveSettings =
+        timeSettings ?? TimeSettings(permanentFactor: SpeedFactor.x1);
+    final json = GameState.initial(nowUtc: start, rng: SeededRng(7)).toJson();
+    json['lastSeenUtc'] = lastSeenUtc.toIso8601String();
+    json['time'] = effectiveSettings.toJson();
     return GameState.fromJson(json);
   }
 
@@ -23,11 +26,10 @@ void main() {
     'one day offline advances the same simulation time as live ticks',
     () async {
       final state = createState(start);
-      final liveClock = SimClock(initialSimTime: start);
+      final liveClock = SimClock.fromState(state.sim);
       final result = await const CatchUpService().run(
         state: state,
         nowUtc: start.add(const Duration(days: 1)),
-        settings: TimeSettings(permanentFactor: SpeedFactor.x1),
         simulateSegment: (segmentState, simElapsed) {
           liveClock.advance(simElapsed, (_) {});
           return OfflineSegmentResult(
@@ -51,6 +53,8 @@ void main() {
         PlantDeathCause.mold,
       ]);
       expect(result.state.lastSeenUtc, start.add(const Duration(days: 1)));
+      expect(result.state.sim, liveClock.toState());
+      expect(result.remainingAccumulator, liveClock.accumulator);
     },
   );
 
@@ -62,7 +66,6 @@ void main() {
     final result = await const CatchUpService().run(
       state: state,
       nowUtc: now,
-      settings: TimeSettings(permanentFactor: SpeedFactor.x1),
       simulateSegment: advanceWithoutChanges,
       onEvent: events.add,
     );
@@ -80,7 +83,6 @@ void main() {
     final result = await const CatchUpService().run(
       state: state,
       nowUtc: start.subtract(const Duration(hours: 1)),
-      settings: TimeSettings(permanentFactor: SpeedFactor.x1),
       simulateSegment: advanceWithoutChanges,
       onEvent: events.add,
     );
@@ -92,34 +94,66 @@ void main() {
     expect(result.state.lastSeenUtc, start);
   });
 
-  test('applies boost segments during offline catch-up', () async {
-    final state = createState(start);
-    final boost = BoostState(
-      factor: SpeedFactor.x3,
-      startsAtUtc: start.add(const Duration(minutes: 30)),
-      endsAtUtc: start.add(const Duration(hours: 1)),
-    );
-    final events = <GameEvent>[];
-    var simulated = Duration.zero;
+  test('persists the unfinished fixed-step remainder during catch-up', () async {
+    final json = GameState.initial(nowUtc: start, rng: SeededRng(7)).toJson()
+      ..['time'] = TimeSettings(permanentFactor: SpeedFactor.x1).toJson()
+      ..['sim'] = <String, Object?>{
+        'nowUtc': start.toIso8601String(),
+        'accumulatorMicros': const Duration(seconds: 45).inMicroseconds,
+      };
+    final state = GameState.fromJson(json);
 
     final result = await const CatchUpService().run(
       state: state,
-      nowUtc: start.add(const Duration(hours: 2)),
-      settings: TimeSettings(
-        permanentFactor: SpeedFactor.x1,
-        activeBoost: boost,
-      ),
-      simulateSegment: (segmentState, simElapsed) {
-        simulated += simElapsed;
-        return OfflineSegmentResult(state: segmentState);
-      },
-      onEvent: events.add,
+      nowUtc: start.add(const Duration(seconds: 30)),
+      simulateSegment: advanceWithoutChanges,
     );
 
-    expect(simulated, const Duration(hours: 3));
-    expect(result.summary.simulatedTime, const Duration(hours: 3));
-    expect(events, contains(isA<BoostExpired>()));
+    expect(
+      result.state.sim['nowUtc'],
+      start.add(const Duration(minutes: 1)).toIso8601String(),
+    );
+    expect(result.remainingAccumulator, const Duration(seconds: 15));
+    expect(
+      result.state.sim['accumulatorMicros'],
+      const Duration(seconds: 15).inMicroseconds,
+    );
   });
+
+  test(
+    'applies boost segments and removes the expired boost from the save',
+    () async {
+      final boost = BoostState(
+        factor: SpeedFactor.x3,
+        startsAtUtc: start.add(const Duration(minutes: 30)),
+        endsAtUtc: start.add(const Duration(hours: 1)),
+      );
+      final state = createState(
+        start,
+        timeSettings: TimeSettings(
+          permanentFactor: SpeedFactor.x1,
+          activeBoost: boost,
+        ),
+      );
+      final events = <GameEvent>[];
+      var simulated = Duration.zero;
+
+      final result = await const CatchUpService().run(
+        state: state,
+        nowUtc: start.add(const Duration(hours: 2)),
+        simulateSegment: (segmentState, simElapsed) {
+          simulated += simElapsed;
+          return OfflineSegmentResult(state: segmentState);
+        },
+        onEvent: events.add,
+      );
+
+      expect(simulated, const Duration(hours: 3));
+      expect(result.summary.simulatedTime, const Duration(hours: 3));
+      expect(result.state.time['activeBoost'], isNull);
+      expect(events.whereType<BoostExpired>(), hasLength(1));
+    },
+  );
 
   test('processes thirty offline days within the performance budget', () async {
     final state = createState(start);
@@ -128,7 +162,6 @@ void main() {
     final result = await const CatchUpService().run(
       state: state,
       nowUtc: start.add(const Duration(days: 30)),
-      settings: TimeSettings(permanentFactor: SpeedFactor.x1),
       simulateSegment: advanceWithoutChanges,
     );
 
