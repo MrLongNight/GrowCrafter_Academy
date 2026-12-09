@@ -10,8 +10,14 @@ import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/core/state/save_restore_validator.dart';
 import 'package:path_provider/path_provider.dart';
 
+/// Minimal write contract consumed by the save scheduler.
+abstract interface class SaveWriter {
+  /// Persists one immutable game snapshot.
+  Future<void> save(GameState state);
+}
+
 /// Persists immutable game snapshots with atomic replacement and one backup.
-final class SaveRepository {
+final class SaveRepository implements SaveWriter {
   /// Creates a repository in an injected directory (also used by tests).
   new({required this.directory, this.onEvent, this.logger});
 
@@ -50,6 +56,7 @@ final class SaveRepository {
   Future<void> _writeQueue = Future<void>.value();
 
   /// Serializes writes so concurrent callers cannot race on the shared temp file.
+  @override
   Future<void> save(GameState state) {
     final write = _writeQueue.then((_) => _save(state));
     _writeQueue = write.then<void>(
