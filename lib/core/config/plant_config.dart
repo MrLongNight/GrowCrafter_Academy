@@ -24,3 +24,24 @@ const double plantHealthDamagePerMinute = 0.06;
 const int plantSeedGerminationSeconds = 86400;
 const int plantGerminationSeedlingSeconds = 259200;
 const int plantSeedlingVegetativeSeconds = 864000;
+
+/// Reference pot size used to normalize per-minute water consumption.
+const double plantReferencePotSizeLiters = 10;
+
+/// Lower clamp for the water-use adjustment from pot size.
+const double plantMinimumPotWaterFactor = 0.5;
+
+/// Upper clamp for the water-use adjustment from pot size.
+const double plantMaximumPotWaterFactor = 2;
+
+/// Initial nutrient reserve for the light substrate preset.
+const double plantLightSubstrateInitialNutrients = 45;
+
+/// Initial nutrient reserve for the pre-fertilized substrate preset.
+const double plantPreFertilizedSubstrateInitialNutrients = 75;
+
+/// Age in seconds at which an auto variety enters flowering.
+const int plantAutoFloweringAgeSeconds = 30 * 86400;
+
+/// Maximum daily light hours that trigger photoperiod flowering.
+const double plantPhotoperiodFloweringHours = 12;
