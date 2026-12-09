@@ -168,8 +168,7 @@ final class ClimateEquipmentSetup {
         (tentVolumeCubicMeters * climateTargetAirExchangesPerHour);
     return ClimateEquipmentProfile(
       tentVolumeCubicMeters: tentVolumeCubicMeters,
-      lampHeatLoad:
-          lamp.powerWatts * (1 - lamp.efficiency) * climateLampHeatPerWattScale,
+      lampHeatLoad: lamp.powerWatts * (1 - lamp.efficiency) * climateLampHeatPerWattScale,
       exhaustEffectiveness: airExchange.clamp(0, 1).toDouble(),
       circulationEffectiveness: circulation.airMovement,
       filterResistance: filter.resistance,
@@ -177,17 +176,23 @@ final class ClimateEquipmentSetup {
   }
 
   void _validate() {
-    if (!tentVolumeCubicMeters.isFinite || tentVolumeCubicMeters <= 0 ||
-        !lamp.powerWatts.isFinite || lamp.powerWatts <= 0 ||
-        !lamp.efficiency.isFinite || lamp.efficiency <= 0 ||
+    if (!tentVolumeCubicMeters.isFinite ||
+        tentVolumeCubicMeters <= 0 ||
+        !lamp.powerWatts.isFinite ||
+        lamp.powerWatts <= 0 ||
+        !lamp.efficiency.isFinite ||
+        lamp.efficiency <= 0 ||
         lamp.efficiency > 1 ||
-        !lamp.distanceCentimeters.isFinite || lamp.distanceCentimeters <= 0 ||
+        !lamp.distanceCentimeters.isFinite ||
+        lamp.distanceCentimeters <= 0 ||
         !exhaust.airflowCubicMetersPerHour.isFinite ||
         exhaust.airflowCubicMetersPerHour < 0 ||
-        !filter.resistance.isFinite || filter.resistance < 0 ||
+        !filter.resistance.isFinite ||
+        filter.resistance < 0 ||
         filter.resistance > 1 ||
         !circulation.airMovement.isFinite ||
-        circulation.airMovement < 0 || circulation.airMovement > 1 ||
+        circulation.airMovement < 0 ||
+        circulation.airMovement > 1 ||
         !sensor.temperatureErrorCelsius.isFinite ||
         sensor.temperatureErrorCelsius.abs() > thermometerMaximumErrorCelsius ||
         !sensor.humidityErrorPercent.isFinite ||
