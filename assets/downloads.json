@@ -156,6 +156,26 @@
       "id": "pflanze_bluete2_schimmel",
       "url": "https://nebulacafe.studio/api/image/cmxfksmcm001dlc08xbnf7ey3?i=0&download=1",
       "path": "assets/source/generated/pflanzen/pflanze_bluete2_schimmel.png"
+    },
+    {
+      "id": "thermo_hygrometer_shop",
+      "url": "https://nebulacafe.studio/api/image/cmxflz3br0027lc08jfoanwgv?i=0&download=1",
+      "path": "assets/source/generated/equipment/thermo_hygrometer_shop.png"
+    },
+    {
+      "id": "timer_switch_shop",
+      "url": "https://nebulacafe.studio/api/image/cmxflz9xk0029lc08k17ls6w3?i=0&download=1",
+      "path": "assets/source/generated/equipment/timer_switch_shop.png"
+    },
+    {
+      "id": "plant_pot_small_shop",
+      "url": "https://nebulacafe.studio/api/image/cmxflzgem002blc089wzmyuz4?i=0&download=1",
+      "path": "assets/source/generated/equipment/plant_pot_small_shop.png"
+    },
+    {
+      "id": "plant_pot_large_shop",
+      "url": "https://nebulacafe.studio/api/image/cmxflzmu9002dlc08w2dmgyu1?i=0&download=1",
+      "path": "assets/source/generated/equipment/plant_pot_large_shop.png"
     }
   ],
   "processing": "assets/processing.json"

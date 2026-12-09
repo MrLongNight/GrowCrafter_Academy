@@ -744,6 +744,86 @@
         "min_brightness": 35,
         "remove_interior_key": true
       }
+    },
+    {
+      "id": "thermo_hygrometer_shop",
+      "source": "assets/source/generated/equipment/thermo_hygrometer_shop.png",
+      "mode": "single",
+      "output": "assets/sprites/equipment/equip_thermo_hygrometer_shop.png",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "content_scale": 0.85,
+      "background_removal": {
+        "color": [
+          255,
+          0,
+          255
+        ],
+        "chroma_tolerance": 0.06,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35
+      }
+    },
+    {
+      "id": "timer_switch_shop",
+      "source": "assets/source/generated/equipment/timer_switch_shop.png",
+      "mode": "single",
+      "output": "assets/sprites/equipment/equip_timer_switch_shop.png",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "content_scale": 0.85,
+      "background_removal": {
+        "color": [
+          255,
+          0,
+          255
+        ],
+        "chroma_tolerance": 0.06,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35
+      }
+    },
+    {
+      "id": "plant_pot_small_shop",
+      "source": "assets/source/generated/equipment/plant_pot_small_shop.png",
+      "mode": "single",
+      "output": "assets/sprites/equipment/equip_plant_pot_small_shop.png",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "content_scale": 0.85,
+      "background_removal": {
+        "color": [
+          255,
+          0,
+          255
+        ],
+        "chroma_tolerance": 0.06,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35
+      }
+    },
+    {
+      "id": "plant_pot_large_shop",
+      "source": "assets/source/generated/equipment/plant_pot_large_shop.png",
+      "mode": "single",
+      "output": "assets/sprites/equipment/equip_plant_pot_large_shop.png",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "content_scale": 0.85,
+      "background_removal": {
+        "color": [
+          255,
+          0,
+          255
+        ],
+        "chroma_tolerance": 0.06,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35
+      }
     }
   ]
 }
