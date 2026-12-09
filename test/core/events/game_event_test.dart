@@ -43,6 +43,7 @@ void main() {
     expect(events[3].severity, GameEventSeverity.warning);
     expect(events[4].severity, GameEventSeverity.error);
     expect(events[5].severity, GameEventSeverity.info);
+    expect(events[6].severity, GameEventSeverity.info);
     expect(events[7].severity, GameEventSeverity.info);
     expect(events[8].severity, GameEventSeverity.warning);
     expect(events[9].severity, GameEventSeverity.warning);
