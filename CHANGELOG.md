@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+- [M3] M3.4: Stress-, Wurzel- und Schimmelrisiken mit deterministischem RNG, Ursachenklassifikation und einmaligen Todesereignissen ergänzt.
+
 - [M3] M3.3: Pflanzenmodell um Wurzelgesundheit und Substrat-pH erweitert; deterministische Minuten-Simulation für Wachstum, Ressourcenverbrauch, Stress, Pflegezeit und Phasenwechsel ergänzt.
 
 - [M3] M3.1–M3.2: Sechs fiktive, freigegebene Sorten, deterministische Phänotypen und Keimraten sowie Raum-/Zeltklima mit zentralen Konfigurationswerten und Szenario-Tests ergänzt.
