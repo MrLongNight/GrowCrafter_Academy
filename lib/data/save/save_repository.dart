@@ -47,8 +47,20 @@ final class SaveRepository {
   File get backupFile =>
       File(directory.uri.resolve('save.json.bak').toFilePath());
 
+  Future<void> _writeQueue = Future<void>.value();
+
+  /// Serializes writes so concurrent callers cannot race on the shared temp file.
+  Future<void> save(GameState state) {
+    final write = _writeQueue.then((_) => _save(state));
+    _writeQueue = write.then<void>(
+      (_) {},
+      onError: (Object _, StackTrace _) {},
+    );
+    return write;
+  }
+
   /// Writes [state] through a flushed temporary file before replacing the save.
-  Future<void> save(GameState state) async {
+  Future<void> _save(GameState state) async {
     await directory.create(recursive: true);
     final payload = state.toJson();
     final payloadJson = jsonEncode(payload);
