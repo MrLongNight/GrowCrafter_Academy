@@ -33,7 +33,7 @@ final class GameSession extends Notifier<GameState?> {
     final clock = ref.read(clockProvider);
     final repository = _repository ??=
         await SaveRepository.inApplicationSupport(
-          onEvent: (event) => handleEvents([event]),
+          onEvent: (event) => pendingEvents = [event],
         );
     _saveTrigger ??= DebouncedSaveTrigger(repository: repository);
     final restored = await repository.loadAndValidate(nowUtc: clock.nowUtc());
@@ -47,6 +47,9 @@ final class GameSession extends Notifier<GameState?> {
 
   /// Replaces the active immutable game snapshot.
   set currentState(GameState nextState) => state = nextState;
+
+  /// Events queued for the UI to consume.
+  List<GameEvent> get pendingEvents => List<GameEvent>.unmodifiable(_pendingEvents);
 
   /// Queues typed domain events for the UI to consume.
   set pendingEvents(List<GameEvent> events) => _pendingEvents.addAll(events);
