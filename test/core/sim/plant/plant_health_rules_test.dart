@@ -15,10 +15,8 @@ void main() {
     }]}
   ''').strains.first;
 
-  TentClimate climate({
-    required double humidity,
-    required double airflow,
-  }) => TentClimate(
+  TentClimate climate({required double humidity, required double airflow}) =>
+      TentClimate(
     temperatureCelsius: 24,
     relativeHumidityPercent: humidity,
     airExchangeEffectiveness: airflow,
