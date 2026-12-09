@@ -138,27 +138,28 @@ void main() {
   test(
     'five days without watering causes death at normal simulation speed',
     () {
-    var current = plant(age: 10 * 86400);
-    final rng = SeededRng(777);
-    PlantDied? deathEvent;
-    for (var minute = 0; minute < 5 * 24 * 60 && deathEvent == null; minute++) {
-      final result = PlantSimulation.advanceMinute(
-        plant: current,
-        strain: strain,
-        climate: climate,
-        lightFactor: 1,
-        lightHoursPerDay: 18,
-        rng: rng,
-      );
-      current = result.plant;
-      deathEvent = result.events.whereType<PlantDied>().firstOrNull;
-    }
-
-    expect(current.moisture, 0);
-    expect(current.health, 0);
-    expect(deathEvent, isNotNull);
-    expect(deathEvent!.contributingFactors, contains('underwatering'));
-  });
+      var current = plant(age: 10 * 86400);
+      final rng = SeededRng(777);
+      PlantDied? deathEvent;
+      for (var minute = 0; minute < 5 * 24 * 60 && deathEvent == null; minute++) {
+        final result = PlantSimulation.advanceMinute(
+          plant: current,
+          strain: strain,
+          climate: climate,
+          lightFactor: 1,
+          lightHoursPerDay: 18,
+          rng: rng,
+        );
+        current = result.plant;
+        deathEvent = result.events.whereType<PlantDied>().firstOrNull;
+      }
+  
+      expect(current.moisture, 0);
+      expect(current.health, 0);
+      expect(deathEvent, isNotNull);
+      expect(deathEvent!.contributingFactors, contains('underwatering'));
+    },
+  );
 
   test('germination failure emits a typed death cause and factor', () {
     final result = PlantSimulation.advanceMinute(
@@ -283,27 +284,28 @@ void main() {
   test(
     'mold death is deterministic and requires flowering climate pressure',
     () {
-    final moldClimate = TentClimate(
-      temperatureCelsius: 24,
-      relativeHumidityPercent: 95,
-      airExchangeEffectiveness: 0.05,
-    );
-    var observedMoldDeath = false;
-    for (var seed = 0; seed < 1000 && !observedMoldDeath; seed++) {
-      final result = PlantSimulation.advanceMinute(
-        plant: plant(stage: PlantStage.flowering),
-        strain: strain,
-        climate: moldClimate,
-        lightFactor: 1,
-        lightHoursPerDay: 12,
-        rng: SeededRng(seed),
+      final moldClimate = TentClimate(
+        temperatureCelsius: 24,
+        relativeHumidityPercent: 95,
+        airExchangeEffectiveness: 0.05,
       );
-      observedMoldDeath = result.events.any(
-        (event) => event is PlantDied && event.cause == PlantDeathCause.mold,
-      );
-    }
-    expect(observedMoldDeath, isTrue);
-  });
+      var observedMoldDeath = false;
+      for (var seed = 0; seed < 1000 && !observedMoldDeath; seed++) {
+        final result = PlantSimulation.advanceMinute(
+          plant: plant(stage: PlantStage.flowering),
+          strain: strain,
+          climate: moldClimate,
+          lightFactor: 1,
+          lightHoursPerDay: 12,
+          rng: SeededRng(seed),
+        );
+        observedMoldDeath = result.events.any(
+          (event) => event is PlantDied && event.cause == PlantDeathCause.mold,
+        );
+      }
+      expect(observedMoldDeath, isTrue);
+    },
+  );
 
   test('rejects invalid light conditions and leaves ripe plants unchanged', () {
     expect(
