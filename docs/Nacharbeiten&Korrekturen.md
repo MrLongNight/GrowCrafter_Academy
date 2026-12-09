@@ -4,17 +4,17 @@
 
 | Task | Status | Nachweis / Restpunkt |
 |---|---|---|
-| K1 | Implementiert | Arbeitszeit-Kalender, Jobwechsel-Policy und Tests vorhanden; Gesamt-CI muss nach den aktuellen Korrekturen wieder vollständig grün werden. |
-| K2 | In dieser Änderung umgesetzt | GitHub Actions werden zur einzigen verbindlichen Qualitätsumgebung; lokale Flutter-/Dart-Toolchain ist optional. |
-| K3 | Implementiert, CI-Verifikation offen | Guardrail-Regeln und Negativtests vorhanden; bisherige Quality-Runs kamen wegen des Formatfehlers in der Backup-Testdatei nicht bis zu den Guardrails. |
+| K1 | Implementiert | Arbeitszeit-Kalender, Jobwechsel-Policy und Tests vorhanden; zuletzt durch die grüne Flutter Quality CI geprüft. |
+| K2 | Abgeschlossen | GitHub Actions sind die einzige verbindliche Qualitäts- und Build-Umgebung; lokale Flutter-/Dart-Toolchain ist optional. |
+| K3 | Abgeschlossen | Core-Allowlist, Asset-Namensregeln und Negativtests vorhanden; Quality CI inklusive Guardrails grün. PNG-Namen sind korrigiert, QA-Testbilder bleiben nur Quellen. |
 | K4 | Offen | Spielstand bleibt Schema v2; Simulationszeit und Boost-Zustand fehlen im Save. |
-| K5 | Offen | `GameState` verwendet weiterhin typisierte JSON-Maps statt dedizierter Domain-Modelle. |
-| K6 | Offen | SaveTrigger ist weiterhin Debounce statt Throttle; Fehlerpfad ist nicht vollständig. |
-| K7 | Offen | Catch-up läuft ohne Isolate; Startfaktor ist weiterhin x2. |
-| K8 | Offen | Logger-Fehlerzustand und zeilenweises Flush bleiben bestehen. |
+| K5 | Offen | `GameState` verwendet weiterhin JSON-Maps statt dedizierter Domain-Modelle. |
+| K6 | Offen | SaveTrigger ist weiterhin Debounce statt Throttle; Speicherfehlerpfad und Schreibwarteschlange müssen korrigiert werden. |
+| K7 | Offen | Catch-up läuft ohne Isolate; Startfaktor ist weiterhin x2 statt x1. |
+| K8 | Offen | Logger-Fehlerzustand wird nicht zurückgesetzt; Schreiben/Flush erfolgt weiterhin zeilenweise. |
 | K9 | Offen | Coverage-Gate zählt nicht importierte Core-Dateien nicht zuverlässig als 0 %. |
-| K10 | Teilweise umgesetzt | Android-Backup-Konfiguration für Saves/Logs ist vorhanden. Dependency-Abgleich und Emulator-Restore-Test stehen offen; Landscape-Manifest wird mit dieser Änderung korrigiert. |
-| K11 | Offen | Lizenznachweise und `licenseVerified`-Feld fehlen weiterhin. |
+| K10 | Teilweise umgesetzt | D-023 Landscape 1920×1080, `sensorLandscape`/Game-Kategorie, Save+Log-Backups, temporäre Datei ausgeschlossen, QA-Quelle aus Runtime entfernt, Asset-Namen normiert und Vollimport Nr. 120 erfolgreich. Dependency-Abgleich wird mit diesem Commit korrigiert. Offen bleiben realer Auto-Backup-Restore-Test und Layoutprüfung auf Tablet/Foldable. |
+| K11 | Offen | Lizenznachweise und `licenseVerified`-Feld fehlen weiterhin; alle Asset-Einträge bleiben bis zur visuellen und rechtlichen Freigabe auf `draft`. |
 | K12 | Blockiert | Erst nach K1–K11 und vollständig grüner CI freigeben. |
 
 Reihenfolge einhalten. Jeder Prompt gilt zusätzlich zu agents.md (Pflichtlektüre, Goldene Regeln, DoD). Commit-Schema: `[K] K1: …` (Phase `K` = Korrektur). Erst K1 und K2, dann der Rest. M2.5 und M3 erst nach K4–K7 starten.
@@ -58,8 +58,8 @@ Reihenfolge einhalten. Jeder Prompt gilt zusätzlich zu agents.md (Pflichtlektü
 **Fertig wenn:** Eine absichtlich ungetestete Core-Datei lässt CI rot werden.
 
 ## K10 – Abhängigkeiten und Android
-**Prompt:** (a) `pubspec.yaml` enthält weder `intl` noch `flutter_localizations`, obwohl D-012 und `pubspec.lock` `intl` als direkte Abhängigkeit führen. Stelle Konsistenz her (`intl: 0.20.3` und, falls nötig, `flutter_localizations` mit `sdk: flutter`), führe `flutter pub get` aus und committe die Lock-Datei. Entferne das ungenutzte `flutter_lints`, falls `very_good_analysis` genügt (begründen). (b) **Android 16 und Landscape:** `targetSdk 36` ignoriert Ausrichtungsbeschränkungen auf großen Displays ab 600 dp grundsätzlich; Spiele sind anhand `android:appCategory="game"` ausgenommen. Setze `android:appCategory="game"` und `android:screenOrientation="sensorLandscape"`. Das UI-/Szenenlayout muss trotzdem bei unterschiedlichen Fenstergrößen, Split-Screen und Foldables adaptiv bleiben (Safe Areas, `ConstrainedBox`, responsive Layouts). Verifiziere die Manifest- und Layoutanforderungen über GitHub Actions/CI-Emulator und dokumentiere D-023.
-**Fertig wenn:** `flutter pub get` ändert nichts mehr, Layout-Check dokumentiert.
+**Prompt:** (a) `pubspec.yaml` bindet `intl: 0.20.3` jetzt direkt ein und entfernt das ungenutzte `flutter_lints`, da `analysis_options.yaml` bereits `very_good_analysis` einbindet. `flutter_localizations` bleibt gemäß D-012 unbenutzt, weil die `material_ui`-Delegates explizit eingebunden sind. `pubspec.lock` ist auf direkte intl-Abhängigkeit und den entfernten flutter_lints-Eintrag synchronisiert; GitHub CI führt `flutter pub get` aus und prüft den Lockfile-Stand. (b) **Android 16 und Landscape:** `targetSdk 36` ignoriert Ausrichtungsbeschränkungen auf großen Displays ab 600 dp grundsätzlich; Spiele sind anhand `android:appCategory="game"` ausgenommen. Setze `android:appCategory="game"` und `android:screenOrientation="sensorLandscape"`. Das UI-/Szenenlayout muss trotzdem bei unterschiedlichen Fenstergrößen, Split-Screen und Foldables adaptiv bleiben (Safe Areas, `ConstrainedBox`, responsive Layouts). Verifiziere die Manifest- und Layoutanforderungen über GitHub Actions/CI-Emulator und dokumentiere D-023.
+**Fertig wenn:** GitHub CI bestätigt `flutter pub get` ohne Lockfile-Änderung; Manifest- und adaptive Landscape-Layoutprüfungen sind dokumentiert, Emulator-Restore-Test ist protokolliert.
 
 ## K11 – Lizenzen und Asset-Herkunft
 **Prompt:** (1) Trage in `docs/licenses.md` alle Dependencies (Name, Version, Lizenz) und alle Drittassets ein. (2) Zur Bildquelle „Game Asset Studio“ (nebulacafe.studio): Dokumentiere Nutzungsbedingungen, kommerzielle Nutzung und Rechte an generierten Bildern mit Link und Datum. Ich bestätige das separat. Bis dahin bleibt der Status aller Assets `draft`. Ergänze im Manifest ein Feld `licenseVerified` (bool). (3) Für das Audio-Pack von pixelartvfx.com: Lizenzseite prüfen und im Manifest verlinken (Datum der Prüfung), erst danach Dateien in `assets/audio/` übernehmen. Die Workflow-Prüfung „CC0-1.0“ liest nur ein selbst deklariertes Feld, das reicht nicht als Nachweis. (4) Das Testbild `thermo_hygrometer_background_removal_test.png` liegt unter `assets/sprites/equipment/`: verschiebe es nach `assets/source/` oder lösche es nach Abschluss des Tests.
