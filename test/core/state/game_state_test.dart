@@ -197,16 +197,19 @@ void main() {
       expect(state.plants.single.slotIndex, 0);
     });
 
-    test('migrates the frozen v4 fixture with a default substrate type', () async {
-      final fixture = await File('test/fixtures/save/v4.json').readAsString();
-      final source = jsonDecode(fixture) as Map<String, Object?>;
-
-      final state = GameState.fromJson(source);
-
-      expect(state.schemaVersion, 6);
-      expect(state.plants.single.id, 'plant-v4');
-      expect(state.plants.single.substrateType.name, 'light');
-    });
+    test(
+      'migrates the frozen v4 fixture with a default substrate type',
+      () async {
+        final fixture = await File('test/fixtures/save/v4.json').readAsString();
+        final source = jsonDecode(fixture) as Map<String, Object?>;
+  
+        final state = GameState.fromJson(source);
+  
+        expect(state.schemaVersion, 6);
+        expect(state.plants.single.id, 'plant-v4');
+        expect(state.plants.single.substrateType.name, 'light');
+      },
+    );
 
     test('migrates the frozen v5 fixture with a stable plant slot', () async {
       final fixture = await File('test/fixtures/save/v5.json').readAsString();
