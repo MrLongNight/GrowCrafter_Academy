@@ -4,16 +4,22 @@ import 'package:growcrafter_academy/core/state/json_value.dart';
 enum PlantStage {
   /// Seed has not germinated.
   seed,
+
   /// Germination has started.
   germination,
+
   /// Early seedling phase.
   seedling,
+
   /// Vegetative growth phase.
   vegetative,
+
   /// Transition before flowering.
   preflower,
+
   /// Flowering phase.
   flowering,
+
   /// Plant has reached maturity.
   ripe,
 }
@@ -42,7 +48,9 @@ final class PlantState {
       throw ArgumentError('Plant identifiers must not be empty.');
     }
     if (ageSimSeconds < 0 || !size.isFinite || size < 0) {
-      throw ArgumentError('Plant age and size must be finite and non-negative.');
+      throw ArgumentError(
+        'Plant age and size must be finite and non-negative.',
+      );
     }
     _validatePercent(moisture, 'moisture');
     _validatePercent(nutrients, 'nutrients');
@@ -85,28 +93,40 @@ final class PlantState {
 
   /// Stable save identifier.
   final String id;
+
   /// Identifier of the approved strain definition.
   final String strainId;
+
   /// Seed-specific phenotype values.
   final Map<String, Object?> phenotype;
+
   /// Current growth phase.
   final PlantStage stage;
+
   /// Age accumulated in simulation seconds.
   final int ageSimSeconds;
+
   /// Normalized plant size used by the simulation.
   final double size;
+
   /// Current moisture level from 0 to 100.
   final double moisture;
+
   /// Available nutrient level from 0 to 100.
   final double nutrients;
+
   /// Plant health from 0 to 100.
   final double health;
+
   /// Accumulated stress from 0 to 100.
   final double stress;
+
   /// Container volume in liters.
   final double potSizeLiters;
+
   /// Time spent in care ranges, keyed by phase and metric.
   final Map<String, Object?> careStats;
+
   /// Unrecognized optional fields preserved for forward compatibility.
   final Map<String, Object?> additionalFields;
 
