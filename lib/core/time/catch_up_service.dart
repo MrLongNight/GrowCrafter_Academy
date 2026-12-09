@@ -176,7 +176,7 @@ final class CatchUpService {
           final stepsRemaining =
               yieldEverySimulationSteps - simulatedStepsSinceYield;
           final simulationMicrosRemaining =
-              stepsRemaining * Duration.minutesPer.inMicroseconds -
+              stepsRemaining * const Duration(minutes: 1).inMicroseconds -
               simClock.accumulator.inMicroseconds;
           var realMicrosUntilYield =
               simulationMicrosRemaining ~/ segment.factor.multiplier;
