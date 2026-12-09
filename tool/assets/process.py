@@ -2,6 +2,7 @@
 """Crop transparent sprite sheets and normalize PNGs without background removal."""
 from __future__ import annotations
 import argparse, json, statistics
+from collections import Counter
 from array import array
 from pathlib import Path
 from typing import Any
@@ -10,7 +11,12 @@ from PIL import Image, ImageDraw, ImageFont
 RESAMPLE = Image.Resampling.LANCZOS
 
 def _estimate_border_color(image: Image.Image) -> tuple[int, int, int]:
-    """Estimate a magenta backdrop from a broad perimeter band, ignoring dark frames."""
+    """Estimate the dominant rendered magenta from the sheet perimeter.
+
+    A per-channel median can synthesize a color that is not actually present
+    when the perimeter contains several pink objects or outlines. Quantized
+    RGB mode selects the repeated backdrop color instead.
+    """
     rgba = image.convert("RGBA")
     pixels = rgba.load()
     width, height = rgba.size
@@ -24,7 +30,6 @@ def _estimate_border_color(image: Image.Image) -> tuple[int, int, int]:
             r, g, b, alpha = pixels[x, y]
             if alpha == 0:
                 continue
-            # Keep magenta/pink chroma; ignore black comic outlines and neutral objects.
             if min(r, b) >= 90 and r > g * 1.15 and b > g * 1.10:
                 candidates.append((r, g, b))
 
@@ -34,8 +39,16 @@ def _estimate_border_color(image: Image.Image) -> tuple[int, int, int]:
             "no sufficiently magenta pixels were found"
         )
 
+    # JPEG compression may vary neighboring pixels by a few channel values.
+    # Bucket to 8-level RGB bins, then average only the dominant bucket.
+    buckets = Counter(tuple(channel // 8 for channel in pixel) for pixel in candidates)
+    dominant_bucket, _ = buckets.most_common(1)[0]
+    dominant = [
+        pixel for pixel in candidates
+        if tuple(channel // 8 for channel in pixel) == dominant_bucket
+    ]
     return tuple(
-        int(statistics.median(pixel[channel] for pixel in candidates))
+        int(statistics.median(pixel[channel] for pixel in dominant))
         for channel in range(3)
     )
 
