@@ -146,8 +146,8 @@ _simulate({
   const maxMinutes = 150 * 24 * 60;
   for (var minute = 0; minute < maxMinutes; minute++) {
     final stageStartedAt = plant.careStats['stageStartedAtSeconds'];
-    final stageAge = plant.ageSimSeconds -
-        (stageStartedAt is int ? stageStartedAt : 0);
+    final stageAge =
+        plant.ageSimSeconds - (stageStartedAt is int ? stageStartedAt : 0);
     final floweringSchedule = strain.type == StrainType.auto
         ? 18.0
         : plant.stage == PlantStage.vegetative &&
@@ -196,7 +196,8 @@ _simulate({
     if (plant.stage == PlantStage.ripe) break;
   }
 
-  final completed = plant.stage == PlantStage.ripe &&
+  final completed =
+      plant.stage == PlantStage.ripe &&
       plant.health > 0 &&
       plant.rootHealth > 0;
   final optimalSeconds = plant.careStats.entries
@@ -205,10 +206,7 @@ _simulate({
             PlantStage.values.any((stage) => stage.name == entry.key) &&
             entry.value is int,
       )
-      .fold<int>(
-        0,
-        (total, entry) => total + (entry.value! as int),
-      );
+      .fold<int>(0, (total, entry) => total + (entry.value! as int));
   return (
     completed: completed,
     durationSeconds: plant.ageSimSeconds,
