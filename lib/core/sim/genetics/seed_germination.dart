@@ -3,7 +3,10 @@ import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 /// Deterministic outcome of one seed germination attempt.
 final class GerminationResult {
   /// Creates a germination result.
-  const GerminationResult({required this.germinated, required this.probability});
+  const GerminationResult({
+    required this.germinated,
+    required this.probability,
+  });
 
   /// Whether the seed successfully germinated.
   final bool germinated;
@@ -30,7 +33,8 @@ final class SeedGermination {
         conditionQuality > 1) {
       throw ArgumentError.value(conditionQuality, 'conditionQuality');
     }
-    final probability = minimumProbability +
+    final probability =
+        minimumProbability +
         (maximumProbability - minimumProbability) * conditionQuality;
     return GerminationResult(
       germinated: rng.chance(probability),
