@@ -1153,6 +1153,39 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35
       }
+    },
+    {
+      "id": "course_indoor_basics_icons_master_sheet",
+      "source": "assets/source/generated/courses/course_indoor_basics_icons_master_sheet.png",
+      "mode": "grid",
+      "rows": 3,
+      "columns": 3,
+      "names": [
+        "kurs_cover_indoor_basics",
+        "kurs_teil_1_icon",
+        "kurs_teil_2_icon",
+        "kurs_teil_3_icon",
+        "kurs_teil_4_icon",
+        "kurs_teil_5_icon",
+        "kurs_teil_6_icon",
+        "kurs_teil_7_icon",
+        null
+      ],
+      "output_dir": "assets/sprites/courses",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "cell_inset": 22,
+      "background_removal": {
+        "color": [
+          255,
+          0,
+          255
+        ],
+        "chroma_tolerance": 0.06,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35
+      }
     }
   ]
 }

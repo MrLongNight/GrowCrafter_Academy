@@ -251,6 +251,11 @@
       "id": "seed_bank_emblems_master_sheet",
       "url": "https://nebulacafe.studio/api/image/cmxfmqe1g003flc08uacq6jbo?i=0&download=1",
       "path": "assets/source/generated/shop/seed_bank_emblems_master_sheet.png"
+    },
+    {
+      "id": "course_indoor_basics_icons_master_sheet",
+      "url": "https://nebulacafe.studio/api/image/cmxfmrxb5003hlc08njxa5ouy?i=0&download=1",
+      "path": "assets/source/generated/courses/course_indoor_basics_icons_master_sheet.png"
     }
   ],
   "processing": "assets/processing.json"
