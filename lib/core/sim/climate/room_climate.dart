@@ -1,3 +1,4 @@
+// Room factories stay next to the daily-cycle calculation for discoverability.
 // ignore_for_file: sort_constructors_first
 
 import 'dart:math' as math;
