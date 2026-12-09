@@ -57,7 +57,8 @@ jobs:
               *) echo "Rejected unsafe source path: $path"; exit 1 ;;
             esac
             mkdir -p "$(dirname "$path")"
-            curl --fail --location --silent --show-error --retry 3 --retry-delay 2 --output "$path" "$url"
+            echo "Downloading PNG source: $id"
+            curl --fail --location --silent --show-error --retry 6 --retry-all-errors --retry-delay 3 --retry-max-time 180 --connect-timeout 20 --max-time 120 --output "$path" "$url"
             signature="$(od -An -tx1 -N8 "$path" | tr -d ' \n')"
             if [[ "$signature" != "89504e470d0a1a0a" ]]; then echo "Invalid PNG: $path"; exit 1; fi
             test -s "$path"
