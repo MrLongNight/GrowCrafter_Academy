@@ -1,7 +1,9 @@
 import 'package:growcrafter_academy/core/config/climate_config.dart';
+import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/events/game_event.dart';
 import 'package:growcrafter_academy/core/sim/climate/tent_climate.dart';
 import 'package:growcrafter_academy/core/sim/genetics/strain_def.dart';
+import 'package:growcrafter_academy/core/sim/plant/plant_health_rules.dart';
 import 'package:growcrafter_academy/core/sim/plant_state.dart';
 
 /// Result of advancing one plant by one fixed simulation minute.
@@ -26,6 +28,7 @@ final class PlantSimulation {
     required TentClimate climate,
     required double lightFactor,
     required double lightHoursPerDay,
+    required SeededRng rng,
   }) {
     if (!lightFactor.isFinite ||
         lightFactor < 0 ||
@@ -69,12 +72,19 @@ final class PlantSimulation {
         ? plantRootDamagePerMinute
         : -plantRootDamagePerMinute * 0.25;
     final rootHealth = (plant.rootHealth - rootDamage).clamp(0, 100).toDouble();
-    final health =
-        (plant.health -
-                (stress > 75 ? plantHealthDamagePerMinute : 0) +
-                (stress < 20 ? plantStressRecoveryPerMinute * 0.2 : 0))
-            .clamp(0, 100)
-            .toDouble();
+    final moldProbability = PlantHealthRules.moldProbability(
+      stage: plant.stage,
+      strain: strain,
+      climate: climate,
+    );
+    final moldDetected = rng.chance(moldProbability);
+    final health = moldDetected
+        ? 0.0
+        : (plant.health -
+                  (stress > 75 ? plantHealthDamagePerMinute : 0) +
+                  (stress < 20 ? plantStressRecoveryPerMinute * 0.2 : 0))
+              .clamp(0, 100)
+              .toDouble();
 
     final growthConditions = _growthFactor(
       moisture: moisture,
@@ -126,9 +136,12 @@ final class PlantSimulation {
         (plant.rootHealth > 0 && rootHealth <= 0)) {
       events.add(
         PlantDied(
-          cause: rootHealth <= 0
-              ? PlantDeathCause.rootRot
-              : PlantDeathCause.neglect,
+          cause: PlantHealthRules.deathCause(
+            mold: moldDetected,
+            rootHealth: rootHealth,
+            nutrients: plant.nutrients,
+            temperatureCelsius: climate.temperatureCelsius,
+          ),
         ),
       );
     }
