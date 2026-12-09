@@ -62,4 +62,19 @@ void main() {
 
     expect((await repository.load())?.toJson(), createState(3).toJson());
   });
+  test('throttles repeated updates without resetting the first interval', () async {
+    final trigger = DebouncedSaveTrigger(
+      repository: repository,
+      debounceDuration: const Duration(milliseconds: 40),
+    )..schedule(createState(30));
+
+    await Future<void>.delayed(const Duration(milliseconds: 25));
+    trigger.schedule(createState(31));
+    await Future<void>.delayed(const Duration(milliseconds: 25));
+
+    expect(repository.saveFile.existsSync(), isTrue);
+    expect((await repository.load())?.toJson(), createState(31).toJson());
+    await trigger.dispose();
+  });
+
 }
