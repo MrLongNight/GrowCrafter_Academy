@@ -29,7 +29,7 @@ void main() {
       expect(state.sim['nowUtc'], state.createdAtUtc.toIso8601String());
       expect(state.sim['accumulatorMicros'], 0);
       expect(state.wallet.coins, 500);
-      expect(state.time.permanentFactor, SpeedFactor.x2);
+      expect(state.time.permanentFactor, SpeedFactor.x1);
       expect(state.sim['nowUtc'], state.lastSeenUtc.toIso8601String());
       expect(state.room.plantSlots, 3);
       expect(state.progress['xp'], 0);
