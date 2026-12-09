@@ -75,6 +75,7 @@ void main() {
           'rootHealth': 100.0,
           'substratePh': 6.5,
           'substrateType': 'light',
+          'slotIndex': 0,
           'careStats': <String, Object?>{},
         },
       ];
@@ -162,27 +163,27 @@ void main() {
       expect(() => GameState.fromJson(invalidRng), throwsFormatException);
     });
 
-    test('loads the frozen v1 JSON fixture and migrates it to v5', () async {
+    test('loads the frozen v1 JSON fixture and migrates it to v6', () async {
       final fixture = await File('test/fixtures/save/v1.json').readAsString();
       final source = jsonDecode(fixture) as Map<String, Object?>;
 
       final migrated = SaveMigrator.migrate(source);
       final state = GameState.fromJson(source);
 
-      expect(migrated['schemaVersion'], 5);
+      expect(migrated['schemaVersion'], 6);
       expect(migrated['progress'], <String, Object?>{'xp': 0});
-      expect(state.schemaVersion, 5);
+      expect(state.schemaVersion, 6);
       expect(state.progress['xp'], 0);
       expect(state.wallet.coins, 500);
     });
 
-    test('migrates the frozen v3 fixture to typed schema v5', () async {
+    test('migrates the frozen v3 fixture to typed schema v6', () async {
       final fixture = await File('test/fixtures/save/v3.json').readAsString();
       final source = jsonDecode(fixture) as Map<String, Object?>;
 
       final state = GameState.fromJson(source);
 
-      expect(state.schemaVersion, 5);
+      expect(state.schemaVersion, 6);
       expect(state.plants, hasLength(1));
       expect(state.plants.single.id, 'plant-old');
       expect(state.plants.single.strainId, 'legacy_unknown');
@@ -193,6 +194,7 @@ void main() {
       expect(state.room.environment.temperatureCelsius, 22);
       expect(state.room.environment.relativeHumidityPercent, 55);
       expect(state.plants.single.substrateType.name, 'light');
+      expect(state.plants.single.slotIndex, 0);
     });
 
     test('migrates the frozen v4 fixture with a default substrate type', () async {
@@ -201,9 +203,21 @@ void main() {
 
       final state = GameState.fromJson(source);
 
-      expect(state.schemaVersion, 5);
+      expect(state.schemaVersion, 6);
       expect(state.plants.single.id, 'plant-v4');
       expect(state.plants.single.substrateType.name, 'light');
+    });
+
+    test('migrates the frozen v5 fixture with a stable plant slot', () async {
+      final fixture = await File('test/fixtures/save/v5.json').readAsString();
+      final source = jsonDecode(fixture) as Map<String, Object?>;
+
+      final state = GameState.fromJson(source);
+
+      expect(state.schemaVersion, 6);
+      expect(state.plants.single.id, 'plant-v4');
+      expect(state.plants.single.substrateType.name, 'light');
+      expect(state.plants.single.slotIndex, 0);
     });
 
     test('rejects a save created by a newer app version', () {
@@ -220,7 +234,7 @@ void main() {
 
       expect(source, <String, Object?>{'schemaVersion': 1, 'unknown': 'keep'});
       expect(migrated['unknown'], 'keep');
-      expect(migrated['schemaVersion'], 5);
+      expect(migrated['schemaVersion'], 6);
     });
   });
 }
