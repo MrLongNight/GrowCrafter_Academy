@@ -30,6 +30,7 @@ final class PlantSimulation {
     required double lightFactor,
     required double lightHoursPerDay,
     required SeededRng rng,
+    bool lightOn = true,
   }) {
     if (!lightFactor.isFinite ||
         lightFactor < 0 ||
@@ -66,6 +67,7 @@ final class PlantSimulation {
       temperature: climate.temperatureCelsius,
       humidity: climate.relativeHumidityPercent,
       lightFactor: lightFactor,
+      lightOn: lightOn,
     );
     final stressTolerance = _phenotypeValue(
       plant,
@@ -304,6 +306,7 @@ double _stressPressure({
   required double temperature,
   required double humidity,
   required double lightFactor,
+  required bool lightOn,
 }) {
   var pressure = 0.0;
   if (moisture < plantLowMoistureStressPercent ||
@@ -322,7 +325,7 @@ double _stressPressure({
       humidity > plantHighHumidityStressPercent) {
     pressure += 0.8;
   }
-  if (lightFactor < plantLowLightStressFactor ||
+  if ((lightOn && lightFactor < plantLowLightStressFactor) ||
       lightFactor > plantHighLightStressFactor) {
     pressure += 0.7;
   }
