@@ -12,6 +12,9 @@ enum GameEventMessageKey {
   /// A save was recovered from its backup.
   saveRecovered,
 
+  /// A save attempt failed and will be retried.
+  saveFailed,
+
   /// Offline simulation was applied.
   offlineSummary,
 
@@ -331,6 +334,22 @@ final class CatchUpCapped extends GameEvent {
 
   @override
   GameEventSeverity get severity => GameEventSeverity.warning;
+
+  @override
+  Map<String, Object?> get parameters => const {};
+}
+
+
+/// Emitted when a scheduled save fails and will be retried.
+final class SaveFailed extends GameEvent {
+  /// Creates a save-failure event.
+  const SaveFailed({super.learnLinkId});
+
+  @override
+  GameEventMessageKey get messageKey => GameEventMessageKey.saveFailed;
+
+  @override
+  GameEventSeverity get severity => GameEventSeverity.error;
 
   @override
   Map<String, Object?> get parameters => const {};
