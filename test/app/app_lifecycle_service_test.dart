@@ -54,7 +54,7 @@ void main() {
     );
     addTearDown(container.dispose);
     final session = container.read(gameSessionProvider.notifier);
-    session.currentState = GameState.initial(nowUtc: start, rng: SeededRng(7)));
+    session.currentState = GameState.initial(nowUtc: start, rng: SeededRng(7));
     final ticker = ForegroundTicker(session: session, clock: clock)..start();
     var saves = 0;
     final service = AppLifecycleService(
