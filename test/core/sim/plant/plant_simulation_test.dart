@@ -239,9 +239,9 @@ void main() {
     var current = plant(
       stage: PlantStage.seed,
       age: 0,
-      moisture: 60,
-      nutrients: 60,
-    );
+      moisture: 58,
+      nutrients: 55,
+    ).copyWith(substratePh: 6.4);
     final rng = SeededRng(42);
     for (var minute = 0; minute < 35 * 24 * 60; minute++) {
       final result = PlantSimulation.advanceMinute(
@@ -253,8 +253,8 @@ void main() {
         rng: rng,
       );
       current = result.plant.copyWith(
-        moisture: 60,
-        nutrients: 60,
+        moisture: 58,
+        nutrients: 55,
         health: 100,
         stress: 0,
         rootHealth: 100,
