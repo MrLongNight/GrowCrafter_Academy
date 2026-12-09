@@ -6,6 +6,19 @@ import 'package:growcrafter_academy/core/time/catch_up_service.dart';
 import 'package:growcrafter_academy/core/time/sim_clock.dart';
 import 'package:growcrafter_academy/core/time/time_controller.dart';
 
+OfflineSegmentResult advanceWithoutChanges(GameState state, Duration _) {
+  return OfflineSegmentResult(state: state);
+}
+
+OfflineSegmentResult advanceWithMetrics(GameState state, Duration _) {
+  return OfflineSegmentResult(
+    state: state,
+    phaseChanges: 1,
+    coinsEarned: 5,
+    deaths: const [PlantDeathCause.mold],
+  );
+}
+
 void main() {
   final start = DateTime.utc(2026, 12, 8);
 
@@ -18,25 +31,12 @@ void main() {
     return GameState.fromJson(json);
   }
 
-  OfflineSegmentResult advanceWithoutChanges(GameState state, Duration _) {
-    return OfflineSegmentResult(state: state);
-  }
-
-  OfflineSegmentResult advanceWithMetrics(GameState state, Duration _) {
-    return OfflineSegmentResult(
-      state: state,
-      phaseChanges: 1,
-      coinsEarned: 5,
-      deaths: const [PlantDeathCause.mold],
-    );
-  }
-
   test(
     'one day offline advances the same simulation time as live ticks',
     () async {
       final state = createState(start);
       final liveClock = SimClock.fromState(state.sim);
-      final result = await const CatchUpService().run(
+        final result = await const CatchUpService().run(
         state: state,
         nowUtc: start.add(const Duration(days: 1)),
         simulateSegment: advanceWithMetrics,
@@ -135,8 +135,8 @@ void main() {
       );
       final state = createState(
         start,
-        timeSettings: TimeSettings(
-          permanentFactor: SpeedFactor.x1,
+          timeSettings: TimeSettings(
+            permanentFactor: SpeedFactor.x1,
           activeBoost: boost,
         ),
       );
@@ -156,7 +156,7 @@ void main() {
 
   test('processes thirty offline days within the performance budget', () async {
     final state = createState(start);
-    final stopwatch = Stopwatch()..start();
+      final stopwatch = Stopwatch()..start();
 
     final result = await const CatchUpService().run(
       state: state,
@@ -168,42 +168,47 @@ void main() {
     expect(result.summary.realTime, const Duration(days: 30));
     expect(stopwatch.elapsed, lessThan(const Duration(seconds: 1)));
   });
-  test('uses the x1 permanent factor for a new game', () {
-    final state = createState(start);
+  test(
+    'uses the x1 permanent factor for a new game',
+    () {
+      final state = createState(start);
 
-    expect(state.time.permanentFactor, SpeedFactor.x1);
-  });
+      expect(state.time.permanentFactor, SpeedFactor.x1);
+    },
+  );
 
-  test('runs a sixty-day ten-times boost catch-up in the worker isolate', () async {
-    final end = start.add(const Duration(days: 60));
-    final state = createState(
-      start,
+  test(
+    'runs a sixty-day ten-times boost catch-up in the worker isolate',
+    () async {
+      final end = start.add(const Duration(days: 60));
+      final state = createState(
+        start,
       timeSettings: TimeSettings(
         permanentFactor: SpeedFactor.x1,
-        activeBoost: BoostState(
-          factor: SpeedFactor.x10,
-          startsAtUtc: start,
-          endsAtUtc: end,
+          activeBoost: BoostState(
+            factor: SpeedFactor.x10,
+            startsAtUtc: start,
+            endsAtUtc: end,
+          ),
         ),
-      ),
-    );
-    final stopwatch = Stopwatch()..start();
+      );
+      final stopwatch = Stopwatch()..start();
 
     final result = await const CatchUpService().run(
-      state: state,
-      nowUtc: end,
-      simulateSegment: advanceWithoutChanges,
-    );
+        state: state,
+        nowUtc: end,
+        simulateSegment: advanceWithoutChanges,
+      );
 
-    stopwatch.stop();
-    expect(result.summary.realTime, const Duration(days: 60));
-    expect(result.summary.simulatedTime, const Duration(days: 600));
-    expect(result.state.time.activeBoost, isNull);
-    expect(result.events.whereType<BoostExpired>(), hasLength(1));
-    expect(stopwatch.elapsed, lessThan(const Duration(seconds: 3)));
-    // The test log records the actual GitHub Actions runner measurement.
-    // ignore: avoid_print
-    print('K7 60-day 10x catch-up: ${stopwatch.elapsedMilliseconds} ms');
-  });
-
+      stopwatch.stop();
+      expect(result.summary.realTime, const Duration(days: 60));
+      expect(result.summary.simulatedTime, const Duration(days: 600));
+      expect(result.state.time.activeBoost, isNull);
+      expect(result.events.whereType<BoostExpired>(), hasLength(1));
+      expect(stopwatch.elapsed, lessThan(const Duration(seconds: 3)));
+      // The test log records the actual GitHub Actions runner measurement.
+      // ignore: avoid_print
+      print('K7 60-day 10x catch-up: ${stopwatch.elapsedMilliseconds} ms');
+    },
+  );
 }
