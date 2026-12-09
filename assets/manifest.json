@@ -1498,16 +1498,15 @@
       "file": "assets/sprites/courses/kurs_teil_2_icon.png",
       "phase": "MVP",
       "status": "draft",
-      "promptId": "cmxfmrxb5003hlc08njxa5ouy",
+      "promptId": "cmxfoefqe001vl708u7enocz2",
       "source": "game_asset_studio",
       "date": "2026-12-09",
-      "sourceUrl": "https://nebulacafe.studio/api/image/cmxfmrxb5003hlc08njxa5ouy?i=0",
-      "transferStatus": "in_repo",
-      "notes": "Lesson 2 equipment icon: small grow tent with lamp. Extracted from course icon master sheet; visual approval pending.",
+      "sourceUrl": "https://nebulacafe.studio/api/image/cmxfoefqe001vl708u7enocz2?i=0",
+      "transferStatus": "pending_github_action",
+      "notes": "Replacement for the old magenta light-cone icon. Re-generated with a pale warm cream-yellow light beam; visual approval pending.",
       "role": "sprite",
-      "sourceId": "course_indoor_basics_icons_master_sheet",
-      "sourceFile": "assets/source/generated/courses/course_indoor_basics_icons_master_sheet.png",
-      "processing": "cropped_and_normalized_from_master_sheet"
+      "sourceFile": "assets/source/generated/courses/kurs_teil_2_icon_replacement.png",
+      "processing": "background_removed_then_cropped_and_normalized"
     },
     {
       "id": "kurs_teil_3_icon",
@@ -1724,6 +1723,21 @@
       "sourceId": "disposal_assets_master_sheet",
       "sourceFile": "assets/source/generated/disposal/disposal_assets_master_sheet.png",
       "processing": "cropped_and_normalized_from_master_sheet"
+    },
+    {
+      "id": "course_lesson_2_tent_icon_source",
+      "file": "assets/source/generated/courses/kurs_teil_2_icon_replacement.png",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxfoefqe001vl708u7enocz2",
+      "source": "game_asset_studio",
+      "date": "2026-12-09",
+      "sourceUrl": "https://nebulacafe.studio/api/image/cmxfoefqe001vl708u7enocz2?i=0",
+      "transferStatus": "pending_github_action",
+      "notes": "Replacement source for kurs_teil_2_icon. Uses a pale warm cream-yellow light beam instead of a magenta/pink beam; original 3x3 sheet cell 3 is no longer used for this runtime icon.",
+      "role": "source_image",
+      "sourceFile": "assets/source/generated/courses/kurs_teil_2_icon_replacement.png",
+      "processing": "magenta_background_removed_then_cropped_and_normalized"
     }
   ],
   "rejected": [
