@@ -1,0 +1,145 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:growcrafter_academy/core/sim/climate/room_climate.dart';
+import 'package:growcrafter_academy/core/sim/climate/tent_climate.dart';
+import 'package:growcrafter_academy/core/sim/genetics/strain_catalog.dart';
+import 'package:growcrafter_academy/core/sim/plant/plant_simulation.dart';
+import 'package:growcrafter_academy/core/sim/plant_state.dart';
+import 'package:growcrafter_academy/core/sim/room_environment.dart';
+
+void main() {
+  final strain = StrainCatalog([
+    // The test definition is deliberately isolated from external catalog data.
+    StrainCatalog.fromJsonString('''
+      {"schemaVersion":1,"strains":[{
+        "id":"test_auto","nameKey":"test","type":"auto",
+        "floweringDays":2,"vegRecommendedDays":1,
+        "yieldFactor":1,"potencyFactor":1,"terpeneProfile":{"fresh":1},
+        "heightFactor":1,"stressTolerance":0.7,"moldSusceptibility":0.2,
+        "priceTier":"standard","status":"approved","reviewNote":"test"
+      }]}
+    ''').strains.first,
+  ]).strains.first;
+
+  final climate = TentClimate.calculate(
+    room: RoomClimate.at(
+      baseline: RoomEnvironment(),
+      simTimeUtc: DateTime.utc(2026, 6, 1, 12),
+    ),
+    equipment: ClimateEquipmentProfile.basic,
+    lampOn: true,
+    plantTranspirationLoad: 0.1,
+  );
+
+  PlantState plant({
+    PlantStage stage = PlantStage.vegetative,
+    int age = 10 * 86400,
+    double moisture = 60,
+    double nutrients = 60,
+  }) => PlantState(
+    id: 'plant-1',
+    strainId: 'test_auto',
+    phenotype: const {},
+    stage: stage,
+    ageSimSeconds: age,
+    size: 1,
+    moisture: moisture,
+    nutrients: nutrients,
+    health: 100,
+    stress: 0,
+    potSizeLiters: 10,
+    careStats: const {},
+  );
+
+  test('advances age and consumes water and nutrients deterministically', () {
+    final initial = plant();
+    final first = PlantSimulation.advanceMinute(
+      plant: initial,
+      strain: strain,
+      climate: climate,
+      lightFactor: 1,
+      lightHoursPerDay: 18,
+    );
+    final second = PlantSimulation.advanceMinute(
+      plant: initial,
+      strain: strain,
+      climate: climate,
+      lightFactor: 1,
+      lightHoursPerDay: 18,
+    );
+
+    expect(first.plant.toJson(), second.plant.toJson());
+    expect(first.plant.ageSimSeconds, initial.ageSimSeconds + 60);
+    expect(first.plant.moisture, lessThan(initial.moisture));
+    expect(first.plant.nutrients, lessThan(initial.nutrients));
+  });
+
+  test('auto variety enters flowering on its age timeline', () {
+    final result = PlantSimulation.advanceMinute(
+      plant: plant(age: 30 * 86400),
+      strain: strain,
+      climate: climate,
+      lightFactor: 1,
+      lightHoursPerDay: 18,
+    );
+
+    expect(result.plant.stage, PlantStage.flowering);
+    expect(result.events, hasLength(1));
+    expect(result.events.single, isA<PlantStageChanged>());
+  });
+
+  test('photoperiod variety enters flowering after the short-day choice', () {
+    final photoperiod = StrainCatalog.fromJsonString('''
+      {"schemaVersion":1,"strains":[{
+        "id":"test_photo","nameKey":"test","type":"feminized",
+        "floweringDays":2,"vegRecommendedDays":1,
+        "yieldFactor":1,"potencyFactor":1,"terpeneProfile":{"fresh":1},
+        "heightFactor":1,"stressTolerance":0.7,"moldSusceptibility":0.2,
+        "priceTier":"standard","status":"approved","reviewNote":"test"
+      }]}
+    ''').strains.first;
+    final result = PlantSimulation.advanceMinute(
+      plant(age: 30 * 86400),
+      strain: photoperiod,
+      climate: climate,
+      lightFactor: 1,
+      lightHoursPerDay: 12,
+    );
+
+    expect(result.plant.stage, PlantStage.flowering);
+  });
+
+  test('excess moisture damages roots and severe stress damages health', () {
+    final result = PlantSimulation.advanceMinute(
+      plant(moisture: 99, nutrients: 0),
+      strain: strain,
+      climate: climate,
+      lightFactor: 2,
+      lightHoursPerDay: 18,
+    );
+
+    expect(result.plant.rootHealth, lessThan(100));
+    expect(result.plant.stress, greaterThan(0));
+  });
+
+  test('rejects invalid light conditions and leaves ripe plants unchanged', () {
+    expect(
+      () => PlantSimulation.advanceMinute(
+        plant: plant(),
+        strain: strain,
+        climate: climate,
+        lightFactor: -1,
+        lightHoursPerDay: 18,
+      ),
+      throwsArgumentError,
+    );
+    final ripe = plant(stage: PlantStage.ripe);
+    final result = PlantSimulation.advanceMinute(
+      plant: ripe,
+      strain: strain,
+      climate: climate,
+      lightFactor: 1,
+      lightHoursPerDay: 12,
+    );
+    expect(result.plant, same(ripe));
+  });
+}
