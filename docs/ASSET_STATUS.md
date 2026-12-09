@@ -1,6 +1,6 @@
 # MVP Asset-Status – GrowCrafter Academy
 
-Stand: 09.12.2026 · Basis: `main`, Commit `eb6ba68ba289b6e61af6531fdfb6a048ed9fdd6a`.
+Stand: 09.12.2026 · Basis: `main` nach K3-/K10-Assetbereinigung.
 
 Diese Liste ist der aktuelle Asset-Tracker. Der verbindliche Sollwert von ca. 140 Laufzeit-Sprites stammt aus `docs/ASSETS.md` §4. Sie enthält Laufzeit-Sprites sowie Quell-/Masterbilder; beides wird deshalb getrennt gezählt.
 
@@ -8,8 +8,8 @@ Diese Liste ist der aktuelle Asset-Tracker. Der verbindliche Sollwert von ca. 14
 
 | Kennzahl | Stand |
 |---|---:|
-| Laufzeit-PNGs im Repo (`assets/sprites/**` + `assets/ui/**`) | **77 / ca. 140** |
-| Grober Laufzeit-Fortschritt | **55,0 %** |
+| Laufzeit-PNGs im Repo (`assets/sprites/**` + `assets/ui/**`) | **76 / ca. 140** |
+| Grober Laufzeit-Fortschritt | **54,3 %** |
 | Manifest-Einträge gesamt | **83** |
 | Quell-/Master-PNGs im Archiv | **6** |
 | Manifest-Einträge im Repo | **83 / 83** |
@@ -20,12 +20,12 @@ Diese Liste ist der aktuelle Asset-Tracker. Der verbindliche Sollwert von ca. 14
 
 | Kategorie | Manifest-Einträge | Im Repo | Generierungs-/Importstatus | Sichtprüfung |
 |---|---:|---:|---|---|
-| Equipment | 32 | 32 | Laufzeit-Assets und zugehörige Master vorhanden | Offen |
+| Equipment | 31 | 31 | Laufzeit-Assets und zugehörige Master vorhanden | Offen |
 | Pflanzen | 22 | 22 | Laufzeit-Assets und zugehörige Master vorhanden | Offen |
 | UI-Icons | 12 | 12 | Laufzeit-Assets und zugehörige Master vorhanden | Offen |
 | Gegenstände | 5 | 5 | Laufzeit-Assets und zugehörige Master vorhanden | Offen |
 | Shop-Kategorien | 7 | 7 | Laufzeit-Assets und zugehörige Master vorhanden | Offen |
-| Master/Quellbild | 5 | 5 | Originale/Archivdateien vorhanden | Offen |
+| Master/Quellbild | 6 | 6 | Originale/Archivdateien vorhanden | Offen |
 
 ## Status-Legende
 
@@ -42,7 +42,7 @@ Diese Liste ist der aktuelle Asset-Tracker. Der verbindliche Sollwert von ca. 14
 | `grow_tent_open` | Equipment | `assets/sprites/equipment/growzelt_offen_leer.png` | User-Upload | Laufzeit-PNG vorhanden | Offen (draft) |
 | `plant_growth_master_sheet` | Master/Quellbild | `assets/source/generated/plant_growth_master_sheet.png` | ChatGPT | Quellbild/Archiv im Repo | Offen (draft) |
 | `game_status_icon_master_sheet` | Master/Quellbild | `assets/source/generated/game_status_icon_master_sheet.png` | ChatGPT | Quellbild/Archiv im Repo | Offen (draft) |
-| `thermo_hygrometer_background_removal_test` | Equipment | `assets/sprites/equipment/thermo_hygrometer_background_removal_test.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `thermo_hygrometer_background_removal_test` | Master/Quellbild | `assets/source/generated/thermo_hygrometer_background_removal_test.png` | Game Asset Studio | QA-Testquelle im Archiv; kein Runtime-Import | Nur Testfixture; keine visuelle Freigabe |
 | `led_lampe_shop` | Equipment | `assets/sprites/equipment/equip_led_lampe_shop.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
 | `led_lampe_ingame_off` | Equipment | `assets/sprites/equipment/equip_led_lampe_ingame_off.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
 | `led_lampe_ingame_on` | Equipment | `assets/sprites/equipment/equip_led_lampe_ingame_on.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
@@ -64,7 +64,7 @@ Diese Liste ist der aktuelle Asset-Tracker. Der verbindliche Sollwert von ca. 14
 | `gegenstand_buch_lernen` | Gegenstände | `assets/sprites/gegenstaende/gegenstand_buch_lernen.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
 | `gegenstand_stern_voll` | Gegenstände | `assets/sprites/gegenstaende/gegenstand_stern_voll.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
 | `gegenstand_stern_leer` | Gegenstände | `assets/sprites/gegenstaende/gegenstand_stern_leer.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
-| `gegenstand_klemmbrett` | Gegenstände | `assets/sprites/gegenstaende/gegenstand_klemmbrett.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `gegenstand_buero_klemmbrett` | Gegenstände | `assets/sprites/gegenstaende/gegenstand_buero_klemmbrett.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
 | `ui_status_icons_master_sheet` | Master/Quellbild | `assets/source/generated/ui/status_icons_master_sheet.png` | Game Asset Studio | Quellbild/Archiv im Repo | Offen (draft) |
 | `ui_icon_wasser` | UI-Icons | `assets/ui/icons/ui_icon_wasser.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
 | `ui_icon_naehrstoffe` | UI-Icons | `assets/ui/icons/ui_icon_naehrstoffe.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
@@ -133,4 +133,4 @@ Diese Liste ist der aktuelle Asset-Tracker. Der verbindliche Sollwert von ca. 14
 
 QA-Artefakt des letzten Laufs: [growcrafter-asset-qa](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48228466962).
 
-**Wichtig:** Die 77 vorhandenen Laufzeit-PNGs sind technisch importiert, aber alle 83 Manifest-Einträge stehen noch auf `draft`. Es gibt daher aktuell noch keine manuell visuell freigegebenen Assets.
+**Wichtig:** Die 76 vorhandenen Laufzeit-PNGs sind technisch importiert, aber alle 83 Manifest-Einträge stehen noch auf `draft`. Es gibt daher aktuell noch keine manuell visuell freigegebenen Assets.

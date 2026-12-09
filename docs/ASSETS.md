@@ -150,7 +150,7 @@ Mit Material Icons beginnen, nur eigene Icons für Spielspezifisches: `ui_icon_w
 
 ### 4.8 Job und Entsorgung (MVP)
 
-`job_lager_bg`, `job_lager_prop_<name>` (3), `entsorgung_biotonne_offen`, `entsorgung_sack`, `entsorgung_zerkleinern_icon` (ca. 7).
+`job_lager_bg`, `job_lager_prop_<name>` (3), `entsorgung_biotonne_offen`, `entsorgung_garten_sack`, `entsorgung_zerkleinern_icon` (ca. 7).
 
 ### 4.9 Store-Marketing (vor Release)
 

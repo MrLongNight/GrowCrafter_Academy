@@ -44,6 +44,6 @@ mutable JSON collections so serialization callers cannot mutate the snapshot.
 
 ## Android Auto Backup
 
-Android Auto Backup includes only `files/saves/`; `save.json.tmp` and `logs/` are excluded. Android cache, code-cache and no-backup locations are excluded by the platform. Both cloud backup and device-to-device transfer use the Android 12+ extraction rules; Android 11 and lower use the legacy full-backup rules.
+Android Auto Backup includes `files/saves/` (primary save and `.bak`) and `files/logs/` (active and rotated logs). The temporary save `files/saves/save.json.tmp` is excluded. Android cache, code-cache and no-backup locations are excluded by the platform. Both cloud backup and device-to-device transfer use the Android 12+ extraction rules; Android 11 and lower use the legacy full-backup rules.
 
 After startup, call `SaveRepository.loadAndValidate(nowUtc: clock.nowUtc)`. The validator compares timestamps in UTC with a five-minute future-skew tolerance and emits typed `SaveRestoreWarning` events for future or internally inconsistent timestamps. A time-zone change alone is harmless because UTC is stored. The app deliberately stores no device identifier; a device change cannot be positively identified without adding tracking data, so only timestamp anomalies are flagged. The current serialized save is logged in bytes and tested against Android's 25 MiB per-app backup quota.

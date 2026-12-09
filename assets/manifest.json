@@ -61,7 +61,7 @@
     },
     {
       "id": "thermo_hygrometer_background_removal_test",
-      "file": "assets/sprites/equipment/thermo_hygrometer_background_removal_test.png",
+      "file": "assets/source/generated/thermo_hygrometer_background_removal_test.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxdilwbw001il508vb4qzyje",
@@ -69,10 +69,10 @@
       "date": "2026-12-07",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxdilwbw001il508vb4qzyje?i=0",
       "transferStatus": "in_repo",
-      "notes": "Single digital thermo-hygrometer test image on solid magenta background; configured for GitHub Actions chroma-key and shadow-removal QA. LCD intentionally blank.",
-      "role": "sprite",
+      "notes": "QA test fixture only. Retained in assets/source/generated/ and never imported as a runtime sprite.",
+      "role": "source_fixture",
       "sourceFile": "assets/source/generated/thermo_hygrometer_background_removal_test.png",
-      "processing": "background_removed_then_cropped_and_normalized"
+      "processing": "source_only_test_fixture"
     },
     {
       "id": "led_lampe_shop",
@@ -348,7 +348,7 @@
         "assets/sprites/gegenstaende/gegenstand_buch_lernen.png",
         "assets/sprites/gegenstaende/gegenstand_stern_voll.png",
         "assets/sprites/gegenstaende/gegenstand_stern_leer.png",
-        "assets/sprites/gegenstaende/gegenstand_klemmbrett.png"
+        "assets/sprites/gegenstaende/gegenstand_buero_klemmbrett.png"
       ],
       "processing": "background_removed_then_cropped_and_normalized"
     },
@@ -389,7 +389,7 @@
       "notes": "Extracted from master sheet gegenstaende_master_sheet; pending visual QA."
     },
     {
-      "id": "gegenstand_klemmbrett",
+      "id": "gegenstand_buero_klemmbrett",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxf4larl0003la08z3og46k9",
@@ -397,7 +397,7 @@
       "date": "2026-12-08",
       "sourceId": "gegenstaende_master_sheet",
       "transferStatus": "in_repo",
-      "file": "assets/sprites/gegenstaende/gegenstand_klemmbrett.png",
+      "file": "assets/sprites/gegenstaende/gegenstand_buero_klemmbrett.png",
       "notes": "Extracted from master sheet gegenstaende_master_sheet; pending visual QA."
     },
     {
@@ -1673,7 +1673,7 @@
       "processing": "background_removed_then_cropped_and_normalized",
       "derivedFiles": [
         "assets/sprites/entsorgung/entsorgung_biotonne_offen.png",
-        "assets/sprites/entsorgung/entsorgung_sack.png",
+        "assets/sprites/entsorgung/entsorgung_garten_sack.png",
         "assets/sprites/entsorgung/entsorgung_zerkleinern_icon.png"
       ]
     },
@@ -1694,8 +1694,8 @@
       "processing": "cropped_and_normalized_from_master_sheet"
     },
     {
-      "id": "entsorgung_sack",
-      "file": "assets/sprites/entsorgung/entsorgung_sack.png",
+      "id": "entsorgung_garten_sack",
+      "file": "assets/sprites/entsorgung/entsorgung_garten_sack.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxfmtv3f003llc08ah8uq63r",
