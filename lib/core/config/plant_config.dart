@@ -1,6 +1,6 @@
 // coverage: declaration-only
 /// Normalized plant moisture consumed per simulation minute at baseline size.
-const double plantBaseWaterConsumption = 0.0008;
+const double plantBaseWaterConsumption = 0.0065;
 
 /// Normalized nutrient consumption per simulation minute.
 const double plantBaseNutrientConsumption = 0.00025;
@@ -9,7 +9,7 @@ const double plantBaseNutrientConsumption = 0.00025;
 const double plantMaximumGrowthPerMinute = 0.00012;
 
 /// Stress increase per minute for each unit of environmental mismatch.
-const double plantStressGainPerMinute = 0.018;
+const double plantStressGainPerMinute = 0.04;
 
 /// Stress recovery per minute while all modeled conditions are favorable.
 const double plantStressRecoveryPerMinute = 0.01;
@@ -18,7 +18,7 @@ const double plantStressRecoveryPerMinute = 0.01;
 const double plantRootDamagePerMinute = 0.025;
 
 /// Plant health loss per minute while severe stress persists.
-const double plantHealthDamagePerMinute = 0.012;
+const double plantHealthDamagePerMinute = 0.06;
 
 /// Simulation age thresholds for the first three growth transitions.
 const int plantSeedGerminationSeconds = 86400;
