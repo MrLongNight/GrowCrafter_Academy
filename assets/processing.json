@@ -1590,7 +1590,8 @@
         "auto_color_from_border": true,
         "auto_chroma_tolerance": 0.12,
         "min_removed_fraction": 0.025,
-        "max_residual_edge_fraction": 0.025
+        "max_residual_edge_fraction": 0.025,
+        "remove_interior_key": true
       }
     },
     {
@@ -1627,7 +1628,8 @@
         "auto_color_from_border": true,
         "auto_chroma_tolerance": 0.12,
         "min_removed_fraction": 0.025,
-        "max_residual_edge_fraction": 0.025
+        "max_residual_edge_fraction": 0.025,
+        "remove_interior_key": true
       }
     },
     {
@@ -1664,7 +1666,8 @@
         "auto_color_from_border": true,
         "auto_chroma_tolerance": 0.12,
         "min_removed_fraction": 0.025,
-        "max_residual_edge_fraction": 0.025
+        "max_residual_edge_fraction": 0.025,
+        "remove_interior_key": true
       }
     },
     {
@@ -1701,7 +1704,8 @@
         "auto_color_from_border": true,
         "auto_chroma_tolerance": 0.12,
         "min_removed_fraction": 0.025,
-        "max_residual_edge_fraction": 0.025
+        "max_residual_edge_fraction": 0.025,
+        "remove_interior_key": true
       }
     },
     {
@@ -1738,7 +1742,8 @@
         "auto_color_from_border": true,
         "auto_chroma_tolerance": 0.12,
         "min_removed_fraction": 0.025,
-        "max_residual_edge_fraction": 0.025
+        "max_residual_edge_fraction": 0.025,
+        "remove_interior_key": true
       }
     }
   ]
