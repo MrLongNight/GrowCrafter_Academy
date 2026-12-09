@@ -66,3 +66,12 @@ const double plantHealthDamagePerMinute = 0.012;
 const int plantSeedGerminationSeconds = 86400;
 const int plantGerminationSeedlingSeconds = 259200;
 const int plantSeedlingVegetativeSeconds = 864000;
+
+/// Relative humidity above which flowering plants can accumulate mold pressure.
+const double moldHumidityThresholdPercent = 75;
+
+/// Air-exchange effectiveness below which mold pressure can accumulate.
+const double moldMaximumAirExchangeForRisk = 0.35;
+
+/// Maximum per-minute mold probability before strain susceptibility is applied.
+const double moldMaximumProbabilityPerMinute = 0.1;
