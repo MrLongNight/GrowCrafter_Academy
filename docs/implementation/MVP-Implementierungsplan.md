@@ -291,20 +291,23 @@ Stand 09.12.2026 · Phasen M0–M11 · jeder Task ist ein fertiger Prompt für d
 **Prompt:** Textskalierung 1,3, Kontraste, Semantics-Labels, Farbenblind-Check (Icons + Text bei Gesundheit/Stress), Haptik sparsam. Behebe Funde.
 **Fertig wenn:** Checkliste in `docs/a11y.md` abgehakt.
 
-### M8.12 Audio-Assets: SFX, Scene Audio und Samples
-**Scope dieses Tasks:** ausschließlich Soundeffekte, Szenen-/Hintergrund-Audio und Vergleichs-Samples. Die bestehende Musikbibliothek und Musikproduktion bleiben unangetastet.
+### M8.12 Audio-Assets: SFX, Geräte-Audio, Scene Audio und Samples
+**Scope:** ausschließlich Soundeffekte, Geräte-/Zustandsaudio, Szenenambience und Vergleichs-Samples. Musik bleibt unangetastet.
 
-**Bestand und Struktur:** Runtime-One-Shots liegen in `assets/audio/sfx/<kategorie>/`, Vergleichsdateien in `assets/audio/samples/<kategorie>/<quelle>/`, kontinuierliche Szenen-Loops in `assets/audio/scene-audio/ambience/`. Quellen, Status, Laufzeiten und Namensschema stehen in `assets/audio/README.md`; Sample-Details in `assets/audio/samples/README.md`; Lizenznachweise in `docs/legal/licenses.md`.
+**Verbindliche Spezifikation:** `assets/audio/AUDIO-ASSET-MATRIX.md` ist die vollständige Audio-Gap-Matrix und definiert Prioritäten, einzelne Asset-Gruppen, Szenenpools, Namenskonvention, Randomizer-Verhalten und Abnahmekriterien. `assets/audio/README.md` enthält den tatsächlichen Bestand; `assets/audio/samples/README.md` und `docs/legal/licenses.md` dokumentieren Kandidaten und Quellen.
 
-**Benötigte Runtime-SFX:** UI click/confirm/cancel/error/popup/menu-open; progression/course-complete; lever/device interaction; watering/pour and splash. Vorhandene Runtime-Dateien sind Kandidaten, nicht automatisch final freigegeben. Lange Aufnahmen müssen auf passende Interaktionssegmente geschnitten werden.
+**Modulares Wiedergabemodell:** Das Spiel nutzt dynamische Bildsequenzen und Spielerinteraktionen; Audio wird durch typisierte Spiel-/UI-Events und Gerätezustände ausgelöst. Keine Video-Dateien als Audioquelle voraussetzen und keine einzige feste Szenenloop als Ersatz für die Geräuschkulisse verwenden. Trenne (1) Interaktions-One-Shots, (2) gerätebezogene Zustands-/Drehzahl-Layer und (3) zufällig ausgewählte, einzelne Umgebungsereignisse. Ein leiser Raumton ist optional und darf die Event-Pools nicht ersetzen.
 
-**Benötigte Scene Audio Beds:** mindestens Growroom-Fan-/Ventilation-Hum und dezenter Indoor-Roomtone. Wasser-Drips sind optional und szenenabhängig. Loops müssen nahtlos sein; Dateinamen nach `amb_<scene>_<source>_loop.ogg`. Zielpfad: `assets/audio/scene-audio/ambience/`. Keine Loop-Freigabe allein aufgrund der Katalogbeschreibung.
+**MVP-P0-Abdeckung:** Zelt-Reißverschluss auf/zu und Zeltstoff; unterschiedliche Umluft-/Clip- und Abluft-/Inline-Lüfter mit AUS/Start/mehreren Drehzahlstufen/Stop; Growcontroller-Tasten, Encoder, Beeps und Relais; Wohnungs- und Außen-Fußschritte; Gießaktionen. Lüfter dürfen nicht alle dieselbe Aufnahme nutzen. Drehzahlzustand und Rotorframe-Geschwindigkeit müssen synchron bleiben.
 
-**Samples:** Kenney UI/Progression und OpenGameArt Water/Progression bleiben getrennt von Runtime-Dateien. HookSounds-Suchergebnisse sind zunächst Preview-Kandidaten. Vor Import: hörend vergleichen, Account-Downloadrecht und kommerzielle Nutzung im konkreten Spiel prüfen, Lizenzbeleg dokumentieren, in OGG Vorbis/44.1 kHz konvertieren und mit einheitlichem Lautheitsziel exportieren. Katalog-Metadaten sind kein Lizenzbeweis.
+**Szenenpools:** Wohnung, Growroom, Stadtstraße, Stadtpark und Growshop erhalten jeweils Tages-/Nachtprofile mit mehreren unabhängigen Sample-Varianten. Stadt/Shop/Park werden aus einem leisen Basisbett und zufällig verteilten Einzelereignissen (z. B. Verkehr, Passanten, Vögel, Insekten, Türglocke, Ladenaktivität) zusammengesetzt. Arbeitsplatz-Audio bleibt TBD, bis der konkrete Job-Ort/Jobtyp im MVP festgelegt ist.
 
-**Technik und QA:** mobile-taugliche One-Shots, Clipping-/Peak- und Loudness-Check, Mono/Stereo bewusst wählen, unnötige Stille entfernen, Loop-Naht prüfen, auf Smartphone-Lautsprechern und Kopfhörern abhören. SFX und Scene Audio separat schaltbar; Audio-Service begrenzt wiederholte UI-Auslösung und berücksichtigt Pause/Resume sowie Audio-Fokus. Keine Datei wird als final/approved markiert, bevor Lizenz, Hörtest, technische Prüfung und In-Game-Mix abgenommen sind.
+**Randomizer:** Scene-Profil nach Szene/Tageszeit/optionalem Wetter und Gerätezustand; Sample-Metadaten mit Gewicht, Mindest-/Maximalabstand, Lautstärkebereich, Cooldown, Concurrency-Gruppe und Tags. Keine direkte Wiederholung desselben Clips, begrenzte gleichzeitige Ereignisse, Ducking unter Interaktions-SFX, Fade bei Szenenwechsel. Seeded/deterministische Tests für Auswahl, Cooldowns und Profilwechsel. SFX, Geräte-Audio und Ambience separat regelbar.
 
-**Fertig wenn:** Bestandsliste stimmt mit Repository überein; alle Dateien haben einheitliche Namen und Unterordner; Quellen/Lizenzen sind dokumentiert; HookSounds-Kandidaten sind mit Lizenznachweis importiert oder explizit verworfen; Growroom-Fan- und Roomtone-Loops sind vorhanden und nahtlos geprüft oder als offene Assets dokumentiert; SFX/Scene Audio sind separat regelbar; Tests für Audio-Service und Settings sind grün.
+**Import und Freigabe:** HookSounds-Treffer bleiben Preview-Kandidaten, bis der Nutzer die konkreten Sounds ausgewählt hat. Erst danach Download-Link anfordern, Lizenz-/Planabdeckung für kommerzielle Game-Nutzung und Attribution prüfen, Nachweis dokumentieren, in OGG Vorbis konvertieren und technisch/hörend abnehmen. CC0-Samples bleiben getrennt von Runtime-Dateien, bis sie ebenfalls geprüft sind. Kein Kandidat wird allein aufgrund einer Katalogbeschreibung als final freigegeben.
+
+**Fertig wenn:** Matrix vollständig umgesetzt oder jeder offene Punkt begründet zurückgestellt ist; alle Kerninteraktionen haben passende Event-Trigger; verschiedene Lüftertypen/-stufen klingen unterscheidbar; Schritte passen zu Untergrund und Laufanimation; Tag-/Nacht-Pools variieren ohne monotone Dauerschleife; Randomizer hat No-repeat/Cooldown/Concurrency und deterministische Tests; Lizenz-/Quellnachweise, Lautheit, Clipping, Loop-Nähte und Mobile-Wiedergabe sind geprüft; CI ist grün.
+
 ---
 
 ## Phase M9 – Flame-Szenen
