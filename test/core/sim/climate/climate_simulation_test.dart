@@ -100,7 +100,7 @@ void main() {
   });
 
   test('tent climate snapshot round-trips with bounded values', () {
-    final climate = TentClimate(
+    const climate = TentClimate(
       temperatureCelsius: 24,
       relativeHumidityPercent: 58,
       airExchangeEffectiveness: 0.72,
