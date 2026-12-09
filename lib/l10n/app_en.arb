@@ -61,6 +61,10 @@
     "description": "Plant death cause: mold."
   },
   "game_event_death_cause_heat": "Heat",
+  "game_event_death_cause_cold": "Cold",
+  "@game_event_death_cause_cold": {
+    "description": "Cause of plant death due to low temperature."
+  },
   "@game_event_death_cause_heat": {
     "description": "Plant death cause: heat."
   },
