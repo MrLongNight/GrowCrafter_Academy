@@ -1939,7 +1939,7 @@
     },
     {
       "id": "pflanze_erntereif_gesund",
-      "file": "assets/source/generated/pflanzen/pflanze_erntereif_gesund_refine_v1.png",
+      "file": "assets/sprites/pflanzen/pflanze_erntereif_gesund.png",
       "sourceFile": "assets/source/generated/pflanzen/pflanze_erntereif_gesund_refine_v1.png",
       "phase": "MVP",
       "status": "draft",
@@ -1948,8 +1948,9 @@
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxg4x1540019jt07z3dr87n9",
       "role": "sprite",
-      "transferStatus": "pending",
-      "notes": "Harvest-ready edit of the pot-free late-flowering reference: swollen mature colas with cream pistils and restrained amber tips; main/side stems remain visible. Black-key/outline QA pending."
+      "transferStatus": "in_repo",
+      "notes": "Harvest-ready edit of the pot-free late-flowering reference: swollen mature colas with cream pistils and restrained amber tips; main/side stems remain visible. Black-key/outline QA pending.",
+      "processing": "background_removed_then_cropped_and_normalized"
     }
   ],
   "rejected": [
