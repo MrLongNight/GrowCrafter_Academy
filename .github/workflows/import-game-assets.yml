@@ -70,8 +70,8 @@ jobs:
           set -euo pipefail
           requested_ids="$REQUESTED_ASSET_IDS"
           if [[ -z "$requested_ids" && "$GITHUB_EVENT_NAME" == "push" && "$COMMIT_MESSAGE" == *"[asset:"* ]]; then
-            requested_ids="${COMMIT_MESSAGE#*\\[asset:}"
-            requested_ids="${requested_ids%%\\]*}"
+            requested_ids="${COMMIT_MESSAGE#*\[asset:}"
+            requested_ids="${requested_ids%%\]*}"
             requested_ids="${requested_ids// /}"
           fi
 
@@ -86,7 +86,7 @@ jobs:
             python tool/assets/process.py --config assets/processing.json --manifest assets/manifest.json --qa-dir build/asset-qa "${selection_args[@]}"
           elif [[ "$GITHUB_EVENT_NAME" == "push" ]]; then
             changed_files="$(git diff --name-only "${{ github.event.before }}" "${{ github.sha }}")"
-            if grep -Eq '^(assets/downloads\\.json|assets/processing\\.json|tool/assets/|\\.github/workflows/import-game-assets\\.yml)' <<< "$changed_files"; then
+            if grep -Eq '^(assets/downloads\.json|assets/processing\.json|tool/assets/|\.github/workflows/import-game-assets\.yml)' <<< "$changed_files"; then
               echo "Asset configuration or pipeline changed; processing the full configured asset set."
               python tool/assets/process.py --config assets/processing.json --manifest assets/manifest.json --qa-dir build/asset-qa
             else
