@@ -64,8 +64,8 @@ void main() {
 
     uninterrupted.advance(const Duration(seconds: 120), (_) {});
     saved.advance(const Duration(seconds: 75), (_) {});
-    final restored = SimClock.fromState(saved.toState());
-    restored.advance(const Duration(seconds: 45), (_) {});
+    final restored = SimClock.fromState(saved.toState())
+      ..advance(const Duration(seconds: 45), (_) {});
 
     expect(restored.simNow, uninterrupted.simNow);
     expect(restored.accumulator, uninterrupted.accumulator);

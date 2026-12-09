@@ -50,15 +50,14 @@ final class BoostState {
     final factor = _readSpeedFactor(json['factor'], 'boost.factor');
     final startsAtUtc = _readUtcDate(json['startsAtUtc'], 'boost.startsAtUtc');
     final endsAtUtc = _readUtcDate(json['endsAtUtc'], 'boost.endsAtUtc');
-    try {
-      return BoostState(
-        factor: factor,
-        startsAtUtc: startsAtUtc,
-        endsAtUtc: endsAtUtc,
-      );
-    } on ArgumentError {
+    if (!endsAtUtc.isAfter(startsAtUtc)) {
       throw const FormatException('Invalid active boost interval.');
     }
+    return BoostState(
+      factor: factor,
+      startsAtUtc: startsAtUtc,
+      endsAtUtc: endsAtUtc,
+    );
   }
 
   /// Boost multiplier.

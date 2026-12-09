@@ -60,20 +60,21 @@ abstract final class SaveMigrator {
     final permanentFactor = settings.remove('permanentSpeedFactor') ?? 'x2';
 
     result['settings'] = settings;
-    result.putIfAbsent(
-      'sim',
-      () => <String, Object?>{
-        'nowUtc': source['lastSeenUtc'],
-        'accumulatorMicros': 0,
-      },
-    );
-    result.putIfAbsent(
-      'time',
-      () => <String, Object?>{
-        'permanentFactor': permanentFactor,
-        'activeBoost': null,
-      },
-    );
+    result
+      ..putIfAbsent(
+        'sim',
+        () => <String, Object?>{
+          'nowUtc': source['lastSeenUtc'],
+          'accumulatorMicros': 0,
+        },
+      )
+      ..putIfAbsent(
+        'time',
+        () => <String, Object?>{
+          'permanentFactor': permanentFactor,
+          'activeBoost': null,
+        },
+      );
     result['schemaVersion'] = 3;
     return result;
   }
