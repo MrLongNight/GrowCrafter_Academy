@@ -339,7 +339,6 @@ final class CatchUpCapped extends GameEvent {
   Map<String, Object?> get parameters => const {};
 }
 
-
 /// Emitted when a scheduled save fails and will be retried.
 final class SaveFailed extends GameEvent {
   /// Creates a save-failure event.
