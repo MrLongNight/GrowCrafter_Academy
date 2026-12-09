@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:growcrafter_academy/core/events/game_event.dart';
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/data/save/save_repository.dart';
@@ -74,6 +75,31 @@ void main() {
 
     expect(repository.saveFile.existsSync(), isTrue);
     expect((await repository.load())?.toJson(), createState(31).toJson());
+    await trigger.dispose();
+  });
+
+  test('reports scheduled failures and propagates immediate failures', () async {
+    final blocker = File(
+      temporaryDirectory.uri.resolve('not_a_directory').toFilePath(),
+    );
+    await blocker.writeAsString('occupied');
+    final failingRepository = SaveRepository(
+      directory: Directory(blocker.path),
+    );
+    final events = <GameEvent>[];
+    final trigger = DebouncedSaveTrigger(
+      repository: failingRepository,
+      debounceDuration: const Duration(milliseconds: 10),
+      onEvent: events.add,
+    )..schedule(createState(40));
+
+    await Future<void>.delayed(const Duration(milliseconds: 30));
+
+    expect(events, contains(isA<SaveFailed>()));
+    await expectLater(
+      trigger.saveImmediately(createState(41)),
+      throwsA(isA<FileSystemException>()),
+    );
     await trigger.dispose();
   });
 
