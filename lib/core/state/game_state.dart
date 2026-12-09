@@ -13,10 +13,7 @@ import 'package:growcrafter_academy/core/time/time_controller.dart';
 /// until their owning feature tasks define their domain schemas.
 final class GameState {
   /// Creates the initial game state for a new player.
-  factory initial({
-    required DateTime nowUtc,
-    required SeededRng rng,
-  }) {
+  factory initial({required DateTime nowUtc, required SeededRng rng}) {
     final timestamp = nowUtc.toUtc().toIso8601String();
     return GameState.fromJson(<String, Object?>{
       'schemaVersion': SaveMigrator.currentVersion,
