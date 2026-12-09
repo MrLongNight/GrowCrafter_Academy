@@ -1584,13 +1584,13 @@
           19,
           145
         ],
-        "chroma_tolerance": 0.1,
+        "chroma_tolerance": 0.22,
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.12,
-        "min_removed_fraction": 0.025,
-        "max_residual_edge_fraction": 0.025,
+        "auto_chroma_tolerance": 0.22,
+        "min_removed_fraction": 0.12,
+        "max_residual_edge_fraction": 0.005,
         "remove_interior_key": true
       }
     },
@@ -1622,13 +1622,13 @@
           19,
           145
         ],
-        "chroma_tolerance": 0.1,
+        "chroma_tolerance": 0.22,
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.12,
-        "min_removed_fraction": 0.025,
-        "max_residual_edge_fraction": 0.025,
+        "auto_chroma_tolerance": 0.22,
+        "min_removed_fraction": 0.12,
+        "max_residual_edge_fraction": 0.005,
         "remove_interior_key": true
       }
     },
@@ -1660,13 +1660,13 @@
           19,
           145
         ],
-        "chroma_tolerance": 0.1,
+        "chroma_tolerance": 0.22,
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.12,
-        "min_removed_fraction": 0.025,
-        "max_residual_edge_fraction": 0.025,
+        "auto_chroma_tolerance": 0.22,
+        "min_removed_fraction": 0.12,
+        "max_residual_edge_fraction": 0.005,
         "remove_interior_key": true
       }
     },
@@ -1698,13 +1698,13 @@
           19,
           145
         ],
-        "chroma_tolerance": 0.1,
+        "chroma_tolerance": 0.22,
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.12,
-        "min_removed_fraction": 0.025,
-        "max_residual_edge_fraction": 0.025,
+        "auto_chroma_tolerance": 0.22,
+        "min_removed_fraction": 0.12,
+        "max_residual_edge_fraction": 0.005,
         "remove_interior_key": true
       }
     },
@@ -1736,13 +1736,13 @@
           19,
           145
         ],
-        "chroma_tolerance": 0.1,
+        "chroma_tolerance": 0.22,
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.12,
-        "min_removed_fraction": 0.025,
-        "max_residual_edge_fraction": 0.025,
+        "auto_chroma_tolerance": 0.22,
+        "min_removed_fraction": 0.12,
+        "max_residual_edge_fraction": 0.005,
         "remove_interior_key": true
       }
     }
