@@ -1453,7 +1453,6 @@
       "derivedFiles": [
         "assets/sprites/courses/kurs_cover_indoor_basics.png",
         "assets/sprites/courses/kurs_teil_1_icon.png",
-        "assets/sprites/courses/kurs_teil_2_icon.png",
         "assets/sprites/courses/kurs_teil_3_icon.png",
         "assets/sprites/courses/kurs_teil_4_icon.png",
         "assets/sprites/courses/kurs_teil_5_icon.png",
@@ -1502,7 +1501,7 @@
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxfoefqe001vl708u7enocz2?i=0",
-      "transferStatus": "pending_github_action",
+      "transferStatus": "in_repo",
       "notes": "Replacement source with pale warm cream-yellow light beam. Processing id matches runtime asset id; visual approval pending.",
       "role": "sprite",
       "sourceFile": "assets/source/generated/courses/kurs_teil_2_icon_replacement.png",
