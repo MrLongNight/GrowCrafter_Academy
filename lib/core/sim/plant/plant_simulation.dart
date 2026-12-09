@@ -244,7 +244,7 @@ final class PlantSimulation {
       }
     case PlantStage.vegetative:
       if (strain.type == StrainType.auto &&
-          stageAge >= plantAutoFloweringAgeSeconds) {
+          ageSeconds >= plantAutoFloweringAgeSeconds) {
         return transition(PlantStage.flowering);
       }
       if (stageAge >= strain.vegRecommendedDays * 86400) {
