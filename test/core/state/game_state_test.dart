@@ -146,16 +146,16 @@ void main() {
       expect(() => GameState.fromJson(invalidRng), throwsFormatException);
     });
 
-    test('loads the frozen v1 JSON fixture and migrates it to v3', () async {
+    test('loads the frozen v1 JSON fixture and migrates it to v4', () async {
       final fixture = await File('test/fixtures/save/v1.json').readAsString();
       final source = jsonDecode(fixture) as Map<String, Object?>;
 
       final migrated = SaveMigrator.migrate(source);
       final state = GameState.fromJson(source);
 
-      expect(migrated['schemaVersion'], 3);
+      expect(migrated['schemaVersion'], 4);
       expect(migrated['progress'], <String, Object?>{'xp': 0});
-      expect(state.schemaVersion, 3);
+      expect(state.schemaVersion, 4);
       expect(state.progress['xp'], 0);
       expect(state.wallet.coins, 500);
     });
@@ -174,7 +174,7 @@ void main() {
 
       expect(source, <String, Object?>{'schemaVersion': 1, 'unknown': 'keep'});
       expect(migrated['unknown'], 'keep');
-      expect(migrated['schemaVersion'], 3);
+      expect(migrated['schemaVersion'], 4);
     });
   });
 }
