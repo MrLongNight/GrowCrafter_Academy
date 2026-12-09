@@ -95,5 +95,14 @@ void main() {
       ),
       PlantDeathCause.heat,
     );
+    expect(
+      PlantHealthRules.deathCause(
+        mold: false,
+        rootHealth: 20,
+        nutrients: 40,
+        temperatureCelsius: 5,
+      ),
+      PlantDeathCause.cold,
+    );
   });
 }
