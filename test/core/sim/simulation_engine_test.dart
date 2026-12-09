@@ -1,13 +1,40 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
+import 'package:growcrafter_academy/core/sim/genetics/strain_catalog.dart';
+import 'package:growcrafter_academy/core/sim/plant_state.dart';
 import 'package:growcrafter_academy/core/sim/simulation_engine.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
 
 void main() {
   test('one hour equals sixty one-minute advances across serialization', () {
     final start = DateTime.utc(2026, 12, 9);
-    final initial = GameState.initial(nowUtc: start, rng: SeededRng(42));
-    const engine = SimulationEngine();
+    final initial = GameState.initial(nowUtc: start, rng: SeededRng(42)).copyWith(
+      plants: [
+        PlantState(
+          id: 'plant-1',
+          strainId: 'amber_drift',
+          phenotype: const {},
+          stage: PlantStage.vegetative,
+          ageSimSeconds: 86400,
+          size: 0.5,
+          moisture: 60,
+          nutrients: 60,
+          health: 100,
+          stress: 0,
+          potSizeLiters: 10,
+          slotIndex: 0,
+          careStats: const {},
+        ),
+      ],
+    );
+    final catalog = StrainCatalog.fromJsonString(
+      File('assets/data/strains.json').readAsStringSync(),
+    );
+    final engine = SimulationEngine(
+      strains: {for (final strain in catalog.availableForMvp) strain.id: strain},
+    );
 
     final oneChunk = engine.advance(initial, const Duration(hours: 1));
     var minuteChunks = initial;
@@ -26,7 +53,7 @@ void main() {
     final start = DateTime.utc(2026, 12, 9);
     final initial = GameState.initial(nowUtc: start, rng: SeededRng(7));
 
-    final result = const SimulationEngine().advance(
+    final result = SimulationEngine().advance(
       initial,
       const Duration(seconds: 90),
     );
