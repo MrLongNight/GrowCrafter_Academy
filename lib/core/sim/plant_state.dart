@@ -39,6 +39,8 @@ final class PlantState {
     required this.health,
     required this.stress,
     required this.potSizeLiters,
+    this.rootHealth = 100,
+    this.substratePh = 6.5,
     required this.careStats,
     Map<String, Object?> additionalFields = const {},
   }) : phenotype = freezeJsonObject(phenotype),
@@ -56,6 +58,10 @@ final class PlantState {
     _validatePercent(nutrients, 'nutrients');
     _validatePercent(health, 'health');
     _validatePercent(stress, 'stress');
+    _validatePercent(rootHealth, 'rootHealth');
+    if (!substratePh.isFinite || substratePh < 0 || substratePh > 14) {
+      throw ArgumentError.value(substratePh, 'substratePh');
+    }
     if (!potSizeLiters.isFinite || potSizeLiters <= 0) {
       throw ArgumentError.value(potSizeLiters, 'potSizeLiters');
     }
@@ -74,6 +80,12 @@ final class PlantState {
     health: _readNumber(json['health'], 'plants.health'),
     stress: _readNumber(json['stress'], 'plants.stress'),
     potSizeLiters: _readNumber(json['potSizeLiters'], 'plants.potSizeLiters'),
+    rootHealth: json['rootHealth'] == null
+        ? 100
+        : _readNumber(json['rootHealth'], 'plants.rootHealth'),
+    substratePh: json['substratePh'] == null
+        ? 6.5
+        : _readNumber(json['substratePh'], 'plants.substratePh'),
     careStats: readJsonObject(json['careStats'], 'plants.careStats'),
     additionalFields: jsonAdditionalFields(json, const {
       'id',
@@ -87,6 +99,8 @@ final class PlantState {
       'health',
       'stress',
       'potSizeLiters',
+      'rootHealth',
+      'substratePh',
       'careStats',
     }),
   );
@@ -124,6 +138,12 @@ final class PlantState {
   /// Container volume in liters.
   final double potSizeLiters;
 
+  /// Root system health from 0 to 100.
+  final double rootHealth;
+
+  /// Substrate pH placeholder on the 0 to 14 scale.
+  final double substratePh;
+
   /// Time spent in care ranges, keyed by phase and metric.
   final Map<String, Object?> careStats;
 
@@ -143,6 +163,8 @@ final class PlantState {
     double? health,
     double? stress,
     double? potSizeLiters,
+    double? rootHealth,
+    double? substratePh,
     Map<String, Object?>? careStats,
     Map<String, Object?>? additionalFields,
   }) => PlantState(
@@ -157,6 +179,8 @@ final class PlantState {
     health: health ?? this.health,
     stress: stress ?? this.stress,
     potSizeLiters: potSizeLiters ?? this.potSizeLiters,
+    rootHealth: rootHealth ?? this.rootHealth,
+    substratePh: substratePh ?? this.substratePh,
     careStats: careStats ?? this.careStats,
     additionalFields: additionalFields ?? this.additionalFields,
   );
@@ -175,6 +199,8 @@ final class PlantState {
     'health': health,
     'stress': stress,
     'potSizeLiters': potSizeLiters,
+    'rootHealth': rootHealth,
+    'substratePh': substratePh,
     'careStats': copyJsonObject(careStats),
   };
 }
