@@ -70,6 +70,31 @@ abstract final class ActionSupport {
             (entry['quantity'] as int) > 0,
       );
 
+  /// Consumes one matching item from the immutable inventory.
+  static List<Object?> consumeInventoryItem(
+    List<Object?> inventory,
+    String itemId,
+  ) {
+    final next = List<Object?>.from(inventory);
+    final index = next.indexWhere(
+      (entry) =>
+          entry is Map &&
+          (entry['itemId'] == itemId || entry['id'] == itemId) &&
+          entry['quantity'] is int &&
+          (entry['quantity'] as int) > 0,
+    );
+    if (index < 0) return next;
+    final item = Map<String, Object?>.from(next[index]! as Map);
+    final quantity = item['quantity']! as int;
+    if (quantity == 1) {
+      next.removeAt(index);
+    } else {
+      item['quantity'] = quantity - 1;
+      next[index] = item;
+    }
+    return next;
+  }
+
   /// Records a unique action identifier in the journal.
   static GameState record(
     GameState state,
