@@ -137,8 +137,7 @@ final class TentClimate {
               .clamp(
                 minimumClimateHumidityPercent,
                 maximumClimateHumidityPercent,
-              )
-              .toDouble(),
+              ),
       airExchangeEffectiveness: exchange,
     );
   }
