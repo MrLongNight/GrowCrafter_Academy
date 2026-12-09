@@ -151,7 +151,7 @@ final class PlantSimulation {
         return (stage: PlantStage.vegetative, careStats: null);
       }
       break;
-    case PlantStage.seedling:
+    case PlantStage.vegetative:
       if (strain.type == StrainType.auto && ageSeconds >= 30 * 86400) {
         return (
           stage: PlantStage.flowering,
