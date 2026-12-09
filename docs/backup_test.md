@@ -7,7 +7,6 @@ Package: `com.mrlongnight.growcrafteracademy`
 - Included: `files/saves/` (primary save and `.bak`) and `files/logs/` (active and rotated logs).
 - Excluded: `files/saves/save.json.tmp`.
 - Cache, code-cache and no-backup directories are excluded by Android automatically.
-- Android excludes cache, code-cache and no-backup directories automatically.
 - The save is measured in bytes on each write and must remain below the 25 MiB per-app Auto Backup quota.
 
 The path is relative to the application files directory returned by the Android application-support directory provider.
@@ -47,7 +46,7 @@ Run the following on an emulator with Android 11 (API 30) and again on Android 1
 
    The command must report a successful package backup.
 
-4. Uninstall and reinstall the same APK to trigger restore, then verify the probe file:
+4. Uninstall and reinstall the same APK to trigger restore, then verify the save probe:
 
    ```sh
    adb uninstall com.mrlongnight.growcrafteracademy
