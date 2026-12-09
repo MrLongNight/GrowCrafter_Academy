@@ -72,6 +72,9 @@ void main() {
           'health': 100.0,
           'stress': 0.0,
           'potSizeLiters': 1.0,
+          'rootHealth': 100.0,
+          'substratePh': 6.5,
+          'substrateType': 'light',
           'careStats': <String, Object?>{},
         },
       ];
@@ -159,21 +162,21 @@ void main() {
       expect(() => GameState.fromJson(invalidRng), throwsFormatException);
     });
 
-    test('loads the frozen v1 JSON fixture and migrates it to v4', () async {
+    test('loads the frozen v1 JSON fixture and migrates it to v5', () async {
       final fixture = await File('test/fixtures/save/v1.json').readAsString();
       final source = jsonDecode(fixture) as Map<String, Object?>;
 
       final migrated = SaveMigrator.migrate(source);
       final state = GameState.fromJson(source);
 
-      expect(migrated['schemaVersion'], 4);
+      expect(migrated['schemaVersion'], 5);
       expect(migrated['progress'], <String, Object?>{'xp': 0});
-      expect(state.schemaVersion, 4);
+      expect(state.schemaVersion, 5);
       expect(state.progress['xp'], 0);
       expect(state.wallet.coins, 500);
     });
 
-    test('migrates the frozen v3 fixture to typed schema v4', () async {
+    test('migrates the frozen v3 fixture to typed schema v5', () async {
       final fixture = await File('test/fixtures/save/v3.json').readAsString();
       final source = jsonDecode(fixture) as Map<String, Object?>;
 
@@ -189,6 +192,18 @@ void main() {
       expect(state.room.equipment.items['lamp']?.attributes['enabled'], true);
       expect(state.room.environment.temperatureCelsius, 22);
       expect(state.room.environment.relativeHumidityPercent, 55);
+      expect(state.plants.single.substrateType.name, 'light');
+    });
+
+    test('migrates the frozen v4 fixture with a default substrate type', () async {
+      final fixture = await File('test/fixtures/save/v4.json').readAsString();
+      final source = jsonDecode(fixture) as Map<String, Object?>;
+
+      final state = GameState.fromJson(source);
+
+      expect(state.schemaVersion, 5);
+      expect(state.plants.single.id, 'plant-v4');
+      expect(state.plants.single.substrateType.name, 'light');
     });
 
     test('rejects a save created by a newer app version', () {
@@ -205,7 +220,7 @@ void main() {
 
       expect(source, <String, Object?>{'schemaVersion': 1, 'unknown': 'keep'});
       expect(migrated['unknown'], 'keep');
-      expect(migrated['schemaVersion'], 4);
+      expect(migrated['schemaVersion'], 5);
     });
   });
 }
