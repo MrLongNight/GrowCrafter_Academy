@@ -33,6 +33,12 @@ abstract final class PlantActions {
         strain.type == StrainType.regular) {
       return ActionSupport.rejected(state, ActionFailure.strainNotApproved);
     }
+    final living = state.plants
+        .where((plant) => plant.health > 0 && plant.rootHealth > 0)
+        .length;
+    if (living >= maximumLivingPlants) {
+      return ActionSupport.rejected(state, ActionFailure.plantLimitReached);
+    }
     if (slot < 0 || slot >= state.room.plantSlots ||
         slot >= maximumLivingPlants) {
       return ActionSupport.rejected(state, ActionFailure.slotUnavailable);
@@ -41,19 +47,18 @@ abstract final class PlantActions {
         !ActionSupport.hasEquipment(state, 'pot')) {
       return ActionSupport.rejected(state, ActionFailure.equipmentMissing);
     }
-    if (!potSizeLiters.isFinite || potSizeLiters < 1 || potSizeLiters > 50 ||
+    if (!potSizeLiters.isFinite ||
+        potSizeLiters < 1 ||
+        potSizeLiters > 50 ||
         seedId.trim().isEmpty) {
       return ActionSupport.rejected(state, ActionFailure.invalidAmount);
+    }
+    if (!ActionSupport.hasInventoryItem(state, seedId)) {
+      return ActionSupport.rejected(state, ActionFailure.itemUnavailable);
     }
     final occupied = state.plants.any((plant) => plant.slotIndex == slot);
     if (occupied) {
       return ActionSupport.rejected(state, ActionFailure.slotUnavailable);
-    }
-    final living = state.plants
-        .where((plant) => plant.health > 0 && plant.rootHealth > 0)
-        .length;
-    if (living >= maximumLivingPlants) {
-      return ActionSupport.rejected(state, ActionFailure.plantLimitReached);
     }
     final rng = SeededRng.fromJson(state.rng);
     final phenotype = Phenotype.generate(strain, rng, seedId: seedId);
