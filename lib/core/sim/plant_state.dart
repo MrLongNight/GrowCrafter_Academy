@@ -213,7 +213,7 @@ final class PlantState {
     substratePh: substratePh ?? this.substratePh,
     substrateType: substrateType ?? this.substrateType,
     slotIndex: clearSlotIndex ? null : slotIndex ?? this.slotIndex,
-    careStats, careStats ?? this.careStats,
+    careStats: careStats ?? this.careStats,
     additionalFields: additionalFields ?? this.additionalFields,
   );
 
