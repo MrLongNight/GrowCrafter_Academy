@@ -107,12 +107,13 @@ final class TentClimate {
     );
     if (previous == null) return target;
     return TentClimate(
-      temperatureCelsius: previous.temperatureCelsius +
+      temperatureCelsius:
+          previous.temperatureCelsius +
           (target.temperatureCelsius - previous.temperatureCelsius) *
               climateSmoothingFactor,
-      relativeHumidityPercent: previous.relativeHumidityPercent +
-          (target.relativeHumidityPercent -
-                  previous.relativeHumidityPercent) *
+      relativeHumidityPercent:
+          previous.relativeHumidityPercent +
+          (target.relativeHumidityPercent - previous.relativeHumidityPercent) *
               climateSmoothingFactor,
       airExchangeEffectiveness: target.airExchangeEffectiveness,
     );
