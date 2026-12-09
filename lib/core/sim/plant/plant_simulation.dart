@@ -49,7 +49,9 @@ final class PlantSimulation {
         (0.4 + plant.size) *
         (1 + (climate.temperatureCelsius - 20).clamp(0, 15) / 30) *
         (0.7 + climate.relativeHumidityPercent / 100) *
-        (0.5 + lightFactor.clamp(0, 2));
+        (0.5 + lightFactor.clamp(0, 2)) *
+        (plantReferencePotSizeLiters / plant.potSizeLiters)
+            .clamp(plantMinimumPotWaterFactor, plantMaximumPotWaterFactor);
     final nutrientUse =
         plantBaseNutrientConsumption *
         (0.5 + plant.size) *
@@ -176,14 +178,14 @@ final class PlantSimulation {
       }
       break;
     case PlantStage.vegetative:
-      if (strain.type == StrainType.auto && ageSeconds >= 30 * 86400) {
+      if (strain.type == StrainType.auto && ageSeconds >= plantAutoFloweringAgeSeconds) {
         return (
           stage: PlantStage.flowering,
           careStats: {...careStats, 'floweringStartedAtSeconds': ageSeconds},
         );
       }
       if (ageSeconds >= strain.vegRecommendedDays * 86400) {
-        if (lightHoursPerDay <= 12) {
+        if (lightHoursPerDay <= plantPhotoperiodFloweringHours) {
           return (
             stage: PlantStage.flowering,
             careStats: {...careStats, 'floweringStartedAtSeconds': ageSeconds},
