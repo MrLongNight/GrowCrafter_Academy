@@ -42,10 +42,11 @@ final class GameSettings {
       language: language,
       examsEnabled: examsEnabled,
       reminderIntervalHours: rawReminder as int?,
-      additionalFields: jsonAdditionalFields(
-        json,
-        const {'language', 'examsEnabled', 'reminderIntervalHours'},
-      ),
+      additionalFields: jsonAdditionalFields(json, const {
+        'language',
+        'examsEnabled',
+        'reminderIntervalHours',
+      }),
     );
   }
 
@@ -117,13 +118,11 @@ final class Wallet {
   final Map<String, Object?> additionalFields;
 
   /// Returns a copy with a changed coin balance.
-  Wallet copyWith({
-    int? coins,
-    Map<String, Object?>? additionalFields,
-  }) => Wallet(
-    coins: coins ?? this.coins,
-    additionalFields: additionalFields ?? this.additionalFields,
-  );
+  Wallet copyWith({int? coins, Map<String, Object?>? additionalFields}) =>
+      Wallet(
+        coins: coins ?? this.coins,
+        additionalFields: additionalFields ?? this.additionalFields,
+      );
 
   /// Serializes the wallet while preserving unknown optional metadata.
   Map<String, Object?> toJson() => <String, Object?>{
@@ -151,10 +150,10 @@ final class PlayerState {
     return PlayerState(
       appearance: readJsonObject(json['appearance'], 'player.appearance'),
       jobId: rawJobId as String?,
-      additionalFields: jsonAdditionalFields(
-        json,
-        const {'appearance', 'jobId'},
-      ),
+      additionalFields: jsonAdditionalFields(json, const {
+        'appearance',
+        'jobId',
+      }),
     );
   }
 
@@ -204,14 +203,11 @@ final class UnlockState {
       json['courseProgress'],
       'unlocks.courseProgress',
     ),
-    categories: readJsonStringArray(
-      json['categories'],
-      'unlocks.categories',
-    ),
-    additionalFields: jsonAdditionalFields(
-      json,
-      const {'courseProgress', 'categories'},
-    ),
+    categories: readJsonStringArray(json['categories'], 'unlocks.categories'),
+    additionalFields: jsonAdditionalFields(json, const {
+      'courseProgress',
+      'categories',
+    }),
   );
 
   /// Per-course completion and examination progress.
@@ -271,10 +267,11 @@ final class RoomState {
       plantSlots: plantSlots,
       tent: rawTent as String?,
       equipment: readJsonObject(json['equipment'], 'room.equipment'),
-      additionalFields: jsonAdditionalFields(
-        json,
-        const {'plantSlots', 'tent', 'equipment'},
-      ),
+      additionalFields: jsonAdditionalFields(json, const {
+        'plantSlots',
+        'tent',
+        'equipment',
+      }),
     );
   }
 
