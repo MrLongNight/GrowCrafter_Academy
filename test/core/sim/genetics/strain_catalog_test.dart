@@ -20,8 +20,14 @@ void main() {
     final available = catalog.availableForMvp;
 
     expect(available, hasLength(6));
-    expect(available.where((strain) => strain.type == StrainType.auto), hasLength(2));
-    expect(available.where((strain) => strain.type == StrainType.feminized), hasLength(4));
+    expect(
+      available.where((strain) => strain.type == StrainType.auto),
+      hasLength(2),
+    );
+    expect(
+      available.where((strain) => strain.type == StrainType.feminized),
+      hasLength(4),
+    );
     expect(
       available.every(
         (strain) =>
@@ -38,11 +44,7 @@ void main() {
 
   test('same seed and strain produce an identical phenotype', () {
     final strain = catalog.availableForMvp.first;
-    final first = Phenotype.generate(
-      strain,
-      SeededRng(4242),
-      seedId: 'seed-1',
-    );
+    final first = Phenotype.generate(strain, SeededRng(4242), seedId: 'seed-1');
     final second = Phenotype.generate(
       strain,
       SeededRng(4242),
@@ -73,15 +75,13 @@ void main() {
   });
 
   test('rejects pending and regular strains from player selection', () {
-    final pendingJson = catalog.strains.first.toJson()
-      ..['status'] = 'pending';
+    final pendingJson = catalog.strains.first.toJson()..['status'] = 'pending';
     final pending = StrainDef.fromJson(pendingJson);
     final pendingCatalog = StrainCatalog([pending]);
     expect(pendingCatalog.availableForMvp, isEmpty);
     expect(() => pendingCatalog.selectableById(pending.id), throwsStateError);
 
-    final regularJson = catalog.strains.first.toJson()
-      ..['type'] = 'regular';
+    final regularJson = catalog.strains.first.toJson()..['type'] = 'regular';
     final regular = StrainDef.fromJson(regularJson);
     expect(StrainCatalog([regular]).availableForMvp, isEmpty);
   });
@@ -121,9 +121,7 @@ void main() {
       ..[1] = catalog.strains.first;
     expect(() => StrainCatalog(duplicate), throwsArgumentError);
     expect(
-      () => StrainCatalog.fromJsonString(
-        '{"schemaVersion":2,"strains":[]}',
-      ),
+      () => StrainCatalog.fromJsonString('{"schemaVersion":2,"strains":[]}'),
       throwsFormatException,
     );
   });
