@@ -1,3 +1,5 @@
+// ignore_for_file: sort_constructors_first
+
 import 'dart:convert';
 
 import 'package:growcrafter_academy/core/sim/genetics/strain_def.dart';
