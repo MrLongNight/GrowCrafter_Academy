@@ -1,3 +1,5 @@
+// ignore_for_file: sort_constructors_first
+
 import 'package:growcrafter_academy/core/config/climate_config.dart';
 import 'package:growcrafter_academy/core/sim/climate/climate_equipment.dart';
 import 'package:growcrafter_academy/core/sim/climate/climate_equipment_profile.dart';
