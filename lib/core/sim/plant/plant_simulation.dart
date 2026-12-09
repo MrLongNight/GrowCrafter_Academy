@@ -140,15 +140,18 @@ final class PlantSimulation {
       if (ageSeconds >= plantSeedGerminationSeconds) {
         return (stage: PlantStage.germination, careStats: null);
       }
+      break;
     case PlantStage.germination:
       if (ageSeconds >= plantGerminationSeedlingSeconds) {
         return (stage: PlantStage.seedling, careStats: null);
       }
+      break;
     case PlantStage.seedling:
       if (ageSeconds >= plantSeedlingVegetativeSeconds) {
         return (stage: PlantStage.vegetative, careStats: null);
       }
-    case PlantStage.vegetative:
+      break;
+    case PlantStage.seedling:
       if (strain.type == StrainType.auto && ageSeconds >= 30 * 86400) {
         return (
           stage: PlantStage.flowering,
@@ -164,6 +167,7 @@ final class PlantSimulation {
         }
         return (stage: PlantStage.preflower, careStats: null);
       }
+      break;
     case PlantStage.preflower:
       if (lightHoursPerDay <= 12) {
         return (
@@ -171,11 +175,13 @@ final class PlantSimulation {
           careStats: {...careStats, 'floweringStartedAtSeconds': ageSeconds},
         );
       }
+      break;
     case PlantStage.flowering:
       final start = floweringStartedAt is int ? floweringStartedAt : ageSeconds;
       if (ageSeconds - start >= strain.floweringDays * 86400) {
         return (stage: PlantStage.ripe, careStats: null);
       }
+      break;
     case PlantStage.ripe:
       break;
   }
