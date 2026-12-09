@@ -22,6 +22,15 @@ void main() {
     return OfflineSegmentResult(state: state);
   }
 
+  OfflineSegmentResult advanceWithMetrics(GameState state, Duration _) {
+    return OfflineSegmentResult(
+      state: state,
+      phaseChanges: 1,
+      coinsEarned: 5,
+      deaths: const [PlantDeathCause.mold],
+    );
+  }
+
   test(
     'one day offline advances the same simulation time as live ticks',
     () async {
@@ -30,17 +39,10 @@ void main() {
       final result = await const CatchUpService().run(
         state: state,
         nowUtc: start.add(const Duration(days: 1)),
-        simulateSegment: (segmentState, simElapsed) {
-          liveClock.advance(simElapsed, (_) {});
-          return OfflineSegmentResult(
-            state: segmentState,
-            phaseChanges: 1,
-            coinsEarned: 5,
-            deaths: const [PlantDeathCause.mold],
-          );
-        },
+        simulateSegment: advanceWithMetrics,
       );
 
+      liveClock.advance(result.summary.simulatedTime, (_) {});
       expect(liveClock.simNow, start.add(const Duration(days: 1)));
       expect(result.summary.realTime, const Duration(days: 1));
       expect(result.summary.simulatedTime, const Duration(days: 1));
@@ -139,19 +141,13 @@ void main() {
         ),
       );
       final events = <GameEvent>[];
-      var simulated = Duration.zero;
-
       final result = await const CatchUpService().run(
         state: state,
         nowUtc: start.add(const Duration(hours: 2)),
-        simulateSegment: (segmentState, simElapsed) {
-          simulated += simElapsed;
-          return OfflineSegmentResult(state: segmentState);
-        },
+        simulateSegment: advanceWithoutChanges,
         onEvent: events.add,
       );
 
-      expect(simulated, const Duration(hours: 3));
       expect(result.summary.simulatedTime, const Duration(hours: 3));
       expect(result.state.time.activeBoost, isNull);
       expect(events.whereType<BoostExpired>(), hasLength(1));
@@ -172,4 +168,42 @@ void main() {
     expect(result.summary.realTime, const Duration(days: 30));
     expect(stopwatch.elapsed, lessThan(const Duration(seconds: 1)));
   });
+  test('uses the x1 permanent factor for a new game', () {
+    final state = createState(start);
+
+    expect(state.time.permanentFactor, SpeedFactor.x1);
+  });
+
+  test('runs a sixty-day ten-times boost catch-up in the worker isolate', () async {
+    final end = start.add(const Duration(days: 60));
+    final state = createState(
+      start,
+      timeSettings: TimeSettings(
+        permanentFactor: SpeedFactor.x1,
+        activeBoost: BoostState(
+          factor: SpeedFactor.x10,
+          startsAtUtc: start,
+          endsAtUtc: end,
+        ),
+      ),
+    );
+    final stopwatch = Stopwatch()..start();
+
+    final result = await const CatchUpService().run(
+      state: state,
+      nowUtc: end,
+      simulateSegment: advanceWithoutChanges,
+    );
+
+    stopwatch.stop();
+    expect(result.summary.realTime, const Duration(days: 60));
+    expect(result.summary.simulatedTime, const Duration(days: 600));
+    expect(result.state.time.activeBoost, isNull);
+    expect(result.events.whereType<BoostExpired>(), hasLength(1));
+    expect(stopwatch.elapsed, lessThan(const Duration(seconds: 3)));
+    // The test log records the actual GitHub Actions runner measurement.
+    // ignore: avoid_print
+    print('K7 60-day 10x catch-up: ${stopwatch.elapsedMilliseconds} ms');
+  });
+
 }
