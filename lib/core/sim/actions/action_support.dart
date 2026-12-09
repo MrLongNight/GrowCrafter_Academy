@@ -1,5 +1,6 @@
 import 'package:growcrafter_academy/core/sim/actions/action_context.dart';
 import 'package:growcrafter_academy/core/sim/actions/action_result.dart';
+import 'package:growcrafter_academy/core/sim/plant_state.dart';
 import 'package:growcrafter_academy/core/sim/equipment_setup.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/core/state/game_state_models.dart';
