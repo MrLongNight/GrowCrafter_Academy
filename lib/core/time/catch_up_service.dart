@@ -110,7 +110,7 @@ final class CatchUpService {
         return result;
       } on IsolateSpawnException {
         // Continue below using the bounded inline fallback.
-      // ignore: avoid_catching_errors
+        // ignore: avoid_catching_errors
       } on UnsupportedError {
         // Platforms without isolate support use the bounded inline fallback.
       }
