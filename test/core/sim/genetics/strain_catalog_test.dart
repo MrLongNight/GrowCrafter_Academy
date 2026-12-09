@@ -19,6 +19,8 @@ void main() {
     final available = catalog.availableForMvp;
 
     expect(available, hasLength(6));
+    expect(available.where((strain) => strain.type == StrainType.auto), hasLength(2));
+    expect(available.where((strain) => strain.type == StrainType.feminized), hasLength(4));
     expect(
       available.every(
         (strain) =>
@@ -33,8 +35,16 @@ void main() {
 
   test('same seed and strain produce an identical phenotype', () {
     final strain = catalog.availableForMvp.first;
-    final first = Phenotype.generate(strain, SeededRng(4242));
-    final second = Phenotype.generate(strain, SeededRng(4242));
+    final first = Phenotype.generate(
+      strain,
+      SeededRng(4242),
+      seedId: 'seed-1',
+    );
+    final second = Phenotype.generate(
+      strain,
+      SeededRng(4242),
+      seedId: 'seed-1',
+    );
 
     expect(first.toJson(), second.toJson());
   });
@@ -43,7 +53,11 @@ void main() {
     final strain = catalog.availableForMvp.first;
 
     for (var seed = 0; seed < 1000; seed++) {
-      final phenotype = Phenotype.generate(strain, SeededRng(seed));
+      final phenotype = Phenotype.generate(
+        strain,
+        SeededRng(seed),
+        seedId: 'seed-$seed',
+      );
       expect(phenotype.heightFactor, inInclusiveRange(0.88, 1.12));
       expect(phenotype.yieldFactor, inInclusiveRange(0.9, 1.1));
       expect(phenotype.potencyFactor, inInclusiveRange(0.92, 1.08));
