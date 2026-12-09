@@ -43,3 +43,14 @@ Samples remain audition-only. Promote a sample to `sfx/` or `scene-audio/` only 
 ## Source and QA
 
 PixelArtVFX and Uncommon Ear/Freesound runtime candidates are CC0 1.0; source evidence and original license files are retained. Kenney and OpenGameArt samples are CC0 as documented by their source pages and preserved license files. Technical metadata has previously been checked with ffprobe; listening/mix approval is still outstanding.
+
+## HookSounds research candidates (not imported)
+Catalog matches for future audition; these are preview metadata only, not downloaded project files and not license-cleared:
+- Growroom fan bed: SFX 1635498, "Electric fan running hum" (1:07).
+- Indoor room tone: SFX 1605131, "Quiet indoor room tone" (2:30).
+- Watering: SFX 1804100, "Pouring water into container" (0:25).
+- Water drops: SFX 1804431, "Multiple water droplets splashing" (0:04).
+- UI click: SFX 1604201, "Short electronic button click".
+- Reward chime: SFX 1797589, "Magical twinkling chime" (0:09).
+- Coin/reward accent: SFX 1605470, "Coin drop clink" (0:01).
+Before import: audition, obtain an account-authorized download, verify license/plan coverage for the intended commercial game distribution, convert to OGG Vorbis if needed, normalize and run in-game QA. Catalog metadata alone is not proof of license coverage or audio suitability.
