@@ -94,7 +94,9 @@ void main() {
     expect(result.state.lastSeenUtc, start);
   });
 
-  test('persists the unfinished fixed-step remainder during catch-up', () async {
+  test(
+    'persists the unfinished fixed-step remainder during catch-up',
+    () async {
     final json = GameState.initial(nowUtc: start, rng: SeededRng(7)).toJson()
       ..['time'] = TimeSettings(permanentFactor: SpeedFactor.x1).toJson()
       ..['sim'] = <String, Object?>{
@@ -109,16 +111,17 @@ void main() {
       simulateSegment: advanceWithoutChanges,
     );
 
-    expect(
-      result.state.sim['nowUtc'],
-      start.add(const Duration(minutes: 1)).toIso8601String(),
-    );
-    expect(result.remainingAccumulator, const Duration(seconds: 15));
-    expect(
-      result.state.sim['accumulatorMicros'],
-      const Duration(seconds: 15).inMicroseconds,
-    );
-  });
+      expect(
+        result.state.sim['nowUtc'],
+        start.add(const Duration(minutes: 1)).toIso8601String(),
+      );
+      expect(result.remainingAccumulator, const Duration(seconds: 15));
+      expect(
+        result.state.sim['accumulatorMicros'],
+        const Duration(seconds: 15).inMicroseconds,
+      );
+    },
+  );
 
   test(
     'applies boost segments and removes the expired boost from the save',
@@ -155,7 +158,9 @@ void main() {
     },
   );
 
-  test('processes thirty offline days within the performance budget', () async {
+  test(
+    'processes thirty offline days within the performance budget',
+    () async {
     final state = createState(start);
     final stopwatch = Stopwatch()..start();
 
@@ -166,7 +171,8 @@ void main() {
     );
 
     stopwatch.stop();
-    expect(result.summary.realTime, const Duration(days: 30));
-    expect(stopwatch.elapsed, lessThan(const Duration(seconds: 1)));
-  });
+      expect(result.summary.realTime, const Duration(days: 30));
+      expect(stopwatch.elapsed, lessThan(const Duration(seconds: 1)));
+    },
+  );
 }
