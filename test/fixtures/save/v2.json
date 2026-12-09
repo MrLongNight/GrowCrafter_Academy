@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "createdAtUtc": "2026-12-07T10:00:00.000Z",
+  "lastSeenUtc": "2026-12-07T13:45:00.000Z",
+  "rng": {
+    "algorithm": "pcg32-xsh-rr-64/32",
+    "version": 1,
+    "state": "853c49e6748fea9b",
+    "increment": "000000000000006d",
+    "rootSeed": "000000000000002a",
+    "streamKey": "0000000000000000",
+    "gaussianSpare": null
+  },
+  "settings": {
+    "language": "de",
+    "examsEnabled": true,
+    "permanentSpeedFactor": "x2",
+    "reminderIntervalHours": null
+  },
+  "player": {
+    "appearance": {},
+    "jobId": null
+  },
+  "wallet": {
+    "coins": 500
+  },
+  "inventory": [],
+  "unlocks": {
+    "courseProgress": {},
+    "categories": []
+  },
+  "room": {
+    "plantSlots": 3,
+    "tent": null,
+    "equipment": {}
+  },
+  "plants": [],
+  "harvests": [],
+  "journal": [],
+  "progress": {
+    "xp": 17
+  }
+}
