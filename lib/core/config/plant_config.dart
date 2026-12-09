@@ -86,7 +86,7 @@ const double plantOptimalMoisturePercent = 58;
 const double plantOptimalNutrientPercent = 55;
 
 /// Fixed offsets and multipliers used by water and nutrient consumption.
-const double plantBaseWaterUseOffset = 0.4;
+const double plantBaseWaterUseOffset = 1.0;
 const double plantBaseNutrientUseOffset = 0.5;
 const double plantTemperatureWaterRangeCelsius = 15;
 const double plantTemperatureWaterDivisor = 30;
