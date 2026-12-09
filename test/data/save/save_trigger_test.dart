@@ -63,7 +63,9 @@ void main() {
 
     expect((await repository.load())?.toJson(), createState(3).toJson());
   });
-  test('throttles repeated updates without resetting the first interval', () async {
+  test(
+    'throttles repeated updates without resetting the first interval',
+    () async {
     final trigger = DebouncedSaveTrigger(
       repository: repository,
       debounceDuration: const Duration(milliseconds: 40),
@@ -102,5 +104,4 @@ void main() {
     );
     await trigger.dispose();
   });
-
 }
