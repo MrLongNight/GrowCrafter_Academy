@@ -31,6 +31,8 @@ void main() {
       isTrue,
     );
     expect(available.map((strain) => strain.id).toSet(), hasLength(6));
+    expect(catalog.selectableById(available.first.id), same(available.first));
+    expect(() => catalog.selectableById('missing'), throwsStateError);
   });
 
   test('same seed and strain produce an identical phenotype', () {
@@ -52,6 +54,7 @@ void main() {
   test('phenotype traits stay inside documented variation bands', () {
     final strain = catalog.availableForMvp.first;
 
+    final generatedHeights = <double>{};
     for (var seed = 0; seed < 1000; seed++) {
       final phenotype = Phenotype.generate(
         strain,
@@ -63,7 +66,9 @@ void main() {
       expect(phenotype.potencyFactor, inInclusiveRange(0.92, 1.08));
       expect(phenotype.stressTolerance, inInclusiveRange(0, 1));
       expect(phenotype.moldSusceptibility, inInclusiveRange(0, 1));
+      generatedHeights.add(phenotype.heightFactor);
     }
+    expect(generatedHeights.length, greaterThan(900));
   });
 
   test('rejects invalid strain fields and duplicate identifiers', () {
@@ -74,5 +79,11 @@ void main() {
     final duplicate = catalog.strains.take(2).toList()
       ..[1] = catalog.strains.first;
     expect(() => StrainCatalog(duplicate), throwsArgumentError);
+    expect(
+      () => StrainCatalog.fromJsonString(
+        '{"schemaVersion":2,"strains":[]}',
+      ),
+      throwsFormatException,
+    );
   });
 }
