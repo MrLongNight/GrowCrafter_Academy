@@ -369,9 +369,7 @@ OfflineSegmentResult _simulateWithEngine(
       .whereType<PlantDied>()
       .map((event) => event.cause)
       .toList(growable: false);
-  final events = output.events
-      .where((event) => event is! PlantDied)
-      .toList(growable: false);
+  final events = output.events;
   return OfflineSegmentResult(
     state: output.state,
     phaseChanges: output.events.whereType<PlantStageChanged>().length,
