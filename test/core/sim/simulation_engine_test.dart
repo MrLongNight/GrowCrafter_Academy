@@ -13,21 +13,21 @@ void main() {
     final initial = GameState.initial(nowUtc: start, rng: SeededRng(42))
         .copyWith(
           plants: [
-        PlantState(
-          id: 'plant-1',
-          strainId: 'amber_drift',
-          phenotype: const {},
-          stage: PlantStage.vegetative,
-          ageSimSeconds: 86400,
-          size: 0.5,
-          moisture: 60,
-          nutrients: 60,
-          health: 100,
-          stress: 0,
-          potSizeLiters: 10,
-          slotIndex: 0,
-          careStats: const {},
-        ),
+            PlantState(
+              id: 'plant-1',
+              strainId: 'amber_drift',
+              phenotype: const {},
+              stage: PlantStage.vegetative,
+              ageSimSeconds: 86400,
+              size: 0.5,
+              moisture: 60,
+              nutrients: 60,
+              health: 100,
+              stress: 0,
+              potSizeLiters: 10,
+              slotIndex: 0,
+              careStats: const {},
+            ),
           ],
         );
     final catalog = StrainCatalog.fromJsonString(
