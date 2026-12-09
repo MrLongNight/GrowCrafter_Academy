@@ -1386,7 +1386,7 @@
       "transferStatus": "in_repo",
       "notes": "Separate post-harvest prop sprite retained as a non-plant gameplay asset. Source composite retired with the old plant illustrations; visual review remains open. Reproduzierbare Alpha-Quelle aus dem bereits freigestellten Einzelmotiv archiviert; Einzelbild ohne Hintergrund.",
       "role": "sprite",
-      "processing": "preserve_existing_alpha_source",
+      "processing": "cropped_and_normalized",
       "sourceFile": "assets/source/generated/pflanzen/ernte/ernte_trocknung_haengend_alpha_source.png"
     },
     {
@@ -1401,7 +1401,7 @@
       "transferStatus": "in_repo",
       "notes": "Separate post-harvest prop sprite retained as a non-plant gameplay asset. Source composite retired with the old plant illustrations; visual review remains open. Reproduzierbare Alpha-Quelle aus dem bereits freigestellten Einzelmotiv archiviert; Einzelbild ohne Hintergrund.",
       "role": "sprite",
-      "processing": "preserve_existing_alpha_source",
+      "processing": "cropped_and_normalized",
       "sourceFile": "assets/source/generated/pflanzen/ernte/ernte_glas_leer_alpha_source.png"
     },
     {
@@ -1416,7 +1416,7 @@
       "transferStatus": "in_repo",
       "notes": "Separate post-harvest prop sprite retained as a non-plant gameplay asset. Source composite retired with the old plant illustrations; visual review remains open. Reproduzierbare Alpha-Quelle aus dem bereits freigestellten Einzelmotiv archiviert; Einzelbild ohne Hintergrund.",
       "role": "sprite",
-      "processing": "preserve_existing_alpha_source",
+      "processing": "cropped_and_normalized",
       "sourceFile": "assets/source/generated/pflanzen/ernte/ernte_glas_voll_alpha_source.png"
     },
     {
@@ -1431,7 +1431,7 @@
       "transferStatus": "in_repo",
       "notes": "Separate post-harvest prop sprite retained as a non-plant gameplay asset. Source composite retired with the old plant illustrations; visual review remains open. Reproduzierbare Alpha-Quelle aus dem bereits freigestellten Einzelmotiv archiviert; Einzelbild ohne Hintergrund.",
       "role": "sprite",
-      "processing": "preserve_existing_alpha_source",
+      "processing": "cropped_and_normalized",
       "sourceFile": "assets/source/generated/pflanzen/ernte/ernte_trockennetz_rahmen_alpha_source.png"
     },
     {
