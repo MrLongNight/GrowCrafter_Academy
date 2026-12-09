@@ -10,7 +10,7 @@ void _ignoreEvent(GameEvent event) {}
 
 /// Advances simulation time once per foreground second.
 final class ForegroundTicker {
-  /// Creates a ticker with injectable time and event delivery.
+  /// Creates a ticker with injectable time and event callbacks.
   ForegroundTicker({
     required this.session,
     required this.clock,
