@@ -2217,6 +2217,138 @@
       "role": "source_single",
       "transferStatus": "pending",
       "notes": "Replacement master for the single large fabric pot with perlite soil. Replaces the flawed bottom-right source cell where granules spilled onto the fabric exterior. Draft pending visual QA."
+    },
+    {
+      "id": "plant_growth_v2_veg1_early",
+      "file": "assets/source/generated/pflanzen/plant_growth_v2_veg1_early.png",
+      "sourceFile": "assets/source/generated/pflanzen/plant_growth_v2_veg1_early.png",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxgc36uv0009l508b4gh0o9n",
+      "source": "game_asset_studio",
+      "date": "2026-12-09",
+      "sourceUrl": "https://nebulacafe.studio/api/image/cmxgc36uv0009l508b4gh0o9n?i=0",
+      "role": "source_single",
+      "transferStatus": "pending",
+      "notes": "v2 Pflanzenzyklus – Stage 5 – early vegetative; separater Einzelbild-Master, nicht als final freigegeben.",
+      "derivedFiles": [
+        "assets/sprites/pflanzen/v2/pflanze_veg1_gesund.png"
+      ],
+      "processing": "background_removed_then_cropped_and_normalized"
+    },
+    {
+      "id": "plant_growth_v2_veg1_early_sprite",
+      "file": "assets/sprites/pflanzen/v2/pflanze_veg1_gesund.png",
+      "sourceFile": "assets/source/generated/pflanzen/plant_growth_v2_veg1_early.png",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxgc36uv0009l508b4gh0o9n",
+      "source": "game_asset_studio",
+      "date": "2026-12-09",
+      "sourceId": "plant_growth_v2_veg1_early",
+      "role": "sprite",
+      "transferStatus": "pending",
+      "notes": "v2 Pflanzenzyklus – Stage 5 – early vegetative; 512×512 RGBA nach GitHub-CI-Freistellung. Noch nicht in den bestehenden Spielzyklus eingebunden.",
+      "processing": "background_removed_then_cropped_and_normalized"
+    },
+    {
+      "id": "plant_growth_v2_veg2_mid",
+      "file": "assets/source/generated/pflanzen/plant_growth_v2_veg2_mid.png",
+      "sourceFile": "assets/source/generated/pflanzen/plant_growth_v2_veg2_mid.png",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxgc3e4o000bl508wigz1cea",
+      "source": "game_asset_studio",
+      "date": "2026-12-09",
+      "sourceUrl": "https://nebulacafe.studio/api/image/cmxgc3e4o000bl508wigz1cea?i=0",
+      "role": "source_single",
+      "transferStatus": "pending",
+      "notes": "v2 Pflanzenzyklus – Stage 6 – mid vegetative; separater Einzelbild-Master, nicht als final freigegeben.",
+      "derivedFiles": [
+        "assets/sprites/pflanzen/v2/pflanze_veg2_gesund.png"
+      ],
+      "processing": "background_removed_then_cropped_and_normalized"
+    },
+    {
+      "id": "plant_growth_v2_veg2_mid_sprite",
+      "file": "assets/sprites/pflanzen/v2/pflanze_veg2_gesund.png",
+      "sourceFile": "assets/source/generated/pflanzen/plant_growth_v2_veg2_mid.png",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxgc3e4o000bl508wigz1cea",
+      "source": "game_asset_studio",
+      "date": "2026-12-09",
+      "sourceId": "plant_growth_v2_veg2_mid",
+      "role": "sprite",
+      "transferStatus": "pending",
+      "notes": "v2 Pflanzenzyklus – Stage 6 – mid vegetative; 512×512 RGBA nach GitHub-CI-Freistellung. Noch nicht in den bestehenden Spielzyklus eingebunden.",
+      "processing": "background_removed_then_cropped_and_normalized"
+    },
+    {
+      "id": "plant_growth_v2_veg3_late",
+      "file": "assets/source/generated/pflanzen/plant_growth_v2_veg3_late.png",
+      "sourceFile": "assets/source/generated/pflanzen/plant_growth_v2_veg3_late.png",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxgc3ldt000dl508ylkbuyse",
+      "source": "game_asset_studio",
+      "date": "2026-12-09",
+      "sourceUrl": "https://nebulacafe.studio/api/image/cmxgc3ldt000dl508ylkbuyse?i=0",
+      "role": "source_single",
+      "transferStatus": "pending",
+      "notes": "v2 Pflanzenzyklus – Stage 7 – late vegetative / pre-flower; separater Einzelbild-Master, nicht als final freigegeben.",
+      "derivedFiles": [
+        "assets/sprites/pflanzen/v2/pflanze_veg3_gesund.png"
+      ],
+      "processing": "background_removed_then_cropped_and_normalized"
+    },
+    {
+      "id": "plant_growth_v2_veg3_late_sprite",
+      "file": "assets/sprites/pflanzen/v2/pflanze_veg3_gesund.png",
+      "sourceFile": "assets/source/generated/pflanzen/plant_growth_v2_veg3_late.png",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxgc3ldt000dl508ylkbuyse",
+      "source": "game_asset_studio",
+      "date": "2026-12-09",
+      "sourceId": "plant_growth_v2_veg3_late",
+      "role": "sprite",
+      "transferStatus": "pending",
+      "notes": "v2 Pflanzenzyklus – Stage 7 – late vegetative / pre-flower; 512×512 RGBA nach GitHub-CI-Freistellung. Noch nicht in den bestehenden Spielzyklus eingebunden.",
+      "processing": "background_removed_then_cropped_and_normalized"
+    },
+    {
+      "id": "plant_growth_v2_bluete1_early",
+      "file": "assets/source/generated/pflanzen/plant_growth_v2_bluete1_early.png",
+      "sourceFile": "assets/source/generated/pflanzen/plant_growth_v2_bluete1_early.png",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxgc3sep000fl508t11u03hh",
+      "source": "game_asset_studio",
+      "date": "2026-12-09",
+      "sourceUrl": "https://nebulacafe.studio/api/image/cmxgc3sep000fl508t11u03hh?i=0",
+      "role": "source_single",
+      "transferStatus": "pending",
+      "notes": "v2 Pflanzenzyklus – Stage 8 – early flowering; separater Einzelbild-Master, nicht als final freigegeben.",
+      "derivedFiles": [
+        "assets/sprites/pflanzen/v2/pflanze_bluete1_gesund.png"
+      ],
+      "processing": "background_removed_then_cropped_and_normalized"
+    },
+    {
+      "id": "plant_growth_v2_bluete1_early_sprite",
+      "file": "assets/sprites/pflanzen/v2/pflanze_bluete1_gesund.png",
+      "sourceFile": "assets/source/generated/pflanzen/plant_growth_v2_bluete1_early.png",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxgc3sep000fl508t11u03hh",
+      "source": "game_asset_studio",
+      "date": "2026-12-09",
+      "sourceId": "plant_growth_v2_bluete1_early",
+      "role": "sprite",
+      "transferStatus": "pending",
+      "notes": "v2 Pflanzenzyklus – Stage 8 – early flowering; 512×512 RGBA nach GitHub-CI-Freistellung. Noch nicht in den bestehenden Spielzyklus eingebunden.",
+      "processing": "background_removed_then_cropped_and_normalized"
     }
   ],
   "rejected": [

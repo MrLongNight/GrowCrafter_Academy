@@ -346,6 +346,26 @@
       "id": "pflanze_topf_stoff_gross_perlit_erde",
       "url": "https://nebulacafe.studio/api/image/cmxg92wjm000hl207z3ieqwo0?i=0&download=1",
       "path": "assets/source/generated/pflanzen/topf_stoff_gross_perlit_erde_single_v1.png"
+    },
+    {
+      "id": "plant_growth_v2_veg1_early",
+      "url": "https://nebulacafe.studio/api/image/cmxgc36uv0009l508b4gh0o9n?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/plant_growth_v2_veg1_early.png"
+    },
+    {
+      "id": "plant_growth_v2_veg2_mid",
+      "url": "https://nebulacafe.studio/api/image/cmxgc3e4o000bl508wigz1cea?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/plant_growth_v2_veg2_mid.png"
+    },
+    {
+      "id": "plant_growth_v2_veg3_late",
+      "url": "https://nebulacafe.studio/api/image/cmxgc3ldt000dl508ylkbuyse?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/plant_growth_v2_veg3_late.png"
+    },
+    {
+      "id": "plant_growth_v2_bluete1_early",
+      "url": "https://nebulacafe.studio/api/image/cmxgc3sep000fl508t11u03hh?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/plant_growth_v2_bluete1_early.png"
     }
   ],
   "processing": "assets/processing.json"

@@ -2047,6 +2047,106 @@
         "remove_interior_key": true
       },
       "content_scale": 1
+    },
+    {
+      "id": "plant_growth_v2_veg1_early",
+      "source": "assets/source/generated/pflanzen/plant_growth_v2_veg1_early.png",
+      "mode": "single",
+      "output": "assets/sprites/pflanzen/v2/pflanze_veg1_gesund.png",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "background_removal_layers": [
+        {
+          "color": [
+            64,
+            139,
+            184
+          ],
+          "chroma_tolerance": 0.08,
+          "edge_tolerance": 0.45,
+          "min_brightness": 35,
+          "min_removed_fraction": 0.025,
+          "residual_chroma_tolerance": 0.08,
+          "max_residual_edge_fraction": 0.025,
+          "remove_interior_key": true
+        }
+      ]
+    },
+    {
+      "id": "plant_growth_v2_veg2_mid",
+      "source": "assets/source/generated/pflanzen/plant_growth_v2_veg2_mid.png",
+      "mode": "single",
+      "output": "assets/sprites/pflanzen/v2/pflanze_veg2_gesund.png",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "background_removal_layers": [
+        {
+          "color": [
+            64,
+            139,
+            184
+          ],
+          "chroma_tolerance": 0.08,
+          "edge_tolerance": 0.45,
+          "min_brightness": 35,
+          "min_removed_fraction": 0.025,
+          "residual_chroma_tolerance": 0.08,
+          "max_residual_edge_fraction": 0.025,
+          "remove_interior_key": true
+        }
+      ]
+    },
+    {
+      "id": "plant_growth_v2_veg3_late",
+      "source": "assets/source/generated/pflanzen/plant_growth_v2_veg3_late.png",
+      "mode": "single",
+      "output": "assets/sprites/pflanzen/v2/pflanze_veg3_gesund.png",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "background_removal_layers": [
+        {
+          "color": [
+            64,
+            139,
+            184
+          ],
+          "chroma_tolerance": 0.08,
+          "edge_tolerance": 0.45,
+          "min_brightness": 35,
+          "min_removed_fraction": 0.025,
+          "residual_chroma_tolerance": 0.08,
+          "max_residual_edge_fraction": 0.025,
+          "remove_interior_key": true
+        }
+      ]
+    },
+    {
+      "id": "plant_growth_v2_bluete1_early",
+      "source": "assets/source/generated/pflanzen/plant_growth_v2_bluete1_early.png",
+      "mode": "single",
+      "output": "assets/sprites/pflanzen/v2/pflanze_bluete1_gesund.png",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "background_removal_layers": [
+        {
+          "color": [
+            64,
+            139,
+            184
+          ],
+          "chroma_tolerance": 0.08,
+          "edge_tolerance": 0.45,
+          "min_brightness": 35,
+          "min_removed_fraction": 0.025,
+          "residual_chroma_tolerance": 0.08,
+          "max_residual_edge_fraction": 0.025,
+          "remove_interior_key": true
+        }
+      ]
     }
   ]
 }
