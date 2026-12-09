@@ -4,7 +4,7 @@
       "id": "grow_tent_closed",
       "source": "assets/source/generated/grow_tent_closed.png",
       "mode": "single",
-      "output": "assets/sprites/equipment/growzelt_geschlossen_leer.png",
+      "output": "assets/sprites/equipment/growzelt_geschlossen_leer_final.png",
       "canvas_size": 512,
       "padding": 20,
       "trim": true
@@ -13,7 +13,7 @@
       "id": "grow_tent_open",
       "source": "assets/source/generated/grow_tent_open.png",
       "mode": "single",
-      "output": "assets/sprites/equipment/growzelt_offen_leer.png",
+      "output": "assets/sprites/equipment/growzelt_offen_leer_final.png",
       "canvas_size": 512,
       "padding": 20,
       "trim": true
@@ -22,7 +22,7 @@
       "id": "led_lampe_shop",
       "source": "assets/source/generated/equipment/led_lampe_shop.png",
       "mode": "single",
-      "output": "assets/sprites/equipment/equip_led_lampe_shop.png",
+      "output": "assets/sprites/equipment/equip_led_lampe_shop_final.png",
       "canvas_size": 256,
       "padding": 18,
       "trim": true,
@@ -46,7 +46,7 @@
       "id": "led_lampe_ingame_off",
       "source": "assets/source/generated/equipment/led_lampe_ingame_off.png",
       "mode": "single",
-      "output": "assets/sprites/equipment/equip_led_lampe_ingame_off.png",
+      "output": "assets/sprites/equipment/equip_led_lampe_ingame_off_final.png",
       "canvas_size": 256,
       "padding": 18,
       "trim": true,
@@ -70,7 +70,7 @@
       "id": "led_lampe_ingame_on",
       "source": "assets/source/generated/equipment/led_lampe_ingame_on.png",
       "mode": "single",
-      "output": "assets/sprites/equipment/equip_led_lampe_ingame_on.png",
+      "output": "assets/sprites/equipment/equip_led_lampe_ingame_on_final.png",
       "canvas_size": 256,
       "padding": 18,
       "trim": true,
@@ -94,7 +94,7 @@
       "id": "abluftventilator_shop",
       "source": "assets/source/generated/equipment/abluftventilator_shop.png",
       "mode": "single",
-      "output": "assets/sprites/equipment/equip_abluftventilator_shop.png",
+      "output": "assets/sprites/equipment/equip_abluftventilator_shop_final.png",
       "canvas_size": 256,
       "padding": 18,
       "trim": true,
@@ -119,7 +119,7 @@
       "id": "aktivkohlefilter_shop",
       "source": "assets/source/generated/equipment/aktivkohlefilter_shop.png",
       "mode": "single",
-      "output": "assets/sprites/equipment/equip_aktivkohlefilter_shop.png",
+      "output": "assets/sprites/equipment/equip_aktivkohlefilter_shop_final.png",
       "canvas_size": 256,
       "padding": 18,
       "trim": true,
@@ -143,7 +143,7 @@
       "id": "umluftventilator_shop",
       "source": "assets/source/generated/equipment/umluftventilator_shop.png",
       "mode": "single",
-      "output": "assets/sprites/equipment/equip_umluftventilator_shop.png",
+      "output": "assets/sprites/equipment/equip_umluftventilator_shop_final.png",
       "canvas_size": 256,
       "padding": 18,
       "trim": true,
@@ -167,7 +167,7 @@
       "id": "umluftventilator_ingame_base",
       "source": "assets/source/generated/equipment/umluftventilator_ingame_base.png",
       "mode": "single",
-      "output": "assets/sprites/equipment/equip_umluftventilator_ingame_base.png",
+      "output": "assets/sprites/equipment/equip_umluftventilator_ingame_base_final.png",
       "canvas_size": 256,
       "padding": 18,
       "trim": true,
@@ -195,14 +195,14 @@
         ],
         "radius": 60,
         "names": [
-          "equip_umluftventilator_anim_01",
-          "equip_umluftventilator_anim_02",
-          "equip_umluftventilator_anim_03",
-          "equip_umluftventilator_anim_04",
-          "equip_umluftventilator_anim_05",
-          "equip_umluftventilator_anim_06",
-          "equip_umluftventilator_anim_07",
-          "equip_umluftventilator_anim_08"
+          "equip_umluftventilator_anim_01_final",
+          "equip_umluftventilator_anim_02_final",
+          "equip_umluftventilator_anim_03_final",
+          "equip_umluftventilator_anim_04_final",
+          "equip_umluftventilator_anim_05_final",
+          "equip_umluftventilator_anim_06_final",
+          "equip_umluftventilator_anim_07_final",
+          "equip_umluftventilator_anim_08_final"
         ],
         "output_dir": "assets/sprites/equipment/umluftventilator"
       }
@@ -211,7 +211,7 @@
       "id": "flexschlauch_shop",
       "source": "assets/source/generated/equipment/flexschlauch_shop.png",
       "mode": "single",
-      "output": "assets/sprites/equipment/equip_flexschlauch_shop.png",
+      "output": "assets/sprites/equipment/equip_flexschlauch_shop_final.png",
       "canvas_size": 256,
       "padding": 18,
       "trim": true,
@@ -244,7 +244,7 @@
       "id": "flexschlauch_ingame",
       "source": "assets/source/generated/equipment/flexschlauch_ingame.png",
       "mode": "single",
-      "output": "assets/sprites/equipment/equip_flexschlauch_ingame.png",
+      "output": "assets/sprites/equipment/equip_flexschlauch_ingame_final.png",
       "canvas_size": 256,
       "padding": 18,
       "trim": true,
@@ -271,10 +271,10 @@
       "rows": 2,
       "columns": 2,
       "names": [
-        "gegenstand_buch_lernen",
-        "gegenstand_stern_voll",
-        "gegenstand_stern_leer",
-        "gegenstand_buero_klemmbrett"
+        "gegenstand_buch_lernen_final",
+        "gegenstand_stern_voll_final",
+        "gegenstand_stern_leer_final",
+        "gegenstand_buero_klemmbrett_final"
       ],
       "output_dir": "assets/sprites/gegenstaende",
       "canvas_size": 256,
@@ -303,17 +303,17 @@
       "rows": 3,
       "columns": 4,
       "names": [
-        "ui_icon_wasser",
-        "ui_icon_naehrstoffe",
-        "ui_icon_licht",
-        "ui_icon_temperatur",
-        "ui_icon_luftfeuchte",
-        "ui_icon_gesundheit",
-        "ui_icon_stress",
-        "ui_icon_coin",
-        "ui_icon_pruefung",
-        "ui_icon_tagebuch",
-        "ui_icon_stern_voll",
+        "ui_icon_wasser_final",
+        "ui_icon_naehrstoffe_final",
+        "ui_icon_licht_final",
+        "ui_icon_temperatur_final",
+        "ui_icon_luftfeuchte_final",
+        "ui_icon_gesundheit_final",
+        "ui_icon_stress_final",
+        "ui_icon_coin_final",
+        "ui_icon_pruefung_final",
+        "ui_icon_tagebuch_final",
+        "ui_icon_stern_voll_final",
         null
       ],
       "output_dir": "assets/ui/icons",
@@ -338,9 +338,9 @@
     },
     {
       "id": "ui_icon_stern_leer",
-      "source": "assets/sprites/gegenstaende/gegenstand_stern_leer.png",
+      "source": "assets/sprites/gegenstaende/gegenstand_stern_leer_final.png",
       "mode": "single",
-      "output": "assets/ui/icons/ui_icon_stern_leer.png",
+      "output": "assets/ui/icons/ui_icon_stern_leer_final.png",
       "canvas_size": 256,
       "padding": 18,
       "trim": true
@@ -349,7 +349,7 @@
       "id": "thermo_hygrometer_shop",
       "source": "assets/source/generated/equipment/thermo_hygrometer_shop.png",
       "mode": "single",
-      "output": "assets/sprites/equipment/equip_thermo_hygrometer_shop.png",
+      "output": "assets/sprites/equipment/equip_thermo_hygrometer_shop_final.png",
       "canvas_size": 256,
       "padding": 18,
       "trim": true,
@@ -374,7 +374,7 @@
       "id": "timer_switch_shop",
       "source": "assets/source/generated/equipment/timer_switch_shop.png",
       "mode": "single",
-      "output": "assets/sprites/equipment/equip_timer_switch_shop.png",
+      "output": "assets/sprites/equipment/equip_timer_switch_shop_final.png",
       "canvas_size": 256,
       "padding": 18,
       "trim": true,
@@ -399,7 +399,7 @@
       "id": "plant_pot_small_shop",
       "source": "assets/source/generated/equipment/plant_pot_small_shop.png",
       "mode": "single",
-      "output": "assets/sprites/equipment/equip_plant_pot_small_shop.png",
+      "output": "assets/sprites/equipment/equip_plant_pot_small_shop_final.png",
       "canvas_size": 256,
       "padding": 18,
       "trim": true,
@@ -424,7 +424,7 @@
       "id": "plant_pot_large_shop",
       "source": "assets/source/generated/equipment/plant_pot_large_shop.png",
       "mode": "single",
-      "output": "assets/sprites/equipment/equip_plant_pot_large_shop.png",
+      "output": "assets/sprites/equipment/equip_plant_pot_large_shop_final.png",
       "canvas_size": 256,
       "padding": 18,
       "trim": true,
@@ -449,7 +449,7 @@
       "id": "watering_can_shop",
       "source": "assets/source/generated/equipment/watering_can_shop.png",
       "mode": "single",
-      "output": "assets/sprites/equipment/equip_watering_can_shop.png",
+      "output": "assets/sprites/equipment/equip_watering_can_shop_final.png",
       "canvas_size": 256,
       "padding": 18,
       "trim": true,
@@ -474,7 +474,7 @@
       "id": "soil_bag_shop",
       "source": "assets/source/generated/equipment/soil_bag_shop.png",
       "mode": "single",
-      "output": "assets/sprites/equipment/equip_soil_bag_shop.png",
+      "output": "assets/sprites/equipment/equip_soil_bag_shop_final.png",
       "canvas_size": 256,
       "padding": 18,
       "trim": true,
@@ -499,7 +499,7 @@
       "id": "pruning_scissors_shop",
       "source": "assets/source/generated/equipment/pruning_scissors_shop.png",
       "mode": "single",
-      "output": "assets/sprites/equipment/equip_pruning_scissors_shop.png",
+      "output": "assets/sprites/equipment/equip_pruning_scissors_shop_final.png",
       "canvas_size": 256,
       "padding": 18,
       "trim": true,
@@ -524,7 +524,7 @@
       "id": "drying_net_shop",
       "source": "assets/source/generated/equipment/drying_net_shop.png",
       "mode": "single",
-      "output": "assets/sprites/equipment/equip_drying_net_shop.png",
+      "output": "assets/sprites/equipment/equip_drying_net_shop_final.png",
       "canvas_size": 256,
       "padding": 18,
       "trim": true,
@@ -549,7 +549,7 @@
       "id": "nutrient_growth_bottle_shop",
       "source": "assets/source/generated/equipment/nutrient_growth_bottle_shop.png",
       "mode": "single",
-      "output": "assets/sprites/equipment/equip_nutrient_growth_bottle_shop.png",
+      "output": "assets/sprites/equipment/equip_nutrient_growth_bottle_shop_final.png",
       "canvas_size": 256,
       "padding": 18,
       "trim": true,
@@ -574,7 +574,7 @@
       "id": "nutrient_bloom_bottle_shop",
       "source": "assets/source/generated/equipment/nutrient_bloom_bottle_shop.png",
       "mode": "single",
-      "output": "assets/sprites/equipment/equip_nutrient_bloom_bottle_shop.png",
+      "output": "assets/sprites/equipment/equip_nutrient_bloom_bottle_shop_final.png",
       "canvas_size": 256,
       "padding": 18,
       "trim": true,
@@ -599,7 +599,7 @@
       "id": "storage_jar_shop",
       "source": "assets/source/generated/equipment/storage_jar_shop.png",
       "mode": "single",
-      "output": "assets/sprites/equipment/equip_storage_jar_shop.png",
+      "output": "assets/sprites/equipment/equip_storage_jar_shop_final.png",
       "canvas_size": 256,
       "padding": 18,
       "trim": true,
@@ -624,7 +624,7 @@
       "id": "digital_scale_shop",
       "source": "assets/source/generated/equipment/digital_scale_shop.png",
       "mode": "single",
-      "output": "assets/sprites/equipment/equip_digital_scale_shop.png",
+      "output": "assets/sprites/equipment/equip_digital_scale_shop_final.png",
       "canvas_size": 256,
       "padding": 18,
       "trim": true,
@@ -652,14 +652,14 @@
       "rows": 3,
       "columns": 3,
       "names": [
-        "shop_kategorie_genetik",
-        "shop_kategorie_substrat",
-        "shop_kategorie_licht",
-        "shop_kategorie_klima",
-        "shop_kategorie_bewaesserung",
-        "shop_kategorie_naehrstoffe",
+        "shop_kategorie_genetik_final",
+        "shop_kategorie_substrat_final",
+        "shop_kategorie_licht_final",
+        "shop_kategorie_klima_final",
+        "shop_kategorie_bewaesserung_final",
+        "shop_kategorie_naehrstoffe_final",
         null,
-        "shop_kategorie_ernte",
+        "shop_kategorie_ernte_final",
         null
       ],
       "output_dir": "assets/sprites/shop/categories",
@@ -686,7 +686,7 @@
       "id": "tent_padlock_shop",
       "source": "assets/source/generated/equipment/tent_padlock_shop.png",
       "mode": "single",
-      "output": "assets/sprites/equipment/equip_tent_padlock_shop.png",
+      "output": "assets/sprites/equipment/equip_tent_padlock_shop_final.png",
       "canvas_size": 256,
       "padding": 18,
       "trim": true,
@@ -711,7 +711,7 @@
       "id": "lockable_storage_box_shop",
       "source": "assets/source/generated/equipment/lockable_storage_box_shop.png",
       "mode": "single",
-      "output": "assets/sprites/equipment/equip_lockable_storage_box_shop.png",
+      "output": "assets/sprites/equipment/equip_lockable_storage_box_shop_final.png",
       "canvas_size": 256,
       "padding": 18,
       "trim": true,
@@ -736,7 +736,7 @@
       "id": "seed_packet_regular_shop",
       "source": "assets/source/generated/equipment/seed_packet_regular_shop.png",
       "mode": "single",
-      "output": "assets/sprites/equipment/equip_seed_packet_regular_shop.png",
+      "output": "assets/sprites/equipment/equip_seed_packet_regular_shop_final.png",
       "canvas_size": 256,
       "padding": 18,
       "trim": true,
@@ -761,7 +761,7 @@
       "id": "seed_packet_violet_variant_shop",
       "source": "assets/source/generated/equipment/seed_packet_violet_variant_shop.png",
       "mode": "single",
-      "output": "assets/sprites/equipment/equip_seed_packet_violet_variant_shop.png",
+      "output": "assets/sprites/equipment/equip_seed_packet_violet_variant_shop_final.png",
       "canvas_size": 256,
       "padding": 18,
       "trim": true,
@@ -789,9 +789,9 @@
       "rows": 2,
       "columns": 2,
       "names": [
-        "shop_npc_neutral",
-        "shop_npc_happy",
-        "shop_npc_surprised",
+        "shop_npc_neutral_final",
+        "shop_npc_happy_final",
+        "shop_npc_surprised_final",
         null
       ],
       "output_dir": "assets/sprites/shop/npc",
@@ -821,9 +821,9 @@
       "rows": 2,
       "columns": 2,
       "names": [
-        "shop_samenbank_01",
-        "shop_samenbank_02",
-        "shop_samenbank_03",
+        "shop_samenbank_01_final",
+        "shop_samenbank_02_final",
+        "shop_samenbank_03_final",
         null
       ],
       "output_dir": "assets/sprites/shop/seed_banks",
@@ -854,14 +854,14 @@
       "rows": 3,
       "columns": 3,
       "names": [
-        "kurs_cover_indoor_basics",
-        "kurs_teil_1_icon",
+        "kurs_cover_indoor_basics_final",
+        "kurs_teil_1_icon_final",
         null,
-        "kurs_teil_3_icon",
-        "kurs_teil_4_icon",
-        "kurs_teil_5_icon",
-        "kurs_teil_6_icon",
-        "kurs_teil_7_icon",
+        "kurs_teil_3_icon_final",
+        "kurs_teil_4_icon_final",
+        "kurs_teil_5_icon_final",
+        "kurs_teil_6_icon_final",
+        "kurs_teil_7_icon_final",
         null
       ],
       "output_dir": "assets/sprites/courses",
@@ -892,9 +892,9 @@
       "rows": 2,
       "columns": 2,
       "names": [
-        "job_lager_prop_kartons",
-        "job_lager_prop_hubwagen",
-        "job_lager_prop_palette",
+        "job_lager_prop_kartons_final",
+        "job_lager_prop_hubwagen_final",
+        "job_lager_prop_palette_final",
         null
       ],
       "output_dir": "assets/sprites/jobs/warehouse",
@@ -925,9 +925,9 @@
       "rows": 2,
       "columns": 2,
       "names": [
-        "entsorgung_biotonne_offen",
-        "entsorgung_garten_sack",
-        "entsorgung_zerkleinern_icon",
+        "entsorgung_biotonne_offen_final",
+        "entsorgung_garten_sack_final",
+        "entsorgung_zerkleinern_icon_final",
         null
       ],
       "output_dir": "assets/sprites/entsorgung",
@@ -954,7 +954,7 @@
       "id": "kurs_teil_2_icon",
       "source": "assets/source/generated/courses/kurs_teil_2_icon_replacement.png",
       "mode": "single",
-      "output": "assets/sprites/courses/kurs_teil_2_icon.png",
+      "output": "assets/sprites/courses/kurs_teil_2_icon_final.png",
       "canvas_size": 256,
       "padding": 18,
       "trim": true,
@@ -975,533 +975,16 @@
       }
     },
     {
-      "id": "plant_growth_vegetative_master_v1",
-      "source": "assets/source/generated/pflanzen/plant_growth_vegetative_master_v1.png",
-      "mode": "grid",
-      "rows": 2,
-      "columns": 2,
-      "names": [
-        "pflanze_veg1_gesund",
-        "pflanze_veg2_gesund",
-        "pflanze_veg3_gesund",
-        "pflanze_vorbluete_gesund"
-      ],
-      "output_dir": "assets/sprites/pflanzen",
-      "canvas_size": 512,
-      "padding": 20,
-      "trim": true,
-      "scale_mode": "shared",
-      "cell_boxes": [
-        [
-          35,
-          35,
-          493,
-          493
-        ],
-        [
-          531,
-          35,
-          989,
-          493
-        ],
-        [
-          35,
-          531,
-          493,
-          989
-        ],
-        [
-          531,
-          531,
-          989,
-          989
-        ]
-      ],
-      "background_removal_layers": [
-        {
-          "color": [
-            64,
-            139,
-            184
-          ],
-          "chroma_tolerance": 0.08,
-          "edge_tolerance": 0.45,
-          "min_brightness": 35,
-          "min_removed_fraction": 0.025,
-          "residual_chroma_tolerance": 0.08,
-          "max_residual_edge_fraction": 0.025,
-          "remove_interior_key": true
-        },
-        {
-          "color": [
-            27,
-            66,
-            138
-          ],
-          "chroma_tolerance": 0.08,
-          "edge_tolerance": 0.45,
-          "min_brightness": 35,
-          "remove_interior_key": true
-        }
-      ]
-    },
-    {
-      "id": "plant_growth_early_master_v1",
-      "source": "assets/source/generated/pflanzen/plant_growth_early_master_v1.png",
-      "mode": "grid",
-      "rows": 2,
-      "columns": 2,
-      "names": [
-        "pflanze_samen_gesund",
-        "pflanze_keimling_gesund",
-        "pflanze_saemling_gesund",
-        null
-      ],
-      "output_dir": "assets/sprites/pflanzen",
-      "canvas_size": 512,
-      "padding": 20,
-      "trim": true,
-      "scale_mode": "shared",
-      "background_removal_layers": [
-        {
-          "color": [
-            64,
-            139,
-            184
-          ],
-          "chroma_tolerance": 0.08,
-          "edge_tolerance": 0.45,
-          "min_brightness": 35,
-          "min_removed_fraction": 0.025,
-          "residual_chroma_tolerance": 0.08,
-          "max_residual_edge_fraction": 0.025,
-          "remove_interior_key": true
-        },
-        {
-          "color": [
-            27,
-            66,
-            138
-          ],
-          "chroma_tolerance": 0.08,
-          "edge_tolerance": 0.45,
-          "min_brightness": 35,
-          "remove_interior_key": true
-        }
-      ],
-      "notes": "Source sheet for the three top-free early growth states. Import via selected GitHub Actions ID.",
-      "cell_boxes": [
-        [
-          45,
-          45,
-          483,
-          483
-        ],
-        [
-          541,
-          45,
-          979,
-          483
-        ],
-        [
-          45,
-          541,
-          483,
-          979
-        ],
-        [
-          541,
-          541,
-          979,
-          979
-        ]
-      ]
-    },
-    {
-      "id": "plant_growth_flowering_master_v1",
-      "source": "assets/source/generated/pflanzen/plant_growth_flowering_master_v1.png",
-      "mode": "grid",
-      "rows": 2,
-      "columns": 2,
-      "names": [
-        "pflanze_bluete1_gesund",
-        "pflanze_bluete2_gesund",
-        null,
-        "pflanze_bluete3_gesund"
-      ],
-      "output_dir": "assets/sprites/pflanzen",
-      "canvas_size": 512,
-      "padding": 20,
-      "trim": true,
-      "scale_mode": "shared",
-      "background_removal_layers": [
-        {
-          "color": [
-            64,
-            139,
-            184
-          ],
-          "chroma_tolerance": 0.08,
-          "edge_tolerance": 0.45,
-          "min_brightness": 35,
-          "min_removed_fraction": 0.025,
-          "residual_chroma_tolerance": 0.08,
-          "max_residual_edge_fraction": 0.025,
-          "remove_interior_key": true
-        },
-        {
-          "color": [
-            27,
-            66,
-            138
-          ],
-          "chroma_tolerance": 0.08,
-          "edge_tolerance": 0.45,
-          "min_brightness": 35,
-          "remove_interior_key": true
-        }
-      ],
-      "cell_boxes": [
-        [
-          45,
-          45,
-          483,
-          483
-        ],
-        [
-          541,
-          45,
-          979,
-          483
-        ],
-        [
-          45,
-          541,
-          483,
-          979
-        ],
-        [
-          541,
-          541,
-          979,
-          979
-        ]
-      ]
-    },
-    {
-      "id": "pflanze_veg2_mangel",
-      "source": "assets/source/generated/pflanzen/pflanze_veg2_mangel_refine_v1.png",
-      "mode": "single",
-      "output": "assets/sprites/pflanzen/pflanze_veg2_mangel.png",
-      "canvas_size": 512,
-      "padding": 20,
-      "trim": true,
-      "min_component_area": 4,
-      "background_removal_layers": [
-        {
-          "color": [
-            0,
-            0,
-            0
-          ],
-          "chroma_tolerance": 0.012,
-          "edge_tolerance": 0.04,
-          "min_brightness": 0,
-          "min_removed_fraction": 0.3,
-          "residual_chroma_tolerance": 0.02,
-          "max_residual_edge_fraction": 0.01
-        }
-      ]
-    },
-    {
-      "id": "pflanze_veg2_welk",
-      "source": "assets/source/generated/pflanzen/pflanze_veg2_welk_refine_v1.png",
-      "mode": "single",
-      "output": "assets/sprites/pflanzen/pflanze_veg2_welk.png",
-      "canvas_size": 512,
-      "padding": 20,
-      "trim": true,
-      "min_component_area": 4,
-      "background_removal_layers": [
-        {
-          "color": [
-            0,
-            0,
-            0
-          ],
-          "chroma_tolerance": 0.012,
-          "edge_tolerance": 0.04,
-          "min_brightness": 0,
-          "min_removed_fraction": 0.3,
-          "residual_chroma_tolerance": 0.02,
-          "max_residual_edge_fraction": 0.01
-        }
-      ],
-      "notes": "Condition sprite: single plant reference edit, solid black background verified with outline-safe key; selected import."
-    },
-    {
-      "id": "pflanze_veg2_ueberwaessert",
-      "source": "assets/source/generated/pflanzen/pflanze_veg2_ueberwaessert_refine_v1.png",
-      "mode": "single",
-      "output": "assets/sprites/pflanzen/pflanze_veg2_ueberwaessert.png",
-      "canvas_size": 512,
-      "padding": 20,
-      "trim": true,
-      "min_component_area": 4,
-      "background_removal_layers": [
-        {
-          "color": [
-            0,
-            0,
-            0
-          ],
-          "chroma_tolerance": 0.012,
-          "edge_tolerance": 0.04,
-          "min_brightness": 0,
-          "min_removed_fraction": 0.3,
-          "residual_chroma_tolerance": 0.02,
-          "max_residual_edge_fraction": 0.01
-        }
-      ],
-      "notes": "Condition sprite: single plant reference edit, solid black background verified with outline-safe key; selected import."
-    },
-    {
-      "id": "pflanze_veg2_brand",
-      "source": "assets/source/generated/pflanzen/pflanze_veg2_brand_refine_v1.png",
-      "mode": "single",
-      "output": "assets/sprites/pflanzen/pflanze_veg2_brand.png",
-      "canvas_size": 512,
-      "padding": 20,
-      "trim": true,
-      "min_component_area": 4,
-      "background_removal_layers": [
-        {
-          "color": [
-            0,
-            0,
-            0
-          ],
-          "chroma_tolerance": 0.012,
-          "edge_tolerance": 0.04,
-          "min_brightness": 0,
-          "min_removed_fraction": 0.3,
-          "residual_chroma_tolerance": 0.02,
-          "max_residual_edge_fraction": 0.01
-        }
-      ]
-    },
-    {
-      "id": "pflanze_veg2_hitze",
-      "source": "assets/source/generated/pflanzen/pflanze_veg2_hitze_refine_v1.png",
-      "mode": "single",
-      "output": "assets/sprites/pflanzen/pflanze_veg2_hitze.png",
-      "canvas_size": 512,
-      "padding": 20,
-      "trim": true,
-      "min_component_area": 4,
-      "background_removal_layers": [
-        {
-          "color": [
-            0,
-            0,
-            0
-          ],
-          "chroma_tolerance": 0.012,
-          "edge_tolerance": 0.04,
-          "min_brightness": 0,
-          "min_removed_fraction": 0.3,
-          "residual_chroma_tolerance": 0.02,
-          "max_residual_edge_fraction": 0.01
-        }
-      ],
-      "notes": "Condition sprite: single plant reference edit, solid black background verified with outline-safe key; selected import."
-    },
-    {
-      "id": "pflanze_veg2_schimmel",
-      "source": "assets/source/generated/pflanzen/pflanze_veg2_schimmel_refine_v1.png",
-      "mode": "single",
-      "output": "assets/sprites/pflanzen/pflanze_veg2_schimmel.png",
-      "canvas_size": 512,
-      "padding": 20,
-      "trim": true,
-      "min_component_area": 4,
-      "background_removal_layers": [
-        {
-          "color": [
-            0,
-            0,
-            0
-          ],
-          "chroma_tolerance": 0.012,
-          "edge_tolerance": 0.04,
-          "min_brightness": 0,
-          "min_removed_fraction": 0.3,
-          "residual_chroma_tolerance": 0.02,
-          "max_residual_edge_fraction": 0.01
-        }
-      ]
-    },
-    {
-      "id": "pflanze_bluete2_welk",
-      "source": "assets/source/generated/pflanzen/pflanze_bluete2_welk_refine_v1.png",
-      "mode": "single",
-      "output": "assets/sprites/pflanzen/pflanze_bluete2_welk.png",
-      "canvas_size": 512,
-      "padding": 20,
-      "trim": true,
-      "min_component_area": 4,
-      "background_removal_layers": [
-        {
-          "color": [
-            0,
-            0,
-            0
-          ],
-          "chroma_tolerance": 0.012,
-          "edge_tolerance": 0.04,
-          "min_brightness": 0,
-          "min_removed_fraction": 0.3,
-          "residual_chroma_tolerance": 0.02,
-          "max_residual_edge_fraction": 0.01
-        }
-      ]
-    },
-    {
-      "id": "pflanze_bluete2_ueberwaessert",
-      "source": "assets/source/generated/pflanzen/pflanze_bluete2_ueberwaessert_refine_v1.png",
-      "mode": "single",
-      "output": "assets/sprites/pflanzen/pflanze_bluete2_ueberwaessert.png",
-      "canvas_size": 512,
-      "padding": 20,
-      "trim": true,
-      "min_component_area": 4,
-      "background_removal_layers": [
-        {
-          "color": [
-            0,
-            0,
-            0
-          ],
-          "chroma_tolerance": 0.012,
-          "edge_tolerance": 0.04,
-          "min_brightness": 0,
-          "min_removed_fraction": 0.3,
-          "residual_chroma_tolerance": 0.02,
-          "max_residual_edge_fraction": 0.01
-        }
-      ]
-    },
-    {
-      "id": "pflanze_bluete2_mangel",
-      "source": "assets/source/generated/pflanzen/pflanze_bluete2_mangel_refine_v1.png",
-      "mode": "single",
-      "output": "assets/sprites/pflanzen/pflanze_bluete2_mangel.png",
-      "canvas_size": 512,
-      "padding": 20,
-      "trim": true,
-      "min_component_area": 4,
-      "background_removal_layers": [
-        {
-          "color": [
-            0,
-            0,
-            0
-          ],
-          "chroma_tolerance": 0.012,
-          "edge_tolerance": 0.04,
-          "min_brightness": 0,
-          "min_removed_fraction": 0.3,
-          "residual_chroma_tolerance": 0.02,
-          "max_residual_edge_fraction": 0.01
-        }
-      ]
-    },
-    {
-      "id": "pflanze_bluete2_brand",
-      "source": "assets/source/generated/pflanzen/pflanze_bluete2_brand_refine_v1.png",
-      "mode": "single",
-      "output": "assets/sprites/pflanzen/pflanze_bluete2_brand.png",
-      "canvas_size": 512,
-      "padding": 20,
-      "trim": true,
-      "min_component_area": 4,
-      "background_removal_layers": [
-        {
-          "color": [
-            0,
-            0,
-            0
-          ],
-          "chroma_tolerance": 0.012,
-          "edge_tolerance": 0.04,
-          "min_brightness": 0,
-          "min_removed_fraction": 0.3,
-          "residual_chroma_tolerance": 0.02,
-          "max_residual_edge_fraction": 0.01
-        }
-      ]
-    },
-    {
-      "id": "pflanze_bluete2_hitze",
-      "source": "assets/source/generated/pflanzen/pflanze_bluete2_hitze_refine_v1.png",
-      "mode": "single",
-      "output": "assets/sprites/pflanzen/pflanze_bluete2_hitze.png",
-      "canvas_size": 512,
-      "padding": 20,
-      "trim": true,
-      "min_component_area": 4,
-      "background_removal_layers": [
-        {
-          "color": [
-            0,
-            0,
-            0
-          ],
-          "chroma_tolerance": 0.012,
-          "edge_tolerance": 0.04,
-          "min_brightness": 0,
-          "min_removed_fraction": 0.3,
-          "residual_chroma_tolerance": 0.02,
-          "max_residual_edge_fraction": 0.01
-        }
-      ]
-    },
-    {
-      "id": "pflanze_bluete2_schimmel",
-      "source": "assets/source/generated/pflanzen/pflanze_bluete2_schimmel_refine_v1.png",
-      "mode": "single",
-      "output": "assets/sprites/pflanzen/pflanze_bluete2_schimmel.png",
-      "canvas_size": 512,
-      "padding": 20,
-      "trim": true,
-      "min_component_area": 4,
-      "background_removal_layers": [
-        {
-          "color": [
-            0,
-            0,
-            0
-          ],
-          "chroma_tolerance": 0.012,
-          "edge_tolerance": 0.04,
-          "min_brightness": 0,
-          "min_removed_fraction": 0.3,
-          "residual_chroma_tolerance": 0.02,
-          "max_residual_edge_fraction": 0.01
-        }
-      ]
-    },
-    {
       "id": "plant_pots_ingame_master_v1",
       "source": "assets/source/generated/pflanzen/plant_pots_ingame_master_v1.png",
       "mode": "grid",
       "rows": 2,
       "columns": 2,
       "names": [
-        "pflanze_topf_kunststoff_klein",
-        "pflanze_topf_kunststoff_gross",
-        "pflanze_topf_stoff_klein",
-        "pflanze_topf_stoff_gross"
+        "pflanze_topf_kunststoff_klein_final",
+        "pflanze_topf_kunststoff_gross_final",
+        "pflanze_topf_stoff_klein_final",
+        "pflanze_topf_stoff_gross_final"
       ],
       "output_dir": "assets/sprites/pflanzen",
       "canvas_size": 512,
@@ -1559,31 +1042,6 @@
           "edge_tolerance": 0.45,
           "min_brightness": 35,
           "remove_interior_key": true
-        }
-      ]
-    },
-    {
-      "id": "pflanze_erntereif_gesund",
-      "source": "assets/source/generated/pflanzen/pflanze_erntereif_gesund_refine_v1.png",
-      "mode": "single",
-      "output": "assets/sprites/pflanzen/pflanze_erntereif_gesund.png",
-      "canvas_size": 512,
-      "padding": 20,
-      "trim": true,
-      "min_component_area": 4,
-      "background_removal_layers": [
-        {
-          "color": [
-            0,
-            0,
-            0
-          ],
-          "chroma_tolerance": 0.012,
-          "edge_tolerance": 0.04,
-          "min_brightness": 0,
-          "min_removed_fraction": 0.3,
-          "residual_chroma_tolerance": 0.02,
-          "max_residual_edge_fraction": 0.01
         }
       ]
     },
@@ -1597,7 +1055,7 @@
         483,
         483
       ],
-      "output": "assets/sprites/pflanzen/pflanze_topf_kunststoff_klein_erde.png",
+      "output": "assets/sprites/pflanzen/pflanze_topf_kunststoff_klein_erde_final.png",
       "canvas_size": 512,
       "padding": 20,
       "trim": true,
@@ -1626,7 +1084,7 @@
         979,
         483
       ],
-      "output": "assets/sprites/pflanzen/pflanze_topf_kunststoff_klein_kokos.png",
+      "output": "assets/sprites/pflanzen/pflanze_topf_kunststoff_klein_kokos_final.png",
       "canvas_size": 512,
       "padding": 20,
       "trim": true,
@@ -1655,7 +1113,7 @@
         483,
         979
       ],
-      "output": "assets/sprites/pflanzen/pflanze_topf_kunststoff_klein_tonkugeln.png",
+      "output": "assets/sprites/pflanzen/pflanze_topf_kunststoff_klein_tonkugeln_final.png",
       "canvas_size": 512,
       "padding": 20,
       "trim": true,
@@ -1684,7 +1142,7 @@
         979,
         979
       ],
-      "output": "assets/sprites/pflanzen/pflanze_topf_kunststoff_klein_perlit_erde.png",
+      "output": "assets/sprites/pflanzen/pflanze_topf_kunststoff_klein_perlit_erde_final.png",
       "canvas_size": 512,
       "padding": 20,
       "trim": true,
@@ -1713,7 +1171,7 @@
         483,
         483
       ],
-      "output": "assets/sprites/pflanzen/pflanze_topf_kunststoff_gross_erde.png",
+      "output": "assets/sprites/pflanzen/pflanze_topf_kunststoff_gross_erde_final.png",
       "canvas_size": 512,
       "padding": 20,
       "trim": true,
@@ -1742,7 +1200,7 @@
         979,
         483
       ],
-      "output": "assets/sprites/pflanzen/pflanze_topf_kunststoff_gross_kokos.png",
+      "output": "assets/sprites/pflanzen/pflanze_topf_kunststoff_gross_kokos_final.png",
       "canvas_size": 512,
       "padding": 20,
       "trim": true,
@@ -1771,7 +1229,7 @@
         483,
         979
       ],
-      "output": "assets/sprites/pflanzen/pflanze_topf_kunststoff_gross_tonkugeln.png",
+      "output": "assets/sprites/pflanzen/pflanze_topf_kunststoff_gross_tonkugeln_final.png",
       "canvas_size": 512,
       "padding": 20,
       "trim": true,
@@ -1800,7 +1258,7 @@
         979,
         979
       ],
-      "output": "assets/sprites/pflanzen/pflanze_topf_kunststoff_gross_perlit_erde.png",
+      "output": "assets/sprites/pflanzen/pflanze_topf_kunststoff_gross_perlit_erde_final.png",
       "canvas_size": 512,
       "padding": 20,
       "trim": true,
@@ -1829,7 +1287,7 @@
         483,
         483
       ],
-      "output": "assets/sprites/pflanzen/pflanze_topf_stoff_klein_erde.png",
+      "output": "assets/sprites/pflanzen/pflanze_topf_stoff_klein_erde_final.png",
       "canvas_size": 512,
       "padding": 20,
       "trim": true,
@@ -1858,7 +1316,7 @@
         979,
         483
       ],
-      "output": "assets/sprites/pflanzen/pflanze_topf_stoff_klein_kokos.png",
+      "output": "assets/sprites/pflanzen/pflanze_topf_stoff_klein_kokos_final.png",
       "canvas_size": 512,
       "padding": 20,
       "trim": true,
@@ -1887,7 +1345,7 @@
         483,
         979
       ],
-      "output": "assets/sprites/pflanzen/pflanze_topf_stoff_klein_tonkugeln.png",
+      "output": "assets/sprites/pflanzen/pflanze_topf_stoff_klein_tonkugeln_final.png",
       "canvas_size": 512,
       "padding": 20,
       "trim": true,
@@ -1916,7 +1374,7 @@
         979,
         979
       ],
-      "output": "assets/sprites/pflanzen/pflanze_topf_stoff_klein_perlit_erde.png",
+      "output": "assets/sprites/pflanzen/pflanze_topf_stoff_klein_perlit_erde_final.png",
       "canvas_size": 512,
       "padding": 20,
       "trim": true,
@@ -1945,7 +1403,7 @@
         483,
         483
       ],
-      "output": "assets/sprites/pflanzen/pflanze_topf_stoff_gross_erde.png",
+      "output": "assets/sprites/pflanzen/pflanze_topf_stoff_gross_erde_final.png",
       "canvas_size": 512,
       "padding": 20,
       "trim": true,
@@ -1974,7 +1432,7 @@
         979,
         483
       ],
-      "output": "assets/sprites/pflanzen/pflanze_topf_stoff_gross_kokos.png",
+      "output": "assets/sprites/pflanzen/pflanze_topf_stoff_gross_kokos_final.png",
       "canvas_size": 512,
       "padding": 20,
       "trim": true,
@@ -2003,7 +1461,7 @@
         483,
         979
       ],
-      "output": "assets/sprites/pflanzen/pflanze_topf_stoff_gross_tonkugeln.png",
+      "output": "assets/sprites/pflanzen/pflanze_topf_stoff_gross_tonkugeln_final.png",
       "canvas_size": 512,
       "padding": 20,
       "trim": true,
@@ -2026,7 +1484,7 @@
       "id": "pflanze_topf_stoff_gross_perlit_erde",
       "source": "assets/source/generated/pflanzen/topf_stoff_gross_perlit_erde_single_v1.png",
       "mode": "single",
-      "output": "assets/sprites/pflanzen/pflanze_topf_stoff_gross_perlit_erde.png",
+      "output": "assets/sprites/pflanzen/pflanze_topf_stoff_gross_perlit_erde_final.png",
       "canvas_size": 512,
       "padding": 20,
       "trim": true,

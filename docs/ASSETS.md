@@ -10,7 +10,7 @@ Stand 07.12.2026 · Ziel: konsistenter 2D-Comic-Stil, keine Highend-Grafik, Fehl
 | Referenz-Canvas | **1920×1080 (Querformat, 16:9)** |
 | Hintergründe | Szenen-Hintergründe im Querformat mit Ziel-Seitenverhältnis 16:9 generieren; Wohnung, Zelt und Möbel horizontal komponieren, HUD-/Touch-Bereiche freihalten und bei abweichenden Geräte-Seitenverhältnissen adaptiv skalieren oder beschneiden |
 | Sprites/Items | als Sheets (Raster) erzeugen, danach automatisch ausschneiden, Zielhöhe: Pflanzen 512 px, Items/Icons 256 px, Charakterteile 512 px (Spiel skaliert) |
-| Namensschema | `szene_objekt_variante.png`, kleingeschrieben, ohne Umlaute (z. B. `wohnung_zelt_offen.png`, `pflanze_veg2_gesund.png`, `shop_item_zelt.png`) |
+| Namensschema | Einzelne freigestellte Laufzeitgrafiken enden auf _final.png; nicht freigegebene Generierungen auf _draft.png. Kleingeschrieben, ASCII, snake_case. |
 | Ordner | `assets/images/<szene>/…` + `assets/images/_source/` (Rohbilder, nicht im Build) |
 | Manifest | `assets/manifest.json`: je Asset `id`, `file`, `phase (MVP/2/3)`, `status (placeholder|draft|approved)`, `promptId`, `source (chatgpt|manual)`, `date`, `notes` |
 | Keine Texte im Bild | Beschriftungen immer per Flutter/Flame (Übersetzbarkeit). Ausnahme: bewusst gestaltete Easter-Egg-Poster, die zentral in der `brand_registry.json` stehen |
@@ -73,7 +73,7 @@ Phase: **MVP** = M-Plan, **P2** = Features F1–F8, **P3** = Features F9–F16.
 
 ### 4.3 Pflanzen (MVP, vollständiger Lebenszyklus)
 
-Verbindliche Ordner- und Namenskonvention: [`docs/ASSET_NAMING.md`](ASSET_NAMING.md). Der bisherige flache Pflanzenordner ist Altbestand; neue finale Grafiken werden nach Wachstum, Stecklingen, Zuständen, Gefäßen und Ernte getrennt abgelegt. Die atomare Migration der alten Pfade erfolgt erst, wenn der vollständige neue Satz vorliegt.
+Verbindliche Ordner- und Namenskonvention: [`docs/ASSET_NAMING.md`](ASSET_NAMING.md). Der bisherige Pflanzenzyklus (23 Laufzeit-Sprites plus 16 Quellen) wurde wegen uneinheitlicher Größen, Wuchsformen und Bud-Strukturen vollständig nach assets/draft/pflanzen/altbestand/ verschoben. Aktive Pflanzenkörper gibt es erst wieder, wenn der neue, logisch zusammenhängende Satz einzeln generiert, freigestellt und geprüft wurde. Gefäße und Nachernte-Props bleiben als separate Assets erhalten.
 
 **Grundregel:** Pflanzenkörper werden ohne Topf, Untersetzer, Substrat/Medium, Boden und Kontaktschatten erzeugt. Gefäße sind vollständig eigene Layer. Kein Schatten darf in Pflanzenkörpern, Gefäßen oder Ernte-Props eingebrannt sein.
 
@@ -135,7 +135,7 @@ Ein Shop-Sprite darf für die In-Game-Ansicht wiederverwendet werden, wenn Persp
 - Schaltzustände: `equip_<product_id>_state_off.png`, `equip_<product_id>_state_on.png`
 - Animationsframes: `equip_<product_id>_anim_01.png` … `_08.png`
 - `product_id` ist eindeutig, kleingeschrieben, ASCII, snake_case und bleibt stabil. Keine Dateinamen mit wechselnden Anzeigenamen, Preisen oder Hersteller-Marketingnamen.
-- Quelldateien und Laufzeitdateien bleiben getrennt. Nur freigegebene, geprüfte Laufzeitdateien werden importiert; keine losen Dateien direkt in Sammelordnern ablegen.
+- Quelldateien und Laufzeitdateien bleiben getrennt. Nur einzeln freigestellte Laufzeitdateien mit _final.png werden importiert; Draft-Dateien tragen _draft.png und liegen ausschließlich unter assets/draft/.
 
 
 **QA- und Konsistenzregeln für Varianten:**

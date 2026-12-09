@@ -5,33 +5,33 @@
   "assets": [
     {
       "id": "grow_tent_closed",
-      "file": "assets/sprites/equipment/growzelt_geschlossen_leer.png",
+      "file": "assets/sprites/equipment/growzelt_geschlossen_leer_final.png",
       "phase": "MVP",
       "status": "draft",
       "source": "user_uploaded_transparent_png",
       "date": "2026-12-07",
       "transferStatus": "in_repo",
-      "notes": "Transparent user-provided original; processing target assets/sprites/equipment/growzelt_geschlossen_leer.png (512×512). Compare body scale and floor baseline to open variant. Manual QA pending.",
+      "notes": "Transparent user-provided original; processing target assets/sprites/equipment/growzelt_geschlossen_leer_final.png (512×512). Compare body scale and floor baseline to open variant. Manual QA pending.",
       "role": "sprite",
       "sourceFile": "assets/source/generated/grow_tent_closed.png",
       "processing": "cropped_and_normalized"
     },
     {
       "id": "grow_tent_open",
-      "file": "assets/sprites/equipment/growzelt_offen_leer.png",
+      "file": "assets/sprites/equipment/growzelt_offen_leer_final.png",
       "phase": "MVP",
       "status": "draft",
       "source": "user_uploaded_transparent_png",
       "date": "2026-12-07",
       "transferStatus": "in_repo",
-      "notes": "Transparent user-provided original; processing target assets/sprites/equipment/growzelt_offen_leer.png (512×512). Compare body scale and floor baseline to closed variant. Manual QA pending.",
+      "notes": "Transparent user-provided original; processing target assets/sprites/equipment/growzelt_offen_leer_final.png (512×512). Compare body scale and floor baseline to closed variant. Manual QA pending.",
       "role": "sprite",
       "sourceFile": "assets/source/generated/grow_tent_open.png",
       "processing": "cropped_and_normalized"
     },
     {
       "id": "game_status_icon_master_sheet",
-      "file": "assets/source/generated/game_status_icon_master_sheet.png",
+      "file": "assets/draft/legacy/game_status_icon_master_sheet_draft.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxcwfh02002ljw07py5ne4ci",
@@ -39,14 +39,14 @@
       "date": "2026-12-07",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxcwfh02002ljw07py5ne4ci?i=0",
       "transferStatus": "in_repo",
-      "notes": "Previous opaque RGB status icon sheet. Archived as source only; replaced for runtime import by ui_status_icons_master_sheet.",
-      "role": "source_sheet_archive",
-      "sourceFile": "assets/source/generated/game_status_icon_master_sheet.png",
-      "processing": "superseded_opaque_source"
+      "notes": "Previous opaque RGB status icon sheet. Archived as source only; replaced for runtime import by ui_status_icons_master_sheet. Nicht mehr verwendet; alte Quellgenerierung mit Hintergrund bzw. QA-Testfixture, in assets/draft/legacy archiviert.",
+      "role": "draft_legacy_source",
+      "sourceFile": "assets/draft/legacy/game_status_icon_master_sheet_draft.png",
+      "processing": "archived_opaque_legacy_source"
     },
     {
       "id": "thermo_hygrometer_background_removal_test",
-      "file": "assets/source/generated/thermo_hygrometer_background_removal_test.png",
+      "file": "assets/draft/legacy/thermo_hygrometer_background_removal_test_draft.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxdilwbw001il508vb4qzyje",
@@ -54,14 +54,14 @@
       "date": "2026-12-07",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxdilwbw001il508vb4qzyje?i=0",
       "transferStatus": "in_repo",
-      "notes": "QA test fixture only. Retained in assets/source/generated/ and never imported as a runtime sprite.",
-      "role": "source_fixture",
-      "sourceFile": "assets/source/generated/thermo_hygrometer_background_removal_test.png",
-      "processing": "source_only_test_fixture"
+      "notes": "QA test fixture only. Retained in assets/source/generated/ and never imported as a runtime sprite. Nicht mehr verwendet; alte Quellgenerierung mit Hintergrund bzw. QA-Testfixture, in assets/draft/legacy archiviert.",
+      "role": "draft_legacy_source",
+      "sourceFile": "assets/draft/legacy/thermo_hygrometer_background_removal_test_draft.png",
+      "processing": "archived_opaque_legacy_source"
     },
     {
       "id": "led_lampe_shop",
-      "file": "assets/sprites/equipment/equip_led_lampe_shop.png",
+      "file": "assets/sprites/equipment/equip_led_lampe_shop_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxdpm3dd000hjr08e3i0od4g",
@@ -76,7 +76,7 @@
     },
     {
       "id": "led_lampe_ingame_off",
-      "file": "assets/sprites/equipment/equip_led_lampe_ingame_off.png",
+      "file": "assets/sprites/equipment/equip_led_lampe_ingame_off_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxdpv7aq0015jr084n6blja4",
@@ -91,7 +91,7 @@
     },
     {
       "id": "led_lampe_ingame_on",
-      "file": "assets/sprites/equipment/equip_led_lampe_ingame_on.png",
+      "file": "assets/sprites/equipment/equip_led_lampe_ingame_on_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxdpy1ce000nl608qkm2mulp",
@@ -106,7 +106,7 @@
     },
     {
       "id": "abluftventilator_shop",
-      "file": "assets/sprites/equipment/equip_abluftventilator_shop.png",
+      "file": "assets/sprites/equipment/equip_abluftventilator_shop_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxdqaod6002ql608j381xtmg",
@@ -121,7 +121,7 @@
     },
     {
       "id": "aktivkohlefilter_shop",
-      "file": "assets/sprites/equipment/equip_aktivkohlefilter_shop.png",
+      "file": "assets/sprites/equipment/equip_aktivkohlefilter_shop_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxdqerbf003fl6089w3xprla",
@@ -136,7 +136,7 @@
     },
     {
       "id": "umluftventilator_shop",
-      "file": "assets/sprites/equipment/equip_umluftventilator_shop.png",
+      "file": "assets/sprites/equipment/equip_umluftventilator_shop_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxdqkip9002yic08zvxjnntg",
@@ -151,7 +151,7 @@
     },
     {
       "id": "umluftventilator_ingame_base",
-      "file": "assets/sprites/equipment/equip_umluftventilator_ingame_base.png",
+      "file": "assets/sprites/equipment/equip_umluftventilator_ingame_base_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxdqt0iy000al9084q16tkkh",
@@ -164,14 +164,14 @@
       "sourceFile": "assets/source/generated/equipment/umluftventilator_ingame_base.png",
       "processing": "background_removed_then_cropped_and_normalized",
       "derivedFiles": [
-        "assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_01.png",
-        "assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_02.png",
-        "assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_03.png",
-        "assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_04.png",
-        "assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_05.png",
-        "assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_06.png",
-        "assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_07.png",
-        "assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_08.png"
+        "assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_01_final.png",
+        "assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_02_final.png",
+        "assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_03_final.png",
+        "assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_04_final.png",
+        "assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_05_final.png",
+        "assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_06_final.png",
+        "assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_07_final.png",
+        "assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_08_final.png"
       ]
     },
     {
@@ -182,7 +182,7 @@
       "source": "game_asset_studio",
       "date": "2026-12-07",
       "sourceId": "umluftventilator_ingame_base",
-      "file": "assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_01.png",
+      "file": "assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_01_final.png",
       "role": "sprite",
       "transferStatus": "in_repo",
       "processing": "rotor_frame_generated",
@@ -196,7 +196,7 @@
       "source": "game_asset_studio",
       "date": "2026-12-07",
       "sourceId": "umluftventilator_ingame_base",
-      "file": "assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_02.png",
+      "file": "assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_02_final.png",
       "role": "sprite",
       "transferStatus": "in_repo",
       "processing": "rotor_frame_generated",
@@ -210,7 +210,7 @@
       "source": "game_asset_studio",
       "date": "2026-12-07",
       "sourceId": "umluftventilator_ingame_base",
-      "file": "assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_03.png",
+      "file": "assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_03_final.png",
       "role": "sprite",
       "transferStatus": "in_repo",
       "processing": "rotor_frame_generated",
@@ -224,7 +224,7 @@
       "source": "game_asset_studio",
       "date": "2026-12-07",
       "sourceId": "umluftventilator_ingame_base",
-      "file": "assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_04.png",
+      "file": "assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_04_final.png",
       "role": "sprite",
       "transferStatus": "in_repo",
       "processing": "rotor_frame_generated",
@@ -238,7 +238,7 @@
       "source": "game_asset_studio",
       "date": "2026-12-07",
       "sourceId": "umluftventilator_ingame_base",
-      "file": "assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_05.png",
+      "file": "assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_05_final.png",
       "role": "sprite",
       "transferStatus": "in_repo",
       "processing": "rotor_frame_generated",
@@ -252,7 +252,7 @@
       "source": "game_asset_studio",
       "date": "2026-12-07",
       "sourceId": "umluftventilator_ingame_base",
-      "file": "assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_06.png",
+      "file": "assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_06_final.png",
       "role": "sprite",
       "transferStatus": "in_repo",
       "processing": "rotor_frame_generated",
@@ -266,7 +266,7 @@
       "source": "game_asset_studio",
       "date": "2026-12-07",
       "sourceId": "umluftventilator_ingame_base",
-      "file": "assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_07.png",
+      "file": "assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_07_final.png",
       "role": "sprite",
       "transferStatus": "in_repo",
       "processing": "rotor_frame_generated",
@@ -280,7 +280,7 @@
       "source": "game_asset_studio",
       "date": "2026-12-07",
       "sourceId": "umluftventilator_ingame_base",
-      "file": "assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_08.png",
+      "file": "assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_08_final.png",
       "role": "sprite",
       "transferStatus": "in_repo",
       "processing": "rotor_frame_generated",
@@ -288,7 +288,7 @@
     },
     {
       "id": "flexschlauch_shop",
-      "file": "assets/sprites/equipment/equip_flexschlauch_shop.png",
+      "file": "assets/sprites/equipment/equip_flexschlauch_shop_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxdr3nhk0024l908hkxn6udh",
@@ -303,7 +303,7 @@
     },
     {
       "id": "flexschlauch_ingame",
-      "file": "assets/sprites/equipment/equip_flexschlauch_ingame.png",
+      "file": "assets/sprites/equipment/equip_flexschlauch_ingame_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxdr9cfv0009l20839uvv2bn",
@@ -330,10 +330,10 @@
       "sourceFile": "assets/source/generated/gegenstaende/master_sheet.png",
       "notes": "2×2 master sheet: learning book, filled star, empty star, clipboard. Style referenced from the existing GrowCrafter comic scene. Flat magenta chroma-key background; outer cast/drop/contact/ambient shadows explicitly excluded. Imported as four 256×256 RGBA sprites; visual inspection pending.",
       "derivedFiles": [
-        "assets/sprites/gegenstaende/gegenstand_buch_lernen.png",
-        "assets/sprites/gegenstaende/gegenstand_stern_voll.png",
-        "assets/sprites/gegenstaende/gegenstand_stern_leer.png",
-        "assets/sprites/gegenstaende/gegenstand_buero_klemmbrett.png"
+        "assets/sprites/gegenstaende/gegenstand_buch_lernen_final.png",
+        "assets/sprites/gegenstaende/gegenstand_stern_voll_final.png",
+        "assets/sprites/gegenstaende/gegenstand_stern_leer_final.png",
+        "assets/sprites/gegenstaende/gegenstand_buero_klemmbrett_final.png"
       ],
       "processing": "background_removed_then_cropped_and_normalized"
     },
@@ -346,7 +346,7 @@
       "date": "2026-12-08",
       "sourceId": "gegenstaende_master_sheet",
       "transferStatus": "in_repo",
-      "file": "assets/sprites/gegenstaende/gegenstand_buch_lernen.png",
+      "file": "assets/sprites/gegenstaende/gegenstand_buch_lernen_final.png",
       "notes": "Extracted from master sheet gegenstaende_master_sheet; pending visual QA."
     },
     {
@@ -358,7 +358,7 @@
       "date": "2026-12-08",
       "sourceId": "gegenstaende_master_sheet",
       "transferStatus": "in_repo",
-      "file": "assets/sprites/gegenstaende/gegenstand_stern_voll.png",
+      "file": "assets/sprites/gegenstaende/gegenstand_stern_voll_final.png",
       "notes": "Extracted from master sheet gegenstaende_master_sheet; pending visual QA."
     },
     {
@@ -370,7 +370,7 @@
       "date": "2026-12-08",
       "sourceId": "gegenstaende_master_sheet",
       "transferStatus": "in_repo",
-      "file": "assets/sprites/gegenstaende/gegenstand_stern_leer.png",
+      "file": "assets/sprites/gegenstaende/gegenstand_stern_leer_final.png",
       "notes": "Extracted from master sheet gegenstaende_master_sheet; pending visual QA."
     },
     {
@@ -382,7 +382,7 @@
       "date": "2026-12-08",
       "sourceId": "gegenstaende_master_sheet",
       "transferStatus": "in_repo",
-      "file": "assets/sprites/gegenstaende/gegenstand_buero_klemmbrett.png",
+      "file": "assets/sprites/gegenstaende/gegenstand_buero_klemmbrett_final.png",
       "notes": "Extracted from master sheet gegenstaende_master_sheet; pending visual QA."
     },
     {
@@ -399,17 +399,17 @@
       "sourceFile": "assets/source/generated/ui/status_icons_master_sheet.png",
       "notes": "4x3 generated UI sheet. Eleven cells contain water, nutrients, light, temperature, humidity, health, stress, coin, exam, journal and filled star. The final empty cell was deliberately skipped; empty star is reused from gegenstaende_master_sheet to keep the filled/empty star shape consistent. Flat key background RGB(193,83,152), 28px cell inset. Imported; visual review pending.",
       "derivedFiles": [
-        "assets/ui/icons/ui_icon_wasser.png",
-        "assets/ui/icons/ui_icon_naehrstoffe.png",
-        "assets/ui/icons/ui_icon_licht.png",
-        "assets/ui/icons/ui_icon_temperatur.png",
-        "assets/ui/icons/ui_icon_luftfeuchte.png",
-        "assets/ui/icons/ui_icon_gesundheit.png",
-        "assets/ui/icons/ui_icon_stress.png",
-        "assets/ui/icons/ui_icon_coin.png",
-        "assets/ui/icons/ui_icon_pruefung.png",
-        "assets/ui/icons/ui_icon_tagebuch.png",
-        "assets/ui/icons/ui_icon_stern_voll.png"
+        "assets/ui/icons/ui_icon_wasser_final.png",
+        "assets/ui/icons/ui_icon_naehrstoffe_final.png",
+        "assets/ui/icons/ui_icon_licht_final.png",
+        "assets/ui/icons/ui_icon_temperatur_final.png",
+        "assets/ui/icons/ui_icon_luftfeuchte_final.png",
+        "assets/ui/icons/ui_icon_gesundheit_final.png",
+        "assets/ui/icons/ui_icon_stress_final.png",
+        "assets/ui/icons/ui_icon_coin_final.png",
+        "assets/ui/icons/ui_icon_pruefung_final.png",
+        "assets/ui/icons/ui_icon_tagebuch_final.png",
+        "assets/ui/icons/ui_icon_stern_voll_final.png"
       ],
       "processing": "background_removed_then_cropped_and_normalized"
     },
@@ -422,7 +422,7 @@
       "date": "2026-12-09",
       "sourceId": "ui_status_icons_master_sheet",
       "transferStatus": "in_repo",
-      "file": "assets/ui/icons/ui_icon_wasser.png",
+      "file": "assets/ui/icons/ui_icon_wasser_final.png",
       "notes": "Extracted from the refined UI master sheet ui_status_icons_master_sheet; RGBA transparency verified; pending visual QA."
     },
     {
@@ -434,7 +434,7 @@
       "date": "2026-12-09",
       "sourceId": "ui_status_icons_master_sheet",
       "transferStatus": "in_repo",
-      "file": "assets/ui/icons/ui_icon_naehrstoffe.png",
+      "file": "assets/ui/icons/ui_icon_naehrstoffe_final.png",
       "notes": "Extracted from the refined UI master sheet ui_status_icons_master_sheet; RGBA transparency verified; pending visual QA."
     },
     {
@@ -446,7 +446,7 @@
       "date": "2026-12-09",
       "sourceId": "ui_status_icons_master_sheet",
       "transferStatus": "in_repo",
-      "file": "assets/ui/icons/ui_icon_licht.png",
+      "file": "assets/ui/icons/ui_icon_licht_final.png",
       "notes": "Extracted from the refined UI master sheet ui_status_icons_master_sheet; RGBA transparency verified; pending visual QA."
     },
     {
@@ -458,7 +458,7 @@
       "date": "2026-12-09",
       "sourceId": "ui_status_icons_master_sheet",
       "transferStatus": "in_repo",
-      "file": "assets/ui/icons/ui_icon_temperatur.png",
+      "file": "assets/ui/icons/ui_icon_temperatur_final.png",
       "notes": "Extracted from the refined UI master sheet ui_status_icons_master_sheet; RGBA transparency verified; pending visual QA."
     },
     {
@@ -470,7 +470,7 @@
       "date": "2026-12-09",
       "sourceId": "ui_status_icons_master_sheet",
       "transferStatus": "in_repo",
-      "file": "assets/ui/icons/ui_icon_luftfeuchte.png",
+      "file": "assets/ui/icons/ui_icon_luftfeuchte_final.png",
       "notes": "Extracted from the refined UI master sheet ui_status_icons_master_sheet; RGBA transparency verified; pending visual QA."
     },
     {
@@ -482,7 +482,7 @@
       "date": "2026-12-09",
       "sourceId": "ui_status_icons_master_sheet",
       "transferStatus": "in_repo",
-      "file": "assets/ui/icons/ui_icon_gesundheit.png",
+      "file": "assets/ui/icons/ui_icon_gesundheit_final.png",
       "notes": "Extracted from the refined UI master sheet ui_status_icons_master_sheet; RGBA transparency verified; pending visual QA."
     },
     {
@@ -494,7 +494,7 @@
       "date": "2026-12-09",
       "sourceId": "ui_status_icons_master_sheet",
       "transferStatus": "in_repo",
-      "file": "assets/ui/icons/ui_icon_stress.png",
+      "file": "assets/ui/icons/ui_icon_stress_final.png",
       "notes": "Extracted from the refined UI master sheet ui_status_icons_master_sheet; RGBA transparency verified; pending visual QA."
     },
     {
@@ -506,7 +506,7 @@
       "date": "2026-12-09",
       "sourceId": "ui_status_icons_master_sheet",
       "transferStatus": "in_repo",
-      "file": "assets/ui/icons/ui_icon_coin.png",
+      "file": "assets/ui/icons/ui_icon_coin_final.png",
       "notes": "Extracted from the refined UI master sheet ui_status_icons_master_sheet; RGBA transparency verified; pending visual QA."
     },
     {
@@ -518,7 +518,7 @@
       "date": "2026-12-09",
       "sourceId": "ui_status_icons_master_sheet",
       "transferStatus": "in_repo",
-      "file": "assets/ui/icons/ui_icon_pruefung.png",
+      "file": "assets/ui/icons/ui_icon_pruefung_final.png",
       "notes": "Extracted from the refined UI master sheet ui_status_icons_master_sheet; RGBA transparency verified; pending visual QA."
     },
     {
@@ -530,7 +530,7 @@
       "date": "2026-12-09",
       "sourceId": "ui_status_icons_master_sheet",
       "transferStatus": "in_repo",
-      "file": "assets/ui/icons/ui_icon_tagebuch.png",
+      "file": "assets/ui/icons/ui_icon_tagebuch_final.png",
       "notes": "Extracted from the refined UI master sheet ui_status_icons_master_sheet; RGBA transparency verified; pending visual QA."
     },
     {
@@ -542,7 +542,7 @@
       "date": "2026-12-09",
       "sourceId": "ui_status_icons_master_sheet",
       "transferStatus": "in_repo",
-      "file": "assets/ui/icons/ui_icon_stern_voll.png",
+      "file": "assets/ui/icons/ui_icon_stern_voll_final.png",
       "notes": "Extracted from the refined UI master sheet ui_status_icons_master_sheet; RGBA transparency verified; pending visual QA."
     },
     {
@@ -554,15 +554,15 @@
       "date": "2026-12-09",
       "sourceId": "gegenstaende_master_sheet",
       "transferStatus": "in_repo",
-      "file": "assets/ui/icons/ui_icon_stern_leer.png",
+      "file": "assets/ui/icons/ui_icon_stern_leer_final.png",
       "notes": "Reused from the matching hand-drawn empty-star asset in the objects set and normalized into the UI icon target. Pending visual QA.",
       "role": "sprite",
-      "sourceFile": "assets/sprites/gegenstaende/gegenstand_stern_leer.png",
+      "sourceFile": "assets/sprites/gegenstaende/gegenstand_stern_leer_final.png",
       "processing": "cropped_and_normalized"
     },
     {
       "id": "thermo_hygrometer_shop",
-      "file": "assets/sprites/equipment/equip_thermo_hygrometer_shop.png",
+      "file": "assets/sprites/equipment/equip_thermo_hygrometer_shop_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxflz3br0027lc08jfoanwgv",
@@ -577,7 +577,7 @@
     },
     {
       "id": "timer_switch_shop",
-      "file": "assets/sprites/equipment/equip_timer_switch_shop.png",
+      "file": "assets/sprites/equipment/equip_timer_switch_shop_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxflz9xk0029lc08k17ls6w3",
@@ -592,7 +592,7 @@
     },
     {
       "id": "plant_pot_small_shop",
-      "file": "assets/sprites/equipment/equip_plant_pot_small_shop.png",
+      "file": "assets/sprites/equipment/equip_plant_pot_small_shop_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxflzgem002blc089wzmyuz4",
@@ -607,7 +607,7 @@
     },
     {
       "id": "plant_pot_large_shop",
-      "file": "assets/sprites/equipment/equip_plant_pot_large_shop.png",
+      "file": "assets/sprites/equipment/equip_plant_pot_large_shop_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxflzmu9002dlc08w2dmgyu1",
@@ -622,7 +622,7 @@
     },
     {
       "id": "watering_can_shop",
-      "file": "assets/sprites/equipment/equip_watering_can_shop.png",
+      "file": "assets/sprites/equipment/equip_watering_can_shop_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxfm38nq002flc08kc338es7",
@@ -637,7 +637,7 @@
     },
     {
       "id": "soil_bag_shop",
-      "file": "assets/sprites/equipment/equip_soil_bag_shop.png",
+      "file": "assets/sprites/equipment/equip_soil_bag_shop_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxfm3f74002hlc08ifwhdcnx",
@@ -652,7 +652,7 @@
     },
     {
       "id": "pruning_scissors_shop",
-      "file": "assets/sprites/equipment/equip_pruning_scissors_shop.png",
+      "file": "assets/sprites/equipment/equip_pruning_scissors_shop_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxfm3lik002jlc08ssqs3k9c",
@@ -667,7 +667,7 @@
     },
     {
       "id": "drying_net_shop",
-      "file": "assets/sprites/equipment/equip_drying_net_shop.png",
+      "file": "assets/sprites/equipment/equip_drying_net_shop_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxfm3ril002llc08hmhyfrg9",
@@ -682,7 +682,7 @@
     },
     {
       "id": "nutrient_growth_bottle_shop",
-      "file": "assets/sprites/equipment/equip_nutrient_growth_bottle_shop.png",
+      "file": "assets/sprites/equipment/equip_nutrient_growth_bottle_shop_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxfmi53w002vlc08tv7wv7hw",
@@ -697,7 +697,7 @@
     },
     {
       "id": "nutrient_bloom_bottle_shop",
-      "file": "assets/sprites/equipment/equip_nutrient_bloom_bottle_shop.png",
+      "file": "assets/sprites/equipment/equip_nutrient_bloom_bottle_shop_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxfmibjf002xlc08dsmxtvw1",
@@ -712,7 +712,7 @@
     },
     {
       "id": "storage_jar_shop",
-      "file": "assets/sprites/equipment/equip_storage_jar_shop.png",
+      "file": "assets/sprites/equipment/equip_storage_jar_shop_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxfmiiej002zlc08f8ts4x1d",
@@ -727,7 +727,7 @@
     },
     {
       "id": "digital_scale_shop",
-      "file": "assets/sprites/equipment/equip_digital_scale_shop.png",
+      "file": "assets/sprites/equipment/equip_digital_scale_shop_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxfmip320031lc08dfca1w17",
@@ -755,18 +755,18 @@
       "sourceFile": "assets/source/generated/shop/shop_category_icons_master_sheet.png",
       "processing": "background_removed_then_cropped_and_normalized",
       "derivedFiles": [
-        "assets/sprites/shop/categories/shop_kategorie_genetik.png",
-        "assets/sprites/shop/categories/shop_kategorie_substrat.png",
-        "assets/sprites/shop/categories/shop_kategorie_licht.png",
-        "assets/sprites/shop/categories/shop_kategorie_klima.png",
-        "assets/sprites/shop/categories/shop_kategorie_bewaesserung.png",
-        "assets/sprites/shop/categories/shop_kategorie_naehrstoffe.png",
-        "assets/sprites/shop/categories/shop_kategorie_ernte.png"
+        "assets/sprites/shop/categories/shop_kategorie_genetik_final.png",
+        "assets/sprites/shop/categories/shop_kategorie_substrat_final.png",
+        "assets/sprites/shop/categories/shop_kategorie_licht_final.png",
+        "assets/sprites/shop/categories/shop_kategorie_klima_final.png",
+        "assets/sprites/shop/categories/shop_kategorie_bewaesserung_final.png",
+        "assets/sprites/shop/categories/shop_kategorie_naehrstoffe_final.png",
+        "assets/sprites/shop/categories/shop_kategorie_ernte_final.png"
       ]
     },
     {
       "id": "shop_kategorie_genetik",
-      "file": "assets/sprites/shop/categories/shop_kategorie_genetik.png",
+      "file": "assets/sprites/shop/categories/shop_kategorie_genetik_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxfmkker0033lc08s6u363cd",
@@ -782,7 +782,7 @@
     },
     {
       "id": "shop_kategorie_substrat",
-      "file": "assets/sprites/shop/categories/shop_kategorie_substrat.png",
+      "file": "assets/sprites/shop/categories/shop_kategorie_substrat_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxfmkker0033lc08s6u363cd",
@@ -798,7 +798,7 @@
     },
     {
       "id": "shop_kategorie_licht",
-      "file": "assets/sprites/shop/categories/shop_kategorie_licht.png",
+      "file": "assets/sprites/shop/categories/shop_kategorie_licht_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxfmkker0033lc08s6u363cd",
@@ -814,7 +814,7 @@
     },
     {
       "id": "shop_kategorie_klima",
-      "file": "assets/sprites/shop/categories/shop_kategorie_klima.png",
+      "file": "assets/sprites/shop/categories/shop_kategorie_klima_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxfmkker0033lc08s6u363cd",
@@ -830,7 +830,7 @@
     },
     {
       "id": "shop_kategorie_bewaesserung",
-      "file": "assets/sprites/shop/categories/shop_kategorie_bewaesserung.png",
+      "file": "assets/sprites/shop/categories/shop_kategorie_bewaesserung_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxfmkker0033lc08s6u363cd",
@@ -846,7 +846,7 @@
     },
     {
       "id": "shop_kategorie_naehrstoffe",
-      "file": "assets/sprites/shop/categories/shop_kategorie_naehrstoffe.png",
+      "file": "assets/sprites/shop/categories/shop_kategorie_naehrstoffe_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxfmkker0033lc08s6u363cd",
@@ -862,7 +862,7 @@
     },
     {
       "id": "shop_kategorie_ernte",
-      "file": "assets/sprites/shop/categories/shop_kategorie_ernte.png",
+      "file": "assets/sprites/shop/categories/shop_kategorie_ernte_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxfmkker0033lc08s6u363cd",
@@ -878,7 +878,7 @@
     },
     {
       "id": "tent_padlock_shop",
-      "file": "assets/sprites/equipment/equip_tent_padlock_shop.png",
+      "file": "assets/sprites/equipment/equip_tent_padlock_shop_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxfmo74x0035lc08lihkl96b",
@@ -893,7 +893,7 @@
     },
     {
       "id": "lockable_storage_box_shop",
-      "file": "assets/sprites/equipment/equip_lockable_storage_box_shop.png",
+      "file": "assets/sprites/equipment/equip_lockable_storage_box_shop_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxfmodcz0037lc082s3l3dd3",
@@ -908,7 +908,7 @@
     },
     {
       "id": "seed_packet_regular_shop",
-      "file": "assets/sprites/equipment/equip_seed_packet_regular_shop.png",
+      "file": "assets/sprites/equipment/equip_seed_packet_regular_shop_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxfmokcd0039lc087frbpjc2",
@@ -923,7 +923,7 @@
     },
     {
       "id": "seed_packet_violet_variant_shop",
-      "file": "assets/sprites/equipment/equip_seed_packet_violet_variant_shop.png",
+      "file": "assets/sprites/equipment/equip_seed_packet_violet_variant_shop_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxfmorg3003blc08zwy5ojs9",
@@ -951,14 +951,14 @@
       "sourceFile": "assets/source/generated/shop/shop_npc_portraits_master_sheet.png",
       "processing": "background_removed_then_cropped_and_normalized",
       "derivedFiles": [
-        "assets/sprites/shop/npc/shop_npc_neutral.png",
-        "assets/sprites/shop/npc/shop_npc_happy.png",
-        "assets/sprites/shop/npc/shop_npc_surprised.png"
+        "assets/sprites/shop/npc/shop_npc_neutral_final.png",
+        "assets/sprites/shop/npc/shop_npc_happy_final.png",
+        "assets/sprites/shop/npc/shop_npc_surprised_final.png"
       ]
     },
     {
       "id": "shop_npc_neutral",
-      "file": "assets/sprites/shop/npc/shop_npc_neutral.png",
+      "file": "assets/sprites/shop/npc/shop_npc_neutral_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxfmq0ar003dlc082rjwsa8l",
@@ -974,7 +974,7 @@
     },
     {
       "id": "shop_npc_happy",
-      "file": "assets/sprites/shop/npc/shop_npc_happy.png",
+      "file": "assets/sprites/shop/npc/shop_npc_happy_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxfmq0ar003dlc082rjwsa8l",
@@ -990,7 +990,7 @@
     },
     {
       "id": "shop_npc_surprised",
-      "file": "assets/sprites/shop/npc/shop_npc_surprised.png",
+      "file": "assets/sprites/shop/npc/shop_npc_surprised_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxfmq0ar003dlc082rjwsa8l",
@@ -1019,14 +1019,14 @@
       "sourceFile": "assets/source/generated/shop/seed_bank_emblems_master_sheet.png",
       "processing": "background_removed_then_cropped_and_normalized",
       "derivedFiles": [
-        "assets/sprites/shop/seed_banks/shop_samenbank_01.png",
-        "assets/sprites/shop/seed_banks/shop_samenbank_02.png",
-        "assets/sprites/shop/seed_banks/shop_samenbank_03.png"
+        "assets/sprites/shop/seed_banks/shop_samenbank_01_final.png",
+        "assets/sprites/shop/seed_banks/shop_samenbank_02_final.png",
+        "assets/sprites/shop/seed_banks/shop_samenbank_03_final.png"
       ]
     },
     {
       "id": "shop_samenbank_01",
-      "file": "assets/sprites/shop/seed_banks/shop_samenbank_01.png",
+      "file": "assets/sprites/shop/seed_banks/shop_samenbank_01_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxfmqe1g003flc08uacq6jbo",
@@ -1042,7 +1042,7 @@
     },
     {
       "id": "shop_samenbank_02",
-      "file": "assets/sprites/shop/seed_banks/shop_samenbank_02.png",
+      "file": "assets/sprites/shop/seed_banks/shop_samenbank_02_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxfmqe1g003flc08uacq6jbo",
@@ -1058,7 +1058,7 @@
     },
     {
       "id": "shop_samenbank_03",
-      "file": "assets/sprites/shop/seed_banks/shop_samenbank_03.png",
+      "file": "assets/sprites/shop/seed_banks/shop_samenbank_03_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxfmqe1g003flc08uacq6jbo",
@@ -1087,18 +1087,18 @@
       "sourceFile": "assets/source/generated/courses/course_indoor_basics_icons_master_sheet.png",
       "processing": "background_removed_then_cropped_and_normalized",
       "derivedFiles": [
-        "assets/sprites/courses/kurs_cover_indoor_basics.png",
-        "assets/sprites/courses/kurs_teil_1_icon.png",
-        "assets/sprites/courses/kurs_teil_3_icon.png",
-        "assets/sprites/courses/kurs_teil_4_icon.png",
-        "assets/sprites/courses/kurs_teil_5_icon.png",
-        "assets/sprites/courses/kurs_teil_6_icon.png",
-        "assets/sprites/courses/kurs_teil_7_icon.png"
+        "assets/sprites/courses/kurs_cover_indoor_basics_final.png",
+        "assets/sprites/courses/kurs_teil_1_icon_final.png",
+        "assets/sprites/courses/kurs_teil_3_icon_final.png",
+        "assets/sprites/courses/kurs_teil_4_icon_final.png",
+        "assets/sprites/courses/kurs_teil_5_icon_final.png",
+        "assets/sprites/courses/kurs_teil_6_icon_final.png",
+        "assets/sprites/courses/kurs_teil_7_icon_final.png"
       ]
     },
     {
       "id": "kurs_cover_indoor_basics",
-      "file": "assets/sprites/courses/kurs_cover_indoor_basics.png",
+      "file": "assets/sprites/courses/kurs_cover_indoor_basics_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxfmrxb5003hlc08njxa5ouy",
@@ -1114,7 +1114,7 @@
     },
     {
       "id": "kurs_teil_1_icon",
-      "file": "assets/sprites/courses/kurs_teil_1_icon.png",
+      "file": "assets/sprites/courses/kurs_teil_1_icon_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxfmrxb5003hlc08njxa5ouy",
@@ -1130,7 +1130,7 @@
     },
     {
       "id": "kurs_teil_2_icon",
-      "file": "assets/sprites/courses/kurs_teil_2_icon.png",
+      "file": "assets/sprites/courses/kurs_teil_2_icon_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxfoefqe001vl708u7enocz2",
@@ -1145,7 +1145,7 @@
     },
     {
       "id": "kurs_teil_3_icon",
-      "file": "assets/sprites/courses/kurs_teil_3_icon.png",
+      "file": "assets/sprites/courses/kurs_teil_3_icon_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxfmrxb5003hlc08njxa5ouy",
@@ -1161,7 +1161,7 @@
     },
     {
       "id": "kurs_teil_4_icon",
-      "file": "assets/sprites/courses/kurs_teil_4_icon.png",
+      "file": "assets/sprites/courses/kurs_teil_4_icon_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxfmrxb5003hlc08njxa5ouy",
@@ -1177,7 +1177,7 @@
     },
     {
       "id": "kurs_teil_5_icon",
-      "file": "assets/sprites/courses/kurs_teil_5_icon.png",
+      "file": "assets/sprites/courses/kurs_teil_5_icon_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxfmrxb5003hlc08njxa5ouy",
@@ -1193,7 +1193,7 @@
     },
     {
       "id": "kurs_teil_6_icon",
-      "file": "assets/sprites/courses/kurs_teil_6_icon.png",
+      "file": "assets/sprites/courses/kurs_teil_6_icon_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxfmrxb5003hlc08njxa5ouy",
@@ -1209,7 +1209,7 @@
     },
     {
       "id": "kurs_teil_7_icon",
-      "file": "assets/sprites/courses/kurs_teil_7_icon.png",
+      "file": "assets/sprites/courses/kurs_teil_7_icon_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxfmrxb5003hlc08njxa5ouy",
@@ -1238,14 +1238,14 @@
       "sourceFile": "assets/source/generated/jobs/jobs_warehouse_props_master_sheet.png",
       "processing": "background_removed_then_cropped_and_normalized",
       "derivedFiles": [
-        "assets/sprites/jobs/warehouse/job_lager_prop_kartons.png",
-        "assets/sprites/jobs/warehouse/job_lager_prop_hubwagen.png",
-        "assets/sprites/jobs/warehouse/job_lager_prop_palette.png"
+        "assets/sprites/jobs/warehouse/job_lager_prop_kartons_final.png",
+        "assets/sprites/jobs/warehouse/job_lager_prop_hubwagen_final.png",
+        "assets/sprites/jobs/warehouse/job_lager_prop_palette_final.png"
       ]
     },
     {
       "id": "job_lager_prop_kartons",
-      "file": "assets/sprites/jobs/warehouse/job_lager_prop_kartons.png",
+      "file": "assets/sprites/jobs/warehouse/job_lager_prop_kartons_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxfmtj60003jlc08fa21ov0i",
@@ -1261,7 +1261,7 @@
     },
     {
       "id": "job_lager_prop_hubwagen",
-      "file": "assets/sprites/jobs/warehouse/job_lager_prop_hubwagen.png",
+      "file": "assets/sprites/jobs/warehouse/job_lager_prop_hubwagen_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxfmtj60003jlc08fa21ov0i",
@@ -1277,7 +1277,7 @@
     },
     {
       "id": "job_lager_prop_palette",
-      "file": "assets/sprites/jobs/warehouse/job_lager_prop_palette.png",
+      "file": "assets/sprites/jobs/warehouse/job_lager_prop_palette_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxfmtj60003jlc08fa21ov0i",
@@ -1306,14 +1306,14 @@
       "sourceFile": "assets/source/generated/disposal/disposal_assets_master_sheet.png",
       "processing": "background_removed_then_cropped_and_normalized",
       "derivedFiles": [
-        "assets/sprites/entsorgung/entsorgung_biotonne_offen.png",
-        "assets/sprites/entsorgung/entsorgung_garten_sack.png",
-        "assets/sprites/entsorgung/entsorgung_zerkleinern_icon.png"
+        "assets/sprites/entsorgung/entsorgung_biotonne_offen_final.png",
+        "assets/sprites/entsorgung/entsorgung_garten_sack_final.png",
+        "assets/sprites/entsorgung/entsorgung_zerkleinern_icon_final.png"
       ]
     },
     {
       "id": "entsorgung_biotonne_offen",
-      "file": "assets/sprites/entsorgung/entsorgung_biotonne_offen.png",
+      "file": "assets/sprites/entsorgung/entsorgung_biotonne_offen_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxfmtv3f003llc08ah8uq63r",
@@ -1329,7 +1329,7 @@
     },
     {
       "id": "entsorgung_garten_sack",
-      "file": "assets/sprites/entsorgung/entsorgung_garten_sack.png",
+      "file": "assets/sprites/entsorgung/entsorgung_garten_sack_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxfmtv3f003llc08ah8uq63r",
@@ -1345,7 +1345,7 @@
     },
     {
       "id": "entsorgung_zerkleinern_icon",
-      "file": "assets/sprites/entsorgung/entsorgung_zerkleinern_icon.png",
+      "file": "assets/sprites/entsorgung/entsorgung_zerkleinern_icon_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxfmtv3f003llc08ah8uq63r",
@@ -1376,7 +1376,7 @@
     },
     {
       "id": "ernte_trocknung_haengend",
-      "file": "assets/sprites/pflanzen/ernte_trocknung_haengend.png",
+      "file": "assets/sprites/pflanzen/ernte_trocknung_haengend_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxfwnwv70001k708f0q6vrx3",
@@ -1390,7 +1390,7 @@
     },
     {
       "id": "ernte_glas_leer",
-      "file": "assets/sprites/pflanzen/ernte_glas_leer.png",
+      "file": "assets/sprites/pflanzen/ernte_glas_leer_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxfwnwv70001k708f0q6vrx3",
@@ -1404,7 +1404,7 @@
     },
     {
       "id": "ernte_glas_voll",
-      "file": "assets/sprites/pflanzen/ernte_glas_voll.png",
+      "file": "assets/sprites/pflanzen/ernte_glas_voll_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxfwnwv70001k708f0q6vrx3",
@@ -1418,7 +1418,7 @@
     },
     {
       "id": "ernte_trockennetz_rahmen",
-      "file": "assets/sprites/pflanzen/ernte_trockennetz_rahmen.png",
+      "file": "assets/sprites/pflanzen/ernte_trockennetz_rahmen_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxfwnwv70001k708f0q6vrx3",
@@ -1432,24 +1432,24 @@
     },
     {
       "id": "plant_growth_vegetative_master_v1",
-      "file": "assets/source/generated/pflanzen/plant_growth_vegetative_master_v1.png",
+      "file": "assets/draft/pflanzen/altbestand/quellen/plant_growth_vegetative_master_v1_draft.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxg34q9w0033gw08wd0lfgdc",
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxg34q9w0033gw08wd0lfgdc",
-      "role": "source_sheet",
+      "role": "draft_plant_source_or_sprite",
       "transferStatus": "in_repo",
-      "notes": "New pot-free cannabis growth master with four increasing vegetative sizes. Actual rendered two-tone blue background removed with two measured keys; four equal panels cropped at explicit insets. Children pending visual QA.",
+      "notes": "New pot-free cannabis growth master with four increasing vegetative sizes. Actual rendered two-tone blue background removed with two measured keys; four equal panels cropped at explicit insets. Children pending visual QA. Altbestand des inkonsistenten Pflanzenzyklus; ausschließlich Draft-Archiv, nicht als Laufzeit- oder Größenreferenz verwenden.",
       "derivedFiles": [
-        "assets/sprites/pflanzen/pflanze_veg1_gesund.png",
-        "assets/sprites/pflanzen/pflanze_veg2_gesund.png",
-        "assets/sprites/pflanzen/pflanze_veg3_gesund.png",
-        "assets/sprites/pflanzen/pflanze_vorbluete_gesund.png"
+        "assets/draft/pflanzen/altbestand/sprites/pflanze_veg1_gesund_draft.png",
+        "assets/draft/pflanzen/altbestand/sprites/pflanze_veg2_gesund_draft.png",
+        "assets/draft/pflanzen/altbestand/sprites/pflanze_veg3_gesund_draft.png",
+        "assets/draft/pflanzen/altbestand/sprites/pflanze_vorbluete_gesund_draft.png"
       ],
-      "sourceFile": "assets/source/generated/pflanzen/plant_growth_vegetative_master_v1.png",
-      "processing": "background_removed_then_cropped_and_normalized"
+      "sourceFile": "assets/draft/pflanzen/altbestand/quellen/plant_growth_vegetative_master_v1_draft.png",
+      "processing": "archived_in_draft_pending_replacement"
     },
     {
       "id": "pflanze_veg1_gesund",
@@ -1460,7 +1460,7 @@
       "date": "2026-12-09",
       "sourceId": "plant_growth_vegetative_master_v1",
       "transferStatus": "in_repo",
-      "file": "assets/sprites/pflanzen/pflanze_veg1_gesund.png",
+      "file": "assets/draft/pflanzen/altbestand/sprites/pflanze_veg1_gesund_draft.png",
       "notes": "Extracted from master sheet plant_growth_vegetative_master_v1; pending visual QA."
     },
     {
@@ -1472,7 +1472,7 @@
       "date": "2026-12-09",
       "sourceId": "plant_growth_vegetative_master_v1",
       "transferStatus": "in_repo",
-      "file": "assets/sprites/pflanzen/pflanze_veg2_gesund.png",
+      "file": "assets/draft/pflanzen/altbestand/sprites/pflanze_veg2_gesund_draft.png",
       "notes": "Extracted from master sheet plant_growth_vegetative_master_v1; pending visual QA."
     },
     {
@@ -1484,7 +1484,7 @@
       "date": "2026-12-09",
       "sourceId": "plant_growth_vegetative_master_v1",
       "transferStatus": "in_repo",
-      "file": "assets/sprites/pflanzen/pflanze_veg3_gesund.png",
+      "file": "assets/draft/pflanzen/altbestand/sprites/pflanze_veg3_gesund_draft.png",
       "notes": "Extracted from master sheet plant_growth_vegetative_master_v1; pending visual QA."
     },
     {
@@ -1496,48 +1496,48 @@
       "date": "2026-12-09",
       "sourceId": "plant_growth_vegetative_master_v1",
       "transferStatus": "in_repo",
-      "file": "assets/sprites/pflanzen/pflanze_vorbluete_gesund.png",
+      "file": "assets/draft/pflanzen/altbestand/sprites/pflanze_vorbluete_gesund_draft.png",
       "notes": "Extracted from master sheet plant_growth_vegetative_master_v1; pending visual QA."
     },
     {
       "id": "plant_growth_early_master_v1",
-      "file": "assets/source/generated/pflanzen/plant_growth_early_master_v1.png",
-      "sourceFile": "assets/source/generated/pflanzen/plant_growth_early_master_v1.png",
+      "file": "assets/draft/pflanzen/altbestand/quellen/plant_growth_early_master_v1_draft.png",
+      "sourceFile": "assets/draft/pflanzen/altbestand/quellen/plant_growth_early_master_v1_draft.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxg3vt3i0003jt07e5wsz6sd",
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxg3vt3i0003jt07e5wsz6sd",
-      "role": "source_sheet",
+      "role": "draft_plant_source_or_sprite",
       "transferStatus": "in_repo",
-      "notes": "Pot-free plant stage master in the approved comic style. Two measured blue background keys configured; child sprites are draft until visual QA.",
+      "notes": "Pot-free plant stage master in the approved comic style. Two measured blue background keys configured; child sprites are draft until visual QA. Altbestand des inkonsistenten Pflanzenzyklus; ausschließlich Draft-Archiv, nicht als Laufzeit- oder Größenreferenz verwenden.",
       "derivedFiles": [
-        "assets/sprites/pflanzen/pflanze_samen_gesund.png",
-        "assets/sprites/pflanzen/pflanze_keimling_gesund.png",
-        "assets/sprites/pflanzen/pflanze_saemling_gesund.png"
+        "assets/draft/pflanzen/altbestand/sprites/pflanze_samen_gesund_draft.png",
+        "assets/draft/pflanzen/altbestand/sprites/pflanze_keimling_gesund_draft.png",
+        "assets/draft/pflanzen/altbestand/sprites/pflanze_saemling_gesund_draft.png"
       ],
-      "processing": "background_removed_then_cropped_and_normalized"
+      "processing": "archived_in_draft_pending_replacement"
     },
     {
       "id": "plant_growth_flowering_master_v1",
-      "file": "assets/source/generated/pflanzen/plant_growth_flowering_master_v1.png",
-      "sourceFile": "assets/source/generated/pflanzen/plant_growth_flowering_master_v1.png",
+      "file": "assets/draft/pflanzen/altbestand/quellen/plant_growth_flowering_master_v1_draft.png",
+      "sourceFile": "assets/draft/pflanzen/altbestand/quellen/plant_growth_flowering_master_v1_draft.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxg3wkct0005jt07hudct8cl",
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxg3wkct0005jt07hudct8cl",
-      "role": "source_sheet",
+      "role": "draft_plant_source_or_sprite",
       "transferStatus": "in_repo",
-      "notes": "Pot-free plant stage master in the approved comic style. Two measured blue background keys configured; child sprites are draft until visual QA.",
+      "notes": "Pot-free plant stage master in the approved comic style. Two measured blue background keys configured; child sprites are draft until visual QA. Altbestand des inkonsistenten Pflanzenzyklus; ausschließlich Draft-Archiv, nicht als Laufzeit- oder Größenreferenz verwenden.",
       "derivedFiles": [
-        "assets/sprites/pflanzen/pflanze_bluete1_gesund.png",
-        "assets/sprites/pflanzen/pflanze_bluete2_gesund.png",
-        "assets/sprites/pflanzen/pflanze_bluete3_gesund.png"
+        "assets/draft/pflanzen/altbestand/sprites/pflanze_bluete1_gesund_draft.png",
+        "assets/draft/pflanzen/altbestand/sprites/pflanze_bluete2_gesund_draft.png",
+        "assets/draft/pflanzen/altbestand/sprites/pflanze_bluete3_gesund_draft.png"
       ],
-      "processing": "background_removed_then_cropped_and_normalized"
+      "processing": "archived_in_draft_pending_replacement"
     },
     {
       "id": "pflanze_samen_gesund",
@@ -1548,7 +1548,7 @@
       "date": "2026-12-09",
       "sourceId": "plant_growth_early_master_v1",
       "transferStatus": "in_repo",
-      "file": "assets/sprites/pflanzen/pflanze_samen_gesund.png",
+      "file": "assets/draft/pflanzen/altbestand/sprites/pflanze_samen_gesund_draft.png",
       "notes": "Extracted from master sheet plant_growth_early_master_v1; pending visual QA."
     },
     {
@@ -1560,7 +1560,7 @@
       "date": "2026-12-09",
       "sourceId": "plant_growth_early_master_v1",
       "transferStatus": "in_repo",
-      "file": "assets/sprites/pflanzen/pflanze_keimling_gesund.png",
+      "file": "assets/draft/pflanzen/altbestand/sprites/pflanze_keimling_gesund_draft.png",
       "notes": "Extracted from master sheet plant_growth_early_master_v1; pending visual QA."
     },
     {
@@ -1572,7 +1572,7 @@
       "date": "2026-12-09",
       "sourceId": "plant_growth_early_master_v1",
       "transferStatus": "in_repo",
-      "file": "assets/sprites/pflanzen/pflanze_saemling_gesund.png",
+      "file": "assets/draft/pflanzen/altbestand/sprites/pflanze_saemling_gesund_draft.png",
       "notes": "Extracted from master sheet plant_growth_early_master_v1; pending visual QA."
     },
     {
@@ -1584,7 +1584,7 @@
       "date": "2026-12-09",
       "sourceId": "plant_growth_flowering_master_v1",
       "transferStatus": "in_repo",
-      "file": "assets/sprites/pflanzen/pflanze_bluete1_gesund.png",
+      "file": "assets/draft/pflanzen/altbestand/sprites/pflanze_bluete1_gesund_draft.png",
       "notes": "Extracted from master sheet plant_growth_flowering_master_v1; pending visual QA."
     },
     {
@@ -1596,7 +1596,7 @@
       "date": "2026-12-09",
       "sourceId": "plant_growth_flowering_master_v1",
       "transferStatus": "in_repo",
-      "file": "assets/sprites/pflanzen/pflanze_bluete2_gesund.png",
+      "file": "assets/draft/pflanzen/altbestand/sprites/pflanze_bluete2_gesund_draft.png",
       "notes": "Extracted from master sheet plant_growth_flowering_master_v1; pending visual QA."
     },
     {
@@ -1608,188 +1608,188 @@
       "date": "2026-12-09",
       "sourceId": "plant_growth_flowering_master_v1",
       "transferStatus": "in_repo",
-      "file": "assets/sprites/pflanzen/pflanze_bluete3_gesund.png",
+      "file": "assets/draft/pflanzen/altbestand/sprites/pflanze_bluete3_gesund_draft.png",
       "notes": "Extracted from master sheet plant_growth_flowering_master_v1; pending visual QA."
     },
     {
       "id": "pflanze_veg2_mangel",
-      "file": "assets/sprites/pflanzen/pflanze_veg2_mangel.png",
-      "sourceFile": "assets/source/generated/pflanzen/pflanze_veg2_mangel_refine_v1.png",
+      "file": "assets/draft/pflanzen/altbestand/sprites/pflanze_veg2_mangel_draft.png",
+      "sourceFile": "assets/draft/pflanzen/altbestand/quellen/pflanze_veg2_mangel_refine_v1_draft.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxg475d30007jt07x4xsyad1",
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxg475d30007jt07x4xsyad1",
-      "role": "sprite",
+      "role": "draft_plant_source_or_sprite",
       "transferStatus": "in_repo",
-      "notes": "Condition-only edit of approved pot-free veg2 reference: distinct lower-leaf interveinal chlorosis; same stem, branch layout, silhouette and camera. Background/alpha verification pending.",
-      "processing": "background_removed_then_cropped_and_normalized"
+      "notes": "Condition-only edit of approved pot-free veg2 reference: distinct lower-leaf interveinal chlorosis; same stem, branch layout, silhouette and camera. Background/alpha verification pending. Altbestand des inkonsistenten Pflanzenzyklus; ausschließlich Draft-Archiv, nicht als Laufzeit- oder Größenreferenz verwenden.",
+      "processing": "archived_in_draft_pending_replacement"
     },
     {
       "id": "pflanze_veg2_welk",
-      "file": "assets/sprites/pflanzen/pflanze_veg2_welk.png",
-      "sourceFile": "assets/source/generated/pflanzen/pflanze_veg2_welk_refine_v1.png",
+      "file": "assets/draft/pflanzen/altbestand/sprites/pflanze_veg2_welk_draft.png",
+      "sourceFile": "assets/draft/pflanzen/altbestand/quellen/pflanze_veg2_welk_refine_v1_draft.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxg4e7aq000fjt071lpetas5",
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxg4e7aq000fjt071lpetas5",
-      "role": "sprite",
+      "role": "draft_plant_source_or_sprite",
       "transferStatus": "in_repo",
-      "notes": "Condition-only edit of pot-free veg2 reference: visibly drooping green fan leaves with slack petioles; same stem and branch structure. Background processing uses a measured near-black key; alpha verification pending.",
-      "processing": "background_removed_then_cropped_and_normalized"
+      "notes": "Condition-only edit of pot-free veg2 reference: visibly drooping green fan leaves with slack petioles; same stem and branch structure. Background processing uses a measured near-black key; alpha verification pending. Altbestand des inkonsistenten Pflanzenzyklus; ausschließlich Draft-Archiv, nicht als Laufzeit- oder Größenreferenz verwenden.",
+      "processing": "archived_in_draft_pending_replacement"
     },
     {
       "id": "pflanze_veg2_ueberwaessert",
-      "file": "assets/sprites/pflanzen/pflanze_veg2_ueberwaessert.png",
-      "sourceFile": "assets/source/generated/pflanzen/pflanze_veg2_ueberwaessert_refine_v1.png",
+      "file": "assets/draft/pflanzen/altbestand/sprites/pflanze_veg2_ueberwaessert_draft.png",
+      "sourceFile": "assets/draft/pflanzen/altbestand/quellen/pflanze_veg2_ueberwaessert_refine_v1_draft.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxg4ejhp000hjt07iovzignu",
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxg4ejhp000hjt07iovzignu",
-      "role": "sprite",
+      "role": "draft_plant_source_or_sprite",
       "transferStatus": "in_repo",
-      "notes": "Condition-only edit of pot-free veg2 reference: heavy downward leaf sag with localized yellow-green lower leaf symptoms; same stem and branch structure. Background processing uses a measured near-black key; alpha verification pending.",
-      "processing": "background_removed_then_cropped_and_normalized"
+      "notes": "Condition-only edit of pot-free veg2 reference: heavy downward leaf sag with localized yellow-green lower leaf symptoms; same stem and branch structure. Background processing uses a measured near-black key; alpha verification pending. Altbestand des inkonsistenten Pflanzenzyklus; ausschließlich Draft-Archiv, nicht als Laufzeit- oder Größenreferenz verwenden.",
+      "processing": "archived_in_draft_pending_replacement"
     },
     {
       "id": "pflanze_veg2_brand",
-      "file": "assets/sprites/pflanzen/pflanze_veg2_brand.png",
-      "sourceFile": "assets/source/generated/pflanzen/pflanze_veg2_brand_refine_v1.png",
+      "file": "assets/draft/pflanzen/altbestand/sprites/pflanze_veg2_brand_draft.png",
+      "sourceFile": "assets/draft/pflanzen/altbestand/quellen/pflanze_veg2_brand_refine_v1_draft.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxg4j8yc000pjt07pjhjrtl4",
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxg4j8yc000pjt07pjhjrtl4",
-      "role": "sprite",
+      "role": "draft_plant_source_or_sprite",
       "transferStatus": "in_repo",
-      "notes": "Nutrient burn with tan-brown crispy leaflet tips. Refined replacement uses solid black background, not checkerboard. Background/alpha verification pending.",
-      "processing": "background_removed_then_cropped_and_normalized"
+      "notes": "Nutrient burn with tan-brown crispy leaflet tips. Refined replacement uses solid black background, not checkerboard. Background/alpha verification pending. Altbestand des inkonsistenten Pflanzenzyklus; ausschließlich Draft-Archiv, nicht als Laufzeit- oder Größenreferenz verwenden.",
+      "processing": "archived_in_draft_pending_replacement"
     },
     {
       "id": "pflanze_veg2_hitze",
-      "file": "assets/sprites/pflanzen/pflanze_veg2_hitze.png",
-      "sourceFile": "assets/source/generated/pflanzen/pflanze_veg2_hitze_refine_v1.png",
+      "file": "assets/draft/pflanzen/altbestand/sprites/pflanze_veg2_hitze_draft.png",
+      "sourceFile": "assets/draft/pflanzen/altbestand/quellen/pflanze_veg2_hitze_refine_v1_draft.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxg4f9u6000ljt073zhhp4vw",
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxg4f9u6000ljt073zhhp4vw",
-      "role": "sprite",
+      "role": "draft_plant_source_or_sprite",
       "transferStatus": "in_repo",
-      "notes": "Condition-only edit of pot-free veg2 reference: upward-cupped leaflets and raised edges; same stem and branch structure. Background processing uses a measured near-black key; alpha verification pending.",
-      "processing": "background_removed_then_cropped_and_normalized"
+      "notes": "Condition-only edit of pot-free veg2 reference: upward-cupped leaflets and raised edges; same stem and branch structure. Background processing uses a measured near-black key; alpha verification pending. Altbestand des inkonsistenten Pflanzenzyklus; ausschließlich Draft-Archiv, nicht als Laufzeit- oder Größenreferenz verwenden.",
+      "processing": "archived_in_draft_pending_replacement"
     },
     {
       "id": "pflanze_veg2_schimmel",
-      "file": "assets/sprites/pflanzen/pflanze_veg2_schimmel.png",
-      "sourceFile": "assets/source/generated/pflanzen/pflanze_veg2_schimmel_refine_v1.png",
+      "file": "assets/draft/pflanzen/altbestand/sprites/pflanze_veg2_schimmel_draft.png",
+      "sourceFile": "assets/draft/pflanzen/altbestand/quellen/pflanze_veg2_schimmel_refine_v1_draft.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxg4jkmr000rjt073j7icfpd",
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxg4jkmr000rjt073j7icfpd",
-      "role": "sprite",
+      "role": "draft_plant_source_or_sprite",
       "transferStatus": "in_repo",
-      "notes": "Localized grey-white powdery mildew on selected leaves. Refined replacement uses solid black background, not checkerboard. Background/alpha verification pending.",
-      "processing": "background_removed_then_cropped_and_normalized"
+      "notes": "Localized grey-white powdery mildew on selected leaves. Refined replacement uses solid black background, not checkerboard. Background/alpha verification pending. Altbestand des inkonsistenten Pflanzenzyklus; ausschließlich Draft-Archiv, nicht als Laufzeit- oder Größenreferenz verwenden.",
+      "processing": "archived_in_draft_pending_replacement"
     },
     {
       "id": "pflanze_bluete2_welk",
-      "file": "assets/sprites/pflanzen/pflanze_bluete2_welk.png",
-      "sourceFile": "assets/source/generated/pflanzen/pflanze_bluete2_welk_refine_v1.png",
+      "file": "assets/draft/pflanzen/altbestand/sprites/pflanze_bluete2_welk_draft.png",
+      "sourceFile": "assets/draft/pflanzen/altbestand/quellen/pflanze_bluete2_welk_refine_v1_draft.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxg4pupb000tjt07bhzghq3q",
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxg4pupb000tjt07bhzghq3q",
-      "role": "sprite",
+      "role": "draft_plant_source_or_sprite",
       "transferStatus": "in_repo",
-      "notes": "Condition-only edit of pot-free bluete2 reference: drooping fan leaves; individual colas, pistils and branch layout remain unchanged. Solid-black background requested; black-key/outline QA pending.",
-      "processing": "background_removed_then_cropped_and_normalized"
+      "notes": "Condition-only edit of pot-free bluete2 reference: drooping fan leaves; individual colas, pistils and branch layout remain unchanged. Solid-black background requested; black-key/outline QA pending. Altbestand des inkonsistenten Pflanzenzyklus; ausschließlich Draft-Archiv, nicht als Laufzeit- oder Größenreferenz verwenden.",
+      "processing": "archived_in_draft_pending_replacement"
     },
     {
       "id": "pflanze_bluete2_ueberwaessert",
-      "file": "assets/sprites/pflanzen/pflanze_bluete2_ueberwaessert.png",
-      "sourceFile": "assets/source/generated/pflanzen/pflanze_bluete2_ueberwaessert_refine_v1.png",
+      "file": "assets/draft/pflanzen/altbestand/sprites/pflanze_bluete2_ueberwaessert_draft.png",
+      "sourceFile": "assets/draft/pflanzen/altbestand/quellen/pflanze_bluete2_ueberwaessert_refine_v1_draft.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxg4q5er000vjt07e6fbtxrv",
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxg4q5er000vjt07e6fbtxrv",
-      "role": "sprite",
+      "role": "draft_plant_source_or_sprite",
       "transferStatus": "in_repo",
-      "notes": "Condition-only edit of pot-free bluete2 reference: heavy drooping lower/middle fan leaves; buds and pistils unchanged. Solid-black background requested; black-key/outline QA pending.",
-      "processing": "background_removed_then_cropped_and_normalized"
+      "notes": "Condition-only edit of pot-free bluete2 reference: heavy drooping lower/middle fan leaves; buds and pistils unchanged. Solid-black background requested; black-key/outline QA pending. Altbestand des inkonsistenten Pflanzenzyklus; ausschließlich Draft-Archiv, nicht als Laufzeit- oder Größenreferenz verwenden.",
+      "processing": "archived_in_draft_pending_replacement"
     },
     {
       "id": "pflanze_bluete2_mangel",
-      "file": "assets/sprites/pflanzen/pflanze_bluete2_mangel.png",
-      "sourceFile": "assets/source/generated/pflanzen/pflanze_bluete2_mangel_refine_v1.png",
+      "file": "assets/draft/pflanzen/altbestand/sprites/pflanze_bluete2_mangel_draft.png",
+      "sourceFile": "assets/draft/pflanzen/altbestand/quellen/pflanze_bluete2_mangel_refine_v1_draft.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxg4qeip000xjt07k79dtj24",
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxg4qeip000xjt07k79dtj24",
-      "role": "sprite",
+      "role": "draft_plant_source_or_sprite",
       "transferStatus": "in_repo",
-      "notes": "Condition-only edit of pot-free bluete2 reference: older lower leaves show interveinal yellowing; buds and pistils unchanged. Solid-black background requested; black-key/outline QA pending.",
-      "processing": "background_removed_then_cropped_and_normalized"
+      "notes": "Condition-only edit of pot-free bluete2 reference: older lower leaves show interveinal yellowing; buds and pistils unchanged. Solid-black background requested; black-key/outline QA pending. Altbestand des inkonsistenten Pflanzenzyklus; ausschließlich Draft-Archiv, nicht als Laufzeit- oder Größenreferenz verwenden.",
+      "processing": "archived_in_draft_pending_replacement"
     },
     {
       "id": "pflanze_bluete2_brand",
-      "file": "assets/sprites/pflanzen/pflanze_bluete2_brand.png",
-      "sourceFile": "assets/source/generated/pflanzen/pflanze_bluete2_brand_refine_v1.png",
+      "file": "assets/draft/pflanzen/altbestand/sprites/pflanze_bluete2_brand_draft.png",
+      "sourceFile": "assets/draft/pflanzen/altbestand/quellen/pflanze_bluete2_brand_refine_v1_draft.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxg4qnqh000zjt07qakmlw11",
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxg4qnqh000zjt07qakmlw11",
-      "role": "sprite",
+      "role": "draft_plant_source_or_sprite",
       "transferStatus": "in_repo",
-      "notes": "Condition-only edit of pot-free bluete2 reference: tan crispy leaflet tips and margins; buds and pistils unchanged. Solid-black background requested; black-key/outline QA pending.",
-      "processing": "background_removed_then_cropped_and_normalized"
+      "notes": "Condition-only edit of pot-free bluete2 reference: tan crispy leaflet tips and margins; buds and pistils unchanged. Solid-black background requested; black-key/outline QA pending. Altbestand des inkonsistenten Pflanzenzyklus; ausschließlich Draft-Archiv, nicht als Laufzeit- oder Größenreferenz verwenden.",
+      "processing": "archived_in_draft_pending_replacement"
     },
     {
       "id": "pflanze_bluete2_hitze",
-      "file": "assets/sprites/pflanzen/pflanze_bluete2_hitze.png",
-      "sourceFile": "assets/source/generated/pflanzen/pflanze_bluete2_hitze_refine_v1.png",
+      "file": "assets/draft/pflanzen/altbestand/sprites/pflanze_bluete2_hitze_draft.png",
+      "sourceFile": "assets/draft/pflanzen/altbestand/quellen/pflanze_bluete2_hitze_refine_v1_draft.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxg4qy5r0011jt07casy10fj",
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxg4qy5r0011jt07casy10fj",
-      "role": "sprite",
+      "role": "draft_plant_source_or_sprite",
       "transferStatus": "in_repo",
-      "notes": "Condition-only edit of pot-free bluete2 reference: upward-cupped leaflets; buds and pistils unchanged. Solid-black background requested; black-key/outline QA pending.",
-      "processing": "background_removed_then_cropped_and_normalized"
+      "notes": "Condition-only edit of pot-free bluete2 reference: upward-cupped leaflets; buds and pistils unchanged. Solid-black background requested; black-key/outline QA pending. Altbestand des inkonsistenten Pflanzenzyklus; ausschließlich Draft-Archiv, nicht als Laufzeit- oder Größenreferenz verwenden.",
+      "processing": "archived_in_draft_pending_replacement"
     },
     {
       "id": "pflanze_bluete2_schimmel",
-      "file": "assets/sprites/pflanzen/pflanze_bluete2_schimmel.png",
-      "sourceFile": "assets/source/generated/pflanzen/pflanze_bluete2_schimmel_refine_v1.png",
+      "file": "assets/draft/pflanzen/altbestand/sprites/pflanze_bluete2_schimmel_draft.png",
+      "sourceFile": "assets/draft/pflanzen/altbestand/quellen/pflanze_bluete2_schimmel_refine_v1_draft.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxg4r8hp0013jt07egssjbck",
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxg4r8hp0013jt07egssjbck",
-      "role": "sprite",
+      "role": "draft_plant_source_or_sprite",
       "transferStatus": "in_repo",
-      "notes": "Condition-only edit of pot-free bluete2 reference: localized grey-white fuzzy mold patches on selected colas; most buds remain clean. Solid-black background requested; black-key/outline QA pending.",
-      "processing": "background_removed_then_cropped_and_normalized"
+      "notes": "Condition-only edit of pot-free bluete2 reference: localized grey-white fuzzy mold patches on selected colas; most buds remain clean. Solid-black background requested; black-key/outline QA pending. Altbestand des inkonsistenten Pflanzenzyklus; ausschließlich Draft-Archiv, nicht als Laufzeit- oder Größenreferenz verwenden.",
+      "processing": "archived_in_draft_pending_replacement"
     },
     {
       "id": "plant_pots_ingame_master_v1",
@@ -1805,16 +1805,16 @@
       "transferStatus": "in_repo",
       "notes": "Four separate empty in-game pot layers: small/large black plastic and small/large breathable fabric. No plants or medium inside; independent compositing layers. Two measured blue background colors configured; crop/alpha QA pending.",
       "derivedFiles": [
-        "assets/sprites/pflanzen/pflanze_topf_kunststoff_klein.png",
-        "assets/sprites/pflanzen/pflanze_topf_kunststoff_gross.png",
-        "assets/sprites/pflanzen/pflanze_topf_stoff_klein.png",
-        "assets/sprites/pflanzen/pflanze_topf_stoff_gross.png"
+        "assets/sprites/pflanzen/pflanze_topf_kunststoff_klein_final.png",
+        "assets/sprites/pflanzen/pflanze_topf_kunststoff_gross_final.png",
+        "assets/sprites/pflanzen/pflanze_topf_stoff_klein_final.png",
+        "assets/sprites/pflanzen/pflanze_topf_stoff_gross_final.png"
       ],
       "processing": "background_removed_then_cropped_and_normalized"
     },
     {
       "id": "pflanze_topf_kunststoff_klein",
-      "file": "assets/sprites/pflanzen/pflanze_topf_kunststoff_klein.png",
+      "file": "assets/sprites/pflanzen/pflanze_topf_kunststoff_klein_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxg4sntg0015jt07hcj57qc6",
@@ -1827,7 +1827,7 @@
     },
     {
       "id": "pflanze_topf_kunststoff_gross",
-      "file": "assets/sprites/pflanzen/pflanze_topf_kunststoff_gross.png",
+      "file": "assets/sprites/pflanzen/pflanze_topf_kunststoff_gross_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxg4sntg0015jt07hcj57qc6",
@@ -1840,7 +1840,7 @@
     },
     {
       "id": "pflanze_topf_stoff_klein",
-      "file": "assets/sprites/pflanzen/pflanze_topf_stoff_klein.png",
+      "file": "assets/sprites/pflanzen/pflanze_topf_stoff_klein_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxg4sntg0015jt07hcj57qc6",
@@ -1853,7 +1853,7 @@
     },
     {
       "id": "pflanze_topf_stoff_gross",
-      "file": "assets/sprites/pflanzen/pflanze_topf_stoff_gross.png",
+      "file": "assets/sprites/pflanzen/pflanze_topf_stoff_gross_final.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxg4sntg0015jt07hcj57qc6",
@@ -1866,18 +1866,18 @@
     },
     {
       "id": "pflanze_erntereif_gesund",
-      "file": "assets/sprites/pflanzen/pflanze_erntereif_gesund.png",
-      "sourceFile": "assets/source/generated/pflanzen/pflanze_erntereif_gesund_refine_v1.png",
+      "file": "assets/draft/pflanzen/altbestand/sprites/pflanze_erntereif_gesund_draft.png",
+      "sourceFile": "assets/draft/pflanzen/altbestand/quellen/pflanze_erntereif_gesund_refine_v1_draft.png",
       "phase": "MVP",
       "status": "draft",
       "promptId": "cmxg4x1540019jt07z3dr87n9",
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxg4x1540019jt07z3dr87n9",
-      "role": "sprite",
+      "role": "draft_plant_source_or_sprite",
       "transferStatus": "in_repo",
-      "notes": "Harvest-ready edit of the pot-free late-flowering reference: swollen mature colas with cream pistils and restrained amber tips; main/side stems remain visible. Black-key/outline QA pending.",
-      "processing": "background_removed_then_cropped_and_normalized"
+      "notes": "Harvest-ready edit of the pot-free late-flowering reference: swollen mature colas with cream pistils and restrained amber tips; main/side stems remain visible. Black-key/outline QA pending. Altbestand des inkonsistenten Pflanzenzyklus; ausschließlich Draft-Archiv, nicht als Laufzeit- oder Größenreferenz verwenden.",
+      "processing": "archived_in_draft_pending_replacement"
     },
     {
       "id": "topf_kunststoff_klein_medien_master_v1",
@@ -1893,10 +1893,10 @@
       "transferStatus": "in_repo",
       "notes": "2x2 Master-Sheet für plastic small: fertige Topf-mit-Medium-Sprites (Erde, Kokos, Tonkugeln, Perlit-Erde); Hintergrundentfernung und Einzelzuschnitt per GitHub Actions. Sichtprüfung offen.",
       "derivedFiles": [
-        "assets/sprites/pflanzen/pflanze_topf_kunststoff_klein_erde.png",
-        "assets/sprites/pflanzen/pflanze_topf_kunststoff_klein_kokos.png",
-        "assets/sprites/pflanzen/pflanze_topf_kunststoff_klein_tonkugeln.png",
-        "assets/sprites/pflanzen/pflanze_topf_kunststoff_klein_perlit_erde.png"
+        "assets/sprites/pflanzen/pflanze_topf_kunststoff_klein_erde_final.png",
+        "assets/sprites/pflanzen/pflanze_topf_kunststoff_klein_kokos_final.png",
+        "assets/sprites/pflanzen/pflanze_topf_kunststoff_klein_tonkugeln_final.png",
+        "assets/sprites/pflanzen/pflanze_topf_kunststoff_klein_perlit_erde_final.png"
       ],
       "processing": "background_removed_then_cropped_and_normalized"
     },
@@ -1914,10 +1914,10 @@
       "transferStatus": "in_repo",
       "notes": "2x2 Master-Sheet für plastic large: fertige Topf-mit-Medium-Sprites (Erde, Kokos, Tonkugeln, Perlit-Erde); Hintergrundentfernung und Einzelzuschnitt per GitHub Actions. Sichtprüfung offen.",
       "derivedFiles": [
-        "assets/sprites/pflanzen/pflanze_topf_kunststoff_gross_erde.png",
-        "assets/sprites/pflanzen/pflanze_topf_kunststoff_gross_kokos.png",
-        "assets/sprites/pflanzen/pflanze_topf_kunststoff_gross_tonkugeln.png",
-        "assets/sprites/pflanzen/pflanze_topf_kunststoff_gross_perlit_erde.png"
+        "assets/sprites/pflanzen/pflanze_topf_kunststoff_gross_erde_final.png",
+        "assets/sprites/pflanzen/pflanze_topf_kunststoff_gross_kokos_final.png",
+        "assets/sprites/pflanzen/pflanze_topf_kunststoff_gross_tonkugeln_final.png",
+        "assets/sprites/pflanzen/pflanze_topf_kunststoff_gross_perlit_erde_final.png"
       ],
       "processing": "background_removed_then_cropped_and_normalized"
     },
@@ -1935,10 +1935,10 @@
       "transferStatus": "in_repo",
       "notes": "2x2 Master-Sheet für fabric small: fertige Topf-mit-Medium-Sprites (Erde, Kokos, Tonkugeln, Perlit-Erde); Hintergrundentfernung und Einzelzuschnitt per GitHub Actions. Sichtprüfung offen.",
       "derivedFiles": [
-        "assets/sprites/pflanzen/pflanze_topf_stoff_klein_erde.png",
-        "assets/sprites/pflanzen/pflanze_topf_stoff_klein_kokos.png",
-        "assets/sprites/pflanzen/pflanze_topf_stoff_klein_tonkugeln.png",
-        "assets/sprites/pflanzen/pflanze_topf_stoff_klein_perlit_erde.png"
+        "assets/sprites/pflanzen/pflanze_topf_stoff_klein_erde_final.png",
+        "assets/sprites/pflanzen/pflanze_topf_stoff_klein_kokos_final.png",
+        "assets/sprites/pflanzen/pflanze_topf_stoff_klein_tonkugeln_final.png",
+        "assets/sprites/pflanzen/pflanze_topf_stoff_klein_perlit_erde_final.png"
       ],
       "processing": "background_removed_then_cropped_and_normalized"
     },
@@ -1956,10 +1956,10 @@
       "transferStatus": "in_repo",
       "notes": "2x2 Master-Sheet für fabric large: fertige Topf-mit-Medium-Sprites (Erde, Kokos, Tonkugeln, Perlit-Erde); Hintergrundentfernung und Einzelzuschnitt per GitHub Actions. Sichtprüfung offen.",
       "derivedFiles": [
-        "assets/sprites/pflanzen/pflanze_topf_stoff_gross_erde.png",
-        "assets/sprites/pflanzen/pflanze_topf_stoff_gross_kokos.png",
-        "assets/sprites/pflanzen/pflanze_topf_stoff_gross_tonkugeln.png",
-        "assets/sprites/pflanzen/pflanze_topf_stoff_gross_perlit_erde.png"
+        "assets/sprites/pflanzen/pflanze_topf_stoff_gross_erde_final.png",
+        "assets/sprites/pflanzen/pflanze_topf_stoff_gross_kokos_final.png",
+        "assets/sprites/pflanzen/pflanze_topf_stoff_gross_tonkugeln_final.png",
+        "assets/sprites/pflanzen/pflanze_topf_stoff_gross_perlit_erde_final.png"
       ],
       "processing": "background_removed_then_cropped_and_normalized"
     },
@@ -1972,7 +1972,7 @@
       "date": "2026-12-09",
       "sourceId": "topf_kunststoff_klein_medien_master_v1",
       "transferStatus": "in_repo",
-      "file": "assets/sprites/pflanzen/pflanze_topf_kunststoff_klein_erde.png",
+      "file": "assets/sprites/pflanzen/pflanze_topf_kunststoff_klein_erde_final.png",
       "notes": "Extracted from master sheet topf_kunststoff_klein_medien_master_v1; pending visual QA.",
       "sourceFile": "assets/source/generated/pflanzen/topf_kunststoff_klein_medien_master_v1.png",
       "role": "sprite",
@@ -1987,7 +1987,7 @@
       "date": "2026-12-09",
       "sourceId": "topf_kunststoff_klein_medien_master_v1",
       "transferStatus": "in_repo",
-      "file": "assets/sprites/pflanzen/pflanze_topf_kunststoff_klein_kokos.png",
+      "file": "assets/sprites/pflanzen/pflanze_topf_kunststoff_klein_kokos_final.png",
       "notes": "Extracted from master sheet topf_kunststoff_klein_medien_master_v1; pending visual QA.",
       "sourceFile": "assets/source/generated/pflanzen/topf_kunststoff_klein_medien_master_v1.png",
       "role": "sprite",
@@ -2002,7 +2002,7 @@
       "date": "2026-12-09",
       "sourceId": "topf_kunststoff_klein_medien_master_v1",
       "transferStatus": "in_repo",
-      "file": "assets/sprites/pflanzen/pflanze_topf_kunststoff_klein_tonkugeln.png",
+      "file": "assets/sprites/pflanzen/pflanze_topf_kunststoff_klein_tonkugeln_final.png",
       "notes": "Extracted from master sheet topf_kunststoff_klein_medien_master_v1; pending visual QA.",
       "sourceFile": "assets/source/generated/pflanzen/topf_kunststoff_klein_medien_master_v1.png",
       "role": "sprite",
@@ -2017,7 +2017,7 @@
       "date": "2026-12-09",
       "sourceId": "topf_kunststoff_klein_medien_master_v1",
       "transferStatus": "in_repo",
-      "file": "assets/sprites/pflanzen/pflanze_topf_kunststoff_klein_perlit_erde.png",
+      "file": "assets/sprites/pflanzen/pflanze_topf_kunststoff_klein_perlit_erde_final.png",
       "notes": "Extracted from master sheet topf_kunststoff_klein_medien_master_v1; pending visual QA.",
       "sourceFile": "assets/source/generated/pflanzen/topf_kunststoff_klein_medien_master_v1.png",
       "role": "sprite",
@@ -2032,7 +2032,7 @@
       "date": "2026-12-09",
       "sourceId": "topf_kunststoff_gross_medien_master_v1",
       "transferStatus": "in_repo",
-      "file": "assets/sprites/pflanzen/pflanze_topf_kunststoff_gross_erde.png",
+      "file": "assets/sprites/pflanzen/pflanze_topf_kunststoff_gross_erde_final.png",
       "notes": "Extracted from master sheet topf_kunststoff_gross_medien_master_v1; pending visual QA.",
       "sourceFile": "assets/source/generated/pflanzen/topf_kunststoff_gross_medien_master_v1.png",
       "role": "sprite",
@@ -2047,7 +2047,7 @@
       "date": "2026-12-09",
       "sourceId": "topf_kunststoff_gross_medien_master_v1",
       "transferStatus": "in_repo",
-      "file": "assets/sprites/pflanzen/pflanze_topf_kunststoff_gross_kokos.png",
+      "file": "assets/sprites/pflanzen/pflanze_topf_kunststoff_gross_kokos_final.png",
       "notes": "Extracted from master sheet topf_kunststoff_gross_medien_master_v1; pending visual QA.",
       "sourceFile": "assets/source/generated/pflanzen/topf_kunststoff_gross_medien_master_v1.png",
       "role": "sprite",
@@ -2062,7 +2062,7 @@
       "date": "2026-12-09",
       "sourceId": "topf_kunststoff_gross_medien_master_v1",
       "transferStatus": "in_repo",
-      "file": "assets/sprites/pflanzen/pflanze_topf_kunststoff_gross_tonkugeln.png",
+      "file": "assets/sprites/pflanzen/pflanze_topf_kunststoff_gross_tonkugeln_final.png",
       "notes": "Extracted from master sheet topf_kunststoff_gross_medien_master_v1; pending visual QA.",
       "sourceFile": "assets/source/generated/pflanzen/topf_kunststoff_gross_medien_master_v1.png",
       "role": "sprite",
@@ -2077,7 +2077,7 @@
       "date": "2026-12-09",
       "sourceId": "topf_kunststoff_gross_medien_master_v1",
       "transferStatus": "in_repo",
-      "file": "assets/sprites/pflanzen/pflanze_topf_kunststoff_gross_perlit_erde.png",
+      "file": "assets/sprites/pflanzen/pflanze_topf_kunststoff_gross_perlit_erde_final.png",
       "notes": "Extracted from master sheet topf_kunststoff_gross_medien_master_v1; pending visual QA.",
       "sourceFile": "assets/source/generated/pflanzen/topf_kunststoff_gross_medien_master_v1.png",
       "role": "sprite",
@@ -2092,7 +2092,7 @@
       "date": "2026-12-09",
       "sourceId": "topf_stoff_klein_medien_master_v1",
       "transferStatus": "in_repo",
-      "file": "assets/sprites/pflanzen/pflanze_topf_stoff_klein_erde.png",
+      "file": "assets/sprites/pflanzen/pflanze_topf_stoff_klein_erde_final.png",
       "notes": "Extracted from master sheet topf_stoff_klein_medien_master_v1; pending visual QA.",
       "sourceFile": "assets/source/generated/pflanzen/topf_stoff_klein_medien_master_v1.png",
       "role": "sprite",
@@ -2107,7 +2107,7 @@
       "date": "2026-12-09",
       "sourceId": "topf_stoff_klein_medien_master_v1",
       "transferStatus": "in_repo",
-      "file": "assets/sprites/pflanzen/pflanze_topf_stoff_klein_kokos.png",
+      "file": "assets/sprites/pflanzen/pflanze_topf_stoff_klein_kokos_final.png",
       "notes": "Extracted from master sheet topf_stoff_klein_medien_master_v1; pending visual QA.",
       "sourceFile": "assets/source/generated/pflanzen/topf_stoff_klein_medien_master_v1.png",
       "role": "sprite",
@@ -2122,7 +2122,7 @@
       "date": "2026-12-09",
       "sourceId": "topf_stoff_klein_medien_master_v1",
       "transferStatus": "in_repo",
-      "file": "assets/sprites/pflanzen/pflanze_topf_stoff_klein_tonkugeln.png",
+      "file": "assets/sprites/pflanzen/pflanze_topf_stoff_klein_tonkugeln_final.png",
       "notes": "Extracted from master sheet topf_stoff_klein_medien_master_v1; pending visual QA.",
       "sourceFile": "assets/source/generated/pflanzen/topf_stoff_klein_medien_master_v1.png",
       "role": "sprite",
@@ -2137,7 +2137,7 @@
       "date": "2026-12-09",
       "sourceId": "topf_stoff_klein_medien_master_v1",
       "transferStatus": "in_repo",
-      "file": "assets/sprites/pflanzen/pflanze_topf_stoff_klein_perlit_erde.png",
+      "file": "assets/sprites/pflanzen/pflanze_topf_stoff_klein_perlit_erde_final.png",
       "notes": "Extracted from master sheet topf_stoff_klein_medien_master_v1; pending visual QA.",
       "sourceFile": "assets/source/generated/pflanzen/topf_stoff_klein_medien_master_v1.png",
       "role": "sprite",
@@ -2152,7 +2152,7 @@
       "date": "2026-12-09",
       "sourceId": "topf_stoff_gross_medien_master_v1",
       "transferStatus": "in_repo",
-      "file": "assets/sprites/pflanzen/pflanze_topf_stoff_gross_erde.png",
+      "file": "assets/sprites/pflanzen/pflanze_topf_stoff_gross_erde_final.png",
       "notes": "Extracted from master sheet topf_stoff_gross_medien_master_v1; pending visual QA.",
       "sourceFile": "assets/source/generated/pflanzen/topf_stoff_gross_medien_master_v1.png",
       "role": "sprite",
@@ -2167,7 +2167,7 @@
       "date": "2026-12-09",
       "sourceId": "topf_stoff_gross_medien_master_v1",
       "transferStatus": "in_repo",
-      "file": "assets/sprites/pflanzen/pflanze_topf_stoff_gross_kokos.png",
+      "file": "assets/sprites/pflanzen/pflanze_topf_stoff_gross_kokos_final.png",
       "notes": "Extracted from master sheet topf_stoff_gross_medien_master_v1; pending visual QA.",
       "sourceFile": "assets/source/generated/pflanzen/topf_stoff_gross_medien_master_v1.png",
       "role": "sprite",
@@ -2182,7 +2182,7 @@
       "date": "2026-12-09",
       "sourceId": "topf_stoff_gross_medien_master_v1",
       "transferStatus": "in_repo",
-      "file": "assets/sprites/pflanzen/pflanze_topf_stoff_gross_tonkugeln.png",
+      "file": "assets/sprites/pflanzen/pflanze_topf_stoff_gross_tonkugeln_final.png",
       "notes": "Extracted from master sheet topf_stoff_gross_medien_master_v1; pending visual QA.",
       "sourceFile": "assets/source/generated/pflanzen/topf_stoff_gross_medien_master_v1.png",
       "role": "sprite",
@@ -2197,7 +2197,7 @@
       "date": "2026-12-09",
       "sourceId": "topf_stoff_gross_perlit_erde_single_v1",
       "transferStatus": "in_repo",
-      "file": "assets/sprites/pflanzen/pflanze_topf_stoff_gross_perlit_erde.png",
+      "file": "assets/sprites/pflanzen/pflanze_topf_stoff_gross_perlit_erde_final.png",
       "notes": "Single-image replacement of the large fabric pot with perlite-soil; white granules restricted to the inner medium, outer fabric kept clean. Draft pending visual QA.",
       "sourceFile": "assets/source/generated/pflanzen/topf_stoff_gross_perlit_erde_single_v1.png",
       "role": "sprite",
@@ -2217,6 +2217,162 @@
       "role": "source_single",
       "transferStatus": "pending",
       "notes": "Replacement master for the single large fabric pot with perlite soil. Replaces the flawed bottom-right source cell where granules spilled onto the fabric exterior. Draft pending visual QA."
+    },
+    {
+      "id": "legacy_icon_coins",
+      "file": "assets/draft/legacy/icon_coins_draft.png",
+      "phase": "MVP",
+      "status": "draft",
+      "source": "legacy_archive",
+      "date": "2026-12-09",
+      "transferStatus": "in_repo",
+      "role": "draft_legacy_source",
+      "sourceFile": "assets/draft/legacy/icon_coins_draft.png",
+      "processing": "archived_opaque_legacy_source",
+      "notes": "Veraltetes Icon mit eingebranntem opakem Hintergrund; durch freigestelltes ui_icon-Asset ersetzt. Nur zur Nachvollziehbarkeit im Draft-Archiv."
+    },
+    {
+      "id": "legacy_icon_gesundheit",
+      "file": "assets/draft/legacy/icon_gesundheit_draft.png",
+      "phase": "MVP",
+      "status": "draft",
+      "source": "legacy_archive",
+      "date": "2026-12-09",
+      "transferStatus": "in_repo",
+      "role": "draft_legacy_source",
+      "sourceFile": "assets/draft/legacy/icon_gesundheit_draft.png",
+      "processing": "archived_opaque_legacy_source",
+      "notes": "Veraltetes Icon mit eingebranntem opakem Hintergrund; durch freigestelltes ui_icon-Asset ersetzt. Nur zur Nachvollziehbarkeit im Draft-Archiv."
+    },
+    {
+      "id": "legacy_icon_licht",
+      "file": "assets/draft/legacy/icon_licht_draft.png",
+      "phase": "MVP",
+      "status": "draft",
+      "source": "legacy_archive",
+      "date": "2026-12-09",
+      "transferStatus": "in_repo",
+      "role": "draft_legacy_source",
+      "sourceFile": "assets/draft/legacy/icon_licht_draft.png",
+      "processing": "archived_opaque_legacy_source",
+      "notes": "Veraltetes Icon mit eingebranntem opakem Hintergrund; durch freigestelltes ui_icon-Asset ersetzt. Nur zur Nachvollziehbarkeit im Draft-Archiv."
+    },
+    {
+      "id": "legacy_icon_luftfeuchte",
+      "file": "assets/draft/legacy/icon_luftfeuchte_draft.png",
+      "phase": "MVP",
+      "status": "draft",
+      "source": "legacy_archive",
+      "date": "2026-12-09",
+      "transferStatus": "in_repo",
+      "role": "draft_legacy_source",
+      "sourceFile": "assets/draft/legacy/icon_luftfeuchte_draft.png",
+      "processing": "archived_opaque_legacy_source",
+      "notes": "Veraltetes Icon mit eingebranntem opakem Hintergrund; durch freigestelltes ui_icon-Asset ersetzt. Nur zur Nachvollziehbarkeit im Draft-Archiv."
+    },
+    {
+      "id": "legacy_icon_naehrstoffe",
+      "file": "assets/draft/legacy/icon_naehrstoffe_draft.png",
+      "phase": "MVP",
+      "status": "draft",
+      "source": "legacy_archive",
+      "date": "2026-12-09",
+      "transferStatus": "in_repo",
+      "role": "draft_legacy_source",
+      "sourceFile": "assets/draft/legacy/icon_naehrstoffe_draft.png",
+      "processing": "archived_opaque_legacy_source",
+      "notes": "Veraltetes Icon mit eingebranntem opakem Hintergrund; durch freigestelltes ui_icon-Asset ersetzt. Nur zur Nachvollziehbarkeit im Draft-Archiv."
+    },
+    {
+      "id": "legacy_icon_pruefung",
+      "file": "assets/draft/legacy/icon_pruefung_draft.png",
+      "phase": "MVP",
+      "status": "draft",
+      "source": "legacy_archive",
+      "date": "2026-12-09",
+      "transferStatus": "in_repo",
+      "role": "draft_legacy_source",
+      "sourceFile": "assets/draft/legacy/icon_pruefung_draft.png",
+      "processing": "archived_opaque_legacy_source",
+      "notes": "Veraltetes Icon mit eingebranntem opakem Hintergrund; durch freigestelltes ui_icon-Asset ersetzt. Nur zur Nachvollziehbarkeit im Draft-Archiv."
+    },
+    {
+      "id": "legacy_icon_stern_leer",
+      "file": "assets/draft/legacy/icon_stern_leer_draft.png",
+      "phase": "MVP",
+      "status": "draft",
+      "source": "legacy_archive",
+      "date": "2026-12-09",
+      "transferStatus": "in_repo",
+      "role": "draft_legacy_source",
+      "sourceFile": "assets/draft/legacy/icon_stern_leer_draft.png",
+      "processing": "archived_opaque_legacy_source",
+      "notes": "Veraltetes Icon mit eingebranntem opakem Hintergrund; durch freigestelltes ui_icon-Asset ersetzt. Nur zur Nachvollziehbarkeit im Draft-Archiv."
+    },
+    {
+      "id": "legacy_icon_stern_voll",
+      "file": "assets/draft/legacy/icon_stern_voll_draft.png",
+      "phase": "MVP",
+      "status": "draft",
+      "source": "legacy_archive",
+      "date": "2026-12-09",
+      "transferStatus": "in_repo",
+      "role": "draft_legacy_source",
+      "sourceFile": "assets/draft/legacy/icon_stern_voll_draft.png",
+      "processing": "archived_opaque_legacy_source",
+      "notes": "Veraltetes Icon mit eingebranntem opakem Hintergrund; durch freigestelltes ui_icon-Asset ersetzt. Nur zur Nachvollziehbarkeit im Draft-Archiv."
+    },
+    {
+      "id": "legacy_icon_stress",
+      "file": "assets/draft/legacy/icon_stress_draft.png",
+      "phase": "MVP",
+      "status": "draft",
+      "source": "legacy_archive",
+      "date": "2026-12-09",
+      "transferStatus": "in_repo",
+      "role": "draft_legacy_source",
+      "sourceFile": "assets/draft/legacy/icon_stress_draft.png",
+      "processing": "archived_opaque_legacy_source",
+      "notes": "Veraltetes Icon mit eingebranntem opakem Hintergrund; durch freigestelltes ui_icon-Asset ersetzt. Nur zur Nachvollziehbarkeit im Draft-Archiv."
+    },
+    {
+      "id": "legacy_icon_tagebuch",
+      "file": "assets/draft/legacy/icon_tagebuch_draft.png",
+      "phase": "MVP",
+      "status": "draft",
+      "source": "legacy_archive",
+      "date": "2026-12-09",
+      "transferStatus": "in_repo",
+      "role": "draft_legacy_source",
+      "sourceFile": "assets/draft/legacy/icon_tagebuch_draft.png",
+      "processing": "archived_opaque_legacy_source",
+      "notes": "Veraltetes Icon mit eingebranntem opakem Hintergrund; durch freigestelltes ui_icon-Asset ersetzt. Nur zur Nachvollziehbarkeit im Draft-Archiv."
+    },
+    {
+      "id": "legacy_icon_temperatur",
+      "file": "assets/draft/legacy/icon_temperatur_draft.png",
+      "phase": "MVP",
+      "status": "draft",
+      "source": "legacy_archive",
+      "date": "2026-12-09",
+      "transferStatus": "in_repo",
+      "role": "draft_legacy_source",
+      "sourceFile": "assets/draft/legacy/icon_temperatur_draft.png",
+      "processing": "archived_opaque_legacy_source",
+      "notes": "Veraltetes Icon mit eingebranntem opakem Hintergrund; durch freigestelltes ui_icon-Asset ersetzt. Nur zur Nachvollziehbarkeit im Draft-Archiv."
+    },
+    {
+      "id": "legacy_icon_wasser",
+      "file": "assets/draft/legacy/icon_wasser_draft.png",
+      "phase": "MVP",
+      "status": "draft",
+      "source": "legacy_archive",
+      "date": "2026-12-09",
+      "transferStatus": "in_repo",
+      "role": "draft_legacy_source",
+      "sourceFile": "assets/draft/legacy/icon_wasser_draft.png",
+      "processing": "archived_opaque_legacy_source",
+      "notes": "Veraltetes Icon mit eingebranntem opakem Hintergrund; durch freigestelltes ui_icon-Asset ersetzt. Nur zur Nachvollziehbarkeit im Draft-Archiv."
     }
   ],
   "rejected": [

@@ -6,11 +6,13 @@ Stand: 09.12.2026. Diese Konvention gilt für alle neuen Pflanzen-, Stecklings-,
 
 - Dateinamen bestehen aus kleingeschriebenen ASCII-Begriffen, getrennt durch Unterstriche; Umlaute werden transliteriert (`ae`, `oe`, `ue`, `ss`).
 - PNG-Dateinamen enthalten mindestens drei semantische Bestandteile und erfüllen damit den Projekt-Guardrail.
+- Jedes einzelne freigestellte Laufzeit-Asset endet verbindlich auf _final.png. Das Suffix bedeutet: genau ein Motiv, echter Alpha-Hintergrund, keine eingebrannte Checkerboard-Fläche und kein äußerer Schlagschatten. Es ersetzt nicht die separate visuelle Freigabe im Manifest.
+- Nicht freigegebene oder fehlerhafte Generierungen werden mit _draft.png in assets/draft/ archiviert und niemals als Laufzeit-Asset referenziert.
 - Keine wechselnden Sprachmischungen, Abkürzungen wie `veg1` oder unklare Variantenbezeichnungen wie `refine_v1` in Laufzeitnamen.
 - Die Wachstumsnummer ist eine feste Sortiernummer im Lebenszyklus und wird nicht bei jedem neuen Export neu vergeben.
 - `gesund` kennzeichnet nur den symptomfreien Basiszustand. Zustände stehen immer am Ende des Namens.
 - Versionsnummern gehören ausschließlich an Quell-Master (`_master_v02`), niemals an Laufzeit-Sprites.
-- Quellen und Laufzeit-Sprites liegen strikt getrennt. Nur freigestellte 512×512-RGBA-Dateien gelangen in `assets/sprites/`.
+- Quellen und Laufzeit-Sprites liegen strikt getrennt. Pflanzenkörper und große Props nutzen 512×512 RGBA; Equipment und UI-Icons nutzen ihre festgelegten 256×256 RGBA-Canvases. Alle finalen Einzelmotive haben transparente Außenbereiche.
 - Dateien werden erst dann in die aktiven Ordner übernommen, wenn Kontur, Transparenz, Maßstab und Schattenfreiheit visuell geprüft und die GitHub-Action erfolgreich war.
 
 ## Ziel-Ordnerstruktur
@@ -43,18 +45,18 @@ Alle Stufen zeigen dieselbe Pflanzenidentität mit gemeinsamem Basispunkt und gl
 
 | Reihenfolge | Phase | Laufzeit-Dateiname |
 |---:|---|---|
-| 00 | Samen | `pflanze_00_samen_gesund.png` |
-| 01 | Keimung | `pflanze_01_keimung_gesund.png` |
-| 02 | Keimling | `pflanze_02_keimling_gesund.png` |
-| 03 | Jungpflanze | `pflanze_03_jungpflanze_gesund.png` |
-| 04 | Vegetation früh | `pflanze_04_vegetativ_frueh_gesund.png` |
-| 05 | Vegetation mittel | `pflanze_05_vegetativ_mittel_gesund.png` |
-| 06 | Vegetation spät | `pflanze_06_vegetativ_spaet_gesund.png` |
-| 07 | Vorblüte | `pflanze_07_vorbluete_gesund.png` |
-| 08 | Blüte früh | `pflanze_08_bluete_frueh_gesund.png` |
-| 09 | Blüte mittel | `pflanze_09_bluete_mittel_gesund.png` |
-| 10 | Blüte spät | `pflanze_10_bluete_spaet_gesund.png` |
-| 11 | Erntereif | `pflanze_11_erntereif_gesund.png` |
+| 00 | Samen | `pflanze_00_samen_gesund_final.png` |
+| 01 | Keimung | `pflanze_01_keimung_gesund_final.png` |
+| 02 | Keimling | `pflanze_02_keimling_gesund_final.png` |
+| 03 | Jungpflanze | `pflanze_03_jungpflanze_gesund_final.png` |
+| 04 | Vegetation früh | `pflanze_04_vegetativ_frueh_gesund_final.png` |
+| 05 | Vegetation mittel | `pflanze_05_vegetativ_mittel_gesund_final.png` |
+| 06 | Vegetation spät | `pflanze_06_vegetativ_spaet_gesund_final.png` |
+| 07 | Vorblüte | `pflanze_07_vorbluete_gesund_final.png` |
+| 08 | Blüte früh | `pflanze_08_bluete_frueh_gesund_final.png` |
+| 09 | Blüte mittel | `pflanze_09_bluete_mittel_gesund_final.png` |
+| 10 | Blüte spät | `pflanze_10_bluete_spaet_gesund_final.png` |
+| 11 | Erntereif | `pflanze_11_erntereif_gesund_final.png` |
 
 Pfad aller Basisphasen: `assets/sprites/pflanzen/wachstum/`. Die korrespondierenden Master-Dateien liegen in `assets/source/generated/pflanzen/wachstum/`, zum Beispiel `pflanzen_wachstum_master_v02.png`.
 
@@ -64,9 +66,9 @@ Der Stecklingsweg ergänzt nur die frühen Phasen und mündet anschließend in d
 
 | Reihenfolge | Stecklingszustand | Laufzeit-Dateiname |
 |---:|---|---|
-| 00 | Frisch geschnittener Steckling | `pflanze_steckling_00_frisch_geschnitten.png` |
-| 01 | Steckling in Bewurzelung | `pflanze_steckling_01_in_bewurzelung.png` |
-| 02 | Bewurzelter Steckling | `pflanze_steckling_02_bewurzelt.png` |
+| 00 | Frisch geschnittener Steckling | `pflanze_steckling_00_frisch_geschnitten_final.png` |
+| 01 | Steckling in Bewurzelung | `pflanze_steckling_01_in_bewurzelung_final.png` |
+| 02 | Bewurzelter Steckling | `pflanze_steckling_02_bewurzelt_final.png` |
 
 Pfad: `assets/sprites/pflanzen/stecklinge/`; Quell-Master: `assets/source/generated/pflanzen/stecklinge/pflanzen_stecklinge_master_v01.png`.
 
@@ -77,9 +79,9 @@ Zustandsbilder erhalten den gesunden Referenzkörper exakt in Kamera, Größe, P
 `pflanze_<stufennummer>_<phase>_<zustand>.png`
 
 Beispiele:
-- `pflanze_05_vegetativ_mittel_welk.png`
+- `pflanze_05_vegetativ_mittel_welk_final.png`
 - `pflanze_05_vegetativ_mittel_mangel.png`
-- `pflanze_09_bluete_mittel_schimmel.png`
+- `pflanze_09_bluete_mittel_schimmel_final.png`
 
 Vegetative Zustände liegen in `assets/sprites/pflanzen/zustaende/vegetativ/`, Blütezustände in `assets/sprites/pflanzen/zustaende/bluete/`. Die entsprechenden Quell-Master liegen unter den gleichnamigen Unterordnern von `assets/source/generated/pflanzen/zustaende/`.
 
