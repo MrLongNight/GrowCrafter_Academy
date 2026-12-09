@@ -1,3 +1,5 @@
+// ignore_for_file: sort_constructors_first
+
 /// Stable strain classification used by the simulation catalog.
 enum StrainType {
   /// Seed may produce either sex; selectable only after the later genetics phase.
