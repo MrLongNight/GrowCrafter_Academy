@@ -40,7 +40,8 @@ abstract final class PlantActions {
     if (living >= maximumLivingPlants) {
       return ActionSupport.rejected(state, ActionFailure.plantLimitReached);
     }
-    if (slot < 0 || slot >= state.room.plantSlots ||
+    if (slot < 0 ||
+        slot >= state.room.plantSlots ||
         slot >= maximumLivingPlants) {
       return ActionSupport.rejected(state, ActionFailure.slotUnavailable);
     }
