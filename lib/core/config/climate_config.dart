@@ -41,37 +41,18 @@ const double climateTargetHumidityPercent = 55;
 /// Humidity contribution per normalized plant transpiration unit.
 const double climateTranspirationHumidityGain = 12;
 
-/// Normalized plant moisture consumed per simulation minute at baseline size.
-const double plantBaseWaterConsumption = 0.0008;
 
-/// Normalized nutrient consumption per simulation minute.
-const double plantBaseNutrientConsumption = 0.00025;
+/// Normalized lamp heat contribution per watt after efficiency is applied.
+const double climateLampHeatPerWattScale = 0.001;
 
-/// Maximum plant size increment per minute under ideal game conditions.
-const double plantMaximumGrowthPerMinute = 0.00012;
+/// Target air exchanges per hour used by the abstract ventilation model.
+const double climateTargetAirExchangesPerHour = 30;
 
-/// Stress increase per minute for each unit of environmental mismatch.
-const double plantStressGainPerMinute = 0.018;
+/// Fraction of the remaining climate delta applied during one minute.
+const double climateSmoothingFactor = 0.25;
 
-/// Stress recovery per minute while all modeled conditions are favorable.
-const double plantStressRecoveryPerMinute = 0.01;
+/// Maximum absolute temperature measurement offset in degrees Celsius.
+const double thermometerMaximumErrorCelsius = 0.5;
 
-/// Root health loss per minute while substrate remains waterlogged.
-const double plantRootDamagePerMinute = 0.025;
-
-/// Plant health loss per minute while severe stress persists.
-const double plantHealthDamagePerMinute = 0.012;
-
-/// Simulation age thresholds for the first three growth transitions.
-const int plantSeedGerminationSeconds = 86400;
-const int plantGerminationSeedlingSeconds = 259200;
-const int plantSeedlingVegetativeSeconds = 864000;
-
-/// Relative humidity above which flowering plants can accumulate mold pressure.
-const double moldHumidityThresholdPercent = 75;
-
-/// Air-exchange effectiveness below which mold pressure can accumulate.
-const double moldMaximumAirExchangeForRisk = 0.35;
-
-/// Maximum per-minute mold probability before strain susceptibility is applied.
-const double moldMaximumProbabilityPerMinute = 0.1;
+/// Maximum absolute humidity measurement offset in percentage points.
+const double hygrometerMaximumErrorPercent = 2;
