@@ -1,3 +1,5 @@
+// ignore_for_file: sort_constructors_first
+
 import 'dart:math' as math;
 
 import 'package:growcrafter_academy/core/config/climate_config.dart';
