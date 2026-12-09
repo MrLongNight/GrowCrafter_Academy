@@ -9,10 +9,7 @@ void main() {
     final initial = GameState.initial(nowUtc: start, rng: SeededRng(42));
     const engine = SimulationEngine();
 
-    final oneChunk = engine.advance(
-      initial,
-      const Duration(hours: 1),
-    );
+    final oneChunk = engine.advance(initial, const Duration(hours: 1));
     var minuteChunks = initial;
     for (var index = 0; index < 60; index++) {
       minuteChunks = engine
@@ -34,7 +31,10 @@ void main() {
       const Duration(seconds: 90),
     );
 
-    expect(result.state.sim['nowUtc'], start.add(const Duration(minutes: 1)).toIso8601String());
+    expect(
+      result.state.sim['nowUtc'],
+      start.add(const Duration(minutes: 1)).toIso8601String(),
+    );
     expect(
       result.state.sim['accumulatorMicros'],
       const Duration(seconds: 30).inMicroseconds,
@@ -48,10 +48,8 @@ void main() {
     );
 
     expect(
-      () => const SimulationEngine().advance(
-        state,
-        const Duration(seconds: -1),
-      ),
+      () =>
+          const SimulationEngine().advance(state, const Duration(seconds: -1)),
       throwsArgumentError,
     );
   });
