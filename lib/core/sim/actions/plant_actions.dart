@@ -161,6 +161,9 @@ abstract final class PlantActions {
       category: 'genetics',
     );
     if (validation != null) return validation;
+    if (!ActionSupport.hasEquipment(state, 'shears')) {
+      return ActionSupport.rejected(state, ActionFailure.equipmentMissing);
+    }
     final plant = state.plants.where((item) => item.id == plantId).firstOrNull;
     if (plant == null) {
       return ActionSupport.rejected(state, ActionFailure.plantNotFound);
