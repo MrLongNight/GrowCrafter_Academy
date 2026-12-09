@@ -10,8 +10,9 @@ import 'package:growcrafter_academy/core/state/game_state.dart';
 void main() {
   test('one hour equals sixty one-minute advances across serialization', () {
     final start = DateTime.utc(2026, 12, 9);
-    final initial = GameState.initial(nowUtc: start, rng: SeededRng(42)).copyWith(
-      plants: [
+    final initial = GameState.initial(nowUtc: start, rng: SeededRng(42))
+        .copyWith(
+          plants: [
         PlantState(
           id: 'plant-1',
           strainId: 'amber_drift',
@@ -27,13 +28,15 @@ void main() {
           slotIndex: 0,
           careStats: const {},
         ),
-      ],
-    );
+          ],
+        );
     final catalog = StrainCatalog.fromJsonString(
       File('assets/data/strains.json').readAsStringSync(),
     );
     final engine = SimulationEngine(
-      strains: {for (final strain in catalog.availableForMvp) strain.id: strain},
+      strains: {
+        for (final strain in catalog.availableForMvp) strain.id: strain,
+      },
     );
 
     final oneChunk = engine.advance(initial, const Duration(hours: 1));
