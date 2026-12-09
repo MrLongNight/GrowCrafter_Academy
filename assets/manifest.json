@@ -664,10 +664,11 @@
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxfkdlkb000dlc08gama1lgv?i=0",
-      "transferStatus": "awaiting_pipeline",
+      "transferStatus": "in_repo",
       "role": "sprite",
       "sourceFile": "assets/source/generated/pflanzen/pflanze_samen_gesund.png",
-      "notes": "Healthy seed stage: viable seed at soil surface with tiny split husk and a short taproot, no green stem or leaves. Generated as a single reference-matched comic sprite; pending alpha processing and visual QA."
+      "notes": "Healthy seed stage: viable seed at soil surface with tiny split husk and a short taproot, no green stem or leaves. Generated as a single reference-matched comic sprite; pending alpha processing and visual QA.",
+      "processing": "background_removed_then_cropped_and_normalized"
     },
     {
       "id": "pflanze_vorbluete_gesund",
@@ -678,10 +679,11 @@
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxfkdruk000flc08smcup2fe?i=0",
-      "transferStatus": "awaiting_pipeline",
+      "transferStatus": "in_repo",
       "role": "sprite",
       "sourceFile": "assets/source/generated/pflanzen/pflanze_vorbluete_gesund.png",
-      "notes": "Healthy pre-flowering stage with mature vegetative branching and early preflower sites, no developed buds. Generated as a single reference-matched comic sprite; pending alpha processing and visual QA."
+      "notes": "Healthy pre-flowering stage with mature vegetative branching and early preflower sites, no developed buds. Generated as a single reference-matched comic sprite; pending alpha processing and visual QA.",
+      "processing": "background_removed_then_cropped_and_normalized"
     },
     {
       "id": "pflanze_bluete1_gesund",
@@ -692,10 +694,11 @@
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxfkdybi000hlc08mwqzq9oy?i=0",
-      "transferStatus": "awaiting_pipeline",
+      "transferStatus": "in_repo",
       "role": "sprite",
       "sourceFile": "assets/source/generated/pflanzen/pflanze_bluete1_gesund.png",
-      "notes": "Healthy early flowering stage with small emerging bud clusters and first pale pistils. Generated as a single reference-matched comic sprite; pending alpha processing and visual QA."
+      "notes": "Healthy early flowering stage with small emerging bud clusters and first pale pistils. Generated as a single reference-matched comic sprite; pending alpha processing and visual QA.",
+      "processing": "background_removed_then_cropped_and_normalized"
     },
     {
       "id": "pflanze_bluete3_gesund",
@@ -706,10 +709,11 @@
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxfke640000jlc089z5wnn1i?i=0",
-      "transferStatus": "awaiting_pipeline",
+      "transferStatus": "in_repo",
       "role": "sprite",
       "sourceFile": "assets/source/generated/pflanzen/pflanze_bluete3_gesund.png",
-      "notes": "Healthy late flowering stage with swollen developed flower clusters, pale pistils, and visible fan leaves. Generated as a single reference-matched comic sprite; pending alpha processing and visual QA."
+      "notes": "Healthy late flowering stage with swollen developed flower clusters, pale pistils, and visible fan leaves. Generated as a single reference-matched comic sprite; pending alpha processing and visual QA.",
+      "processing": "background_removed_then_cropped_and_normalized"
     },
     {
       "id": "pflanze_erntereif_gesund",
@@ -720,10 +724,11 @@
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxfkejxi000llc08tiv18p9u?i=0",
-      "transferStatus": "awaiting_pipeline",
+      "transferStatus": "in_repo",
       "role": "sprite",
       "sourceFile": "assets/source/generated/pflanzen/pflanze_erntereif_gesund.png",
-      "notes": "Healthy harvest-ready mature plant with dense swollen flower clusters and pale pistils with restrained amber accents. Generated as a single reference-matched comic sprite; pending alpha processing and visual QA."
+      "notes": "Healthy harvest-ready mature plant with dense swollen flower clusters and pale pistils with restrained amber accents. Generated as a single reference-matched comic sprite; pending alpha processing and visual QA.",
+      "processing": "background_removed_then_cropped_and_normalized"
     }
   ],
   "rejected": [
