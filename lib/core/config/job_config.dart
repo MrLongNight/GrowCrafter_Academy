@@ -1,3 +1,4 @@
+// coverage: declaration-only
 /// Balancing values for the work calendar and job changes.
 /// Percentage of shift pay awarded for a mid-shift job change.
 const int kMidShiftJobChangePayoutPercent = 50;
