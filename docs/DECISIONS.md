@@ -31,6 +31,7 @@
 | D-026 | 2026-12-09 | Nicht-mutierender Quality-CI-Workflow | Formatierung und Analyse sind reine Prüfungen; CI schreibt keine Dart-/l10n-Dateien um und erstellt keine automatischen Fix-Commits | `dart format --output=none --set-exit-if-changed .` prüft Formatierung; nach `flutter pub get` muss `pubspec.lock` unverändert bleiben. Der Workflow benötigt nur `contents: read`. | fest |
 | D-027 | 2026-12-09 | Typisierte Savegame-Domänenmodelle | Settings, Wallet, Time, Player, Unlocks und Room werden als immutable Value-Objects mit `fromJson`, `toJson` und `copyWith` modelliert | Unbekannte optionale Felder bleiben für Vorwärtskompatibilität erhalten; flexible Inventar-/Pflanzen-/Ernte-/Journal-Datensätze bleiben bis zu ihren Feature-Schemas JSON-kompatibel. Save-State-Updates im Catch-up erfolgen ohne `toJson`→`fromJson`-Roundtrip. | fest |
 | D-028 | 2026-12-09 | Startgeschwindigkeit | Neue Spielstände starten mit permanentem Faktor x1 | x1 bleibt Standard, bis Mr.LongNight ausdrücklich einen anderen Startfaktor festlegt. Bestehende gespeicherte Faktoren werden nicht automatisch verändert. | TBD |
+| D-029 | 2026-12-09 | Dart-Formatierungsdiagnose in Quality CI | Bei fehlgeschlagener Formatprüfung wird ein nicht-mutierender Unified-Diff ausgegeben | `dart format --output=show` wird nur zur Diagnose verwendet; Dateien werden weder geändert noch committed. | fest |
 
 ## Open TBD
 
