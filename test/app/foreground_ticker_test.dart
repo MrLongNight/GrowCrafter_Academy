@@ -22,9 +22,7 @@ void main() {
       final initial = GameState.initial(
         nowUtc: start,
         rng: SeededRng(7),
-      ).copyWith(
-        time: TimeSettings(permanentFactor: factor),
-      );
+      ).copyWith(time: TimeSettings(permanentFactor: factor));
       session.applyState(initial);
       final ticker = ForegroundTicker(session: session, clock: clock);
 
@@ -34,10 +32,7 @@ void main() {
 
       final sim = SimClock.fromState(session.state!.sim);
       final elapsed = sim.simNow.difference(start) + sim.accumulator;
-      expect(
-        elapsed,
-        const Duration(seconds: 90) * factor.multiplier,
-      );
+      expect(elapsed, const Duration(seconds: 90) * factor.multiplier);
       expect(ticker.isRunning, isTrue);
       ticker.stop();
       expect(ticker.isRunning, isFalse);
