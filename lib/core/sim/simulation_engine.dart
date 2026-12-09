@@ -1,3 +1,5 @@
+// ignore_for_file: sort_constructors_first
+
 import 'package:growcrafter_academy/core/events/game_event.dart';
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/sim/climate/climate_equipment.dart';
