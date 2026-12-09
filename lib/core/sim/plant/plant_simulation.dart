@@ -189,6 +189,7 @@ final class PlantSimulation {
         humidity: climate.relativeHumidityPercent,
         lightFactor: lightFactor,
         lightOn: lightOn,
+        substratePh: plant.substratePh,
         mold: moldDetected,
         germinationFailed: germinationFailed,
       );
@@ -279,12 +280,21 @@ List<String> _contributingFactors({
   required double humidity,
   required double lightFactor,
   required bool lightOn,
+  required double substratePh,
   required bool mold,
   required bool germinationFailed,
 }) {
   final factors = <String>[];
   if (germinationFailed) factors.add('germinationFailed');
   if (mold) factors.add('moldPressure');
+  if (temperature < plantLowTemperatureStressCelsius ||
+      temperature > plantHighTemperatureStressCelsius) {
+    factors.add('temperatureStress');
+  }
+  if (substratePh < plantLowSubstratePhStress ||
+      substratePh > plantHighSubstratePhStress) {
+    factors.add('substratePhStress');
+  }
   if (moisture < 25) factors.add('underwatering');
   if (moisture > 88) factors.add('overwatering');
   if (nutrients < 18) factors.add('nutrientDeficiency');
@@ -309,11 +319,13 @@ List<String> _contributingFactors({
 }
 
 double _nutrientPhaseMultiplier(PlantStage stage) => switch (stage) {
-  PlantStage.seed || PlantStage.germination => 0.2,
-  PlantStage.seedling => 0.5,
-  PlantStage.vegetative || PlantStage.preflower => 1,
-  PlantStage.flowering => 1.15,
-  PlantStage.ripe => 0.2,
+  PlantStage.seed => plantSeedNutrientMultiplier,
+  PlantStage.germination => plantGerminationNutrientMultiplier,
+  PlantStage.seedling => plantSeedlingNutrientMultiplier,
+  PlantStage.vegetative => plantVegetativeNutrientMultiplier,
+  PlantStage.preflower => plantPreflowerNutrientMultiplier,
+  PlantStage.flowering => plantFloweringNutrientMultiplier,
+  PlantStage.ripe => plantRipeNutrientMultiplier,
 };
 
 double _stressPressure({
