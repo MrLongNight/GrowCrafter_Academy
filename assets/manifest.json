@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "GrowCrafter Academy",
-  "notes": "Original PNG master files are archived under assets/source/generated/. The sprite import pipeline can preserve existing alpha or, for explicitly configured magenta-background tests, remove edge-connected magenta and magenta-tinted shadows before cropping and normalization. Original masters are not runtime assets.",
+  "notes": "Original PNG master files are archived under assets/source/generated/. The sprite import pipeline can preserve existing alpha or, for explicitly configured magenta-background tests, remove edge-connected magenta and magenta-tinted shadows before cropping and normalization. Original masters are not runtime assets. Transparency pipeline: enclosed magenta regions are keyed only for confirmed assets; the harvest category sprite is mapped to master-sheet cell 8.",
   "assets": [
     {
       "id": "grow_tent_closed",
