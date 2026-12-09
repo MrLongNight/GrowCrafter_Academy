@@ -82,6 +82,10 @@
       }
     }
   },
+  "game_event_save_failed": "The game could not be saved. Check available storage. Saving will be retried automatically.",
+  "@game_event_save_failed": {
+    "description": "Scheduled save failure with automatic retry notice."
+  },
   "game_event_save_recovered": "A damaged save was recovered from its backup.",
   "@game_event_save_recovered": {
     "description": "Save recovery notice."
