@@ -216,7 +216,7 @@ void main() {
     for (var minute = 0; minute < 35 * 24 * 60; minute++) {
       final result = PlantSimulation.advanceMinute(
         plant: current,
-        strain: strain,
+        strain: autoStrain,
         climate: climate,
         lightFactor: 1,
         lightHoursPerDay: 18,
