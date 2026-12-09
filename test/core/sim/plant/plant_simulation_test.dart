@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/sim/climate/room_climate.dart';
 import 'package:growcrafter_academy/core/sim/climate/tent_climate.dart';
 import 'package:growcrafter_academy/core/sim/genetics/strain_catalog.dart';
@@ -58,6 +59,7 @@ void main() {
       climate: climate,
       lightFactor: 1,
       lightHoursPerDay: 18,
+      rng: SeededRng(42),
     );
     final second = PlantSimulation.advanceMinute(
       plant: initial,
@@ -103,6 +105,7 @@ void main() {
       climate: climate,
       lightFactor: 1,
       lightHoursPerDay: 12,
+      rng: SeededRng(42),
     );
 
     expect(result.plant.stage, PlantStage.flowering);
@@ -129,6 +132,7 @@ void main() {
         climate: climate,
         lightFactor: -1,
         lightHoursPerDay: 18,
+        rng: SeededRng(42),
       ),
       throwsArgumentError,
     );
@@ -139,6 +143,7 @@ void main() {
       climate: climate,
       lightFactor: 1,
       lightHoursPerDay: 12,
+      rng: SeededRng(42),
     );
     expect(result.plant, same(ripe));
   });
