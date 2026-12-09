@@ -256,6 +256,16 @@
       "id": "course_indoor_basics_icons_master_sheet",
       "url": "https://nebulacafe.studio/api/image/cmxfmrxb5003hlc08njxa5ouy?i=0&download=1",
       "path": "assets/source/generated/courses/course_indoor_basics_icons_master_sheet.png"
+    },
+    {
+      "id": "jobs_warehouse_props_master_sheet",
+      "url": "https://nebulacafe.studio/api/image/cmxfmtj60003jlc08fa21ov0i?i=0&download=1",
+      "path": "assets/source/generated/jobs/jobs_warehouse_props_master_sheet.png"
+    },
+    {
+      "id": "disposal_assets_master_sheet",
+      "url": "https://nebulacafe.studio/api/image/cmxfmtv3f003llc08ah8uq63r?i=0&download=1",
+      "path": "assets/source/generated/disposal/disposal_assets_master_sheet.png"
     }
   ],
   "processing": "assets/processing.json"

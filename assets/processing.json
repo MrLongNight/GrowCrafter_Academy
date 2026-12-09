@@ -1186,6 +1186,62 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35
       }
+    },
+    {
+      "id": "jobs_warehouse_props_master_sheet",
+      "source": "assets/source/generated/jobs/jobs_warehouse_props_master_sheet.png",
+      "mode": "grid",
+      "rows": 2,
+      "columns": 2,
+      "names": [
+        "job_lager_prop_kartons",
+        "job_lager_prop_hubwagen",
+        "job_lager_prop_palette",
+        null
+      ],
+      "output_dir": "assets/sprites/jobs/warehouse",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "cell_inset": 22,
+      "background_removal": {
+        "color": [
+          255,
+          0,
+          255
+        ],
+        "chroma_tolerance": 0.06,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35
+      }
+    },
+    {
+      "id": "disposal_assets_master_sheet",
+      "source": "assets/source/generated/disposal/disposal_assets_master_sheet.png",
+      "mode": "grid",
+      "rows": 2,
+      "columns": 2,
+      "names": [
+        "entsorgung_biotonne_offen",
+        "entsorgung_sack",
+        "entsorgung_zerkleinern_icon",
+        null
+      ],
+      "output_dir": "assets/sprites/entsorgung",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "cell_inset": 22,
+      "background_removal": {
+        "color": [
+          255,
+          0,
+          255
+        ],
+        "chroma_tolerance": 0.06,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35
+      }
     }
   ]
 }
