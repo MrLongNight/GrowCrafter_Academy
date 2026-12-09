@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/core/jobs/job_def.dart';
+import 'package:growcrafter_academy/core/legal/cang_rules.dart';
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/sim/actions/action_context.dart';
 import 'package:growcrafter_academy/core/sim/actions/action_result.dart';
@@ -73,6 +74,60 @@ void main() {
     slotIndex: slot,
     careStats: const {},
   );
+
+  test('CanG thresholds and legal review date are centralized', () {
+    expect(maximumPublicPossessionGrams, 25);
+    expect(maximumResidencePossessionGrams, 50);
+    expect(criminalResidencePossessionThresholdGrams, 60);
+    expect(maximumLivingPlants, 3);
+    expect(legalStatusDate, '2026-12-07');
+  });
+
+  test('locked category and missing equipment reject without state changes', () {
+    final locked = createState(plants: [plant()]);
+    final lockedResult = PlayerActions.water(
+      state: locked,
+      context: home,
+      actionId: 'locked-water',
+      plantId: 'plant-1',
+      amountMilliliters: 500,
+    );
+    expect(lockedResult.failure, ActionFailure.categoryLocked);
+    expect(identical(lockedResult.state, locked), isTrue);
+
+    final missingEquipment = createState(
+      categories: ['watering'],
+      plants: [plant()],
+    );
+    final equipmentResult = PlayerActions.water(
+      state: missingEquipment,
+      context: home,
+      actionId: 'no-can',
+      plantId: 'plant-1',
+      amountMilliliters: 500,
+    );
+    expect(equipmentResult.failure, ActionFailure.equipmentMissing);
+    expect(equipmentResult.state.plants.single.moisture, 50);
+  });
+
+  test('missing selected job definition is rejected explicitly', () {
+    final state = createState(
+      categories: ['watering'],
+      equipmentTypes: ['wateringCan'],
+      plants: [plant()],
+      jobId: 'missing-job',
+    );
+    final result = PlayerActions.water(
+      state: state,
+      context: home,
+      actionId: 'job-missing',
+      plantId: 'plant-1',
+      amountMilliliters: 500,
+    );
+
+    expect(result.failure, ActionFailure.jobScheduleUnavailable);
+    expect(result.messageKey, ActionMessageKey.actionJobScheduleUnavailable);
+  });
 
   test('fourth living plant is rejected with the legal learning message key', () {
     final state = createState(
