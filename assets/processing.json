@@ -1088,7 +1088,8 @@
           "min_brightness": 35,
           "remove_interior_key": true
         }
-      ]
+      ],
+      "notes": "Source sheet for the three top-free early growth states. Import via selected GitHub Actions ID."
     },
     {
       "id": "plant_growth_flowering_master_v1",
