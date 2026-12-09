@@ -75,45 +75,48 @@ void main() {
     },
   );
 
-  test('24-hour worker catch-up advances typed plants through SimulationEngine', () async {
-    final catalog = StrainCatalog.fromJsonString(
-      File('assets/data/strains.json').readAsStringSync(),
-    );
-    final engine = SimulationEngine(
-      strains: {
-        for (final strain in catalog.availableForMvp) strain.id: strain,
-      },
-    );
-    final state = createState(start).copyWith(
-      plants: [
-        PlantState(
-          id: 'offline-plant',
-          strainId: 'amber_drift',
-          phenotype: const {},
-          stage: PlantStage.vegetative,
-          ageSimSeconds: 0,
-          size: 0.5,
-          moisture: 60,
-          nutrients: 60,
-          health: 100,
-          stress: 0,
-          potSizeLiters: 10,
-          slotIndex: 0,
-          careStats: const {'stageStartedAtSeconds': 0},
-        ),
-      ],
-    );
-
-    final result = await const CatchUpService().run(
-      state: state,
-      nowUtc: start.add(const Duration(hours: 24)),
-      engine: engine,
-    );
-
-    expect(result.state.plants.single.ageSimSeconds, 86400);
-    expect(result.state.plants.single.moisture, lessThan(60));
-    expect(result.state.sim['nowUtc'], start.add(const Duration(days: 1)).toIso8601String());
-  });
+  test(
+    '24-hour worker catch-up advances typed plants through SimulationEngine',
+    () async {
+      final catalog = StrainCatalog.fromJsonString(
+        File('assets/data/strains.json').readAsStringSync(),
+      );
+      final engine = SimulationEngine(
+        strains: {
+          for (final strain in catalog.availableForMvp) strain.id: strain,
+        },
+      );
+      final state = createState(start).copyWith(
+        plants: [
+          PlantState(
+            id: 'offline-plant',
+            strainId: 'amber_drift',
+            phenotype: const {},
+            stage: PlantStage.vegetative,
+            ageSimSeconds: 0,
+            size: 0.5,
+            moisture: 60,
+            nutrients: 60,
+            health: 100,
+            stress: 0,
+            potSizeLiters: 10,
+            slotIndex: 0,
+            careStats: const {'stageStartedAtSeconds': 0},
+          ),
+        ],
+      );
+  
+      final result = await const CatchUpService().run(
+        state: state,
+        nowUtc: start.add(const Duration(hours: 24)),
+        engine: engine,
+      );
+  
+      expect(result.state.plants.single.ageSimSeconds, 86400);
+      expect(result.state.plants.single.moisture, lessThan(60));
+      expect(result.state.sim['nowUtc'], start.add(const Duration(days: 1)).toIso8601String());
+    },
+  );
 
   test('caps catch-up at sixty days and emits a cap warning', () async {
     final state = createState(start);
