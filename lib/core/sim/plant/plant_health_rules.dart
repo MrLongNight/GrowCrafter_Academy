@@ -23,8 +23,7 @@ final class PlantHealthRules {
         (climate.relativeHumidityPercent - moldHumidityThresholdPercent) /
         (100 - moldHumidityThresholdPercent);
     final airflowPressure =
-        (moldMaximumAirExchangeForRisk -
-            climate.airExchangeEffectiveness) /
+        (moldMaximumAirExchangeForRisk - climate.airExchangeEffectiveness) /
         moldMaximumAirExchangeForRisk;
     final susceptibility = susceptibilityOverride ?? strain.moldSusceptibility;
     if (!susceptibility.isFinite || susceptibility < 0 || susceptibility > 1) {
