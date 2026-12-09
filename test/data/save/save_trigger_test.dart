@@ -109,4 +109,33 @@ void main() {
       await trigger.dispose();
     },
   );
+  test('retries a scheduled save after storage becomes available', () async {
+    final blocker = File(
+      temporaryDirectory.uri.resolve('blocked_directory').toFilePath(),
+    );
+    await blocker.writeAsString('occupied');
+    final retryRepository = SaveRepository(
+      directory: Directory(blocker.path),
+    );
+    final events = <GameEvent>[];
+    final trigger = DebouncedSaveTrigger(
+      repository: retryRepository,
+      debounceDuration: const Duration(milliseconds: 10),
+      onEvent: events.add,
+    )..schedule(createState(42));
+
+    await Future<void>.delayed(const Duration(milliseconds: 25));
+    expect(events, contains(isA<SaveFailed>()));
+
+    await blocker.delete();
+    await Future<void>.delayed(const Duration(milliseconds: 30));
+
+    expect(retryRepository.saveFile.existsSync(), isTrue);
+    expect(
+      (await retryRepository.load())?.toJson(),
+      createState(42).toJson(),
+    );
+    await trigger.dispose();
+  });
+
 }
