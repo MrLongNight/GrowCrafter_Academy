@@ -57,7 +57,7 @@ const double plantFloweringTargetTemperatureCelsius = 23;
 
 /// Reference humidity targets by growth phase in percent.
 const double plantGerminationTargetHumidityPercent = 75;
-const double plantSeedlingTargetHumidityPercent = 68;
+const double plantSeedlingTargetHumidityPercent = 75;
 const double plantVegetativeTargetHumidityPercent = 58;
 const double plantFloweringTargetHumidityPercent = 45;
 
