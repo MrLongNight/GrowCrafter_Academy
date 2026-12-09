@@ -506,7 +506,13 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "remove_interior_key": true
-      }
+      },
+      "crop_box": [
+        97,
+        0,
+        927,
+        1024
+      ]
     },
     {
       "id": "pflanze_veg2_ueberwaessert",

@@ -331,6 +331,14 @@ def process_config(config_path: Path, manifest_path: Path, qa_dir: Path, only_id
         size,padding=int(spec.get("canvas_size",256)),int(spec.get("padding",16))
         trim=bool(spec.get("trim",True)); output_entries=[]
         if spec["mode"]=="single":
+            if "crop_box" in spec:
+                box=spec["crop_box"]
+                if not isinstance(box,list) or len(box)!=4:
+                    raise ValueError(f"{spec['id']}: crop_box must be [left, top, right, bottom]")
+                left,top,right,bottom=(int(value) for value in box)
+                if left<0 or top<0 or right>master.width or bottom>master.height or right<=left or bottom<=top:
+                    raise ValueError(f"{spec['id']}: crop_box {box} is outside the source or empty")
+                master=master.crop((left,top,right,bottom))
             if spec.get("background_removal"):
                 master=remove_magenta_background(master, spec["background_removal"])
             if spec.get("min_component_area"):

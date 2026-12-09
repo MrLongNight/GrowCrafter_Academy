@@ -271,6 +271,28 @@ class PipelineIntegrationTests(unittest.TestCase):
                 self.assertGreater(output.getchannel("A").getbbox()[2],0)
                 self.assertEqual(output.getpixel((32,32))[3],255)
 
+    def test_single_asset_crop_box_removes_external_bars_before_normalization(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td); source=root/"source.png"
+            image=Image.new("RGB",(100,80),(193,83,152)); draw=ImageDraw.Draw(image)
+            draw.rectangle((0,0,14,79),fill=(0,0,0))
+            draw.rectangle((85,0,99,79),fill=(0,0,0))
+            draw.ellipse((35,25,64,54),fill=(70,125,65))
+            image.save(source)
+            manifest=root/"manifest.json"
+            manifest.write_text(json.dumps({"assets":[{"id":"test_single","phase":"MVP","status":"draft","promptId":"p","source":"game_asset_studio","date":"2026-12-09"}]}),encoding="utf-8")
+            config=root/"processing.json"
+            config.write_text(json.dumps({"assets":[{
+                "id":"test_single","source":str(source),"mode":"single","output":str(root/"out.png"),
+                "canvas_size":64,"padding":4,"trim":True,"crop_box":[15,0,85,80],
+                "background_removal":{"color":[193,83,152],"chroma_tolerance":0.02,"edge_tolerance":0.22,"min_brightness":35}
+            }]}),encoding="utf-8")
+            process_config(config,manifest,root/"qa")
+            output=Image.open(root/"out.png").convert("RGBA")
+            opaque_black=sum(1 for r,g,b,a in output.getdata() if a>0 and max(r,g,b)<10)
+            self.assertEqual(opaque_black,0)
+            self.assertIsNotNone(output.getchannel("A").getbbox())
+
     def test_single_asset_can_generate_eight_rotor_frames(self):
         with tempfile.TemporaryDirectory() as td:
             root=Path(td); source=root/"fan.png"
