@@ -1,0 +1,177 @@
+import 'package:growcrafter_academy/core/legal/cang_rules.dart';
+import 'package:growcrafter_academy/core/random/seeded_rng.dart';
+import 'package:growcrafter_academy/core/sim/actions/action_context.dart';
+import 'package:growcrafter_academy/core/sim/actions/action_result.dart';
+import 'package:growcrafter_academy/core/sim/actions/action_support.dart';
+import 'package:growcrafter_academy/core/sim/genetics/phenotype.dart';
+import 'package:growcrafter_academy/core/sim/genetics/strain_def.dart';
+import 'package:growcrafter_academy/core/sim/plant_state.dart';
+import 'package:growcrafter_academy/core/state/game_state.dart';
+
+/// Planting, harvesting and removal actions.
+abstract final class PlantActions {
+  /// Plants one approved seed into a free room slot.
+  static ActionResult plantSeed({
+    required GameState state,
+    required ActionContext context,
+    required String actionId,
+    required int slot,
+    required String seedId,
+    required StrainDef strain,
+    required double potSizeLiters,
+    required SubstrateType substrate,
+  }) {
+    final validation = ActionSupport.validate(
+      state: state,
+      context: context,
+      actionId: actionId,
+      category: 'genetics',
+    );
+    if (validation != null) return validation;
+    if (strain.status != StrainReviewStatus.approved ||
+        strain.type == StrainType.regular) {
+      return ActionSupport.rejected(state, ActionFailure.strainNotApproved);
+    }
+    if (slot < 0 || slot >= state.room.plantSlots ||
+        slot >= maximumLivingPlants) {
+      return ActionSupport.rejected(state, ActionFailure.slotUnavailable);
+    }
+    if (state.room.tent == null ||
+        !ActionSupport.hasEquipment(state, 'pot')) {
+      return ActionSupport.rejected(state, ActionFailure.equipmentMissing);
+    }
+    if (!potSizeLiters.isFinite || potSizeLiters < 1 || potSizeLiters > 50 ||
+        seedId.trim().isEmpty) {
+      return ActionSupport.rejected(state, ActionFailure.invalidAmount);
+    }
+    final occupied = state.plants.any((plant) => plant.slotIndex == slot);
+    if (occupied) {
+      return ActionSupport.rejected(state, ActionFailure.slotUnavailable);
+    }
+    final living = state.plants
+        .where((plant) => plant.health > 0 && plant.rootHealth > 0)
+        .length;
+    if (living >= maximumLivingPlants) {
+      return ActionSupport.rejected(state, ActionFailure.plantLimitReached);
+    }
+    final rng = SeededRng.fromJson(state.rng);
+    final phenotype = Phenotype.generate(strain, rng, seedId: seedId);
+    final initialNutrients = substrate == SubstrateType.preFertilized
+        ? 75.0
+        : 45.0;
+    final plant = PlantState(
+      id: 'plant-$seedId',
+      strainId: strain.id,
+      phenotype: phenotype.toJson(),
+      stage: PlantStage.seed,
+      ageSimSeconds: 0,
+      size: 0.05,
+      moisture: 55,
+      nutrients: initialNutrients,
+      health: 100,
+      stress: 0,
+      potSizeLiters: potSizeLiters,
+      rootHealth: 100,
+      substratePh: 6.3,
+      substrateType: substrate,
+      slotIndex: slot,
+      careStats: const {},
+    );
+    final next = ActionSupport.record(
+      state,
+      actionId,
+      'plantSeed',
+      context.realNowUtc,
+      plants: [...state.plants, plant],
+    );
+    return ActionResult(
+      state: next,
+      status: ActionStatus.success,
+      messageKey: ActionMessageKey.actionSucceeded,
+    );
+  }
+
+  /// Converts a ripe plant into a pending harvest record.
+  static ActionResult harvest({
+    required GameState state,
+    required ActionContext context,
+    required String actionId,
+    required String plantId,
+  }) {
+    final validation = ActionSupport.validate(
+      state: state,
+      context: context,
+      actionId: actionId,
+      category: 'harvest',
+    );
+    if (validation != null) return validation;
+    if (!ActionSupport.hasEquipment(state, 'shears')) {
+      return ActionSupport.rejected(state, ActionFailure.equipmentMissing);
+    }
+    final plant = state.plants.where((item) => item.id == plantId).firstOrNull;
+    if (plant == null) {
+      return ActionSupport.rejected(state, ActionFailure.plantNotFound);
+    }
+    if (plant.stage != PlantStage.ripe) {
+      return ActionSupport.rejected(state, ActionFailure.plantNotReady);
+    }
+    final harvest = <String, Object?>{
+      'id': 'harvest-$plantId',
+      'plantId': plantId,
+      'strainId': plant.strainId,
+      'harvestedAtUtc': context.realNowUtc.toUtc().toIso8601String(),
+      'plantSize': plant.size,
+      'dryWeightGrams': null,
+      'qualityScore': null,
+      'status': 'pendingCalculation',
+    };
+    final next = ActionSupport.record(
+      state,
+      actionId,
+      'harvest',
+      context.realNowUtc,
+      plants: state.plants.where((item) => item.id != plantId).toList(),
+      harvests: [...state.harvests, harvest],
+    );
+    return ActionResult(
+      state: next,
+      status: ActionStatus.success,
+      messageKey: ActionMessageKey.actionSucceeded,
+    );
+  }
+
+  /// Removes a dead plant and frees its occupied slot.
+  static ActionResult removeDeadPlant({
+    required GameState state,
+    required ActionContext context,
+    required String actionId,
+    required String plantId,
+  }) {
+    final validation = ActionSupport.validate(
+      state: state,
+      context: context,
+      actionId: actionId,
+      category: 'genetics',
+    );
+    if (validation != null) return validation;
+    final plant = state.plants.where((item) => item.id == plantId).firstOrNull;
+    if (plant == null) {
+      return ActionSupport.rejected(state, ActionFailure.plantNotFound);
+    }
+    if (plant.health > 0 && plant.rootHealth > 0) {
+      return ActionSupport.rejected(state, ActionFailure.plantNotDead);
+    }
+    final next = ActionSupport.record(
+      state,
+      actionId,
+      'removeDeadPlant',
+      context.realNowUtc,
+      plants: state.plants.where((item) => item.id != plantId).toList(),
+    );
+    return ActionResult(
+      state: next,
+      status: ActionStatus.success,
+      messageKey: ActionMessageKey.actionSucceeded,
+    );
+  }
+}
