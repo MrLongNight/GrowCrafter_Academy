@@ -3,7 +3,6 @@ template-arb-file: app_de.arb
 output-localization-file: app_localizations.dart
 output-class: AppLocalizations
 output-dir: lib/l10n/generated
-synthetic-package: false
 preferred-supported-locales:
   - de
 header: '// ignore_for_file: deprecated_member_use'
