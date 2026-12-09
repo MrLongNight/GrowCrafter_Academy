@@ -71,6 +71,31 @@
       "id": "plant_growth_master_sheet_v2",
       "url": "https://nebulacafe.studio/api/image/cmxfjw3am000blc08ems5px4k?i=0&download=1",
       "path": "assets/source/generated/plant_growth_master_sheet_v2.png"
+    },
+    {
+      "id": "pflanze_samen_gesund",
+      "url": "https://nebulacafe.studio/api/image/cmxfkdlkb000dlc08gama1lgv?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/pflanze_samen_gesund.png"
+    },
+    {
+      "id": "pflanze_vorbluete_gesund",
+      "url": "https://nebulacafe.studio/api/image/cmxfkdruk000flc08smcup2fe?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/pflanze_vorbluete_gesund.png"
+    },
+    {
+      "id": "pflanze_bluete1_gesund",
+      "url": "https://nebulacafe.studio/api/image/cmxfkdybi000hlc08mwqzq9oy?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/pflanze_bluete1_gesund.png"
+    },
+    {
+      "id": "pflanze_bluete3_gesund",
+      "url": "https://nebulacafe.studio/api/image/cmxfke640000jlc089z5wnn1i?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/pflanze_bluete3_gesund.png"
+    },
+    {
+      "id": "pflanze_erntereif_gesund",
+      "url": "https://nebulacafe.studio/api/image/cmxfkejxi000llc08tiv18p9u?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/pflanze_erntereif_gesund.png"
     }
   ],
   "processing": "assets/processing.json"

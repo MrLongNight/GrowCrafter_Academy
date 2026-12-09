@@ -112,6 +112,11 @@ jobs:
             assets/source/generated/ui/status_icons_master_sheet.png
             assets/source/generated/plant_growth_master_sheet_v2.png
             assets/sprites/pflanzen/
+            assets/source/generated/pflanzen/pflanze_erntereif_gesund.png
+            assets/source/generated/pflanzen/pflanze_bluete3_gesund.png
+            assets/source/generated/pflanzen/pflanze_bluete1_gesund.png
+            assets/source/generated/pflanzen/pflanze_vorbluete_gesund.png
+            assets/source/generated/pflanzen/pflanze_samen_gesund.png
             assets/ui/icons/
             assets/source/generated/thermo_hygrometer_background_removal_test.png
             assets/sprites/equipment/thermo_hygrometer_background_removal_test.png

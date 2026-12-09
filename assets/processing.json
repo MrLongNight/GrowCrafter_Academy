@@ -380,6 +380,106 @@
           642
         ]
       ]
+    },
+    {
+      "id": "pflanze_samen_gesund",
+      "source": "assets/source/generated/pflanzen/pflanze_samen_gesund.png",
+      "mode": "single",
+      "output": "assets/sprites/pflanzen/pflanze_samen_gesund.png",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "background_removal": {
+        "color": [
+          193,
+          83,
+          152
+        ],
+        "chroma_tolerance": 0.08,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35,
+        "remove_interior_key": true
+      }
+    },
+    {
+      "id": "pflanze_vorbluete_gesund",
+      "source": "assets/source/generated/pflanzen/pflanze_vorbluete_gesund.png",
+      "mode": "single",
+      "output": "assets/sprites/pflanzen/pflanze_vorbluete_gesund.png",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "background_removal": {
+        "color": [
+          193,
+          83,
+          152
+        ],
+        "chroma_tolerance": 0.08,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35,
+        "remove_interior_key": true
+      }
+    },
+    {
+      "id": "pflanze_bluete1_gesund",
+      "source": "assets/source/generated/pflanzen/pflanze_bluete1_gesund.png",
+      "mode": "single",
+      "output": "assets/sprites/pflanzen/pflanze_bluete1_gesund.png",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "background_removal": {
+        "color": [
+          193,
+          83,
+          152
+        ],
+        "chroma_tolerance": 0.08,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35,
+        "remove_interior_key": true
+      }
+    },
+    {
+      "id": "pflanze_bluete3_gesund",
+      "source": "assets/source/generated/pflanzen/pflanze_bluete3_gesund.png",
+      "mode": "single",
+      "output": "assets/sprites/pflanzen/pflanze_bluete3_gesund.png",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "background_removal": {
+        "color": [
+          193,
+          83,
+          152
+        ],
+        "chroma_tolerance": 0.08,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35,
+        "remove_interior_key": true
+      }
+    },
+    {
+      "id": "pflanze_erntereif_gesund",
+      "source": "assets/source/generated/pflanzen/pflanze_erntereif_gesund.png",
+      "mode": "single",
+      "output": "assets/sprites/pflanzen/pflanze_erntereif_gesund.png",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "background_removal": {
+        "color": [
+          193,
+          83,
+          152
+        ],
+        "chroma_tolerance": 0.08,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35,
+        "remove_interior_key": true
+      }
     }
   ]
 }
