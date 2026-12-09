@@ -85,10 +85,7 @@ final class ForegroundTicker {
       }
     }
 
-    final updated = nextState.copyWith(
-      lastSeenUtc: now,
-      time: timeSettings,
-    );
+    final updated = nextState.copyWith(lastSeenUtc: now, time: timeSettings);
     session.applyState(updated);
     session.handleEvents(events);
     for (final event in events) {
