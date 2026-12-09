@@ -135,7 +135,9 @@ void main() {
     expect(result.plant.stress, greaterThan(0));
   });
 
-  test('five days without watering causes death at normal simulation speed', () {
+  test(
+    'five days without watering causes death at normal simulation speed',
+    () {
     var current = plant(age: 10 * 86400);
     final rng = SeededRng(777);
     PlantDied? deathEvent;
@@ -172,7 +174,10 @@ void main() {
     final death = result.events.whereType<PlantDied>().single;
     expect(death.cause, PlantDeathCause.other);
     expect(death.contributingFactors, contains('germinationFailed'));
-    expect(death.parameters['contributingFactors'], contains('germinationFailed'));
+    expect(
+      death.parameters['contributingFactors'],
+      contains('germinationFailed'),
+    );
     final repeated = PlantSimulation.advanceMinute(
       plant: result.plant,
       strain: strain,
@@ -275,7 +280,9 @@ void main() {
     expect(current.careStats['flowering'], greaterThan(0));
   });
 
-  test('mold death is deterministic and requires flowering climate pressure', () {
+  test(
+    'mold death is deterministic and requires flowering climate pressure',
+    () {
     final moldClimate = TentClimate(
       temperatureCelsius: 24,
       relativeHumidityPercent: 95,
