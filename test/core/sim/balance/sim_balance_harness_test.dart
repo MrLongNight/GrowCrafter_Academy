@@ -1,0 +1,52 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:growcrafter_academy/core/sim/balance/sim_balance_harness.dart';
+import 'package:growcrafter_academy/core/sim/genetics/strain_catalog.dart';
+
+void main() {
+  test('mini balancing report is formatted and deterministic', () {
+    final catalog = StrainCatalog.fromJsonString(
+      File('assets/data/strains.json').readAsStringSync(),
+    );
+
+    final first = SimBalanceHarness.run(
+      catalog: catalog,
+      seedCount: 5,
+      strategies: [BalanceStrategy.perfect],
+    );
+    final second = SimBalanceHarness.run(
+      catalog: catalog,
+      seedCount: 5,
+      strategies: [BalanceStrategy.perfect],
+    );
+
+    expect(first, second);
+    expect(first, contains('# Simulation balance report'));
+    expect(first, contains('| perfect | 5 |'));
+    expect(first, contains('Death rate'));
+  });
+
+  test('rejects empty seed counts and strategy lists', () {
+    final catalog = StrainCatalog.fromJsonString(
+      File('assets/data/strains.json').readAsStringSync(),
+    );
+
+    expect(
+      () => SimBalanceHarness.run(
+        catalog: catalog,
+        seedCount: 0,
+        strategies: [BalanceStrategy.perfect],
+      ),
+      throwsArgumentError,
+    );
+    expect(
+      () => SimBalanceHarness.run(
+        catalog: catalog,
+        seedCount: 5,
+        strategies: const [],
+      ),
+      throwsArgumentError,
+    );
+  });
+}
