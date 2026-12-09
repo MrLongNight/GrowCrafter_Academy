@@ -824,6 +824,86 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35
       }
+    },
+    {
+      "id": "watering_can_shop",
+      "source": "assets/source/generated/equipment/watering_can_shop.png",
+      "mode": "single",
+      "output": "assets/sprites/equipment/equip_watering_can_shop.png",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "content_scale": 0.85,
+      "background_removal": {
+        "color": [
+          255,
+          0,
+          255
+        ],
+        "chroma_tolerance": 0.06,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35
+      }
+    },
+    {
+      "id": "soil_bag_shop",
+      "source": "assets/source/generated/equipment/soil_bag_shop.png",
+      "mode": "single",
+      "output": "assets/sprites/equipment/equip_soil_bag_shop.png",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "content_scale": 0.85,
+      "background_removal": {
+        "color": [
+          255,
+          0,
+          255
+        ],
+        "chroma_tolerance": 0.06,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35
+      }
+    },
+    {
+      "id": "pruning_scissors_shop",
+      "source": "assets/source/generated/equipment/pruning_scissors_shop.png",
+      "mode": "single",
+      "output": "assets/sprites/equipment/equip_pruning_scissors_shop.png",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "content_scale": 0.85,
+      "background_removal": {
+        "color": [
+          255,
+          0,
+          255
+        ],
+        "chroma_tolerance": 0.06,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35
+      }
+    },
+    {
+      "id": "drying_net_shop",
+      "source": "assets/source/generated/equipment/drying_net_shop.png",
+      "mode": "single",
+      "output": "assets/sprites/equipment/equip_drying_net_shop.png",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "content_scale": 0.85,
+      "background_removal": {
+        "color": [
+          255,
+          0,
+          255
+        ],
+        "chroma_tolerance": 0.06,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35
+      }
     }
   ]
 }

@@ -176,6 +176,26 @@
       "id": "plant_pot_large_shop",
       "url": "https://nebulacafe.studio/api/image/cmxflzmu9002dlc08w2dmgyu1?i=0&download=1",
       "path": "assets/source/generated/equipment/plant_pot_large_shop.png"
+    },
+    {
+      "id": "watering_can_shop",
+      "url": "https://nebulacafe.studio/api/image/cmxfm38nq002flc08kc338es7?i=0&download=1",
+      "path": "assets/source/generated/equipment/watering_can_shop.png"
+    },
+    {
+      "id": "soil_bag_shop",
+      "url": "https://nebulacafe.studio/api/image/cmxfm3f74002hlc08ifwhdcnx?i=0&download=1",
+      "path": "assets/source/generated/equipment/soil_bag_shop.png"
+    },
+    {
+      "id": "pruning_scissors_shop",
+      "url": "https://nebulacafe.studio/api/image/cmxfm3lik002jlc08ssqs3k9c?i=0&download=1",
+      "path": "assets/source/generated/equipment/pruning_scissors_shop.png"
+    },
+    {
+      "id": "drying_net_shop",
+      "url": "https://nebulacafe.studio/api/image/cmxfm3ril002llc08hmhyfrg9?i=0&download=1",
+      "path": "assets/source/generated/equipment/drying_net_shop.png"
     }
   ],
   "processing": "assets/processing.json"
