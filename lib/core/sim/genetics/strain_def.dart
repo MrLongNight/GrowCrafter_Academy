@@ -86,8 +86,10 @@ final class StrainDef {
     }
     final profile = <String, double>{};
     for (final entry in profileValue.entries) {
-      if (entry.key is! String || entry.key.isEmpty ||
-          entry.value is! num || !(entry.value as num).toDouble().isFinite ||
+      if (entry.key is! String ||
+          entry.key.isEmpty ||
+          entry.value is! num ||
+          !(entry.value as num).toDouble().isFinite ||
           (entry.value as num) < 0) {
         throw const FormatException('Invalid terpeneProfile entry.');
       }
@@ -106,7 +108,10 @@ final class StrainDef {
       potencyFactor: _positiveNumber(json['potencyFactor'], 'potencyFactor'),
       terpeneProfile: Map.unmodifiable(profile),
       heightFactor: _positiveNumber(json['heightFactor'], 'heightFactor'),
-      stressTolerance: _unitInterval(json['stressTolerance'], 'stressTolerance'),
+      stressTolerance: _unitInterval(
+        json['stressTolerance'],
+        'stressTolerance',
+      ),
       moldSusceptibility: _unitInterval(
         json['moldSusceptibility'],
         'moldSusceptibility',
@@ -147,8 +152,7 @@ double _positiveNumber(Object? value, String field) {
 }
 
 double _unitInterval(Object? value, String field) {
-  if (value is! num || !value.toDouble().isFinite ||
-      value < 0 || value > 1) {
+  if (value is! num || !value.toDouble().isFinite || value < 0 || value > 1) {
     throw FormatException('Invalid $field.');
   }
   return value.toDouble();
