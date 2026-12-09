@@ -2,6 +2,7 @@ import 'dart:isolate';
 
 import 'package:growcrafter_academy/core/config/time_config.dart';
 import 'package:growcrafter_academy/core/events/game_event.dart';
+import 'package:growcrafter_academy/core/sim/simulation_engine.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/core/time/sim_clock.dart';
 import 'package:growcrafter_academy/core/time/time_controller.dart';
@@ -92,9 +93,13 @@ final class CatchUpService {
   Future<CatchUpResult> run({
     required GameState state,
     required DateTime nowUtc,
-    required OfflineSegmentSimulator simulateSegment,
+    OfflineSegmentSimulator? simulateSegment,
+    SimulationEngine? engine,
     void Function(GameEvent event)? onEvent,
   }) async {
+    if (simulateSegment == null && engine == null) {
+      throw ArgumentError('Provide a simulation engine or segment simulator.');
+    }
     final requestedDelta = nowUtc.toUtc().difference(state.lastSeenUtc);
     if (!requestedDelta.isNegative && requestedDelta >= isolateThreshold) {
       try {
@@ -105,6 +110,7 @@ final class CatchUpService {
             stateJson: stateJson,
             nowUtcIso: nowUtcIso,
             simulateSegment: simulateSegment,
+            engineConfigJson: engine?.toJson(),
           ),
           debugName: 'growcrafter-catch-up',
         );
@@ -125,6 +131,7 @@ final class CatchUpService {
       state: state,
       nowUtc: nowUtc,
       simulateSegment: simulateSegment,
+      engine: engine,
       yieldEverySimulationSteps: requestedDelta >= isolateThreshold
           ? fallbackYieldEverySimulationSteps
           : null,
@@ -138,7 +145,8 @@ final class CatchUpService {
   Future<CatchUpResult> _runInline({
     required GameState state,
     required DateTime nowUtc,
-    required OfflineSegmentSimulator simulateSegment,
+    required OfflineSegmentSimulator? simulateSegment,
+    required SimulationEngine? engine,
     required int? yieldEverySimulationSteps,
   }) async {
     final now = nowUtc.toUtc();
@@ -199,7 +207,9 @@ final class CatchUpService {
             : remaining;
         final simChunk = realChunk * segment.factor.multiplier;
         final previousSimNow = simClock.simNow;
-        final outcome = simulateSegment(currentState, simChunk);
+        final outcome = engine != null
+            ? _simulateWithEngine(engine, currentState, simChunk)
+            : simulateSegment!(currentState, simChunk);
         simClock.advance(simChunk, (_) {});
 
         currentState = outcome.state;
@@ -271,13 +281,18 @@ final class CatchUpService {
 Future<Map<String, Object?>> _runCatchUpIsolate({
   required Map<String, Object?> stateJson,
   required String nowUtcIso,
-  required OfflineSegmentSimulator simulateSegment,
+  required OfflineSegmentSimulator? simulateSegment,
+  required Map<String, Object?>? engineConfigJson,
 }) async {
   final state = GameState.fromJson(stateJson);
+  final engine = engineConfigJson == null
+      ? null
+      : SimulationEngine.fromJson(engineConfigJson);
   final result = await const CatchUpService()._runInline(
     state: state,
     nowUtc: DateTime.parse(nowUtcIso),
     simulateSegment: simulateSegment,
+    engine: engine,
     yieldEverySimulationSteps: null,
   );
   return _encodeCatchUpResult(result);
@@ -341,5 +356,26 @@ CatchUpResult _decodeCatchUpResult(Map<String, Object?> payload) {
     remainingAccumulator: Duration(
       microseconds: payload['remainingAccumulatorMicros']! as int,
     ),
+  );
+}
+
+OfflineSegmentResult _simulateWithEngine(
+  SimulationEngine engine,
+  GameState state,
+  Duration elapsed,
+) {
+  final output = engine.advance(state, elapsed);
+  final deaths = output.events
+      .whereType<PlantDied>()
+      .map((event) => event.cause)
+      .toList(growable: false);
+  final events = output.events
+      .where((event) => event is! PlantDied)
+      .toList(growable: false);
+  return OfflineSegmentResult(
+    state: output.state,
+    phaseChanges: output.events.whereType<PlantStageChanged>().length,
+    deaths: deaths,
+    events: events,
   );
 }
