@@ -55,7 +55,7 @@ final class SaveRepository implements SaveWriter {
 
   Future<void> _writeQueue = Future<void>.value();
 
-  /// Serializes writes so concurrent callers cannot race on the shared temp file.
+  /// Serializes writes so callers cannot race on the shared temporary file.
   @override
   Future<void> save(GameState state) {
     final write = _writeQueue.then((_) => _save(state));
