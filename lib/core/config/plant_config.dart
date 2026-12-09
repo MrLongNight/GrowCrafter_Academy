@@ -105,7 +105,8 @@ const double plantHumidityGrowthTolerancePercent = 45;
 const double plantMoistureStressWeight = 1;
 const double plantNutrientStressWeight = 0.8;
 const double plantTemperatureStressWeight = 1;
-const double plantHumidityStressWeight = 0.8;
+const double plantLowHumidityStressWeight = 0.8;
+const double plantHighHumidityStressWeight = 0.05;
 const double plantLightStressWeight = 0.7;
 
 /// Nutrient-use multipliers by growth phase.
