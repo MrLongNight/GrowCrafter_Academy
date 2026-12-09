@@ -43,3 +43,5 @@
 
 
 | D-030 | 2026-12-09 | Gebufferter FileAppLogger | Logeinträge werden bis zu 250 ms oder 50 Einträge gepuffert; `flush()` und Export erzwingen den Drain | Batches werden je Rotationssegment mit einem Append-/Flush-Zyklus geschrieben. Fehlgeschlagene Einträge bleiben in Reihenfolge im Speicher und werden beim nächsten Flush/Batch erneut versucht; Erfolg setzt den Fehlerzustand zurück und protokolliert die Recovery im In-Memory-Ringpuffer. | fest |
+
+| D-031 | 2026-12-09 | Vollständiges Core-Coverage-Gate | Jede Dart-Datei unter `lib/core/` muss in LCOV vorhanden sein und mindestens 80 % Zeilenabdeckung erreichen; aggregiert gelten mindestens 90 % | Fehlende LCOV-Dateien werden explizit als 0 % behandelt. Das Python-Gate wird mit Negativtests für fehlende Dateien und unterschrittene Einzel-/Gesamtgrenzen geprüft. | fest |
