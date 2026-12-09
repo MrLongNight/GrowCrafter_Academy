@@ -20,9 +20,7 @@ final class LedLamp {
 
   /// Relative light factor derived from power and distance.
   double get lightFactor =>
-      (powerWatts / 100) *
-      (30 / distanceCentimeters) *
-      (efficiency / 0.4);
+      (powerWatts / 100) * (30 / distanceCentimeters) * (efficiency / 0.4);
 }
 
 /// Exhaust fan capacity.
@@ -80,8 +78,13 @@ final class LightTimer {
 
   /// Whether the lamp is on at [hour] in the simulation day.
   bool isOnAt(int hour) {
-    if (hour < 0 || hour > 23 || onHour < 0 || onHour > 23 ||
-        offHour < 0 || offHour > 23 || onHour == offHour) {
+    if (hour < 0 ||
+        hour > 23 ||
+        onHour < 0 ||
+        onHour > 23 ||
+        offHour < 0 ||
+        offHour > 23 ||
+        onHour == offHour) {
       throw ArgumentError('Invalid light timer hours.');
     }
     if (onHour < offHour) return hour >= onHour && hour < offHour;
@@ -129,11 +132,7 @@ final class ClimateEquipmentSetup {
   /// Basic starter equipment with provisional balancing values.
   static const ClimateEquipmentSetup basic = ClimateEquipmentSetup(
     tentVolumeCubicMeters: 1,
-    lamp: LedLamp(
-      powerWatts: 100,
-      efficiency: 0.4,
-      distanceCentimeters: 30,
-    ),
+    lamp: LedLamp(powerWatts: 100, efficiency: 0.4, distanceCentimeters: 30),
     exhaust: ExhaustFan(airflowCubicMetersPerHour: 30),
     filter: CarbonFilter(resistance: 0.15),
     circulation: CirculationFan(airMovement: 0.35),
@@ -154,9 +153,10 @@ final class ClimateEquipmentSetup {
       temperatureCelsius: (temperatureCelsius + sensor.temperatureErrorCelsius)
           .clamp(-10, 60)
           .toDouble(),
-      relativeHumidityPercent: (relativeHumidityPercent + sensor.humidityErrorPercent)
-          .clamp(0, 100)
-          .toDouble(),
+      relativeHumidityPercent:
+          (relativeHumidityPercent + sensor.humidityErrorPercent)
+              .clamp(0, 100)
+              .toDouble(),
     );
   }
 
@@ -169,9 +169,7 @@ final class ClimateEquipmentSetup {
     return ClimateEquipmentProfile(
       tentVolumeCubicMeters: tentVolumeCubicMeters,
       lampHeatLoad:
-          lamp.powerWatts *
-          (1 - lamp.efficiency) *
-          climateLampHeatPerWattScale,
+          lamp.powerWatts * (1 - lamp.efficiency) * climateLampHeatPerWattScale,
       exhaustEffectiveness: airExchange.clamp(0, 1).toDouble(),
       circulationEffectiveness: circulation.airMovement,
       filterResistance: filter.resistance,
