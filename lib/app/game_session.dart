@@ -31,13 +31,11 @@ final class GameSession extends Notifier<GameState?> {
   /// Loads the persisted state or creates a deterministic new game.
   Future<void> load() async {
     final clock = ref.read(clockProvider);
-    _repository ??= await SaveRepository.inApplicationSupport(
+    final repository = _repository ??= await SaveRepository.inApplicationSupport(
       onEvent: (event) => handleEvents([event]),
     );
-    _saveTrigger ??= DebouncedSaveTrigger(repository: _repository!);
-    final restored = await _repository!.loadAndValidate(
-      nowUtc: clock.nowUtc(),
-    );
+    _saveTrigger ??= DebouncedSaveTrigger(repository: repository);
+    final restored = await repository.loadAndValidate(nowUtc: clock.nowUtc());
     state = restored ??
         GameState.initial(nowUtc: clock.nowUtc(), rng: SeededRng(0));
   }
@@ -70,8 +68,9 @@ final class GameSession extends Notifier<GameState?> {
     final current = snapshot ?? state;
     if (current == null) return;
     if (_saveTrigger == null) {
-      _repository ??= await SaveRepository.inApplicationSupport();
-      _saveTrigger = DebouncedSaveTrigger(repository: _repository!);
+      final repository = _repository ??=
+          await SaveRepository.inApplicationSupport();
+      _saveTrigger = DebouncedSaveTrigger(repository: repository);
     }
     await _saveTrigger!.saveImmediately(current);
   }
