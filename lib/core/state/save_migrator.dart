@@ -57,7 +57,7 @@ abstract final class SaveMigrator {
     } else if (rawSettings != null) {
       throw const FormatException('Invalid settings object.');
     }
-    final permanentFactor = settings.remove('permanentSpeedFactor') ?? 'x2';
+    final permanentFactor = settings.remove('permanentSpeedFactor') ?? 'x1';
 
     result['settings'] = settings;
     result
