@@ -35,7 +35,7 @@ enum SpeedFactor {
 /// A single, non-stacking time boost with an explicit UTC interval.
 final class BoostState {
   /// Creates a boost and normalizes its interval to UTC.
-  BoostState({
+  new({
     required this.factor,
     required DateTime startsAtUtc,
     required DateTime endsAtUtc,
@@ -49,7 +49,7 @@ final class BoostState {
   }
 
   /// Restores a boost from its persistent JSON representation.
-  factory BoostState.fromJson(Map<String, Object?> json) {
+  factory fromJson(Map<String, Object?> json) {
     final factor = _readSpeedFactor(json['factor'], 'boost.factor');
     final startsAtUtc = _readUtcDate(json['startsAtUtc'], 'boost.startsAtUtc');
     final endsAtUtc = _readUtcDate(json['endsAtUtc'], 'boost.endsAtUtc');
@@ -105,7 +105,7 @@ final class BoostState {
 /// Persistent time settings with at most one active boost.
 final class TimeSettings {
   /// Creates time settings with a permanent x1 or x2 factor.
-  TimeSettings({
+  new({
     required this.permanentFactor,
     this.activeBoost,
     Map<String, Object?> additionalFields = const {},
@@ -117,7 +117,7 @@ final class TimeSettings {
   }
 
   /// Restores permanent and temporary time settings from JSON.
-  factory TimeSettings.fromJson(Map<String, Object?> json) {
+  factory fromJson(Map<String, Object?> json) {
     final permanentFactor = _readSpeedFactor(
       json['permanentFactor'],
       'time.permanentFactor',
@@ -176,13 +176,13 @@ final class TimeSettings {
   TimeSettings withoutActiveBoost() => copyWith(clearActiveBoost: true);
 }
 
-/// Typed name for the persisted time settings held by [GameState].
+/// Typed name for the persisted time settings in a game save.
 typedef TimeState = TimeSettings;
 
 /// One contiguous real-time interval evaluated at a single speed factor.
 final class TimeSegment {
   /// Creates a time segment.
-  const TimeSegment({required this.realDelta, required this.factor});
+  const new({required this.realDelta, required this.factor});
 
   /// Elapsed real time represented by this segment.
   final Duration realDelta;
