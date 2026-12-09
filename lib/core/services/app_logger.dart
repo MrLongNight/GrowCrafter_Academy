@@ -1,3 +1,4 @@
+// coverage: declaration-only
 /// Platform-independent logging contract for application and game services.
 abstract interface class AppLogger {
   /// Records a diagnostic message.
