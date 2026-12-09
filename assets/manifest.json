@@ -585,7 +585,7 @@
       "transferStatus": "in_repo",
       "role": "source_sheet",
       "sourceFile": "assets/source/generated/plant_growth_master_sheet_v2.png",
-      "processing": "explicit_cell_boxes_then_background_removed_and_shared_scaled",
+      "processing": "background_removed_then_cropped_and_normalized",
       "notes": "Five individual panel interiors are cropped by explicit pixel boxes to exclude the rendered black frames. Chroma-key uses the source pink's measured chromaticity; connected dark-pink floor shadows are removed with the background. Awaiting successful reprocessing and visual QA.",
       "derivedFiles": [
         "assets/sprites/pflanzen/pflanze_keimling_gesund.png",
