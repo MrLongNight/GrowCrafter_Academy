@@ -1,11 +1,21 @@
 import 'dart:io';
 
+import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/core/events/game_event.dart';
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/data/save/save_repository.dart';
 import 'package:growcrafter_academy/data/save/save_trigger.dart';
+
+final class RecordingSaveWriter implements SaveWriter {
+  final List<GameState> snapshots = [];
+
+  @override
+  Future<void> save(GameState state) async {
+    snapshots.add(state);
+  }
+}
 
 void main() {
   late Directory temporaryDirectory;
@@ -40,6 +50,25 @@ void main() {
 
     expect((await repository.load())?.toJson(), createState(2).toJson());
     await trigger.dispose();
+  });
+
+
+  test('100 updates across 70 seconds trigger one throttled save', () {
+    fakeAsync((async) {
+      final writer = RecordingSaveWriter();
+      final trigger = DebouncedSaveTrigger(
+        repository: writer,
+        debounceDuration: const Duration(seconds: 60),
+      );
+
+      for (var index = 0; index < 100; index++) {
+        trigger.schedule(createState(index));
+        async.elapse(const Duration(milliseconds: 700));
+      }
+      async.flushMicrotasks();
+
+      expect(writer.snapshots, hasLength(1));
+    });
   });
 
   test('immediate saves cancel a pending debounced save', () async {
