@@ -1,133 +1,136 @@
-# MVP Asset Status
+# MVP Asset-Status – GrowCrafter Academy
 
-Stand: 09.12.2026  
-Verbindliche Spezifikation und vollständige Zielplanung: [ASSETS.md](ASSETS.md). Dieses Dokument ist die operative Sichtprüfungsliste und trennt Rohgenerierung, Pipeline-Verarbeitung und manuelle Freigabe.
+Stand: 09.12.2026 · Basis: `main`, Commit `eb6ba68ba289b6e61af6531fdfb6a048ed9fdd6a`.
+
+Diese Liste ist der aktuelle Asset-Tracker. Der verbindliche Sollwert von ca. 140 Laufzeit-Sprites stammt aus `docs/ASSETS.md` §4. Sie enthält Laufzeit-Sprites sowie Quell-/Masterbilder; beides wird deshalb getrennt gezählt.
+
+## Gesamtfortschritt
+
+| Kennzahl | Stand |
+|---|---:|
+| Laufzeit-PNGs im Repo (`assets/sprites/**` + `assets/ui/**`) | **77 / ca. 140** |
+| Grober Laufzeit-Fortschritt | **55,0 %** |
+| Manifest-Einträge gesamt | **83** |
+| Quell-/Master-PNGs im Archiv | **6** |
+| Manifest-Einträge im Repo | **83 / 83** |
+| Final visuell freigegeben | **0** |
+| Sichtprüfung offen (`draft`) | **83** |
+
+## Status nach Kategorie
+
+| Kategorie | Manifest-Einträge | Im Repo | Generierungs-/Importstatus | Sichtprüfung |
+|---|---:|---:|---|---|
+| Equipment | 32 | 32 | Laufzeit-Assets und zugehörige Master vorhanden | Offen |
+| Pflanzen | 22 | 22 | Laufzeit-Assets und zugehörige Master vorhanden | Offen |
+| UI-Icons | 12 | 12 | Laufzeit-Assets und zugehörige Master vorhanden | Offen |
+| Gegenstände | 5 | 5 | Laufzeit-Assets und zugehörige Master vorhanden | Offen |
+| Shop-Kategorien | 7 | 7 | Laufzeit-Assets und zugehörige Master vorhanden | Offen |
+| Master/Quellbild | 5 | 5 | Originale/Archivdateien vorhanden | Offen |
 
 ## Status-Legende
 
-- **Quelle vorhanden** – ein Rohbild oder Master-Sheet ist im Repository bzw. als gespeicherte Generierung vorhanden.
-- **Pipeline konfiguriert** – Download, Freistellung, Zuschnitt und Zielnamen sind in `assets/downloads.json` und `assets/processing.json` hinterlegt.
-- **Importiert** – die Laufzeit-PNGs liegen im vorgesehenen Zielordner und sind im Manifest verknüpft.
-- **Sichtprüfung offen** – das Bild muss visuell auf Stil, Silhouette, Ränder, Schattenreste und Transparenz geprüft werden.
-- **Freigegeben** – erst nach bewusster Sichtprüfung. Ein erfolgreicher Pipeline-Lauf allein ist keine Freigabe.
+- **Generiert/übernommen:** Quelldatei ist erstellt bzw. eingebracht und im Manifest erfasst.
+- **Im Repo:** Datei liegt im aktuell geprüften `main`-Tree.
+- **Pipeline erfolgreich:** GitHub Action Nr. 97–100 lief erfolgreich; die Laufzeit-Sprites wurden zugeschnitten/normalisiert und Alpha wird übernommen oder durch den konfigurierten Chroma-Key erzeugt.
+- **Sichtprüfung offen:** Technischer Import ist kein Ersatz für die manuelle Kontrolle von Stil, Motiv, Kanten, unerwünschten Schatten und Maßstab. `draft` bleibt bestehen, bis das Asset sichtbar geprüft und ausdrücklich freigegeben wurde.
 
-## Verifizierter Transparenz- und Fortschrittsstand
+## Vollständige Einzelübersicht
 
-**Stand: 09.12.2026 · letzter erfolgreicher Asset-Import: `a1d8f03`**
+| Asset-ID | Kategorie | Datei im Repo | Quelle | Generierung/Import | Visuelle Freigabe |
+|---|---|---|---|---|---|
+| `grow_tent_closed` | Equipment | `assets/sprites/equipment/growzelt_geschlossen_leer.png` | User-Upload | Laufzeit-PNG vorhanden | Offen (draft) |
+| `grow_tent_open` | Equipment | `assets/sprites/equipment/growzelt_offen_leer.png` | User-Upload | Laufzeit-PNG vorhanden | Offen (draft) |
+| `plant_growth_master_sheet` | Master/Quellbild | `assets/source/generated/plant_growth_master_sheet.png` | ChatGPT | Quellbild/Archiv im Repo | Offen (draft) |
+| `game_status_icon_master_sheet` | Master/Quellbild | `assets/source/generated/game_status_icon_master_sheet.png` | ChatGPT | Quellbild/Archiv im Repo | Offen (draft) |
+| `thermo_hygrometer_background_removal_test` | Equipment | `assets/sprites/equipment/thermo_hygrometer_background_removal_test.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `led_lampe_shop` | Equipment | `assets/sprites/equipment/equip_led_lampe_shop.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `led_lampe_ingame_off` | Equipment | `assets/sprites/equipment/equip_led_lampe_ingame_off.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `led_lampe_ingame_on` | Equipment | `assets/sprites/equipment/equip_led_lampe_ingame_on.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `abluftventilator_shop` | Equipment | `assets/sprites/equipment/equip_abluftventilator_shop.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `aktivkohlefilter_shop` | Equipment | `assets/sprites/equipment/equip_aktivkohlefilter_shop.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `umluftventilator_shop` | Equipment | `assets/sprites/equipment/equip_umluftventilator_shop.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `umluftventilator_ingame_base` | Equipment | `assets/sprites/equipment/equip_umluftventilator_ingame_base.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `equip_umluftventilator_anim_01` | Equipment | `assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_01.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `equip_umluftventilator_anim_02` | Equipment | `assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_02.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `equip_umluftventilator_anim_03` | Equipment | `assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_03.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `equip_umluftventilator_anim_04` | Equipment | `assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_04.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `equip_umluftventilator_anim_05` | Equipment | `assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_05.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `equip_umluftventilator_anim_06` | Equipment | `assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_06.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `equip_umluftventilator_anim_07` | Equipment | `assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_07.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `equip_umluftventilator_anim_08` | Equipment | `assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_08.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `flexschlauch_shop` | Equipment | `assets/sprites/equipment/equip_flexschlauch_shop.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `flexschlauch_ingame` | Equipment | `assets/sprites/equipment/equip_flexschlauch_ingame.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `gegenstaende_master_sheet` | Gegenstände | `assets/source/generated/gegenstaende/master_sheet.png` | Game Asset Studio | Quellbild/Archiv im Repo | Offen (draft) |
+| `gegenstand_buch_lernen` | Gegenstände | `assets/sprites/gegenstaende/gegenstand_buch_lernen.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `gegenstand_stern_voll` | Gegenstände | `assets/sprites/gegenstaende/gegenstand_stern_voll.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `gegenstand_stern_leer` | Gegenstände | `assets/sprites/gegenstaende/gegenstand_stern_leer.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `gegenstand_klemmbrett` | Gegenstände | `assets/sprites/gegenstaende/gegenstand_klemmbrett.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `ui_status_icons_master_sheet` | Master/Quellbild | `assets/source/generated/ui/status_icons_master_sheet.png` | Game Asset Studio | Quellbild/Archiv im Repo | Offen (draft) |
+| `ui_icon_wasser` | UI-Icons | `assets/ui/icons/ui_icon_wasser.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `ui_icon_naehrstoffe` | UI-Icons | `assets/ui/icons/ui_icon_naehrstoffe.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `ui_icon_licht` | UI-Icons | `assets/ui/icons/ui_icon_licht.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `ui_icon_temperatur` | UI-Icons | `assets/ui/icons/ui_icon_temperatur.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `ui_icon_luftfeuchte` | UI-Icons | `assets/ui/icons/ui_icon_luftfeuchte.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `ui_icon_gesundheit` | UI-Icons | `assets/ui/icons/ui_icon_gesundheit.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `ui_icon_stress` | UI-Icons | `assets/ui/icons/ui_icon_stress.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `ui_icon_coin` | UI-Icons | `assets/ui/icons/ui_icon_coin.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `ui_icon_pruefung` | UI-Icons | `assets/ui/icons/ui_icon_pruefung.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `ui_icon_tagebuch` | UI-Icons | `assets/ui/icons/ui_icon_tagebuch.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `ui_icon_stern_voll` | UI-Icons | `assets/ui/icons/ui_icon_stern_voll.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `ui_icon_stern_leer` | UI-Icons | `assets/ui/icons/ui_icon_stern_leer.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `plant_growth_master_sheet_v2` | Master/Quellbild | `assets/source/generated/plant_growth_master_sheet_v2.png` | Game Asset Studio | Quellbild/Archiv im Repo | Offen (draft) |
+| `pflanze_keimling_gesund` | Pflanzen | `assets/sprites/pflanzen/pflanze_keimling_gesund.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `pflanze_saemling_gesund` | Pflanzen | `assets/sprites/pflanzen/pflanze_saemling_gesund.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `pflanze_veg1_gesund` | Pflanzen | `assets/sprites/pflanzen/pflanze_veg1_gesund.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `pflanze_veg2_gesund` | Pflanzen | `assets/sprites/pflanzen/pflanze_veg2_gesund.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `pflanze_bluete2_gesund` | Pflanzen | `assets/sprites/pflanzen/pflanze_bluete2_gesund.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `pflanze_samen_gesund` | Pflanzen | `assets/sprites/pflanzen/pflanze_samen_gesund.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `pflanze_vorbluete_gesund` | Pflanzen | `assets/sprites/pflanzen/pflanze_vorbluete_gesund.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `pflanze_bluete1_gesund` | Pflanzen | `assets/sprites/pflanzen/pflanze_bluete1_gesund.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `pflanze_bluete3_gesund` | Pflanzen | `assets/sprites/pflanzen/pflanze_bluete3_gesund.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `pflanze_erntereif_gesund` | Pflanzen | `assets/sprites/pflanzen/pflanze_erntereif_gesund.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `pflanze_veg2_welk` | Pflanzen | `assets/sprites/pflanzen/pflanze_veg2_welk.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `pflanze_veg2_ueberwaessert` | Pflanzen | `assets/sprites/pflanzen/pflanze_veg2_ueberwaessert.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `pflanze_veg2_mangel` | Pflanzen | `assets/sprites/pflanzen/pflanze_veg2_mangel.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `pflanze_veg2_brand` | Pflanzen | `assets/sprites/pflanzen/pflanze_veg2_brand.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `pflanze_veg2_hitze` | Pflanzen | `assets/sprites/pflanzen/pflanze_veg2_hitze.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `pflanze_veg2_schimmel` | Pflanzen | `assets/sprites/pflanzen/pflanze_veg2_schimmel.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `pflanze_bluete2_welk` | Pflanzen | `assets/sprites/pflanzen/pflanze_bluete2_welk.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `pflanze_bluete2_ueberwaessert` | Pflanzen | `assets/sprites/pflanzen/pflanze_bluete2_ueberwaessert.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `pflanze_bluete2_mangel` | Pflanzen | `assets/sprites/pflanzen/pflanze_bluete2_mangel.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `pflanze_bluete2_brand` | Pflanzen | `assets/sprites/pflanzen/pflanze_bluete2_brand.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `pflanze_bluete2_hitze` | Pflanzen | `assets/sprites/pflanzen/pflanze_bluete2_hitze.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `pflanze_bluete2_schimmel` | Pflanzen | `assets/sprites/pflanzen/pflanze_bluete2_schimmel.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `thermo_hygrometer_shop` | Equipment | `assets/sprites/equipment/equip_thermo_hygrometer_shop.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `timer_switch_shop` | Equipment | `assets/sprites/equipment/equip_timer_switch_shop.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `plant_pot_small_shop` | Equipment | `assets/sprites/equipment/equip_plant_pot_small_shop.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `plant_pot_large_shop` | Equipment | `assets/sprites/equipment/equip_plant_pot_large_shop.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `watering_can_shop` | Equipment | `assets/sprites/equipment/equip_watering_can_shop.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `soil_bag_shop` | Equipment | `assets/sprites/equipment/equip_soil_bag_shop.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `pruning_scissors_shop` | Equipment | `assets/sprites/equipment/equip_pruning_scissors_shop.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `drying_net_shop` | Equipment | `assets/sprites/equipment/equip_drying_net_shop.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `nutrient_growth_bottle_shop` | Equipment | `assets/sprites/equipment/equip_nutrient_growth_bottle_shop.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `nutrient_bloom_bottle_shop` | Equipment | `assets/sprites/equipment/equip_nutrient_bloom_bottle_shop.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `storage_jar_shop` | Equipment | `assets/sprites/equipment/equip_storage_jar_shop.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `digital_scale_shop` | Equipment | `assets/sprites/equipment/equip_digital_scale_shop.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `shop_category_icons_master_sheet` | Master/Quellbild | `assets/source/generated/shop/shop_category_icons_master_sheet.png` | Game Asset Studio | Quellbild/Archiv im Repo | Offen (draft) |
+| `shop_kategorie_genetik` | Shop-Kategorien | `assets/sprites/shop/categories/shop_kategorie_genetik.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `shop_kategorie_substrat` | Shop-Kategorien | `assets/sprites/shop/categories/shop_kategorie_substrat.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `shop_kategorie_licht` | Shop-Kategorien | `assets/sprites/shop/categories/shop_kategorie_licht.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `shop_kategorie_klima` | Shop-Kategorien | `assets/sprites/shop/categories/shop_kategorie_klima.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `shop_kategorie_bewaesserung` | Shop-Kategorien | `assets/sprites/shop/categories/shop_kategorie_bewaesserung.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `shop_kategorie_naehrstoffe` | Shop-Kategorien | `assets/sprites/shop/categories/shop_kategorie_naehrstoffe.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
+| `shop_kategorie_ernte` | Shop-Kategorien | `assets/sprites/shop/categories/shop_kategorie_ernte.png` | Game Asset Studio | Laufzeit-PNG vorhanden | Offen (draft) |
 
-- **60 PNG-Dateien mit echter Alpha-Transparenz liegen im Repository.**
-- Davon **58 aufbereitete Laufzeit-Sprites**: 20 Equipment-Dateien, 4 Gegenstands-Sprites, 12 UI-Statussymbole, 10 gesunde Pflanzenphasen und 12 Pflanzen-Zustandsvarianten.
-- Die 20 Equipment-Dateien umfassen 11 reguläre Sprite-Kandidaten, 8 Rotorframes aus einem verworfenen Animationssatz und 1 Thermo-Hygrometer-QA-Test. Rotorframes bleiben verworfen; der Thermo-Hygrometer ist kein finales Shop-/Ingame-Asset.
-- Zusätzlich liegen **2 transparente Growzelt-Originale** unter `assets/source/generated/`; sie bleiben als unveränderte Quellen erhalten.
-- Das Manifest enthält **63 aktive Einträge**; alle 63 sind im Repository. **Formell freigegeben: 0 von 63.** Transparenz und erfolgreicher Import ersetzen keine manuelle Sichtfreigabe.
+## Letzte Asset-Importläufe
 
-Die **40 Sichtprüfungs-Kandidaten** bestehen aus 4 Gegenständen, 12 UI-Symbolen, 10 gesunden Pflanzenphasen, 12 Pflanzen-Zustandsvarianten und 2 Growzelt-Ansichten. Alle 58 Laufzeit-Sprites sind technisch als RGBA-PNG mit echtem Alpha-Kanal geprüft: 34 Dateien à 256×256 und 24 Dateien à 512×512.
+| Workflow | Ergebnis |
+|---|---|
+| [Import Nr. 97](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48226425378) | Erfolgreich – erste vier neue Equipment-Sprites |
+| [Import Nr. 98](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48226741050) | Erfolgreich – zweite Vierergruppe |
+| [Import Nr. 99](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48228240795) | Erfolgreich – dritte Vierergruppe |
+| [Import Nr. 100](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48228466962) | Erfolgreich – sieben Shop-Kategorie-Icons aus einem Master-Sheet |
 
-Die zwölf Zustandsvarianten sind für `veg2` und `bluete2` vorhanden. Vier Motive wurden neu generiert, die `veg2_welk`-Grafik erhielt einen Crop-Box-Zuschnitt gegen schwarze Randstreifen. Überwässerung, Mangel und Blütenschimmel sind visuell klar; die beiden Hitze-Varianten sind weiterhin zu subtil und müssen vor einer Freigabe nachgebessert werden. Alle zwölf bleiben `draft`.
+QA-Artefakt des letzten Laufs: [growcrafter-asset-qa](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48228466962).
 
-Die beiden Growzelt-Originale wurden zusätzlich auf 512×512-RGBA-Laufzeitdateien normiert. Die geschlossene und geöffnete Ansicht liegen im Equipment-Ordner; die Varianten müssen noch auf gleiche Grundhöhe, Bodenlinie und plausible Öffnungsgeometrie geprüft werden.
-
-Die neue UI-Quelle liefert elf Statussymbole aus dem 4×3-Sheet; der leere Stern wird aus dem passenden Gegenstands-Sprite wiederverwendet. Das alte opake Statussymbol-Sheet bleibt als Altquelle archiviert. Das alte ungleichmäßige Pflanzen-Master ist ebenfalls archiviert; die neue 1×5-Quelle wurde mit expliziten Zellkoordinaten, Randbereinigung und Chroma-Key verarbeitet.
-
-**Letzte erfolgreiche gezielte Importe:**
-- Kleine Gegenstände: [GitHub Action #48216598536](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48216598536).
-- UI-Statussymbole: [GitHub Action #48218171745](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48218171745).
-- Gesunde Pflanzenphasen: [GitHub Action #48221194458](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48221194458).
-- Zwölf Zustandsvarianten, einschließlich nachgeschärfter Versionen: [GitHub Action #48223401589](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48223401589).
-- Schwarze Randstreifen aus `veg2_welk` entfernt; Crop-Box-Regressionstest und erneuter Import erfolgreich: [GitHub Action #48223948195](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48223948195).
-- Growzelt geschlossen/offen: [GitHub Action #48224462733](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48224462733).
-
-## Aktueller Stand nach Asset-Gruppe
-
-| Gruppe | Vorhanden / Umfang | Pipeline / Ablage | Sichtprüfung / Freigabe |
-|---|---|---|---|
-| Kleine Gegenstände | Neues 4er-Master-Sheet: Lernbuch, voller Stern, leerer Stern, Klemmbrett (2×2) | **Importiert** nach `assets/sprites/gegenstaende/`; 4 Dateien à 256×256, Alpha-Kanal technisch geprüft | **Sichtprüfung offen** – die Kontaktbogen-Vorschau ist sauber; finale Freigabe bleibt beim Nutzer |
-| UI-Statussymbole | Neue 4×3-Generierung (`cmxfjmxdf0009lc084hbyf916`); elf Symbole aus dem Sheet, leerer Stern aus dem Gegenstands-Asset | **Importiert** nach `assets/ui/icons/`; 12 PNGs à 256×256, Alpha-Kanal technisch geprüft | **Sichtprüfung offen** – die 12 Symbole sind importiert und im Kontaktbogen geprüft; finale Freigabe bleibt beim Nutzer |
-| Pflanzen-Wachstum | Zehn gesunde Phasen vollständig vorhanden; 5 aus dem 1×5-Master, 5 als Einzel-Sprites | **Importiert** nach `assets/sprites/pflanzen/`; 10 Dateien à 512×512, RGBA mit echtem Alpha-Kanal | **Sichtprüfung offen** – Silhouetten, Stufenabstände, identische Topfgröße und Blütenprogression prüfen |
-| Pflanzen-Zustände | 12 Varianten vorhanden: 6 Zustände für `veg2`, 6 Zustände für `bluete2` (welk, ueberwaessert, mangel, brand, hitze, schimmel) | **Importiert** nach `assets/sprites/pflanzen/`; 12 Dateien à 512×512, RGBA mit echtem Alpha-Kanal | **Sichtprüfung offen** – Überwässerung, Mangel und Blütenschimmel klar; beide Hitze-Varianten noch zu subtil und nachzubessern |
-| Growzelt | Geschlossene und offene Ansicht vorhanden | **Importiert** nach `assets/sprites/equipment/`; 2 Dateien à 512×512, RGBA mit echtem Alpha-Kanal | **Sichtprüfung offen** – Grundhöhe, Bodenlinie und Öffnungsgeometrie zwischen beiden Varianten vergleichen |
-| Equipment | 20 Laufzeitdateien im Ordner, darunter 2 Growzelt-Ansichten; LED, Lüfter, Filter und Flexschlauch | `assets/sprites/equipment/`; 11 reguläre Kandidaten, 8 verworfene Rotorframes, 1 Thermo-Hygrometer-QA-Test | **Gemischt / offen** – 8 Rotorframes nicht freigeben; Thermo-Hygrometer ist kein finales Shop-/Ingame-Asset; übrige Silhouetten und Größen prüfen |
-| Wohnung / Szenen | Noch kein freigegebener Satz für Tag/Abend/Nacht und Wohnungsdekoration im aktiven Manifest | Zielstruktur laut ASSETS.md | **Fehlt / nicht begonnen** |
-| Charakter | Noch kein freigegebenes Teile- oder Frameset im aktiven Manifest | Asset-Spike A1 (Teile-Puppe vs. Frame-Sets) ist laut ASSETS.md separat zu entscheiden | **Fehlt / nicht begonnen** |
-| Growshop | Innenraum, Theke, Kategorie-Icons und Verkäufer-Portraits noch nicht als freigegebener Satz vorhanden | Zielstruktur laut ASSETS.md | **Fehlt / nicht begonnen** |
-| Ernte / Entsorgung | Trocknung, Gläser, Trockennetz und Entsorgungs-Props noch nicht als freigegebener Satz vorhanden | Zielstruktur laut ASSETS.md | **Fehlt / nicht begonnen** |
-| Kurse / Lernen | Cover, Kursteil-Icons und Stempel/Abzeichen noch nicht als freigegebener Satz vorhanden | Zielstruktur laut ASSETS.md | **Fehlt / nicht begonnen** |
-| Job-Szene | Lagerhintergrund und Props noch nicht als freigegebener Satz vorhanden | Zielstruktur laut ASSETS.md | **Fehlt / nicht begonnen** |
-
-## Sichtprüfung – neu hinzugefügte Gegenstände
-
-| ID | Erwartete Datei | Rohquelle | Import | Sichtprüfung |
-|---|---|---|---|---|
-| `gegenstand_buch_lernen` | `assets/sprites/gegenstaende/gegenstand_buch_lernen.png` | 2×2-Master, Zelle 1 | **Importiert**, 256×256, Alpha geprüft | Offen – Form und Lesbarkeit prüfen |
-| `gegenstand_stern_voll` | `assets/sprites/gegenstaende/gegenstand_stern_voll.png` | 2×2-Master, Zelle 2 | **Importiert**, 256×256, Alpha geprüft | Offen – gleiche Sternform wie leerer Stern prüfen |
-| `gegenstand_stern_leer` | `assets/sprites/gegenstaende/gegenstand_stern_leer.png` | 2×2-Master, Zelle 3 | **Importiert**, 256×256, Alpha geprüft | Offen – gleiche Sternform wie voller Stern prüfen |
-| `gegenstand_klemmbrett` | `assets/sprites/gegenstaende/gegenstand_klemmbrett.png` | 2×2-Master, Zelle 4 | **Importiert**, 256×256, Alpha geprüft | Offen – Silhouette und Klammer prüfen |
-
-## Sichtprüfung – UI-Statussymbole
-
-| ID | Datei | Rohquelle | Import | Sichtprüfung |
-|---|---|---|---|---|
-| `ui_icon_wasser` | `assets/ui/icons/ui_icon_wasser.png` | UI-Master, Reihe 1 Spalte 1 | Importiert, 256×256, Alpha geprüft | Offen |
-| `ui_icon_naehrstoffe` | `assets/ui/icons/ui_icon_naehrstoffe.png` | UI-Master, Reihe 1 Spalte 2 | Importiert, 256×256, Alpha geprüft | Offen |
-| `ui_icon_licht` | `assets/ui/icons/ui_icon_licht.png` | UI-Master, Reihe 1 Spalte 3 | Importiert, 256×256, Alpha geprüft | Offen |
-| `ui_icon_temperatur` | `assets/ui/icons/ui_icon_temperatur.png` | UI-Master, Reihe 1 Spalte 4 | Importiert, 256×256, Alpha geprüft | Offen |
-| `ui_icon_luftfeuchte` | `assets/ui/icons/ui_icon_luftfeuchte.png` | UI-Master, Reihe 2 Spalte 1 | Importiert, 256×256, Alpha geprüft | Offen |
-| `ui_icon_gesundheit` | `assets/ui/icons/ui_icon_gesundheit.png` | UI-Master, Reihe 2 Spalte 2 | Importiert, 256×256, Alpha geprüft | Offen |
-| `ui_icon_stress` | `assets/ui/icons/ui_icon_stress.png` | UI-Master, Reihe 2 Spalte 3 | Importiert, 256×256, Alpha geprüft | Offen |
-| `ui_icon_coin` | `assets/ui/icons/ui_icon_coin.png` | UI-Master, Reihe 2 Spalte 4 | Importiert, 256×256, Alpha geprüft | Offen |
-| `ui_icon_pruefung` | `assets/ui/icons/ui_icon_pruefung.png` | UI-Master, Reihe 3 Spalte 1 | Importiert, 256×256, Alpha geprüft | Offen |
-| `ui_icon_tagebuch` | `assets/ui/icons/ui_icon_tagebuch.png` | UI-Master, Reihe 3 Spalte 2 | Importiert, 256×256, Alpha geprüft | Offen |
-| `ui_icon_stern_voll` | `assets/ui/icons/ui_icon_stern_voll.png` | UI-Master, Reihe 3 Spalte 3 | Importiert, 256×256, Alpha geprüft | Offen |
-| `ui_icon_stern_leer` | `assets/ui/icons/ui_icon_stern_leer.png` | Wiederverwendet aus `gegenstand_stern_leer` | Importiert, 256×256, Alpha geprüft | Offen |
-
-## Sichtprüfung – gesunde Pflanzen-Wachstumsphasen
-
-| ID | Datei | Quelle | Import | Sichtprüfung |
-|---|---|---|---|---|
-| `pflanze_samen_gesund` | `assets/sprites/pflanzen/pflanze_samen_gesund.png` | Einzel-Sprite | Importiert, 512×512, Alpha geprüft; Inhaltsskalierung angepasst | Offen – Topfgröße gegen übrige Phasen prüfen |
-| `pflanze_keimling_gesund` | `assets/sprites/pflanzen/pflanze_keimling_gesund.png` | 1×5-Master, Zelle 1 | Importiert, 512×512, Alpha geprüft | Offen – Blatt-/Keimform prüfen |
-| `pflanze_saemling_gesund` | `assets/sprites/pflanzen/pflanze_saemling_gesund.png` | 1×5-Master, Zelle 2 | Importiert, 512×512, Alpha geprüft | Offen – Übergang zum Keimling prüfen |
-| `pflanze_veg1_gesund` | `assets/sprites/pflanzen/pflanze_veg1_gesund.png` | 1×5-Master, Zelle 3 | Importiert, 512×512, Alpha geprüft | Offen – erste Verzweigungen prüfen |
-| `pflanze_veg2_gesund` | `assets/sprites/pflanzen/pflanze_veg2_gesund.png` | 1×5-Master, Zelle 4 | Importiert, 512×512, Alpha geprüft | Offen – Vergleichsreferenz für Topf und Stil |
-| `pflanze_vorbluete_gesund` | `assets/sprites/pflanzen/pflanze_vorbluete_gesund.png` | Einzel-Sprite | Importiert, 512×512, Alpha geprüft; isolierte Partikel entfernt | Offen – Vorblüte ohne entwickelte Buds prüfen |
-| `pflanze_bluete1_gesund` | `assets/sprites/pflanzen/pflanze_bluete1_gesund.png` | Einzel-Sprite | Importiert, 512×512, Alpha geprüft; isolierte Hintergrundpartikel entfernt | Offen – frühe Blüte gegen Vorblüte abgrenzen |
-| `pflanze_bluete2_gesund` | `assets/sprites/pflanzen/pflanze_bluete2_gesund.png` | 1×5-Master, Zelle 5 | Importiert, 512×512, Alpha geprüft | Offen – mittlere Blüte prüfen |
-| `pflanze_bluete3_gesund` | `assets/sprites/pflanzen/pflanze_bluete3_gesund.png` | Einzel-Sprite | Importiert, 512×512, Alpha geprüft; isolierte Partikel entfernt | Offen – Blütendichte und Blattanteil prüfen |
-| `pflanze_erntereif_gesund` | `assets/sprites/pflanzen/pflanze_erntereif_gesund.png` | Einzel-Sprite | Importiert, 512×512, Alpha geprüft; isolierte Partikel entfernt | Offen – Ernte-Reife klar von Blüte 3 trennen |
- 
-## Sichtprüfung – Pflanzen-Zustandsvarianten
-
-| ID | Datei | Referenz | Import | Sichtprüfung |
-|---|---|---|---|---|
-| `pflanze_veg2_welk` | `assets/sprites/pflanzen/pflanze_veg2_welk.png` | Vegetation 2 gesund | Importiert, 512×512, Alpha geprüft; schwarze Randstreifen per Crop-Box entfernt | Offen – stärkere Blatt-Hängung gegen gesund prüfen |
-| `pflanze_veg2_ueberwaessert` | `assets/sprites/pflanzen/pflanze_veg2_ueberwaessert.png` | Vegetation 2 gesund | Importiert, 512×512, Alpha geprüft | Offen – abgesenkte Blätter und nasse Erde gut erkennbar |
-| `pflanze_veg2_mangel` | `assets/sprites/pflanzen/pflanze_veg2_mangel.png` | Vegetation 2 gesund | Importiert, 512×512, Alpha geprüft | Offen – gelbe untere Blätter klar erkennbar |
-| `pflanze_veg2_brand` | `assets/sprites/pflanzen/pflanze_veg2_brand.png` | Vegetation 2 gesund | Importiert, 512×512, Alpha geprüft | Offen – braune Blattspitzen bei Zielgröße prüfen |
-| `pflanze_veg2_hitze` | `assets/sprites/pflanzen/pflanze_veg2_hitze.png` | Vegetation 2 gesund | Importiert, 512×512, Alpha geprüft | **Nachbesserung** – Blatt-Curling im Kontaktbogen zu schwach |
-| `pflanze_veg2_schimmel` | `assets/sprites/pflanzen/pflanze_veg2_schimmel.png` | Vegetation 2 gesund | Importiert, 512×512, Alpha geprüft | Offen – weiße/graue Blattbeläge sichtbar |
-| `pflanze_bluete2_welk` | `assets/sprites/pflanzen/pflanze_bluete2_welk.png` | Blüte 2 gesund | Importiert, 512×512, Alpha geprüft | Offen – Blatt-Hängung gegen gesund prüfen |
-| `pflanze_bluete2_ueberwaessert` | `assets/sprites/pflanzen/pflanze_bluete2_ueberwaessert.png` | Blüte 2 gesund | Importiert, 512×512, Alpha geprüft | Offen – hängende Fächerblätter gut erkennbar |
-| `pflanze_bluete2_mangel` | `assets/sprites/pflanzen/pflanze_bluete2_mangel.png` | Blüte 2 gesund | Importiert, 512×512, Alpha geprüft | Offen – gelbe untere Blätter klar erkennbar |
-| `pflanze_bluete2_brand` | `assets/sprites/pflanzen/pflanze_bluete2_brand.png` | Blüte 2 gesund | Importiert, 512×512, Alpha geprüft | Offen – braune Blattspitzen bei Zielgröße prüfen |
-| `pflanze_bluete2_hitze` | `assets/sprites/pflanzen/pflanze_bluete2_hitze.png` | Blüte 2 gesund | Importiert, 512×512, Alpha geprüft | **Nachbesserung** – Blatt-Curling im Kontaktbogen zu schwach |
-| `pflanze_bluete2_schimmel` | `assets/sprites/pflanzen/pflanze_bluete2_schimmel.png` | Blüte 2 gesund | Importiert, 512×512, Alpha geprüft | Offen – weiße/graue Blütenbeläge deutlich sichtbar |
- 
-## Sichtprüfung – Growzelt-Varianten
-
-| ID | Datei | Quelle | Import | Sichtprüfung |
-|---|---|---|---|---|
-| `grow_tent_closed` | `assets/sprites/equipment/growzelt_geschlossen_leer.png` | Transparentes Original, geschlossen | Importiert, 512×512, RGBA mit Alpha geprüft | Offen – Grundhöhe, Bodenlinie und Größenverhältnis zur offenen Variante prüfen |
-| `grow_tent_open` | `assets/sprites/equipment/growzelt_offen_leer.png` | Transparentes Original, geöffnet | Importiert, 512×512, RGBA mit Alpha geprüft | Offen – Türgeometrie und Grundhöhe zur geschlossenen Variante prüfen |
-
-**Prüfkriterien:** Comic-Stil passend zu den vorhandenen Szenen; keine Außen-/Kontaktschatten; keine Magenta-Reste; echte Transparenz außerhalb der Objektkontur; vollständige Silhouette; zentriert und bei Zielgröße lesbar. Erst nach dieser Prüfung Status in `assets/manifest.json` auf `approved` setzen.
-
-## Nächste Asset-Pakete
-
-1. Den kombinierten **40er-Kontaktbogen** und den separaten 12er-Zustandsbogen sichtprüfen; bis dahin bleiben alle 63 Manifest-Einträge `draft`.
-2. Die Grundhöhe und Bodenlinie der beiden Growzelt-Ansichten angleichen, falls die Sichtprüfung einen Größenversatz bestätigt.
-3. Die beiden Hitze-Zustände visuell verstärken und erneut importieren.
-4. Restliches MVP-Equipment priorisiert nach tatsächlichem Bedarf der Shop- und Wohnungsszene ergänzen.
-5. Wohnung, Charakter, Growshop, Ernte/Entsorgung, Kurse und Job-Szene nach den Vorgaben aus `ASSETS.md` vervollständigen.
-
-
-**Wichtig:** Die Angabe „ca. 140 Laufzeit-Sprites“ in ASSETS.md ist die grobe MVP-Zielgröße, kein bereits erreichter Fertigstellungsgrad. Dieses Statusdokument zählt nur nachweislich vorhandene Quellen und Ausgaben; nicht erzeugte Assets werden nicht als fertig gezählt.
+**Wichtig:** Die 77 vorhandenen Laufzeit-PNGs sind technisch importiert, aber alle 83 Manifest-Einträge stehen noch auf `draft`. Es gibt daher aktuell noch keine manuell visuell freigegebenen Assets.
