@@ -207,9 +207,16 @@ _simulate({
   final completed = plant.stage == PlantStage.ripe &&
       plant.health > 0 &&
       plant.rootHealth > 0;
-  final optimalSeconds = plant.careStats.values
-      .whereType<int>()
-      .fold<int>(0, (total, value) => total + value);
+  final optimalSeconds = plant.careStats.entries
+      .where(
+        (entry) =>
+            PlantStage.values.any((stage) => stage.name == entry.key) &&
+            entry.value is int,
+      )
+      .fold<int>(
+        0,
+        (total, entry) => total + (entry.value! as int),
+      );
   return (
     completed: completed,
     durationSeconds: plant.ageSimSeconds,
