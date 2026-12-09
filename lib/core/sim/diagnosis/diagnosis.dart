@@ -39,7 +39,8 @@ final class DiagnosisFinding {
   final String? learnLinkId;
 }
 
-/// Deterministic symptom scoring; never returns prose or a single assumed cause.
+/// Deterministic symptom scoring; never returns prose or a single assumed
+/// cause.
 abstract final class Diagnosis {
   /// Returns visible symptoms for [plant] under the current [climate].
   static List<DiagnosisFinding> forPlant(
