@@ -241,6 +241,16 @@
       "id": "seed_packet_violet_variant_shop",
       "url": "https://nebulacafe.studio/api/image/cmxfmorg3003blc08zwy5ojs9?i=0&download=1",
       "path": "assets/source/generated/equipment/seed_packet_violet_variant_shop.png"
+    },
+    {
+      "id": "shop_npc_portraits_master_sheet",
+      "url": "https://nebulacafe.studio/api/image/cmxfmq0ar003dlc082rjwsa8l?i=0&download=1",
+      "path": "assets/source/generated/shop/shop_npc_portraits_master_sheet.png"
+    },
+    {
+      "id": "seed_bank_emblems_master_sheet",
+      "url": "https://nebulacafe.studio/api/image/cmxfmqe1g003flc08uacq6jbo?i=0&download=1",
+      "path": "assets/source/generated/shop/seed_bank_emblems_master_sheet.png"
     }
   ],
   "processing": "assets/processing.json"

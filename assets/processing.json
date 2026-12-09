@@ -1097,6 +1097,62 @@
         "edge_tolerance": 0.22,
         "min_brightness": 35
       }
+    },
+    {
+      "id": "shop_npc_portraits_master_sheet",
+      "source": "assets/source/generated/shop/shop_npc_portraits_master_sheet.png",
+      "mode": "grid",
+      "rows": 2,
+      "columns": 2,
+      "names": [
+        "shop_npc_neutral",
+        "shop_npc_happy",
+        "shop_npc_surprised",
+        null
+      ],
+      "output_dir": "assets/sprites/shop/npc",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "cell_inset": 22,
+      "background_removal": {
+        "color": [
+          255,
+          0,
+          255
+        ],
+        "chroma_tolerance": 0.06,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35
+      }
+    },
+    {
+      "id": "seed_bank_emblems_master_sheet",
+      "source": "assets/source/generated/shop/seed_bank_emblems_master_sheet.png",
+      "mode": "grid",
+      "rows": 2,
+      "columns": 2,
+      "names": [
+        "shop_samenbank_01",
+        "shop_samenbank_02",
+        "shop_samenbank_03",
+        null
+      ],
+      "output_dir": "assets/sprites/shop/seed_banks",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "cell_inset": 22,
+      "background_removal": {
+        "color": [
+          255,
+          0,
+          255
+        ],
+        "chroma_tolerance": 0.06,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35
+      }
     }
   ]
 }
