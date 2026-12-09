@@ -287,10 +287,6 @@ List<String> _contributingFactors({
   final factors = <String>[];
   if (germinationFailed) factors.add('germinationFailed');
   if (mold) factors.add('moldPressure');
-  if (temperature < plantLowTemperatureStressCelsius ||
-      temperature > plantHighTemperatureStressCelsius) {
-    factors.add('temperatureStress');
-  }
   if (substratePh < plantLowSubstratePhStress ||
       substratePh > plantHighSubstratePhStress) {
     factors.add('substratePhStress');
