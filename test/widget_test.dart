@@ -52,6 +52,36 @@ void main() {
     expect(find.byTooltip('Settings'), findsOneWidget);
   });
 
+  testWidgets('home and settings stay constrained in landscape and split view', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1920, 1080);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(const MyApp());
+    await tester.pumpAndSettle();
+
+    final homeConstraints = tester.widget<ConstrainedBox>(
+      find.byKey(const Key('home-content-constraints')),
+    );
+    expect(homeConstraints.constraints.maxWidth, 1200);
+    expect(find.byType(SafeArea), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Einstellungen'));
+    await tester.pumpAndSettle();
+
+    final settingsConstraints = tester.widget<ConstrainedBox>(
+      find.byKey(const Key('settings-content-constraints')),
+    );
+    expect(settingsConstraints.constraints.maxWidth, 720);
+
+    tester.view.physicalSize = const Size(520, 800);
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+  });
+
   test(
     'generates German and English plural messages with placeholders',
     () async {
