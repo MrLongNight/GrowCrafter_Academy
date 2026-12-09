@@ -247,8 +247,7 @@ final class RoomState {
     required this.equipment,
     required this.environment,
     Map<String, Object?> additionalFields = const {},
-  }) :
-       additionalFields = freezeJsonObject(additionalFields) {
+  }) : additionalFields = freezeJsonObject(additionalFields) {
     if (plantSlots < 0 || plantSlots > 3) {
       throw ArgumentError.value(plantSlots, 'plantSlots');
     }
