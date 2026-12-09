@@ -86,7 +86,7 @@ abstract final class SimBalanceHarness {
       'Generated deterministically by tool/sim_balance.dart.',
       '',
       '| Strategy | Seeds | Completed | Death rate | Avg. days | '
-      'Avg. final health | Avg. optimal-care hours |',
+          'Avg. final health | Avg. optimal-care hours |',
       '|---|---:|---:|---:|---:|---:|---:|',
       ...rows,
       '',
@@ -163,7 +163,7 @@ _simulate({
       lightFactor: lightOn ? 1 : 0,
       lightHoursPerDay: floweringSchedule,
       rng: rng,
-      );
+    );
     plant = result.plant;
     switch (strategy) {
       case BalanceStrategy.perfect:
