@@ -4,7 +4,7 @@
 /// fields are retained so newer optional metadata can survive older readers.
 abstract final class SaveMigrator {
   /// Latest supported game-state schema version.
-  static const int currentVersion = 3;
+  static const int currentVersion = 4;
 
   /// Applies migrations until [currentVersion] is reached.
   static Map<String, Object?> migrate(Map<String, Object?> source) {
@@ -27,6 +27,8 @@ abstract final class SaveMigrator {
           result = _migrateV1ToV2(result);
         case 2:
           result = _migrateV2ToV3(result);
+        case 3:
+          result = _migrateV3ToV4(result);
         default:
           throw FormatException(
             'No migration exists for save schema $version.',
@@ -78,4 +80,112 @@ abstract final class SaveMigrator {
     result['schemaVersion'] = 3;
     return result;
   }
+}
+
+Map<String, Object?> _migrateV3ToV4(Map<String, Object?> source) {
+  final result = Map<String, Object?>.from(source);
+  final rawRoom = source['room'];
+  if (rawRoom is! Map) {
+    throw const FormatException('Invalid room object in schema v3 save.');
+  }
+  final room = <String, Object?>{};
+  for (final entry in rawRoom.entries) {
+    if (entry.key is! String) {
+      throw const FormatException('Invalid room object key.');
+    }
+    room[entry.key as String] = entry.value;
+  }
+
+  final rawEquipment = room['equipment'];
+  if (rawEquipment is! Map) {
+    throw const FormatException('Invalid room.equipment object.');
+  }
+  final equipment = <String, Object?>{};
+  for (final entry in rawEquipment.entries) {
+    if (entry.key is! String) {
+      throw const FormatException('Invalid equipment identifier.');
+    }
+    final id = entry.key as String;
+    if (entry.value is Map &&
+        (entry.value as Map).containsKey('id') &&
+        (entry.value as Map).containsKey('type') &&
+        (entry.value as Map).containsKey('tier')) {
+      equipment[id] = entry.value;
+    } else {
+      final attributes = <String, Object?>{};
+      if (entry.value is Map) {
+        for (final attribute in (entry.value as Map).entries) {
+          if (attribute.key is! String) {
+            throw const FormatException('Invalid equipment attribute key.');
+          }
+          attributes[attribute.key as String] = attribute.value;
+        }
+      } else if (entry.value != null) {
+        attributes['legacyValue'] = entry.value;
+      }
+      equipment[id] = <String, Object?>{
+        'id': id,
+        'type': id,
+        'tier': 'basic',
+        'attributes': attributes,
+      };
+    }
+  }
+  room['equipment'] = equipment;
+  room.putIfAbsent(
+    'environment',
+    () => <String, Object?>{
+      'temperatureCelsius': 22.0,
+      'relativeHumidityPercent': 55.0,
+    },
+  );
+  result['room'] = room;
+
+  final rawPlants = source['plants'];
+  if (rawPlants is! List) {
+    throw const FormatException('Invalid plants array in schema v3 save.');
+  }
+  result['plants'] = [
+    for (var index = 0; index < rawPlants.length; index++)
+      _migrateLegacyPlant(rawPlants[index], index),
+  ];
+  result['schemaVersion'] = 4;
+  return result;
+}
+
+Map<String, Object?> _migrateLegacyPlant(Object? rawPlant, int index) {
+  if (rawPlant is! Map) {
+    throw const FormatException('Invalid plant record in schema v3 save.');
+  }
+  final plant = <String, Object?>{};
+  for (final entry in rawPlant.entries) {
+    if (entry.key is! String) {
+      throw const FormatException('Invalid plant record key.');
+    }
+    plant[entry.key as String] = entry.value;
+  }
+  final stage = plant['stage'];
+  const stages = {
+    'seed',
+    'germination',
+    'seedling',
+    'vegetative',
+    'preflower',
+    'flowering',
+    'ripe',
+  };
+  plant
+    ..putIfAbsent('id', () => 'legacy-plant-$index')
+    ..putIfAbsent('strainId', () => 'legacy_unknown')
+    ..putIfAbsent('phenotype', () => <String, Object?>{})
+    ..['stage'] = stage is String && stages.contains(stage) ? stage : 'seed'
+    ..putIfAbsent('ageSimSeconds', () => 0)
+    ..putIfAbsent('size', () => 0.0)
+    ..putIfAbsent('moisture', () => 50.0)
+    ..putIfAbsent('nutrients', () => 50.0)
+    ..putIfAbsent('health', () => 100.0)
+    ..putIfAbsent('stress', () => 0.0)
+    ..putIfAbsent('potSizeLiters', () => 1.0)
+    ..putIfAbsent('careStats', () => <String, Object?>{});
+  return plant;
 }
