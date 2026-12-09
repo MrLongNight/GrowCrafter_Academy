@@ -33,10 +33,7 @@ void main() {
 
   test('rejects invalid condition quality', () {
     expect(
-      () => SeedGermination.attempt(
-        rng: SeededRng(1),
-        conditionQuality: 1.1,
-      ),
+      () => SeedGermination.attempt(rng: SeededRng(1), conditionQuality: 1.1),
       throwsArgumentError,
     );
   });
