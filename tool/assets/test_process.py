@@ -262,6 +262,39 @@ class PipelineIntegrationTests(unittest.TestCase):
             self.assertEqual(Image.open(root/"sprites/red.png").getpixel((0,0))[3],0)
 
 
+    def test_explicit_cell_boxes_key_the_master_before_tight_foreground_crops(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            source = root / "tight_cells.png"
+            sheet = Image.new("RGB", (100, 40), (246, 28, 173))
+            draw = ImageDraw.Draw(sheet)
+            draw.rectangle((10, 5, 45, 35), fill=(45, 115, 65))
+            draw.rectangle((55, 5, 90, 35), fill=(55, 75, 160))
+            sheet.save(source)
+
+            manifest = root / "manifest.json"
+            manifest.write_text(json.dumps({"assets": [{
+                "id": "tight_sheet", "phase": "MVP", "status": "draft",
+                "promptId": "p", "source": "game_asset_studio", "date": "2026-12-09"
+            }]}), encoding="utf-8")
+            config = root / "processing.json"
+            config.write_text(json.dumps({"assets": [{
+                "id": "tight_sheet", "source": str(source), "mode": "grid",
+                "cell_boxes": [[10, 5, 45, 35], [55, 5, 90, 35]],
+                "names": ["plant_a", "plant_b"], "output_dir": str(root / "sprites"),
+                "canvas_size": 64, "padding": 4, "scale_mode": "shared",
+                "background_removal": {
+                    "color": [255, 0, 255], "auto_color_from_border": True,
+                    "auto_chroma_tolerance": 0.18, "min_removed_fraction": 0.05
+                }
+            }]}), encoding="utf-8")
+
+            process_config(config, manifest, root / "qa")
+            for name in ("plant_a", "plant_b"):
+                output = Image.open(root / "sprites" / f"{name}.png").convert("RGBA")
+                self.assertEqual(output.getpixel((0, 0))[3], 0)
+                self.assertEqual(output.getpixel((32, 32))[3], 255)
+
     def test_grid_processing_uses_explicit_cell_boxes_to_remove_panel_frames(self):
         with tempfile.TemporaryDirectory() as td:
             root=Path(td); source=root/"sheet.png"

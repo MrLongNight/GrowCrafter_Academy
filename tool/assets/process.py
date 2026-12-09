@@ -472,6 +472,12 @@ def process_config(config_path: Path, manifest_path: Path, qa_dir: Path, only_id
                 parent["file"],parent["role"]=out.as_posix(),"sprite"; parent.pop("derivedFiles",None)
         elif spec["mode"]=="grid":
             names=spec["names"]
+            sheet_background_removed = False
+            # Explicit cell boxes may tightly crop around foreground artwork.
+            # Estimate/remove the key on the complete master before cropping those cells.
+            if spec.get("background_removal") and "cell_boxes" in spec:
+                master = remove_magenta_background(master, spec["background_removal"])
+                sheet_background_removed = True
             if "cell_boxes" in spec:
                 boxes=spec["cell_boxes"]
                 if len(boxes)!=len(names):
@@ -497,7 +503,7 @@ def process_config(config_path: Path, manifest_path: Path, qa_dir: Path, only_id
             cells=[cell for _,cell in selected]
             if not names:
                 raise ValueError(f"{spec['id']}: grid has no named cells to process")
-            if spec.get("background_removal"):
+            if spec.get("background_removal") and not sheet_background_removed:
                 cells=[remove_magenta_background(cell, spec["background_removal"]) for cell in cells]
             if spec.get("min_component_area"):
                 cells=[remove_small_alpha_components(cell, int(spec["min_component_area"])) for cell in cells]
