@@ -1,7 +1,6 @@
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/sim/climate/tent_climate.dart';
 import 'package:growcrafter_academy/core/sim/genetics/phenotype.dart';
-import 'package:growcrafter_academy/core/sim/genetics/seed_germination.dart';
 import 'package:growcrafter_academy/core/sim/genetics/strain_catalog.dart';
 import 'package:growcrafter_academy/core/sim/genetics/strain_def.dart';
 import 'package:growcrafter_academy/core/sim/plant/plant_simulation.dart';
@@ -104,20 +103,6 @@ _simulate({
   required BalanceStrategy strategy,
 }) {
   final rng = SeededRng(seed + strategy.index * 100000);
-  final germination = SeedGermination.attempt(
-    rng: rng,
-    temperatureCelsius: 24,
-    moisturePercent: 75,
-  );
-  if (!germination.germinated) {
-    return (
-      completed: false,
-      durationSeconds: 0,
-      health: 0.0,
-      optimalSeconds: 0,
-    );
-  }
-
   final phenotype = Phenotype.generate(
     strain,
     rng,
