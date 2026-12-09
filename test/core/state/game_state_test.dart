@@ -182,7 +182,7 @@ void main() {
 
       final state = GameState.fromJson(source);
 
-      expect(state.schemaVersion, 4);
+      expect(state.schemaVersion, 5);
       expect(state.plants, hasLength(1));
       expect(state.plants.single.id, 'plant-old');
       expect(state.plants.single.strainId, 'legacy_unknown');
