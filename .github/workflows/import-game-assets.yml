@@ -98,6 +98,7 @@ jobs:
             python tool/assets/process.py --config assets/processing.json --manifest assets/manifest.json --qa-dir build/asset-qa
           fi
       - name: Publish QA contact sheets
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: growcrafter-asset-qa
