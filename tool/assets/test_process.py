@@ -20,19 +20,20 @@ class ProductionAssetConfigTests(unittest.TestCase):
         self.assertEqual(
             spec["names"][:6],
             [
-                "shop_kategorie_genetik_final",
-                "shop_kategorie_substrat_final",
-                "shop_kategorie_licht_final",
-                "shop_kategorie_klima_final",
-                "shop_kategorie_bewaesserung_final",
-                "shop_kategorie_naehrstoffe_final",
+                "shop_kategorie_genetik",
+                "shop_kategorie_substrat",
+                "shop_kategorie_licht",
+                "shop_kategorie_klima",
+                "shop_kategorie_bewaesserung",
+                "shop_kategorie_naehrstoffe",
             ],
         )
         self.assertIsNone(spec["names"][6])
-        self.assertEqual(spec["names"][7], "shop_kategorie_ernte_final")
+        self.assertEqual(spec["names"][7], "shop_kategorie_ernte")
         self.assertIsNone(spec["names"][8])
+        self.assertEqual(spec["output_suffix"], "_final")
         self.assertTrue(
-            all(name is None or name.endswith("_final") for name in spec["names"])
+            all(name is None or not name.endswith("_final") for name in spec["names"])
         )
 
 

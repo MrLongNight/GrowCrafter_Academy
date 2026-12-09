@@ -195,16 +195,17 @@
         ],
         "radius": 60,
         "names": [
-          "equip_umluftventilator_anim_01_final",
-          "equip_umluftventilator_anim_02_final",
-          "equip_umluftventilator_anim_03_final",
-          "equip_umluftventilator_anim_04_final",
-          "equip_umluftventilator_anim_05_final",
-          "equip_umluftventilator_anim_06_final",
-          "equip_umluftventilator_anim_07_final",
-          "equip_umluftventilator_anim_08_final"
+          "equip_umluftventilator_anim_01",
+          "equip_umluftventilator_anim_02",
+          "equip_umluftventilator_anim_03",
+          "equip_umluftventilator_anim_04",
+          "equip_umluftventilator_anim_05",
+          "equip_umluftventilator_anim_06",
+          "equip_umluftventilator_anim_07",
+          "equip_umluftventilator_anim_08"
         ],
-        "output_dir": "assets/sprites/equipment/umluftventilator"
+        "output_dir": "assets/sprites/equipment/umluftventilator",
+        "output_suffix": "_final"
       }
     },
     {
@@ -271,10 +272,10 @@
       "rows": 2,
       "columns": 2,
       "names": [
-        "gegenstand_buch_lernen_final",
-        "gegenstand_stern_voll_final",
-        "gegenstand_stern_leer_final",
-        "gegenstand_buero_klemmbrett_final"
+        "gegenstand_buch_lernen",
+        "gegenstand_stern_voll",
+        "gegenstand_stern_leer",
+        "gegenstand_buero_klemmbrett"
       ],
       "output_dir": "assets/sprites/gegenstaende",
       "canvas_size": 256,
@@ -294,7 +295,8 @@
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       },
-      "cell_inset": 28
+      "cell_inset": 28,
+      "output_suffix": "_final"
     },
     {
       "id": "ui_status_icons_master_sheet",
@@ -303,17 +305,17 @@
       "rows": 3,
       "columns": 4,
       "names": [
-        "ui_icon_wasser_final",
-        "ui_icon_naehrstoffe_final",
-        "ui_icon_licht_final",
-        "ui_icon_temperatur_final",
-        "ui_icon_luftfeuchte_final",
-        "ui_icon_gesundheit_final",
-        "ui_icon_stress_final",
-        "ui_icon_coin_final",
-        "ui_icon_pruefung_final",
-        "ui_icon_tagebuch_final",
-        "ui_icon_stern_voll_final",
+        "ui_icon_wasser",
+        "ui_icon_naehrstoffe",
+        "ui_icon_licht",
+        "ui_icon_temperatur",
+        "ui_icon_luftfeuchte",
+        "ui_icon_gesundheit",
+        "ui_icon_stress",
+        "ui_icon_coin",
+        "ui_icon_pruefung",
+        "ui_icon_tagebuch",
+        "ui_icon_stern_voll",
         null
       ],
       "output_dir": "assets/ui/icons",
@@ -334,7 +336,8 @@
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
       },
-      "cell_inset": 28
+      "cell_inset": 28,
+      "output_suffix": "_final"
     },
     {
       "id": "ui_icon_stern_leer",
@@ -652,14 +655,14 @@
       "rows": 3,
       "columns": 3,
       "names": [
-        "shop_kategorie_genetik_final",
-        "shop_kategorie_substrat_final",
-        "shop_kategorie_licht_final",
-        "shop_kategorie_klima_final",
-        "shop_kategorie_bewaesserung_final",
-        "shop_kategorie_naehrstoffe_final",
+        "shop_kategorie_genetik",
+        "shop_kategorie_substrat",
+        "shop_kategorie_licht",
+        "shop_kategorie_klima",
+        "shop_kategorie_bewaesserung",
+        "shop_kategorie_naehrstoffe",
         null,
-        "shop_kategorie_ernte_final",
+        "shop_kategorie_ernte",
         null
       ],
       "output_dir": "assets/sprites/shop/categories",
@@ -680,7 +683,8 @@
         "auto_chroma_tolerance": 0.12,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.04
-      }
+      },
+      "output_suffix": "_final"
     },
     {
       "id": "tent_padlock_shop",
@@ -789,9 +793,9 @@
       "rows": 2,
       "columns": 2,
       "names": [
-        "shop_npc_neutral_final",
-        "shop_npc_happy_final",
-        "shop_npc_surprised_final",
+        "shop_npc_neutral",
+        "shop_npc_happy",
+        "shop_npc_surprised",
         null
       ],
       "output_dir": "assets/sprites/shop/npc",
@@ -812,7 +816,8 @@
         "auto_chroma_tolerance": 0.12,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.04
-      }
+      },
+      "output_suffix": "_final"
     },
     {
       "id": "seed_bank_emblems_master_sheet",
@@ -821,9 +826,9 @@
       "rows": 2,
       "columns": 2,
       "names": [
-        "shop_samenbank_01_final",
-        "shop_samenbank_02_final",
-        "shop_samenbank_03_final",
+        "shop_samenbank_01",
+        "shop_samenbank_02",
+        "shop_samenbank_03",
         null
       ],
       "output_dir": "assets/sprites/shop/seed_banks",
@@ -845,7 +850,8 @@
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.04,
         "remove_interior_key": true
-      }
+      },
+      "output_suffix": "_final"
     },
     {
       "id": "course_indoor_basics_icons_master_sheet",
@@ -854,14 +860,14 @@
       "rows": 3,
       "columns": 3,
       "names": [
-        "kurs_cover_indoor_basics_final",
-        "kurs_teil_1_icon_final",
+        "kurs_cover_indoor_basics",
+        "kurs_teil_1_icon",
         null,
-        "kurs_teil_3_icon_final",
-        "kurs_teil_4_icon_final",
-        "kurs_teil_5_icon_final",
-        "kurs_teil_6_icon_final",
-        "kurs_teil_7_icon_final",
+        "kurs_teil_3_icon",
+        "kurs_teil_4_icon",
+        "kurs_teil_5_icon",
+        "kurs_teil_6_icon",
+        "kurs_teil_7_icon",
         null
       ],
       "output_dir": "assets/sprites/courses",
@@ -883,7 +889,8 @@
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.04,
         "remove_interior_key": true
-      }
+      },
+      "output_suffix": "_final"
     },
     {
       "id": "jobs_warehouse_props_master_sheet",
@@ -892,9 +899,9 @@
       "rows": 2,
       "columns": 2,
       "names": [
-        "job_lager_prop_kartons_final",
-        "job_lager_prop_hubwagen_final",
-        "job_lager_prop_palette_final",
+        "job_lager_prop_kartons",
+        "job_lager_prop_hubwagen",
+        "job_lager_prop_palette",
         null
       ],
       "output_dir": "assets/sprites/jobs/warehouse",
@@ -916,7 +923,8 @@
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.04,
         "remove_interior_key": true
-      }
+      },
+      "output_suffix": "_final"
     },
     {
       "id": "disposal_assets_master_sheet",
@@ -925,9 +933,9 @@
       "rows": 2,
       "columns": 2,
       "names": [
-        "entsorgung_biotonne_offen_final",
-        "entsorgung_garten_sack_final",
-        "entsorgung_zerkleinern_icon_final",
+        "entsorgung_biotonne_offen",
+        "entsorgung_garten_sack",
+        "entsorgung_zerkleinern_icon",
         null
       ],
       "output_dir": "assets/sprites/entsorgung",
@@ -948,7 +956,8 @@
         "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
         "max_residual_edge_fraction": 0.025
-      }
+      },
+      "output_suffix": "_final"
     },
     {
       "id": "kurs_teil_2_icon",
@@ -981,10 +990,10 @@
       "rows": 2,
       "columns": 2,
       "names": [
-        "pflanze_topf_kunststoff_klein_final",
-        "pflanze_topf_kunststoff_gross_final",
-        "pflanze_topf_stoff_klein_final",
-        "pflanze_topf_stoff_gross_final"
+        "pflanze_topf_kunststoff_klein",
+        "pflanze_topf_kunststoff_gross",
+        "pflanze_topf_stoff_klein",
+        "pflanze_topf_stoff_gross"
       ],
       "output_dir": "assets/sprites/pflanzen",
       "canvas_size": 512,
@@ -1043,7 +1052,8 @@
           "min_brightness": 35,
           "remove_interior_key": true
         }
-      ]
+      ],
+      "output_suffix": "_final"
     },
     {
       "id": "pflanze_topf_kunststoff_klein_erde",

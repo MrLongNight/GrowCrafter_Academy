@@ -489,7 +489,8 @@ def process_config(config_path: Path, manifest_path: Path, qa_dir: Path, only_id
                     raise ValueError(f"{spec['id']}: rotor frames={len(frames)}, names={len(names)}")
                 derived=[]
                 for name,frame in zip(names,frames):
-                    frame_path=Path(animation["output_dir"])/f"{name}.png"
+                    frame_suffix=animation.get("output_suffix", spec.get("output_suffix", ""))
+                    frame_path=Path(animation["output_dir"])/f"{name}{frame_suffix}.png"
                     frame_path.parent.mkdir(parents=True,exist_ok=True)
                     frame.save(frame_path,"PNG",optimize=True)
                     output_entries.append((name,frame_path.as_posix(),frame))
@@ -569,7 +570,7 @@ def process_config(config_path: Path, manifest_path: Path, qa_dir: Path, only_id
             sprites=normalize_shared_sprites(cells,size,padding) if spec.get("scale_mode")=="shared" else [normalize_sprite(c,size,padding,trim) for c in cells]
             derived=[]
             for name,sprite in zip(names,sprites):
-                out=Path(spec["output_dir"])/f"{name}.png"; out.parent.mkdir(parents=True,exist_ok=True); sprite.save(out,"PNG",optimize=True)
+                out=Path(spec["output_dir"])/f"{name}{spec.get("output_suffix", "")}.png"; out.parent.mkdir(parents=True,exist_ok=True); sprite.save(out,"PNG",optimize=True)
                 output_entries.append((name,out.as_posix(),sprite)); derived.append(out.as_posix())
                 child=by_id.get(name)
                 if child is None:
