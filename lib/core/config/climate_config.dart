@@ -13,10 +13,13 @@ const double maximumRoomTemperatureCelsius = 60;
 
 /// Maximum and minimum values accepted by climate simulation outputs.
 const double minimumClimateTemperatureCelsius = -10;
+
 /// Configured maximum climate temperature celsius.
 const double maximumClimateTemperatureCelsius = 60;
+
 /// Configured minimum climate humidity percent.
 const double minimumClimateHumidityPercent = 0;
+
 /// Configured maximum climate humidity percent.
 const double maximumClimateHumidityPercent = 100;
 
