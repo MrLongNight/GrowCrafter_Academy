@@ -116,3 +116,12 @@ const double plantVegetativeNutrientMultiplier = 1;
 const double plantPreflowerNutrientMultiplier = 1.2;
 const double plantFloweringNutrientMultiplier = 1.5;
 const double plantRipeNutrientMultiplier = 0;
+
+/// Substrate pH center and tolerance used by the growth model.
+const double plantOptimalSubstratePh = 6.4;
+const double plantSubstratePhGrowthTolerance = 1.5;
+
+/// Substrate pH bounds that add stress.
+const double plantLowSubstratePhStress = 5.5;
+const double plantHighSubstratePhStress = 7.5;
+const double plantSubstratePhStressWeight = 0.8;
