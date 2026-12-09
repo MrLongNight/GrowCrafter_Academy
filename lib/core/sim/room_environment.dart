@@ -37,6 +37,7 @@ final class RoomEnvironment {
 
   /// Baseline room temperature in degrees Celsius.
   final double temperatureCelsius;
+
   /// Baseline relative humidity from 0 to 100 percent.
   final double relativeHumidityPercent;
 
