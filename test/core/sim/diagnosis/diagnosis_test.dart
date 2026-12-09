@@ -91,6 +91,6 @@ void main() {
         greaterThanOrEqualTo(findings[index].confidence),
       );
     }
-    expect(() => findings.clear(), throwsUnsupportedError);
+    expect(findings.clear, throwsUnsupportedError);
   });
 }
