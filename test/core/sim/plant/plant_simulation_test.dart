@@ -135,7 +135,7 @@ void main() {
   test(
     'five days without watering causes death at normal simulation speed',
     () {
-      var current = plant(age: 10 * 86400);
+      var current = plant();
       final rng = SeededRng(777);
       PlantDied? deathEvent;
       for (
@@ -148,6 +148,7 @@ void main() {
           strain: strain,
           climate: climate,
           lightFactor: 1,
+          lightHoursPerDay: 18,
           rng: rng,
         );
         current = result.plant;
