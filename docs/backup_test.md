@@ -18,9 +18,11 @@ The path is relative to the application files directory returned by the Android 
 
 `test/data/save/android_backup_config_test.dart` checks the manifest attributes and both XML rule files. The Flutter quality workflow also runs the save-size quota test.
 
-## Emulator verification
+## Automated emulator verification
 
-Run the following on an emulator with Android 11 (API 30) and again on Android 12+ (API 31 or newer). Use a debuggable build so `run-as` can seed a probe file in the same `files/saves/` directory.
+The GitHub Actions workflow builds a debuggable APK and runs `tool/android/verify_backup_restore.sh` on API 30 and API 35. The script selects Android's local transport, seeds files in `files/saves/` and `files/logs/`, triggers a backup, uninstalls/reinstalls the same APK, launches the app to trigger restore, and verifies both restored probes plus the absence of `files/saves/save.json.tmp`.
+
+The manual procedure below remains available for diagnosis and for a separate Google Cloud Backup test.
 
 1. Install the app and confirm Auto Backup is enabled:
 
@@ -72,4 +74,4 @@ Run the following on an emulator with Android 11 (API 30) and again on Android 1
 
 For a real cloud-backup test, use an emulator with Google Play services, a signed-in Google account and the system backup account enabled. The local transport is a deterministic configuration test, not a substitute for testing the production cloud transport.
 
-Note: `bmgr restore` does not work with encrypted backups; uninstall/reinstall is used to trigger the normal restore flow. The emulator procedure above is documented but has not been executed in this coding environment because no Android emulator or `adb` device is available.
+Note: `bmgr restore` does not work with encrypted backups; uninstall/reinstall is used to trigger the normal restore flow. The automated emulator workflow is the source of truth for the local-transport restore result. Google Cloud Backup still requires a separate run with Google Play services, a signed-in Google account and the system backup account enabled.
