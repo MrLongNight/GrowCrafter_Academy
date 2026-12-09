@@ -55,9 +55,7 @@ void main() {
   test('100 updates across 70 seconds trigger one throttled save', () {
     fakeAsync((async) {
       final writer = RecordingSaveWriter();
-      final trigger = DebouncedSaveTrigger(
-        repository: writer,
-      );
+      final trigger = DebouncedSaveTrigger(repository: writer);
 
       for (var index = 0; index < 100; index++) {
         trigger.schedule(createState(index));
