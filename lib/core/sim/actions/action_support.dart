@@ -51,7 +51,14 @@ abstract final class ActionSupport {
 
   /// Returns whether an installed equipment item has [type].
   static bool hasEquipment(GameState state, String type) =>
-      state.room.equipment.items.values.any((item) => item.type == type);
+      state.room.equipment.items.values.any((item) => item.type == type) ||
+      state.inventory.any(
+        (entry) =>
+            entry is Map &&
+            (entry['type'] == type || entry['itemType'] == type) &&
+            entry['quantity'] is int &&
+            (entry['quantity'] as int) > 0,
+      );
 
   /// Returns whether inventory contains a positive quantity of [itemId].
   static bool hasInventoryItem(GameState state, String itemId) =>
