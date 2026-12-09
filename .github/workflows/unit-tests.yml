@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   quality:
@@ -32,25 +32,14 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      - name: Verify dependency lockfile
+        run: git diff --exit-code -- pubspec.lock
+
       - name: Generate localizations
         run: flutter gen-l10n
 
-      - name: Format Dart sources
-        run: dart format .
-
-      - name: Apply safe Dart analyzer fixes
-        run: dart fix --apply
-
-      - name: Commit formatter and analyzer fixes
-        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
-        run: |
-          if ! git diff --quiet; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add -- '*.dart' 'l10n.yaml'
-            git commit -m "style: apply Dart formatter and safe fixes"
-            git push
-          fi
+      - name: Verify Dart formatting
+        run: dart format --output=none --set-exit-if-changed .
 
       - name: Analyze Flutter project
         run: flutter analyze --fatal-infos

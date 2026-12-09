@@ -5,7 +5,7 @@
 | Task | Status | Nachweis / Restpunkt |
 |---|---|---|
 | K1 | Implementiert | Arbeitszeit-Kalender, Jobwechsel-Policy und Tests vorhanden; zuletzt durch die grüne Flutter Quality CI geprüft. |
-| K2 | Abgeschlossen | GitHub Actions sind die einzige Entwicklungs-, Test-, Qualitäts- und Build-Umgebung; lokale Flutter-/Dart-/Android-SDK-Installationen sind nicht Bestandteil des Ablaufs. |
+| K2 | Korrektur committed – CI-Verifikation läuft | Quality-Workflow arbeitet nicht-mutierend: Formatierung wird nur geprüft, automatische `dart fix`-/Commit-Schritte entfallen, Lockfile-Abweichungen werden direkt erkannt. `contents: read`; vollständiger grüner CI-Nachweis für den neuen Commit ausstehend. |
 | K3 | Abgeschlossen | Core-Allowlist, Asset-Namensregeln und Negativtests vorhanden; Quality CI inklusive Guardrails grün. PNG-Namen sind korrigiert, QA-Testbilder bleiben nur Quellen. |
 | K4 | Teilweise umgesetzt | Schema v3 und Migration v2→v3 sind implementiert; `GameState` validiert und persistiert `sim`/`time`, `SimClock` kann den JSON-Zustand wiederherstellen, Catch-up speichert den Rest-Akkumulator und entfernt abgelaufene Boosts. GitHub-Actions müssen die aktualisierten Migration-/Chunking-/Catch-up-Tests noch bestätigen. |
 | K5 | Offen | `GameState` verwendet weiterhin JSON-Maps statt dedizierter Domain-Modelle. |
@@ -13,7 +13,7 @@
 | K7 | Offen | Catch-up läuft ohne Isolate; Startfaktor ist weiterhin x2 statt x1. |
 | K8 | Offen | Logger-Fehlerzustand wird nicht zurückgesetzt; Schreiben/Flush erfolgt weiterhin zeilenweise. |
 | K9 | Offen | Coverage-Gate zählt nicht importierte Core-Dateien nicht zuverlässig als 0 %. |
-| K10 | Teilweise umgesetzt | D-023 Landscape 1920×1080, `sensorLandscape`/Game-Kategorie, Save+Log-Backups, temporäre Datei ausgeschlossen, QA-Quelle aus Runtime entfernt, Asset-Namen normiert und Asset-Import-Run 48268071537 (Ergebnis-Commit 7eb9134) erfolgreich. Dependency-Abgleich ist mit D-025 erledigt. Offen bleiben ein automatisierter Auto-Backup-Restore-Test in einem GitHub-Actions-Android-Emulator-Job und die Layoutprüfung auf Tablet/Foldable. |
+| K10 | Teilweise umgesetzt | D-023 Landscape 1920×1080, `sensorLandscape`/Game-Kategorie, Save+Log-Backups, temporäre Datei ausgeschlossen, QA-Quelle aus Runtime entfernt und Asset-Namen normiert. `pubspec.lock` ist jetzt an `pubspec.yaml` angeglichen und wird nach `flutter pub get` auf Unverändertheit geprüft. Offen bleiben ein automatisierter Auto-Backup-Restore-Test in einem GitHub-Actions-Android-Emulator-Job und die Layoutprüfung auf Tablet/Foldable. |
 | K11 | Offen | Lizenznachweise und `licenseVerified`-Feld fehlen weiterhin; alle Asset-Einträge bleiben bis zur visuellen und rechtlichen Freigabe auf `draft`. |
 | K12 | Blockiert | Erst nach K1–K11 und vollständig grüner CI freigeben. |
 

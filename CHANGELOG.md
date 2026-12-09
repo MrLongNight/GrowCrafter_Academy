@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+- [K2] Quality-CI prüft Formatierung ohne Quellcode-Umschreibung oder automatische Fix-Commits; Lockfile-Synchronität wird direkt nach `flutter pub get` geprüft.
+- [K10] Veralteter transitive `lints`-Eintrag aus `pubspec.lock` entfernt; Lockfile an `pubspec.yaml` angeglichen.
+
 - [K10] `intl: 0.20.3` als direkte Abhängigkeit ergänzt; ungenutztes `flutter_lints` entfernt, Lockfile und Analysekonfiguration abgeglichen. `flutter_localizations` bleibt gemäß D-012 nicht direkt gebunden.
 
 - [K10] Korrigiere die Ernte-Kategorie im 3×3-Shop-Master auf Zelle 8; Zellen 7 und 9 sind leer. Manifest und Regressionstest sind synchronisiert.

@@ -28,6 +28,8 @@
 | D-025 | 2026-12-09 | Flutter-Dependency-Abgleich | `intl` 0.20.3 ist eine direkte Main-Abhängigkeit; `very_good_analysis` 11.1.0 ist das einzige Lint-Preset | `flutter_lints` wird entfernt, da `analysis_options.yaml` bereits `very_good_analysis` verwendet. `flutter_localizations` wird nicht direkt gebunden, da die `material_ui`-Delegates gemäß D-012 explizit eingebunden sind. `pubspec.lock` wird entsprechend synchronisiert und durch CI geprüft. | fest |
 | D-023 | 2026-12-09 | Ausrichtung – Korrektur der Fehlplanung | Querformat/Landscape als verbindliche Hauptausrichtung | Referenz-Canvas 1920×1080 (16:9); Android-Activity fordert `sensorLandscape` an und die App deklariert `android:appCategory="game"`. UI und Flame-Szenen bleiben bei Tablet-/Foldable-/Fenstergrößen adaptiv. Android-16-Referenz: https://developer.android.com/about/versions/16/behavior-changes-16 und https://developer.android.com/develop/adaptive-apps/guides/app-orientation-aspect-ratio-resizability | fest |
 
+| D-026 | 2026-12-09 | Nicht-mutierender Quality-CI-Workflow | Formatierung und Analyse sind reine Prüfungen; CI schreibt keine Dart-/l10n-Dateien um und erstellt keine automatischen Fix-Commits | `dart format --output=none --set-exit-if-changed .` prüft Formatierung; nach `flutter pub get` muss `pubspec.lock` unverändert bleiben. Der Workflow benötigt nur `contents: read`. | fest |
+
 ## Open TBD
 
 - Verbrauchsraten fuer Wasser und Nährstoffe
