@@ -345,7 +345,8 @@
         ],
         "chroma_tolerance": 0.08,
         "edge_tolerance": 0.22,
-        "min_brightness": 35
+        "min_brightness": 35,
+        "remove_interior_key": true
       },
       "cell_boxes": [
         [

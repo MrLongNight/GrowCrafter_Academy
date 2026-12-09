@@ -39,33 +39,37 @@ def remove_magenta_background(image: Image.Image, options: dict[str, Any] | None
         if sum(pixel) >= min_brightness and chroma_distance(pixel) <= chroma_tolerance:
             candidate[i] = 1
 
-    # Flood-fill only candidate pixels connected to the image boundary.
-    # Enclosed pixels of a similar color remain part of the foreground.
-    background = bytearray(total)
-    queue = array("I")
-    def seed(i: int) -> None:
-        if candidate[i] and not background[i]:
-            background[i] = 1
-            queue.append(i)
-    for x in range(width):
-        seed(x)
-        seed((height - 1) * width + x)
-    for y in range(height):
-        seed(y * width)
-        seed(y * width + width - 1)
-    cursor = 0
-    while cursor < len(queue):
-        i = queue[cursor]
-        cursor += 1
-        x = i % width
-        if x and candidate[i - 1] and not background[i - 1]:
-            background[i - 1] = 1; queue.append(i - 1)
-        if x + 1 < width and candidate[i + 1] and not background[i + 1]:
-            background[i + 1] = 1; queue.append(i + 1)
-        if i >= width and candidate[i - width] and not background[i - width]:
-            background[i - width] = 1; queue.append(i - width)
-        if i + width < total and candidate[i + width] and not background[i + width]:
-            background[i + width] = 1; queue.append(i + width)
+    # Normally remove only key-colored pixels connected to the crop boundary.
+    # Some sprite sheets contain trapped backdrop-colored holes between leaves;
+    # remove_interior_key opts into clearing every exact chroma candidate there.
+    if options.get("remove_interior_key", False):
+        background = bytearray(candidate)
+    else:
+        background = bytearray(total)
+        queue = array("I")
+        def seed(i: int) -> None:
+            if candidate[i] and not background[i]:
+                background[i] = 1
+                queue.append(i)
+        for x in range(width):
+            seed(x)
+            seed((height - 1) * width + x)
+        for y in range(height):
+            seed(y * width)
+            seed(y * width + width - 1)
+        cursor = 0
+        while cursor < len(queue):
+            i = queue[cursor]
+            cursor += 1
+            x = i % width
+            if x and candidate[i - 1] and not background[i - 1]:
+                background[i - 1] = 1; queue.append(i - 1)
+            if x + 1 < width and candidate[i + 1] and not background[i + 1]:
+                background[i + 1] = 1; queue.append(i + 1)
+            if i >= width and candidate[i - width] and not background[i - width]:
+                background[i - width] = 1; queue.append(i - width)
+            if i + width < total and candidate[i + width] and not background[i + width]:
+                background[i + width] = 1; queue.append(i + width)
 
     out = list(rgba.getdata())
     for i, is_bg in enumerate(background):

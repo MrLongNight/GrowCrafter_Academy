@@ -585,8 +585,8 @@
       "transferStatus": "in_repo",
       "role": "source_sheet",
       "sourceFile": "assets/source/generated/plant_growth_master_sheet_v2.png",
-      "processing": "background_removed_then_cropped_and_normalized",
-      "notes": "Five individual panel interiors are cropped by explicit pixel boxes to exclude the rendered black frames. Chroma-key uses the source pink's measured chromaticity; connected dark-pink floor shadows are removed with the background. Awaiting successful reprocessing and visual QA.",
+      "processing": "explicit_cell_boxes_global_key_then_shared_scale",
+      "notes": "Five panel interiors are cropped by explicit pixel boxes to exclude frame lines. The configured key color is removed across each cropped cell, including trapped magenta holes between foliage and dimmed magenta floor shadows. Awaiting successful reprocessing and visual QA.",
       "derivedFiles": [
         "assets/sprites/pflanzen/pflanze_keimling_gesund.png",
         "assets/sprites/pflanzen/pflanze_saemling_gesund.png",

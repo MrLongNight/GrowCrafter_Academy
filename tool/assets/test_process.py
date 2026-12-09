@@ -34,6 +34,17 @@ class TransparencyPreservationTests(unittest.TestCase):
         self.assertEqual(result.mode,"RGBA")
         self.assertEqual(result.getchannel("A").getbbox(),(4,4,60,60))
         self.assertIn((255,0,255,255),set(result.getdata()))
+    def test_magenta_key_can_remove_enclosed_background_holes_when_enabled(self):
+        image=Image.new("RGB",(40,40),(45,120,70))
+        ImageDraw.Draw(image).rectangle((12,12,27,27),fill=(193,83,152))
+        options={"color":[193,83,152],"chroma_tolerance":0.02,"edge_tolerance":0.22,"min_brightness":35}
+        default_result=remove_magenta_background(image,options)
+        self.assertEqual(default_result.getpixel((20,20))[3],255)
+        options["remove_interior_key"]=True
+        cleared_result=remove_magenta_background(image,options)
+        self.assertEqual(cleared_result.getpixel((20,20))[3],0)
+        self.assertEqual(cleared_result.getpixel((5,5))[3],255)
+
     def test_existing_alpha_transparency_is_preserved(self):
         image=Image.new("RGBA",(20,20),(0,0,0,0))
         ImageDraw.Draw(image).rectangle((5,5,14,14),fill=(40,150,70,255))
