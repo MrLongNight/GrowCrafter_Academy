@@ -1,3 +1,4 @@
+// Ticker calls are intentionally separated by deterministic clock advances.
 // ignore_for_file: cascade_invocations
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
