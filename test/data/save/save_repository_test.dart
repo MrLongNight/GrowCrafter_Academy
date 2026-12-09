@@ -182,4 +182,19 @@ void main() {
     );
     expect((await repository.load())?.toJson(), original.toJson());
   });
+  test('serializes concurrent writes and preserves the final snapshot', () async {
+    final first = createState(31);
+    final second = createState(32);
+    final third = createState(33);
+
+    await Future.wait([
+      repository.save(first),
+      repository.save(second),
+      repository.save(third),
+    ]);
+
+    expect((await repository.load())?.toJson(), third.toJson());
+    expect((await repository.load())?.toJson(), isNot(first.toJson()));
+  });
+
 }
