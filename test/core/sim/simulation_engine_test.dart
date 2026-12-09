@@ -47,6 +47,8 @@ void main() {
 
     expect(oneChunk.state.toJson(), minuteChunks.toJson());
     expect(oneChunk.events, isEmpty);
+    expect(oneChunk.state.room.additionalFields['tentClimate'], isA<Map>());
+    expect(oneChunk.state.room.additionalFields['measuredClimate'], isA<Map>());
   });
 
   test('retains a partial fixed step in the persisted accumulator', () {
