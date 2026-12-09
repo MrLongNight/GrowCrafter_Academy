@@ -152,12 +152,21 @@ void main() {
         'plantSlots': 3,
         'tent': null,
         'equipment': {
-          'lamp': {'enabled': true},
+          'lamp': {
+            'id': 'lamp',
+            'type': 'ledLamp',
+            'tier': 'basic',
+            'attributes': {'enabled': true},
+          },
+        },
+        'environment': {
+          'temperatureCelsius': 22.0,
+          'relativeHumidityPercent': 55.0,
         },
       });
 
       expect(room.plantSlots, 3);
-      expect(room.equipment['lamp'], {'enabled': true});
+      expect(room.equipment.items['lamp']?.attributes['enabled'], true);
       expect(room.copyWith(plantSlots: 2).plantSlots, 2);
     });
 
