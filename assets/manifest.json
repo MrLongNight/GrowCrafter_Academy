@@ -1510,8 +1510,14 @@
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxg3vt3i0003jt07e5wsz6sd",
       "role": "source_sheet",
-      "transferStatus": "pending",
-      "notes": "Pot-free plant stage master in the approved comic style. Two measured blue background keys configured; child sprites are draft until visual QA."
+      "transferStatus": "in_repo",
+      "notes": "Pot-free plant stage master in the approved comic style. Two measured blue background keys configured; child sprites are draft until visual QA.",
+      "derivedFiles": [
+        "assets/sprites/pflanzen/pflanze_samen_gesund.png",
+        "assets/sprites/pflanzen/pflanze_keimling_gesund.png",
+        "assets/sprites/pflanzen/pflanze_saemling_gesund.png"
+      ],
+      "processing": "background_removed_then_cropped_and_normalized"
     },
     {
       "id": "plant_growth_flowering_master_v1",
@@ -1524,8 +1530,86 @@
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxg3wkct0005jt07hudct8cl",
       "role": "source_sheet",
-      "transferStatus": "pending",
-      "notes": "Pot-free plant stage master in the approved comic style. Two measured blue background keys configured; child sprites are draft until visual QA."
+      "transferStatus": "in_repo",
+      "notes": "Pot-free plant stage master in the approved comic style. Two measured blue background keys configured; child sprites are draft until visual QA.",
+      "derivedFiles": [
+        "assets/sprites/pflanzen/pflanze_bluete1_gesund.png",
+        "assets/sprites/pflanzen/pflanze_bluete2_gesund.png",
+        "assets/sprites/pflanzen/pflanze_bluete3_gesund.png"
+      ],
+      "processing": "background_removed_then_cropped_and_normalized"
+    },
+    {
+      "id": "pflanze_samen_gesund",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxg3vt3i0003jt07e5wsz6sd",
+      "source": "game_asset_studio",
+      "date": "2026-12-09",
+      "sourceId": "plant_growth_early_master_v1",
+      "transferStatus": "in_repo",
+      "file": "assets/sprites/pflanzen/pflanze_samen_gesund.png",
+      "notes": "Extracted from master sheet plant_growth_early_master_v1; pending visual QA."
+    },
+    {
+      "id": "pflanze_keimling_gesund",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxg3vt3i0003jt07e5wsz6sd",
+      "source": "game_asset_studio",
+      "date": "2026-12-09",
+      "sourceId": "plant_growth_early_master_v1",
+      "transferStatus": "in_repo",
+      "file": "assets/sprites/pflanzen/pflanze_keimling_gesund.png",
+      "notes": "Extracted from master sheet plant_growth_early_master_v1; pending visual QA."
+    },
+    {
+      "id": "pflanze_saemling_gesund",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxg3vt3i0003jt07e5wsz6sd",
+      "source": "game_asset_studio",
+      "date": "2026-12-09",
+      "sourceId": "plant_growth_early_master_v1",
+      "transferStatus": "in_repo",
+      "file": "assets/sprites/pflanzen/pflanze_saemling_gesund.png",
+      "notes": "Extracted from master sheet plant_growth_early_master_v1; pending visual QA."
+    },
+    {
+      "id": "pflanze_bluete1_gesund",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxg3wkct0005jt07hudct8cl",
+      "source": "game_asset_studio",
+      "date": "2026-12-09",
+      "sourceId": "plant_growth_flowering_master_v1",
+      "transferStatus": "in_repo",
+      "file": "assets/sprites/pflanzen/pflanze_bluete1_gesund.png",
+      "notes": "Extracted from master sheet plant_growth_flowering_master_v1; pending visual QA."
+    },
+    {
+      "id": "pflanze_bluete2_gesund",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxg3wkct0005jt07hudct8cl",
+      "source": "game_asset_studio",
+      "date": "2026-12-09",
+      "sourceId": "plant_growth_flowering_master_v1",
+      "transferStatus": "in_repo",
+      "file": "assets/sprites/pflanzen/pflanze_bluete2_gesund.png",
+      "notes": "Extracted from master sheet plant_growth_flowering_master_v1; pending visual QA."
+    },
+    {
+      "id": "pflanze_bluete3_gesund",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxg3wkct0005jt07hudct8cl",
+      "source": "game_asset_studio",
+      "date": "2026-12-09",
+      "sourceId": "plant_growth_flowering_master_v1",
+      "transferStatus": "in_repo",
+      "file": "assets/sprites/pflanzen/pflanze_bluete3_gesund.png",
+      "notes": "Extracted from master sheet plant_growth_flowering_master_v1; pending visual QA."
     }
   ],
   "rejected": [
