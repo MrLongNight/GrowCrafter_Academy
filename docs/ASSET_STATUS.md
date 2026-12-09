@@ -11,6 +11,20 @@ Verbindliche Spezifikation und vollständige Zielplanung: [ASSETS.md](ASSETS.md)
 - **Sichtprüfung offen** – das Bild muss visuell auf Stil, Silhouette, Ränder, Schattenreste und Transparenz geprüft werden.
 - **Freigegeben** – erst nach bewusster Sichtprüfung. Ein erfolgreicher Pipeline-Lauf allein ist keine Freigabe.
 
+## Verifizierter Transparenz- und Fortschrittsstand
+
+**Stand: 09.12.2026 · Repository-Head: `f452557`**
+
+- **20 PNG-Dateien mit echter Alpha-Transparenz liegen im Repository.**
+- Davon **18 aufbereitete PNGs** unter `assets/sprites/equipment/`: 9 statische Equipment-Sprites, 8 Rotorframes und 1 Thermo-Hygrometer-QA-Test.
+- Zusätzlich liegen **2 transparente Growzelt-Originale** unter `assets/source/generated/`; sie sind noch nicht zu den normierten Laufzeit-Sprites verarbeitet.
+- Von den 18 aufbereiteten PNGs sind **9 reguläre Equipment-Sprite-Kandidaten**. Die 8 Rotorframes sind im Manifest zugleich als `draft` und in `rejected` geführt; sie zählen deshalb nicht als freigegeben. Der Thermo-Hygrometer ist ausdrücklich nur ein QA-Test.
+- **Formell freigegeben: 0 von 23 Manifest-Einträgen.** Der Manifest-Status aller 23 aktiven Einträge ist derzeit `draft`.
+
+Die 12 einzeln gespeicherten alten UI-Icons sowie die Pflanzen-, UI- und Gegenstands-Master-Sheets sind RGB-/opake Dateien ohne Alpha-Transparenz. Sie werden nicht in die 20 transparenten PNGs eingerechnet. Das neue Gegenstands-Sheet ist heruntergeladen, aber seine vier Laufzeit-Sprites sind noch nicht ausgeschnitten.
+
+**Letzter Importversuch:** [GitHub Action #72](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48150744346) – fehlgeschlagen, weil der bestehende Pflanzen-Master vollständig opak ist und der Sicherheitscheck den vollständigen Import vor dem Schreiben von Ausgaben abbricht. Die Pipeline-Unit-Tests waren zuvor erfolgreich. Vor dem nächsten Vollimport müssen die opaken Alt-Master aus dem Importlauf ausgeschlossen oder neu als saubere transparente Quellen erstellt werden.
+
 ## Aktueller Stand nach Asset-Gruppe
 
 | Gruppe | Vorhanden / Umfang | Pipeline / Ablage | Sichtprüfung / Freigabe |
