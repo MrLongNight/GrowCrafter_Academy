@@ -1484,8 +1484,47 @@
         "auto_color_from_border": true,
         "auto_chroma_tolerance": 0.1,
         "min_removed_fraction": 0.025,
-        "max_residual_edge_fraction": 0.025
-      }
+        "max_residual_edge_fraction": 0.025,
+        "remove_interior_key": true
+      },
+      "cell_boxes": [
+        [
+          56,
+          198,
+          329,
+          499
+        ],
+        [
+          348,
+          198,
+          614,
+          499
+        ],
+        [
+          633,
+          198,
+          939,
+          499
+        ],
+        [
+          56,
+          518,
+          329,
+          828
+        ],
+        [
+          348,
+          518,
+          614,
+          828
+        ],
+        [
+          633,
+          518,
+          939,
+          828
+        ]
+      ]
     }
   ]
 }

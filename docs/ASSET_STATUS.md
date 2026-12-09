@@ -33,7 +33,7 @@ Dieser Tracker wird anhand des aktuellen GitHub-Repositories und des Asset-Manif
 | Entsorgung | 3 | Offen |
 | **Gesamt** | **106** | **Offen** |
 
-> **Neu importiert:** Das Master-Sheet `plant_harvest_assets_master_sheet` wurde mit GitHub Actions Run 48268071537 verarbeitet. Zwei tote Pflanzen-Sprites und vier Nachernte-Sprites liegen jetzt als Runtime-PNGs im Repo. Der vollständige Sicht- und Qualitätscheck dieser sechs Motive steht noch aus; alle bleiben `draft`.
+> **Nacharbeit erforderlich:** Die erste Sichtprüfung der sechs mit Run 48268071537 importierten Pflanzen-/Ernte-Sprites fand eingeschlossene Magenta-Flächen und Überschneidungen benachbarter Rasterzellen (u. a. am Glas-/Trockennetz-Motiv). Die Ausgabe wird mit expliziten Zellgrenzen und Entfernung eingeschlossener Chroma-Flächen erneut erzeugt. Alle sechs bleiben `draft`; die Sichtfreigabe erfolgt erst nach erneuter Kontrolle der PNGs.
 
 ## Technischer Status
 
