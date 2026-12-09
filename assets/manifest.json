@@ -11,7 +11,7 @@
       "source": "user_uploaded_transparent_png",
       "date": "2026-12-07",
       "transferStatus": "in_repo",
-      "notes": "Transparent source image uploaded by the user. Closed front flaps; empty tent shell with no installed equipment.",
+      "notes": "Transparent user-provided original; processing target assets/sprites/equipment/growzelt_geschlossen_leer.png (512×512). Compare body scale and floor baseline to open variant. Manual QA pending.",
       "role": "source_image",
       "sourceFile": "assets/source/generated/grow_tent_closed.png"
     },
@@ -23,7 +23,7 @@
       "source": "user_uploaded_transparent_png",
       "date": "2026-12-07",
       "transferStatus": "in_repo",
-      "notes": "Transparent source image uploaded by the user. Open front flaps; same empty tent model as the closed variant.",
+      "notes": "Transparent user-provided original; processing target assets/sprites/equipment/growzelt_offen_leer.png (512×512). Compare body scale and floor baseline to closed variant. Manual QA pending.",
       "role": "source_image",
       "sourceFile": "assets/source/generated/grow_tent_open.png"
     },
