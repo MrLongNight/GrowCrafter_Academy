@@ -2,59 +2,70 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-const _manifestPath = 'android/app/src/main/AndroidManifest.xml';
-const _dataRulesPath =
-    'android/app/src/main/res/xml/data_extraction_rules.xml';
-const _legacyRulesPath = 'android/app/src/main/res/xml/backup_rules.xml';
-
-const _backupEnabled = 'android:allowBackup="true"';
-const _dataRulesAttribute =
-    'android:dataExtractionRules="@xml/data_extraction_rules"';
-const _backupRulesAttribute = 'android:fullBackupContent="@xml/backup_rules"';
-const _gameCategory = 'android:appCategory="game"';
-const _landscapeOrientation = 'android:screenOrientation="sensorLandscape"';
-
-const _savesPath = '<include domain="file" path="saves/"/>';
-const _logsPath = '<include domain="file" path="logs/"/>';
-const _temporarySavePath =
-    '<exclude domain="file" path="saves/save.json.tmp"/>';
-const _excludedLogsPath = '<exclude domain="file" path="logs/"/>';
-
-Future<String> _readFile(String path) => File(path).readAsString();
+Future<String> _read(String path) => File(path).readAsString();
 
 void main() {
   test('Android backup manifest is configured', () async {
-    final manifest = await _readFile(_manifestPath);
+    final manifest = await _read(
+      'android/app/src/main/AndroidManifest.xml',
+    );
 
-    expect(manifest, contains(_backupEnabled));
-    expect(manifest, contains(_dataRulesAttribute));
-    expect(manifest, contains(_backupRulesAttribute));
+    expect(manifest.contains('android:allowBackup="true"'), isTrue);
+    expect(
+      manifest.contains('android:dataExtractionRules="@xml/data_extraction_rules"'),
+      isTrue,
+    );
+    expect(
+      manifest.contains('android:fullBackupContent="@xml/backup_rules"'),
+      isTrue,
+    );
   });
 
   test('Android game starts in landscape', () async {
-    final manifest = await _readFile(_manifestPath);
+    final manifest = await _read(
+      'android/app/src/main/AndroidManifest.xml',
+    );
 
-    expect(manifest, contains(_gameCategory));
-    expect(manifest, contains(_landscapeOrientation));
+    expect(manifest.contains('android:appCategory="game"'), isTrue);
+    expect(
+      manifest.contains('android:screenOrientation="sensorLandscape"'),
+      isTrue,
+    );
   });
 
   test('Android 12+ backs up saves and logs', () async {
-    final rules = await _readFile(_dataRulesPath);
+    final rules = await _read(
+      'android/app/src/main/res/xml/data_extraction_rules.xml',
+    );
 
-    expect(rules, contains('<cloud-backup>'));
-    expect(rules, contains('<device-transfer>'));
-    expect(rules, contains(_savesPath));
-    expect(rules, contains(_logsPath));
-    expect(rules, contains(_temporarySavePath));
-    expect(rules, isNot(contains(_excludedLogsPath)));
+    expect(rules.contains('<cloud-backup>'), isTrue);
+    expect(rules.contains('<device-transfer>'), isTrue);
+    expect(rules.contains('<include domain="file" path="saves/"/>'), isTrue);
+    expect(rules.contains('<include domain="file" path="logs/"/>'), isTrue);
+    expect(
+      rules.contains('<exclude domain="file" path="saves/save.json.tmp"/>'),
+      isTrue,
+    );
+    expect(
+      rules.contains('<exclude domain="file" path="logs/"/>'),
+      isFalse,
+    );
   });
 
   test('Legacy Android rules back up saves and logs', () async {
-    final rules = await _readFile(_legacyRulesPath);
+    final rules = await _read(
+      'android/app/src/main/res/xml/backup_rules.xml',
+    );
 
-    expect(rules, contains(_savesPath));
-    expect(rules, contains(_logsPath));
-    expect(rules, contains(_temporarySavePath));
-    expect(rules, isNot(contains(_excludedLogsPath)));
+    expect(rules.contains('<include domain="file" path="saves/"/>'), isTrue);
+    expect(rules.contains('<include domain="file" path="logs/"/>'), isTrue);
+    expect(
+      rules.contains('<exclude domain="file" path="saves/save.json.tmp"/>'),
+      isTrue,
+    );
+    expect(
+      rules.contains('<exclude domain="file" path="logs/"/>'),
+      isFalse,
+    );
   });
 }
