@@ -555,10 +555,10 @@
       "sourceId": "gegenstaende_master_sheet",
       "transferStatus": "in_repo",
       "file": "assets/ui/icons/ui_icon_stern_leer_final.png",
-      "notes": "Reused from the matching hand-drawn empty-star asset in the objects set and normalized into the UI icon target. Pending visual QA.",
+      "notes": "Reused from the matching hand-drawn empty-star asset in the objects set and normalized into the UI icon target. Pending visual QA. Separate transparente Alpha-Quellkopie; die Laufzeitgrafik wird nicht als Quelle verwendet.",
       "role": "sprite",
-      "sourceFile": "assets/sprites/gegenstaende/gegenstand_stern_leer_final.png",
-      "processing": "cropped_and_normalized"
+      "sourceFile": "assets/source/generated/gegenstaende/gegenstand_stern_leer_alpha_source.png",
+      "processing": "preserve_existing_alpha_source"
     },
     {
       "id": "thermo_hygrometer_shop",

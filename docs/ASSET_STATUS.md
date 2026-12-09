@@ -10,7 +10,7 @@ Dieser Tracker wird anhand des aktuellen GitHub-Repositories und des Asset-Manif
 |---|---:|
 | Laufzeit-PNGs in `assets/sprites/**` und `assets/ui/**` | **102** |
 | Laufzeit-Fortschritt gegen bisherigen Richtwert von ca. 140 | **72.9 %** |
-| Quell-/Master-PNGs in `assets/source/generated/**` | **46** |
+| Quell-/Master-PNGs in `assets/source/generated/**` | **47** |
 | Manifest-Einträge | **157** |
 | Manifest-Einträge mit aktueller Datei im Repo | **157 / 157** |
 | Visuell final freigegeben | **0** |
@@ -243,6 +243,6 @@ Die vier v2-Fehlversuche wurden aus Downloadliste, Verarbeitungsregeln und Manif
 
 ## Vollständiger PNG-Audit und Altlasten-Archiv
 
-Der abschließende read-only Audit [GitHub Actions Run 48362771864](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48362771864) hat alle 197 PNG-Dateien geprüft: 102 aktive Laufzeit-Sprites, 46 Quellen und 53 Draft-Altlasten. Kein aktives Laufzeit-PNG hat einen opaken Hintergrund oder nichttransparente Außenkanten. Vier hohe Halbtransparenzanteile wurden visuell als Glas-/Antialias-Details und nicht als Schlagschatten bewertet. Die Kontaktbögen und der maschinenlesbare Bericht liegen im [Asset-Audit-Artefakt](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48362771864/artifacts/16314886115). Die 12 alten Einzel-Icons, der Status-Masterbogen, die Hygrometer-Testdatei sowie 23 alte Pflanzenkörper-Sprites und 16 Pflanzenquellen liegen im Draft-Archiv. Für die vier erhaltenen Ernte-Props wurden zusätzlich unveränderte transparente Alpha-Quellkopien angelegt, damit auch diese Assets reproduzierbar durch die CI laufen.
+Der abschließende read-only Audit [GitHub Actions Run 48362771864](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48362771864) hat alle 197 PNG-Dateien geprüft: 102 aktive Laufzeit-Sprites, 47 Quellen und 53 Draft-Altlasten. Kein aktives Laufzeit-PNG hat einen opaken Hintergrund oder nichttransparente Außenkanten. Vier hohe Halbtransparenzanteile wurden visuell als Glas-/Antialias-Details und nicht als Schlagschatten bewertet. Die Kontaktbögen und der maschinenlesbare Bericht liegen im [Asset-Audit-Artefakt](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48362771864/artifacts/16314886115). Die 12 alten Einzel-Icons, der Status-Masterbogen, die Hygrometer-Testdatei sowie 23 alte Pflanzenkörper-Sprites und 16 Pflanzenquellen liegen im Draft-Archiv. Für die vier erhaltenen Ernte-Props sowie das wiederverwendete Stern-Icon wurden unveränderte transparente Alpha-Quellkopien angelegt, damit jede Quelle getrennt von den Laufzeit-Sprites in der CI verarbeitet wird.
 
 Alle 102 aktiven Laufzeit-PNGs tragen _final.png. Das Suffix bestätigt die technische Einzelbild-Freistellung; der Manifest-Status bleibt bis zur gesonderten visuellen Freigabe draft.

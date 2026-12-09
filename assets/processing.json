@@ -341,7 +341,7 @@
     },
     {
       "id": "ui_icon_stern_leer",
-      "source": "assets/sprites/gegenstaende/gegenstand_stern_leer_final.png",
+      "source": "assets/source/generated/gegenstaende/gegenstand_stern_leer_alpha_source.png",
       "mode": "single",
       "output": "assets/ui/icons/ui_icon_stern_leer_final.png",
       "canvas_size": 256,
