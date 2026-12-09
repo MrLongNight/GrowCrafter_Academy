@@ -131,8 +131,8 @@ void main() {
   test('five days without watering causes death at normal simulation speed', () {
     var current = plant(age: 10 * 86400);
     final rng = SeededRng(777);
-    var died = false;
-    for (var minute = 0; minute < 5 * 24 * 60 && !died; minute++) {
+    PlantDied? deathEvent;
+    for (var minute = 0; minute < 5 * 24 * 60 && deathEvent == null; minute++) {
       final result = PlantSimulation.advanceMinute(
         plant: current,
         strain: strain,
@@ -142,12 +142,51 @@ void main() {
         rng: rng,
       );
       current = result.plant;
-      died = result.events.any((event) => event is PlantDied);
+      deathEvent = result.events.whereType<PlantDied>().firstOrNull;
     }
 
     expect(current.moisture, 0);
     expect(current.health, 0);
-    expect(died, isTrue);
+    expect(deathEvent, isNotNull);
+    expect(deathEvent!.contributingFactors, contains('underwatering'));
+  });
+
+  test('germination failure emits a typed death cause and factor', () {
+    final result = PlantSimulation.advanceMinute(
+      plant: plant(stage: PlantStage.seed, age: 86400, moisture: 55),
+      strain: strain,
+      climate: climate,
+      lightFactor: 1,
+      lightHoursPerDay: 18,
+      rng: SeededRng(321),
+    );
+
+    expect(result.plant.health, 0);
+    final death = result.events.whereType<PlantDied>().single;
+    expect(death.cause, PlantDeathCause.other);
+    expect(death.contributingFactors, contains('germinationFailed'));
+    expect(death.parameters['contributingFactors'], contains('germinationFailed'));
+  });
+
+  test('persistent overwatering eventually causes root rot with factors', () {
+    var current = plant(moisture: 100);
+    final rng = SeededRng(22);
+    PlantDied? deathEvent;
+    for (var minute = 0; minute < 4500 && deathEvent == null; minute++) {
+      final result = PlantSimulation.advanceMinute(
+        plant: current,
+        strain: strain,
+        climate: climate,
+        lightFactor: 1,
+        lightHoursPerDay: 18,
+        rng: rng,
+      );
+      current = result.plant.copyWith(moisture: 100);
+      deathEvent = result.events.whereType<PlantDied>().firstOrNull;
+    }
+
+    expect(deathEvent?.cause, PlantDeathCause.rootRot);
+    expect(deathEvent?.contributingFactors, contains('overwatering'));
   });
 
   test('healthy conditions slowly recover health and reduce stress', () {
