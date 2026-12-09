@@ -133,9 +133,9 @@ abstract final class ActionSupport {
     return EquipmentSetup(items: items);
   }
 
-  static ActionMessageKey _messageKey(ActionFailure failure) => switch (
-    failure
-  ) {
+  static ActionMessageKey _messageKey(
+    ActionFailure failure,
+  ) => switch (failure) {
     ActionFailure.invalidActionId => ActionMessageKey.actionInvalidId,
     ActionFailure.playerAtWork => ActionMessageKey.actionPlayerAtWork,
     ActionFailure.jobScheduleUnavailable =>
@@ -148,8 +148,7 @@ abstract final class ActionSupport {
     ActionFailure.plantNotDead => ActionMessageKey.actionPlantNotDead,
     ActionFailure.plantLimitReached => ActionMessageKey.actionPlantLimitReached,
     ActionFailure.slotUnavailable => ActionMessageKey.actionSlotUnavailable,
-    ActionFailure.strainNotApproved =>
-      ActionMessageKey.actionStrainNotApproved,
+    ActionFailure.strainNotApproved => ActionMessageKey.actionStrainNotApproved,
     ActionFailure.itemUnavailable => ActionMessageKey.actionItemUnavailable,
   };
 }
