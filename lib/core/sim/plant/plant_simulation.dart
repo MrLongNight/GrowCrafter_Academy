@@ -440,7 +440,7 @@ double _phenotypeValue(PlantState plant, String key, double fallback) {
   final value = plant.phenotype[key];
   if (value is! num || !value.toDouble().isFinite) return fallback;
   if (key == 'stressTolerance' || key == 'moldSusceptibility') {
-    return value.toDouble().clamp(0, 1).toDouble();
+    return value.toDouble().clamp(0, 1);
   }
-  return value.toDouble().clamp(0.5, 1.5).toDouble();
+  return value.toDouble().clamp(0.5, 1.5);
 }
