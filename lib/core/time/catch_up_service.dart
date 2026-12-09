@@ -171,8 +171,27 @@ final class CatchUpService {
     for (final segment in segments) {
       var remaining = segment.realDelta;
       while (remaining > Duration.zero) {
-        final realChunk = remaining > maxChunkRealTime
-            ? maxChunkRealTime
+        var realChunkLimit = maxChunkRealTime;
+        if (yieldEverySimulationSteps != null) {
+          final stepsRemaining =
+              yieldEverySimulationSteps - simulatedStepsSinceYield;
+          final simulationMicrosRemaining =
+              stepsRemaining * Duration.minutesPer.inMicroseconds -
+              simClock.accumulator.inMicroseconds;
+          var realMicrosUntilYield =
+              simulationMicrosRemaining ~/ segment.factor.multiplier;
+          if (realMicrosUntilYield < 1) {
+            realMicrosUntilYield = 1;
+          }
+          final yieldChunkLimit = Duration(
+            microseconds: realMicrosUntilYield,
+          );
+          if (yieldChunkLimit < realChunkLimit) {
+            realChunkLimit = yieldChunkLimit;
+          }
+        }
+        final realChunk = remaining > realChunkLimit
+            ? realChunkLimit
             : remaining;
         final simChunk = realChunk * segment.factor.multiplier;
         final previousSimNow = simClock.simNow;
