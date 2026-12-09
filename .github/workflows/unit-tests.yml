@@ -41,6 +41,14 @@ jobs:
       - name: Verify Dart formatting
         run: dart format --output=none --set-exit-if-changed .
 
+      - name: Show Dart formatting diff on failure
+        if: failure()
+        shell: bash
+        run: |
+          while IFS= read -r file; do
+            diff -u "$file" <(dart format --output=show "$file") || true
+          done < <(git ls-files '*.dart')
+
       - name: Analyze Flutter project
         run: flutter analyze --fatal-infos
 
