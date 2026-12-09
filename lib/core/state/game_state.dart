@@ -1,5 +1,8 @@
 import 'package:growcrafter_academy/core/config/economy_config.dart';
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
+import 'package:growcrafter_academy/core/sim/plant_state.dart';
+import 'package:growcrafter_academy/core/sim/room_environment.dart';
+import 'package:growcrafter_academy/core/sim/equipment_setup.dart';
 import 'package:growcrafter_academy/core/state/game_state_models.dart';
 import 'package:growcrafter_academy/core/state/json_value.dart';
 import 'package:growcrafter_academy/core/state/save_migrator.dart';
@@ -41,6 +44,7 @@ final class GameState {
         'plantSlots': 3,
         'tent': null,
         'equipment': <String, Object?>{},
+        'environment': RoomEnvironment().toJson(),
       },
       'plants': <Object?>[],
       'harvests': <Object?>[],
@@ -78,7 +82,7 @@ final class GameState {
         readJsonObject(migrated['unlocks'], 'unlocks'),
       ),
       room: RoomState.fromJson(readJsonObject(migrated['room'], 'room')),
-      plants: readJsonArray(migrated['plants'], 'plants'),
+      plants: _readPlants(migrated['plants']),
       harvests: readJsonArray(migrated['harvests'], 'harvests'),
       journal: readJsonArray(migrated['journal'], 'journal'),
       progress: freezeJsonObject(
@@ -100,14 +104,14 @@ final class GameState {
     required List<Object?> inventory,
     required this.unlocks,
     required this.room,
-    required List<Object?> plants,
+    required List<PlantState> plants,
     required List<Object?> harvests,
     required List<Object?> journal,
     required Map<String, Object?> progress,
   }) : rng = freezeJsonObject(rng),
        sim = freezeJsonObject(sim),
        inventory = readJsonArray(inventory, 'inventory'),
-       plants = readJsonArray(plants, 'plants'),
+       plants = List<PlantState>.unmodifiable(plants),
        harvests = readJsonArray(harvests, 'harvests'),
        journal = readJsonArray(journal, 'journal'),
        progress = freezeJsonObject(progress);
@@ -149,7 +153,7 @@ final class GameState {
   final RoomState room;
 
   /// Plant records currently retained by the save.
-  final List<Object?> plants;
+  final List<PlantState> plants;
 
   /// Harvest and post-harvest records.
   final List<Object?> harvests;
@@ -172,7 +176,7 @@ final class GameState {
     List<Object?>? inventory,
     UnlockState? unlocks,
     RoomState? room,
-    List<Object?>? plants,
+    List<PlantState>? plants,
     List<Object?>? harvests,
     List<Object?>? journal,
     Map<String, Object?>? progress,
@@ -209,11 +213,22 @@ final class GameState {
     'inventory': copyJsonArray(inventory),
     'unlocks': unlocks.toJson(),
     'room': room.toJson(),
-    'plants': copyJsonArray(plants),
+    'plants': plants.map((plant) => plant.toJson()).toList(),
     'harvests': copyJsonArray(harvests),
     'journal': copyJsonArray(journal),
     'progress': copyJsonObject(progress),
   };
+}
+
+List<PlantState> _readPlants(Object? value) {
+  if (value is! List) {
+    throw const FormatException('Missing or invalid plants array.');
+  }
+  return List<PlantState>.unmodifiable(
+    value.map(
+      (entry) => PlantState.fromJson(readJsonObject(entry, 'plants[]')),
+    ),
+  );
 }
 
 DateTime _readUtcDate(Object? value, String field) {
