@@ -201,8 +201,7 @@ Map<String, Object?> _migrateV4ToV5(Map<String, Object?> source) {
     throw const FormatException('Invalid plants array in schema v4 save.');
   }
   result['plants'] = [
-    for (final rawPlant in rawPlants)
-      _migrateV4Plant(rawPlant),
+    for (final rawPlant in rawPlants) _migrateV4Plant(rawPlant),
   ];
   result['schemaVersion'] = 5;
   return result;
@@ -248,10 +247,7 @@ Map<String, Object?> _migrateV5Plant(Object? rawPlant, int index) {
     }
     plant[entry.key as String] = entry.value;
   }
-  plant.putIfAbsent(
-    'slotIndex',
-    () => index < plantSlotCount ? index : null,
-  );
+  plant.putIfAbsent('slotIndex', () => index < plantSlotCount ? index : null);
   final rawCareStats = plant['careStats'];
   final careStats = rawCareStats is Map
       ? Map<String, Object?>.from(rawCareStats)
