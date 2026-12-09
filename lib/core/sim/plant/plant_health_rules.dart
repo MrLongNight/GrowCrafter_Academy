@@ -48,8 +48,10 @@ final class PlantHealthRules {
     if (mold) return PlantDeathCause.mold;
     if (rootHealth <= 0) return PlantDeathCause.rootRot;
     if (nutrients > 92) return PlantDeathCause.nutrientBurn;
-    if (temperatureCelsius < plantLowTemperatureStressCelsius ||
-        temperatureCelsius > plantHighTemperatureStressCelsius) {
+    if (temperatureCelsius < plantLowTemperatureStressCelsius) {
+      return PlantDeathCause.cold;
+    }
+    if (temperatureCelsius > plantHighTemperatureStressCelsius) {
       return PlantDeathCause.heat;
     }
     return PlantDeathCause.neglect;
