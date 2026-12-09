@@ -1598,11 +1598,16 @@
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxfmtj60003jlc08fa21ov0i?i=0",
-      "transferStatus": "pending_github_action",
+      "transferStatus": "in_repo",
       "notes": "2x2 sprite master sheet with three filled cells and one empty cell. Visual inspection pending.",
       "role": "source_sheet",
       "sourceFile": "assets/source/generated/jobs/jobs_warehouse_props_master_sheet.png",
-      "processing": "magenta_background_removed_then_split_and_normalized"
+      "processing": "background_removed_then_cropped_and_normalized",
+      "derivedFiles": [
+        "assets/sprites/jobs/warehouse/job_lager_prop_kartons.png",
+        "assets/sprites/jobs/warehouse/job_lager_prop_hubwagen.png",
+        "assets/sprites/jobs/warehouse/job_lager_prop_palette.png"
+      ]
     },
     {
       "id": "job_lager_prop_kartons",
@@ -1613,7 +1618,7 @@
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxfmtj60003jlc08fa21ov0i?i=0",
-      "transferStatus": "pending_github_action",
+      "transferStatus": "in_repo",
       "notes": "A neat stack of three brown warehouse cardboard boxes. Extracted from master sheet; visual approval pending.",
       "role": "sprite",
       "sourceId": "jobs_warehouse_props_master_sheet",
@@ -1629,7 +1634,7 @@
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxfmtj60003jlc08fa21ov0i?i=0",
-      "transferStatus": "pending_github_action",
+      "transferStatus": "in_repo",
       "notes": "A two-wheel hand truck/dolly carrying one cardboard box. Extracted from master sheet; visual approval pending.",
       "role": "sprite",
       "sourceId": "jobs_warehouse_props_master_sheet",
@@ -1645,7 +1650,7 @@
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxfmtj60003jlc08fa21ov0i?i=0",
-      "transferStatus": "pending_github_action",
+      "transferStatus": "in_repo",
       "notes": "A low wooden shipping pallet with neatly stacked cartons. Extracted from master sheet; visual approval pending.",
       "role": "sprite",
       "sourceId": "jobs_warehouse_props_master_sheet",
@@ -1661,11 +1666,16 @@
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxfmtv3f003llc08ah8uq63r?i=0",
-      "transferStatus": "pending_github_action",
+      "transferStatus": "in_repo",
       "notes": "2x2 sprite master sheet with three filled cells and one empty cell. Visual inspection pending.",
       "role": "source_sheet",
       "sourceFile": "assets/source/generated/disposal/disposal_assets_master_sheet.png",
-      "processing": "magenta_background_removed_then_split_and_normalized"
+      "processing": "background_removed_then_cropped_and_normalized",
+      "derivedFiles": [
+        "assets/sprites/entsorgung/entsorgung_biotonne_offen.png",
+        "assets/sprites/entsorgung/entsorgung_sack.png",
+        "assets/sprites/entsorgung/entsorgung_zerkleinern_icon.png"
+      ]
     },
     {
       "id": "entsorgung_biotonne_offen",
@@ -1676,7 +1686,7 @@
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxfmtv3f003llc08ah8uq63r?i=0",
-      "transferStatus": "pending_github_action",
+      "transferStatus": "in_repo",
       "notes": "Open green organic waste bin with raised lid. Extracted from master sheet; visual approval pending.",
       "role": "sprite",
       "sourceId": "disposal_assets_master_sheet",
@@ -1692,7 +1702,7 @@
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxfmtv3f003llc08ah8uq63r?i=0",
-      "transferStatus": "pending_github_action",
+      "transferStatus": "in_repo",
       "notes": "Plain tied biodegradable garden-waste sack. Extracted from master sheet; visual approval pending.",
       "role": "sprite",
       "sourceId": "disposal_assets_master_sheet",
@@ -1708,7 +1718,7 @@
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxfmtv3f003llc08ah8uq63r?i=0",
-      "transferStatus": "pending_github_action",
+      "transferStatus": "in_repo",
       "notes": "Abstract scissors-and-leaf reduction icon. Extracted from master sheet; visual approval pending.",
       "role": "sprite",
       "sourceId": "disposal_assets_master_sheet",
