@@ -1,9 +1,12 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:growcrafter_academy/app/app_lifecycle_service.dart';
 import 'package:growcrafter_academy/app/foreground_ticker.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
+import 'package:growcrafter_academy/core/sim/genetics/strain_catalog.dart';
+import 'package:growcrafter_academy/core/sim/simulation_engine.dart';
 import 'package:growcrafter_academy/core/time/clock.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/ui/home/home_screen.dart';
@@ -26,15 +29,32 @@ class _MyAppState extends ConsumerState<MyApp> {
   @override
   void initState() {
     super.initState();
+    unawaited(_initializeLifecycle());
+  }
+
+  Future<void> _initializeLifecycle() async {
+    final source = await rootBundle.loadString('assets/data/strains.json');
+    final catalog = StrainCatalog.fromJsonString(source);
+    final engine = SimulationEngine(
+      strains: Map.unmodifiable({
+        for (final strain in catalog.availableForMvp) strain.id: strain,
+      }),
+    );
     final session = ref.read(gameSessionProvider.notifier);
     final clock = ref.read(clockProvider);
-    final ticker = ForegroundTicker(session: session, clock: clock);
-    _lifecycle = AppLifecycleService(
+    final ticker = ForegroundTicker(
+      session: session,
+      clock: clock,
+      engine: engine,
+    );
+    final lifecycle = AppLifecycleService(
       session: session,
       clock: clock,
       ticker: ticker,
+      engine: engine,
     )..attach();
-    unawaited(_lifecycle!.resume());
+    _lifecycle = lifecycle;
+    await lifecycle.resume();
   }
 
   @override
