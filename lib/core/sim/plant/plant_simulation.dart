@@ -200,7 +200,7 @@ final class PlantSimulation {
               : PlantHealthRules.deathCause(
                   mold: moldDetected,
                   rootHealth: rootHealth,
-                  nutrients: plant.nutrients,
+                  nutrients: nutrients,
                   temperatureCelsius: climate.temperatureCelsius,
                 ),
           contributingFactors: factors,
