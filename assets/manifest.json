@@ -1440,8 +1440,64 @@
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxg34q9w0033gw08wd0lfgdc",
       "role": "source_sheet",
-      "transferStatus": "pending",
-      "notes": "New pot-free cannabis growth master with four increasing vegetative sizes. Actual rendered two-tone blue background removed with two measured keys; four equal panels cropped at explicit insets. Children pending visual QA."
+      "transferStatus": "in_repo",
+      "notes": "New pot-free cannabis growth master with four increasing vegetative sizes. Actual rendered two-tone blue background removed with two measured keys; four equal panels cropped at explicit insets. Children pending visual QA.",
+      "derivedFiles": [
+        "assets/sprites/pflanzen/pflanze_veg1_gesund.png",
+        "assets/sprites/pflanzen/pflanze_veg2_gesund.png",
+        "assets/sprites/pflanzen/pflanze_veg3_gesund.png",
+        "assets/sprites/pflanzen/pflanze_vorbluete_gesund.png"
+      ],
+      "sourceFile": "assets/source/generated/pflanzen/plant_growth_vegetative_master_v1.png",
+      "processing": "background_removed_then_cropped_and_normalized"
+    },
+    {
+      "id": "pflanze_veg1_gesund",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxg34q9w0033gw08wd0lfgdc",
+      "source": "game_asset_studio",
+      "date": "2026-12-09",
+      "sourceId": "plant_growth_vegetative_master_v1",
+      "transferStatus": "in_repo",
+      "file": "assets/sprites/pflanzen/pflanze_veg1_gesund.png",
+      "notes": "Extracted from master sheet plant_growth_vegetative_master_v1; pending visual QA."
+    },
+    {
+      "id": "pflanze_veg2_gesund",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxg34q9w0033gw08wd0lfgdc",
+      "source": "game_asset_studio",
+      "date": "2026-12-09",
+      "sourceId": "plant_growth_vegetative_master_v1",
+      "transferStatus": "in_repo",
+      "file": "assets/sprites/pflanzen/pflanze_veg2_gesund.png",
+      "notes": "Extracted from master sheet plant_growth_vegetative_master_v1; pending visual QA."
+    },
+    {
+      "id": "pflanze_veg3_gesund",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxg34q9w0033gw08wd0lfgdc",
+      "source": "game_asset_studio",
+      "date": "2026-12-09",
+      "sourceId": "plant_growth_vegetative_master_v1",
+      "transferStatus": "in_repo",
+      "file": "assets/sprites/pflanzen/pflanze_veg3_gesund.png",
+      "notes": "Extracted from master sheet plant_growth_vegetative_master_v1; pending visual QA."
+    },
+    {
+      "id": "pflanze_vorbluete_gesund",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxg34q9w0033gw08wd0lfgdc",
+      "source": "game_asset_studio",
+      "date": "2026-12-09",
+      "sourceId": "plant_growth_vegetative_master_v1",
+      "transferStatus": "in_repo",
+      "file": "assets/sprites/pflanzen/pflanze_vorbluete_gesund.png",
+      "notes": "Extracted from master sheet plant_growth_vegetative_master_v1; pending visual QA."
     }
   ],
   "rejected": [
