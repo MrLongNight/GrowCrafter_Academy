@@ -1,3 +1,4 @@
+// coverage: declaration-only
 /// Centralized KCanG game-rule limits; legal status last reviewed on this date.
 /// Source: KCanG §§ 3, 9 and 34 at gesetze-im-internet.de.
 const String legalStatusDate = '2026-12-07';
