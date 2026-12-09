@@ -19,25 +19,6 @@
       "trim": true
     },
     {
-      "id": "plant_growth_master_sheet",
-      "source": "assets/source/generated/plant_growth_master_sheet.png",
-      "mode": "grid",
-      "rows": 1,
-      "columns": 5,
-      "names": [
-        "pflanze_phase_01",
-        "pflanze_phase_02",
-        "pflanze_phase_03",
-        "pflanze_phase_04",
-        "pflanze_phase_05"
-      ],
-      "output_dir": "assets/sprites/pflanzen",
-      "canvas_size": 512,
-      "padding": 20,
-      "trim": true,
-      "scale_mode": "shared"
-    },
-    {
       "id": "thermo_hygrometer_background_removal_test",
       "source": "assets/source/generated/thermo_hygrometer_background_removal_test.png",
       "mode": "single",
@@ -337,6 +318,35 @@
       "canvas_size": 256,
       "padding": 18,
       "trim": true
+    },
+    {
+      "id": "plant_growth_master_sheet_v2",
+      "source": "assets/source/generated/plant_growth_master_sheet_v2.png",
+      "mode": "grid",
+      "rows": 1,
+      "columns": 5,
+      "names": [
+        "pflanze_keimling_gesund",
+        "pflanze_saemling_gesund",
+        "pflanze_veg1_gesund",
+        "pflanze_veg2_gesund",
+        "pflanze_bluete2_gesund"
+      ],
+      "output_dir": "assets/sprites/pflanzen",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "scale_mode": "shared",
+      "background_removal": {
+        "color": [
+          193,
+          83,
+          152
+        ],
+        "chroma_tolerance": 0.02,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35
+      }
     }
   ]
 }

@@ -13,7 +13,7 @@ Verbindliche Spezifikation und vollständige Zielplanung: [ASSETS.md](ASSETS.md)
 
 ## Verifizierter Transparenz- und Fortschrittsstand
 
-**Stand: 09.12.2026 · Repository-Head: `f63aea9`**
+**Stand: 09.12.2026 · letzter erfolgreicher Asset-Import: `f63aea9`**
 
 - **36 PNG-Dateien mit echter Alpha-Transparenz liegen im Repository.**
 - Davon **34 aufbereitete Sprite-PNGs**: 18 Equipment-Dateien, 4 Gegenstands-Sprites und 12 UI-Statussymbole.
@@ -35,7 +35,7 @@ Die alten Pflanzen- und Statussymbol-Master-Quellen sind opake RGB-Bilder; das a
 |---|---|---|---|
 | Kleine Gegenstände | Neues 4er-Master-Sheet: Lernbuch, voller Stern, leerer Stern, Klemmbrett (2×2) | **Importiert** nach `assets/sprites/gegenstaende/`; 4 Dateien à 256×256, Alpha-Kanal technisch geprüft | **Sichtprüfung offen** – die Kontaktbogen-Vorschau ist sauber; finale Freigabe bleibt beim Nutzer |
 | UI-Statussymbole | Neue 4×3-Generierung (`cmxfjmxdf0009lc084hbyf916`); elf Symbole aus dem Sheet, leerer Stern aus dem Gegenstands-Asset | **Importiert** nach `assets/ui/icons/`; 12 PNGs à 256×256, Alpha-Kanal technisch geprüft | **Sichtprüfung offen** – die 12 Symbole sind importiert und im Kontaktbogen geprüft; finale Freigabe bleibt beim Nutzer |
-| Pflanzen-Wachstum | 5-Zellen-Master-Sheet vorhanden | 1×5-Zuschnitt nach `assets/sprites/pflanzen/` konfiguriert; gemeinsame Skalierung | **Offen** – Anatomie, Topfgleichheit und Stufenabstände prüfen. Die Asset-Spezifikation sieht insgesamt 10 gesunde Phasen sowie 12 Zustandsvarianten vor; das Sheet deckt nicht den gesamten Pflanzenumfang ab |
+| Pflanzen-Wachstum | Neues 1×5-Master-Sheet aus Game Asset Studio (`cmxfjw3am000blc08ems5px4k`); altes ungleichmäßiges Sheet bleibt als Altquelle erhalten | **Gezielt konfiguriert** als `plant_growth_master_sheet_v2`; Ziel `assets/sprites/pflanzen/`, 5 konkrete Phasen-IDs, 512×512 mit gemeinsamer Skalierung | **Pipeline-Lauf ausstehend** – Zellraster, Cannabis-Anatomie, identische Topfgröße und Schattenfreiheit anschließend prüfen. Die Spezifikation umfasst 10 gesunde Phasen plus 12 Zustandsvarianten; dieses Sheet deckt nur 5 ab |
 | Growzelt | Geschlossene und offene Rohbilder vorhanden | Einzelverarbeitung nach `assets/sprites/equipment/growzelt_geschlossen_leer.png` und `growzelt_offen_leer.png` konfiguriert | **Offen** – Geometrie, Variantenkonsistenz und Alpha prüfen |
 | Equipment | LED-Shop + Ingame AUS/EIN; Abluftventilator-Shop; Aktivkohlefilter-Shop; Umluftventilator-Shop + Ingame-Basis; Flexschlauch-Shop + Ingame-Form vorhanden | Laufzeitdateien liegen unter `assets/sprites/equipment/`; Umluft-Rotorframes sind über die Pipeline aus der Ingame-Basis vorgesehen | **Gemischt / offen** – die vorhandenen Manifest-Einträge sind überwiegend noch `draft`; Rotorframes nicht ohne erneute Sichtprüfung freigeben. Der Thermo-Hygrometer ist bisher nur ein Hintergrundentfernungs-Test, kein finaler Shop-/Ingame-Sprite |
 | Wohnung / Szenen | Noch kein freigegebener Satz für Tag/Abend/Nacht und Wohnungsdekoration im aktiven Manifest | Zielstruktur laut ASSETS.md | **Fehlt / nicht begonnen** |

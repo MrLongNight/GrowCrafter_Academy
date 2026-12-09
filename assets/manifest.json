@@ -37,10 +37,10 @@
       "date": "2026-12-07",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxcwevbe002cjw077d14n8g3?i=0",
       "transferStatus": "in_repo",
-      "notes": "Five plant growth-stage master sheet. Split into individual consistent sprites after inspection.",
-      "role": "source_sheet",
+      "notes": "Legacy five-stage plant sheet retained for provenance. Its panel boundaries are not aligned to an equal 1x5 grid and visible floor shadows are baked in; not used for runtime extraction.",
+      "role": "source_sheet_archive",
       "sourceFile": "assets/source/generated/plant_growth_master_sheet.png",
-      "processing": "source_only_requires_alpha"
+      "processing": "superseded_uneven_panels_and_visible_ground_shadows"
     },
     {
       "id": "game_status_icon_master_sheet",
@@ -572,6 +572,21 @@
       "role": "sprite",
       "sourceFile": "assets/sprites/gegenstaende/gegenstand_stern_leer.png",
       "processing": "cropped_and_normalized"
+    },
+    {
+      "id": "plant_growth_master_sheet_v2",
+      "file": "assets/source/generated/plant_growth_master_sheet_v2.png",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxfjw3am000blc08ems5px4k",
+      "source": "game_asset_studio",
+      "date": "2026-12-09",
+      "sourceUrl": "https://nebulacafe.studio/api/image/cmxfjw3am000blc08ems5px4k?i=0",
+      "transferStatus": "awaiting_pipeline",
+      "role": "source_sheet",
+      "sourceFile": "assets/source/generated/plant_growth_master_sheet_v2.png",
+      "processing": "pending_background_removal_and_shared_scale_extraction",
+      "notes": "Refined from legacy plant sheet as a strict 1x5 equal-cell master. Shared terracotta pot and front-view camera; five healthy stages from keimling through mid-flowering. Flat RGB(193,83,152) key background. Awaiting successful alpha extraction and visual QA."
     }
   ],
   "rejected": [

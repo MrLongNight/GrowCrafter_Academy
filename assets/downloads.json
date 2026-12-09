@@ -3,11 +3,6 @@
   "source": "Game Asset Studio",
   "assets": [
     {
-      "id": "plant_growth_master_sheet",
-      "url": "https://nebulacafe.studio/api/image/cmxcwevbe002cjw077d14n8g3?download=1",
-      "path": "assets/source/generated/plant_growth_master_sheet.png"
-    },
-    {
       "id": "game_status_icon_master_sheet",
       "url": "https://nebulacafe.studio/api/image/cmxcwfh02002ljw07py5ne4ci?download=1",
       "path": "assets/source/generated/game_status_icon_master_sheet.png"
@@ -71,6 +66,11 @@
       "id": "ui_status_icons_master_sheet",
       "url": "https://nebulacafe.studio/api/image/cmxfjmxdf0009lc084hbyf916?i=0&download=1",
       "path": "assets/source/generated/ui/status_icons_master_sheet.png"
+    },
+    {
+      "id": "plant_growth_master_sheet_v2",
+      "url": "https://nebulacafe.studio/api/image/cmxfjw3am000blc08ems5px4k?i=0&download=1",
+      "path": "assets/source/generated/plant_growth_master_sheet_v2.png"
     }
   ],
   "processing": "assets/processing.json"
