@@ -34,7 +34,9 @@ final class GameSettings {
       );
     }
     if (rawReminder is int && rawReminder < 1) {
-      throw const FormatException('Invalid settings.reminderIntervalHours value.');
+      throw const FormatException(
+        'Invalid settings.reminderIntervalHours value.',
+      );
     }
     return GameSettings(
       language: language,

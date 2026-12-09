@@ -86,9 +86,7 @@ final class CatchUpService {
     void Function(GameEvent event)? onEvent,
   }) async {
     final now = nowUtc.toUtc();
-    final requestedDelta = now.difference(
-      state.lastSeenUtc,
-    );
+    final requestedDelta = now.difference(state.lastSeenUtc);
     var realDelta = Duration.zero;
     final warnings = <CatchUpWarningReason>[];
 

@@ -200,11 +200,11 @@ abstract final class TimeController {
     final boundaries = <DateTime>[start, end];
     if (boost != null) {
       if (boost.startsAtUtc.isAfter(start) &&
-          boost.startsAtUtc.isBefore(end)) {
+        boost.startsAtUtc.isBefore(end)) {
         boundaries.add(boost.startsAtUtc);
       }
       if (boost.endsAtUtc.isAfter(start) &&
-          boost.endsAtUtc.isBefore(end)) {
+        boost.endsAtUtc.isBefore(end)) {
         boundaries.add(boost.endsAtUtc);
       }
     }
