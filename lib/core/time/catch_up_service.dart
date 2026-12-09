@@ -265,7 +265,9 @@ Map<String, Object?> _encodeCatchUpResult(CatchUpResult result) =>
       'simulatedTimeMicros': result.summary.simulatedTime.inMicroseconds,
       'coinsEarned': result.summary.coinsEarned,
       'phaseChanges': result.summary.phaseChanges,
-      'warnings': result.summary.warnings.map((warning) => warning.name).toList(),
+      'warnings': result.summary.warnings
+          .map((warning) => warning.name)
+          .toList(),
       'deaths': result.summary.deaths.map((death) => death.name).toList(),
       'boostExpired': result.events.any((event) => event is BoostExpired),
       'remainingAccumulatorMicros':

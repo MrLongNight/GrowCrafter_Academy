@@ -179,14 +179,14 @@ void main() {
     'GameState exposes typed domains and copies without JSON round-trips',
     () {
       final original = GameState.initial(
-      nowUtc: DateTime.utc(2026, 12, 9),
-      rng: SeededRng(42),
-    );
+        nowUtc: DateTime.utc(2026, 12, 9),
+        rng: SeededRng(42),
+      );
       final changed = original.copyWith(
-      wallet: original.wallet.copyWith(coins: 725),
-      settings: original.settings.copyWith(language: 'en'),
-      room: original.room.copyWith(plantSlots: 2),
-    );
+        wallet: original.wallet.copyWith(coins: 725),
+        settings: original.settings.copyWith(language: 'en'),
+        room: original.room.copyWith(plantSlots: 2),
+      );
 
       expect(changed.settings, isA<GameSettings>());
       expect(changed.wallet, isA<Wallet>());

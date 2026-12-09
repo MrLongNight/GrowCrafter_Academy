@@ -31,10 +31,9 @@ void main() {
     final trigger = DebouncedSaveTrigger(
       repository: repository,
       debounceDuration: const Duration(milliseconds: 10),
-    );
-    trigger.schedule(createState(1));
-    trigger.schedule(createState(2));
-
+    )
+      ..schedule(createState(1))
+      ..schedule(createState(2));
     await Future<void>.delayed(const Duration(milliseconds: 30));
     await trigger.flush();
 
