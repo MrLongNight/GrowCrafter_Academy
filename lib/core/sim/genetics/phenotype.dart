@@ -13,12 +13,16 @@ final class Phenotype {
   }) {
     for (final value in [heightFactor, yieldFactor, potencyFactor]) {
       if (!value.isFinite || value <= 0) {
-        throw ArgumentError('Phenotype multipliers must be finite and positive.');
+        throw ArgumentError(
+          'Phenotype multipliers must be finite and positive.',
+        );
       }
     }
     for (final value in [stressTolerance, moldSusceptibility]) {
       if (!value.isFinite || value < 0 || value > 1) {
-        throw ArgumentError('Phenotype resilience values must be between 0 and 1.');
+        throw ArgumentError(
+          'Phenotype resilience values must be between 0 and 1.',
+        );
       }
     }
   }
@@ -72,7 +76,8 @@ final class Phenotype {
       if (value is! num ||
           !value.toDouble().isFinite ||
           value < minimum ||
-          (minimum == 0 && value > 1 &&
+          (minimum == 0 &&
+              value > 1 &&
               (key == 'stressTolerance' || key == 'moldSusceptibility'))) {
         throw FormatException('Invalid phenotype.$key.');
       }
