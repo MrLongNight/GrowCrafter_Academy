@@ -5,6 +5,7 @@ import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/sim/genetics/phenotype.dart';
 import 'package:growcrafter_academy/core/sim/genetics/strain_catalog.dart';
 import 'package:growcrafter_academy/core/sim/genetics/strain_def.dart';
+import 'package:growcrafter_academy/core/sim/genetics/strain_def.dart';
 
 void main() {
   late StrainCatalog catalog;
@@ -69,6 +70,46 @@ void main() {
       generatedHeights.add(phenotype.heightFactor);
     }
     expect(generatedHeights.length, greaterThan(900));
+  });
+
+  test('rejects pending and regular strains from player selection', () {
+    final pendingJson = catalog.strains.first.toJson()
+      ..['status'] = 'pending';
+    final pending = StrainDef.fromJson(pendingJson);
+    final pendingCatalog = StrainCatalog([pending]);
+    expect(pendingCatalog.availableForMvp, isEmpty);
+    expect(() => pendingCatalog.selectableById(pending.id), throwsStateError);
+
+    final regularJson = catalog.strains.first.toJson()
+      ..['type'] = 'regular';
+    final regular = StrainDef.fromJson(regularJson);
+    expect(StrainCatalog([regular]).availableForMvp, isEmpty);
+  });
+
+  test('phenotype JSON round-trips and validates ratio bounds', () {
+    final phenotype = Phenotype.generate(
+      catalog.availableForMvp.first,
+      SeededRng(7),
+      seedId: 'phenotype-roundtrip',
+    );
+    final restored = Phenotype.fromJson(phenotype.toJson());
+
+    expect(restored.toJson(), phenotype.toJson());
+    expect(
+      () => Phenotype.fromJson({
+        ...phenotype.toJson(),
+        'moldSusceptibility': 1.1,
+      }),
+      throwsFormatException,
+    );
+    expect(
+      () => Phenotype.generate(
+        catalog.availableForMvp.first,
+        SeededRng(7),
+        seedId: '',
+      ),
+      throwsArgumentError,
+    );
   });
 
   test('rejects invalid strain fields and duplicate identifiers', () {
