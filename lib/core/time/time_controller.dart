@@ -5,14 +5,19 @@ import 'package:growcrafter_academy/core/state/json_value.dart';
 enum SpeedFactor {
   /// One simulation minute per real minute.
   x1,
+
   /// Two simulation minutes per real minute.
   x2,
+
   /// Three simulation minutes per real minute.
   x3,
+
   /// Four simulation minutes per real minute.
   x4,
+
   /// Six simulation minutes per real minute.
   x6,
+
   /// Ten simulation minutes per real minute.
   x10;
 
@@ -64,10 +69,13 @@ final class BoostState {
 
   /// Boost multiplier.
   final SpeedFactor factor;
+
   /// Inclusive start instant in UTC.
   final DateTime startsAtUtc;
+
   /// Exclusive end instant in UTC.
   final DateTime endsAtUtc;
+
   /// Forward-compatible fields not yet modeled by this app version.
   final Map<String, Object?> additionalFields;
 
@@ -133,8 +141,10 @@ final class TimeSettings {
 
   /// Permanent factor, restricted to x1 or x2.
   final SpeedFactor permanentFactor;
+
   /// Optional single boost; a replacement never stacks with the old boost.
   final BoostState? activeBoost;
+
   /// Forward-compatible fields not yet modeled by this app version.
   final Map<String, Object?> additionalFields;
 
@@ -172,6 +182,7 @@ typedef TimeState = TimeSettings;
 final class TimeSegment {
   /// Creates a time segment.
   const TimeSegment({required this.realDelta, required this.factor});
+
   /// Elapsed real time represented by this segment.
   final Duration realDelta;
   /// Effective factor for this segment.
@@ -200,11 +211,11 @@ abstract final class TimeController {
     final boundaries = <DateTime>[start, end];
     if (boost != null) {
       if (boost.startsAtUtc.isAfter(start) &&
-        boost.startsAtUtc.isBefore(end)) {
+          boost.startsAtUtc.isBefore(end)) {
         boundaries.add(boost.startsAtUtc);
       }
       if (boost.endsAtUtc.isAfter(start) &&
-        boost.endsAtUtc.isBefore(end)) {
+          boost.endsAtUtc.isBefore(end)) {
         boundaries.add(boost.endsAtUtc);
       }
     }
