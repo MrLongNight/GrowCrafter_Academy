@@ -43,9 +43,17 @@ final class Phenotype {
   final double moldSusceptibility;
 
   /// Generates bounded, reproducible trait variation from [rng].
-  factory Phenotype.generate(StrainDef strain, SeededRng rng) {
+  factory Phenotype.generate(
+    StrainDef strain,
+    SeededRng rng, {
+    required String seedId,
+  }) {
+    if (seedId.trim().isEmpty) {
+      throw ArgumentError.value(seedId, 'seedId', 'Must not be empty.');
+    }
+    final phenotypeRng = rng.fork('pheno:$seedId');
     double vary(double base, double spread) =>
-        (base * (1 + (rng.gaussian() * spread).clamp(-spread, spread)))
+        (base * (1 + (phenotypeRng.gaussian() * spread).clamp(-spread, spread)))
             .clamp(base * (1 - spread), base * (1 + spread))
             .toDouble();
     double varyRatio(double base, double spread) =>
