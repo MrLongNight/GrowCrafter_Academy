@@ -1,5 +1,6 @@
 import 'package:growcrafter_academy/core/config/climate_config.dart';
 import 'package:growcrafter_academy/core/events/game_event.dart';
+import 'package:growcrafter_academy/core/config/plant_config.dart';
 import 'package:growcrafter_academy/core/sim/climate/tent_climate.dart';
 import 'package:growcrafter_academy/core/sim/genetics/strain_def.dart';
 import 'package:growcrafter_academy/core/sim/plant_state.dart';
@@ -47,7 +48,8 @@ final class PlantHealthRules {
     if (mold) return PlantDeathCause.mold;
     if (rootHealth <= 0) return PlantDeathCause.rootRot;
     if (nutrients > 92) return PlantDeathCause.nutrientBurn;
-    if (temperatureCelsius < 5 || temperatureCelsius > 40) {
+    if (temperatureCelsius < plantLowTemperatureStressCelsius ||
+        temperatureCelsius > plantHighTemperatureStressCelsius) {
       return PlantDeathCause.heat;
     }
     return PlantDeathCause.neglect;
