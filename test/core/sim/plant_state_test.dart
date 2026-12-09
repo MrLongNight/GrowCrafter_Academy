@@ -14,7 +14,9 @@ void main() {
     health: 100,
     stress: 0,
     potSizeLiters: 11,
-    careStats: {'seedling': {'optimalSeconds': 1800}},
+    careStats: {
+      'seedling': {'optimalSeconds': 1800},
+    },
   );
 
   test('round-trips a typed plant and preserves immutable nested data', () {
