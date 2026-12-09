@@ -1,0 +1,64 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:growcrafter_academy/core/random/seeded_rng.dart';
+import 'package:growcrafter_academy/core/sim/genetics/phenotype.dart';
+import 'package:growcrafter_academy/core/sim/genetics/strain_catalog.dart';
+import 'package:growcrafter_academy/core/sim/genetics/strain_def.dart';
+
+void main() {
+  late StrainCatalog catalog;
+
+  setUp(() {
+    catalog = StrainCatalog.fromJsonString(
+      File('assets/data/strains.json').readAsStringSync(),
+    );
+  });
+
+  test('catalog contains six approved fictional MVP varieties', () {
+    final available = catalog.availableForMvp;
+
+    expect(available, hasLength(6));
+    expect(
+      available.every(
+        (strain) =>
+            strain.status == StrainReviewStatus.approved &&
+            strain.type != StrainType.regular &&
+            strain.reviewNote.isNotEmpty,
+      ),
+      isTrue,
+    );
+    expect(available.map((strain) => strain.id).toSet(), hasLength(6));
+  });
+
+  test('same seed and strain produce an identical phenotype', () {
+    final strain = catalog.availableForMvp.first;
+    final first = Phenotype.generate(strain, SeededRng(4242));
+    final second = Phenotype.generate(strain, SeededRng(4242));
+
+    expect(first.toJson(), second.toJson());
+  });
+
+  test('phenotype traits stay inside documented variation bands', () {
+    final strain = catalog.availableForMvp.first;
+
+    for (var seed = 0; seed < 1000; seed++) {
+      final phenotype = Phenotype.generate(strain, SeededRng(seed));
+      expect(phenotype.heightFactor, inInclusiveRange(0.88, 1.12));
+      expect(phenotype.yieldFactor, inInclusiveRange(0.9, 1.1));
+      expect(phenotype.potencyFactor, inInclusiveRange(0.92, 1.08));
+      expect(phenotype.stressTolerance, inInclusiveRange(0, 1));
+      expect(phenotype.moldSusceptibility, inInclusiveRange(0, 1));
+    }
+  });
+
+  test('rejects invalid strain fields and duplicate identifiers', () {
+    expect(
+      () => StrainCatalog.fromJsonString('{"strains":[{"id":"bad"}]}'),
+      throwsFormatException,
+    );
+    final duplicate = catalog.strains.take(2).toList()
+      ..[1] = catalog.strains.first;
+    expect(() => StrainCatalog(duplicate), throwsArgumentError);
+  });
+}
