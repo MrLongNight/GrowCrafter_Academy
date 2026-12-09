@@ -57,7 +57,6 @@ void main() {
       final writer = RecordingSaveWriter();
       final trigger = DebouncedSaveTrigger(
         repository: writer,
-        debounceDuration: const Duration(seconds: 60),
       );
 
       for (var index = 0; index < 100; index++) {
