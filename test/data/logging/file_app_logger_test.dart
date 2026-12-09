@@ -77,33 +77,43 @@ void main() {
     }
   });
 
-  test('retries a failed batch and export succeeds after storage recovers', () async {
-    final blockedPath = temporaryDirectory.uri.resolve('blocked-logs').toFilePath();
-    File(blockedPath).writeAsStringSync('not a directory');
-    final log = FileAppLogger(
-      logDirectory: Directory(blockedPath),
-      loggerName: 'GrowCrafterAcademyRecoveryTest',
-    );
-    logger = log;
+  test(
+    'retries a failed batch and export succeeds after storage recovers',
+    () async {
+      final blockedPath = temporaryDirectory.uri
+          .resolve('blocked-logs')
+          .toFilePath();
+      File(blockedPath).writeAsStringSync('not a directory');
+      final log = FileAppLogger(
+        logDirectory: Directory(blockedPath),
+        loggerName: 'GrowCrafterAcademyRecoveryTest',
+      );
+      logger = log;
 
-    log.error('buffered before recovery', tag: 'recovery');
-    await expectLater(log.flush(), throwsA(isA<FileSystemException>()));
-    expect(
-      log.recentEntries.any((entry) => entry.contains('Log write failed')),
-      isTrue,
-    );
+      log.error('buffered before recovery', tag: 'recovery');
+      await expectLater(log.flush(), throwsA(isA<FileSystemException>()));
+      expect(
+        log.recentEntries.any((entry) => entry.contains('Log write failed')),
+        isTrue,
+      );
 
-    File(blockedPath).deleteSync();
-    Directory(blockedPath).createSync();
-    final exportedFile = await log.exportLogFile();
+      File(blockedPath).deleteSync();
+      Directory(blockedPath).createSync();
+      final exportedFile = await log.exportLogFile();
 
-    expect(exportedFile.existsSync(), isTrue);
-    expect(exportedFile.readAsStringSync(), contains('buffered before recovery'));
-    expect(
-      log.recentEntries.any((entry) => entry.contains('Log storage recovered')),
-      isTrue,
-    );
-  });
+      expect(exportedFile.existsSync(), isTrue);
+      expect(
+        exportedFile.readAsStringSync(),
+        contains('buffered before recovery'),
+      );
+      expect(
+        log.recentEntries.any(
+          (entry) => entry.contains('Log storage recovered'),
+        ),
+        isTrue,
+      );
+    },
+  );
 
   test('redacts email addresses and phone numbers before buffering', () async {
     final log = createLogger()
