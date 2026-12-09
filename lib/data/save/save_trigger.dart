@@ -102,10 +102,10 @@ final class DebouncedSaveTrigger implements SaveTrigger {
       );
       onEvent?.call(const SaveFailed());
       if (!_disposed) {
-        _timer ??= Timer(debounceDuration, () =>
-        _timer = null;
-        unawaited(_flushPending()),
-      );
+        _timer ??= Timer(debounceDuration, () {
+          _timer = null;
+          unawaited(_flushPending());
+        });
       }
     }
   }
