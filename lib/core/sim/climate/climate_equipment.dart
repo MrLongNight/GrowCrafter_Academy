@@ -170,9 +170,8 @@ final class ClimateEquipmentSetup {
         (tentVolumeCubicMeters * climateTargetAirExchangesPerHour);
     return ClimateEquipmentProfile(
       tentVolumeCubicMeters: tentVolumeCubicMeters,
-      lampHeatLoad: lamp.powerWatts *
-          (1 - lamp.efficiency) *
-          climateLampHeatPerWattScale,
+      lampHeatLoad:
+          lamp.powerWatts * (1 - lamp.efficiency) * climateLampHeatPerWattScale,
       exhaustEffectiveness: airExchange.clamp(0, 1).toDouble(),
       circulationEffectiveness: circulation.airMovement,
       filterResistance: filter.resistance,
