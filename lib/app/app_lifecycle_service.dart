@@ -106,7 +106,7 @@ final class AppLifecycleService with WidgetsBindingObserver {
       while (_catchUpRunning) {
         await Future<void>.delayed(Duration.zero);
       }
-      final current = session.state;
+      final current = session.currentState;
       if (current == null) return;
       final updated = current.copyWith(lastSeenUtc: clock.nowUtc());
       session.currentState = updated;
