@@ -32,6 +32,9 @@ void main() {
     )..attach();
     addTearDown(service.dispose);
 
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    await tester.pump();
+    saves = 0;
     clock.advance(const Duration(minutes: 1));
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await tester.pump();
