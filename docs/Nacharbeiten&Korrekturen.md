@@ -1,4 +1,21 @@
-# Korrektur-Prompts (Review vom 08.12.2026)
+# Korrektur-Prompts (Review vom 09.12.2026)
+
+## Aktueller Status auf `main` (09.12.2026)
+
+| Task | Status | Nachweis / Restpunkt |
+|---|---|---|
+| K1 | Implementiert | Arbeitszeit-Kalender, Jobwechsel-Policy und Tests vorhanden; Gesamt-CI muss nach den aktuellen Korrekturen wieder vollständig grün werden. |
+| K2 | In dieser Änderung umgesetzt | GitHub Actions werden zur einzigen verbindlichen Qualitätsumgebung; lokale Flutter-/Dart-Toolchain ist optional. |
+| K3 | Implementiert, CI-Verifikation offen | Guardrail-Regeln und Negativtests vorhanden; bisherige Quality-Runs kamen wegen des Formatfehlers in der Backup-Testdatei nicht bis zu den Guardrails. |
+| K4 | Offen | Spielstand bleibt Schema v2; Simulationszeit und Boost-Zustand fehlen im Save. |
+| K5 | Offen | `GameState` verwendet weiterhin typisierte JSON-Maps statt dedizierter Domain-Modelle. |
+| K6 | Offen | SaveTrigger ist weiterhin Debounce statt Throttle; Fehlerpfad ist nicht vollständig. |
+| K7 | Offen | Catch-up läuft ohne Isolate; Startfaktor ist weiterhin x2. |
+| K8 | Offen | Logger-Fehlerzustand und zeilenweises Flush bleiben bestehen. |
+| K9 | Offen | Coverage-Gate zählt nicht importierte Core-Dateien nicht zuverlässig als 0 %. |
+| K10 | Teilweise umgesetzt | Android-Backup-Konfiguration für Saves/Logs ist vorhanden. Dependency-Abgleich und Emulator-Restore-Test stehen offen; Landscape-Manifest wird mit dieser Änderung korrigiert. |
+| K11 | Offen | Lizenznachweise und `licenseVerified`-Feld fehlen weiterhin. |
+| K12 | Blockiert | Erst nach K1–K11 und vollständig grüner CI freigeben. |
 
 Reihenfolge einhalten. Jeder Prompt gilt zusätzlich zu agents.md (Pflichtlektüre, Goldene Regeln, DoD). Commit-Schema: `[K] K1: …` (Phase `K` = Korrektur). Erst K1 und K2, dann der Rest. M2.5 und M3 erst nach K4–K7 starten.
 
@@ -6,13 +23,11 @@ Reihenfolge einhalten. Jeder Prompt gilt zusätzlich zu agents.md (Pflichtlektü
 
 ## K1 – `main` reparieren (M2.4)
 **Prompt:** `main` ist rot: `test/core/jobs/*_test.dart` importiert `lib/core/jobs/job_def.dart`, `job_schedule.dart` und die Job-Wechsel-Policy, die nicht existieren. Implementiere Task M2.4 vollständig: `JobDef` (Validierung: Start ≠ Ende, Lohn ≥ 0), `JobSchedule` (`availability`, `completedShifts`, `earnedPay`, werktags Mo–Fr, Nachtschichten über Mitternacht, Offset kommt über `LocalTimeView`), `PlayerAvailability`, `JobChangePolicy` (Mitte der Schicht = 50 % Lohn, 48 h Sperre; Werte in `lib/core/config/`). Korrigiere außerdem den DST-Test: 2026-03-29 ist ein **Sonntag**, dort darf keine Schicht gezählt werden. Neuer Test: Fr 27.03.2026 00:00 (Offset +1 h) bis Mo 30.03.2026 18:00 (Offset +2 h) ergibt 2 Schichten (Fr, Mo).
-**Fertig wenn:** `flutter analyze --fatal-infos`, `flutter test`, `dart run tool/check.dart` lokal grün, danach CI auf `main` grün.
+**Fertig wenn:** GitHub Actions auf `main` mit `flutter analyze --fatal-infos`, `flutter test` und `dart run tool/check.dart` grün.
 
-## K2 – Arbeitsweise: lokal prüfen, Commit-Schema
-**Prompt:** Die Historie zeigt Dutzende Commits wie „Ermittle Formatter-Ausgabe“ und eine temporär veränderte Quality-Pipeline. Das verstößt gegen agents.md §2.1 und DoD. Regeln ab jetzt: (1) Vor jedem Push lokal `dart format .`, `flutter analyze --fatal-infos`, `flutter test`, `dart run tool/check.dart` ausführen. Ist keine Flutter-Toolchain verfügbar, **stoppen und mich fragen**, nicht CI als Formatter oder Compiler nutzen. (2) Workflows (`.github/workflows/unit-tests.yml`) nie temporär ändern; Änderungen daran nur als eigener Task mit Begründung in DECISIONS. (3) Jede Änderung hat das Präfix `[Phase] TaskID:`. Asset- und Audio-Arbeit läuft als Task `[A] A1.x`, Doku als `[D] …`. (4) Keine Task-Arbeit außerhalb der Plan-Reihenfolge ohne meine Freigabe (Asset-/Audio-Pipeline erst wieder nach K10). Ergänze diese Punkte in agents.md §9 und füge in README unter „Entwicklung“ die fehlenden Schritte `flutter gen-l10n` und `dart run tool/check.dart` hinzu.
-**Fertig wenn:** agents.md/README aktualisiert, nächster Commit folgt dem Schema.
-
-## K3 – Guardrails verschärfen (`tool/check.dart`)
+## K2 – Arbeitsweise: GitHub-CI-only, Commit-Schema
+**Prompt:** Die verbindliche Qualitäts- und Build-Prüfung läuft ausschließlich über GitHub Actions auf `main`. Eine lokale Flutter-/Dart-Toolchain ist optional und darf keinen Task blockieren. (1) Nach jedem logischen Task direkt auf `main` committen und pushen. (2) GitHub Actions müssen Formatierung, `flutter analyze --fatal-infos`, `flutter test --coverage`, Coverage-Gate, Asset-Pipeline-Tests, `dart run tool/check.dart` und – bei Android-Änderungen – den APK-Build ausführen. (3) Fehlgeschlagene Runs anhand ihrer Job-Logs diagnostizieren, den zuständigen Fehler direkt auf `main` beheben und neue Runs vollständig grün verifizieren. CI nicht als Formatter missbrauchen und keine Formatänderungen blind übernehmen. (4) Workflows niemals temporär verändern oder zur Umgehung von Fehlern deaktivieren; Workflow-Änderungen bleiben ein eigener Task mit Begründung in `DECISIONS.md`. (5) Jede Änderung folgt dem Commit-Schema `[Phase] TaskID:`; keine Task-Arbeit außerhalb der Plan-Reihenfolge ohne Freigabe.
+**Fertig wenn:** agents.md, README und diese Korrekturliste GitHub-CI-only festlegen; der aktuelle Main-Commit besteht sämtliche relevanten GitHub Actions.## K3 – Guardrails verschärfen (`tool/check.dart`)
 **Prompt:** (a) **Core-Imports als Allowlist:** In `lib/core/` sind nur `dart:` (außer `dart:io`, `dart:ui`, `dart:html`), relative Imports, `package:growcrafter_academy/core/…`, `package:meta` und `package:collection` erlaubt. Prüfe auch `export` und `part`. (b) **Asset-Namen:** Prüfe `assets/` rekursiv (außer `assets/source/`), Muster `^[a-z0-9]+(_[a-z0-9]+){2,}\.png$` (mindestens drei Teile, damit z. B. `shop_item_lampe_led.png` erlaubt ist). Benenne vorhandene Assets um (z. B. `ui_icon_wasser.png` statt `icon_wasser.png`, `wohnung_zelt_geschlossen.png` statt `grow_tent_closed.png`), nutze die deutschen IDs aus ASSETS.md und passe Manifest, `processing.json` und Pipeline-Tests an. (c) `Random.secure()` und `dart:math Random` im Core verbieten. (d) Prüfe, dass `assets/source/` und `*_test.png` nicht in `pubspec.yaml` unter `assets:` stehen. Negativtests in `test/tool/` für jede neue Regel.
 **Fertig wenn:** Jede Regel hat einen Negativtest, bestehende Assets bestehen die Prüfung.
 
@@ -41,7 +56,7 @@ Reihenfolge einhalten. Jeder Prompt gilt zusätzlich zu agents.md (Pflichtlektü
 **Fertig wenn:** Eine absichtlich ungetestete Core-Datei lässt CI rot werden.
 
 ## K10 – Abhängigkeiten und Android
-**Prompt:** (a) `pubspec.yaml` enthält weder `intl` noch `flutter_localizations`, obwohl D-012 und `pubspec.lock` `intl` als direkte Abhängigkeit führen. Stelle Konsistenz her (`intl: 0.20.3` und, falls nötig, `flutter_localizations` mit `sdk: flutter`), führe `flutter pub get` aus und committe die Lock-Datei. Entferne das ungenutzte `flutter_lints`, falls `very_good_analysis` genügt (begründen). (b) **Android 16:** Bei targetSdk 36 wird der Portrait-Lock auf großen Displays (≥ 600 dp) nach meinem Kenntnisstand ignoriert (bitte gegen die Android-Doku prüfen). Prüfe das Layout auf Tablet/Foldable-Emulator im Querformat, setze die `ConstrainedBox`/Safe-Area-Regeln in der Shell und dokumentiere das Ergebnis in D-003.
+**Prompt:** (a) `pubspec.yaml` enthält weder `intl` noch `flutter_localizations`, obwohl D-012 und `pubspec.lock` `intl` als direkte Abhängigkeit führen. Stelle Konsistenz her (`intl: 0.20.3` und, falls nötig, `flutter_localizations` mit `sdk: flutter`), führe `flutter pub get` aus und committe die Lock-Datei. Entferne das ungenutzte `flutter_lints`, falls `very_good_analysis` genügt (begründen). (b) **Android 16 und Landscape:** `targetSdk 36` ignoriert Ausrichtungsbeschränkungen auf großen Displays ab 600 dp grundsätzlich; Spiele sind anhand `android:appCategory="game"` ausgenommen. Setze `android:appCategory="game"` und `android:screenOrientation="sensorLandscape"`. Das UI-/Szenenlayout muss trotzdem bei unterschiedlichen Fenstergrößen, Split-Screen und Foldables adaptiv bleiben (Safe Areas, `ConstrainedBox`, responsive Layouts). Verifiziere die Manifest- und Layoutanforderungen über GitHub Actions/CI-Emulator und dokumentiere D-023.
 **Fertig wenn:** `flutter pub get` ändert nichts mehr, Layout-Check dokumentiert.
 
 ## K11 – Lizenzen und Asset-Herkunft
