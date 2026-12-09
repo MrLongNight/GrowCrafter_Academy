@@ -1,3 +1,4 @@
+import 'package:growcrafter_academy/core/config/plant_config.dart';
 import 'package:growcrafter_academy/core/state/json_value.dart';
 
 /// Substrate presets supported by the MVP.
@@ -51,6 +52,7 @@ final class PlantState {
     this.rootHealth = 100,
     this.substratePh = 6.5,
     this.substrateType = SubstrateType.light,
+    this.slotIndex,
     required this.careStats,
     Map<String, Object?> additionalFields = const {},
   }) : phenotype = freezeJsonObject(phenotype),
@@ -71,6 +73,9 @@ final class PlantState {
     _validatePercent(rootHealth, 'rootHealth');
     if (!substratePh.isFinite || substratePh < 0 || substratePh > 14) {
       throw ArgumentError.value(substratePh, 'substratePh');
+    }
+    if (slotIndex != null && (slotIndex! < 0 || slotIndex! >= plantSlotCount)) {
+      throw ArgumentError.value(slotIndex, 'slotIndex');
     }
     if (!potSizeLiters.isFinite || potSizeLiters <= 0) {
       throw ArgumentError.value(potSizeLiters, 'potSizeLiters');
@@ -97,6 +102,9 @@ final class PlantState {
         ? 6.5
         : _readNumber(json['substratePh'], 'plants.substratePh'),
     substrateType: _readSubstrateType(json['substrateType']),
+    slotIndex: json['slotIndex'] == null
+        ? null
+        : _readInt(json['slotIndex'], 'plants.slotIndex'),
     careStats: readJsonObject(json['careStats'], 'plants.careStats'),
     additionalFields: jsonAdditionalFields(json, const {
       'id',
@@ -113,6 +121,7 @@ final class PlantState {
       'rootHealth',
       'substratePh',
       'substrateType',
+      'slotIndex',
       'careStats',
     }),
   );
@@ -159,6 +168,9 @@ final class PlantState {
   /// Substrate nutrient-reserve preset.
   final SubstrateType substrateType;
 
+  /// Occupied room slot, null only for pre-slot legacy saves.
+  final int? slotIndex;
+
   /// Time spent in care ranges, keyed by phase and metric.
   final Map<String, Object?> careStats;
 
@@ -181,6 +193,8 @@ final class PlantState {
     double? rootHealth,
     double? substratePh,
     SubstrateType? substrateType,
+    int? slotIndex,
+    bool clearSlotIndex = false,
     Map<String, Object?>? careStats,
     Map<String, Object?>? additionalFields,
   }) => PlantState(
@@ -198,7 +212,8 @@ final class PlantState {
     rootHealth: rootHealth ?? this.rootHealth,
     substratePh: substratePh ?? this.substratePh,
     substrateType: substrateType ?? this.substrateType,
-    careStats: careStats ?? this.careStats,
+    slotIndex: clearSlotIndex ? null : slotIndex ?? this.slotIndex,
+    careStats, careStats ?? this.careStats,
     additionalFields: additionalFields ?? this.additionalFields,
   );
 
@@ -219,6 +234,7 @@ final class PlantState {
     'rootHealth': rootHealth,
     'substratePh': substratePh,
     'substrateType': substrateType.name,
+    'slotIndex': slotIndex,
     'careStats': copyJsonObject(careStats),
   };
 }
