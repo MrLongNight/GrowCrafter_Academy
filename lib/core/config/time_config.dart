@@ -1,11 +1,11 @@
 /// Maximum real-time interval simulated after an offline session.
 const Duration maxCatchUpDuration = Duration(days: 60);
 
-/// Maximum real-time length of one offline simulation chunk.
+/// Maximum real-time length of one simulation chunk.
 const Duration maxCatchUpChunkRealTime = Duration(hours: 6);
 
-/// Offline intervals longer than this yield between simulation chunks.
-const Duration catchUpCooperativeYieldThreshold = Duration(days: 1);
+/// Offline intervals at least this long are moved to a worker isolate.
+const Duration catchUpIsolateThreshold = Duration(hours: 1);
 
-/// Number of offline chunks processed between cooperative yields.
-const int catchUpYieldEveryChunks = 8;
+/// Maximum fixed one-minute simulation steps between fallback event-loop yields.
+const int catchUpYieldEverySimulationSteps = 5000;
