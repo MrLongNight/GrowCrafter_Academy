@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:growcrafter_academy/app/foreground_ticker.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
 import 'package:growcrafter_academy/core/events/game_event.dart';
+import 'package:growcrafter_academy/core/sim/simulation_engine.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/core/time/catch_up_service.dart';
 import 'package:growcrafter_academy/core/time/clock.dart';
@@ -76,7 +77,7 @@ final class AppLifecycleService with WidgetsBindingObserver {
         final result = await catchUpService.run(
           state: current,
           nowUtc: clock.nowUtc(),
-          simulateSegment: _advanceWithoutPlantRules,
+          simulateSegment: _advanceWithSimulationEngine,
         );
         session.applyState(result.state);
         session.handleEvents(result.events);
@@ -130,7 +131,10 @@ final class AppLifecycleService with WidgetsBindingObserver {
   }
 }
 
-OfflineSegmentResult _advanceWithoutPlantRules(
+OfflineSegmentResult _advanceWithSimulationEngine(
   GameState state,
-  Duration _,
-) => OfflineSegmentResult(state: state);
+  Duration elapsed,
+) {
+  final output = const SimulationEngine().advance(state, elapsed);
+  return OfflineSegmentResult(state: output.state, events: output.events);
+}
