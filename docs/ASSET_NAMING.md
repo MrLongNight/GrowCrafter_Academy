@@ -76,11 +76,11 @@ Pfad: `assets/sprites/pflanzen/stecklinge/`; Quell-Master: `assets/source/genera
 
 Zustandsbilder erhalten den gesunden Referenzkörper exakt in Kamera, Größe, Position, Stamm-/Astverlauf und Außenkontur. Nur das definierte Symptom wird verändert. Das Muster lautet:
 
-`pflanze_<stufennummer>_<phase>_<zustand>.png`
+`pflanze_<stufennummer>_<phase>_<zustand>_final.png`
 
 Beispiele:
 - `pflanze_05_vegetativ_mittel_welk_final.png`
-- `pflanze_05_vegetativ_mittel_mangel.png`
+- `pflanze_05_vegetativ_mittel_mangel_final.png`
 - `pflanze_09_bluete_mittel_schimmel_final.png`
 
 Vegetative Zustände liegen in `assets/sprites/pflanzen/zustaende/vegetativ/`, Blütezustände in `assets/sprites/pflanzen/zustaende/bluete/`. Die entsprechenden Quell-Master liegen unter den gleichnamigen Unterordnern von `assets/source/generated/pflanzen/zustaende/`.
@@ -89,12 +89,12 @@ Vegetative Zustände liegen in `assets/sprites/pflanzen/zustaende/vegetativ/`, B
 
 Pflanzenkörper bleiben topf- und substratfrei. Gefäße werden als eigene vollständige Layer geführt. Das Muster lautet:
 
-`topf_<material>_<groesse>_<medium-oder-leer>.png`
+`topf_<material>_<groesse>_<medium-oder-leer>_final.png`
 
 Beispiele:
-- `topf_kunststoff_klein_leer.png`
-- `topf_stoff_gross_leer.png`
-- `topf_stoff_gross_perlit_erde.png`
+- `topf_kunststoff_klein_leer_final.png`
+- `topf_stoff_gross_leer_final.png`
+- `topf_stoff_gross_perlit_erde_final.png`
 
 Pfad: `assets/sprites/pflanzen/gefaesse/`; Quell-Master: `assets/source/generated/pflanzen/gefaesse/pflanzen_gefaesse_master_v02.png`.
 
@@ -102,10 +102,10 @@ Pfad: `assets/sprites/pflanzen/gefaesse/`; Quell-Master: `assets/source/generate
 
 | Motiv | Laufzeit-Dateiname |
 |---|---|
-| Hängende Trocknung | `ernte_trocknung_haengend.png` |
-| Trockennetz-Rahmen | `ernte_trockennetz_rahmen.png` |
-| Leeres Vorratsglas | `ernte_vorratsglas_leer.png` |
-| Volles Vorratsglas | `ernte_vorratsglas_voll.png` |
+| Hängende Trocknung | `ernte_trocknung_haengend_final.png` |
+| Trockennetz-Rahmen | `ernte_trockennetz_rahmen_final.png` |
+| Leeres Vorratsglas | `ernte_vorratsglas_leer_final.png` |
+| Volles Vorratsglas | `ernte_vorratsglas_voll_final.png` |
 
 Pfad: `assets/sprites/pflanzen/ernte/`; Quell-Master: `assets/source/generated/pflanzen/ernte/pflanzen_ernte_master_v02.png`.
 
