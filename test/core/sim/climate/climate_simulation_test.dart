@@ -66,6 +66,39 @@ void main() {
     expect(hot.temperatureCelsius, greaterThan(lampOff.temperatureCelsius));
   });
 
+  test('higher exhaust effectiveness lowers humidity from plant load', () {
+    final room = RoomClimate.at(
+      baseline: baseline,
+      simTimeUtc: DateTime.utc(2026, 6, 21, 12),
+    );
+    final low = TentClimate.calculate(
+      room: room,
+      equipment: const ClimateEquipmentProfile(
+        tentVolumeCubicMeters: 1,
+        lampHeatLoad: 0.5,
+        exhaustEffectiveness: 0.1,
+        circulationEffectiveness: 0.2,
+        filterResistance: 0.1,
+      ),
+      lampOn: true,
+      plantTranspirationLoad: 0.9,
+    );
+    final high = TentClimate.calculate(
+      room: room,
+      equipment: const ClimateEquipmentProfile(
+        tentVolumeCubicMeters: 1,
+        lampHeatLoad: 0.5,
+        exhaustEffectiveness: 0.9,
+        circulationEffectiveness: 0.2,
+        filterResistance: 0.1,
+      ),
+      lampOn: true,
+      plantTranspirationLoad: 0.9,
+    );
+
+    expect(high.relativeHumidityPercent, lessThan(low.relativeHumidityPercent));
+  });
+
   test('basic equipment maps physical values and smooths minute updates', () {
     const equipment = ClimateEquipmentSetup.basic;
     expect(equipment.lamp.lightFactor, 1);
