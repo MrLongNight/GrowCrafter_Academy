@@ -239,6 +239,79 @@ void main() {
     expect(alkalineResult.plant.stress, greaterThan(normalResult.plant.stress));
   });
 
+  test('death events expose multiple contributing factors', () {
+    final stressed = plant(
+      moisture: 100,
+      nutrients: 100,
+      health: 0.05,
+      stress: 100,
+    ).copyWith(rootHealth: 0.02, substratePh: 8);
+    final hotDryClimate = TentClimate(
+      temperatureCelsius: 35,
+      relativeHumidityPercent: 20,
+      airExchangeEffectiveness: 0.5,
+    );
+    final result = PlantSimulation.advanceMinute(
+      plant: stressed,
+      strain: strain,
+      climate: hotDryClimate,
+      lightFactor: 2,
+      lightHoursPerDay: 18,
+      rng: SeededRng(18),
+    );
+    final death = result.events.whereType<PlantDied>().single;
+
+    expect(death.cause, PlantDeathCause.rootRot);
+    expect(
+      death.contributingFactors,
+      containsAll([
+        'overwatering',
+        'nutrientBurn',
+        'heatStress',
+        'lowHumidity',
+        'substratePhStress',
+        'lightTooClose',
+      ]),
+    );
+  });
+
+  test('cold and insufficient light are reported as contributing factors', () {
+    final stressed = plant(
+      moisture: 10,
+      nutrients: 10,
+      health: 0.05,
+      stress: 100,
+    ).copyWith(substratePh: 5);
+    final coldDryClimate = TentClimate(
+      temperatureCelsius: 5,
+      relativeHumidityPercent: 20,
+      airExchangeEffectiveness: 0.5,
+    );
+    final result = PlantSimulation.advanceMinute(
+      plant: stressed,
+      strain: strain,
+      climate: coldDryClimate,
+      lightFactor: 0.1,
+      lightHoursPerDay: 18,
+      rng: SeededRng(19),
+      lightOn: true,
+    );
+    final death = result.events.whereType<PlantDied>().single;
+
+    expect(death.cause, PlantDeathCause.cold);
+    expect(
+      death.contributingFactors,
+      containsAll([
+        'underwatering',
+        'nutrientDeficiency',
+        'coldStress',
+        'lowHumidity',
+        'substratePhStress',
+        'lightInsufficient',
+      ]),
+    );
+  });
+
   test('healthy conditions slowly recover health and reduce stress', () {
     final stressed = plant().copyWith(health: 80, stress: 40);
     final result = PlantSimulation.advanceMinute(
