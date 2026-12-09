@@ -100,19 +100,19 @@ void main() {
   test(
     'persists the unfinished fixed-step remainder during catch-up',
     () async {
-    final json = GameState.initial(nowUtc: start, rng: SeededRng(7)).toJson()
-      ..['time'] = TimeSettings(permanentFactor: SpeedFactor.x1).toJson()
-      ..['sim'] = <String, Object?>{
-        'nowUtc': start.toIso8601String(),
-        'accumulatorMicros': const Duration(seconds: 45).inMicroseconds,
-      };
-    final state = GameState.fromJson(json);
+      final json = GameState.initial(nowUtc: start, rng: SeededRng(7)).toJson()
+        ..['time'] = TimeSettings(permanentFactor: SpeedFactor.x1).toJson()
+        ..['sim'] = <String, Object?>{
+          'nowUtc': start.toIso8601String(),
+          'accumulatorMicros': const Duration(seconds: 45).inMicroseconds,
+        };
+      final state = GameState.fromJson(json);
 
-    final result = await const CatchUpService().run(
-      state: state,
-      nowUtc: start.add(const Duration(seconds: 30)),
-      simulateSegment: advanceWithoutChanges,
-    );
+      final result = await const CatchUpService().run(
+        state: state,
+        nowUtc: start.add(const Duration(seconds: 30)),
+        simulateSegment: advanceWithoutChanges,
+      );
 
       expect(
         result.state.sim['nowUtc'],
@@ -164,16 +164,16 @@ void main() {
   test(
     'processes thirty offline days within the performance budget',
     () async {
-    final state = createState(start);
-    final stopwatch = Stopwatch()..start();
+      final state = createState(start);
+      final stopwatch = Stopwatch()..start();
 
-    final result = await const CatchUpService().run(
-      state: state,
-      nowUtc: start.add(const Duration(days: 30)),
-      simulateSegment: advanceWithoutChanges,
-    );
+      final result = await const CatchUpService().run(
+        state: state,
+        nowUtc: start.add(const Duration(days: 30)),
+        simulateSegment: advanceWithoutChanges,
+      );
 
-    stopwatch.stop();
+      stopwatch.stop();
       expect(result.summary.realTime, const Duration(days: 30));
       expect(stopwatch.elapsed, lessThan(const Duration(seconds: 1)));
     },
