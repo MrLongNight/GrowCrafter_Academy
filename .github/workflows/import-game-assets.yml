@@ -77,6 +77,7 @@ jobs:
               requested_ids="${requested_ids// /}"
             fi
           fi
+
           selection_args=()
           if [[ -n "$requested_ids" ]]; then
             IFS=',' read -r -a selected_ids <<< "$requested_ids"
@@ -87,16 +88,15 @@ jobs:
             echo "Processing selected assets: ${selected_ids[*]}"
             python tool/assets/process.py --config assets/processing.json --manifest assets/manifest.json --qa-dir build/asset-qa "${selection_args[@]}"
           elif [[ "$GITHUB_EVENT_NAME" == "push" ]]; then
-          if [[ -z "$requested_ids" && "${{ github.event_name }}" == "push" ]]; then
             changed_files="$(git diff --name-only "${{ github.event.before }}" "${{ github.sha }}")"
-            if grep -Eq '^(assets/downloads\.json|assets/processing\.json|tool/assets/|\.github/workflows/import-game-assets\.yml)' <<< "$changed_files"; then
+            if grep -Eq '^(assets/downloads\\.json|assets/processing\\.json|tool/assets/|\\.github/workflows/import-game-assets\\.yml)' <<< "$changed_files"; then
               echo "Asset configuration or pipeline changed; processing the full configured asset set."
               python tool/assets/process.py --config assets/processing.json --manifest assets/manifest.json --qa-dir build/asset-qa
             else
               echo "Running the focused background-removal QA subset."
               python tool/assets/process.py --config assets/processing.json --manifest assets/manifest.json --qa-dir build/asset-qa --only thermo_hygrometer_background_removal_test --only led_lampe_shop --only led_lampe_ingame_off --only led_lampe_ingame_on --only abluftventilator_shop --only aktivkohlefilter_shop --only umluftventilator_shop --only umluftventilator_ingame_base --only flexschlauch_shop --only flexschlauch_ingame
             fi
-          elif [[ -z "$requested_ids" ]]; then
+          else
             # Manual imports without a selector process the full configured asset set.
             python tool/assets/process.py --config assets/processing.json --manifest assets/manifest.json --qa-dir build/asset-qa
           fi
