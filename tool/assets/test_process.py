@@ -661,4 +661,34 @@ class BackgroundRemovalLayerTests(unittest.TestCase):
             self.assertEqual(result.getpixel((32, 55))[3], 255)
             self.assertEqual(result.getpixel((23, 20))[3], 255)
 
+
+class BlackBackgroundChromaKeyTests(unittest.TestCase):
+    def test_black_background_removal_preserves_dark_brown_comic_outlines(self):
+        image = Image.new("RGBA", (64, 64), (0, 0, 0, 255))
+        draw = ImageDraw.Draw(image)
+        outline = (59, 42, 32, 255)
+        green = (95, 174, 75, 255)
+
+        draw.line((32, 56, 32, 8), fill=outline, width=5)
+        draw.ellipse((14, 14, 28, 28), fill=green, outline=outline, width=3)
+        draw.ellipse((36, 14, 50, 28), fill=green, outline=outline, width=3)
+
+        result = remove_magenta_background(
+            image,
+            {
+                "color": [0, 0, 0],
+                "chroma_tolerance": 0.012,
+                "edge_tolerance": 0.04,
+                "min_brightness": 0,
+                "min_removed_fraction": 0.30,
+                "residual_chroma_tolerance": 0.02,
+                "max_residual_edge_fraction": 0.01,
+            },
+        )
+
+        self.assertEqual(result.getpixel((0, 0))[3], 0)
+        self.assertEqual(result.getpixel((32, 32))[3], 255)
+        self.assertEqual(result.getpixel((20, 20))[3], 255)
+        self.assertEqual(result.getpixel((44, 20))[3], 255)
+
 if __name__=="__main__": unittest.main()
