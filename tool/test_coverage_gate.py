@@ -19,11 +19,11 @@ class CoverageGateTest(unittest.TestCase):
     def write_core_file(self, name):
         path = self.core / name
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text("// fixture\\n", encoding="utf-8")
+        path.write_text("// fixture\n", encoding="utf-8")
         return path
 
     def write_report(self, *sources):
-        self.report.write_text("\\n".join(sources), encoding="utf-8")
+        self.report.write_text("\n".join(sources), encoding="utf-8")
 
     def test_unimported_core_file_is_counted_as_zero_and_fails(self):
         self.write_core_file("covered.dart")
