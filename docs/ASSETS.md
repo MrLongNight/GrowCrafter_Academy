@@ -71,19 +71,26 @@ Phase: **MVP** = M-Plan, **P2** = Features F1–F8, **P3** = Features F9–F16.
 | `wohnung_biotonne_zu`, `_offen` | Biotonne |
 | `wohnung_deko_<name>` | 4–6 Deko-Objekte (Sofa, Regal, Pflanze, Poster-Rahmen leer, Teppich) |
 
-### 4.3 Pflanzen (MVP, größter Posten)
+### 4.3 Pflanzen (MVP, modularer Layer-Aufbau)
 
-Alle Sprites im selben Topf (Referenzgröße), gleiche Kameraperspektive, gleiche Linienstärke.
+**Grundregel:** Pflanzen-Sprites werden immer **ohne Topf, Untersetzer, Substrat, Boden und Schlagschatten** erzeugt. Der Spielaufbau kombiniert die Pflanze mit separat geladenen Topf- und Medium-Layern. So muss dieselbe Pflanze nicht für jede Topf- oder Medium-Variante neu generiert werden.
 
-| ID | Inhalt | Anzahl |
-|---|---|---|
-| `pflanze_<phase>_gesund` | Phasen: `samen`, `keimling`, `saemling`, `veg1`, `veg2`, `vorbluete`, `bluete1`, `bluete2`, `bluete3`, `erntereif` | 10 |
-| `pflanze_veg2_<zustand>`, `pflanze_bluete2_<zustand>` | Zustände: `welk`, `ueberwaessert`, `mangel`, `brand`, `hitze`, `schimmel` (je 2 Phasen) | 12 |
-| `pflanze_tot_<phase>` | tote Pflanze (veg, bluete) | 2 |
-| `ernte_trocknung_haengend`, `ernte_glas_leer`, `ernte_glas_voll`, `ernte_trockennetz_rahmen` | Nachernte | 4 |
-| `pflanze_topf_<variante>` | Töpfe (Plastik, Stoff) | 2 |
+| Asset-Gruppe | Inhalt | Anzahl |
+|---|---|---:|
+| Samen und frühe Phasen | `pflanze_samen_gesund`, `pflanze_keimling_gesund`, `pflanze_saemling_gesund` | 3 |
+| Vegetatives Wachstum | `pflanze_veg1_gesund`, `pflanze_veg2_gesund`, `pflanze_veg3_gesund`, `pflanze_vorbluete_gesund` – vier Größen derselben Pflanze vom Jungpflanzenstadium bis unmittelbar vor Blüteeinleitung | 4 |
+| Blüte | `pflanze_bluete1_gesund`, `pflanze_bluete2_gesund`, `pflanze_bluete3_gesund` – Hauptstamm und einzelne tragende Seitentriebe bleiben sichtbar; an jedem Trieb klar erkennbare, getrennte Bud-/Cola-Strukturen | 3 |
+| Erntereife | `pflanze_erntereif_gesund` | 1 |
+| Mangel/Krankheit | Zustände wie `welk`, `ueberwaessert`, `mangel`, `brand`, `hitze`, `schimmel`; nur durch Bearbeitung eines freigegebenen gesunden Referenz-Sprites, Pflanzensilhouette unverändert | nach QA |
+| Topf-Layer | eigenständige Topf-Sprites, z. B. Kunststoff und Stoff; Größen separat, falls spielrelevant | separat |
+| Medium-Layer | eigenständige sichtbare Medium-Oberflächen; nicht in Pflanze oder Topf einbacken | separat |
+| Nachernte-Props | `ernte_trocknung_haengend`, `ernte_glas_leer`, `ernte_glas_voll`, `ernte_trockennetz_rahmen` | 4 |
 
-Spätere Varianten (P2): Auto-Wuchsform (kompakt), Sativa-Wuchsform (hoch), Indica-Wuchsform (buschig); Stecklinge (`steckling_<zustand>`), Mutterpflanze, Männchen (F5), Schädlinge (F13).
+**Wachstums-Konsistenz:** Die vier vegetativen Stufen zeigen dieselbe Pflanzenidentität mit gleichem Blickwinkel, gleicher Linienstärke und gleichem Basispunkt. Der zentrale Hauptstamm muss vom Pflanzenansatz bis zur Spitze lesbar bleiben. Seitentriebe müssen klar getrennt und mit sichtbaren Zwischenräumen dargestellt sein. Cannabis-Blätter sind handförmig/palmat mit schmalen, gezähnten Einzelblättchen – keine ovalen Buschblätter.
+
+**Blüte-Konsistenz:** Blütenstände müssen an den sichtbaren Enden des Hauptstamms und der einzelnen Seitentriebe sitzen. Jede Cola ist als eigener länglicher, dichter Bud-Strang mit feinen hellen Pistillen erkennbar. Keine roten Zierblüten, keine lose verteilten Blütenpunkte und keine undifferenzierte runde Buschkrone.
+
+**Layer-Anker:** Pflanzen-Sprites erhalten einen einheitlichen Anker am unteren Ende des Hauptstamms. Topf und Medium werden im Spiel separat unter diesem Anker positioniert. Keine Boden- oder Kontaktschatten in den Pflanzentexturen.
 
 ### 4.4 Equipment und Shop-Items (MVP)
 

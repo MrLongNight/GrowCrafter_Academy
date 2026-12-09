@@ -112,14 +112,9 @@ jobs:
             assets/sprites/gegenstaende/gegenstand_stern_leer.png
             assets/sprites/gegenstaende/gegenstand_buero_klemmbrett.png
             assets/source/generated/ui/status_icons_master_sheet.png
-            assets/source/generated/plant_growth_master_sheet_v2.png
             assets/sprites/pflanzen/
             assets/source/generated/pflanzen/
-            assets/source/generated/pflanzen/pflanze_erntereif_gesund.png
-            assets/source/generated/pflanzen/pflanze_bluete3_gesund.png
-            assets/source/generated/pflanzen/pflanze_bluete1_gesund.png
-            assets/source/generated/pflanzen/pflanze_vorbluete_gesund.png
-            assets/source/generated/pflanzen/pflanze_samen_gesund.png
+            assets/source/generated/pflanzen/plant_growth_vegetative_master_v1.png
             assets/ui/icons/
             assets/sprites/entsorgung/
             assets/source/generated/thermo_hygrometer_background_removal_test.png
