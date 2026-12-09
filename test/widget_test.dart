@@ -66,8 +66,8 @@ void main() {
       addTearDown(tester.view.resetDevicePixelRatio);
 
       await tester.pumpWidget(
-      const ProviderScope(child: MyApp(enableLifecycle: false)),
-    );
+        const ProviderScope(child: MyApp(enableLifecycle: false)),
+      );
       await tester.pumpAndSettle();
 
       final homeConstraints = tester.widget<ConstrainedBox>(
