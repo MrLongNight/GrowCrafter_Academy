@@ -63,8 +63,7 @@ Object? freezeJsonValue(Object? value) {
 /// Copies a JSON object into fresh mutable collections.
 Map<String, Object?> copyJsonObject(Map<String, Object?> value) =>
     <String, Object?>{
-      for (final entry in value.entries)
-        entry.key: copyJsonValue(entry.value),
+      for (final entry in value.entries) entry.key: copyJsonValue(entry.value),
     };
 
 /// Copies a JSON array into a fresh mutable list.
