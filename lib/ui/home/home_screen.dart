@@ -24,7 +24,18 @@ class HomeScreen extends StatelessWidget {
           ),
         ],
       ),
-      body: Center(child: Text(localizations.home_screen_active_plants(2))),
+      body: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            key: const Key('home-content-constraints'),
+            constraints: const BoxConstraints(maxWidth: 1200),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              child: Text(localizations.home_screen_active_plants(2)),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
