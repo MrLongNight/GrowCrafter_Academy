@@ -1,9 +1,9 @@
-import 'json_value.dart';
+import 'package:growcrafter_academy/core/state/json_value.dart';
 
 /// Immutable player preferences persisted with the game state.
 final class GameSettings {
   /// Creates validated settings.
-  GameSettings({
+  new({
     required this.language,
     required this.examsEnabled,
     this.reminderIntervalHours,
@@ -18,7 +18,7 @@ final class GameSettings {
   }
 
   /// Restores settings from their JSON representation.
-  factory GameSettings.fromJson(Map<String, Object?> json) {
+  factory fromJson(Map<String, Object?> json) {
     final language = json['language'];
     final examsEnabled = json['examsEnabled'];
     final rawReminder = json['reminderIntervalHours'];
@@ -90,7 +90,7 @@ final class GameSettings {
 /// Immutable wallet balance and forward-compatible wallet metadata.
 final class Wallet {
   /// Creates a wallet with a non-negative coin balance.
-  Wallet({
+  new({
     required this.coins,
     Map<String, Object?> additionalFields = const {},
   }) : additionalFields = freezeJsonObject(additionalFields) {
@@ -100,7 +100,7 @@ final class Wallet {
   }
 
   /// Restores a wallet from its JSON representation.
-  factory Wallet.fromJson(Map<String, Object?> json) {
+  factory fromJson(Map<String, Object?> json) {
     final coins = json['coins'];
     if (coins is! int || coins < 0) {
       throw const FormatException('Invalid wallet.coins value.');
@@ -134,7 +134,7 @@ final class Wallet {
 /// Immutable player identity and appearance choices stored in the save.
 final class PlayerState {
   /// Creates a player state.
-  PlayerState({
+  new({
     required Map<String, Object?> appearance,
     required this.jobId,
     Map<String, Object?> additionalFields = const {},
@@ -142,7 +142,7 @@ final class PlayerState {
        additionalFields = freezeJsonObject(additionalFields);
 
   /// Restores player state from its JSON representation.
-  factory PlayerState.fromJson(Map<String, Object?> json) {
+  factory fromJson(Map<String, Object?> json) {
     final rawJobId = json['jobId'];
     if (rawJobId != null && rawJobId is! String) {
       throw const FormatException('Invalid player.jobId value.');
@@ -189,7 +189,7 @@ final class PlayerState {
 /// Immutable course progress and unlocked shop categories.
 final class UnlockState {
   /// Creates unlock state.
-  UnlockState({
+  new({
     required Map<String, Object?> courseProgress,
     required List<String> categories,
     Map<String, Object?> additionalFields = const {},
@@ -198,7 +198,7 @@ final class UnlockState {
        additionalFields = freezeJsonObject(additionalFields);
 
   /// Restores unlock state from its JSON representation.
-  factory UnlockState.fromJson(Map<String, Object?> json) => UnlockState(
+  factory fromJson(Map<String, Object?> json) => UnlockState(
     courseProgress: readJsonObject(
       json['courseProgress'],
       'unlocks.courseProgress',
@@ -241,7 +241,7 @@ final class UnlockState {
 /// Immutable tent, equipment and plant-slot configuration.
 final class RoomState {
   /// Creates a room state with the legal MVP plant-slot limit.
-  RoomState({
+  new({
     required this.plantSlots,
     required this.tent,
     required Map<String, Object?> equipment,
@@ -254,7 +254,7 @@ final class RoomState {
   }
 
   /// Restores room state from its JSON representation.
-  factory RoomState.fromJson(Map<String, Object?> json) {
+  factory fromJson(Map<String, Object?> json) {
     final plantSlots = json['plantSlots'];
     final rawTent = json['tent'];
     if (plantSlots is! int || plantSlots < 0 || plantSlots > 3) {
