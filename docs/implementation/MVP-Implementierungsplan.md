@@ -291,21 +291,20 @@ Stand 09.12.2026 · Phasen M0–M11 · jeder Task ist ein fertiger Prompt für d
 **Prompt:** Textskalierung 1,3, Kontraste, Semantics-Labels, Farbenblind-Check (Icons + Text bei Gesundheit/Stress), Haptik sparsam. Behebe Funde.
 **Fertig wenn:** Checkliste in `docs/a11y.md` abgehakt.
 
-### M8.12 Audio-Assets und Audio-Integration
-**Prompt:** Erstelle eine kleine, lizenzrechtlich dokumentierte Audio-Bibliothek für das MVP. Benötigte SFX/Samples:
-- UI: kurzer, dezenter Button-/Klick-Sound (`assets/audio/sfx/click.ogg`).
-- Pflegeaktion: Wasser-Gieß-/Ausgießgeräusch (`water-pouring.ogg`); optionaler Splash-Akzent (`water-splash.ogg`).
-- Geräteaktion: dezentes mechanisches Schalt-Klicken (`lever-pull.ogg`); der allgemeine UI-Klick darf bei Bedarf wiederverwendet werden.
-- Feedback: Bestätigung/Erfolg (`confirm.ogg`), Abbruch (`cancel.ogg`), Fehler (`error.ogg`) und Popup/Menu (`popup.ogg`, `menu-open.ogg`).
-- Fortschritt: kurzer Level-up-/Kursabschluss-Jingle (`level-up.ogg`).
-- Atmosphäre: Growroom-/Lüfter-Ambience wird im MVP bewusst weggelassen; Musik und UI-/Interaktions-SFX decken den Bedarf ab. Bei späterem Bedarf ergänzen.
-- Musik: ein eigener, instrumentaler Track unter `assets/audio/music/growcrafter_deep_dub_loop.ogg`. Zielstil Deep House / Dub Techno / Slow House, ruhig und smooth, 100 BPM, warmer Subbass, zurückhaltender Kick und Percussion, Dub-Chords mit Delay/Echo und analoge Pads; keine Vocals oder harten Drops. Dauer 3:50 min.
+### M8.12 Audio-Assets: SFX, Scene Audio und Samples
+**Scope dieses Tasks:** ausschließlich Soundeffekte, Szenen-/Hintergrund-Audio und Vergleichs-Samples. Die bestehende Musikbibliothek und Musikproduktion bleiben unangetastet.
 
-**Quellen und Lizenzstatus:** Acht kurze SFX aus dem PixelArtVFX-Paket sowie zwei Wasser-SFX von Uncommon Ear/Freesound sind als MVP-Kandidaten importiert. Die PixelArtVFX-Dateien und Wasseraufnahmen sind als CC0 1.0 ausgewiesen. Die Musik wird reproduzierbar aus eigenen Oszillatoren und synthetisiertem Rauschen erzeugt, ohne Drittanbieter-Samples oder Soundfont. Zusätzliche, noch nicht für die Laufzeit freigegebene Vergleichskandidaten liegen in `assets/audio/candidates/`: fünf Kenney-Interface-Sounds und drei Kenney-Jingles (CC0), vier OpenGameArt-Wasser-/Splash-Effekte und vier OpenGameArt-Level-up-Sounds (CC0) sowie zwei Incompetech-Tracks (CC BY 4.0, Attribution erforderlich). Die Incompetech-Tracks sind nur Musikvergleiche und ersetzen die Eigenkomposition nicht automatisch. Soundza wurde als Quelle geprüft, aber es wurden keine Sounds importiert. Godot Asset Library ist keine priorisierte Quelle für eigenständige Audio-Dateien; Lizenzprüfung wäre pro Asset erforderlich. Quellen, Belege und Dateien sind in `docs/licenses.md`, `assets/audio/README.md`, `assets/audio/candidates/README.md` und `assets/audio/music/README.md` dokumentiert. Kein Kandidat ist klanglich final freigegeben, bevor er probegehört und im Spiel gemischt wurde.
+**Bestand und Struktur:** Runtime-One-Shots liegen in `assets/audio/sfx/<kategorie>/`, Vergleichsdateien in `assets/audio/samples/<kategorie>/<quelle>/`, kontinuierliche Szenen-Loops in `assets/audio/scene-audio/ambience/`. Quellen, Status, Laufzeiten und Namensschema stehen in `assets/audio/README.md`; Sample-Details in `assets/audio/samples/README.md`; Lizenznachweise in `docs/legal/licenses.md`.
 
-**Umsetzung:** Assets unter `assets/audio/music/` und `assets/audio/sfx/` ablegen; kurze, mobile-taugliche Dateien verwenden, Lautheit/Spitzenpegel angleichen und Loops auf hörbare Übergänge prüfen. Audio-Wiedergabe zentral kapseln, wiederholte UI-Sounds begrenzen, Audio-Lifecycle/Fokus beim App-Wechsel berücksichtigen und Einstellungen für Musik/SFX persistent speichern. Geeignete Flutter/Flame-Audio-Dependency erst nach Prüfung auswählen und in `DECISIONS.md` begründen. Musik und SFX müssen unabhängig voneinander abschaltbar sein.
+**Benötigte Runtime-SFX:** UI click/confirm/cancel/error/popup/menu-open; progression/course-complete; lever/device interaction; watering/pour and splash. Vorhandene Runtime-Dateien sind Kandidaten, nicht automatisch final freigegeben. Lange Aufnahmen müssen auf passende Interaktionssegmente geschnitten werden.
 
-**Fertig wenn:** Alle aufgeführten MVP-Sounds vorhanden oder bewusst als nicht benötigt markiert; Kandidaten auf Smartphone-Lautsprechern und Kopfhörern abgehört und Mix freigegeben; Loop-Naht geprüft; Musik/SFX separat schaltbar; Audio funktioniert nach Pause/Resume; Lizenznachweise vollständig; Tests für Settings und Audio-Service vorhanden.
+**Benötigte Scene Audio Beds:** mindestens Growroom-Fan-/Ventilation-Hum und dezenter Indoor-Roomtone. Wasser-Drips sind optional und szenenabhängig. Loops müssen nahtlos sein; Dateinamen nach `amb_<scene>_<source>_loop.ogg`. Zielpfad: `assets/audio/scene-audio/ambience/`. Keine Loop-Freigabe allein aufgrund der Katalogbeschreibung.
+
+**Samples:** Kenney UI/Progression und OpenGameArt Water/Progression bleiben getrennt von Runtime-Dateien. HookSounds-Suchergebnisse sind zunächst Preview-Kandidaten. Vor Import: hörend vergleichen, Account-Downloadrecht und kommerzielle Nutzung im konkreten Spiel prüfen, Lizenzbeleg dokumentieren, in OGG Vorbis/44.1 kHz konvertieren und mit einheitlichem Lautheitsziel exportieren. Katalog-Metadaten sind kein Lizenzbeweis.
+
+**Technik und QA:** mobile-taugliche One-Shots, Clipping-/Peak- und Loudness-Check, Mono/Stereo bewusst wählen, unnötige Stille entfernen, Loop-Naht prüfen, auf Smartphone-Lautsprechern und Kopfhörern abhören. SFX und Scene Audio separat schaltbar; Audio-Service begrenzt wiederholte UI-Auslösung und berücksichtigt Pause/Resume sowie Audio-Fokus. Keine Datei wird als final/approved markiert, bevor Lizenz, Hörtest, technische Prüfung und In-Game-Mix abgenommen sind.
+
+**Fertig wenn:** Bestandsliste stimmt mit Repository überein; alle Dateien haben einheitliche Namen und Unterordner; Quellen/Lizenzen sind dokumentiert; HookSounds-Kandidaten sind mit Lizenznachweis importiert oder explizit verworfen; Growroom-Fan- und Roomtone-Loops sind vorhanden und nahtlos geprüft oder als offene Assets dokumentiert; SFX/Scene Audio sind separat regelbar; Tests für Audio-Service und Settings sind grün.
 ---
 
 ## Phase M9 – Flame-Szenen
