@@ -29,7 +29,9 @@ final class GameSettings {
       throw const FormatException('Invalid settings.examsEnabled value.');
     }
     if (rawReminder != null && rawReminder is! int) {
-      throw const FormatException('Invalid settings.reminderIntervalHours value.');
+      throw const FormatException(
+        'Invalid settings.reminderIntervalHours value.',
+      );
     }
     if (rawReminder is int && rawReminder < 1) {
       throw const FormatException('Invalid settings.reminderIntervalHours value.');

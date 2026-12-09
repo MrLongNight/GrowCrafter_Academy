@@ -175,7 +175,9 @@ void main() {
     });
   });
 
-  test('GameState exposes typed domains and copies without JSON round-trips', () {
+  test(
+    'GameState exposes typed domains and copies without JSON round-trips',
+    () {
     final original = GameState.initial(
       nowUtc: DateTime.utc(2026, 12, 9),
       rng: SeededRng(42),

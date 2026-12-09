@@ -20,7 +20,10 @@ void main() {
       expect(state.lastSeenUtc, state.createdAtUtc);
       expect(state.settings.language, 'de');
       expect(state.settings.examsEnabled, isTrue);
-      expect(state.settings.toJson().containsKey('permanentSpeedFactor'), isFalse);
+      expect(
+        state.settings.toJson().containsKey('permanentSpeedFactor'),
+        isFalse,
+      );
       expect(state.time.permanentFactor, SpeedFactor.x2);
       expect(state.time.activeBoost, isNull);
       expect(state.sim['nowUtc'], state.createdAtUtc.toIso8601String());
@@ -92,7 +95,10 @@ void main() {
         rng: SeededRng(2),
       );
 
-      expect(() => state.settings.additionalFields['future'] = true, throwsUnsupportedError);
+      expect(
+        () => state.settings.additionalFields['future'] = true,
+        throwsUnsupportedError,
+      );
       final appearance = state.player.appearance;
       expect(
         () => appearance.addAll(<String, Object?>{'hair': 'long'}),
