@@ -128,6 +128,74 @@ void main() {
     expect(result.plant.stress, greaterThan(0));
   });
 
+  test('five days without watering causes death at normal simulation speed', () {
+    var current = plant(age: 10 * 86400);
+    final rng = SeededRng(777);
+    var died = false;
+    for (var minute = 0; minute < 5 * 24 * 60 && !died; minute++) {
+      final result = PlantSimulation.advanceMinute(
+        plant: current,
+        strain: strain,
+        climate: climate,
+        lightFactor: 1,
+        lightHoursPerDay: 18,
+        rng: rng,
+      );
+      current = result.plant;
+      died = result.events.any((event) => event is PlantDied);
+    }
+
+    expect(current.moisture, 0);
+    expect(current.health, 0);
+    expect(died, isTrue);
+  });
+
+  test('healthy conditions slowly recover health and reduce stress', () {
+    final stressed = plant().copyWith(health: 80, stress: 40);
+    final result = PlantSimulation.advanceMinute(
+      plant: stressed,
+      strain: strain,
+      climate: climate,
+      lightFactor: 1,
+      lightHoursPerDay: 18,
+      rng: SeededRng(18),
+    );
+
+    expect(result.plant.health, greaterThan(stressed.health));
+    expect(result.plant.stress, lessThan(stressed.stress));
+  });
+
+  test('auto plant can progress from seed to ripe under maintained care', () {
+    var current = plant(
+      stage: PlantStage.seed,
+      age: 0,
+      moisture: 60,
+      nutrients: 60,
+    );
+    final rng = SeededRng(321);
+    for (var minute = 0; minute < 35 * 24 * 60; minute++) {
+      final result = PlantSimulation.advanceMinute(
+        plant: current,
+        strain: strain,
+        climate: climate,
+        lightFactor: 1,
+        lightHoursPerDay: 18,
+        rng: rng,
+      );
+      current = result.plant.copyWith(
+        moisture: 60,
+        nutrients: 60,
+        health: 100,
+        stress: 0,
+        rootHealth: 100,
+      );
+      if (current.stage == PlantStage.ripe) break;
+    }
+
+    expect(current.stage, PlantStage.ripe);
+    expect(current.careStats['flowering'], greaterThan(0));
+  });
+
   test('mold death is deterministic and requires flowering climate pressure', () {
     final moldClimate = TentClimate(
       temperatureCelsius: 24,
