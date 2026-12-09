@@ -22,14 +22,10 @@ OfflineSegmentResult advanceWithMetrics(GameState state, Duration _) {
   );
 }
 
-
 OfflineSegmentResult captureCurrentIsolate(GameState state, Duration _) {
   return OfflineSegmentResult(
     state: state.copyWith(
-      progress: {
-        ...state.progress,
-        'isolateName': Isolate.current.debugName,
-      },
+      progress: {...state.progress, 'isolateName': Isolate.current.debugName},
     ),
   );
 }
@@ -185,26 +181,29 @@ void main() {
   });
 
 
-  test('long catch-up runs off the main isolate without blocking its timer', () async {
-    final state = createState(start);
-    final timerFired = Completer<void>();
-    final stopwatch = Stopwatch()..start();
-    Timer.run(() {
-      stopwatch.stop();
-      timerFired.complete();
-    });
+  test(
+    'long catch-up runs off the main isolate without blocking its timer',
+    () async {
+      final state = createState(start);
+      final timerFired = Completer<void>();
+      final stopwatch = Stopwatch()..start();
+      Timer.run(() {
+        stopwatch.stop();
+        timerFired.complete();
+      });
 
-    final resultFuture = const CatchUpService().run(
-      state: state,
-      nowUtc: start.add(const Duration(hours: 1)),
-      simulateSegment: captureCurrentIsolate,
-    );
-    await timerFired.future.timeout(const Duration(milliseconds: 16));
-    final result = await resultFuture;
+      final resultFuture = const CatchUpService().run(
+        state: state,
+        nowUtc: start.add(const Duration(hours: 1)),
+        simulateSegment: captureCurrentIsolate,
+      );
+      await timerFired.future.timeout(const Duration(milliseconds: 16));
+      final result = await resultFuture;
 
-    expect(result.state.progress['isolateName'], 'growcrafter-catch-up');
-    expect(stopwatch.elapsed, lessThan(const Duration(milliseconds: 16)));
-  });
+      expect(result.state.progress['isolateName'], 'growcrafter-catch-up');
+      expect(stopwatch.elapsed, lessThan(const Duration(milliseconds: 16)));
+    },
+  );
 
   test('uses the x1 permanent factor for a new game', () {
     final state = createState(start);
