@@ -24,8 +24,10 @@ final class StrainCatalog {
   /// Parses the catalog JSON and enforces the MVP release rules.
   factory StrainCatalog.fromJsonString(String source) {
     final decoded = jsonDecode(source);
-    if (decoded is! Map || decoded['strains'] is! List) {
-      throw const FormatException('Invalid strain catalog root.');
+    if (decoded is! Map ||
+        decoded['schemaVersion'] != 1 ||
+        decoded['strains'] is! List) {
+      throw const FormatException('Invalid strain catalog root or schema version.');
     }
     final parsed = (decoded['strains'] as List)
         .map((entry) {
