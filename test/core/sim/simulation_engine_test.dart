@@ -54,7 +54,7 @@ void main() {
       oneChunk.state.room.additionalFields['tentClimate'],
       isA<Map<String, Object?>>(),
     );
-    expect(oneChunk.state.room.additionalFields['measuredClimate'], isA<Map>());
+    expect(oneChunk.state.room.additionalFields['measuredClimate'], isA<Map<String, Object?>>());
   });
 
   test('retains a partial fixed step in the persisted accumulator', () {
