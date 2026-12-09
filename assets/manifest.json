@@ -2790,8 +2790,18 @@
       "transferStatus": "in_repo",
       "role": "source_sheet",
       "sourceFile": "assets/sprites/equipment/umluftventilator/1796838088674.jpg",
-      "processing": "background_removed_then_grid_split_and_normalized",
-      "notes": "Ventilator-Variante 01: 4x2-Sheet. Zelle 1 Shop-Ansicht, Zelle 2 Game-Icon/zweite Perspektive, Zellen 3-8 dynamische Animationsframes. Visuelle QA nach CI-Verarbeitung erforderlich."
+      "processing": "background_removed_then_cropped_and_normalized",
+      "notes": "Ventilator-Variante 01: 4x2-Sheet. Zelle 1 Shop-Ansicht, Zelle 2 Game-Icon/zweite Perspektive, Zellen 3-8 dynamische Animationsframes. Visuelle QA nach CI-Verarbeitung erforderlich.",
+      "derivedFiles": [
+        "assets/sprites/equipment/umluftventilator/umluftventilator_variante_01_shop_final.png",
+        "assets/sprites/equipment/umluftventilator/umluftventilator_variante_01_ingame_icon_final.png",
+        "assets/sprites/equipment/umluftventilator/umluftventilator_variante_01_anim_01_final.png",
+        "assets/sprites/equipment/umluftventilator/umluftventilator_variante_01_anim_02_final.png",
+        "assets/sprites/equipment/umluftventilator/umluftventilator_variante_01_anim_03_final.png",
+        "assets/sprites/equipment/umluftventilator/umluftventilator_variante_01_anim_04_final.png",
+        "assets/sprites/equipment/umluftventilator/umluftventilator_variante_01_anim_05_final.png",
+        "assets/sprites/equipment/umluftventilator/umluftventilator_variante_01_anim_06_final.png"
+      ]
     },
     {
       "id": "umluftventilator_variante_01_shop",
@@ -2907,8 +2917,18 @@
       "transferStatus": "in_repo",
       "role": "source_sheet",
       "sourceFile": "assets/sprites/equipment/umluftventilator/1796838744030.jpg",
-      "processing": "background_removed_then_grid_split_and_normalized",
-      "notes": "Ventilator-Variante 02: 4x2-Sheet. Zelle 1 Shop-Ansicht, Zelle 2 Game-Icon/zweite Perspektive, Zellen 3-8 dynamische Animationsframes. Visuelle QA nach CI-Verarbeitung erforderlich."
+      "processing": "background_removed_then_cropped_and_normalized",
+      "notes": "Ventilator-Variante 02: 4x2-Sheet. Zelle 1 Shop-Ansicht, Zelle 2 Game-Icon/zweite Perspektive, Zellen 3-8 dynamische Animationsframes. Visuelle QA nach CI-Verarbeitung erforderlich.",
+      "derivedFiles": [
+        "assets/sprites/equipment/umluftventilator/umluftventilator_variante_02_shop_final.png",
+        "assets/sprites/equipment/umluftventilator/umluftventilator_variante_02_ingame_icon_final.png",
+        "assets/sprites/equipment/umluftventilator/umluftventilator_variante_02_anim_01_final.png",
+        "assets/sprites/equipment/umluftventilator/umluftventilator_variante_02_anim_02_final.png",
+        "assets/sprites/equipment/umluftventilator/umluftventilator_variante_02_anim_03_final.png",
+        "assets/sprites/equipment/umluftventilator/umluftventilator_variante_02_anim_04_final.png",
+        "assets/sprites/equipment/umluftventilator/umluftventilator_variante_02_anim_05_final.png",
+        "assets/sprites/equipment/umluftventilator/umluftventilator_variante_02_anim_06_final.png"
+      ]
     },
     {
       "id": "umluftventilator_variante_02_shop",
@@ -3024,8 +3044,18 @@
       "transferStatus": "in_repo",
       "role": "source_sheet",
       "sourceFile": "assets/sprites/equipment/umluftventilator/1796838752251.jpg",
-      "processing": "background_removed_then_grid_split_and_normalized",
-      "notes": "Ventilator-Variante 03: 4x2-Sheet. Zelle 1 Shop-Ansicht, Zelle 2 Game-Icon/zweite Perspektive, Zellen 3-8 dynamische Animationsframes. Visuelle QA nach CI-Verarbeitung erforderlich."
+      "processing": "background_removed_then_cropped_and_normalized",
+      "notes": "Ventilator-Variante 03: 4x2-Sheet. Zelle 1 Shop-Ansicht, Zelle 2 Game-Icon/zweite Perspektive, Zellen 3-8 dynamische Animationsframes. Visuelle QA nach CI-Verarbeitung erforderlich.",
+      "derivedFiles": [
+        "assets/sprites/equipment/umluftventilator/umluftventilator_variante_03_shop_final.png",
+        "assets/sprites/equipment/umluftventilator/umluftventilator_variante_03_ingame_icon_final.png",
+        "assets/sprites/equipment/umluftventilator/umluftventilator_variante_03_anim_01_final.png",
+        "assets/sprites/equipment/umluftventilator/umluftventilator_variante_03_anim_02_final.png",
+        "assets/sprites/equipment/umluftventilator/umluftventilator_variante_03_anim_03_final.png",
+        "assets/sprites/equipment/umluftventilator/umluftventilator_variante_03_anim_04_final.png",
+        "assets/sprites/equipment/umluftventilator/umluftventilator_variante_03_anim_05_final.png",
+        "assets/sprites/equipment/umluftventilator/umluftventilator_variante_03_anim_06_final.png"
+      ]
     },
     {
       "id": "umluftventilator_variante_03_shop",
@@ -3141,8 +3171,18 @@
       "transferStatus": "in_repo",
       "role": "source_sheet",
       "sourceFile": "assets/sprites/equipment/umluftventilator/1796838895051.jpg",
-      "processing": "background_removed_then_grid_split_and_normalized",
-      "notes": "Ventilator-Variante 04: 4x2-Sheet. Zelle 1 Shop-Ansicht, Zelle 2 Game-Icon/zweite Perspektive, Zellen 3-8 dynamische Animationsframes. Visuelle QA nach CI-Verarbeitung erforderlich."
+      "processing": "background_removed_then_cropped_and_normalized",
+      "notes": "Ventilator-Variante 04: 4x2-Sheet. Zelle 1 Shop-Ansicht, Zelle 2 Game-Icon/zweite Perspektive, Zellen 3-8 dynamische Animationsframes. Visuelle QA nach CI-Verarbeitung erforderlich.",
+      "derivedFiles": [
+        "assets/sprites/equipment/umluftventilator/umluftventilator_variante_04_shop_final.png",
+        "assets/sprites/equipment/umluftventilator/umluftventilator_variante_04_ingame_icon_final.png",
+        "assets/sprites/equipment/umluftventilator/umluftventilator_variante_04_anim_01_final.png",
+        "assets/sprites/equipment/umluftventilator/umluftventilator_variante_04_anim_02_final.png",
+        "assets/sprites/equipment/umluftventilator/umluftventilator_variante_04_anim_03_final.png",
+        "assets/sprites/equipment/umluftventilator/umluftventilator_variante_04_anim_04_final.png",
+        "assets/sprites/equipment/umluftventilator/umluftventilator_variante_04_anim_05_final.png",
+        "assets/sprites/equipment/umluftventilator/umluftventilator_variante_04_anim_06_final.png"
+      ]
     },
     {
       "id": "umluftventilator_variante_04_shop",
@@ -3258,8 +3298,18 @@
       "transferStatus": "in_repo",
       "role": "source_sheet",
       "sourceFile": "assets/sprites/equipment/umluftventilator/1796839603162.jpg",
-      "processing": "background_removed_then_grid_split_and_normalized",
-      "notes": "Ventilator-Variante 05: 4x2-Sheet. Zelle 1 Shop-Ansicht, Zelle 2 Game-Icon/zweite Perspektive, Zellen 3-8 dynamische Animationsframes. Visuelle QA nach CI-Verarbeitung erforderlich."
+      "processing": "background_removed_then_cropped_and_normalized",
+      "notes": "Ventilator-Variante 05: 4x2-Sheet. Zelle 1 Shop-Ansicht, Zelle 2 Game-Icon/zweite Perspektive, Zellen 3-8 dynamische Animationsframes. Visuelle QA nach CI-Verarbeitung erforderlich.",
+      "derivedFiles": [
+        "assets/sprites/equipment/umluftventilator/umluftventilator_variante_05_shop_final.png",
+        "assets/sprites/equipment/umluftventilator/umluftventilator_variante_05_ingame_icon_final.png",
+        "assets/sprites/equipment/umluftventilator/umluftventilator_variante_05_anim_01_final.png",
+        "assets/sprites/equipment/umluftventilator/umluftventilator_variante_05_anim_02_final.png",
+        "assets/sprites/equipment/umluftventilator/umluftventilator_variante_05_anim_03_final.png",
+        "assets/sprites/equipment/umluftventilator/umluftventilator_variante_05_anim_04_final.png",
+        "assets/sprites/equipment/umluftventilator/umluftventilator_variante_05_anim_05_final.png",
+        "assets/sprites/equipment/umluftventilator/umluftventilator_variante_05_anim_06_final.png"
+      ]
     },
     {
       "id": "umluftventilator_variante_05_shop",
