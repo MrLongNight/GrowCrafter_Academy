@@ -80,8 +80,8 @@ final class DebouncedSaveTrigger implements SaveTrigger {
     if (_disposed) {
       return;
     }
-    await flush();
     _disposed = true;
+    await flush();
   }
 
   Future<void> _flushPending() async {
@@ -101,10 +101,12 @@ final class DebouncedSaveTrigger implements SaveTrigger {
         stackTrace: stackTrace,
       );
       onEvent?.call(const SaveFailed());
-      _timer ??= Timer(debounceDuration, () {
+      if (!_disposed) {
+        _timer ??= Timer(debounceDuration, () =>
         _timer = null;
-        unawaited(_flushPending());
-      });
+        unawaited(_flushPending()),
+      );
+      }
     }
   }
 
