@@ -81,7 +81,7 @@ jobs:
               *) echo "Rejected unexpected download URL for $id"; exit 1 ;;
             esac
             case "$path" in
-              assets/source/generated/*.png) ;;
+              assets/source/generated/*.png|assets/draft/*.png) ;;
               *) echo "Rejected unsafe source path: $path"; exit 1 ;;
             esac
             mkdir -p "$(dirname "$path")"

@@ -11,10 +11,10 @@ Dieser Tracker wird anhand des aktuellen GitHub-Repositories und des Asset-Manif
 | Laufzeit-PNGs in `assets/sprites/**` und `assets/ui/**` | **102** |
 | Laufzeit-Fortschritt gegen bisherigen Richtwert von ca. 140 | **72.9 %** |
 | Quell-/Master-PNGs in `assets/source/generated/**` | **47** |
-| Manifest-Einträge | **157** |
-| Manifest-Einträge mit aktueller Datei im Repo | **157 / 157** |
+| Manifest-Einträge | **161** |
+| Manifest-Einträge mit aktueller Datei im Repo | **161 / 161** |
 | Visuell final freigegeben | **0** |
-| Sichtprüfung offen (`draft`) | **157** |
+| Sichtprüfung offen (`draft`) | **161** |
 
 ## Laufzeit-Assets nach Kategorie
 
@@ -56,7 +56,7 @@ Dieser Tracker wird anhand des aktuellen GitHub-Repositories und des Asset-Manif
 
 Die vier v2-Testmotive für Vegetation/Vorblüte werden nicht übernommen. Sichtprüfung: Ab der mittleren Vegetationsstufe sind erneut unerwünschte Schatten sichtbar; die Motive erfüllen damit die Freistellungsanforderung nicht. Zusätzlich schlug [GitHub Actions Run 48348544968](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48348544968) beim Motiv `plant_growth_v2_bluete1_early` fehl: Nur 0,2 % der opaken Quellpixel wurden als Hintergrund erkannt; der konfigurierte Key-Farbton passte nicht zum tatsächlich gerenderten Hintergrund. Es wurde kein v2-Sprite importiert.
 
-Die vier v2-Fehlversuche wurden aus Downloadliste, Verarbeitungsregeln und Manifest entfernt. Sie dürfen weder als Laufzeitgrafiken noch als Master-Referenzen verwendet werden. Die Neugenerierung startet erst wieder mit verfügbarer Game-Asset-Studio-Kapazität und verwendet die verbindliche Ordner-/Namenskonvention aus [ASSET_NAMING.md](ASSET_NAMING.md). Alle bestehenden Pflanzenbilder bleiben bis zum vollständigen Ersatz Altbestand und ungeprüft.
+Die vier v2-Fehlversuche wurden erneut aus den ursprünglichen Quellen abgerufen und unverändert unter assets/draft/pflanzen/altbestand/v2/ gesammelt. Sie bleiben ausschließlich als Draft-Altlasten erhalten; es gibt keine Verarbeitungsregeln dafür und sie dürfen weder als Laufzeitgrafiken noch als Stil-/Größenreferenz verwendet werden. Die Neugenerierung erfolgt später als einzelne, konsistent skalierte Bilder – niemals wieder als ungleich großer Kontaktbogen.
 
 ## Technische Verifikation der Pflanzen-Pipeline
 
