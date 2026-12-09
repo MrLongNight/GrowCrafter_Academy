@@ -26,7 +26,7 @@ final class ClimateEquipmentProfile {
 
   /// Baseline equipment profile used before upgrades are installed.
   static const ClimateEquipmentProfile basic = ClimateEquipmentProfile(
-    tentVolumeCubicMeters: 1.0,
+    tentVolumeCubicMeters: 1,
     lampHeatLoad: 0.55,
     exhaustEffectiveness: 0.55,
     circulationEffectiveness: 0.35,
