@@ -1,4 +1,5 @@
 import 'package:growcrafter_academy/core/config/climate_config.dart';
+import 'package:growcrafter_academy/core/sim/climate/climate_equipment_profile.dart';
 
 /// LED lamp settings used by the basic equipment tier.
 final class LedLamp {
