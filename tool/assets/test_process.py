@@ -561,7 +561,7 @@ class PipelineIntegrationTests(unittest.TestCase):
         self.assertEqual(result.getpixel((0, 0))[3], 0)
         self.assertEqual(result.getpixel((32, 54))[3], 255)
         self.assertEqual(result.getpixel((22, 16))[3], 255)
-        self.assertEqual(result.getpixel((30, 38))[3], 0)
+        self.assertEqual(result.getpixel((25, 38))[3], 0)
         self.assertFalse(
             any(pixel[:3] == key and pixel[3] > 0 for pixel in result.getdata())
         )
