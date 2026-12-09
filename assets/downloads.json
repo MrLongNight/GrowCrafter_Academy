@@ -201,6 +201,31 @@
       "id": "pflanze_veg2_mangel",
       "url": "https://nebulacafe.studio/api/image/cmxg475d30007jt07x4xsyad1?i=0&download=1",
       "path": "assets/source/generated/pflanzen/pflanze_veg2_mangel_refine_v1.png"
+    },
+    {
+      "id": "pflanze_veg2_welk",
+      "url": "https://nebulacafe.studio/api/image/cmxg4e7aq000fjt071lpetas5?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/pflanze_veg2_welk_refine_v1.png"
+    },
+    {
+      "id": "pflanze_veg2_ueberwaessert",
+      "url": "https://nebulacafe.studio/api/image/cmxg4ejhp000hjt07iovzignu?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/pflanze_veg2_ueberwaessert_refine_v1.png"
+    },
+    {
+      "id": "pflanze_veg2_brand",
+      "url": "https://nebulacafe.studio/api/image/cmxg4ewsw000jjt07sk6aztgt?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/pflanze_veg2_brand_refine_v1.png"
+    },
+    {
+      "id": "pflanze_veg2_hitze",
+      "url": "https://nebulacafe.studio/api/image/cmxg4f9u6000ljt073zhhp4vw?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/pflanze_veg2_hitze_refine_v1.png"
+    },
+    {
+      "id": "pflanze_veg2_schimmel",
+      "url": "https://nebulacafe.studio/api/image/cmxg4flq4000njt07xx19pbr1?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/pflanze_veg2_schimmel_refine_v1.png"
     }
   ],
   "processing": "assets/processing.json"
