@@ -57,7 +57,11 @@ final class GameState {
     final migrated = SaveMigrator.migrate(json);
     final rawCreatedAtUtc = migrated['createdAtUtc'];
     final createdAtUtc = _readUtcDate(rawCreatedAtUtc, 'createdAtUtc');
-    final lastSeenUtc = _readUtcDate(migrated['lastSeenUtc'], 'lastSeenUtc');
+    final rawLastSeenUtc = migrated['lastSeenUtc'];
+    final lastSeenUtc = _readUtcDate(
+      rawLastSeenUtc,
+      'lastSeenUtc',
+    );
     final rng = _readMap(migrated['rng'], 'rng');
     SeededRng.fromJson(rng);
     final sim = _readMap(migrated['sim'], 'sim');

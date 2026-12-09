@@ -58,44 +58,50 @@ void main() {
     },
   );
 
-  test('caps catch-up at sixty days and emits a cap warning', () async {
-    final state = createState(start);
-    final events = <GameEvent>[];
-    final now = start.add(const Duration(days: 100));
+  test(
+    'caps catch-up at sixty days and emits a cap warning',
+    () async {
+      final state = createState(start);
+      final events = <GameEvent>[];
+      final now = start.add(const Duration(days: 100));
 
-    final result = await const CatchUpService().run(
-      state: state,
-      nowUtc: now,
-      simulateSegment: advanceWithoutChanges,
-      onEvent: events.add,
-    );
+      final result = await const CatchUpService().run(
+        state: state,
+        nowUtc: now,
+        simulateSegment: advanceWithoutChanges,
+        onEvent: events.add,
+      );
 
-    expect(result.summary.realTime, const Duration(days: 60));
-    expect(result.summary.warnings, [CatchUpWarningReason.catchUpCapped]);
-    expect(events, contains(isA<CatchUpCapped>()));
-    expect(result.state.lastSeenUtc, now);
-  });
+      expect(result.summary.realTime, const Duration(days: 60));
+      expect(result.summary.warnings, [CatchUpWarningReason.catchUpCapped]);
+      expect(events, contains(isA<CatchUpCapped>()));
+      expect(result.state.lastSeenUtc, now);
+    },
+  );
 
-  test('a backwards clock produces zero delta and a warning event', () async {
-    final state = createState(start);
-    final events = <GameEvent>[];
+  test(
+    'a backwards clock produces zero delta and a warning event',
+    () async {
+      final state = createState(start);
+      final events = <GameEvent>[];
 
-    final result = await const CatchUpService().run(
-      state: state,
-      nowUtc: start.subtract(const Duration(hours: 1)),
-      simulateSegment: advanceWithoutChanges,
-      onEvent: events.add,
-    );
+      final result = await const CatchUpService().run(
+        state: state,
+        nowUtc: start.subtract(const Duration(hours: 1)),
+        simulateSegment: advanceWithoutChanges,
+        onEvent: events.add,
+      );
 
-    expect(result.summary.realTime, Duration.zero);
-    expect(result.summary.simulatedTime, Duration.zero);
-    expect(
-      result.summary.warnings,
-      [CatchUpWarningReason.clockMovedBackwards],
-    );
-    expect(events, contains(isA<ClockMovedBackwards>()));
-    expect(result.state.lastSeenUtc, start);
-  });
+      expect(result.summary.realTime, Duration.zero);
+      expect(result.summary.simulatedTime, Duration.zero);
+      expect(
+        result.summary.warnings,
+        [CatchUpWarningReason.clockMovedBackwards],
+      );
+      expect(events, contains(isA<ClockMovedBackwards>()));
+      expect(result.state.lastSeenUtc, start);
+    },
+  );
 
   test(
     'persists the unfinished fixed-step remainder during catch-up',
