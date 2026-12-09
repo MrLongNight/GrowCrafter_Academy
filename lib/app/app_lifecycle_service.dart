@@ -41,6 +41,7 @@ final class AppLifecycleService with WidgetsBindingObserver {
   bool _attached = false;
   bool _catchUpRunning = false;
   bool _pauseRunning = false;
+  bool _isForeground = false;
 
   /// Registers this observer once.
   void attach() {
@@ -66,6 +67,7 @@ final class AppLifecycleService with WidgetsBindingObserver {
   Future<void> resume() async {
     if (_catchUpRunning) return;
     _catchUpRunning = true;
+    _isForeground = true;
     ticker.stop();
     try {
       if (session.state == null) await session.load();
@@ -85,12 +87,13 @@ final class AppLifecycleService with WidgetsBindingObserver {
       }
     } finally {
       _catchUpRunning = false;
-      ticker.start();
+      if (_isForeground) ticker.start();
     }
   }
 
   /// Stops foreground work and persists the latest UTC lifecycle timestamp.
   Future<void> pause() async {
+    _isForeground = false;
     if (_pauseRunning) return;
     _pauseRunning = true;
     ticker.stop();
