@@ -44,8 +44,7 @@ abstract final class PlantActions {
         slot >= maximumLivingPlants) {
       return ActionSupport.rejected(state, ActionFailure.slotUnavailable);
     }
-    if (state.room.tent == null ||
-        !ActionSupport.hasEquipment(state, 'pot')) {
+    if (state.room.tent == null || !ActionSupport.hasEquipment(state, 'pot')) {
       return ActionSupport.rejected(state, ActionFailure.equipmentMissing);
     }
     if (!potSizeLiters.isFinite ||
@@ -63,8 +62,7 @@ abstract final class PlantActions {
     }
     final rng = SeededRng.fromJson(state.rng);
     final phenotype = Phenotype.generate(strain, rng, seedId: seedId);
-    final initialNutrients =
-        substrate == SubstrateType.preFertilized
+    final initialNutrients = substrate == SubstrateType.preFertilized
         ? plantPreFertilizedSubstrateInitialNutrients
         : plantLightSubstrateInitialNutrients;
     final plant = PlantState(
