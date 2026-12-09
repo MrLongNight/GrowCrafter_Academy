@@ -17,17 +17,6 @@ abstract final class ActionSupport {
     if (actionId.trim().isEmpty) {
       return rejected(state, ActionFailure.invalidActionId);
     }
-    if (!context.isAtHome(state)) {
-      return rejected(
-        state,
-        state.player.jobId != null && context.currentJob == null
-            ? ActionFailure.jobScheduleUnavailable
-            : ActionFailure.playerAtWork,
-      );
-    }
-    if (!state.unlocks.categories.contains(category)) {
-      return rejected(state, ActionFailure.categoryLocked);
-    }
     if (state.journal.any(
       (entry) => entry is Map && entry['actionId'] == actionId,
     )) {
@@ -36,6 +25,17 @@ abstract final class ActionSupport {
         status: ActionStatus.duplicate,
         messageKey: ActionMessageKey.actionAlreadyApplied,
       );
+    }
+    if (!context.isAtHome(state)) {
+      return rejected(
+        state,
+        context.hasValidJob(state)
+            ? ActionFailure.playerAtWork
+            : ActionFailure.jobScheduleUnavailable,
+      );
+    }
+    if (!state.unlocks.categories.contains(category)) {
+      return rejected(state, ActionFailure.categoryLocked);
     }
     return null;
   }
