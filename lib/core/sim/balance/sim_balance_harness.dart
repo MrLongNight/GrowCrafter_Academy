@@ -80,13 +80,15 @@ abstract final class SimBalanceHarness {
       );
     }
 
+    const strategyHeader =
+        '| Strategy | Seeds | Completed | Death rate | Avg. days | '
+        'Avg. final health | Avg. optimal-care hours |';
     return [
       '# Simulation balance report',
       '',
       'Generated deterministically by tool/sim_balance.dart.',
       '',
-      ('| Strategy | Seeds | Completed | Death rate | Avg. days | ' +
-          'Avg. final health | Avg. optimal-care hours |'),
+      strategyHeader,
       '|---|---:|---:|---:|---:|---:|---:|',
       ...rows,
       '',
