@@ -120,7 +120,7 @@ def remove_magenta_background(image: Image.Image, options: dict[str, Any] | None
                 queue.append(index + width)
 
     removed_count = sum(background)
-    if original_alpha_min == 255:
+    if original_alpha_min == 255 and options.get("require_background_at_border", True):
         removed_fraction = removed_count / total
         minimum_fraction = float(options.get("min_removed_fraction", 0.025))
         if removed_fraction < minimum_fraction:
