@@ -49,7 +49,7 @@ final class PlantHealthRules {
     if (temperatureCelsius < plantLowTemperatureStressCelsius) {
       return PlantDeathCause.cold;
     }
-    if (temperatureCelsius > plantHighTemperatureStressCelsius) {
+    if (temperatureCelsius > plantUpperTemperatureStressCelsius) {
       return PlantDeathCause.heat;
     }
     return PlantDeathCause.neglect;
