@@ -309,7 +309,7 @@ void main() {
   });
 
   test('healthy conditions slowly recover health and reduce stress', () {
-    final stressed = plant().copyWith(health: 80, stress: 40);
+    final stressed = plant().copyWith(health: 80, stress: 10);
     final result = PlantSimulation.advanceMinute(
       plant: stressed,
       strain: strain,
