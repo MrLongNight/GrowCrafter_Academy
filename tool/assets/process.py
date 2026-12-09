@@ -245,6 +245,31 @@ def normalize_sprite(image: Image.Image, canvas_size: int, padding: int = 16, tr
     return canvas
 
 
+
+def remove_configured_backgrounds(image: Image.Image, spec: dict[str, Any]) -> Image.Image:
+    """Apply one or more explicitly configured chroma keys in order."""
+    layers = spec.get("background_removal_layers")
+    if layers is not None:
+        if not isinstance(layers, list) or not layers:
+            raise ValueError(f"{spec.get('id', 'asset')}: background_removal_layers must be a non-empty list")
+        result = image
+        for index, options in enumerate(layers, start=1):
+            if not isinstance(options, dict):
+                raise ValueError(f"{spec.get('id', 'asset')}: background layer {index} must be an object")
+            try:
+                result = remove_magenta_background(result, options)
+            except ValueError as exc:
+                raise ValueError(f"{spec.get('id', 'asset')}: background layer {index}: {exc}") from exc
+        return result
+
+    options = spec.get("background_removal")
+    if options:
+        try:
+            return remove_magenta_background(image, options)
+        except ValueError as exc:
+            raise ValueError(f"{spec.get('id', 'asset')}: {exc}") from exc
+    return image
+
 def remove_small_alpha_components(image: Image.Image, min_area: int = 2) -> Image.Image:
     """Remove isolated alpha components smaller than min_area pixels."""
     if min_area < 1:
@@ -386,7 +411,7 @@ def _validate_sources_have_alpha(specs: list[dict[str, Any]]) -> None:
         with Image.open(source) as image:
             alpha=image.convert("RGBA").getchannel("A")
             minimum,_=alpha.getextrema()
-        if minimum == 255 and not spec.get("background_removal"):
+        if minimum == 255 and not spec.get("background_removal") and not spec.get("background_removal_layers"):
             raise ValueError(f"{source}: no transparent pixels; refusing to create sprite outputs")
 
 def make_contact_sheet(entries: list[tuple[str, Image.Image]], output: Path) -> None:
@@ -430,11 +455,8 @@ def process_config(config_path: Path, manifest_path: Path, qa_dir: Path, only_id
                 if left<0 or top<0 or right>master.width or bottom>master.height or right<=left or bottom<=top:
                     raise ValueError(f"{spec['id']}: crop_box {box} is outside the source or empty")
                 master=master.crop((left,top,right,bottom))
-            if spec.get("background_removal"):
-                try:
-                    master=remove_magenta_background(master, spec["background_removal"])
-                except ValueError as exc:
-                    raise ValueError(f"{spec['id']}: {exc}") from exc
+            if spec.get("background_removal") or spec.get("background_removal_layers"):
+                master = remove_configured_backgrounds(master, spec)
             if spec.get("min_component_area"):
                 master=remove_small_alpha_components(master, int(spec["min_component_area"]))
             sprite=normalize_sprite(master,size,padding,trim,float(spec.get("content_scale",1.0)))
@@ -481,7 +503,10 @@ def process_config(config_path: Path, manifest_path: Path, qa_dir: Path, only_id
             names=spec["names"]
             grid_key_options = None
             sheet_background_removed = False
-            if spec.get("background_removal"):
+            if spec.get("background_removal_layers"):
+                master = remove_configured_backgrounds(master, spec)
+                sheet_background_removed = True
+            elif spec.get("background_removal"):
                 grid_key_options = dict(spec["background_removal"])
                 # Estimate the common sheet key once, from the full master perimeter.
                 if grid_key_options.get("auto_color_from_border"):
@@ -549,7 +574,7 @@ def process_config(config_path: Path, manifest_path: Path, qa_dir: Path, only_id
             parent["file"],parent["role"],parent["derivedFiles"]=source.as_posix(),"source_sheet",derived
         else: raise ValueError(f"Unsupported mode: {spec['mode']}")
         parent["sourceFile"]=source.as_posix()
-        parent["status"],parent["transferStatus"],parent["processing"]="draft","in_repo",("background_removed_then_cropped_and_normalized" if spec.get("background_removal") else "cropped_and_normalized")
+        parent["status"],parent["transferStatus"],parent["processing"]="draft","in_repo",("background_removed_then_cropped_and_normalized" if spec.get("background_removal") or spec.get("background_removal_layers") else "cropped_and_normalized")
         make_contact_sheet([(n,s) for n,_,s in output_entries],qa_dir/f"{spec['id']}_contact.png")
         summary["processed"].append(spec["id"]); summary["outputs"].extend(p for _,p,_ in output_entries)
     manifest_path.write_text(json.dumps(manifest,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")

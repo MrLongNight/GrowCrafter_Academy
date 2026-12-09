@@ -1534,19 +1534,33 @@
       "canvas_size": 1024,
       "padding": 0,
       "trim": false,
-      "background_removal": {
-        "color": [
-          0,
-          70,
-          255
-        ],
-        "chroma_tolerance": 0.08,
-        "edge_tolerance": 0.45,
-        "min_brightness": 35,
-        "min_removed_fraction": 0.025,
-        "max_residual_edge_fraction": 0.025,
-        "remove_interior_key": true
-      }
+      "background_removal_layers": [
+        {
+          "color": [
+            64,
+            139,
+            184
+          ],
+          "chroma_tolerance": 0.08,
+          "edge_tolerance": 0.45,
+          "min_brightness": 35,
+          "min_removed_fraction": 0.025,
+          "residual_chroma_tolerance": 0.08,
+          "max_residual_edge_fraction": 0.025,
+          "remove_interior_key": true
+        },
+        {
+          "color": [
+            27,
+            66,
+            138
+          ],
+          "chroma_tolerance": 0.08,
+          "edge_tolerance": 0.45,
+          "min_brightness": 35,
+          "remove_interior_key": true
+        }
+      ]
     }
   ]
 }
