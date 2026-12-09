@@ -54,4 +54,17 @@ void main() {
     expect(state.progress['xp'], 17);
     expect(state.toJson()['sim'], migrated['sim']);
   });
+  test('defaults a legacy save without a speed factor to x1', () async {
+    final fixture = await File('test/fixtures/save/v2.json').readAsString();
+    final source = jsonDecode(fixture) as Map<String, Object?>;
+    final settings = Map<String, Object?>.from(
+      source['settings']! as Map<String, Object?>,
+    )..remove('permanentSpeedFactor');
+    source['settings'] = settings;
+
+    final state = GameState.fromJson(source);
+
+    expect(state.time.permanentFactor.name, 'x1');
+  });
+
 }
