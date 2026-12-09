@@ -1,3 +1,4 @@
+// Lifecycle assertions interleave session updates with fake-clock events.
 // ignore_for_file: cascade_invocations
 
 import 'package:flutter/widgets.dart';
