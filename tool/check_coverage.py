@@ -93,7 +93,7 @@ def main() -> int:
         Path("lib/core"),
         Path("coverage/lcov.info"),
     )
-    print("\\n".join(output))
+    print("\n".join(output))
     return 0 if passed else 1
 
 
