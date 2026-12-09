@@ -173,6 +173,15 @@ void main() {
     expect(death.cause, PlantDeathCause.other);
     expect(death.contributingFactors, contains('germinationFailed'));
     expect(death.parameters['contributingFactors'], contains('germinationFailed'));
+    final repeated = PlantSimulation.advanceMinute(
+      plant: result.plant,
+      strain: strain,
+      climate: climate,
+      lightFactor: 1,
+      lightHoursPerDay: 18,
+      rng: SeededRng(321),
+    );
+    expect(repeated.events, isEmpty);
   });
 
   test('persistent overwatering eventually causes root rot with factors', () {
