@@ -3,6 +3,7 @@ import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/sim/climate/climate_equipment.dart';
 import 'package:growcrafter_academy/core/sim/climate/room_climate.dart';
 import 'package:growcrafter_academy/core/sim/climate/tent_climate.dart';
+import 'package:growcrafter_academy/core/sim/equipment_setup.dart';
 import 'package:growcrafter_academy/core/sim/genetics/strain_def.dart';
 import 'package:growcrafter_academy/core/sim/plant/plant_simulation.dart';
 import 'package:growcrafter_academy/core/sim/plant_state.dart';
@@ -113,14 +114,29 @@ final class SimulationEngine {
     final lamp = _itemOfType(state, 'ledLamp');
     final exhaust = _itemOfType(state, 'exhaustFan');
     final circulation = _itemOfType(state, 'circulationFan');
-    final onHour = _integer(timer?.attributes['onHour'], basic.timer.onHour);
-    final offHour = _integer(timer?.attributes['offHour'], basic.timer.offHour);
+    final candidateOnHour = _integer(
+      timer?.attributes['onHour'],
+      basic.timer.onHour,
+    );
+    final candidateOffHour = _integer(
+      timer?.attributes['offHour'],
+      basic.timer.offHour,
+    );
+    final validTimer = candidateOnHour >= 0 &&
+        candidateOnHour < 24 &&
+        candidateOffHour >= 0 &&
+        candidateOffHour < 24 &&
+        candidateOnHour != candidateOffHour;
+    final onHour = validTimer ? candidateOnHour : basic.timer.onHour;
+    final offHour = validTimer ? candidateOffHour : basic.timer.offHour;
     final distance = _number(
       lamp?.attributes['distanceCentimeters'],
       basic.lamp.distanceCentimeters,
-    );
-    final exhaustSpeed = _number(exhaust?.attributes['speed'], 1);
-    final circulationSpeed = _number(circulation?.attributes['speed'], 1);
+    ).clamp(10, 150).toDouble();
+    final exhaustSpeed =
+        _number(exhaust?.attributes['speed'], 1).clamp(0, 1).toDouble();
+    final circulationSpeed =
+        _number(circulation?.attributes['speed'], 1).clamp(0, 1).toDouble();
     return ClimateEquipmentSetup(
       tentVolumeCubicMeters: basic.tentVolumeCubicMeters,
       lamp: LedLamp(
@@ -146,7 +162,7 @@ final class SimulationEngine {
     if (raw is! Map) return null;
     try {
       return TentClimate.fromJson(Map<String, Object?>.from(raw));
-    } on FormatException {
+    } on Object {
       return null;
     }
   }
