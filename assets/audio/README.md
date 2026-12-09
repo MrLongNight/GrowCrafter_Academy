@@ -21,7 +21,7 @@ All ten files are CC0-derived candidates, not yet final mix-approved. OGG Vorbis
 
 ## Scene audio / background ambience
 
-`scene-audio/ambience/` is reserved for continuous environmental beds and seamless loops. No runtime ambience is currently approved. The Growroom/fan ambience was previously omitted; this is now an explicit asset gap to fill, not a completed asset.
+No runtime scene ambience is currently approved. Audio must be modular for dynamically changing image sequences: device-state beds, optional subtle room-tone beds, and many independent randomized environmental one-shots. Do not build scenes around a single long ambience loop. See [AUDIO-ASSET-MATRIX.md](AUDIO-ASSET-MATRIX.md) for the complete gap matrix, scene pools, naming and randomizer requirements. The `scene-audio/` directory plan is not a set of generated audio files.
 
 ## Samples (not runtime-approved)
 
@@ -35,9 +35,11 @@ Samples remain audition-only. Promote a sample to `sfx/` or `scene-audio/` only 
 ## Naming convention
 
 - Lowercase ASCII, snake_case, descriptive role prefix.
-- Runtime one-shots: `ui_*.ogg` or `sfx_<action>_<variant>.ogg`.
+- Interaction one-shots: `sfx_<object>_<action>_<nnn>.ogg`.
 - Samples: `sample_<category>_<action>_<nnn>.ogg`.
-- Continuous scene beds: `amb_<scene>_<source>_loop.ogg`.
+- Stateful equipment beds: `<device>_<state>_loop_<nnn>.ogg` under `scene-audio/equipment/`.
+- Continuous scene beds: `amb_<scene>_<source>_loop_<nnn>.ogg` under `scene-audio/beds/`.
+- Random environmental events: `amb_<scene>_<event>_<nnn>.ogg` under `scene-audio/events/<scene>/`.
 - Use `.ogg` (Vorbis) for runtime unless a documented technical exception exists.
 - Keep source/license files beside their sample family. Never mix unreviewed samples into runtime folders.
 
