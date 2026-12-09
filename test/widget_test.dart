@@ -67,7 +67,13 @@ void main() {
         find.byKey(const Key('home-content-constraints')),
       );
       expect(homeConstraints.constraints.maxWidth, 1200);
-      expect(find.byType(SafeArea), findsOneWidget);
+      expect(
+        find.ancestor(
+          of: find.byKey(const Key('home-content-constraints')),
+          matching: find.byType(SafeArea),
+        ),
+        findsOneWidget,
+      );
 
       await tester.tap(find.byTooltip('Einstellungen'));
       await tester.pumpAndSettle();
