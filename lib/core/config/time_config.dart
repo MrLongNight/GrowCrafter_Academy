@@ -7,5 +7,5 @@ const Duration maxCatchUpChunkRealTime = Duration(hours: 6);
 /// Offline intervals at least this long are moved to a worker isolate.
 const Duration catchUpIsolateThreshold = Duration(hours: 1);
 
-/// Maximum fixed one-minute simulation steps between fallback event-loop yields.
+/// Maximum fixed one-minute steps between fallback event-loop yields.
 const int catchUpYieldEverySimulationSteps = 5000;
