@@ -69,13 +69,10 @@ jobs:
         run: |
           set -euo pipefail
           requested_ids="$REQUESTED_ASSET_IDS"
-          if [[ -z "$requested_ids" && "$GITHUB_EVENT_NAME" == "push" ]]; then
-            marker="$(grep -oE '\\[asset:[a-z0-9_, -]+\\]' <<< "$COMMIT_MESSAGE" | head -n 1 || true)"
-            if [[ -n "$marker" ]]; then
-              requested_ids="${marker#\\[asset:}"
-              requested_ids="${requested_ids%\\]}"
-              requested_ids="${requested_ids// /}"
-            fi
+          if [[ -z "$requested_ids" && "$GITHUB_EVENT_NAME" == "push" && "$COMMIT_MESSAGE" == *"[asset:"* ]]; then
+            requested_ids="${COMMIT_MESSAGE#*\\[asset:}"
+            requested_ids="${requested_ids%%\\]*}"
+            requested_ids="${requested_ids// /}"
           fi
 
           selection_args=()
