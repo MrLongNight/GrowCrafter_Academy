@@ -64,7 +64,7 @@ void main() {
     final start = DateTime.utc(2026, 12, 9);
     final initial = GameState.initial(nowUtc: start, rng: SeededRng(7));
 
-    final result = SimulationEngine().advance(
+    final result = const SimulationEngine().advance(
       initial,
       const Duration(seconds: 90),
     );
