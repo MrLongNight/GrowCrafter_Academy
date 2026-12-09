@@ -1,47 +1,45 @@
-# Audio assets
+# Audio assets: SFX, scene audio and samples
 
-## PixelArtVFX game SFX candidates
+This inventory intentionally excludes background music. Music lives separately in `assets/audio/music/`.
 
-Source: PixelArtVFX, https://pixelartvfx.com/free-assets/sounds/  
-Archive: https://pixelartvfx.com/sfx-library/packs/all-sfx.zip  
-License: CC0 1.0 Universal. The full license and source README are retained in this folder.
+## Runtime SFX
 
-| File | Intended MVP use | Duration | Format |
-|---|---|---:|---|
-| `click.ogg` | Generic UI click | 0.074 s | OGG Vorbis, mono, 44.1 kHz |
-| `confirm.ogg` | Confirm / successful interaction | 0.196 s | OGG Vorbis, mono, 44.1 kHz |
-| `cancel.ogg` | Cancel / close action | 0.176 s | OGG Vorbis, mono, 44.1 kHz |
-| `error.ogg` | Invalid action / error feedback | 0.240 s | OGG Vorbis, mono, 44.1 kHz |
-| `popup.ogg` | Open a small dialog / notification | 0.227 s | OGG Vorbis, mono, 44.1 kHz |
-| `level-up.ogg` | Course completion / level-up cue | 0.920 s | OGG Vorbis, mono, 44.1 kHz |
-| `menu-open.ogg` | Open a menu | 0.320 s | OGG Vorbis, mono, 44.1 kHz |
-| `lever-pull.ogg` | Mechanical switch / device interaction | 0.490 s | OGG Vorbis, mono, 44.1 kHz |
+| Path | Role | Duration |
+|---|---|---:|
+| `sfx/ui/ui_click.ogg` | UI click | 0.074 s |
+| `sfx/ui/ui_confirm.ogg` | Confirmation | 0.196 s |
+| `sfx/ui/ui_cancel.ogg` | Cancel / close | 0.176 s |
+| `sfx/ui/ui_error.ogg` | Invalid action | 0.240 s |
+| `sfx/ui/ui_popup.ogg` | Dialog / notification | 0.227 s |
+| `sfx/ui/ui_menu_open.ogg` | Menu open | 0.320 s |
+| `sfx/progression/sfx_level_up.ogg` | Course completion | 0.920 s |
+| `sfx/gameplay/sfx_lever_pull.ogg` | Mechanical interaction | 0.490 s |
+| `sfx/water/sfx_water_pour.ogg` | Watering / pouring | 12.492 s |
+| `sfx/water/sfx_water_splash.ogg` | Splash accent | 4.813 s |
 
-## Uncommon Ear / Freesound water SFX candidates
+All ten files are CC0-derived candidates, not yet final mix-approved. OGG Vorbis, mono, 44.1 kHz. The water pour is a long recording; trim/use a suitable segment for the interaction rather than firing the full recording as a short one-shot.
 
-Both recordings are marked CC0 1.0 on Uncommon Ear; no attribution is required. The source recordings are converted to OGG for runtime use.
+## Scene audio / background ambience
 
-| File | Intended MVP use | Source duration | Format |
-|---|---|---:|---|
-| `water-pouring.ogg` | Watering / pouring water | 12.492 s | OGG Vorbis, mono, 44.1 kHz |
-| `water-splash.ogg` | Water splash accent | 4.813 s | OGG Vorbis, mono, 44.1 kHz |
+`scene-audio/ambience/` is reserved for continuous environmental beds and seamless loops. No runtime ambience is currently approved. The Growroom/fan ambience was previously omitted; this is now an explicit asset gap to fill, not a completed asset.
 
-Sources: [Water pouring by lolamadeus](https://uncommonear.com/creators/lolamadeus) (track `fd-c7ba268e0d`; creator catalog lists all 21 tracks as CC0) and [Water splash by blukotek](https://uncommonear.com/t/fd-728880493e/water-splash-by-blukotek) (CC0 1.0; Freesound source ID 269271).
+## Samples (not runtime-approved)
 
-The water-pouring recording is 12.5 seconds and should be auditioned and trimmed to the actual watering action; do not automatically play the full recording as a short one-shot. Uncommon Ear rates the water-splash recording as fair quality, so it remains a replaceable candidate.
+- `samples/ui/kenney/`: 5 UI alternatives.
+- `samples/progression/kenney/`: 3 short progression/jingle alternatives.
+- `samples/ambience/water/`: 4 water, bubble, splash and loop samples.
 
-## Additional source candidates
+Samples remain audition-only. Promote a sample to `sfx/` or `scene-audio/` only after license verification, listening, loudness matching and integration review.
 
-A small shortlist from Kenney and OpenGameArt is stored under [assets/audio/candidates](candidates/README.md). These files are deliberately separate from runtime SFX; they are not yet auditioned or approved. See the candidate README for file roles, durations and individual source pages.
+## Naming convention
 
-## Review status
+- Lowercase ASCII, snake_case, descriptive role prefix.
+- Runtime one-shots: `ui_*.ogg` or `sfx_<action>_<variant>.ogg`.
+- Samples: `sample_<category>_<action>_<nnn>.ogg`.
+- Continuous scene beds: `amb_<scene>_<source>_loop.ogg`.
+- Use `.ogg` (Vorbis) for runtime unless a documented technical exception exists.
+- Keep source/license files beside their sample family. Never mix unreviewed samples into runtime folders.
 
-All imported cues are candidates, not yet final mix-approved. Before wiring them into gameplay, audition on phone speakers and headphones, check perceived loudness against one another, trim only if needed, and confirm the sound character fits the game. Do not play both `click` and `menu-open` for the same UI event. Grow-room fan ambience is deliberately omitted from the MVP; background music is tracked separately in `assets/audio/music/`.
+## Source and QA
 
-## Source and verification
-
-- PixelArtVFX source archive downloaded/imported through GitHub Actions on 2026-12-08 (run 47957372778).
-- Uncommon Ear water recordings fetched and converted through GitHub Actions run 47958503698 on 2026-12-08; output validated as OGG Vorbis, 44.1 kHz mono.
-- Audio metadata checked with ffprobe.
-- No paid subscription, one-time purchase or royalty requirement; CC0 cues do not require attribution.
-- License records: `docs/licenses.md`.
+PixelArtVFX and Uncommon Ear/Freesound runtime candidates are CC0 1.0; source evidence and original license files are retained. Kenney and OpenGameArt samples are CC0 as documented by their source pages and preserved license files. Technical metadata has previously been checked with ffprobe; listening/mix approval is still outstanding.
