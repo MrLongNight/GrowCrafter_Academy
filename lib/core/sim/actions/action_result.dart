@@ -3,7 +3,6 @@ import 'package:growcrafter_academy/core/state/game_state.dart';
 
 /// Result state of a player action.
 enum ActionStatus {
-
   /// Action changed the game state.
   success,
 
@@ -16,7 +15,6 @@ enum ActionStatus {
 
 /// Stable failure reasons returned by the simulation core.
 enum ActionFailure {
-
   /// Stable identifier for invalid action id.
   invalidActionId,
 
@@ -59,7 +57,6 @@ enum ActionFailure {
 
 /// Localization keys for player-action feedback.
 enum ActionMessageKey {
-
   /// Stable identifier for action succeeded.
   actionSucceeded,
 
