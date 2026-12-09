@@ -5,27 +5,29 @@
   "assets": [
     {
       "id": "grow_tent_closed",
-      "file": "assets/source/generated/grow_tent_closed.png",
+      "file": "assets/sprites/equipment/growzelt_geschlossen_leer.png",
       "phase": "MVP",
       "status": "draft",
       "source": "user_uploaded_transparent_png",
       "date": "2026-12-07",
       "transferStatus": "in_repo",
       "notes": "Transparent user-provided original; processing target assets/sprites/equipment/growzelt_geschlossen_leer.png (512×512). Compare body scale and floor baseline to open variant. Manual QA pending.",
-      "role": "source_image",
-      "sourceFile": "assets/source/generated/grow_tent_closed.png"
+      "role": "sprite",
+      "sourceFile": "assets/source/generated/grow_tent_closed.png",
+      "processing": "cropped_and_normalized"
     },
     {
       "id": "grow_tent_open",
-      "file": "assets/source/generated/grow_tent_open.png",
+      "file": "assets/sprites/equipment/growzelt_offen_leer.png",
       "phase": "MVP",
       "status": "draft",
       "source": "user_uploaded_transparent_png",
       "date": "2026-12-07",
       "transferStatus": "in_repo",
       "notes": "Transparent user-provided original; processing target assets/sprites/equipment/growzelt_offen_leer.png (512×512). Compare body scale and floor baseline to closed variant. Manual QA pending.",
-      "role": "source_image",
-      "sourceFile": "assets/source/generated/grow_tent_open.png"
+      "role": "sprite",
+      "sourceFile": "assets/source/generated/grow_tent_open.png",
+      "processing": "cropped_and_normalized"
     },
     {
       "id": "plant_growth_master_sheet",
