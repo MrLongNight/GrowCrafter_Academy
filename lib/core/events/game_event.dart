@@ -66,6 +66,9 @@ enum PlantDeathCause {
   /// Excessive heat caused the death.
   heat,
 
+  /// Excessive cold caused the death.
+  cold,
+
   /// The cause is not classified.
   other,
 }
