@@ -33,7 +33,7 @@ Dieser Tracker wird anhand des aktuellen GitHub-Repositories und des Asset-Manif
 | Kurs-Icons | 8 | Offen |
 | Job-Props | 3 | Offen |
 | Entsorgung | 3 | Offen |
-| **Gesamt** | **113** | **Offen** |
+| **Gesamt** | **125** | **Offen** |
 
 ## Pflanzen-Neuaufbau
 
