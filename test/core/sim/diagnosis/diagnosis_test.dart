@@ -34,14 +34,8 @@ void main() {
   });
 
   test('under- and over-watering share an intentionally ambiguous symptom', () {
-    final dry = Diagnosis.forPlant(
-      plant(moisture: 10),
-      normalClimate,
-    );
-    final waterlogged = Diagnosis.forPlant(
-      plant(moisture: 99),
-      normalClimate,
-    );
+    final dry = Diagnosis.forPlant(plant(moisture: 10), normalClimate);
+    final waterlogged = Diagnosis.forPlant(plant(moisture: 99), normalClimate);
 
     expect(dry.single.symptom, PlantSymptom.droopy);
     expect(waterlogged.single.symptom, PlantSymptom.droopy);
@@ -57,8 +51,14 @@ void main() {
         airExchangeEffectiveness: 0.8,
       ),
     );
-    expect(hot.map((finding) => finding.symptom), contains(PlantSymptom.crispyTips));
-    expect(hot.map((finding) => finding.symptom), contains(PlantSymptom.curledUp));
+    expect(
+      hot.map((finding) => finding.symptom),
+      contains(PlantSymptom.crispyTips),
+    );
+    expect(
+      hot.map((finding) => finding.symptom),
+      contains(PlantSymptom.curledUp),
+    );
     expect(
       hot.map((finding) => finding.symptom),
       isNot(contains(PlantSymptom.yellowLowerLeaves)),
