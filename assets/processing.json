@@ -1563,16 +1563,41 @@
       ]
     },
     {
-      "id": "plant_medium_surface_master_v1",
-      "source": "assets/source/generated/pflanzen/plant_medium_surface_master_v1.png",
+      "id": "pflanze_erntereif_gesund",
+      "source": "assets/source/generated/pflanzen/pflanze_erntereif_gesund_refine_v1.png",
+      "mode": "single",
+      "output": "assets/sprites/pflanzen/pflanze_erntereif_gesund.png",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "min_component_area": 4,
+      "background_removal_layers": [
+        {
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "chroma_tolerance": 0.012,
+          "edge_tolerance": 0.04,
+          "min_brightness": 0,
+          "min_removed_fraction": 0.3,
+          "residual_chroma_tolerance": 0.02,
+          "max_residual_edge_fraction": 0.01
+        }
+      ]
+    },
+    {
+      "id": "topf_kunststoff_klein_medien_master_v1",
+      "source": "assets/source/generated/pflanzen/topf_kunststoff_klein_medien_master_v1.png",
       "mode": "grid",
       "rows": 2,
       "columns": 2,
       "names": [
-        "pflanze_medium_erde",
-        "pflanze_medium_kokos",
-        "pflanze_medium_tonkugeln",
-        "pflanze_medium_perlit_erde"
+        "pflanze_topf_kunststoff_klein_erde",
+        "pflanze_topf_kunststoff_klein_kokos",
+        "pflanze_topf_kunststoff_klein_tonkugeln",
+        "pflanze_topf_kunststoff_klein_perlit_erde"
       ],
       "output_dir": "assets/sprites/pflanzen",
       "canvas_size": 512,
@@ -1605,89 +1630,6 @@
           979
         ]
       ],
-      "background_removal_layers": [
-        {
-          "color": [
-            64,
-            139,
-            184
-          ],
-          "chroma_tolerance": 0.08,
-          "edge_tolerance": 0.45,
-          "min_brightness": 35,
-          "min_removed_fraction": 0.025,
-          "residual_chroma_tolerance": 0.08,
-          "max_residual_edge_fraction": 0.025,
-          "remove_interior_key": true
-        },
-        {
-          "color": [
-            27,
-            66,
-            138
-          ],
-          "chroma_tolerance": 0.08,
-          "edge_tolerance": 0.45,
-          "min_brightness": 35,
-          "remove_interior_key": true
-        }
-      ]
-    },
-    {
-      "id": "pflanze_erntereif_gesund",
-      "source": "assets/source/generated/pflanzen/pflanze_erntereif_gesund_refine_v1.png",
-      "mode": "single",
-      "output": "assets/sprites/pflanzen/pflanze_erntereif_gesund.png",
-      "canvas_size": 512,
-      "padding": 20,
-      "trim": true,
-      "min_component_area": 4,
-      "background_removal_layers": [
-        {
-          "color": [
-            0,
-            0,
-            0
-          ],
-          "chroma_tolerance": 0.012,
-          "edge_tolerance": 0.04,
-          "min_brightness": 0,
-          "min_removed_fraction": 0.3,
-          "residual_chroma_tolerance": 0.02,
-          "max_residual_edge_fraction": 0.01
-        }
-      ]
-    },
-    {
-      "id": "char_body_parts_master",
-      "source": "assets/source/generated/charakter/char_body_parts_master_sheet_v1.png",
-      "mode": "grid",
-      "rows": 4,
-      "columns": 4,
-      "names": [
-        "char_teil_kopf",
-        "char_teil_rumpf",
-        "char_teil_oberarm_links",
-        "char_teil_oberarm_rechts",
-        "char_teil_unterarm_links",
-        "char_teil_unterarm_rechts",
-        "char_teil_hand_links",
-        "char_teil_hand_rechts",
-        "char_teil_oberschenkel_links",
-        "char_teil_oberschenkel_rechts",
-        "char_teil_unterschenkel_links",
-        "char_teil_unterschenkel_rechts",
-        "char_teil_fuss_links",
-        "char_teil_fuss_rechts",
-        null,
-        null
-      ],
-      "output_dir": "assets/sprites/charakter",
-      "canvas_size": 512,
-      "padding": 20,
-      "trim": true,
-      "scale_mode": "shared",
-      "cell_inset": 22,
       "background_removal": {
         "color": [
           255,
@@ -1700,7 +1642,185 @@
         "auto_color_from_border": true,
         "auto_chroma_tolerance": 0.08,
         "min_removed_fraction": 0.025,
-        "max_residual_edge_fraction": 0.025
+        "max_residual_edge_fraction": 0.025,
+        "remove_interior_key": true
+      }
+    },
+    {
+      "id": "topf_kunststoff_gross_medien_master_v1",
+      "source": "assets/source/generated/pflanzen/topf_kunststoff_gross_medien_master_v1.png",
+      "mode": "grid",
+      "rows": 2,
+      "columns": 2,
+      "names": [
+        "pflanze_topf_kunststoff_gross_erde",
+        "pflanze_topf_kunststoff_gross_kokos",
+        "pflanze_topf_kunststoff_gross_tonkugeln",
+        "pflanze_topf_kunststoff_gross_perlit_erde"
+      ],
+      "output_dir": "assets/sprites/pflanzen",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "scale_mode": "shared",
+      "cell_boxes": [
+        [
+          45,
+          45,
+          483,
+          483
+        ],
+        [
+          541,
+          45,
+          979,
+          483
+        ],
+        [
+          45,
+          541,
+          483,
+          979
+        ],
+        [
+          541,
+          541,
+          979,
+          979
+        ]
+      ],
+      "background_removal": {
+        "color": [
+          255,
+          0,
+          255
+        ],
+        "chroma_tolerance": 0.08,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35,
+        "auto_color_from_border": true,
+        "auto_chroma_tolerance": 0.08,
+        "min_removed_fraction": 0.025,
+        "max_residual_edge_fraction": 0.025,
+        "remove_interior_key": true
+      }
+    },
+    {
+      "id": "topf_stoff_klein_medien_master_v1",
+      "source": "assets/source/generated/pflanzen/topf_stoff_klein_medien_master_v1.png",
+      "mode": "grid",
+      "rows": 2,
+      "columns": 2,
+      "names": [
+        "pflanze_topf_stoff_klein_erde",
+        "pflanze_topf_stoff_klein_kokos",
+        "pflanze_topf_stoff_klein_tonkugeln",
+        "pflanze_topf_stoff_klein_perlit_erde"
+      ],
+      "output_dir": "assets/sprites/pflanzen",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "scale_mode": "shared",
+      "cell_boxes": [
+        [
+          45,
+          45,
+          483,
+          483
+        ],
+        [
+          541,
+          45,
+          979,
+          483
+        ],
+        [
+          45,
+          541,
+          483,
+          979
+        ],
+        [
+          541,
+          541,
+          979,
+          979
+        ]
+      ],
+      "background_removal": {
+        "color": [
+          255,
+          0,
+          255
+        ],
+        "chroma_tolerance": 0.08,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35,
+        "auto_color_from_border": true,
+        "auto_chroma_tolerance": 0.08,
+        "min_removed_fraction": 0.025,
+        "max_residual_edge_fraction": 0.025,
+        "remove_interior_key": true
+      }
+    },
+    {
+      "id": "topf_stoff_gross_medien_master_v1",
+      "source": "assets/source/generated/pflanzen/topf_stoff_gross_medien_master_v1.png",
+      "mode": "grid",
+      "rows": 2,
+      "columns": 2,
+      "names": [
+        "pflanze_topf_stoff_gross_erde",
+        "pflanze_topf_stoff_gross_kokos",
+        "pflanze_topf_stoff_gross_tonkugeln",
+        "pflanze_topf_stoff_gross_perlit_erde"
+      ],
+      "output_dir": "assets/sprites/pflanzen",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "scale_mode": "shared",
+      "cell_boxes": [
+        [
+          45,
+          45,
+          483,
+          483
+        ],
+        [
+          541,
+          45,
+          979,
+          483
+        ],
+        [
+          45,
+          541,
+          483,
+          979
+        ],
+        [
+          541,
+          541,
+          979,
+          979
+        ]
+      ],
+      "background_removal": {
+        "color": [
+          255,
+          0,
+          255
+        ],
+        "chroma_tolerance": 0.08,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35,
+        "auto_color_from_border": true,
+        "auto_chroma_tolerance": 0.08,
+        "min_removed_fraction": 0.025,
+        "max_residual_edge_fraction": 0.025,
+        "remove_interior_key": true
       }
     }
   ]

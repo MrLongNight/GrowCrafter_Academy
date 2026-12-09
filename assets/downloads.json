@@ -263,19 +263,29 @@
       "path": "assets/source/generated/pflanzen/plant_pots_ingame_master_v1.png"
     },
     {
-      "id": "plant_medium_surface_master_v1",
-      "url": "https://nebulacafe.studio/api/image/cmxg52obs0003l4086w5e928l?i=0&download=1",
-      "path": "assets/source/generated/pflanzen/plant_medium_surface_master_v1.png"
-    },
-    {
       "id": "pflanze_erntereif_gesund",
       "url": "https://nebulacafe.studio/api/image/cmxg4x1540019jt07z3dr87n9?i=0&download=1",
       "path": "assets/source/generated/pflanzen/pflanze_erntereif_gesund_refine_v1.png"
     },
     {
-      "id": "char_body_parts_master",
-      "url": "https://nebulacafe.studio/api/image/cmxg86cj40001js08un5s5lo5?i=0&download=1",
-      "path": "assets/source/generated/charakter/char_body_parts_master_sheet_v1.png"
+      "id": "topf_kunststoff_klein_medien_master_v1",
+      "url": "https://nebulacafe.studio/api/image/cmxg8gcbs0001l207pyqrudvd?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/topf_kunststoff_klein_medien_master_v1.png"
+    },
+    {
+      "id": "topf_kunststoff_gross_medien_master_v1",
+      "url": "https://nebulacafe.studio/api/image/cmxg8gjmz0003l2071j6hw7ja?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/topf_kunststoff_gross_medien_master_v1.png"
+    },
+    {
+      "id": "topf_stoff_klein_medien_master_v1",
+      "url": "https://nebulacafe.studio/api/image/cmxg8gr3q0005l207y8dbmp9s?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/topf_stoff_klein_medien_master_v1.png"
+    },
+    {
+      "id": "topf_stoff_gross_medien_master_v1",
+      "url": "https://nebulacafe.studio/api/image/cmxg8gxi60007l207aww0k58i?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/topf_stoff_gross_medien_master_v1.png"
     }
   ],
   "processing": "assets/processing.json"

@@ -71,9 +71,9 @@ Phase: **MVP** = M-Plan, **P2** = Features F1–F8, **P3** = Features F9–F16.
 | `wohnung_biotonne_zu`, `_offen` | Biotonne |
 | `wohnung_deko_<name>` | 4–6 Deko-Objekte (Sofa, Regal, Pflanze, Poster-Rahmen leer, Teppich) |
 
-### 4.3 Pflanzen (MVP, modularer Layer-Aufbau)
+### 4.3 Pflanzen (MVP, fertige Gefäß-Kombinationen)
 
-**Verbindliche Grundregel:** Pflanzenkörper werden immer ohne Topf, Untersetzer, Substrat/Medium, Boden und Kontaktschatten erzeugt. Pflanzenkörper, Topf und Medium sind eigenständige Sprites und werden erst im Spiel zusammengesetzt.
+**Verbindliche Grundregel:** Pflanzenkörper werden immer ohne Topf, Untersetzer, Substrat/Medium, Boden und Kontaktschatten erzeugt. Gefäße werden dagegen als fertige Einzel-Sprites erzeugt: vier leere Gefäße und für jeden Gefäßtyp alle vier Medien als direkt eingefüllte Kombination. Es gibt keine isolierten Medium-Textur-Sprites mehr.
 
 | Asset-Gruppe | Inhalt | Anzahl |
 |---|---|---:|
@@ -83,20 +83,17 @@ Phase: **MVP** = M-Plan, **P2** = Features F1–F8, **P3** = Features F9–F16.
 | Erntereife | `pflanze_erntereif_gesund` – reife, verdichtete Colas mit dezent bernsteinfarbenen Pistillen | 1 |
 | Vegetative Mangel-/Krankheitszustände | `pflanze_veg2_<zustand>` | 6 |
 | Blüte-Mangel-/Krankheitszustände | `pflanze_bluete2_<zustand>` | 6 |
-| Topf-Layer | `pflanze_topf_kunststoff_klein`, `pflanze_topf_kunststoff_gross`, `pflanze_topf_stoff_klein`, `pflanze_topf_stoff_gross` | 4 |
-| Medium-Oberflächen | `pflanze_medium_erde`, `pflanze_medium_kokos`, `pflanze_medium_tonkugeln`, `pflanze_medium_perlit_erde` | 4 |
+| Leere Gefäße | `pflanze_topf_kunststoff_klein`, `pflanze_topf_kunststoff_gross`, `pflanze_topf_stoff_klein`, `pflanze_topf_stoff_gross` | 4 |
+| Gefäße mit Medium | Je Gefäßtyp je eine fertige Variante mit `erde`, `kokos`, `tonkugeln`, `perlit_erde`; IDs nach Muster `pflanze_topf_<typ>_<medium>` | 16 |
 | Nachernte-Props | `ernte_trocknung_haengend`, `ernte_glas_leer`, `ernte_glas_voll`, `ernte_trockennetz_rahmen` | 4 |
 
 **Zustände:** Für jede der beiden Referenzphasen `veg2` und `bluete2` gibt es dieselben sechs Zustände: `welk`, `ueberwaessert`, `mangel`, `brand`, `hitze`, `schimmel`. Alle Varianten werden aus dem passenden gesunden Sprite bearbeitet. Stamm, Seitenäste, Kamera, Größe und Basispunkt bleiben stabil; nur das definierte Symptom verändert sich. Bei Blüte-Zuständen bleiben die einzelnen Colas und Pistillen erhalten; nur Schimmel darf einzelne Bud-Oberflächen gezielt verändern.
 
 **Botanik und Lesbarkeit:** Cannabis-Blätter sind handförmig/palmat mit schmalen, gezähnten Einzelblättchen. Der zentrale Hauptstamm muss vom Pflanzenansatz bis zur Spitze lesbar bleiben. Seitentriebe müssen getrennt sein und erkennbare Zwischenräume haben. Blütenstände müssen als einzelne längliche, dichte Bud-/Cola-Stränge direkt an Haupt- und Seitentrieben erkennbar sein. Keine roten Zierblüten und keine undifferenzierte runde Buschkrone.
 
-**Layer-Aufbau im Spiel (unten nach oben):**
-1. Topf-Körper-Sprite: Kunststoff oder Stoff, klein oder groß.
-2. Medium-Oberfläche: genau eine der vier Medium-Texturen. Diese flache runde Textur wird in der Spielszene nicht als eigener Behälter dargestellt, sondern nicht-uniform auf die Innenöffnung des gewählten Topfs skaliert und innerhalb des Innenrands ausgerichtet/geclippt.
-3. Pflanzenkörper: am unteren Ende des Hauptstamms verankern; die Pflanze bleibt unabhängig von Topf und Medium und wird je nach Wachstumsphase skaliert.
+**Gefäß-Auswahl im Spiel:** Pro Gefäßtyp stehen das leere Gefäß und vier fertige Füllvarianten bereit. Die 16 Kombinationen decken Kunststoff/Stoff × klein/groß × Erde/Kokos/Tonkugeln/Perlit-Erde vollständig ab. Medium liegt sichtbar innerhalb des Topfrands; es gibt keine separate Medium-Fläche, kein Laufzeit-Clipping und keine nachträgliche Skalierung einzelner Texturen.
 
-Alle Bestandteile verwenden dieselbe 3/4-Kameraperspektive und denselben Comic-Stil. Die vier vegetativen Stufen behalten einen gemeinsamen Basispunkt, damit das Wachstum im Spiel ohne Positionssprung animiert werden kann. Nur freigestellte RGBA-PNGs ohne Außenhintergrundschatten kommen in den Laufzeitordner.
+**Render-Reihenfolge:** ausgewähltes leeres oder gefülltes Gefäß-Sprite → Pflanzenkörper. Der Pflanzenkörper bleibt unabhängig und wird je nach Wachstumsphase skaliert. Alle Bestandteile verwenden dieselbe 3/4-Kameraperspektive und denselben Comic-Stil. Die vier vegetativen Stufen behalten einen gemeinsamen Basispunkt, damit das Wachstum im Spiel ohne Positionssprung animiert werden kann. Nur freigestellte RGBA-PNGs ohne Außenhintergrundschatten kommen in den Laufzeitordner.
 
 ### 4.4 Equipment und Shop-Items (MVP)
 
