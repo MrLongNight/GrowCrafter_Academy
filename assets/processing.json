@@ -38,31 +38,6 @@
       "scale_mode": "shared"
     },
     {
-      "id": "game_status_icon_master_sheet",
-      "source": "assets/source/generated/game_status_icon_master_sheet.png",
-      "mode": "grid",
-      "rows": 3,
-      "columns": 4,
-      "names": [
-        "icon_wasser",
-        "icon_naehrstoffe",
-        "icon_licht",
-        "icon_temperatur",
-        "icon_luftfeuchte",
-        "icon_gesundheit",
-        "icon_stress",
-        "icon_coins",
-        "icon_pruefung",
-        "icon_tagebuch",
-        "icon_stern_voll",
-        "icon_stern_leer"
-      ],
-      "output_dir": "assets/ui/icons",
-      "canvas_size": 256,
-      "padding": 18,
-      "trim": true
-    },
-    {
       "id": "thermo_hygrometer_background_removal_test",
       "source": "assets/source/generated/thermo_hygrometer_background_removal_test.png",
       "mode": "single",
@@ -317,6 +292,41 @@
         "min_brightness": 35
       },
       "cell_inset": 28
+    },
+    {
+      "id": "ui_status_icons_master_sheet",
+      "source": "assets/source/generated/ui/status_icons_master_sheet.png",
+      "mode": "grid",
+      "rows": 3,
+      "columns": 4,
+      "names": [
+        "ui_icon_wasser",
+        "ui_icon_naehrstoffe",
+        "ui_icon_licht",
+        "ui_icon_temperatur",
+        "ui_icon_luftfeuchte",
+        "ui_icon_gesundheit",
+        "ui_icon_stress",
+        "ui_icon_coin",
+        "ui_icon_pruefung",
+        "ui_icon_tagebuch",
+        "ui_icon_stern_voll",
+        "ui_icon_stern_leer"
+      ],
+      "output_dir": "assets/ui/icons",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "background_removal": {
+        "color": [
+          193,
+          83,
+          152
+        ],
+        "chroma_tolerance": 0.02,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35
+      }
     }
   ]
 }

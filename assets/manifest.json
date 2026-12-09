@@ -52,10 +52,10 @@
       "date": "2026-12-07",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxcwfh02002ljw07py5ne4ci?i=0",
       "transferStatus": "in_repo",
-      "notes": "Twelve status icons including water, nutrients, light, climate, health, stress, coin, exam, journal and stars.",
-      "role": "source_sheet",
+      "notes": "Previous opaque RGB status icon sheet. Archived as source only; replaced for runtime import by ui_status_icons_master_sheet.",
+      "role": "source_sheet_archive",
       "sourceFile": "assets/source/generated/game_status_icon_master_sheet.png",
-      "processing": "source_only_requires_alpha"
+      "processing": "superseded_opaque_source"
     },
     {
       "id": "thermo_hygrometer_background_removal_test",
@@ -397,6 +397,20 @@
       "transferStatus": "in_repo",
       "file": "assets/sprites/gegenstaende/gegenstand_klemmbrett.png",
       "notes": "Extracted from master sheet gegenstaende_master_sheet; pending visual QA."
+    },
+    {
+      "id": "ui_status_icons_master_sheet",
+      "file": "assets/source/generated/ui/status_icons_master_sheet.png",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxfjb4i90001lc08fbo6d3p2",
+      "source": "game_asset_studio",
+      "date": "2026-12-09",
+      "sourceUrl": "https://nebulacafe.studio/api/image/cmxfjb4i90001lc08fbo6d3p2?i=0",
+      "transferStatus": "awaiting_pipeline",
+      "role": "source_sheet",
+      "sourceFile": "assets/source/generated/ui/status_icons_master_sheet.png",
+      "notes": "Twelve UI status icons in a 4-column × 3-row sprite sheet. Comic style anchored to the existing GrowCrafter object sheet. Flat requested RGB(193,83,152) chroma-key background, no separators, no text, no exterior shadows. Layout/background and each output remain pending visual QA."
     }
   ],
   "rejected": [

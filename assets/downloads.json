@@ -66,6 +66,11 @@
       "id": "gegenstaende_master_sheet",
       "url": "https://nebulacafe.studio/api/image/cmxf4larl0003la08z3og46k9?i=0&download=1",
       "path": "assets/source/generated/gegenstaende/master_sheet.png"
+    },
+    {
+      "id": "ui_status_icons_master_sheet",
+      "url": "https://nebulacafe.studio/api/image/cmxfjb4i90001lc08fbo6d3p2?i=0&download=1",
+      "path": "assets/source/generated/ui/status_icons_master_sheet.png"
     }
   ],
   "processing": "assets/processing.json"
