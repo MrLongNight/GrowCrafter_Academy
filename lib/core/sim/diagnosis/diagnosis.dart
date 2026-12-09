@@ -92,8 +92,7 @@ abstract final class Diagnosis {
     if (plant.stage == PlantStage.flowering &&
         climate.relativeHumidityPercent >
             diagnosisMoldHumidityThresholdPercent &&
-        climate.airExchangeEffectiveness <
-            diagnosisMoldAirExchangeThreshold) {
+        climate.airExchangeEffectiveness < diagnosisMoldAirExchangeThreshold) {
       findings.add(
         const DiagnosisFinding(
           symptom: PlantSymptom.whiteFuzz,
@@ -102,9 +101,7 @@ abstract final class Diagnosis {
         ),
       );
     }
-    findings.sort(
-      (left, right) => right.confidence.compareTo(left.confidence),
-    );
+    findings.sort((left, right) => right.confidence.compareTo(left.confidence));
     return List<DiagnosisFinding>.unmodifiable(findings);
   }
 }
