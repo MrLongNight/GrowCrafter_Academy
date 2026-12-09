@@ -216,6 +216,11 @@
       "id": "digital_scale_shop",
       "url": "https://nebulacafe.studio/api/image/cmxfmip320031lc08dfca1w17?i=0&download=1",
       "path": "assets/source/generated/equipment/digital_scale_shop.png"
+    },
+    {
+      "id": "shop_category_icons_master_sheet",
+      "url": "https://nebulacafe.studio/api/image/cmxfmkker0033lc08s6u363cd?i=0&download=1",
+      "path": "assets/source/generated/shop/shop_category_icons_master_sheet.png"
     }
   ],
   "processing": "assets/processing.json"
