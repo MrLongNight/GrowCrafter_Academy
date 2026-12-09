@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:fake_async/fake_async.dart';
@@ -111,8 +112,8 @@ void main() {
         debounceDuration: const Duration(milliseconds: 40),
       )..schedule(createState(30));
 
-      async..elapse(const Duration(milliseconds: 25));
-      trigger..schedule(createState(31));
+      async.elapse(const Duration(milliseconds: 25));
+      trigger.schedule(createState(31));
       async
         ..elapse(const Duration(milliseconds: 14))
         ..flushMicrotasks();
@@ -123,7 +124,7 @@ void main() {
         ..flushMicrotasks();
       expect(writer.snapshots, hasLength(1));
       expect(writer.snapshots.single.toJson(), createState(31).toJson());
-      trigger.dispose();
+      unawaited(trigger.dispose());
       async.flushMicrotasks();
     });
   });
