@@ -4,7 +4,7 @@
 /// fields are retained so newer optional metadata can survive older readers.
 abstract final class SaveMigrator {
   /// Latest supported game-state schema version.
-  static const int currentVersion = 4;
+  static const int currentVersion = 5;
 
   /// Applies migrations until [currentVersion] is reached.
   static Map<String, Object?> migrate(Map<String, Object?> source) {
@@ -29,6 +29,8 @@ abstract final class SaveMigrator {
           result = _migrateV2ToV3(result);
         case 3:
           result = _migrateV3ToV4(result);
+        case 4:
+          result = _migrateV4ToV5(result);
         default:
           throw FormatException(
             'No migration exists for save schema $version.',
@@ -187,5 +189,34 @@ Map<String, Object?> _migrateLegacyPlant(Object? rawPlant, int index) {
     ..putIfAbsent('stress', () => 0.0)
     ..putIfAbsent('potSizeLiters', () => 1.0)
     ..putIfAbsent('careStats', () => <String, Object?>{});
+  return plant;
+}
+
+Map<String, Object?> _migrateV4ToV5(Map<String, Object?> source) {
+  final result = Map<String, Object?>.from(source);
+  final rawPlants = source['plants'];
+  if (rawPlants is! List) {
+    throw const FormatException('Invalid plants array in schema v4 save.');
+  }
+  result['plants'] = [
+    for (final rawPlant in rawPlants)
+      _migrateV4Plant(rawPlant),
+  ];
+  result['schemaVersion'] = 5;
+  return result;
+}
+
+Map<String, Object?> _migrateV4Plant(Object? rawPlant) {
+  if (rawPlant is! Map) {
+    throw const FormatException('Invalid plant record in schema v4 save.');
+  }
+  final plant = <String, Object?>{};
+  for (final entry in rawPlant.entries) {
+    if (entry.key is! String) {
+      throw const FormatException('Invalid plant record key.');
+    }
+    plant[entry.key as String] = entry.value;
+  }
+  plant.putIfAbsent('substrateType', () => 'light');
   return plant;
 }
