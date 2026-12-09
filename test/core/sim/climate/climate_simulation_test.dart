@@ -160,7 +160,10 @@ void main() {
       relativeHumidityPercent: target.relativeHumidityPercent,
     );
     expect(measurement.temperatureCelsius, target.temperatureCelsius + 0.2);
-    expect(measurement.relativeHumidityPercent, target.relativeHumidityPercent - 1);
+    expect(
+      measurement.relativeHumidityPercent,
+      target.relativeHumidityPercent - 1,
+    );
   });
 
   test('tent climate remains bounded and rejects invalid equipment values', () {
