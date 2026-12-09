@@ -50,8 +50,7 @@ final class RoomClimate {
               .clamp(
                 minimumClimateTemperatureCelsius,
                 maximumClimateTemperatureCelsius,
-              )
-              .toDouble(),
+              ),
       relativeHumidityPercent:
           (baseline.relativeHumidityPercent + dailyHumidity)
               .clamp(
