@@ -1,0 +1,76 @@
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:growcrafter_academy/app/app_lifecycle_service.dart';
+import 'package:growcrafter_academy/app/foreground_ticker.dart';
+import 'package:growcrafter_academy/app/game_session.dart';
+import 'package:growcrafter_academy/core/random/seeded_rng.dart';
+import 'package:growcrafter_academy/core/state/game_state.dart';
+import 'package:growcrafter_academy/core/time/clock.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  final start = DateTime.utc(2026, 12, 9);
+
+  testWidgets('resumed performs one catch-up and saves once', (tester) async {
+    final clock = FakeClock(start);
+    final container = ProviderContainer(
+      overrides: [clockProvider.overrideWithValue(clock)],
+    );
+    addTearDown(container.dispose);
+    final session = container.read(gameSessionProvider.notifier);
+    session.applyState(
+      GameState.initial(nowUtc: start, rng: SeededRng(7)),
+    );
+    final ticker = ForegroundTicker(session: session, clock: clock);
+    var saves = 0;
+    final service = AppLifecycleService(
+      session: session,
+      clock: clock,
+      ticker: ticker,
+      saveState: (_) async => saves++,
+    )..attach();
+    addTearDown(service.dispose);
+
+    clock.advance(const Duration(minutes: 1));
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pump();
+    await tester.pump();
+
+    expect(saves, 1);
+    expect(session.state!.lastSeenUtc, clock.nowUtc());
+    expect(ticker.isRunning, isTrue);
+  });
+
+  testWidgets('paused stops ticker and persists one current snapshot', (
+    tester,
+  ) async {
+    final clock = FakeClock(start);
+    final container = ProviderContainer(
+      overrides: [clockProvider.overrideWithValue(clock)],
+    );
+    addTearDown(container.dispose);
+    final session = container.read(gameSessionProvider.notifier);
+    session.applyState(
+      GameState.initial(nowUtc: start, rng: SeededRng(7)),
+    );
+    final ticker = ForegroundTicker(session: session, clock: clock)..start();
+    var saves = 0;
+    final service = AppLifecycleService(
+      session: session,
+      clock: clock,
+      ticker: ticker,
+      saveState: (_) async => saves++,
+    )..attach();
+    addTearDown(service.dispose);
+
+    clock.advance(const Duration(seconds: 5));
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    await tester.pump();
+    await tester.pump();
+
+    expect(ticker.isRunning, isFalse);
+    expect(saves, 1);
+    expect(session.state!.lastSeenUtc, clock.nowUtc());
+  });
+}
