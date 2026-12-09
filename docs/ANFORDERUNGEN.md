@@ -20,7 +20,7 @@ Das Spiel ist so realistisch wie möglich: Zeit läuft in Echtzeit, Pflanzen ste
 ## 3. Plattform
 
 Flutter + Flame, Android zuerst, iOS später. Kein Server, kein Account im MVP, lokale Speicherung, offline-fähig. ✅
-Ausrichtung: **Hochformat (Portrait)** (einhändig, passt zu Wohnung/Zelt als vertikaler Ausschnitt). Referenz-Canvas 1080×1920. Entscheidung D-003.
+Ausrichtung: **Querformat (Landscape)** als verbindliche Hauptausrichtung. Referenz-Canvas 1920×1080 (16:9). Wohnung/Zelt, HUD und Interaktionsbereiche werden nebeneinander angeordnet; bei abweichenden Fenstergrößen bleibt das Layout adaptiv. Entscheidung D-023.
 
 ## 4. Zeitmodell
 
@@ -189,7 +189,7 @@ M0–M11 = MVP (siehe `MVP-Implementierungsplan.md`). F1–F16 = Features (siehe
 
 | # | Frage | Mein Vorschlag |
 |---|---|---|
-| 1 | Hochformat oder Querformat? | Hochformat |
+| 1 | Ausrichtung | Querformat (Landscape), Referenz 1920×1080 |
 | 2 | MVP nur Samen, Stecklinge in F1? | Ja |
 | 3 | Kein versteckter Skill-Multiplikator? | Ja, Skills = Freischaltung + Hilfsmittel |
 | 4 | Tageslimit: 5 Videos gesamt für Coins und Boosts? | Ja (so umgesetzt) |
