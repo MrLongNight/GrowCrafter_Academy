@@ -60,10 +60,7 @@ void main() {
 
   group('Wallet', () {
     test('round-trips coins and preserves extra metadata', () {
-      final wallet = Wallet.fromJson({
-        'coins': 125,
-        'ledgerVersion': 2,
-      });
+      final wallet = Wallet.fromJson({'coins': 125, 'ledgerVersion': 2});
 
       expect(wallet.coins, 125);
       expect(wallet.toJson(), {'ledgerVersion': 2, 'coins': 125});
@@ -133,10 +130,9 @@ void main() {
 
       expect(unlocks.categories, ['seeds', 'equipment']);
       expect(unlocks.courseProgress['indoor_basics'], {'completedParts': 2});
-      expect(
-        unlocks.copyWith(categories: ['equipment']).categories,
-        ['equipment'],
-      );
+      expect(unlocks.copyWith(categories: ['equipment']).categories, [
+        'equipment',
+      ]);
     });
 
     test('rejects categories that are not string identifiers', () {
@@ -155,7 +151,9 @@ void main() {
       final room = RoomState.fromJson({
         'plantSlots': 3,
         'tent': null,
-        'equipment': {'lamp': {'enabled': true}},
+        'equipment': {
+          'lamp': {'enabled': true},
+        },
       });
 
       expect(room.plantSlots, 3);
