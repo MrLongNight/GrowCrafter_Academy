@@ -33,7 +33,10 @@ void main() {
     );
     expect(restored.copyWith(health: 80).health, 80);
     expect(restored.copyWith(slotIndex: 2).slotIndex, 2);
-    expect(restored.copyWith(slotIndex: 2).copyWith(clearSlotIndex: true).slotIndex, isNull);
+    expect(
+      restored.copyWith(slotIndex: 2).copyWith(clearSlotIndex: true).slotIndex,
+      isNull,
+    );
   });
 
   test('rejects out-of-range physiology values and invalid identifiers', () {
