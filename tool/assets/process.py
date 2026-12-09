@@ -10,28 +10,32 @@ from PIL import Image, ImageDraw, ImageFont
 RESAMPLE = Image.Resampling.LANCZOS
 
 def _estimate_border_color(image: Image.Image) -> tuple[int, int, int]:
-    """Estimate the rendered background color from the opaque image perimeter."""
+    """Estimate a magenta backdrop from a broad perimeter band, ignoring dark frames."""
     rgba = image.convert("RGBA")
     pixels = rgba.load()
     width, height = rgba.size
-    border: list[tuple[int, int, int]] = []
+    band = max(3, round(min(width, height) * 0.12))
+    candidates: list[tuple[int, int, int]] = []
 
-    for x in range(width):
-        for y in (0, height - 1):
+    for y in range(height):
+        for x in range(width):
+            if x >= band and x < width - band and y >= band and y < height - band:
+                continue
             r, g, b, alpha = pixels[x, y]
-            if alpha > 0:
-                border.append((r, g, b))
-    for y in range(1, max(1, height - 1)):
-        for x in (0, width - 1):
-            r, g, b, alpha = pixels[x, y]
-            if alpha > 0:
-                border.append((r, g, b))
+            if alpha == 0:
+                continue
+            # Keep magenta/pink chroma; ignore black comic outlines and neutral objects.
+            if min(r, b) >= 90 and r > g * 1.15 and b > g * 1.10:
+                candidates.append((r, g, b))
 
-    if not border:
-        raise ValueError("Cannot estimate background color: image perimeter is fully transparent")
+    if not candidates:
+        raise ValueError(
+            "Cannot estimate magenta background from the master-sheet perimeter band; "
+            "no sufficiently magenta pixels were found"
+        )
 
     return tuple(
-        int(statistics.median(pixel[channel] for pixel in border))
+        int(statistics.median(pixel[channel] for pixel in candidates))
         for channel in range(3)
     )
 
