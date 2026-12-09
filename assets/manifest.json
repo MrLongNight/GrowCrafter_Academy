@@ -1703,7 +1703,7 @@
     },
     {
       "id": "pflanze_bluete2_welk",
-      "file": "assets/source/generated/pflanzen/pflanze_bluete2_welk_refine_v1.png",
+      "file": "assets/sprites/pflanzen/pflanze_bluete2_welk.png",
       "sourceFile": "assets/source/generated/pflanzen/pflanze_bluete2_welk_refine_v1.png",
       "phase": "MVP",
       "status": "draft",
@@ -1712,12 +1712,13 @@
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxg4pupb000tjt07bhzghq3q",
       "role": "sprite",
-      "transferStatus": "pending",
-      "notes": "Condition-only edit of pot-free bluete2 reference: drooping fan leaves; individual colas, pistils and branch layout remain unchanged. Solid-black background requested; black-key/outline QA pending."
+      "transferStatus": "in_repo",
+      "notes": "Condition-only edit of pot-free bluete2 reference: drooping fan leaves; individual colas, pistils and branch layout remain unchanged. Solid-black background requested; black-key/outline QA pending.",
+      "processing": "background_removed_then_cropped_and_normalized"
     },
     {
       "id": "pflanze_bluete2_ueberwaessert",
-      "file": "assets/source/generated/pflanzen/pflanze_bluete2_ueberwaessert_refine_v1.png",
+      "file": "assets/sprites/pflanzen/pflanze_bluete2_ueberwaessert.png",
       "sourceFile": "assets/source/generated/pflanzen/pflanze_bluete2_ueberwaessert_refine_v1.png",
       "phase": "MVP",
       "status": "draft",
@@ -1726,12 +1727,13 @@
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxg4q5er000vjt07e6fbtxrv",
       "role": "sprite",
-      "transferStatus": "pending",
-      "notes": "Condition-only edit of pot-free bluete2 reference: heavy drooping lower/middle fan leaves; buds and pistils unchanged. Solid-black background requested; black-key/outline QA pending."
+      "transferStatus": "in_repo",
+      "notes": "Condition-only edit of pot-free bluete2 reference: heavy drooping lower/middle fan leaves; buds and pistils unchanged. Solid-black background requested; black-key/outline QA pending.",
+      "processing": "background_removed_then_cropped_and_normalized"
     },
     {
       "id": "pflanze_bluete2_mangel",
-      "file": "assets/source/generated/pflanzen/pflanze_bluete2_mangel_refine_v1.png",
+      "file": "assets/sprites/pflanzen/pflanze_bluete2_mangel.png",
       "sourceFile": "assets/source/generated/pflanzen/pflanze_bluete2_mangel_refine_v1.png",
       "phase": "MVP",
       "status": "draft",
@@ -1740,12 +1742,13 @@
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxg4qeip000xjt07k79dtj24",
       "role": "sprite",
-      "transferStatus": "pending",
-      "notes": "Condition-only edit of pot-free bluete2 reference: older lower leaves show interveinal yellowing; buds and pistils unchanged. Solid-black background requested; black-key/outline QA pending."
+      "transferStatus": "in_repo",
+      "notes": "Condition-only edit of pot-free bluete2 reference: older lower leaves show interveinal yellowing; buds and pistils unchanged. Solid-black background requested; black-key/outline QA pending.",
+      "processing": "background_removed_then_cropped_and_normalized"
     },
     {
       "id": "pflanze_bluete2_brand",
-      "file": "assets/source/generated/pflanzen/pflanze_bluete2_brand_refine_v1.png",
+      "file": "assets/sprites/pflanzen/pflanze_bluete2_brand.png",
       "sourceFile": "assets/source/generated/pflanzen/pflanze_bluete2_brand_refine_v1.png",
       "phase": "MVP",
       "status": "draft",
@@ -1754,12 +1757,13 @@
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxg4qnqh000zjt07qakmlw11",
       "role": "sprite",
-      "transferStatus": "pending",
-      "notes": "Condition-only edit of pot-free bluete2 reference: tan crispy leaflet tips and margins; buds and pistils unchanged. Solid-black background requested; black-key/outline QA pending."
+      "transferStatus": "in_repo",
+      "notes": "Condition-only edit of pot-free bluete2 reference: tan crispy leaflet tips and margins; buds and pistils unchanged. Solid-black background requested; black-key/outline QA pending.",
+      "processing": "background_removed_then_cropped_and_normalized"
     },
     {
       "id": "pflanze_bluete2_hitze",
-      "file": "assets/source/generated/pflanzen/pflanze_bluete2_hitze_refine_v1.png",
+      "file": "assets/sprites/pflanzen/pflanze_bluete2_hitze.png",
       "sourceFile": "assets/source/generated/pflanzen/pflanze_bluete2_hitze_refine_v1.png",
       "phase": "MVP",
       "status": "draft",
@@ -1768,12 +1772,13 @@
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxg4qy5r0011jt07casy10fj",
       "role": "sprite",
-      "transferStatus": "pending",
-      "notes": "Condition-only edit of pot-free bluete2 reference: upward-cupped leaflets; buds and pistils unchanged. Solid-black background requested; black-key/outline QA pending."
+      "transferStatus": "in_repo",
+      "notes": "Condition-only edit of pot-free bluete2 reference: upward-cupped leaflets; buds and pistils unchanged. Solid-black background requested; black-key/outline QA pending.",
+      "processing": "background_removed_then_cropped_and_normalized"
     },
     {
       "id": "pflanze_bluete2_schimmel",
-      "file": "assets/source/generated/pflanzen/pflanze_bluete2_schimmel_refine_v1.png",
+      "file": "assets/sprites/pflanzen/pflanze_bluete2_schimmel.png",
       "sourceFile": "assets/source/generated/pflanzen/pflanze_bluete2_schimmel_refine_v1.png",
       "phase": "MVP",
       "status": "draft",
@@ -1782,8 +1787,9 @@
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxg4r8hp0013jt07egssjbck",
       "role": "sprite",
-      "transferStatus": "pending",
-      "notes": "Condition-only edit of pot-free bluete2 reference: localized grey-white fuzzy mold patches on selected colas; most buds remain clean. Solid-black background requested; black-key/outline QA pending."
+      "transferStatus": "in_repo",
+      "notes": "Condition-only edit of pot-free bluete2 reference: localized grey-white fuzzy mold patches on selected colas; most buds remain clean. Solid-black background requested; black-key/outline QA pending.",
+      "processing": "background_removed_then_cropped_and_normalized"
     }
   ],
   "rejected": [
