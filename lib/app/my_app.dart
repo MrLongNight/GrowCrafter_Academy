@@ -1,22 +1,45 @@
+import 'dart:async';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:growcrafter_academy/app/app_lifecycle_service.dart';
+import 'package:growcrafter_academy/app/foreground_ticker.dart';
+import 'package:growcrafter_academy/app/game_session.dart';
+import 'package:growcrafter_academy/core/time/clock.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/ui/home/home_screen.dart';
 import 'package:growcrafter_academy/ui/settings/settings_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Root widget and runtime locale owner for GrowCrafter Academy.
-class MyApp extends StatefulWidget {
+class MyApp extends ConsumerStatefulWidget {
   /// Creates the root application widget.
   const new({super.key});
 
   @override
-  State<MyApp> createState() => _MyAppState();
+  ConsumerState<MyApp> createState() => _MyAppState();
 }
 
-class _MyAppState extends State<MyApp> {
+class _MyAppState extends ConsumerState<MyApp> {
   final ValueNotifier<Locale?> _selectedLocale = ValueNotifier(null);
+  AppLifecycleService? _lifecycle;
+
+  @override
+  void initState() {
+    super.initState();
+    final session = ref.read(gameSessionProvider.notifier);
+    final clock = ref.read(clockProvider);
+    final ticker = ForegroundTicker(session: session, clock: clock);
+    _lifecycle = AppLifecycleService(
+      session: session,
+      clock: clock,
+      ticker: ticker,
+    )..attach();
+    unawaited(_lifecycle!.resume());
+  }
 
   @override
   void dispose() {
+    _lifecycle?.dispose();
     _selectedLocale.dispose();
     super.dispose();
   }
