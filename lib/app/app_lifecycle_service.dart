@@ -78,7 +78,7 @@ final class AppLifecycleService with WidgetsBindingObserver {
     ticker.stop();
     try {
       if (session.currentState == null) await session.load();
-      final current = session.state;
+      final current = session.currentState;
       if (current != null) {
         final result = await catchUpService.run(
           state: current,
