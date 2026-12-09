@@ -410,7 +410,7 @@
       "transferStatus": "in_repo",
       "role": "source_sheet",
       "sourceFile": "assets/source/generated/ui/status_icons_master_sheet.png",
-      "notes": "Refined 4x3 twelve-icon sheet. Full golden star restored in row 3, column 3; empty outlined star remains in row 3, column 4. Flat key background RGB(193,83,152), 28px cell inset. Pending verified per-cell keying and visual QA.",
+      "notes": "4x3 generated UI sheet. Eleven cells contain water, nutrients, light, temperature, humidity, health, stress, coin, exam, journal and filled star. The final empty cell was deliberately skipped; empty star is reused from gegenstaende_master_sheet to keep the filled/empty star shape consistent. Flat key background RGB(193,83,152), 28px cell inset. Imported; visual review pending.",
       "derivedFiles": [
         "assets/ui/icons/ui_icon_wasser.png",
         "assets/ui/icons/ui_icon_naehrstoffe.png",
@@ -430,133 +430,133 @@
       "id": "ui_icon_wasser",
       "phase": "MVP",
       "status": "draft",
-      "promptId": "cmxfjb4i90001lc08fbo6d3p2",
+      "promptId": "cmxfjmxdf0009lc084hbyf916",
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceId": "ui_status_icons_master_sheet",
       "transferStatus": "in_repo",
       "file": "assets/ui/icons/ui_icon_wasser.png",
-      "notes": "Extracted from master sheet ui_status_icons_master_sheet; pending visual QA."
+      "notes": "Extracted from the refined UI master sheet ui_status_icons_master_sheet; RGBA transparency verified; pending visual QA."
     },
     {
       "id": "ui_icon_naehrstoffe",
       "phase": "MVP",
       "status": "draft",
-      "promptId": "cmxfjb4i90001lc08fbo6d3p2",
+      "promptId": "cmxfjmxdf0009lc084hbyf916",
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceId": "ui_status_icons_master_sheet",
       "transferStatus": "in_repo",
       "file": "assets/ui/icons/ui_icon_naehrstoffe.png",
-      "notes": "Extracted from master sheet ui_status_icons_master_sheet; pending visual QA."
+      "notes": "Extracted from the refined UI master sheet ui_status_icons_master_sheet; RGBA transparency verified; pending visual QA."
     },
     {
       "id": "ui_icon_licht",
       "phase": "MVP",
       "status": "draft",
-      "promptId": "cmxfjb4i90001lc08fbo6d3p2",
+      "promptId": "cmxfjmxdf0009lc084hbyf916",
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceId": "ui_status_icons_master_sheet",
       "transferStatus": "in_repo",
       "file": "assets/ui/icons/ui_icon_licht.png",
-      "notes": "Extracted from master sheet ui_status_icons_master_sheet; pending visual QA."
+      "notes": "Extracted from the refined UI master sheet ui_status_icons_master_sheet; RGBA transparency verified; pending visual QA."
     },
     {
       "id": "ui_icon_temperatur",
       "phase": "MVP",
       "status": "draft",
-      "promptId": "cmxfjb4i90001lc08fbo6d3p2",
+      "promptId": "cmxfjmxdf0009lc084hbyf916",
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceId": "ui_status_icons_master_sheet",
       "transferStatus": "in_repo",
       "file": "assets/ui/icons/ui_icon_temperatur.png",
-      "notes": "Extracted from master sheet ui_status_icons_master_sheet; pending visual QA."
+      "notes": "Extracted from the refined UI master sheet ui_status_icons_master_sheet; RGBA transparency verified; pending visual QA."
     },
     {
       "id": "ui_icon_luftfeuchte",
       "phase": "MVP",
       "status": "draft",
-      "promptId": "cmxfjb4i90001lc08fbo6d3p2",
+      "promptId": "cmxfjmxdf0009lc084hbyf916",
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceId": "ui_status_icons_master_sheet",
       "transferStatus": "in_repo",
       "file": "assets/ui/icons/ui_icon_luftfeuchte.png",
-      "notes": "Extracted from master sheet ui_status_icons_master_sheet; pending visual QA."
+      "notes": "Extracted from the refined UI master sheet ui_status_icons_master_sheet; RGBA transparency verified; pending visual QA."
     },
     {
       "id": "ui_icon_gesundheit",
       "phase": "MVP",
       "status": "draft",
-      "promptId": "cmxfjb4i90001lc08fbo6d3p2",
+      "promptId": "cmxfjmxdf0009lc084hbyf916",
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceId": "ui_status_icons_master_sheet",
       "transferStatus": "in_repo",
       "file": "assets/ui/icons/ui_icon_gesundheit.png",
-      "notes": "Extracted from master sheet ui_status_icons_master_sheet; pending visual QA."
+      "notes": "Extracted from the refined UI master sheet ui_status_icons_master_sheet; RGBA transparency verified; pending visual QA."
     },
     {
       "id": "ui_icon_stress",
       "phase": "MVP",
       "status": "draft",
-      "promptId": "cmxfjb4i90001lc08fbo6d3p2",
+      "promptId": "cmxfjmxdf0009lc084hbyf916",
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceId": "ui_status_icons_master_sheet",
       "transferStatus": "in_repo",
       "file": "assets/ui/icons/ui_icon_stress.png",
-      "notes": "Extracted from master sheet ui_status_icons_master_sheet; pending visual QA."
+      "notes": "Extracted from the refined UI master sheet ui_status_icons_master_sheet; RGBA transparency verified; pending visual QA."
     },
     {
       "id": "ui_icon_coin",
       "phase": "MVP",
       "status": "draft",
-      "promptId": "cmxfjb4i90001lc08fbo6d3p2",
+      "promptId": "cmxfjmxdf0009lc084hbyf916",
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceId": "ui_status_icons_master_sheet",
       "transferStatus": "in_repo",
       "file": "assets/ui/icons/ui_icon_coin.png",
-      "notes": "Extracted from master sheet ui_status_icons_master_sheet; pending visual QA."
+      "notes": "Extracted from the refined UI master sheet ui_status_icons_master_sheet; RGBA transparency verified; pending visual QA."
     },
     {
       "id": "ui_icon_pruefung",
       "phase": "MVP",
       "status": "draft",
-      "promptId": "cmxfjb4i90001lc08fbo6d3p2",
+      "promptId": "cmxfjmxdf0009lc084hbyf916",
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceId": "ui_status_icons_master_sheet",
       "transferStatus": "in_repo",
       "file": "assets/ui/icons/ui_icon_pruefung.png",
-      "notes": "Extracted from master sheet ui_status_icons_master_sheet; pending visual QA."
+      "notes": "Extracted from the refined UI master sheet ui_status_icons_master_sheet; RGBA transparency verified; pending visual QA."
     },
     {
       "id": "ui_icon_tagebuch",
       "phase": "MVP",
       "status": "draft",
-      "promptId": "cmxfjb4i90001lc08fbo6d3p2",
+      "promptId": "cmxfjmxdf0009lc084hbyf916",
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceId": "ui_status_icons_master_sheet",
       "transferStatus": "in_repo",
       "file": "assets/ui/icons/ui_icon_tagebuch.png",
-      "notes": "Extracted from master sheet ui_status_icons_master_sheet; pending visual QA."
+      "notes": "Extracted from the refined UI master sheet ui_status_icons_master_sheet; RGBA transparency verified; pending visual QA."
     },
     {
       "id": "ui_icon_stern_voll",
       "phase": "MVP",
       "status": "draft",
-      "promptId": "cmxfjb4i90001lc08fbo6d3p2",
+      "promptId": "cmxfjmxdf0009lc084hbyf916",
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceId": "ui_status_icons_master_sheet",
       "transferStatus": "in_repo",
       "file": "assets/ui/icons/ui_icon_stern_voll.png",
-      "notes": "Extracted from master sheet ui_status_icons_master_sheet; pending visual QA."
+      "notes": "Extracted from the refined UI master sheet ui_status_icons_master_sheet; RGBA transparency verified; pending visual QA."
     },
     {
       "id": "ui_icon_stern_leer",
@@ -568,7 +568,7 @@
       "sourceId": "gegenstaende_master_sheet",
       "transferStatus": "in_repo",
       "file": "assets/ui/icons/ui_icon_stern_leer.png",
-      "notes": "Reused from the matching hand-drawn filled/empty star asset pair in the objects set; copied and normalized for the UI icon target. Pending visual QA.",
+      "notes": "Reused from the matching hand-drawn empty-star asset in the objects set and normalized into the UI icon target. Pending visual QA.",
       "role": "sprite",
       "sourceFile": "assets/sprites/gegenstaende/gegenstand_stern_leer.png",
       "processing": "cropped_and_normalized"
