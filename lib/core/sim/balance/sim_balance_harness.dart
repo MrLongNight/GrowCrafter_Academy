@@ -150,13 +150,16 @@ _simulate({
         : plant.ageSimSeconds >= strain.vegRecommendedDays * 86400
         ? 12.0
         : 18.0;
+    final hour = (plant.ageSimSeconds ~/ 3600) % 24;
+    final lightOn = hour >= 6 && hour < 6 + floweringSchedule;
     final result = PlantSimulation.advanceMinute(
       plant: plant,
       strain: strain,
       climate: climate,
-      lightFactor: 1,
+      lightFactor: lightOn ? 1 : 0,
       lightHoursPerDay: floweringSchedule,
       rng: rng,
+      lightOn: lightOn,
     );
     plant = result.plant;
     switch (strategy) {
