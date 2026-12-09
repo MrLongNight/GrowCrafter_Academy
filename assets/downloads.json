@@ -226,6 +226,36 @@
       "id": "pflanze_veg2_schimmel",
       "url": "https://nebulacafe.studio/api/image/cmxg4jkmr000rjt073j7icfpd?i=0&download=1",
       "path": "assets/source/generated/pflanzen/pflanze_veg2_schimmel_refine_v1.png"
+    },
+    {
+      "id": "pflanze_bluete2_welk",
+      "url": "https://nebulacafe.studio/api/image/cmxg4pupb000tjt07bhzghq3q?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/pflanze_bluete2_welk_refine_v1.png"
+    },
+    {
+      "id": "pflanze_bluete2_ueberwaessert",
+      "url": "https://nebulacafe.studio/api/image/cmxg4q5er000vjt07e6fbtxrv?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/pflanze_bluete2_ueberwaessert_refine_v1.png"
+    },
+    {
+      "id": "pflanze_bluete2_mangel",
+      "url": "https://nebulacafe.studio/api/image/cmxg4qeip000xjt07k79dtj24?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/pflanze_bluete2_mangel_refine_v1.png"
+    },
+    {
+      "id": "pflanze_bluete2_brand",
+      "url": "https://nebulacafe.studio/api/image/cmxg4qnqh000zjt07qakmlw11?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/pflanze_bluete2_brand_refine_v1.png"
+    },
+    {
+      "id": "pflanze_bluete2_hitze",
+      "url": "https://nebulacafe.studio/api/image/cmxg4qy5r0011jt07casy10fj?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/pflanze_bluete2_hitze_refine_v1.png"
+    },
+    {
+      "id": "pflanze_bluete2_schimmel",
+      "url": "https://nebulacafe.studio/api/image/cmxg4r8hp0013jt07egssjbck?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/pflanze_bluete2_schimmel_refine_v1.png"
     }
   ],
   "processing": "assets/processing.json"
