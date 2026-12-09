@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:growcrafter_academy/app/game_session.dart';
 import 'package:growcrafter_academy/core/events/game_event.dart';
-import 'package:growcrafter_academy/core/time/clock.dart';
 import 'package:growcrafter_academy/core/sim/simulation_engine.dart';
+import 'package:growcrafter_academy/core/time/clock.dart';
 import 'package:growcrafter_academy/core/time/time_controller.dart';
 
 /// Advances simulation time once per foreground second.
