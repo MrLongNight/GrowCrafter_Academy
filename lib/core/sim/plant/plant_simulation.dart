@@ -334,9 +334,11 @@ double _stressPressure({
       temperature > plantHighTemperatureStressCelsius) {
     pressure += plantTemperatureStressWeight;
   }
-  if (humidity < plantLowHumidityStressPercent ||
-      humidity > plantHighHumidityStressPercent) {
-    pressure += plantHumidityStressWeight;
+  if (humidity < plantLowHumidityStressPercent) {
+    pressure += plantLowHumidityStressWeight;
+  }
+  if (humidity > plantHighHumidityStressPercent) {
+    pressure += plantHighHumidityStressWeight;
   }
   if (substratePh < plantLowSubstratePhStress ||
       substratePh > plantHighSubstratePhStress) {
