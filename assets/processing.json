@@ -995,7 +995,7 @@
         "pflanze_topf_stoff_klein",
         "pflanze_topf_stoff_gross"
       ],
-      "output_dir": "assets/sprites/pflanzen",
+      "output_dir": "assets/sprites/pflanzen/gefaesse",
       "canvas_size": 512,
       "padding": 20,
       "trim": true,
