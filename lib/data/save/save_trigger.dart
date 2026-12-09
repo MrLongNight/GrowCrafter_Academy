@@ -28,7 +28,7 @@ final class DebouncedSaveTrigger implements SaveTrigger {
   });
 
   /// Repository receiving snapshots.
-  final SaveRepository repository;
+  final SaveWriter repository;
 
   /// Minimum interval between foreground save attempts.
   final Duration debounceDuration;
