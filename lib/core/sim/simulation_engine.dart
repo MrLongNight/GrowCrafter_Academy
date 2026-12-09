@@ -27,18 +27,16 @@ final class SimulationEngine {
   SimulationOutput advance(GameState state, Duration simElapsed) {
     final clock = SimClock.fromState(state.sim);
     var nextState = state;
-    final events = <GameEvent>[];
     clock.advance(simElapsed, (step) {
-      nextState = _step(nextState, step, events);
+      nextState = _step(nextState, step);
     });
     nextState = nextState.copyWith(sim: clock.toState());
-    return SimulationOutput(state: nextState, events: events);
+    return SimulationOutput(state: nextState, events: const []);
   }
 
   GameState _step(
     GameState state,
     Duration step,
-    List<GameEvent> events,
   ) {
     // M3.0 establishes fixed-step progression; domain rules are added later.
     if (step != kSimStep) {
