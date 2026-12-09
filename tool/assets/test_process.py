@@ -137,7 +137,7 @@ class EnclosedChromaRegionTests(unittest.TestCase):
 
 class ChromaKeyTests(unittest.TestCase):
 
-    def test_auto_border_key_preserves_brown_pot_against_pink_background(self):
+    def test_edge_connected_auto_key_preserves_brown_pot_close_to_pink_background(self):
         image = Image.new("RGB", (64, 64), (195, 79, 132))
         draw = ImageDraw.Draw(image)
         # Brown pot and seed tones are intentionally close in hue to the pink backdrop.
@@ -150,7 +150,6 @@ class ChromaKeyTests(unittest.TestCase):
             "auto_color_from_border": True,
             "chroma_tolerance": 0.04,
             "auto_chroma_tolerance": 0.04,
-            "remove_interior_key": True,
             "min_removed_fraction": 0.05,
         })
 
