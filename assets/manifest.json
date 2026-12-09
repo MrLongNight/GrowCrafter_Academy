@@ -422,8 +422,7 @@
         "assets/ui/icons/ui_icon_coin.png",
         "assets/ui/icons/ui_icon_pruefung.png",
         "assets/ui/icons/ui_icon_tagebuch.png",
-        "assets/ui/icons/ui_icon_stern_voll.png",
-        "assets/ui/icons/ui_icon_stern_leer.png"
+        "assets/ui/icons/ui_icon_stern_voll.png"
       ],
       "processing": "background_removed_then_cropped_and_normalized"
     },
@@ -569,7 +568,10 @@
       "sourceId": "gegenstaende_master_sheet",
       "transferStatus": "in_repo",
       "file": "assets/ui/icons/ui_icon_stern_leer.png",
-      "notes": "Reused from the matching hand-drawn filled/empty star asset pair in the objects set; copied and normalized for the UI icon target. Pending visual QA."
+      "notes": "Reused from the matching hand-drawn filled/empty star asset pair in the objects set; copied and normalized for the UI icon target. Pending visual QA.",
+      "role": "sprite",
+      "sourceFile": "assets/sprites/gegenstaende/gegenstand_stern_leer.png",
+      "processing": "cropped_and_normalized"
     }
   ],
   "rejected": [
