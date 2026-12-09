@@ -486,6 +486,258 @@
         "remove_interior_key": true
       },
       "min_component_area": 200
+    },
+    {
+      "id": "pflanze_veg2_welk",
+      "source": "assets/source/generated/pflanzen/pflanze_veg2_welk.png",
+      "mode": "single",
+      "output": "assets/sprites/pflanzen/pflanze_veg2_welk.png",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "min_component_area": 200,
+      "background_removal": {
+        "color": [
+          193,
+          83,
+          152
+        ],
+        "chroma_tolerance": 0.08,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35,
+        "remove_interior_key": true
+      }
+    },
+    {
+      "id": "pflanze_veg2_ueberwaessert",
+      "source": "assets/source/generated/pflanzen/pflanze_veg2_ueberwaessert.png",
+      "mode": "single",
+      "output": "assets/sprites/pflanzen/pflanze_veg2_ueberwaessert.png",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "min_component_area": 200,
+      "background_removal": {
+        "color": [
+          193,
+          83,
+          152
+        ],
+        "chroma_tolerance": 0.08,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35,
+        "remove_interior_key": true
+      }
+    },
+    {
+      "id": "pflanze_veg2_mangel",
+      "source": "assets/source/generated/pflanzen/pflanze_veg2_mangel.png",
+      "mode": "single",
+      "output": "assets/sprites/pflanzen/pflanze_veg2_mangel.png",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "min_component_area": 200,
+      "background_removal": {
+        "color": [
+          193,
+          83,
+          152
+        ],
+        "chroma_tolerance": 0.08,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35,
+        "remove_interior_key": true
+      }
+    },
+    {
+      "id": "pflanze_veg2_brand",
+      "source": "assets/source/generated/pflanzen/pflanze_veg2_brand.png",
+      "mode": "single",
+      "output": "assets/sprites/pflanzen/pflanze_veg2_brand.png",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "min_component_area": 200,
+      "background_removal": {
+        "color": [
+          193,
+          83,
+          152
+        ],
+        "chroma_tolerance": 0.08,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35,
+        "remove_interior_key": true
+      }
+    },
+    {
+      "id": "pflanze_veg2_hitze",
+      "source": "assets/source/generated/pflanzen/pflanze_veg2_hitze.png",
+      "mode": "single",
+      "output": "assets/sprites/pflanzen/pflanze_veg2_hitze.png",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "min_component_area": 200,
+      "background_removal": {
+        "color": [
+          193,
+          83,
+          152
+        ],
+        "chroma_tolerance": 0.08,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35,
+        "remove_interior_key": true
+      }
+    },
+    {
+      "id": "pflanze_veg2_schimmel",
+      "source": "assets/source/generated/pflanzen/pflanze_veg2_schimmel.png",
+      "mode": "single",
+      "output": "assets/sprites/pflanzen/pflanze_veg2_schimmel.png",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "min_component_area": 200,
+      "background_removal": {
+        "color": [
+          193,
+          83,
+          152
+        ],
+        "chroma_tolerance": 0.08,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35,
+        "remove_interior_key": true
+      }
+    },
+    {
+      "id": "pflanze_bluete2_welk",
+      "source": "assets/source/generated/pflanzen/pflanze_bluete2_welk.png",
+      "mode": "single",
+      "output": "assets/sprites/pflanzen/pflanze_bluete2_welk.png",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "min_component_area": 200,
+      "background_removal": {
+        "color": [
+          193,
+          83,
+          152
+        ],
+        "chroma_tolerance": 0.08,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35,
+        "remove_interior_key": true
+      }
+    },
+    {
+      "id": "pflanze_bluete2_ueberwaessert",
+      "source": "assets/source/generated/pflanzen/pflanze_bluete2_ueberwaessert.png",
+      "mode": "single",
+      "output": "assets/sprites/pflanzen/pflanze_bluete2_ueberwaessert.png",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "min_component_area": 200,
+      "background_removal": {
+        "color": [
+          193,
+          83,
+          152
+        ],
+        "chroma_tolerance": 0.08,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35,
+        "remove_interior_key": true
+      }
+    },
+    {
+      "id": "pflanze_bluete2_mangel",
+      "source": "assets/source/generated/pflanzen/pflanze_bluete2_mangel.png",
+      "mode": "single",
+      "output": "assets/sprites/pflanzen/pflanze_bluete2_mangel.png",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "min_component_area": 200,
+      "background_removal": {
+        "color": [
+          193,
+          83,
+          152
+        ],
+        "chroma_tolerance": 0.08,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35,
+        "remove_interior_key": true
+      }
+    },
+    {
+      "id": "pflanze_bluete2_brand",
+      "source": "assets/source/generated/pflanzen/pflanze_bluete2_brand.png",
+      "mode": "single",
+      "output": "assets/sprites/pflanzen/pflanze_bluete2_brand.png",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "min_component_area": 200,
+      "background_removal": {
+        "color": [
+          193,
+          83,
+          152
+        ],
+        "chroma_tolerance": 0.08,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35,
+        "remove_interior_key": true
+      }
+    },
+    {
+      "id": "pflanze_bluete2_hitze",
+      "source": "assets/source/generated/pflanzen/pflanze_bluete2_hitze.png",
+      "mode": "single",
+      "output": "assets/sprites/pflanzen/pflanze_bluete2_hitze.png",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "min_component_area": 200,
+      "background_removal": {
+        "color": [
+          193,
+          83,
+          152
+        ],
+        "chroma_tolerance": 0.08,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35,
+        "remove_interior_key": true
+      }
+    },
+    {
+      "id": "pflanze_bluete2_schimmel",
+      "source": "assets/source/generated/pflanzen/pflanze_bluete2_schimmel.png",
+      "mode": "single",
+      "output": "assets/sprites/pflanzen/pflanze_bluete2_schimmel.png",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "min_component_area": 200,
+      "background_removal": {
+        "color": [
+          193,
+          83,
+          152
+        ],
+        "chroma_tolerance": 0.08,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35,
+        "remove_interior_key": true
+      }
     }
   ]
 }

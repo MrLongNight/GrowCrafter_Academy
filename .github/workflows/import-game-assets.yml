@@ -112,6 +112,7 @@ jobs:
             assets/source/generated/ui/status_icons_master_sheet.png
             assets/source/generated/plant_growth_master_sheet_v2.png
             assets/sprites/pflanzen/
+            assets/source/generated/pflanzen/
             assets/source/generated/pflanzen/pflanze_erntereif_gesund.png
             assets/source/generated/pflanzen/pflanze_bluete3_gesund.png
             assets/source/generated/pflanzen/pflanze_bluete1_gesund.png

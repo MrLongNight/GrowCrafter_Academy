@@ -96,6 +96,66 @@
       "id": "pflanze_erntereif_gesund",
       "url": "https://nebulacafe.studio/api/image/cmxfkejxi000llc08tiv18p9u?i=0&download=1",
       "path": "assets/source/generated/pflanzen/pflanze_erntereif_gesund.png"
+    },
+    {
+      "id": "pflanze_veg2_welk",
+      "url": "https://nebulacafe.studio/api/image/cmxfkpynp000rlc08f8n69tms?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/pflanze_veg2_welk.png"
+    },
+    {
+      "id": "pflanze_veg2_ueberwaessert",
+      "url": "https://nebulacafe.studio/api/image/cmxfkq6r2000tlc08jg3s7zl1?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/pflanze_veg2_ueberwaessert.png"
+    },
+    {
+      "id": "pflanze_veg2_mangel",
+      "url": "https://nebulacafe.studio/api/image/cmxfkqcwj000vlc08eq4fd5al?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/pflanze_veg2_mangel.png"
+    },
+    {
+      "id": "pflanze_veg2_brand",
+      "url": "https://nebulacafe.studio/api/image/cmxfkqj0x000xlc08xlra8x6t?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/pflanze_veg2_brand.png"
+    },
+    {
+      "id": "pflanze_veg2_hitze",
+      "url": "https://nebulacafe.studio/api/image/cmxfkqwvd000zlc0838n051qt?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/pflanze_veg2_hitze.png"
+    },
+    {
+      "id": "pflanze_veg2_schimmel",
+      "url": "https://nebulacafe.studio/api/image/cmxfkr2q00011lc08k9bobfwq?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/pflanze_veg2_schimmel.png"
+    },
+    {
+      "id": "pflanze_bluete2_welk",
+      "url": "https://nebulacafe.studio/api/image/cmxfkries0013lc08remyu3j1?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/pflanze_bluete2_welk.png"
+    },
+    {
+      "id": "pflanze_bluete2_ueberwaessert",
+      "url": "https://nebulacafe.studio/api/image/cmxfkrpz80015lc08k9j95egu?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/pflanze_bluete2_ueberwaessert.png"
+    },
+    {
+      "id": "pflanze_bluete2_mangel",
+      "url": "https://nebulacafe.studio/api/image/cmxfkrw060017lc08gijz2nnj?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/pflanze_bluete2_mangel.png"
+    },
+    {
+      "id": "pflanze_bluete2_brand",
+      "url": "https://nebulacafe.studio/api/image/cmxfks2ud0019lc08p3w2am1v?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/pflanze_bluete2_brand.png"
+    },
+    {
+      "id": "pflanze_bluete2_hitze",
+      "url": "https://nebulacafe.studio/api/image/cmxfksg6e001blc08mihjlvz4?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/pflanze_bluete2_hitze.png"
+    },
+    {
+      "id": "pflanze_bluete2_schimmel",
+      "url": "https://nebulacafe.studio/api/image/cmxfksmcm001dlc08xbnf7ey3?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/pflanze_bluete2_schimmel.png"
     }
   ],
   "processing": "assets/processing.json"
