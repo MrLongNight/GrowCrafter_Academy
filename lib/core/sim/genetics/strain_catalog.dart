@@ -48,7 +48,9 @@ final class StrainCatalog {
         )
         .toList(growable: false);
     if (approved.length > mvpLimit) {
-      throw StateError('MVP strain catalog exceeds $mvpLimit approved entries.');
+      throw StateError(
+        'MVP strain catalog exceeds $mvpLimit approved entries.',
+      );
     }
     return List<StrainDef>.unmodifiable(approved);
   }
