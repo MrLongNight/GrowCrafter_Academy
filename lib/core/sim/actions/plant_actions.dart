@@ -81,7 +81,7 @@ abstract final class PlantActions {
       substratePh: 6.3,
       substrateType: substrate,
       slotIndex: slot,
-      careStats: const {},
+      careStats: const {'stageStartedAtSeconds': 0},
     );
     final next = ActionSupport.record(
       state,
