@@ -7,7 +7,7 @@ Stand 07.12.2026 · Ziel: konsistenter 2D-Comic-Stil, keine Highend-Grafik, Fehl
 | Punkt | Festlegung |
 |---|---|
 | Format | PNG mit Alpha, sRGB, keine eingebetteten Profile |
-| Referenz-Canvas | **1080×1920 (Hochformat)** ❓ (bei Querformat-Entscheidung anpassen) |
+| Referenz-Canvas | **1920×1080 (Querformat, 16:9)** |
 | Hintergründe | in ChatGPT als 1024×1536 (2:3) erzeugen, Wichtiges in die mittlere „Safe Area“, oben/unten dehnbare Randzonen (Wand/Boden), im Spiel per Skalierung/Fortsetzung gefüllt |
 | Sprites/Items | als Sheets (Raster) erzeugen, danach automatisch ausschneiden, Zielhöhe: Pflanzen 512 px, Items/Icons 256 px, Charakterteile 512 px (Spiel skaliert) |
 | Namensschema | `szene_objekt_variante.png`, kleingeschrieben, ohne Umlaute (z. B. `wohnung_zelt_offen.png`, `pflanze_veg2_gesund.png`, `shop_item_zelt.png`) |
@@ -209,10 +209,10 @@ Transparent background with a real alpha channel; no checkerboard pattern.
 **T4 – Innenraum-Hintergrund**
 ```
 [STYLE BIBLE]
-Portrait 2:3 background illustration of a cozy small apartment living room in cross-section view, a free spot on the wall/floor area for a
+Landscape 16:9 background illustration of a cozy small apartment living room in cross-section view, a free spot on the wall/floor area for a
 grow tent, window on the left showing [daylight / dusk / night], simple furniture, readable empty floor area in the lower middle,
-no characters, no text, no logos. Important content inside the central area, top and bottom 15% of the image contain only plain wall
-and floor so they can be extended.
+no characters, no text, no logos. Compose the room horizontally for a 1920×1080 game viewport; keep the tent, window and furniture
+fully readable and leave enough uncluttered space for the HUD and touch interaction overlays.
 ```
 
 **T5 – Charakter-Teile-Sheet (Option A)**
