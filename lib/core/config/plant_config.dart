@@ -110,13 +110,13 @@ const double plantHighHumidityStressWeight = 0.05;
 const double plantLightStressWeight = 0.7;
 
 /// Nutrient-use multipliers by growth phase.
-const double plantSeedNutrientMultiplier = 0.6;
-const double plantGerminationNutrientMultiplier = 0.6;
-const double plantSeedlingNutrientMultiplier = 0.8;
+const double plantSeedNutrientMultiplier = 0.2;
+const double plantGerminationNutrientMultiplier = 0.2;
+const double plantSeedlingNutrientMultiplier = 0.5;
 const double plantVegetativeNutrientMultiplier = 1;
-const double plantPreflowerNutrientMultiplier = 1.2;
-const double plantFloweringNutrientMultiplier = 1.5;
-const double plantRipeNutrientMultiplier = 0;
+const double plantPreflowerNutrientMultiplier = 1;
+const double plantFloweringNutrientMultiplier = 1.15;
+const double plantRipeNutrientMultiplier = 0.2;
 
 /// Substrate pH center and tolerance used by the growth model.
 const double plantOptimalSubstratePh = 6.4;
