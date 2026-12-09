@@ -15,7 +15,10 @@ import 'package:material_ui/material_ui.dart';
 /// Root widget and runtime locale owner for GrowCrafter Academy.
 class MyApp extends ConsumerStatefulWidget {
   /// Creates the root application widget.
-  const new({super.key});
+  const new({super.key, this.enableLifecycle = true});
+
+  /// Whether this app instance should attach its runtime lifecycle services.
+  final bool enableLifecycle;
 
   @override
   ConsumerState<MyApp> createState() => _MyAppState();
@@ -28,7 +31,7 @@ class _MyAppState extends ConsumerState<MyApp> {
   @override
   void initState() {
     super.initState();
-    unawaited(_initializeLifecycle());
+    if (widget.enableLifecycle) unawaited(_initializeLifecycle());
   }
 
   Future<void> _initializeLifecycle() async {
