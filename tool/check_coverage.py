@@ -39,12 +39,13 @@ def evaluate_coverage(core_root: Path, report: Path) -> tuple[bool, list[str]]:
         return False, [f"No Dart source files found under {core_root}."]
 
     coverage = read_lcov(report)
+    project_root = core_root.parent.parent
     failures: list[str] = []
     total_lines = 0
     covered_lines = 0
 
     for source_file in core_files:
-        relative_path = source_file.as_posix()
+        relative_path = source_file.relative_to(project_root).as_posix()
         line_hits = coverage.get(relative_path, {})
         if not line_hits:
             output.append(
