@@ -14,6 +14,6 @@
 
 | Date | Runner / workflow | Scenario | Elapsed | Result |
 |---|---|---|---:|---|
-| 2026-12-09 | GitHub Actions / Flutter Quality Checks | 60 real days, 10x boost | Pending | Awaiting first green K7 run |
+| 2026-12-09 | GitHub Actions / Flutter Quality Checks (run 48382698049) | 60 real days, 10x boost | 22 ms | Passed; worker-isolate stress test completed within the 3-second target |
 
 The test prints the measured elapsed milliseconds into the Flutter Quality Checks job log. Replace the pending value only with a measurement from a completed successful run; do not infer it from local timing.
