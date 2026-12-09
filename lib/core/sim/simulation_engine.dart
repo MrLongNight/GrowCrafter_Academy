@@ -91,10 +91,10 @@ final class SimulationEngine {
       baseline: state.room.environment,
       simTimeUtc: simNow,
     );
-    final transpiration = state.plants.fold<double>(
-      0,
-      (total, plant) => total + plant.size * 0.08,
-    ).clamp(0, 1).toDouble();
+    final transpiration = state.plants
+        .fold<double>(0, (total, plant) => total + plant.size * 0.08)
+        .clamp(0, 1)
+        .toDouble();
     final previousClimate = _previousClimate(state);
     final tentClimate = TentClimate.advanceMinute(
       room: roomClimate,
@@ -156,7 +156,8 @@ final class SimulationEngine {
       timer?.attributes['offHour'],
       basic.timer.offHour,
     );
-    final validTimer = candidateOnHour >= 0 &&
+    final validTimer =
+        candidateOnHour >= 0 &&
         candidateOnHour < 24 &&
         candidateOffHour >= 0 &&
         candidateOffHour < 24 &&
@@ -167,10 +168,14 @@ final class SimulationEngine {
       lamp?.attributes['distanceCentimeters'],
       basic.lamp.distanceCentimeters,
     ).clamp(10, 150).toDouble();
-    final exhaustSpeed =
-        _number(exhaust?.attributes['speed'], 1).clamp(0, 1).toDouble();
-    final circulationSpeed =
-        _number(circulation?.attributes['speed'], 1).clamp(0, 1).toDouble();
+    final exhaustSpeed = _number(
+      exhaust?.attributes['speed'],
+      1,
+    ).clamp(0, 1).toDouble();
+    final circulationSpeed = _number(
+      circulation?.attributes['speed'],
+      1,
+    ).clamp(0, 1).toDouble();
     return ClimateEquipmentSetup(
       tentVolumeCubicMeters: basic.tentVolumeCubicMeters,
       lamp: LedLamp(
@@ -208,8 +213,7 @@ final class SimulationEngine {
     return null;
   }
 
-  int _integer(Object? value, int fallback) =>
-      value is int ? value : fallback;
+  int _integer(Object? value, int fallback) => value is int ? value : fallback;
 
   double _number(Object? value, double fallback) =>
       value is num && value.toDouble().isFinite ? value.toDouble() : fallback;
