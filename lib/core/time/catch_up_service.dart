@@ -14,6 +14,7 @@ final class OfflineSegmentResult {
     this.phaseChanges = 0,
     this.coinsEarned = 0,
     this.deaths = const [],
+    this.events = const [],
   });
 
   /// Updated immutable game state.
@@ -27,6 +28,9 @@ final class OfflineSegmentResult {
 
   /// Plant death causes encountered during this chunk.
   final List<PlantDeathCause> deaths;
+
+  /// Events emitted by the simulation engine for this chunk.
+  final List<GameEvent> events;
 }
 
 /// Applies one simulation chunk and returns its updated state and metrics.
@@ -204,6 +208,7 @@ final class CatchUpService {
         phaseChanges += outcome.phaseChanges;
         coinsEarned += outcome.coinsEarned;
         deaths.addAll(outcome.deaths);
+        events.addAll(outcome.events);
         remaining -= realChunk;
 
         if (yieldEverySimulationSteps != null) {
