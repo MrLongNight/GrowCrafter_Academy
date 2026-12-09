@@ -119,10 +119,17 @@ final class PlantStageChanged extends GameEvent {
 /// Emitted when a plant dies.
 final class PlantDied extends GameEvent {
   /// Creates a plant-death event.
-  const new({required this.cause, super.learnLinkId});
+  const new({
+    required this.cause,
+    this.contributingFactors = const [],
+    super.learnLinkId,
+  });
 
   /// Typed cause of death.
   final PlantDeathCause cause;
+
+  /// Stable identifiers for the contributing simulation conditions.
+  final List<String> contributingFactors;
 
   @override
   GameEventMessageKey get messageKey => GameEventMessageKey.plantDied;
@@ -131,8 +138,10 @@ final class PlantDied extends GameEvent {
   GameEventSeverity get severity => GameEventSeverity.error;
 
   @override
-  Map<String, Object?> get parameters =>
-      Map<String, Object?>.unmodifiable({'cause': cause});
+  Map<String, Object?> get parameters => Map<String, Object?>.unmodifiable({
+    'cause': cause,
+    'contributingFactors': List<String>.unmodifiable(contributingFactors),
+  });
 }
 
 /// Emitted when a harvest becomes ready.
