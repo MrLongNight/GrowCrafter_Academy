@@ -476,14 +476,25 @@ def process_config(config_path: Path, manifest_path: Path, qa_dir: Path, only_id
         elif spec["mode"]=="grid":
             names=spec["names"]
             grid_key_options = None
-            # A sprite sheet has one common backdrop. Estimate its key once from
-            # the full master perimeter, never from each cropped cell (which may
-            # be mostly foreground artwork at its own perimeter).
+            sheet_background_removed = False
             if spec.get("background_removal"):
                 grid_key_options = dict(spec["background_removal"])
+                # Estimate the common sheet key once, from the full master perimeter.
                 if grid_key_options.get("auto_color_from_border"):
                     grid_key_options["color"] = list(_estimate_border_color(master))
                     grid_key_options["auto_color_from_border"] = False
+                # A tight cell box can contain no background pixels at all. Remove
+                # the outer sheet background first, then key any remaining cell-local
+                # background with the same master-derived color, without requiring a
+                # minimum removal ratio for an individual tight crop.
+                if "cell_boxes" in spec:
+                    try:
+                        master = remove_magenta_background(master, spec["background_removal"])
+                    except ValueError as exc:
+                        raise ValueError(f"{spec['id']}: {exc}") from exc
+                    sheet_background_removed = True
+                    grid_key_options["require_background_at_border"] = False
+                    grid_key_options["min_removed_fraction"] = 0.0
             if "cell_boxes" in spec:
                 boxes=spec["cell_boxes"]
                 if len(boxes)!=len(names):
@@ -513,6 +524,8 @@ def process_config(config_path: Path, manifest_path: Path, qa_dir: Path, only_id
                 keyed_cells = []
                 for name, cell in zip(names, cells):
                     try:
+                        # Use the same fixed key for every cell; for tight cell boxes
+                        # the border QA was relaxed after the full master was keyed.
                         keyed_cells.append(remove_magenta_background(cell, grid_key_options))
                     except ValueError as exc:
                         raise ValueError(f"{spec['id']}/{name}: {exc}") from exc

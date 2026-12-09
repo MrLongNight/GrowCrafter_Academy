@@ -285,7 +285,8 @@ class PipelineIntegrationTests(unittest.TestCase):
                 "canvas_size": 64, "padding": 4, "scale_mode": "shared",
                 "background_removal": {
                     "color": [255, 0, 255], "auto_color_from_border": True,
-                    "auto_chroma_tolerance": 0.18, "min_removed_fraction": 0.05
+                    "auto_chroma_tolerance": 0.18, "min_removed_fraction": 0.05,
+                    "remove_interior_key": True
                 }
             }]}), encoding="utf-8")
 
