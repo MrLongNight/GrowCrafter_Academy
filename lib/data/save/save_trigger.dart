@@ -1,11 +1,13 @@
 import 'dart:async';
 
+import 'package:growcrafter_academy/core/events/game_event.dart';
+import 'package:growcrafter_academy/core/services/app_logger.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/data/save/save_repository.dart';
 
 /// Controls when the current game snapshot is persisted.
 abstract interface class SaveTrigger {
-  /// Schedules a foreground save after the debounce interval.
+  /// Schedules a throttled foreground save.
   void schedule(GameState state);
 
   /// Persists [state] immediately, cancelling any pending foreground save.
@@ -15,19 +17,27 @@ abstract interface class SaveTrigger {
   Future<void> dispose();
 }
 
-/// Debounces foreground saves and serializes all writes through one queue.
+/// Throttles foreground saves and serializes writes through one queue.
 final class DebouncedSaveTrigger implements SaveTrigger {
-  /// Creates a trigger with a 60-second foreground debounce by default.
-  new({
+  /// Creates a trigger with a 60-second foreground interval by default.
+  DebouncedSaveTrigger({
     required this.repository,
     this.debounceDuration = const Duration(seconds: 60),
+    this.onEvent,
+    this.logger,
   });
 
   /// Repository receiving snapshots.
   final SaveRepository repository;
 
-  /// Delay after the latest foreground update before saving.
+  /// Minimum interval between foreground save attempts.
   final Duration debounceDuration;
+
+  /// Receives typed persistence events.
+  final void Function(GameEvent event)? onEvent;
+
+  /// Optional diagnostic logger.
+  final AppLogger? logger;
 
   Timer? _timer;
   GameState? _pendingState;
@@ -40,8 +50,8 @@ final class DebouncedSaveTrigger implements SaveTrigger {
       throw StateError('SaveTrigger has been disposed.');
     }
     _pendingState = state;
-    _timer?.cancel();
-    _timer = Timer(debounceDuration, () {
+    _timer ??= Timer(debounceDuration, () {
+      _timer = null;
       unawaited(_flushPending());
     });
   }
@@ -52,6 +62,7 @@ final class DebouncedSaveTrigger implements SaveTrigger {
       throw StateError('SaveTrigger has been disposed.');
     }
     _timer?.cancel();
+    _timer = null;
     _pendingState = null;
     await _persist(state);
   }
@@ -59,6 +70,7 @@ final class DebouncedSaveTrigger implements SaveTrigger {
   /// Persists the most recently scheduled snapshot, if any.
   Future<void> flush() async {
     _timer?.cancel();
+    _timer = null;
     await _flushPending();
     await _writeQueue;
   }
@@ -68,21 +80,40 @@ final class DebouncedSaveTrigger implements SaveTrigger {
     if (_disposed) {
       return;
     }
-    _disposed = true;
     await flush();
+    _disposed = true;
   }
 
   Future<void> _flushPending() async {
     final state = _pendingState;
+    if (state == null) {
+      return;
+    }
     _pendingState = null;
-    if (state != null) {
+    try {
       await _persist(state);
+    } on Object catch (error, stackTrace) {
+      _pendingState ??= state;
+      logger?.error(
+        'Scheduled save failed; it will be retried.',
+        tag: 'SaveTrigger',
+        error: error,
+        stackTrace: stackTrace,
+      );
+      onEvent?.call(const SaveFailed());
+      _timer ??= Timer(debounceDuration, () {
+        _timer = null;
+        unawaited(_flushPending());
+      });
     }
   }
 
   Future<void> _persist(GameState state) {
     final write = _writeQueue.then((_) => repository.save(state));
-    _writeQueue = write.catchError((Object _, StackTrace _) {});
+    _writeQueue = write.then<void>(
+      (_) {},
+      onError: (Object _, StackTrace _) {},
+    );
     return write;
   }
 }
