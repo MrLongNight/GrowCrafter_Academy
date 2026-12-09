@@ -1,0 +1,110 @@
+import 'dart:async';
+
+import 'package:flutter/widgets.dart';
+import 'package:growcrafter_academy/app/foreground_ticker.dart';
+import 'package:growcrafter_academy/app/game_session.dart';
+import 'package:growcrafter_academy/core/events/game_event.dart';
+import 'package:growcrafter_academy/core/time/catch_up_service.dart';
+import 'package:growcrafter_academy/core/time/clock.dart';
+
+/// Coordinates save and simulation work across application lifecycle changes.
+final class AppLifecycleService with WidgetsBindingObserver {
+  /// Creates the lifecycle coordinator.
+  AppLifecycleService({
+    required this.session,
+    required this.clock,
+    required this.ticker,
+    this.catchUpService = const CatchUpService(),
+    this.onEvent,
+  });
+
+  /// Current game session.
+  final GameSession session;
+
+  /// Real-time source.
+  final Clock clock;
+
+  /// Foreground simulation ticker.
+  final ForegroundTicker ticker;
+
+  /// Offline catch-up implementation.
+  final CatchUpService catchUpService;
+
+  /// Receives lifecycle and catch-up events.
+  final void Function(GameEvent event)? onEvent;
+
+  bool _attached = false;
+  bool _catchUpRunning = false;
+
+  /// Registers this observer once.
+  void attach() {
+    if (_attached) return;
+    WidgetsBinding.instance.addObserver(this);
+    _attached = true;
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    switch (state) {
+      case AppLifecycleState.resumed:
+        unawaited(resume());
+      case AppLifecycleState.inactive:
+      case AppLifecycleState.paused:
+      case AppLifecycleState.detached:
+      case AppLifecycleState.hidden:
+        unawaited(pause());
+    }
+  }
+
+  /// Runs one guarded offline catch-up and starts the foreground ticker.
+  Future<void> resume() async {
+    if (_catchUpRunning) return;
+    _catchUpRunning = true;
+    ticker.stop();
+    try {
+      final current = session.state;
+      if (current == null) {
+        await session.load();
+      } else {
+        final result = await catchUpService.run(
+          state: current,
+          nowUtc: clock.nowUtc(),
+          simulateSegment: _advanceWithoutPlantRules,
+        );
+        session.applyState(result.state);
+        session.handleEvents(result.events);
+        for (final event in result.events) {
+          onEvent?.call(event);
+        }
+        await session.saveImmediately(result.state);
+      }
+    } finally {
+      _catchUpRunning = false;
+      ticker.start();
+    }
+  }
+
+  /// Stops foreground work and persists the latest UTC lifecycle timestamp.
+  Future<void> pause() async {
+    ticker.stop();
+    final current = session.state;
+    if (current == null) return;
+    final updated = current.copyWith(lastSeenUtc: clock.nowUtc());
+    session.applyState(updated);
+    await session.saveImmediately(updated);
+  }
+
+  /// Removes the observer and releases the ticker.
+  void dispose() {
+    ticker.dispose();
+    if (_attached) {
+      WidgetsBinding.instance.removeObserver(this);
+      _attached = false;
+    }
+  }
+}
+
+OfflineSegmentResult _advanceWithoutPlantRules(
+  GameState state,
+  Duration elapsed,
+) => OfflineSegmentResult(state: state);
