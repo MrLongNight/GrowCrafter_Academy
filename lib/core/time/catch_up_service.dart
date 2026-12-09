@@ -207,8 +207,9 @@ final class CatchUpService {
         remaining -= realChunk;
 
         if (yieldEverySimulationSteps != null) {
-          simulatedStepsSinceYield +=
-              simClock.simNow.difference(previousSimNow).inMinutes;
+          simulatedStepsSinceYield += simClock.simNow
+              .difference(previousSimNow)
+              .inMinutes;
           if (simulatedStepsSinceYield >= yieldEverySimulationSteps) {
             await Future<void>.delayed(Duration.zero);
             simulatedStepsSinceYield = 0;
@@ -277,21 +278,19 @@ Future<Map<String, Object?>> _runCatchUpIsolate({
   return _encodeCatchUpResult(result);
 }
 
-Map<String, Object?> _encodeCatchUpResult(CatchUpResult result) =>
-    <String, Object?>{
-      'state': result.state.toJson(),
-      'realTimeMicros': result.summary.realTime.inMicroseconds,
-      'simulatedTimeMicros': result.summary.simulatedTime.inMicroseconds,
-      'coinsEarned': result.summary.coinsEarned,
-      'phaseChanges': result.summary.phaseChanges,
-      'warnings': result.summary.warnings
-          .map((warning) => warning.name)
-          .toList(),
-      'deaths': result.summary.deaths.map((death) => death.name).toList(),
-      'boostExpired': result.events.any((event) => event is BoostExpired),
-      'remainingAccumulatorMicros':
-          result.remainingAccumulator.inMicroseconds,
-    };
+Map<String, Object?> _encodeCatchUpResult(
+  CatchUpResult result,
+) => <String, Object?>{
+  'state': result.state.toJson(),
+  'realTimeMicros': result.summary.realTime.inMicroseconds,
+  'simulatedTimeMicros': result.summary.simulatedTime.inMicroseconds,
+  'coinsEarned': result.summary.coinsEarned,
+  'phaseChanges': result.summary.phaseChanges,
+  'warnings': result.summary.warnings.map((warning) => warning.name).toList(),
+  'deaths': result.summary.deaths.map((death) => death.name).toList(),
+  'boostExpired': result.events.any((event) => event is BoostExpired),
+  'remainingAccumulatorMicros': result.remainingAccumulator.inMicroseconds,
+};
 
 CatchUpResult _decodeCatchUpResult(Map<String, Object?> payload) {
   final stateJson = payload['state']! as Map<String, Object?>;
