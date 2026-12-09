@@ -23,7 +23,7 @@ final class GameState {
       'createdAtUtc': timestamp,
       'lastSeenUtc': timestamp,
       'sim': <String, Object?>{'nowUtc': timestamp, 'accumulatorMicros': 0},
-      'time': <String, Object?>{'permanentFactor': 'x2', 'activeBoost': null},
+      'time': <String, Object?>{'permanentFactor': 'x1', 'activeBoost': null},
       'rng': rng.toJson(),
       'settings': <String, Object?>{
         'language': 'de',
