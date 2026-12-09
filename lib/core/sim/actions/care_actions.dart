@@ -92,7 +92,10 @@ abstract final class CareActions {
       nutrients: (plant.nutrients + nutrientPoints).clamp(0, 100).toDouble(),
     );
     final plants = List<PlantState>.from(state.plants)..[index] = updatedPlant;
-    final inventory = _consumeItem(state.inventory, fertilizerId);
+    final inventory = ActionSupport.consumeInventoryItem(
+      state.inventory,
+      fertilizerId,
+    );
     final next = ActionSupport.record(
       state,
       actionId,
@@ -109,23 +112,3 @@ abstract final class CareActions {
   }
 }
 
-List<Object?> _consumeItem(List<Object?> inventory, String itemId) {
-  final next = List<Object?>.from(inventory);
-  final index = next.indexWhere(
-    (entry) =>
-        entry is Map &&
-        (entry['itemId'] == itemId || entry['id'] == itemId) &&
-        entry['quantity'] is int &&
-        (entry['quantity'] as int) > 0,
-  );
-  if (index < 0) return next;
-  final item = Map<String, Object?>.from(next[index]! as Map);
-  final quantity = item['quantity']! as int;
-  if (quantity == 1) {
-    next.removeAt(index);
-  } else {
-    item['quantity'] = quantity - 1;
-    next[index] = item;
-  }
-  return next;
-}
