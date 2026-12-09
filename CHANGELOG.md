@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+- [M3] M3.0: PlantState, RoomEnvironment und EquipmentSetup typisiert, Savegame-Schema v4 mit v3→v4-Migration ergänzt und SimulationEngine in Offline- sowie Foreground-Fortschritt verdrahtet; Chunking-, Migrations- und Modelltests hinzugefügt.
+
 - [M2] M2.5: Riverpod-GameSession, Lifecycle-Service mit Resume-Catch-up/Foreground-Pause und sekündlichen ForegroundTicker ergänzt; FakeClock-Tests für x1/x2 hinzugefügt.
 
 - [K5] Typisierte, unveränderliche Domänenmodelle für Einstellungen, Wallet, Zeit, Spieler, Freischaltungen und Raum; `GameState.copyWith` ersetzt JSON-Roundtrips im Catch-up.
