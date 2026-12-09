@@ -56,8 +56,7 @@ final class Phenotype {
     final phenotypeRng = rng.fork('pheno:$seedId');
     double vary(double base, double spread) =>
         (base * (1 + (phenotypeRng.gaussian() * spread).clamp(-spread, spread)))
-            .clamp(base * (1 - spread), base * (1 + spread))
-            .toDouble();
+            .clamp(base * (1 - spread), base * (1 + spread));
     double varyRatio(double base, double spread) =>
         vary(base, spread).clamp(0, 1).toDouble();
 
