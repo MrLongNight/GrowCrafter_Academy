@@ -3,7 +3,7 @@ import 'package:growcrafter_academy/core/config/climate_config.dart';
 /// Immutable baseline environment of the player's room.
 final class RoomEnvironment {
   /// Creates a validated room environment.
-  const RoomEnvironment({
+  RoomEnvironment({
     this.temperatureCelsius = initialRoomTemperatureCelsius,
     this.relativeHumidityPercent = initialRoomHumidityPercent,
   }) {
