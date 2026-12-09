@@ -56,6 +56,41 @@ final class TentClimate {
   /// Effective air exchange after filter resistance.
   final double airExchangeEffectiveness;
 
+  /// Serializes the current climate for deterministic minute smoothing.
+  Map<String, Object?> toJson() => {
+    'temperatureCelsius': temperatureCelsius,
+    'relativeHumidityPercent': relativeHumidityPercent,
+    'airExchangeEffectiveness': airExchangeEffectiveness,
+  };
+
+  /// Restores a previously persisted climate snapshot.
+  factory TentClimate.fromJson(Map<String, Object?> json) {
+    double read(String key, double minimum, double maximum) {
+      final value = json[key];
+      if (value is! num ||
+          !value.toDouble().isFinite ||
+          value < minimum ||
+          value > maximum) {
+        throw FormatException('Invalid tent climate.$key.');
+      }
+      return value.toDouble();
+    }
+
+    return TentClimate(
+      temperatureCelsius: read(
+        'temperatureCelsius',
+        minimumClimateTemperatureCelsius,
+        maximumClimateTemperatureCelsius,
+      ),
+      relativeHumidityPercent: read(
+        'relativeHumidityPercent',
+        minimumClimateHumidityPercent,
+        maximumClimateHumidityPercent,
+      ),
+      airExchangeEffectiveness: read('airExchangeEffectiveness', 0, 1),
+    );
+  }
+
   /// Advances tent climate by one minute without overshooting its target.
   static TentClimate advanceMinute({
     required RoomClimate room,
