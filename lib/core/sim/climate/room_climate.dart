@@ -54,8 +54,7 @@ final class RoomClimate {
               .clamp(
                 minimumClimateHumidityPercent,
                 maximumClimateHumidityPercent,
-              )
-              .toDouble(),
+              ),
     );
   }
 }
