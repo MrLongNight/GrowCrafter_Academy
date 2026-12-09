@@ -242,7 +242,7 @@ void main() {
     expect(result.succeeded, isTrue);
     expect(result.state.plants.single.nutrients, 55);
     expect(
-      (result.state.inventory.single as Map<String, Object?>)['quantity'],
+      (result.state.inventory.single! as Map<String, Object?>)['quantity'],
       1,
     );
   });
