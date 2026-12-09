@@ -52,7 +52,6 @@ void main() {
     await trigger.dispose();
   });
 
-
   test('100 updates across 70 seconds trigger one throttled save', () {
     fakeAsync((async) {
       final writer = RecordingSaveWriter();
