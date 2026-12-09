@@ -102,6 +102,7 @@ final class CatchUpService {
             nowUtcIso: nowUtcIso,
             simulateSegment: simulateSegment,
           ),
+          debugName: 'growcrafter-catch-up',
         );
         final result = _decodeCatchUpResult(payload);
         if (onEvent != null) {
