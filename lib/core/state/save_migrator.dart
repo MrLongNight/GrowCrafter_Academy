@@ -257,8 +257,7 @@ Map<String, Object?> _migrateV5Plant(Object? rawPlant, int index) {
     'stageStartedAtSeconds',
     () => plant['ageSimSeconds'] is int ? plant['ageSimSeconds'] : 0,
   );
-  plant
+  return <String, Object?>{...plant}
     ..putIfAbsent('slotIndex', () => index < plantSlotCount ? index : null)
     ..['careStats'] = careStats;
-  return plant;
 }
