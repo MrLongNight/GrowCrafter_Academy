@@ -1439,7 +1439,7 @@
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxg34q9w0033gw08wd0lfgdc",
-      "role": "draft_plant_source_or_sprite",
+      "role": "draft_source",
       "transferStatus": "in_repo",
       "notes": "New pot-free cannabis growth master with four increasing vegetative sizes. Actual rendered two-tone blue background removed with two measured keys; four equal panels cropped at explicit insets. Children pending visual QA. Altbestand des inkonsistenten Pflanzenzyklus; ausschließlich Draft-Archiv, nicht als Laufzeit- oder Größenreferenz verwenden.",
       "derivedFiles": [
@@ -1461,7 +1461,9 @@
       "sourceId": "plant_growth_vegetative_master_v1",
       "transferStatus": "in_repo",
       "file": "assets/draft/pflanzen/altbestand/sprites/pflanze_veg1_gesund_draft.png",
-      "notes": "Extracted from master sheet plant_growth_vegetative_master_v1; pending visual QA."
+      "notes": "Extracted from master sheet plant_growth_vegetative_master_v1; pending visual QA. Altbestand des verworfenen Pflanzenzyklus; nicht als Laufzeit- oder Größenreferenz verwenden.",
+      "role": "draft_sprite",
+      "processing": "archived_in_draft_pending_replacement"
     },
     {
       "id": "pflanze_veg2_gesund",
@@ -1473,7 +1475,9 @@
       "sourceId": "plant_growth_vegetative_master_v1",
       "transferStatus": "in_repo",
       "file": "assets/draft/pflanzen/altbestand/sprites/pflanze_veg2_gesund_draft.png",
-      "notes": "Extracted from master sheet plant_growth_vegetative_master_v1; pending visual QA."
+      "notes": "Extracted from master sheet plant_growth_vegetative_master_v1; pending visual QA. Altbestand des verworfenen Pflanzenzyklus; nicht als Laufzeit- oder Größenreferenz verwenden.",
+      "role": "draft_sprite",
+      "processing": "archived_in_draft_pending_replacement"
     },
     {
       "id": "pflanze_veg3_gesund",
@@ -1485,7 +1489,9 @@
       "sourceId": "plant_growth_vegetative_master_v1",
       "transferStatus": "in_repo",
       "file": "assets/draft/pflanzen/altbestand/sprites/pflanze_veg3_gesund_draft.png",
-      "notes": "Extracted from master sheet plant_growth_vegetative_master_v1; pending visual QA."
+      "notes": "Extracted from master sheet plant_growth_vegetative_master_v1; pending visual QA. Altbestand des verworfenen Pflanzenzyklus; nicht als Laufzeit- oder Größenreferenz verwenden.",
+      "role": "draft_sprite",
+      "processing": "archived_in_draft_pending_replacement"
     },
     {
       "id": "pflanze_vorbluete_gesund",
@@ -1497,7 +1503,9 @@
       "sourceId": "plant_growth_vegetative_master_v1",
       "transferStatus": "in_repo",
       "file": "assets/draft/pflanzen/altbestand/sprites/pflanze_vorbluete_gesund_draft.png",
-      "notes": "Extracted from master sheet plant_growth_vegetative_master_v1; pending visual QA."
+      "notes": "Extracted from master sheet plant_growth_vegetative_master_v1; pending visual QA. Altbestand des verworfenen Pflanzenzyklus; nicht als Laufzeit- oder Größenreferenz verwenden.",
+      "role": "draft_sprite",
+      "processing": "archived_in_draft_pending_replacement"
     },
     {
       "id": "plant_growth_early_master_v1",
@@ -1509,7 +1517,7 @@
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxg3vt3i0003jt07e5wsz6sd",
-      "role": "draft_plant_source_or_sprite",
+      "role": "draft_source",
       "transferStatus": "in_repo",
       "notes": "Pot-free plant stage master in the approved comic style. Two measured blue background keys configured; child sprites are draft until visual QA. Altbestand des inkonsistenten Pflanzenzyklus; ausschließlich Draft-Archiv, nicht als Laufzeit- oder Größenreferenz verwenden.",
       "derivedFiles": [
@@ -1529,7 +1537,7 @@
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxg3wkct0005jt07hudct8cl",
-      "role": "draft_plant_source_or_sprite",
+      "role": "draft_source",
       "transferStatus": "in_repo",
       "notes": "Pot-free plant stage master in the approved comic style. Two measured blue background keys configured; child sprites are draft until visual QA. Altbestand des inkonsistenten Pflanzenzyklus; ausschließlich Draft-Archiv, nicht als Laufzeit- oder Größenreferenz verwenden.",
       "derivedFiles": [
@@ -1549,7 +1557,9 @@
       "sourceId": "plant_growth_early_master_v1",
       "transferStatus": "in_repo",
       "file": "assets/draft/pflanzen/altbestand/sprites/pflanze_samen_gesund_draft.png",
-      "notes": "Extracted from master sheet plant_growth_early_master_v1; pending visual QA."
+      "notes": "Extracted from master sheet plant_growth_early_master_v1; pending visual QA. Altbestand des verworfenen Pflanzenzyklus; nicht als Laufzeit- oder Größenreferenz verwenden.",
+      "role": "draft_sprite",
+      "processing": "archived_in_draft_pending_replacement"
     },
     {
       "id": "pflanze_keimling_gesund",
@@ -1561,7 +1571,9 @@
       "sourceId": "plant_growth_early_master_v1",
       "transferStatus": "in_repo",
       "file": "assets/draft/pflanzen/altbestand/sprites/pflanze_keimling_gesund_draft.png",
-      "notes": "Extracted from master sheet plant_growth_early_master_v1; pending visual QA."
+      "notes": "Extracted from master sheet plant_growth_early_master_v1; pending visual QA. Altbestand des verworfenen Pflanzenzyklus; nicht als Laufzeit- oder Größenreferenz verwenden.",
+      "role": "draft_sprite",
+      "processing": "archived_in_draft_pending_replacement"
     },
     {
       "id": "pflanze_saemling_gesund",
@@ -1573,7 +1585,9 @@
       "sourceId": "plant_growth_early_master_v1",
       "transferStatus": "in_repo",
       "file": "assets/draft/pflanzen/altbestand/sprites/pflanze_saemling_gesund_draft.png",
-      "notes": "Extracted from master sheet plant_growth_early_master_v1; pending visual QA."
+      "notes": "Extracted from master sheet plant_growth_early_master_v1; pending visual QA. Altbestand des verworfenen Pflanzenzyklus; nicht als Laufzeit- oder Größenreferenz verwenden.",
+      "role": "draft_sprite",
+      "processing": "archived_in_draft_pending_replacement"
     },
     {
       "id": "pflanze_bluete1_gesund",
@@ -1585,7 +1599,9 @@
       "sourceId": "plant_growth_flowering_master_v1",
       "transferStatus": "in_repo",
       "file": "assets/draft/pflanzen/altbestand/sprites/pflanze_bluete1_gesund_draft.png",
-      "notes": "Extracted from master sheet plant_growth_flowering_master_v1; pending visual QA."
+      "notes": "Extracted from master sheet plant_growth_flowering_master_v1; pending visual QA. Altbestand des verworfenen Pflanzenzyklus; nicht als Laufzeit- oder Größenreferenz verwenden.",
+      "role": "draft_sprite",
+      "processing": "archived_in_draft_pending_replacement"
     },
     {
       "id": "pflanze_bluete2_gesund",
@@ -1597,7 +1613,9 @@
       "sourceId": "plant_growth_flowering_master_v1",
       "transferStatus": "in_repo",
       "file": "assets/draft/pflanzen/altbestand/sprites/pflanze_bluete2_gesund_draft.png",
-      "notes": "Extracted from master sheet plant_growth_flowering_master_v1; pending visual QA."
+      "notes": "Extracted from master sheet plant_growth_flowering_master_v1; pending visual QA. Altbestand des verworfenen Pflanzenzyklus; nicht als Laufzeit- oder Größenreferenz verwenden.",
+      "role": "draft_sprite",
+      "processing": "archived_in_draft_pending_replacement"
     },
     {
       "id": "pflanze_bluete3_gesund",
@@ -1609,7 +1627,9 @@
       "sourceId": "plant_growth_flowering_master_v1",
       "transferStatus": "in_repo",
       "file": "assets/draft/pflanzen/altbestand/sprites/pflanze_bluete3_gesund_draft.png",
-      "notes": "Extracted from master sheet plant_growth_flowering_master_v1; pending visual QA."
+      "notes": "Extracted from master sheet plant_growth_flowering_master_v1; pending visual QA. Altbestand des verworfenen Pflanzenzyklus; nicht als Laufzeit- oder Größenreferenz verwenden.",
+      "role": "draft_sprite",
+      "processing": "archived_in_draft_pending_replacement"
     },
     {
       "id": "pflanze_veg2_mangel",
@@ -1621,9 +1641,9 @@
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxg475d30007jt07x4xsyad1",
-      "role": "draft_plant_source_or_sprite",
+      "role": "draft_sprite",
       "transferStatus": "in_repo",
-      "notes": "Condition-only edit of approved pot-free veg2 reference: distinct lower-leaf interveinal chlorosis; same stem, branch layout, silhouette and camera. Background/alpha verification pending. Altbestand des inkonsistenten Pflanzenzyklus; ausschließlich Draft-Archiv, nicht als Laufzeit- oder Größenreferenz verwenden.",
+      "notes": "Condition-only edit of approved pot-free veg2 reference: distinct lower-leaf interveinal chlorosis; same stem, branch layout, silhouette and camera. Background/alpha verification pending. Altbestand des inkonsistenten Pflanzenzyklus; ausschließlich Draft-Archiv, nicht als Laufzeit- oder Größenreferenz verwenden. Altbestand des verworfenen Pflanzenzyklus; nicht als Laufzeit- oder Größenreferenz verwenden.",
       "processing": "archived_in_draft_pending_replacement"
     },
     {
@@ -1636,9 +1656,9 @@
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxg4e7aq000fjt071lpetas5",
-      "role": "draft_plant_source_or_sprite",
+      "role": "draft_sprite",
       "transferStatus": "in_repo",
-      "notes": "Condition-only edit of pot-free veg2 reference: visibly drooping green fan leaves with slack petioles; same stem and branch structure. Background processing uses a measured near-black key; alpha verification pending. Altbestand des inkonsistenten Pflanzenzyklus; ausschließlich Draft-Archiv, nicht als Laufzeit- oder Größenreferenz verwenden.",
+      "notes": "Condition-only edit of pot-free veg2 reference: visibly drooping green fan leaves with slack petioles; same stem and branch structure. Background processing uses a measured near-black key; alpha verification pending. Altbestand des inkonsistenten Pflanzenzyklus; ausschließlich Draft-Archiv, nicht als Laufzeit- oder Größenreferenz verwenden. Altbestand des verworfenen Pflanzenzyklus; nicht als Laufzeit- oder Größenreferenz verwenden.",
       "processing": "archived_in_draft_pending_replacement"
     },
     {
@@ -1651,9 +1671,9 @@
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxg4ejhp000hjt07iovzignu",
-      "role": "draft_plant_source_or_sprite",
+      "role": "draft_sprite",
       "transferStatus": "in_repo",
-      "notes": "Condition-only edit of pot-free veg2 reference: heavy downward leaf sag with localized yellow-green lower leaf symptoms; same stem and branch structure. Background processing uses a measured near-black key; alpha verification pending. Altbestand des inkonsistenten Pflanzenzyklus; ausschließlich Draft-Archiv, nicht als Laufzeit- oder Größenreferenz verwenden.",
+      "notes": "Condition-only edit of pot-free veg2 reference: heavy downward leaf sag with localized yellow-green lower leaf symptoms; same stem and branch structure. Background processing uses a measured near-black key; alpha verification pending. Altbestand des inkonsistenten Pflanzenzyklus; ausschließlich Draft-Archiv, nicht als Laufzeit- oder Größenreferenz verwenden. Altbestand des verworfenen Pflanzenzyklus; nicht als Laufzeit- oder Größenreferenz verwenden.",
       "processing": "archived_in_draft_pending_replacement"
     },
     {
@@ -1666,9 +1686,9 @@
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxg4j8yc000pjt07pjhjrtl4",
-      "role": "draft_plant_source_or_sprite",
+      "role": "draft_sprite",
       "transferStatus": "in_repo",
-      "notes": "Nutrient burn with tan-brown crispy leaflet tips. Refined replacement uses solid black background, not checkerboard. Background/alpha verification pending. Altbestand des inkonsistenten Pflanzenzyklus; ausschließlich Draft-Archiv, nicht als Laufzeit- oder Größenreferenz verwenden.",
+      "notes": "Nutrient burn with tan-brown crispy leaflet tips. Refined replacement uses solid black background, not checkerboard. Background/alpha verification pending. Altbestand des inkonsistenten Pflanzenzyklus; ausschließlich Draft-Archiv, nicht als Laufzeit- oder Größenreferenz verwenden. Altbestand des verworfenen Pflanzenzyklus; nicht als Laufzeit- oder Größenreferenz verwenden.",
       "processing": "archived_in_draft_pending_replacement"
     },
     {
@@ -1681,9 +1701,9 @@
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxg4f9u6000ljt073zhhp4vw",
-      "role": "draft_plant_source_or_sprite",
+      "role": "draft_sprite",
       "transferStatus": "in_repo",
-      "notes": "Condition-only edit of pot-free veg2 reference: upward-cupped leaflets and raised edges; same stem and branch structure. Background processing uses a measured near-black key; alpha verification pending. Altbestand des inkonsistenten Pflanzenzyklus; ausschließlich Draft-Archiv, nicht als Laufzeit- oder Größenreferenz verwenden.",
+      "notes": "Condition-only edit of pot-free veg2 reference: upward-cupped leaflets and raised edges; same stem and branch structure. Background processing uses a measured near-black key; alpha verification pending. Altbestand des inkonsistenten Pflanzenzyklus; ausschließlich Draft-Archiv, nicht als Laufzeit- oder Größenreferenz verwenden. Altbestand des verworfenen Pflanzenzyklus; nicht als Laufzeit- oder Größenreferenz verwenden.",
       "processing": "archived_in_draft_pending_replacement"
     },
     {
@@ -1696,9 +1716,9 @@
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxg4jkmr000rjt073j7icfpd",
-      "role": "draft_plant_source_or_sprite",
+      "role": "draft_sprite",
       "transferStatus": "in_repo",
-      "notes": "Localized grey-white powdery mildew on selected leaves. Refined replacement uses solid black background, not checkerboard. Background/alpha verification pending. Altbestand des inkonsistenten Pflanzenzyklus; ausschließlich Draft-Archiv, nicht als Laufzeit- oder Größenreferenz verwenden.",
+      "notes": "Localized grey-white powdery mildew on selected leaves. Refined replacement uses solid black background, not checkerboard. Background/alpha verification pending. Altbestand des inkonsistenten Pflanzenzyklus; ausschließlich Draft-Archiv, nicht als Laufzeit- oder Größenreferenz verwenden. Altbestand des verworfenen Pflanzenzyklus; nicht als Laufzeit- oder Größenreferenz verwenden.",
       "processing": "archived_in_draft_pending_replacement"
     },
     {
@@ -1711,9 +1731,9 @@
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxg4pupb000tjt07bhzghq3q",
-      "role": "draft_plant_source_or_sprite",
+      "role": "draft_sprite",
       "transferStatus": "in_repo",
-      "notes": "Condition-only edit of pot-free bluete2 reference: drooping fan leaves; individual colas, pistils and branch layout remain unchanged. Solid-black background requested; black-key/outline QA pending. Altbestand des inkonsistenten Pflanzenzyklus; ausschließlich Draft-Archiv, nicht als Laufzeit- oder Größenreferenz verwenden.",
+      "notes": "Condition-only edit of pot-free bluete2 reference: drooping fan leaves; individual colas, pistils and branch layout remain unchanged. Solid-black background requested; black-key/outline QA pending. Altbestand des inkonsistenten Pflanzenzyklus; ausschließlich Draft-Archiv, nicht als Laufzeit- oder Größenreferenz verwenden. Altbestand des verworfenen Pflanzenzyklus; nicht als Laufzeit- oder Größenreferenz verwenden.",
       "processing": "archived_in_draft_pending_replacement"
     },
     {
@@ -1726,9 +1746,9 @@
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxg4q5er000vjt07e6fbtxrv",
-      "role": "draft_plant_source_or_sprite",
+      "role": "draft_sprite",
       "transferStatus": "in_repo",
-      "notes": "Condition-only edit of pot-free bluete2 reference: heavy drooping lower/middle fan leaves; buds and pistils unchanged. Solid-black background requested; black-key/outline QA pending. Altbestand des inkonsistenten Pflanzenzyklus; ausschließlich Draft-Archiv, nicht als Laufzeit- oder Größenreferenz verwenden.",
+      "notes": "Condition-only edit of pot-free bluete2 reference: heavy drooping lower/middle fan leaves; buds and pistils unchanged. Solid-black background requested; black-key/outline QA pending. Altbestand des inkonsistenten Pflanzenzyklus; ausschließlich Draft-Archiv, nicht als Laufzeit- oder Größenreferenz verwenden. Altbestand des verworfenen Pflanzenzyklus; nicht als Laufzeit- oder Größenreferenz verwenden.",
       "processing": "archived_in_draft_pending_replacement"
     },
     {
@@ -1741,9 +1761,9 @@
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxg4qeip000xjt07k79dtj24",
-      "role": "draft_plant_source_or_sprite",
+      "role": "draft_sprite",
       "transferStatus": "in_repo",
-      "notes": "Condition-only edit of pot-free bluete2 reference: older lower leaves show interveinal yellowing; buds and pistils unchanged. Solid-black background requested; black-key/outline QA pending. Altbestand des inkonsistenten Pflanzenzyklus; ausschließlich Draft-Archiv, nicht als Laufzeit- oder Größenreferenz verwenden.",
+      "notes": "Condition-only edit of pot-free bluete2 reference: older lower leaves show interveinal yellowing; buds and pistils unchanged. Solid-black background requested; black-key/outline QA pending. Altbestand des inkonsistenten Pflanzenzyklus; ausschließlich Draft-Archiv, nicht als Laufzeit- oder Größenreferenz verwenden. Altbestand des verworfenen Pflanzenzyklus; nicht als Laufzeit- oder Größenreferenz verwenden.",
       "processing": "archived_in_draft_pending_replacement"
     },
     {
@@ -1756,9 +1776,9 @@
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxg4qnqh000zjt07qakmlw11",
-      "role": "draft_plant_source_or_sprite",
+      "role": "draft_sprite",
       "transferStatus": "in_repo",
-      "notes": "Condition-only edit of pot-free bluete2 reference: tan crispy leaflet tips and margins; buds and pistils unchanged. Solid-black background requested; black-key/outline QA pending. Altbestand des inkonsistenten Pflanzenzyklus; ausschließlich Draft-Archiv, nicht als Laufzeit- oder Größenreferenz verwenden.",
+      "notes": "Condition-only edit of pot-free bluete2 reference: tan crispy leaflet tips and margins; buds and pistils unchanged. Solid-black background requested; black-key/outline QA pending. Altbestand des inkonsistenten Pflanzenzyklus; ausschließlich Draft-Archiv, nicht als Laufzeit- oder Größenreferenz verwenden. Altbestand des verworfenen Pflanzenzyklus; nicht als Laufzeit- oder Größenreferenz verwenden.",
       "processing": "archived_in_draft_pending_replacement"
     },
     {
@@ -1771,9 +1791,9 @@
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxg4qy5r0011jt07casy10fj",
-      "role": "draft_plant_source_or_sprite",
+      "role": "draft_sprite",
       "transferStatus": "in_repo",
-      "notes": "Condition-only edit of pot-free bluete2 reference: upward-cupped leaflets; buds and pistils unchanged. Solid-black background requested; black-key/outline QA pending. Altbestand des inkonsistenten Pflanzenzyklus; ausschließlich Draft-Archiv, nicht als Laufzeit- oder Größenreferenz verwenden.",
+      "notes": "Condition-only edit of pot-free bluete2 reference: upward-cupped leaflets; buds and pistils unchanged. Solid-black background requested; black-key/outline QA pending. Altbestand des inkonsistenten Pflanzenzyklus; ausschließlich Draft-Archiv, nicht als Laufzeit- oder Größenreferenz verwenden. Altbestand des verworfenen Pflanzenzyklus; nicht als Laufzeit- oder Größenreferenz verwenden.",
       "processing": "archived_in_draft_pending_replacement"
     },
     {
@@ -1786,9 +1806,9 @@
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxg4r8hp0013jt07egssjbck",
-      "role": "draft_plant_source_or_sprite",
+      "role": "draft_sprite",
       "transferStatus": "in_repo",
-      "notes": "Condition-only edit of pot-free bluete2 reference: localized grey-white fuzzy mold patches on selected colas; most buds remain clean. Solid-black background requested; black-key/outline QA pending. Altbestand des inkonsistenten Pflanzenzyklus; ausschließlich Draft-Archiv, nicht als Laufzeit- oder Größenreferenz verwenden.",
+      "notes": "Condition-only edit of pot-free bluete2 reference: localized grey-white fuzzy mold patches on selected colas; most buds remain clean. Solid-black background requested; black-key/outline QA pending. Altbestand des inkonsistenten Pflanzenzyklus; ausschließlich Draft-Archiv, nicht als Laufzeit- oder Größenreferenz verwenden. Altbestand des verworfenen Pflanzenzyklus; nicht als Laufzeit- oder Größenreferenz verwenden.",
       "processing": "archived_in_draft_pending_replacement"
     },
     {
@@ -1874,9 +1894,9 @@
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxg4x1540019jt07z3dr87n9",
-      "role": "draft_plant_source_or_sprite",
+      "role": "draft_sprite",
       "transferStatus": "in_repo",
-      "notes": "Harvest-ready edit of the pot-free late-flowering reference: swollen mature colas with cream pistils and restrained amber tips; main/side stems remain visible. Black-key/outline QA pending. Altbestand des inkonsistenten Pflanzenzyklus; ausschließlich Draft-Archiv, nicht als Laufzeit- oder Größenreferenz verwenden.",
+      "notes": "Harvest-ready edit of the pot-free late-flowering reference: swollen mature colas with cream pistils and restrained amber tips; main/side stems remain visible. Black-key/outline QA pending. Altbestand des inkonsistenten Pflanzenzyklus; ausschließlich Draft-Archiv, nicht als Laufzeit- oder Größenreferenz verwenden. Altbestand des verworfenen Pflanzenzyklus; nicht als Laufzeit- oder Größenreferenz verwenden.",
       "processing": "archived_in_draft_pending_replacement"
     },
     {

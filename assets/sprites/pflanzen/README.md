@@ -1,15 +1,9 @@
 # Pflanzen-Sprites
 
-Verbindliche Namens- und Ordnerkonvention: [docs/ASSET_NAMING.md](../../../docs/ASSET_NAMING.md).
+Verbindliche Namens- und Ordnerkonvention: docs/ASSET_NAMING.md.
 
-Der bisherige flache Ordner ist Altbestand. Neue finale Laufzeit-Sprites werden ausschließlich in diesen Kategorien abgelegt:
+Der bisherige Pflanzenzyklus wurde vollständig aus dem aktiven Sprite-Ordner entfernt. Die 23 alten Pflanzenkörper-/Zustands-Sprites liegen nachvollziehbar unter assets/draft/pflanzen/altbestand/sprites/ und dürfen nicht als Laufzeit- oder Größenreferenz verwendet werden.
 
-- `wachstum/`: Samen bis Erntereife, in stabiler nummerierter Phasenfolge.
-- `stecklinge/`: drei zusätzliche Startstufen; danach Übergang in denselben Wachstumszyklus.
-- `zustaende/vegetativ/` und `zustaende/bluete/`: Symptomvarianten der jeweiligen gesunden Referenzstufe.
-- `gefaesse/`: leere und fertig gefüllte Töpfe als separate Layer.
-- `ernte/`: hängende Trocknung, Trockennetz und leeres/volles Vorratsglas.
+Aktiv bleiben nur einzeln freigestellte Gefäß- und Nachernte-Assets. Neue Pflanzenkörper werden ausschließlich als logisch zusammenhängende Einzelbilder mit stabiler Kamera, gleichem Basispunkt und kontinuierlich wachsender Wuchshöhe, Nodien, Stammstärke und Seitentrieben aufgebaut.
 
-Alle finalen Laufzeitdateien sind 512×512 RGBA. Keine Außenhintergründe, Bodenkontaktflächen oder Schatten. Der Pflanzenkörper bleibt frei von Topf und Medium. Import und Transparenz-QA laufen ausschließlich über GitHub Actions.
-
-Die alten Dateien bleiben bis zur vollständigen atomaren Migration unter ihren bisherigen Pfaden, werden aber nicht als neue Generierungsreferenz oder visuell freigegebener Pflanzenzyklus behandelt.
+Jedes einzelne freigestellte Laufzeit-Asset endet auf _final.png. Das Suffix steht für ein Motiv mit echtem Alpha-Hintergrund, ohne Checkerboard und ohne äußeren Schlagschatten. Bis zur visuellen Freigabe bleibt der Manifest-Status draft.
