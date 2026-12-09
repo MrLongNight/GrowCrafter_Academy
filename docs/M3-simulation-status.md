@@ -16,6 +16,13 @@
 - Climate constants and output bounds are centralized in `climate_config.dart`.
 - Tests cover deterministic room conditions, lamp heat, ventilation effects, invalid inputs and output invariants.
 
+## M3.3 Plant physiology
+
+- Plant records now persist root health and a substrate pH placeholder with backward-compatible defaults.
+- `PlantSimulation.advanceMinute` models deterministic age progression, water/nutrient consumption, growth, stress, root health, care-time tracking and typed stage/death events.
+- Photoperiod varieties enter flowering after the short-day schedule is selected; auto varieties use an age-based transition.
+- Tests cover deterministic steps, resource consumption, both flowering paths, root damage and invalid inputs.
+
 ## Remaining M3 work
 
 - M3.3 Plant physiology and growth phase progression.
