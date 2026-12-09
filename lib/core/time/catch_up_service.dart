@@ -9,7 +9,7 @@ import 'package:growcrafter_academy/core/time/time_controller.dart';
 /// Result produced by one offline simulation chunk.
 final class OfflineSegmentResult {
   /// Creates the outcome for a simulated chunk.
-  const OfflineSegmentResult({
+  const new({
     required this.state,
     this.phaseChanges = 0,
     this.coinsEarned = 0,
@@ -41,7 +41,7 @@ typedef OfflineSegmentSimulator = OfflineSegmentResult Function(
 /// Result of applying offline simulation to a saved game.
 final class CatchUpResult {
   /// Creates a catch-up result.
-  const CatchUpResult({
+  const new({
     required this.state,
     required this.summary,
     required this.events,
@@ -64,19 +64,19 @@ final class CatchUpResult {
 /// Applies elapsed offline time in deterministic, bounded chunks.
 final class CatchUpService {
   /// Creates the catch-up service.
-  const CatchUpService();
+  const new();
 
   /// Maximum real time applied during one offline catch-up.
-  static const maxCatchUp = maxCatchUpDuration;
+  static const Duration maxCatchUp = maxCatchUpDuration;
 
   /// Maximum real-time size of a single simulation chunk.
-  static const maxChunkRealTime = maxCatchUpChunkRealTime;
+  static const Duration maxChunkRealTime = maxCatchUpChunkRealTime;
 
   /// Minimum real-time duration moved to a worker isolate.
-  static const isolateThreshold = catchUpIsolateThreshold;
+  static const Duration isolateThreshold = catchUpIsolateThreshold;
 
   /// Maximum simulated fixed steps between fallback event-loop yields.
-  static const fallbackYieldEverySimulationSteps =
+  static const int fallbackYieldEverySimulationSteps =
       catchUpYieldEverySimulationSteps;
 
   /// Applies elapsed time since [GameState.lastSeenUtc].
@@ -110,6 +110,7 @@ final class CatchUpService {
         return result;
       } on IsolateSpawnException {
         // Continue below using the bounded inline fallback.
+      // ignore: avoid_catching_errors
       } on UnsupportedError {
         // Platforms without isolate support use the bounded inline fallback.
       }
