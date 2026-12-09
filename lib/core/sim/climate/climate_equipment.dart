@@ -142,8 +142,23 @@ final class ClimateEquipmentSetup {
       temperatureErrorCelsius: 0.2,
       humidityErrorPercent: -1,
     ),
-    timer: LightTimer(onHour: 6, offHour: 24),
+    timer: LightTimer(onHour: 6, offHour: 0),
   );
+
+  /// Returns a sensor reading with its configured, bounded measurement offsets.
+  ClimateMeasurement measure(TentClimate climate) {
+    _validate();
+    return ClimateMeasurement(
+      temperatureCelsius: (climate.temperatureCelsius +
+              sensor.temperatureErrorCelsius)
+          .clamp(-10, 60)
+          .toDouble(),
+      relativeHumidityPercent: (climate.relativeHumidityPercent +
+              sensor.humidityErrorPercent)
+          .clamp(0, 100)
+          .toDouble(),
+    );
+  }
 
   /// Converts physical equipment values to the climate solver's normalized inputs.
   ClimateEquipmentProfile toClimateProfile() {
@@ -183,4 +198,19 @@ final class ClimateEquipmentSetup {
     }
     timer.isOnAt(0);
   }
+}
+
+/// Measured climate values, including the sensor's configured offset.
+final class ClimateMeasurement {
+  /// Creates a climate measurement.
+  const ClimateMeasurement({
+    required this.temperatureCelsius,
+    required this.relativeHumidityPercent,
+  });
+
+  /// Measured temperature in degrees Celsius.
+  final double temperatureCelsius;
+
+  /// Measured relative humidity in percent.
+  final double relativeHumidityPercent;
 }
