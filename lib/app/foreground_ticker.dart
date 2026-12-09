@@ -6,6 +6,8 @@ import 'package:growcrafter_academy/core/sim/simulation_engine.dart';
 import 'package:growcrafter_academy/core/time/clock.dart';
 import 'package:growcrafter_academy/core/time/time_controller.dart';
 
+void _ignoreEvent(GameEvent event) {}
+
 /// Advances simulation time once per foreground second.
 final class ForegroundTicker {
   /// Creates a ticker with injectable time and event delivery.
@@ -57,7 +59,7 @@ final class ForegroundTicker {
     final now = clock.nowUtc();
     final previous = _lastTickUtc;
     _lastTickUtc = now;
-    final current = session.state;
+    final current = session.currentState;
     if (previous == null || current == null || !now.isAfter(previous)) {
       return;
     }
@@ -86,11 +88,9 @@ final class ForegroundTicker {
     }
 
     final updated = nextState.copyWith(lastSeenUtc: now, time: timeSettings);
-    session.applyState(updated);
-    session.handleEvents(events);
-    for (final event in events) {
-      onEvent?.call(event);
-    }
+    session.currentState = updated;
+    session.pendingEvents = events;
+    events.forEach(onEvent ?? _ignoreEvent);
     session.scheduleSave();
   }
 
