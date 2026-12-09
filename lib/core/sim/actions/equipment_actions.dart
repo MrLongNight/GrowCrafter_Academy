@@ -21,7 +21,10 @@ abstract final class EquipmentActions {
       category: 'lighting',
     );
     if (validation != null) return validation;
-    if (onHour < 0 || onHour > 23 || offHour < 0 || offHour > 23 ||
+    if (onHour < 0 ||
+        onHour > 23 ||
+        offHour < 0 ||
+        offHour > 23 ||
         onHour == offHour) {
       return ActionSupport.rejected(state, ActionFailure.invalidAmount);
     }
