@@ -153,7 +153,7 @@ void main() {
 
       expect(simulated, const Duration(hours: 3));
       expect(result.summary.simulatedTime, const Duration(hours: 3));
-      expect(result.state.time['activeBoost'], isNull);
+      expect(result.state.time.activeBoost, isNull);
       expect(events.whereType<BoostExpired>(), hasLength(1));
     },
   );

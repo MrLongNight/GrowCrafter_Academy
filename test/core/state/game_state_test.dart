@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/core/state/save_migrator.dart';
+import 'package:growcrafter_academy/core/time/time_controller.dart';
 
 void main() {
   group('GameState', () {
@@ -17,17 +18,17 @@ void main() {
       expect(state.schemaVersion, SaveMigrator.currentVersion);
       expect(state.createdAtUtc, DateTime.utc(2026, 12, 7, 10));
       expect(state.lastSeenUtc, state.createdAtUtc);
-      expect(state.settings['language'], 'de');
-      expect(state.settings['examsEnabled'], isTrue);
-      expect(state.settings.containsKey('permanentSpeedFactor'), isFalse);
-      expect(state.time['permanentFactor'], 'x2');
-      expect(state.time['activeBoost'], isNull);
+      expect(state.settings.language, 'de');
+      expect(state.settings.examsEnabled, isTrue);
+      expect(state.settings.toJson().containsKey('permanentSpeedFactor'), isFalse);
+      expect(state.time.permanentFactor, SpeedFactor.x2);
+      expect(state.time.activeBoost, isNull);
       expect(state.sim['nowUtc'], state.createdAtUtc.toIso8601String());
       expect(state.sim['accumulatorMicros'], 0);
-      expect(state.wallet['coins'], 500);
-      expect(state.time['permanentFactor'], 'x2');
+      expect(state.wallet.coins, 500);
+      expect(state.time.permanentFactor, SpeedFactor.x2);
       expect(state.sim['nowUtc'], state.lastSeenUtc.toIso8601String());
-      expect(state.room['plantSlots'], 3);
+      expect(state.room.plantSlots, 3);
       expect(state.progress['xp'], 0);
       expect(state.inventory, isEmpty);
       expect(state.plants, isEmpty);
@@ -91,8 +92,8 @@ void main() {
         rng: SeededRng(2),
       );
 
-      expect(() => state.settings['language'] = 'en', throwsUnsupportedError);
-      final appearance = state.player['appearance']! as Map<String, Object?>;
+      expect(() => state.settings.additionalFields['future'] = true, throwsUnsupportedError);
+      final appearance = state.player.appearance;
       expect(
         () => appearance.addAll(<String, Object?>{'hair': 'long'}),
         throwsUnsupportedError,
@@ -109,7 +110,7 @@ void main() {
       final json = state.toJson();
       (json['settings']! as Map<String, Object?>)['language'] = 'en';
 
-      expect(state.settings['language'], 'de');
+      expect(state.settings.language, 'de');
     });
 
     test('tolerates unknown top-level fields', () {
@@ -150,7 +151,7 @@ void main() {
       expect(migrated['progress'], <String, Object?>{'xp': 0});
       expect(state.schemaVersion, 3);
       expect(state.progress['xp'], 0);
-      expect(state.wallet['coins'], 500);
+      expect(state.wallet.coins, 500);
     });
 
     test('rejects a save created by a newer app version', () {

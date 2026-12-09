@@ -1,0 +1,310 @@
+import 'json_value.dart';
+
+/// Immutable player preferences persisted with the game state.
+final class GameSettings {
+  /// Creates validated settings.
+  GameSettings({
+    required this.language,
+    required this.examsEnabled,
+    this.reminderIntervalHours,
+    Map<String, Object?> additionalFields = const {},
+  }) : additionalFields = freezeJsonObject(additionalFields) {
+    if (language != 'de' && language != 'en') {
+      throw ArgumentError.value(language, 'language');
+    }
+    if (reminderIntervalHours != null && reminderIntervalHours! < 1) {
+      throw ArgumentError.value(reminderIntervalHours, 'reminderIntervalHours');
+    }
+  }
+
+  /// Restores settings from their JSON representation.
+  factory GameSettings.fromJson(Map<String, Object?> json) {
+    final language = json['language'];
+    final examsEnabled = json['examsEnabled'];
+    final rawReminder = json['reminderIntervalHours'];
+    if (language is! String || (language != 'de' && language != 'en')) {
+      throw const FormatException('Invalid settings.language value.');
+    }
+    if (examsEnabled is! bool) {
+      throw const FormatException('Invalid settings.examsEnabled value.');
+    }
+    if (rawReminder != null && rawReminder is! int) {
+      throw const FormatException('Invalid settings.reminderIntervalHours value.');
+    }
+    if (rawReminder is int && rawReminder < 1) {
+      throw const FormatException('Invalid settings.reminderIntervalHours value.');
+    }
+    return GameSettings(
+      language: language,
+      examsEnabled: examsEnabled,
+      reminderIntervalHours: rawReminder as int?,
+      additionalFields: jsonAdditionalFields(
+        json,
+        const {'language', 'examsEnabled', 'reminderIntervalHours'},
+      ),
+    );
+  }
+
+  /// Current application language, restricted to supported locales.
+  final String language;
+
+  /// Whether course exams are enabled.
+  final bool examsEnabled;
+
+  /// Optional player-configured reminder interval in hours.
+  final int? reminderIntervalHours;
+
+  /// Forward-compatible fields not yet modeled by this app version.
+  final Map<String, Object?> additionalFields;
+
+  /// Returns a copy with selected settings changed.
+  GameSettings copyWith({
+    String? language,
+    bool? examsEnabled,
+    int? reminderIntervalHours,
+    bool clearReminderIntervalHours = false,
+    Map<String, Object?>? additionalFields,
+  }) => GameSettings(
+    language: language ?? this.language,
+    examsEnabled: examsEnabled ?? this.examsEnabled,
+    reminderIntervalHours: clearReminderIntervalHours
+        ? null
+        : reminderIntervalHours ?? this.reminderIntervalHours,
+    additionalFields: additionalFields ?? this.additionalFields,
+  );
+
+  /// Serializes settings, retaining unrecognized optional metadata.
+  Map<String, Object?> toJson() => <String, Object?>{
+    ...copyJsonObject(additionalFields),
+    'language': language,
+    'examsEnabled': examsEnabled,
+    'reminderIntervalHours': reminderIntervalHours,
+  };
+}
+
+/// Immutable wallet balance and forward-compatible wallet metadata.
+final class Wallet {
+  /// Creates a wallet with a non-negative coin balance.
+  Wallet({
+    required this.coins,
+    Map<String, Object?> additionalFields = const {},
+  }) : additionalFields = freezeJsonObject(additionalFields) {
+    if (coins < 0) {
+      throw ArgumentError.value(coins, 'coins');
+    }
+  }
+
+  /// Restores a wallet from its JSON representation.
+  factory Wallet.fromJson(Map<String, Object?> json) {
+    final coins = json['coins'];
+    if (coins is! int || coins < 0) {
+      throw const FormatException('Invalid wallet.coins value.');
+    }
+    return Wallet(
+      coins: coins,
+      additionalFields: jsonAdditionalFields(json, const {'coins'}),
+    );
+  }
+
+  /// Current spendable coin balance.
+  final int coins;
+
+  /// Forward-compatible fields not yet modeled by this app version.
+  final Map<String, Object?> additionalFields;
+
+  /// Returns a copy with a changed coin balance.
+  Wallet copyWith({
+    int? coins,
+    Map<String, Object?>? additionalFields,
+  }) => Wallet(
+    coins: coins ?? this.coins,
+    additionalFields: additionalFields ?? this.additionalFields,
+  );
+
+  /// Serializes the wallet while preserving unknown optional metadata.
+  Map<String, Object?> toJson() => <String, Object?>{
+    ...copyJsonObject(additionalFields),
+    'coins': coins,
+  };
+}
+
+/// Immutable player identity and appearance choices stored in the save.
+final class PlayerState {
+  /// Creates a player state.
+  PlayerState({
+    required Map<String, Object?> appearance,
+    required this.jobId,
+    Map<String, Object?> additionalFields = const {},
+  }) : appearance = freezeJsonObject(appearance),
+       additionalFields = freezeJsonObject(additionalFields);
+
+  /// Restores player state from its JSON representation.
+  factory PlayerState.fromJson(Map<String, Object?> json) {
+    final rawJobId = json['jobId'];
+    if (rawJobId != null && rawJobId is! String) {
+      throw const FormatException('Invalid player.jobId value.');
+    }
+    return PlayerState(
+      appearance: readJsonObject(json['appearance'], 'player.appearance'),
+      jobId: rawJobId as String?,
+      additionalFields: jsonAdditionalFields(
+        json,
+        const {'appearance', 'jobId'},
+      ),
+    );
+  }
+
+  /// Character appearance selections.
+  final Map<String, Object?> appearance;
+
+  /// Selected job identifier, or null before a job is chosen.
+  final String? jobId;
+
+  /// Forward-compatible fields not yet modeled by this app version.
+  final Map<String, Object?> additionalFields;
+
+  /// Returns a copy with selected player fields changed.
+  PlayerState copyWith({
+    Map<String, Object?>? appearance,
+    String? jobId,
+    bool clearJobId = false,
+    Map<String, Object?>? additionalFields,
+  }) => PlayerState(
+    appearance: appearance ?? this.appearance,
+    jobId: clearJobId ? null : jobId ?? this.jobId,
+    additionalFields: additionalFields ?? this.additionalFields,
+  );
+
+  /// Serializes the player state.
+  Map<String, Object?> toJson() => <String, Object?>{
+    ...copyJsonObject(additionalFields),
+    'appearance': copyJsonObject(appearance),
+    'jobId': jobId,
+  };
+}
+
+/// Immutable course progress and unlocked shop categories.
+final class UnlockState {
+  /// Creates unlock state.
+  UnlockState({
+    required Map<String, Object?> courseProgress,
+    required List<String> categories,
+    Map<String, Object?> additionalFields = const {},
+  }) : courseProgress = freezeJsonObject(courseProgress),
+       categories = List<String>.unmodifiable(categories),
+       additionalFields = freezeJsonObject(additionalFields);
+
+  /// Restores unlock state from its JSON representation.
+  factory UnlockState.fromJson(Map<String, Object?> json) => UnlockState(
+    courseProgress: readJsonObject(
+      json['courseProgress'],
+      'unlocks.courseProgress',
+    ),
+    categories: readJsonStringArray(
+      json['categories'],
+      'unlocks.categories',
+    ),
+    additionalFields: jsonAdditionalFields(
+      json,
+      const {'courseProgress', 'categories'},
+    ),
+  );
+
+  /// Per-course completion and examination progress.
+  final Map<String, Object?> courseProgress;
+
+  /// Ordered identifiers of unlocked shop categories.
+  final List<String> categories;
+
+  /// Forward-compatible fields not yet modeled by this app version.
+  final Map<String, Object?> additionalFields;
+
+  /// Returns a copy with updated progress or unlocked categories.
+  UnlockState copyWith({
+    Map<String, Object?>? courseProgress,
+    List<String>? categories,
+    Map<String, Object?>? additionalFields,
+  }) => UnlockState(
+    courseProgress: courseProgress ?? this.courseProgress,
+    categories: categories ?? this.categories,
+    additionalFields: additionalFields ?? this.additionalFields,
+  );
+
+  /// Serializes course progress and unlocked categories.
+  Map<String, Object?> toJson() => <String, Object?>{
+    ...copyJsonObject(additionalFields),
+    'courseProgress': copyJsonObject(courseProgress),
+    'categories': categories.toList(),
+  };
+}
+
+/// Immutable tent, equipment and plant-slot configuration.
+final class RoomState {
+  /// Creates a room state with the legal MVP plant-slot limit.
+  RoomState({
+    required this.plantSlots,
+    required this.tent,
+    required Map<String, Object?> equipment,
+    Map<String, Object?> additionalFields = const {},
+  }) : equipment = freezeJsonObject(equipment),
+       additionalFields = freezeJsonObject(additionalFields) {
+    if (plantSlots < 0 || plantSlots > 3) {
+      throw ArgumentError.value(plantSlots, 'plantSlots');
+    }
+  }
+
+  /// Restores room state from its JSON representation.
+  factory RoomState.fromJson(Map<String, Object?> json) {
+    final plantSlots = json['plantSlots'];
+    final rawTent = json['tent'];
+    if (plantSlots is! int || plantSlots < 0 || plantSlots > 3) {
+      throw const FormatException('Invalid room.plantSlots value.');
+    }
+    if (rawTent != null && rawTent is! String) {
+      throw const FormatException('Invalid room.tent value.');
+    }
+    return RoomState(
+      plantSlots: plantSlots,
+      tent: rawTent as String?,
+      equipment: readJsonObject(json['equipment'], 'room.equipment'),
+      additionalFields: jsonAdditionalFields(
+        json,
+        const {'plantSlots', 'tent', 'equipment'},
+      ),
+    );
+  }
+
+  /// Maximum number of plant slots, limited to three in the MVP.
+  final int plantSlots;
+
+  /// Installed tent identifier, if one is owned and placed.
+  final String? tent;
+
+  /// Equipment installation and placement data.
+  final Map<String, Object?> equipment;
+
+  /// Forward-compatible fields not yet modeled by this app version.
+  final Map<String, Object?> additionalFields;
+
+  /// Returns a copy with selected room fields changed.
+  RoomState copyWith({
+    int? plantSlots,
+    String? tent,
+    bool clearTent = false,
+    Map<String, Object?>? equipment,
+    Map<String, Object?>? additionalFields,
+  }) => RoomState(
+    plantSlots: plantSlots ?? this.plantSlots,
+    tent: clearTent ? null : tent ?? this.tent,
+    equipment: equipment ?? this.equipment,
+    additionalFields: additionalFields ?? this.additionalFields,
+  );
+
+  /// Serializes the room configuration.
+  Map<String, Object?> toJson() => <String, Object?>{
+    ...copyJsonObject(additionalFields),
+    'plantSlots': plantSlots,
+    'tent': tent,
+    'equipment': copyJsonObject(equipment),
+  };
+}

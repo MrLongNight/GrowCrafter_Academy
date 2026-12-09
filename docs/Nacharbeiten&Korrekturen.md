@@ -5,10 +5,10 @@
 | Task | Status | Nachweis / Restpunkt |
 |---|---|---|
 | K1 | Implementiert | Arbeitszeit-Kalender, Jobwechsel-Policy und Tests vorhanden; zuletzt durch die grüne Flutter Quality CI geprüft. |
-| K2 | Korrektur committed – CI-Verifikation läuft | Quality-Workflow arbeitet nicht-mutierend: Formatierung wird nur geprüft, automatische `dart fix`-/Commit-Schritte entfallen, Lockfile-Abweichungen werden direkt erkannt. `contents: read`; vollständiger grüner CI-Nachweis für den neuen Commit ausstehend. |
+| K2 | Abgeschlossen | Nicht-mutierender Quality-Workflow ohne `dart fix`-/Auto-Commit-Schritte; Lockfile-Prüfung, Formatierung, Analyse, Tests, Coverage, Asset-Regressionstests und Guardrails in [Quality-Run 573](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48322952491) vollständig grün; [APK-Run 573](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48322952337) ebenfalls erfolgreich. |
 | K3 | Abgeschlossen | Core-Allowlist, Asset-Namensregeln und Negativtests vorhanden; Quality CI inklusive Guardrails grün. PNG-Namen sind korrigiert, QA-Testbilder bleiben nur Quellen. |
-| K4 | Teilweise umgesetzt | Schema v3 und Migration v2→v3 sind implementiert; `GameState` validiert und persistiert `sim`/`time`, `SimClock` kann den JSON-Zustand wiederherstellen, Catch-up speichert den Rest-Akkumulator und entfernt abgelaufene Boosts. GitHub-Actions müssen die aktualisierten Migration-/Chunking-/Catch-up-Tests noch bestätigen. |
-| K5 | Offen | `GameState` verwendet weiterhin JSON-Maps statt dedizierter Domain-Modelle. |
+| K4 | Abgeschlossen | Schema v3, Migration v2→v3, `SimClock.fromState/toState`, Rest-Akkumulator, Boost-Ablauf und Catch-up-Persistenz sind implementiert; Migration-, Chunking- und Catch-up-Tests sind in [Quality-Run 573](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48322952491) grün. |
+| K5 | Implementierung committed – CI-Verifikation läuft | `GameSettings`, `Wallet`, `TimeState`, `PlayerState`, `UnlockState` und `RoomState` sind immutable und validiert; `GameState.copyWith` ersetzt JSON-Roundtrips bei State-Updates. Modell-, Roundtrip-, Migrations- und Coverage-Tests laufen nach Commit. |
 | K6 | Offen | SaveTrigger ist weiterhin Debounce statt Throttle; Speicherfehlerpfad und Schreibwarteschlange müssen korrigiert werden. |
 | K7 | Offen | Catch-up läuft ohne Isolate; Startfaktor ist weiterhin x2 statt x1. |
 | K8 | Offen | Logger-Fehlerzustand wird nicht zurückgesetzt; Schreiben/Flush erfolgt weiterhin zeilenweise. |

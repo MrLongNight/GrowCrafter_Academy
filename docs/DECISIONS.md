@@ -29,6 +29,7 @@
 | D-023 | 2026-12-09 | Ausrichtung – Korrektur der Fehlplanung | Querformat/Landscape als verbindliche Hauptausrichtung | Referenz-Canvas 1920×1080 (16:9); Android-Activity fordert `sensorLandscape` an und die App deklariert `android:appCategory="game"`. UI und Flame-Szenen bleiben bei Tablet-/Foldable-/Fenstergrößen adaptiv. Android-16-Referenz: https://developer.android.com/about/versions/16/behavior-changes-16 und https://developer.android.com/develop/adaptive-apps/guides/app-orientation-aspect-ratio-resizability | fest |
 
 | D-026 | 2026-12-09 | Nicht-mutierender Quality-CI-Workflow | Formatierung und Analyse sind reine Prüfungen; CI schreibt keine Dart-/l10n-Dateien um und erstellt keine automatischen Fix-Commits | `dart format --output=none --set-exit-if-changed .` prüft Formatierung; nach `flutter pub get` muss `pubspec.lock` unverändert bleiben. Der Workflow benötigt nur `contents: read`. | fest |
+| D-027 | 2026-12-09 | Typisierte Savegame-Domänenmodelle | Settings, Wallet, Time, Player, Unlocks und Room werden als immutable Value-Objects mit `fromJson`, `toJson` und `copyWith` modelliert | Unbekannte optionale Felder bleiben für Vorwärtskompatibilität erhalten; flexible Inventar-/Pflanzen-/Ernte-/Journal-Datensätze bleiben bis zu ihren Feature-Schemas JSON-kompatibel. Save-State-Updates im Catch-up erfolgen ohne `toJson`→`fromJson`-Roundtrip. | fest |
 
 ## Open TBD
 

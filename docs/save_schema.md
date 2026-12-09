@@ -13,15 +13,15 @@ unsupported future versions are rejected rather than silently rewritten.
 | `schemaVersion` | integer | Migration version |
 | `createdAtUtc`, `lastSeenUtc` | string | UTC lifecycle timestamps |
 | `sim` | object | `nowUtc` UTC simulation instant and `accumulatorMicros` below one fixed simulation step |
-| `time` | object | `permanentFactor` (`x1` or `x2`) and optional single `activeBoost` |
+| `time` | `TimeState` object | `permanentFactor` (`x1` or `x2`) and optional single `activeBoost` |
 | `time.activeBoost` | object or null | Boost factor and inclusive-start/exclusive-end UTC timestamps |
 | `rng` | object | Complete versioned PCG32 state from `SeededRng` |
-| `settings` | object | Language, exam preference and reminder interval |
-| `player` | object | Appearance and selected job |
-| `wallet` | object | Coin balance |
+| `settings` | `GameSettings` object | Language, exam preference and reminder interval |
+| `player` | `PlayerState` object | Appearance and selected job |
+| `wallet` | `Wallet` object | Coin balance |
 | `inventory` | array | Purchased equipment and consumables |
-| `unlocks` | object | Course progress and unlocked categories |
-| `room` | object | Tent, equipment placement and three plant slots |
+| `unlocks` | `UnlockState` object | Course progress and unlocked categories |
+| `room` | `RoomState` object | Tent, equipment placement and three plant slots |
 | `plants` | array | Plant records |
 | `harvests` | array | Harvest, drying and curing records |
 | `journal` | array | Grow journal records |
@@ -38,10 +38,7 @@ single active boost factor. A boost is serialized with `factor`,
 exclusive. Catch-up uses the saved time settings and clears the active boost
 when its end is reached, while preserving the permanent factor.
 
-Domain sections are JSON-compatible immutable snapshots at this stage. Their
-dedicated domain models are introduced by the corresponding later MVP tasks.
-Unknown optional fields are tolerated during loading. Known fields with invalid
-types, invalid timestamps or an invalid RNG state fail with `FormatException`.
+Settings, player, wallet, unlock, room and time sections are represented in memory by immutable `GameSettings`, `PlayerState`, `Wallet`, `UnlockState`, `RoomState` and `TimeState` models. Each model validates its known fields, offers `copyWith`, and preserves unrecognized optional JSON fields for forward compatibility. Flexible inventory, plant, harvest, journal, progress, RNG and simulation records remain deeply immutable JSON-compatible values until their owning feature tasks define their schemas. Known fields with invalid types, invalid timestamps, invalid balances, unsupported languages or an invalid RNG state fail with `FormatException`.
 
 ## File envelope
 
@@ -66,8 +63,7 @@ validates it before saving.
 
 ## Immutability
 
-The in-memory snapshot deeply freezes maps and lists. `toJson()` returns fresh,
-mutable JSON collections so serialization callers cannot mutate the snapshot.
+The in-memory snapshot and its domain models deeply freeze maps and lists. `copyWith()` creates updated immutable values without serializing and re-parsing the complete save. `toJson()` returns fresh, mutable JSON collections so serialization callers cannot mutate the snapshot.
 
 ## Android Auto Backup
 

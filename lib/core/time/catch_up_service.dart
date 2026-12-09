@@ -1,3 +1,4 @@
+import 'package:growcrafter_academy/core/config/time_config.dart';
 import 'package:growcrafter_academy/core/events/game_event.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/core/time/sim_clock.dart';
@@ -6,7 +7,7 @@ import 'package:growcrafter_academy/core/time/time_controller.dart';
 /// Result produced by one offline simulation chunk.
 final class OfflineSegmentResult {
   /// Creates the outcome for a simulated chunk.
-  const new({
+  const OfflineSegmentResult({
     required this.state,
     this.phaseChanges = 0,
     this.coinsEarned = 0,
@@ -35,7 +36,7 @@ typedef OfflineSegmentSimulator = OfflineSegmentResult Function(
 /// Result of applying offline simulation to a saved game.
 final class CatchUpResult {
   /// Creates a catch-up result.
-  const new({
+  const CatchUpResult({
     required this.state,
     required this.summary,
     required this.events,
@@ -58,19 +59,20 @@ final class CatchUpResult {
 /// Applies elapsed offline time in deterministic, bounded chunks.
 final class CatchUpService {
   /// Creates the catch-up service.
-  const new();
+  const CatchUpService();
 
   /// Maximum real time applied during one offline catch-up.
-  static const maxCatchUp = Duration(days: 60);
+  static const maxCatchUp = maxCatchUpDuration;
 
   /// Maximum real-time size of a single simulation chunk.
-  static const maxChunkRealTime = Duration(hours: 6);
+  static const maxChunkRealTime = maxCatchUpChunkRealTime;
 
   /// Long catch-ups yield cooperatively between groups of chunks.
-  static const cooperativeYieldThreshold = Duration(days: 1);
+  static const cooperativeYieldThreshold =
+      catchUpCooperativeYieldThreshold;
 
   /// Number of chunks processed between cooperative yields.
-  static const yieldEveryChunks = 8;
+  static const yieldEveryChunks = catchUpYieldEveryChunks;
 
   /// Applies elapsed time since [GameState.lastSeenUtc].
   ///
@@ -100,7 +102,7 @@ final class CatchUpService {
     final end = state.lastSeenUtc.add(realDelta);
     final events = <GameEvent>[];
     final simClock = SimClock.fromState(state.sim);
-    var timeSettings = TimeSettings.fromJson(state.time);
+    var timeSettings = state.time;
     final segments = TimeController.segments(
       state.lastSeenUtc,
       end,
@@ -163,11 +165,11 @@ final class CatchUpService {
     }
 
     final lastSeen = requestedDelta.isNegative ? state.lastSeenUtc : now;
-    final updatedJson = currentState.toJson()
-      ..['lastSeenUtc'] = lastSeen.toIso8601String()
-      ..['sim'] = simClock.toState()
-      ..['time'] = timeSettings.toJson();
-    final updatedState = GameState.fromJson(updatedJson);
+    final updatedState = currentState.copyWith(
+      lastSeenUtc: lastSeen,
+      sim: simClock.toState(),
+      time: timeSettings,
+    );
     final summary = OfflineSummary(
       realTime: processedRealTime,
       simulatedTime: simulatedTime,
