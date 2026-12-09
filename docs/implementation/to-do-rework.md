@@ -88,3 +88,17 @@ Alle Zeitquellen über `Clock`. Keine Spielregeln in `lib/app/`.
 ## Abschluss M3
 
 **Prompt:** Aktualisiere CHANGELOG (je Task eine Zeile), prüfe, dass `docs/DECISIONS.md` alle neuen TBD-Werte enthält und dass `main` im letzten Commit grün ist. Melde mir die Commit-SHA, die offenen Punkte und eine kurze Einschätzung, ob das Balancing nach den Szenario-Tests plausibel wirkt. Danach folgt M4.
+
+---
+
+## Umsetzungsstatus 2026-12-09
+
+- M2.5–M3.0: Lifecycle, deterministische Fixed-Step-Engine, Save-Migration und State-Modelle umgesetzt.
+- M3.1–M3.6: Genetik, Phänotypen, Keimung, Klima, Pflanzenphysiologie, Gesundheitsregeln, Spieleraktionen, CanG-Grenzen und Diagnose-API implementiert.
+- M3.7: Reproduzierbarer 200-Seed-Balancing-Harness, Mini-Test und separates manuelles GitHub-Actions-Workflow angelegt.
+- Savegame-Schema ist inzwischen v6; eingefrorene v3-, v4- und v5-Fixtures decken die Migrationen ab.
+- Die Implementierung gilt erst nach grünen Flutter-Quality-, Android-Build- und Backup/Restore-Runs als validiert.
+- Der vollständige 200-Seed-Report ist noch nicht erzeugt. Dazu muss der Workflow „Simulation Balance Report“ manuell über GitHub Actions gestartet und der Report-Artefakt geprüft werden.
+- Klimaparameter und Pflanzen-Balancing bleiben bis zur Review des Reports und eines Playtests ausdrücklich TBD.
+
+Detaillierter Status: [M3-simulation-status.md](../M3-simulation-status.md).
