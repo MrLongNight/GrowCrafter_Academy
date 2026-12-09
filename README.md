@@ -23,4 +23,4 @@ ohne Server, Account oder Tracking im MVP.
 
 ## Qualitätsprüfung
 
-GitHub Actions führen nach jedem Push auf `main` automatisch die verbindlichen Prüfungen aus: Abhängigkeiten installieren, Lokalisierungen generieren, Dart-Formatierung, strenge Flutter-Analyse, Unit-/Widget-Tests mit Coverage, Core-Coverage-Gate, Projekt-Guardrails und Android-APK-Build. Maßgeblich ist ein vollständig grüner Run. Eine lokale Flutter-/Dart-Installation ist optional und kein Bestandteil des Entwicklungs-DoD.
+GitHub Actions führen nach jedem Push auf `main` automatisch die verbindlichen Prüfungen aus: Abhängigkeiten installieren, Lokalisierungen generieren, Dart-Formatierung, strenge Flutter-Analyse, Unit-/Widget-Tests mit Coverage, Core-Coverage-Gate, Projekt-Guardrails und Android-APK-Build. Maßgeblich ist ein vollständig grüner Run. Eine lokale Flutter-/Dart-/Android-SDK-Installation wird nicht vorausgesetzt oder angefordert; manuelle Spieltests verwenden das von GitHub Actions erzeugte APK-Artefakt.

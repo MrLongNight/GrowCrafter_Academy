@@ -27,7 +27,7 @@ Bei Widerspruch zwischen Task und diesen Dokumenten: **STOPP und konkrete Frage 
 - Keine Task-, Feature- oder Release-Branches anlegen. Keine Pull Requests erstellen oder verwenden.
 - Änderungen in kleinen, nachvollziehbaren Commits direkt auf `main` speichern und pushen. Commit-Message: `[<Phase>] <TaskID>: <kurz was>` (z. B. `[M3] M3.2: Klimamodell Zelt`).
 - Vor Änderungen den aktuellen `main`-Stand synchronisieren und den Arbeitsbaum prüfen. Keine fremden oder nicht zugehörigen Änderungen überschreiben.
-- GitHub Actions ist die verbindliche Qualitäts- und Build-Umgebung. Eine lokale Flutter-/Dart-Toolchain ist optional und keine Voraussetzung.
+- GitHub Actions ist die einzige unterstützte Entwicklungs-, Test-, Qualitäts- und Build-Umgebung. Eine lokale Flutter-/Dart-/Android-SDK-Installation wird nicht vorausgesetzt oder angefordert; lokale Läufe gelten nicht als Prüfungsnachweis.
 - Nach jedem Task direkt auf `main` committen und pushen, anschließend alle relevanten GitHub-Actions kontrollieren. Bei Fehlern die Ursache in den Run-Logs ermitteln, direkt auf `main` korrigieren und die neuen Runs vollständig grün verifizieren.
 - Niemals `main` per Force-Push überschreiben oder Commit-Historie umschreiben. Bei Konflikten oder unklaren Änderungen stoppen und Rückfrage stellen.
 
@@ -61,7 +61,7 @@ Bei Widerspruch zwischen Task und diesen Dokumenten: **STOPP und konkrete Frage 
 1. **G1 Core ist reines Dart.** `lib/core/` importiert weder `flutter`, `flame`, `dart:ui` noch `dart:io`.
 2. **G2 UI ist nur Darstellung.** `lib/ui/` und `lib/game/` enthalten keine Spielregeln.
 3. **G3 Tests:** Jedes öffentliche Verhalten in `lib/core/` hat Unit-Tests in `test/core/` (gespiegelte Ordnerstruktur).
-4. **G4 CI-Qualität:** Nach jedem Task müssen die GitHub Actions auf `main` Formatierung, `flutter analyze --fatal-infos`, `flutter test`, das Core-Coverage-Gate und `dart run tool/check.dart` erfolgreich abschließen. Lokale Ausführung ist optional.
+4. **G4 CI-Qualität:** Nach jedem Task müssen die GitHub Actions auf `main` Formatierung, `flutter analyze --fatal-infos`, `flutter test`, das Core-Coverage-Gate und `dart run tool/check.dart` erfolgreich abschließen. Nur diese Runs gelten als verbindlicher Prüfungsnachweis; lokale Flutter-/Dart-/Android-SDK-Ausführung ist nicht Bestandteil des Workflows.
 5. **G5 Dependencies:** Keine neue ohne Begründung in `docs/DECISIONS.md` (Zweck, Lizenz, Wartung, Größe, Datenschutz). Versionen pinnen.
 6. **G6 Wortwahl:** Keine Bezeichner (Klassen, Funktionen, Variablen, Dateien, Asset-IDs, Package-Name) mit Verkaufs-/Dealer-Vokabular, siehe docs/COMPLIANCE.md §5. Es gibt nur `disposeSurplus()` (legal) und, hinter Feature-Flag, `giveAwaySurplus()`.
 7. **G7 Coins:** ausschließlich für Shop-Käufe (Equipment, Verbrauchsmaterial, Samen, Stecklinge) und gesetzliche Abzüge (Bußgeld, Anwaltskosten). Nie für Zeit-Boosts, XP, Kurs-Freischaltungen oder Prüfungen.
@@ -170,7 +170,7 @@ Abhängigkeitsrichtung: `ui/game/app → data → core`. Nie umgekehrt.
 3. Bei Unklarheit **eine** konkrete Frage stellen (mit Vorschlag), sonst weiter.
 4. Test zuerst oder parallel schreiben, dann implementieren.
 5. Fehlende Assets: Platzhalter-PNG nach Namensschema verwenden und im Commit vermerken (siehe docs/ASSETS.md §8).
-6. Änderungen in logisch abgeschlossenen Commits direkt auf `main` pushen. Jede Commit-Message folgt `[<Phase>] <TaskID>: <kurze Beschreibung>`; Korrektur-Tasks verwenden `[K] Kx: …`, Asset-/Audio-Tasks `[A] A1.x: …`, reine Dokumentations-Tasks `[D] Dx: …`. Lokale Flutter-/Dart-Prüfungen sind nicht Teil des DoD.
+6. Änderungen in logisch abgeschlossenen Commits direkt auf `main` pushen. Jede Commit-Message folgt `[<Phase>] <TaskID>: <kurze Beschreibung>`; Korrektur-Tasks verwenden `[K] Kx: …`, Asset-/Audio-Tasks `[A] A1.x: …`, reine Dokumentations-Tasks `[D] Dx: …`. Lokale Flutter-/Dart-/Android-SDK-Prüfungen sind weder vorgesehen noch Teil des DoD; automatisierte Prüfungen laufen ausschließlich über GitHub Actions.
 7. GitHub Actions auf `main` nach jedem Task prüfen. Workflows niemals temporär verändern oder zur Umgehung von Fehlern deaktivieren; Änderungen an Workflows sind ein eigener Task mit Begründung in `docs/DECISIONS.md`.
 8. Bei CI-Fehlern Ursache ermitteln, im zuständigen Task korrigieren und erneut verifizieren. Keine fehlerhaften Ergebnisse als fertig melden.
 9. Definition of Done prüfen und den verifizierten Commit dokumentieren.

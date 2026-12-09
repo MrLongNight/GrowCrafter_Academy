@@ -2,13 +2,13 @@
 
 Stand 09.12.2026 · Phasen M0–M11 · jeder Task ist ein fertiger Prompt für den Coding-Agent.
 
-**Umsetzungsstand auf `main` (09.12.2026):** M0 (Projektstruktur, CI, Guardrails, DE/EN-Lokalisierung, Logging und Projektdokumentation) ist umgesetzt. M1.1–M1.6 (Zeitquelle, RNG, GameState v2, SaveRepository, Android-Backup-Regeln/Export und GameEvents) sind im Code angelegt; K4–K9 enthalten jedoch noch verbindliche Nacharbeiten am Save-Schema, den Domänenmodellen, SaveTrigger, Catch-up, Logger und Coverage-Gate. M2.1–M2.4 (SimClock, Speed/Boost, Catch-up und Arbeitszeit-Kalender) sind vorhanden; M2.5 ist offen. M3–M7 sind noch nicht als abgeschlossene Implementierungsphasen nachgewiesen. M8/M9 (App-Shell, Screens und Flame-Szenen) sind noch nicht umgesetzt; Landscape 1920×1080 ist die verbindliche Zielausrichtung. Der Asset-Stand beträgt 100 Runtime-PNGs von ca. 140 (71,4 %), 71 Quell-/Master-PNGs und 113 Manifest-Einträge; alle 113 referenzierten Dateien liegen im Repo, alle Assets bleiben bis zur Sichtprüfung `draft`. Der letzte Asset-Import-Workflow (Run 48235328321) war erfolgreich und erzeugte den Import-Commit a361b28. Quality CI und Android-APK-Build sind auf dem Eltern-Commit 332ed6a erfolgreich; der automatisch erzeugte Folgecommit a361b28 hatte zunächst keine eigenen Quality-/APK-Runs. CI-Nachweise sind immer SHA-gebunden und dürfen nicht von einem anderen Commit übernommen werden.
+**Umsetzungsstand auf `main` (09.12.2026):** M0 (Projektstruktur, CI, Guardrails, DE/EN-Lokalisierung, Logging und Projektdokumentation) ist umgesetzt. M1.1–M1.6 (Zeitquelle, RNG, GameState v2, SaveRepository, Android-Backup-Regeln/Export und GameEvents) sind im Code angelegt; K4–K9 enthalten jedoch noch verbindliche Nacharbeiten am Save-Schema, den Domänenmodellen, SaveTrigger, Catch-up, Logger und Coverage-Gate. M2.1–M2.4 (SimClock, Speed/Boost, Catch-up und Arbeitszeit-Kalender) sind vorhanden; M2.5 ist offen. M3–M7 sind noch nicht als abgeschlossene Implementierungsphasen nachgewiesen. M8/M9 (App-Shell, Screens und Flame-Szenen) sind noch nicht umgesetzt; Landscape 1920×1080 ist die verbindliche Zielausrichtung. Der Asset-Stand beträgt 100 Runtime-PNGs von ca. 140 (71,4 %), 71 Quell-/Master-PNGs und 113 Manifest-Einträge; alle 113 referenzierten Dateien liegen im Repo, alle Assets bleiben bis zur Sichtprüfung `draft`. Der letzte Asset-Import-Workflow ([Run 48265823948](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48265823948)) war erfolgreich und erzeugte den Import-Commit [02d19ec](https://github.com/MrLongNight/GrowCrafter_Academy/commit/02d19ec30c75a9eb005cc28e2c8a173c2ca2bca7); dabei wurden sechs Shop-Kategorie-PNGs neu geschrieben. CI-Nachweise sind SHA-gebunden; maßgeblich sind die Runs auf dem aktuellen `main`-Stand.
 
 ## So benutzt du diese Datei
 
 1. Reihenfolge einhalten (Abhängigkeiten stehen bei jeder Phase).
 2. Prompt-Text eines Tasks 1:1 an den Agent geben. **Zusätzlich gilt immer**: Pflichtlektüre aus `agents.md` §2, Goldene Regeln, Definition of Done (agents.md §9) und der verbindliche Git-Workflow aus `agents.md` §2.1: ausschließlich direkt auf `main` arbeiten, committen und pushen; keine Branches und keine Pull Requests.
-3. Nach jeder Phase kurz selbst spielen/prüfen („Phasen-Check“ am Ende).
+3. Automatisierte Tests und Builds laufen ausschließlich über GitHub Actions. Der manuelle Phasen-Check erfolgt mit dem von GitHub Actions erzeugten APK-Artefakt auf einem Android-Testgerät; lokale Flutter-/Dart-/Android-SDK-Kommandos sind nicht vorgesehen.
 4. Bei Rückfragen des Agents: Antwort in `DECISIONS.md` festhalten lassen.
 
 **MVP-Ziel:** Indoor-Basics-Kurs (7 Teile + Abschlussprüfung) abschließbar, ein vollständiger Grow (Keimung bis Curing) durchspielbar, Überschuss legal entsorgbar, Speichern/Laden/Offline funktioniert.
@@ -19,7 +19,7 @@ Stand 09.12.2026 · Phasen M0–M11 · jeder Task ist ein fertiger Prompt für d
 
 ### M0.1 Flutter-Projekt und Ordnerstruktur
 **Prompt:** Lege ein neues Flutter-Projekt (Android-first, Arbeitstitel „GrowCrafter Academy“, Android-Package `com.mrlongnight.growcrafteracademy`) an. Erzeuge die Ordnerstruktur aus agents.md §6 (`lib/core|data|game|ui|app|l10n`, `assets/images|content|data|audio`, `test/` gespiegelt, `tool/`, `docs/`). Füge in `pubspec.yaml` nur `flutter_riverpod`, `flame`, `logging`, `path_provider`, `meta`, `collection` hinzu und begründe jede Dependency in `DECISIONS.md`. Setze Android `minSdk`/`targetSdk` gemäß aktuellen Google-Play-Anforderungen (prüfen!) und hinterlege die Begründung. App im Querformat (Landscape), Referenz-Canvas 1920×1080 gemäß D-023. Starte mit einem leeren Home-Screen.
-**Fertig wenn:** App startet auf Android-Emulator, `flutter analyze` und `flutter test` laufen grün, DECISIONS.md enthält D-001 (Stack) und D-002 (Android-Package festgelegt).
+**Fertig wenn:** GitHub Actions bauen das APK und führen `flutter analyze` sowie `flutter test` erfolgreich aus; das APK-Artefakt startet auf einem Android-Testgerät oder Emulator. DECISIONS.md enthält D-001 (Stack) und D-002 (Android-Package festgelegt).
 
 ### M0.2 Lints, Formatierung, CI
 **Prompt:** Aktiviere `very_good_analysis` (oder `flutter_lints` + strenge Zusatzregeln, begründen). Richte GitHub Actions ein: `dart format --set-exit-if-changed`, `flutter analyze`, `flutter test --coverage`, Coverage-Gate für `lib/core/` ≥ 90 %, `dart run tool/check.dart`. Füge `CHANGELOG.md` und eine Task-Checkliste für direkte Commits auf `main` hinzu. Es werden keine PR-Templates oder PR-Workflows verwendet.
@@ -41,7 +41,7 @@ Stand 09.12.2026 · Phasen M0–M11 · jeder Task ist ein fertiger Prompt für d
 **Prompt:** Erzeuge `DECISIONS.md` (Format aus agents.md §7), `docs/legal_status.md` (Stand-Datum, Änderungsprotokoll, leere Tabelle „CanG-Regeländerungen“), `docs/licenses.md`, `docs/content_review/README.md` (Review-Prozess aus M6.1). Trage die TBD-Defaults aus agents.md §11 ein.
 **Fertig wenn:** Alle Dateien vorhanden und verlinkt.
 
-**Phasen-Check M0:** Repo klonen → `flutter run` → CI grün → Guardrail schlägt bei Fehlern an.
+**Phasen-Check M0:** GitHub Actions: Quality Checks und APK-Build grün → APK-Artefakt auf Android-Testgerät installieren und starten → Guardrail-Negativtest schlägt in CI erwartungsgemäß fehl.
 
 ---
 
@@ -65,7 +65,7 @@ Stand 09.12.2026 · Phasen M0–M11 · jeder Task ist ein fertiger Prompt für d
 
 ### M1.5 Android Auto Backup und Export/Import
 **Prompt:** Konfiguriere in `AndroidManifest.xml` und `res/xml/`: `android:allowBackup="true"`, `android:dataExtractionRules` (Android 12+) und `android:fullBackupContent` (Android ≤ 11), die Spielstand und Logs einschließen sowie Cache und temporäre Dateien ausschließen. Teste mit `adb shell bmgr` laut Android-Doku und beschreibe die Schritte in `docs/backup_test.md`. Nach Restore: Plausibilitätsprüfung der Zeitstempel (Zukunftsdatum, Zeitzonenwechsel, Gerätewechsel) und Hinweis-Event. Beachte 25-MB-Limit (Savegame bleibt weit darunter, Test).
-**Fertig wenn:** Dokumentiertes Backup-/Restore-Verfahren funktioniert auf Emulator; Savegame-Größe wird im Log ausgegeben.
+**Fertig wenn:** Ein GitHub-Actions-Android-Emulator-Job weist das dokumentierte Backup-/Restore-Verfahren erfolgreich nach; die Savegame-Größe wird im Log ausgegeben. Bis dieser CI-Job existiert und grün ist, bleibt der reale Restore-Test offen.
 
 ### M1.6 GameEvent-System
 **Prompt:** Definiere `sealed class GameEvent` in `lib/core/events/` (Message-Key + typisierte Parameter, Schweregrad, optional `learnLinkId`). Beispiele: `PlantStageChanged`, `PlantDied(cause)`, `HarvestReady`, `SaveRecovered`, `OfflineSummary`, `SurplusDisposed`. Die UI mappt Event → ARB-Key. Keine Strings im Core.
@@ -356,7 +356,7 @@ Stand 09.12.2026 · Phasen M0–M11 · jeder Task ist ein fertiger Prompt für d
 
 ### M11.1 Integrationstest Erfolgskriterium
 **Prompt:** `integration_test`: Neustart → Altersabfrage → Kursteil 1–7 (mit Prüfungen, im Test Fragen deterministisch) → Abschlussprüfung → Kauf Basis-Setup → Samen pflanzen → (Debug-Zeitvorlauf) Wachstum → Ernte → Trocknung → Curing → Report → Überschuss entsorgen → Spielstand speichern/laden. Ein zweiter Test deckt den Todes-Pfad und Auswertung ab.
-**Fertig wenn:** Beide Tests grün auf Emulator.
+**Fertig wenn:** Beide Integrationstests laufen in einem GitHub-Actions-Android-Emulator-Job grün; lokale Emulator-/SDK-Ausführung ist kein Prüfungsnachweis.
 
 ### M11.2 Performance und Stabilität
 **Prompt:** Profil auf Mittelklasse-Gerät: Frame-Zeiten, Speicher, Start-Zeit, Offline-Nachholen 30 Tage, Savegame-Größe. Behebe Engpässe, dokumentiere Ergebnisse in `docs/perf.md`. Teste Lebenszyklus (Kill, Rotation gesperrt, Low-Memory).

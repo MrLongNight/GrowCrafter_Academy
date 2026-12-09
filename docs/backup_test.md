@@ -1,5 +1,8 @@
 # Android Auto Backup – Testprotokoll
 
+> **Ausführungsregel:** Die folgenden `adb`-Schritte sind ausschließlich als Testablauf für einen dedizierten Android-Emulator-Job in GitHub Actions gedacht. Keine lokale ADB-, Android-SDK- oder Flutter-Installation einrichten oder voraussetzen. Ein solcher Emulator-Job ist aktuell noch nicht Bestandteil der Workflows; bis er in GitHub Actions erfolgreich gelaufen ist, bleibt der reale Cloud-Backup-/Restore-Test offen.
+
+
 Package: `com.mrlongnight.growcrafteracademy`
 
 ## Backup scope

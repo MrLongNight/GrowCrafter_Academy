@@ -5,7 +5,7 @@
 | Task | Status | Nachweis / Restpunkt |
 |---|---|---|
 | K1 | Implementiert | Arbeitszeit-Kalender, Jobwechsel-Policy und Tests vorhanden; zuletzt durch die grüne Flutter Quality CI geprüft. |
-| K2 | Abgeschlossen | GitHub Actions sind die einzige verbindliche Qualitäts- und Build-Umgebung; lokale Flutter-/Dart-Toolchain ist optional. |
+| K2 | Abgeschlossen | GitHub Actions sind die einzige Entwicklungs-, Test-, Qualitäts- und Build-Umgebung; lokale Flutter-/Dart-/Android-SDK-Installationen sind nicht Bestandteil des Ablaufs. |
 | K3 | Abgeschlossen | Core-Allowlist, Asset-Namensregeln und Negativtests vorhanden; Quality CI inklusive Guardrails grün. PNG-Namen sind korrigiert, QA-Testbilder bleiben nur Quellen. |
 | K4 | Offen | Spielstand bleibt Schema v2; Simulationszeit und Boost-Zustand fehlen im Save. |
 | K5 | Offen | `GameState` verwendet weiterhin JSON-Maps statt dedizierter Domain-Modelle. |
@@ -13,7 +13,7 @@
 | K7 | Offen | Catch-up läuft ohne Isolate; Startfaktor ist weiterhin x2 statt x1. |
 | K8 | Offen | Logger-Fehlerzustand wird nicht zurückgesetzt; Schreiben/Flush erfolgt weiterhin zeilenweise. |
 | K9 | Offen | Coverage-Gate zählt nicht importierte Core-Dateien nicht zuverlässig als 0 %. |
-| K10 | Teilweise umgesetzt | D-023 Landscape 1920×1080, `sensorLandscape`/Game-Kategorie, Save+Log-Backups, temporäre Datei ausgeschlossen, QA-Quelle aus Runtime entfernt, Asset-Namen normiert und Asset-Import-Run 48235328321 erfolgreich (Ergebnis-Commit a361b28). Dependency-Abgleich ist mit D-025 erledigt. Offen bleiben realer Auto-Backup-Restore-Test und Layoutprüfung auf Tablet/Foldable. |
+| K10 | Teilweise umgesetzt | D-023 Landscape 1920×1080, `sensorLandscape`/Game-Kategorie, Save+Log-Backups, temporäre Datei ausgeschlossen, QA-Quelle aus Runtime entfernt, Asset-Namen normiert und Asset-Import-Run 48265823948 (Ergebnis-Commit 02d19ec) erfolgreich (Ergebnis-Commit a361b28). Dependency-Abgleich ist mit D-025 erledigt. Offen bleiben ein automatisierter Auto-Backup-Restore-Test in einem GitHub-Actions-Android-Emulator-Job und die Layoutprüfung auf Tablet/Foldable. |
 | K11 | Offen | Lizenznachweise und `licenseVerified`-Feld fehlen weiterhin; alle Asset-Einträge bleiben bis zur visuellen und rechtlichen Freigabe auf `draft`. |
 | K12 | Blockiert | Erst nach K1–K11 und vollständig grüner CI freigeben. |
 
@@ -26,7 +26,7 @@ Reihenfolge einhalten. Jeder Prompt gilt zusätzlich zu agents.md (Pflichtlektü
 **Fertig wenn:** GitHub Actions auf `main` mit `flutter analyze --fatal-infos`, `flutter test` und `dart run tool/check.dart` grün.
 
 ## K2 – Arbeitsweise: GitHub-CI-only, Commit-Schema
-**Prompt:** Die verbindliche Qualitäts- und Build-Prüfung läuft ausschließlich über GitHub Actions auf `main`. Eine lokale Flutter-/Dart-Toolchain ist optional und darf keinen Task blockieren. (1) Nach jedem logischen Task direkt auf `main` committen und pushen. (2) GitHub Actions müssen Formatierung, `flutter analyze --fatal-infos`, `flutter test --coverage`, Coverage-Gate, Asset-Pipeline-Tests, `dart run tool/check.dart` und – bei Android-Änderungen – den APK-Build ausführen. (3) Fehlgeschlagene Runs anhand ihrer Job-Logs diagnostizieren, den zuständigen Fehler direkt auf `main` beheben und neue Runs vollständig grün verifizieren. CI nicht als Formatter missbrauchen und keine Formatänderungen blind übernehmen. (4) Workflows niemals temporär verändern oder zur Umgehung von Fehlern deaktivieren; Workflow-Änderungen bleiben ein eigener Task mit Begründung in `DECISIONS.md`. (5) Jede Änderung folgt dem Commit-Schema `[Phase] TaskID:`; keine Task-Arbeit außerhalb der Plan-Reihenfolge ohne Freigabe.
+**Prompt:** Entwicklung, Formatierung, Analyse, Tests und APK-Build laufen ausschließlich über GitHub Actions auf `main`. Es wird keine lokale Flutter-/Dart-/Android-SDK-Toolchain eingerichtet oder vorausgesetzt; lokale Läufe gelten nicht als Prüfungsnachweis. Manuelle Spieltests erfolgen mit dem von Actions erzeugten APK-Artefakt. (1) Nach jedem logischen Task direkt auf `main` committen und pushen. (2) GitHub Actions müssen Formatierung, `flutter analyze --fatal-infos`, `flutter test --coverage`, Coverage-Gate, Asset-Pipeline-Tests, `dart run tool/check.dart` und – bei Android-Änderungen – den APK-Build ausführen. (3) Fehlgeschlagene Runs anhand ihrer Job-Logs diagnostizieren, den zuständigen Fehler direkt auf `main` beheben und neue Runs vollständig grün verifizieren. CI nicht als Formatter missbrauchen und keine Formatänderungen blind übernehmen. (4) Workflows niemals temporär verändern oder zur Umgehung von Fehlern deaktivieren; Workflow-Änderungen bleiben ein eigener Task mit Begründung in `DECISIONS.md`. (5) Jede Änderung folgt dem Commit-Schema `[Phase] TaskID:`; keine Task-Arbeit außerhalb der Plan-Reihenfolge ohne Freigabe.
 **Fertig wenn:** agents.md, README und diese Korrekturliste GitHub-CI-only festlegen; der aktuelle Main-Commit besteht sämtliche relevanten GitHub Actions.
 
 ## K3 – Guardrails verschärfen (`tool/check.dart`)
