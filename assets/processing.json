@@ -326,7 +326,8 @@
         "chroma_tolerance": 0.02,
         "edge_tolerance": 0.22,
         "min_brightness": 35
-      }
+      },
+      "cell_inset": 28
     }
   ]
 }
