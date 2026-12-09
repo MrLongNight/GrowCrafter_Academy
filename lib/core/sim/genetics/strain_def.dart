@@ -108,7 +108,7 @@ final class StrainDef {
     final profile = <String, double>{};
     for (final entry in profileValue.entries) {
       if (entry.key is! String ||
-          entry.key.isEmpty ||
+          (entry.key as String).isEmpty ||
           entry.value is! num ||
           !(entry.value as num).toDouble().isFinite ||
           (entry.value as num) < 0) {
