@@ -6,37 +6,65 @@ enum ActionStatus { success, duplicate, rejected }
 
 /// Stable failure reasons returned by the simulation core.
 enum ActionFailure {
+  /// Stable identifier for invalid action id.
   invalidActionId,
+  /// Stable identifier for player at work.
   playerAtWork,
+  /// Stable identifier for job schedule unavailable.
   jobScheduleUnavailable,
+  /// Stable identifier for equipment missing.
   equipmentMissing,
+  /// Stable identifier for category locked.
   categoryLocked,
+  /// Stable identifier for invalid amount.
   invalidAmount,
+  /// Stable identifier for plant not found.
   plantNotFound,
+  /// Stable identifier for plant not ready.
   plantNotReady,
+  /// Stable identifier for plant not dead.
   plantNotDead,
+  /// Stable identifier for plant limit reached.
   plantLimitReached,
+  /// Stable identifier for slot unavailable.
   slotUnavailable,
+  /// Stable identifier for strain not approved.
   strainNotApproved,
+  /// Stable identifier for item unavailable.
   itemUnavailable,
 }
 
 /// Localization keys for player-action feedback.
 enum ActionMessageKey {
+  /// Stable identifier for action succeeded.
   actionSucceeded,
+  /// Stable identifier for action already applied.
   actionAlreadyApplied,
+  /// Stable identifier for action invalid id.
   actionInvalidId,
+  /// Stable identifier for action player at work.
   actionPlayerAtWork,
+  /// Stable identifier for action job schedule unavailable.
   actionJobScheduleUnavailable,
+  /// Stable identifier for action equipment missing.
   actionEquipmentMissing,
+  /// Stable identifier for action category locked.
   actionCategoryLocked,
+  /// Stable identifier for action invalid amount.
   actionInvalidAmount,
+  /// Stable identifier for action plant not found.
   actionPlantNotFound,
+  /// Stable identifier for action plant not ready.
   actionPlantNotReady,
+  /// Stable identifier for action plant not dead.
   actionPlantNotDead,
+  /// Stable identifier for action plant limit reached.
   actionPlantLimitReached,
+  /// Stable identifier for action slot unavailable.
   actionSlotUnavailable,
+  /// Stable identifier for action strain not approved.
   actionStrainNotApproved,
+  /// Stable identifier for action item unavailable.
   actionItemUnavailable,
 }
 
