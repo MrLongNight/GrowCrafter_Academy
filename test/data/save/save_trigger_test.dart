@@ -178,7 +178,7 @@ void main() {
         ..flushMicrotasks();
       expect(writer.snapshots, hasLength(1));
       expect(writer.snapshots.single.toJson(), createState(42).toJson());
-      trigger.dispose();
+      unawaited(trigger.dispose());
       async.flushMicrotasks();
     });
   });
