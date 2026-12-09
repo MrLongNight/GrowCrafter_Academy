@@ -6,10 +6,8 @@ import 'package:growcrafter_academy/core/time/sim_time.dart';
 /// Immutable result of advancing the simulation.
 final class SimulationOutput {
   /// Creates a simulation result.
-  SimulationOutput({
-    required this.state,
-    required List<GameEvent> events,
-  }) : events = List<GameEvent>.unmodifiable(events);
+  SimulationOutput({required this.state, required List<GameEvent> events})
+    : events = List<GameEvent>.unmodifiable(events);
 
   /// Updated game snapshot.
   final GameState state;
@@ -34,10 +32,7 @@ final class SimulationEngine {
     return SimulationOutput(state: nextState, events: const []);
   }
 
-  GameState _step(
-    GameState state,
-    Duration step,
-  ) {
+  GameState _step(GameState state, Duration step) {
     // M3.0 establishes fixed-step progression; domain rules are added later.
     if (step != kSimStep) {
       throw ArgumentError.value(step, 'step');
