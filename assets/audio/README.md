@@ -27,6 +27,7 @@ All ten files are CC0-derived candidates, not yet final mix-approved. OGG Vorbis
 
 - `samples/ui/kenney/`: 5 UI alternatives.
 - `samples/progression/kenney/`: 3 short progression/jingle alternatives.
+- `samples/progression/opengameart/`: 4 coin/rise progression alternatives.
 - `samples/ambience/water/`: 4 water, bubble, splash and loop samples.
 
 Samples remain audition-only. Promote a sample to `sfx/` or `scene-audio/` only after license verification, listening, loudness matching and integration review.
