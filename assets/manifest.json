@@ -1309,11 +1309,16 @@
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxfmq0ar003dlc082rjwsa8l?i=0",
-      "transferStatus": "pending_github_action",
+      "transferStatus": "in_repo",
       "notes": "2x2 master sheet with three filled cells and one empty cell. Used for three individual shop sprites; visual inspection pending.",
       "role": "source_sheet",
       "sourceFile": "assets/source/generated/shop/shop_npc_portraits_master_sheet.png",
-      "processing": "magenta_background_removed_then_split_and_normalized"
+      "processing": "background_removed_then_cropped_and_normalized",
+      "derivedFiles": [
+        "assets/sprites/shop/npc/shop_npc_neutral.png",
+        "assets/sprites/shop/npc/shop_npc_happy.png",
+        "assets/sprites/shop/npc/shop_npc_surprised.png"
+      ]
     },
     {
       "id": "shop_npc_neutral",
@@ -1324,7 +1329,7 @@
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxfmq0ar003dlc082rjwsa8l?i=0",
-      "transferStatus": "pending_github_action",
+      "transferStatus": "in_repo",
       "notes": "Neutral portrait of the same friendly adult woman shopkeeper. Extracted from master sheet; visual approval pending.",
       "role": "sprite",
       "sourceId": "shop_npc_portraits_master_sheet",
@@ -1340,7 +1345,7 @@
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxfmq0ar003dlc082rjwsa8l?i=0",
-      "transferStatus": "pending_github_action",
+      "transferStatus": "in_repo",
       "notes": "Happy portrait of the same friendly adult woman shopkeeper. Extracted from master sheet; visual approval pending.",
       "role": "sprite",
       "sourceId": "shop_npc_portraits_master_sheet",
@@ -1356,7 +1361,7 @@
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxfmq0ar003dlc082rjwsa8l?i=0",
-      "transferStatus": "pending_github_action",
+      "transferStatus": "in_repo",
       "notes": "Surprised portrait of the same friendly adult woman shopkeeper. Extracted from master sheet; visual approval pending.",
       "role": "sprite",
       "sourceId": "shop_npc_portraits_master_sheet",
@@ -1372,11 +1377,16 @@
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxfmqe1g003flc08uacq6jbo?i=0",
-      "transferStatus": "pending_github_action",
+      "transferStatus": "in_repo",
       "notes": "2x2 master sheet with three filled cells and one empty cell. Used for three individual shop sprites; visual inspection pending.",
       "role": "source_sheet",
       "sourceFile": "assets/source/generated/shop/seed_bank_emblems_master_sheet.png",
-      "processing": "magenta_background_removed_then_split_and_normalized"
+      "processing": "background_removed_then_cropped_and_normalized",
+      "derivedFiles": [
+        "assets/sprites/shop/seed_banks/shop_samenbank_01.png",
+        "assets/sprites/shop/seed_banks/shop_samenbank_02.png",
+        "assets/sprites/shop/seed_banks/shop_samenbank_03.png"
+      ]
     },
     {
       "id": "shop_samenbank_01",
@@ -1387,7 +1397,7 @@
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxfmqe1g003flc08uacq6jbo?i=0",
-      "transferStatus": "pending_github_action",
+      "transferStatus": "in_repo",
       "notes": "Fictional seed-bank emblem 01: seed with two leaves in a circle. Extracted from master sheet; visual approval pending.",
       "role": "sprite",
       "sourceId": "seed_bank_emblems_master_sheet",
@@ -1403,7 +1413,7 @@
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxfmqe1g003flc08uacq6jbo?i=0",
-      "transferStatus": "pending_github_action",
+      "transferStatus": "in_repo",
       "notes": "Fictional seed-bank emblem 02: seed constellation over a soil curve. Extracted from master sheet; visual approval pending.",
       "role": "sprite",
       "sourceId": "seed_bank_emblems_master_sheet",
@@ -1419,7 +1429,7 @@
       "source": "game_asset_studio",
       "date": "2026-12-09",
       "sourceUrl": "https://nebulacafe.studio/api/image/cmxfmqe1g003flc08uacq6jbo?i=0",
-      "transferStatus": "pending_github_action",
+      "transferStatus": "in_repo",
       "notes": "Fictional seed-bank emblem 03: sprout integrated into a hexagonal seed. Extracted from master sheet; visual approval pending.",
       "role": "sprite",
       "sourceId": "seed_bank_emblems_master_sheet",
