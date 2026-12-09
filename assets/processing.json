@@ -2026,12 +2026,6 @@
       "id": "pflanze_topf_stoff_gross_perlit_erde",
       "source": "assets/source/generated/pflanzen/topf_stoff_gross_perlit_erde_single_v1.png",
       "mode": "single",
-      "crop_box": [
-        541,
-        541,
-        979,
-        979
-      ],
       "output": "assets/sprites/pflanzen/pflanze_topf_stoff_gross_perlit_erde.png",
       "canvas_size": 512,
       "padding": 20,
@@ -2043,7 +2037,7 @@
           255
         ],
         "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.12,
+        "auto_chroma_tolerance": 0.14,
         "chroma_tolerance": 0.06,
         "edge_tolerance": 0.22,
         "min_brightness": 35,
