@@ -66,5 +66,4 @@ void main() {
 
     expect(state.time.permanentFactor.name, 'x1');
   });
-
 }
