@@ -38,6 +38,16 @@ jobs:
       - name: Generate localizations
         run: flutter gen-l10n
 
+      - name: Diagnostic Dart formatter output (temporary)
+        run: |
+          dart format --output=show \\
+            lib/core/state/game_state_models.dart \\
+            lib/core/state/json_value.dart \\
+            lib/core/time/catch_up_service.dart \\
+            lib/core/time/time_controller.dart \\
+            test/core/state/domain_models_test.dart
+          dart format --output=none --set-exit-if-changed .
+
       - name: Verify Dart formatting
         run: dart format --output=none --set-exit-if-changed .
 
