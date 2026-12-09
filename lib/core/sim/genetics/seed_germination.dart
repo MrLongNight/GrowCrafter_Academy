@@ -1,3 +1,4 @@
+import 'package:growcrafter_academy/core/config/genetics_config.dart';
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 
 /// Deterministic outcome of one seed germination attempt.
@@ -15,30 +16,47 @@ final class GerminationResult {
   final double probability;
 }
 
-/// Seed germination roll with a bounded chance affected by game conditions.
+/// Seed germination roll with temperature and moisture condition effects.
 final class SeedGermination {
-  /// Minimum germination chance before condition bonuses.
-  static const double minimumProbability = 0.85;
-
-  /// Maximum germination chance with ideal game conditions.
-  static const double maximumProbability = 0.95;
-
   /// Resolves a deterministic germination attempt.
   static GerminationResult attempt({
     required SeededRng rng,
-    required double conditionQuality,
+    required double temperatureCelsius,
+    required double moisturePercent,
   }) {
-    if (!conditionQuality.isFinite ||
-        conditionQuality < 0 ||
-        conditionQuality > 1) {
-      throw ArgumentError.value(conditionQuality, 'conditionQuality');
+    if (!temperatureCelsius.isFinite ||
+        temperatureCelsius < -10 ||
+        temperatureCelsius > 60) {
+      throw ArgumentError.value(temperatureCelsius, 'temperatureCelsius');
     }
+    if (!moisturePercent.isFinite ||
+        moisturePercent < 0 ||
+        moisturePercent > 100) {
+      throw ArgumentError.value(moisturePercent, 'moisturePercent');
+    }
+
+    final warmthQuality = _quality(
+      temperatureCelsius,
+      germinationTargetTemperatureCelsius,
+      germinationTemperatureToleranceCelsius,
+    );
+    final moistureQuality = _quality(
+      moisturePercent,
+      germinationTargetMoisturePercent,
+      germinationMoistureTolerancePercent,
+    );
+    final conditionQuality = (warmthQuality + moistureQuality) / 2;
     final probability =
-        minimumProbability +
-        (maximumProbability - minimumProbability) * conditionQuality;
+        minimumGerminationProbability +
+        (maximumGerminationProbability - minimumGerminationProbability) *
+            conditionQuality;
+
     return GerminationResult(
       germinated: rng.chance(probability),
       probability: probability,
     );
   }
 }
+
+double _quality(double value, double target, double tolerance) =>
+    (1 - (value - target).abs() / tolerance).clamp(0, 1).toDouble();
