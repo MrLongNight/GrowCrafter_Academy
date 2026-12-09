@@ -130,8 +130,7 @@ final class TentClimate {
               .clamp(
                 minimumClimateTemperatureCelsius,
                 maximumClimateTemperatureCelsius,
-              )
-              .toDouble(),
+              ),
       relativeHumidityPercent:
           (room.relativeHumidityPercent +
                   humidityLoad * climateTranspirationHumidityGain -
