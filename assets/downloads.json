@@ -271,6 +271,11 @@
       "id": "pflanze_erntereif_gesund",
       "url": "https://nebulacafe.studio/api/image/cmxg4x1540019jt07z3dr87n9?i=0&download=1",
       "path": "assets/source/generated/pflanzen/pflanze_erntereif_gesund_refine_v1.png"
+    },
+    {
+      "id": "char_body_parts_master",
+      "url": "https://nebulacafe.studio/api/image/cmxg86cj40001js08un5s5lo5?i=0&download=1",
+      "path": "assets/source/generated/charakter/char_body_parts_master_sheet_v1.png"
     }
   ],
   "processing": "assets/processing.json"

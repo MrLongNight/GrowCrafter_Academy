@@ -1657,6 +1657,51 @@
           "max_residual_edge_fraction": 0.01
         }
       ]
+    },
+    {
+      "id": "char_body_parts_master",
+      "source": "assets/source/generated/charakter/char_body_parts_master_sheet_v1.png",
+      "mode": "grid",
+      "rows": 4,
+      "columns": 4,
+      "names": [
+        "char_teil_kopf",
+        "char_teil_rumpf",
+        "char_teil_oberarm_links",
+        "char_teil_oberarm_rechts",
+        "char_teil_unterarm_links",
+        "char_teil_unterarm_rechts",
+        "char_teil_hand_links",
+        "char_teil_hand_rechts",
+        "char_teil_oberschenkel_links",
+        "char_teil_oberschenkel_rechts",
+        "char_teil_unterschenkel_links",
+        "char_teil_unterschenkel_rechts",
+        "char_teil_fuss_links",
+        "char_teil_fuss_rechts",
+        null,
+        null
+      ],
+      "output_dir": "assets/sprites/charakter",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "scale_mode": "shared",
+      "cell_inset": 22,
+      "background_removal": {
+        "color": [
+          255,
+          0,
+          255
+        ],
+        "chroma_tolerance": 0.08,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35,
+        "auto_color_from_border": true,
+        "auto_chroma_tolerance": 0.08,
+        "min_removed_fraction": 0.025,
+        "max_residual_edge_fraction": 0.025
+      }
     }
   ]
 }
