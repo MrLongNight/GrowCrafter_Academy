@@ -266,6 +266,11 @@
       "id": "plant_medium_surface_master_v1",
       "url": "https://nebulacafe.studio/api/image/cmxg52obs0003l4086w5e928l?i=0&download=1",
       "path": "assets/source/generated/pflanzen/plant_medium_surface_master_v1.png"
+    },
+    {
+      "id": "pflanze_erntereif_gesund",
+      "url": "https://nebulacafe.studio/api/image/cmxg4x1540019jt07z3dr87n9?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/pflanze_erntereif_gesund_refine_v1.png"
     }
   ],
   "processing": "assets/processing.json"

@@ -1936,6 +1936,20 @@
       "role": "sprite",
       "transferStatus": "in_repo",
       "notes": "Independent compositing layer; verify scale/perspective and alpha before approval."
+    },
+    {
+      "id": "pflanze_erntereif_gesund",
+      "file": "assets/source/generated/pflanzen/pflanze_erntereif_gesund_refine_v1.png",
+      "sourceFile": "assets/source/generated/pflanzen/pflanze_erntereif_gesund_refine_v1.png",
+      "phase": "MVP",
+      "status": "draft",
+      "promptId": "cmxg4x1540019jt07z3dr87n9",
+      "source": "game_asset_studio",
+      "date": "2026-12-09",
+      "sourceUrl": "https://nebulacafe.studio/api/image/cmxg4x1540019jt07z3dr87n9",
+      "role": "sprite",
+      "transferStatus": "pending",
+      "notes": "Harvest-ready edit of the pot-free late-flowering reference: swollen mature colas with cream pistils and restrained amber tips; main/side stems remain visible. Black-key/outline QA pending."
     }
   ],
   "rejected": [

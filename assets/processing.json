@@ -1632,6 +1632,31 @@
           "remove_interior_key": true
         }
       ]
+    },
+    {
+      "id": "pflanze_erntereif_gesund",
+      "source": "assets/source/generated/pflanzen/pflanze_erntereif_gesund_refine_v1.png",
+      "mode": "single",
+      "output": "assets/sprites/pflanzen/pflanze_erntereif_gesund.png",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "min_component_area": 4,
+      "background_removal_layers": [
+        {
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "chroma_tolerance": 0.012,
+          "edge_tolerance": 0.04,
+          "min_brightness": 0,
+          "min_removed_fraction": 0.3,
+          "residual_chroma_tolerance": 0.02,
+          "max_residual_edge_fraction": 0.01
+        }
+      ]
     }
   ]
 }
