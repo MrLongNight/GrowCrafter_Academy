@@ -3,7 +3,7 @@ import 'package:growcrafter_academy/core/time/sim_time.dart';
 /// Deterministic simulation clock driven only by elapsed simulation time.
 final class SimClock {
   /// Creates a simulation clock at [initialSimTime].
-  SimClock({
+  new({
     required DateTime initialSimTime,
     Duration initialAccumulator = Duration.zero,
   }) : _simNow = initialSimTime.toUtc(),
@@ -14,7 +14,7 @@ final class SimClock {
   }
 
   /// Restores a simulation clock from its persistent JSON state.
-  factory SimClock.fromState(Map<String, Object?> state) {
+  factory fromState(Map<String, Object?> state) {
     final rawNow = state['nowUtc'];
     if (rawNow is! String) {
       throw const FormatException('Missing or invalid sim.nowUtc timestamp.');
