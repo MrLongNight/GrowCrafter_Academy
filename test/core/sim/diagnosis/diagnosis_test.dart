@@ -59,7 +59,10 @@ void main() {
     );
     expect(hot.map((finding) => finding.symptom), contains(PlantSymptom.crispyTips));
     expect(hot.map((finding) => finding.symptom), contains(PlantSymptom.curledUp));
-    expect(hot.map((finding) => finding.symptom), contains(PlantSymptom.yellowLowerLeaves), isFalse);
+    expect(
+      hot.map((finding) => finding.symptom),
+      isNot(contains(PlantSymptom.yellowLowerLeaves)),
+    );
 
     final mold = Diagnosis.forPlant(
       plant(stage: PlantStage.flowering),
@@ -82,12 +85,12 @@ void main() {
       ),
     );
 
-    expect(
-      findings.map((finding) => finding.confidence).toList(),
-      orderedEquals(
-        findings.map((finding) => finding.confidence).toList()..sort((a, b) => b.compareTo(a)),
-      ),
-    );
+    for (var index = 1; index < findings.length; index++) {
+      expect(
+        findings[index - 1].confidence,
+        greaterThanOrEqualTo(findings[index].confidence),
+      );
+    }
     expect(() => findings.clear(), throwsUnsupportedError);
   });
 }
