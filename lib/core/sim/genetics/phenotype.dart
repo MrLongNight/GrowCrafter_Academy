@@ -1,3 +1,4 @@
+// Generation and JSON factories are grouped beside the phenotype model.
 // ignore_for_file: sort_constructors_first
 
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
