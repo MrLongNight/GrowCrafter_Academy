@@ -36,11 +36,7 @@ void main() {
     final equipment = EquipmentSetup(
       items: {
         for (final type in equipmentTypes)
-          type: EquipmentItemState(
-            id: type,
-            type: type,
-            tier: 'basic',
-          ),
+          type: EquipmentItemState(id: type, type: type, tier: 'basic'),
       },
     );
     return initial.copyWith(
@@ -83,7 +79,9 @@ void main() {
     expect(legalStatusDate, '2026-12-07');
   });
 
-  test('locked category and missing equipment reject without state changes', () {
+  test(
+    'locked category and missing equipment reject without state changes',
+    () {
     final locked = createState(plants: [plant()]);
     final lockedResult = PlayerActions.water(
       state: locked,
@@ -129,7 +127,9 @@ void main() {
     expect(result.messageKey, ActionMessageKey.actionJobScheduleUnavailable);
   });
 
-  test('fourth living plant is rejected with the legal learning message key', () {
+  test(
+    'fourth living plant is rejected with the legal learning message key',
+    () {
     final state = createState(
       categories: ['genetics'],
       equipmentTypes: ['pot'],
@@ -241,7 +241,9 @@ void main() {
     );
   });
 
-  test('planting consumes a seed and persists phenotype, substrate and slot', () {
+  test(
+    'planting consumes a seed and persists phenotype, substrate and slot',
+    () {
     final state = createState(
       categories: ['genetics'],
       equipmentTypes: ['pot'],
@@ -295,9 +297,23 @@ void main() {
     );
 
     expect(schedule.succeeded, isTrue);
-    expect(schedule.state.room.equipment.items['timer']?.attributes['onHour'], 18);
-    expect(lamp.state.room.equipment.items['ledLamp']?.attributes['distanceCentimeters'], 45);
-    expect(fan.state.room.equipment.items['exhaustFan']?.attributes['speed'], 0.75);
+    expect(
+      schedule.state.room.equipment.items['timer']?.attributes['onHour'],
+      18,
+    );
+    expect(
+      lamp
+          .state
+          .room
+          .equipment
+          .items['ledLamp']
+          ?.attributes['distanceCentimeters'],
+      45,
+    );
+    expect(
+      fan.state.room.equipment.items['exhaustFan']?.attributes['speed'],
+      0.75,
+    );
     expect(state.room.equipment.items['timer']?.attributes, isEmpty);
   });
 
