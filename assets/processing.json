@@ -1555,6 +1555,191 @@
       "padding": 0,
       "trim": false,
       "content_scale": 1
+    },
+    {
+      "id": "umluftventilator_variante_01",
+      "source": "assets/sprites/equipment/umluftventilator/1796838088674.jpg",
+      "mode": "grid",
+      "rows": 2,
+      "columns": 4,
+      "names": [
+        "umluftventilator_variante_01_shop",
+        "umluftventilator_variante_01_ingame_icon",
+        "umluftventilator_variante_01_anim_01",
+        "umluftventilator_variante_01_anim_02",
+        "umluftventilator_variante_01_anim_03",
+        "umluftventilator_variante_01_anim_04",
+        "umluftventilator_variante_01_anim_05",
+        "umluftventilator_variante_01_anim_06"
+      ],
+      "output_dir": "assets/sprites/equipment/umluftventilator",
+      "output_suffix": "_final",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "scale_mode": "shared",
+      "background_removal": {
+        "color": [
+          236,
+          19,
+          145
+        ],
+        "chroma_tolerance": 0.1,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35,
+        "auto_color_from_border": true,
+        "auto_chroma_tolerance": 0.12,
+        "min_removed_fraction": 0.025,
+        "max_residual_edge_fraction": 0.025
+      }
+    },
+    {
+      "id": "umluftventilator_variante_02",
+      "source": "assets/sprites/equipment/umluftventilator/1796838744030.jpg",
+      "mode": "grid",
+      "rows": 2,
+      "columns": 4,
+      "names": [
+        "umluftventilator_variante_02_shop",
+        "umluftventilator_variante_02_ingame_icon",
+        "umluftventilator_variante_02_anim_01",
+        "umluftventilator_variante_02_anim_02",
+        "umluftventilator_variante_02_anim_03",
+        "umluftventilator_variante_02_anim_04",
+        "umluftventilator_variante_02_anim_05",
+        "umluftventilator_variante_02_anim_06"
+      ],
+      "output_dir": "assets/sprites/equipment/umluftventilator",
+      "output_suffix": "_final",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "scale_mode": "shared",
+      "background_removal": {
+        "color": [
+          236,
+          19,
+          145
+        ],
+        "chroma_tolerance": 0.1,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35,
+        "auto_color_from_border": true,
+        "auto_chroma_tolerance": 0.12,
+        "min_removed_fraction": 0.025,
+        "max_residual_edge_fraction": 0.025
+      }
+    },
+    {
+      "id": "umluftventilator_variante_03",
+      "source": "assets/sprites/equipment/umluftventilator/1796838752251.jpg",
+      "mode": "grid",
+      "rows": 2,
+      "columns": 4,
+      "names": [
+        "umluftventilator_variante_03_shop",
+        "umluftventilator_variante_03_ingame_icon",
+        "umluftventilator_variante_03_anim_01",
+        "umluftventilator_variante_03_anim_02",
+        "umluftventilator_variante_03_anim_03",
+        "umluftventilator_variante_03_anim_04",
+        "umluftventilator_variante_03_anim_05",
+        "umluftventilator_variante_03_anim_06"
+      ],
+      "output_dir": "assets/sprites/equipment/umluftventilator",
+      "output_suffix": "_final",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "scale_mode": "shared",
+      "background_removal": {
+        "color": [
+          236,
+          19,
+          145
+        ],
+        "chroma_tolerance": 0.1,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35,
+        "auto_color_from_border": true,
+        "auto_chroma_tolerance": 0.12,
+        "min_removed_fraction": 0.025,
+        "max_residual_edge_fraction": 0.025
+      }
+    },
+    {
+      "id": "umluftventilator_variante_04",
+      "source": "assets/sprites/equipment/umluftventilator/1796838895051.jpg",
+      "mode": "grid",
+      "rows": 2,
+      "columns": 4,
+      "names": [
+        "umluftventilator_variante_04_shop",
+        "umluftventilator_variante_04_ingame_icon",
+        "umluftventilator_variante_04_anim_01",
+        "umluftventilator_variante_04_anim_02",
+        "umluftventilator_variante_04_anim_03",
+        "umluftventilator_variante_04_anim_04",
+        "umluftventilator_variante_04_anim_05",
+        "umluftventilator_variante_04_anim_06"
+      ],
+      "output_dir": "assets/sprites/equipment/umluftventilator",
+      "output_suffix": "_final",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "scale_mode": "shared",
+      "background_removal": {
+        "color": [
+          236,
+          19,
+          145
+        ],
+        "chroma_tolerance": 0.1,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35,
+        "auto_color_from_border": true,
+        "auto_chroma_tolerance": 0.12,
+        "min_removed_fraction": 0.025,
+        "max_residual_edge_fraction": 0.025
+      }
+    },
+    {
+      "id": "umluftventilator_variante_05",
+      "source": "assets/sprites/equipment/umluftventilator/1796839603162.jpg",
+      "mode": "grid",
+      "rows": 2,
+      "columns": 4,
+      "names": [
+        "umluftventilator_variante_05_shop",
+        "umluftventilator_variante_05_ingame_icon",
+        "umluftventilator_variante_05_anim_01",
+        "umluftventilator_variante_05_anim_02",
+        "umluftventilator_variante_05_anim_03",
+        "umluftventilator_variante_05_anim_04",
+        "umluftventilator_variante_05_anim_05",
+        "umluftventilator_variante_05_anim_06"
+      ],
+      "output_dir": "assets/sprites/equipment/umluftventilator",
+      "output_suffix": "_final",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "scale_mode": "shared",
+      "background_removal": {
+        "color": [
+          236,
+          19,
+          145
+        ],
+        "chroma_tolerance": 0.1,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35,
+        "auto_color_from_border": true,
+        "auto_chroma_tolerance": 0.12,
+        "min_removed_fraction": 0.025,
+        "max_residual_edge_fraction": 0.025
+      }
     }
   ]
 }
