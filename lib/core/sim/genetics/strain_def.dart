@@ -75,6 +75,24 @@ final class StrainDef {
   /// Human-readable review rationale for content maintainers.
   final String reviewNote;
 
+  /// Serializes the definition for deterministic isolate configuration.
+  Map<String, Object?> toJson() => {
+    'id': id,
+    'nameKey': nameKey,
+    'type': type.name,
+    'floweringDays': floweringDays,
+    'vegRecommendedDays': vegRecommendedDays,
+    'yieldFactor': yieldFactor,
+    'potencyFactor': potencyFactor,
+    'terpeneProfile': Map<String, double>.from(terpeneProfile),
+    'heightFactor': heightFactor,
+    'stressTolerance': stressTolerance,
+    'moldSusceptibility': moldSusceptibility,
+    'priceTier': priceTier,
+    'status': status.name,
+    'reviewNote': reviewNote,
+  };
+
   /// Parses and validates a catalog record.
   factory StrainDef.fromJson(Map<String, Object?> json) {
     final type = _enumValue(StrainType.values, json['type'], 'type');
