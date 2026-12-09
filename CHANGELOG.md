@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+- [M3] M3.3: Pflanzenmodell um Wurzelgesundheit und Substrat-pH erweitert; deterministische Minuten-Simulation für Wachstum, Ressourcenverbrauch, Stress, Pflegezeit und Phasenwechsel ergänzt.
+
 - [M3] M3.1–M3.2: Sechs fiktive, freigegebene Sorten, deterministische Phänotypen und Keimraten sowie Raum-/Zeltklima mit zentralen Konfigurationswerten und Szenario-Tests ergänzt.
 
 - [M3] M3.0: PlantState, RoomEnvironment und EquipmentSetup typisiert, Savegame-Schema v4 mit v3→v4-Migration ergänzt und SimulationEngine in Offline- sowie Foreground-Fortschritt verdrahtet; Chunking-, Migrations- und Modelltests hinzugefügt.
