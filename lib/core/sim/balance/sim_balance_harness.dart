@@ -145,9 +145,13 @@ _simulate({
 
   const maxMinutes = 150 * 24 * 60;
   for (var minute = 0; minute < maxMinutes; minute++) {
+    final stageStartedAt = plant.careStats['stageStartedAtSeconds'];
+    final stageAge = plant.ageSimSeconds -
+        (stageStartedAt is int ? stageStartedAt : 0);
     final floweringSchedule = strain.type == StrainType.auto
         ? 18.0
-        : plant.ageSimSeconds >= strain.vegRecommendedDays * 86400
+        : plant.stage == PlantStage.vegetative &&
+              stageAge >= strain.vegRecommendedDays * 86400
         ? 12.0
         : 18.0;
     final hour = (plant.ageSimSeconds ~/ 3600) % 24;
