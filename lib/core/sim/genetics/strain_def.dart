@@ -13,7 +13,7 @@ enum StrainReviewStatus { approved, pending, rejected }
 /// Immutable definition for one fictional plant variety.
 final class StrainDef {
   /// Creates a validated strain definition.
-  const StrainDef({
+  StrainDef({
     required this.id,
     required this.nameKey,
     required this.type,
@@ -21,14 +21,14 @@ final class StrainDef {
     required this.vegRecommendedDays,
     required this.yieldFactor,
     required this.potencyFactor,
-    required this.terpeneProfile,
+    required Map<String, double> terpeneProfile,
     required this.heightFactor,
     required this.stressTolerance,
     required this.moldSusceptibility,
     required this.priceTier,
     required this.status,
     required this.reviewNote,
-  });
+  }) : terpeneProfile = Map<String, double>.unmodifiable(terpeneProfile);
 
   /// Stable catalog identifier.
   final String id;
@@ -106,7 +106,7 @@ final class StrainDef {
       ),
       yieldFactor: _positiveNumber(json['yieldFactor'], 'yieldFactor'),
       potencyFactor: _positiveNumber(json['potencyFactor'], 'potencyFactor'),
-      terpeneProfile: Map.unmodifiable(profile),
+      terpeneProfile: profile,
       heightFactor: _positiveNumber(json['heightFactor'], 'heightFactor'),
       stressTolerance: _unitInterval(
         json['stressTolerance'],
