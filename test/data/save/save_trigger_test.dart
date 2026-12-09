@@ -111,8 +111,7 @@ void main() {
         debounceDuration: const Duration(milliseconds: 40),
       )..schedule(createState(30));
 
-      async
-        ..elapse(const Duration(milliseconds: 25));
+      async..elapse(const Duration(milliseconds: 25));
       trigger..schedule(createState(31));
       async
         ..elapse(const Duration(milliseconds: 14))
