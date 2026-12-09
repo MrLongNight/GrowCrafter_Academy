@@ -1515,6 +1515,46 @@
         "remove_interior_key": true
       },
       "content_scale": 1
+    },
+    {
+      "id": "ernte_glas_leer",
+      "source": "assets/source/generated/pflanzen/ernte/ernte_glas_leer_alpha_source.png",
+      "mode": "single",
+      "output": "assets/sprites/pflanzen/ernte_glas_leer_final.png",
+      "canvas_size": 512,
+      "padding": 0,
+      "trim": false,
+      "content_scale": 1
+    },
+    {
+      "id": "ernte_glas_voll",
+      "source": "assets/source/generated/pflanzen/ernte/ernte_glas_voll_alpha_source.png",
+      "mode": "single",
+      "output": "assets/sprites/pflanzen/ernte_glas_voll_final.png",
+      "canvas_size": 512,
+      "padding": 0,
+      "trim": false,
+      "content_scale": 1
+    },
+    {
+      "id": "ernte_trockennetz_rahmen",
+      "source": "assets/source/generated/pflanzen/ernte/ernte_trockennetz_rahmen_alpha_source.png",
+      "mode": "single",
+      "output": "assets/sprites/pflanzen/ernte_trockennetz_rahmen_final.png",
+      "canvas_size": 512,
+      "padding": 0,
+      "trim": false,
+      "content_scale": 1
+    },
+    {
+      "id": "ernte_trocknung_haengend",
+      "source": "assets/source/generated/pflanzen/ernte/ernte_trocknung_haengend_alpha_source.png",
+      "mode": "single",
+      "output": "assets/sprites/pflanzen/ernte_trocknung_haengend_final.png",
+      "canvas_size": 512,
+      "padding": 0,
+      "trim": false,
+      "content_scale": 1
     }
   ]
 }
