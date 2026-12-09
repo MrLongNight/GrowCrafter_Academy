@@ -4,8 +4,9 @@ Package: `com.mrlongnight.growcrafteracademy`
 
 ## Backup scope
 
-- Included: `files/saves/` (primary save and `.bak`).
-- Excluded: `files/saves/save.json.tmp` and `files/logs/`.
+- Included: `files/saves/` (primary save and `.bak`) and `files/logs/` (active and rotated logs).
+- Excluded: `files/saves/save.json.tmp`.
+- Cache, code-cache and no-backup directories are excluded by Android automatically.
 - Android excludes cache, code-cache and no-backup directories automatically.
 - The save is measured in bytes on each write and must remain below the 25 MiB per-app Auto Backup quota.
 
@@ -36,8 +37,10 @@ Run the following on an emulator with Android 11 (API 30) and again on Android 1
 3. Create a probe file and trigger backup:
 
    ```sh
-   adb shell run-as com.mrlongnight.growcrafteracademy mkdir -p files/saves
+   adb shell run-as com.mrlongnight.growcrafteracademy mkdir -p files/saves files/logs
    adb shell run-as com.mrlongnight.growcrafteracademy sh -c 'echo backup-probe > files/saves/backup-probe.txt'
+   adb shell run-as com.mrlongnight.growcrafteracademy sh -c 'echo log-probe > files/logs/backup-probe.log'
+   adb shell run-as com.mrlongnight.growcrafteracademy sh -c 'echo temp-probe > files/saves/save.json.tmp'
    adb shell bmgr backupnow com.mrlongnight.growcrafteracademy
    adb shell bmgr list sets
    ```
@@ -54,15 +57,16 @@ Run the following on an emulator with Android 11 (API 30) and again on Android 1
 
    Expected output: `backup-probe`.
 
-5. Inspect backup logs and verify that the save directory was restored while the log directory and temporary save file were not:
+5. Inspect backup logs and verify that both the save and log probes were restored while the temporary save file was not:
 
    ```sh
    adb logcat -d -s BackupManagerService
-   adb shell run-as com.mrlongnight.growcrafteracademy ls files/saves
-   adb shell run-as com.mrlongnight.growcrafteracademy ls files/logs
+   adb shell run-as com.mrlongnight.growcrafteracademy cat files/saves/backup-probe.txt
+   adb shell run-as com.mrlongnight.growcrafteracademy cat files/logs/backup-probe.log
+   adb shell run-as com.mrlongnight.growcrafteracademy test ! -e files/saves/save.json.tmp
    ```
 
-   Repeat on both API levels to exercise `fullBackupContent` and `dataExtractionRules`.
+   Expected output: `backup-probe`, `log-probe`, and a successful temp-file absence check. Repeat on both API levels to exercise `fullBackupContent` and `dataExtractionRules`.
 
 For a real cloud-backup test, use an emulator with Google Play services, a signed-in Google account and the system backup account enabled. The local transport is a deterministic configuration test, not a substitute for testing the production cloud transport.
 

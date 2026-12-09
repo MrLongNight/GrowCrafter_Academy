@@ -108,7 +108,7 @@ Abhängigkeitsrichtung: `ui/game/app → data → core`. Nie umgekehrt.
 - Spielstand: immutable Modelle mit handgeschriebenem `toJson/fromJson` im Core (kein Codegen im Core). `schemaVersion` + Migrationsfunktionen mit Tests für jede Version.
 - Schreiben: Temp-Datei → flush → umbenennen; vorherigen Stand als `.bak` behalten; beim Laden bei Korruption `.bak` versuchen und dem Spieler melden.
 - Speichern bei: App-Pause, wichtigen Ereignissen, alle 60 s im Vordergrund (debounced).
-- Android Auto Backup: Spielstand einschließen, Logs und Cache ausschließen, `dataExtractionRules` + `fullBackupContent` setzen (Details Task M1.5). Zusätzlich manueller Export/Import (JSON-Datei). Nach Restore: Zeitstempel-Plausibilitätsprüfung.
+- Android Auto Backup: Spielstand und Logs einschließen, Cache ausschließen und temporäre Dateien gezielt ausnehmen; `dataExtractionRules` + `fullBackupContent` setzen (Details Task M1.5). Zusätzlich manueller Export/Import (JSON-Datei). Nach Restore: Zeitstempel-Plausibilitätsprüfung.
 
 ## 7. Best Practices (Pflicht, von Anfang an)
 

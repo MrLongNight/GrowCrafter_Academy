@@ -23,6 +23,7 @@
 | D-019 | 2026-12-08 | Simulationsuhr | SimClock hält `simNow` in UTC und akkumuliert ausschließlich injizierte Simulationsdauer in festen 1-Minuten-Schritten | Keine RealClock-/Systemzeit-Abhängigkeit im Simulations-Core; negative Dauer wird abgelehnt; Reste bleiben für den nächsten Aufruf erhalten. | fest |
 | D-020 | 2026-12-08 | Speed-Faktoren und Boosts | Effektiver Faktor ist max(permanentFactor, activeBoost.factor); Boost-Zeitfenster werden in UTC segmentiert | Es gibt genau einen activeBoost; ein neuer Boost ersetzt den alten nach UI-Bestätigung und wird nie multipliziert. | fest |
 | D-021 | 2026-12-08 | Offline-Catch-up-Ausführung | Maximal 6 Stunden je Simulationschunk; ab mehr als einem Tag alle 8 Chunks kooperativ yielden | 60-Tage-Cap bleibt D-006; Simulator wird als deterministischer Callback injiziert, damit Core keine UI-/Isolate-Abhängigkeit erhält. | fest |
+| D-022 | 2026-12-09 | Android Auto Backup für Logs | Logdateien werden zusätzlich zum Spielstand in Cloud-Backups und Geräteübertragungen aufgenommen | `files/logs/` wird in beiden Android-Regelwerken eingeschlossen; temporäre Save-Dateien bleiben ausgeschlossen, Cache wird nicht gesichert. Logs dürfen gemäß COMPLIANCE.md §3 keine personenbezogenen Daten enthalten. | fest |
 
 ## Open TBD
 

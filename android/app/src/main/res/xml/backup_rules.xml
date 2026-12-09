@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <full-backup-content>
     <include domain="file" path="saves/"/>
+    <include domain="file" path="logs/"/>
     <exclude domain="file" path="saves/save.json.tmp"/>
-    <exclude domain="file" path="logs/"/>
 </full-backup-content>

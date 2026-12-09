@@ -64,7 +64,7 @@ Stand 07.12.2026 · Phasen M0–M11 · jeder Task ist ein fertiger Prompt für d
 **Fertig wenn:** Tests mit simuliertem Abbruch mitten im Schreiben (Datei bleibt lesbar), Korruptionsfall, Import ungültiger Datei zeigt Fehler statt Absturz.
 
 ### M1.5 Android Auto Backup und Export/Import
-**Prompt:** Konfiguriere in `AndroidManifest.xml` und `res/xml/`: `android:allowBackup="true"`, `android:dataExtractionRules` (Android 12+) und `android:fullBackupContent` (Android ≤ 11), die den Spielstand einschließen und Logs/Cache/Temp ausschließen. Teste mit `adb shell bmgr` laut Android-Doku und beschreibe die Schritte in `docs/backup_test.md`. Nach Restore: Plausibilitätsprüfung der Zeitstempel (Zukunftsdatum, Zeitzonenwechsel, Gerätewechsel) und Hinweis-Event. Beachte 25-MB-Limit (Savegame bleibt weit darunter, Test).
+**Prompt:** Konfiguriere in `AndroidManifest.xml` und `res/xml/`: `android:allowBackup="true"`, `android:dataExtractionRules` (Android 12+) und `android:fullBackupContent` (Android ≤ 11), die Spielstand und Logs einschließen sowie Cache und temporäre Dateien ausschließen. Teste mit `adb shell bmgr` laut Android-Doku und beschreibe die Schritte in `docs/backup_test.md`. Nach Restore: Plausibilitätsprüfung der Zeitstempel (Zukunftsdatum, Zeitzonenwechsel, Gerätewechsel) und Hinweis-Event. Beachte 25-MB-Limit (Savegame bleibt weit darunter, Test).
 **Fertig wenn:** Dokumentiertes Backup-/Restore-Verfahren funktioniert auf Emulator; Savegame-Größe wird im Log ausgegeben.
 
 ### M1.6 GameEvent-System
