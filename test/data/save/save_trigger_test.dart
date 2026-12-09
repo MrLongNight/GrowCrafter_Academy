@@ -17,6 +17,20 @@ final class RecordingSaveWriter implements SaveWriter {
   }
 }
 
+final class FailOnceSaveWriter implements SaveWriter {
+  final List<GameState> snapshots = [];
+  bool _failNext = true;
+
+  @override
+  Future<void> save(GameState state) async {
+    if (_failNext) {
+      _failNext = false;
+      throw FileSystemException('Temporary storage failure');
+    }
+    snapshots.add(state);
+  }
+}
+
 void main() {
   late Directory temporaryDirectory;
   late SaveRepository repository;
@@ -89,23 +103,26 @@ void main() {
     expect((await repository.load())?.toJson(), createState(3).toJson());
   });
 
-  test(
-    'throttles repeated updates without resetting the first interval',
-    () async {
+  test('throttles repeated updates without resetting the first interval', () {
+    fakeAsync((async) {
+      final writer = RecordingSaveWriter();
       final trigger = DebouncedSaveTrigger(
-        repository: repository,
+        repository: writer,
         debounceDuration: const Duration(milliseconds: 40),
       )..schedule(createState(30));
 
-      await Future<void>.delayed(const Duration(milliseconds: 25));
+      async.elapse(const Duration(milliseconds: 25));
       trigger.schedule(createState(31));
-      await Future<void>.delayed(const Duration(milliseconds: 25));
+      async.elapse(const Duration(milliseconds: 14));
+      async.flushMicrotasks();
+      expect(writer.snapshots, isEmpty);
 
-      expect(repository.saveFile.existsSync(), isTrue);
-      expect((await repository.load())?.toJson(), createState(31).toJson());
-      await trigger.dispose();
-    },
-  );
+      async.elapse(const Duration(milliseconds: 1));
+      async.flushMicrotasks();
+      expect(writer.snapshots, hasLength(1));
+      expect(writer.snapshots.single.toJson(), createState(31).toJson());
+    });
+  });
 
   test(
     'reports scheduled failures and propagates immediate failures',
@@ -135,27 +152,25 @@ void main() {
     },
   );
 
-  test('retries a scheduled save after storage becomes available', () async {
-    final blocker = File(
-      temporaryDirectory.uri.resolve('blocked_directory').toFilePath(),
-    );
-    await blocker.writeAsString('occupied');
-    final retryRepository = SaveRepository(directory: Directory(blocker.path));
-    final events = <GameEvent>[];
-    final trigger = DebouncedSaveTrigger(
-      repository: retryRepository,
-      debounceDuration: const Duration(milliseconds: 10),
-      onEvent: events.add,
-    )..schedule(createState(42));
+  test('retries a scheduled save after a transient storage failure', () {
+    fakeAsync((async) {
+      final writer = FailOnceSaveWriter();
+      final events = <GameEvent>[];
+      final trigger = DebouncedSaveTrigger(
+        repository: writer,
+        debounceDuration: const Duration(milliseconds: 10),
+        onEvent: events.add,
+      )..schedule(createState(42));
 
-    await Future<void>.delayed(const Duration(milliseconds: 25));
-    expect(events, contains(isA<SaveFailed>()));
+      async.elapse(const Duration(milliseconds: 10));
+      async.flushMicrotasks();
+      expect(events, contains(isA<SaveFailed>()));
+      expect(writer.snapshots, isEmpty);
 
-    await blocker.delete();
-    await Future<void>.delayed(const Duration(milliseconds: 30));
-
-    expect(retryRepository.saveFile.existsSync(), isTrue);
-    expect((await retryRepository.load())?.toJson(), createState(42).toJson());
-    await trigger.dispose();
+      async.elapse(const Duration(milliseconds: 10));
+      async.flushMicrotasks();
+      expect(writer.snapshots, hasLength(1));
+      expect(writer.snapshots.single.toJson(), createState(42).toJson());
+    });
   });
 }
