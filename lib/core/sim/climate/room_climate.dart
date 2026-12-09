@@ -37,7 +37,7 @@ final class RoomClimate {
                 2 *
                     math.pi *
                     (instant
-                            .difference(DateTime.utc(instant.year, 1, 1))
+                            .difference(DateTime.utc(instant.year))
                             .inDays /
                         365.25),
               ) *
