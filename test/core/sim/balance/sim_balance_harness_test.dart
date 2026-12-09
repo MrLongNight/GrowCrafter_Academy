@@ -27,6 +27,33 @@ void main() {
     expect(first, contains('Death rate'));
   });
 
+  test('runs all six strategies against the same seed catalogue', () {
+    final catalog = StrainCatalog.fromJsonString(
+      File('assets/data/strains.json').readAsStringSync(),
+    );
+
+    final report = SimBalanceHarness.run(
+      catalog: catalog,
+      seedCount: 1,
+      strategies: BalanceStrategy.values,
+    );
+
+    for (final strategy in BalanceStrategy.values) {
+      expect(report, contains('| ${strategy.name} | 1 |'));
+    }
+  });
+
+  test('rejects a catalogue without selectable MVP strains', () {
+    expect(
+      () => SimBalanceHarness.run(
+        catalog: StrainCatalog(const []),
+        seedCount: 1,
+        strategies: [BalanceStrategy.perfect],
+      ),
+      throwsStateError,
+    );
+  });
+
   test('rejects empty seed counts and strategy lists', () {
     final catalog = StrainCatalog.fromJsonString(
       File('assets/data/strains.json').readAsStringSync(),
