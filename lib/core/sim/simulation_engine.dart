@@ -33,6 +33,7 @@ final class SimulationEngine {
   });
 
   /// Approved strain definitions keyed by stable identifier.
+  /// The same configuration is serialized for deterministic offline isolates.
   final Map<String, StrainDef> strains;
 
   /// Basic equipment values used when no upgraded equipment is installed.
