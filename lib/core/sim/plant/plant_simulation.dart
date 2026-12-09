@@ -51,14 +51,16 @@ final class PlantSimulation {
         (plantBaseWaterUseOffset + plant.size) *
         (1 +
             (climate.temperatureCelsius - 20).clamp(
-              0,
-              plantTemperatureWaterRangeCelsius,
-            ) /
+                  0,
+                  plantTemperatureWaterRangeCelsius,
+                ) /
                 plantTemperatureWaterDivisor) *
         (plantHumidityWaterOffset + climate.relativeHumidityPercent / 100) *
         (plantLightWaterOffset + lightFactor.clamp(0, 2)) *
-        (plantReferencePotSizeLiters / plant.potSizeLiters)
-            .clamp(plantMinimumPotWaterFactor, plantMaximumPotWaterFactor);
+        (plantReferencePotSizeLiters / plant.potSizeLiters).clamp(
+          plantMinimumPotWaterFactor,
+          plantMaximumPotWaterFactor,
+        );
     final nutrientUse =
         plantBaseNutrientConsumption *
         (plantBaseNutrientUseOffset + plant.size) *
@@ -85,7 +87,9 @@ final class PlantSimulation {
     final stress =
         (plant.stress +
                 adjustedStressPressure * plantStressGainPerMinute -
-                (adjustedStressPressure == 0 ? plantStressRecoveryPerMinute : 0))
+                (adjustedStressPressure == 0
+                    ? plantStressRecoveryPerMinute
+                    : 0))
             .clamp(0, 100)
             .toDouble();
     final rootDamage = moisture > 88
@@ -104,9 +108,9 @@ final class PlantSimulation {
     );
     final moldDetected = rng.chance(moldProbability);
     final stageStartedAt = plant.careStats['stageStartedAtSeconds'];
-    final stageElapsed = age -
-        (stageStartedAt is int ? stageStartedAt : 0);
-    final germinationFailed = plant.stage == PlantStage.seed &&
+    final stageElapsed = age - (stageStartedAt is int ? stageStartedAt : 0);
+    final germinationFailed =
+        plant.stage == PlantStage.seed &&
         stageElapsed >= plantSeedGerminationSeconds &&
         !SeedGermination.attempt(
           rng: rng,
@@ -117,7 +121,9 @@ final class PlantSimulation {
         ? 0.0
         : (plant.health -
                   (stress > 75 ? plantHealthDamagePerMinute : 0) +
-                  (stress < 20 ? plantStressRecoveryPerMinute * plantHealthRecoveryFactor : 0))
+                  (stress < 20
+                      ? plantStressRecoveryPerMinute * plantHealthRecoveryFactor
+                      : 0))
               .clamp(0, 100)
               .toDouble();
 
@@ -131,7 +137,8 @@ final class PlantSimulation {
       stage: plant.stage,
       substratePh: plant.substratePh,
     );
-    final size = plant.size +
+    final size =
+        plant.size +
         plantMaximumGrowthPerMinute *
             growthConditions *
             _phenotypeValue(plant, 'yieldFactor', 1) *
@@ -218,10 +225,7 @@ final class PlantSimulation {
     PlantStage next,
   ) => (
     stage: next,
-    careStats: {
-      ...careStats,
-      'stageStartedAtSeconds': ageSeconds,
-    },
+    careStats: {...careStats, 'stageStartedAtSeconds': ageSeconds},
   );
 
   switch (current) {
@@ -374,22 +378,22 @@ double _growthFactor({
     plantNutrientGrowthTolerance,
   );
   final temperatureTarget = switch (stage) {
-    PlantStage.seed || PlantStage.germination =>
-      plantGerminationTargetTemperatureCelsius,
+    PlantStage.seed ||
+    PlantStage.germination => plantGerminationTargetTemperatureCelsius,
     PlantStage.seedling => plantSeedlingTargetTemperatureCelsius,
-    PlantStage.vegetative || PlantStage.preflower =>
-      plantVegetativeTargetTemperatureCelsius,
-    PlantStage.flowering || PlantStage.ripe =>
-      plantFloweringTargetTemperatureCelsius,
+    PlantStage.vegetative ||
+    PlantStage.preflower => plantVegetativeTargetTemperatureCelsius,
+    PlantStage.flowering ||
+    PlantStage.ripe => plantFloweringTargetTemperatureCelsius,
   };
   final humidityTarget = switch (stage) {
-    PlantStage.seed || PlantStage.germination =>
-      plantGerminationTargetHumidityPercent,
+    PlantStage.seed ||
+    PlantStage.germination => plantGerminationTargetHumidityPercent,
     PlantStage.seedling => plantSeedlingTargetHumidityPercent,
-    PlantStage.vegetative || PlantStage.preflower =>
-      plantVegetativeTargetHumidityPercent,
-    PlantStage.flowering || PlantStage.ripe =>
-      plantFloweringTargetHumidityPercent,
+    PlantStage.vegetative ||
+    PlantStage.preflower => plantVegetativeTargetHumidityPercent,
+    PlantStage.flowering ||
+    PlantStage.ripe => plantFloweringTargetHumidityPercent,
   };
   final temperatureFactor = closeness(
     temperature,
