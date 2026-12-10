@@ -21,10 +21,10 @@ on:
         type: choice
         options: ["1", "2", "4"]
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: kitten-tts2-cpu-benchmark
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   benchmark:
     runs-on: ubuntu-latest
@@ -67,6 +67,21 @@ jobs:
         run: python tools/audio/test_kitten_tts2_cpu_benchmark.py -v
       - name: Generate ten individual WAV samples
         run: python tools/audio/benchmark_kitten_tts2_cpu.py
+      - name: Publish WAV samples into repository
+        run: |
+          DEST="assets/audio/samples/voices/kitten_tts2_cpu_benchmark"
+          mkdir -p "$DEST"
+          cp artifacts/kitten-tts2-cpu-benchmark/*.wav "$DEST/"
+          cp artifacts/kitten-tts2-cpu-benchmark/report.json "$DEST/"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$DEST"
+          if git diff --cached --quiet; then
+            echo "No sample changes to commit."
+          else
+            git commit -m "Add Kitten TTS 2 CPU benchmark voice samples"
+            git push
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: kitten-tts2-cpu-benchmark-${{ inputs.voice || 'Bella' }}-${{ inputs.threads || '4' }}-threads
