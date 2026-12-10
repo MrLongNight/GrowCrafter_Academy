@@ -19,6 +19,7 @@ String localizeGameEvent(AppLocalizations localizations, GameEvent event) {
     BoostExpired() => localizations.game_event_boost_expired,
     ClockMovedBackwards() => localizations.game_event_clock_moved_backwards,
     CatchUpCapped() => localizations.game_event_catch_up_capped,
+    GrowModeUnlocked() => localizations.game_event_grow_mode_unlocked,
     OfflineSummary(
       :final realTime,
       :final simulatedTime,

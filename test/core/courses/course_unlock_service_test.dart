@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/core/courses/course_models.dart';
+import 'package:growcrafter_academy/core/events/game_event.dart';
 import 'package:growcrafter_academy/core/courses/course_progress.dart';
 import 'package:growcrafter_academy/core/courses/course_unlock_service.dart';
 
@@ -181,6 +182,27 @@ void main() {
         ).growModeUnlocked,
         isTrue,
       );
+    });
+
+    test('emits GrowModeUnlocked only on the transition to grow mode', () {
+      final initial = CourseUnlockState.initial();
+      final first = UnlockService.completeFinalExamWithEvents(
+        passed: true,
+        examsEnabled: true,
+        allIndoorPartsComplete: true,
+        state: initial,
+      );
+      expect(first.state.growModeUnlocked, isTrue);
+      expect(first.events, hasLength(1));
+      expect(first.events.single, isA<GrowModeUnlocked>());
+
+      final repeated = UnlockService.completeFinalExamWithEvents(
+        passed: true,
+        examsEnabled: true,
+        allIndoorPartsComplete: true,
+        state: first.state,
+      );
+      expect(repeated.events, isEmpty);
     });
 
     test('unlock state round-trips', () {

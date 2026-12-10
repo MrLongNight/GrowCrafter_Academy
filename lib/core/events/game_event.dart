@@ -32,6 +32,9 @@ enum GameEventMessageKey {
 
   /// Offline catch-up was limited by the maximum allowed duration.
   catchUpCapped,
+
+  /// The player unlocked the grow simulation mode.
+  growModeUnlocked,
 }
 
 /// Presentation severity for a game event.
@@ -361,6 +364,21 @@ final class SaveFailed extends GameEvent {
 
   @override
   GameEventSeverity get severity => GameEventSeverity.error;
+
+  @override
+  Map<String, Object?> get parameters => const {};
+}
+
+/// Emitted when the player unlocks the grow simulation mode.
+final class GrowModeUnlocked extends GameEvent {
+  /// Creates a grow-mode-unlocked event.
+  const new({super.learnLinkId});
+
+  @override
+  GameEventMessageKey get messageKey => GameEventMessageKey.growModeUnlocked;
+
+  @override
+  GameEventSeverity get severity => GameEventSeverity.success;
 
   @override
   Map<String, Object?> get parameters => const {};

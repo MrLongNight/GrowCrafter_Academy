@@ -161,5 +161,9 @@
   "game_event_catch_up_capped": "Die Offline-Simulation wurde auf maximal 60 Tage begrenzt.",
   "@game_event_catch_up_capped": {
     "description": "Warning that offline catch-up was capped."
+  },
+  "game_event_grow_mode_unlocked": "Grow-Modus freigeschaltet.",
+  "@game_event_grow_mode_unlocked": {
+    "description": "Notice that the player unlocked the grow simulation mode."
   }
 }

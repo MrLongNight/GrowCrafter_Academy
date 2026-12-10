@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+- [M5] M5.5: Typisiertes GrowModeUnlocked-Ereignis mit DE/EN-Lokalisierung ergänzt.
+
 - [M5] M5.3/M5.5: Prüfungs-Engine auf injizierte Clock und SeededRng-Forks umgestellt; Teil- und Abschlussprüfung mit validierten Pools, reproduzierbarer Auswahl, Antwort-Shuffle, 70-%-Grenze und Lernlinks ergänzt.
 
 - [M5] M5.2: Kursfortschritt, Prüfungs-an/aus-Abschlussregeln, idempotente Kategorie-Freischaltung, Folgekurse und Grow-Modus-Freigabe ergänzt.

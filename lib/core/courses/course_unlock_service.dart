@@ -1,6 +1,7 @@
 import 'package:growcrafter_academy/core/courses/course_models.dart';
 import 'package:growcrafter_academy/core/courses/course_progress.dart';
 import 'package:growcrafter_academy/core/state/json_value.dart';
+import 'package:growcrafter_academy/core/events/game_event.dart';
 
 /// Validated mapping from a course part to exactly one shop category.
 final class CourseUnlockMap {
@@ -160,6 +161,20 @@ final class CourseUnlockState {
 
 }
 
+
+/// Result of a course unlock transition and the events it emitted.
+final class CourseUnlockResult {
+  /// Creates an unlock result.
+  CourseUnlockResult({required this.state, List<GameEvent> events = const []})
+    : events = List.unmodifiable(events);
+
+  /// Updated unlock state.
+  final CourseUnlockState state;
+
+  /// Events emitted by this transition.
+  final List<GameEvent> events;
+}
+
 /// Applies course completion and final-exam rules without mutating state.
 abstract final class UnlockService {
   /// Future courses unlocked after completing any basic course.
@@ -240,4 +255,54 @@ abstract final class UnlockService {
     }
     return state.copyWith(growModeUnlocked: true);
   }
+  /// Completes a part and emits an event if this transition unlocks grow mode.
+  static CourseUnlockResult completePartWithEvents({
+    required CourseProgress progress,
+    required CoursePart part,
+    required CourseType courseType,
+    required bool examsEnabled,
+    required Set<String> requiredBaseSectionIds,
+    required Set<String> coursePartIds,
+    required CourseUnlockMap unlockMap,
+    required CourseUnlockState state,
+  }) {
+    final next = completePart(
+      progress: progress,
+      part: part,
+      courseType: courseType,
+      examsEnabled: examsEnabled,
+      requiredBaseSectionIds: requiredBaseSectionIds,
+      coursePartIds: coursePartIds,
+      unlockMap: unlockMap,
+      state: state,
+    );
+    return _resultWithTransitionEvent(state, next);
+  }
+
+  /// Completes the final exam and emits the grow-mode unlock event once.
+  static CourseUnlockResult completeFinalExamWithEvents({
+    required bool passed,
+    required bool examsEnabled,
+    required bool allIndoorPartsComplete,
+    required CourseUnlockState state,
+  }) => _resultWithTransitionEvent(
+    state,
+    completeFinalExam(
+      passed: passed,
+      examsEnabled: examsEnabled,
+      allIndoorPartsComplete: allIndoorPartsComplete,
+      state: state,
+    ),
+  );
+
+  static CourseUnlockResult _resultWithTransitionEvent(
+    CourseUnlockState previous,
+    CourseUnlockState next,
+  ) => CourseUnlockResult(
+    state: next,
+    events: !previous.growModeUnlocked && next.growModeUnlocked
+        ? [const GrowModeUnlocked()]
+        : const [],
+  );
+
 }

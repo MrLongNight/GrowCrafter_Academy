@@ -200,7 +200,7 @@ Stand 10.12.2026 · Phasen M0–M11 · jeder Task ist ein fertiger Prompt für d
 
 ### M5.5 Abschlussprüfung
 
-**Status 10.12.2026:** Implementiert: 8 Fragen/5 Minuten aus Pool ≥30, erzwungene Abdeckung aller sieben Teile, 70-%-Grenze. Grow-Modus-Freigabe ist an alle sieben abgeschlossenen Teile und das bestandene Examen gekoppelt.
+**Status 10.12.2026:** Implementiert: 8 Fragen/5 Minuten aus Pool ≥30, erzwungene Abdeckung aller sieben Teile, 70-%-Grenze. Grow-Modus-Freigabe ist an alle sieben abgeschlossenen Teile und das bestandene Examen gekoppelt; der Übergang emittiert einmalig GrowModeUnlocked.
 **Prompt:** Abschlussprüfung Indoor Basics: 8 Fragen aus separatem Pool (≥ 30 Fragen, Mischung aller 7 Teile), 5 Min., Bestehen 70 %. Bestehen setzt `growModeUnlocked`. Ohne Prüfung (Setting aus): alle 7 Teile abgeschlossen genügt.
 **Fertig wenn:** Tests für beide Pfade, Wiederholung ohne Strafe, Event `GrowModeUnlocked`.
 
