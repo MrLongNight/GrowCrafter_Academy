@@ -8,7 +8,11 @@ import 'package:material_ui/material_ui.dart';
 /// First screen of the Academy and live overview of the current game.
 class HomeScreen extends ConsumerWidget {
   /// Creates the home screen.
-  const HomeScreen({required this.onOpenSettings, required this.onOpenGame, super.key});
+  const HomeScreen({
+    required this.onOpenSettings,
+    required this.onOpenGame,
+    super.key,
+  });
 
   /// Opens the language and application settings.
   final ValueChanged<BuildContext> onOpenSettings;
