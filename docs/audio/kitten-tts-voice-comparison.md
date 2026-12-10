@@ -2,21 +2,30 @@
 
 ## Zweck
 
-Manueller, reproduzierbarer Hörtest auf einem normalen GitHub-hosted CPU-Runner. Es werden ausschließlich Vergleichsdateien als Actions-Artefakt erzeugt; es wird nichts nach `assets/audio/` importiert oder committed.
+Reproduzierbarer Hörtest auf einem normalen GitHub-hosted CPU-Runner. Der Workflow erzeugt WAV-Vergleichsdateien und konvertiert jede Probe in das repository-einheitliche OGG-Vorbis-Format. Die OGG-Dateien werden dauerhaft im Repository gespeichert und zusätzlich als Actions-Artefakt gebündelt.
 
 ## Start
 
 GitHub → Actions → **Kitten TTS 2 Mini voice comparison** → **Run workflow**.
 
-Nach erfolgreichem Lauf das Artefakt `kitten-tts-2-mini-voice-comparison` herunterladen und entpacken. `REPORT.md` und `manifest.csv` enthalten die Zuordnung; die WAVs sind nach Sprache, Stimme und Variante benannt.
+Nach erfolgreichem Lauf liegen die OGG-Dateien unter `assets/audio/samples/voices/kitten_tts_2_mini/`. Das Artefakt `kitten-tts-2-mini-voice-comparison` enthält außerdem WAVs, OGGs, `REPORT.md`, `manifest.csv` und `texts.json`.
 
 ## Umfang
 
 - 7 Profile: 3 weibliche Charakterstimmen, 3 männliche Charakterstimmen und 1 weibliche Erzählerstimme.
 - Deutsch und Englisch mit je einem festen, sprachlich angepassten GrowCrafter-Text.
 - Pro Stimme und Sprache: neutral, langsamer (Calm-Pacing-Proxy) und schneller (Upbeat-Pacing-Proxy).
-- Insgesamt 42 WAV-Dateien, sofern alle Profile erfolgreich erzeugt werden.
-- WAV PCM 16-bit, mono, 24 kHz.
+- Insgesamt 42 WAV/OGG-Paare, sofern alle Profile erfolgreich erzeugt werden.
+- WAV-Vergleich: PCM 16-bit, mono, 24 kHz.
+- Repository-Assets: OGG Vorbis, mono, 44.1 kHz, FFmpeg libvorbis quality 5.
+
+## Einheitliche Dateinamen
+
+Schema: `sample_voice_<language>_<voice_id>_<delivery>.ogg`
+
+Beispiel: `sample_voice_de_female_01_eleanor_neutral.ogg`
+
+Alle Dateien liegen unter `assets/audio/samples/voices/kitten_tts_2_mini/`. Sie bleiben Hörproben und sind ausdrücklich nicht in `pubspec.yaml` als Runtime-Assets registriert.
 
 Die Stimmen Eleanor, Serena, Diana, Otis, Vincent und Martha sind als englische Stimmen mit deutscher Sprachunterstützung dokumentiert. Für das dritte männliche Profil wird Max auf Englisch und Jonas auf Deutsch verwendet, da Max nicht als deutsches Mini-Voice-Profil aufgeführt ist. Das ist ausdrücklich kein identischer Sprechervergleich für dieses Profil.
 
