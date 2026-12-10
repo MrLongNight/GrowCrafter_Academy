@@ -4339,12 +4339,12 @@
       "source": "game_asset_studio",
       "date": "2026-12-10",
       "sourceId": "cmxhqf4950015l007co54zxb9",
-      "transferStatus": "pending_import",
+      "transferStatus": "in_repo",
       "file": "assets/sprites/shop/npc/shop_npc_mara_neutral_final.png",
       "notes": "Mara shopkeeper, neutral attentive portrait. Same character identity as the other Mara expressions; cross-frame consistency and alpha QA pending.",
       "sourceFile": "assets/source/generated/shop/npc/shop_npc_mara_neutral_source.png",
-      "role": "shop_npc_portrait",
-      "processing": "multi_tone_magenta_chroma_key_with_interior_gap_removal_then_normalize",
+      "role": "sprite",
+      "processing": "background_removed_then_cropped_and_normalized",
       "licenseVerified": false
     },
     {
@@ -4355,12 +4355,12 @@
       "source": "game_asset_studio",
       "date": "2026-12-10",
       "sourceId": "cmxhqfbe90017l007f8y62zyy",
-      "transferStatus": "pending_import",
+      "transferStatus": "in_repo",
       "file": "assets/sprites/shop/npc/shop_npc_mara_happy_final.png",
       "notes": "Mara shopkeeper, happy welcoming portrait. Same character identity as the other Mara expressions; cross-frame consistency and alpha QA pending.",
       "sourceFile": "assets/source/generated/shop/npc/shop_npc_mara_happy_source.png",
-      "role": "shop_npc_portrait",
-      "processing": "multi_tone_magenta_chroma_key_with_interior_gap_removal_then_normalize",
+      "role": "sprite",
+      "processing": "background_removed_then_cropped_and_normalized",
       "licenseVerified": false
     },
     {
@@ -4371,12 +4371,12 @@
       "source": "game_asset_studio",
       "date": "2026-12-10",
       "sourceId": "cmxhqfhyo0019l007bountr6q",
-      "transferStatus": "pending_import",
+      "transferStatus": "in_repo",
       "file": "assets/sprites/shop/npc/shop_npc_mara_surprised_final.png",
       "notes": "Mara shopkeeper, surprised portrait. Same character identity as the other Mara expressions; cross-frame consistency and alpha QA pending.",
       "sourceFile": "assets/source/generated/shop/npc/shop_npc_mara_surprised_source.png",
-      "role": "shop_npc_portrait",
-      "processing": "multi_tone_magenta_chroma_key_with_interior_gap_removal_then_normalize",
+      "role": "sprite",
+      "processing": "background_removed_then_cropped_and_normalized",
       "licenseVerified": false
     }
   ],
