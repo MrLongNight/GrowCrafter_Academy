@@ -391,6 +391,26 @@
       "id": "wohnung_desk_lamp",
       "url": "https://nebulacafe.studio/api/image/cmxhqrxyr001vl007v2z5n3gv?i=0&download=1",
       "path": "assets/source/generated/wohnung/props/wohnung_desk_lamp_source.png"
+    },
+    {
+      "id": "watering_can_ingame",
+      "url": "https://nebulacafe.studio/api/image/cmxhqyuyx002bl007770xiueo?i=0&download=1",
+      "path": "assets/source/generated/equipment/watering_can/watering_can_ingame.png"
+    },
+    {
+      "id": "pruning_scissors_ingame",
+      "url": "https://nebulacafe.studio/api/image/cmxhqz1y5002dl007ok3gb96h?i=0&download=1",
+      "path": "assets/source/generated/equipment/pruning_scissors/pruning_scissors_ingame.png"
+    },
+    {
+      "id": "nutrient_growth_bottle_ingame",
+      "url": "https://nebulacafe.studio/api/image/cmxhqz92v002fl007853dei8t?i=0&download=1",
+      "path": "assets/source/generated/equipment/nutrient_growth_bottle/nutrient_growth_bottle_ingame.png"
+    },
+    {
+      "id": "thermo_hygrometer_ingame",
+      "url": "https://nebulacafe.studio/api/image/cmxhqzftf002hl00729a7qlt1?i=0&download=1",
+      "path": "assets/source/generated/equipment/thermo_hygrometer/thermo_hygrometer_ingame.png"
     }
   ],
   "processing": "assets/processing.json"

@@ -2328,6 +2328,110 @@
         "remove_interior_key": true
       },
       "qa_note": "Apartment prop. Verify full object silhouette, small-screen readability and clean alpha edges."
+    },
+    {
+      "id": "watering_can_ingame",
+      "source": "assets/source/generated/equipment/watering_can/watering_can_ingame.png",
+      "mode": "single",
+      "output": "assets/sprites/equipment/watering_can/equip_watering_can_ingame_final.png",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "content_scale": 0.9,
+      "background_removal": {
+        "color": [
+          236,
+          19,
+          145
+        ],
+        "chroma_tolerance": 0.16,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35,
+        "auto_color_from_border": true,
+        "auto_chroma_tolerance": 0.16,
+        "min_removed_fraction": 0.1,
+        "max_residual_edge_fraction": 0.02,
+        "remove_interior_key": true
+      },
+      "qa_note": "In-game equipment sprite, separate from shop packshot. Verify object silhouette, small-size readability and alpha edges."
+    },
+    {
+      "id": "pruning_scissors_ingame",
+      "source": "assets/source/generated/equipment/pruning_scissors/pruning_scissors_ingame.png",
+      "mode": "single",
+      "output": "assets/sprites/equipment/pruning_scissors/equip_pruning_scissors_ingame_final.png",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "content_scale": 0.9,
+      "background_removal": {
+        "color": [
+          236,
+          19,
+          145
+        ],
+        "chroma_tolerance": 0.16,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35,
+        "auto_color_from_border": true,
+        "auto_chroma_tolerance": 0.16,
+        "min_removed_fraction": 0.1,
+        "max_residual_edge_fraction": 0.02,
+        "remove_interior_key": true
+      },
+      "qa_note": "In-game equipment sprite, separate from shop packshot. Verify object silhouette, small-size readability and alpha edges."
+    },
+    {
+      "id": "nutrient_growth_bottle_ingame",
+      "source": "assets/source/generated/equipment/nutrient_growth_bottle/nutrient_growth_bottle_ingame.png",
+      "mode": "single",
+      "output": "assets/sprites/equipment/nutrient_growth_bottle/equip_nutrient_growth_bottle_ingame_final.png",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "content_scale": 0.9,
+      "background_removal": {
+        "color": [
+          236,
+          19,
+          145
+        ],
+        "chroma_tolerance": 0.16,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35,
+        "auto_color_from_border": true,
+        "auto_chroma_tolerance": 0.16,
+        "min_removed_fraction": 0.1,
+        "max_residual_edge_fraction": 0.02,
+        "remove_interior_key": true
+      },
+      "qa_note": "In-game equipment sprite, separate from shop packshot. Verify object silhouette, small-size readability and alpha edges."
+    },
+    {
+      "id": "thermo_hygrometer_ingame",
+      "source": "assets/source/generated/equipment/thermo_hygrometer/thermo_hygrometer_ingame.png",
+      "mode": "single",
+      "output": "assets/sprites/equipment/thermo_hygrometer/equip_thermo_hygrometer_ingame_final.png",
+      "canvas_size": 256,
+      "padding": 18,
+      "trim": true,
+      "content_scale": 0.9,
+      "background_removal": {
+        "color": [
+          236,
+          19,
+          145
+        ],
+        "chroma_tolerance": 0.16,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35,
+        "auto_color_from_border": true,
+        "auto_chroma_tolerance": 0.16,
+        "min_removed_fraction": 0.1,
+        "max_residual_edge_fraction": 0.02,
+        "remove_interior_key": true
+      },
+      "qa_note": "In-game equipment sprite, separate from shop packshot. Verify object silhouette, small-size readability and alpha edges."
     }
   ]
 }
