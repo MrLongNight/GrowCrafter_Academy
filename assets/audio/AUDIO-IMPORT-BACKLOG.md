@@ -1,6 +1,6 @@
 # GrowCrafter – Audio Import Backlog
 
-Stand: 10.12.2026. This is a sourcing/import manifest, not proof that the listed binary files are already in this repository. No voices or dialogue recordings are included; all character speech is reserved for the project's own TTS pipeline.
+Stand: 10.12.2026. This is the sourcing/import manifest for the first CC0 SFX batch. No voices or dialogue recordings are included; all character speech is reserved for the project's own TTS pipeline.
 
 ## Import source and license
 
@@ -9,11 +9,11 @@ Stand: 10.12.2026. This is a sourcing/import manifest, not proof that the listed
 - Source/license register: https://github.com/Mcamento8/open-game-sfx-index/blob/main/SOURCES.md
 - License declaration: CC0-1.0 for indexed audio. Preserve the individual Kenney source pack URL and SHA-256 from the index in the import record.
 - Main sound-effect pack used below: https://kenney.nl/assets/impact-sounds
-- Important: the index is a third-party aggregation. Before promotion to runtime, verify each asset against the upstream pack/license evidence, verify SHA-256, listen to the actual clip, and record any edits. Do not copy any voiceover packs.
+- Important: the index is a third-party aggregation. The imported source file sizes were checked against the index and the repository blob IDs were checked after commit. The upstream SHA-256 values are retained in the source index; a separate local SHA-256 recomputation and listening review are still outstanding. Do not copy any voiceover packs.
 
 ## CC0 candidates mapped to canonical runtime paths
 
-All entries below are OGG files from Kenney Impact Sounds, listed in the CC0 index. They are selected import candidates, not yet imported into this repository.
+All 30 entries below are now imported as OGG files from the CC0-indexed Kenney Impact Sounds and RPG Audio packs. The 26 Impact Sounds files and 4 RPG Audio door-close files are stored at the canonical paths shown.
 
 | Canonical path | Upstream file | Duration | Intended use |
 |---|---|---:|---|
@@ -49,6 +49,14 @@ All entries below are OGG files from Kenney Impact Sounds, listed in the CC0 ind
 | assets/audio/sfx/comedy/sfx_soft_fall_003.ogg | impactSoft_medium_002.ogg | 0.135 s | Soft comic stumble/fall accent |
 
 Upstream directory for these files: https://raw.githubusercontent.com/Mcamento8/open-game-sfx-index/main/audio/<pack>/<filename>. The original index records per-file SHA-256 values; copy those into the final asset manifest when importing.
+
+## Import status – 10.12.2026
+
+- <badge>Imported</badge> 30/30 OGG files committed to `main` in commit `2ccfe1af991de9fcfb43fe6827aa14eeffba832e`.
+- Runtime candidates now present: 5 concrete footsteps, 5 wood footsteps, 5 grass footsteps, 5 light glass impacts, 3 heavy glass impacts, 4 door-close variants and 3 soft-fall accents.
+- Source licence declaration: CC0-1.0; source pack URLs and published SHA-256 values are recorded in the upstream index. Downloaded byte sizes matched the index, and three representative repository blobs were fetched back and matched their created Git blob IDs.
+- Still pending before runtime promotion: recompute SHA-256 locally, listen to every clip, normalize/trim where appropriate, and update the final asset manifest with approval status. Import does not mean the clips are already wired into gameplay.
+- HookSounds candidates remain preview-only and are not downloaded; a specific user selection is required before requesting a commercial-library download.
 
 ## Comedy / Easter-egg event shortlist
 
