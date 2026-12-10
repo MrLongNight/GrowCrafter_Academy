@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "sceneId": "schlafzimmer",
-  "status": "assessment_required",
+  "status": "rework_required",
   "background": {
     "strategy": "undecided",
     "base": "background/base.png",
-    "designNotes": "Der Hintergrund muss ausreichend freie, sinnvoll proportionierte Stellfläche für das Growzelt bieten. Die drei vorhandenen Kandidaten sind nicht automatisch freigegeben.",
+    "designNotes": "Negativkriterium: Die vorhandenen Schlafzimmer-Kandidaten bieten nicht genügend sinnvoll nutzbare Stellfläche, um das Growzelt optimal zu positionieren. Nicht freigeben; Komposition mit klar definierter Growzelt-Stellfläche neu planen.",
     "cutouts": [],
     "behindLayers": []
   },
