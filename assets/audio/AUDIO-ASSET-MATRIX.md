@@ -16,11 +16,12 @@ Four playback classes:
 
 ## Import backlog and comedy events
 
-The sourcing list and low-animation comedy/Easter-egg event shortlist are maintained in [AUDIO-IMPORT-BACKLOG.md](AUDIO-IMPORT-BACKLOG.md). Its CC0 candidates are mapped to canonical runtime paths but remain pending binary import and listening review. No voice recordings are to be sourced; all spoken content is reserved for the project's own TTS pipeline.
+The sourcing list and low-animation comedy/Easter-egg event shortlist are maintained in [AUDIO-IMPORT-BACKLOG.md](AUDIO-IMPORT-BACKLOG.md). The first 30 CC0 candidates are now imported at their canonical paths; listening/mix approval and final manifest checks remain open. No voice recordings are to be sourced; all spoken content is reserved for the project's own TTS pipeline.
 
 ## Current repository inventory
 
-- 10 runtime SFX: 6 UI, 1 progression, 1 lever, 2 water.
+- 10 pre-existing SFX: 6 UI, 1 progression, 1 lever, 2 water (not yet final mix-approved).
+- 30 newly imported CC0 SFX candidates: 15 footsteps, 8 glass impacts, 4 door closes, 3 soft-fall accents (listening/mix approval pending).
 - 16 comparison samples: 5 Kenney UI, 3 Kenney progression, 4 OpenGameArt progression, 4 OpenGameArt water.
 - 0 approved runtime scene-ambience files.
 - 0 dedicated tent zipper, fan model/speed, grow controller, footsteps, door/transition or location ambience files.
