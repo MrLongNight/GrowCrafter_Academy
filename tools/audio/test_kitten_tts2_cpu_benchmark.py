@@ -1,4 +1,9 @@
+import sys
 import unittest
+from pathlib import Path
+
+# Make repository modules importable when this file is executed directly.
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from tools.audio.kitten_tts2_config import benchmark_settings
 
 

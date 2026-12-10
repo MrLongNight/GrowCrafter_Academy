@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Ten-sample, one-voice Kitten TTS 2 native CPU benchmark."""
-import json, os, platform, time
+import json, os, platform, sys, time
 from pathlib import Path
+
+# Direct script execution sets sys.path to tools/audio, not the repository root.
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from kitten_tts_cpp import KittenTTS
 from tools.audio.kitten_tts2_config import benchmark_settings
 
