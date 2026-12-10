@@ -78,7 +78,6 @@ final class ExamQuestion {
   /// Editorial approval state.
   final ContentReviewStatus reviewStatus;
 
-
   /// Serializes this question for a question-pool asset.
   Map<String, Object?> toJson() => {
     'id': id,
@@ -125,10 +124,14 @@ final class ExamQuestion {
 /// Validated question collection for one exam or the final exam.
 final class ExamPool {
   /// Creates a pool with at least the minimum course-part question count.
-  factory ExamPool({required String id, required List<ExamQuestion> questions}) {
+  factory ExamPool({
+    required String id,
+    required List<ExamQuestion> questions,
+  }) {
     if (id.trim().isEmpty ||
         questions.length < examPartMinimumPoolSize ||
-        questions.map((question) => question.id).toSet().length != questions.length) {
+        questions.map((question) => question.id).toSet().length !=
+            questions.length) {
       throw ArgumentError('Invalid or undersized exam question pool.');
     }
     return ExamPool._(id, List.unmodifiable(questions));
@@ -157,7 +160,7 @@ final class ExamPool {
     return ExamPool(
       id: _readString(json, 'id'),
       questions: rawQuestions
-          .map((item) => ExamQuestion.fromJson(readJsonObject(item, 'question')))
+           .map((item) => ExamQuestion.fromJson(readJsonObject(item, 'question')))
           .toList(),
     );
   }
@@ -309,7 +312,8 @@ final class ExamEngine {
     )) {
       throw StateError('Unapproved questions cannot be used in an exam.');
     }
-    if (pool.questions.map((question) => question.id).toSet().length != pool.questions.length) {
+    if (pool.questions.map((question) => question.id).toSet().length !=
+        pool.questions.length) {
       throw ArgumentError('Question pool contains duplicate IDs.');
     }
     if (requiredPartIds.isEmpty &&
@@ -427,7 +431,12 @@ final class FinalExamEngine {
     if (requiredPartIds.length != 7) {
       throw ArgumentError('Final exam must include all seven course parts.');
     }
-    final coveredPartIds = pool.questions.map((question) => question.partId).toSet();
+    final coveredPartIds = pool.questions
+        .map((question) => question.partId)
+        .toSet();
+    if (pool.id != 'indoor_basics_final') {
+      throw ArgumentError('Final exam pool has an unexpected ID.');
+    }
     if (coveredPartIds.length != 7 ||
         !coveredPartIds.containsAll(requiredPartIds)) {
       throw ArgumentError('Final exam pool must cover all seven course parts.');
@@ -449,7 +458,6 @@ final class FinalExamEngine {
     answersByQuestionId: answersByQuestionId,
   );
 }
-
 
 String _readString(Map<String, Object?> json, String key) {
   final value = json[key];

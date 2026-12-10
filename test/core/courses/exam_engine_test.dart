@@ -5,8 +5,10 @@ import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/time/clock.dart';
 
 void main() {
-  ExamPool partPool() => ExamPool(id: 'part_1', questions: List.generate(
-    15,
+  ExamPool partPool() => ExamPool(
+    id: 'part_1',
+    questions: List.generate(
+      15,
     (index) => ExamQuestion(
       id: 'q$index',
       partId: 'part_1',
@@ -19,10 +21,13 @@ void main() {
       sources: const ['source_a', 'source_b'],
       reviewStatus: ContentReviewStatus.approved,
     ),
-  ));
+    ),
+  );
 
-  ExamPool finalPool() => ExamPool(id: 'indoor_basics_final', questions: List.generate(
-    30,
+  ExamPool finalPool() => ExamPool(
+    id: 'indoor_basics_final',
+    questions: List.generate(
+      30,
     (index) => ExamQuestion(
       id: 'final_$index',
       partId: 'part_${(index % 7) + 1}',
@@ -35,7 +40,8 @@ void main() {
       sources: const ['source_a', 'source_b'],
       reviewStatus: ContentReviewStatus.approved,
     ),
-  ));
+    ),
+  );
 
   const finalPartIds = {
     'part_1',
@@ -46,6 +52,16 @@ void main() {
     'part_6',
     'part_7',
   };
+
+  group('ExamPool', () {
+    test('round-trips sourced questions and validates the pool', () {
+      final restored = ExamPool.fromJson(partPool().toJson());
+      expect(restored.id, 'part_1');
+      expect(restored.questions.map((question) => question.id), [
+        for (var index = 0; index < 15; index++) 'q$index',
+      ]);
+    });
+  });
 
   group('ExamEngine', () {
     test(
@@ -87,7 +103,10 @@ void main() {
       expect(
         () => engine.startAttempt(
           partId: 'part_1',
-          pool: ExamPool(id: 'small', questions: partPool().questions.take(14).toList()),
+          pool: ExamPool(
+            id: 'small',
+            questions: partPool().questions.take(14).toList(),
+          ),
           attemptNumber: 1,
         ),
         throwsArgumentError,
@@ -113,7 +132,8 @@ void main() {
         ),
         throwsArgumentError,
       );
-      final duplicate = partPool().questions.toList()..[1] = partPool().questions[0];
+      final duplicate = partPool().questions.toList()
+        ..[1] = partPool().questions[0];
       expect(
         () => engine.startAttempt(
           partId: 'part_1',
@@ -155,8 +175,9 @@ void main() {
       );
       final answers = {
         for (var index = 0; index < attempt.questions.length; index++)
-          attempt.questions[index].question.id:
-              (index < 4 ? attempt.questions[index].correctIndex : -1),
+          attempt.questions[index].question.id: (index < 4
+              ? attempt.questions[index].correctIndex
+              : -1),
       };
       final result = engine.submit(
         attempt: attempt,

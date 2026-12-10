@@ -134,6 +134,4 @@ final class CourseProgress {
     'examAttempts': examAttempts,
     'examPassed': examPassed,
   };
-
-
 }
