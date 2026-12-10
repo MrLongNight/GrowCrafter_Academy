@@ -17,6 +17,7 @@ on:
 permissions:
   contents: write
 
+# Scene-first imports use [scene-assets:id1,id2] in the commit message.
 # Re-publish imported assets after concurrent main updates.
 concurrency:
   group: import-scene-backgrounds-${{ github.ref }}
