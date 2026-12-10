@@ -37,7 +37,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-          cache: pip
       - name: Report actual runner resources
         run: |
           echo "Runner: $RUNNER_OS / $RUNNER_ARCH"
@@ -59,7 +58,7 @@ jobs:
         run: python tools/audio/benchmark_kitten_tts2_cpu.py
       - uses: actions/upload-artifact@v4
         with:
-          name: kitten-tts2-cpu-benchmark-${{ inputs.voice }}-${{ inputs.threads }}-threads
+          name: kitten-tts2-cpu-benchmark-${{ inputs.voice || 'Bella' }}-${{ inputs.threads || '4' }}-threads
           path: artifacts/kitten-tts2-cpu-benchmark/
           if-no-files-found: error
           retention-days: 14
