@@ -1,0 +1,49 @@
+name: Kitten TTS 2 CPU benchmark (10 samples)
+
+on:
+  workflow_dispatch:
+    inputs:
+      voice:
+        description: Single voice
+        required: true
+        default: Bella
+        type: choice
+        options: [Bella, Bruno]
+      threads:
+        description: CPU threads (public ubuntu-latest has 4 vCPU)
+        required: true
+        default: "4"
+        type: choice
+        options: ["1", "2", "4"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kitten-tts2-cpu-benchmark
+  cancel-in-progress: true
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      KITTEN_VOICE: ${{ inputs.voice }}
+      KITTEN_THREADS: ${{ inputs.threads }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install native CPU inference bindings
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install kitten_tts_cpp
+      - name: Generate ten individual WAV samples
+        run: python tools/audio/benchmark_kitten_tts2_cpu.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kitten-tts2-cpu-benchmark-${{ inputs.voice }}-${{ inputs.threads }}-threads
+          path: artifacts/kitten-tts2-cpu-benchmark/
+          if-no-files-found: error
+          retention-days: 14
