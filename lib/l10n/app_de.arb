@@ -165,5 +165,13 @@
   "game_event_grow_mode_unlocked": "Grow-Modus freigeschaltet.",
   "@game_event_grow_mode_unlocked": {
     "description": "Notice that the player unlocked the grow simulation mode."
+  },
+  "settings_screen_exams_enabled": "Teilprüfungen aktivieren",
+  "@settings_screen_exams_enabled": {
+    "description": "Toggle course exams on or off."
+  },
+  "settings_screen_exams_disabled_hint": "Wenn deaktiviert, wird ein Kursteil erst abgeschlossen, wenn alle Basisabschnitte geöffnet und als verstanden markiert sind. Bereits freigeschaltete Kategorien bleiben erhalten.",
+  "@settings_screen_exams_disabled_hint": {
+    "description": "Explains the alternative course completion rule when exams are disabled."
   }
 }

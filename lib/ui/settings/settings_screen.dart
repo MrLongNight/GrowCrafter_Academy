@@ -8,6 +8,8 @@ class SettingsScreen extends StatelessWidget {
   const new({
     required this.selectedLocale,
     required this.onLocaleChanged,
+    required this.examsEnabled,
+    required this.onExamsEnabledChanged,
     super.key,
   });
 
@@ -16,6 +18,12 @@ class SettingsScreen extends StatelessWidget {
 
   /// Applies a locale. Pass null to follow the device locale again.
   final ValueChanged<Locale?> onLocaleChanged;
+
+  /// Whether course-part and final exams are enabled.
+  final ValueListenable<bool> examsEnabled;
+
+  /// Persists a changed exam preference.
+  final ValueChanged<bool> onExamsEnabledChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -54,6 +62,25 @@ class SettingsScreen extends StatelessWidget {
                       title: localizations.settings_screen_language_english,
                       isSelected: locale == const Locale('en'),
                       onTap: () => onLocaleChanged(const Locale('en')),
+                    ),
+                    const Divider(),
+                    ValueListenableBuilder<bool>(
+                      valueListenable: examsEnabled,
+                      builder: (context, isEnabled, _) => ListTile(
+                        title: Text(
+                          localizations.settings_screen_exams_enabled,
+                        ),
+                        subtitle: isEnabled
+                            ? null
+                            : Text(
+                                localizations.settings_screen_exams_disabled_hint,
+                              ),
+                        trailing: Switch(
+                          key: const Key('settings-exams-enabled'),
+                          value: isEnabled,
+                          onChanged: onExamsEnabledChanged,
+                        ),
+                      ),
                     ),
                   ],
                 ),

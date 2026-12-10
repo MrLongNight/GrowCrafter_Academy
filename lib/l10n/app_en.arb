@@ -165,5 +165,13 @@
   "game_event_grow_mode_unlocked": "Grow mode unlocked.",
   "@game_event_grow_mode_unlocked": {
     "description": "Notice that the player unlocked the grow simulation mode."
+  },
+  "settings_screen_exams_enabled": "Enable course exams",
+  "@settings_screen_exams_enabled": {
+    "description": "Toggle course exams on or off."
+  },
+  "settings_screen_exams_disabled_hint": "When disabled, a course part is completed only after every base section has been opened and marked as understood. Categories already unlocked remain available.",
+  "@settings_screen_exams_disabled_hint": {
+    "description": "Explains the alternative course completion rule when exams are disabled."
   }
 }

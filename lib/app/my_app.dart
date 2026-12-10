@@ -26,6 +26,8 @@ class MyApp extends ConsumerStatefulWidget {
 
 class _MyAppState extends ConsumerState<MyApp> {
   final ValueNotifier<Locale?> _selectedLocale = ValueNotifier(null);
+  final ValueNotifier<bool> _examsEnabled = ValueNotifier(true);
+  bool _hasPendingExamPreference = false;
   AppLifecycleService? _lifecycle;
 
   @override
@@ -58,13 +60,42 @@ class _MyAppState extends ConsumerState<MyApp> {
     )..attach();
     _lifecycle = lifecycle;
     await lifecycle.resume();
+    if (!mounted) return;
+    final loadedState = session.currentState;
+    if (loadedState != null) {
+      if (_hasPendingExamPreference) {
+        session.currentState = loadedState.copyWith(
+          settings: loadedState.settings.copyWith(
+            examsEnabled: _examsEnabled.value,
+          ),
+        );
+        session.scheduleSave();
+      } else {
+        _examsEnabled.value = loadedState.settings.examsEnabled;
+      }
+    }
   }
 
   @override
   void dispose() {
     _lifecycle?.dispose();
     _selectedLocale.dispose();
+    _examsEnabled.dispose();
     super.dispose();
+  }
+
+  void _updateExamsEnabled(bool enabled) {
+    _examsEnabled.value = enabled;
+    final session = ref.read(gameSessionProvider.notifier);
+    final current = session.currentState;
+    if (current == null) {
+      _hasPendingExamPreference = true;
+      return;
+    }
+    session.currentState = current.copyWith(
+      settings: current.settings.copyWith(examsEnabled: enabled),
+    );
+    session.scheduleSave();
   }
 
   @override
@@ -93,9 +124,11 @@ class _MyAppState extends ConsumerState<MyApp> {
                 MaterialPageRoute<void>(
                   builder: (_) => SettingsScreen(
                     selectedLocale: _selectedLocale,
+                    examsEnabled: _examsEnabled,
                     onLocaleChanged: (locale) {
                       _selectedLocale.value = locale;
                     },
+                    onExamsEnabledChanged: _updateExamsEnabled,
                   ),
                 ),
               );

@@ -77,3 +77,5 @@
 | D-051 | 2026-12-10 | Deterministische Prüfungs-Engine | Prüfungszeit kommt ausschließlich aus Clock; Auswahl und Antwortreihenfolge aus SeededRng-Forks mit attemptNumber; Teilprüfung 5/15/180s, Abschluss 8/30/300s, 70 % | Keine Random()/DateTime.now()-Aufrufe im Exam-Core. Abschlussprüfung erzwingt mindestens eine Frage aus jedem der sieben Teile. Fragen benötigen mindestens zwei Quellen und Status approved. Fehlantworten liefern Section-Lernlinks; Wiederholungen sind straffrei. | fest |
 
 | D-052 | 2026-12-10 | GrowModeUnlocked-Ereignis | Die Freigabe des Grow-Modus erzeugt genau einmal ein typisiertes Erfolgsereignis mit DE/EN-Lokalisierung | UnlockService gibt den Zustandsübergang samt Event zurück; UI konsumiert Event statt Freigabe selbst abzuleiten. | fest |
+
+| D-053 | 2026-12-10 | Prüfungen optional | Exam-Schalter liegt in den Einstellungen; deaktiviert ersetzt Lesen + Verstanden aller Basisabschnitte die Teilprüfung. Bereits freigeschaltete Kategorien bleiben erhalten. | Preference wird im GameState gespeichert und nach dem Laden aus dem Save initialisiert. | fest |
