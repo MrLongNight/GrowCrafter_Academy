@@ -43,22 +43,25 @@ void main() {
   };
 
   group('ExamEngine', () {
-    test('selects unique questions and preserves the correct answer after shuffle', () {
-      final engine = ExamEngine(
-        random: SeededRng(7),
-        clock: FakeClock(DateTime.utc(2026, 12, 10)),
-      );
-      final attempt = engine.startAttempt(partId: 'part_1', pool: partPool());
-      expect(attempt.questions, hasLength(5));
-      expect(
-        attempt.questions.map((item) => item.question.id).toSet(),
-        hasLength(5),
-      );
-      for (final item in attempt.questions) {
-        expect(item.answers, containsAll(['A', 'B', 'C', 'D']));
-        expect(item.answers[item.correctIndex], 'C');
-      }
-    });
+    test(
+      'selects unique questions and preserves the correct answer after shuffle',
+      () {
+        final engine = ExamEngine(
+          random: SeededRng(7),
+          clock: FakeClock(DateTime.utc(2026, 12, 10)),
+        );
+        final attempt = engine.startAttempt(partId: 'part_1', pool: partPool());
+        expect(attempt.questions, hasLength(5));
+        expect(
+          attempt.questions.map((item) => item.question.id).toSet(),
+          hasLength(5),
+        );
+        for (final item in attempt.questions) {
+          expect(item.answers, containsAll(['A', 'B', 'C', 'D']));
+          expect(item.answers[item.correctIndex], 'C');
+        }
+      },
+    );
 
     test('same seed reproduces selection and answer order', () {
       final first = ExamEngine(
@@ -74,10 +77,7 @@ void main() {
         second.questions.map((item) => item.question.id).toList(),
       );
       for (var index = 0; index < first.questions.length; index++) {
-        expect(
-          first.questions[index].answers,
-          second.questions[index].answers,
-        );
+        expect(first.questions[index].answers, second.questions[index].answers);
       }
     });
 
@@ -115,24 +115,31 @@ void main() {
       );
     });
 
-    test('scores at the configured pass threshold and returns learning links', () {
-      final clock = FakeClock(DateTime.utc(2026, 12, 10));
-      final engine = ExamEngine(random: SeededRng(2), clock: clock);
-      final attempt = engine.startAttempt(partId: 'part_1', pool: partPool());
-      final answers = {
-        for (var index = 0; index < attempt.questions.length; index++)
-          attempt.questions[index].question.id:
-              (index < 4 ? attempt.questions[index].correctIndex : -1),
-      };
-      final result = engine.submit(
-        attempt: attempt,
-        answersByQuestionId: answers,
-      );
-      expect(result.scorePercent, 80);
-      expect(result.passed, isTrue);
-      expect(result.incorrectAnswers, hasLength(1));
-      expect(result.incorrectAnswers.single.learningLink, startsWith('section_'));
-    });
+    test(
+      'scores at the configured pass threshold and returns learning links',
+      () {
+        final clock = FakeClock(DateTime.utc(2026, 12, 10));
+        final engine = ExamEngine(random: SeededRng(2), clock: clock);
+        final attempt = engine.startAttempt(partId: 'part_1', pool: partPool());
+        final answers = {
+          for (var index = 0; index < attempt.questions.length; index++)
+            attempt.questions[index].question.id: (index < 4
+                ? attempt.questions[index].correctIndex
+                : -1),
+        };
+        final result = engine.submit(
+          attempt: attempt,
+          answersByQuestionId: answers,
+        );
+        expect(result.scorePercent, 80);
+        expect(result.passed, isTrue);
+        expect(result.incorrectAnswers, hasLength(1));
+        expect(
+          result.incorrectAnswers.single.learningLink,
+          startsWith('section_'),
+        );
+      },
+    );
 
     test('times out using the injected external clock', () {
       final clock = FakeClock(DateTime.utc(2026, 12, 10));
@@ -210,8 +217,9 @@ void main() {
         attempt: attempt,
         answersByQuestionId: {
           for (var index = 0; index < attempt.questions.length; index++)
-            attempt.questions[index].question.id:
-                (index < 6 ? attempt.questions[index].correctIndex : -1),
+            attempt.questions[index].question.id: (index < 6
+                ? attempt.questions[index].correctIndex
+                : -1),
         },
       );
       expect(result.scorePercent, 75);

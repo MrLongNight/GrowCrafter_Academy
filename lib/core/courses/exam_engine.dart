@@ -214,15 +214,18 @@ final class ExamEngine {
     }
 
     final selected = _shuffle(pool);
-    final presented = selected.take(questionCount).map((question) {
-      final answers = _shuffle(question.answers);
-      final correctAnswer = question.answers[question.correctIndex];
-      return ExamAttemptQuestion(
-        question: question,
-        answers: answers,
-        correctIndex: answers.indexOf(correctAnswer),
-      );
-    }).toList(growable: false);
+    final presented = selected
+        .take(questionCount)
+        .map((question) {
+          final answers = _shuffle(question.answers);
+          final correctAnswer = question.answers[question.correctIndex];
+          return ExamAttemptQuestion(
+            question: question,
+            answers: answers,
+            correctIndex: answers.indexOf(correctAnswer),
+          );
+        })
+        .toList(growable: false);
 
     return ExamAttempt._(
       questions: List<ExamAttemptQuestion>.unmodifiable(presented),
