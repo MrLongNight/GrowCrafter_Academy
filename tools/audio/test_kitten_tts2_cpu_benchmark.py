@@ -5,9 +5,13 @@ from pathlib import Path
 # Make repository modules importable when this file is executed directly.
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from tools.audio.kitten_tts2_config import benchmark_settings
+from kitten_tts_cpp import KittenTTS
 
 
 class BenchmarkSettingsTests(unittest.TestCase):
+    def test_native_cpu_binding_imports(self):
+        self.assertTrue(callable(KittenTTS))
+
     def test_empty_github_dispatch_inputs_use_defaults(self):
         self.assertEqual(benchmark_settings({"KITTEN_VOICE": "", "KITTEN_THREADS": ""}), ("Bella", 4))
 

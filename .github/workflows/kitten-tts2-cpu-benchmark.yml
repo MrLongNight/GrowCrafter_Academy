@@ -51,8 +51,9 @@ jobs:
       - name: Install native CPU inference bindings
         run: |
           python -m pip install --upgrade pip
+          python -m pip install --no-deps torch==2.13.0 --index-url https://download.pytorch.org/whl/cpu
           python -m pip install --no-deps kitten_tts_cpp
-          python -m pip install numpy huggingface_hub
+          python -m pip install certifi soundfile numpy huggingface_hub
       - name: Validate benchmark definition
         run: python tools/audio/test_kitten_tts2_cpu_benchmark.py -v
       - name: Generate ten individual WAV samples
