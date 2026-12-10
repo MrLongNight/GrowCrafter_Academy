@@ -8,10 +8,13 @@ import 'package:material_ui/material_ui.dart';
 /// First screen of the Academy and live overview of the current game.
 class HomeScreen extends ConsumerWidget {
   /// Creates the home screen.
-  const HomeScreen({required this.onOpenSettings, super.key});
+  const HomeScreen({required this.onOpenSettings, required this.onOpenGame, super.key});
 
   /// Opens the language and application settings.
   final ValueChanged<BuildContext> onOpenSettings;
+
+  /// Opens the interactive grow-room scene.
+  final ValueChanged<BuildContext> onOpenGame;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -29,6 +32,11 @@ class HomeScreen extends ConsumerWidget {
         // l10n-ignore: App title is already defined by the application package.
         title: const Text('GrowCrafter Academy'),
         actions: [
+          IconButton(
+            onPressed: () => onOpenGame(context),
+            tooltip: 'Grow-Raum öffnen',
+            icon: const Icon(Icons.videogame_asset_outlined),
+          ),
           IconButton(
             onPressed: () => onOpenSettings(context),
             tooltip: localizations.home_screen_settings_action,
