@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "GrowCrafter Academy",
-  "notes": "Original PNG master files are archived under assets/source/generated/. The sprite import pipeline can preserve existing alpha or, for explicitly configured magenta-background tests, remove edge-connected magenta and magenta-tinted shadows before cropping and normalization. Original masters are not runtime assets. Transparency pipeline: enclosed magenta regions are keyed only for confirmed assets; the harvest category sprite is mapped to master-sheet cell 8.",
+  "notes": "Original PNG master files are archived under assets/source/generated/. The sprite import pipeline can preserve existing alpha or, for explicitly configured magenta-background tests, remove edge-connected magenta and magenta-tinted shadows before cropping and normalization. Original masters are not runtime assets. Transparency pipeline: enclosed magenta regions are keyed only for confirmed assets; the harvest category sprite is mapped to master-sheet cell 8. Filename suffix `_final.png` currently reflects the historical processing/output naming only; it is not an approval signal. The manifest `status` and `licenseVerified` fields are authoritative. At the 2026-12-10 audit, no image asset is approved and licenseVerified is false for all retained entries.",
   "assets": [
     {
       "id": "grow_tent_closed",
@@ -275,36 +275,6 @@
       "notes": "Rotor-Animationsframe 6/6 des Einsteiger-/Low-Budget-Modells; einheitlicher Dateistamm equip_umluftventilator_anim_.",
       "price_class": "einsteiger",
       "price_class_label": "Einsteiger / Low Budget",
-      "licenseVerified": false
-    },
-    {
-      "id": "equip_umluftventilator_anim_07",
-      "phase": "MVP",
-      "status": "rejected",
-      "promptId": "cmxdqt0iy000al9084q16tkkh",
-      "source": "game_asset_studio",
-      "date": "2026-12-07",
-      "sourceId": "umluftventilator_ingame_base",
-      "file": "assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_07_final.png",
-      "role": "sprite",
-      "transferStatus": "in_repo",
-      "processing": "rotor_frame_generated",
-      "notes": "Nicht mehr Teil des einheitlichen 6-Frame-Sets; veralteter Frame aus früherer Basisanimation.",
-      "licenseVerified": false
-    },
-    {
-      "id": "equip_umluftventilator_anim_08",
-      "phase": "MVP",
-      "status": "rejected",
-      "promptId": "cmxdqt0iy000al9084q16tkkh",
-      "source": "game_asset_studio",
-      "date": "2026-12-07",
-      "sourceId": "umluftventilator_ingame_base",
-      "file": "assets/sprites/equipment/umluftventilator/equip_umluftventilator_anim_08_final.png",
-      "role": "sprite",
-      "transferStatus": "in_repo",
-      "processing": "rotor_frame_generated",
-      "notes": "Nicht mehr Teil des einheitlichen 6-Frame-Sets; veralteter Frame aus früherer Basisanimation.",
       "licenseVerified": false
     },
     {
