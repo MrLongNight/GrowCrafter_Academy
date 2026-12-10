@@ -65,7 +65,6 @@ final class JournalSample {
     'stressPercent': stressPercent,
   };
 
-
 }
 
 bool _isPercent(double value) => value.isFinite && value >= 0 && value <= 100;

@@ -34,10 +34,7 @@ void main() {
         partId: 'part_1',
       );
       expect(
-        progress.isComplete(
-          examsEnabled: true,
-          requiredBaseSectionIds: {'a'},
-        ),
+        progress.isComplete(examsEnabled: true, requiredBaseSectionIds: {'a'}),
         isFalse,
       );
       progress = progress.recordExamResult(passed: false);

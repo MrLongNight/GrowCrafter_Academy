@@ -83,7 +83,6 @@ final class StoredHarvest {
     'dryWeightGrams': dryWeightGrams,
   };
 
-
 }
 
 /// Possession status and total dried weight at the player's residence.
