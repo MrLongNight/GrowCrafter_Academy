@@ -57,8 +57,8 @@ void main() {
       expect(report.score, inInclusiveRange(0, 100));
       expect(report.stars, inInclusiveRange(1, 5));
       expect(report.recommendations.map((item) => item.contentId), [
-        HarvestLearningIds.care,
         HarvestLearningIds.dryCure,
+        HarvestLearningIds.care,
       ]);
       expect(report.wetWeightGrams, 200);
       expect(report.dryWeightGrams, 44);

@@ -2,18 +2,54 @@ import 'package:growcrafter_academy/core/config/harvest_config.dart';
 import 'package:growcrafter_academy/core/sim/harvest/harvest_calculator.dart';
 
 /// The six independently explainable parts of a harvest quality score.
-enum HarvestQualityComponent { genetics, care, harvestTiming, dryCure, cleanliness, equipment }
+enum HarvestQualityComponent {
+  /// Inherited strain and phenotype quality.
+  genetics,
+  /// Time spent within optimal care ranges.
+  care,
+  /// Proximity to target maturity at harvest.
+  harvestTiming,
+  /// Combined drying and curing outcome.
+  dryCure,
+  /// Absence of contamination and avoidable hygiene issues.
+  cleanliness,
+  /// Suitability of installed grow equipment.
+  equipment,
+}
 
 /// Issues that can attach a focused lesson to the harvest report.
-enum HarvestIssue { humidDrying, fastDrying, humidCuring, poorCare, highStress, earlyHarvest, lateHarvest, cleanliness }
+enum HarvestIssue {
+  /// Drying environment was too humid.
+  humidDrying,
+  /// Drying progressed substantially faster than the target.
+  fastDrying,
+  /// Curing storage exceeded its humidity target.
+  humidCuring,
+  /// Care conditions were frequently outside target ranges.
+  poorCare,
+  /// Accumulated plant stress reduced the outcome.
+  highStress,
+  /// Harvest timing was earlier than the target.
+  earlyHarvest,
+  /// Harvest timing was later than the target.
+  lateHarvest,
+  /// Cleanliness or contamination controls were insufficient.
+  cleanliness,
+}
 
 /// Stable learning-content links used by the MVP harvest report.
 abstract final class HarvestLearningIds {
+  /// Genetics and phenotype basics.
   static const String genetics = 'indoor_basics_seeds_genetics';
+  /// Daily care and phase-specific environmental targets.
   static const String care = 'indoor_basics_care';
+  /// Maturity and harvest timing.
   static const String harvestTiming = 'indoor_basics_harvest_timing';
+  /// Drying and curing.
   static const String dryCure = 'indoor_basics_harvest_post_harvest';
+  /// Hygiene and contamination prevention.
   static const String cleanliness = 'indoor_basics_harvest_cleanliness';
+  /// Equipment selection and setup.
   static const String equipment = 'indoor_basics_climate_equipment';
 }
 
@@ -50,11 +86,17 @@ final class QualityBreakdown {
     required this.equipment,
   });
 
+  /// Normalized genetics component.
   final double genetics;
+  /// Normalized care component.
   final double care;
+  /// Normalized harvest-timing component.
   final double harvestTiming;
+  /// Normalized drying and curing component.
   final double dryCure;
+  /// Normalized cleanliness component.
   final double cleanliness;
+  /// Normalized equipment component.
   final double equipment;
 
   /// Component values in stable presentation order.
@@ -90,7 +132,9 @@ final class QualityBreakdown {
 /// One targeted lesson recommendation with its triggering reason.
 final class HarvestLearningRecommendation {
   const HarvestLearningRecommendation({required this.contentId, required this.reason});
+  /// Stable learning-content identifier.
   final String contentId;
+  /// Localizable reason key describing the trigger.
   final String reason;
 }
 
@@ -109,7 +153,9 @@ final class HarvestReport {
     void add(String id, String reason) {
       if (seen.add(id)) recommendations.add(HarvestLearningRecommendation(contentId: id, reason: reason));
     }
-    for (final entry in quality.components.entries) {
+    final weakestFirst = quality.components.entries.toList()
+      ..sort((left, right) => left.value.compareTo(right.value));
+    for (final entry in weakestFirst) {
       if (entry.value < harvestScoreRecommendationThreshold) {
         add(_contentIdFor(entry.key), 'weak_${entry.key.name}');
       }
@@ -157,13 +203,20 @@ final class HarvestReport {
     HarvestQualityComponent.equipment => HarvestLearningIds.equipment,
   };
 
+  /// Estimated wet harvest mass in grams.
   final double wetWeightGrams;
+  /// Estimated dry harvest mass in grams.
   final double dryWeightGrams;
+  /// Total simulated time from grow start through curing.
   final Duration totalDuration;
+  /// Component-level quality breakdown.
   final QualityBreakdown quality;
+  /// Stable issue keys collected during the grow.
   final List<String> errors;
   /// Deduplicated lesson links, weakest components first.
   final List<HarvestLearningRecommendation> recommendations;
+  /// Final score from 0 to 100.
   int get score => quality.score;
+  /// Final rating from one to five stars.
   int get stars => quality.stars;
 }
