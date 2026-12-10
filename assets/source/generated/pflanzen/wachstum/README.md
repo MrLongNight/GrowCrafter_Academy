@@ -16,3 +16,6 @@ Alle vier sind getrennte Einzelbilder mit gleichem Stil-/Kamera-Briefing und wer
 - Erntereif: `plant_growth_harvest_ready_source.png`
 
 Freistellungs-QA: Bei Pflanzenkörpern wird zusätzlich die eingeschlossene Magenta-Key-Farbe entfernt, weil die Bildgenerierung Magenta-Flächen zwischen überlappenden Zweigen einschließen kann. Die Freigabe erfordert einen Checkerboard-Kontaktbogen ohne Pink-Reste und mit intakten dunklen Konturen.
+- Keimling: `plant_growth_sprout_source.png`
+- Sämling 1 früh: `plant_growth_seedling1_early_source.png`
+- Sämling 2 spät: `plant_growth_seedling2_late_source.png`

@@ -10,3 +10,6 @@ Die erste aktive Reihe besteht aus vier Einzelbildern (VEG1 früh, VEG2 mittel, 
 - Erntereif: `plant_growth_harvest_ready_final.png`
 
 **Alpha-Korrektur:** Für alle sieben neuen Pflanzenphasen ist die Entfernung eingeschlossener Magenta-Key-Flächen aktiviert. Die erste QA-Runde zeigte Pink-Reste in den Zwischenräumen der Zweige; die Dateien werden deshalb erneut verarbeitet und vor einer Freigabe visuell geprüft.
+- Keimling: `plant_growth_sprout_final.png`
+- Sämling 1 früh: `plant_growth_seedling1_early_final.png`
+- Sämling 2 spät: `plant_growth_seedling2_late_final.png`

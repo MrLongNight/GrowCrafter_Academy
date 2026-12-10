@@ -311,6 +311,21 @@
       "id": "plant_growth_harvest_ready",
       "url": "https://nebulacafe.studio/api/image/cmxhq1hlb000fl0077f045s88?i=0&download=1",
       "path": "assets/source/generated/pflanzen/wachstum/plant_growth_harvest_ready_source.png"
+    },
+    {
+      "id": "plant_growth_sprout",
+      "url": "https://nebulacafe.studio/api/image/cmxhq68es000hl007dll2tt1n?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/wachstum/plant_growth_sprout_source.png"
+    },
+    {
+      "id": "plant_growth_seedling1_early",
+      "url": "https://nebulacafe.studio/api/image/cmxhq6f2n000jl007j4ktg2rr?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/wachstum/plant_growth_seedling1_early_source.png"
+    },
+    {
+      "id": "plant_growth_seedling2_late",
+      "url": "https://nebulacafe.studio/api/image/cmxhq6llv000ll007vx04z4mo?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/wachstum/plant_growth_seedling2_late_source.png"
     }
   ],
   "processing": "assets/processing.json"

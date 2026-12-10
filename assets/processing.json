@@ -1912,6 +1912,84 @@
         "remove_interior_key": true
       },
       "qa_note": "QA correction 2: source contains both the configured magenta and pure #FF00FF in enclosed background gaps. Remove enclosed pixels with expanded magenta chroma tolerance; inspect for residual pink pixels and preserved outlines."
+    },
+    {
+      "id": "plant_growth_sprout",
+      "source": "assets/source/generated/pflanzen/wachstum/plant_growth_sprout_source.png",
+      "mode": "single",
+      "output": "assets/sprites/pflanzen/wachstum/plant_growth_sprout_final.png",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "content_scale": 0.92,
+      "background_removal": {
+        "color": [
+          236,
+          19,
+          145
+        ],
+        "chroma_tolerance": 0.16,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35,
+        "auto_color_from_border": true,
+        "auto_chroma_tolerance": 0.16,
+        "min_removed_fraction": 0.1,
+        "max_residual_edge_fraction": 0.02,
+        "remove_interior_key": true
+      },
+      "qa_note": "Early plant stage master. Remove enclosed and edge-connected magenta variants; verify true transparent gaps and intact fine leaf edges."
+    },
+    {
+      "id": "plant_growth_seedling1_early",
+      "source": "assets/source/generated/pflanzen/wachstum/plant_growth_seedling1_early_source.png",
+      "mode": "single",
+      "output": "assets/sprites/pflanzen/wachstum/plant_growth_seedling1_early_final.png",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "content_scale": 0.92,
+      "background_removal": {
+        "color": [
+          236,
+          19,
+          145
+        ],
+        "chroma_tolerance": 0.16,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35,
+        "auto_color_from_border": true,
+        "auto_chroma_tolerance": 0.16,
+        "min_removed_fraction": 0.1,
+        "max_residual_edge_fraction": 0.02,
+        "remove_interior_key": true
+      },
+      "qa_note": "Early plant stage master. Remove enclosed and edge-connected magenta variants; verify true transparent gaps and intact fine leaf edges."
+    },
+    {
+      "id": "plant_growth_seedling2_late",
+      "source": "assets/source/generated/pflanzen/wachstum/plant_growth_seedling2_late_source.png",
+      "mode": "single",
+      "output": "assets/sprites/pflanzen/wachstum/plant_growth_seedling2_late_final.png",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "content_scale": 0.92,
+      "background_removal": {
+        "color": [
+          236,
+          19,
+          145
+        ],
+        "chroma_tolerance": 0.16,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35,
+        "auto_color_from_border": true,
+        "auto_chroma_tolerance": 0.16,
+        "min_removed_fraction": 0.1,
+        "max_residual_edge_fraction": 0.02,
+        "remove_interior_key": true
+      },
+      "qa_note": "Early plant stage master. Remove enclosed and edge-connected magenta variants; verify true transparent gaps and intact fine leaf edges."
     }
   ]
 }
