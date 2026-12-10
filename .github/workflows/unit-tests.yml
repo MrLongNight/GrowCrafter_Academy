@@ -1,6 +1,18 @@
 name: Flutter Quality Checks
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'lib/**'
+      - 'test/**'
+      - 'tool/**'
+      - 'assets/content/**'
+      - 'pubspec.yaml'
+      - 'pubspec.lock'
+      - 'analysis_options.yaml'
+      - '.github/workflows/unit-tests.yml'
   pull_request:
     branches:
       - main
