@@ -66,11 +66,6 @@ final class CourseUnlockMap {
 
 /// Persisted set of course unlocks and completion flags.
 final class CourseUnlockState {
-  /// Creates an empty state with both basic courses available.
-  factory CourseUnlockState.initial() => CourseUnlockState(
-    unlockedCourseIds: const {'indoor_basics', 'outdoor_basics'},
-  );
-
   /// Creates a validated unlock state.
   factory CourseUnlockState({
     Set<String> unlockedCategoryIds = const {},
@@ -86,6 +81,35 @@ final class CourseUnlockState {
     growModeUnlocked: growModeUnlocked,
   );
 
+  /// Creates an empty state with both basic courses available.
+  factory CourseUnlockState.initial() => CourseUnlockState();
+
+  /// Restores unlock state.
+  factory CourseUnlockState.fromJson(Map<String, Object?> json) {
+    final growModeUnlocked = json['growModeUnlocked'];
+    if (growModeUnlocked is! bool) {
+      throw const FormatException('Invalid growModeUnlocked flag.');
+    }
+    return CourseUnlockState(
+      unlockedCategoryIds: readJsonStringArray(
+        json['unlockedCategoryIds'],
+        'unlockedCategoryIds',
+      ).toSet(),
+      completedPartKeys: readJsonStringArray(
+        json['completedPartKeys'],
+        'completedPartKeys',
+      ).toSet(),
+      completedCourseIds: readJsonStringArray(
+        json['completedCourseIds'],
+        'completedCourseIds',
+      ).toSet(),
+      unlockedCourseIds: readJsonStringArray(
+        json['unlockedCourseIds'],
+        'unlockedCourseIds',
+      ).toSet(),
+      growModeUnlocked: growModeUnlocked,
+    );
+  }
   const CourseUnlockState._({
     required this.unlockedCategoryIds,
     required this.completedPartKeys,
@@ -133,32 +157,7 @@ final class CourseUnlockState {
     'growModeUnlocked': growModeUnlocked,
   };
 
-  /// Restores unlock state.
-  factory CourseUnlockState.fromJson(Map<String, Object?> json) {
-    final growModeUnlocked = json['growModeUnlocked'];
-    if (growModeUnlocked is! bool) {
-      throw const FormatException('Invalid growModeUnlocked flag.');
-    }
-    return CourseUnlockState(
-      unlockedCategoryIds: readJsonStringArray(
-        json['unlockedCategoryIds'],
-        'unlockedCategoryIds',
-      ).toSet(),
-      completedPartKeys: readJsonStringArray(
-        json['completedPartKeys'],
-        'completedPartKeys',
-      ).toSet(),
-      completedCourseIds: readJsonStringArray(
-        json['completedCourseIds'],
-        'completedCourseIds',
-      ).toSet(),
-      unlockedCourseIds: readJsonStringArray(
-        json['unlockedCourseIds'],
-        'unlockedCourseIds',
-      ).toSet(),
-      growModeUnlocked: growModeUnlocked,
-    );
-  }
+
 }
 
 /// Applies course completion and final-exam rules without mutating state.

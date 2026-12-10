@@ -215,20 +215,28 @@ final class ExamEngine {
     Set<String> requiredPartIds = const {},
   }) {
     if (attemptNumber < 1 || pool.length < minimumPoolSize) {
-      throw ArgumentError('Invalid attempt number or undersized question pool.');
+      throw ArgumentError(
+        'Invalid attempt number or undersized question pool.',
+      );
     }
-    if (pool.any((question) => question.reviewStatus != ContentReviewStatus.approved)) {
+    if (pool.any(
+      (question) => question.reviewStatus != ContentReviewStatus.approved,
+    )) {
       throw StateError('Unapproved questions cannot be used in an exam.');
     }
     if (pool.map((question) => question.id).toSet().length != pool.length) {
       throw ArgumentError('Question pool contains duplicate IDs.');
     }
-    if (requiredPartIds.isEmpty && pool.any((question) => question.partId != partId)) {
+    if (requiredPartIds.isEmpty &&
+        pool.any((question) => question.partId != partId)) {
       throw ArgumentError('Question pool contains another course part.');
     }
     if (requiredPartIds.isNotEmpty &&
         (requiredPartIds.length > questionCount ||
-            !pool.map((question) => question.partId).toSet().containsAll(requiredPartIds))) {
+            !pool
+                .map((question) => question.partId)
+                .toSet()
+                .containsAll(requiredPartIds))) {
       throw ArgumentError('Question pool does not cover the required parts.');
     }
 
@@ -254,15 +262,19 @@ final class ExamEngine {
       _shuffle(selected, questionRng);
     }
 
-    final presented = selected.map((question) {
-      final answers = List<String>.of(question.answers);
-      _shuffle(answers, answerRng);
-      return ExamAttemptQuestion(
-        question: question,
-        answers: answers,
-        correctIndex: answers.indexOf(question.answers[question.correctIndex]),
-      );
-    }).toList(growable: false);
+    final presented = selected
+        .map((question) {
+          final answers = List<String>.of(question.answers);
+          _shuffle(answers, answerRng);
+          return ExamAttemptQuestion(
+            question: question,
+            answers: answers,
+            correctIndex: answers.indexOf(
+              question.answers[question.correctIndex],
+            ),
+          );
+        })
+        .toList(growable: false);
 
     return ExamAttempt._(
       questions: List.unmodifiable(presented),
@@ -317,7 +329,6 @@ final class FinalExamEngine {
         questionCount: examFinalQuestionCount,
         minimumPoolSize: examFinalMinimumPoolSize,
         timeLimit: const Duration(seconds: examFinalTimeLimitSeconds),
-        passingPercent: examPassingPercent,
       );
 
   final ExamEngine _engine;
@@ -332,7 +343,8 @@ final class FinalExamEngine {
       throw ArgumentError('Final exam must include all seven course parts.');
     }
     final coveredPartIds = pool.map((question) => question.partId).toSet();
-    if (coveredPartIds.length != 7 || !coveredPartIds.containsAll(requiredPartIds)) {
+    if (coveredPartIds.length != 7 ||
+        !coveredPartIds.containsAll(requiredPartIds)) {
       throw ArgumentError('Final exam pool must cover all seven course parts.');
     }
     return _engine.startAttempt(

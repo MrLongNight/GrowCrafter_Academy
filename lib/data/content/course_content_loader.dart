@@ -1,5 +1,5 @@
 import 'package:growcrafter_academy/core/courses/course_models.dart';
-import 'package:growcrafter_academy/core/services/app_appLogger.dart';
+import 'package:growcrafter_academy/core/services/app_logger.dart';
 
 /// Reads an asset by its bundle-relative path; returns null when it is absent.
 typedef ContentAssetReader = Future<String?> Function(String path);
@@ -94,7 +94,8 @@ final class CourseContentLoader {
     }
 
     final document = _parse(source, resolvedLanguage, usedFallback);
-    if (releaseBuild && document.reviewStatus != ContentReviewStatus.approved) {
+    final isApproved = document.reviewStatus == ContentReviewStatus.approved;
+    if (releaseBuild && !isApproved) {
       throw FormatException(
         'Unapproved content cannot be loaded in a release build: ${document.id}',
       );
@@ -110,7 +111,7 @@ final class CourseContentLoader {
         value == '.' ||
         value == '..' ||
         value.contains('/') ||
-        value.contains('\\')) {
+        value.codeUnits.contains(92)) {
       throw ArgumentError.value(value, field, 'Invalid asset path segment.');
     }
   }
@@ -145,7 +146,7 @@ final class CourseContentLoader {
     }
     if (goals.isEmpty || sources.length < 2 || body.isEmpty) {
       throw const FormatException(
-        'Content requires learning goals, at least two sources and Markdown body.',
+        'Content requires goals, two sources and a Markdown body.',
       );
     }
     return CourseContentDocument(

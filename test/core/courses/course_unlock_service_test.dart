@@ -3,7 +3,7 @@ import 'package:growcrafter_academy/core/courses/course_models.dart';
 import 'package:growcrafter_academy/core/courses/course_progress.dart';
 import 'package:growcrafter_academy/core/courses/course_unlock_service.dart';
 
-const _mapping = {
+const Map<String, Object?> _mapping = {
   'courseId': 'indoor_basics',
   'parts': {
     'part_1': 'genetics',

@@ -48,35 +48,36 @@ void main() {
   };
 
   group('ExamEngine', () {
-    test('selects unique questions and shuffles answer order deterministically', () {
-      final clock = FakeClock(DateTime.utc(2026, 12, 10));
-      final first = ExamEngine(rng: SeededRng(7), clock: clock).startAttempt(
-        partId: 'part_1',
-        pool: partPool(),
-        attemptNumber: 1,
-      );
-      final repeated = ExamEngine(rng: SeededRng(7), clock: clock).startAttempt(
-        partId: 'part_1',
-        pool: partPool(),
-        attemptNumber: 1,
-      );
+    test(
+      'selects unique questions and shuffles answer order deterministically',
+      () {
+        final clock = FakeClock(DateTime.utc(2026, 12, 10));
+        final first = ExamEngine(
+          rng: SeededRng(7),
+          clock: clock,
+        ).startAttempt(partId: 'part_1', pool: partPool(), attemptNumber: 1);
+        final repeated = ExamEngine(
+          rng: SeededRng(7),
+          clock: clock,
+        ).startAttempt(partId: 'part_1', pool: partPool(), attemptNumber: 1);
 
-      expect(first.questions, hasLength(5));
-      expect(
-        first.questions.map((item) => item.question.id).toSet(),
-        hasLength(5),
-      );
-      expect(
-        first.questions.map((item) => item.question.id),
-        repeated.questions.map((item) => item.question.id),
-      );
-      for (var index = 0; index < first.questions.length; index++) {
-        final item = first.questions[index];
-        expect(item.answers, containsAll(['A', 'B', 'C', 'D']));
-        expect(item.answers[item.correctIndex], 'C');
-        expect(item.answers, repeated.questions[index].answers);
-      }
-    });
+        expect(first.questions, hasLength(5));
+        expect(
+          first.questions.map((item) => item.question.id).toSet(),
+          hasLength(5),
+        );
+        expect(
+          first.questions.map((item) => item.question.id),
+          repeated.questions.map((item) => item.question.id),
+        );
+        for (var index = 0; index < first.questions.length; index++) {
+          final item = first.questions[index];
+          expect(item.answers, containsAll(['A', 'B', 'C', 'D']));
+          expect(item.answers[item.correctIndex], 'C');
+          expect(item.answers, repeated.questions[index].answers);
+        }
+      },
+    );
 
     test('rejects undersized, mixed-part, duplicate and unapproved pools', () {
       final engine = ExamEngine(
@@ -263,8 +264,9 @@ void main() {
         attempt: attempt,
         answersByQuestionId: {
           for (var index = 0; index < attempt.questions.length; index++)
-            attempt.questions[index].question.id:
-                (index < 6 ? attempt.questions[index].correctIndex : -1),
+            attempt.questions[index].question.id: (index < 6
+                ? attempt.questions[index].correctIndex
+                : -1),
         },
       );
 

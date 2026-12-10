@@ -27,6 +27,28 @@ final class CourseProgress {
     );
   }
 
+  /// Restores a validated progress record.
+  factory CourseProgress.fromJson(Map<String, Object?> json) {
+    final attempts = json['examAttempts'];
+    final passed = json['examPassed'];
+    if (attempts is! int || passed is! bool) {
+      throw const FormatException('Invalid course progress fields.');
+    }
+    return CourseProgress(
+      courseId: json['courseId'] is String ? json['courseId']! as String : '',
+      partId: json['partId'] is String ? json['partId']! as String : '',
+      readSectionIds: readJsonStringArray(
+        json['readSectionIds'],
+        'readSectionIds',
+      ).toSet(),
+      understoodSectionIds: readJsonStringArray(
+        json['understoodSectionIds'],
+        'understoodSectionIds',
+      ).toSet(),
+      examAttempts: attempts,
+      examPassed: passed,
+    );
+  }
   const CourseProgress._({
     required this.courseId,
     required this.partId,
@@ -113,26 +135,5 @@ final class CourseProgress {
     'examPassed': examPassed,
   };
 
-  /// Restores a validated progress record.
-  factory CourseProgress.fromJson(Map<String, Object?> json) {
-    final attempts = json['examAttempts'];
-    final passed = json['examPassed'];
-    if (attempts is! int || passed is! bool) {
-      throw const FormatException('Invalid course progress fields.');
-    }
-    return CourseProgress(
-      courseId: json['courseId'] is String ? json['courseId']! as String : '',
-      partId: json['partId'] is String ? json['partId']! as String : '',
-      readSectionIds: readJsonStringArray(
-        json['readSectionIds'],
-        'readSectionIds',
-      ).toSet(),
-      understoodSectionIds: readJsonStringArray(
-        json['understoodSectionIds'],
-        'understoodSectionIds',
-      ).toSet(),
-      examAttempts: attempts,
-      examPassed: passed,
-    );
-  }
+
 }
