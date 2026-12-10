@@ -32,7 +32,7 @@ Geprüft: vollständiger Git-Tree von `main` (rekursiv), Audio-Inventar, Lizenzp
 | `assets/audio/scene-audio/` | leise Ambience-Beds und Geräte-State-Loops | derzeit absichtlich leer |
 | `assets/audio/music/` | Musiktracks und separat abgelegte Musikkandidaten | nur freigegebene Runtime-Dateien einbinden |
 | `assets/audio/samples/` | Alternativen und Vergleichs-Samples | nicht einbinden |
-| `assets/audio/sources/` | Quellenrecherche und Beschaffungsnotizen, keine Audiodateien | nicht einbinden |
+| `assets/audio/SOURCE-RESEARCH.md` | Quellenrecherche und Beschaffungsnotizen, keine Audiodateien | Dokumentation |
 | `assets/content/de/`, `assets/content/en/` | späteres lokales Spiel-/Kurscontent-JSON | derzeit Platzhalter; bestehende UI-Lokalisierung liegt in `lib/l10n/` |
 | `assets/data/` | strukturierte Laufzeitdaten, aktuell `strains.json` | `strains.json` ist eingebunden |
 
@@ -72,14 +72,13 @@ Die 30 importierten SFX sind vorhanden, aber nicht automatisch hör- oder mixfre
 
 ## Leere bzw. nur dokumentierte Unterordner
 
-Diese 26 Verzeichnisse enthalten aktuell ausschließlich eine README oder einen `.gitkeep`-Platzhalter. Sie sind nach Sichtung der Projektstruktur als geplante Slots belassen; sie enthalten **keine** finalen Assets:
+Diese 25 Verzeichnisse enthalten aktuell ausschließlich eine README oder einen `.gitkeep`-Platzhalter. Sie sind nach Sichtung der Projektstruktur als geplante Slots belassen; sie enthalten **keine** finalen Assets:
 
 - `assets/animations/charakter/`
 - `assets/animations/pflanzen/`
 - `assets/animations/szenen/`
 - `assets/atlases/`
 - `assets/audio/scene-audio/`
-- `assets/audio/sources/`
 - `assets/backgrounds/entsorgung/`
 - `assets/backgrounds/growshop/`
 - `assets/backgrounds/job/`
