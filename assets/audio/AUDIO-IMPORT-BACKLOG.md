@@ -52,7 +52,7 @@ Upstream directory for these files: https://raw.githubusercontent.com/Mcamento8/
 
 ## Import status – 10.12.2026
 
-- <badge>Imported</badge> 30/30 OGG files committed to `main` in commit `2ccfe1af991de9fcfb43fe6827aa14eeffba832e`.
+- **Imported:** 30/30 OGG files committed to `main` in commit `2ccfe1af991de9fcfb43fe6827aa14eeffba832e`.
 - Runtime candidates now present: 5 concrete footsteps, 5 wood footsteps, 5 grass footsteps, 5 light glass impacts, 3 heavy glass impacts, 4 door-close variants and 3 soft-fall accents.
 - Source licence declaration: CC0-1.0; source pack URLs and published SHA-256 values are recorded in the upstream index. Downloaded byte sizes matched the index, and three representative repository blobs were fetched back and matched their created Git blob IDs.
 - Still pending before runtime promotion: recompute SHA-256 locally, listen to every clip, normalize/trim where appropriate, and update the final asset manifest with approval status. Import does not mean the clips are already wired into gameplay.
