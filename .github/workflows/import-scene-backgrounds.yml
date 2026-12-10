@@ -73,4 +73,15 @@ jobs:
           git add assets/source/scenes/ assets/backgrounds/scenes/ assets/animations/scenes/ assets/scene-import-report.json
           if git diff --cached --quiet; then echo "No scene asset changes."; exit 0; fi
           git commit -m "Import scene backgrounds and ambient animations [skip ci]"
-          git push origin "HEAD:${{ github.ref_name }}"
+          original_head="$(git rev-parse HEAD)"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin "${{ github.ref_name }}"
+            git reset --hard "$original_head"
+            git rebase "origin/${{ github.ref_name }}"
+            if git push origin "HEAD:${{ github.ref_name }}"; then
+              exit 0
+            fi
+            echo "Push raced with another main commit (attempt $attempt/5); retrying on latest main."
+          done
+          echo "Could not publish scene import after five attempts."
+          exit 1
