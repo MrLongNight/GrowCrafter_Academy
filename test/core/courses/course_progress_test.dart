@@ -48,10 +48,7 @@ void main() {
       );
       progress = progress.markSectionRead('a');
       expect(
-        progress.isComplete(
-          examsEnabled: true,
-          requiredBaseSectionIds: {'a'},
-        ),
+        progress.isComplete(examsEnabled: true, requiredBaseSectionIds: {'a'}),
         isTrue,
       );
       expect(progress.recordExamResult(passed: false).examPassed, isTrue);

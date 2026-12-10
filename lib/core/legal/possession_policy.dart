@@ -82,7 +82,6 @@ final class StoredHarvest {
     'strainId': strainId,
     'dryWeightGrams': dryWeightGrams,
   };
-
 }
 
 /// Possession status and total dried weight at the player's residence.

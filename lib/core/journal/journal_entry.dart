@@ -76,7 +76,6 @@ final class JournalEntry {
     'id': id,
     'data': copyJsonObject(data),
   };
-
 }
 
 int _readInt(Map<String, Object?> json, String key) {
