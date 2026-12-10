@@ -68,3 +68,6 @@
 | D-047 | 2026-12-10 | M4.5 Tod-Auswertung | Todesberichte enthalten Ursache, letzte sieben Simulationstage, maximal drei beitragende Faktoren und deduplizierte Lernlinks | Timeline-Werte werden aus dem Journal-Zulieferer übernommen; Grenzwerte und Lerninhalts-IDs bleiben stabile MVP-Verträge. | fest |
 
 | D-048 | 2026-12-10 | M4.6 Grow-Tagebuch und Speicherbudget | Pro Grow werden maximal zwei Umweltproben pro Simulationstag sowie Ereignisse, Spieleraktionen und externe Phasenbild-IDs gespeichert | JSON-Roundtrip und ein 200-Tage-Test sichern ein Zielbudget von 200 KiB je Grow; Bilddateien bleiben außerhalb des Savegames. | fest |
+
+
+| D-049 | 2026-12-10 | M5.1 Kurs-Content-Vertrag | Kursmodelle liegen im reinen Dart-Core; Markdown-Inhalte werden über einen injizierten Asset-Reader geladen. Front Matter nutzt die festgelegten Felder `id`, `title`, `updatedAt`, `reviewStatus`, `learningGoals` und `sources`. | Kein YAML-/Markdown-Paket im Core oder in Dependencies; der Loader validiert Pflichtfelder, protokolliert EN→DE-Fallback und blockiert unfreigegebene Inhalte im Release. Vollständiges YAML mit komplexen Typen ist bewusst nicht Teil des Content-Vertrags. | fest |
