@@ -97,20 +97,23 @@ void main() {
     expect(result.qualityFactor, inInclusiveRange(0, 1));
   });
 
-  test('additional delivered light energy never reduces the calculated yield', () {
-    final baseline = calculate();
-    final strongerLamp = HarvestEquipment(
-      lampPowerWatts: 120,
-      lampEfficiency: 0.4,
-      dailyLightHours: 18,
-      coverageFraction: 0.8,
-      plantCount: 1,
-    );
+  test(
+    'additional delivered light energy never reduces the calculated yield',
+    () {
+      final baseline = calculate();
+      final strongerLamp = HarvestEquipment(
+        lampPowerWatts: 120,
+        lampEfficiency: 0.4,
+        dailyLightHours: 18,
+        coverageFraction: 0.8,
+        plantCount: 1,
+      );
 
-    final improved = calculate(setup: strongerLamp);
+      final improved = calculate(setup: strongerLamp);
 
-    expect(improved.dryWeightGrams, greaterThan(baseline.dryWeightGrams));
-  });
+      expect(improved.dryWeightGrams, greaterThan(baseline.dryWeightGrams));
+    },
+  );
 
   test('more time in optimal care increases yield and quality', () {
     final neglected = calculate(plantState: plant(care: 0.2));
