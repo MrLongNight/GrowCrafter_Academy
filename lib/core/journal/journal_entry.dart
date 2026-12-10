@@ -65,7 +65,9 @@ final class JournalEntry {
     if (rawKind is! String) {
       throw const FormatException('Invalid journal kind.');
     }
-    final kind = JournalEntryKind.values.where((value) => value.name == rawKind);
+    final kind = JournalEntryKind.values.where(
+      (value) => value.name == rawKind,
+    );
     if (kind.isEmpty) throw const FormatException('Unknown journal kind.');
     return JournalEntry(
       timeSeconds: _readInt(json, 'timeSeconds'),
