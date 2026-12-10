@@ -22,7 +22,7 @@ Geprüft: vollständiger Git-Tree von `main` (rekursiv), Audio-Inventar, Lizenzp
 | Pfad | Zweck | Build-Regel |
 |---|---|---|
 | `assets/sprites/` | freigestellte finale Laufzeitgrafiken | einbinden |
-| `assets/ui/` | UI-Icons und UI-Grafiken | nach Bedarf einbinden |
+| `assets/ui/` | UI-Icons und UI-Grafiken | einbinden |
 | `assets/source/` | generierte Master-Sheets, unbearbeitete Quellen und Referenzen | nicht einbinden |
 | `assets/draft/` | verworfene, alte oder nicht freigegebene Entwürfe | nicht einbinden |
 | `assets/backgrounds/` | finale Szenenhintergründe | derzeit leer; erst nach Freigabe einbinden |
@@ -107,7 +107,7 @@ Diese Ordner bleiben nur bestehen, solange sie einen konkreten geplanten Asset-S
 - `assets/audio/.gitkeep` entfernt: Audio-Unterordner und Dokumentation sind bereits vorhanden.
 - `assets/data/.gitkeep` entfernt: `strains.json` ist vorhanden.
 - `assets/images/.gitkeep` entfernt: `assets/images/` war ein veralteter Pfad aus einer früheren Dokumentationsfassung; aktive Grafiken liegen in `sprites/`, Quellen in `source/`, Entwürfe in `draft/`.
-- Die aktuelle `pubspec.yaml` deklariert `assets/sprites/`, `assets/audio/sfx/`, den Haupt-Musiktrack und `assets/audio/music/variants/` zusätzlich zu `assets/data/strains.json`. Samples, Drafts, Source-Dateien und Incompetech-Kandidaten werden nicht als Runtime-Assets deklariert.
+- Die aktuelle `pubspec.yaml` deklariert `assets/sprites/`, `assets/audio/sfx/`, den Haupt-Musiktrack und `assets/audio/music/variants/` zusätzlich zu `assets/ui/` und `assets/data/strains.json`. Samples, Drafts, Source-Dateien und Incompetech-Kandidaten werden nicht als Runtime-Assets deklariert.
 
 ## Noch erforderliche QA
 
