@@ -176,7 +176,7 @@ Stand 10.12.2026 · Phasen M0–M11 · jeder Task ist ein fertiger Prompt für d
 ## Phase M5 – Kurs- und Prüfungs-Engine
 
 ### M5.1 Content-Modelle und Loader
-<badge>Implementiert auf main – CI-Nachweis ausstehend</badge>
+**Status: implementiert auf `main`; CI-Nachweis ausstehend.**
 **Umsetzung:** `lib/core/courses/course_models.dart` enthält Kurs-/Kursteil-/Abschnittsmodelle und den Validator (eindeutige IDs, Quellenpflicht, Release nur `approved`). `lib/data/content/course_content_loader.dart` liest Markdown mit Front Matter, validiert Pflichtfelder, lädt EN und fällt bei fehlendem EN mit Warn-Log auf DE zurück. `assets/content/` ist als Runtime-Asset-Verzeichnis registriert. Tests liegen unter `test/core/courses/` und `test/data/content/`.
 
 **Prompt:** `lib/core/courses/`: `Course {id, type (basic|advanced|expert|seminar), track (indoor|outdoor|…), parts[]}`, `CoursePart {id, titleKey, base (Pflichtabschnitte), deepDive (optional), unlocksCategory, questionPoolId}`, `Section {id, kind, contentRef, reviewStatus, sources[]}`. Loader in `lib/data/content/` liest `assets/content/<lang>/<course>/<part>.md` mit Front-Matter (Titel, Lernziele, Quellen, Status). Fallback auf DE, wenn EN fehlt (mit Log-Warnung). Content-Validator prüft: IDs eindeutig, Quellenpflicht, nur `approved` im Release-Build.
