@@ -62,6 +62,14 @@ Das waren **Musik-Vergleichskandidaten**, keine SFX. Beide Dateien und die origi
 
 Die 30 importierten SFX sind vorhanden, aber nicht automatisch hör- oder mixfreigegeben. Lokale Hash-Neuberechnung, vollständige Hörprüfung und Mix-QA bleiben offen. HookSounds-Katalogeinträge bleiben Preview-Recherche; keine Datei wurde daraus heruntergeladen.
 
+## Manifest-, Dateipfad- und Freigabeprüfung
+
+- `assets/manifest.json`: 218 aktive Einträge, davon **218 draft, 0 approved**. Bei allen 218 Einträgen steht `licenseVerified: false`. Es gibt aktuell also keine formal freigegebene Bilddatei im Manifest.
+- 134 PNG-Dateien unter `assets/sprites/` und `assets/ui/` sind vollständig im Manifest aufgeführt; keine doppelte Dateizuordnung und keine nicht registrierte Laufzeit-PNG gefunden.
+- Alle 134 Dateien tragen derzeit den historischen Suffix `_final.png`. Das ist irreführend: Der Suffix bedeutet im aktuellen Bestand nur „verarbeitete Ausgabedatei“, nicht QA-/Lizenzfreigabe. Die Dokumentation stellt das jetzt ausdrücklich klar; neue Assets dürfen `_final` erst nach Freigabe erhalten.
+- Zwei verwaiste Manifest-Dateieinträge für verworfene Ventilator-Frames 7 und 8 wurden aus `assets` entfernt. Die Ablehnungsgründe bleiben im `rejected`-Register erhalten.
+- `assets/processing.json`: 63 Verarbeitungseinträge; alle referenzierten Quelldateien und Ausgabeziele sind im Repository vorhanden.
+
 ## Leere bzw. nur dokumentierte Unterordner
 
 Diese 26 Verzeichnisse enthalten aktuell ausschließlich eine README oder einen `.gitkeep`-Platzhalter. Sie sind nach Sichtung der Projektstruktur als geplante Slots belassen; sie enthalten **keine** finalen Assets:
