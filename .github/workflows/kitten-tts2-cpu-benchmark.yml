@@ -1,6 +1,10 @@
 name: Kitten TTS 2 CPU benchmark (10 samples)
 
 on:
+  push:
+    paths:
+      - '.github/workflows/kitten-tts2-cpu-benchmark.yml'
+      - 'tools/audio/benchmark_kitten_tts2_cpu.py'
   workflow_dispatch:
     inputs:
       voice:
