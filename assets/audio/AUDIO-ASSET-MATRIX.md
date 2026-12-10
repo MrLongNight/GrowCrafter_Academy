@@ -14,6 +14,10 @@ Four playback classes:
 
 **Mix principle:** The default scene should feel almost quiet. No continuously layered traffic chaos, constant horns, dense crowds or generic city-wall recordings. Randomness adds occasional life, not permanent activity. Important scripted events always take precedence over ambient randomness.
 
+## Import backlog and comedy events
+
+The sourcing list and low-animation comedy/Easter-egg event shortlist are maintained in [AUDIO-IMPORT-BACKLOG.md](AUDIO-IMPORT-BACKLOG.md). Its CC0 candidates are mapped to canonical runtime paths but remain pending binary import and listening review. No voice recordings are to be sourced; all spoken content is reserved for the project's own TTS pipeline.
+
 ## Current repository inventory
 
 - 10 runtime SFX: 6 UI, 1 progression, 1 lever, 2 water.
