@@ -58,3 +58,5 @@ All notable changes to this project will be documented in this file.
 - [M2.2] SpeedFactor, einzelner UTC-Boost, TimeSettings und TimeController-Segmentierung mit BoostExpired-Event ergänzt.
 
 - [M2.3] CatchUpService mit 60-Tage-Cap, Boost-Segmentierung, Rückwärtsuhr-Warnung, 6-Stunden-Chunks und OfflineSummary ergänzt.
+
+- [M4] M4.2: Deterministische Trocknungs- und Curing-Modelle mit Umweltfaktoren, Schimmelrisiko, Qualitätsverlauf, Glaslüftung und Chunking-Tests ergänzt.

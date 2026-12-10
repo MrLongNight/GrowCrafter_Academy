@@ -94,3 +94,39 @@ const double harvestQualityWeightTotal =
 
 /// Number of simulation seconds in one in-game day.
 const double harvestSecondsPerDay = 86400;
+
+/// Reference temperature for the normalized drying-speed model.
+const double harvestDryingReferenceTemperature = 20;
+
+/// Reference relative humidity for the normalized drying-speed model.
+const double harvestDryingReferenceHumidity = 60;
+
+/// Effective drying duration target, equivalent to ten reference days.
+const double harvestDryingTargetSeconds = 864000;
+
+/// Relative humidity threshold for deterministic drying mold risk.
+const double harvestDryingMoldHumidityThreshold = 70;
+
+/// Minimum exposure before high humidity creates mold risk.
+const int harvestDryingMoldDelaySeconds = 259200;
+
+/// Quality penalty when drying is substantially faster than the reference.
+const double harvestDryingFastPenalty = 0.12;
+
+/// Quality penalty when mold risk is present.
+const double harvestDryingMoldPenalty = 0.3;
+
+/// Maximum quality improvement available from curing.
+const double harvestCuringMaximumImprovement = 0.2;
+
+/// Half-life in days for diminishing curing quality improvement.
+const double harvestCuringImprovementHalfLifeDays = 14;
+
+/// Relative humidity threshold for curing humidity penalties.
+const double harvestCuringHighHumidityThreshold = 65;
+
+/// Quality penalty per day spent above the curing humidity threshold.
+const double harvestCuringHighHumidityPenaltyPerDay = 0.01;
+
+/// Relative humidity reduction from one player-initiated jar ventilation.
+const double harvestCuringBurpHumidityReduction = 8;

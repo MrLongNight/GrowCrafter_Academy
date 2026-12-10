@@ -56,3 +56,5 @@
 - Wasser- und Nährstoffverbrauch sowie Pflanzenwachstum: bis zur Review des 200-Seed-Reports und eines Playtests vorläufig.
 - Ertrags- und Qualitätskoeffizienten: werden in M4 ergänzt und danach balanciert.
 - Marken-/Package-Verfügbarkeit von `com.mrlongnight.growcrafteracademy` vor Store-Release prüfen.
+
+| D-026 | 2026-12-10 | M4.2 Trocknung und Curing | Deterministisches 10-Referenztage-Trocknungsmodell mit Umweltfaktoren; Curing-Qualitätsgewinn mit 14-Tage-Halbwertszeit und 8-Wochen-Auswertung | Werte sind provisorische MVP-Balancing-Defaults; Qualität und Feuchte sind spielinterne Modellwerte und müssen im Playtest geprüft werden. | TBD nach Playtest |
