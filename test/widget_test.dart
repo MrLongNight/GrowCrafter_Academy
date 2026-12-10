@@ -1,10 +1,40 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:growcrafter_academy/app/game_session.dart';
+import 'package:growcrafter_academy/core/random/seeded_rng.dart';
+import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/main.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
+  testWidgets('dashboard displays live room and simulation state', (
+    tester,
+  ) async {
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    final now = DateTime.utc(2026, 12, 10, 9);
+    container.read(gameSessionProvider.notifier).currentState =
+        GameState.initial(nowUtc: now, rng: SeededRng(7));
+
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: const MyApp(enableLifecycle: false),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Status deines Grow-Raums'), findsOneWidget);
+    expect(find.text('Kein Zelt installiert'), findsOneWidget);
+    expect(find.text('Installierte Geräte'), findsOneWidget);
+    expect(find.text('500'), findsOneWidget);
+    expect(find.text('20.0 °C'), findsOneWidget);
+    expect(find.text('50 %'), findsOneWidget);
+    expect(find.text('x1'), findsOneWidget);
+  });
+
+
   testWidgets('falls back to German when the system locale is unsupported', (
     tester,
   ) async {

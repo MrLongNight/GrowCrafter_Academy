@@ -173,5 +173,13 @@
   "settings_screen_exams_disabled_hint": "Wenn deaktiviert, wird ein Kursteil erst abgeschlossen, wenn alle Basisabschnitte geöffnet und als verstanden markiert sind. Bereits freigeschaltete Kategorien bleiben erhalten.",
   "@settings_screen_exams_disabled_hint": {
     "description": "Explains the alternative course completion rule when exams are disabled."
-  }
+  },
+  "home_screen_room_status": "Status deines Grow-Raums",
+  "home_screen_tent_missing": "Kein Zelt installiert",
+  "home_screen_tent_installed": "Zelt installiert",
+  "home_screen_installed_equipment": "Installierte Geräte",
+  "home_screen_temperature": "Raumtemperatur",
+  "home_screen_humidity": "Luftfeuchtigkeit",
+  "home_screen_simulation_time": "Spielzeit",
+  "home_screen_speed_factor": "Zeitfaktor"
 }

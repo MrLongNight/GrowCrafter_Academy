@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
 import 'package:growcrafter_academy/core/sim/plant_state.dart';
+import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -160,6 +161,8 @@ class HomeScreen extends ConsumerWidget {
                       },
                     ),
                     const SizedBox(height: 32),
+                    _RoomStatusPanel(game: game),
+                    const SizedBox(height: 16),
                     _ProgressPanel(xp: (game?.progress['xp'] as int?) ?? 0),
                     const SizedBox(height: 24),
                   ],
@@ -433,6 +436,130 @@ class _ProgressPanel extends StatelessWidget {
             const Icon(Icons.trending_up_rounded),
           ],
         ),
+      ),
+    );
+  }
+}
+
+
+class _RoomStatusPanel extends StatelessWidget {
+  const _RoomStatusPanel({required this.game});
+
+  final GameState? game;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).colorScheme;
+    final state = game;
+    final temperature = state?.room.environment.temperatureCelsius;
+    final humidity = state?.room.environment.relativeHumidityPercent;
+    final simulationTime = state == null
+        ? null
+        : DateTime.parse(state.sim['nowUtc']! as String).toLocal();
+
+    return Card(
+      elevation: 0,
+      color: colors.surfaceContainerLow,
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              l10n.home_screen_room_status,
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const SizedBox(height: 16),
+            Wrap(
+              spacing: 24,
+              runSpacing: 16,
+              children: [
+                _RoomStatusValue(
+                  icon: Icons.home_work_outlined,
+                  label: state?.room.tent == null
+                      ? l10n.home_screen_tent_missing
+                      : l10n.home_screen_tent_installed,
+                  value: state?.room.tent ?? '—',
+                ),
+                _RoomStatusValue(
+                  icon: Icons.devices_other_outlined,
+                  label: l10n.home_screen_installed_equipment,
+                  value: (state?.room.equipment.items.length ?? 0).toString(),
+                ),
+                _RoomStatusValue(
+                  icon: Icons.thermostat_outlined,
+                  label: l10n.home_screen_temperature,
+                  value: temperature == null
+                      ? '—'
+                      : '${temperature.toStringAsFixed(1)} °C',
+                ),
+                _RoomStatusValue(
+                  icon: Icons.water_drop_outlined,
+                  label: l10n.home_screen_humidity,
+                  value: humidity == null ? '—' : '${humidity.round()} %',
+                ),
+                _RoomStatusValue(
+                  icon: Icons.schedule_outlined,
+                  label: l10n.home_screen_simulation_time,
+                  value: simulationTime == null
+                      ? '—'
+                      : MaterialLocalizations.of(context).formatTimeOfDay(
+                          TimeOfDay.fromDateTime(simulationTime),
+                        ),
+                ),
+                _RoomStatusValue(
+                  icon: Icons.speed_outlined,
+                  label: l10n.home_screen_speed_factor,
+                  value: state?.time.permanentFactor.name ?? '—',
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _RoomStatusValue extends StatelessWidget {
+  const _RoomStatusValue({
+    required this.icon,
+    required this.label,
+    required this.value,
+  });
+
+  final IconData icon;
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 180,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, size: 20, color: Theme.of(context).colorScheme.primary),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(label, style: Theme.of(context).textTheme.bodySmall),
+                const SizedBox(height: 2),
+                Text(
+                  value,
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

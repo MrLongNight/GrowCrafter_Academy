@@ -269,6 +269,9 @@ Stand 10.12.2026 · Phasen M0–M11 · jeder Task ist ein fertiger Prompt für d
 ## Phase M8 – App-Shell und UI
 
 ### M8.1 Theme, Navigation, Design-System
+
+> **Umsetzungsstand 10.12.2026:** Das Home-Dashboard zeigt Pflanzenbelegung, freie Slots, Coins und XP sowie Zelt-/Gerätestatus, Raumtemperatur, Luftfeuchtigkeit, Simulationszeit und Zeitfaktor direkt aus dem geladenen Spielstand. Die vollständige Navigation und die eigentlichen Lern-, Shop-, Pflanzen- und Szenen-Screens bleiben offen; dieser Dashboard-Stand ist daher kein Abschluss von M8.1.
+
 **Prompt:** `lib/ui/theme/` (Farben aus der Comic-Palette in ASSETS.md, Typografie mit lizenzfreier Schrift, Abstände, Buttons, Karten, Dialoge). Baue eine responsive Landscape-Shell: kompakte seitliche Navigation für Zuhause, Lernen, Shop, Tagebuch und Menü; der verbleibende Hauptbereich zeigt Szene bzw. Screen mit kompaktem HUD und kontextbezogenen Aktionen. Navigation mit `go_router` (begründen) oder `Navigator 2`. `LayoutBuilder`, Safe Areas und `ConstrainedBox` so einsetzen, dass Telefone im Querformat, Tablets, Foldables und veränderliche Fenstergrößen nicht überlaufen. Alle Screens barrierefrei (Semantics, Touch-Ziele ≥48 dp).
 **Fertig wenn:** Screens-Skelette vorhanden, Lint/Check grün.
 

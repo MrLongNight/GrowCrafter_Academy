@@ -173,5 +173,13 @@
   "settings_screen_exams_disabled_hint": "When disabled, a course part is completed only after every base section has been opened and marked as understood. Categories already unlocked remain available.",
   "@settings_screen_exams_disabled_hint": {
     "description": "Explains the alternative course completion rule when exams are disabled."
-  }
+  },
+  "home_screen_room_status": "Grow room status",
+  "home_screen_tent_missing": "No tent installed",
+  "home_screen_tent_installed": "Tent installed",
+  "home_screen_installed_equipment": "Installed equipment",
+  "home_screen_temperature": "Room temperature",
+  "home_screen_humidity": "Relative humidity",
+  "home_screen_simulation_time": "Game time",
+  "home_screen_speed_factor": "Time factor"
 }
