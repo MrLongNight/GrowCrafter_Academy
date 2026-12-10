@@ -149,7 +149,6 @@ final class GrowJournal {
     'entries': entries.map((entry) => entry.toJson()).toList(),
   };
 
-
   static void _validateSamples(List<JournalSample> samples) {
     var previousTime = -1;
     final samplesPerDay = <int, int>{};

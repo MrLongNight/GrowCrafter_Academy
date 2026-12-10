@@ -105,8 +105,10 @@ void main() {
     });
 
     test('exams disabled uses read and understood completion', () {
-      var progress = CourseProgress(courseId: 'indoor_basics', partId: 'part_1')
-          .markSectionRead('section_part_1');
+      var progress = CourseProgress(
+        courseId: 'indoor_basics',
+        partId: 'part_1',
+      ).markSectionRead('section_part_1');
       final incomplete = UnlockService.completePart(
         progress: progress,
         part: part('part_1'),
