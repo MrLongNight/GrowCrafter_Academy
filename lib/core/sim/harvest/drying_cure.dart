@@ -72,8 +72,7 @@ final class DryingBatch {
   }
 
   /// High humidity for several days creates a deterministic mold risk.
-  bool get moldRisk =>
-      moldExposureSeconds >= harvestDryingMoldDelaySeconds;
+  bool get moldRisk => moldExposureSeconds >= harvestDryingMoldDelaySeconds;
 
   /// Advances the batch using one constant environment for this interval.
   DryingBatch advance({
@@ -104,7 +103,8 @@ final class DryingBatch {
       effectiveSeconds:
           effectiveSeconds +
           elapsed.inSeconds * temperatureFactor * humidityFactor,
-      moldExposureSeconds: moldExposureSeconds +
+      moldExposureSeconds:
+          moldExposureSeconds +
           (relativeHumidityPercent >= harvestDryingMoldHumidityThreshold
               ? elapsed.inSeconds
               : 0),

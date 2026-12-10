@@ -18,8 +18,12 @@ void main() {
   group('QualityBreakdown', () {
     test('weights six components into a score from zero to one hundred', () {
       QualityBreakdown all(double value) => QualityBreakdown(
-        genetics: value, care: value, harvestTiming: value,
-        dryCure: value, cleanliness: value, equipment: value,
+        genetics: value,
+        care: value,
+        harvestTiming: value,
+        dryCure: value,
+        cleanliness: value,
+        equipment: value,
       );
       expect(all(1).score, 100);
       expect(all(1).stars, 5);
@@ -34,8 +38,12 @@ void main() {
     test('rejects values outside the normalized range', () {
       expect(
         () => QualityBreakdown(
-          genetics: 1.1, care: 0.5, harvestTiming: 0.5,
-          dryCure: 0.5, cleanliness: 0.5, equipment: 0.5,
+          genetics: 1.1,
+          care: 0.5,
+          harvestTiming: 0.5,
+          dryCure: 0.5,
+          cleanliness: 0.5,
+          equipment: 0.5,
         ),
         throwsArgumentError,
       );
@@ -47,8 +55,12 @@ void main() {
       final report = HarvestReport.create(
         harvest: harvest,
         quality: QualityBreakdown(
-          genetics: 0.9, care: 0.4, harvestTiming: 0.9,
-          dryCure: 0.3, cleanliness: 0.9, equipment: 0.9,
+          genetics: 0.9,
+          care: 0.4,
+          harvestTiming: 0.9,
+          dryCure: 0.3,
+          cleanliness: 0.9,
+          equipment: 0.9,
         ),
         totalDuration: const Duration(days: 100),
         issues: [HarvestIssue.humidDrying, HarvestIssue.poorCare],
@@ -69,14 +81,21 @@ void main() {
       final report = HarvestReport.create(
         harvest: harvest,
         quality: QualityBreakdown(
-          genetics: 1, care: 1, harvestTiming: 1,
-          dryCure: 0.2, cleanliness: 1, equipment: 1,
+          genetics: 1,
+          care: 1,
+          harvestTiming: 1,
+          dryCure: 0.2,
+          cleanliness: 1,
+          equipment: 1,
         ),
         totalDuration: Duration.zero,
         issues: [HarvestIssue.humidCuring, HarvestIssue.fastDrying],
       );
       expect(report.recommendations, hasLength(1));
-      expect(report.recommendations.single.contentId, HarvestLearningIds.dryCure);
+      expect(
+        report.recommendations.single.contentId,
+        HarvestLearningIds.dryCure,
+      );
     });
 
     test('rejects a negative report duration', () {
@@ -84,8 +103,12 @@ void main() {
         () => HarvestReport.create(
           harvest: harvest,
           quality: QualityBreakdown(
-            genetics: 1, care: 1, harvestTiming: 1,
-            dryCure: 1, cleanliness: 1, equipment: 1,
+            genetics: 1,
+            care: 1,
+            harvestTiming: 1,
+            dryCure: 1,
+            cleanliness: 1,
+            equipment: 1,
           ),
           totalDuration: const Duration(seconds: -1),
         ),

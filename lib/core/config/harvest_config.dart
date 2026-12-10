@@ -133,25 +133,36 @@ const double harvestCuringBurpHumidityReduction = 8;
 
 /// Genetics contribution to the final harvest quality score.
 const double harvestScoreGeneticsWeight = 0.15;
+
 /// Care-history contribution to the final harvest quality score.
 const double harvestScoreCareWeight = 0.25;
+
 /// Harvest-timing contribution to the final harvest quality score.
 const double harvestScoreTimingWeight = 0.15;
+
 /// Drying and curing contribution to the final harvest quality score.
 const double harvestScoreDryCureWeight = 0.2;
+
 /// Cleanliness contribution to the final harvest quality score.
 const double harvestScoreCleanlinessWeight = 0.1;
+
 /// Equipment contribution to the final harvest quality score.
 const double harvestScoreEquipmentWeight = 0.15;
+
 /// Minimum score for one star.
 const int harvestScoreOneStarMinimum = 0;
+
 /// Minimum score for two stars.
 const int harvestScoreTwoStarMinimum = 40;
+
 /// Minimum score for three stars.
 const int harvestScoreThreeStarMinimum = 55;
+
 /// Minimum score for four stars.
 const int harvestScoreFourStarMinimum = 70;
+
 /// Minimum score for five stars.
 const int harvestScoreFiveStarMinimum = 85;
+
 /// Components below this normalized value trigger a learning recommendation.
 const double harvestScoreRecommendationThreshold = 0.65;

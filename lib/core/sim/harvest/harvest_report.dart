@@ -55,6 +55,7 @@ abstract final class HarvestLearningIds {
 
 /// Immutable normalized component scores; every value must be in [0, 1].
 final class QualityBreakdown {
+  /// Validates and stores all six normalized quality components.
   factory QualityBreakdown({
     required double genetics,
     required double care,
@@ -131,6 +132,7 @@ final class QualityBreakdown {
 
 /// One targeted lesson recommendation with its triggering reason.
 final class HarvestLearningRecommendation {
+  /// Creates a recommendation with a stable content link and reason key.
   const HarvestLearningRecommendation({required this.contentId, required this.reason});
   /// Stable learning-content identifier.
   final String contentId;
@@ -140,6 +142,7 @@ final class HarvestLearningRecommendation {
 
 /// Immutable, explainable summary of a completed harvest.
 final class HarvestReport {
+  /// Builds a report from quality components and the harvest calculation.
   factory HarvestReport.create({
     required HarvestResult harvest,
     required QualityBreakdown quality,
@@ -147,11 +150,16 @@ final class HarvestReport {
     List<HarvestIssue> issues = const [],
     List<String> errors = const [],
   }) {
-    if (totalDuration.isNegative) throw ArgumentError.value(totalDuration, 'totalDuration');
+    if (totalDuration.isNegative)
+      throw ArgumentError.value(totalDuration, 'totalDuration');
     final recommendations = <HarvestLearningRecommendation>[];
     final seen = <String>{};
     void add(String id, String reason) {
-      if (seen.add(id)) recommendations.add(HarvestLearningRecommendation(contentId: id, reason: reason));
+      if (seen.add(id)) {
+        recommendations.add(
+          HarvestLearningRecommendation(contentId: id, reason: reason),
+        );
+      }
     }
     final weakestFirst = quality.components.entries.toList()
       ..sort((left, right) => left.value.compareTo(right.value));

@@ -27,7 +27,6 @@ void main() {
       expect(batch.qualityFactor, lessThan(0.8));
     });
 
-
     test('retains mold risk after humidity returns to a safe level', () {
       final batch = DryingBatch.start(wetWeightGrams: 200, initialQuality: 0.8)
           .advance(
