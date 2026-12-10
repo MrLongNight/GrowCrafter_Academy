@@ -109,5 +109,90 @@ void main() {
         hasLength(5),
       );
     });
+
+    test('final exam requires a 30-question pool covering all seven parts', () {
+      final finalEngine = FinalExamEngine(random: Random(9));
+      final mixedPool = List.generate(
+        30,
+        (index) => ExamQuestion(
+          id: 'final_$index',
+          partId: 'part_${(index % 7) + 1}',
+          sectionRef: 'section_${index % 7}',
+          text: 'Final question $index',
+          answers: const ['A', 'B', 'C', 'D'],
+          correctIndex: 1,
+          explanation: 'Final explanation $index',
+          difficulty: ExamDifficulty.values[index % 3],
+        ),
+      );
+      final attempt = finalEngine.startAttempt(
+        pool: mixedPool,
+        requiredPartIds: {
+          'part_1',
+          'part_2',
+          'part_3',
+          'part_4',
+          'part_5',
+          'part_6',
+          'part_7',
+        },
+      );
+      expect(attempt.questions, hasLength(8));
+      expect(attempt.timeLimit, const Duration(minutes: 5));
+      expect(
+        () => finalEngine.startAttempt(
+          pool: mixedPool.take(29).toList(),
+          requiredPartIds: {
+            'part_1',
+            'part_2',
+            'part_3',
+            'part_4',
+            'part_5',
+            'part_6',
+            'part_7',
+          },
+        ),
+        throwsArgumentError,
+      );
+    });
+
+    test('final exam passes at 70 percent', () {
+      final finalEngine = FinalExamEngine(random: Random(11));
+      final mixedPool = List.generate(
+        30,
+        (index) => ExamQuestion(
+          id: 'final_$index',
+          partId: 'part_${(index % 7) + 1}',
+          sectionRef: 'section_${index % 7}',
+          text: 'Final question $index',
+          answers: const ['A', 'B', 'C', 'D'],
+          correctIndex: 1,
+          explanation: 'Final explanation $index',
+          difficulty: ExamDifficulty.easy,
+        ),
+      );
+      final attempt = finalEngine.startAttempt(
+        pool: mixedPool,
+        requiredPartIds: {
+          'part_1',
+          'part_2',
+          'part_3',
+          'part_4',
+          'part_5',
+          'part_6',
+          'part_7',
+        },
+      );
+      final result = finalEngine.submit(
+        attempt: attempt,
+        answersByQuestionId: {
+          for (var index = 0; index < attempt.questions.length; index++)
+            attempt.questions[index].question.id:
+                (index < 6 ? attempt.questions[index].correctIndex : -1),
+        },
+      );
+      expect(result.scorePercent, 75);
+      expect(result.passed, isTrue);
+    });
   });
 }
