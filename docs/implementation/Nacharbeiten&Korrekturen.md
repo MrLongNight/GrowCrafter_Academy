@@ -1,6 +1,6 @@
-# Korrektur-Prompts (Review vom 09.12.2026)
+# Korrektur-Prompts (Review vom 10.12.2026)
 
-## Aktueller Status auf `main` (09.12.2026)
+## Aktueller Status auf `main` (10.12.2026)
 
 | Task | Status | Nachweis / Restpunkt |
 |---|---|---|
@@ -13,11 +13,11 @@
 | K7 | Abgeschlossen – Quality-Run 48382698049 grün | Catch-up ab 1 h im Worker-Isolate, JSON-Payload, Inline-Fallback nach max. 5.000 Schritten, x1-Default; 60-Tage-/10x-Test auf GitHub Actions in 22 ms (siehe `docs/perf.md`). |
 | K8 | Abgeschlossen – Quality-Run 48382698049 grün | 250-ms-/50-Einträge-Batching, segmentweises Schreiben mit Rotation, fehlgeschlagene Batches bleiben gepuffert; Flush/Export wiederholt nach Fehlern. Recovery- und Rotationsregressionstests grün. |
 | K9 | Abgeschlossen – Quality-Run [48387828952](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48387828952) grün | `tool/check_coverage.py` zählt jede ausführbare Datei unter `lib/core/`; fehlende oder leere LCOV-Einträge gelten als 0 %. Pro ausführbarer Datei mindestens 80 %, insgesamt mindestens 90 %. Fünf Python-Regressionstests prüfen fehlende Dateien, leere Einträge, explizite `// coverage: declaration-only`-Marker sowie Per-File- und Gesamtgrenzen; Core-Abdeckung 723/783 = 92,3 %. Flutter-Analyse, alle Dart-Tests, Asset-Pipeline-Tests und Guardrails grün. |
-| K10 | Teilweise umgesetzt | D-023 Landscape 1920×1080, `sensorLandscape`/Game-Kategorie, Save+Log-Backups, temporäre Datei ausgeschlossen, QA-Quelle aus Runtime entfernt und Asset-Namen normiert. `pubspec.lock` ist jetzt an `pubspec.yaml` angeglichen und wird nach `flutter pub get` auf Unverändertheit geprüft. Offen bleiben ein automatisierter Auto-Backup-Restore-Test in einem GitHub-Actions-Android-Emulator-Job und die Layoutprüfung auf Tablet/Foldable. |
-| K11 | Offen | Lizenznachweise und `licenseVerified`-Feld fehlen weiterhin; alle Asset-Einträge bleiben bis zur visuellen und rechtlichen Freigabe auf `draft`. |
+| K10 | Teilweise umgesetzt | D-023 Landscape 1920×1080, `sensorLandscape`/Game-Kategorie, Save+Log-Backups, temporäre Datei ausgeschlossen, QA-Quelle aus Runtime entfernt und Asset-Namen normiert. `pubspec.lock` ist synchron und wird nach `flutter pub get` geprüft. Der Emulator-Workflow erlaubt jetzt den TCG-Software-Fallback; aktueller API-30/35-Test [Run 48496508706](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48496508706) hat APK-Build und Emulatorstart erreicht und läuft noch. Die eigentliche Tablet-/Foldable-Prüfung bleibt offen, weil die App-Screens und Flame-Szene noch nicht umgesetzt sind. Quality [Run 48496509122](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48496509122) und APK [Run 48496508779](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48496508779) sind grün. |
+| K11 | Teilweise umgesetzt | `licenseVerified: false` ist jetzt explizit für alle 220 Manifest-Einträge gesetzt; 218 Einträge sind `draft`, 2 verworfen. `docs/legal/licenses.md` wird um direkte Dependencies, PixelArtVFX-CC0-Nachweis und die NebulaCafe-AGB-Prüfung ergänzt. Die Rechtebestätigung für Game Asset Studio durch den Projektverantwortlichen steht noch aus. Visuelle Freigabe: 0. Die transitive Dependency-Lizenzliste bleibt offen. |
 | K12 | Blockiert | Erst nach K1–K11 und vollständig grüner CI freigeben. |
 
-Reihenfolge einhalten. Jeder Prompt gilt zusätzlich zu agents.md (Pflichtlektüre, Goldene Regeln, DoD). Commit-Schema: `[K] K1: …` (Phase `K` = Korrektur). Erst K1 und K2, dann der Rest. M2.5 und M3 erst nach K4–K7 starten.
+Reihenfolge einhalten. Jeder Prompt gilt zusätzlich zu agents.md (Pflichtlektüre, Goldene Regeln, DoD). Commit-Schema: `[K] K1: …` (Phase `K` = Korrektur). K4–K9 sind inzwischen abgeschlossen; M2.5 und M3 sind implementiert. Die M3-Freigabe wartet noch auf den 200-Seed-Report und die vollständige aktuelle CI.
 
 ---
 
