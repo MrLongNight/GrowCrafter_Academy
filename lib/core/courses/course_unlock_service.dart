@@ -160,7 +160,6 @@ final class CourseUnlockState {
 
 }
 
-
 /// Result of a course unlock transition and the events it emitted.
 final class CourseUnlockResult {
   /// Creates an unlock result.

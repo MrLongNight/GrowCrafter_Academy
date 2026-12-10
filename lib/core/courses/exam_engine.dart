@@ -75,6 +75,7 @@ final class ExamQuestion {
       reviewStatus: reviewStatus.first,
     );
   }
+
   /// Stable question identifier.
   final String id;
 
@@ -118,7 +119,6 @@ final class ExamQuestion {
     'sources': sources,
     'reviewStatus': reviewStatus.name,
   };
-
 
 }
 
@@ -166,7 +166,6 @@ final class ExamPool {
     'id': id,
     'questions': questions.map((question) => question.toJson()).toList(),
   };
-
 
 }
 

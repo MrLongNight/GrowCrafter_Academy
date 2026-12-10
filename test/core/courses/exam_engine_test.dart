@@ -28,7 +28,7 @@ void main() {
     id: 'indoor_basics_final',
     questions: List.generate(
       30,
-    (index) => ExamQuestion(
+      (index) => ExamQuestion(
       id: 'final_$index',
       partId: 'part_${(index % 7) + 1}',
       sectionRef: 'section_${index % 7}',
