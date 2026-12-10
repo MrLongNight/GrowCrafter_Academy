@@ -5,8 +5,10 @@ import 'package:growcrafter_academy/core/legal/cang_rules.dart';
 enum PossessionStatus {
   /// Total stored amount is at or below the legal limit.
   legal,
+
   /// More than the legal limit, up to and including the criminal threshold.
   administrativeOffense,
+
   /// More than the criminal threshold.
   criminal,
 }
@@ -53,11 +55,7 @@ final class StoredHarvest {
       throw ArgumentError.value(grams, 'grams');
     }
     if (grams == 0) return null;
-    return StoredHarvest(
-      id: id,
-      strainId: strainId,
-      dryWeightGrams: grams,
-    );
+    return StoredHarvest(id: id, strainId: strainId, dryWeightGrams: grams);
   }
 
   /// Serializes this stored harvest record.
@@ -183,9 +181,6 @@ SurplusDisposalResult disposeSurplus({
     remainingHarvests: List.unmodifiable(retained),
     disposedGrams: disposed,
     remainingGrams: remaining,
-    event: SurplusDisposed(
-      disposedGrams: disposed,
-      remainingGrams: remaining,
-    ),
+    event: SurplusDisposed(disposedGrams: disposed, remainingGrams: remaining),
   );
 }

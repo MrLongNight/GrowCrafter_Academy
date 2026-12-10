@@ -18,10 +18,7 @@ void main() {
         assessPossession(criminalResidencePossessionThresholdGrams).status,
         PossessionStatus.administrativeOffense,
       );
-      expect(
-        assessPossession(60.01).status,
-        PossessionStatus.criminal,
-      );
+      expect(assessPossession(60.01).status, PossessionStatus.criminal);
     });
 
     test('rejects invalid possession weights', () {
@@ -44,7 +41,10 @@ void main() {
 
       expect(result.remainingGrams, 50);
       expect(result.disposedGrams, 10);
-      expect(result.remainingHarvests.map((item) => item.dryWeightGrams), [30, 20]);
+      expect(result.remainingHarvests.map((item) => item.dryWeightGrams), [
+        30,
+        20,
+      ]);
       expect(result.event?.disposedGrams, 10);
       expect(result.event?.remainingGrams, 50);
     });
