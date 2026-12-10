@@ -26,11 +26,15 @@ The first modular SFX batch is now present in the repository:
 - 5 light and 3 heavy glass impacts plus 3 soft-fall accents under `sfx/comedy/`.
 - 4 door-close variants under `sfx/doors/`.
 
-All 30 files are OGG candidates from the CC0-1.0 indexed Kenney packs. The import manifest records upstream filenames, duration and published source hashes: [AUDIO-IMPORT-BACKLOG.md](AUDIO-IMPORT-BACKLOG.md). Byte sizes were checked against the source index and representative Git blobs were read back. Local SHA-256 recomputation, listening review, trimming/normalization and final runtime approval remain open. These files are imported source candidates, not yet wired into gameplay.
+All 30 files are OGG candidates from the CC0-1.0 indexed Kenney Impact Sounds and RPG Audio packs. The import manifest records upstream filenames, duration and published source hashes: [AUDIO-IMPORT-BACKLOG.md](AUDIO-IMPORT-BACKLOG.md). Byte sizes were checked against the source index and representative Git blobs were read back. Local SHA-256 recomputation, listening review, trimming/normalization and final runtime approval remain open. These files are imported source candidates, not yet wired into gameplay.
 
 ## Scene audio / background ambience
 
-No runtime scene ambience is currently approved. Audio must be modular for dynamically changing image sequences: device-state beds, optional subtle room-tone beds, and many independent randomized environmental one-shots. Do not build scenes around a single long ambience loop. See [AUDIO-ASSET-MATRIX.md](AUDIO-ASSET-MATRIX.md) for the complete gap matrix, scene pools, naming and randomizer requirements. The [AUDIO-IMPORT-BACKLOG.md](AUDIO-IMPORT-BACKLOG.md) tracks CC0 import candidates and low-animation comedy/Easter-egg event ideas; spoken content is TTS-only. The `scene-audio/` directory plan is not a set of generated audio files.
+`scene-audio/` currently contains only its planning README and zero audio files. This is intentional scaffolding, not a missing or hidden import. The three planned beds, exact gaps, and promotion gate are documented in [scene-audio/README.md](scene-audio/README.md). No runtime scene ambience is currently approved. Audio must be modular for dynamically changing image sequences: device-state beds, optional subtle room-tone beds, and many independent randomized environmental one-shots. Do not build scenes around a single long ambience loop. See [AUDIO-ASSET-MATRIX.md](AUDIO-ASSET-MATRIX.md) for the complete gap matrix, scene pools, naming and randomizer requirements. The [AUDIO-IMPORT-BACKLOG.md](AUDIO-IMPORT-BACKLOG.md) tracks CC0 import candidates and low-animation comedy/Easter-egg event ideas; spoken content is TTS-only. The `scene-audio/` directory plan is not a set of generated audio files.
+
+## Music separation
+
+Background music is maintained independently in `music/`. Five original procedural OGG tracks are in the music root/`variants/`; the two third-party Incompetech MP3s are audition-only candidates in `music/candidates/incompetech/` and require CC BY 4.0 attribution. They are not SFX, not scene ambience, and not runtime-approved. See [music/README.md](music/README.md).
 
 ## Samples (not runtime-approved)
 
