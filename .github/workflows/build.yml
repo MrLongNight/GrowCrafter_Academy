@@ -1,6 +1,16 @@
 name: Android APK Build
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'lib/**'
+      - 'assets/**'
+      - 'android/**'
+      - 'pubspec.yaml'
+      - 'pubspec.lock'
+      - '.github/workflows/build.yml'
   workflow_dispatch:
 
 permissions:
