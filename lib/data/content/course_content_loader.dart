@@ -110,7 +110,7 @@ final class CourseContentLoader {
         value == '.' ||
         value == '..' ||
         value.contains('/') ||
-        value.contains(r'\\')) {
+        value.contains('\\\\')) {
       throw ArgumentError.value(value, field, 'Invalid asset path segment.');
     }
   }
@@ -171,7 +171,11 @@ final class CourseContentLoader {
         if (activeList == null) {
           throw const FormatException('List item without a list key.');
         }
-        (result[activeList]! as List<String>).add(_unquote(rawLine.substring(4)));
+        final list = result[activeList];
+        if (list is! List<String>) {
+          throw const FormatException('Invalid front matter list.');
+        }
+        list.add(_unquote(rawLine.substring(4)));
         continue;
       }
       final separator = rawLine.indexOf(':');
