@@ -62,7 +62,9 @@ final class JournalEntry {
   /// Restores a validated journal entry.
   factory JournalEntry.fromJson(Map<String, Object?> json) {
     final rawKind = json['kind'];
-    if (rawKind is! String) throw const FormatException('Invalid journal kind.');
+    if (rawKind is! String) {
+      throw const FormatException('Invalid journal kind.');
+    }
     final kind = JournalEntryKind.values.where((value) => value.name == rawKind);
     if (kind.isEmpty) throw const FormatException('Unknown journal kind.');
     return JournalEntry(
