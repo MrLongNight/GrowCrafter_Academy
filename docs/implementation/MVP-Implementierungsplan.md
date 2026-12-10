@@ -2,7 +2,7 @@
 
 Stand 10.12.2026 · Phasen M0–M11 · jeder Task ist ein fertiger Prompt für den Coding-Agent.
 
-**Umsetzungsstand auf `main` (10.12.2026):** M0–M3 sind implementiert; die finale M3-Freigabe bleibt an den aktuellen Balancing-Report und die abgeschlossenen Backup/Restore-Tests gebunden. **M4.1–M4.6 sind implementiert:** Ernteberechnung, Trocknung/Curing, Qualitätsreport, CanG-Besitz/Überschussentsorgung, deterministischer Todesbericht und Grow-Tagebuch. Todesbericht und Tagebuch sind Core-Modelle; UI-/GameState-Lifecycle-Anbindung bleibt M8.7–M8.9. **M5.1 ist implementiert:** Kurs-Domänenmodelle, Katalogvalidator, Markdown-Front-Matter-Loader, DE-Fallback für fehlendes EN und Release-Gate für ausschließlich freigegebene Inhalte; die zugehörigen GitHub-Actions müssen noch grün nachweisen. M5.2 ist implementiert; M5.3–M5.5 (Prüfungs-Engine und Abschlussprüfung) sowie M6 (sieben Lernteile und Fragenpools) sind offen. M7 (Wirtschaft/Shop) fehlt. **M8 ist nur ein Gerüst:** Home- und Einstellungs-Screen existieren, der Home-Screen zeigt aber aktuell nur einen Platzhalter; Kursreader, Prüfung, Shop und Pflanzenmanagement fehlen. **M9–M11 sind offen:** `lib/game/` enthält noch keine Flame-Szene; Integrationstests, Debug-/Backup-UI, Performance- und Beta-Abnahme fehlen. Verbindliches Ziel bleibt Landscape 1920×1080 (16:9). Asset- und CI-Zahlen werden erst nach einem vollständigen aktuellen Audit als Freigabewerte dokumentiert.
+**Umsetzungsstand auf `main` (10.12.2026):** M0–M3 sind implementiert; die finale M3-Freigabe bleibt an den aktuellen Balancing-Report und die abgeschlossenen Backup/Restore-Tests gebunden. **M4.1–M4.6 sind implementiert:** Ernteberechnung, Trocknung/Curing, Qualitätsreport, CanG-Besitz/Überschussentsorgung, deterministischer Todesbericht und Grow-Tagebuch. Todesbericht und Tagebuch sind Core-Modelle; UI-/GameState-Lifecycle-Anbindung bleibt M8.7–M8.9. **M5.1 ist implementiert:** Kurs-Domänenmodelle, Katalogvalidator, Markdown-Front-Matter-Loader, DE-Fallback für fehlendes EN und Release-Gate für ausschließlich freigegebene Inhalte; die zugehörigen GitHub-Actions müssen noch grün nachweisen. M5.2 ist implementiert; M5.3 und M5.5 sind implementiert; M5.4 UI-Hinweis und M6 (sieben Lernteile und Fragenpools) sind offen. M7 (Wirtschaft/Shop) fehlt. **M8 ist nur ein Gerüst:** Home- und Einstellungs-Screen existieren, der Home-Screen zeigt aber aktuell nur einen Platzhalter; Kursreader, Prüfung, Shop und Pflanzenmanagement fehlen. **M9–M11 sind offen:** `lib/game/` enthält noch keine Flame-Szene; Integrationstests, Debug-/Backup-UI, Performance- und Beta-Abnahme fehlen. Verbindliches Ziel bleibt Landscape 1920×1080 (16:9). Asset- und CI-Zahlen werden erst nach einem vollständigen aktuellen Audit als Freigabewerte dokumentiert.
 
 ## So benutzt du diese Datei
 
@@ -189,6 +189,8 @@ Stand 10.12.2026 · Phasen M0–M11 · jeder Task ist ein fertiger Prompt für d
 **Fertig wenn:** Tests: Prüfung an/aus-Pfade, doppelte Freischaltung idempotent, Mapping vollständig (jede Kategorie genau einmal).
 
 ### M5.3 Prüfungs-Engine
+
+**Status 10.12.2026:** Implementiert mit injizierter `Clock`, `SeededRng.fork` pro Versuch, validiertem Fragenpool (mindestens 15), ohne Wiederholung, randomisierter Antwortreihenfolge, 3-Minuten-Limit, 70-%-Grenze und Lernlinks. FakeClock-/Seed-Tests ergänzen.
 **Prompt:** `ExamEngine`: zieht je Kursteil 3–5 zufällige Fragen aus dem Pool (≥ 15 Fragen; Pool-Größe wird validiert), ohne Wiederholungen innerhalb eines Versuchs, aufeinanderfolgende Versuche mischen neu; Antwortreihenfolge zufällig; Zeitlimit 3 Min. (Zeit kommt von außen als `Clock`, nicht von der Simulation); Bestehensgrenze 70 % (Config). Ergebnis enthält falsch beantwortete Fragen mit Lern-Link. Nichtbestehen = beliebig oft wiederholbar, keine Strafe.
 **Fertig wenn:** Tests mit `FakeClock` für Zeitablauf, Seed-Tests für Fragenwahl, Pool zu klein → Validator schlägt an.
 
@@ -197,6 +199,8 @@ Stand 10.12.2026 · Phasen M0–M11 · jeder Task ist ein fertiger Prompt für d
 **Fertig wenn:** Tests für alle Kombinationen; UI-Hinweis-Key vorhanden.
 
 ### M5.5 Abschlussprüfung
+
+**Status 10.12.2026:** Implementiert: 8 Fragen/5 Minuten aus Pool ≥30, erzwungene Abdeckung aller sieben Teile, 70-%-Grenze. Grow-Modus-Freigabe ist an alle sieben abgeschlossenen Teile und das bestandene Examen gekoppelt.
 **Prompt:** Abschlussprüfung Indoor Basics: 8 Fragen aus separatem Pool (≥ 30 Fragen, Mischung aller 7 Teile), 5 Min., Bestehen 70 %. Bestehen setzt `growModeUnlocked`. Ohne Prüfung (Setting aus): alle 7 Teile abgeschlossen genügt.
 **Fertig wenn:** Tests für beide Pfade, Wiederholung ohne Strafe, Event `GrowModeUnlocked`.
 
