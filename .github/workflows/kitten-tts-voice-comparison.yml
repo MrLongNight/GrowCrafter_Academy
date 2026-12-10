@@ -1,6 +1,11 @@
 name: Kitten TTS 2 Mini voice comparison
 
 on:
+  push:
+    paths:
+      - '.github/workflows/kitten-tts-voice-comparison.yml'
+      - 'tools/audio/generate_kitten_tts_comparison.py'
+      - 'tools/audio/test_kitten_tts_comparison.py'
   workflow_dispatch:
 
 permissions:
