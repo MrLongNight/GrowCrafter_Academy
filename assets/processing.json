@@ -2068,6 +2068,84 @@
         "remove_interior_key": true
       },
       "qa_note": "Mid-vegetative plant condition variant. Preserve leaf outlines while removing both edge-connected and enclosed magenta key variants."
+    },
+    {
+      "id": "plant_veg2_overwatered",
+      "source": "assets/source/generated/pflanzen/zustaende/vegetativ/plant_veg2_overwatered_source.png",
+      "mode": "single",
+      "output": "assets/sprites/pflanzen/zustaende/vegetativ/plant_veg2_overwatered_final.png",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "content_scale": 0.92,
+      "background_removal": {
+        "color": [
+          236,
+          19,
+          145
+        ],
+        "chroma_tolerance": 0.16,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35,
+        "auto_color_from_border": true,
+        "auto_chroma_tolerance": 0.16,
+        "min_removed_fraction": 0.1,
+        "max_residual_edge_fraction": 0.02,
+        "remove_interior_key": true
+      },
+      "qa_note": "Mid-vegetative plant condition variant. Preserve leaf outlines while removing both edge-connected and enclosed magenta key variants."
+    },
+    {
+      "id": "plant_veg2_powdery_mildew",
+      "source": "assets/source/generated/pflanzen/zustaende/vegetativ/plant_veg2_powdery_mildew_source.png",
+      "mode": "single",
+      "output": "assets/sprites/pflanzen/zustaende/vegetativ/plant_veg2_powdery_mildew_final.png",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "content_scale": 0.92,
+      "background_removal": {
+        "color": [
+          236,
+          19,
+          145
+        ],
+        "chroma_tolerance": 0.16,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35,
+        "auto_color_from_border": true,
+        "auto_chroma_tolerance": 0.16,
+        "min_removed_fraction": 0.1,
+        "max_residual_edge_fraction": 0.02,
+        "remove_interior_key": true
+      },
+      "qa_note": "Mid-vegetative plant condition variant. Preserve leaf outlines while removing both edge-connected and enclosed magenta key variants."
+    },
+    {
+      "id": "plant_veg2_pest_damage",
+      "source": "assets/source/generated/pflanzen/zustaende/vegetativ/plant_veg2_pest_damage_source.png",
+      "mode": "single",
+      "output": "assets/sprites/pflanzen/zustaende/vegetativ/plant_veg2_pest_damage_final.png",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "content_scale": 0.92,
+      "background_removal": {
+        "color": [
+          236,
+          19,
+          145
+        ],
+        "chroma_tolerance": 0.16,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35,
+        "auto_color_from_border": true,
+        "auto_chroma_tolerance": 0.16,
+        "min_removed_fraction": 0.1,
+        "max_residual_edge_fraction": 0.02,
+        "remove_interior_key": true
+      },
+      "qa_note": "Mid-vegetative plant condition variant. Preserve leaf outlines while removing both edge-connected and enclosed magenta key variants."
     }
   ]
 }

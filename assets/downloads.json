@@ -341,6 +341,21 @@
       "id": "plant_veg2_heat_stress",
       "url": "https://nebulacafe.studio/api/image/cmxhqbdce000xl0076f7cw1j1?i=0&download=1",
       "path": "assets/source/generated/pflanzen/zustaende/vegetativ/plant_veg2_heat_stress_source.png"
+    },
+    {
+      "id": "plant_veg2_overwatered",
+      "url": "https://nebulacafe.studio/api/image/cmxhqcffo000zl007tryysrwe?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/zustaende/vegetativ/plant_veg2_overwatered_source.png"
+    },
+    {
+      "id": "plant_veg2_powdery_mildew",
+      "url": "https://nebulacafe.studio/api/image/cmxhqcmpr0011l007x8bmifqu?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/zustaende/vegetativ/plant_veg2_powdery_mildew_source.png"
+    },
+    {
+      "id": "plant_veg2_pest_damage",
+      "url": "https://nebulacafe.studio/api/image/cmxhqcvqw0013l007gu3f5fhq?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/zustaende/vegetativ/plant_veg2_pest_damage_source.png"
     }
   ],
   "processing": "assets/processing.json"
