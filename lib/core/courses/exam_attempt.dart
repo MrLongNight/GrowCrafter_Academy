@@ -2,7 +2,7 @@ import 'package:growcrafter_academy/core/courses/exam_question.dart';
 
 /// One immutable exam attempt with shuffled question and answer order.
 final class ExamAttempt {
-  ExamAttempt._({
+  ExamAttempt({
     required this.questions,
     required this.startedAtUtc,
     required this.timeLimit,
