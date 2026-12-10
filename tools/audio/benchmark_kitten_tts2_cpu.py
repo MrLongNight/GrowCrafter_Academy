@@ -30,7 +30,7 @@ def main():
     print(f"MODEL={MODEL} VOICE={VOICE} WEIGHTS=GGUF TQ2_1 lossless DECODER={DECODER} PRESET={PRESET} THREADS={THREADS}", flush=True)
     print(f"RUNNER={platform.platform()} CPU={platform.processor()} LOGICAL_CPUS={os.cpu_count()}", flush=True)
     t0=time.perf_counter()
-    model=KittenTTS(MODEL, decoder=DECODER, threads=THREADS)
+    model=KittenTTS(MODEL, decoder=DECODER, threads=THREADS, hf_token=os.environ.get("HF_TOKEN") or None)
     load=time.perf_counter()-t0
     print(f"MODEL_LOAD_SECONDS={load:.3f}", flush=True)
     rows=[]
