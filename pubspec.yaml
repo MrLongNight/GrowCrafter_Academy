@@ -58,7 +58,7 @@ flutter:
   generate: true
   assets:
     - assets/data/strains.json
-    # Sprite/audio files remain draft or mix-unapproved; add them only after explicit QA approval.
+    # Only approved runtime assets are bundled. Sprite/audio inventory is still draft or mix-unapproved; see docs/assets/ASSET-STRUCTURE-AUDIT.md.
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
