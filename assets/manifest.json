@@ -4451,12 +4451,12 @@
       "source": "game_asset_studio",
       "date": "2026-12-10",
       "sourceId": "cmxhqyuyx002bl007770xiueo",
-      "transferStatus": "pending_import",
+      "transferStatus": "in_repo",
       "file": "assets/sprites/equipment/watering_can/equip_watering_can_ingame_final.png",
       "notes": "Compact green watering can in-game view. Separate in-game perspective; visual match to shop counterpart and alpha QA pending.",
       "sourceFile": "assets/source/generated/equipment/watering_can/watering_can_ingame.png",
-      "role": "equipment_ingame",
-      "processing": "multi_tone_magenta_chroma_key_with_interior_gap_removal_then_normalize",
+      "role": "sprite",
+      "processing": "background_removed_then_cropped_and_normalized",
       "licenseVerified": false
     },
     {
@@ -4467,12 +4467,12 @@
       "source": "game_asset_studio",
       "date": "2026-12-10",
       "sourceId": "cmxhqz1y5002dl007ok3gb96h",
-      "transferStatus": "pending_import",
+      "transferStatus": "in_repo",
       "file": "assets/sprites/equipment/pruning_scissors/equip_pruning_scissors_ingame_final.png",
       "notes": "Pruning shears in-game view. Separate in-game perspective; visual match to shop counterpart and alpha QA pending.",
       "sourceFile": "assets/source/generated/equipment/pruning_scissors/pruning_scissors_ingame.png",
-      "role": "equipment_ingame",
-      "processing": "multi_tone_magenta_chroma_key_with_interior_gap_removal_then_normalize",
+      "role": "sprite",
+      "processing": "background_removed_then_cropped_and_normalized",
       "licenseVerified": false
     },
     {
@@ -4483,12 +4483,12 @@
       "source": "game_asset_studio",
       "date": "2026-12-10",
       "sourceId": "cmxhqz92v002fl007853dei8t",
-      "transferStatus": "pending_import",
+      "transferStatus": "in_repo",
       "file": "assets/sprites/equipment/nutrient_growth_bottle/equip_nutrient_growth_bottle_ingame_final.png",
       "notes": "Nutrient bottle in-game view. Separate in-game perspective; visual match to shop counterpart and alpha QA pending.",
       "sourceFile": "assets/source/generated/equipment/nutrient_growth_bottle/nutrient_growth_bottle_ingame.png",
-      "role": "equipment_ingame",
-      "processing": "multi_tone_magenta_chroma_key_with_interior_gap_removal_then_normalize",
+      "role": "sprite",
+      "processing": "background_removed_then_cropped_and_normalized",
       "licenseVerified": false
     },
     {
@@ -4499,12 +4499,12 @@
       "source": "game_asset_studio",
       "date": "2026-12-10",
       "sourceId": "cmxhqzftf002hl00729a7qlt1",
-      "transferStatus": "pending_import",
+      "transferStatus": "in_repo",
       "file": "assets/sprites/equipment/thermo_hygrometer/equip_thermo_hygrometer_ingame_final.png",
       "notes": "Thermo-hygrometer in-game view. Separate in-game perspective; visual match to shop counterpart and alpha QA pending.",
       "sourceFile": "assets/source/generated/equipment/thermo_hygrometer/thermo_hygrometer_ingame.png",
-      "role": "equipment_ingame",
-      "processing": "multi_tone_magenta_chroma_key_with_interior_gap_removal_then_normalize",
+      "role": "sprite",
+      "processing": "background_removed_then_cropped_and_normalized",
       "licenseVerified": false
     }
   ],
