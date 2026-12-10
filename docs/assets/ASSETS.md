@@ -1,6 +1,8 @@
 # ASSETS.md – Assets, Generierung mit ChatGPT, Qualitätssicherung
 
-Stand 07.12.2026 · Ziel: konsistenter 2D-Comic-Stil, keine Highend-Grafik, Fehler in Bildern minimieren, Ergebnisse reproduzierbar.
+Stand 10.12.2026 · Ziel: konsistenter 2D-Comic-Stil, keine Highend-Grafik, Fehler in Bildern minimieren, Ergebnisse reproduzierbar.
+
+**Aktuelle Ordnerprüfung:** siehe [ASSET-STRUCTURE-AUDIT.md](ASSET-STRUCTURE-AUDIT.md) für den vollständigen Git-Tree-Audit, alle bewusst leeren Asset-Slots, Audio-Kandidaten, verschobene Musikdateien und Build-Abgrenzung.
 
 ## 1. Grundlagen
 
