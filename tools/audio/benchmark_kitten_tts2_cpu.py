@@ -3,10 +3,10 @@
 import json, os, platform, time
 from pathlib import Path
 from kitten_tts_cpp import KittenTTS
+from tools.audio.kitten_tts2_config import benchmark_settings
 
 MODEL = "KittenML/kitten-tts-2"
-VOICE = os.getenv("KITTEN_VOICE", "Bella")
-THREADS = int(os.getenv("KITTEN_THREADS", "4"))
+VOICE, THREADS = benchmark_settings(os.environ)
 DECODER = "student_w4"
 PRESET = "stable"
 OUT = Path("artifacts/kitten-tts2-cpu-benchmark")
