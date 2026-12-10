@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+- [K] K11: Asset-Inventar gegen Live-Repository aktualisiert; `licenseVerified: false` für alle 220 Manifest-Einträge ergänzt und direkte Dependency-/Asset-Rechtenachweise dokumentiert.
+
 - [M3] M3.7: Reproduzierbaren 200-Seed-Balancing-Harness, Markdown-Kennzahlentabelle, Mini-Regressionstest und separaten manuellen GitHub-Actions-Workflow ergänzt.
 
 - [M3] M3.6: Deterministische Diagnose-API mit Symptom-, Confidence- und Learning-Link-Ergebnissen sowie Tests für mehrdeutige Symptome ergänzt.
