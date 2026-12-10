@@ -2,7 +2,7 @@
 
 This inventory intentionally excludes background music. Music lives separately in `assets/audio/music/`.
 
-## Runtime SFX
+## Existing SFX files (40 candidates; not final mix-approved)
 
 | Path | Role | Duration |
 |---|---|---:|
