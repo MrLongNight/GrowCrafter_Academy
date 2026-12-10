@@ -276,6 +276,26 @@
       "id": "plant_growth_v2_bluete1_early_draft",
       "url": "https://nebulacafe.studio/api/image/cmxgc3sep000fl508t11u03hh?i=0&download=1",
       "path": "assets/draft/pflanzen/altbestand/v2/plant_growth_v2_bluete1_early_draft.png"
+    },
+    {
+      "id": "plant_growth_veg1_early",
+      "url": "https://nebulacafe.studio/api/image/cmxhpyffk0003l007r9hj5inf?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/wachstum/plant_growth_veg1_early_source.png"
+    },
+    {
+      "id": "plant_growth_veg2_mid",
+      "url": "https://nebulacafe.studio/api/image/cmxhpz8je0005l0077khsc1gy?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/wachstum/plant_growth_veg2_mid_source.png"
+    },
+    {
+      "id": "plant_growth_veg3_late",
+      "url": "https://nebulacafe.studio/api/image/cmxhpzf9c0007l007l2luige6?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/wachstum/plant_growth_veg3_late_source.png"
+    },
+    {
+      "id": "plant_growth_flower1_early",
+      "url": "https://nebulacafe.studio/api/image/cmxhpzlv30009l007wmdgv3it?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/wachstum/plant_growth_flower1_early_source.png"
     }
   ],
   "processing": "assets/processing.json"

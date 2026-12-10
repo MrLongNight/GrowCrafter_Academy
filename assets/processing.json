@@ -1730,6 +1730,106 @@
         "remove_interior_key": true
       },
       "price_class": "einsteiger"
+    },
+    {
+      "id": "plant_growth_veg1_early",
+      "source": "assets/source/generated/pflanzen/wachstum/plant_growth_veg1_early_source.png",
+      "mode": "single",
+      "output": "assets/sprites/pflanzen/wachstum/plant_growth_veg1_early_final.png",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "content_scale": 0.92,
+      "background_removal": {
+        "color": [
+          236,
+          19,
+          145
+        ],
+        "chroma_tolerance": 0.1,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35,
+        "auto_color_from_border": true,
+        "auto_chroma_tolerance": 0.1,
+        "min_removed_fraction": 0.1,
+        "max_residual_edge_fraction": 0.02
+      },
+      "qa_note": "Single-stage plant body master. Inspect alpha edges, leaf silhouette and growth-stage continuity before approval."
+    },
+    {
+      "id": "plant_growth_veg2_mid",
+      "source": "assets/source/generated/pflanzen/wachstum/plant_growth_veg2_mid_source.png",
+      "mode": "single",
+      "output": "assets/sprites/pflanzen/wachstum/plant_growth_veg2_mid_final.png",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "content_scale": 0.92,
+      "background_removal": {
+        "color": [
+          236,
+          19,
+          145
+        ],
+        "chroma_tolerance": 0.1,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35,
+        "auto_color_from_border": true,
+        "auto_chroma_tolerance": 0.1,
+        "min_removed_fraction": 0.1,
+        "max_residual_edge_fraction": 0.02
+      },
+      "qa_note": "Single-stage plant body master. Inspect alpha edges, leaf silhouette and growth-stage continuity before approval."
+    },
+    {
+      "id": "plant_growth_veg3_late",
+      "source": "assets/source/generated/pflanzen/wachstum/plant_growth_veg3_late_source.png",
+      "mode": "single",
+      "output": "assets/sprites/pflanzen/wachstum/plant_growth_veg3_late_final.png",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "content_scale": 0.92,
+      "background_removal": {
+        "color": [
+          236,
+          19,
+          145
+        ],
+        "chroma_tolerance": 0.1,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35,
+        "auto_color_from_border": true,
+        "auto_chroma_tolerance": 0.1,
+        "min_removed_fraction": 0.1,
+        "max_residual_edge_fraction": 0.02
+      },
+      "qa_note": "Single-stage plant body master. Inspect alpha edges, leaf silhouette and growth-stage continuity before approval."
+    },
+    {
+      "id": "plant_growth_flower1_early",
+      "source": "assets/source/generated/pflanzen/wachstum/plant_growth_flower1_early_source.png",
+      "mode": "single",
+      "output": "assets/sprites/pflanzen/wachstum/plant_growth_flower1_early_final.png",
+      "canvas_size": 512,
+      "padding": 20,
+      "trim": true,
+      "content_scale": 0.92,
+      "background_removal": {
+        "color": [
+          236,
+          19,
+          145
+        ],
+        "chroma_tolerance": 0.1,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35,
+        "auto_color_from_border": true,
+        "auto_chroma_tolerance": 0.1,
+        "min_removed_fraction": 0.1,
+        "max_residual_edge_fraction": 0.02
+      },
+      "qa_note": "Single-stage plant body master. Inspect alpha edges, leaf silhouette and growth-stage continuity before approval."
     }
   ]
 }
