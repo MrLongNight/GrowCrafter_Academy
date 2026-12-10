@@ -6,8 +6,7 @@ export 'package:growcrafter_academy/core/sim/harvest/quality_breakdown.dart';
 
 /// One targeted lesson recommendation with its triggering reason.
 final class HarvestLearningRecommendation {
-
-  /// Creates a recommendation with a stable content link and reason key.
+  //// Creates a recommendation with a stable content link and reason key.
   const HarvestLearningRecommendation({
     required this.contentId,
     required this.reason,
@@ -22,8 +21,7 @@ final class HarvestLearningRecommendation {
 
 /// Immutable, explainable summary of a completed harvest.
 final class HarvestReport {
-
-  /// Builds a report from quality components and the harvest calculation.
+  //// Builds a report from quality components and the harvest calculation.
   factory HarvestReport.create({
     required HarvestResult harvest,
     required QualityBreakdown quality,
@@ -93,7 +91,6 @@ final class HarvestReport {
         HarvestQualityComponent.cleanliness => HarvestLearningIds.cleanliness,
         HarvestQualityComponent.equipment => HarvestLearningIds.equipment,
       };
-
 
   /// Estimated wet harvest mass in grams.
   final double wetWeightGrams;

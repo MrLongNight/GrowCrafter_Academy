@@ -69,10 +69,7 @@ void main() {
         report.recommendations.first.contentId,
         'indoor_basics_climate_weather',
       );
-      expect(
-        report.recommendations.last.contentId,
-        'indoor_basics_watering',
-      );
+      expect(report.recommendations.last.contentId, 'indoor_basics_watering');
     });
 
     test('uses the event learning link when supplied', () {
@@ -93,10 +90,7 @@ void main() {
         deathTimeSeconds: 100,
       );
 
-      expect(
-        report.recommendations.single.contentId,
-        'indoor_basics_watering',
-      );
+      expect(report.recommendations.single.contentId, 'indoor_basics_watering');
     });
 
     test('rejects negative death time', () {

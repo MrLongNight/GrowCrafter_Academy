@@ -2,8 +2,7 @@ import 'package:growcrafter_academy/core/config/harvest_config.dart';
 
 /// The six independently explainable parts of a harvest quality score.
 enum HarvestQualityComponent {
-
-  /// Inherited strain and phenotype quality.
+  //// Inherited strain and phenotype quality.
   genetics,
 
   /// Time spent within optimal care ranges.
@@ -24,8 +23,7 @@ enum HarvestQualityComponent {
 
 /// Issues that can attach a focused lesson to the harvest report.
 enum HarvestIssue {
-
-  /// Drying environment was too humid.
+  //// Drying environment was too humid.
   humidDrying,
 
   /// Drying progressed substantially faster than the target.
@@ -52,8 +50,7 @@ enum HarvestIssue {
 
 /// Stable learning-content links used by the MVP harvest report.
 abstract final class HarvestLearningIds {
-
-  /// Genetics and phenotype basics.
+  //// Genetics and phenotype basics.
   static const String genetics = 'indoor_basics_seeds_genetics';
 
   /// Daily care and phase-specific environmental targets.
@@ -74,8 +71,7 @@ abstract final class HarvestLearningIds {
 
 /// Immutable normalized component scores; every value must be in [0, 1].
 final class QualityBreakdown {
-
-  /// Validates and stores all six normalized quality components.
+  //// Validates and stores all six normalized quality components.
   factory QualityBreakdown({
     required double genetics,
     required double care,
@@ -116,7 +112,6 @@ final class QualityBreakdown {
     required this.equipment,
   });
 
-
   /// Normalized genetics component.
   final double genetics;
 
@@ -135,7 +130,6 @@ final class QualityBreakdown {
   /// Normalized equipment component.
   final double equipment;
 
-
   /// Component values in stable presentation order.
   Map<HarvestQualityComponent, double> get components => Map.unmodifiable({
     HarvestQualityComponent.genetics: genetics,
@@ -145,7 +139,6 @@ final class QualityBreakdown {
     HarvestQualityComponent.cleanliness: cleanliness,
     HarvestQualityComponent.equipment: equipment,
   });
-
 
   /// Weighted, rounded quality score from 0 to 100.
   int get score =>
@@ -157,7 +150,6 @@ final class QualityBreakdown {
                   equipment * harvestScoreEquipmentWeight) *
               100)
           .round();
-
 
   /// One to five stars using centralized score thresholds.
   int get stars {

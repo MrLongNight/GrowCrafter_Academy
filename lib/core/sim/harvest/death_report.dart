@@ -95,14 +95,17 @@ final class DeathReport {
       throw ArgumentError.value(deathTimeSeconds, 'deathTimeSeconds');
     }
     final lookbackStart = deathTimeSeconds - deathReportLookbackSeconds;
-    final recent = timeline
-        .where(
-          (point) =>
-              point.timeSeconds >= lookbackStart &&
-              point.timeSeconds <= deathTimeSeconds,
-        )
-        .toList()
-      ..sort((left, right) => left.timeSeconds.compareTo(right.timeSeconds));
+    final recent =
+        timeline
+            .where(
+              (point) =>
+                  point.timeSeconds >= lookbackStart &&
+                  point.timeSeconds <= deathTimeSeconds,
+            )
+            .toList()
+          ..sort(
+            (left, right) => left.timeSeconds.compareTo(right.timeSeconds),
+          );
     final retainedTimeline = recent.length <= deathReportMaximumTimelinePoints
         ? recent
         : recent.sublist(recent.length - deathReportMaximumTimelinePoints);
