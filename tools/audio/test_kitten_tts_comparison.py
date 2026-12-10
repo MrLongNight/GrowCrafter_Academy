@@ -7,6 +7,7 @@ SPEC = importlib.util.spec_from_file_location("kitten_comparison", SCRIPT)
 MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)
 
+
 class KittenComparisonConfigTests(unittest.TestCase):
     def test_comparison_has_three_female_three_male_and_one_narrator(self):
         voices = MODULE.VOICES
@@ -31,6 +32,28 @@ class KittenComparisonConfigTests(unittest.TestCase):
         self.assertIn("calm_pacing", ids)
         self.assertIn("upbeat_pacing", ids)
         self.assertEqual(MODULE.DELIVERIES[0]["speed"], 1.0)
+
+    def test_ogg_filename_uses_the_canonical_sample_voice_pattern(self):
+        self.assertEqual(
+            MODULE.ogg_filename("de", "female_01_eleanor", "neutral"),
+            "sample_voice_de_female_01_eleanor_neutral.ogg",
+        )
+
+    def test_ogg_assets_are_stored_in_the_voice_sample_directory(self):
+        self.assertEqual(
+            MODULE.OGG_ASSET_DIR.as_posix(),
+            "assets/audio/samples/voices/kitten_tts_2_mini",
+        )
+
+    def test_ffmpeg_conversion_targets_mono_44100_hz_vorbis(self):
+        command = MODULE.build_ffmpeg_command(
+            Path("input.wav"), Path("output.ogg")
+        )
+        self.assertIn("libvorbis", command)
+        self.assertIn("44100", command)
+        self.assertIn("1", command)
+        self.assertEqual(command[-1], "output.ogg")
+
 
 if __name__ == "__main__":
     unittest.main()
