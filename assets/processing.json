@@ -2171,7 +2171,7 @@
         "max_residual_edge_fraction": 0.02,
         "remove_interior_key": false
       },
-      "qa_note": "Human portrait: edge-connected magenta removal only. Do not remove enclosed key-colored pixels, which can erase skin/face regions. Inspect transparent outer background and preserve face."
+      "qa_note": "Close-up portrait icon. Edge-connected magenta removal only; preserve face/skin and enclosed regions. Require complete head and visible facial features in visual QA."
     },
     {
       "id": "shop_npc_mara_happy",
@@ -2197,7 +2197,7 @@
         "max_residual_edge_fraction": 0.02,
         "remove_interior_key": false
       },
-      "qa_note": "Human portrait: edge-connected magenta removal only. Do not remove enclosed key-colored pixels, which can erase skin/face regions. Inspect transparent outer background and preserve face."
+      "qa_note": "Close-up portrait icon. Edge-connected magenta removal only; preserve face/skin and enclosed regions. Require complete head and visible facial features in visual QA."
     },
     {
       "id": "shop_npc_mara_surprised",
@@ -2223,7 +2223,7 @@
         "max_residual_edge_fraction": 0.02,
         "remove_interior_key": false
       },
-      "qa_note": "Human portrait: edge-connected magenta removal only. Do not remove enclosed key-colored pixels, which can erase skin/face regions. Inspect transparent outer background and preserve face."
+      "qa_note": "Close-up portrait icon. Edge-connected magenta removal only; preserve face/skin and enclosed regions. Require complete head and visible facial features in visual QA."
     },
     {
       "id": "wohnung_smartphone",
