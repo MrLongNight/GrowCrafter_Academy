@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "wetter",
+  "status": "assessment_required",
+  "background": {
+    "strategy": "undecided",
+    "base": "background/base.png",
+    "designNotes": "Regen- und Sonnenstrahlen-Effekte sind vorerst zurückgestellt; keine Neugenerierung.",
+    "cutouts": [],
+    "behindLayers": []
+  },
+  "animations": {
+    "ambient": [],
+    "triggered": []
+  },
+  "sourceCandidates": [
+    "rain_streaks_overlay",
+    "sun_rays_overlay"
+  ],
+  "sourceArchive": "source/",
+  "qaDirectory": "qa/"
+}
