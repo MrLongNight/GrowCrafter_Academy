@@ -11,7 +11,7 @@ Stand 07.12.2026 · Ziel: konsistenter 2D-Comic-Stil, keine Highend-Grafik, Fehl
 | Hintergründe | Szenen-Hintergründe im Querformat mit Ziel-Seitenverhältnis 16:9 generieren; Wohnung, Zelt und Möbel horizontal komponieren, HUD-/Touch-Bereiche freihalten und bei abweichenden Geräte-Seitenverhältnissen adaptiv skalieren oder beschneiden |
 | Sprites/Items | als Sheets (Raster) erzeugen, danach automatisch ausschneiden, Zielhöhe: Pflanzen 512 px, Items/Icons 256 px, Charakterteile 512 px (Spiel skaliert) |
 | Namensschema | Einzelne freigestellte Laufzeitgrafiken enden auf _final.png; nicht freigegebene Generierungen auf _draft.png. Kleingeschrieben, ASCII, snake_case. |
-| Ordner | `assets/images/<szene>/…` + `assets/images/_source/` (Rohbilder, nicht im Build) |
+| Ordner | Aktuelle Struktur: `assets/sprites/` (freigestellte Laufzeitgrafiken), `assets/source/` (Master/Quellen), `assets/draft/` (nicht freigegebene Alt-/Arbeitsstände), `assets/backgrounds/` (geplante Szenenhintergründe), `assets/animations/` (geplante Sequenzen), `assets/audio/` (SFX/Musik/Samples getrennt). `assets/images/` ist kein aktiver Asset-Pfad mehr. Details: `docs/assets/ASSET-STRUCTURE-AUDIT.md`. |
 | Manifest | `assets/manifest.json`: je Asset `id`, `file`, `phase (MVP/2/3)`, `status (placeholder|draft|approved)`, `promptId`, `source (chatgpt|manual)`, `date`, `notes` |
 | Keine Texte im Bild | Beschriftungen immer per Flutter/Flame (Übersetzbarkeit). Ausnahme: bewusst gestaltete Easter-Egg-Poster, die zentral in der `brand_registry.json` stehen |
 | Keine Marken | keine echten Logos/Hersteller/Plattformen in Prompts oder Bildern |
