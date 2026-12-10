@@ -1,0 +1,76 @@
+name: Import scene backgrounds and ambient animations
+
+on:
+  workflow_dispatch:
+    inputs:
+      asset_ids:
+        description: "Optional comma-separated scene asset IDs; empty imports all 38"
+        required: false
+        type: string
+  push:
+    branches: [main]
+    paths:
+      - "assets/scene_sources.json"
+      - "tool/assets/import_scenes.py"
+      - ".github/workflows/import-scene-backgrounds.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-scene-backgrounds-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  import-scenes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install image tools
+        run: python -m pip install --disable-pip-version-check Pillow
+      - name: Select assets and run importer
+        env:
+          REQUESTED_ASSET_IDS: ${{ inputs.asset_ids || '' }}
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message || '' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          ids="$REQUESTED_ASSET_IDS"
+          if [[ -z "$ids" && "$GITHUB_EVENT_NAME" == "push" && "$COMMIT_MESSAGE" == *"[scene-assets:"* ]]; then
+            ids="${COMMIT_MESSAGE#*\[scene-assets:}"
+            ids="${ids%%\]*}"
+            ids="${ids// /}"
+          fi
+          args=()
+          if [[ -n "$ids" ]]; then
+            IFS=',' read -r -a selected <<< "$ids"
+            for id in "${selected[@]}"; do args+=(--only "$id"); done
+          fi
+          python tool/assets/import_scenes.py "${args[@]}"
+      - name: Upload visual review sheets and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scene-backgrounds-visual-review
+          path: |
+            build/scene-asset-qa/
+            assets/scene-import-report.json
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Commit imported scene assets
+        if: success()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/source/scenes/ assets/backgrounds/scenes/ assets/animations/scenes/ assets/scene-import-report.json
+          if git diff --cached --quiet; then echo "No scene asset changes."; exit 0; fi
+          git commit -m "Import scene backgrounds and ambient animations [skip ci]"
+          git push origin "HEAD:${{ github.ref_name }}"
