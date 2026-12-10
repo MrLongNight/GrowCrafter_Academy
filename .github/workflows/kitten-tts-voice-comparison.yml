@@ -1,0 +1,45 @@
+name: Kitten TTS 2 Mini voice comparison
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kitten-tts-voice-comparison
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    name: Generate bilingual voice samples (CPU)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install audio dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install kittenml soundfile numpy
+
+      - name: Validate comparison configuration
+        run: python -m unittest tools/audio/test_kitten_tts_comparison.py -v
+
+      - name: Generate voice comparison pack
+        run: python tools/audio/generate_kitten_tts_comparison.py
+
+      - name: Upload WAV samples and report
+        uses: actions/upload-artifact@v4
+        with:
+          name: kitten-tts-2-mini-voice-comparison
+          path: artifacts/kitten-tts-2-mini/
+          if-no-files-found: error
+          retention-days: 14
