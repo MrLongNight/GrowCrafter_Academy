@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "balkon",
+  "status": "assessment_required",
+  "background": {
+    "strategy": "undecided",
+    "base": "background/base.png",
+    "designNotes": "",
+    "cutouts": [],
+    "behindLayers": []
+  },
+  "animations": {
+    "ambient": [],
+    "triggered": []
+  },
+  "sourceCandidates": [],
+  "sourceArchive": "source/",
+  "qaDirectory": "qa/"
+}
