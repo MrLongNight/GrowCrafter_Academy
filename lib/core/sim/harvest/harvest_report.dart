@@ -29,8 +29,9 @@ final class HarvestReport {
     List<HarvestIssue> issues = const [],
     List<String> errors = const [],
   }) {
-    if (totalDuration.isNegative)
+    if (totalDuration.isNegative) {
       throw ArgumentError.value(totalDuration, 'totalDuration');
+    }
     final recommendations = <HarvestLearningRecommendation>[];
     final seen = <String>{};
     void add(String id, String reason) {

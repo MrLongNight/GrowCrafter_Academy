@@ -1,14 +1,62 @@
 /// Course-domain models shared by the content loader and learning UI.
-enum CourseType { basic, advanced, expert, seminar }
+enum CourseType {
+  /// Introductory course for essential knowledge.
+  basic,
+
+  /// Course for deeper subject knowledge.
+  advanced,
+
+  /// Expert-level course.
+  expert,
+
+  /// Optional focused learning session.
+  seminar,
+}
 
 /// Supported learning tracks.
-enum CourseTrack { indoor, outdoor, livingSoil, rockwool, hydro }
+enum CourseTrack {
+  /// Indoor growing track.
+  indoor,
+
+  /// Outdoor growing track.
+  outdoor,
+
+  /// Living-soil course track.
+  livingSoil,
+
+  /// Rockwool course track.
+  rockwool,
+
+  /// Hydroponic course track.
+  hydro,
+}
 
 /// Editorial state of a learning section.
-enum ContentReviewStatus { draft, needsReview, approved }
+enum ContentReviewStatus {
+  /// Initial editorial draft.
+  draft,
+
+  /// Awaiting factual or editorial review.
+  needsReview,
+
+  /// Reviewed and permitted for release.
+  approved,
+}
 
 /// Kind of content rendered by a course reader.
-enum SectionKind { markdown, interactive, video, image }
+enum SectionKind {
+  /// Markdown text content.
+  markdown,
+
+  /// Interactive learning element.
+  interactive,
+
+  /// Video content reference.
+  video,
+
+  /// Static image content reference.
+  image,
+}
 
 /// A single sourced learning section.
 final class Section {
@@ -47,10 +95,10 @@ final class CoursePart {
   CoursePart({
     required this.id,
     required this.titleKey,
+    required this.questionPoolId,
     required List<Section> base,
     List<Section> deepDive = const [],
     this.unlocksCategory,
-    required this.questionPoolId,
   }) : base = List<Section>.unmodifiable(base),
        deepDive = List<Section>.unmodifiable(deepDive) {
     if (id.trim().isEmpty ||

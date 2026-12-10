@@ -1,5 +1,5 @@
 import 'package:growcrafter_academy/core/courses/course_models.dart';
-import 'package:growcrafter_academy/core/services/app_logger.dart';
+import 'package:growcrafter_academy/core/services/app_appLogger.dart';
 
 /// Reads an asset by its bundle-relative path; returns null when it is absent.
 typedef ContentAssetReader = Future<String?> Function(String path);
@@ -54,11 +54,11 @@ final class CourseContentLoader {
     required ContentAssetReader readAsset,
     required AppLogger logger,
     required this.releaseBuild,
-  }) : _readAsset = readAsset,
-       _logger = logger;
+  }) : _assetReader = readAsset,
+       _appLogger = logger;
 
-  final ContentAssetReader _readAsset;
-  final AppLogger _logger;
+  final ContentAssetReader _assetReader;
+  final AppLogger _appLogger;
 
   /// Whether unapproved content must be rejected.
   final bool releaseBuild;
@@ -74,16 +74,16 @@ final class CourseContentLoader {
     final requestedLanguage = language == 'en' ? 'en' : 'de';
     var resolvedLanguage = requestedLanguage;
     var path = _assetPath(resolvedLanguage, courseId, partId);
-    var source = await _readAsset(path);
+    var source = await _assetReader(path);
     var usedFallback = false;
 
     if (source == null && requestedLanguage != 'de') {
       resolvedLanguage = 'de';
       path = _assetPath(resolvedLanguage, courseId, partId);
-      source = await _readAsset(path);
+      source = await _assetReader(path);
       usedFallback = source != null;
       if (usedFallback) {
-        _logger.warning(
+        _appLogger.warning(
           'English course content missing; using German fallback.',
           tag: 'content',
         );
@@ -94,7 +94,8 @@ final class CourseContentLoader {
     }
 
     final document = _parse(source, resolvedLanguage, usedFallback);
-    if (releaseBuild && document.reviewStatus != ContentReviewStatus.approved) {
+    if (releaseBuild &&
+        document.reviewStatus != ContentReviewStatus.approved) {
       throw FormatException(
         'Unapproved content cannot be loaded in a release build: ${document.id}',
       );
@@ -120,7 +121,7 @@ final class CourseContentLoader {
     String language,
     bool usedFallback,
   ) {
-    final normalized = source.replaceAll('\r\n', '\n');
+    final normalized = source.replaceAll(String.fromCharCode(13), '');
     if (!normalized.startsWith('---\n')) {
       throw const FormatException('Missing YAML front matter.');
     }

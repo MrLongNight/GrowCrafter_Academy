@@ -91,12 +91,10 @@ final class DryingBatch {
     if (isComplete || elapsed == Duration.zero) return this;
     final temperatureFactor =
         (temperatureCelsius / harvestDryingReferenceTemperature)
-            .clamp(0.65, 1.35)
-            .toDouble();
+            .clamp(0.65, 1.35);
     final humidityFactor =
         (harvestDryingReferenceHumidity / math.max(1, relativeHumidityPercent))
-            .clamp(0.65, 1.35)
-            .toDouble();
+            .clamp(0.65, 1.35);
     return DryingBatch._(
       wetWeightGrams: wetWeightGrams,
       elapsedSeconds: elapsedSeconds + elapsed.inSeconds,
