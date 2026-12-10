@@ -110,7 +110,7 @@ final class CourseContentLoader {
         value == '.' ||
         value == '..' ||
         value.contains('/') ||
-        value.contains('\\\\')) {
+        value.contains('\\')) {
       throw ArgumentError.value(value, field, 'Invalid asset path segment.');
     }
   }
@@ -120,7 +120,7 @@ final class CourseContentLoader {
     String language,
     bool usedFallback,
   ) {
-    final normalized = source.replaceAll(r'\r\n', '\n');
+    final normalized = source.replaceAll('\r\n', '\n');
     if (!normalized.startsWith('---\n')) {
       throw const FormatException('Missing YAML front matter.');
     }
