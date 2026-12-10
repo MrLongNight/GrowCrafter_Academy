@@ -431,9 +431,18 @@ Map<String, Object?> _updatedCareStats(
   PlantStage stage,
   bool optimal,
 ) {
-  final existing = current[stage.name];
-  final seconds = existing is int ? existing : 0;
-  return {...current, stage.name: seconds + (optimal ? 60 : 0)};
+  final existingOptimal = current[stage.name];
+  final optimalSeconds =
+      existingOptimal is int && existingOptimal >= 0 ? existingOptimal : 0;
+  final totalKey = '${stage.name}TotalSeconds';
+  final existingTotal = current[totalKey];
+  final totalSeconds =
+      existingTotal is int && existingTotal >= 0 ? existingTotal : 0;
+  return {
+    ...current,
+    stage.name: optimalSeconds + (optimal ? 60 : 0),
+    totalKey: totalSeconds + 60,
+  };
 }
 
 double _phenotypeValue(PlantState plant, String key, double fallback) {

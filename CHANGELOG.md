@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+- [M4] M4.1: Deterministische Ernteberechnung mit Lichtenergie-, Genetik-, Pflege-, Stress-, Topf-, Dichte- und Reifegradfaktoren ergänzt; Gesamtpflegezeit je Phase wird für neue und bestehende Spielstände rückwärtskompatibel ausgewertet.
+
 - [K] K11: Asset-Inventar gegen Live-Repository aktualisiert; `licenseVerified: false` für alle 220 Manifest-Einträge ergänzt und direkte Dependency-/Asset-Rechtenachweise dokumentiert.
 
 - [M3] M3.7: Reproduzierbaren 200-Seed-Balancing-Harness, Markdown-Kennzahlentabelle, Mini-Regressionstest und separaten manuellen GitHub-Actions-Workflow ergänzt.

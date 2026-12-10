@@ -49,6 +49,8 @@
 
 | D-042 | 2026-12-10 | Asset-Lizenzstatus und Freigabe-Gate | `licenseVerified` ist für alle bestehenden Manifest-Einträge explizit `false`; weder `_final.png` noch ein technischer Alpha-Audit bedeuten rechtliche oder visuelle Freigabe. | NebulaCafe/Game Asset Studio weist laut AGB vom 2026-12-10 generierte Outputs dem Nutzer zu, garantiert aber keine Nichtverletzung und formuliert keine separate SPDX-Lizenz für Game-Distribution. Eigentümerbestätigung und Sichtfreigabe bleiben erforderlich; PixelArtVFX-SFX sind anhand offizieller CC0-1.0-Angaben belegt. | offen bis Nutzerfreigabe |
 
+| D-043 | 2026-12-10 | M4.1 Harvest calculation and care history | Wet/dry weight and a normalized quality factor are calculated from in-game light energy, phenotype yield, weighted per-phase care, accumulated stress, pot volume, plant density and normalized ripeness. All coefficients are centralized in `harvest_config.dart`. | Simulation care stats now record both optimal-range seconds and total phase seconds. Legacy saves without phase totals use a neutral unknown-care estimate; all values remain provisional until the 200-seed report and playtest are reviewed. | TBD nach Balancing-Report |
+
 ## Open TBD
 
 - Wasser- und Nährstoffverbrauch sowie Pflanzenwachstum: bis zur Review des 200-Seed-Reports und eines Playtests vorläufig.

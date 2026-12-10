@@ -80,14 +80,17 @@ void main() {
     PlantState? plantState,
     HarvestEquipment? setup,
     double ripeness = 0.65,
-  }) => HarvestCalculator.calculateHarvest(
-    plant: plantState ?? plant(),
-    strain: strain,
-    phenotype: phenotype,
-    equipment: setup ?? equipment,
-    careHistory: HarvestCareHistory.fromPlantState(plantState ?? plant()),
-    ripeness: ripeness,
-  );
+  }) {
+    final currentPlant = plantState ?? plant();
+    return HarvestCalculator.calculateHarvest(
+      plant: currentPlant,
+      strain: strain,
+      phenotype: phenotype,
+      equipment: setup ?? equipment,
+      careHistory: HarvestCareHistory.fromPlantState(currentPlant),
+      ripeness: ripeness,
+    );
+  }
 
   test('keeps a well-managed baseline grow in the target dry-weight range', () {
     final result = calculate();
@@ -119,10 +122,7 @@ void main() {
     final neglected = calculate(plantState: plant(care: 0.2));
     final wellManaged = calculate(plantState: plant(care: 1));
 
-    expect(
-      wellManaged.dryWeightGrams,
-      greaterThan(neglected.dryWeightGrams),
-    );
+    expect(wellManaged.dryWeightGrams, greaterThan(neglected.dryWeightGrams));
     expect(wellManaged.qualityFactor, greaterThan(neglected.qualityFactor));
   });
 
@@ -153,11 +153,88 @@ void main() {
       () => calculate(plantState: plant().copyWith(health: 0)),
       throwsStateError,
     );
+    expect(
+      () => calculate(plantState: plant().copyWith(rootHealth: 0)),
+      throwsStateError,
+    );
   });
 
   test('rejects ripeness outside the normalized range', () {
     expect(() => calculate(ripeness: -0.01), throwsArgumentError);
     expect(() => calculate(ripeness: 1.01), throwsArgumentError);
+  });
+
+  test('rejects mismatched and unapproved strains', () {
+    expect(
+      () => HarvestCalculator.calculateHarvest(
+        plant: plant(),
+        strain: StrainDef(
+          id: 'other-strain',
+          nameKey: 'other',
+          type: StrainType.feminized,
+          floweringDays: 56,
+          vegRecommendedDays: 28,
+          yieldFactor: 1,
+          potencyFactor: 1,
+          terpeneProfile: const {'fresh': 1},
+          heightFactor: 1,
+          stressTolerance: 0.7,
+          moldSusceptibility: 0.2,
+          priceTier: 'standard',
+          status: StrainReviewStatus.approved,
+          reviewNote: 'Test fixture.',
+        ),
+        phenotype: phenotype,
+        equipment: equipment,
+        careHistory: HarvestCareHistory.fromPlantState(plant()),
+        ripeness: 0.65,
+      ),
+      throwsArgumentError,
+    );
+    expect(
+      () => HarvestCalculator.calculateHarvest(
+        plant: plant(),
+        strain: StrainDef(
+          id: strain.id,
+          nameKey: 'pending',
+          type: StrainType.feminized,
+          floweringDays: 56,
+          vegRecommendedDays: 28,
+          yieldFactor: 1,
+          potencyFactor: 1,
+          terpeneProfile: const {'fresh': 1},
+          heightFactor: 1,
+          stressTolerance: 0.7,
+          moldSusceptibility: 0.2,
+          priceTier: 'standard',
+          status: StrainReviewStatus.pending,
+          reviewNote: 'Test fixture.',
+        ),
+        phenotype: phenotype,
+        equipment: equipment,
+        careHistory: HarvestCareHistory.fromPlantState(plant()),
+        ripeness: 0.65,
+      ),
+      throwsStateError,
+    );
+  });
+
+  test('stress, crowding and pot volume influence dry yield', () {
+    final baseline = calculate();
+    final stressed = calculate(plantState: plant(stress: 80));
+    final largerPot = calculate(plantState: plant(potSizeLiters: 20));
+    final crowdedSetup = HarvestEquipment(
+      lampPowerWatts: 100,
+      lampEfficiency: 0.4,
+      dailyLightHours: 18,
+      coverageFraction: 0.8,
+      plantCount: 3,
+    );
+    final crowded = calculate(setup: crowdedSetup);
+
+    expect(stressed.dryWeightGrams, lessThan(baseline.dryWeightGrams));
+    expect(largerPot.dryWeightGrams, greaterThan(baseline.dryWeightGrams));
+    expect(crowded.dryWeightGrams, lessThan(baseline.dryWeightGrams));
   });
 
   test('rejects invalid lighting equipment values', () {
@@ -171,11 +248,30 @@ void main() {
       ),
       throwsArgumentError,
     );
+    expect(
+      () => HarvestEquipment(
+        lampPowerWatts: 100,
+        lampEfficiency: 0.4,
+        dailyLightHours: 18,
+        coverageFraction: 0,
+        plantCount: 1,
+      ),
+      throwsArgumentError,
+    );
   });
 
-  test('records phase time separately from time spent in the optimal range', () {
-    final stats = careStats(0.5);
-    final state = plant().copyWith(careStats: stats);
+  test(
+    'records phase time separately from time spent in the optimal range',
+    () {
+      final state = plant().copyWith(careStats: careStats(0.5));
+      final history = HarvestCareHistory.fromPlantState(state);
+
+      expect(history.optimalCareFraction, 0.5);
+    },
+  );
+
+  test('uses a neutral care estimate for legacy saves without phase totals', () {
+    final state = plant().copyWith(careStats: const {});
     final history = HarvestCareHistory.fromPlantState(state);
 
     expect(history.optimalCareFraction, 0.5);

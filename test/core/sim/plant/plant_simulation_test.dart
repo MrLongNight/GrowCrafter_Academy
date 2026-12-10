@@ -77,6 +77,7 @@ void main() {
 
     expect(first.plant.toJson(), second.plant.toJson());
     expect(first.plant.ageSimSeconds, initial.ageSimSeconds + 60);
+    expect(first.plant.careStats['vegetativeTotalSeconds'], 60);
     expect(first.plant.moisture, lessThan(initial.moisture));
     expect(first.plant.nutrients, lessThan(initial.nutrients));
   });
