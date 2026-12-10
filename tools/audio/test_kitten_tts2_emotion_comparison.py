@@ -9,8 +9,12 @@ SPEC.loader.exec_module(MODULE)
 
 
 class KittenTTS2EmotionConfigTests(unittest.TestCase):
-    def test_uses_two_english_voices(self):
-        self.assertEqual(MODULE.VOICES, ("Bella", "Bruno"))
+    def test_uses_two_baseline_and_two_model_exclusive_english_voices(self):
+        self.assertEqual(MODULE.VOICES, ("Bella", "Bruno", "Maeve", "Marcus"))
+        mini_voice_names = {
+            "Eleanor", "Serena", "Diana", "Otis", "Vincent", "Max", "Martha", "Jonas"
+        }
+        self.assertTrue({"Maeve", "Marcus"}.isdisjoint(mini_voice_names))
 
     def test_covers_all_documented_emotions(self):
         self.assertEqual(
@@ -25,10 +29,10 @@ class KittenTTS2EmotionConfigTests(unittest.TestCase):
             {"joyful_laugh", "surprised_gasp", "tender_sigh", "stern_scoff"},
         )
 
-    def test_total_sample_count_is_28(self):
+    def test_total_sample_count_is_56(self):
         self.assertEqual(
             len(MODULE.VOICES) * (len(MODULE.EMOTIONS) + len(MODULE.VOCAL_EVENTS)),
-            28,
+            56,
         )
 
     def test_filenames_are_stable_and_normalized(self):
