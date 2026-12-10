@@ -1,10 +1,21 @@
-import 'dart:math';
+import 'package:growcrafter_academy/core/random/seeded_rng.dart';
+import 'package:growcrafter_academy/core/time/clock.dart';
 
 /// Difficulty level of a course exam question.
-enum ExamDifficulty { easy, medium, hard }
+enum ExamDifficulty {
+  /// Introductory question.
+  easy,
+
+  /// Standard question.
+  medium,
+
+  /// Challenging question.
+  hard,
+}
 
 /// A validated, sourced question in a course-part pool.
 final class ExamQuestion {
+  /// Creates a validated multiple-choice question.
   ExamQuestion({
     required this.id,
     required this.partId,
@@ -29,13 +40,28 @@ final class ExamQuestion {
     }
   }
 
+  /// Stable question identifier.
   final String id;
+
+  /// Course part this question belongs to.
   final String partId;
+
+  /// Stable section identifier used for learning feedback.
   final String sectionRef;
+
+  /// Question prompt.
   final String text;
+
+  /// Four answer options in source order.
   final List<String> answers;
+
+  /// Correct answer index in the source order.
   final int correctIndex;
+
+  /// Explanation shown after an incorrect answer.
   final String explanation;
+
+  /// Question difficulty.
   final ExamDifficulty difficulty;
 }
 
@@ -43,12 +69,17 @@ final class ExamQuestion {
 final class ExamAttempt {
   ExamAttempt._({
     required this.questions,
-    required this.startedAt,
+    required this.startedAtUtc,
     required this.timeLimit,
   });
 
+  /// Questions as presented in this attempt.
   final List<ExamAttemptQuestion> questions;
-  final DateTime startedAt;
+
+  /// UTC instant when the attempt started.
+  final DateTime startedAtUtc;
+
+  /// Maximum allowed attempt duration.
   final Duration timeLimit;
 }
 
@@ -60,26 +91,38 @@ final class ExamAttemptQuestion {
     required this.correctIndex,
   }) : answers = List<String>.unmodifiable(answers);
 
+  /// Original question metadata.
   final ExamQuestion question;
+
+  /// Shuffled answer options.
   final List<String> answers;
+
+  /// Correct index in the shuffled answer list.
   final int correctIndex;
 }
 
 /// Feedback for an incorrectly answered question.
 final class ExamIncorrectAnswer {
+  /// Creates feedback for one incorrect answer.
   const ExamIncorrectAnswer({
     required this.questionId,
     required this.explanation,
     required this.learningLink,
   });
 
+  /// Identifier of the missed question.
   final String questionId;
+
+  /// Explanation of the correct answer.
   final String explanation;
+
+  /// Stable learning-section identifier for review.
   final String learningLink;
 }
 
 /// Immutable result of a submitted exam.
 final class ExamResult {
+  /// Creates a completed exam result.
   ExamResult({
     required this.correctAnswers,
     required this.totalQuestions,
@@ -91,28 +134,41 @@ final class ExamResult {
          incorrectAnswers,
        );
 
+  /// Number of correctly answered questions.
   final int correctAnswers;
+
+  /// Number of questions in the attempt.
   final int totalQuestions;
+
+  /// Rounded-down score from 0 to 100.
   final int scorePercent;
+
+  /// Whether the attempt reached the configured passing threshold.
   final bool passed;
+
+  /// Whether the attempt exceeded its time limit.
   final bool timedOut;
+
+  /// Incorrect answers and their learning links.
   final List<ExamIncorrectAnswer> incorrectAnswers;
 }
 
-/// Creates and evaluates course exams using an external wall clock.
+/// Creates and evaluates deterministic course exams using an injected clock.
 final class ExamEngine {
+  /// Creates an exam engine with deterministic randomness and external time.
   ExamEngine({
-    Random? random,
-    DateTime Function()? clock,
+    required SeededRng random,
+    required Clock clock,
     this.questionCount = 5,
     this.minimumPoolSize = 15,
     this.allowMixedParts = false,
     this.timeLimit = const Duration(minutes: 3),
     this.passingPercent = 70,
-  }) : _random = random ?? Random(),
-       _clock = clock ?? DateTime.now {
+  }) : _random = random,
+       _clock = clock {
+    final maximumQuestionCount = allowMixedParts ? 8 : 5;
     if (questionCount < 3 ||
-        questionCount > 8 ||
+        questionCount > maximumQuestionCount ||
         minimumPoolSize < 15 ||
         questionCount > minimumPoolSize ||
         timeLimit <= Duration.zero ||
@@ -122,12 +178,22 @@ final class ExamEngine {
     }
   }
 
-  final Random _random;
-  final DateTime Function() _clock;
+  final SeededRng _random;
+  final Clock _clock;
+
+  /// Number of questions presented in one attempt.
   final int questionCount;
+
+  /// Minimum validated question-pool size.
   final int minimumPoolSize;
+
+  /// Whether a pool may contain questions from multiple course parts.
   final bool allowMixedParts;
+
+  /// Maximum duration of one attempt.
   final Duration timeLimit;
+
+  /// Minimum percentage required to pass.
   final int passingPercent;
 
   /// Selects unique questions and independently shuffles each answer list.
@@ -135,9 +201,9 @@ final class ExamEngine {
     required String partId,
     required List<ExamQuestion> pool,
   }) {
-    if (pool.length < minimumPoolSize) {
+    if (partId.trim().isEmpty || pool.length < minimumPoolSize) {
       throw ArgumentError(
-        'Question pool requires at least $minimumPoolSize questions.',
+        'Question pool requires a part ID and at least $minimumPoolSize questions.',
       );
     }
     if (!allowMixedParts && pool.any((question) => question.partId != partId)) {
@@ -147,11 +213,10 @@ final class ExamEngine {
       throw ArgumentError('Question pool contains duplicate IDs.');
     }
 
-    final selected = List<ExamQuestion>.of(pool)..shuffle(_random);
+    final selected = _shuffle(pool);
     final presented = selected.take(questionCount).map((question) {
-      final answers = List<String>.of(question.answers);
-      final correctAnswer = answers[question.correctIndex];
-      answers.shuffle(_random);
+      final answers = _shuffle(question.answers);
+      final correctAnswer = question.answers[question.correctIndex];
       return ExamAttemptQuestion(
         question: question,
         answers: answers,
@@ -161,17 +226,18 @@ final class ExamEngine {
 
     return ExamAttempt._(
       questions: List<ExamAttemptQuestion>.unmodifiable(presented),
-      startedAt: _clock(),
+      startedAtUtc: _clock.nowUtc(),
       timeLimit: timeLimit,
     );
   }
 
-  /// Scores submitted answer indexes; missing/invalid answers count as wrong.
+  /// Scores submitted answer indexes; missing or invalid answers count as wrong.
   ExamResult submit({
     required ExamAttempt attempt,
     required Map<String, int> answersByQuestionId,
   }) {
-    final timedOut = _clock().difference(attempt.startedAt) >= attempt.timeLimit;
+    final elapsed = _clock.nowUtc().difference(attempt.startedAtUtc);
+    final timedOut = elapsed >= attempt.timeLimit || elapsed.isNegative;
     var correct = 0;
     final incorrect = <ExamIncorrectAnswer>[];
     for (final item in attempt.questions) {
@@ -198,13 +264,23 @@ final class ExamEngine {
       incorrectAnswers: incorrect,
     );
   }
+
+  List<T> _shuffle<T>(List<T> source) {
+    final result = List<T>.of(source);
+    for (var index = result.length - 1; index > 0; index--) {
+      final swapIndex = _random.nextInt(index + 1);
+      final current = result[index];
+      result[index] = result[swapIndex];
+      result[swapIndex] = current;
+    }
+    return result;
+  }
 }
 
-
-/// Dedicated indoor-basics final exam: eight questions from a reviewed,
-/// mixed seven-part pool, with a five-minute wall-clock limit.
+/// Dedicated indoor-basics final exam with a seven-part mixed question pool.
 final class FinalExamEngine {
-  FinalExamEngine({Random? random, DateTime Function()? clock})
+  /// Creates the eight-question, five-minute final exam engine.
+  FinalExamEngine({required SeededRng random, required Clock clock})
     : _engine = ExamEngine(
         random: random,
         clock: clock,
@@ -222,8 +298,10 @@ final class FinalExamEngine {
     required List<ExamQuestion> pool,
     required Set<String> requiredPartIds,
   }) {
+    final coveredPartIds = pool.map((question) => question.partId).toSet();
     if (requiredPartIds.length != 7 ||
-        !pool.map((question) => question.partId).toSet().containsAll(requiredPartIds)) {
+        coveredPartIds.length != 7 ||
+        !coveredPartIds.containsAll(requiredPartIds)) {
       throw ArgumentError('Final exam pool must cover all seven course parts.');
     }
     return _engine.startAttempt(partId: 'indoor_basics_final', pool: pool);
