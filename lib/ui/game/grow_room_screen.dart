@@ -18,9 +18,7 @@ class GrowRoomScreen extends ConsumerWidget {
       body: Stack(
         children: [
           Positioned.fill(
-            child: GameWidget(
-              game: GrowRoomGame(plants: plants),
-            ),
+            child: GameWidget(game: GrowRoomGame(plants: plants)),
           ),
           SafeArea(
             child: Padding(
