@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "schlafzimmer",
+  "status": "assessment_required",
+  "background": {
+    "strategy": "undecided",
+    "base": "background/base.png",
+    "designNotes": "Der Hintergrund muss ausreichend freie, sinnvoll proportionierte Stellfläche für das Growzelt bieten. Die drei vorhandenen Kandidaten sind nicht automatisch freigegeben.",
+    "cutouts": [],
+    "behindLayers": []
+  },
+  "animations": {
+    "ambient": [],
+    "triggered": []
+  },
+  "sourceCandidates": [
+    "bedroom_bg_01",
+    "bedroom_bg_02",
+    "bedroom_bg_03"
+  ],
+  "sourceArchive": "source/",
+  "qaDirectory": "qa/"
+}
