@@ -343,7 +343,16 @@
       "url": "https://nebulacafe.studio/api/image/cmxhle7h70005jp08d2k4jzbk?i=0&download=1",
       "sourcePath": "assets/source/scenes/dust_pollen_overlay.png",
       "outputPath": "assets/animations/scenes/growzelt/dust_pollen_overlay.png"
+    },
+    {
+      "id": "bedroom_base_candidate_01",
+      "type": "background",
+      "scene": "schlafzimmer",
+      "generationId": "cmxhydbq70007jj07eyqijlki",
+      "url": "https://nebulacafe.studio/api/image/cmxhydbq70007jj07eyqijlki?i=0&download=1",
+      "sourcePath": "assets/scenes/schlafzimmer/source/background_base_candidate_01.png",
+      "outputPath": "assets/scenes/schlafzimmer/background/candidates/background_base_candidate_01.png"
     }
   ],
-  "importRequest": "2026-12-10-full-import-38"
+  "importRequest": "2026-12-10-bedroom-scene-candidate-01"
 }
