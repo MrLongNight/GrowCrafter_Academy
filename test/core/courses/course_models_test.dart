@@ -32,26 +32,23 @@ void main() {
     const validator = CourseContentValidator();
 
     test('accepts a sourced approved course for release', () {
-      expect(
-        validator.validate([course()], releaseBuild: true),
-        isEmpty,
-      );
+      expect(validator.validate([course()], releaseBuild: true), isEmpty);
     });
 
     test('rejects duplicate IDs across the catalog', () {
-      final errors = validator.validate(
-        [course(), course(sectionId: 'intro_2')],
-        releaseBuild: false,
-      );
+      final errors = validator.validate([
+        course(),
+        course(sectionId: 'intro_2'),
+      ], releaseBuild: false);
       expect(errors, contains('Duplicate course ID: indoor_basics'));
       expect(errors, contains('Duplicate course part ID: part_1'));
     });
 
     test('rejects duplicate section IDs', () {
-      final errors = validator.validate(
-        [course(), course(id: 'another_course')],
-        releaseBuild: false,
-      );
+      final errors = validator.validate([
+        course(),
+        course(id: 'another_course'),
+      ], releaseBuild: false);
       expect(errors, contains('Duplicate section ID: intro'));
     });
 
