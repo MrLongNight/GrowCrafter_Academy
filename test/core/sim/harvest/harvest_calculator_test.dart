@@ -270,10 +270,13 @@ void main() {
     },
   );
 
-  test('uses a neutral care estimate for legacy saves without phase totals', () {
-    final state = plant().copyWith(careStats: const {});
-    final history = HarvestCareHistory.fromPlantState(state);
+  test(
+    'uses a neutral care estimate for legacy saves without phase totals',
+    () {
+      final state = plant().copyWith(careStats: const {});
+      final history = HarvestCareHistory.fromPlantState(state);
 
-    expect(history.optimalCareFraction, 0.5);
-  });
+      expect(history.optimalCareFraction, 0.5);
+    },
+  );
 }

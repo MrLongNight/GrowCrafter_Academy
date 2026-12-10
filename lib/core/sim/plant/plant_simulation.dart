@@ -432,12 +432,14 @@ Map<String, Object?> _updatedCareStats(
   bool optimal,
 ) {
   final existingOptimal = current[stage.name];
-  final optimalSeconds =
-      existingOptimal is int && existingOptimal >= 0 ? existingOptimal : 0;
+  final optimalSeconds = existingOptimal is int && existingOptimal >= 0
+      ? existingOptimal
+      : 0;
   final totalKey = '${stage.name}TotalSeconds';
   final existingTotal = current[totalKey];
-  final totalSeconds =
-      existingTotal is int && existingTotal >= 0 ? existingTotal : 0;
+  final totalSeconds = existingTotal is int && existingTotal >= 0
+      ? existingTotal
+      : 0;
   return {
     ...current,
     stage.name: optimalSeconds + (optimal ? 60 : 0),

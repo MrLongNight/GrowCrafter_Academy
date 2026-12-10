@@ -224,8 +224,7 @@ abstract final class HarvestCalculator {
     final careYieldFactor =
         harvestMinimumCareYieldFactor +
         careAdherence * (1 - harvestMinimumCareYieldFactor);
-    final stressFactor =
-        1 - plant.stress / 100 * harvestStressYieldPenalty;
+    final stressFactor = 1 - plant.stress / 100 * harvestStressYieldPenalty;
     final potSizeFactor = math
         .pow(
           plant.potSizeLiters / harvestReferencePotSizeLiters,
@@ -245,8 +244,7 @@ abstract final class HarvestCalculator {
       1 - harvestOptimalRipeness,
     );
     final ripenessDeviation =
-        ((ripeness - harvestOptimalRipeness).abs() /
-                maximumRipenessDeviation)
+        ((ripeness - harvestOptimalRipeness).abs() / maximumRipenessDeviation)
             .clamp(0, 1)
             .toDouble();
     final ripenessYieldFactor =
