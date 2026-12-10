@@ -7,14 +7,14 @@ Geprüft: vollständiger Git-Tree von `main` (rekursiv), Audio-Inventar, Lizenzp
 
 | Bereich | Bestand | Einordnung |
 |---|---:|---|
-| Getrackte Dateien unter `assets/` | 387 | nach Entfernen dreier überflüssiger `.gitkeep`-Marker |
+| Getrackte Dateien unter `assets/` | 464 | einschließlich 38 Scene-Quellen, 38 Scene-Ausgaben und Importbericht |
 | Laufzeit-Sprites | 122 PNG | `assets/sprites/`; finale Einzelgrafiken |
 | Quell-/Mastergrafiken | 47 PNG + 5 JPG | `assets/source/`; nicht in den App-Build |
 | Draft-Grafiken | 77 PNG | `assets/draft/`; nicht in den App-Build |
 | UI-Grafiken | 12 PNG | `assets/ui/` |
 | Audio | 61 OGG + 2 MP3 | 40 SFX, 16 Samples, 5 Musiktracks, 2 Musik-Kandidaten |
-| Hintergrundbilder | 0 | `assets/backgrounds/` enthält derzeit nur Ordner-READMEs |
-| Animationsdateien | 0 | `assets/animations/` enthält derzeit nur Ordner-READMEs |
+| Hintergrundbilder | 23 | `assets/backgrounds/scenes/`; importiert, Status draft / visuelle Prüfung offen |
+| Szenen-Overlays/Animationsframes | 15 | `assets/animations/scenes/`; importiert, Status draft / visuelle Prüfung offen |
 | Atlas-Dateien | 0 | `assets/atlases/` enthält derzeit nur eine README |
 
 ## Verbindliche Ordnerrollen
@@ -25,8 +25,8 @@ Geprüft: vollständiger Git-Tree von `main` (rekursiv), Audio-Inventar, Lizenzp
 | `assets/ui/` | UI-Icons und UI-Grafiken; Manifeststatus derzeit draft | erst nach Freigabe einbinden |
 | `assets/source/` | generierte Master-Sheets, unbearbeitete Quellen und Referenzen | nicht einbinden |
 | `assets/draft/` | verworfene, alte oder nicht freigegebene Entwürfe | nicht einbinden |
-| `assets/backgrounds/` | finale Szenenhintergründe | derzeit leer; erst nach Freigabe einbinden |
-| `assets/animations/` | echte Frame-Sequenzen bzw. Animationsquellen | derzeit leer; erst nach Import einbinden |
+| `assets/backgrounds/` | Szenenhintergründe | 23 importierte Dateien unter `scenes/`; erst nach Freigabe einbinden |
+| `assets/animations/` | Szenen-Overlays und Animationsframes | 15 importierte Dateien unter `scenes/`; erst nach Freigabe einbinden |
 | `assets/atlases/` | erzeugte Texture Atlases | derzeit leer; erst nach Generierung einbinden |
 | `assets/audio/sfx/` | einzelne Interaktions- und Gameplay-SFX | erst nach Hör-/Mixfreigabe einbinden |
 | `assets/audio/scene-audio/` | leise Ambience-Beds und Geräte-State-Loops | derzeit absichtlich leer |
@@ -64,7 +64,7 @@ Die 30 importierten SFX sind vorhanden, aber nicht automatisch hör- oder mixfre
 
 ## Manifest-, Dateipfad- und Freigabeprüfung
 
-- `assets/manifest.json`: 218 aktive Einträge, davon **218 draft, 0 approved**. Bei allen 218 Einträgen steht `licenseVerified: false`. Es gibt aktuell also keine formal freigegebene Bilddatei im Manifest.
+- `assets/manifest.json`: 256 aktive Einträge, davon **256 draft, 0 approved**. Bei allen 256 Einträgen steht `licenseVerified: false`. Die 38 neu importierten Szenen-Assets sind mit Pfad, Quelle, Verarbeitung und QA-Status registriert; keine Bilddatei ist formal freigegeben.
 - 134 PNG-Dateien unter `assets/sprites/` und `assets/ui/` sind vollständig im Manifest aufgeführt; keine doppelte Dateizuordnung und keine nicht registrierte Laufzeit-PNG gefunden.
 - Alle 134 Dateien tragen derzeit den historischen Suffix `_final.png`. Das ist irreführend: Der Suffix bedeutet im aktuellen Bestand nur „verarbeitete Ausgabedatei“, nicht QA-/Lizenzfreigabe. Die Dokumentation stellt das jetzt ausdrücklich klar; neue Assets dürfen `_final` erst nach Freigabe erhalten.
 - Zwei verwaiste Manifest-Dateieinträge für verworfene Ventilator-Frames 7 und 8 wurden aus `assets` entfernt. Die Ablehnungsgründe bleiben im `rejected`-Register erhalten.
@@ -115,4 +115,4 @@ Diese Ordner bleiben nur bestehen, solange sie einen konkreten geplanten Asset-S
 2. Alle 40 SFX einzeln anhören, Lautheit/Peaks prüfen und lange Wasseraufnahmen passend schneiden.
 3. Die 30 neuen CC0-Dateien lokal per SHA-256 gegen die Upstream-Werte prüfen.
 4. Alle 5 Musiktracks auf Telefonlautsprechern/Kopfhörern und Crossfade-Enden abhören.
-5. Hintergrundbilder, Charakteranimationen und Szene-Ambience erst dann als vorhanden markieren, wenn echte Dateien importiert und geprüft wurden.
+5. Die 23 importierten Szenenhintergründe und 15 Overlays/Animationsframes visuell prüfen; erst danach als approved markieren und in `pubspec.yaml` für den Runtime-Build einbinden.
