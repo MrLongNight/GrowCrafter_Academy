@@ -1,4 +1,4 @@
-name: Kitten TTS 2 German decoder and emotion comparison
+name: Kitten TTS 2 German voice and emotion benchmark
 on:
   push:
     paths:
@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       voice:
-        description: German reference voice
+        description: German voice
         required: true
         default: German
         type: choice
@@ -28,27 +28,11 @@ concurrency:
   cancel-in-progress: false
 jobs:
   benchmark:
-    name: ${{ matrix.decoder }} / ${{ matrix.preset }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - decoder: default
-            preset: stable
-          - decoder: default
-            preset: expressive
-          - decoder: student_w4
-            preset: expressive
-          - decoder: student_w8
-            preset: expressive
+    timeout-minutes: 90
     env:
       KITTEN_VOICE: ${{ inputs.voice || 'German' }}
       KITTEN_THREADS: ${{ inputs.threads || '4' }}
-      KITTEN_DECODER: ${{ matrix.decoder }}
-      KITTEN_PRESET: ${{ matrix.preset }}
-      HF_TOKEN: ${{ secrets.HF_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -60,62 +44,42 @@ jobs:
           echo "Logical CPUs: $(nproc)"
           free -h
           df -h "$GITHUB_WORKSPACE"
-      - name: Cache Kitten model and decoder assets
+      - name: Cache Kitten model files
         id: model-cache
         uses: actions/cache@v4
         with:
-          path: ~/.cache/kitten-tts
-          key: ${{ runner.os }}-kitten-tts2-german-${{ matrix.decoder }}-v2
-      - name: Install native CPU inference bindings
+          path: ~/.cache/huggingface/hub
+          key: ${{ runner.os }}-kittenml-tts2-packed-german-v1
+      - name: Install CPU PyTorch and KittenML
         run: |
           START=$SECONDS
           python -m pip install --upgrade pip
-          python -m pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cpu
-          python -m pip install kitten_tts_cpp soundfile
+          python -m pip install torch==2.13.0 torchaudio==2.13.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install kittenml
           echo "PIP_INSTALL_SECONDS=$((SECONDS-START))"
-      - name: Verify native runtime dependencies
+      - name: Verify German voice and supported decoders
         run: |
           python - <<'PY'
-          import soundfile, torch
-          from kitten_tts_cpp import KittenTTS
-          print(f"torch={torch.__version__}; soundfile={soundfile.__version__}")
-          print(f"KittenTTS import OK: {callable(KittenTTS)}")
+          import torch
+          from kittenml import KittenTTS
+          print(f"torch={torch.__version__}; threads={torch.get_num_threads()}")
+          model = KittenTTS("KittenML/kitten-tts-2", device="cpu", decoder="student_w4", weights="packed")
+          print(f"German voice available: {'German' in model.available_voices}")
+          print(f"Available voices: {len(model.available_voices)}")
+          print(f"Available decoders: {model.available_decoders}")
+          assert "German" in model.available_voices
+          assert {"default", "student_w4"}.issubset(set(model.available_decoders))
           PY
       - name: Validate benchmark definition
         run: python tools/audio/test_kitten_tts2_cpu_benchmark.py -v
-      - name: Generate ten German samples
-        env:
-          KITTEN_CACHE_HIT: ${{ steps.model-cache.outputs.cache-hit || 'false' }}
+      - name: Generate German samples and format comparisons
         run: python tools/audio/benchmark_kitten_tts2_cpu.py
       - uses: actions/upload-artifact@v4
         with:
-          name: kitten-tts2-german-${{ matrix.decoder }}-${{ matrix.preset }}
+          name: kitten-tts2-german-comparison-${{ inputs.voice || 'German' }}-${{ inputs.threads || '4' }}-threads
           path: artifacts/kitten-tts2-german-comparison/
           if-no-files-found: error
           retention-days: 30
-
-  publish:
-    name: Publish comparison results to main
-    needs: benchmark
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      actions: read
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-          fetch-depth: 0
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: kitten-tts2-german-*
-          path: artifacts/kitten-tts2-german-comparison
-          merge-multiple: true
-      - name: Verify all variants before publishing
-        run: |
-          find artifacts/kitten-tts2-german-comparison -name report.json -print
-          test "$(find artifacts/kitten-tts2-german-comparison -name report.json | wc -l)" -eq 4
-          test "$(find artifacts/kitten-tts2-german-comparison -name '*.wav' | wc -l)" -eq 40
       - name: Commit and push with retry against latest main
         run: |
           set -euo pipefail
@@ -132,7 +96,7 @@ jobs:
               echo "No sample changes to commit."
               exit 0
             fi
-            git commit -m "Add German Kitten TTS 2 decoder comparison samples"
+            git commit -m "Add German Kitten TTS 2 decoder and format samples"
             if git push origin HEAD:main; then
               echo "Published all German samples."
               exit 0

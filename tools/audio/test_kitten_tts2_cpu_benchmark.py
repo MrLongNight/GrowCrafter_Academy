@@ -4,46 +4,28 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from tools.audio.kitten_tts2_config import benchmark_settings
-from kitten_tts_cpp import KittenTTS
 
 
-class BenchmarkSettingsTests(unittest.TestCase):
-    def test_native_cpu_binding_imports(self):
-        self.assertTrue(callable(KittenTTS))
-
-    def test_empty_github_dispatch_inputs_select_german_quality_defaults(self):
+class GermanBenchmarkSettingsTests(unittest.TestCase):
+    def test_empty_dispatch_inputs_select_german_defaults(self):
         self.assertEqual(
-            benchmark_settings({
-                "KITTEN_VOICE": "",
-                "KITTEN_THREADS": "",
-                "KITTEN_DECODER": "",
-                "KITTEN_PRESET": "",
-            }),
-            ("German", 4, "default", "expressive"),
+            benchmark_settings({"KITTEN_VOICE": "", "KITTEN_THREADS": ""}),
+            ("German", 4),
         )
 
-    def test_explicit_matrix_variant_is_used(self):
+    def test_explicit_german_voice_and_threads_are_used(self):
         self.assertEqual(
-            benchmark_settings({
-                "KITTEN_VOICE": "GermanProfessor",
-                "KITTEN_THREADS": "2",
-                "KITTEN_DECODER": "student_w8",
-                "KITTEN_PRESET": "stable",
-            }),
-            ("GermanProfessor", 2, "student_w8", "stable"),
+            benchmark_settings({"KITTEN_VOICE": "GermanProfessor", "KITTEN_THREADS": "2"}),
+            ("GermanProfessor", 2),
         )
 
-    def test_english_only_legacy_voice_is_rejected(self):
+    def test_english_legacy_voice_is_rejected(self):
         with self.assertRaises(ValueError):
             benchmark_settings({"KITTEN_VOICE": "Bella"})
 
-    def test_unknown_decoder_is_rejected(self):
+    def test_unknown_german_voice_is_rejected(self):
         with self.assertRaises(ValueError):
-            benchmark_settings({"KITTEN_DECODER": "student_w16"})
-
-    def test_unknown_preset_is_rejected(self):
-        with self.assertRaises(ValueError):
-            benchmark_settings({"KITTEN_PRESET": "cinematic"})
+            benchmark_settings({"KITTEN_VOICE": "UnknownVoice"})
 
     def test_invalid_thread_count_is_rejected(self):
         with self.assertRaises(ValueError):

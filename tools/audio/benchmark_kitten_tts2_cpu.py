@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""German Kitten TTS 2 native CPU decoder/emotion comparison."""
+"""Generate German Kitten TTS 2 samples across supported Python decoders and presets."""
 import json
 import os
 import platform
@@ -9,16 +9,16 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 import soundfile as sf
-from kitten_tts_cpp import KittenTTS
+import torch
+from kittenml import KittenTTS
 from tools.audio.kitten_tts2_config import benchmark_settings
 
 MODEL = "KittenML/kitten-tts-2"
-VOICE, THREADS, DECODER, PRESET = benchmark_settings(os.environ)
-VARIANT = f"{DECODER}_{PRESET}"
-OUT = Path("artifacts/kitten-tts2-german-comparison") / VARIANT
+VOICE, THREADS = benchmark_settings(os.environ)
+DECODERS = ("default", "student_w4")
+PRESETS = ("stable", "expressive")
+OUT = Path("artifacts/kitten-tts2-german-comparison")
 
-# Same text set for every decoder/preset combination; deliberately distinct
-# speech acts make emotional differences easier to hear and compare.
 SAMPLES = [
     ("01_neutral", "Willkommen zurück. Die Anlage ist bereit. Ich zeige dir jetzt die wichtigsten Funktionen."),
     ("02_joyful", "[joyful] Das hat tatsächlich geklappt! Alles funktioniert, und wir können endlich loslegen! <laugh>"),
@@ -33,88 +33,123 @@ SAMPLES = [
 ]
 
 
+def write_audio_variants(audio, stem, sample_rate):
+    """Write float WAV plus 24-bit and 16-bit lossless FLAC encodings."""
+    wav_path = stem.with_suffix(".wav")
+    flac24_path = stem.with_name(stem.name + "_24bit.flac")
+    flac16_path = stem.with_name(stem.name + "_16bit.flac")
+    sf.write(str(wav_path), audio, sample_rate, format="WAV", subtype="FLOAT")
+    sf.write(str(flac24_path), audio, sample_rate, format="FLAC", subtype="PCM_24")
+    sf.write(str(flac16_path), audio, sample_rate, format="FLAC", subtype="PCM_16")
+    return {
+        "wav_float32_bytes": wav_path.stat().st_size,
+        "flac_24bit_bytes": flac24_path.stat().st_size,
+        "flac_16bit_bytes": flac16_path.stat().st_size,
+        "wav": wav_path.as_posix(),
+        "flac_24bit": flac24_path.as_posix(),
+        "flac_16bit": flac16_path.as_posix(),
+    }
+
+
 def main():
+    torch.set_num_threads(THREADS)
     OUT.mkdir(parents=True, exist_ok=True)
     print(
-        f"MODEL={MODEL} VOICE={VOICE} DECODER={DECODER} PRESET={PRESET} "
-        f"THREADS={THREADS} CACHE_HIT={os.environ.get('KITTEN_CACHE_HIT', 'unknown')}",
+        f"MODEL={MODEL} VOICE={VOICE} DEVICE=cpu WEIGHTS=packed(lossless) "
+        f"DECODERS={','.join(DECODERS)} PRESETS={','.join(PRESETS)} THREADS={THREADS}",
         flush=True,
     )
     print(f"RUNNER={platform.platform()} CPU={platform.processor()} LOGICAL_CPUS={os.cpu_count()}", flush=True)
 
-    started = time.perf_counter()
-    model = KittenTTS(
-        MODEL,
-        decoder=DECODER,
-        threads=THREADS,
-        hf_token=os.environ.get("HF_TOKEN") or None,
-    )
-    model_load_seconds = time.perf_counter() - started
-    print(f"MODEL_INIT_SECONDS={model_load_seconds:.3f}", flush=True)
+    reports = []
+    for decoder in DECODERS:
+        print(f"INITIALIZING_DECODER={decoder}", flush=True)
+        started = time.perf_counter()
+        model = KittenTTS(MODEL, device="cpu", decoder=decoder, weights="packed")
+        load_seconds = time.perf_counter() - started
+        available = list(model.available_voices)
+        if VOICE not in available:
+            raise RuntimeError(f"German voice {VOICE!r} is not available; available voice count={len(available)}")
+        print(f"MODEL_INIT_SECONDS={load_seconds:.3f}; DECODER={decoder}; VOICE_OK={VOICE}", flush=True)
 
-    rows = []
-    for index, (label, text) in enumerate(SAMPLES, 1):
-        path = OUT / f"{index:02d}_{VOICE.lower()}_{label}.wav"
-        sample_started = time.perf_counter()
-        model.generate_to_file(text, str(path), voice=VOICE, preset=PRESET)
-        elapsed = time.perf_counter() - sample_started
-        if not path.is_file() or path.stat().st_size == 0:
-            raise RuntimeError(f"Missing/empty output: {path}")
+        for preset in PRESETS:
+            variant_dir = OUT / f"{decoder}_{preset}"
+            variant_dir.mkdir(parents=True, exist_ok=True)
+            rows = []
+            for index, (label, text) in enumerate(SAMPLES, 1):
+                started = time.perf_counter()
+                audio = model.generate(text, voice=VOICE, preset=preset, normalize=False)
+                elapsed = time.perf_counter() - started
+                audio_info = write_audio_variants(audio, variant_dir / f"{index:02d}_{VOICE.lower()}_{label}", model.sample_rate)
+                audio_seconds = len(audio) / model.sample_rate
+                row = {
+                    "index": index,
+                    "voice": VOICE,
+                    "language": "de",
+                    "sample": label,
+                    "preset": preset,
+                    "decoder": decoder,
+                    "generation_seconds": round(elapsed, 3),
+                    "audio_seconds": round(audio_seconds, 3),
+                    "sample_rate": model.sample_rate,
+                    "channels": 1 if getattr(audio, "ndim", 1) == 1 else int(audio.shape[0]),
+                    "source_dtype": str(audio.dtype),
+                    **audio_info,
+                    "text": text,
+                }
+                rows.append(row)
+                print(
+                    f"[{decoder}/{preset} {index}/10] {label}: {elapsed:.3f}s; "
+                    f"audio={audio_seconds:.3f}s; WAV={audio_info['wav_float32_bytes']}B",
+                    flush=True,
+                )
 
-        info = sf.info(str(path))
-        row = {
-            "index": index,
-            "voice": VOICE,
-            "sample": label,
-            "preset": PRESET,
-            "decoder": DECODER,
-            "threads": THREADS,
-            "generation_seconds": round(elapsed, 3),
-            "audio_seconds": round(info.duration, 3),
-            "sample_rate": info.samplerate,
-            "channels": info.channels,
-            "subtype": info.subtype,
-            "bytes": path.stat().st_size,
-            "file": path.as_posix(),
-            "text": text,
-            "engine_report": getattr(model, "last_report", None),
-        }
-        rows.append(row)
-        print(
-            f"[{index}/10] {label}: {elapsed:.3f}s; audio={info.duration:.3f}s; "
-            f"{info.subtype}/{info.samplerate}Hz -> {path}",
-            flush=True,
-        )
-        if row["engine_report"]:
-            print(f"ENGINE_REPORT={row['engine_report']}", flush=True)
+            report = {
+                "model": MODEL,
+                "runtime": "kittenml PyTorch CPU",
+                "voice": VOICE,
+                "language": "de",
+                "weights": "packed (lossless ternary body; BF16 embedding)",
+                "decoder": decoder,
+                "preset": preset,
+                "device": "cpu",
+                "threads": THREADS,
+                "model_init_seconds": round(load_seconds, 3),
+                "generation_total_seconds": round(sum(row["generation_seconds"] for row in rows), 3),
+                "audio_total_seconds": round(sum(row["audio_seconds"] for row in rows), 3),
+                "samples": rows,
+            }
+            report_path = variant_dir / "report.json"
+            report_path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            reports.append(report)
+            print(
+                f"VARIANT_TOTAL decoder={decoder} preset={preset} "
+                f"generation={report['generation_total_seconds']:.3f}s "
+                f"audio={report['audio_total_seconds']:.3f}s",
+                flush=True,
+            )
+        del model
 
-    report = {
+    summary = {
         "model": MODEL,
-        "runtime": "kitten_tts_cpp native CPU / GGML",
         "voice": VOICE,
         "language": "de",
-        "decoder": DECODER,
-        "preset": PRESET,
-        "threads": THREADS,
-        "cache_hit": os.environ.get("KITTEN_CACHE_HIT", "unknown"),
-        "runner": {
-            "platform": platform.platform(),
-            "processor": platform.processor(),
-            "logical_cpus": os.cpu_count(),
-        },
-        "model_init_seconds": round(model_load_seconds, 3),
-        "model_init_includes_download_if_cache_miss": True,
-        "generation_total_seconds": round(sum(row["generation_seconds"] for row in rows), 3),
-        "audio_total_seconds": round(sum(row["audio_seconds"] for row in rows), 3),
-        "total_bytes": sum(row["bytes"] for row in rows),
-        "samples": rows,
+        "device": "cpu",
+        "weights": "packed",
+        "variants": [
+            {
+                "decoder": item["decoder"],
+                "preset": item["preset"],
+                "model_init_seconds": item["model_init_seconds"],
+                "generation_total_seconds": item["generation_total_seconds"],
+                "audio_total_seconds": item["audio_total_seconds"],
+                "samples": len(item["samples"]),
+            }
+            for item in reports
+        ],
     }
-    (OUT / "report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(
-        f"TOTAL_GENERATION_SECONDS={report['generation_total_seconds']:.3f}; "
-        f"AUDIO_SECONDS={report['audio_total_seconds']:.3f}; SAMPLES={len(rows)}",
-        flush=True,
-    )
+    (OUT / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print("GERMAN_BENCHMARK_COMPLETE", flush=True)
 
 
 if __name__ == "__main__":
