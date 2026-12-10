@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "sceneId": "mutterpflanzenraum",
-  "status": "assessment_required",
+  "status": "reference_rebuild_required",
   "background": {
     "strategy": "undecided",
     "base": "background/base.png",
-    "designNotes": "Vorhandenes Bild ist gegenüber dem vom Nutzer erstellten Referenzbild qualitativ nicht akzeptabel. Referenzbild suchen und als verbindliche Vorlage verwenden; falls verfügbar, passgenaue Animationsvarianten daraus ableiten. Vor Neugenerierung Referenz auffinden.",
+    "designNotes": "Vorhandener generierter Hintergrund ist gegenüber der vom Nutzer bereitgestellten Referenz qualitativ nicht akzeptabel. Die Referenz ist verbindlich; JPG und GIF als zusammengehöriges Szenenpaar behandeln. Passgenaue Animationen aus derselben Komposition ableiten, nicht als getrennte Szenen.",
     "cutouts": [],
     "behindLayers": []
   },
@@ -17,5 +17,19 @@
     "mother_plant_room_bg"
   ],
   "sourceArchive": "source/",
-  "qaDirectory": "qa/"
+  "qaDirectory": "qa/",
+  "referenceAssets": [
+    {
+      "file": "1796620958446.jpg",
+      "role": "user_reference_image",
+      "archiveTarget": "source/references/mutterpflanzenraum/reference_master.jpg",
+      "status": "provided_in_conversation_pending_repository_archive"
+    },
+    {
+      "file": "1796621072698.gif",
+      "role": "user_reference_animation",
+      "archiveTarget": "source/references/mutterpflanzenraum/reference_animation.gif",
+      "status": "provided_in_conversation_pending_repository_archive"
+    }
+  ]
 }
