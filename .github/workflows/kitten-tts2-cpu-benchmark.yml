@@ -1,5 +1,11 @@
 name: Kitten TTS 2 CPU benchmark (10 samples)
 on:
+  push:
+    paths:
+      - '.github/workflows/kitten-tts2-cpu-benchmark.yml'
+      - 'tools/audio/benchmark_kitten_tts2_cpu.py'
+      - 'tools/audio/kitten_tts2_config.py'
+      - 'tools/audio/test_kitten_tts2_cpu_benchmark.py'
   workflow_dispatch:
     inputs:
       voice:
@@ -24,8 +30,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      KITTEN_VOICE: ${{ inputs.voice }}
-      KITTEN_THREADS: ${{ inputs.threads }}
+      KITTEN_VOICE: ${{ inputs.voice || 'Bella' }}
+      KITTEN_THREADS: ${{ inputs.threads || '4' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -48,7 +54,7 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install kitten_tts_cpp
       - name: Validate benchmark definition
-        run: python -m unittest tools/audio/test_kitten_tts2_cpu_benchmark.py -v
+        run: python tools/audio/test_kitten_tts2_cpu_benchmark.py -v
       - name: Generate ten individual WAV samples
         run: python tools/audio/benchmark_kitten_tts2_cpu.py
       - uses: actions/upload-artifact@v4
