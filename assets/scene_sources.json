@@ -1,0 +1,348 @@
+{
+  "schemaVersion": 1,
+  "source": "Game Asset Studio",
+  "assets": [
+    {
+      "id": "park_bg_01",
+      "type": "background",
+      "scene": "stadtpark",
+      "generationId": "cmxhkq833000vjq07xw5hk3kq",
+      "url": "https://nebulacafe.studio/api/image/cmxhkq833000vjq07xw5hk3kq?i=0&download=1",
+      "sourcePath": "assets/source/scenes/park_bg_01.png",
+      "outputPath": "assets/backgrounds/scenes/stadtpark/park_bg_01.png"
+    },
+    {
+      "id": "park_bg_02",
+      "type": "background",
+      "scene": "stadtpark",
+      "generationId": "cmxhkrzsf0003l208wbs4pdrk",
+      "url": "https://nebulacafe.studio/api/image/cmxhkrzsf0003l208wbs4pdrk?i=0&download=1",
+      "sourcePath": "assets/source/scenes/park_bg_02.png",
+      "outputPath": "assets/backgrounds/scenes/stadtpark/park_bg_02.png"
+    },
+    {
+      "id": "park_bg_03",
+      "type": "background",
+      "scene": "stadtpark",
+      "generationId": "cmxhkthsd000dl208utjmj57u",
+      "url": "https://nebulacafe.studio/api/image/cmxhkthsd000dl208utjmj57u?i=0&download=1",
+      "sourcePath": "assets/source/scenes/park_bg_03.png",
+      "outputPath": "assets/backgrounds/scenes/stadtpark/park_bg_03.png"
+    },
+    {
+      "id": "shopping_street_bg_01",
+      "type": "background",
+      "scene": "einkaufsstrasse",
+      "generationId": "cmxhkqf6f000xjq07kx9tb1qm",
+      "url": "https://nebulacafe.studio/api/image/cmxhkqf6f000xjq07kx9tb1qm?i=0&download=1",
+      "sourcePath": "assets/source/scenes/shopping_street_bg_01.png",
+      "outputPath": "assets/backgrounds/scenes/einkaufsstrasse/shopping_street_bg_01.png"
+    },
+    {
+      "id": "shopping_street_bg_02",
+      "type": "background",
+      "scene": "einkaufsstrasse",
+      "generationId": "cmxhks8730005l208zigbt8oq",
+      "url": "https://nebulacafe.studio/api/image/cmxhks8730005l208zigbt8oq?i=0&download=1",
+      "sourcePath": "assets/source/scenes/shopping_street_bg_02.png",
+      "outputPath": "assets/backgrounds/scenes/einkaufsstrasse/shopping_street_bg_02.png"
+    },
+    {
+      "id": "shopping_street_bg_03",
+      "type": "background",
+      "scene": "einkaufsstrasse",
+      "generationId": "cmxhktrd7000fl208q3qg79ub",
+      "url": "https://nebulacafe.studio/api/image/cmxhktrd7000fl208q3qg79ub?i=0&download=1",
+      "sourcePath": "assets/source/scenes/shopping_street_bg_03.png",
+      "outputPath": "assets/backgrounds/scenes/einkaufsstrasse/shopping_street_bg_03.png"
+    },
+    {
+      "id": "residential_street_bg_01",
+      "type": "background",
+      "scene": "wohnstrasse",
+      "generationId": "cmxhkqm6z000zjq07jnj1rqak",
+      "url": "https://nebulacafe.studio/api/image/cmxhkqm6z000zjq07jnj1rqak?i=0&download=1",
+      "sourcePath": "assets/source/scenes/residential_street_bg_01.png",
+      "outputPath": "assets/backgrounds/scenes/wohnstrasse/residential_street_bg_01.png"
+    },
+    {
+      "id": "residential_street_bg_02",
+      "type": "background",
+      "scene": "wohnstrasse",
+      "generationId": "cmxhksh9i0007l2083rua6c25",
+      "url": "https://nebulacafe.studio/api/image/cmxhksh9i0007l2083rua6c25?i=0&download=1",
+      "sourcePath": "assets/source/scenes/residential_street_bg_02.png",
+      "outputPath": "assets/backgrounds/scenes/wohnstrasse/residential_street_bg_02.png"
+    },
+    {
+      "id": "residential_street_bg_03",
+      "type": "background",
+      "scene": "wohnstrasse",
+      "generationId": "cmxhktzyw000hl208tt6y1inv",
+      "url": "https://nebulacafe.studio/api/image/cmxhktzyw000hl208tt6y1inv?i=0&download=1",
+      "sourcePath": "assets/source/scenes/residential_street_bg_03.png",
+      "outputPath": "assets/backgrounds/scenes/wohnstrasse/residential_street_bg_03.png"
+    },
+    {
+      "id": "bedroom_bg_01",
+      "type": "background",
+      "scene": "schlafzimmer",
+      "generationId": "cmxhkqt4k0011jq07wvymjq78",
+      "url": "https://nebulacafe.studio/api/image/cmxhkqt4k0011jq07wvymjq78?i=0&download=1",
+      "sourcePath": "assets/source/scenes/bedroom_bg_01.png",
+      "outputPath": "assets/backgrounds/scenes/schlafzimmer/bedroom_bg_01.png"
+    },
+    {
+      "id": "bedroom_bg_02",
+      "type": "background",
+      "scene": "schlafzimmer",
+      "generationId": "cmxhkspxo0009l208jm9o0dg9",
+      "url": "https://nebulacafe.studio/api/image/cmxhkspxo0009l208jm9o0dg9?i=0&download=1",
+      "sourcePath": "assets/source/scenes/bedroom_bg_02.png",
+      "outputPath": "assets/backgrounds/scenes/schlafzimmer/bedroom_bg_02.png"
+    },
+    {
+      "id": "bedroom_bg_03",
+      "type": "background",
+      "scene": "schlafzimmer",
+      "generationId": "cmxhku9bi000jl208562zgc4t",
+      "url": "https://nebulacafe.studio/api/image/cmxhku9bi000jl208562zgc4t?i=0&download=1",
+      "sourcePath": "assets/source/scenes/bedroom_bg_03.png",
+      "outputPath": "assets/backgrounds/scenes/schlafzimmer/bedroom_bg_03.png"
+    },
+    {
+      "id": "balcony_bg_01",
+      "type": "background",
+      "scene": "balkon",
+      "generationId": "cmxhkrevf0001l20882aaxavo",
+      "url": "https://nebulacafe.studio/api/image/cmxhkrevf0001l20882aaxavo?i=0&download=1",
+      "sourcePath": "assets/source/scenes/balcony_bg_01.png",
+      "outputPath": "assets/backgrounds/scenes/balkon/balcony_bg_01.png"
+    },
+    {
+      "id": "balcony_bg_02",
+      "type": "background",
+      "scene": "balkon",
+      "generationId": "cmxhkt0em000bl208ncjaa6ei",
+      "url": "https://nebulacafe.studio/api/image/cmxhkt0em000bl208ncjaa6ei?i=0&download=1",
+      "sourcePath": "assets/source/scenes/balcony_bg_02.png",
+      "outputPath": "assets/backgrounds/scenes/balkon/balcony_bg_02.png"
+    },
+    {
+      "id": "balcony_bg_03",
+      "type": "background",
+      "scene": "balkon",
+      "generationId": "cmxhkuhjr000ll208apn79ta3",
+      "url": "https://nebulacafe.studio/api/image/cmxhkuhjr000ll208apn79ta3?i=0&download=1",
+      "sourcePath": "assets/source/scenes/balcony_bg_03.png",
+      "outputPath": "assets/backgrounds/scenes/balkon/balcony_bg_03.png"
+    },
+    {
+      "id": "growshop_interior_bg",
+      "type": "background",
+      "scene": "growshop",
+      "generationId": "cmxhlbmds001hl208etj41gpo",
+      "url": "https://nebulacafe.studio/api/image/cmxhlbmds001hl208etj41gpo?i=0&download=1",
+      "sourcePath": "assets/source/scenes/growshop_interior_bg.png",
+      "outputPath": "assets/backgrounds/scenes/growshop/growshop_interior_bg.png"
+    },
+    {
+      "id": "warehouse_job_bg",
+      "type": "background",
+      "scene": "lager",
+      "generationId": "cmxhlbt2n001jl208y8cupmgw",
+      "url": "https://nebulacafe.studio/api/image/cmxhlbt2n001jl208y8cupmgw?i=0&download=1",
+      "sourcePath": "assets/source/scenes/warehouse_job_bg.png",
+      "outputPath": "assets/backgrounds/scenes/lager/warehouse_job_bg.png"
+    },
+    {
+      "id": "living_room_day_bg",
+      "type": "background",
+      "scene": "wohnzimmer",
+      "generationId": "cmxhlbzsk001ll2088vrvgqty",
+      "url": "https://nebulacafe.studio/api/image/cmxhlbzsk001ll2088vrvgqty?i=0&download=1",
+      "sourcePath": "assets/source/scenes/living_room_day_bg.png",
+      "outputPath": "assets/backgrounds/scenes/wohnzimmer/living_room_day_bg.png"
+    },
+    {
+      "id": "grow_tent_interior_bg",
+      "type": "background",
+      "scene": "growzelt",
+      "generationId": "cmxhlc5yd001nl208jkn8ki38",
+      "url": "https://nebulacafe.studio/api/image/cmxhlc5yd001nl208jkn8ki38?i=0&download=1",
+      "sourcePath": "assets/source/scenes/grow_tent_interior_bg.png",
+      "outputPath": "assets/backgrounds/scenes/growzelt/grow_tent_interior_bg.png"
+    },
+    {
+      "id": "living_room_dusk_bg",
+      "type": "background",
+      "scene": "wohnzimmer",
+      "generationId": "cmxhlcii9001pl208kdpb5d44",
+      "url": "https://nebulacafe.studio/api/image/cmxhlcii9001pl208kdpb5d44?i=0&download=1",
+      "sourcePath": "assets/source/scenes/living_room_dusk_bg.png",
+      "outputPath": "assets/backgrounds/scenes/wohnzimmer/living_room_dusk_bg.png"
+    },
+    {
+      "id": "living_room_night_bg",
+      "type": "background",
+      "scene": "wohnzimmer",
+      "generationId": "cmxhlcq57001rl2089coxi943",
+      "url": "https://nebulacafe.studio/api/image/cmxhlcq57001rl2089coxi943?i=0&download=1",
+      "sourcePath": "assets/source/scenes/living_room_night_bg.png",
+      "outputPath": "assets/backgrounds/scenes/wohnzimmer/living_room_night_bg.png"
+    },
+    {
+      "id": "mother_plant_room_bg",
+      "type": "background",
+      "scene": "mutterpflanzenraum",
+      "generationId": "cmxhlcx63001tl208t5fxxkbv",
+      "url": "https://nebulacafe.studio/api/image/cmxhlcx63001tl208t5fxxkbv?i=0&download=1",
+      "sourcePath": "assets/source/scenes/mother_plant_room_bg.png",
+      "outputPath": "assets/backgrounds/scenes/mutterpflanzenraum/mother_plant_room_bg.png"
+    },
+    {
+      "id": "community_garden_bg",
+      "type": "background",
+      "scene": "gemeinschaftsgarten",
+      "generationId": "cmxhld4g6001vl208qrlr99x9",
+      "url": "https://nebulacafe.studio/api/image/cmxhld4g6001vl208qrlr99x9?i=0&download=1",
+      "sourcePath": "assets/source/scenes/community_garden_bg.png",
+      "outputPath": "assets/backgrounds/scenes/gemeinschaftsgarten/community_garden_bg.png"
+    },
+    {
+      "id": "bird_flight_01",
+      "type": "overlay",
+      "scene": "stadtpark",
+      "generationId": "cmxhkvgln000nl208dg6o2a5e",
+      "url": "https://nebulacafe.studio/api/image/cmxhkvgln000nl208dg6o2a5e?i=0&download=1",
+      "sourcePath": "assets/source/scenes/bird_flight_01.png",
+      "outputPath": "assets/animations/scenes/stadtpark/bird_flight_01.png"
+    },
+    {
+      "id": "bird_flight_02",
+      "type": "overlay",
+      "scene": "stadtpark",
+      "generationId": "cmxhkvo64000pl208bywfmqdh",
+      "url": "https://nebulacafe.studio/api/image/cmxhkvo64000pl208bywfmqdh?i=0&download=1",
+      "sourcePath": "assets/source/scenes/bird_flight_02.png",
+      "outputPath": "assets/animations/scenes/stadtpark/bird_flight_02.png"
+    },
+    {
+      "id": "bird_flight_03",
+      "type": "overlay",
+      "scene": "stadtpark",
+      "generationId": "cmxhkvvfa000rl208zoqse1xg",
+      "url": "https://nebulacafe.studio/api/image/cmxhkvvfa000rl208zoqse1xg?i=0&download=1",
+      "sourcePath": "assets/source/scenes/bird_flight_03.png",
+      "outputPath": "assets/animations/scenes/stadtpark/bird_flight_03.png"
+    },
+    {
+      "id": "bird_flight_04",
+      "type": "overlay",
+      "scene": "stadtpark",
+      "generationId": "cmxhkw3bi000tl208vnxwfv21",
+      "url": "https://nebulacafe.studio/api/image/cmxhkw3bi000tl208vnxwfv21?i=0&download=1",
+      "sourcePath": "assets/source/scenes/bird_flight_04.png",
+      "outputPath": "assets/animations/scenes/stadtpark/bird_flight_04.png"
+    },
+    {
+      "id": "butterfly_wing_01",
+      "type": "overlay",
+      "scene": "stadtpark",
+      "generationId": "cmxhkwhs1000xl208m38sblq3",
+      "url": "https://nebulacafe.studio/api/image/cmxhkwhs1000xl208m38sblq3?i=0&download=1",
+      "sourcePath": "assets/source/scenes/butterfly_wing_01.png",
+      "outputPath": "assets/animations/scenes/stadtpark/butterfly_wing_01.png"
+    },
+    {
+      "id": "butterfly_wing_02",
+      "type": "overlay",
+      "scene": "stadtpark",
+      "generationId": "cmxhkwmrr0011l208j7psiwgf",
+      "url": "https://nebulacafe.studio/api/image/cmxhkwmrr0011l208j7psiwgf?i=0&download=1",
+      "sourcePath": "assets/source/scenes/butterfly_wing_02.png",
+      "outputPath": "assets/animations/scenes/stadtpark/butterfly_wing_02.png"
+    },
+    {
+      "id": "butterfly_wing_03",
+      "type": "overlay",
+      "scene": "stadtpark",
+      "generationId": "cmxhkwth10015l208m0s3xkhe",
+      "url": "https://nebulacafe.studio/api/image/cmxhkwth10015l208m0s3xkhe?i=0&download=1",
+      "sourcePath": "assets/source/scenes/butterfly_wing_03.png",
+      "outputPath": "assets/animations/scenes/stadtpark/butterfly_wing_03.png"
+    },
+    {
+      "id": "butterfly_wing_04",
+      "type": "overlay",
+      "scene": "stadtpark",
+      "generationId": "cmxhkx0tj0017l208sk5ba5f3",
+      "url": "https://nebulacafe.studio/api/image/cmxhkx0tj0017l208sk5ba5f3?i=0&download=1",
+      "sourcePath": "assets/source/scenes/butterfly_wing_04.png",
+      "outputPath": "assets/animations/scenes/stadtpark/butterfly_wing_04.png"
+    },
+    {
+      "id": "car_ambient_overlay",
+      "type": "overlay",
+      "scene": "einkaufsstrasse",
+      "generationId": "cmxhkxpo80019l208j8iarx4o",
+      "url": "https://nebulacafe.studio/api/image/cmxhkxpo80019l208j8iarx4o?i=0&download=1",
+      "sourcePath": "assets/source/scenes/car_ambient_overlay.png",
+      "outputPath": "assets/animations/scenes/einkaufsstrasse/car_ambient_overlay.png"
+    },
+    {
+      "id": "cloud_ambient_overlay",
+      "type": "overlay",
+      "scene": "stadtpark",
+      "generationId": "cmxhkxwoh001bl208nc2ujo1s",
+      "url": "https://nebulacafe.studio/api/image/cmxhkxwoh001bl208nc2ujo1s?i=0&download=1",
+      "sourcePath": "assets/source/scenes/cloud_ambient_overlay.png",
+      "outputPath": "assets/animations/scenes/stadtpark/cloud_ambient_overlay.png"
+    },
+    {
+      "id": "leaves_ambient_overlay",
+      "type": "overlay",
+      "scene": "stadtpark",
+      "generationId": "cmxhky4et001dl208cj25sgci",
+      "url": "https://nebulacafe.studio/api/image/cmxhky4et001dl208cj25sgci?i=0&download=1",
+      "sourcePath": "assets/source/scenes/leaves_ambient_overlay.png",
+      "outputPath": "assets/animations/scenes/stadtpark/leaves_ambient_overlay.png"
+    },
+    {
+      "id": "windblown_leaves_overlay",
+      "type": "overlay",
+      "scene": "stadtpark",
+      "generationId": "cmxhldklp001xl208fn3hh8dl",
+      "url": "https://nebulacafe.studio/api/image/cmxhldklp001xl208fn3hh8dl?i=0&download=1",
+      "sourcePath": "assets/source/scenes/windblown_leaves_overlay.png",
+      "outputPath": "assets/animations/scenes/stadtpark/windblown_leaves_overlay.png"
+    },
+    {
+      "id": "rain_streaks_overlay",
+      "type": "overlay",
+      "scene": "wetter",
+      "generationId": "cmxhldssq0001jp08o3nbuosf",
+      "url": "https://nebulacafe.studio/api/image/cmxhldssq0001jp08o3nbuosf?i=0&download=1",
+      "sourcePath": "assets/source/scenes/rain_streaks_overlay.png",
+      "outputPath": "assets/animations/scenes/wetter/rain_streaks_overlay.png"
+    },
+    {
+      "id": "sun_rays_overlay",
+      "type": "overlay",
+      "scene": "wetter",
+      "generationId": "cmxhle07s0003jp08yg09dx6w",
+      "url": "https://nebulacafe.studio/api/image/cmxhle07s0003jp08yg09dx6w?i=0&download=1",
+      "sourcePath": "assets/source/scenes/sun_rays_overlay.png",
+      "outputPath": "assets/animations/scenes/wetter/sun_rays_overlay.png"
+    },
+    {
+      "id": "dust_pollen_overlay",
+      "type": "overlay",
+      "scene": "growzelt",
+      "generationId": "cmxhle7h70005jp08d2k4jzbk",
+      "url": "https://nebulacafe.studio/api/image/cmxhle7h70005jp08d2k4jzbk?i=0&download=1",
+      "sourcePath": "assets/source/scenes/dust_pollen_overlay.png",
+      "outputPath": "assets/animations/scenes/growzelt/dust_pollen_overlay.png"
+    }
+  ]
+}
