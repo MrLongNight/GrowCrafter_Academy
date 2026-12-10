@@ -1,0 +1,111 @@
+# Asset-Struktur-Audit
+
+Stand: 10.12.2026  
+Geprüft: vollständiger Git-Tree von `main` (rekursiv), Audio-Inventar, Lizenzpfade, Asset-Dokumentation und Flutter-`pubspec.yaml`.
+
+## Ergebnis in Zahlen
+
+| Bereich | Bestand | Einordnung |
+|---|---:|---|
+| Getrackte Dateien unter `assets/` | 387 | nach Entfernen dreier überflüssiger `.gitkeep`-Marker |
+| Laufzeit-Sprites | 122 PNG | `assets/sprites/`; finale Einzelgrafiken |
+| Quell-/Mastergrafiken | 47 PNG + 5 JPG | `assets/source/`; nicht in den App-Build |
+| Draft-Grafiken | 77 PNG | `assets/draft/`; nicht in den App-Build |
+| UI-Grafiken | 12 PNG | `assets/ui/` |
+| Audio | 61 OGG + 2 MP3 | 40 SFX, 16 Samples, 5 Musiktracks, 2 Musik-Kandidaten |
+| Hintergrundbilder | 0 | `assets/backgrounds/` enthält derzeit nur Ordner-READMEs |
+| Animationsdateien | 0 | `assets/animations/` enthält derzeit nur Ordner-READMEs |
+| Atlas-Dateien | 0 | `assets/atlases/` enthält derzeit nur eine README |
+
+## Verbindliche Ordnerrollen
+
+| Pfad | Zweck | Build-Regel |
+|---|---|---|
+| `assets/sprites/` | freigestellte finale Laufzeitgrafiken | einbinden |
+| `assets/ui/` | UI-Icons und UI-Grafiken | nach Bedarf einbinden |
+| `assets/source/` | generierte Master-Sheets, unbearbeitete Quellen und Referenzen | nicht einbinden |
+| `assets/draft/` | verworfene, alte oder nicht freigegebene Entwürfe | nicht einbinden |
+| `assets/backgrounds/` | finale Szenenhintergründe | derzeit leer; erst nach Freigabe einbinden |
+| `assets/animations/` | echte Frame-Sequenzen bzw. Animationsquellen | derzeit leer; erst nach Import einbinden |
+| `assets/atlases/` | erzeugte Texture Atlases | derzeit leer; erst nach Generierung einbinden |
+| `assets/audio/sfx/` | einzelne Interaktions- und Gameplay-SFX | einbinden; Hör-/Mixfreigabe bleibt eigener Status |
+| `assets/audio/scene-audio/` | leise Ambience-Beds und Geräte-State-Loops | derzeit absichtlich leer |
+| `assets/audio/music/` | Musiktracks und separat abgelegte Musikkandidaten | nur freigegebene Runtime-Dateien einbinden |
+| `assets/audio/samples/` | Alternativen und Vergleichs-Samples | nicht einbinden |
+| `assets/audio/sources/` | Quellenrecherche und Beschaffungsnotizen, keine Audiodateien | nicht einbinden |
+| `assets/content/de/`, `assets/content/en/` | späteres lokales Spiel-/Kurscontent-JSON | derzeit Platzhalter; bestehende UI-Lokalisierung liegt in `lib/l10n/` |
+| `assets/data/` | strukturierte Laufzeitdaten, aktuell `strains.json` | `strains.json` ist eingebunden |
+
+## Audio: konkrete Klärung und Bereinigung
+
+### `scene-audio/` ist leer — absichtlich, aber noch nicht fertig
+
+Der Ordner enthält nur `README.md`, keine OGG/WAV-Dateien. Er ist ein reservierter Zielordner für sehr leise Szenen-Ambience und zustandsabhängige Geräte-Loops. Die drei bisher geplanten Beds (Growroom-Fan, Roomtone, optionale Wasser-Tropfen) sind **offene Assets**, nicht vorhanden und nicht freigegeben. Die README nennt nun ausdrücklich den Nullbestand, die geplanten Dateinamen und das Freigabetor.
+
+Einzelereignisse wie Schritte, Vögel, Verkehr, Hund, Türklingel oder Comedy-Easter-Eggs sind keine Ambience-Loops. Sie bleiben separate One-Shots mit Triggern/Cooldowns. Sprache bleibt TTS-only.
+
+### Was war `assets/audio/candidates/incompetech/`?
+
+Dort lagen zwei MP3-Musiktitel von Kevin MacLeod / Incompetech:
+- `Limit-70.mp3` — CC BY 4.0, Attribution erforderlich.
+- `Secrets-of-the-Schoolyard.mp3` — CC BY 4.0, Attribution erforderlich.
+
+Das waren **Musik-Vergleichskandidaten**, keine SFX. Beide Dateien und die originale `ATTRIBUTION.txt` wurden unverändert nach `assets/audio/music/candidates/incompetech/` verschoben. Die Lizenz- und Downloadregister wurden auf den neuen Pfad aktualisiert. Die Kandidaten sind nicht runtime-freigegeben und werden nicht in den Flutter-Asset-Build aufgenommen. Die fünf originalen prozeduralen OGG-Tracks bleiben separat.
+
+### Audio-Bestand
+
+- 40 SFX: 10 ältere UI/Progression/Gameplay/Wasser-SFX plus 30 neu importierte CC0-Kandidaten (15 Schritte, 8 Glas-Impacts, 4 Türschließer, 3 Soft-Fall-Akzente).
+- 16 Samples in `samples/`: reine Vergleichsdateien, nicht automatisch Runtime.
+- 5 prozedural erzeugte Musik-OGGs.
+- 2 Incompetech-MP3s unter `music/candidates/`, CC BY 4.0.
+- 0 echte Scene-Audio-Beds.
+
+Die 30 importierten SFX sind vorhanden, aber nicht automatisch hör- oder mixfreigegeben. Lokale Hash-Neuberechnung, vollständige Hörprüfung und Mix-QA bleiben offen. HookSounds-Katalogeinträge bleiben Preview-Recherche; keine Datei wurde daraus heruntergeladen.
+
+## Leere bzw. nur dokumentierte Unterordner
+
+Diese 26 Verzeichnisse enthalten aktuell ausschließlich eine README oder einen `.gitkeep`-Platzhalter. Sie sind nach Sichtung der Projektstruktur als geplante Slots belassen; sie enthalten **keine** finalen Assets:
+
+- `assets/animations/charakter/`
+- `assets/animations/pflanzen/`
+- `assets/animations/szenen/`
+- `assets/atlases/`
+- `assets/audio/scene-audio/`
+- `assets/audio/sources/`
+- `assets/backgrounds/entsorgung/`
+- `assets/backgrounds/growshop/`
+- `assets/backgrounds/job/`
+- `assets/backgrounds/wohnung/`
+- `assets/content/de/`
+- `assets/content/en/`
+- `assets/source/generated/pflanzen/stecklinge/`
+- `assets/source/generated/pflanzen/wachstum/`
+- `assets/source/generated/pflanzen/zustaende/bluete/`
+- `assets/source/generated/pflanzen/zustaende/vegetativ/`
+- `assets/source/references/growshop/`
+- `assets/source/references/mutterpflanzenraum/`
+- `assets/source/references/wohnung/`
+- `assets/sprites/charakter/`
+- `assets/sprites/pflanzen/stecklinge/`
+- `assets/sprites/pflanzen/wachstum/`
+- `assets/sprites/pflanzen/zustaende/bluete/`
+- `assets/sprites/pflanzen/zustaende/vegetativ/`
+- `assets/ui/buttons/`
+- `assets/ui/panels/`
+
+Diese Ordner bleiben nur bestehen, solange sie einen konkreten geplanten Asset-Slot abbilden. Vor einer tatsächlichen Asset-Erstellung muss der jeweilige Eintrag in der Asset-Roadmap konkretisiert werden. Keine leeren Ordner als „vorhandene Assets“ zählen.
+
+## Entfernte Redundanz und Build-Abgrenzung
+
+- `assets/audio/.gitkeep` entfernt: Audio-Unterordner und Dokumentation sind bereits vorhanden.
+- `assets/data/.gitkeep` entfernt: `strains.json` ist vorhanden.
+- `assets/images/.gitkeep` entfernt: `assets/images/` war ein veralteter Pfad aus einer früheren Dokumentationsfassung; aktive Grafiken liegen in `sprites/`, Quellen in `source/`, Entwürfe in `draft/`.
+- Die aktuelle `pubspec.yaml` deklariert `assets/sprites/`, `assets/audio/sfx/`, den Haupt-Musiktrack und `assets/audio/music/variants/` zusätzlich zu `assets/data/strains.json`. Samples, Drafts, Source-Dateien und Incompetech-Kandidaten werden nicht als Runtime-Assets deklariert.
+
+## Noch erforderliche QA
+
+1. Flutter-Asset-Bundle/Build in CI ausführen und verifizieren, dass die deklarierten Verzeichnisse vollständig aufgelöst werden.
+2. Alle 40 SFX einzeln anhören, Lautheit/Peaks prüfen und lange Wasseraufnahmen passend schneiden.
+3. Die 30 neuen CC0-Dateien lokal per SHA-256 gegen die Upstream-Werte prüfen.
+4. Alle 5 Musiktracks auf Telefonlautsprechern/Kopfhörern und Crossfade-Enden abhören.
+5. Hintergrundbilder, Charakteranimationen und Szene-Ambience erst dann als vorhanden markieren, wenn echte Dateien importiert und geprüft wurden.
