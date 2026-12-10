@@ -21,7 +21,7 @@ All ten files are CC0-derived candidates, not yet final mix-approved. OGG Vorbis
 
 ## Scene audio / background ambience
 
-No runtime scene ambience is currently approved. Audio must be modular for dynamically changing image sequences: device-state beds, optional subtle room-tone beds, and many independent randomized environmental one-shots. Do not build scenes around a single long ambience loop. See [AUDIO-ASSET-MATRIX.md](AUDIO-ASSET-MATRIX.md) for the complete gap matrix, scene pools, naming and randomizer requirements. The `scene-audio/` directory plan is not a set of generated audio files.
+No runtime scene ambience is currently approved. Audio must be modular for dynamically changing image sequences: device-state beds, optional subtle room-tone beds, and many independent randomized environmental one-shots. Do not build scenes around a single long ambience loop. See [AUDIO-ASSET-MATRIX.md](AUDIO-ASSET-MATRIX.md) for the complete gap matrix, scene pools, naming and randomizer requirements. The [AUDIO-IMPORT-BACKLOG.md](AUDIO-IMPORT-BACKLOG.md) tracks CC0 import candidates and low-animation comedy/Easter-egg event ideas; spoken content is TTS-only. The `scene-audio/` directory plan is not a set of generated audio files.
 
 ## Samples (not runtime-approved)
 
