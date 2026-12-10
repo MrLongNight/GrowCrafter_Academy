@@ -13,7 +13,11 @@
     "ambient": [],
     "triggered": []
   },
-  "sourceCandidates": [],
+  "sourceCandidates": [
+    "balcony_bg_01",
+    "balcony_bg_02",
+    "balcony_bg_03"
+  ],
   "sourceArchive": "source/",
   "qaDirectory": "qa/"
 }
