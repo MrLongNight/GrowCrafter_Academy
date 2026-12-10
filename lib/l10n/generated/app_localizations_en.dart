@@ -30,6 +30,30 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get home_screen_room_status => 'Grow room status';
+
+  @override
+  String get home_screen_tent_missing => 'No tent installed';
+
+  @override
+  String get home_screen_tent_installed => 'Tent installed';
+
+  @override
+  String get home_screen_installed_equipment => 'Installed equipment';
+
+  @override
+  String get home_screen_temperature => 'Room temperature';
+
+  @override
+  String get home_screen_humidity => 'Relative humidity';
+
+  @override
+  String get home_screen_simulation_time => 'Game time';
+
+  @override
+  String get home_screen_speed_factor => 'Time factor';
+
+  @override
   String get settings_screen_title => 'Settings';
 
   @override

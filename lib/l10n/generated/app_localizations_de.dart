@@ -30,6 +30,30 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get home_screen_room_status => 'Status deines Grow-Raums';
+
+  @override
+  String get home_screen_tent_missing => 'Kein Zelt installiert';
+
+  @override
+  String get home_screen_tent_installed => 'Zelt installiert';
+
+  @override
+  String get home_screen_installed_equipment => 'Installierte Geräte';
+
+  @override
+  String get home_screen_temperature => 'Raumtemperatur';
+
+  @override
+  String get home_screen_humidity => 'Luftfeuchtigkeit';
+
+  @override
+  String get home_screen_simulation_time => 'Spielzeit';
+
+  @override
+  String get home_screen_speed_factor => 'Zeitfaktor';
+
+  @override
   String get settings_screen_title => 'Einstellungen';
 
   @override

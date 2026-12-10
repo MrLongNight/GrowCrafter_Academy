@@ -114,6 +114,30 @@ abstract class AppLocalizations {
   /// **'{count, plural, =0{Keine aktiven Pflanzen} one{{count} aktive Pflanze} other{{count} aktive Pflanzen}}'**
   String home_screen_active_plants(int count);
 
+  /// Dashboard room and simulation status.
+  String get home_screen_room_status;
+
+  /// Dashboard room and simulation status.
+  String get home_screen_tent_missing;
+
+  /// Dashboard room and simulation status.
+  String get home_screen_tent_installed;
+
+  /// Dashboard room and simulation status.
+  String get home_screen_installed_equipment;
+
+  /// Dashboard room and simulation status.
+  String get home_screen_temperature;
+
+  /// Dashboard room and simulation status.
+  String get home_screen_humidity;
+
+  /// Dashboard room and simulation status.
+  String get home_screen_simulation_time;
+
+  /// Dashboard room and simulation status.
+  String get home_screen_speed_factor;
+
   /// No description provided for @settings_screen_title.
   ///
   /// In de, this message translates to:

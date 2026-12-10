@@ -73,7 +73,14 @@ class HomeScreen extends ConsumerWidget {
                     const SizedBox(height: 24),
                     LayoutBuilder(
                       builder: (context, constraints) {
-                        final width = (constraints.maxWidth - 24) / 3;
+                        final columns = constraints.maxWidth >= 760
+                            ? 3
+                            : constraints.maxWidth >= 480
+                            ? 2
+                            : 1;
+                        final width =
+                            (constraints.maxWidth - 12 * (columns - 1)) /
+                            columns;
                         return Wrap(
                           spacing: 12,
                           runSpacing: 12,
@@ -440,7 +447,6 @@ class _ProgressPanel extends StatelessWidget {
     );
   }
 }
-
 
 class _RoomStatusPanel extends StatelessWidget {
   const _RoomStatusPanel({required this.game});

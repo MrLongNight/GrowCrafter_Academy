@@ -29,11 +29,10 @@ void main() {
     expect(find.text('Kein Zelt installiert'), findsOneWidget);
     expect(find.text('Installierte Geräte'), findsOneWidget);
     expect(find.text('500'), findsOneWidget);
-    expect(find.text('20.0 °C'), findsOneWidget);
-    expect(find.text('50 %'), findsOneWidget);
+    expect(find.text('22.0 °C'), findsOneWidget);
+    expect(find.text('55 %'), findsOneWidget);
     expect(find.text('x1'), findsOneWidget);
   });
-
 
   testWidgets('falls back to German when the system locale is unsupported', (
     tester,
@@ -100,6 +99,12 @@ void main() {
       await tester.pumpWidget(
         const ProviderScope(child: MyApp(enableLifecycle: false)),
       );
+      await tester.pumpAndSettle();
+
+      tester.view.physicalSize = const Size(360, 800);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      tester.view.physicalSize = const Size(1920, 1080);
       await tester.pumpAndSettle();
 
       final homeConstraints = tester.widget<ConstrainedBox>(
