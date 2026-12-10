@@ -16,7 +16,27 @@ final class GrowJournal {
     return GrowJournal._(growId: growId, samples: const [], entries: const []);
   }
 
-  const GrowJournal._({
+  /// Restores a journal and validates its daily sampling limits.
+  factory GrowJournal.fromJson(Map<String, Object?> json) {
+    final growId = json['growId'];
+    if (growId is! String || growId.trim().isEmpty) {
+      throw const FormatException('Invalid journal grow ID.');
+    }
+    final samples = _readRecordList(
+      json['samples'],
+      'samples',
+    ).map(JournalSample.fromJson).toList();
+    final entries = _readRecordList(
+      json['entries'],
+      'entries',
+    ).map(JournalEntry.fromJson).toList();
+    _validateSamples(samples);
+    return GrowJournal._(
+      growId: growId,
+      samples: List.unmodifiable(samples),
+      entries: List.unmodifiable(entries),
+    );
+  }  const GrowJournal._({
     required this.growId,
     required this.samples,
     required this.entries,
@@ -127,27 +147,7 @@ final class GrowJournal {
     'entries': entries.map((entry) => entry.toJson()).toList(),
   };
 
-  /// Restores a journal and validates its daily sampling limits.
-  factory GrowJournal.fromJson(Map<String, Object?> json) {
-    final growId = json['growId'];
-    if (growId is! String || growId.trim().isEmpty) {
-      throw const FormatException('Invalid journal grow ID.');
-    }
-    final samples = _readRecordList(
-      json['samples'],
-      'samples',
-    ).map(JournalSample.fromJson).toList();
-    final entries = _readRecordList(
-      json['entries'],
-      'entries',
-    ).map(JournalEntry.fromJson).toList();
-    _validateSamples(samples);
-    return GrowJournal._(
-      growId: growId,
-      samples: List.unmodifiable(samples),
-      entries: List.unmodifiable(entries),
-    );
-  }
+
 
   static void _validateSamples(List<JournalSample> samples) {
     var previousTime = -1;

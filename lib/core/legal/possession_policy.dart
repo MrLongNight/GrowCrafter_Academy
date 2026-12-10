@@ -34,7 +34,27 @@ final class StoredHarvest {
     );
   }
 
-  const StoredHarvest._({
+  /// Restores a validated stored harvest record.
+  factory StoredHarvest.fromJson(Map<String, Object?> json) {
+    final id = json['id'];
+    final strainId = json['strainId'];
+    final weight = json['dryWeightGrams'];
+    if (id is! String || strainId is! String || weight is! num) {
+      throw const FormatException('Invalid stored harvest fields.');
+    }
+    final grams = weight.toDouble();
+    if (id.trim().isEmpty ||
+        strainId.trim().isEmpty ||
+        !grams.isFinite ||
+        grams <= 0) {
+      throw const FormatException('Invalid stored harvest fields.');
+    }
+    return StoredHarvest(
+      id: id,
+      strainId: strainId,
+      dryWeightGrams: grams,
+    );
+  }  const StoredHarvest._({
     required this.id,
     required this.strainId,
     required this.dryWeightGrams,
@@ -65,24 +85,7 @@ final class StoredHarvest {
     'dryWeightGrams': dryWeightGrams,
   };
 
-  /// Restores a validated stored harvest record.
-  factory StoredHarvest.fromJson(Map<String, Object?> json) {
-    final id = json['id'];
-    final strainId = json['strainId'];
-    final weight = json['dryWeightGrams'];
-    if (id is! String || strainId is! String || weight is! num) {
-      throw const FormatException('Invalid stored harvest fields.');
-    }
-    try {
-      return StoredHarvest(
-        id: id,
-        strainId: strainId,
-        dryWeightGrams: weight.toDouble(),
-      );
-    } on ArgumentError {
-      throw const FormatException('Invalid stored harvest fields.');
-    }
-  }
+
 }
 
 /// Possession status and total dried weight at the player's residence.

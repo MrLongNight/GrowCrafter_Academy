@@ -24,7 +24,14 @@ final class JournalSample {
     );
   }
 
-  const JournalSample._({
+  /// Restores a validated sample.
+  factory JournalSample.fromJson(Map<String, Object?> json) => JournalSample(
+    timeSeconds: _readInt(json, 'timeSeconds'),
+    moisturePercent: _readNumber(json, 'moisturePercent'),
+    temperatureCelsius: _readNumber(json, 'temperatureCelsius'),
+    humidityPercent: _readNumber(json, 'humidityPercent'),
+    stressPercent: _readNumber(json, 'stressPercent'),
+  );  const JournalSample._({
     required this.timeSeconds,
     required this.moisturePercent,
     required this.temperatureCelsius,
@@ -56,14 +63,7 @@ final class JournalSample {
     'stressPercent': stressPercent,
   };
 
-  /// Restores a validated sample.
-  factory JournalSample.fromJson(Map<String, Object?> json) => JournalSample(
-    timeSeconds: _readInt(json, 'timeSeconds'),
-    moisturePercent: _readNumber(json, 'moisturePercent'),
-    temperatureCelsius: _readNumber(json, 'temperatureCelsius'),
-    humidityPercent: _readNumber(json, 'humidityPercent'),
-    stressPercent: _readNumber(json, 'stressPercent'),
-  );
+
 }
 
 bool _isPercent(double value) => value.isFinite && value >= 0 && value <= 100;

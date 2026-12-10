@@ -32,7 +32,23 @@ final class JournalEntry {
     );
   }
 
-  const JournalEntry._({
+  /// Restores a validated journal entry.
+  factory JournalEntry.fromJson(Map<String, Object?> json) {
+    final rawKind = json['kind'];
+    if (rawKind is! String) {
+      throw const FormatException('Invalid journal kind.');
+    }
+    final kind = JournalEntryKind.values.where(
+      (value) => value.name == rawKind,
+    );
+    if (kind.isEmpty) throw const FormatException('Unknown journal kind.');
+    return JournalEntry(
+      timeSeconds: _readInt(json, 'timeSeconds'),
+      kind: kind.first,
+      id: json['id'] is String ? json['id']! as String : '',
+      data: readJsonObject(json['data'], 'journal entry data'),
+    );
+  }  const JournalEntry._({
     required this.timeSeconds,
     required this.kind,
     required this.id,
@@ -59,23 +75,7 @@ final class JournalEntry {
     'data': copyJsonObject(data),
   };
 
-  /// Restores a validated journal entry.
-  factory JournalEntry.fromJson(Map<String, Object?> json) {
-    final rawKind = json['kind'];
-    if (rawKind is! String) {
-      throw const FormatException('Invalid journal kind.');
-    }
-    final kind = JournalEntryKind.values.where(
-      (value) => value.name == rawKind,
-    );
-    if (kind.isEmpty) throw const FormatException('Unknown journal kind.');
-    return JournalEntry(
-      timeSeconds: _readInt(json, 'timeSeconds'),
-      kind: kind.first,
-      id: json['id'] is String ? json['id']! as String : '',
-      data: readJsonObject(json['data'], 'journal entry data'),
-    );
-  }
+
 }
 
 int _readInt(Map<String, Object?> json, String key) {
