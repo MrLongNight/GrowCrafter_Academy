@@ -359,20 +359,19 @@
     },
     {
       "id": "shop_npc_mara_neutral",
-      "url": "https://nebulacafe.studio/api/image/cmxhqf4950015l007co54zxb9?i=0&download=1",
+      "url": "https://nebulacafe.studio/api/image/cmxhqn993001jl007blhtk6hv?i=0&download=1",
       "path": "assets/source/generated/shop/npc/shop_npc_mara_neutral_source.png"
     },
     {
       "id": "shop_npc_mara_happy",
-      "url": "https://nebulacafe.studio/api/image/cmxhqfbe90017l007f8y62zyy?i=0&download=1",
+      "url": "https://nebulacafe.studio/api/image/cmxhqnfhw001ll007fbacz6dr?i=0&download=1",
       "path": "assets/source/generated/shop/npc/shop_npc_mara_happy_source.png"
     },
     {
       "id": "shop_npc_mara_surprised",
-      "url": "https://nebulacafe.studio/api/image/cmxhqfhyo0019l007bountr6q?i=0&download=1",
+      "url": "https://nebulacafe.studio/api/image/cmxhqnmjf001nl007sijtv2y4?i=0&download=1",
       "path": "assets/source/generated/shop/npc/shop_npc_mara_surprised_source.png"
     }
   ],
   "processing": "assets/processing.json"
 }
-

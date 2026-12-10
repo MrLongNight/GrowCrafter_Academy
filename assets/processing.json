@@ -2158,20 +2158,18 @@
       "content_scale": 0.94,
       "background_removal": {
         "color": [
-          236,
-          19,
-          145
+          0,
+          255,
+          255
         ],
-        "chroma_tolerance": 0.16,
+        "chroma_tolerance": 0.1,
         "edge_tolerance": 0.22,
         "min_brightness": 35,
-        "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.16,
         "min_removed_fraction": 0.1,
         "max_residual_edge_fraction": 0.02,
         "remove_interior_key": true
       },
-      "qa_note": "Recurring shopkeeper portrait expression. Check identical face scale, hairstyle, clothing and clean alpha silhouette across all three states."
+      "qa_note": "Cyan chroma key is intentional for human portraits to protect warm skin tones. Verify skin/face preserved and cyan fully removed."
     },
     {
       "id": "shop_npc_mara_happy",
@@ -2184,20 +2182,18 @@
       "content_scale": 0.94,
       "background_removal": {
         "color": [
-          236,
-          19,
-          145
+          0,
+          255,
+          255
         ],
-        "chroma_tolerance": 0.16,
+        "chroma_tolerance": 0.1,
         "edge_tolerance": 0.22,
         "min_brightness": 35,
-        "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.16,
         "min_removed_fraction": 0.1,
         "max_residual_edge_fraction": 0.02,
         "remove_interior_key": true
       },
-      "qa_note": "Recurring shopkeeper portrait expression. Check identical face scale, hairstyle, clothing and clean alpha silhouette across all three states."
+      "qa_note": "Cyan chroma key is intentional for human portraits to protect warm skin tones. Verify skin/face preserved and cyan fully removed."
     },
     {
       "id": "shop_npc_mara_surprised",
@@ -2210,20 +2206,18 @@
       "content_scale": 0.94,
       "background_removal": {
         "color": [
-          236,
-          19,
-          145
+          0,
+          255,
+          255
         ],
-        "chroma_tolerance": 0.16,
+        "chroma_tolerance": 0.1,
         "edge_tolerance": 0.22,
         "min_brightness": 35,
-        "auto_color_from_border": true,
-        "auto_chroma_tolerance": 0.16,
         "min_removed_fraction": 0.1,
         "max_residual_edge_fraction": 0.02,
         "remove_interior_key": true
       },
-      "qa_note": "Recurring shopkeeper portrait expression. Check identical face scale, hairstyle, clothing and clean alpha silhouette across all three states."
+      "qa_note": "Cyan chroma key is intentional for human portraits to protect warm skin tones. Verify skin/face preserved and cyan fully removed."
     }
   ]
 }
