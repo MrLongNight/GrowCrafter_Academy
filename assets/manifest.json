@@ -4083,12 +4083,12 @@
       "source": "game_asset_studio",
       "date": "2026-12-10",
       "sourceId": "cmxhpyffk0003l007r9hj5inf",
-      "transferStatus": "pending_import",
+      "transferStatus": "in_repo",
       "file": "assets/sprites/pflanzen/wachstum/plant_growth_veg1_early_final.png",
       "notes": "VEG1 early: Compact young plant, 3 visible node levels. Generated as an individual plant-body concept, isolated from pot and soil. Visual identity, alpha edge and scale continuity review pending.",
       "sourceFile": "assets/source/generated/pflanzen/wachstum/plant_growth_veg1_early_source.png",
-      "role": "plant_body",
-      "processing": "edge_connected_magenta_chroma_key_then_trim_and_normalize",
+      "role": "sprite",
+      "processing": "background_removed_then_cropped_and_normalized",
       "licenseVerified": false
     },
     {
@@ -4099,12 +4099,12 @@
       "source": "game_asset_studio",
       "date": "2026-12-10",
       "sourceId": "cmxhpz8je0005l0077khsc1gy",
-      "transferStatus": "pending_import",
+      "transferStatus": "in_repo",
       "file": "assets/sprites/pflanzen/wachstum/plant_growth_veg2_mid_final.png",
       "notes": "VEG2 mid: Growing plant, 5 visible node levels. Generated as an individual plant-body concept, isolated from pot and soil. Visual identity, alpha edge and scale continuity review pending.",
       "sourceFile": "assets/source/generated/pflanzen/wachstum/plant_growth_veg2_mid_source.png",
-      "role": "plant_body",
-      "processing": "edge_connected_magenta_chroma_key_then_trim_and_normalize",
+      "role": "sprite",
+      "processing": "background_removed_then_cropped_and_normalized",
       "licenseVerified": false
     },
     {
@@ -4115,12 +4115,12 @@
       "source": "game_asset_studio",
       "date": "2026-12-10",
       "sourceId": "cmxhpzf9c0007l007l2luige6",
-      "transferStatus": "pending_import",
+      "transferStatus": "in_repo",
       "file": "assets/sprites/pflanzen/wachstum/plant_growth_veg3_late_final.png",
       "notes": "VEG3 late: Larger plant, 6–7 visible node levels. Generated as an individual plant-body concept, isolated from pot and soil. Visual identity, alpha edge and scale continuity review pending.",
       "sourceFile": "assets/source/generated/pflanzen/wachstum/plant_growth_veg3_late_source.png",
-      "role": "plant_body",
-      "processing": "edge_connected_magenta_chroma_key_then_trim_and_normalize",
+      "role": "sprite",
+      "processing": "background_removed_then_cropped_and_normalized",
       "licenseVerified": false
     },
     {
@@ -4131,12 +4131,12 @@
       "source": "game_asset_studio",
       "date": "2026-12-10",
       "sourceId": "cmxhpzlv30009l007wmdgv3it",
-      "transferStatus": "pending_import",
+      "transferStatus": "in_repo",
       "file": "assets/sprites/pflanzen/wachstum/plant_growth_flower1_early_final.png",
       "notes": "FLOWER1 early: Early flowering, first small pistils only. Generated as an individual plant-body concept, isolated from pot and soil. Visual identity, alpha edge and scale continuity review pending.",
       "sourceFile": "assets/source/generated/pflanzen/wachstum/plant_growth_flower1_early_source.png",
-      "role": "plant_body",
-      "processing": "edge_connected_magenta_chroma_key_then_trim_and_normalize",
+      "role": "sprite",
+      "processing": "background_removed_then_cropped_and_normalized",
       "licenseVerified": false
     }
   ],
