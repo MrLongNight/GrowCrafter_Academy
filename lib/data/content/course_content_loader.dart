@@ -137,8 +137,9 @@ final class CourseContentLoader {
     final goals = _requiredList(metadata, 'learningGoals');
     final sources = _requiredList(metadata, 'sources');
     final statusName = _requiredScalar(metadata, 'reviewStatus');
-    final status = ContentReviewStatus.values
-        .where((value) => value.name == statusName);
+    final status = ContentReviewStatus.values.where(
+      (value) => value.name == statusName,
+    );
     if (status.isEmpty) {
       throw FormatException('Unknown reviewStatus: $statusName');
     }
