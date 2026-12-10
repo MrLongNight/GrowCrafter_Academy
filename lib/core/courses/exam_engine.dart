@@ -1,4 +1,5 @@
 import 'package:growcrafter_academy/core/config/exam_config.dart';
+import 'package:growcrafter_academy/core/courses/course_models.dart';
 import 'package:growcrafter_academy/core/courses/exam_attempt.dart';
 import 'package:growcrafter_academy/core/courses/exam_question.dart';
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
@@ -57,7 +58,7 @@ final class ExamEngine {
         'Invalid attempt number or undersized question pool.',
       );
     }
-    if (pool.any(
+    if (pool.questions.any(
       (question) => question.reviewStatus != ContentReviewStatus.approved,
     )) {
       throw StateError('Unapproved questions cannot be used in an exam.');
@@ -72,7 +73,7 @@ final class ExamEngine {
     }
     if (requiredPartIds.isNotEmpty &&
         (requiredPartIds.length > questionCount ||
-            !pool
+            !pool.questions
                 .map((question) => question.partId)
                 .toSet()
                 .containsAll(requiredPartIds))) {
@@ -115,7 +116,7 @@ final class ExamEngine {
         })
         .toList(growable: false);
 
-    return ExamAttempt._(
+    return ExamAttempt(
       questions: List.unmodifiable(presented),
       startedAtUtc: _clock.nowUtc(),
       timeLimit: timeLimit,
@@ -207,14 +208,6 @@ final class FinalExamEngine {
     attempt: attempt,
     answersByQuestionId: answersByQuestionId,
   );
-}
-
-String _readString(Map<String, Object?> json, String key) {
-  final value = json[key];
-  if (value is! String || value.trim().isEmpty) {
-    throw FormatException('Invalid exam question field: $key.');
-  }
-  return value;
 }
 
 List<ExamQuestion> _takeRandom(
