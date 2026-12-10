@@ -371,6 +371,26 @@
       "id": "shop_npc_mara_surprised",
       "url": "https://nebulacafe.studio/api/image/cmxhqfhyo0019l007bountr6q?i=0&download=1",
       "path": "assets/source/generated/shop/npc/shop_npc_mara_surprised_source.png"
+    },
+    {
+      "id": "wohnung_smartphone",
+      "url": "https://nebulacafe.studio/api/image/cmxhqr9yv001pl007ht9un3vg?i=0&download=1",
+      "path": "assets/source/generated/wohnung/props/wohnung_smartphone_source.png"
+    },
+    {
+      "id": "wohnung_tablet",
+      "url": "https://nebulacafe.studio/api/image/cmxhqrhha001rl007ankiv1fr?i=0&download=1",
+      "path": "assets/source/generated/wohnung/props/wohnung_tablet_source.png"
+    },
+    {
+      "id": "wohnung_keyring",
+      "url": "https://nebulacafe.studio/api/image/cmxhqrq3i001tl007l866xvd3?i=0&download=1",
+      "path": "assets/source/generated/wohnung/props/wohnung_keyring_source.png"
+    },
+    {
+      "id": "wohnung_desk_lamp",
+      "url": "https://nebulacafe.studio/api/image/cmxhqrxyr001vl007v2z5n3gv?i=0&download=1",
+      "path": "assets/source/generated/wohnung/props/wohnung_desk_lamp_source.png"
     }
   ],
   "processing": "assets/processing.json"
