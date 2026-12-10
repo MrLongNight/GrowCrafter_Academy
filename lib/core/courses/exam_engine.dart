@@ -119,7 +119,6 @@ final class ExamQuestion {
     'sources': sources,
     'reviewStatus': reviewStatus.name,
   };
-
 }
 
 /// Validated question collection for one exam or the final exam.
@@ -166,7 +165,6 @@ final class ExamPool {
     'id': id,
     'questions': questions.map((question) => question.toJson()).toList(),
   };
-
 }
 
 /// One immutable exam attempt with shuffled question and answer order.

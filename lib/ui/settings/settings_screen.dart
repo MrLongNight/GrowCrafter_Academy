@@ -73,7 +73,8 @@ class SettingsScreen extends StatelessWidget {
                         subtitle: isEnabled
                             ? null
                             : Text(
-                                localizations.settings_screen_exams_disabled_hint,
+                                localizations
+                                    .settings_screen_exams_disabled_hint,
                               ),
                         trailing: Switch(
                           key: const Key('settings-exams-enabled'),
