@@ -17,7 +17,7 @@ final class SimulationOutput {
   SimulationOutput({required this.state, required List<GameEvent> events})
     : events = List<GameEvent>.unmodifiable(events);
 
-  /// Updated game snapshot.
+  /// Updated game snapshot
   final GameState state;
 
   /// Typed events produced by the elapsed simulation interval.
