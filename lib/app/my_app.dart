@@ -8,6 +8,7 @@ import 'package:growcrafter_academy/app/game_session.dart';
 import 'package:growcrafter_academy/core/sim/genetics/strain_catalog.dart';
 import 'package:growcrafter_academy/core/sim/simulation_engine.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
+import 'package:growcrafter_academy/ui/game/grow_room_screen.dart';
 import 'package:growcrafter_academy/ui/home/home_screen.dart';
 import 'package:growcrafter_academy/ui/settings/settings_screen.dart';
 import 'package:material_ui/material_ui.dart';
@@ -84,6 +85,20 @@ class _MyAppState extends ConsumerState<MyApp> {
     super.dispose();
   }
 
+  Future<void> _openGrowRoom(BuildContext context) async {
+    await SystemChrome.setPreferredOrientations(const [
+      DeviceOrientation.landscapeLeft,
+      DeviceOrientation.landscapeRight,
+    ]);
+    if (!context.mounted) return;
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => const GrowRoomScreen()),
+    );
+    await SystemChrome.setPreferredOrientations(const [
+      DeviceOrientation.portraitUp,
+    ]);
+  }
+
   void _updateExamsEnabled(bool enabled) {
     _examsEnabled.value = enabled;
     final session = ref.read(gameSessionProvider.notifier);
@@ -119,6 +134,7 @@ class _MyAppState extends ConsumerState<MyApp> {
             ),
           ),
           home: HomeScreen(
+            onOpenGame: (context) => unawaited(_openGrowRoom(context)),
             onOpenSettings: (context) {
               Navigator.of(context).push(
                 MaterialPageRoute<void>(
