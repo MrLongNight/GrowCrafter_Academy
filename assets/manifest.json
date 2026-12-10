@@ -4387,12 +4387,12 @@
       "source": "game_asset_studio",
       "date": "2026-12-10",
       "sourceId": "cmxhqr9yv001pl007ht9un3vg",
-      "transferStatus": "pending_import",
+      "transferStatus": "in_repo",
       "file": "assets/sprites/wohnung/props/wohnung_smartphone_final.png",
       "notes": "Generic smartphone with blank screen. Visual scale and alpha QA pending.",
       "sourceFile": "assets/source/generated/wohnung/props/wohnung_smartphone_source.png",
-      "role": "apartment_prop",
-      "processing": "multi_tone_magenta_chroma_key_with_interior_gap_removal_then_normalize",
+      "role": "sprite",
+      "processing": "background_removed_then_cropped_and_normalized",
       "licenseVerified": false
     },
     {
@@ -4403,12 +4403,12 @@
       "source": "game_asset_studio",
       "date": "2026-12-10",
       "sourceId": "cmxhqrhha001rl007ankiv1fr",
-      "transferStatus": "pending_import",
+      "transferStatus": "in_repo",
       "file": "assets/sprites/wohnung/props/wohnung_tablet_final.png",
       "notes": "Generic tablet with blank screen. Visual scale and alpha QA pending.",
       "sourceFile": "assets/source/generated/wohnung/props/wohnung_tablet_source.png",
-      "role": "apartment_prop",
-      "processing": "multi_tone_magenta_chroma_key_with_interior_gap_removal_then_normalize",
+      "role": "sprite",
+      "processing": "background_removed_then_cropped_and_normalized",
       "licenseVerified": false
     },
     {
@@ -4419,12 +4419,12 @@
       "source": "game_asset_studio",
       "date": "2026-12-10",
       "sourceId": "cmxhqrq3i001tl007l866xvd3",
-      "transferStatus": "pending_import",
+      "transferStatus": "in_repo",
       "file": "assets/sprites/wohnung/props/wohnung_keyring_final.png",
       "notes": "Apartment keyring with two brass keys and green tag. Visual scale and alpha QA pending.",
       "sourceFile": "assets/source/generated/wohnung/props/wohnung_keyring_source.png",
-      "role": "apartment_prop",
-      "processing": "multi_tone_magenta_chroma_key_with_interior_gap_removal_then_normalize",
+      "role": "sprite",
+      "processing": "background_removed_then_cropped_and_normalized",
       "licenseVerified": false
     },
     {
@@ -4435,12 +4435,12 @@
       "source": "game_asset_studio",
       "date": "2026-12-10",
       "sourceId": "cmxhqrxyr001vl007v2z5n3gv",
-      "transferStatus": "pending_import",
+      "transferStatus": "in_repo",
       "file": "assets/sprites/wohnung/props/wohnung_desk_lamp_final.png",
       "notes": "Small adjustable desk lamp with warm light. Visual scale and alpha QA pending.",
       "sourceFile": "assets/source/generated/wohnung/props/wohnung_desk_lamp_source.png",
-      "role": "apartment_prop",
-      "processing": "multi_tone_magenta_chroma_key_with_interior_gap_removal_then_normalize",
+      "role": "sprite",
+      "processing": "background_removed_then_cropped_and_normalized",
       "licenseVerified": false
     }
   ],
