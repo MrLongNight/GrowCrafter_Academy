@@ -17,6 +17,7 @@ on:
 permissions:
   contents: write
 
+# Re-publish imported assets after concurrent main updates.
 concurrency:
   group: import-scene-backgrounds-${{ github.ref }}
   cancel-in-progress: false
