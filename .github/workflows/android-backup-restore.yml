@@ -48,6 +48,10 @@ jobs:
 
       - name: Run Auto Backup and restore on Android emulator
         uses: reactivecircus/android-emulator-runner@v2
+        env:
+          # GitHub-hosted Linux runners may not expose KVM. The emulator
+          # requires this opt-in before falling back to software (TCG) emulation.
+          ANDROID_I_WANT_MY_TCG: 'yes'
         with:
           api-level: ${{ matrix.api-level }}
           target: google_apis
