@@ -19,6 +19,15 @@ This inventory intentionally excludes background music. Music lives separately i
 
 All ten files are CC0-derived candidates, not yet final mix-approved. OGG Vorbis, mono, 44.1 kHz. The water pour is a long recording; trim/use a suitable segment for the interaction rather than firing the full recording as a short one-shot.
 
+## Imported CC0 candidate batch (not yet mix-approved)
+
+The first modular SFX batch is now present in the repository:
+- 5 concrete, 5 wood and 5 grass footsteps under `sfx/movement/`.
+- 5 light and 3 heavy glass impacts plus 3 soft-fall accents under `sfx/comedy/`.
+- 4 door-close variants under `sfx/doors/`.
+
+All 30 files are OGG candidates from the CC0-1.0 indexed Kenney packs. The import manifest records upstream filenames, duration and published source hashes: [AUDIO-IMPORT-BACKLOG.md](AUDIO-IMPORT-BACKLOG.md). Byte sizes were checked against the source index and representative Git blobs were read back. Local SHA-256 recomputation, listening review, trimming/normalization and final runtime approval remain open. These files are imported source candidates, not yet wired into gameplay.
+
 ## Scene audio / background ambience
 
 No runtime scene ambience is currently approved. Audio must be modular for dynamically changing image sequences: device-state beds, optional subtle room-tone beds, and many independent randomized environmental one-shots. Do not build scenes around a single long ambience loop. See [AUDIO-ASSET-MATRIX.md](AUDIO-ASSET-MATRIX.md) for the complete gap matrix, scene pools, naming and randomizer requirements. The [AUDIO-IMPORT-BACKLOG.md](AUDIO-IMPORT-BACKLOG.md) tracks CC0 import candidates and low-animation comedy/Easter-egg event ideas; spoken content is TTS-only. The `scene-audio/` directory plan is not a set of generated audio files.
