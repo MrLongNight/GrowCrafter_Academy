@@ -66,3 +66,5 @@
 | D-046 | 2026-12-10 | M4.4 Besitzgrenzen und Überschussentsorgung | Getrocknetes Gesamtmaterial einschließlich Blätter wird gegen 50-g- und 60-g-Schwellen geprüft; die Entsorgung erfordert explizite Aufbewahrungsmengen je Ernte und reduziert den Bestand auf höchstens 50 g | Schwellen sind zentral in cang_rules.dart; die MVP-Entsorgung erzeugt ein SurplusDisposed-Ereignis, Sanktionen und Weitergabe bleiben ausgeschlossen. | fest |
 
 | D-047 | 2026-12-10 | M4.5 Tod-Auswertung | Todesberichte enthalten Ursache, letzte sieben Simulationstage, maximal drei beitragende Faktoren und deduplizierte Lernlinks | Timeline-Werte werden aus dem Journal-Zulieferer übernommen; Grenzwerte und Lerninhalts-IDs bleiben stabile MVP-Verträge. | fest |
+
+| D-048 | 2026-12-10 | M4.6 Grow-Tagebuch und Speicherbudget | Pro Grow werden maximal zwei Umweltproben pro Simulationstag sowie Ereignisse, Spieleraktionen und externe Phasenbild-IDs gespeichert | JSON-Roundtrip und ein 200-Tage-Test sichern ein Zielbudget von 200 KiB je Grow; Bilddateien bleiben außerhalb des Savegames. | fest |
