@@ -20,7 +20,7 @@ final class SimulationOutput {
   SimulationOutput({required this.state, required List<GameEvent> events})
     : events = List<GameEvent>.unmodifiable(events);
 
-  /// Updated game snapshot.
+  /// Updated game snapshot
   final GameState state;
 
   /// Typed events produced by the elapsed simulation interval.
@@ -36,6 +36,8 @@ final class SimulationEngine {
   });
 
   /// Approved strain definitions keyed by stable identifier.
+  /// The same map is serialized for deterministic offline worker isolates.
+  /// This keeps foreground and background progression on identical rules.
   final Map<String, StrainDef> strains;
 
   /// Basic equipment values used when no upgraded equipment is installed.
