@@ -1,6 +1,6 @@
 # Scene audio / ambience — planned runtime directory
 
-<badge>Empty by design — no approved audio files yet</badge>
+**Status: empty by design — no approved audio files yet.**
 
 This directory is reserved for continuous environmental beds and seamless device-state loops. It is intentionally separate from one-shot gameplay SFX (`../sfx/`), audition-only samples (`../samples/`) and background music (`../music/`). At the current repository audit there are **zero** OGG/WAV files here. The README is a specification, not an audio asset.
 
