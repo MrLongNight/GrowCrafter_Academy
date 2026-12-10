@@ -326,6 +326,21 @@
       "id": "plant_growth_seedling2_late",
       "url": "https://nebulacafe.studio/api/image/cmxhq9w3p000pl007k67olxjb?i=0&download=1",
       "path": "assets/source/generated/pflanzen/wachstum/plant_growth_seedling2_late_source.png"
+    },
+    {
+      "id": "plant_veg2_drought_stress",
+      "url": "https://nebulacafe.studio/api/image/cmxhqb08l000tl007alwesqvn?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/zustaende/vegetativ/plant_veg2_drought_stress_source.png"
+    },
+    {
+      "id": "plant_veg2_nutrient_deficiency",
+      "url": "https://nebulacafe.studio/api/image/cmxhqb6w7000vl007gs0gckct?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/zustaende/vegetativ/plant_veg2_nutrient_deficiency_source.png"
+    },
+    {
+      "id": "plant_veg2_heat_stress",
+      "url": "https://nebulacafe.studio/api/image/cmxhqbdce000xl0076f7cw1j1?i=0&download=1",
+      "path": "assets/source/generated/pflanzen/zustaende/vegetativ/plant_veg2_heat_stress_source.png"
     }
   ],
   "processing": "assets/processing.json"
