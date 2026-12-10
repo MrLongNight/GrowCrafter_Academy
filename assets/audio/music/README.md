@@ -25,3 +25,15 @@ The five original instrumental tracks are procedural compositions generated spec
 The four variants are for playtest variety alongside the original reference track. The arrangements and durations are intentionally different so repeated testing does not play the same structure every time.
 
 Technical validation does not replace human listening approval. Before release, audition each track on phone speakers and headphones, check perceived loudness against SFX, and review the DJ transition windows and final fade.
+
+
+## Third-party music candidates (not runtime-approved)
+
+The following two Kevin MacLeod / Incompetech MP3s are retained only for comparison and audition. They are deliberately separated from the five original project-generated OGG tracks and are not included in the Flutter runtime asset list:
+
+| Candidate | Duration / profile | License | Status |
+|---|---|---|---|
+| `candidates/incompetech/Limit-70.mp3` | 5:02, 102.65 BPM, calm/grooving | CC BY 4.0 | Candidate only; attribution required |
+| `candidates/incompetech/Secrets-of-the-Schoolyard.mp3` | 2:58, 100 BPM, dark/mysterious | CC BY 4.0 | Candidate only; attribution required |
+
+Required credit strings are preserved in `candidates/incompetech/ATTRIBUTION.txt`. Source pages and commercial-use/attribution notes are in `docs/legal/licenses.md` and `assets/audio-downloads.json`. These tracks must not be copied into runtime or redistributed without the required attribution and an explicit music-selection decision.
