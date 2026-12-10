@@ -1,12 +1,6 @@
 name: Android Backup and Restore
 
 on:
-  push:
-    branches:
-      - main
-  pull_request:
-    branches:
-      - main
   workflow_dispatch:
 
 permissions:

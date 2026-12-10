@@ -1,9 +1,6 @@
 name: Flutter Quality Checks
 
 on:
-  push:
-    branches:
-      - main
   pull_request:
     branches:
       - main
@@ -11,6 +8,11 @@ on:
 
 permissions:
   contents: read
+
+# Only the newest quality run for a ref is useful; superseded runs stop immediately.
+concurrency:
+  group: flutter-quality-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   quality:
