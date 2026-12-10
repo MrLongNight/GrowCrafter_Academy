@@ -60,6 +60,7 @@ flutter:
     - assets/data/strains.json
     # Runtime art and audio only. Drafts, source files, samples and music candidates are excluded.
     - assets/sprites/
+    - assets/ui/
     - assets/audio/sfx/
     - assets/audio/music/growcrafter_deep_dub_loop.ogg
     - assets/audio/music/variants/
