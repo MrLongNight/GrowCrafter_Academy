@@ -1,39 +1,408 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:growcrafter_academy/app/game_session.dart';
+import 'package:growcrafter_academy/core/sim/plant_state.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// First screen of the Academy.
-class HomeScreen extends StatelessWidget {
+/// First screen of the Academy and live overview of the current game.
+class HomeScreen extends ConsumerWidget {
   /// Creates the home screen.
-  const new({required this.onOpenSettings, super.key});
+  const HomeScreen({required this.onOpenSettings, super.key});
 
   /// Opens the language and application settings.
   final ValueChanged<BuildContext> onOpenSettings;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final localizations = AppLocalizations.of(context)!;
+    final game = ref.watch(gameSessionProvider);
+    final plants = game?.plants ?? const [];
+    final living = plants.where((p) => p.health > 0 && p.rootHealth > 0).length;
+    final slots = game?.room.plantSlots ?? 3;
+    final occupied = plants.where((p) => p.slotIndex != null).length;
+    final colors = Theme.of(context).colorScheme;
 
     return Scaffold(
+      backgroundColor: colors.surface,
       appBar: AppBar(
-        title: Text(localizations.app_shell_title),
+        title: const Text('GrowCrafter Academy'),
         actions: [
           IconButton(
             onPressed: () => onOpenSettings(context),
             tooltip: localizations.home_screen_settings_action,
-            icon: const Icon(Icons.settings),
+            icon: const Icon(Icons.settings_outlined),
           ),
+          const SizedBox(width: 8),
         ],
       ),
       body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            key: const Key('home-content-constraints'),
-            constraints: const BoxConstraints(maxWidth: 1200),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24),
-              child: Text(localizations.home_screen_active_plants(2)),
+        child: SingleChildScrollView(
+          child: Center(
+            child: ConstrainedBox(
+              key: const Key('home-content-constraints'),
+              constraints: const BoxConstraints(maxWidth: 1200),
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'DEIN VIRTUELLER GARTEN',
+                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                            color: colors.primary,
+                            letterSpacing: 1.5,
+                            fontWeight: FontWeight.w700,
+                          ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      'Dein Grow-Raum',
+                      style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                            fontWeight: FontWeight.w800,
+                          ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      'Behalte Pflanzen, Ressourcen und deinen Fortschritt im Blick.',
+                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                            color: colors.onSurfaceVariant,
+                          ),
+                    ),
+                    const SizedBox(height: 24),
+                    _WelcomePanel(hasPlants: plants.isNotEmpty),
+                    const SizedBox(height: 24),
+                    LayoutBuilder(
+                      builder: (context, constraints) {
+                        final width = (constraints.maxWidth - 24) / 3;
+                        return Wrap(
+                          spacing: 12,
+                          runSpacing: 12,
+                          children: [
+                            _StatCard(
+                              width: width,
+                              icon: Icons.eco_outlined,
+                              label: 'Aktive Pflanzen',
+                              value: living.toString(),
+                              detail: localizations.home_screen_active_plants(living),
+                              tint: colors.primaryContainer,
+                            ),
+                            _StatCard(
+                              width: width,
+                              icon: Icons.grid_view_rounded,
+                              label: 'Freie Plätze',
+                              value: (slots - occupied).toString(),
+                              detail: 'von ' + slots.toString() + ' Pflanzplätzen',
+                              tint: colors.secondaryContainer,
+                            ),
+                            _StatCard(
+                              width: width,
+                              icon: Icons.stars_outlined,
+                              label: 'Deine Coins',
+                              value: (game?.wallet.coins ?? 0).toString(),
+                              detail: 'Spielwährung',
+                              tint: colors.tertiaryContainer,
+                            ),
+                          ],
+                        );
+                      },
+                    ),
+                    const SizedBox(height: 32),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            'Deine Pflanzen',
+                            style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                ),
+                          ),
+                        ),
+                        Text(
+                          living.toString() + ' / ' + slots.toString(),
+                          style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                                color: colors.onSurfaceVariant,
+                              ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    LayoutBuilder(
+                      builder: (context, constraints) {
+                        final columns = constraints.maxWidth >= 760
+                            ? 3
+                            : constraints.maxWidth >= 480
+                                ? 2
+                                : 1;
+                        const gap = 12.0;
+                        final cardWidth =
+                            (constraints.maxWidth - gap * (columns - 1)) / columns;
+                        return Wrap(
+                          spacing: gap,
+                          runSpacing: gap,
+                          children: List.generate(slots, (index) {
+                            PlantState? plant;
+                            for (final candidate in plants) {
+                              if (candidate.slotIndex == index) {
+                                plant = candidate;
+                                break;
+                              }
+                            }
+                            return SizedBox(
+                              width: cardWidth,
+                              child: _PlantSlotCard(slot: index + 1, plant: plant),
+                            );
+                          }),
+                        );
+                      },
+                    ),
+                    const SizedBox(height: 32),
+                    _ProgressPanel(xp: (game?.progress['xp'] as int?) ?? 0),
+                    const SizedBox(height: 24),
+                  ],
+                ),
+              ),
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _WelcomePanel extends StatelessWidget {
+  const _WelcomePanel({required this.hasPlants});
+
+  final bool hasPlants;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(24),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(24),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [colors.primaryContainer, colors.secondaryContainer],
+        ),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 64,
+            height: 64,
+            decoration: BoxDecoration(
+              color: colors.surface.withValues(alpha: 0.7),
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: Icon(Icons.energy_savings_leaf_rounded,
+                size: 34, color: colors.primary),
+          ),
+          const SizedBox(width: 20),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  hasPlants ? 'Dein Garten wächst' : 'Willkommen in deinem Grow-Raum',
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.w800,
+                        color: colors.onPrimaryContainer,
+                      ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  hasPlants
+                      ? 'Deine Pflanzen und ihr Zustand werden hier live angezeigt.'
+                      : 'Hier verwaltest du deine Pflanzen und verfolgst jeden Entwicklungsschritt.',
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: colors.onPrimaryContainer,
+                      ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _StatCard extends StatelessWidget {
+  const _StatCard({
+    required this.width,
+    required this.icon,
+    required this.label,
+    required this.value,
+    required this.detail,
+    required this.tint,
+  });
+
+  final double width;
+  final IconData icon;
+  final String label;
+  final String value;
+  final String detail;
+  final Color tint;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return SizedBox(
+      width: width,
+      child: Card(
+        elevation: 0,
+        color: colors.surfaceContainerHigh,
+        child: Padding(
+          padding: const EdgeInsets.all(18),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              CircleAvatar(
+                backgroundColor: tint,
+                foregroundColor: colors.onSurface,
+                child: Icon(icon),
+              ),
+              const SizedBox(height: 16),
+              Text(label, style: Theme.of(context).textTheme.labelLarge),
+              const SizedBox(height: 4),
+              Text(value, style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  )),
+              Text(detail, style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: colors.onSurfaceVariant,
+                  )),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _PlantSlotCard extends StatelessWidget {
+  const _PlantSlotCard({required this.slot, required this.plant});
+
+  final int slot;
+  final PlantState? plant;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final occupied = plant != null;
+    return Card(
+      elevation: 0,
+      color: colors.surfaceContainerLow,
+      clipBehavior: Clip.antiAlias,
+      child: Padding(
+        padding: const EdgeInsets.all(18),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(
+                  occupied ? Icons.local_florist_rounded : Icons.add_circle_outline,
+                  color: occupied ? colors.primary : colors.onSurfaceVariant,
+                ),
+                const SizedBox(width: 8),
+                Text('Platz ' + slot.toString(),
+                    style: Theme.of(context).textTheme.labelLarge),
+                const Spacer(),
+                if (occupied)
+                  const Icon(Icons.circle, size: 9, color: Colors.green),
+              ],
+            ),
+            const SizedBox(height: 16),
+            Text(
+              occupied ? plant!.strainId : 'Freier Pflanzplatz',
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+            ),
+            const SizedBox(height: 6),
+            if (occupied) ...[
+              Text('Phase: ' + plant!.stage.name),
+              const SizedBox(height: 12),
+              _PlantMetric(label: 'Gesundheit', value: plant!.health),
+              _PlantMetric(label: 'Feuchtigkeit', value: plant!.moisture),
+              _PlantMetric(label: 'Nährstoffe', value: plant!.nutrients),
+            ] else
+              Text(
+                'Hier erscheint deine nächste Pflanze.',
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: colors.onSurfaceVariant,
+                    ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _PlantMetric extends StatelessWidget {
+  const _PlantMetric({required this.label, required this.value});
+
+  final String label;
+  final double value;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(child: Text(label, style: Theme.of(context).textTheme.bodySmall)),
+              Text(value.round().toString() + ' %',
+                  style: Theme.of(context).textTheme.bodySmall),
+            ],
+          ),
+          const SizedBox(height: 4),
+          LinearProgressIndicator(value: value / 100, minHeight: 6),
+        ],
+      ),
+    );
+  }
+}
+
+class _ProgressPanel extends StatelessWidget {
+  const _ProgressPanel({required this.xp});
+
+  final int xp;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Card(
+      elevation: 0,
+      color: colors.surfaceContainerLow,
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Row(
+          children: [
+            Icon(Icons.workspace_premium_outlined, size: 32, color: colors.primary),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('Dein Fortschritt',
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.w700,
+                          )),
+                  const SizedBox(height: 4),
+                  Text(xp.toString() + ' XP gesammelt'),
+                ],
+              ),
+            ),
+            const Icon(Icons.trending_up_rounded),
+          ],
         ),
       ),
     );
