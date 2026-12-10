@@ -4147,12 +4147,12 @@
       "source": "game_asset_studio",
       "date": "2026-12-10",
       "sourceId": "cmxhq150s000bl007qmdnbpky",
-      "transferStatus": "pending_import",
+      "transferStatus": "in_repo",
       "file": "assets/sprites/pflanzen/wachstum/plant_growth_flower2_mid_final.png",
       "notes": "FLOWER2 mid: Developing flower clusters with visible pistils. Generated as an individual plant-body concept, isolated from pot and soil. Visual identity, alpha edge and scale continuity review pending.",
       "sourceFile": "assets/source/generated/pflanzen/wachstum/plant_growth_flower2_mid_source.png",
-      "role": "plant_body",
-      "processing": "edge_connected_magenta_chroma_key_then_trim_and_normalize",
+      "role": "sprite",
+      "processing": "background_removed_then_cropped_and_normalized",
       "licenseVerified": false
     },
     {
@@ -4163,12 +4163,12 @@
       "source": "game_asset_studio",
       "date": "2026-12-10",
       "sourceId": "cmxhq1b9o000dl0078zoa33nj",
-      "transferStatus": "pending_import",
+      "transferStatus": "in_repo",
       "file": "assets/sprites/pflanzen/wachstum/plant_growth_flower3_late_final.png",
       "notes": "FLOWER3 late: Dense but distinct mature flower clusters. Generated as an individual plant-body concept, isolated from pot and soil. Visual identity, alpha edge and scale continuity review pending.",
       "sourceFile": "assets/source/generated/pflanzen/wachstum/plant_growth_flower3_late_source.png",
-      "role": "plant_body",
-      "processing": "edge_connected_magenta_chroma_key_then_trim_and_normalize",
+      "role": "sprite",
+      "processing": "background_removed_then_cropped_and_normalized",
       "licenseVerified": false
     },
     {
@@ -4179,12 +4179,12 @@
       "source": "game_asset_studio",
       "date": "2026-12-10",
       "sourceId": "cmxhq1hlb000fl0077f045s88",
-      "transferStatus": "pending_import",
+      "transferStatus": "in_repo",
       "file": "assets/sprites/pflanzen/wachstum/plant_growth_harvest_ready_final.png",
       "notes": "Harvest ready: Final ripe plant, not cut or harvested. Generated as an individual plant-body concept, isolated from pot and soil. Visual identity, alpha edge and scale continuity review pending.",
       "sourceFile": "assets/source/generated/pflanzen/wachstum/plant_growth_harvest_ready_source.png",
-      "role": "plant_body",
-      "processing": "edge_connected_magenta_chroma_key_then_trim_and_normalize",
+      "role": "sprite",
+      "processing": "background_removed_then_cropped_and_normalized",
       "licenseVerified": false
     }
   ],
