@@ -6,9 +6,7 @@ import 'package:material_ui/material_ui.dart';
 void main() {
   testWidgets('renders the landscape grow-room scene shell', (tester) async {
     await tester.pumpWidget(
-      const ProviderScope(
-        child: MaterialApp(home: GrowRoomScreen()),
-      ),
+      const ProviderScope(child: MaterialApp(home: GrowRoomScreen())),
     );
     await tester.pump();
 
