@@ -4403,7 +4403,7 @@
       "source": "game_asset_studio",
       "date": "2026-12-10",
       "sourceId": "cmxhqw21y0023l007nxhvl5m6",
-      "transferStatus": "pending_import",
+      "transferStatus": "in_repo",
       "file": "assets/sprites/wohnung/props/wohnung_tablet_final.png",
       "notes": "Refined as a clearly landscape tablet with wide 16:10 screen; proportion and alpha QA pending.",
       "sourceFile": "assets/source/generated/wohnung/props/wohnung_tablet_source.png",
