@@ -184,7 +184,9 @@ final class CourseContentValidator {
           }
           if (section.sources.length < 3 ||
               section.sources.any((source) => source.trim().isEmpty)) {
-            errors.add('Section ${section.id} requires at least three valid sources.');
+            errors.add(
+              'Section ${section.id} requires at least three valid sources.',
+            );
           }
           if (releaseBuild &&
               section.reviewStatus != ContentReviewStatus.approved) {

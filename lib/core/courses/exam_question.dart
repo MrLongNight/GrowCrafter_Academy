@@ -117,7 +117,6 @@ final class ExamQuestion {
     'sources': sources,
     'reviewStatus': reviewStatus.name,
   };
-
 }
 
 /// Validated question collection for one exam or the final exam.
@@ -164,7 +163,6 @@ final class ExamPool {
     'id': id,
     'questions': questions.map((question) => question.toJson()).toList(),
   };
-
 }
 
 String _readString(Map<String, Object?> json, String key) {

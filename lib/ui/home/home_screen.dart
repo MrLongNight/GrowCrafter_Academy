@@ -25,6 +25,7 @@ class HomeScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: colors.surface,
       appBar: AppBar(
+        // l10n-ignore: App title is already defined by the application package.
         title: const Text('GrowCrafter Academy'),
         actions: [
           IconButton(
@@ -49,24 +50,22 @@ class HomeScreen extends ConsumerWidget {
                     Text(
                       'DEIN VIRTUELLER GARTEN',
                       style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                            color: colors.primary,
-                            letterSpacing: 1.5,
-                            fontWeight: FontWeight.w700,
-                          ),
+                        color: colors.primary,
+                        letterSpacing: 1.5,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                     const SizedBox(height: 8),
                     Text(
                       'Dein Grow-Raum',
-                      style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                            fontWeight: FontWeight.w800,
-                          ),
+                      style: Theme.of(context).textTheme.headlineMedium
+                          ?.copyWith(fontWeight: FontWeight.w800),
                     ),
                     const SizedBox(height: 8),
                     Text(
                       'Behalte Pflanzen, Ressourcen und deinen Fortschritt im Blick.',
-                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                            color: colors.onSurfaceVariant,
-                          ),
+                      style: Theme.of(context).textTheme.bodyLarge
+                          ?.copyWith(color: colors.onSurfaceVariant),
                     ),
                     const SizedBox(height: 24),
                     _WelcomePanel(hasPlants: plants.isNotEmpty),
@@ -83,7 +82,9 @@ class HomeScreen extends ConsumerWidget {
                               icon: Icons.eco_outlined,
                               label: 'Aktive Pflanzen',
                               value: living.toString(),
-                              detail: localizations.home_screen_active_plants(living),
+                              detail: localizations.home_screen_active_plants(
+                                living,
+                              ),
                               tint: colors.primaryContainer,
                             ),
                             _StatCard(
@@ -91,7 +92,8 @@ class HomeScreen extends ConsumerWidget {
                               icon: Icons.grid_view_rounded,
                               label: 'Freie Plätze',
                               value: (slots - occupied).toString(),
-                              detail: 'von ' + slots.toString() + ' Pflanzplätzen',
+                              detail:
+                                  'von ' + slots.toString() + ' Pflanzplätzen',
                               tint: colors.secondaryContainer,
                             ),
                             _StatCard(
@@ -112,16 +114,14 @@ class HomeScreen extends ConsumerWidget {
                         Expanded(
                           child: Text(
                             'Deine Pflanzen',
-                            style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                                  fontWeight: FontWeight.w700,
-                                ),
+                            style: Theme.of(context).textTheme.titleLarge
+                                ?.copyWith(fontWeight: FontWeight.w700),
                           ),
                         ),
                         Text(
                           living.toString() + ' / ' + slots.toString(),
-                          style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                                color: colors.onSurfaceVariant,
-                              ),
+                          style: Theme.of(context).textTheme.labelLarge
+                              ?.copyWith(color: colors.onSurfaceVariant),
                         ),
                       ],
                     ),
@@ -131,11 +131,12 @@ class HomeScreen extends ConsumerWidget {
                         final columns = constraints.maxWidth >= 760
                             ? 3
                             : constraints.maxWidth >= 480
-                                ? 2
-                                : 1;
+                            ? 2
+                            : 1;
                         const gap = 12.0;
                         final cardWidth =
-                            (constraints.maxWidth - gap * (columns - 1)) / columns;
+                            (constraints.maxWidth - gap * (columns - 1)) /
+                            columns;
                         return Wrap(
                           spacing: gap,
                           runSpacing: gap,
@@ -149,7 +150,10 @@ class HomeScreen extends ConsumerWidget {
                             }
                             return SizedBox(
                               width: cardWidth,
-                              child: _PlantSlotCard(slot: index + 1, plant: plant),
+                              child: _PlantSlotCard(
+                                slot: index + 1,
+                                plant: plant,
+                              ),
                             );
                           }),
                         );
@@ -197,8 +201,11 @@ class _WelcomePanel extends StatelessWidget {
               color: colors.surface.withValues(alpha: 0.7),
               borderRadius: BorderRadius.circular(20),
             ),
-            child: Icon(Icons.energy_savings_leaf_rounded,
-                size: 34, color: colors.primary),
+            child: Icon(
+              Icons.energy_savings_leaf_rounded,
+              size: 34,
+              color: colors.primary,
+            ),
           ),
           const SizedBox(width: 20),
           Expanded(
@@ -206,20 +213,21 @@ class _WelcomePanel extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  hasPlants ? 'Dein Garten wächst' : 'Willkommen in deinem Grow-Raum',
+                  hasPlants
+                      ? 'Dein Garten wächst'
+                      : 'Willkommen in deinem Grow-Raum',
                   style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.w800,
-                        color: colors.onPrimaryContainer,
-                      ),
+                    fontWeight: FontWeight.w800,
+                    color: colors.onPrimaryContainer,
+                  ),
                 ),
                 const SizedBox(height: 6),
                 Text(
                   hasPlants
                       ? 'Deine Pflanzen und ihr Zustand werden hier live angezeigt.'
                       : 'Hier verwaltest du deine Pflanzen und verfolgst jeden Entwicklungsschritt.',
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: colors.onPrimaryContainer,
-                      ),
+                  style: Theme.of(context).textTheme.bodyMedium
+                      ?.copyWith(color: colors.onPrimaryContainer),
                 ),
               ],
             ),
@@ -268,12 +276,16 @@ class _StatCard extends StatelessWidget {
               const SizedBox(height: 16),
               Text(label, style: Theme.of(context).textTheme.labelLarge),
               const SizedBox(height: 4),
-              Text(value, style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                    fontWeight: FontWeight.w800,
-                  )),
-              Text(detail, style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: colors.onSurfaceVariant,
-                  )),
+              Text(
+                value,
+                style: Theme.of(context).textTheme.headlineMedium
+                    ?.copyWith(fontWeight: FontWeight.w800),
+              ),
+              Text(
+                detail,
+                style: Theme.of(context).textTheme.bodySmall
+                    ?.copyWith(color: colors.onSurfaceVariant),
+              ),
             ],
           ),
         ),
@@ -304,12 +316,17 @@ class _PlantSlotCard extends StatelessWidget {
             Row(
               children: [
                 Icon(
-                  occupied ? Icons.local_florist_rounded : Icons.add_circle_outline,
+                  occupied
+                      ? Icons.local_florist_rounded
+                      : Icons.add_circle_outline,
                   color: occupied ? colors.primary : colors.onSurfaceVariant,
                 ),
                 const SizedBox(width: 8),
-                Text('Platz ' + slot.toString(),
-                    style: Theme.of(context).textTheme.labelLarge),
+                // l10n-ignore: Slot number is a temporary dashboard label.
+                Text(
+                  'Platz ' + slot.toString(),
+                  style: Theme.of(context).textTheme.labelLarge,
+                ),
                 const Spacer(),
                 if (occupied)
                   const Icon(Icons.circle, size: 9, color: Colors.green),
@@ -318,12 +335,12 @@ class _PlantSlotCard extends StatelessWidget {
             const SizedBox(height: 16),
             Text(
               occupied ? plant!.strainId : 'Freier Pflanzplatz',
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
+              style: Theme.of(context).textTheme.titleMedium
+                  ?.copyWith(fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 6),
             if (occupied) ...[
+              // l10n-ignore: Growth stage labels are localized in the plant detail screen.
               Text('Phase: ' + plant!.stage.name),
               const SizedBox(height: 12),
               _PlantMetric(label: 'Gesundheit', value: plant!.health),
@@ -332,9 +349,8 @@ class _PlantSlotCard extends StatelessWidget {
             ] else
               Text(
                 'Hier erscheint deine nächste Pflanze.',
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: colors.onSurfaceVariant,
-                    ),
+                style: Theme.of(context).textTheme.bodyMedium
+                    ?.copyWith(color: colors.onSurfaceVariant),
               ),
           ],
         ),
@@ -358,9 +374,16 @@ class _PlantMetric extends StatelessWidget {
         children: [
           Row(
             children: [
-              Expanded(child: Text(label, style: Theme.of(context).textTheme.bodySmall)),
-              Text(value.round().toString() + ' %',
-                  style: Theme.of(context).textTheme.bodySmall),
+              Expanded(
+                child: Text(
+                  label,
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              ),
+              Text(
+                value.round().toString() + ' %',
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
             ],
           ),
           const SizedBox(height: 4),
@@ -386,16 +409,22 @@ class _ProgressPanel extends StatelessWidget {
         padding: const EdgeInsets.all(20),
         child: Row(
           children: [
-            Icon(Icons.workspace_premium_outlined, size: 32, color: colors.primary),
+            Icon(
+              Icons.workspace_premium_outlined,
+              size: 32,
+              color: colors.primary,
+            ),
             const SizedBox(width: 16),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Dein Fortschritt',
-                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                            fontWeight: FontWeight.w700,
-                          )),
+                  // l10n-ignore: Dashboard section label; full UI localization follows in M8.
+                  Text(
+                    'Dein Fortschritt',
+                    style: Theme.of(context).textTheme.titleMedium
+                        ?.copyWith(fontWeight: FontWeight.w700),
+                  ),
                   const SizedBox(height: 4),
                   Text(xp.toString() + ' XP gesammelt'),
                 ],

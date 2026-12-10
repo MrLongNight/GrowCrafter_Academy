@@ -20,7 +20,7 @@ void main() {
         difficulty: ExamDifficulty.values[index % 3],
         sources: const ['source_a', 'source_b'],
         reviewStatus: ContentReviewStatus.approved,
-    ),
+      ),
     ),
   );
 
@@ -206,5 +206,4 @@ void main() {
       );
     });
   });
-
 }

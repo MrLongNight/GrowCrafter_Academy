@@ -109,13 +109,10 @@ void main() {
       expect(result.reviewStatus, ContentReviewStatus.needsReview);
     });
 
-
     test('rejects content with fewer than three sources', () async {
       final loader = CourseContentLoader(
-        readAsset: (_) async => _approved.replace(
-          '  - https://example.org/three\n',
-          '',
-        ),
+        readAsset: (_) async =>
+            _approved.replace('  - https://example.org/three\n', ''),
         logger: MemoryAppLogger(),
         releaseBuild: false,
       );

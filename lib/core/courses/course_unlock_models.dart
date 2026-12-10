@@ -155,7 +155,6 @@ final class CourseUnlockState {
     'unlockedCourseIds': unlockedCourseIds.toList()..sort(),
     'growModeUnlocked': growModeUnlocked,
   };
-
 }
 
 /// Result of a course unlock transition and the events it emitted.
