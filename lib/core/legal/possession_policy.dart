@@ -54,7 +54,9 @@ final class StoredHarvest {
       strainId: strainId,
       dryWeightGrams: grams,
     );
-  }  const StoredHarvest._({
+  }
+
+  const StoredHarvest._({
     required this.id,
     required this.strainId,
     required this.dryWeightGrams,

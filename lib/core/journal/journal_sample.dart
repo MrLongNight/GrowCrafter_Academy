@@ -31,7 +31,9 @@ final class JournalSample {
     temperatureCelsius: _readNumber(json, 'temperatureCelsius'),
     humidityPercent: _readNumber(json, 'humidityPercent'),
     stressPercent: _readNumber(json, 'stressPercent'),
-  );  const JournalSample._({
+  );
+
+  const JournalSample._({
     required this.timeSeconds,
     required this.moisturePercent,
     required this.temperatureCelsius,

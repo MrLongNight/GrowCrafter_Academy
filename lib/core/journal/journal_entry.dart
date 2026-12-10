@@ -48,7 +48,9 @@ final class JournalEntry {
       id: json['id'] is String ? json['id']! as String : '',
       data: readJsonObject(json['data'], 'journal entry data'),
     );
-  }  const JournalEntry._({
+  }
+
+  const JournalEntry._({
     required this.timeSeconds,
     required this.kind,
     required this.id,

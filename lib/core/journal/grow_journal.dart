@@ -36,7 +36,9 @@ final class GrowJournal {
       samples: List.unmodifiable(samples),
       entries: List.unmodifiable(entries),
     );
-  }  const GrowJournal._({
+  }
+
+  const GrowJournal._({
     required this.growId,
     required this.samples,
     required this.entries,
@@ -146,8 +148,6 @@ final class GrowJournal {
     'samples': samples.map((sample) => sample.toJson()).toList(),
     'entries': entries.map((entry) => entry.toJson()).toList(),
   };
-
-
 
   static void _validateSamples(List<JournalSample> samples) {
     var previousTime = -1;

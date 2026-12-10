@@ -82,10 +82,8 @@ final class CourseProgress {
   }
 
   /// Records an exam attempt without revoking an earlier pass.
-  CourseProgress recordExamResult({required bool passed}) => _copy(
-    examAttempts: examAttempts + 1,
-    examPassed: examPassed || passed,
-  );
+  CourseProgress recordExamResult({required bool passed}) =>
+      _copy(examAttempts: examAttempts + 1, examPassed: examPassed || passed);
 
   CourseProgress _copy({
     Set<String>? readSectionIds,
