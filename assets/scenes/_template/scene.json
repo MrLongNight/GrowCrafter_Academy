@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "replace_with_scene_id",
+  "status": "planning",
+  "background": {
+    "strategy": "undecided",
+    "base": "background/base.png",
+    "designNotes": "",
+    "cutouts": [],
+    "behindLayers": []
+  },
+  "animations": {
+    "ambient": [],
+    "triggered": []
+  },
+  "renderOrder": [
+    "background.behind",
+    "background.base",
+    "animations.ambient",
+    "foreground",
+    "animations.triggered"
+  ],
+  "sourceArchive": "source/",
+  "qaDirectory": "qa/"
+}

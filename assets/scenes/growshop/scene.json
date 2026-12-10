@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "growshop",
+  "status": "reference_rebuild_required",
+  "background": {
+    "strategy": "undecided",
+    "base": "background/base.png",
+    "designNotes": "Vorhandener generierter Hintergrund ist gegenüber der vom Nutzer bereitgestellten Referenz qualitativ nicht akzeptabel. Die Referenz ist verbindlich; passgenaue Animationsvarianten möglichst aus derselben Komposition ableiten. Keine freie Neugestaltung ohne Referenz.",
+    "cutouts": [],
+    "behindLayers": []
+  },
+  "animations": {
+    "ambient": [],
+    "triggered": []
+  },
+  "sourceCandidates": [
+    "growshop_interior_bg"
+  ],
+  "sourceArchive": "source/",
+  "qaDirectory": "qa/",
+  "referenceAssets": [
+    {
+      "file": "1796620142724.jpg",
+      "role": "user_reference_image",
+      "archiveTarget": "source/references/growshop/reference_master.jpg",
+      "status": "provided_in_conversation_pending_repository_archive"
+    }
+  ]
+}
