@@ -10,6 +10,7 @@ void main() {
     sources: const [
       'https://example.org/reference',
       'https://example.org/second',
+      'https://example.org/third',
     ],
   );
 
@@ -64,13 +65,13 @@ void main() {
       );
     });
 
-    test('rejects sections without sources', () {
+    test('rejects sections with fewer than three sources', () {
       final unsourced = Section(
         id: 'unsourced',
         kind: SectionKind.markdown,
         contentRef: 'content.md',
         reviewStatus: ContentReviewStatus.approved,
-        sources: const [],
+        sources: const ['https://example.org/one', 'https://example.org/two'],
       );
       final item = Course(
         id: 'course',
@@ -87,7 +88,7 @@ void main() {
       );
       expect(
         validator.validate([item], releaseBuild: false),
-        contains('Section unsourced has no valid sources.'),
+        contains('Section unsourced requires at least three valid sources.'),
       );
     });
   });

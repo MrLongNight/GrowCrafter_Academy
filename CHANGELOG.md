@@ -1,80 +1,31 @@
-# Changelog
+# Prompt: GrowCrafter Academy – Kursteil erstellen
 
-All notable changes to this project will be documented in this file.
+Erstelle genau einen deutschsprachigen Kursteil für GrowCrafter Academy. Verwende die verbindliche Vorlage aus `docs/content_review/part_template.md`.
 
-## Unreleased
+## Umfang und Aufbau
 
-- [M5] M5.4: Prüfungsschalter mit erklärendem Hinweis für den prüfungsfreien Abschluss in den Einstellungen ergänzt und im Save-State persistiert.
+- Vollständiges YAML-Frontmatter: `id`, `title`, `updatedAt`, `reviewStatus: needsReview`, 3–5 `learningGoals`, mindestens drei unabhängige `sources`.
+- Basiswissen: 600–900 Wörter.
+- Vertiefung: 800–1.200 Wörter.
+- Kurze Zusammenfassung und klarer Bezug zum Spielmodell.
+- Erkläre Fachbegriffe beim ersten Auftreten und trenne gesicherte Fakten von Vereinfachungen.
 
-- [M5] M5.5: Typisiertes GrowModeUnlocked-Ereignis mit DE/EN-Lokalisierung ergänzt.
+## Recherche und Quellen
 
-- [M5] M5.3/M5.5: Prüfungs-Engine auf injizierte Clock und SeededRng-Forks umgestellt; Teil- und Abschlussprüfung mit validierten Pools, reproduzierbarer Auswahl, Antwort-Shuffle, 70-%-Grenze und Lernlinks ergänzt.
+- Öffne jede Quelle und prüfe, ob sie die Aussage tatsächlich stützt.
+- Nutze bevorzugt Primärquellen, öffentliche Fachstellen, Hochschulen und wissenschaftliche Publikationen.
+- Rechtsangaben ausschließlich mit aktueller amtlicher Quelle und Prüfdatum.
+- Erfinde keine Quellen, Zitate, Zahlen oder rechtlichen Aussagen.
+- Paraphrasiere eigenständig; keine längeren Übernahmen.
 
-- [M5] M5.2: Kursfortschritt, Prüfungs-an/aus-Abschlussregeln, idempotente Kategorie-Freischaltung, Folgekurse und Grow-Modus-Freigabe ergänzt.
+## Harte Inhaltsgrenzen
 
-- [M4] M4.6: Grow-Tagebuch mit maximal zwei Umweltproben pro Simulationsstag, Ereignissen, Spieleraktionen, Phasenbild-Referenzen und 200-KiB-Speicherbudget ergänzt.
+- Keine Gesundheits-, Heil- oder Wirkversprechen.
+- Keine Konsumtipps, Kaufberatung, Bezugsquellen, Lieferanten oder Marken.
+- Keine individuelle Rechtsberatung. Gesetzeslage knapp, neutral und mit Stand/Quelle darstellen.
+- Keine unbelegten Ertrags-, Potenz- oder Qualitätsversprechen.
+- Keine unnötigen Schritt-für-Schritt-Anleitungen außerhalb des freigegebenen Spiel- und Lernumfangs.
 
-- [M4] M4.5: Tod-Auswertung mit Ursache, Umgebungsverlauf der letzten sieben Simulationstage, Top-3-Ursachenfaktoren und passenden Lernlinks ergänzt.
+## Ergebnis
 
-- [M4] M4.4: Besitzstatus für getrocknetes Material und spielerbestätigte, ernteweise Überschussentsorgung bis maximal 50 g ergänzt.
-
-- [M4] M4.3: Gewichteten Ernte-Qualitätsscore (sechs Komponenten), 1–5-Sterne-Bewertung und deduplizierte Lernempfehlungen für schwache Komponenten/Fehler ergänzt.
-
-- [M4] Korrektur: Schimmelbelastung während der Trocknung wird kumulativ erfasst und bleibt nach sinkender Luftfeuchte bestehen; Regressionstest ergänzt. CI-Formatierungsfehler im Trocknungs-Test behoben.
-
-- [M4] M4.1: Deterministische Ernteberechnung mit Lichtenergie-, Genetik-, Pflege-, Stress-, Topf-, Dichte- und Reifegradfaktoren ergänzt; Gesamtpflegezeit je Phase wird für neue und bestehende Spielstände rückwärtskompatibel ausgewertet.
-
-- [K] K11: Asset-Inventar gegen Live-Repository aktualisiert; `licenseVerified: false` für alle 220 Manifest-Einträge ergänzt und direkte Dependency-/Asset-Rechtenachweise dokumentiert.
-
-- [M3] M3.7: Reproduzierbaren 200-Seed-Balancing-Harness, Markdown-Kennzahlentabelle, Mini-Regressionstest und separaten manuellen GitHub-Actions-Workflow ergänzt.
-
-- [M3] M3.6: Deterministische Diagnose-API mit Symptom-, Confidence- und Learning-Link-Ergebnissen sowie Tests für mehrdeutige Symptome ergänzt.
-
-- [M3] M3.5: Spieleraktionen mit JobSchedule-, Equipment-, Unlock-, Inventar-, Slot- und Idempotenzprüfungen sowie zentralen CanG-Grenzen ergänzt.
-
-- [M3] M3.4: Stress-, Wurzel- und Schimmelrisiken mit deterministischem RNG, Ursachenklassifikation, contributingFactors und einmaligen Todesereignissen ergänzt.
-
-- [M3] M3.3: Pflanzenmodell um Wurzelgesundheit, Substrat-pH/-typ, Topfgröße, Slot und Phasenstart erweitert; Keimung, phasenbezogenes Wachstum, Pflegezeit und 5-Tage-Vernachlässigung modelliert.
-
-- [M3] M3.1–M3.2: Sechs fiktive MVP-Sorten (4 feminisiert/2 Auto), phänotypische RNG-Forks, temperatur-/feuchteabhängige Keimung sowie typisierte Klima-Hardware, Sensorfehler, Timer und geglättete Raum-/Zeltklima-Simulation ergänzt.
-
-- [M3] M3.0: PlantState, RoomEnvironment und EquipmentSetup typisiert, Savegame-Schema schrittweise auf v6 migriert (v3→v6) und SimulationEngine in Offline- sowie Foreground-Fortschritt verdrahtet; Chunking-, Migrations- und Modelltests hinzugefügt.
-
-- [M2] M2.5: Riverpod-GameSession, Lifecycle-Service mit Resume-Catch-up/Foreground-Pause und sekündlichen ForegroundTicker ergänzt; FakeClock-Tests für x1/x2 hinzugefügt.
-
-- [K5] Typisierte, unveränderliche Domänenmodelle für Einstellungen, Wallet, Zeit, Spieler, Freischaltungen und Raum; `GameState.copyWith` ersetzt JSON-Roundtrips im Catch-up.
-- [A] Vier Topf-Master-Sheets erfolgreich verarbeitet; 16 befüllte Topfvarianten ins Runtime-Manifest importiert. Perlit-Austritt am großen Stofftopf korrigiert und erneut importiert.
-- [K2] Quality-CI prüft Formatierung ohne Quellcode-Umschreibung oder automatische Fix-Commits; Lockfile-Synchronität wird direkt nach `flutter pub get` geprüft.
-- [K10] Veralteter transitive `lints`-Eintrag aus `pubspec.lock` entfernt; Lockfile an `pubspec.yaml` angeglichen.
-
-- [K10] `intl: 0.20.3` als direkte Abhängigkeit ergänzt; ungenutztes `flutter_lints` entfernt, Lockfile und Analysekonfiguration abgeglichen. `flutter_localizations` bleibt gemäß D-012 nicht direkt gebunden.
-
-- [K10] Korrigiere die Ernte-Kategorie im 3×3-Shop-Master auf Zelle 8; Zellen 7 und 9 sind leer. Manifest und Regressionstest sind synchronisiert.
-
-- [K2] GitHub Actions sind die einzige verbindliche Qualitäts- und Build-Umgebung; lokale Flutter-/Dart-Toolchain ist optional.
-- [D-023] Frühere Hochkant-Fehlplanung aufgehoben: App, Android-Manifest, UI- und Asset-Planung auf Landscape 1920×1080 (16:9) umgestellt.
-- [K10] Android-App deklariert `android:appCategory="game"`, fordert `sensorLandscape` an und sichert Logs zusätzlich zum Spielstand.
-
-- Flutter/Android project scaffold
-- MVP planning documents
-- Initial DECISIONS and compliance documentation
-- [M0.1] Projektstruktur, Portrait-Dokumentation und Android API 36 vorbereitet.
-- [M0.2] CI um Formatierung, Analyse, Tests mit Coverage, Core-Coverage-Gate und PR-DoD ergänzt.
-- [M0.3] Guardrail-CLI mit Negativtests für Architektur-, Wortwahl-, l10n-, Asset- und RNG-Regeln ergänzt.
-- [M0.4] DE/EN-gen_l10n mit App-ARB-Dateien, Plural-/Platzhalterbeispiel und sofortiger Sprachwahl in den Einstellungen ergänzt.
-- [M0.4] L10n-Schlüsselkonvention `feature_screen_element` und Material-UI-Delegates dokumentiert.
-- [M0.4] CI-Verifikation erfolgreich: `flutter gen-l10n`, Formatierung, strenge Analyse, Locale-/Plural-Widgets-Tests, Coverage-Gate und Guardrails.
-- [M0.5] AppLogger-Interface, dateibasierter Adapter mit Ringpuffer/Rotation/Redaction und globale Fehlerhandler ergänzt; CI-Tests erfolgreich.
-- [M1.1] UTC-/Fake-Clock, lokale Zeitansicht und fester Simulationsschritt ergänzt; Quality- und Android-APK-Actions erfolgreich.
-- [M1.2] Plattformübergreifenden PCG32-Generator mit deterministischen Forks, Verteilungsfunktionen und serialisierbarem Zustand ergänzt; Flutter Quality Checks erfolgreich.
-- [M1.3] Unveränderliches GameState-Snapshotmodell, JSON-Roundtrip und v1→v2-Migration ergänzt.
-- [M1.3] CI-Analysefehler im Savegame-Modell und Migrator behoben.
-- [M1.3] v1→v2-Migrationsschleife korrigiert und GameState-Formatierung an Dart 3.14 angepasst.
-
-- [M2.1] Deterministische SimClock mit festem Minuten-Tick, Restakkumulator und Chunking-Gleichheit implementiert.
-
-- [M2.2] SpeedFactor, einzelner UTC-Boost, TimeSettings und TimeController-Segmentierung mit BoostExpired-Event ergänzt.
-
-- [M2.3] CatchUpService mit 60-Tage-Cap, Boost-Segmentierung, Rückwärtsuhr-Warnung, 6-Stunden-Chunks und OfflineSummary ergänzt.
-
-- [M4] M4.2: Deterministische Trocknungs- und Curing-Modelle mit Umweltfaktoren, Schimmelrisiko, Qualitätsverlauf, Glaslüftung und Chunking-Tests ergänzt.
+Gib nur die vollständige Markdown-Datei einschließlich Frontmatter aus. Setze den Status auf `needsReview`; niemals selbstständig auf `approved`. Weise am Ende auf offene Fakten- oder Rechtsfragen hin, statt sie zu erraten.

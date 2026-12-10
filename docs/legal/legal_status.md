@@ -14,3 +14,5 @@ virtuellen deutschen Rechtsrahmens. Die Angaben ersetzen keine Rechtsberatung.
 | Datum | Quelle | Änderung | Betroffene Bereiche |
 |---|---|---|---|
 | — | — | noch keine Änderung dokumentiert | — |
+
+| 2026-10-22 | Änderung des KCanG, BGBl. 2026 I Nr. 318 | §§ 34 und 36: Straf- und Bußgeldschwellen wurden angepasst. § 3 (25 g außerhalb/50 g am Wohnsitz) und § 9 (maximal drei lebende Pflanzen) blieben unverändert. | Offizielle Einzelnormen §§ 3, 9, 34, 36; Rechtsstand erneut am 10.12.2026 geprüft. |

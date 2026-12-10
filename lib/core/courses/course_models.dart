@@ -182,9 +182,9 @@ final class CourseContentValidator {
           if (!sectionIds.add(section.id)) {
             errors.add('Duplicate section ID: ${section.id}');
           }
-          if (section.sources.length < 2 ||
+          if (section.sources.length < 3 ||
               section.sources.any((source) => source.trim().isEmpty)) {
-            errors.add('Section ${section.id} has no valid sources.');
+            errors.add('Section ${section.id} requires at least three valid sources.');
           }
           if (releaseBuild &&
               section.reviewStatus != ContentReviewStatus.approved) {
