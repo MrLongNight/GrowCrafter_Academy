@@ -2158,18 +2158,20 @@
       "content_scale": 0.94,
       "background_removal": {
         "color": [
-          0,
-          255,
-          255
+          236,
+          19,
+          145
         ],
-        "chroma_tolerance": 0.1,
+        "chroma_tolerance": 0.16,
         "edge_tolerance": 0.22,
         "min_brightness": 35,
+        "auto_color_from_border": true,
+        "auto_chroma_tolerance": 0.16,
         "min_removed_fraction": 0.1,
         "max_residual_edge_fraction": 0.02,
-        "remove_interior_key": true
+        "remove_interior_key": false
       },
-      "qa_note": "Cyan chroma key is intentional for human portraits to protect warm skin tones. Verify skin/face preserved and cyan fully removed."
+      "qa_note": "Human portrait: edge-connected magenta removal only. Do not remove enclosed key-colored pixels, which can erase skin/face regions. Inspect transparent outer background and preserve face."
     },
     {
       "id": "shop_npc_mara_happy",
@@ -2182,18 +2184,20 @@
       "content_scale": 0.94,
       "background_removal": {
         "color": [
-          0,
-          255,
-          255
+          236,
+          19,
+          145
         ],
-        "chroma_tolerance": 0.1,
+        "chroma_tolerance": 0.16,
         "edge_tolerance": 0.22,
         "min_brightness": 35,
+        "auto_color_from_border": true,
+        "auto_chroma_tolerance": 0.16,
         "min_removed_fraction": 0.1,
         "max_residual_edge_fraction": 0.02,
-        "remove_interior_key": true
+        "remove_interior_key": false
       },
-      "qa_note": "Cyan chroma key is intentional for human portraits to protect warm skin tones. Verify skin/face preserved and cyan fully removed."
+      "qa_note": "Human portrait: edge-connected magenta removal only. Do not remove enclosed key-colored pixels, which can erase skin/face regions. Inspect transparent outer background and preserve face."
     },
     {
       "id": "shop_npc_mara_surprised",
@@ -2206,18 +2210,20 @@
       "content_scale": 0.94,
       "background_removal": {
         "color": [
-          0,
-          255,
-          255
+          236,
+          19,
+          145
         ],
-        "chroma_tolerance": 0.1,
+        "chroma_tolerance": 0.16,
         "edge_tolerance": 0.22,
         "min_brightness": 35,
+        "auto_color_from_border": true,
+        "auto_chroma_tolerance": 0.16,
         "min_removed_fraction": 0.1,
         "max_residual_edge_fraction": 0.02,
-        "remove_interior_key": true
+        "remove_interior_key": false
       },
-      "qa_note": "Cyan chroma key is intentional for human portraits to protect warm skin tones. Verify skin/face preserved and cyan fully removed."
+      "qa_note": "Human portrait: edge-connected magenta removal only. Do not remove enclosed key-colored pixels, which can erase skin/face regions. Inspect transparent outer background and preserve face."
     }
   ]
 }
