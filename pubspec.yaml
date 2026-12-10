@@ -58,6 +58,7 @@ flutter:
   generate: true
   assets:
     - assets/data/strains.json
+    - assets/data/course_unlock_map.json
     - assets/content/
     # Only approved runtime assets are bundled. Sprite/audio inventory is still draft or mix-unapproved; see docs/assets/ASSET-STRUCTURE-AUDIT.md.
 

@@ -71,3 +71,5 @@
 
 
 | D-049 | 2026-12-10 | M5.1 Kurs-Content-Vertrag | Kursmodelle liegen im reinen Dart-Core; Markdown-Inhalte werden über einen injizierten Asset-Reader geladen. Front Matter nutzt die festgelegten Felder `id`, `title`, `updatedAt`, `reviewStatus`, `learningGoals` und `sources`. | Kein YAML-/Markdown-Paket im Core oder in Dependencies; der Loader validiert Pflichtfelder, protokolliert EN→DE-Fallback und blockiert unfreigegebene Inhalte im Release. Vollständiges YAML mit komplexen Typen ist bewusst nicht Teil des Content-Vertrags. | fest |
+
+| D-050 | 2026-12-10 | M5.2 Kursfortschritt und Freischaltungen | Bei aktiver Prüfung zählt nur ein bestandener Teiltest; bei deaktivierter Prüfung müssen alle Basisabschnitte gelesen und als verstanden markiert sein. Jede Teil-ID mappt auf genau eine Kategorie. | Freischaltungen sind idempotent und werden nicht durch spätere Einstellungswechsel zurückgenommen. Indoor-Basics-Abschluss schaltet Folgekurse frei; Grow-Modus erst nach Abschlussprüfung oder bei deaktivierter Prüfung nach allen sieben Teilen. | fest |

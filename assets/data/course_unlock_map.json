@@ -1,0 +1,12 @@
+{
+  "courseId": "indoor_basics",
+  "parts": {
+    "part_1": "genetics",
+    "part_2": "substrate_pots",
+    "part_3": "lighting",
+    "part_4": "climate_tent",
+    "part_5": "watering",
+    "part_6": "nutrients",
+    "part_7": "harvest_post_harvest"
+  }
+}

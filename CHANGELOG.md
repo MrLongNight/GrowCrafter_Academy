@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+- [M5] M5.2: Kursfortschritt, Prüfungs-an/aus-Abschlussregeln, idempotente Kategorie-Freischaltung, Folgekurse und Grow-Modus-Freigabe ergänzt.
+
 - [M4] M4.6: Grow-Tagebuch mit maximal zwei Umweltproben pro Simulationsstag, Ereignissen, Spieleraktionen, Phasenbild-Referenzen und 200-KiB-Speicherbudget ergänzt.
 
 - [M4] M4.5: Tod-Auswertung mit Ursache, Umgebungsverlauf der letzten sieben Simulationstage, Top-3-Ursachenfaktoren und passenden Lernlinks ergänzt.
