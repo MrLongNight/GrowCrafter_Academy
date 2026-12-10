@@ -5,7 +5,7 @@ import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/time/clock.dart';
 
 void main() {
-  List<ExamQuestion> partPool() => List.generate(
+  ExamPool partPool() => ExamPool(id: 'part_1', questions: List.generate(
     15,
     (index) => ExamQuestion(
       id: 'q$index',
@@ -19,9 +19,9 @@ void main() {
       sources: const ['source_a', 'source_b'],
       reviewStatus: ContentReviewStatus.approved,
     ),
-  );
+  ));
 
-  List<ExamQuestion> finalPool() => List.generate(
+  ExamPool finalPool() => ExamPool(id: 'indoor_basics_final', questions: List.generate(
     30,
     (index) => ExamQuestion(
       id: 'final_$index',
@@ -35,7 +35,7 @@ void main() {
       sources: const ['source_a', 'source_b'],
       reviewStatus: ContentReviewStatus.approved,
     ),
-  );
+  ));
 
   const finalPartIds = {
     'part_1',
@@ -87,12 +87,12 @@ void main() {
       expect(
         () => engine.startAttempt(
           partId: 'part_1',
-          pool: partPool().take(14).toList(),
+          pool: ExamPool(id: 'small', questions: partPool().questions.take(14).toList()),
           attemptNumber: 1,
         ),
         throwsArgumentError,
       );
-      final mixed = partPool()
+      final mixed = partPool().questions.toList()
         ..[0] = ExamQuestion(
           id: 'other',
           partId: 'part_2',
@@ -108,12 +108,12 @@ void main() {
       expect(
         () => engine.startAttempt(
           partId: 'part_1',
-          pool: mixed,
+          pool: ExamPool(id: 'mixed', questions: mixed),
           attemptNumber: 1,
         ),
         throwsArgumentError,
       );
-      final duplicate = partPool()..[1] = partPool()[0];
+      final duplicate = partPool().questions.toList()..[1] = partPool().questions[0];
       expect(
         () => engine.startAttempt(
           partId: 'part_1',
@@ -122,7 +122,7 @@ void main() {
         ),
         throwsArgumentError,
       );
-      final unapproved = partPool()
+      final unapproved = partPool().questions.toList()
         ..[0] = ExamQuestion(
           id: 'draft',
           partId: 'part_1',
@@ -138,7 +138,7 @@ void main() {
       expect(
         () => engine.startAttempt(
           partId: 'part_1',
-          pool: unapproved,
+          pool: ExamPool(id: 'unapproved', questions: unapproved),
           attemptNumber: 1,
         ),
         throwsStateError,
