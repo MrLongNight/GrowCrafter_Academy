@@ -4,38 +4,31 @@ import 'package:growcrafter_academy/core/sim/harvest/drying_cure.dart';
 void main() {
   group('DryingBatch', () {
     test('reaches dry mass endpoint after the target effective duration', () {
-      final batch = DryingBatch.start(
-        wetWeightGrams: 200,
-        initialQuality: 0.8,
-      ).advance(
-        elapsed: const Duration(days: 10),
-        temperatureCelsius: 20,
-        relativeHumidityPercent: 60,
-      );
+      final batch = DryingBatch.start(wetWeightGrams: 200, initialQuality: 0.8)
+          .advance(
+            elapsed: const Duration(days: 10),
+            temperatureCelsius: 20,
+            relativeHumidityPercent: 60,
+          );
 
       expect(batch.isComplete, isTrue);
       expect(batch.currentWeightGrams, closeTo(44, 0.001));
     });
 
     test('high humidity over several days creates mold risk', () {
-      final batch = DryingBatch.start(
-        wetWeightGrams: 200,
-        initialQuality: 0.8,
-      ).advance(
-        elapsed: const Duration(days: 4),
-        temperatureCelsius: 20,
-        relativeHumidityPercent: 75,
-      );
+      final batch = DryingBatch.start(wetWeightGrams: 200, initialQuality: 0.8)
+          .advance(
+            elapsed: const Duration(days: 4),
+            temperatureCelsius: 20,
+            relativeHumidityPercent: 75,
+          );
 
       expect(batch.moldRisk, isTrue);
       expect(batch.qualityFactor, lessThan(0.8));
     });
 
     test('rejects invalid environment values', () {
-      final batch = DryingBatch.start(
-        wetWeightGrams: 100,
-        initialQuality: 0.8,
-      );
+      final batch = DryingBatch.start(wetWeightGrams: 100, initialQuality: 0.8);
       expect(
         () => batch.advance(
           elapsed: const Duration(days: 1),
@@ -49,14 +42,12 @@ void main() {
 
   group('CuringJar', () {
     test('curing improves quality with diminishing returns', () {
-      final batch = DryingBatch.start(
-        wetWeightGrams: 200,
-        initialQuality: 0.6,
-      ).advance(
-        elapsed: const Duration(days: 10),
-        temperatureCelsius: 20,
-        relativeHumidityPercent: 60,
-      );
+      final batch = DryingBatch.start(wetWeightGrams: 200, initialQuality: 0.6)
+          .advance(
+            elapsed: const Duration(days: 10),
+            temperatureCelsius: 20,
+            relativeHumidityPercent: 60,
+          );
       final jar = CuringJar.fromDryingBatch(batch);
       final short = jar.advance(
         elapsed: const Duration(days: 7),
@@ -73,14 +64,12 @@ void main() {
     });
 
     test('burping lowers estimated jar humidity', () {
-      final batch = DryingBatch.start(
-        wetWeightGrams: 200,
-        initialQuality: 0.8,
-      ).advance(
-        elapsed: const Duration(days: 10),
-        temperatureCelsius: 20,
-        relativeHumidityPercent: 60,
-      );
+      final batch = DryingBatch.start(wetWeightGrams: 200, initialQuality: 0.8)
+          .advance(
+            elapsed: const Duration(days: 10),
+            temperatureCelsius: 20,
+            relativeHumidityPercent: 60,
+          );
       final jar = CuringJar.fromDryingBatch(batch);
       final burped = jar.burpJar();
 
@@ -106,14 +95,8 @@ void main() {
         roomHumidityPercent: 60,
       );
       final chunked = jar
-          .advance(
-            elapsed: const Duration(days: 7),
-            roomHumidityPercent: 60,
-          )
-          .advance(
-            elapsed: const Duration(days: 21),
-            roomHumidityPercent: 60,
-          );
+          .advance(elapsed: const Duration(days: 7), roomHumidityPercent: 60)
+          .advance(elapsed: const Duration(days: 21), roomHumidityPercent: 60);
 
       expect(chunked.elapsedSeconds, whole.elapsedSeconds);
       expect(chunked.qualityFactor, closeTo(whole.qualityFactor, 1e-12));
