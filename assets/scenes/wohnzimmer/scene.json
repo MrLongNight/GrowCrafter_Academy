@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "wohnzimmer",
+  "status": "assessment_required",
+  "background": {
+    "strategy": "undecided",
+    "base": "background/base.png",
+    "designNotes": "",
+    "cutouts": [],
+    "behindLayers": []
+  },
+  "animations": {
+    "ambient": [],
+    "triggered": []
+  },
+  "sourceCandidates": [
+    "living_room_day_bg",
+    "living_room_dusk_bg",
+    "living_room_night_bg"
+  ],
+  "sourceArchive": "source/",
+  "qaDirectory": "qa/"
+}
