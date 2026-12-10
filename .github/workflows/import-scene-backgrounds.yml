@@ -71,7 +71,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/source/scenes/ assets/backgrounds/scenes/ assets/animations/scenes/ assets/scene-import-report.json
+          git add assets/source/scenes/ assets/backgrounds/scenes/ assets/animations/scenes/ assets/scenes/ assets/scene-import-report.json
           if git diff --cached --quiet; then echo "No scene asset changes."; exit 0; fi
           git commit -m "Import scene backgrounds and ambient animations [skip ci]"
           original_head="$(git rev-parse HEAD)"
