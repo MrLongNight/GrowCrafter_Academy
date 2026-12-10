@@ -58,6 +58,8 @@ Samples remain audition-only. Promote a sample to `sfx/` or `scene-audio/` only 
 
 ## Source and QA
 
+The broader source comparison and acquisition notes are maintained in [SOURCE-RESEARCH.md](SOURCE-RESEARCH.md); it is documentation only, not a folder of imported audio.
+
 PixelArtVFX and Uncommon Ear/Freesound runtime candidates are CC0 1.0; source evidence and original license files are retained. Kenney and OpenGameArt samples are CC0 as documented by their source pages and preserved license files. Technical metadata has previously been checked with ffprobe; listening/mix approval is still outstanding.
 
 ## HookSounds research candidates (not imported)
