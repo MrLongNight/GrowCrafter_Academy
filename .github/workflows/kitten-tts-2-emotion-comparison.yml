@@ -31,6 +31,14 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Cache Hugging Face model files
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface/hub
+          key: ${{ runner.os }}-kitten-tts-2-emb4-default-v1
+          restore-keys: |
+            ${{ runner.os }}-kitten-tts-2-
+
       - name: Install audio dependencies
         run: |
           sudo apt-get update
@@ -42,7 +50,15 @@ jobs:
         run: python -m unittest discover -s tools/audio -p "test_kitten_tts2_emotion_comparison.py" -v
 
       - name: Generate WAV and OGG emotion audition samples
-        run: python tools/audio/generate_kitten_tts2_emotion_comparison.py
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          if [ -n "${HF_TOKEN:-}" ]; then
+            echo "Hugging Face authentication: configured"
+          else
+            echo "::warning::HF_TOKEN repository secret is missing; using anonymous Hugging Face Hub access."
+          fi
+          python tools/audio/generate_kitten_tts2_emotion_comparison.py
 
       - name: Commit temporary OGG audition samples
         run: |
