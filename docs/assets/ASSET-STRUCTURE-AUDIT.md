@@ -21,16 +21,16 @@ Geprüft: vollständiger Git-Tree von `main` (rekursiv), Audio-Inventar, Lizenzp
 
 | Pfad | Zweck | Build-Regel |
 |---|---|---|
-| `assets/sprites/` | freigestellte finale Laufzeitgrafiken | einbinden |
-| `assets/ui/` | UI-Icons und UI-Grafiken | einbinden |
+| `assets/sprites/` | verarbeitete Sprite-Ausgaben; Manifeststatus derzeit draft | erst nach Freigabe einbinden |
+| `assets/ui/` | UI-Icons und UI-Grafiken; Manifeststatus derzeit draft | erst nach Freigabe einbinden |
 | `assets/source/` | generierte Master-Sheets, unbearbeitete Quellen und Referenzen | nicht einbinden |
 | `assets/draft/` | verworfene, alte oder nicht freigegebene Entwürfe | nicht einbinden |
 | `assets/backgrounds/` | finale Szenenhintergründe | derzeit leer; erst nach Freigabe einbinden |
 | `assets/animations/` | echte Frame-Sequenzen bzw. Animationsquellen | derzeit leer; erst nach Import einbinden |
 | `assets/atlases/` | erzeugte Texture Atlases | derzeit leer; erst nach Generierung einbinden |
-| `assets/audio/sfx/` | einzelne Interaktions- und Gameplay-SFX | einbinden; Hör-/Mixfreigabe bleibt eigener Status |
+| `assets/audio/sfx/` | einzelne Interaktions- und Gameplay-SFX | erst nach Hör-/Mixfreigabe einbinden |
 | `assets/audio/scene-audio/` | leise Ambience-Beds und Geräte-State-Loops | derzeit absichtlich leer |
-| `assets/audio/music/` | Musiktracks und separat abgelegte Musikkandidaten | nur freigegebene Runtime-Dateien einbinden |
+| `assets/audio/music/` | Musiktracks und separat abgelegte Musikkandidaten | nur freigegebene Runtime-Dateien einbinden; aktuell keine Audiofreigabe dokumentiert |
 | `assets/audio/samples/` | Alternativen und Vergleichs-Samples | nicht einbinden |
 | `assets/audio/SOURCE-RESEARCH.md` | Quellenrecherche und Beschaffungsnotizen, keine Audiodateien | Dokumentation |
 | `assets/content/de/`, `assets/content/en/` | späteres lokales Spiel-/Kurscontent-JSON | derzeit Platzhalter; bestehende UI-Lokalisierung liegt in `lib/l10n/` |
