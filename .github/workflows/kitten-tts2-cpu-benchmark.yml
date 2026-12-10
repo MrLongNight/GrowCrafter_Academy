@@ -1,4 +1,4 @@
-name: Kitten TTS 2 CPU benchmark (10 samples)
+name: Kitten TTS 2 German decoder and emotion comparison
 on:
   push:
     paths:
@@ -9,11 +9,11 @@ on:
   workflow_dispatch:
     inputs:
       voice:
-        description: Single voice
+        description: German reference voice
         required: true
-        default: Bella
+        default: German
         type: choice
-        options: [Bella, Bruno]
+        options: [German, GermanKneipe, GermanProfessor, GermanTrainAnnouncement]
       threads:
         description: CPU threads (public ubuntu-latest has 4 vCPU)
         required: true
@@ -22,16 +22,32 @@ on:
         options: ["1", "2", "4"]
 permissions:
   contents: write
+  actions: read
 concurrency:
-  group: kitten-tts2-cpu-benchmark
+  group: kitten-tts2-german-comparison
   cancel-in-progress: false
 jobs:
   benchmark:
+    name: ${{ matrix.decoder }} / ${{ matrix.preset }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - decoder: default
+            preset: stable
+          - decoder: default
+            preset: expressive
+          - decoder: student_w4
+            preset: expressive
+          - decoder: student_w8
+            preset: expressive
     env:
-      KITTEN_VOICE: ${{ inputs.voice || 'Bella' }}
+      KITTEN_VOICE: ${{ inputs.voice || 'German' }}
       KITTEN_THREADS: ${{ inputs.threads || '4' }}
+      KITTEN_DECODER: ${{ matrix.decoder }}
+      KITTEN_PRESET: ${{ matrix.preset }}
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
     steps:
       - uses: actions/checkout@v4
@@ -44,47 +60,84 @@ jobs:
           echo "Logical CPUs: $(nproc)"
           free -h
           df -h "$GITHUB_WORKSPACE"
-      - name: Cache Kitten model files
+      - name: Cache Kitten model and decoder assets
+        id: model-cache
         uses: actions/cache@v4
         with:
-          path: ~/.cache/huggingface/hub
-          key: ${{ runner.os }}-kitten-tts2-cpp-student-w4-v1
+          path: ~/.cache/kitten-tts
+          key: ${{ runner.os }}-kitten-tts2-german-${{ matrix.decoder }}-v2
       - name: Install native CPU inference bindings
         run: |
+          START=$SECONDS
           python -m pip install --upgrade pip
           python -m pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cpu
-          python -m pip install kitten_tts_cpp
+          python -m pip install kitten_tts_cpp soundfile
+          echo "PIP_INSTALL_SECONDS=$((SECONDS-START))"
       - name: Verify native runtime dependencies
         run: |
           python - <<'PY'
-          import certifi, soundfile, torch
+          import soundfile, torch
           from kitten_tts_cpp import KittenTTS
-          print(f"torch={torch.__version__}; soundfile={soundfile.__version__}; certifi={certifi.__version__}")
+          print(f"torch={torch.__version__}; soundfile={soundfile.__version__}")
           print(f"KittenTTS import OK: {callable(KittenTTS)}")
-          print(f"HF_TOKEN configured: {bool(__import__('os').environ.get('HF_TOKEN'))}")
           PY
       - name: Validate benchmark definition
         run: python tools/audio/test_kitten_tts2_cpu_benchmark.py -v
-      - name: Generate ten individual WAV samples
+      - name: Generate ten German samples
+        env:
+          KITTEN_CACHE_HIT: ${{ steps.model-cache.outputs.cache-hit || 'false' }}
         run: python tools/audio/benchmark_kitten_tts2_cpu.py
-      - name: Publish WAV samples into repository
-        run: |
-          DEST="assets/audio/samples/voices/kitten_tts2_cpu_benchmark"
-          mkdir -p "$DEST"
-          cp artifacts/kitten-tts2-cpu-benchmark/*.wav "$DEST/"
-          cp artifacts/kitten-tts2-cpu-benchmark/report.json "$DEST/"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "$DEST"
-          if git diff --cached --quiet; then
-            echo "No sample changes to commit."
-          else
-            git commit -m "Add Kitten TTS 2 CPU benchmark voice samples"
-            git push
-          fi
       - uses: actions/upload-artifact@v4
         with:
-          name: kitten-tts2-cpu-benchmark-${{ inputs.voice || 'Bella' }}-${{ inputs.threads || '4' }}-threads
-          path: artifacts/kitten-tts2-cpu-benchmark/
+          name: kitten-tts2-german-${{ matrix.decoder }}-${{ matrix.preset }}
+          path: artifacts/kitten-tts2-german-comparison/
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 30
+
+  publish:
+    name: Publish comparison results to main
+    needs: benchmark
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: kitten-tts2-german-*
+          path: artifacts/kitten-tts2-german-comparison
+          merge-multiple: true
+      - name: Verify all variants before publishing
+        run: |
+          find artifacts/kitten-tts2-german-comparison -name report.json -print
+          test "$(find artifacts/kitten-tts2-german-comparison -name report.json | wc -l)" -eq 4
+          test "$(find artifacts/kitten-tts2-german-comparison -name '*.wav' | wc -l)" -eq 40
+      - name: Commit and push with retry against latest main
+        run: |
+          set -euo pipefail
+          DEST="assets/audio/samples/voices/kitten_tts2_german_decoder_comparison"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git checkout -B publish origin/main
+            mkdir -p "$DEST"
+            cp -R artifacts/kitten-tts2-german-comparison/. "$DEST/"
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add "$DEST"
+            if git diff --cached --quiet; then
+              echo "No sample changes to commit."
+              exit 0
+            fi
+            git commit -m "Add German Kitten TTS 2 decoder comparison samples"
+            if git push origin HEAD:main; then
+              echo "Published all German samples."
+              exit 0
+            fi
+            echo "Push attempt $attempt failed; retrying from latest main."
+          done
+          echo "Could not publish after three attempts." >&2
+          exit 1

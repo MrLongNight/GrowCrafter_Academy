@@ -1,50 +1,121 @@
 #!/usr/bin/env python3
-"""Ten-sample, one-voice Kitten TTS 2 native CPU benchmark."""
-import json, os, platform, sys, time
+"""German Kitten TTS 2 native CPU decoder/emotion comparison."""
+import json
+import os
+import platform
+import sys
+import time
 from pathlib import Path
 
-# Direct script execution sets sys.path to tools/audio, not the repository root.
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+import soundfile as sf
 from kitten_tts_cpp import KittenTTS
 from tools.audio.kitten_tts2_config import benchmark_settings
 
 MODEL = "KittenML/kitten-tts-2"
-VOICE, THREADS = benchmark_settings(os.environ)
-DECODER = "student_w4"
-PRESET = "stable"
-OUT = Path("artifacts/kitten-tts2-cpu-benchmark")
+VOICE, THREADS, DECODER, PRESET = benchmark_settings(os.environ)
+VARIANT = f"{DECODER}_{PRESET}"
+OUT = Path("artifacts/kitten-tts2-german-comparison") / VARIANT
+
+# Same text set for every decoder/preset combination; deliberately distinct
+# speech acts make emotional differences easier to hear and compare.
 SAMPLES = [
-("01_neutral", "The greenhouse is ready. Let us check the plants and review today's progress."),
-("02_joyful", "[joyful] We did it! The first seedlings are finally showing their leaves."),
-("03_excited", "[excited] Look at that growth! This is an excellent result."),
-("04_sad", "[sad] Unfortunately, the young plant did not survive the cold night."),
-("05_angry", "[angry] Stop watering it so much. The roots need air, not another flood."),
-("06_contemplative", "[contemplative] Perhaps we should adjust the light schedule before changing the nutrients."),
-("07_tender", "[tender] Take your time. Healthy growth is built one careful step at a time."),
-("08_nervous", "[nervous] I am not sure this temperature is safe for the seedlings."),
-("09_stern", "[stern] Keep the equipment clean and record every change in the grow log."),
-("10_surprised", "[surprised] Wait, that new leaf appeared overnight!"),
+    ("01_neutral", "Willkommen zurück. Die Anlage ist bereit. Ich zeige dir jetzt die wichtigsten Funktionen."),
+    ("02_joyful", "[joyful] Das hat tatsächlich geklappt! Alles funktioniert, und wir können endlich loslegen! <laugh>"),
+    ("03_excited", "[excited] Unglaublich! Schau dir dieses Ergebnis an! Genau darauf haben wir gewartet!"),
+    ("04_sad", "[sad] Das ist wirklich schade. Trotz aller Mühe haben wir dieses Mal unser Ziel nicht erreicht. <sigh>"),
+    ("05_angry", "[angry] Jetzt reicht es! Hör endlich auf, alle Warnungen zu ignorieren!"),
+    ("06_contemplative", "[contemplative] Vielleicht sollten wir erst die Ursache verstehen, bevor wir etwas verändern."),
+    ("07_tender", "[tender] Keine Sorge. Wir nehmen uns Zeit und gehen alles Schritt für Schritt gemeinsam durch."),
+    ("08_nervous", "[nervous] Ähm ... bist du sicher, dass wir das wirklich schon starten sollten?"),
+    ("09_stern", "[stern] Stopp. Bevor du weitermachst, prüfe alle Einstellungen und bestätige jeden einzelnen Schritt."),
+    ("10_surprised", "[surprised] Was? Das ist ja völlig unerwartet! Damit hätte ich wirklich nicht gerechnet! <gasp>"),
 ]
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    print(f"MODEL={MODEL} VOICE={VOICE} WEIGHTS=GGUF TQ2_1 lossless DECODER={DECODER} PRESET={PRESET} THREADS={THREADS}", flush=True)
+    print(
+        f"MODEL={MODEL} VOICE={VOICE} DECODER={DECODER} PRESET={PRESET} "
+        f"THREADS={THREADS} CACHE_HIT={os.environ.get('KITTEN_CACHE_HIT', 'unknown')}",
+        flush=True,
+    )
     print(f"RUNNER={platform.platform()} CPU={platform.processor()} LOGICAL_CPUS={os.cpu_count()}", flush=True)
-    t0=time.perf_counter()
-    model=KittenTTS(MODEL, decoder=DECODER, threads=THREADS, hf_token=os.environ.get("HF_TOKEN") or None)
-    load=time.perf_counter()-t0
-    print(f"MODEL_LOAD_SECONDS={load:.3f}", flush=True)
-    rows=[]
-    for i,(label,text) in enumerate(SAMPLES,1):
-        path=OUT / f"{i:02d}_{VOICE.lower()}_{label}.wav"
-        t=time.perf_counter()
-        model.generate_to_file(text,str(path),voice=VOICE,preset=PRESET)
-        elapsed=time.perf_counter()-t
-        if not path.is_file() or path.stat().st_size==0: raise RuntimeError(f"Missing/empty output: {path}")
-        row={"index":i,"voice":VOICE,"sample":label,"preset":PRESET,"decoder":DECODER,"threads":THREADS,"generation_seconds":round(elapsed,3),"file":path.as_posix(),"bytes":path.stat().st_size,"text":text}
+
+    started = time.perf_counter()
+    model = KittenTTS(
+        MODEL,
+        decoder=DECODER,
+        threads=THREADS,
+        hf_token=os.environ.get("HF_TOKEN") or None,
+    )
+    model_load_seconds = time.perf_counter() - started
+    print(f"MODEL_INIT_SECONDS={model_load_seconds:.3f}", flush=True)
+
+    rows = []
+    for index, (label, text) in enumerate(SAMPLES, 1):
+        path = OUT / f"{index:02d}_{VOICE.lower()}_{label}.wav"
+        sample_started = time.perf_counter()
+        model.generate_to_file(text, str(path), voice=VOICE, preset=PRESET)
+        elapsed = time.perf_counter() - sample_started
+        if not path.is_file() or path.stat().st_size == 0:
+            raise RuntimeError(f"Missing/empty output: {path}")
+
+        info = sf.info(str(path))
+        row = {
+            "index": index,
+            "voice": VOICE,
+            "sample": label,
+            "preset": PRESET,
+            "decoder": DECODER,
+            "threads": THREADS,
+            "generation_seconds": round(elapsed, 3),
+            "audio_seconds": round(info.duration, 3),
+            "sample_rate": info.samplerate,
+            "channels": info.channels,
+            "subtype": info.subtype,
+            "bytes": path.stat().st_size,
+            "file": path.as_posix(),
+            "text": text,
+            "engine_report": getattr(model, "last_report", None),
+        }
         rows.append(row)
-        print(f"[{i}/10] {label}: {elapsed:.3f}s -> {path}",flush=True)
-        if getattr(model,"last_report",None): print(f"ENGINE_REPORT={model.last_report}",flush=True)
-    report={"model":MODEL,"runtime":"kitten_tts_cpp native CPU / GGML","weights":"TQ2_1 GGUF lossless ternary packing","decoder":DECODER,"voice":VOICE,"preset":PRESET,"threads":THREADS,"runner":{"platform":platform.platform(),"processor":platform.processor(),"logical_cpus":os.cpu_count()},"model_load_seconds":round(load,3),"generation_total_seconds":round(sum(x["generation_seconds"] for x in rows),3),"samples":rows}
-    (OUT/"report.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
-    print(f"TOTAL_GENERATION_SECONDS={report['generation_total_seconds']:.3f}; SAMPLES=10",flush=True)
-if __name__=="__main__": main()
+        print(
+            f"[{index}/10] {label}: {elapsed:.3f}s; audio={info.duration:.3f}s; "
+            f"{info.subtype}/{info.samplerate}Hz -> {path}",
+            flush=True,
+        )
+        if row["engine_report"]:
+            print(f"ENGINE_REPORT={row['engine_report']}", flush=True)
+
+    report = {
+        "model": MODEL,
+        "runtime": "kitten_tts_cpp native CPU / GGML",
+        "voice": VOICE,
+        "language": "de",
+        "decoder": DECODER,
+        "preset": PRESET,
+        "threads": THREADS,
+        "cache_hit": os.environ.get("KITTEN_CACHE_HIT", "unknown"),
+        "runner": {
+            "platform": platform.platform(),
+            "processor": platform.processor(),
+            "logical_cpus": os.cpu_count(),
+        },
+        "model_init_seconds": round(model_load_seconds, 3),
+        "model_init_includes_download_if_cache_miss": True,
+        "generation_total_seconds": round(sum(row["generation_seconds"] for row in rows), 3),
+        "audio_total_seconds": round(sum(row["audio_seconds"] for row in rows), 3),
+        "total_bytes": sum(row["bytes"] for row in rows),
+        "samples": rows,
+    }
+    (OUT / "report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(
+        f"TOTAL_GENERATION_SECONDS={report['generation_total_seconds']:.3f}; "
+        f"AUDIO_SECONDS={report['audio_total_seconds']:.3f}; SAMPLES={len(rows)}",
+        flush=True,
+    )
+
+
+if __name__ == "__main__":
+    main()
