@@ -1,394 +1,108 @@
-# MVP-Implementierungsplan
-
-Stand 10.12.2026 · Phasen M0–M11 · jeder Task ist ein fertiger Prompt für den Coding-Agent.
-
-**Umsetzungsstand auf `main` (10.12.2026):** M0–M3 sind implementiert; die finale M3-Freigabe bleibt an den aktuellen Balancing-Report und die abgeschlossenen Backup/Restore-Tests gebunden. **M4.1–M4.6 sind implementiert:** Ernteberechnung, Trocknung/Curing, Qualitätsreport, CanG-Besitz/Überschussentsorgung, deterministischer Todesbericht und Grow-Tagebuch. Todesbericht und Tagebuch sind Core-Modelle; UI-/GameState-Lifecycle-Anbindung bleibt M8.7–M8.9. **M5.1 ist implementiert:** Kurs-Domänenmodelle, Katalogvalidator, Markdown-Front-Matter-Loader, DE-Fallback für fehlendes EN und Release-Gate für ausschließlich freigegebene Inhalte; die zugehörigen GitHub-Actions müssen noch grün nachweisen. M5.2 ist implementiert; M5.3 und M5.5 sind implementiert; M5.4 UI-Hinweis und M6 (sieben Lernteile und Fragenpools) sind offen. M7 (Wirtschaft/Shop) fehlt. **M8 ist nur ein Gerüst:** Home- und Einstellungs-Screen existieren, der Home-Screen zeigt aber aktuell nur einen Platzhalter; Kursreader, Prüfung, Shop und Pflanzenmanagement fehlen. **M9–M11 sind offen:** `lib/game/` enthält noch keine Flame-Szene; Integrationstests, Debug-/Backup-UI, Performance- und Beta-Abnahme fehlen. Verbindliches Ziel bleibt Landscape 1920×1080 (16:9). Asset- und CI-Zahlen werden erst nach einem vollständigen aktuellen Audit als Freigabewerte dokumentiert.
-
-## So benutzt du diese Datei
-
-1. Reihenfolge einhalten (Abhängigkeiten stehen bei jeder Phase).
-2. Prompt-Text eines Tasks 1:1 an den Agent geben. **Zusätzlich gilt immer**: Pflichtlektüre aus `agents.md` §2, Goldene Regeln, Definition of Done (agents.md §9) und der verbindliche Git-Workflow aus `agents.md` §2.1: ausschließlich direkt auf `main` arbeiten, committen und pushen; keine Branches und keine Pull Requests.
-3. Automatisierte Tests und Builds laufen ausschließlich über GitHub Actions. Der manuelle Phasen-Check erfolgt mit dem von GitHub Actions erzeugten APK-Artefakt auf einem Android-Testgerät; lokale Flutter-/Dart-/Android-SDK-Kommandos sind nicht vorgesehen.
-4. Bei Rückfragen des Agents: Antwort in `DECISIONS.md` festhalten lassen.
-
-**MVP-Ziel:** Indoor-Basics-Kurs (7 Teile + Abschlussprüfung) abschließbar, ein vollständiger Grow (Keimung bis Curing) durchspielbar, Überschuss legal entsorgbar, Speichern/Laden/Offline funktioniert.
-
+---
+id: seeds_genetics
+title: Samen, Genetik und Sortenmerkmale
+updatedAt: 2026-12-10
+reviewStatus: needsReview
+learningGoals:
+  - "Du kannst die wichtigsten Bestandteile eines Samens und ihre Aufgaben benennen."
+  - "Du kannst Keimfähigkeit, Keimruhe und Keimkraft voneinander unterscheiden."
+  - "Du kannst Genotyp, Phänotyp und Umwelteinfluss erklären."
+  - "Du kannst beschreiben, warum Sortenmerkmale nicht in jeder Umgebung gleich ausgeprägt sind."
+sources:
+  - https://www.rhs.org.uk/propagation/how-to-sow-seeds-indoors
+  - https://content.ces.ncsu.edu/seed-and-seed-quality
+  - https://www.open.edu/openlearncreate/mod/book/view.php?chapterid=30791&id=199924
+  - https://open.lib.umn.edu/horticulture/open/download?type=pdf#page=471
+  - https://www.gesetze-im-internet.de/kcang/__4.html
+  - https://www.gesetze-im-internet.de/kcang/__9.html
 ---
 
-## Phase M0 – Projekt-Setup und Leitplanken
+# Basiswissen
 
-### M0.1 Flutter-Projekt und Ordnerstruktur
-**Prompt:** Lege ein neues Flutter-Projekt (Android-first, Arbeitstitel „GrowCrafter Academy“, Android-Package `com.mrlongnight.growcrafteracademy`) an. Erzeuge die Ordnerstruktur aus agents.md §6 (`lib/core|data|game|ui|app|l10n`, `assets/images|content|data|audio`, `test/` gespiegelt, `tool/`, `docs/`). Füge in `pubspec.yaml` nur `flutter_riverpod`, `flame`, `logging`, `path_provider`, `meta`, `collection` hinzu und begründe jede Dependency in `DECISIONS.md`. Setze Android `minSdk`/`targetSdk` gemäß aktuellen Google-Play-Anforderungen (prüfen!) und hinterlege die Begründung. App im Querformat (Landscape), Referenz-Canvas 1920×1080 gemäß D-023. Starte mit einem leeren Home-Screen.
-**Fertig wenn:** GitHub Actions bauen das APK und führen `flutter analyze` sowie `flutter test` erfolgreich aus; das APK-Artefakt startet auf einem Android-Testgerät oder Emulator. DECISIONS.md enthält D-001 (Stack) und D-002 (Android-Package festgelegt).
+## Warum Samen mehr sind als ein Startpunkt
 
-### M0.2 Lints, Formatierung, CI
-**Prompt:** Aktiviere `very_good_analysis` (oder `flutter_lints` + strenge Zusatzregeln, begründen). Richte GitHub Actions ein: `dart format --set-exit-if-changed`, `flutter analyze`, `flutter test --coverage`, Coverage-Gate für `lib/core/` ≥ 90 %, `dart run tool/check.dart`. Füge `CHANGELOG.md` und eine Task-Checkliste für direkte Commits auf `main` hinzu. Es werden keine PR-Templates oder PR-Workflows verwendet.
-**Fertig wenn:** GitHub Actions laufen nach einem direkten Commit auf `main` grün; ein absichtlich schlecht formatierter Commit lässt CI rot werden.
+Ein Samen ist eine eigenständige Fortpflanzungseinheit. Er enthält einen jungen Pflanzenembryo, gespeicherte Reserven und eine schützende Hülle. Aus diesen Bestandteilen entsteht unter passenden Bedingungen eine neue Pflanze. Für die Spielsimulation ist wichtig: Ein Samen ist kein fertiges Abbild einer ausgewachsenen Pflanze. Er bringt eine genetische Ausgangslage mit, während die spätere Entwicklung zusätzlich von Umwelt und Pflegebedingungen beeinflusst wird.
 
-### M0.3 Guardrail-Skript `tool/check.dart`
-**Prompt:** Schreibe `tool/check.dart` (Dart-CLI), das fehlschlägt bei: (1) Imports von `flutter`, `flame`, `dart:ui`, `dart:io` in `lib/core/`; (2) Bezeichnern/Dateinamen/Asset-IDs mit Wörtern aus der Verbotsliste (COMPLIANCE.md §5, Liste in `tool/forbidden_words.txt`); (3) hartkodierten, sichtbaren Strings in `lib/ui/` und `lib/game/` (Heuristik: Text-Widgets mit String-Literal; Ausnahmen per `// l10n-ignore: Grund`); (4) fehlenden Keys zwischen `app_de.arb` und `app_en.arb`; (5) Assets, die nicht dem Schema `szene_objekt_variante.png` entsprechen; (6) `Random()` in `lib/core/`. Schreibe Tests mit Negativbeispielen in `test/tool/`.
-**Fertig wenn:** Skript erkennt je einen absichtlich eingebauten Verstoß pro Regel, läuft in CI.
+Die Samenschale schützt den inneren Aufbau vor mechanischen Einflüssen und kann den Wasser- und Gasaustausch beeinflussen. Im Inneren liegt der Embryo mit den Anlagen für Wurzel und Spross. Je nach Pflanzenart sind Nährstoffreserven im Endosperm oder in den Keimblättern gespeichert. Diese Reserven versorgen den Embryo in der frühen Entwicklung, bevor die junge Pflanze ausreichend eigene Photosynthese betreiben kann.
 
-### M0.4 l10n-Gerüst DE/EN
-**Prompt:** Richte `gen_l10n` mit `app_de.arb` und `app_en.arb` ein (Default Deutsch, Sprachwahl in den Einstellungen, folgt sonst Systemsprache). Lege Namenskonvention für Keys fest (`feature_screen_element`), dokumentiere sie in DECISIONS.md. Ein Beispiel-Screen nutzt Plural und Platzhalter. Core-Texte laufen über `GameEvent`-Keys (kommt in M1.6).
-**Fertig wenn:** Sprachwechsel zur Laufzeit funktioniert, Check M0.3 meldet Key-Parität.
+## Was bei der Keimung geschieht
 
-### M0.5 Logging-Gerüst
-**Prompt:** Definiere in `lib/core/services/` das Interface `AppLogger` (debug/info/warning/error, Tag, optional Error+StackTrace). Implementiere in `lib/data/logging/` eine Version auf Basis `logging` mit Ringpuffer (2000 Einträge), Dateirotation (3 × 1 MB, in `getApplicationSupportDirectory()`), Release-Level `info`, Debug-Level `debug`, Redaction-Hook (keine personenbezogenen Daten). Registriere globale Fehler-Handler (`FlutterError.onError`, `PlatformDispatcher.onError`). Methode `exportLogFile()` liefert eine Datei für das Share-Sheet (UI kommt in M8.10).
-**Fertig wenn:** Tests für Rotation/Ringpuffer, ein erzwungener Fehler landet im Log.
+Die Keimung beginnt häufig mit der Wasseraufnahme. Der Samen quillt, Stoffwechselprozesse werden aktiviert und gespeicherte Reserven werden mobilisiert. Danach tritt meist zuerst die Keimwurzel, die Radicula, aus der Samenschale aus. Sie verankert den Keimling und ermöglicht die weitere Wasser- und Nährstoffaufnahme. Der Spross entwickelt sich anschließend in Richtung der für die jeweilige Art passenden Wachstumsbedingungen.
 
-### M0.6 DECISIONS.md und Docs
-**Prompt:** Erzeuge `DECISIONS.md` (Format aus agents.md §7), `docs/legal_status.md` (Stand-Datum, Änderungsprotokoll, leere Tabelle „CanG-Regeländerungen“), `docs/licenses.md`, `docs/content_review/README.md` (Review-Prozess aus M6.1). Trage die TBD-Defaults aus agents.md §11 ein.
-**Fertig wenn:** Alle Dateien vorhanden und verlinkt.
+Wasser allein genügt nicht. Für die Keimung müssen außerdem Temperatur und Sauerstoffversorgung in einem geeigneten Bereich liegen. Zu wenig Wasser kann die Aktivierung verhindern; dauerhaft gesättigtes Substrat kann den Luftaustausch einschränken. Auch der Lichtbedarf ist artspezifisch: Manche Samen keimen besser bei Licht, andere benötigen Dunkelheit oder reagieren kaum darauf. Deshalb sind pauschale Aussagen wie „alle Samen brauchen Licht“ oder „mehr Wasser beschleunigt immer die Keimung“ fachlich falsch. Die [Royal Horticultural Society](https://www.rhs.org.uk/propagation/how-to-sow-seeds-indoors) beschreibt Wasseraufnahme, Wurzel- und Sprossentwicklung sowie die Bedeutung artspezifischer Aussaatbedingungen.
 
-**Phasen-Check M0:** GitHub Actions: Quality Checks und APK-Build grün → APK-Artefakt auf Android-Testgerät installieren und starten → Guardrail-Negativtest schlägt in CI erwartungsgemäß fehl.
+## Keimfähigkeit, Keimruhe und Keimkraft
 
----
+Drei Begriffe werden häufig verwechselt:
 
-## Phase M1 – Core-Fundament (Zeitquelle, Zufall, Spielstand)
+- **Keimfähigkeit** beschreibt, ob ein Samen unter geeigneten Bedingungen überhaupt keimen kann.
+- **Keimruhe** bedeutet, dass ein lebender, grundsätzlich keimfähiger Samen vorübergehend nicht keimt, obwohl einzelne Umweltbedingungen passend erscheinen. Dafür können innere Hemmungen oder Eigenschaften der Samenschale verantwortlich sein.
+- **Keimkraft** beschreibt, wie schnell und gleichmäßig eine Saatgutpartie unter unterschiedlichen Bedingungen kräftige Keimlinge hervorbringt.
 
-### M1.1 Zeit-Abstraktionen
-**Prompt:** Implementiere in `lib/core/time/`: `abstract interface class Clock { DateTime nowUtc(); }`, `SystemClock`, `FakeClock` (für Tests, manuell vorstellbar). Hilfsfunktion `LocalTimeView` zum Umrechnen von UTC in lokale Zeit (Zeitzonen-Offset wird injiziert, nicht `DateTime.toLocal()` im Core, damit Tests deterministisch bleiben). Konstante `kSimStep = Duration(minutes: 1)`.
-**Fertig wenn:** Tests für DST-Übergänge (Offset-Wechsel) und Zeit-zurück-Fall.
+Ein nicht gekeimter Samen ist deshalb nicht automatisch tot. Er kann ungeeignet gelagert worden sein, beschädigt sein oder sich in einer Keimruhe befinden. Umgekehrt beweist ein äußerlich intakter Samen keine hohe Keimfähigkeit. Die Fachinformation von [NC State Extension](https://content.ces.ncsu.edu/seed-and-seed-quality) unterscheidet Keimfähigkeit und Keimkraft und erläutert, wie Alter, Reife, Beschädigung und Lagerung die Saatgutqualität beeinflussen.
 
-### M1.2 SeededRng
-**Prompt:** Implementiere `SeededRng` (PCG32 oder xorshift128+) mit `nextDouble()`, `nextInt(max)`, `chance(p)`, `gaussian()`, `fork(label)` für unabhängige Teil-Streams. Zustand serialisierbar (`toJson/fromJson`). Dokumentiere, dass alle Zufälle im Core nur darüber laufen.
-**Fertig wenn:** Gleicher Seed = gleiche Folge; Zustand nach Serialisierung setzt Folge fort; Verteilungstest (Mittelwert/Varianz).
+## Genotyp und Phänotyp
 
-### M1.3 Spielstand-Modell, JSON, Migrationen
-**Prompt:** Definiere immutable `GameState` in `lib/core/state/` mit: `schemaVersion`, `createdAtUtc`, `lastSeenUtc`, `rng`, `settings` (Sprache, Prüfung an/aus, Zeitfaktor-Präferenz, Erinnerungsintervall), `player` (Aussehen, Job), `wallet` (Coins), `inventory`, `unlocks` (Kursfortschritt, Kategorien), `room` (Zelt, Equipment, Pflanzen-Slots max. 3), `plants`, `harvests` (Lager inkl. Trockengewicht), `journal`, `progress` (XP-Felder vorbereitet, leer). Handgeschriebenes `toJson/fromJson` (kein Codegen). Baue `Migrator` mit Versionskette `v1→v2…` und Beispielmigration. Dokumentiere Schema in `docs/save_schema.md`.
-**Fertig wenn:** Roundtrip-Test, Migrationstest mit eingefrorener v1-JSON-Datei, unbekannte Felder werden toleriert, zu neue Version wird sauber abgelehnt.
+Der **Genotyp** bezeichnet die genetische Ausstattung eines Organismus. Der **Phänotyp** umfasst die beobachtbaren Merkmale, etwa Wuchsform, Blattgestalt oder Blütenfarbe. Der Phänotyp entsteht nicht allein aus dem Genotyp: Umweltbedingungen und ihre Wechselwirkung mit der genetischen Ausstattung beeinflussen, welche Merkmale wie stark ausgeprägt werden. Zwei Pflanzen mit ähnlicher genetischer Grundlage können sich daher sichtbar unterscheiden, wenn sie unter verschiedenen Bedingungen wachsen.
 
-### M1.4 SaveRepository (atomar, mit .bak)
-**Prompt:** In `lib/data/save/`: `SaveRepository` mit `load()`, `save(GameState)`, `exportToFile()`, `importFromFile()`. Atomares Schreiben (Temp → flush → rename), `.bak` des vorherigen Stands, Korruptionserkennung (Parse-Fehler/Prüfsumme) mit Fallback auf `.bak` und Ereignis `GameEvent.saveRecovered`. Speichern debounced (60 s im Vordergrund), sofort bei App-Pause und wichtigen Ereignissen (über Interface `SaveTrigger`).
-**Fertig wenn:** Tests mit simuliertem Abbruch mitten im Schreiben (Datei bleibt lesbar), Korruptionsfall, Import ungültiger Datei zeigt Fehler statt Absturz.
+Eine Sorte oder Linie beschreibt eine definierte Auswahl beziehungsweise Züchtung mit bestimmten Merkmalen. Das bedeutet jedoch nicht, dass jedes einzelne Exemplar identisch aussieht oder dass ein Merkmal unabhängig von der Umgebung immer gleich auftritt. Das Lehrbuchkapitel [The Science of Plants](https://open.lib.umn.edu/horticulture/open/download?type=pdf#page=471) erklärt die Beziehung zwischen Genotyp, Umwelt und Phänotyp. Für die Simulation bedeutet das: Genetik setzt Möglichkeiten und Grenzen; das Spielmodell bildet daraus keine Garantie für ein exakt vorhersehbares Ergebnis.
 
-### M1.5 Android Auto Backup und Export/Import
-**Prompt:** Konfiguriere in `AndroidManifest.xml` und `res/xml/`: `android:allowBackup="true"`, `android:dataExtractionRules` (Android 12+) und `android:fullBackupContent` (Android ≤ 11), die Spielstand und Logs einschließen sowie Cache und temporäre Dateien ausschließen. Teste mit `adb shell bmgr` laut Android-Doku und beschreibe die Schritte in `docs/backup_test.md`. Nach Restore: Plausibilitätsprüfung der Zeitstempel (Zukunftsdatum, Zeitzonenwechsel, Gerätewechsel) und Hinweis-Event. Beachte 25-MB-Limit (Savegame bleibt weit darunter, Test).
-**Fertig wenn:** Ein GitHub-Actions-Android-Emulator-Job weist das dokumentierte Backup-/Restore-Verfahren erfolgreich nach; die Savegame-Größe wird im Log ausgegeben. Bis dieser CI-Job existiert und grün ist, bleibt der reale Restore-Test offen.
+## Rechtlicher Rahmen in Deutschland
 
-### M1.6 GameEvent-System
-**Prompt:** Definiere `sealed class GameEvent` in `lib/core/events/` (Message-Key + typisierte Parameter, Schweregrad, optional `learnLinkId`). Beispiele: `PlantStageChanged`, `PlantDied(cause)`, `HarvestReady`, `SaveRecovered`, `OfflineSummary`, `SurplusDisposed`. Die UI mappt Event → ARB-Key. Keine Strings im Core.
-**Fertig wenn:** Exhaustive-Switch-Test in UI-Mapper, Check M0.3 grün.
+Das KCanG erlaubt den Umgang mit Cannabissamen, sofern sie nicht zum unerlaubten Anbau bestimmt sind. Die Einfuhr von Samen zum Zweck des privaten Eigenanbaus ist nach § 4 KCanG nur aus Mitgliedstaaten der Europäischen Union erlaubt. Der private Eigenanbau ist für Erwachsene am Wohnsitz oder gewöhnlichen Aufenthalt auf insgesamt höchstens drei lebende Cannabispflanzen gleichzeitig begrenzt; eine Weitergabe des selbst angebauten Cannabis an Dritte ist nicht erlaubt (§ 9 KCanG). Maßgeblich sind die aktuellen amtlichen Gesetzestexte, nicht Händlerangaben oder Forenbeiträge. Dieser Abschnitt ist eine allgemeine Einordnung und keine Rechtsberatung.
 
-**Phasen-Check M1:** Spielstand speichern, App killen, laden; JSON-Datei beschädigen, Fallback beobachten.
+## Kurzfassung
 
----
+Ein Samen enthält Embryo, Reserven und Schutzgewebe. Keimung benötigt artspezifisch passende Bedingungen und ausreichend Sauerstoff. Keimfähigkeit, Keimruhe und Keimkraft beschreiben unterschiedliche Eigenschaften. Genotyp und Umwelt wirken gemeinsam auf den Phänotyp. Im Spiel werden diese Zusammenhänge vereinfacht modelliert; reale Pflanzen reagieren nicht vollständig vorhersehbar.
 
-## Phase M2 – Zeit, Boost-Modell, Offline, Schichten
+# Vertiefung
 
-### M2.1 Simulations-Uhr
-**Prompt:** Implementiere `SimClock` in `lib/core/time/`: hält `simNow` und `accumulator`. `advance(Duration simElapsed, void Function(Duration step) onStep)` ruft `onStep(kSimStep)` für jeden vollen Schritt auf und behält den Rest. Kein Zugriff auf reale Zeit.
-**Fertig wenn:** `advance(1h)` ergibt identisch viele Schritte wie 60 × `advance(1min)`; Reste addieren sich korrekt; Property-Test mit zufälligen Chunk-Größen.
+## Saatgutqualität ist mehrdimensional
 
-### M2.2 Speed-Faktor und Boost-Modell (Domäne)
-**Prompt:** `enum SpeedFactor {x1, x2, x3, x4, x6, x10}`; `BoostState {factor, startsAtUtc, endsAtUtc}`; `TimeSettings {permanentFactor (x1 oder x2), activeBoost?}`. `TimeController.segments(fromUtc, toUtc, settings)` liefert Liste `TimeSegment(realDelta, factor)`, geteilt an Boost-Ende. Der aktive Faktor ist das Maximum aus `permanentFactor` und Boost-Faktor (nicht multiplikativ). Keine Kauf-/Ad-Logik (kommt in F2). Boost-Ablauf wird als `GameEvent` gemeldet.
-**Fertig wenn:** Tests: Boost endet mitten im Offline-Zeitraum, Boost überspannt Mitternacht, zwei Boosts nicht stapelbar (Ersatz mit Bestätigung durch UI), Zeitzone-unabhängig.
+Die Qualität einer Saatgutpartie lässt sich nicht an einem einzelnen sichtbaren Merkmal ablesen. Neben der Keimfähigkeit spielen Reinheit, Sortenechtheit, Gesundheit und Keimkraft eine Rolle. Ein standardisierter Keimtest misst, welcher Anteil einer Probe unter festgelegten günstigen Bedingungen normale Keimlinge hervorbringt. Er sagt jedoch nicht automatisch voraus, wie gleichmäßig dieselbe Partie unter allen realen Bedingungen aufläuft.
 
-### M2.3 Offline-Nachholen
-**Prompt:** `CatchUpService.run(state, nowUtc)`: berechnet `realDelta = clamp(now - lastSeen, 0, maxCatchUp)`, teilt per `TimeController`, ruft Simulation je Segment mit `simElapsed = realDelta × Faktor`. Liefert neuen State plus `OfflineSummary` (verstrichene Real-/Simzeit, Phasenwechsel, Warnungen, Tod, verdiente Schicht-Coins). Läuft im Hintergrund-Isolate/Chunks, wenn Dauer > Schwelle (Messung im Test; Ziel < 1 s für 30 Tage). Rückwärts laufende Uhr: Delta 0 + Warn-Event.
-**Fertig wenn:** Test „1 Tag Offline gleich 1 Tag live getickt“; Performance-Test; Cap-Test; Boost+Offline-Test.
+Keimkraft ergänzt diese Information. Sie beschreibt die Fähigkeit, auch bei weniger idealen Bedingungen zügig und gleichmäßig zu keimen und sich zu entwickeln. Reife bei der Ernte, Alter, mechanische Verletzungen, Krankheiten und die Lagerumgebung können die Keimkraft beeinflussen. Eine Partie kann deshalb in einem Labortest eine akzeptable Keimquote erreichen und dennoch in einer wechselhaften Umgebung uneinheitlich reagieren. NC State Extension weist außerdem darauf hin, dass Keimkraft mit zunehmendem Alter häufig schneller abnimmt als die reine Keimfähigkeit.
 
-### M2.4 Arbeitszeit-Kalender
-**Prompt:** In `lib/core/jobs/`: `JobDef {id, shiftStart, shiftEnd, payPerShift}` (MVP: ein Job, Modell für mehrere), `JobSchedule.availability(localTime)` → `PlayerAvailability.{atHome, atWork}`; werktags (Mo–Fr) ist der Charakter 8 h bei der Arbeit, am Wochenende zuhause. Lokale Zeit wird injiziert (M1.1). Schichtlohn wird pro abgeschlossener Schicht gutgeschrieben (auch offline). Jobwechsel-API vorbereiten (`JobChangePolicy`: Mitte der Schicht = 50 % Lohn + 48 h Sperre, Defaults in DECISIONS).
-**Fertig wenn:** Tests für Wochentage, Schichten über Mitternacht (Nachtschicht), Zeitumstellung, Offline-Lohnberechnung.
+## Lagerung und Alterung
 
-### M2.5 Lifecycle-Service
-**Prompt:** In `lib/app/`: `AppLifecycleService` (WidgetsBindingObserver): bei `resumed` → `CatchUpService`, Zusammenfassung-Event; bei `paused/detached` → `lastSeenUtc` setzen und speichern. Verhindere doppelte Ausführung (Re-Entrancy-Guard). Foreground-Ticker: Zeit pro Sekunde über `TimeController` → Simulation (nur wenn Szene sichtbar; Rechenstand bleibt konsistent).
-**Fertig wenn:** Widget-Test mit simuliertem Lifecycle; Debug-Log zeigt Nachholen.
+Samen bleiben nicht unbegrenzt unverändert. Während der Lagerung laufen Alterungsprozesse ab; ihre Geschwindigkeit hängt unter anderem von Samenfeuchte, Temperatur, Art und vorheriger Behandlung ab. Kühle und trockene Bedingungen können die Alterung verlangsamen, aber bereits verlorene Keimfähigkeit nicht zurückbringen. Zu feuchte Lagerung begünstigt unerwünschte Stoffwechselaktivität und kann das Risiko von Schimmel oder Schäden erhöhen. Starke Temperaturschwankungen können zudem Kondensation verursachen.
 
-**Phasen-Check M2:** Debug: Zeit 3 Tage vorstellen → Nachholen → Zusammenfassung. 2x-Faktor aktivieren und Pflanzenalter vergleichen.
+Es gibt keine universelle Haltbarkeitsdauer für alle Arten. Manche Samen verlieren ihre Keimfähigkeit relativ schnell, andere können bei geeigneter Lagerung lange lebensfähig bleiben. Öl- und Stärkegehalt, Samenschale und natürliche Dormanz unterscheiden sich zwischen Pflanzenarten. Darum sind pauschale Aussagen wie „Samen halten immer mehrere Jahre“ nicht verlässlich. Die Angaben auf einer Saatgutpartie und die artspezifische Fachliteratur sind aussagekräftiger als ein allgemeiner Kalenderwert.
 
----
+## Genetische Variation und Vererbung
 
-## Phase M3 – Simulation (Pflanze, Klima, Fehler)
+Die genetische Information liegt in der DNA. Gene sind Abschnitte dieser DNA, die an der Ausprägung von Merkmalen beteiligt sein können. Unterschiedliche Varianten eines Gens werden Allele genannt. Bei der sexuellen Fortpflanzung erhält ein Nachkomme genetische Information von beiden Eltern. Bei der Bildung von Keimzellen werden Allele neu kombiniert; dadurch entstehen Nachkommen mit unterschiedlichen Kombinationen erblicher Merkmale.
 
-### M3.1 Genetik-Daten und Phänotypen
-**Prompt:** In `lib/core/sim/genetics/`: `StrainDef {id, nameKey, type (regular|feminized|auto), floweringDays, vegRecommendedDays, yieldFactor, potencyFactor, terpeneProfile, heightFactor, stressTolerance, moldSusceptibility, price tier}` und `Phenotype {…}` als Abweichung (± Bandbreite je Strain) aus Seed-RNG. Lade Strains aus `assets/data/strains.json` mit Feldern `status` und `reviewNote` (COMPLIANCE §4). **Beim Start nur 6 Sorten mit Status `approved` oder fiktive Phantasienamen.** Keimrate: realistisch < 100 % (Default 85–95 %, abhängig von Keimbedingungen), Regular-Samen mit 50 % männlich (Gender-Event; Behandlung der Männchen in F8/F5, im MVP nur feminisiert + auto im Katalog).
-**Fertig wenn:** Gleicher Seed → gleicher Phänotyp; Tests für Verteilung/Bandbreiten; Strain-Datei validiert (Schema-Test).
+Ein einzelnes Merkmal wird nicht immer von nur einem Gen bestimmt. Viele sichtbare und funktionelle Eigenschaften sind komplex und werden von mehreren Genen sowie von Umweltbedingungen beeinflusst. Deshalb lässt sich aus einem einzelnen Merkmal nicht zuverlässig auf die gesamte genetische Ausstattung schließen. Auch eine äußerlich ähnliche Pflanze muss nicht genetisch identisch mit einer anderen sein.
 
-### M3.2 Raum- und Zeltklima
-**Prompt:** `lib/core/sim/climate/`: `RoomClimate` (Basis Temperatur/Luftfeuchte der Wohnung, Tagesgang über Sim-Zeit, Saison optional), `TentClimate` aus Raum + Lampenwärme + Abluft-Leistung (Zelt-Volumen vs. Luftdurchsatz) + Umluft + Pflanzen-Transpiration. Equipment-Modelle (Basis-Tier): LED-Lampe (Watt, Effizienz, Wärme), Abluft (m³/h), AKF (Geruch, Strömungswiderstand), Umluft, Thermo-/Hygrometer (Messfehler ± klein, damit Messen sinnvoll bleibt), Zeitschaltuhr. Alle Werte in `lib/core/config/climate_config.dart`. Referenzwerte aus ANFORDERUNGEN §5, Defaults in DECISIONS (TBD).
-**Fertig wenn:** Szenario-Tests („zu kleine Abluft → Hitze“, „Lampe aus → Temperatur fällt“); Werte bleiben in Grenzen (Invarianten).
+## Genotyp, Umwelt und Wechselwirkung
 
-### M3.3 Pflanzenphysiologie
-**Prompt:** `lib/core/sim/plant/`: `Plant {id, strainId, phenotype, stage, ageSim, size, rootHealth, substrate (moisture, nutrients, pH-Platzhalter), potSize, careHistory}` und Phasen (Samen → Keimung → Sämling → Wachstum → Vorblüte → Blüte → Reife; Auto: feste Zeitachse). Wachstum hängt von Licht (Lichtmenge × Abstand), Temperatur, Luftfeuchte, Wasser, Nährstoffen ab. Verbrauch: Wasser nach Größe/Temperatur/Luftfeuchte/Licht; Nährstoffe nach Phase. Substrat „vorgedüngt“ vs. „leicht“ (Nährstoffvorrat). Blütephase wird bei Photoperiod-Sorten durch 12/12-Lichtzyklus ausgelöst (Spielerentscheidung!). `careHistory` sammelt Zeit im optimalen Bereich je Phase (für Qualität in M4.3).
-**Fertig wenn:** Szenario-Tests (perfekte Pflege durchläuft alle Phasen, 12/12-Umstellung löst Blüte aus, Auto blüht ohne Umstellung); Determinismus- und Chunking-Tests.
+Die Kurzformel „Phänotyp = Genotyp + Umwelt“ ist ein hilfreicher Einstieg, aber keine vollständige mathematische Vorhersage. Die Umwelt kann die Ausprägung eines genetisch angelegten Merkmals verändern; zugleich reagieren verschiedene Genotypen unterschiedlich auf dieselben Bedingungen. In der Pflanzenwissenschaft wird diese Wechselwirkung häufig als Genotyp-Umwelt-Interaktion beschrieben.
 
-### M3.4 Gesundheit, Stress, Fehlerbilder, Tod
-**Prompt:** `PlantHealth {health 0–100, stress 0–100}`. Stress-Quellen: Unter-/Überwässerung, Mangel, Überschuss (Nährstoffbrand), Hitze, Kälte, zu hohe/niedrige Luftfeuchte, Licht zu nah. Schimmel: Wahrscheinlichkeit steigt bei Luftfeuchte > Schwelle in Blüte + schlechter Luftzirkulation (RNG-gesteuert, Strain-Anfälligkeit). `enum DeathCause {neglect, rootRot, nutrientBurn, mold, heat, other}`. Tod, wenn Gesundheit 0 oder Wasser zu lange 0 (Schwellen in Config). Jede Todesursache erzeugt `PlantDied(cause, contributingFactors)`.
-**Fertig wenn:** Szenario-Tests: 5 Tage nicht gießen (bei 1x) → welk, später Tod; Dauerüberwässerung → Wurzelprobleme; Schimmel nur unter passenden Bedingungen; Gesundheit regeneriert langsam bei guten Bedingungen.
+Ein anschauliches Beispiel ist die Wuchshöhe: Eine genetische Linie kann unter günstigen Bedingungen höher wachsen als unter ungünstigen. Eine andere Linie reagiert möglicherweise stärker oder schwächer auf dieselbe Veränderung. Der beobachtete Unterschied ist deshalb nicht automatisch ein reiner genetischer Effekt. Das Lehrmaterial der University of Minnesota und die Forschung zu Pflanzenmerkmalen betonen, dass Genotyp, Umwelt und ihre Wechselwirkung gemeinsam betrachtet werden müssen.
 
-### M3.5 Spieleraktionen
-**Prompt:** `PlayerActions` in `lib/core/sim/actions/`: `water(plantId, amountMl)`, `feed(plantId, fertilizerId, dose)`, `setLightSchedule(onHour, offHour)`, `setLampHeight`, `setFan(level)`, `plantSeed(slot, seed, pot, substrate)` (respektiert max. 3 lebende Pflanzen laut `cang_rules.dart`), `harvest(plantId)`, `removeDeadPlant`. Jede Aktion validiert Voraussetzungen (Equipment vorhanden, Spieler zuhause laut JobSchedule, Kategorie freigeschaltet) und gibt `ActionResult` (Erfolg/Grund) plus Events zurück. Anlegen von `lib/core/legal/cang_rules.dart` (Konstanten: 25 g, 50 g, 60 g, 3 Pflanzen, Stand-Datum).
-**Fertig wenn:** Test: 4. Pflanze wird abgelehnt (Lerntext-Key), Aktion während Schicht abgelehnt, doppelte Ausführung idempotent.
+## Sorten, Linien und Hybride
 
-### M3.6 Diagnose-API
-**Prompt:** `Diagnosis.forPlant(plant, climate)` liefert sichtbare Symptome als Enum-Liste (`droopy`, `crispyTips`, `yellowLowerLeaves`, `clawing`, `whiteFuzz` …) mit `confidence` und Link auf Lerninhalt-ID. Symptome sind eindeutig genug, dass richtige Diagnose möglich, aber nicht trivial (mehrdeutige Fälle wie Über-/Unterwässerung). Keine Textausgabe im Core.
-**Fertig wenn:** Zuordnungstests Ursache → Symptom, Mehrdeutigkeit dokumentiert.
+Eine Sorte ist eine definierte Gruppe von Pflanzen mit beschriebenen Eigenschaften. Eine Linie kann durch wiederholte Auswahl und Vermehrung auf bestimmte Merkmale hin vereinheitlicht werden. Wie stabil diese Merkmale in Nachkommen auftreten, hängt von der genetischen Ausgangslage und der Vermehrungsmethode ab.
 
-### M3.7 Balancing-Harness (CLI)
-**Prompt:** `tool/sim_balance.dart`: simuliert komplette Grows (Keimung bis Curing) für Strategien: perfekt, solide, nachlässig, immer zu viel Wasser, zu hohe Luftfeuchte, Nährstoffbrand. Gibt Tabelle (Ertrag g, Score, Todesrate, Dauer) über 200 Seeds aus. Dient zum Einstellen der TBD-Werte (Ertragsrahmen aus ANFORDERUNGEN §5).
-**Fertig wenn:** Reproduzierbare Ausgabe, Ergebnisse in `docs/balance_report.md`, Defaults nachjustiert.
+Bei einer Kreuzung genetisch unterschiedlicher Eltern können Nachkommen neue Merkmalskombinationen zeigen. Die erste Nachkommengeneration einer Kreuzung wird häufig als F1 bezeichnet. Sie kann relativ einheitlich sein, wenn die Elternlinien genetisch stabil und passend kombiniert sind. In einer folgenden Generation können Merkmale neu aufspalten und stärker variieren. Die Bezeichnung „Hybrid“ allein garantiert daher weder Einheitlichkeit noch eine bestimmte Qualität. Für belastbare Aussagen braucht es nachvollziehbare Zucht- und Versuchsdaten.
 
-**Phasen-Check M3:** Harness-Report ansehen: perfekte Strategie liefert Basis-Ertrag im Zielrahmen, nachlässige Strategie stirbt/liefert wenig.
+## Samenvermehrung und vegetative Vermehrung
 
----
+Bei Samenvermehrung entsteht ein neuer genetischer Mix aus den elterlichen Beiträgen. Vegetative Vermehrung nutzt dagegen Pflanzenteile, aus denen genetisch sehr ähnliche Nachkommen entstehen können. Auch genetisch ähnliche Pflanzen können sich durch unterschiedliche Umweltbedingungen, Entwicklungsverläufe oder epigenetische Prozesse sichtbar unterscheiden. „Gleiche Genetik“ bedeutet daher nicht automatisch „identisches Erscheinungsbild“.
 
-## Phase M4 – Ernte, Nachernte, CanG-Besitz, Auswertungen
+Im Spiel werden diese Unterschiede als vereinfachte Systeme abgebildet: Samen können eine gewisse Streuung bei Merkmalen besitzen, während vegetativ vermehrte Pflanzen eine engere genetische Ausgangsbasis erhalten. Die reale Biologie ist komplexer; die Simulation soll Zusammenhänge erklären und keine exakten Vorhersagen für reale Pflanzen liefern.
 
-### M4.1 `calculateHarvest`
-**Prompt:** `HarvestResult calculateHarvest({plant, strain, phenotype, equipment, careHistory, ripeness})` in `lib/core/sim/harvest/`. Nasse Menge aus: Lichtenergie über den Grow (Watt × Effizienz × Stunden × Abdeckung), Genetik-Ertragsfaktor, Pflege (Zeit im optimalen Bereich je Phase, gewichtet), Stressstrafen, Pflanzenzahl/Topfgröße. Erntezeitpunkt (`ripeness` 0–1 aus Trichom-Modell: klar/milchig/bernstein) beeinflusst Ertrag und Qualitätsprofil. **Alle Koeffizienten in `harvest_config.dart`, TBD in DECISIONS.** Zielrahmen: Basis-Setup 20–45 g trocken bei guter Pflege, mittleres Setup 50–90 g (Anpassung in M3.7).
-**Fertig wenn:** Tests: monotone Zusammenhänge (mehr Licht/Pflege → mehr Ertrag), Unter-/Überreife senkt Qualität, Determinismus.
+## Recht und Quellenstand
 
-### M4.2 Trocknung und Curing
-**Prompt:** `DryingBatch`/`CuringJar`: Trocknung 7–14 Sim-Tage bei Temperatur/Luftfeuchte des Trockenorts (Wohnung/Zelt/Trockennetz), Gewichtsverlust bis ca. 15–25 % des Nassgewichts; Fehler: zu schnell/zu feucht → Qualitätsverlust bzw. Schimmelrisiko. Curing im Glas: Luftfeuchte im Glas, tägliches Lüften in den ersten Tagen (Spieleraktion `burpJar`), 2–8 Wochen verbessern Qualität (abnehmender Ertrag der Verbesserung). Trockengewicht wird im Lager geführt.
-**Fertig wenn:** Szenario-Tests (zu feucht → Schimmel, zu schnell → Qualitätsabzug, Curing verbessert), Chunking-Test.
+Die biologischen Begriffe in diesem Abschnitt sind von den gesetzlichen Kategorien zu trennen. Das KCanG definiert Cannabissamen und Vermehrungsmaterial gesondert; für den privaten Eigenanbau gelten die Grenzen aus §§ 3, 4 und 9 KCanG. Die Rechtslage kann geändert werden. Vor jeder Veröffentlichung müssen die amtlichen Fassungen und der aktuelle Eintrag in `docs/legal/legal_status.md` erneut geprüft werden.
 
-### M4.3 Qualitätsscore und Ernte-Report
+# Quellenhinweise
 
-**Status 10.12.2026:** Implementiert in `lib/core/sim/harvest/harvest_report.dart`; sechs gewichtete Komponenten, Score 0–100, Sterneschwellen und deduplizierte Lernempfehlungen sind zentral konfiguriert. Lerninhalts-IDs sind Verträge für die noch folgende Kurs-Engine.
-**Prompt:** `QualityBreakdown {genetics, care, harvestTiming, dryCure, cleanliness, equipment}` → Gesamtscore 0–100 und 1–5 Sterne (Schwellen in Config). `HarvestReport` mit Komponenten, Ertrag, Dauer, Fehlerliste und **Lernempfehlungen** (Lerninhalt-IDs, abgeleitet aus den schwächsten Komponenten und Ereignissen).
-**Fertig wenn:** Tests: Gewichtung ergibt 0–100; Empfehlung zeigt auf passenden Lerninhalt je Komponente.
+- RHS: Grundlagen der Samenkeimung und artspezifische Bedingungen.
+- NC State Extension: Keimfähigkeit, Keimkraft, Dormanz, Saatgutqualität und Lagerung.
+- Open University: Primäre und sekundäre Keimruhe.
+- University of Minnesota: Genotyp, Phänotyp und Umwelteinfluss.
+- KCanG §§ 4 und 9: Umgang mit Cannabissamen und privater Eigenanbau.
 
-### M4.4 CanG-Besitzlogik und `disposeSurplus()`
-
-**Status 10.12.2026:** Implementiert in `lib/core/legal/possession_policy.dart`; 50-g-/60-g-Stufen, inklusive Blätter gerechnetes Trockengewicht und explizite Aufbewahrungsauswahl pro Ernte. UI-Dialog und Lagerintegration folgen in M8.
-**Prompt:** In `lib/core/legal/`: `PossessionStatus` aus getrocknetem Gesamtgewicht (inkl. Blätter) mit Stufen: `legal (≤50 g)`, `administrativeOffense (50–60 g)`, `criminal (>60 g)` plus Warnereignisse. Funktion `disposeSurplus(state)`: reduziert Lager auf maximal 50 g; Auswahl des Teils (Spieler wählt, was bleibt); erzeugt `SurplusDisposed`-Event mit Lerntext-Keys (Vernichtung, Schutz vor Zugriff Dritter, lokale Vorgaben). Ernteabfälle (Stängel, Wurzeln, große Blätter) werden separat entsorgt (`disposeWaste`). **Im MVP gibt es keine Sanktionen und keine Weitergabe-Funktion**; bei >60 g unbehandelt zeigt das Spiel Warnungen und blockiert „Ernte abschließen“, bis der Überschuss entsorgt ist (Lernmoment, keine Strafe). Rechtswerte nur aus `cang_rules.dart`.
-**Fertig wenn:** Tests für alle Schwellen, Blätter zählen mit, Entsorgung ändert Lager exakt; kein Code mit verbotenen Wörtern (Check).
-
-### M4.5 Tod-Auswertung
-
-**Status 10.12.2026:** Implementiert in `lib/core/sim/harvest/death_report.dart`; Ursache, letzte sieben Simulationstage, Top-3-Faktoren und Lernlinks werden deterministisch aufbereitet. UI und Journal-Anbindung folgen in M8.
-**Prompt:** `DeathReport` aus `PlantDied`: Ursache, Zeitachse der letzten Tage (Wasser, Temperatur, Luftfeuchte, Stress), Top-3 Faktoren und passende Lerninhalte. Mapping-Tabelle `assets/data/death_learning_map.json` (Ursache → Kursteil/Abschnitt-IDs). Nach Tod: Optionen „Auswertung ansehen“, „Neuen Grow starten“ (Pflanze entfernen).
-**Fertig wenn:** Mapping validiert (alle IDs existieren), Tests je Todesursache.
-
-### M4.6 Grow-Tagebuch
-
-**Status 10.12.2026:** Implementiert in `lib/core/journal/grow_journal.dart`; 2 Samples/Simulationstag, Events, Aktionen, Bildreferenzen, JSON-Roundtrip und 200-Tage-/200-KiB-Test vorhanden. Diagramm-UI folgt in M8.
-**Prompt:** `JournalEntry`-Modell und `Journal` pro Grow: stündliche/tägliche Messwerte (Temperatur, Luftfeuchte, Wasser, Stress) in verdichteter Form (maximal ~2 Punkte/Tag, Größenlimit wegen Backup 25 MB), Ereignisse, Spieleraktionen, Fotos/Phasenbilder-IDs. API für Diagramme (UI in M8.7).
-**Fertig wenn:** Speicherbedarf pro Grow < 200 KB (Test), Roundtrip-Test.
-
-**Phasen-Check M4:** Harness: Ernte → Trocknung → Curing → Report; >50 g Ernte → Entsorgung erzwungen.
-
----
-
-## Phase M5 – Kurs- und Prüfungs-Engine
-
-### M5.1 Content-Modelle und Loader
-**Status: implementiert auf `main`; CI-Nachweis ausstehend.**
-**Umsetzung:** `lib/core/courses/course_models.dart` enthält Kurs-/Kursteil-/Abschnittsmodelle und den Validator (eindeutige IDs, Quellenpflicht, Release nur `approved`). `lib/data/content/course_content_loader.dart` liest Markdown mit Front Matter, validiert Pflichtfelder, lädt EN und fällt bei fehlendem EN mit Warn-Log auf DE zurück. `assets/content/` ist als Runtime-Asset-Verzeichnis registriert. Tests liegen unter `test/core/courses/` und `test/data/content/`.
-
-**Prompt:** `lib/core/courses/`: `Course {id, type (basic|advanced|expert|seminar), track (indoor|outdoor|…), parts[]}`, `CoursePart {id, titleKey, base (Pflichtabschnitte), deepDive (optional), unlocksCategory, questionPoolId}`, `Section {id, kind, contentRef, reviewStatus, sources[]}`. Loader in `lib/data/content/` liest `assets/content/<lang>/<course>/<part>.md` mit Front-Matter (Titel, Lernziele, Quellen, Status). Fallback auf DE, wenn EN fehlt (mit Log-Warnung). Content-Validator prüft: IDs eindeutig, Quellenpflicht, nur `approved` im Release-Build.
-**Fertig wenn:** Validator-Tests, Fallback-Test.
-
-### M5.2 Fortschritt und Freischaltung
-
-**Status 10.12.2026:** Implementiert: Fortschritt pro Kursteil, exam-on/off-Abschluss, Mapping `course_unlock_map.json`, idempotente Kategorie-Freischaltung, Folgekurse und Grow-Modus-Regel.
-**Prompt:** `CourseProgress` (Abschnitte gelesen, „Verstanden“, Prüfungsstatus je Teil). `UnlockService`: bestandener Kursteil (oder – bei deaktivierter Prüfung – vollständig abgeschlossen) schaltet **genau eine** Kategorie frei laut `assets/data/course_unlock_map.json` (Tabelle aus ANFORDERUNGEN §7). Abschlussprüfung bestanden → `growModeUnlocked = true`. Nach Abschluss des ersten Basis-Kurses: Folgekurse freischalten (nur Platzhalter-Einträge „bald verfügbar“).
-**Fertig wenn:** Tests: Prüfung an/aus-Pfade, doppelte Freischaltung idempotent, Mapping vollständig (jede Kategorie genau einmal).
-
-### M5.3 Prüfungs-Engine
-
-**Status 10.12.2026:** Implementiert mit injizierter `Clock`, `SeededRng.fork` pro Versuch, validiertem Fragenpool (mindestens 15), ohne Wiederholung, randomisierter Antwortreihenfolge, 3-Minuten-Limit, 70-%-Grenze und Lernlinks. FakeClock-/Seed-Tests ergänzen.
-**Prompt:** `ExamEngine`: zieht je Kursteil 3–5 zufällige Fragen aus dem Pool (≥ 15 Fragen; Pool-Größe wird validiert), ohne Wiederholungen innerhalb eines Versuchs, aufeinanderfolgende Versuche mischen neu; Antwortreihenfolge zufällig; Zeitlimit 3 Min. (Zeit kommt von außen als `Clock`, nicht von der Simulation); Bestehensgrenze 70 % (Config). Ergebnis enthält falsch beantwortete Fragen mit Lern-Link. Nichtbestehen = beliebig oft wiederholbar, keine Strafe.
-**Fertig wenn:** Tests mit `FakeClock` für Zeitablauf, Seed-Tests für Fragenwahl, Pool zu klein → Validator schlägt an.
-
-### M5.4 Prüfung deaktivierbar
-**Prompt:** Setting `examsEnabled` (Default an). Bei aus: Kursteil gilt als abgeschlossen, wenn alle Basiswissen-Abschnitte bis zum Ende geöffnet und mit „Verstanden“ bestätigt wurden; Freischaltungen identisch. Wechsel der Einstellung ändert bereits erreichte Freischaltungen nicht (nur künftige Teile). Dokumentiere Verhalten in DECISIONS.
-**Fertig wenn:** Tests für alle Kombinationen; UI-Hinweis-Key vorhanden.
-
-### M5.5 Abschlussprüfung
-
-**Status 10.12.2026:** Implementiert: 8 Fragen/5 Minuten aus Pool ≥30, erzwungene Abdeckung aller sieben Teile, 70-%-Grenze. Grow-Modus-Freigabe ist an alle sieben abgeschlossenen Teile und das bestandene Examen gekoppelt; der Übergang emittiert einmalig GrowModeUnlocked.
-**Prompt:** Abschlussprüfung Indoor Basics: 8 Fragen aus separatem Pool (≥ 30 Fragen, Mischung aller 7 Teile), 5 Min., Bestehen 70 %. Bestehen setzt `growModeUnlocked`. Ohne Prüfung (Setting aus): alle 7 Teile abgeschlossen genügt.
-**Fertig wenn:** Tests für beide Pfade, Wiederholung ohne Strafe, Event `GrowModeUnlocked`.
-
-**Phasen-Check M5:** Mit Test-Content (Dummy-Fragen) kompletten Pfad im Debug durchspielen.
-
----
-
-## Phase M6 – Lerninhalte Indoor Basics (DE)
-
-### M6.1 Prozess und Vorlage
-**Prompt:** Lege `docs/content_review/` mit Vorlage `part_template.md` an: Front-Matter (id, Titel, Lernziele, Quellen ≥ 2, reviewStatus, Stand), Abschnitt „Basiswissen“ (**nur das Wichtigste**, ca. 600–900 Wörter, kurze Absätze, Humor-Boxen „Merke“, Warn-Boxen „Fehler vermeiden“), Abschnitt „Vertiefung“ (optional, ca. 800–1200 Wörter). Schreibe einen KI-Prompt-Baustein für die Content-Erstellung (siehe unten) und einen Review-Prozess: (1) KI-Entwurf, (2) Faktencheck gegen ≥ 2 unabhängige Quellen (Fachliteratur, Hersteller-/Hochschul-Quellen), (3) deine Freigabe, (4) Status `approved`. Zahlenangaben immer als Bereiche mit Quelle. **Keine Konsum-Aussagen, keine Gesundheits-/Wirkversprechen, keine Bezugsquellen, keine Marken.**
-**Fertig wenn:** Vorlage und Prozess vorhanden; ein Beispielteil als Muster.
-
-**KI-Prompt-Baustein (für die Content-Erstellung):**
-> Schreibe für ein Lernspiel zum legalen Eigenanbau in Deutschland (KCanG, Stand 12/2026) den Kursteil „<Titel>“ als Basiswissen für Anfänger. Zielgruppe Erwachsene ab 18. Nenne nur das Wichtigste (max. 800 Wörter), klare kurze Absätze, ein bis zwei humorvolle „Merke“-Boxen, eine „Fehler vermeiden“-Box, 3–5 Lernziele am Anfang. Zahlen als Bereiche. Keine Markennamen, keine Konsum- oder Wirkbeschreibungen, keine Gesundheitsversprechen, keine Hinweise auf Bezugsquellen. Weise bei Unsicherheit auf Quellen hin und liste am Ende 3 überprüfbare Quellen. Erzeuge zusätzlich 20 Multiple-Choice-Fragen (4 Antworten, genau eine richtig, kurze Erklärung, Schwierigkeit leicht/mittel) mit Verweis auf den Abschnitt.
-
-### M6.2 Die sieben Kursteile (Basiswissen, nur Essentielles)
-**Prompt:** Erstelle mit dem Baustein aus M6.1 die sieben Teile (jeweils Basiswissen + Vertiefung, DE) in `assets/content/de/indoor_basics/`. Pflicht-Lernziele je Teil:
-1. **Seeds & Genetics:** Samen vs. Steckling; regular/feminisiert/autoflowering; Photoperiode vs. Auto; Keimung (feucht, warm, dunkel, Geduld, nicht jeder Samen keimt); Genotyp vs. Phänotyp; **Pflanzenlimit 3 und Zählung ab Einpflanzen**; Rechtslage Stecklinge kurz mit Stand-Datum.
-2. **Erde & Töpfe:** leichte vs. vorgedüngte Erde; Drainage (Perlite); pH-Grundidee (ca. 6,0–6,5); Topfgröße (klein starten/umtopfen vs. direkt final); Stoff- vs. Plastiktopf.
-3. **Licht:** Lichtzyklen 18/6 und 12/12; Abstand/Lichtstress; Watt vs. Fläche; Zeitschaltuhr; Lichtdichtigkeit in der Dunkelphase.
-4. **Klima:** Temperatur und Luftfeuchte je Phase; Abluft, Umluft, Aktivkohlefilter; Schimmelvorbeugung; Messgeräte richtig platzieren; **Schutz vor Zugriff Dritter (Zeltschloss)**.
-5. **Gießen:** wann (Topfgewicht/Fingerprobe); wie viel (Drainage anstreben); Wasserqualität/Temperatur; Überwässerung als Anfängerfehler Nr. 1; welk vs. „ertrunken“.
-6. **Düngen:** N-P-K-Grundlagen; Wuchs- vs. Blütedünger; vorgedüngte Erde; „weniger ist mehr“; Nährstoffbrand vs. Mangel erkennen.
-7. **Ernte:** Reifezeichen (Pistillen, Trichome mit Lupe); Erntezeitpunkt; Trocknen (Bedingungen, Dauer); Curing im Glas; Lagerung; **50-g-Besitzgrenze, Überschuss vernichten, Weitergabe verboten, Entsorgung**.
-**Fertig wenn:** 7 Dateien `status: needsReview`, alle mit Quellen, Wortlisten-/Marken-Check grün.
-
-### M6.3 Fragenpools
-**Prompt:** Lege `assets/content/de/indoor_basics/questions/` an: je Kursteil ≥ 15 Fragen (Schwierigkeitsmix), Abschlusspool ≥ 30 Fragen. Jede Frage: `id`, `partId`, `sectionRef`, `text`, 4 Antworten, `correctIndex`, `explanation`, `difficulty`. Validator (M5.1) prüft Struktur und Duplikate.
-**Fertig wenn:** Pools vollständig, Validator grün.
-
-### M6.4 Review und Freigabe
-**Prompt:** Erstelle `docs/content_review/checklist.md` (Fakten, Zahlen, Rechtsangaben mit Stand-Datum, Tonalität, Wortliste, Marken, Quellenqualität) und trage je Kursteil ein Review-Protokoll ein (Quelle, Prüfer, Datum). Setze `approved` erst nach deiner Freigabe. EN-Übersetzung ist ein separater Task vor Release (KI-Übersetzung + Review, ID `M6.5`).
-**Fertig wenn:** Alle 7 Teile geprüft/approved oder offene Punkte dokumentiert.
-
----
-
-## Phase M7 – Wirtschaft und Shop
-
-### M7.1 Coins und Ledger
-**Prompt:** `Wallet` mit Kontostand und `Ledger` (Einnahmen/Ausgaben mit Grund-Enum: `jobPay`, `adReward` (F2), `iap` (F2), `shopPurchase`, `fine`, `achievement`). Methoden `credit`, `debit` (nie unter 0, Ergebnis `InsufficientFunds`). Coins sind **ausschließlich** für Shop und gesetzliche Abzüge nutzbar (G7): `debit` verlangt `SpendReason`, andere Gründe werden im Core abgelehnt. `startingMoney` aus Config (Default 500).
-**Fertig wenn:** Tests inklusive Verbotsfälle (Boost/XP/Kurs lassen sich nicht über Wallet bezahlen).
-
-### M7.2 Katalog und Kategorie-Gating
-**Prompt:** `assets/data/catalog.json` mit `ShopItem {id, categoryId, nameKey, basePrice, specs…}`. Kategorien laut Mapping in ANFORDERUNGEN §7. Richtpreise (Coins, TBD): Zelt 90, LED-Lampe 120, Abluft 45, AKF 40, Umluft 15, Thermo-/Hygrometer 8, Zeitschaltuhr 8, Zeltschloss 10, Töpfe 10, Erde 15, Gießkanne 6, Dünger 20, Schere 6, Trockennetz 12, Gläser 10, Waage 15, Box 12, Samen 15–60. Summe Basis-Setup ca. 400 (passt zum Startgeld 500). `ShopService.canBuy(item)` prüft Freischaltung (Kategorie) + Guthaben.
-**Fertig wenn:** Tests: gesperrte Kategorie kaufbar? Nein; Katalog-Schema-Test; Preissumme Basis-Setup ≤ `startingMoney`.
-
-### M7.3 Angebotsrotation und Rabatte (ohne Server)
-**Prompt:** Der MVP-Growshop enthält eine kleine, feste Auswahl der für den vollständigen Spielablauf benötigten Samen und Stecklinge. Keine wöchentlich wechselnde Großauswahl, keine Angebotsrotation und keine Rabattaktionen im MVP. Zusätzliche Sortimente sind nicht erforderlich.
-**Fertig wenn:** Gleiche Woche = gleiches Angebot (Determinismus-Test), unterschiedliche Wochen unterscheiden sich, Rabatte reproduzierbar.
-
-### M7.4 Kauf, Inventar, Platzierung
-**Prompt:** `Inventory` und `purchase(item)` (Wallet-Abzug, Inventar-Eintrag). `equipItem(slot)`: Zelt, Lampe, Abluft, AKF, Umluft, Messgeräte, Töpfe usw. in die Wohnung/Zelt-Struktur legen; Kompatibilität (Zeltgröße vs. Lampe/Abluft) wird geprüft und mit Lern-Hinweis begründet. Verbrauchsmaterial (Erde, Dünger) hat Mengen/Reste. Equipment-Assets erhalten nur dann getrennte Shop- und Einbauansichten, wenn Perspektive, Maßstab oder Form dies erfordern (siehe ASSETS.md §4.4). Im MVP werden nur LED-Lampe (AUS/EIN) und Umluftventilator (Rotorframes, Drehzahl über Abspielrate) animiert; übriges Equipment bleibt statisch. Das Inventar/Equipment-Modell stellt die dafür benötigten Zustände bereit, damit Darstellung und Simulation synchron bleiben. Der MVP-Shop bleibt bei der festgelegten Grundausstattung; zusätzliche Produktvarianten und Preisklassen sind nicht Bestandteil des MVP.
-**Fertig wenn:** Tests für Kompatibilität (zu große Lampe → Warnung, nicht Blocker), Verbrauchsabnahme.
-
-### M7.5 Job-Einkommen (1 Job)
-**Prompt:** Integriere `JobSchedule` (M2.4) mit einem MVP-Job (z. B. „Lagerhelfer“, Früh 06–14, 55 Coins/Schicht, TBD). Gutschrift am Schichtende, auch beim Offline-Nachholen; Zusammenfassung zeigt Verdienst. Jobwechsel-Policy (M2.4) vorbereitet, UI später.
-**Fertig wenn:** Offline-Test mit 3 Tagen Arbeit, Wochenende ohne Lohn.
-
----
-
-## Phase M8 – App-Shell und UI
-
-### M8.1 Theme, Navigation, Design-System
-**Prompt:** `lib/ui/theme/` (Farben aus der Comic-Palette in ASSETS.md, Typografie mit lizenzfreier Schrift, Abstände, Buttons, Karten, Dialoge). Baue eine responsive Landscape-Shell: kompakte seitliche Navigation für Zuhause, Lernen, Shop, Tagebuch und Menü; der verbleibende Hauptbereich zeigt Szene bzw. Screen mit kompaktem HUD und kontextbezogenen Aktionen. Navigation mit `go_router` (begründen) oder `Navigator 2`. `LayoutBuilder`, Safe Areas und `ConstrainedBox` so einsetzen, dass Telefone im Querformat, Tablets, Foldables und veränderliche Fenstergrößen nicht überlaufen. Alle Screens barrierefrei (Semantics, Touch-Ziele ≥48 dp).
-**Fertig wenn:** Screens-Skelette vorhanden, Lint/Check grün.
-
-### M8.2 Altersabfrage, Rechtshinweis, Onboarding
-**Prompt:** Erststart: Altersbestätigung „Ich bin mindestens 18 Jahre alt“ (nur Bool + Zeitstempel), Rechtshinweis (virtuelles Deutschland, KCanG, Stand-Datum, Lernspiel, kein Aufruf zu illegalen Handlungen), Datenschutz-/Impressum-Links (Platzhalter), kurzes Onboarding (Charakter, Sprache). Ablehnung → App-Hinweis, keine Daten speichern.
-**Fertig wenn:** Widget-Tests, Flow ohne Absturz bei Ablehnung.
-
-### M8.3 Hauptmenü und HUD
-**Prompt:** HUD: Coins, Zeitfaktor, Uhrzeit (real), Aufgabenhinweise („Pflanze braucht Aufmerksamkeit“ als Symbol im HUD, keine Push). Zeitfaktor-Umschalter (1x/2x) im Menü (Boosts erst in F2).
-**Fertig wenn:** HUD aktualisiert sich ohne Frame-Drops.
-
-### M8.4 eBook-Reader
-**Prompt:** Reader für Markdown-Content (Basiswissen/Vertiefung als Tabs, Fortschrittsanzeige, Schriftgröße, Dark-Mode, „Verstanden“-Button je Pflichtabschnitt, Lesezeichen). Offline, schnelle Ladezeit. Wähle ein gewartetes Markdown-Paket und begründe es in DECISIONS.
-**Fertig wenn:** Alle 7 Teile lesbar, Abschlussstatus wird gespeichert.
-
-### M8.5 Prüfungs-UI
-**Prompt:** Prüfungsscreen mit Frage-für-Frage, Timer, Fortschritt, Ergebnisseite mit falschen Antworten und Lern-Link; Wiederholen jederzeit; Ablauf bei Hintergrund-Wechsel (Timer pausiert nicht, Hinweis). Respektiere `examsEnabled`.
-**Fertig wenn:** Widget-Tests für Bestehen/Nichtbestehen/Zeitablauf.
-
-### M8.6 Shop-UI
-**Prompt:** Growshop-Screen: Kategorien (gesperrte mit Hinweis auf den Kursteil), Artikelkarten (Preis in Coins, erforderliche Spezifikationen), Kauf-Dialog, Inventar-Ansicht. Keine Angebots- oder Rabattmechanik im MVP. Keine echten Marken oder Hersteller erforderlich.
-**Fertig wenn:** Kauf-Flow vollständig, gesperrte Kategorie zeigt „Kursteil X abschließen“.
-
-### M8.7 Pflanzen- und Zelt-Management
-**Prompt:** Zelt-Detail: Slots (max. 3), Pflanzenkarte (Phase, Alter, Gesundheit, Stress, Wasser, Nährstoffe, Diagnose-Symptome), Aktionen (gießen mit Menge, düngen, Lichtzyklus, Lampenhöhe, Lüfter), Klimawerte (Thermo/Hygro), Tagebuch-Diagramme. Aktionen während der Arbeitsschicht gesperrt (Hinweis).
-**Fertig wenn:** Alle Aktionen aus M3.5 bedienbar, Sperre sichtbar.
-
-### M8.8 Offline-Zusammenfassung und Tod-Auswertung
-**Prompt:** Dialog „Während du weg warst“ (Real-/Simzeit, Phasenwechsel, Warnungen, Verdienst). Tod-Screen mit Zeitachse, Ursachen und Link-Buttons zu Lerninhalten, „Neuen Grow starten“.
-**Fertig wenn:** Screens zeigen korrekte Daten aus M2.3/M4.5.
-
-### M8.9 Ernte, Report, Entsorgung
-**Prompt:** Ernte-Flow: ernten → Trocknung (Zeit/Bedingungen) → Curing-Gläser → Ernte-Report (Score, Sterne, Komponenten, Lernempfehlungen). Entsorgungs-Dialog für Überschuss und Abfälle mit Lern-Infos (CanG), Waage-Anzeige. „Ernte abschließen“ erst nach Entsorgung des Überschusses (M4.4).
-**Fertig wenn:** Flow komplett spielbar, Lerntexte vorhanden.
-
-### M8.10 Einstellungen
-**Prompt:** Sprache, Prüfung an/aus, Zeitfaktor (1x/2x), **Erinnerung** (siehe M10.1), Log-Export (Share-Sheet), Spielstand-Export/Import, Rechtsstand-Anzeige (Datum), Impressum/Datenschutz, App-Version, Löschen des Spielstands (mit Doppelbestätigung).
-**Fertig wenn:** Alle Optionen funktionieren und sind dokumentiert.
-
-### M8.11 Barrierefreiheit und UX-Pass
-**Prompt:** Textskalierung 1,3, Kontraste, Semantics-Labels, Farbenblind-Check (Icons + Text bei Gesundheit/Stress), Haptik sparsam. Behebe Funde.
-**Fertig wenn:** Checkliste in `docs/a11y.md` abgehakt.
-
-### M8.12 Audio-Assets: SFX, Geräte-Audio, Scene Audio und Samples
-**Scope:** ausschließlich Soundeffekte, Geräte-/Zustandsaudio, Szenenambience und Vergleichs-Samples. Musik bleibt unangetastet.
-
-**Verbindliche Spezifikation:** `assets/audio/AUDIO-ASSET-MATRIX.md` ist die vollständige Audio-Gap-Matrix. `assets/audio/AUDIO-IMPORT-BACKLOG.md` führt CC0-Importkandidaten und die Comedy-/Easter-Egg-Eventideen. Gesprochene NPC-Texte und Reaktionen werden ausschließlich über die separate TTS-Lösung erzeugt; es werden keine Stimmen oder Sprachaufnahmen beschafft. `assets/audio/README.md` enthält den tatsächlichen Bestand; `assets/audio/samples/README.md` und `docs/legal/licenses.md` dokumentieren Kandidaten und Quellen.
-
-**Modulares Wiedergabemodell:** Das Spiel nutzt dynamische Bildsequenzen und Spielerinteraktionen; Audio wird durch typisierte Spiel-/UI-Events und Gerätezustände ausgelöst. Keine Video-Dateien als Audioquelle voraussetzen und keine einzige feste Szenenloop als Ersatz für die Geräuschkulisse verwenden. Trenne (1) Interaktions-One-Shots, (2) gerätebezogene Zustands-/Drehzahl-Layer und (3) zufällig ausgewählte, einzelne Umgebungsereignisse. Ein leiser Raumton ist optional und darf die Event-Pools nicht ersetzen.
-
-**MVP-P0-Abdeckung:** Zelt-Reißverschluss auf/zu und Zeltstoff; unterschiedliche Umluft-/Clip- und Abluft-/Inline-Lüfter mit AUS/Start/mehreren Drehzahlstufen/Stop; Growcontroller-Tasten, Encoder, Beeps und Relais; Wohnungs- und Außen-Fußschritte; Gießaktionen. Lüfter dürfen nicht alle dieselbe Aufnahme nutzen. Drehzahlzustand und Rotorframe-Geschwindigkeit müssen synchron bleiben.
-
-**Szenenpools:** Wohnung, Growroom, Stadtstraße, Stadtpark und Growshop erhalten jeweils Tages-/Nachtprofile mit mehreren unabhängigen Sample-Varianten. Stadt/Shop/Park erhalten nur eine sehr leise, zurückhaltende Grundatmosphäre und wenige, separat adressierbare Einzelereignisse mit großzügigen Abständen. Keine dichten Großstadt-/Crowd-Aufnahmen als Dauerschleife. Auto-Vorbeifahrten, Vogelrufe, Stimmen, Fahrrad, Hund usw. sind eigene One-Shots. Hupen, Bremsen, Sirenen und ähnliche auffällige Sounds werden ausschließlich durch passende definierte Spielsituationen/NPC- oder Verkehrsereignisse ausgelöst, niemals beliebig als Zufalls-Hintergrund. Arbeitsplatz-Audio bleibt TBD, bis der konkrete Job-Ort/Jobtyp im MVP festgelegt ist.
-
-**Event-System:** Ambient-Ereignisse sind strikt von Gameplay-/Scripted-Ereignissen getrennt. NPC-zu-NPC-Interaktionen bestehen aus testbaren Bedingungsketten (Nähe/Rolle/Zustand → Animation/Geste → optionaler separater Sound/Sprach-Babble → Reaktion). Easter Eggs werden über definierte Bedingungen (Ort, Zeit, Aktion/Fortschritt oder seltener Seed) ausgelöst, mit Once-Flags und Save-Persistenz; sie dürfen nicht ausschließlich von untestbarem Zufall abhängen. Scripted-/Gameplay-Events haben Vorrang vor Ambience.
-
-**Randomizer:** Scene-Profil nach Szene/Tageszeit/optionalem Wetter und Gerätezustand; Sample-Metadaten mit Gewicht, Mindest-/Maximalabstand, Lautstärkebereich, Cooldown, Concurrency-Gruppe und Tags. Keine direkte Wiederholung desselben Clips, begrenzte gleichzeitige Ereignisse, Ducking unter Interaktions-SFX, Fade bei Szenenwechsel. Seeded/deterministische Tests für Auswahl, Cooldowns und Profilwechsel. SFX, Geräte-Audio und Ambience separat regelbar.
-
-**Import und Freigabe:** Die erste Charge von 30 CC0-Kandidaten aus dem Audio-Import-Backlog ist in `assets/audio/sfx/` importiert (Fußschritte, Glas-Impacts, Türschließen, Soft-Fall). Die Upstream-Lizenzdeklaration und veröffentlichten SHA-256-Werte sind dokumentiert; Byte-Größen wurden gegen den Index geprüft. Vor Runtime-Freigabe stehen noch lokale SHA-256-Neuberechnung, vollständige Hörprüfung, ggf. Schnitt/Normalisierung und finaler Asset-QA-Status aus. HookSounds-Treffer bleiben Preview-Kandidaten, bis der Nutzer die konkreten Sounds ausgewählt hat. Erst danach Download-Link anfordern, Lizenz-/Planabdeckung für kommerzielle Game-Nutzung und Attribution prüfen, Nachweis dokumentieren, in OGG Vorbis konvertieren und technisch/hörend abnehmen. CC0-Samples bleiben getrennt von Runtime-Dateien, bis sie ebenfalls geprüft sind. Kein Kandidat wird allein aufgrund einer Katalogbeschreibung als final freigegeben.
-
-**Fertig wenn:** Matrix vollständig umgesetzt oder jeder offene Punkt begründet zurückgestellt ist; alle Kerninteraktionen haben passende Event-Trigger; verschiedene Lüftertypen/-stufen klingen unterscheidbar; Schritte passen zu Untergrund und Laufanimation; Tag-/Nacht-Pools variieren ohne monotone Dauerschleife; Comedy-/Easter-Egg-Sounds sind separat und über explizite Trigger/Once-Flags steuerbar; keine Stimmen werden importiert; Randomizer hat No-repeat/Cooldown/Concurrency und deterministische Tests; Lizenz-/Quellnachweise, Lautheit, Clipping, Loop-Nähte und Mobile-Wiedergabe sind geprüft; CI ist grün.
-
----
-
-## Phase M9 – Flame-Szenen
-
-### M9.1 Flame-Integration
-**Prompt:** `GameWidget` in `lib/game/` einbinden, Szenen-Manager (Wohnung, Growshop, Job-Overlay, Entsorgung). Das Spiel liest Zustand über Provider (nur Lesen) und sendet Aktionen als Intents an den Core (keine Regeln im Game). Kamera/Viewport auf Landscape-Canvas 1920×1080 (16:9) mit Safe-Area auslegen; bei abweichendem Seitenverhältnis Inhalt skaliert und ohne abgeschnittene Touch-Ziele darstellen.
-**Fertig wenn:** Platzhalter-Szene läuft mit 60 fps.
-
-### M9.2 Wohnung und Zelt
-**Prompt:** Horizontale Wohnungsszene im Landscape-Viewport: Layer für Hintergrund Tag/Abend/Nacht nach echter lokaler Zeit, Zelt geschlossen/offen, Pflanzen je Phase/Zustand, Equipment-Sprites, Tablet für „Lernen“ und Biotonne. Die Szene nutzt die 1920×1080-Referenzfläche, ordnet Zelt und Wohnraum nebeneinander an und hält HUD-/Touch-Bereiche frei. Pflanzen-Sprites nach Namensschema `pflanze_<phase>_<zustand>.png`; fehlende Assets durch Platzhalter. Equipment verwendet nur dann eine separate In-Game-Perspektive, wenn die Shop-Ansicht für Montage, Maßstab oder Form nicht passt. Im MVP zeigt die LED-Lampe AUS/EIN über zwei deckungsgleiche Zustandsbilder. Der Umluftventilator spielt Rotorframes abhängig von der eingestellten Drehzahl ab (bei 0 aus, höhere Stufe schneller); das Gehäuse bleibt stehen. Alle übrigen Equipment-Assets bleiben statisch. Flexschlauch und Stromkabel erhalten nur die tatsächlich benötigten Einbau-/Verlaufsformen. Displaywerte werden als dynamisches UI-Overlay gerendert. Interaktion per Tippen auf Objekte öffnet Panels (M8.7).
-**Fertig wenn:** Alle Phasen/Zustände sichtbar, Tag/Nacht wechselt.
-
-### M9.3 Charakter
-**Prompt:** Charakter-Komponente nach Entscheidung des Asset-Spikes A1 (ASSETS.md §4.1): Teile-Puppe (Körperteile, Haare, Kleidung als Layer mit Tint) oder Frame-Sets. Animationen Stehen, Laufen, Interagieren (4–8 Frames bzw. Transform-Animation). Kleidung/Haare/Hautfarbe anpassbar. Charakter geht zum Zelt/Tablet/Biotonne; während der Arbeitszeit nicht in der Wohnung sichtbar.
-**Fertig wenn:** Laufen/Stehen/Interagieren, Anpassung gespeichert.
-
-### M9.4 Growshop-Szene
-**Prompt:** Statische Szene mit Verkäufer-Portrait, Regalen je Kategorie (Hotspots), Übergang zur Shop-UI (M8.6). Humorvolle Dialogzeilen aus ARB (mindestens 10 Varianten).
-**Fertig wenn:** Szene verlinkt mit Shop-UI.
-
-### M9.5 Job-Overlay
-**Prompt:** Während der Schicht zeigt die Hauptszene den Job-Ort (Hintergrund + Charakter-Animation), Wohnungsaktionen gesperrt, Lernen weiter möglich. Fortschrittsbalken der Schicht (lokale Uhr).
-**Fertig wenn:** Wechsel zwischen Zuhause/Arbeit entspricht dem Kalender (M2.4).
-
-### M9.6 Entsorgungs-Szene
-**Prompt:** Kurze Szene/Animation: Überschuss und Abfälle werden unbrauchbar gemacht (zerkleinern/vermischen) und in die Biotonne gebracht (Texte aus ARB, kein „Wegwerfen auf Straße“). Zeigt Lern-Eintrag „Warum?“ (CanG).
-**Fertig wenn:** Szene wird nach `disposeSurplus` abgespielt, überspringbar.
-
----
-
-## Phase M10 – Erinnerungen, Debug, Backup-UI
-
-### M10.1 Nutzerkonfigurierte Erinnerung
-**Prompt:** Optionale wiederkehrende Erinnerung (Intervall vom Spieler gewählt, z. B. alle 12/24 h, Uhrzeit), über `flutter_local_notifications`. Standard: **aus**. Textinhalt neutral („Zeit, kurz nach deinem Grow zu sehen“). POST_NOTIFICATIONS erst auf Nutzeraktion anfragen. Keine automatischen Hinweise zu Gießen/Zustand (G11). Beim Deaktivieren alle geplanten Benachrichtigungen entfernen; nach Neustart des Geräts wiederherstellen (BOOT-Handling prüfen).
-**Fertig wenn:** Tests mit Fake-Scheduler, manueller Geräte-Test.
-
-### M10.2 Debug-Menü (nur Debug-Build)
-**Prompt:** Debug-Screen: Debug-Zeitfaktor (bis 1000x) **nur im Debug-Build** (Release-Check im Test), Zeit vorstellen (+1 h/+1 Tag/+1 Woche), Pflanzen-Phase setzen, Werte setzen, Coins hinzufügen, Seed ansehen, Spielstand dumpen, Log ansehen. Kein Zugriff in Release (Compile-Flag + Test).
-**Fertig wenn:** Release-Build enthält das Menü nicht (Test).
-
-### M10.3 Backup-UI
-**Prompt:** Export als Datei (Share-Sheet) und Import (File-Picker) mit Validierung/Migration, Warnung vor Überschreiben, Hinweis, dass Coins im Spielstand liegen. Informationstext zu Android Auto Backup (Aktivierung im System).
-**Fertig wenn:** Export/Import-Roundtrip auf Gerät.
-
----
-
-## Phase M11 – Qualität und Beta
-
-### M11.1 Integrationstest Erfolgskriterium
-**Prompt:** `integration_test`: Neustart → Altersabfrage → Kursteil 1–7 (mit Prüfungen, im Test Fragen deterministisch) → Abschlussprüfung → Kauf Basis-Setup → Samen pflanzen → (Debug-Zeitvorlauf) Wachstum → Ernte → Trocknung → Curing → Report → Überschuss entsorgen → Spielstand speichern/laden. Ein zweiter Test deckt den Todes-Pfad und Auswertung ab.
-**Fertig wenn:** Beide Integrationstests laufen in einem GitHub-Actions-Android-Emulator-Job grün; lokale Emulator-/SDK-Ausführung ist kein Prüfungsnachweis.
-
-### M11.2 Performance und Stabilität
-**Prompt:** Profil auf Mittelklasse-Gerät: Frame-Zeiten, Speicher, Start-Zeit, Offline-Nachholen 30 Tage, Savegame-Größe. Behebe Engpässe, dokumentiere Ergebnisse in `docs/perf.md`. Teste Lebenszyklus (Kill, Rotation gesperrt, Low-Memory).
-**Fertig wenn:** Ziele aus agents.md §7 erreicht oder Abweichung begründet.
-
-### M11.3 Beta-Vorbereitung (20 Tester)
-**Prompt:** Erstelle `docs/beta_plan.md`: Play-Console Internal/Closed Testing Track einrichten, Tester-Gruppe (20 Personen: Anfänger, Fortgeschrittene, mindestens 3 Personen mit echter Grow-Erfahrung für den Faktencheck), Feedback-Formular (Verständlichkeit der Lerninhalte, Balancing, Bugs), Anleitung zum Log-Export, Auswertungsvorlage. Füge ein In-App-Feedback-Menü (E-Mail-Intent mit optionalem Log-Anhang, nur nach Zustimmung) hinzu.
-**Fertig wenn:** Testing-Track bereit, Dokumente vorhanden, App-Version in Beta geladen.
-
-### M11.4 Compliance-Durchlauf
-**Prompt:** Gehe COMPLIANCE.md §8 Punkt für Punkt durch, hake ab oder dokumentiere offene Punkte in `docs/compliance_report.md` (Wortlisten-Check, Strain-/Brand-Registry, Lerninhalte `approved`, Datenschutzerklärung, Impressum, Data-Safety-Entwurf, Altersfreigabe-Entwurf). Entscheide mit mir über Flag `kEnableIllegalPath` (MVP: aus, nicht enthalten).
-**Fertig wenn:** Report vollständig, offene Punkte priorisiert.
-
-**Erfolgs-Check MVP:** Kurs + Prüfung abschließbar, ein Grow vollständig durchspielbar, Speichern/Laden/Offline funktioniert, Beta-Tester konnten ohne Hilfe spielen.
+**Review-Hinweis:** Beispielteil für M6.1. Fachreview, Quellenprüfung und rechtliche Freigabe stehen noch aus; deshalb bleibt der Status `needsReview`.
