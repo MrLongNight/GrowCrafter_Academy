@@ -8,7 +8,7 @@ on:
       - "assets/**/*.png"
       - "assets/manifest.json"
       - "assets/processing.json"
-      - "docs/ASSET_STATUS.md"
+      - "docs/assets/ASSET_STATUS.md"
       - "tool/assets/audit_assets.py"
       - ".github/workflows/asset-audit.yml"
 
