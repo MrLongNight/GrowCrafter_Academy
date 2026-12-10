@@ -30,6 +30,7 @@ learningGoals:
   - Understand the course structure
 sources:
   - https://example.org/one
+  - https://example.org/two
 ---
 # Welcome
 Draft content.

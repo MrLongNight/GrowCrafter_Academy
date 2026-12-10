@@ -2,7 +2,7 @@
 enum CourseType { basic, advanced, expert, seminar }
 
 /// Supported learning tracks.
-enum CourseTrack { indoor, outdoor }
+enum CourseTrack { indoor, outdoor, livingSoil, rockwool, hydro }
 
 /// Editorial state of a learning section.
 enum ContentReviewStatus { draft, needsReview, approved }
@@ -134,7 +134,7 @@ final class CourseContentValidator {
           if (!sectionIds.add(section.id)) {
             errors.add('Duplicate section ID: ${section.id}');
           }
-          if (section.sources.isEmpty ||
+          if (section.sources.length < 2 ||
               section.sources.any((source) => source.trim().isEmpty)) {
             errors.add('Section ${section.id} has no valid sources.');
           }

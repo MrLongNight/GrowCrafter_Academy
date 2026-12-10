@@ -7,7 +7,7 @@ void main() {
     kind: SectionKind.markdown,
     contentRef: 'assets/content/de/indoor_basics/$id.md',
     reviewStatus: status,
-    sources: const ['https://example.org/reference'],
+    sources: const ['https://example.org/reference', 'https://example.org/second'],
   );
 
   Course course({
