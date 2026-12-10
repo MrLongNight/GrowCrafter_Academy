@@ -58,6 +58,11 @@ flutter:
   generate: true
   assets:
     - assets/data/strains.json
+    # Runtime art and audio only. Drafts, source files, samples and music candidates are excluded.
+    - assets/sprites/
+    - assets/audio/sfx/
+    - assets/audio/music/growcrafter_deep_dub_loop.ogg
+    - assets/audio/music/variants/
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
