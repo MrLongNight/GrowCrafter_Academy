@@ -49,11 +49,7 @@ final class StoredHarvest {
         grams <= 0) {
       throw const FormatException('Invalid stored harvest fields.');
     }
-    return StoredHarvest(
-      id: id,
-      strainId: strainId,
-      dryWeightGrams: grams,
-    );
+    return StoredHarvest(id: id, strainId: strainId, dryWeightGrams: grams);
   }
 
   const StoredHarvest._({

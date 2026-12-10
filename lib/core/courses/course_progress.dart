@@ -59,7 +59,11 @@ final class CourseProgress {
     required bool examsEnabled,
     required Set<String> requiredBaseSectionIds,
   }) {
-    if (examsEnabled) return examPassed;
+    if (examsEnabled) {
+      return examPassed &&
+          requiredBaseSectionIds.isNotEmpty &&
+          readSectionIds.containsAll(requiredBaseSectionIds);
+    }
     return requiredBaseSectionIds.isNotEmpty &&
         readSectionIds.containsAll(requiredBaseSectionIds) &&
         understoodSectionIds.containsAll(requiredBaseSectionIds);
