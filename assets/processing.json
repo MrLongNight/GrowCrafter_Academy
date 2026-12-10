@@ -1746,15 +1746,16 @@
           19,
           145
         ],
-        "chroma_tolerance": 0.1,
+        "chroma_tolerance": 0.08,
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "auto_color_from_border": true,
         "auto_chroma_tolerance": 0.1,
         "min_removed_fraction": 0.1,
-        "max_residual_edge_fraction": 0.02
+        "max_residual_edge_fraction": 0.02,
+        "remove_interior_key": true
       },
-      "qa_note": "Single-stage plant body master. Inspect alpha edges, leaf silhouette and growth-stage continuity before approval."
+      "qa_note": "QA correction: remove enclosed magenta chroma-key gaps between branches as well as the outer background. Verify no pink remains and all leaf edges/black outlines are preserved."
     },
     {
       "id": "plant_growth_veg2_mid",
@@ -1771,15 +1772,16 @@
           19,
           145
         ],
-        "chroma_tolerance": 0.1,
+        "chroma_tolerance": 0.08,
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "auto_color_from_border": true,
         "auto_chroma_tolerance": 0.1,
         "min_removed_fraction": 0.1,
-        "max_residual_edge_fraction": 0.02
+        "max_residual_edge_fraction": 0.02,
+        "remove_interior_key": true
       },
-      "qa_note": "Single-stage plant body master. Inspect alpha edges, leaf silhouette and growth-stage continuity before approval."
+      "qa_note": "QA correction: remove enclosed magenta chroma-key gaps between branches as well as the outer background. Verify no pink remains and all leaf edges/black outlines are preserved."
     },
     {
       "id": "plant_growth_veg3_late",
@@ -1796,15 +1798,16 @@
           19,
           145
         ],
-        "chroma_tolerance": 0.1,
+        "chroma_tolerance": 0.08,
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "auto_color_from_border": true,
         "auto_chroma_tolerance": 0.1,
         "min_removed_fraction": 0.1,
-        "max_residual_edge_fraction": 0.02
+        "max_residual_edge_fraction": 0.02,
+        "remove_interior_key": true
       },
-      "qa_note": "Single-stage plant body master. Inspect alpha edges, leaf silhouette and growth-stage continuity before approval."
+      "qa_note": "QA correction: remove enclosed magenta chroma-key gaps between branches as well as the outer background. Verify no pink remains and all leaf edges/black outlines are preserved."
     },
     {
       "id": "plant_growth_flower1_early",
@@ -1821,15 +1824,16 @@
           19,
           145
         ],
-        "chroma_tolerance": 0.1,
+        "chroma_tolerance": 0.08,
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "auto_color_from_border": true,
         "auto_chroma_tolerance": 0.1,
         "min_removed_fraction": 0.1,
-        "max_residual_edge_fraction": 0.02
+        "max_residual_edge_fraction": 0.02,
+        "remove_interior_key": true
       },
-      "qa_note": "Single-stage plant body master. Inspect alpha edges, leaf silhouette and growth-stage continuity before approval."
+      "qa_note": "QA correction: remove enclosed magenta chroma-key gaps between branches as well as the outer background. Verify no pink remains and all leaf edges/black outlines are preserved."
     },
     {
       "id": "plant_growth_flower2_mid",
@@ -1846,15 +1850,16 @@
           19,
           145
         ],
-        "chroma_tolerance": 0.1,
+        "chroma_tolerance": 0.08,
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "auto_color_from_border": true,
         "auto_chroma_tolerance": 0.1,
         "min_removed_fraction": 0.1,
-        "max_residual_edge_fraction": 0.02
+        "max_residual_edge_fraction": 0.02,
+        "remove_interior_key": true
       },
-      "qa_note": "Single-stage plant body master. Inspect alpha edges, leaf silhouette and growth-stage continuity before approval."
+      "qa_note": "QA correction: remove enclosed magenta chroma-key gaps between branches as well as the outer background. Verify no pink remains and all leaf edges/black outlines are preserved."
     },
     {
       "id": "plant_growth_flower3_late",
@@ -1871,15 +1876,16 @@
           19,
           145
         ],
-        "chroma_tolerance": 0.1,
+        "chroma_tolerance": 0.08,
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "auto_color_from_border": true,
         "auto_chroma_tolerance": 0.1,
         "min_removed_fraction": 0.1,
-        "max_residual_edge_fraction": 0.02
+        "max_residual_edge_fraction": 0.02,
+        "remove_interior_key": true
       },
-      "qa_note": "Single-stage plant body master. Inspect alpha edges, leaf silhouette and growth-stage continuity before approval."
+      "qa_note": "QA correction: remove enclosed magenta chroma-key gaps between branches as well as the outer background. Verify no pink remains and all leaf edges/black outlines are preserved."
     },
     {
       "id": "plant_growth_harvest_ready",
@@ -1896,15 +1902,16 @@
           19,
           145
         ],
-        "chroma_tolerance": 0.1,
+        "chroma_tolerance": 0.08,
         "edge_tolerance": 0.22,
         "min_brightness": 35,
         "auto_color_from_border": true,
         "auto_chroma_tolerance": 0.1,
         "min_removed_fraction": 0.1,
-        "max_residual_edge_fraction": 0.02
+        "max_residual_edge_fraction": 0.02,
+        "remove_interior_key": true
       },
-      "qa_note": "Single-stage plant body master. Inspect alpha edges, leaf silhouette and growth-stage continuity before approval."
+      "qa_note": "QA correction: remove enclosed magenta chroma-key gaps between branches as well as the outer background. Verify no pink remains and all leaf edges/black outlines are preserved."
     }
   ]
 }

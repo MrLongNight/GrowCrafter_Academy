@@ -8,3 +8,5 @@ Die erste aktive Reihe besteht aus vier Einzelbildern (VEG1 früh, VEG2 mittel, 
 - FLOWER2 mittel: `plant_growth_flower2_mid_final.png`
 - FLOWER3 spät: `plant_growth_flower3_late_final.png`
 - Erntereif: `plant_growth_harvest_ready_final.png`
+
+**Alpha-Korrektur:** Für alle sieben neuen Pflanzenphasen ist die Entfernung eingeschlossener Magenta-Key-Flächen aktiviert. Die erste QA-Runde zeigte Pink-Reste in den Zwischenräumen der Zweige; die Dateien werden deshalb erneut verarbeitet und vor einer Freigabe visuell geprüft.
