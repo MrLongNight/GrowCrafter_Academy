@@ -94,8 +94,7 @@ final class CourseContentLoader {
     }
 
     final document = _parse(source, resolvedLanguage, usedFallback);
-    if (releaseBuild &&
-        document.reviewStatus != ContentReviewStatus.approved) {
+    if (releaseBuild && document.reviewStatus != ContentReviewStatus.approved) {
       throw FormatException(
         'Unapproved content cannot be loaded in a release build: ${document.id}',
       );

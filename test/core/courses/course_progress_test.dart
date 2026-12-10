@@ -49,34 +49,38 @@ void main() {
   ).recordExamResult(passed: true);
 
   group('CourseProgress', () {
-    test('requires every base section read and understood when exams are off', () {
-      var progress = CourseProgress(courseId: 'indoor_basics', partId: 'part_1')
-          .markSectionRead('a')
-          .markSectionUnderstood('a');
-      expect(
-        progress.isComplete(
-          examsEnabled: false,
-          requiredBaseSectionIds: {'a', 'b'},
-        ),
-        isFalse,
-      );
-      progress = progress.markSectionRead('b').markSectionUnderstood('b');
-      expect(
-        progress.isComplete(
-          examsEnabled: false,
-          requiredBaseSectionIds: {'a', 'b'},
-        ),
-        isTrue,
-      );
-    });
+    test(
+      'requires every base section read and understood when exams are off',
+      () {
+        var progress = CourseProgress(
+          courseId: 'indoor_basics',
+          partId: 'part_1',
+        ).markSectionRead('a').markSectionUnderstood('a');
+        expect(
+          progress.isComplete(
+            examsEnabled: false,
+            requiredBaseSectionIds: {'a', 'b'},
+          ),
+          isFalse,
+        );
+        progress = progress.markSectionRead('b').markSectionUnderstood('b');
+        expect(
+          progress.isComplete(
+            examsEnabled: false,
+            requiredBaseSectionIds: {'a', 'b'},
+          ),
+          isTrue,
+        );
+      },
+    );
 
     test('requires a passed exam when exams are enabled', () {
-      var progress = CourseProgress(courseId: 'indoor_basics', partId: 'part_1');
+      var progress = CourseProgress(
+        courseId: 'indoor_basics',
+        partId: 'part_1',
+      );
       expect(
-        progress.isComplete(
-          examsEnabled: true,
-          requiredBaseSectionIds: {'a'},
-        ),
+        progress.isComplete(examsEnabled: true, requiredBaseSectionIds: {'a'}),
         isFalse,
       );
       progress = progress.recordExamResult(passed: false);
@@ -95,12 +99,15 @@ void main() {
     });
 
     test('requires reading before understanding and round-trips', () {
-      final progress = CourseProgress(courseId: 'course', partId: 'part')
-          .markSectionRead('a')
-          .markSectionUnderstood('a');
+      final progress = CourseProgress(
+        courseId: 'course',
+        partId: 'part',
+      ).markSectionRead('a').markSectionUnderstood('a');
       expect(
-        () => CourseProgress(courseId: 'course', partId: 'part')
-            .markSectionUnderstood('a'),
+        () => CourseProgress(
+          courseId: 'course',
+          partId: 'part',
+        ).markSectionUnderstood('a'),
         throwsStateError,
       );
       expect(
@@ -167,8 +174,10 @@ void main() {
     });
 
     test('exams disabled uses read and understood completion', () {
-      var progress = CourseProgress(courseId: 'indoor_basics', partId: 'part_1')
-          .markSectionRead('section_part_1');
+      var progress = CourseProgress(
+        courseId: 'indoor_basics',
+        partId: 'part_1',
+      ).markSectionRead('section_part_1');
       final incomplete = UnlockService.completePart(
         progress: progress,
         part: part('part_1'),
