@@ -31,7 +31,7 @@ jobs:
           python -m pip install kittenml soundfile numpy
 
       - name: Validate comparison configuration
-        run: python -m unittest tools/audio/test_kitten_tts_comparison.py -v
+        run: python -m unittest discover -s tools/audio -p "test_kitten_tts_comparison.py" -v
 
       - name: Generate voice comparison pack
         run: python tools/audio/generate_kitten_tts_comparison.py
