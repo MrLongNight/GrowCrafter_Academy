@@ -1,6 +1,6 @@
 # Szenen- und Ambient-Asset-Inventar – 10.12.2026
 
-Status: **42 generierte Konzept-PNGs, noch nicht in den Git-Assetordnern importiert.** Alle Einträge sind `draft`; kein Bild ist als Runtime-Asset freigegeben. Szenenhintergründe bleiben opak. Chroma-Key-Overlays benötigen echte Alpha-Konvertierung und Kanten-QA.
+Status: **42 generierte Konzept-PNGs; 38 Szenen-Assets sind in `main` importiert und im zentralen Manifest registriert, 4 zusätzliche Sprite-Sheets bleiben Konzeptquellen.** Alle Einträge sind `draft`; kein Bild ist als Runtime-Asset freigegeben. Szenenhintergründe bleiben opak. Overlays wurden per randverbundenem Magenta-Key in Alpha-PNGs umgewandelt; visuelle Freigabe bleibt offen.
 
 ## A. Szenenhintergründe – 23 Bilder
 
