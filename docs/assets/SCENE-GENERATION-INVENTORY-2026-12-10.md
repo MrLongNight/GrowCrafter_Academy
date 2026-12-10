@@ -9,7 +9,7 @@ Status: **38 generierte Konzept-PNGs, noch nicht in den Git-Assetordnern importi
 |---|---|---|---|
 | Stadtpark | [PNG](https://nebulacafe.studio/api/image/cmxhkq833000vjq07xw5hk3kq?i=0) | [PNG](https://nebulacafe.studio/api/image/cmxhkrzsf0003l208wbs4pdrk?i=0) | [PNG](https://nebulacafe.studio/api/image/cmxhkthsd000dl208utjmj57u?i=0) |
 | Einkaufsstraße | [PNG](https://nebulacafe.studio/api/image/cmxhkqf6f000xjq07kx9tb1qm?i=0) | [PNG](https://nebulacafe.studio/api/image/cmxhks8730005l208zigbt8oq?i=0) | [PNG](https://nebulacafe.studio/api/image/cmxhktrd7000fl208q3qg79ub?i=0) |
-| Wohnstraße | [PNG](https://nebulacafe.studio/api/image/cmxhkqm6z000zjq07jnj1rqak?i=0) | [PNG](https://nebulacafe.studio/api/image/cmxhksh9i0007l2083rua6c25?i=0) | [PNG](https://nebulacafe.studio/api/image/cmxhk tzyw000hl208tt6y1inv?i=0) |
+| Wohnstraße | [PNG](https://nebulacafe.studio/api/image/cmxhkqm6z000zjq07jnj1rqak?i=0) | [PNG](https://nebulacafe.studio/api/image/cmxhksh9i0007l2083rua6c25?i=0) | [PNG](https://nebulacafe.studio/api/image/cmxhktzyw000hl208tt6y1inv?i=0) |
 | Schlafzimmer | [PNG](https://nebulacafe.studio/api/image/cmxhkqt4k0011jq07wvymjq78?i=0) | [PNG](https://nebulacafe.studio/api/image/cmxhkspxo0009l208jm9o0dg9?i=0) | [PNG](https://nebulacafe.studio/api/image/cmxhku9bi000jl208562zgc4t?i=0) |
 | Balkon/Terrasse | [PNG](https://nebulacafe.studio/api/image/cmxhkrevf0001l20882aaxavo?i=0) | [PNG](https://nebulacafe.studio/api/image/cmxhkt0em000bl208ncjaa6ei?i=0) | [PNG](https://nebulacafe.studio/api/image/cmxhkuhjr000ll208apn79ta3?i=0) |
 
