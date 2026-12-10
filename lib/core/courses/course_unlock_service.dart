@@ -158,7 +158,6 @@ final class CourseUnlockState {
     'growModeUnlocked': growModeUnlocked,
   };
 
-
 }
 
 
@@ -255,6 +254,7 @@ abstract final class UnlockService {
     }
     return state.copyWith(growModeUnlocked: true);
   }
+
   /// Completes a part and emits an event if this transition unlocks grow mode.
   static CourseUnlockResult completePartWithEvents({
     required CourseProgress progress,

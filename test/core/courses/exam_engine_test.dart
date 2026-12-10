@@ -9,7 +9,7 @@ void main() {
     id: 'part_1',
     questions: List.generate(
       15,
-    (index) => ExamQuestion(
+      (index) => ExamQuestion(
       id: 'q$index',
       partId: 'part_1',
       sectionRef: 'section_$index',

@@ -48,6 +48,33 @@ final class ExamQuestion {
     }
   }
 
+  /// Restores a validated question from JSON.
+  factory ExamQuestion.fromJson(Map<String, Object?> json) {
+    final difficultyName = json['difficulty'];
+    final reviewName = json['reviewStatus'];
+    final correctIndex = json['correctIndex'];
+    final difficulty = ExamDifficulty.values.where(
+      (value) => value.name == difficultyName,
+    );
+    final reviewStatus = ContentReviewStatus.values.where(
+      (value) => value.name == reviewName,
+    );
+    if (difficulty.isEmpty || reviewStatus.isEmpty || correctIndex is! int) {
+      throw const FormatException('Invalid exam question metadata.');
+    }
+    return ExamQuestion(
+      id: _readString(json, 'id'),
+      partId: _readString(json, 'partId'),
+      sectionRef: _readString(json, 'sectionRef'),
+      text: _readString(json, 'text'),
+      answers: readJsonStringArray(json['answers'], 'answers'),
+      correctIndex: correctIndex,
+      explanation: _readString(json, 'explanation'),
+      difficulty: difficulty.first,
+      sources: readJsonStringArray(json['sources'], 'sources'),
+      reviewStatus: reviewStatus.first,
+    );
+  }
   /// Stable question identifier.
   final String id;
 
@@ -92,33 +119,7 @@ final class ExamQuestion {
     'reviewStatus': reviewStatus.name,
   };
 
-  /// Restores a validated question from JSON.
-  factory ExamQuestion.fromJson(Map<String, Object?> json) {
-    final difficultyName = json['difficulty'];
-    final reviewName = json['reviewStatus'];
-    final correctIndex = json['correctIndex'];
-    final difficulty = ExamDifficulty.values.where(
-      (value) => value.name == difficultyName,
-    );
-    final reviewStatus = ContentReviewStatus.values.where(
-      (value) => value.name == reviewName,
-    );
-    if (difficulty.isEmpty || reviewStatus.isEmpty || correctIndex is! int) {
-      throw const FormatException('Invalid exam question metadata.');
-    }
-    return ExamQuestion(
-      id: _readString(json, 'id'),
-      partId: _readString(json, 'partId'),
-      sectionRef: _readString(json, 'sectionRef'),
-      text: _readString(json, 'text'),
-      answers: readJsonStringArray(json['answers'], 'answers'),
-      correctIndex: correctIndex,
-      explanation: _readString(json, 'explanation'),
-      difficulty: difficulty.first,
-      sources: readJsonStringArray(json['sources'], 'sources'),
-      reviewStatus: reviewStatus.first,
-    );
-  }
+
 }
 
 /// Validated question collection for one exam or the final exam.
@@ -137,6 +138,21 @@ final class ExamPool {
     return ExamPool._(id, List.unmodifiable(questions));
   }
 
+  /// Restores and validates a question pool from JSON.
+  factory ExamPool.fromJson(Map<String, Object?> json) {
+    final rawQuestions = json['questions'];
+    if (rawQuestions is! List) {
+      throw const FormatException('Exam pool questions must be a list.');
+    }
+    return ExamPool(
+      id: _readString(json, 'id'),
+      questions: rawQuestions
+          .map(
+            (item) => ExamQuestion.fromJson(readJsonObject(item, 'question')),
+          )
+          .toList(),
+    );
+  }
   const ExamPool._(this.id, this.questions);
 
   /// Stable pool identifier.
@@ -151,19 +167,7 @@ final class ExamPool {
     'questions': questions.map((question) => question.toJson()).toList(),
   };
 
-  /// Restores and validates a question pool from JSON.
-  factory ExamPool.fromJson(Map<String, Object?> json) {
-    final rawQuestions = json['questions'];
-    if (rawQuestions is! List) {
-      throw const FormatException('Exam pool questions must be a list.');
-    }
-    return ExamPool(
-      id: _readString(json, 'id'),
-      questions: rawQuestions
-           .map((item) => ExamQuestion.fromJson(readJsonObject(item, 'question')))
-          .toList(),
-    );
-  }
+
 }
 
 /// One immutable exam attempt with shuffled question and answer order.
