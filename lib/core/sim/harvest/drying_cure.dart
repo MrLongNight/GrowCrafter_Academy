@@ -51,8 +51,7 @@ final class DryingBatch {
     final progress = (effectiveSeconds / harvestDryingTargetSeconds)
         .clamp(0, 1)
         .toDouble();
-    return wetWeightGrams *
-        (1 - (1 - harvestDryWeightRatio) * progress);
+    return wetWeightGrams * (1 - (1 - harvestDryWeightRatio) * progress);
   }
 
   /// Quality after drying speed and humidity-related mold pressure.
@@ -62,9 +61,7 @@ final class DryingBatch {
       effectiveSeconds / math.max(1, elapsedSeconds) - 1.15,
     );
     final moldPenalty = moldRisk ? harvestDryingMoldPenalty : 0.0;
-    return (initialQuality -
-            tooFast * harvestDryingFastPenalty -
-            moldPenalty)
+    return (initialQuality - tooFast * harvestDryingFastPenalty - moldPenalty)
         .clamp(0, 1)
         .toDouble();
   }
@@ -101,7 +98,8 @@ final class DryingBatch {
       wetWeightGrams: wetWeightGrams,
       elapsedSeconds: elapsedSeconds + elapsed.inSeconds,
       effectiveSeconds:
-          effectiveSeconds + elapsed.inSeconds * temperatureFactor * humidityFactor,
+          effectiveSeconds +
+          elapsed.inSeconds * temperatureFactor * humidityFactor,
       initialQuality: initialQuality,
       relativeHumidityPercent: relativeHumidityPercent,
     );
@@ -172,9 +170,7 @@ final class CuringJar {
         highHumiditySeconds /
         harvestSecondsPerDay *
         harvestCuringHighHumidityPenaltyPerDay;
-    return (baseQuality + improvement - humidityPenalty)
-        .clamp(0, 1)
-        .toDouble();
+    return (baseQuality + improvement - humidityPenalty).clamp(0, 1).toDouble();
   }
 
   /// Current estimated humidity inside the jar.
@@ -185,10 +181,7 @@ final class CuringJar {
         sinceLastBurp.isNegative) {
       throw ArgumentError('Invalid curing humidity input.');
     }
-    final decay = math.pow(
-      0.5,
-      sinceLastBurp.inSeconds / harvestSecondsPerDay,
-    );
+    final decay = math.pow(0.5, sinceLastBurp.inSeconds / harvestSecondsPerDay);
     return (roomHumidityPercent - burpOffsetPercent * decay)
         .clamp(0, 100)
         .toDouble();
@@ -209,11 +202,13 @@ final class CuringJar {
       dryWeightGrams: dryWeightGrams,
       baseQuality: baseQuality,
       elapsedSeconds: elapsedSeconds + elapsed.inSeconds,
-      highHumiditySeconds: highHumiditySeconds +
+      highHumiditySeconds:
+          highHumiditySeconds +
           (roomHumidityPercent >= harvestCuringHighHumidityThreshold
               ? elapsed.inSeconds
               : 0),
-      burpOffsetPercent: burpOffsetPercent *
+      burpOffsetPercent:
+          burpOffsetPercent *
           math.pow(0.5, elapsed.inSeconds / harvestSecondsPerDay),
       burpCount: burpCount,
     );
