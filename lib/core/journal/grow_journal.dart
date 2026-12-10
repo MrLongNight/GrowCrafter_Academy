@@ -13,11 +13,7 @@ final class GrowJournal {
   /// Creates an empty journal for [growId].
   factory GrowJournal({required String growId}) {
     if (growId.trim().isEmpty) throw ArgumentError.value(growId, 'growId');
-    return GrowJournal._(
-      growId: growId,
-      samples: const [],
-      entries: const [],
-    );
+    return GrowJournal._(growId: growId, samples: const [], entries: const []);
   }
 
   const GrowJournal._({
@@ -28,8 +24,10 @@ final class GrowJournal {
 
   /// Stable grow identifier.
   final String growId;
+
   /// Ordered chart samples, limited to two per simulation day.
   final List<JournalSample> samples;
+
   /// Ordered event, action and phase-image entries.
   final List<JournalEntry> entries;
 
@@ -91,7 +89,8 @@ final class GrowJournal {
     required String phaseId,
   }) {
     if (entries.any(
-      (entry) => entry.kind == JournalEntryKind.phaseImage && entry.id == imageId,
+      (entry) =>
+          entry.kind == JournalEntryKind.phaseImage && entry.id == imageId,
     )) {
       throw ArgumentError.value(imageId, 'imageId', 'Duplicate phase image.');
     }
@@ -134,12 +133,14 @@ final class GrowJournal {
     if (growId is! String || growId.trim().isEmpty) {
       throw const FormatException('Invalid journal grow ID.');
     }
-    final samples = _readRecordList(json['samples'], 'samples')
-        .map(JournalSample.fromJson)
-        .toList();
-    final entries = _readRecordList(json['entries'], 'entries')
-        .map(JournalEntry.fromJson)
-        .toList();
+    final samples = _readRecordList(
+      json['samples'],
+      'samples',
+    ).map(JournalSample.fromJson).toList();
+    final entries = _readRecordList(
+      json['entries'],
+      'entries',
+    ).map(JournalEntry.fromJson).toList();
     _validateSamples(samples);
     return GrowJournal._(
       growId: growId,

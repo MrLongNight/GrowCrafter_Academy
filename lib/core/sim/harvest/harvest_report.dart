@@ -40,6 +40,7 @@ final class HarvestReport {
         );
       }
     }
+
     final weakestFirst = quality.components.entries.toList()
       ..sort((left, right) => left.value.compareTo(right.value));
     for (final entry in weakestFirst) {

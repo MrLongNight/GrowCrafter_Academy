@@ -5,14 +5,19 @@ import 'package:growcrafter_academy/core/events/game_event.dart';
 abstract final class DeathLearningIds {
   /// Watering and moisture management.
   static const String watering = 'indoor_basics_watering';
+
   /// Nutrient and fertilizer management.
   static const String nutrients = 'indoor_basics_fertilizing';
+
   /// Temperature and humidity management.
   static const String climate = 'indoor_basics_climate_weather';
+
   /// Lighting setup and schedule.
   static const String lighting = 'indoor_basics_light';
+
   /// Substrate and pot selection.
   static const String substrate = 'indoor_basics_soil_pots';
+
   /// Seed selection and germination.
   static const String genetics = 'indoor_basics_seeds_genetics';
 }
@@ -59,12 +64,16 @@ final class DeathTimelinePoint {
 
   /// Simulation timestamp of this sample.
   final int timeSeconds;
+
   /// Substrate moisture at the sample time.
   final double moisturePercent;
+
   /// Room temperature at the sample time.
   final double temperatureCelsius;
+
   /// Relative humidity at the sample time.
   final double humidityPercent;
+
   /// Plant stress at the sample time.
   final double stressPercent;
 }
@@ -79,6 +88,7 @@ final class DeathLearningRecommendation {
 
   /// Stable learning-content identifier.
   final String contentId;
+
   /// Stable reason key for localized presentation.
   final String reason;
 }
@@ -177,12 +187,16 @@ final class DeathReport {
 
   /// Typed reason the plant died.
   final PlantDeathCause cause;
+
   /// Simulation timestamp when death occurred.
   final int deathTimeSeconds;
+
   /// Ordered environmental samples retained from the final seven days.
   final List<DeathTimelinePoint> timeline;
+
   /// Up to three stable contributing-factor identifiers.
   final List<String> contributingFactors;
+
   /// Deduplicated learning links relevant to the cause and factors.
   final List<DeathLearningRecommendation> recommendations;
 }

@@ -34,12 +34,16 @@ final class JournalSample {
 
   /// Simulation timestamp.
   final int timeSeconds;
+
   /// Substrate moisture percentage.
   final double moisturePercent;
+
   /// Room temperature in Celsius.
   final double temperatureCelsius;
+
   /// Relative humidity percentage.
   final double humidityPercent;
+
   /// Plant stress percentage.
   final double stressPercent;
 

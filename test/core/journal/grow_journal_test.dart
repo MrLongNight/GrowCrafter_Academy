@@ -52,7 +52,9 @@ void main() {
           .recordAction(
             timeSeconds: 200,
             actionId: 'adjust_climate',
-            parameters: {'target': {'humidity': 55}},
+            parameters: {
+              'target': {'humidity': 55},
+            },
           );
       final restored = GrowJournal.fromJson(journal.toJson());
 

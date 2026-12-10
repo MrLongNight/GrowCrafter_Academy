@@ -4,8 +4,10 @@ import 'package:growcrafter_academy/core/state/json_value.dart';
 enum JournalEntryKind {
   /// Simulation or system event.
   event,
+
   /// Player-initiated action.
   action,
+
   /// Reference to a phase image stored elsewhere.
   phaseImage,
 }
@@ -39,10 +41,13 @@ final class JournalEntry {
 
   /// Simulation timestamp.
   final int timeSeconds;
+
   /// Entry category.
   final JournalEntryKind kind;
+
   /// Stable event, action or image identifier.
   final String id;
+
   /// JSON-compatible parameters or phase metadata.
   final Map<String, Object?> data;
 
