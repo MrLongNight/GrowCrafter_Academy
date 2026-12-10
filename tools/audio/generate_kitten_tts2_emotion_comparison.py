@@ -20,8 +20,8 @@ VOICES = ("Bella", "Bruno", "Maeve", "Marcus")
 VOICE_LABELS = {
     "Bella": "legacy female baseline",
     "Bruno": "legacy male baseline",
-    "Maeve": "exclusive female cozy storyteller",
-    "Marcus": "exclusive male smooth radio-DJ voice",
+    "Maeve": "additional female cozy storyteller",
+    "Marcus": "additional male smooth radio-DJ voice",
 }
 OUT = Path("artifacts/kitten-tts-2-emotion-comparison")
 ASSET_DIR = Path("assets/audio/samples/voices/kitten_tts_2_emotion_comparison")
@@ -44,6 +44,8 @@ EMOTIONS = (
     ("stern", "[stern]"),
     ("surprised", "[surprised]"),
 )
+
+EMPHASIS = ("I told you (((never))) to open that door.",)
 
 VOCAL_EVENTS = (
     ("joyful_laugh", "[joyful] I cannot believe it <laugh> this is fantastic!"),
@@ -103,6 +105,11 @@ def main() -> int:
         for voice in VOICES
         for variant, text in VOCAL_EVENTS
     )
+    jobs.extend(
+        (voice, "emphasis", text)
+        for voice in VOICES
+        for text in EMPHASIS
+    )
 
     rows = []
     failures = []
@@ -160,7 +167,7 @@ def main() -> int:
         f"- Expression preset: {PRESET}",
         "- Speed: model default / standard; no speed override or speed variants",
         "- Voices: Bella (legacy female baseline), Bruno (legacy male baseline), "
-        "Maeve (exclusive female cozy storyteller), Marcus (exclusive male smooth radio-DJ voice)",
+        "Maeve (additional female cozy storyteller), Marcus (additional male smooth radio-DJ voice)",
         f"- Generated: {len(rows)} / {len(jobs)} samples",
         f"- Runtime: {time.monotonic() - started:.1f} seconds",
         f"- Audio: mono, {sample_rate} Hz WAV; OGG Vorbis mono, 44.1 kHz, q5",
@@ -175,8 +182,11 @@ def main() -> int:
         "",
         "## Vocal events",
         "",
-        "Each voice also has laugh, gasp, sigh and scoff examples. These are separate "
-        "from the emotion samples and use inline event tags.",
+        "Each voice also has laugh, gasp, sigh and scoff examples using documented inline event tags.",
+        "",
+        "## Emphasis",
+        "",
+        "Each voice has one emphasis sample using the documented triple-parenthesis markup.",
         "",
         "## Important",
         "",
@@ -188,7 +198,7 @@ def main() -> int:
         "## Results",
         "",
         "| Voice | Profile | Variant | Duration | OGG asset |",
-        "|---|---|---:|---|",
+        "|---|---|---|---:|---|",
     ]
     for row in rows:
         report.append(
@@ -201,7 +211,7 @@ def main() -> int:
     (OUT / "texts.json").write_text(
         json.dumps(
             {"base_text": BASE_TEXT, "emotions": dict(EMOTIONS),
-             "vocal_events": dict(VOCAL_EVENTS)},
+             "vocal_events": dict(VOCAL_EVENTS), "emphasis": list(EMPHASIS)},
             indent=2,
         ) + "\n",
         encoding="utf-8",
