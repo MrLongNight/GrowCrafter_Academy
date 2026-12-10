@@ -58,3 +58,5 @@
 - Marken-/Package-Verfügbarkeit von `com.mrlongnight.growcrafteracademy` vor Store-Release prüfen.
 
 | D-026 | 2026-12-10 | M4.2 Trocknung und Curing | Deterministisches 10-Referenztage-Trocknungsmodell mit Umweltfaktoren; Curing-Qualitätsgewinn mit 14-Tage-Halbwertszeit und 8-Wochen-Auswertung | Werte sind provisorische MVP-Balancing-Defaults; Qualität und Feuchte sind spielinterne Modellwerte und müssen im Playtest geprüft werden. | TBD nach Playtest |
+
+| D-044 | 2026-12-10 | Kumulative Schimmelbelastung während der Trocknung | Schimmelrisiko akkumuliert ausschließlich die Zeit oberhalb des Feuchteschwellenwerts und bleibt nach späterer Entfeuchtung bestehen | Ein Wechsel zu unkritischer Luftfeuchte setzt bereits entstandenes Risiko nicht zurück; Regressionstest deckt den Phasenwechsel ab. | fest |

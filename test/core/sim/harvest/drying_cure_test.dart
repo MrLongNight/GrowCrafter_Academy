@@ -27,6 +27,24 @@ void main() {
       expect(batch.qualityFactor, lessThan(0.8));
     });
 
+
+    test('retains mold risk after humidity returns to a safe level', () {
+      final batch = DryingBatch.start(wetWeightGrams: 200, initialQuality: 0.8)
+          .advance(
+            elapsed: const Duration(days: 3),
+            temperatureCelsius: 20,
+            relativeHumidityPercent: 75,
+          )
+          .advance(
+            elapsed: const Duration(days: 1),
+            temperatureCelsius: 20,
+            relativeHumidityPercent: 60,
+          );
+
+      expect(batch.moldRisk, isTrue);
+      expect(batch.qualityFactor, lessThan(0.8));
+    });
+
     test('rejects invalid environment values', () {
       final batch = DryingBatch.start(wetWeightGrams: 100, initialQuality: 0.8);
       expect(
@@ -81,14 +99,12 @@ void main() {
     });
 
     test('advance is deterministic across equivalent chunks', () {
-      final batch = DryingBatch.start(
-        wetWeightGrams: 200,
-        initialQuality: 0.8,
-      ).advance(
-        elapsed: const Duration(days: 10),
-        temperatureCelsius: 20,
-        relativeHumidityPercent: 60,
-      );
+      final batch = DryingBatch.start(wetWeightGrams: 200, initialQuality: 0.8)
+          .advance(
+            elapsed: const Duration(days: 10),
+            temperatureCelsius: 20,
+            relativeHumidityPercent: 60,
+          );
       final jar = CuringJar.fromDryingBatch(batch);
       final whole = jar.advance(
         elapsed: const Duration(days: 28),

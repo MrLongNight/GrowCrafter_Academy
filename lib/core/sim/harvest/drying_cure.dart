@@ -15,6 +15,7 @@ final class DryingBatch {
       wetWeightGrams: wetWeightGrams,
       elapsedSeconds: 0,
       effectiveSeconds: 0,
+      moldExposureSeconds: 0,
       initialQuality: initialQuality,
       relativeHumidityPercent: 60,
     );
@@ -24,6 +25,7 @@ final class DryingBatch {
     required this.wetWeightGrams,
     required this.elapsedSeconds,
     required this.effectiveSeconds,
+    required this.moldExposureSeconds,
     required this.initialQuality,
     required this.relativeHumidityPercent,
   });
@@ -36,6 +38,9 @@ final class DryingBatch {
 
   /// Environment-adjusted drying time.
   final double effectiveSeconds;
+
+  /// Cumulative time spent above the mold-risk humidity threshold.
+  final int moldExposureSeconds;
 
   /// Quality entering the drying stage.
   final double initialQuality;
@@ -68,8 +73,7 @@ final class DryingBatch {
 
   /// High humidity for several days creates a deterministic mold risk.
   bool get moldRisk =>
-      relativeHumidityPercent >= harvestDryingMoldHumidityThreshold &&
-      elapsedSeconds >= harvestDryingMoldDelaySeconds;
+      moldExposureSeconds >= harvestDryingMoldDelaySeconds;
 
   /// Advances the batch using one constant environment for this interval.
   DryingBatch advance({
@@ -100,6 +104,10 @@ final class DryingBatch {
       effectiveSeconds:
           effectiveSeconds +
           elapsed.inSeconds * temperatureFactor * humidityFactor,
+      moldExposureSeconds: moldExposureSeconds +
+          (relativeHumidityPercent >= harvestDryingMoldHumidityThreshold
+              ? elapsed.inSeconds
+              : 0),
       initialQuality: initialQuality,
       relativeHumidityPercent: relativeHumidityPercent,
     );
