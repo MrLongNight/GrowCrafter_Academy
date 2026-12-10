@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+- [M4] M4.3: Gewichteten Ernte-Qualitätsscore (sechs Komponenten), 1–5-Sterne-Bewertung und deduplizierte Lernempfehlungen für schwache Komponenten/Fehler ergänzt.
+
 - [M4] Korrektur: Schimmelbelastung während der Trocknung wird kumulativ erfasst und bleibt nach sinkender Luftfeuchte bestehen; Regressionstest ergänzt. CI-Formatierungsfehler im Trocknungs-Test behoben.
 
 - [M4] M4.1: Deterministische Ernteberechnung mit Lichtenergie-, Genetik-, Pflege-, Stress-, Topf-, Dichte- und Reifegradfaktoren ergänzt; Gesamtpflegezeit je Phase wird für neue und bestehende Spielstände rückwärtskompatibel ausgewertet.

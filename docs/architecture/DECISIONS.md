@@ -60,3 +60,5 @@
 | D-026 | 2026-12-10 | M4.2 Trocknung und Curing | Deterministisches 10-Referenztage-Trocknungsmodell mit Umweltfaktoren; Curing-Qualitätsgewinn mit 14-Tage-Halbwertszeit und 8-Wochen-Auswertung | Werte sind provisorische MVP-Balancing-Defaults; Qualität und Feuchte sind spielinterne Modellwerte und müssen im Playtest geprüft werden. | TBD nach Playtest |
 
 | D-044 | 2026-12-10 | Kumulative Schimmelbelastung während der Trocknung | Schimmelrisiko akkumuliert ausschließlich die Zeit oberhalb des Feuchteschwellenwerts und bleibt nach späterer Entfeuchtung bestehen | Ein Wechsel zu unkritischer Luftfeuchte setzt bereits entstandenes Risiko nicht zurück; Regressionstest deckt den Phasenwechsel ab. | fest |
+
+| D-045 | 2026-12-10 | M4.3 Ernte-Qualitätsscore | Sechs gewichtete Komponenten ergeben 0–100 Punkte; Sterne folgen zentralen Schwellen; Empfehlungen verlinken schwache Komponenten und erkannte Ereignisse auf stabile Lerninhalts-IDs | Gewichtungen und Sterneschwellen sind MVP-Defaults und bleiben bis zum Balancing-Report/Playtest vorläufig. Lerninhalts-IDs sind stabile Verträge für die noch folgende Kurs-Engine. | TBD nach Playtest |
