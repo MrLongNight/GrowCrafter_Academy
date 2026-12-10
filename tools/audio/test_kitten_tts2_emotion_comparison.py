@@ -9,12 +9,10 @@ SPEC.loader.exec_module(MODULE)
 
 
 class KittenTTS2EmotionConfigTests(unittest.TestCase):
-    def test_uses_two_baseline_and_two_model_exclusive_english_voices(self):
+    def test_uses_two_baseline_and_two_additional_english_voices(self):
         self.assertEqual(MODULE.VOICES, ("Bella", "Bruno", "Maeve", "Marcus"))
-        mini_voice_names = {
-            "Eleanor", "Serena", "Diana", "Otis", "Vincent", "Max", "Martha", "Jonas"
-        }
-        self.assertTrue({"Maeve", "Marcus"}.isdisjoint(mini_voice_names))
+        self.assertIn("cozy storyteller", MODULE.VOICE_LABELS["Maeve"])
+        self.assertIn("radio-DJ", MODULE.VOICE_LABELS["Marcus"])
 
     def test_covers_all_documented_emotions(self):
         self.assertEqual(
@@ -29,10 +27,16 @@ class KittenTTS2EmotionConfigTests(unittest.TestCase):
             {"joyful_laugh", "surprised_gasp", "tender_sigh", "stern_scoff"},
         )
 
-    def test_total_sample_count_is_56(self):
+    def test_emphasis_markup_uses_documented_triple_parentheses(self):
+        self.assertEqual(len(MODULE.EMPHASIS), 1)
+        self.assertIn("(((never)))", MODULE.EMPHASIS[0])
+
+    def test_total_sample_count_is_60(self):
         self.assertEqual(
-            len(MODULE.VOICES) * (len(MODULE.EMOTIONS) + len(MODULE.VOCAL_EVENTS)),
-            56,
+            len(MODULE.VOICES) * (
+                len(MODULE.EMOTIONS) + len(MODULE.VOCAL_EVENTS) + len(MODULE.EMPHASIS)
+            ),
+            60,
         )
 
     def test_filenames_are_stable_and_normalized(self):
