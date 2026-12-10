@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Import scene backgrounds and scene-specific ambient overlays; create review sheets."""
-import argparse, json, os, urllib.request, hashlib
+import argparse, json, os, urllib.request, hashlib, time
 from pathlib import Path
 from collections import deque
 from PIL import Image, ImageOps, ImageDraw
@@ -32,10 +32,33 @@ def remove_edge_magenta(image):
 
 def download(url,path):
     path.parent.mkdir(parents=True,exist_ok=True)
-    req=urllib.request.Request(url,headers={"User-Agent":"GrowCrafter-Scene-Asset-Importer/1.0"})
-    with urllib.request.urlopen(req,timeout=120) as r, path.open("wb") as f:
-        f.write(r.read())
-    with Image.open(path) as im: im.verify()
+    headers={"User-Agent":"Mozilla/5.0 (compatible; GrowCrafter-Scene-Asset-Importer/1.0)","Accept":"image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8","Referer":"https://nebulacafe.studio/"}
+    last_error=None
+    for attempt in range(1,5):
+        try:
+            req=urllib.request.Request(url,headers=headers)
+            with urllib.request.urlopen(req,timeout=120) as response:
+                payload=response.read()
+                if len(payload)<1024: raise ValueError(f"Image response too small: {len(payload)} bytes")
+                path.write_bytes(payload)
+            with Image.open(path) as im: im.verify()
+            print(f"DOWNLOADED {path} ({len(payload)} bytes)")
+            return
+        except Exception as exc:
+            last_error=exc
+            path.unlink(missing_ok=True)
+            print(f"Download attempt {attempt}/4 failed for {url}: {exc}")
+            if attempt<4: time.sleep(attempt*3)
+    raise RuntimeError(f"Could not download valid image from {url}: {last_error}")
+
+def valid_image(path):
+    if not path.exists(): return False
+    try:
+        with Image.open(path) as im: im.verify()
+        return True
+    except Exception:
+        path.unlink(missing_ok=True)
+        return False
 
 def main():
     ap=argparse.ArgumentParser()
@@ -48,7 +71,7 @@ def main():
     report=[]; thumbs={"background":[],"overlay":[]}
     for a in assets:
         src=Path(a["sourcePath"]); out=Path(a["outputPath"])
-        if not src.exists(): download(a["url"],src)
+        if not valid_image(src): download(a["url"],src)
         with Image.open(src) as opened:
             original=ImageOps.exif_transpose(opened).convert("RGBA")
         if a["type"]=="overlay":
