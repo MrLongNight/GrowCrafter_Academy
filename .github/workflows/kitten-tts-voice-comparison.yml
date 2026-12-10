@@ -23,6 +23,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -51,7 +53,16 @@ jobs:
             echo "No OGG asset changes to commit."
           else
             git commit -m "Add Kitten TTS voice comparison OGG samples"
-            git push
+            for attempt in 1 2 3; do
+              git pull --rebase origin main
+              if git push; then
+                exit 0
+              fi
+              echo "Push attempt $attempt failed; retrying after syncing main."
+              sleep 2
+            done
+            echo "Could not push OGG samples after three attempts."
+            exit 1
           fi
 
       - name: Upload WAV and OGG comparison pack
