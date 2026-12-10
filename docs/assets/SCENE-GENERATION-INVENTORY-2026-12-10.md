@@ -74,10 +74,10 @@ Diese vier Sheets sind Konzeptquellen und zählen als vier generierte Dateien, n
 ## D. Import- und QA-Status
 
 - Quelle: Game Asset Studio; die verlinkten PNGs sind externe Konzeptdateien.
-- Noch nicht im Repository: alle 38 Einträge.
-- Szenenhintergründe: nicht freigestellt; sollen opak bleiben.
-- Overlays: magentafarbener Hintergrund ist nicht entfernt; keine Alpha-PNGs behaupten.
-- Keine 16:9-/1920×1080-Normalisierung oder Pivot-Ausrichtung bestätigt.
-- Keine Frame-Kontinuität oder visuelle Freigabe bestätigt.
-- Vor Runtime-Nutzung: Originale nach `assets/source/generated/`, verarbeitete Szenen nach `assets/backgrounds/`, Overlay-Frames nach `assets/animations/szenen/`; Manifest ergänzen, QA durchführen und erst dann Status ändern.
-
+- Repository-Import: abgeschlossen. 23 Hintergründe liegen unter `assets/backgrounds/scenes/`, 15 Overlays/Animationsframes unter `assets/animations/scenes/`; die 38 unveränderten Quellen liegen unter `assets/source/scenes/`.
+- `assets/manifest.json`: alle 38 Ausgaben registriert, Status `draft`, `licenseVerified: false`.
+- Hintergründe: opak, auf 1344×768 verarbeitet (Seitenverhältnis 1,75; nicht 16:9).
+- Overlays: auf 1024×1024 verarbeitet; randverbundene Magenta-Flächen entfernt, eingeschlossene Pixel erhalten.
+- Technische Decode-Prüfung und QA-Kontaktbögen wurden erstellt und als Action-Artefakt hochgeladen.
+- Visuelle Einzelprüfung, Loop-Kontinuität und Freigabe sind noch offen.
+- Die Dateien bleiben bewusst aus `pubspec.yaml` ausgeschlossen, bis sie visuell geprüft und im Manifest auf `approved` gesetzt wurden.
