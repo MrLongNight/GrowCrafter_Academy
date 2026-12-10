@@ -15,7 +15,14 @@ MODEL_ID = "KittenML/kitten-tts-2"
 MODEL_WEIGHTS = "emb4"
 MODEL_DECODER = "default"
 PRESET = "expressive"
-VOICES = ("Bella", "Bruno")
+# Bella/Bruno are legacy baseline voices; Maeve/Marcus are exclusive Kitten TTS 2 voices.
+VOICES = ("Bella", "Bruno", "Maeve", "Marcus")
+VOICE_LABELS = {
+    "Bella": "legacy female baseline",
+    "Bruno": "legacy male baseline",
+    "Maeve": "exclusive female cozy storyteller",
+    "Marcus": "exclusive male smooth radio-DJ voice",
+}
 OUT = Path("artifacts/kitten-tts-2-emotion-comparison")
 ASSET_DIR = Path("assets/audio/samples/voices/kitten_tts_2_emotion_comparison")
 
@@ -152,7 +159,8 @@ def main() -> int:
         f"- Decoder: {MODEL_DECODER} (quality decoder)",
         f"- Expression preset: {PRESET}",
         "- Speed: model default / standard; no speed override or speed variants",
-        "- Voices: Bella (female), Bruno (male)",
+        "- Voices: Bella (legacy female baseline), Bruno (legacy male baseline), "
+        "Maeve (exclusive female cozy storyteller), Marcus (exclusive male smooth radio-DJ voice)",
         f"- Generated: {len(rows)} / {len(jobs)} samples",
         f"- Runtime: {time.monotonic() - started:.1f} seconds",
         f"- Audio: mono, {sample_rate} Hz WAV; OGG Vorbis mono, 44.1 kHz, q5",
@@ -179,13 +187,13 @@ def main() -> int:
         "",
         "## Results",
         "",
-        "| Voice | Variant | Duration | OGG asset |",
+        "| Voice | Profile | Variant | Duration | OGG asset |",
         "|---|---|---:|---|",
     ]
     for row in rows:
         report.append(
-            f"| {row['voice']} | {row['variant']} | {row['duration_seconds']:.2f} s | "
-            f"{row['asset_path']} |"
+            f"| {row['voice']} | {VOICE_LABELS[row['voice']]} | {row['variant']} | "
+            f"{row['duration_seconds']:.2f} s | {row['asset_path']} |"
         )
     if failures:
         report.extend(["", "## Failures", ""] + [f"- {failure}" for failure in failures])
