@@ -2146,6 +2146,84 @@
         "remove_interior_key": true
       },
       "qa_note": "Mid-vegetative plant condition variant. Preserve leaf outlines while removing both edge-connected and enclosed magenta key variants."
+    },
+    {
+      "id": "shop_npc_mara_neutral",
+      "source": "assets/source/generated/shop/npc/shop_npc_mara_neutral_source.png",
+      "mode": "single",
+      "output": "assets/sprites/shop/npc/shop_npc_mara_neutral_final.png",
+      "canvas_size": 512,
+      "padding": 16,
+      "trim": true,
+      "content_scale": 0.94,
+      "background_removal": {
+        "color": [
+          236,
+          19,
+          145
+        ],
+        "chroma_tolerance": 0.16,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35,
+        "auto_color_from_border": true,
+        "auto_chroma_tolerance": 0.16,
+        "min_removed_fraction": 0.1,
+        "max_residual_edge_fraction": 0.02,
+        "remove_interior_key": true
+      },
+      "qa_note": "Recurring shopkeeper portrait expression. Check identical face scale, hairstyle, clothing and clean alpha silhouette across all three states."
+    },
+    {
+      "id": "shop_npc_mara_happy",
+      "source": "assets/source/generated/shop/npc/shop_npc_mara_happy_source.png",
+      "mode": "single",
+      "output": "assets/sprites/shop/npc/shop_npc_mara_happy_final.png",
+      "canvas_size": 512,
+      "padding": 16,
+      "trim": true,
+      "content_scale": 0.94,
+      "background_removal": {
+        "color": [
+          236,
+          19,
+          145
+        ],
+        "chroma_tolerance": 0.16,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35,
+        "auto_color_from_border": true,
+        "auto_chroma_tolerance": 0.16,
+        "min_removed_fraction": 0.1,
+        "max_residual_edge_fraction": 0.02,
+        "remove_interior_key": true
+      },
+      "qa_note": "Recurring shopkeeper portrait expression. Check identical face scale, hairstyle, clothing and clean alpha silhouette across all three states."
+    },
+    {
+      "id": "shop_npc_mara_surprised",
+      "source": "assets/source/generated/shop/npc/shop_npc_mara_surprised_source.png",
+      "mode": "single",
+      "output": "assets/sprites/shop/npc/shop_npc_mara_surprised_final.png",
+      "canvas_size": 512,
+      "padding": 16,
+      "trim": true,
+      "content_scale": 0.94,
+      "background_removal": {
+        "color": [
+          236,
+          19,
+          145
+        ],
+        "chroma_tolerance": 0.16,
+        "edge_tolerance": 0.22,
+        "min_brightness": 35,
+        "auto_color_from_border": true,
+        "auto_chroma_tolerance": 0.16,
+        "min_removed_fraction": 0.1,
+        "max_residual_edge_fraction": 0.02,
+        "remove_interior_key": true
+      },
+      "qa_note": "Recurring shopkeeper portrait expression. Check identical face scale, hairstyle, clothing and clean alpha silhouette across all three states."
     }
   ]
 }
