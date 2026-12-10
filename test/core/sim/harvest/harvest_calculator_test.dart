@@ -127,7 +127,7 @@ void main() {
   });
 
   test('early and late ripeness both reduce yield and quality', () {
-    final optimal = calculate(ripeness: 0.65);
+    final optimal = calculate();
     final early = calculate(ripeness: 0.1);
     final late = calculate(ripeness: 0.95);
 

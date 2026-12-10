@@ -210,15 +210,14 @@ abstract final class HarvestCalculator {
         equipment.dailyLightHours *
         growDays *
         equipment.coverageFraction;
-    final referenceLightEnergy =
+    const referenceLightEnergy =
         harvestReferenceLampPowerWatts *
         harvestReferenceLampEfficiency *
         harvestReferenceDailyLightHours *
         harvestReferenceGrowDays *
         harvestReferenceCoverageFraction;
     final lightEnergyFactor = (deliveredLightEnergy / referenceLightEnergy)
-        .clamp(harvestMinimumLightFactor, harvestMaximumLightFactor)
-        .toDouble();
+        .clamp(harvestMinimumLightFactor, harvestMaximumLightFactor);
 
     final careAdherence = careHistory.optimalCareFraction;
     final careYieldFactor =
@@ -231,8 +230,7 @@ abstract final class HarvestCalculator {
           harvestPotSizeExponent,
         )
         .toDouble()
-        .clamp(harvestMinimumPotSizeFactor, harvestMaximumPotSizeFactor)
-        .toDouble();
+        .clamp(harvestMinimumPotSizeFactor, harvestMaximumPotSizeFactor);
     final plantDensityFactor =
         (1 -
                 (equipment.plantCount - 1) *
