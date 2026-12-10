@@ -1,6 +1,6 @@
 # Szenen- und Ambient-Asset-Inventar – 10.12.2026
 
-Status: **38 generierte Konzept-PNGs, noch nicht in den Git-Assetordnern importiert.** Alle Einträge sind `draft`; kein Bild ist als Runtime-Asset freigegeben. Szenenhintergründe bleiben opak. Chroma-Key-Overlays benötigen echte Alpha-Konvertierung und Kanten-QA.
+Status: **42 generierte Konzept-PNGs, noch nicht in den Git-Assetordnern importiert.** Alle Einträge sind `draft`; kein Bild ist als Runtime-Asset freigegeben. Szenenhintergründe bleiben opak. Chroma-Key-Overlays benötigen echte Alpha-Konvertierung und Kanten-QA.
 
 ## A. Szenenhintergründe – 23 Bilder
 
@@ -58,6 +58,18 @@ Diese Lücken sind nicht durch die 38 Konzepte abgedeckt:
 6. **Kurse/Lernen:** Kurscover, 7 Kurs-Icons, Bestanden-Stempel, Abzeichen.
 7. **Job/Entsorgung:** 3 Lager-Props, offene Biotonne, Gartensack, Zerkleinerer-Icon.
 8. **MVP-Animation:** LED EIN/AUS-Zustände; Umluftventilator-Rotor 6–8 Frames. Die Ambient-Overlays ersetzen diese Funktionsanimationen nicht.
+
+
+## E. Ergänzende MVP-Sprite-Sheets – 4 Konzept-PNGs
+
+| Sheet | PNG | Geplante Zellen / Verwendung |
+|---|---|---|
+| Shop-Kategorie-Icons | [PNG](https://nebulacafe.studio/api/image/cmxhlewrw0007jp08xm3kmsis?i=0) | 3×3: Genetik/Samen, Substrat, Licht, Klima, Bewässerung, Nährstoffe, Ernte, AKF, Topf |
+| Lager-/Job-Props | [PNG](https://nebulacafe.studio/api/image/cmxhlf53a0009jp08wqwgrju1?i=0) | 3×3: Kartons, Handkarre, Klemmbrett, Handschuhe, Warnweste, Kiste, Klebeband, Hubwagen |
+| Kurs-/Lern-Icons | [PNG](https://nebulacafe.studio/api/image/cmxhlfcbj000bjp08aovepws6?i=0) | 3×3: Buch, Keimling, Licht, Wasser, Temperatur, Luftstrom, Checkliste, Medaille, Haken-Stempel |
+| Charakter-Teile-Master | [PNG](https://nebulacafe.studio/api/image/cmxhlfiyq000djp088sxaoaql?i=0) | Master-Sheet für Kopf, Rumpf, Arme, Beine, Hände und Schuhe; Raster-/Anatomie-QA vor Extraktion zwingend |
+
+Diese vier Sheets sind Konzeptquellen und zählen als vier generierte Dateien, nicht als 30 freigegebene Laufzeit-Sprites. Zellen müssen vor Verwendung einzeln geprüft und ausgeschnitten werden.
 
 ## D. Import- und QA-Status
 
