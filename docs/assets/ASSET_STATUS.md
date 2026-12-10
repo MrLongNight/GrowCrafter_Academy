@@ -11,7 +11,7 @@ Dieser Tracker unterscheidet Datei-Vollständigkeit, technische Verarbeitung, re
 | Laufzeit-PNGs in `assets/sprites/**` und `assets/ui/**` | **134** |
 | Quell-/Master-PNGs in `assets/source/generated/**` | **47** |
 | Draft-PNGs in `assets/draft/**` | **77** |
-| PNG-Dateien gesamt | **263** |
+| PNG-Dateien im gesamten Repository | **263** (258 Spielgrafiken + 5 Android-Launcher-Icons) |
 | Manifest-Einträge | **220** |
 | Manifest-Dateipfade mit vorhandener Datei | **218 / 220** |
 | Absichtlich fehlende verworfene Dateien | **2** |
@@ -294,4 +294,17 @@ Alle 220 Manifest-Einträge sind explizit mit `licenseVerified: false` markiert.
 
 Der letzte abgeschlossene vollständige Audit [GitHub Actions Run 48367369765](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48367369765) erfasste einen früheren Bestand von 226 PNG-Dateien mit 102 Runtime-PNGs, 47 Quellen und 77 Draft-PNGs. Dieser Nachweis deckt die aktuellen 134 Runtime-PNGs nicht vollständig ab.
 
-Der Workflow-Trigger wurde auf den realen Dokumentationspfad `docs/assets/ASSET_STATUS.md` korrigiert. Der neue Audit für den aktuellen Bestand muss noch abgeschlossen werden. Bis dahin wird keine Aussage getroffen, dass alle 134 aktuellen Runtime-PNGs erneut technisch geprüft wurden.
+Der Workflow-Trigger wurde auf den realen Dokumentationspfad `docs/assets/ASSET_STATUS.md` korrigiert. Der Audit für den aktuellen Bestand ist abgeschlossen. 34 Halbtransparenz-Treffer brauchen noch eine abschließende Einzel-Sichtfreigabe; sie werden nicht automatisch als Fehler oder als freigegeben bewertet.
+
+
+### Alpha-/Transparenz-Ergebnis vom 10.12.2026
+
+| Prüfkriterium | Ergebnis |
+|---|---:|
+| Runtime-PNGs geprüft | **134** |
+| Vollständig opaker Hintergrund | **0** |
+| Nichttransparente Pixel an der Außenkante | **0** |
+| Dateien mit hohem Halbtransparenz-Anteil (manuelle Sichtprüfung) | **34** |
+
+Der Audit meldet 34 Halbtransparenz-Kandidaten, hauptsächlich bei Ventilator-Rotoren/-Gittern, Trockennetz, Glas und transparent dargestellten Oberflächen. Die Kontaktbögen wurden visuell auf offensichtliche Außen-Schatten und magenta Reste geprüft; in den geprüften Bögen ist kein solcher Außenrand erkennbar. Die 34 Einträge bleiben trotzdem als manuelle QA-Kandidaten gekennzeichnet, weil der maschinelle Schwellenwert keine Materialabsicht beurteilt. Der JSON-Bericht und die Kontaktbögen liegen im [Audit-Artefakt](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48498157832/artifacts/16378396597).
+
