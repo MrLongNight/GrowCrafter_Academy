@@ -1,5 +1,4 @@
 import 'package:growcrafter_academy/core/config/harvest_config.dart';
-import 'package:growcrafter_academy/core/sim/harvest/harvest_calculator.dart';
 
 /// The six independently explainable parts of a harvest quality score.
 enum HarvestQualityComponent {
