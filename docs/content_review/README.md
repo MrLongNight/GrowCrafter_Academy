@@ -10,6 +10,8 @@ Dieser Ordner definiert das verbindliche Format, die redaktionelle Prüfung und 
 - Mindestens drei voneinander unabhängige, überprüfbare Quellen pro Kursteil. Bevorzugt werden Primärquellen, Hochschulen, wissenschaftliche Publikationen und etablierte öffentliche Fachstellen.
 - Jede Quelle muss tatsächlich geöffnet, inhaltlich geprüft und für die konkrete Aussage relevant sein. Keine erfundenen Quellen, Zitate oder URLs.
 - Basiswissen: 600–900 Wörter. Vertiefung: 800–1.200 Wörter. Kurze Zusammenfassung und klare Lernziele ergänzen.
+- Im Basiswissen 1–2 kurze „Merke“-Boxen und eine „Fehler vermeiden“-Box verwenden; Humor bleibt sachlich und respektvoll.
+- Zum Kursteil gehört ein Fragenpool mit 20 Multiple-Choice-Fragen (4 Optionen, genau eine richtige Antwort, Erklärung, Schwierigkeit, Abschnittsreferenz und Quellen).
 - Fachbegriffe beim ersten Auftreten erklären. Aussagen von gesicherten Fakten, Näherungen und Spielvereinfachungen trennen.
 - Rechtsangaben benötigen eine offizielle Primärquelle und ein Prüfdatum. Keine individuelle Rechtsberatung formulieren.
 - Keine Gesundheits- oder Wirkversprechen, keine Konsumtipps, keine Kauf- oder Bezugsquellen, keine Marken- oder Lieferantenwerbung.

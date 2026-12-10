@@ -1,10 +1,10 @@
 # COMPLIANCE.md – Recht, Store-Regeln, Datenschutz, Namen
 
-Stand der Recherche: 07.12.2026. **Keine Rechtsberatung.** Vor dem Store-Release eine kurze Prüfung durch eine Anwältin/einen Anwalt (IT-/Medienrecht, ggf. Betäubungsmittelrecht) einplanen. Alle Paragrafen-Nummern vor Verwendung am Gesetzestext prüfen.
+Stand der Recherche: 10.12.2026. **Keine Rechtsberatung.** Vor dem Store-Release eine kurze Prüfung durch eine Anwältin/einen Anwalt (IT-/Medienrecht, ggf. Betäubungsmittelrecht) einplanen. Alle Paragrafen-Nummern vor Verwendung am Gesetzestext prüfen.
 
 ## 1. Rechtsstand KCanG (virtuelles Deutschland)
 
-Status: KCanG und MedCanG sind seit Juni 2024 unverändert. Die Evaluation läuft (Abschlussbericht bis 2028). Geplante Änderungen betreffen aktuell das MedCanG (Telemedizin/Versand), nicht das KCanG. → Regeln nach `lib/core/legal/cang_rules.dart` zentral halten, mit Datum „Stand“. Monatlicher Check, Eintrag in `docs/legal_status.md`.
+Status: Das KCanG wurde zuletzt durch das Gesetz vom 22.10.2026 (BGBl. 2026 I Nr. 318) geändert. Die Besitzgrenzen aus § 3 (25 g außerhalb/50 g am Wohnsitz) und die Drei-Pflanzen-Grenze aus § 9 blieben unverändert; angepasst wurden insbesondere die Bußgeld- und Strafschwellen in §§ 34 und 36. → Regeln nach `lib/core/legal/cang_rules.dart` zentral halten, mit Datum „Stand“. Monatlicher Check, Eintrag in `docs/legal_status.md`.
 
 | Regel | Inhalt (für das Spiel) |
 |---|---|

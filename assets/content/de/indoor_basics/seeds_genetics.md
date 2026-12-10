@@ -51,6 +51,14 @@ Eine Sorte oder Linie beschreibt eine definierte Auswahl beziehungsweise Züchtu
 
 Das KCanG erlaubt den Umgang mit Cannabissamen, sofern sie nicht zum unerlaubten Anbau bestimmt sind. Die Einfuhr von Samen zum Zweck des privaten Eigenanbaus ist nach § 4 KCanG nur aus Mitgliedstaaten der Europäischen Union erlaubt. Der private Eigenanbau ist für Erwachsene am Wohnsitz oder gewöhnlichen Aufenthalt auf insgesamt höchstens drei lebende Cannabispflanzen gleichzeitig begrenzt; eine Weitergabe des selbst angebauten Cannabis an Dritte ist nicht erlaubt (§ 9 KCanG). Maßgeblich sind die aktuellen amtlichen Gesetzestexte, nicht Händlerangaben oder Forenbeiträge. Dieser Abschnitt ist eine allgemeine Einordnung und keine Rechtsberatung.
 
+## Merke
+
+> Ein Samen ist ein Startpaket, kein fertig ausformulierter Bauplan. Die Natur liefert die Möglichkeiten; die Umgebung schreibt am Ergebnis mit.
+
+## Fehler vermeiden
+
+> Nicht jeden nicht gekeimten Samen sofort als tot einstufen. Keimruhe, Alter, Lagerung und ungeeignete Bedingungen können unterschiedliche Ursachen haben.
+
 ## Kurzfassung
 
 Ein Samen enthält Embryo, Reserven und Schutzgewebe. Keimung benötigt artspezifisch passende Bedingungen und ausreichend Sauerstoff. Keimfähigkeit, Keimruhe und Keimkraft beschreiben unterschiedliche Eigenschaften. Genotyp und Umwelt wirken gemeinsam auf den Phänotyp. Im Spiel werden diese Zusammenhänge vereinfacht modelliert; reale Pflanzen reagieren nicht vollständig vorhersehbar.
@@ -86,6 +94,10 @@ Ein anschauliches Beispiel ist die Wuchshöhe: Eine genetische Linie kann unter 
 Eine Sorte ist eine definierte Gruppe von Pflanzen mit beschriebenen Eigenschaften. Eine Linie kann durch wiederholte Auswahl und Vermehrung auf bestimmte Merkmale hin vereinheitlicht werden. Wie stabil diese Merkmale in Nachkommen auftreten, hängt von der genetischen Ausgangslage und der Vermehrungsmethode ab.
 
 Bei einer Kreuzung genetisch unterschiedlicher Eltern können Nachkommen neue Merkmalskombinationen zeigen. Die erste Nachkommengeneration einer Kreuzung wird häufig als F1 bezeichnet. Sie kann relativ einheitlich sein, wenn die Elternlinien genetisch stabil und passend kombiniert sind. In einer folgenden Generation können Merkmale neu aufspalten und stärker variieren. Die Bezeichnung „Hybrid“ allein garantiert daher weder Einheitlichkeit noch eine bestimmte Qualität. Für belastbare Aussagen braucht es nachvollziehbare Zucht- und Versuchsdaten.
+
+## Genetische Vielfalt und Auswahl
+
+Innerhalb einer Population können sich Individuen in vielen Merkmalen unterscheiden. Ein Teil dieser Unterschiede ist erblich, ein anderer Teil entsteht durch Umwelt und Entwicklung. Bei einer gezielten Auswahl werden Pflanzen anhand definierter Merkmale verglichen. Damit eine Auswahl langfristig zu einer stabileren Linie führt, müssen die Merkmale über mehrere Generationen nachvollziehbar sein; eine einzelne Beobachtung reicht dafür nicht aus. Auch die Auswahl selbst verändert die genetische Vielfalt einer Population und kann seltene Varianten reduzieren. Eine fachlich saubere Bewertung betrachtet deshalb sowohl das gewünschte Merkmal als auch die Streuung innerhalb der Population. Die University-of-Minnesota-Quelle beschreibt diese Verbindung von Genotyp, Umwelt und beobachtetem Phänotyp.
 
 ## Samenvermehrung und vegetative Vermehrung
 

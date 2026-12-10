@@ -7,6 +7,7 @@ Erstelle genau einen deutschsprachigen Kursteil für GrowCrafter Academy. Verwen
 - Vollständiges YAML-Frontmatter: `id`, `title`, `updatedAt`, `reviewStatus: needsReview`, 3–5 `learningGoals`, mindestens drei unabhängige `sources`.
 - Basiswissen: 600–900 Wörter.
 - Vertiefung: 800–1.200 Wörter.
+- 1–2 kurze „Merke“-Boxen mit zurückhaltendem Humor und eine „Fehler vermeiden“-Box.
 - Kurze Zusammenfassung und klarer Bezug zum Spielmodell.
 - Erkläre Fachbegriffe beim ersten Auftreten und trenne gesicherte Fakten von Vereinfachungen.
 
@@ -26,6 +27,11 @@ Erstelle genau einen deutschsprachigen Kursteil für GrowCrafter Academy. Verwen
 - Keine unbelegten Ertrags-, Potenz- oder Qualitätsversprechen.
 - Keine unnötigen Schritt-für-Schritt-Anleitungen außerhalb des freigegebenen Spiel- und Lernumfangs.
 
+## Fragenpool
+
+Erzeuge zusätzlich 20 Multiple-Choice-Fragen als separates JSON im Schema von `ExamPool`: `id`, `partId`, `sectionRef`, `text`, genau vier `answers`, `correctIndex`, `explanation`, `difficulty` (`easy`, `medium`, `hard`), mindestens zwei `sources` und `reviewStatus: needsReview`. Jede Frage muss durch den Lerntext und die Quellen gestützt sein. Keine doppelten Fragen oder Mehrdeutigkeiten.
+
 ## Ergebnis
 
-Gib nur die vollständige Markdown-Datei einschließlich Frontmatter aus. Setze den Status auf `needsReview`; niemals selbstständig auf `approved`. Weise am Ende auf offene Fakten- oder Rechtsfragen hin, statt sie zu erraten.
+Gib zwei klar getrennte Artefakte aus: die vollständige Markdown-Datei einschließlich Frontmatter und den JSON-Fragenpool. Setze beide Status auf `needsReview`; niemals selbstständig auf `approved`. Weise am Ende auf offene Fakten- oder Rechtsfragen hin, statt sie zu erraten.
+

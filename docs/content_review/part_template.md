@@ -31,6 +31,14 @@ Die wichtigsten Zusammenhänge in verständlichen Abschnitten erklären. Zahlen 
 
 Erklären, wie das Thema im Spielmodell abgebildet wird und welche Aspekte bewusst vereinfacht sind.
 
+## Merke
+
+Ein bis zwei kurze, freundliche Merksätze mit zurückhaltendem Humor.
+
+## Fehler vermeiden
+
+Eine konkrete, sachliche Warnung vor einer typischen Fehlannahme.
+
 ## Kurzfassung
 
 Drei bis fünf prägnante Kernaussagen.

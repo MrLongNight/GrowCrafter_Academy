@@ -113,7 +113,7 @@ void main() {
     test('rejects content with fewer than three sources', () async {
       final loader = CourseContentLoader(
         readAsset: (_) async => _approved.replace(
-          '  - https://example.org/three\\n',
+          '  - https://example.org/three\n',
           '',
         ),
         logger: MemoryAppLogger(),
