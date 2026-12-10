@@ -1,15 +1,18 @@
 # GrowCrafter – Audio Asset Matrix
 
-Stand: 09.12.2026. Scope: individual SFX, device sounds, scene ambience and audition samples. Background music is explicitly out of scope.
+Stand: 10.12.2026. Scope: individual SFX, device sounds, scene ambience and audition samples. Background music is explicitly out of scope.
 
 ## Design principle
 
 The game uses dynamically selected image sequences and player-controlled equipment states. Audio must therefore be event-driven and modular; there are no required video clips and no single baked scene soundtrack.
 
-Three playback classes:
-1. **Interaction one-shots**: played from game events (zipper, button, footsteps, watering).
-2. **Stateful device beds**: a matching loop/sample for the actual device model and state (fan off/low/medium/high); switched or crossfaded when the player changes state.
-3. **Ambient event pools**: many short, independent samples selected by scene, local time, weather/traffic intensity and random cooldowns. A quiet room-tone bed may be layered underneath, but must not replace the event pool.
+Four playback classes:
+1. **Quiet ambience beds**: optional, extremely restrained low-level room/outdoor tone. These establish space only; they must never sound like a busy city recording or dominate the mix. Prefer a few subtle layers (air, distant soft traffic, wind/leaves) over a dense recording.
+2. **Ambient event one-shots**: short, independent sounds (single car pass-by, distant voices, bird call, bicycle bell, dog bark, etc.) selected from scene/time/weather-aware pools. Each sound remains a separate asset and is scheduled with generous randomized spacing and cooldowns.
+3. **Contextual/gameplay one-shots**: sounds triggered only by explicit game conditions or player actions (e.g. a horn only when a vehicle/NPC situation calls for it, door chime on shop entry, a special Easter-egg cue after its condition is met).
+4. **Stateful device beds**: a matching loop/sample for the actual device model and state (fan off/low/medium/high); switched or crossfaded when the player changes state.
+
+**Mix principle:** The default scene should feel almost quiet. No continuously layered traffic chaos, constant horns, dense crowds or generic city-wall recordings. Randomness adds occasional life, not permanent activity. Important scripted events always take precedence over ambient randomness.
 
 ## Current repository inventory
 
@@ -78,19 +81,28 @@ Each scene uses a pool of **individual event samples**, not one long fixed loop.
 |---|---|---|---|
 | Apartment | quiet room tone, distant city, occasional building sounds | quieter room tone, distant traffic, rare building/neighbor events | furniture creak, clock, refrigerator/appliance events, window/rain if weather exists |
 | Growroom | fan/device state beds, soft room tone, rare water drops | same device-state beds with quieter exterior bleed | fan startup/shutdown/speed change, controller beeps, water drops, tent fabric |
-| City street | multiple traffic pass-bys, pedestrians, bicycle bell, bus/tram, crosswalk signal, distant conversations | sparse traffic, occasional car pass, distant voices, rare siren, footsteps | individual car/bus/bicycle pass-bys, horn, brakes, crossing signal; avoid constant horn spam |
-| City park | different bird calls, leaves/wind, distant people/children, dog bark, bicycle pass | insects/crickets, wind/leaves, sparse distant traffic/voices, occasional footsteps | individual bird calls, wing flaps, dog bark, ball/playground events; night variants must not use daytime birds indiscriminately |
+| City street | **Very quiet bed:** soft distant urban air, optionally barely audible far-off traffic. | Near-silent night bed, very distant occasional traffic. | Separate one-shots: one vehicle passing at a time, rare bicycle/bus, distant conversation fragment, crosswalk signal only near crossing. Horns, braking and sirens are **context-triggered**, never routine random filler. |
+| City park | **Very quiet bed:** gentle wind/leaves; birds are separate sparse events, not a dense continuous chorus. | Soft night air, light insects/crickets where appropriate. | Separate one-shots: individual bird calls, wing flaps, distant people/children, rare dog bark, bicycle roll-by or ball/playground event. Night pool excludes daytime bird calls unless species/time makes sense. |
 | Growshop | room tone/HVAC, door chime, low indistinct customer/staff murmur, footsteps | if open at night: indoor bed only; otherwise exterior transition/closed-door ambience | door open/close, counter/register, product/bag/bottle handling, shelves, paper/plastic rustle |
 | Workplace | **TBD once the actual MVP job location is defined**; do not assume warehouse/factory | depends on shift/location | discrete task sounds only after job role and animation are specified |
 
-For city and park, use a small quiet base layer plus randomized short event pools. Do not rely on a 1–5 minute recording as the only background. Long recordings may be mined for clean individual events only if the license permits editing and the exported segments are independently documented.
+For city and park, use only a very quiet base layer plus sparse randomized short event pools. Do not use dense 1–5 minute city/park recordings as the default background. Long recordings may be mined for clean individual events only if the license permits editing and the exported segments are independently documented. Every event (car pass, horn, bird, voice, dog, etc.) must be an independently addressable asset with its own metadata and trigger policy.
+
+## Contextual event and NPC interaction system
+
+- Separate `ambient` events (low-priority background life) from `scripted` and `gameplay` events (explicit conditions/actions). They must use separate queues/priorities so random ambience cannot suppress or overwrite authored moments.
+- Event definitions should support `eventId`, asset variants, scene/location tags, time/weather conditions, probability or weighted selection, cooldown, once-per-save/once-per-day flags, NPC/vehicle actor requirements, distance/pan, gain range and concurrency group.
+- Example: a car horn is eligible only when a vehicle passes close to an NPC/traffic conflict or a defined traffic beat occurs; never spawn it as an arbitrary city ambience sound.
+- NPC-to-NPC interactions are authored as small event chains: proximity/visibility + NPC roles/states + cooldown → animation/gesture → optional voice/babble one-shot → reaction. Keep dialogue/babble clips separate from ambience beds and support silent variants.
+- Easter eggs are deterministic condition checks (location + time + player action/progress/rare seed) that enqueue a named scripted event. Support one-time playback, save persistence and test overrides; do not make Easter eggs depend on an untestable random chance alone.
+- Event chains need cancellation when actors leave, scene changes or the player interrupts; scripted cues may duck ambient one-shots but should not unnecessarily mute device beds.
 
 ## Ambient randomizer requirements
 
 - Scene profile key: `sceneId + timeOfDay + optional weather/intensity + equipmentState`.
 - Each pool entry has: asset ID, weight, min/max delay, gain range, optional pitch range, concurrency group, cooldown and tags.
 - Enforce no immediate same-clip repeat; per-clip cooldown and pool-level spacing.
-- Avoid masking speech/important SFX; cap concurrent ambience events and duck them under interaction sounds.
+- Avoid masking speech/important SFX; cap concurrent ambience events and duck them under interaction sounds. Ambient events have lower priority than gameplay, NPC and scripted/Easter-egg events.
 - Use small, subtle gain/pitch variation only where it does not distort a recognizable source. Prefer several genuinely different recordings.
 - Crossfade only continuous state beds. One-shots remain discrete and are triggered by events.
 - On scene change, fade old profile out and new profile in; stop scene-specific events.
@@ -135,7 +147,9 @@ HookSounds entries are catalogue search candidates, not license approvals. No do
 - [ ] Every listed interaction has an explicit game event / animation trigger.
 - [ ] Distinct fan families and speed states have distinct audio assets.
 - [ ] Footsteps match surface and character animation timing.
-- [ ] Day/night scene profiles have separate pools and appropriate source material.
+- [ ] Day/night scene profiles have separate quiet beds and sparse, independently addressable event pools.
+- [ ] Horns, sirens, braking and other attention-grabbing sounds are contextual/scripted, not generic random ambience.
+- [ ] NPC-to-NPC event chains and Easter-egg triggers are separate from ambience and are deterministic-testable.
 - [ ] Randomizer has cooldown, no-repeat, concurrency and deterministic tests.
 - [ ] Every imported file has source, creator, license, download date and edit history.
 - [ ] OGG metadata, clipping, loudness, loop seams and mobile playback are checked.
