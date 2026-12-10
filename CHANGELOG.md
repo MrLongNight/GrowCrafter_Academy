@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+- [M4] M4.5: Tod-Auswertung mit Ursache, Umgebungsverlauf der letzten sieben Simulationstage, Top-3-Ursachenfaktoren und passenden Lernlinks ergänzt.
+
 - [M4] M4.4: Besitzstatus für getrocknetes Material und spielerbestätigte, ernteweise Überschussentsorgung bis maximal 50 g ergänzt.
 
 - [M4] M4.3: Gewichteten Ernte-Qualitätsscore (sechs Komponenten), 1–5-Sterne-Bewertung und deduplizierte Lernempfehlungen für schwache Komponenten/Fehler ergänzt.

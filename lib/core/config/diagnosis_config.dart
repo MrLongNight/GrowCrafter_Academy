@@ -22,3 +22,12 @@ const double diagnosisMoldHumidityThresholdPercent = 75;
 
 /// Maximum air exchange for a visible mold-like symptom.
 const double diagnosisMoldAirExchangeThreshold = 0.35;
+
+/// Simulation lookback window retained in a plant death report.
+const int deathReportLookbackSeconds = 604800;
+
+/// Maximum number of recent timeline samples retained in a death report.
+const int deathReportMaximumTimelinePoints = 14;
+
+/// Maximum number of contributing factors shown in a death report.
+const int deathReportMaximumFactors = 3;
