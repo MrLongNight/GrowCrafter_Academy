@@ -1,8 +1,12 @@
 name: Publish German Kitten TTS comparison artifacts
 on:
+  push:
+    paths:
+      - '.github/workflows/publish-kittten-tts2-german.yml'
   workflow_run:
     workflows:
       - Kitten TTS 2 German decoder and emotion comparison
+      - Kitten TTS 2 German voice and emotion benchmark
     types: [completed]
 permissions:
   contents: write
@@ -22,7 +26,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          run-id: ${{ github.event.workflow_run.id }}
+          run-id: ${{ github.event.workflow_run.id || '48630907752' }}
           pattern: kitten-tts2-german-*
           path: artifacts/kitten-tts2-german-comparison
           merge-multiple: true
