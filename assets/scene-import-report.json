@@ -1,16 +1,16 @@
 {
   "imported": [
     {
-      "id": "bedroom_base_candidate_01",
+      "id": "bedroom_base_candidate_02",
       "type": "background",
       "scene": "schlafzimmer",
-      "source": "assets/scenes/schlafzimmer/source/background_base_candidate_01.png",
-      "output": "assets/scenes/schlafzimmer/background/candidates/background_base_candidate_01.png",
+      "source": "assets/scenes/schlafzimmer/source/background_base_candidate_02.png",
+      "output": "assets/scenes/schlafzimmer/background/candidates/background_base_candidate_02.png",
       "width": 1344,
       "height": 768,
       "aspectRatio": 1.75,
       "transparentPixels": 0,
-      "sha256": "c51ddb2ecd66dd4f9ba4b8aa137cacda611323ee0756236a16804471ddcc7f6d",
+      "sha256": "82f31ebef4b5b805707c96edda4a9347b903cfc99e0b4816462d82b79acb63b1",
       "processing": "opaque scene background; no keying or crop",
       "status": "draft_pending_visual_review"
     }
