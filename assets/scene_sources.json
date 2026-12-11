@@ -352,7 +352,16 @@
       "url": "https://nebulacafe.studio/api/image/cmxhydbq70007jj07eyqijlki?i=0&download=1",
       "sourcePath": "assets/scenes/schlafzimmer/source/background_base_candidate_01.png",
       "outputPath": "assets/scenes/schlafzimmer/background/candidates/background_base_candidate_01.png"
+    },
+    {
+      "id": "bedroom_base_candidate_02",
+      "type": "background",
+      "scene": "schlafzimmer",
+      "generationId": "cmxic5bda000fjs08a7gjizoy",
+      "url": "https://nebulacafe.studio/api/image/cmxic5bda000fjs08a7gjizoy?i=0&download=1",
+      "sourcePath": "assets/scenes/schlafzimmer/source/background_base_candidate_02.png",
+      "outputPath": "assets/scenes/schlafzimmer/background/candidates/background_base_candidate_02.png"
     }
   ],
-  "importRequest": "2026-12-11-bedroom-candidate-01-selective-import"
+  "importRequest": "2026-12-11-bedroom-candidate-02-selective-import"
 }
