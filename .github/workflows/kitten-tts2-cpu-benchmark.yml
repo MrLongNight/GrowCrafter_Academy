@@ -25,11 +25,11 @@ permissions:
   actions: read
 concurrency:
   group: kitten-tts2-german-comparison
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   benchmark:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 45
     env:
       KITTEN_VOICE: ${{ inputs.voice || 'German' }}
       KITTEN_THREADS: ${{ inputs.threads || '4' }}
@@ -75,7 +75,8 @@ jobs:
       - name: Validate benchmark definition
         run: python tools/audio/test_kitten_tts2_cpu_benchmark.py -v
       - name: Generate German samples and format comparisons
-        run: python tools/audio/benchmark_kitten_tts2_cpu.py
+        timeout-minutes: 30
+        run: python -u tools/audio/benchmark_kitten_tts2_cpu.py
       - uses: actions/upload-artifact@v4
         with:
           name: kitten-tts2-german-comparison-${{ inputs.voice || 'German' }}-${{ inputs.threads || '4' }}-threads
