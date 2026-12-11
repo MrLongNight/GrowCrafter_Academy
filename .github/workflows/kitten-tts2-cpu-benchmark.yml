@@ -33,6 +33,7 @@ jobs:
     env:
       KITTEN_VOICE: ${{ inputs.voice || 'German' }}
       KITTEN_THREADS: ${{ inputs.threads || '4' }}
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -42,6 +43,7 @@ jobs:
         run: |
           echo "Runner: $RUNNER_OS / $RUNNER_ARCH"
           echo "Logical CPUs: $(nproc)"
+          if [ -n "${HF_TOKEN:-}" ]; then echo "HF_TOKEN_CONFIGURED=true"; else echo "HF_TOKEN_CONFIGURED=false"; fi
           free -h
           df -h "$GITHUB_WORKSPACE"
       - name: Cache Kitten model files
