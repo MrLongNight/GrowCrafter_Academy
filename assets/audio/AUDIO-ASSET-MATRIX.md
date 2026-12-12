@@ -22,7 +22,7 @@ The sourcing list and low-animation comedy/Easter-egg event shortlist are mainta
 
 - 10 pre-existing SFX: 6 UI, 1 progression, 1 lever, 2 water (not yet final mix-approved).
 - 30 newly imported CC0 SFX candidates: 15 footsteps, 8 glass impacts, 4 door closes, 3 soft-fall accents (listening/mix approval pending).
-- 58 comparison samples: 16 existing CC0 samples plus 42 generated Kitten TTS OGG voice auditions (7 profiles × 2 languages × 3 delivery variants; not runtime-approved).
+- 16 comparison samples: existing CC0 audio samples only. No generated voice auditions are currently retained.
 - 0 approved runtime scene-ambience files.
 - 0 dedicated tent zipper, fan model/speed, grow controller, footsteps, door/transition or location ambience files.
 - HookSounds search results listed below are **preview candidates only**. They have not been downloaded, imported, auditioned in-game or cleared as runtime assets.
