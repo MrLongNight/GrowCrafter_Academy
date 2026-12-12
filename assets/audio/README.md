@@ -42,9 +42,8 @@ Background music is maintained independently in `music/`. Five original procedur
 - `samples/progression/kenney/`: 3 short progression/jingle alternatives.
 - `samples/progression/opengameart/`: 4 coin/rise progression alternatives.
 - `samples/ambience/water/`: 4 water, bubble, splash and loop samples.
-- `samples/voices/kitten_tts_2_mini/`: 42 generated bilingual Kitten TTS comparison clips (not runtime-approved).
 
-Samples remain audition-only. Generated TTS auditions are also not runtime-approved. Promote a sample to `sfx/` or `scene-audio/` only after license verification, listening, loudness matching and integration review. See [samples/README.md](samples/README.md) for the Kitten TTS voice comparison naming and format.
+Samples remain audition-only. Promote a sample to `sfx/` or `scene-audio/` only after license verification, listening, loudness matching and integration review. TTS-generated voice auditions are managed separately from the SFX sample library.
 
 ## Naming convention
 
