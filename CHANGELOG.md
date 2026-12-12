@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+- [Assets] Alle Markdown-Assetdokumente aus `assets/`, `docs/assets/` und `game_assets/` als Repository-Archiv `asset-dokumente.zip` gebündelt.
+
 - [M6] M6.1: Content-Review-Vorlage, Redaktions-Prompt, Freigabeprozess und Beispielteil zu Samen/Genetik ergänzt; Rechtsstand KCanG 22.10.2026 geprüft.
 
 - [M5] M5.4: Prüfungsschalter mit erklärendem Hinweis für den prüfungsfreien Abschluss in den Einstellungen ergänzt und im Save-State persistiert.
