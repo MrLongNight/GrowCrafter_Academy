@@ -72,7 +72,8 @@ class AssetPlanTests(unittest.TestCase):
         state.mkdir(parents=True, exist_ok=True)
         (state / "processed_sources.json").write_text(json.dumps(ledger), encoding="utf-8")
         for relative in item["outputs"]:
-            output = self.root.parent / relative
+            stem_path = self.root / relative
+            output = stem_path.with_name(stem_path.name + "_QA.webp")
             output.parent.mkdir(parents=True, exist_ok=True)
             output.write_bytes(b"existing-qa-output")
         return item
@@ -115,8 +116,8 @@ class AssetPlanTests(unittest.TestCase):
     def test_missing_output_requires_render(self):
         self._first_plan_and_write_ledger()
         plan = build_plan(self.root)
-        output = self.root.parent / plan["skip"][0]["outputs"][0]
-        output.unlink()
+        stem_path = self.root / plan["skip"][0]["outputs"][0]
+        stem_path.with_name(stem_path.name + "_QA.webp").unlink()
         plan = build_plan(self.root)
         self.assertEqual(len(plan["render"]), 1)
         self.assertEqual(plan["render"][0]["reason"], "outputs_missing")

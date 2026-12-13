@@ -280,17 +280,35 @@ def _remove_previous_failures(folder,info,meta,source=None,root=None):
         meta["assets"]=[entry for entry in meta.get("assets",[]) if entry.get("file") not in stale_names]
     return stale_names
 
-def _save(image,source,stem,size,anchor,offset,frames,edges,check_key_halo=True):
-    reason=qa_fail(image,edges,check_key_halo=check_key_halo); status="FAIL" if reason else "QA"
-    out=source.parent/f"{stem}_{status}.webp"; _encode(image,out,size)
+def _save(image,source,stem,size,anchor,offset,frames,edges,check_key_halo=True,approved_stale=False):
+    approved=source.parent/f"{stem}_OK.webp"
+    if approved.is_file() and not approved_stale:
+        record={"file":approved.name,"w":image.width,"h":image.height,"anchor":anchor,
+                "offset_x":offset[0],"offset_y":offset[1],"frames":frames,
+                "sha256":hashlib.sha256(approved.read_bytes()).hexdigest(),
+                "status":"OK","reason":None,"approval":"approved"}
+        group_match=re.search(r"_trans_g(\d+)_f(\d+)$",stem)
+        if group_match:
+            record["loop_group"]=int(group_match.group(1))
+            record["loop_frame"]=int(group_match.group(2))
+        return approved,record
+
+    reason=qa_fail(image,edges,check_key_halo=check_key_halo)
+    status="FAIL" if reason else "QA"
+    out=source.parent/f"{stem}_{status}.webp"
+    _encode(image,out,size)
     record={"file":out.name,"w":image.width,"h":image.height,"anchor":anchor,
             "offset_x":offset[0],"offset_y":offset[1],"frames":frames,
             "sha256":hashlib.sha256(out.read_bytes()).hexdigest(),"status":status,"reason":reason}
+    if approved.is_file():
+        record["approval"]="stale"
+        record["supersedes_ok"]=True
     group_match=re.search(r"_trans_g(\d+)_f(\d+)$",stem)
     if group_match:
         record["loop_group"]=int(group_match.group(1))
         record["loop_frame"]=int(group_match.group(2))
     return out,record
+
 
 def _contact(folder,root,outputs,qa_dir):
     if not outputs:return
@@ -347,7 +365,7 @@ def _integration_sequence_for_frame(record_name,integration):
     if not isinstance(sequences,list) or not sequences:
         return None,None
     layout=integration.get("layout") or resolved.get("layout")
-    match=re.search(r"_trans_g(\\d+)_f(\\d+)$",record_name)
+    match=re.search(r"_trans_g(\d+)_f(\d+)$",record_name)
     if layout=="row_groups":
         if not match:
             return None,None
@@ -442,7 +460,7 @@ def _apply_scene_integration_to_existing(meta,source,root):
     return changed
 
 
-def process_file(source,root,qa_dir):
+def process_file(source,root,qa_dir,approved_stale=False):
     info=parse_source_name(source)
     integration=_scene_integration_metadata(source,root)
     resolved=integration.get("integration_resolved",{}) if isinstance(integration,dict) else {}
@@ -459,7 +477,7 @@ def process_file(source,root,qa_dir):
         frame_count=info["cols"] if row_grouped else len(plan)
     check_key_halo = info["mode"] != "full"
     for image,stem,anchor,offset,edges in plan:
-        out,record=_save(image,source,stem,info["size"],anchor,offset,frame_count,edges,check_key_halo)
+        out,record=_save(image,source,stem,info["size"],anchor,offset,frame_count,edges,check_key_halo,approved_stale)
         if integration:
             _apply_scene_integration_to_record(record,integration)
         outputs.append(out); records.append(record)
@@ -527,44 +545,93 @@ def _write_process_summary(result: dict[str, Any], result_path: Path, unwaived: 
             handle.write("\n".join(lines) + "\n")
 
 
-def process_root(root="game_assets",qa_dir="build/asset-qa",only=None,force=False):
+def _mark_approved_records_stale(meta,records):
+    by_file={record.get("file"):record for record in records if isinstance(record,dict)}
+    changed=False
+    for record in meta.get("assets",[]):
+        if not isinstance(record,dict) or not str(record.get("file","")).endswith("_OK.webp"):
+            continue
+        replacement=record["file"][:-len("_OK.webp")]+"_QA.webp"
+        if replacement in by_file:
+            for key,value in (("approval","stale"),("superseded_by",replacement)):
+                if record.get(key)!=value:
+                    record[key]=value
+                    changed=True
+    return changed
+
+
+def process_root(root="game_assets",qa_dir="build/asset-qa",only=None,force=False,plan=None):
     root=Path(root).resolve(); qa_dir=Path(qa_dir).resolve()
     if not root.is_dir(): raise FileNotFoundError(f"Asset root not found: {root}")
-    result = {"processed": 0, "skipped": 0, "failed_sources": [], "fail_frames": []}
+    result={"processed":0,"skipped":0,"metadata_updated":[],"failed_sources":[],"fail_frames":[]}
+    plan_render={}
+    plan_metadata={}
+    if plan is not None:
+        if plan.get("errors"):
+            raise ValueError(f"Asset plan contains errors: {plan['errors']}")
+        plan_render={item["source"]:item for item in plan.get("render",[]) if isinstance(item,dict) and isinstance(item.get("source"),str)}
+        plan_metadata={item["source"]:item for item in plan.get("metadata_only",[]) if isinstance(item,dict) and isinstance(item.get("source"),str)}
+        planned=set(plan_render)|set(plan_metadata)
     folders=sorted({p.parent for p in root.rglob("*") if p.is_file()})
-    candidates = sorted(
+    candidates=sorted(
         p for folder in folders
-        if not (folder.relative_to(root).parts and folder.relative_to(root).parts[0] in {"style_anchors", "_inbox_unmapped", "_transfer_logs"})
+        if not (folder.relative_to(root).parts and folder.relative_to(root).parts[0] in {"style_anchors","_inbox_unmapped","_transfer_logs","_state"})
         for p in folder.iterdir()
         if p.is_file() and p.suffix.lower() in EXTS and p.stem.endswith("_NEW")
     )
-    selected = resolve_asset_selection(only or [], candidates, root) if only else candidates
-    selected_set = set(selected)
+    if plan is not None:
+        selected=[source for source in candidates if source.relative_to(root).as_posix() in planned]
+    else:
+        selected=resolve_asset_selection(only or [],candidates,root) if only else candidates
+    selected_set=set(selected)
+    ledger_success=set()
+
     for folder in folders:
         rel=folder.relative_to(root)
-        if rel.parts and rel.parts[0] in {"style_anchors", "_inbox_unmapped", "_transfer_logs"}: continue
+        if rel.parts and rel.parts[0] in {"style_anchors","_inbox_unmapped","_transfer_logs","_state"}:
+            continue
         sources=sorted(p for p in folder.iterdir() if p in selected_set)
-        if not sources: continue
+        if not sources:
+            continue
         report=["# Asset QA Report","",f"Source folder: {rel.as_posix() or '.'}",""]
         meta_path=folder/"assets_meta.json"
         try:
             meta=json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {"assets":[]}
-            if not isinstance(meta, dict): raise ValueError("assets_meta.json root must be an object")
+            if not isinstance(meta,dict): raise ValueError("assets_meta.json root must be an object")
         except Exception as exc:
-            result["failed_sources"].append({"source": meta_path.relative_to(root).as_posix(), "error": f"Invalid metadata: {exc}"})
+            result["failed_sources"].append({"source":meta_path.relative_to(root).as_posix(),"error":f"Invalid metadata: {exc}"})
             meta={"assets":[]}
-        if not isinstance(meta.get("assets"), list):
-            result["failed_sources"].append({"source": meta_path.relative_to(root).as_posix(), "error": "assets_meta.json assets must be an array"})
+        if not isinstance(meta.get("assets"),list):
+            result["failed_sources"].append({"source":meta_path.relative_to(root).as_posix(),"error":"assets_meta.json assets must be an array"})
             meta["assets"]=[]
-        folder_outputs=[]; metadata_updated=False
+        folder_outputs=[]; metadata_changed=False
         for source in sources:
-            relative_source = source.relative_to(root).as_posix()
+            relative_source=source.relative_to(root).as_posix()
             try:
                 info=parse_source_name(source)
             except ValueError as exc:
+                result["failed_sources"].append({"source":relative_source,"error":str(exc)})
                 report.append(f"- FAIL {source.name}: {exc}")
-                result["failed_sources"].append({"source": relative_source, "error": str(exc)})
                 continue
+
+            if plan is not None and relative_source in plan_metadata:
+                _apply_scene_integration_to_existing(meta,source,root)
+                metadata_changed=True
+                result["metadata_updated"].append(relative_source)
+                ledger_success.add(relative_source)
+                report.append(f"- META {source.name}: integration metadata updated without image rendering")
+                continue
+
+            plan_item=plan_render.get(relative_source) if plan is not None else None
+            if plan is not None and plan_item is None:
+                continue
+            if plan is None and not force and _has_processed(folder,info,source,root):
+                result["skipped"]+=1
+                if _apply_scene_integration_to_existing(meta,source,root):
+                    metadata_changed=True
+                report.append(f"- SKIP {source.name}: processed sibling already exists")
+                continue
+
             if info["mode"]=="loop" and info["rows"]>1 and not _is_row_grouped_loop(folder,info,source,root):
                 stale_grouped=[
                     candidate for candidate in folder.glob(f"{info['name']}_trans_g*_f*_*.webp")
@@ -575,39 +642,35 @@ def process_root(root="game_assets",qa_dir="build/asset-qa",only=None,force=Fals
                     for candidate in stale_grouped:
                         candidate.unlink()
                     meta["assets"]=[entry for entry in meta["assets"] if entry.get("file") not in stale_names]
-            if not force and _has_processed(folder,info,source,root):
-                result["skipped"] += 1
-                if _apply_scene_integration_to_existing(meta,source,root):
-                    metadata_updated=True
-                report.append(f"- SKIP {source.name}: processed sibling already exists")
-                continue
             _remove_previous_failures(folder,info,meta,source,root)
-            print(f"Processing image source: {relative_source}", flush=True)
+            print(f"Processing image source: {relative_source}",flush=True)
             try:
-                outs,records,failures=process_file(source,root,qa_dir)
+                stale_ok=bool(plan_item and plan_item.get("stale_ok"))
+                outs,records,failures=process_file(source,root,qa_dir,approved_stale=stale_ok)
+                if stale_ok:
+                    metadata_changed=_mark_approved_records_stale(meta,records) or metadata_changed
                 names={record["file"] for record in records}
                 meta["assets"]=[entry for entry in meta["assets"] if entry.get("file") not in names]
                 meta["assets"].extend(records)
-                folder_outputs.extend(outs)
-                result["processed"] += 1
+                folder_outputs.extend(path for path in outs if path.name.endswith(("_QA.webp","_FAIL.webp")))
+                result["processed"]+=1
+                ledger_success.add(relative_source)
                 for record in records:
-                    if record.get("status") == "FAIL" or record.get("reason"):
+                    if record.get("status")=="FAIL" or record.get("reason"):
                         result["fail_frames"].append({
-                            "source": relative_source,
-                            "file": record.get("file", ""),
-                            "asset": info["name"],
-                            "reason": record.get("reason") or "QA failure",
+                            "source":relative_source,"file":record.get("file",""),
+                            "asset":info["name"],"reason":record.get("reason") or "QA failure"
                         })
-                print(f"Completed image source: {source.name} ({len(records)} output(s), {'FAIL' if failures else 'QA'})", flush=True)
                 report.append(f"- {'FAIL' if failures else 'QA'} {source.name}: {len(records)} output(s)")
                 report.extend(f"  - {failure}" for failure in failures)
             except Exception as exc:
                 result["failed_sources"].append({
-                    "source": relative_source,
-                    "error": f"{type(exc).__name__}: {exc}",
+                    "source":relative_source,"error":f"{type(exc).__name__}: {exc}"
                 })
                 report.append(f"- FAIL {source.name}: {type(exc).__name__}: {exc}")
-        if folder_outputs or metadata_updated:
+
+        if folder_outputs or metadata_changed:
+            meta["assets"]=sorted(meta["assets"],key=lambda entry:str(entry.get("file","")).casefold())
             meta_path.write_text(json.dumps(meta,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
         if folder_outputs:
             all_outputs=sorted(
@@ -618,13 +681,19 @@ def process_root(root="game_assets",qa_dir="build/asset-qa",only=None,force=Fals
             _contact(folder,root,all_outputs,qa_dir)
         if len(report)>4:
             (folder/"QA_REPORT.md").write_text("\n".join(report)+"\n",encoding="utf-8")
+
+    if plan is not None:
+        from plan_game_assets import update_ledger
+        update_ledger(root,plan,ledger_success)
     return result
+
 
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root",default="game_assets"); p.add_argument("--qa-dir",default="build/asset-qa")
     p.add_argument("--only",action="append",default=[]); p.add_argument("--force",action="store_true")
+    p.add_argument("--plan",help="Process only render/metadata_only items from build/plan.json")
     p.add_argument("--gate-result",help="Evaluate a previously written process result without rerendering assets.")
     p.add_argument("--result-file",default="build/asset-qa/process_result.json")
     a=p.parse_args()
@@ -637,7 +706,8 @@ def main():
             return 1
     else:
         try:
-            result=process_root(a.root,a.qa_dir,a.only,a.force)
+            plan_data=json.loads(Path(a.plan).read_text(encoding="utf-8")) if a.plan else None
+            result=process_root(a.root,a.qa_dir,a.only,a.force,plan_data)
         except Exception as exc:
             result={"processed":0,"skipped":0,"failed_sources":[{"source":"<pipeline>","error":f"{type(exc).__name__}: {exc}"}],"fail_frames":[]}
     waiver_path=root/"qa_waivers.json"
