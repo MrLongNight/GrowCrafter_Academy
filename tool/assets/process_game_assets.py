@@ -140,6 +140,30 @@ def slice_grid(image,cols,rows):
     return [image.crop((round(c*w/cols),round(r*h/rows),round((c+1)*w/cols),round((r+1)*h/rows)))
             for r in range(rows) for c in range(cols)]
 
+
+
+def _is_row_grouped_loop(folder,info):
+    """Only split rows when the explicit transfer mapping marks independent loop groups."""
+    if info.get("mode")!="loop" or info.get("rows",1)<=1:
+        return False
+    marker=f"{info['name']}__loop{info['cols']}x{info['rows']}__{info['size']}_NEW"
+    candidates=[Path(folder)/"transfer_mapping.json"]
+    candidates.extend(parent/"transfer_mapping.json" for parent in Path(folder).parents)
+    for mapping_path in candidates:
+        if not mapping_path.is_file():
+            continue
+        try:
+            mapping=json.loads(mapping_path.read_text(encoding="utf-8"))
+        except (OSError,json.JSONDecodeError):
+            continue
+        for item in mapping.get("items",[]) if isinstance(mapping,dict) else []:
+            if not isinstance(item,dict) or item.get("sequence_layout")!="row_groups":
+                continue
+            target=Path(str(item.get("repo_target_path",""))).name
+            if target.startswith(marker):
+                return True
+    return False
+
 def _border_key_ratio(im):
     w,h=im.size
     px=(list(im.crop((0,0,w,1)).getdata())+list(im.crop((0,h-1,w,h)).getdata())
@@ -189,7 +213,7 @@ def _plan(source,info):
         edge_cuts=[_source_edge_cut(remove_key(cell)) for cell in cells]
         return [(contain(frame,target) if target else frame,f"{name}_{i:02d}_trans","center",(0,0),edge_cuts[i-1])
                 for i,frame in enumerate(frames,1)]
-    if mode=="loop" and info["rows"]>1:
+    if mode=="loop" and _is_row_grouped_loop(source.parent,info):
         # Multi-row loop sheets encode one independent animation per row.
         # Each row is bottom-center aligned independently; unrelated props never
         # become consecutive frames in one 16/12-frame animation.
@@ -222,7 +246,7 @@ def _has_processed(folder,info):
     elif mode=="grid":
         prefixes=tuple(f"{name}_{index:02d}_trans_" for index in range(1,info["cols"]*info["rows"]+1))
     else:
-        if info["rows"]>1:
+        if _is_row_grouped_loop(folder,info):
             prefixes=tuple(f"{name}_trans_g{group:02d}_f" for group in range(1,info["rows"]+1))
         else:
             prefixes=(f"{name}_trans_f",)
@@ -259,7 +283,7 @@ def _contact(folder,root,outputs,qa_dir):
 
 def process_file(source,root,qa_dir):
     info=parse_source_name(source); plan=_plan(source,info); outputs=[]; records=[]; failures=[]
-    frame_count=info["cols"] if info["mode"]=="loop" and info["rows"]>1 else len(plan)
+    frame_count=info["cols"] if _is_row_grouped_loop(source.parent,info) else len(plan)
     for image,stem,anchor,offset,edges in plan:
         out,record=_save(image,source,stem,info["size"],anchor,offset,frame_count,edges)
         outputs.append(out); records.append(record)
@@ -288,6 +312,16 @@ def process_root(root="game_assets",qa_dir="build/asset-qa",only=None,force=Fals
                 report.append(f"- FAIL {source.name}: {exc}"); continue
             if only and info["name"] not in only and source.stem not in only and source.relative_to(root).as_posix() not in only:
                 continue
+            if info["mode"]=="loop" and info["rows"]>1 and not _is_row_grouped_loop(folder,info):
+                stale_grouped=[
+                    candidate for candidate in folder.glob(f"{info['name']}_trans_g*_f*_*.webp")
+                    if re.fullmatch(rf"{re.escape(info['name'])}_trans_g\d+_f\d+_(QA|OK|FAIL)\.webp",candidate.name,re.I)
+                ]
+                if stale_grouped:
+                    stale_names={candidate.name for candidate in stale_grouped}
+                    for candidate in stale_grouped:
+                        candidate.unlink()
+                    meta["assets"]=[entry for entry in meta["assets"] if entry.get("file") not in stale_names]
             if not force and _has_processed(folder,info):
                 report.append(f"- SKIP {source.name}: processed sibling already exists"); continue
             try:

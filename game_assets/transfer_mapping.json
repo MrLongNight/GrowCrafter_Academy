@@ -352,7 +352,8 @@
       "mode": "loop4x3",
       "size_class": "s",
       "layer": "l2_dynamic",
-      "visual_review": "confirmed"
+      "visual_review": "confirmed",
+      "sequence_layout": "row_groups"
     },
     {
       "source_filename": "1797155524322.jpg",
@@ -361,7 +362,8 @@
       "mode": "loop4x4",
       "size_class": "s",
       "layer": "l2_dynamic",
-      "visual_review": "confirmed"
+      "visual_review": "confirmed",
+      "sequence_layout": "row_groups"
     },
     {
       "source_filename": "1797155530977.jpg",
@@ -370,7 +372,8 @@
       "mode": "loop4x3",
       "size_class": "xl",
       "layer": "l3_occlusion",
-      "visual_review": "confirmed"
+      "visual_review": "confirmed",
+      "sequence_layout": "row_groups"
     },
     {
       "source_filename": "1797155534948.jpg",

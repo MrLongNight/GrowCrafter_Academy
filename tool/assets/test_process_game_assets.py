@@ -91,6 +91,11 @@ class GameAssetPipelineTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             folder = Path(temp)
             source = folder / "animated_props__loop2x2__xs_NEW.png"
+            (folder / "transfer_mapping.json").write_text(
+                '{"items":[{"repo_target_path":"game_assets/scenes/growshop/l2_dynamic/animated_props__loop2x2__xs_NEW.png",'
+                '"sequence_layout":"row_groups"}]}',
+                encoding="utf-8",
+            )
             sheet = Image.new("RGB", (80, 80), (255, 0, 255))
             draw = ImageDraw.Draw(sheet)
             draw.rectangle((4, 5, 14, 30), fill=(20, 90, 160))
@@ -108,6 +113,25 @@ class GameAssetPipelineTests(unittest.TestCase):
             self.assertEqual([r["frames"] for r in records], [2, 2, 2, 2])
             self.assertTrue(all(r["anchor"] == "bottom_center" for r in records))
             self.assertTrue(_has_processed(folder, parse_source_name(source.name)))
+
+    def test_unmapped_multirow_loop_keeps_one_row_major_sequence(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            source = folder / "pedestrian__loop2x2__xs_NEW.png"
+            sheet = Image.new("RGB", (80, 80), (255, 0, 255))
+            draw = ImageDraw.Draw(sheet)
+            for x, y, colour in (
+                (4, 4, (20, 90, 160)), (44, 4, (40, 130, 60)),
+                (4, 44, (170, 90, 30)), (44, 44, (80, 70, 180)),
+            ):
+                draw.rectangle((x, y, x + 12, y + 22), fill=colour)
+            sheet.save(source)
+            outputs, records, _ = process_file(source, folder, folder / "qa")
+            self.assertEqual(len(outputs), 4)
+            self.assertTrue(outputs[0].name.endswith("_trans_f01_QA.webp") or "_trans_f01_FAIL.webp" in outputs[0].name)
+            self.assertTrue(outputs[3].name.endswith("_trans_f04_QA.webp") or "_trans_f04_FAIL.webp" in outputs[3].name)
+            self.assertEqual([r["frames"] for r in records], [4, 4, 4, 4])
+            self.assertTrue(all("loop_group" not in r for r in records))
 
     def test_loop_outputs_share_canvas_and_bottom_center_anchor(self):
         with tempfile.TemporaryDirectory() as temp:

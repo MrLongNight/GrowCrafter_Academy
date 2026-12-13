@@ -115,7 +115,7 @@ Die Mappingdatei hat die Struktur `{"items":[{"source_filename":"1000013250.jpg"
 
 Für die am 13.12.2026 übertragene Growshop-Charge ordnet `game_assets/transfer_mapping.json` alle 55 numerisch benannten JPG-Originale zu. Die 22 Korrektur-/Zusatz-Assets werden anhand von `growshop_updates_manifest.json` und `growshop_updates_guide.md` gemappt; weitere sichtbare Szenen-, Figuren-, Equipment-, Props-, Katzen- und Layer-4-Bilder erhalten eigene Zielnamen nach ihrer erkennbaren Funktion. Die Original-JPGs bleiben im Zielordner erhalten und dienen als reproduzierbare Quelle.
 
-**Mehrzeilige Animations-Sheets:** Bei `loopCxR` mit mehr als einer Zeile ist jede Zeile eine eigenständige Animation mit `C` Frames. Das Processing gibt dafür getrennte Gruppen `_g01_f01` usw. aus und richtet jede Gruppe separat mit `bottom_center` aus. So werden z. B. die vier Prop-Reihen eines `loop4x4`-Sheets nicht fälschlich zu einer einzigen 16-Frame-Animation verkettet.
+**Mehrzeilige Animations-Sheets:** Mehrzeilige `loopCxR`-Sheets bleiben standardmäßig eine einzige row-major Frame-Sequenz. Nur für ausdrücklich zeilenweise gruppierte Sheets setzt der Mapping-Eintrag `sequence_layout: "row_groups"`. Dann ist jede Zeile eine eigenständige Animation mit `C` Frames; das Processing gibt getrennte Gruppen `_g01_f01` usw. aus und richtet jede Gruppe separat mit `bottom_center` aus. Das gilt in dieser Charge für `animated_props`, `door_security` und `growshop_equipment_action_loops`.
 
 ## 8. Automatisches Pre-QA-Gate & Freigabe
 
