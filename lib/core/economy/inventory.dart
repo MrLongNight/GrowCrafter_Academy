@@ -64,4 +64,3 @@ List<InventoryEntry> parseInventory(List<Object?> source) =>
         return InventoryEntry.fromJson(readJsonObject(raw, 'inventory entry'));
       }),
     );
-Formatted 1 file (1 changed) in 0.00 seconds.
