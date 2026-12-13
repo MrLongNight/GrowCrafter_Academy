@@ -164,16 +164,34 @@ def main() -> int:
     parser.add_argument("--root", default="game_assets")
     parser.add_argument("--report", default="build/import_report.json")
     args = parser.parse_args()
-    report = validate_pipeline_state(args.root)
     report_path = Path(args.report)
     report_path.parent.mkdir(parents=True, exist_ok=True)
+    existing = {}
+    if report_path.is_file():
+        try:
+            existing = json.loads(report_path.read_text(encoding="utf-8"))
+            if not isinstance(existing, dict):
+                existing = {}
+        except (OSError, UnicodeError, json.JSONDecodeError):
+            existing = {}
+    state = validate_pipeline_state(args.root)
+    report = dict(existing)
+    report["pipeline_state"] = {
+        "errors": state["errors"],
+        "warnings": state["warnings"],
+        "sources": state["sources"],
+        "manifest_targets": state["manifest_targets"],
+        "mapping_targets": state["mapping_targets"],
+    }
+    report["errors"] = list(dict.fromkeys(existing.get("errors", []) + state["errors"]))
+    report["warnings"] = list(dict.fromkeys(existing.get("warnings", []) + state["warnings"]))
     report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    for warning in report["warnings"]:
+    for warning in state["warnings"]:
         print(f"::warning::{warning}")
-    for error in report["errors"]:
+    for error in state["errors"]:
         print(f"::error::{error}")
     print(f"Pipeline validation: {len(report['sources'])} source(s), {len(report['warnings'])} warning(s), {len(report['errors'])} error(s)")
-    return 1 if report["errors"] else 0
+    return 1 if state["errors"] else 0
 
 
 if __name__ == "__main__":

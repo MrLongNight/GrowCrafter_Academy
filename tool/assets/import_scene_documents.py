@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
-import hashlib
 import json
 import re
 import shutil
@@ -233,7 +232,10 @@ def import_scene_documents(
             (records[key] for key in order),
             key=lambda record: _record_key(record),
         )
-        scene_metadata = dict(previous.get("scene_metadata", {}))
+        previous_metadata = previous.get("scene_metadata", {})
+        if not isinstance(previous_metadata, dict):
+            raise ValueError(f"{index_path}: scene_metadata must be an object")
+        scene_metadata = dict(previous_metadata)
         scene_metadata.update({key: value for key, value in item["data"].items() if key != "assets"})
         index = dict(previous)
         index.update({
@@ -247,7 +249,8 @@ def import_scene_documents(
             "scene_metadata": scene_metadata,
             "guide": "INTEGRATION_GUIDE.md",
             "import_warnings": list(dict.fromkeys(
-                previous.get("import_warnings", []) + item["compiled"]["warnings"]
+                (previous.get("import_warnings", []) if isinstance(previous.get("import_warnings", []), list) else [])
+                + item["compiled"]["warnings"]
             )),
         })
         index_path.write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

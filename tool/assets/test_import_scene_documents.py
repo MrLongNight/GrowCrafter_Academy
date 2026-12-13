@@ -150,7 +150,7 @@ class SceneDocumentImportTests(unittest.TestCase):
             second_manifest = {
                 "scene": "growshop", "batch_name": "batch-002",
                 "assets": [{
-                    "id": "fan", "repo_path": "game_assets/scenes/growshop/l2/fan__loop4x2__s_NEW.png",
+                    "id": "fan", "repo_path": "game_assets/scenes/growshop/l2/fan__loop4x1__s_NEW.png",
                     "mode": "loop4x1", "rows": 1, "columns": 4, "frame_count": 4
                 }]
             }
@@ -176,45 +176,3 @@ class SceneDocumentImportTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-
-    def test_second_batch_merges_index_and_archives_both_manifest_versions(self):
-        with tempfile.TemporaryDirectory() as temp:
-            base = Path(temp)
-            root = base / "game_assets"
-            first = base / "batch-one"
-            second = base / "batch-two"
-            first.mkdir()
-            second.mkdir()
-
-            first_manifest = {
-                "scene": "growshop", "batch_name": "batch-001",
-                "assets": [{
-                    "id": "shopkeeper", "repo_path": "game_assets/scenes/growshop/l2/shopkeeper__loop4x1__l_NEW.png",
-                    "rows": 1, "columns": 4, "frame_count": 4, "background": None,
-                    "custom_directive": {"keep": True}
-                }]
-            }
-            second_manifest = {
-                "scene": "growshop", "batch_name": "batch-002",
-                "assets": [{
-                    "id": "fan", "repo_path": "game_assets/scenes/growshop/l2/fan__loop4x2__s_NEW.png",
-                    "rows": 2, "columns": 4, "frame_count": 8
-                }]
-            }
-            (first / "growshop_manifest.json").write_text(json.dumps(first_manifest), encoding="utf-8")
-            (first / "growshop_guide.md").write_text("# First guide", encoding="utf-8")
-            (second / "growshop_manifest.json").write_text(json.dumps(second_manifest), encoding="utf-8")
-            (second / "growshop_guide.md").write_text("# Second guide", encoding="utf-8")
-
-            import_scene_documents(first, root)
-            result = import_scene_documents(second, root)
-
-            scene = root / "scenes" / "growshop"
-            index = json.loads((scene / "ASSET_IMPORT_INDEX.json").read_text(encoding="utf-8"))
-            self.assertEqual(index["schema_version"], 2)
-            self.assertEqual({item["id"] for item in index["assets"]}, {"shopkeeper", "fan"})
-            self.assertTrue(index["assets"][0]["custom_directive"]["keep"])
-            self.assertTrue((scene / "_batches" / "batch-001" / "ASSET_MANIFEST.json").is_file())
-            self.assertTrue((scene / "_batches" / "batch-002" / "ASSET_MANIFEST.json").is_file())
-            self.assertEqual(json.loads((scene / "ASSET_MANIFEST.json").read_text())["batch_name"], "batch-002")
-            self.assertEqual(result["asset_entries"], 1)

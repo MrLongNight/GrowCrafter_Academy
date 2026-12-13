@@ -112,6 +112,16 @@ class SceneSpecResolutionTests(unittest.TestCase):
         self.assertIn("custom_animation", record)
         self.assertIsNone(record["background"])
 
+    def test_legacy_mapping_layout_matches_manifest_target_with_transport_extension_difference(self):
+        manifest = self._manifest()
+        mapping = {"items": [{
+            "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/fan__loop4x2__m_NEW.jpg",
+            "sequence_layout": "row_groups"
+        }]}
+        result = compile_scene_spec(manifest, "# Guide", mapping=mapping)
+        self.assertFalse(any("no layout" in error for error in result["errors"]))
+        self.assertEqual(result["assets"][0]["layout"], "row_groups")
+
 
 if __name__ == "__main__":
     unittest.main()

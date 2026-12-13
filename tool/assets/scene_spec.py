@@ -216,8 +216,11 @@ def _mapping_for_target(mapping: dict[str, Any] | None, target: str) -> dict[str
         if not isinstance(item, dict):
             continue
         candidate = item.get("repo_target_path") or item.get("target_path") or item.get("repo_path")
-        if isinstance(candidate, str) and _normal_path(candidate).casefold() == target.casefold():
-            return item
+        if isinstance(candidate, str):
+            candidate_stem = PurePosixPath(_normal_path(candidate)).with_suffix("").as_posix().casefold()
+            target_stem = PurePosixPath(_normal_path(target)).with_suffix("").as_posix().casefold()
+            if candidate_stem == target_stem:
+                return item
     return {}
 
 
