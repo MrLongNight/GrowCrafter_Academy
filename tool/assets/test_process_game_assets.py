@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw
 from process_game_assets import (
     contain, parse_source_name, process_file, qa_fail, remove_key,
     slice_grid, trim_alpha, _has_processed, _is_row_grouped_loop,
-    _apply_scene_integration_to_record, _save,
+    _apply_scene_integration_to_record, _save, _border_key_ratio,
 )
 from process_audio import parse_audio_source_name, _peak_correction_db
 from sync_ok_to_runtime import _runtime_rel
@@ -613,6 +613,75 @@ class GameAssetPipelineTests(unittest.TestCase):
             self.assertEqual(ok.read_bytes(), original)
             self.assertEqual(record["approval"], "stale")
             self.assertTrue(record["supersedes_ok"])
+
+    def test_manifest_magenta_key_uses_soft_alpha_and_despills_edge(self):
+        image = Image.new("RGBA", (30, 30), (255, 0, 254, 255))
+        draw = ImageDraw.Draw(image)
+        draw.rectangle((8, 8, 21, 21), fill=(20, 140, 50, 255))
+        key = (255, 0, 254)
+        foreground = (20, 140, 50)
+        alpha = 0.12
+        mixed = tuple(round(key[i] * (1 - alpha) + foreground[i] * alpha) for i in range(3))
+        image.putpixel((8, 14), (*mixed, 255))
+
+        result = remove_key(image, background="magenta_#FF00FE", tolerance=12)
+
+        self.assertEqual(result.getpixel((0, 0))[3], 0)
+        edge = result.getpixel((8, 14))
+        self.assertGreater(edge[3], 0)
+        self.assertLess(edge[3], 255)
+        self.assertLess(abs(edge[0] - foreground[0]), 8)
+        self.assertLess(abs(edge[1] - foreground[1]), 8)
+        self.assertLess(abs(edge[2] - foreground[2]), 8)
+        self.assertEqual(result.getpixel((14, 14))[3], 255)
+
+    def test_manifest_can_preserve_explicit_magenta_led_region(self):
+        image = Image.new("RGBA", (32, 32), (255, 0, 254, 255))
+        draw = ImageDraw.Draw(image)
+        draw.rectangle((5, 5, 26, 26), fill=(25, 130, 45, 255))
+        draw.rectangle((14, 14, 18, 18), fill=(255, 0, 254, 255))
+
+        result = remove_key(
+            image,
+            background="magenta_#FF00FE",
+            keep_magenta_regions=[{"x": 13, "y": 13, "width": 7, "height": 7}],
+        )
+
+        self.assertEqual(result.getpixel((0, 0))[3], 0)
+        self.assertEqual(result.getpixel((16, 16)), (255, 0, 254, 255))
+
+    def test_expected_magenta_key_missing_is_an_error(self):
+        image = Image.new("RGBA", (32, 32), (25, 130, 45, 255))
+        with self.assertRaisesRegex(ValueError, "expected magenta key"):
+            remove_key(image, background="magenta_#FF00FE")
+
+    def test_opaque_or_black_background_is_not_keyed(self):
+        image = Image.new("RGBA", (24, 24), (0, 0, 0, 255))
+        result = remove_key(image, background="black_#000000")
+        self.assertEqual(result.getpixel((0, 0)), (0, 0, 0, 255))
+        self.assertEqual(result.getpixel((12, 12))[3], 255)
+
+        opaque = remove_key(image, background="opaque_magenta_#FF00FE")
+        self.assertEqual(opaque.getpixel((0, 0))[3], 255)
+
+    def test_key_color_outside_canonical_tolerance_is_reported(self):
+        image = Image.new("RGBA", (24, 24), (255, 0, 180, 255))
+        warnings = []
+        result = remove_key(
+            image,
+            background="magenta_#FF00B4",
+            warning_sink=warnings,
+        )
+        self.assertEqual(result.getpixel((0, 0))[3], 0)
+        self.assertTrue(any("differs from #FF00FE" in warning for warning in warnings))
+
+    def test_halo_qa_checks_alpha_ring_inside_trimmed_crop(self):
+        image = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+        draw = ImageDraw.Draw(image)
+        draw.rectangle((5, 5, 10, 10), fill=(30, 130, 45, 255))
+        image.putpixel((4, 7), (245, 0, 245, 180))
+        self.assertGreater(_border_key_ratio(image), 0.005)
+        self.assertIn("Magenta-Halo", qa_fail(image))
 
 
 if __name__ == "__main__":
