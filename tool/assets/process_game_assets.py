@@ -50,48 +50,155 @@ def _corner_colour(im):
     if spread>150: return None
     return tuple(int(statistics.median(c)) for c in zip(*corners))
 
-def remove_key(image):
-    """Remove edge-connected magenta with vectorized colour math and C-backed components."""
-    rgba = image.convert("RGBA")
-    if rgba.getchannel("A").getextrema()[0] < 255:
+def _parse_key_background(background):
+    if background is None:
+        return None, None
+    if not isinstance(background, str):
+        raise ValueError(f"background must be a string or null, got {background!r}")
+    value=background.strip()
+    lowered=value.casefold()
+    if lowered.startswith("black_") or lowered.startswith("opaque_"):
+        return "skip", None
+    match=re.fullmatch(r"magenta_#?([0-9a-fA-F]{6})",value,re.I)
+    if not match:
+        raise ValueError(
+            f"Unsupported background directive {background!r}; expected magenta_#RRGGBB, black_* or opaque_*."
+        )
+    hex_value=match.group(1)
+    key=tuple(int(hex_value[index:index+2],16) for index in (0,2,4))
+    return "key",key
+
+
+def _keep_region_mask(shape,regions):
+    height,width=shape
+    keep=np.zeros((height,width),dtype=bool)
+    if regions is None:
+        return keep
+    if not isinstance(regions,list):
+        raise ValueError("keep_magenta_regions must be an array of rectangles.")
+    for index,region in enumerate(regions):
+        if isinstance(region,(list,tuple)) and len(region)==4:
+            x,y,w,h=region
+        elif isinstance(region,dict):
+            x=region.get("x",region.get("left"))
+            y=region.get("y",region.get("top"))
+            if "width" in region and "height" in region:
+                w,h=region["width"],region["height"]
+            else:
+                right=region.get("right")
+                bottom=region.get("bottom")
+                if right is None or bottom is None or x is None or y is None:
+                    raise ValueError(
+                        f"keep_magenta_regions[{index}] needs x,y,width,height or left,top,right,bottom."
+                    )
+                w,h=right-x,bottom-y
+        else:
+            raise ValueError(f"keep_magenta_regions[{index}] must be a rectangle object or [x,y,width,height].")
+        values=(x,y,w,h)
+        if any(not isinstance(value,int) or isinstance(value,bool) for value in values):
+            raise ValueError(f"keep_magenta_regions[{index}] coordinates must be integers.")
+        if x<0 or y<0 or w<1 or h<1 or x+w>width or y+h>height:
+            raise ValueError(
+                f"keep_magenta_regions[{index}] rectangle {(x,y,w,h)} is outside image size {(width,height)}."
+            )
+        keep[y:y+h,x:x+w]=True
+    return keep
+
+
+def remove_key(image,background=None,tolerance=12,keep_magenta_regions=None,
+               warning_sink=None,large_region_threshold=128):
+    """Apply a soft chroma matte, remove enclosed key islands, and despill edge pixels."""
+    rgba=image.convert("RGBA")
+    declared_kind,declared_key=_parse_key_background(background)
+    if declared_kind=="skip":
         return rgba
-    key = _corner_colour(rgba)
-    if key is None:
+    if not isinstance(tolerance,(int,float)) or isinstance(tolerance,bool) or tolerance<0 or tolerance>64:
+        raise ValueError(f"key tolerance must be between 0 and 64, got {tolerance!r}")
+
+    pixels=np.array(rgba,dtype=np.uint8)
+    rgb=pixels[:,:,:3].astype(np.float32)
+    alpha_original=pixels[:,:,3].astype(np.float32)/255.0
+    visible=alpha_original>0.03
+    if not visible.any():
+        if warning_sink is not None:
+            warning_sink.append("Source already contains a fully transparent alpha channel; no visible pixels were available for key detection.")
         return rgba
 
-    # NumPy handles colour distances in compiled code; scipy labels 4-connected
-    # regions so semantics stay identical to the former scanline flood fill.
-    pixels = np.array(rgba, dtype=np.uint8)
-    rgb = pixels[:, :, :3].astype(np.float32)
-    total = max(1, sum(key))
-    key_ratios = np.asarray(key, dtype=np.float32) / total
-    summed = np.maximum(1.0, rgb.sum(axis=2))
-    ratios = rgb / summed[:, :, None]
-    delta = np.abs(ratios - key_ratios).sum(axis=2)
-    key_rgb = np.asarray(key, dtype=np.float32)
-    distance = np.sqrt(np.square(rgb - key_rgb).sum(axis=2))
-    # The transfer artwork uses #FF00FE as its chroma key. JPEG compression
-    # creates small colour deviations, but a wide tolerance can eat purple
-    # artwork. Keep the match close to the sampled key. Exact/near-key pixels
-    # are background even when enclosed by a foreground silhouette.
-    matches = (delta <= 0.20) & (distance <= 85)
-    removed = matches.copy()
-    pixels[:, :, 3][removed] = 0
+    if declared_kind=="key":
+        key=declared_key
+        canonical=(255,0,254)
+        if any(abs(key[channel]-canonical[channel])>12 for channel in range(3)):
+            if warning_sink is not None:
+                warning_sink.append(
+                    f"Declared key {background} differs from #FF00FE by more than 12 per channel."
+                )
+    else:
+        key=_corner_colour(rgba)
+        if key is None:
+            if warning_sink is not None:
+                if rgba.getchannel("A").getextrema()[0]<255:
+                    warning_sink.append("Source already contains alpha; no additional chroma key was inferred.")
+                else:
+                    warning_sink.append("No chroma key was inferred from the source perimeter; image was left unchanged.")
+            return rgba
+        canonical=(255,0,254)
+        if any(abs(int(key[channel])-canonical[channel])>12 for channel in range(3)):
+            if warning_sink is not None:
+                warning_sink.append(
+                    f"Detected key RGB{tuple(int(value) for value in key)} differs from #FF00FE by more than 12 per channel."
+                )
 
-    # Decontaminate the 1–2 px JPEG fringe around both outer and enclosed
-    # background regions, without changing alpha on non-matching artwork.
-    fringe = ndimage.binary_dilation(
-        removed, structure=np.ones((5, 5), dtype=bool)
-    ) & ~removed
-    candidate = fringe & (delta <= 0.26) & (distance <= 155)
-    if candidate.any():
-        green = rgb[:, :, 1]
-        red = np.maximum(green, np.trunc(green + (rgb[:, :, 0] - green) * 0.62))
-        blue = np.maximum(green, np.trunc(green + (rgb[:, :, 2] - green) * 0.62))
-        pixels[:, :, 0][candidate] = red[candidate].astype(np.uint8)
-        pixels[:, :, 2][candidate] = blue[candidate].astype(np.uint8)
+    key_rgb=np.asarray(key,dtype=np.float32)
+    distance=np.max(np.abs(rgb-key_rgb[None,None,:]),axis=2)
+    inner=float(tolerance)
+    outer=max(inner+1.0,64.0,inner*5.0)
+    detected=(distance<=outer)&visible
+    if not detected.any():
+        if rgba.getchannel("A").getextrema()[0]<255:
+            if warning_sink is not None:
+                warning_sink.append(
+                    "Source already contains alpha but no visible pixels match the declared magenta key; existing transparency was preserved."
+                )
+            return rgba
+        if declared_kind=="key":
+            raise ValueError(
+                f"expected magenta key {background}, but no visible source pixels matched it within {outer:g} channel levels"
+            )
+        if warning_sink is not None:
+            warning_sink.append("No chroma key pixels were found; image was left unchanged.")
+        return rgba
 
-    return Image.fromarray(pixels, mode="RGBA")
+    keep=_keep_region_mask(rgb.shape[:2],keep_magenta_regions)
+    key_alpha=np.clip((distance-inner)/(outer-inner),0.0,1.0)
+    key_alpha[~detected]=1.0
+    key_alpha[keep]=1.0
+
+    removed=(key_alpha<0.999)&~keep&visible
+    if large_region_threshold>0 and removed.any():
+        labels,count=ndimage.label(removed,structure=np.ones((3,3),dtype=bool))
+        boundary_labels=set(np.unique(np.concatenate((
+            labels[0,:],labels[-1,:],labels[:,0],labels[:,-1]
+        ))).tolist())
+        for component in range(1,count+1):
+            component_mask=labels==component
+            size=int(component_mask.sum())
+            if size>=large_region_threshold and component not in boundary_labels and warning_sink is not None:
+                warning_sink.append(
+                    f"Removed enclosed magenta region of {size} pixels inside the motif; review whether it should be listed in keep_magenta_regions."
+                )
+
+    soft=(key_alpha>0.0)&(key_alpha<1.0)&~keep&visible
+    if soft.any():
+        denominator=np.maximum(key_alpha[soft,None],1.0/255.0)
+        recovered=(rgb[soft]-(1.0-key_alpha[soft,None])*key_rgb[None,:])/denominator
+        pixels[:,:,:3][soft]=np.clip(np.rint(recovered),0,255).astype(np.uint8)
+
+    output_alpha=np.clip(alpha_original*key_alpha,0.0,1.0)
+    output_alpha[keep]=alpha_original[keep]
+    pixels[:,:,3]=np.rint(output_alpha*255.0).astype(np.uint8)
+    return Image.fromarray(pixels,mode="RGBA")
+
+
 
 def _source_edge_cut(image):
     rgba=image.convert("RGBA"); w,h=rgba.size
@@ -161,20 +268,30 @@ def _is_row_grouped_loop(folder,info,source=None,root=None):
     return False
 
 def _border_key_ratio(im):
-    w,h=im.size
-    px=(list(im.crop((0,0,w,1)).getdata())+list(im.crop((0,h-1,w,h)).getdata())
-        +list(im.crop((0,0,1,h)).getdata())+list(im.crop((w-1,0,w,h)).getdata()))
-    visible=[p for p in px if p[3]>8]
-    if not visible: return 0
-    # Artwork uses dark violet outlines; only near-key magenta counts as residue.
-    # The former broad hue test misclassified legitimate purple strokes as halos.
-    return sum(1 for r,g,b,a in visible if r>190 and b>175 and g<min(r,b)*.38)/len(visible)
+    pixels=np.asarray(im.convert("RGBA"),dtype=np.uint8)
+    alpha=pixels[:,:,3]
+    transparent=alpha<=8
+    alpha_ring=ndimage.binary_dilation(
+        transparent,structure=np.ones((3,3),dtype=bool)
+    )&(alpha>8)
+    ring_count=int(alpha_ring.sum())
+    if not ring_count:
+        return 0.0
+    red=pixels[:,:,0].astype(np.int16)
+    green=pixels[:,:,1].astype(np.int16)
+    blue=pixels[:,:,2].astype(np.int16)
+    pink=(red>190)&(blue>175)&(green<np.minimum(red,blue)*0.38)
+    return float((pink&alpha_ring).sum()/ring_count)
+
 
 def qa_fail(image,check_cell_edges=False,check_key_halo=True):
     im=image.convert("RGBA"); total=max(1,im.width*im.height)
     visible=sum(a>8 for a in im.getchannel("A").getdata())
     if visible/total < .01: return "leere Zelle: weniger als 1 % sichtbare Pixel"
-    if check_key_halo and _border_key_ratio(im) > .005: return "Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel"
+    if check_key_halo:
+        halo_ratio=_border_key_ratio(im)
+        if halo_ratio > .005:
+            return f"Magenta-Halo im Alpha-Randring: {halo_ratio:.3%} (Grenzwert 0.5 %)"
     if check_cell_edges:
         return "Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)"
     w,h=im.size; bottom=list(im.crop((0,int(h*.82),w,h)).getdata())
@@ -183,30 +300,56 @@ def qa_fail(image,check_cell_edges=False,check_key_halo=True):
         return "Verdacht auf eingebackenen grauen/schwarzen Außenschatten am unteren Rand"
     return None
 
+
 def _encode(image,path,size_class):
     alpha=image.convert("RGBA") if image.mode in ("RGBA","LA") else None
     if alpha is not None: image=alpha
     else: image=image.convert("RGB")
     image.save(path,format="WEBP",quality=90,method=6,lossless=(size_class=="xs"),exact=True)
 
-def _plan(source,info,root=None):
+def _plan(source,info,root=None,warning_sink=None):
     name,mode,size=info["name"],info["mode"],info["size"]
+    warning_sink=warning_sink if warning_sink is not None else []
     raw=Image.open(source).convert("RGBA")
+    integration=_scene_integration_metadata(source,root) if root is not None else None
+    resolved=integration.get("integration_resolved",{}) if isinstance(integration,dict) else {}
+    if not isinstance(resolved,dict):
+        resolved={}
+    background=integration.get("background") if isinstance(integration,dict) else None
+    if background is None:
+        background=resolved.get("background")
+    tolerance=integration.get("key_tolerance") if isinstance(integration,dict) else None
+    if tolerance is None:
+        tolerance=resolved.get("key_tolerance",12)
+    keep_regions=integration.get("keep_magenta_regions") if isinstance(integration,dict) else None
+    if keep_regions is None:
+        keep_regions=resolved.get("keep_magenta_regions")
+
+    if raw.getchannel("A").getextrema()[0]<255:
+        warning_sink.append("Source already contains alpha; existing transparency is preserved while visible key pixels are processed.")
+    def key_image(frame):
+        return remove_key(
+            frame,background=background,tolerance=tolerance,
+            keep_magenta_regions=keep_regions,warning_sink=warning_sink
+        )
+
     if mode=="full":
-        # Full-frame layers (including black-backed l4_fx_light for BlendMode.screen) are never keyed.
+        original_ratio=raw.width/max(1,raw.height)
+        if abs(original_ratio-(1920/1080))>0.01:
+            warning_sink.append(
+                f"cover() crop applied: source aspect ratio {original_ratio:.4f} differs from 16:9."
+            )
         return [(cover(raw),f"{name}_full","center",(0,0),False)]
     if mode=="fulltrans":
-        keyed=remove_key(raw)
+        keyed=key_image(raw)
         return [(ImageOps.fit(keyed,(1920,1080),method=Image.Resampling.LANCZOS,centering=(.5,.5)),
                  f"{name}_fulltrans","center",(0,0),False)]
     if mode=="crop":
-        keyed=remove_key(raw); trimmed,box=trim_alpha(keyed,2); l,t,r,b=box
+        keyed=key_image(raw); trimmed,box=trim_alpha(keyed,2); l,t,r,b=box
         offset=(round((l+r)/2*1920/raw.width-960),round((t+b)/2*1080/raw.height-540))
         return [(trimmed,f"{name}_crop","center",offset,False)]
     cells=slice_grid(raw,info["cols"],info["rows"]) if mode in ("grid","loop") else [raw]
-    # Key each cell once. Edge-QA and frame generation consume the same keyed image;
-    # previously every cell was chroma-keyed twice (row_groups: three times).
-    keyed_cells=[remove_key(cell) for cell in cells]
+    keyed_cells=[key_image(cell) for cell in cells]
     frames=[trim_alpha(cell,4)[0] for cell in keyed_cells]; target=SIZES.get(size)
     if mode=="trans":
         return [(contain(frames[0],target) if target else frames[0],f"{name}_trans","center",(0,0),False)]
@@ -215,9 +358,6 @@ def _plan(source,info,root=None):
         return [(contain(frame,target) if target else frame,f"{name}_{i:02d}_trans","center",(0,0),edge_cuts[i-1])
                 for i,frame in enumerate(frames,1)]
     if mode=="loop" and _is_row_grouped_loop(source.parent,info,source,root):
-        # Multi-row loop sheets encode one independent animation per row.
-        # Each row is bottom-center aligned independently; unrelated props never
-        # become consecutive frames in one 16/12-frame animation.
         plan=[]
         edge_cuts=[_source_edge_cut(cell) for cell in keyed_cells]
         for group in range(info["rows"]):
@@ -239,6 +379,8 @@ def _plan(source,info,root=None):
         canvas.alpha_composite(frame,((maxw-frame.width)//2,maxh-frame.height))
         result.append(contain(canvas,target) if target else canvas)
     return [(f,f"{name}_trans_f{i:02d}","bottom_center",(0,0),edge_cuts[i-1]) for i,f in enumerate(result,1)]
+
+
 
 def _expected_output_stems(folder,info,source=None,root=None):
     name,mode=info["name"],info["mode"]
@@ -470,7 +612,8 @@ def process_file(source,root,qa_dir,approved_stale=False):
             f"blend_mode={blend_mode!r} requires mode=full (no chroma key); "
             f"{Path(source).name} declares mode={info['mode']!r}."
         )
-    plan=_plan(source,info,root); outputs=[]; records=[]; failures=[]
+    keyer_warnings=[]
+    plan=_plan(source,info,root,keyer_warnings); outputs=[]; records=[]; failures=[]
     row_grouped=_is_row_grouped_loop(source.parent,info,source,root)
     frame_count=(integration.get("frames_per_sequence") if isinstance(integration,dict) else None)
     if not isinstance(frame_count,int) or frame_count<1:
@@ -480,6 +623,8 @@ def process_file(source,root,qa_dir,approved_stale=False):
         out,record=_save(image,source,stem,info["size"],anchor,offset,frame_count,edges,check_key_halo,approved_stale)
         if integration:
             _apply_scene_integration_to_record(record,integration)
+        if keyer_warnings:
+            record["processing_warnings"]=list(dict.fromkeys(keyer_warnings))
         outputs.append(out); records.append(record)
         if record["reason"]: failures.append(f"{record['file']}: {record['reason']}")
     return outputs,records,failures
@@ -709,7 +854,6 @@ def main():
     p.add_argument("--root",default="game_assets"); p.add_argument("--qa-dir",default="build/asset-qa")
     p.add_argument("--only",action="append",default=[]); p.add_argument("--force",action="store_true")
     p.add_argument("--plan",help="Process only render/metadata_only items from build/plan.json")
-    p.add_argument("--plan",help="Process only render/metadata_only items from build/plan.json")
     p.add_argument("--gate-result",help="Evaluate a previously written process result without rerendering assets.")
     p.add_argument("--result-file",default="build/asset-qa/process_result.json")
     a=p.parse_args()
@@ -741,4 +885,4 @@ def main():
         print(f"::error::Unwaived QA FAIL: {frame.get('file','?')}: {frame.get('reason','?')}")
     return 1 if result.get("failed_sources") or unwaived else 0
 
-if __name__=="__main__": main()
+if __name__=="__main__": raise SystemExit(main())
