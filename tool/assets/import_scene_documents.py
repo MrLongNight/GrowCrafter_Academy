@@ -1,9 +1,17 @@
 #!/usr/bin/env python3
-"""Import and validate per-scene JSON/Markdown transfer document pairs."""
+"""Import, compile, validate and archive per-scene JSON/Markdown transfer document pairs."""
 from __future__ import annotations
-import argparse, json, re, shutil
+
+import argparse
+import datetime as dt
+import hashlib
+import json
+import re
+import shutil
 from pathlib import Path, PurePosixPath
 from typing import Any
+
+from scene_spec import compile_scene_spec
 
 
 def _safe_scene(value: Any) -> str:
@@ -12,90 +20,287 @@ def _safe_scene(value: Any) -> str:
     return value
 
 
+def _safe_batch(value: Any, fallback: str) -> str:
+    candidate = str(value or fallback)
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", candidate):
+        raise ValueError(f"Invalid batch identifier: {candidate!r}")
+    return candidate
+
+
 def _target(item: dict[str, Any], scene: str) -> str:
     value = item.get("repo_target_path") or item.get("repo_path") or item.get("target_path")
     if not isinstance(value, str) or not value:
-        raise ValueError(f"Scene {scene}: asset entry has no repo target path: {item.get('id', item.get('index', '?'))}")
-    path = PurePosixPath(value.replace("\\", "/"))
-    if path.is_absolute() or any(p in {"", ".", ".."} for p in path.parts):
+        raise ValueError(
+            f"Scene {scene}: asset entry has no repo target path: {item.get('id', item.get('index', '?'))}"
+        )
+    normalized = value.replace("\\", "/")
+    path = PurePosixPath(normalized)
+    if path.is_absolute() or any(part in {"", ".", ".."} for part in path.parts):
         raise ValueError(f"Unsafe asset target path: {value}")
     if len(path.parts) < 4 or path.parts[:2] != ("game_assets", "scenes") or path.parts[2] != scene:
         raise ValueError(f"Asset target must remain inside game_assets/scenes/{scene}/: {value}")
     return path.as_posix()
 
 
-def import_scene_documents(source_dir: str | Path, root: str | Path) -> dict[str, Any]:
+def _record_key(record: dict[str, Any]) -> str:
+    value = record.get("target_path") or record.get("repo_target_path") or record.get("repo_path")
+    if not isinstance(value, str):
+        raise ValueError(f"Indexed scene record has no target path: {record.get('id', '?')}")
+    path = PurePosixPath(value.replace("\\", "/"))
+    return path.with_suffix("").as_posix().casefold()
+
+
+def _load_optional_json(path: Path, default: Any) -> Any:
+    if not path.is_file():
+        return default
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        raise ValueError(f"Cannot read {path}: {exc}") from exc
+
+
+def _write_report(path: Path, report: dict[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def import_scene_documents(
+    source_dir: str | Path,
+    root: str | Path,
+    mapping_path: str | Path | None = None,
+    waivers_path: str | Path | None = None,
+    report_path: str | Path | None = "build/import_report.json",
+) -> dict[str, Any]:
     source_dir, root = Path(source_dir), Path(root)
-    manifests = sorted(p for p in source_dir.rglob("*.json") if "manifest" in p.name.lower())
-    imported, errors = [], []
-    seen_scenes = set()
+    manifests = sorted(
+        path for path in source_dir.rglob("*.json")
+        if "manifest" in path.name.casefold() and path.is_file()
+    )
+    if not manifests:
+        print(f"No scene manifests found in {source_dir}; existing scene indexes were left unchanged.")
+        return {"scenes": [], "scene_count": 0, "asset_entries": 0}
+
+    mapping_file = Path(mapping_path) if mapping_path else root / "transfer_mapping.json"
+    waiver_file = Path(waivers_path) if waivers_path else root / "import_waivers.json"
+    mapping = _load_optional_json(mapping_file, {"items": []})
+    waivers = _load_optional_json(waiver_file, {"waivers": []})
+    if not isinstance(mapping, dict):
+        raise ValueError(f"{mapping_file}: root must be an object")
+    if not isinstance(waivers, (dict, list)):
+        raise ValueError(f"{waiver_file}: root must be an object or array")
+
+    imported: list[dict[str, Any]] = []
+    errors: list[str] = []
+    warnings: list[str] = []
+    conflicts: list[dict[str, Any]] = []
+    prepared: list[dict[str, Any]] = []
+    seen_scenes: set[str] = set()
+
     for manifest_path in manifests:
         try:
-            data = json.loads(manifest_path.read_text(encoding="utf-8"))
+            raw_bytes = manifest_path.read_bytes()
+            data = json.loads(raw_bytes.decode("utf-8"))
             if not isinstance(data, dict):
                 raise ValueError("Manifest root must be a JSON object")
             scene = _safe_scene(data.get("scene"))
             if scene in seen_scenes:
                 raise ValueError(f"Multiple manifests found for scene {scene}")
             seen_scenes.add(scene)
+
             entries = data.get("assets")
             if not isinstance(entries, list) or not entries:
                 raise ValueError(f"Scene {scene}: manifest must contain a non-empty assets array")
             if any(not isinstance(item, dict) for item in entries):
                 raise ValueError(f"Scene {scene}: every assets entry must be an object")
+
             targets = [_target(item, scene) for item in entries]
-            if len(set(targets)) != len(targets):
-                raise ValueError(f"Scene {scene}: duplicate asset target paths")
-            candidates = [p for p in source_dir.rglob("*.md") if scene in p.name.lower()]
+            target_keys = [PurePosixPath(target).with_suffix("").as_posix().casefold() for target in targets]
+            if len(set(target_keys)) != len(target_keys):
+                raise ValueError(f"Scene {scene}: duplicate normalized asset target stems")
+
+            candidates = [
+                path for path in source_dir.rglob("*.md")
+                if path.is_file() and scene in path.name.casefold()
+            ]
             if len(candidates) != 1:
-                raise ValueError(f"Scene {scene}: expected exactly one paired Markdown guide, found {len(candidates)}")
+                raise ValueError(
+                    f"Scene {scene}: expected exactly one paired Markdown guide, found {len(candidates)}"
+                )
             guide_path = candidates[0]
-            guide = guide_path.read_text(encoding="utf-8")
+            guide_bytes = guide_path.read_bytes()
+            guide = guide_bytes.decode("utf-8")
             if not guide.strip():
                 raise ValueError(f"Scene {scene}: Markdown guide is empty")
+
+            compiled = compile_scene_spec(
+                data, guide, mapping=mapping, waivers=waivers,
+                source_manifest=manifest_path.name,
+            )
+            if compiled["errors"]:
+                errors.extend(f"{scene}: {error}" for error in compiled["errors"])
+            warnings.extend(f"{scene}: {warning}" for warning in compiled["warnings"])
+            conflicts.extend(compiled["conflicts"])
+
+            batch = _safe_batch(
+                data.get("batch_name") or data.get("batch"),
+                manifest_path.stem.removesuffix("_manifest"),
+            )
             scene_dir = root / "scenes" / scene
-            scene_dir.mkdir(parents=True, exist_ok=True)
-            # Preserve both source documents byte-for-byte; the index exposes their metadata to tooling.
-            shutil.copy2(manifest_path, scene_dir / "ASSET_MANIFEST.json")
-            shutil.copy2(guide_path, scene_dir / "INTEGRATION_GUIDE.md")
-            index = {
-                "schema_version": 1, "scene": scene,
-                "source_manifest": manifest_path.name, "source_guide": guide_path.name,
-                "asset_count": len(entries),
-                # Preserve every per-asset field from the source JSON, including
-                # scene-specific extensions such as row_scale_factors and custom
-                # animation/layout directives. Add one normalized lookup path.
-                "assets": [
-                    {**item, "target_path": target}
-                    for target, item in zip(targets, entries)
-                ],
-                "scene_metadata": {k: v for k, v in data.items() if k != "assets"},
-                "guide": "INTEGRATION_GUIDE.md",
-            }
-            (scene_dir / "ASSET_IMPORT_INDEX.json").write_text(
-                json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-            imported.append({"scene": scene, "assets": len(entries),
-                             "manifest": manifest_path.name, "guide": guide_path.name})
+            archive_dir = scene_dir / "_batches" / batch
+            for archived_name, payload in (
+                ("ASSET_MANIFEST.json", raw_bytes),
+                ("INTEGRATION_GUIDE.md", guide_bytes),
+            ):
+                archived = archive_dir / archived_name
+                if archived.exists() and archived.read_bytes() != payload:
+                    raise ValueError(
+                        f"Batch archive collision: {archived} already contains different source bytes."
+                    )
+            prepared.append({
+                "scene": scene,
+                "manifest_path": manifest_path,
+                "guide_path": guide_path,
+                "manifest_bytes": raw_bytes,
+                "guide_bytes": guide_bytes,
+                "data": data,
+                "compiled": compiled,
+                "batch": batch,
+                "scene_dir": scene_dir,
+                "archive_dir": archive_dir,
+            })
         except Exception as exc:
             errors.append(f"{manifest_path}: {type(exc).__name__}: {exc}")
-    if not manifests:
-        print(f"No scene manifests found in {source_dir}; existing scene indexes were left unchanged.")
-        return {"scenes": [], "scene_count": 0, "asset_entries": 0}
+
+    report = {
+        "schema_version": 1,
+        "scenes": [item["scene"] for item in prepared],
+        "errors": errors,
+        "warnings": list(dict.fromkeys(warnings)),
+        "conflicts": conflicts,
+        "unused_manifest_entries": [],
+        "orphan_sources": [],
+    }
+    if report_path:
+        _write_report(Path(report_path), report)
     if errors:
         raise RuntimeError("Scene document import failed:\n" + "\n".join(errors))
-    return {"scenes": imported, "scene_count": len(imported),
-            "asset_entries": sum(x["assets"] for x in imported)}
+
+    today = dt.date.today().isoformat()
+    for item in prepared:
+        scene = item["scene"]
+        scene_dir = item["scene_dir"]
+        archive_dir = item["archive_dir"]
+        scene_dir.mkdir(parents=True, exist_ok=True)
+        archive_dir.mkdir(parents=True, exist_ok=True)
+
+        (archive_dir / "ASSET_MANIFEST.json").write_bytes(item["manifest_bytes"])
+        (archive_dir / "INTEGRATION_GUIDE.md").write_bytes(item["guide_bytes"])
+        (scene_dir / "ASSET_MANIFEST.json").write_bytes(item["manifest_bytes"])
+        (scene_dir / "INTEGRATION_GUIDE.md").write_bytes(item["guide_bytes"])
+
+        index_path = scene_dir / "ASSET_IMPORT_INDEX.json"
+        previous = _load_optional_json(index_path, {})
+        if not isinstance(previous, dict):
+            raise ValueError(f"{index_path}: root must be an object")
+        previous_assets = previous.get("assets", [])
+        if not isinstance(previous_assets, list):
+            raise ValueError(f"{index_path}: assets must be an array")
+
+        records: dict[str, dict[str, Any]] = {}
+        order: list[str] = []
+        for record in previous_assets:
+            if not isinstance(record, dict):
+                raise ValueError(f"{index_path}: existing asset record must be an object")
+            key = _record_key(record)
+            if key in records:
+                raise ValueError(f"{index_path}: duplicate normalized target stem {key}")
+            records[key] = dict(record)
+            order.append(key)
+
+        for record in item["compiled"]["assets"]:
+            key = _record_key(record)
+            old = records.get(key, {})
+            merged = {**old, **record}
+            merged["batch"] = item["batch"]
+            merged["first_seen"] = old.get("first_seen") or today
+            merged["last_seen"] = today
+            merged["source_manifest"] = item["manifest_path"].name
+            records[key] = merged
+            if key not in order:
+                order.append(key)
+
+        merged_assets = sorted(
+            (records[key] for key in order),
+            key=lambda record: _record_key(record),
+        )
+        scene_metadata = dict(previous.get("scene_metadata", {}))
+        scene_metadata.update({key: value for key, value in item["data"].items() if key != "assets"})
+        index = dict(previous)
+        index.update({
+            "schema_version": 2,
+            "scene": scene,
+            "batch": item["batch"],
+            "source_manifest": item["manifest_path"].name,
+            "source_guide": item["guide_path"].name,
+            "asset_count": len(merged_assets),
+            "assets": merged_assets,
+            "scene_metadata": scene_metadata,
+            "guide": "INTEGRATION_GUIDE.md",
+            "import_warnings": list(dict.fromkeys(
+                previous.get("import_warnings", []) + item["compiled"]["warnings"]
+            )),
+        })
+        index_path.write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        imported.append({
+            "scene": scene,
+            "assets": len(item["compiled"]["assets"]),
+            "total_index_assets": len(merged_assets),
+            "manifest": item["manifest_path"].name,
+            "guide": item["guide_path"].name,
+            "batch": item["batch"],
+        })
+
+    report["scenes"] = imported
+    report["asset_entries"] = sum(item["assets"] for item in imported)
+    report["conflicts"] = conflicts
+    report["warnings"] = list(dict.fromkeys(warnings))
+    if report_path:
+        _write_report(Path(report_path), report)
+    return {
+        "scenes": imported,
+        "scene_count": len(imported),
+        "asset_entries": report["asset_entries"],
+        "warnings": report["warnings"],
+        "conflicts": conflicts,
+        "report": report,
+    }
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-dir", default="build/drive-transfer")
     parser.add_argument("--root", default="game_assets")
+    parser.add_argument("--mapping", default=None)
+    parser.add_argument("--waivers", default=None)
+    parser.add_argument("--report", default="build/import_report.json")
     args = parser.parse_args()
-    result = import_scene_documents(args.source_dir, args.root)
+    result = import_scene_documents(
+        args.source_dir, args.root, args.mapping, args.waivers, args.report
+    )
     for scene in result["scenes"]:
-        print(f"Imported scene documents: {scene['scene']} ({scene['assets']} asset entries)")
-    print(f"Scene document import complete: {result['scene_count']} scenes, {result['asset_entries']} asset entries")
+        print(
+            f"Imported scene documents: {scene['scene']} "
+            f"({scene['assets']} asset entries, batch {scene['batch']})"
+        )
+    for warning in result.get("warnings", []):
+        print(f"::warning::{warning}")
+    for conflict in result.get("conflicts", []):
+        if conflict.get("waived"):
+            print(f"::notice::Waived scene integration conflict: {conflict}")
+    print(
+        f"Scene document import complete: {result['scene_count']} scenes, "
+        f"{result['asset_entries']} asset entries"
+    )
     return 0
 
 

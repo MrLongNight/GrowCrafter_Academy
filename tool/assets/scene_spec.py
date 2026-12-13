@@ -2,81 +2,89 @@
 """Compile scene manifests and explicit Markdown directives into validated schema-v2 records."""
 from __future__ import annotations
 
+import json
 import re
 from pathlib import PurePosixPath
 from typing import Any
 
-
 LAYOUTS = {"single_sequence", "row_groups"}
 PLAYBACKS = {"loop", "ping_pong", "once", "once_reverse"}
-MODE_GRID = re.compile(r"^(?:loop|grid)(?P<cols>\\d+)x(?P<rows>\\d+)$", re.I)
-LEGACY_FPS = re.compile(r"(?<!\\d)(\\d+(?:[–-]\\d+)?)[ \\t]*FPS\\b", re.I)
-LEGACY_LOOPS = re.compile(r"\\b(Zwei|Drei|Vier|Fünf|2|3|4|5)[ \\w-]*?([0-9]+)[ -]Frame[^.\\n]*?Loops?\\b", re.I)
-LEGACY_INLINE = re.compile(chr(96) + r"([^" + chr(96) + r"]+)" + chr(96))
+MODE_GRID = re.compile(r"^(?:loop|grid)(?P<cols>\d+)x(?P<rows>\d+)$", re.I)
+LEGACY_FPS = re.compile(r"(?<!\d)(\d+(?:[–-]\d+)?)[ \t]*FPS\b", re.I)
+LEGACY_LOOPS = re.compile(
+    r"\b(?:Zwei|Drei|Vier|Fünf|2|3|4|5)\b[^\n.]*?\b\d+[ -]Frame[^\n.]*?\bLoops?\b", re.I
+)
 LEGACY_PING_PONG = re.compile(r"Ping[ -]?Pong", re.I)
 LEGACY_TRIGGER = re.compile(r"Einmal[- ]?Trigger", re.I)
-
-
-def _line_of(text: str, needle: str, start_line: int = 1) -> int:
-    lines = text.splitlines()
-    for index, line in enumerate(lines, 1):
-        if needle and needle in line:
-            return index
-    return start_line
+INLINE_CODE = re.compile(chr(96) + r"([^" + chr(96) + r"]+)" + chr(96))
 
 
 def parse_markdown_directives(markdown: str, scene: str) -> dict[str, Any]:
     """Parse only explicitly tagged JSON blocks; prose remains non-authoritative."""
     lines = markdown.splitlines()
+    fence = chr(96) * 3
     directives: list[dict[str, Any]] = []
     errors: list[str] = []
-    blocks = 0
+    block_count = 0
     index = 0
+
     while index < len(lines):
-        if not re.match(r"^\\s*`{3}growcrafter-directives\\s*$", lines[index], re.I):
+        if lines[index].strip().casefold() != (fence + "growcrafter-directives").casefold():
             index += 1
             continue
-        blocks += 1
-        start = index + 1
-        end = start
-        while end < len(lines) and not re.match(r"^\\s*`{3}\\s*$", lines[end]):
+        block_count += 1
+        content_start = index + 1
+        end = content_start
+        while end < len(lines) and lines[end].strip() != fence:
             end += 1
         if end >= len(lines):
-            errors.append(f"Markdown line {start}: unterminated growcrafter-directives code block")
+            errors.append(f"Markdown line {index + 1}: unterminated growcrafter-directives code block.")
             break
-        source = "\\n".join(lines[start:end])
+
+        source = "\n".join(lines[content_start:end])
         try:
-            import json
             data = json.loads(source)
-        except Exception as exc:
-            line_number = start + getattr(exc, "lineno", 1)
-            errors.append(f"Markdown line {line_number}: invalid growcrafter-directives JSON: {exc}")
+        except json.JSONDecodeError as exc:
+            line_number = content_start + exc.lineno
+            errors.append(
+                f"Markdown line {line_number}: invalid growcrafter-directives JSON "
+                f"(column {exc.colno}): {exc.msg}."
+            )
             index = end + 1
             continue
+
         if not isinstance(data, dict):
-            errors.append(f"Markdown line {start + 1}: directive block root must be an object")
+            errors.append(f"Markdown line {content_start + 1}: directive block root must be an object.")
             index = end + 1
             continue
-        block_scene = data.get("scene")
-        if block_scene != scene:
-            errors.append(f"Markdown line {start + 1}: directive scene {block_scene!r} does not match manifest scene {scene!r}")
+        if data.get("scene") != scene:
+            errors.append(
+                f"Markdown line {content_start + 1}: directive scene {data.get('scene')!r} "
+                f"does not match manifest scene {scene!r}."
+            )
             index = end + 1
             continue
+
         entries = data.get("directives", [])
         if not isinstance(entries, list):
-            errors.append(f"Markdown line {start + 1}: directives must be an array")
+            errors.append(f"Markdown line {content_start + 1}: directives must be an array.")
             index = end + 1
             continue
         for entry in entries:
             if not isinstance(entry, dict):
-                errors.append(f"Markdown line {start + 1}: each directive must be an object")
+                errors.append(f"Markdown line {content_start + 1}: every directive must be an object.")
                 continue
             asset = entry.get("asset")
             if not isinstance(asset, str) or not asset.strip():
-                errors.append(f"Markdown line {start + 1}: every directive needs an asset identifier")
+                errors.append(f"Markdown line {content_start + 1}: every directive needs an asset identifier.")
                 continue
+            line = content_start + 1
+            for local_index, source_line in enumerate(lines[content_start:end], 1):
+                if asset in source_line:
+                    line = content_start + local_index
+                    break
             copied = dict(entry)
-            copied["source_line"] = _line_of(source, asset, start + 1) + start
+            copied["source_line"] = line
             directives.append(copied)
         index = end + 1
 
@@ -84,36 +92,52 @@ def parse_markdown_directives(markdown: str, scene: str) -> dict[str, Any]:
     for directive in directives:
         key = directive["asset"].casefold()
         if key in seen:
-            errors.append(f"Markdown line {directive['source_line']}: duplicate directive for asset {directive['asset']}")
+            errors.append(
+                f"Markdown line {directive['source_line']}: duplicate directive for asset {directive['asset']}."
+            )
         seen.add(key)
 
-    warnings = []
-    if blocks == 0:
-        inline_tokens = LEGACY_INLINE.findall(markdown)
+    warnings: list[str] = []
+    if block_count == 0:
         for line_number, line in enumerate(lines, 1):
-            if LEGACY_FPS.search(line):
-                warnings.append(f"Markdown line {line_number}: legacy FPS notation found; ignored for record values.")
-            if LEGACY_PING_PONG.search(line):
-                warnings.append(f"Markdown line {line_number}: legacy Ping-Pong notation found; ignored for record values.")
-            if LEGACY_TRIGGER.search(line):
-                warnings.append(f"Markdown line {line_number}: legacy Einmal-Trigger notation found; ignored for record values.")
-            if LEGACY_LOOPS.search(line):
-                warnings.append(f"Markdown line {line_number}: legacy independent-loop notation found; ignored for record values.")
-        for token in inline_tokens:
-            if re.search(r"_NEW\\.(?:png|jpe?g|webp)$", token, re.I):
-                warnings.append(f"Markdown: legacy filename reference {token!r} found; ignored for record values.")
-    return {"directives": directives, "errors": errors, "warnings": list(dict.fromkeys(warnings))}
+            checks = (
+                (LEGACY_FPS, "legacy FPS notation"),
+                (LEGACY_PING_PONG, "legacy Ping-Pong notation"),
+                (LEGACY_TRIGGER, "legacy Einmal-Trigger notation"),
+                (LEGACY_LOOPS, "legacy independent-loop notation"),
+            )
+            for pattern, label in checks:
+                if pattern.search(line):
+                    warnings.append(
+                        f"Markdown line {line_number}: {label} found; used for validation only, not record values."
+                    )
+        for token in INLINE_CODE.findall(markdown):
+            if re.search(r"_NEW\.(?:png|jpe?g|webp)$", token, re.I):
+                warnings.append(
+                    f"Markdown: legacy filename reference {token!r} found; used for validation only."
+                )
+
+    return {
+        "directives": directives,
+        "errors": errors,
+        "warnings": list(dict.fromkeys(warnings)),
+        "block_count": block_count,
+    }
+
+
+def _normal_path(value: str) -> str:
+    return PurePosixPath(value.replace("\\", "/")).as_posix()
 
 
 def _asset_identity(asset: dict[str, Any]) -> set[str]:
-    values = set()
+    values: set[str] = set()
     for key in ("id", "asset", "name"):
         value = asset.get(key)
         if isinstance(value, str) and value.strip():
             values.add(value.casefold())
-    target = asset.get("repo_path") or asset.get("repo_target_path") or asset.get("target_path")
+    target = asset.get("repo_target_path") or asset.get("repo_path") or asset.get("target_path")
     if isinstance(target, str):
-        path = PurePosixPath(target.replace("\\\\", "/"))
+        path = PurePosixPath(_normal_path(target))
         values.add(path.stem.casefold())
         if "__" in path.stem:
             values.add(path.stem.split("__", 1)[0].casefold())
@@ -122,21 +146,22 @@ def _asset_identity(asset: dict[str, Any]) -> set[str]:
 
 
 def _dimensions(asset: dict[str, Any]) -> tuple[int, int]:
+    mode = str(asset.get("mode") or "")
+    mode_match = MODE_GRID.fullmatch(mode)
     columns = asset.get("columns", asset.get("cols"))
-    rows = asset.get("rows", 1)
-    if not isinstance(columns, int) or columns < 1:
-        mode = asset.get("mode")
-        match = MODE_GRID.fullmatch(str(mode or ""))
-        if match:
-            columns = int(match.group("cols"))
-            if "rows" not in asset:
-                rows = int(match.group("rows"))
-        else:
-            columns = 1
-    if not isinstance(rows, int) or rows < 1:
-        raise ValueError(f"rows must be a positive integer, got {rows!r}")
-    if columns < 1:
+    rows = asset.get("rows")
+    if columns is None and mode_match:
+        columns = int(mode_match.group("cols"))
+    if rows is None and mode_match:
+        rows = int(mode_match.group("rows"))
+    if columns is None:
+        columns = 1
+    if rows is None:
+        rows = 1
+    if not isinstance(columns, int) or isinstance(columns, bool) or columns < 1:
         raise ValueError(f"columns must be a positive integer, got {columns!r}")
+    if not isinstance(rows, int) or isinstance(rows, bool) or rows < 1:
+        raise ValueError(f"rows must be a positive integer, got {rows!r}")
     return columns, rows
 
 
@@ -145,12 +170,16 @@ def _valid_waiver(waiver: Any) -> bool:
         isinstance(waiver, dict)
         and isinstance(waiver.get("asset"), str)
         and isinstance(waiver.get("field"), str)
-        and isinstance(waiver.get("reason"), str) and bool(waiver["reason"].strip())
-        and isinstance(waiver.get("date"), str) and bool(waiver["date"].strip())
+        and isinstance(waiver.get("reason"), str)
+        and bool(waiver["reason"].strip())
+        and isinstance(waiver.get("date"), str)
+        and bool(waiver["date"].strip())
     )
 
 
-def _waiver_matches(waivers: Any, asset: str, field: str, json_value: Any, md_value: Any) -> bool:
+def _waiver_matches(
+    waivers: Any, asset: str, field: str, json_value: Any, md_value: Any
+) -> bool:
     entries = waivers.get("waivers", []) if isinstance(waivers, dict) else waivers
     if not isinstance(entries, list):
         return False
@@ -172,56 +201,81 @@ def _waiver_matches(waivers: Any, asset: str, field: str, json_value: Any, md_va
 def _directive_for(asset: dict[str, Any], directives: list[dict[str, Any]]) -> dict[str, Any] | None:
     identities = _asset_identity(asset)
     for directive in directives:
-        if directive.get("asset", "").casefold() in identities:
+        if str(directive.get("asset", "")).casefold() in identities:
             return directive
     return None
 
 
-def _legacy_sequence_defaults(asset: dict[str, Any], rows: int) -> tuple[Any, Any]:
-    details = asset.get("cells_or_frames")
-    details = details if isinstance(details, dict) else {}
-    fps = details.get("fps", asset.get("fps"))
-    playback = details.get("playback", asset.get("playback", "loop"))
-    return fps, playback
+def _mapping_for_target(mapping: dict[str, Any] | None, target: str) -> dict[str, Any]:
+    if not isinstance(mapping, dict):
+        return {}
+    items = mapping.get("items", [])
+    if not isinstance(items, list):
+        return {}
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        candidate = item.get("repo_target_path") or item.get("target_path") or item.get("repo_path")
+        if isinstance(candidate, str) and _normal_path(candidate).casefold() == target.casefold():
+            return item
+    return {}
 
 
-def _source_line_for(directive: dict[str, Any] | None, field: str) -> int | None:
-    if not directive:
-        return None
-    return directive.get("source_line")
+def _add_conflict(
+    conflicts: list[dict[str, Any]],
+    errors: list[str],
+    waivers: Any,
+    asset_id: str,
+    field: str,
+    json_value: Any,
+    md_value: Any,
+    source_manifest: str,
+    md_line: int | None,
+) -> None:
+    conflict = {
+        "asset": asset_id,
+        "field": field,
+        "json": json_value,
+        "md": md_value,
+        "source_lines": {"manifest": source_manifest, "markdown": md_line},
+    }
+    conflict["waived"] = _waiver_matches(waivers, asset_id, field, json_value, md_value)
+    conflicts.append(conflict)
+    if not conflict["waived"]:
+        errors.append(
+            f"{asset_id}: explicit {field} conflict JSON={json_value!r} vs Markdown={md_value!r} "
+            f"(Markdown line {md_line or 'unknown'})."
+        )
 
 
-def compile_scene_spec(manifest: dict[str, Any], markdown: str,
-                       mapping: dict[str, Any] | None = None,
-                       waivers: Any = None,
-                       source_manifest: str = "ASSET_MANIFEST.json") -> dict[str, Any]:
+def compile_scene_spec(
+    manifest: dict[str, Any],
+    markdown: str,
+    mapping: dict[str, Any] | None = None,
+    waivers: Any = None,
+    source_manifest: str = "ASSET_MANIFEST.json",
+) -> dict[str, Any]:
     """Resolve manifest, explicit MD directives and documented legacy fallback into records."""
-    import json
-
     scene = manifest.get("scene") if isinstance(manifest, dict) else None
     if not isinstance(scene, str) or not scene:
-        return {"schema_version": 2, "scene": scene, "assets": [], "errors": ["Manifest needs a scene identifier."], "warnings": [], "conflicts": []}
+        return {
+            "schema_version": 2, "scene": scene, "assets": [],
+            "errors": ["Manifest needs a scene identifier."], "warnings": [], "conflicts": [],
+        }
+
     parsed = parse_markdown_directives(markdown, scene)
     errors = list(parsed["errors"])
     warnings = list(parsed["warnings"])
     conflicts: list[dict[str, Any]] = []
-    directives = parsed["directives"]
     raw_assets = manifest.get("assets", [])
     if not isinstance(raw_assets, list):
-        return {"schema_version": 2, "scene": scene, "assets": [], "errors": errors + ["Manifest assets must be an array."], "warnings": warnings, "conflicts": conflicts}
+        return {
+            "schema_version": 2, "scene": scene, "assets": [],
+            "errors": errors + ["Manifest assets must be an array."],
+            "warnings": warnings, "conflicts": conflicts,
+        }
 
-    mapping_items = mapping.get("items", []) if isinstance(mapping, dict) else []
-    if not isinstance(mapping_items, list):
-        mapping_items = []
-    mapping_by_target = {}
-    for item in mapping_items:
-        if not isinstance(item, dict):
-            continue
-        target = item.get("repo_target_path") or item.get("target_path") or item.get("repo_path")
-        if isinstance(target, str):
-            mapping_by_target[PurePosixPath(target.replace("\\\\", "/")).as_posix().casefold()] = item
-
-    normalized_assets = []
+    normalized_assets: list[dict[str, Any]] = []
     for index, original in enumerate(raw_assets):
         if not isinstance(original, dict):
             errors.append(f"Manifest asset {index} must be an object.")
@@ -231,48 +285,66 @@ def compile_scene_spec(manifest: dict[str, Any], markdown: str,
         if not isinstance(target, str) or not target.strip():
             errors.append(f"Manifest asset {index} has no target path.")
             continue
-        path = PurePosixPath(target.replace("\\\\", "/"))
-        normalized_target = path.as_posix()
+        normalized_target = _normal_path(target)
+        path = PurePosixPath(normalized_target)
         asset_id = str(asset.get("id") or path.stem.split("__", 1)[0])
-        directive = _directive_for(asset, directives)
-        mapping_item = mapping_by_target.get(normalized_target.casefold(), {})
+        directive = _directive_for(asset, parsed["directives"])
+        mapping_item = _mapping_for_target(mapping, normalized_target)
+
         try:
             columns, rows = _dimensions(asset)
         except ValueError as exc:
             errors.append(f"{asset_id}: {exc}")
             columns, rows = 1, 1
+
         mode = str(asset.get("mode") or "")
         is_loop = mode.startswith("loop") or mode == "loop"
         frame_count = asset.get("frame_count", columns * rows)
-        if frame_count != columns * rows:
-            errors.append(f"{asset_id}: frame_count {frame_count!r} does not equal columns*rows ({columns * rows}).")
+        if not isinstance(frame_count, int) or frame_count != columns * rows:
+            errors.append(
+                f"{asset_id}: frame_count {frame_count!r} must equal columns*rows ({columns * rows})."
+            )
 
         manifest_layout = asset.get("layout")
         md_layout = directive.get("layout") if directive else None
         mapping_layout = mapping_item.get("sequence_layout") or mapping_item.get("layout")
-        layout = manifest_layout or md_layout
-        if not layout and mapping_layout:
+        if manifest_layout is not None and md_layout is not None and manifest_layout != md_layout:
+            _add_conflict(
+                conflicts, errors, waivers, asset_id, "layout", manifest_layout, md_layout,
+                source_manifest, directive.get("source_line") if directive else None,
+            )
+        layout = manifest_layout if manifest_layout is not None else md_layout
+        if layout is None and mapping_layout:
             layout = mapping_layout
-            warnings.append(f"{asset_id}: legacy transfer_mapping layout used as a fallback; move it into the manifest.")
-        if not layout:
-            layout = "single_sequence" if rows <= 1 else None
+            warnings.append(
+                f"{asset_id}: deprecated transfer_mapping sequence_layout fallback used; move it into the manifest."
+            )
+        if layout is None and rows == 1 and is_loop:
+            layout = "single_sequence"
         if layout is not None and layout not in LAYOUTS:
             errors.append(f"{asset_id}: invalid layout {layout!r}; expected one of {sorted(LAYOUTS)}.")
-        if is_loop and rows > 1 and not layout:
-            errors.append(f"{asset_id}: loop sheet has rows={rows} but no layout; specify single_sequence or row_groups.")
+        if is_loop and rows > 1 and layout is None:
+            errors.append(
+                f"{asset_id}: loop sheet has rows={rows} but no layout; specify single_sequence or row_groups."
+            )
 
-        if manifest_layout and md_layout and manifest_layout != md_layout:
-            conflict = {
-                "asset": asset_id, "field": "layout", "json": manifest_layout, "md": md_layout,
-                "source_lines": {"manifest": source_manifest, "markdown": _source_line_for(directive, "layout")},
-            }
-            conflict["waived"] = _waiver_matches(waivers, asset_id, "layout", manifest_layout, md_layout)
-            conflicts.append(conflict)
-            if not conflict["waived"]:
-                errors.append(f"{asset_id}: layout conflict between manifest and Markdown (line {conflict['source_lines']['markdown']}).")
+        details = asset.get("cells_or_frames")
+        details = details if isinstance(details, dict) else {}
+        manifest_fps = details.get("fps", asset.get("fps"))
+        manifest_playback = details.get("playback", asset.get("playback"))
+        for field, json_value, md_value in (
+            ("fps", manifest_fps, directive.get("fps") if directive else None),
+            ("playback", manifest_playback, directive.get("playback") if directive else None),
+            ("anchor", asset.get("anchor"), directive.get("anchor") if directive else None),
+            ("blend_mode", asset.get("blend_mode"), directive.get("blend_mode") if directive else None),
+            ("background", asset.get("background"), directive.get("background") if directive else None),
+        ):
+            if json_value is not None and md_value is not None and json_value != md_value:
+                _add_conflict(
+                    conflicts, errors, waivers, asset_id, field, json_value, md_value,
+                    source_manifest, directive.get("source_line") if directive else None,
+                )
 
-        manifest_details = asset.get("cells_or_frames")
-        manifest_details = manifest_details if isinstance(manifest_details, dict) else {}
         manifest_sequences = asset.get("sequences")
         md_sequences = directive.get("sequences") if directive else None
         if manifest_sequences is not None and not isinstance(manifest_sequences, list):
@@ -282,121 +354,134 @@ def compile_scene_spec(manifest: dict[str, Any], markdown: str,
             errors.append(f"{asset_id}: Markdown sequences must be an array.")
             md_sequences = []
 
-        manifest_fps = manifest_details.get("fps", asset.get("fps"))
-        manifest_playback = manifest_details.get("playback", asset.get("playback"))
-        for field, json_value, md_value in (
-            ("fps", manifest_fps, directive.get("fps") if directive else None),
-            ("anchor", asset.get("anchor"), directive.get("anchor") if directive else None),
-            ("blend_mode", asset.get("blend_mode"), directive.get("blend_mode") if directive else None),
-            ("background", asset.get("background"), directive.get("background") if directive else None),
-        ):
-            if json_value is not None and md_value is not None and json_value != md_value:
-                conflict = {
-                    "asset": asset_id, "field": field, "json": json_value, "md": md_value,
-                    "source_lines": {"manifest": source_manifest, "markdown": _source_line_for(directive, field)},
-                }
-                conflict["waived"] = _waiver_matches(waivers, asset_id, field, json_value, md_value)
-                conflicts.append(conflict)
-                if not conflict["waived"]:
-                    errors.append(f"{asset_id}: {field} conflict between manifest and Markdown (line {conflict['source_lines']['markdown']}).")
-
         sequences: list[dict[str, Any]] = []
         if manifest_sequences:
             sequences = [dict(value) for value in manifest_sequences if isinstance(value, dict)]
             if len(sequences) != len(manifest_sequences):
                 errors.append(f"{asset_id}: every manifest sequence must be an object.")
+            if md_sequences:
+                by_row = {entry.get("row"): entry for entry in sequences if isinstance(entry, dict)}
+                for md_entry in md_sequences:
+                    if not isinstance(md_entry, dict):
+                        continue
+                    json_entry = by_row.get(md_entry.get("row"))
+                    if json_entry is None:
+                        continue
+                    for field in ("fps", "playback", "order"):
+                        json_value, md_value = json_entry.get(field), md_entry.get(field)
+                        if json_value is not None and md_value is not None and json_value != md_value:
+                            _add_conflict(
+                                conflicts, errors, waivers, asset_id, field, json_value, md_value,
+                                source_manifest, directive.get("source_line") if directive else None,
+                            )
+                        elif field not in json_entry and field in md_entry:
+                            json_entry[field] = md_value
         elif md_sequences:
             sequences = [dict(value) for value in md_sequences if isinstance(value, dict)]
             if len(sequences) != len(md_sequences):
                 errors.append(f"{asset_id}: every Markdown sequence must be an object.")
+            # Manifest-level FPS/playback is authoritative over Markdown row values.
+            for sequence in sequences:
+                for field, manifest_value in (("fps", manifest_fps), ("playback", manifest_playback)):
+                    md_value = sequence.get(field)
+                    if manifest_value is not None:
+                        if md_value is not None and md_value != manifest_value:
+                            _add_conflict(
+                                conflicts, errors, waivers, asset_id, field, manifest_value, md_value,
+                                source_manifest, directive.get("source_line") if directive else None,
+                            )
+                        sequence[field] = manifest_value
         elif layout == "row_groups":
-            default_fps, default_playback = _legacy_sequence_defaults(asset, rows)
             for row in range(1, rows + 1):
                 sequences.append({
                     "id": f"{asset_id}_row_{row:02d}",
                     "row": row,
-                    "fps": default_fps,
-                    "playback": default_playback,
+                    "fps": manifest_fps,
+                    "playback": manifest_playback or "loop",
                     "order": list(range(1, columns + 1)),
                 })
-            if default_fps is None:
-                warnings.append(f"{asset_id}: row-specific FPS is not declared; runtime default remains unresolved.")
+            if manifest_fps is None:
+                warnings.append(
+                    f"{asset_id}: FPS is not declared per row; the runtime default remains unresolved."
+                )
         elif is_loop:
-            default_fps, default_playback = _legacy_sequence_defaults(asset, rows)
             sequences = [{
-                "id": asset_id, "row": 1, "fps": default_fps,
-                "playback": default_playback, "order": list(range(1, columns * rows + 1)),
+                "id": asset_id,
+                "row": 1,
+                "fps": manifest_fps,
+                "playback": manifest_playback or "loop",
+                "order": list(range(1, frame_count + 1)),
             }]
-            if default_fps is None:
-                warnings.append(f"{asset_id}: FPS is not declared; runtime default remains unresolved.")
-
-        if manifest_sequences and md_sequences:
-            by_row = {entry.get("row"): entry for entry in sequences if isinstance(entry, dict)}
-            for md_entry in md_sequences:
-                if not isinstance(md_entry, dict):
-                    continue
-                json_entry = by_row.get(md_entry.get("row"))
-                if not json_entry:
-                    continue
-                for field in ("fps", "playback", "order"):
-                    json_value, md_value = json_entry.get(field), md_entry.get(field)
-                    if json_value is not None and md_value is not None and json_value != md_value:
-                        conflict = {
-                            "asset": asset_id, "field": field, "json": json_value, "md": md_value,
-                            "source_lines": {"manifest": source_manifest, "markdown": _source_line_for(directive, field)},
-                        }
-                        conflict["waived"] = _waiver_matches(waivers, asset_id, field, json_value, md_value)
-                        conflicts.append(conflict)
-                        if not conflict["waived"]:
-                            errors.append(f"{asset_id}: sequence {field} conflict on row {md_entry.get('row')}.")
+            if manifest_fps is None:
+                warnings.append(f"{asset_id}: FPS is not declared; the runtime default remains unresolved.")
 
         if layout == "row_groups":
             if len(sequences) != rows:
-                errors.append(f"{asset_id}: row_groups requires exactly {rows} sequences, found {len(sequences)}.")
-            seen_rows = set()
+                errors.append(
+                    f"{asset_id}: row_groups requires exactly {rows} sequences, found {len(sequences)}."
+                )
+            seen_rows: set[int] = set()
             for sequence in sequences:
                 row = sequence.get("row")
-                if not isinstance(row, int) or row < 1 or row > rows or row in seen_rows:
-                    errors.append(f"{asset_id}: sequence rows must uniquely cover 1..{rows}; invalid row {row!r}.")
+                if not isinstance(row, int) or isinstance(row, bool) or row < 1 or row > rows or row in seen_rows:
+                    errors.append(
+                        f"{asset_id}: sequence rows must uniquely cover 1..{rows}; invalid row {row!r}."
+                    )
                 else:
                     seen_rows.add(row)
+
+        max_order = columns if layout == "row_groups" else frame_count
         for sequence in sequences:
             playback = sequence.get("playback", "loop")
             if playback not in PLAYBACKS:
-                errors.append(f"{asset_id}: invalid playback {playback!r}; expected one of {sorted(PLAYBACKS)}.")
+                errors.append(
+                    f"{asset_id}: invalid playback {playback!r}; expected one of {sorted(PLAYBACKS)}."
+                )
             fps = sequence.get("fps")
-            if fps is not None and (not isinstance(fps, (int, float)) or fps <= 0):
+            if fps is not None and (
+                not isinstance(fps, (int, float)) or isinstance(fps, bool) or fps <= 0
+            ):
                 errors.append(f"{asset_id}: FPS must be positive or null, got {fps!r}.")
             order = sequence.get("order")
             if order is not None and (
                 not isinstance(order, list) or not order
-                or any(not isinstance(frame, int) or frame < 1 or frame > columns for frame in order)
+                or any(not isinstance(frame, int) or isinstance(frame, bool) or frame < 1 or frame > max_order
+                       for frame in order)
             ):
-                errors.append(f"{asset_id}: sequence order must contain valid 1-based frame indexes within columns.")
+                errors.append(
+                    f"{asset_id}: sequence order must contain 1-based frame indexes within 1..{max_order}."
+                )
 
-        record = dict(asset)
-        record["id"] = asset_id
-        record["target_path"] = normalized_target
-        record["schema_version"] = 2
-        record["layout"] = layout
-        record["columns"] = columns
-        record["rows"] = rows
-        record["frame_count"] = frame_count
-        record["frames_per_sequence"] = columns if layout == "row_groups" else frame_count
-        record["sequences"] = sequences
-        if "anchor" in asset:
-            record["anchor_source"] = asset.get("anchor")
-        else:
-            record["anchor_source"] = directive.get("anchor") if directive else None
+        record = dict(asset)  # Keep unknown extension fields and explicit nulls intact.
+        record.update({
+            "id": asset_id,
+            "target_path": normalized_target,
+            "schema_version": 2,
+            "layout": layout,
+            "columns": columns,
+            "rows": rows,
+            "frame_count": frame_count,
+            "frames_per_sequence": columns if layout == "row_groups" else frame_count,
+            "sequences": sequences,
+            "anchor_source": asset.get("anchor") if "anchor" in asset else (
+                directive.get("anchor") if directive else None
+            ),
+            "source_manifest": source_manifest,
+        })
         record["integration_resolved"] = {
             "layout": layout,
             "sequences": sequences,
-            "background": asset.get("background", directive.get("background") if directive else None),
-            "blend_mode": asset.get("blend_mode", directive.get("blend_mode") if directive else None),
+            "background": asset.get("background") if "background" in asset else (
+                directive.get("background") if directive else None
+            ),
+            "blend_mode": asset.get("blend_mode") if "blend_mode" in asset else (
+                directive.get("blend_mode") if directive else None
+            ),
             "anchor_source": record["anchor_source"],
-            "layer": asset.get("layer", directive.get("layer") if directive else None),
+            "layer": asset.get("layer") if "layer" in asset else (
+                directive.get("layer") if directive else None
+            ),
         }
-        record["source_manifest"] = source_manifest
         normalized_assets.append(record)
 
     return {
