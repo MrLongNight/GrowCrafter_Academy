@@ -314,6 +314,20 @@ class GameAssetPipelineTests(unittest.TestCase):
         self.assertEqual(result.getpixel((5, 5))[3], 255)
         self.assertEqual(result.getpixel((40, 30))[3], 0)
 
+    def test_keyer_removes_enclosed_magenta_background_islands(self):
+        image = Image.new("RGB", (80, 60), (255, 0, 254))
+        draw = ImageDraw.Draw(image)
+        # A closed object outline separates the inner key-colour island
+        # from the exterior background; both regions must become transparent.
+        draw.rectangle((18, 8, 61, 51), fill=(35, 45, 55))
+        draw.rectangle((24, 14, 55, 45), fill=(45, 140, 50))
+        draw.rectangle((30, 20, 49, 39), fill=(255, 0, 254))
+        result = remove_key(image)
+        self.assertEqual(result.getpixel((0, 0))[3], 0)
+        self.assertEqual(result.getpixel((40, 30))[3], 0)
+        self.assertEqual(result.getpixel((20, 10))[3], 255)
+        self.assertEqual(result.getpixel((40, 15))[3], 255)
+
     def test_jpg_source_is_keyed_with_jpeg_tolerance_and_dark_outline_survives(self):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "key_test.jpg"
