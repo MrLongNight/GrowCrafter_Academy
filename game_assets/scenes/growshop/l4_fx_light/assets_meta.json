@@ -61,6 +61,18 @@
       "reason": null
     },
     {
+      "file": "tent_magenta_glow_full_QA.webp",
+      "w": 1920,
+      "h": 1080,
+      "anchor": "center",
+      "offset_x": 0,
+      "offset_y": 0,
+      "frames": 1,
+      "sha256": "60957e6d709d7c96ff25b297efbd5ce679642e05c5c32d83c8588dd51a5b654c",
+      "status": "QA",
+      "reason": null
+    },
+    {
       "file": "window_rain_streaks_full_QA.webp",
       "w": 1920,
       "h": 1080,
@@ -153,18 +165,6 @@
       "offset_y": 0,
       "frames": 1,
       "sha256": "dda608a0001e45befe2feee197056e377f3f92d355c3435b40eef5a98e96c7c2",
-      "status": "QA",
-      "reason": null
-    },
-    {
-      "file": "tent_magenta_glow_full_QA.webp",
-      "w": 1920,
-      "h": 1080,
-      "anchor": "center",
-      "offset_x": 0,
-      "offset_y": 0,
-      "frames": 1,
-      "sha256": "60957e6d709d7c96ff25b297efbd5ce679642e05c5c32d83c8588dd51a5b654c",
       "status": "QA",
       "reason": null
     }

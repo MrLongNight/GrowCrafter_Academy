@@ -15,8 +15,8 @@ Source folder: scenes/growshop/l2_dynamic
   - customer_tote_browse_trans_f02_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
   - customer_tote_browse_trans_f03_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
   - customer_tote_browse_trans_f04_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
-- SKIP growshop_counter_props__grid4x3__s_NEW.jpg: processed sibling already exists
-- SKIP growshop_drinks__grid5x4__xs_NEW.jpg: processed sibling already exists
+- QA growshop_counter_props__grid4x3__s_NEW.jpg: 12 output(s)
+- QA growshop_drinks__grid5x4__xs_NEW.jpg: 20 output(s)
 - QA growshop_equipment_action_loops__loop4x3__s_NEW.jpg: 12 output(s)
 - FAIL growshop_equipment_catalog__grid4x4__s_NEW.jpg: 16 output(s)
   - growshop_equipment_catalog_01_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
@@ -45,8 +45,8 @@ Source folder: scenes/growshop/l2_dynamic
   - growshop_knowledge_posters_07_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
   - growshop_knowledge_posters_08_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
 - QA growshop_small_props__grid5x4__s_NEW.jpg: 20 output(s)
-- SKIP growshop_supply_props__grid3x2__m_NEW.jpg: processed sibling already exists
-- SKIP shop_cat_action_variants__grid4x4__s_NEW.jpg: processed sibling already exists
+- QA growshop_supply_props__grid3x2__m_NEW.jpg: 6 output(s)
+- QA shop_cat_action_variants__grid4x4__s_NEW.jpg: 16 output(s)
 - FAIL shop_cat_poses__grid4x3__s_NEW.jpg: 12 output(s)
   - shop_cat_poses_05_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
   - shop_cat_poses_06_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
@@ -54,16 +54,16 @@ Source folder: scenes/growshop/l2_dynamic
   - shop_cat_poses_08_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
   - shop_cat_poses_11_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
   - shop_cat_poses_12_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
-- SKIP shop_cat_sleep_variants__grid4x4__s_NEW.jpg: processed sibling already exists
-- SKIP shop_customers_interactions__grid3x1__l_NEW.jpg: processed sibling already exists
-- SKIP shop_customers_variants__grid3x1__l_NEW.jpg: processed sibling already exists
-- SKIP shopkeeper_clipboard__loop4x1__l_NEW.jpg: processed sibling already exists
-- SKIP shopkeeper_gesture_variants__grid3x1__l_NEW.jpg: processed sibling already exists
-- SKIP shopkeeper_idle__loop4x1__l_NEW.jpg: processed sibling already exists
-- SKIP shopkeeper_pose_variants__grid3x1__l_NEW.jpg: processed sibling already exists
-- SKIP shopkeeper_talk__loop4x1__l_NEW.jpg: processed sibling already exists
-- SKIP shopkeeper_upper_explain__loop4x2__l_NEW.jpg: processed sibling already exists
-- SKIP shopkeeper_upper_idle__loop4x2__l_NEW.jpg: processed sibling already exists
-- SKIP shopkeeper_upper_react__loop4x2__l_NEW.jpg: processed sibling already exists
-- SKIP shopkeeper_upper_talk__loop4x2__l_NEW.jpg: processed sibling already exists
-- SKIP shopkeeper_wave__loop4x1__l_NEW.jpg: processed sibling already exists
+- QA shop_cat_sleep_variants__grid4x4__s_NEW.jpg: 16 output(s)
+- QA shop_customers_interactions__grid3x1__l_NEW.jpg: 3 output(s)
+- QA shop_customers_variants__grid3x1__l_NEW.jpg: 3 output(s)
+- QA shopkeeper_clipboard__loop4x1__l_NEW.jpg: 4 output(s)
+- QA shopkeeper_gesture_variants__grid3x1__l_NEW.jpg: 3 output(s)
+- QA shopkeeper_idle__loop4x1__l_NEW.jpg: 4 output(s)
+- QA shopkeeper_pose_variants__grid3x1__l_NEW.jpg: 3 output(s)
+- QA shopkeeper_talk__loop4x1__l_NEW.jpg: 4 output(s)
+- QA shopkeeper_upper_explain__loop4x2__l_NEW.jpg: 8 output(s)
+- QA shopkeeper_upper_idle__loop4x2__l_NEW.jpg: 8 output(s)
+- QA shopkeeper_upper_react__loop4x2__l_NEW.jpg: 8 output(s)
+- QA shopkeeper_upper_talk__loop4x2__l_NEW.jpg: 8 output(s)
+- QA shopkeeper_wave__loop4x1__l_NEW.jpg: 4 output(s)
