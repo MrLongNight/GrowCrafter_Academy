@@ -21,6 +21,7 @@ on:
     branches: [main]
     paths:
       - "game_assets/import_queue.json"
+      - "game_assets/transfer_mapping.json"
       - "game_assets/**/*_NEW.png"
       - "game_assets/**/*_NEW.jpg"
       - "game_assets/**/*_NEW.jpeg"
@@ -194,8 +195,10 @@ jobs:
           name: growcrafter-asset-qa
           path: |
             build/asset-qa/
+            build/drive-transfer/
             game_assets/**/QA_REPORT.md
             game_assets/_transfer_logs/
+            game_assets/_inbox_unmapped/
           if-no-files-found: warn
           retention-days: 30
 

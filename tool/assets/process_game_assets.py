@@ -32,46 +32,84 @@ def _corner_colour(im):
         patch=rgb.crop((max(0,x-3),max(0,y-3),min(w,x+4),min(h,y+4)))
         corners.append(tuple(int(statistics.median(c)) for c in zip(*patch.getdata())))
     spread=max(sum((a-b)**2 for a,b in zip(left,right))**.5 for left in corners for right in corners)
-    if spread>85: return None
+    if spread>150: return None
     return tuple(int(statistics.median(c)) for c in zip(*corners))
 
 def remove_key(image):
-    rgba=image.convert("RGBA")
-    if rgba.getchannel("A").getextrema()[0]<255: return rgba
-    key=_corner_colour(rgba)
-    if key is None: return rgba
-    w,h=rgba.size; pix=rgba.load(); total=max(1,sum(key)); kr=tuple(c/total for c in key)
-    def match(x,y):
-        r,g,b,_=pix[x,y]; s=max(1,r+g+b); ratios=(r/s,g/s,b/s)
-        ratio_delta=sum(abs(a-b) for a,b in zip(ratios,kr))
-        distance=sum((a-b)**2 for a,b in zip((r,g,b),key))**.5
-        return ratio_delta<=.24 and distance<=105
-    seen=bytearray(w*h); queue=deque()
+    """Remove only edge-connected magenta; tolerate JPEG chroma bleed and protect dark outlines."""
+    rgba = image.convert("RGBA")
+    if rgba.getchannel("A").getextrema()[0] < 255:
+        return rgba
+    key = _corner_colour(rgba)
+    if key is None:
+        return rgba
+    w, h = rgba.size
+    pix = rgba.load()
+    total = max(1, sum(key))
+    key_ratios = tuple(c / total for c in key)
+
+    def measures(x, y):
+        r, g, b, _ = pix[x, y]
+        summed = max(1, r + g + b)
+        ratios = (r / summed, g / summed, b / summed)
+        delta = sum(abs(a - b) for a, b in zip(ratios, key_ratios))
+        distance = sum((a - b) ** 2 for a, b in zip((r, g, b), key)) ** 0.5
+        return delta, distance
+
+    def match(x, y):
+        delta, distance = measures(x, y)
+        return delta <= 0.30 and distance <= 140
+
+    seen = bytearray(w * h)
+    queue = deque()
     for x in range(w):
-        if match(x,0): queue.append((x,0))
-        if match(x,h-1): queue.append((x,h-1))
+        if match(x, 0): queue.append((x, 0))
+        if match(x, h - 1): queue.append((x, h - 1))
     for y in range(h):
-        if match(0,y): queue.append((0,y))
-        if match(w-1,y): queue.append((w-1,y))
-    removed=[]
+        if match(0, y): queue.append((0, y))
+        if match(w - 1, y): queue.append((w - 1, y))
+    removed = []
     while queue:
-        x,y=queue.popleft(); index=y*w+x
-        if seen[index]: continue
-        seen[index]=1
-        if not match(x,y): continue
-        removed.append((x,y))
-        for nx,ny in ((x-1,y),(x+1,y),(x,y-1),(x,y+1)):
-            if 0<=nx<w and 0<=ny<h and not seen[ny*w+nx]: queue.append((nx,ny))
-    for x,y in removed:
-        r,g,b,_=pix[x,y]; pix[x,y]=(r,g,b,0)
-    fringe=set()
-    for x,y in removed:
-        for nx,ny in ((x-1,y),(x+1,y),(x,y-1),(x,y+1)):
-            if 0<=nx<w and 0<=ny<h and pix[nx,ny][3]>0: fringe.add((nx,ny))
-    for x,y in fringe:
-        r,g,b,a=pix[x,y]; luminance=.299*r+.587*g+.114*b
-        pix[x,y]=(int(.84*r+.16*luminance),int(.84*g+.16*luminance),int(.84*b+.16*luminance),a)
+        x, y = queue.popleft()
+        index = y * w + x
+        if seen[index]:
+            continue
+        seen[index] = 1
+        if not match(x, y):
+            continue
+        removed.append((x, y))
+        for nx, ny in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):
+            if 0 <= nx < w and 0 <= ny < h and not seen[ny * w + nx]:
+                queue.append((nx, ny))
+
+    removed_set = set(removed)
+    for x, y in removed:
+        r, g, b, _ = pix[x, y]
+        pix[x, y] = (r, g, b, 0)
+
+    # Decontaminate a 1-2 px boundary ring only where the pixel is still
+    # chromatically close to the measured magenta. Brown ink outlines have
+    # very different normalized RGB ratios and are therefore left untouched.
+    fringe = set()
+    for x, y in removed:
+        for dy in (-2, -1, 0, 1, 2):
+            for dx in (-2, -1, 0, 1, 2):
+                if max(abs(dx), abs(dy)) not in (1, 2):
+                    continue
+                nx, ny = x + dx, y + dy
+                if 0 <= nx < w and 0 <= ny < h and (nx, ny) not in removed_set:
+                    fringe.add((nx, ny))
+    for x, y in fringe:
+        delta, distance = measures(x, y)
+        if delta > 0.26 or distance > 155:
+            continue
+        r, g, b, a = pix[x, y]
+        # Pull red/blue toward green just enough to neutralize a magenta fringe.
+        r = max(g, int(g + (r - g) * 0.62))
+        b = max(g, int(g + (b - g) * 0.62))
+        pix[x, y] = (r, g, b, a)
     return rgba
+
 
 def _source_edge_cut(image):
     rgba=image.convert("RGBA"); w,h=rgba.size
@@ -132,7 +170,9 @@ def _encode(image,path,size_class):
 def _plan(source,info):
     name,mode,size=info["name"],info["mode"],info["size"]
     raw=Image.open(source).convert("RGBA")
-    if mode=="full": return [(cover(raw),f"{name}_full","center",(0,0),False)]
+    if mode=="full":
+        # Full-frame layers (including black-backed l4_fx_light for BlendMode.screen) are never keyed.
+        return [(cover(raw),f"{name}_full","center",(0,0),False)]
     if mode=="fulltrans":
         keyed=remove_key(raw)
         return [(ImageOps.fit(keyed,(1920,1080),method=Image.Resampling.LANCZOS,centering=(.5,.5)),
@@ -206,7 +246,7 @@ def process_root(root="game_assets",qa_dir="build/asset-qa",only=None,force=Fals
     folders=sorted({p.parent for p in root.rglob("*") if p.is_file()})
     for folder in folders:
         rel=folder.relative_to(root)
-        if rel.parts and rel.parts[0]=="style_anchors": continue
+        if rel.parts and rel.parts[0] in {"style_anchors", "_inbox_unmapped", "_transfer_logs"}: continue
         sources=sorted(p for p in folder.iterdir() if p.is_file() and p.suffix.lower() in EXTS
                        and p.stem.endswith("_NEW"))
         if not sources: continue

@@ -109,16 +109,9 @@ Alle Zielgrößen sind fest an die Referenz-Szene **1920×1080 (≈ 3,0 m Raumh�
 
 ### Drive-Transfer als verpflichtende Eingangs-Stufe
 
-Jeder Lauf von `.github/workflows/process-game-assets.yml` beginnt nach Checkout, Laufzeit-Setup und Unit-Tests mit dem Download des öffentlichen Google-Drive-Transferordners `1LCEfE12TT5wLepw6aqlqmcrJuBkD3yPb`. Diese Übernahme erfolgt **vor** Bild- und Audioverarbeitung. Der Workflow nutzt bevorzugt konfigurierte `GOOGLE_DRIVE_API_KEY`- bzw. `GOOGLE_SERVICE_ACCOUNT_JSON`-Secrets oder eine optionale rclone-Konfiguration; ohne Secrets wird der öffentliche Betrachterzugriff über `gdown` genutzt. Schlägt der externe Download fehl, wird dies als konkrete GitHub-Actions-Warnung protokolliert und der vorhandene Repository-Bestand weiterverarbeitet.
+Jeder Lauf von `.github/workflows/process-game-assets.yml` lädt zuerst den öffentlichen Ordner `1LCEfE12TT5wLepw6aqlqmcrJuBkD3yPb`. Die Zielauflösung ist fest priorisiert: (1) `transfer_mapping.json` mit `source_filename` → `repo_target_path`, (2) bereits strukturierte Dateinamen mit `--` als Trenner, (3) ungemappte Zufallsbilder in `game_assets/_inbox_unmapped/`. Für Inbox-Dateien entstehen ein `UNMAPPED_REPORT.md` sowie ein beschrifteter Kontaktbogen `build/asset-qa/unmapped_contact_sheet.png`. Transfer-Manifeste und Markdown-Guides werden zeitgestempelt in `game_assets/_transfer_logs/` archiviert; die Rohdateien bleiben erhalten.
 
-Transfer-Dateinamen mit `--` kodieren Pfadtrenner, z. B. `scenes--growshop--l2_dynamic--shelf_set_a__grid4x2__s_NEW.png` → `game_assets/scenes/growshop/l2_dynamic/shelf_set_a__grid4x2__s_NEW.png`. Dateien mit einem expliziten `game_assets/`-Präfix behalten diesen Zielpfad. Optionale Manifest-/Indexdateien können Dateinamen auf Repository-Zielpfade abbilden; begleitende JSON-/Markdown-Dateien werden mit Zeitstempel und Batch-Kennung unter `game_assets/_transfer_logs/` archiviert. Die unbearbeiteten `*_NEW`-Originale bleiben neben ihren QA-/FAIL-Ausgaben erhalten.
-
-
-- **Bild-Eingänge:** `<name>__<modus>__<groesse>_NEW.png`, `.jpg`, `.jpeg` oder `.webp`.
-- **Bild-Ausgaben:** ausschließlich WebP: `<name>_<typ>[_f01..fNN]_<QA|FAIL|OK>.webp`. Es werden keine verarbeiteten PNG/JPEG-Dateien erzeugt.
-- **WebP-Encoding:** Qualität 90, `method=6`; kleine `xs`-Sprites dürfen verlustfrei gespeichert werden. Transparente Modi behalten ihren Alpha-Kanal.
-- **Direkter Upload:** Gemini (Nano Banana) ist der bevorzugte Weg; neue Roh-Sheets werden direkt unter `game_assets/scenes/` oder `game_assets/sprites/` gepusht. Die Import-Queue ist optional.
-- **Action:** `.github/workflows/process-game-assets.yml` verarbeitet direkte Rohbild-Eingänge und Audio-Dateien. Verarbeitete Audio-Dateien werden ausschließlich als `.ogg` abgelegt.
+Die Mappingdatei hat die Struktur `{"items":[{"source_filename":"1000013250.jpg","repo_target_path":"game_assets/scenes/growshop/l2_dynamic/shelf_set_a__grid4x2__s_NEW.jpg","detected_content":"Growshop-Regal-Sheet"}]}`. Der Zielname muss dem verbindlichen `*_NEW`-Eingangsschema entsprechen. Bei fehlendem Mapping wird kein Motiv oder Zielpfad erraten. Öffentliche Downloads nutzen `gdown`; konfigurierte API-/Service-Account- oder rclone-Credentials werden bevorzugt.
 
 ## 8. Automatisches Pre-QA-Gate & Freigabe
 

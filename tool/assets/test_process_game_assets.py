@@ -10,7 +10,7 @@ from process_game_assets import (
 )
 from process_audio import parse_audio_source_name, _peak_correction_db
 from sync_ok_to_runtime import _runtime_rel
-from sync_drive_transfer import transfer_target_path
+from sync_drive_transfer import transfer_target_path, _manifest, _make_unmapped_review
 
 
 class GameAssetPipelineTests(unittest.TestCase):
@@ -180,6 +180,88 @@ class GameAssetPipelineTests(unittest.TestCase):
         ]
         positions = [workflow.index(f"- name: {name}") for name in ordered_steps]
         self.assertEqual(positions, sorted(positions))
+
+    def test_jpg_source_is_keyed_with_jpeg_tolerance_and_dark_outline_survives(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "key_test.jpg"
+            image = Image.new("RGB", (80, 60), (255, 0, 255))
+            draw = ImageDraw.Draw(image)
+            draw.rectangle((10, 8, 69, 51), fill=(59, 42, 32))
+            draw.rectangle((14, 12, 65, 47), fill=(45, 140, 50))
+            image.save(path, format="JPEG", quality=68, subsampling=2)
+            with Image.open(path) as source:
+                keyed = remove_key(source)
+            self.assertEqual(keyed.getpixel((0, 0))[3], 0)
+            self.assertEqual(keyed.getpixel((40, 30))[3], 255)
+            self.assertEqual(keyed.getpixel((10, 30))[3], 255)
+
+    def test_jpg_input_generates_webp_output_and_keeps_original(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            source = folder / "leaf__trans__xs_NEW.jpg"
+            image = Image.new("RGB", (80, 60), (255, 0, 255))
+            ImageDraw.Draw(image).ellipse((20, 6, 59, 53), fill=(45, 140, 50))
+            image.save(source, format="JPEG", quality=75)
+            original = source.read_bytes()
+            outputs, records, failures = process_file(source, folder, folder / "qa")
+            self.assertEqual(source.read_bytes(), original)
+            self.assertEqual(len(outputs), 1)
+            self.assertTrue(outputs[0].name.endswith("_trans_QA.webp") or outputs[0].name.endswith("_trans_FAIL.webp"))
+            self.assertEqual(outputs[0].suffix, ".webp")
+            self.assertEqual(records[0]["status"], "QA" if not failures else "FAIL")
+
+    def test_full_mode_keeps_black_background_for_screen_blend(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            source = folder / "l4_glow__full__raw_NEW.jpg"
+            image = Image.new("RGB", (320, 180), (0, 0, 0))
+            ImageDraw.Draw(image).ellipse((120, 50, 200, 130), fill=(230, 210, 120))
+            image.save(source, format="JPEG", quality=92)
+            outputs, _, _ = process_file(source, folder, folder / "qa")
+            with Image.open(outputs[0]) as result:
+                self.assertEqual(result.size, (1920, 1080))
+                self.assertLess(max(result.getpixel((0, 0))), 8)
+
+    def test_transfer_mapping_json_maps_random_jpg_to_exact_schema_path(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            transfer = root / "drive"
+            transfer.mkdir()
+            repo_mapping = root / "game_assets" / "transfer_mapping.json"
+            repo_mapping.parent.mkdir()
+            repo_mapping.write_text(
+                '{"items":[{"source_filename":"1000013250.jpg",'
+                '"repo_target_path":"game_assets/scenes/growshop/l1_base/cleanplate__full__raw_NEW.jpg"}]}',
+                encoding="utf-8",
+            )
+            (transfer / "transfer_mapping.json").write_text(
+                '{"batch_name":"growshop_import","items":[{"source_filename":"1000013250.jpg",'
+                '"repo_target_path":"game_assets/scenes/growshop/l2_dynamic/shelf_set_a__grid4x2__s_NEW.jpg"}]}',
+                encoding="utf-8",
+            )
+            mapping, batch = _manifest(transfer, repo_mapping)
+            self.assertEqual(
+                mapping["1000013250.jpg"],
+                "game_assets/scenes/growshop/l2_dynamic/shelf_set_a__grid4x2__s_NEW.jpg",
+            )
+            self.assertEqual(batch, "growshop_import")
+
+    def test_unmapped_random_jpg_routes_to_inbox(self):
+        self.assertEqual(
+            transfer_target_path("1000013250.jpg", "game_assets").as_posix(),
+            "game_assets/_inbox_unmapped/1000013250.jpg",
+        )
+
+    def test_unmapped_inbox_writes_report_and_labelled_contact_sheet(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp) / "game_assets"
+            inbox = root / "_inbox_unmapped"
+            inbox.mkdir(parents=True)
+            Image.new("RGB", (80, 60), (80, 140, 90)).save(inbox / "1000013250.jpg", quality=90)
+            qa_dir = Path(temp) / "build" / "asset-qa"
+            self.assertEqual(_make_unmapped_review(root, qa_dir), 1)
+            self.assertTrue((inbox / "UNMAPPED_REPORT.md").is_file())
+            self.assertTrue((qa_dir / "unmapped_contact_sheet.png").is_file())
 
     def test_runtime_mirror_maps_only_approved_webp_and_ogg(self):
         self.assertEqual(

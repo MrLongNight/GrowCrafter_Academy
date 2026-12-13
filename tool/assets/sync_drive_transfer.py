@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse, base64, datetime as dt, hashlib, json, os, re, shutil, subprocess
 from pathlib import Path, PurePosixPath
 from typing import Any
+from PIL import Image, ImageDraw, ImageFont
 
 FOLDER_ID = "1LCEfE12TT5wLepw6aqlqmcrJuBkD3yPb"
 ASSET_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".wav", ".mp3", ".ogg", ".m4a", ".flac"}
@@ -16,12 +17,14 @@ def _slug(value: str) -> str:
 
 def transfer_target_path(filename: str, root: str | Path = "game_assets", *,
                          batch_name: str = "drive-transfer", timestamp: str = "19700101T000000Z") -> Path:
-    """Map flattened `--` names or explicit `game_assets/` paths into the asset tree."""
+    """Resolve explicit paths, flattened double-hyphen paths, structured folders, or inbox fallback."""
     root = Path(root)
     normalized = filename.replace("\\", "/")
     path = PurePosixPath(normalized)
     if path.is_absolute() or not path.parts or any(p in ("", ".", "..") for p in path.parts):
         raise ValueError(f"Unsafe Drive path: {filename}")
+    if path.name.lower() == "transfer_mapping.json":
+        return root / "transfer_mapping.json"
     suffix = Path(path.name).suffix.lower()
     if suffix in LOG_EXTS:
         return root / "_transfer_logs" / f"{_slug(timestamp)}_{_slug(batch_name)}" / path.name
@@ -30,9 +33,12 @@ def transfer_target_path(filename: str, root: str | Path = "game_assets", *,
     if path.parts[0] == root.name:
         relative = PurePosixPath(*path.parts[1:])
     elif "--" in path.name or "--" in normalized:
-        relative = PurePosixPath(*normalized.split("--"))
+        encoded = path.name if "--" in path.name else normalized
+        relative = PurePosixPath(*encoded.split("--"))
+    elif len(path.parts) > 1 and path.parts[0] in {"scenes", "sprites", "audio", "style_anchors"}:
+        relative = path
     else:
-        relative = PurePosixPath("_incoming", *path.parts)
+        relative = PurePosixPath("_inbox_unmapped", path.name)
     if not relative.parts or any(p in ("", ".", "..") for p in relative.parts):
         raise ValueError(f"Unsafe mapped Drive path: {filename}")
     target = root.joinpath(*relative.parts)
@@ -43,11 +49,19 @@ def transfer_target_path(filename: str, root: str | Path = "game_assets", *,
     return target
 
 
-def _manifest(download_dir: Path) -> tuple[dict[str, str], str]:
+def _manifest(download_dir: Path, repository_mapping: Path | None = None) -> tuple[dict[str, str], str]:
+    """Read transfer_mapping.json first, then conventional batch manifests as fallback."""
     mapping: dict[str, str] = {}
     batch = "drive-transfer"
-    for file in download_dir.rglob("*.json"):
-        if file.name.lower() not in {"batch_manifest.json", "manifest.json", "index.json", "import_manifest.json"}:
+    candidates: list[Path] = []
+    if repository_mapping and repository_mapping.is_file():
+        candidates.append(repository_mapping)
+    candidates.extend(sorted(download_dir.rglob("*.json")))
+    for file in candidates:
+        lower_name = file.name.lower()
+        if lower_name != "transfer_mapping.json" and lower_name not in {
+            "batch_manifest.json", "manifest.json", "index.json", "import_manifest.json"
+        }:
             continue
         try:
             data = json.loads(file.read_text(encoding="utf-8"))
@@ -56,14 +70,17 @@ def _manifest(download_dir: Path) -> tuple[dict[str, str], str]:
         if not isinstance(data, dict):
             continue
         batch = str(data.get("batch_name") or data.get("batch") or data.get("id") or batch)
-        for key in ("files", "items", "assets", "entries"):
-            for item in data.get(key, []) if isinstance(data.get(key), list) else []:
+        for key in ("items", "files", "assets", "entries"):
+            entries = data.get(key, [])
+            if not isinstance(entries, list):
+                continue
+            for item in entries:
                 if not isinstance(item, dict):
                     continue
-                name = item.get("file_name") or item.get("filename") or item.get("name")
-                dest = item.get("target_path") or item.get("repo_path") or item.get("path")
-                if isinstance(name, str) and isinstance(dest, str):
-                    mapping[Path(name).name] = dest
+                source = item.get("source_filename") or item.get("file_name") or item.get("filename") or item.get("name")
+                target = item.get("repo_target_path") or item.get("target_path") or item.get("repo_path") or item.get("path")
+                if isinstance(source, str) and isinstance(target, str):
+                    mapping[Path(source.replace("\\", "/")).name] = target
     return mapping, _slug(batch)
 
 
@@ -73,6 +90,55 @@ def _sha(path: Path) -> str:
         for chunk in iter(lambda: f.read(1024 * 1024), b""):
             h.update(chunk)
     return h.hexdigest()
+
+
+def _make_unmapped_review(root: Path, qa_dir: Path) -> int:
+    """Create a labelled review sheet and report for unclassified inbox files."""
+    inbox = root / "_inbox_unmapped"
+    if not inbox.exists():
+        return 0
+    files = sorted(p for p in inbox.rglob("*") if p.is_file())
+    image_files = [p for p in files if p.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"}]
+    if not files:
+        return 0
+    lines = [
+        "# Unmapped Drive Transfer Files",
+        "",
+        "These files were downloaded but not assigned to a production asset path. No asset semantics were guessed.",
+        "Add an entry to game_assets/transfer_mapping.json with source_filename and repo_target_path after visual review.",
+        "",
+        f"Files currently in inbox: **{len(files)}**",
+        "",
+        "| Filename | Size | SHA-256 | Reason |",
+        "|---|---:|---|---|",
+    ]
+    for file in files:
+        try:
+            digest, size = _sha(file), file.stat().st_size
+        except OSError:
+            digest, size = "unavailable", 0
+        lines.append(f"| {file.relative_to(inbox).as_posix()} | {size} bytes | {digest} | No valid mapping or canonical target path |")
+    (inbox / "UNMAPPED_REPORT.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    if image_files:
+        columns, cell_w, image_h, label_h = 4, 260, 174, 42
+        rows = (len(image_files) + columns - 1) // columns
+        board = Image.new("RGB", (columns * cell_w, rows * (image_h + label_h)), (245, 245, 245))
+        draw, font = ImageDraw.Draw(board), ImageFont.load_default()
+        for index, file in enumerate(image_files):
+            col, row = index % columns, index // columns
+            x, y = col * cell_w, row * (image_h + label_h)
+            label = file.relative_to(inbox).as_posix()
+            draw.text((x + 7, y + 5), label[:72], fill=(25, 25, 25), font=font)
+            try:
+                with Image.open(file) as opened:
+                    thumb = opened.convert("RGB")
+                    thumb.thumbnail((cell_w - 14, image_h - 8), Image.Resampling.LANCZOS)
+                    board.paste(thumb, (x + (cell_w - thumb.width) // 2, y + label_h + (image_h - thumb.height) // 2))
+            except Exception as exc:
+                draw.text((x + 7, y + label_h + 8), f"Could not preview: {type(exc).__name__}", fill=(160, 0, 0), font=font)
+        qa_dir.mkdir(parents=True, exist_ok=True)
+        board.save(qa_dir / "unmapped_contact_sheet.png", format="PNG", optimize=True)
+    return len(image_files)
 
 
 def _drive_api(folder_id: str, dest: Path, api_key: str | None, service_json: str | None) -> int:
@@ -175,51 +241,63 @@ def _download(folder_id: str, dest: Path) -> int:
 
 
 def sync_transfer(folder_id: str = FOLDER_ID, root: str | Path = "game_assets",
-                  workdir: str | Path = "build/drive-transfer", timestamp: str | None = None) -> dict[str, Any]:
+                  workdir: str | Path = "build/drive-transfer", timestamp: str | None = None,
+                  qa_dir: str | Path = "build/asset-qa") -> dict[str, Any]:
     root = Path(root).resolve()
     if not root.is_dir():
         raise FileNotFoundError(f"Asset root not found: {root}")
     work = Path(workdir).resolve()
-    if work.exists(): shutil.rmtree(work)
+    if work.exists():
+        shutil.rmtree(work)
     work.mkdir(parents=True, exist_ok=True)
     downloaded = _download(folder_id, work)
     stamp = timestamp or dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    manifest_map, batch = _manifest(work)
-    copied = skipped = 0
+    manifest_map, batch = _manifest(work, root / "transfer_mapping.json")
+    copied = skipped = unmapped = 0
     changed, errors = False, []
     for source in sorted(p for p in work.rglob("*") if p.is_file()):
         try:
-            if source.suffix.lower() in LOG_EXTS:
+            if source.name.lower() == "transfer_mapping.json":
+                target = root / "transfer_mapping.json"
+            elif source.suffix.lower() in LOG_EXTS:
                 target = transfer_target_path(source.name, root, batch_name=batch, timestamp=stamp)
             elif source.name in manifest_map:
-                manifest_path = PurePosixPath(manifest_map[source.name])
-                if manifest_path.is_absolute() or any(part in ("", ".", "..") for part in manifest_path.parts):
-                    raise ValueError("Manifest contains an unsafe destination path")
-                if manifest_path.parts[0] == root.name or "--" in manifest_map[source.name]:
-                    target = transfer_target_path(manifest_map[source.name], root, batch_name=batch, timestamp=stamp)
-                else:
-                    target = root.joinpath(*manifest_path.parts)
-                if target.is_relative_to(root / "_transfer_logs"):
-                    raise ValueError("Manifest asset target cannot be inside _transfer_logs/")
+                target = transfer_target_path(manifest_map[source.name], root, batch_name=batch, timestamp=stamp)
+                if target.is_relative_to(root / "_transfer_logs") or target.is_relative_to(root / "_inbox_unmapped"):
+                    raise ValueError("Mapped asset destination cannot be a log or unmapped inbox path")
+                if not target.stem.endswith("_NEW"):
+                    raise ValueError("Mapped media filename must follow the *_NEW input schema")
             else:
                 source_name = source.name if "--" in source.name else source.relative_to(work).as_posix()
                 target = transfer_target_path(source_name, root, batch_name=batch, timestamp=stamp)
             target.parent.mkdir(parents=True, exist_ok=True)
             if target.exists() and _sha(target) == _sha(source):
-                skipped += 1; continue
-            shutil.copy2(source, target); copied += 1
-            if target.suffix.lower() in ASSET_EXTS: changed = True
-            print(f"Imported: {source.name} -> {target.relative_to(root).as_posix()}")
+                skipped += 1
+            else:
+                shutil.copy2(source, target)
+                copied += 1
+                if target.suffix.lower() in ASSET_EXTS:
+                    changed = True
+                print(f"Imported: {source.name} -> {target.relative_to(root).as_posix()}")
+            if target.is_relative_to(root / "_inbox_unmapped"):
+                unmapped += 1
+            else:
+                stale = root / "_inbox_unmapped" / source.name
+                if stale.is_file() and _sha(stale) == _sha(source):
+                    stale.unlink()
         except Exception as exc:
             errors.append(f"{source.name}: {type(exc).__name__}: {exc}")
+    unmapped_images = _make_unmapped_review(root, Path(qa_dir))
     output = os.getenv("GITHUB_OUTPUT")
     if output:
         with open(output, "a", encoding="utf-8") as f:
-            f.write(f"changed={'true' if changed else 'false'}\ndownloaded={downloaded}\ncopied={copied}\n")
-    for message in errors: print(f"::warning::Transferdatei übersprungen: {message}")
-    print(f"Drive transfer complete: downloaded={downloaded}, copied={copied}, unchanged={skipped}, errors={len(errors)}")
+            f.write(f"changed={'true' if changed else 'false'}\ndownloaded={downloaded}\ncopied={copied}\nunmapped={unmapped_images}\n")
+    for message in errors:
+        print(f"::warning::Transferdatei übersprungen: {message}")
+    print(f"Drive transfer complete: downloaded={downloaded}, copied={copied}, unchanged={skipped}, "
+          f"unmapped_images={unmapped_images}, errors={len(errors)}")
     return {"downloaded": downloaded, "copied": copied, "unchanged": skipped,
-            "changed_assets": changed, "errors": errors}
+            "changed_assets": changed, "unmapped_images": unmapped_images, "errors": errors}
 
 
 def main() -> int:
@@ -227,9 +305,10 @@ def main() -> int:
     parser.add_argument("--folder-id", default=FOLDER_ID)
     parser.add_argument("--root", default="game_assets")
     parser.add_argument("--workdir", default="build/drive-transfer")
+    parser.add_argument("--qa-dir", default="build/asset-qa")
     args = parser.parse_args()
     try:
-        sync_transfer(args.folder_id, args.root, args.workdir)
+        sync_transfer(args.folder_id, args.root, args.workdir, qa_dir=args.qa_dir)
     except Exception as exc:
         print(f"::warning::Drive-Transfer-Sync nicht vollständig: {type(exc).__name__}: {exc}. "
               "Vorhandene Repository-Dateien werden weiterverarbeitet.")
