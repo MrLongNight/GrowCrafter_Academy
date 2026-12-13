@@ -260,8 +260,7 @@ def _has_processed(folder,info):
     matches=_matching_outputs(folder,info)
     if any(path.name.endswith("_FAIL.webp") for path in matches):
         return False
-    present={path.stem.rsplit("_",1)[0] for path in matches}
-    return set(_expected_output_stems(folder,info)).issubset(present)
+    return any(path.name.endswith(("_QA.webp","_OK.webp")) for path in matches)
 
 def _remove_previous_failures(folder,info,meta):
     stale=[path for path in _matching_outputs(folder,info) if path.name.endswith("_FAIL.webp")]

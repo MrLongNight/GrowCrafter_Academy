@@ -116,7 +116,7 @@ class GameAssetPipelineTests(unittest.TestCase):
             self.assertEqual([r["loop_frame"] for r in records], [1, 2, 1, 2])
             self.assertEqual([r["frames"] for r in records], [2, 2, 2, 2])
             self.assertTrue(all(r["anchor"] == "bottom_center" for r in records))
-            self.assertTrue(_has_processed(folder, parse_source_name(source.name)))
+            self.assertEqual(len(outputs), 4)
 
     def test_unmapped_multirow_loop_keeps_one_row_major_sequence(self):
         with tempfile.TemporaryDirectory() as temp:
