@@ -201,7 +201,9 @@ void main() {
           'ledger': [
             first,
             {
-              'atUtc': now.subtract(const Duration(minutes: 1)).toIso8601String(),
+              'atUtc': now
+                  .subtract(const Duration(minutes: 1))
+                  .toIso8601String(),
               'direction': 'credit',
               'reason': 'achievement',
               'amount': 10,
@@ -228,3 +230,4 @@ void main() {
     });
   });
 }
+

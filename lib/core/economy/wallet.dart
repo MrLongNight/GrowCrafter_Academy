@@ -237,7 +237,9 @@ final class Wallet {
       }
     }
     if (!_hasConsistentLedger(ledger, rawCoins)) {
-      throw const FormatException('Wallet ledger contains an inconsistent balance transition.');
+      throw const FormatException(
+        'Wallet ledger contains an inconsistent balance transition.',
+      );
     }
 
     return Wallet(
@@ -399,3 +401,4 @@ WalletReason _readReason(Object? value) => switch (value) {
   'achievement' => WalletReason.achievement,
   _ => throw const FormatException('Invalid wallet ledger reason.'),
 };
+
