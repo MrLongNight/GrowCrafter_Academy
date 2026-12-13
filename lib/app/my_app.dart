@@ -222,25 +222,25 @@ class _MyAppState extends ConsumerState<MyApp> {
             child: Navigator(
               key: _navigatorKey,
               pages: [
-              MaterialPage<void>(
-                key: ValueKey<String>(
-                  _showIntro
-                      ? 'intro'
-                      : widget.showMainMenu
-                      ? 'main-menu'
-                      : 'home',
-                ),
-                child: widget.showMainMenu
-                    ? (_showIntro
-                          ? IntroScreen(onComplete: _completeIntro)
-                          : _mainMenu())
-                    : _homeScreen(),
-              ),
-              for (var index = 0; index < _routes.length; index++)
                 MaterialPage<void>(
-                  key: ValueKey<String>('${_routes[index].name}-$index'),
-                  child: _buildRoute(_routes[index]),
+                  key: ValueKey<String>(
+                    _showIntro
+                        ? 'intro'
+                        : widget.showMainMenu
+                        ? 'main-menu'
+                        : 'home',
+                  ),
+                  child: widget.showMainMenu
+                      ? (_showIntro
+                            ? IntroScreen(onComplete: _completeIntro)
+                            : _mainMenu())
+                      : _homeScreen(),
                 ),
+                for (var index = 0; index < _routes.length; index++)
+                  MaterialPage<void>(
+                    key: ValueKey<String>('${_routes[index].name}-$index'),
+                    child: _buildRoute(_routes[index]),
+                  ),
               ],
               onDidRemovePage: (_) {
                 if (_routes.isEmpty) return;
