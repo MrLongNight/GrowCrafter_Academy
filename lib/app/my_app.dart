@@ -223,6 +223,11 @@ class _MyAppState extends ConsumerState<MyApp> {
               key: _navigatorKey,
               pages: [
                 MaterialPage<void>(
+                  name: _showIntro
+                      ? '/intro'
+                      : widget.showMainMenu
+                      ? '/menu'
+                      : '/home',
                   key: ValueKey<String>(
                     _showIntro
                         ? 'intro'
@@ -238,6 +243,11 @@ class _MyAppState extends ConsumerState<MyApp> {
                 ),
                 for (var index = 0; index < _routes.length; index++)
                   MaterialPage<void>(
+                    name: switch (_routes[index]) {
+                      _AppRoute.dashboard => '/dashboard',
+                      _AppRoute.settings => '/settings',
+                      _AppRoute.growRoom => '/grow-room',
+                    },
                     key: ValueKey<String>('${_routes[index].name}-$index'),
                     child: _buildRoute(_routes[index]),
                   ),
