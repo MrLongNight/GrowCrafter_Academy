@@ -80,7 +80,10 @@ void main() {
       isNot(contains('assets/nested/shop_item_lampe_led.webp')),
     );
     expect(violations, isNot(contains('assets/source/icon.png')));
-    expect(violations, contains('runtime media must use lowercase ASCII snake_case'));
+    expect(
+      violations,
+      contains('runtime media must use lowercase ASCII snake_case'),
+    );
   });
 
   test('blocks dart:math Random and Random.secure', () async {

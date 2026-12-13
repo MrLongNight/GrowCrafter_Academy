@@ -7,7 +7,6 @@ import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/main.dart';
 import 'package:material_ui/material_ui.dart';
 
-
 void main() {
   testWidgets('dashboard displays live room and simulation state', (
     tester,
