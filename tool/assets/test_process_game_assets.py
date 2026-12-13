@@ -18,6 +18,16 @@ from sync_drive_transfer import transfer_target_path, _manifest, _make_unmapped_
 
 
 class GameAssetPipelineTests(unittest.TestCase):
+    def test_magenta_key_residue_on_visible_edge_fails_qa(self):
+        image = Image.new("RGBA", (40, 40), (0, 0, 0, 0))
+        ImageDraw.Draw(image).line((0, 0, 39, 39), fill=(245, 0, 245, 255), width=2)
+        self.assertIn("Magenta-Halo", qa_fail(image))
+
+    def test_dark_purple_artwork_outline_on_visible_edge_passes_qa(self):
+        image = Image.new("RGBA", (40, 40), (0, 0, 0, 0))
+        ImageDraw.Draw(image).line((0, 0, 39, 39), fill=(126, 48, 116, 255), width=2)
+        self.assertIsNone(qa_fail(image))
+
     def test_parse_grid_and_loop_schema(self):
         grid = parse_source_name("shelf_set_a__grid4x2__s_NEW.png")
         loop = parse_source_name("shop_cat__loop6x1__s_NEW.webp")
