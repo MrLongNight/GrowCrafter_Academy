@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "source_folder_id": "1LCEfE12TT5wLepw6aqlqmcrJuBkD3yPb",
-  "batch_manifest": "growshop_updates_manifest.json",
+  "batch_manifest": "growshop_updates_manifest.json + wohnzimmer_batch_manifest.json",
   "items": [
     {
       "source_filename": "1797155277034.jpg",
@@ -499,6 +499,286 @@
       "mode": "full",
       "size_class": "raw",
       "layer": "l4_fx_light",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797187765183.jpg",
+      "repo_target_path": "game_assets/scenes/wohnzimmer/l1_base/cleanplate__full__raw_NEW.jpg",
+      "layer": "l1_base",
+      "mode": "full",
+      "size_class": "raw",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797187768086.jpg",
+      "repo_target_path": "game_assets/scenes/wohnzimmer/l0_behind/window_view_day__full__raw_NEW.jpg",
+      "layer": "l0_behind",
+      "mode": "full",
+      "size_class": "raw",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797187770449.jpg",
+      "repo_target_path": "game_assets/scenes/wohnzimmer/l0_behind/window_view_night__full__raw_NEW.jpg",
+      "layer": "l0_behind",
+      "mode": "full",
+      "size_class": "raw",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797187773010.jpg",
+      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/houseplants_set__grid3x2__m_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "grid3x2",
+      "size_class": "m",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797187775527.jpg",
+      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/furniture_main__grid2x2__xl_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "grid2x2",
+      "size_class": "xl",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797187778082.jpg",
+      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/room_props_m__grid4x4__m_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "grid4x4",
+      "size_class": "m",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797187780646.jpg",
+      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/designer_ceiling_lamps__grid2x2__m_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "grid2x2",
+      "size_class": "m",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797187783288.jpg",
+      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/designer_ceiling_lamps_colors__grid2x2__m_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "grid2x2",
+      "size_class": "m",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797187785906.jpg",
+      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/designer_floor_lamps__grid6x2__l_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "grid6x2",
+      "size_class": "l",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797187788104.jpg",
+      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/decor_posters_s__grid3x2__s_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "grid3x2",
+      "size_class": "s",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797187811588.jpg",
+      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/tech_clock_props__grid4x3__xs_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "grid4x3",
+      "size_class": "xs",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797187813520.jpg",
+      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/home_swap_props__grid4x3__xs_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "grid4x3",
+      "size_class": "xs",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797187816202.jpg",
+      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/anim_fan_ceiling__loop4x2__m_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "size_class": "m",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797187821612.jpg",
+      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/anim_curtains_tea__loop4x2__s_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "size_class": "s",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797187824119.jpg",
+      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/anim_plant_clock__loop4x2__s_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "size_class": "s",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797187838894.jpg",
+      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/anim_window_street__loop4x2__m_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "size_class": "m",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797187841787.jpg",
+      "repo_target_path": "game_assets/scenes/wohnzimmer/l4_fx_light/lights_room_on__full__raw_NEW.jpg",
+      "layer": "l4_fx_light",
+      "mode": "full",
+      "size_class": "raw",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797187844219.jpg",
+      "repo_target_path": "game_assets/scenes/wohnzimmer/l4_fx_light/ambient_lila_blau_pink__full__raw_NEW.jpg",
+      "layer": "l4_fx_light",
+      "mode": "full",
+      "size_class": "raw",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797187847123.jpg",
+      "repo_target_path": "game_assets/scenes/wohnzimmer/l4_fx_light/sunbeams_day__full__raw_NEW.jpg",
+      "layer": "l4_fx_light",
+      "mode": "full",
+      "size_class": "raw",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797187851338.jpg",
+      "repo_target_path": "game_assets/scenes/wohnzimmer/l4_fx_light/sunbeams_golden_hour__full__raw_NEW.jpg",
+      "layer": "l4_fx_light",
+      "mode": "full",
+      "size_class": "raw",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797187873135.jpg",
+      "repo_target_path": "game_assets/scenes/wohnzimmer/l1_base/opposite_view__full__raw_NEW.jpg",
+      "layer": "l1_base",
+      "mode": "full",
+      "size_class": "raw",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797187876877.jpg",
+      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/tv_motorized__grid2x1__l_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "grid2x1",
+      "size_class": "l",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797187879689.jpg",
+      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/robot_humidifier_zombie__loop5x3__m_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "loop5x3",
+      "size_class": "m",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797187883730.jpg",
+      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/battery_phone_notif__loop5x4__xs_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "loop5x4",
+      "size_class": "xs",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797187885855.jpg",
+      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/tv_content_loops__loop4x3__m_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "loop4x3",
+      "size_class": "m",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797187894025.jpg",
+      "repo_target_path": "game_assets/scenes/wohnzimmer/l4_fx_light/tv_and_window_glow__full__raw_NEW.jpg",
+      "layer": "l4_fx_light",
+      "mode": "full",
+      "size_class": "raw",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797187903103.jpg",
+      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/tv_content_loops_b__loop4x3__m_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "loop4x3",
+      "size_class": "m",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797187905632.jpg",
+      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/tv_content_loops_c__loop4x3__m_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "loop4x3",
+      "size_class": "m",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797187907688.jpg",
+      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/tv_content_loops_d__loop4x3__m_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "loop4x3",
+      "size_class": "m",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797187910265.jpg",
+      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/ai_robot_actions_a__loop5x2__l_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "loop5x2",
+      "size_class": "l",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797187912683.jpg",
+      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/ai_robot_actions_b__loop5x2__l_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "loop5x2",
+      "size_class": "l",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797187923802.jpg",
+      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/tv_boot_langdumm__loop4x3__m_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "loop4x3",
+      "size_class": "m",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797187926701.jpg",
+      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/tv_news_weather__loop4x3__m_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "loop4x3",
+      "size_class": "m",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797187931830.jpg",
+      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/tv_fireplace_caribbean__loop4x3__m_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "loop4x3",
+      "size_class": "m",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797187934438.jpg",
+      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/tv_ring_jumpscare__loop4x3__m_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "loop4x3",
+      "size_class": "m",
       "visual_review": "confirmed"
     }
   ]

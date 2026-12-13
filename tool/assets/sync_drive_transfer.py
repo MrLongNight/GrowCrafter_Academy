@@ -75,10 +75,39 @@ def _manifest(download_dir: Path, repository_mapping: Path | None = None) -> tup
             for item in entries:
                 if not isinstance(item, dict):
                     continue
-                source = item.get("source_filename") or item.get("file_name") or item.get("filename") or item.get("name")
+                source = (item.get("source_filename") or item.get("file_name") or
+                          item.get("filename") or item.get("name") or item.get("drive_filename"))
                 target = item.get("repo_target_path") or item.get("target_path") or item.get("repo_path") or item.get("path")
                 if isinstance(source, str) and isinstance(target, str):
                     mapping[Path(source.replace("\\", "/")).name] = target
+
+            # Some batch manifests name files by a stable 1-based index while Drive
+            # stores the exported images under numeric timestamp filenames. Pair by
+            # index only when the manifest is contiguous and the folder contains
+            # exactly the same number of numeric image files. A count mismatch is
+            # deliberately left unmapped for visual review.
+            if key == "assets" and entries:
+                indexed = [
+                    item for item in entries
+                    if isinstance(item, dict)
+                    and isinstance(item.get("index"), int)
+                    and isinstance(item.get("repo_target_path"), str)
+                ]
+                indices = sorted(item["index"] for item in indexed)
+                if len(indexed) == len(entries) and indices == list(range(1, len(entries) + 1)):
+                    numeric_images = sorted(
+                        (
+                            candidate for candidate in file.parent.iterdir()
+                            if candidate.is_file()
+                            and candidate.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}
+                            and candidate.stem.isdigit()
+                        ),
+                        key=lambda candidate: int(candidate.stem),
+                    )
+                    if len(numeric_images) == len(indexed):
+                        for item in indexed:
+                            source_file = numeric_images[item["index"] - 1]
+                            mapping[source_file.name] = item["repo_target_path"]
     return mapping, _slug(batch)
 
 

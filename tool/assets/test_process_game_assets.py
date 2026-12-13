@@ -409,6 +409,63 @@ class GameAssetPipelineTests(unittest.TestCase):
                 "game_assets/scenes/growshop/l2_dynamic/test__trans__s_NEW.jpg",
             )
 
+    def test_batch_manifest_drive_filename_maps_exact_source_name(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            manifest = {
+                "assets": [{
+                    "drive_filename": "scenes--wohnzimmer--l1_base--cleanplate__full__raw_NEW.png",
+                    "repo_target_path": "game_assets/scenes/wohnzimmer/l1_base/cleanplate__full__raw_NEW.png",
+                }]
+            }
+            (folder / "wohnzimmer_batch_manifest.json").write_text(
+                __import__("json").dumps(manifest), encoding="utf-8"
+            )
+            mapping, _ = _manifest(folder)
+            self.assertEqual(
+                mapping["cleanplate__full__raw_NEW.png"],
+                "game_assets/scenes/wohnzimmer/l1_base/cleanplate__full__raw_NEW.png",
+            )
+
+    def test_indexed_batch_manifest_maps_numeric_drive_files_when_counts_match(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            (folder / "1002.jpg").write_bytes(b"second")
+            (folder / "1001.jpg").write_bytes(b"first")
+            manifest = {
+                "assets": [
+                    {"index": 1, "drive_filename": "one.png",
+                     "repo_target_path": "game_assets/scenes/wohnzimmer/l1_base/one__full__raw_NEW.jpg"},
+                    {"index": 2, "drive_filename": "two.png",
+                     "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/two__grid2x1__s_NEW.jpg"},
+                ]
+            }
+            (folder / "wohnzimmer_batch_manifest.json").write_text(
+                __import__("json").dumps(manifest), encoding="utf-8"
+            )
+            mapping, _ = _manifest(folder)
+            self.assertEqual(mapping["1001.jpg"], manifest["assets"][0]["repo_target_path"])
+            self.assertEqual(mapping["1002.jpg"], manifest["assets"][1]["repo_target_path"])
+
+    def test_indexed_batch_manifest_leaves_count_mismatch_unmapped(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            for name in ("1001.jpg", "1002.jpg", "1003.jpg"):
+                (folder / name).write_bytes(b"image")
+            manifest = {
+                "assets": [
+                    {"index": 1, "repo_target_path": "game_assets/scenes/wohnzimmer/l1_base/one__full__raw_NEW.jpg"},
+                    {"index": 2, "repo_target_path": "game_assets/scenes/wohnzimmer/l1_base/two__full__raw_NEW.jpg"},
+                ]
+            }
+            (folder / "wohnzimmer_batch_manifest.json").write_text(
+                __import__("json").dumps(manifest), encoding="utf-8"
+            )
+            mapping, _ = _manifest(folder)
+            self.assertNotIn("1001.jpg", mapping)
+            self.assertNotIn("1002.jpg", mapping)
+            self.assertNotIn("1003.jpg", mapping)
+
     def test_unmapped_random_jpg_routes_to_inbox(self):
         self.assertEqual(
             transfer_target_path("1000013250.jpg", "game_assets").as_posix(),
