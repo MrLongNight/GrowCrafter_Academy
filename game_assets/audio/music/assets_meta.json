@@ -1,69 +1,59 @@
 {
   "audio": [
     {
-      "file": "growcrafter_blue_hour_loop_QA.ogg",
+      "file": "growcrafter_blue_hour_loop_FAIL.ogg",
       "duration": 672.0,
       "sample_rate": 44100,
       "channels": 2,
       "codec": "vorbis",
       "target_lufs": -16,
-      "peak_dbfs": -0.8,
-      "mean_dbfs": -16.3,
-      "loop_boundary_checked": true,
-      "sha256": "6c53c149a473978dec84a7ab49181fb4ee070f9b26d4e993b480a89246d9d195",
-      "status": "QA"
+      "sha256": "f0a4594260e5131b2e5cd8d82388337fe13be6fe56bc55b67fcd1ea1bd097e90",
+      "status": "FAIL",
+      "reason": "Peak liegt über der zulässigen -1 dBFS-Grenze (-0.80 dBFS)"
     },
     {
-      "file": "growcrafter_deep_dub_loop_loop_QA.ogg",
+      "file": "growcrafter_deep_dub_loop_loop_FAIL.ogg",
       "duration": 384.0,
       "sample_rate": 44100,
       "channels": 2,
       "codec": "vorbis",
       "target_lufs": -16,
-      "peak_dbfs": -0.7,
-      "mean_dbfs": -16.1,
-      "loop_boundary_checked": true,
-      "sha256": "b266ee0829f0b4512f93d5fa88009b8ec94475515284af3b4b49cbb71cd1c2ad",
-      "status": "QA"
+      "sha256": "5c64bf7506d7b60e9db55c8b13461a159e2b62a5ea3b02e964ec02e36641ed47",
+      "status": "FAIL",
+      "reason": "Peak liegt über der zulässigen -1 dBFS-Grenze (-0.70 dBFS)"
     },
     {
-      "file": "growcrafter_glass_garden_loop_QA.ogg",
+      "file": "growcrafter_glass_garden_loop_FAIL.ogg",
       "duration": 480.0,
       "sample_rate": 44100,
       "channels": 2,
       "codec": "vorbis",
       "target_lufs": -16,
-      "peak_dbfs": -0.8,
-      "mean_dbfs": -16.8,
-      "loop_boundary_checked": true,
-      "sha256": "674b4889a34f7b98477ff8704f8fc4605680e6b98b7c6cdf39d7c9251e475796",
-      "status": "QA"
+      "sha256": "327171f30261500169dc9f3808afc3fcfb4107807e3159494f696137f7e1f3e2",
+      "status": "FAIL",
+      "reason": "Peak liegt über der zulässigen -1 dBFS-Grenze (-0.80 dBFS)"
     },
     {
-      "file": "growcrafter_night_shift_loop_QA.ogg",
+      "file": "growcrafter_night_shift_loop_FAIL.ogg",
       "duration": 422.4,
       "sample_rate": 44100,
       "channels": 2,
       "codec": "vorbis",
       "target_lufs": -16,
-      "peak_dbfs": -0.8,
-      "mean_dbfs": -16.4,
-      "loop_boundary_checked": true,
-      "sha256": "2cf863dc087b8d9b8c0e59f7ee63425626f4c6911e698a6f30510e7c012cc770",
-      "status": "QA"
+      "sha256": "412acfb367f685d987a211b83c6648055afb6ffb3555e92a6d06b3648df42fb4",
+      "status": "FAIL",
+      "reason": "Peak liegt über der zulässigen -1 dBFS-Grenze (-0.80 dBFS)"
     },
     {
-      "file": "growcrafter_soft_circuit_loop_QA.ogg",
+      "file": "growcrafter_soft_circuit_loop_FAIL.ogg",
       "duration": 537.6,
       "sample_rate": 44100,
       "channels": 2,
       "codec": "vorbis",
       "target_lufs": -16,
-      "peak_dbfs": -0.6,
-      "mean_dbfs": -16.3,
-      "loop_boundary_checked": true,
-      "sha256": "184b89e23f4ee6454954cd0050819027df098111d212575336a11886760a5128",
-      "status": "QA"
+      "sha256": "9ca15c9b99c51ddd43f58d5e9a108902cc08bd5a6ece8bca115aeef238bdf681",
+      "status": "FAIL",
+      "reason": "Peak liegt über der zulässigen -1 dBFS-Grenze (-0.60 dBFS)"
     }
   ]
 }
