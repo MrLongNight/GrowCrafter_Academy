@@ -305,9 +305,44 @@ def _scene_integration_metadata(source,root):
         index=json.loads(index_path.read_text(encoding="utf-8"))
     except (OSError,json.JSONDecodeError):
         return None
-    expected=(Path("game_assets")/relative).as_posix()
-    return next((item for item in index.get("assets",[])
-                 if isinstance(item,dict) and item.get("target_path")==expected),None)
+    # Drive exports may be JPEG even when the scene manifest records the
+    # canonical PNG filename. Match the exact scene/layer/name and ignore only
+    # the transport extension; never fall back to a name from another folder.
+    expected_parent=relative.parent
+    for item in index.get("assets",[]):
+        if not isinstance(item,dict) or not isinstance(item.get("target_path"),str):
+            continue
+        target=Path(item["target_path"])
+        try:
+            target_relative=target.relative_to("game_assets")
+        except ValueError:
+            continue
+        if target_relative.parent==expected_parent and target_relative.stem.casefold()==relative.stem.casefold():
+            return item
+    return None
+
+
+def _apply_scene_integration_to_existing(meta,source,root):
+    """Attach scene manifest metadata to outputs that were already processed."""
+    integration=_scene_integration_metadata(source,root)
+    if not integration:
+        return False
+    info=parse_source_name(source)
+    expected=set(_expected_output_stems(Path(source).parent,info))
+    payload={key:value for key,value in integration.items() if key!="target_path" and value is not None}
+    changed=False
+    for record in meta.get("assets",[]):
+        if not isinstance(record,dict) or not isinstance(record.get("file"),str):
+            continue
+        output_stem=Path(record["file"]).stem
+        for suffix in ("_QA","_OK","_FAIL"):
+            if output_stem.endswith(suffix):
+                output_stem=output_stem[:-len(suffix)]
+                break
+        if output_stem in expected and record.get("integration")!=payload:
+            record["integration"]=payload
+            changed=True
+    return changed
 
 
 def process_file(source,root,qa_dir):
@@ -339,7 +374,7 @@ def process_root(root="game_assets",qa_dir="build/asset-qa",only=None,force=Fals
         meta_path=folder/"assets_meta.json"
         try: meta=json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {"assets":[]}
         except (OSError,json.JSONDecodeError): meta={"assets":[]}
-        meta.setdefault("assets",[]); folder_outputs=[]
+        meta.setdefault("assets",[]); folder_outputs=[]; metadata_updated=False
         for source in sources:
             try: info=parse_source_name(source)
             except ValueError as exc:
@@ -357,6 +392,8 @@ def process_root(root="game_assets",qa_dir="build/asset-qa",only=None,force=Fals
                         candidate.unlink()
                     meta["assets"]=[entry for entry in meta["assets"] if entry.get("file") not in stale_names]
             if not force and _has_processed(folder,info):
+                if _apply_scene_integration_to_existing(meta,source,root):
+                    metadata_updated=True
                 report.append(f"- SKIP {source.name}: processed sibling already exists"); continue
             _remove_previous_failures(folder,info,meta)
             print(f"Processing image source: {source.relative_to(root).as_posix()}", flush=True)
@@ -369,8 +406,9 @@ def process_root(root="game_assets",qa_dir="build/asset-qa",only=None,force=Fals
                 report.extend(f"  - {f}" for f in failures)
             except Exception as exc:
                 report.append(f"- FAIL {source.name}: {type(exc).__name__}: {exc}")
-        if folder_outputs:
+        if folder_outputs or metadata_updated:
             meta_path.write_text(json.dumps(meta,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+        if folder_outputs:
             all_outputs=sorted(
                 path for path in folder.iterdir()
                 if path.is_file() and path.suffix.lower()==".webp"
