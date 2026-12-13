@@ -48,3 +48,609 @@
 | 33 | `scenes--wohnzimmer--l2_dynamic--tv_news_weather__loop4x3__m_NEW.png` | `game_assets/scenes/wohnzimmer/l2_dynamic/tv_news_weather__loop4x3__m_NEW.png` | `4x3` (12 Frames, 16:9) | `m` / `normal` | 12-Frame-16:9-Nachrichtensprecher-Loop im Tagesschau-Stil (ohne Text) |
 | 34 | `scenes--wohnzimmer--l2_dynamic--tv_fireplace_caribbean__loop4x3__m_NEW.png` | `game_assets/scenes/wohnzimmer/l2_dynamic/tv_fireplace_caribbean__loop4x3__m_NEW.png` | `4x3` (12 Frames, 16:9) | `m` / `normal` | 12-Frame-16:9-Kaminfeuer-Loop mit knisternden Flammen & Funken |
 | 35 | `scenes--wohnzimmer--l2_dynamic--tv_ring_jumpscare__loop4x3__m_NEW.png` | `game_assets/scenes/wohnzimmer/l2_dynamic/tv_ring_jumpscare__loop4x3__m_NEW.png` | `4x3` (12 Frames, 16:9) | `m` / `normal` | 12-Frame-16:9-Karibik-Unterwasser-Loop sowie 12-Frame-The-Ring-Jump-Scare-Sequenz |
+
+## Maschinenlesbare Integrationsdirektiven (Schema v2)
+
+Die Prosa oben bleibt Dokumentation. Ausschließlich dieser gekennzeichnete JSON-Block liefert ergänzende maschinenlesbare Integrationswerte.
+
+```growcrafter-directives
+{
+  "scene": "wohnzimmer",
+  "directives": [
+    {
+      "asset": "anim_fan_ceiling",
+      "layout": "row_groups",
+      "sequences": [
+        {
+          "id": "ceiling_fan",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Deckenventilator mit Eichenblättern"
+        },
+        {
+          "id": "table_fan",
+          "row": 2,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Tisch-/Standventilator"
+        }
+      ]
+    },
+    {
+      "asset": "anim_curtains_tea",
+      "layout": "row_groups",
+      "sequences": [
+        {
+          "id": "tea_steam",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Dampf-Loop von Teekanne und Tasse"
+        },
+        {
+          "id": "curtains",
+          "row": 2,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Gardinenbahn in leichter Brise"
+        }
+      ]
+    },
+    {
+      "asset": "anim_plant_clock",
+      "layout": "row_groups",
+      "sequences": [
+        {
+          "id": "plant_sway",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Zimmerpflanze im Luftzug"
+        },
+        {
+          "id": "candle_flame",
+          "row": 2,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Kerzenflamme im Glas"
+        }
+      ]
+    },
+    {
+      "asset": "anim_window_street",
+      "layout": "row_groups",
+      "sequences": [
+        {
+          "id": "street_vehicle",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "vorbeifahrendes Stadt-Fahrzeug"
+        },
+        {
+          "id": "pedestrian",
+          "row": 2,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "vorbeispazierender Passant"
+        }
+      ]
+    },
+    {
+      "asset": "robot_humidifier_zombie",
+      "layout": "row_groups",
+      "sequences": [
+        {
+          "id": "vacuum_robot",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "description": "Saugroboter-Patrouille"
+        },
+        {
+          "id": "humidifier",
+          "row": 2,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "description": "Designer-Luftbefeuchter mit Dampf"
+        },
+        {
+          "id": "zombie",
+          "row": 3,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "description": "Nacht-Zombie mit beiden Händen an der Fensterkante"
+        }
+      ]
+    },
+    {
+      "asset": "battery_phone_notif",
+      "layout": "row_groups",
+      "sequences": [
+        {
+          "id": "battery_charge",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "description": "Akku-Ladebalken"
+        },
+        {
+          "id": "phone_notification",
+          "row": 2,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "description": "Smartphone-Chat und Vibration"
+        },
+        {
+          "id": "tablet_alert",
+          "row": 3,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "description": "Tablet-Benachrichtigung"
+        },
+        {
+          "id": "wireless_charger",
+          "row": 4,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "description": "Wireless-Charging-Ring"
+        }
+      ]
+    },
+    {
+      "asset": "tv_content_loops",
+      "layout": "row_groups",
+      "sequences": [
+        {
+          "id": "waves",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Meereswellen"
+        },
+        {
+          "id": "late_night_film",
+          "row": 2,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Spätnacht-TV-Film"
+        },
+        {
+          "id": "bread",
+          "row": 3,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "mürrisches Kastenbrot"
+        }
+      ]
+    },
+    {
+      "asset": "tv_content_loops_b",
+      "layout": "row_groups",
+      "sequences": [
+        {
+          "id": "football",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Fußball-Liveübertragung"
+        },
+        {
+          "id": "sci_fi_battle",
+          "row": 2,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Retro-Sci-Fi-Weltraumschlacht"
+        },
+        {
+          "id": "cooking_show",
+          "row": 3,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Kochshow"
+        }
+      ]
+    },
+    {
+      "asset": "tv_content_loops_c",
+      "layout": "row_groups",
+      "sequences": [
+        {
+          "id": "fireplace",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "knisterndes Kaminfeuer"
+        },
+        {
+          "id": "botanical_documentary",
+          "row": 2,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Gewächshaus-/Botanik-Dokumentation"
+        },
+        {
+          "id": "ufo_cow",
+          "row": 3,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Retro-UFO mit Kuh"
+        }
+      ]
+    },
+    {
+      "asset": "tv_content_loops_d",
+      "layout": "row_groups",
+      "sequences": [
+        {
+          "id": "weather_report",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Wetterbericht über Europa"
+        },
+        {
+          "id": "synthwave_channel",
+          "row": 2,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Synthwave-/Equalizer-Kanal"
+        },
+        {
+          "id": "platform_game",
+          "row": 3,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "16-Bit-Platformer-Spiel"
+        }
+      ]
+    },
+    {
+      "asset": "ai_robot_actions_a",
+      "layout": "row_groups",
+      "sequences": [
+        {
+          "id": "robot_walk",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "description": "Gehzyklus nach rechts"
+        },
+        {
+          "id": "robot_idle_wave",
+          "row": 2,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "description": "Frontal-Idle mit freundlichem Winken"
+        }
+      ]
+    },
+    {
+      "asset": "ai_robot_actions_b",
+      "layout": "row_groups",
+      "sequences": [
+        {
+          "id": "robot_dusting",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "description": "Staubwischen mit Wedel"
+        },
+        {
+          "id": "robot_watering",
+          "row": 2,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "description": "Gießen mit Gießkanne"
+        }
+      ]
+    },
+    {
+      "asset": "tv_boot_langdumm",
+      "layout": "single_sequence",
+      "sequences": [
+        {
+          "id": "tv_boot_langdumm",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "description": "12-Frame-16:9-TV-Boot-Animation (4x3) als Parodie auf Langdumm / Smartie TV mit buntem Smartie-Lichtring und Übergang zum Startbildschirm."
+        }
+      ]
+    },
+    {
+      "asset": "tv_news_weather",
+      "layout": "single_sequence",
+      "sequences": [
+        {
+          "id": "tv_news_weather",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "description": "12-Frame-16:9-TV-Sequenz (4x3) mit Tagesschau-Stil-Nachrichtensprecher (echtes 16:9-Breitbildformat, ohne Text)."
+        }
+      ]
+    },
+    {
+      "asset": "tv_fireplace_caribbean",
+      "layout": "single_sequence",
+      "sequences": [
+        {
+          "id": "tv_fireplace_caribbean",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "description": "12-Frame-16:9-TV-Sequenz (4x3) mit knisterndem Kaminfeuer und aufsteigenden Funken (16:9-Zellen)."
+        }
+      ]
+    },
+    {
+      "asset": "tv_ring_jumpscare",
+      "layout": "single_sequence",
+      "sequences": [
+        {
+          "id": "tv_ring_jumpscare",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "description": "12-Frame-16:9-TV-Sequenz (4x3) mit Karibik-Unterwasserwelt, Korallen, Luftblasen und tropischen Fischen (16:9-Zellen) sowie Ergänzung der 12-Frame-The-Ring-Jump-Scare-Sequenz aus dem 16:9-TV."
+        }
+      ]
+    }
+  ]
+}
+```

@@ -160,7 +160,7 @@
       "blend_mode": "normal",
       "anchor": "bottom_center",
       "row_scale_factors": {
-        "row_1": 1.0,
+        "row_1": 1,
         "row_2": 0.5
       },
       "description": "Große Stehlampe (~165 cm, Row 1) und kleine Stehlampe (~70 cm, Row 2, Skalierungsfaktor 0.5 gegenüber Row 1) in 6 Zuständen: AUS, Warmweiß, Lila, Blau, Pink, Lila-Pink-Blau."
@@ -227,7 +227,40 @@
       "background": "magenta_#FF00FF",
       "blend_mode": "normal",
       "anchor": "bottom_center",
-      "description": "Zwei 4-Frame-Rotations-Loops: Deckenventilator mit Eichenblättern (Row 1) und kompakter Tisch-/Standventilator (Row 2)."
+      "description": "Zwei 4-Frame-Rotations-Loops: Deckenventilator mit Eichenblättern (Row 1) und kompakter Tisch-/Standventilator (Row 2).",
+      "id": "anim_fan_ceiling",
+      "layout": "row_groups",
+      "sequences": [
+        {
+          "id": "ceiling_fan",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Deckenventilator mit Eichenblättern"
+        },
+        {
+          "id": "table_fan",
+          "row": 2,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Tisch-/Standventilator"
+        }
+      ],
+      "integration_todo": [
+        "Per-row FPS is not specified in the source manifest or guide; fps remains null until an authoritative rate is supplied."
+      ]
     },
     {
       "index": 14,
@@ -243,7 +276,40 @@
       "background": "magenta_#FF00FF",
       "blend_mode": "normal",
       "anchor": "bottom_center",
-      "description": "Zwei 4-Frame-Loops: dampfende Teekanne mit Tasse auf Untersetzer (Row 1) und bodenlange halbtransparente Gardinenbahn in leichter Brise (Row 2)."
+      "description": "Zwei 4-Frame-Loops: dampfende Teekanne mit Tasse auf Untersetzer (Row 1) und bodenlange halbtransparente Gardinenbahn in leichter Brise (Row 2).",
+      "id": "anim_curtains_tea",
+      "layout": "row_groups",
+      "sequences": [
+        {
+          "id": "tea_steam",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Dampf-Loop von Teekanne und Tasse"
+        },
+        {
+          "id": "curtains",
+          "row": 2,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Gardinenbahn in leichter Brise"
+        }
+      ],
+      "integration_todo": [
+        "Per-row FPS is not specified in the source manifest or guide; fps remains null until an authoritative rate is supplied."
+      ]
     },
     {
       "index": 15,
@@ -259,7 +325,40 @@
       "background": "magenta_#FF00FF",
       "blend_mode": "normal",
       "anchor": "bottom_center",
-      "description": "Zwei 4-Frame-Loops: Zimmerpflanze im Luftzug (Row 1) und flackernde Kerzenflamme im Glas (Row 2)."
+      "description": "Zwei 4-Frame-Loops: Zimmerpflanze im Luftzug (Row 1) und flackernde Kerzenflamme im Glas (Row 2).",
+      "id": "anim_plant_clock",
+      "layout": "row_groups",
+      "sequences": [
+        {
+          "id": "plant_sway",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Zimmerpflanze im Luftzug"
+        },
+        {
+          "id": "candle_flame",
+          "row": 2,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Kerzenflamme im Glas"
+        }
+      ],
+      "integration_todo": [
+        "Per-row FPS is not specified in the source manifest or guide; fps remains null until an authoritative rate is supplied."
+      ]
     },
     {
       "index": 16,
@@ -275,7 +374,40 @@
       "background": "magenta_#FF00FF",
       "blend_mode": "normal",
       "anchor": "bottom_center",
-      "description": "Zwei 4-Frame-Seitenansichts-Loops für den Straßenaublick: vorbeifahrendes Stadt-Fahrzeug (Row 1) und vorbeispazierender Passant (Row 2)."
+      "description": "Zwei 4-Frame-Seitenansichts-Loops für den Straßenaublick: vorbeifahrendes Stadt-Fahrzeug (Row 1) und vorbeispazierender Passant (Row 2).",
+      "id": "anim_window_street",
+      "layout": "row_groups",
+      "sequences": [
+        {
+          "id": "street_vehicle",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "vorbeifahrendes Stadt-Fahrzeug"
+        },
+        {
+          "id": "pedestrian",
+          "row": 2,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "vorbeispazierender Passant"
+        }
+      ],
+      "integration_todo": [
+        "Per-row FPS is not specified in the source manifest or guide; fps remains null until an authoritative rate is supplied."
+      ]
     },
     {
       "index": 17,
@@ -387,7 +519,56 @@
       "background": "magenta_#FF00FF",
       "blend_mode": "normal",
       "anchor": "bottom_center",
-      "description": "Drei 5-Frame-Loops: Saugroboter-Patrouille (Row 1), Designer-Luftbefeuchter mit Dampf (Row 2) und Nacht-Zombie inklusive beider Hände an der Fensterkante (Row 3, ohne Blut/Gore)."
+      "description": "Drei 5-Frame-Loops: Saugroboter-Patrouille (Row 1), Designer-Luftbefeuchter mit Dampf (Row 2) und Nacht-Zombie inklusive beider Hände an der Fensterkante (Row 3, ohne Blut/Gore).",
+      "id": "robot_humidifier_zombie",
+      "layout": "row_groups",
+      "sequences": [
+        {
+          "id": "vacuum_robot",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "description": "Saugroboter-Patrouille"
+        },
+        {
+          "id": "humidifier",
+          "row": 2,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "description": "Designer-Luftbefeuchter mit Dampf"
+        },
+        {
+          "id": "zombie",
+          "row": 3,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "description": "Nacht-Zombie mit beiden Händen an der Fensterkante"
+        }
+      ],
+      "integration_todo": [
+        "Per-row FPS is not specified in the source manifest or guide; fps remains null until an authoritative rate is supplied."
+      ]
     },
     {
       "index": 24,
@@ -403,7 +584,70 @@
       "background": "magenta_#FF00FF",
       "blend_mode": "normal",
       "anchor": "bottom_center",
-      "description": "Vier 5-Frame-Loops: Akku-Ladebalken (Row 1), Smartphone mit Chat-Sprechblase & Vibration (Row 2), Tablet-Benachrichtigung (Row 3) und Wireless-Charging-Ring (Row 4)."
+      "description": "Vier 5-Frame-Loops: Akku-Ladebalken (Row 1), Smartphone mit Chat-Sprechblase & Vibration (Row 2), Tablet-Benachrichtigung (Row 3) und Wireless-Charging-Ring (Row 4).",
+      "id": "battery_phone_notif",
+      "layout": "row_groups",
+      "sequences": [
+        {
+          "id": "battery_charge",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "description": "Akku-Ladebalken"
+        },
+        {
+          "id": "phone_notification",
+          "row": 2,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "description": "Smartphone-Chat und Vibration"
+        },
+        {
+          "id": "tablet_alert",
+          "row": 3,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "description": "Tablet-Benachrichtigung"
+        },
+        {
+          "id": "wireless_charger",
+          "row": 4,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "description": "Wireless-Charging-Ring"
+        }
+      ],
+      "integration_todo": [
+        "Per-row FPS is not specified in the source manifest or guide; fps remains null until an authoritative rate is supplied."
+      ]
     },
     {
       "index": 25,
@@ -419,7 +663,53 @@
       "background": "magenta_#FF00FF",
       "blend_mode": "normal",
       "anchor": "bottom_center",
-      "description": "Drei 4-Frame-TV-Loops: Meereswellen (Row 1), Spätnacht-Erotikfilm mit sichtbarem Pärchen (Row 2) und mürrisches Kastenbrot vor Raufasertapete (Row 3)."
+      "description": "Drei 4-Frame-TV-Loops: Meereswellen (Row 1), Spätnacht-Erotikfilm mit sichtbarem Pärchen (Row 2) und mürrisches Kastenbrot vor Raufasertapete (Row 3).",
+      "id": "tv_content_loops",
+      "layout": "row_groups",
+      "sequences": [
+        {
+          "id": "waves",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Meereswellen"
+        },
+        {
+          "id": "late_night_film",
+          "row": 2,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Spätnacht-TV-Film"
+        },
+        {
+          "id": "bread",
+          "row": 3,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "mürrisches Kastenbrot"
+        }
+      ],
+      "integration_todo": [
+        "Per-row FPS is not specified in the source manifest or guide; fps remains null until an authoritative rate is supplied."
+      ]
     },
     {
       "index": 26,
@@ -451,7 +741,53 @@
       "background": "magenta_#FF00FF",
       "blend_mode": "normal",
       "anchor": "bottom_center",
-      "description": "Drei 4-Frame-TV-Loops: Fußball-Liveübertragung (Row 1), Retro-Sci-Fi-Weltraumschlacht (Row 2) und Kochshow (Row 3)."
+      "description": "Drei 4-Frame-TV-Loops: Fußball-Liveübertragung (Row 1), Retro-Sci-Fi-Weltraumschlacht (Row 2) und Kochshow (Row 3).",
+      "id": "tv_content_loops_b",
+      "layout": "row_groups",
+      "sequences": [
+        {
+          "id": "football",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Fußball-Liveübertragung"
+        },
+        {
+          "id": "sci_fi_battle",
+          "row": 2,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Retro-Sci-Fi-Weltraumschlacht"
+        },
+        {
+          "id": "cooking_show",
+          "row": 3,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Kochshow"
+        }
+      ],
+      "integration_todo": [
+        "Per-row FPS is not specified in the source manifest or guide; fps remains null until an authoritative rate is supplied."
+      ]
     },
     {
       "index": 28,
@@ -467,7 +803,53 @@
       "background": "magenta_#FF00FF",
       "blend_mode": "normal",
       "anchor": "bottom_center",
-      "description": "Drei 4-Frame-TV-Loops: knisterndes Kaminfeuer (Row 1), Gewächshaus-/Botanik-Doku mit Schmetterling (Row 2) und Retro-UFO mit Kuh (Row 3)."
+      "description": "Drei 4-Frame-TV-Loops: knisterndes Kaminfeuer (Row 1), Gewächshaus-/Botanik-Doku mit Schmetterling (Row 2) und Retro-UFO mit Kuh (Row 3).",
+      "id": "tv_content_loops_c",
+      "layout": "row_groups",
+      "sequences": [
+        {
+          "id": "fireplace",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "knisterndes Kaminfeuer"
+        },
+        {
+          "id": "botanical_documentary",
+          "row": 2,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Gewächshaus-/Botanik-Dokumentation"
+        },
+        {
+          "id": "ufo_cow",
+          "row": 3,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Retro-UFO mit Kuh"
+        }
+      ],
+      "integration_todo": [
+        "Per-row FPS is not specified in the source manifest or guide; fps remains null until an authoritative rate is supplied."
+      ]
     },
     {
       "index": 29,
@@ -483,7 +865,53 @@
       "background": "magenta_#FF00FF",
       "blend_mode": "normal",
       "anchor": "bottom_center",
-      "description": "Drei 4-Frame-TV-Loops: Wetterbericht über Europa ohne Text (Row 1), Synthwave-/Equalizer-Musikkanal (Row 2) und 16-Bit-Platformer-Game (Row 3)."
+      "description": "Drei 4-Frame-TV-Loops: Wetterbericht über Europa ohne Text (Row 1), Synthwave-/Equalizer-Musikkanal (Row 2) und 16-Bit-Platformer-Game (Row 3).",
+      "id": "tv_content_loops_d",
+      "layout": "row_groups",
+      "sequences": [
+        {
+          "id": "weather_report",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Wetterbericht über Europa"
+        },
+        {
+          "id": "synthwave_channel",
+          "row": 2,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Synthwave-/Equalizer-Kanal"
+        },
+        {
+          "id": "platform_game",
+          "row": 3,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "16-Bit-Platformer-Spiel"
+        }
+      ],
+      "integration_todo": [
+        "Per-row FPS is not specified in the source manifest or guide; fps remains null until an authoritative rate is supplied."
+      ]
     },
     {
       "index": 30,
@@ -499,7 +927,42 @@
       "background": "magenta_#FF00FF",
       "blend_mode": "normal",
       "anchor": "bottom_center",
-      "description": "Moderner AI-Haushaltsroboter (5x2): Gehzyklus nach rechts (Row 1) und Frontal-Idle mit freundlichem Winken (Row 2)."
+      "description": "Moderner AI-Haushaltsroboter (5x2): Gehzyklus nach rechts (Row 1) und Frontal-Idle mit freundlichem Winken (Row 2).",
+      "id": "ai_robot_actions_a",
+      "layout": "row_groups",
+      "sequences": [
+        {
+          "id": "robot_walk",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "description": "Gehzyklus nach rechts"
+        },
+        {
+          "id": "robot_idle_wave",
+          "row": 2,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "description": "Frontal-Idle mit freundlichem Winken"
+        }
+      ],
+      "integration_todo": [
+        "Per-row FPS is not specified in the source manifest or guide; fps remains null until an authoritative rate is supplied."
+      ]
     },
     {
       "index": 31,
@@ -515,7 +978,42 @@
       "background": "magenta_#FF00FF",
       "blend_mode": "normal",
       "anchor": "bottom_center",
-      "description": "Derselbe AI-Haushaltsroboter (5x2): Staubwischen mit Wedel (Row 1) und Gießen mit Gießkanne (Row 2)."
+      "description": "Derselbe AI-Haushaltsroboter (5x2): Staubwischen mit Wedel (Row 1) und Gießen mit Gießkanne (Row 2).",
+      "id": "ai_robot_actions_b",
+      "layout": "row_groups",
+      "sequences": [
+        {
+          "id": "robot_dusting",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "description": "Staubwischen mit Wedel"
+        },
+        {
+          "id": "robot_watering",
+          "row": 2,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "description": "Gießen mit Gießkanne"
+        }
+      ],
+      "integration_todo": [
+        "Per-row FPS is not specified in the source manifest or guide; fps remains null until an authoritative rate is supplied."
+      ]
     },
     {
       "index": 32,
@@ -531,7 +1029,32 @@
       "background": "magenta_#FF00FF",
       "blend_mode": "normal",
       "anchor": "center",
-      "description": "12-Frame-16:9-TV-Boot-Animation (4x3) als Parodie auf Langdumm / Smartie TV mit buntem Smartie-Lichtring und Übergang zum Startbildschirm."
+      "description": "12-Frame-16:9-TV-Boot-Animation (4x3) als Parodie auf Langdumm / Smartie TV mit buntem Smartie-Lichtring und Übergang zum Startbildschirm.",
+      "id": "tv_boot_langdumm",
+      "layout": "single_sequence",
+      "sequences": [
+        {
+          "id": "tv_boot_langdumm",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "description": "12-Frame-16:9-TV-Boot-Animation (4x3) als Parodie auf Langdumm / Smartie TV mit buntem Smartie-Lichtring und Übergang zum Startbildschirm."
+        }
+      ]
     },
     {
       "index": 33,
@@ -547,7 +1070,32 @@
       "background": "magenta_#FF00FF",
       "blend_mode": "normal",
       "anchor": "center",
-      "description": "12-Frame-16:9-TV-Sequenz (4x3) mit Tagesschau-Stil-Nachrichtensprecher (echtes 16:9-Breitbildformat, ohne Text)."
+      "description": "12-Frame-16:9-TV-Sequenz (4x3) mit Tagesschau-Stil-Nachrichtensprecher (echtes 16:9-Breitbildformat, ohne Text).",
+      "id": "tv_news_weather",
+      "layout": "single_sequence",
+      "sequences": [
+        {
+          "id": "tv_news_weather",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "description": "12-Frame-16:9-TV-Sequenz (4x3) mit Tagesschau-Stil-Nachrichtensprecher (echtes 16:9-Breitbildformat, ohne Text)."
+        }
+      ]
     },
     {
       "index": 34,
@@ -563,7 +1111,32 @@
       "background": "magenta_#FF00FF",
       "blend_mode": "normal",
       "anchor": "center",
-      "description": "12-Frame-16:9-TV-Sequenz (4x3) mit knisterndem Kaminfeuer und aufsteigenden Funken (16:9-Zellen)."
+      "description": "12-Frame-16:9-TV-Sequenz (4x3) mit knisterndem Kaminfeuer und aufsteigenden Funken (16:9-Zellen).",
+      "id": "tv_fireplace_caribbean",
+      "layout": "single_sequence",
+      "sequences": [
+        {
+          "id": "tv_fireplace_caribbean",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "description": "12-Frame-16:9-TV-Sequenz (4x3) mit knisterndem Kaminfeuer und aufsteigenden Funken (16:9-Zellen)."
+        }
+      ]
     },
     {
       "index": 35,
@@ -579,7 +1152,36 @@
       "background": "magenta_#FF00FF",
       "blend_mode": "normal",
       "anchor": "center",
-      "description": "12-Frame-16:9-TV-Sequenz (4x3) mit Karibik-Unterwasserwelt, Korallen, Luftblasen und tropischen Fischen (16:9-Zellen) sowie Ergänzung der 12-Frame-The-Ring-Jump-Scare-Sequenz aus dem 16:9-TV."
+      "description": "12-Frame-16:9-TV-Sequenz (4x3) mit Karibik-Unterwasserwelt, Korallen, Luftblasen und tropischen Fischen (16:9-Zellen) sowie Ergänzung der 12-Frame-The-Ring-Jump-Scare-Sequenz aus dem 16:9-TV.",
+      "id": "tv_ring_jumpscare",
+      "layout": "single_sequence",
+      "sequences": [
+        {
+          "id": "tv_ring_jumpscare",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "description": "12-Frame-16:9-TV-Sequenz (4x3) mit Karibik-Unterwasserwelt, Korallen, Luftblasen und tropischen Fischen (16:9-Zellen) sowie Ergänzung der 12-Frame-The-Ring-Jump-Scare-Sequenz aus dem 16:9-TV."
+        }
+      ],
+      "integration_todo": [
+        "Description references both a Caribbean underwater loop and a separate 12-frame The-Ring jump-scare sequence, but frame_count is 12. Verify whether the second sequence is a separate source before splitting; no second sequence was invented."
+      ]
     }
-  ]
+  ],
+  "schema_version": 2
 }

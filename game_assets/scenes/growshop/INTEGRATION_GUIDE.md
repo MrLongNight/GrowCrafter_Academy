@@ -55,3 +55,380 @@ Diese Übersicht umfasst **ausschließlich** die nachträglich erstellten Korrek
   - **Lens-Flare (Nr. 32):** Über das Basis-Glow-Overlay (`tent_magenta_glow`) sanft ein- und ausblenden (`tent_magenta_flare_a` ↔ `tent_magenta_flare_b`, Opacity-Tween `0.25–0.65`) für einen lebendigen Lichtreflex beim offenen Demo-Zelt.
   - **Regen & Schnee (Nr. 33 & Nr. 35):** Zyklischer Crossfade zwischen Basis + `b` + `c` (Regen, ca. `4 FPS`) bzw. `window_snow_a` ↔ `window_snow_b` (Schnee, ca. `3 FPS`).
   - **Sonnenstrahlen (Nr. 34):** Langsamer, subtiler Opacity-Wechsel zwischen Basis, `window_sunbeams_b` und `window_sunbeams_c` (z. B. je nach Tageszeit oder langsamer Wolken-Simulation).
+
+## Maschinenlesbare Integrationsdirektiven (Schema v2)
+
+Die Prosa oben bleibt Dokumentation. Ausschließlich dieser gekennzeichnete JSON-Block liefert ergänzende maschinenlesbare Integrationswerte.
+
+```growcrafter-directives
+{
+  "scene": "growshop",
+  "directives": [
+    {
+      "asset": "shopkeeper_idle_loop",
+      "layout": "single_sequence",
+      "sequences": [
+        {
+          "id": "shopkeeper_idle_loop",
+          "row": 1,
+          "fps": 4,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "asset": "shopkeeper_talk_loop",
+      "layout": "single_sequence",
+      "sequences": [
+        {
+          "id": "shopkeeper_talk_loop",
+          "row": 1,
+          "fps": 6,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "asset": "customer_hoodie_browse_loop",
+      "layout": "single_sequence",
+      "sequences": [
+        {
+          "id": "customer_hoodie_browse_loop",
+          "row": 1,
+          "fps": 3,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "asset": "customer_tote_browse_loop",
+      "layout": "single_sequence",
+      "sequences": [
+        {
+          "id": "customer_tote_browse_loop",
+          "row": 1,
+          "fps": 3,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "asset": "shopkeeper_wave_loop",
+      "layout": "single_sequence",
+      "sequences": [
+        {
+          "id": "shopkeeper_wave_loop",
+          "row": 1,
+          "fps": 6,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "asset": "shopkeeper_clipboard_loop",
+      "layout": "single_sequence",
+      "sequences": [
+        {
+          "id": "shopkeeper_clipboard_loop",
+          "row": 1,
+          "fps": 4,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "asset": "shopkeeper_upper_idle_loop",
+      "layout": "single_sequence",
+      "sequences": [
+        {
+          "id": "shopkeeper_upper_idle_loop",
+          "row": 1,
+          "fps": 4,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "asset": "shopkeeper_upper_talk_loop",
+      "layout": "single_sequence",
+      "sequences": [
+        {
+          "id": "shopkeeper_upper_talk_loop",
+          "row": 1,
+          "fps": 6,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "asset": "shopkeeper_upper_explain_loop",
+      "layout": "single_sequence",
+      "sequences": [
+        {
+          "id": "shopkeeper_upper_explain_loop",
+          "row": 1,
+          "fps": 6,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "asset": "shopkeeper_upper_react_loop",
+      "layout": "single_sequence",
+      "sequences": [
+        {
+          "id": "shopkeeper_upper_react_loop",
+          "row": 1,
+          "fps": 6,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "asset": "animated_props_4x4",
+      "layout": "row_groups",
+      "sequences": [
+        {
+          "id": "dwc_bucket",
+          "row": 1,
+          "fps": 6,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Row 1 [f01–f04]: Transparenter Hydro-DWC-Demo-Eimer (nahtloser Luftblasen- & Wellen-Loop)"
+        },
+        {
+          "id": "clip_fan",
+          "row": 2,
+          "fps": 6,
+          "playback": "ping_pong",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            3,
+            2
+          ],
+          "description": "Row 2 [f05–f08]: Schwenkender Clip-Ventilator (Kopf schwenkt links→mitte→rechts + drehende Rotorblätter)"
+        },
+        {
+          "id": "climate_controller",
+          "row": 3,
+          "fps": null,
+          "fps_range": [
+            2,
+            4
+          ],
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Row 3 [f09–f12]: Moderner Smart-Klima-Controller (pulsierende Status-LED + wechselnde Balkenanzeige)"
+        },
+        {
+          "id": "humidifier",
+          "row": 4,
+          "fps": null,
+          "fps_range": [
+            5,
+            6
+          ],
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Row 4 [f13–f16]: Kompakter Ultraschall-Luftbefeuchter (aufsteigender, sich auflösender Dampf-Loop)"
+        }
+      ]
+    },
+    {
+      "asset": "door_security_4x3",
+      "layout": "row_groups",
+      "sequences": [
+        {
+          "id": "glass_door",
+          "row": 1,
+          "fps": null,
+          "fps_range": [
+            6,
+            8
+          ],
+          "playback": "once",
+          "trigger": "on_enter",
+          "reverse_playback": "once_reverse",
+          "reverse_trigger": "on_close",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Row 1 [f01–f04]: Mattschwarz gerahmte Glastür (ohne Glocke) öffnet nach innen (geschlossen → angelehnt → halboffen → weit offen)"
+        },
+        {
+          "id": "security_camera",
+          "row": 2,
+          "fps": null,
+          "fps_range": [
+            2,
+            3
+          ],
+          "playback": "ping_pong",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Row 2 [f05–f08]: Indoor-Überwachungskamera an Wandhalterung (Schwenk links → halblinks → frontal → rechts mit roter LED)"
+        },
+        {
+          "id": "person_detector",
+          "row": 3,
+          "fps": 6,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Row 3 [f09–f12]: Horizontales Türrahmen-Personenerkennungsgerät (rote LED Standby → aktiv → roter Erkennungskegel nach unten → Puls)"
+        }
+      ]
+    },
+    {
+      "asset": "growshop_equipment_action_loops",
+      "layout": "row_groups",
+      "sequences": [
+        {
+          "id": "clip_fan",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Clip-Ventilator"
+        },
+        {
+          "id": "climate_controller",
+          "row": 2,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Klima-Controller"
+        },
+        {
+          "id": "sprayer",
+          "row": 3,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Sprühgerät"
+        }
+      ]
+    }
+  ]
+}
+```
