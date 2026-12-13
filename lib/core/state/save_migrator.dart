@@ -292,12 +292,16 @@ Map<String, Object?> _migrateV6ToV7(Map<String, Object?> source) {
 
 Map<String, Object?> _migrateV7ToV8(Map<String, Object?> source) {
   final result = Map<String, Object?>.from(source);
-  final inventory = source['inventory'];
-  if (inventory is! List) {
-    throw const FormatException('Invalid inventory array in schema v7 save.');
+  if (!source.containsKey('inventory')) {
+    result['inventory'] = <Object?>[];
+  } else {
+    final inventory = source['inventory'];
+    if (inventory is! List) {
+      throw const FormatException('Invalid inventory array in schema v7 save.');
+    }
+    // Preserve all legacy records; v8 defines the itemId/quantity contract.
+    result['inventory'] = List<Object?>.from(inventory);
   }
-  // Preserve all legacy records; v8 defines the itemId/quantity contract.
-  result['inventory'] = List<Object?>.from(inventory);
   result['schemaVersion'] = 8;
   return result;
 }

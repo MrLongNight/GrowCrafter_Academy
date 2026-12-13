@@ -62,7 +62,7 @@ validates it before saving.
 - **v4 → v5:** Adds `substrateType` to each plant record. Existing saves default to `light`; new plants may persist `preFertilized`. Unknown plant fields remain preserved.
 - **v5 → v6:** Adds `slotIndex` and `careStats.stageStartedAtSeconds` to each plant record. The first three legacy plants receive their stable list index as their slot; any excess legacy records remain unassigned (null) instead of receiving an invalid slot. All migrated plants use their saved age as the start of the current phase; new plants persist the explicitly selected slot and start the first phase at zero.
 - **v6 → v7:** Adds `wallet.ledger: []` to legacy wallets without changing their coin balance. Existing unknown wallet fields are preserved; the initial starting balance is not represented as an income transaction.
-- **v7 → v8:** Preserves existing inventory records and defines the inventory entry contract for new purchases.
+- **v7 → v8:** Initializes a missing inventory as an empty list, preserves existing records and defines the inventory entry contract for new purchases.
 - Frozen v1, v2, v3, v4, v5 and v6 examples are stored in `test/fixtures/save/` and covered by migration tests.
 
 ## Immutability
