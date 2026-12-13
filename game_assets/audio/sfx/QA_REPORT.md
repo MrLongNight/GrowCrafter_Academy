@@ -1,7 +1,7 @@
 # Audio QA Report
 
 
-- FAIL door_close_001__oneshot_NEW.ogg: Clipping-/Peak-Grenze überschritten (0.00 dBFS)
+- FAIL door_close_001__oneshot_NEW.ogg: Clipping-/Peak-Grenze überschritten (-0.00 dBFS)
 - FAIL door_close_002__oneshot_NEW.ogg: Clipping-/Peak-Grenze überschritten (0.00 dBFS)
 - FAIL door_close_003__oneshot_NEW.ogg: Clipping-/Peak-Grenze überschritten (0.00 dBFS)
 - FAIL door_close_004__oneshot_NEW.ogg: Clipping-/Peak-Grenze überschritten (0.00 dBFS)
