@@ -97,7 +97,7 @@ def _make_unmapped_review(root: Path, qa_dir: Path) -> int:
     inbox = root / "_inbox_unmapped"
     if not inbox.exists():
         return 0
-    files = sorted(p for p in inbox.rglob("*") if p.is_file())
+    files = sorted(p for p in inbox.rglob("*") if p.is_file() and p.name != "UNMAPPED_REPORT.md")
     image_files = [p for p in files if p.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"}]
     if not files:
         return 0

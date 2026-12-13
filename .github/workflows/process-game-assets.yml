@@ -38,12 +38,13 @@ permissions:
   contents: write
 
 concurrency:
-  group: growcrafter-game-assets-pipeline-main
+  group: growcrafter-game-assets-pipeline-main-v2
   cancel-in-progress: false
 
 jobs:
   process-assets:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout main
         uses: actions/checkout@v4
@@ -59,10 +60,20 @@ jobs:
       - name: Install Python dependencies (Pillow, gdown & Drive API auth)
         run: python -m pip install --disable-pip-version-check Pillow gdown requests google-auth
 
-      - name: Install ffmpeg
+      - name: Ensure ffmpeg and optional rclone are available
+        shell: bash
+        env:
+          RCLONE_CONFIG_B64: ${{ secrets.RCLONE_CONFIG_B64 }}
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg rclone
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 update -qq
+            sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 install -y -qq ffmpeg
+          fi
+          if [[ -n "$RCLONE_CONFIG_B64" ]] && ! command -v rclone >/dev/null 2>&1; then
+            sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 install -y -qq rclone
+          fi
+          ffmpeg -version | head -n 1
 
       - name: Run asset pipeline unit tests
         run: python -m unittest discover -s tool/assets -p 'test_*.py' -v
