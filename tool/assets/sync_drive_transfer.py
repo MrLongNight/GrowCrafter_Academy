@@ -145,14 +145,28 @@ def merge_transfer_mapping_data(repository_data: dict[str, Any] | None,
 
 
 def _manifest(download_dir: Path, repository_mapping: Path | None = None) -> tuple[dict[str, str], str]:
-    """Read repository entries first and reject conflicting later transfer declarations."""
+    """Build SHA-256-first source mappings; omit ambiguous basename fallbacks."""
     mapping: dict[str, str] = {}
-    seen: dict[str, dict[str, Any]] = {}
+    name_targets: dict[str, set[str]] = {}
+    original_names: dict[str, str] = {}
     batch = "drive-transfer"
     candidates: list[Path] = []
     if repository_mapping and repository_mapping.is_file():
         candidates.append(repository_mapping)
     candidates.extend(sorted(download_dir.rglob("*.json")))
+
+    def add(source_name: str, target: str, digest: str | None = None) -> None:
+        name = Path(source_name.replace("\\", "/")).name
+        name_key = name.casefold()
+        name_targets.setdefault(name_key, set()).add(target)
+        original_names.setdefault(name_key, name)
+        if isinstance(digest, str) and re.fullmatch(r"[a-fA-F0-9]{64}", digest):
+            digest_key = f"sha256:{digest.lower()}"
+            previous = mapping.get(digest_key)
+            if previous is not None and previous != target:
+                raise ValueError(f"SHA-256 mapping collision for {source_name}: {previous} vs {target}")
+            mapping[digest_key] = target
+
     for file in candidates:
         lower_name = file.name.lower()
         if lower_name != "transfer_mapping.json" and not ("manifest" in lower_name or lower_name == "index.json"):
@@ -165,26 +179,14 @@ def _manifest(download_dir: Path, repository_mapping: Path | None = None) -> tup
             continue
         batch = str(data.get("batch_name") or data.get("batch") or data.get("id") or batch)
         for item in _mapping_entries(data, file.name):
-            source = item["source_filename"]
-            target = item["repo_target_path"]
-            key = _source_key(source)
-            if key in seen:
-                previous = seen[key]
-                for field in ("repo_target_path", "sequence_layout"):
-                    left, right = previous.get(field), item.get(field)
-                    if left is not None and right is not None and left != right:
-                        raise ValueError(
-                            f"Mapping conflict for {source}: {field} "
-                            f"repository/earlier={left!r}, drive/later={right!r}"
-                        )
-                continue
-            seen[key] = item
-            mapping[Path(source.replace("\\", "/")).name] = target
+            add(item["source_filename"], item["repo_target_path"], item.get("sha256"))
+
         entries = data.get("assets", [])
         if isinstance(entries, list) and entries:
             indexed = [
                 item for item in entries
-                if isinstance(item, dict) and isinstance(item.get("index"), int)
+                if isinstance(item, dict)
+                and isinstance(item.get("index"), int)
                 and isinstance(item.get("repo_target_path"), str)
             ]
             indices = sorted(item["index"] for item in indexed)
@@ -201,31 +203,14 @@ def _manifest(download_dir: Path, repository_mapping: Path | None = None) -> tup
                 if len(numeric_images) == len(indexed):
                     for item in indexed:
                         source_file = numeric_images[item["index"] - 1]
-                        source_name = source_file.name
-                        target = item["repo_target_path"]
-                        key = _source_key(source_name)
-                        if key in seen and seen[key].get("repo_target_path") != target:
-                            raise ValueError(f"Mapping conflict for indexed source {source_name}")
-                        if key not in seen:
-                            seen[key] = {"source_filename": source_name, "repo_target_path": target}
-                            mapping[source_name] = target
+                        add(source_file.name, item["repo_target_path"], _sha(source_file))
+
+    for name_key, targets in name_targets.items():
+        if len(targets) == 1:
+            mapping[original_names[name_key]] = next(iter(targets))
+
     return mapping, _slug(batch)
 
-
-def _merge_repository_mapping(repository_path: Path, drive_path: Path, source_dir: Path) -> bool:
-    """Persist only additive Drive mappings; never replace the repository mapping."""
-    try:
-        repository_data = json.loads(repository_path.read_text(encoding="utf-8")) if repository_path.is_file() else {"items": []}
-        drive_data = json.loads(drive_path.read_text(encoding="utf-8"))
-    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
-        raise ValueError(f"Cannot read transfer mapping: {exc}") from exc
-    merged = merge_transfer_mapping_data(repository_data, drive_data, source_dir)
-    serialized = json.dumps(merged, ensure_ascii=False, indent=2) + "\n"
-    if repository_path.is_file() and repository_path.read_text(encoding="utf-8") == serialized:
-        return False
-    repository_path.parent.mkdir(parents=True, exist_ok=True)
-    repository_path.write_text(serialized, encoding="utf-8")
-    return True
 
 
 def _sha(path: Path) -> str:
