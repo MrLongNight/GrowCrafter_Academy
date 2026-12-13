@@ -18,6 +18,7 @@ Source folder: scenes/growshop/l2_dynamic
 - QA growshop_counter_props__grid4x3__s_NEW.jpg: 12 output(s)
 - QA growshop_drinks__grid5x4__xs_NEW.jpg: 20 output(s)
 - QA growshop_equipment_action_loops__loop4x3__s_NEW.jpg: 12 output(s)
+- QA growshop_equipment_catalog__grid3x3__s_NEW.jpg: 9 output(s)
 - FAIL growshop_equipment_catalog__grid4x4__s_NEW.jpg: 16 output(s)
   - growshop_equipment_catalog_01_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
   - growshop_equipment_catalog_02_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)

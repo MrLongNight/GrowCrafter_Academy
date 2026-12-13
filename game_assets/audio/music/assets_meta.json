@@ -11,7 +11,7 @@
       "mean_dbfs": -17.1,
       "loop_boundary_checked": true,
       "peak_headroom_correction_db": -0.8,
-      "sha256": "d52b5eeed40fb0fd5ddcc612513945b5cb9ea79b69665015a7c86690b2ea22ff",
+      "sha256": "dc010c3ac14c5f0789db68ac9f35469143922ab9878926074da983b43fed73b7",
       "status": "QA"
     },
     {
@@ -25,7 +25,7 @@
       "mean_dbfs": -17.0,
       "loop_boundary_checked": true,
       "peak_headroom_correction_db": -0.9,
-      "sha256": "5b8ae9bffa0b6d9a4aacb7c001bd19e6f3d485ef8d239b8af3d688ef42ac92ea",
+      "sha256": "e4b9ab92153df381142f34d262504a78c74149db2ca16117d8b89cf900c05ddf",
       "status": "QA"
     },
     {
@@ -39,7 +39,7 @@
       "mean_dbfs": -17.6,
       "loop_boundary_checked": true,
       "peak_headroom_correction_db": -0.8,
-      "sha256": "49fb4855ec8fa842feae1cda8eb21aa84a0bd2a529404d7df2097f3169f68102",
+      "sha256": "25a20b0d4c3dea1a782ed88791b5723ebb008b1a8b19b6cb73ac79dafa0b4f61",
       "status": "QA"
     },
     {
@@ -53,7 +53,7 @@
       "mean_dbfs": -17.2,
       "loop_boundary_checked": true,
       "peak_headroom_correction_db": -0.8,
-      "sha256": "228c2bc4ab5cf053718314ce5c4cb1f0d312d3b527812d05d6283e83fcd8098a",
+      "sha256": "8b918648da032f8117a6fe6d9ca1bfcdc016b8b8b4b15fb80bed3a75ac2b1a5f",
       "status": "QA"
     },
     {
@@ -67,7 +67,7 @@
       "mean_dbfs": -17.3,
       "loop_boundary_checked": true,
       "peak_headroom_correction_db": -1.0,
-      "sha256": "8664642af0c1cfc574f973833e5d6f5d5eddb0a927b5979189b2848052b41b34",
+      "sha256": "6cc59461399ec7bf642286f0c2f366a9940a49cf552ecd3cbb9941d798c61f4c",
       "status": "QA"
     }
   ]
