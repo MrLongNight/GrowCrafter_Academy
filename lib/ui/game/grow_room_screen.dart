@@ -46,7 +46,9 @@ class GrowRoomScreen extends ConsumerWidget {
                       ),
                       const Spacer(),
                       Text(
-                        localizations.grow_room_screen_plant_count(plants.length),
+                        localizations.grow_room_screen_plant_count(
+                          plants.length,
+                        ),
                         style: const TextStyle(
                           color: Colors.white,
                           fontWeight: FontWeight.w600,
