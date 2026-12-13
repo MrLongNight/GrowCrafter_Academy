@@ -10,7 +10,24 @@
       "frames": 1,
       "sha256": "fdf7e7eff2949fdd8a3a7ea248da5ae38416271f6802ff1aba5143923588138b",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l4_fx_light",
+        "mode": "full",
+        "size_class": "raw",
+        "columns": 1,
+        "rows": 1,
+        "frame_count": 1,
+        "background": "black_#000000",
+        "blend_mode": "screen",
+        "anchor": "top_left",
+        "change_type": "special_variant",
+        "replaces_or_extends": "extends_31",
+        "cells_or_frames": {
+          "fps": 2,
+          "description": "Disco-Mode Phase A: Drei Deckenlampen-Lichtkegel in Cyan, Orange und Magenta exakt an den Lampenpositionen aus Bild 1"
+        }
+      }
     },
     {
       "file": "lights_ceiling_disco_b_full_QA.webp",
@@ -22,7 +39,24 @@
       "frames": 1,
       "sha256": "4789a00ecf5364984f6f519e00381f6d6acd672f98d5e4915b7158a6f01ccd20",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l4_fx_light",
+        "mode": "full",
+        "size_class": "raw",
+        "columns": 1,
+        "rows": 1,
+        "frame_count": 1,
+        "background": "black_#000000",
+        "blend_mode": "screen",
+        "anchor": "top_left",
+        "change_type": "special_variant",
+        "replaces_or_extends": "extends_31",
+        "cells_or_frames": {
+          "fps": 2,
+          "description": "Disco-Mode Phase B: Drei Deckenlampen-Lichtkegel in Smaragdgrün, Violett und Cyan mit feinen farbigen Bokeh-Punkten"
+        }
+      }
     },
     {
       "file": "lights_ceiling_white_full_QA.webp",
@@ -46,7 +80,24 @@
       "frames": 1,
       "sha256": "6da7d2ff45f774ddf5b2cb9ec4cfbc179c2c0597874e254f4f4099fe19300181",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l4_fx_light",
+        "mode": "full",
+        "size_class": "raw",
+        "columns": 1,
+        "rows": 1,
+        "frame_count": 1,
+        "background": "black_#000000",
+        "blend_mode": "screen",
+        "anchor": "top_left",
+        "change_type": "special_variant",
+        "replaces_or_extends": "extends_32",
+        "cells_or_frames": {
+          "fps": 2,
+          "description": "Lens-Flare Variante A: Anamorpher pink-magentafarbener Lichtstreifen mit hellem Kern und 2 Bokeh-Ringen aus der linken Bodenecke"
+        }
+      }
     },
     {
       "file": "tent_magenta_flare_b_full_QA.webp",
@@ -58,7 +109,24 @@
       "frames": 1,
       "sha256": "270c6f0cb61cf917bab8ea0417dfcec409faaa73fa4fc9e5246d761f2121d419",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l4_fx_light",
+        "mode": "full",
+        "size_class": "raw",
+        "columns": 1,
+        "rows": 1,
+        "frame_count": 1,
+        "background": "black_#000000",
+        "blend_mode": "screen",
+        "anchor": "top_left",
+        "change_type": "special_variant",
+        "replaces_or_extends": "extends_32",
+        "cells_or_frames": {
+          "fps": 2,
+          "description": "Lens-Flare Variante B: 6-Strahlen-Sternflare in Pink-Magenta mit Halo-Ring und diagonalen Bokeh-Kreisen aus der linken Bodenecke"
+        }
+      }
     },
     {
       "file": "tent_magenta_glow_full_QA.webp",
@@ -94,7 +162,24 @@
       "frames": 1,
       "sha256": "2076a2905813c999818850eb7c585c7cd6187cc8e47557dd58c9eda860d4f030",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l4_fx_light",
+        "mode": "full",
+        "size_class": "raw",
+        "columns": 1,
+        "rows": 1,
+        "frame_count": 1,
+        "background": "black_#000000",
+        "blend_mode": "screen",
+        "anchor": "top_left",
+        "change_type": "animation_variant",
+        "replaces_or_extends": "extends_33",
+        "cells_or_frames": {
+          "fps": 4,
+          "description": "Regen-Loop Frame 2 (f2): Versetzte schräge Regentropfen-Schlieren & Rinnsale exakt auf den rechten Schaufenster-Glasflächen"
+        }
+      }
     },
     {
       "file": "window_rain_streaks_c_full_QA.webp",
@@ -106,7 +191,24 @@
       "frames": 1,
       "sha256": "6068da8cf40dc110bc63a73d070cf5ac2513392d1f6a6597073b0b593d1d1e94",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l4_fx_light",
+        "mode": "full",
+        "size_class": "raw",
+        "columns": 1,
+        "rows": 1,
+        "frame_count": 1,
+        "background": "black_#000000",
+        "blend_mode": "screen",
+        "anchor": "top_left",
+        "change_type": "animation_variant",
+        "replaces_or_extends": "extends_33",
+        "cells_or_frames": {
+          "fps": 4,
+          "description": "Regen-Loop Frame 3 (f3): Dritte versetzte Phase feiner Regentropfen-Schlieren exakt auf den rechten Schaufenster-Glasflächen"
+        }
+      }
     },
     {
       "file": "window_snow_a_full_QA.webp",
@@ -118,7 +220,24 @@
       "frames": 1,
       "sha256": "cce473b9ba7488ba3a892aeda9a1b5d3e417610243b970b2c718d2fdafe38857",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l4_fx_light",
+        "mode": "full",
+        "size_class": "raw",
+        "columns": 1,
+        "rows": 1,
+        "frame_count": 1,
+        "background": "black_#000000",
+        "blend_mode": "screen",
+        "anchor": "top_left",
+        "change_type": "new_addition",
+        "replaces_or_extends": "new_35",
+        "cells_or_frames": {
+          "fps": 3,
+          "description": "Schneefall Frame 1 (Basis): Sanft fallende weiße & eisblaue Schneeflocken/Kristalle exakt auf den rechten Schaufenster-Glasflächen"
+        }
+      }
     },
     {
       "file": "window_snow_b_full_QA.webp",
@@ -130,7 +249,24 @@
       "frames": 1,
       "sha256": "46768439793ebc0191503be0ff96d30816e4e70c428210cdfad7532517723834",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l4_fx_light",
+        "mode": "full",
+        "size_class": "raw",
+        "columns": 1,
+        "rows": 1,
+        "frame_count": 1,
+        "background": "black_#000000",
+        "blend_mode": "screen",
+        "anchor": "top_left",
+        "change_type": "animation_variant",
+        "replaces_or_extends": "new_35",
+        "cells_or_frames": {
+          "fps": 3,
+          "description": "Schneefall Frame 2 (Variation 1): Leicht schräg im Wind treibende Schneeflocken mit versetzten Positionen auf den rechten Glasflächen"
+        }
+      }
     },
     {
       "file": "window_sunbeams_full_QA.webp",
@@ -154,7 +290,24 @@
       "frames": 1,
       "sha256": "ccee96ad91c524aaa1ff28a6424b9f9760b87fc70e4e2ef4d622c21dfbefaa8f",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l4_fx_light",
+        "mode": "full",
+        "size_class": "raw",
+        "columns": 1,
+        "rows": 1,
+        "frame_count": 1,
+        "background": "black_#000000",
+        "blend_mode": "screen",
+        "anchor": "top_left",
+        "change_type": "animation_variant",
+        "replaces_or_extends": "extends_34",
+        "cells_or_frames": {
+          "fps": 2,
+          "description": "Sonnenstrahlen Variante B (f2): Kompakteres, steileres Bündel goldener Sonnenstrahlen aus dem oberen rechten Schaufenster"
+        }
+      }
     },
     {
       "file": "window_sunbeams_c_full_QA.webp",
@@ -166,7 +319,24 @@
       "frames": 1,
       "sha256": "dda608a0001e45befe2feee197056e377f3f92d355c3435b40eef5a98e96c7c2",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l4_fx_light",
+        "mode": "full",
+        "size_class": "raw",
+        "columns": 1,
+        "rows": 1,
+        "frame_count": 1,
+        "background": "black_#000000",
+        "blend_mode": "screen",
+        "anchor": "top_left",
+        "change_type": "animation_variant",
+        "replaces_or_extends": "extends_34",
+        "cells_or_frames": {
+          "fps": 2,
+          "description": "Sonnenstrahlen Variante C (f3): Drei schmale, kürzere goldene Lichtstrahlen mit feinen Staubpartikeln von rechts"
+        }
+      }
     }
   ]
 }

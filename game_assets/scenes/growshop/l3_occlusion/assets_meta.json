@@ -12,7 +12,28 @@
       "status": "QA",
       "reason": null,
       "loop_group": 1,
-      "loop_frame": 1
+      "loop_frame": 1,
+      "integration": {
+        "layer": "l3_occlusion",
+        "mode": "loop4x3",
+        "size_class": "xl",
+        "columns": 4,
+        "rows": 3,
+        "frame_count": 12,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "correction",
+        "replaces_or_extends": "replaces_30",
+        "cells_or_frames": {
+          "fps": 6,
+          "rows": [
+            "Row 1 [f01–f04]: Mattschwarz gerahmte Glastür (ohne Glocke) öffnet nach innen (geschlossen → angelehnt → halboffen → weit offen)",
+            "Row 2 [f05–f08]: Indoor-Überwachungskamera an Wandhalterung (Schwenk links → halblinks → frontal → rechts mit roter LED)",
+            "Row 3 [f09–f12]: Horizontales Türrahmen-Personenerkennungsgerät (rote LED Standby → aktiv → roter Erkennungskegel nach unten → Puls)"
+          ]
+        }
+      }
     },
     {
       "file": "door_security_trans_g01_f02_QA.webp",
@@ -26,7 +47,28 @@
       "status": "QA",
       "reason": null,
       "loop_group": 1,
-      "loop_frame": 2
+      "loop_frame": 2,
+      "integration": {
+        "layer": "l3_occlusion",
+        "mode": "loop4x3",
+        "size_class": "xl",
+        "columns": 4,
+        "rows": 3,
+        "frame_count": 12,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "correction",
+        "replaces_or_extends": "replaces_30",
+        "cells_or_frames": {
+          "fps": 6,
+          "rows": [
+            "Row 1 [f01–f04]: Mattschwarz gerahmte Glastür (ohne Glocke) öffnet nach innen (geschlossen → angelehnt → halboffen → weit offen)",
+            "Row 2 [f05–f08]: Indoor-Überwachungskamera an Wandhalterung (Schwenk links → halblinks → frontal → rechts mit roter LED)",
+            "Row 3 [f09–f12]: Horizontales Türrahmen-Personenerkennungsgerät (rote LED Standby → aktiv → roter Erkennungskegel nach unten → Puls)"
+          ]
+        }
+      }
     },
     {
       "file": "door_security_trans_g01_f03_QA.webp",
@@ -40,7 +82,28 @@
       "status": "QA",
       "reason": null,
       "loop_group": 1,
-      "loop_frame": 3
+      "loop_frame": 3,
+      "integration": {
+        "layer": "l3_occlusion",
+        "mode": "loop4x3",
+        "size_class": "xl",
+        "columns": 4,
+        "rows": 3,
+        "frame_count": 12,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "correction",
+        "replaces_or_extends": "replaces_30",
+        "cells_or_frames": {
+          "fps": 6,
+          "rows": [
+            "Row 1 [f01–f04]: Mattschwarz gerahmte Glastür (ohne Glocke) öffnet nach innen (geschlossen → angelehnt → halboffen → weit offen)",
+            "Row 2 [f05–f08]: Indoor-Überwachungskamera an Wandhalterung (Schwenk links → halblinks → frontal → rechts mit roter LED)",
+            "Row 3 [f09–f12]: Horizontales Türrahmen-Personenerkennungsgerät (rote LED Standby → aktiv → roter Erkennungskegel nach unten → Puls)"
+          ]
+        }
+      }
     },
     {
       "file": "door_security_trans_g01_f04_QA.webp",
@@ -54,7 +117,28 @@
       "status": "QA",
       "reason": null,
       "loop_group": 1,
-      "loop_frame": 4
+      "loop_frame": 4,
+      "integration": {
+        "layer": "l3_occlusion",
+        "mode": "loop4x3",
+        "size_class": "xl",
+        "columns": 4,
+        "rows": 3,
+        "frame_count": 12,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "correction",
+        "replaces_or_extends": "replaces_30",
+        "cells_or_frames": {
+          "fps": 6,
+          "rows": [
+            "Row 1 [f01–f04]: Mattschwarz gerahmte Glastür (ohne Glocke) öffnet nach innen (geschlossen → angelehnt → halboffen → weit offen)",
+            "Row 2 [f05–f08]: Indoor-Überwachungskamera an Wandhalterung (Schwenk links → halblinks → frontal → rechts mit roter LED)",
+            "Row 3 [f09–f12]: Horizontales Türrahmen-Personenerkennungsgerät (rote LED Standby → aktiv → roter Erkennungskegel nach unten → Puls)"
+          ]
+        }
+      }
     },
     {
       "file": "door_security_trans_g02_f01_FAIL.webp",
@@ -68,7 +152,28 @@
       "status": "FAIL",
       "reason": "Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)",
       "loop_group": 2,
-      "loop_frame": 1
+      "loop_frame": 1,
+      "integration": {
+        "layer": "l3_occlusion",
+        "mode": "loop4x3",
+        "size_class": "xl",
+        "columns": 4,
+        "rows": 3,
+        "frame_count": 12,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "correction",
+        "replaces_or_extends": "replaces_30",
+        "cells_or_frames": {
+          "fps": 6,
+          "rows": [
+            "Row 1 [f01–f04]: Mattschwarz gerahmte Glastür (ohne Glocke) öffnet nach innen (geschlossen → angelehnt → halboffen → weit offen)",
+            "Row 2 [f05–f08]: Indoor-Überwachungskamera an Wandhalterung (Schwenk links → halblinks → frontal → rechts mit roter LED)",
+            "Row 3 [f09–f12]: Horizontales Türrahmen-Personenerkennungsgerät (rote LED Standby → aktiv → roter Erkennungskegel nach unten → Puls)"
+          ]
+        }
+      }
     },
     {
       "file": "door_security_trans_g02_f02_FAIL.webp",
@@ -82,7 +187,28 @@
       "status": "FAIL",
       "reason": "Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)",
       "loop_group": 2,
-      "loop_frame": 2
+      "loop_frame": 2,
+      "integration": {
+        "layer": "l3_occlusion",
+        "mode": "loop4x3",
+        "size_class": "xl",
+        "columns": 4,
+        "rows": 3,
+        "frame_count": 12,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "correction",
+        "replaces_or_extends": "replaces_30",
+        "cells_or_frames": {
+          "fps": 6,
+          "rows": [
+            "Row 1 [f01–f04]: Mattschwarz gerahmte Glastür (ohne Glocke) öffnet nach innen (geschlossen → angelehnt → halboffen → weit offen)",
+            "Row 2 [f05–f08]: Indoor-Überwachungskamera an Wandhalterung (Schwenk links → halblinks → frontal → rechts mit roter LED)",
+            "Row 3 [f09–f12]: Horizontales Türrahmen-Personenerkennungsgerät (rote LED Standby → aktiv → roter Erkennungskegel nach unten → Puls)"
+          ]
+        }
+      }
     },
     {
       "file": "door_security_trans_g02_f03_QA.webp",
@@ -96,7 +222,28 @@
       "status": "QA",
       "reason": null,
       "loop_group": 2,
-      "loop_frame": 3
+      "loop_frame": 3,
+      "integration": {
+        "layer": "l3_occlusion",
+        "mode": "loop4x3",
+        "size_class": "xl",
+        "columns": 4,
+        "rows": 3,
+        "frame_count": 12,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "correction",
+        "replaces_or_extends": "replaces_30",
+        "cells_or_frames": {
+          "fps": 6,
+          "rows": [
+            "Row 1 [f01–f04]: Mattschwarz gerahmte Glastür (ohne Glocke) öffnet nach innen (geschlossen → angelehnt → halboffen → weit offen)",
+            "Row 2 [f05–f08]: Indoor-Überwachungskamera an Wandhalterung (Schwenk links → halblinks → frontal → rechts mit roter LED)",
+            "Row 3 [f09–f12]: Horizontales Türrahmen-Personenerkennungsgerät (rote LED Standby → aktiv → roter Erkennungskegel nach unten → Puls)"
+          ]
+        }
+      }
     },
     {
       "file": "door_security_trans_g02_f04_FAIL.webp",
@@ -110,7 +257,28 @@
       "status": "FAIL",
       "reason": "Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)",
       "loop_group": 2,
-      "loop_frame": 4
+      "loop_frame": 4,
+      "integration": {
+        "layer": "l3_occlusion",
+        "mode": "loop4x3",
+        "size_class": "xl",
+        "columns": 4,
+        "rows": 3,
+        "frame_count": 12,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "correction",
+        "replaces_or_extends": "replaces_30",
+        "cells_or_frames": {
+          "fps": 6,
+          "rows": [
+            "Row 1 [f01–f04]: Mattschwarz gerahmte Glastür (ohne Glocke) öffnet nach innen (geschlossen → angelehnt → halboffen → weit offen)",
+            "Row 2 [f05–f08]: Indoor-Überwachungskamera an Wandhalterung (Schwenk links → halblinks → frontal → rechts mit roter LED)",
+            "Row 3 [f09–f12]: Horizontales Türrahmen-Personenerkennungsgerät (rote LED Standby → aktiv → roter Erkennungskegel nach unten → Puls)"
+          ]
+        }
+      }
     },
     {
       "file": "door_security_trans_g03_f01_QA.webp",
@@ -124,7 +292,28 @@
       "status": "QA",
       "reason": null,
       "loop_group": 3,
-      "loop_frame": 1
+      "loop_frame": 1,
+      "integration": {
+        "layer": "l3_occlusion",
+        "mode": "loop4x3",
+        "size_class": "xl",
+        "columns": 4,
+        "rows": 3,
+        "frame_count": 12,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "correction",
+        "replaces_or_extends": "replaces_30",
+        "cells_or_frames": {
+          "fps": 6,
+          "rows": [
+            "Row 1 [f01–f04]: Mattschwarz gerahmte Glastür (ohne Glocke) öffnet nach innen (geschlossen → angelehnt → halboffen → weit offen)",
+            "Row 2 [f05–f08]: Indoor-Überwachungskamera an Wandhalterung (Schwenk links → halblinks → frontal → rechts mit roter LED)",
+            "Row 3 [f09–f12]: Horizontales Türrahmen-Personenerkennungsgerät (rote LED Standby → aktiv → roter Erkennungskegel nach unten → Puls)"
+          ]
+        }
+      }
     },
     {
       "file": "door_security_trans_g03_f02_QA.webp",
@@ -138,7 +327,28 @@
       "status": "QA",
       "reason": null,
       "loop_group": 3,
-      "loop_frame": 2
+      "loop_frame": 2,
+      "integration": {
+        "layer": "l3_occlusion",
+        "mode": "loop4x3",
+        "size_class": "xl",
+        "columns": 4,
+        "rows": 3,
+        "frame_count": 12,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "correction",
+        "replaces_or_extends": "replaces_30",
+        "cells_or_frames": {
+          "fps": 6,
+          "rows": [
+            "Row 1 [f01–f04]: Mattschwarz gerahmte Glastür (ohne Glocke) öffnet nach innen (geschlossen → angelehnt → halboffen → weit offen)",
+            "Row 2 [f05–f08]: Indoor-Überwachungskamera an Wandhalterung (Schwenk links → halblinks → frontal → rechts mit roter LED)",
+            "Row 3 [f09–f12]: Horizontales Türrahmen-Personenerkennungsgerät (rote LED Standby → aktiv → roter Erkennungskegel nach unten → Puls)"
+          ]
+        }
+      }
     },
     {
       "file": "door_security_trans_g03_f03_QA.webp",
@@ -152,7 +362,28 @@
       "status": "QA",
       "reason": null,
       "loop_group": 3,
-      "loop_frame": 3
+      "loop_frame": 3,
+      "integration": {
+        "layer": "l3_occlusion",
+        "mode": "loop4x3",
+        "size_class": "xl",
+        "columns": 4,
+        "rows": 3,
+        "frame_count": 12,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "correction",
+        "replaces_or_extends": "replaces_30",
+        "cells_or_frames": {
+          "fps": 6,
+          "rows": [
+            "Row 1 [f01–f04]: Mattschwarz gerahmte Glastür (ohne Glocke) öffnet nach innen (geschlossen → angelehnt → halboffen → weit offen)",
+            "Row 2 [f05–f08]: Indoor-Überwachungskamera an Wandhalterung (Schwenk links → halblinks → frontal → rechts mit roter LED)",
+            "Row 3 [f09–f12]: Horizontales Türrahmen-Personenerkennungsgerät (rote LED Standby → aktiv → roter Erkennungskegel nach unten → Puls)"
+          ]
+        }
+      }
     },
     {
       "file": "door_security_trans_g03_f04_QA.webp",
@@ -166,7 +397,28 @@
       "status": "QA",
       "reason": null,
       "loop_group": 3,
-      "loop_frame": 4
+      "loop_frame": 4,
+      "integration": {
+        "layer": "l3_occlusion",
+        "mode": "loop4x3",
+        "size_class": "xl",
+        "columns": 4,
+        "rows": 3,
+        "frame_count": 12,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "correction",
+        "replaces_or_extends": "replaces_30",
+        "cells_or_frames": {
+          "fps": 6,
+          "rows": [
+            "Row 1 [f01–f04]: Mattschwarz gerahmte Glastür (ohne Glocke) öffnet nach innen (geschlossen → angelehnt → halboffen → weit offen)",
+            "Row 2 [f05–f08]: Indoor-Überwachungskamera an Wandhalterung (Schwenk links → halblinks → frontal → rechts mit roter LED)",
+            "Row 3 [f09–f12]: Horizontales Türrahmen-Personenerkennungsgerät (rote LED Standby → aktiv → roter Erkennungskegel nach unten → Puls)"
+          ]
+        }
+      }
     }
   ]
 }

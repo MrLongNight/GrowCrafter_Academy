@@ -10,7 +10,19 @@
       "frames": 1,
       "sha256": "7ba5f137c2d88c35667cc8864e3d9bb16d2ef6611e2a685d300076b3af008278",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l1_base",
+        "mode": "full",
+        "size_class": "raw",
+        "columns": 1,
+        "rows": 1,
+        "frame_count": 1,
+        "background": "opaque_no_magenta",
+        "blend_mode": "normal",
+        "anchor": "top_left",
+        "description": "Leeres Wohnzimmer in 1-Punkt-Frontalperspektive mit salbeigrauen Wänden (#D4DBD7), Fenster + Balkontür links, leerem Eichenregal & Rahmen mittig, Panoramafenster rechts, Eichendielen und komplett leerer weißer Decke."
+      }
     },
     {
       "file": "opposite_view_full_QA.webp",
@@ -22,7 +34,19 @@
       "frames": 1,
       "sha256": "4d172955441dd296d935caeb818871c3c5b02c55b332a700d71c52d275f3d25d",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l1_base",
+        "mode": "full",
+        "size_class": "raw",
+        "columns": 1,
+        "rows": 1,
+        "frame_count": 1,
+        "background": "opaque_no_magenta",
+        "blend_mode": "normal",
+        "anchor": "top_left",
+        "description": "Korrigierte leere Wohnzimmer-Cleanplate aus entgegengesetzter Perspektive mit Fenster links, Holztür rechts, Salbeigrau-Wänden, Eichendielen und leerer weißer Decke (ohne Einrichtung)."
+      }
     }
   ]
 }

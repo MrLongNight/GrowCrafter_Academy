@@ -1330,7 +1330,29 @@
       "frames": 4,
       "sha256": "61aec9b2e0fa583691f29345fb0a3cd03b7f4fa1891c9c2cef6028c579c98d8d",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x1",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 1,
+        "frame_count": 4,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "new_addition",
+        "replaces_or_extends": "extends_15_to_16",
+        "cells_or_frames": {
+          "fps": 4,
+          "frames": [
+            "f01: Hält Klemmbrett mit Stift, Blick nach unten",
+            "f02: Schreibt konzentriert Notiz auf Klemmbrett",
+            "f03: Stiftbewegung weiter nach rechts",
+            "f04: Kontrolliert Eintrag mit leichtem Lächeln"
+          ]
+        }
+      }
     },
     {
       "file": "shopkeeper_clipboard_trans_f02_QA.webp",
@@ -1342,7 +1364,29 @@
       "frames": 4,
       "sha256": "63d69af3f87bc48feb40832d184fb2fd0d4518a746cdf458b89652f1325edc02",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x1",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 1,
+        "frame_count": 4,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "new_addition",
+        "replaces_or_extends": "extends_15_to_16",
+        "cells_or_frames": {
+          "fps": 4,
+          "frames": [
+            "f01: Hält Klemmbrett mit Stift, Blick nach unten",
+            "f02: Schreibt konzentriert Notiz auf Klemmbrett",
+            "f03: Stiftbewegung weiter nach rechts",
+            "f04: Kontrolliert Eintrag mit leichtem Lächeln"
+          ]
+        }
+      }
     },
     {
       "file": "shopkeeper_clipboard_trans_f03_QA.webp",
@@ -1354,7 +1398,29 @@
       "frames": 4,
       "sha256": "cd21b5ede505d52af5ead65a3f79883f96b086e09176511a12148487cc5777bb",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x1",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 1,
+        "frame_count": 4,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "new_addition",
+        "replaces_or_extends": "extends_15_to_16",
+        "cells_or_frames": {
+          "fps": 4,
+          "frames": [
+            "f01: Hält Klemmbrett mit Stift, Blick nach unten",
+            "f02: Schreibt konzentriert Notiz auf Klemmbrett",
+            "f03: Stiftbewegung weiter nach rechts",
+            "f04: Kontrolliert Eintrag mit leichtem Lächeln"
+          ]
+        }
+      }
     },
     {
       "file": "shopkeeper_clipboard_trans_f04_QA.webp",
@@ -1366,7 +1432,29 @@
       "frames": 4,
       "sha256": "7c640be4c9093e937e735cd206fd04da3412419fba632e6129a970b8f1aed084",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x1",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 1,
+        "frame_count": 4,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "new_addition",
+        "replaces_or_extends": "extends_15_to_16",
+        "cells_or_frames": {
+          "fps": 4,
+          "frames": [
+            "f01: Hält Klemmbrett mit Stift, Blick nach unten",
+            "f02: Schreibt konzentriert Notiz auf Klemmbrett",
+            "f03: Stiftbewegung weiter nach rechts",
+            "f04: Kontrolliert Eintrag mit leichtem Lächeln"
+          ]
+        }
+      }
     },
     {
       "file": "shopkeeper_gesture_variants_01_trans_QA.webp",
@@ -1414,7 +1502,29 @@
       "frames": 4,
       "sha256": "0c2b5297874bb021c4f6916fd05eb0d5029b7a28e7eda4bf8bd9ce4b65636387",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x1",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 1,
+        "frame_count": 4,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "correction",
+        "replaces_or_extends": "replaces_15",
+        "cells_or_frames": {
+          "fps": 4,
+          "frames": [
+            "f01: Neutral stehend, ruhiges Lächeln",
+            "f02: Leichtes Einatmen, Schultern minimal gehoben",
+            "f03: Entspanntes Blinzeln (Augen geschlossen)",
+            "f04: Ausatmen zurück in neutrale Idle-Pose"
+          ]
+        }
+      }
     },
     {
       "file": "shopkeeper_idle_trans_f02_QA.webp",
@@ -1426,7 +1536,29 @@
       "frames": 4,
       "sha256": "d908c0e2b2f65bdf5d743d835bded238061c2ed2bbeefd273f62731b7c990ca8",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x1",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 1,
+        "frame_count": 4,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "correction",
+        "replaces_or_extends": "replaces_15",
+        "cells_or_frames": {
+          "fps": 4,
+          "frames": [
+            "f01: Neutral stehend, ruhiges Lächeln",
+            "f02: Leichtes Einatmen, Schultern minimal gehoben",
+            "f03: Entspanntes Blinzeln (Augen geschlossen)",
+            "f04: Ausatmen zurück in neutrale Idle-Pose"
+          ]
+        }
+      }
     },
     {
       "file": "shopkeeper_idle_trans_f03_QA.webp",
@@ -1438,7 +1570,29 @@
       "frames": 4,
       "sha256": "eeb697143850b790d70f31465ca6f7202e863d080bd874708846ff913965f35e",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x1",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 1,
+        "frame_count": 4,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "correction",
+        "replaces_or_extends": "replaces_15",
+        "cells_or_frames": {
+          "fps": 4,
+          "frames": [
+            "f01: Neutral stehend, ruhiges Lächeln",
+            "f02: Leichtes Einatmen, Schultern minimal gehoben",
+            "f03: Entspanntes Blinzeln (Augen geschlossen)",
+            "f04: Ausatmen zurück in neutrale Idle-Pose"
+          ]
+        }
+      }
     },
     {
       "file": "shopkeeper_idle_trans_f04_QA.webp",
@@ -1450,7 +1604,29 @@
       "frames": 4,
       "sha256": "ba01bde38ba8f9465d9f504f80c7a89519bd95992dd3af3db1cba6a3c4e145e5",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x1",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 1,
+        "frame_count": 4,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "correction",
+        "replaces_or_extends": "replaces_15",
+        "cells_or_frames": {
+          "fps": 4,
+          "frames": [
+            "f01: Neutral stehend, ruhiges Lächeln",
+            "f02: Leichtes Einatmen, Schultern minimal gehoben",
+            "f03: Entspanntes Blinzeln (Augen geschlossen)",
+            "f04: Ausatmen zurück in neutrale Idle-Pose"
+          ]
+        }
+      }
     },
     {
       "file": "shopkeeper_pose_variants_01_trans_QA.webp",
@@ -1498,7 +1674,29 @@
       "frames": 4,
       "sha256": "83bff6f86d41c58b9ee35dc8fabe3472475bbc3a136ab5607c5a711d87e22e5e",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x1",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 1,
+        "frame_count": 4,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "correction",
+        "replaces_or_extends": "replaces_16",
+        "cells_or_frames": {
+          "fps": 6,
+          "frames": [
+            "f01: Sprechend, rechte Hand erklärend vor der Brust",
+            "f02: Mund weiter geöffnet, aktive Handgeste",
+            "f03: Beide Hände locker erklärend nach vorn",
+            "f04: Freundliches Lächeln, Hände zurück an der Seite"
+          ]
+        }
+      }
     },
     {
       "file": "shopkeeper_talk_trans_f02_QA.webp",
@@ -1510,7 +1708,29 @@
       "frames": 4,
       "sha256": "caf43f7ba71f3715e606c8d4dbda2c84a6777243816990ff16389efcf84e7178",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x1",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 1,
+        "frame_count": 4,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "correction",
+        "replaces_or_extends": "replaces_16",
+        "cells_or_frames": {
+          "fps": 6,
+          "frames": [
+            "f01: Sprechend, rechte Hand erklärend vor der Brust",
+            "f02: Mund weiter geöffnet, aktive Handgeste",
+            "f03: Beide Hände locker erklärend nach vorn",
+            "f04: Freundliches Lächeln, Hände zurück an der Seite"
+          ]
+        }
+      }
     },
     {
       "file": "shopkeeper_talk_trans_f03_QA.webp",
@@ -1522,7 +1742,29 @@
       "frames": 4,
       "sha256": "61e1d93d06b0aa275680219d46909c742d542121d75eccd6dd1e2c46d24e30ed",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x1",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 1,
+        "frame_count": 4,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "correction",
+        "replaces_or_extends": "replaces_16",
+        "cells_or_frames": {
+          "fps": 6,
+          "frames": [
+            "f01: Sprechend, rechte Hand erklärend vor der Brust",
+            "f02: Mund weiter geöffnet, aktive Handgeste",
+            "f03: Beide Hände locker erklärend nach vorn",
+            "f04: Freundliches Lächeln, Hände zurück an der Seite"
+          ]
+        }
+      }
     },
     {
       "file": "shopkeeper_talk_trans_f04_QA.webp",
@@ -1534,7 +1776,29 @@
       "frames": 4,
       "sha256": "0eae396be197ce9b45e1b788862d652103f79f25a9c3ddf41603076e1528bcf7",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x1",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 1,
+        "frame_count": 4,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "correction",
+        "replaces_or_extends": "replaces_16",
+        "cells_or_frames": {
+          "fps": 6,
+          "frames": [
+            "f01: Sprechend, rechte Hand erklärend vor der Brust",
+            "f02: Mund weiter geöffnet, aktive Handgeste",
+            "f03: Beide Hände locker erklärend nach vorn",
+            "f04: Freundliches Lächeln, Hände zurück an der Seite"
+          ]
+        }
+      }
     },
     {
       "file": "shopkeeper_upper_explain_trans_f01_QA.webp",
@@ -1546,7 +1810,27 @@
       "frames": 8,
       "sha256": "570277e7beed7ca4d8804be270642a9307d005842ca21afde063bc4f3f073b08",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x2",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 2,
+        "frame_count": 8,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "new_addition",
+        "replaces_or_extends": "extends_15_to_16",
+        "cells_or_frames": {
+          "fps": 6,
+          "frames": [
+            "Row 1 [f01–f04]: Beratend/präsentierend (offene Hand zur Seite, Blick zur Seite, erklärende Handmitte, beide Hände offen)",
+            "Row 2 [f05–f08]: Fach-Tipp (erhobener Zeigefinger, offene Präsentationshand, aufmerksames Zuhören, ruhige Ausgangspose)"
+          ]
+        }
+      }
     },
     {
       "file": "shopkeeper_upper_explain_trans_f02_QA.webp",
@@ -1558,7 +1842,27 @@
       "frames": 8,
       "sha256": "01a92000d73dd78850f97c66b418515d0e36e09b63492f84739ff53041fdacce",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x2",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 2,
+        "frame_count": 8,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "new_addition",
+        "replaces_or_extends": "extends_15_to_16",
+        "cells_or_frames": {
+          "fps": 6,
+          "frames": [
+            "Row 1 [f01–f04]: Beratend/präsentierend (offene Hand zur Seite, Blick zur Seite, erklärende Handmitte, beide Hände offen)",
+            "Row 2 [f05–f08]: Fach-Tipp (erhobener Zeigefinger, offene Präsentationshand, aufmerksames Zuhören, ruhige Ausgangspose)"
+          ]
+        }
+      }
     },
     {
       "file": "shopkeeper_upper_explain_trans_f03_QA.webp",
@@ -1570,7 +1874,27 @@
       "frames": 8,
       "sha256": "2589aa304040766780e19b57199163b512be2e0176b453ad2ebf752dfd0b2d9e",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x2",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 2,
+        "frame_count": 8,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "new_addition",
+        "replaces_or_extends": "extends_15_to_16",
+        "cells_or_frames": {
+          "fps": 6,
+          "frames": [
+            "Row 1 [f01–f04]: Beratend/präsentierend (offene Hand zur Seite, Blick zur Seite, erklärende Handmitte, beide Hände offen)",
+            "Row 2 [f05–f08]: Fach-Tipp (erhobener Zeigefinger, offene Präsentationshand, aufmerksames Zuhören, ruhige Ausgangspose)"
+          ]
+        }
+      }
     },
     {
       "file": "shopkeeper_upper_explain_trans_f04_QA.webp",
@@ -1582,7 +1906,27 @@
       "frames": 8,
       "sha256": "b3647ce2081fa426f593321a7dc08803873b5c37200c9cef82d4c9611180b365",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x2",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 2,
+        "frame_count": 8,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "new_addition",
+        "replaces_or_extends": "extends_15_to_16",
+        "cells_or_frames": {
+          "fps": 6,
+          "frames": [
+            "Row 1 [f01–f04]: Beratend/präsentierend (offene Hand zur Seite, Blick zur Seite, erklärende Handmitte, beide Hände offen)",
+            "Row 2 [f05–f08]: Fach-Tipp (erhobener Zeigefinger, offene Präsentationshand, aufmerksames Zuhören, ruhige Ausgangspose)"
+          ]
+        }
+      }
     },
     {
       "file": "shopkeeper_upper_explain_trans_f05_QA.webp",
@@ -1594,7 +1938,27 @@
       "frames": 8,
       "sha256": "017fc27798d9c94428f2b24d44d43bc1be7f7df538210f8fb18229f5f8090789",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x2",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 2,
+        "frame_count": 8,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "new_addition",
+        "replaces_or_extends": "extends_15_to_16",
+        "cells_or_frames": {
+          "fps": 6,
+          "frames": [
+            "Row 1 [f01–f04]: Beratend/präsentierend (offene Hand zur Seite, Blick zur Seite, erklärende Handmitte, beide Hände offen)",
+            "Row 2 [f05–f08]: Fach-Tipp (erhobener Zeigefinger, offene Präsentationshand, aufmerksames Zuhören, ruhige Ausgangspose)"
+          ]
+        }
+      }
     },
     {
       "file": "shopkeeper_upper_explain_trans_f06_QA.webp",
@@ -1606,7 +1970,27 @@
       "frames": 8,
       "sha256": "966487c1e485add805e6222048c63130bc332bc6fc8e3a99ae61e0a7e6df1736",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x2",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 2,
+        "frame_count": 8,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "new_addition",
+        "replaces_or_extends": "extends_15_to_16",
+        "cells_or_frames": {
+          "fps": 6,
+          "frames": [
+            "Row 1 [f01–f04]: Beratend/präsentierend (offene Hand zur Seite, Blick zur Seite, erklärende Handmitte, beide Hände offen)",
+            "Row 2 [f05–f08]: Fach-Tipp (erhobener Zeigefinger, offene Präsentationshand, aufmerksames Zuhören, ruhige Ausgangspose)"
+          ]
+        }
+      }
     },
     {
       "file": "shopkeeper_upper_explain_trans_f07_QA.webp",
@@ -1618,7 +2002,27 @@
       "frames": 8,
       "sha256": "bc8ff5406daf74c0fefd08269c8d032e21e2bfde0914203b183e55c2ee6d8626",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x2",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 2,
+        "frame_count": 8,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "new_addition",
+        "replaces_or_extends": "extends_15_to_16",
+        "cells_or_frames": {
+          "fps": 6,
+          "frames": [
+            "Row 1 [f01–f04]: Beratend/präsentierend (offene Hand zur Seite, Blick zur Seite, erklärende Handmitte, beide Hände offen)",
+            "Row 2 [f05–f08]: Fach-Tipp (erhobener Zeigefinger, offene Präsentationshand, aufmerksames Zuhören, ruhige Ausgangspose)"
+          ]
+        }
+      }
     },
     {
       "file": "shopkeeper_upper_explain_trans_f08_QA.webp",
@@ -1630,7 +2034,27 @@
       "frames": 8,
       "sha256": "7dda61672775da948db270be0ee2c346521476f1b68b097c422ce3a62eb4ceac",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x2",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 2,
+        "frame_count": 8,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "new_addition",
+        "replaces_or_extends": "extends_15_to_16",
+        "cells_or_frames": {
+          "fps": 6,
+          "frames": [
+            "Row 1 [f01–f04]: Beratend/präsentierend (offene Hand zur Seite, Blick zur Seite, erklärende Handmitte, beide Hände offen)",
+            "Row 2 [f05–f08]: Fach-Tipp (erhobener Zeigefinger, offene Präsentationshand, aufmerksames Zuhören, ruhige Ausgangspose)"
+          ]
+        }
+      }
     },
     {
       "file": "shopkeeper_upper_idle_trans_f01_QA.webp",
@@ -1642,7 +2066,27 @@
       "frames": 8,
       "sha256": "be218e5383610822907559675b726cec978f085e83a5142ab584ae907ab5a2c1",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x2",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 2,
+        "frame_count": 8,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "new_addition",
+        "replaces_or_extends": "extends_15_to_16",
+        "cells_or_frames": {
+          "fps": 4,
+          "frames": [
+            "Row 1 [f01–f04]: Oberkörper neutral, leichtes Lächeln, Blinzeln, kurzes Aufhorchen",
+            "Row 2 [f05–f08]: Aufmerksamer Blick, freundliches Kopfneigen, zurück in ruhige Idle-Pose"
+          ]
+        }
+      }
     },
     {
       "file": "shopkeeper_upper_idle_trans_f02_QA.webp",
@@ -1654,7 +2098,27 @@
       "frames": 8,
       "sha256": "8f333b0041bb997fe545f3746121bd2016844f6d740e8e457a14e3dfd94fed13",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x2",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 2,
+        "frame_count": 8,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "new_addition",
+        "replaces_or_extends": "extends_15_to_16",
+        "cells_or_frames": {
+          "fps": 4,
+          "frames": [
+            "Row 1 [f01–f04]: Oberkörper neutral, leichtes Lächeln, Blinzeln, kurzes Aufhorchen",
+            "Row 2 [f05–f08]: Aufmerksamer Blick, freundliches Kopfneigen, zurück in ruhige Idle-Pose"
+          ]
+        }
+      }
     },
     {
       "file": "shopkeeper_upper_idle_trans_f03_QA.webp",
@@ -1666,7 +2130,27 @@
       "frames": 8,
       "sha256": "fc6f01eecd9ced50b43f9883fae958f2eb19a880c9a2e758398404237cd1a5a5",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x2",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 2,
+        "frame_count": 8,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "new_addition",
+        "replaces_or_extends": "extends_15_to_16",
+        "cells_or_frames": {
+          "fps": 4,
+          "frames": [
+            "Row 1 [f01–f04]: Oberkörper neutral, leichtes Lächeln, Blinzeln, kurzes Aufhorchen",
+            "Row 2 [f05–f08]: Aufmerksamer Blick, freundliches Kopfneigen, zurück in ruhige Idle-Pose"
+          ]
+        }
+      }
     },
     {
       "file": "shopkeeper_upper_idle_trans_f04_QA.webp",
@@ -1678,7 +2162,27 @@
       "frames": 8,
       "sha256": "8434ad3f0d85ec6c389da3f681c00d1ad6f1e92ed495c5e623480889e5873cd3",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x2",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 2,
+        "frame_count": 8,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "new_addition",
+        "replaces_or_extends": "extends_15_to_16",
+        "cells_or_frames": {
+          "fps": 4,
+          "frames": [
+            "Row 1 [f01–f04]: Oberkörper neutral, leichtes Lächeln, Blinzeln, kurzes Aufhorchen",
+            "Row 2 [f05–f08]: Aufmerksamer Blick, freundliches Kopfneigen, zurück in ruhige Idle-Pose"
+          ]
+        }
+      }
     },
     {
       "file": "shopkeeper_upper_idle_trans_f05_QA.webp",
@@ -1690,7 +2194,27 @@
       "frames": 8,
       "sha256": "a7b8ac71c47786936f92716fcf21b578a325fbb38ee305c884c65ad10de184b0",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x2",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 2,
+        "frame_count": 8,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "new_addition",
+        "replaces_or_extends": "extends_15_to_16",
+        "cells_or_frames": {
+          "fps": 4,
+          "frames": [
+            "Row 1 [f01–f04]: Oberkörper neutral, leichtes Lächeln, Blinzeln, kurzes Aufhorchen",
+            "Row 2 [f05–f08]: Aufmerksamer Blick, freundliches Kopfneigen, zurück in ruhige Idle-Pose"
+          ]
+        }
+      }
     },
     {
       "file": "shopkeeper_upper_idle_trans_f06_QA.webp",
@@ -1702,7 +2226,27 @@
       "frames": 8,
       "sha256": "c35f82c2d52d3bbd0aaba3f46343f356a664b9fbc657f139601852ba7c261138",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x2",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 2,
+        "frame_count": 8,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "new_addition",
+        "replaces_or_extends": "extends_15_to_16",
+        "cells_or_frames": {
+          "fps": 4,
+          "frames": [
+            "Row 1 [f01–f04]: Oberkörper neutral, leichtes Lächeln, Blinzeln, kurzes Aufhorchen",
+            "Row 2 [f05–f08]: Aufmerksamer Blick, freundliches Kopfneigen, zurück in ruhige Idle-Pose"
+          ]
+        }
+      }
     },
     {
       "file": "shopkeeper_upper_idle_trans_f07_QA.webp",
@@ -1714,7 +2258,27 @@
       "frames": 8,
       "sha256": "cb860b8cbf16b7451f1808e51cd7a088d36f6a7d9c9629b0627f10a3dcb7654b",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x2",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 2,
+        "frame_count": 8,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "new_addition",
+        "replaces_or_extends": "extends_15_to_16",
+        "cells_or_frames": {
+          "fps": 4,
+          "frames": [
+            "Row 1 [f01–f04]: Oberkörper neutral, leichtes Lächeln, Blinzeln, kurzes Aufhorchen",
+            "Row 2 [f05–f08]: Aufmerksamer Blick, freundliches Kopfneigen, zurück in ruhige Idle-Pose"
+          ]
+        }
+      }
     },
     {
       "file": "shopkeeper_upper_idle_trans_f08_QA.webp",
@@ -1726,7 +2290,27 @@
       "frames": 8,
       "sha256": "54e296ccab71dc30bcbadd0d57960b1c898cbe90c26edb3e19ae3d739858be31",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x2",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 2,
+        "frame_count": 8,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "new_addition",
+        "replaces_or_extends": "extends_15_to_16",
+        "cells_or_frames": {
+          "fps": 4,
+          "frames": [
+            "Row 1 [f01–f04]: Oberkörper neutral, leichtes Lächeln, Blinzeln, kurzes Aufhorchen",
+            "Row 2 [f05–f08]: Aufmerksamer Blick, freundliches Kopfneigen, zurück in ruhige Idle-Pose"
+          ]
+        }
+      }
     },
     {
       "file": "shopkeeper_upper_react_trans_f01_QA.webp",
@@ -1738,7 +2322,27 @@
       "frames": 8,
       "sha256": "e84c1889b1fb86cc29ca36aae50c9a6de4f5b38c09b14c6a8f46793c3a26048c",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x2",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 2,
+        "frame_count": 8,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "new_addition",
+        "replaces_or_extends": "extends_15_to_16",
+        "cells_or_frames": {
+          "fps": 6,
+          "frames": [
+            "Row 1 [f01–f04]: Auf Thekenkante gestützt – Lächeln, Daumen hoch, breites Lächeln mit Daumen hoch, Zwinkern mit Daumen hoch",
+            "Row 2 [f05–f08]: Jubelnd beide Hände hoch, fröhliches Klatschen, warmes Lächeln, entspannt an der Theke"
+          ]
+        }
+      }
     },
     {
       "file": "shopkeeper_upper_react_trans_f02_QA.webp",
@@ -1750,7 +2354,27 @@
       "frames": 8,
       "sha256": "d1515e85acb90deab28a6ebcde1c8ecb650686f3ea0bcee93316e225ed28993f",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x2",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 2,
+        "frame_count": 8,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "new_addition",
+        "replaces_or_extends": "extends_15_to_16",
+        "cells_or_frames": {
+          "fps": 6,
+          "frames": [
+            "Row 1 [f01–f04]: Auf Thekenkante gestützt – Lächeln, Daumen hoch, breites Lächeln mit Daumen hoch, Zwinkern mit Daumen hoch",
+            "Row 2 [f05–f08]: Jubelnd beide Hände hoch, fröhliches Klatschen, warmes Lächeln, entspannt an der Theke"
+          ]
+        }
+      }
     },
     {
       "file": "shopkeeper_upper_react_trans_f03_QA.webp",
@@ -1762,7 +2386,27 @@
       "frames": 8,
       "sha256": "b01c7658f30f84fcc0863db0044d2d0df32f1185cafe4e51a6e7f1c23a0deb14",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x2",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 2,
+        "frame_count": 8,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "new_addition",
+        "replaces_or_extends": "extends_15_to_16",
+        "cells_or_frames": {
+          "fps": 6,
+          "frames": [
+            "Row 1 [f01–f04]: Auf Thekenkante gestützt – Lächeln, Daumen hoch, breites Lächeln mit Daumen hoch, Zwinkern mit Daumen hoch",
+            "Row 2 [f05–f08]: Jubelnd beide Hände hoch, fröhliches Klatschen, warmes Lächeln, entspannt an der Theke"
+          ]
+        }
+      }
     },
     {
       "file": "shopkeeper_upper_react_trans_f04_QA.webp",
@@ -1774,7 +2418,27 @@
       "frames": 8,
       "sha256": "11d3ba4928a6b1c029e1ac6f5fdd84132b98938822947374ad04a84e9204a914",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x2",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 2,
+        "frame_count": 8,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "new_addition",
+        "replaces_or_extends": "extends_15_to_16",
+        "cells_or_frames": {
+          "fps": 6,
+          "frames": [
+            "Row 1 [f01–f04]: Auf Thekenkante gestützt – Lächeln, Daumen hoch, breites Lächeln mit Daumen hoch, Zwinkern mit Daumen hoch",
+            "Row 2 [f05–f08]: Jubelnd beide Hände hoch, fröhliches Klatschen, warmes Lächeln, entspannt an der Theke"
+          ]
+        }
+      }
     },
     {
       "file": "shopkeeper_upper_react_trans_f05_QA.webp",
@@ -1786,7 +2450,27 @@
       "frames": 8,
       "sha256": "3f619e026c4f162017815b1efdfb52e4b863856a4ff396056462fa71ec5225a0",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x2",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 2,
+        "frame_count": 8,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "new_addition",
+        "replaces_or_extends": "extends_15_to_16",
+        "cells_or_frames": {
+          "fps": 6,
+          "frames": [
+            "Row 1 [f01–f04]: Auf Thekenkante gestützt – Lächeln, Daumen hoch, breites Lächeln mit Daumen hoch, Zwinkern mit Daumen hoch",
+            "Row 2 [f05–f08]: Jubelnd beide Hände hoch, fröhliches Klatschen, warmes Lächeln, entspannt an der Theke"
+          ]
+        }
+      }
     },
     {
       "file": "shopkeeper_upper_react_trans_f06_QA.webp",
@@ -1798,7 +2482,27 @@
       "frames": 8,
       "sha256": "34f44a6ccfb5ae4b2215ecd53ac30ee6eb8cb1d56f9b23d4f8494aeefb8d98d4",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x2",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 2,
+        "frame_count": 8,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "new_addition",
+        "replaces_or_extends": "extends_15_to_16",
+        "cells_or_frames": {
+          "fps": 6,
+          "frames": [
+            "Row 1 [f01–f04]: Auf Thekenkante gestützt – Lächeln, Daumen hoch, breites Lächeln mit Daumen hoch, Zwinkern mit Daumen hoch",
+            "Row 2 [f05–f08]: Jubelnd beide Hände hoch, fröhliches Klatschen, warmes Lächeln, entspannt an der Theke"
+          ]
+        }
+      }
     },
     {
       "file": "shopkeeper_upper_react_trans_f07_QA.webp",
@@ -1810,7 +2514,27 @@
       "frames": 8,
       "sha256": "7d71780e2c470f8d32f7e7a0952d53052d4b9a8587abe1e2ad03c7e6b0c3462e",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x2",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 2,
+        "frame_count": 8,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "new_addition",
+        "replaces_or_extends": "extends_15_to_16",
+        "cells_or_frames": {
+          "fps": 6,
+          "frames": [
+            "Row 1 [f01–f04]: Auf Thekenkante gestützt – Lächeln, Daumen hoch, breites Lächeln mit Daumen hoch, Zwinkern mit Daumen hoch",
+            "Row 2 [f05–f08]: Jubelnd beide Hände hoch, fröhliches Klatschen, warmes Lächeln, entspannt an der Theke"
+          ]
+        }
+      }
     },
     {
       "file": "shopkeeper_upper_react_trans_f08_QA.webp",
@@ -1822,7 +2546,27 @@
       "frames": 8,
       "sha256": "9f1b399e9bed2710afbbe6bb1efd7d25aa49c903aad30404d858a10faa6e470f",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x2",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 2,
+        "frame_count": 8,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "new_addition",
+        "replaces_or_extends": "extends_15_to_16",
+        "cells_or_frames": {
+          "fps": 6,
+          "frames": [
+            "Row 1 [f01–f04]: Auf Thekenkante gestützt – Lächeln, Daumen hoch, breites Lächeln mit Daumen hoch, Zwinkern mit Daumen hoch",
+            "Row 2 [f05–f08]: Jubelnd beide Hände hoch, fröhliches Klatschen, warmes Lächeln, entspannt an der Theke"
+          ]
+        }
+      }
     },
     {
       "file": "shopkeeper_upper_talk_trans_f01_QA.webp",
@@ -1834,7 +2578,27 @@
       "frames": 8,
       "sha256": "da0fc1a8069b1e5ad20d43e50387855be3f2340ae8d51983e096ce0993c723e7",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x2",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 2,
+        "frame_count": 8,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "new_addition",
+        "replaces_or_extends": "extends_15_to_16",
+        "cells_or_frames": {
+          "fps": 6,
+          "frames": [
+            "Row 1 [f01–f04]: Oberkörper sprechend (Hände vor Brust, offene rechte Hand, weiterführende Geste, kurzes Innehalten)",
+            "Row 2 [f05–f08]: Gesprächsfluss (beide Hände betonend, freundliches Nicken, offene Einladungsgeste, ruhiger Abschluss)"
+          ]
+        }
+      }
     },
     {
       "file": "shopkeeper_upper_talk_trans_f02_QA.webp",
@@ -1846,7 +2610,27 @@
       "frames": 8,
       "sha256": "695562a723267323aa1ed5d1e094cd89cebd848fe5102d5b9ce7e9cede070881",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x2",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 2,
+        "frame_count": 8,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "new_addition",
+        "replaces_or_extends": "extends_15_to_16",
+        "cells_or_frames": {
+          "fps": 6,
+          "frames": [
+            "Row 1 [f01–f04]: Oberkörper sprechend (Hände vor Brust, offene rechte Hand, weiterführende Geste, kurzes Innehalten)",
+            "Row 2 [f05–f08]: Gesprächsfluss (beide Hände betonend, freundliches Nicken, offene Einladungsgeste, ruhiger Abschluss)"
+          ]
+        }
+      }
     },
     {
       "file": "shopkeeper_upper_talk_trans_f03_QA.webp",
@@ -1858,7 +2642,27 @@
       "frames": 8,
       "sha256": "74f1ef13145aff884604979ef380470d6049d18bf3f3d601c005f9f73c765677",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x2",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 2,
+        "frame_count": 8,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "new_addition",
+        "replaces_or_extends": "extends_15_to_16",
+        "cells_or_frames": {
+          "fps": 6,
+          "frames": [
+            "Row 1 [f01–f04]: Oberkörper sprechend (Hände vor Brust, offene rechte Hand, weiterführende Geste, kurzes Innehalten)",
+            "Row 2 [f05–f08]: Gesprächsfluss (beide Hände betonend, freundliches Nicken, offene Einladungsgeste, ruhiger Abschluss)"
+          ]
+        }
+      }
     },
     {
       "file": "shopkeeper_upper_talk_trans_f04_QA.webp",
@@ -1870,7 +2674,27 @@
       "frames": 8,
       "sha256": "47e5735324418552c7a898700f78d6891eb4d1a47aa6273e9255952f084a5cad",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x2",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 2,
+        "frame_count": 8,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "new_addition",
+        "replaces_or_extends": "extends_15_to_16",
+        "cells_or_frames": {
+          "fps": 6,
+          "frames": [
+            "Row 1 [f01–f04]: Oberkörper sprechend (Hände vor Brust, offene rechte Hand, weiterführende Geste, kurzes Innehalten)",
+            "Row 2 [f05–f08]: Gesprächsfluss (beide Hände betonend, freundliches Nicken, offene Einladungsgeste, ruhiger Abschluss)"
+          ]
+        }
+      }
     },
     {
       "file": "shopkeeper_upper_talk_trans_f05_QA.webp",
@@ -1882,7 +2706,27 @@
       "frames": 8,
       "sha256": "9d3cffb50fa7f0ad6fb74a34c9895ca349d7f43473dd0910e0251d5c9c494b40",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x2",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 2,
+        "frame_count": 8,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "new_addition",
+        "replaces_or_extends": "extends_15_to_16",
+        "cells_or_frames": {
+          "fps": 6,
+          "frames": [
+            "Row 1 [f01–f04]: Oberkörper sprechend (Hände vor Brust, offene rechte Hand, weiterführende Geste, kurzes Innehalten)",
+            "Row 2 [f05–f08]: Gesprächsfluss (beide Hände betonend, freundliches Nicken, offene Einladungsgeste, ruhiger Abschluss)"
+          ]
+        }
+      }
     },
     {
       "file": "shopkeeper_upper_talk_trans_f06_QA.webp",
@@ -1894,7 +2738,27 @@
       "frames": 8,
       "sha256": "a9274c39f8e8c4d8945bfa58939ee883f275aade99796d6b0325d39616feac3a",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x2",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 2,
+        "frame_count": 8,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "new_addition",
+        "replaces_or_extends": "extends_15_to_16",
+        "cells_or_frames": {
+          "fps": 6,
+          "frames": [
+            "Row 1 [f01–f04]: Oberkörper sprechend (Hände vor Brust, offene rechte Hand, weiterführende Geste, kurzes Innehalten)",
+            "Row 2 [f05–f08]: Gesprächsfluss (beide Hände betonend, freundliches Nicken, offene Einladungsgeste, ruhiger Abschluss)"
+          ]
+        }
+      }
     },
     {
       "file": "shopkeeper_upper_talk_trans_f07_QA.webp",
@@ -1906,7 +2770,27 @@
       "frames": 8,
       "sha256": "ad66e3748e130c1fe53594bacc715ca7a3317b879f521f6d6eedec10b405612f",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x2",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 2,
+        "frame_count": 8,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "new_addition",
+        "replaces_or_extends": "extends_15_to_16",
+        "cells_or_frames": {
+          "fps": 6,
+          "frames": [
+            "Row 1 [f01–f04]: Oberkörper sprechend (Hände vor Brust, offene rechte Hand, weiterführende Geste, kurzes Innehalten)",
+            "Row 2 [f05–f08]: Gesprächsfluss (beide Hände betonend, freundliches Nicken, offene Einladungsgeste, ruhiger Abschluss)"
+          ]
+        }
+      }
     },
     {
       "file": "shopkeeper_upper_talk_trans_f08_QA.webp",
@@ -1918,7 +2802,27 @@
       "frames": 8,
       "sha256": "4b14ae5e5182f92ef2eecd2092ebad562287560f8ca518b8446e7cc9bcf7da80",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x2",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 2,
+        "frame_count": 8,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "new_addition",
+        "replaces_or_extends": "extends_15_to_16",
+        "cells_or_frames": {
+          "fps": 6,
+          "frames": [
+            "Row 1 [f01–f04]: Oberkörper sprechend (Hände vor Brust, offene rechte Hand, weiterführende Geste, kurzes Innehalten)",
+            "Row 2 [f05–f08]: Gesprächsfluss (beide Hände betonend, freundliches Nicken, offene Einladungsgeste, ruhiger Abschluss)"
+          ]
+        }
+      }
     },
     {
       "file": "shopkeeper_wave_trans_f01_QA.webp",
@@ -1930,7 +2834,29 @@
       "frames": 4,
       "sha256": "a2205a39b02fae6d1b901ee4ed637edb723929bedabfaf2b91a5130019264f3a",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x1",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 1,
+        "frame_count": 4,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "new_addition",
+        "replaces_or_extends": "extends_15_to_16",
+        "cells_or_frames": {
+          "fps": 6,
+          "frames": [
+            "f01: Rechte Hand zur Begrüßung gehoben",
+            "f02: Hand nach oben gewinkt mit breitem Lächeln",
+            "f03: Winkbewegung leicht nach links mit offenem Lächeln",
+            "f04: Hand sinkt leicht ab, freundliche Begrüßung"
+          ]
+        }
+      }
     },
     {
       "file": "shopkeeper_wave_trans_f02_QA.webp",
@@ -1942,7 +2868,29 @@
       "frames": 4,
       "sha256": "d1ba161c0ae837bed566bb58149e41d9a497608d04cf5e2d90a7335ceb113e02",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x1",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 1,
+        "frame_count": 4,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "new_addition",
+        "replaces_or_extends": "extends_15_to_16",
+        "cells_or_frames": {
+          "fps": 6,
+          "frames": [
+            "f01: Rechte Hand zur Begrüßung gehoben",
+            "f02: Hand nach oben gewinkt mit breitem Lächeln",
+            "f03: Winkbewegung leicht nach links mit offenem Lächeln",
+            "f04: Hand sinkt leicht ab, freundliche Begrüßung"
+          ]
+        }
+      }
     },
     {
       "file": "shopkeeper_wave_trans_f03_QA.webp",
@@ -1954,7 +2902,29 @@
       "frames": 4,
       "sha256": "d3fdaa558b4fb9fe0f4843dd489a766fc0b375833b4778d4ca513630d233dcdf",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x1",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 1,
+        "frame_count": 4,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "new_addition",
+        "replaces_or_extends": "extends_15_to_16",
+        "cells_or_frames": {
+          "fps": 6,
+          "frames": [
+            "f01: Rechte Hand zur Begrüßung gehoben",
+            "f02: Hand nach oben gewinkt mit breitem Lächeln",
+            "f03: Winkbewegung leicht nach links mit offenem Lächeln",
+            "f04: Hand sinkt leicht ab, freundliche Begrüßung"
+          ]
+        }
+      }
     },
     {
       "file": "shopkeeper_wave_trans_f04_QA.webp",
@@ -1966,7 +2936,29 @@
       "frames": 4,
       "sha256": "4d8ed169858984a364f69b76829e5120f40d4279d4e58534efb01d4edb6e0853",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x1",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 1,
+        "frame_count": 4,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "new_addition",
+        "replaces_or_extends": "extends_15_to_16",
+        "cells_or_frames": {
+          "fps": 6,
+          "frames": [
+            "f01: Rechte Hand zur Begrüßung gehoben",
+            "f02: Hand nach oben gewinkt mit breitem Lächeln",
+            "f03: Winkbewegung leicht nach links mit offenem Lächeln",
+            "f04: Hand sinkt leicht ab, freundliche Begrüßung"
+          ]
+        }
+      }
     },
     {
       "file": "animated_props_trans_g01_f01_QA.webp",
@@ -1980,7 +2972,29 @@
       "status": "QA",
       "reason": null,
       "loop_group": 1,
-      "loop_frame": 1
+      "loop_frame": 1,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x4",
+        "size_class": "s",
+        "columns": 4,
+        "rows": 4,
+        "frame_count": 16,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "correction",
+        "replaces_or_extends": "replaces_27",
+        "cells_or_frames": {
+          "fps": 6,
+          "rows": [
+            "Row 1 [f01–f04]: Transparenter Hydro-DWC-Demo-Eimer (nahtloser Luftblasen- & Wellen-Loop)",
+            "Row 2 [f05–f08]: Schwenkender Clip-Ventilator (Kopf schwenkt links→mitte→rechts + drehende Rotorblätter)",
+            "Row 3 [f09–f12]: Moderner Smart-Klima-Controller (pulsierende Status-LED + wechselnde Balkenanzeige)",
+            "Row 4 [f13–f16]: Kompakter Ultraschall-Luftbefeuchter (aufsteigender, sich auflösender Dampf-Loop)"
+          ]
+        }
+      }
     },
     {
       "file": "animated_props_trans_g01_f02_QA.webp",
@@ -1994,7 +3008,29 @@
       "status": "QA",
       "reason": null,
       "loop_group": 1,
-      "loop_frame": 2
+      "loop_frame": 2,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x4",
+        "size_class": "s",
+        "columns": 4,
+        "rows": 4,
+        "frame_count": 16,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "correction",
+        "replaces_or_extends": "replaces_27",
+        "cells_or_frames": {
+          "fps": 6,
+          "rows": [
+            "Row 1 [f01–f04]: Transparenter Hydro-DWC-Demo-Eimer (nahtloser Luftblasen- & Wellen-Loop)",
+            "Row 2 [f05–f08]: Schwenkender Clip-Ventilator (Kopf schwenkt links→mitte→rechts + drehende Rotorblätter)",
+            "Row 3 [f09–f12]: Moderner Smart-Klima-Controller (pulsierende Status-LED + wechselnde Balkenanzeige)",
+            "Row 4 [f13–f16]: Kompakter Ultraschall-Luftbefeuchter (aufsteigender, sich auflösender Dampf-Loop)"
+          ]
+        }
+      }
     },
     {
       "file": "animated_props_trans_g01_f03_QA.webp",
@@ -2008,7 +3044,29 @@
       "status": "QA",
       "reason": null,
       "loop_group": 1,
-      "loop_frame": 3
+      "loop_frame": 3,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x4",
+        "size_class": "s",
+        "columns": 4,
+        "rows": 4,
+        "frame_count": 16,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "correction",
+        "replaces_or_extends": "replaces_27",
+        "cells_or_frames": {
+          "fps": 6,
+          "rows": [
+            "Row 1 [f01–f04]: Transparenter Hydro-DWC-Demo-Eimer (nahtloser Luftblasen- & Wellen-Loop)",
+            "Row 2 [f05–f08]: Schwenkender Clip-Ventilator (Kopf schwenkt links→mitte→rechts + drehende Rotorblätter)",
+            "Row 3 [f09–f12]: Moderner Smart-Klima-Controller (pulsierende Status-LED + wechselnde Balkenanzeige)",
+            "Row 4 [f13–f16]: Kompakter Ultraschall-Luftbefeuchter (aufsteigender, sich auflösender Dampf-Loop)"
+          ]
+        }
+      }
     },
     {
       "file": "animated_props_trans_g01_f04_QA.webp",
@@ -2022,7 +3080,29 @@
       "status": "QA",
       "reason": null,
       "loop_group": 1,
-      "loop_frame": 4
+      "loop_frame": 4,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x4",
+        "size_class": "s",
+        "columns": 4,
+        "rows": 4,
+        "frame_count": 16,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "correction",
+        "replaces_or_extends": "replaces_27",
+        "cells_or_frames": {
+          "fps": 6,
+          "rows": [
+            "Row 1 [f01–f04]: Transparenter Hydro-DWC-Demo-Eimer (nahtloser Luftblasen- & Wellen-Loop)",
+            "Row 2 [f05–f08]: Schwenkender Clip-Ventilator (Kopf schwenkt links→mitte→rechts + drehende Rotorblätter)",
+            "Row 3 [f09–f12]: Moderner Smart-Klima-Controller (pulsierende Status-LED + wechselnde Balkenanzeige)",
+            "Row 4 [f13–f16]: Kompakter Ultraschall-Luftbefeuchter (aufsteigender, sich auflösender Dampf-Loop)"
+          ]
+        }
+      }
     },
     {
       "file": "animated_props_trans_g02_f01_QA.webp",
@@ -2036,7 +3116,29 @@
       "status": "QA",
       "reason": null,
       "loop_group": 2,
-      "loop_frame": 1
+      "loop_frame": 1,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x4",
+        "size_class": "s",
+        "columns": 4,
+        "rows": 4,
+        "frame_count": 16,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "correction",
+        "replaces_or_extends": "replaces_27",
+        "cells_or_frames": {
+          "fps": 6,
+          "rows": [
+            "Row 1 [f01–f04]: Transparenter Hydro-DWC-Demo-Eimer (nahtloser Luftblasen- & Wellen-Loop)",
+            "Row 2 [f05–f08]: Schwenkender Clip-Ventilator (Kopf schwenkt links→mitte→rechts + drehende Rotorblätter)",
+            "Row 3 [f09–f12]: Moderner Smart-Klima-Controller (pulsierende Status-LED + wechselnde Balkenanzeige)",
+            "Row 4 [f13–f16]: Kompakter Ultraschall-Luftbefeuchter (aufsteigender, sich auflösender Dampf-Loop)"
+          ]
+        }
+      }
     },
     {
       "file": "animated_props_trans_g02_f02_QA.webp",
@@ -2050,7 +3152,29 @@
       "status": "QA",
       "reason": null,
       "loop_group": 2,
-      "loop_frame": 2
+      "loop_frame": 2,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x4",
+        "size_class": "s",
+        "columns": 4,
+        "rows": 4,
+        "frame_count": 16,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "correction",
+        "replaces_or_extends": "replaces_27",
+        "cells_or_frames": {
+          "fps": 6,
+          "rows": [
+            "Row 1 [f01–f04]: Transparenter Hydro-DWC-Demo-Eimer (nahtloser Luftblasen- & Wellen-Loop)",
+            "Row 2 [f05–f08]: Schwenkender Clip-Ventilator (Kopf schwenkt links→mitte→rechts + drehende Rotorblätter)",
+            "Row 3 [f09–f12]: Moderner Smart-Klima-Controller (pulsierende Status-LED + wechselnde Balkenanzeige)",
+            "Row 4 [f13–f16]: Kompakter Ultraschall-Luftbefeuchter (aufsteigender, sich auflösender Dampf-Loop)"
+          ]
+        }
+      }
     },
     {
       "file": "animated_props_trans_g02_f03_QA.webp",
@@ -2064,7 +3188,29 @@
       "status": "QA",
       "reason": null,
       "loop_group": 2,
-      "loop_frame": 3
+      "loop_frame": 3,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x4",
+        "size_class": "s",
+        "columns": 4,
+        "rows": 4,
+        "frame_count": 16,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "correction",
+        "replaces_or_extends": "replaces_27",
+        "cells_or_frames": {
+          "fps": 6,
+          "rows": [
+            "Row 1 [f01–f04]: Transparenter Hydro-DWC-Demo-Eimer (nahtloser Luftblasen- & Wellen-Loop)",
+            "Row 2 [f05–f08]: Schwenkender Clip-Ventilator (Kopf schwenkt links→mitte→rechts + drehende Rotorblätter)",
+            "Row 3 [f09–f12]: Moderner Smart-Klima-Controller (pulsierende Status-LED + wechselnde Balkenanzeige)",
+            "Row 4 [f13–f16]: Kompakter Ultraschall-Luftbefeuchter (aufsteigender, sich auflösender Dampf-Loop)"
+          ]
+        }
+      }
     },
     {
       "file": "animated_props_trans_g02_f04_QA.webp",
@@ -2078,7 +3224,29 @@
       "status": "QA",
       "reason": null,
       "loop_group": 2,
-      "loop_frame": 4
+      "loop_frame": 4,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x4",
+        "size_class": "s",
+        "columns": 4,
+        "rows": 4,
+        "frame_count": 16,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "correction",
+        "replaces_or_extends": "replaces_27",
+        "cells_or_frames": {
+          "fps": 6,
+          "rows": [
+            "Row 1 [f01–f04]: Transparenter Hydro-DWC-Demo-Eimer (nahtloser Luftblasen- & Wellen-Loop)",
+            "Row 2 [f05–f08]: Schwenkender Clip-Ventilator (Kopf schwenkt links→mitte→rechts + drehende Rotorblätter)",
+            "Row 3 [f09–f12]: Moderner Smart-Klima-Controller (pulsierende Status-LED + wechselnde Balkenanzeige)",
+            "Row 4 [f13–f16]: Kompakter Ultraschall-Luftbefeuchter (aufsteigender, sich auflösender Dampf-Loop)"
+          ]
+        }
+      }
     },
     {
       "file": "animated_props_trans_g03_f01_QA.webp",
@@ -2092,7 +3260,29 @@
       "status": "QA",
       "reason": null,
       "loop_group": 3,
-      "loop_frame": 1
+      "loop_frame": 1,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x4",
+        "size_class": "s",
+        "columns": 4,
+        "rows": 4,
+        "frame_count": 16,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "correction",
+        "replaces_or_extends": "replaces_27",
+        "cells_or_frames": {
+          "fps": 6,
+          "rows": [
+            "Row 1 [f01–f04]: Transparenter Hydro-DWC-Demo-Eimer (nahtloser Luftblasen- & Wellen-Loop)",
+            "Row 2 [f05–f08]: Schwenkender Clip-Ventilator (Kopf schwenkt links→mitte→rechts + drehende Rotorblätter)",
+            "Row 3 [f09–f12]: Moderner Smart-Klima-Controller (pulsierende Status-LED + wechselnde Balkenanzeige)",
+            "Row 4 [f13–f16]: Kompakter Ultraschall-Luftbefeuchter (aufsteigender, sich auflösender Dampf-Loop)"
+          ]
+        }
+      }
     },
     {
       "file": "animated_props_trans_g03_f02_QA.webp",
@@ -2106,7 +3296,29 @@
       "status": "QA",
       "reason": null,
       "loop_group": 3,
-      "loop_frame": 2
+      "loop_frame": 2,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x4",
+        "size_class": "s",
+        "columns": 4,
+        "rows": 4,
+        "frame_count": 16,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "correction",
+        "replaces_or_extends": "replaces_27",
+        "cells_or_frames": {
+          "fps": 6,
+          "rows": [
+            "Row 1 [f01–f04]: Transparenter Hydro-DWC-Demo-Eimer (nahtloser Luftblasen- & Wellen-Loop)",
+            "Row 2 [f05–f08]: Schwenkender Clip-Ventilator (Kopf schwenkt links→mitte→rechts + drehende Rotorblätter)",
+            "Row 3 [f09–f12]: Moderner Smart-Klima-Controller (pulsierende Status-LED + wechselnde Balkenanzeige)",
+            "Row 4 [f13–f16]: Kompakter Ultraschall-Luftbefeuchter (aufsteigender, sich auflösender Dampf-Loop)"
+          ]
+        }
+      }
     },
     {
       "file": "animated_props_trans_g03_f03_QA.webp",
@@ -2120,7 +3332,29 @@
       "status": "QA",
       "reason": null,
       "loop_group": 3,
-      "loop_frame": 3
+      "loop_frame": 3,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x4",
+        "size_class": "s",
+        "columns": 4,
+        "rows": 4,
+        "frame_count": 16,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "correction",
+        "replaces_or_extends": "replaces_27",
+        "cells_or_frames": {
+          "fps": 6,
+          "rows": [
+            "Row 1 [f01–f04]: Transparenter Hydro-DWC-Demo-Eimer (nahtloser Luftblasen- & Wellen-Loop)",
+            "Row 2 [f05–f08]: Schwenkender Clip-Ventilator (Kopf schwenkt links→mitte→rechts + drehende Rotorblätter)",
+            "Row 3 [f09–f12]: Moderner Smart-Klima-Controller (pulsierende Status-LED + wechselnde Balkenanzeige)",
+            "Row 4 [f13–f16]: Kompakter Ultraschall-Luftbefeuchter (aufsteigender, sich auflösender Dampf-Loop)"
+          ]
+        }
+      }
     },
     {
       "file": "animated_props_trans_g03_f04_QA.webp",
@@ -2134,7 +3368,29 @@
       "status": "QA",
       "reason": null,
       "loop_group": 3,
-      "loop_frame": 4
+      "loop_frame": 4,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x4",
+        "size_class": "s",
+        "columns": 4,
+        "rows": 4,
+        "frame_count": 16,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "correction",
+        "replaces_or_extends": "replaces_27",
+        "cells_or_frames": {
+          "fps": 6,
+          "rows": [
+            "Row 1 [f01–f04]: Transparenter Hydro-DWC-Demo-Eimer (nahtloser Luftblasen- & Wellen-Loop)",
+            "Row 2 [f05–f08]: Schwenkender Clip-Ventilator (Kopf schwenkt links→mitte→rechts + drehende Rotorblätter)",
+            "Row 3 [f09–f12]: Moderner Smart-Klima-Controller (pulsierende Status-LED + wechselnde Balkenanzeige)",
+            "Row 4 [f13–f16]: Kompakter Ultraschall-Luftbefeuchter (aufsteigender, sich auflösender Dampf-Loop)"
+          ]
+        }
+      }
     },
     {
       "file": "animated_props_trans_g04_f01_QA.webp",
@@ -2148,7 +3404,29 @@
       "status": "QA",
       "reason": null,
       "loop_group": 4,
-      "loop_frame": 1
+      "loop_frame": 1,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x4",
+        "size_class": "s",
+        "columns": 4,
+        "rows": 4,
+        "frame_count": 16,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "correction",
+        "replaces_or_extends": "replaces_27",
+        "cells_or_frames": {
+          "fps": 6,
+          "rows": [
+            "Row 1 [f01–f04]: Transparenter Hydro-DWC-Demo-Eimer (nahtloser Luftblasen- & Wellen-Loop)",
+            "Row 2 [f05–f08]: Schwenkender Clip-Ventilator (Kopf schwenkt links→mitte→rechts + drehende Rotorblätter)",
+            "Row 3 [f09–f12]: Moderner Smart-Klima-Controller (pulsierende Status-LED + wechselnde Balkenanzeige)",
+            "Row 4 [f13–f16]: Kompakter Ultraschall-Luftbefeuchter (aufsteigender, sich auflösender Dampf-Loop)"
+          ]
+        }
+      }
     },
     {
       "file": "animated_props_trans_g04_f02_FAIL.webp",
@@ -2162,7 +3440,29 @@
       "status": "FAIL",
       "reason": "Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel",
       "loop_group": 4,
-      "loop_frame": 2
+      "loop_frame": 2,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x4",
+        "size_class": "s",
+        "columns": 4,
+        "rows": 4,
+        "frame_count": 16,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "correction",
+        "replaces_or_extends": "replaces_27",
+        "cells_or_frames": {
+          "fps": 6,
+          "rows": [
+            "Row 1 [f01–f04]: Transparenter Hydro-DWC-Demo-Eimer (nahtloser Luftblasen- & Wellen-Loop)",
+            "Row 2 [f05–f08]: Schwenkender Clip-Ventilator (Kopf schwenkt links→mitte→rechts + drehende Rotorblätter)",
+            "Row 3 [f09–f12]: Moderner Smart-Klima-Controller (pulsierende Status-LED + wechselnde Balkenanzeige)",
+            "Row 4 [f13–f16]: Kompakter Ultraschall-Luftbefeuchter (aufsteigender, sich auflösender Dampf-Loop)"
+          ]
+        }
+      }
     },
     {
       "file": "animated_props_trans_g04_f03_FAIL.webp",
@@ -2176,7 +3476,29 @@
       "status": "FAIL",
       "reason": "Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel",
       "loop_group": 4,
-      "loop_frame": 3
+      "loop_frame": 3,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x4",
+        "size_class": "s",
+        "columns": 4,
+        "rows": 4,
+        "frame_count": 16,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "correction",
+        "replaces_or_extends": "replaces_27",
+        "cells_or_frames": {
+          "fps": 6,
+          "rows": [
+            "Row 1 [f01–f04]: Transparenter Hydro-DWC-Demo-Eimer (nahtloser Luftblasen- & Wellen-Loop)",
+            "Row 2 [f05–f08]: Schwenkender Clip-Ventilator (Kopf schwenkt links→mitte→rechts + drehende Rotorblätter)",
+            "Row 3 [f09–f12]: Moderner Smart-Klima-Controller (pulsierende Status-LED + wechselnde Balkenanzeige)",
+            "Row 4 [f13–f16]: Kompakter Ultraschall-Luftbefeuchter (aufsteigender, sich auflösender Dampf-Loop)"
+          ]
+        }
+      }
     },
     {
       "file": "animated_props_trans_g04_f04_QA.webp",
@@ -2190,7 +3512,29 @@
       "status": "QA",
       "reason": null,
       "loop_group": 4,
-      "loop_frame": 4
+      "loop_frame": 4,
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x4",
+        "size_class": "s",
+        "columns": 4,
+        "rows": 4,
+        "frame_count": 16,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "correction",
+        "replaces_or_extends": "replaces_27",
+        "cells_or_frames": {
+          "fps": 6,
+          "rows": [
+            "Row 1 [f01–f04]: Transparenter Hydro-DWC-Demo-Eimer (nahtloser Luftblasen- & Wellen-Loop)",
+            "Row 2 [f05–f08]: Schwenkender Clip-Ventilator (Kopf schwenkt links→mitte→rechts + drehende Rotorblätter)",
+            "Row 3 [f09–f12]: Moderner Smart-Klima-Controller (pulsierende Status-LED + wechselnde Balkenanzeige)",
+            "Row 4 [f13–f16]: Kompakter Ultraschall-Luftbefeuchter (aufsteigender, sich auflösender Dampf-Loop)"
+          ]
+        }
+      }
     },
     {
       "file": "customer_hoodie_browse_trans_f01_FAIL.webp",
@@ -2202,7 +3546,29 @@
       "frames": 4,
       "sha256": "eb7376fc9b0a3930eeeaa86d12357b9fc3538f172574430629b6b0a23d0e81bc",
       "status": "FAIL",
-      "reason": "Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)"
+      "reason": "Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)",
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x1",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 1,
+        "frame_count": 4,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "correction",
+        "replaces_or_extends": "replaces_17",
+        "cells_or_frames": {
+          "fps": 3,
+          "frames": [
+            "f01: Kunde im dunklen Hoodie mit Rucksack schaut ins obere Regal",
+            "f02: Dreht sich leicht und greift ins mittlere Fach",
+            "f03: Begutachtet Produkt im Regal",
+            "f04: Zurück in ruhige Stehpose mit Blick ins Regal"
+          ]
+        }
+      }
     },
     {
       "file": "customer_hoodie_browse_trans_f02_FAIL.webp",
@@ -2214,7 +3580,29 @@
       "frames": 4,
       "sha256": "3c5894740ebe1211be72c0a1eeae52bbcf66bd071c0844b084577b4b40b05f7c",
       "status": "FAIL",
-      "reason": "Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)"
+      "reason": "Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)",
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x1",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 1,
+        "frame_count": 4,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "correction",
+        "replaces_or_extends": "replaces_17",
+        "cells_or_frames": {
+          "fps": 3,
+          "frames": [
+            "f01: Kunde im dunklen Hoodie mit Rucksack schaut ins obere Regal",
+            "f02: Dreht sich leicht und greift ins mittlere Fach",
+            "f03: Begutachtet Produkt im Regal",
+            "f04: Zurück in ruhige Stehpose mit Blick ins Regal"
+          ]
+        }
+      }
     },
     {
       "file": "customer_hoodie_browse_trans_f03_FAIL.webp",
@@ -2226,7 +3614,29 @@
       "frames": 4,
       "sha256": "fe298b8379d5d331eee55b5f389e538bf6fe01388e44af321142718852002949",
       "status": "FAIL",
-      "reason": "Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)"
+      "reason": "Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)",
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x1",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 1,
+        "frame_count": 4,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "correction",
+        "replaces_or_extends": "replaces_17",
+        "cells_or_frames": {
+          "fps": 3,
+          "frames": [
+            "f01: Kunde im dunklen Hoodie mit Rucksack schaut ins obere Regal",
+            "f02: Dreht sich leicht und greift ins mittlere Fach",
+            "f03: Begutachtet Produkt im Regal",
+            "f04: Zurück in ruhige Stehpose mit Blick ins Regal"
+          ]
+        }
+      }
     },
     {
       "file": "customer_hoodie_browse_trans_f04_FAIL.webp",
@@ -2238,7 +3648,29 @@
       "frames": 4,
       "sha256": "acfdf59f673a8185c388ffc97efd2166d4047017e09380dbd0c88b0dcd1907ce",
       "status": "FAIL",
-      "reason": "Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)"
+      "reason": "Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)",
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x1",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 1,
+        "frame_count": 4,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "correction",
+        "replaces_or_extends": "replaces_17",
+        "cells_or_frames": {
+          "fps": 3,
+          "frames": [
+            "f01: Kunde im dunklen Hoodie mit Rucksack schaut ins obere Regal",
+            "f02: Dreht sich leicht und greift ins mittlere Fach",
+            "f03: Begutachtet Produkt im Regal",
+            "f04: Zurück in ruhige Stehpose mit Blick ins Regal"
+          ]
+        }
+      }
     },
     {
       "file": "customer_tote_browse_trans_f01_FAIL.webp",
@@ -2250,7 +3682,29 @@
       "frames": 4,
       "sha256": "711cfc0e43eeee68fd83bf07a62fd510badae0324dc3649359dc9fd2b511c9fb",
       "status": "FAIL",
-      "reason": "Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)"
+      "reason": "Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)",
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x1",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 1,
+        "frame_count": 4,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "correction",
+        "replaces_or_extends": "replaces_18",
+        "cells_or_frames": {
+          "fps": 3,
+          "frames": [
+            "f01: Kundin mit Strickjacke und Stoffbeutel schaut ins Regal",
+            "f02: Greift nach einer Flasche im mittleren Fach",
+            "f03: Hält und prüft das Flaschenetikett",
+            "f04: Zurück in entspannte Stöber-Pose"
+          ]
+        }
+      }
     },
     {
       "file": "customer_tote_browse_trans_f02_FAIL.webp",
@@ -2262,7 +3716,29 @@
       "frames": 4,
       "sha256": "fa2c82714e35360e2878541a083bca32b74c2049bb5ffa6c055b58d31b83d774",
       "status": "FAIL",
-      "reason": "Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)"
+      "reason": "Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)",
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x1",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 1,
+        "frame_count": 4,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "correction",
+        "replaces_or_extends": "replaces_18",
+        "cells_or_frames": {
+          "fps": 3,
+          "frames": [
+            "f01: Kundin mit Strickjacke und Stoffbeutel schaut ins Regal",
+            "f02: Greift nach einer Flasche im mittleren Fach",
+            "f03: Hält und prüft das Flaschenetikett",
+            "f04: Zurück in entspannte Stöber-Pose"
+          ]
+        }
+      }
     },
     {
       "file": "customer_tote_browse_trans_f03_FAIL.webp",
@@ -2274,7 +3750,29 @@
       "frames": 4,
       "sha256": "7ba170ba9dcbbcc09fd163935fbdcf355e6d22d4b0410e523e00a84deee762ff",
       "status": "FAIL",
-      "reason": "Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)"
+      "reason": "Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)",
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x1",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 1,
+        "frame_count": 4,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "correction",
+        "replaces_or_extends": "replaces_18",
+        "cells_or_frames": {
+          "fps": 3,
+          "frames": [
+            "f01: Kundin mit Strickjacke und Stoffbeutel schaut ins Regal",
+            "f02: Greift nach einer Flasche im mittleren Fach",
+            "f03: Hält und prüft das Flaschenetikett",
+            "f04: Zurück in entspannte Stöber-Pose"
+          ]
+        }
+      }
     },
     {
       "file": "customer_tote_browse_trans_f04_FAIL.webp",
@@ -2286,7 +3784,29 @@
       "frames": 4,
       "sha256": "ffc4c771cfb6e88b69524a790e56470edfab62a3d0b49844e9f62ab5a3e3d786",
       "status": "FAIL",
-      "reason": "Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)"
+      "reason": "Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)",
+      "integration": {
+        "layer": "l2_dynamic",
+        "mode": "loop4x1",
+        "size_class": "l",
+        "columns": 4,
+        "rows": 1,
+        "frame_count": 4,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "change_type": "correction",
+        "replaces_or_extends": "replaces_18",
+        "cells_or_frames": {
+          "fps": 3,
+          "frames": [
+            "f01: Kundin mit Strickjacke und Stoffbeutel schaut ins Regal",
+            "f02: Greift nach einer Flasche im mittleren Fach",
+            "f03: Hält und prüft das Flaschenetikett",
+            "f04: Zurück in entspannte Stöber-Pose"
+          ]
+        }
+      }
     },
     {
       "file": "growshop_equipment_catalog_01_trans_QA.webp",

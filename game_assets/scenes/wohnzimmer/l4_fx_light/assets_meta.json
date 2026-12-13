@@ -10,7 +10,19 @@
       "frames": 1,
       "sha256": "60c7b13a13df3cadf598b6b05983a90415e79d5f005969cfede57b5d1b0252ff",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l4_fx_light",
+        "mode": "full",
+        "size_class": "raw",
+        "columns": 1,
+        "rows": 1,
+        "frame_count": 1,
+        "background": "black_#000000",
+        "blend_mode": "screen",
+        "anchor": "top_left",
+        "description": "Stimmungsvolles Ambiente-Licht-Overlay in Lila, Blau und Pink für Decken- und Stehlampen auf reinem Schwarz (#000000)."
+      }
     },
     {
       "file": "lights_room_on_full_QA.webp",
@@ -22,7 +34,19 @@
       "frames": 1,
       "sha256": "6f6a3c9dd394beed15303bb3ea1e0ed54ee8d550019bb73d1f8c954d6a8799ec",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l4_fx_light",
+        "mode": "full",
+        "size_class": "raw",
+        "columns": 1,
+        "rows": 1,
+        "frame_count": 1,
+        "background": "black_#000000",
+        "blend_mode": "screen",
+        "anchor": "top_left",
+        "description": "Warmgoldener Deckenlicht-Schein und warmweißer Boden-Glow rechts für die Stehlampe auf reinem Schwarz (#000000)."
+      }
     },
     {
       "file": "sunbeams_day_full_QA.webp",
@@ -34,7 +58,19 @@
       "frames": 1,
       "sha256": "bd579433ddf2f0e82ac35a02e44ca9a5807aadfc3a237cda8f6c84032fad1414",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l4_fx_light",
+        "mode": "full",
+        "size_class": "raw",
+        "columns": 1,
+        "rows": 1,
+        "frame_count": 1,
+        "background": "black_#000000",
+        "blend_mode": "screen",
+        "anchor": "top_left",
+        "description": "Schräge Tageslicht-Sonnenstrahlen mit Lichtbändern aus den bodentiefen Fenstern auf reinem Schwarz (#000000)."
+      }
     },
     {
       "file": "sunbeams_golden_hour_full_QA.webp",
@@ -46,7 +82,19 @@
       "frames": 1,
       "sha256": "cd7898f4ceeac56976f241ba4e9220994623f9a67b43447ef5e0f3b1a3b1d49a",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l4_fx_light",
+        "mode": "full",
+        "size_class": "raw",
+        "columns": 1,
+        "rows": 1,
+        "frame_count": 1,
+        "background": "black_#000000",
+        "blend_mode": "screen",
+        "anchor": "top_left",
+        "description": "Flachere Golden-Hour-Abendsonnenstrahlen aus den Fenstern auf reinem Schwarz (#000000)."
+      }
     },
     {
       "file": "tv_and_window_glow_full_QA.webp",
@@ -58,7 +106,19 @@
       "frames": 1,
       "sha256": "579f6e8d552c33a4108b38756b3c942232e077fc07ef1cb3b887e67678620b50",
       "status": "QA",
-      "reason": null
+      "reason": null,
+      "integration": {
+        "layer": "l4_fx_light",
+        "mode": "full",
+        "size_class": "raw",
+        "columns": 1,
+        "rows": 1,
+        "frame_count": 1,
+        "background": "black_#000000",
+        "blend_mode": "screen",
+        "anchor": "top_left",
+        "description": "Diffuser TV-Lichtschein vor dem Sideboard und kühler Mondschimmer an den Fensterkanten auf reinem Schwarz (#000000)."
+      }
     }
   ]
 }
