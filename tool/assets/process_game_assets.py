@@ -70,8 +70,8 @@ def remove_key(image):
     distance = np.sqrt(np.square(rgb - key_rgb).sum(axis=2))
     # The transfer artwork uses #FF00FE as its chroma key. JPEG compression
     # creates small colour deviations, but a wide tolerance can eat purple
-    # artwork. Keep the match close to the sampled key and remove every matching
-    # component, including enclosed background islands inside a motif.
+    # artwork. Keep the match close to the sampled key. Exact/near-key pixels
+    # are background even when enclosed by a foreground silhouette.
     matches = (delta <= 0.20) & (distance <= 85)
     removed = matches.copy()
     pixels[:, :, 3][removed] = 0
