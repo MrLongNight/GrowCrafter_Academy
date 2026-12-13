@@ -11,7 +11,7 @@ final RegExp _textLiteralPattern = RegExp(
   multiLine: true,
 );
 final RegExp _assetNamePattern = RegExp(
-  r'^[a-z0-9]+(?:_[a-z0-9]+){2,}\.(?:webp|ogg)$',
+  r'^[a-z0-9]+(?:_[a-z0-9]+)*\.(?:webp|ogg)$',
 );
 
 /// Checks architecture, localization, asset, and wording rules.

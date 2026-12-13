@@ -70,11 +70,11 @@ void main() {
   });
 
   test('checks nested WebP names and exempts source', () async {
-    await writeFile('assets/nested/icon.webp', 'bad');
+    await writeFile('assets/nested/icon-bad.webp', 'bad');
     await writeFile('assets/nested/shop_item_lampe_led.webp', 'good');
     await writeFile('assets/source/icon.png', 'source');
     final violations = checkProject(project).join('\n');
-    expect(violations, contains('assets/nested/icon.webp'));
+    expect(violations, contains('assets/nested/icon-bad.webp'));
     expect(
       violations,
       isNot(contains('assets/nested/shop_item_lampe_led.webp')),

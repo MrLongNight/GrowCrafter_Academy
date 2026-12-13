@@ -111,6 +111,7 @@ Widget preview() => const Text('Preview');
 
   test('accepts canonical WebP and OGG runtime media', () async {
     await writeFile('assets/sprites/pot_ingame_QA.webp', 'webp');
+    await writeFile('assets/scenes/cleanplate_full.webp', 'webp');
     await writeFile('assets/audio/sfx/door_close_oneshot_QA.ogg', 'ogg');
     expect(checkProject(project), isEmpty);
   });
