@@ -164,6 +164,55 @@ void main() {
       );
     });
 
+    test('rejects inconsistent intermediate balances and reversed time', () {
+      final first = {
+        'atUtc': now.toIso8601String(),
+        'direction': 'credit',
+        'reason': 'jobPay',
+        'amount': 20,
+        'balanceAfter': 520,
+      };
+      expect(
+        () => Wallet.fromJson({
+          'coins': 530,
+          'ledger': [
+            first,
+            {
+              'atUtc': now.add(const Duration(minutes: 1)).toIso8601String(),
+              'direction': 'credit',
+              'reason': 'achievement',
+              'amount': 10,
+              'balanceAfter': 530,
+            },
+            {
+              'atUtc': now.add(const Duration(minutes: 2)).toIso8601String(),
+              'direction': 'debit',
+              'reason': 'shopPurchase',
+              'amount': 5,
+              'balanceAfter': 510,
+            },
+          ],
+        }),
+        throwsFormatException,
+      );
+      expect(
+        () => Wallet.fromJson({
+          'coins': 530,
+          'ledger': [
+            first,
+            {
+              'atUtc': now.subtract(const Duration(minutes: 1)).toIso8601String(),
+              'direction': 'credit',
+              'reason': 'achievement',
+              'amount': 10,
+              'balanceAfter': 530,
+            },
+          ],
+        }),
+        throwsFormatException,
+      );
+    });
+
     test('freezes the ledger and its metadata', () {
       final result = Wallet(coins: 100).credit(
         amount: 5,

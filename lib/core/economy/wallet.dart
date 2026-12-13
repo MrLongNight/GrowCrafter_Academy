@@ -210,7 +210,7 @@ final class Wallet {
     if (coins < 0) {
       throw ArgumentError.value(coins, 'coins');
     }
-    if (this.ledger.isNotEmpty && this.ledger.last.balanceAfter != coins) {
+    if (!_hasConsistentLedger(this.ledger, coins)) {
       throw ArgumentError.value(ledger, 'ledger');
     }
   }
@@ -236,8 +236,8 @@ final class Wallet {
         );
       }
     }
-    if (ledger.isNotEmpty && ledger.last.balanceAfter != rawCoins) {
-      throw const FormatException('Wallet balance does not match its ledger.');
+    if (!_hasConsistentLedger(ledger, rawCoins)) {
+      throw const FormatException('Wallet ledger contains an inconsistent balance transition.');
     }
 
     return Wallet(
@@ -348,6 +348,29 @@ final class Wallet {
       entry: entry,
     );
   }
+}
+
+/// Checks every adjacent ledger transition, not only the final balance.
+///
+/// The first entry may follow the initial balance (which is intentionally not
+/// stored as a transaction). From the second entry onward, each balance must
+/// equal the preceding balance plus or minus the recorded amount. Timestamps
+/// must remain chronological.
+bool _hasConsistentLedger(List<WalletLedgerEntry> ledger, int coins) {
+  if (ledger.isEmpty) return true;
+  if (ledger.last.balanceAfter != coins) return false;
+  for (var index = 1; index < ledger.length; index++) {
+    final previous = ledger[index - 1];
+    final current = ledger[index];
+    if (current.atUtc.isBefore(previous.atUtc)) return false;
+    final expectedBalance = current.direction == WalletLedgerDirection.credit
+        ? previous.balanceAfter + current.amount
+        : previous.balanceAfter - current.amount;
+    if (expectedBalance < 0 || current.balanceAfter != expectedBalance) {
+      return false;
+    }
+  }
+  return true;
 }
 
 bool _isReasonAllowed(WalletLedgerDirection direction, WalletReason reason) =>
