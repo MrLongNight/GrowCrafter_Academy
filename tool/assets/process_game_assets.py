@@ -157,9 +157,18 @@ def _plan(source,info):
         result.append(contain(canvas,target) if target else canvas)
     return [(f,f"{name}_trans_f{i:02d}","bottom_center",(0,0),edge_cuts[i-1]) for i,f in enumerate(result,1)]
 
-def _has_processed(folder,name):
-    return any(p.is_file() and p.suffix.lower()==".webp" and p.name.startswith(name+"_")
-               and re.search(r"_(QA|OK|FAIL)\.webp$",p.name,re.I) for p in folder.iterdir())
+def _has_processed(folder,info):
+    name,mode=info["name"],info["mode"]
+    if mode in ("full","fulltrans","crop","trans"):
+        prefixes=(f"{name}_{mode}_",)
+    elif mode=="grid":
+        prefixes=tuple(f"{name}_{index:02d}_trans_" for index in range(1,info["cols"]*info["rows"]+1))
+    else:
+        prefixes=(f"{name}_trans_f",)
+    return any(p.is_file() and p.suffix.lower()==".webp"
+               and any(p.name.startswith(prefix) for prefix in prefixes)
+               and re.search(r"_(QA|OK|FAIL)\.webp$",p.name,re.I)
+               for p in folder.iterdir())
 
 def _save(image,source,stem,size,anchor,offset,frames,edges):
     reason=qa_fail(image,edges); status="FAIL" if reason else "QA"
@@ -212,7 +221,7 @@ def process_root(root="game_assets",qa_dir="build/asset-qa",only=None,force=Fals
                 report.append(f"- FAIL {source.name}: {exc}"); continue
             if only and info["name"] not in only and source.stem not in only and source.relative_to(root).as_posix() not in only:
                 continue
-            if not force and _has_processed(folder,info["name"]):
+            if not force and _has_processed(folder,info):
                 report.append(f"- SKIP {source.name}: processed sibling already exists"); continue
             try:
                 outs,records,failures=process_file(source,root,qa_dir)

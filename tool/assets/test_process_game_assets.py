@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw
 
 from process_game_assets import (
     contain, parse_source_name, process_file, qa_fail, remove_key,
-    slice_grid, trim_alpha,
+    slice_grid, trim_alpha, _has_processed,
 )
 from process_audio import parse_audio_source_name
 from sync_ok_to_runtime import _runtime_rel
@@ -99,6 +99,22 @@ class GameAssetPipelineTests(unittest.TestCase):
             self.assertTrue(outputs[0].name.endswith("_trans_f01_QA.webp"))
             self.assertEqual(Image.open(outputs[0]).size, Image.open(outputs[1]).size)
             self.assertTrue(all(r["anchor"] == "bottom_center" for r in records))
+
+    def test_processed_sibling_is_matched_to_the_same_mode(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            (folder / "plant_full_QA.webp").write_bytes(b"placeholder")
+            full = parse_source_name("plant__full__raw_NEW.png")
+            trans = parse_source_name("plant__trans__s_NEW.png")
+            self.assertTrue(_has_processed(folder, full))
+            self.assertFalse(_has_processed(folder, trans))
+
+    def test_grid_processed_sibling_matches_any_frame(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            (folder / "shelf_02_trans_OK.webp").write_bytes(b"placeholder")
+            grid = parse_source_name("shelf__grid4x2__s_NEW.png")
+            self.assertTrue(_has_processed(folder, grid))
 
     def test_audio_schema_accepts_flac_and_rejects_bad_names(self):
         parsed = parse_audio_source_name("clip_fan_low__loop_NEW.flac")
