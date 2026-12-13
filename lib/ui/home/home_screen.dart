@@ -11,6 +11,7 @@ class HomeScreen extends ConsumerWidget {
   const HomeScreen({
     required this.onOpenSettings,
     required this.onOpenGame,
+    this.showAppBar = true,
     super.key,
   });
 
@@ -19,6 +20,9 @@ class HomeScreen extends ConsumerWidget {
 
   /// Opens the interactive grow-room scene.
   final ValueChanged<BuildContext> onOpenGame;
+
+  /// Whether the dashboard renders its own app bar.
+  final bool showAppBar;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -32,7 +36,7 @@ class HomeScreen extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: colors.surface,
-      appBar: AppBar(
+      appBar: showAppBar ? AppBar(
         // l10n-ignore: App title is already defined by the application package.
         title: const Text('GrowCrafter Academy'),
         actions: [
@@ -48,7 +52,7 @@ class HomeScreen extends ConsumerWidget {
           ),
           const SizedBox(width: 8),
         ],
-      ),
+      ) : null,
       body: SafeArea(
         child: SingleChildScrollView(
           child: Center(

@@ -46,6 +46,40 @@
     "description": "Confirm starting a new game."
   },
   "intro_skip": "Skip",
+  "academy_nav_home": "Home",
+  "@academy_nav_home": {
+    "description": "Academy navigation label or availability hint for home."
+  },
+  "academy_nav_learning": "Learning",
+  "@academy_nav_learning": {
+    "description": "Academy navigation label or availability hint for learning."
+  },
+  "academy_nav_shop": "Shop",
+  "@academy_nav_shop": {
+    "description": "Academy navigation label or availability hint for shop."
+  },
+  "academy_nav_diary": "Diary",
+  "@academy_nav_diary": {
+    "description": "Academy navigation label or availability hint for diary."
+  },
+  "academy_nav_menu": "Menu",
+  "@academy_nav_menu": {
+    "description": "Academy navigation label or availability hint for menu."
+  },
+  "academy_nav_unavailable": "This section is not available yet.",
+  "@academy_nav_unavailable": {
+    "description": "Academy navigation label or availability hint for unavailable."
+  },
+  "academy_shell_coins": "Coins: {count}",
+  "@academy_shell_coins": {
+    "description": "Current in-game coin balance displayed in the Academy shell.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "500"
+      }
+    }
+  },
   "@intro_skip": {
     "description": "Skip the startup animation."
   },

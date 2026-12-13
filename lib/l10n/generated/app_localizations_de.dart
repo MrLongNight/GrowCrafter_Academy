@@ -45,6 +45,28 @@ class AppLocalizationsDe extends AppLocalizations {
   String get menu_confirm => 'Neues Spiel starten';
 
   @override
+  @override
+  String get academy_nav_home => 'Zuhause';
+
+  @override
+  String get academy_nav_learning => 'Lernen';
+
+  @override
+  String get academy_nav_shop => 'Shop';
+
+  @override
+  String get academy_nav_diary => 'Tagebuch';
+
+  @override
+  String get academy_nav_menu => 'Menü';
+
+  @override
+  String get academy_nav_unavailable => 'Dieser Bereich ist noch nicht verfügbar.';
+
+  @override
+  String academy_shell_coins(int count) => 'Coins: $count';
+
+  @override
   String get intro_skip => 'Überspringen';
 
   @override

@@ -141,6 +141,27 @@ abstract class AppLocalizations {
   /// Skip the startup animation.
   String get intro_skip;
 
+  /// Academy navigation label or availability hint.
+  String get academy_nav_home;
+
+  /// Academy navigation label or availability hint.
+  String get academy_nav_learning;
+
+  /// Academy navigation label or availability hint.
+  String get academy_nav_shop;
+
+  /// Academy navigation label or availability hint.
+  String get academy_nav_diary;
+
+  /// Academy navigation label or availability hint.
+  String get academy_nav_menu;
+
+  /// Academy navigation label or availability hint.
+  String get academy_nav_unavailable;
+
+  /// Current in-game coin balance displayed in the Academy shell.
+  String academy_shell_coins(int count);
+
   /// Count of active plant slots shown on the home screen.
   ///
   /// In de, this message translates to:

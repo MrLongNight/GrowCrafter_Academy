@@ -16,6 +16,8 @@ import 'package:growcrafter_academy/ui/home/home_screen.dart';
 import 'package:growcrafter_academy/ui/menu/intro_screen.dart';
 import 'package:growcrafter_academy/ui/menu/main_menu_screen.dart';
 import 'package:growcrafter_academy/ui/settings/settings_screen.dart';
+import 'package:growcrafter_academy/ui/shell/academy_shell_screen.dart';
+import 'package:growcrafter_academy/ui/theme/academy_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Root widget and runtime locale owner for GrowCrafter Academy.
@@ -140,8 +142,15 @@ class _MyAppState extends ConsumerState<MyApp> {
   );
 
   void _openDashboard(BuildContext context) {
-    Navigator.of(context)
-        .push(MaterialPageRoute<void>(builder: (_) => _homeScreen()));
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (shellContext) => AcademyShellScreen(
+          onReturnToMenu: () => Navigator.of(shellContext).pop(),
+          onOpenGame: () => unawaited(_openGrowRoom(shellContext)),
+          onOpenSettings: () => _openSettings(shellContext),
+        ),
+      ),
+    );
   }
 
   void _startNewGame(BuildContext context) {
@@ -205,11 +214,7 @@ class _MyAppState extends ConsumerState<MyApp> {
           ],
           supportedLocales: AppLocalizations.supportedLocales,
           localeResolutionCallback: _resolveLocale,
-          theme: ThemeData(
-            colorScheme: ColorScheme.fromSeed(
-              seedColor: const Color(0xFFF28C28),
-            ),
-          ),
+          theme: AcademyTheme.light(),
           home: widget.showMainMenu
               ? (_showIntro
                     ? IntroScreen(onComplete: _completeIntro)

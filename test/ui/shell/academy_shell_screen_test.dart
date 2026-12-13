@@ -69,10 +69,7 @@ void main() {
       'academy-nav-shop',
       'academy-nav-diary',
     ]) {
-      expect(
-        tester.widget<InkWell>(find.byKey(Key(key))).onTap,
-        isNull,
-      );
+      expect(tester.widget<InkWell>(find.byKey(Key(key))).onTap, isNull);
     }
     expect(tester.takeException(), isNull);
   });
@@ -98,23 +95,24 @@ void main() {
     expect(openedGame, isTrue);
   });
 
-  testWidgets('compact layout switches to a bottom navigation without overflow', (
-    tester,
-  ) async {
-    tester.view.physicalSize = const Size(360, 640);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
+  testWidgets(
+    'compact layout switches to a bottom navigation without overflow',
+    (tester) async {
+      tester.view.physicalSize = const Size(360, 640);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
 
-    await pumpShell(
-      tester,
-      onReturnToMenu: () {},
-      onOpenGame: () {},
-      onOpenSettings: () {},
-    );
+      await pumpShell(
+        tester,
+        onReturnToMenu: () {},
+        onOpenGame: () {},
+        onOpenSettings: () {},
+      );
 
-    expect(find.byKey(const Key('academy-bottom-navigation')), findsOneWidget);
-    expect(find.byKey(const Key('academy-side-navigation')), findsNothing);
-    expect(tester.takeException(), isNull);
-  });
+      expect(find.byKey(const Key('academy-bottom-navigation')), findsOneWidget);
+      expect(find.byKey(const Key('academy-side-navigation')), findsNothing);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }
