@@ -2,7 +2,7 @@
 
 Stand 13.12.2026 · Phasen M0–M11 · jeder Task ist ein fertiger Prompt für den Coding-Agent.
 
-**Umsetzungsstand auf `main` (13.12.2026):** M0–M3 sind implementiert; die finale M3-Freigabe bleibt an den aktuellen Balancing-Report und abgeschlossene Backup/Restore-Tests gebunden. **M4.1–M4.6 sind implementiert:** Ernteberechnung, Trocknung/Curing, Qualitätsreport, CanG-Besitz/Überschussentsorgung, deterministischer Todesbericht und Grow-Tagebuch. Todesbericht und Tagebuch sind Core-Modelle; UI-/GameState-Lifecycle-Anbindung bleibt M8.7–M8.9. **M5.1–M5.5 sind implementiert:** Kurs-Domänenmodelle, Loader/Release-Gate, Fortschritt, Prüfungs-Engine, optionale Prüfungen, Abschlussprüfung und GrowModeUnlocked; die fachlichen Lerninhalte und Fragenpools aus M6 fehlen noch. **M6.1 ist implementiert** (Content-Template/Review-Prozess); M6.2–M6.5 (sieben vollständige Lernteile, Fragenpools, Review und EN-Lokalisierung) sind offen. **M7.1 ist implementiert** (Wallet, Ledger, Ausgabesperre, Savegame-Migration v6→v7). **M7.2 ist implementiert** (23 virtuelle Katalogartikel, sieben Kurskategorien, Kategorie-/Guthabenprüfung; Pflicht-Startset 457 von 500 Coins). M7.3 (Rotation/Rabatte) ist für das MVP laut Task-Scope ausdrücklich nicht vorgesehen. **M7.4 (Kauf, Inventar, Platzierung/Kompatibilität) und M7.5 (Job-Einkommen) sind offen.** **M8 ist teilweise implementiert:** Home-Dashboard mit Live-Spielstandsdaten, Einstellungs-Screen sowie Grow-Room-Screen-/Game-Hülle sind vorhanden; Kursreader, Prüfungs-UI, Shop und Pflanzenmanagement fehlen. **M9–M11 bleiben teilweise offen:** vollständige Flame-Szenen, End-to-End-Integrationstests, Debug-/Backup-UI, Performance- und Beta-Abnahme fehlen. Verbindliches Ziel bleibt Landscape 1920×1080 (16:9). Asset- und CI-Zahlen werden erst nach einem vollständigen aktuellen Audit als Freigabewerte dokumentiert.
+**Umsetzungsstand auf `main` (13.12.2026):** M0–M3 sind implementiert; die finale M3-Freigabe bleibt an den aktuellen Balancing-Report und abgeschlossene Backup/Restore-Tests gebunden. **M4.1–M4.6 sind implementiert:** Ernteberechnung, Trocknung/Curing, Qualitätsreport, CanG-Besitz/Überschussentsorgung, deterministischer Todesbericht und Grow-Tagebuch. Todesbericht und Tagebuch sind Core-Modelle; UI-/GameState-Lifecycle-Anbindung bleibt M8.7–M8.9. **M5.1–M5.5 sind implementiert:** Kurs-Domänenmodelle, Loader/Release-Gate, Fortschritt, Prüfungs-Engine, optionale Prüfungen, Abschlussprüfung und GrowModeUnlocked; die fachlichen Lerninhalte und Fragenpools aus M6 fehlen noch. **M6.1 ist implementiert** (Content-Template/Review-Prozess); M6.2–M6.5 (sieben vollständige Lernteile, Prüfungsfragenpools, drei Medienarten, fachliches Review und EN-Lokalisierung) sind bewusst blockiert, bis der Nutzer die Ergebnisse seiner laufenden Deep-Research-Läufe und daraus erzeugten Inhalte bereitstellt. Bis dahin werden keine fachlichen Kursinhalte, Fragen, Erklärungen oder Medien erfunden oder als Ersatz erstellt. **M7.1 ist implementiert** (Wallet, Ledger, Ausgabesperre, Savegame-Migration v6→v7). **M7.2 ist implementiert** (23 virtuelle Katalogartikel, sieben Kurskategorien, Kategorie-/Guthabenprüfung; Pflicht-Startset 457 von 500 Coins). M7.3 (Rotation/Rabatte) ist für das MVP laut Task-Scope ausdrücklich nicht vorgesehen. **M7.4 (Kauf, Inventar, Platzierung/Kompatibilität) und M7.5 (Job-Einkommen) sind offen.** **M8 ist teilweise implementiert:** Das vorhandene Home-Dashboard zeigt Live-Spielstandsdaten, ist aber noch kein vollständiges Academy-Hauptmenü. Der Einstellungs-Screen unterstützt derzeit nur Sprache und Prüfungsoption. Start-/Introanimation, vollständiges Hauptmenü, Spielstand-/Neues-Spiel-Auswahl, Menüführung und vollständiges Einstellungsmenü fehlen. Kursreader und Prüfungs-UI hängen von den vom Nutzer bereitgestellten, verifizierten Inhalten ab; Shop- und Pflanzenmanagement-UI fehlen. **M9–M11 bleiben teilweise offen:** vollständige Flame-Szenen, End-to-End-Integrationstests, Debug-/Backup-UI, Performance- und Beta-Abnahme fehlen. Verbindliches Ziel bleibt Landscape 1920×1080 (16:9). Asset- und CI-Zahlen werden erst nach einem vollständigen aktuellen Audit als Freigabewerte dokumentiert.
 
 ## So benutzt du diese Datei
 
@@ -13,21 +13,39 @@ Stand 13.12.2026 · Phasen M0–M11 · jeder Task ist ein fertiger Prompt für d
 
 **MVP-Ziel:** Indoor-Basics-Kurs (7 Teile + Abschlussprüfung) abschließbar, ein vollständiger Grow (Keimung bis Curing) durchspielbar, Überschuss legal entsorgbar, Speichern/Laden/Offline funktioniert.
 
-## Verbindliche Reihenfolge für Asset-Integration und paralleles Coding
+## Verbindliche Reihenfolge: Coding, Inhalte und Asset-Integration
 
-**Neue Priorität: Growshop zuerst.** Die Asset-Produktion, QA und anschließende Runtime-Integration beginnt mit der Szene `growshop`; es wird nicht zuerst eine andere Szene oder ein allgemeiner Asset-Sammelbatch integriert. Maßgeblich ist `docs/assets/ASSET_SPEC.md` §6. Die Reihenfolge lautet:
+### 1. Keine erfundenen Inhalte und keine Platzhalter
 
-1. **Growshop vollständig:** Clean Plate und Layer (`l0`–`l4` soweit benötigt), Theke, Regale/Regalinhalte, Kategorie-Hotspots und -Icons, Verkäufer-NPC samt Zuständen, Samenbank-Symbole sowie wenige passende Wechsel-Overlays. Anschließend Growshop-Szene mit Shop-UI verbinden (M8.6/M9.4).
-2. **Gemeinsame Szenen-Assets (`_shared`):** Außenwelt, Licht-/Wetter-FX und wiederverwendbare Props, die im Growshop tatsächlich benötigt oder dort validiert wurden.
-3. **Wohnung und Growroom:** Clean Plates, Zelt, Raum-Props und die dafür nötigen Layer.
-4. **Pflanzenzyklus und Ernte:** zusammenhängende Wachstumsreihe, Stecklinge, Zustände, Gefäße und Nachernte-Props.
+Die fachlichen Kursinhalte, Prüfungsfragen und drei vorgesehenen Medienarten werden ausschließlich aus den laufenden Deep-Research-Ergebnissen des Nutzers erstellt. M6.2–M6.5 bleiben bis zur Übergabe dieser geprüften Grundlagen **inhaltlich gesperrt**. Es werden weder Beispiellektionen noch Dummy-Fragen, generische Medien oder synthetische Fakten als Ersatz in das Spiel eingebaut. Vorhandene Content-Modelle, Loader, Validierung und Review-Gates dürfen unabhängig davon technisch geprüft und verbessert werden; sie dürfen aber keine fingierten Inhalte ausliefern.
+
+**Keine visuellen oder funktionalen Platzhalter:** Keine Platzhaltergrafiken, provisorischen Szenenbilder, generischen Dummy-Sprites oder handgezeichneten Ersatzmotive, die später als echte Assets behandelt werden könnten. UI-Funktionen, Navigation und Animationen dürfen mit Flutter-/Flame-Code umgesetzt werden, sofern sie keine fehlenden Medieninhalte vortäuschen. Eine Szene gilt erst nach Integration der vorgesehenen, geprüften Assets als visuell umgesetzt.
+
+### 2. Coding-Reihenfolge vor bzw. parallel zur Growshop-Produktion
+
+1. **Start-/Introanimation und vollständiges Academy-Hauptmenü** (reine Code-Umsetzung; Details unter M8.0 und M8.1).
+2. **Einstellungen und App-Shell vervollständigen:** alle bereits definierten technischen Optionen, Navigation, Spielstandverwaltung und responsive Landscape-Bedienung.
+3. **M7.4 Shop-Domain:** Kauftransaktionen, Inventar, Platzierung und Kompatibilitätsregeln inklusive Savegame-Migration und Tests. Keine Shop-Grafiken erforderlich.
+4. **M7.5 Job-Einkommen:** Schichtabschluss, Offline-Abrechnung, Ledger-Integration und Tests. Keine Szenen-Assets erforderlich.
+5. **Technische UI-/Content-Infrastruktur:** Reader-/Exam-Flow und drei Medienarten nur als belastbare Renderer/Loader/Validierungsstrecken vorbereiten; keine Beispiel- oder Dummy-Inhalte. Die Freigabe mit echten Inhalten erfolgt erst nach Nutzerübergabe und Review.
+6. **Pflanzenmanagement-Core und UI-Interaktionslogik:** Aktionen, Validierung, Diagnose, Zustandsdarstellung und Persistenz. Visuelle Pflanzen-/Equipment-Assets werden erst für die abschließende Szenenintegration benötigt.
+7. **Integrations- und Stabilitätsarbeiten:** Save/Restore, Lifecycle, Performance, Accessibility, Fehlerbehandlung und automatisierte Tests.
+
+### 3. Asset-Reihenfolge – Growshop zuerst
+
+Die Asset-Produktion, QA und Runtime-Integration beginnt mit `growshop`; erst danach folgen:
+
+1. **Growshop vollständig:** Clean Plate und benötigte Layer, Theke, Regale/Regalinhalte, Kategorie-Hotspots und -Icons, Verkäufer-NPC samt Zuständen, Samenbank-Symbole sowie passende Wechsel-Overlays. Danach Integration der echten Assets mit Shop-UI und Growshop-Szene.
+2. **Gemeinsame Szenen-Assets (`_shared`):** nur die Außenwelt-, Licht-/Wetter-FX und Props, die für Growshop oder nachfolgende Szenen tatsächlich benötigt werden.
+3. **Wohnung und Growroom.**
+4. **Pflanzenzyklus und Ernte.**
 5. **Equipment, UI/Kurse und Charaktere.**
 6. **Outdoor, Stadt, Job und Entsorgung.**
 7. **Audio-Komplettierung und abschließende Asset-QA.**
 
-**Coding läuft parallel und wartet nicht auf die Assets.** Reine Core-/Daten-/Logik-Tasks werden zuerst bzw. parallel umgesetzt. Dazu gehören insbesondere M6.2–M6.5 (Kursinhalte, Fragenpools und Reviews), M7.4 (Kauf/Inventar/Platzierung), M7.5 (Job-Einkommen), die Reader-/Prüfungslogik sowie Shop- und Pflanzenmanagement-Logik. M8.4–M8.7 können mit Platzhaltern bzw. neutralen UI-Elementen entwickelt und getestet werden. Echte Assets werden erst für den visuellen Einbau, Layout-/Ankerprüfung, Animation und abschließende Szenen-QA benötigt. Keine Platzhalterdatei darf dabei als freigegebenes Asset oder als fertiger Szenenstand gelten.
+### 4. Abhängigkeit und Startkriterium
 
-**Erste konkrete Integrationsstrecke:** M7.4 Shop-Domain/Kauf-Inventar-Logik und M8.6 Shop-UI können unabhängig von Bilddateien fertiggestellt werden; danach wird M9.4 Growshop als erste vollständig bebilderte Flame-Szene integriert. Der Rest der Szenen folgt erst nach diesem Abnahmepunkt.
+Die reine Domain- und Logik-Entwicklung wartet nicht auf Grafiken. Die visuelle Growshop- und Flame-Szenenintegration startet dagegen erst, wenn die zugehörigen Growshop-Dateien im Repository liegen, die Asset-Pipeline sie verarbeitet hat und die manuelle Sichtprüfung/Freigabe erfolgt ist. Bis dahin wird keine alternative Szene mit Ersatzgrafiken gebaut. Nach Abschluss der oben genannten reinen Coding-Aufgaben wird anhand des tatsächlichen Repository- und CI-Stands entschieden, welche weitere code-only Funktion sinnvoll vorgezogen werden kann.
 
 
 ---
@@ -288,9 +306,24 @@ Stand 13.12.2026 · Phasen M0–M11 · jeder Task ist ein fertiger Prompt für d
 
 ## Phase M8 – App-Shell und UI
 
-### M8.1 Theme, Navigation, Design-System
+### M8.0 Start-/Introanimation und App-Einstieg
 
-> **Umsetzungsstand 10.12.2026:** Das Home-Dashboard zeigt Pflanzenbelegung, freie Slots, Coins und XP sowie Zelt-/Gerätestatus, Raumtemperatur, Luftfeuchtigkeit, Simulationszeit und Zeitfaktor direkt aus dem geladenen Spielstand. Die vollständige Navigation und die eigentlichen Lern-, Shop-, Pflanzen- und Szenen-Screens bleiben offen; dieser Dashboard-Stand ist daher kein Abschluss von M8.1.
+**Prompt:** Implementiere eine eigenständige, vollständig codebasierte Startsequenz für GrowCrafter Academy. Sie zeigt Logo-/Titelaufbau, kurze Motion- und Übergangselemente sowie einen sauberen Übergang ins Hauptmenü. Animationen werden mit Flutter-Animationen/CustomPainter erstellt; keine externen Bilder, Videos, Lottie-Dateien oder Platzhaltergrafiken verwenden. Die Sequenz muss überspringbar sein, darf den App-Start nicht blockieren und respektiert Reduced-Motion/Accessibility. Einmal-pro-Session- bzw. Startverhalten wird festgelegt und getestet; keine unnötige Wiederholung beim Zurückkehren aus Untermenüs.
+**Fertig wenn:** Ablauf, Skip, Reduced-Motion, Lifecycle-Unterbrechung und Übergang zum Menü per Widget-Test geprüft sind; keine Medien-Assets vorausgesetzt werden.
+
+### M8.1 Hauptmenü, Navigation und Design-System
+
+> **Ist-Stand 13.12.2026:** Es existiert ein Home-Dashboard mit Live-Spielstandsdaten sowie ein einfacher Einstieg in Grow-Room und Settings. Das ist noch kein vollständiges Hauptmenü. Das vorhandene Theme basiert auf Material-Farbwerten; die geplante Academy-Menüstruktur und ein konsistentes vollständiges Design-System sind nicht umgesetzt.
+
+**Prompt:** Baue das vollständige GrowCrafter-Academy-Hauptmenü als codebasierte Landscape-Oberfläche (1920×1080 Referenz, responsive Skalierung): **Spiel fortsetzen**, **Neues Spiel**, **Lernen/Akademie**, **Grow starten bzw. Grow-Raum**, **Shop** (erst aktiv, wenn fachlich/technisch verfügbar), **Tagebuch/Statistiken**, **Einstellungen**, **Credits/Impressum** und **Beenden** (plattformkonform). Menüeinträge erhalten echte Navigation und definierte Freischalt-/Verfügbarkeitszustände; keine toten Buttons und keine Fake-Funktionen. Bei vorhandenem Savegame werden Fortsetzen und Neues Spiel mit klarer Bestätigung angeboten; bei fehlendem Savegame startet der definierte Erststart-/Onboarding-Flow. Hauptmenü und Dialoge werden vollständig in DE/EN lokalisiert, mit Tastatur-/Controller-/Touch-Fokus, Semantics und Reduced-Motion. Reine Flutter-/CustomPainter-Gestaltung, keine Platzhalterbilder oder nicht vorhandenen Assets.
+**Fertig wenn:** Jeder Menüpunkt ist entweder funktionsfähig oder gemäß MVP-Scope nachvollziehbar deaktiviert; Savegame-Zustände, Navigation, Sprache, Querformat und Accessibility sind getestet.
+
+### M8.1a Theme, Navigation und responsive Shell
+
+**Prompt:** Definiere die vollständige Academy-Designsprache (Farbrollen, Typografie, Spacing, Button-/Card-/Dialogzustände, Fokus, Hover/Pressed/Disabled), Navigation und Screen-Container. Nutze Flutter-Komponenten und Code-Animationen; keine Ersatzgrafiken. Landscape-Canvas 1920×1080, Safe Areas, Telefon/Tablet/Foldable und unterschiedliche Fenstergrößen. Alle Touch-Ziele ≥48 dp.
+**Fertig wenn:** Wiederverwendbare Komponenten und Navigationszustände vorhanden, Lint/Guardrails und Widget-Tests grün.
+
+
 
 **Prompt:** `lib/ui/theme/` (Farben aus der Comic-Palette in ASSETS.md, Typografie mit lizenzfreier Schrift, Abstände, Buttons, Karten, Dialoge). Baue eine responsive Landscape-Shell: kompakte seitliche Navigation für Zuhause, Lernen, Shop, Tagebuch und Menü; der verbleibende Hauptbereich zeigt Szene bzw. Screen mit kompaktem HUD und kontextbezogenen Aktionen. Navigation mit `go_router` (begründen) oder `Navigator 2`. `LayoutBuilder`, Safe Areas und `ConstrainedBox` so einsetzen, dass Telefone im Querformat, Tablets, Foldables und veränderliche Fenstergrößen nicht überlaufen. Alle Screens barrierefrei (Semantics, Touch-Ziele ≥48 dp).
 **Fertig wenn:** Screens-Skelette vorhanden, Lint/Check grün.
@@ -304,12 +337,12 @@ Stand 13.12.2026 · Phasen M0–M11 · jeder Task ist ein fertiger Prompt für d
 **Fertig wenn:** HUD aktualisiert sich ohne Frame-Drops.
 
 ### M8.4 eBook-Reader
-**Prompt:** Reader für Markdown-Content (Basiswissen/Vertiefung als Tabs, Fortschrittsanzeige, Schriftgröße, Dark-Mode, „Verstanden“-Button je Pflichtabschnitt, Lesezeichen). Offline, schnelle Ladezeit. Wähle ein gewartetes Markdown-Paket und begründe es in DECISIONS.
-**Fertig wenn:** Alle 7 Teile lesbar, Abschlussstatus wird gespeichert.
+**Prompt:** Implementiere den Reader technisch für die vereinbarten Content-Modelle: Basiswissen/Vertiefung als Tabs, Fortschrittsanzeige, Schriftgröße, Dark-Mode, „Verstanden“-Button je Pflichtabschnitt und Lesezeichen. Inhalte werden ausschließlich aus den vom Nutzer gelieferten und freigegebenen Kursdateien geladen. Keine Demo-Kapitel, Beispieltexte oder Dummy-Inhalte anlegen. Offline und schnelle Ladezeit sicherstellen.
+**Fertig wenn:** Renderer/Navigation/Progression mit validierten echten Kursinhalten funktionieren; bis zur Content-Übergabe bleibt die fachliche Abnahme offen.
 
 ### M8.5 Prüfungs-UI
-**Prompt:** Prüfungsscreen mit Frage-für-Frage, Timer, Fortschritt, Ergebnisseite mit falschen Antworten und Lern-Link; Wiederholen jederzeit; Ablauf bei Hintergrund-Wechsel (Timer pausiert nicht, Hinweis). Respektiere `examsEnabled`.
-**Fertig wenn:** Widget-Tests für Bestehen/Nichtbestehen/Zeitablauf.
+**Prompt:** Implementiere den Prüfungsablauf gegen die bestehende Exam-Engine: Frage-für-Frage, Timer, Fortschritt, Ergebnisseite mit falschen Antworten und Lern-Link; Wiederholen jederzeit; Ablauf bei Hintergrund-Wechsel (Timer pausiert nicht, Hinweis). Respektiere `examsEnabled`. Verwende ausschließlich die vom Nutzer bereitgestellten, verifizierten Fragenpools. Keine erfundenen Testfragen oder Beispieldatensätze.
+**Fertig wenn:** UI- und Zustandsübergänge getestet sind; fachliche End-to-End-Abnahme erfolgt mit dem echten, freigegebenen Fragenpool nach dessen Übergabe.
 
 ### M8.6 Shop-UI
 **Prompt:** Growshop-Screen: Kategorien (gesperrte mit Hinweis auf den Kursteil), Artikelkarten (Preis in Coins, erforderliche Spezifikationen), Kauf-Dialog, Inventar-Ansicht. Keine Angebots- oder Rabattmechanik im MVP. Keine echten Marken oder Hersteller erforderlich.
@@ -359,11 +392,11 @@ Stand 13.12.2026 · Phasen M0–M11 · jeder Task ist ein fertiger Prompt für d
 ## Phase M9 – Flame-Szenen
 
 ### M9.1 Flame-Integration
-**Prompt:** `GameWidget` in `lib/game/` einbinden, Szenen-Manager (Wohnung, Growshop, Job-Overlay, Entsorgung). Das Spiel liest Zustand über Provider (nur Lesen) und sendet Aktionen als Intents an den Core (keine Regeln im Game). Kamera/Viewport auf Landscape-Canvas 1920×1080 (16:9) mit Safe-Area auslegen; bei abweichendem Seitenverhältnis Inhalt skaliert und ohne abgeschnittene Touch-Ziele darstellen.
-**Fertig wenn:** Platzhalter-Szene läuft mit 60 fps.
+**Prompt:** `GameWidget` und Szenen-Manager (Wohnung, Growshop, Job-Overlay, Entsorgung) mit klaren Asset-Contracts, Layer-Reihenfolge, Ankern, Hitboxes und Viewport-Scaling aufsetzen. Das Spiel liest Zustand über Provider (nur Lesen) und sendet Aktionen als Intents an den Core (keine Regeln im Game). Kamera/Viewport auf Landscape-Canvas 1920×1080 (16:9) mit Safe-Area auslegen. Keine provisorischen Renderings oder Ersatzgrafiken erstellen; die visuelle Szene wird erst mit den freigegebenen Assets aufgebaut.
+**Fertig wenn:** Szenenarchitektur, Asset-Lader, Fehler-/Missing-Asset-Handling und Input-Routing getestet sind; visuelle Abnahme erfolgt mit echten Assets.
 
 ### M9.2 Wohnung und Zelt
-**Prompt:** Horizontale Wohnungsszene im Landscape-Viewport: Layer für Hintergrund Tag/Abend/Nacht nach echter lokaler Zeit, Zelt geschlossen/offen, Pflanzen je Phase/Zustand, Equipment-Sprites, Tablet für „Lernen“ und Biotonne. Die Szene nutzt die 1920×1080-Referenzfläche, ordnet Zelt und Wohnraum nebeneinander an und hält HUD-/Touch-Bereiche frei. Pflanzen-Sprites nach Namensschema `pflanze_<phase>_<zustand>.png`; fehlende Assets durch Platzhalter. Equipment verwendet nur dann eine separate In-Game-Perspektive, wenn die Shop-Ansicht für Montage, Maßstab oder Form nicht passt. Im MVP zeigt die LED-Lampe AUS/EIN über zwei deckungsgleiche Zustandsbilder. Der Umluftventilator spielt Rotorframes abhängig von der eingestellten Drehzahl ab (bei 0 aus, höhere Stufe schneller); das Gehäuse bleibt stehen. Alle übrigen Equipment-Assets bleiben statisch. Flexschlauch und Stromkabel erhalten nur die tatsächlich benötigten Einbau-/Verlaufsformen. Displaywerte werden als dynamisches UI-Overlay gerendert. Interaktion per Tippen auf Objekte öffnet Panels (M8.7).
+**Prompt:** Horizontale Wohnungsszene im Landscape-Viewport: Layer für Hintergrund Tag/Abend/Nacht nach echter lokaler Zeit, Zelt geschlossen/offen, Pflanzen je Phase/Zustand, Equipment-Sprites, Tablet für „Lernen“ und Biotonne. Die Szene nutzt die 1920×1080-Referenzfläche, ordnet Zelt und Wohnraum nebeneinander an und hält HUD-/Touch-Bereiche frei. Pflanzen-Sprites nach Namensschema `pflanze_<phase>_<zustand>.webp`; die Szene wird erst umgesetzt, wenn die erforderlichen freigegebenen Assets vorliegen. Keine Platzhalter oder prozeduralen Ersatzmotive. Equipment verwendet nur dann eine separate In-Game-Perspektive, wenn die Shop-Ansicht für Montage, Maßstab oder Form nicht passt. Im MVP zeigt die LED-Lampe AUS/EIN über zwei deckungsgleiche Zustandsbilder. Der Umluftventilator spielt Rotorframes abhängig von der eingestellten Drehzahl ab (bei 0 aus, höhere Stufe schneller); das Gehäuse bleibt stehen. Alle übrigen Equipment-Assets bleiben statisch. Flexschlauch und Stromkabel erhalten nur die tatsächlich benötigten Einbau-/Verlaufsformen. Displaywerte werden als dynamisches UI-Overlay gerendert. Interaktion per Tippen auf Objekte öffnet Panels (M8.7).
 **Fertig wenn:** Alle Phasen/Zustände sichtbar, Tag/Nacht wechselt.
 
 ### M9.3 Charakter
@@ -371,8 +404,9 @@ Stand 13.12.2026 · Phasen M0–M11 · jeder Task ist ein fertiger Prompt für d
 **Fertig wenn:** Laufen/Stehen/Interagieren, Anpassung gespeichert.
 
 ### M9.4 Growshop-Szene
-**Prompt:** Statische Szene mit Verkäufer-Portrait, Regalen je Kategorie (Hotspots), Übergang zur Shop-UI (M8.6). Humorvolle Dialogzeilen aus ARB (mindestens 10 Varianten).
-**Fertig wenn:** Szene verlinkt mit Shop-UI.
+**Prompt:** Integriere ausschließlich die freigegebenen Growshop-Assets: Clean Plate/Layer, Theke, Regale je Kategorie (Hotspots), Verkäufer-NPC und Zustände, Samenbank-Symbole und definierte Overlays. Verbinde die Hotspots mit dem fertigen Shop-UI (M8.6/M7.4). Dialoge nur aus freigegebenen lokalisierten ARB-Texten; keine improvisierten Fakten oder nicht abgestimmten Dialoginhalte.
+**Startbedingung:** Alle benötigten Growshop-Assets liegen im Repository, sind durch die Asset-Pipeline verarbeitet und visuell freigegeben.
+**Fertig wenn:** Szene mit echten Assets vollständig interaktiv und mit Shop/Inventar verbunden ist.
 
 ### M9.5 Job-Overlay
 **Prompt:** Während der Schicht zeigt die Hauptszene den Job-Ort (Hintergrund + Charakter-Animation), Wohnungsaktionen gesperrt, Lernen weiter möglich. Fortschrittsbalken der Schicht (lokale Uhr).
