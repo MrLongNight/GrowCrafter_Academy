@@ -1,0 +1,117 @@
+import unittest
+
+from scene_spec import compile_scene_spec, parse_markdown_directives
+
+
+class MarkdownDirectiveParserTests(unittest.TestCase):
+    def test_parses_machine_directive_block_and_source_line(self):
+        fence = chr(96) * 3
+        guide = "\n".join([
+            "# Scene", "",
+            fence + "growcrafter-directives",
+            '{"scene":"growshop","directives":[{"asset":"fan","sequences":[{"row":1,"fps":6,"playback":"loop"}]}]}',
+            fence, ""
+        ])
+        result = parse_markdown_directives(guide, "growshop")
+        self.assertFalse(result["errors"])
+        self.assertEqual(result["directives"][0]["asset"], "fan")
+        self.assertGreater(result["directives"][0]["source_line"], 1)
+
+    def test_invalid_json_reports_markdown_line_number(self):
+        fence = chr(96) * 3
+        guide = "\n".join(["# Scene", "", fence + "growcrafter-directives",
+                            '{"scene":"growshop", "directives": [', fence, ""])
+        result = parse_markdown_directives(guide, "growshop")
+        self.assertTrue(result["errors"])
+        self.assertIn("line", result["errors"][0].lower())
+        self.assertIn("4", result["errors"][0])
+
+
+class SceneSpecResolutionTests(unittest.TestCase):
+    def _manifest(self, **overrides):
+        asset = {
+            "id": "fan",
+            "repo_path": "game_assets/scenes/wohnzimmer/l2_dynamic/fan__loop4x2__m_NEW.png",
+            "mode": "loop4x2",
+            "columns": 4,
+            "rows": 2,
+            "frame_count": 8,
+            "cells_or_frames": {"fps": 6},
+            "background": None,
+        }
+        asset.update(overrides)
+        return {"scene": "wohnzimmer", "assets": [asset]}
+
+    def _guide(self, directive):
+        fence = chr(96) * 3
+        return "\n".join([fence + "growcrafter-directives",
+                           '{"scene":"wohnzimmer","directives":[' + directive + "]}",
+                           fence, ""])
+
+    def test_rows_without_layout_is_an_import_error(self):
+        result = compile_scene_spec(self._manifest(), "# Guide")
+        self.assertTrue(any("layout" in error for error in result["errors"]))
+
+    def test_row_groups_requires_exactly_one_sequence_per_row(self):
+        manifest = self._manifest(layout="row_groups")
+        result = compile_scene_spec(manifest, self._guide(
+            '{"asset":"fan","sequences":[{"row":1,"fps":6}]}'
+        ))
+        self.assertTrue(any("sequences" in error.lower() and "2" in error for error in result["errors"]))
+
+    def test_row_group_records_derive_frames_per_sequence_without_losing_frame_count(self):
+        manifest = self._manifest(layout="row_groups")
+        result = compile_scene_spec(manifest, self._guide(
+            '{"asset":"fan","sequences":[{"id":"ceiling_fan","row":1,"fps":6},'
+            '{"id":"table_fan","row":2,"fps":5}]}'
+        ))
+        self.assertFalse(result["errors"])
+        record = result["assets"][0]
+        self.assertEqual(record["frame_count"], 8)
+        self.assertEqual(record["frames_per_sequence"], 4)
+        self.assertEqual([item["row"] for item in record["sequences"]], [1, 2])
+        self.assertEqual(record["sequences"][0]["id"], "ceiling_fan")
+        self.assertEqual(record["sequences"][1]["fps"], 5)
+
+    def test_manifest_wins_but_conflicting_explicit_md_fps_is_an_error(self):
+        manifest = self._manifest(layout="row_groups", cells_or_frames={"fps": 6})
+        result = compile_scene_spec(manifest, self._guide(
+            '{"asset":"fan","sequences":[{"row":1,"fps":4},{"row":2,"fps":6}]}'
+        ))
+        self.assertTrue(result["conflicts"])
+        self.assertTrue(any("fps" in error for error in result["errors"]))
+
+    def test_import_waiver_acknowledges_exact_conflict(self):
+        manifest = self._manifest(layout="row_groups", cells_or_frames={"fps": 6})
+        waivers = {"waivers": [{
+            "asset": "fan", "field": "fps", "reason": "explicit reviewed exception", "date": "2026-12-13"
+        }]}
+        result = compile_scene_spec(manifest, self._guide(
+            '{"asset":"fan","sequences":[{"row":1,"fps":4},{"row":2,"fps":6}]}'
+        ), waivers=waivers)
+        self.assertFalse(result["errors"])
+        self.assertTrue(result["conflicts"][0]["waived"])
+
+    def test_legacy_guide_is_warning_only_and_does_not_supply_values(self):
+        manifest = self._manifest(layout="row_groups")
+        guide = "The fan has 4–6 FPS with Ping-Pong playback and an Einmal-Trigger."
+        result = compile_scene_spec(manifest, guide)
+        self.assertTrue(result["warnings"])
+        self.assertIsNone(result["assets"][0]["sequences"][0].get("fps"))
+
+    def test_frame_count_must_equal_columns_times_rows(self):
+        result = compile_scene_spec(self._manifest(layout="row_groups", frame_count=7), "# Guide")
+        self.assertTrue(any("frame_count" in error for error in result["errors"]))
+
+    def test_manifest_fields_and_null_values_are_preserved(self):
+        manifest = self._manifest(layout="row_groups", custom_animation={"mode": "swing"}, background=None)
+        result = compile_scene_spec(manifest, self._guide(
+            '{"asset":"fan","sequences":[{"row":1},{"row":2}]}'
+        ))
+        record = result["assets"][0]
+        self.assertIn("custom_animation", record)
+        self.assertIsNone(record["background"])
+
+
+if __name__ == "__main__":
+    unittest.main()
