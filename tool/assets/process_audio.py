@@ -52,7 +52,7 @@ def _run_ffmpeg(source,out,kind,channels,target=None):
         maximum,_,_=_volume_stats(source)
         if maximum==float("-inf"): raise ValueError("komplette Stille")
         gain=max(-24.0,min(24.0,-1.0-maximum))
-        filters=f"silenceremove=start_periods=1:start_threshold=-55dB:start_silence=0.02:stop_periods=1:stop_threshold=-55dB:stop_silence=0.05,volume={gain:.2f}dB,alimiter=limit=0.891251:level=disabled"
+        filters=f"silenceremove=start_periods=1:start_threshold=-55dB:start_silence=0.02:stop_periods=1:stop_threshold=-55dB:stop_silence=0.05,volume={gain:.2f}dB,alimiter=limit=0.891251:level=disabled,volume=-1dB"
     else:
         values=_loudnorm_measure(source,target)
         filters=(f"loudnorm=I={target}:LRA=7:TP=-1:measured_I={values['input_i']}:"
@@ -127,7 +127,10 @@ def process_root(root="game_assets",force=False):
             if not force and _has_processed(folder,info["name"],info["kind"]):
                 report.append(f"- SKIP {source.name}: processed sibling already exists"); continue
             path,record,error=process_file(source)
-            meta["audio"]=[r for r in meta["audio"] if r.get("file")!=record["file"]]
+            stem=f"{info['name']}_{info['kind']}_"
+            meta["audio"]=[entry for entry in meta["audio"]
+                           if not (entry.get("status") in ("QA","FAIL")
+                                   and Path(str(entry.get("file",""))).name.startswith(stem))]
             meta["audio"].append(record); processed+=1
             report.append(f"- {'FAIL' if error else 'QA'} {source.name}: {error or record['file']}")
         meta_path.write_text(json.dumps(meta,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
