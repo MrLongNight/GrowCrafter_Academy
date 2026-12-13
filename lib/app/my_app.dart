@@ -39,6 +39,8 @@ class MyApp extends ConsumerStatefulWidget {
   ConsumerState<MyApp> createState() => _MyAppState();
 }
 
+enum _AppRoute { dashboard, settings, growRoom }
+
 class _MyAppState extends ConsumerState<MyApp> {
   final ValueNotifier<Locale?> _selectedLocale = ValueNotifier(null);
   final ValueNotifier<bool> _examsEnabled = ValueNotifier(true);
@@ -46,6 +48,7 @@ class _MyAppState extends ConsumerState<MyApp> {
   bool _sessionReady = false;
   bool _showIntro = false;
   AppLifecycleService? _lifecycle;
+  final List<_AppRoute> _routes = [];
 
   @override
   void initState() {
@@ -104,22 +107,18 @@ class _MyAppState extends ConsumerState<MyApp> {
     super.dispose();
   }
 
-  Future<void> _openGrowRoom(BuildContext context) async {
+  Future<void> _openGrowRoom() async {
     await SystemChrome.setPreferredOrientations(const [
       DeviceOrientation.landscapeLeft,
       DeviceOrientation.landscapeRight,
     ]);
-    if (!context.mounted) return;
-    await Navigator.of(context)
-        .push(MaterialPageRoute<void>(builder: (_) => const GrowRoomScreen()));
-    await SystemChrome.setPreferredOrientations(const [
-      DeviceOrientation.portraitUp,
-    ]);
+    if (!mounted) return;
+    _pushRoute(_AppRoute.growRoom);
   }
 
   Widget _homeScreen() => HomeScreen(
-    onOpenGame: (context) => unawaited(_openGrowRoom(context)),
-    onOpenSettings: _openSettings,
+    onOpenGame: (_) => unawaited(_openGrowRoom()),
+    onOpenSettings: (_) => _openSettings(),
   );
 
   Widget _mainMenu() => MainMenuScreen(
@@ -128,10 +127,10 @@ class _MyAppState extends ConsumerState<MyApp> {
         !kIsWeb &&
         (defaultTargetPlatform == TargetPlatform.android ||
             defaultTargetPlatform == TargetPlatform.iOS),
-    onContinue: _openDashboard,
+    onContinue: (_) => _openDashboard(),
     onNewGame: _startNewGame,
-    onOpenGrowRoom: (context) => unawaited(_openGrowRoom(context)),
-    onOpenSettings: _openSettings,
+    onOpenGrowRoom: (_) => unawaited(_openGrowRoom()),
+    onOpenSettings: (_) => _openSettings(),
     onExit: () {
       if (!kIsWeb &&
           (defaultTargetPlatform == TargetPlatform.android ||
@@ -141,17 +140,31 @@ class _MyAppState extends ConsumerState<MyApp> {
     },
   );
 
-  void _openDashboard(BuildContext context) {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (shellContext) => AcademyShellScreen(
-          onReturnToMenu: () => Navigator.of(shellContext).pop(),
-          onOpenGame: () => unawaited(_openGrowRoom(shellContext)),
-          onOpenSettings: () => _openSettings(shellContext),
-        ),
-      ),
-    );
+  void _pushRoute(_AppRoute route) {
+    if (!mounted) return;
+    setState(() => _routes.add(route));
   }
+
+  void _openDashboard() => _pushRoute(_AppRoute.dashboard);
+
+  Widget _buildRoute(_AppRoute route) => switch (route) {
+    _AppRoute.dashboard => Builder(
+      builder: (routeContext) => AcademyShellScreen(
+        onReturnToMenu: () => Navigator.of(routeContext).pop(),
+        onOpenGame: () => unawaited(_openGrowRoom()),
+        onOpenSettings: _openSettings,
+      ),
+    ),
+    _AppRoute.settings => SettingsScreen(
+      selectedLocale: _selectedLocale,
+      examsEnabled: _examsEnabled,
+      onLocaleChanged: (locale) => _selectedLocale.value = locale,
+      onExamsEnabledChanged: _updateExamsEnabled,
+    ),
+    _AppRoute.growRoom => const GrowRoomScreen(),
+  };
+
+  void _openSettings() => _pushRoute(_AppRoute.settings);
 
   void _startNewGame(BuildContext context) {
     final now = ref.read(clockProvider).nowUtc();
@@ -164,7 +177,7 @@ class _MyAppState extends ConsumerState<MyApp> {
     final session = ref.read(gameSessionProvider.notifier);
     session.currentState = next;
     session.scheduleSave();
-    _openDashboard(context);
+    _openDashboard();
   }
 
   void _openSettings(BuildContext context) {
@@ -215,11 +228,43 @@ class _MyAppState extends ConsumerState<MyApp> {
           supportedLocales: AppLocalizations.supportedLocales,
           localeResolutionCallback: _resolveLocale,
           theme: AcademyTheme.light(),
-          home: widget.showMainMenu
-              ? (_showIntro
-                    ? IntroScreen(onComplete: _completeIntro)
-                    : _mainMenu())
-              : _homeScreen(),
+          home: Navigator(
+            pages: [
+              MaterialPage<void>(
+                key: ValueKey<String>(
+                  _showIntro
+                      ? 'intro'
+                      : widget.showMainMenu
+                      ? 'main-menu'
+                      : 'home',
+                ),
+                child: widget.showMainMenu
+                    ? (_showIntro
+                          ? IntroScreen(onComplete: _completeIntro)
+                          : _mainMenu())
+                    : _homeScreen(),
+              ),
+              for (var index = 0; index < _routes.length; index++)
+                MaterialPage<void>(
+                  key: ValueKey<String>(
+                    '${_routes[index].name}-$index',
+                  ),
+                  child: _buildRoute(_routes[index]),
+                ),
+            ],
+            onDidRemovePage: (page) {
+              if (_routes.isEmpty) return;
+              final removed = _routes.removeLast();
+              if (removed == _AppRoute.growRoom) {
+                unawaited(
+                  SystemChrome.setPreferredOrientations(const [
+                    DeviceOrientation.portraitUp,
+                  ]),
+                );
+              }
+              setState(() {});
+            },
+          ),
         );
       },
     );
