@@ -148,7 +148,9 @@ final class WalletLedgerEntry {
     final direction = _readDirection(json['direction']);
     final reason = _readReason(json['reason']);
     if (!_isReasonAllowed(direction, reason)) {
-      throw const FormatException('Invalid wallet ledger reason for direction.');
+      throw const FormatException(
+        'Invalid wallet ledger reason for direction.',
+      );
     }
 
     return WalletLedgerEntry._(
@@ -208,8 +210,7 @@ final class Wallet {
     if (coins < 0) {
       throw ArgumentError.value(coins, 'coins');
     }
-    if (this.ledger.isNotEmpty &&
-        this.ledger.last.balanceAfter != coins) {
+    if (this.ledger.isNotEmpty && this.ledger.last.balanceAfter != coins) {
       throw ArgumentError.value(ledger, 'ledger');
     }
   }

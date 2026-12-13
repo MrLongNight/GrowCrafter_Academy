@@ -14,11 +14,8 @@ void main() {
       ];
 
       for (final reason in reasons) {
-        final result = Wallet(coins: 500).credit(
-          amount: 25,
-          reason: reason,
-          atUtc: now,
-        );
+        final result = Wallet(coins: 500)
+            .credit(amount: 25, reason: reason, atUtc: now);
 
         expect(result, isA<WalletTransactionApplied>());
         final applied = result as WalletTransactionApplied;
@@ -32,11 +29,8 @@ void main() {
 
     test('rejects spending reasons as income', () {
       for (final reason in [WalletReason.shopPurchase, WalletReason.fine]) {
-        final result = Wallet(coins: 500).credit(
-          amount: 10,
-          reason: reason,
-          atUtc: now,
-        );
+        final result = Wallet(coins: 500)
+            .credit(amount: 10, reason: reason, atUtc: now);
 
         expect(result, isA<WalletTransactionRejected>());
         expect(
@@ -52,11 +46,8 @@ void main() {
       expect(SpendReason.values, [SpendReason.shopPurchase, SpendReason.fine]);
 
       for (final reason in SpendReason.values) {
-        final result = Wallet(coins: 50).debit(
-          amount: 20,
-          reason: reason,
-          atUtc: now,
-        );
+        final result = Wallet(coins: 50)
+            .debit(amount: 20, reason: reason, atUtc: now);
 
         expect(result, isA<WalletTransactionApplied>());
         final applied = result as WalletTransactionApplied;
