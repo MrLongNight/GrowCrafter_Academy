@@ -42,27 +42,4 @@ void main() {
     await tester.pump();
     expect(completed, isTrue);
   });
-
-  testWidgets('intro pauses while the app is backgrounded', (tester) async {
-    var completed = false;
-    await tester.pumpWidget(
-      MaterialApp(
-        locale: const Locale('de'),
-        localizationsDelegates: const [
-          AppLocalizations.delegate,
-          ...GlobalMaterialLocalizations.delegates,
-        ],
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: IntroScreen(onComplete: () => completed = true),
-      ),
-    );
-    await tester.pump(const Duration(milliseconds: 900));
-    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
-    await tester.pump(const Duration(seconds: 3));
-    expect(completed, isFalse);
-
-    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
-    await tester.pump(const Duration(milliseconds: 2500));
-    expect(completed, isTrue);
-  });
 }
