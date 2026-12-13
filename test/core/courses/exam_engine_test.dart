@@ -108,7 +108,7 @@ void main() {
       expect(
         () => engine.startAttempt(
           partId: 'part_1',
-          pool: duplicate,
+          pool: ExamPool(id: 'duplicate', questions: duplicate),
           attemptNumber: 1,
         ),
         throwsArgumentError,

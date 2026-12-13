@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:growcrafter_academy/core/courses/course_models.dart';
 import 'package:growcrafter_academy/core/courses/exam_engine.dart';
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/time/clock.dart';
@@ -60,7 +61,10 @@ void main() {
       );
       expect(
         () => engine.startAttempt(
-          pool: finalPool().take(29).toList(),
+          pool: ExamPool(
+            id: 'indoor_basics_final',
+            questions: finalPool().questions.take(29).toList(),
+          ),
           requiredPartIds: finalPartIds,
           attemptNumber: 1,
         ),
