@@ -201,14 +201,15 @@ abstract final class ShopService {
   static ShopPurchaseResult purchase({
     required String itemId,
     required ShopCatalog catalog,
-    required Set<String> unlockedCategoryIds,
     required GameState state,
     required DateTime atUtc,
   }) {
     final availability = canBuy(
       itemId: itemId,
       catalog: catalog,
-      unlockState: CourseUnlockState(unlockedCategoryIds: unlockedCategoryIds),
+      unlockState: CourseUnlockState(
+        unlockedCategoryIds: state.unlocks.categories.toSet(),
+      ),
       wallet: state.wallet,
     );
     final failure = switch (availability) {
@@ -318,7 +319,7 @@ abstract final class ShopService {
                 ...state.room.equipment.items,
                 itemId: EquipmentItemState(
                   id: itemId,
-                  type: item.categoryId,
+                  type: item.id,
                   tier: item.specs['tier'] is String
                       ? item.specs['tier']! as String
                       : 'basic',

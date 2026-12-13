@@ -7,6 +7,9 @@ import 'package:growcrafter_academy/core/economy/shop_service.dart';
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
 
+GameState withUnlockedCategories(GameState state, Set<String> categories) =>
+    state.copyWith(unlocks: state.unlocks.copyWith(categories: categories.toList()));
+
 Future<ShopCatalog> loadCatalog() async => ShopCatalog.fromJson(
   jsonDecode(await File('assets/data/catalog.json').readAsString())
       as Map<String, Object?>,
@@ -24,8 +27,7 @@ void main() {
       final result = ShopService.purchase(
         itemId: 'grow_tent',
         catalog: catalog,
-        unlockedCategoryIds: {'climate_tent'},
-        state: initial,
+        state: withUnlockedCategories(initial, {'climate_tent'}),
         atUtc: now,
       );
       expect(result, isA<ShopPurchaseApplied>());
@@ -46,8 +48,7 @@ void main() {
       state = (ShopService.purchase(
         itemId: 'substrate_mix',
         catalog: catalog,
-        unlockedCategoryIds: {'substrate_pots'},
-        state: state,
+        state: withUnlockedCategories(state, {'substrate_pots'}),
         atUtc: now.add(Duration(minutes: i)),
       ) as ShopPurchaseApplied).state;
     }
@@ -81,7 +82,6 @@ void main() {
     final locked = ShopService.purchase(
       itemId: 'amber_drift_seed_pack',
       catalog: catalog,
-      unlockedCategoryIds: {},
       state: initial,
       atUtc: now,
     ) as ShopPurchaseRejected;
@@ -91,8 +91,7 @@ void main() {
     final poor = ShopService.purchase(
       itemId: 'grow_tent',
       catalog: catalog,
-      unlockedCategoryIds: {'climate_tent'},
-      state: poorState,
+      state: withUnlockedCategories(poorState, {'climate_tent'}),
       atUtc: now,
     ) as ShopPurchaseRejected;
     expect(locked.reason, ShopPurchaseFailure.categoryLocked);
@@ -108,8 +107,7 @@ void main() {
       state = (ShopService.purchase(
         itemId: id,
         catalog: catalog,
-        unlockedCategoryIds: {item.categoryId},
-        state: state,
+        state: withUnlockedCategories(state, {item.categoryId}),
         atUtc: now,
       ) as ShopPurchaseApplied).state;
       state = (ShopService.equipItem(
@@ -120,7 +118,7 @@ void main() {
     }
     expect(state.room.tent, 'grow_tent');
     expect(state.room.plantSlots, 3);
-    expect(state.room.equipment.items.containsKey('led_lamp'), isTrue);
+    expect(state.room.equipment.items['led_lamp']?.type, 'led_lamp');
     expect(state.inventory, isEmpty);
     expect(
       ShopService.equipItem(
@@ -148,8 +146,7 @@ void main() {
     state = (ShopService.purchase(
       itemId: tent.id,
       catalog: custom,
-      unlockedCategoryIds: {tent.categoryId},
-      state: state,
+      state: withUnlockedCategories(state, {tent.categoryId}),
       atUtc: now,
     ) as ShopPurchaseApplied).state;
     state = (ShopService.equipItem(
@@ -161,8 +158,7 @@ void main() {
     state = (ShopService.purchase(
       itemId: lamp.id,
       catalog: custom,
-      unlockedCategoryIds: {lamp.categoryId},
-      state: state,
+      state: withUnlockedCategories(state, {lamp.categoryId}),
       atUtc: now,
     ) as ShopPurchaseApplied).state;
     final installed = ShopService.equipItem(
@@ -185,8 +181,7 @@ void main() {
     final bought = ShopService.purchase(
       itemId: 'nutrient_set',
       catalog: catalog,
-      unlockedCategoryIds: {'nutrients'},
-      state: initial,
+      state: withUnlockedCategories(initial, {'nutrients'}),
       atUtc: now,
     ) as ShopPurchaseApplied;
     expect(
