@@ -1,0 +1,140 @@
+"""Tests for incremental asset planning and render-vs-metadata invalidation."""
+import hashlib
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from plan_game_assets import build_plan, PROCESSOR_VERSION
+
+
+class AssetPlanTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.base = Path(self.temp.name)
+        self.root = self.base / "game_assets"
+        self.folder = self.root / "scenes" / "wohnzimmer" / "l2_dynamic"
+        self.folder.mkdir(parents=True)
+        self.source = self.folder / "fan__loop4x2__m_NEW.png"
+        self.source.write_bytes(b"synthetic-source-v1")
+        self.index_path = self.root / "scenes" / "wohnzimmer" / "ASSET_IMPORT_INDEX.json"
+        self._write_index(fps=6)
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def _write_index(self, fps):
+        record = {
+            "id": "fan",
+            "target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/fan__loop4x2__m_NEW.png",
+            "layout": "row_groups",
+            "columns": 4,
+            "rows": 2,
+            "frame_count": 8,
+            "frames_per_sequence": 4,
+            "sequences": [
+                {"id": "ceiling_fan", "row": 1, "fps": fps, "playback": "loop", "order": [1, 2, 3, 4]},
+                {"id": "table_fan", "row": 2, "fps": 5, "playback": "loop", "order": [1, 2, 3, 4]},
+            ],
+            "integration_resolved": {
+                "layout": "row_groups",
+                "sequences": [
+                    {"id": "ceiling_fan", "row": 1, "fps": fps, "playback": "loop", "order": [1, 2, 3, 4]},
+                    {"id": "table_fan", "row": 2, "fps": 5, "playback": "loop", "order": [1, 2, 3, 4]},
+                ],
+                "background": "magenta_#FF00FE",
+                "anchor_source": "bottom_center",
+            },
+            "background": "magenta_#FF00FE",
+            "anchor_source": "bottom_center",
+        }
+        self.index_path.write_text(json.dumps({
+            "schema_version": 2, "scene": "wohnzimmer", "assets": [record]
+        }), encoding="utf-8")
+
+    def _first_plan_and_write_ledger(self):
+        plan = build_plan(self.root)
+        self.assertEqual(len(plan["render"]), 1)
+        item = plan["render"][0]
+        self.assertEqual(item["source"], "scenes/wohnzimmer/l2_dynamic/fan__loop4x2__m_NEW.png")
+        ledger = {"schema_version": 1, "sources": {
+            item["source"]: {
+                "sha256": item["sha256"],
+                "processor_version": item["processor_version"],
+                "params_hash": item["params_hash"],
+                "render_params_hash": item["render_params_hash"],
+                "integration_hash": item["integration_hash"],
+                "outputs": item["outputs"],
+                "processed_at": "2026-12-13T00:00:00Z",
+            }
+        }}
+        state = self.root / "_state"
+        state.mkdir(parents=True, exist_ok=True)
+        (state / "processed_sources.json").write_text(json.dumps(ledger), encoding="utf-8")
+        for relative in item["outputs"]:
+            output = self.root.parent / relative
+            output.parent.mkdir(parents=True, exist_ok=True)
+            output.write_bytes(b"existing-qa-output")
+        return item
+
+    def test_new_source_is_planned_for_render(self):
+        plan = build_plan(self.root)
+        self.assertEqual(len(plan["render"]), 1)
+        self.assertFalse(plan["metadata_only"])
+        self.assertFalse(plan["skip"])
+        self.assertEqual(plan["render"][0]["reason"], "new_source")
+
+    def test_unchanged_source_with_all_outputs_is_skipped(self):
+        self._first_plan_and_write_ledger()
+        plan = build_plan(self.root)
+        self.assertEqual(plan["render"], [])
+        self.assertEqual(plan["metadata_only"], [])
+        self.assertEqual(len(plan["skip"]), 1)
+
+    def test_integration_only_change_is_metadata_only(self):
+        self._first_plan_and_write_ledger()
+        self._write_index(fps=8)
+        plan = build_plan(self.root)
+        self.assertEqual(plan["render"], [])
+        self.assertEqual(len(plan["metadata_only"]), 1)
+        self.assertIn("fps", plan["metadata_only"][0]["reason"])
+
+    def test_source_sha_change_requires_render(self):
+        self._first_plan_and_write_ledger()
+        self.source.write_bytes(b"synthetic-source-v2")
+        plan = build_plan(self.root)
+        self.assertEqual(len(plan["render"]), 1)
+        self.assertEqual(plan["render"][0]["reason"], "source_changed")
+
+    def test_processor_version_change_requires_render(self):
+        self._first_plan_and_write_ledger()
+        plan = build_plan(self.root, processor_version="test-next-version")
+        self.assertEqual(len(plan["render"]), 1)
+        self.assertEqual(plan["render"][0]["reason"], "processor_version_changed")
+
+    def test_missing_output_requires_render(self):
+        self._first_plan_and_write_ledger()
+        plan = build_plan(self.root)
+        output = self.root.parent / plan["skip"][0]["outputs"][0]
+        output.unlink()
+        plan = build_plan(self.root)
+        self.assertEqual(len(plan["render"]), 1)
+        self.assertEqual(plan["render"][0]["reason"], "outputs_missing")
+
+    def test_row_group_plan_has_grouped_output_names_and_frames_per_sequence(self):
+        plan = build_plan(self.root)
+        outputs = plan["render"][0]["outputs"]
+        self.assertEqual(len(outputs), 8)
+        self.assertTrue(any("_trans_g02_f04_QA.webp" in value for value in outputs))
+
+    def test_force_is_selective_and_never_implicitly_global(self):
+        other = self.folder / "curtains__loop4x1__s_NEW.png"
+        other.write_bytes(b"other")
+        plan = build_plan(self.root, only=["wohnzimmer/fan"], force=True)
+        self.assertEqual([item["source"].split("/")[-1] for item in plan["render"]], [self.source.name])
+        self.assertEqual(plan["skip"], [])
+        self.assertFalse(plan["errors"])
+
+
+if __name__ == "__main__":
+    unittest.main()
