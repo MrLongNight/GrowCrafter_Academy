@@ -199,9 +199,12 @@ class GameAssetPipelineTests(unittest.TestCase):
     def test_failed_audio_sibling_is_not_treated_as_processed(self):
         with tempfile.TemporaryDirectory() as temp:
             folder = Path(temp)
-            (folder / "ambient_loop_FAIL.ogg").write_bytes(b"placeholder")
+            failed = folder / "ambient_loop_FAIL.ogg"
+            failed.write_bytes(b"placeholder")
             self.assertFalse(process_audio._has_processed(folder, "ambient", "loop"))
             (folder / "ambient_loop_QA.ogg").write_bytes(b"placeholder")
+            self.assertFalse(process_audio._has_processed(folder, "ambient", "loop"))
+            failed.unlink()
             self.assertTrue(process_audio._has_processed(folder, "ambient", "loop"))
 
     def test_audio_peak_correction_only_attenuates_to_headroom(self):
@@ -215,7 +218,7 @@ class GameAssetPipelineTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             folder = Path(temp) / "audio" / "music"
             folder.mkdir(parents=True)
-            source = folder / "ambient_loop__loop_NEW.ogg"
+            source = folder / "ambient__loop_NEW.ogg"
             source.write_bytes(b"source")
 
             def fake_encode(_source, output, *_args, **_kwargs):
