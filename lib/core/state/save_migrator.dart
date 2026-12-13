@@ -37,6 +37,8 @@ abstract final class SaveMigrator {
           result = _migrateV5ToV6(result);
         case 6:
           result = _migrateV6ToV7(result);
+        case 7:
+          result = _migrateV7ToV8(result);
         default:
           throw FormatException(
             'No migration exists for save schema $version.',

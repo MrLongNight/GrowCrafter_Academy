@@ -54,6 +54,24 @@ void main() {
     expect(state.progress['xp'], 17);
     expect(state.toJson()['sim'], migrated['sim']);
   });
+  test('migrates v7 inventory entries to schema v8 without data loss', () {
+    final source = GameState.initial(
+      nowUtc: DateTime.utc(2026, 12, 13),
+      rng: SeededRng(42),
+    ).toJson()
+      ..['schemaVersion'] = 7
+      ..['inventory'] = [
+        {'itemId': 'substrate_mix', 'quantity': 2, 'remainingUnits': 35.5},
+      ];
+
+    final migrated = SaveMigrator.migrate(source);
+
+    expect(migrated['schemaVersion'], 8);
+    expect(migrated['inventory'], [
+      {'itemId': 'substrate_mix', 'quantity': 2, 'remainingUnits': 35.5},
+    ]);
+  });
+
   test('defaults a legacy save without a speed factor to x1', () async {
     final fixture = await File('test/fixtures/save/v2.json').readAsString();
     final source = jsonDecode(fixture) as Map<String, Object?>;

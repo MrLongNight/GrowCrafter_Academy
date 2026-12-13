@@ -7,14 +7,30 @@ import 'package:growcrafter_academy/core/state/game_state.dart';
 
 /// Result of the non-mutating purchase availability check.
 enum ShopAvailability {
+  /// Item exists, is unlocked and is affordable.
   available,
+
+  /// Item identifier is absent from the catalogue.
   unknownItem,
+
+  /// The item's course category is locked.
   categoryLocked,
+
+  /// Wallet balance is below the item's price.
   insufficientCoins,
 }
 
 /// Why a purchase was rejected.
-enum ShopPurchaseFailure { unknownItem, categoryLocked, insufficientCoins }
+enum ShopPurchaseFailure {
+  /// Item identifier is absent from the catalogue.
+  unknownItem,
+
+  /// The item's course category is locked.
+  categoryLocked,
+
+  /// Wallet balance is below the item's price.
+  insufficientCoins,
+}
 
 /// Base result of an atomic purchase.
 sealed class ShopPurchaseResult {
@@ -24,38 +40,76 @@ sealed class ShopPurchaseResult {
 /// Purchase completed with a new immutable game state.
 final class ShopPurchaseApplied extends ShopPurchaseResult {
   const ShopPurchaseApplied({required this.state, required this.item});
+  /// Updated state containing the wallet debit and inventory credit.
   final GameState state;
+
+  /// Purchased catalogue item.
   final ShopItem item;
 }
 
 /// Purchase rejected without changing the state.
 final class ShopPurchaseRejected extends ShopPurchaseResult {
   const ShopPurchaseRejected(this.reason);
+  /// Reason the purchase was rejected.
   final ShopPurchaseFailure reason;
 }
 
 /// Equipment slots represented by the MVP room state.
 enum EquipmentSlot {
+  /// Grow tent.
   tent,
+
+  /// Main LED lamp.
   lamp,
+
+  /// Exhaust ventilation.
   exhaust,
+
+  /// Carbon filter.
   carbonFilter,
+
+  /// Air circulation fan.
   circulation,
+
+  /// Temperature and humidity measurement.
   measurement,
+
+  /// Lighting timer.
   timer,
+
+  /// Tent security lock.
   security,
+
+  /// Plant pot.
   pot,
+
+  /// Reusable hand tool or post-harvest equipment.
   utility,
 }
 
 /// Non-blocking compatibility findings.
 enum ShopCompatibilityWarning {
+  /// Lamp power exceeds the tent's declared supported power.
   lampExceedsTentCapacity,
+
+  /// Exhaust airflow exceeds the tent's declared supported airflow.
   exhaustExceedsTentCapacity,
 }
 
 /// Why equipment installation failed.
-enum ShopEquipFailure { notOwned, alreadyEquipped, notEquipment, slotOccupied }
+enum ShopEquipFailure {
+  /// No uninstalled copy is present in inventory.
+  notOwned,
+
+  /// The item is already installed.
+  alreadyEquipped,
+
+  /// The catalogue item is a consumable, not installable equipment.
+  notEquipment,
+
+  /// Another item already occupies the unique slot.
+  slotOccupied,
+}
 
 /// Base result of an equipment installation.
 sealed class ShopEquipResult {
@@ -69,21 +123,32 @@ final class ShopEquipApplied extends ShopEquipResult {
     required this.item,
     List<ShopCompatibilityWarning> warnings = const [],
   }) : warnings = List.unmodifiable(warnings);
+  /// Updated state with the item installed and inventory decremented.
   final GameState state;
+
+  /// Installed catalogue item.
   final ShopItem item;
+
+  /// Non-blocking compatibility findings.
   final List<ShopCompatibilityWarning> warnings;
 }
 
 /// Equipment installation rejected without mutating state.
 final class ShopEquipRejected extends ShopEquipResult {
   const ShopEquipRejected(this.reason);
+  /// Reason installation was rejected.
   final ShopEquipFailure reason;
 }
 
 /// Why inventory consumption failed.
 enum InventoryConsumptionFailure {
+  /// The item is not present in inventory.
   notOwned,
+
+  /// The amount is not a positive supported quantity.
   invalidAmount,
+
+  /// Inventory does not contain enough remaining material.
   insufficientQuantity,
 }
 
@@ -95,12 +160,14 @@ sealed class InventoryConsumptionResult {
 /// Inventory consumption succeeded.
 final class InventoryConsumptionApplied extends InventoryConsumptionResult {
   const InventoryConsumptionApplied(this.state);
+  /// State with the consumed inventory amount removed.
   final GameState state;
 }
 
 /// Inventory consumption failed without changing state.
 final class InventoryConsumptionRejected extends InventoryConsumptionResult {
   const InventoryConsumptionRejected(this.reason);
+  /// Reason consumption was rejected.
   final InventoryConsumptionFailure reason;
 }
 
@@ -118,8 +185,9 @@ abstract final class ShopService {
     if (!unlockState.unlockedCategoryIds.contains(item.categoryId)) {
       return ShopAvailability.categoryLocked;
     }
-    if (wallet.coins < item.basePrice)
+    if (wallet.coins < item.basePrice) {
       return ShopAvailability.insufficientCoins;
+    }
     return ShopAvailability.available;
   }
 
@@ -182,17 +250,20 @@ abstract final class ShopService {
     );
   }
 
-  /// Installs an owned item; oversized equipment produces a warning, not a block.
+  /// Installs owned equipment; oversized items produce a warning, not a block.
   static ShopEquipResult equipItem({
     required String itemId,
     required ShopCatalog catalog,
     required GameState state,
   }) {
     final item = catalog.itemById(itemId);
-    if (item == null) return const ShopEquipRejected(ShopEquipFailure.notOwned);
+    if (item == null) {
+      return const ShopEquipRejected(ShopEquipFailure.notOwned);
+    }
     final slot = _slot(item.id);
-    if (slot == null)
+    if (slot == null) {
       return const ShopEquipRejected(ShopEquipFailure.notEquipment);
+    }
     final entries = parseInventory(state.inventory).toList();
     final index = entries.indexWhere(
       (entry) => entry.itemId == itemId && entry.quantity > 0,
@@ -273,10 +344,11 @@ abstract final class ShopService {
     }
     final entries = parseInventory(state.inventory).toList();
     final index = entries.indexWhere((entry) => entry.itemId == itemId);
-    if (index < 0)
+    if (index < 0) {
       return const InventoryConsumptionRejected(
         InventoryConsumptionFailure.notOwned,
       );
+    }
     final entry = entries[index];
     if (entry.remainingUnits != null) {
       if (amount > entry.remainingUnits!) {
@@ -332,7 +404,7 @@ abstract final class ShopService {
 
   static int _plantSlots(ShopItem item, int fallback) {
     final value = item.specs['plantSlots'];
-    return value is int ? value.clamp(0, 3).toInt() : fallback;
+    return value is int ? value.clamp(0, 3) : fallback;
   }
 
   static EquipmentSlot? _slot(String id) => switch (id) {
