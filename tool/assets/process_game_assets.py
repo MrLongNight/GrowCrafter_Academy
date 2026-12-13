@@ -312,9 +312,12 @@ def _scene_integration_metadata(source,root):
     # the transport extension; never fall back to a name from another folder.
     expected_parent=relative.parent
     for item in index.get("assets",[]):
-        if not isinstance(item,dict) or not isinstance(item.get("target_path"),str):
+        if not isinstance(item,dict):
             continue
-        target=Path(item["target_path"])
+        target_value=item.get("target_path") or item.get("target") or item.get("repo_target_path") or item.get("repo_path")
+        if not isinstance(target_value,str):
+            continue
+        target=Path(target_value)
         try:
             target_relative=target.relative_to("game_assets")
         except ValueError:
@@ -331,7 +334,7 @@ def _apply_scene_integration_to_existing(meta,source,root):
         return False
     info=parse_source_name(source)
     expected=set(_expected_output_stems(Path(source).parent,info))
-    payload={key:value for key,value in integration.items() if key!="target_path" and value is not None}
+    payload={key:value for key,value in integration.items() if key!="target_path"}
     changed=False
     for record in meta.get("assets",[]):
         if not isinstance(record,dict) or not isinstance(record.get("file"),str):

@@ -173,6 +173,39 @@ class SceneDocumentImportTests(unittest.TestCase):
             self.assertEqual(json.loads((scene / "ASSET_MANIFEST.json").read_text())["batch_name"], "batch-002")
             self.assertEqual(result["asset_entries"], 1)
 
+    def test_legacy_index_target_key_is_accepted_when_merging_second_batch(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            source = base / "transfer"
+            source.mkdir()
+            root = base / "game_assets"
+            scene = root / "scenes" / "growshop"
+            scene.mkdir(parents=True)
+            index_path = scene / "ASSET_IMPORT_INDEX.json"
+            index_path.write_text(json.dumps({
+                "schema_version": 1,
+                "scene": "growshop",
+                "assets": [{
+                    "target": "game_assets/scenes/growshop/l2/legacy__loop4x1__l_NEW.png",
+                    "legacy_field": "keep"
+                }]
+            }), encoding="utf-8")
+            manifest = {
+                "scene": "growshop",
+                "assets": [{
+                    "id": "new", "repo_path": "game_assets/scenes/growshop/l2/new__loop4x1__s_NEW.png",
+                    "mode": "loop4x1", "columns": 4, "rows": 1, "frame_count": 4
+                }]
+            }
+            (source / "growshop_manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+            (source / "growshop_guide.md").write_text("# Guide", encoding="utf-8")
+
+            import_scene_documents(source, root)
+
+            index = json.loads(index_path.read_text(encoding="utf-8"))
+            legacy = next(item for item in index["assets"] if "legacy__loop4x1" in item["target_path"])
+            self.assertEqual(legacy["legacy_field"], "keep")
+
 
 if __name__ == "__main__":
     unittest.main()

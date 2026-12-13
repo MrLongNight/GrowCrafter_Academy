@@ -42,7 +42,7 @@ def _target(item: dict[str, Any], scene: str) -> str:
 
 
 def _record_key(record: dict[str, Any]) -> str:
-    value = record.get("target_path") or record.get("repo_target_path") or record.get("repo_path")
+    value = record.get("target_path") or record.get("target") or record.get("repo_target_path") or record.get("repo_path")
     if not isinstance(value, str):
         raise ValueError(f"Indexed scene record has no target path: {record.get('id', '?')}")
     path = PurePosixPath(value.replace("\\", "/"))
