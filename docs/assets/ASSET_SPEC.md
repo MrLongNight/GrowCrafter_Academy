@@ -111,11 +111,11 @@ Alle Zielgrößen sind fest an die Referenz-Szene **1920×1080 (≈ 3,0 m Raumh�
 - **Bild-Ausgaben:** ausschließlich WebP: `<name>_<typ>[_f01..fNN]_<QA|FAIL|OK>.webp`. Es werden keine verarbeiteten PNG/JPEG-Dateien erzeugt.
 - **WebP-Encoding:** Qualität 90, `method=6`; kleine `xs`-Sprites dürfen verlustfrei gespeichert werden. Transparente Modi behalten ihren Alpha-Kanal.
 - **Direkter Upload:** Gemini (Nano Banana) ist der bevorzugte Weg; neue Roh-Sheets werden direkt unter `game_assets/scenes/` oder `game_assets/sprites/` gepusht. Die Import-Queue ist optional.
-- **Action:** `.github/workflows/growcrafter-asset-pipeline.yml` verarbeitet direkte Rohbild-Eingänge und Audio-Dateien. Verarbeitete Audio-Dateien werden ausschließlich als `.ogg` abgelegt.
+- **Action:** `.github/workflows/growcrafter-game-assets-pipeline.yml` verarbeitet direkte Rohbild-Eingänge und Audio-Dateien. Verarbeitete Audio-Dateien werden ausschließlich als `.ogg` abgelegt.
 
 ## 8. Automatisches Pre-QA-Gate & Freigabe
 
-Die GitHub Action (`.github/workflows/growcrafter-asset-pipeline.yml`) verarbeitet direkte `*_NEW.{png,jpg,jpeg,webp}`-Eingänge und erzeugt ausschließlich WebP-Ausgaben mit Qualität 90 / Methode 6. Sie prüft jedes erzeugte Bild vollautomatisch:
+Die GitHub Action (`.github/workflows/growcrafter-game-assets-pipeline.yml`) verarbeitet direkte `*_NEW.{png,jpg,jpeg,webp}`-Eingänge und erzeugt ausschließlich WebP-Ausgaben mit Qualität 90 / Methode 6. Sie prüft jedes erzeugte Bild vollautomatisch:
 - **Leere Zelle:** < 1 % nicht-transparente Pixel → `_FAIL`
 - **Key-Reste / Magenta-Halo:** > 0,5 % Randpixel nahe gemessener Key-Farbe → `_FAIL`
 - **Abgeschnittenes Motiv:** > 20 % opake Pixel direkt an einer ursprünglichen Zell-Schnittkante → `_FAIL`
