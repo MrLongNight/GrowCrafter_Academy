@@ -11,8 +11,14 @@ void main() {
 
     expect(theme.focusColor, AcademyTheme.accentBlue.withValues(alpha: 0.18));
     expect(theme.hoverColor, AcademyTheme.darkGreen.withValues(alpha: 0.08));
-    expect(theme.splashColor, AcademyTheme.accentOrange.withValues(alpha: 0.18));
-    expect(theme.highlightColor, AcademyTheme.darkGreen.withValues(alpha: 0.05));
+    expect(
+      theme.splashColor,
+      AcademyTheme.accentOrange.withValues(alpha: 0.18),
+    );
+    expect(
+      theme.highlightColor,
+      AcademyTheme.darkGreen.withValues(alpha: 0.05),
+    );
     expect(
       theme.filledButtonTheme.style?.minimumSize?.resolve({}),
       const Size(48, 48),
