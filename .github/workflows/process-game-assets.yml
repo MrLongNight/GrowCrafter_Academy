@@ -235,23 +235,26 @@ jobs:
             echo "No new or processed assets to commit."
             exit 0
           fi
+          git add -A game_assets/
+          if git diff --cached --quiet; then
+            echo "No new or processed assets to commit."
+            exit 0
+          fi
+          git commit -m "Sync Drive and process game assets [skip ci]"
           for attempt in 1 2 3 4 5; do
             git fetch origin main
-            # Rebase of generated binary OGG/WebP files causes false merge conflicts.
-            # Keep the runner's completed output tree, reset only the index/base to
-            # the newest main, then create a fresh commit containing the asset delta.
-            git reset --mixed origin/main
-            git add -A game_assets/
-            if git diff --cached --quiet; then
-              echo "No asset delta remains after syncing with main."
-              exit 0
+            # During rebase, "theirs" is this generated asset commit. Prefer its
+            # binary WebP/OGG outputs while accepting all non-conflicting main updates.
+            if ! git rebase -X theirs origin/main; then
+              echo "Rebase conflict on attempt $attempt/5."
+              git rebase --abort || true
+              exit 1
             fi
-            git commit -m "Sync Drive and process game assets [skip ci]"
             if git push origin HEAD:main; then
               echo "Committed and pushed all transfer and QA outputs to main."
               exit 0
             fi
-            echo "Push raced with another main commit (attempt $attempt/5); refreshing base and retrying..."
+            echo "Push raced with another main commit (attempt $attempt/5); retrying..."
           done
           echo "Could not publish processed assets after five attempts."
           exit 1
