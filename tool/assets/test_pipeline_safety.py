@@ -1,0 +1,152 @@
+"""Regression tests for import safety, selection, and processing gates."""
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from sync_drive_transfer import merge_transfer_mapping_data
+from process_game_assets import evaluate_qa_gate, process_root
+from asset_selection import resolve_asset_selection
+from validate_pipeline_state import validate_pipeline_state
+
+
+class MappingMergeTests(unittest.TestCase):
+    def test_repo_mapping_is_authoritative_and_new_drive_entries_are_enriched(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            (folder / "new.jpg").write_bytes(b"new-drive-source")
+            repo = {
+                "items": [{
+                    "source_filename": "existing.jpg",
+                    "repo_target_path": "game_assets/scenes/growshop/l1/cleanplate__full__raw_NEW.jpg",
+                    "sequence_layout": "row_groups",
+                    "repo_note": "keep-me",
+                }]
+            }
+            drive = {
+                "batch_name": "batch-17",
+                "items": [
+                    {
+                        "source_filename": "existing.jpg",
+                        "repo_target_path": "game_assets/scenes/growshop/l1/cleanplate__full__raw_NEW.jpg",
+                    },
+                    {
+                        "source_filename": "new.jpg",
+                        "repo_target_path": "game_assets/scenes/growshop/l2/props__grid2x2__s_NEW.jpg",
+                    },
+                ],
+            }
+
+            merged = merge_transfer_mapping_data(repo, drive, folder)
+
+            self.assertEqual(len(merged["items"]), 2)
+            existing = next(item for item in merged["items"] if item["source_filename"] == "existing.jpg")
+            self.assertEqual(existing["sequence_layout"], "row_groups")
+            self.assertEqual(existing["repo_note"], "keep-me")
+            added = next(item for item in merged["items"] if item["source_filename"] == "new.jpg")
+            self.assertEqual(added["batch"], "batch-17")
+            self.assertEqual(added["sha256"], __import__("hashlib").sha256(b"new-drive-source").hexdigest())
+
+    def test_conflicting_repo_target_path_is_rejected(self):
+        repo = {"items": [{
+            "source_filename": "same.jpg",
+            "repo_target_path": "game_assets/scenes/growshop/a__full__raw_NEW.jpg",
+        }]}
+        drive = {"items": [{
+            "source_filename": "same.jpg",
+            "repo_target_path": "game_assets/scenes/growshop/b__full__raw_NEW.jpg",
+        }]}
+        with self.assertRaisesRegex(ValueError, "repo_target_path"):
+            merge_transfer_mapping_data(repo, drive)
+
+    def test_conflicting_sequence_layout_is_rejected(self):
+        repo = {"items": [{
+            "source_filename": "same.jpg",
+            "repo_target_path": "game_assets/scenes/growshop/a__loop4x2__s_NEW.jpg",
+            "sequence_layout": "row_groups",
+        }]}
+        drive = {"items": [{
+            "source_filename": "same.jpg",
+            "repo_target_path": "game_assets/scenes/growshop/a__loop4x2__s_NEW.jpg",
+            "sequence_layout": "single_sequence",
+        }]}
+        with self.assertRaisesRegex(ValueError, "sequence_layout"):
+            merge_transfer_mapping_data(repo, drive)
+
+
+class PipelineStateTests(unittest.TestCase):
+    def test_unmapped_inbox_is_an_error_and_lists_files(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp) / "game_assets"
+            inbox = root / "_inbox_unmapped"
+            inbox.mkdir(parents=True)
+            (inbox / "mystery.jpg").write_bytes(b"asset")
+
+            report = validate_pipeline_state(root)
+
+            self.assertTrue(any("mystery.jpg" in error for error in report["errors"]))
+
+    def test_same_output_stem_with_different_grid_specs_is_an_error(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp) / "game_assets"
+            folder = root / "scenes" / "growshop" / "l2_dynamic"
+            folder.mkdir(parents=True)
+            (folder / "growshop_equipment_catalog__grid3x3__s_NEW.png").write_bytes(b"3x3")
+            (folder / "growshop_equipment_catalog__grid4x4__s_NEW.png").write_bytes(b"4x4")
+
+            report = validate_pipeline_state(root)
+
+            self.assertTrue(any("growshop_equipment_catalog" in error for error in report["errors"]))
+
+
+class ProcessingGateTests(unittest.TestCase):
+    def test_process_root_returns_structured_failures(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp) / "game_assets"
+            folder = root / "scenes" / "growshop"
+            folder.mkdir(parents=True)
+            (folder / "broken__trans__s_NEW.png").write_bytes(b"not-an-image")
+
+            result = process_root(root, Path(temp) / "qa")
+
+            self.assertEqual(result["processed"], 0)
+            self.assertEqual(result["skipped"], 0)
+            self.assertTrue(result["failed_sources"])
+            self.assertEqual(result["fail_frames"], [])
+
+    def test_qa_waivers_only_acknowledge_matching_files(self):
+        result = {
+            "processed": 1,
+            "skipped": 0,
+            "failed_sources": [],
+            "fail_frames": [
+                {"file": "plant_trans_FAIL.webp", "asset": "plant", "reason": "halo"}
+            ],
+        }
+        waivers = {
+            "waivers": [{
+                "file": "plant_trans_FAIL.webp",
+                "reason": "reviewed exception",
+                "date": "2026-12-13",
+            }]
+        }
+
+        self.assertEqual(evaluate_qa_gate(result, waivers), [])
+        self.assertEqual(evaluate_qa_gate(result, {"waivers": []}), result["fail_frames"])
+
+    def test_asset_selector_requires_scene_when_name_is_ambiguous(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp) / "game_assets"
+            sources = [
+                root / "scenes" / "growshop" / "l2" / "cleanplate__full__raw_NEW.png",
+                root / "scenes" / "wohnzimmer" / "l1" / "cleanplate__full__raw_NEW.png",
+            ]
+            with self.assertRaisesRegex(ValueError, "ambiguous"):
+                resolve_asset_selection(["cleanplate"], sources, root)
+
+            selected = resolve_asset_selection(["growshop/cleanplate"], sources, root)
+            self.assertEqual(selected, [sources[0]])
+
+
+if __name__ == "__main__":
+    unittest.main()

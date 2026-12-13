@@ -115,3 +115,21 @@ class SceneDocumentImportTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_no_manifest_is_a_success_and_keeps_existing_indexes_unchanged(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            source = base / "transfer"
+            source.mkdir()
+            root = base / "game_assets"
+            scene = root / "scenes" / "growshop"
+            scene.mkdir(parents=True)
+            index_path = scene / "ASSET_IMPORT_INDEX.json"
+            original = '{"schema_version": 1, "scene": "growshop", "assets": []}\n'
+            index_path.write_text(original, encoding="utf-8")
+
+            result = import_scene_documents(source, root)
+
+            self.assertEqual(result, {"scenes": [], "scene_count": 0, "asset_entries": 0})
+            self.assertEqual(index_path.read_text(encoding="utf-8"), original)
+
