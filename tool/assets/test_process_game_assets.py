@@ -1,5 +1,8 @@
 import tempfile
 import unittest
+from unittest.mock import patch
+
+import process_game_assets
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -147,6 +150,26 @@ class GameAssetPipelineTests(unittest.TestCase):
             with Image.open(outputs[0]) as first, Image.open(outputs[1]) as second:
                 self.assertEqual(first.size, second.size)
             self.assertTrue(all(r["anchor"] == "bottom_center" for r in records))
+
+    def test_grid_cells_are_chroma_keyed_once_and_reused_for_edge_qa(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            source = folder / "props__grid2x2__xs_NEW.png"
+            sheet = Image.new("RGB", (80, 80), (255, 0, 255))
+            draw = ImageDraw.Draw(sheet)
+            draw.rectangle((4, 4, 30, 30), fill=(20, 90, 160))
+            draw.rectangle((44, 4, 70, 30), fill=(40, 130, 60))
+            draw.rectangle((4, 44, 30, 70), fill=(170, 90, 30))
+            draw.rectangle((44, 44, 70, 70), fill=(80, 70, 180))
+            sheet.save(source)
+
+            with patch("process_game_assets.remove_key", wraps=remove_key) as keyer:
+                outputs, records, failures = process_file(source, folder, folder / "qa")
+
+            self.assertEqual(len(outputs), 4)
+            self.assertEqual(len(records), 4)
+            self.assertFalse(failures)
+            self.assertEqual(keyer.call_count, 4)
 
     def test_processed_sibling_is_matched_to_the_same_mode(self):
         with tempfile.TemporaryDirectory() as temp:

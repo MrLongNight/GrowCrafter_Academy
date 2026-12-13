@@ -5,6 +5,8 @@ import argparse, hashlib, json, re, statistics
 from collections import deque
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageOps
+import numpy as np
+from scipy import ndimage
 
 EXTS = {".png", ".jpg", ".jpeg", ".webp"}
 SIZES = {"xs": (120, 90), "s": (260, 180), "m": (420, 320), "l": (360, 520), "xl": (550, 720)}
@@ -36,122 +38,56 @@ def _corner_colour(im):
     return tuple(int(statistics.median(c)) for c in zip(*corners))
 
 def remove_key(image):
-    """Remove only edge-connected magenta using a memory-efficient scanline flood fill."""
+    """Remove edge-connected magenta with vectorized colour math and C-backed components."""
     rgba = image.convert("RGBA")
     if rgba.getchannel("A").getextrema()[0] < 255:
         return rgba
     key = _corner_colour(rgba)
     if key is None:
         return rgba
-    w, h = rgba.size
-    pix = rgba.load()
+
+    # NumPy handles colour distances in compiled code; scipy labels 4-connected
+    # regions so semantics stay identical to the former scanline flood fill.
+    pixels = np.array(rgba, dtype=np.uint8)
+    rgb = pixels[:, :, :3].astype(np.float32)
     total = max(1, sum(key))
-    key_ratios = tuple(c / total for c in key)
+    key_ratios = np.asarray(key, dtype=np.float32) / total
+    summed = np.maximum(1.0, rgb.sum(axis=2))
+    ratios = rgb / summed[:, :, None]
+    delta = np.abs(ratios - key_ratios).sum(axis=2)
+    key_rgb = np.asarray(key, dtype=np.float32)
+    distance = np.sqrt(np.square(rgb - key_rgb).sum(axis=2))
+    matches = (delta <= 0.30) & (distance <= 140)
 
-    def measures(x, y):
-        r, g, b, _ = pix[x, y]
-        summed = max(1, r + g + b)
-        ratios = (r / summed, g / summed, b / summed)
-        delta = sum(abs(a - b) for a, b in zip(ratios, key_ratios))
-        distance = sum((a - b) ** 2 for a, b in zip((r, g, b), key)) ** 0.5
-        return delta, distance
+    four_connected = np.array(
+        [[False, True, False], [True, True, True], [False, True, False]],
+        dtype=bool,
+    )
+    labels, _ = ndimage.label(matches, structure=four_connected)
+    border_labels = np.unique(np.concatenate((
+        labels[0, :], labels[-1, :], labels[:, 0], labels[:, -1]
+    )))
+    border_labels = border_labels[border_labels != 0]
+    if border_labels.size:
+        removed = np.isin(labels, border_labels)
+    else:
+        removed = np.zeros(matches.shape, dtype=bool)
+    pixels[:, :, 3][removed] = 0
 
-    def match(x, y):
-        delta, distance = measures(x, y)
-        return delta <= 0.30 and distance <= 140
+    # Match the previous 1–2 px Chebyshev fringe, excluding removed pixels.
+    del labels, matches, border_labels
+    fringe = ndimage.binary_dilation(
+        removed, structure=np.ones((5, 5), dtype=bool)
+    ) & ~removed
+    candidate = fringe & (delta <= 0.26) & (distance <= 155)
+    if candidate.any():
+        green = rgb[:, :, 1]
+        red = np.maximum(green, np.trunc(green + (rgb[:, :, 0] - green) * 0.62))
+        blue = np.maximum(green, np.trunc(green + (rgb[:, :, 2] - green) * 0.62))
+        pixels[:, :, 0][candidate] = red[candidate].astype(np.uint8)
+        pixels[:, :, 2][candidate] = blue[candidate].astype(np.uint8)
 
-    seen = bytearray(w * h)
-    stack = []
-    # Seed only edge pixels; the scanline expansion below consumes whole
-    # horizontal spans rather than queuing four Python tuples per pixel.
-    for x in range(w):
-        if match(x, 0):
-            stack.append((x, 0))
-        if h > 1 and match(x, h - 1):
-            stack.append((x, h - 1))
-    for y in range(1, h - 1):
-        if match(0, y):
-            stack.append((0, y))
-        if w > 1 and match(w - 1, y):
-            stack.append((w - 1, y))
-
-    while stack:
-        x, y = stack.pop()
-        index = y * w + x
-        if seen[index] or not match(x, y):
-            continue
-
-        left = x
-        row = y * w
-        while left > 0 and not seen[row + left - 1] and match(left - 1, y):
-            left -= 1
-        right = x
-        while right + 1 < w and not seen[row + right + 1] and match(right + 1, y):
-            right += 1
-
-        for px in range(left, right + 1):
-            seen[row + px] = 1
-
-        # On adjacent rows, push one seed per unvisited matching span.
-        for ny in (y - 1, y + 1):
-            if not 0 <= ny < h:
-                continue
-            nrow = ny * w
-            nx = left
-            while nx <= right:
-                nindex = nrow + nx
-                if not seen[nindex] and match(nx, ny):
-                    stack.append((nx, ny))
-                    nx += 1
-                    while nx <= right:
-                        nindex = nrow + nx
-                        if seen[nindex] or not match(nx, ny):
-                            break
-                        nx += 1
-                else:
-                    nx += 1
-
-    # Clear all edge-connected key pixels in one pass. No per-pixel tuple list
-    # or set is retained, keeping memory bounded to two byte masks.
-    for y in range(h):
-        row = y * w
-        for x in range(w):
-            if seen[row + x]:
-                r, g, b, _ = pix[x, y]
-                pix[x, y] = (r, g, b, 0)
-
-    # Decontaminate only a 1-2 px ring around removed pixels and only if the
-    # candidate is still chromatically close to magenta. Dark brown outlines
-    # and object interiors therefore remain untouched.
-    fringe = bytearray(w * h)
-    for y in range(h):
-        row = y * w
-        for x in range(w):
-            if not seen[row + x]:
-                continue
-            y0, y1 = max(0, y - 2), min(h - 1, y + 2)
-            x0, x1 = max(0, x - 2), min(w - 1, x + 2)
-            for ny in range(y0, y1 + 1):
-                nrow = ny * w
-                for nx in range(x0, x1 + 1):
-                    if max(abs(nx - x), abs(ny - y)) not in (1, 2):
-                        continue
-                    ni = nrow + nx
-                    if not seen[ni]:
-                        fringe[ni] = 1
-    for index, marked in enumerate(fringe):
-        if not marked:
-            continue
-        x, y = index % w, index // w
-        delta, distance = measures(x, y)
-        if delta > 0.26 or distance > 155:
-            continue
-        r, g, b, a = pix[x, y]
-        r = max(g, int(g + (r - g) * 0.62))
-        b = max(g, int(g + (b - g) * 0.62))
-        pix[x, y] = (r, g, b, a)
-    return rgba
-
+    return Image.fromarray(pixels, mode="RGBA")
 
 def _source_edge_cut(image):
     rgba=image.convert("RGBA"); w,h=rgba.size
@@ -248,11 +184,14 @@ def _plan(source,info):
         offset=(round((l+r)/2*1920/raw.width-960),round((t+b)/2*1080/raw.height-540))
         return [(trimmed,f"{name}_crop","center",offset,False)]
     cells=slice_grid(raw,info["cols"],info["rows"]) if mode in ("grid","loop") else [raw]
-    frames=[trim_alpha(remove_key(c),4)[0] for c in cells]; target=SIZES.get(size)
+    # Key each cell once. Edge-QA and frame generation consume the same keyed image;
+    # previously every cell was chroma-keyed twice (row_groups: three times).
+    keyed_cells=[remove_key(cell) for cell in cells]
+    frames=[trim_alpha(cell,4)[0] for cell in keyed_cells]; target=SIZES.get(size)
     if mode=="trans":
         return [(contain(frames[0],target) if target else frames[0],f"{name}_trans","center",(0,0),False)]
     if mode=="grid":
-        edge_cuts=[_source_edge_cut(remove_key(cell)) for cell in cells]
+        edge_cuts=[_source_edge_cut(cell) for cell in keyed_cells]
         return [(contain(frame,target) if target else frame,f"{name}_{i:02d}_trans","center",(0,0),edge_cuts[i-1])
                 for i,frame in enumerate(frames,1)]
     if mode=="loop" and _is_row_grouped_loop(source.parent,info):
@@ -260,10 +199,10 @@ def _plan(source,info):
         # Each row is bottom-center aligned independently; unrelated props never
         # become consecutive frames in one 16/12-frame animation.
         plan=[]
-        edge_cuts=[_source_edge_cut(remove_key(cell)) for cell in cells]
+        edge_cuts=[_source_edge_cut(cell) for cell in keyed_cells]
         for group in range(info["rows"]):
             first=group*info["cols"]
-            group_frames=[trim_alpha(remove_key(cell),4)[0] for cell in cells[first:first+info["cols"]]]
+            group_frames=frames[first:first+info["cols"]]
             maxw=max(frame.width for frame in group_frames)
             maxh=max(frame.height for frame in group_frames)
             for frame_index,frame in enumerate(group_frames,1):
@@ -273,7 +212,7 @@ def _plan(source,info):
                 stem=f"{name}_trans_g{group+1:02d}_f{frame_index:02d}"
                 plan.append((final,stem,"bottom_center",(0,0),edge_cuts[first+frame_index-1]))
         return plan
-    edge_cuts=[_source_edge_cut(remove_key(cell)) for cell in cells]
+    edge_cuts=[_source_edge_cut(cell) for cell in keyed_cells]
     maxw=max(f.width for f in frames); maxh=max(f.height for f in frames); result=[]
     for frame in frames:
         canvas=Image.new("RGBA",(maxw,maxh),(0,0,0,0))
@@ -366,10 +305,12 @@ def process_root(root="game_assets",qa_dir="build/asset-qa",only=None,force=Fals
                     meta["assets"]=[entry for entry in meta["assets"] if entry.get("file") not in stale_names]
             if not force and _has_processed(folder,info):
                 report.append(f"- SKIP {source.name}: processed sibling already exists"); continue
+            print(f"Processing image source: {source.relative_to(root).as_posix()}", flush=True)
             try:
                 outs,records,failures=process_file(source,root,qa_dir)
                 names={r["file"] for r in records}; meta["assets"]=[a for a in meta["assets"] if a.get("file") not in names]
                 meta["assets"].extend(records); folder_outputs.extend(outs); processed+=1
+                print(f"Completed image source: {source.name} ({len(records)} output(s), {'FAIL' if failures else 'QA'})", flush=True)
                 report.append(f"- {'FAIL' if failures else 'QA'} {source.name}: {len(records)} output(s)")
                 report.extend(f"  - {f}" for f in failures)
             except Exception as exc:

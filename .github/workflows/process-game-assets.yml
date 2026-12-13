@@ -44,7 +44,7 @@ concurrency:
 jobs:
   process-assets:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - name: Checkout main
         uses: actions/checkout@v4
@@ -58,7 +58,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install Python dependencies (Pillow, gdown & Drive API auth)
-        run: python -m pip install --disable-pip-version-check Pillow gdown requests google-auth
+        run: python -m pip install --disable-pip-version-check Pillow gdown requests google-auth numpy scipy
 
       - name: Ensure ffmpeg and optional rclone are available
         shell: bash
