@@ -261,4 +261,3 @@ void _validatePlantSlots(List<PlantState> plants, int plantSlots) {
     }
   }
 }
-

@@ -401,4 +401,3 @@ WalletReason _readReason(Object? value) => switch (value) {
   'achievement' => WalletReason.achievement,
   _ => throw const FormatException('Invalid wallet ledger reason.'),
 };
-
