@@ -83,19 +83,11 @@ class GrowRoomGame extends FlameGame {
         potHeight,
       );
       canvas.drawRRect(
-        ui.RRect.fromRectAndRadius(
-          pot,
-          const ui.Radius.circular(8),
-        ),
+        ui.RRect.fromRectAndRadius(pot, const ui.Radius.circular(8)),
         ui.Paint()..color = const ui.Color(0xFFB66D42),
       );
       canvas.drawOval(
-        ui.Rect.fromLTWH(
-          pot.left - 3,
-          pot.top - 5,
-          pot.width + 6,
-          12,
-        ),
+        ui.Rect.fromLTWH(pot.left - 3, pot.top - 5, pot.width + 6, 12),
         ui.Paint()..color = const ui.Color(0xFF60452F),
       );
 
@@ -120,10 +112,7 @@ class GrowRoomGame extends FlameGame {
           final side = leaf.isEven ? -1.0 : 1.0;
           final level = stemTop + (leaf ~/ 2) * height * 0.035;
           final leafRect = ui.Rect.fromCenter(
-            center: ui.Offset(
-              centerX + side * width * 0.035,
-              level,
-            ),
+            center: ui.Offset(centerX + side * width * 0.035, level),
             width: width * 0.085,
             height: height * 0.045,
           );

@@ -91,9 +91,8 @@ class _MyAppState extends ConsumerState<MyApp> {
       DeviceOrientation.landscapeRight,
     ]);
     if (!context.mounted) return;
-    await Navigator.of(context).push(
-      MaterialPageRoute<void>(builder: (_) => const GrowRoomScreen()),
-    );
+    await Navigator.of(context)
+        .push(MaterialPageRoute<void>(builder: (_) => const GrowRoomScreen()));
     await SystemChrome.setPreferredOrientations(const [
       DeviceOrientation.portraitUp,
     ]);
