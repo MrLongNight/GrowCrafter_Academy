@@ -28,7 +28,7 @@ NO heavy gradients, NO text, NO letters, NO real brands/logos, NO watermarks, NO
 
 1. **Ein-Punkt-Frontalperspektive für Innenräume:** Rückwände, Regale, Tische, Theken und Posterflächen stehen streng frontal/parallel zur Kamera. Vorteil: Jedes Regal- oder Wand-Overlay passt auf **jeden** freien Slot und lässt sich per `flipX` ohne Perspektivfehler spiegeln (= doppelte Vielfalt ohne Extra-Asset).
 2. **Clean-Plate-Pflicht (`l1_base`):** Szenenhintergründe werden **100 % leer** von allem Beweglichen, Temporären oder Austauschbaren generiert (keine Regalware, keine Personen, keine Tiere, keine Lichtkegel, keine eingeschalteten Lampen). Fenster-/Türflächen für `l0_behind` einfarbig und klar umrahmt anlegen (leicht ausstanzbar).
-3. **16:9-Safe-Area (Schutz gegen 7:4-Beschnitt):** Das Game Asset Studio liefert Szenen oft in `1344×768` (7:4). Alle wichtigen Elemente (Regale, Theke, Zelt-Spot, Fenster) müssen daher mindestens **10 % Abstand zum linken und rechten Bildrand** halten. Die GitHub Action skaliert/croppt verzerrungsfrei auf exakt `1920×1080`.
+3. **16:9-Safe-Area (Schutz gegen 7:4-Beschnitt):** Gemini (Nano Banana) erzeugt die hochauflösenden Roh-Sheets; unabhängig vom Quellformat müssen wichtige Elemente (Regale, Theke, Zelt-Spot, Fenster) mindestens **10 % Abstand zum linken und rechten Bildrand** halten. Die GitHub Action skaliert/croppt verzerrungsfrei auf exakt `1920×1080`.
 4. **Schattenfreies Freistellen (`trans` / `crop` / `grid` / `loop`):**
    - Bevorzugt echtes transparentes PNG; alternativ flaches Vollton-Magenta (`#FF00FF`).
    - Pflichtverbot in jedem Sprite-Prompt:
@@ -91,9 +91,9 @@ Alle Zielgrößen sind fest an die Referenz-Szene **1920×1080 (≈ 3,0 m Raumh�
 
 ---
 
-## 6. Durchlaufender Produktionsplan in Tages-Batches (≤ 85 Calls/Tag)
+## 6. Durchlaufender Produktionsplan in Tages-Batches
 
-> **Kontingent-Regel (Game Asset Studio):** 1 `items`-Eintrag = 1 Bild-Call. Immer ganze Raster-Sheets pro Call anfordern! Maximal **80–85 Calls/Tag** einplanen (15–20 Calls Puffer für automatische `_FAIL`-Retries).
+> **Generierungsweg:** Bild-Sheets werden primär mit Gemini (Nano Banana) erstellt und als `*_NEW.png`, `*_NEW.jpg`, `*_NEW.jpeg` oder `*_NEW.webp` direkt in den jeweiligen Zielordner gepusht. `game_assets/import_queue.json` bleibt ein optionaler Fallback für unterstützte Download-URLs. Generierungs-Batches bleiben nach Szenen und Größenklassen gebündelt; für `_FAIL`-Nachbesserungen wird ein eigener Puffer eingeplant.
 
 | Tag | Schwerpunkt | Geplante Ordner & Kern-Sheets (ca. Calls) |
 | --- | --- | --- |
@@ -105,7 +105,15 @@ Alle Zielgrößen sind fest an die Referenz-Szene **1920×1080 (≈ 3,0 m Raumh�
 
 ---
 
-## 7. Automatisches Pre-QA-Gate & Freigabe
+## 7. Eingang, Ausgabeformat & automatisches Pre-QA-Gate
+
+- **Bild-Eingänge:** `<name>__<modus>__<groesse>_NEW.png`, `.jpg`, `.jpeg` oder `.webp`.
+- **Bild-Ausgaben:** ausschließlich WebP: `<name>_<typ>[_f01..fNN]_<QA|FAIL|OK>.webp`. Es werden keine verarbeiteten PNG/JPEG-Dateien erzeugt.
+- **WebP-Encoding:** Qualität 90, `method=6`; kleine `xs`-Sprites dürfen verlustfrei gespeichert werden. Transparente Modi behalten ihren Alpha-Kanal.
+- **Direkter Upload:** Gemini (Nano Banana) ist der bevorzugte Weg; neue Roh-Sheets werden direkt unter `game_assets/scenes/` oder `game_assets/sprites/` gepusht. Die Import-Queue ist optional.
+- **Action:** `.github/workflows/growcrafter-asset-pipeline.yml` verarbeitet direkte Rohbild-Eingänge und Audio-Dateien. Verarbeitete Audio-Dateien werden ausschließlich als `.ogg` abgelegt.
+
+## 8. Automatisches Pre-QA-Gate & Freigabe
 
 Die GitHub Action (`.github/workflows/growcrafter-asset-pipeline.yml`) verarbeitet direkte `*_NEW.{png,jpg,jpeg,webp}`-Eingänge und erzeugt ausschließlich WebP-Ausgaben mit Qualität 90 / Methode 6. Sie prüft jedes erzeugte Bild vollautomatisch:
 - **Leere Zelle:** < 1 % nicht-transparente Pixel → `_FAIL`

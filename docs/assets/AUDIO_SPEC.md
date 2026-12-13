@@ -1,6 +1,6 @@
 # AUDIO_SPEC.md – Modulare Audio-Architektur, Bestand & Import-Matrix
 
-**Stand:** 13.12.2026 · **Konsolidiert:** `assets/audio/README.md`, `AUDIO-ASSET-MATRIX.md` und `AUDIO-IMPORT-BACKLOG.md` in das einheitliche `game_assets/`-Suffix-Schema (`_NEW` / `_QA` / `_FAIL` / `_OK`).
+**Stand:** 13.12.2026 · **Konsolidiert:** `old_assets/audio/README.md`, `AUDIO-ASSET-MATRIX.md` und `AUDIO-IMPORT-BACKLOG.md` in das einheitliche `game_assets/`-Suffix-Schema (`_NEW` / `_QA` / `_FAIL` / `_OK`).
 
 ---
 
@@ -8,12 +8,12 @@
 
 - **Modulares, eventgetriebenes Audio:** Da Szenen über dynamische Overlays und spielergesteuerte Geräte funktionieren, gibt es **keine** lauten, durchgehenden „Stadt-/Park-Lärmteppiche“. Die Grundszene wirkt bewusst ruhig.
 - **Sprache = 100 % TTS-only:** Keine Sprach-Samples, kein Stimmengewirr, keine Voiceover-Packs importieren.
-- **Musik strikt getrennt:** Hintergrundmusik (Deep House / Dub Techno / Slow House, 95–110 BPM, 3–5 Min. Loop, prozedural via `tools/audio/generate_growcrafter_music.py`) liegt separat in `game_game_assets/audio/music/` und ist unabhängig von SFX/Ambience abschaltbar.
+- **Musik strikt getrennt:** Hintergrundmusik (Deep House / Dub Techno / Slow House, 95–110 BPM, 3–5 Min. Loop, prozedural via `tools/audio/generate_growcrafter_music.py`) liegt separat in `game_assets/audio/music/` und ist unabhängig von SFX/Ambience abschaltbar.
 - **Laufzeitformat:** `.ogg` (Vorbis, 44.1 kHz; Mono für SFX/Events/Geräte, Stereo für Musik).
 - **Ablage & Suffix-Workflow (identisch zu Bildern):**
   - Rohdatei: `<name>__<loop|oneshot>_NEW.<wav|mp3|ogg|m4a|flac>`
   - Verarbeitet (direkt im selben Ordner): `<name>_<loop|oneshot>_<QA|FAIL|OK>.ogg`
-  - Lizenz- & Quellennachweis (CC0 bevorzugt, Creator, URL, SHA-256) in `docs/licenses.md` bzw. `assets_meta.json`.
+  - Lizenz- & Quellennachweis (CC0 bevorzugt, Creator, URL, SHA-256) in `docs/legal/licenses.md` bzw. `assets_meta.json`.
 
 ---
 
@@ -31,7 +31,7 @@
 Bereits im Repo vorhanden (alle CC0-Kandidaten, noch ohne finale Hör-/Mix-Freigabe):
 - **10 Basis-SFX (`game_assets/audio/sfx/`):** 6× UI (`click`, `confirm`, `cancel`, `error`, `popup`, `menu_open`), 1× `level_up`, 1× `lever_pull`, 2× Wasser (`water_pour` 12,5 s → muss auf kurze Segmente getrimmt werden!, `water_splash` 4,8 s).
 - **30 Kenney CC0-SFX (`game_assets/audio/sfx/`):** 5× Beton-Schritte, 5× Holz-Schritte, 5× Gras-Schritte, 5× leichtes Glas, 3× schweres Glas, 4× Türschließer, 3× Soft-Fall-Akzente (lokaler SHA-256-Abgleich + Hörprobe noch offen).
-- **5 prozedurale Musik-OGGs (`game_assets/audio/music/`):** Eigene Generierung (Hör-/Loop-Abnahme offen). *(Die 2 Incompetech-MP3s unter `music/candidates/` sind nur Vergleichskandidaten mit CC BY 4.0 und bleiben außerhalb des Builds.)*
+- **5 prozedurale Musik-OGGs (`game_assets/audio/music/`):** Eigene Generierung (Hör-/Loop-Abnahme offen). *(Die 2 Incompetech-MP3s liegen unter `old_assets/audio/music/candidates/incompetech/`, sind nur Vergleichskandidaten mit CC BY 4.0 und bleiben außerhalb des Builds.)*
 - **0 freigegebene `scene-audio`-Beds / Geräte-Loops.**
 
 ---

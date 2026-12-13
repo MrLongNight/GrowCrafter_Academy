@@ -2,12 +2,6 @@ name: Fetch audio source packs
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "assets/audio-downloads.json"
-      - ".github/workflows/fetch-audio-sources.yml"
-
 permissions:
   contents: read
 

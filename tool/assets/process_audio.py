@@ -81,12 +81,17 @@ def _has_processed(folder,name,kind):
                p.name.endswith(("_QA.ogg","_OK.ogg","_FAIL.ogg")) for p in folder.iterdir())
 
 def process_file(source):
-    info=parse_audio_source_name(source); stream,duration=_probe(source); channels=_channels_for(source)
+    info=parse_audio_source_name(source)
+    channels=_channels_for(source)
     target=(-16 if "music" in {p.lower() for p in source.parts} else -24) if info["kind"]=="loop" else None
     output=source.with_name(f"{info['name']}_{info['kind']}_QA.ogg")
+    duration=None
     try:
+        # Probe inside the QA boundary so corrupt/unsupported streams become *_FAIL.ogg.
+        _,duration=_probe(source)
         _run_ffmpeg(source,output,info["kind"],channels,target)
-        _,out_duration=_probe(output); peak,mean,_=_volume_stats(output)
+        _,out_duration=_probe(output)
+        peak,mean,_=_volume_stats(output)
         if out_duration<0.05: raise ValueError("nach Stille-Trim bleibt weniger als 50 ms Audio")
         if peak==float("-inf") or mean==float("-inf"): raise ValueError("komplette Stille nach Verarbeitung")
         if peak>-0.05: raise ValueError(f"Clipping-/Peak-Grenze überschritten ({peak:.2f} dBFS)")
@@ -95,15 +100,15 @@ def process_file(source):
         record={"file":output.name,"duration":round(out_duration,4),"sample_rate":44100,"channels":channels,
                 "codec":"vorbis","target_lufs":target,"peak_dbfs":round(peak,3),"mean_dbfs":round(mean,3),
                 "loop_boundary_checked":boundary_ok,"sha256":hashlib.sha256(output.read_bytes()).hexdigest(),"status":"QA"}
-        if boundary_ok is False: record["loop_boundary_warning"]="sample discontinuity exceeds 0.65"
         return output,record,None
     except Exception as exc:
         failed=source.with_name(f"{info['name']}_{info['kind']}_FAIL.ogg")
         if output.exists(): output.replace(failed)
-        else: failed.write_bytes(b"")
-        return failed,{"file":failed.name,"duration":duration,"sample_rate":44100,"channels":channels,
-                       "codec":"vorbis","target_lufs":target,"sha256":hashlib.sha256(failed.read_bytes()).hexdigest(),
-                       "status":"FAIL","reason":str(exc)},str(exc)
+        elif not failed.exists(): failed.write_bytes(b"")
+        record={"file":failed.name,"duration":duration,"sample_rate":44100,"channels":channels,
+                "codec":"vorbis","target_lufs":target,"sha256":hashlib.sha256(failed.read_bytes()).hexdigest(),
+                "status":"FAIL","reason":str(exc)}
+        return failed,record,str(exc)
 
 def process_root(root="game_assets",force=False):
     root=Path(root).resolve()
