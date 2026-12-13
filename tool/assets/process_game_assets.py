@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Normalize *_NEW image sheets into QA WebP assets. Inputs are never modified."""
+"""Normalize *_NEW image sheets into QA WebP assets. Inputs are never modified. Targeted [asset:] selectors support safe batch reprocessing."""
 from __future__ import annotations
 import argparse, hashlib, json, re, statistics
 from collections import deque
