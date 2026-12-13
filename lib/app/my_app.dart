@@ -233,9 +233,7 @@ class _MyAppState extends ConsumerState<MyApp> {
               ),
               for (var index = 0; index < _routes.length; index++)
                 MaterialPage<void>(
-                  key: ValueKey<String>(
-                    '${_routes[index].name}-$index',
-                  ),
+                  key: ValueKey<String>('${_routes[index].name}-$index'),
                   child: _buildRoute(_routes[index]),
                 ),
             ],
