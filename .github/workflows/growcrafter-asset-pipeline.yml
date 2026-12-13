@@ -69,7 +69,7 @@ jobs:
           fi
 
       - name: Install ffmpeg (only when audio files need processing)
-        if: steps.check_audio.outputs.has_audio == 'true' && (inputs.run_audio != false)
+        if: steps.check_audio.outputs.has_audio == 'true' && (github.event_name != 'workflow_dispatch' || inputs.run_audio == true)
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg
@@ -174,7 +174,7 @@ jobs:
           python tool/assets/process_game_assets.py "${args[@]}"
 
       - name: Process audio (OGG Vorbis conversion, Trim/Loudness & Pre-QA)
-        if: steps.check_audio.outputs.has_audio == 'true' && (inputs.run_audio != false)
+        if: steps.check_audio.outputs.has_audio == 'true' && (github.event_name != 'workflow_dispatch' || inputs.run_audio == true)
         shell: bash
         env:
           FORCE_REPROCESS: ${{ inputs.force_reprocess || 'false' }}
