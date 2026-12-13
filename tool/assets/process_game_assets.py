@@ -189,6 +189,24 @@ def _plan(source,info):
         edge_cuts=[_source_edge_cut(remove_key(cell)) for cell in cells]
         return [(contain(frame,target) if target else frame,f"{name}_{i:02d}_trans","center",(0,0),edge_cuts[i-1])
                 for i,frame in enumerate(frames,1)]
+    if mode=="loop" and info["rows"]>1:
+        # Multi-row loop sheets encode one independent animation per row.
+        # Each row is bottom-center aligned independently; unrelated props never
+        # become consecutive frames in one 16/12-frame animation.
+        plan=[]
+        edge_cuts=[_source_edge_cut(remove_key(cell)) for cell in cells]
+        for group in range(info["rows"]):
+            first=group*info["cols"]
+            group_frames=[trim_alpha(remove_key(cell),4)[0] for cell in cells[first:first+info["cols"]]]
+            maxw=max(frame.width for frame in group_frames)
+            maxh=max(frame.height for frame in group_frames)
+            for frame_index,frame in enumerate(group_frames,1):
+                canvas=Image.new("RGBA",(maxw,maxh),(0,0,0,0))
+                canvas.alpha_composite(frame,((maxw-frame.width)//2,maxh-frame.height))
+                final=contain(canvas,target) if target else canvas
+                stem=f"{name}_trans_g{group+1:02d}_f{frame_index:02d}"
+                plan.append((final,stem,"bottom_center",(0,0),edge_cuts[first+frame_index-1]))
+        return plan
     edge_cuts=[_source_edge_cut(remove_key(cell)) for cell in cells]
     maxw=max(f.width for f in frames); maxh=max(f.height for f in frames); result=[]
     for frame in frames:
@@ -204,7 +222,10 @@ def _has_processed(folder,info):
     elif mode=="grid":
         prefixes=tuple(f"{name}_{index:02d}_trans_" for index in range(1,info["cols"]*info["rows"]+1))
     else:
-        prefixes=(f"{name}_trans_f",)
+        if info["rows"]>1:
+            prefixes=tuple(f"{name}_trans_g{group:02d}_f" for group in range(1,info["rows"]+1))
+        else:
+            prefixes=(f"{name}_trans_f",)
     return any(p.is_file() and p.suffix.lower()==".webp"
                and any(p.name.startswith(prefix) for prefix in prefixes)
                and re.search(r"_(QA|OK|FAIL)\.webp$",p.name,re.I)
@@ -213,9 +234,14 @@ def _has_processed(folder,info):
 def _save(image,source,stem,size,anchor,offset,frames,edges):
     reason=qa_fail(image,edges); status="FAIL" if reason else "QA"
     out=source.parent/f"{stem}_{status}.webp"; _encode(image,out,size)
-    return out,{"file":out.name,"w":image.width,"h":image.height,"anchor":anchor,
-                "offset_x":offset[0],"offset_y":offset[1],"frames":frames,
-                "sha256":hashlib.sha256(out.read_bytes()).hexdigest(),"status":status,"reason":reason}
+    record={"file":out.name,"w":image.width,"h":image.height,"anchor":anchor,
+            "offset_x":offset[0],"offset_y":offset[1],"frames":frames,
+            "sha256":hashlib.sha256(out.read_bytes()).hexdigest(),"status":status,"reason":reason}
+    group_match=re.search(r"_trans_g(\d+)_f(\d+)$",stem)
+    if group_match:
+        record["loop_group"]=int(group_match.group(1))
+        record["loop_frame"]=int(group_match.group(2))
+    return out,record
 
 def _contact(folder,root,outputs,qa_dir):
     if not outputs:return
@@ -233,8 +259,9 @@ def _contact(folder,root,outputs,qa_dir):
 
 def process_file(source,root,qa_dir):
     info=parse_source_name(source); plan=_plan(source,info); outputs=[]; records=[]; failures=[]
+    frame_count=info["cols"] if info["mode"]=="loop" and info["rows"]>1 else len(plan)
     for image,stem,anchor,offset,edges in plan:
-        out,record=_save(image,source,stem,info["size"],anchor,offset,len(plan),edges)
+        out,record=_save(image,source,stem,info["size"],anchor,offset,frame_count,edges)
         outputs.append(out); records.append(record)
         if record["reason"]: failures.append(f"{record['file']}: {record['reason']}")
     return outputs,records,failures

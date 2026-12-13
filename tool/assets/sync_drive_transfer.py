@@ -59,9 +59,7 @@ def _manifest(download_dir: Path, repository_mapping: Path | None = None) -> tup
     candidates.extend(sorted(download_dir.rglob("*.json")))
     for file in candidates:
         lower_name = file.name.lower()
-        if lower_name != "transfer_mapping.json" and lower_name not in {
-            "batch_manifest.json", "manifest.json", "index.json", "import_manifest.json"
-        }:
+        if lower_name != "transfer_mapping.json" and not ("manifest" in lower_name or lower_name in {"index.json"}):
             continue
         try:
             data = json.loads(file.read_text(encoding="utf-8"))
@@ -100,6 +98,12 @@ def _make_unmapped_review(root: Path, qa_dir: Path) -> int:
     files = sorted(p for p in inbox.rglob("*") if p.is_file() and p.name != "UNMAPPED_REPORT.md")
     image_files = [p for p in files if p.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"}]
     if not files:
+        report = inbox / "UNMAPPED_REPORT.md"
+        if report.exists():
+            report.unlink()
+        stale_sheet = qa_dir / "unmapped_contact_sheet.png"
+        if stale_sheet.exists():
+            stale_sheet.unlink()
         return 0
     lines = [
         "# Unmapped Drive Transfer Files",
@@ -119,6 +123,9 @@ def _make_unmapped_review(root: Path, qa_dir: Path) -> int:
             digest, size = "unavailable", 0
         lines.append(f"| {file.relative_to(inbox).as_posix()} | {size} bytes | {digest} | No valid mapping or canonical target path |")
     (inbox / "UNMAPPED_REPORT.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    stale_sheet = qa_dir / "unmapped_contact_sheet.png"
+    if not image_files and stale_sheet.exists():
+        stale_sheet.unlink()
     if image_files:
         columns, cell_w, image_h, label_h = 4, 260, 174, 42
         rows = (len(image_files) + columns - 1) // columns
@@ -258,6 +265,18 @@ def sync_transfer(folder_id: str = FOLDER_ID, root: str | Path = "game_assets",
     for source in sorted(p for p in work.rglob("*") if p.is_file()):
         try:
             if source.name.lower() == "transfer_mapping.json":
+                # Never replace a valid repository mapping with an invalid/empty Drive sidecar.
+                try:
+                    candidate = json.loads(source.read_text(encoding="utf-8"))
+                    candidate_items = candidate.get("items") if isinstance(candidate, dict) else None
+                    if not isinstance(candidate_items, list) or not candidate_items:
+                        raise ValueError("transfer_mapping.json must contain a non-empty items array")
+                    for item in candidate_items:
+                        if not isinstance(item, dict) or not isinstance(item.get("source_filename"), str) or not isinstance(item.get("repo_target_path"), str):
+                            raise ValueError("transfer_mapping.json item lacks source_filename/repo_target_path")
+                except Exception as exc:
+                    errors.append(f"{source.name}: invalid mapping sidecar ignored: {exc}")
+                    continue
                 target = root / "transfer_mapping.json"
             elif source.suffix.lower() in LOG_EXTS:
                 target = transfer_target_path(source.name, root, batch_name=batch, timestamp=stamp)

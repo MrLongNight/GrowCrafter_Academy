@@ -87,6 +87,28 @@ class GameAssetPipelineTests(unittest.TestCase):
             with Image.open(outputs[0]) as actual:
                 self.assertEqual(actual.size, (120, 90))
 
+    def test_multirow_loop_sheet_splits_each_row_into_its_own_loop(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            source = folder / "animated_props__loop2x2__xs_NEW.png"
+            sheet = Image.new("RGB", (80, 80), (255, 0, 255))
+            draw = ImageDraw.Draw(sheet)
+            draw.rectangle((4, 5, 14, 30), fill=(20, 90, 160))
+            draw.rectangle((24, 5, 35, 30), fill=(20, 90, 160))
+            draw.rectangle((44, 44, 56, 70), fill=(40, 130, 60))
+            draw.rectangle((64, 44, 75, 70), fill=(40, 130, 60))
+            sheet.save(source)
+            outputs, records, _ = process_file(source, folder, folder / "qa")
+            self.assertEqual(len(outputs), 4)
+            self.assertTrue(outputs[0].name.endswith("_trans_g01_f01_QA.webp"))
+            self.assertTrue(outputs[1].name.endswith("_trans_g01_f02_QA.webp"))
+            self.assertTrue(outputs[2].name.endswith("_trans_g02_f01_QA.webp"))
+            self.assertEqual([r["loop_group"] for r in records], [1, 1, 2, 2])
+            self.assertEqual([r["loop_frame"] for r in records], [1, 2, 1, 2])
+            self.assertEqual([r["frames"] for r in records], [2, 2, 2, 2])
+            self.assertTrue(all(r["anchor"] == "bottom_center" for r in records))
+            self.assertTrue(_has_processed(folder, parse_source_name(source.name)))
+
     def test_loop_outputs_share_canvas_and_bottom_center_anchor(self):
         with tempfile.TemporaryDirectory() as temp:
             folder = Path(temp)
@@ -245,6 +267,24 @@ class GameAssetPipelineTests(unittest.TestCase):
                 "game_assets/scenes/growshop/l2_dynamic/shelf_set_a__grid4x2__s_NEW.jpg",
             )
             self.assertEqual(batch, "growshop_import")
+
+    def test_descriptive_manifest_filename_maps_source_to_repo_path(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            manifest = {
+                "items": [{
+                    "source_filename": "987654321.jpg",
+                    "repo_target_path": "game_assets/scenes/growshop/l2_dynamic/test__trans__s_NEW.jpg",
+                }]
+            }
+            (folder / "growshop_updates_manifest.json").write_text(
+                __import__("json").dumps(manifest), encoding="utf-8"
+            )
+            mapping, _ = _manifest(folder)
+            self.assertEqual(
+                mapping["987654321.jpg"],
+                "game_assets/scenes/growshop/l2_dynamic/test__trans__s_NEW.jpg",
+            )
 
     def test_unmapped_random_jpg_routes_to_inbox(self):
         self.assertEqual(

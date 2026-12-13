@@ -38,7 +38,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: growcrafter-game-assets-pipeline-main-v2
+  group: growcrafter-game-assets-pipeline-main-v3
   cancel-in-progress: false
 
 jobs:
@@ -92,7 +92,17 @@ jobs:
           python tool/assets/sync_drive_transfer.py \
             --folder-id "1LCEfE12TT5wLepw6aqlqmcrJuBkD3yPb" \
             --root game_assets \
-            --workdir build/drive-transfer
+            --workdir build/drive-transfer \
+            --qa-dir build/asset-qa
+
+      - name: Upload raw Drive transfer snapshot for mapping review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: growcrafter-drive-transfer-inputs
+          path: build/drive-transfer/
+          if-no-files-found: warn
+          retention-days: 14
 
       - name: Download optional import_queue.json image sources
         shell: bash
@@ -225,19 +235,23 @@ jobs:
             echo "No new or processed assets to commit."
             exit 0
           fi
-          git commit -m "Sync Drive and process game assets [skip ci]"
           for attempt in 1 2 3 4 5; do
             git fetch origin main
-            if ! git rebase origin/main; then
-              echo "Rebase conflict on attempt $attempt/5."
-              git rebase --abort || true
-              exit 1
+            # Rebase of generated binary OGG/WebP files causes false merge conflicts.
+            # Keep the runner's completed output tree, reset only the index/base to
+            # the newest main, then create a fresh commit containing the asset delta.
+            git reset --mixed origin/main
+            git add -A game_assets/
+            if git diff --cached --quiet; then
+              echo "No asset delta remains after syncing with main."
+              exit 0
             fi
+            git commit -m "Sync Drive and process game assets [skip ci]"
             if git push origin HEAD:main; then
               echo "Committed and pushed all transfer and QA outputs to main."
               exit 0
             fi
-            echo "Push raced with another main commit (attempt $attempt/5); retrying..."
+            echo "Push raced with another main commit (attempt $attempt/5); refreshing base and retrying..."
           done
           echo "Could not publish processed assets after five attempts."
           exit 1

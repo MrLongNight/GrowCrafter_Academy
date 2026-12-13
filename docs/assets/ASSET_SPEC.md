@@ -113,6 +113,10 @@ Jeder Lauf von `.github/workflows/process-game-assets.yml` lädt zuerst den öff
 
 Die Mappingdatei hat die Struktur `{"items":[{"source_filename":"1000013250.jpg","repo_target_path":"game_assets/scenes/growshop/l2_dynamic/shelf_set_a__grid4x2__s_NEW.jpg","detected_content":"Growshop-Regal-Sheet"}]}`. Der Zielname muss dem verbindlichen `*_NEW`-Eingangsschema entsprechen. Bei fehlendem Mapping wird kein Motiv oder Zielpfad erraten. Öffentliche Downloads nutzen `gdown`; konfigurierte API-/Service-Account- oder rclone-Credentials werden bevorzugt.
 
+Für die am 13.12.2026 übertragene Growshop-Charge ordnet `game_assets/transfer_mapping.json` alle 55 numerisch benannten JPG-Originale zu. Die 22 Korrektur-/Zusatz-Assets werden anhand von `growshop_updates_manifest.json` und `growshop_updates_guide.md` gemappt; weitere sichtbare Szenen-, Figuren-, Equipment-, Props-, Katzen- und Layer-4-Bilder erhalten eigene Zielnamen nach ihrer erkennbaren Funktion. Die Original-JPGs bleiben im Zielordner erhalten und dienen als reproduzierbare Quelle.
+
+**Mehrzeilige Animations-Sheets:** Bei `loopCxR` mit mehr als einer Zeile ist jede Zeile eine eigenständige Animation mit `C` Frames. Das Processing gibt dafür getrennte Gruppen `_g01_f01` usw. aus und richtet jede Gruppe separat mit `bottom_center` aus. So werden z. B. die vier Prop-Reihen eines `loop4x4`-Sheets nicht fälschlich zu einer einzigen 16-Frame-Animation verkettet.
+
 ## 8. Automatisches Pre-QA-Gate & Freigabe
 
 Die GitHub Action (`.github/workflows/process-game-assets.yml`) verarbeitet direkte `*_NEW.{png,jpg,jpeg,webp}`-Eingänge und erzeugt ausschließlich WebP-Ausgaben mit Qualität 90 / Methode 6. Sie prüft jedes erzeugte Bild vollautomatisch:
