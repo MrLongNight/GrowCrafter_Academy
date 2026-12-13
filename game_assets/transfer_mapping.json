@@ -176,9 +176,9 @@
     },
     {
       "source_filename": "1797155347969.jpg",
-      "repo_target_path": "game_assets/scenes/growshop/l2_dynamic/growshop_equipment_catalog__grid4x4__s_NEW.jpg",
-      "detected_content": "16 Growshop-Equipment- und Produktgruppen, darunter Behälter, Messgeräte, Ventilatoren und Zubehör.",
-      "mode": "grid4x4",
+      "repo_target_path": "game_assets/scenes/growshop/l2_dynamic/growshop_equipment_catalog__grid3x3__s_NEW.jpg",
+      "detected_content": "Neun Growshop-Equipment- und Produktgruppen in einem visuell erkennbaren 3×3-Raster, darunter Behälter, Messgeräte, Ventilatoren und Zubehör.",
+      "mode": "grid3x3",
       "size_class": "s",
       "layer": "l2_dynamic",
       "visual_review": "confirmed"
