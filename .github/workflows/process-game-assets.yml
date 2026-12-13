@@ -118,8 +118,8 @@ jobs:
           COMMIT_MESSAGE: ${{ github.event.head_commit.message || '' }}
         run: |
           set -euo pipefail
-          python tool/assets/asset_selection.py \\
-            --queue-file game_assets/import_queue.json \\
+          python tool/assets/asset_selection.py \
+            --queue-file game_assets/import_queue.json \
             --output build/asset_selection.json
 
       - name: Upload raw Drive transfer snapshot for mapping review
@@ -269,8 +269,8 @@ jobs:
             if ! git rebase origin/main; then
               conflicts="$(git diff --name-only --diff-filter=U || true)"
               echo "Rebase conflict on attempt $attempt/5:"
-              printf '%s\\n' "$conflicts"
-              if printf '%s\\n' "$conflicts" | grep -Fxq 'game_assets/transfer_mapping.json'; then
+              printf '%s\n' "$conflicts"
+              if printf '%s\n' "$conflicts" | grep -Fxq 'game_assets/transfer_mapping.json'; then
                 echo "transfer_mapping.json conflict requires explicit reconciliation; aborting."
               else
                 echo "Generated-file conflicts require deterministic regeneration; aborting this attempt."
@@ -292,6 +292,6 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python tool/assets/process_game_assets.py \\
-            --root game_assets \\
+          python tool/assets/process_game_assets.py \
+            --root game_assets \
             --gate-result build/asset-qa/process_result.json
