@@ -220,7 +220,7 @@ Die reine Domain- und Logik-Entwicklung wartet nicht auf Grafiken. Die visuelle 
 ### M5.2 Fortschritt und Freischaltung
 
 **Status 10.12.2026:** Implementiert: Fortschritt pro Kursteil, exam-on/off-Abschluss, Mapping `course_unlock_map.json`, idempotente Kategorie-Freischaltung, Folgekurse und Grow-Modus-Regel.
-**Prompt:** `CourseProgress` (Abschnitte gelesen, „Verstanden“, Prüfungsstatus je Teil). `UnlockService`: bestandener Kursteil (oder – bei deaktivierter Prüfung – vollständig abgeschlossen) schaltet **genau eine** Kategorie frei laut `assets/data/course_unlock_map.json` (Tabelle aus ANFORDERUNGEN §7). Abschlussprüfung bestanden → `growModeUnlocked = true`. Nach Abschluss des ersten Basis-Kurses: Folgekurse freischalten (nur Platzhalter-Einträge „bald verfügbar“).
+**Prompt:** `CourseProgress` (Abschnitte gelesen, „Verstanden“, Prüfungsstatus je Teil). `UnlockService`: bestandener Kursteil (oder – bei deaktivierter Prüfung – vollständig abgeschlossen) schaltet **genau eine** Kategorie frei laut `assets/data/course_unlock_map.json` (Tabelle aus ANFORDERUNGEN §7). Abschlussprüfung bestanden → `growModeUnlocked = true`. Folgekurse werden nur dann im Menü angeboten, wenn echte, vom Nutzer gelieferte und geprüfte Kursdaten dafür vorhanden und freigegeben sind; keine Dummy-Kurse oder fingierten „bald verfügbar“-Einträge.
 **Fertig wenn:** Tests: Prüfung an/aus-Pfade, doppelte Freischaltung idempotent, Mapping vollständig (jede Kategorie genau einmal).
 
 ### M5.3 Prüfungs-Engine
@@ -241,7 +241,7 @@ Die reine Domain- und Logik-Entwicklung wartet nicht auf Grafiken. Die visuelle 
 **Prompt:** Abschlussprüfung Indoor Basics: 8 Fragen aus separatem Pool (≥ 30 Fragen, Mischung aller 7 Teile), 5 Min., Bestehen 70 %. Bestehen setzt `growModeUnlocked`. Ohne Prüfung (Setting aus): alle 7 Teile abgeschlossen genügt.
 **Fertig wenn:** Tests für beide Pfade, Wiederholung ohne Strafe, Event `GrowModeUnlocked`.
 
-**Phasen-Check M5:** Mit Test-Content (Dummy-Fragen) kompletten Pfad im Debug durchspielen.
+**Phasen-Check M5:** Engine- und Zustandsübergänge mit isolierten synthetischen Test-Fixtures testen, die ausschließlich in Tests liegen und niemals in App-/Release-Content eingebunden werden. Fachliche End-to-End-Abnahme ausschließlich mit dem vom Nutzer gelieferten, verifizierten Fragenpool.
 
 ---
 
@@ -329,7 +329,7 @@ Die reine Domain- und Logik-Entwicklung wartet nicht auf Grafiken. Die visuelle 
 **Fertig wenn:** Screens-Skelette vorhanden, Lint/Check grün.
 
 ### M8.2 Altersabfrage, Rechtshinweis, Onboarding
-**Prompt:** Erststart: Altersbestätigung „Ich bin mindestens 18 Jahre alt“ (nur Bool + Zeitstempel), Rechtshinweis (virtuelles Deutschland, KCanG, Stand-Datum, Lernspiel, kein Aufruf zu illegalen Handlungen), Datenschutz-/Impressum-Links (Platzhalter), kurzes Onboarding (Charakter, Sprache). Ablehnung → App-Hinweis, keine Daten speichern.
+**Prompt:** Erststart: Altersbestätigung „Ich bin mindestens 18 Jahre alt“ (nur Bool + Zeitstempel), Rechtshinweis (virtuelles Deutschland, KCanG, Stand-Datum, Lernspiel, kein Aufruf zu illegalen Handlungen), ausschließlich geprüfte und tatsächlich erreichbare Datenschutz-/Impressum-Seiten, kurzes Onboarding (Charakter, Sprache). Fehlen die finalen Rechts-/Kontaktseiten, wird die Funktion bis zur Bereitstellung nicht als fertig markiert; keine toten Platzhalter-Links. Ablehnung → App-Hinweis, keine Daten speichern.
 **Fertig wenn:** Widget-Tests, Flow ohne Absturz bei Ablehnung.
 
 ### M8.3 Hauptmenü und HUD
