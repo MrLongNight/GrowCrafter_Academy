@@ -159,7 +159,9 @@ def _border_key_ratio(im):
         +list(im.crop((0,0,1,h)).getdata())+list(im.crop((w-1,0,w,h)).getdata()))
     visible=[p for p in px if p[3]>8]
     if not visible: return 0
-    return sum(1 for r,g,b,a in visible if r>115 and b>75 and g<min(r,b)*.58)/len(visible)
+    # Artwork uses dark violet outlines; only near-key magenta counts as residue.
+    # The former broad hue test misclassified legitimate purple strokes as halos.
+    return sum(1 for r,g,b,a in visible if r>190 and b>175 and g<min(r,b)*.38)/len(visible)
 
 def qa_fail(image,check_cell_edges=False,check_key_halo=True):
     im=image.convert("RGBA"); total=max(1,im.width*im.height)
