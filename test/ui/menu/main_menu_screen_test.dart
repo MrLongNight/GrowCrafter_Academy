@@ -8,52 +8,88 @@ import 'package:growcrafter_academy/ui/menu/main_menu_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
-  testWidgets('continue is enabled only when a game session exists', (tester) async {
+  testWidgets('continue is enabled only when a game session exists', (
+    tester,
+  ) async {
     final container = ProviderContainer();
     addTearDown(container.dispose);
-    await tester.pumpWidget(UncontrolledProviderScope(
-      container: container,
-      child: MaterialApp(
-        locale: const Locale('de'),
-        localizationsDelegates: const [AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates],
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: MainMenuScreen(
-          sessionReady: true, canExit: false,
-          onContinue: (_) {}, onNewGame: (_) {}, onOpenGrowRoom: (_) {},
-          onOpenSettings: (_) {}, onExit: () {},
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp(
+          locale: const Locale('de'),
+          localizationsDelegates: const [
+            AppLocalizations.delegate,
+            ...GlobalMaterialLocalizations.delegates,
+          ],
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: MainMenuScreen(
+            sessionReady: true,
+            canExit: false,
+            onContinue: (_) {},
+            onNewGame: (_) {},
+            onOpenGrowRoom: (_) {},
+            onOpenSettings: (_) {},
+            onExit: () {},
+          ),
         ),
       ),
-    ));
-    expect(tester.widget<FilledButton>(find.byKey(const Key('menu-continue'))).onPressed, isNull);
+    );
+    expect(
+      tester
+          .widget<FilledButton>(find.byKey(const Key('menu-continue')))
+          .onPressed,
+      isNull,
+    );
 
-    container.read(gameSessionProvider.notifier).currentState = GameState.initial(
-      nowUtc: DateTime.utc(2026, 12, 13), rng: SeededRng(17),
+    container
+        .read(gameSessionProvider.notifier)
+        .currentState = GameState.initial(
+      nowUtc: DateTime.utc(2026, 12, 13),
+      rng: SeededRng(17),
     );
     await tester.pump();
-    expect(tester.widget<FilledButton>(find.byKey(const Key('menu-continue'))).onPressed, isNotNull);
+    expect(
+      tester
+          .widget<FilledButton>(find.byKey(const Key('menu-continue')))
+          .onPressed,
+      isNotNull,
+    );
     expect(tester.takeException(), isNull);
   });
 
   testWidgets('asks before overwriting an existing save', (tester) async {
     final container = ProviderContainer();
     addTearDown(container.dispose);
-    container.read(gameSessionProvider.notifier).currentState = GameState.initial(
-      nowUtc: DateTime.utc(2026, 12, 13), rng: SeededRng(19),
+    container
+        .read(gameSessionProvider.notifier)
+        .currentState = GameState.initial(
+      nowUtc: DateTime.utc(2026, 12, 13),
+      rng: SeededRng(19),
     );
     var started = false;
-    await tester.pumpWidget(UncontrolledProviderScope(
-      container: container,
-      child: MaterialApp(
-        locale: const Locale('de'),
-        localizationsDelegates: const [AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates],
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: MainMenuScreen(
-          sessionReady: true, canExit: false,
-          onContinue: (_) {}, onNewGame: (_) => started = true,
-          onOpenGrowRoom: (_) {}, onOpenSettings: (_) {}, onExit: () {},
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp(
+          locale: const Locale('de'),
+          localizationsDelegates: const [
+            AppLocalizations.delegate,
+            ...GlobalMaterialLocalizations.delegates,
+          ],
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: MainMenuScreen(
+            sessionReady: true,
+            canExit: false,
+            onContinue: (_) {},
+            onNewGame: (_) => started = true,
+            onOpenGrowRoom: (_) {},
+            onOpenSettings: (_) {},
+            onExit: () {},
+          ),
         ),
       ),
-    ));
+    );
     await tester.tap(find.byKey(const Key('menu-new-game')));
     await tester.pumpAndSettle();
     expect(find.text('Neues Spiel starten?'), findsOneWidget);

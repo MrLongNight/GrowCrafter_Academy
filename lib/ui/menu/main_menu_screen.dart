@@ -32,9 +32,11 @@ class MainMenuScreen extends ConsumerWidget {
         context: context,
         builder: (dialogContext) => AlertDialog(
           title: Text(isGerman ? 'Neues Spiel starten?' : 'Start a new game?'),
-          content: Text(isGerman
-              ? 'Der bisherige Spielstand wird überschrieben. Dieser Vorgang kann nicht rückgängig gemacht werden.'
-              : 'Your existing save will be overwritten. This action cannot be undone.'),
+          content: Text(
+            isGerman
+                ? 'Der bisherige Spielstand wird überschrieben. Dieser Vorgang kann nicht rückgängig gemacht werden.'
+                : 'Your existing save will be overwritten. This action cannot be undone.',
+          ),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(dialogContext).pop(false),
@@ -85,16 +87,26 @@ class MainMenuScreen extends ConsumerWidget {
                       border: Border.all(color: colors.primary, width: 2),
                       color: const Color(0xFF1D302A),
                     ),
-                    child: Icon(Icons.eco_rounded, size: 48, color: colors.primary),
+                    child: Icon(
+                      Icons.eco_rounded,
+                      size: 48,
+                      color: colors.primary,
+                    ),
                   ),
                   const SizedBox(height: 28),
-                  Text(title, style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                    color: Colors.white, fontWeight: FontWeight.w800,
-                  )),
+                  Text(
+                    title,
+                    style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
                   const SizedBox(height: 12),
-                  Text(subtitle, style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    color: Colors.white70,
-                  )),
+                  Text(
+                    subtitle,
+                    style: Theme.of(context).textTheme.titleMedium
+                        ?.copyWith(color: Colors.white70),
+                  ),
                 ],
               ),
             );
@@ -108,21 +120,29 @@ class MainMenuScreen extends ConsumerWidget {
                     key: const Key('menu-continue'),
                     onPressed: canContinue ? () => onContinue(context) : null,
                     icon: const Icon(Icons.play_arrow_rounded),
-                    label: Text(isGerman ? 'Spiel fortsetzen' : 'Continue game'),
+                    label: Text(
+                      isGerman ? 'Spiel fortsetzen' : 'Continue game',
+                    ),
                   ),
                   const SizedBox(height: 12),
                   OutlinedButton.icon(
                     key: const Key('menu-new-game'),
-                    onPressed: sessionReady ? () => _confirmNewGame(context, hasSave) : null,
+                    onPressed: sessionReady
+                        ? () => _confirmNewGame(context, hasSave)
+                        : null,
                     icon: const Icon(Icons.add_rounded),
                     label: Text(isGerman ? 'Neues Spiel' : 'New game'),
                   ),
                   const SizedBox(height: 12),
                   OutlinedButton.icon(
                     key: const Key('menu-grow-room'),
-                    onPressed: canContinue ? () => onOpenGrowRoom(context) : null,
+                    onPressed: canContinue
+                        ? () => onOpenGrowRoom(context)
+                        : null,
                     icon: const Icon(Icons.spa_outlined),
-                    label: Text(isGerman ? 'Grow-Raum betreten' : 'Enter grow room'),
+                    label: Text(
+                      isGerman ? 'Grow-Raum betreten' : 'Enter grow room',
+                    ),
                   ),
                   const SizedBox(height: 12),
                   OutlinedButton.icon(
@@ -133,11 +153,13 @@ class MainMenuScreen extends ConsumerWidget {
                   ),
                   if (!sessionReady) ...[
                     const SizedBox(height: 16),
-                    Text(isGerman ? 'Spielstand wird geladen …' : 'Loading saved game …',
+                    Text(
+                      isGerman
+                          ? 'Spielstand wird geladen …'
+                          : 'Loading saved game …',
                       textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: Colors.white70,
-                      ),
+                      style: Theme.of(context).textTheme.bodySmall
+                          ?.copyWith(color: Colors.white70),
                     ),
                   ],
                   if (canExit) ...[
@@ -159,7 +181,11 @@ class MainMenuScreen extends ConsumerWidget {
                 child: wide
                     ? Row(
                         mainAxisAlignment: MainAxisAlignment.center,
-                        children: [Flexible(child: brand), const SizedBox(width: 56), actions],
+                        children: [
+                          Flexible(child: brand),
+                          const SizedBox(width: 56),
+                          actions,
+                        ],
                       )
                     : Column(
                         mainAxisSize: MainAxisSize.min,

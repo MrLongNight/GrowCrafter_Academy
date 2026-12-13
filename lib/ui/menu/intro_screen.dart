@@ -19,12 +19,13 @@ class _IntroScreenState extends State<IntroScreen>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    _controller = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 2200),
-    )..addStatusListener((status) {
-        if (status == AnimationStatus.completed) _complete();
-      });
+    _controller =
+        AnimationController(
+          vsync: this,
+          duration: const Duration(milliseconds: 2200),
+        )..addStatusListener((status) {
+          if (status == AnimationStatus.completed) _complete();
+        });
   }
 
   @override
@@ -66,7 +67,10 @@ class _IntroScreenState extends State<IntroScreen>
   Widget build(BuildContext context) {
     final isGerman = Localizations.localeOf(context).languageCode == 'de';
     final colors = Theme.of(context).colorScheme;
-    final animation = CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic);
+    final animation = CurvedAnimation(
+      parent: _controller,
+      curve: Curves.easeOutCubic,
+    );
 
     return Scaffold(
       backgroundColor: const Color(0xFF101A18),
@@ -94,21 +98,31 @@ class _IntroScreenState extends State<IntroScreen>
                         border: Border.all(color: colors.primary, width: 2),
                         color: const Color(0xFF1D302A),
                       ),
-                      child: Icon(Icons.eco_rounded, size: 58, color: colors.primary),
+                      child: Icon(
+                        Icons.eco_rounded,
+                        size: 58,
+                        color: colors.primary,
+                      ),
                     ),
                     const SizedBox(height: 28),
                     Text(
                       'GrowCrafter Academy',
                       textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                        color: Colors.white, fontWeight: FontWeight.w800, letterSpacing: 1.2,
-                      ),
+                      style: Theme.of(context).textTheme.headlineMedium
+                          ?.copyWith(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 1.2,
+                          ),
                     ),
                     const SizedBox(height: 10),
                     Text(
-                      isGerman ? 'Dein Spiel. Dein Wissen. Dein Grow.' : 'Your game. Your knowledge. Your grow.',
+                      isGerman
+                          ? 'Dein Spiel. Dein Wissen. Dein Grow.'
+                          : 'Your game. Your knowledge. Your grow.',
                       textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.titleMedium?.copyWith(color: Colors.white70),
+                      style: Theme.of(context).textTheme.titleMedium
+                          ?.copyWith(color: Colors.white70),
                     ),
                     const SizedBox(height: 36),
                     SizedBox(

@@ -1,6 +1,6 @@
 import 'dart:async';
-import 'package:flutter/foundation.dart';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:growcrafter_academy/app/app_lifecycle_service.dart';
@@ -8,8 +8,8 @@ import 'package:growcrafter_academy/app/foreground_ticker.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/sim/genetics/strain_catalog.dart';
-import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/core/sim/simulation_engine.dart';
+import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/ui/game/grow_room_screen.dart';
 import 'package:growcrafter_academy/ui/home/home_screen.dart';
@@ -21,7 +21,12 @@ import 'package:material_ui/material_ui.dart';
 /// Root widget and runtime locale owner for GrowCrafter Academy.
 class MyApp extends ConsumerStatefulWidget {
   /// Creates the root application widget.
-  const new({super.key, this.enableLifecycle = true, this.showMainMenu = true, this.enableIntro = true});
+  const new({
+    super.key,
+    this.enableLifecycle = true,
+    this.showMainMenu = true,
+    this.enableIntro = true,
+  });
 
   /// Whether this app instance should attach its runtime lifecycle services.
   final bool enableLifecycle;
@@ -117,22 +122,26 @@ class _MyAppState extends ConsumerState<MyApp> {
 
   Widget _mainMenu() => MainMenuScreen(
     sessionReady: _sessionReady,
-    canExit: !kIsWeb && (defaultTargetPlatform == TargetPlatform.android ||
-        defaultTargetPlatform == TargetPlatform.iOS),
+    canExit:
+        !kIsWeb &&
+        (defaultTargetPlatform == TargetPlatform.android ||
+            defaultTargetPlatform == TargetPlatform.iOS),
     onContinue: _openDashboard,
     onNewGame: _startNewGame,
     onOpenGrowRoom: (context) => unawaited(_openGrowRoom(context)),
     onOpenSettings: _openSettings,
     onExit: () {
-      if (!kIsWeb && (defaultTargetPlatform == TargetPlatform.android ||
-          defaultTargetPlatform == TargetPlatform.iOS)) {
+      if (!kIsWeb &&
+          (defaultTargetPlatform == TargetPlatform.android ||
+              defaultTargetPlatform == TargetPlatform.iOS)) {
         unawaited(SystemNavigator.pop());
       }
     },
   );
 
   void _openDashboard(BuildContext context) {
-    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => _homeScreen()));
+    Navigator.of(context)
+        .push(MaterialPageRoute<void>(builder: (_) => _homeScreen()));
   }
 
   void _startNewGame(BuildContext context) {
@@ -148,14 +157,16 @@ class _MyAppState extends ConsumerState<MyApp> {
   }
 
   void _openSettings(BuildContext context) {
-    Navigator.of(context).push(MaterialPageRoute<void>(
-      builder: (_) => SettingsScreen(
-        selectedLocale: _selectedLocale,
-        examsEnabled: _examsEnabled,
-        onLocaleChanged: (locale) => _selectedLocale.value = locale,
-        onExamsEnabledChanged: _updateExamsEnabled,
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => SettingsScreen(
+          selectedLocale: _selectedLocale,
+          examsEnabled: _examsEnabled,
+          onLocaleChanged: (locale) => _selectedLocale.value = locale,
+          onExamsEnabledChanged: _updateExamsEnabled,
+        ),
       ),
-    ));
+    );
   }
 
   void _completeIntro() {
