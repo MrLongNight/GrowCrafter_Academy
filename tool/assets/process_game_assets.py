@@ -29,10 +29,21 @@ def parse_source_name(path):
     return d
 
 def _corner_colour(im):
-    rgb = im.convert("RGB"); w,h = rgb.size; corners=[]
+    rgb = np.asarray(im.convert("RGB"), dtype=np.uint8)
+    h, w = rgb.shape[:2]
+    # Props may overlap a corner. Use the dominant magenta on the perimeter
+    # first; the four-corner fallback still supports uniform non-magenta keys.
+    border = np.concatenate((rgb[0, :, :], rgb[-1, :, :], rgb[:, 0, :], rgb[:, -1, :]), axis=0)
+    red, green, blue = border.T
+    magenta = (red > 115) & (blue > 75) & (green < np.minimum(red, blue) * 0.58)
+    if float(magenta.mean()) >= 0.05:
+        samples = border[magenta]
+        return tuple(int(np.median(samples[:, channel])) for channel in range(3))
+
+    corners=[]
     for x,y in ((0,0),(w-1,0),(0,h-1),(w-1,h-1)):
-        patch=rgb.crop((max(0,x-3),max(0,y-3),min(w,x+4),min(h,y+4)))
-        corners.append(tuple(int(statistics.median(c)) for c in zip(*patch.getdata())))
+        patch=rgb[max(0,y-3):min(h,y+4), max(0,x-3):min(w,x+4)]
+        corners.append(tuple(int(np.median(patch[:, :, channel])) for channel in range(3)))
     spread=max(sum((a-b)**2 for a,b in zip(left,right))**.5 for left in corners for right in corners)
     if spread>150: return None
     return tuple(int(statistics.median(c)) for c in zip(*corners))
@@ -150,11 +161,11 @@ def _border_key_ratio(im):
     if not visible: return 0
     return sum(1 for r,g,b,a in visible if r>115 and b>75 and g<min(r,b)*.58)/len(visible)
 
-def qa_fail(image,check_cell_edges=False):
+def qa_fail(image,check_cell_edges=False,check_key_halo=True):
     im=image.convert("RGBA"); total=max(1,im.width*im.height)
     visible=sum(a>8 for a in im.getchannel("A").getdata())
     if visible/total < .01: return "leere Zelle: weniger als 1 % sichtbare Pixel"
-    if _border_key_ratio(im) > .005: return "Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel"
+    if check_key_halo and _border_key_ratio(im) > .005: return "Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel"
     if check_cell_edges:
         return "Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)"
     w,h=im.size; bottom=list(im.crop((0,int(h*.82),w,h)).getdata())
@@ -220,24 +231,49 @@ def _plan(source,info):
         result.append(contain(canvas,target) if target else canvas)
     return [(f,f"{name}_trans_f{i:02d}","bottom_center",(0,0),edge_cuts[i-1]) for i,f in enumerate(result,1)]
 
-def _has_processed(folder,info):
+def _expected_output_stems(folder,info):
     name,mode=info["name"],info["mode"]
     if mode in ("full","fulltrans","crop","trans"):
-        prefixes=(f"{name}_{mode}_",)
-    elif mode=="grid":
-        prefixes=tuple(f"{name}_{index:02d}_trans_" for index in range(1,info["cols"]*info["rows"]+1))
-    else:
-        if _is_row_grouped_loop(folder,info):
-            prefixes=tuple(f"{name}_trans_g{group:02d}_f" for group in range(1,info["rows"]+1))
-        else:
-            prefixes=(f"{name}_trans_f",)
-    return any(p.is_file() and p.suffix.lower()==".webp"
-               and any(p.name.startswith(prefix) for prefix in prefixes)
-               and re.search(r"_(QA|OK|FAIL)\.webp$",p.name,re.I)
-               for p in folder.iterdir())
+        return (f"{name}_{mode}",)
+    if mode=="grid":
+        return tuple(f"{name}_{index:02d}_trans"
+                     for index in range(1,info["cols"]*info["rows"]+1))
+    if _is_row_grouped_loop(folder,info):
+        return tuple(
+            f"{name}_trans_g{group:02d}_f{frame:02d}"
+            for group in range(1,info["rows"]+1)
+            for frame in range(1,info["cols"]+1)
+        )
+    return tuple(f"{name}_trans_f{frame:02d}"
+                 for frame in range(1,info["cols"]*info["rows"]+1))
 
-def _save(image,source,stem,size,anchor,offset,frames,edges):
-    reason=qa_fail(image,edges); status="FAIL" if reason else "QA"
+def _matching_outputs(folder,info):
+    expected=set(_expected_output_stems(folder,info))
+    return [
+        path for path in folder.iterdir()
+        if path.is_file() and path.suffix.lower()==".webp"
+        and path.stem.rsplit("_",1)[0] in expected
+        and path.name.endswith(("_QA.webp","_OK.webp","_FAIL.webp"))
+    ]
+
+def _has_processed(folder,info):
+    matches=_matching_outputs(folder,info)
+    if any(path.name.endswith("_FAIL.webp") for path in matches):
+        return False
+    present={path.stem.rsplit("_",1)[0] for path in matches}
+    return set(_expected_output_stems(folder,info)).issubset(present)
+
+def _remove_previous_failures(folder,info,meta):
+    stale=[path for path in _matching_outputs(folder,info) if path.name.endswith("_FAIL.webp")]
+    stale_names={path.name for path in stale}
+    for path in stale:
+        path.unlink()
+    if stale_names:
+        meta["assets"]=[entry for entry in meta.get("assets",[]) if entry.get("file") not in stale_names]
+    return stale_names
+
+def _save(image,source,stem,size,anchor,offset,frames,edges,check_key_halo=True):
+    reason=qa_fail(image,edges,check_key_halo=check_key_halo); status="FAIL" if reason else "QA"
     out=source.parent/f"{stem}_{status}.webp"; _encode(image,out,size)
     record={"file":out.name,"w":image.width,"h":image.height,"anchor":anchor,
             "offset_x":offset[0],"offset_y":offset[1],"frames":frames,
@@ -265,8 +301,9 @@ def _contact(folder,root,outputs,qa_dir):
 def process_file(source,root,qa_dir):
     info=parse_source_name(source); plan=_plan(source,info); outputs=[]; records=[]; failures=[]
     frame_count=info["cols"] if _is_row_grouped_loop(source.parent,info) else len(plan)
+    check_key_halo = info["mode"] != "full"
     for image,stem,anchor,offset,edges in plan:
-        out,record=_save(image,source,stem,info["size"],anchor,offset,frame_count,edges)
+        out,record=_save(image,source,stem,info["size"],anchor,offset,frame_count,edges,check_key_halo)
         outputs.append(out); records.append(record)
         if record["reason"]: failures.append(f"{record['file']}: {record['reason']}")
     return outputs,records,failures
@@ -305,6 +342,7 @@ def process_root(root="game_assets",qa_dir="build/asset-qa",only=None,force=Fals
                     meta["assets"]=[entry for entry in meta["assets"] if entry.get("file") not in stale_names]
             if not force and _has_processed(folder,info):
                 report.append(f"- SKIP {source.name}: processed sibling already exists"); continue
+            _remove_previous_failures(folder,info,meta)
             print(f"Processing image source: {source.relative_to(root).as_posix()}", flush=True)
             try:
                 outs,records,failures=process_file(source,root,qa_dir)
@@ -317,7 +355,12 @@ def process_root(root="game_assets",qa_dir="build/asset-qa",only=None,force=Fals
                 report.append(f"- FAIL {source.name}: {type(exc).__name__}: {exc}")
         if folder_outputs:
             meta_path.write_text(json.dumps(meta,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
-            _contact(folder,root,folder_outputs,qa_dir)
+            all_outputs=sorted(
+                path for path in folder.iterdir()
+                if path.is_file() and path.suffix.lower()==".webp"
+                and path.name.endswith(("_QA.webp","_OK.webp","_FAIL.webp"))
+            )
+            _contact(folder,root,all_outputs,qa_dir)
         if len(report)>4: (folder/"QA_REPORT.md").write_text("\n".join(report)+"\n",encoding="utf-8")
     return processed
 

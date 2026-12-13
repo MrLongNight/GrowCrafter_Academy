@@ -3,6 +3,7 @@ import unittest
 from unittest.mock import patch
 
 import process_game_assets
+import process_audio
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -187,11 +188,28 @@ class GameAssetPipelineTests(unittest.TestCase):
             grid = parse_source_name("shelf__grid4x2__s_NEW.png")
             self.assertTrue(_has_processed(folder, grid))
 
+    def test_failed_image_sibling_is_not_treated_as_processed(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            (folder / "shelf_01_trans_QA.webp").write_bytes(b"placeholder")
+            (folder / "shelf_02_trans_FAIL.webp").write_bytes(b"placeholder")
+            grid = parse_source_name("shelf__grid2x1__s_NEW.png")
+            self.assertFalse(_has_processed(folder, grid))
+
+    def test_failed_audio_sibling_is_not_treated_as_processed(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            (folder / "ambient_loop_FAIL.ogg").write_bytes(b"placeholder")
+            self.assertFalse(process_audio._has_processed(folder, "ambient", "loop"))
+            (folder / "ambient_loop_QA.ogg").write_bytes(b"placeholder")
+            self.assertTrue(process_audio._has_processed(folder, "ambient", "loop"))
+
     def test_audio_peak_correction_only_attenuates_to_headroom(self):
         self.assertAlmostEqual(_peak_correction_db(0.0), -3.3)
         self.assertAlmostEqual(_peak_correction_db(-1.0), -2.3)
         self.assertAlmostEqual(_peak_correction_db(-3.0), -0.3)
         self.assertEqual(_peak_correction_db(-4.0), 0.0)
+        self.assertAlmostEqual(_peak_correction_db(-0.8,target_dbfs=-1.3), -0.8)
 
     def test_audio_schema_accepts_flac_and_rejects_bad_names(self):
         parsed = parse_audio_source_name("clip_fan_low__loop_NEW.flac")
@@ -250,6 +268,16 @@ class GameAssetPipelineTests(unittest.TestCase):
         positions = [workflow.index(f"- name: {name}") for name in ordered_steps]
         self.assertEqual(positions, sorted(positions))
 
+    def test_keyer_recovers_magenta_background_when_a_corner_is_covered(self):
+        image = Image.new("RGB", (80, 60), (255, 0, 255))
+        draw = ImageDraw.Draw(image)
+        draw.rectangle((0, 0, 25, 25), fill=(59, 42, 32))
+        draw.rectangle((4, 4, 20, 20), fill=(45, 140, 50))
+        result = remove_key(image)
+        self.assertEqual(result.getpixel((79, 59))[3], 0)
+        self.assertEqual(result.getpixel((5, 5))[3], 255)
+        self.assertEqual(result.getpixel((40, 30))[3], 0)
+
     def test_jpg_source_is_keyed_with_jpeg_tolerance_and_dark_outline_survives(self):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "key_test.jpg"
@@ -290,6 +318,18 @@ class GameAssetPipelineTests(unittest.TestCase):
             with Image.open(outputs[0]) as result:
                 self.assertEqual(result.size, (1920, 1080))
                 self.assertLess(max(result.getpixel((0, 0))), 8)
+
+    def test_full_mode_magenta_light_effect_is_not_key_halo_failure(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            source = folder / "tent_magenta_glow__full__raw_NEW.jpg"
+            image = Image.new("RGB", (320, 180), (0, 0, 0))
+            ImageDraw.Draw(image).ellipse((-80, 90, 90, 270), fill=(255, 0, 255))
+            image.save(source, format="JPEG", quality=92)
+            outputs, records, failures = process_file(source, folder, folder / "qa")
+            self.assertFalse(failures)
+            self.assertEqual(records[0]["status"], "QA")
+            self.assertTrue(outputs[0].name.endswith("_full_QA.webp"))
 
     def test_transfer_mapping_json_maps_random_jpg_to_exact_schema_path(self):
         with tempfile.TemporaryDirectory() as temp:
