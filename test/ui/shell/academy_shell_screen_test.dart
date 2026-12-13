@@ -1,0 +1,120 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
+import 'package:growcrafter_academy/ui/shell/academy_shell_screen.dart';
+import 'package:growcrafter_academy/ui/theme/academy_theme.dart';
+import 'package:material_ui/material_ui.dart';
+
+void main() {
+  Future<void> pumpShell(
+    WidgetTester tester, {
+    required VoidCallback onReturnToMenu,
+    required VoidCallback onOpenGame,
+    required VoidCallback onOpenSettings,
+  }) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        child: MaterialApp(
+          locale: const Locale('de'),
+          theme: AcademyTheme.light(),
+          localizationsDelegates: const [
+            AppLocalizations.delegate,
+            ...GlobalMaterialLocalizations.delegates,
+          ],
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: AcademyShellScreen(
+            onReturnToMenu: onReturnToMenu,
+            onOpenGame: onOpenGame,
+            onOpenSettings: onOpenSettings,
+          ),
+        ),
+      ),
+    );
+  }
+
+  testWidgets('wide layout exposes a labeled side navigation', (tester) async {
+    tester.view.physicalSize = const Size(1920, 1080);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await pumpShell(
+      tester,
+      onReturnToMenu: () {},
+      onOpenGame: () {},
+      onOpenSettings: () {},
+    );
+
+    expect(find.text('Zuhause'), findsOneWidget);
+    expect(find.text('Lernen'), findsOneWidget);
+    expect(find.text('Shop'), findsOneWidget);
+    expect(find.text('Tagebuch'), findsOneWidget);
+    expect(find.text('Menü'), findsOneWidget);
+    expect(find.byKey(const Key('academy-open-grow-room')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('unavailable destinations are disabled, not dead actions', (
+    tester,
+  ) async {
+    await pumpShell(
+      tester,
+      onReturnToMenu: () {},
+      onOpenGame: () {},
+      onOpenSettings: () {},
+    );
+
+    for (final key in [
+      'academy-nav-learning',
+      'academy-nav-shop',
+      'academy-nav-diary',
+    ]) {
+      expect(
+        tester.widget<InkWell>(find.byKey(Key(key))).onTap,
+        isNull,
+      );
+    }
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('menu and grow room entries invoke their real destinations', (
+    tester,
+  ) async {
+    var returnedToMenu = false;
+    var openedGame = false;
+    await pumpShell(
+      tester,
+      onReturnToMenu: () => returnedToMenu = true,
+      onOpenGame: () => openedGame = true,
+      onOpenSettings: () {},
+    );
+
+    await tester.tap(find.byKey(const Key('academy-nav-menu')));
+    await tester.pump();
+    expect(returnedToMenu, isTrue);
+
+    await tester.tap(find.byKey(const Key('academy-open-grow-room')));
+    await tester.pump();
+    expect(openedGame, isTrue);
+  });
+
+  testWidgets('compact layout switches to a bottom navigation without overflow', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await pumpShell(
+      tester,
+      onReturnToMenu: () {},
+      onOpenGame: () {},
+      onOpenSettings: () {},
+    );
+
+    expect(find.byKey(const Key('academy-bottom-navigation')), findsOneWidget);
+    expect(find.byKey(const Key('academy-side-navigation')), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+}
