@@ -308,6 +308,17 @@ abstract final class ShopService {
       );
     }
 
+    final existingEquipment = state.room.equipment.items[itemId];
+    final equipmentAttributes = <String, Object?>{...item.specs};
+    if (slot == EquipmentSlot.pot) {
+      final installedCount = existingEquipment?.attributes['quantity'];
+      equipmentAttributes['quantity'] = installedCount is int
+          ? installedCount + 1
+          : existingEquipment == null
+          ? 1
+          : 2;
+    }
+
     final room = slot == EquipmentSlot.tent
         ? state.room.copyWith(
             tent: itemId,
@@ -323,7 +334,7 @@ abstract final class ShopService {
                   tier: item.specs['tier'] is String
                       ? item.specs['tier']! as String
                       : 'basic',
-                  attributes: item.specs,
+                  attributes: equipmentAttributes,
                 ),
               },
             ),

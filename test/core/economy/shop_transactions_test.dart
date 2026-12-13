@@ -133,6 +133,30 @@ void main() {
     );
   });
 
+  test('tracks multiple installed pots from one inventory stack', () {
+    var state = GameState.initial(nowUtc: now, rng: SeededRng(9));
+    for (var i = 0; i < 2; i++) {
+      state = (ShopService.purchase(
+        itemId: 'fabric_pot',
+        catalog: catalog,
+        state: withUnlockedCategories(state, {'substrate_pots'}),
+        atUtc: now.add(Duration(minutes: i)),
+      ) as ShopPurchaseApplied).state;
+    }
+    for (var i = 0; i < 2; i++) {
+      state = (ShopService.equipItem(
+        itemId: 'fabric_pot',
+        catalog: catalog,
+        state: state,
+      ) as ShopEquipApplied).state;
+    }
+    expect(
+      state.room.equipment.items['fabric_pot']?.attributes['quantity'],
+      2,
+    );
+    expect(state.inventory, isEmpty);
+  });
+
   test('compatibility mismatch warns without blocking installation', () {
     final source = catalog.toJson();
     final rawItems = source['items']! as List<Object?>;
