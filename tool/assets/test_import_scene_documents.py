@@ -60,5 +60,27 @@ class SceneDocumentImportTests(unittest.TestCase):
                 import_scene_documents(source, base / "game_assets")
 
 
+    def test_processed_source_can_resolve_its_scene_runtime_metadata(self):
+        from process_game_assets import _scene_integration_metadata
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp) / "game_assets"
+            folder = root / "scenes" / "wohnzimmer" / "l2_dynamic"
+            folder.mkdir(parents=True)
+            source = folder / "houseplants_set__grid3x2__m_NEW.png"
+            index = {
+                "scene": "wohnzimmer",
+                "assets": [{
+                    "target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/houseplants_set__grid3x2__m_NEW.png",
+                    "blend_mode": "normal", "anchor": "bottom_center", "frame_count": 6
+                }]
+            }
+            (root / "scenes" / "wohnzimmer" / "ASSET_IMPORT_INDEX.json").write_text(
+                json.dumps(index), encoding="utf-8")
+            metadata = _scene_integration_metadata(source, root)
+            self.assertEqual(metadata["blend_mode"], "normal")
+            self.assertEqual(metadata["anchor"], "bottom_center")
+            self.assertEqual(metadata["frame_count"], 6)
+
+
 if __name__ == "__main__":
     unittest.main()
