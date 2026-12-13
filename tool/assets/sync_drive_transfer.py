@@ -35,6 +35,10 @@ def transfer_target_path(filename: str, root: str | Path = "game_assets", *,
     elif "--" in path.name or "--" in normalized:
         encoded = path.name if "--" in path.name else normalized
         relative = PurePosixPath(*encoded.split("--"))
+        if not relative.parts or relative.parts[0] not in {"scenes", "sprites", "audio", "style_anchors"}:
+            raise ValueError(f"Double-dash paths must start with scenes, sprites, audio, or style_anchors: {filename}")
+        if suffix in ASSET_EXTS and not Path(relative.name).stem.endswith("_NEW"):
+            raise ValueError(f"Double-dash media path must use the *_NEW input schema: {filename}")
     elif len(path.parts) > 1 and path.parts[0] in {"scenes", "sprites", "audio", "style_anchors"}:
         relative = path
     else:
@@ -49,9 +53,97 @@ def transfer_target_path(filename: str, root: str | Path = "game_assets", *,
     return target
 
 
+def _source_key(value: str) -> str:
+    return Path(value.replace("\\", "/")).name.casefold()
+
+
+def _mapping_entries(data: dict[str, Any], label: str) -> list[dict[str, Any]]:
+    entries = None
+    for key in ("items", "files", "assets", "entries"):
+        candidate = data.get(key)
+        if isinstance(candidate, list):
+            entries = candidate
+            break
+    if entries is None:
+        return []
+    result = []
+    for index, item in enumerate(entries):
+        if not isinstance(item, dict):
+            raise ValueError(f"{label} item {index} must be an object")
+        source = (item.get("source_filename") or item.get("file_name") or
+                  item.get("filename") or item.get("name") or item.get("drive_filename"))
+        target = item.get("repo_target_path") or item.get("target_path") or item.get("repo_path") or item.get("path")
+        if isinstance(source, str) and isinstance(target, str):
+            result.append({**item, "source_filename": source, "repo_target_path": target})
+    return result
+
+
+def merge_transfer_mapping_data(repository_data: dict[str, Any] | None,
+                                drive_data: dict[str, Any],
+                                source_dir: str | Path | None = None) -> dict[str, Any]:
+    """Merge a Drive sidecar without allowing it to rewrite repository-owned entries."""
+    if not isinstance(drive_data, dict):
+        raise ValueError("Drive mapping root must be a JSON object")
+    repo = dict(repository_data) if isinstance(repository_data, dict) else {}
+    repo_items = _mapping_entries(repo, "Repository transfer_mapping.json")
+    drive_items = _mapping_entries(drive_data, "Drive transfer_mapping.json")
+    merged: list[dict[str, Any]] = []
+    positions: dict[str, int] = {}
+    for item in repo_items:
+        key = _source_key(item["source_filename"])
+        if key in positions:
+            previous = merged[positions[key]]
+            for field in ("repo_target_path", "sequence_layout"):
+                left, right = previous.get(field), item.get(field)
+                if left is not None and right is not None and left != right:
+                    raise ValueError(f"Repository mapping contains conflicting {field} for {item['source_filename']}")
+            continue
+        positions[key] = len(merged)
+        merged.append(dict(item))
+
+    batch = str(drive_data.get("batch_name") or drive_data.get("batch") or drive_data.get("id") or "drive-transfer")
+    root = Path(source_dir) if source_dir is not None else None
+    for item in drive_items:
+        key = _source_key(item["source_filename"])
+        if key in positions:
+            existing = merged[positions[key]]
+            for field in ("repo_target_path", "sequence_layout"):
+                repo_value, drive_value = existing.get(field), item.get(field)
+                if repo_value is not None and drive_value is not None and repo_value != drive_value:
+                    raise ValueError(
+                        f"Mapping conflict for {item['source_filename']}: {field} "
+                        f"repository={repo_value!r}, drive={drive_value!r}"
+                    )
+            continue
+        added = dict(item)
+        added["batch"] = batch
+        digest = added.get("sha256")
+        if not isinstance(digest, str) or not re.fullmatch(r"[a-fA-F0-9]{64}", digest):
+            digest = None
+            if root and root.is_dir():
+                matches = [
+                    path for path in root.rglob("*")
+                    if path.is_file() and path.name.casefold() == Path(item["source_filename"]).name.casefold()
+                ]
+                if len(matches) == 1:
+                    digest = _sha(matches[0])
+                elif len(matches) > 1:
+                    hashes = {_sha(path) for path in matches}
+                    if len(hashes) == 1:
+                        digest = next(iter(hashes))
+                    else:
+                        raise ValueError(f"Cannot determine unique source hash for {item['source_filename']}")
+            added["sha256"] = digest
+        positions[key] = len(merged)
+        merged.append(added)
+    repo["items"] = merged
+    return repo
+
+
 def _manifest(download_dir: Path, repository_mapping: Path | None = None) -> tuple[dict[str, str], str]:
-    """Read transfer_mapping.json first, then conventional batch manifests as fallback."""
+    """Read repository entries first and reject conflicting later transfer declarations."""
     mapping: dict[str, str] = {}
+    seen: dict[str, dict[str, Any]] = {}
     batch = "drive-transfer"
     candidates: list[Path] = []
     if repository_mapping and repository_mapping.is_file():
@@ -59,7 +151,7 @@ def _manifest(download_dir: Path, repository_mapping: Path | None = None) -> tup
     candidates.extend(sorted(download_dir.rglob("*.json")))
     for file in candidates:
         lower_name = file.name.lower()
-        if lower_name != "transfer_mapping.json" and not ("manifest" in lower_name or lower_name in {"index.json"}):
+        if lower_name != "transfer_mapping.json" and not ("manifest" in lower_name or lower_name == "index.json"):
             continue
         try:
             data = json.loads(file.read_text(encoding="utf-8"))
@@ -68,49 +160,71 @@ def _manifest(download_dir: Path, repository_mapping: Path | None = None) -> tup
         if not isinstance(data, dict):
             continue
         batch = str(data.get("batch_name") or data.get("batch") or data.get("id") or batch)
-        for key in ("items", "files", "assets", "entries"):
-            entries = data.get(key, [])
-            if not isinstance(entries, list):
+        for item in _mapping_entries(data, file.name):
+            source = item["source_filename"]
+            target = item["repo_target_path"]
+            key = _source_key(source)
+            if key in seen:
+                previous = seen[key]
+                for field in ("repo_target_path", "sequence_layout"):
+                    left, right = previous.get(field), item.get(field)
+                    if left is not None and right is not None and left != right:
+                        raise ValueError(
+                            f"Mapping conflict for {source}: {field} "
+                            f"repository/earlier={left!r}, drive/later={right!r}"
+                        )
                 continue
-            for item in entries:
-                if not isinstance(item, dict):
-                    continue
-                source = (item.get("source_filename") or item.get("file_name") or
-                          item.get("filename") or item.get("name") or item.get("drive_filename"))
-                target = item.get("repo_target_path") or item.get("target_path") or item.get("repo_path") or item.get("path")
-                if isinstance(source, str) and isinstance(target, str):
-                    mapping[Path(source.replace("\\", "/")).name] = target
-
-            # Some batch manifests name files by a stable 1-based index while Drive
-            # stores the exported images under numeric timestamp filenames. Pair by
-            # index only when the manifest is contiguous and the folder contains
-            # exactly the same number of numeric image files. A count mismatch is
-            # deliberately left unmapped for visual review.
-            if key == "assets" and entries:
-                indexed = [
-                    item for item in entries
-                    if isinstance(item, dict)
-                    and isinstance(item.get("index"), int)
-                    and isinstance(item.get("repo_target_path"), str)
-                ]
-                indices = sorted(item["index"] for item in indexed)
-                if len(indexed) == len(entries) and indices == list(range(1, len(entries) + 1)):
-                    numeric_images = sorted(
-                        (
-                            candidate for candidate in file.parent.iterdir()
-                            if candidate.is_file()
-                            and candidate.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}
-                            and candidate.stem.isdigit()
-                        ),
-                        key=lambda candidate: int(candidate.stem),
-                    )
-                    if len(numeric_images) == len(indexed):
-                        for item in indexed:
-                            source_file = numeric_images[item["index"] - 1]
-                            mapping[source_file.name] = item["repo_target_path"]
+            seen[key] = item
+            mapping[Path(source.replace("\\", "/")).name] = target
+        entries = data.get("assets", [])
+        if isinstance(entries, list) and entries:
+            indexed = [
+                item for item in entries
+                if isinstance(item, dict) and isinstance(item.get("index"), int)
+                and isinstance(item.get("repo_target_path"), str)
+            ]
+            indices = sorted(item["index"] for item in indexed)
+            if len(indexed) == len(entries) and indices == list(range(1, len(entries) + 1)):
+                numeric_images = sorted(
+                    (
+                        candidate for candidate in file.parent.iterdir()
+                        if candidate.is_file()
+                        and candidate.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}
+                        and candidate.stem.isdigit()
+                    ),
+                    key=lambda candidate: int(candidate.stem),
+                )
+                if len(numeric_images) == len(indexed):
+                    for item in indexed:
+                        source_file = numeric_images[item["index"] - 1]
+                        source_name = source_file.name
+                        target = item["repo_target_path"]
+                        key = _source_key(source_name)
+                        if key in seen and seen[key].get("repo_target_path") != target:
+                            raise ValueError(f"Mapping conflict for indexed source {source_name}")
+                        if key not in seen:
+                            seen[key] = {"source_filename": source_name, "repo_target_path": target}
+                            mapping[source_name] = target
     return mapping, _slug(batch)
 
 
+def _merge_repository_mapping(repository_path: Path, drive_path: Path, source_dir: Path) -> bool:
+    """Persist only additive Drive mappings; never replace the repository mapping."""
+    try:
+        repository_data = json.loads(repository_path.read_text(encoding="utf-8")) if repository_path.is_file() else {"items": []}
+        drive_data = json.loads(drive_path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        raise ValueError(f"Cannot read transfer mapping: {exc}") from exc
+    merged = merge_transfer_mapping_data(repository_data, drive_data, source_dir)
+    serialized = json.dumps(merged, ensure_ascii=False, indent=2) + "\n"
+    if repository_path.is_file() and repository_path.read_text(encoding="utf-8") == serialized:
+        return False
+    repository_path.parent.mkdir(parents=True, exist_ok=True)
+    repository_path.write_text(serialized, encoding="utf-8")
+    return True
+
+
+def _sha(path: Path) -> str:
 def _sha(path: Path) -> str:
     h = hashlib.sha256()
     with path.open("rb") as f:
@@ -294,19 +408,15 @@ def sync_transfer(folder_id: str = FOLDER_ID, root: str | Path = "game_assets",
     for source in sorted(p for p in work.rglob("*") if p.is_file()):
         try:
             if source.name.lower() == "transfer_mapping.json":
-                # Never replace a valid repository mapping with an invalid/empty Drive sidecar.
                 try:
-                    candidate = json.loads(source.read_text(encoding="utf-8"))
-                    candidate_items = candidate.get("items") if isinstance(candidate, dict) else None
-                    if not isinstance(candidate_items, list) or not candidate_items:
-                        raise ValueError("transfer_mapping.json must contain a non-empty items array")
-                    for item in candidate_items:
-                        if not isinstance(item, dict) or not isinstance(item.get("source_filename"), str) or not isinstance(item.get("repo_target_path"), str):
-                            raise ValueError("transfer_mapping.json item lacks source_filename/repo_target_path")
+                    if _merge_repository_mapping(root / "transfer_mapping.json", source, work):
+                        copied += 1
+                        print("Merged Drive transfer_mapping.json into repository mapping.")
+                    else:
+                        skipped += 1
                 except Exception as exc:
-                    errors.append(f"{source.name}: invalid mapping sidecar ignored: {exc}")
-                    continue
-                target = root / "transfer_mapping.json"
+                    errors.append(f"{source.name}: mapping merge failed: {type(exc).__name__}: {exc}")
+                continue
             elif source.suffix.lower() in LOG_EXTS:
                 target = transfer_target_path(source.name, root, batch_name=batch, timestamp=stamp)
             elif source.name in manifest_map:
@@ -356,14 +466,14 @@ def main() -> int:
     parser.add_argument("--qa-dir", default="build/asset-qa")
     args = parser.parse_args()
     try:
-        sync_transfer(args.folder_id, args.root, args.workdir, qa_dir=args.qa_dir)
+        result = sync_transfer(args.folder_id, args.root, args.workdir, qa_dir=args.qa_dir)
+        return 1 if result.get("errors") else 0
     except Exception as exc:
-        print(f"::warning::Drive-Transfer-Sync nicht vollständig: {type(exc).__name__}: {exc}. "
-              "Vorhandene Repository-Dateien werden weiterverarbeitet.")
+        print(f"::error::Drive-Transfer-Sync fehlgeschlagen: {type(exc).__name__}: {exc}")
         if os.getenv("GITHUB_OUTPUT"):
             with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
                 f.write("changed=false\ndownloaded=0\ncopied=0\n")
-    return 0
+        return 1
 
 
 if __name__ == "__main__":

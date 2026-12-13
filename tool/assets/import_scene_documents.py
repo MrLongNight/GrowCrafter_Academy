@@ -79,7 +79,8 @@ def import_scene_documents(source_dir: str | Path, root: str | Path) -> dict[str
         except Exception as exc:
             errors.append(f"{manifest_path}: {type(exc).__name__}: {exc}")
     if not manifests:
-        raise RuntimeError(f"No scene manifests found in {source_dir}")
+        print(f"No scene manifests found in {source_dir}; existing scene indexes were left unchanged.")
+        return {"scenes": [], "scene_count": 0, "asset_entries": 0}
     if errors:
         raise RuntimeError("Scene document import failed:\n" + "\n".join(errors))
     return {"scenes": imported, "scene_count": len(imported),

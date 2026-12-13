@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Normalize *_NEW image sheets into QA WebP assets. Inputs are never modified. Targeted [asset:] selectors support safe batch reprocessing."""
 from __future__ import annotations
-import argparse, hashlib, json, re, statistics
+import argparse, hashlib, json, re, statistics, os
 from collections import deque
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageOps
 import numpy as np
 from scipy import ndimage
+from typing import Any
+from asset_selection import resolve_asset_selection
 
 EXTS = {".png", ".jpg", ".jpeg", ".webp"}
 SIZES = {"xs": (120, 90), "s": (260, 180), "m": (420, 320), "l": (360, 520), "xl": (550, 720)}
@@ -359,27 +361,100 @@ def process_file(source,root,qa_dir):
         if record["reason"]: failures.append(f"{record['file']}: {record['reason']}")
     return outputs,records,failures
 
+def evaluate_qa_gate(result: dict[str, Any], waiver_data: Any) -> list[dict[str, Any]]:
+    """Return FAIL frames not explicitly acknowledged by a well-formed QA waiver."""
+    waivers = waiver_data.get("waivers", []) if isinstance(waiver_data, dict) else []
+    if not isinstance(waivers, list):
+        waivers = []
+    valid = []
+    for waiver in waivers:
+        if not isinstance(waiver, dict):
+            continue
+        if not (waiver.get("file") or waiver.get("asset")):
+            continue
+        if not isinstance(waiver.get("reason"), str) or not waiver["reason"].strip():
+            continue
+        if not isinstance(waiver.get("date"), str) or not waiver["date"].strip():
+            continue
+        valid.append(waiver)
+    unwaived = []
+    for frame in result.get("fail_frames", []):
+        if not isinstance(frame, dict):
+            unwaived.append({"file": str(frame), "reason": "invalid FAIL frame record"})
+            continue
+        file_value = str(frame.get("file", ""))
+        source_value = str(frame.get("source", ""))
+        asset_value = str(frame.get("asset", ""))
+        acknowledged = any(
+            (waiver.get("file") in {file_value, source_value, Path(file_value).name}
+             if waiver.get("file") else False)
+            or (waiver.get("asset") == asset_value if waiver.get("asset") else False)
+            for waiver in valid
+        )
+        if not acknowledged:
+            unwaived.append(frame)
+    return unwaived
+
+
+def _write_process_summary(result: dict[str, Any], result_path: Path, unwaived: list[dict[str, Any]]) -> None:
+    result_path.parent.mkdir(parents=True, exist_ok=True)
+    result["unwaived_fail_frames"] = unwaived
+    result_path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary_path:
+        lines = [
+            "# Asset processing summary", "",
+            f"- Processed sources: {result.get('processed', 0)}",
+            f"- Skipped sources: {result.get('skipped', 0)}",
+            f"- Failed sources: {len(result.get('failed_sources', []))}",
+            f"- FAIL frames: {len(result.get('fail_frames', []))}",
+            f"- Unwaived FAIL frames: {len(unwaived)}", "",
+        ]
+        for item in result.get("failed_sources", []):
+            lines.append(f"- Source error: {item.get('source', '?')}: {item.get('error', '?')}")
+        for item in unwaived:
+            lines.append(f"- Unwaived FAIL: {item.get('file', '?')}: {item.get('reason', '?')}")
+        with open(summary_path, "a", encoding="utf-8") as handle:
+            handle.write("\n".join(lines) + "\n")
+
+
 def process_root(root="game_assets",qa_dir="build/asset-qa",only=None,force=False):
     root=Path(root).resolve(); qa_dir=Path(qa_dir).resolve()
     if not root.is_dir(): raise FileNotFoundError(f"Asset root not found: {root}")
-    processed=0
+    result = {"processed": 0, "skipped": 0, "failed_sources": [], "fail_frames": []}
     folders=sorted({p.parent for p in root.rglob("*") if p.is_file()})
+    candidates = sorted(
+        p for folder in folders
+        if not (folder.relative_to(root).parts and folder.relative_to(root).parts[0] in {"style_anchors", "_inbox_unmapped", "_transfer_logs"})
+        for p in folder.iterdir()
+        if p.is_file() and p.suffix.lower() in EXTS and p.stem.endswith("_NEW")
+    )
+    selected = resolve_asset_selection(only or [], candidates, root) if only else candidates
+    selected_set = set(selected)
     for folder in folders:
         rel=folder.relative_to(root)
         if rel.parts and rel.parts[0] in {"style_anchors", "_inbox_unmapped", "_transfer_logs"}: continue
-        sources=sorted(p for p in folder.iterdir() if p.is_file() and p.suffix.lower() in EXTS
-                       and p.stem.endswith("_NEW"))
+        sources=sorted(p for p in folder.iterdir() if p in selected_set)
         if not sources: continue
         report=["# Asset QA Report","",f"Source folder: {rel.as_posix() or '.'}",""]
         meta_path=folder/"assets_meta.json"
-        try: meta=json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {"assets":[]}
-        except (OSError,json.JSONDecodeError): meta={"assets":[]}
-        meta.setdefault("assets",[]); folder_outputs=[]; metadata_updated=False
+        try:
+            meta=json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {"assets":[]}
+            if not isinstance(meta, dict): raise ValueError("assets_meta.json root must be an object")
+        except Exception as exc:
+            result["failed_sources"].append({"source": meta_path.relative_to(root).as_posix(), "error": f"Invalid metadata: {exc}"})
+            meta={"assets":[]}
+        if not isinstance(meta.get("assets"), list):
+            result["failed_sources"].append({"source": meta_path.relative_to(root).as_posix(), "error": "assets_meta.json assets must be an array"})
+            meta["assets"]=[]
+        folder_outputs=[]; metadata_updated=False
         for source in sources:
-            try: info=parse_source_name(source)
+            relative_source = source.relative_to(root).as_posix()
+            try:
+                info=parse_source_name(source)
             except ValueError as exc:
-                report.append(f"- FAIL {source.name}: {exc}"); continue
-            if only and info["name"] not in only and source.stem not in only and source.relative_to(root).as_posix() not in only:
+                report.append(f"- FAIL {source.name}: {exc}")
+                result["failed_sources"].append({"source": relative_source, "error": str(exc)})
                 continue
             if info["mode"]=="loop" and info["rows"]>1 and not _is_row_grouped_loop(folder,info):
                 stale_grouped=[
@@ -392,19 +467,36 @@ def process_root(root="game_assets",qa_dir="build/asset-qa",only=None,force=Fals
                         candidate.unlink()
                     meta["assets"]=[entry for entry in meta["assets"] if entry.get("file") not in stale_names]
             if not force and _has_processed(folder,info):
+                result["skipped"] += 1
                 if _apply_scene_integration_to_existing(meta,source,root):
                     metadata_updated=True
-                report.append(f"- SKIP {source.name}: processed sibling already exists"); continue
+                report.append(f"- SKIP {source.name}: processed sibling already exists")
+                continue
             _remove_previous_failures(folder,info,meta)
-            print(f"Processing image source: {source.relative_to(root).as_posix()}", flush=True)
+            print(f"Processing image source: {relative_source}", flush=True)
             try:
                 outs,records,failures=process_file(source,root,qa_dir)
-                names={r["file"] for r in records}; meta["assets"]=[a for a in meta["assets"] if a.get("file") not in names]
-                meta["assets"].extend(records); folder_outputs.extend(outs); processed+=1
+                names={record["file"] for record in records}
+                meta["assets"]=[entry for entry in meta["assets"] if entry.get("file") not in names]
+                meta["assets"].extend(records)
+                folder_outputs.extend(outs)
+                result["processed"] += 1
+                for record in records:
+                    if record.get("status") == "FAIL" or record.get("reason"):
+                        result["fail_frames"].append({
+                            "source": relative_source,
+                            "file": record.get("file", ""),
+                            "asset": info["name"],
+                            "reason": record.get("reason") or "QA failure",
+                        })
                 print(f"Completed image source: {source.name} ({len(records)} output(s), {'FAIL' if failures else 'QA'})", flush=True)
                 report.append(f"- {'FAIL' if failures else 'QA'} {source.name}: {len(records)} output(s)")
-                report.extend(f"  - {f}" for f in failures)
+                report.extend(f"  - {failure}" for failure in failures)
             except Exception as exc:
+                result["failed_sources"].append({
+                    "source": relative_source,
+                    "error": f"{type(exc).__name__}: {exc}",
+                })
                 report.append(f"- FAIL {source.name}: {type(exc).__name__}: {exc}")
         if folder_outputs or metadata_updated:
             meta_path.write_text(json.dumps(meta,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
@@ -415,12 +507,42 @@ def process_root(root="game_assets",qa_dir="build/asset-qa",only=None,force=Fals
                 and path.name.endswith(("_QA.webp","_OK.webp","_FAIL.webp"))
             )
             _contact(folder,root,all_outputs,qa_dir)
-        if len(report)>4: (folder/"QA_REPORT.md").write_text("\n".join(report)+"\n",encoding="utf-8")
-    return processed
+        if len(report)>4:
+            (folder/"QA_REPORT.md").write_text("\n".join(report)+"\n",encoding="utf-8")
+    return result
+
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root",default="game_assets"); p.add_argument("--qa-dir",default="build/asset-qa")
     p.add_argument("--only",action="append",default=[]); p.add_argument("--force",action="store_true")
-    a=p.parse_args(); process_root(a.root,a.qa_dir,set(a.only),a.force)
+    p.add_argument("--gate-result",help="Evaluate a previously written process result without rerendering assets.")
+    p.add_argument("--result-file",default="build/asset-qa/process_result.json")
+    a=p.parse_args()
+    root=Path(a.root)
+    if a.gate_result:
+        try:
+            result=json.loads(Path(a.gate_result).read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            print(f"::error::Cannot read processing result: {exc}")
+            return 1
+    else:
+        try:
+            result=process_root(a.root,a.qa_dir,a.only,a.force)
+        except Exception as exc:
+            result={"processed":0,"skipped":0,"failed_sources":[{"source":"<pipeline>","error":f"{type(exc).__name__}: {exc}"}],"fail_frames":[]}
+    waiver_path=root/"qa_waivers.json"
+    try:
+        waiver_data=json.loads(waiver_path.read_text(encoding="utf-8")) if waiver_path.is_file() else {"waivers":[]}
+    except (OSError, json.JSONDecodeError) as exc:
+        result.setdefault("failed_sources",[]).append({"source":"qa_waivers.json","error":f"Invalid waiver file: {exc}"})
+        waiver_data={"waivers":[]}
+    unwaived=evaluate_qa_gate(result,waiver_data)
+    _write_process_summary(result,Path(a.result_file) if not a.gate_result else Path(a.gate_result),unwaived)
+    for source in result.get("failed_sources",[]):
+        print(f"::error::Processing failed for {source.get('source','?')}: {source.get('error','?')}")
+    for frame in unwaived:
+        print(f"::error::Unwaived QA FAIL: {frame.get('file','?')}: {frame.get('reason','?')}")
+    return 1 if result.get("failed_sources") or unwaived else 0
+
 if __name__=="__main__": main()
