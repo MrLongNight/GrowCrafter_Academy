@@ -10,8 +10,9 @@ final RegExp _textLiteralPattern = RegExp(
   r'''\bText\s*\(\s*(['"])(.*?)\1''',
   multiLine: true,
 );
-final RegExp _assetNamePattern =
-    RegExp(r'^[a-z0-9]+(?:_[a-z0-9]+)*\.(?:webp|ogg)$');
+final RegExp _assetNamePattern = RegExp(
+  r'^[a-z0-9]+(?:_[a-z0-9]+)*\.(?:webp|ogg)$',
+);
 
 /// Checks architecture, localization, asset, and wording rules.
 List<String> checkProject(Directory root, {List<String>? forbiddenWords}) {
@@ -299,8 +300,15 @@ void _checkAssetNames(Directory root, List<String> violations) {
           'and the .webp/.ogg format',
         );
       }
-    } else if (const {'png', 'jpg', 'jpeg', 'wav', 'mp3', 'm4a', 'flac'}
-        .contains(extension)) {
+    } else if (const {
+      'png',
+      'jpg',
+      'jpeg',
+      'wav',
+      'mp3',
+      'm4a',
+      'flac',
+    }.contains(extension)) {
       violations.add(
         '$relativePath: runtime images must be .webp and runtime audio must be .ogg',
       );
