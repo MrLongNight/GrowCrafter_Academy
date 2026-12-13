@@ -1,59 +1,74 @@
 {
   "audio": [
     {
-      "file": "growcrafter_blue_hour_loop_FAIL.ogg",
+      "file": "growcrafter_blue_hour_loop_QA.ogg",
       "duration": 672.0,
       "sample_rate": 44100,
       "channels": 2,
       "codec": "vorbis",
       "target_lufs": -16,
-      "sha256": "d49309bf33ef89764443b87be34b3398236bc952ef1ca18f0567836637691fe5",
-      "status": "FAIL",
-      "reason": "Peak liegt über der zulässigen -1 dBFS-Grenze (-0.80 dBFS)"
+      "peak_dbfs": -1.5,
+      "mean_dbfs": -17.1,
+      "loop_boundary_checked": true,
+      "peak_headroom_correction_db": -0.8,
+      "sha256": "6a6d6c66de36809d58610a7f43f1e164f4104a4dc506e48d1c1a719a5b5ae248",
+      "status": "QA"
     },
     {
-      "file": "growcrafter_deep_dub_loop_loop_FAIL.ogg",
+      "file": "growcrafter_deep_dub_loop_loop_QA.ogg",
       "duration": 384.0,
       "sample_rate": 44100,
       "channels": 2,
       "codec": "vorbis",
       "target_lufs": -16,
-      "sha256": "56fbb84e182d8725e45fa5b108cd3ac3e0779137107b21e0bc9840480d929f8c",
-      "status": "FAIL",
-      "reason": "Peak liegt über der zulässigen -1 dBFS-Grenze (-0.70 dBFS)"
+      "peak_dbfs": -1.2,
+      "mean_dbfs": -17.0,
+      "loop_boundary_checked": true,
+      "peak_headroom_correction_db": -0.9,
+      "sha256": "df048281b67c83b13f348046fd6980e57904e75a790a9a03ad7e6e3a7c4eb3d7",
+      "status": "QA"
     },
     {
-      "file": "growcrafter_glass_garden_loop_FAIL.ogg",
+      "file": "growcrafter_glass_garden_loop_QA.ogg",
       "duration": 480.0,
       "sample_rate": 44100,
       "channels": 2,
       "codec": "vorbis",
       "target_lufs": -16,
-      "sha256": "9a716a37516df0ddfdaa34ed615ab78d1e95548bfe0e2d8e004b28e7ff82c987",
-      "status": "FAIL",
-      "reason": "Peak liegt über der zulässigen -1 dBFS-Grenze (-0.80 dBFS)"
+      "peak_dbfs": -1.5,
+      "mean_dbfs": -17.6,
+      "loop_boundary_checked": true,
+      "peak_headroom_correction_db": -0.8,
+      "sha256": "81d72caf1008b5606620ff677c090361646172640eaa65a1b9430a3cf9139717",
+      "status": "QA"
     },
     {
-      "file": "growcrafter_night_shift_loop_FAIL.ogg",
+      "file": "growcrafter_night_shift_loop_QA.ogg",
       "duration": 422.4,
       "sample_rate": 44100,
       "channels": 2,
       "codec": "vorbis",
       "target_lufs": -16,
-      "sha256": "ed90cce8bd8c597ce653467ca2aaa9de4ab7a28c3229562f85206798497aa44e",
-      "status": "FAIL",
-      "reason": "Peak liegt über der zulässigen -1 dBFS-Grenze (-0.80 dBFS)"
+      "peak_dbfs": -1.0,
+      "mean_dbfs": -17.2,
+      "loop_boundary_checked": true,
+      "peak_headroom_correction_db": -0.8,
+      "sha256": "6f21a42e1e8a845079e2eb5f7791728d6d18d61dfd0fd96804aed947609421d3",
+      "status": "QA"
     },
     {
-      "file": "growcrafter_soft_circuit_loop_FAIL.ogg",
+      "file": "growcrafter_soft_circuit_loop_QA.ogg",
       "duration": 537.6,
       "sample_rate": 44100,
       "channels": 2,
       "codec": "vorbis",
       "target_lufs": -16,
-      "sha256": "ef4b22a961fb345c32697ae728dcb937b3c59541213158644010f1c9e7750115",
-      "status": "FAIL",
-      "reason": "Peak liegt über der zulässigen -1 dBFS-Grenze (-0.60 dBFS)"
+      "peak_dbfs": -1.5,
+      "mean_dbfs": -17.3,
+      "loop_boundary_checked": true,
+      "peak_headroom_correction_db": -1.0,
+      "sha256": "16f10bff2ab1f911c25c9f3e4522d88ac965ddb6a893843e2f53b61a0f3c7bee",
+      "status": "QA"
     }
   ]
 }
