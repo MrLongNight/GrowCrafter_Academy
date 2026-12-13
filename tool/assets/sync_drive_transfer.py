@@ -117,8 +117,13 @@ def _drive_api(folder_id: str, dest: Path, api_key: str | None, service_json: st
 
 def _gdown(folder_id: str, dest: Path) -> int:
     import gdown
-    result = gdown.download_folder(url=f"https://drive.google.com/drive/folders/{folder_id}",
-        output=str(dest), quiet=False, use_cookies=False, remaining_ok=True)
+    result = gdown.download_folder(
+        url=f"https://drive.google.com/drive/folders/{folder_id}",
+        output=str(dest),
+        quiet=False,
+        use_cookies=False,
+        retries=3,
+    )
     return len(result or [])
 
 
