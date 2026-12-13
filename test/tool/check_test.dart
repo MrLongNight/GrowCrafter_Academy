@@ -98,15 +98,21 @@ Widget preview() => const Text('Preview');
     );
   });
 
-  test('rejects PNG assets outside the required naming schema', () async {
+  test('rejects non-WebP runtime image assets', () async {
     await writeFile('assets/images/scene.png', 'placeholder');
 
     final violations = checkProject(project);
 
     expect(
       violations.join('\n'),
-      contains('PNG asset must use at least three snake_case components'),
+      contains('runtime images must be .webp and runtime audio must be .ogg'),
     );
+  });
+
+  test('accepts canonical WebP and OGG runtime media', () async {
+    await writeFile('assets/sprites/pot_ingame_QA.webp', 'webp');
+    await writeFile('assets/audio/sfx/door_close_oneshot_QA.ogg', 'ogg');
+    expect(checkProject(project), isEmpty);
   });
 
   test('rejects Random() in Core', () async {

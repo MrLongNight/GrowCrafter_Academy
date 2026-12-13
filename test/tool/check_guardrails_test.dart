@@ -69,17 +69,18 @@ void main() {
     expectViolation('forbidden Core directive "dart:ui"');
   });
 
-  test('checks nested PNG names and exempts source', () async {
-    await writeFile('assets/nested/icon.png', 'bad');
-    await writeFile('assets/nested/shop_item_lampe_led.png', 'good');
+  test('checks nested WebP names and exempts source', () async {
+    await writeFile('assets/nested/icon.webp', 'bad');
+    await writeFile('assets/nested/shop_item_lampe_led.webp', 'good');
     await writeFile('assets/source/icon.png', 'source');
     final violations = checkProject(project).join('\n');
-    expect(violations, contains('assets/nested/icon.png'));
+    expect(violations, contains('assets/nested/icon.webp'));
     expect(
       violations,
-      isNot(contains('assets/nested/shop_item_lampe_led.png')),
+      isNot(contains('assets/nested/shop_item_lampe_led.webp')),
     );
     expect(violations, isNot(contains('assets/source/icon.png')));
+    expect(violations, contains('runtime media must use lowercase ASCII snake_case'));
   });
 
   test('blocks dart:math Random and Random.secure', () async {

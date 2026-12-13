@@ -11,7 +11,7 @@ final RegExp _textLiteralPattern = RegExp(
   multiLine: true,
 );
 final RegExp _assetNamePattern = RegExp(
-  r'^[a-z0-9]+(?:_[a-z0-9]+)*\.(?:webp|ogg)$',
+  r'^[a-z0-9]+(?:_[a-z0-9]+){2,}\.(?:webp|ogg)$',
 );
 
 /// Checks architecture, localization, asset, and wording rules.
@@ -405,17 +405,23 @@ void _checkDeclaredAssets(Directory root, List<String> violations) {
 
     final declaredFile = File(_join(root, normalized));
     final declaredDirectory = Directory(_join(root, normalized));
-    var containsTestPng = normalized.toLowerCase().endsWith('_test.webp');
+    bool isTestMedia(String path) {
+      final normalizedPath = path.toLowerCase();
+      return normalizedPath.endsWith('_test.png') ||
+          normalizedPath.endsWith('_test.webp');
+    }
+
+    var containsTestPng = isTestMedia(normalized);
     if (!containsTestPng && declaredDirectory.existsSync()) {
       containsTestPng = _filesIn(declaredDirectory)
-          .any((file) => file.path.toLowerCase().endsWith('_test.webp'));
+          .any((file) => isTestMedia(file.path));
     }
     if (!containsTestPng && declaredFile.existsSync()) {
-      containsTestPng = declaredFile.path.toLowerCase().endsWith('_test.webp');
+      containsTestPng = isTestMedia(declaredFile.path);
     }
     if (containsTestPng) {
       violations.add(
-        'pubspec.yaml: *_test.webp must not be declared under flutter.assets',
+        'pubspec.yaml: *_test.png must not be declared under flutter.assets (nor *_test.webp)',
       );
     }
   }

@@ -32,6 +32,7 @@ learningGoals:
 sources:
   - https://example.org/one
   - https://example.org/two
+  - https://example.org/three
 ---
 # Welcome
 Draft content.

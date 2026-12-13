@@ -76,7 +76,7 @@ void main() {
     expect(maximumResidencePossessionGrams, 50);
     expect(criminalResidencePossessionThresholdGrams, 60);
     expect(maximumLivingPlants, 3);
-    expect(legalStatusDate, '2026-12-07');
+    expect(legalStatusDate, '2026-12-10');
   });
 
   test(

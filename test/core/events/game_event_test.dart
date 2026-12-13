@@ -31,6 +31,7 @@ void main() {
       ),
       const ClockMovedBackwards(),
       const CatchUpCapped(),
+      const GrowModeUnlocked(),
     ];
 
     expect(
@@ -48,6 +49,7 @@ void main() {
     expect(events[8].severity, GameEventSeverity.warning);
     expect(events[9].severity, GameEventSeverity.warning);
     expect(events[10].severity, GameEventSeverity.warning);
+    expect(events[11].severity, GameEventSeverity.success);
     expect(events[0].learnLinkId, 'plant-stages');
     expect(events[0].parameters['fromStageIndex'], 1);
     expect(events[0].parameters['toStageIndex'], 2);
@@ -77,5 +79,6 @@ void main() {
     );
     expect(events[9].parameters, isEmpty);
     expect(events[10].parameters, isEmpty);
+    expect(events[11].parameters, isEmpty);
   });
 }
