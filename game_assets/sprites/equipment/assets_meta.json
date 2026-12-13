@@ -8,7 +8,7 @@
       "offset_x": 0,
       "offset_y": 0,
       "frames": 2,
-      "sha256": "f089888005c8cd712f513fdd3ea16642c3f816f78601b0428a7deeb8c36efd9f",
+      "sha256": "ccb6231140ff7b9c2684bbb50bd856d6a72760a4f5ab29ecd54db246c7c34262",
       "status": "QA",
       "reason": null
     },
@@ -20,7 +20,7 @@
       "offset_x": 0,
       "offset_y": 0,
       "frames": 2,
-      "sha256": "c3c19df8167a9a59304bbec1b3a5bf6d45040c7a82cf80f74345a9c1fc8205c2",
+      "sha256": "3b392d4c95422d4c318ef38cea362b94876f6014886a10a0c6d5b50e3d4953e6",
       "status": "QA",
       "reason": null
     }

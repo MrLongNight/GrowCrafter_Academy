@@ -1,0 +1,28 @@
+{
+  "assets": [
+    {
+      "file": "cleanplate_full_QA.webp",
+      "w": 1920,
+      "h": 1080,
+      "anchor": "center",
+      "offset_x": 0,
+      "offset_y": 0,
+      "frames": 1,
+      "sha256": "7ba5f137c2d88c35667cc8864e3d9bb16d2ef6611e2a685d300076b3af008278",
+      "status": "QA",
+      "reason": null
+    },
+    {
+      "file": "opposite_view_full_QA.webp",
+      "w": 1920,
+      "h": 1080,
+      "anchor": "center",
+      "offset_x": 0,
+      "offset_y": 0,
+      "frames": 1,
+      "sha256": "4d172955441dd296d935caeb818871c3c5b02c55b332a700d71c52d275f3d25d",
+      "status": "QA",
+      "reason": null
+    }
+  ]
+}

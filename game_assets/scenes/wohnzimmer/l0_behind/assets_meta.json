@@ -1,0 +1,28 @@
+{
+  "assets": [
+    {
+      "file": "window_view_day_full_QA.webp",
+      "w": 1920,
+      "h": 1080,
+      "anchor": "center",
+      "offset_x": 0,
+      "offset_y": 0,
+      "frames": 1,
+      "sha256": "a61be7202b8917186f4e20d7707daca143e71b2ab9ed778f9206102299be01fc",
+      "status": "QA",
+      "reason": null
+    },
+    {
+      "file": "window_view_night_full_QA.webp",
+      "w": 1920,
+      "h": 1080,
+      "anchor": "center",
+      "offset_x": 0,
+      "offset_y": 0,
+      "frames": 1,
+      "sha256": "52354bf4f336442a1016603dd7633ae6f039625def98c97c0e23122576412e06",
+      "status": "QA",
+      "reason": null
+    }
+  ]
+}

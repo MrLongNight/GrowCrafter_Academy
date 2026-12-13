@@ -23,10 +23,10 @@ Source folder: scenes/growshop/l2_dynamic
   - growshop_equipment_catalog_01_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
   - growshop_equipment_catalog_02_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
   - growshop_equipment_catalog_03_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
-  - growshop_equipment_catalog_04_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
+  - growshop_equipment_catalog_04_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
   - growshop_equipment_catalog_05_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
   - growshop_equipment_catalog_06_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
-  - growshop_equipment_catalog_07_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
+  - growshop_equipment_catalog_07_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
   - growshop_equipment_catalog_08_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
   - growshop_equipment_catalog_09_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
   - growshop_equipment_catalog_10_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
@@ -37,7 +37,7 @@ Source folder: scenes/growshop/l2_dynamic
   - growshop_equipment_catalog_16_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
 - FAIL growshop_equipment_props__grid4x4__s_NEW.jpg: 16 output(s)
   - growshop_equipment_props_06_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
-  - growshop_equipment_props_07_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
+  - growshop_equipment_props_07_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
 - FAIL growshop_knowledge_posters__grid4x3__m_NEW.jpg: 12 output(s)
   - growshop_knowledge_posters_01_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
   - growshop_knowledge_posters_04_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
@@ -50,7 +50,7 @@ Source folder: scenes/growshop/l2_dynamic
 - QA shop_cat_action_variants__grid4x4__s_NEW.jpg: 16 output(s)
 - FAIL shop_cat_poses__grid4x3__s_NEW.jpg: 12 output(s)
   - shop_cat_poses_05_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
-  - shop_cat_poses_06_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
+  - shop_cat_poses_06_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
   - shop_cat_poses_07_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
   - shop_cat_poses_08_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
   - shop_cat_poses_11_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
