@@ -8,6 +8,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         locale: const Locale('de'),
+        supportedLocales: const [Locale('de'), Locale('en')],
         home: IntroScreen(onComplete: () => completed = true),
       ),
     );
@@ -25,10 +26,30 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         locale: const Locale('de'),
+        supportedLocales: const [Locale('de'), Locale('en')],
         home: IntroScreen(onComplete: () => completed = true),
       ),
     );
     await tester.pump();
+    expect(completed, isTrue);
+  });
+
+  testWidgets('intro pauses while the app is backgrounded', (tester) async {
+    var completed = false;
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('de'),
+        supportedLocales: const [Locale('de'), Locale('en')],
+        home: IntroScreen(onComplete: () => completed = true),
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 900));
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    await tester.pump(const Duration(seconds: 3));
+    expect(completed, isFalse);
+
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pump(const Duration(milliseconds: 1400));
     expect(completed, isTrue);
   });
 }
