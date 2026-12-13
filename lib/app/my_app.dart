@@ -150,6 +150,8 @@ class _MyAppState extends ConsumerState<MyApp> {
       nowUtc: now,
       rng: SeededRng(now.microsecondsSinceEpoch),
     );
+    _examsEnabled.value = next.settings.examsEnabled;
+    _hasPendingExamPreference = false;
     final session = ref.read(gameSessionProvider.notifier);
     session.currentState = next;
     session.scheduleSave();
