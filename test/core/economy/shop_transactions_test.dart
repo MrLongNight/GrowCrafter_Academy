@@ -7,8 +7,13 @@ import 'package:growcrafter_academy/core/economy/shop_service.dart';
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
 
-GameState withUnlockedCategories(GameState state, Set<String> categories) =>
-    state.copyWith(unlocks: state.unlocks.copyWith(categories: categories.toList()));
+/// Creates a test state with the supplied shop categories unlocked.
+GameState withUnlockedCategories(
+  GameState state,
+  Set<String> categories,
+) => state.copyWith(
+  unlocks: state.unlocks.copyWith(categories: categories.toList()),
+);
 
 Future<ShopCatalog> loadCatalog() async => ShopCatalog.fromJson(
   jsonDecode(await File('assets/data/catalog.json').readAsString())
