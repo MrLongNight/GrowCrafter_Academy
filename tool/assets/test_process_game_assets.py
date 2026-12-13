@@ -426,6 +426,14 @@ class GameAssetPipelineTests(unittest.TestCase):
             self.assertTrue((inbox / "UNMAPPED_REPORT.md").is_file())
             self.assertTrue((qa_dir / "unmapped_contact_sheet.png").is_file())
 
+    def test_runtime_mirror_maps_only_approved_webp_and_ogg(self):
+        self.assertEqual(
+            _runtime_rel("audio/sfx/water_pour_oneshot_OK.ogg").as_posix(),
+            "audio/sfx/water_pour_oneshot.ogg",
+        )
+        self.assertIsNone(_runtime_rel("audio/sfx/water_pour_oneshot_QA.ogg"))
+        self.assertIsNone(_runtime_rel("audio/sfx/source.wav"))
+
 
 if __name__ == "__main__":
     unittest.main()
