@@ -124,10 +124,20 @@ def slice_grid(image,cols,rows):
 
 
 
-def _is_row_grouped_loop(folder,info):
-    """Only split rows when the explicit transfer mapping marks independent loop groups."""
+def _is_row_grouped_loop(folder,info,source=None,root=None):
+    """Use the normalized scene record first; retain mapping-only v1 as a warned fallback."""
     if info.get("mode")!="loop" or info.get("rows",1)<=1:
         return False
+    if source is not None and root is not None:
+        integration=_scene_integration_metadata(source,root)
+        if isinstance(integration,dict):
+            resolved=integration.get("integration_resolved")
+            layout=integration.get("layout")
+            if not layout and isinstance(resolved,dict):
+                layout=resolved.get("layout")
+            if layout in {"row_groups","single_sequence"}:
+                return layout=="row_groups"
+
     marker=f"{info['name']}__loop{info['cols']}x{info['rows']}__{info['size']}_NEW"
     candidates=[Path(folder)/"transfer_mapping.json"]
     candidates.extend(parent/"transfer_mapping.json" for parent in Path(folder).parents)
@@ -143,6 +153,10 @@ def _is_row_grouped_loop(folder,info):
                 continue
             target=Path(str(item.get("repo_target_path",""))).name
             if target.startswith(marker):
+                print(
+                    f"::warning::Deprecated transfer_mapping.sequence_layout fallback used for {target}; "
+                    "move layout and sequences into the scene manifest."
+                )
                 return True
     return False
 
@@ -175,7 +189,7 @@ def _encode(image,path,size_class):
     else: image=image.convert("RGB")
     image.save(path,format="WEBP",quality=90,method=6,lossless=(size_class=="xs"),exact=True)
 
-def _plan(source,info):
+def _plan(source,info,root=None):
     name,mode,size=info["name"],info["mode"],info["size"]
     raw=Image.open(source).convert("RGBA")
     if mode=="full":
@@ -200,7 +214,7 @@ def _plan(source,info):
         edge_cuts=[_source_edge_cut(cell) for cell in keyed_cells]
         return [(contain(frame,target) if target else frame,f"{name}_{i:02d}_trans","center",(0,0),edge_cuts[i-1])
                 for i,frame in enumerate(frames,1)]
-    if mode=="loop" and _is_row_grouped_loop(source.parent,info):
+    if mode=="loop" and _is_row_grouped_loop(source.parent,info,source,root):
         # Multi-row loop sheets encode one independent animation per row.
         # Each row is bottom-center aligned independently; unrelated props never
         # become consecutive frames in one 16/12-frame animation.
@@ -226,14 +240,14 @@ def _plan(source,info):
         result.append(contain(canvas,target) if target else canvas)
     return [(f,f"{name}_trans_f{i:02d}","bottom_center",(0,0),edge_cuts[i-1]) for i,f in enumerate(result,1)]
 
-def _expected_output_stems(folder,info):
+def _expected_output_stems(folder,info,source=None,root=None):
     name,mode=info["name"],info["mode"]
     if mode in ("full","fulltrans","crop","trans"):
         return (f"{name}_{mode}",)
     if mode=="grid":
         return tuple(f"{name}_{index:02d}_trans"
                      for index in range(1,info["cols"]*info["rows"]+1))
-    if _is_row_grouped_loop(folder,info):
+    if _is_row_grouped_loop(folder,info,source,root):
         return tuple(
             f"{name}_trans_g{group:02d}_f{frame:02d}"
             for group in range(1,info["rows"]+1)
@@ -242,8 +256,8 @@ def _expected_output_stems(folder,info):
     return tuple(f"{name}_trans_f{frame:02d}"
                  for frame in range(1,info["cols"]*info["rows"]+1))
 
-def _matching_outputs(folder,info):
-    expected=set(_expected_output_stems(folder,info))
+def _matching_outputs(folder,info,source=None,root=None):
+    expected=set(_expected_output_stems(folder,info,source,root))
     return [
         path for path in folder.iterdir()
         if path.is_file() and path.suffix.lower()==".webp"
@@ -251,14 +265,14 @@ def _matching_outputs(folder,info):
         and path.name.endswith(("_QA.webp","_OK.webp","_FAIL.webp"))
     ]
 
-def _has_processed(folder,info):
-    matches=_matching_outputs(folder,info)
+def _has_processed(folder,info,source=None,root=None):
+    matches=_matching_outputs(folder,info,source,root)
     if any(path.name.endswith("_FAIL.webp") for path in matches):
         return False
     return any(path.name.endswith(("_QA.webp","_OK.webp")) for path in matches)
 
-def _remove_previous_failures(folder,info,meta):
-    stale=[path for path in _matching_outputs(folder,info) if path.name.endswith("_FAIL.webp")]
+def _remove_previous_failures(folder,info,meta,source=None,root=None):
+    stale=[path for path in _matching_outputs(folder,info,source,root) if path.name.endswith("_FAIL.webp")]
     stale_names={path.name for path in stale}
     for path in stale:
         path.unlink()
@@ -327,14 +341,93 @@ def _scene_integration_metadata(source,root):
     return None
 
 
+def _integration_sequence_for_frame(record_name,integration):
+    resolved=integration.get("integration_resolved") if isinstance(integration.get("integration_resolved"),dict) else {}
+    sequences=integration.get("sequences") or resolved.get("sequences") or []
+    if not isinstance(sequences,list) or not sequences:
+        return None,None
+    layout=integration.get("layout") or resolved.get("layout")
+    match=re.search(r"_trans_g(\\d+)_f(\\d+)$",record_name)
+    if layout=="row_groups":
+        if not match:
+            return None,None
+        group=int(match.group(1))
+        sequence=next((item for item in sequences if isinstance(item,dict) and item.get("row")==group),None)
+        if sequence is None and 1<=group<=len(sequences):
+            sequence=sequences[group-1]
+        return sequence,group
+    return sequences[0],None
+
+
+def _apply_scene_integration_to_record(record,integration):
+    """Attach additive resolved metadata while retaining all explicit nulls."""
+    if not isinstance(record,dict) or not isinstance(integration,dict):
+        return False
+    changed=False
+    payload={key:value for key,value in integration.items() if key!="target_path"}
+    if record.get("integration")!=payload:
+        record["integration"]=payload
+        changed=True
+    resolved=integration.get("integration_resolved")
+    if not isinstance(resolved,dict):
+        resolved={
+            "layout":integration.get("layout"),
+            "sequences":integration.get("sequences",[]),
+            "background":integration.get("background"),
+            "blend_mode":integration.get("blend_mode"),
+            "anchor_source":integration.get("anchor_source",integration.get("anchor")),
+            "layer":integration.get("layer"),
+        }
+    if record.get("integration_resolved")!=resolved:
+        record["integration_resolved"]=resolved
+        changed=True
+
+    filename=record.get("file","")
+    output_stem=Path(filename).stem
+    for suffix in ("_QA","_OK","_FAIL"):
+        if output_stem.endswith(suffix):
+            output_stem=output_stem[:-len(suffix)]
+            break
+    sequence,group=_integration_sequence_for_frame(output_stem,integration)
+    if sequence is not None:
+        sequence_record=dict(sequence)
+        sequence_record["group"]=group
+        sequence_record["frames_per_sequence"]=integration.get(
+            "frames_per_sequence",resolved.get("frames_per_sequence")
+        )
+        if record.get("sequence")!=sequence_record:
+            record["sequence"]=sequence_record
+            changed=True
+
+    anchor_source=integration.get("anchor_source",resolved.get("anchor_source",integration.get("anchor")))
+    anchor_applied=record.get("anchor")
+    for key,value in (("anchor_source",anchor_source),("anchor_applied",anchor_applied)):
+        if key not in record or record.get(key)!=value:
+            record[key]=value
+            changed=True
+    if anchor_source and anchor_applied and anchor_source!=anchor_applied:
+        warning=f"Manifest anchor {anchor_source!r} differs from processor anchor {anchor_applied!r}."
+        if record.get("anchor_warning")!=warning:
+            record["anchor_warning"]=warning
+            changed=True
+    elif "anchor_warning" in record:
+        del record["anchor_warning"]
+        changed=True
+    for key in ("blend_mode","layer","background"):
+        value=integration.get(key,resolved.get(key))
+        if key not in record or record.get(key)!=value:
+            record[key]=value
+            changed=True
+    return changed
+
+
 def _apply_scene_integration_to_existing(meta,source,root):
     """Attach scene manifest metadata to outputs that were already processed."""
     integration=_scene_integration_metadata(source,root)
     if not integration:
         return False
     info=parse_source_name(source)
-    expected=set(_expected_output_stems(Path(source).parent,info))
-    payload={key:value for key,value in integration.items() if key!="target_path"}
+    expected=set(_expected_output_stems(Path(source).parent,info,source,root))
     changed=False
     for record in meta.get("assets",[]):
         if not isinstance(record,dict) or not isinstance(record.get("file"),str):
@@ -344,22 +437,31 @@ def _apply_scene_integration_to_existing(meta,source,root):
             if output_stem.endswith(suffix):
                 output_stem=output_stem[:-len(suffix)]
                 break
-        if output_stem in expected and record.get("integration")!=payload:
-            record["integration"]=payload
-            changed=True
+        if output_stem in expected:
+            changed=_apply_scene_integration_to_record(record,integration) or changed
     return changed
 
 
 def process_file(source,root,qa_dir):
-    info=parse_source_name(source); plan=_plan(source,info); outputs=[]; records=[]; failures=[]
-    frame_count=info["cols"] if _is_row_grouped_loop(source.parent,info) else len(plan)
-    check_key_halo = info["mode"] != "full"
+    info=parse_source_name(source)
     integration=_scene_integration_metadata(source,root)
+    resolved=integration.get("integration_resolved",{}) if isinstance(integration,dict) else {}
+    blend_mode=(integration.get("blend_mode") if isinstance(integration,dict) else None) or resolved.get("blend_mode")
+    if blend_mode in {"screen","plus"} and info["mode"]!="full":
+        raise ValueError(
+            f"blend_mode={blend_mode!r} requires mode=full (no chroma key); "
+            f"{Path(source).name} declares mode={info['mode']!r}."
+        )
+    plan=_plan(source,info,root); outputs=[]; records=[]; failures=[]
+    row_grouped=_is_row_grouped_loop(source.parent,info,source,root)
+    frame_count=(integration.get("frames_per_sequence") if isinstance(integration,dict) else None)
+    if not isinstance(frame_count,int) or frame_count<1:
+        frame_count=info["cols"] if row_grouped else len(plan)
+    check_key_halo = info["mode"] != "full"
     for image,stem,anchor,offset,edges in plan:
         out,record=_save(image,source,stem,info["size"],anchor,offset,frame_count,edges,check_key_halo)
         if integration:
-            # Preserve per-scene runtime instructions alongside every generated frame in assets_meta.json.
-            record["integration"]={key:value for key,value in integration.items() if key!="target_path" and value is not None}
+            _apply_scene_integration_to_record(record,integration)
         outputs.append(out); records.append(record)
         if record["reason"]: failures.append(f"{record['file']}: {record['reason']}")
     return outputs,records,failures
@@ -463,7 +565,7 @@ def process_root(root="game_assets",qa_dir="build/asset-qa",only=None,force=Fals
                 report.append(f"- FAIL {source.name}: {exc}")
                 result["failed_sources"].append({"source": relative_source, "error": str(exc)})
                 continue
-            if info["mode"]=="loop" and info["rows"]>1 and not _is_row_grouped_loop(folder,info):
+            if info["mode"]=="loop" and info["rows"]>1 and not _is_row_grouped_loop(folder,info,source,root):
                 stale_grouped=[
                     candidate for candidate in folder.glob(f"{info['name']}_trans_g*_f*_*.webp")
                     if re.fullmatch(rf"{re.escape(info['name'])}_trans_g\d+_f\d+_(QA|OK|FAIL)\.webp",candidate.name,re.I)
@@ -473,13 +575,13 @@ def process_root(root="game_assets",qa_dir="build/asset-qa",only=None,force=Fals
                     for candidate in stale_grouped:
                         candidate.unlink()
                     meta["assets"]=[entry for entry in meta["assets"] if entry.get("file") not in stale_names]
-            if not force and _has_processed(folder,info):
+            if not force and _has_processed(folder,info,source,root):
                 result["skipped"] += 1
                 if _apply_scene_integration_to_existing(meta,source,root):
                     metadata_updated=True
                 report.append(f"- SKIP {source.name}: processed sibling already exists")
                 continue
-            _remove_previous_failures(folder,info,meta)
+            _remove_previous_failures(folder,info,meta,source,root)
             print(f"Processing image source: {relative_source}", flush=True)
             try:
                 outs,records,failures=process_file(source,root,qa_dir)

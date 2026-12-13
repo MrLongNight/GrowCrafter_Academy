@@ -10,7 +10,8 @@ from PIL import Image, ImageDraw
 
 from process_game_assets import (
     contain, parse_source_name, process_file, qa_fail, remove_key,
-    slice_grid, trim_alpha, _has_processed,
+    slice_grid, trim_alpha, _has_processed, _is_row_grouped_loop,
+    _apply_scene_integration_to_record,
 )
 from process_audio import parse_audio_source_name, _peak_correction_db
 from sync_ok_to_runtime import _runtime_rel
@@ -500,6 +501,77 @@ class GameAssetPipelineTests(unittest.TestCase):
         )
         self.assertIsNone(_runtime_rel("audio/sfx/water_pour_oneshot_QA.ogg"))
         self.assertIsNone(_runtime_rel("audio/sfx/source.wav"))
+
+    def test_scene_index_layout_is_authoritative_over_legacy_mapping(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp) / "game_assets"
+            folder = root / "scenes" / "growshop" / "l2_dynamic"
+            folder.mkdir(parents=True)
+            source = folder / "fan__loop4x2__m_NEW.png"
+            source.write_bytes(b"")
+            (root / "transfer_mapping.json").write_text(json.dumps({
+                "items": [{
+                    "repo_target_path": "game_assets/scenes/growshop/l2_dynamic/fan__loop4x2__m_NEW.png",
+                    "sequence_layout": "row_groups"
+                }]
+            }), encoding="utf-8")
+            (folder.parent / "ASSET_IMPORT_INDEX.json").write_text(json.dumps({
+                "schema_version": 2,
+                "assets": [{
+                    "target_path": "game_assets/scenes/growshop/l2_dynamic/fan__loop4x2__m_NEW.png",
+                    "layout": "single_sequence",
+                    "integration_resolved": {"layout": "single_sequence"}
+                }]
+            }), encoding="utf-8")
+            info = parse_source_name(source)
+            self.assertFalse(_is_row_grouped_loop(folder, info, source, root))
+
+    def test_scene_index_row_groups_is_authoritative_without_mapping_flag(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp) / "game_assets"
+            folder = root / "scenes" / "growshop" / "l2_dynamic"
+            folder.mkdir(parents=True)
+            source = folder / "fan__loop4x2__m_NEW.png"
+            source.write_bytes(b"")
+            (folder.parent / "ASSET_IMPORT_INDEX.json").write_text(json.dumps({
+                "schema_version": 2,
+                "assets": [{
+                    "target_path": "game_assets/scenes/growshop/l2_dynamic/fan__loop4x2__m_NEW.png",
+                    "layout": "row_groups",
+                    "sequences": [
+                        {"id": "fan_ceiling", "row": 1, "fps": 6, "playback": "loop"},
+                        {"id": "fan_table", "row": 2, "fps": 5, "playback": "loop"}
+                    ],
+                    "frames_per_sequence": 4,
+                    "integration_resolved": {"layout": "row_groups"}
+                }]
+            }), encoding="utf-8")
+            info = parse_source_name(source)
+            self.assertTrue(_is_row_grouped_loop(folder, info, source, root))
+
+    def test_frame_record_receives_row_specific_sequence_and_keeps_nulls(self):
+        integration = {
+            "layout": "row_groups",
+            "background": "magenta_#FF00FE",
+            "frames_per_sequence": 4,
+            "sequences": [
+                {"id": "fan_ceiling", "row": 1, "fps": None, "playback": "loop", "order": [1,2,3,4]},
+                {"id": "fan_table", "row": 2, "fps": 5, "playback": "loop", "order": [1,2,3,4]}
+            ],
+            "integration_resolved": {
+                "layout": "row_groups",
+                "sequences": [],
+                "background": "magenta_#FF00FE",
+                "anchor_source": "bottom_center"
+            }
+        }
+        record = {"file": "fan_trans_g02_f03_QA.webp", "anchor": "bottom_center"}
+        _apply_scene_integration_to_record(record, integration)
+        self.assertEqual(record["sequence"]["id"], "fan_table")
+        self.assertEqual(record["sequence"]["group"], 2)
+        self.assertIsNone(record["sequence"]["fps"])
+        self.assertEqual(record["sequence"]["frames_per_sequence"], 4)
+        self.assertIn("background", record)
 
 
 if __name__ == "__main__":
