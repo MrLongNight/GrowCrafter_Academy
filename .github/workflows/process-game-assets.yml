@@ -95,6 +95,14 @@ jobs:
             --workdir build/drive-transfer \
             --qa-dir build/asset-qa
 
+      - name: Import and validate per-scene JSON + Markdown document pairs
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tool/assets/import_scene_documents.py \
+            --source-dir build/drive-transfer \
+            --root game_assets
+
       - name: Upload raw Drive transfer snapshot for mapping review
         if: always()
         uses: actions/upload-artifact@v4
