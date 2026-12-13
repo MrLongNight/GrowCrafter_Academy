@@ -1,0 +1,228 @@
+name: GrowCrafter Game Assets Pipeline (Image + Audio QA)
+
+on:
+  workflow_dispatch:
+    inputs:
+      only_ids:
+        description: "Optional comma-separated queue IDs or filename stems to process (empty = all pending)"
+        required: false
+        type: string
+      force_reprocess:
+        description: "Re-download and reprocess even if _QA/_OK/_FAIL already exists"
+        required: false
+        default: false
+        type: boolean
+      run_audio:
+        description: "Also run audio normalization & QA pipeline"
+        required: false
+        default: true
+        type: boolean
+  push:
+    branches: [main]
+    paths:
+      - "game_assets/import_queue.json"
+      - "game_assets/**/*_NEW.png"
+      - "game_assets/**/*_NEW.jpg"
+      - "game_assets/**/*_NEW.jpeg"
+      - "game_assets/**/*_NEW.webp"
+      - "game_assets/**/*_NEW.wav"
+      - "game_assets/**/*_NEW.mp3"
+      - "game_assets/**/*_NEW.ogg"
+      - "game_assets/**/*_NEW.m4a"
+      - "game_assets/**/*_NEW.flac"
+      - "tool/assets/**"
+      - ".github/workflows/growcrafter-asset-pipeline.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: growcrafter-asset-pipeline-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  process-assets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python image dependencies
+        run: python -m pip install --disable-pip-version-check Pillow
+
+      - name: Detect pending audio files
+        id: check_audio
+        shell: bash
+        run: |
+          if find game_assets -type f \( -name '*_NEW.wav' -o -name '*_NEW.mp3' -o -name '*_NEW.ogg' -o -name '*_NEW.m4a' -o -name '*_NEW.flac' \) 2>/dev/null | grep -q .; then
+            echo "has_audio=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_audio=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install ffmpeg (only when audio files need processing)
+        if: steps.check_audio.outputs.has_audio == 'true' && (github.event_name != 'workflow_dispatch' || inputs.run_audio == true)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+
+      - name: Run asset pipeline unit tests
+        run: |
+          if [ -d tool/assets ] && find tool/assets -name 'test_*.py' | grep -q .; then
+            python -m unittest discover -s tool/assets -p 'test_*.py' -v
+          else
+            echo "No unit tests found under tool/assets; skipping."
+          fi
+
+      - name: Download pending _NEW image sources from game_assets/import_queue.json
+        shell: bash
+        env:
+          ONLY_IDS: ${{ inputs.only_ids || '' }}
+          FORCE_REPROCESS: ${{ inputs.force_reprocess || 'false' }}
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message || '' }}
+        run: |
+          set -euo pipefail
+          QUEUE_FILE="game_assets/import_queue.json"
+          if [[ ! -f "$QUEUE_FILE" ]]; then
+            echo "No $QUEUE_FILE found; skipping URL downloads."
+            exit 0
+          fi
+
+          selected_ids="$ONLY_IDS"
+          if [[ -z "$selected_ids" && "$GITHUB_EVENT_NAME" == "push" && "$COMMIT_MESSAGE" == *"[asset:"* ]]; then
+            selected_ids="${COMMIT_MESSAGE#*\[asset:}"
+            selected_ids="${selected_ids%%\]*}"
+            selected_ids="${selected_ids// /}"
+          fi
+
+          selection_file="$(mktemp)"
+          if [[ -n "$selected_ids" ]]; then
+            IFS=',' read -r -a id_list <<< "$selected_ids"
+            for id in "${id_list[@]}"; do
+              [[ "$id" =~ ^[a-z0-9_-]+$ ]] || { echo "Invalid asset id: $id"; exit 1; }
+            done
+            jq -c --arg ids "$selected_ids" '.items[] | select(.id as $id | (($ids | split(",")) | index($id)) != null)' "$QUEUE_FILE" > "$selection_file"
+          else
+            jq -c '.items[]' "$QUEUE_FILE" > "$selection_file"
+          fi
+
+          while IFS= read -r entry; do
+            [[ -z "$entry" ]] && continue
+            id="$(jq -r '.id' <<< "$entry")"
+            url="$(jq -r '.url' <<< "$entry")"
+            target_path="$(jq -r '.target_path' <<< "$entry")"
+
+            # Safety checks: only trusted Game Asset Studio URLs and safe game_assets/ paths
+            case "$url" in
+              https://nebulacafe.studio/api/image/*) ;;
+              *) echo "Rejected untrusted URL for $id: $url"; exit 1 ;;
+            esac
+            if [[ "$target_path" == *".."* ]] || [[ ! "$target_path" =~ ^game_assets/.+_NEW\.(png|jpg|jpeg|webp)$ ]]; then
+              echo "Rejected target_path (must be under game_assets/ and end in _NEW.{png,jpg,jpeg,webp}): $target_path"
+              exit 1
+            fi
+
+            if [[ -f "$target_path" && "$FORCE_REPROCESS" != "true" ]]; then
+              echo "Skipping download (already exists): $target_path"
+              continue
+            fi
+
+            mkdir -p "$(dirname "$target_path")"
+            echo "Downloading [$id] -> $target_path"
+            curl --fail --location --silent --show-error \
+              --retry 6 --retry-all-errors --retry-delay 3 --retry-max-time 180 \
+              --connect-timeout 20 --max-time 120 \
+              --output "$target_path" "$url"
+
+            # Verify that the downloaded source is a supported image format.
+            python - "$target_path" <<'PY'
+          import sys
+          from PIL import Image
+          path = sys.argv[1]
+          with Image.open(path) as image:
+              if image.format not in {"PNG", "JPEG", "WEBP"}:
+                  raise SystemExit(f"Unsupported image format: {image.format}")
+              image.verify()
+          PY
+          done < "$selection_file"
+
+      - name: Process images (Keying, Slicing, Size-Class Scaling, Loop Alignment, Pre-QA & Contact Sheets)
+        shell: bash
+        env:
+          ONLY_IDS: ${{ inputs.only_ids || '' }}
+          FORCE_REPROCESS: ${{ inputs.force_reprocess || 'false' }}
+        run: |
+          set -euo pipefail
+          args=(--root game_assets --qa-dir build/asset-qa)
+          if [[ -n "$ONLY_IDS" ]]; then
+            IFS=',' read -r -a id_list <<< "$ONLY_IDS"
+            for id in "${id_list[@]}"; do
+              args+=(--only "$id")
+            done
+          fi
+          if [[ "$FORCE_REPROCESS" == "true" ]]; then
+            args+=(--force)
+          fi
+          python tool/assets/process_game_assets.py "${args[@]}"
+
+      - name: Process audio (OGG Vorbis conversion, Trim/Loudness & Pre-QA)
+        if: steps.check_audio.outputs.has_audio == 'true' && (github.event_name != 'workflow_dispatch' || inputs.run_audio == true)
+        shell: bash
+        env:
+          FORCE_REPROCESS: ${{ inputs.force_reprocess || 'false' }}
+        run: |
+          set -euo pipefail
+          if [[ -f tool/assets/process_audio.py ]]; then
+            args=(--root game_assets)
+            if [[ "$FORCE_REPROCESS" == "true" ]]; then
+              args+=(--force)
+            fi
+            python tool/assets/process_audio.py "${args[@]}"
+          else
+            echo "tool/assets/process_audio.py not found yet; skipping audio processing."
+          fi
+
+      - name: Upload Checkerboard QA Contact Sheets & Summary Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: growcrafter-asset-qa
+          path: |
+            build/asset-qa/
+            game_assets/**/QA_REPORT.md
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Commit processed assets, metadata & QA reports back to main
+        if: success()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A game_assets/
+          if git diff --cached --quiet; then
+            echo "No new processed assets to commit."
+            exit 0
+          fi
+          git commit -m "Process game assets (_NEW -> _QA/_FAIL) [skip ci]"
+          original_head="$(git rev-parse HEAD)"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin "${{ github.ref_name }}"
+            git reset --hard "$original_head"
+            git rebase "origin/${{ github.ref_name }}"
+            if git push origin "HEAD:${{ github.ref_name }}"; then
+              exit 0
+            fi
+            echo "Push raced with another main commit (attempt $attempt/5); retrying..."
+          done
+          echo "Could not publish processed assets after five attempts."
+          exit 1
