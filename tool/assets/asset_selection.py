@@ -151,6 +151,7 @@ def main() -> int:
         with open(output, "a", encoding="utf-8") as handle:
             handle.write(f"selected_ids={','.join(selected_ids)}\n")
             handle.write(f"source_selectors={','.join(source_selectors)}\n")
+            handle.write(f"has_selection={'true' if selectors else 'false'}\n")
     print(json.dumps(payload, ensure_ascii=False))
     return 0
 

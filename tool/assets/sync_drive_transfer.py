@@ -57,7 +57,7 @@ def _source_key(value: str) -> str:
     return Path(value.replace("\\", "/")).name.casefold()
 
 
-def _mapping_entries(data: dict[str, Any], label: str) -> list[dict[str, Any]]:
+def _mapping_entries(data: dict[str, Any], label: str, *, strict: bool = False) -> list[dict[str, Any]]:
     entries = None
     for key in ("items", "files", "assets", "entries"):
         candidate = data.get(key)
@@ -69,12 +69,16 @@ def _mapping_entries(data: dict[str, Any], label: str) -> list[dict[str, Any]]:
     result = []
     for index, item in enumerate(entries):
         if not isinstance(item, dict):
-            raise ValueError(f"{label} item {index} must be an object")
+            if strict:
+                raise ValueError(f"{label} item {index} must be an object")
+            continue
         source = (item.get("source_filename") or item.get("file_name") or
                   item.get("filename") or item.get("name") or item.get("drive_filename"))
         target = item.get("repo_target_path") or item.get("target_path") or item.get("repo_path") or item.get("path")
         if isinstance(source, str) and isinstance(target, str):
             result.append({**item, "source_filename": source, "repo_target_path": target})
+        elif strict:
+            raise ValueError(f"{label} item {index} lacks source_filename/repo_target_path")
     return result
 
 
@@ -85,8 +89,8 @@ def merge_transfer_mapping_data(repository_data: dict[str, Any] | None,
     if not isinstance(drive_data, dict):
         raise ValueError("Drive mapping root must be a JSON object")
     repo = dict(repository_data) if isinstance(repository_data, dict) else {}
-    repo_items = _mapping_entries(repo, "Repository transfer_mapping.json")
-    drive_items = _mapping_entries(drive_data, "Drive transfer_mapping.json")
+    repo_items = _mapping_entries(repo, "Repository transfer_mapping.json", strict=True)
+    drive_items = _mapping_entries(drive_data, "Drive transfer_mapping.json", strict=True)
     merged: list[dict[str, Any]] = []
     positions: dict[str, int] = {}
     for item in repo_items:

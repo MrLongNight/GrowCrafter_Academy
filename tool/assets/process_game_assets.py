@@ -376,6 +376,10 @@ def evaluate_qa_gate(result: dict[str, Any], waiver_data: Any) -> list[dict[str,
             continue
         if not isinstance(waiver.get("date"), str) or not waiver["date"].strip():
             continue
+        if waiver.get("file") is not None and not isinstance(waiver.get("file"), str):
+            continue
+        if waiver.get("asset") is not None and not isinstance(waiver.get("asset"), str):
+            continue
         valid.append(waiver)
     unwaived = []
     for frame in result.get("fail_frames", []):
@@ -538,7 +542,8 @@ def main():
         result.setdefault("failed_sources",[]).append({"source":"qa_waivers.json","error":f"Invalid waiver file: {exc}"})
         waiver_data={"waivers":[]}
     unwaived=evaluate_qa_gate(result,waiver_data)
-    _write_process_summary(result,Path(a.result_file) if not a.gate_result else Path(a.gate_result),unwaived)
+    if not a.gate_result:
+        _write_process_summary(result,Path(a.result_file),unwaived)
     for source in result.get("failed_sources",[]):
         print(f"::error::Processing failed for {source.get('source','?')}: {source.get('error','?')}")
     for frame in unwaived:
