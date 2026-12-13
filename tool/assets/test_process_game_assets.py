@@ -117,9 +117,10 @@ class GameAssetPipelineTests(unittest.TestCase):
             self.assertTrue(_has_processed(folder, grid))
 
     def test_audio_peak_correction_only_attenuates_to_headroom(self):
-        self.assertAlmostEqual(_peak_correction_db(0.0), -2.2)
-        self.assertAlmostEqual(_peak_correction_db(-1.0), -1.2)
-        self.assertEqual(_peak_correction_db(-3.0), 0.0)
+        self.assertAlmostEqual(_peak_correction_db(0.0), -3.3)
+        self.assertAlmostEqual(_peak_correction_db(-1.0), -2.3)
+        self.assertAlmostEqual(_peak_correction_db(-3.0), -0.3)
+        self.assertEqual(_peak_correction_db(-4.0), 0.0)
 
     def test_audio_schema_accepts_flac_and_rejects_bad_names(self):
         parsed = parse_audio_source_name("clip_fan_low__loop_NEW.flac")

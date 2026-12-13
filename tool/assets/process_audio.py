@@ -63,16 +63,17 @@ def _run_ffmpeg(source,out,kind,channels,target=None):
     _run(["ffmpeg","-hide_banner","-nostdin","-y","-i",str(source),"-map","0:a:0","-vn","-af",filters,
           "-ar","44100","-ac",str(channels),"-c:a","libvorbis","-q:a","5",str(out)])
 
-def _peak_correction_db(current_peak,target_dbfs=-2.0,safety_db=0.2):
-    """Return a non-positive correction that leaves codec/transient headroom."""
+def _peak_correction_db(current_peak,target_dbfs=-3.0,safety_db=0.3):
+    """Return a non-positive correction with margin for Vorbis transient overshoot."""
     if current_peak==float("-inf"): raise ValueError("komplette Stille")
     return min(0.0,target_dbfs-current_peak-safety_db)
 
 def _apply_peak_headroom(path,channels):
-    """Measure decoded OGG peak and re-encode once if it exceeds -2 dBFS."""
+    """Re-encode only when decoded OGG peak exceeds the -1 dBFS ceiling."""
     peak,mean,_=_volume_stats(path)
-    correction=_peak_correction_db(peak)
-    if correction < -0.01:
+    correction=0.0
+    if peak>-1.0:
+        correction=_peak_correction_db(peak)
         fixed=path.with_name(path.stem+"_peakfix.ogg")
         _run(["ffmpeg","-hide_banner","-nostdin","-y","-i",str(path),"-map","0:a:0","-vn",
               "-af",f"volume={correction:.2f}dB","-ar","44100","-ac",str(channels),
