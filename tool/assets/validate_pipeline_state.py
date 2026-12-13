@@ -1,0 +1,180 @@
+#!/usr/bin/env python3
+"""Validate the repository's asset import state before image processing."""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+from pathlib import Path, PurePosixPath
+from typing import Any
+
+SOURCE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp", ".wav", ".mp3", ".ogg", ".m4a", ".flac"}
+SOURCE_NAME = re.compile(
+    r"^(?P<name>[a-z0-9][a-z0-9_]*)__"
+    r"(?P<mode>full|fulltrans|crop|trans|grid[1-9]\d*x[1-9]\d*|loop[1-9]\d*x[1-9]\d*)__"
+    r"(?P<size>raw|xs|s|m|l|xl)_NEW\.(?:png|jpe?g|webp)$", re.I
+)
+
+
+def _safe_target(value: Any, root: Path) -> Path:
+    if not isinstance(value, str) or not value:
+        raise ValueError(f"invalid target path: {value!r}")
+    normalized = value.replace("\\", "/")
+    path = PurePosixPath(normalized)
+    if path.is_absolute() or any(part in {"", ".", ".."} for part in path.parts):
+        raise ValueError(f"unsafe target path: {value}")
+    if path.parts[0] != root.name:
+        raise ValueError(f"target must start with {root.name}/: {value}")
+    return root.parent.joinpath(*path.parts)
+
+
+def _json_file(path: Path, errors: list[str]) -> dict[str, Any]:
+    try:
+        value = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(value, dict):
+            raise ValueError("root must be a JSON object")
+        return value
+    except (OSError, UnicodeError, json.JSONDecodeError, ValueError) as exc:
+        errors.append(f"{path}: {type(exc).__name__}: {exc}")
+        return {}
+
+
+def validate_pipeline_state(root: str | Path = "game_assets") -> dict[str, Any]:
+    root = Path(root).resolve()
+    errors: list[str] = []
+    warnings: list[str] = []
+    if not root.is_dir():
+        return {"errors": [f"Asset root not found: {root}"], "warnings": [], "sources": [], "manifest_targets": []}
+
+    sources = sorted(
+        path for path in root.rglob("*")
+        if path.is_file() and path.suffix.lower() in SOURCE_EXTENSIONS and path.stem.endswith("_NEW")
+        and not any(part in {"_inbox_unmapped", "_transfer_logs", "style_anchors"} for part in path.relative_to(root).parts)
+    )
+    source_rel = {f"{root.name}/{path.relative_to(root).as_posix()}": path for path in sources}
+
+    inbox = root / "_inbox_unmapped"
+    if inbox.is_dir():
+        unmapped = sorted(path for path in inbox.rglob("*") if path.is_file() and path.name != "UNMAPPED_REPORT.md")
+        if unmapped:
+            errors.append("_inbox_unmapped is not empty: " + ", ".join(path.relative_to(root).as_posix() for path in unmapped))
+
+    mapping_path = root / "transfer_mapping.json"
+    mapping = _json_file(mapping_path, errors) if mapping_path.exists() else {"items": []}
+    mapping_targets: set[str] = set()
+    mapped_sources: set[str] = set()
+    items = mapping.get("items", [])
+    if not isinstance(items, list):
+        errors.append(f"{mapping_path}: items must be an array")
+        items = []
+    for index, item in enumerate(items):
+        if not isinstance(item, dict):
+            errors.append(f"{mapping_path}: item {index} is not an object")
+            continue
+        source_name = item.get("source_filename")
+        target_value = item.get("repo_target_path") or item.get("target_path") or item.get("repo_path") or item.get("path")
+        try:
+            target_path = _safe_target(target_value, root)
+        except ValueError as exc:
+            errors.append(f"{mapping_path}: item {index}: {exc}")
+            continue
+        target_key = target_path.relative_to(root.parent).as_posix()
+        mapping_targets.add(target_key)
+        if not target_path.is_file():
+            errors.append(f"Mapping target does not exist: {target_key}")
+        if isinstance(source_name, str):
+            mapped_sources.add(Path(source_name.replace("\\", "/")).name.casefold())
+        if target_path.is_file() and target_path.suffix.lower() in SOURCE_EXTENSIONS and target_path.stem.endswith("_NEW"):
+            mapped_sources.add(target_key.casefold())
+
+    manifest_targets: set[str] = set()
+    for index_path in sorted(root.glob("scenes/*/ASSET_IMPORT_INDEX.json")):
+        data = _json_file(index_path, errors)
+        entries = data.get("assets", [])
+        if not isinstance(entries, list):
+            errors.append(f"{index_path}: assets must be an array")
+            continue
+        for item in entries:
+            if not isinstance(item, dict):
+                continue
+            target_value = item.get("target_path") or item.get("repo_target_path") or item.get("repo_path")
+            if not target_value:
+                continue
+            try:
+                target_path = _safe_target(target_value, root)
+            except ValueError as exc:
+                errors.append(f"{index_path}: {exc}")
+                continue
+            key = target_path.relative_to(root.parent).as_posix()
+            manifest_targets.add(key)
+            if not target_path.is_file():
+                warnings.append(f"Manifest target has no local source yet: {key}")
+
+    queue_path = root / "import_queue.json"
+    if queue_path.is_file():
+        queue = _json_file(queue_path, errors)
+        queue_items = queue.get("items", [])
+        if isinstance(queue_items, list):
+            for item in queue_items:
+                if isinstance(item, dict) and isinstance(item.get("target_path"), str):
+                    try:
+                        queue_target = _safe_target(item["target_path"], root)
+                        if queue_target.is_file():
+                            mapped_sources.add(queue_target.relative_to(root.parent).as_posix().casefold())
+                    except ValueError as exc:
+                        errors.append(f"{queue_path}: {exc}")
+
+    for source in sources:
+        rel_key = f"{root.name}/{source.relative_to(root).as_posix()}"
+        if rel_key.casefold() not in mapped_sources and rel_key not in manifest_targets:
+            errors.append(f"*_NEW source has no mapping or manifest entry: {rel_key}")
+
+    for target in sorted(manifest_targets):
+        path = root.parent / target
+        if target.casefold() not in {f"{root.name}/{s.relative_to(root).as_posix()}".casefold() for s in sources}:
+            warnings.append(f"Manifest target is waiting for its *_NEW source: {target}")
+
+    specs: dict[tuple[str, str], tuple[str, str]] = {}
+    for source in sources:
+        match = SOURCE_NAME.fullmatch(source.name)
+        if not match:
+            continue
+        key = (source.parent.as_posix().casefold(), match.group("name").casefold())
+        spec = (match.group("mode").casefold(), match.group("size").casefold())
+        previous = specs.get(key)
+        if previous and previous[0] != spec[0]:
+            errors.append(
+                f"Conflicting source specifications for {match.group('name')}: "
+                f"{previous[0]} vs {spec[0]} ({source.parent})"
+            )
+        else:
+            specs[key] = spec
+
+    return {
+        "errors": list(dict.fromkeys(errors)),
+        "warnings": list(dict.fromkeys(warnings)),
+        "sources": [path.relative_to(root).as_posix() for path in sources],
+        "manifest_targets": sorted(manifest_targets),
+        "mapping_targets": sorted(mapping_targets),
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", default="game_assets")
+    parser.add_argument("--report", default="build/import_report.json")
+    args = parser.parse_args()
+    report = validate_pipeline_state(args.root)
+    report_path = Path(args.report)
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    for warning in report["warnings"]:
+        print(f"::warning::{warning}")
+    for error in report["errors"]:
+        print(f"::error::{error}")
+    print(f"Pipeline validation: {len(report['sources'])} source(s), {len(report['warnings'])} warning(s), {len(report['errors'])} error(s)")
+    return 1 if report["errors"] else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
