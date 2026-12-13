@@ -97,7 +97,8 @@ class GameAssetPipelineTests(unittest.TestCase):
             outputs, records, _ = process_file(source, folder, folder / "qa")
             self.assertEqual(len(outputs), 2)
             self.assertTrue(outputs[0].name.endswith("_trans_f01_QA.webp"))
-            self.assertEqual(Image.open(outputs[0]).size, Image.open(outputs[1]).size)
+            with Image.open(outputs[0]) as first, Image.open(outputs[1]) as second:
+                self.assertEqual(first.size, second.size)
             self.assertTrue(all(r["anchor"] == "bottom_center" for r in records))
 
     def test_processed_sibling_is_matched_to_the_same_mode(self):

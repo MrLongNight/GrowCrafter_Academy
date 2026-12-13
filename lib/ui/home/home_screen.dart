@@ -61,7 +61,7 @@ class HomeScreen extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'DEIN VIRTUELLER GARTEN',
+                      localizations.home_screen_eyebrow,
                       style: Theme.of(context).textTheme.labelLarge?.copyWith(
                         color: colors.primary,
                         letterSpacing: 1.5,
@@ -70,13 +70,13 @@ class HomeScreen extends ConsumerWidget {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'Dein Grow-Raum',
+                      localizations.home_screen_title,
                       style: Theme.of(context).textTheme.headlineMedium
                           ?.copyWith(fontWeight: FontWeight.w800),
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'Behalte Pflanzen, Ressourcen und deinen Fortschritt im Blick.',
+                      localizations.home_screen_description,
                       style: Theme.of(context).textTheme.bodyLarge
                           ?.copyWith(color: colors.onSurfaceVariant),
                     ),
@@ -133,7 +133,7 @@ class HomeScreen extends ConsumerWidget {
                       children: [
                         Expanded(
                           child: Text(
-                            'Deine Pflanzen',
+                            localizations.home_screen_plants_heading,
                             style: Theme.of(context).textTheme.titleLarge
                                 ?.copyWith(fontWeight: FontWeight.w700),
                           ),
@@ -325,6 +325,7 @@ class _PlantSlotCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    final localizations = AppLocalizations.of(context)!;
     final occupied = plant != null;
     return Card(
       elevation: 0,
@@ -370,7 +371,7 @@ class _PlantSlotCard extends StatelessWidget {
               _PlantMetric(label: 'Nährstoffe', value: plant!.nutrients),
             ] else
               Text(
-                'Hier erscheint deine nächste Pflanze.',
+                localizations.home_screen_empty_slot_message,
                 style: Theme.of(context).textTheme.bodyMedium
                     ?.copyWith(color: colors.onSurfaceVariant),
               ),

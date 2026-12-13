@@ -107,7 +107,7 @@ const double harvestDryingTargetSeconds = 864000;
 /// Relative humidity threshold for deterministic drying mold risk.
 const double harvestDryingMoldHumidityThreshold = 70;
 
-/// Minimum exposure before high humidity creates mold risk.
+/// Minimum exposure before elevated humidity creates mold risk.
 const int harvestDryingMoldDelaySeconds = 259200;
 
 /// Quality penalty when drying is substantially faster than the reference.

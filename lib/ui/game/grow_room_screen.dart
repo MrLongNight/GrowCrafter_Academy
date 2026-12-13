@@ -2,6 +2,7 @@ import 'package:flame/game.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
 import 'package:growcrafter_academy/game/grow_room_game.dart';
+import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Landscape grow-room scene rendered by Flame.
@@ -12,6 +13,7 @@ class GrowRoomScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final game = ref.watch(gameSessionProvider);
     final plants = game?.plants ?? const [];
+    final localizations = AppLocalizations.of(context)!;
 
     return Scaffold(
       backgroundColor: const Color(0xFF101A18),
@@ -34,8 +36,8 @@ class GrowRoomScreen extends ConsumerWidget {
                         icon: const Icon(Icons.arrow_back),
                       ),
                       const SizedBox(width: 12),
-                      const Text(
-                        'DEIN GROW-RAUM',
+                      Text(
+                        localizations.grow_room_screen_title,
                         style: TextStyle(
                           color: Colors.white,
                           fontWeight: FontWeight.w800,
@@ -44,7 +46,7 @@ class GrowRoomScreen extends ConsumerWidget {
                       ),
                       const Spacer(),
                       Text(
-                        '${plants.length} Pflanzen',
+                        localizations.grow_room_screen_plant_count(plants.length),
                         style: const TextStyle(
                           color: Colors.white,
                           fontWeight: FontWeight.w600,
@@ -63,13 +65,13 @@ class GrowRoomScreen extends ConsumerWidget {
                       borderRadius: BorderRadius.circular(14),
                       border: Border.all(color: const Color(0x557FA58F)),
                     ),
-                    child: const Row(
+                    child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Icon(Icons.lightbulb_outline, color: Color(0xFFFFD98A)),
                         SizedBox(width: 10),
                         Text(
-                          'Grow-Raum · Live-Simulation',
+                          localizations.grow_room_screen_live_simulation,
                           style: TextStyle(color: Colors.white),
                         ),
                       ],

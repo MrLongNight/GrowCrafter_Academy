@@ -181,5 +181,22 @@
   "home_screen_temperature": "Room temperature",
   "home_screen_humidity": "Relative humidity",
   "home_screen_simulation_time": "Game time",
-  "home_screen_speed_factor": "Time factor"
+  "home_screen_speed_factor": "Time factor",
+  "home_screen_eyebrow": "YOUR VIRTUAL GARDEN",
+  "home_screen_title": "Your grow room",
+  "home_screen_description": "Keep an eye on your plants, resources, and progress.",
+  "home_screen_plants_heading": "Your plants",
+  "home_screen_empty_slot_message": "Your next plant will appear here.",
+  "grow_room_screen_title": "YOUR GROW ROOM",
+  "grow_room_screen_plant_count": "{count, plural, one{{count} plant} other{{count} plants}}",
+  "@grow_room_screen_plant_count": {
+    "description": "Count of plants shown in the live grow-room screen.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "grow_room_screen_live_simulation": "Grow room · Live simulation"
 }
