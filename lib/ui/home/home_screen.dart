@@ -36,23 +36,25 @@ class HomeScreen extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: colors.surface,
-      appBar: showAppBar ? AppBar(
-        // l10n-ignore: App title is already defined by the application package.
-        title: const Text('GrowCrafter Academy'),
-        actions: [
-          IconButton(
-            onPressed: () => onOpenGame(context),
-            tooltip: 'Grow-Raum öffnen',
-            icon: const Icon(Icons.videogame_asset_outlined),
-          ),
-          IconButton(
-            onPressed: () => onOpenSettings(context),
-            tooltip: localizations.home_screen_settings_action,
-            icon: const Icon(Icons.settings_outlined),
-          ),
-          const SizedBox(width: 8),
-        ],
-      ) : null,
+      appBar: showAppBar
+          ? AppBar(
+              // l10n-ignore: App title is already defined by the application package.
+              title: const Text('GrowCrafter Academy'),
+              actions: [
+                IconButton(
+                  onPressed: () => onOpenGame(context),
+                  tooltip: 'Grow-Raum öffnen',
+                  icon: const Icon(Icons.videogame_asset_outlined),
+                ),
+                IconButton(
+                  onPressed: () => onOpenSettings(context),
+                  tooltip: localizations.home_screen_settings_action,
+                  icon: const Icon(Icons.settings_outlined),
+                ),
+                const SizedBox(width: 8),
+              ],
+            )
+          : null,
       body: SafeArea(
         child: SingleChildScrollView(
           child: Center(

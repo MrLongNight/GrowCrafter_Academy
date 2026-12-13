@@ -101,9 +101,7 @@ class _AcademyTopBar extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: AcademySpacing.large),
       decoration: BoxDecoration(
         color: scheme.surface,
-        border: Border(
-          bottom: BorderSide(color: scheme.outlineVariant),
-        ),
+        border: Border(bottom: BorderSide(color: scheme.outlineVariant)),
       ),
       child: Row(
         children: [
@@ -112,9 +110,8 @@ class _AcademyTopBar extends StatelessWidget {
               l10n.app_shell_title,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                fontWeight: FontWeight.w800,
-              ),
+              style: Theme.of(context).textTheme.titleLarge
+                  ?.copyWith(fontWeight: FontWeight.w800),
             ),
           ),
           if (showCoins && coinCount != null) ...[
@@ -128,7 +125,11 @@ class _AcademyTopBar extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.toll_outlined, size: 18, color: scheme.onSecondaryContainer),
+                  Icon(
+                    Icons.toll_outlined,
+                    size: 18,
+                    color: scheme.onSecondaryContainer,
+                  ),
                   const SizedBox(width: 6),
                   Text(
                     l10n.academy_shell_coins(coinCount!),
@@ -180,22 +181,58 @@ class _AcademySideNavigation extends StatelessWidget {
       key: const Key('academy-side-navigation'),
       width: expanded ? 224 : 76,
       color: scheme.surfaceContainerLow,
-      padding: const EdgeInsets.symmetric(horizontal: AcademySpacing.small, vertical: AcademySpacing.medium),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AcademySpacing.small,
+        vertical: AcademySpacing.medium,
+      ),
       child: Column(
         children: [
           Container(
             width: 48,
             height: 48,
-            decoration: BoxDecoration(color: scheme.primaryContainer, borderRadius: BorderRadius.circular(16)),
+            decoration: BoxDecoration(
+              color: scheme.primaryContainer,
+              borderRadius: BorderRadius.circular(16),
+            ),
             child: Icon(Icons.eco_rounded, color: scheme.primary, size: 28),
           ),
           const SizedBox(height: AcademySpacing.xLarge),
-          _AcademyNavEntry(entryKey: const Key('academy-nav-home'), label: l10n.academy_nav_home, icon: Icons.home_outlined, expanded: expanded, selected: true),
-          _AcademyNavEntry(entryKey: const Key('academy-nav-learning'), label: l10n.academy_nav_learning, icon: Icons.menu_book_outlined, expanded: expanded, unavailableLabel: unavailableLabel),
-          _AcademyNavEntry(entryKey: const Key('academy-nav-shop'), label: l10n.academy_nav_shop, icon: Icons.storefront_outlined, expanded: expanded, unavailableLabel: unavailableLabel),
-          _AcademyNavEntry(entryKey: const Key('academy-nav-diary'), label: l10n.academy_nav_diary, icon: Icons.auto_stories_outlined, expanded: expanded, unavailableLabel: unavailableLabel),
+          _AcademyNavEntry(
+            entryKey: const Key('academy-nav-home'),
+            label: l10n.academy_nav_home,
+            icon: Icons.home_outlined,
+            expanded: expanded,
+            selected: true,
+          ),
+          _AcademyNavEntry(
+            entryKey: const Key('academy-nav-learning'),
+            label: l10n.academy_nav_learning,
+            icon: Icons.menu_book_outlined,
+            expanded: expanded,
+            unavailableLabel: unavailableLabel,
+          ),
+          _AcademyNavEntry(
+            entryKey: const Key('academy-nav-shop'),
+            label: l10n.academy_nav_shop,
+            icon: Icons.storefront_outlined,
+            expanded: expanded,
+            unavailableLabel: unavailableLabel,
+          ),
+          _AcademyNavEntry(
+            entryKey: const Key('academy-nav-diary'),
+            label: l10n.academy_nav_diary,
+            icon: Icons.auto_stories_outlined,
+            expanded: expanded,
+            unavailableLabel: unavailableLabel,
+          ),
           const Spacer(),
-          _AcademyNavEntry(entryKey: const Key('academy-nav-menu'), label: l10n.academy_nav_menu, icon: Icons.menu_rounded, expanded: expanded, onTap: onReturnToMenu),
+          _AcademyNavEntry(
+            entryKey: const Key('academy-nav-menu'),
+            label: l10n.academy_nav_menu,
+            icon: Icons.menu_rounded,
+            expanded: expanded,
+            onTap: onReturnToMenu,
+          ),
         ],
       ),
     );
@@ -203,7 +240,10 @@ class _AcademySideNavigation extends StatelessWidget {
 }
 
 class _AcademyBottomNavigation extends StatelessWidget {
-  const _AcademyBottomNavigation({required this.onReturnToMenu, required this.unavailableLabel});
+  const _AcademyBottomNavigation({
+    required this.onReturnToMenu,
+    required this.unavailableLabel,
+  });
 
   final VoidCallback onReturnToMenu;
   final String unavailableLabel;
@@ -215,15 +255,58 @@ class _AcademyBottomNavigation extends StatelessWidget {
 
     return Container(
       key: const Key('academy-bottom-navigation'),
-      decoration: BoxDecoration(color: scheme.surfaceContainerLow, border: Border(top: BorderSide(color: scheme.outlineVariant))),
+      decoration: BoxDecoration(
+        color: scheme.surfaceContainerLow,
+        border: Border(top: BorderSide(color: scheme.outlineVariant)),
+      ),
       padding: const EdgeInsets.symmetric(horizontal: AcademySpacing.xSmall),
       child: Row(
         children: [
-          Expanded(child: _AcademyNavEntry(entryKey: const Key('academy-nav-home'), label: l10n.academy_nav_home, icon: Icons.home_outlined, compactBottom: true, selected: true)),
-          Expanded(child: _AcademyNavEntry(entryKey: const Key('academy-nav-learning'), label: l10n.academy_nav_learning, icon: Icons.menu_book_outlined, compactBottom: true, unavailableLabel: unavailableLabel)),
-          Expanded(child: _AcademyNavEntry(entryKey: const Key('academy-nav-shop'), label: l10n.academy_nav_shop, icon: Icons.storefront_outlined, compactBottom: true, unavailableLabel: unavailableLabel)),
-          Expanded(child: _AcademyNavEntry(entryKey: const Key('academy-nav-diary'), label: l10n.academy_nav_diary, icon: Icons.auto_stories_outlined, compactBottom: true, unavailableLabel: unavailableLabel)),
-          Expanded(child: _AcademyNavEntry(entryKey: const Key('academy-nav-menu'), label: l10n.academy_nav_menu, icon: Icons.menu_rounded, compactBottom: true, onTap: onReturnToMenu)),
+          Expanded(
+            child: _AcademyNavEntry(
+              entryKey: const Key('academy-nav-home'),
+              label: l10n.academy_nav_home,
+              icon: Icons.home_outlined,
+              compactBottom: true,
+              selected: true,
+            ),
+          ),
+          Expanded(
+            child: _AcademyNavEntry(
+              entryKey: const Key('academy-nav-learning'),
+              label: l10n.academy_nav_learning,
+              icon: Icons.menu_book_outlined,
+              compactBottom: true,
+              unavailableLabel: unavailableLabel,
+            ),
+          ),
+          Expanded(
+            child: _AcademyNavEntry(
+              entryKey: const Key('academy-nav-shop'),
+              label: l10n.academy_nav_shop,
+              icon: Icons.storefront_outlined,
+              compactBottom: true,
+              unavailableLabel: unavailableLabel,
+            ),
+          ),
+          Expanded(
+            child: _AcademyNavEntry(
+              entryKey: const Key('academy-nav-diary'),
+              label: l10n.academy_nav_diary,
+              icon: Icons.auto_stories_outlined,
+              compactBottom: true,
+              unavailableLabel: unavailableLabel,
+            ),
+          ),
+          Expanded(
+            child: _AcademyNavEntry(
+              entryKey: const Key('academy-nav-menu'),
+              label: l10n.academy_nav_menu,
+              icon: Icons.menu_rounded,
+              compactBottom: true,
+              onTap: onReturnToMenu,
+            ),
+          ),
         ],
       ),
     );
@@ -256,7 +339,11 @@ class _AcademyNavEntry extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final enabled = onTap != null;
     final background = selected ? scheme.primaryContainer : Colors.transparent;
-    final foreground = selected ? scheme.onPrimaryContainer : enabled ? scheme.onSurface : scheme.onSurface.withValues(alpha: 0.48);
+    final foreground = selected
+        ? scheme.onPrimaryContainer
+        : enabled
+        ? scheme.onSurface
+        : scheme.onSurface.withValues(alpha: 0.48);
 
     return Tooltip(
       message: enabled ? label : unavailableLabel ?? label,
@@ -273,7 +360,11 @@ class _AcademyNavEntry extends StatelessWidget {
             onTap: onTap,
             borderRadius: BorderRadius.circular(14),
             child: SizedBox(
-              width: compactBottom ? double.infinity : expanded ? 204 : 56,
+              width: compactBottom
+                  ? double.infinity
+                  : expanded
+                  ? 204
+                  : 56,
               height: compactBottom ? 64 : 56,
               child: compactBottom
                   ? Column(
@@ -281,17 +372,33 @@ class _AcademyNavEntry extends StatelessWidget {
                       children: [
                         Icon(icon, size: 21, color: foreground),
                         const SizedBox(height: 2),
-                        Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.labelSmall?.copyWith(color: foreground)),
+                        Text(
+                          label,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: Theme.of(context).textTheme.labelSmall
+                              ?.copyWith(color: foreground),
+                        ),
                       ],
                     )
                   : Row(
-                      mainAxisAlignment: expanded ? MainAxisAlignment.start : MainAxisAlignment.center,
+                      mainAxisAlignment: expanded
+                          ? MainAxisAlignment.start
+                          : MainAxisAlignment.center,
                       children: [
                         const SizedBox(width: 12),
                         Icon(icon, size: 22, color: foreground),
                         if (expanded) ...[
                           const SizedBox(width: 12),
-                          Expanded(child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.labelLarge?.copyWith(color: foreground))),
+                          Expanded(
+                            child: Text(
+                              label,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: Theme.of(context).textTheme.labelLarge
+                                  ?.copyWith(color: foreground),
+                            ),
+                          ),
                         ],
                       ],
                     ),

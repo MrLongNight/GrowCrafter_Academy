@@ -110,7 +110,10 @@ void main() {
         onOpenSettings: () {},
       );
 
-      expect(find.byKey(const Key('academy-bottom-navigation')), findsOneWidget);
+      expect(
+        find.byKey(const Key('academy-bottom-navigation')),
+        findsOneWidget,
+      );
       expect(find.byKey(const Key('academy-side-navigation')), findsNothing);
       expect(tester.takeException(), isNull);
     },

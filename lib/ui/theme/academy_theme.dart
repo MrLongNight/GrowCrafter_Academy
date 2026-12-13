@@ -13,19 +13,47 @@ abstract final class AcademyTheme {
   static const accentBlue = Color(0xFF4C9BE8);
 
   static ThemeData light() {
-    final scheme = ColorScheme.fromSeed(seedColor: darkGreen, brightness: Brightness.light).copyWith(
-      primary: darkGreen,
-      secondary: accentOrange,
-      tertiary: accentBlue,
-      surface: const Color(0xFFFFFCF7),
-    );
+    final scheme =
+        ColorScheme.fromSeed(
+          seedColor: darkGreen,
+          brightness: Brightness.light,
+        ).copyWith(
+          primary: darkGreen,
+          secondary: accentOrange,
+          tertiary: accentBlue,
+          surface: const Color(0xFFFFFCF7),
+        );
     return ThemeData(
       colorScheme: scheme,
       scaffoldBackgroundColor: const Color(0xFFF7F3EB),
-      appBarTheme: AppBarTheme(backgroundColor: scheme.surface, foregroundColor: scheme.onSurface, elevation: 0, centerTitle: false),
-      filledButtonTheme: FilledButtonThemeData(style: FilledButton.styleFrom(minimumSize: const Size(48, 48), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)))),
-      outlinedButtonTheme: OutlinedButtonThemeData(style: OutlinedButton.styleFrom(minimumSize: const Size(48, 48), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)))),
-      iconButtonTheme: IconButtonThemeData(style: IconButton.styleFrom(minimumSize: const Size(48, 48), tapTargetSize: MaterialTapTargetSize.padded)),
+      appBarTheme: AppBarTheme(
+        backgroundColor: scheme.surface,
+        foregroundColor: scheme.onSurface,
+        elevation: 0,
+        centerTitle: false,
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          minimumSize: const Size(48, 48),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          minimumSize: const Size(48, 48),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
+        ),
+      ),
+      iconButtonTheme: IconButtonThemeData(
+        style: IconButton.styleFrom(
+          minimumSize: const Size(48, 48),
+          tapTargetSize: MaterialTapTargetSize.padded,
+        ),
+      ),
     );
   }
 }
