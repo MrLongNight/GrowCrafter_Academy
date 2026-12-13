@@ -560,6 +560,21 @@ def _mark_approved_records_stale(meta,records):
     return changed
 
 
+def _mark_approved_records_stale(meta,records):
+    by_file={record.get("file"):record for record in records if isinstance(record,dict)}
+    changed=False
+    for record in meta.get("assets",[]):
+        if not isinstance(record,dict) or not str(record.get("file","")).endswith("_OK.webp"):
+            continue
+        replacement=record["file"][:-len("_OK.webp")]+"_QA.webp"
+        if replacement in by_file:
+            for key,value in (("approval","stale"),("superseded_by",replacement)):
+                if record.get(key)!=value:
+                    record[key]=value
+                    changed=True
+    return changed
+
+
 def process_root(root="game_assets",qa_dir="build/asset-qa",only=None,force=False,plan=None):
     root=Path(root).resolve(); qa_dir=Path(qa_dir).resolve()
     if not root.is_dir(): raise FileNotFoundError(f"Asset root not found: {root}")
@@ -693,6 +708,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root",default="game_assets"); p.add_argument("--qa-dir",default="build/asset-qa")
     p.add_argument("--only",action="append",default=[]); p.add_argument("--force",action="store_true")
+    p.add_argument("--plan",help="Process only render/metadata_only items from build/plan.json")
     p.add_argument("--plan",help="Process only render/metadata_only items from build/plan.json")
     p.add_argument("--gate-result",help="Evaluate a previously written process result without rerendering assets.")
     p.add_argument("--result-file",default="build/asset-qa/process_result.json")
