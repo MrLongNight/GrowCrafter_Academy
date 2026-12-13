@@ -245,7 +245,8 @@ class _MyAppState extends ConsumerState<MyApp> {
               if (removed == _AppRoute.growRoom) {
                 unawaited(
                   SystemChrome.setPreferredOrientations(const [
-                    DeviceOrientation.portraitUp,
+                    DeviceOrientation.landscapeLeft,
+                    DeviceOrientation.landscapeRight,
                   ]),
                 );
               }
