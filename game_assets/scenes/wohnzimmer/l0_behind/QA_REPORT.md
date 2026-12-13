@@ -2,5 +2,5 @@
 
 Source folder: scenes/wohnzimmer/l0_behind
 
-- QA window_view_day__full__raw_NEW.jpg: 1 output(s)
-- QA window_view_night__full__raw_NEW.jpg: 1 output(s)
+- SKIP window_view_day__full__raw_NEW.jpg: processed sibling already exists
+- SKIP window_view_night__full__raw_NEW.jpg: processed sibling already exists

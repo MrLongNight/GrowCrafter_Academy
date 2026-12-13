@@ -2,5 +2,5 @@
 
 Source folder: scenes/wohnzimmer/l1_base
 
-- QA cleanplate__full__raw_NEW.jpg: 1 output(s)
-- QA opposite_view__full__raw_NEW.jpg: 1 output(s)
+- SKIP cleanplate__full__raw_NEW.jpg: processed sibling already exists
+- SKIP opposite_view__full__raw_NEW.jpg: processed sibling already exists

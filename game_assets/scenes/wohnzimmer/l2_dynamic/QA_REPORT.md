@@ -2,18 +2,18 @@
 
 Source folder: scenes/wohnzimmer/l2_dynamic
 
-- QA ai_robot_actions_a__loop5x2__l_NEW.jpg: 10 output(s)
-- QA ai_robot_actions_b__loop5x2__l_NEW.jpg: 10 output(s)
-- QA anim_curtains_tea__loop4x2__s_NEW.jpg: 8 output(s)
-- QA anim_fan_ceiling__loop4x2__m_NEW.jpg: 8 output(s)
-- QA anim_plant_clock__loop4x2__s_NEW.jpg: 8 output(s)
-- QA anim_window_street__loop4x2__m_NEW.jpg: 8 output(s)
-- QA battery_phone_notif__loop5x4__xs_NEW.jpg: 20 output(s)
-- QA decor_posters_s__grid3x2__s_NEW.jpg: 6 output(s)
-- QA designer_ceiling_lamps__grid2x2__m_NEW.jpg: 4 output(s)
-- QA designer_ceiling_lamps_colors__grid2x2__m_NEW.jpg: 4 output(s)
-- QA designer_floor_lamps__grid6x2__l_NEW.jpg: 12 output(s)
-- QA furniture_main__grid2x2__xl_NEW.jpg: 4 output(s)
+- SKIP ai_robot_actions_a__loop5x2__l_NEW.jpg: processed sibling already exists
+- SKIP ai_robot_actions_b__loop5x2__l_NEW.jpg: processed sibling already exists
+- SKIP anim_curtains_tea__loop4x2__s_NEW.jpg: processed sibling already exists
+- SKIP anim_fan_ceiling__loop4x2__m_NEW.jpg: processed sibling already exists
+- SKIP anim_plant_clock__loop4x2__s_NEW.jpg: processed sibling already exists
+- SKIP anim_window_street__loop4x2__m_NEW.jpg: processed sibling already exists
+- SKIP battery_phone_notif__loop5x4__xs_NEW.jpg: processed sibling already exists
+- SKIP decor_posters_s__grid3x2__s_NEW.jpg: processed sibling already exists
+- SKIP designer_ceiling_lamps__grid2x2__m_NEW.jpg: processed sibling already exists
+- SKIP designer_ceiling_lamps_colors__grid2x2__m_NEW.jpg: processed sibling already exists
+- SKIP designer_floor_lamps__grid6x2__l_NEW.jpg: processed sibling already exists
+- SKIP furniture_main__grid2x2__xl_NEW.jpg: processed sibling already exists
 - FAIL home_swap_props__grid4x3__xs_NEW.jpg: 12 output(s)
   - home_swap_props_02_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
   - home_swap_props_03_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
@@ -22,15 +22,15 @@ Source folder: scenes/wohnzimmer/l2_dynamic
   - home_swap_props_08_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
   - home_swap_props_11_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
   - home_swap_props_12_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
-- QA houseplants_set__grid3x2__m_NEW.jpg: 6 output(s)
-- QA robot_humidifier_zombie__loop5x3__m_NEW.jpg: 15 output(s)
-- QA room_props_m__grid4x4__m_NEW.jpg: 16 output(s)
+- SKIP houseplants_set__grid3x2__m_NEW.jpg: processed sibling already exists
+- SKIP robot_humidifier_zombie__loop5x3__m_NEW.jpg: processed sibling already exists
+- SKIP room_props_m__grid4x4__m_NEW.jpg: processed sibling already exists
 - FAIL tech_clock_props__grid4x3__xs_NEW.jpg: 12 output(s)
   - tech_clock_props_09_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
   - tech_clock_props_10_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
-- QA tv_boot_langdumm__loop4x3__m_NEW.jpg: 12 output(s)
-- QA tv_content_loops__loop4x3__m_NEW.jpg: 12 output(s)
-- QA tv_content_loops_b__loop4x3__m_NEW.jpg: 12 output(s)
+- SKIP tv_boot_langdumm__loop4x3__m_NEW.jpg: processed sibling already exists
+- SKIP tv_content_loops__loop4x3__m_NEW.jpg: processed sibling already exists
+- SKIP tv_content_loops_b__loop4x3__m_NEW.jpg: processed sibling already exists
 - FAIL tv_content_loops_c__loop4x3__m_NEW.jpg: 12 output(s)
   - tv_content_loops_c_trans_f01_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
   - tv_content_loops_c_trans_f02_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
@@ -61,6 +61,6 @@ Source folder: scenes/wohnzimmer/l2_dynamic
   - tv_fireplace_caribbean_trans_f06_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
   - tv_fireplace_caribbean_trans_f07_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
   - tv_fireplace_caribbean_trans_f08_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
-- QA tv_motorized__grid2x1__l_NEW.jpg: 2 output(s)
-- QA tv_news_weather__loop4x3__m_NEW.jpg: 12 output(s)
-- QA tv_ring_jumpscare__loop4x3__m_NEW.jpg: 12 output(s)
+- SKIP tv_motorized__grid2x1__l_NEW.jpg: processed sibling already exists
+- SKIP tv_news_weather__loop4x3__m_NEW.jpg: processed sibling already exists
+- SKIP tv_ring_jumpscare__loop4x3__m_NEW.jpg: processed sibling already exists
