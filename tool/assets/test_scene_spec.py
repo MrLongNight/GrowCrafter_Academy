@@ -93,7 +93,7 @@ class SceneSpecResolutionTests(unittest.TestCase):
         self.assertTrue(result["conflicts"][0]["waived"])
 
     def test_legacy_guide_is_warning_only_and_does_not_supply_values(self):
-        manifest = self._manifest(layout="row_groups")
+        manifest = self._manifest(layout="row_groups", cells_or_frames={})
         guide = "The fan has 4–6 FPS with Ping-Pong playback and an Einmal-Trigger."
         result = compile_scene_spec(manifest, guide)
         self.assertTrue(result["warnings"])
