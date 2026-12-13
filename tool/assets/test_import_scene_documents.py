@@ -113,9 +113,6 @@ class SceneDocumentImportTests(unittest.TestCase):
             self.assertEqual(metadata["frame_count"], 6)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
     def test_no_manifest_is_a_success_and_keeps_existing_indexes_unchanged(self):
         with tempfile.TemporaryDirectory() as temp:
             base = Path(temp)
@@ -133,3 +130,6 @@ if __name__ == "__main__":
             self.assertEqual(result, {"scenes": [], "scene_count": 0, "asset_entries": 0})
             self.assertEqual(index_path.read_text(encoding="utf-8"), original)
 
+
+if __name__ == "__main__":
+    unittest.main()
