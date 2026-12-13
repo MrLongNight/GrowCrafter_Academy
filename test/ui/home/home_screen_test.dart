@@ -26,6 +26,8 @@ void main() {
   testWidgets('keeps the garden dashboard usable on a narrow screen', (
     tester,
   ) async {
+    tester.binding.platformDispatcher.localesTestValue = const [Locale('de')];
+    addTearDown(tester.binding.platformDispatcher.clearLocalesTestValue);
     tester.view.physicalSize = const Size(360, 800);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
