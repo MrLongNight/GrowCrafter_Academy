@@ -184,7 +184,7 @@ void main() {
 
       final state = GameState.fromJson(source);
 
-      expect(state.schemaVersion, 6);
+      expect(state.schemaVersion, 7);
       expect(state.plants, hasLength(1));
       expect(state.plants.single.id, 'plant-old');
       expect(state.plants.single.strainId, 'legacy_unknown');
@@ -206,7 +206,7 @@ void main() {
 
         final state = GameState.fromJson(source);
 
-        expect(state.schemaVersion, 6);
+        expect(state.schemaVersion, 7);
         expect(state.plants.single.id, 'plant-v4');
         expect(state.plants.single.substrateType.name, 'light');
       },
@@ -218,7 +218,7 @@ void main() {
 
       final state = GameState.fromJson(source);
 
-      expect(state.schemaVersion, 6);
+      expect(state.schemaVersion, 7);
       expect(state.plants.single.id, 'plant-v4');
       expect(state.plants.single.substrateType.name, 'light');
       expect(state.plants.single.slotIndex, 0);

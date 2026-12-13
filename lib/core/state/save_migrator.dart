@@ -267,6 +267,10 @@ Map<String, Object?> _migrateV5Plant(Object? rawPlant, int index) {
 
 Map<String, Object?> _migrateV6ToV7(Map<String, Object?> source) {
   final result = Map<String, Object?>.from(source);
+  if (!source.containsKey('wallet')) {
+    result['schemaVersion'] = 7;
+    return result;
+  }
   final rawWallet = source['wallet'];
   if (rawWallet is! Map) {
     throw const FormatException('Invalid wallet object in schema v6 save.');
