@@ -52,7 +52,8 @@ def _run_ffmpeg(source,out,kind,channels,target=None):
         maximum,_,_=_volume_stats(source)
         if maximum==float("-inf"): raise ValueError("komplette Stille")
         gain=max(-24.0,min(24.0,-1.0-maximum))
-        filters=f"silenceremove=start_periods=1:start_threshold=-55dB:start_silence=0.02:stop_periods=1:stop_threshold=-55dB:stop_silence=0.05,volume={gain:.2f}dB,alimiter=limit=0.891251:level=disabled,volume=-1dB"
+        print(f"[audio-qa] {source.name}: source_peak={maximum:.2f} dBFS, gain={gain:.2f} dB")
+        filters=f"silenceremove=start_periods=1:start_threshold=-55dB:start_silence=0.02:stop_periods=1:stop_threshold=-55dB:stop_silence=0.05,volume={gain:.2f}dB,alimiter=limit=0.891251:attack=0.1:release=50:level=disabled,volume=-1dB"
     else:
         values=_loudnorm_measure(source,target)
         filters=(f"loudnorm=I={target}:LRA=7:TP=-1:measured_I={values['input_i']}:"
@@ -92,6 +93,7 @@ def process_file(source):
         _run_ffmpeg(source,output,info["kind"],channels,target)
         _,out_duration=_probe(output)
         peak,mean,_=_volume_stats(output)
+        print(f"[audio-qa] {source.name}: output_peak={peak:.2f} dBFS, mean={mean:.2f} dBFS")
         if out_duration<0.05: raise ValueError("nach Stille-Trim bleibt weniger als 50 ms Audio")
         if peak==float("-inf") or mean==float("-inf"): raise ValueError("komplette Stille nach Verarbeitung")
         if peak>-0.05: raise ValueError(f"Clipping-/Peak-Grenze überschritten ({peak:.2f} dBFS)")
