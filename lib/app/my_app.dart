@@ -49,6 +49,7 @@ class _MyAppState extends ConsumerState<MyApp> {
   bool _showIntro = false;
   AppLifecycleService? _lifecycle;
   final List<_AppRoute> _routes = [];
+  final GlobalKey<NavigatorState> _navigatorKey = GlobalKey<NavigatorState>();
 
   @override
   void initState() {
@@ -215,8 +216,12 @@ class _MyAppState extends ConsumerState<MyApp> {
           supportedLocales: AppLocalizations.supportedLocales,
           localeResolutionCallback: _resolveLocale,
           theme: AcademyTheme.light(),
-          home: Navigator(
-            pages: [
+          home: NavigatorPopHandler(
+            enabled: _routes.isNotEmpty,
+            onPop: () => _navigatorKey.currentState?.pop(),
+            child: Navigator(
+              key: _navigatorKey,
+              pages: [
               MaterialPage<void>(
                 key: ValueKey<String>(
                   _showIntro
@@ -236,20 +241,21 @@ class _MyAppState extends ConsumerState<MyApp> {
                   key: ValueKey<String>('${_routes[index].name}-$index'),
                   child: _buildRoute(_routes[index]),
                 ),
-            ],
-            onDidRemovePage: (_) {
-              if (_routes.isEmpty) return;
-              final removed = _routes.removeLast();
-              if (removed == _AppRoute.growRoom) {
-                unawaited(
-                  SystemChrome.setPreferredOrientations(const [
-                    DeviceOrientation.landscapeLeft,
-                    DeviceOrientation.landscapeRight,
-                  ]),
-                );
-              }
-              setState(() {});
-            },
+              ],
+              onDidRemovePage: (_) {
+                if (_routes.isEmpty) return;
+                final removed = _routes.removeLast();
+                if (removed == _AppRoute.growRoom) {
+                  unawaited(
+                    SystemChrome.setPreferredOrientations(const [
+                      DeviceOrientation.landscapeLeft,
+                      DeviceOrientation.landscapeRight,
+                    ]),
+                  );
+                }
+                setState(() {});
+              },
+            ),
           ),
         );
       },

@@ -29,7 +29,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Einstellungen'), findsOneWidget);
 
-    await tester.tap(find.byType(BackButton));
+    await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     expect(find.text('Dein Grow-Raum'), findsOneWidget);
 
