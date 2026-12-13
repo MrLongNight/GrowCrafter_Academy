@@ -8,7 +8,7 @@ from process_game_assets import (
     contain, parse_source_name, process_file, qa_fail, remove_key,
     slice_grid, trim_alpha, _has_processed,
 )
-from process_audio import parse_audio_source_name
+from process_audio import parse_audio_source_name, _peak_correction_db
 from sync_ok_to_runtime import _runtime_rel
 
 
@@ -115,6 +115,11 @@ class GameAssetPipelineTests(unittest.TestCase):
             (folder / "shelf_02_trans_OK.webp").write_bytes(b"placeholder")
             grid = parse_source_name("shelf__grid4x2__s_NEW.png")
             self.assertTrue(_has_processed(folder, grid))
+
+    def test_audio_peak_correction_only_attenuates_to_headroom(self):
+        self.assertAlmostEqual(_peak_correction_db(0.0), -2.2)
+        self.assertAlmostEqual(_peak_correction_db(-1.0), -1.2)
+        self.assertEqual(_peak_correction_db(-3.0), 0.0)
 
     def test_audio_schema_accepts_flac_and_rejects_bad_names(self):
         parsed = parse_audio_source_name("clip_fan_low__loop_NEW.flac")

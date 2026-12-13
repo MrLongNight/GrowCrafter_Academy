@@ -51,9 +51,9 @@ def _run_ffmpeg(source,out,kind,channels,target=None):
     if kind=="oneshot":
         maximum,_,_=_volume_stats(source)
         if maximum==float("-inf"): raise ValueError("komplette Stille")
-        gain=max(-24.0,min(24.0,-1.0-maximum))
+        gain=max(-24.0,min(24.0,-2.0-maximum))
         print(f"[audio-qa] {source.name}: source_peak={maximum:.2f} dBFS, gain={gain:.2f} dB")
-        filters=f"silenceremove=start_periods=1:start_threshold=-55dB:start_silence=0.02:stop_periods=1:stop_threshold=-55dB:stop_silence=0.05,volume={gain:.2f}dB,alimiter=limit=0.891251:attack=0.1:release=50:level=disabled,volume=-1dB"
+        filters=f"silenceremove=start_periods=1:start_threshold=-55dB:start_silence=0.02:stop_periods=1:stop_threshold=-55dB:stop_silence=0.05,volume={gain:.2f}dB"
     else:
         values=_loudnorm_measure(source,target)
         filters=(f"loudnorm=I={target}:LRA=7:TP=-1:measured_I={values['input_i']}:"
@@ -62,6 +62,25 @@ def _run_ffmpeg(source,out,kind,channels,target=None):
                  "linear=true:print_format=summary")
     _run(["ffmpeg","-hide_banner","-nostdin","-y","-i",str(source),"-map","0:a:0","-vn","-af",filters,
           "-ar","44100","-ac",str(channels),"-c:a","libvorbis","-q:a","5",str(out)])
+
+def _peak_correction_db(current_peak,target_dbfs=-2.0,safety_db=0.2):
+    """Return a non-positive correction that leaves codec/transient headroom."""
+    if current_peak==float("-inf"): raise ValueError("komplette Stille")
+    return min(0.0,target_dbfs-current_peak-safety_db)
+
+def _apply_peak_headroom(path,channels):
+    """Measure decoded OGG peak and re-encode once if it exceeds -2 dBFS."""
+    peak,mean,_=_volume_stats(path)
+    correction=_peak_correction_db(peak)
+    if correction < -0.01:
+        fixed=path.with_name(path.stem+"_peakfix.ogg")
+        _run(["ffmpeg","-hide_banner","-nostdin","-y","-i",str(path),"-map","0:a:0","-vn",
+              "-af",f"volume={correction:.2f}dB","-ar","44100","-ac",str(channels),
+              "-c:a","libvorbis","-q:a","5",str(fixed)])
+        fixed.replace(path)
+        peak,mean,_=_volume_stats(path)
+    print(f"[audio-qa] {path.name}: corrected_peak={peak:.2f} dBFS, applied={correction:.2f} dB")
+    return peak,mean,correction
 
 def _loop_boundary_check(path):
     """Measure discontinuity between final and initial samples without decoding as text."""
@@ -92,16 +111,20 @@ def process_file(source):
         _,duration=_probe(source)
         _run_ffmpeg(source,output,info["kind"],channels,target)
         _,out_duration=_probe(output)
-        peak,mean,_=_volume_stats(output)
-        print(f"[audio-qa] {source.name}: output_peak={peak:.2f} dBFS, mean={mean:.2f} dBFS")
+        correction=0.0
+        if info["kind"]=="oneshot":
+            peak,mean,correction=_apply_peak_headroom(output,channels)
+        else:
+            peak,mean,_=_volume_stats(output)
         if out_duration<0.05: raise ValueError("nach Stille-Trim bleibt weniger als 50 ms Audio")
         if peak==float("-inf") or mean==float("-inf"): raise ValueError("komplette Stille nach Verarbeitung")
-        if peak>-0.05: raise ValueError(f"Clipping-/Peak-Grenze überschritten ({peak:.2f} dBFS)")
+        if peak>-1.0: raise ValueError(f"Peak liegt über der zulässigen -1 dBFS-Grenze ({peak:.2f} dBFS)")
         boundary_ok=_loop_boundary_check(output) if info["kind"]=="loop" else None
         if boundary_ok is False: raise ValueError("Loop-Grenzen weisen einen starken Sample-Sprung auf")
         record={"file":output.name,"duration":round(out_duration,4),"sample_rate":44100,"channels":channels,
                 "codec":"vorbis","target_lufs":target,"peak_dbfs":round(peak,3),"mean_dbfs":round(mean,3),
-                "loop_boundary_checked":boundary_ok,"sha256":hashlib.sha256(output.read_bytes()).hexdigest(),"status":"QA"}
+                "loop_boundary_checked":boundary_ok,"peak_headroom_correction_db":round(correction,2),
+                "sha256":hashlib.sha256(output.read_bytes()).hexdigest(),"status":"QA"}
         return output,record,None
     except Exception as exc:
         failed=source.with_name(f"{info['name']}_{info['kind']}_FAIL.ogg")
