@@ -150,10 +150,7 @@ void main() {
         state: state,
       ) as ShopEquipApplied).state;
     }
-    expect(
-      state.room.equipment.items['fabric_pot']?.attributes['quantity'],
-      2,
-    );
+    expect(state.room.equipment.items['fabric_pot']?.attributes['quantity'], 2);
     expect(state.inventory, isEmpty);
   });
 
