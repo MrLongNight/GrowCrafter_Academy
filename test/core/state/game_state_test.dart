@@ -195,27 +195,27 @@ void main() {
       expect(() => GameState.fromJson(invalidRng), throwsFormatException);
     });
 
-    test('loads the frozen v1 JSON fixture and migrates it to v7', () async {
+    test('loads the frozen v1 JSON fixture and migrates it to v8', () async {
       final fixture = await File('test/fixtures/save/v1.json').readAsString();
       final source = jsonDecode(fixture) as Map<String, Object?>;
 
       final migrated = SaveMigrator.migrate(source);
       final state = GameState.fromJson(source);
 
-      expect(migrated['schemaVersion'], 7);
+      expect(migrated['schemaVersion'], 8);
       expect(migrated['progress'], <String, Object?>{'xp': 0});
-      expect(state.schemaVersion, 7);
+      expect(state.schemaVersion, 8);
       expect(state.progress['xp'], 0);
       expect(state.wallet.coins, 500);
     });
 
-    test('migrates the frozen v3 fixture to typed schema v7', () async {
+    test('migrates the frozen v3 fixture to typed schema v8', () async {
       final fixture = await File('test/fixtures/save/v3.json').readAsString();
       final source = jsonDecode(fixture) as Map<String, Object?>;
 
       final state = GameState.fromJson(source);
 
-      expect(state.schemaVersion, 7);
+      expect(state.schemaVersion, 8);
       expect(state.plants, hasLength(1));
       expect(state.plants.single.id, 'plant-old');
       expect(state.plants.single.strainId, 'legacy_unknown');
@@ -237,7 +237,7 @@ void main() {
 
         final state = GameState.fromJson(source);
 
-        expect(state.schemaVersion, 7);
+        expect(state.schemaVersion, 8);
         expect(state.plants.single.id, 'plant-v4');
         expect(state.plants.single.substrateType.name, 'light');
       },
@@ -249,7 +249,7 @@ void main() {
 
       final state = GameState.fromJson(source);
 
-      expect(state.schemaVersion, 7);
+      expect(state.schemaVersion, 8);
       expect(state.plants.single.id, 'plant-v4');
       expect(state.plants.single.substrateType.name, 'light');
       expect(state.plants.single.slotIndex, 0);
@@ -268,9 +268,9 @@ void main() {
         final state = GameState.fromJson(source);
         final migratedWallet = migrated['wallet']! as Map<String, Object?>;
 
-        expect(migrated['schemaVersion'], 7);
+        expect(migrated['schemaVersion'], 8);
         expect(migratedWallet['ledger'], <Object?>[]);
-        expect(state.schemaVersion, 7);
+        expect(state.schemaVersion, 8);
         expect(state.wallet.coins, 500);
         expect(state.wallet.ledger, isEmpty);
         expect(sourceWallet.containsKey('ledger'), isFalse);
@@ -301,7 +301,7 @@ void main() {
         'plants': <Object?>[],
       });
       expect(migrated['unknown'], 'keep');
-      expect(migrated['schemaVersion'], 7);
+      expect(migrated['schemaVersion'], 8);
     });
   });
 }

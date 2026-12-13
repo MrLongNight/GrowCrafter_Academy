@@ -1,11 +1,11 @@
 # Savegame-Schema
 
-## Version 7
+## Version 8
 
 The persisted save is a UTF-8 JSON envelope containing `formatVersion`, a
 32-bit FNV-1a `checksum`, and the complete state in `payload`. The checksum is
 for accidental-corruption detection, not cryptographic authenticity. Timestamps
-inside the payload are ISO-8601 UTC strings. The current schema version is `7`;
+inside the payload are ISO-8601 UTC strings. The current schema version is `8`;
 unsupported future versions are rejected rather than silently rewritten.
 
 | Field | Type | Purpose |
@@ -38,7 +38,7 @@ single active boost factor. A boost is serialized with `factor`,
 exclusive. Catch-up uses the saved time settings and clears the active boost
 when its end is reached, while preserving the permanent factor.
 
-Settings, player, wallet, unlock, room, time, equipment, room environment and plant sections are represented in memory by immutable `GameSettings`, `PlayerState`, `Wallet` (coin balance and typed ledger), `UnlockState`, `RoomState`, `TimeState`, `EquipmentSetup`, `RoomEnvironment` and `PlantState` models. Each model validates its known fields, offers `copyWith`, and preserves unrecognized optional JSON fields for forward compatibility. `PlantState.substrateType` is either `light` or `preFertilized`; `slotIndex` is null only for manually constructed records or legacy overflow records beyond the three room slots. Flexible inventory, harvest, journal, progress, RNG and simulation records remain deeply immutable JSON-compatible values until their owning feature tasks define their schemas. Known fields with invalid types, invalid timestamps, invalid balances, invalid ledger entries, unsupported languages or an invalid RNG state fail with `FormatException`. Ledger entries persist `atUtc`, direction, reason, positive amount and balance after the transaction. The first ledger entry may follow the initial 500-coin balance; thereafter each new entry records its resulting balance. Unknown entry metadata is retained.
+Settings, player, wallet, unlock, room, time, equipment, room environment and plant sections are represented in memory by immutable `GameSettings`, `PlayerState`, `Wallet` (coin balance and typed ledger), `UnlockState`, `RoomState`, `TimeState`, `EquipmentSetup`, `RoomEnvironment` and `PlantState` models. Each model validates its known fields, offers `copyWith`, and preserves unrecognized optional JSON fields for forward compatibility. `PlantState.substrateType` is either `light` or `preFertilized`; `slotIndex` is null only for manually constructed records or legacy overflow records beyond the three room slots. Inventory entries use `itemId`, positive `quantity` and optional non-negative measured `remainingUnits`. Harvest, journal, progress, RNG and simulation records remain deeply immutable JSON-compatible values until their owning feature tasks define their schemas. Known fields with invalid types, invalid timestamps, invalid balances, invalid ledger entries, unsupported languages or an invalid RNG state fail with `FormatException`. Ledger entries persist `atUtc`, direction, reason, positive amount and balance after the transaction. The first ledger entry may follow the initial 500-coin balance; thereafter each new entry records its resulting balance. Unknown entry metadata is retained.
 
 ## File envelope
 
@@ -62,6 +62,7 @@ validates it before saving.
 - **v4 → v5:** Adds `substrateType` to each plant record. Existing saves default to `light`; new plants may persist `preFertilized`. Unknown plant fields remain preserved.
 - **v5 → v6:** Adds `slotIndex` and `careStats.stageStartedAtSeconds` to each plant record. The first three legacy plants receive their stable list index as their slot; any excess legacy records remain unassigned (null) instead of receiving an invalid slot. All migrated plants use their saved age as the start of the current phase; new plants persist the explicitly selected slot and start the first phase at zero.
 - **v6 → v7:** Adds `wallet.ledger: []` to legacy wallets without changing their coin balance. Existing unknown wallet fields are preserved; the initial starting balance is not represented as an income transaction.
+- **v7 → v8:** Preserves existing inventory records and defines the inventory entry contract for new purchases.
 - Frozen v1, v2, v3, v4, v5 and v6 examples are stored in `test/fixtures/save/` and covered by migration tests.
 
 ## Immutability

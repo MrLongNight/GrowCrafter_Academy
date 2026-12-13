@@ -6,7 +6,7 @@ import 'package:growcrafter_academy/core/config/plant_config.dart';
 /// fields are retained so newer optional metadata can survive older readers.
 abstract final class SaveMigrator {
   /// Latest supported game-state schema version.
-  static const int currentVersion = 7;
+  static const int currentVersion = 8;
 
   /// Applies migrations until [currentVersion] is reached.
   static Map<String, Object?> migrate(Map<String, Object?> source) {
@@ -285,5 +285,17 @@ Map<String, Object?> _migrateV6ToV7(Map<String, Object?> source) {
   wallet.putIfAbsent('ledger', () => <Object?>[]);
   result['wallet'] = wallet;
   result['schemaVersion'] = 7;
+  return result;
+}
+
+Map<String, Object?> _migrateV7ToV8(Map<String, Object?> source) {
+  final result = Map<String, Object?>.from(source);
+  final inventory = source['inventory'];
+  if (inventory is! List) {
+    throw const FormatException('Invalid inventory array in schema v7 save.');
+  }
+  // Preserve all legacy records; v8 defines the itemId/quantity contract.
+  result['inventory'] = List<Object?>.from(inventory);
+  result['schemaVersion'] = 8;
   return result;
 }
