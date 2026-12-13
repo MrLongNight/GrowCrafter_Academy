@@ -26,6 +26,10 @@ abstract final class AcademyTheme {
     return ThemeData(
       colorScheme: scheme,
       scaffoldBackgroundColor: const Color(0xFFF7F3EB),
+      focusColor: accentBlue.withValues(alpha: 0.18),
+      hoverColor: darkGreen.withValues(alpha: 0.08),
+      splashColor: accentOrange.withValues(alpha: 0.18),
+      highlightColor: darkGreen.withValues(alpha: 0.05),
       appBarTheme: AppBarTheme(
         backgroundColor: scheme.surface,
         foregroundColor: scheme.onSurface,
