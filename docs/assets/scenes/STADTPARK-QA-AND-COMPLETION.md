@@ -1,3 +1,5 @@
+> ARCHIVIERT – abgelöst durch docs/assets/ASSET_SPEC.md und game_assets/README.md
+
 # Stadtpark – Szenenabschluss / QA-Arbeitsblatt
 
 Stand: 12.12.2026  

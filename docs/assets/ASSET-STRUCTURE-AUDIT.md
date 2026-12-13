@@ -1,3 +1,5 @@
+> ARCHIVIERT – abgelöst durch docs/assets/ASSET_SPEC.md und game_assets/README.md
+
 # Asset-Struktur-Audit
 
 Stand: 10.12.2026  

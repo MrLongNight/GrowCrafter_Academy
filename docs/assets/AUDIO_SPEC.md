@@ -1,0 +1,80 @@
+# AUDIO_SPEC.md – Modulare Audio-Architektur, Bestand & Import-Matrix
+
+**Stand:** 13.12.2026 · **Konsolidiert:** `assets/audio/README.md`, `AUDIO-ASSET-MATRIX.md` und `AUDIO-IMPORT-BACKLOG.md` in das einheitliche `game_assets/`-Suffix-Schema (`_NEW` / `_QA` / `_FAIL` / `_OK`).
+
+---
+
+## 1. Grundprinzipien & Format
+
+- **Modulares, eventgetriebenes Audio:** Da Szenen über dynamische Overlays und spielergesteuerte Geräte funktionieren, gibt es **keine** lauten, durchgehenden „Stadt-/Park-Lärmteppiche“. Die Grundszene wirkt bewusst ruhig.
+- **Sprache = 100 % TTS-only:** Keine Sprach-Samples, kein Stimmengewirr, keine Voiceover-Packs importieren.
+- **Musik strikt getrennt:** Hintergrundmusik (Deep House / Dub Techno / Slow House, 95–110 BPM, 3–5 Min. Loop, prozedural via `tools/audio/generate_growcrafter_music.py`) liegt separat in `game_game_assets/audio/music/` und ist unabhängig von SFX/Ambience abschaltbar.
+- **Laufzeitformat:** `.ogg` (Vorbis, 44.1 kHz; Mono für SFX/Events/Geräte, Stereo für Musik).
+- **Ablage & Suffix-Workflow (identisch zu Bildern):**
+  - Rohdatei: `<name>__<loop|oneshot>_NEW.<wav|mp3|ogg|m4a|flac>`
+  - Verarbeitet (direkt im selben Ordner): `<name>_<loop|oneshot>_<QA|FAIL|OK>.ogg`
+  - Lizenz- & Quellennachweis (CC0 bevorzugt, Creator, URL, SHA-256) in `docs/licenses.md` bzw. `assets_meta.json`.
+
+---
+
+## 2. Vier modulare Wiedergabeklassen
+
+1. **Quiet Ambience Beds (`_loop`):** Sehr leise Raum- oder Außenluft (z. B. Wohnungs-Roomtone, zarter Wind). Darf den Mix nie dominieren (-24 LUFS Zielpegel).
+2. **Ambient Event One-Shots (`_oneshot`):** Kurze, unabhängige Einzelgeräusche aus Szenen-/Tageszeit-/Wetter-Pools (einzelnes Auto, Vogelruf, Hundebellen, Fahrradklingel) mit großzügigen zufälligen Pausen, Cooldowns und No-Repeat-Regel.
+3. **Kontextuelle Gameplay- & Comedy-One-Shots (`_oneshot`):** Nur durch explizite Spielbedingungen getriggert (Zelt-Reißverschluss, Gießen, Schere, Hupe *nur* bei Verkehrskonflikt, Laden-Türglocke, Kasse, Easter-Egg-Gags). Haben immer Vorrang vor zufälliger Ambience (Ducking).
+4. **Stateful Device Beds (`_loop`):** Eigene Klangfarbe je Gerätefamilie (**Clip-Umluftventilator** vs. **Rohr-Abluftventilator** – niemals derselbe Sound!) und eigene Aufnahmen je Stufe (`off→start`, `low`, `medium`, `high`, `stop`), synchron zur Rotor-Animation mit sauberem Crossfade.
+
+---
+
+## 3. Vorhandener Startbestand im Repo (zu prüfen → `_OK`)
+
+Bereits im Repo vorhanden (alle CC0-Kandidaten, noch ohne finale Hör-/Mix-Freigabe):
+- **10 Basis-SFX (`game_assets/audio/sfx/`):** 6× UI (`click`, `confirm`, `cancel`, `error`, `popup`, `menu_open`), 1× `level_up`, 1× `lever_pull`, 2× Wasser (`water_pour` 12,5 s → muss auf kurze Segmente getrimmt werden!, `water_splash` 4,8 s).
+- **30 Kenney CC0-SFX (`game_assets/audio/sfx/`):** 5× Beton-Schritte, 5× Holz-Schritte, 5× Gras-Schritte, 5× leichtes Glas, 3× schweres Glas, 4× Türschließer, 3× Soft-Fall-Akzente (lokaler SHA-256-Abgleich + Hörprobe noch offen).
+- **5 prozedurale Musik-OGGs (`game_assets/audio/music/`):** Eigene Generierung (Hör-/Loop-Abnahme offen). *(Die 2 Incompetech-MP3s unter `music/candidates/` sind nur Vergleichskandidaten mit CC BY 4.0 und bleiben außerhalb des Builds.)*
+- **0 freigegebene `scene-audio`-Beds / Geräte-Loops.**
+
+---
+
+## 4. Fehlende Audio-Assets (Priorisierte Produktions-Matrix)
+
+### P0 – Kern-Interaktion (Zuerst beschaffen/verarbeiten)
+
+| Gruppe | Ablage unter `game_assets/` | Benötigte Einzeldateien / Varianten | Trigger |
+| --- | --- | --- | --- |
+| **Zelt-Reißverschluss** | `audio/sfx/` | `tent_zipper_open_short/long`, `close_short/long` (je 2–3 Takes) | Zelt öffnen/schließen |
+| **Zelt-Stoff & Klett** | `audio/sfx/` | `tent_fabric_rustle`, `tent_velcro_peel/attach` | Zeltklappe bewegen |
+| **Clip-Umluftventilator** | `audio/equipment/` | Eigene Klangfarbe: `start`, `low`, `mid`, `high`, `stop` + Speed-Übergang | Lüfterstufe & Rotor-Loop |
+| **Rohr-Abluftventilator** | `audio/equipment/` | Tieferer Motor/Luftstrom: `start`, `low`, `mid`, `high`, `stop` | Abluft-Zustand |
+| **Grow-Controller** | `audio/equipment/` | Taster-Klick, Drehregler-Rasten, Bestätigungs-/Warn-Piep, Relais | Controller & Alarme |
+| **Gießen (getrimmt)** | `audio/sfx/` | Kurzer Start, Gieß-Segmente, Stopp, Wasser in Erde, Tropfen | Gieß-Aktion |
+| **Schritte (ergänzen)** | `audio/sfx/` | Vorhandene 15 Kenney-Takes prüfen + ggf. Fliesen/Kies ergänzen | Laufzyklus je Untergrund |
+
+### P1 – Atmosphäre, Gärtnern & Szenen-Pools
+
+| Gruppe | Ablage unter `game_assets/` | Benötigte Einzeldateien / Varianten | Trigger |
+| --- | --- | --- | --- |
+| **Pflanzenpflege & Ernte** | `audio/sfx/` | Sprühflasche, Erde schütten/Topf abstellen, Flaschendeckel/Dünger, Schere-Schnipp (mehrere), Glas-Deckel | Pflege- & Ernte-Aktionen |
+| **Türen & Growshop** | `scenes/growshop/audio/` | Laden-Türglocke, Kassen-Klingel/Schublade, ruhiges Laden-Roomtone, Flaschen-/Tütenrascheln | Shop-Eintritt & Kauf |
+| **Wohnung & Growroom** | `scenes/wohnzimmer/audio/` | Sehr leises Roomtone (Tag/Nacht), Möbelknarren, Lichtschalter/Zeitschaltuhr, leise Regentropfen | Home-Szene & Wetter |
+| **Straße & Park** | `scenes/stadt_strasse_01/audio/` & `scenes/stadtpark/audio/` | Sehr leise Luft/Blätter-Beds + separate One-Shots (einzelnes Auto, Vogelruf, Flügelschlag, Fahrradklingel, einzelnes Bellen; Hupe nur kontextuell!) | Randomizer mit Cooldown |
+
+---
+
+## 5. Low-Animation Comedy- & Easter-Egg-Shortlist (Bild + Audio gekoppelt)
+
+Jeder Gag nutzt maximal 1–2 einfache Overlays + kurze One-Shots (mit Cooldown & optionalem `once_per_day`-Flag; Sprache ggf. separat via TTS):
+
+| Event-ID | Visuelle Mini-Umsetzung | Audio-Layer (`_oneshot`) |
+| --- | --- | --- |
+| `COMEDY_SHOP_DOOR_BELL` | Vorhandene Tür / Shop-Eintritt | Türbewegung + Laden-Glöckchen |
+| `COMEDY_CASH_REGISTER` | Theken-Interaktion | Kassenschublade + Klingel |
+| `COMEDY_BIRD_FLYBY` | 4-Frame Vogel-Loop über Szene | Flügelschlag + 1–2 Piepser |
+| `COMEDY_PIGEON_SCATTER` | 2–3 Vogel-Sprites starten hoch | Kollektives Flügelrauschen |
+| `COMEDY_BALL_WINDOW` | Ball-Sprite + 1 Fensterriss-Overlay | Tritt + Glas-Impact (Kenney vorhanden!) + Ball-Abprall |
+| `COMEDY_DOG_POO_STEP` | Kurzer Schritt-Stopp + Schuh-Anheben | Feuchtes Schmatzen + Klebe-Geräusch |
+| `COMEDY_TRASH_BIN_CLANG` | Deckel rotiert 1× per Code | Hohles Metall-Klong + kurzes Klappern |
+| `COMEDY_SWING_SQUEAK` | Schaukel schwingt leicht per Code | Kurzes Ketten-Quietschen |
+| `COMEDY_SKATEBOARD_PASS` | 1 Skater-Sprite gleitet vorbei (`l0`) | Rollen + 1 Pflasterstein-Klack |
+| `COMEDY_SLIP_RECOVER` | 2-Frame Rutsch-Pose | Schuh-Quietsch + Soft-Fall (Kenney vorhanden!) |
+| `COMEDY_DOG_BARK_STARTLE` | Hund-Sprite + kleiner Code-Hopser | Einzelnes Bellen + Halsband-Klimpern |

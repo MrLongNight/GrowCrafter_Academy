@@ -1,3 +1,5 @@
+> ARCHIVIERT – abgelöst durch docs/assets/ASSET_SPEC.md und game_assets/README.md
+
 # Pflanzen-Assets: verbindliche Ordner- und Namenskonvention
 
 Stand: 09.12.2026. Diese Konvention gilt für alle neuen Pflanzen-, Stecklings-, Gefäß- und Erntegrafiken.

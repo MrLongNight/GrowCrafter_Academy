@@ -1,3 +1,5 @@
+> ARCHIVIERT – abgelöst durch docs/assets/ASSET_SPEC.md und game_assets/README.md
+
 # Szenen- und Ambient-Asset-Inventar – 10.12.2026
 
 Status: **42 generierte Konzept-PNGs; 38 Szenen-Assets sind in `main` importiert und im zentralen Manifest registriert, 4 zusätzliche Sprite-Sheets bleiben Konzeptquellen.** Alle Einträge sind `draft`; kein Bild ist als Runtime-Asset freigegeben. Szenenhintergründe bleiben opak. Overlays wurden per randverbundenem Magenta-Key in Alpha-PNGs umgewandelt; visuelle Freigabe bleibt offen.

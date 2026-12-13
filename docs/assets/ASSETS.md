@@ -1,3 +1,5 @@
+> ARCHIVIERT – abgelöst durch docs/assets/ASSET_SPEC.md und game_assets/README.md
+
 # ASSETS.md – Assets, Generierung mit ChatGPT, Qualitätssicherung
 
 Stand 10.12.2026 · Ziel: konsistenter 2D-Comic-Stil, keine Highend-Grafik, Fehler in Bildern minimieren, Ergebnisse reproduzierbar.

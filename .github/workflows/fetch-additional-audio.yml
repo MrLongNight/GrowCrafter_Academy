@@ -2,11 +2,6 @@ name: Fetch additional CC0 audio sources
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/fetch-additional-audio.yml"
-
 permissions:
   contents: write
 
@@ -82,7 +77,7 @@ jobs:
           set -euo pipefail
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg
-          out=assets/audio/candidates
+          out=old_assets/audio/candidates
           mkdir -p "$out/kenney-interface" "$out/kenney-jingles" "$out/opengameart-water" "$out/opengameart-levelup"
           cp candidates/kenney/kenney_interfacesounds/License.txt "$out/kenney-interface/LICENSE.txt"
           cp candidates/kenney/kenney_musicjingles/License.txt "$out/kenney-jingles/LICENSE.txt"
@@ -163,7 +158,7 @@ jobs:
           - Secrets of the Schoolyard — 100 BPM, 2:58, synths/percussion, dark/mysterious
           Required attribution text is in incompetech/ATTRIBUTION.txt. These are comparison candidates, not approved background music.
 
-          All candidates require listening, volume matching and style review before runtime use. The water pack contains splashes and loops, not a realistic watering-can pour. No candidate has been promoted into assets/audio/sfx/.
+          All candidates require listening, volume matching and style review before runtime use. The water pack contains splashes and loops, not a realistic watering-can pour. No candidate has been promoted into game_assets/audio/sfx/.
           EOF
           find "$out" -type f -printf '%p %s bytes\\n'
       - name: Commit candidate shortlist to main
@@ -172,7 +167,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/audio/candidates/
+          git add old_assets/audio/candidates/
           if git diff --cached --quiet; then
             echo "No candidate changes."
             exit 0

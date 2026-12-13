@@ -9,7 +9,6 @@ on:
       - "tools/audio/generate_growcrafter_music_variants.py"
       - "tools/audio/music_arrangement.py"
       - "tools/audio/test_music_arrangement.py"
-      - ".github/workflows/build-original-music.yml"
 
 permissions:
   contents: write
@@ -36,18 +35,18 @@ jobs:
             sudo apt-get install -y -qq ffmpeg
           fi
           python tools/audio/generate_growcrafter_music.py
-          mkdir -p assets/audio/music
+          mkdir -p game_assets/audio/music
           ffmpeg -hide_banner -loglevel error -y \
             -i growcrafter_deep_dub_loop.wav \
             -af loudnorm=I=-18:TP=-1.5:LRA=11 -ar 44100 \
             -c:a libvorbis -q:a 6 \
-            assets/audio/music/growcrafter_deep_dub_loop.ogg
-          duration="$(ffprobe -v error -show_entries format=duration -of csv=p=0 assets/audio/music/growcrafter_deep_dub_loop.ogg)"
+            game_assets/audio/music/growcrafter_deep_dub_loop__loop_NEW.ogg
+          duration="$(ffprobe -v error -show_entries format=duration -of csv=p=0 game_assets/audio/music/growcrafter_deep_dub_loop__loop_NEW.ogg)"
           python -c "import sys; sys.path.insert(0, 'tools/audio'); from music_arrangement import profile_duration; d=float('$duration'); e=profile_duration('deep_dub_loop'); assert abs(d-e) <= 0.15, (d,e)"
-          stream="$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate,channels -of csv=p=0 assets/audio/music/growcrafter_deep_dub_loop.ogg)"
+          stream="$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate,channels -of csv=p=0 game_assets/audio/music/growcrafter_deep_dub_loop__loop_NEW.ogg)"
           test "$stream" = "vorbis,44100,2"
-          test "$(stat -c%s assets/audio/music/growcrafter_deep_dub_loop.ogg)" -lt 20000000
-          file assets/audio/music/growcrafter_deep_dub_loop.ogg
+          test "$(stat -c%s game_assets/audio/music/growcrafter_deep_dub_loop__loop_NEW.ogg)" -lt 20000000
+          file game_assets/audio/music/growcrafter_deep_dub_loop__loop_NEW.ogg
           rm growcrafter_deep_dub_loop.wav
       - name: Test full-song arrangement structure
         run: python -m unittest discover -s tools/audio -p "test_*.py" -v
@@ -56,33 +55,33 @@ jobs:
         run: |
           set -euo pipefail
           python tools/audio/generate_growcrafter_music_variants.py
-          mkdir -p assets/audio/music/variants
+          mkdir -p game_assets/audio/music
           for name in night_shift glass_garden soft_circuit blue_hour; do
             ffmpeg -hide_banner -loglevel error -y \
               -i "growcrafter_${name}.wav" \
               -af loudnorm=I=-18:TP=-1.5:LRA=11 -ar 44100 \
               -c:a libvorbis -q:a 6 \
-              "assets/audio/music/variants/growcrafter_${name}.ogg"
-            duration="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "assets/audio/music/variants/growcrafter_${name}.ogg")"
+              "game_assets/audio/music/growcrafter_${name}__loop_NEW.ogg"
+            duration="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "game_assets/audio/music/growcrafter_${name}__loop_NEW.ogg")"
             python -c "import sys; sys.path.insert(0, 'tools/audio'); from music_arrangement import profile_duration; d=float('$duration'); e=profile_duration('$name'); assert abs(d-e) <= 0.15, (d,e)"
-            stream="$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate,channels -of csv=p=0 "assets/audio/music/variants/growcrafter_${name}.ogg")"
+            stream="$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate,channels -of csv=p=0 "game_assets/audio/music/growcrafter_${name}__loop_NEW.ogg")"
             test "$stream" = "vorbis,44100,2"
-            test "$(stat -c%s "assets/audio/music/variants/growcrafter_${name}.ogg")" -lt 20000000
-            sha256sum "assets/audio/music/variants/growcrafter_${name}.ogg"
+            test "$(stat -c%s "game_assets/audio/music/growcrafter_${name}__loop_NEW.ogg")" -lt 20000000
+            sha256sum "game_assets/audio/music/growcrafter_${name}__loop_NEW.ogg"
             rm "growcrafter_${name}.wav"
           done
-      - name: Commit generated runtime music
+      - name: Commit generated music source sheets for the unified pipeline
         shell: bash
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/audio/music/growcrafter_deep_dub_loop.ogg assets/audio/music/variants/
+          git add game_assets/audio/music/*__loop_NEW.ogg
           if git diff --cached --quiet; then
-            echo "No music changes to commit."
+            echo "No music source changes to commit."
             exit 0
           fi
-          git commit -m "Add original procedural dub-house game music"
+          git commit -m "Generate original procedural dub-house music source assets"
           for attempt in 1 2 3 4 5; do
             git fetch origin main
             git rebase origin/main

@@ -1,0 +1,232 @@
+#!/usr/bin/env python3
+"""Normalize *_NEW image sheets into QA WebP assets. Inputs are never modified."""
+from __future__ import annotations
+import argparse, hashlib, json, re, statistics
+from collections import deque
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageOps
+
+EXTS = {".png", ".jpg", ".jpeg", ".webp"}
+SIZES = {"xs": (120, 90), "s": (260, 180), "m": (420, 320), "l": (360, 520), "xl": (550, 720)}
+PATTERN = re.compile(r"^(?P<name>[a-z0-9][a-z0-9_]*)__"
+    r"(?P<mode>full|fulltrans|crop|trans|grid[1-9]\d*x[1-9]\d*|loop[1-9]\d*x[1-9]\d*)__"
+    r"(?P<size>raw|xs|s|m|l|xl)_NEW\.(?:png|jpe?g|webp)$", re.I)
+
+def parse_source_name(path):
+    m = PATTERN.fullmatch(Path(path).name)
+    if not m: raise ValueError(f"Invalid source name: {Path(path).name}")
+    d = m.groupdict()
+    d["name"], d["mode"], d["size"] = d["name"].lower(), d["mode"].lower(), d["size"].lower()
+    g = re.fullmatch(r"(grid|loop)(\d+)x(\d+)", d["mode"])
+    d["cols"], d["rows"] = (int(g.group(2)), int(g.group(3))) if g else (1, 1)
+    if d["cols"] * d["rows"] > 64: raise ValueError("Grid/loop limit is 64 cells")
+    return d
+
+def _corner_colour(im):
+    rgb = im.convert("RGB"); w,h = rgb.size; corners=[]
+    for x,y in ((0,0),(w-1,0),(0,h-1),(w-1,h-1)):
+        patch=rgb.crop((max(0,x-3),max(0,y-3),min(w,x+4),min(h,y+4)))
+        corners.append(tuple(int(statistics.median(c)) for c in zip(*patch.getdata())))
+    spread=max(sum((a-b)**2 for a,b in zip(left,right))**.5 for left in corners for right in corners)
+    if spread>85: return None
+    return tuple(int(statistics.median(c)) for c in zip(*corners))
+
+def remove_key(image):
+    rgba=image.convert("RGBA")
+    if rgba.getchannel("A").getextrema()[0]<255: return rgba
+    key=_corner_colour(rgba)
+    if key is None: return rgba
+    w,h=rgba.size; pix=rgba.load(); total=max(1,sum(key)); kr=tuple(c/total for c in key)
+    def match(x,y):
+        r,g,b,_=pix[x,y]; s=max(1,r+g+b); ratios=(r/s,g/s,b/s)
+        ratio_delta=sum(abs(a-b) for a,b in zip(ratios,kr))
+        distance=sum((a-b)**2 for a,b in zip((r,g,b),key))**.5
+        return ratio_delta<=.24 and distance<=105
+    seen=bytearray(w*h); queue=deque()
+    for x in range(w):
+        if match(x,0): queue.append((x,0))
+        if match(x,h-1): queue.append((x,h-1))
+    for y in range(h):
+        if match(0,y): queue.append((0,y))
+        if match(w-1,y): queue.append((w-1,y))
+    removed=[]
+    while queue:
+        x,y=queue.popleft(); index=y*w+x
+        if seen[index]: continue
+        seen[index]=1
+        if not match(x,y): continue
+        removed.append((x,y))
+        for nx,ny in ((x-1,y),(x+1,y),(x,y-1),(x,y+1)):
+            if 0<=nx<w and 0<=ny<h and not seen[ny*w+nx]: queue.append((nx,ny))
+    for x,y in removed:
+        r,g,b,_=pix[x,y]; pix[x,y]=(r,g,b,0)
+    fringe=set()
+    for x,y in removed:
+        for nx,ny in ((x-1,y),(x+1,y),(x,y-1),(x,y+1)):
+            if 0<=nx<w and 0<=ny<h and pix[nx,ny][3]>0: fringe.add((nx,ny))
+    for x,y in fringe:
+        r,g,b,a=pix[x,y]; luminance=.299*r+.587*g+.114*b
+        pix[x,y]=(int(.84*r+.16*luminance),int(.84*g+.16*luminance),int(.84*b+.16*luminance),a)
+    return rgba
+
+def _source_edge_cut(image):
+    rgba=image.convert("RGBA"); w,h=rgba.size
+    border=(list(rgba.crop((0,0,w,1)).getchannel("A").getdata())
+        +list(rgba.crop((0,h-1,w,h)).getchannel("A").getdata())
+        +list(rgba.crop((0,0,1,h)).getchannel("A").getdata())
+        +list(rgba.crop((w-1,0,w,h)).getchannel("A").getdata()))
+    return bool(border) and sum(alpha>8 for alpha in border)/len(border)>.20
+
+def trim_alpha(image, padding=4):
+    rgba=image.convert("RGBA"); box=rgba.getchannel("A").getbbox()
+    if not box: return Image.new("RGBA",(1,1),(0,0,0,0)),(0,0,0,0)
+    l,t,r,b=box; crop=(max(0,l-padding),max(0,t-padding),min(rgba.width,r+padding),min(rgba.height,b+padding))
+    return rgba.crop(crop),box
+
+def contain(image,target):
+    canvas=Image.new("RGBA",target,(0,0,0,0))
+    fit=ImageOps.contain(image.convert("RGBA"),target,method=Image.Resampling.LANCZOS)
+    canvas.alpha_composite(fit,((target[0]-fit.width)//2,(target[1]-fit.height)//2))
+    return canvas
+
+def cover(image,target=(1920,1080)):
+    return ImageOps.fit(image.convert("RGB"),target,method=Image.Resampling.LANCZOS,centering=(.5,.5))
+
+def slice_grid(image,cols,rows):
+    if cols<1 or rows<1 or cols*rows>64: raise ValueError("Invalid grid dimensions")
+    w,h=image.size
+    return [image.crop((round(c*w/cols),round(r*h/rows),round((c+1)*w/cols),round((r+1)*h/rows)))
+            for r in range(rows) for c in range(cols)]
+
+def _border_key_ratio(im):
+    w,h=im.size
+    px=(list(im.crop((0,0,w,1)).getdata())+list(im.crop((0,h-1,w,h)).getdata())
+        +list(im.crop((0,0,1,h)).getdata())+list(im.crop((w-1,0,w,h)).getdata()))
+    visible=[p for p in px if p[3]>8]
+    if not visible: return 0
+    return sum(1 for r,g,b,a in visible if r>115 and b>75 and g<min(r,b)*.58)/len(visible)
+
+def qa_fail(image,check_cell_edges=False):
+    im=image.convert("RGBA"); total=max(1,im.width*im.height)
+    visible=sum(a>8 for a in im.getchannel("A").getdata())
+    if visible/total < .01: return "leere Zelle: weniger als 1 % sichtbare Pixel"
+    if _border_key_ratio(im) > .005: return "Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel"
+    if check_cell_edges:
+        return "Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)"
+    w,h=im.size; bottom=list(im.crop((0,int(h*.82),w,h)).getdata())
+    shadows=sum(1 for r,g,b,a in bottom if 16<a<235 and max(r,g,b)<125 and max(r,g,b)-min(r,g,b)<28)
+    if bottom and shadows/len(bottom)>.015:
+        return "Verdacht auf eingebackenen grauen/schwarzen Außenschatten am unteren Rand"
+    return None
+
+def _encode(image,path,size_class):
+    alpha=image.convert("RGBA") if image.mode in ("RGBA","LA") else None
+    if alpha is not None: image=alpha
+    else: image=image.convert("RGB")
+    image.save(path,format="WEBP",quality=90,method=6,lossless=(size_class=="xs"),exact=True)
+
+def _plan(source,info):
+    name,mode,size=info["name"],info["mode"],info["size"]
+    raw=Image.open(source).convert("RGBA")
+    if mode=="full": return [(cover(raw),f"{name}_full","center",(0,0),False)]
+    if mode=="fulltrans":
+        keyed=remove_key(raw)
+        return [(ImageOps.fit(keyed,(1920,1080),method=Image.Resampling.LANCZOS,centering=(.5,.5)),
+                 f"{name}_fulltrans","center",(0,0),False)]
+    if mode=="crop":
+        keyed=remove_key(raw); trimmed,box=trim_alpha(keyed,2); l,t,r,b=box
+        offset=(round((l+r)/2*1920/raw.width-960),round((t+b)/2*1080/raw.height-540))
+        return [(trimmed,f"{name}_crop","center",offset,False)]
+    cells=slice_grid(raw,info["cols"],info["rows"]) if mode in ("grid","loop") else [raw]
+    frames=[trim_alpha(remove_key(c),4)[0] for c in cells]; target=SIZES.get(size)
+    if mode=="trans":
+        return [(contain(frames[0],target) if target else frames[0],f"{name}_trans","center",(0,0),False)]
+    if mode=="grid":
+        edge_cuts=[_source_edge_cut(remove_key(cell)) for cell in cells]
+        return [(contain(frame,target) if target else frame,f"{name}_{i:02d}_trans","center",(0,0),edge_cuts[i-1])
+                for i,frame in enumerate(frames,1)]
+    edge_cuts=[_source_edge_cut(remove_key(cell)) for cell in cells]
+    maxw=max(f.width for f in frames); maxh=max(f.height for f in frames); result=[]
+    for frame in frames:
+        canvas=Image.new("RGBA",(maxw,maxh),(0,0,0,0))
+        canvas.alpha_composite(frame,((maxw-frame.width)//2,maxh-frame.height))
+        result.append(contain(canvas,target) if target else canvas)
+    return [(f,f"{name}_trans_f{i:02d}","bottom_center",(0,0),edge_cuts[i-1]) for i,f in enumerate(result,1)]
+
+def _has_processed(folder,name):
+    return any(p.is_file() and p.suffix.lower()==".webp" and p.name.startswith(name+"_")
+               and re.search(r"_(QA|OK|FAIL)\.webp$",p.name,re.I) for p in folder.iterdir())
+
+def _save(image,source,stem,size,anchor,offset,frames,edges):
+    reason=qa_fail(image,edges); status="FAIL" if reason else "QA"
+    out=source.parent/f"{stem}_{status}.webp"; _encode(image,out,size)
+    return out,{"file":out.name,"w":image.width,"h":image.height,"anchor":anchor,
+                "offset_x":offset[0],"offset_y":offset[1],"frames":frames,
+                "sha256":hashlib.sha256(out.read_bytes()).hexdigest(),"status":status,"reason":reason}
+
+def _contact(folder,root,outputs,qa_dir):
+    if not outputs:return
+    tw,th,label,cols=200,150,24,4; rows=(len(outputs)+cols-1)//cols
+    board=Image.new("RGB",(tw*cols,(th+label)*rows),(225,225,225)); draw=ImageDraw.Draw(board)
+    for y in range(0,board.height,16):
+        for x in range(0,board.width,16):
+            if (x//16+y//16)%2: draw.rectangle((x,y,x+15,y+15),fill=(192,192,192))
+    for i,path in enumerate(outputs):
+        im=Image.open(path).convert("RGBA"); im.thumbnail((tw-8,th-8),Image.Resampling.LANCZOS)
+        x=i%cols*tw+(tw-im.width)//2; y=i//cols*(th+label)+(th-im.height)//2
+        board.paste(im,(x,y),im); draw.text((i%cols*tw+3,i//cols*(th+label)+th+3),path.name[:28],fill=(20,20,20))
+    dest=qa_dir/folder.relative_to(root); dest.mkdir(parents=True,exist_ok=True)
+    board.save(dest/"contact_sheet.png",format="PNG",optimize=True)
+
+def process_file(source,root,qa_dir):
+    info=parse_source_name(source); plan=_plan(source,info); outputs=[]; records=[]; failures=[]
+    for image,stem,anchor,offset,edges in plan:
+        out,record=_save(image,source,stem,info["size"],anchor,offset,len(plan),edges)
+        outputs.append(out); records.append(record)
+        if record["reason"]: failures.append(f"{record['file']}: {record['reason']}")
+    return outputs,records,failures
+
+def process_root(root="game_assets",qa_dir="build/asset-qa",only=None,force=False):
+    root=Path(root).resolve(); qa_dir=Path(qa_dir).resolve()
+    if not root.is_dir(): raise FileNotFoundError(f"Asset root not found: {root}")
+    processed=0
+    folders=sorted({p.parent for p in root.rglob("*") if p.is_file()})
+    for folder in folders:
+        rel=folder.relative_to(root)
+        if rel.parts and rel.parts[0]=="style_anchors": continue
+        sources=sorted(p for p in folder.iterdir() if p.is_file() and p.suffix.lower() in EXTS
+                       and p.stem.endswith("_NEW"))
+        if not sources: continue
+        report=["# Asset QA Report","",f"Source folder: {rel.as_posix() or '.'}",""]
+        meta_path=folder/"assets_meta.json"
+        try: meta=json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {"assets":[]}
+        except (OSError,json.JSONDecodeError): meta={"assets":[]}
+        meta.setdefault("assets",[]); folder_outputs=[]
+        for source in sources:
+            try: info=parse_source_name(source)
+            except ValueError as exc:
+                report.append(f"- FAIL {source.name}: {exc}"); continue
+            if only and info["name"] not in only and source.stem not in only and source.relative_to(root).as_posix() not in only:
+                continue
+            if not force and _has_processed(folder,info["name"]):
+                report.append(f"- SKIP {source.name}: processed sibling already exists"); continue
+            try:
+                outs,records,failures=process_file(source,root,qa_dir)
+                names={r["file"] for r in records}; meta["assets"]=[a for a in meta["assets"] if a.get("file") not in names]
+                meta["assets"].extend(records); folder_outputs.extend(outs); processed+=1
+                report.append(f"- {'FAIL' if failures else 'QA'} {source.name}: {len(records)} output(s)")
+                report.extend(f"  - {f}" for f in failures)
+            except Exception as exc:
+                report.append(f"- FAIL {source.name}: {type(exc).__name__}: {exc}")
+        if folder_outputs:
+            meta_path.write_text(json.dumps(meta,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+            _contact(folder,root,folder_outputs,qa_dir)
+        if len(report)>4: (folder/"QA_REPORT.md").write_text("\n".join(report)+"\n",encoding="utf-8")
+    return processed
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--root",default="game_assets"); p.add_argument("--qa-dir",default="build/asset-qa")
+    p.add_argument("--only",action="append",default=[]); p.add_argument("--force",action="store_true")
+    a=p.parse_args(); process_root(a.root,a.qa_dir,set(a.only),a.force)
+if __name__=="__main__": main()

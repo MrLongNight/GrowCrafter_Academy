@@ -1,67 +1,104 @@
-# Game Assets – neue, einheitliche Ablage
+# Game Assets – Einheitliche Arbeits- & Ablagekonvention
 
-Diese Struktur ist der neue, saubere Zielbereich für Spielgrafiken. Alle Dateien einer Szene liegen gemeinsam im jeweiligen Szenenordner – unabhängig davon, ob es ein unverändertes Quellbild, ein bearbeitetes Bild oder eine Animationssequenz ist. Es gibt keine getrennten Ordner für Quellen, Exporte oder QA-Stufen.
+`game_assets/` ist die **einzige Arbeits- und QA-Zone** für alle Grafik- und Audio-Assets von *GrowCrafter Academy*.
+`assets/` ist ausschließlich der **Flutter-Runtime-Ordner** und wird erst aus freigegebenen `*_OK.webp`- und `*_OK.ogg`-Dateien befüllt.
 
-## Status-Präfixe (verbindlich)
+---
 
-Jeder Asset-Dateiname beginnt mit genau einem dieser Präfixe:
+## 1. Goldene Regel (Sofortige Kontrolle ohne Extra-Ordner)
 
-- `NEW_` – frisch heruntergeladen/übernommen, noch unbearbeitet.
-- `QA_` – von ChatGPT im Rahmen der verfügbaren technischen und visuellen Prüfungen bearbeitet/geprüft; bereit zur Qualitätssicherung durch den Nutzer.
-- `FAIL_` – bei QA beanstandet; Nacharbeit erforderlich. Beanstandungsgrund wird im QA-Protokoll festgehalten.
-- `OK_` – vom Nutzer final freigegeben und bereit für das Spiel.
+Unbearbeitete Originale (`*_NEW`) und verarbeitete Ergebnisse (`*_QA`, `*_FAIL`, `*_OK`) liegen **immer gemeinsam im selben Ordner direkt untereinander**.
 
-Statuswechsel erfolgen durch Umbenennen derselben Datei. Keine parallelen Kopien mit unterschiedlichen Status-Präfixen anlegen, sofern nicht ausdrücklich ein Vergleich benötigt wird. `OK_` darf ausschließlich nach ausdrücklicher Nutzerfreigabe vergeben werden.
+- Steht eine `*_NEW`-Datei allein ohne Geschwisterdatei → noch nicht verarbeitet.
+- `*_NEW` bleibt unverändert liegen, bis das Ergebnis `_OK` ist (so ist jederzeit ein Re-Run ohne neuen Bild-Call möglich).
+- Es gibt **keine** separaten `_raw/`, `source/`- oder `anim/`-Unterordner mehr.
 
-## Dateinamensschema
+---
 
-`<STATUS>_<szene>_<motiv-oder-sequenz>_<variante>[_f<bildnummer>].<ext>`
+## 2. Ordnerstruktur (5-Ebenen-Sandwich + Sprites + Audio)
 
-Regeln:
-- Status-Präfix in Großbuchstaben: `NEW`, `QA`, `FAIL`, `OK`.
-- Alle übrigen Bestandteile in kleingeschriebenem ASCII, mit Unterstrichen getrennt; Umlaute transliterieren.
-- Sequenzframes erhalten eine dreistellige, bei Bedarf vierstellige, fortlaufende Nummer: `_f001`, `_f002` usw.
-- Keine zufälligen Generator-IDs, Versionsreste oder unverständlichen Kürzel im Dateinamen.
-- Eine Sequenz verwendet für alle Frames denselben Stammnamen und dieselbe Nummerierung.
-- Dateiendung beschreibt das tatsächliche Format. Transparenz wird technisch geprüft und nicht aus dem Dateinamen abgeleitet.
+```text
+game_assets/
+├── README.md                  # Diese Kurzreferenz
+├── import_queue.json          # Download-Queue für ChatGPT / Game Asset Studio URLs
+├── style_anchors/             # 2–3 verbindliche Stil-Referenzbilder
+├── scenes/                    # Alle 11 Szenen + _shared (maximal 1 Unterebene!)
+│   ├── <szene>/               # growshop, wohnzimmer, schlafzimmer, balkon_terrasse,
+│   │   │                      # mutterpflanzen_growroom, stadt_strasse_01, stadt_strasse_02,
+│   │   │                      # stadtpark, job, entsorgung, gemeinschaftsgarten, _shared
+│   │   ├── l0_behind/         # Layer 0: Außenwelt hinter Fenstern/Türen (Himmel, Straße, Autos)
+│   │   ├── l1_base/           # Layer 1: Statische Clean Plate (16:9, ohne bewegliche Objekte)
+│   │   ├── l2_dynamic/        # Layer 2: Wechsel-Overlays (Regale, Props), NPCs & Animationen
+│   │   ├── l3_occlusion/      # Layer 3: Vordergrund-Blenden vor Layer 2 (Thekenfront, Rahmen)
+│   │   ├── l4_fx_light/       # Layer 4: Licht-Glows, Tageszeit-Tints, Wetter-Overlays
+│   │   └── audio/             # Szenenspezifische leise Beds & Event-One-Shots
+├── sprites/                   # Szenenübergreifende Kerngruppen (flach pro Kategorie)
+│   ├── pflanzen/              # Wachstum (00–11), Stecklinge (00–02), Zustände
+│   ├── gefaesse/              # Leere & gefüllte Töpfe
+│   ├── ernte/                 # Trocknung, Netze, Gläser
+│   ├── equipment/             # Shop- & In-Game-Ansichten + Zustände/Rotorframes
+│   ├── charaktere/            # Spieler-Teile, NPCs, Portraits
+│   └── ui/                    # Spielspezifische UI-, Kurs-, Shop-Kategorie-Icons
+└── audio/                     # Globales Audio (Details in docs/assets/AUDIO_SPEC.md)
+    ├── sfx/                   # UI, Schritte, Türen, Gießen, Gärtnern, Comedy-One-Shots
+    ├── equipment/             # Zustands-Loops (Clip-Fan, Abluft, Controller, Timer)
+    └── music/                 # Prozedurale Deep-House/Dub-Techno-Tracks (separat von SFX)
+```
 
-Beispiele:
-- `NEW_stadtpark_hintergrund_basis_v01.png`
-- `QA_stadtpark_hintergrund_loop_v01_f001.png`
-- `QA_stadtpark_hintergrund_loop_v01_f002.png`
-- `FAIL_stadtpark_vogel_flug_v01_f003.png`
-- `OK_stadtpark_ambient_windblaetter_v01_f004.png`
+> Leere Unterordner müssen nur angelegt werden, wenn eine Szene den jeweiligen Layer nutzt.
 
-## Ordnerprinzip
+---
 
-`game_assets/scenes/<szene>/`
+## 3. Dateinamen & Suffix-Schema (`snake_case`, ASCII, Suffix in GROSSBUCHSTABEN)
 
-Alle Assets einer Szene liegen direkt in diesem Ordner. Nicht nach Quelle, Bearbeitungszustand, Dateityp oder Generator aufteilen. Status wird ausschließlich über das Dateinamen-Präfix geführt.
+### A. Eingang (Rohdatei → steuert `.github/workflows/growcrafter-asset-pipeline.yml` automatisch)
 
-- `stadtpark/`
-- `stadt_strasse_01/`
-- `stadt_strasse_02/`
-- `schlafzimmer/`
-- `balkon_terrasse/`
-- `wohnzimmer/`
-- `growshop/`
-- `mutterpflanzen_growroom/`
-- `job/`
-- `entsorgung/`
-- `gemeinschaftsgarten/`
-- `_shared/` – nur wirklich szenenübergreifend verwendete Assets.
+- **Bild:** `<name>__<modus>__<groesse>_NEW.{png,jpg,jpeg,webp}`
+  - `<modus>`: `full` | `fulltrans` | `crop` | `trans` | `gridCxR` (z. B. `grid4x2`, `grid3x3`, `grid4x4`) | `loopCxR` (z. B. `loop6x1`, `loop4x2`)
+  - `<groesse>`: `raw` | `xs` | `s` | `m` | `l` | `xl`
+- **Audio:** `<name>__<loop|oneshot>_NEW.<wav|mp3|ogg|m4a|flac>`
 
-## Status- und QA-Regeln
+### B. Ausgang (von der GitHub Action direkt neben `_NEW` erzeugt)
 
-1. `NEW_` bleibt unverändert als Eingangszustand erhalten, bis die Bearbeitung beginnt.
-2. Nach Bearbeitung und dokumentierter Prüfung wird die Datei `QA_`.
-3. Bei einem Fehler wird sie `FAIL_`; der konkrete Grund muss dokumentiert werden.
-4. Erst nach Nutzerfreigabe wird sie `OK_`.
-5. Hintergrundbilder bleiben opak, sofern die Szene keine ausdrücklich geplante Transparenz benötigt.
-6. Overlays müssen einen echten Alpha-Kanal besitzen; ein sichtbarer Magenta-Key-Hintergrund gilt nicht als Transparenz.
-7. Frames einer Sequenz müssen einheitliche Abmessungen, Canvas-Ausrichtung und Nummerierung besitzen.
-8. Vorhandene Altbestände unter `assets/` werden durch diese Neustrukturierung nicht verschoben, gelöscht oder umbenannt. Eine Migration erfolgt nur als separat abgestimmter Schritt.
+- **Bild:** `<name>_<typ>[_f01..fNN]_<QA|FAIL|OK>.webp`
+  - `<typ>` (Bildeigenschaft):
+    - `full`      = Standard Fullscreen 16:9 (1920×1080, opak, ohne Transparenz)
+    - `fulltrans` = Fullscreen 16:9 mit Transparenz (Clean Plate mit Fensterausschnitt, Vollbild-FX)
+    - `crop`      = Bildausschnitt (Patch/Blende mit gespeichertem `(x, y)`-Offset relativ zu 1920×1080)
+    - `trans`     = Transparenter Hintergrund (frei platzierbares Einzelobjekt oder Animations-Frame)
+  - `_f01`, `_f02`, … = zweistellige Einzelbildnummer (nur bei Bildsequenzen für eindeutige Loop-Reihenfolge)
+- **Audio:** `<name>_<loop|oneshot>_<STATUS>.ogg` (Vorbis, 44.1 kHz)
 
-## Szenenordner
+### C. Verbindliche Status-Suffixe (ersetzen alte Präfixe `NEW_`/`QA_`/`FAIL_`/`OK_` und `_final`)
 
-Die Szenenordner sind derzeit absichtlich leer und enthalten nur `.gitkeep`, damit GitHub die Struktur anzeigt. Es wurden bei dieser Einrichtung keine Bilder erzeugt, kopiert, verschoben, gelöscht oder umbenannt.
+| Suffix | Bedeutung |
+| --- | --- |
+| `_NEW` | Neu heruntergeladen / generiert, unbearbeitet |
+| `_QA` | Durch GitHub Action verarbeitet & technisch vorgeprüft, wartet auf deine Sicht-/Hörprüfung |
+| `_FAIL` | Automatisch oder manuell beanstandet → Nacharbeit erforderlich (Grund in `QA_REPORT.md`) |
+| `_OK` | Von dir freigegeben → einzig gültiger Status für den Export nach `assets/` |
+
+---
+
+## 4. Praxisbeispiel (`game_assets/scenes/growshop/l2_dynamic/`)
+
+```text
+cat_sleep__loop6x1__s_NEW.png         # Original-Sheet (6x1, Größe s)
+cat_sleep_trans_f01_QA.webp            # Frame 1 (geslicet, bottom_center-normiert)
+...
+cat_sleep_trans_f06_QA.webp            # Frame 6
+shelf_set_a__grid4x2__s_NEW.png       # Original-Sheet (8 Regalinhalte)
+shelf_set_a_01_trans_OK.webp           # Von dir freigegeben
+...
+poster_02__trans__s_NEW.png           # ALLEIN -> sofort sichtbar: noch nicht verarbeitet!
+```
+
+---
+
+## 5. Kurz-Ablauf (ChatGPT + GitHub Action)
+
+1. Neue Bild-Sheets werden bevorzugt mit Gemini (Nano Banana) erzeugt und als `*_NEW.png`, `*_NEW.jpg`, `*_NEW.jpeg` oder `*_NEW.webp` direkt in den Zielordner gepusht. `game_assets/import_queue.json` bleibt optionaler Fallback für unterstützte Download-URLs.
+2. `.github/workflows/growcrafter-asset-pipeline.yml` startet automatisch, lädt fehlende Bild- und Audioquellen herunter, verarbeitet alle unverarbeiteten Bild- und Audio-`*_NEW`-Dateien (Bilder: PNG/JPG/JPEG/WebP; Audio: WAV/MP3/OGG/M4A/FLAC), erzeugt `assets_meta.json`, `QA_REPORT.md` sowie Checkerboard-Kontaktbögen als Workflow-Artefakt (`growcrafter-asset-qa`).
+3. Bei `*_FAIL` bessert ChatGPT max. 1× nach.
+4. Du prüfst am Ende eines Batches nur die fertigen `*_QA`-Dateien (oder Kontaktbögen) und gibst `_OK` frei.
+5. `tool/assets/sync_ok_to_runtime.py` übernimmt ausschließlich `*_OK`-Dateien in den Flutter-Ordner `assets/`.

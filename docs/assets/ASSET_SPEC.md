@@ -1,0 +1,116 @@
+# ASSET_SPEC.md – Verbindliche Produktions-Bibel (Grafik & Gesamtplan)
+
+**Stand:** 13.12.2026 · **Ersetzt & konsolidiert:** `ASSETS.md`, `ASSET_NAMING.md`, `ASSET-STRUCTURE-AUDIT.md`, `SCENE-GENERATION-INVENTORY-2026-12-10.md` und `STADTPARK-QA-AND-COMPLETION.md`.
+**Audio-Detailreferenz:** `docs/assets/AUDIO_SPEC.md` (konsolidiert aus `AUDIO-ASSET-MATRIX.md` & `AUDIO-IMPORT-BACKLOG.md`).
+
+> **Scope-Prinzip:** Wir trennen bei der Generierung **nicht** künstlich nach „nur MVP“ vs. „später“, sondern produzieren den gesamten Asset-Bestand sauber durch (Limit: 100 Generierungs-Calls/Tag). Die **Reihenfolge der Tages-Batches** stellt sicher, dass die wichtigsten Kern-Szenen und -Sprites zuerst fertig sind.
+
+---
+
+## 1. Stilbibel (Pflicht-Header vor JEDEN Bild-Prompt)
+
+```text
+STYLE BIBLE: 2D adult comic / cartoon game art. Bold, clean dark-brown ink outlines of
+consistent medium thickness (#3B2A20). Flat cel shading with exactly one soft shadow tone,
+light source from top-left. Friendly warm palette with slightly desaturated greens
+(plant green #5FAE4B, dark green #3E7F3A), warm wall beige #F2D9B3, wood #B67B4B,
+grow tent black #2B2B33 with silver reflective interior #C9D1D6, accent orange #F28C28,
+accent blue #4C9BE8. Rounded friendly shapes, subtle humorous charm, NO photorealism,
+NO heavy gradients, NO text, NO letters, NO real brands/logos, NO watermarks, NO signatures.
+```
+
+* **Stil-Anker (`game_assets/style_anchors/`):** 2–3 freigegebene Referenzbilder (1 Innenraum, 1 Charakter/Prop). Jede Session referenziert verbindlich diese Ankerbilder.
+* **Store- & Jugendschutz-Compliance:** Keine Rauchwolken, keine Joints, keine Konsum- oder Verkaufsszenen, keine echten Markennamen oder geschützten Logos. Beschriftungen werden immer per Flutter/Flame gerendert (Übersetzbarkeit DE/EN).
+
+---
+
+## 2. Perspektiv-, Clean-Plate- & Freistell-Gesetze
+
+1. **Ein-Punkt-Frontalperspektive für Innenräume:** Rückwände, Regale, Tische, Theken und Posterflächen stehen streng frontal/parallel zur Kamera. Vorteil: Jedes Regal- oder Wand-Overlay passt auf **jeden** freien Slot und lässt sich per `flipX` ohne Perspektivfehler spiegeln (= doppelte Vielfalt ohne Extra-Asset).
+2. **Clean-Plate-Pflicht (`l1_base`):** Szenenhintergründe werden **100 % leer** von allem Beweglichen, Temporären oder Austauschbaren generiert (keine Regalware, keine Personen, keine Tiere, keine Lichtkegel, keine eingeschalteten Lampen). Fenster-/Türflächen für `l0_behind` einfarbig und klar umrahmt anlegen (leicht ausstanzbar).
+3. **16:9-Safe-Area (Schutz gegen 7:4-Beschnitt):** Das Game Asset Studio liefert Szenen oft in `1344×768` (7:4). Alle wichtigen Elemente (Regale, Theke, Zelt-Spot, Fenster) müssen daher mindestens **10 % Abstand zum linken und rechten Bildrand** halten. Die GitHub Action skaliert/croppt verzerrungsfrei auf exakt `1920×1080`.
+4. **Schattenfreies Freistellen (`trans` / `crop` / `grid` / `loop`):**
+   - Bevorzugt echtes transparentes PNG; alternativ flaches Vollton-Magenta (`#FF00FF`).
+   - Pflichtverbot in jedem Sprite-Prompt:
+     `Entire background is a completely flat, uniform solid pure magenta (#FF00FF). Strictly NO drop shadows, NO cast shadows, NO floor shadows, NO ground plane, NO grid lines, NO borders, NO boxes. The hex code #FF00FF is a color value only and must not be rendered as text. Do not render any text.`
+   - **Keine Schatten-Rettung:** Eingebackene graue/schwarze Außenschatten gelten als Ausschuss (`_FAIL`) und werden nicht durch aggressives Keying „gerettet“.
+   - **Automatische Eck-Messung:** Weil Generatoren oft z. B. `RGB(236, 19, 145)` statt exakt `#FF00FF` ausgeben, misst `process_game_assets.py` die echte Key-Farbe automatisch aus den 4 Bildecken und entfernt ausschließlich randverbundene Pixel (Flood-Fill mit normalisierten Farbkanalverhältnissen + Anti-Halo-Spill-Suppression).
+
+---
+
+## 3. Proportions- & Größenklassen-System (Löst das Maßstabs-Chaos)
+
+Alle Zielgrößen sind fest an die Referenz-Szene **1920×1080 (≈ 3,0 m Raumhöhe)** gekoppelt:
+
+| Klasse | Max. Zielmaß (px) | Reale Referenz | Typische Assets | Empfohlenes Grid |
+| --- | --- | --- | --- | --- |
+| `raw` | `1920×1080` | Volle Szene | Clean Plates (`full`/`fulltrans`), Vollbild-FX (`l4`), ortsfeste `crop`-Patches | Einzelbild (`1×1`) |
+| `xl` | `550×720` | ~2,0 m | Growzelt (zu/offen), große Schränke, Mutterpflanzen-Cluster | `1×1` oder `2×1` |
+| `l` | `360×520` | ~1,75 m | Stehende Charaktere/NPCs (~48 % Bildhöhe), große Spätblüte-Pflanzen | `2×1` oder `3×1` |
+| `m` | `420×320` | ~1,0 m | Theke, Erdsack-Palette, Lieferkartons, Autos/Passanten (`l0`), mittelgroße Pflanzen/Töpfe | `3×2` oder `4×2` |
+| `s` | `260×180` | ~0,5 m | Regalfach-Cluster, Katze, Kasse, Poster, Ventilator, Equipment-Sprites | `4×2` oder `3×3` |
+| `xs` | `120×90` | ~0,2 m | Tasse, pH-/EC-Meter, Schere, Gartenzwerg, Mund-Shapes, UI-/Kurs-Icons | `4×3` oder `4×4` |
+
+**Zwei harte Proportions-Gesetze:**
+1. **Kein Größenmix im selben Sheet:** Ein Grid enthält ausschließlich Objekte derselben Größenklasse (niemals ein `xl`-Growzelt neben einer `xs`-Tasse).
+2. **Dichtes Raster für kleine Objekte:** `xs`-Objekte (z. B. UI-Icons, Kleinst-Props, isolierte Münder) immer mindestens im `4×3`- oder `4×4`-Grid generieren, damit die `#3B2A20`-Outline-Stärke nach dem Herunterskalieren exakt zum Rest der Szene passt.
+
+---
+
+## 4. Minimaler Integrations- & Animationsaufwand im Spiel
+
+1. **Code-Animation schlägt Bildsequenz:**
+   - Autos, Passanten, Wolken, fallende Blätter, schwingende Hängelampen → **1 statisches `trans`-Sprite**, im Spiel per Tween / Sinus bewegt.
+   - Tag / Dämmerung / Nacht & Regen-Atmosphäre → **1 Clean Plate** + Farb-/Glow-Overlay auf `l4_fx_light` statt 3 separater Raum-Hintergründe.
+   - LED-Lampe & Demo-Zelt → nur 2 deckungsgleiche Zustände (`off` / `on`) + optionaler Code-Glow.
+2. **Micro-Loops statt Vollanimationen:**
+   - `loopCxR`-Sequenzen ausschließlich bei echter Formänderung (Umluft-Propeller 6 Frames, Shop-Katze 6 Frames, Dampftasse / DWC-Eimer 4 Frames, Vogel/Schmetterling 4 Frames, Klon-Schneiden 4 Frames).
+   - Maximal **4–6 Frames** bei 4–8 FPS mit zufälligen Pausen im Code.
+   - `process_game_assets.py` normiert alle Frames eines `loopCxR` automatisch auf **identische Canvas-Größe mit `bottom_center`-Anker** → 0 px Hüpfen im Spiel.
+3. **Schlanke Charakter-Architektur:**
+   - **Spieler-Charakter (m/w):** Je 1 modularer Satz (Sheet A Körperteile `4×3`, Sheet B Hände `4×2`, Sheet C Kopf/Augen/Mimik `4×3`, Sheet D isolierte Münder *ohne Nase/Kinn* im dichten `4×3`- oder `4×4`-Grid passend zur Gesichtsgröße) + 3 Dialog-Portraits.
+   - **Neben-NPCs (Growshop-Verkäufer, Nachbar, Job-Kollege):** Kein 40-Teile-Skelett-Rig! Pro Neben-NPC nur 1 stehende Basis-Pose + 2–3 einfache Zustands-/Mimik-Varianten (neutral, winkend/erklärend, sprechend 2-Frame-Loop).
+4. **Dynamik & Easter Eggs mit minimalem Aufwand:**
+   - Jede besuchbare Szene erhält 4–8 einfache statische Wechsel-Overlays (`on_enter_random` pro Besuch + optional `flipX`), z. B. wechselnde Regalinhalte, Lieferkartons, Poster/Tafel-Motive und den wandernden Gartenzwerg.
+   - Low-Animation-Comedy-Gags (1–2 Overlays passend zu `AUDIO_SPEC.md`): Hundehaufen-Stop, Ball-trifft-Fenster (Riss-Overlay), wackelnder Mülleimerdeckel, Karton-Katze, „Bro-Science-Museum“-Glasglocke, 3-Töpfe-Bollerwagen-Passant.
+
+---
+
+## 5. Fachregeln für Pflanzen & Equipment
+
+### A. Pflanzen-Lebenszyklus (`game_assets/sprites/pflanzen/`, `gefaesse/`, `ernte/`)
+- **Strikte Topf-Trennung:** Pflanzenkörper werden **immer ohne Topf, Substrat, Untersetzer und Schatten** generiert. Gefäße sind eigene Layer.
+- **Einheitliche Pflanzenidentität:** Alle 12 gesunden Wachstumsstufen (`00_samen` bis `11_erntereif`) + 3 Stecklingsstufen (`steckling_00` bis `02`, münden in Jungpflanze) nutzen identische Kamera, Basispunkt und wachsende Anatomie: gesägte Fingerblätter (3/5/7/9 Teilblätter), klare Haupt- und Seitenstämme, kompakte Calyx-/Pistillen-Blütencluster mit Zuckerblättern (keine Hopfen-Zapfen, keine roten Zierblüten).
+- **Zustände per Edit am gesunden Master:** Die 6 vegetativen (`05_vegetativ_mittel`) und 6 Blüte-Zustände (`09_bluete_mittel`) — `welk`, `ueberwaessert`, `mangel`, `brand`, `hitze`, `schimmel` — werden per Bild-Bearbeitung direkt aus dem gesunden Master erzeugt (identische Silhouette & Position!).
+- **Gefäße (`gefaesse/`):** 4 leere Töpfe (Kunststoff/Stoff × klein/groß) + 16 gefüllte Varianten (Erde, Kokos, Tonkugeln, Perlit-Erde; Substrat bleibt strikt innerhalb des Topfrands).
+- **Nachernte (`ernte/`):** Hängende Trocknung, Trockennetz-Rahmen, leeres Vorratsglas, volles Vorratsglas.
+
+### B. Equipment (`game_assets/sprites/equipment/`)
+- **Shop- vs. In-Game-Ansicht:** Nur dann doppelt erzeugen, wenn Montageperspektive im Zelt abweicht (z. B. LED-Lampe, Umluftventilator, Flexschlauch, AKF). Messwerte (Temperatur, rH, pH, EC) niemals ins Sprite schreiben – sie werden per Flutter-UI eingeblendet.
+- **Animationen nur wo funktional nötig:** LED-Lampe = 2 deckungsgleiche Frames (`off`/`on`); Umluftventilator = 6 Rotorframes (`loop6x1`, Gehäuse bleibt pixelstabil). Restliches Equipment statisch.
+
+---
+
+## 6. Durchlaufender Produktionsplan in Tages-Batches (≤ 85 Calls/Tag)
+
+> **Kontingent-Regel (Game Asset Studio):** 1 `items`-Eintrag = 1 Bild-Call. Immer ganze Raster-Sheets pro Call anfordern! Maximal **80–85 Calls/Tag** einplanen (15–20 Calls Puffer für automatische `_FAIL`-Retries).
+
+| Tag | Schwerpunkt | Geplante Ordner & Kern-Sheets (ca. Calls) |
+| --- | --- | --- |
+| **Tag 1** | **Fundament (`_shared`) + `growshop` komplett** | `_shared`: Himmel/Wetter (`l0`), Fahrzeuge & Passanten (`l0`), Licht-/Regen-/Tageszeit-FX (`l4`), gemeinsame Deko/Easter-Eggs (`l2`). `growshop`: Clean Plate (`l1`), Theken-Blende (`l3`), 2×8 Regalinhalte (`grid4x2`), Boden-/Theken-Props (`grid3x2`), Poster/Tafel (`grid3x2`), Katze (`loop6x1`), Dampftasse & DWC-Eimer (`loop4x1`), Verkäufer-Zustände, Shop-Kategorie-Icons (`grid3x3`). *(~17–22 Calls → >100 fertige Sprites)* |
+| **Tag 2** | **Wohnung & kompletter Pflanzenzyklus** | `wohnzimmer`, `schlafzimmer`, `mutterpflanzen_growroom`: je 1 Clean Plate (`l1`), Zelt zu/offen + Zelt-Innenansicht, Deko/Tablet/Biotonne (`l2`), Lampen-/Tageszeit-FX (`l4`). `sprites/pflanzen/`: 12 Wachstumsstufen, 3 Stecklinge, 12 Zustände (Edit aus Master), 20 Gefäße, 4 Ernte-Props. *(~35–45 Calls)* |
+| **Tag 3** | **Equipment, UI/Kurse & Charaktere** | `sprites/equipment/`: ~22 Shop-/In-Game-Items (in sinnvollen `grid3x3`/`grid4x2`-Sheets nach Größenklasse), LED Aus/An, 2–4 Umluftventilator-Modelle (`loop6x1`). `sprites/ui/`: 13 UI-Icons (`grid4x4`), Kurs-Icons & Abzeichen (`grid4x3`), 3 fiktive Samenbank-Symbole. `sprites/charaktere/`: Spieler-Rig (m/w, je 4 Sheets inkl. nasefreier `xs`-Münder) + Portraits + wichtige Neben-NPCs. *(~35–45 Calls)* |
+| **Tag 4** | **Outdoor, Stadt, Job & Comedy-Easter-Eggs** | `balkon_terrasse`, `gemeinschaftsgarten`, `stadtpark`, `stadt_strasse_01`, `stadt_strasse_02`, `job`, `entsorgung`: je 1 Clean Plate (`l1`) + wenige statische Wechsel-Overlays (`l2`) + Vogel/Schmetterling (`loop4x1`) + Low-Animation-Comedy-Overlays (Fensterriss, Ball, Mülleimer, Hund, Bollerwagen). *(~30–40 Calls)* |
+| **Tag 5** | **Audio-Komplettierung & finale `_FAIL`-Nachbesserung** | Bestehende 40 CC0-SFX durch das Audio-QA-Gate ziehen, fehlende P0/P1-Audio-Assets laut `docs/assets/AUDIO_SPEC.md` importieren & normalisieren, eventuelle Grafik-`_FAIL`-Reste bereinigen. |
+
+---
+
+## 7. Automatisches Pre-QA-Gate & Freigabe
+
+Die GitHub Action (`.github/workflows/growcrafter-asset-pipeline.yml`) verarbeitet direkte `*_NEW.{png,jpg,jpeg,webp}`-Eingänge und erzeugt ausschließlich WebP-Ausgaben mit Qualität 90 / Methode 6. Sie prüft jedes erzeugte Bild vollautomatisch:
+- **Leere Zelle:** < 1 % nicht-transparente Pixel → `_FAIL`
+- **Key-Reste / Magenta-Halo:** > 0,5 % Randpixel nahe gemessener Key-Farbe → `_FAIL`
+- **Abgeschnittenes Motiv:** > 20 % opake Pixel direkt an einer ursprünglichen Zell-Schnittkante → `_FAIL`
+- **Außenschatten-Verdacht:** Weiche halbtransparente Grauschleier unterhalb der Objektkontur → `_FAIL`
+
+Alle Prüfergebnisse landen in `QA_REPORT.md` im jeweiligen Ordner + als Checkerboard-Kontaktbogen im Action-Artefakt `growcrafter-asset-qa`. Erst deine manuelle Umbenennung von `_QA` → `_OK` schaltet ein Asset für den Runtime-Export (`assets/`) frei.
