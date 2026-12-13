@@ -19,7 +19,9 @@ class SceneDocumentImportTests(unittest.TestCase):
                     "repo_target_path": "game_assets/scenes/wohnzimmer/l1_base/cleanplate__full__raw_NEW.png",
                     "layer": "l1_base", "mode": "full", "size_class": "raw", "columns": 1,
                     "rows": 1, "frame_count": 1, "background": "opaque_no_magenta",
-                    "blend_mode": "normal", "anchor": "top_left", "description": "Clean plate"
+                    "blend_mode": "normal", "anchor": "top_left", "description": "Clean plate",
+                    "row_scale_factors": {"row_1": 1.0, "row_2": 0.5},
+                    "custom_animation": {"fps": 4, "loop": "ping_pong"}
                 }]
             }
             (source / "wohnzimmer_batch_manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
@@ -33,6 +35,8 @@ class SceneDocumentImportTests(unittest.TestCase):
             index = json.loads((scene / "ASSET_IMPORT_INDEX.json").read_text())
             self.assertEqual(index["assets"][0]["blend_mode"], "normal")
             self.assertEqual(index["scene_metadata"]["palette"], {"wall": "sage"})
+            self.assertEqual(index["assets"][0]["row_scale_factors"], {"row_1": 1.0, "row_2": 0.5})
+            self.assertEqual(index["assets"][0]["custom_animation"], {"fps": 4, "loop": "ping_pong"})
 
     def test_rejects_path_escape(self):
         with tempfile.TemporaryDirectory() as temp:
