@@ -15,6 +15,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String get app_shell_title => 'GrowCrafter Academy';
 
   @override
+  String get menu_subtitle => 'Your game. Your knowledge. Your grow.';
+
+  @override
+  String get menu_continue => 'Continue game';
+
+  @override
+  String get menu_new_game => 'New game';
+
+  @override
+  String get menu_grow_room => 'Enter grow room';
+
+  @override
+  String get menu_exit => 'Exit';
+
+  @override
+  String get menu_waiting => 'Loading saved game …';
+
+  @override
+  String get menu_new_game_confirm_title => 'Start a new game?';
+
+  @override
+  String get menu_new_game_confirm_body => 'Your existing save will be overwritten. This action cannot be undone.';
+
+  @override
+  String get menu_cancel => 'Cancel';
+
+  @override
+  String get menu_confirm => 'Start new game';
+
+  @override
+  String get intro_skip => 'Skip';
+
+  @override
   String get home_screen_settings_action => 'Settings';
 
   @override

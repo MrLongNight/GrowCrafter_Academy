@@ -1,3 +1,4 @@
+import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Skippable, code-drawn startup animation with reduced-motion support.
@@ -51,7 +52,7 @@ class _IntroScreenState extends State<IntroScreen>
 
   @override
   Widget build(BuildContext context) {
-    final isGerman = Localizations.localeOf(context).languageCode == 'de';
+    final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).colorScheme;
     final animation = CurvedAnimation(
       parent: _controller,
@@ -92,7 +93,7 @@ class _IntroScreenState extends State<IntroScreen>
                     ),
                     const SizedBox(height: 28),
                     Text(
-                      'GrowCrafter Academy',
+                      l10n.app_shell_title,
                       textAlign: TextAlign.center,
                       style: Theme.of(context).textTheme.headlineMedium
                           ?.copyWith(
@@ -103,9 +104,7 @@ class _IntroScreenState extends State<IntroScreen>
                     ),
                     const SizedBox(height: 10),
                     Text(
-                      isGerman
-                          ? 'Dein Spiel. Dein Wissen. Dein Grow.'
-                          : 'Your game. Your knowledge. Your grow.',
+                      l10n.menu_subtitle,
                       textAlign: TextAlign.center,
                       style: Theme.of(context).textTheme.titleMedium
                           ?.copyWith(color: Colors.white70),
@@ -129,7 +128,7 @@ class _IntroScreenState extends State<IntroScreen>
               bottom: 12,
               child: TextButton(
                 onPressed: _complete,
-                child: Text(isGerman ? 'Überspringen' : 'Skip'),
+                child: Text(l10n.intro_skip),
               ),
             ),
           ],

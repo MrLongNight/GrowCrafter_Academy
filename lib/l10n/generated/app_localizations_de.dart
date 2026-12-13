@@ -15,6 +15,39 @@ class AppLocalizationsDe extends AppLocalizations {
   String get app_shell_title => 'GrowCrafter Academy';
 
   @override
+  String get menu_subtitle => 'Dein Spiel. Dein Wissen. Dein Grow.';
+
+  @override
+  String get menu_continue => 'Spiel fortsetzen';
+
+  @override
+  String get menu_new_game => 'Neues Spiel';
+
+  @override
+  String get menu_grow_room => 'Grow-Raum betreten';
+
+  @override
+  String get menu_exit => 'Beenden';
+
+  @override
+  String get menu_waiting => 'Spielstand wird geladen …';
+
+  @override
+  String get menu_new_game_confirm_title => 'Neues Spiel starten?';
+
+  @override
+  String get menu_new_game_confirm_body => 'Der bisherige Spielstand wird überschrieben. Dieser Vorgang kann nicht rückgängig gemacht werden.';
+
+  @override
+  String get menu_cancel => 'Abbrechen';
+
+  @override
+  String get menu_confirm => 'Neues Spiel starten';
+
+  @override
+  String get intro_skip => 'Überspringen';
+
+  @override
   String get home_screen_settings_action => 'Einstellungen';
 
   @override

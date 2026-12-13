@@ -5,6 +5,50 @@
     "description": "App name shown in the main app bar."
   },
   "home_screen_settings_action": "Einstellungen",
+  "menu_subtitle": "Dein Spiel. Dein Wissen. Dein Grow.",
+  "@menu_subtitle": {
+    "description": "Main menu tagline."
+  },
+  "menu_continue": "Spiel fortsetzen",
+  "@menu_continue": {
+    "description": "Open the existing game dashboard."
+  },
+  "menu_new_game": "Neues Spiel",
+  "@menu_new_game": {
+    "description": "Start a new game."
+  },
+  "menu_grow_room": "Grow-Raum betreten",
+  "@menu_grow_room": {
+    "description": "Open the grow room scene."
+  },
+  "menu_exit": "Beenden",
+  "@menu_exit": {
+    "description": "Exit the mobile application."
+  },
+  "menu_waiting": "Spielstand wird geladen …",
+  "@menu_waiting": {
+    "description": "Status shown while the saved game is loading."
+  },
+  "menu_new_game_confirm_title": "Neues Spiel starten?",
+  "@menu_new_game_confirm_title": {
+    "description": "Title of the new-game overwrite confirmation."
+  },
+  "menu_new_game_confirm_body": "Der bisherige Spielstand wird überschrieben. Dieser Vorgang kann nicht rückgängig gemacht werden.",
+  "@menu_new_game_confirm_body": {
+    "description": "Warning that starting a new game overwrites the existing save."
+  },
+  "menu_cancel": "Abbrechen",
+  "@menu_cancel": {
+    "description": "Cancel the new-game overwrite confirmation."
+  },
+  "menu_confirm": "Neues Spiel starten",
+  "@menu_confirm": {
+    "description": "Confirm starting a new game."
+  },
+  "intro_skip": "Überspringen",
+  "@intro_skip": {
+    "description": "Skip the startup animation."
+  },
   "home_screen_active_plants": "{count, plural, =0{Keine aktiven Pflanzen} one{{count} aktive Pflanze} other{{count} aktive Pflanzen}}",
   "@home_screen_active_plants": {
     "description": "Count of active plant slots shown on the home screen.",

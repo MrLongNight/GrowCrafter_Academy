@@ -108,6 +108,39 @@ abstract class AppLocalizations {
   /// **'Einstellungen'**
   String get home_screen_settings_action;
 
+  /// Main menu tagline.
+  String get menu_subtitle;
+
+  /// Open the existing game dashboard.
+  String get menu_continue;
+
+  /// Start a new game.
+  String get menu_new_game;
+
+  /// Open the grow room scene.
+  String get menu_grow_room;
+
+  /// Exit the mobile application.
+  String get menu_exit;
+
+  /// Status shown while the saved game is loading.
+  String get menu_waiting;
+
+  /// Title of the new-game overwrite confirmation.
+  String get menu_new_game_confirm_title;
+
+  /// Warning that starting a new game overwrites the existing save.
+  String get menu_new_game_confirm_body;
+
+  /// Cancel the new-game overwrite confirmation.
+  String get menu_cancel;
+
+  /// Confirm starting a new game.
+  String get menu_confirm;
+
+  /// Skip the startup animation.
+  String get intro_skip;
+
   /// Count of active plant slots shown on the home screen.
   ///
   /// In de, this message translates to:

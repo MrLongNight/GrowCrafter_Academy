@@ -26,25 +26,21 @@ class MainMenuScreen extends ConsumerWidget {
   final VoidCallback onExit;
 
   Future<void> _confirmNewGame(BuildContext context, bool hasSave) async {
-    final isGerman = Localizations.localeOf(context).languageCode == 'de';
+    final l10n = AppLocalizations.of(context)!;
     if (hasSave) {
       final accepted = await showDialog<bool>(
         context: context,
         builder: (dialogContext) => AlertDialog(
-          title: Text(isGerman ? 'Neues Spiel starten?' : 'Start a new game?'),
-          content: Text(
-            isGerman
-                ? 'Der bisherige Spielstand wird überschrieben. Dieser Vorgang kann nicht rückgängig gemacht werden.'
-                : 'Your existing save will be overwritten. This action cannot be undone.',
-          ),
+          title: Text(l10n.menu_new_game_confirm_title),
+          content: Text(l10n.menu_new_game_confirm_body),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(dialogContext).pop(false),
-              child: Text(isGerman ? 'Abbrechen' : 'Cancel'),
+              child: Text(l10n.menu_cancel),
             ),
             FilledButton(
               onPressed: () => Navigator.of(dialogContext).pop(true),
-              child: Text(isGerman ? 'Neues Spiel starten' : 'Start new game'),
+              child: Text(l10n.menu_confirm),
             ),
           ],
         ),
@@ -57,14 +53,9 @@ class MainMenuScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final isGerman = Localizations.localeOf(context).languageCode == 'de';
     final game = ref.watch(gameSessionProvider);
     final hasSave = game != null;
     final canContinue = sessionReady && hasSave;
-    final title = l10n.app_shell_title;
-    final subtitle = isGerman
-        ? 'Dein Spiel. Dein Wissen. Dein Grow.'
-        : 'Your game. Your knowledge. Your grow.';
     final colors = Theme.of(context).colorScheme;
 
     return Scaffold(
@@ -95,7 +86,7 @@ class MainMenuScreen extends ConsumerWidget {
                   ),
                   const SizedBox(height: 28),
                   Text(
-                    title,
+                    l10n.app_shell_title,
                     style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                       color: Colors.white,
                       fontWeight: FontWeight.w800,
@@ -103,7 +94,7 @@ class MainMenuScreen extends ConsumerWidget {
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    subtitle,
+                    l10n.menu_subtitle,
                     style: Theme.of(context).textTheme.titleMedium
                         ?.copyWith(color: Colors.white70),
                   ),
@@ -120,9 +111,7 @@ class MainMenuScreen extends ConsumerWidget {
                     key: const Key('menu-continue'),
                     onPressed: canContinue ? () => onContinue(context) : null,
                     icon: const Icon(Icons.play_arrow_rounded),
-                    label: Text(
-                      isGerman ? 'Spiel fortsetzen' : 'Continue game',
-                    ),
+                    label: Text(l10n.menu_continue),
                   ),
                   const SizedBox(height: 12),
                   OutlinedButton.icon(
@@ -131,7 +120,7 @@ class MainMenuScreen extends ConsumerWidget {
                         ? () => _confirmNewGame(context, hasSave)
                         : null,
                     icon: const Icon(Icons.add_rounded),
-                    label: Text(isGerman ? 'Neues Spiel' : 'New game'),
+                    label: Text(l10n.menu_new_game),
                   ),
                   const SizedBox(height: 12),
                   OutlinedButton.icon(
@@ -140,9 +129,7 @@ class MainMenuScreen extends ConsumerWidget {
                         ? () => onOpenGrowRoom(context)
                         : null,
                     icon: const Icon(Icons.spa_outlined),
-                    label: Text(
-                      isGerman ? 'Grow-Raum betreten' : 'Enter grow room',
-                    ),
+                    label: Text(l10n.menu_grow_room),
                   ),
                   const SizedBox(height: 12),
                   OutlinedButton.icon(
@@ -154,9 +141,7 @@ class MainMenuScreen extends ConsumerWidget {
                   if (!sessionReady) ...[
                     const SizedBox(height: 16),
                     Text(
-                      isGerman
-                          ? 'Spielstand wird geladen …'
-                          : 'Loading saved game …',
+                      l10n.menu_waiting,
                       textAlign: TextAlign.center,
                       style: Theme.of(context).textTheme.bodySmall
                           ?.copyWith(color: Colors.white70),
@@ -168,7 +153,7 @@ class MainMenuScreen extends ConsumerWidget {
                       key: const Key('menu-exit'),
                       onPressed: onExit,
                       icon: const Icon(Icons.exit_to_app_rounded),
-                      label: Text(isGerman ? 'Beenden' : 'Exit'),
+                      label: Text(l10n.menu_exit),
                     ),
                   ],
                 ],
