@@ -51,7 +51,7 @@ game_assets/
 
 ## 3. Dateinamen & Suffix-Schema (`snake_case`, ASCII, Suffix in GROSSBUCHSTABEN)
 
-### A. Eingang (Rohdatei → steuert `.github/workflows/growcrafter-asset-pipeline.yml` automatisch)
+### A. Eingang (Rohdatei → steuert `.github/workflows/growcrafter-game-assets-pipeline.yml` automatisch)
 
 - **Bild:** `<name>__<modus>__<groesse>_NEW.{png,jpg,jpeg,webp}`
   - `<modus>`: `full` | `fulltrans` | `crop` | `trans` | `gridCxR` (z. B. `grid4x2`, `grid3x3`, `grid4x4`) | `loopCxR` (z. B. `loop6x1`, `loop4x2`)
@@ -98,7 +98,7 @@ poster_02__trans__s_NEW.png           # ALLEIN -> sofort sichtbar: noch nicht ve
 ## 5. Kurz-Ablauf (ChatGPT + GitHub Action)
 
 1. Neue Bild-Sheets werden bevorzugt mit Gemini (Nano Banana) erzeugt und als `*_NEW.png`, `*_NEW.jpg`, `*_NEW.jpeg` oder `*_NEW.webp` direkt in den Zielordner gepusht. `game_assets/import_queue.json` bleibt optionaler Fallback für unterstützte Download-URLs.
-2. `.github/workflows/growcrafter-asset-pipeline.yml` startet automatisch, lädt fehlende Bild- und Audioquellen herunter, verarbeitet alle unverarbeiteten Bild- und Audio-`*_NEW`-Dateien (Bilder: PNG/JPG/JPEG/WebP; Audio: WAV/MP3/OGG/M4A/FLAC), erzeugt `assets_meta.json`, `QA_REPORT.md` sowie Checkerboard-Kontaktbögen als Workflow-Artefakt (`growcrafter-asset-qa`).
+2. `.github/workflows/growcrafter-game-assets-pipeline.yml` startet automatisch, lädt fehlende Bild- und Audioquellen herunter, verarbeitet alle unverarbeiteten Bild- und Audio-`*_NEW`-Dateien (Bilder: PNG/JPG/JPEG/WebP; Audio: WAV/MP3/OGG/M4A/FLAC), erzeugt `assets_meta.json`, `QA_REPORT.md` sowie Checkerboard-Kontaktbögen als Workflow-Artefakt (`growcrafter-asset-qa`).
 3. Bei `*_FAIL` bessert ChatGPT max. 1× nach.
 4. Du prüfst am Ende eines Batches nur die fertigen `*_QA`-Dateien (oder Kontaktbögen) und gibst `_OK` frei.
 5. `tool/assets/sync_ok_to_runtime.py` übernimmt ausschließlich `*_OK`-Dateien in den Flutter-Ordner `assets/`.
