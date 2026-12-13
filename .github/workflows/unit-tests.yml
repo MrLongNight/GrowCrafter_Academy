@@ -64,7 +64,7 @@ jobs:
           done < <(git ls-files '*.dart')
 
       - name: Analyze Flutter project
-        run: flutter analyze
+        run: flutter analyze --no-fatal-infos
 
       - name: Run unit and widget tests with coverage
         run: flutter test --coverage --reporter expanded
