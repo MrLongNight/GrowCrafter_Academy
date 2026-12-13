@@ -36,7 +36,7 @@ def _corner_colour(im):
     return tuple(int(statistics.median(c)) for c in zip(*corners))
 
 def remove_key(image):
-    """Remove only edge-connected magenta; tolerate JPEG chroma bleed and protect dark outlines."""
+    """Remove only edge-connected magenta using a memory-efficient scanline flood fill."""
     rgba = image.convert("RGBA")
     if rgba.getchannel("A").getextrema()[0] < 255:
         return rgba
@@ -61,50 +61,92 @@ def remove_key(image):
         return delta <= 0.30 and distance <= 140
 
     seen = bytearray(w * h)
-    queue = deque()
+    stack = []
+    # Seed only edge pixels; the scanline expansion below consumes whole
+    # horizontal spans rather than queuing four Python tuples per pixel.
     for x in range(w):
-        if match(x, 0): queue.append((x, 0))
-        if match(x, h - 1): queue.append((x, h - 1))
-    for y in range(h):
-        if match(0, y): queue.append((0, y))
-        if match(w - 1, y): queue.append((w - 1, y))
-    removed = []
-    while queue:
-        x, y = queue.popleft()
+        if match(x, 0):
+            stack.append((x, 0))
+        if h > 1 and match(x, h - 1):
+            stack.append((x, h - 1))
+    for y in range(1, h - 1):
+        if match(0, y):
+            stack.append((0, y))
+        if w > 1 and match(w - 1, y):
+            stack.append((w - 1, y))
+
+    while stack:
+        x, y = stack.pop()
         index = y * w + x
-        if seen[index]:
+        if seen[index] or not match(x, y):
             continue
-        seen[index] = 1
-        if not match(x, y):
+
+        left = x
+        row = y * w
+        while left > 0 and not seen[row + left - 1] and match(left - 1, y):
+            left -= 1
+        right = x
+        while right + 1 < w and not seen[row + right + 1] and match(right + 1, y):
+            right += 1
+
+        for px in range(left, right + 1):
+            seen[row + px] = 1
+
+        # On adjacent rows, push one seed per unvisited matching span.
+        for ny in (y - 1, y + 1):
+            if not 0 <= ny < h:
+                continue
+            nrow = ny * w
+            nx = left
+            while nx <= right:
+                nindex = nrow + nx
+                if not seen[nindex] and match(nx, ny):
+                    stack.append((nx, ny))
+                    nx += 1
+                    while nx <= right:
+                        nindex = nrow + nx
+                        if seen[nindex] or not match(nx, ny):
+                            break
+                        nx += 1
+                else:
+                    nx += 1
+
+    # Clear all edge-connected key pixels in one pass. No per-pixel tuple list
+    # or set is retained, keeping memory bounded to two byte masks.
+    for y in range(h):
+        row = y * w
+        for x in range(w):
+            if seen[row + x]:
+                r, g, b, _ = pix[x, y]
+                pix[x, y] = (r, g, b, 0)
+
+    # Decontaminate only a 1-2 px ring around removed pixels and only if the
+    # candidate is still chromatically close to magenta. Dark brown outlines
+    # and object interiors therefore remain untouched.
+    fringe = bytearray(w * h)
+    for y in range(h):
+        row = y * w
+        for x in range(w):
+            if not seen[row + x]:
+                continue
+            y0, y1 = max(0, y - 2), min(h - 1, y + 2)
+            x0, x1 = max(0, x - 2), min(w - 1, x + 2)
+            for ny in range(y0, y1 + 1):
+                nrow = ny * w
+                for nx in range(x0, x1 + 1):
+                    if max(abs(nx - x), abs(ny - y)) not in (1, 2):
+                        continue
+                    ni = nrow + nx
+                    if not seen[ni]:
+                        fringe[ni] = 1
+    for index, marked in enumerate(fringe):
+        if not marked:
             continue
-        removed.append((x, y))
-        for nx, ny in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):
-            if 0 <= nx < w and 0 <= ny < h and not seen[ny * w + nx]:
-                queue.append((nx, ny))
-
-    removed_set = set(removed)
-    for x, y in removed:
-        r, g, b, _ = pix[x, y]
-        pix[x, y] = (r, g, b, 0)
-
-    # Decontaminate a 1-2 px boundary ring only where the pixel is still
-    # chromatically close to the measured magenta. Brown ink outlines have
-    # very different normalized RGB ratios and are therefore left untouched.
-    fringe = set()
-    for x, y in removed:
-        for dy in (-2, -1, 0, 1, 2):
-            for dx in (-2, -1, 0, 1, 2):
-                if max(abs(dx), abs(dy)) not in (1, 2):
-                    continue
-                nx, ny = x + dx, y + dy
-                if 0 <= nx < w and 0 <= ny < h and (nx, ny) not in removed_set:
-                    fringe.add((nx, ny))
-    for x, y in fringe:
+        x, y = index % w, index // w
         delta, distance = measures(x, y)
         if delta > 0.26 or distance > 155:
             continue
         r, g, b, a = pix[x, y]
-        # Pull red/blue toward green just enough to neutralize a magenta fringe.
         r = max(g, int(g + (r - g) * 0.62))
         b = max(g, int(g + (b - g) * 0.62))
         pix[x, y] = (r, g, b, a)
