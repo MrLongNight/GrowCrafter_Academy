@@ -62,15 +62,11 @@ def import_scene_documents(source_dir: str | Path, root: str | Path) -> dict[str
                 "schema_version": 1, "scene": scene,
                 "source_manifest": manifest_path.name, "source_guide": guide_path.name,
                 "asset_count": len(entries),
+                # Preserve every per-asset field from the source JSON, including
+                # scene-specific extensions such as row_scale_factors and custom
+                # animation/layout directives. Add one normalized lookup path.
                 "assets": [
-                    {"target_path": target, "layer": item.get("layer"), "mode": item.get("mode"),
-                     "size_class": item.get("size_class"), "columns": item.get("columns"),
-                     "rows": item.get("rows"), "frame_count": item.get("frame_count"),
-                     "background": item.get("background"), "blend_mode": item.get("blend_mode"),
-                     "anchor": item.get("anchor"), "change_type": item.get("change_type"),
-                     "replaces_or_extends": item.get("replaces_or_extends"),
-                     "description": item.get("description"),
-                     "cells_or_frames": item.get("cells_or_frames")}
+                    {**item, "target_path": target}
                     for target, item in zip(targets, entries)
                 ],
                 "scene_metadata": {k: v for k, v in data.items() if k != "assets"},
