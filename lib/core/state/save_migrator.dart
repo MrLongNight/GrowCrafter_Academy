@@ -6,7 +6,7 @@ import 'package:growcrafter_academy/core/config/plant_config.dart';
 /// fields are retained so newer optional metadata can survive older readers.
 abstract final class SaveMigrator {
   /// Latest supported game-state schema version.
-  static const int currentVersion = 6;
+  static const int currentVersion = 7;
 
   /// Applies migrations until [currentVersion] is reached.
   static Map<String, Object?> migrate(Map<String, Object?> source) {
@@ -35,6 +35,8 @@ abstract final class SaveMigrator {
           result = _migrateV4ToV5(result);
         case 5:
           result = _migrateV5ToV6(result);
+        case 6:
+          result = _migrateV6ToV7(result);
         default:
           throw FormatException(
             'No migration exists for save schema $version.',
@@ -261,4 +263,24 @@ Map<String, Object?> _migrateV5Plant(Object? rawPlant, int index) {
   return <String, Object?>{...plant}
     ..putIfAbsent('slotIndex', () => index < plantSlotCount ? index : null)
     ..['careStats'] = careStats;
+}
+
+
+Map<String, Object?> _migrateV6ToV7(Map<String, Object?> source) {
+  final result = Map<String, Object?>.from(source);
+  final rawWallet = source['wallet'];
+  if (rawWallet is! Map) {
+    throw const FormatException('Invalid wallet object in schema v6 save.');
+  }
+  final wallet = <String, Object?>{};
+  for (final entry in rawWallet.entries) {
+    if (entry.key is! String) {
+      throw const FormatException('Invalid wallet object key.');
+    }
+    wallet[entry.key as String] = entry.value;
+  }
+  wallet.putIfAbsent('ledger', () => <Object?>[]);
+  result['wallet'] = wallet;
+  result['schemaVersion'] = 7;
+  return result;
 }

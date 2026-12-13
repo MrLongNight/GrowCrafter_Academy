@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+- [M7] M7.1: Coins-Wallet mit typisiertem Transaktions-Ledger, Ausgaben-Schutz für Shop/gesetzliche Abzüge und Savegame-Migration v6→v7 ergänzt.
+
 - [Assets] `asset-dokumente.zip` auf die ausgewählten Asset- und Audio-Dokumente beschränkt.
 
 - [Assets] Alle Markdown-Assetdokumente aus `assets/`, `docs/assets/` und `game_assets/` als Repository-Archiv `asset-dokumente.zip` gebündelt.

@@ -29,6 +29,7 @@ void main() {
       expect(state.sim['nowUtc'], state.createdAtUtc.toIso8601String());
       expect(state.sim['accumulatorMicros'], 0);
       expect(state.wallet.coins, 500);
+      expect(state.wallet.ledger, isEmpty);
       expect(state.time.permanentFactor, SpeedFactor.x1);
       expect(state.sim['nowUtc'], state.lastSeenUtc.toIso8601String());
       expect(state.room.plantSlots, 3);
@@ -163,21 +164,21 @@ void main() {
       expect(() => GameState.fromJson(invalidRng), throwsFormatException);
     });
 
-    test('loads the frozen v1 JSON fixture and migrates it to v6', () async {
+    test('loads the frozen v1 JSON fixture and migrates it to v7', () async {
       final fixture = await File('test/fixtures/save/v1.json').readAsString();
       final source = jsonDecode(fixture) as Map<String, Object?>;
 
       final migrated = SaveMigrator.migrate(source);
       final state = GameState.fromJson(source);
 
-      expect(migrated['schemaVersion'], 6);
+      expect(migrated['schemaVersion'], 7);
       expect(migrated['progress'], <String, Object?>{'xp': 0});
-      expect(state.schemaVersion, 6);
+      expect(state.schemaVersion, 7);
       expect(state.progress['xp'], 0);
       expect(state.wallet.coins, 500);
     });
 
-    test('migrates the frozen v3 fixture to typed schema v6', () async {
+    test('migrates the frozen v3 fixture to typed schema v7', () async {
       final fixture = await File('test/fixtures/save/v3.json').readAsString();
       final source = jsonDecode(fixture) as Map<String, Object?>;
 
@@ -223,6 +224,27 @@ void main() {
       expect(state.plants.single.slotIndex, 0);
     });
 
+
+    test('migrates the frozen v6 fixture with an empty wallet ledger', () async {
+      final fixture = await File('test/fixtures/save/v6.json').readAsString();
+      final source = jsonDecode(fixture) as Map<String, Object?>;
+      final sourceWallet = source['wallet']! as Map<String, Object?>;
+
+      expect(sourceWallet.containsKey('ledger'), isFalse);
+
+      final migrated = SaveMigrator.migrate(source);
+      final state = GameState.fromJson(source);
+      final migratedWallet =
+          migrated['wallet']! as Map<String, Object?>;
+
+      expect(migrated['schemaVersion'], 7);
+      expect(migratedWallet['ledger'], <Object?>[]);
+      expect(state.schemaVersion, 7);
+      expect(state.wallet.coins, 500);
+      expect(state.wallet.ledger, isEmpty);
+      expect(sourceWallet.containsKey('ledger'), isFalse);
+    });
+
     test('rejects a save created by a newer app version', () {
       expect(
         () => SaveMigrator.migrate(<String, Object?>{'schemaVersion': 99}),
@@ -247,7 +269,7 @@ void main() {
         'plants': <Object?>[],
       });
       expect(migrated['unknown'], 'keep');
-      expect(migrated['schemaVersion'], 6);
+      expect(migrated['schemaVersion'], 7);
     });
   });
 }

@@ -83,3 +83,5 @@
 | D-054 | 2026-12-10 | Content-Review-Standard | Jeder Kursteil nutzt ein einheitliches Frontmatter, mindestens drei unabhängige Quellen, Lernziele, Basiswissen und Vertiefung; Status startet mit needsReview. | Release-Build lädt ausschließlich approved Inhalte. Review-Prozess und Prompt sind in docs/content_review dokumentiert. | fest |
 
 | D-055 | 2026-12-10 | KCanG-Rechtsstand 22.10.2026 | Besitzgrenzen (§ 3) und Drei-Pflanzen-Grenze (§ 9) bleiben bestehen; Straf-/Bußgeldschwellen (§§ 34,36) wurden geändert. | Compliance-Dokumente und zentrale Regeln müssen den amtlichen Stand 10.12.2026 abbilden. | fest |
+
+| D-056 | 2026-12-13 | M7.1 Wallet und Ledger | Wallet führt einen nicht mutierbaren Kontostand mit protokollierten Credits/Debits; Einnahmegründe sind `jobPay`, `adReward`, `iap`, `achievement`, Ausgaben ausschließlich `shopPurchase` und `fine`. | `SpendReason` enthält nur Shop-Kauf und gesetzliche Abzüge; Boosts, XP, Kurse und Prüfungen sind keine spendierbaren Gründe. Startkapital (`startingCoins = 500`) ist Anfangsbestand und kein Ledger-Eintrag. v6→v7 ergänzt ein leeres Ledger und erhält Coin-Stand sowie unbekannte optionale Wallet-Felder. | fest |

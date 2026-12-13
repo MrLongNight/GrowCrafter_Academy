@@ -63,7 +63,11 @@ void main() {
       final wallet = Wallet.fromJson({'coins': 125, 'ledgerVersion': 2});
 
       expect(wallet.coins, 125);
-      expect(wallet.toJson(), {'ledgerVersion': 2, 'coins': 125});
+      expect(wallet.toJson(), {
+        'ledgerVersion': 2,
+        'coins': 125,
+        'ledger': <Object?>[],
+      });
       expect(wallet.copyWith(coins: 75).coins, 75);
     });
 

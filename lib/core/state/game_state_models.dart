@@ -2,6 +2,18 @@ import 'package:growcrafter_academy/core/sim/equipment_setup.dart';
 import 'package:growcrafter_academy/core/sim/room_environment.dart';
 import 'package:growcrafter_academy/core/state/json_value.dart';
 
+export '../economy/wallet.dart' show
+    InsufficientFunds,
+    SpendReason,
+    Wallet,
+    WalletLedgerDirection,
+    WalletLedgerEntry,
+    WalletReason,
+    WalletTransactionApplied,
+    WalletTransactionFailure,
+    WalletTransactionRejected,
+    WalletTransactionResult;
+
 /// Immutable player preferences persisted with the game state.
 final class GameSettings {
   /// Creates validated settings.
@@ -86,48 +98,6 @@ final class GameSettings {
     'language': language,
     'examsEnabled': examsEnabled,
     'reminderIntervalHours': reminderIntervalHours,
-  };
-}
-
-/// Immutable wallet balance and forward-compatible wallet metadata.
-final class Wallet {
-  /// Creates a wallet with a non-negative coin balance.
-  new({required this.coins, Map<String, Object?> additionalFields = const {}})
-    : additionalFields = freezeJsonObject(additionalFields) {
-    if (coins < 0) {
-      throw ArgumentError.value(coins, 'coins');
-    }
-  }
-
-  /// Restores a wallet from its JSON representation.
-  factory fromJson(Map<String, Object?> json) {
-    final coins = json['coins'];
-    if (coins is! int || coins < 0) {
-      throw const FormatException('Invalid wallet.coins value.');
-    }
-    return Wallet(
-      coins: coins,
-      additionalFields: jsonAdditionalFields(json, const {'coins'}),
-    );
-  }
-
-  /// Current spendable coin balance.
-  final int coins;
-
-  /// Forward-compatible fields not yet modeled by this app version.
-  final Map<String, Object?> additionalFields;
-
-  /// Returns a copy with a changed coin balance.
-  Wallet copyWith({int? coins, Map<String, Object?>? additionalFields}) =>
-      Wallet(
-        coins: coins ?? this.coins,
-        additionalFields: additionalFields ?? this.additionalFields,
-      );
-
-  /// Serializes the wallet while preserving unknown optional metadata.
-  Map<String, Object?> toJson() => <String, Object?>{
-    ...copyJsonObject(additionalFields),
-    'coins': coins,
   };
 }
 
