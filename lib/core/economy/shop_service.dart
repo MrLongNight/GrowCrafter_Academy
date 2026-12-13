@@ -40,6 +40,7 @@ sealed class ShopPurchaseResult {
 /// Purchase completed with a new immutable game state.
 final class ShopPurchaseApplied extends ShopPurchaseResult {
   const ShopPurchaseApplied({required this.state, required this.item});
+
   /// Updated state containing the wallet debit and inventory credit.
   final GameState state;
 
@@ -50,6 +51,7 @@ final class ShopPurchaseApplied extends ShopPurchaseResult {
 /// Purchase rejected without changing the state.
 final class ShopPurchaseRejected extends ShopPurchaseResult {
   const ShopPurchaseRejected(this.reason);
+
   /// Reason the purchase was rejected.
   final ShopPurchaseFailure reason;
 }
@@ -123,6 +125,7 @@ final class ShopEquipApplied extends ShopEquipResult {
     required this.item,
     List<ShopCompatibilityWarning> warnings = const [],
   }) : warnings = List.unmodifiable(warnings);
+
   /// Updated state with the item installed and inventory decremented.
   final GameState state;
 
@@ -136,6 +139,7 @@ final class ShopEquipApplied extends ShopEquipResult {
 /// Equipment installation rejected without mutating state.
 final class ShopEquipRejected extends ShopEquipResult {
   const ShopEquipRejected(this.reason);
+
   /// Reason installation was rejected.
   final ShopEquipFailure reason;
 }
@@ -160,6 +164,7 @@ sealed class InventoryConsumptionResult {
 /// Inventory consumption succeeded.
 final class InventoryConsumptionApplied extends InventoryConsumptionResult {
   const InventoryConsumptionApplied(this.state);
+
   /// State with the consumed inventory amount removed.
   final GameState state;
 }
@@ -167,6 +172,7 @@ final class InventoryConsumptionApplied extends InventoryConsumptionResult {
 /// Inventory consumption failed without changing state.
 final class InventoryConsumptionRejected extends InventoryConsumptionResult {
   const InventoryConsumptionRejected(this.reason);
+
   /// Reason consumption was rejected.
   final InventoryConsumptionFailure reason;
 }
@@ -456,3 +462,4 @@ abstract final class ShopService {
     return List.unmodifiable(warnings);
   }
 }
+Formatted 1 file (1 changed) in 0.01 seconds.
