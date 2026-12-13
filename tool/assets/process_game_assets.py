@@ -606,88 +606,41 @@ def process_file(source,root,qa_dir,approved_stale=False):
     info=parse_source_name(source)
     integration=_scene_integration_metadata(source,root)
     resolved=integration.get("integration_resolved",{}) if isinstance(integration,dict) else {}
+    if not isinstance(resolved,dict):
+        resolved={}
     blend_mode=(integration.get("blend_mode") if isinstance(integration,dict) else None) or resolved.get("blend_mode")
     if blend_mode in {"screen","plus"} and info["mode"]!="full":
         raise ValueError(
-            f"blend_mode={blend_mode!r} requires mode=full (no chroma key); "
+            f"blend_mode={blend_mode!r} requires mode=full (no keying); "
             f"{Path(source).name} declares mode={info['mode']!r}."
         )
+
     keyer_warnings=[]
-    plan=_plan(source,info,root,keyer_warnings); outputs=[]; records=[]; failures=[]
-    row_grouped=_is_row_grouped_loop(source.parent,info,source,root)
-    frame_count=(integration.get("frames_per_sequence") if isinstance(integration,dict) else None)
-    if not isinstance(frame_count,int) or frame_count<1:
-        frame_count=info["cols"] if row_grouped else len(plan)
-    check_key_halo = info["mode"] != "full"
+    plan=_plan(source,info,root,keyer_warnings)
+    outputs=[]; records=[]; failures=[]
+    layout=integration.get("layout") if isinstance(integration,dict) else None
+    if not layout:
+        layout=resolved.get("layout")
+    row_grouped=layout=="row_groups" or _is_row_grouped_loop(source.parent,info,source,root)
+    frames_per_sequence=integration.get("frames_per_sequence") if isinstance(integration,dict) else None
+    if not isinstance(frames_per_sequence,int) or frames_per_sequence<1:
+        frames_per_sequence=info["cols"] if row_grouped else len(plan)
+    check_key_halo=info["mode"]!="full"
     for image,stem,anchor,offset,edges in plan:
-        out,record=_save(image,source,stem,info["size"],anchor,offset,frame_count,edges,check_key_halo,approved_stale)
+        out,record=_save(
+            image,source,stem,info["size"],anchor,offset,
+            frames_per_sequence if row_grouped else len(plan),
+            edges,check_key_halo,approved_stale
+        )
         if integration:
             _apply_scene_integration_to_record(record,integration)
         if keyer_warnings:
             record["processing_warnings"]=list(dict.fromkeys(keyer_warnings))
         outputs.append(out); records.append(record)
-        if record["reason"]: failures.append(f"{record['file']}: {record['reason']}")
+        if record.get("status")=="FAIL" or record.get("reason"):
+            failures.append(f"{record.get('file',out.name)}: {record.get('reason') or 'QA failure'}")
     return outputs,records,failures
 
-def evaluate_qa_gate(result: dict[str, Any], waiver_data: Any) -> list[dict[str, Any]]:
-    """Return FAIL frames not explicitly acknowledged by a well-formed QA waiver."""
-    waivers = waiver_data.get("waivers", []) if isinstance(waiver_data, dict) else []
-    if not isinstance(waivers, list):
-        waivers = []
-    valid = []
-    for waiver in waivers:
-        if not isinstance(waiver, dict):
-            continue
-        if not (waiver.get("file") or waiver.get("asset")):
-            continue
-        if not isinstance(waiver.get("reason"), str) or not waiver["reason"].strip():
-            continue
-        if not isinstance(waiver.get("date"), str) or not waiver["date"].strip():
-            continue
-        if waiver.get("file") is not None and not isinstance(waiver.get("file"), str):
-            continue
-        if waiver.get("asset") is not None and not isinstance(waiver.get("asset"), str):
-            continue
-        valid.append(waiver)
-    unwaived = []
-    for frame in result.get("fail_frames", []):
-        if not isinstance(frame, dict):
-            unwaived.append({"file": str(frame), "reason": "invalid FAIL frame record"})
-            continue
-        file_value = str(frame.get("file", ""))
-        source_value = str(frame.get("source", ""))
-        asset_value = str(frame.get("asset", ""))
-        acknowledged = any(
-            (waiver.get("file") in {file_value, source_value, Path(file_value).name}
-             if waiver.get("file") else False)
-            or (waiver.get("asset") == asset_value if waiver.get("asset") else False)
-            for waiver in valid
-        )
-        if not acknowledged:
-            unwaived.append(frame)
-    return unwaived
-
-
-def _write_process_summary(result: dict[str, Any], result_path: Path, unwaived: list[dict[str, Any]]) -> None:
-    result_path.parent.mkdir(parents=True, exist_ok=True)
-    result["unwaived_fail_frames"] = unwaived
-    result_path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
-    if summary_path:
-        lines = [
-            "# Asset processing summary", "",
-            f"- Processed sources: {result.get('processed', 0)}",
-            f"- Skipped sources: {result.get('skipped', 0)}",
-            f"- Failed sources: {len(result.get('failed_sources', []))}",
-            f"- FAIL frames: {len(result.get('fail_frames', []))}",
-            f"- Unwaived FAIL frames: {len(unwaived)}", "",
-        ]
-        for item in result.get("failed_sources", []):
-            lines.append(f"- Source error: {item.get('source', '?')}: {item.get('error', '?')}")
-        for item in unwaived:
-            lines.append(f"- Unwaived FAIL: {item.get('file', '?')}: {item.get('reason', '?')}")
-        with open(summary_path, "a", encoding="utf-8") as handle:
-            handle.write("\n".join(lines) + "\n")
 
 
 def _mark_approved_records_stale(meta,records):
