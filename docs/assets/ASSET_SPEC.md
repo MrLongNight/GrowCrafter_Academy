@@ -107,15 +107,22 @@ Alle Zielgrößen sind fest an die Referenz-Szene **1920×1080 (≈ 3,0 m Raumh�
 
 ## 7. Eingang, Ausgabeformat & automatisches Pre-QA-Gate
 
+### Drive-Transfer als verpflichtende Eingangs-Stufe
+
+Jeder Lauf von `.github/workflows/process-game-assets.yml` beginnt nach Checkout, Laufzeit-Setup und Unit-Tests mit dem Download des öffentlichen Google-Drive-Transferordners `1LCEfE12TT5wLepw6aqlqmcrJuBkD3yPb`. Diese Übernahme erfolgt **vor** Bild- und Audioverarbeitung. Der Workflow nutzt bevorzugt konfigurierte `GOOGLE_DRIVE_API_KEY`- bzw. `GOOGLE_SERVICE_ACCOUNT_JSON`-Secrets oder eine optionale rclone-Konfiguration; ohne Secrets wird der öffentliche Betrachterzugriff über `gdown` genutzt. Schlägt der externe Download fehl, wird dies als konkrete GitHub-Actions-Warnung protokolliert und der vorhandene Repository-Bestand weiterverarbeitet.
+
+Transfer-Dateinamen mit `--` kodieren Pfadtrenner, z. B. `scenes--growshop--l2_dynamic--shelf_set_a__grid4x2__s_NEW.png` → `game_assets/scenes/growshop/l2_dynamic/shelf_set_a__grid4x2__s_NEW.png`. Dateien mit einem expliziten `game_assets/`-Präfix behalten diesen Zielpfad. Optionale Manifest-/Indexdateien können Dateinamen auf Repository-Zielpfade abbilden; begleitende JSON-/Markdown-Dateien werden mit Zeitstempel und Batch-Kennung unter `game_assets/_transfer_logs/` archiviert. Die unbearbeiteten `*_NEW`-Originale bleiben neben ihren QA-/FAIL-Ausgaben erhalten.
+
+
 - **Bild-Eingänge:** `<name>__<modus>__<groesse>_NEW.png`, `.jpg`, `.jpeg` oder `.webp`.
 - **Bild-Ausgaben:** ausschließlich WebP: `<name>_<typ>[_f01..fNN]_<QA|FAIL|OK>.webp`. Es werden keine verarbeiteten PNG/JPEG-Dateien erzeugt.
 - **WebP-Encoding:** Qualität 90, `method=6`; kleine `xs`-Sprites dürfen verlustfrei gespeichert werden. Transparente Modi behalten ihren Alpha-Kanal.
 - **Direkter Upload:** Gemini (Nano Banana) ist der bevorzugte Weg; neue Roh-Sheets werden direkt unter `game_assets/scenes/` oder `game_assets/sprites/` gepusht. Die Import-Queue ist optional.
-- **Action:** `.github/workflows/growcrafter-game-assets-pipeline.yml` verarbeitet direkte Rohbild-Eingänge und Audio-Dateien. Verarbeitete Audio-Dateien werden ausschließlich als `.ogg` abgelegt.
+- **Action:** `.github/workflows/process-game-assets.yml` verarbeitet direkte Rohbild-Eingänge und Audio-Dateien. Verarbeitete Audio-Dateien werden ausschließlich als `.ogg` abgelegt.
 
 ## 8. Automatisches Pre-QA-Gate & Freigabe
 
-Die GitHub Action (`.github/workflows/growcrafter-game-assets-pipeline.yml`) verarbeitet direkte `*_NEW.{png,jpg,jpeg,webp}`-Eingänge und erzeugt ausschließlich WebP-Ausgaben mit Qualität 90 / Methode 6. Sie prüft jedes erzeugte Bild vollautomatisch:
+Die GitHub Action (`.github/workflows/process-game-assets.yml`) verarbeitet direkte `*_NEW.{png,jpg,jpeg,webp}`-Eingänge und erzeugt ausschließlich WebP-Ausgaben mit Qualität 90 / Methode 6. Sie prüft jedes erzeugte Bild vollautomatisch:
 - **Leere Zelle:** < 1 % nicht-transparente Pixel → `_FAIL`
 - **Key-Reste / Magenta-Halo:** > 0,5 % Randpixel nahe gemessener Key-Farbe → `_FAIL`
 - **Abgeschnittenes Motiv:** > 20 % opake Pixel direkt an einer ursprünglichen Zell-Schnittkante → `_FAIL`

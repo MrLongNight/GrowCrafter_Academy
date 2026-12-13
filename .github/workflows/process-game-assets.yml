@@ -1,4 +1,4 @@
-name: GrowCrafter Game Assets Pipeline (Image + Audio QA)
+name: GrowCrafter Game Assets Pipeline (Drive Sync + Image + Audio QA)
 
 on:
   workflow_dispatch:
@@ -8,7 +8,7 @@ on:
         required: false
         type: string
       force_reprocess:
-        description: "Re-download and reprocess even if _QA/_OK/_FAIL already exists"
+        description: "Force reprocessing of existing QA/OK/FAIL siblings"
         required: false
         default: false
         type: boolean
@@ -31,23 +31,23 @@ on:
       - "game_assets/**/*_NEW.m4a"
       - "game_assets/**/*_NEW.flac"
       - "tool/assets/**"
-      - ".github/workflows/growcrafter-game-assets-pipeline.yml"
+      - ".github/workflows/process-game-assets.yml"
 
 permissions:
   contents: write
 
 concurrency:
-  group: growcrafter-asset-pipeline-${{ github.ref }}
+  group: growcrafter-game-assets-pipeline-main
   cancel-in-progress: false
 
 jobs:
   process-assets:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Checkout main
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref_name }}
+          ref: main
           fetch-depth: 0
 
       - name: Set up Python 3.12
@@ -55,34 +55,34 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install Python image dependencies
-        run: python -m pip install --disable-pip-version-check Pillow
+      - name: Install Python dependencies (Pillow, gdown & Drive API auth)
+        run: python -m pip install --disable-pip-version-check Pillow gdown requests google-auth
 
-      - name: Detect pending audio files
-        id: check_audio
-        shell: bash
-        run: |
-          if find game_assets -type f \( -name '*_NEW.wav' -o -name '*_NEW.mp3' -o -name '*_NEW.ogg' -o -name '*_NEW.m4a' -o -name '*_NEW.flac' \) 2>/dev/null | grep -q .; then
-            echo "has_audio=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "has_audio=false" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Install ffmpeg (only when audio files need processing)
-        if: steps.check_audio.outputs.has_audio == 'true' && (github.event_name != 'workflow_dispatch' || inputs.run_audio == true)
+      - name: Install ffmpeg
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg
+          sudo apt-get install -y -qq ffmpeg rclone
 
       - name: Run asset pipeline unit tests
-        run: |
-          if [ -d tool/assets ] && find tool/assets -name 'test_*.py' | grep -q .; then
-            python -m unittest discover -s tool/assets -p 'test_*.py' -v
-          else
-            echo "No unit tests found under tool/assets; skipping."
-          fi
+        run: python -m unittest discover -s tool/assets -p 'test_*.py' -v
 
-      - name: Download pending _NEW image sources from game_assets/import_queue.json
+      # This is deliberately the first asset-processing/import step in every run.
+      - name: Sync transfer files from Google Drive folder into game_assets/
+        id: drive_sync
+        shell: bash
+        env:
+          GOOGLE_DRIVE_API_KEY: ${{ secrets.GOOGLE_DRIVE_API_KEY }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          RCLONE_CONFIG_B64: ${{ secrets.RCLONE_CONFIG_B64 }}
+          RCLONE_REMOTE: ${{ vars.RCLONE_REMOTE || 'gdrive' }}
+        run: |
+          set -euo pipefail
+          python tool/assets/sync_drive_transfer.py \
+            --folder-id "1LCEfE12TT5wLepw6aqlqmcrJuBkD3yPb" \
+            --root game_assets \
+            --workdir build/drive-transfer
+
+      - name: Download optional import_queue.json image sources
         shell: bash
         env:
           ONLY_IDS: ${{ inputs.only_ids || '' }}
@@ -92,7 +92,7 @@ jobs:
           set -euo pipefail
           QUEUE_FILE="game_assets/import_queue.json"
           if [[ ! -f "$QUEUE_FILE" ]]; then
-            echo "No $QUEUE_FILE found; skipping URL downloads."
+            echo "No $QUEUE_FILE found; skipping optional URL downloads."
             exit 0
           fi
 
@@ -119,8 +119,6 @@ jobs:
             id="$(jq -r '.id' <<< "$entry")"
             url="$(jq -r '.url' <<< "$entry")"
             target_path="$(jq -r '.target_path' <<< "$entry")"
-
-            # Safety checks: only trusted Game Asset Studio URLs and safe game_assets/ paths
             case "$url" in
               https://nebulacafe.studio/api/image/*) ;;
               *) echo "Rejected untrusted URL for $id: $url"; exit 1 ;;
@@ -129,68 +127,67 @@ jobs:
               echo "Rejected target_path (must be under game_assets/ and end in _NEW.{png,jpg,jpeg,webp}): $target_path"
               exit 1
             fi
-
             if [[ -f "$target_path" && "$FORCE_REPROCESS" != "true" ]]; then
-              echo "Skipping download (already exists): $target_path"
+              echo "Skipping queue download (already exists): $target_path"
               continue
             fi
-
             mkdir -p "$(dirname "$target_path")"
-            echo "Downloading [$id] -> $target_path"
+            echo "Downloading queue item [$id] -> $target_path"
             curl --fail --location --silent --show-error \
               --retry 6 --retry-all-errors --retry-delay 3 --retry-max-time 180 \
               --connect-timeout 20 --max-time 120 \
               --output "$target_path" "$url"
-
-            # Verify that the downloaded source is a supported image format.
             python - "$target_path" <<'PY'
           import sys
           from PIL import Image
-          path = sys.argv[1]
-          with Image.open(path) as image:
+          with Image.open(sys.argv[1]) as image:
               if image.format not in {"PNG", "JPEG", "WEBP"}:
                   raise SystemExit(f"Unsupported image format: {image.format}")
               image.verify()
           PY
           done < "$selection_file"
 
+      - name: Detect pending audio files
+        id: check_audio
+        shell: bash
+        run: |
+          if find game_assets -type f \( -name '*_NEW.wav' -o -name '*_NEW.mp3' -o -name '*_NEW.ogg' -o -name '*_NEW.m4a' -o -name '*_NEW.flac' \) 2>/dev/null | grep -q .; then
+            echo "has_audio=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_audio=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Process images (Keying, Slicing, Size-Class Scaling, Loop Alignment, Pre-QA & Contact Sheets)
         shell: bash
         env:
           ONLY_IDS: ${{ inputs.only_ids || '' }}
           FORCE_REPROCESS: ${{ inputs.force_reprocess || 'false' }}
+          DRIVE_SYNC_CHANGED: ${{ steps.drive_sync.outputs.changed || 'false' }}
         run: |
           set -euo pipefail
           args=(--root game_assets --qa-dir build/asset-qa)
           if [[ -n "$ONLY_IDS" ]]; then
             IFS=',' read -r -a id_list <<< "$ONLY_IDS"
-            for id in "${id_list[@]}"; do
-              args+=(--only "$id")
-            done
+            for id in "${id_list[@]}"; do args+=(--only "$id"); done
           fi
-          if [[ "$FORCE_REPROCESS" == "true" ]]; then
+          if [[ "$FORCE_REPROCESS" == "true" || "$DRIVE_SYNC_CHANGED" == "true" ]]; then
             args+=(--force)
           fi
           python tool/assets/process_game_assets.py "${args[@]}"
 
-      - name: Process audio (OGG Vorbis conversion, Trim/Loudness & Pre-QA)
+      - name: Process audio (OGG Vorbis 44.1 kHz, Trim/Normalize & Pre-QA)
         if: steps.check_audio.outputs.has_audio == 'true' && (github.event_name != 'workflow_dispatch' || inputs.run_audio == true)
         shell: bash
         env:
           FORCE_REPROCESS: ${{ inputs.force_reprocess || 'false' }}
+          DRIVE_SYNC_CHANGED: ${{ steps.drive_sync.outputs.changed || 'false' }}
         run: |
           set -euo pipefail
-          if [[ -f tool/assets/process_audio.py ]]; then
-            args=(--root game_assets)
-            if [[ "$FORCE_REPROCESS" == "true" ]]; then
-              args+=(--force)
-            fi
-            python tool/assets/process_audio.py "${args[@]}"
-          else
-            echo "tool/assets/process_audio.py not found yet; skipping audio processing."
-          fi
+          args=(--root game_assets)
+          if [[ "$FORCE_REPROCESS" == "true" || "$DRIVE_SYNC_CHANGED" == "true" ]]; then args+=(--force); fi
+          python tool/assets/process_audio.py "${args[@]}"
 
-      - name: Upload Checkerboard QA Contact Sheets & Summary Artifact
+      - name: Upload QA contact sheets, reports & transfer log artifact
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -198,10 +195,11 @@ jobs:
           path: |
             build/asset-qa/
             game_assets/**/QA_REPORT.md
+            game_assets/_transfer_logs/
           if-no-files-found: warn
           retention-days: 30
 
-      - name: Commit processed assets, metadata & QA reports back to main
+      - name: Commit imported sources, processed assets, metadata & QA reports to main
         if: success()
         shell: bash
         run: |
@@ -210,16 +208,19 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A game_assets/
           if git diff --cached --quiet; then
-            echo "No new processed assets to commit."
+            echo "No new or processed assets to commit."
             exit 0
           fi
-          git commit -m "Process game assets (_NEW -> _QA/_FAIL) [skip ci]"
-          original_head="$(git rev-parse HEAD)"
+          git commit -m "Sync Drive and process game assets [skip ci]"
           for attempt in 1 2 3 4 5; do
-            git fetch origin "${{ github.ref_name }}"
-            git reset --hard "$original_head"
-            git rebase "origin/${{ github.ref_name }}"
-            if git push origin "HEAD:${{ github.ref_name }}"; then
+            git fetch origin main
+            if ! git rebase origin/main; then
+              echo "Rebase conflict on attempt $attempt/5."
+              git rebase --abort || true
+              exit 1
+            fi
+            if git push origin HEAD:main; then
+              echo "Committed and pushed all transfer and QA outputs to main."
               exit 0
             fi
             echo "Push raced with another main commit (attempt $attempt/5); retrying..."

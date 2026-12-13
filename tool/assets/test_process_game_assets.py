@@ -10,6 +10,7 @@ from process_game_assets import (
 )
 from process_audio import parse_audio_source_name, _peak_correction_db
 from sync_ok_to_runtime import _runtime_rel
+from sync_drive_transfer import transfer_target_path
 
 
 class GameAssetPipelineTests(unittest.TestCase):
@@ -129,6 +130,56 @@ class GameAssetPipelineTests(unittest.TestCase):
                          ("clip_fan_low", "loop", "flac"))
         with self.assertRaises(ValueError):
             parse_audio_source_name("clip fan loop.mp3")
+
+    def test_drive_transfer_double_dash_path_mapping(self):
+        target = transfer_target_path(
+            "scenes--growshop--l2_dynamic--shelf_set_a__grid4x2__s_NEW.png",
+            "game_assets",
+        )
+        self.assertEqual(
+            target.as_posix(),
+            "game_assets/scenes/growshop/l2_dynamic/shelf_set_a__grid4x2__s_NEW.png",
+        )
+
+    def test_drive_transfer_prefixed_game_assets_path_is_preserved(self):
+        target = transfer_target_path(
+            "game_assets/scenes/growshop/l2_dynamic/cat__loop6x1__s_NEW.png",
+            "game_assets",
+        )
+        self.assertEqual(
+            target.as_posix(),
+            "game_assets/scenes/growshop/l2_dynamic/cat__loop6x1__s_NEW.png",
+        )
+
+    def test_drive_transfer_documents_go_to_timestamped_log_folder(self):
+        target = transfer_target_path(
+            "batch_manifest.json",
+            "game_assets",
+            batch_name="growshop_batch_01",
+            timestamp="20261213T055700Z",
+        )
+        self.assertEqual(
+            target.as_posix(),
+            "game_assets/_transfer_logs/20261213T055700Z_growshop_batch_01/batch_manifest.json",
+        )
+
+    def test_workflow_enforces_required_processing_order(self):
+        workflow = (
+            Path(__file__).resolve().parents[2]
+            / ".github"
+            / "workflows"
+            / "process-game-assets.yml"
+        ).read_text(encoding="utf-8")
+        ordered_steps = [
+            "Run asset pipeline unit tests",
+            "Sync transfer files from Google Drive folder into game_assets/",
+            "Process images (Keying, Slicing, Size-Class Scaling, Loop Alignment, Pre-QA & Contact Sheets)",
+            "Process audio (OGG Vorbis 44.1 kHz, Trim/Normalize & Pre-QA)",
+            "Upload QA contact sheets, reports & transfer log artifact",
+            "Commit imported sources, processed assets, metadata & QA reports to main",
+        ]
+        positions = [workflow.index(f"- name: {name}") for name in ordered_steps]
+        self.assertEqual(positions, sorted(positions))
 
     def test_runtime_mirror_maps_only_approved_webp_and_ogg(self):
         self.assertEqual(
