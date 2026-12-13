@@ -211,6 +211,29 @@ class GameAssetPipelineTests(unittest.TestCase):
         self.assertEqual(_peak_correction_db(-4.0), 0.0)
         self.assertAlmostEqual(_peak_correction_db(-0.8,target_dbfs=-1.3), -0.8)
 
+    def test_music_loop_vorbis_peak_overshoot_is_corrected_before_qa(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp) / "audio" / "music"
+            folder.mkdir(parents=True)
+            source = folder / "ambient_loop__loop_NEW.ogg"
+            source.write_bytes(b"source")
+
+            def fake_encode(_source, output, *_args, **_kwargs):
+                output.write_bytes(b"encoded")
+
+            with patch("process_audio._probe", side_effect=[
+                ({"channels": 2, "sample_rate": "44100"}, 12.0),
+                ({"channels": 2, "sample_rate": "44100"}, 12.0),
+            ]), patch("process_audio._run_ffmpeg", side_effect=fake_encode), \
+                 patch("process_audio._apply_peak_headroom", return_value=(-1.5, -20.0, -0.8)) as headroom, \
+                 patch("process_audio._loop_boundary_check", return_value=True):
+                output, record, error = process_audio.process_file(source)
+
+            headroom.assert_called_once_with(output, 2, target_dbfs=-1.3)
+            self.assertIsNone(error)
+            self.assertEqual(record["status"], "QA")
+            self.assertEqual(output.name, "ambient_loop_QA.ogg")
+
     def test_audio_schema_accepts_flac_and_rejects_bad_names(self):
         parsed = parse_audio_source_name("clip_fan_low__loop_NEW.flac")
         self.assertEqual((parsed["name"], parsed["kind"], parsed["ext"]),

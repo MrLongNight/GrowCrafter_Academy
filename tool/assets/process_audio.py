@@ -68,12 +68,12 @@ def _peak_correction_db(current_peak,target_dbfs=-3.0,safety_db=0.3):
     if current_peak==float("-inf"): raise ValueError("komplette Stille")
     return min(0.0,target_dbfs-current_peak-safety_db)
 
-def _apply_peak_headroom(path,channels):
+def _apply_peak_headroom(path,channels,target_dbfs=-3.0):
     """Re-encode only when decoded OGG peak exceeds the -1 dBFS ceiling."""
     peak,mean,_=_volume_stats(path)
     correction=0.0
     if peak>-1.0:
-        correction=_peak_correction_db(peak)
+        correction=_peak_correction_db(peak,target_dbfs=target_dbfs)
         fixed=path.with_name(path.stem+"_peakfix.ogg")
         _run(["ffmpeg","-hide_banner","-nostdin","-y","-i",str(path),"-map","0:a:0","-vn",
               "-af",f"volume={correction:.2f}dB","-ar","44100","-ac",str(channels),
@@ -98,8 +98,14 @@ def _loop_boundary_check(path):
     return max(abs(first[c]-last[-channels+c]) for c in range(channels)) <= 0.65
 
 def _has_processed(folder,name,kind):
-    return any(p.is_file() and p.name.startswith(f"{name}_{kind}_") and
-               p.name.endswith(("_QA.ogg","_OK.ogg","_FAIL.ogg")) for p in folder.iterdir())
+    matches=[
+        p for p in folder.iterdir()
+        if p.is_file() and p.name.startswith(f"{name}_{kind}_")
+        and p.name.endswith(("_QA.ogg","_OK.ogg","_FAIL.ogg"))
+    ]
+    if any(p.name.endswith("_FAIL.ogg") for p in matches):
+        return False
+    return any(p.name.endswith(("_QA.ogg","_OK.ogg")) for p in matches)
 
 def process_file(source):
     info=parse_audio_source_name(source)
@@ -112,11 +118,10 @@ def process_file(source):
         _,duration=_probe(source)
         _run_ffmpeg(source,output,info["kind"],channels,target)
         _,out_duration=_probe(output)
-        correction=0.0
-        if info["kind"]=="oneshot":
-            peak,mean,correction=_apply_peak_headroom(output,channels)
-        else:
-            peak,mean,_=_volume_stats(output)
+        peak_target=-3.0 if info["kind"]=="oneshot" else -1.3
+        peak,mean,correction=_apply_peak_headroom(
+            output,channels,target_dbfs=peak_target
+        )
         if out_duration<0.05: raise ValueError("nach Stille-Trim bleibt weniger als 50 ms Audio")
         if peak==float("-inf") or mean==float("-inf"): raise ValueError("komplette Stille nach Verarbeitung")
         if peak>-1.0: raise ValueError(f"Peak liegt über der zulässigen -1 dBFS-Grenze ({peak:.2f} dBFS)")
@@ -152,6 +157,9 @@ def process_root(root="game_assets",force=False):
             except ValueError as exc: report.append(f"- FAIL {source.name}: {exc}"); continue
             if not force and _has_processed(folder,info["name"],info["kind"]):
                 report.append(f"- SKIP {source.name}: processed sibling already exists"); continue
+            previous_fail=source.with_name(f"{info['name']}_{info['kind']}_FAIL.ogg")
+            if previous_fail.exists():
+                previous_fail.unlink()
             path,record,error=process_file(source)
             stem=f"{info['name']}_{info['kind']}_"
             meta["audio"]=[entry for entry in meta["audio"]
