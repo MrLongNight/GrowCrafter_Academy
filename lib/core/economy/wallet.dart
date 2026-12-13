@@ -349,18 +349,16 @@ final class Wallet {
   }
 }
 
-bool _isReasonAllowed(
-  WalletLedgerDirection direction,
-  WalletReason reason,
-) => switch (direction) {
-  WalletLedgerDirection.credit =>
-    reason == WalletReason.jobPay ||
-        reason == WalletReason.adReward ||
-        reason == WalletReason.iap ||
-        reason == WalletReason.achievement,
-  WalletLedgerDirection.debit =>
-    reason == WalletReason.shopPurchase || reason == WalletReason.fine,
-};
+bool _isReasonAllowed(WalletLedgerDirection direction, WalletReason reason) =>
+    switch (direction) {
+      WalletLedgerDirection.credit =>
+        reason == WalletReason.jobPay ||
+            reason == WalletReason.adReward ||
+            reason == WalletReason.iap ||
+            reason == WalletReason.achievement,
+      WalletLedgerDirection.debit =>
+        reason == WalletReason.shopPurchase || reason == WalletReason.fine,
+    };
 
 WalletLedgerDirection _readDirection(Object? value) => switch (value) {
   'credit' => WalletLedgerDirection.credit,

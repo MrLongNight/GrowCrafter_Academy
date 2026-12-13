@@ -113,9 +113,12 @@ void main() {
 
   group('Wallet persistence', () {
     test('round-trips the ledger and preserves optional metadata', () {
-      final created = Wallet(coins: 500, additionalFields: {'future': true})
-          .credit(amount: 40, reason: WalletReason.jobPay, atUtc: now)
-          as WalletTransactionApplied;
+      final created =
+          Wallet(coins: 500, additionalFields: {'future': true}).credit(
+            amount: 40,
+            reason: WalletReason.jobPay,
+            atUtc: now,
+          ) as WalletTransactionApplied;
       final restored = Wallet.fromJson(created.wallet.toJson());
 
       expect(restored.toJson(), created.wallet.toJson());

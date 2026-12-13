@@ -225,25 +225,27 @@ void main() {
     });
 
 
-    test('migrates the frozen v6 fixture with an empty wallet ledger', () async {
-      final fixture = await File('test/fixtures/save/v6.json').readAsString();
-      final source = jsonDecode(fixture) as Map<String, Object?>;
-      final sourceWallet = source['wallet']! as Map<String, Object?>;
+    test(
+      'migrates the frozen v6 fixture with an empty wallet ledger',
+      () async {
+        final fixture = await File('test/fixtures/save/v6.json').readAsString();
+        final source = jsonDecode(fixture) as Map<String, Object?>;
+        final sourceWallet = source['wallet']! as Map<String, Object?>;
 
-      expect(sourceWallet.containsKey('ledger'), isFalse);
+        expect(sourceWallet.containsKey('ledger'), isFalse);
 
-      final migrated = SaveMigrator.migrate(source);
-      final state = GameState.fromJson(source);
-      final migratedWallet =
-          migrated['wallet']! as Map<String, Object?>;
+        final migrated = SaveMigrator.migrate(source);
+        final state = GameState.fromJson(source);
+        final migratedWallet = migrated['wallet']! as Map<String, Object?>;
 
-      expect(migrated['schemaVersion'], 7);
-      expect(migratedWallet['ledger'], <Object?>[]);
-      expect(state.schemaVersion, 7);
-      expect(state.wallet.coins, 500);
-      expect(state.wallet.ledger, isEmpty);
-      expect(sourceWallet.containsKey('ledger'), isFalse);
-    });
+        expect(migrated['schemaVersion'], 7);
+        expect(migratedWallet['ledger'], <Object?>[]);
+        expect(state.schemaVersion, 7);
+        expect(state.wallet.coins, 500);
+        expect(state.wallet.ledger, isEmpty);
+        expect(sourceWallet.containsKey('ledger'), isFalse);
+      },
+    );
 
     test('rejects a save created by a newer app version', () {
       expect(

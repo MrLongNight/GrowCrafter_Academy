@@ -265,7 +265,6 @@ Map<String, Object?> _migrateV5Plant(Object? rawPlant, int index) {
     ..['careStats'] = careStats;
 }
 
-
 Map<String, Object?> _migrateV6ToV7(Map<String, Object?> source) {
   final result = Map<String, Object?>.from(source);
   final rawWallet = source['wallet'];

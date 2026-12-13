@@ -2,17 +2,18 @@ import 'package:growcrafter_academy/core/sim/equipment_setup.dart';
 import 'package:growcrafter_academy/core/sim/room_environment.dart';
 import 'package:growcrafter_academy/core/state/json_value.dart';
 
-export '../economy/wallet.dart' show
-    InsufficientFunds,
-    SpendReason,
-    Wallet,
-    WalletLedgerDirection,
-    WalletLedgerEntry,
-    WalletReason,
-    WalletTransactionApplied,
-    WalletTransactionFailure,
-    WalletTransactionRejected,
-    WalletTransactionResult;
+export '../economy/wallet.dart'
+    show
+        InsufficientFunds,
+        SpendReason,
+        Wallet,
+        WalletLedgerDirection,
+        WalletLedgerEntry,
+        WalletReason,
+        WalletTransactionApplied,
+        WalletTransactionFailure,
+        WalletTransactionRejected,
+        WalletTransactionResult;
 
 /// Immutable player preferences persisted with the game state.
 final class GameSettings {

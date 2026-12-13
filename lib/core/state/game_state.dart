@@ -32,7 +32,10 @@ final class GameState {
         'appearance': <String, Object?>{},
         'jobId': null,
       },
-      'wallet': <String, Object?>{'coins': startingCoins, 'ledger': <Object?>[]},
+      'wallet': <String, Object?>{
+        'coins': startingCoins,
+        'ledger': <Object?>[],
+      },
       'inventory': <Object?>[],
       'unlocks': <String, Object?>{
         'courseProgress': <String, Object?>{},
