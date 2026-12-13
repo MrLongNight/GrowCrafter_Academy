@@ -1,0 +1,16 @@
+{
+  "assets": [
+    {
+      "file": "cleanplate_full_QA.webp",
+      "w": 1920,
+      "h": 1080,
+      "anchor": "center",
+      "offset_x": 0,
+      "offset_y": 0,
+      "frames": 1,
+      "sha256": "b7626e2a70c8b542deb3f3a18ed173ba502dade901c1f55d2841f1d8fcaec6b2",
+      "status": "QA",
+      "reason": null
+    }
+  ]
+}

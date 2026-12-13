@@ -1,0 +1,28 @@
+{
+  "assets": [
+    {
+      "file": "grow_tent_01_trans_QA.webp",
+      "w": 550,
+      "h": 720,
+      "anchor": "center",
+      "offset_x": 0,
+      "offset_y": 0,
+      "frames": 2,
+      "sha256": "f089888005c8cd712f513fdd3ea16642c3f816f78601b0428a7deeb8c36efd9f",
+      "status": "QA",
+      "reason": null
+    },
+    {
+      "file": "grow_tent_02_trans_QA.webp",
+      "w": 550,
+      "h": 720,
+      "anchor": "center",
+      "offset_x": 0,
+      "offset_y": 0,
+      "frames": 2,
+      "sha256": "0e2474bcc6b1c5048462e1c0165666d72cb49cf01508d18787433016f5eb0a7d",
+      "status": "QA",
+      "reason": null
+    }
+  ]
+}

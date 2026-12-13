@@ -7,7 +7,7 @@
       "channels": 2,
       "codec": "vorbis",
       "target_lufs": -16,
-      "sha256": "f0a4594260e5131b2e5cd8d82388337fe13be6fe56bc55b67fcd1ea1bd097e90",
+      "sha256": "d49309bf33ef89764443b87be34b3398236bc952ef1ca18f0567836637691fe5",
       "status": "FAIL",
       "reason": "Peak liegt über der zulässigen -1 dBFS-Grenze (-0.80 dBFS)"
     },
@@ -18,7 +18,7 @@
       "channels": 2,
       "codec": "vorbis",
       "target_lufs": -16,
-      "sha256": "5c64bf7506d7b60e9db55c8b13461a159e2b62a5ea3b02e964ec02e36641ed47",
+      "sha256": "56fbb84e182d8725e45fa5b108cd3ac3e0779137107b21e0bc9840480d929f8c",
       "status": "FAIL",
       "reason": "Peak liegt über der zulässigen -1 dBFS-Grenze (-0.70 dBFS)"
     },
@@ -29,7 +29,7 @@
       "channels": 2,
       "codec": "vorbis",
       "target_lufs": -16,
-      "sha256": "327171f30261500169dc9f3808afc3fcfb4107807e3159494f696137f7e1f3e2",
+      "sha256": "9a716a37516df0ddfdaa34ed615ab78d1e95548bfe0e2d8e004b28e7ff82c987",
       "status": "FAIL",
       "reason": "Peak liegt über der zulässigen -1 dBFS-Grenze (-0.80 dBFS)"
     },
@@ -40,7 +40,7 @@
       "channels": 2,
       "codec": "vorbis",
       "target_lufs": -16,
-      "sha256": "412acfb367f685d987a211b83c6648055afb6ffb3555e92a6d06b3648df42fb4",
+      "sha256": "ed90cce8bd8c597ce653467ca2aaa9de4ab7a28c3229562f85206798497aa44e",
       "status": "FAIL",
       "reason": "Peak liegt über der zulässigen -1 dBFS-Grenze (-0.80 dBFS)"
     },
@@ -51,7 +51,7 @@
       "channels": 2,
       "codec": "vorbis",
       "target_lufs": -16,
-      "sha256": "9ca15c9b99c51ddd43f58d5e9a108902cc08bd5a6ece8bca115aeef238bdf681",
+      "sha256": "ef4b22a961fb345c32697ae728dcb937b3c59541213158644010f1c9e7750115",
       "status": "FAIL",
       "reason": "Peak liegt über der zulässigen -1 dBFS-Grenze (-0.60 dBFS)"
     }

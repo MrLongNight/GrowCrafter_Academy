@@ -1,0 +1,52 @@
+{
+  "assets": [
+    {
+      "file": "stadt_strasse_01_full_QA.webp",
+      "w": 1920,
+      "h": 1080,
+      "anchor": "center",
+      "offset_x": 0,
+      "offset_y": 0,
+      "frames": 1,
+      "sha256": "f93d2ae07d20fd83e3ee070add4540f171a4b260cbe5de8bfe3bd8bcdb5e4b6c",
+      "status": "QA",
+      "reason": null
+    },
+    {
+      "file": "stadt_strasse_01_abend_full_QA.webp",
+      "w": 1920,
+      "h": 1080,
+      "anchor": "center",
+      "offset_x": 0,
+      "offset_y": 0,
+      "frames": 1,
+      "sha256": "55a116e46edde0ff0cd115b7c8eec60fb490404dd40b7d305c3ceb4c03834ffe",
+      "status": "QA",
+      "reason": null
+    },
+    {
+      "file": "stadt_strasse_01_nacht_full_QA.webp",
+      "w": 1920,
+      "h": 1080,
+      "anchor": "center",
+      "offset_x": 0,
+      "offset_y": 0,
+      "frames": 1,
+      "sha256": "c033e73b6e193983b312c41f87f274559e0aacd091b4f4a3da8aad505805ac42",
+      "status": "QA",
+      "reason": null
+    },
+    {
+      "file": "stadt_strasse_01_regen_full_QA.webp",
+      "w": 1920,
+      "h": 1080,
+      "anchor": "center",
+      "offset_x": 0,
+      "offset_y": 0,
+      "frames": 1,
+      "sha256": "c590170a698396de2b07897cee3bfe2349f6c7491c8903ec6dc8c64182f2500f",
+      "status": "QA",
+      "reason": null
+    }
+  ]
+}
