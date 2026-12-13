@@ -92,6 +92,37 @@ void main() {
       expect(restored.toJson(), json);
     });
 
+    test('rejects duplicate or unavailable occupied plant slots', () {
+      final json = GameState.initial(
+        nowUtc: DateTime.utc(2026, 12, 7),
+        rng: SeededRng(31),
+      ).toJson();
+      Map<String, Object?> plant(String id, int slot) => {
+        'id': id,
+        'strainId': 'legacy_unknown',
+        'phenotype': <String, Object?>{},
+        'stage': 'seedling',
+        'ageSimSeconds': 0,
+        'size': 0.0,
+        'moisture': 50.0,
+        'nutrients': 50.0,
+        'health': 100.0,
+        'stress': 0.0,
+        'potSizeLiters': 1.0,
+        'slotIndex': slot,
+        'careStats': <String, Object?>{},
+      };
+      json['plants'] = [plant('plant-1', 0), plant('plant-2', 0)];
+      expect(() => GameState.fromJson(json), throwsArgumentError);
+
+      json['room'] = <String, Object?>{
+        ...(json['room']! as Map<String, Object?>),
+        'plantSlots': 0,
+      };
+      json['plants'] = [plant('plant-1', 0)];
+      expect(() => GameState.fromJson(json), throwsArgumentError);
+    });
+
     test('normalizes timestamps to UTC when loading', () {
       final json = GameState.initial(
         nowUtc: DateTime.utc(2026, 12, 7),
@@ -274,4 +305,5 @@ void main() {
     });
   });
 }
+
 

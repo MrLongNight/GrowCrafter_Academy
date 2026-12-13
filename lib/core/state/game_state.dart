@@ -115,7 +115,9 @@ final class GameState {
        plants = List<PlantState>.unmodifiable(plants),
        harvests = readJsonArray(harvests, 'harvests'),
        journal = readJsonArray(journal, 'journal'),
-       progress = freezeJsonObject(progress);
+       progress = freezeJsonObject(progress) {
+    _validatePlantSlots(this.plants, room.plantSlots);
+  }
 
   /// Version of this serialized save format.
   final int schemaVersion;
@@ -240,6 +242,23 @@ DateTime _readUtcDate(Object? value, String field) {
     return DateTime.parse(value).toUtc();
   } on FormatException {
     throw FormatException('Missing or invalid $field timestamp.');
+  }
+}
+
+
+/// Ensures each persisted plant occupies a unique slot within this room.
+void _validatePlantSlots(List<PlantState> plants, int plantSlots) {
+  final occupiedSlots = <int>{};
+  for (final plant in plants) {
+    final slot = plant.slotIndex;
+    if (slot == null) continue; // Legacy overflow records remain unassigned.
+    if (slot >= plantSlots || !occupiedSlots.add(slot)) {
+      throw ArgumentError.value(
+        slot,
+        'plants.slotIndex',
+        'Plant slots must be unique and available in the room.',
+      );
+    }
   }
 }
 
