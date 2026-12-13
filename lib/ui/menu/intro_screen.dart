@@ -14,6 +14,7 @@ class _IntroScreenState extends State<IntroScreen>
     with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   late final AnimationController _controller;
   bool _completed = false;
+  bool _paused = false;
 
   @override
   void initState() {
@@ -42,11 +43,15 @@ class _IntroScreenState extends State<IntroScreen>
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (_completed) return;
     if (state == AppLifecycleState.resumed) {
-      if (!_controller.isAnimating) _controller.forward();
+      if (_paused) {
+        _paused = false;
+        _controller.forward();
+      }
     } else if (state == AppLifecycleState.inactive ||
         state == AppLifecycleState.paused ||
         state == AppLifecycleState.hidden) {
-      _controller.stop();
+      _paused = true;
+      _controller.stop(canceled: false);
     }
   }
 
