@@ -1,0 +1,30 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:growcrafter_academy/ui/menu/intro_screen.dart';
+import 'package:material_ui/material_ui.dart';
+
+void main() {
+  testWidgets('intro can be skipped', (tester) async {
+    var completed = false;
+    await tester.pumpWidget(MaterialApp(
+      locale: const Locale('de'),
+      home: IntroScreen(onComplete: () => completed = true),
+    ));
+    await tester.pump();
+    await tester.tap(find.text('Überspringen'));
+    await tester.pump();
+    expect(completed, isTrue);
+  });
+
+  testWidgets('reduced motion completes intro without waiting', (tester) async {
+    var completed = false;
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    await tester.pumpWidget(MaterialApp(
+      locale: const Locale('de'),
+      home: IntroScreen(onComplete: () => completed = true),
+    ));
+    await tester.pump();
+    expect(completed, isTrue);
+  });
+}

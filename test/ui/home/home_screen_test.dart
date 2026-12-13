@@ -11,7 +11,7 @@ void main() {
       addTearDown(tester.binding.platformDispatcher.clearLocalesTestValue);
 
       await tester.pumpWidget(
-        const ProviderScope(child: MyApp(enableLifecycle: false)),
+        const ProviderScope(child: MyApp(enableLifecycle: false, showMainMenu: false, enableIntro: false)),
       );
       await tester.pumpAndSettle();
 
@@ -34,7 +34,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
 
     await tester.pumpWidget(
-      const ProviderScope(child: MyApp(enableLifecycle: false)),
+      const ProviderScope(child: MyApp(enableLifecycle: false, showMainMenu: false, enableIntro: false)),
     );
     await tester.pumpAndSettle();
 

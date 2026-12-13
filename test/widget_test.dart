@@ -22,7 +22,7 @@ void main() {
     await tester.pumpWidget(
       UncontrolledProviderScope(
         container: container,
-        child: const MyApp(enableLifecycle: false),
+        child: const MyApp(enableLifecycle: false, showMainMenu: false, enableIntro: false),
       ),
     );
     await tester.pumpAndSettle();
@@ -43,7 +43,7 @@ void main() {
     addTearDown(tester.binding.platformDispatcher.clearLocalesTestValue);
 
     await tester.pumpWidget(
-      const ProviderScope(child: MyApp(enableLifecycle: false)),
+      const ProviderScope(child: MyApp(enableLifecycle: false, showMainMenu: false, enableIntro: false)),
     );
     await tester.pumpAndSettle();
 
@@ -58,7 +58,7 @@ void main() {
     addTearDown(tester.binding.platformDispatcher.clearLocalesTestValue);
 
     await tester.pumpWidget(
-      const ProviderScope(child: MyApp(enableLifecycle: false)),
+      const ProviderScope(child: MyApp(enableLifecycle: false, showMainMenu: false, enableIntro: false)),
     );
     await tester.pumpAndSettle();
 
@@ -99,7 +99,7 @@ void main() {
       addTearDown(tester.view.resetDevicePixelRatio);
 
       await tester.pumpWidget(
-        const ProviderScope(child: MyApp(enableLifecycle: false)),
+        const ProviderScope(child: MyApp(enableLifecycle: false, showMainMenu: false, enableIntro: false)),
       );
       await tester.pumpAndSettle();
 
