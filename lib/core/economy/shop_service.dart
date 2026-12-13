@@ -6,7 +6,12 @@ import 'package:growcrafter_academy/core/sim/equipment_setup.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
 
 /// Result of the non-mutating purchase availability check.
-enum ShopAvailability { available, unknownItem, categoryLocked, insufficientCoins }
+enum ShopAvailability {
+  available,
+  unknownItem,
+  categoryLocked,
+  insufficientCoins,
+}
 
 /// Why a purchase was rejected.
 enum ShopPurchaseFailure { unknownItem, categoryLocked, insufficientCoins }
@@ -30,10 +35,24 @@ final class ShopPurchaseRejected extends ShopPurchaseResult {
 }
 
 /// Equipment slots represented by the MVP room state.
-enum EquipmentSlot { tent, lamp, exhaust, carbonFilter, circulation, measurement, timer, security, pot, utility }
+enum EquipmentSlot {
+  tent,
+  lamp,
+  exhaust,
+  carbonFilter,
+  circulation,
+  measurement,
+  timer,
+  security,
+  pot,
+  utility,
+}
 
 /// Non-blocking compatibility findings.
-enum ShopCompatibilityWarning { lampExceedsTentCapacity, exhaustExceedsTentCapacity }
+enum ShopCompatibilityWarning {
+  lampExceedsTentCapacity,
+  exhaustExceedsTentCapacity,
+}
 
 /// Why equipment installation failed.
 enum ShopEquipFailure { notOwned, alreadyEquipped, notEquipment, slotOccupied }
@@ -45,8 +64,11 @@ sealed class ShopEquipResult {
 
 /// Equipment installed successfully.
 final class ShopEquipApplied extends ShopEquipResult {
-  ShopEquipApplied({required this.state, required this.item, List<ShopCompatibilityWarning> warnings = const []})
-      : warnings = List.unmodifiable(warnings);
+  ShopEquipApplied({
+    required this.state,
+    required this.item,
+    List<ShopCompatibilityWarning> warnings = const [],
+  }) : warnings = List.unmodifiable(warnings);
   final GameState state;
   final ShopItem item;
   final List<ShopCompatibilityWarning> warnings;
@@ -59,7 +81,11 @@ final class ShopEquipRejected extends ShopEquipResult {
 }
 
 /// Why inventory consumption failed.
-enum InventoryConsumptionFailure { notOwned, invalidAmount, insufficientQuantity }
+enum InventoryConsumptionFailure {
+  notOwned,
+  invalidAmount,
+  insufficientQuantity,
+}
 
 /// Base result of consuming inventory.
 sealed class InventoryConsumptionResult {
@@ -92,7 +118,8 @@ abstract final class ShopService {
     if (!unlockState.unlockedCategoryIds.contains(item.categoryId)) {
       return ShopAvailability.categoryLocked;
     }
-    if (wallet.coins < item.basePrice) return ShopAvailability.insufficientCoins;
+    if (wallet.coins < item.basePrice)
+      return ShopAvailability.insufficientCoins;
     return ShopAvailability.available;
   }
 
@@ -114,7 +141,8 @@ abstract final class ShopService {
       ShopAvailability.available => null,
       ShopAvailability.unknownItem => ShopPurchaseFailure.unknownItem,
       ShopAvailability.categoryLocked => ShopPurchaseFailure.categoryLocked,
-      ShopAvailability.insufficientCoins => ShopPurchaseFailure.insufficientCoins,
+      ShopAvailability.insufficientCoins =>
+        ShopPurchaseFailure.insufficientCoins,
     };
     if (failure != null) return ShopPurchaseRejected(failure);
 
@@ -132,7 +160,9 @@ abstract final class ShopService {
     final index = entries.indexWhere((entry) => entry.itemId == itemId);
     final units = _initialUnits(item);
     if (index == -1) {
-      entries.add(InventoryEntry(itemId: itemId, quantity: 1, remainingUnits: units));
+      entries.add(
+        InventoryEntry(itemId: itemId, quantity: 1, remainingUnits: units),
+      );
     } else {
       final current = entries[index];
       entries[index] = InventoryEntry(
@@ -161,19 +191,31 @@ abstract final class ShopService {
     final item = catalog.itemById(itemId);
     if (item == null) return const ShopEquipRejected(ShopEquipFailure.notOwned);
     final slot = _slot(item.id);
-    if (slot == null) return const ShopEquipRejected(ShopEquipFailure.notEquipment);
+    if (slot == null)
+      return const ShopEquipRejected(ShopEquipFailure.notEquipment);
     final entries = parseInventory(state.inventory).toList();
-    final index = entries.indexWhere((entry) => entry.itemId == itemId && entry.quantity > 0);
+    final index = entries.indexWhere(
+      (entry) => entry.itemId == itemId && entry.quantity > 0,
+    );
     if (index < 0) {
-      final installed = state.room.tent == itemId || state.room.equipment.items.containsKey(itemId);
-      return ShopEquipRejected(installed ? ShopEquipFailure.alreadyEquipped : ShopEquipFailure.notOwned);
+      final installed =
+          state.room.tent == itemId ||
+          state.room.equipment.items.containsKey(itemId);
+      return ShopEquipRejected(
+        installed
+            ? ShopEquipFailure.alreadyEquipped
+            : ShopEquipFailure.notOwned,
+      );
     }
     if (slot == EquipmentSlot.tent && state.room.tent != null) {
       return const ShopEquipRejected(ShopEquipFailure.slotOccupied);
     }
-    if (slot != EquipmentSlot.tent && slot != EquipmentSlot.utility &&
+    if (slot != EquipmentSlot.tent &&
+        slot != EquipmentSlot.utility &&
         slot != EquipmentSlot.pot &&
-        state.room.equipment.items.values.any((entry) => _installedSlot(entry.id) == slot)) {
+        state.room.equipment.items.values.any(
+          (entry) => _installedSlot(entry.id) == slot,
+        )) {
       return const ShopEquipRejected(ShopEquipFailure.slotOccupied);
     }
 
@@ -181,22 +223,38 @@ abstract final class ShopService {
     if (owned.quantity == 1) {
       entries.removeAt(index);
     } else {
-      entries[index] = InventoryEntry(itemId: itemId, quantity: owned.quantity - 1, remainingUnits: owned.remainingUnits);
+      entries[index] = InventoryEntry(
+        itemId: itemId,
+        quantity: owned.quantity - 1,
+        remainingUnits: owned.remainingUnits,
+      );
     }
 
     final room = slot == EquipmentSlot.tent
-        ? state.room.copyWith(tent: itemId, plantSlots: _plantSlots(item, state.room.plantSlots))
-        : state.room.copyWith(equipment: state.room.equipment.copyWith(items: {
-            ...state.room.equipment.items,
-            itemId: EquipmentItemState(
-              id: itemId,
-              type: item.categoryId,
-              tier: item.specs['tier'] is String ? item.specs['tier']! as String : 'basic',
-              attributes: item.specs,
+        ? state.room.copyWith(
+            tent: itemId,
+            plantSlots: _plantSlots(item, state.room.plantSlots),
+          )
+        : state.room.copyWith(
+            equipment: state.room.equipment.copyWith(
+              items: {
+                ...state.room.equipment.items,
+                itemId: EquipmentItemState(
+                  id: itemId,
+                  type: item.categoryId,
+                  tier: item.specs['tier'] is String
+                      ? item.specs['tier']! as String
+                      : 'basic',
+                  attributes: item.specs,
+                ),
+              },
             ),
-          }));
+          );
     return ShopEquipApplied(
-      state: state.copyWith(room: room, inventory: entries.map((entry) => entry.toJson()).toList()),
+      state: state.copyWith(
+        room: room,
+        inventory: entries.map((entry) => entry.toJson()).toList(),
+      ),
       item: item,
       warnings: _warnings(item, slot, state, catalog),
     );
@@ -209,38 +267,58 @@ abstract final class ShopService {
     required GameState state,
   }) {
     if (!amount.isFinite || amount <= 0) {
-      return const InventoryConsumptionRejected(InventoryConsumptionFailure.invalidAmount);
+      return const InventoryConsumptionRejected(
+        InventoryConsumptionFailure.invalidAmount,
+      );
     }
     final entries = parseInventory(state.inventory).toList();
     final index = entries.indexWhere((entry) => entry.itemId == itemId);
-    if (index < 0) return const InventoryConsumptionRejected(InventoryConsumptionFailure.notOwned);
+    if (index < 0)
+      return const InventoryConsumptionRejected(
+        InventoryConsumptionFailure.notOwned,
+      );
     final entry = entries[index];
     if (entry.remainingUnits != null) {
       if (amount > entry.remainingUnits!) {
-        return const InventoryConsumptionRejected(InventoryConsumptionFailure.insufficientQuantity);
+        return const InventoryConsumptionRejected(
+          InventoryConsumptionFailure.insufficientQuantity,
+        );
       }
       final left = entry.remainingUnits! - amount;
       if (left <= 0.000001) {
         entries.removeAt(index);
       } else {
-        entries[index] = InventoryEntry(itemId: itemId, quantity: entry.quantity, remainingUnits: left);
+        entries[index] = InventoryEntry(
+          itemId: itemId,
+          quantity: entry.quantity,
+          remainingUnits: left,
+        );
       }
     } else {
       if (amount != amount.roundToDouble()) {
-        return const InventoryConsumptionRejected(InventoryConsumptionFailure.invalidAmount);
+        return const InventoryConsumptionRejected(
+          InventoryConsumptionFailure.invalidAmount,
+        );
       }
       final count = amount.toInt();
       if (count > entry.quantity) {
-        return const InventoryConsumptionRejected(InventoryConsumptionFailure.insufficientQuantity);
+        return const InventoryConsumptionRejected(
+          InventoryConsumptionFailure.insufficientQuantity,
+        );
       }
       if (count == entry.quantity) {
         entries.removeAt(index);
       } else {
-        entries[index] = InventoryEntry(itemId: itemId, quantity: entry.quantity - count);
+        entries[index] = InventoryEntry(
+          itemId: itemId,
+          quantity: entry.quantity - count,
+        );
       }
     }
     return InventoryConsumptionApplied(
-      state.copyWith(inventory: entries.map((value) => value.toJson()).toList()),
+      state.copyWith(
+        inventory: entries.map((value) => value.toJson()).toList(),
+      ),
     );
   }
 
@@ -267,15 +345,22 @@ abstract final class ShopService {
     'timer' => EquipmentSlot.timer,
     'tent_lock' => EquipmentSlot.security,
     'fabric_pot' => EquipmentSlot.pot,
-    'watering_can' || 'pruning_scissors' || 'drying_net' || 'storage_jars' ||
-    'precision_scale' || 'lockable_box' => EquipmentSlot.utility,
+    'watering_can' ||
+    'pruning_scissors' ||
+    'drying_net' ||
+    'storage_jars' ||
+    'precision_scale' ||
+    'lockable_box' => EquipmentSlot.utility,
     _ => null,
   };
 
   static EquipmentSlot? _installedSlot(String id) => _slot(id);
 
   static List<ShopCompatibilityWarning> _warnings(
-    ShopItem item, EquipmentSlot slot, GameState state, ShopCatalog catalog,
+    ShopItem item,
+    EquipmentSlot slot,
+    GameState state,
+    ShopCatalog catalog,
   ) {
     final tentId = state.room.tent;
     if (tentId == null) return const [];
@@ -299,3 +384,4 @@ abstract final class ShopService {
     return List.unmodifiable(warnings);
   }
 }
+Formatted 1 file (1 changed) in 0.01 seconds.
