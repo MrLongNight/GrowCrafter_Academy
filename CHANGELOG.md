@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+- [M7] M7.2: Versionierten lokalen Shop-Katalog mit 23 virtuellen Artikeln, sieben kursgesteuerten Kategorien, Startset-Preisprüfung (457/500 Coins) und nicht-mutierender Kaufbarkeitsprüfung ergänzt.
+
 - [M7] M7.1: Coins-Wallet mit typisiertem Transaktions-Ledger, Ausgaben-Schutz für Shop/gesetzliche Abzüge und Savegame-Migration v6→v7 ergänzt.
 
 - [Assets] `asset-dokumente.zip` auf die ausgewählten Asset- und Audio-Dokumente beschränkt.

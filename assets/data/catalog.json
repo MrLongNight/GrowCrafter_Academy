@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "catalogId": "indoor_basics_core",
+  "items": [
+    {"id":"grow_tent","categoryId":"climate_tent","nameKey":"shopItemGrowTent","basePrice":90,"starterSetup":true,"specs":{"plantSlots":3,"sizeClass":"compact"}},
+    {"id":"led_lamp","categoryId":"lighting","nameKey":"shopItemLedLamp","basePrice":120,"starterSetup":true,"specs":{"tier":"basic","dimmable":false}},
+    {"id":"exhaust_fan","categoryId":"climate_tent","nameKey":"shopItemExhaustFan","basePrice":45,"starterSetup":true,"specs":{"tier":"basic","controllerReady":false}},
+    {"id":"carbon_filter","categoryId":"climate_tent","nameKey":"shopItemCarbonFilter","basePrice":40,"starterSetup":true,"specs":{"tier":"basic","compatibleFanTier":"basic"}},
+    {"id":"circulation_fan","categoryId":"climate_tent","nameKey":"shopItemCirculationFan","basePrice":15,"starterSetup":true,"specs":{"tier":"basic","speedSteps":1}},
+    {"id":"thermo_hygrometer","categoryId":"climate_tent","nameKey":"shopItemThermoHygrometer","basePrice":8,"starterSetup":true,"specs":{"measuresTemperature":true,"measuresHumidity":true}},
+    {"id":"timer","categoryId":"lighting","nameKey":"shopItemTimer","basePrice":8,"starterSetup":true,"specs":{"scheduleSlots":1}},
+    {"id":"tent_lock","categoryId":"climate_tent","nameKey":"shopItemTentLock","basePrice":10,"starterSetup":true,"specs":{"lockType":"basic"}},
+    {"id":"fabric_pot","categoryId":"substrate_pots","nameKey":"shopItemFabricPot","basePrice":10,"starterSetup":true,"specs":{"capacityLiters":10}},
+    {"id":"substrate_mix","categoryId":"substrate_pots","nameKey":"shopItemSubstrateMix","basePrice":15,"starterSetup":true,"specs":{"volumeLiters":20,"substrateType":"light"}},
+    {"id":"watering_can","categoryId":"watering","nameKey":"shopItemWateringCan","basePrice":6,"starterSetup":true,"specs":{"capacityLiters":2}},
+    {"id":"nutrient_set","categoryId":"nutrients","nameKey":"shopItemNutrientSet","basePrice":20,"starterSetup":true,"specs":{"containsGrowthBlend":true,"containsBloomBlend":true}},
+    {"id":"pruning_scissors","categoryId":"harvest_post_harvest","nameKey":"shopItemPruningScissors","basePrice":6,"starterSetup":true,"specs":{"tier":"basic"}},
+    {"id":"drying_net","categoryId":"harvest_post_harvest","nameKey":"shopItemDryingNet","basePrice":12,"starterSetup":true,"specs":{"layers":1}},
+    {"id":"storage_jars","categoryId":"harvest_post_harvest","nameKey":"shopItemStorageJars","basePrice":10,"starterSetup":true,"specs":{"capacityUnits":3}},
+    {"id":"precision_scale","categoryId":"harvest_post_harvest","nameKey":"shopItemPrecisionScale","basePrice":15,"starterSetup":true,"specs":{"precisionGrams":1}},
+    {"id":"lockable_box","categoryId":"harvest_post_harvest","nameKey":"shopItemLockableBox","basePrice":12,"starterSetup":true,"specs":{"lockable":true}},
+    {"id":"amber_drift_seed_pack","categoryId":"genetics","nameKey":"shopItemAmberDriftSeeds","basePrice":15,"starterSetup":true,"specs":{"strainId":"amber_drift","packCount":3,"priceTier":"standard"}},
+    {"id":"cloudberry_fable_seed_pack","categoryId":"genetics","nameKey":"shopItemCloudberryFableSeeds","basePrice":15,"starterSetup":false,"specs":{"strainId":"cloudberry_fable","packCount":3,"priceTier":"standard"}},
+    {"id":"copper_comet_seed_pack","categoryId":"genetics","nameKey":"shopItemCopperCometSeeds","basePrice":60,"starterSetup":false,"specs":{"strainId":"copper_comet","packCount":3,"priceTier":"premium"}},
+    {"id":"velvet_orbit_seed_pack","categoryId":"genetics","nameKey":"shopItemVelvetOrbitSeeds","basePrice":60,"starterSetup":false,"specs":{"strainId":"velvet_orbit","packCount":3,"priceTier":"premium"}},
+    {"id":"silver_meadow_seed_pack","categoryId":"genetics","nameKey":"shopItemSilverMeadowSeeds","basePrice":15,"starterSetup":false,"specs":{"strainId":"silver_meadow","packCount":3,"priceTier":"standard"}},
+    {"id":"night_market_seed_pack","categoryId":"genetics","nameKey":"shopItemNightMarketSeeds","basePrice":15,"starterSetup":false,"specs":{"strainId":"night_market","packCount":3,"priceTier":"standard"}}
+  ]
+}

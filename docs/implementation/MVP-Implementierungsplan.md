@@ -251,9 +251,10 @@ Stand 13.12.2026 · Phasen M0–M11 · jeder Task ist ein fertiger Prompt für d
 **Fertig wenn:** Tests inklusive Verbotsfälle (Boost/XP/Kurs lassen sich nicht über Wallet bezahlen).
 
 ### M7.2 Katalog und Kategorie-Gating
-**Prompt:** `assets/data/catalog.json` mit `ShopItem {id, categoryId, nameKey, basePrice, specs…}`. Kategorien laut Mapping in ANFORDERUNGEN §7. Richtpreise (Coins, TBD): Zelt 90, LED-Lampe 120, Abluft 45, AKF 40, Umluft 15, Thermo-/Hygrometer 8, Zeitschaltuhr 8, Zeltschloss 10, Töpfe 10, Erde 15, Gießkanne 6, Dünger 20, Schere 6, Trockennetz 12, Gläser 10, Waage 15, Box 12, Samen 15–60. Summe Basis-Setup ca. 400 (passt zum Startgeld 500). `ShopService.canBuy(item)` prüft Freischaltung (Kategorie) + Guthaben.
-**Fertig wenn:** Tests: gesperrte Kategorie kaufbar? Nein; Katalog-Schema-Test; Preissumme Basis-Setup ≤ `startingMoney`.
+**Umsetzungsstand 13.12.2026:** Implementiert in `assets/data/catalog.json`, `lib/core/economy/shop_catalog.dart` und `lib/core/economy/shop_service.dart`. Das versionierte JSON enthält 23 virtuelle Artikel über alle sieben Indoor-Basics-Kategorien. `ShopCatalog.validateAgainstUnlockMap` prüft die Deckung mit der bestehenden Kursfreischaltung; `ShopService.canBuy` prüft Katalogmitgliedschaft, Kategorie und Wallet-Guthaben ohne Zustand zu verändern. Das markierte Pflicht-Startset kostet 457 Coins bei 500 Startcoins. Kauf/Abbuchung und Inventarplatzierung bleiben M7.4.
 
+**Prompt:** `assets/data/catalog.json` mit `ShopItem {id, categoryId, nameKey, basePrice, specs…}`. Kategorien laut Mapping in ANFORDERUNGEN §7. Richtpreise (Coins, TBD): Zelt 90, LED-Lampe 120, Abluft 45, AKF 40, Umluft 15, Thermo-/Hygrometer 8, Zeitschaltuhr 8, Zeltschloss 10, Töpfe 10, Erde 15, Gießkanne 6, Dünger 20, Schere 6, Trockennetz 12, Gläser 10, Waage 15, Box 12, Samen 15–60. Summe Basis-Setup 457 (passt zum Startgeld 500). `ShopService.canBuy` prüft Freischaltung (Kategorie) + Guthaben.
+**Fertig wenn:** Tests: gesperrte Kategorie kaufbar? Nein; Katalog-Schema-Test; Preissumme Basis-Setup ≤ `startingMoney`.
 ### M7.3 Angebotsrotation und Rabatte (ohne Server)
 **Prompt:** Der MVP-Growshop enthält eine kleine, feste Auswahl der für den vollständigen Spielablauf benötigten Samen und Stecklinge. Keine wöchentlich wechselnde Großauswahl, keine Angebotsrotation und keine Rabattaktionen im MVP. Zusätzliche Sortimente sind nicht erforderlich.
 **Fertig wenn:** Gleiche Woche = gleiches Angebot (Determinismus-Test), unterschiedliche Wochen unterscheiden sich, Rabatte reproduzierbar.
