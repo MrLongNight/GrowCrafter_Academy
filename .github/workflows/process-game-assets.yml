@@ -131,6 +131,11 @@ jobs:
             selected_ids="${COMMIT_MESSAGE#*\[asset:}"
             selected_ids="${selected_ids%%\]*}"
             selected_ids="${selected_ids// /}"
+            # [asset:...] commits from Drive sync contain repository paths, not queue IDs.
+            if [[ "$selected_ids" == *"/"* ]]; then
+              echo "Commit contains Drive asset paths; skipping optional import_queue downloads."
+              exit 0
+            fi
           fi
 
           selection_file="$(mktemp)"
