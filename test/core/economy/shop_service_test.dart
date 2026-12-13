@@ -47,9 +47,7 @@ void main() {
     });
 
     test('makes an unlocked affordable item available', () {
-      final state = CourseUnlockState(
-        unlockedCategoryIds: {'genetics'},
-      );
+      final state = CourseUnlockState(unlockedCategoryIds: {'genetics'});
 
       expect(
         ShopService.canBuy(
@@ -63,9 +61,7 @@ void main() {
     });
 
     test('rejects an unlocked item when coins are insufficient', () {
-      final state = CourseUnlockState(
-        unlockedCategoryIds: {'climate_tent'},
-      );
+      final state = CourseUnlockState(unlockedCategoryIds: {'climate_tent'});
 
       expect(
         ShopService.canBuy(

@@ -36,32 +36,41 @@ void main() {
       );
     });
 
-    test('covers exactly the seven categories in the indoor unlock map', () async {
-      final catalog = await _loadCatalog();
-      final unlockMap = await _loadUnlockMap();
+    test(
+      'covers exactly the seven categories in the indoor unlock map',
+      () async {
+        final catalog = await _loadCatalog();
+        final unlockMap = await _loadUnlockMap();
 
-      expect(catalog.validateAgainstUnlockMap(unlockMap), isEmpty);
-      expect(
-        catalog.items.map((item) => item.categoryId).toSet(),
-        unlockMap.partToCategory.values.toSet(),
-      );
-    });
+        expect(catalog.validateAgainstUnlockMap(unlockMap), isEmpty);
+        expect(
+          catalog.items.map((item) => item.categoryId).toSet(),
+          unlockMap.partToCategory.values.toSet(),
+        );
+      },
+    );
 
-    test('keeps the mandatory starter setup inside the 500 coin budget', () async {
-      final catalog = await _loadCatalog();
+    test(
+      'keeps the mandatory starter setup inside the 500 coin budget',
+      () async {
+        final catalog = await _loadCatalog();
 
-      expect(catalog.starterSetupTotal, 457);
-      expect(catalog.starterSetupTotal, lessThanOrEqualTo(startingCoins));
-    });
+        expect(catalog.starterSetupTotal, 457);
+        expect(catalog.starterSetupTotal, lessThanOrEqualTo(startingCoins));
+      },
+    );
 
-    test('round-trips catalogue and unknown metadata without losing fields', () async {
-      final source = await _readObject('assets/data/catalog.json');
-      source['futureField'] = {'flag': true};
-      final restored = ShopCatalog.fromJson(source);
+    test(
+      'round-trips catalogue and unknown metadata without losing fields',
+      () async {
+        final source = await _readObject('assets/data/catalog.json');
+        source['futureField'] = {'flag': true};
+        final restored = ShopCatalog.fromJson(source);
 
-      expect(restored.toJson()['futureField'], {'flag': true});
-      expect(restored.toJson()['items'], source['items']);
-    });
+        expect(restored.toJson()['futureField'], {'flag': true});
+        expect(restored.toJson()['items'], source['items']);
+      },
+    );
 
     test('rejects unsupported schema versions and empty catalogues', () {
       expect(
