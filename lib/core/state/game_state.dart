@@ -245,7 +245,6 @@ DateTime _readUtcDate(Object? value, String field) {
   }
 }
 
-
 /// Ensures each persisted plant occupies a unique slot within this room.
 void _validatePlantSlots(List<PlantState> plants, int plantSlots) {
   final occupiedSlots = <int>{};
