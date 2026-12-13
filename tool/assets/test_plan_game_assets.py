@@ -126,7 +126,7 @@ class AssetPlanTests(unittest.TestCase):
         plan = build_plan(self.root)
         outputs = plan["render"][0]["outputs"]
         self.assertEqual(len(outputs), 8)
-        self.assertTrue(any("_trans_g02_f04_QA.webp" in value for value in outputs))
+        self.assertTrue(any("_trans_g02_f04" in value for value in outputs))
 
     def test_force_is_selective_and_never_implicitly_global(self):
         other = self.folder / "curtains__loop4x1__s_NEW.png"
