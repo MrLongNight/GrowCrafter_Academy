@@ -224,7 +224,6 @@ void main() {
       expect(state.plants.single.slotIndex, 0);
     });
 
-
     test(
       'migrates the frozen v6 fixture with an empty wallet ledger',
       () async {
