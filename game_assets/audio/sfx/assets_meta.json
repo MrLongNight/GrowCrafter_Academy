@@ -131,17 +131,6 @@
       "status": "QA"
     },
     {
-      "file": "door_close_001_oneshot_FAIL.ogg",
-      "duration": 0.675042,
-      "sample_rate": 44100,
-      "channels": 1,
-      "codec": "vorbis",
-      "target_lufs": null,
-      "sha256": "3dbb9fb6ecb37df2b8534093e9ace06f4edabd91c9a72885c7aadebc38a12c84",
-      "status": "FAIL",
-      "reason": "Peak liegt über der zulässigen -1 dBFS-Grenze (-0.50 dBFS)"
-    },
-    {
       "file": "door_close_002_oneshot_QA.ogg",
       "duration": 0.6026,
       "sample_rate": 44100,
@@ -545,6 +534,20 @@
       "loop_boundary_checked": null,
       "peak_headroom_correction_db": -2.2,
       "sha256": "a4a0e0ad5dd5c4c13589f055367e31f937c39fd9c00ff16f4863a30b774628b0",
+      "status": "QA"
+    },
+    {
+      "file": "door_close_001_oneshot_QA.ogg",
+      "duration": 0.5426,
+      "sample_rate": 44100,
+      "channels": 1,
+      "codec": "vorbis",
+      "target_lufs": null,
+      "peak_dbfs": -1.0,
+      "mean_dbfs": -19.9,
+      "loop_boundary_checked": null,
+      "peak_headroom_correction_db": -3.3,
+      "sha256": "abd050ee768a55c5ae5b11783010595fa742db87cedade3f3c2864aa7f39e749",
       "status": "QA"
     }
   ]
