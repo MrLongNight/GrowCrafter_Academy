@@ -31,7 +31,7 @@ on:
       - "game_assets/**/*_NEW.m4a"
       - "game_assets/**/*_NEW.flac"
       - "tool/assets/**"
-      - ".github/workflows/growcrafter-asset-pipeline.yml"
+      - ".github/workflows/growcrafter-game-assets-pipeline.yml"
 
 permissions:
   contents: write
