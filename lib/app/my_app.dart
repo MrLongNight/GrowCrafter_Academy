@@ -166,7 +166,7 @@ class _MyAppState extends ConsumerState<MyApp> {
 
   void _openSettings() => _pushRoute(_AppRoute.settings);
 
-  void _startNewGame(BuildContext context) {
+  void _startNewGame(BuildContext _) {
     final now = ref.read(clockProvider).nowUtc();
     final next = GameState.initial(
       nowUtc: now,
@@ -178,19 +178,6 @@ class _MyAppState extends ConsumerState<MyApp> {
     session.currentState = next;
     session.scheduleSave();
     _openDashboard();
-  }
-
-  void _openSettings(BuildContext context) {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => SettingsScreen(
-          selectedLocale: _selectedLocale,
-          examsEnabled: _examsEnabled,
-          onLocaleChanged: (locale) => _selectedLocale.value = locale,
-          onExamsEnabledChanged: _updateExamsEnabled,
-        ),
-      ),
-    );
   }
 
   void _completeIntro() {
@@ -252,7 +239,7 @@ class _MyAppState extends ConsumerState<MyApp> {
                   child: _buildRoute(_routes[index]),
                 ),
             ],
-            onDidRemovePage: (page) {
+            onDidRemovePage: (_) {
               if (_routes.isEmpty) return;
               final removed = _routes.removeLast();
               if (removed == _AppRoute.growRoom) {
