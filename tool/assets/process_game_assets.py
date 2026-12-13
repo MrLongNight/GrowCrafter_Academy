@@ -68,25 +68,16 @@ def remove_key(image):
     delta = np.abs(ratios - key_ratios).sum(axis=2)
     key_rgb = np.asarray(key, dtype=np.float32)
     distance = np.sqrt(np.square(rgb - key_rgb).sum(axis=2))
-    matches = (delta <= 0.30) & (distance <= 140)
-
-    four_connected = np.array(
-        [[False, True, False], [True, True, True], [False, True, False]],
-        dtype=bool,
-    )
-    labels, _ = ndimage.label(matches, structure=four_connected)
-    border_labels = np.unique(np.concatenate((
-        labels[0, :], labels[-1, :], labels[:, 0], labels[:, -1]
-    )))
-    border_labels = border_labels[border_labels != 0]
-    if border_labels.size:
-        removed = np.isin(labels, border_labels)
-    else:
-        removed = np.zeros(matches.shape, dtype=bool)
+    # The transfer artwork uses #FF00FE as its chroma key. JPEG compression
+    # creates small colour deviations, but a wide tolerance can eat purple
+    # artwork. Keep the match close to the sampled key and remove every matching
+    # component, including enclosed background islands inside a motif.
+    matches = (delta <= 0.20) & (distance <= 85)
+    removed = matches.copy()
     pixels[:, :, 3][removed] = 0
 
-    # Match the previous 1–2 px Chebyshev fringe, excluding removed pixels.
-    del labels, matches, border_labels
+    # Decontaminate the 1–2 px JPEG fringe around both outer and enclosed
+    # background regions, without changing alpha on non-matching artwork.
     fringe = ndimage.binary_dilation(
         removed, structure=np.ones((5, 5), dtype=bool)
     ) & ~removed
