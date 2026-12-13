@@ -18,7 +18,11 @@ def parse_source_name(path):
     d = m.groupdict()
     d["name"], d["mode"], d["size"] = d["name"].lower(), d["mode"].lower(), d["size"].lower()
     g = re.fullmatch(r"(grid|loop)(\d+)x(\d+)", d["mode"])
-    d["cols"], d["rows"] = (int(g.group(2)), int(g.group(3))) if g else (1, 1)
+    if g:
+        d["mode"] = g.group(1)
+        d["cols"], d["rows"] = int(g.group(2)), int(g.group(3))
+    else:
+        d["cols"], d["rows"] = 1, 1
     if d["cols"] * d["rows"] > 64: raise ValueError("Grid/loop limit is 64 cells")
     return d
 

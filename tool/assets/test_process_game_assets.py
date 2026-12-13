@@ -67,7 +67,7 @@ class GameAssetPipelineTests(unittest.TestCase):
 
     def test_original_grid_cut_edge_is_reported(self):
         image = Image.new("RGBA", (32, 32), (40, 70, 80, 255))
-        self.assertIn("Schnittkante", qa_fail(image, check_cell_edges=True))
+        self.assertIn("Zellkante", qa_fail(image, check_cell_edges=True))
 
     def test_trans_processing_keeps_input_and_writes_webp_qa(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -83,7 +83,8 @@ class GameAssetPipelineTests(unittest.TestCase):
             self.assertTrue(outputs[0].name.endswith("_trans_QA.webp"))
             self.assertEqual(records[0]["status"], "QA")
             self.assertFalse(failures)
-            self.assertEqual(Image.open(outputs[0]).size, (120, 90))
+            with Image.open(outputs[0]) as actual:
+                self.assertEqual(actual.size, (120, 90))
 
     def test_loop_outputs_share_canvas_and_bottom_center_anchor(self):
         with tempfile.TemporaryDirectory() as temp:
