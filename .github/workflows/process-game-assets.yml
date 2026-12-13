@@ -108,7 +108,7 @@ jobs:
         shell: bash
         env:
           ONLY_IDS: ${{ inputs.only_ids || '' }}
-          FORCE_REPROCESS: ${{ inputs.force_reprocess || 'false' }}
+          FORCE_REPROCESS: ${{ inputs.force_reprocess || contains(github.event.head_commit.message, '[force-assets]') }}
           COMMIT_MESSAGE: ${{ github.event.head_commit.message || '' }}
         run: |
           set -euo pipefail
@@ -183,7 +183,7 @@ jobs:
         shell: bash
         env:
           ONLY_IDS: ${{ inputs.only_ids || '' }}
-          FORCE_REPROCESS: ${{ inputs.force_reprocess || 'false' }}
+          FORCE_REPROCESS: ${{ inputs.force_reprocess || contains(github.event.head_commit.message, '[force-assets]') }}
           DRIVE_SYNC_CHANGED: ${{ steps.drive_sync.outputs.changed || 'false' }}
         run: |
           set -euo pipefail
@@ -201,7 +201,7 @@ jobs:
         if: steps.check_audio.outputs.has_audio == 'true' && (github.event_name != 'workflow_dispatch' || inputs.run_audio == true)
         shell: bash
         env:
-          FORCE_REPROCESS: ${{ inputs.force_reprocess || 'false' }}
+          FORCE_REPROCESS: ${{ inputs.force_reprocess || contains(github.event.head_commit.message, '[force-assets]') }}
           DRIVE_SYNC_CHANGED: ${{ steps.drive_sync.outputs.changed || 'false' }}
         run: |
           set -euo pipefail
