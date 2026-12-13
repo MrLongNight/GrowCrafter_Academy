@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw
 from process_game_assets import (
     contain, parse_source_name, process_file, qa_fail, remove_key,
     slice_grid, trim_alpha, _has_processed, _is_row_grouped_loop,
-    _apply_scene_integration_to_record,
+    _apply_scene_integration_to_record, _save,
 )
 from process_audio import parse_audio_source_name, _peak_correction_db
 from sync_ok_to_runtime import _runtime_rel
@@ -573,6 +573,46 @@ class GameAssetPipelineTests(unittest.TestCase):
         self.assertIsNone(record["sequence"]["fps"])
         self.assertEqual(record["sequence"]["frames_per_sequence"], 4)
         self.assertIn("background", record)
+
+    def test_existing_ok_frame_is_never_overwritten_or_duplicated(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            source = folder / "fan__trans__s_NEW.png"
+            source.write_bytes(b"source")
+            ok = folder / "fan_trans_OK.webp"
+            original = b"approved-frame-do-not-touch"
+            ok.write_bytes(original)
+
+            output, record = _save(
+                Image.new("RGBA", (16, 16), (20, 140, 50, 255)),
+                source, "fan_trans", "s", "center", (0, 0), 1, False,
+            )
+
+            self.assertEqual(output, ok)
+            self.assertEqual(ok.read_bytes(), original)
+            self.assertFalse((folder / "fan_trans_QA.webp").exists())
+            self.assertEqual(record["status"], "OK")
+            self.assertEqual(record["approval"], "approved")
+
+    def test_changed_source_marks_ok_approval_stale_without_overwriting_ok(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            source = folder / "fan__trans__s_NEW.png"
+            source.write_bytes(b"source")
+            ok = folder / "fan_trans_OK.webp"
+            original = b"approved-frame-do-not-touch"
+            ok.write_bytes(original)
+
+            output, record = _save(
+                Image.new("RGBA", (16, 16), (20, 140, 50, 255)),
+                source, "fan_trans", "s", "center", (0, 0), 1, False,
+                approved_stale=True,
+            )
+
+            self.assertEqual(output.name, "fan_trans_QA.webp")
+            self.assertEqual(ok.read_bytes(), original)
+            self.assertEqual(record["approval"], "stale")
+            self.assertTrue(record["supersedes_ok"])
 
 
 if __name__ == "__main__":
