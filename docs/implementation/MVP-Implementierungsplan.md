@@ -13,6 +13,23 @@ Stand 13.12.2026 · Phasen M0–M11 · jeder Task ist ein fertiger Prompt für d
 
 **MVP-Ziel:** Indoor-Basics-Kurs (7 Teile + Abschlussprüfung) abschließbar, ein vollständiger Grow (Keimung bis Curing) durchspielbar, Überschuss legal entsorgbar, Speichern/Laden/Offline funktioniert.
 
+## Verbindliche Reihenfolge für Asset-Integration und paralleles Coding
+
+**Neue Priorität: Growshop zuerst.** Die Asset-Produktion, QA und anschließende Runtime-Integration beginnt mit der Szene `growshop`; es wird nicht zuerst eine andere Szene oder ein allgemeiner Asset-Sammelbatch integriert. Maßgeblich ist `docs/assets/ASSET_SPEC.md` §6. Die Reihenfolge lautet:
+
+1. **Growshop vollständig:** Clean Plate und Layer (`l0`–`l4` soweit benötigt), Theke, Regale/Regalinhalte, Kategorie-Hotspots und -Icons, Verkäufer-NPC samt Zuständen, Samenbank-Symbole sowie wenige passende Wechsel-Overlays. Anschließend Growshop-Szene mit Shop-UI verbinden (M8.6/M9.4).
+2. **Gemeinsame Szenen-Assets (`_shared`):** Außenwelt, Licht-/Wetter-FX und wiederverwendbare Props, die im Growshop tatsächlich benötigt oder dort validiert wurden.
+3. **Wohnung und Growroom:** Clean Plates, Zelt, Raum-Props und die dafür nötigen Layer.
+4. **Pflanzenzyklus und Ernte:** zusammenhängende Wachstumsreihe, Stecklinge, Zustände, Gefäße und Nachernte-Props.
+5. **Equipment, UI/Kurse und Charaktere.**
+6. **Outdoor, Stadt, Job und Entsorgung.**
+7. **Audio-Komplettierung und abschließende Asset-QA.**
+
+**Coding läuft parallel und wartet nicht auf die Assets.** Reine Core-/Daten-/Logik-Tasks werden zuerst bzw. parallel umgesetzt. Dazu gehören insbesondere M6.2–M6.5 (Kursinhalte, Fragenpools und Reviews), M7.4 (Kauf/Inventar/Platzierung), M7.5 (Job-Einkommen), die Reader-/Prüfungslogik sowie Shop- und Pflanzenmanagement-Logik. M8.4–M8.7 können mit Platzhaltern bzw. neutralen UI-Elementen entwickelt und getestet werden. Echte Assets werden erst für den visuellen Einbau, Layout-/Ankerprüfung, Animation und abschließende Szenen-QA benötigt. Keine Platzhalterdatei darf dabei als freigegebenes Asset oder als fertiger Szenenstand gelten.
+
+**Erste konkrete Integrationsstrecke:** M7.4 Shop-Domain/Kauf-Inventar-Logik und M8.6 Shop-UI können unabhängig von Bilddateien fertiggestellt werden; danach wird M9.4 Growshop als erste vollständig bebilderte Flame-Szene integriert. Der Rest der Szenen folgt erst nach diesem Abnahmepunkt.
+
+
 ---
 
 ## Phase M0 – Projekt-Setup und Leitplanken
