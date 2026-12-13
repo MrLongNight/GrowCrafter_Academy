@@ -38,14 +38,14 @@ class GameAssetPipelineTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_source_name("bad image name.png")
 
-    def test_edge_connected_key_removed_but_enclosed_key_preserved(self):
+    def test_edge_connected_and_enclosed_chroma_key_regions_are_removed(self):
         image = Image.new("RGB", (40, 40), (255, 0, 255))
         draw = ImageDraw.Draw(image)
         draw.rectangle((7, 7, 32, 32), fill=(20, 140, 45))
         draw.rectangle((15, 15, 24, 24), fill=(255, 0, 255))
         result = remove_key(image)
         self.assertEqual(result.getpixel((0, 0))[3], 0)
-        self.assertEqual(result.getpixel((19, 19))[3], 255)
+        self.assertEqual(result.getpixel((19, 19))[3], 0)
         self.assertEqual(result.getpixel((10, 10))[3], 255)
 
     def test_existing_alpha_is_preserved(self):
@@ -437,7 +437,7 @@ class GameAssetPipelineTests(unittest.TestCase):
             )
             mapping, _ = _manifest(folder)
             self.assertEqual(
-                mapping["cleanplate__full__raw_NEW.png"],
+                mapping["scenes--wohnzimmer--l1_base--cleanplate__full__raw_NEW.png"],
                 "game_assets/scenes/wohnzimmer/l1_base/cleanplate__full__raw_NEW.png",
             )
 
