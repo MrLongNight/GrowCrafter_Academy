@@ -1,30 +1,30 @@
 # Audio QA Report
 
 
-- FAIL door_close_001__oneshot_NEW.ogg: Clipping-/Peak-Grenze überschritten (-0.00 dBFS)
-- FAIL door_close_002__oneshot_NEW.ogg: Clipping-/Peak-Grenze überschritten (0.00 dBFS)
-- FAIL door_close_003__oneshot_NEW.ogg: Clipping-/Peak-Grenze überschritten (0.00 dBFS)
-- FAIL door_close_004__oneshot_NEW.ogg: Clipping-/Peak-Grenze überschritten (0.00 dBFS)
-- FAIL footstep_concrete_001__oneshot_NEW.ogg: Clipping-/Peak-Grenze überschritten (-0.00 dBFS)
-- FAIL footstep_concrete_002__oneshot_NEW.ogg: Clipping-/Peak-Grenze überschritten (-0.00 dBFS)
-- FAIL footstep_concrete_003__oneshot_NEW.ogg: Clipping-/Peak-Grenze überschritten (-0.00 dBFS)
-- FAIL footstep_concrete_004__oneshot_NEW.ogg: Clipping-/Peak-Grenze überschritten (-0.00 dBFS)
-- FAIL footstep_concrete_005__oneshot_NEW.ogg: Clipping-/Peak-Grenze überschritten (-0.00 dBFS)
-- FAIL footstep_grass_001__oneshot_NEW.ogg: Clipping-/Peak-Grenze überschritten (-0.00 dBFS)
-- FAIL footstep_grass_002__oneshot_NEW.ogg: Clipping-/Peak-Grenze überschritten (-0.00 dBFS)
-- FAIL footstep_grass_003__oneshot_NEW.ogg: Clipping-/Peak-Grenze überschritten (-0.00 dBFS)
-- FAIL footstep_grass_004__oneshot_NEW.ogg: Clipping-/Peak-Grenze überschritten (-0.00 dBFS)
-- FAIL footstep_grass_005__oneshot_NEW.ogg: Clipping-/Peak-Grenze überschritten (-0.00 dBFS)
-- FAIL footstep_wood_001__oneshot_NEW.ogg: Clipping-/Peak-Grenze überschritten (-0.00 dBFS)
-- FAIL footstep_wood_002__oneshot_NEW.ogg: Clipping-/Peak-Grenze überschritten (-0.00 dBFS)
-- FAIL footstep_wood_003__oneshot_NEW.ogg: Clipping-/Peak-Grenze überschritten (-0.00 dBFS)
-- FAIL footstep_wood_004__oneshot_NEW.ogg: Clipping-/Peak-Grenze überschritten (-0.00 dBFS)
-- FAIL footstep_wood_005__oneshot_NEW.ogg: Clipping-/Peak-Grenze überschritten (-0.00 dBFS)
+- FAIL door_close_001__oneshot_NEW.ogg: Peak liegt über der zulässigen -1 dBFS-Grenze (-0.50 dBFS)
+- QA door_close_002__oneshot_NEW.ogg: door_close_002_oneshot_QA.ogg
+- QA door_close_003__oneshot_NEW.ogg: door_close_003_oneshot_QA.ogg
+- QA door_close_004__oneshot_NEW.ogg: door_close_004_oneshot_QA.ogg
+- QA footstep_concrete_001__oneshot_NEW.ogg: footstep_concrete_001_oneshot_QA.ogg
+- QA footstep_concrete_002__oneshot_NEW.ogg: footstep_concrete_002_oneshot_QA.ogg
+- QA footstep_concrete_003__oneshot_NEW.ogg: footstep_concrete_003_oneshot_QA.ogg
+- QA footstep_concrete_004__oneshot_NEW.ogg: footstep_concrete_004_oneshot_QA.ogg
+- QA footstep_concrete_005__oneshot_NEW.ogg: footstep_concrete_005_oneshot_QA.ogg
+- QA footstep_grass_001__oneshot_NEW.ogg: footstep_grass_001_oneshot_QA.ogg
+- QA footstep_grass_002__oneshot_NEW.ogg: footstep_grass_002_oneshot_QA.ogg
+- QA footstep_grass_003__oneshot_NEW.ogg: footstep_grass_003_oneshot_QA.ogg
+- QA footstep_grass_004__oneshot_NEW.ogg: footstep_grass_004_oneshot_QA.ogg
+- QA footstep_grass_005__oneshot_NEW.ogg: footstep_grass_005_oneshot_QA.ogg
+- QA footstep_wood_001__oneshot_NEW.ogg: footstep_wood_001_oneshot_QA.ogg
+- QA footstep_wood_002__oneshot_NEW.ogg: footstep_wood_002_oneshot_QA.ogg
+- QA footstep_wood_003__oneshot_NEW.ogg: footstep_wood_003_oneshot_QA.ogg
+- QA footstep_wood_004__oneshot_NEW.ogg: footstep_wood_004_oneshot_QA.ogg
+- QA footstep_wood_005__oneshot_NEW.ogg: footstep_wood_005_oneshot_QA.ogg
 - SKIP level_up__oneshot_NEW.ogg: processed sibling already exists
 - SKIP lever_pull__oneshot_NEW.ogg: processed sibling already exists
-- FAIL soft_fall_001__oneshot_NEW.ogg: Clipping-/Peak-Grenze überschritten (-0.00 dBFS)
-- FAIL soft_fall_002__oneshot_NEW.ogg: Clipping-/Peak-Grenze überschritten (-0.00 dBFS)
-- FAIL soft_fall_003__oneshot_NEW.ogg: Clipping-/Peak-Grenze überschritten (-0.00 dBFS)
+- QA soft_fall_001__oneshot_NEW.ogg: soft_fall_001_oneshot_QA.ogg
+- QA soft_fall_002__oneshot_NEW.ogg: soft_fall_002_oneshot_QA.ogg
+- QA soft_fall_003__oneshot_NEW.ogg: soft_fall_003_oneshot_QA.ogg
 - SKIP ui_cancel__oneshot_NEW.ogg: processed sibling already exists
 - SKIP ui_click__oneshot_NEW.ogg: processed sibling already exists
 - SKIP ui_confirm__oneshot_NEW.ogg: processed sibling already exists
@@ -33,11 +33,11 @@
 - SKIP ui_popup__oneshot_NEW.ogg: processed sibling already exists
 - SKIP water_pour__oneshot_NEW.ogg: processed sibling already exists
 - SKIP water_splash__oneshot_NEW.ogg: processed sibling already exists
-- FAIL window_glass_impact_heavy_001__oneshot_NEW.ogg: Clipping-/Peak-Grenze überschritten (-0.00 dBFS)
-- FAIL window_glass_impact_heavy_002__oneshot_NEW.ogg: Clipping-/Peak-Grenze überschritten (-0.00 dBFS)
-- FAIL window_glass_impact_heavy_003__oneshot_NEW.ogg: Clipping-/Peak-Grenze überschritten (-0.00 dBFS)
-- FAIL window_glass_impact_light_001__oneshot_NEW.ogg: Clipping-/Peak-Grenze überschritten (-0.00 dBFS)
-- FAIL window_glass_impact_light_002__oneshot_NEW.ogg: Clipping-/Peak-Grenze überschritten (-0.00 dBFS)
-- FAIL window_glass_impact_light_003__oneshot_NEW.ogg: Clipping-/Peak-Grenze überschritten (-0.00 dBFS)
-- FAIL window_glass_impact_light_004__oneshot_NEW.ogg: Clipping-/Peak-Grenze überschritten (-0.00 dBFS)
-- FAIL window_glass_impact_light_005__oneshot_NEW.ogg: Clipping-/Peak-Grenze überschritten (-0.00 dBFS)
+- QA window_glass_impact_heavy_001__oneshot_NEW.ogg: window_glass_impact_heavy_001_oneshot_QA.ogg
+- QA window_glass_impact_heavy_002__oneshot_NEW.ogg: window_glass_impact_heavy_002_oneshot_QA.ogg
+- QA window_glass_impact_heavy_003__oneshot_NEW.ogg: window_glass_impact_heavy_003_oneshot_QA.ogg
+- QA window_glass_impact_light_001__oneshot_NEW.ogg: window_glass_impact_light_001_oneshot_QA.ogg
+- QA window_glass_impact_light_002__oneshot_NEW.ogg: window_glass_impact_light_002_oneshot_QA.ogg
+- QA window_glass_impact_light_003__oneshot_NEW.ogg: window_glass_impact_light_003_oneshot_QA.ogg
+- QA window_glass_impact_light_004__oneshot_NEW.ogg: window_glass_impact_light_004_oneshot_QA.ogg
+- QA window_glass_impact_light_005__oneshot_NEW.ogg: window_glass_impact_light_005_oneshot_QA.ogg
