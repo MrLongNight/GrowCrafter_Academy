@@ -17,65 +17,43 @@ Source folder: scenes/growshop/l2_dynamic
   - customer_tote_browse_trans_f04_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
 - SKIP growshop_counter_props__grid4x3__s_NEW.jpg: processed sibling already exists
 - SKIP growshop_drinks__grid5x4__xs_NEW.jpg: processed sibling already exists
-- FAIL growshop_equipment_action_loops__loop4x3__s_NEW.jpg: 12 output(s)
-  - growshop_equipment_action_loops_trans_g01_f01_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
-  - growshop_equipment_action_loops_trans_g01_f02_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
-  - growshop_equipment_action_loops_trans_g01_f03_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
-  - growshop_equipment_action_loops_trans_g01_f04_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
-  - growshop_equipment_action_loops_trans_g02_f02_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
-  - growshop_equipment_action_loops_trans_g02_f03_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
-  - growshop_equipment_action_loops_trans_g03_f02_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
-  - growshop_equipment_action_loops_trans_g03_f03_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
+- QA growshop_equipment_action_loops__loop4x3__s_NEW.jpg: 12 output(s)
 - FAIL growshop_equipment_catalog__grid4x4__s_NEW.jpg: 16 output(s)
-  - growshop_equipment_catalog_01_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
-  - growshop_equipment_catalog_02_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
-  - growshop_equipment_catalog_03_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
+  - growshop_equipment_catalog_01_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
+  - growshop_equipment_catalog_02_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
+  - growshop_equipment_catalog_03_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
   - growshop_equipment_catalog_04_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
-  - growshop_equipment_catalog_05_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
-  - growshop_equipment_catalog_06_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
+  - growshop_equipment_catalog_05_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
+  - growshop_equipment_catalog_06_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
   - growshop_equipment_catalog_07_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
-  - growshop_equipment_catalog_08_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
-  - growshop_equipment_catalog_09_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
-  - growshop_equipment_catalog_10_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
-  - growshop_equipment_catalog_11_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
-  - growshop_equipment_catalog_12_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
-  - growshop_equipment_catalog_13_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
-  - growshop_equipment_catalog_14_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
-  - growshop_equipment_catalog_15_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
-  - growshop_equipment_catalog_16_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
+  - growshop_equipment_catalog_08_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
+  - growshop_equipment_catalog_09_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
+  - growshop_equipment_catalog_10_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
+  - growshop_equipment_catalog_11_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
+  - growshop_equipment_catalog_12_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
+  - growshop_equipment_catalog_14_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
+  - growshop_equipment_catalog_15_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
+  - growshop_equipment_catalog_16_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
 - FAIL growshop_equipment_props__grid4x4__s_NEW.jpg: 16 output(s)
-  - growshop_equipment_props_05_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
-  - growshop_equipment_props_06_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
+  - growshop_equipment_props_06_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
   - growshop_equipment_props_07_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
 - FAIL growshop_knowledge_posters__grid4x3__m_NEW.jpg: 12 output(s)
   - growshop_knowledge_posters_01_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
-  - growshop_knowledge_posters_02_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
   - growshop_knowledge_posters_04_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
   - growshop_knowledge_posters_05_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
-  - growshop_knowledge_posters_06_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
+  - growshop_knowledge_posters_06_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
   - growshop_knowledge_posters_07_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
-  - growshop_knowledge_posters_08_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
-  - growshop_knowledge_posters_10_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
-  - growshop_knowledge_posters_12_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
-- FAIL growshop_small_props__grid5x4__s_NEW.jpg: 20 output(s)
-  - growshop_small_props_01_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
-  - growshop_small_props_02_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
-  - growshop_small_props_06_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
-  - growshop_small_props_07_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
+  - growshop_knowledge_posters_08_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
+- QA growshop_small_props__grid5x4__s_NEW.jpg: 20 output(s)
 - SKIP growshop_supply_props__grid3x2__m_NEW.jpg: processed sibling already exists
 - SKIP shop_cat_action_variants__grid4x4__s_NEW.jpg: processed sibling already exists
 - FAIL shop_cat_poses__grid4x3__s_NEW.jpg: 12 output(s)
-  - shop_cat_poses_01_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
-  - shop_cat_poses_02_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
-  - shop_cat_poses_04_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
-  - shop_cat_poses_05_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
+  - shop_cat_poses_05_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
   - shop_cat_poses_06_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
-  - shop_cat_poses_07_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
-  - shop_cat_poses_08_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
-  - shop_cat_poses_09_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
-  - shop_cat_poses_10_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
-  - shop_cat_poses_11_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
-  - shop_cat_poses_12_trans_FAIL.webp: Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel
+  - shop_cat_poses_07_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
+  - shop_cat_poses_08_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
+  - shop_cat_poses_11_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
+  - shop_cat_poses_12_trans_FAIL.webp: Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)
 - SKIP shop_cat_sleep_variants__grid4x4__s_NEW.jpg: processed sibling already exists
 - SKIP shop_customers_interactions__grid3x1__l_NEW.jpg: processed sibling already exists
 - SKIP shop_customers_variants__grid3x1__l_NEW.jpg: processed sibling already exists

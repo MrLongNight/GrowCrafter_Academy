@@ -1881,7 +1881,7 @@
       "reason": "Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)"
     },
     {
-      "file": "growshop_equipment_action_loops_trans_g01_f01_FAIL.webp",
+      "file": "growshop_equipment_action_loops_trans_g01_f01_QA.webp",
       "w": 260,
       "h": 180,
       "anchor": "bottom_center",
@@ -1889,13 +1889,13 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "0a1c2975a99c156f81beb70e8149fe8c830a445c0c6d39209c15eb2410f38074",
-      "status": "FAIL",
-      "reason": "Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel",
+      "status": "QA",
+      "reason": null,
       "loop_group": 1,
       "loop_frame": 1
     },
     {
-      "file": "growshop_equipment_action_loops_trans_g01_f02_FAIL.webp",
+      "file": "growshop_equipment_action_loops_trans_g01_f02_QA.webp",
       "w": 260,
       "h": 180,
       "anchor": "bottom_center",
@@ -1903,13 +1903,13 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "e5d8bb37e742403189e24b85411e314f08917179c85975fab3e468ad20162425",
-      "status": "FAIL",
-      "reason": "Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel",
+      "status": "QA",
+      "reason": null,
       "loop_group": 1,
       "loop_frame": 2
     },
     {
-      "file": "growshop_equipment_action_loops_trans_g01_f03_FAIL.webp",
+      "file": "growshop_equipment_action_loops_trans_g01_f03_QA.webp",
       "w": 260,
       "h": 180,
       "anchor": "bottom_center",
@@ -1917,13 +1917,13 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "a89b63e6de0fe1554a0dd08d60712968aac31efadac3ffa5291e1809edbdce43",
-      "status": "FAIL",
-      "reason": "Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel",
+      "status": "QA",
+      "reason": null,
       "loop_group": 1,
       "loop_frame": 3
     },
     {
-      "file": "growshop_equipment_action_loops_trans_g01_f04_FAIL.webp",
+      "file": "growshop_equipment_action_loops_trans_g01_f04_QA.webp",
       "w": 260,
       "h": 180,
       "anchor": "bottom_center",
@@ -1931,8 +1931,8 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "aa78cf04520af0bb2ff76bbbac89f5645167f042aba89e6eb231efee80a3b5ff",
-      "status": "FAIL",
-      "reason": "Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel",
+      "status": "QA",
+      "reason": null,
       "loop_group": 1,
       "loop_frame": 4
     },
@@ -1951,7 +1951,7 @@
       "loop_frame": 1
     },
     {
-      "file": "growshop_equipment_action_loops_trans_g02_f02_FAIL.webp",
+      "file": "growshop_equipment_action_loops_trans_g02_f02_QA.webp",
       "w": 260,
       "h": 180,
       "anchor": "bottom_center",
@@ -1959,13 +1959,13 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "a97d1731566c46952160567407312715cb4febe96bb8d5ed393fb1eaa3ea0748",
-      "status": "FAIL",
-      "reason": "Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel",
+      "status": "QA",
+      "reason": null,
       "loop_group": 2,
       "loop_frame": 2
     },
     {
-      "file": "growshop_equipment_action_loops_trans_g02_f03_FAIL.webp",
+      "file": "growshop_equipment_action_loops_trans_g02_f03_QA.webp",
       "w": 260,
       "h": 180,
       "anchor": "bottom_center",
@@ -1973,8 +1973,8 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "0b0d43feb3fa5eec4384588bbf2d7920069cd6fd52cb2a30e8ef33eec6f832d7",
-      "status": "FAIL",
-      "reason": "Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel",
+      "status": "QA",
+      "reason": null,
       "loop_group": 2,
       "loop_frame": 3
     },
@@ -2007,7 +2007,7 @@
       "loop_frame": 1
     },
     {
-      "file": "growshop_equipment_action_loops_trans_g03_f02_FAIL.webp",
+      "file": "growshop_equipment_action_loops_trans_g03_f02_QA.webp",
       "w": 260,
       "h": 180,
       "anchor": "bottom_center",
@@ -2015,13 +2015,13 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "66078f1ce0571d6de836c34e9aab5a64260f48807d223b92a6f1e4ffbc946d1f",
-      "status": "FAIL",
-      "reason": "Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel",
+      "status": "QA",
+      "reason": null,
       "loop_group": 3,
       "loop_frame": 2
     },
     {
-      "file": "growshop_equipment_action_loops_trans_g03_f03_FAIL.webp",
+      "file": "growshop_equipment_action_loops_trans_g03_f03_QA.webp",
       "w": 260,
       "h": 180,
       "anchor": "bottom_center",
@@ -2029,8 +2029,8 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "a992f3e34975281fea4cd247d7e5afadc11fe5f1b8d7b5c2a43bc602d6a02188",
-      "status": "FAIL",
-      "reason": "Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel",
+      "status": "QA",
+      "reason": null,
       "loop_group": 3,
       "loop_frame": 3
     },
@@ -2058,7 +2058,7 @@
       "frames": 16,
       "sha256": "013e189fcde85b885d2860645de2227495ed7fbbc1d8223b605c605f02b1fb13",
       "status": "FAIL",
-      "reason": "Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel"
+      "reason": "Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)"
     },
     {
       "file": "growshop_equipment_catalog_02_trans_FAIL.webp",
@@ -2070,7 +2070,7 @@
       "frames": 16,
       "sha256": "0ee7cc1a12387f761bb70b599293ffa0faad7cef8400a6e8ac3d78dd7f456f6f",
       "status": "FAIL",
-      "reason": "Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel"
+      "reason": "Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)"
     },
     {
       "file": "growshop_equipment_catalog_03_trans_FAIL.webp",
@@ -2082,7 +2082,7 @@
       "frames": 16,
       "sha256": "2198053f636681e57f0c379b97fceb8016a3305af25413d42322e90b245d8f61",
       "status": "FAIL",
-      "reason": "Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel"
+      "reason": "Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)"
     },
     {
       "file": "growshop_equipment_catalog_04_trans_FAIL.webp",
@@ -2106,7 +2106,7 @@
       "frames": 16,
       "sha256": "964f85d75956ca37570a7bfbe3fae818ff4b6253dab133c4b2bffb921978defb",
       "status": "FAIL",
-      "reason": "Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel"
+      "reason": "Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)"
     },
     {
       "file": "growshop_equipment_catalog_06_trans_FAIL.webp",
@@ -2118,7 +2118,7 @@
       "frames": 16,
       "sha256": "89528e7a8540f2efeff1d6ab8e1a5e87f9985f1179137621c48184aca039af55",
       "status": "FAIL",
-      "reason": "Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel"
+      "reason": "Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)"
     },
     {
       "file": "growshop_equipment_catalog_07_trans_FAIL.webp",
@@ -2142,7 +2142,7 @@
       "frames": 16,
       "sha256": "412b8d9dd57d2186b393b076182c1a5c4bfa4c4e89ae5534863e762548e27fc6",
       "status": "FAIL",
-      "reason": "Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel"
+      "reason": "Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)"
     },
     {
       "file": "growshop_equipment_catalog_09_trans_FAIL.webp",
@@ -2154,7 +2154,7 @@
       "frames": 16,
       "sha256": "57c51fe1f0b31aecc95af2062b3dcebc1dc789028b24afaf87fb7cf20b7c798f",
       "status": "FAIL",
-      "reason": "Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel"
+      "reason": "Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)"
     },
     {
       "file": "growshop_equipment_catalog_10_trans_FAIL.webp",
@@ -2166,7 +2166,7 @@
       "frames": 16,
       "sha256": "1681123d3442ba019e1f6a1c65527c0fe00a72dac1c895084f4f51310db1236c",
       "status": "FAIL",
-      "reason": "Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel"
+      "reason": "Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)"
     },
     {
       "file": "growshop_equipment_catalog_11_trans_FAIL.webp",
@@ -2178,7 +2178,7 @@
       "frames": 16,
       "sha256": "2ff4109d42cab69d74835f63e88e011e27eb156556561d3832ae8df55d05e296",
       "status": "FAIL",
-      "reason": "Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel"
+      "reason": "Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)"
     },
     {
       "file": "growshop_equipment_catalog_12_trans_FAIL.webp",
@@ -2190,10 +2190,10 @@
       "frames": 16,
       "sha256": "7cba72e4c9bee75b909cff9c53a7d82f0d2b3e5516cf1b8228c347578f112e54",
       "status": "FAIL",
-      "reason": "Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel"
+      "reason": "Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)"
     },
     {
-      "file": "growshop_equipment_catalog_13_trans_FAIL.webp",
+      "file": "growshop_equipment_catalog_13_trans_QA.webp",
       "w": 260,
       "h": 180,
       "anchor": "center",
@@ -2201,8 +2201,8 @@
       "offset_y": 0,
       "frames": 16,
       "sha256": "7ba2387b14961b3f3e146ac14af17eaa177f884c021735901d3039d772240a85",
-      "status": "FAIL",
-      "reason": "Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel"
+      "status": "QA",
+      "reason": null
     },
     {
       "file": "growshop_equipment_catalog_14_trans_FAIL.webp",
@@ -2214,7 +2214,7 @@
       "frames": 16,
       "sha256": "4c3dc4bfd2146aca10dda47dfd3bdfa184cf5c04fc5b2355f249a518242239d7",
       "status": "FAIL",
-      "reason": "Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel"
+      "reason": "Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)"
     },
     {
       "file": "growshop_equipment_catalog_15_trans_FAIL.webp",
@@ -2226,7 +2226,7 @@
       "frames": 16,
       "sha256": "5d8166de809459e19d99a3026cc71c2ec0afdb0d95c863269ba84f86eb0a04bc",
       "status": "FAIL",
-      "reason": "Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel"
+      "reason": "Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)"
     },
     {
       "file": "growshop_equipment_catalog_16_trans_FAIL.webp",
@@ -2238,7 +2238,7 @@
       "frames": 16,
       "sha256": "7a91ce1cc9dc8993f4b7ac343c3b7d05c66a3bbb2942cda69ea180cfdd9b44e6",
       "status": "FAIL",
-      "reason": "Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel"
+      "reason": "Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)"
     },
     {
       "file": "growshop_equipment_props_01_trans_QA.webp",
@@ -2289,7 +2289,7 @@
       "reason": null
     },
     {
-      "file": "growshop_equipment_props_05_trans_FAIL.webp",
+      "file": "growshop_equipment_props_05_trans_QA.webp",
       "w": 260,
       "h": 180,
       "anchor": "center",
@@ -2297,8 +2297,8 @@
       "offset_y": 0,
       "frames": 16,
       "sha256": "72b5ef19ab11f3977d0cc13bf0e71dd3d6f5b297987cb7392297135fc7db6e3d",
-      "status": "FAIL",
-      "reason": "Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel"
+      "status": "QA",
+      "reason": null
     },
     {
       "file": "growshop_equipment_props_06_trans_FAIL.webp",
@@ -2310,7 +2310,7 @@
       "frames": 16,
       "sha256": "2859c90c722541d69be52112b6e3135ed760dde367d268dfbc018855c33f74a5",
       "status": "FAIL",
-      "reason": "Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel"
+      "reason": "Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)"
     },
     {
       "file": "growshop_equipment_props_07_trans_FAIL.webp",
@@ -2445,7 +2445,7 @@
       "reason": "Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel"
     },
     {
-      "file": "growshop_knowledge_posters_02_trans_FAIL.webp",
+      "file": "growshop_knowledge_posters_02_trans_QA.webp",
       "w": 420,
       "h": 320,
       "anchor": "center",
@@ -2453,8 +2453,8 @@
       "offset_y": 0,
       "frames": 12,
       "sha256": "850643c394b9faeca326f1eac8c4ced5835eab6ec3141e57ec757664f6103ff9",
-      "status": "FAIL",
-      "reason": "Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel"
+      "status": "QA",
+      "reason": null
     },
     {
       "file": "growshop_knowledge_posters_03_trans_QA.webp",
@@ -2502,7 +2502,7 @@
       "frames": 12,
       "sha256": "7fc1a645e069eebe3803f09e6233aa3f2004ce9cc6cf0af5fcfdf2fdabcfc067",
       "status": "FAIL",
-      "reason": "Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel"
+      "reason": "Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)"
     },
     {
       "file": "growshop_knowledge_posters_07_trans_FAIL.webp",
@@ -2526,7 +2526,7 @@
       "frames": 12,
       "sha256": "5c3d19e77dda1605ebecced70863bc6e143d4cad9c1f24ad101b0353b731e38f",
       "status": "FAIL",
-      "reason": "Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel"
+      "reason": "Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)"
     },
     {
       "file": "growshop_knowledge_posters_09_trans_QA.webp",
@@ -2541,7 +2541,7 @@
       "reason": null
     },
     {
-      "file": "growshop_knowledge_posters_10_trans_FAIL.webp",
+      "file": "growshop_knowledge_posters_10_trans_QA.webp",
       "w": 420,
       "h": 320,
       "anchor": "center",
@@ -2549,8 +2549,8 @@
       "offset_y": 0,
       "frames": 12,
       "sha256": "0c4e0f79bd26ce8c67a0b80648d6e128ce2e98774f3dac95a04e6638e6f0a804",
-      "status": "FAIL",
-      "reason": "Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel"
+      "status": "QA",
+      "reason": null
     },
     {
       "file": "growshop_knowledge_posters_11_trans_QA.webp",
@@ -2565,7 +2565,7 @@
       "reason": null
     },
     {
-      "file": "growshop_knowledge_posters_12_trans_FAIL.webp",
+      "file": "growshop_knowledge_posters_12_trans_QA.webp",
       "w": 420,
       "h": 320,
       "anchor": "center",
@@ -2573,11 +2573,11 @@
       "offset_y": 0,
       "frames": 12,
       "sha256": "faac2698229d9cc621ccff5c3764bc52bb60d39e84196a928d89070a0d6c929f",
-      "status": "FAIL",
-      "reason": "Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel"
+      "status": "QA",
+      "reason": null
     },
     {
-      "file": "growshop_small_props_01_trans_FAIL.webp",
+      "file": "growshop_small_props_01_trans_QA.webp",
       "w": 260,
       "h": 180,
       "anchor": "center",
@@ -2585,11 +2585,11 @@
       "offset_y": 0,
       "frames": 20,
       "sha256": "ccfc3dd63b7ead8a2fd9e5cf1ea364cd0553438ecb00ca71346bded0a9c8ceee",
-      "status": "FAIL",
-      "reason": "Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel"
+      "status": "QA",
+      "reason": null
     },
     {
-      "file": "growshop_small_props_02_trans_FAIL.webp",
+      "file": "growshop_small_props_02_trans_QA.webp",
       "w": 260,
       "h": 180,
       "anchor": "center",
@@ -2597,8 +2597,8 @@
       "offset_y": 0,
       "frames": 20,
       "sha256": "3c719210dd85e7ca3ac56ff28c002f3c7329982fd8af6e7e38a78d7947ad055f",
-      "status": "FAIL",
-      "reason": "Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel"
+      "status": "QA",
+      "reason": null
     },
     {
       "file": "growshop_small_props_03_trans_QA.webp",
@@ -2637,7 +2637,7 @@
       "reason": null
     },
     {
-      "file": "growshop_small_props_06_trans_FAIL.webp",
+      "file": "growshop_small_props_06_trans_QA.webp",
       "w": 260,
       "h": 180,
       "anchor": "center",
@@ -2645,11 +2645,11 @@
       "offset_y": 0,
       "frames": 20,
       "sha256": "a0cf4eb772484899e4b63a4692a88607bc5dcbaef5eb4eb9d94b5883721a9741",
-      "status": "FAIL",
-      "reason": "Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel"
+      "status": "QA",
+      "reason": null
     },
     {
-      "file": "growshop_small_props_07_trans_FAIL.webp",
+      "file": "growshop_small_props_07_trans_QA.webp",
       "w": 260,
       "h": 180,
       "anchor": "center",
@@ -2657,8 +2657,8 @@
       "offset_y": 0,
       "frames": 20,
       "sha256": "b81489ac30c84a20658840dd2b5ed560154986735650f5eb89575653122b9e7e",
-      "status": "FAIL",
-      "reason": "Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel"
+      "status": "QA",
+      "reason": null
     },
     {
       "file": "growshop_small_props_08_trans_QA.webp",
@@ -2817,7 +2817,7 @@
       "reason": null
     },
     {
-      "file": "shop_cat_poses_01_trans_FAIL.webp",
+      "file": "shop_cat_poses_01_trans_QA.webp",
       "w": 260,
       "h": 180,
       "anchor": "center",
@@ -2825,11 +2825,11 @@
       "offset_y": 0,
       "frames": 12,
       "sha256": "f2ff00efba7a022772b74c12dda622bf5776f11a7e164ea77dde600c34212d24",
-      "status": "FAIL",
-      "reason": "Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel"
+      "status": "QA",
+      "reason": null
     },
     {
-      "file": "shop_cat_poses_02_trans_FAIL.webp",
+      "file": "shop_cat_poses_02_trans_QA.webp",
       "w": 260,
       "h": 180,
       "anchor": "center",
@@ -2837,8 +2837,8 @@
       "offset_y": 0,
       "frames": 12,
       "sha256": "3bfbaed3a2a9d76882354bbe87c15c0c88ec1d28ba7fdbf7767ddb3222ee298b",
-      "status": "FAIL",
-      "reason": "Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel"
+      "status": "QA",
+      "reason": null
     },
     {
       "file": "shop_cat_poses_03_trans_QA.webp",
@@ -2853,7 +2853,7 @@
       "reason": null
     },
     {
-      "file": "shop_cat_poses_04_trans_FAIL.webp",
+      "file": "shop_cat_poses_04_trans_QA.webp",
       "w": 260,
       "h": 180,
       "anchor": "center",
@@ -2861,8 +2861,8 @@
       "offset_y": 0,
       "frames": 12,
       "sha256": "40284af10d8d7101aaf66c16e9cf073437c6114f6ff8b5623fcf0e40ae5b7f44",
-      "status": "FAIL",
-      "reason": "Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel"
+      "status": "QA",
+      "reason": null
     },
     {
       "file": "shop_cat_poses_05_trans_FAIL.webp",
@@ -2874,7 +2874,7 @@
       "frames": 12,
       "sha256": "0309ca614fb70976dbb9780bdbe7fef9af0614ce0380813c5f3338e5c8275d84",
       "status": "FAIL",
-      "reason": "Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel"
+      "reason": "Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)"
     },
     {
       "file": "shop_cat_poses_06_trans_FAIL.webp",
@@ -2898,7 +2898,7 @@
       "frames": 12,
       "sha256": "aa91ab84200951b0b491eb101c1b0d2f968f75e81a3e57b8f931fc7e5fc04866",
       "status": "FAIL",
-      "reason": "Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel"
+      "reason": "Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)"
     },
     {
       "file": "shop_cat_poses_08_trans_FAIL.webp",
@@ -2910,10 +2910,10 @@
       "frames": 12,
       "sha256": "00606955ed531e11f96433d00f57051d2c36baf0bf271a442fc8847d969a60bd",
       "status": "FAIL",
-      "reason": "Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel"
+      "reason": "Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)"
     },
     {
-      "file": "shop_cat_poses_09_trans_FAIL.webp",
+      "file": "shop_cat_poses_09_trans_QA.webp",
       "w": 260,
       "h": 180,
       "anchor": "center",
@@ -2921,11 +2921,11 @@
       "offset_y": 0,
       "frames": 12,
       "sha256": "1bcacc8c697dbbb050c08a99d16f15c35dc12a1b65bb2300c8db7f394cfb3b81",
-      "status": "FAIL",
-      "reason": "Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel"
+      "status": "QA",
+      "reason": null
     },
     {
-      "file": "shop_cat_poses_10_trans_FAIL.webp",
+      "file": "shop_cat_poses_10_trans_QA.webp",
       "w": 260,
       "h": 180,
       "anchor": "center",
@@ -2933,8 +2933,8 @@
       "offset_y": 0,
       "frames": 12,
       "sha256": "c3c59498bdcc39fb97747663dd16c7c044ce74d2aa99d3d83b0a96b55383b253",
-      "status": "FAIL",
-      "reason": "Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel"
+      "status": "QA",
+      "reason": null
     },
     {
       "file": "shop_cat_poses_11_trans_FAIL.webp",
@@ -2946,7 +2946,7 @@
       "frames": 12,
       "sha256": "e9696202f922750589331c1896a8ad3592c0dd4a6dfe02a9966ebab2d4b9e27d",
       "status": "FAIL",
-      "reason": "Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel"
+      "reason": "Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)"
     },
     {
       "file": "shop_cat_poses_12_trans_FAIL.webp",
@@ -2958,7 +2958,7 @@
       "frames": 12,
       "sha256": "e6331a31b0394b689daff372d3a2004b6ecc550e0894dd2980c03e56ff6b2647",
       "status": "FAIL",
-      "reason": "Key-Farbreste/Magenta-Halo: mehr als 0,5 % der Randpixel"
+      "reason": "Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)"
     }
   ]
 }
