@@ -291,7 +291,7 @@ def _contact(folder,root,outputs,qa_dir):
     board.save(dest/"contact_sheet.png",format="PNG",optimize=True)
 
 def _scene_integration_metadata(source,root):
-    """Read the paired scene manifest index for this exact source asset."""
+    """Read the paired scene manifest index, preserving every scene-specific directive."""
     try:
         relative=Path(source).resolve().relative_to(Path(root).resolve())
     except ValueError:
