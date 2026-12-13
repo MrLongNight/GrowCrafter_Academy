@@ -290,12 +290,36 @@ def _contact(folder,root,outputs,qa_dir):
     dest=qa_dir/folder.relative_to(root); dest.mkdir(parents=True,exist_ok=True)
     board.save(dest/"contact_sheet.png",format="PNG",optimize=True)
 
+def _scene_integration_metadata(source,root):
+    """Read the paired scene manifest index for this exact source asset."""
+    try:
+        relative=Path(source).resolve().relative_to(Path(root).resolve())
+    except ValueError:
+        return None
+    if len(relative.parts)<3 or relative.parts[0]!="scenes":
+        return None
+    index_path=Path(root)/"scenes"/relative.parts[1]/"ASSET_IMPORT_INDEX.json"
+    if not index_path.is_file():
+        return None
+    try:
+        index=json.loads(index_path.read_text(encoding="utf-8"))
+    except (OSError,json.JSONDecodeError):
+        return None
+    expected=(Path("game_assets")/relative).as_posix()
+    return next((item for item in index.get("assets",[])
+                 if isinstance(item,dict) and item.get("target_path")==expected),None)
+
+
 def process_file(source,root,qa_dir):
     info=parse_source_name(source); plan=_plan(source,info); outputs=[]; records=[]; failures=[]
     frame_count=info["cols"] if _is_row_grouped_loop(source.parent,info) else len(plan)
     check_key_halo = info["mode"] != "full"
+    integration=_scene_integration_metadata(source,root)
     for image,stem,anchor,offset,edges in plan:
         out,record=_save(image,source,stem,info["size"],anchor,offset,frame_count,edges,check_key_halo)
+        if integration:
+            # Preserve per-scene runtime instructions alongside every generated frame in assets_meta.json.
+            record["integration"]={key:value for key,value in integration.items() if key!="target_path" and value is not None}
         outputs.append(out); records.append(record)
         if record["reason"]: failures.append(f"{record['file']}: {record['reason']}")
     return outputs,records,failures
