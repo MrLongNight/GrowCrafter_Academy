@@ -424,6 +424,15 @@ jobs:
       - name: Install Python dependencies for final QA gate
         run: python -m pip install --disable-pip-version-check -r tool/assets/requirements.txt
 
+      - name: Ensure ffmpeg is available for rebase regeneration
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 update -qq
+            sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 install -y -qq ffmpeg
+          fi
+
       - name: Download planned workspace
         uses: actions/download-artifact@v4
         with:
