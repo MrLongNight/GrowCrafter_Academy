@@ -67,6 +67,21 @@ def _runtime_metadata(record: dict[str, Any] | None) -> dict[str, Any]:
     if not isinstance(record, dict):
         return {"approval": "unknown"}
     sequence = record.get("sequence") if isinstance(record.get("sequence"), dict) else {}
+    resolved = record.get("integration_resolved")
+    if not isinstance(resolved, dict):
+        resolved = {}
+    anchor_source = record.get("anchor_source")
+    if anchor_source is None:
+        anchor_source = resolved.get("anchor_source")
+    blend_mode = record.get("blend_mode")
+    if blend_mode is None:
+        blend_mode = resolved.get("blend_mode")
+    layer = record.get("layer")
+    if layer is None:
+        layer = resolved.get("layer")
+    background = record.get("background")
+    if background is None:
+        background = resolved.get("background")
     fps = record.get("fps")
     if fps is None:
         fps = sequence.get("fps")
@@ -79,15 +94,15 @@ def _runtime_metadata(record: dict[str, Any] | None) -> dict[str, Any]:
     values = {
         "integrationResolved": record.get("integration_resolved"),
         "sequence": record.get("sequence"),
-        "anchorSource": record.get("anchor_source"),
+        "anchorSource": anchor_source,
         "anchorApplied": record.get("anchor_applied", record.get("anchor")),
-        "blendMode": record.get("blend_mode"),
-        "layer": record.get("layer"),
+        "blendMode": blend_mode,
+        "layer": layer,
         "fps": fps,
         "playback": playback,
         "frames": frames,
         "framesPerSequence": sequence.get("frames_per_sequence"),
-        "background": record.get("background"),
+        "background": background,
         "approval": record.get("approval", "approved" if record.get("status") == "OK" else "unknown"),
         "approvedAt": record.get("approved_at"),
         "supersedesOk": record.get("supersedes_ok"),
