@@ -412,16 +412,28 @@ def compile_scene_spec(
                     if json_entry is None:
                         continue
                     for field in ("fps", "playback", "order"):
-                        json_value, md_value = json_entry.get(field), md_entry.get(field)
-                        if json_value is not None and md_value is not None and json_value != md_value:
+                        sequence_json_value = json_entry.get(field)
+                        manifest_value = (
+                            manifest_fps if field == "fps"
+                            else manifest_playback if field == "playback"
+                            else None
+                        )
+                        authoritative_value = (
+                            sequence_json_value if sequence_json_value is not None else manifest_value
+                        )
+                        md_value = md_entry.get(field)
+                        if authoritative_value is not None and md_value is not None and authoritative_value != md_value:
                             _add_conflict(
-                                conflicts, errors, waivers, asset_id, field, json_value, md_value,
-                                source_manifest, directive.get("source_line") if directive else None,
+                                conflicts, errors, waivers, asset_id, field,
+                                authoritative_value, md_value, source_manifest,
+                                directive.get("source_line") if directive else None,
                             )
-                        elif json_value is None and md_value is not None:
-                            # Null in the manifest means no authoritative value was supplied;
-                            # the explicit Markdown directive may fill that gap.
-                            json_entry[field] = md_value
+                        if sequence_json_value is None:
+                            if manifest_value is not None:
+                                json_entry[field] = manifest_value
+                            elif md_value is not None:
+                                # Markdown fills only values absent from both manifest levels.
+                                json_entry[field] = md_value
         elif md_sequences:
             sequences = [dict(value) for value in md_sequences if isinstance(value, dict)]
             if len(sequences) != len(md_sequences):
