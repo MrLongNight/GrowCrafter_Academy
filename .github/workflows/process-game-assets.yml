@@ -31,8 +31,6 @@ on:
       - "game_assets/**/*_NEW.ogg"
       - "game_assets/**/*_NEW.m4a"
       - "game_assets/**/*_NEW.flac"
-      - "tool/assets/**"
-      - ".github/workflows/process-game-assets.yml"
 
 permissions:
   contents: write
