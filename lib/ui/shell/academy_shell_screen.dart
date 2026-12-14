@@ -79,6 +79,24 @@ class AcademyShellScreen extends ConsumerWidget {
   }
 }
 
+KeyEventResult _handleNavigationKeyEvent(FocusNode node, KeyEvent event) {
+  if (event is! KeyDownEvent) return KeyEventResult.ignored;
+  final current = FocusManager.instance.primaryFocus;
+  if (current == null) return KeyEventResult.ignored;
+
+  if (event.logicalKey == LogicalKeyboardKey.arrowDown ||
+      event.logicalKey == LogicalKeyboardKey.arrowRight) {
+    current.nextFocus();
+    return KeyEventResult.handled;
+  }
+  if (event.logicalKey == LogicalKeyboardKey.arrowUp ||
+      event.logicalKey == LogicalKeyboardKey.arrowLeft) {
+    current.previousFocus();
+    return KeyEventResult.handled;
+  }
+  return KeyEventResult.ignored;
+}
+
 class _AcademyTopBar extends StatelessWidget {
   const _AcademyTopBar({
 required this.showCoins,
@@ -188,18 +206,10 @@ return Container(
   ),
   child: FocusTraversalGroup(
     policy: ReadingOrderTraversalPolicy(),
-    child: Shortcuts(
-      shortcuts: {
-        const SingleActivator(LogicalKeyboardKey.arrowUp):
-            const PreviousFocusIntent(),
-        const SingleActivator(LogicalKeyboardKey.arrowDown):
-            const NextFocusIntent(),
-        const SingleActivator(LogicalKeyboardKey.arrowLeft):
-            const PreviousFocusIntent(),
-        const SingleActivator(LogicalKeyboardKey.arrowRight):
-            const NextFocusIntent(),
-          },
-          child: Column(
+    child: Focus(
+      canRequestFocus: false,
+      onKeyEvent: _handleNavigationKeyEvent,
+      child: Column(
             children: [
               Container(
                 width: 48,
@@ -255,7 +265,8 @@ return Container(
           ),
         ),
       ),
-    );
+    ),
+  );
   }
 }
 
@@ -282,17 +293,9 @@ class _AcademyBottomNavigation extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: AcademySpacing.xSmall),
       child: FocusTraversalGroup(
         policy: ReadingOrderTraversalPolicy(),
-        child: Shortcuts(
-          shortcuts: {
-            const SingleActivator(LogicalKeyboardKey.arrowUp):
-                const PreviousFocusIntent(),
-            const SingleActivator(LogicalKeyboardKey.arrowDown):
-                const NextFocusIntent(),
-            const SingleActivator(LogicalKeyboardKey.arrowLeft):
-                const PreviousFocusIntent(),
-            const SingleActivator(LogicalKeyboardKey.arrowRight):
-                const NextFocusIntent(),
-          },
+        child: Focus(
+          canRequestFocus: false,
+          onKeyEvent: _handleNavigationKeyEvent,
           child: Row(
             children: [
               Expanded(
@@ -344,7 +347,8 @@ class _AcademyBottomNavigation extends StatelessWidget {
           ),
         ),
       ),
-    );
+    ),
+  );
   }
 }
 
