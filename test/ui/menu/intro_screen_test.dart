@@ -23,6 +23,32 @@ void main() {
     expect(completed, isTrue);
   });
 
+  testWidgets('intro pauses while app is backgrounded and resumes on return', (
+    tester,
+  ) async {
+    var completed = false;
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('de'),
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          ...GlobalMaterialLocalizations.delegates,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: IntroScreen(onComplete: () => completed = true),
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 900));
+
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    await tester.pump(const Duration(seconds: 3));
+    expect(completed, isFalse);
+
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pump(const Duration(milliseconds: 1400));
+    expect(completed, isTrue);
+  });
+
   testWidgets('reduced motion completes intro without waiting', (tester) async {
     var completed = false;
     tester.platformDispatcher.accessibilityFeaturesTestValue =
