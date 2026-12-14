@@ -250,7 +250,10 @@ def _select_audio_sources(root, sources, selectors):
         matches = []
         for source in sources:
             relative = source.relative_to(root).as_posix()
-            info = parse_audio_source_name(source)
+            try:
+                info = parse_audio_source_name(source)
+            except ValueError:
+                info = {"name": source.stem}
             parts = relative.casefold().split("/")
             scene_asset = (
                 len(parts) >= 4 and parts[0] == "scenes"
