@@ -146,7 +146,7 @@ def sync(
                 continue
             metadata_record = _metadata_record(source)
             if metadata_record is None:
-                warning = f"Approved source has no matching assets_meta.json record: {source_rel}"
+                warning = f"approved source has no matching assets_meta.json record: {source_rel}"
                 warnings.append(warning)
                 if strict:
                     strict_errors.append(warning)
@@ -154,7 +154,7 @@ def sync(
             else:
                 approval = metadata_record.get("approval")
                 if approval == "stale" or metadata_record.get("status") == "stale":
-                    warning = f"Stale approval detected for runtime source: {source_rel}"
+                    warning = f"stale approval detected for runtime source: {source_rel}"
                     warnings.append(warning)
                     if strict:
                         strict_errors.append(warning)
