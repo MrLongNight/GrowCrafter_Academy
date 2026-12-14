@@ -181,6 +181,10 @@ jobs:
           FORCE_REPROCESS: ${{ inputs.force_reprocess || contains(github.event.head_commit.message, '[force-assets]') }}
         run: |
           set -euo pipefail
+          if [[ "$FORCE_REPROCESS" == "true" && "$HAS_SELECTION" != "true" ]]; then
+            echo "::error::Force reprocessing requires an explicit asset selector."
+            exit 1
+          fi
           QUEUE_FILE="game_assets/import_queue.json"
           if [[ ! -f "$QUEUE_FILE" ]]; then
             echo "No $QUEUE_FILE found; skipping optional URL downloads."
