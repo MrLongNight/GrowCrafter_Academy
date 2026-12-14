@@ -79,7 +79,7 @@ class AcademyShellScreen extends ConsumerWidget {
   }
 }
 
-const _navigationShortcuts = <ShortcutActivator, Intent>{
+final _navigationShortcuts = <ShortcutActivator, Intent>{
   LogicalKeySet(LogicalKeyboardKey.arrowDown): NextFocusIntent(),
   LogicalKeySet(LogicalKeyboardKey.arrowRight): NextFocusIntent(),
   LogicalKeySet(LogicalKeyboardKey.arrowUp): PreviousFocusIntent(),
@@ -118,8 +118,9 @@ class _AcademyTopBar extends StatelessWidget {
               l10n.app_shell_title,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: Theme.of(context).textTheme.titleLarge
-                  ?.copyWith(fontWeight: FontWeight.w800),
+              style: Theme.of(
+                context,
+              ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
             ),
           ),
           if (showCoins && coinCount != null) ...[
@@ -436,8 +437,9 @@ class _AcademyNavEntryState extends State<_AcademyNavEntry> {
                             widget.label,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: Theme.of(context).textTheme.labelSmall
-                                ?.copyWith(color: foreground),
+                            style: Theme.of(
+                              context,
+                            ).textTheme.labelSmall?.copyWith(color: foreground),
                           ),
                         ],
                       )
