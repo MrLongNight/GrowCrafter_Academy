@@ -1,4 +1,4 @@
-name: GrowCrafter Game Assets Pipeline (Drive Sync + Image + Audio QA)
+name: "ASSETS · Process Batch"
 
 on:
   workflow_dispatch:
