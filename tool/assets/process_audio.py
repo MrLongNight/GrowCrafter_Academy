@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Convert *_NEW audio sources to QA OGG Vorbis files using ffmpeg/ffprobe."""
 from __future__ import annotations
-import argparse, hashlib, json, re, struct, subprocess
+import argparse, datetime as dt, hashlib, json, re, struct, subprocess
 from pathlib import Path
 
 EXTS={".wav",".mp3",".ogg",".m4a",".flac"}
@@ -141,37 +141,215 @@ def process_file(source):
                 "status":"FAIL","reason":str(exc)}
         return failed,record,str(exc)
 
-def process_root(root="game_assets",force=False):
-    root=Path(root).resolve()
-    if not root.is_dir(): raise FileNotFoundError(f"Audio root not found: {root}")
-    processed=0
-    for folder in sorted({p.parent for p in root.rglob("*") if p.is_file()}):
-        sources=sorted(p for p in folder.iterdir() if p.is_file() and p.suffix.lower() in EXTS and p.stem.endswith("_NEW"))
-        if not sources: continue
-        meta_path=folder/"assets_meta.json"
-        try: meta=json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {"audio":[]}
-        except (OSError,json.JSONDecodeError): meta={"audio":[]}
-        meta.setdefault("audio",[]); report=["# Audio QA Report","",""]
+AUDIO_PROCESSOR_VERSION = "1.1.0"
+
+
+def _audio_params_hash(info, source):
+    channels = _channels_for(Path(source))
+    target = (-16 if "music" in {p.lower() for p in Path(source).parts} else -24) if info["kind"] == "loop" else None
+    peak_target = -3.0 if info["kind"] == "oneshot" else -1.3
+    payload = {
+        "kind": info["kind"],
+        "channels": channels,
+        "target_lufs": target,
+        "peak_target_dbfs": peak_target,
+        "sample_rate": 44100,
+        "codec": "vorbis",
+        "processor_version": AUDIO_PROCESSOR_VERSION,
+    }
+    return hashlib.sha256(
+        json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
+
+
+def _audio_needs_processing(source, root, info, ledger, force=False):
+    source = Path(source)
+    root = Path(root)
+    if force:
+        return True
+    qa = source.with_name(f"{info['name']}_{info['kind']}_QA.ogg")
+    ok = source.with_name(f"{info['name']}_{info['kind']}_OK.ogg")
+    failed = source.with_name(f"{info['name']}_{info['kind']}_FAIL.ogg")
+    if failed.is_file():
+        return True
+    relative = source.relative_to(root).as_posix()
+    entry = ledger.get("sources", {}).get(relative) if isinstance(ledger, dict) else None
+    if not isinstance(entry, dict):
+        return True
+    digest = hashlib.sha256(source.read_bytes()).hexdigest()
+    if entry.get("sha256") != digest:
+        return True
+    if entry.get("processor_version") != f"audio-{AUDIO_PROCESSOR_VERSION}":
+        return True
+    if entry.get("params_hash") != _audio_params_hash(info, source):
+        return True
+    recorded_outputs = entry.get("outputs", [])
+    recorded_exists = any(
+        (root / str(output)).is_file()
+        for output in recorded_outputs if isinstance(output, str)
+    )
+    return not (recorded_exists or qa.is_file() or ok.is_file())
+
+
+def _select_audio_sources(root, sources, selectors):
+    if not selectors:
+        return sorted(sources)
+    selected = []
+    for selector in selectors:
+        token = str(selector).replace("\\", "/").strip("/").casefold()
+        token = token.removeprefix("game_assets/")
+        matches = []
         for source in sources:
-            try: info=parse_audio_source_name(source)
-            except ValueError as exc: report.append(f"- FAIL {source.name}: {exc}"); continue
-            if not force and _has_processed(folder,info["name"],info["kind"]):
-                report.append(f"- SKIP {source.name}: processed sibling already exists"); continue
-            previous_fail=source.with_name(f"{info['name']}_{info['kind']}_FAIL.ogg")
-            if previous_fail.exists():
-                previous_fail.unlink()
-            path,record,error=process_file(source)
-            stem=f"{info['name']}_{info['kind']}_"
-            meta["audio"]=[entry for entry in meta["audio"]
-                           if not (entry.get("status") in ("QA","FAIL")
-                                   and Path(str(entry.get("file",""))).name.startswith(stem))]
-            meta["audio"].append(record); processed+=1
+            relative = source.relative_to(root).as_posix()
+            info = parse_audio_source_name(source)
+            parts = relative.casefold().split("/")
+            scene_asset = (
+                len(parts) >= 4 and parts[0] == "scenes"
+                and token == f"{parts[1]}/{info['name']}"
+            )
+            if token in {
+                relative.casefold(),
+                source.name.casefold(),
+                source.stem.casefold(),
+                info["name"].casefold(),
+            } or scene_asset:
+                matches.append(source)
+        scenes = {
+            source.relative_to(root).parts[1].casefold()
+            for source in matches
+            if len(source.relative_to(root).parts) >= 4
+            and source.relative_to(root).parts[0] == "scenes"
+        }
+        if "/" not in token and len(scenes) > 1:
+            raise ValueError(
+                f"Audio selector {selector!r} is ambiguous across scenes "
+                f"({', '.join(sorted(scenes))}); use scene/asset."
+            )
+        if not matches:
+            raise ValueError(f"Audio selector did not match a *_NEW source: {selector}")
+        for source in matches:
+            if source not in selected:
+                selected.append(source)
+    return sorted(selected)
+
+
+def _load_audio_ledger(root):
+    from plan_game_assets import _load_ledger
+    return _load_ledger(Path(root))
+
+
+def _write_audio_ledger(root, ledger):
+    path = Path(root) / "_state" / "processed_sources.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary.write_text(
+        json.dumps(ledger, indent=2, ensure_ascii=False) + "\\n",
+        encoding="utf-8",
+    )
+    temporary.replace(path)
+
+
+def process_root(root="game_assets", force=False, only=None):
+    root = Path(root).resolve()
+    if not root.is_dir():
+        raise FileNotFoundError(f"Audio root not found: {root}")
+    if force and not only:
+        raise ValueError("Forced audio processing requires an explicit audio selector.")
+    ledger = _load_audio_ledger(root)
+    processed = 0
+    ledger_changed = False
+    for folder in sorted({p.parent for p in root.rglob("*") if p.is_file()}):
+        candidates = sorted(
+            p for p in folder.iterdir()
+            if p.is_file() and p.suffix.lower() in EXTS and p.stem.endswith("_NEW")
+        )
+        if not candidates:
+            continue
+        sources = _select_audio_sources(root, candidates, only)
+        meta_path = folder / "assets_meta.json"
+        try:
+            meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {"audio": []}
+        except (OSError, json.JSONDecodeError):
+            meta = {"audio": []}
+        meta.setdefault("audio", [])
+        if not isinstance(meta["audio"], list):
+            raise ValueError(f"Invalid audio metadata array: {meta_path}")
+        report = ["# Audio QA Report", "", ""]
+        metadata_changed = False
+        for source in sources:
+            try:
+                info = parse_audio_source_name(source)
+            except ValueError as exc:
+                report.append(f"- FAIL {source.name}: {exc}")
+                continue
+            if not _audio_needs_processing(source, root, info, ledger, force=force):
+                report.append(f"- SKIP {source.name}: source hash, processor and output are unchanged")
+                continue
+
+            qa_path = source.with_name(f"{info['name']}_{info['kind']}_QA.ogg")
+            ok_path = source.with_name(f"{info['name']}_{info['kind']}_OK.ogg")
+            old_ok_exists = ok_path.is_file()
+            if old_ok_exists:
+                for old_record in meta["audio"]:
+                    if isinstance(old_record, dict) and old_record.get("file") == ok_path.name:
+                        old_record["approval"] = "stale"
+                        old_record["superseded_by"] = qa_path.name
+                        metadata_changed = True
+
+            failed_path = source.with_name(f"{info['name']}_{info['kind']}_FAIL.ogg")
+            if failed_path.exists():
+                failed_path.unlink()
+            output, record, error = process_file(source)
+            if old_ok_exists:
+                record["approval"] = "pending"
+                record["supersedes_ok"] = True
+            stem = f"{info['name']}_{info['kind']}_"
+            meta["audio"] = [
+                entry for entry in meta["audio"]
+                if not (
+                    isinstance(entry, dict)
+                    and entry.get("status") in ("QA", "FAIL")
+                    and Path(str(entry.get("file", ""))).name.startswith(stem)
+                )
+            ]
+            meta["audio"].append(record)
+            metadata_changed = True
+            processed += 1
             report.append(f"- {'FAIL' if error else 'QA'} {source.name}: {error or record['file']}")
-        meta_path.write_text(json.dumps(meta,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
-        (folder/"QA_REPORT.md").write_text("\n".join(report)+"\n",encoding="utf-8")
+
+            relative_source = source.relative_to(root).as_posix()
+            relative_output = output.relative_to(root).as_posix()
+            ledger.setdefault("sources", {})[relative_source] = {
+                "sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
+                "processor_version": f"audio-{AUDIO_PROCESSOR_VERSION}",
+                "params_hash": _audio_params_hash(info, source),
+                "outputs": [relative_output],
+                "processed_at": dt.datetime.now(dt.timezone.utc).isoformat(),
+                "status": record.get("status", "FAIL"),
+            }
+            ledger_changed = True
+
+        if metadata_changed:
+            meta["audio"] = sorted(
+                meta["audio"], key=lambda entry: str(entry.get("file", "")).casefold()
+                if isinstance(entry, dict) else ""
+            )
+            meta_path.write_text(
+                json.dumps(meta, indent=2, ensure_ascii=False) + "\\n",
+                encoding="utf-8",
+            )
+        (folder / "QA_REPORT.md").write_text("\\n".join(report) + "\\n", encoding="utf-8")
+    if ledger_changed:
+        _write_audio_ledger(root, ledger)
     return processed
 
+
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("--root",default="game_assets");parser.add_argument("--force",action="store_true")
-    args=parser.parse_args();process_root(args.root,args.force)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", default="game_assets")
+    parser.add_argument("--force", action="store_true")
+    parser.add_argument("--only", action="append", default=[])
+    args = parser.parse_args()
+    process_root(args.root, args.force, args.only or None)
+
 if __name__=="__main__":main()
