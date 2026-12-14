@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/core/time/time_controller.dart';
+import 'package:growcrafter_academy/core/time/time_controller.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/ui/settings/settings_screen.dart';
 import 'package:material_ui/material_ui.dart';
@@ -61,4 +62,53 @@ void main() {
     examsEnabled.dispose();
     timeFactor.dispose();
   });
+  testWidgets('saved game deletion requires both confirmations', (tester) async {
+    final locale = ValueNotifier<Locale?>(const Locale('de'));
+    final examsEnabled = ValueNotifier(true);
+    final timeFactor = ValueNotifier(SpeedFactor.x1);
+    var deleteCalls = 0;
+
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('de'),
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          ...GlobalMaterialLocalizations.delegates,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SettingsScreen(
+          selectedLocale: locale,
+          onLocaleChanged: (_) {},
+          examsEnabled: examsEnabled,
+          onExamsEnabledChanged: (_) {},
+          timeFactor: timeFactor,
+          onTimeFactorChanged: (_) {},
+          onDeleteSave: () async { deleteCalls++; },
+        ),
+      ),
+    );
+
+    await tester.ensureVisible(find.byKey(const Key('settings-delete-save')));
+    await tester.tap(find.byKey(const Key('settings-delete-save')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Neues Spiel starten'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Abbrechen'));
+    await tester.pumpAndSettle();
+    expect(deleteCalls, 0);
+
+    await tester.ensureVisible(find.byKey(const Key('settings-delete-save')));
+    await tester.tap(find.byKey(const Key('settings-delete-save')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Neues Spiel starten'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Spielstand endgültig löschen'));
+    await tester.pumpAndSettle();
+    expect(deleteCalls, 1);
+
+    locale.dispose();
+    examsEnabled.dispose();
+    timeFactor.dispose();
+  });
+
 }
