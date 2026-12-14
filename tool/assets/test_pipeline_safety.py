@@ -83,6 +83,31 @@ class MappingMergeTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Mapping conflict"):
                 _manifest(drive, repository_mapping)
 
+    def test_manifest_resolution_rejects_sequence_layout_override(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            drive = base / "drive"
+            drive.mkdir()
+            repository_mapping = base / "transfer_mapping.json"
+            target = "game_assets/scenes/growshop/a__loop4x2__s_NEW.jpg"
+            repository_mapping.write_text(json.dumps({
+                "items": [{
+                    "source_filename": "shared.jpg",
+                    "repo_target_path": target,
+                    "sequence_layout": "row_groups",
+                }]
+            }), encoding="utf-8")
+            (drive / "transfer_mapping.json").write_text(json.dumps({
+                "items": [{
+                    "source_filename": "shared.jpg",
+                    "repo_target_path": target,
+                    "sequence_layout": "single_sequence",
+                }]
+            }), encoding="utf-8")
+
+            with self.assertRaisesRegex(ValueError, "sequence_layout"):
+                _manifest(drive, repository_mapping)
+
     def test_conflicting_sequence_layout_is_rejected(self):
         repo = {"items": [{
             "source_filename": "same.jpg",
