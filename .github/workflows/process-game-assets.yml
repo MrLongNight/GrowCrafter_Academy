@@ -438,6 +438,7 @@ jobs:
         shell: bash
         env:
           FORCE_REPROCESS: ${{ inputs.force_reprocess || contains(github.event.head_commit.message, '[force-assets]') }}
+          AUDIO_REQUIRED: ${{ needs.plan.outputs.has_audio == 'true' && (github.event_name != 'workflow_dispatch' || inputs.run_audio == true) }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -546,6 +547,11 @@ jobs:
                   process_status=$?
                   set -e
                   echo "Regenerated image process exit: $process_status"
+                fi
+                if [[ "$AUDIO_REQUIRED" == "true" ]]; then
+                  python tool/assets/process_audio.py \
+                    --root game_assets \
+                    --result-file build/asset-qa/audio_process_result.json
                 fi
               else
                 echo "Validation failed after rebase; committing diagnostics without processing."
