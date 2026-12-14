@@ -47,8 +47,9 @@ jobs:
     timeout-minutes: 60
     outputs:
       validation_status: ${{ steps.pipeline_validation.outputs.exit_code }}
+      plan_status: ${{ steps.image_plan.outputs.exit_code }}
       tests_passed: ${{ steps.asset_tests.outcome == 'success' }}
-      plan_ready: ${{ steps.image_plan.outcome == 'success' }}
+      plan_ready: ${{ steps.image_plan.outputs.exit_code == '0' }}
       has_audio: ${{ steps.check_audio.outputs.has_audio }}
     steps:
       - name: Checkout main
@@ -264,17 +265,32 @@ jobs:
           if [[ "$FORCE_REPROCESS" == "true" ]]; then
             if [[ -z "$SOURCE_SELECTORS" ]]; then
               echo "::error::Force reprocessing requires an explicit --only selector or [asset:...] selector."
-              exit 1
+              plan_status=1
+            else
+              args+=(--force)
             fi
-            args+=(--force)
           fi
-          python tool/assets/plan_game_assets.py "${args[@]}"
-          python - <<'PY'
+          if [[ -z "${plan_status:-}" ]]; then
+            set +e
+            python tool/assets/plan_game_assets.py "${args[@]}"
+            plan_status=$?
+            set -e
+          fi
+          mkdir -p build
+          printf '%s\n' "$plan_status" > build/plan_status.txt
+          echo "exit_code=$plan_status" >> "$GITHUB_OUTPUT"
+          if [[ -f build/plan.json ]]; then
+            python - <<'PY'
           import json
           from pathlib import Path
           plan = json.loads(Path("build/plan.json").read_text(encoding="utf-8"))
           print("Planned image work:", plan.get("counts", {}))
+          for error in plan.get("errors", []):
+              print(f"::error::{error.get('source', '?')}: {error.get('error', '?')}")
           PY
+          fi
+          # Publish the plan diagnostics before the final gate evaluates them.
+          exit 0
 
       - name: Upload planned workspace for processing and publish
         if: always()
@@ -287,6 +303,7 @@ jobs:
             build/import_report.json
             build/sync_error.json
             build/pipeline_validation_status
+            build/plan_status.txt
             build/asset_selection.json
             build/has_audio.txt
           if-no-files-found: warn
@@ -364,6 +381,7 @@ jobs:
             build/import_report.json
             build/sync_error.json
             build/pipeline_validation_status
+            build/plan_status.txt
             build/asset_selection.json
             build/has_audio.txt
             build/asset-qa/
@@ -456,11 +474,15 @@ jobs:
 
           validation_path = Path("build/pipeline_validation_status")
           validation_status = validation_path.read_text(encoding="utf-8").strip() if validation_path.is_file() else "missing"
+          plan_status_path = Path("build/plan_status.txt")
+          plan_status = plan_status_path.read_text(encoding="utf-8").strip() if plan_status_path.is_file() else ("missing" if validation_status == "0" else "not-run")
           report_path = Path("build/import_report.json")
           report = json.loads(report_path.read_text(encoding="utf-8")) if report_path.is_file() else {}
           errors = list(report.get("errors", []))
           if validation_status != "0":
               errors.insert(0, f"Pipeline validation did not pass (exit status: {validation_status}).")
+          if plan_status not in {"0", "not-run"}:
+              errors.insert(0, f"Incremental planning did not pass (exit status: {plan_status}).")
           if errors:
               summary = ["## Asset-Import-Gate: FEHLGESCHLAGEN", ""]
               summary.extend(f"- {error}" for error in errors)
