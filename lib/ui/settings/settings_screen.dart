@@ -13,6 +13,7 @@ class SettingsScreen extends StatelessWidget {
     required this.onExamsEnabledChanged,
     required this.timeFactor,
     required this.onTimeFactorChanged,
+    required this.onDeleteSave,
     super.key,
   });
 
@@ -33,6 +34,34 @@ class SettingsScreen extends StatelessWidget {
 
   /// Persists a changed permanent simulation speed.
   final ValueChanged<SpeedFactor> onTimeFactorChanged;
+
+  /// Deletes the active save after two explicit confirmations.
+  final Future<void> Function() onDeleteSave;
+
+  Future<void> _confirmDeleteSave(BuildContext context, AppLocalizations localizations) async {
+    final first = await showDialog<bool>(context: context, builder: (dialogContext) => AlertDialog(
+      title: Text(localizations.settings_screen_delete_save),
+      content: Text(localizations.settings_screen_delete_save_first),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(dialogContext, false), child: Text(localizations.menu_cancel)),
+        FilledButton(onPressed: () => Navigator.pop(dialogContext, true), child: Text(localizations.menu_confirm)),
+      ],
+    ));
+    if (first != true || !context.mounted) return;
+    final second = await showDialog<bool>(context: context, builder: (dialogContext) => AlertDialog(
+      title: Text(localizations.settings_screen_delete_save_final_title),
+      content: Text(localizations.settings_screen_delete_save_final_body),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(dialogContext, false), child: Text(localizations.menu_cancel)),
+        FilledButton(
+          style: FilledButton.styleFrom(backgroundColor: Theme.of(dialogContext).colorScheme.error, foregroundColor: Theme.of(dialogContext).colorScheme.onError),
+          onPressed: () => Navigator.pop(dialogContext, true),
+          child: Text(localizations.settings_screen_delete_save_final_action),
+        ),
+      ],
+    ));
+    if (second == true) await onDeleteSave();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -101,6 +130,14 @@ class SettingsScreen extends StatelessWidget {
                           },
                         ),
                       ),
+                    ),
+                    const Divider(),
+                    ListTile(
+                      key: const Key('settings-delete-save'),
+                      title: Text(localizations.settings_screen_delete_save),
+                      subtitle: Text(localizations.settings_screen_delete_save_hint),
+                      textColor: Theme.of(context).colorScheme.error,
+                      onTap: () => _confirmDeleteSave(context, localizations),
                     ),
                     const Divider(),
                     ValueListenableBuilder<bool>(
