@@ -7,6 +7,7 @@ import 'package:growcrafter_academy/core/courses/course_unlock_models.dart';
 import 'package:growcrafter_academy/core/economy/inventory.dart';
 import 'package:growcrafter_academy/core/economy/shop_catalog.dart';
 import 'package:growcrafter_academy/core/economy/shop_service.dart';
+import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/core/time/clock.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
@@ -144,7 +145,7 @@ class _ShopScreenState extends ConsumerState<ShopScreen>
     );
   }
 
-  Widget _buildCatalogue(_ShopData data, dynamic game) {
+  Widget _buildCatalogue(_ShopData data, GameState game) {
     final categories = data.catalog.items
         .map((item) => item.categoryId)
         .toSet()
@@ -157,10 +158,13 @@ class _ShopScreenState extends ConsumerState<ShopScreen>
         .where((item) => item.categoryId == selected)
         .toList();
     final unlocked = game.unlocks.categories.toSet().contains(selected);
-    final partId = data.unlockMap.partToCategory.entries
-        .where((entry) => entry.value == selected)
-        .map((entry) => entry.key)
-        .firstOrNull;
+    String? partId;
+    for (final entry in data.unlockMap.partToCategory.entries) {
+      if (entry.value == selected) {
+        partId = entry.key;
+        break;
+      }
+    }
     final partNumber = partId == null
         ? null
         : int.tryParse(partId.replaceFirst('part_', ''));
@@ -263,7 +267,7 @@ class _ShopScreenState extends ConsumerState<ShopScreen>
     );
   }
 
-  Widget _buildInventory(_ShopData data, dynamic game) {
+  Widget _buildInventory(_ShopData data, GameState game) {
     final inventory = parseInventory(game.inventory);
     final equippedIds = <String>{
       if (game.room.tent != null) game.room.tent!,
@@ -319,7 +323,7 @@ class _ShopScreenState extends ConsumerState<ShopScreen>
             trailing: canEquip
                 ? FilledButton.tonal(
                     key: Key('shop-equip-${item.id}'),
-                    onPressed: () => _equip(item),
+                    onPressed: () => _equip(item, data.catalog),
                     child: Text(_t(context, 'Platzieren', 'Place')),
                   )
                 : installed
@@ -383,13 +387,13 @@ class _ShopScreenState extends ConsumerState<ShopScreen>
     }
   }
 
-  void _equip(ShopItem item) {
+  void _equip(ShopItem item, ShopCatalog catalog) {
     final session = ref.read(gameSessionProvider.notifier);
     final current = session.currentState;
     if (current == null) return;
     final result = ShopService.equipItem(
       itemId: item.id,
-      catalog: ShopCatalog.fromJson(_cachedCatalogJson),
+      catalog: catalog,
       state: current,
     );
     if (result is ShopEquipApplied) {
@@ -406,10 +410,6 @@ class _ShopScreenState extends ConsumerState<ShopScreen>
       _showMessage(_equipFailure(result.reason));
     }
   }
-
-  Map<String, Object?> get _cachedCatalogJson => _shopDataValue!.catalog.toJson();
-
-  _ShopData? get _shopDataValue => null;
 
   String _purchaseFailure(ShopPurchaseFailure reason) => switch (reason) {
     ShopPurchaseFailure.unknownItem => _t(context, 'Artikel nicht gefunden.', 'Item not found.'),
@@ -448,7 +448,7 @@ class _ShopItemCard extends StatelessWidget {
 
   final ShopItem item;
   final _ShopData data;
-  final dynamic game;
+  final GameState game;
   final VoidCallback onBuy;
 
   @override
