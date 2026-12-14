@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/core/time/time_controller.dart';
-import 'package:growcrafter_academy/core/time/time_controller.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/ui/settings/settings_screen.dart';
 import 'package:material_ui/material_ui.dart';
