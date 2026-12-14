@@ -910,6 +910,9 @@ def main():
     p.add_argument("--result-file",default="build/asset-qa/process_result.json")
     a=p.parse_args()
     root=Path(a.root)
+    if a.force and (a.plan or not a.only):
+        print("::error::Forced image processing requires explicit --only selectors and cannot be combined with --plan.")
+        return 1
     if a.gate_result:
         try:
             result=json.loads(Path(a.gate_result).read_text(encoding="utf-8"))
