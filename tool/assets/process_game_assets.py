@@ -137,7 +137,17 @@ def remove_key(image,background=None,tolerance=12,keep_magenta_regions=None,
                     f"Declared key {background} differs from #FF00FE by more than 12 per channel."
                 )
         detected_key=_corner_colour(rgba)
-        if detected_key is not None:
+        # A uniform but unrelated perimeter colour (for example green) is
+        # not evidence of a missing/changed magenta key. Only accept a measured
+        # perimeter colour that still has magenta chroma; otherwise retain the
+        # declared key so the missing-key guard below fails closed.
+        detected_is_magenta = (
+            detected_key is not None
+            and detected_key[0] > 115
+            and detected_key[2] > 75
+            and detected_key[1] < min(detected_key[0], detected_key[2]) * 0.58
+        )
+        if detected_is_magenta:
             if any(
                 abs(int(detected_key[channel])-key[channel])>12 for channel in range(3)
             ) and warning_sink is not None:
@@ -145,8 +155,8 @@ def remove_key(image,background=None,tolerance=12,keep_magenta_regions=None,
                     f"Detected source key RGB{tuple(int(value) for value in detected_key)} "
                     f"differs from declared {background} by more than 12 per channel."
                 )
-            # Use the measured perimeter colour for the matte. The manifest
-            # colour remains the expected reference and deviations stay visible.
+            # Use the measured magenta perimeter colour for the matte. The
+            # manifest colour remains the expected reference and deviations stay visible.
             key=detected_key
     else:
         # Existing alpha is already an explicit matte. Never infer a second

@@ -469,14 +469,19 @@ def compile_scene_spec(
                         # Explicit per-row manifest values are authoritative.
                         # Asset-level values are defaults and may be refined by
                         # a row-specific Markdown directive.
+                        authoritative_manifest_value = (
+                            sequence_json_value
+                            if sequence_json_value is not None
+                            else manifest_value
+                        )
                         if (
-                            sequence_json_value is not None
+                            authoritative_manifest_value is not None
                             and md_value is not None
-                            and sequence_json_value != md_value
+                            and authoritative_manifest_value != md_value
                         ):
                             _add_conflict(
                                 conflicts, errors, waivers, asset_id, field,
-                                sequence_json_value, md_value, source_manifest,
+                                authoritative_manifest_value, md_value, source_manifest,
                                 directive.get("source_line") if directive else None,
                             )
                         if sequence_json_value is None:

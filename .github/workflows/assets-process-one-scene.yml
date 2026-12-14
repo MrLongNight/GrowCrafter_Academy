@@ -9,9 +9,21 @@ on:
   workflow_dispatch:
     inputs:
       scene_id:
-        description: "Exact scene ID (for example: stadt_strasse_02)"
+        description: "Registered scene ID"
         required: true
-        type: string
+        type: choice
+        options:
+          - balkon_terrasse
+          - entsorgung
+          - gemeinschaftsgarten
+          - growshop
+          - job
+          - mutterpflanzen_growroom
+          - schlafzimmer
+          - stadt_strasse_01
+          - stadt_strasse_02
+          - stadtpark
+          - wohnzimmer
       force_reprocess:
         description: "Re-render this scene's declared sources even when current"
         required: false

@@ -146,7 +146,7 @@ def sync(
                 continue
             metadata_record = _metadata_record(source)
             if metadata_record is None:
-                warning = f"approved source has no matching assets_meta.json record: {source_rel}"
+                warning = f"approved source has no matching asset metadata record in assets_meta.json: {source_rel}"
                 warnings.append(warning)
                 if strict:
                     strict_errors.append(warning)

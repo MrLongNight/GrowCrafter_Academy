@@ -60,7 +60,7 @@ class SceneSpecResolutionTests(unittest.TestCase):
         self.assertTrue(any("sequences" in error.lower() and "2" in error for error in result["errors"]))
 
     def test_row_group_records_derive_frames_per_sequence_without_losing_frame_count(self):
-        manifest = self._manifest(layout="row_groups")
+        manifest = self._manifest(layout="row_groups", cells_or_frames={})
         result = compile_scene_spec(manifest, self._guide(
             '{"asset":"fan","sequences":[{"id":"ceiling_fan","row":1,"fps":6},'
             '{"id":"table_fan","row":2,"fps":5}]}'
