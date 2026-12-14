@@ -7,7 +7,7 @@ from pathlib import Path
 from sync_drive_transfer import merge_transfer_mapping_data, _manifest
 from process_game_assets import evaluate_qa_gate, process_root, _write_process_summary
 from asset_selection import resolve_asset_selection
-from validate_pipeline_state import validate_pipeline_state
+from validate_pipeline_state import validate_pipeline_state, main as validate_main
 
 
 class MappingMergeTests(unittest.TestCase):
@@ -137,6 +137,29 @@ class MappingMergeTests(unittest.TestCase):
 
 
 class PipelineStateTests(unittest.TestCase):
+    def test_validator_keeps_import_report_errors_as_gate_failures(self):
+        import sys
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            root = base / "game_assets"
+            root.mkdir()
+            report = base / "build" / "import_report.json"
+            report.parent.mkdir()
+            report.write_text(json.dumps({
+                "errors": ["Scene import conflict: cleanplate FPS mismatch"],
+                "warnings": [],
+            }), encoding="utf-8")
+            with patch.object(sys, "argv", [
+                "validate_pipeline_state.py",
+                "--root", str(root),
+                "--report", str(report),
+            ]):
+                exit_code = validate_main()
+            self.assertEqual(exit_code, 1)
+            saved = json.loads(report.read_text(encoding="utf-8"))
+            self.assertIn("Scene import conflict: cleanplate FPS mismatch", saved["errors"])
+
     def test_unmapped_inbox_is_an_error_and_lists_files(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp) / "game_assets"
