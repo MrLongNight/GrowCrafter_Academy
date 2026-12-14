@@ -212,6 +212,16 @@ def main() -> int:
         except (OSError, UnicodeError, json.JSONDecodeError):
             existing = {}
     state = validate_pipeline_state(args.root)
+    sync_error_path = report_path.parent / "sync_error.json"
+    if sync_error_path.is_file():
+        try:
+            sync_error_data = json.loads(sync_error_path.read_text(encoding="utf-8"))
+            sync_errors = sync_error_data.get("errors", []) if isinstance(sync_error_data, dict) else []
+            if not isinstance(sync_errors, list):
+                sync_errors = [f"Invalid Drive sync error report: {sync_errors!r}"]
+            state["errors"].extend(str(error) for error in sync_errors)
+        except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+            state["errors"].append(f"{sync_error_path}: {type(exc).__name__}: {exc}")
     report = dict(existing)
     report["pipeline_state"] = {
         "errors": state["errors"],
