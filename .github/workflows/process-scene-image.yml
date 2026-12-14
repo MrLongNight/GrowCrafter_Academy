@@ -67,7 +67,7 @@ jobs:
           FORCE_REPROCESS: ${{ inputs.force_reprocess }}
         run: |
           set -euo pipefail
-          mapfile -t SELECTORS < <(python -c 'import json; print("\\n".join(json.load(open("build/scene_selection.json"))["selectors"]))')
+          mapfile -t SELECTORS < <(python -c 'import json; print("\n".join(json.load(open("build/scene_selection.json"))["selectors"]))')
           if [[ "${#SELECTORS[@]}" -eq 0 ]]; then
             echo "::error::The selected scene has no declared image sources."
             exit 1
