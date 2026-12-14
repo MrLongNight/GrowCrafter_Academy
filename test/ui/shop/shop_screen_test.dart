@@ -13,6 +13,11 @@ class _TestGameSession extends GameSession {
   GameState? build() => GameState.initial(
     nowUtc: DateTime.utc(2026, 1, 1),
     rng: SeededRng(1),
+  ).copyWith(
+    unlocks: GameState.initial(
+      nowUtc: DateTime.utc(2026, 1, 1),
+      rng: SeededRng(1),
+    ).unlocks.copyWith(categories: ['climate_tent']),
   );
 }
 
@@ -44,7 +49,6 @@ void main() {
     await pumpShop(tester);
 
     expect(find.text('Growshop'), findsOneWidget);
-    expect(find.text('Kursteil 4 abschließen'), findsOneWidget);
     expect(find.text('Grow-Zelt'), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('shop-category-genetics')));
@@ -58,6 +62,32 @@ void main() {
       ).onPressed,
       isNull,
     );
+    expect(tester.takeException(), isNull);
+  });
+
+
+  testWidgets('purchase and equipment placement update the saved inventory', (
+    tester,
+  ) async {
+    await pumpShop(tester);
+
+    await tester.tap(find.byKey(const Key('shop-buy-grow_tent')));
+    await tester.pumpAndSettle();
+    expect(find.text('Grow-Zelt für 90 Coins kaufen?'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('shop-confirm-purchase')));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('shop-inventory-tab')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('shop-equip-grow_tent')), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('shop-equip-grow_tent')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Platziert'), findsOneWidget);
+    expect(find.text('Im Grow-Raum platziert'), findsOneWidget);
+    expect(find.text('Keine weiteren Artikel im Inventar.'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
