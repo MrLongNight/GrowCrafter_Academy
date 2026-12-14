@@ -79,40 +79,20 @@ class AcademyShellScreen extends ConsumerWidget {
   }
 }
 
-KeyEventResult _handleNavigationKeyEvent(FocusNode node, KeyEvent event) {
+KeyEventResult _handleNavigationEntryKeyEvent(
+  FocusNode node,
+  KeyEvent event,
+) {
   if (event is! KeyDownEvent) return KeyEventResult.ignored;
-  final current = FocusManager.instance.primaryFocus;
-  if (current == null) return KeyEventResult.ignored;
-
-  final candidates = <FocusNode>[];
-  void collectFocusableNodes(FocusNode parent) {
-    for (final child in parent.children) {
-      if (child.canRequestFocus &&
-          child.debugLabel?.startsWith('academy-nav-') == true) {
-        candidates.add(child);
-      }
-      collectFocusableNodes(child);
-    }
-  }
-
-  collectFocusableNodes(node);
-  final currentIndex = candidates.indexOf(current);
-  if (currentIndex < 0 || candidates.isEmpty) {
-    return KeyEventResult.ignored;
-  }
 
   if (event.logicalKey == LogicalKeyboardKey.arrowDown ||
       event.logicalKey == LogicalKeyboardKey.arrowRight) {
-    final nextIndex = currentIndex + 1 < candidates.length
-        ? currentIndex + 1
-        : candidates.length - 1;
-    candidates[nextIndex].requestFocus();
+    node.nextFocus();
     return KeyEventResult.handled;
   }
   if (event.logicalKey == LogicalKeyboardKey.arrowUp ||
       event.logicalKey == LogicalKeyboardKey.arrowLeft) {
-    final previousIndex = currentIndex - 1 >= 0 ? currentIndex - 1 : 0;
-    candidates[previousIndex].requestFocus();
+    node.previousFocus();
     return KeyEventResult.handled;
   }
   return KeyEventResult.ignored;
@@ -227,10 +207,7 @@ class _AcademySideNavigation extends StatelessWidget {
       ),
       child: FocusTraversalGroup(
         policy: ReadingOrderTraversalPolicy(),
-        child: Focus(
-          canRequestFocus: false,
-          onKeyEvent: _handleNavigationKeyEvent,
-          child: Column(
+        child: Column(
             children: [
               Container(
                 width: 48,
@@ -314,10 +291,7 @@ class _AcademyBottomNavigation extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: AcademySpacing.xSmall),
       child: FocusTraversalGroup(
         policy: ReadingOrderTraversalPolicy(),
-        child: Focus(
-          canRequestFocus: false,
-          onKeyEvent: _handleNavigationKeyEvent,
-          child: Row(
+        child: Row(
             children: [
               Expanded(
                 child: _AcademyNavEntry(
@@ -410,7 +384,10 @@ class _AcademyNavEntryState extends State<_AcademyNavEntry> {
   @override
   void initState() {
     super.initState();
-    _focusNode = FocusNode(debugLabel: widget.focusLabel);
+    _focusNode = FocusNode(
+      debugLabel: widget.focusLabel,
+      onKeyEvent: _handleNavigationEntryKeyEvent,
+    );
   }
 
   @override
