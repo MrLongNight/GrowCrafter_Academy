@@ -1,0 +1,59 @@
+name: Import approved CC0 game SFX
+
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+
+concurrency:
+  group: import-cc0-audio
+  cancel-in-progress: false
+
+jobs:
+  import-sfx:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and extract CC0 pack
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/audio-pack game_assets/audio/sfx
+          curl --fail --location --silent --show-error --retry 3 \
+            https://pixelartvfx.com/sfx-library/packs/all-sfx.zip \
+            --output /tmp/audio-pack/all-sfx.zip
+          unzip -t /tmp/audio-pack/all-sfx.zip
+          unzip -p /tmp/audio-pack/all-sfx.zip LICENSE.txt > game_assets/audio/sfx/PIXELARTVFX-CC0-LICENSE.txt
+          unzip -p /tmp/audio-pack/all-sfx.zip README.txt > game_assets/audio/sfx/PIXELARTVFX-README.txt
+          for name in click confirm cancel error popup level-up menu-open lever-pull; do
+            case "$name" in
+              click) target=ui_click ;;
+              confirm) target=ui_confirm ;;
+              cancel) target=ui_cancel ;;
+              error) target=ui_error ;;
+              popup) target=ui_popup ;;
+              level-up) target=level_up ;;
+              menu-open) target=ui_menu_open ;;
+              lever-pull) target=lever_pull ;;
+            esac
+            output="game_assets/audio/sfx/${target}__oneshot_NEW.ogg"
+            unzip -p /tmp/audio-pack/all-sfx.zip "OGG/${name}.ogg" > "$output"
+            test -s "$output"
+          done
+          file game_assets/audio/sfx/*.ogg
+      - name: Commit selected OGG files and license
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add game_assets/audio/sfx
+          if git diff --cached --quiet; then
+            echo "No audio changes to commit."
+            exit 0
+          fi
+          git commit -m "Add CC0 sound-effect source files"
+          git push origin main
