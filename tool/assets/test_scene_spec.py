@@ -112,6 +112,56 @@ class SceneSpecResolutionTests(unittest.TestCase):
         self.assertIn("custom_animation", record)
         self.assertIsNone(record["background"])
 
+    def test_markdown_fills_explicit_null_sequence_fields(self):
+        manifest = self._manifest(
+            layout="row_groups",
+            sequences=[
+                {"id": "fan_top", "row": 1, "fps": None, "playback": None},
+                {"id": "fan_bottom", "row": 2, "fps": 5, "playback": "loop"},
+            ],
+        )
+        result = compile_scene_spec(manifest, self._guide(
+            '{"asset":"fan","sequences":[{"row":1,"fps":6,"playback":"ping_pong"},'
+            '{"row":2,"fps":5,"playback":"loop"}]}'
+        ))
+        self.assertFalse(result["errors"])
+        self.assertEqual(result["assets"][0]["sequences"][0]["fps"], 6)
+        self.assertEqual(result["assets"][0]["sequences"][0]["playback"], "ping_pong")
+
+    def test_manifest_sequence_values_remain_authoritative_when_markdown_disagrees(self):
+        manifest = self._manifest(
+            layout="row_groups",
+            sequences=[
+                {"id": "fan_top", "row": 1, "fps": 6, "playback": "loop"},
+                {"id": "fan_bottom", "row": 2, "fps": 5, "playback": "loop"},
+            ],
+        )
+        result = compile_scene_spec(manifest, self._guide(
+            '{"asset":"fan","sequences":[{"row":1,"fps":4,"playback":"ping_pong"},'
+            '{"row":2,"fps":5,"playback":"loop"}]}'
+        ))
+        self.assertTrue(any(item["field"] == "fps" for item in result["conflicts"]))
+        self.assertTrue(any(item["field"] == "playback" for item in result["conflicts"]))
+        self.assertEqual(result["assets"][0]["sequences"][0]["fps"], 6)
+        self.assertEqual(result["assets"][0]["sequences"][0]["playback"], "loop")
+
+    def test_unmatched_markdown_directive_is_reported_instead_of_silently_ignored(self):
+        result = compile_scene_spec(self._manifest(layout="row_groups"), self._guide(
+            '{"asset":"misspelled_fan","sequences":[{"row":1,"fps":6},{"row":2,"fps":6}]}'
+        ))
+        self.assertTrue(any("no manifest asset" in warning.lower() for warning in result["warnings"]))
+
+    def test_waiver_requires_a_real_iso_calendar_date(self):
+        manifest = self._manifest(layout="row_groups", cells_or_frames={"fps": 6})
+        waivers = {"waivers": [{
+            "asset": "fan", "field": "fps", "reason": "reviewed", "date": "2026-99-99"
+        }]}
+        result = compile_scene_spec(manifest, self._guide(
+            '{"asset":"fan","fps":4}'
+        ), waivers=waivers)
+        self.assertTrue(result["errors"])
+        self.assertFalse(result["conflicts"][0]["waived"])
+
     def test_legacy_mapping_layout_matches_manifest_target_with_transport_extension_difference(self):
         manifest = self._manifest()
         mapping = {"items": [{
