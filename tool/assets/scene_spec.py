@@ -437,8 +437,12 @@ def compile_scene_spec(
                             if manifest_value is not None:
                                 json_entry[field] = manifest_value
                             elif md_value is not None:
-                                # Markdown fills only values absent from both manifest levels.
+                                # Row-specific Markdown values outrank Markdown-wide defaults.
                                 json_entry[field] = md_value
+                            elif field == "fps" and markdown_fps is not None:
+                                json_entry[field] = markdown_fps
+                            elif field == "playback" and markdown_playback is not None:
+                                json_entry[field] = markdown_playback
         elif md_sequences:
             sequences = [dict(value) for value in md_sequences if isinstance(value, dict)]
             if len(sequences) != len(md_sequences):
