@@ -396,6 +396,11 @@ jobs:
           name: growcrafter-asset-plan
           path: .
 
+      - name: Clear plan snapshot before applying processed workspace
+        if: needs.process.outputs.processed == 'true'
+        shell: bash
+        run: rm -rf game_assets build
+
       - name: Download processed workspace when processing ran
         if: needs.process.outputs.processed == 'true'
         uses: actions/download-artifact@v4
