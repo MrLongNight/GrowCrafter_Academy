@@ -285,5 +285,20 @@
   "settings_screen_delete_save_first": "Are you sure you want to delete your saved game? This cannot be undone.",
   "settings_screen_delete_save_final_title": "Confirm permanent deletion",
   "settings_screen_delete_save_final_body": "The backup will also be deleted. Recovery will not be possible.",
-  "settings_screen_delete_save_final_action": "Permanently delete save"
+  "settings_screen_delete_save_final_action": "Permanently delete save",
+  "settings_screen_legal_status": "Legal status",
+  "settings_screen_legal_status_reviewed_on": "Last reviewed on {date}",
+  "@settings_screen_legal_status_reviewed_on": {
+    "description": "Date on which the in-game legal rules were last reviewed.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "2026-12-10"
+      }
+    }
+  },
+  "settings_screen_legal_status_disclaimer": "This information describes the documented legal status used in the game and is not legal advice. The current statutory text must be checked again before release.",
+  "@settings_screen_legal_status_disclaimer": {
+    "description": "Legal information disclaimer shown in settings."
+  }
 }

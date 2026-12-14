@@ -285,5 +285,20 @@
   "settings_screen_delete_save_first": "Möchtest du deinen Spielstand wirklich löschen? Dieser Schritt kann nicht rückgängig gemacht werden.",
   "settings_screen_delete_save_final_title": "Löschen endgültig bestätigen",
   "settings_screen_delete_save_final_body": "Auch die Sicherung wird gelöscht. Es gibt keine Wiederherstellungsmöglichkeit.",
-  "settings_screen_delete_save_final_action": "Spielstand endgültig löschen"
+  "settings_screen_delete_save_final_action": "Spielstand endgültig löschen",
+  "settings_screen_legal_status": "Rechtsstand",
+  "settings_screen_legal_status_reviewed_on": "Zuletzt geprüft am {date}",
+  "@settings_screen_legal_status_reviewed_on": {
+    "description": "Date on which the in-game legal rules were last reviewed.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "2026-12-10"
+      }
+    }
+  },
+  "settings_screen_legal_status_disclaimer": "Die Angaben beschreiben den dokumentierten Rechtsstand für die spielinterne Darstellung und ersetzen keine Rechtsberatung. Vor einer Veröffentlichung muss der aktuelle Gesetzestext erneut geprüft werden.",
+  "@settings_screen_legal_status_disclaimer": {
+    "description": "Legal information disclaimer shown in settings."
+  }
 }
