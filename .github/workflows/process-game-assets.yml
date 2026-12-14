@@ -480,7 +480,7 @@ jobs:
               generated_only=true
               while IFS= read -r conflict; do
                 case "$conflict" in
-                  */assets_meta.json|*/QA_REPORT.md|*_QA.webp|*_FAIL.webp) ;;
+                  */assets_meta.json|*/QA_REPORT.md|*_QA.webp|*_FAIL.webp|*_QA.ogg|*_FAIL.ogg) ;;
                   *) generated_only=false ;;
                 esac
               done <<< "$conflicts"
