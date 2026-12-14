@@ -60,10 +60,14 @@ def _source_key(value: str) -> str:
 def _mapping_entries(data: dict[str, Any], label: str, *, strict: bool = False) -> list[dict[str, Any]]:
     entries = None
     for key in ("items", "files", "assets", "entries"):
-        candidate = data.get(key)
+        if key not in data:
+            continue
+        candidate = data[key]
         if isinstance(candidate, list):
             entries = candidate
             break
+        if strict:
+            raise ValueError(f"{label}.{key} must be an array")
     if entries is None:
         return []
     result = []
@@ -86,9 +90,11 @@ def merge_transfer_mapping_data(repository_data: dict[str, Any] | None,
                                 drive_data: dict[str, Any],
                                 source_dir: str | Path | None = None) -> dict[str, Any]:
     """Merge a Drive sidecar without allowing it to rewrite repository-owned entries."""
+    if repository_data is not None and not isinstance(repository_data, dict):
+        raise ValueError("Repository mapping root must be a JSON object")
     if not isinstance(drive_data, dict):
         raise ValueError("Drive mapping root must be a JSON object")
-    repo = dict(repository_data) if isinstance(repository_data, dict) else {}
+    repo = dict(repository_data) if repository_data is not None else {}
     repo_items = _mapping_entries(repo, "Repository transfer_mapping.json", strict=True)
     drive_items = _mapping_entries(drive_data, "Drive transfer_mapping.json", strict=True)
     merged: list[dict[str, Any]] = []
@@ -137,6 +143,8 @@ def merge_transfer_mapping_data(repository_data: dict[str, Any] | None,
                         digest = next(iter(hashes))
                     else:
                         raise ValueError(f"Cannot determine unique source hash for {item['source_filename']}")
+            if root is not None and digest is None:
+                raise ValueError(f"Cannot find source file for mapping entry {item['source_filename']!r}; SHA-256 is required")
             added["sha256"] = digest
         positions[key] = len(merged)
         merged.append(added)
