@@ -47,6 +47,19 @@ class MappingMergeTests(unittest.TestCase):
             self.assertEqual(added["batch"], "batch-17")
             self.assertEqual(added["sha256"], __import__("hashlib").sha256(b"new-drive-source").hexdigest())
 
+    def test_mapping_merge_rejects_non_object_repository_root(self):
+        with self.assertRaisesRegex(ValueError, "repository mapping root"):
+            merge_transfer_mapping_data([], {"items": []})
+
+    def test_new_mapping_entry_requires_a_source_hash(self):
+        with tempfile.TemporaryDirectory() as temp:
+            drive = {"items": [{
+                "source_filename": "missing.jpg",
+                "repo_target_path": "game_assets/scenes/growshop/missing__full__raw_NEW.jpg",
+            }]}
+            with self.assertRaisesRegex(ValueError, "source file"):
+                merge_transfer_mapping_data({"items": []}, drive, Path(temp))
+
     def test_conflicting_repo_target_path_is_rejected(self):
         repo = {"items": [{
             "source_filename": "same.jpg",
