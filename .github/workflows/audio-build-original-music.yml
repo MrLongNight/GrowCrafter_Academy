@@ -1,4 +1,4 @@
-name: Build original GrowCrafter music
+name: "AUDIO · Build Original Music"
 
 on:
   workflow_dispatch:
