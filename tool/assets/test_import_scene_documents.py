@@ -250,6 +250,7 @@ class SceneDocumentImportTests(unittest.TestCase):
             "asset": "new_idle", "reference": "replaces_999"
         }])
         self.assertNotIn("superseded_by", records[0])
+        self.assertEqual(records[0]["replacement_reference"], "replaces_999")
 
     def test_legacy_index_target_key_is_accepted_when_merging_second_batch(self):
         with tempfile.TemporaryDirectory() as temp:
