@@ -243,7 +243,7 @@ def _write_audio_ledger(root, ledger):
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_suffix(path.suffix + ".tmp")
     temporary.write_text(
-        json.dumps(ledger, indent=2, ensure_ascii=False) + "\\n",
+        json.dumps(ledger, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
     temporary.replace(path)
@@ -335,10 +335,10 @@ def process_root(root="game_assets", force=False, only=None):
                 if isinstance(entry, dict) else ""
             )
             meta_path.write_text(
-                json.dumps(meta, indent=2, ensure_ascii=False) + "\\n",
+                json.dumps(meta, indent=2, ensure_ascii=False) + "\n",
                 encoding="utf-8",
             )
-        (folder / "QA_REPORT.md").write_text("\\n".join(report) + "\\n", encoding="utf-8")
+        (folder / "QA_REPORT.md").write_text("\n".join(report) + "\n", encoding="utf-8")
     if ledger_changed:
         _write_audio_ledger(root, ledger)
     return processed
