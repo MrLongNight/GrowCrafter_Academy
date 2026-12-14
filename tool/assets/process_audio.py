@@ -270,10 +270,15 @@ def process_root(root="game_assets", force=False, only=None, result_file=None):
         sources_by_folder.setdefault(source.parent, []).append(source)
     for folder, sources in sorted(sources_by_folder.items(), key=lambda item: item[0].as_posix().casefold()):
         meta_path = folder / "assets_meta.json"
-        try:
-            meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {"audio": []}
-        except (OSError, json.JSONDecodeError):
+        if meta_path.exists():
+            try:
+                meta = json.loads(meta_path.read_text(encoding="utf-8"))
+            except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+                raise ValueError(f"Cannot read audio metadata {meta_path}: {exc}") from exc
+        else:
             meta = {"audio": []}
+        if not isinstance(meta, dict):
+            raise ValueError(f"Invalid audio metadata root: {meta_path}")
         meta.setdefault("audio", [])
         if not isinstance(meta["audio"], list):
             raise ValueError(f"Invalid audio metadata array: {meta_path}")
