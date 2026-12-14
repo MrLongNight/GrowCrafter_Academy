@@ -93,12 +93,18 @@ class _MyAppState extends ConsumerState<MyApp> {
       if (_hasPendingExamPreference || _hasPendingTimeFactorPreference) {
         session.currentState = loadedState.copyWith(
           settings: loadedState.settings.copyWith(
-            examsEnabled: _examsEnabled.value,
+            examsEnabled: _hasPendingExamPreference
+                ? _examsEnabled.value
+                : loadedState.settings.examsEnabled,
           ),
           time: loadedState.time.copyWith(
-            permanentFactor: _timeFactor.value,
+            permanentFactor: _hasPendingTimeFactorPreference
+                ? _timeFactor.value
+                : loadedState.time.permanentFactor,
           ),
         );
+        _hasPendingExamPreference = false;
+        _hasPendingTimeFactorPreference = false;
         session.scheduleSave();
       } else {
         _examsEnabled.value = loadedState.settings.examsEnabled;
