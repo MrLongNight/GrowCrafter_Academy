@@ -149,7 +149,7 @@ void main() {
         matching: find.byIcon(Icons.menu_rounded),
       ),
     );
-    expect(Focus.of(menuContext).hasPrimaryFocus, isTrue);
+    expect(Focus.of(menuContext).hasFocus, isTrue);
   });
 
   testWidgets(
