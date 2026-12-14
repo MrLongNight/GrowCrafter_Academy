@@ -249,6 +249,46 @@ class PipelineStateTests(unittest.TestCase):
             self.assertTrue(any("growshop_equipment_catalog" in error for error in report["errors"]))
 
 
+class WorkflowStructureTests(unittest.TestCase):
+    def test_asset_workflow_is_valid_yaml_and_publishes_before_gate(self):
+        import shutil
+        import subprocess
+        workflow = (
+            Path(__file__).resolve().parents[2]
+            / ".github" / "workflows" / "process-game-assets.yml"
+        )
+        ruby = shutil.which("ruby")
+        if ruby is None:
+            self.skipTest("Ruby/Psych is not installed; no third-party YAML parser is permitted.")
+        script = r"""
+require "yaml"
+workflow = YAML.load_file(ARGV.fetch(0), aliases: true)
+abort "workflow root must be a mapping" unless workflow.is_a?(Hash)
+jobs = workflow.fetch("jobs")
+steps = jobs.values.flat_map { |job| job.fetch("steps") }
+names = steps.map { |step| step["name"] }
+required = [
+  "Import and validate per-scene JSON + Markdown document pairs",
+  "Validate repository asset pipeline state",
+  "Commit imported sources, processed assets, metadata & QA reports to main",
+  "Gate import and processing results after publish"
+]
+positions = required.map { |name| names.index(name) }
+abort "required workflow steps missing" if positions.any?(&:nil?)
+abort "workflow step order is invalid" unless positions == positions.sort
+gate = steps.find { |step| step["name"] == required.last }
+abort "post-publish gate must run with always()" unless gate.fetch("if").include?("always()")
+abort "unsafe rebase strategy remains" if steps.any? { |step| step["run"].to_s.include?("-X theirs") }
+"""
+        completed = subprocess.run(
+            [ruby, "-e", script, str(workflow)],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(completed.returncode, 0, completed.stderr)
+
+
 class ProcessingGateTests(unittest.TestCase):
     def test_process_root_returns_structured_failures(self):
         with tempfile.TemporaryDirectory() as temp:
