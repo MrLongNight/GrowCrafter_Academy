@@ -136,6 +136,15 @@ def remove_key(image,background=None,tolerance=12,keep_magenta_regions=None,
                 warning_sink.append(
                     f"Declared key {background} differs from #FF00FE by more than 12 per channel."
                 )
+        detected_key=_corner_colour(rgba)
+        if detected_key is not None and any(
+            abs(int(detected_key[channel])-key[channel])>12 for channel in range(3)
+        ):
+            if warning_sink is not None:
+                warning_sink.append(
+                    f"Detected source key RGB{tuple(int(value) for value in detected_key)} "
+                    f"differs from declared {background} by more than 12 per channel."
+                )
     else:
         key=_corner_colour(rgba)
         if key is None:
