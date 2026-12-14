@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from approve import approve_files
+from approve import approve_files, _resolve_files
 
 
 class ApprovalTests(unittest.TestCase):
@@ -43,6 +43,14 @@ class ApprovalTests(unittest.TestCase):
         self.assertEqual(record["approval"], "approved")
         self.assertEqual(record["approved_at"], "2026-12-13T23:00:00+01:00")
         self.assertEqual(record["sequence"]["fps"], 6)
+
+    def test_scene_asset_selector_resolves_grouped_loop_frame(self):
+        grouped = self.folder / "fan_trans_g01_f01_QA.webp"
+        grouped.write_bytes(b"grouped-qa-frame")
+
+        resolved = _resolve_files(self.root, None, "growshop", "fan")
+
+        self.assertEqual(resolved, [grouped])
 
     def test_existing_ok_file_is_not_overwritten(self):
         ok = self.folder / "fan_trans_OK.webp"
