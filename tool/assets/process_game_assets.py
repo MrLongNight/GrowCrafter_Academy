@@ -590,7 +590,7 @@ def _apply_scene_integration_to_record(record,integration):
     return changed
 
 
-def _apply_scene_integration_to_existing(meta,source,root):
+def _apply_scene_integration_to_existing(meta,source,root,matched_sink=None):
     """Attach scene manifest metadata to outputs that were already processed."""
     integration=_scene_integration_metadata(source,root)
     if not integration:
@@ -607,6 +607,8 @@ def _apply_scene_integration_to_existing(meta,source,root):
                 output_stem=output_stem[:-len(suffix)]
                 break
         if output_stem in expected:
+            if matched_sink is not None:
+                matched_sink.append(record)
             changed=_apply_scene_integration_to_record(record,integration) or changed
     return changed
 
@@ -847,12 +849,16 @@ def process_root(root="game_assets",qa_dir="build/asset-qa",only=None,force=Fals
                 continue
 
             if plan is not None and relative_source in plan_metadata:
-                changed=_apply_scene_integration_to_existing(meta,source,root)
-                if changed:
-                    metadata_changed=True
-                    result["metadata_updated"].append(relative_source)
+                matched_records=[]
+                changed=_apply_scene_integration_to_existing(meta,source,root,matched_records)
+                if matched_records:
+                    metadata_changed=changed or metadata_changed
                     ledger_success.add(relative_source)
-                    report.append(f"- META {source.name}: integration metadata updated without image rendering")
+                    if changed:
+                        result["metadata_updated"].append(relative_source)
+                        report.append(f"- META {source.name}: integration metadata updated without image rendering")
+                    else:
+                        report.append(f"- META-SKIP {source.name}: existing frame metadata already matches the scene record")
                 else:
                     result["failed_sources"].append({
                         "source":relative_source,
