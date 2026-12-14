@@ -1,16 +1,16 @@
-name: Asset tooling tests
+name: "DEV · Asset Tool Tests"
 
 on:
   push:
     paths:
       - "tool/assets/**"
       - ".github/workflows/process-scene-image.yml"
-      - ".github/workflows/asset-tool-tests.yml"
+      - ".github/workflows/dev-test-asset-tools.yml"
   pull_request:
     paths:
       - "tool/assets/**"
       - ".github/workflows/process-scene-image.yml"
-      - ".github/workflows/asset-tool-tests.yml"
+      - ".github/workflows/dev-test-asset-tools.yml"
   workflow_dispatch:
 
 permissions:
