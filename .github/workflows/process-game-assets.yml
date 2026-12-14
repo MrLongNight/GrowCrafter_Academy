@@ -253,6 +253,7 @@ jobs:
           path: |
             build/asset-qa/
             build/drive-transfer/
+            build/import_report.json
             game_assets/**/QA_REPORT.md
             game_assets/_transfer_logs/
             game_assets/_inbox_unmapped/
@@ -315,7 +316,7 @@ jobs:
               summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
               if summary_path:
                   with open(summary_path, "a", encoding="utf-8") as handle:
-                      handle.write("\\n".join(summary) + "\\n")
+                      handle.write("\n".join(summary) + "\n")
               for error in errors:
                   print(f"::error::{error}")
               raise SystemExit(1)
