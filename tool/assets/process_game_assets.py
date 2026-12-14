@@ -120,6 +120,10 @@ def remove_key(image,background=None,tolerance=12,keep_magenta_regions=None,
     alpha_original=pixels[:,:,3].astype(np.float32)/255.0
     visible=alpha_original>0.03
     if not visible.any():
+        if declared_kind == "key":
+            raise ValueError(
+                f"expected magenta key {background}, but the source has no visible pixels to key"
+            )
         if warning_sink is not None:
             warning_sink.append("Source already contains a fully transparent alpha channel; no visible pixels were available for key detection.")
         return rgba
@@ -154,16 +158,16 @@ def remove_key(image,background=None,tolerance=12,keep_magenta_regions=None,
     outer=max(inner+1.0,64.0,inner*5.0)
     detected=(distance<=outer)&visible
     if not detected.any():
-        if rgba.getchannel("A").getextrema()[0]<255:
-            if warning_sink is not None:
-                warning_sink.append(
-                    "Source already contains alpha but no visible pixels match the declared magenta key; existing transparency was preserved."
-                )
-            return rgba
         if declared_kind=="key":
             raise ValueError(
                 f"expected magenta key {background}, but no visible source pixels matched it within {outer:g} channel levels"
             )
+        if rgba.getchannel("A").getextrema()[0]<255:
+            if warning_sink is not None:
+                warning_sink.append(
+                    "Source already contains alpha but no visible pixels match an inferred magenta key; existing transparency was preserved."
+                )
+            return rgba
         if warning_sink is not None:
             warning_sink.append("No chroma key pixels were found; image was left unchanged.")
         return rgba
