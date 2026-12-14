@@ -92,6 +92,14 @@ class SceneSpecResolutionTests(unittest.TestCase):
         self.assertFalse(result["errors"])
         self.assertTrue(result["conflicts"][0]["waived"])
 
+    def test_invalid_waiver_is_reported_even_without_a_conflict(self):
+        manifest = self._manifest(layout="row_groups")
+        waivers = {"waivers": [{
+            "asset": "fan", "field": "fps", "reason": "reviewed", "date": "2026-99-99"
+        }]}
+        result = compile_scene_spec(manifest, "# Guide", waivers=waivers)
+        self.assertTrue(any("invalid import waiver" in error.lower() for error in result["errors"]))
+
     def test_legacy_guide_is_warning_only_and_does_not_supply_values(self):
         manifest = self._manifest(layout="row_groups", cells_or_frames={})
         guide = "The fan has 4–6 FPS with Ping-Pong playback and an Einmal-Trigger."
