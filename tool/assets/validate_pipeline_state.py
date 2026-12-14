@@ -23,9 +23,14 @@ def _safe_target(value: Any, root: Path) -> Path:
     path = PurePosixPath(normalized)
     if path.is_absolute() or any(part in {"", ".", ".."} for part in path.parts):
         raise ValueError(f"unsafe target path: {value}")
-    if path.parts[0] != root.name:
+    if not path.parts or path.parts[0] != root.name:
         raise ValueError(f"target must start with {root.name}/: {value}")
-    return root.parent.joinpath(*path.parts)
+    target = root.parent.joinpath(*path.parts)
+    try:
+        target.resolve().relative_to(root.resolve())
+    except ValueError as exc:
+        raise ValueError(f"target escapes asset root through a symlink: {value}") from exc
+    return target
 
 
 def _json_file(path: Path, errors: list[str]) -> dict[str, Any]:
@@ -51,7 +56,13 @@ def validate_pipeline_state(root: str | Path = "game_assets") -> dict[str, Any]:
         if path.is_file() and path.suffix.lower() in SOURCE_EXTENSIONS and path.stem.endswith("_NEW")
         and not any(part in {"_inbox_unmapped", "_transfer_logs", "style_anchors"} for part in path.relative_to(root).parts)
     )
-    source_rel = {f"{root.name}/{path.relative_to(root).as_posix()}": path for path in sources}
+    source_by_relative = {
+        f"{root.name}/{path.relative_to(root).as_posix()}".casefold(): path
+        for path in sources
+    }
+    source_by_name: dict[str, list[Path]] = {}
+    for source in sources:
+        source_by_name.setdefault(source.name.casefold(), []).append(source)
 
     inbox = root / "_inbox_unmapped"
     if inbox.is_dir():
@@ -83,7 +94,24 @@ def validate_pipeline_state(root: str | Path = "game_assets") -> dict[str, Any]:
         if not target_path.is_file():
             errors.append(f"Mapping target does not exist: {target_key}")
         if isinstance(source_name, str):
-            mapped_sources.add(Path(source_name.replace("\\", "/")).name.casefold())
+            source_token = source_name.replace("\\", "/").strip("/")
+            basename = Path(source_token).name.casefold()
+            matching_sources = source_by_name.get(basename, [])
+            if len(matching_sources) > 1:
+                errors.append(
+                    f"Ambiguous mapping source_filename {source_name!r}: "
+                    + ", ".join(path.relative_to(root).as_posix() for path in matching_sources)
+                )
+            elif len(matching_sources) == 1:
+                mapped_sources.add(
+                    f"{root.name}/{matching_sources[0].relative_to(root).as_posix()}".casefold()
+                )
+            elif "/" in source_token:
+                normalized_source = source_token.casefold()
+                if not normalized_source.startswith(f"{root.name.casefold()}/"):
+                    normalized_source = f"{root.name.casefold()}/{normalized_source}"
+                if normalized_source in source_by_relative:
+                    mapped_sources.add(normalized_source)
         if target_path.is_file() and target_path.suffix.lower() in SOURCE_EXTENSIONS and target_path.stem.endswith("_NEW"):
             mapped_sources.add(target_key.casefold())
 
@@ -124,14 +152,23 @@ def validate_pipeline_state(root: str | Path = "game_assets") -> dict[str, Any]:
                     except ValueError as exc:
                         errors.append(f"{queue_path}: {exc}")
 
+    manifest_stem_keys = {
+        PurePosixPath(target).with_suffix("").as_posix().casefold()
+        for target in manifest_targets
+    }
+    source_stem_keys = {
+        f"{root.name}/{source.relative_to(root).with_suffix('').as_posix()}".casefold()
+        for source in sources
+    }
     for source in sources:
         rel_key = f"{root.name}/{source.relative_to(root).as_posix()}"
-        if rel_key.casefold() not in mapped_sources and rel_key not in manifest_targets:
+        stem_key = f"{root.name}/{source.relative_to(root).with_suffix('').as_posix()}".casefold()
+        if rel_key.casefold() not in mapped_sources and stem_key not in manifest_stem_keys:
             errors.append(f"*_NEW source has no mapping or manifest entry: {rel_key}")
 
     for target in sorted(manifest_targets):
-        path = root.parent / target
-        if target.casefold() not in {f"{root.name}/{s.relative_to(root).as_posix()}".casefold() for s in sources}:
+        stem_key = PurePosixPath(target).with_suffix("").as_posix().casefold()
+        if stem_key not in source_stem_keys:
             warnings.append(f"Manifest target is waiting for its *_NEW source: {target}")
 
     specs: dict[tuple[str, str], tuple[str, str]] = {}
@@ -142,10 +179,10 @@ def validate_pipeline_state(root: str | Path = "game_assets") -> dict[str, Any]:
         key = (source.parent.as_posix().casefold(), match.group("name").casefold())
         spec = (match.group("mode").casefold(), match.group("size").casefold())
         previous = specs.get(key)
-        if previous and previous[0] != spec[0]:
+        if previous and previous != spec:
             errors.append(
                 f"Conflicting source specifications for {match.group('name')}: "
-                f"{previous[0]} vs {spec[0]} ({source.parent})"
+                f"{previous} vs {spec} ({source.parent})"
             )
         else:
             specs[key] = spec
