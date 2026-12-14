@@ -136,6 +136,24 @@ class SceneSpecResolutionTests(unittest.TestCase):
         self.assertEqual(result["assets"][0]["sequences"][0]["fps"], 6)
         self.assertEqual(result["assets"][0]["sequences"][0]["playback"], "ping_pong")
 
+    def test_manifest_level_fps_overrides_markdown_row_values(self):
+        manifest = self._manifest(
+            layout="row_groups",
+            cells_or_frames={"fps": 6, "playback": "loop"},
+            sequences=[
+                {"id": "fan_top", "row": 1, "fps": None, "playback": None},
+                {"id": "fan_bottom", "row": 2, "fps": None, "playback": None},
+            ],
+        )
+        result = compile_scene_spec(manifest, self._guide(
+            '{"asset":"fan","sequences":[{"row":1,"fps":4,"playback":"ping_pong"},'
+            '{"row":2,"fps":6,"playback":"loop"}]}'
+        ))
+        self.assertTrue(any(item["field"] == "fps" for item in result["conflicts"]))
+        self.assertTrue(any(item["field"] == "playback" for item in result["conflicts"]))
+        self.assertEqual(result["assets"][0]["sequences"][0]["fps"], 6)
+        self.assertEqual(result["assets"][0]["sequences"][0]["playback"], "loop")
+
     def test_manifest_sequence_values_remain_authoritative_when_markdown_disagrees(self):
         manifest = self._manifest(
             layout="row_groups",
