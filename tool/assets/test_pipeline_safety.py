@@ -284,6 +284,8 @@ abort "workflow step order is invalid" unless positions == positions.sort
 gate = steps.find { |step| step["name"] == required.last }
 abort "post-publish gate must run with always()" unless gate.fetch("if").include?("always()")
 abort "unsafe rebase strategy remains" if steps.any? { |step| step["run"].to_s.include?("-X theirs") }
+queue_step = steps.find { |step| step["name"] == "Download optional import_queue.json image sources" }
+abort "queue downloads must reject unscoped force" unless queue_step.fetch("run").include?("Force reprocessing requires an explicit asset selector")
 process_step = steps.find { |step| step["name"] == "Process images from the incremental plan" }
 abort "image processing must consume build/plan.json" unless process_step.fetch("run").include?("--plan build/plan.json")
 abort "image processing must not use global --force" if process_step.fetch("run").match?(/args\s*\+=\s*\[--force\]/)
