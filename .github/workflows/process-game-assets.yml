@@ -319,7 +319,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     outputs:
-      processed: ${{ steps.processed_artifact.outcome == 'success' }}
+      processed: ${{ steps.image_process.outcome == 'success' && steps.processed_artifact.outcome == 'success' }}
     steps:
       - name: Checkout main
         uses: actions/checkout@v4
