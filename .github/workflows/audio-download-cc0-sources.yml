@@ -1,4 +1,4 @@
-name: Fetch audio source packs
+name: "AUDIO · Download CC0 Sources"
 
 on:
   workflow_dispatch:
