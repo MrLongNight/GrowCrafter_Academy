@@ -147,11 +147,9 @@ class _ShopScreenState extends ConsumerState<ShopScreen>
   }
 
   Widget _buildCatalogue(_ShopData data, GameState game) {
-    final categories = data.catalog.items
-        .map((item) => item.categoryId)
-        .toSet()
-        .toList()
-      ..sort();
+    final categories =
+        data.catalog.items.map((item) => item.categoryId).toSet().toList()
+          ..sort();
     final selected = categories.contains(_selectedCategory)
         ? _selectedCategory!
         : categories.first;
@@ -224,7 +222,11 @@ class _ShopScreenState extends ConsumerState<ShopScreen>
                       leading: const Icon(Icons.lock_outline),
                       title: Text(
                         partNumber == null
-                            ? _t(context, 'Kategorie gesperrt', 'Category locked')
+                            ? _t(
+                                context,
+                                'Kategorie gesperrt',
+                                'Category locked',
+                              )
                             : _t(
                                 context,
                                 'Kursteil $partNumber abschließen',
@@ -304,7 +306,13 @@ class _ShopScreenState extends ConsumerState<ShopScreen>
                 child: ListTile(
                   leading: CircleAvatar(child: Icon(_itemIcon(item.id))),
                   title: Text(_itemName(context, item)),
-                  subtitle: Text(_t(context, 'Im Grow-Raum platziert', 'Placed in the grow room')),
+                  subtitle: Text(
+                    _t(
+                      context,
+                      'Im Grow-Raum platziert',
+                      'Placed in the grow room',
+                    ),
+                  ),
                   trailing: const Icon(Icons.check_circle_outline),
                 ),
               ),
@@ -314,7 +322,11 @@ class _ShopScreenState extends ConsumerState<ShopScreen>
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 12),
             child: Text(
-              _t(context, 'Keine weiteren Artikel im Inventar.', 'No additional items in inventory.'),
+              _t(
+                context,
+                'Keine weiteren Artikel im Inventar.',
+                'No additional items in inventory.',
+              ),
               style: Theme.of(context).textTheme.bodyMedium,
             ),
           )
@@ -457,16 +469,44 @@ class _ShopScreenState extends ConsumerState<ShopScreen>
   }
 
   String _purchaseFailure(ShopPurchaseFailure reason) => switch (reason) {
-    ShopPurchaseFailure.unknownItem => _t(context, 'Artikel nicht gefunden.', 'Item not found.'),
-    ShopPurchaseFailure.categoryLocked => _t(context, 'Schließe zuerst den Kursteil ab.', 'Complete the course part first.'),
-    ShopPurchaseFailure.insufficientCoins => _t(context, 'Du hast nicht genügend Coins.', 'You do not have enough coins.'),
+    ShopPurchaseFailure.unknownItem => _t(
+      context,
+      'Artikel nicht gefunden.',
+      'Item not found.',
+    ),
+    ShopPurchaseFailure.categoryLocked => _t(
+      context,
+      'Schließe zuerst den Kursteil ab.',
+      'Complete the course part first.',
+    ),
+    ShopPurchaseFailure.insufficientCoins => _t(
+      context,
+      'Du hast nicht genügend Coins.',
+      'You do not have enough coins.',
+    ),
   };
 
   String _equipFailure(ShopEquipFailure reason) => switch (reason) {
-    ShopEquipFailure.notOwned => _t(context, 'Der Artikel ist nicht im Inventar.', 'This item is not in your inventory.'),
-    ShopEquipFailure.alreadyEquipped => _t(context, 'Der Artikel ist bereits platziert.', 'This item is already placed.'),
-    ShopEquipFailure.notEquipment => _t(context, 'Dieser Artikel kann nicht platziert werden.', 'This item cannot be placed.'),
-    ShopEquipFailure.slotOccupied => _t(context, 'Der passende Platz ist bereits belegt.', 'The matching slot is already occupied.'),
+    ShopEquipFailure.notOwned => _t(
+      context,
+      'Der Artikel ist nicht im Inventar.',
+      'This item is not in your inventory.',
+    ),
+    ShopEquipFailure.alreadyEquipped => _t(
+      context,
+      'Der Artikel ist bereits platziert.',
+      'This item is already placed.',
+    ),
+    ShopEquipFailure.notEquipment => _t(
+      context,
+      'Dieser Artikel kann nicht platziert werden.',
+      'This item cannot be placed.',
+    ),
+    ShopEquipFailure.slotOccupied => _t(
+      context,
+      'Der passende Platz ist bereits belegt.',
+      'The matching slot is already occupied.',
+    ),
   };
 
   void _showMessage(String message) {
@@ -511,7 +551,10 @@ class _ShopItemCard extends StatelessWidget {
         .where((entry) => entry.itemId == item.id)
         .fold(0, (total, entry) => total + entry.quantity);
     final specs = item.specs.entries
-        .map((entry) => '${_specName(context, entry.key)}: ${_specValue(entry.value)}')
+        .map(
+          (entry) =>
+              '${_specName(context, entry.key)}: ${_specValue(entry.value)}',
+        )
         .join(' · ');
 
     return Card(
@@ -529,7 +572,9 @@ class _ShopItemCard extends StatelessWidget {
                   const Icon(Icons.lock_outline, size: 18)
                 else if (owned > 0)
                   Chip(
-                    label: Text(_t(context, 'Im Inventar: $owned', 'Owned: $owned')),
+                    label: Text(
+                      _t(context, 'Im Inventar: $owned', 'Owned: $owned'),
+                    ),
                     visualDensity: VisualDensity.compact,
                   ),
               ],
@@ -544,7 +589,13 @@ class _ShopItemCard extends StatelessWidget {
             const SizedBox(height: 6),
             Expanded(
               child: Text(
-                specs.isEmpty ? _t(context, 'Keine weiteren Angaben', 'No further details') : specs,
+                specs.isEmpty
+                    ? _t(
+                        context,
+                        'Keine weiteren Angaben',
+                        'No further details',
+                      )
+                    : specs,
                 maxLines: 3,
                 overflow: TextOverflow.ellipsis,
                 style: Theme.of(context).textTheme.bodySmall,
@@ -552,7 +603,11 @@ class _ShopItemCard extends StatelessWidget {
             ),
             Row(
               children: [
-                Icon(Icons.toll_outlined, size: 18, color: Theme.of(context).colorScheme.primary),
+                Icon(
+                  Icons.toll_outlined,
+                  size: 18,
+                  color: Theme.of(context).colorScheme.primary,
+                ),
                 const SizedBox(width: 4),
                 Expanded(
                   child: Text(
@@ -562,7 +617,9 @@ class _ShopItemCard extends StatelessWidget {
                 ),
                 FilledButton(
                   key: Key('shop-buy-${item.id}'),
-                  onPressed: availability == ShopAvailability.available ? onBuy : null,
+                  onPressed: availability == ShopAvailability.available
+                      ? onBuy
+                      : null,
                   child: Text(
                     availability == ShopAvailability.insufficientCoins
                         ? _t(context, 'Zu teuer', 'Too expensive')
@@ -610,7 +667,11 @@ String _categoryName(BuildContext context, String id) => switch (id) {
   'climate_tent' => _t(context, 'Zelt & Klima', 'Tent & climate'),
   'watering' => _t(context, 'Bewässerung', 'Watering'),
   'nutrients' => _t(context, 'Nährstoffe', 'Nutrients'),
-  'harvest_post_harvest' => _t(context, 'Ernte & Nachernte', 'Harvest & post-harvest'),
+  'harvest_post_harvest' => _t(
+    context,
+    'Ernte & Nachernte',
+    'Harvest & post-harvest',
+  ),
   _ => id,
 };
 
@@ -633,12 +694,30 @@ String _itemName(BuildContext context, ShopItem item) {
     'storage_jars': ['Vorratsgläser', 'Storage jars'],
     'precision_scale': ['Feinwaage', 'Precision scale'],
     'lockable_box': ['Abschließbare Box', 'Lockable box'],
-    'amber_drift_seed_pack': ['Amber Drift – Samenpackung', 'Amber Drift seed pack'],
-    'cloudberry_fable_seed_pack': ['Cloudberry Fable – Samenpackung', 'Cloudberry Fable seed pack'],
-    'copper_comet_seed_pack': ['Copper Comet – Samenpackung', 'Copper Comet seed pack'],
-    'velvet_orbit_seed_pack': ['Velvet Orbit – Samenpackung', 'Velvet Orbit seed pack'],
-    'silver_meadow_seed_pack': ['Silver Meadow – Samenpackung', 'Silver Meadow seed pack'],
-    'night_market_seed_pack': ['Night Market – Samenpackung', 'Night Market seed pack'],
+    'amber_drift_seed_pack': [
+      'Amber Drift – Samenpackung',
+      'Amber Drift seed pack',
+    ],
+    'cloudberry_fable_seed_pack': [
+      'Cloudberry Fable – Samenpackung',
+      'Cloudberry Fable seed pack',
+    ],
+    'copper_comet_seed_pack': [
+      'Copper Comet – Samenpackung',
+      'Copper Comet seed pack',
+    ],
+    'velvet_orbit_seed_pack': [
+      'Velvet Orbit – Samenpackung',
+      'Velvet Orbit seed pack',
+    ],
+    'silver_meadow_seed_pack': [
+      'Silver Meadow – Samenpackung',
+      'Silver Meadow seed pack',
+    ],
+    'night_market_seed_pack': [
+      'Night Market – Samenpackung',
+      'Night Market seed pack',
+    ],
   };
   final values = names[item.id];
   if (values == null) return item.nameKey;
@@ -653,9 +732,17 @@ String _specName(BuildContext context, String key) => switch (key) {
   'tier' => _t(context, 'Stufe', 'Tier'),
   'dimmable' => _t(context, 'Dimmbar', 'Dimmable'),
   'controllerReady' => _t(context, 'Controller-kompatibel', 'Controller-ready'),
-  'compatibleFanTier' => _t(context, 'Passende Lüfterstufe', 'Compatible fan tier'),
+  'compatibleFanTier' => _t(
+    context,
+    'Passende Lüfterstufe',
+    'Compatible fan tier',
+  ),
   'speedSteps' => _t(context, 'Stufen', 'Speed steps'),
-  'measuresTemperature' => _t(context, 'Temperaturmessung', 'Temperature sensing'),
+  'measuresTemperature' => _t(
+    context,
+    'Temperaturmessung',
+    'Temperature sensing',
+  ),
   'measuresHumidity' => _t(context, 'Feuchtemessung', 'Humidity sensing'),
   'scheduleSlots' => _t(context, 'Zeitpläne', 'Schedule slots'),
   'lockType' => _t(context, 'Schlossart', 'Lock type'),
@@ -679,8 +766,9 @@ String _specValue(Object? value) {
   return value.toString();
 }
 
-String _formatNumber(double value) =>
-    value == value.roundToDouble() ? value.toInt().toString() : value.toStringAsFixed(1);
+String _formatNumber(double value) => value == value.roundToDouble()
+    ? value.toInt().toString()
+    : value.toStringAsFixed(1);
 
 IconData _itemIcon(String id) => switch (id) {
   'grow_tent' => Icons.home_work_outlined,
@@ -691,6 +779,8 @@ IconData _itemIcon(String id) => switch (id) {
   'watering_can' => Icons.water_drop_outlined,
   'nutrient_set' => Icons.science_outlined,
   'pruning_scissors' || 'precision_scale' => Icons.build_outlined,
-  'drying_net' || 'storage_jars' || 'lockable_box' => Icons.inventory_2_outlined,
+  'drying_net' ||
+  'storage_jars' ||
+  'lockable_box' => Icons.inventory_2_outlined,
   _ => Icons.eco_outlined,
 };
