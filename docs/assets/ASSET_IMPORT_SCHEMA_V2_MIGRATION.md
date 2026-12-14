@@ -6,7 +6,7 @@
 - Keine Bild-, Audio- oder sonstigen Binärdateien geändert.
 - Keine lokale Testausführung und kein GitHub-Actions-Workflow gestartet.
 - Die vorhandenen Growshop- und Wohnzimmer-Manifeste sowie ihre Guides enthalten bereits Schema-v2-Daten und gekennzeichnete `growcrafter-directives`-Blöcke.
-- Geprüfter Datenbestand: 23 Growshop- und 35 Wohnzimmer-Assets; alle 13 Growshop- und 12 Wohnzimmer-Row-Group-Loops haben ein passendes Layout und die erwartete Sequenzanzahl. Alle vorhandenen Markdown-Direktiven konnten einem Manifest-Asset zugeordnet werden; im geprüften Bestand wurden keine JSON/Markdown-Wertkonflikte festgestellt.
+- Geprüfter Datenbestand: 23 Growshop- und 35 Wohnzimmer-Assets; alle 3 Growshop- und 12 Wohnzimmer-Row-Group-Loops haben ein passendes Layout und die erwartete Sequenzanzahl. Alle vorhandenen Markdown-Direktiven konnten einem Manifest-Asset zugeordnet werden; im geprüften Bestand wurden keine JSON/Markdown-Wertkonflikte festgestellt.
 
 ## Geänderte Bereiche
 
