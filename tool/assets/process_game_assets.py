@@ -921,7 +921,7 @@ def process_root(root="game_assets",qa_dir="build/asset-qa",only=None,force=Fals
         if len(report)>4:
             (folder/"QA_REPORT.md").write_text("\n".join(report)+"\n",encoding="utf-8")
 
-    if plan is not None:
+    if plan is not None and ledger_success:
         from plan_game_assets import update_ledger
         update_ledger(root,plan,ledger_success)
     return result
