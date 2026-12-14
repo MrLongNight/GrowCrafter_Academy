@@ -8,7 +8,6 @@ import 'package:growcrafter_academy/core/economy/inventory.dart';
 import 'package:growcrafter_academy/core/economy/shop_catalog.dart';
 import 'package:growcrafter_academy/core/economy/shop_service.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
-import 'package:growcrafter_academy/core/time/clock.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
