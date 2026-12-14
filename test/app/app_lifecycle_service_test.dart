@@ -60,12 +60,10 @@ void main() {
     );
     addTearDown(container.dispose);
     final session = container.read(gameSessionProvider.notifier);
-    session.currentState = GameState.initial(
-      nowUtc: clock.nowUtc(),
-      rng: SeededRng(7),
-    ).copyWith(
-      player: PlayerState(appearance: const {}, jobId: 'warehouse'),
-    );
+    session.currentState =
+        GameState.initial(nowUtc: clock.nowUtc(), rng: SeededRng(7)).copyWith(
+          player: PlayerState(appearance: const {}, jobId: 'warehouse'),
+        );
     final ticker = ForegroundTicker(session: session, clock: clock)..start();
     final service = AppLifecycleService(
       session: session,
