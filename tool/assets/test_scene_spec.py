@@ -136,6 +136,21 @@ class SceneSpecResolutionTests(unittest.TestCase):
         self.assertEqual(result["assets"][0]["sequences"][0]["fps"], 6)
         self.assertEqual(result["assets"][0]["sequences"][0]["playback"], "ping_pong")
 
+    def test_markdown_sequence_trigger_fills_manifest_sequence(self):
+        manifest = self._manifest(
+            layout="row_groups",
+            sequences=[
+                {"id": "fan_top", "row": 1, "fps": 6, "playback": "once"},
+                {"id": "fan_bottom", "row": 2, "fps": 6, "playback": "loop"},
+            ],
+        )
+        result = compile_scene_spec(manifest, self._guide(
+            '{"asset":"fan","sequences":[{"row":1,"trigger":"on_enter","reverse_playback":"once_reverse"},'
+            '{"row":2}]}'
+        ))
+        self.assertEqual(result["assets"][0]["sequences"][0]["trigger"], "on_enter")
+        self.assertEqual(result["assets"][0]["sequences"][0]["reverse_playback"], "once_reverse")
+
     def test_manifest_level_fps_overrides_markdown_row_values(self):
         manifest = self._manifest(
             layout="row_groups",
