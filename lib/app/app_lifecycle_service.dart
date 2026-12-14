@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:growcrafter_academy/app/foreground_ticker.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
 import 'package:growcrafter_academy/core/events/game_event.dart';
+import 'package:growcrafter_academy/core/jobs/job_def.dart';
 import 'package:growcrafter_academy/core/sim/simulation_engine.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/core/time/catch_up_service.dart';
@@ -22,6 +23,8 @@ final class AppLifecycleService with WidgetsBindingObserver {
     this.engine = const SimulationEngine(),
     this.onEvent,
     this.saveState,
+    this.currentJob,
+    this.utcOffset = Duration.zero,
   });
 
   /// Current game session.
@@ -44,6 +47,12 @@ final class AppLifecycleService with WidgetsBindingObserver {
 
   /// Optional persistence seam for deterministic lifecycle tests.
   final Future<void> Function(GameState state)? saveState;
+
+  /// Selected job definition used for offline shift settlement.
+  final JobDef? currentJob;
+
+  /// Local UTC offset at resume, supplied by the platform time adapter.
+  final Duration utcOffset;
 
   bool _attached = false;
   bool _catchUpRunning = false;
@@ -84,6 +93,9 @@ final class AppLifecycleService with WidgetsBindingObserver {
           state: current,
           nowUtc: clock.nowUtc(),
           engine: engine,
+          currentJob: currentJob,
+          utcOffsetAtStart: utcOffset,
+          utcOffsetAtEnd: utcOffset,
         );
         session.currentState = result.state;
         session.pendingEvents = result.events;

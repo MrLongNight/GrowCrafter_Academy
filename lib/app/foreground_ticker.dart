@@ -1,7 +1,9 @@
 import 'dart:async';
 
 import 'package:growcrafter_academy/app/game_session.dart';
+import 'package:growcrafter_academy/core/economy/job_pay_service.dart';
 import 'package:growcrafter_academy/core/events/game_event.dart';
+import 'package:growcrafter_academy/core/jobs/job_def.dart';
 import 'package:growcrafter_academy/core/sim/simulation_engine.dart';
 import 'package:growcrafter_academy/core/time/clock.dart';
 import 'package:growcrafter_academy/core/time/time_controller.dart';
@@ -16,6 +18,8 @@ final class ForegroundTicker {
     required this.clock,
     this.onEvent,
     this.engine = const SimulationEngine(),
+    this.currentJob,
+    this.utcOffset = Duration.zero,
   });
 
   /// Session receiving updated snapshots.
@@ -29,6 +33,12 @@ final class ForegroundTicker {
 
   /// Pure simulation engine used for each elapsed time segment.
   final SimulationEngine engine;
+
+  /// Selected job definition used to settle completed shifts.
+  final JobDef? currentJob;
+
+  /// Current local UTC offset supplied by the platform time adapter.
+  final Duration utcOffset;
 
   Timer? _timer;
   DateTime? _lastTickUtc;
@@ -87,6 +97,17 @@ final class ForegroundTicker {
       }
     }
 
+    if (currentJob != null) {
+      nextState = const JobPayService()
+          .settle(
+            state: nextState,
+            currentJob: currentJob!,
+            nowUtc: now,
+            utcOffsetAtStart: utcOffset,
+            utcOffsetAtEnd: utcOffset,
+          )
+          .state;
+    }
     final updated = nextState.copyWith(lastSeenUtc: now, time: timeSettings);
     session.currentState = updated;
     session.pendingEvents = events;
