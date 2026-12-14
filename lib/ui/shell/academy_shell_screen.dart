@@ -413,59 +413,62 @@ class _AcademyNavEntryState extends State<_AcademyNavEntry> {
         button: enabled,
         enabled: enabled,
         selected: widget.selected,
-        child: Material(
-          color: background,
-          borderRadius: BorderRadius.circular(14),
-          child: InkWell(
-            key: widget.entryKey,
-            focusNode: _focusNode,
-            autofocus: widget.selected,
-            onTap: widget.onTap,
-            canRequestFocus: enabled || widget.selected,
+        child: Focus(
+          focusNode: _focusNode,
+          autofocus: widget.selected,
+          canRequestFocus: enabled || widget.selected,
+          child: Material(
+            color: background,
             borderRadius: BorderRadius.circular(14),
-            child: SizedBox(
-              width: widget.compactBottom
-                  ? double.infinity
-                  : widget.expanded
-                  ? 204
-                  : 56,
-              height: widget.compactBottom ? 64 : 56,
-              child: widget.compactBottom
-                  ? Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(widget.icon, size: 21, color: foreground),
-                        const SizedBox(height: 2),
-                        Text(
-                          widget.label,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: Theme.of(context).textTheme.labelSmall
-                              ?.copyWith(color: foreground),
-                        ),
-                      ],
-                    )
-                  : Row(
-                      mainAxisAlignment: widget.expanded
-                          ? MainAxisAlignment.start
-                          : MainAxisAlignment.center,
-                      children: [
-                        const SizedBox(width: 12),
-                        Icon(widget.icon, size: 22, color: foreground),
-                        if (widget.expanded) ...[
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Text(
-                              widget.label,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: Theme.of(context).textTheme.labelLarge
-                                  ?.copyWith(color: foreground),
-                            ),
+            child: InkWell(
+              key: widget.entryKey,
+              onTap: widget.onTap,
+              canRequestFocus: false,
+              borderRadius: BorderRadius.circular(14),
+              child: SizedBox(
+                width: widget.compactBottom
+                    ? double.infinity
+                    : widget.expanded
+                    ? 204
+                    : 56,
+                height: widget.compactBottom ? 64 : 56,
+                child: widget.compactBottom
+                    ? Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(widget.icon, size: 21, color: foreground),
+                          const SizedBox(height: 2),
+                          Text(
+                            widget.label,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: Theme.of(context).textTheme.labelSmall
+                                ?.copyWith(color: foreground),
                           ),
                         ],
-                      ],
-                    ),
+                      )
+                    : Row(
+                        mainAxisAlignment: widget.expanded
+                            ? MainAxisAlignment.start
+                            : MainAxisAlignment.center,
+                        children: [
+                          const SizedBox(width: 12),
+                          Icon(widget.icon, size: 22, color: foreground),
+                          if (widget.expanded) ...[
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Text(
+                                widget.label,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: Theme.of(context).textTheme.labelLarge
+                                    ?.copyWith(color: foreground),
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+              ),
             ),
           ),
         ),
