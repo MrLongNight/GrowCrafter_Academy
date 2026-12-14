@@ -137,15 +137,26 @@ def remove_key(image,background=None,tolerance=12,keep_magenta_regions=None,
                     f"Declared key {background} differs from #FF00FE by more than 12 per channel."
                 )
         detected_key=_corner_colour(rgba)
-        if detected_key is not None and any(
-            abs(int(detected_key[channel])-key[channel])>12 for channel in range(3)
-        ):
-            if warning_sink is not None:
+        if detected_key is not None:
+            if any(
+                abs(int(detected_key[channel])-key[channel])>12 for channel in range(3)
+            ) and warning_sink is not None:
                 warning_sink.append(
                     f"Detected source key RGB{tuple(int(value) for value in detected_key)} "
                     f"differs from declared {background} by more than 12 per channel."
                 )
+            # Use the measured perimeter colour for the matte. The manifest
+            # colour remains the expected reference and deviations stay visible.
+            key=detected_key
     else:
+        # Existing alpha is already an explicit matte. Never infer a second
+        # chroma key from its RGB values unless the manifest declares one.
+        if rgba.getchannel("A").getextrema()[0] < 255:
+            if warning_sink is not None:
+                warning_sink.append(
+                    "Source already contains alpha; existing transparency was preserved."
+                )
+            return rgba
         key=_corner_colour(rgba)
         if key is None:
             if warning_sink is not None:
@@ -182,7 +193,12 @@ def remove_key(image,background=None,tolerance=12,keep_magenta_regions=None,
         return rgba
 
     keep=_keep_region_mask(rgb.shape[:2],keep_magenta_regions)
-    key_alpha=np.clip((distance-inner)/(outer-inner),0.0,1.0)
+    # Estimate soft alpha from the strongest foreground contrast in
+    # this source. This recovers partially contaminated edge pixels instead
+    # of stretching them across a fixed tolerance band.
+    foreground_contrast=max(float(distance[visible].max()), 1.0)
+    key_alpha=np.clip(distance/foreground_contrast,0.0,1.0)
+    key_alpha[distance<=inner]=0.0
     key_alpha[~detected]=1.0
     key_alpha[keep]=1.0
 
