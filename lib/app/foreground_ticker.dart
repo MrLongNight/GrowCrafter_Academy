@@ -20,6 +20,7 @@ final class ForegroundTicker {
     this.engine = const SimulationEngine(),
     this.currentJob,
     this.utcOffset = Duration.zero,
+    this.utcOffsetFor,
   });
 
   /// Session receiving updated snapshots.
@@ -39,6 +40,9 @@ final class ForegroundTicker {
 
   /// Current local UTC offset supplied by the platform time adapter.
   final Duration utcOffset;
+
+  /// Resolves historical local offsets when the platform exposes a time zone.
+  final Duration Function(DateTime utcInstant)? utcOffsetFor;
 
   Timer? _timer;
   DateTime? _lastTickUtc;
@@ -103,8 +107,8 @@ final class ForegroundTicker {
             state: nextState,
             currentJob: currentJob!,
             nowUtc: now,
-            utcOffsetAtStart: utcOffset,
-            utcOffsetAtEnd: utcOffset,
+            utcOffsetAtStart: utcOffsetFor?.call(previous) ?? utcOffset,
+            utcOffsetAtEnd: utcOffsetFor?.call(now) ?? utcOffset,
           )
           .state;
     }

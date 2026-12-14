@@ -25,6 +25,7 @@ final class AppLifecycleService with WidgetsBindingObserver {
     this.saveState,
     this.currentJob,
     this.utcOffset = Duration.zero,
+    this.utcOffsetFor,
   });
 
   /// Current game session.
@@ -53,6 +54,9 @@ final class AppLifecycleService with WidgetsBindingObserver {
 
   /// Local UTC offset at resume, supplied by the platform time adapter.
   final Duration utcOffset;
+
+  /// Resolves local offsets for both ends of an offline interval.
+  final Duration Function(DateTime utcInstant)? utcOffsetFor;
 
   bool _attached = false;
   bool _catchUpRunning = false;
@@ -89,13 +93,15 @@ final class AppLifecycleService with WidgetsBindingObserver {
       if (session.currentState == null) await session.load();
       final current = session.currentState;
       if (current != null) {
+        final resumeAtUtc = clock.nowUtc();
         final result = await catchUpService.run(
           state: current,
-          nowUtc: clock.nowUtc(),
+          nowUtc: resumeAtUtc,
           engine: engine,
           currentJob: currentJob,
-          utcOffsetAtStart: utcOffset,
-          utcOffsetAtEnd: utcOffset,
+          utcOffsetAtStart:
+              utcOffsetFor?.call(current.lastSeenUtc) ?? utcOffset,
+          utcOffsetAtEnd: utcOffsetFor?.call(resumeAtUtc) ?? utcOffset,
         );
         session.currentState = result.state;
         session.pendingEvents = result.events;
