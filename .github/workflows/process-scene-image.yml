@@ -17,7 +17,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: growcrafter-scene-image-\${{ inputs.scene_id }}
+  group: growcrafter-scene-image-${{ inputs.scene_id }}
   cancel-in-progress: false
 
 jobs:
@@ -35,25 +35,47 @@ jobs:
         run: python -m pip install --disable-pip-version-check -r tool/assets/requirements.txt
       - name: Run asset unit tests
         run: python -m unittest discover -s tool/assets -p 'test_*.py' -v
+      - name: Sync Google Drive transfer folder
+        env:
+          GOOGLE_DRIVE_API_KEY: ${{ secrets.GOOGLE_DRIVE_API_KEY }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          RCLONE_CONFIG_B64: ${{ secrets.RCLONE_CONFIG_B64 }}
+          RCLONE_REMOTE: ${{ vars.RCLONE_REMOTE || 'gdrive' }}
+        run: |
+          set -euo pipefail
+          mkdir -p build
+          python tool/assets/sync_drive_transfer.py \
+            --folder-id "1LCEfE12TT5wLepw6aqlqmcrJuBkD3yPb" \
+            --root game_assets \
+            --workdir build/drive-transfer \
+            --qa-dir build/asset-qa
+      - name: Import only the requested scene document pair from Drive
+        run: |
+          set -euo pipefail
+          python tool/assets/import_scene_documents.py \
+            --source-dir build/drive-transfer \
+            --root game_assets \
+            --scene-id "${{ inputs.scene_id }}" \
+            --report build/import_report.json
       - name: Resolve exact scene document pair and manifest assets
         run: |
           set -euo pipefail
-          python tool/assets/scene_action.py --root game_assets --scene-id "\${{ inputs.scene_id }}" --output build/scene_selection.json
+          python tool/assets/scene_action.py --root game_assets --docs-dir build/drive-transfer --scene-id "${{ inputs.scene_id }}" --output build/scene_selection.json
           cat build/scene_selection.json
       - name: Build scene-only processing plan
         env:
-          FORCE_REPROCESS: \${{ inputs.force_reprocess }}
+          FORCE_REPROCESS: ${{ inputs.force_reprocess }}
         run: |
           set -euo pipefail
           mapfile -t SELECTORS < <(python -c 'import json; print("\\n".join(json.load(open("build/scene_selection.json"))["selectors"]))')
-          if [[ "\${#SELECTORS[@]}" -eq 0 ]]; then
+          if [[ "${#SELECTORS[@]}" -eq 0 ]]; then
             echo "::error::The selected scene has no declared image sources."
             exit 1
           fi
           args=(--root game_assets --output build/plan.json)
-          for selector in "\${SELECTORS[@]}"; do args+=(--only "$selector"); done
+          for selector in "${SELECTORS[@]}"; do args+=(--only "$selector"); done
           if [[ "$FORCE_REPROCESS" == "true" ]]; then args+=(--force); fi
-          python tool/assets/plan_game_assets.py "\${args[@]}"
+          python tool/assets/plan_game_assets.py "${args[@]}"
           python - <<'PY'
           import json
           p=json.load(open("build/plan.json"))
@@ -90,11 +112,13 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: scene-\${{ inputs.scene_id }}-qa-\${{ github.run_number }}
+          name: scene-${{ inputs.scene_id }}-qa-${{ github.run_number }}
           path: |
             build/scene_selection.json
             build/plan.json
+            build/import_report.json
+            build/drive-transfer/
             build/asset-qa/
-            game_assets/scenes/\${{ inputs.scene_id }}/
+            game_assets/scenes/${{ inputs.scene_id }}/
           if-no-files-found: warn
           retention-days: 14

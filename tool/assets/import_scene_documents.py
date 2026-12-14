@@ -208,6 +208,7 @@ def import_scene_documents(
             scene = _safe_scene(data.get("scene_id") or data.get("scene"))
             if requested_scene and scene != requested_scene:
                 raise ValueError(f"Requested scene {requested_scene}, but manifest declares {scene}")
+            data["scene"] = scene
             if scene in seen_scenes:
                 raise ValueError(f"Multiple manifests found for scene {scene}")
             seen_scenes.add(scene)
