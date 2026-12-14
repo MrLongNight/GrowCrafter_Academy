@@ -25,6 +25,30 @@ void main() {
     expect(job.isOvernight, isTrue);
   });
 
+  test('serializes a job definition for offline worker execution', () {
+    final original = JobDef(
+      id: 'night',
+      shiftStart: const Duration(hours: 22),
+      shiftEnd: const Duration(hours: 6),
+      payPerShift: 150,
+    );
+
+    final restored = JobDef.fromJson(original.toJson());
+
+    expect(restored.id, original.id);
+    expect(restored.shiftStart, original.shiftStart);
+    expect(restored.shiftEnd, original.shiftEnd);
+    expect(restored.payPerShift, original.payPerShift);
+    expect(restored.isOvernight, isTrue);
+  });
+
+  test('rejects malformed serialized job definitions', () {
+    expect(
+      () => JobDef.fromJson({'id': 'job', 'payPerShift': 10}),
+      throwsFormatException,
+    );
+  });
+
   test('rejects equal start and end times', () {
     expect(
       () => JobDef(
