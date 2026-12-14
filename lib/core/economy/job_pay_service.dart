@@ -59,7 +59,7 @@ final class JobPayService {
     final amount = shifts * currentJob.payPerShift;
     if (amount == 0) {
       return JobPaySettlement(
-        state: state,
+        state: state.copyWith(lastSeenUtc: now),
         completedShifts: shifts,
         coinsEarned: 0,
       );
@@ -74,7 +74,7 @@ final class JobPayService {
       throw StateError('A validated job-pay credit was rejected.');
     }
     return JobPaySettlement(
-      state: state.copyWith(wallet: transaction.wallet),
+      state: state.copyWith(wallet: transaction.wallet, lastSeenUtc: now),
       completedShifts: shifts,
       coinsEarned: amount,
     );
