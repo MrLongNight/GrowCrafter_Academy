@@ -206,7 +206,7 @@ def _manifest(download_dir: Path, repository_mapping: Path | None = None) -> tup
         authoritative = repository_targets.get(name_key)
         if authoritative is not None and authoritative != target:
             raise ValueError(
-                f"Mapping conflict for {source_name}: repository={authoritative!r}, transfer={target!r}"
+                f"Mapping conflict for {source_name}: repo_target_path repository={authoritative!r}, transfer={target!r}"
             )
         if authoritative is not None:
             target = authoritative
