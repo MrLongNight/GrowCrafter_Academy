@@ -20,9 +20,7 @@ void main() {
     addTearDown(container.dispose);
     container.read(gameSessionProvider.notifier).currentState = initialState
         .copyWith(
-          unlocks: initialState.unlocks.copyWith(
-            categories: ['climate_tent'],
-          ),
+          unlocks: initialState.unlocks.copyWith(categories: ['climate_tent']),
         );
 
     await tester.pumpWidget(
@@ -58,9 +56,11 @@ void main() {
     expect(find.text('Kursteil 1 abschließen'), findsOneWidget);
     expect(find.text('Amber Drift – Samenpackung'), findsOneWidget);
     expect(
-      tester.widget<FilledButton>(
-        find.byKey(const Key('shop-buy-amber_drift_seed_pack')),
-      ).onPressed,
+      tester
+          .widget<FilledButton>(
+            find.byKey(const Key('shop-buy-amber_drift_seed_pack')),
+          )
+          .onPressed,
       isNull,
     );
     expect(tester.takeException(), isNull);
