@@ -20,6 +20,21 @@ class SceneRegistryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "not registered"):
             validate_scene_id("Stadtstrasse 1")
 
+    def test_workflow_uses_registered_choice_and_passes_resolved_id_to_artifacts(self):
+        workflow = (
+            __import__("pathlib").Path(__file__).resolve().parents[2]
+            / ".github" / "workflows" / "assets-process-one-scene.yml"
+        ).read_text(encoding="utf-8")
+        self.assertIn("type: choice", workflow)
+        options = workflow.split("        options:", 1)[1].split("      force_reprocess:", 1)[0]
+        self.assertEqual(
+            {line.strip()[2:] for line in options.splitlines() if line.strip().startswith("- ")},
+            set(SCENE_IDS),
+        )
+        self.assertIn('echo "scene_id=$scene_id" >> "$GITHUB_OUTPUT"', workflow)
+        self.assertIn("steps.resolve_scene_id.outputs.scene_id", workflow)
+        self.assertNotIn("SCENE_ID: ${{ env.SCENE_ID }}", workflow)
+
 
 if __name__ == "__main__":
     unittest.main()
