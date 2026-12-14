@@ -556,14 +556,17 @@ def _apply_scene_integration_to_record(record,integration):
     if sequence is not None:
         sequence_record=dict(sequence)
         sequence_record["group"]=group
-        sequence_record["frames_per_sequence"]=integration.get(
-            "frames_per_sequence",resolved.get("frames_per_sequence")
-        )
+        frames_per_sequence=integration.get("frames_per_sequence")
+        if frames_per_sequence is None:
+            frames_per_sequence=resolved.get("frames_per_sequence")
+        sequence_record["frames_per_sequence"]=frames_per_sequence
         if record.get("sequence")!=sequence_record:
             record["sequence"]=sequence_record
             changed=True
 
-    anchor_source=integration.get("anchor_source",resolved.get("anchor_source",integration.get("anchor")))
+    anchor_source=integration.get("anchor_source")
+    if anchor_source is None:
+        anchor_source=resolved.get("anchor_source",integration.get("anchor"))
     anchor_applied=record.get("anchor")
     for key,value in (("anchor_source",anchor_source),("anchor_applied",anchor_applied)):
         if key not in record or record.get(key)!=value:
@@ -578,7 +581,9 @@ def _apply_scene_integration_to_record(record,integration):
         del record["anchor_warning"]
         changed=True
     for key in ("blend_mode","layer","background"):
-        value=integration.get(key,resolved.get(key))
+        value=integration.get(key)
+        if value is None:
+            value=resolved.get(key)
         if key not in record or record.get(key)!=value:
             record[key]=value
             changed=True
