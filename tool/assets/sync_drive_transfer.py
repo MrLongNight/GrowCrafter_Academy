@@ -214,12 +214,74 @@ def _manifest(download_dir: Path, repository_mapping: Path | None = None) -> tup
 
 
 def _sha(path: Path) -> str:
-def _sha(path: Path) -> str:
     h = hashlib.sha256()
     with path.open("rb") as f:
         for chunk in iter(lambda: f.read(1024 * 1024), b""):
             h.update(chunk)
     return h.hexdigest()
+
+
+def resolve_transfer_target(mapping: dict[str, str], source: Path) -> str | None:
+    """Resolve a source by content hash first, then by its basename."""
+    digest = _sha(source)
+    target = mapping.get(f"sha256:{digest}")
+    if target is not None:
+        return target
+    return mapping.get(source.name)
+
+
+def _iter_drive_files(session: Any, folder_id: str, token: str | None):
+    """Yield (file_id, nested relative path) for every file in a Drive folder tree."""
+    pending = [(folder_id, PurePosixPath())]
+    headers = {"Authorization": f"Bearer {token}"} if token else {}
+    while pending:
+        current_id, prefix = pending.pop()
+        page_token = None
+        while True:
+            params = {
+                "q": f"'{current_id}' in parents and trashed = false",
+                "pageSize": "1000",
+                "fields": "nextPageToken,files(id,name,mimeType)",
+            }
+            if page_token:
+                params["pageToken"] = page_token
+            response = session.get(
+                "https://www.googleapis.com/drive/v3/files",
+                params=params,
+                headers=headers,
+                timeout=60,
+            )
+            response.raise_for_status()
+            listing = response.json()
+            children = sorted(
+                listing.get("files", []),
+                key=lambda item: str(item.get("name", "")).casefold(),
+            )
+            for item in children:
+                file_id, name = item.get("id"), item.get("name")
+                if not file_id or not name:
+                    continue
+                relative = prefix / Path(name).name
+                if item.get("mimeType") == "application/vnd.google-apps.folder":
+                    pending.append((file_id, prefix / name))
+                else:
+                    yield file_id, relative
+            page_token = listing.get("nextPageToken")
+            if not page_token:
+                break
+
+
+def _write_download_file(target: Path, content: bytes) -> bool:
+    """Write a Drive download without allowing different files to collide."""
+    target = Path(target)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    if target.exists():
+        existing = target.read_bytes()
+        if existing == content:
+            return False
+        raise ValueError(f"Drive download path collision at {target}")
+    target.write_bytes(content)
+    return True
 
 
 def _make_unmapped_review(root: Path, qa_dir: Path) -> int:
@@ -282,41 +344,31 @@ def _make_unmapped_review(root: Path, qa_dir: Path) -> int:
 
 def _drive_api(folder_id: str, dest: Path, api_key: str | None, service_json: str | None) -> int:
     import requests
+
     headers = {}
+    token = None
     if service_json:
         from google.auth.transport.requests import Request
         from google.oauth2.service_account import Credentials
         credentials = Credentials.from_service_account_info(
             json.loads(service_json), scopes=["https://www.googleapis.com/auth/drive.readonly"])
         credentials.refresh(Request())
-        headers["Authorization"] = f"Bearer {credentials.token}"
-    params = {"q": f"'{folder_id}' in parents and trashed=false", "pageSize": "1000",
-              "fields": "nextPageToken,files(id,name,mimeType)"}
-    if api_key and not service_json:
-        params["key"] = api_key
-    session, count = requests.Session(), 0
-    while True:
-        data = session.get("https://www.googleapis.com/drive/v3/files", params=params,
-                           headers=headers, timeout=60)
-        data.raise_for_status()
-        listing = data.json()
-        for item in listing.get("files", []):
-            if item.get("mimeType") == "application/vnd.google-apps.folder":
-                continue
-            fid, name = item.get("id"), item.get("name")
-            if not fid or not name:
-                continue
-            response = session.get(f"https://www.googleapis.com/drive/v3/files/{fid}",
-                params={"alt": "media", **({"key": api_key} if api_key and not service_json else {})},
-                headers=headers, timeout=180, stream=True)
-            response.raise_for_status()
-            with (dest / Path(name).name).open("wb") as out:
-                for chunk in response.iter_content(1024 * 1024):
-                    if chunk: out.write(chunk)
+        token = credentials.token
+        headers["Authorization"] = f"Bearer {token}"
+
+    session = requests.Session()
+    count = 0
+    for file_id, relative in _iter_drive_files(session, folder_id, token):
+        target = dest.joinpath(*relative.parts)
+        response = session.get(
+            f"https://www.googleapis.com/drive/v3/files/{file_id}",
+            params={"alt": "media", **({"key": api_key} if api_key and not service_json else {})},
+            headers=headers,
+            timeout=180,
+        )
+        response.raise_for_status()
+        if _write_download_file(target, response.content):
             count += 1
-        token = listing.get("nextPageToken")
-        if not token: break
-        params["pageToken"] = token
     return count
 
 
@@ -408,8 +460,8 @@ def sync_transfer(folder_id: str = FOLDER_ID, root: str | Path = "game_assets",
                 continue
             elif source.suffix.lower() in LOG_EXTS:
                 target = transfer_target_path(source.name, root, batch_name=batch, timestamp=stamp)
-            elif source.name in manifest_map:
-                target = transfer_target_path(manifest_map[source.name], root, batch_name=batch, timestamp=stamp)
+            elif (mapped_target := resolve_transfer_target(manifest_map, source)) is not None:
+                target = transfer_target_path(mapped_target, root, batch_name=batch, timestamp=stamp)
                 if target.is_relative_to(root / "_transfer_logs") or target.is_relative_to(root / "_inbox_unmapped"):
                     raise ValueError("Mapped asset destination cannot be a log or unmapped inbox path")
                 if not target.stem.endswith("_NEW"):
