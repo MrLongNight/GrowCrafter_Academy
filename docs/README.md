@@ -13,12 +13,19 @@ Die Dokumentation ist nach Themen gegliedert. Diese Datei ist der Einstiegspunkt
 - [MVP-Implementierungsplan](implementation/MVP-Implementierungsplan.md)
 - [Feature-Implementierungsplan nach dem MVP](implementation/Features-Implementierungsplan.md)
 - [Nacharbeiten und Korrekturen](implementation/Nacharbeiten&Korrekturen.md)
-- [M2.5–M3: Simulation – Umsetzungsaufgaben](implementation/to-do-rework.md)
+- [M3 – Simulations-Implementierungsstatus und Abnahme](M3-simulation-status.md)
+- [M2.5–M3: Historische Umsetzungs-Prompts](implementation/to-do-rework.md)
 
 ## Assets
+- [Szenen-Generierungsinventar (10.12.2026)](assets/SCENE-GENERATION-INVENTORY-2026-12-10.md)
+- [Asset-Struktur-Audit](assets/ASSET-STRUCTURE-AUDIT.md)
 - [Asset-Workflow und Übersicht](assets/ASSETS.md)
 - [Asset-Namenskonventionen](assets/ASSET_NAMING.md)
 - [Asset-Status und Verifikation](assets/ASSET_STATUS.md)
+
+## Audio
+- [Audio-Spezifikation](assets/AUDIO_SPEC.md)
+- [TTS-Alternativen](audio/tts-alternatives.md)
 
 ## Qualität und Betrieb
 - [Performance-Baselines](quality/perf.md)
