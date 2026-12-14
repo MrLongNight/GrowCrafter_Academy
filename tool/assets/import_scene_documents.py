@@ -162,9 +162,9 @@ def import_scene_documents(
             "errors": [],
             "warnings": [],
             "conflicts": [],
-            "unused_manifest_entries": unused_manifest_entries,
-            "orphan_sources": orphan_sources,
-        "unresolved_replacements": unresolved_replacements,
+            "unused_manifest_entries": [],
+            "orphan_sources": [],
+            "unresolved_replacements": [],
             "asset_entries": 0,
         }
         if report_path:
