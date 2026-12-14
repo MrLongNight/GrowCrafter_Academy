@@ -311,6 +311,10 @@ abort "workflow step order is invalid" unless positions == positions.sort
 gate = steps.find { |step| step["name"] == required.last }
 abort "post-publish gate must run with always()" unless gate.fetch("if").include?("always()")
 abort "unsafe rebase strategy remains" if steps.any? { |step| step["run"].to_s.include?("-X theirs") }
+audio_step = steps.find { |step| step["name"] == "Process audio (OGG Vorbis 44.1 kHz, Trim/Normalize & Pre-QA)" }
+abort "audio processing must emit a structured QA result" unless audio_step.fetch("run").include?("--result-file build/asset-qa/audio_process_result.json")
+gate_run = steps.find { |step| step["name"] == "Gate import and processing results after publish" }.fetch("run")
+abort "final gate must evaluate audio QA failures" unless gate_run.include?("audio_process_result.json")
 publish_commit = steps.find { |step| step["name"] == "Commit imported sources, processed assets, metadata & QA reports to main" }
 abort "generated-file rebase recovery must reapply source changes and replan" unless publish_commit.fetch("run").include?("git apply --3way") && publish_commit.fetch("run").include?("plan_game_assets.py")
 queue_step = steps.find { |step| step["name"] == "Download optional import_queue.json image sources" }
