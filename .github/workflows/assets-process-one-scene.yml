@@ -1,4 +1,4 @@
-name: Process one scene (images only)
+name: "ASSETS · Process One Scene"
 
 on:
   workflow_dispatch:
