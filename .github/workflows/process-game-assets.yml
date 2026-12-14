@@ -508,11 +508,11 @@ jobs:
               if [[ "$validation_status" -eq 0 ]]; then
                 args=(--root game_assets --output build/plan.json)
                 selectors="$(python - <<'PY'
-              import json
-              from pathlib import Path
-              data = json.loads(Path("build/asset_selection.json").read_text(encoding="utf-8"))
-              print("\n".join(data.get("source_selectors", [])))
-              PY
+          import json
+          from pathlib import Path
+          data = json.loads(Path("build/asset_selection.json").read_text(encoding="utf-8"))
+          print("\n".join(data.get("source_selectors", [])))
+          PY
               )"
                 if [[ -n "$selectors" ]]; then
                   while IFS= read -r selector; do
