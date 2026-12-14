@@ -28,7 +28,7 @@ Die Manifest- und Indexwerte wurden nach Ergänzung der Kompatibilitätsprüfung
 
 ## Assets, die beim nächsten Plan-Lauf neu gerendert werden müssen
 
-Im Repository liegen derzeit **91** Bildquellen mit `_NEW`-Suffix, aber noch kein `game_assets/_state/processed_sources.json`. Daher behandelt der erste gültige Plan-Lauf alle diese Quellen als unledgered und plant sie zum Rendern ein. Davon haben **13** zusätzlich eine geänderte Manifest-Hintergrundfarbe; die übrigen **78** werden für die initiale Processor-/Parameter-Baseline verarbeitet. Die Bildverarbeitung wurde in dieser Migration ausdrücklich nicht ausgeführt. Der tatsächliche Plan bleibt vom vorgeschalteten Validator abhängig.
+Im Repository liegen derzeit **91** Bildquellen mit `_NEW`-Suffix, aber noch kein `game_assets/_state/processed_sources.json`. Daher behandelt der erste gültige Plan-Lauf alle diese Quellen als unledgered und plant sie zum Rendern ein. Davon haben **39** zusätzlich eine geänderte Manifest-Hintergrundfarbe; die übrigen **52** werden für die initiale Processor-/Parameter-Baseline verarbeitet. Die Bildverarbeitung wurde in dieser Migration ausdrücklich nicht ausgeführt. Der tatsächliche Plan bleibt vom vorgeschalteten Validator abhängig.
 
 - `game_assets/scenes/_shared/l2_dynamic/bicycle_courier__loop2x2__l_NEW.jpg` — Ledger-Erstbaseline
 - `game_assets/scenes/_shared/l2_dynamic/car_green__loop2x2__m_NEW.jpg` — Ledger-Erstbaseline
@@ -122,7 +122,7 @@ Im Repository liegen derzeit **91** Bildquellen mit `_NEW`-Suffix, aber noch kei
 - `game_assets/scenes/wohnzimmer/l4_fx_light/tv_and_window_glow__full__raw_NEW.jpg` — Ledger-Erstbaseline
 - `game_assets/sprites/equipment/grow_tent__grid2x1__xl_NEW.jpg` — Ledger-Erstbaseline
 
-**Gesamt: 91 Bildquellen; davon 13 mit Key-Farbmigration und 78 Ledger-Erstbaseline.**
+**Gesamt: 91 Bildquellen; davon 39 mit Key-Farbmigration und 52 Ledger-Erstbaseline.**
 
 Die 45 vorhandenen Audioquellen besitzen bereits QA-Ausgaben und zugehörige Metadatensummen. Der neue Audio-Ledger übernimmt diese nur dann als Legacy-Baseline, wenn die gespeicherte Ausgabe-SHA-256 mit der tatsächlichen QA/OK-Datei übereinstimmt; dabei wird ausdrücklich vermerkt, dass die historische Quell-Provenienz nicht rückwirkend beweisbar ist.
 
