@@ -80,7 +80,7 @@ void main() {
   test(
     'settling the returned state again cannot pay the same interval twice',
     () {
-      final service = const JobPayService();
+      const service = JobPayService();
       final first = service.settle(
         state: stateAt(start),
         currentJob: job,
