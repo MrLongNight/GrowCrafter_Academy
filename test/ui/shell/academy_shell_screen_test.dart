@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
@@ -112,6 +113,37 @@ void main() {
     await tester.tap(find.byKey(const Key('academy-open-grow-room')));
     await tester.pump();
     expect(openedGame, isTrue);
+  });
+
+  testWidgets('arrow keys move focus through available navigation entries', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1920, 1080);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await pumpShell(
+      tester,
+      onReturnToMenu: () {},
+      onOpenGame: () {},
+      onOpenSettings: () {},
+    );
+
+    final homeContext = tester.element(
+      find.byKey(const Key('academy-nav-home')),
+    );
+    Focus.of(homeContext).requestFocus();
+    await tester.pump();
+    expect(Focus.of(homeContext).hasPrimaryFocus, isTrue);
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+    await tester.pump();
+
+    final menuContext = tester.element(
+      find.byKey(const Key('academy-nav-menu')),
+    );
+    expect(Focus.of(menuContext).hasPrimaryFocus, isTrue);
   });
 
   testWidgets(
