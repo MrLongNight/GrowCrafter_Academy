@@ -50,50 +50,50 @@ class AcademyShellScreen extends ConsumerWidget {
           },
           child: SafeArea(
             child: LayoutBuilder(
-          builder: (context, constraints) {
-            final useBottomNavigation = constraints.maxWidth < 600;
-            final expandedNavigation = constraints.maxWidth >= 900;
-            final content = Column(
-              children: [
-                _AcademyTopBar(
-                  showCoins: constraints.maxWidth >= 440 && game != null,
-                  coinCount: game?.wallet.coins,
-                  onOpenGame: onOpenGame,
-                  onOpenSettings: onOpenSettings,
-                ),
-                Expanded(
-                  child: HomeScreen(
-                    showAppBar: false,
-                    onOpenSettings: (_) => onOpenSettings(),
-                    onOpenGame: (_) => onOpenGame(),
-                  ),
-                ),
-              ],
-            );
+              builder: (context, constraints) {
+                final useBottomNavigation = constraints.maxWidth < 600;
+                final expandedNavigation = constraints.maxWidth >= 900;
+                final content = Column(
+                  children: [
+                    _AcademyTopBar(
+                      showCoins: constraints.maxWidth >= 440 && game != null,
+                      coinCount: game?.wallet.coins,
+                      onOpenGame: onOpenGame,
+                      onOpenSettings: onOpenSettings,
+                    ),
+                    Expanded(
+                      child: HomeScreen(
+                        showAppBar: false,
+                        onOpenSettings: (_) => onOpenSettings(),
+                        onOpenGame: (_) => onOpenGame(),
+                      ),
+                    ),
+                  ],
+                );
 
-            if (useBottomNavigation) {
-              return Column(
-                children: [
-                  Expanded(child: content),
-                  _AcademyBottomNavigation(
-                    onReturnToMenu: onReturnToMenu,
-                    unavailableLabel: l10n.academy_nav_unavailable,
-                  ),
-                ],
-              );
-            }
+                if (useBottomNavigation) {
+                  return Column(
+                    children: [
+                      Expanded(child: content),
+                      _AcademyBottomNavigation(
+                        onReturnToMenu: onReturnToMenu,
+                        unavailableLabel: l10n.academy_nav_unavailable,
+                      ),
+                    ],
+                  );
+                }
 
-            return Row(
-              children: [
-                _AcademySideNavigation(
-                  expanded: expandedNavigation,
-                  onReturnToMenu: onReturnToMenu,
-                  unavailableLabel: l10n.academy_nav_unavailable,
-                ),
-                Expanded(child: content),
-              ],
-            );
-          },
+                return Row(
+                  children: [
+                    _AcademySideNavigation(
+                      expanded: expandedNavigation,
+                      onReturnToMenu: onReturnToMenu,
+                      unavailableLabel: l10n.academy_nav_unavailable,
+                    ),
+                    Expanded(child: content),
+                  ],
+                );
+              },
             ),
           ),
         ),
