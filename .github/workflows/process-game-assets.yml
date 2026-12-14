@@ -231,27 +231,48 @@ jobs:
             echo "has_audio=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Process images (Keying, Slicing, Size-Class Scaling, Loop Alignment, Pre-QA & Contact Sheets)
+      - name: Build incremental image processing plan
+        id: image_plan
         shell: bash
         env:
           SOURCE_SELECTORS: ${{ steps.asset_selection.outputs.source_selectors }}
           FORCE_REPROCESS: ${{ inputs.force_reprocess || contains(github.event.head_commit.message, '[force-assets]') }}
         run: |
           set -euo pipefail
-          args=(--root game_assets --qa-dir build/asset-qa --result-file build/asset-qa/process_result.json)
+          args=(--root game_assets --output build/plan.json)
           if [[ -n "$SOURCE_SELECTORS" ]]; then
             IFS=',' read -r -a selector_list <<< "$SOURCE_SELECTORS"
             for selector in "${selector_list[@]}"; do args+=(--only "$selector"); done
           fi
           if [[ "$FORCE_REPROCESS" == "true" ]]; then
+            if [[ -z "$SOURCE_SELECTORS" ]]; then
+              echo "::error::Force reprocessing requires an explicit --only selector or [asset:...] selector."
+              exit 1
+            fi
             args+=(--force)
           fi
+          python tool/assets/plan_game_assets.py "${args[@]}"
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          plan = json.loads(Path("build/plan.json").read_text(encoding="utf-8"))
+          print("Planned image work:", plan.get("counts", {}))
+          PY
+
+      - name: Process images from the incremental plan
+        shell: bash
+        run: |
+          set -euo pipefail
           set +e
-          python tool/assets/process_game_assets.py "${args[@]}"
+          python tool/assets/process_game_assets.py \
+            --root game_assets \
+            --qa-dir build/asset-qa \
+            --result-file build/asset-qa/process_result.json \
+            --plan build/plan.json
           process_status=$?
           set -e
           echo "process_exit_code=$process_status" >> "$GITHUB_OUTPUT"
-          # The publish job must commit QA/FAIL records before the gate turns the run red.
+          # The publish phase commits QA/FAIL records before the final gate fails.
           exit 0
 
       - name: Process audio (OGG Vorbis 44.1 kHz, Trim/Normalize & Pre-QA)
@@ -275,6 +296,7 @@ jobs:
             build/drive-transfer/
             build/import_report.json
             build/sync_error.json
+            build/plan.json
             game_assets/**/QA_REPORT.md
             game_assets/_transfer_logs/
             game_assets/_inbox_unmapped/
