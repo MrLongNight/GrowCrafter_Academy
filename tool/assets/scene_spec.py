@@ -2,6 +2,7 @@
 """Compile scene manifests and explicit Markdown directives into validated schema-v2 records."""
 from __future__ import annotations
 
+import datetime as dt
 import json
 import re
 from pathlib import PurePosixPath
@@ -166,15 +167,22 @@ def _dimensions(asset: dict[str, Any]) -> tuple[int, int]:
 
 
 def _valid_waiver(waiver: Any) -> bool:
-    return (
+    if not (
         isinstance(waiver, dict)
         and isinstance(waiver.get("asset"), str)
+        and bool(waiver["asset"].strip())
         and isinstance(waiver.get("field"), str)
+        and bool(waiver["field"].strip())
         and isinstance(waiver.get("reason"), str)
         and bool(waiver["reason"].strip())
         and isinstance(waiver.get("date"), str)
-        and bool(waiver["date"].strip())
-    )
+    ):
+        return False
+    try:
+        dt.date.fromisoformat(waiver["date"])
+    except ValueError:
+        return False
+    return True
 
 
 def _waiver_matches(
@@ -279,6 +287,7 @@ def compile_scene_spec(
         }
 
     normalized_assets: list[dict[str, Any]] = []
+    matched_directives: set[str] = set()
     for index, original in enumerate(raw_assets):
         if not isinstance(original, dict):
             errors.append(f"Manifest asset {index} must be an object.")
@@ -292,6 +301,8 @@ def compile_scene_spec(
         path = PurePosixPath(normalized_target)
         asset_id = str(asset.get("id") or path.stem.split("__", 1)[0])
         directive = _directive_for(asset, parsed["directives"])
+        if directive is not None:
+            matched_directives.add(str(directive.get("asset", "")).casefold())
         mapping_item = _mapping_for_target(mapping, normalized_target)
 
         try:
@@ -377,7 +388,9 @@ def compile_scene_spec(
                                 conflicts, errors, waivers, asset_id, field, json_value, md_value,
                                 source_manifest, directive.get("source_line") if directive else None,
                             )
-                        elif field not in json_entry and field in md_entry:
+                        elif json_value is None and md_value is not None:
+                            # Null in the manifest means no authoritative value was supplied;
+                            # the explicit Markdown directive may fill that gap.
                             json_entry[field] = md_value
         elif md_sequences:
             sequences = [dict(value) for value in md_sequences if isinstance(value, dict)]
@@ -486,6 +499,14 @@ def compile_scene_spec(
             ),
         }
         normalized_assets.append(record)
+
+    for directive in parsed["directives"]:
+        directive_asset = str(directive.get("asset", "")).casefold()
+        if directive_asset not in matched_directives:
+            warnings.append(
+                f"Markdown line {directive.get('source_line', '?')}: directive asset "
+                f"{directive.get('asset')!r} has no manifest asset and was not applied."
+            )
 
     return {
         "schema_version": 2,
