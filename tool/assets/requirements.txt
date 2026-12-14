@@ -1,6 +1,6 @@
 # Pinned Python 3.12 runtime dependencies for the asset import/processing pipeline.
 Pillow==13.0.0
-gdown==5.2.0
+gdown==5.2.2
 requests==2.34.2
 google-auth==2.63.5
 numpy==2.5.5
