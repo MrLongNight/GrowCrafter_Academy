@@ -260,7 +260,6 @@ class _AcademySideNavigation extends StatelessWidget {
             ],
           ),
         ),
-      ),
     );
   }
 }
@@ -343,7 +342,6 @@ class _AcademyBottomNavigation extends StatelessWidget {
             ],
           ),
         ),
-      ),
     );
   }
 }
