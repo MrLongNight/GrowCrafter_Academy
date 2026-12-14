@@ -298,7 +298,10 @@ class GameAssetPipelineTests(unittest.TestCase):
         ordered_steps = [
             "Run asset pipeline unit tests",
             "Sync transfer files from Google Drive folder into game_assets/",
-            "Process images (Keying, Slicing, Size-Class Scaling, Loop Alignment, Pre-QA & Contact Sheets)",
+            "Import and validate per-scene JSON + Markdown document pairs",
+            "Validate repository asset pipeline state",
+            "Build incremental image processing plan",
+            "Process images from the incremental plan",
             "Process audio (OGG Vorbis 44.1 kHz, Trim/Normalize & Pre-QA)",
             "Upload QA contact sheets, reports & transfer log artifact",
             "Commit imported sources, processed assets, metadata & QA reports to main",
