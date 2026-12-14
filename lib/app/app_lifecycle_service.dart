@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:growcrafter_academy/app/foreground_ticker.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
+import 'package:growcrafter_academy/core/economy/job_pay_service.dart';
 import 'package:growcrafter_academy/core/events/game_event.dart';
 import 'package:growcrafter_academy/core/jobs/job_def.dart';
 import 'package:growcrafter_academy/core/sim/simulation_engine.dart';
@@ -126,7 +127,20 @@ final class AppLifecycleService with WidgetsBindingObserver {
       }
       final current = session.currentState;
       if (current == null) return;
-      final updated = current.copyWith(lastSeenUtc: clock.nowUtc());
+      final pauseAtUtc = clock.nowUtc();
+      final settlement = currentJob == null
+          ? null
+          : const JobPayService().settle(
+              state: current,
+              currentJob: currentJob!,
+              nowUtc: pauseAtUtc,
+              utcOffsetAtStart:
+                  utcOffsetFor?.call(current.lastSeenUtc) ?? utcOffset,
+              utcOffsetAtEnd: utcOffsetFor?.call(pauseAtUtc) ?? utcOffset,
+            );
+      final updated = (settlement?.state ?? current).copyWith(
+        lastSeenUtc: pauseAtUtc,
+      );
       session.currentState = updated;
       await _save(updated);
     } finally {
