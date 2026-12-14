@@ -534,7 +534,15 @@ class GameAssetPipelineTests(unittest.TestCase):
             }), encoding="utf-8")
             plan = {
                 "render": [],
-                "metadata_only": [{"source": "scenes/growshop/l2_dynamic/fan__trans__xs_NEW.png"}],
+                "metadata_only": [{
+                    "source": "scenes/growshop/l2_dynamic/fan__trans__xs_NEW.png",
+                    "sha256": "source-sha",
+                    "processor_version": "2.2.0",
+                    "params_hash": "params",
+                    "render_params_hash": "render",
+                    "integration_hash": "integration",
+                    "outputs": ["scenes/growshop/l2_dynamic/fan_trans"],
+                }],
                 "errors": [],
             }
 
