@@ -172,6 +172,7 @@ def _manifest(download_dir: Path, repository_mapping: Path | None = None) -> tup
     batch = "drive-transfer"
     candidates: list[Path] = []
     repository_targets: dict[str, str] = {}
+    repository_layouts: dict[str, Any] = {}
     if repository_mapping and repository_mapping.is_file():
         candidates.append(repository_mapping)
         try:
@@ -185,6 +186,8 @@ def _manifest(download_dir: Path, repository_mapping: Path | None = None) -> tup
             if previous is not None and previous != target:
                 raise ValueError(f"Repository mapping contains conflicting targets for {item['source_filename']}")
             repository_targets[key] = target
+            if item.get("sequence_layout") is not None:
+                repository_layouts[key] = item["sequence_layout"]
     repository_path = repository_mapping.resolve() if repository_mapping else None
     candidates.extend(path for path in sorted(download_dir.rglob("*.json"))
                       if path.resolve() != repository_path)
@@ -220,6 +223,14 @@ def _manifest(download_dir: Path, repository_mapping: Path | None = None) -> tup
             continue
         batch = str(data.get("batch_name") or data.get("batch") or data.get("id") or batch)
         for item in _mapping_entries(data, file.name):
+            source_key = _source_key(item["source_filename"])
+            repo_layout = repository_layouts.get(source_key)
+            drive_layout = item.get("sequence_layout")
+            if repo_layout is not None and drive_layout is not None and repo_layout != drive_layout:
+                raise ValueError(
+                    f"Mapping conflict for {item['source_filename']}: "
+                    f"sequence_layout repository={repo_layout!r}, transfer={drive_layout!r}"
+                )
             add(item["source_filename"], item["repo_target_path"], item.get("sha256"))
 
         entries = data.get("assets", [])
