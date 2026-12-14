@@ -2,7 +2,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from import_scene_documents import import_scene_documents, main
+from import_scene_documents import import_scene_documents, main, _apply_replacement_links
 
 
 class SceneDocumentImportTests(unittest.TestCase):
@@ -208,6 +208,32 @@ class SceneDocumentImportTests(unittest.TestCase):
             self.assertTrue((scene / "_batches" / "batch-002" / "ASSET_MANIFEST.json").is_file())
             self.assertEqual(json.loads((scene / "ASSET_MANIFEST.json").read_text())["batch_name"], "batch-002")
             self.assertEqual(result["asset_entries"], 1)
+
+    def test_replaces_reference_marks_the_superseded_index_record(self):
+        records = [
+            {"id": "old_idle", "index": 15, "target_path": "game_assets/scenes/growshop/l2/old__loop4x1__l_NEW.png"},
+            {"id": "new_idle", "index": 40, "replaces_or_extends": "replaces_15",
+             "target_path": "game_assets/scenes/growshop/l2/new__loop4x1__l_NEW.png"},
+        ]
+
+        unresolved = _apply_replacement_links(records)
+
+        self.assertEqual(unresolved, [])
+        self.assertEqual(records[0]["superseded_by"], "new_idle")
+        self.assertEqual(records[1]["supersedes"], "old_idle")
+
+    def test_unresolved_replacement_reference_is_reported_without_guessing(self):
+        records = [{
+            "id": "new_idle", "replaces_or_extends": "replaces_999",
+            "target_path": "game_assets/scenes/growshop/l2/new__loop4x1__l_NEW.png",
+        }]
+
+        unresolved = _apply_replacement_links(records)
+
+        self.assertEqual(unresolved, [{
+            "asset": "new_idle", "reference": "replaces_999"
+        }])
+        self.assertNotIn("superseded_by", records[0])
 
     def test_legacy_index_target_key_is_accepted_when_merging_second_batch(self):
         with tempfile.TemporaryDirectory() as temp:
