@@ -413,7 +413,6 @@ class _AcademyNavEntryState extends State<_AcademyNavEntry> {
         enabled: enabled,
         selected: widget.selected,
         child: Focus(
-          key: widget.entryKey,
           focusNode: _focusNode,
           autofocus: widget.selected,
           canRequestFocus: enabled || widget.selected,
@@ -421,6 +420,7 @@ class _AcademyNavEntryState extends State<_AcademyNavEntry> {
             color: background,
             borderRadius: BorderRadius.circular(14),
             child: InkWell(
+              key: widget.entryKey,
               onTap: widget.onTap,
               canRequestFocus: false,
               borderRadius: BorderRadius.circular(14),
