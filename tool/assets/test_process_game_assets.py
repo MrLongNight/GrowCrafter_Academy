@@ -804,6 +804,18 @@ class GameAssetPipelineTests(unittest.TestCase):
         opaque = remove_key(image, background="opaque_magenta_#FF00FE")
         self.assertEqual(opaque.getpixel((0, 0))[3], 255)
 
+    def test_declared_key_reports_actual_source_key_color_deviation(self):
+        image = Image.new("RGB", (40, 40), (240, 15, 250))
+        ImageDraw.Draw(image).rectangle((10, 10, 29, 29), fill=(20, 140, 50))
+        warnings = []
+
+        result = remove_key(
+            image, background="magenta_#FF00FE", warning_sink=warnings
+        )
+
+        self.assertEqual(result.getpixel((0, 0))[3], 0)
+        self.assertTrue(any("detected source key" in warning.lower() for warning in warnings))
+
     def test_key_color_outside_canonical_tolerance_is_reported(self):
         image = Image.new("RGBA", (24, 24), (255, 0, 180, 255))
         warnings = []
