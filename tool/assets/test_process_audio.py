@@ -61,7 +61,11 @@ class AudioIncrementalTests(unittest.TestCase):
             self.assertTrue(_audio_needs_processing(source, root, info, ledger))
             (folder / "click_oneshot_QA.ogg").write_bytes(b"qa")
             self.assertFalse(_audio_needs_processing(source, root, info, ledger))
-            (folder / "click_oneshot_FAIL.ogg").write_bytes(b"fail")
+            fail_path = folder / "click_oneshot_FAIL.ogg"
+            fail_path.write_bytes(b"fail")
+            self.assertTrue(_audio_needs_processing(source, root, info, ledger))
+            fail_path.unlink()
+            ledger["sources"]["audio/click_oneshot_NEW.wav"]["status"] = "FAIL"
             self.assertTrue(_audio_needs_processing(source, root, info, ledger))
 
     def test_audio_selector_rejects_bare_name_in_multiple_scenes(self):
