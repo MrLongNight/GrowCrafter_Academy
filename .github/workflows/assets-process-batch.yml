@@ -1,0 +1,678 @@
+name: GrowCrafter Game Assets Pipeline (Drive Sync + Image + Audio QA)
+
+on:
+  workflow_dispatch:
+    inputs:
+      only_ids:
+        description: "Optional comma-separated queue IDs or filename stems to process (empty = all pending)"
+        required: false
+        type: string
+      force_reprocess:
+        description: "Force reprocessing of existing QA/OK/FAIL siblings"
+        required: false
+        default: false
+        type: boolean
+      run_audio:
+        description: "Also run audio normalization & QA pipeline"
+        required: false
+        default: true
+        type: boolean
+  push:
+    branches: [main]
+    paths:
+      - "game_assets/import_queue.json"
+      - "game_assets/transfer_mapping.json"
+      - "game_assets/**/*_NEW.png"
+      - "game_assets/**/*_NEW.jpg"
+      - "game_assets/**/*_NEW.jpeg"
+      - "game_assets/**/*_NEW.webp"
+      - "game_assets/**/*_NEW.wav"
+      - "game_assets/**/*_NEW.mp3"
+      - "game_assets/**/*_NEW.ogg"
+      - "game_assets/**/*_NEW.m4a"
+      - "game_assets/**/*_NEW.flac"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: growcrafter-game-assets-pipeline-main-v3
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      validation_status: ${{ steps.pipeline_validation.outputs.exit_code }}
+      plan_status: ${{ steps.image_plan.outputs.exit_code }}
+      tests_passed: ${{ steps.asset_tests.outcome == 'success' }}
+      plan_ready: ${{ steps.image_plan.outputs.exit_code == '0' }}
+      has_audio: ${{ steps.check_audio.outputs.has_audio }}
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies (Pillow, gdown & Drive API auth)
+        run: python -m pip install --disable-pip-version-check -r tool/assets/requirements.txt
+
+      - name: Ensure ffmpeg and optional rclone are available
+        shell: bash
+        env:
+          RCLONE_CONFIG_B64: ${{ secrets.RCLONE_CONFIG_B64 }}
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 update -qq
+            sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 install -y -qq ffmpeg
+          fi
+          if [[ -n "$RCLONE_CONFIG_B64" ]] && ! command -v rclone >/dev/null 2>&1; then
+            sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 install -y -qq rclone
+          fi
+          ffmpeg -version | head -n 1
+
+      - name: Run asset pipeline unit tests
+        id: asset_tests
+        run: python -m unittest discover -s tool/assets -p 'test_*.py' -v
+
+      # This is deliberately the first asset-processing/import step in every run.
+      - name: Sync transfer files from Google Drive folder into game_assets/
+        id: drive_sync
+        shell: bash
+        env:
+          GOOGLE_DRIVE_API_KEY: ${{ secrets.GOOGLE_DRIVE_API_KEY }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          RCLONE_CONFIG_B64: ${{ secrets.RCLONE_CONFIG_B64 }}
+          RCLONE_REMOTE: ${{ vars.RCLONE_REMOTE || 'gdrive' }}
+        run: |
+          set -euo pipefail
+          mkdir -p build
+          rm -f build/sync_error.json build/sync_drive_transfer.log
+          set +e
+          python tool/assets/sync_drive_transfer.py \
+            --folder-id "1LCEfE12TT5wLepw6aqlqmcrJuBkD3yPb" \
+            --root game_assets \
+            --workdir build/drive-transfer \
+            --qa-dir build/asset-qa > build/sync_drive_transfer.log 2>&1
+          sync_status=$?
+          set -e
+          cat build/sync_drive_transfer.log
+          if [[ "$sync_status" -ne 0 ]]; then
+            python - "$sync_status" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          status = int(sys.argv[1])
+          log_path = Path("build/sync_drive_transfer.log")
+          details = [
+              line.strip() for line in log_path.read_text(encoding="utf-8", errors="replace").splitlines()
+              if line.strip()
+          ] if log_path.is_file() else []
+          errors = details[-30:] or [f"Drive transfer sync exited with status {status}."]
+          Path("build/sync_error.json").write_text(json.dumps({
+              "exit_code": status,
+              "errors": errors,
+          }, indent=2) + "\n", encoding="utf-8")
+          PY
+          fi
+          echo "sync_exit_code=$sync_status" >> "$GITHUB_OUTPUT"
+          # Persist the failure report and let the post-publish gate fail the run.
+          exit 0
+
+      - name: Import and validate per-scene JSON + Markdown document pairs
+        id: scene_import
+        shell: bash
+        run: |
+          set -euo pipefail
+          set +e
+          python tool/assets/import_scene_documents.py \
+            --source-dir build/drive-transfer \
+            --root game_assets
+          import_status=$?
+          set -e
+          echo "import_exit_code=$import_status" >> "$GITHUB_OUTPUT"
+          # The import report is committed before the final gate turns the run red.
+          exit 0
+
+      - name: Validate repository asset pipeline state
+        id: pipeline_validation
+        shell: bash
+        run: |
+          set -euo pipefail
+          set +e
+          python tool/assets/validate_pipeline_state.py --root game_assets --report build/import_report.json
+          validation_status=$?
+          set -e
+          mkdir -p build
+          printf '%s\n' "$validation_status" > build/pipeline_validation_status
+          echo "exit_code=$validation_status" >> "$GITHUB_OUTPUT"
+          # The publish job commits import diagnostics before the final gate fails.
+          exit 0
+
+      - name: Resolve shared selectors for queue download and image processing
+        id: asset_selection
+        shell: bash
+        env:
+          ONLY_IDS: ${{ inputs.only_ids || '' }}
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message || '' }}
+        run: |
+          set -euo pipefail
+          python tool/assets/asset_selection.py \
+            --queue-file game_assets/import_queue.json \
+            --output build/asset_selection.json
+
+      - name: Upload raw Drive transfer snapshot for mapping review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: growcrafter-drive-transfer-inputs
+          path: build/drive-transfer/
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Download optional import_queue.json image sources
+        shell: bash
+        env:
+          SELECTED_IDS: ${{ steps.asset_selection.outputs.selected_ids }}
+          HAS_SELECTION: ${{ steps.asset_selection.outputs.has_selection }}
+          FORCE_REPROCESS: ${{ inputs.force_reprocess || contains(github.event.head_commit.message, '[force-assets]') }}
+        run: |
+          set -euo pipefail
+          if [[ "$FORCE_REPROCESS" == "true" && "$HAS_SELECTION" != "true" ]]; then
+            echo "::error::Force reprocessing requires an explicit asset selector."
+            exit 1
+          fi
+          QUEUE_FILE="game_assets/import_queue.json"
+          if [[ ! -f "$QUEUE_FILE" ]]; then
+            echo "No $QUEUE_FILE found; skipping optional URL downloads."
+            exit 0
+          fi
+
+          selected_ids="$SELECTED_IDS"
+
+          selection_file="$(mktemp)"
+          if [[ -n "$selected_ids" ]]; then
+            IFS=',' read -r -a id_list <<< "$selected_ids"
+            for id in "${id_list[@]}"; do
+              [[ "$id" =~ ^[a-z0-9_-]+$ ]] || { echo "Invalid asset id: $id"; exit 1; }
+            done
+            jq -c --arg ids "$selected_ids" '.items[] | select(.id as $id | (($ids | split(",")) | index($id)) != null)' "$QUEUE_FILE" > "$selection_file"
+          elif [[ "$HAS_SELECTION" == "true" ]]; then
+            : > "$selection_file"
+          else
+            jq -c '.items[]' "$QUEUE_FILE" > "$selection_file"
+          fi
+
+          while IFS= read -r entry; do
+            [[ -z "$entry" ]] && continue
+            id="$(jq -r '.id' <<< "$entry")"
+            url="$(jq -r '.url' <<< "$entry")"
+            target_path="$(jq -r '.target_path' <<< "$entry")"
+            case "$url" in
+              https://nebulacafe.studio/api/image/*) ;;
+              *) echo "Rejected untrusted URL for $id: $url"; exit 1 ;;
+            esac
+            if [[ "$target_path" == *".."* ]] || [[ ! "$target_path" =~ ^game_assets/.+_NEW\.(png|jpg|jpeg|webp)$ ]]; then
+              echo "Rejected target_path (must be under game_assets/ and end in _NEW.{png,jpg,jpeg,webp}): $target_path"
+              exit 1
+            fi
+            if [[ -f "$target_path" && "$FORCE_REPROCESS" != "true" ]]; then
+              echo "Skipping queue download (already exists): $target_path"
+              continue
+            fi
+            mkdir -p "$(dirname "$target_path")"
+            echo "Downloading queue item [$id] -> $target_path"
+            curl --fail --location --silent --show-error \
+              --retry 6 --retry-all-errors --retry-delay 3 --retry-max-time 180 \
+              --connect-timeout 20 --max-time 120 \
+              --output "$target_path" "$url"
+            python - "$target_path" <<'PY'
+          import sys
+          from PIL import Image
+          with Image.open(sys.argv[1]) as image:
+              if image.format not in {"PNG", "JPEG", "WEBP"}:
+                  raise SystemExit(f"Unsupported image format: {image.format}")
+              image.verify()
+          PY
+          done < "$selection_file"
+
+      - name: Detect pending audio files
+        id: check_audio
+        shell: bash
+        run: |
+          mkdir -p build
+          if find game_assets -type f \( -name '*_NEW.wav' -o -name '*_NEW.mp3' -o -name '*_NEW.ogg' -o -name '*_NEW.m4a' -o -name '*_NEW.flac' \) 2>/dev/null | grep -q .; then
+            echo "has_audio=true" >> "$GITHUB_OUTPUT"
+            echo true > build/has_audio.txt
+          else
+            echo "has_audio=false" >> "$GITHUB_OUTPUT"
+            echo false > build/has_audio.txt
+          fi
+
+      - name: Build incremental image processing plan
+        id: image_plan
+        if: steps.pipeline_validation.outputs.exit_code == '0'
+        shell: bash
+        env:
+          SOURCE_SELECTORS: ${{ steps.asset_selection.outputs.source_selectors }}
+          FORCE_REPROCESS: ${{ inputs.force_reprocess || contains(github.event.head_commit.message, '[force-assets]') }}
+        run: |
+          set -euo pipefail
+          args=(--root game_assets --output build/plan.json)
+          if [[ -n "$SOURCE_SELECTORS" ]]; then
+            IFS=',' read -r -a selector_list <<< "$SOURCE_SELECTORS"
+            for selector in "${selector_list[@]}"; do args+=(--only "$selector"); done
+          fi
+          if [[ "$FORCE_REPROCESS" == "true" ]]; then
+            if [[ -z "$SOURCE_SELECTORS" ]]; then
+              echo "::error::Force reprocessing requires an explicit --only selector or [asset:...] selector."
+              plan_status=1
+            else
+              args+=(--force)
+            fi
+          fi
+          if [[ -z "${plan_status:-}" ]]; then
+            set +e
+            python tool/assets/plan_game_assets.py "${args[@]}"
+            plan_status=$?
+            set -e
+          fi
+          mkdir -p build
+          printf '%s\n' "$plan_status" > build/plan_status.txt
+          echo "exit_code=$plan_status" >> "$GITHUB_OUTPUT"
+          if [[ -f build/plan.json ]]; then
+            python - <<'PY'
+          import json
+          from pathlib import Path
+          plan = json.loads(Path("build/plan.json").read_text(encoding="utf-8"))
+          print("Planned image work:", plan.get("counts", {}))
+          for error in plan.get("errors", []):
+              print(f"::error::{error.get('source', '?')}: {error.get('error', '?')}")
+          PY
+          fi
+          # Publish the plan diagnostics before the final gate evaluates them.
+          exit 0
+
+      - name: Upload planned workspace for processing and publish
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: growcrafter-asset-plan
+          path: |
+            game_assets/
+            build/plan.json
+            build/import_report.json
+            build/sync_error.json
+            build/sync_drive_transfer.log
+            build/pipeline_validation_status
+            build/plan_status.txt
+            build/asset_selection.json
+            build/has_audio.txt
+          if-no-files-found: warn
+          retention-days: 2
+
+  process:
+    needs: plan
+    if: needs.plan.result == 'success' && needs.plan.outputs.tests_passed == 'true' && needs.plan.outputs.validation_status == '0' && needs.plan.outputs.plan_ready == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      processed: ${{ steps.image_process.outcome == 'success' && steps.processed_artifact.outcome == 'success' }}
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies (Pillow, gdown & Drive API auth)
+        run: python -m pip install --disable-pip-version-check -r tool/assets/requirements.txt
+
+      - name: Ensure ffmpeg is available for audio processing
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 update -qq
+            sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 install -y -qq ffmpeg
+          fi
+
+      - name: Download planned workspace
+        uses: actions/download-artifact@v4
+        with:
+          name: growcrafter-asset-plan
+          path: .
+
+      - name: Process images from the incremental plan
+        id: image_process
+        shell: bash
+        run: |
+          set -euo pipefail
+          set +e
+          python tool/assets/process_game_assets.py \
+            --root game_assets \
+            --qa-dir build/asset-qa \
+            --result-file build/asset-qa/process_result.json \
+            --plan build/plan.json
+          process_status=$?
+          set -e
+          echo "process_exit_code=$process_status" >> "$GITHUB_OUTPUT"
+          # The publish phase commits QA/FAIL records before the final gate fails.
+          exit 0
+
+      - name: Process audio (OGG Vorbis 44.1 kHz, Trim/Normalize & Pre-QA)
+        if: needs.plan.outputs.has_audio == 'true' && (github.event_name != 'workflow_dispatch' || inputs.run_audio == true)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tool/assets/process_audio.py \
+            --root game_assets \
+            --result-file build/asset-qa/audio_process_result.json
+
+      - name: Upload processed workspace for publish
+        id: processed_artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: growcrafter-asset-processed
+          path: |
+            game_assets/
+            build/plan.json
+            build/import_report.json
+            build/sync_error.json
+            build/pipeline_validation_status
+            build/plan_status.txt
+            build/asset_selection.json
+            build/has_audio.txt
+            build/asset-qa/
+          if-no-files-found: warn
+          retention-days: 2
+
+  publish:
+    needs: [plan, process]
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.tests_passed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies for final QA gate
+        run: python -m pip install --disable-pip-version-check -r tool/assets/requirements.txt
+
+      - name: Ensure ffmpeg is available for rebase regeneration
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 update -qq
+            sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 install -y -qq ffmpeg
+          fi
+
+      - name: Download planned workspace
+        uses: actions/download-artifact@v4
+        with:
+          name: growcrafter-asset-plan
+          path: .
+
+      - name: Download processed workspace when processing ran
+        id: download_processed
+        if: always() && needs.process.result != 'skipped'
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: growcrafter-asset-processed
+          path: processed_workspace
+
+      - name: Apply processed workspace snapshot
+        if: steps.download_processed.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf game_assets build
+          cp -a processed_workspace/game_assets .
+          cp -a processed_workspace/build .
+
+      - name: Commit imported sources, processed assets, metadata & QA reports to main
+        if: always() && !cancelled()
+        shell: bash
+        env:
+          FORCE_REPROCESS: ${{ inputs.force_reprocess || contains(github.event.head_commit.message, '[force-assets]') }}
+          AUDIO_REQUIRED: ${{ needs.plan.outputs.has_audio == 'true' && (github.event_name != 'workflow_dispatch' || inputs.run_audio == true) }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A game_assets/
+          if git diff --cached --quiet; then
+            echo "No new or processed assets to commit."
+            exit 0
+          fi
+          git commit -m "Sync Drive and process game assets [skip ci]"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            original_commit="$(git rev-parse HEAD)"
+            base_commit="$(git rev-parse HEAD^)"
+            if ! git rebase origin/main; then
+              conflicts="$(git diff --name-only --diff-filter=U || true)"
+              echo "Rebase conflict on attempt $attempt/5:"
+              printf '%s\n' "$conflicts"
+              if printf '%s\n' "$conflicts" | grep -Fxq 'game_assets/transfer_mapping.json'; then
+                echo "transfer_mapping.json conflict requires explicit reconciliation; aborting."
+                git rebase --abort || true
+                exit 1
+              fi
+
+              generated_only=true
+              while IFS= read -r conflict; do
+                case "$conflict" in
+                  */assets_meta.json|*/QA_REPORT.md|*_QA.webp|*_FAIL.webp|*_QA.ogg|*_FAIL.ogg) ;;
+                  *) generated_only=false ;;
+                esac
+              done <<< "$conflicts"
+              if [[ "$generated_only" != "true" || -z "$conflicts" ]]; then
+                echo "Non-generated conflict requires explicit reconciliation; aborting."
+                git rebase --abort || true
+                exit 1
+              fi
+
+              echo "Only generated QA/metadata outputs conflicted; regenerating against latest main."
+              patch_file="$(mktemp)"
+              git diff "$base_commit" "$original_commit" -- . \
+                ':(exclude,glob)**/assets_meta.json' \
+                ':(exclude,glob)**/QA_REPORT.md' \
+                ':(exclude,glob)**/*_QA.webp' \
+                ':(exclude,glob)**/*_FAIL.webp' \
+                ':(exclude,glob)**/*_QA.ogg' \
+                ':(exclude,glob)**/*_FAIL.ogg' \
+                ':(exclude,glob)**/processed_sources.json' > "$patch_file"
+              git rebase --abort || true
+              git fetch origin main
+              git reset --hard origin/main
+              set +e
+              git apply --3way "$patch_file"
+              apply_status=$?
+              set -e
+              unresolved="$(git diff --name-only --diff-filter=U || true)"
+              if [[ "$apply_status" -ne 0 || -n "$unresolved" ]]; then
+                echo "Non-generated changes could not be reapplied cleanly:"
+                printf '%s\n' "$unresolved"
+                rm -f "$patch_file"
+                exit 1
+              fi
+              rm -f "$patch_file"
+
+              python -m unittest discover -s tool/assets -p 'test_*.py' -v
+              set +e
+              python tool/assets/validate_pipeline_state.py --root game_assets --report build/import_report.json
+              validation_status=$?
+              set -e
+              mkdir -p build
+              printf '%s\n' "$validation_status" > build/pipeline_validation_status
+              rm -f build/asset-qa/process_result.json build/asset-qa/audio_process_result.json
+              unset plan_status process_status
+              if [[ "$validation_status" -eq 0 ]]; then
+                args=(--root game_assets --output build/plan.json)
+                selectors="$(python - <<'PY'
+          import json
+          from pathlib import Path
+          data = json.loads(Path("build/asset_selection.json").read_text(encoding="utf-8"))
+          print("\n".join(data.get("source_selectors", [])))
+          PY
+              )"
+                if [[ -n "$selectors" ]]; then
+                  while IFS= read -r selector; do
+                    [[ -n "$selector" ]] && args+=(--only "$selector")
+                  done <<< "$selectors"
+                fi
+                if [[ "$FORCE_REPROCESS" == "true" ]]; then
+                  if [[ -z "$selectors" ]]; then
+                    echo "::error::Force reprocessing requires an explicit asset selector."
+                    plan_status=1
+                  else
+                    args+=(--force)
+                  fi
+                fi
+                if [[ -z "${plan_status:-}" ]]; then
+                  set +e
+                  python tool/assets/plan_game_assets.py "${args[@]}"
+                  plan_status=$?
+                  set -e
+                fi
+                printf '%s\n' "$plan_status" > build/plan_status.txt
+                if [[ "$plan_status" -eq 0 ]]; then
+                  set +e
+                  python tool/assets/process_game_assets.py \
+                    --root game_assets --qa-dir build/asset-qa \
+                    --result-file build/asset-qa/process_result.json \
+                    --plan build/plan.json
+                  process_status=$?
+                  set -e
+                  echo "Regenerated image process exit: $process_status"
+                fi
+                if [[ "$AUDIO_REQUIRED" == "true" ]]; then
+                  set +e
+                  python tool/assets/process_audio.py \
+                    --root game_assets \
+                    --result-file build/asset-qa/audio_process_result.json
+                  audio_status=$?
+                  set -e
+                  if [[ "$audio_status" -ne 0 && ! -f build/asset-qa/audio_process_result.json ]]; then
+                    mkdir -p build/asset-qa
+                    python - "$audio_status" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+          status = int(sys.argv[1])
+          Path("build/asset-qa/audio_process_result.json").write_text(json.dumps({
+              "processed": 0,
+              "skipped": 0,
+              "failed_sources": [{"source": "<audio-process>", "error": f"Audio processor exited with status {status}."}],
+          }, indent=2) + "\n", encoding="utf-8")
+          PY
+                  fi
+                fi
+              else
+                echo "Validation failed after rebase; committing diagnostics without processing."
+                echo "not-run" > build/plan_status.txt
+              fi
+              git add -A game_assets/
+              if git diff --cached --quiet; then
+                echo "No regenerated asset changes to commit."
+              else
+                git commit -m "Regenerate asset metadata after main rebase [skip ci]"
+              fi
+              continue
+            fi
+            if git push origin HEAD:main; then
+              echo "Committed and pushed all transfer and QA outputs to main."
+              exit 0
+            fi
+            echo "Push raced with another main commit (attempt $attempt/5); retrying..."
+          done
+          echo "Could not publish processed assets after five attempts."
+          exit 1
+
+      - name: Gate import and processing results after publish
+        if: always() && !cancelled()
+        shell: bash
+        env:
+          AUDIO_REQUIRED: ${{ needs.plan.outputs.has_audio == 'true' && (github.event_name != 'workflow_dispatch' || inputs.run_audio == true) }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          validation_path = Path("build/pipeline_validation_status")
+          validation_status = validation_path.read_text(encoding="utf-8").strip() if validation_path.is_file() else "missing"
+          plan_status_path = Path("build/plan_status.txt")
+          plan_status = plan_status_path.read_text(encoding="utf-8").strip() if plan_status_path.is_file() else ("missing" if validation_status == "0" else "not-run")
+          report_path = Path("build/import_report.json")
+          report = json.loads(report_path.read_text(encoding="utf-8")) if report_path.is_file() else {}
+          errors = list(report.get("errors", []))
+          warnings = list(report.get("warnings", []))
+          if validation_status != "0":
+              errors.insert(0, f"Pipeline validation did not pass (exit status: {validation_status}).")
+          if plan_status not in {"0", "not-run"}:
+              errors.insert(0, f"Incremental planning did not pass (exit status: {plan_status}).")
+          if os.environ.get("AUDIO_REQUIRED") == "true":
+              audio_result_path = Path("build/asset-qa/audio_process_result.json")
+              if not audio_result_path.is_file():
+                  errors.append("Audio processing result is missing although audio processing was required.")
+              else:
+                  audio_result = json.loads(audio_result_path.read_text(encoding="utf-8"))
+                  for failure in audio_result.get("failed_sources", []):
+                      errors.append(
+                          f"Audio QA FAIL {failure.get('source', '?')}: {failure.get('error', 'unknown error')}"
+                      )
+                  warnings.extend(audio_result.get("warnings", []))
+          if errors or warnings:
+              heading = "## Asset-Import-Gate: FEHLGESCHLAGEN" if errors else "## Asset-Import-Gate: Hinweise"
+              summary = [heading, ""]
+              if errors:
+                  summary.extend(f"- FEHLER: {error}" for error in errors)
+              if warnings:
+                  summary.extend(f"- WARNUNG: {warning}" for warning in warnings)
+              summary.append("")
+              summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+              if summary_path:
+                  with open(summary_path, "a", encoding="utf-8") as handle:
+                      handle.write("\n".join(summary) + "\n")
+              for error in errors:
+                  print(f"::error::{error}")
+              for warning in warnings:
+                  print(f"::warning::{warning}")
+              if errors:
+                  raise SystemExit(1)
+          PY
+          if [[ ! -f build/asset-qa/process_result.json ]]; then
+            echo "::error::Processing result is missing; the image process phase did not complete."
+            exit 1
+          fi
+          python tool/assets/process_game_assets.py \
+            --root game_assets \
+            --gate-result build/asset-qa/process_result.json
