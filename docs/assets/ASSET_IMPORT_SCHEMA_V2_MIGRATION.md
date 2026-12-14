@@ -124,7 +124,7 @@ Im Repository liegen derzeit **91** Bildquellen mit `_NEW`-Suffix, aber noch kei
 
 **Gesamt: 91 Bildquellen; davon 39 mit Key-Farbmigration und 52 Ledger-Erstbaseline.**
 
-Die 45 vorhandenen Audioquellen besitzen bereits QA-Ausgaben und zugehörige Metadatensummen. Der neue Audio-Ledger übernimmt diese nur dann als Legacy-Baseline, wenn die gespeicherte Ausgabe-SHA-256 mit der tatsächlichen QA/OK-Datei übereinstimmt; dabei wird ausdrücklich vermerkt, dass die historische Quell-Provenienz nicht rückwirkend beweisbar ist.
+Für 45 vorhandene Audioquellen liegen QA-Ausgabedateien und Audio-Metadatensätze vor. Der neue Audio-Ledger übernimmt einen Datensatz nur dann als Legacy-Baseline, wenn die gespeicherte Ausgabe-SHA-256 mit der tatsächlichen QA/OK-Datei übereinstimmt; dabei wird ausdrücklich vermerkt, dass die historische Quell-Provenienz nicht rückwirkend beweisbar ist.
 
 ## Bekannte Restrisiken / nächste Prüfpunkte
 
