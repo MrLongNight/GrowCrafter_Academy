@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Normalize *_NEW image sheets into QA WebP assets. Inputs are never modified. Targeted [asset:] selectors support safe batch reprocessing."""
 from __future__ import annotations
-import argparse, hashlib, json, re, statistics, os
+import argparse, datetime as dt, hashlib, json, re, statistics, os
 from collections import deque
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageOps
@@ -671,6 +671,116 @@ def _mark_approved_records_stale(meta,records):
                     record[key]=value
                     changed=True
     return changed
+
+
+def evaluate_qa_gate(result: dict[str, Any], waiver_data: Any) -> list[dict[str, Any]]:
+    """Return FAIL frames not explicitly acknowledged by a dated file/asset waiver."""
+    if isinstance(waiver_data, list):
+        waivers = waiver_data
+    elif isinstance(waiver_data, dict):
+        waivers = waiver_data.get("waivers", [])
+    else:
+        waivers = []
+    if not isinstance(waivers, list):
+        result.setdefault("failed_sources", []).append({
+            "source": "qa_waivers.json",
+            "error": "waivers must be an array",
+        })
+        waivers = []
+
+    valid: list[dict[str, Any]] = []
+    for index, waiver in enumerate(waivers):
+        if not isinstance(waiver, dict):
+            result.setdefault("failed_sources", []).append({
+                "source": "qa_waivers.json",
+                "error": f"waiver {index} must be an object",
+            })
+            continue
+        target = waiver.get("file") or waiver.get("asset")
+        reason = waiver.get("reason")
+        date_value = waiver.get("date")
+        try:
+            if not isinstance(target, str) or not target.strip():
+                raise ValueError("requires a non-empty file or asset")
+            if not isinstance(reason, str) or not reason.strip():
+                raise ValueError("requires a non-empty reason")
+            if not isinstance(date_value, str):
+                raise ValueError("requires an ISO date")
+            dt.date.fromisoformat(date_value)
+        except ValueError as exc:
+            result.setdefault("failed_sources", []).append({
+                "source": "qa_waivers.json",
+                "error": f"waiver {index}: {exc}",
+            })
+            continue
+        valid.append(waiver)
+
+    unwaived = []
+    for frame in result.get("fail_frames", []):
+        if not isinstance(frame, dict):
+            unwaived.append({"file": "<unknown>", "reason": "Malformed FAIL frame record"})
+            continue
+        file_name = str(frame.get("file", ""))
+        asset_name = str(frame.get("asset", ""))
+        acknowledged = any(
+            (waiver.get("file") and waiver["file"] == file_name)
+            or (waiver.get("asset") and waiver["asset"] == asset_name)
+            for waiver in valid
+        )
+        if not acknowledged:
+            unwaived.append(frame)
+    return unwaived
+
+
+def _write_process_summary(
+    result: dict[str, Any],
+    result_path: Path,
+    unwaived: list[dict[str, Any]],
+) -> None:
+    """Persist machine-readable results and append a concise GitHub Actions summary."""
+    result_path = Path(result_path)
+    result_path.parent.mkdir(parents=True, exist_ok=True)
+    payload = dict(result)
+    payload["unwaived_fail_frames"] = list(unwaived)
+    result_path.write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2) + "\\n",
+        encoding="utf-8",
+    )
+
+    summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if not summary_path:
+        return
+    failed = result.get("failed_sources", [])
+    fail_frames = result.get("fail_frames", [])
+    lines = [
+        "## Asset-Processing – QA-Zusammenfassung",
+        "",
+        "| Ergebnis | Anzahl |",
+        "|---|---:|",
+        f"| Verarbeitet | {int(result.get('processed', 0))} |",
+        f"| Übersprungen | {int(result.get('skipped', 0))} |",
+        f"| Metadaten aktualisiert | {len(result.get('metadata_updated', []))} |",
+        f"| Fehlerhafte Quellen | {len(failed)} |",
+        f"| QA-FAIL-Frames | {len(fail_frames)} |",
+        f"| Nicht quittierte FAIL-Frames | {len(unwaived)} |",
+        "",
+    ]
+    if failed:
+        lines.extend(["### Fehlerhafte Quellen", ""])
+        lines.extend(
+            f"- {item.get('source', '?')}: {item.get('error', 'unknown error')}"
+            for item in failed if isinstance(item, dict)
+        )
+        lines.append("")
+    if unwaived:
+        lines.extend(["### Nicht quittierte QA-FAILs", ""])
+        lines.extend(
+            f"- {item.get('file', '?')} ({item.get('asset', '?')}): {item.get('reason', 'QA failure')}"
+            for item in unwaived if isinstance(item, dict)
+        )
+        lines.append("")
+    with open(summary_path, "a", encoding="utf-8") as handle:
+        handle.write("\\n".join(lines) + "\\n")
 
 
 def process_root(root="game_assets",qa_dir="build/asset-qa",only=None,force=False,plan=None):
