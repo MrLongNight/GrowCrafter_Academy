@@ -410,7 +410,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install Python dependencies for final QA gate
-        run: python -m pip install --disable-pip-version-check Pillow numpy scipy
+        run: python -m pip install --disable-pip-version-check Pillow gdown requests google-auth numpy scipy
 
       - name: Download planned workspace
         uses: actions/download-artifact@v4
