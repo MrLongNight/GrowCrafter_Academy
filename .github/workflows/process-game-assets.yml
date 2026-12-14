@@ -430,17 +430,22 @@ jobs:
           name: growcrafter-asset-plan
           path: .
 
-      - name: Clear plan snapshot before applying processed workspace
-        if: needs.process.outputs.processed == 'true'
-        shell: bash
-        run: rm -rf game_assets build
-
       - name: Download processed workspace when processing ran
+        id: download_processed
         if: needs.process.outputs.processed == 'true'
         uses: actions/download-artifact@v4
         with:
           name: growcrafter-asset-processed
-          path: .
+          path: processed_workspace
+
+      - name: Apply processed workspace snapshot
+        if: steps.download_processed.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf game_assets build
+          cp -a processed_workspace/game_assets .
+          cp -a processed_workspace/build .
 
       - name: Commit imported sources, processed assets, metadata & QA reports to main
         if: always() && !cancelled()
