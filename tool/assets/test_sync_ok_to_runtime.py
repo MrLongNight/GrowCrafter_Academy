@@ -26,12 +26,14 @@ class RuntimeManifestMetadataTests(unittest.TestCase):
         self.record = {
             "file": self.source.name, "status": "OK", "approval": "approved",
             "approved_at": "2026-12-13T23:00:00+01:00",
-            "integration_resolved": {"layout": "row_groups", "background": "magenta_#FF00FE"},
+            "integration_resolved": {"layout": "row_groups", "background": "magenta_#FF00FE",
+                                     "blend_mode": "normal", "layer": "l2_dynamic",
+                                     "anchor_source": "bottom_center"},
             "sequence": {"id": "fan_ceiling", "group": 1, "fps": 6,
                          "playback": "ping_pong", "order": [1, 2, 3, 4, 3, 2],
                          "frames_per_sequence": 4},
-            "anchor_source": "bottom_center", "anchor_applied": "bottom_center",
-            "layer": "l2_dynamic", "blend_mode": "normal", "frames": 4,
+            "anchor_source": None, "anchor_applied": "bottom_center",
+            "layer": None, "blend_mode": None, "background": None, "frames": None,
         }
         self.write_meta(self.record)
 
@@ -55,6 +57,7 @@ class RuntimeManifestMetadataTests(unittest.TestCase):
         self.assertEqual(asset["framesPerSequence"], 4)
         self.assertEqual(asset["blendMode"], "normal")
         self.assertEqual(asset["layer"], "l2_dynamic")
+        self.assertEqual(asset["background"], "magenta_#FF00FE")
         self.assertEqual(asset["anchorSource"], "bottom_center")
         self.assertEqual(asset["approval"], "approved")
         self.assertEqual(asset["approvedAt"], self.record["approved_at"])
