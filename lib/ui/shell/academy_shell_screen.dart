@@ -79,7 +79,7 @@ class AcademyShellScreen extends ConsumerWidget {
   }
 }
 
-const _navigationShortcuts = <ShortcutActivator, Intent>{
+final _navigationShortcuts = <ShortcutActivator, Intent>{
   LogicalKeySet(LogicalKeyboardKey.arrowDown): NextFocusIntent(),
   LogicalKeySet(LogicalKeyboardKey.arrowRight): NextFocusIntent(),
   LogicalKeySet(LogicalKeyboardKey.arrowUp): PreviousFocusIntent(),
