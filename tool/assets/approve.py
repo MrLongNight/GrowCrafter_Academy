@@ -21,6 +21,20 @@ def _sha(path: Path) -> str:
     return digest.hexdigest()
 
 
+def _asset_name_from_qa_file(path: Path) -> str:
+    stem = re.sub(r"_QA$", "", path.stem, flags=re.IGNORECASE)
+    for marker in ("_trans_g", "_trans_f"):
+        if marker in stem:
+            return stem.split(marker, 1)[0]
+    grid = re.fullmatch(r"(.+)_\d+_trans", stem, flags=re.IGNORECASE)
+    if grid:
+        return grid.group(1)
+    for suffix in ("_trans", "_fulltrans", "_full", "_crop"):
+        if stem.casefold().endswith(suffix):
+            return stem[:-len(suffix)]
+    return stem
+
+
 def _resolve_files(root: Path, files: list[str] | None, scene: str | None,
                    asset: str | None) -> list[Path]:
     if files:
@@ -43,7 +57,7 @@ def _resolve_files(root: Path, files: list[str] | None, scene: str | None,
         if path.is_file()
         and (not scene or (len(path.relative_to(root).parts) > 1
                            and path.relative_to(root).parts[1].casefold() == scene.casefold()))
-        and path.stem[:-3].casefold() in {token, token.removesuffix("_qa")}
+        and _asset_name_from_qa_file(path).casefold() == token.removesuffix("_qa")
     )
     if not candidates:
         raise FileNotFoundError(f"No QA frame found for asset {asset!r}.")
