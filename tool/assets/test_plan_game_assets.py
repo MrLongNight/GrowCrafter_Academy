@@ -5,7 +5,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from plan_game_assets import build_plan, PROCESSOR_VERSION
+from plan_game_assets import build_plan, PROCESSOR_VERSION, _render_parameters, _integration_parameters
+from process_game_assets import parse_source_name
 
 
 class AssetPlanTests(unittest.TestCase):
@@ -127,6 +128,25 @@ class AssetPlanTests(unittest.TestCase):
         outputs = plan["render"][0]["outputs"]
         self.assertEqual(len(outputs), 8)
         self.assertTrue(any("_trans_g02_f04" in value for value in outputs))
+
+    def test_render_parameters_use_resolved_background_when_manifest_value_is_null(self):
+        info = parse_source_name(self.source)
+        integration = {
+            "background": None,
+            "integration_resolved": {"background": "magenta_#FF00FE"},
+        }
+        params = _render_parameters(info, integration)
+        self.assertEqual(params["key"]["background"], "magenta_#FF00FE")
+
+    def test_incremental_integration_hash_includes_unknown_custom_directives(self):
+        integration = {
+            "integration_resolved": {"layout": "row_groups"},
+            "row_scale_factors": {"row_1": 1.0, "row_2": 0.5},
+            "custom_animation": {"easing": "ping_pong"},
+        }
+        params = _integration_parameters(integration)
+        self.assertEqual(params["row_scale_factors"]["row_2"], 0.5)
+        self.assertEqual(params["custom_animation"]["easing"], "ping_pong")
 
     def test_force_is_selective_and_never_implicitly_global(self):
         other = self.folder / "curtains__loop4x1__s_NEW.png"
