@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+- [M8] M8.6 Shop-UI begonnen: responsiver Growshop-Katalog mit sieben kursgesteuerten Kategorien, Kaufbestätigung, Wallet-/Inventar-Anbindung, Inventaransicht und Ausrüstungsplatzierung; Shop in Academy-Navigation integriert. Quality-CI deckt Formatierung und Analyse ab; neue Shop-Widget-Tests werden nach Korrektur eines Pump-Timeouts erneut validiert.
+
 - [D] Dokumentationsaudit 14.12.2026: MVP- und Feature-Roadmap, CI-/Backup-Nachweise und M3-Abnahmekriterien aktualisiert; veraltete Dokumentpfade in `agents.md`, Compliance und Produktanforderungen korrigiert; Dokumentationsindex ergänzt; doppelte Entscheidungs-IDs und Rechtsstatus-Protokolleintrag bereinigt; Grow-Room-Prototyp korrekt als nicht freigegebene Vorstufe gekennzeichnet.
 
 - [K] Tastatur-Navigation in der Academy-Seiten- und Boden-Navigation korrigiert: Pfeil- und Tab-Navigation bewegt den Fokus explizit über die verfügbaren Navigationseinträge; Regressionstest für Pfeil-abwärts ergänzt.
