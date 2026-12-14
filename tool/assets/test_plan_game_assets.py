@@ -148,6 +148,10 @@ class AssetPlanTests(unittest.TestCase):
         self.assertEqual(params["row_scale_factors"]["row_2"], 0.5)
         self.assertEqual(params["custom_animation"]["easing"], "ping_pong")
 
+    def test_force_without_an_explicit_selector_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "explicit asset selector"):
+            build_plan(self.root, force=True)
+
     def test_force_is_selective_and_never_implicitly_global(self):
         other = self.folder / "curtains__loop4x1__s_NEW.png"
         other.write_bytes(b"other")
