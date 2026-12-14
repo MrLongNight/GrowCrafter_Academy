@@ -617,6 +617,21 @@ def process_file(source,root,qa_dir,approved_stale=False):
     resolved=integration.get("integration_resolved",{}) if isinstance(integration,dict) else {}
     if not isinstance(resolved,dict):
         resolved={}
+    declared_layer=integration.get("layer") if isinstance(integration,dict) else None
+    if declared_layer is None:
+        declared_layer=resolved.get("layer")
+    if declared_layer:
+        try:
+            relative_source=Path(source).resolve().relative_to(Path(root).resolve())
+        except ValueError:
+            relative_source=Path()
+        if len(relative_source.parts)>=3 and relative_source.parts[0]=="scenes":
+            actual_layer=relative_source.parts[2]
+            if str(declared_layer).casefold()!=actual_layer.casefold():
+                raise ValueError(
+                    f"Manifest layer {declared_layer!r} does not match source layer {actual_layer!r} "
+                    f"for {Path(source).name}."
+                )
     blend_mode=(integration.get("blend_mode") if isinstance(integration,dict) else None) or resolved.get("blend_mode")
     if blend_mode in {"screen","plus"} and info["mode"]!="full":
         raise ValueError(
