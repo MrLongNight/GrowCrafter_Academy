@@ -44,11 +44,7 @@ final class JobPayService {
     final now = nowUtc.toUtc();
     if (state.player.jobId != currentJob.id ||
         !now.isAfter(state.lastSeenUtc)) {
-      return JobPaySettlement(
-        state: state,
-        completedShifts: 0,
-        coinsEarned: 0,
-      );
+      return JobPaySettlement(state: state, completedShifts: 0, coinsEarned: 0);
     }
 
     final schedule = JobSchedule(currentJob: currentJob);

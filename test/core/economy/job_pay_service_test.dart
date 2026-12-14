@@ -17,10 +17,7 @@ void main() {
   GameState stateAt(DateTime lastSeen, {String? selectedJob = 'warehouse'}) {
     return GameState.initial(nowUtc: start, rng: SeededRng(7)).copyWith(
       lastSeenUtc: lastSeen,
-      player: PlayerState(
-        appearance: const {},
-        jobId: selectedJob,
-      ),
+      player: PlayerState(appearance: const {}, jobId: selectedJob),
     );
   }
 
@@ -80,23 +77,25 @@ void main() {
     expect(result.coinsEarned, 200);
   });
 
-  test('settling the returned state again cannot pay the same interval twice',
-      () {
-    final service = const JobPayService();
-    final first = service.settle(
-      state: stateAt(start),
-      currentJob: job,
-      nowUtc: DateTime.utc(2026, 12, 8, 18),
-    );
-    final second = service.settle(
-      state: first.state,
-      currentJob: job,
-      nowUtc: DateTime.utc(2026, 12, 8, 18),
-    );
+  test(
+    'settling the returned state again cannot pay the same interval twice',
+    () {
+      final service = const JobPayService();
+      final first = service.settle(
+        state: stateAt(start),
+        currentJob: job,
+        nowUtc: DateTime.utc(2026, 12, 8, 18),
+      );
+      final second = service.settle(
+        state: first.state,
+        currentJob: job,
+        nowUtc: DateTime.utc(2026, 12, 8, 18),
+      );
 
-    expect(first.coinsEarned, 100);
-    expect(second.coinsEarned, 0);
-    expect(second.state.wallet.coins, 600);
-    expect(second.state.wallet.ledger, hasLength(1));
-  });
+      expect(first.coinsEarned, 100);
+      expect(second.coinsEarned, 0);
+      expect(second.state.wallet.coins, 600);
+      expect(second.state.wallet.ledger, hasLength(1));
+    },
+  );
 }
