@@ -15,6 +15,10 @@
 - `tool/assets/process_game_assets.py`: effektive aufgelöste Metadaten, Layer-Prüfung, sichere Metadata-only-Aktualisierung und strengere Key-/QA-Behandlung.
 - `tool/assets/plan_game_assets.py`: inkrementelle Hashes für Render- und Integrationsdaten; Custom-Directives fließen in den Integrationshash ein. Processor-Version: `2.2.0`.
 - `tool/assets/approve.py`: Asset-Selektor findet auch gruppierte Loop-Frames.
+- `tool/assets/process_audio.py`: Audio-Processing mit eigenem SHA-/Parameterledger, selektiven Asset-Selektoren und strukturiertem QA-Ergebnis.
+- `tool/assets/sync_ok_to_runtime.py`: Runtime-Manifest übernimmt effektive Sequenz-, Blend-, Layer-, Background- und Anchor-Werte auch bei expliziten Manifest-Nullwerten.
+- `tool/assets/asset_selection.py`: mehrdeutige reine Assetnamen über mehrere Szenen werden abgewiesen.
+- `tool/assets/requirements.txt`: Python-3.12-Abhängigkeiten fest gepinnt.
 - `.github/workflows/process-game-assets.yml`: getrennte Jobs `plan`, `process` und `publish` mit Artefaktübergabe und abschließendem Gate.
 - Regressionstests in `tool/assets/test_*.py`; Dokumentation in `docs/assets/ASSET_SPEC.md`.
 
