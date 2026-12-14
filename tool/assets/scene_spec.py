@@ -465,22 +465,25 @@ def compile_scene_spec(
                             else manifest_playback if field == "playback"
                             else None
                         )
-                        authoritative_value = (
-                            sequence_json_value if sequence_json_value is not None else manifest_value
-                        )
                         md_value = md_entry.get(field)
-                        if authoritative_value is not None and md_value is not None and authoritative_value != md_value:
+                        # Explicit per-row manifest values are authoritative.
+                        # Asset-level values are defaults and may be refined by
+                        # a row-specific Markdown directive.
+                        if (
+                            sequence_json_value is not None
+                            and md_value is not None
+                            and sequence_json_value != md_value
+                        ):
                             _add_conflict(
                                 conflicts, errors, waivers, asset_id, field,
-                                authoritative_value, md_value, source_manifest,
+                                sequence_json_value, md_value, source_manifest,
                                 directive.get("source_line") if directive else None,
                             )
                         if sequence_json_value is None:
-                            if manifest_value is not None:
-                                json_entry[field] = manifest_value
-                            elif md_value is not None:
-                                # Row-specific Markdown values outrank Markdown-wide defaults.
+                            if md_value is not None:
                                 json_entry[field] = md_value
+                            elif manifest_value is not None:
+                                json_entry[field] = manifest_value
                             elif field == "fps" and markdown_fps is not None:
                                 json_entry[field] = markdown_fps
                             elif field == "playback" and markdown_playback is not None:
