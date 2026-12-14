@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 from sync_drive_transfer import merge_transfer_mapping_data
-from process_game_assets import evaluate_qa_gate, process_root
+from process_game_assets import evaluate_qa_gate, process_root, _write_process_summary
 from asset_selection import resolve_asset_selection
 from validate_pipeline_state import validate_pipeline_state
 
@@ -133,6 +133,23 @@ class ProcessingGateTests(unittest.TestCase):
 
         self.assertEqual(evaluate_qa_gate(result, waivers), [])
         self.assertEqual(evaluate_qa_gate(result, {"waivers": []}), result["fail_frames"])
+
+    def test_qa_summary_is_written_for_github_step_summary(self):
+        import os
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as temp:
+            summary = Path(temp) / "step-summary.md"
+            result = {
+                "processed": 2, "skipped": 1, "metadata_updated": [],
+                "failed_sources": [{"source": "broken.png", "error": "decode"}],
+                "fail_frames": [{"file": "plant_FAIL.webp", "asset": "plant", "reason": "halo"}],
+            }
+            with patch.dict(os.environ, {"GITHUB_STEP_SUMMARY": str(summary)}):
+                _write_process_summary(result, Path(temp) / "result.json", result["fail_frames"])
+            self.assertTrue(summary.is_file())
+            text = summary.read_text(encoding="utf-8")
+            self.assertIn("broken.png", text)
+            self.assertIn("plant_FAIL.webp", text)
 
     def test_asset_selector_requires_scene_when_name_is_ambiguous(self):
         with tempfile.TemporaryDirectory() as temp:
