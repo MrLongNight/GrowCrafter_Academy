@@ -77,6 +77,18 @@ def import_scene_documents(
     )
     if not manifests:
         print(f"No scene manifests found in {source_dir}; existing scene indexes were left unchanged.")
+        empty_report = {
+            "schema_version": 1,
+            "scenes": [],
+            "errors": [],
+            "warnings": [],
+            "conflicts": [],
+            "unused_manifest_entries": [],
+            "orphan_sources": [],
+            "asset_entries": 0,
+        }
+        if report_path:
+            _write_report(Path(report_path), empty_report)
         return {"scenes": [], "scene_count": 0, "asset_entries": 0}
 
     mapping_file = Path(mapping_path) if mapping_path else root / "transfer_mapping.json"
@@ -287,9 +299,35 @@ def main() -> int:
     parser.add_argument("--waivers", default=None)
     parser.add_argument("--report", default="build/import_report.json")
     args = parser.parse_args()
-    result = import_scene_documents(
-        args.source_dir, args.root, args.mapping, args.waivers, args.report
-    )
+    try:
+        result = import_scene_documents(
+            args.source_dir, args.root, args.mapping, args.waivers, args.report
+        )
+    except Exception as exc:
+        report_path = Path(args.report)
+        report = {}
+        if report_path.is_file():
+            try:
+                loaded = json.loads(report_path.read_text(encoding="utf-8"))
+                if isinstance(loaded, dict):
+                    report = loaded
+            except (OSError, UnicodeError, json.JSONDecodeError):
+                report = {}
+        errors = report.get("errors", [])
+        if not isinstance(errors, list):
+            errors = []
+        message = f"{type(exc).__name__}: {exc}"
+        if message not in errors:
+            errors.append(message)
+        report.update({
+            "schema_version": report.get("schema_version", 1),
+            "errors": errors,
+            "warnings": report.get("warnings", []) if isinstance(report.get("warnings", []), list) else [],
+            "conflicts": report.get("conflicts", []) if isinstance(report.get("conflicts", []), list) else [],
+        })
+        _write_report(report_path, report)
+        print(f"::error::Scene document import failed: {message}")
+        return 1
     for scene in result["scenes"]:
         print(
             f"Imported scene documents: {scene['scene']} "
