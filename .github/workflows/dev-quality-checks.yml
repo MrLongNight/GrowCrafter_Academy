@@ -1,4 +1,4 @@
-name: Flutter Quality Checks
+name: "DEV · Quality Checks"
 
 on:
   push:
@@ -12,7 +12,7 @@ on:
       - 'pubspec.yaml'
       - 'pubspec.lock'
       - 'analysis_options.yaml'
-      - '.github/workflows/unit-tests.yml'
+      - '.github/workflows/dev-quality-checks.yml'
   pull_request:
     branches:
       - main
