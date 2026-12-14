@@ -352,6 +352,17 @@ def process_root(root="game_assets", force=False, only=None, result_file=None):
         (folder / "QA_REPORT.md").write_text("\n".join(report) + "\n", encoding="utf-8")
     if ledger_changed:
         _write_audio_ledger(root, ledger)
+    if result_file:
+        result_path = Path(result_file)
+        result_path.parent.mkdir(parents=True, exist_ok=True)
+        result_path.write_text(
+            json.dumps({
+                "processed": processed,
+                "skipped": skipped,
+                "failed_sources": failed_sources,
+            }, indent=2, ensure_ascii=False) + "\\n",
+            encoding="utf-8",
+        )
     return processed
 
 
@@ -360,7 +371,8 @@ def main():
     parser.add_argument("--root", default="game_assets")
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--only", action="append", default=[])
+    parser.add_argument("--result-file")
     args = parser.parse_args()
-    process_root(args.root, args.force, args.only or None)
+    process_root(args.root, args.force, args.only or None, args.result_file)
 
 if __name__=="__main__":main()
