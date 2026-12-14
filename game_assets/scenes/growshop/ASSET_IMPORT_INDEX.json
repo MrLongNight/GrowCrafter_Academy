@@ -13,7 +13,7 @@
       "columns": 4,
       "rows": 4,
       "frame_count": 16,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "bottom_center",
       "change_type": "correction",
@@ -168,7 +168,7 @@
             "description": "Row 4 [f13–f16]: Kompakter Ultraschall-Luftbefeuchter (aufsteigender, sich auflösender Dampf-Loop)"
           }
         ],
-        "background": "magenta_#FF00FF",
+        "background": "magenta_#FF00FE",
         "blend_mode": "normal",
         "anchor_source": "bottom_center",
         "layer": "l2_dynamic"
@@ -185,7 +185,7 @@
       "columns": 4,
       "rows": 1,
       "frame_count": 4,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "bottom_center",
       "change_type": "correction",
@@ -237,7 +237,7 @@
             ]
           }
         ],
-        "background": "magenta_#FF00FF",
+        "background": "magenta_#FF00FE",
         "blend_mode": "normal",
         "anchor_source": "bottom_center",
         "layer": "l2_dynamic"
@@ -254,7 +254,7 @@
       "columns": 4,
       "rows": 1,
       "frame_count": 4,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "bottom_center",
       "change_type": "correction",
@@ -306,7 +306,7 @@
             ]
           }
         ],
-        "background": "magenta_#FF00FF",
+        "background": "magenta_#FF00FE",
         "blend_mode": "normal",
         "anchor_source": "bottom_center",
         "layer": "l2_dynamic"
@@ -326,7 +326,7 @@
       "columns": 4,
       "rows": 3,
       "frame_count": 12,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "bottom_center",
       "cells_or_frames": {
@@ -429,7 +429,7 @@
             "description": "Sprühgerät"
           }
         ],
-        "background": "magenta_#FF00FF",
+        "background": "magenta_#FF00FE",
         "blend_mode": "normal",
         "anchor_source": "bottom_center",
         "layer": "l2_dynamic"
@@ -446,7 +446,7 @@
       "columns": 4,
       "rows": 1,
       "frame_count": 4,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "bottom_center",
       "change_type": "new_addition",
@@ -498,7 +498,7 @@
             ]
           }
         ],
-        "background": "magenta_#FF00FF",
+        "background": "magenta_#FF00FE",
         "blend_mode": "normal",
         "anchor_source": "bottom_center",
         "layer": "l2_dynamic"
@@ -515,7 +515,7 @@
       "columns": 4,
       "rows": 1,
       "frame_count": 4,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "bottom_center",
       "change_type": "correction",
@@ -567,7 +567,7 @@
             ]
           }
         ],
-        "background": "magenta_#FF00FF",
+        "background": "magenta_#FF00FE",
         "blend_mode": "normal",
         "anchor_source": "bottom_center",
         "layer": "l2_dynamic"
@@ -584,7 +584,7 @@
       "columns": 4,
       "rows": 1,
       "frame_count": 4,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "bottom_center",
       "change_type": "correction",
@@ -636,7 +636,7 @@
             ]
           }
         ],
-        "background": "magenta_#FF00FF",
+        "background": "magenta_#FF00FE",
         "blend_mode": "normal",
         "anchor_source": "bottom_center",
         "layer": "l2_dynamic"
@@ -653,7 +653,7 @@
       "columns": 4,
       "rows": 2,
       "frame_count": 8,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "bottom_center",
       "change_type": "new_addition",
@@ -714,7 +714,7 @@
             ]
           }
         ],
-        "background": "magenta_#FF00FF",
+        "background": "magenta_#FF00FE",
         "blend_mode": "normal",
         "anchor_source": "bottom_center",
         "layer": "l2_dynamic"
@@ -731,7 +731,7 @@
       "columns": 4,
       "rows": 2,
       "frame_count": 8,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "bottom_center",
       "change_type": "new_addition",
@@ -792,7 +792,7 @@
             ]
           }
         ],
-        "background": "magenta_#FF00FF",
+        "background": "magenta_#FF00FE",
         "blend_mode": "normal",
         "anchor_source": "bottom_center",
         "layer": "l2_dynamic"
@@ -809,7 +809,7 @@
       "columns": 4,
       "rows": 2,
       "frame_count": 8,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "bottom_center",
       "change_type": "new_addition",
@@ -870,7 +870,7 @@
             ]
           }
         ],
-        "background": "magenta_#FF00FF",
+        "background": "magenta_#FF00FE",
         "blend_mode": "normal",
         "anchor_source": "bottom_center",
         "layer": "l2_dynamic"
@@ -887,7 +887,7 @@
       "columns": 4,
       "rows": 2,
       "frame_count": 8,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "bottom_center",
       "change_type": "new_addition",
@@ -948,7 +948,7 @@
             ]
           }
         ],
-        "background": "magenta_#FF00FF",
+        "background": "magenta_#FF00FE",
         "blend_mode": "normal",
         "anchor_source": "bottom_center",
         "layer": "l2_dynamic"
@@ -965,7 +965,7 @@
       "columns": 4,
       "rows": 1,
       "frame_count": 4,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "bottom_center",
       "change_type": "new_addition",
@@ -1017,7 +1017,7 @@
             ]
           }
         ],
-        "background": "magenta_#FF00FF",
+        "background": "magenta_#FF00FE",
         "blend_mode": "normal",
         "anchor_source": "bottom_center",
         "layer": "l2_dynamic"
@@ -1034,7 +1034,7 @@
       "columns": 4,
       "rows": 3,
       "frame_count": 12,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "bottom_center",
       "change_type": "correction",
@@ -1164,7 +1164,7 @@
             "description": "Row 3 [f09–f12]: Horizontales Türrahmen-Personenerkennungsgerät (rote LED Standby → aktiv → roter Erkennungskegel nach unten → Puls)"
           }
         ],
-        "background": "magenta_#FF00FF",
+        "background": "magenta_#FF00FE",
         "blend_mode": "normal",
         "anchor_source": "bottom_center",
         "layer": "l3_occlusion"
