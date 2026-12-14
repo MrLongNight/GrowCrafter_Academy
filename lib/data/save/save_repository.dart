@@ -76,7 +76,7 @@ final class SaveRepository implements SaveWriter {
       'checksum': _checksum(payloadJson),
       'payload': payload,
     };
-    final temporary = File(directory.uri.resolve('save.json.tmp').toFilePath());
+    final temporary = _temporaryFile;
 
     await temporary.writeAsString(jsonEncode(envelope), flush: true);
     final sizeBytes = await temporary.length();
@@ -101,6 +101,17 @@ final class SaveRepository implements SaveWriter {
     }
     logger?.info('Savegame size: $sizeBytes bytes', tag: 'SaveRepository');
   }
+
+  /// Deletes the active save, backup, and any interrupted temporary write.
+  Future<void> deleteSave() async {
+    await _writeQueue;
+    for (final file in [saveFile, backupFile, _temporaryFile]) {
+      if (await file.exists()) await file.delete();
+    }
+  }
+
+  File get _temporaryFile =>
+      File(directory.uri.resolve('save.json.tmp').toFilePath());
 
   /// Loads the active save, recovering from the backup if it is corrupt.
   Future<GameState?> load() async {

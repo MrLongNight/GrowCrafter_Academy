@@ -68,6 +68,18 @@ final class GameSession extends Notifier<GameState?> {
     if (current != null) _saveTrigger?.schedule(current);
   }
 
+  /// Removes the saved game and clears the active session.
+  Future<void> deleteSave() async {
+    final repository = _repository ??=
+        await SaveRepository.inApplicationSupport();
+    final trigger = _saveTrigger;
+    if (trigger != null) await trigger.dispose();
+    await repository.deleteSave();
+    _saveTrigger = DebouncedSaveTrigger(repository: repository);
+    _pendingEvents.clear();
+    state = null;
+  }
+
   /// Persists [snapshot] immediately, or the current snapshot when omitted.
   Future<void> saveImmediately([GameState? snapshot]) async {
     final current = snapshot ?? state;
