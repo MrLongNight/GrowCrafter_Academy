@@ -137,6 +137,30 @@ class MappingMergeTests(unittest.TestCase):
 
 
 class PipelineStateTests(unittest.TestCase):
+    def test_validator_imports_drive_sync_errors_into_gate_report(self):
+        import sys
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            root = base / "game_assets"
+            root.mkdir()
+            build = base / "build"
+            build.mkdir()
+            report = build / "import_report.json"
+            sync_error = build / "sync_error.json"
+            sync_error.write_text(json.dumps({
+                "errors": ["Drive mapping conflict for source.jpg"],
+            }), encoding="utf-8")
+            with patch.object(sys, "argv", [
+                "validate_pipeline_state.py",
+                "--root", str(root),
+                "--report", str(report),
+            ]):
+                exit_code = validate_main()
+            self.assertEqual(exit_code, 1)
+            saved = json.loads(report.read_text(encoding="utf-8"))
+            self.assertIn("Drive mapping conflict for source.jpg", saved["errors"])
+
     def test_validator_keeps_import_report_errors_as_gate_failures(self):
         import sys
         from unittest.mock import patch
