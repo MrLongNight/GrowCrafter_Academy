@@ -233,6 +233,21 @@ class SceneSpecResolutionTests(unittest.TestCase):
         result = compile_scene_spec(manifest, "# Guide")
         self.assertTrue(any("single_sequence requires exactly one" in error for error in result["errors"]))
 
+    def test_screen_blend_requires_full_mode_and_non_keyed_background(self):
+        manifest = self._manifest(
+            mode="trans",
+            layout="single_sequence",
+            blend_mode="screen",
+            background="magenta_#FF00FE",
+        )
+        result = compile_scene_spec(manifest, "# Guide")
+        self.assertTrue(any("screen/plus blend" in error.lower() for error in result["errors"]))
+
+    def test_unknown_background_directive_is_rejected(self):
+        manifest = self._manifest(layout="row_groups", background="pink")
+        result = compile_scene_spec(manifest, "# Guide")
+        self.assertTrue(any("invalid background" in error.lower() for error in result["errors"]))
+
     def test_conflicting_duplicate_mapping_layouts_are_rejected(self):
         manifest = self._manifest()
         mapping = {"items": [
