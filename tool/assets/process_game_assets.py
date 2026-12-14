@@ -743,7 +743,7 @@ def _write_process_summary(
     payload = dict(result)
     payload["unwaived_fail_frames"] = list(unwaived)
     result_path.write_text(
-        json.dumps(payload, ensure_ascii=False, indent=2) + "\\n",
+        json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
 
@@ -780,7 +780,7 @@ def _write_process_summary(
         )
         lines.append("")
     with open(summary_path, "a", encoding="utf-8") as handle:
-        handle.write("\\n".join(lines) + "\\n")
+        handle.write("\n".join(lines) + "\n")
 
 
 def process_root(root="game_assets",qa_dir="build/asset-qa",only=None,force=False,plan=None):
