@@ -125,7 +125,7 @@ class SceneDocumentImportTests(unittest.TestCase):
             original = '{"schema_version": 1, "scene": "growshop", "assets": []}\n'
             index_path.write_text(original, encoding="utf-8")
 
-            result = import_scene_documents(source, root)
+            result = import_scene_documents(source, root, report_path=None)
 
             self.assertEqual(result, {"scenes": [], "scene_count": 0, "asset_entries": 0})
             self.assertEqual(index_path.read_text(encoding="utf-8"), original)
