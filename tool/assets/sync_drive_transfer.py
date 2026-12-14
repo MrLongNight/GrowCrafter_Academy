@@ -144,6 +144,26 @@ def merge_transfer_mapping_data(repository_data: dict[str, Any] | None,
     return repo
 
 
+def _merge_repository_mapping(repository_path: Path, drive_path: Path,
+                              source_dir: Path | None = None) -> bool:
+    """Persist a conflict-checked merge; repository entries remain authoritative."""
+    repository_path = Path(repository_path)
+    drive_path = Path(drive_path)
+    try:
+        repository_data = json.loads(repository_path.read_text(encoding="utf-8")) if repository_path.is_file() else {"items": []}
+        drive_data = json.loads(drive_path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        raise ValueError(f"Cannot load transfer mapping: {exc}") from exc
+    merged = merge_transfer_mapping_data(repository_data, drive_data, source_dir)
+    if merged == repository_data:
+        return False
+    repository_path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = repository_path.with_name(repository_path.name + ".tmp")
+    temporary.write_text(json.dumps(merged, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    os.replace(temporary, repository_path)
+    return True
+
+
 def _manifest(download_dir: Path, repository_mapping: Path | None = None) -> tuple[dict[str, str], str]:
     """Build SHA-256-first source mappings; omit ambiguous basename fallbacks."""
     mapping: dict[str, str] = {}
@@ -151,13 +171,34 @@ def _manifest(download_dir: Path, repository_mapping: Path | None = None) -> tup
     original_names: dict[str, str] = {}
     batch = "drive-transfer"
     candidates: list[Path] = []
+    repository_targets: dict[str, str] = {}
     if repository_mapping and repository_mapping.is_file():
         candidates.append(repository_mapping)
-    candidates.extend(sorted(download_dir.rglob("*.json")))
+        try:
+            repository_data = json.loads(repository_mapping.read_text(encoding="utf-8"))
+        except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+            raise ValueError(f"Cannot read repository mapping {repository_mapping}: {exc}") from exc
+        for item in _mapping_entries(repository_data, "Repository transfer_mapping.json", strict=True):
+            key = _source_key(item["source_filename"])
+            target = item["repo_target_path"]
+            previous = repository_targets.get(key)
+            if previous is not None and previous != target:
+                raise ValueError(f"Repository mapping contains conflicting targets for {item['source_filename']}")
+            repository_targets[key] = target
+    repository_path = repository_mapping.resolve() if repository_mapping else None
+    candidates.extend(path for path in sorted(download_dir.rglob("*.json"))
+                      if path.resolve() != repository_path)
 
     def add(source_name: str, target: str, digest: str | None = None) -> None:
         name = Path(source_name.replace("\\", "/")).name
         name_key = name.casefold()
+        authoritative = repository_targets.get(name_key)
+        if authoritative is not None and authoritative != target:
+            raise ValueError(
+                f"Mapping conflict for {source_name}: repository={authoritative!r}, transfer={target!r}"
+            )
+        if authoritative is not None:
+            target = authoritative
         name_targets.setdefault(name_key, set()).add(target)
         original_names.setdefault(name_key, name)
         if isinstance(digest, str) and re.fullmatch(r"[a-fA-F0-9]{64}", digest):
@@ -230,7 +271,7 @@ def resolve_transfer_target(mapping: dict[str, str], source: Path) -> str | None
     return mapping.get(source.name)
 
 
-def _iter_drive_files(session: Any, folder_id: str, token: str | None):
+def _iter_drive_files(session: Any, folder_id: str, token: str | None, api_key: str | None = None):
     """Yield (file_id, nested relative path) for every file in a Drive folder tree."""
     pending = [(folder_id, PurePosixPath())]
     headers = {"Authorization": f"Bearer {token}"} if token else {}
@@ -243,6 +284,8 @@ def _iter_drive_files(session: Any, folder_id: str, token: str | None):
                 "pageSize": "1000",
                 "fields": "nextPageToken,files(id,name,mimeType)",
             }
+            if api_key and not token:
+                params["key"] = api_key
             if page_token:
                 params["pageToken"] = page_token
             response = session.get(
@@ -358,7 +401,7 @@ def _drive_api(folder_id: str, dest: Path, api_key: str | None, service_json: st
 
     session = requests.Session()
     count = 0
-    for file_id, relative in _iter_drive_files(session, folder_id, token):
+    for file_id, relative in _iter_drive_files(session, folder_id, token, api_key):
         target = dest.joinpath(*relative.parts)
         response = session.get(
             f"https://www.googleapis.com/drive/v3/files/{file_id}",
