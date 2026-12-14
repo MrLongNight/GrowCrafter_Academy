@@ -151,6 +151,32 @@ class SceneSpecResolutionTests(unittest.TestCase):
         ))
         self.assertTrue(any("no manifest asset" in warning.lower() for warning in result["warnings"]))
 
+    def test_single_sequence_requires_exactly_one_sequence_record(self):
+        manifest = self._manifest(
+            layout="single_sequence",
+            sequences=[
+                {"id": "row_one", "row": 1, "fps": 6},
+                {"id": "row_two", "row": 2, "fps": 6},
+            ],
+        )
+        result = compile_scene_spec(manifest, "# Guide")
+        self.assertTrue(any("single_sequence requires exactly one" in error for error in result["errors"]))
+
+    def test_conflicting_duplicate_mapping_layouts_are_rejected(self):
+        manifest = self._manifest()
+        mapping = {"items": [
+            {
+                "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/fan__loop4x2__m_NEW.png",
+                "sequence_layout": "row_groups",
+            },
+            {
+                "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/fan__loop4x2__m_NEW.jpg",
+                "sequence_layout": "single_sequence",
+            },
+        ]}
+        result = compile_scene_spec(manifest, "# Guide", mapping=mapping)
+        self.assertTrue(any("conflicting transfer mapping" in error.lower() for error in result["errors"]))
+
     def test_waiver_requires_a_real_iso_calendar_date(self):
         manifest = self._manifest(layout="row_groups", cells_or_frames={"fps": 6})
         waivers = {"waivers": [{
