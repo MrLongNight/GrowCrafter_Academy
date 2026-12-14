@@ -439,8 +439,15 @@ def main():
     parser.add_argument("--root", default="game_assets")
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--only", action="append", default=[])
-    parser.add_argument("--result-file")
+    parser.add_argument("--result-file", default="build/asset-qa/audio_process_result.json")
     args = parser.parse_args()
     process_root(args.root, args.force, args.only or None, args.result_file)
+    result = json.loads(Path(args.result_file).read_text(encoding="utf-8"))
+    failures = result.get("failed_sources", [])
+    for failure in failures:
+        print(f"Audio QA FAIL {failure.get('source', '?')}: {failure.get('error', 'unknown error')}")
+    return 1 if failures else 0
 
-if __name__=="__main__":main()
+
+if __name__=="__main__":
+    raise SystemExit(main())
