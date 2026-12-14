@@ -382,6 +382,7 @@ def compile_scene_spec(
             ("anchor", asset.get("anchor"), directive.get("anchor") if directive else None),
             ("blend_mode", asset.get("blend_mode"), directive.get("blend_mode") if directive else None),
             ("background", asset.get("background"), directive.get("background") if directive else None),
+            ("layer", asset.get("layer"), directive.get("layer") if directive else None),
         ):
             if json_value is not None and md_value is not None and json_value != md_value:
                 _add_conflict(
@@ -411,7 +412,7 @@ def compile_scene_spec(
                     json_entry = by_row.get(md_entry.get("row"))
                     if json_entry is None:
                         continue
-                    for field in ("fps", "playback", "order"):
+                    for field in ("fps", "playback", "order", "trigger", "reverse_playback", "reverse_trigger"):
                         sequence_json_value = json_entry.get(field)
                         manifest_value = (
                             manifest_fps if field == "fps"
