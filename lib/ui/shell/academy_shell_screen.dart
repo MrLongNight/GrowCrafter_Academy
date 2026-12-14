@@ -59,6 +59,7 @@ class AcademyShellScreen extends ConsumerWidget {
                   _AcademyBottomNavigation(
                     onReturnToMenu: onReturnToMenu,
                     unavailableLabel: l10n.academy_nav_unavailable,
+                    onOpenShop: onOpenShop,
                   ),
                 ],
               );
