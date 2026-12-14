@@ -136,6 +136,8 @@ def build_plan(
     root = Path(root).resolve()
     if not root.is_dir():
         raise FileNotFoundError(f"Asset root not found: {root}")
+    if force and not only:
+        raise ValueError("Forced reprocessing requires an explicit asset selector; global --force is disabled.")
     version = processor_version or PROCESSOR_VERSION
     ledger = _load_ledger(root)
     previous = ledger["sources"]
