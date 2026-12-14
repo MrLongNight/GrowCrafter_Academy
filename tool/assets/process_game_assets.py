@@ -847,11 +847,18 @@ def process_root(root="game_assets",qa_dir="build/asset-qa",only=None,force=Fals
                 continue
 
             if plan is not None and relative_source in plan_metadata:
-                _apply_scene_integration_to_existing(meta,source,root)
-                metadata_changed=True
-                result["metadata_updated"].append(relative_source)
-                ledger_success.add(relative_source)
-                report.append(f"- META {source.name}: integration metadata updated without image rendering")
+                changed=_apply_scene_integration_to_existing(meta,source,root)
+                if changed:
+                    metadata_changed=True
+                    result["metadata_updated"].append(relative_source)
+                    ledger_success.add(relative_source)
+                    report.append(f"- META {source.name}: integration metadata updated without image rendering")
+                else:
+                    result["failed_sources"].append({
+                        "source":relative_source,
+                        "error":"Metadata-only plan found no matching existing QA/OK/FAIL frame records to update.",
+                    })
+                    report.append(f"- FAIL {source.name}: no matching output metadata records for metadata-only update")
                 continue
 
             plan_item=plan_render.get(relative_source) if plan is not None else None
