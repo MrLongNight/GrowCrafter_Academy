@@ -270,6 +270,8 @@ names = steps.map { |step| step["name"] }
 required = [
   "Import and validate per-scene JSON + Markdown document pairs",
   "Validate repository asset pipeline state",
+  "Build incremental image processing plan",
+  "Process images from the incremental plan",
   "Commit imported sources, processed assets, metadata & QA reports to main",
   "Gate import and processing results after publish"
 ]
@@ -279,6 +281,9 @@ abort "workflow step order is invalid" unless positions == positions.sort
 gate = steps.find { |step| step["name"] == required.last }
 abort "post-publish gate must run with always()" unless gate.fetch("if").include?("always()")
 abort "unsafe rebase strategy remains" if steps.any? { |step| step["run"].to_s.include?("-X theirs") }
+process_step = steps.find { |step| step["name"] == "Process images from the incremental plan" }
+abort "image processing must consume build/plan.json" unless process_step.fetch("run").include?("--plan build/plan.json")
+abort "image processing must not use global --force" if process_step.fetch("run").match?(/args\s*\+=\s*\[--force\]/)
 """
         completed = subprocess.run(
             [ruby, "-e", script, str(workflow)],
