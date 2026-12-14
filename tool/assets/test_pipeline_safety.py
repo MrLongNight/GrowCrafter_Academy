@@ -136,6 +136,23 @@ class MappingMergeTests(unittest.TestCase):
             merge_transfer_mapping_data(repo, drive)
 
 
+class DependencyPinTests(unittest.TestCase):
+    def test_asset_pipeline_dependencies_are_exactly_pinned_and_used_by_workflow(self):
+        requirements = Path(__file__).with_name("requirements.txt")
+        self.assertTrue(requirements.is_file())
+        lines = [
+            line.strip() for line in requirements.read_text(encoding="utf-8").splitlines()
+            if line.strip() and not line.lstrip().startswith("#")
+        ]
+        self.assertTrue(lines)
+        self.assertTrue(all("==" in line for line in lines))
+        workflow = (
+            Path(__file__).resolve().parents[2]
+            / ".github" / "workflows" / "process-game-assets.yml"
+        ).read_text(encoding="utf-8")
+        self.assertGreaterEqual(workflow.count("-r tool/assets/requirements.txt"), 3)
+
+
 class QueueSelectorTests(unittest.TestCase):
     def test_bare_queue_asset_name_is_rejected_when_present_in_multiple_scenes(self):
         queue = {"items": [
