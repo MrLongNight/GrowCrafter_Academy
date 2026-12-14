@@ -30,11 +30,11 @@ NO heavy gradients, NO text, NO letters, NO real brands/logos, NO watermarks, NO
 2. **Clean-Plate-Pflicht (`l1_base`):** Szenenhintergründe werden **100 % leer** von allem Beweglichen, Temporären oder Austauschbaren generiert (keine Regalware, keine Personen, keine Tiere, keine Lichtkegel, keine eingeschalteten Lampen). Fenster-/Türflächen für `l0_behind` einfarbig und klar umrahmt anlegen (leicht ausstanzbar).
 3. **16:9-Safe-Area (Schutz gegen 7:4-Beschnitt):** Gemini (Nano Banana) erzeugt die hochauflösenden Roh-Sheets; unabhängig vom Quellformat müssen wichtige Elemente (Regale, Theke, Zelt-Spot, Fenster) mindestens **10 % Abstand zum linken und rechten Bildrand** halten. Die GitHub Action skaliert/croppt verzerrungsfrei auf exakt `1920×1080`.
 4. **Schattenfreies Freistellen (`trans` / `crop` / `grid` / `loop`):**
-   - Bevorzugt echtes transparentes PNG; alternativ flaches Vollton-Magenta (`#FF00FF`).
+   - Bevorzugt echtes transparentes PNG; alternativ flaches Vollton-Magenta (`#FF00FE`).
    - Pflichtverbot in jedem Sprite-Prompt:
-     `Entire background is a completely flat, uniform solid pure magenta (#FF00FF). Strictly NO drop shadows, NO cast shadows, NO floor shadows, NO ground plane, NO grid lines, NO borders, NO boxes. The hex code #FF00FF is a color value only and must not be rendered as text. Do not render any text.`
+     `Entire background is a completely flat, uniform solid pure magenta (#FF00FE). Strictly NO drop shadows, NO cast shadows, NO floor shadows, NO ground plane, NO grid lines, NO borders, NO boxes. The hex code #FF00FE is a color value only and must not be rendered as text. Do not render any text.`
    - **Keine Schatten-Rettung:** Eingebackene graue/schwarze Außenschatten gelten als Ausschuss (`_FAIL`) und werden nicht durch aggressives Keying „gerettet“.
-   - **Automatische Eck-Messung:** Weil Generatoren oft z. B. `RGB(236, 19, 145)` statt exakt `#FF00FF` ausgeben, misst `process_game_assets.py` die echte Key-Farbe automatisch aus den 4 Bildecken und entfernt ausschließlich randverbundene Pixel (Flood-Fill mit normalisierten Farbkanalverhältnissen + Anti-Halo-Spill-Suppression).
+   - **Automatische Eck-Messung:** Weil Generatoren oft z. B. `RGB(236, 19, 145)` statt exakt `#FF00FE` ausgeben, misst `process_game_assets.py` die echte Key-Farbe automatisch aus den 4 Bildecken und entfernt ausschließlich randverbundene Pixel (Flood-Fill mit normalisierten Farbkanalverhältnissen + Anti-Halo-Spill-Suppression).
 
 ---
 
