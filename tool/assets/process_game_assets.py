@@ -155,7 +155,7 @@ def remove_key(image,background=None,tolerance=12,keep_magenta_regions=None,
     key_rgb=np.asarray(key,dtype=np.float32)
     distance=np.max(np.abs(rgb-key_rgb[None,None,:]),axis=2)
     inner=float(tolerance)
-    outer=max(inner+1.0,64.0,inner*5.0)
+    outer=max(inner+1.0,64.0)
     detected=(distance<=outer)&visible
     if not detected.any():
         if declared_kind=="key":
