@@ -650,6 +650,12 @@ class GameAssetPipelineTests(unittest.TestCase):
         self.assertEqual(result.getpixel((0, 0))[3], 0)
         self.assertEqual(result.getpixel((16, 16)), (255, 0, 254, 255))
 
+    def test_expected_magenta_key_missing_on_existing_alpha_source_is_an_error(self):
+        image = Image.new("RGBA", (32, 32), (25, 130, 45, 255))
+        image.putpixel((0, 0), (0, 0, 0, 0))
+        with self.assertRaisesRegex(ValueError, "expected magenta key"):
+            remove_key(image, background="magenta_#FF00FE")
+
     def test_expected_magenta_key_missing_is_an_error(self):
         image = Image.new("RGBA", (32, 32), (25, 130, 45, 255))
         with self.assertRaisesRegex(ValueError, "expected magenta key"):
