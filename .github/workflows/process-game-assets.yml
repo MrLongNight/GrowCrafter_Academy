@@ -372,7 +372,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python tool/assets/process_audio.py --root game_assets
+          python tool/assets/process_audio.py \
+            --root game_assets \
+            --result-file build/asset-qa/audio_process_result.json
 
       - name: Upload processed workspace for publish
         id: processed_artifact
@@ -569,6 +571,8 @@ jobs:
       - name: Gate import and processing results after publish
         if: always() && !cancelled()
         shell: bash
+        env:
+          AUDIO_REQUIRED: ${{ needs.plan.outputs.has_audio == 'true' && (github.event_name != 'workflow_dispatch' || inputs.run_audio == true) }}
         run: |
           set -euo pipefail
           python - <<'PY'
@@ -587,6 +591,16 @@ jobs:
               errors.insert(0, f"Pipeline validation did not pass (exit status: {validation_status}).")
           if plan_status not in {"0", "not-run"}:
               errors.insert(0, f"Incremental planning did not pass (exit status: {plan_status}).")
+          if os.environ.get("AUDIO_REQUIRED") == "true":
+              audio_result_path = Path("build/asset-qa/audio_process_result.json")
+              if not audio_result_path.is_file():
+                  errors.append("Audio processing result is missing although audio processing was required.")
+              else:
+                  audio_result = json.loads(audio_result_path.read_text(encoding="utf-8"))
+                  for failure in audio_result.get("failed_sources", []):
+                      errors.append(
+                          f"Audio QA FAIL {failure.get('source', '?')}: {failure.get('error', 'unknown error')}"
+                      )
           if errors:
               summary = ["## Asset-Import-Gate: FEHLGESCHLAGEN", ""]
               summary.extend(f"- {error}" for error in errors)
