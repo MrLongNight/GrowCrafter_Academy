@@ -135,6 +135,22 @@ void main() {
     },
   );
 
+  test('deletes primary, backup, and interrupted temporary save files', () async {
+    await repository.save(createState(27));
+    await repository.save(createState(28));
+    final temporary = File(
+      temporaryDirectory.uri.resolve('save.json.tmp').toFilePath(),
+    );
+    await temporary.writeAsString('{interrupted');
+
+    await repository.deleteSave();
+
+    expect(repository.saveFile.existsSync(), isFalse);
+    expect(repository.backupFile.existsSync(), isFalse);
+    expect(temporary.existsSync(), isFalse);
+    expect(await repository.load(), isNull);
+  });
+
   test('returns null when no primary or backup save exists', () async {
     expect(await repository.load(), isNull);
   });
