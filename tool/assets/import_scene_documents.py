@@ -69,6 +69,7 @@ def _apply_replacement_links(records: list[dict[str, Any]]) -> list[dict[str, st
     for current in records:
         reference = current.get("replaces_or_extends")
         match = re.fullmatch(r"replaces_(\d+)", str(reference or ""))
+        current["replacement_reference"] = str(reference)
         if not match:
             continue
         source_index = int(match.group(1))
