@@ -94,6 +94,7 @@ def _runtime_metadata(record: dict[str, Any] | None) -> dict[str, Any]:
     values = {
         "integrationResolved": record.get("integration_resolved"),
         "sequence": record.get("sequence"),
+        "anchor": record.get("anchor_applied", record.get("anchor")),
         "anchorSource": anchor_source,
         "anchorApplied": record.get("anchor_applied", record.get("anchor")),
         "blendMode": blend_mode,
