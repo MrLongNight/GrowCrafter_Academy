@@ -11,12 +11,11 @@ from pathlib import Path, PurePosixPath
 from typing import Any
 
 from scene_spec import compile_scene_spec
+from scene_registry import validate_scene_id
 
 
 def _safe_scene(value: Any) -> str:
-    if not isinstance(value, str) or not re.fullmatch(r"[a-z0-9][a-z0-9_-]*", value):
-        raise ValueError(f"Invalid scene identifier: {value!r}")
-    return value
+    return validate_scene_id(value)
 
 
 def _safe_batch(value: Any, fallback: str) -> str:

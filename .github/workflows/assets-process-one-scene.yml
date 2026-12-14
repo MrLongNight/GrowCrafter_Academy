@@ -59,6 +59,10 @@ jobs:
             exit 1
           fi
           echo "SCENE_ID=$scene_id" >> "$GITHUB_ENV"
+      - name: Validate scene ID against the fixed scene registry
+        env:
+          SCENE_ID: ${{ env.SCENE_ID }}
+        run: python tool/assets/scene_registry.py "$SCENE_ID"
       - name: Run scene action unit tests
         working-directory: tool/assets
         run: python -m unittest -v test_scene_action

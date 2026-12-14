@@ -28,6 +28,10 @@ class SceneActionTests(unittest.TestCase):
         self.manifest_path.write_text(json.dumps({"scene_id": self.scene, "assets": assets}), encoding="utf-8")
         self.summary_path.write_text("# Scene summary\nVisual context", encoding="utf-8")
 
+    def test_rejects_unknown_scene_id_before_looking_for_documents(self):
+        with self.assertRaisesRegex(ValueError, "not registered"):
+            resolve_scene(self.root, "stadt_strasse_03", self.docs)
+
     def test_selects_only_assets_declared_in_exact_scene_manifest(self):
         extra = self.root / "scenes" / self.scene / "l1_base" / "extra__full__raw_NEW.png"
         extra.write_bytes(b"not-declared")
