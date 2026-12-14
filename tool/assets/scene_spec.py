@@ -220,16 +220,26 @@ def _mapping_for_target(mapping: dict[str, Any] | None, target: str) -> dict[str
     items = mapping.get("items", [])
     if not isinstance(items, list):
         return {}
+    target_stem = PurePosixPath(_normal_path(target)).with_suffix("").as_posix().casefold()
+    matches = []
     for item in items:
         if not isinstance(item, dict):
             continue
         candidate = item.get("repo_target_path") or item.get("target_path") or item.get("repo_path")
         if isinstance(candidate, str):
             candidate_stem = PurePosixPath(_normal_path(candidate)).with_suffix("").as_posix().casefold()
-            target_stem = PurePosixPath(_normal_path(target)).with_suffix("").as_posix().casefold()
             if candidate_stem == target_stem:
-                return item
-    return {}
+                matches.append(item)
+    layouts = {
+        item.get("sequence_layout", item.get("layout"))
+        for item in matches
+        if item.get("sequence_layout", item.get("layout")) is not None
+    }
+    if len(layouts) > 1:
+        raise ValueError(
+            f"Conflicting transfer mapping layouts for {target}: {sorted(str(value) for value in layouts)}."
+        )
+    return matches[0] if matches else {}
 
 
 def _add_conflict(
@@ -303,7 +313,11 @@ def compile_scene_spec(
         directive = _directive_for(asset, parsed["directives"])
         if directive is not None:
             matched_directives.add(str(directive.get("asset", "")).casefold())
-        mapping_item = _mapping_for_target(mapping, normalized_target)
+        try:
+            mapping_item = _mapping_for_target(mapping, normalized_target)
+        except ValueError as exc:
+            errors.append(f"{asset_id}: {exc}")
+            mapping_item = {}
 
         try:
             columns, rows = _dimensions(asset)
@@ -314,7 +328,7 @@ def compile_scene_spec(
         mode = str(asset.get("mode") or "")
         is_loop = mode.startswith("loop") or mode == "loop"
         frame_count = asset.get("frame_count", columns * rows)
-        if not isinstance(frame_count, int) or frame_count != columns * rows:
+        if not isinstance(frame_count, int) or isinstance(frame_count, bool) or frame_count != columns * rows:
             errors.append(
                 f"{asset_id}: frame_count {frame_count!r} must equal columns*rows ({columns * rows})."
             )
@@ -430,6 +444,11 @@ def compile_scene_spec(
             }]
             if manifest_fps is None:
                 warnings.append(f"{asset_id}: FPS is not declared; the runtime default remains unresolved.")
+
+        if layout == "single_sequence" and len(sequences) != 1:
+            errors.append(
+                f"{asset_id}: single_sequence requires exactly one sequence, found {len(sequences)}."
+            )
 
         if layout == "row_groups":
             if len(sequences) != rows:
