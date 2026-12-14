@@ -433,6 +433,8 @@ jobs:
       - name: Commit imported sources, processed assets, metadata & QA reports to main
         if: always() && !cancelled()
         shell: bash
+        env:
+          FORCE_REPROCESS: ${{ inputs.force_reprocess || contains(github.event.head_commit.message, '[force-assets]') }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -451,11 +453,108 @@ jobs:
               printf '%s\n' "$conflicts"
               if printf '%s\n' "$conflicts" | grep -Fxq 'game_assets/transfer_mapping.json'; then
                 echo "transfer_mapping.json conflict requires explicit reconciliation; aborting."
-              else
-                echo "Generated-file conflicts require deterministic regeneration; aborting this attempt."
+                git rebase --abort || true
+                exit 1
               fi
+
+              generated_only=true
+              while IFS= read -r conflict; do
+                case "$conflict" in
+                  */assets_meta.json|*/QA_REPORT.md|*_QA.webp|*_FAIL.webp) ;;
+                  *) generated_only=false ;;
+                esac
+              done <<< "$conflicts"
+              if [[ "$generated_only" != "true" || -z "$conflicts" ]]; then
+                echo "Non-generated conflict requires explicit reconciliation; aborting."
+                git rebase --abort || true
+                exit 1
+              fi
+
+              echo "Only generated QA/metadata outputs conflicted; regenerating against latest main."
+              original_commit="$(git rev-parse HEAD)"
+              base_commit="$(git rev-parse HEAD^)"
+              patch_file="$(mktemp)"
+              git diff "$base_commit" "$original_commit" -- . \
+                ':(exclude,glob)**/assets_meta.json' \
+                ':(exclude,glob)**/QA_REPORT.md' \
+                ':(exclude,glob)**/*_QA.webp' \
+                ':(exclude,glob)**/*_FAIL.webp' \
+                ':(exclude,glob)**/*_OK.webp' \
+                ':(exclude,glob)**/processed_sources.json' > "$patch_file"
               git rebase --abort || true
-              exit 1
+              git fetch origin main
+              git reset --hard origin/main
+              set +e
+              git apply --3way "$patch_file"
+              apply_status=$?
+              set -e
+              unresolved="$(git diff --name-only --diff-filter=U || true)"
+              if [[ "$apply_status" -ne 0 || -n "$unresolved" ]]; then
+                echo "Non-generated changes could not be reapplied cleanly:"
+                printf '%s\n' "$unresolved"
+                rm -f "$patch_file"
+                exit 1
+              fi
+              rm -f "$patch_file"
+
+              python -m unittest discover -s tool/assets -p 'test_*.py' -v
+              set +e
+              python tool/assets/validate_pipeline_state.py --root game_assets --report build/import_report.json
+              validation_status=$?
+              set -e
+              mkdir -p build
+              printf '%s\n' "$validation_status" > build/pipeline_validation_status
+              rm -f build/asset-qa/process_result.json
+              if [[ "$validation_status" -eq 0 ]]; then
+                args=(--root game_assets --output build/plan.json)
+                selectors="$(python - <<'PY'
+              import json
+              from pathlib import Path
+              data = json.loads(Path("build/asset_selection.json").read_text(encoding="utf-8"))
+              print("\\n".join(data.get("source_selectors", [])))
+              PY
+              )"
+                if [[ -n "$selectors" ]]; then
+                  while IFS= read -r selector; do
+                    [[ -n "$selector" ]] && args+=(--only "$selector")
+                  done <<< "$selectors"
+                fi
+                if [[ "$FORCE_REPROCESS" == "true" ]]; then
+                  if [[ -z "$selectors" ]]; then
+                    echo "::error::Force reprocessing requires an explicit asset selector."
+                    plan_status=1
+                  else
+                    args+=(--force)
+                  fi
+                fi
+                if [[ -z "${plan_status:-}" ]]; then
+                  set +e
+                  python tool/assets/plan_game_assets.py "${args[@]}"
+                  plan_status=$?
+                  set -e
+                fi
+                printf '%s\n' "$plan_status" > build/plan_status.txt
+                if [[ "$plan_status" -eq 0 ]]; then
+                  set +e
+                  python tool/assets/process_game_assets.py \
+                    --root game_assets --qa-dir build/asset-qa \
+                    --result-file build/asset-qa/process_result.json \
+                    --plan build/plan.json
+                  process_status=$?
+                  set -e
+                  echo "Regenerated image process exit: $process_status"
+                fi
+              else
+                echo "Validation failed after rebase; committing diagnostics without processing."
+                echo "not-run" > build/plan_status.txt
+              fi
+              git add -A game_assets/
+              if git diff --cached --quiet; then
+                echo "No regenerated asset changes to commit."
+              else
+                git commit -m "Regenerate asset metadata after main rebase [skip ci]"
+              fi
+              continue
             fi
             if git push origin HEAD:main; then
               echo "Committed and pushed all transfer and QA outputs to main."
