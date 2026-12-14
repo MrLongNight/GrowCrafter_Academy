@@ -1,7 +1,9 @@
 import 'dart:isolate';
 
 import 'package:growcrafter_academy/core/config/time_config.dart';
+import 'package:growcrafter_academy/core/economy/job_pay_service.dart';
 import 'package:growcrafter_academy/core/events/game_event.dart';
+import 'package:growcrafter_academy/core/jobs/job_def.dart';
 import 'package:growcrafter_academy/core/sim/simulation_engine.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/core/time/sim_clock.dart';
@@ -95,6 +97,9 @@ final class CatchUpService {
     required DateTime nowUtc,
     OfflineSegmentSimulator? simulateSegment,
     SimulationEngine? engine,
+    JobDef? currentJob,
+    Duration utcOffsetAtStart = Duration.zero,
+    Duration utcOffsetAtEnd = Duration.zero,
     void Function(GameEvent event)? onEvent,
   }) async {
     if (simulateSegment == null && engine == null) {
@@ -111,6 +116,9 @@ final class CatchUpService {
             nowUtcIso: nowUtcIso,
             simulateSegment: simulateSegment,
             engineConfigJson: engine?.toJson(),
+            jobConfigJson: currentJob?.toJson(),
+            utcOffsetAtStartMicros: utcOffsetAtStart.inMicroseconds,
+            utcOffsetAtEndMicros: utcOffsetAtEnd.inMicroseconds,
           ),
           debugName: 'growcrafter-catch-up',
         );
@@ -132,6 +140,9 @@ final class CatchUpService {
       nowUtc: nowUtc,
       simulateSegment: simulateSegment,
       engine: engine,
+      currentJob: currentJob,
+      utcOffsetAtStart: utcOffsetAtStart,
+      utcOffsetAtEnd: utcOffsetAtEnd,
       yieldEverySimulationSteps: requestedDelta >= isolateThreshold
           ? fallbackYieldEverySimulationSteps
           : null,
@@ -147,6 +158,9 @@ final class CatchUpService {
     required DateTime nowUtc,
     required OfflineSegmentSimulator? simulateSegment,
     required SimulationEngine? engine,
+    required JobDef? currentJob,
+    required Duration utcOffsetAtStart,
+    required Duration utcOffsetAtEnd,
     required int? yieldEverySimulationSteps,
   }) async {
     final now = nowUtc.toUtc();
@@ -256,6 +270,19 @@ final class CatchUpService {
           events.add(const CatchUpCapped());
       }
     }
+    final settlementEnd = state.lastSeenUtc.add(realDelta);
+    if (currentJob != null && !requestedDelta.isNegative) {
+      final settlement = const JobPayService().settle(
+        state: currentState,
+        currentJob: currentJob,
+        nowUtc: settlementEnd,
+        utcOffsetAtStart: utcOffsetAtStart,
+        utcOffsetAtEnd: utcOffsetAtEnd,
+      );
+      currentState = settlement.state;
+      coinsEarned += settlement.coinsEarned;
+    }
+
     final lastSeen = requestedDelta.isNegative ? state.lastSeenUtc : now;
     final updatedState = currentState.copyWith(
       lastSeenUtc: lastSeen,
@@ -286,6 +313,9 @@ Future<Map<String, Object?>> _runCatchUpIsolate({
   required String nowUtcIso,
   required OfflineSegmentSimulator? simulateSegment,
   required Map<String, Object?>? engineConfigJson,
+  required Map<String, Object?>? jobConfigJson,
+  required int utcOffsetAtStartMicros,
+  required int utcOffsetAtEndMicros,
 }) async {
   final state = GameState.fromJson(stateJson);
   final engine = engineConfigJson == null
@@ -296,6 +326,9 @@ Future<Map<String, Object?>> _runCatchUpIsolate({
     nowUtc: DateTime.parse(nowUtcIso),
     simulateSegment: simulateSegment,
     engine: engine,
+    currentJob: jobConfigJson == null ? null : JobDef.fromJson(jobConfigJson),
+    utcOffsetAtStart: Duration(microseconds: utcOffsetAtStartMicros),
+    utcOffsetAtEnd: Duration(microseconds: utcOffsetAtEndMicros),
     yieldEverySimulationSteps: null,
   );
   return _encodeCatchUpResult(result);
