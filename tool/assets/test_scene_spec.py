@@ -156,6 +156,16 @@ class SceneSpecResolutionTests(unittest.TestCase):
         self.assertEqual(result["assets"][0]["sequences"][0]["fps"], 6)
         self.assertEqual(result["assets"][0]["sequences"][0]["playback"], "ping_pong")
 
+    def test_markdown_global_fps_and_playback_fill_missing_row_values(self):
+        manifest = self._manifest(layout="row_groups", cells_or_frames={})
+        result = compile_scene_spec(manifest, self._guide(
+            '{"asset":"fan","fps":7,"playback":"ping_pong",'
+            '"sequences":[{"row":1},{"row":2}]}'
+        ))
+        self.assertFalse(result["errors"])
+        self.assertEqual(result["assets"][0]["sequences"][0]["fps"], 7)
+        self.assertEqual(result["assets"][0]["sequences"][1]["playback"], "ping_pong")
+
     def test_markdown_sequence_trigger_fills_manifest_sequence(self):
         manifest = self._manifest(
             layout="row_groups",
