@@ -91,7 +91,7 @@ def merge_transfer_mapping_data(repository_data: dict[str, Any] | None,
                                 source_dir: str | Path | None = None) -> dict[str, Any]:
     """Merge a Drive sidecar without allowing it to rewrite repository-owned entries."""
     if repository_data is not None and not isinstance(repository_data, dict):
-        raise ValueError("Repository mapping root must be a JSON object")
+        raise ValueError("repository mapping root must be a JSON object")
     if not isinstance(drive_data, dict):
         raise ValueError("Drive mapping root must be a JSON object")
     repo = dict(repository_data) if repository_data is not None else {}
