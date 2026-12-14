@@ -15,7 +15,7 @@
 - Tent climate combines room conditions, lamp heat, ventilation, filtration, circulation and plant transpiration.
 - Minute updates are smoothed toward the target without overshoot; current tent climate is persisted in room additional fields.
 - Scenario tests cover daily cycles, lamp heat/off state, exhaust effects on temperature and humidity, sensor offsets, timer schedules, smoothing and bounds.
-- External references and their differences from the project-defined phase ranges are recorded in DECISIONS.md; the project requirements remain authoritative.
+- External references and their differences from the project-defined phase ranges are recorded in `docs/architecture/DECISIONS.md`; the project requirements remain authoritative.
 
 ## M3.3 Plant physiology
 
