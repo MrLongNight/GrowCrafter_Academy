@@ -76,6 +76,28 @@ class AudioIncrementalTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "ambiguous across scenes"):
                 _select_audio_sources(root, [first, second], ["fan"])
 
+    def test_audio_process_result_records_qa_failures_for_final_gate(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp) / "game_assets"
+            folder = root / "audio"
+            folder.mkdir(parents=True)
+            source = folder / "click_oneshot_NEW.wav"
+            source.write_bytes(b"source")
+            result_path = Path(temp) / "build" / "audio_process_result.json"
+            failed_output = folder / "click_oneshot_FAIL.ogg"
+
+            def fake_process_file(_source):
+                failed_output.write_bytes(b"fail")
+                return failed_output, {"file": failed_output.name, "status": "FAIL"}, "decode failed"
+
+            with patch("process_audio.process_file", side_effect=fake_process_file):
+                process_root(root, result_file=result_path)
+
+            result = __import__("json").loads(result_path.read_text(encoding="utf-8"))
+            self.assertEqual(len(result["failed_sources"]), 1)
+            self.assertIn("decode failed", result["failed_sources"][0]["error"])
+
     def test_audio_force_requires_explicit_selector(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp) / "game_assets"
