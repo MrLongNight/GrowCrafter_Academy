@@ -1,4 +1,4 @@
-name: Import approved CC0 game SFX
+name: "AUDIO · Import CC0 SFX"
 
 on:
   workflow_dispatch:
