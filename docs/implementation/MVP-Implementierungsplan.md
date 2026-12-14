@@ -364,7 +364,7 @@ Die reine Domain- und Logik-Entwicklung wartet nicht auf Grafiken. Die visuelle 
 **Fertig wenn:** Flow komplett spielbar, Lerntexte vorhanden.
 
 ### M8.10 Einstellungen
-**Umsetzungsstand 14.12.2026:** Sprache, Prüfungsoption und persistente Simulationsgeschwindigkeit 1×/2× sind umgesetzt. Log-/Spielstand-Export und -Import, Erinnerung, Rechtsstandanzeige, Impressum/Datenschutz und doppelbestätigtes Löschen bleiben offen.
+**Umsetzungsstand 14.12.2026:** Sprache, Prüfungsoption, persistente Simulationsgeschwindigkeit 1×/2× und zweistufig bestätigte Spielstandlöschung sind umgesetzt. Log-/Spielstand-Export und -Import, Erinnerung, Rechtsstandanzeige, Impressum/Datenschutz bleiben offen. Die Spielstandlöschung mit zweistufiger Bestätigung ist umgesetzt.
 
 **Prompt:** Sprache, Prüfung an/aus, Zeitfaktor (1x/2x), **Erinnerung** (siehe M10.1), Log-Export (Share-Sheet), Spielstand-Export/Import, Rechtsstand-Anzeige (Datum), Impressum/Datenschutz, App-Version, Löschen des Spielstands (mit Doppelbestätigung).
 **Fertig wenn:** Alle Optionen funktionieren und sind dokumentiert.

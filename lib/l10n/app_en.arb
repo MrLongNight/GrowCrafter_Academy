@@ -279,5 +279,11 @@
   "grow_room_screen_live_simulation": "Grow room · Live simulation",
   "settings_screen_time_factor_label": "Simulation speed",
   "settings_screen_time_factor_x1": "1×",
-  "settings_screen_time_factor_x2": "2×"
+  "settings_screen_time_factor_x2": "2×",
+  "settings_screen_delete_save": "Delete saved game",
+  "settings_screen_delete_save_hint": "Permanently removes the saved game and its backup.",
+  "settings_screen_delete_save_first": "Are you sure you want to delete your saved game? This cannot be undone.",
+  "settings_screen_delete_save_final_title": "Confirm permanent deletion",
+  "settings_screen_delete_save_final_body": "The backup will also be deleted. Recovery will not be possible.",
+  "settings_screen_delete_save_final_action": "Permanently delete save"
 }

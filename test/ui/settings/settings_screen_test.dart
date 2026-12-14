@@ -27,6 +27,7 @@ void main() {
           onLocaleChanged: (_) {},
           examsEnabled: examsEnabled,
           timeFactor: timeFactor,
+          onDeleteSave: () async {},
           onTimeFactorChanged: (value) {
             changedFactor = value;
             timeFactor.value = value;

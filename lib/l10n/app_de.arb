@@ -279,5 +279,11 @@
   "grow_room_screen_live_simulation": "Grow-Raum · Live-Simulation",
   "settings_screen_time_factor_label": "Simulationsgeschwindigkeit",
   "settings_screen_time_factor_x1": "1×",
-  "settings_screen_time_factor_x2": "2×"
+  "settings_screen_time_factor_x2": "2×",
+  "settings_screen_delete_save": "Spielstand löschen",
+  "settings_screen_delete_save_hint": "Entfernt den Spielstand und seine Sicherung dauerhaft.",
+  "settings_screen_delete_save_first": "Möchtest du deinen Spielstand wirklich löschen? Dieser Schritt kann nicht rückgängig gemacht werden.",
+  "settings_screen_delete_save_final_title": "Löschen endgültig bestätigen",
+  "settings_screen_delete_save_final_body": "Auch die Sicherung wird gelöscht. Es gibt keine Wiederherstellungsmöglichkeit.",
+  "settings_screen_delete_save_final_action": "Spielstand endgültig löschen"
 }
