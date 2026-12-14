@@ -626,6 +626,7 @@ jobs:
           report_path = Path("build/import_report.json")
           report = json.loads(report_path.read_text(encoding="utf-8")) if report_path.is_file() else {}
           errors = list(report.get("errors", []))
+          warnings = list(report.get("warnings", []))
           if validation_status != "0":
               errors.insert(0, f"Pipeline validation did not pass (exit status: {validation_status}).")
           if plan_status not in {"0", "not-run"}:
@@ -640,9 +641,14 @@ jobs:
                       errors.append(
                           f"Audio QA FAIL {failure.get('source', '?')}: {failure.get('error', 'unknown error')}"
                       )
-          if errors:
-              summary = ["## Asset-Import-Gate: FEHLGESCHLAGEN", ""]
-              summary.extend(f"- {error}" for error in errors)
+                  warnings.extend(audio_result.get("warnings", []))
+          if errors or warnings:
+              heading = "## Asset-Import-Gate: FEHLGESCHLAGEN" if errors else "## Asset-Import-Gate: Hinweise"
+              summary = [heading, ""]
+              if errors:
+                  summary.extend(f"- FEHLER: {error}" for error in errors)
+              if warnings:
+                  summary.extend(f"- WARNUNG: {warning}" for warning in warnings)
               summary.append("")
               summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
               if summary_path:
@@ -650,7 +656,10 @@ jobs:
                       handle.write("\n".join(summary) + "\n")
               for error in errors:
                   print(f"::error::{error}")
-              raise SystemExit(1)
+              for warning in warnings:
+                  print(f"::warning::{warning}")
+              if errors:
+                  raise SystemExit(1)
           PY
           if [[ ! -f build/asset-qa/process_result.json ]]; then
             echo "::error::Processing result is missing; the image process phase did not complete."
