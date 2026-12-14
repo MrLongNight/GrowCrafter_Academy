@@ -70,6 +70,19 @@ class DriveImportTests(unittest.TestCase):
         self.assertEqual(paths, {"same.png", "second.png", "Wohnzimmer/same.png"})
         self.assertIn(("'root' in parents and trashed = false", "root-page-2"), session.calls)
 
+    def test_recursive_listing_rejects_path_traversal_in_drive_folder_names(self):
+        pages = {
+            ("'root' in parents and trashed = false", None): {
+                "files": [{
+                    "id": "bad-folder",
+                    "name": "../outside",
+                    "mimeType": "application/vnd.google-apps.folder",
+                }]
+            }
+        }
+        with self.assertRaisesRegex(ValueError, "unsafe Drive name"):
+            list(_iter_drive_files(FakeSession(pages), "root", "test-token"))
+
     def test_download_path_collision_with_different_bytes_is_rejected(self):
         with tempfile.TemporaryDirectory() as temp:
             target = Path(temp) / "scene" / "same.png"
