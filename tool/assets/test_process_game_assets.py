@@ -543,6 +543,42 @@ class GameAssetPipelineTests(unittest.TestCase):
             self.assertFalse(result["metadata_updated"])
             self.assertFalse((root / "_state" / "processed_sources.json").exists())
 
+    def test_metadata_only_plan_accepts_already_current_matching_frame_records(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp) / "game_assets"
+            folder = root / "scenes" / "growshop" / "l2_dynamic"
+            folder.mkdir(parents=True)
+            source = folder / "fan__trans__xs_NEW.png"
+            source.write_bytes(b"source")
+            integration = {
+                "id": "fan",
+                "target_path": "game_assets/scenes/growshop/l2_dynamic/fan__trans__xs_NEW.png",
+                "layout": "single_sequence",
+                "frames_per_sequence": 1,
+                "sequences": [{"id": "fan", "row": 1, "fps": 6, "playback": "loop", "order": [1]}],
+                "integration_resolved": {
+                    "layout": "single_sequence",
+                    "sequences": [{"id": "fan", "row": 1, "fps": 6, "playback": "loop", "order": [1]}],
+                },
+            }
+            (folder.parent / "ASSET_IMPORT_INDEX.json").write_text(json.dumps({
+                "schema_version": 2, "assets": [integration]
+            }), encoding="utf-8")
+            record = {"file": "fan_trans_QA.webp", "anchor": "center"}
+            _apply_scene_integration_to_record(record, integration)
+            (folder / "assets_meta.json").write_text(json.dumps({"assets": [record]}), encoding="utf-8")
+            plan = {
+                "render": [],
+                "metadata_only": [{"source": "scenes/growshop/l2_dynamic/fan__trans__xs_NEW.png"}],
+                "errors": [],
+            }
+
+            result = process_game_assets.process_root(root, root.parent / "qa", plan=plan)
+
+            self.assertFalse(result["failed_sources"])
+            self.assertFalse(result["metadata_updated"])
+            self.assertTrue((root / "_state" / "processed_sources.json").is_file())
+
     def test_manifest_layer_must_match_source_scene_layer(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp) / "game_assets"
