@@ -479,7 +479,6 @@ jobs:
                 ':(exclude,glob)**/QA_REPORT.md' \
                 ':(exclude,glob)**/*_QA.webp' \
                 ':(exclude,glob)**/*_FAIL.webp' \
-                ':(exclude,glob)**/*_OK.webp' \
                 ':(exclude,glob)**/processed_sources.json' > "$patch_file"
               git rebase --abort || true
               git fetch origin main
