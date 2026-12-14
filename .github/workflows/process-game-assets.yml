@@ -96,25 +96,33 @@ jobs:
           RCLONE_REMOTE: ${{ vars.RCLONE_REMOTE || 'gdrive' }}
         run: |
           set -euo pipefail
-          rm -f build/sync_error.json
+          mkdir -p build
+          rm -f build/sync_error.json build/sync_drive_transfer.log
           set +e
           python tool/assets/sync_drive_transfer.py \
             --folder-id "1LCEfE12TT5wLepw6aqlqmcrJuBkD3yPb" \
             --root game_assets \
             --workdir build/drive-transfer \
-            --qa-dir build/asset-qa
+            --qa-dir build/asset-qa > build/sync_drive_transfer.log 2>&1
           sync_status=$?
           set -e
+          cat build/sync_drive_transfer.log
           if [[ "$sync_status" -ne 0 ]]; then
-            mkdir -p build
             python - "$sync_status" <<'PY'
           import json
           import sys
           from pathlib import Path
 
           status = int(sys.argv[1])
+          log_path = Path("build/sync_drive_transfer.log")
+          details = [
+              line.strip() for line in log_path.read_text(encoding="utf-8", errors="replace").splitlines()
+              if line.strip()
+          ] if log_path.is_file() else []
+          errors = details[-30:] or [f"Drive transfer sync exited with status {status}."]
           Path("build/sync_error.json").write_text(json.dumps({
-              "errors": [f"Drive transfer sync exited with status {status}."]
+              "exit_code": status,
+              "errors": errors,
           }, indent=2) + "\n", encoding="utf-8")
           PY
           fi
@@ -306,6 +314,7 @@ jobs:
             build/plan.json
             build/import_report.json
             build/sync_error.json
+            build/sync_drive_transfer.log
             build/pipeline_validation_status
             build/plan_status.txt
             build/asset_selection.json
