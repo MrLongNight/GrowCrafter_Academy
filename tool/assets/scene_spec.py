@@ -341,7 +341,7 @@ def compile_scene_spec(
             errors.append(f"{asset_id}: {exc}")
             columns, rows = 1, 1
 
-        mode = str(asset.get("mode") or "")
+        mode = str(asset.get("mode") or "").casefold()
         is_loop = mode.startswith("loop") or mode == "loop"
         frame_count = asset.get("frame_count", columns * rows)
         if not isinstance(frame_count, int) or isinstance(frame_count, bool) or frame_count != columns * rows:
@@ -374,8 +374,13 @@ def compile_scene_spec(
 
         details = asset.get("cells_or_frames")
         details = details if isinstance(details, dict) else {}
-        manifest_fps = details.get("fps", asset.get("fps"))
-        manifest_playback = details.get("playback", asset.get("playback"))
+        # Explicit nulls mean missing values and must not mask top-level fallbacks.
+        manifest_fps = details.get("fps")
+        if manifest_fps is None:
+            manifest_fps = asset.get("fps")
+        manifest_playback = details.get("playback")
+        if manifest_playback is None:
+            manifest_playback = asset.get("playback")
         markdown_fps = directive.get("fps") if directive else None
         markdown_playback = directive.get("playback") if directive else None
         resolved_fps = manifest_fps if manifest_fps is not None else markdown_fps
