@@ -4,11 +4,13 @@ import 'dart:isolate';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/core/events/game_event.dart';
+import 'package:growcrafter_academy/core/jobs/job_def.dart';
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/sim/genetics/strain_catalog.dart';
 import 'package:growcrafter_academy/core/sim/plant_state.dart';
 import 'package:growcrafter_academy/core/sim/simulation_engine.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
+import 'package:growcrafter_academy/core/state/game_state_models.dart';
 import 'package:growcrafter_academy/core/time/catch_up_service.dart';
 import 'package:growcrafter_academy/core/time/sim_clock.dart';
 import 'package:growcrafter_academy/core/time/time_controller.dart';
@@ -74,6 +76,67 @@ void main() {
       expect(result.remainingAccumulator, liveClock.accumulator);
     },
   );
+
+  test('offline catch-up credits completed shifts to the wallet ledger', () async {
+    final job = JobDef(
+      id: 'warehouse',
+      shiftStart: const Duration(hours: 9),
+      shiftEnd: const Duration(hours: 17),
+      payPerShift: 100,
+    );
+    final from = DateTime.utc(2026, 12, 7, 17);
+    final to = DateTime.utc(2026, 12, 9, 18);
+    final json = GameState.initial(nowUtc: from, rng: SeededRng(7)).toJson()
+      ..['lastSeenUtc'] = from.toIso8601String()
+      ..['player'] = <String, Object?>{
+        'appearance': <String, Object?>{},
+        'jobId': 'warehouse',
+      };
+    final state = GameState.fromJson(json);
+
+    final result = await const CatchUpService().run(
+      state: state,
+      nowUtc: to,
+      simulateSegment: advanceWithoutChanges,
+      currentJob: job,
+    );
+
+    expect(result.summary.coinsEarned, 200);
+    expect(result.state.wallet.coins, 700);
+    expect(result.state.wallet.ledger, hasLength(1));
+    expect(result.state.wallet.ledger.single.reason, WalletReason.jobPay);
+    expect(result.state.wallet.ledger.single.amount, 200);
+    expect(result.state.lastSeenUtc, to);
+  });
+
+  test('worker isolate preserves job definition and credits shift pay', () async {
+    final job = JobDef(
+      id: 'warehouse',
+      shiftStart: const Duration(hours: 9),
+      shiftEnd: const Duration(hours: 17),
+      payPerShift: 100,
+    );
+    final from = DateTime.utc(2026, 12, 8, 16);
+    final to = DateTime.utc(2026, 12, 8, 18);
+    final json = GameState.initial(nowUtc: from, rng: SeededRng(7)).toJson()
+      ..['lastSeenUtc'] = from.toIso8601String()
+      ..['player'] = <String, Object?>{
+        'appearance': <String, Object?>{},
+        'jobId': 'warehouse',
+      };
+    final state = GameState.fromJson(json);
+
+    final result = await const CatchUpService().run(
+      state: state,
+      nowUtc: to,
+      simulateSegment: advanceWithoutChanges,
+      currentJob: job,
+    );
+
+    expect(result.summary.coinsEarned, 100);
+    expect(result.state.wallet.coins, 600);
+    expect(result.state.wallet.ledger.single.reason, WalletReason.jobPay);
+  });
 
   test(
     '24-hour worker catch-up advances typed plants through SimulationEngine',
