@@ -271,9 +271,9 @@ class _ShopScreenState extends ConsumerState<ShopScreen>
     final equippedIds = <String>{
       if (game.room.tent != null) game.room.tent!,
       ...game.room.equipment.items.keys,
-    };
+    }.toList()..sort();
 
-    if (inventory.isEmpty) {
+    if (inventory.isEmpty && equippedIds.isEmpty) {
       return _ShopMessage(
         icon: Icons.inventory_2_outlined,
         message: _t(
@@ -284,53 +284,92 @@ class _ShopScreenState extends ConsumerState<ShopScreen>
       );
     }
 
-    return ListView.separated(
+    return ListView(
       key: const Key('shop-inventory'),
       padding: const EdgeInsets.all(16),
-      itemCount: inventory.length,
-      separatorBuilder: (_, _) => const SizedBox(height: 8),
-      itemBuilder: (context, index) {
-        final entry = inventory[index];
-        final item = data.catalog.itemById(entry.itemId);
-        if (item == null) {
-          return ListTile(
-            title: Text(entry.itemId),
-            subtitle: Text(
-              _t(context, 'Unbekannter Katalogeintrag', 'Unknown catalogue item'),
+      children: [
+        if (equippedIds.isNotEmpty) ...[
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Text(
+              _t(context, 'Platziert', 'Installed equipment'),
+              style: Theme.of(context).textTheme.titleMedium,
             ),
-          );
-        }
-        final installed = equippedIds.contains(item.id);
-        final canEquip = _equipableItemIds.contains(item.id) && !installed;
-        return Card(
-          child: ListTile(
-            leading: CircleAvatar(
-              child: Icon(_itemIcon(item.id)),
-            ),
-            title: Text(_itemName(context, item)),
-            subtitle: Text(
-              [
-                _t(context, 'Menge: ${entry.quantity}', 'Quantity: ${entry.quantity}'),
-                if (entry.remainingUnits != null)
-                  _t(
-                    'Restmenge: ${_formatNumber(entry.remainingUnits!)}',
-                    'Remaining: ${_formatNumber(entry.remainingUnits!)}',
-                  ),
-                if (installed) _t('Installiert', 'Installed'),
-              ].join(' · '),
-            ),
-            trailing: canEquip
-                ? FilledButton.tonal(
-                    key: Key('shop-equip-${item.id}'),
-                    onPressed: () => _equip(item, data.catalog),
-                    child: Text(_t(context, 'Platzieren', 'Place')),
-                  )
-                : installed
-                ? const Icon(Icons.check_circle_outline)
-                : null,
           ),
-        );
-      },
+          for (final itemId in equippedIds)
+            if (data.catalog.itemById(itemId) case final item?)
+              Card(
+                child: ListTile(
+                  leading: CircleAvatar(child: Icon(_itemIcon(item.id))),
+                  title: Text(_itemName(context, item)),
+                  subtitle: Text(_t(context, 'Im Grow-Raum platziert', 'Placed in the grow room')),
+                  trailing: const Icon(Icons.check_circle_outline),
+                ),
+              ),
+          const SizedBox(height: 12),
+        ],
+        if (inventory.isEmpty)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            child: Text(
+              _t(context, 'Keine weiteren Artikel im Inventar.', 'No additional items in inventory.'),
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
+          )
+        else ...[
+          Text(
+            _t(context, 'Nicht platzierte Artikel', 'Items in inventory'),
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          const SizedBox(height: 8),
+          for (final entry in inventory)
+            _inventoryEntry(data, entry, equippedIds.toSet()),
+        ],
+      ],
+    );
+  }
+
+  Widget _inventoryEntry(
+    _ShopData data,
+    InventoryEntry entry,
+    Set<String> equippedIds,
+  ) {
+    final item = data.catalog.itemById(entry.itemId);
+    if (item == null) {
+      return ListTile(
+        title: Text(entry.itemId),
+        subtitle: Text(
+          _t(context, 'Unbekannter Katalogeintrag', 'Unknown catalogue item'),
+        ),
+      );
+    }
+    final installed = equippedIds.contains(item.id);
+    final canEquip = _equipableItemIds.contains(item.id) && !installed;
+    return Card(
+      child: ListTile(
+        leading: CircleAvatar(child: Icon(_itemIcon(item.id))),
+        title: Text(_itemName(context, item)),
+        subtitle: Text(
+          [
+            _t(context, 'Menge: ${entry.quantity}', 'Quantity: ${entry.quantity}'),
+            if (entry.remainingUnits != null)
+              _t(
+                'Restmenge: ${_formatNumber(entry.remainingUnits!)}',
+                'Remaining: ${_formatNumber(entry.remainingUnits!)}',
+              ),
+            if (installed) _t('Installiert', 'Installed'),
+          ].join(' · '),
+        ),
+        trailing: canEquip
+            ? FilledButton.tonal(
+                key: Key('shop-equip-${item.id}'),
+                onPressed: () => _equip(item, data.catalog),
+                child: Text(_t(context, 'Platzieren', 'Place')),
+              )
+            : installed
+            ? const Icon(Icons.check_circle_outline)
+            : null,
+      ),
     );
   }
 
