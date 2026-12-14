@@ -58,6 +58,7 @@ class RuntimeManifestMetadataTests(unittest.TestCase):
         self.assertEqual(asset["blendMode"], "normal")
         self.assertEqual(asset["layer"], "l2_dynamic")
         self.assertEqual(asset["background"], "magenta_#FF00FE")
+        self.assertEqual(asset["anchor"], "bottom_center")
         self.assertEqual(asset["anchorSource"], "bottom_center")
         self.assertEqual(asset["approval"], "approved")
         self.assertEqual(asset["approvedAt"], self.record["approved_at"])
