@@ -1,0 +1,54 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from scene_action import resolve_scene
+
+
+class SceneActionTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.base = Path(self.temp.name)
+        self.root = self.base / "game_assets"
+        self.docs = self.base / "drive-transfer"
+        self.docs.mkdir()
+        self.scene = "stadt_strasse_02"
+        self.asset = self.root / "scenes" / self.scene / "l1_base" / "street__full__raw_NEW.png"
+        self.asset.parent.mkdir(parents=True)
+        self.asset.write_bytes(b"source-image-placeholder")
+        self.manifest_path = self.docs / f"{self.scene}_manifest.json"
+        self.summary_path = self.docs / f"{self.scene}_summary.md"
+        self.write_pair([{"repo_target_path": f"game_assets/scenes/{self.scene}/l1_base/street__full__raw_NEW.png"}])
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def write_pair(self, assets):
+        self.manifest_path.write_text(json.dumps({"scene_id": self.scene, "assets": assets}), encoding="utf-8")
+        self.summary_path.write_text("# Scene summary\nVisual context", encoding="utf-8")
+
+    def test_selects_only_assets_declared_in_exact_scene_manifest(self):
+        extra = self.root / "scenes" / self.scene / "l1_base" / "extra__full__raw_NEW.png"
+        extra.write_bytes(b"not-declared")
+        result = resolve_scene(self.root, self.scene, self.docs)
+        self.assertEqual(result["selectors"], [f"scenes/{self.scene}/l1_base/street__full__raw_NEW.png"])
+
+    def test_rejects_target_from_another_scene(self):
+        self.write_pair([{"repo_target_path": "game_assets/scenes/wohnzimmer/l1_base/chair__full__raw_NEW.png"}])
+        with self.assertRaisesRegex(ValueError, "must be a \*_NEW image inside"):
+            resolve_scene(self.root, self.scene, self.docs)
+
+    def test_rejects_missing_declared_source(self):
+        self.write_pair([{"repo_target_path": f"game_assets/scenes/{self.scene}/l1_base/missing__full__raw_NEW.png"}])
+        with self.assertRaisesRegex(ValueError, "source is missing"):
+            resolve_scene(self.root, self.scene, self.docs)
+
+    def test_requires_exact_summary_pair(self):
+        self.summary_path.unlink()
+        with self.assertRaisesRegex(ValueError, "_summary.md"):
+            resolve_scene(self.root, self.scene, self.docs)
+
+
+if __name__ == "__main__":
+    unittest.main()

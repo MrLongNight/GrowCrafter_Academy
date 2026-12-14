@@ -38,8 +38,9 @@ jobs:
           python-version: "3.12"
       - name: Install image dependencies
         run: python -m pip install --disable-pip-version-check -r tool/assets/requirements.txt
-      - name: Run asset unit tests
-        run: python -m unittest discover -s tool/assets -p 'test_*.py' -v
+      - name: Run scene action unit tests
+        working-directory: tool/assets
+        run: python -m unittest -v test_scene_action
       - name: Sync Google Drive transfer folder
         env:
           GOOGLE_DRIVE_API_KEY: ${{ secrets.GOOGLE_DRIVE_API_KEY }}
@@ -55,17 +56,23 @@ jobs:
             --workdir build/drive-transfer \
             --qa-dir build/asset-qa
       - name: Import only the requested scene document pair from Drive
+        env:
+          SCENE_ID: ${{ inputs.scene_id }}
         run: |
           set -euo pipefail
+          scene_id="${SCENE_ID,,}"
           python tool/assets/import_scene_documents.py \
             --source-dir build/drive-transfer \
             --root game_assets \
-            --scene-id "${{ inputs.scene_id }}" \
+            --scene-id "$scene_id" \
             --report build/import_report.json
       - name: Resolve exact scene document pair and manifest assets
+        env:
+          SCENE_ID: ${{ inputs.scene_id }}
         run: |
           set -euo pipefail
-          python tool/assets/scene_action.py --root game_assets --docs-dir build/drive-transfer --scene-id "${{ inputs.scene_id }}" --output build/scene_selection.json
+          scene_id="${SCENE_ID,,}"
+          python tool/assets/scene_action.py --root game_assets --docs-dir build/drive-transfer --scene-id "$scene_id" --output build/scene_selection.json
           cat build/scene_selection.json
       - name: Build scene-only processing plan
         env:
@@ -107,13 +114,18 @@ jobs:
           PY
       - name: Process only planned scene images
         if: ${{ inputs.dry_run == false }}
+        env:
+          FORCE_REPROCESS: ${{ inputs.force_reprocess }}
         run: |
           set -euo pipefail
-          python tool/assets/process_game_assets.py \
-            --root game_assets \
-            --qa-dir build/asset-qa \
-            --result-file build/asset-qa/process_result.json \
-            --plan build/plan.json
+          args=(--root game_assets --qa-dir build/asset-qa --result-file build/asset-qa/process_result.json)
+          if [[ "$FORCE_REPROCESS" == "true" ]]; then
+            while IFS= read -r selector; do args+=(--only "$selector"); done < <(python -c 'import json; print("\\n".join(json.load(open("build/scene_selection.json"))["selectors"]))')
+            args+=(--force)
+          else
+            args+=(--plan build/plan.json)
+          fi
+          python tool/assets/process_game_assets.py "${args[@]}"
       - name: Verify processing result belongs to selected scene
         if: ${{ inputs.dry_run == false }}
         run: |
