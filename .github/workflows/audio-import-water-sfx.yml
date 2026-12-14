@@ -1,4 +1,4 @@
-name: Fetch CC0 water SFX candidates
+name: "AUDIO · Import Water SFX"
 
 on:
   workflow_dispatch:
