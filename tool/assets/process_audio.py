@@ -249,7 +249,7 @@ def _write_audio_ledger(root, ledger):
     temporary.replace(path)
 
 
-def process_root(root="game_assets", force=False, only=None):
+def process_root(root="game_assets", force=False, only=None, result_file=None):
     root = Path(root).resolve()
     if not root.is_dir():
         raise FileNotFoundError(f"Audio root not found: {root}")
@@ -258,6 +258,8 @@ def process_root(root="game_assets", force=False, only=None):
     ledger = _load_audio_ledger(root)
     processed = 0
     ledger_changed = False
+    skipped = 0
+    failed_sources = []
     all_sources = sorted(
         p for p in root.rglob("*")
         if p.is_file() and p.suffix.lower() in EXTS and p.stem.endswith("_NEW")
@@ -281,9 +283,11 @@ def process_root(root="game_assets", force=False, only=None):
             try:
                 info = parse_audio_source_name(source)
             except ValueError as exc:
+                failed_sources.append({"source": source.relative_to(root).as_posix(), "error": str(exc)})
                 report.append(f"- FAIL {source.name}: {exc}")
                 continue
             if not _audio_needs_processing(source, root, info, ledger, force=force):
+                skipped += 1
                 report.append(f"- SKIP {source.name}: source hash, processor and output are unchanged")
                 continue
 
@@ -316,6 +320,12 @@ def process_root(root="game_assets", force=False, only=None):
             meta["audio"].append(record)
             metadata_changed = True
             processed += 1
+            if error:
+                failed_sources.append({
+                    "source": source.relative_to(root).as_posix(),
+                    "output": output.relative_to(root).as_posix(),
+                    "error": str(error),
+                })
             report.append(f"- {'FAIL' if error else 'QA'} {source.name}: {error or record['file']}")
 
             relative_source = source.relative_to(root).as_posix()
