@@ -308,9 +308,10 @@ class GameAssetPipelineTests(unittest.TestCase):
             "Import and validate per-scene JSON + Markdown document pairs",
             "Validate repository asset pipeline state",
             "Build incremental image processing plan",
+            "Upload planned workspace for processing and publish",
             "Process images from the incremental plan",
             "Process audio (OGG Vorbis 44.1 kHz, Trim/Normalize & Pre-QA)",
-            "Upload QA contact sheets, reports & transfer log artifact",
+            "Upload processed workspace for publish",
             "Commit imported sources, processed assets, metadata & QA reports to main",
         ]
         positions = [workflow.index(f"- name: {name}") for name in ordered_steps]
