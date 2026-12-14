@@ -191,7 +191,7 @@ def _seed_legacy_audio_ledger_entry(source, root, info, meta, ledger):
             "params_hash": _audio_params_hash(info, source),
             "outputs": [output.relative_to(root).as_posix()],
             "output_sha256": output_digest,
-            "processed_at": record.get("processed_at") or "legacy-baseline",
+            "processed_at": dt.datetime.now(dt.timezone.utc).isoformat(),
             "status": status,
             "legacy_baseline": True,
         }
