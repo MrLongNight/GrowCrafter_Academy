@@ -44,6 +44,7 @@ void main() {
         'Wenn deaktiviert, wird ein Kursteil erst abgeschlossen, wenn alle Basisabschnitte geöffnet und als verstanden markiert sind. Bereits freigeschaltete Kategorien bleiben erhalten.';
     expect(find.text(hint), findsOneWidget);
     await tester.ensureVisible(find.byKey(const Key('settings-exams-enabled')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('settings-exams-enabled')));
     await tester.pump();
 

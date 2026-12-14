@@ -375,6 +375,7 @@ class _AcademyNavEntry extends StatelessWidget {
             key: entryKey,
             onTap: onTap,
             autofocus: selected,
+            canRequestFocus: enabled || selected,
             borderRadius: BorderRadius.circular(14),
             child: SizedBox(
               width: compactBottom
