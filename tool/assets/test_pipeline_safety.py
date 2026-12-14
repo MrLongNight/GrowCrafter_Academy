@@ -294,6 +294,8 @@ abort "workflow step order is invalid" unless positions == positions.sort
 gate = steps.find { |step| step["name"] == required.last }
 abort "post-publish gate must run with always()" unless gate.fetch("if").include?("always()")
 abort "unsafe rebase strategy remains" if steps.any? { |step| step["run"].to_s.include?("-X theirs") }
+publish_commit = steps.find { |step| step["name"] == "Commit imported sources, processed assets, metadata & QA reports to main" }
+abort "generated-file rebase recovery must reapply source changes and replan" unless publish_commit.fetch("run").include?("git apply --3way") && publish_commit.fetch("run").include?("plan_game_assets.py")
 queue_step = steps.find { |step| step["name"] == "Download optional import_queue.json image sources" }
 abort "queue downloads must reject unscoped force" unless queue_step.fetch("run").include?("Force reprocessing requires an explicit asset selector")
 process_step = steps.find { |step| step["name"] == "Process images from the incremental plan" }
