@@ -6,7 +6,7 @@ import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/core/state/game_state_models.dart';
 
 void main() {
-  final start = DateTime.utc(2026, 12, 7, 8);
+  final start = DateTime.utc(2026, 12, 7, 17);
   final job = JobDef(
     id: 'warehouse',
     shiftStart: const Duration(hours: 9),
