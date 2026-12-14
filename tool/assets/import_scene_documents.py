@@ -327,7 +327,13 @@ def import_scene_documents(
             key = _record_key(record)
             if key in records:
                 raise ValueError(f"{index_path}: duplicate normalized target stem {key}")
-            records[key] = dict(record)
+            normalized_record = dict(record)
+            if not isinstance(normalized_record.get("target_path"), str):
+                for alias in ("target", "repo_target_path", "repo_path"):
+                    if isinstance(normalized_record.get(alias), str):
+                        normalized_record["target_path"] = normalized_record[alias]
+                        break
+            records[key] = normalized_record
             order.append(key)
 
         for record in item["compiled"]["assets"]:
