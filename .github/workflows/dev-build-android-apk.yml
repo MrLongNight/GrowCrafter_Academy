@@ -1,4 +1,4 @@
-name: Android APK Build
+name: "DEV · Android APK Build"
 
 on:
   push:
@@ -10,7 +10,7 @@ on:
       - 'android/**'
       - 'pubspec.yaml'
       - 'pubspec.lock'
-      - '.github/workflows/build.yml'
+      - '.github/workflows/dev-build-android-apk.yml'
   workflow_dispatch:
 
 permissions:
