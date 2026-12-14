@@ -1,9 +1,12 @@
 """Regression tests for recursive Drive ingestion and hash-first source resolution."""
 import tempfile
 import unittest
+from types import SimpleNamespace
+from unittest.mock import Mock, patch
 from pathlib import Path
 
 from sync_drive_transfer import (
+    _gdown,
     _iter_drive_files,
     _write_download_file,
     resolve_transfer_target,
@@ -33,6 +36,15 @@ class FakeSession:
 
 
 class DriveImportTests(unittest.TestCase):
+    def test_gdown_uses_supported_download_folder_arguments(self):
+        downloader = Mock(return_value=["manifest.json", "summary.md"])
+        fake_gdown = SimpleNamespace(download_folder=downloader)
+        with tempfile.TemporaryDirectory() as temp, patch.dict("sys.modules", {"gdown": fake_gdown}):
+            count = _gdown("public-folder-id", Path(temp))
+        self.assertEqual(count, 2)
+        self.assertEqual(downloader.call_args.kwargs["use_cookies"], False)
+        self.assertNotIn("retries", downloader.call_args.kwargs)
+
     def test_hash_match_precedes_same_filename_fallback(self):
         with tempfile.TemporaryDirectory() as temp:
             source = Path(temp) / "same.png"
