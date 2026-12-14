@@ -452,6 +452,7 @@ def _gdown(folder_id: str, dest: Path) -> int:
         output=str(dest),
         quiet=False,
         use_cookies=False,
+        retries=3,
     )
     return len(result or [])
 

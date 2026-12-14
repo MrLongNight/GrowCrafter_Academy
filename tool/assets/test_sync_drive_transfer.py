@@ -43,7 +43,7 @@ class DriveImportTests(unittest.TestCase):
             count = _gdown("public-folder-id", Path(temp))
         self.assertEqual(count, 2)
         self.assertEqual(downloader.call_args.kwargs["use_cookies"], False)
-        self.assertNotIn("retries", downloader.call_args.kwargs)
+        self.assertEqual(downloader.call_args.kwargs["retries"], 3)
 
     def test_hash_match_precedes_same_filename_fallback(self):
         with tempfile.TemporaryDirectory() as temp:
