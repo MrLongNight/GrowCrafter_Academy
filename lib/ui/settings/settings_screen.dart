@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart' show ValueListenable;
+import 'package:growcrafter_academy/core/legal/cang_rules.dart';
 import 'package:growcrafter_academy/core/time/time_controller.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
@@ -128,6 +129,37 @@ class SettingsScreen extends StatelessWidget {
                           onChanged: (next) {
                             if (next != null) onTimeFactorChanged(next);
                           },
+                        ),
+                      ),
+                    ),
+                    const Divider(),
+                    ListTile(
+                      key: const Key('settings-legal-status'),
+                      title: Text(localizations.settings_screen_legal_status),
+                      subtitle: Text(legalStatusDate),
+                      onTap: () => showDialog<void>(
+                        context: context,
+                        builder: (dialogContext) => AlertDialog(
+                          title: Text(localizations.settings_screen_legal_status),
+                          content: SingleChildScrollView(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(localizations.settings_screen_legal_status_reviewed_on(legalStatusDate)),
+                                const SizedBox(height: 12),
+                                Text(localizations.settings_screen_legal_status_disclaimer),
+                                const SizedBox(height: 12),
+                                const SelectableText('https://www.gesetze-im-internet.de/kcang/'),
+                              ],
+                            ),
+                          ),
+                          actions: [
+                            TextButton(
+                              onPressed: () => Navigator.pop(dialogContext),
+                              child: Text(localizations.menu_cancel),
+                            ),
+                          ],
                         ),
                       ),
                     ),
