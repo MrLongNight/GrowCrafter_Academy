@@ -6,7 +6,7 @@ from pathlib import Path
 
 from sync_drive_transfer import merge_transfer_mapping_data, _manifest
 from process_game_assets import evaluate_qa_gate, process_root, _write_process_summary
-from asset_selection import resolve_asset_selection
+from asset_selection import resolve_asset_selection, select_queue_entries
 from validate_pipeline_state import validate_pipeline_state, main as validate_main
 
 
@@ -134,6 +134,16 @@ class MappingMergeTests(unittest.TestCase):
         }]}
         with self.assertRaisesRegex(ValueError, "sequence_layout"):
             merge_transfer_mapping_data(repo, drive)
+
+
+class QueueSelectorTests(unittest.TestCase):
+    def test_bare_queue_asset_name_is_rejected_when_present_in_multiple_scenes(self):
+        queue = {"items": [
+            {"id": "fan-growshop", "target_path": "game_assets/scenes/growshop/l2_dynamic/fan__loop4x1__m_NEW.png"},
+            {"id": "fan-wohnzimmer", "target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/fan__loop4x1__m_NEW.png"},
+        ]}
+        with self.assertRaisesRegex(ValueError, "ambiguous across scenes"):
+            select_queue_entries(queue, ["fan"])
 
 
 class PipelineStateTests(unittest.TestCase):
