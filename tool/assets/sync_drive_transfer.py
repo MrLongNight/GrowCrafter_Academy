@@ -304,9 +304,16 @@ def _iter_drive_files(session: Any, folder_id: str, token: str | None, api_key: 
                 file_id, name = item.get("id"), item.get("name")
                 if not file_id or not name:
                     continue
-                relative = prefix / Path(name).name
+                if (
+                    not isinstance(name, str)
+                    or name in {"", ".", ".."}
+                    or "/" in name
+                    or "\\" in name
+                ):
+                    raise ValueError(f"unsafe Drive name in folder {current_id}: {name!r}")
+                relative = prefix / name
                 if item.get("mimeType") == "application/vnd.google-apps.folder":
-                    pending.append((file_id, prefix / name))
+                    pending.append((file_id, relative))
                 else:
                     yield file_id, relative
             page_token = listing.get("nextPageToken")
@@ -410,8 +417,12 @@ def _drive_api(folder_id: str, dest: Path, api_key: str | None, service_json: st
             timeout=180,
         )
         response.raise_for_status()
-        if _write_download_file(target, response.content):
-            count += 1
+        try:
+            target.resolve().relative_to(dest.resolve())
+        except ValueError as exc:
+            raise ValueError(f"Drive download target escapes destination: {relative}") from exc
+        _write_download_file(target, response.content)
+        count += 1
     return count
 
 
