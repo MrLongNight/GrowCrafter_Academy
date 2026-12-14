@@ -185,6 +185,22 @@ def _valid_waiver(waiver: Any) -> bool:
     return True
 
 
+def _waiver_validation_errors(waivers: Any) -> list[str]:
+    if waivers is None:
+        return []
+    entries = waivers.get("waivers", []) if isinstance(waivers, dict) else waivers
+    if not isinstance(entries, list):
+        return ["Import waivers must be an array or an object containing a waivers array."]
+    errors = []
+    for index, waiver in enumerate(entries):
+        if not _valid_waiver(waiver):
+            errors.append(
+                f"Invalid import waiver {index}: requires non-empty asset, field, reason "
+                "and a valid ISO calendar date."
+            )
+    return errors
+
+
 def _waiver_matches(
     waivers: Any, asset: str, field: str, json_value: Any, md_value: Any
 ) -> bool:
@@ -285,7 +301,7 @@ def compile_scene_spec(
         }
 
     parsed = parse_markdown_directives(markdown, scene)
-    errors = list(parsed["errors"])
+    errors = list(parsed["errors"]) + _waiver_validation_errors(waivers)
     warnings = list(parsed["warnings"])
     conflicts: list[dict[str, Any]] = []
     raw_assets = manifest.get("assets", [])
