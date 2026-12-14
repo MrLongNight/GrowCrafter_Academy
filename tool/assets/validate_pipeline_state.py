@@ -220,15 +220,21 @@ def main() -> int:
         "manifest_targets": state["manifest_targets"],
         "mapping_targets": state["mapping_targets"],
     }
-    report["errors"] = list(dict.fromkeys(existing.get("errors", []) + state["errors"]))
-    report["warnings"] = list(dict.fromkeys(existing.get("warnings", []) + state["warnings"]))
+    previous_errors = existing.get("errors", [])
+    previous_warnings = existing.get("warnings", [])
+    if not isinstance(previous_errors, list):
+        previous_errors = [f"Invalid import report errors field: {previous_errors!r}"]
+    if not isinstance(previous_warnings, list):
+        previous_warnings = [f"Invalid import report warnings field: {previous_warnings!r}"]
+    report["errors"] = list(dict.fromkeys(previous_errors + state["errors"]))
+    report["warnings"] = list(dict.fromkeys(previous_warnings + state["warnings"]))
     report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     for warning in state["warnings"]:
         print(f"::warning::{warning}")
     for error in state["errors"]:
         print(f"::error::{error}")
     print(f"Pipeline validation: {len(report['sources'])} source(s), {len(report['warnings'])} warning(s), {len(report['errors'])} error(s)")
-    return 1 if state["errors"] else 0
+    return 1 if report["errors"] else 0
 
 
 if __name__ == "__main__":
