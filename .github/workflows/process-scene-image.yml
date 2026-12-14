@@ -12,6 +12,11 @@ on:
         required: false
         default: false
         type: boolean
+      dry_run:
+        description: "Only sync, import, select and plan; do not process images"
+        required: false
+        default: true
+        type: boolean
 
 permissions:
   contents: read
@@ -83,7 +88,25 @@ jobs:
           if p.get("errors"):
               raise SystemExit("Scene plan contains errors; refusing to process.")
           PY
+      - name: Report dry-run scene plan
+        if: ${{ inputs.dry_run }}
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          selection=json.loads(Path("build/scene_selection.json").read_text())
+          scene=selection["scene_id"]
+          plan=json.loads(Path("build/plan.json").read_text())
+          for bucket in ("render","metadata_only","skip"):
+              for item in plan.get(bucket,[]):
+                  source=item.get("source","")
+                  if not source.startswith(f"scenes/{scene}/"):
+                      raise SystemExit(f"Out-of-scene plan entry: {source}")
+          print(f"DRY RUN OK: scene={scene}; selectors={len(selection['selectors'])}; counts={plan.get('counts', {})}")
+          print("No images were processed and no QA approval or promotion was performed.")
+          PY
       - name: Process only planned scene images
+        if: ${{ inputs.dry_run == false }}
         run: |
           set -euo pipefail
           python tool/assets/process_game_assets.py \
@@ -92,6 +115,7 @@ jobs:
             --result-file build/asset-qa/process_result.json \
             --plan build/plan.json
       - name: Verify processing result belongs to selected scene
+        if: ${{ inputs.dry_run == false }}
         run: |
           python - <<'PY'
           import json
