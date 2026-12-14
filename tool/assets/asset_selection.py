@@ -92,7 +92,7 @@ def resolve_asset_selection(selectors: Iterable[str],
 
 
 def select_queue_entries(queue: dict[str, Any], selectors: list[str]) -> tuple[list[str], list[str]]:
-    """Return matching queue IDs and concrete target paths for the same selector set."""
+    """Return matching queue IDs and concrete target paths; reject ambiguous bare names."""
     items = queue.get("items", []) if isinstance(queue, dict) else []
     if not isinstance(items, list):
         raise ValueError("import_queue.json must contain an items array")
@@ -101,31 +101,54 @@ def select_queue_entries(queue: dict[str, Any], selectors: list[str]) -> tuple[l
     selected_ids: list[str] = []
     source_selectors: list[str] = []
     for selector in selectors:
-        token = selector.casefold().replace("\\", "/")
-        matched = False
-        for item in items:
-            if not isinstance(item, dict):
-                continue
+        token = selector.casefold().replace("\\", "/").strip("/")
+        token_parts = token.split("/")
+        valid_items = [item for item in items if isinstance(item, dict)]
+        exact_ids = [
+            item for item in valid_items
+            if str(item.get("id", "")).casefold() == token
+        ]
+        matched_items = exact_ids
+        if not matched_items:
+            for item in valid_items:
+                target = str(item.get("target_path", "")).replace("\\", "/")
+                target_name = Path(target).name.casefold()
+                target_stem = Path(target).stem.split("__", 1)[0].casefold()
+                target_path = target.casefold()
+                target_parts = target.casefold().split("/")
+                scene_match = (
+                    len(target_parts) > 3 and target_parts[1] == "scenes"
+                    and len(token_parts) == 2 and token_parts[0] == target_parts[2]
+                    and token_parts[1] in {target_stem, Path(target).stem.casefold()}
+                )
+                if (
+                    token in {target_path, target_name, target_stem, Path(target).stem.casefold()}
+                    or scene_match
+                ):
+                    matched_items.append(item)
+
+        if not matched_items:
+            source_selectors.append(selector)
+            continue
+
+        scenes = {
+            str(item.get("target_path", "")).replace("\\", "/").split("/")[2].casefold()
+            for item in matched_items
+            if len(str(item.get("target_path", "")).replace("\\", "/").split("/")) > 3
+            and str(item.get("target_path", "")).replace("\\", "/").split("/")[1].casefold() == "scenes"
+        }
+        if "/" not in token and len(scenes) > 1:
+            raise ValueError(
+                f"Asset selector {selector!r} is ambiguous across scenes "
+                f"({', '.join(sorted(scenes))}); use scene/asset."
+            )
+        for item in matched_items:
             item_id = str(item.get("id", ""))
             target = str(item.get("target_path", ""))
-            target_name = Path(target).name
-            target_stem = Path(target).stem.split("__", 1)[0]
-            target_parts = target.replace("\\", "/").split("/")
-            token_parts = token.split("/")
-            scene_match = (
-                len(target_parts) > 3 and target_parts[1] == "scenes"
-                and len(token_parts) == 2 and token_parts[0] == target_parts[2]
-                and token_parts[1] in {target_stem.casefold(), Path(target).stem.casefold()}
-            )
-            if token in {item_id.casefold(), target.casefold(), target_name.casefold(),
-                         target_stem.casefold()} or scene_match:
-                if item_id and item_id not in selected_ids:
-                    selected_ids.append(item_id)
-                if target and target not in source_selectors:
-                    source_selectors.append(target)
-                matched = True
-        if not matched:
-            source_selectors.append(selector)
+            if item_id and item_id not in selected_ids:
+                selected_ids.append(item_id)
+            if target and target not in source_selectors:
+                source_selectors.append(target)
     return selected_ids, source_selectors
 
 
