@@ -513,6 +513,24 @@ class GameAssetPipelineTests(unittest.TestCase):
         self.assertIsNone(_runtime_rel("audio/sfx/water_pour_oneshot_QA.ogg"))
         self.assertIsNone(_runtime_rel("audio/sfx/source.wav"))
 
+    def test_manifest_layer_must_match_source_scene_layer(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp) / "game_assets"
+            folder = root / "scenes" / "growshop" / "l2_dynamic"
+            folder.mkdir(parents=True)
+            source = folder / "fan__trans__xs_NEW.png"
+            Image.new("RGB", (40, 40), (255, 0, 254)).save(source)
+            (folder.parent / "ASSET_IMPORT_INDEX.json").write_text(json.dumps({
+                "schema_version": 2,
+                "assets": [{
+                    "target_path": "game_assets/scenes/growshop/l2_dynamic/fan__trans__xs_NEW.png",
+                    "layer": "l1_base",
+                    "integration_resolved": {"layer": "l1_base"},
+                }]
+            }), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "layer.*does not match"):
+                process_file(source, root, root.parent / "qa")
+
     def test_scene_index_layout_is_authoritative_over_legacy_mapping(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp) / "game_assets"
