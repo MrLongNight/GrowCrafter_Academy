@@ -36,7 +36,7 @@ class SceneActionTests(unittest.TestCase):
 
     def test_rejects_target_from_another_scene(self):
         self.write_pair([{"repo_target_path": "game_assets/scenes/wohnzimmer/l1_base/chair__full__raw_NEW.png"}])
-        with self.assertRaisesRegex(ValueError, "must be a \*_NEW image inside"):
+        with self.assertRaisesRegex(ValueError, r"must be a \*_NEW image inside"):
             resolve_scene(self.root, self.scene, self.docs)
 
     def test_rejects_missing_declared_source(self):

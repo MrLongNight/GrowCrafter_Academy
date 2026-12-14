@@ -60,7 +60,7 @@ def resolve_scene(root: str | Path, scene_id: str, docs_dir: str | Path | None =
         if (len(relative.parts) != 5 or relative.parts[:3] != ("game_assets", "scenes", scene)
                 or relative.suffix.lower() not in IMAGE_EXTENSIONS or not relative.stem.endswith("_NEW")):
             raise ValueError(f"Asset target must be a *_NEW image inside game_assets/scenes/{scene}/<layer>/: {target}")
-        source = (root_path / Path(*relative.parts[2:])).resolve()
+        source = (root_path / Path(*relative.parts[1:])).resolve()
         if not source.is_relative_to(root_path):
             raise ValueError(f"Asset target escapes root: {target}")
         if not source.is_file():
