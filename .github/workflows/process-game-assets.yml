@@ -504,6 +504,7 @@ jobs:
               mkdir -p build
               printf '%s\n' "$validation_status" > build/pipeline_validation_status
               rm -f build/asset-qa/process_result.json
+              unset plan_status process_status
               if [[ "$validation_status" -eq 0 ]]; then
                 args=(--root game_assets --output build/plan.json)
                 selectors="$(python - <<'PY'
