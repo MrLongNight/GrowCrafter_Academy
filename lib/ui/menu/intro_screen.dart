@@ -12,13 +12,15 @@ class IntroScreen extends StatefulWidget {
 }
 
 class _IntroScreenState extends State<IntroScreen>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   late final AnimationController _controller;
   bool _completed = false;
+  bool _appActive = true;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _controller =
         AnimationController(
           vsync: this,
@@ -33,8 +35,25 @@ class _IntroScreenState extends State<IntroScreen>
     super.didChangeDependencies();
     if (MediaQuery.of(context).disableAnimations) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _complete());
-    } else if (!_completed && !_controller.isAnimating) {
+    } else if (_appActive && !_completed && !_controller.isAnimating) {
       _controller.forward();
+    }
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    switch (state) {
+      case AppLifecycleState.resumed:
+        _appActive = true;
+        if (!_completed && !MediaQuery.of(context).disableAnimations) {
+          _controller.forward();
+        }
+      case AppLifecycleState.inactive:
+      case AppLifecycleState.paused:
+      case AppLifecycleState.hidden:
+      case AppLifecycleState.detached:
+        _appActive = false;
+        _controller.stop(canceled: false);
     }
   }
 
@@ -46,6 +65,7 @@ class _IntroScreenState extends State<IntroScreen>
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _controller.dispose();
     super.dispose();
   }
