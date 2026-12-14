@@ -130,26 +130,24 @@ void main() {
       onOpenSettings: () {},
     );
 
-    final homeContext = tester.element(
-      find.descendant(
-        of: find.byKey(const Key('academy-nav-home')),
-        matching: find.byIcon(Icons.home_outlined),
-      ),
-    );
-    Focus.of(homeContext).requestFocus();
+    FocusNode navigationFocusNode(String label) {
+      return tester
+          .widgetList<Focus>(find.byType(Focus))
+          .map((focus) => focus.focusNode)
+          .whereType<FocusNode>()
+          .firstWhere((node) => node.debugLabel == label);
+    }
+
+    final homeFocusNode = navigationFocusNode('academy-nav-home');
+    homeFocusNode.requestFocus();
     await tester.pump();
-    expect(Focus.of(homeContext).hasPrimaryFocus, isTrue);
+    expect(homeFocusNode.hasPrimaryFocus, isTrue);
 
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
     await tester.pump();
 
-    final menuContext = tester.element(
-      find.descendant(
-        of: find.byKey(const Key('academy-nav-menu')),
-        matching: find.byIcon(Icons.menu_rounded),
-      ),
-    );
-    expect(Focus.of(menuContext).hasFocus, isTrue);
+    final menuFocusNode = navigationFocusNode('academy-nav-menu');
+    expect(menuFocusNode.hasPrimaryFocus, isTrue);
   });
 
   testWidgets(
