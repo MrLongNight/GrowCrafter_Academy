@@ -31,6 +31,7 @@ void main() {
     required VoidCallback onReturnToMenu,
     required VoidCallback onOpenGame,
     required VoidCallback onOpenSettings,
+    VoidCallback? onOpenShop,
   }) async {
     await tester.pumpWidget(
       ProviderScope(
@@ -46,6 +47,7 @@ void main() {
             onReturnToMenu: onReturnToMenu,
             onOpenGame: onOpenGame,
             onOpenSettings: onOpenSettings,
+            onOpenShop: onOpenShop,
           ),
         ),
       ),
@@ -113,6 +115,29 @@ void main() {
     await tester.tap(find.byKey(const Key('academy-open-grow-room')));
     await tester.pump();
     expect(openedGame, isTrue);
+  });
+
+
+  testWidgets('shop navigation opens the real shop destination', (
+    tester,
+  ) async {
+    var openedShop = false;
+    await pumpShell(
+      tester,
+      onReturnToMenu: () {},
+      onOpenGame: () {},
+      onOpenSettings: () {},
+      onOpenShop: () => openedShop = true,
+    );
+
+    final shopEntry = tester.widget<InkWell>(
+      find.byKey(const Key('academy-nav-shop')),
+    );
+    expect(shopEntry.onTap, isNotNull);
+    await tester.tap(find.byKey(const Key('academy-nav-shop')));
+    await tester.pump();
+    expect(openedShop, isTrue);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('arrow keys move focus through available navigation entries', (
