@@ -73,6 +73,9 @@ def _runtime_metadata(record: dict[str, Any] | None) -> dict[str, Any]:
     anchor_source = record.get("anchor_source")
     if anchor_source is None:
         anchor_source = resolved.get("anchor_source")
+    anchor_applied = record.get("anchor_applied")
+    if anchor_applied is None:
+        anchor_applied = record.get("anchor")
     blend_mode = record.get("blend_mode")
     if blend_mode is None:
         blend_mode = resolved.get("blend_mode")
@@ -94,9 +97,9 @@ def _runtime_metadata(record: dict[str, Any] | None) -> dict[str, Any]:
     values = {
         "integrationResolved": record.get("integration_resolved"),
         "sequence": record.get("sequence"),
-        "anchor": record.get("anchor_applied", record.get("anchor")),
+        "anchor": anchor_applied,
         "anchorSource": anchor_source,
-        "anchorApplied": record.get("anchor_applied", record.get("anchor")),
+        "anchorApplied": anchor_applied,
         "blendMode": blend_mode,
         "layer": layer,
         "fps": fps,
