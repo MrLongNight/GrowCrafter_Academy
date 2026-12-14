@@ -1,4 +1,4 @@
-name: Fetch additional CC0 audio sources
+name: "AUDIO · Collect Review Candidates"
 
 on:
   workflow_dispatch:
