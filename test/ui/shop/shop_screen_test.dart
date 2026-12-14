@@ -8,26 +8,26 @@ import 'package:growcrafter_academy/ui/shop/shop_screen.dart';
 import 'package:growcrafter_academy/ui/theme/academy_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
-class _TestGameSession extends GameSession {
-  @override
-  GameState? build() => GameState.initial(
-    nowUtc: DateTime.utc(2026, 1, 1),
-    rng: SeededRng(1),
-  ).copyWith(
-    unlocks: GameState.initial(
-      nowUtc: DateTime.utc(2026, 1, 1),
-      rng: SeededRng(1),
-    ).unlocks.copyWith(categories: ['climate_tent']),
-  );
-}
-
 void main() {
   Future<void> pumpShop(WidgetTester tester) async {
+    final initialState = GameState.initial(
+      nowUtc: DateTime.utc(2026, 1, 1),
+      rng: SeededRng(1),
+    );
+    final container = ProviderContainer(
+      overrides: [gameSessionProvider.overrideWith(GameSession.new)],
+    );
+    addTearDown(container.dispose);
+    container.read(gameSessionProvider.notifier).currentState = initialState
+        .copyWith(
+          unlocks: initialState.unlocks.copyWith(
+            categories: ['climate_tent'],
+          ),
+        );
+
     await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          gameSessionProvider.overrideWith(_TestGameSession.new),
-        ],
+      UncontrolledProviderScope(
+        container: container,
         child: MaterialApp(
           locale: const Locale('de'),
           theme: AcademyTheme.light(),
