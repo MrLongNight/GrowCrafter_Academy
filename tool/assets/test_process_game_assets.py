@@ -541,6 +541,7 @@ class GameAssetPipelineTests(unittest.TestCase):
 
             self.assertTrue(result["failed_sources"])
             self.assertFalse(result["metadata_updated"])
+            self.assertFalse((root / "_state" / "processed_sources.json").exists())
 
     def test_manifest_layer_must_match_source_scene_layer(self):
         with tempfile.TemporaryDirectory() as temp:
