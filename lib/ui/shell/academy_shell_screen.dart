@@ -39,14 +39,6 @@ class AcademyShellScreen extends ConsumerWidget {
                 const DirectionalFocusIntent(TraversalDirection.left),
             const SingleActivator(LogicalKeyboardKey.arrowRight):
                 const DirectionalFocusIntent(TraversalDirection.right),
-            const SingleActivator(LogicalKeyboardKey.gameButtonDpadUp):
-                const DirectionalFocusIntent(TraversalDirection.up),
-            const SingleActivator(LogicalKeyboardKey.gameButtonDpadDown):
-                const DirectionalFocusIntent(TraversalDirection.down),
-            const SingleActivator(LogicalKeyboardKey.gameButtonDpadLeft):
-                const DirectionalFocusIntent(TraversalDirection.left),
-            const SingleActivator(LogicalKeyboardKey.gameButtonDpadRight):
-                const DirectionalFocusIntent(TraversalDirection.right),
           },
           child: SafeArea(
             child: LayoutBuilder(
