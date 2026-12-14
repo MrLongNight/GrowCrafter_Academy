@@ -513,6 +513,35 @@ class GameAssetPipelineTests(unittest.TestCase):
         self.assertIsNone(_runtime_rel("audio/sfx/water_pour_oneshot_QA.ogg"))
         self.assertIsNone(_runtime_rel("audio/sfx/source.wav"))
 
+    def test_metadata_only_plan_fails_if_no_existing_frame_record_matches(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp) / "game_assets"
+            folder = root / "scenes" / "growshop" / "l2_dynamic"
+            folder.mkdir(parents=True)
+            source = folder / "fan__trans__xs_NEW.png"
+            source.write_bytes(b"source")
+            (folder.parent / "ASSET_IMPORT_INDEX.json").write_text(json.dumps({
+                "schema_version": 2,
+                "assets": [{
+                    "target_path": "game_assets/scenes/growshop/l2_dynamic/fan__trans__xs_NEW.png",
+                    "layout": "single_sequence",
+                    "integration_resolved": {"layout": "single_sequence"},
+                }]
+            }), encoding="utf-8")
+            (folder / "assets_meta.json").write_text(json.dumps({
+                "assets": [{"file": "unrelated_trans_QA.webp"}]
+            }), encoding="utf-8")
+            plan = {
+                "render": [],
+                "metadata_only": [{"source": "scenes/growshop/l2_dynamic/fan__trans__xs_NEW.png"}],
+                "errors": [],
+            }
+
+            result = process_game_assets.process_root(root, root.parent / "qa", plan=plan)
+
+            self.assertTrue(result["failed_sources"])
+            self.assertFalse(result["metadata_updated"])
+
     def test_manifest_layer_must_match_source_scene_layer(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp) / "game_assets"
