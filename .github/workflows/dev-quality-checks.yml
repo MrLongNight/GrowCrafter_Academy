@@ -1,0 +1,126 @@
+name: Flutter Quality Checks
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'lib/**'
+      - 'test/**'
+      - 'tool/**'
+      - 'assets/content/**'
+      - 'pubspec.yaml'
+      - 'pubspec.lock'
+      - 'analysis_options.yaml'
+      - '.github/workflows/unit-tests.yml'
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Only the newest quality run for a ref is useful; superseded runs stop immediately.
+concurrency:
+  group: flutter-quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Format, Analyze, Test and Guardrails
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Show Flutter version
+        run: flutter --version
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Verify dependency lockfile
+        run: git diff --exit-code -- pubspec.lock
+
+      - name: Generate localizations
+        run: flutter gen-l10n
+
+      - name: Verify Dart formatting
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
+            mapfile -t dart_files < <(git ls-files '*.dart')
+          else
+            base="$BASE_SHA"
+            if [[ -z "$base" || "$base" =~ ^0+$ ]]; then
+              base="$(git rev-list --max-parents=0 HEAD)"
+            fi
+            mapfile -t dart_files < <(git diff --name-only "$base"...HEAD -- '*.dart')
+          fi
+
+          if (( ${#dart_files[@]} == 0 )); then
+            echo "No changed Dart files; formatting check skipped."
+            exit 0
+          fi
+
+          printf 'Checking %s changed Dart file(s).\\n' "${#dart_files[@]}"
+          dart format --output=none --set-exit-if-changed "${dart_files[@]}"
+
+      - name: Show Dart formatting diff on failure
+        if: failure()
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
+            mapfile -t dart_files < <(git ls-files '*.dart')
+          else
+            base="$BASE_SHA"
+            if [[ -z "$base" || "$base" =~ ^0+$ ]]; then
+              base="$(git rev-list --max-parents=0 HEAD)"
+            fi
+            mapfile -t dart_files < <(git diff --name-only "$base"...HEAD -- '*.dart')
+          fi
+
+          for file in "${dart_files[@]}"; do
+            diff -u "$file" <(dart format --output=show "$file") || true
+          done
+
+      - name: Analyze Flutter project
+        run: flutter analyze --no-fatal-infos
+
+      - name: Run unit and widget tests with coverage
+        run: flutter test --coverage --reporter expanded
+
+      - name: Set up Python for coverage and asset tooling
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Test Core coverage gate
+        run: python -m unittest discover -s tool -p 'test_coverage_gate.py' -v
+
+      - name: Enforce per-file and aggregate Core coverage
+        run: python tool/check_coverage.py
+
+      - name: Install asset test dependency
+        run: python -m pip install --disable-pip-version-check Pillow numpy scipy
+
+      - name: Test asset import and alpha preservation
+        run: python -m unittest discover -s tool/assets -p 'test_*.py' -v
+
+      - name: Run project guardrails
+        run: dart run tool/check.dart
