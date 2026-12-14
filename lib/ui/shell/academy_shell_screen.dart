@@ -265,7 +265,6 @@ return Container(
           ),
         ),
       ),
-    ),
   );
   }
 }
@@ -347,7 +346,6 @@ class _AcademyBottomNavigation extends StatelessWidget {
           ),
         ),
       ),
-    ),
   );
   }
 }
