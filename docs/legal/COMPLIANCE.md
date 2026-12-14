@@ -4,7 +4,7 @@ Stand der Recherche: 10.12.2026. **Keine Rechtsberatung.** Vor dem Store-Release
 
 ## 1. Rechtsstand KCanG (virtuelles Deutschland)
 
-Status: Das KCanG wurde zuletzt durch das Gesetz vom 22.10.2026 (BGBl. 2026 I Nr. 318) geändert. Die Besitzgrenzen aus § 3 (25 g außerhalb/50 g am Wohnsitz) und die Drei-Pflanzen-Grenze aus § 9 blieben unverändert; angepasst wurden insbesondere die Bußgeld- und Strafschwellen in §§ 34 und 36. → Regeln nach `lib/core/legal/cang_rules.dart` zentral halten, mit Datum „Stand“. Monatlicher Check, Eintrag in `docs/legal_status.md`.
+Status: Das KCanG wurde zuletzt durch das Gesetz vom 22.10.2026 (BGBl. 2026 I Nr. 318) geändert. Die Besitzgrenzen aus § 3 (25 g außerhalb/50 g am Wohnsitz) und die Drei-Pflanzen-Grenze aus § 9 blieben unverändert; angepasst wurden insbesondere die Bußgeld- und Strafschwellen in §§ 34 und 36. → Regeln nach `lib/core/legal/cang_rules.dart` zentral halten, mit Datum „Stand“. Monatlicher Check, Eintrag in `docs/legal/legal_status.md`.
 
 | Regel | Inhalt (für das Spiel) |
 |---|---|
