@@ -432,7 +432,8 @@ jobs:
 
       - name: Download processed workspace when processing ran
         id: download_processed
-        if: needs.process.outputs.processed == 'true'
+        if: always() && needs.process.result != 'skipped'
+        continue-on-error: true
         uses: actions/download-artifact@v4
         with:
           name: growcrafter-asset-processed
