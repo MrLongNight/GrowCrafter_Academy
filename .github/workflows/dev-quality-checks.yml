@@ -75,7 +75,7 @@ jobs:
             exit 0
           fi
 
-          printf 'Checking %s changed Dart file(s).\\n' "${#dart_files[@]}"
+          printf 'Checking %s changed Dart file(s).\n' "${#dart_files[@]}"
           dart format --output=none --set-exit-if-changed "${dart_files[@]}"
 
       - name: Show Dart formatting diff on failure
