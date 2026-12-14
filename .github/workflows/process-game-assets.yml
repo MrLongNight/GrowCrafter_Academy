@@ -90,11 +90,31 @@ jobs:
           RCLONE_REMOTE: ${{ vars.RCLONE_REMOTE || 'gdrive' }}
         run: |
           set -euo pipefail
+          rm -f build/sync_error.json
+          set +e
           python tool/assets/sync_drive_transfer.py \
             --folder-id "1LCEfE12TT5wLepw6aqlqmcrJuBkD3yPb" \
             --root game_assets \
             --workdir build/drive-transfer \
             --qa-dir build/asset-qa
+          sync_status=$?
+          set -e
+          if [[ "$sync_status" -ne 0 ]]; then
+            mkdir -p build
+            python - "$sync_status" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          status = int(sys.argv[1])
+          Path("build/sync_error.json").write_text(json.dumps({
+              "errors": [f"Drive transfer sync exited with status {status}."]
+          }, indent=2) + "\n", encoding="utf-8")
+          PY
+          fi
+          echo "sync_exit_code=$sync_status" >> "$GITHUB_OUTPUT"
+          # Persist the failure report and let the post-publish gate fail the run.
+          exit 0
 
       - name: Import and validate per-scene JSON + Markdown document pairs
         id: scene_import
@@ -254,6 +274,7 @@ jobs:
             build/asset-qa/
             build/drive-transfer/
             build/import_report.json
+            build/sync_error.json
             game_assets/**/QA_REPORT.md
             game_assets/_transfer_logs/
             game_assets/_inbox_unmapped/
