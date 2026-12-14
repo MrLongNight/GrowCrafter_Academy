@@ -360,7 +360,7 @@ def process_root(root="game_assets", force=False, only=None, result_file=None):
                 "processed": processed,
                 "skipped": skipped,
                 "failed_sources": failed_sources,
-            }, indent=2, ensure_ascii=False) + "\\n",
+            }, indent=2, ensure_ascii=False) + "\n",
             encoding="utf-8",
         )
     return processed
