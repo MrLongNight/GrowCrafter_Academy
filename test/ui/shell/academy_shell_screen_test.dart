@@ -131,7 +131,10 @@ void main() {
     );
 
     final homeContext = tester.element(
-      find.byKey(const Key('academy-nav-home')),
+      find.descendant(
+        of: find.byKey(const Key('academy-nav-home')),
+        matching: find.byIcon(Icons.home_outlined),
+      ),
     );
     Focus.of(homeContext).requestFocus();
     await tester.pump();
@@ -141,7 +144,10 @@ void main() {
     await tester.pump();
 
     final menuContext = tester.element(
-      find.byKey(const Key('academy-nav-menu')),
+      find.descendant(
+        of: find.byKey(const Key('academy-nav-menu')),
+        matching: find.byIcon(Icons.menu_rounded),
+      ),
     );
     expect(Focus.of(menuContext).hasPrimaryFocus, isTrue);
   });
