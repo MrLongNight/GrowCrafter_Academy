@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
@@ -26,8 +27,29 @@ class AcademyShellScreen extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: scheme.surface,
-      body: SafeArea(
-        child: LayoutBuilder(
+      body: FocusTraversalGroup(
+        policy: ReadingOrderTraversalPolicy(),
+        child: Shortcuts(
+          shortcuts: {
+            const SingleActivator(LogicalKeyboardKey.arrowUp):
+                const DirectionalFocusIntent(TraversalDirection.up),
+            const SingleActivator(LogicalKeyboardKey.arrowDown):
+                const DirectionalFocusIntent(TraversalDirection.down),
+            const SingleActivator(LogicalKeyboardKey.arrowLeft):
+                const DirectionalFocusIntent(TraversalDirection.left),
+            const SingleActivator(LogicalKeyboardKey.arrowRight):
+                const DirectionalFocusIntent(TraversalDirection.right),
+            const SingleActivator(LogicalKeyboardKey.gameButtonDpadUp):
+                const DirectionalFocusIntent(TraversalDirection.up),
+            const SingleActivator(LogicalKeyboardKey.gameButtonDpadDown):
+                const DirectionalFocusIntent(TraversalDirection.down),
+            const SingleActivator(LogicalKeyboardKey.gameButtonDpadLeft):
+                const DirectionalFocusIntent(TraversalDirection.left),
+            const SingleActivator(LogicalKeyboardKey.gameButtonDpadRight):
+                const DirectionalFocusIntent(TraversalDirection.right),
+          },
+          child: SafeArea(
+            child: LayoutBuilder(
           builder: (context, constraints) {
             final useBottomNavigation = constraints.maxWidth < 600;
             final expandedNavigation = constraints.maxWidth >= 900;
@@ -72,6 +94,8 @@ class AcademyShellScreen extends ConsumerWidget {
               ],
             );
           },
+            ),
+          ),
         ),
       ),
     );
@@ -358,6 +382,7 @@ class _AcademyNavEntry extends StatelessWidget {
           child: InkWell(
             key: entryKey,
             onTap: onTap,
+            autofocus: selected,
             borderRadius: BorderRadius.circular(14),
             child: SizedBox(
               width: compactBottom
