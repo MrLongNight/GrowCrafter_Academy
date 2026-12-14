@@ -321,6 +321,13 @@ def import_scene_documents(
             key = _record_key(record)
             old = records.get(key, {})
             merged = {**old, **record}
+            # Normalize legacy target aliases so downstream readers can rely on
+            # target_path while retaining all original legacy fields.
+            if not isinstance(merged.get("target_path"), str):
+                for alias in ("target", "repo_target_path", "repo_path"):
+                    if isinstance(merged.get(alias), str):
+                        merged["target_path"] = merged[alias]
+                        break
             merged["batch"] = item["batch"]
             merged["first_seen"] = old.get("first_seen") or today
             merged["last_seen"] = today

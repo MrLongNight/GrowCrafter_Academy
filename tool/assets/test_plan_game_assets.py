@@ -99,7 +99,7 @@ class AssetPlanTests(unittest.TestCase):
         plan = build_plan(self.root)
         self.assertEqual(plan["render"], [])
         self.assertEqual(len(plan["metadata_only"]), 1)
-        self.assertIn("fps", plan["metadata_only"][0]["reason"])
+        self.assertEqual(plan["metadata_only"][0]["reason"], "integration_changed: runtime metadata only")
 
     def test_source_sha_change_requires_render(self):
         self._first_plan_and_write_ledger()

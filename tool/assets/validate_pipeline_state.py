@@ -243,7 +243,7 @@ def main() -> int:
         print(f"::warning::{warning}")
     for error in state["errors"]:
         print(f"::error::{error}")
-    print(f"Pipeline validation: {len(report['sources'])} source(s), {len(report['warnings'])} warning(s), {len(report['errors'])} error(s)")
+    print(f"Pipeline validation: {len(state['sources'])} source(s), {len(report['warnings'])} warning(s), {len(report['errors'])} error(s)")
     return 1 if report["errors"] else 0
 
 

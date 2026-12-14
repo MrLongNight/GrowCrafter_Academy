@@ -61,6 +61,15 @@ def _resolve_files(root: Path, files: list[str] | None, scene: str | None,
     )
     if not candidates:
         raise FileNotFoundError(f"No QA frame found for asset {asset!r}.")
+    # A grouped sequence supersedes its legacy flat preview when both are present.
+    # Return the grouped frames as one logical asset selection; multiple grouped
+    # sequences remain ambiguous and must be selected explicitly.
+    grouped = [
+        path for path in candidates
+        if re.search(r"_trans_g\\d+_f\\d+_QA$", path.stem, flags=re.IGNORECASE)
+    ]
+    if grouped:
+        candidates = grouped
     if len(candidates) > 1:
         raise ValueError(
             f"Asset selector {asset!r} is ambiguous; use --scene or --files: "
