@@ -148,7 +148,7 @@ class DependencyPinTests(unittest.TestCase):
         self.assertTrue(all("==" in line for line in lines))
         workflow = (
             Path(__file__).resolve().parents[2]
-            / ".github" / "workflows" / "process-game-assets.yml"
+            / ".github" / "workflows" / "assets-process-batch.yml"
         ).read_text(encoding="utf-8")
         self.assertGreaterEqual(workflow.count("-r tool/assets/requirements.txt"), 3)
 
@@ -282,7 +282,7 @@ class WorkflowStructureTests(unittest.TestCase):
         import subprocess
         workflow = (
             Path(__file__).resolve().parents[2]
-            / ".github" / "workflows" / "process-game-assets.yml"
+            / ".github" / "workflows" / "assets-process-batch.yml"
         )
         ruby = shutil.which("ruby")
         if ruby is None:
