@@ -347,7 +347,7 @@ class GameAssetPipelineTests(unittest.TestCase):
             draw = ImageDraw.Draw(image)
             draw.rectangle((10, 8, 69, 51), fill=(59, 42, 32))
             draw.rectangle((14, 12, 65, 47), fill=(45, 140, 50))
-            image.save(path, format="JPEG", quality=68, subsampling=2)
+            image.save(path, format="JPEG", quality=60, subsampling=2)
             with Image.open(path) as source:
                 keyed = remove_key(source)
             self.assertEqual(keyed.getpixel((0, 0))[3], 0)
@@ -623,6 +623,15 @@ class GameAssetPipelineTests(unittest.TestCase):
             self.assertEqual(ok.read_bytes(), original)
             self.assertEqual(record["approval"], "stale")
             self.assertTrue(record["supersedes_ok"])
+
+    def test_maximum_key_tolerance_does_not_make_the_entire_image_transparent(self):
+        image = Image.new("RGB", (40, 40), (255, 0, 254))
+        ImageDraw.Draw(image).rectangle((10, 10, 29, 29), fill=(20, 140, 50))
+
+        result = remove_key(image, background="magenta_#FF00FE", tolerance=64)
+
+        self.assertEqual(result.getpixel((0, 0))[3], 0)
+        self.assertEqual(result.getpixel((20, 20))[3], 255)
 
     def test_manifest_magenta_key_uses_soft_alpha_and_despills_edge(self):
         image = Image.new("RGBA", (30, 30), (255, 0, 254, 255))
