@@ -168,8 +168,12 @@ def _seed_legacy_audio_ledger_entry(source, root, info, meta, ledger):
     if relative in ledger.get("sources", {}):
         return None
     for status in ("QA", "OK"):
-        output = source.with_name(f"{info['name']}_{info['kind']}_{status}.ogg")
-        if not output.is_file():
+        outputs = (
+            source.with_name(f"{info['name']}_{info['kind']}_{status}.ogg"),
+            source.with_name(f"{info['name']}__{info['kind']}_{status}.ogg"),
+        )
+        output = next((candidate for candidate in outputs if candidate.is_file()), None)
+        if output is None:
             continue
         record = next(
             (
@@ -209,8 +213,11 @@ def _audio_needs_processing(source, root, info, ledger, force=False):
         return True
     qa = source.with_name(f"{info['name']}_{info['kind']}_QA.ogg")
     ok = source.with_name(f"{info['name']}_{info['kind']}_OK.ogg")
-    failed = source.with_name(f"{info['name']}_{info['kind']}_FAIL.ogg")
-    if failed.is_file():
+    failed_outputs = (
+        source.with_name(f"{info['name']}_{info['kind']}_FAIL.ogg"),
+        source.with_name(f"{info['name']}__{info['kind']}_FAIL.ogg"),
+    )
+    if any(path.is_file() for path in failed_outputs):
         return True
     relative = source.relative_to(root).as_posix()
     entry = ledger.get("sources", {}).get(relative) if isinstance(ledger, dict) else None
@@ -229,7 +236,11 @@ def _audio_needs_processing(source, root, info, ledger, force=False):
     candidates = [
         root / str(output)
         for output in recorded_outputs if isinstance(output, str)
-    ] + [qa, ok]
+    ] + [
+        qa, ok,
+        source.with_name(f"{info['name']}__{info['kind']}_QA.ogg"),
+        source.with_name(f"{info['name']}__{info['kind']}_OK.ogg"),
+    ]
     existing_outputs = [path for path in candidates if path.is_file()]
     if not existing_outputs:
         return True

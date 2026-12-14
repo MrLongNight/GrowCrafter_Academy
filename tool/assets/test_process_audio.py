@@ -71,8 +71,8 @@ class AudioIncrementalTests(unittest.TestCase):
     def test_audio_selector_rejects_bare_name_in_multiple_scenes(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp) / "game_assets"
-            first = root / "scenes" / "growshop" / "audio" / "fan_loop_NEW.wav"
-            second = root / "scenes" / "wohnzimmer" / "audio" / "fan_loop_NEW.wav"
+            first = root / "scenes" / "growshop" / "audio" / "fan__loop_NEW.wav"
+            second = root / "scenes" / "wohnzimmer" / "audio" / "fan__loop_NEW.wav"
             first.parent.mkdir(parents=True)
             second.parent.mkdir(parents=True)
             first.write_bytes(b"one")
