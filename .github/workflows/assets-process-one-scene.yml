@@ -186,7 +186,8 @@ jobs:
             build/scene_selection.json
             build/plan.json
             build/import_report.json
-            build/drive-transfer/
+            build/drive-transfer/**/${{ steps.resolve_scene_id.outputs.scene_id }}_manifest.json
+            build/drive-transfer/**/${{ steps.resolve_scene_id.outputs.scene_id }}_summary.md
             build/asset-qa/
             game_assets/scenes/${{ steps.resolve_scene_id.outputs.scene_id }}/
           if-no-files-found: warn
