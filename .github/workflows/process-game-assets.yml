@@ -76,6 +76,7 @@ jobs:
           ffmpeg -version | head -n 1
 
       - name: Run asset pipeline unit tests
+        id: asset_tests
         run: python -m unittest discover -s tool/assets -p 'test_*.py' -v
 
       # This is deliberately the first asset-processing/import step in every run.
@@ -96,12 +97,19 @@ jobs:
             --qa-dir build/asset-qa
 
       - name: Import and validate per-scene JSON + Markdown document pairs
+        id: scene_import
         shell: bash
         run: |
           set -euo pipefail
+          set +e
           python tool/assets/import_scene_documents.py \
             --source-dir build/drive-transfer \
             --root game_assets
+          import_status=$?
+          set -e
+          echo "import_exit_code=$import_status" >> "$GITHUB_OUTPUT"
+          # The import report is committed before the final gate turns the run red.
+          exit 0
 
       - name: Validate repository asset pipeline state
         id: pipeline_validation
@@ -252,7 +260,7 @@ jobs:
           retention-days: 30
 
       - name: Commit imported sources, processed assets, metadata & QA reports to main
-        if: always() && !cancelled() && steps.pipeline_validation.outcome == 'success'
+        if: always() && !cancelled() && steps.asset_tests.outcome == 'success' && steps.pipeline_validation.outcome != 'skipped'
         shell: bash
         run: |
           set -euo pipefail
@@ -287,11 +295,31 @@ jobs:
           echo "Could not publish processed assets after five attempts."
           exit 1
 
-      - name: Gate processing result after publish
-        if: always() && !cancelled() && steps.pipeline_validation.outcome == 'success'
+      - name: Gate import and processing results after publish
+        if: always() && !cancelled() && steps.asset_tests.outcome == 'success' && steps.pipeline_validation.outcome != 'skipped'
         shell: bash
         run: |
           set -euo pipefail
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          report_path = Path("build/import_report.json")
+          report = json.loads(report_path.read_text(encoding="utf-8")) if report_path.is_file() else {}
+          errors = report.get("errors", [])
+          if errors:
+              summary = ["## Asset-Import-Gate: FEHLGESCHLAGEN", ""]
+              summary.extend(f"- {error}" for error in errors)
+              summary.append("")
+              summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+              if summary_path:
+                  with open(summary_path, "a", encoding="utf-8") as handle:
+                      handle.write("\\n".join(summary) + "\\n")
+              for error in errors:
+                  print(f"::error::{error}")
+              raise SystemExit(1)
+          PY
           python tool/assets/process_game_assets.py \
             --root game_assets \
             --gate-result build/asset-qa/process_result.json
