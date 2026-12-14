@@ -14,7 +14,7 @@
       "columns": 4,
       "rows": 1,
       "frame_count": 4,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "bottom_center",
       "cells_or_frames": {
@@ -53,7 +53,7 @@
       "columns": 4,
       "rows": 1,
       "frame_count": 4,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "bottom_center",
       "cells_or_frames": {
@@ -92,7 +92,7 @@
       "columns": 4,
       "rows": 1,
       "frame_count": 4,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "bottom_center",
       "cells_or_frames": {
@@ -131,7 +131,7 @@
       "columns": 4,
       "rows": 1,
       "frame_count": 4,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "bottom_center",
       "cells_or_frames": {
@@ -170,7 +170,7 @@
       "columns": 4,
       "rows": 1,
       "frame_count": 4,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "bottom_center",
       "cells_or_frames": {
@@ -209,7 +209,7 @@
       "columns": 4,
       "rows": 1,
       "frame_count": 4,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "bottom_center",
       "cells_or_frames": {
@@ -248,7 +248,7 @@
       "columns": 4,
       "rows": 2,
       "frame_count": 8,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "bottom_center",
       "cells_or_frames": {
@@ -292,7 +292,7 @@
       "columns": 4,
       "rows": 2,
       "frame_count": 8,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "bottom_center",
       "cells_or_frames": {
@@ -336,7 +336,7 @@
       "columns": 4,
       "rows": 2,
       "frame_count": 8,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "bottom_center",
       "cells_or_frames": {
@@ -380,7 +380,7 @@
       "columns": 4,
       "rows": 2,
       "frame_count": 8,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "bottom_center",
       "cells_or_frames": {
@@ -424,7 +424,7 @@
       "columns": 4,
       "rows": 4,
       "frame_count": 16,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "bottom_center",
       "cells_or_frames": {
@@ -516,7 +516,7 @@
       "columns": 4,
       "rows": 3,
       "frame_count": 12,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "bottom_center",
       "cells_or_frames": {
@@ -785,7 +785,7 @@
       "columns": 4,
       "rows": 3,
       "frame_count": 12,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "bottom_center",
       "cells_or_frames": {
