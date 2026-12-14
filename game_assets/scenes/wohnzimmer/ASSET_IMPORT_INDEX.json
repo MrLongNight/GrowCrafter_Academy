@@ -153,7 +153,7 @@
       "columns": 5,
       "rows": 2,
       "frame_count": 10,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "bottom_center",
       "change_type": null,
@@ -235,7 +235,7 @@
             "description": "Frontal-Idle mit freundlichem Winken"
           }
         ],
-        "background": "magenta_#FF00FF",
+        "background": "magenta_#FF00FE",
         "blend_mode": "normal",
         "anchor_source": "bottom_center",
         "layer": "l2_dynamic"
@@ -252,7 +252,7 @@
       "columns": 5,
       "rows": 2,
       "frame_count": 10,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "bottom_center",
       "change_type": null,
@@ -334,7 +334,7 @@
             "description": "Gießen mit Gießkanne"
           }
         ],
-        "background": "magenta_#FF00FF",
+        "background": "magenta_#FF00FE",
         "blend_mode": "normal",
         "anchor_source": "bottom_center",
         "layer": "l2_dynamic"
@@ -351,7 +351,7 @@
       "columns": 4,
       "rows": 2,
       "frame_count": 8,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "bottom_center",
       "change_type": null,
@@ -429,7 +429,7 @@
             "description": "Gardinenbahn in leichter Brise"
           }
         ],
-        "background": "magenta_#FF00FF",
+        "background": "magenta_#FF00FE",
         "blend_mode": "normal",
         "anchor_source": "bottom_center",
         "layer": "l2_dynamic"
@@ -446,7 +446,7 @@
       "columns": 4,
       "rows": 2,
       "frame_count": 8,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "bottom_center",
       "change_type": null,
@@ -524,7 +524,7 @@
             "description": "Tisch-/Standventilator"
           }
         ],
-        "background": "magenta_#FF00FF",
+        "background": "magenta_#FF00FE",
         "blend_mode": "normal",
         "anchor_source": "bottom_center",
         "layer": "l2_dynamic"
@@ -541,7 +541,7 @@
       "columns": 4,
       "rows": 2,
       "frame_count": 8,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "bottom_center",
       "change_type": null,
@@ -619,7 +619,7 @@
             "description": "Kerzenflamme im Glas"
           }
         ],
-        "background": "magenta_#FF00FF",
+        "background": "magenta_#FF00FE",
         "blend_mode": "normal",
         "anchor_source": "bottom_center",
         "layer": "l2_dynamic"
@@ -636,7 +636,7 @@
       "columns": 4,
       "rows": 2,
       "frame_count": 8,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "bottom_center",
       "change_type": null,
@@ -714,7 +714,7 @@
             "description": "vorbeispazierender Passant"
           }
         ],
-        "background": "magenta_#FF00FF",
+        "background": "magenta_#FF00FE",
         "blend_mode": "normal",
         "anchor_source": "bottom_center",
         "layer": "l2_dynamic"
@@ -731,7 +731,7 @@
       "columns": 5,
       "rows": 4,
       "frame_count": 20,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "bottom_center",
       "change_type": null,
@@ -869,7 +869,7 @@
             "description": "Wireless-Charging-Ring"
           }
         ],
-        "background": "magenta_#FF00FF",
+        "background": "magenta_#FF00FE",
         "blend_mode": "normal",
         "anchor_source": "bottom_center",
         "layer": "l2_dynamic"
@@ -886,7 +886,7 @@
       "columns": 3,
       "rows": 2,
       "frame_count": 6,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "bottom_center",
       "change_type": null,
@@ -904,7 +904,7 @@
       "integration_resolved": {
         "layout": null,
         "sequences": [],
-        "background": "magenta_#FF00FF",
+        "background": "magenta_#FF00FE",
         "blend_mode": "normal",
         "anchor_source": "bottom_center",
         "layer": "l2_dynamic"
@@ -921,7 +921,7 @@
       "columns": 2,
       "rows": 2,
       "frame_count": 4,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "top_center",
       "change_type": null,
@@ -939,7 +939,7 @@
       "integration_resolved": {
         "layout": null,
         "sequences": [],
-        "background": "magenta_#FF00FF",
+        "background": "magenta_#FF00FE",
         "blend_mode": "normal",
         "anchor_source": "top_center",
         "layer": "l2_dynamic"
@@ -956,7 +956,7 @@
       "columns": 2,
       "rows": 2,
       "frame_count": 4,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "top_center",
       "change_type": null,
@@ -974,7 +974,7 @@
       "integration_resolved": {
         "layout": null,
         "sequences": [],
-        "background": "magenta_#FF00FF",
+        "background": "magenta_#FF00FE",
         "blend_mode": "normal",
         "anchor_source": "top_center",
         "layer": "l2_dynamic"
@@ -991,7 +991,7 @@
       "columns": 6,
       "rows": 2,
       "frame_count": 12,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "bottom_center",
       "change_type": null,
@@ -1013,7 +1013,7 @@
       "integration_resolved": {
         "layout": null,
         "sequences": [],
-        "background": "magenta_#FF00FF",
+        "background": "magenta_#FF00FE",
         "blend_mode": "normal",
         "anchor_source": "bottom_center",
         "layer": "l2_dynamic"
@@ -1030,7 +1030,7 @@
       "columns": 2,
       "rows": 2,
       "frame_count": 4,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "bottom_center",
       "change_type": null,
@@ -1048,7 +1048,7 @@
       "integration_resolved": {
         "layout": null,
         "sequences": [],
-        "background": "magenta_#FF00FF",
+        "background": "magenta_#FF00FE",
         "blend_mode": "normal",
         "anchor_source": "bottom_center",
         "layer": "l2_dynamic"
@@ -1065,7 +1065,7 @@
       "columns": 4,
       "rows": 3,
       "frame_count": 12,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "bottom_center",
       "change_type": null,
@@ -1083,7 +1083,7 @@
       "integration_resolved": {
         "layout": null,
         "sequences": [],
-        "background": "magenta_#FF00FF",
+        "background": "magenta_#FF00FE",
         "blend_mode": "normal",
         "anchor_source": "bottom_center",
         "layer": "l2_dynamic"
@@ -1100,7 +1100,7 @@
       "columns": 3,
       "rows": 2,
       "frame_count": 6,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "bottom_center",
       "change_type": null,
@@ -1118,7 +1118,7 @@
       "integration_resolved": {
         "layout": null,
         "sequences": [],
-        "background": "magenta_#FF00FF",
+        "background": "magenta_#FF00FE",
         "blend_mode": "normal",
         "anchor_source": "bottom_center",
         "layer": "l2_dynamic"
@@ -1135,7 +1135,7 @@
       "columns": 5,
       "rows": 3,
       "frame_count": 15,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "bottom_center",
       "change_type": null,
@@ -1245,7 +1245,7 @@
             "description": "Nacht-Zombie mit beiden Händen an der Fensterkante"
           }
         ],
-        "background": "magenta_#FF00FF",
+        "background": "magenta_#FF00FE",
         "blend_mode": "normal",
         "anchor_source": "bottom_center",
         "layer": "l2_dynamic"
@@ -1262,7 +1262,7 @@
       "columns": 4,
       "rows": 4,
       "frame_count": 16,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "bottom_center",
       "change_type": null,
@@ -1280,7 +1280,7 @@
       "integration_resolved": {
         "layout": null,
         "sequences": [],
-        "background": "magenta_#FF00FF",
+        "background": "magenta_#FF00FE",
         "blend_mode": "normal",
         "anchor_source": "bottom_center",
         "layer": "l2_dynamic"
@@ -1297,7 +1297,7 @@
       "columns": 4,
       "rows": 3,
       "frame_count": 12,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "bottom_center",
       "change_type": null,
@@ -1315,7 +1315,7 @@
       "integration_resolved": {
         "layout": null,
         "sequences": [],
-        "background": "magenta_#FF00FF",
+        "background": "magenta_#FF00FE",
         "blend_mode": "normal",
         "anchor_source": "bottom_center",
         "layer": "l2_dynamic"
@@ -1332,7 +1332,7 @@
       "columns": 4,
       "rows": 3,
       "frame_count": 12,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "center",
       "change_type": null,
@@ -1397,7 +1397,7 @@
             "description": "12-Frame-16:9-TV-Boot-Animation (4x3) als Parodie auf Langdumm / Smartie TV mit buntem Smartie-Lichtring und Übergang zum Startbildschirm."
           }
         ],
-        "background": "magenta_#FF00FF",
+        "background": "magenta_#FF00FE",
         "blend_mode": "normal",
         "anchor_source": "center",
         "layer": "l2_dynamic"
@@ -1414,7 +1414,7 @@
       "columns": 4,
       "rows": 3,
       "frame_count": 12,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "bottom_center",
       "change_type": null,
@@ -1518,7 +1518,7 @@
             "description": "mürrisches Kastenbrot"
           }
         ],
-        "background": "magenta_#FF00FF",
+        "background": "magenta_#FF00FE",
         "blend_mode": "normal",
         "anchor_source": "bottom_center",
         "layer": "l2_dynamic"
@@ -1535,7 +1535,7 @@
       "columns": 4,
       "rows": 3,
       "frame_count": 12,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "bottom_center",
       "change_type": null,
@@ -1639,7 +1639,7 @@
             "description": "Kochshow"
           }
         ],
-        "background": "magenta_#FF00FF",
+        "background": "magenta_#FF00FE",
         "blend_mode": "normal",
         "anchor_source": "bottom_center",
         "layer": "l2_dynamic"
@@ -1656,7 +1656,7 @@
       "columns": 4,
       "rows": 3,
       "frame_count": 12,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "bottom_center",
       "change_type": null,
@@ -1760,7 +1760,7 @@
             "description": "Retro-UFO mit Kuh"
           }
         ],
-        "background": "magenta_#FF00FF",
+        "background": "magenta_#FF00FE",
         "blend_mode": "normal",
         "anchor_source": "bottom_center",
         "layer": "l2_dynamic"
@@ -1777,7 +1777,7 @@
       "columns": 4,
       "rows": 3,
       "frame_count": 12,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "bottom_center",
       "change_type": null,
@@ -1881,7 +1881,7 @@
             "description": "16-Bit-Platformer-Spiel"
           }
         ],
-        "background": "magenta_#FF00FF",
+        "background": "magenta_#FF00FE",
         "blend_mode": "normal",
         "anchor_source": "bottom_center",
         "layer": "l2_dynamic"
@@ -1898,7 +1898,7 @@
       "columns": 4,
       "rows": 3,
       "frame_count": 12,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "center",
       "change_type": null,
@@ -1963,7 +1963,7 @@
             "description": "12-Frame-16:9-TV-Sequenz (4x3) mit knisterndem Kaminfeuer und aufsteigenden Funken (16:9-Zellen)."
           }
         ],
-        "background": "magenta_#FF00FF",
+        "background": "magenta_#FF00FE",
         "blend_mode": "normal",
         "anchor_source": "center",
         "layer": "l2_dynamic"
@@ -1980,7 +1980,7 @@
       "columns": 2,
       "rows": 1,
       "frame_count": 2,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "bottom_center",
       "change_type": null,
@@ -1998,7 +1998,7 @@
       "integration_resolved": {
         "layout": null,
         "sequences": [],
-        "background": "magenta_#FF00FF",
+        "background": "magenta_#FF00FE",
         "blend_mode": "normal",
         "anchor_source": "bottom_center",
         "layer": "l2_dynamic"
@@ -2015,7 +2015,7 @@
       "columns": 4,
       "rows": 3,
       "frame_count": 12,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "center",
       "change_type": null,
@@ -2080,7 +2080,7 @@
             "description": "12-Frame-16:9-TV-Sequenz (4x3) mit Tagesschau-Stil-Nachrichtensprecher (echtes 16:9-Breitbildformat, ohne Text)."
           }
         ],
-        "background": "magenta_#FF00FF",
+        "background": "magenta_#FF00FE",
         "blend_mode": "normal",
         "anchor_source": "center",
         "layer": "l2_dynamic"
@@ -2097,7 +2097,7 @@
       "columns": 4,
       "rows": 3,
       "frame_count": 12,
-      "background": "magenta_#FF00FF",
+      "background": "magenta_#FF00FE",
       "blend_mode": "normal",
       "anchor": "center",
       "change_type": null,
@@ -2165,7 +2165,7 @@
             "description": "12-Frame-16:9-TV-Sequenz (4x3) mit Karibik-Unterwasserwelt, Korallen, Luftblasen und tropischen Fischen (16:9-Zellen) sowie Ergänzung der 12-Frame-The-Ring-Jump-Scare-Sequenz aus dem 16:9-TV."
           }
         ],
-        "background": "magenta_#FF00FF",
+        "background": "magenta_#FF00FE",
         "blend_mode": "normal",
         "anchor_source": "center",
         "layer": "l2_dynamic"
@@ -2364,7 +2364,7 @@
       "plant_green_dark": "#3E7F3A",
       "terracotta": "#F28C28",
       "blue": "#4C9BE8",
-      "grid_bg": "#FF00FF",
+      "grid_bg": "#FF00FE",
       "fx_bg": "#000000"
     },
     "total_sheets": 31
