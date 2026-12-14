@@ -68,6 +68,15 @@ def _render_parameters(info: dict[str, Any], integration: dict[str, Any] | None)
     resolved = integration.get("integration_resolved", {}) if isinstance(integration, dict) else {}
     if not isinstance(resolved, dict):
         resolved = {}
+    background = (integration or {}).get("background")
+    if background is None:
+        background = resolved.get("background")
+    tolerance = (integration or {}).get("key_tolerance")
+    if tolerance is None:
+        tolerance = resolved.get("key_tolerance", 12)
+    keep_regions = (integration or {}).get("keep_magenta_regions")
+    if keep_regions is None:
+        keep_regions = resolved.get("keep_magenta_regions", [])
     return {
         "mode": info["mode"],
         "columns": info["cols"],
@@ -75,9 +84,9 @@ def _render_parameters(info: dict[str, Any], integration: dict[str, Any] | None)
         "size_class": info["size"],
         "layout": _record_layout(integration),
         "key": {
-            "background": (integration or {}).get("background", resolved.get("background")),
-            "tolerance": (integration or {}).get("key_tolerance", resolved.get("key_tolerance", 12)),
-            "keep_magenta_regions": (integration or {}).get("keep_magenta_regions", resolved.get("keep_magenta_regions", [])),
+            "background": background,
+            "tolerance": tolerance,
+            "keep_magenta_regions": keep_regions,
         },
         "processor_contract": "image-render-v2",
     }
@@ -86,14 +95,12 @@ def _render_parameters(info: dict[str, Any], integration: dict[str, Any] | None)
 def _integration_parameters(integration: dict[str, Any] | None) -> dict[str, Any]:
     if not isinstance(integration, dict):
         return {}
-    resolved = integration.get("integration_resolved")
-    return resolved if isinstance(resolved, dict) else {
-        key: integration.get(key)
-        for key in (
-            "layout", "sequences", "background", "blend_mode", "anchor_source",
-            "layer", "anchor", "trigger", "frames_per_sequence",
-        )
-        if key in integration
+    # Hash every runtime-facing directive, including unknown extension fields.
+    # Exclude only import bookkeeping that does not alter runtime behaviour.
+    bookkeeping = {"target_path", "source_manifest", "batch", "first_seen", "last_seen"}
+    return {
+        key: value for key, value in integration.items()
+        if key not in bookkeeping
     }
 
 
