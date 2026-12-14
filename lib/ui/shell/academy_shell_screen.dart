@@ -73,8 +73,7 @@ class AcademyShellScreen extends ConsumerWidget {
                   ],
                 );
               },
-            ),
-          ),
+        ),
       ),
     );
   }
@@ -251,6 +250,7 @@ class _AcademySideNavigation extends StatelessWidget {
         ],
       ),
       ),
+      ),
     );
   }
 }
@@ -337,6 +337,7 @@ class _AcademyBottomNavigation extends StatelessWidget {
             ),
           ),
         ],
+      ),
       ),
       ),
     );
