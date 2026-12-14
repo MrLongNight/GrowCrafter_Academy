@@ -265,6 +265,9 @@ require "yaml"
 workflow = YAML.load_file(ARGV.fetch(0), aliases: true)
 abort "workflow root must be a mapping" unless workflow.is_a?(Hash)
 jobs = workflow.fetch("jobs")
+abort "pipeline must use plan/process/publish jobs" unless %w[plan process publish].all? { |name| jobs.key?(name) }
+abort "process job must depend on plan" unless jobs.fetch("process").fetch("needs") == "plan"
+abort "publish job must depend on plan and process" unless jobs.fetch("publish").fetch("needs") == %w[plan process]
 steps = jobs.values.flat_map { |job| job.fetch("steps") }
 names = steps.map { |step| step["name"] }
 required = [
