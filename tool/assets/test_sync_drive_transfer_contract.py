@@ -13,7 +13,7 @@ class DriveTransferSourceTests(unittest.TestCase):
             if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
         }
         self.assertTrue(
-            {"_iter_drive_files", "_write_download_file", "resolve_transfer_target"}
+            {"_iter_drive_files", "_write_download_file", "resolve_transfer_target", "_merge_repository_mapping"}
             <= functions
         )
 
