@@ -581,6 +581,18 @@ def _apply_scene_integration_to_record(record,integration):
     if sequence is not None:
         sequence_record=dict(sequence)
         sequence_record["group"]=group
+        resolved_sequences=resolved.get("sequences")
+        if isinstance(resolved_sequences,list):
+            resolved_sequence=next((
+                item for index,item in enumerate(resolved_sequences,1)
+                if isinstance(item,dict) and (
+                    item.get("row")==group if group is not None else index==1
+                )
+            ),None)
+            for field in ("fps","playback","order","trigger","reverse_playback","reverse_trigger"):
+                sequence_record[field]=(
+                    resolved_sequence.get(field) if isinstance(resolved_sequence,dict) else None
+                )
         frames_per_sequence=integration.get("frames_per_sequence")
         if frames_per_sequence is None:
             frames_per_sequence=resolved.get("frames_per_sequence")
