@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
-- [D] Dokumentationsaudit 14.12.2026: MVP-Status, CI-/Backup-Nachweise und M3-Abnahmekriterien aktualisiert; veraltete Dokumentpfade in `agents.md` korrigiert; Dokumentationsindex ergänzt; doppelte Entscheidungs-IDs bereinigt.
+- [D] Dokumentationsaudit 14.12.2026: MVP- und Feature-Roadmap, CI-/Backup-Nachweise und M3-Abnahmekriterien aktualisiert; veraltete Dokumentpfade in `agents.md`, Compliance und Produktanforderungen korrigiert; Dokumentationsindex ergänzt; doppelte Entscheidungs-IDs und Rechtsstatus-Protokolleintrag bereinigt; Grow-Room-Prototyp korrekt als nicht freigegebene Vorstufe gekennzeichnet.
 
 - [K] Tastatur-Navigation in der Academy-Seiten- und Boden-Navigation korrigiert: Pfeil- und Tab-Navigation bewegt den Fokus explizit über die verfügbaren Navigationseinträge; Regressionstest für Pfeil-abwärts ergänzt.
 
