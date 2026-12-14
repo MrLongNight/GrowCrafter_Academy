@@ -61,7 +61,9 @@ void main() {
     examsEnabled.dispose();
     timeFactor.dispose();
   });
-  testWidgets('saved game deletion requires both confirmations', (tester) async {
+  testWidgets('saved game deletion requires both confirmations', (
+    tester,
+  ) async {
     final locale = ValueNotifier<Locale?>(const Locale('de'));
     final examsEnabled = ValueNotifier(true);
     final timeFactor = ValueNotifier(SpeedFactor.x1);
@@ -82,7 +84,9 @@ void main() {
           onExamsEnabledChanged: (_) {},
           timeFactor: timeFactor,
           onTimeFactorChanged: (_) {},
-          onDeleteSave: () async { deleteCalls++; },
+          onDeleteSave: () async {
+            deleteCalls++;
+          },
         ),
       ),
     );
@@ -110,7 +114,9 @@ void main() {
     timeFactor.dispose();
   });
 
-  testWidgets('shows the reviewed legal status and source in settings', (tester) async {
+  testWidgets('shows the reviewed legal status and source in settings', (
+    tester,
+  ) async {
     final locale = ValueNotifier<Locale?>(const Locale('de'));
     final examsEnabled = ValueNotifier(true);
     final timeFactor = ValueNotifier(SpeedFactor.x1);
@@ -137,11 +143,16 @@ void main() {
     await tester.tap(find.byKey(const Key('settings-legal-status')));
     await tester.pumpAndSettle();
     expect(find.text('Zuletzt geprüft am 2026-12-10'), findsOneWidget);
-    expect(find.textContaining('ersetzen keine Rechtsberatung'), findsOneWidget);
-    expect(find.text('https://www.gesetze-im-internet.de/kcang/'), findsOneWidget);
+    expect(
+      find.textContaining('ersetzen keine Rechtsberatung'),
+      findsOneWidget,
+    );
+    expect(
+      find.text('https://www.gesetze-im-internet.de/kcang/'),
+      findsOneWidget,
+    );
     locale.dispose();
     examsEnabled.dispose();
     timeFactor.dispose();
   });
-
 }

@@ -39,28 +39,49 @@ class SettingsScreen extends StatelessWidget {
   /// Deletes the active save after two explicit confirmations.
   final Future<void> Function() onDeleteSave;
 
-  Future<void> _confirmDeleteSave(BuildContext context, AppLocalizations localizations) async {
-    final first = await showDialog<bool>(context: context, builder: (dialogContext) => AlertDialog(
-      title: Text(localizations.settings_screen_delete_save),
-      content: Text(localizations.settings_screen_delete_save_first),
-      actions: [
-        TextButton(onPressed: () => Navigator.pop(dialogContext, false), child: Text(localizations.menu_cancel)),
-        FilledButton(onPressed: () => Navigator.pop(dialogContext, true), child: Text(localizations.menu_confirm)),
-      ],
-    ));
+  Future<void> _confirmDeleteSave(
+    BuildContext context,
+    AppLocalizations localizations,
+  ) async {
+    final first = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(localizations.settings_screen_delete_save),
+        content: Text(localizations.settings_screen_delete_save_first),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text(localizations.menu_cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: Text(localizations.menu_confirm),
+          ),
+        ],
+      ),
+    );
     if (first != true || !context.mounted) return;
-    final second = await showDialog<bool>(context: context, builder: (dialogContext) => AlertDialog(
-      title: Text(localizations.settings_screen_delete_save_final_title),
-      content: Text(localizations.settings_screen_delete_save_final_body),
-      actions: [
-        TextButton(onPressed: () => Navigator.pop(dialogContext, false), child: Text(localizations.menu_cancel)),
-        FilledButton(
-          style: FilledButton.styleFrom(backgroundColor: Theme.of(dialogContext).colorScheme.error, foregroundColor: Theme.of(dialogContext).colorScheme.onError),
-          onPressed: () => Navigator.pop(dialogContext, true),
-          child: Text(localizations.settings_screen_delete_save_final_action),
-        ),
-      ],
-    ));
+    final second = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(localizations.settings_screen_delete_save_final_title),
+        content: Text(localizations.settings_screen_delete_save_final_body),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text(localizations.menu_cancel),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(dialogContext).colorScheme.error,
+              foregroundColor: Theme.of(dialogContext).colorScheme.onError,
+            ),
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: Text(localizations.settings_screen_delete_save_final_action),
+          ),
+        ],
+      ),
+    );
     if (second == true) await onDeleteSave();
   }
 
@@ -140,17 +161,29 @@ class SettingsScreen extends StatelessWidget {
                       onTap: () => showDialog<void>(
                         context: context,
                         builder: (dialogContext) => AlertDialog(
-                          title: Text(localizations.settings_screen_legal_status),
+                          title: Text(
+                            localizations.settings_screen_legal_status,
+                          ),
                           content: SingleChildScrollView(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                Text(localizations.settings_screen_legal_status_reviewed_on(legalStatusDate)),
+                                Text(
+                                  localizations
+                                      .settings_screen_legal_status_reviewed_on(
+                                        legalStatusDate,
+                                      ),
+                                ),
                                 const SizedBox(height: 12),
-                                Text(localizations.settings_screen_legal_status_disclaimer),
+                                Text(
+                                  localizations
+                                      .settings_screen_legal_status_disclaimer,
+                                ),
                                 const SizedBox(height: 12),
-                                const SelectableText('https://www.gesetze-im-internet.de/kcang/'),
+                                const SelectableText(
+                                  'https://www.gesetze-im-internet.de/kcang/',
+                                ),
                               ],
                             ),
                           ),
@@ -167,7 +200,9 @@ class SettingsScreen extends StatelessWidget {
                     ListTile(
                       key: const Key('settings-delete-save'),
                       title: Text(localizations.settings_screen_delete_save),
-                      subtitle: Text(localizations.settings_screen_delete_save_hint),
+                      subtitle: Text(
+                        localizations.settings_screen_delete_save_hint,
+                      ),
                       textColor: Theme.of(context).colorScheme.error,
                       onTap: () => _confirmDeleteSave(context, localizations),
                     ),
