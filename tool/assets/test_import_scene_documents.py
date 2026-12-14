@@ -2,7 +2,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from import_scene_documents import import_scene_documents, main, _apply_replacement_links
+from import_scene_documents import import_scene_documents, main, _apply_replacement_links, _mapping_audit
 
 
 class SceneDocumentImportTests(unittest.TestCase):
@@ -208,6 +208,22 @@ class SceneDocumentImportTests(unittest.TestCase):
             self.assertTrue((scene / "_batches" / "batch-002" / "ASSET_MANIFEST.json").is_file())
             self.assertEqual(json.loads((scene / "ASSET_MANIFEST.json").read_text())["batch_name"], "batch-002")
             self.assertEqual(result["asset_entries"], 1)
+
+    def test_mapping_audit_reports_unmapped_manifest_targets_and_orphan_scene_mappings(self):
+        manifest_assets = [
+            {"id": "mapped", "repo_path": "game_assets/scenes/growshop/l2/mapped__full__raw_NEW.png"},
+            {"id": "unmapped", "repo_path": "game_assets/scenes/growshop/l2/unmapped__full__raw_NEW.png"},
+        ]
+        mapping = {"items": [
+            {"source_filename": "mapped.jpg", "repo_target_path": "game_assets/scenes/growshop/l2/mapped__full__raw_NEW.jpg"},
+            {"source_filename": "orphan.jpg", "repo_target_path": "game_assets/scenes/growshop/l2/orphan__full__raw_NEW.png"},
+            {"source_filename": "other.jpg", "repo_target_path": "game_assets/scenes/wohnzimmer/l2/other__full__raw_NEW.png"},
+        ]}
+
+        unused, orphaned = _mapping_audit("growshop", manifest_assets, mapping)
+
+        self.assertEqual([item["asset"] for item in unused], ["unmapped"])
+        self.assertEqual([item["source"] for item in orphaned], ["orphan.jpg"])
 
     def test_replaces_reference_marks_the_superseded_index_record(self):
         records = [
