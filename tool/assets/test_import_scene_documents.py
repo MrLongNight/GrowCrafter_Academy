@@ -2,7 +2,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from import_scene_documents import import_scene_documents
+from import_scene_documents import import_scene_documents, main
 
 
 class SceneDocumentImportTests(unittest.TestCase):
@@ -129,6 +129,42 @@ class SceneDocumentImportTests(unittest.TestCase):
 
             self.assertEqual(result, {"scenes": [], "scene_count": 0, "asset_entries": 0})
             self.assertEqual(index_path.read_text(encoding="utf-8"), original)
+
+    def test_no_manifest_writes_empty_import_report(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            source = base / "transfer"
+            source.mkdir()
+            root = base / "game_assets"
+            report = base / "build" / "import_report.json"
+            report.parent.mkdir()
+            report.write_text(json.dumps({"errors": ["stale error"]}), encoding="utf-8")
+
+            result = import_scene_documents(source, root, report_path=report)
+
+            self.assertEqual(result["scene_count"], 0)
+            self.assertEqual(json.loads(report.read_text(encoding="utf-8"))["errors"], [])
+
+    def test_cli_persists_import_errors_and_returns_failure(self):
+        import sys
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            source = base / "transfer"
+            source.mkdir()
+            (source / "growshop_manifest.json").write_text("{ invalid json", encoding="utf-8")
+            report = base / "build" / "import_report.json"
+            with patch.object(sys, "argv", [
+                "import_scene_documents.py",
+                "--source-dir", str(source),
+                "--root", str(base / "game_assets"),
+                "--report", str(report),
+            ]):
+                exit_code = main()
+            self.assertEqual(exit_code, 1)
+            saved = json.loads(report.read_text(encoding="utf-8"))
+            self.assertTrue(saved["errors"])
+            self.assertIn("growshop_manifest.json", saved["errors"][0])
 
     def test_second_batch_merges_index_and_archives_both_manifest_versions(self):
         with tempfile.TemporaryDirectory() as temp:
