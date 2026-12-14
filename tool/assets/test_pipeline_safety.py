@@ -86,6 +86,47 @@ class PipelineStateTests(unittest.TestCase):
 
             self.assertTrue(any("mystery.jpg" in error for error in report["errors"]))
 
+    def test_mapping_basename_collision_does_not_cover_multiple_sources(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp) / "game_assets"
+            first = root / "scenes" / "growshop" / "l1" / "shared__full__raw_NEW.png"
+            second = root / "scenes" / "wohnzimmer" / "l1" / "shared__full__raw_NEW.png"
+            first.parent.mkdir(parents=True)
+            second.parent.mkdir(parents=True)
+            first.write_bytes(b"first")
+            second.write_bytes(b"second")
+            (root / "transfer_mapping.json").write_text(json.dumps({
+                "items": [{
+                    "source_filename": first.name,
+                    "repo_target_path": "game_assets/scenes/growshop/l1/shared__full__raw_NEW.png",
+                }]
+            }), encoding="utf-8")
+
+            report = validate_pipeline_state(root)
+
+            self.assertTrue(any("ambiguous" in error.casefold() for error in report["errors"]))
+
+    def test_mapping_target_symlink_cannot_escape_asset_root(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            root = base / "game_assets"
+            scene = root / "scenes" / "growshop"
+            scene.mkdir(parents=True)
+            outside = base / "outside"
+            outside.mkdir()
+            (outside / "escape__full__raw_NEW.png").write_bytes(b"outside")
+            (scene / "linked").symlink_to(outside, target_is_directory=True)
+            (root / "transfer_mapping.json").write_text(json.dumps({
+                "items": [{
+                    "source_filename": "escape__full__raw_NEW.png",
+                    "repo_target_path": "game_assets/scenes/growshop/linked/escape__full__raw_NEW.png",
+                }]
+            }), encoding="utf-8")
+
+            report = validate_pipeline_state(root)
+
+            self.assertTrue(any("escapes" in error.casefold() for error in report["errors"]))
+
     def test_same_output_stem_with_different_grid_specs_is_an_error(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp) / "game_assets"
