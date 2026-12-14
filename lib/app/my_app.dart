@@ -175,6 +175,7 @@ class _MyAppState extends ConsumerState<MyApp> {
       examsEnabled: _examsEnabled,
       timeFactor: _timeFactor,
       onTimeFactorChanged: _updateTimeFactor,
+      onDeleteSave: _deleteSave,
       onLocaleChanged: (locale) => _selectedLocale.value = locale,
       onExamsEnabledChanged: _updateExamsEnabled,
     ),
@@ -216,6 +217,16 @@ class _MyAppState extends ConsumerState<MyApp> {
       settings: current.settings.copyWith(examsEnabled: enabled),
     );
     session.scheduleSave();
+  }
+
+  Future<void> _deleteSave() async {
+    await ref.read(gameSessionProvider.notifier).deleteSave();
+    if (!mounted) return;
+    _examsEnabled.value = true;
+    _timeFactor.value = SpeedFactor.x1;
+    _hasPendingExamPreference = false;
+    _hasPendingTimeFactorPreference = false;
+    setState(_routes.clear);
   }
 
   void _updateTimeFactor(SpeedFactor factor) {
