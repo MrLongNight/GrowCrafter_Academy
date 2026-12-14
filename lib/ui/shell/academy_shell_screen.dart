@@ -32,13 +32,13 @@ class AcademyShellScreen extends ConsumerWidget {
         child: Shortcuts(
           shortcuts: {
             const SingleActivator(LogicalKeyboardKey.arrowUp):
-                const DirectionalFocusIntent(TraversalDirection.up),
+                const PreviousFocusIntent(),
             const SingleActivator(LogicalKeyboardKey.arrowDown):
-                const DirectionalFocusIntent(TraversalDirection.down),
+                const NextFocusIntent(),
             const SingleActivator(LogicalKeyboardKey.arrowLeft):
-                const DirectionalFocusIntent(TraversalDirection.left),
+                const PreviousFocusIntent(),
             const SingleActivator(LogicalKeyboardKey.arrowRight):
-                const DirectionalFocusIntent(TraversalDirection.right),
+                const NextFocusIntent(),
           },
           child: SafeArea(
             child: LayoutBuilder(

@@ -45,7 +45,7 @@ void main() {
     expect(completed, isFalse);
 
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
-    await tester.pump(const Duration(milliseconds: 1400));
+    await tester.pumpAndSettle();
     expect(completed, isTrue);
   });
 
