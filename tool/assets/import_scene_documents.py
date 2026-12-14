@@ -63,6 +63,85 @@ def _write_report(path: Path, report: dict[str, Any]) -> None:
     path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def _apply_replacement_links(records: list[dict[str, Any]]) -> list[dict[str, str]]:
+    """Resolve explicit replaces_N references against prior indexed manifest records."""
+    unresolved: list[dict[str, str]] = []
+    for current in records:
+        reference = current.get("replaces_or_extends")
+        match = re.fullmatch(r"replaces_(\d+)", str(reference or ""))
+        if not match:
+            continue
+        source_index = int(match.group(1))
+        candidates = [
+            previous for previous in records
+            if previous is not current
+            and any(previous.get(key) == source_index for key in ("index", "source_index", "original_index"))
+        ]
+        if len(candidates) != 1:
+            unresolved.append({
+                "asset": str(current.get("id") or current.get("target_path") or "?"),
+                "reference": str(reference),
+            })
+            continue
+        previous = candidates[0]
+        replacement_id = current.get("id") or current.get("target_path")
+        previous_id = previous.get("id") or previous.get("target_path")
+        if previous.get("superseded_by") not in (None, replacement_id):
+            unresolved.append({
+                "asset": str(current.get("id") or current.get("target_path") or "?"),
+                "reference": str(reference),
+            })
+            continue
+        previous["superseded_by"] = replacement_id
+        current["supersedes"] = previous_id
+    return unresolved
+
+
+def _mapping_audit(
+    scene: str, manifest_assets: list[dict[str, Any]], mapping: dict[str, Any]
+) -> tuple[list[dict[str, str]], list[dict[str, str]]]:
+    """Report manifest targets without transfer mappings and scene mappings without manifests."""
+    entries = mapping.get("items", []) if isinstance(mapping, dict) else []
+    if not isinstance(entries, list):
+        return [], []
+    manifest_targets: dict[str, dict[str, Any]] = {}
+    for asset in manifest_assets:
+        target = asset.get("repo_target_path") or asset.get("repo_path") or asset.get("target_path")
+        if isinstance(target, str):
+            stem = PurePosixPath(target.replace("\\", "/")).with_suffix("").as_posix().casefold()
+            manifest_targets[stem] = asset
+
+    mapped_targets: dict[str, dict[str, Any]] = {}
+    for entry in entries:
+        if not isinstance(entry, dict):
+            continue
+        target = entry.get("repo_target_path") or entry.get("target_path") or entry.get("repo_path")
+        if not isinstance(target, str):
+            continue
+        normalized = PurePosixPath(target.replace("\\", "/"))
+        if len(normalized.parts) < 3 or normalized.parts[:3] != ("game_assets", "scenes", scene):
+            continue
+        mapped_targets[normalized.with_suffix("").as_posix().casefold()] = entry
+
+    unused = [
+        {
+            "scene": scene,
+            "asset": str(asset.get("id") or stem),
+            "target": str(asset.get("repo_target_path") or asset.get("repo_path") or asset.get("target_path")),
+        }
+        for stem, asset in manifest_targets.items() if stem not in mapped_targets
+    ]
+    orphaned = [
+        {
+            "scene": scene,
+            "source": str(entry.get("source_filename") or "?"),
+            "target": str(entry.get("repo_target_path") or entry.get("target_path") or entry.get("repo_path")),
+        }
+        for stem, entry in mapped_targets.items() if stem not in manifest_targets
+    ]
+    return unused, orphaned
+
+
 def import_scene_documents(
     source_dir: str | Path,
     root: str | Path,
@@ -83,8 +162,9 @@ def import_scene_documents(
             "errors": [],
             "warnings": [],
             "conflicts": [],
-            "unused_manifest_entries": [],
-            "orphan_sources": [],
+            "unused_manifest_entries": unused_manifest_entries,
+            "orphan_sources": orphan_sources,
+        "unresolved_replacements": unresolved_replacements,
             "asset_entries": 0,
         }
         if report_path:
@@ -93,6 +173,7 @@ def import_scene_documents(
 
     mapping_file = Path(mapping_path) if mapping_path else root / "transfer_mapping.json"
     waiver_file = Path(waivers_path) if waivers_path else root / "import_waivers.json"
+    mapping_available = mapping_file.is_file()
     mapping = _load_optional_json(mapping_file, {"items": []})
     waivers = _load_optional_json(waiver_file, {"waivers": []})
     if not isinstance(mapping, dict):
@@ -105,6 +186,9 @@ def import_scene_documents(
     warnings: list[str] = []
     conflicts: list[dict[str, Any]] = []
     prepared: list[dict[str, Any]] = []
+    unused_manifest_entries: list[dict[str, str]] = []
+    orphan_sources: list[dict[str, str]] = []
+    unresolved_replacements: list[dict[str, str]] = []
     seen_scenes: set[str] = set()
 
     for manifest_path in manifests:
@@ -147,6 +231,10 @@ def import_scene_documents(
                 data, guide, mapping=mapping, waivers=waivers,
                 source_manifest=manifest_path.name,
             )
+            if mapping_available:
+                unused, orphaned = _mapping_audit(scene, entries, mapping)
+                unused_manifest_entries.extend(unused)
+                orphan_sources.extend(orphaned)
             if compiled["errors"]:
                 errors.extend(f"{scene}: {error}" for error in compiled["errors"])
             warnings.extend(f"{scene}: {warning}" for warning in compiled["warnings"])
@@ -244,6 +332,7 @@ def import_scene_documents(
             (records[key] for key in order),
             key=lambda record: _record_key(record),
         )
+        unresolved_replacements.extend(_apply_replacement_links(merged_assets))
         previous_metadata = previous.get("scene_metadata", {})
         if not isinstance(previous_metadata, dict):
             raise ValueError(f"{index_path}: scene_metadata must be an object")
@@ -279,6 +368,14 @@ def import_scene_documents(
     report["asset_entries"] = sum(item["assets"] for item in imported)
     report["conflicts"] = conflicts
     report["warnings"] = list(dict.fromkeys(warnings))
+    report["unused_manifest_entries"] = unused_manifest_entries
+    report["orphan_sources"] = orphan_sources
+    report["unresolved_replacements"] = unresolved_replacements
+    for unresolved in unresolved_replacements:
+        report["warnings"].append(
+            f"{unresolved['asset']}: replacement reference {unresolved['reference']} "
+            "could not be resolved uniquely against indexed source records."
+        )
     if report_path:
         _write_report(Path(report_path), report)
     return {
