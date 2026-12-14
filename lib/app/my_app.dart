@@ -10,6 +10,7 @@ import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/sim/genetics/strain_catalog.dart';
 import 'package:growcrafter_academy/core/sim/simulation_engine.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
+import 'package:growcrafter_academy/core/time/time_controller.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/ui/game/grow_room_screen.dart';
 import 'package:growcrafter_academy/ui/home/home_screen.dart';
@@ -44,7 +45,9 @@ enum _AppRoute { dashboard, settings, growRoom }
 class _MyAppState extends ConsumerState<MyApp> {
   final ValueNotifier<Locale?> _selectedLocale = ValueNotifier(null);
   final ValueNotifier<bool> _examsEnabled = ValueNotifier(true);
+  final ValueNotifier<SpeedFactor> _timeFactor = ValueNotifier(SpeedFactor.x1);
   bool _hasPendingExamPreference = false;
+  bool _hasPendingTimeFactorPreference = false;
   bool _sessionReady = false;
   bool _showIntro = false;
   AppLifecycleService? _lifecycle;
@@ -87,15 +90,19 @@ class _MyAppState extends ConsumerState<MyApp> {
     setState(() => _sessionReady = true);
     final loadedState = session.currentState;
     if (loadedState != null) {
-      if (_hasPendingExamPreference) {
+      if (_hasPendingExamPreference || _hasPendingTimeFactorPreference) {
         session.currentState = loadedState.copyWith(
           settings: loadedState.settings.copyWith(
             examsEnabled: _examsEnabled.value,
+          ),
+          time: loadedState.time.copyWith(
+            permanentFactor: _timeFactor.value,
           ),
         );
         session.scheduleSave();
       } else {
         _examsEnabled.value = loadedState.settings.examsEnabled;
+        _timeFactor.value = loadedState.time.permanentFactor;
       }
     }
   }
@@ -105,6 +112,7 @@ class _MyAppState extends ConsumerState<MyApp> {
     _lifecycle?.dispose();
     _selectedLocale.dispose();
     _examsEnabled.dispose();
+    _timeFactor.dispose();
     super.dispose();
   }
 
@@ -159,6 +167,8 @@ class _MyAppState extends ConsumerState<MyApp> {
     _AppRoute.settings => SettingsScreen(
       selectedLocale: _selectedLocale,
       examsEnabled: _examsEnabled,
+      timeFactor: _timeFactor,
+      onTimeFactorChanged: _updateTimeFactor,
       onLocaleChanged: (locale) => _selectedLocale.value = locale,
       onExamsEnabledChanged: _updateExamsEnabled,
     ),
@@ -174,7 +184,9 @@ class _MyAppState extends ConsumerState<MyApp> {
       rng: SeededRng(now.microsecondsSinceEpoch),
     );
     _examsEnabled.value = next.settings.examsEnabled;
+    _timeFactor.value = next.time.permanentFactor;
     _hasPendingExamPreference = false;
+    _hasPendingTimeFactorPreference = false;
     final session = ref.read(gameSessionProvider.notifier);
     session.currentState = next;
     session.scheduleSave();
@@ -196,6 +208,20 @@ class _MyAppState extends ConsumerState<MyApp> {
     }
     session.currentState = current.copyWith(
       settings: current.settings.copyWith(examsEnabled: enabled),
+    );
+    session.scheduleSave();
+  }
+
+  void _updateTimeFactor(SpeedFactor factor) {
+    _timeFactor.value = factor;
+    final session = ref.read(gameSessionProvider.notifier);
+    final current = session.currentState;
+    if (current == null) {
+      _hasPendingTimeFactorPreference = true;
+      return;
+    }
+    session.currentState = current.copyWith(
+      time: current.time.copyWith(permanentFactor: factor),
     );
     session.scheduleSave();
   }

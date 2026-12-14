@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:growcrafter_academy/core/time/time_controller.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/ui/settings/settings_screen.dart';
 import 'package:material_ui/material_ui.dart';
@@ -9,6 +10,8 @@ void main() {
   ) async {
     final locale = ValueNotifier<Locale?>(const Locale('de'));
     final examsEnabled = ValueNotifier(false);
+    final timeFactor = ValueNotifier(SpeedFactor.x1);
+    SpeedFactor? changedFactor;
     bool? changedValue;
 
     await tester.pumpWidget(
@@ -23,6 +26,11 @@ void main() {
           selectedLocale: locale,
           onLocaleChanged: (_) {},
           examsEnabled: examsEnabled,
+          timeFactor: timeFactor,
+          onTimeFactorChanged: (value) {
+            changedFactor = value;
+            timeFactor.value = value;
+          },
           onExamsEnabledChanged: (value) {
             changedValue = value;
             examsEnabled.value = value;
@@ -41,7 +49,15 @@ void main() {
     expect(examsEnabled.value, isTrue);
     expect(find.text(hint), findsNothing);
 
+    await tester.tap(find.byKey(const Key('settings-time-factor')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('2×').last);
+    await tester.pumpAndSettle();
+    expect(changedFactor, SpeedFactor.x2);
+    expect(timeFactor.value, SpeedFactor.x2);
+
     locale.dispose();
     examsEnabled.dispose();
+    timeFactor.dispose();
   });
 }

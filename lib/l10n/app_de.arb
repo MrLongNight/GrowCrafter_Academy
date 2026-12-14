@@ -276,5 +276,8 @@
       }
     }
   },
-  "grow_room_screen_live_simulation": "Grow-Raum · Live-Simulation"
+  "grow_room_screen_live_simulation": "Grow-Raum · Live-Simulation",
+  "settings_screen_time_factor_label": "Simulationsgeschwindigkeit",
+  "settings_screen_time_factor_x1": "1×",
+  "settings_screen_time_factor_x2": "2×"
 }

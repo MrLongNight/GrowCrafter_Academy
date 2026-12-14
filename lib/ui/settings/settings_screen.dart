@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart' show ValueListenable;
+import 'package:growcrafter_academy/core/time/time_controller.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -10,6 +11,8 @@ class SettingsScreen extends StatelessWidget {
     required this.onLocaleChanged,
     required this.examsEnabled,
     required this.onExamsEnabledChanged,
+    required this.timeFactor,
+    required this.onTimeFactorChanged,
     super.key,
   });
 
@@ -24,6 +27,12 @@ class SettingsScreen extends StatelessWidget {
 
   /// Persists a changed exam preference.
   final ValueChanged<bool> onExamsEnabledChanged;
+
+  /// Current permanent simulation speed.
+  final ValueListenable<SpeedFactor> timeFactor;
+
+  /// Persists a changed permanent simulation speed.
+  final ValueChanged<SpeedFactor> onTimeFactorChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -62,6 +71,36 @@ class SettingsScreen extends StatelessWidget {
                       title: localizations.settings_screen_language_english,
                       isSelected: locale == const Locale('en'),
                       onTap: () => onLocaleChanged(const Locale('en')),
+                    ),
+                    const Divider(),
+                    ValueListenableBuilder<SpeedFactor>(
+                      valueListenable: timeFactor,
+                      builder: (context, factor, _) => ListTile(
+                        title: Text(
+                          localizations.settings_screen_time_factor_label,
+                        ),
+                        trailing: DropdownButton<SpeedFactor>(
+                          key: const Key('settings-time-factor'),
+                          value: factor,
+                          items: [
+                            DropdownMenuItem(
+                              value: SpeedFactor.x1,
+                              child: Text(
+                                localizations.settings_screen_time_factor_x1,
+                              ),
+                            ),
+                            DropdownMenuItem(
+                              value: SpeedFactor.x2,
+                              child: Text(
+                                localizations.settings_screen_time_factor_x2,
+                              ),
+                            ),
+                          ],
+                          onChanged: (next) {
+                            if (next != null) onTimeFactorChanged(next);
+                          },
+                        ),
+                      ),
                     ),
                     const Divider(),
                     ValueListenableBuilder<bool>(
