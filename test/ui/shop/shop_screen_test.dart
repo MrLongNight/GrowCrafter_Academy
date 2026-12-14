@@ -11,7 +11,7 @@ import 'package:material_ui/material_ui.dart';
 void main() {
   Future<void> pumpShop(WidgetTester tester) async {
     final initialState = GameState.initial(
-      nowUtc: DateTime.utc(2026, 1, 1),
+      nowUtc: DateTime.utc(2026, 1),
       rng: SeededRng(1),
     );
     final container = ProviderContainer(
@@ -40,7 +40,8 @@ void main() {
         ),
       ),
     );
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
   }
 
   testWidgets('catalogue displays locked categories and their course part', (
@@ -64,7 +65,6 @@ void main() {
     );
     expect(tester.takeException(), isNull);
   });
-
 
   testWidgets('purchase and equipment placement update the saved inventory', (
     tester,
