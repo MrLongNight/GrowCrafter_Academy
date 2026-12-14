@@ -516,6 +516,14 @@ def compile_scene_spec(
                     f"{asset_id}: sequence order must contain 1-based frame indexes within 1..{max_order}."
                 )
 
+        def resolved_value(field: str) -> Any:
+            manifest_value = asset.get(field)
+            if manifest_value is not None:
+                return manifest_value
+            if directive is not None and directive.get(field) is not None:
+                return directive[field]
+            return manifest_value
+
         record = dict(asset)  # Keep unknown extension fields and explicit nulls intact.
         record.update({
             "id": asset_id,
@@ -527,24 +535,16 @@ def compile_scene_spec(
             "frame_count": frame_count,
             "frames_per_sequence": columns if layout == "row_groups" else frame_count,
             "sequences": sequences,
-            "anchor_source": asset.get("anchor") if "anchor" in asset else (
-                directive.get("anchor") if directive else None
-            ),
+            "anchor_source": resolved_value("anchor"),
             "source_manifest": source_manifest,
         })
         record["integration_resolved"] = {
             "layout": layout,
             "sequences": sequences,
-            "background": asset.get("background") if "background" in asset else (
-                directive.get("background") if directive else None
-            ),
-            "blend_mode": asset.get("blend_mode") if "blend_mode" in asset else (
-                directive.get("blend_mode") if directive else None
-            ),
+            "background": resolved_value("background"),
+            "blend_mode": resolved_value("blend_mode"),
             "anchor_source": record["anchor_source"],
-            "layer": asset.get("layer") if "layer" in asset else (
-                directive.get("layer") if directive else None
-            ),
+            "layer": resolved_value("layer"),
         }
         normalized_assets.append(record)
 
