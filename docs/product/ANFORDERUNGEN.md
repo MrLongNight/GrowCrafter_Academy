@@ -15,7 +15,7 @@ Das Spiel ist so realistisch wie möglich: Zeit läuft in Echtzeit, Pflanzen ste
 
 - Nur 18+. Erwachsene mit Interesse am Anbau, Anfänger bis Fortgeschrittene. ✅
 - Start DE + EN. Der Spieler lebt virtuell in Deutschland, KCanG gilt. Kein Rechtsvergleich anderer Länder. ✅
-- Rechtlicher Rahmen und Store-Regeln: siehe `COMPLIANCE.md`. Wichtigste Folge: Der Ingame-Shop ist rein virtuell, der illegale Pfad ist abschaltbar. 🔶
+- Rechtlicher Rahmen und Store-Regeln: siehe `../legal/COMPLIANCE.md`. Wichtigste Folge: Der Ingame-Shop ist rein virtuell, der illegale Pfad ist abschaltbar. 🔶
 
 ## 3. Plattform
 
