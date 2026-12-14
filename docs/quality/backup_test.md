@@ -1,7 +1,8 @@
 # Android Auto Backup – Testprotokoll
 
-> **Ausführungsregel:** Die folgenden `adb`-Schritte sind ausschließlich als Testablauf für einen dedizierten Android-Emulator-Job in GitHub Actions gedacht. Keine lokale ADB-, Android-SDK- oder Flutter-Installation einrichten oder voraussetzen. Ein solcher Emulator-Job ist aktuell noch nicht Bestandteil der Workflows; bis er in GitHub Actions erfolgreich gelaufen ist, bleibt der reale Cloud-Backup-/Restore-Test offen.
-
+> **Status 14.12.2026:** Der dedizierte Workflow `.github/workflows/dev-test-android-backup-restore.yml` ist vorhanden und testet API 30 sowie API 35 mit Androids lokalem Backup-Transport. Der bisher dokumentierte Lauf [48496508706](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48496508706) endete am 10.12.2026 mit `cancelled`; ein erfolgreicher Emulator-Restore ist damit nicht nachgewiesen. Workflow erneut manuell starten und beide Matrix-Jobs erfolgreich prüfen. Der lokale Transport ersetzt außerdem keinen separaten Test des produktiven Google-Cloud-Backups.
+>
+> Die folgenden `adb`-Schritte sind ausschließlich als Testablauf für einen dedizierten GitHub-Actions-Emulator-Job gedacht. Keine lokale ADB-, Android-SDK- oder Flutter-Installation einrichten oder voraussetzen.
 
 Package: `com.mrlongnight.growcrafteracademy`
 
