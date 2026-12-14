@@ -110,4 +110,38 @@ void main() {
     timeFactor.dispose();
   });
 
+  testWidgets('shows the reviewed legal status and source in settings', (tester) async {
+    final locale = ValueNotifier<Locale?>(const Locale('de'));
+    final examsEnabled = ValueNotifier(true);
+    final timeFactor = ValueNotifier(SpeedFactor.x1);
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('de'),
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          ...GlobalMaterialLocalizations.delegates,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SettingsScreen(
+          selectedLocale: locale,
+          onLocaleChanged: (_) {},
+          examsEnabled: examsEnabled,
+          onExamsEnabledChanged: (_) {},
+          timeFactor: timeFactor,
+          onTimeFactorChanged: (_) {},
+          onDeleteSave: () async {},
+        ),
+      ),
+    );
+    await tester.ensureVisible(find.byKey(const Key('settings-legal-status')));
+    await tester.tap(find.byKey(const Key('settings-legal-status')));
+    await tester.pumpAndSettle();
+    expect(find.text('Zuletzt geprüft am 2026-12-10'), findsOneWidget);
+    expect(find.textContaining('ersetzen keine Rechtsberatung'), findsOneWidget);
+    expect(find.text('https://www.gesetze-im-internet.de/kcang/'), findsOneWidget);
+    locale.dispose();
+    examsEnabled.dispose();
+    timeFactor.dispose();
+  });
+
 }
