@@ -300,7 +300,7 @@ class GameAssetPipelineTests(unittest.TestCase):
             Path(__file__).resolve().parents[2]
             / ".github"
             / "workflows"
-            / "process-game-assets.yml"
+            / "assets-process-batch.yml"
         ).read_text(encoding="utf-8")
         ordered_steps = [
             "Run asset pipeline unit tests",
