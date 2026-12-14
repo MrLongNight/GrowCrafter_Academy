@@ -376,6 +376,10 @@ def compile_scene_spec(
         details = details if isinstance(details, dict) else {}
         manifest_fps = details.get("fps", asset.get("fps"))
         manifest_playback = details.get("playback", asset.get("playback"))
+        markdown_fps = directive.get("fps") if directive else None
+        markdown_playback = directive.get("playback") if directive else None
+        resolved_fps = manifest_fps if manifest_fps is not None else markdown_fps
+        resolved_playback = manifest_playback if manifest_playback is not None else markdown_playback
         for field, json_value, md_value in (
             ("fps", manifest_fps, directive.get("fps") if directive else None),
             ("playback", manifest_playback, directive.get("playback") if directive else None),
@@ -441,22 +445,27 @@ def compile_scene_spec(
                 errors.append(f"{asset_id}: every Markdown sequence must be an object.")
             # Manifest-level FPS/playback is authoritative over Markdown row values.
             for sequence in sequences:
-                for field, manifest_value in (("fps", manifest_fps), ("playback", manifest_playback)):
-                    md_value = sequence.get(field)
+                for field, manifest_value, markdown_value in (
+                    ("fps", manifest_fps, markdown_fps),
+                    ("playback", manifest_playback, markdown_playback),
+                ):
+                    row_value = sequence.get(field)
                     if manifest_value is not None:
-                        if md_value is not None and md_value != manifest_value:
+                        if row_value is not None and row_value != manifest_value:
                             _add_conflict(
-                                conflicts, errors, waivers, asset_id, field, manifest_value, md_value,
+                                conflicts, errors, waivers, asset_id, field, manifest_value, row_value,
                                 source_manifest, directive.get("source_line") if directive else None,
                             )
                         sequence[field] = manifest_value
+                    elif row_value is None and markdown_value is not None:
+                        sequence[field] = markdown_value
         elif layout == "row_groups":
             for row in range(1, rows + 1):
                 sequences.append({
                     "id": f"{asset_id}_row_{row:02d}",
                     "row": row,
-                    "fps": manifest_fps,
-                    "playback": manifest_playback or "loop",
+                    "fps": resolved_fps,
+                    "playback": resolved_playback or "loop",
                     "order": list(range(1, columns + 1)),
                 })
             if manifest_fps is None:
@@ -467,8 +476,8 @@ def compile_scene_spec(
             sequences = [{
                 "id": asset_id,
                 "row": 1,
-                "fps": manifest_fps,
-                "playback": manifest_playback or "loop",
+                "fps": resolved_fps,
+                "playback": resolved_playback or "loop",
                 "order": list(range(1, frame_count + 1)),
             }]
             if manifest_fps is None:
