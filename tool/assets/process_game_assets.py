@@ -662,21 +662,6 @@ def _mark_approved_records_stale(meta,records):
     return changed
 
 
-def _mark_approved_records_stale(meta,records):
-    by_file={record.get("file"):record for record in records if isinstance(record,dict)}
-    changed=False
-    for record in meta.get("assets",[]):
-        if not isinstance(record,dict) or not str(record.get("file","")).endswith("_OK.webp"):
-            continue
-        replacement=record["file"][:-len("_OK.webp")]+"_QA.webp"
-        if replacement in by_file:
-            for key,value in (("approval","stale"),("superseded_by",replacement)):
-                if record.get(key)!=value:
-                    record[key]=value
-                    changed=True
-    return changed
-
-
 def evaluate_qa_gate(result: dict[str, Any], waiver_data: Any) -> list[dict[str, Any]]:
     """Return FAIL frames not explicitly acknowledged by a dated file/asset waiver."""
     if isinstance(waiver_data, list):
