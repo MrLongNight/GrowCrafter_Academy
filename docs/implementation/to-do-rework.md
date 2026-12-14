@@ -2,7 +2,7 @@
 
 > **Archivstatus 14.12.2026:** M2.5 und M3.0–M3.7 sind implementiert. Diese Datei bewahrt die ursprünglichen Arbeits-Prompts als Historie; maßgeblich für den aktuellen Stand sind `docs/implementation/MVP-Implementierungsplan.md` und `docs/M3-simulation-status.md`. Die frühere Formulierung „Du kannst keinen Code ausführen“ ist überholt: Änderungen werden direkt über die GitHub-Integration vorgenommen; verbindliche Prüfungen laufen weiterhin ausschließlich über GitHub Actions.
 
-Für ChatGPT mit GitHub-Plugin. Es gibt keine lokale Toolchain: Prüfung läuft ausschließlich über GitHub Actions. Alle Prompts gelten zusätzlich zu `agents.md` und den Docs in `docs/`.
+Historische Arbeitsnotiz: Die ursprünglichen Prompts wurden für eine GitHub-Plugin-Arbeitsweise geschrieben. Sie sind nicht mehr die maßgebliche Taskquelle; verbindlich sind der aktuelle MVP-Plan, `agents.md` und die jeweils verlinkten Projektdokumente.
 
 ## Vorspann (vor jeden Prompt kopieren)
 
