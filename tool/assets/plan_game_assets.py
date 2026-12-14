@@ -17,7 +17,7 @@ from process_game_assets import (
     parse_source_name,
 )
 
-PROCESSOR_VERSION = "2.1.0"
+PROCESSOR_VERSION = "2.2.0"
 LEDGER_RELATIVE = Path("_state") / "processed_sources.json"
 
 
@@ -88,7 +88,7 @@ def _render_parameters(info: dict[str, Any], integration: dict[str, Any] | None)
             "tolerance": tolerance,
             "keep_magenta_regions": keep_regions,
         },
-        "processor_contract": "image-render-v2.1",
+        "processor_contract": "image-render-v2.2",
     }
 
 
