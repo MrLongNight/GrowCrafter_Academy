@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+- [K] Tastatur-Navigation in der Academy-Seiten- und Boden-Navigation korrigiert: Pfeil- und Tab-Navigation bewegt den Fokus explizit über die verfügbaren Navigationseinträge; Regressionstest für Pfeil-abwärts ergänzt.
+
 - [M7] M7.5: Schichtlohn-Abrechnung für Foreground, Lifecycle-Pause und Offline-Catch-up mit Wallet-Ledger-Credits, DST-Offset-Injektion, Worker-Serialisierung und Idempotenztests ergänzt.
 
 - [M7] M7.4: Atomare Shop-Käufe, Wallet-Ledger-Abbuchung, gestapeltes Inventar, Materialverbrauch, Equipment-Platzierung und Kompatibilitätswarnungen ergänzt; Savegame v7→v8.
