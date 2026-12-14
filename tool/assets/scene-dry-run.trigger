@@ -1,1 +1,1 @@
-stadt_strasse_01
+stadt_strasse_02
