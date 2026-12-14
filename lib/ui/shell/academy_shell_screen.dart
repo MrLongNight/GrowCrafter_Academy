@@ -27,21 +27,8 @@ class AcademyShellScreen extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: scheme.surface,
-      body: FocusTraversalGroup(
-        policy: ReadingOrderTraversalPolicy(),
-        child: Shortcuts(
-          shortcuts: {
-            const SingleActivator(LogicalKeyboardKey.arrowUp):
-                const PreviousFocusIntent(),
-            const SingleActivator(LogicalKeyboardKey.arrowDown):
-                const NextFocusIntent(),
-            const SingleActivator(LogicalKeyboardKey.arrowLeft):
-                const PreviousFocusIntent(),
-            const SingleActivator(LogicalKeyboardKey.arrowRight):
-                const NextFocusIntent(),
-          },
-          child: SafeArea(
-            child: LayoutBuilder(
+      body: SafeArea(
+        child: LayoutBuilder(
               builder: (context, constraints) {
                 final useBottomNavigation = constraints.maxWidth < 600;
                 final expandedNavigation = constraints.maxWidth >= 900;
@@ -88,7 +75,6 @@ class AcademyShellScreen extends ConsumerWidget {
               },
             ),
           ),
-        ),
       ),
     );
   }
@@ -201,7 +187,20 @@ class _AcademySideNavigation extends StatelessWidget {
         horizontal: AcademySpacing.small,
         vertical: AcademySpacing.medium,
       ),
-      child: Column(
+      child: FocusTraversalGroup(
+      policy: ReadingOrderTraversalPolicy(),
+      child: Shortcuts(
+        shortcuts: {
+          const SingleActivator(LogicalKeyboardKey.arrowUp):
+              const PreviousFocusIntent(),
+          const SingleActivator(LogicalKeyboardKey.arrowDown):
+              const NextFocusIntent(),
+          const SingleActivator(LogicalKeyboardKey.arrowLeft):
+              const PreviousFocusIntent(),
+          const SingleActivator(LogicalKeyboardKey.arrowRight):
+              const NextFocusIntent(),
+        },
+        child: Column(
         children: [
           Container(
             width: 48,
@@ -251,6 +250,7 @@ class _AcademySideNavigation extends StatelessWidget {
           ),
         ],
       ),
+      ),
     );
   }
 }
@@ -276,7 +276,20 @@ class _AcademyBottomNavigation extends StatelessWidget {
         border: Border(top: BorderSide(color: scheme.outlineVariant)),
       ),
       padding: const EdgeInsets.symmetric(horizontal: AcademySpacing.xSmall),
-      child: Row(
+      child: FocusTraversalGroup(
+      policy: ReadingOrderTraversalPolicy(),
+      child: Shortcuts(
+        shortcuts: {
+          const SingleActivator(LogicalKeyboardKey.arrowUp):
+              const PreviousFocusIntent(),
+          const SingleActivator(LogicalKeyboardKey.arrowDown):
+              const NextFocusIntent(),
+          const SingleActivator(LogicalKeyboardKey.arrowLeft):
+              const PreviousFocusIntent(),
+          const SingleActivator(LogicalKeyboardKey.arrowRight):
+              const NextFocusIntent(),
+        },
+        child: Row(
         children: [
           Expanded(
             child: _AcademyNavEntry(
@@ -324,6 +337,7 @@ class _AcademyBottomNavigation extends StatelessWidget {
             ),
           ),
         ],
+      ),
       ),
     );
   }
