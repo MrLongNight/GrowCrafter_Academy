@@ -288,6 +288,13 @@ class GameAssetPipelineTests(unittest.TestCase):
             "game_assets/_transfer_logs/20261213T055700Z_growshop_batch_01/batch_manifest.json",
         )
 
+    def test_cli_rejects_global_force_without_asset_selector(self):
+        import sys
+        with tempfile.TemporaryDirectory() as temp, patch.object(
+            sys, "argv", ["process_game_assets.py", "--root", temp, "--force"]
+        ):
+            self.assertEqual(process_game_assets.main(), 1)
+
     def test_workflow_enforces_required_processing_order(self):
         workflow = (
             Path(__file__).resolve().parents[2]
