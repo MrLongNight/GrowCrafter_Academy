@@ -1,4 +1,4 @@
-name: Android Backup and Restore
+name: "DEV · Android Backup & Restore Tests"
 
 on:
   workflow_dispatch:
