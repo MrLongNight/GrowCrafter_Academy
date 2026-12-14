@@ -149,12 +149,19 @@ def import_scene_documents(
     mapping_path: str | Path | None = None,
     waivers_path: str | Path | None = None,
     report_path: str | Path | None = "build/import_report.json",
+    scene_id: str | None = None,
 ) -> dict[str, Any]:
     source_dir, root = Path(source_dir), Path(root)
+    requested_scene = _safe_scene(scene_id) if scene_id else None
     manifests = sorted(
         path for path in source_dir.rglob("*.json")
         if "manifest" in path.name.casefold() and path.is_file()
+        and (requested_scene is None or path.name == f"{requested_scene}_manifest.json")
     )
+    if requested_scene and len(manifests) != 1:
+        raise ValueError(
+            f"Scene {requested_scene}: expected exactly one {requested_scene}_manifest.json in {source_dir}, found {len(manifests)}"
+        )
     if not manifests:
         print(f"No scene manifests found in {source_dir}; existing scene indexes were left unchanged.")
         empty_report = {
@@ -198,7 +205,9 @@ def import_scene_documents(
             data = json.loads(raw_bytes.decode("utf-8"))
             if not isinstance(data, dict):
                 raise ValueError("Manifest root must be a JSON object")
-            scene = _safe_scene(data.get("scene"))
+            scene = _safe_scene(data.get("scene_id") or data.get("scene"))
+            if requested_scene and scene != requested_scene:
+                raise ValueError(f"Requested scene {requested_scene}, but manifest declares {scene}")
             if scene in seen_scenes:
                 raise ValueError(f"Multiple manifests found for scene {scene}")
             seen_scenes.add(scene)
@@ -216,7 +225,10 @@ def import_scene_documents(
 
             candidates = [
                 path for path in source_dir.rglob("*.md")
-                if path.is_file() and scene in path.name.casefold()
+                if path.is_file() and (
+                    path.name == f"{scene}_summary.md"
+                    if requested_scene else scene in path.name.casefold()
+                )
             ]
             if len(candidates) != 1:
                 raise ValueError(
@@ -403,10 +415,11 @@ def main() -> int:
     parser.add_argument("--mapping", default=None)
     parser.add_argument("--waivers", default=None)
     parser.add_argument("--report", default="build/import_report.json")
+    parser.add_argument("--scene-id", default=None, help="Import only this exact scene document pair.")
     args = parser.parse_args()
     try:
         result = import_scene_documents(
-            args.source_dir, args.root, args.mapping, args.waivers, args.report
+            args.source_dir, args.root, args.mapping, args.waivers, args.report, args.scene_id
         )
     except Exception as exc:
         report_path = Path(args.report)
