@@ -795,6 +795,13 @@ class GameAssetPipelineTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "expected magenta key"):
             remove_key(image, background="magenta_#FF00FE")
 
+    def test_legacy_ff00ff_and_canonical_ff00fe_manifest_keys_are_both_supported(self):
+        image = Image.new("RGBA", (24, 24), (255, 0, 255, 255))
+        legacy = remove_key(image, background="magenta_#FF00FF")
+        canonical = remove_key(image, background="magenta_#FF00FE")
+        self.assertEqual(legacy.getpixel((0, 0))[3], 0)
+        self.assertEqual(canonical.getpixel((0, 0))[3], 0)
+
     def test_opaque_or_black_background_is_not_keyed(self):
         image = Image.new("RGBA", (24, 24), (0, 0, 0, 255))
         result = remove_key(image, background="black_#000000")
