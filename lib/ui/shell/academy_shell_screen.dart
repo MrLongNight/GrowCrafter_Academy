@@ -205,60 +205,59 @@ class _AcademySideNavigation extends StatelessWidget {
       child: FocusTraversalGroup(
         policy: ReadingOrderTraversalPolicy(),
         child: Column(
-            children: [
-              Container(
-                width: 48,
-                height: 48,
-                decoration: BoxDecoration(
-                  color: scheme.primaryContainer,
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child: Icon(Icons.eco_rounded, color: scheme.primary, size: 28),
+          children: [
+            Container(
+              width: 48,
+              height: 48,
+              decoration: BoxDecoration(
+                color: scheme.primaryContainer,
+                borderRadius: BorderRadius.circular(16),
               ),
-              const SizedBox(height: AcademySpacing.xLarge),
-              _AcademyNavEntry(
-                entryKey: const Key('academy-nav-home'),
-                focusLabel: 'academy-nav-home',
-                label: l10n.academy_nav_home,
-                icon: Icons.home_outlined,
-                expanded: expanded,
-                selected: true,
-              ),
-              _AcademyNavEntry(
-                entryKey: const Key('academy-nav-learning'),
-                focusLabel: 'academy-nav-learning',
-                label: l10n.academy_nav_learning,
-                icon: Icons.menu_book_outlined,
-                expanded: expanded,
-                unavailableLabel: unavailableLabel,
-              ),
-              _AcademyNavEntry(
-                entryKey: const Key('academy-nav-shop'),
-                focusLabel: 'academy-nav-shop',
-                label: l10n.academy_nav_shop,
-                icon: Icons.storefront_outlined,
-                expanded: expanded,
-                unavailableLabel: unavailableLabel,
-              ),
-              _AcademyNavEntry(
-                entryKey: const Key('academy-nav-diary'),
-                focusLabel: 'academy-nav-diary',
-                label: l10n.academy_nav_diary,
-                icon: Icons.auto_stories_outlined,
-                expanded: expanded,
-                unavailableLabel: unavailableLabel,
-              ),
-              const Spacer(),
-              _AcademyNavEntry(
-                entryKey: const Key('academy-nav-menu'),
-                focusLabel: 'academy-nav-menu',
-                label: l10n.academy_nav_menu,
-                icon: Icons.menu_rounded,
-                expanded: expanded,
-                onTap: onReturnToMenu,
-              ),
-            ],
-          ),
+              child: Icon(Icons.eco_rounded, color: scheme.primary, size: 28),
+            ),
+            const SizedBox(height: AcademySpacing.xLarge),
+            _AcademyNavEntry(
+              entryKey: const Key('academy-nav-home'),
+              focusLabel: 'academy-nav-home',
+              label: l10n.academy_nav_home,
+              icon: Icons.home_outlined,
+              expanded: expanded,
+              selected: true,
+            ),
+            _AcademyNavEntry(
+              entryKey: const Key('academy-nav-learning'),
+              focusLabel: 'academy-nav-learning',
+              label: l10n.academy_nav_learning,
+              icon: Icons.menu_book_outlined,
+              expanded: expanded,
+              unavailableLabel: unavailableLabel,
+            ),
+            _AcademyNavEntry(
+              entryKey: const Key('academy-nav-shop'),
+              focusLabel: 'academy-nav-shop',
+              label: l10n.academy_nav_shop,
+              icon: Icons.storefront_outlined,
+              expanded: expanded,
+              unavailableLabel: unavailableLabel,
+            ),
+            _AcademyNavEntry(
+              entryKey: const Key('academy-nav-diary'),
+              focusLabel: 'academy-nav-diary',
+              label: l10n.academy_nav_diary,
+              icon: Icons.auto_stories_outlined,
+              expanded: expanded,
+              unavailableLabel: unavailableLabel,
+            ),
+            const Spacer(),
+            _AcademyNavEntry(
+              entryKey: const Key('academy-nav-menu'),
+              focusLabel: 'academy-nav-menu',
+              label: l10n.academy_nav_menu,
+              icon: Icons.menu_rounded,
+              expanded: expanded,
+              onTap: onReturnToMenu,
+            ),
+          ],
         ),
       ),
     );
@@ -289,59 +288,58 @@ class _AcademyBottomNavigation extends StatelessWidget {
       child: FocusTraversalGroup(
         policy: ReadingOrderTraversalPolicy(),
         child: Row(
-            children: [
-              Expanded(
-                child: _AcademyNavEntry(
-                  entryKey: const Key('academy-nav-home'),
-                  focusLabel: 'academy-nav-home',
-                  label: l10n.academy_nav_home,
-                  icon: Icons.home_outlined,
-                  compactBottom: true,
-                  selected: true,
-                ),
+          children: [
+            Expanded(
+              child: _AcademyNavEntry(
+                entryKey: const Key('academy-nav-home'),
+                focusLabel: 'academy-nav-home',
+                label: l10n.academy_nav_home,
+                icon: Icons.home_outlined,
+                compactBottom: true,
+                selected: true,
               ),
-              Expanded(
-                child: _AcademyNavEntry(
-                  entryKey: const Key('academy-nav-learning'),
-                  focusLabel: 'academy-nav-learning',
-                  label: l10n.academy_nav_learning,
-                  icon: Icons.menu_book_outlined,
-                  compactBottom: true,
-                  unavailableLabel: unavailableLabel,
-                ),
+            ),
+            Expanded(
+              child: _AcademyNavEntry(
+                entryKey: const Key('academy-nav-learning'),
+                focusLabel: 'academy-nav-learning',
+                label: l10n.academy_nav_learning,
+                icon: Icons.menu_book_outlined,
+                compactBottom: true,
+                unavailableLabel: unavailableLabel,
               ),
-              Expanded(
-                child: _AcademyNavEntry(
-                  entryKey: const Key('academy-nav-shop'),
-                  focusLabel: 'academy-nav-shop',
-                  label: l10n.academy_nav_shop,
-                  icon: Icons.storefront_outlined,
-                  compactBottom: true,
-                  unavailableLabel: unavailableLabel,
-                ),
+            ),
+            Expanded(
+              child: _AcademyNavEntry(
+                entryKey: const Key('academy-nav-shop'),
+                focusLabel: 'academy-nav-shop',
+                label: l10n.academy_nav_shop,
+                icon: Icons.storefront_outlined,
+                compactBottom: true,
+                unavailableLabel: unavailableLabel,
               ),
-              Expanded(
-                child: _AcademyNavEntry(
-                  entryKey: const Key('academy-nav-diary'),
-                  focusLabel: 'academy-nav-diary',
-                  label: l10n.academy_nav_diary,
-                  icon: Icons.auto_stories_outlined,
-                  compactBottom: true,
-                  unavailableLabel: unavailableLabel,
-                ),
+            ),
+            Expanded(
+              child: _AcademyNavEntry(
+                entryKey: const Key('academy-nav-diary'),
+                focusLabel: 'academy-nav-diary',
+                label: l10n.academy_nav_diary,
+                icon: Icons.auto_stories_outlined,
+                compactBottom: true,
+                unavailableLabel: unavailableLabel,
               ),
-              Expanded(
-                child: _AcademyNavEntry(
-                  entryKey: const Key('academy-nav-menu'),
-                  focusLabel: 'academy-nav-menu',
-                  label: l10n.academy_nav_menu,
-                  icon: Icons.menu_rounded,
-                  compactBottom: true,
-                  onTap: onReturnToMenu,
-                ),
+            ),
+            Expanded(
+              child: _AcademyNavEntry(
+                entryKey: const Key('academy-nav-menu'),
+                focusLabel: 'academy-nav-menu',
+                label: l10n.academy_nav_menu,
+                icon: Icons.menu_rounded,
+                compactBottom: true,
+                onTap: onReturnToMenu,
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
