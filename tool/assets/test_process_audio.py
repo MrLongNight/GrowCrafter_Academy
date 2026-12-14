@@ -89,6 +89,35 @@ class AudioIncrementalTests(unittest.TestCase):
                 process_root(root)
             self.assertEqual(meta.read_text(encoding="utf-8"), "{ invalid json")
 
+    def test_legacy_audio_output_seeds_hash_ledger_without_rerendering(self):
+        import json
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp) / "game_assets"
+            folder = root / "audio" / "music"
+            folder.mkdir(parents=True)
+            source = folder / "ambient_loop_NEW.wav"
+            source.write_bytes(b"existing-source")
+            output = folder / "ambient_loop_QA.ogg"
+            output.write_bytes(b"existing-qa")
+            output_hash = hashlib.sha256(output.read_bytes()).hexdigest()
+            (folder / "assets_meta.json").write_text(json.dumps({
+                "audio": [{"file": output.name, "status": "QA", "sha256": output_hash}]
+            }), encoding="utf-8")
+            result_path = Path(temp) / "build" / "audio_process_result.json"
+
+            with patch("process_audio.process_file") as process:
+                process_root(root, result_file=result_path)
+                process.assert_not_called()
+
+            ledger = json.loads((root / "_state" / "processed_sources.json").read_text(encoding="utf-8"))
+            entry = ledger["sources"]["audio/music/ambient_loop_NEW.wav"]
+            self.assertEqual(entry["sha256"], hashlib.sha256(source.read_bytes()).hexdigest())
+            self.assertEqual(entry["output_sha256"], output_hash)
+            result = json.loads(result_path.read_text(encoding="utf-8"))
+            self.assertEqual(result["skipped"], 1)
+            self.assertTrue(any("legacy" in warning.lower() for warning in result["warnings"]))
+
     def test_audio_process_result_records_qa_failures_for_final_gate(self):
         from unittest.mock import patch
         with tempfile.TemporaryDirectory() as temp:
