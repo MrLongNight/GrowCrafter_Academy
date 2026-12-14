@@ -25,11 +25,11 @@ class AudioIncrementalTests(unittest.TestCase):
             info = {"name": "ambient", "kind": "loop", "ext": "wav"}
             digest = hashlib.sha256(source.read_bytes()).hexdigest()
             ledger = {"sources": {
-                "audio/music/ambient_loop_NEW.wav": {
+                "audio/music/ambient__loop_NEW.wav": {
                     "sha256": digest,
                     "processor_version": f"audio-{AUDIO_PROCESSOR_VERSION}",
                     "params_hash": _audio_params_hash(info, source),
-                    "outputs": ["audio/music/ambient_loop_QA.ogg"],
+                    "outputs": ["audio/music/ambient__loop_QA.ogg"],
                     "status": "QA",
                 }
             }}
@@ -49,9 +49,9 @@ class AudioIncrementalTests(unittest.TestCase):
             info = {"name": "click", "kind": "oneshot", "ext": "wav"}
             digest = hashlib.sha256(source.read_bytes()).hexdigest()
             ledger = {"sources": {
-                "audio/click_oneshot_NEW.wav": {
+                "audio/click__oneshot_NEW.wav": {
                     "sha256": digest,
-                    "processor_version": AUDIO_PROCESSOR_VERSION,
+                    "processor_version": f"audio-{AUDIO_PROCESSOR_VERSION}",
                     "params_hash": _audio_params_hash(info, source),
                     "outputs": ["audio/click__oneshot_QA.ogg"],
                     "status": "QA",
@@ -59,13 +59,13 @@ class AudioIncrementalTests(unittest.TestCase):
             }}
 
             self.assertTrue(_audio_needs_processing(source, root, info, ledger))
-            (folder / "click_oneshot_QA.ogg").write_bytes(b"qa")
+            (folder / "click__oneshot_QA.ogg").write_bytes(b"qa")
             self.assertFalse(_audio_needs_processing(source, root, info, ledger))
             fail_path = folder / "click__oneshot_FAIL.ogg"
             fail_path.write_bytes(b"fail")
             self.assertTrue(_audio_needs_processing(source, root, info, ledger))
             fail_path.unlink()
-            ledger["sources"]["audio/click_oneshot_NEW.wav"]["status"] = "FAIL"
+            ledger["sources"]["audio/click__oneshot_NEW.wav"]["status"] = "FAIL"
             self.assertTrue(_audio_needs_processing(source, root, info, ledger))
 
     def test_audio_selector_rejects_bare_name_in_multiple_scenes(self):
@@ -85,7 +85,7 @@ class AudioIncrementalTests(unittest.TestCase):
             root = Path(temp) / "game_assets"
             folder = root / "audio"
             folder.mkdir(parents=True)
-            source = folder / "click_oneshot_NEW.wav"
+            source = folder / "click__oneshot_NEW.wav"
             source.write_bytes(b"source")
             meta = folder / "assets_meta.json"
             meta.write_text("{ invalid json", encoding="utf-8")
@@ -100,9 +100,9 @@ class AudioIncrementalTests(unittest.TestCase):
             root = Path(temp) / "game_assets"
             folder = root / "audio" / "music"
             folder.mkdir(parents=True)
-            source = folder / "ambient_loop_NEW.wav"
+            source = folder / "ambient__loop_NEW.wav"
             source.write_bytes(b"existing-source")
-            output = folder / "ambient_loop_QA.ogg"
+            output = folder / "ambient__loop_QA.ogg"
             output.write_bytes(b"existing-qa")
             output_hash = hashlib.sha256(output.read_bytes()).hexdigest()
             (folder / "assets_meta.json").write_text(json.dumps({
@@ -115,7 +115,7 @@ class AudioIncrementalTests(unittest.TestCase):
                 process.assert_not_called()
 
             ledger = json.loads((root / "_state" / "processed_sources.json").read_text(encoding="utf-8"))
-            entry = ledger["sources"]["audio/music/ambient_loop_NEW.wav"]
+            entry = ledger["sources"]["audio/music/ambient__loop_NEW.wav"]
             self.assertEqual(entry["sha256"], hashlib.sha256(source.read_bytes()).hexdigest())
             self.assertEqual(entry["output_sha256"], output_hash)
             result = json.loads(result_path.read_text(encoding="utf-8"))
@@ -128,10 +128,10 @@ class AudioIncrementalTests(unittest.TestCase):
             root = Path(temp) / "game_assets"
             folder = root / "audio"
             folder.mkdir(parents=True)
-            source = folder / "click_oneshot_NEW.wav"
+            source = folder / "click__oneshot_NEW.wav"
             source.write_bytes(b"source")
             result_path = Path(temp) / "build" / "audio_process_result.json"
-            failed_output = folder / "click_oneshot_FAIL.ogg"
+            failed_output = folder / "click__oneshot_FAIL.ogg"
 
             def fake_process_file(_source):
                 failed_output.write_bytes(b"fail")

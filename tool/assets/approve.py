@@ -66,7 +66,7 @@ def _resolve_files(root: Path, files: list[str] | None, scene: str | None,
     # sequences remain ambiguous and must be selected explicitly.
     grouped = [
         path for path in candidates
-        if re.search(r"_trans_g\\d+_f\\d+_QA$", path.stem, flags=re.IGNORECASE)
+        if re.search(r"_trans_g\d+_f\d+_QA$", path.stem, flags=re.IGNORECASE)
     ]
     if grouped:
         candidates = grouped
