@@ -221,6 +221,8 @@ def _audio_needs_processing(source, root, info, ledger, force=False):
         return True
     if entry.get("processor_version") != f"audio-{AUDIO_PROCESSOR_VERSION}":
         return True
+    if str(entry.get("status", "")).upper() == "FAIL":
+        return True
     if entry.get("params_hash") != _audio_params_hash(info, source):
         return True
     recorded_outputs = entry.get("outputs", [])
