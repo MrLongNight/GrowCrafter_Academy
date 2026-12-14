@@ -79,10 +79,7 @@ class AcademyShellScreen extends ConsumerWidget {
   }
 }
 
-KeyEventResult _handleNavigationEntryKeyEvent(
-  FocusNode node,
-  KeyEvent event,
-) {
+KeyEventResult _handleNavigationEntryKeyEvent(FocusNode node, KeyEvent event) {
   if (event is! KeyDownEvent) return KeyEventResult.ignored;
 
   if (event.logicalKey == LogicalKeyboardKey.arrowDown ||
@@ -207,7 +204,10 @@ class _AcademySideNavigation extends StatelessWidget {
       ),
       child: FocusTraversalGroup(
         policy: ReadingOrderTraversalPolicy(),
-        child: Column(
+        child: Focus(
+          canRequestFocus: false,
+          onKeyEvent: _handleNavigationKeyEvent,
+          child: Column(
             children: [
               Container(
                 width: 48,
@@ -291,7 +291,10 @@ class _AcademyBottomNavigation extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: AcademySpacing.xSmall),
       child: FocusTraversalGroup(
         policy: ReadingOrderTraversalPolicy(),
-        child: Row(
+        child: Focus(
+          canRequestFocus: false,
+          onKeyEvent: _handleNavigationKeyEvent,
+          child: Row(
             children: [
               Expanded(
                 child: _AcademyNavEntry(
