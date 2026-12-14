@@ -68,6 +68,18 @@ class RuntimeManifestMetadataTests(unittest.TestCase):
             sync(self.root, self.runtime, self.pubspec, run_check=False, strict=True)
         self.assertFalse((self.runtime / "manifest.json").exists())
 
+    def test_non_strict_mode_mirrors_stale_approval_as_stale(self):
+        stale = dict(self.record)
+        stale["approval"] = "stale"
+        self.write_meta(stale)
+
+        count = sync(self.root, self.runtime, self.pubspec, run_check=False, strict=False)
+
+        self.assertEqual(count, 1)
+        data = json.loads((self.runtime / "manifest.json").read_text())
+        self.assertEqual(data["assets"][0]["status"], "stale")
+        self.assertEqual(data["assets"][0]["approval"], "stale")
+
     def test_strict_mode_rejects_stale_approval(self):
         stale = dict(self.record)
         stale["approval"] = "stale"
