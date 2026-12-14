@@ -76,6 +76,19 @@ class AudioIncrementalTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "ambiguous across scenes"):
                 _select_audio_sources(root, [first, second], ["fan"])
 
+    def test_audio_processing_does_not_replace_malformed_shared_metadata(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp) / "game_assets"
+            folder = root / "audio"
+            folder.mkdir(parents=True)
+            source = folder / "click_oneshot_NEW.wav"
+            source.write_bytes(b"source")
+            meta = folder / "assets_meta.json"
+            meta.write_text("{ invalid json", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Cannot read audio metadata"):
+                process_root(root)
+            self.assertEqual(meta.read_text(encoding="utf-8"), "{ invalid json")
+
     def test_audio_process_result_records_qa_failures_for_final_gate(self):
         from unittest.mock import patch
         with tempfile.TemporaryDirectory() as temp:
