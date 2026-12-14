@@ -4,7 +4,7 @@
 - **Stil:** 2D Adult Comic / Cartoon Game Art mit dunkelbraunen Outlines (`#3B2A20`), flachem Cel-Shading und Lichtquelle oben links.
 - **Farbpalette:** Salbeigrau (`#D4DBD7`), helle Eiche (`#C28E5C`), Mattschwarz (`#2B2B33`), Silber (`#C9D1D6`), Pflanzengrün (`#5FAE4B` / `#3E7F3A`), Terrakotta (`#F28C28`), Blau (`#4C9BE8`).
 - **Keying & Blending:**
-  - Sprite-/Loop-Sheets auf flachem Magenta (`#FF00FF`) per Chroma-Key / Magenta-Maske freistellen.
+  - Sprite-/Loop-Sheets auf flachem Magenta (`#FF00FE`) per Chroma-Key / Magenta-Maske freistellen.
   - Licht-/FX-Overlays auf reinem Schwarz (`#000000`) mit `BlendMode.screen` oder `BlendMode.add` über die Szene legen.
   - Standlinie (`bottom_center`) pro Zeile/Loop exakt beibehalten.
   - Bei `designer_floor_lamps` (Nr. 09) Row 2 mit Skalierungsfaktor `0.5` gegenüber Row 1 einsetzen.
