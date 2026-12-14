@@ -111,6 +111,26 @@ class SceneSpecResolutionTests(unittest.TestCase):
         result = compile_scene_spec(self._manifest(layout="row_groups", frame_count=7), "# Guide")
         self.assertTrue(any("frame_count" in error for error in result["errors"]))
 
+    def test_markdown_fills_null_top_level_integration_fields_without_erasing_manifest_nulls(self):
+        manifest = self._manifest(
+            layout="row_groups",
+            anchor=None,
+            background=None,
+            blend_mode=None,
+            layer=None,
+        )
+        result = compile_scene_spec(manifest, self._guide(
+            '{"asset":"fan","anchor":"bottom_center","background":"magenta_#FF00FE",'
+            '"blend_mode":"normal","layer":"l2_dynamic",'
+            '"sequences":[{"row":1},{"row":2}]}'
+        ))
+        record = result["assets"][0]
+        self.assertIsNone(record["background"])
+        self.assertEqual(record["integration_resolved"]["background"], "magenta_#FF00FE")
+        self.assertEqual(record["integration_resolved"]["anchor_source"], "bottom_center")
+        self.assertEqual(record["integration_resolved"]["blend_mode"], "normal")
+        self.assertEqual(record["integration_resolved"]["layer"], "l2_dynamic")
+
     def test_manifest_fields_and_null_values_are_preserved(self):
         manifest = self._manifest(layout="row_groups", custom_animation={"mode": "swing"}, background=None)
         result = compile_scene_spec(manifest, self._guide(
