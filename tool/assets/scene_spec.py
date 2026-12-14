@@ -394,6 +394,43 @@ def compile_scene_spec(
                     source_manifest, directive.get("source_line") if directive else None,
                 )
 
+        effective_background = asset.get("background")
+        if effective_background is None and directive is not None:
+            effective_background = directive.get("background")
+        if effective_background is not None:
+            valid_background = (
+                isinstance(effective_background, str)
+                and (
+                    re.fullmatch(r"magenta_#[0-9A-Fa-f]{6}", effective_background)
+                    or re.fullmatch(r"black_#[0-9A-Fa-f]{6}", effective_background)
+                    or (
+                        effective_background.startswith("opaque_")
+                        and len(effective_background) > len("opaque_")
+                    )
+                )
+            )
+            if not valid_background:
+                errors.append(
+                    f"{asset_id}: invalid background {effective_background!r}; "
+                    "expected magenta_#RRGGBB, black_#RRGGBB or opaque_*."
+                )
+
+        effective_blend = asset.get("blend_mode")
+        if effective_blend is None and directive is not None:
+            effective_blend = directive.get("blend_mode")
+        if effective_blend is not None and effective_blend not in {"normal", "screen", "plus"}:
+            errors.append(
+                f"{asset_id}: invalid blend_mode {effective_blend!r}; expected normal, screen or plus."
+            )
+        if effective_blend in {"screen", "plus"}:
+            if mode != "full" or not (
+                isinstance(effective_background, str)
+                and effective_background.startswith(("black_", "opaque_"))
+            ):
+                errors.append(
+                    f"{asset_id}: screen/plus blend requires mode full and an explicit black_*/opaque_* background."
+                )
+
         manifest_sequences = asset.get("sequences")
         md_sequences = directive.get("sequences") if directive else None
         if manifest_sequences is not None and not isinstance(manifest_sequences, list):
