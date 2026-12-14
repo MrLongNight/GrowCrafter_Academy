@@ -1,4 +1,4 @@
-name: Simulation Balance Report
+name: "DEV · Simulation Balance QA"
 
 on:
   workflow_dispatch:
