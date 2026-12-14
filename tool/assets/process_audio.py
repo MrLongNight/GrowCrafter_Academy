@@ -162,6 +162,46 @@ def _audio_params_hash(info, source):
     ).hexdigest()
 
 
+def _seed_legacy_audio_ledger_entry(source, root, info, meta, ledger):
+    """Bootstrap a hash baseline only when a legacy QA/OK output matches its metadata hash."""
+    relative = source.relative_to(root).as_posix()
+    if relative in ledger.get("sources", {}):
+        return None
+    for status in ("QA", "OK"):
+        output = source.with_name(f"{info['name']}_{info['kind']}_{status}.ogg")
+        if not output.is_file():
+            continue
+        record = next(
+            (
+                item for item in meta.get("audio", [])
+                if isinstance(item, dict)
+                and item.get("file") == output.name
+                and str(item.get("status", "")).upper() == status
+            ),
+            None,
+        )
+        if not isinstance(record, dict):
+            continue
+        output_digest = hashlib.sha256(output.read_bytes()).hexdigest()
+        if record.get("sha256") != output_digest:
+            continue
+        ledger.setdefault("sources", {})[relative] = {
+            "sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
+            "processor_version": f"audio-{AUDIO_PROCESSOR_VERSION}",
+            "params_hash": _audio_params_hash(info, source),
+            "outputs": [output.relative_to(root).as_posix()],
+            "output_sha256": output_digest,
+            "processed_at": record.get("processed_at") or "legacy-baseline",
+            "status": status,
+            "legacy_baseline": True,
+        }
+        return (
+            f"Legacy {status} output {output.name} matched assets_meta.json; "
+            "current source hash was adopted as the initial baseline, but historical source provenance is unverified."
+        )
+    return None
+
+
 def _audio_needs_processing(source, root, info, ledger, force=False):
     source = Path(source)
     root = Path(root)
@@ -184,11 +224,20 @@ def _audio_needs_processing(source, root, info, ledger, force=False):
     if entry.get("params_hash") != _audio_params_hash(info, source):
         return True
     recorded_outputs = entry.get("outputs", [])
-    recorded_exists = any(
-        (root / str(output)).is_file()
+    candidates = [
+        root / str(output)
         for output in recorded_outputs if isinstance(output, str)
-    )
-    return not (recorded_exists or qa.is_file() or ok.is_file())
+    ] + [qa, ok]
+    existing_outputs = [path for path in candidates if path.is_file()]
+    if not existing_outputs:
+        return True
+    expected_output_hash = entry.get("output_sha256")
+    if expected_output_hash and not any(
+        hashlib.sha256(path.read_bytes()).hexdigest() == expected_output_hash
+        for path in existing_outputs
+    ):
+        return True
+    return False
 
 
 def _select_audio_sources(root, sources, selectors):
@@ -260,6 +309,7 @@ def process_root(root="game_assets", force=False, only=None, result_file=None):
     ledger_changed = False
     skipped = 0
     failed_sources = []
+    warnings = []
     all_sources = sorted(
         p for p in root.rglob("*")
         if p.is_file() and p.suffix.lower() in EXTS and p.stem.endswith("_NEW")
@@ -291,6 +341,14 @@ def process_root(root="game_assets", force=False, only=None, result_file=None):
                 failed_sources.append({"source": source.relative_to(root).as_posix(), "error": str(exc)})
                 report.append(f"- FAIL {source.name}: {exc}")
                 continue
+            if not force:
+                seed_warning = _seed_legacy_audio_ledger_entry(source, root, info, meta, ledger)
+                if seed_warning:
+                    warnings.append(seed_warning)
+                    ledger_changed = True
+                    skipped += 1
+                    report.append(f"- SKIP {source.name}: legacy QA/OK output seeded into the source-hash ledger")
+                    continue
             if not _audio_needs_processing(source, root, info, ledger, force=force):
                 skipped += 1
                 report.append(f"- SKIP {source.name}: source hash, processor and output are unchanged")
@@ -340,6 +398,7 @@ def process_root(root="game_assets", force=False, only=None, result_file=None):
                 "processor_version": f"audio-{AUDIO_PROCESSOR_VERSION}",
                 "params_hash": _audio_params_hash(info, source),
                 "outputs": [relative_output],
+                "output_sha256": hashlib.sha256(output.read_bytes()).hexdigest() if output.is_file() else record.get("sha256"),
                 "processed_at": dt.datetime.now(dt.timezone.utc).isoformat(),
                 "status": record.get("status", "FAIL"),
             }
@@ -365,6 +424,7 @@ def process_root(root="game_assets", force=False, only=None, result_file=None):
                 "processed": processed,
                 "skipped": skipped,
                 "failed_sources": failed_sources,
+                "warnings": warnings,
             }, indent=2, ensure_ascii=False) + "\n",
             encoding="utf-8",
         )
