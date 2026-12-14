@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from sync_drive_transfer import merge_transfer_mapping_data
+from sync_drive_transfer import merge_transfer_mapping_data, _manifest
 from process_game_assets import evaluate_qa_gate, process_root, _write_process_summary
 from asset_selection import resolve_asset_selection
 from validate_pipeline_state import validate_pipeline_state
@@ -58,6 +58,30 @@ class MappingMergeTests(unittest.TestCase):
         }]}
         with self.assertRaisesRegex(ValueError, "repo_target_path"):
             merge_transfer_mapping_data(repo, drive)
+
+    def test_manifest_resolution_rejects_drive_target_override(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            drive = base / "drive"
+            drive.mkdir()
+            repository_mapping = base / "transfer_mapping.json"
+            repository_mapping.write_text(json.dumps({
+                "items": [{
+                    "source_filename": "shared.jpg",
+                    "repo_target_path": "game_assets/scenes/growshop/a__full__raw_NEW.jpg",
+                    "sequence_layout": "row_groups",
+                }]
+            }), encoding="utf-8")
+            (drive / "transfer_mapping.json").write_text(json.dumps({
+                "items": [{
+                    "source_filename": "shared.jpg",
+                    "repo_target_path": "game_assets/scenes/growshop/b__full__raw_NEW.jpg",
+                    "sequence_layout": "single_sequence",
+                }]
+            }), encoding="utf-8")
+
+            with self.assertRaisesRegex(ValueError, "Mapping conflict"):
+                _manifest(drive, repository_mapping)
 
     def test_conflicting_sequence_layout_is_rejected(self):
         repo = {"items": [{
