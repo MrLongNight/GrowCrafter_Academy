@@ -99,10 +99,10 @@ KeyEventResult _handleNavigationKeyEvent(FocusNode node, KeyEvent event) {
 
 class _AcademyTopBar extends StatelessWidget {
   const _AcademyTopBar({
-required this.showCoins,
-required this.coinCount,
-required this.onOpenGame,
-required this.onOpenSettings,
+    required this.showCoins,
+    required this.coinCount,
+    required this.onOpenGame,
+    required this.onOpenSettings,
   });
 
   final bool showCoins;
@@ -112,79 +112,79 @@ required this.onOpenSettings,
 
   @override
   Widget build(BuildContext context) {
-final l10n = AppLocalizations.of(context)!;
-final scheme = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context)!;
+    final scheme = Theme.of(context).colorScheme;
 
-return Container(
-  height: 68,
-  padding: const EdgeInsets.symmetric(horizontal: AcademySpacing.large),
-  decoration: BoxDecoration(
-    color: scheme.surface,
-    border: Border(bottom: BorderSide(color: scheme.outlineVariant)),
-  ),
-  child: Row(
-    children: [
-      Expanded(
-        child: Text(
-          l10n.app_shell_title,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: Theme.of(context).textTheme.titleLarge
-              ?.copyWith(fontWeight: FontWeight.w800),
-        ),
+    return Container(
+      height: 68,
+      padding: const EdgeInsets.symmetric(horizontal: AcademySpacing.large),
+      decoration: BoxDecoration(
+        color: scheme.surface,
+        border: Border(bottom: BorderSide(color: scheme.outlineVariant)),
       ),
-      if (showCoins && coinCount != null) ...[
-        Container(
-          constraints: const BoxConstraints(minHeight: 40),
-          padding: const EdgeInsets.symmetric(horizontal: 12),
-          decoration: BoxDecoration(
-            color: scheme.secondaryContainer,
-            borderRadius: BorderRadius.circular(20),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              l10n.app_shell_title,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.titleLarge
+                  ?.copyWith(fontWeight: FontWeight.w800),
+            ),
           ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                Icons.toll_outlined,
-                size: 18,
-                color: scheme.onSecondaryContainer,
+          if (showCoins && coinCount != null) ...[
+            Container(
+              constraints: const BoxConstraints(minHeight: 40),
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              decoration: BoxDecoration(
+                color: scheme.secondaryContainer,
+                borderRadius: BorderRadius.circular(20),
               ),
-              const SizedBox(width: 6),
-              Text(
-                l10n.academy_shell_coins(coinCount!),
-                style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                  color: scheme.onSecondaryContainer,
-                  fontWeight: FontWeight.w700,
-                ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.toll_outlined,
+                    size: 18,
+                    color: scheme.onSecondaryContainer,
+                  ),
+                  const SizedBox(width: 6),
+                  Text(
+                    l10n.academy_shell_coins(coinCount!),
+                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                      color: scheme.onSecondaryContainer,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ],
               ),
-            ],
+            ),
+            const SizedBox(width: AcademySpacing.small),
+          ],
+          IconButton(
+            key: const Key('academy-open-grow-room'),
+            tooltip: l10n.menu_grow_room,
+            onPressed: onOpenGame,
+            icon: const Icon(Icons.videogame_asset_outlined),
           ),
-        ),
-        const SizedBox(width: AcademySpacing.small),
-      ],
-      IconButton(
-        key: const Key('academy-open-grow-room'),
-        tooltip: l10n.menu_grow_room,
-        onPressed: onOpenGame,
-        icon: const Icon(Icons.videogame_asset_outlined),
+          IconButton(
+            key: const Key('academy-open-settings'),
+            tooltip: l10n.home_screen_settings_action,
+            onPressed: onOpenSettings,
+            icon: const Icon(Icons.settings_outlined),
+          ),
+        ],
       ),
-      IconButton(
-        key: const Key('academy-open-settings'),
-        tooltip: l10n.home_screen_settings_action,
-        onPressed: onOpenSettings,
-        icon: const Icon(Icons.settings_outlined),
-      ),
-    ],
-  ),
-);
+    );
   }
 }
 
 class _AcademySideNavigation extends StatelessWidget {
   const _AcademySideNavigation({
-required this.expanded,
-required this.onReturnToMenu,
-required this.unavailableLabel,
+    required this.expanded,
+    required this.onReturnToMenu,
+    required this.unavailableLabel,
   });
 
   final bool expanded;
@@ -193,23 +193,23 @@ required this.unavailableLabel,
 
   @override
   Widget build(BuildContext context) {
-final scheme = Theme.of(context).colorScheme;
-final l10n = AppLocalizations.of(context)!;
+    final scheme = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context)!;
 
-return Container(
-  key: const Key('academy-side-navigation'),
-  width: expanded ? 224 : 76,
-  color: scheme.surfaceContainerLow,
-  padding: const EdgeInsets.symmetric(
-    horizontal: AcademySpacing.small,
-    vertical: AcademySpacing.medium,
-  ),
-  child: FocusTraversalGroup(
-    policy: ReadingOrderTraversalPolicy(),
-    child: Focus(
-      canRequestFocus: false,
-      onKeyEvent: _handleNavigationKeyEvent,
-      child: Column(
+    return Container(
+      key: const Key('academy-side-navigation'),
+      width: expanded ? 224 : 76,
+      color: scheme.surfaceContainerLow,
+      padding: const EdgeInsets.symmetric(
+        horizontal: AcademySpacing.small,
+        vertical: AcademySpacing.medium,
+      ),
+      child: FocusTraversalGroup(
+        policy: ReadingOrderTraversalPolicy(),
+        child: Focus(
+          canRequestFocus: false,
+          onKeyEvent: _handleNavigationKeyEvent,
+          child: Column(
             children: [
               Container(
                 width: 48,
@@ -218,11 +218,7 @@ return Container(
                   color: scheme.primaryContainer,
                   borderRadius: BorderRadius.circular(16),
                 ),
-                child: Icon(
-                  Icons.eco_rounded,
-                  color: scheme.primary,
-                  size: 28,
-                ),
+                child: Icon(Icons.eco_rounded, color: scheme.primary, size: 28),
               ),
               const SizedBox(height: AcademySpacing.xLarge),
               _AcademyNavEntry(
@@ -265,8 +261,7 @@ return Container(
           ),
         ),
       ),
-    ),
-  );
+    );
   }
 }
 
@@ -347,8 +342,7 @@ class _AcademyBottomNavigation extends StatelessWidget {
           ),
         ),
       ),
-    ),
-  );
+    );
   }
 }
 
