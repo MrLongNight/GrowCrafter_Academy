@@ -120,7 +120,7 @@ jobs:
           set -euo pipefail
           args=(--root game_assets --qa-dir build/asset-qa --result-file build/asset-qa/process_result.json)
           if [[ "$FORCE_REPROCESS" == "true" ]]; then
-            while IFS= read -r selector; do args+=(--only "$selector"); done < <(python -c 'import json; print("\\n".join(json.load(open("build/scene_selection.json"))["selectors"]))')
+            while IFS= read -r selector; do args+=(--only "$selector"); done < <(python -c 'import json; print("\n".join(json.load(open("build/scene_selection.json"))["selectors"]))')
             args+=(--force)
           else
             args+=(--plan build/plan.json)

@@ -53,7 +53,7 @@ def resolve_scene(root: str | Path, scene_id: str, docs_dir: str | Path | None =
         target = asset.get("repo_target_path") or asset.get("repo_path") or asset.get("target_path")
         if not isinstance(target, str) or not target.strip():
             raise ValueError(f"Scene {scene}: assets[{index}] has no repo_target_path")
-        normalized = target.replace("\\\\", "/")
+        normalized = target.replace("\\", "/")
         relative = PurePosixPath(normalized)
         if relative.is_absolute() or any(part in {"", ".", ".."} for part in relative.parts):
             raise ValueError(f"Unsafe asset target path: {target}")
