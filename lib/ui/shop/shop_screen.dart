@@ -31,8 +31,10 @@ const _equipableItemIds = <String>{
 
 /// Shop catalogue and persistent inventory backed by the existing economy.
 class ShopScreen extends ConsumerStatefulWidget {
+  /// Creates the shop screen with its navigation callback.
   const ShopScreen({required this.onBack, super.key});
 
+  /// Returns to the Academy dashboard.
   final VoidCallback onBack;
 
   @override
@@ -351,13 +353,18 @@ class _ShopScreenState extends ConsumerState<ShopScreen>
         title: Text(_itemName(context, item)),
         subtitle: Text(
           [
-            _t(context, 'Menge: ${entry.quantity}', 'Quantity: ${entry.quantity}'),
+            _t(
+              context,
+              'Menge: ${entry.quantity}',
+              'Quantity: ${entry.quantity}',
+            ),
             if (entry.remainingUnits != null)
               _t(
+                context,
                 'Restmenge: ${_formatNumber(entry.remainingUnits!)}',
                 'Remaining: ${_formatNumber(entry.remainingUnits!)}',
               ),
-            if (installed) _t('Installiert', 'Installed'),
+            if (installed) _t(context, 'Installiert', 'Installed'),
           ].join(' · '),
         ),
         trailing: canEquip
