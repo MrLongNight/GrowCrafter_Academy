@@ -258,14 +258,15 @@ def process_root(root="game_assets", force=False, only=None):
     ledger = _load_audio_ledger(root)
     processed = 0
     ledger_changed = False
-    for folder in sorted({p.parent for p in root.rglob("*") if p.is_file()}):
-        candidates = sorted(
-            p for p in folder.iterdir()
-            if p.is_file() and p.suffix.lower() in EXTS and p.stem.endswith("_NEW")
-        )
-        if not candidates:
-            continue
-        sources = _select_audio_sources(root, candidates, only)
+    all_sources = sorted(
+        p for p in root.rglob("*")
+        if p.is_file() and p.suffix.lower() in EXTS and p.stem.endswith("_NEW")
+    )
+    selected_sources = _select_audio_sources(root, all_sources, only)
+    sources_by_folder = {}
+    for source in selected_sources:
+        sources_by_folder.setdefault(source.parent, []).append(source)
+    for folder, sources in sorted(sources_by_folder.items(), key=lambda item: item[0].as_posix().casefold()):
         meta_path = folder / "assets_meta.json"
         try:
             meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {"audio": []}
