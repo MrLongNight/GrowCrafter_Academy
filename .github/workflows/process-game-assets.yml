@@ -447,6 +447,8 @@ jobs:
           git commit -m "Sync Drive and process game assets [skip ci]"
           for attempt in 1 2 3 4 5; do
             git fetch origin main
+            original_commit="$(git rev-parse HEAD)"
+            base_commit="$(git rev-parse HEAD^)"
             if ! git rebase origin/main; then
               conflicts="$(git diff --name-only --diff-filter=U || true)"
               echo "Rebase conflict on attempt $attempt/5:"
@@ -471,8 +473,6 @@ jobs:
               fi
 
               echo "Only generated QA/metadata outputs conflicted; regenerating against latest main."
-              original_commit="$(git rev-parse HEAD)"
-              base_commit="$(git rev-parse HEAD^)"
               patch_file="$(mktemp)"
               git diff "$base_commit" "$original_commit" -- . \
                 ':(exclude,glob)**/assets_meta.json' \
