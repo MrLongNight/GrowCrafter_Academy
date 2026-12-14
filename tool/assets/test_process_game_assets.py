@@ -584,6 +584,36 @@ class GameAssetPipelineTests(unittest.TestCase):
         self.assertEqual(record["sequence"]["frames_per_sequence"], 4)
         self.assertIn("background", record)
 
+    def test_frame_metadata_uses_resolved_values_when_manifest_fields_are_null(self):
+        integration = {
+            "layout": "row_groups",
+            "background": None,
+            "blend_mode": None,
+            "layer": None,
+            "anchor_source": None,
+            "frames_per_sequence": None,
+            "integration_resolved": {
+                "layout": "row_groups",
+                "background": "magenta_#FF00FE",
+                "blend_mode": "normal",
+                "layer": "l2_dynamic",
+                "anchor_source": "bottom_center",
+                "frames_per_sequence": 4,
+                "sequences": [{
+                    "id": "fan", "row": 1, "fps": 6,
+                    "playback": "loop", "order": [1, 2, 3, 4]
+                }],
+            },
+            "sequences": [],
+        }
+        record = {"file": "fan_trans_g01_f01_QA.webp", "anchor": "bottom_center"}
+        _apply_scene_integration_to_record(record, integration)
+        self.assertEqual(record["background"], "magenta_#FF00FE")
+        self.assertEqual(record["blend_mode"], "normal")
+        self.assertEqual(record["layer"], "l2_dynamic")
+        self.assertEqual(record["anchor_source"], "bottom_center")
+        self.assertEqual(record["sequence"]["frames_per_sequence"], 4)
+
     def test_existing_ok_frame_is_never_overwritten_or_duplicated(self):
         with tempfile.TemporaryDirectory() as temp:
             folder = Path(temp)
