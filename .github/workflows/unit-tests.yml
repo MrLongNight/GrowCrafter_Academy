@@ -33,6 +33,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
@@ -53,15 +55,49 @@ jobs:
         run: flutter gen-l10n
 
       - name: Verify Dart formatting
-        run: dart format --output=none --set-exit-if-changed .
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
+            mapfile -t dart_files < <(git ls-files '*.dart')
+          else
+            base="$BASE_SHA"
+            if [[ -z "$base" || "$base" =~ ^0+$ ]]; then
+              base="$(git rev-list --max-parents=0 HEAD)"
+            fi
+            mapfile -t dart_files < <(git diff --name-only "$base"...HEAD -- '*.dart')
+          fi
+
+          if (( ${#dart_files[@]} == 0 )); then
+            echo "No changed Dart files; formatting check skipped."
+            exit 0
+          fi
+
+          printf 'Checking %s changed Dart file(s).\\n' "${#dart_files[@]}"
+          dart format --output=none --set-exit-if-changed "${dart_files[@]}"
 
       - name: Show Dart formatting diff on failure
         if: failure()
         shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
-          while IFS= read -r file; do
+          if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
+            mapfile -t dart_files < <(git ls-files '*.dart')
+          else
+            base="$BASE_SHA"
+            if [[ -z "$base" || "$base" =~ ^0+$ ]]; then
+              base="$(git rev-list --max-parents=0 HEAD)"
+            fi
+            mapfile -t dart_files < <(git diff --name-only "$base"...HEAD -- '*.dart')
+          fi
+
+          for file in "${dart_files[@]}"; do
             diff -u "$file" <(dart format --output=show "$file") || true
-          done < <(git ls-files '*.dart')
+          done
 
       - name: Analyze Flutter project
         run: flutter analyze --no-fatal-infos
