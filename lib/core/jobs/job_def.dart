@@ -47,4 +47,29 @@ final class JobDef {
 
   /// Whether this shift continues into the following calendar day.
   bool get isOvernight => shiftEnd <= shiftStart;
+
+  /// Serializes the job definition for deterministic worker-isolate use.
+  Map<String, Object?> toJson() => {
+    'id': id,
+    'shiftStartMicros': shiftStart.inMicroseconds,
+    'shiftEndMicros': shiftEnd.inMicroseconds,
+    'payPerShift': payPerShift,
+  };
+
+  /// Restores a validated job definition from JSON-compatible values.
+  factory JobDef.fromJson(Map<String, Object?> json) {
+    final id = json['id'];
+    final start = json['shiftStartMicros'];
+    final end = json['shiftEndMicros'];
+    final pay = json['payPerShift'];
+    if (id is! String || start is! int || end is! int || pay is! int) {
+      throw const FormatException('Invalid job definition fields.');
+    }
+    return JobDef(
+      id: id,
+      shiftStart: Duration(microseconds: start),
+      shiftEnd: Duration(microseconds: end),
+      payPerShift: pay,
+    );
+  }
 }
