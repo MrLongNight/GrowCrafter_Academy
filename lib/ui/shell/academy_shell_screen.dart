@@ -73,9 +73,9 @@ class AcademyShellScreen extends ConsumerWidget {
               ],
             );
           },
-    ),
-  ),
-);
+        ),
+      ),
+    );
   }
 }
 
