@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+- [M7] M7.5: Schichtlohn-Abrechnung für Foreground und Offline-Catch-up mit Wallet-Ledger-Credits, DST-Offset-Injektion, Worker-Serialisierung und Idempotenztests ergänzt.
+
 - [M7] M7.4: Atomare Shop-Käufe, Wallet-Ledger-Abbuchung, gestapeltes Inventar, Materialverbrauch, Equipment-Platzierung und Kompatibilitätswarnungen ergänzt; Savegame v7→v8.
 
 - [M7] M7.2: Versionierten lokalen Shop-Katalog mit 23 virtuellen Artikeln, sieben kursgesteuerten Kategorien, Startset-Preisprüfung (457/500 Coins) und nicht-mutierender Kaufbarkeitsprüfung ergänzt.
