@@ -79,21 +79,12 @@ class AcademyShellScreen extends ConsumerWidget {
   }
 }
 
-KeyEventResult _handleNavigationEntryKeyEvent(FocusNode node, KeyEvent event) {
-  if (event is! KeyDownEvent) return KeyEventResult.ignored;
-
-  if (event.logicalKey == LogicalKeyboardKey.arrowDown ||
-      event.logicalKey == LogicalKeyboardKey.arrowRight) {
-    node.nextFocus();
-    return KeyEventResult.handled;
-  }
-  if (event.logicalKey == LogicalKeyboardKey.arrowUp ||
-      event.logicalKey == LogicalKeyboardKey.arrowLeft) {
-    node.previousFocus();
-    return KeyEventResult.handled;
-  }
-  return KeyEventResult.ignored;
-}
+const _navigationShortcuts = <ShortcutActivator, Intent>{
+  LogicalKeySet(LogicalKeyboardKey.arrowDown): NextFocusIntent(),
+  LogicalKeySet(LogicalKeyboardKey.arrowRight): NextFocusIntent(),
+  LogicalKeySet(LogicalKeyboardKey.arrowUp): PreviousFocusIntent(),
+  LogicalKeySet(LogicalKeyboardKey.arrowLeft): PreviousFocusIntent(),
+};
 
 class _AcademyTopBar extends StatelessWidget {
   const _AcademyTopBar({
@@ -202,8 +193,10 @@ class _AcademySideNavigation extends StatelessWidget {
         horizontal: AcademySpacing.small,
         vertical: AcademySpacing.medium,
       ),
-      child: FocusTraversalGroup(
-        policy: ReadingOrderTraversalPolicy(),
+      child: Shortcuts(
+        shortcuts: _navigationShortcuts,
+        child: FocusTraversalGroup(
+          policy: ReadingOrderTraversalPolicy(),
         child: Column(
           children: [
             Container(
@@ -257,7 +250,8 @@ class _AcademySideNavigation extends StatelessWidget {
               expanded: expanded,
               onTap: onReturnToMenu,
             ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -285,8 +279,10 @@ class _AcademyBottomNavigation extends StatelessWidget {
         border: Border(top: BorderSide(color: scheme.outlineVariant)),
       ),
       padding: const EdgeInsets.symmetric(horizontal: AcademySpacing.xSmall),
-      child: FocusTraversalGroup(
-        policy: ReadingOrderTraversalPolicy(),
+      child: Shortcuts(
+        shortcuts: _navigationShortcuts,
+        child: FocusTraversalGroup(
+          policy: ReadingOrderTraversalPolicy(),
         child: Row(
           children: [
             Expanded(
@@ -339,7 +335,8 @@ class _AcademyBottomNavigation extends StatelessWidget {
                 onTap: onReturnToMenu,
               ),
             ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -379,10 +376,7 @@ class _AcademyNavEntryState extends State<_AcademyNavEntry> {
   @override
   void initState() {
     super.initState();
-    _focusNode = FocusNode(
-      debugLabel: widget.focusLabel,
-      onKeyEvent: _handleNavigationEntryKeyEvent,
-    );
+    _focusNode = FocusNode(debugLabel: widget.focusLabel);
   }
 
   @override
