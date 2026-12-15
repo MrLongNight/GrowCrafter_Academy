@@ -145,5 +145,29 @@ class DriveImportTests(unittest.TestCase):
             self.assertEqual(result["copied"], 3)
 
 
+    def test_zero_download_fails_closed_before_importing_partial_files(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            root = base / "game_assets"
+            existing = root / "scenes/stadt_strasse_02/l1_base/street__full__raw_NEW.png"
+            existing.parent.mkdir(parents=True)
+            existing.write_bytes(b"known-good")
+            work = base / "drive-transfer"
+
+            def partial_download(folder_id, dest):
+                dest.mkdir(parents=True, exist_ok=True)
+                (dest / "partial.png").write_bytes(b"partial-transfer")
+                return 0
+
+            with patch("sync_drive_transfer._download", side_effect=partial_download):
+                with self.assertRaisesRegex(RuntimeError, "downloaded no files"):
+                    __import__("sync_drive_transfer").sync_transfer(
+                        root=root, workdir=work, scene_id="stadt_strasse_02"
+                    )
+
+            self.assertEqual(existing.read_bytes(), b"known-good")
+            self.assertFalse((root / "_inbox_unmapped/partial.png").exists())
+
+
 if __name__ == "__main__":
     unittest.main()
