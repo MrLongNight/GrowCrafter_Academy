@@ -1,6 +1,13 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:growcrafter_academy/core/random/seeded_rng.dart';
+import 'package:growcrafter_academy/core/sim/genetics/phenotype.dart';
+import 'package:growcrafter_academy/core/sim/genetics/strain_catalog.dart';
 import 'package:growcrafter_academy/core/sim/harvest/harvest_calculator.dart';
 import 'package:growcrafter_academy/core/sim/harvest/harvest_report.dart';
+import 'package:growcrafter_academy/core/sim/harvest/harvest_process.dart';
+import 'package:growcrafter_academy/core/sim/plant_state.dart';
 
 void main() {
   const harvest = HarvestResult(
@@ -95,6 +102,101 @@ void main() {
       expect(
         report.recommendations.single.contentId,
         HarvestLearningIds.dryCure,
+      );
+    });
+
+    test('builds a report from a completed harvest process', () {
+      final catalog = StrainCatalog.fromJsonString(
+        File('assets/data/strains.json').readAsStringSync(),
+      );
+      final strain = catalog.availableForMvp.first;
+      final phenotype = Phenotype.generate(
+        strain,
+        SeededRng(42),
+        seedId: 'report-seed',
+      );
+      final plant = PlantState(
+        id: 'report-plant',
+        strainId: strain.id,
+        phenotype: phenotype.toJson(),
+        stage: PlantStage.ripe,
+        ageSimSeconds: 70 * 86400,
+        size: 0.8,
+        moisture: 58,
+        nutrients: 55,
+        health: 100,
+        stress: 8,
+        potSizeLiters: 10,
+        careStats: const {
+          'vegetativeTotalSeconds': 86400,
+          'vegetative': 70000,
+          'floweringTotalSeconds': 86400,
+          'flowering': 72000,
+        },
+      );
+      final estimate = HarvestCalculator.calculateHarvest(
+        plant: plant,
+        strain: strain,
+        phenotype: phenotype,
+        equipment: HarvestEquipment(
+          lampPowerWatts: 100,
+          lampEfficiency: 0.4,
+          dailyLightHours: 18,
+          coverageFraction: 0.8,
+          plantCount: 1,
+        ),
+        careHistory: HarvestCareHistory.fromPlantState(plant),
+        ripeness: 0.65,
+      );
+      final process = HarvestProcess.start(
+        id: 'report-harvest',
+        plantId: plant.id,
+        strainId: strain.id,
+        harvestedAtUtc: DateTime.utc(2026, 12, 15),
+        harvest: estimate,
+      )
+          .advanceDrying(
+            elapsed: const Duration(days: 10),
+            temperatureCelsius: 20,
+            relativeHumidityPercent: 60,
+          )
+          .startCuring()
+          .advanceCuring(
+            elapsed: const Duration(days: 14),
+            roomHumidityPercent: 60,
+          )
+          .finishCuring();
+
+      final report = HarvestReport.fromProcess(
+        process: process,
+        plant: plant,
+        strain: strain,
+        ripeness: 0.65,
+      );
+      final restored = HarvestReport.fromJson(report.toJson());
+
+      expect(report.score, inInclusiveRange(0, 100));
+      expect(report.stars, inInclusiveRange(1, 5));
+      expect(report.dryWeightGrams, process.curing!.dryWeightGrams);
+      expect(restored.score, report.score);
+      expect(restored.quality.components, report.quality.components);
+      expect(
+        restored.recommendations.map((item) => item.contentId),
+        report.recommendations.map((item) => item.contentId),
+      );
+    });
+
+    test('rejects malformed report JSON', () {
+      expect(
+        () => HarvestReport.fromJson({
+          'wetWeightGrams': -1,
+          'dryWeightGrams': 10,
+          'totalDurationSeconds': 0,
+          'quality': {},
+          'errors': [],
+          'recommendations': [],
+        }),
+        throwsFormatException,
       );
     });
 
