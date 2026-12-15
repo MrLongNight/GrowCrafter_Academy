@@ -6,10 +6,13 @@ import 'package:growcrafter_academy/core/state/json_value.dart';
 /// shop unlocks. It keeps the source document intact while exposing the
 /// hierarchy and stable IDs needed by later adapters.
 final class AcademySkillTree {
+  /// Restores a validated skill tree from its JSON representation.
   factory AcademySkillTree.fromJson(Map<String, Object?> json) {
     final schemaVersion = _requiredString(json, 'schema_version');
     if (schemaVersion != '1.1.0') {
-      throw FormatException('Unsupported Academy skill-tree schema: $schemaVersion');
+      throw FormatException(
+        'Unsupported Academy skill-tree schema: $schemaVersion',
+      );
     }
 
     final rawTracks = json['tracks'];
@@ -63,7 +66,9 @@ final class AcademySkillTree {
       final seminarJson = readJsonObject(rawSeminar, 'special seminar');
       final seminarId = _requiredString(seminarJson, 'seminar_id');
       final unitsCount = seminarJson['units_count'];
-      if (!seminarIds.add(seminarId) || unitsCount is! int || unitsCount <= 0) {
+      if (!seminarIds.add(seminarId) ||
+          unitsCount is! int ||
+          unitsCount <= 0) {
         throw FormatException('Invalid or duplicate seminar: $seminarId.');
       }
       seminars.add(AcademySkillSeminar._(seminarId, unitsCount));
@@ -89,20 +94,31 @@ final class AcademySkillTree {
        unitIds = Set.unmodifiable(unitIds),
        _rawJson = freezeJsonObject(rawJson);
 
+  /// Schema version supported by this parser.
   final String schemaVersion;
+
+  /// Ordered top-level learning tracks.
   final List<AcademySkillTrack> tracks;
+
+  /// Optional focused seminars described by the source asset.
   final List<AcademySkillSeminar> specialSeminars;
+
+  /// All unique learning-unit IDs in the main tracks.
   final Set<String> unitIds;
+
   final Map<String, Object?> _rawJson;
 
+  /// All stages in track and source order.
   List<AcademySkillStage> get stages => List.unmodifiable(
     tracks.expand((track) => track.stages),
   );
 
+  /// All units in track, stage and source order.
   List<AcademySkillUnit> get units => List.unmodifiable(
     stages.expand((stage) => stage.units),
   );
 
+  /// Finds a unit by its stable identifier.
   AcademySkillUnit? unitById(String id) {
     for (final unit in units) {
       if (unit.id == id) return unit;
@@ -114,26 +130,46 @@ final class AcademySkillTree {
   Map<String, Object?> toJson() => copyJsonObject(_rawJson);
 }
 
+/// One ordered track in the skill tree.
 final class AcademySkillTrack {
-  const AcademySkillTrack._(this.id, this.stages);
+  AcademySkillTrack._(this.id, List<AcademySkillStage> stages)
+    : stages = List.unmodifiable(stages);
+
+  /// Stable track identifier.
   final String id;
+
+  /// Ordered stages in this track.
   final List<AcademySkillStage> stages;
 }
 
+/// One ordered stage within a track.
 final class AcademySkillStage {
-  const AcademySkillStage._(this.id, this.units);
+  AcademySkillStage._(this.id, List<AcademySkillUnit> units)
+    : units = List.unmodifiable(units);
+
+  /// Stable stage identifier.
   final String id;
+
+  /// Learning units in this stage.
   final List<AcademySkillUnit> units;
 }
 
+/// One learning unit in a skill-tree stage.
 final class AcademySkillUnit {
   const AcademySkillUnit._(this.id);
+
+  /// Stable unit identifier used by product unlock references.
   final String id;
 }
 
+/// Metadata for one optional special seminar.
 final class AcademySkillSeminar {
   const AcademySkillSeminar._(this.id, this.unitsCount);
+
+  /// Stable seminar identifier.
   final String id;
+
+  /// Number of seminar units specified by the source metadata.
   final int unitsCount;
 }
 
