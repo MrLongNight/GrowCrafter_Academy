@@ -19,7 +19,7 @@ from process_game_assets import (
     parse_source_name,
 )
 
-PROCESSOR_VERSION = "2.5.0"
+PROCESSOR_VERSION = "2.6.0"
 LEDGER_RELATIVE = Path("_state") / "processed_sources.json"
 
 
@@ -94,7 +94,7 @@ def _render_parameters(info: dict[str, Any], integration: dict[str, Any] | None)
             "matte_algorithm": "local_foreground_projection_v1+rgb_edge_bleed",
         },
         "require_transparency": info["mode"] != "full" and not (isinstance(background, str) and background.casefold().startswith(("black_", "opaque_"))),
-        "processor_contract": "image-render-v2.5",
+        "processor_contract": "image-render-v2.6",
     }
 
 
