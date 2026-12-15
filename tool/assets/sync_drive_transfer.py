@@ -86,6 +86,28 @@ def _mapping_entries(data: dict[str, Any], label: str, *, strict: bool = False) 
     return result
 
 
+def _scene_scoped_mapping(data: dict[str, Any], scene_id: str | None) -> dict[str, Any]:
+    """Return a copy of a mapping document that only keeps one scene's targets.
+
+    A scene-scoped run must not fail because another scene's Drive entries disagree
+    with the repository mapping.
+    """
+    if scene_id is None or not isinstance(data, dict):
+        return data
+    prefix = f"game_assets/scenes/{scene_id}/"
+    scoped = dict(data)
+    for key in ("items", "files", "assets", "entries"):
+        if isinstance(scoped.get(key), list):
+            scoped[key] = [
+                item for item in scoped[key]
+                if isinstance(item, dict) and str(
+                    item.get("repo_target_path") or item.get("target_path")
+                    or item.get("repo_path") or item.get("path") or ""
+                ).replace("\\", "/").startswith(prefix)
+            ]
+    return scoped
+
+
 def merge_transfer_mapping_data(repository_data: dict[str, Any] | None,
                                 drive_data: dict[str, Any],
                                 source_dir: str | Path | None = None) -> dict[str, Any]:
@@ -153,7 +175,8 @@ def merge_transfer_mapping_data(repository_data: dict[str, Any] | None,
 
 
 def _merge_repository_mapping(repository_path: Path, drive_path: Path,
-                              source_dir: Path | None = None) -> bool:
+                              source_dir: Path | None = None,
+                              scene_id: str | None = None) -> bool:
     """Persist a conflict-checked merge; repository entries remain authoritative."""
     repository_path = Path(repository_path)
     drive_path = Path(drive_path)
@@ -162,6 +185,7 @@ def _merge_repository_mapping(repository_path: Path, drive_path: Path,
         drive_data = json.loads(drive_path.read_text(encoding="utf-8"))
     except (OSError, UnicodeError, json.JSONDecodeError) as exc:
         raise ValueError(f"Cannot load transfer mapping: {exc}") from exc
+    drive_data = _scene_scoped_mapping(drive_data, scene_id)
     merged = merge_transfer_mapping_data(repository_data, drive_data, source_dir)
     if merged == repository_data:
         return False
@@ -172,8 +196,13 @@ def _merge_repository_mapping(repository_path: Path, drive_path: Path,
     return True
 
 
-def _manifest(download_dir: Path, repository_mapping: Path | None = None) -> tuple[dict[str, str], str]:
-    """Build SHA-256-first source mappings; omit ambiguous basename fallbacks."""
+def _manifest(download_dir: Path, repository_mapping: Path | None = None,
+              scene_id: str | None = None) -> tuple[dict[str, str], str]:
+    """Build SHA-256-first source mappings; omit ambiguous basename fallbacks.
+
+    With ``scene_id`` only ``transfer_mapping.json`` and ``<scene_id>_manifest.json`` from
+    the Drive download are considered, restricted to that scene's targets.
+    """
     mapping: dict[str, str] = {}
     name_targets: dict[str, set[str]] = {}
     original_names: dict[str, str] = {}
@@ -197,8 +226,15 @@ def _manifest(download_dir: Path, repository_mapping: Path | None = None) -> tup
             if item.get("sequence_layout") is not None:
                 repository_layouts[key] = item["sequence_layout"]
     repository_path = repository_mapping.resolve() if repository_mapping else None
-    candidates.extend(path for path in sorted(download_dir.rglob("*.json"))
-                      if path.resolve() != repository_path)
+    in_scope_names = (
+        None if scene_id is None
+        else {"transfer_mapping.json", f"{scene_id}_manifest.json".lower()}
+    )
+    candidates.extend(
+        path for path in sorted(download_dir.rglob("*.json"))
+        if path.resolve() != repository_path
+        and (in_scope_names is None or path.name.lower() in in_scope_names)
+    )
 
     def add(source_name: str, target: str, digest: str | None = None) -> None:
         name = Path(source_name.replace("\\", "/")).name
@@ -229,6 +265,7 @@ def _manifest(download_dir: Path, repository_mapping: Path | None = None) -> tup
             continue
         if not isinstance(data, dict):
             continue
+        data = _scene_scoped_mapping(data, scene_id)
         batch = str(data.get("batch_name") or data.get("batch") or data.get("id") or batch)
         for item in _mapping_entries(data, file.name):
             source_key = _source_key(item["source_filename"])
@@ -482,15 +519,18 @@ def _download(folder_id: str, dest: Path) -> int:
         try:
             n = _drive_api(folder_id, dest, key, service)
             if n: print(f"Drive API: {n} Datei(en) geladen."); return n
+            errors.append("Drive API: Ordner enthält keine Dateien")
         except Exception as exc:
             errors.append(f"Drive API: {type(exc).__name__}: {exc}")
     else:
-        print("::warning::Kein Drive-Credential-Secret hinterlegt. Der öffentlich freigegebene Betrachterordner "
-              "wird anonym über gdown geladen; Secrets sind für diesen öffentlichen Ordner nicht erforderlich.")
+        print("::warning::Kein Drive-Credential-Secret hinterlegt (GOOGLE_DRIVE_API_KEY oder "
+              "GOOGLE_SERVICE_ACCOUNT_JSON). Der anonyme gdown-Download wird von Google für "
+              "GitHub-Runner häufig gedrosselt oder blockiert; ein API-Key ist die zuverlässige Variante.")
     if os.getenv("RCLONE_CONFIG_B64"):
         try:
             n = _rclone(folder_id, dest)
             if n: print(f"rclone: {n} Datei(en) gefunden."); return n
+            errors.append("rclone: keine Dateien gefunden")
         except Exception as exc:
             errors.append(f"rclone: {type(exc).__name__}: {exc}")
     try:
@@ -499,9 +539,8 @@ def _download(folder_id: str, dest: Path) -> int:
         errors.append("gdown: keine herunterladbaren Dateien im Drive-Ordner gefunden")
     except Exception as exc:
         errors.append(f"gdown: {type(exc).__name__}: {exc}")
-    print("::warning::Drive-Sync lieferte keine Dateien. Bereits vorhandene game_assets-Dateien werden "
-          "weiterverarbeitet. " + " | ".join(errors))
-    return 0
+    # Never continue with whatever is already in the repository: an import must come from this download.
+    raise RuntimeError("Drive download failed; nothing was imported. " + " | ".join(errors))
 
 
 def sync_transfer(folder_id: str = FOLDER_ID, root: str | Path = "game_assets",
@@ -522,15 +561,26 @@ def sync_transfer(folder_id: str = FOLDER_ID, root: str | Path = "game_assets",
         raise RuntimeError(
             "Drive sync downloaded no files; refusing to import partial or stale transfer contents."
         )
+    if scene_id is not None:
+        for required in (f"{scene_id}_manifest.json", f"{scene_id}_summary.md"):
+            found = [path for path in work.rglob(required) if path.is_file()]
+            if len(found) != 1:
+                raise RuntimeError(
+                    f"Drive transfer for {scene_id} is incomplete: expected exactly one {required}, "
+                    f"found {len(found)} (downloaded {downloaded} files); refusing to import."
+                )
     stamp = timestamp or dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    manifest_map, batch = _manifest(work, root / "transfer_mapping.json")
+    manifest_map, batch = _manifest(work, root / "transfer_mapping.json", scene_id)
     copied = skipped = unmapped = 0
     changed, errors = False, []
+    transfers: list[dict[str, str]] = []
+    out_of_scene: list[str] = []
+    unmapped_sources: list[str] = []
     for source in sorted(p for p in work.rglob("*") if p.is_file()):
         try:
             if source.name.lower() == "transfer_mapping.json":
                 try:
-                    if _merge_repository_mapping(root / "transfer_mapping.json", source, work):
+                    if _merge_repository_mapping(root / "transfer_mapping.json", source, work, scene_id):
                         copied += 1
                         print("Merged Drive transfer_mapping.json into repository mapping.")
                     else:
@@ -552,10 +602,12 @@ def sync_transfer(folder_id: str = FOLDER_ID, root: str | Path = "game_assets",
                 if not target.stem.endswith("_NEW"):
                     raise ValueError("Mapped media filename must follow the *_NEW input schema")
                 if scene_id is not None and not target.resolve().is_relative_to((root / "scenes" / scene_id).resolve()):
+                    out_of_scene.append(source.name)
                     skipped += 1
                     continue
             else:
                 if scene_id is not None:
+                    unmapped_sources.append(source.relative_to(work).as_posix())
                     skipped += 1
                     continue
                 source_name = source.name if "--" in source.name else source.relative_to(work).as_posix()
@@ -563,12 +615,20 @@ def sync_transfer(folder_id: str = FOLDER_ID, root: str | Path = "game_assets",
             target.parent.mkdir(parents=True, exist_ok=True)
             if target.exists() and _sha(target) == _sha(source):
                 skipped += 1
+                status = "unchanged"
             else:
                 shutil.copy2(source, target)
                 copied += 1
+                status = "copied"
                 if target.suffix.lower() in ASSET_EXTS:
                     changed = True
                 print(f"Imported: {source.name} -> {target.relative_to(root).as_posix()}")
+            if target.suffix.lower() in ASSET_EXTS:
+                transfers.append({
+                    "source": source.name,
+                    "target": target.relative_to(root).as_posix(),
+                    "status": status,
+                })
             if target.is_relative_to(root / "_inbox_unmapped"):
                 unmapped += 1
             else:
@@ -579,6 +639,26 @@ def sync_transfer(folder_id: str = FOLDER_ID, root: str | Path = "game_assets",
             errors.append(f"{source.name}: {type(exc).__name__}: {exc}")
     # A scene-scoped run must not ingest or review unrelated transfer files.
     unmapped_images = _make_unmapped_review(root, Path(qa_dir)) if scene_id is None else 0
+    scene_report: dict[str, Any] | None = None
+    if scene_id is not None:
+        scene_report = {
+            "schema_version": 1,
+            "scene_id": scene_id,
+            "downloaded": downloaded,
+            "transfers": transfers,
+            "out_of_scene_sources": sorted(out_of_scene),
+            "unmapped_sources": sorted(unmapped_sources),
+            "errors": errors,
+        }
+        report_dir = Path(qa_dir)
+        report_dir.mkdir(parents=True, exist_ok=True)
+        (report_dir / "scene_sync_report.json").write_text(
+            json.dumps(scene_report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
+        if unmapped_sources:
+            shown = ", ".join(sorted(unmapped_sources)[:20])
+            print(f"::warning::{len(unmapped_sources)} Drive-Datei(en) ohne Zuordnung wurden im Szenenlauf "
+                  f"übersprungen (nicht importiert): {shown}")
     output = os.getenv("GITHUB_OUTPUT")
     if output:
         with open(output, "a", encoding="utf-8") as f:
@@ -587,8 +667,11 @@ def sync_transfer(folder_id: str = FOLDER_ID, root: str | Path = "game_assets",
         print(f"::warning::Transferdatei übersprungen: {message}")
     print(f"Drive transfer complete: downloaded={downloaded}, copied={copied}, unchanged={skipped}, "
           f"unmapped_images={unmapped_images}, errors={len(errors)}")
-    return {"downloaded": downloaded, "copied": copied, "unchanged": skipped,
-            "changed_assets": changed, "unmapped_images": unmapped_images, "errors": errors}
+    result = {"downloaded": downloaded, "copied": copied, "unchanged": skipped,
+              "changed_assets": changed, "unmapped_images": unmapped_images, "errors": errors}
+    if scene_report is not None:
+        result["scene_report"] = scene_report
+    return result
 
 
 def main() -> int:

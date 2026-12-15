@@ -1,4 +1,5 @@
 """Regression tests for recursive Drive ingestion and hash-first source resolution."""
+import json
 import tempfile
 import unittest
 from types import SimpleNamespace
@@ -167,6 +168,135 @@ class DriveImportTests(unittest.TestCase):
 
             self.assertEqual(existing.read_bytes(), b"known-good")
             self.assertFalse((root / "_inbox_unmapped/partial.png").exists())
+
+
+class DriveHardeningTests(unittest.TestCase):
+    SCENE = "S07_stadtstrasse_02"
+
+    def _run_scene_sync(self, fake_download, *, mapping=None):
+        import json
+        import sync_drive_transfer
+        base = Path(self._temp.name)
+        root = base / "game_assets"
+        root.mkdir(exist_ok=True)
+        if mapping is not None:
+            (root / "transfer_mapping.json").write_text(json.dumps(mapping), encoding="utf-8")
+        with patch("sync_drive_transfer._download", side_effect=fake_download):
+            result = sync_drive_transfer.sync_transfer(
+                root=root, workdir=base / "drive", qa_dir=base / "qa",
+                scene_id=self.SCENE, timestamp="20261215T000000Z",
+            )
+        return root, base / "qa", result
+
+    def setUp(self):
+        self._temp = tempfile.TemporaryDirectory()
+
+    def tearDown(self):
+        self._temp.cleanup()
+
+    def test_failed_download_reports_every_cause_and_never_continues(self):
+        import os
+        import sync_drive_transfer
+        broken = Mock(side_effect=RuntimeError("Cannot retrieve the folder information"))
+        with patch.dict(os.environ, {}, clear=True), \
+                patch("sync_drive_transfer._gdown", broken), \
+                tempfile.TemporaryDirectory() as temp:
+            with self.assertRaises(RuntimeError) as caught:
+                sync_drive_transfer._download("folder", Path(temp))
+        message = str(caught.exception)
+        self.assertIn("nothing was imported", message)
+        self.assertIn("Cannot retrieve the folder information", message)
+
+    def test_scene_run_requires_exactly_one_manifest_and_summary(self):
+        def download_without_summary(folder_id, dest):
+            dest.mkdir(parents=True, exist_ok=True)
+            (dest / f"{self.SCENE}_manifest.json").write_text("{}", encoding="utf-8")
+            (dest / "street.png").write_bytes(b"x")
+            return 2
+
+        with self.assertRaisesRegex(RuntimeError, "incomplete"):
+            self._run_scene_sync(download_without_summary)
+        self.assertFalse((Path(self._temp.name) / "game_assets/_inbox_unmapped").exists())
+
+    def test_other_scenes_conflicting_mapping_does_not_break_selected_scene(self):
+        import json
+        repo_mapping = {"items": [{
+            "source_filename": "room.png",
+            "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l1_base/room__full__raw_NEW.png",
+        }]}
+
+        def download(folder_id, dest):
+            dest.mkdir(parents=True, exist_ok=True)
+            (dest / f"{self.SCENE}_manifest.json").write_text(json.dumps({"items": [{
+                "source_filename": "street.png",
+                "repo_target_path": f"game_assets/scenes/{self.SCENE}/l1_base/street__full__raw_NEW.png",
+            }]}), encoding="utf-8")
+            (dest / f"{self.SCENE}_summary.md").write_text("# s", encoding="utf-8")
+            # Another scene's manifest and mapping disagree with the repository mapping.
+            (dest / "S03_wohnzimmer_manifest.json").write_text(json.dumps({"items": [{
+                "source_filename": "room.png",
+                "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l1_base/OTHER__full__raw_NEW.png",
+            }]}), encoding="utf-8")
+            (dest / "transfer_mapping.json").write_text(json.dumps({"items": [{
+                "source_filename": "room.png",
+                "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l1_base/OTHER2__full__raw_NEW.png",
+            }]}), encoding="utf-8")
+            (dest / "street.png").write_bytes(b"street")
+            (dest / "room.png").write_bytes(b"room")
+            return 5
+
+        root, qa, result = self._run_scene_sync(download, mapping=repo_mapping)
+        self.assertEqual(result["errors"], [])
+        self.assertTrue((root / f"scenes/{self.SCENE}/l1_base/street__full__raw_NEW.png").is_file())
+        self.assertFalse((root / "scenes/S03_wohnzimmer").exists())
+        saved = json.loads((root / "transfer_mapping.json").read_text(encoding="utf-8"))
+        # Out-of-scene Drive mapping entries are ignored; the repository mapping stays untouched.
+        self.assertEqual(saved, repo_mapping)
+
+    def test_scene_report_lists_transfers_and_unmapped_sources(self):
+        import json
+
+        def download(folder_id, dest):
+            dest.mkdir(parents=True, exist_ok=True)
+            (dest / f"{self.SCENE}_manifest.json").write_text(json.dumps({"items": [{
+                "source_filename": "street.png",
+                "repo_target_path": f"game_assets/scenes/{self.SCENE}/l1_base/street__full__raw_NEW.png",
+            }]}), encoding="utf-8")
+            (dest / f"{self.SCENE}_summary.md").write_text("# s", encoding="utf-8")
+            (dest / "street.png").write_bytes(b"street")
+            (dest / "mystery.png").write_bytes(b"unknown")
+            return 4
+
+        root, qa, result = self._run_scene_sync(download)
+        report = json.loads((qa / "scene_sync_report.json").read_text(encoding="utf-8"))
+        self.assertEqual(report["unmapped_sources"], ["mystery.png"])
+        self.assertEqual(
+            [(item["source"], item["status"]) for item in report["transfers"]],
+            [("street.png", "copied")],
+        )
+        self.assertFalse((root / "_inbox_unmapped").exists())
+
+    def test_existing_manifest_and_mapping_helpers_stay_backward_compatible(self):
+        import json
+        from sync_drive_transfer import _manifest, merge_transfer_mapping_data
+        drive = Path(self._temp.name) / "drive"
+        drive.mkdir()
+        repo = Path(self._temp.name) / "transfer_mapping.json"
+        repo.write_text(json.dumps({"items": [{
+            "source_filename": "shared.jpg",
+            "repo_target_path": "game_assets/scenes/S01_growshop/a__full__raw_NEW.jpg",
+        }]}), encoding="utf-8")
+        (drive / "transfer_mapping.json").write_text(json.dumps({"items": [{
+            "source_filename": "shared.jpg",
+            "repo_target_path": "game_assets/scenes/S01_growshop/b__full__raw_NEW.jpg",
+        }]}), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "Mapping conflict"):
+            _manifest(drive, repo)
+        with self.assertRaisesRegex(ValueError, "repo_target_path"):
+            merge_transfer_mapping_data(
+                {"items": [{"source_filename": "s.jpg", "repo_target_path": "a"}]},
+                {"items": [{"source_filename": "s.jpg", "repo_target_path": "b"}]},
+            )
 
 
 if __name__ == "__main__":
