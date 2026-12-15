@@ -327,6 +327,21 @@ class GameAssetPipelineTests(unittest.TestCase):
         )
         self.assertIsNone(qa_fail(image, require_transparency=False))
 
+    def test_trans_sheet_with_opaque_non_magenta_background_generates_fail_output(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            source = folder / "leaf__trans__s_NEW.png"
+            image = Image.new("RGB", (40, 30), (35, 145, 55))
+            ImageDraw.Draw(image).ellipse((12, 6, 27, 23), fill=(220, 210, 180))
+            image.save(source)
+
+            outputs, records, failures = process_file(source, folder, folder / "qa")
+
+            self.assertTrue(outputs[0].name.endswith("_FAIL.webp"))
+            self.assertEqual(records[0]["status"], "FAIL")
+            self.assertIn("Hintergrund nicht freigestellt", records[0]["reason"])
+            self.assertTrue(failures)
+
     def test_auto_key_does_not_remove_uniform_non_magenta_background(self):
         image = Image.new("RGB", (40, 30), (35, 145, 55))
         ImageDraw.Draw(image).rectangle((12, 8, 27, 21), fill=(220, 210, 180))
