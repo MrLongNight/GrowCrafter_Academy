@@ -19,7 +19,7 @@
 
 ## 2. Vier modulare Wiedergabeklassen
 
-1. **Quiet Ambience Beds (`_loop`):** Sehr leise Raum- oder Außenluft (z. B. Wohnungs-Roomtone, zarter Wind). Darf den Mix nie dominieren (-24 LUFS Zielpegel).
+1. **Quiet Ambience Beds (`_loop`):** Sehr leise Raum- oder Außenluft (z. B. Roomtone in `S03_wohnzimmer` und `S04_schlafzimmer`, zarter Wind in Außen-Szenen). Darf den Mix nie dominieren (-24 LUFS Zielpegel).
 2. **Ambient Event One-Shots (`_oneshot`):** Kurze, unabhängige Einzelgeräusche aus Szenen-/Tageszeit-/Wetter-Pools (einzelnes Auto, Vogelruf, Hundebellen, Fahrradklingel) mit großzügigen zufälligen Pausen, Cooldowns und No-Repeat-Regel.
 3. **Kontextuelle Gameplay- & Comedy-One-Shots (`_oneshot`):** Nur durch explizite Spielbedingungen getriggert (Zelt-Reißverschluss, Gießen, Schere, Hupe *nur* bei Verkehrskonflikt, Laden-Türglocke, Kasse, Easter-Egg-Gags). Haben immer Vorrang vor zufälliger Ambience (Ducking).
 4. **Stateful Device Beds (`_loop`):** Eigene Klangfarbe je Gerätefamilie (**Clip-Umluftventilator** vs. **Rohr-Abluftventilator** – niemals derselbe Sound!) und eigene Aufnahmen je Stufe (`off→start`, `low`, `medium`, `high`, `stop`), synchron zur Rotor-Animation mit sauberem Crossfade.
@@ -55,9 +55,9 @@ Bereits im Repo vorhanden (alle CC0-Kandidaten, noch ohne finale Hör-/Mix-Freig
 | Gruppe | Ablage unter `game_assets/` | Benötigte Einzeldateien / Varianten | Trigger |
 | --- | --- | --- | --- |
 | **Pflanzenpflege & Ernte** | `audio/sfx/` | Sprühflasche, Erde schütten/Topf abstellen, Flaschendeckel/Dünger, Schere-Schnipp (mehrere), Glas-Deckel | Pflege- & Ernte-Aktionen |
-| **Türen & Growshop** | `scenes/S01_growshop/audio/` | Laden-Türglocke, Kassen-Klingel/Schublade, ruhiges Laden-Roomtone, Flaschen-/Tütenrascheln | Shop-Eintritt & Kauf |
-| **Wohnung & Growroom** | `scenes/S03_wohnzimmer/audio/` | Sehr leises Roomtone (Tag/Nacht), Möbelknarren, Lichtschalter/Zeitschaltuhr, leise Regentropfen | Home-Szene & Wetter |
-| **Straße & Park** | `scenes/S06_stadtstrasse_01/audio/` & `scenes/S09_stadtpark/audio/` | Sehr leise Luft/Blätter-Beds + separate One-Shots (einzelnes Auto, Vogelruf, Flügelschlag, Fahrradklingel, einzelnes Bellen; Hupe nur kontextuell!) | Randomizer mit Cooldown |
+| **`S01_growshop` – Growshop (Innenraum)** | `scenes/S01_growshop/audio/` | Laden-Türglocke, Kassen-Klingel/Schublade, ruhiges Laden-Roomtone, Flaschen-/Tütenrascheln | Shop-Eintritt & Kauf |
+| **`S03_wohnzimmer`, `S04_schlafzimmer` und `S05_schlafzimmer_growzelt`** | `scenes/S03_wohnzimmer/audio/`, `scenes/S04_schlafzimmer/audio/`, `scenes/S05_schlafzimmer_growzelt/audio/` | Sehr leises Roomtone (Tag/Nacht), Möbelknarren, Lichtschalter/Zeitschaltuhr, leise Regentropfen und Zelt-Reißverschluss-/Pflege-SFX | Wohnen, Indoor-Anbau & Pflanzenpflege |
+| **`S06_stadtstrasse_01`, `S07_stadtstrasse_02` und `S09_stadtpark`** | `scenes/S06_stadtstrasse_01/audio/`, `scenes/S07_stadtstrasse_02/audio/` und `scenes/S09_stadtpark/audio/` | Sehr leise Luft/Blätter-Beds + separate One-Shots (einzelnes Auto, Vogelruf, Flügelschlag, Fahrradklingel, einzelnes Bellen; Hupe nur kontextuell!) | Randomizer mit Cooldown |
 
 ---
 

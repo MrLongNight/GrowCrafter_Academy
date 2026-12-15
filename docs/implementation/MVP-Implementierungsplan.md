@@ -38,17 +38,17 @@ Die fachlichen Kursinhalte, Prüfungsfragen und drei vorgesehenen Medienarten we
 
 Die Asset-Produktion, QA und Runtime-Integration beginnt mit `S01_growshop`; danach folgen `S02_seedshop`, `S03_wohnzimmer`, `S04_schlafzimmer` und `S05_schlafzimmer_growzelt`, anschließend `S06_stadtstrasse_01`/`S07_stadtstrasse_02`, `S08_balkon`, `S09_stadtpark`, `S10_job_lager` und `S11_entsorgung`.
 
-1. **Growshop vollständig:** Clean Plate und benötigte Layer, Theke, Regale/Regalinhalte, Kategorie-Hotspots und -Icons, Verkäufer-NPC samt Zuständen, Samenbank-Symbole sowie passende Wechsel-Overlays. Danach Integration der echten Assets mit Shop-UI und Growshop-Szene.
+1. **`S01_growshop` – Growshop (Innenraum) vollständig:** Clean Plate und benötigte Layer, Theke, Regale/Regalinhalte, Kategorie-Hotspots und -Icons, Verkäufer-NPC samt Zuständen, Samenbank-Symbole sowie passende Wechsel-Overlays. Danach Integration der echten Assets mit Shop-UI und `S01_growshop`.
 2. **Gemeinsame Szenen-Assets (`_shared`):** nur die Außenwelt-, Licht-/Wetter-FX und Props, die für Growshop oder nachfolgende Szenen tatsächlich benötigt werden.
-3. **Wohnung und Growroom.**
+3. **`S03_wohnzimmer`, `S04_schlafzimmer` und `S05_schlafzimmer_growzelt`:** Haupt-Wohnraum, privater Indoor-Anbauraum und separate Pflegeansicht für bis zu drei Töpfe.
 4. **Pflanzenzyklus und Ernte.**
 5. **Equipment, UI/Kurse und Charaktere.**
-6. **Outdoor, Stadt, Job und Entsorgung.**
+6. **`S06_stadtstrasse_01`, `S07_stadtstrasse_02`, `S08_balkon`, `S09_stadtpark`, `S10_job_lager` und `S11_entsorgung`:** Wohnstraße, Einkaufsstraße, Balkon (2. OG), Stadtpark, Warenlager-Job und Entsorgungs-Station.
 7. **Audio-Komplettierung und abschließende Asset-QA.**
 
 ### 4. Abhängigkeit und Startkriterium
 
-Die reine Domain- und Logik-Entwicklung wartet nicht auf Grafiken. Die visuelle Growshop- und Flame-Szenenintegration startet dagegen erst, wenn die zugehörigen Growshop-Dateien im Repository liegen, die Asset-Pipeline sie verarbeitet hat und die manuelle Sichtprüfung/Freigabe erfolgt ist. Bis dahin wird keine alternative Szene mit Ersatzgrafiken gebaut. Nach Abschluss der oben genannten reinen Coding-Aufgaben wird anhand des tatsächlichen Repository- und CI-Stands entschieden, welche weitere code-only Funktion sinnvoll vorgezogen werden kann.
+Die reine Domain- und Logik-Entwicklung wartet nicht auf Grafiken. Die visuelle Integration von `S01_growshop` in Flame startet erst, wenn die zugehörigen Szenendateien im Repository liegen, die Asset-Pipeline sie verarbeitet hat und die manuelle Sichtprüfung/Freigabe erfolgt ist. Bis dahin wird keine alternative Szene mit Ersatzgrafiken gebaut. Nach Abschluss der oben genannten reinen Coding-Aufgaben wird anhand des tatsächlichen Repository- und CI-Stands entschieden, welche weitere code-only Funktion sinnvoll vorgezogen werden kann.
 
 
 ---
@@ -385,7 +385,7 @@ Die reine Domain- und Logik-Entwicklung wartet nicht auf Grafiken. Die visuelle 
 
 **MVP-P0-Abdeckung:** Zelt-Reißverschluss auf/zu und Zeltstoff; unterschiedliche Umluft-/Clip- und Abluft-/Inline-Lüfter mit AUS/Start/mehreren Drehzahlstufen/Stop; Growcontroller-Tasten, Encoder, Beeps und Relais; Wohnungs- und Außen-Fußschritte; Gießaktionen. Lüfter dürfen nicht alle dieselbe Aufnahme nutzen. Drehzahlzustand und Rotorframe-Geschwindigkeit müssen synchron bleiben.
 
-**Szenenpools:** Wohnung, Growroom, Stadtstraße, Stadtpark und Growshop erhalten jeweils Tages-/Nachtprofile mit mehreren unabhängigen Sample-Varianten. Stadt/Shop/Park erhalten nur eine sehr leise, zurückhaltende Grundatmosphäre und wenige, separat adressierbare Einzelereignisse mit großzügigen Abständen. Keine dichten Großstadt-/Crowd-Aufnahmen als Dauerschleife. Auto-Vorbeifahrten, Vogelrufe, Stimmen, Fahrrad, Hund usw. sind eigene One-Shots. Hupen, Bremsen, Sirenen und ähnliche auffällige Sounds werden ausschließlich durch passende definierte Spielsituationen/NPC- oder Verkehrsereignisse ausgelöst, niemals beliebig als Zufalls-Hintergrund. Arbeitsplatz-Audio bleibt TBD, bis der konkrete Job-Ort/Jobtyp im MVP festgelegt ist.
+**Szenenpools:** `S03_wohnzimmer`, `S04_schlafzimmer`, `S05_schlafzimmer_growzelt`, `S01_growshop`, `S06_stadtstrasse_01`, `S07_stadtstrasse_02`, `S09_stadtpark`, `S10_job_lager` und `S11_entsorgung` erhalten jeweils passende Tages-/Nacht- oder Zustandsprofile mit mehreren unabhängigen Sample-Varianten. Stadt-, Shop- und Park-Szenen erhalten nur eine sehr leise, zurückhaltende Grundatmosphäre und wenige, separat adressierbare Einzelereignisse mit großzügigen Abständen. Keine dichten Großstadt-/Crowd-Aufnahmen als Dauerschleife. Auto-Vorbeifahrten, Vogelrufe, Stimmen, Fahrrad, Hund usw. sind eigene One-Shots. Hupen, Bremsen, Sirenen und ähnliche auffällige Sounds werden ausschließlich durch passende definierte Spielsituationen/NPC- oder Verkehrsereignisse ausgelöst, niemals beliebig als Zufalls-Hintergrund. Arbeitsplatz-Audio bleibt TBD, bis der konkrete Job-Ort/Jobtyp im MVP festgelegt ist.
 
 **Event-System:** Ambient-Ereignisse sind strikt von Gameplay-/Scripted-Ereignissen getrennt. NPC-zu-NPC-Interaktionen bestehen aus testbaren Bedingungsketten (Nähe/Rolle/Zustand → Animation/Geste → optionaler separater Sound/Sprach-Babble → Reaktion). Easter Eggs werden über definierte Bedingungen (Ort, Zeit, Aktion/Fortschritt oder seltener Seed) ausgelöst, mit Once-Flags und Save-Persistenz; sie dürfen nicht ausschließlich von untestbarem Zufall abhängen. Scripted-/Gameplay-Events haben Vorrang vor Ambience.
 
@@ -402,7 +402,7 @@ Die reine Domain- und Logik-Entwicklung wartet nicht auf Grafiken. Die visuelle 
 **Status 14.12.2026:** M9.1 ist prototypisch teilweise vorhanden (`GrowRoomGame`, `GrowRoomScreen`), aber Szenenmanager, Asset-Contracts/-Loader, Missing-Asset-Handling und Input-Routing fehlen. Die bestehende codegezeichnete Szene ist keine visuell freigegebene Endfassung; ihre Vereinbarkeit mit dem Verbot provisorischer Ersatzmotive ist vor Ausbau zu klären. M9.2–M9.6 benötigen für ihre visuelle Abnahme die jeweils freigegebenen Szenen-/Charakter-/Equipment-Assets.
 
 ### M9.1 Flame-Integration
-**Prompt:** `GameWidget` und Szenen-Manager (Wohnung, Growshop, Job-Overlay, Entsorgung) mit klaren Asset-Contracts, Layer-Reihenfolge, Ankern, Hitboxes und Viewport-Scaling aufsetzen. Das Spiel liest Zustand über Provider (nur Lesen) und sendet Aktionen als Intents an den Core (keine Regeln im Game). Kamera/Viewport auf Landscape-Canvas 1920×1080 (16:9) mit Safe-Area auslegen. Keine provisorischen Renderings oder Ersatzgrafiken erstellen; die visuelle Szene wird erst mit den freigegebenen Assets aufgebaut.
+**Prompt:** `GameWidget` und Szenen-Manager für `S01_growshop`, `S02_seedshop`, `S03_wohnzimmer`, `S04_schlafzimmer`, `S05_schlafzimmer_growzelt`, `S06_stadtstrasse_01`, `S07_stadtstrasse_02`, `S08_balkon`, `S09_stadtpark`, `S10_job_lager` und `S11_entsorgung` mit klaren Asset-Contracts, Layer-Reihenfolge, Ankern, Hitboxes und Viewport-Scaling aufsetzen. Das Spiel liest Zustand über Provider (nur Lesen) und sendet Aktionen als Intents an den Core (keine Regeln im Game). Kamera/Viewport auf Landscape-Canvas 1920×1080 (16:9) mit Safe-Area auslegen. Keine provisorischen Renderings oder Ersatzgrafiken erstellen; die visuelle Szene wird erst mit den freigegebenen Assets aufgebaut.
 **Fertig wenn:** Szenenarchitektur, Asset-Lader, Fehler-/Missing-Asset-Handling und Input-Routing getestet sind; visuelle Abnahme erfolgt mit echten Assets.
 
 ### M9.2 `S03_wohnzimmer`, `S04_schlafzimmer` und `S05_schlafzimmer_growzelt`

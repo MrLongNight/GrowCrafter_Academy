@@ -90,7 +90,7 @@ jobs:
             --folder-id "1LCEfE12TT5wLepw6aqlqmcrJuBkD3yPb" \
             --root game_assets \
             --workdir build/drive-transfer \
-            --qa-dir build/asset-qa \\
+            --qa-dir build/asset-qa \
             --scene-id "$SCENE_ID"
       - name: Import only the requested scene document pair from Drive
         run: |

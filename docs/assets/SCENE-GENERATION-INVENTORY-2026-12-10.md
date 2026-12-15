@@ -10,8 +10,8 @@ Status: **42 generierte Konzept-PNGs; 38 Szenen-Assets sind in `main` importiert
 | Szene | Frame 1 | Frame 2 | Frame 3 |
 |---|---|---|---|
 | `S09_stadtpark` – Stadtpark | [PNG](https://nebulacafe.studio/api/image/cmxhkq833000vjq07xw5hk3kq?i=0) | [PNG](https://nebulacafe.studio/api/image/cmxhkrzsf0003l208wbs4pdrk?i=0) | [PNG](https://nebulacafe.studio/api/image/cmxhkthsd000dl208utjmj57u?i=0) |
-| Einkaufsstraße | [PNG](https://nebulacafe.studio/api/image/cmxhkqf6f000xjq07kx9tb1qm?i=0) | [PNG](https://nebulacafe.studio/api/image/cmxhks8730005l208zigbt8oq?i=0) | [PNG](https://nebulacafe.studio/api/image/cmxhktrd7000fl208q3qg79ub?i=0) |
-| Wohnstraße | [PNG](https://nebulacafe.studio/api/image/cmxhkqm6z000zjq07jnj1rqak?i=0) | [PNG](https://nebulacafe.studio/api/image/cmxhksh9i0007l2083rua6c25?i=0) | [PNG](https://nebulacafe.studio/api/image/cmxhktzyw000hl208tt6y1inv?i=0) |
+| `S07_stadtstrasse_02` – Einkaufsstraße (Growshop-Meile) | [PNG](https://nebulacafe.studio/api/image/cmxhkqf6f000xjq07kx9tb1qm?i=0) | [PNG](https://nebulacafe.studio/api/image/cmxhks8730005l208zigbt8oq?i=0) | [PNG](https://nebulacafe.studio/api/image/cmxhktrd7000fl208q3qg79ub?i=0) |
+| `S06_stadtstrasse_01` – Wohnstraße (Heimat-Kiez) | [PNG](https://nebulacafe.studio/api/image/cmxhkqm6z000zjq07jnj1rqak?i=0) | [PNG](https://nebulacafe.studio/api/image/cmxhksh9i0007l2083rua6c25?i=0) | [PNG](https://nebulacafe.studio/api/image/cmxhktzyw000hl208tt6y1inv?i=0) |
 | `S04_schlafzimmer` – Schlafzimmer | [PNG](https://nebulacafe.studio/api/image/cmxhkqt4k0011jq07wvymjq78?i=0) | [PNG](https://nebulacafe.studio/api/image/cmxhkspxo0009l208jm9o0dg9?i=0) | [PNG](https://nebulacafe.studio/api/image/cmxhku9bi000jl208562zgc4t?i=0) |
 | `S08_balkon` – Balkon (2. OG) | [PNG](https://nebulacafe.studio/api/image/cmxhkrevf0001l20882aaxavo?i=0) | [PNG](https://nebulacafe.studio/api/image/cmxhkt0em000bl208ncjaa6ei?i=0) | [PNG](https://nebulacafe.studio/api/image/cmxhkuhjr000ll208apn79ta3?i=0) |
 
@@ -23,7 +23,7 @@ Hinweis: Drei Bilder je Szene sind noch keine nachgewiesen nahtlose Animation. V
 | `S01_growshop` – Growshop (Innenraum) | [PNG](https://nebulacafe.studio/api/image/cmxhlbmds001hl208etj41gpo?i=0) |
 | `S10_job_lager` – Nebenjob – Warenlager / Logistik | [PNG](https://nebulacafe.studio/api/image/cmxhlbt2n001jl208y8cupmgw?i=0) |
 | `S03_wohnzimmer` – Wohnzimmer (Tag) | [PNG](https://nebulacafe.studio/api/image/cmxhlbzsk001ll2088vrvgqty?i=0) |
-| Growzelt Innenansicht | [PNG](https://nebulacafe.studio/api/image/cmxhlc5yd001nl208jkn8ki38?i=0) |
+| `S05_schlafzimmer_growzelt` – Growzelt-Innenansicht | [PNG](https://nebulacafe.studio/api/image/cmxhlc5yd001nl208jkn8ki38?i=0) |
 | `S03_wohnzimmer` – Wohnzimmer (Dämmerung) | [PNG](https://nebulacafe.studio/api/image/cmxhlcii9001pl208kdpb5d44?i=0) |
 | `S03_wohnzimmer` – Wohnzimmer (Nacht) | [PNG](https://nebulacafe.studio/api/image/cmxhlcq57001rl2089coxi943?i=0) |
 | `S02_seedshop` – Seedshop / Mutterpflanzen-Growraum | [PNG](https://nebulacafe.studio/api/image/cmxhlcx63001tl208t5fxxkbv?i=0) |
@@ -56,9 +56,9 @@ Diese Lücken sind nicht durch die 38 Konzepte abgedeckt:
 2. **Wohnung (`S03_wohnzimmer` / `S04_schlafzimmer`):** Growzelt außen geschlossen/offen, Tablet/Smartphone, Biotonne zu/offen, 4–6 Deko-Objekte. Die separate Innenansicht `S05_schlafzimmer_growzelt` ist eine eigene Pflegeansicht innerhalb von `S04_schlafzimmer`.
 3. **Pflanzen:** 4 frühe Phasen, 4 vegetative Phasen, 3 Blütephasen, 1 erntereife Pflanze, 3 Stecklingsphasen, 12 Mangel-/Krankheitszustände, 4 leere Gefäße, 16 gefüllte Gefäße, 4 Nachernte-Props.
 4. **Equipment/Shop:** bis zu 22 Shop-Items; Shop- und In-Game-Ansicht getrennt, wenn Perspektive/Montage abweicht. Vorhandene Equipment-Dateien separat im Manifest prüfen.
-5. **Growshop:** Theke, 7 Kategorie-Icons, Verkäufer-Portraits (neutral/froh/überrascht), 3 fiktive Symbolmarken.
+5. **`S01_growshop` – Growshop (Innenraum):** Theke, 7 Kategorie-Icons, Verkäufer-Portraits (neutral/froh/überrascht), 3 fiktive Symbolmarken.
 6. **Kurse/Lernen:** Kurscover, 7 Kurs-Icons, Bestanden-Stempel, Abzeichen.
-7. **Job/Entsorgung:** 3 Lager-Props, offene Biotonne, Gartensack, Zerkleinerer-Icon.
+7. **`S10_job_lager` – Nebenjob / Warenlager / Logistik und `S11_entsorgung` – Entsorgungs-Station (Innenhof):** 3 Lager-Props, offene Biotonne, Gartensack, Zerkleinerer-Icon.
 8. **MVP-Animation:** LED EIN/AUS-Zustände; Umluftventilator-Rotor 6–8 Frames. Die Ambient-Overlays ersetzen diese Funktionsanimationen nicht.
 
 
