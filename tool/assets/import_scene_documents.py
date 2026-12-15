@@ -50,8 +50,11 @@ def _infer_explicit_sequence_layouts(data: dict[str, Any]) -> list[tuple[str, st
         frame_descriptions = details.get("frames")
         if isinstance(row_descriptions, list) and len(row_descriptions) == rows:
             layout = "row_groups"
-        elif isinstance(frame_descriptions, list) and len(frame_descriptions) == rows:
-            # A frames list is one ordered animation sequence displayed across rows.
+        elif isinstance(frame_descriptions, list) and (
+            len(frame_descriptions) == rows or len(frame_descriptions) == 1
+        ):
+            # A frames list describes one ordered animation sequence, including
+            # compact single-entry descriptions spanning multiple sheet rows.
             layout = "single_sequence"
         else:
             continue
