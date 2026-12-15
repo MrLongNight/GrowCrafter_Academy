@@ -2,6 +2,8 @@ import 'package:collection/collection.dart';
 import 'package:flame/game.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
+import 'package:growcrafter_academy/core/journal/grow_journal.dart';
+import 'package:growcrafter_academy/core/journal/journal_sample.dart';
 import 'package:growcrafter_academy/core/sim/actions/action_context.dart';
 import 'package:growcrafter_academy/core/sim/actions/action_result.dart';
 import 'package:growcrafter_academy/core/sim/actions/action_support.dart';
@@ -496,6 +498,8 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
   );
 
   Widget _buildJournalSection(GameState game) {
+    final growJournal = _readGrowJournal(game);
+    final samples = growJournal?.samples ?? const <JournalSample>[];
     final actions = game.journal
         .where((entry) => entry is Map && entry['actionType'] is String)
         .cast<Map>()
@@ -516,7 +520,25 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
           children: [
             Text(_t(context, 'Grow-Tagebuch', 'Grow journal'), style: Theme.of(context).textTheme.titleMedium?.copyWith(color: Colors.white, fontWeight: FontWeight.w700)),
             const SizedBox(height: 8),
-            _emptyState(_t(context, 'Verlaufsdiagramme werden nach Anbindung der Messwert-Aufzeichnung verfügbar.', 'History charts will be available when measurement recording is connected.')),
+            if (samples.length >= 2)
+              SizedBox(
+                height: 150,
+                width: double.infinity,
+                child: CustomPaint(painter: _JournalChartPainter(samples)),
+              )
+            else
+              _emptyState(_t(context, 'Verlaufsdaten erscheinen mit dem Simulationsfortschritt.', 'History appears as the simulation advances.')),
+            if (samples.length >= 2)
+              Wrap(
+                spacing: 14,
+                runSpacing: 6,
+                children: [
+                  _legend(const Color(0xFF8DC9A0), _t(context, 'Feuchte', 'Moisture')),
+                  _legend(const Color(0xFFFFD98A), _t(context, 'Temperatur', 'Temperature')),
+                  _legend(const Color(0xFF86B7E8), _t(context, 'Luftfeuchte', 'Humidity')),
+                  _legend(const Color(0xFFE7A16B), _t(context, 'Stress', 'Stress')),
+                ],
+              ),
             if (actions.isNotEmpty) ...[
               const SizedBox(height: 12),
               Text(_t(context, 'Letzte Aktionen', 'Recent actions'), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700)),
@@ -533,6 +555,32 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
         ),
       ),
     );
+  }
+
+  Widget _legend(Color color, String label) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Container(
+        width: 10,
+        height: 10,
+        decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+      ),
+      const SizedBox(width: 6),
+      Text(label, style: const TextStyle(color: Colors.white70)),
+    ],
+  );
+
+  GrowJournal? _readGrowJournal(GameState game) {
+    for (final entry in game.journal) {
+      if (entry is Map && entry['recordType'] == 'growJournal') {
+        try {
+          return GrowJournal.fromJson(Map<String, Object?>.from(entry));
+        } on Object {
+          return null;
+        }
+      }
+    }
+    return null;
   }
 
   Widget _emptyState(String message) => Padding(
@@ -645,3 +693,84 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
 
 String _t(BuildContext context, String de, String en) =>
     Localizations.localeOf(context).languageCode == 'de' ? de : en;
+
+
+class _JournalChartPainter extends CustomPainter {
+  _JournalChartPainter(this.samples);
+
+  final List<JournalSample> samples;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const inset = 8.0;
+    final chart = Rect.fromLTWH(
+      inset,
+      inset,
+      size.width - inset * 2,
+      size.height - inset * 2,
+    );
+    final gridPaint = Paint()
+      ..color = const Color(0x334F6B60)
+      ..strokeWidth = 1;
+    for (var line = 0; line <= 4; line++) {
+      final y = chart.top + chart.height * line / 4;
+      canvas.drawLine(Offset(chart.left, y), Offset(chart.right, y), gridPaint);
+    }
+    _drawSeries(
+      canvas,
+      chart,
+      samples.map((sample) => sample.moisturePercent).toList(),
+      const Color(0xFF8DC9A0),
+    );
+    _drawSeries(
+      canvas,
+      chart,
+      samples
+          .map(
+            (sample) => ((sample.temperatureCelsius + 10) / 70 * 100)
+                .clamp(0, 100)
+                .toDouble(),
+          )
+          .toList(),
+      const Color(0xFFFFD98A),
+    );
+    _drawSeries(
+      canvas,
+      chart,
+      samples.map((sample) => sample.humidityPercent).toList(),
+      const Color(0xFF86B7E8),
+    );
+    _drawSeries(
+      canvas,
+      chart,
+      samples.map((sample) => sample.stressPercent).toList(),
+      const Color(0xFFE7A16B),
+    );
+  }
+
+  void _drawSeries(Canvas canvas, Rect chart, List<double> values, Color color) {
+    if (values.length < 2) return;
+    final path = Path();
+    for (var index = 0; index < values.length; index++) {
+      final x = chart.left + chart.width * index / (values.length - 1);
+      final y = chart.bottom - chart.height * values[index].clamp(0, 100) / 100;
+      if (index == 0) {
+        path.moveTo(x, y);
+      } else {
+        path.lineTo(x, y);
+      }
+    }
+    canvas.drawPath(
+      path,
+      Paint()
+        ..color = color
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.5
+        ..strokeCap = StrokeCap.round,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _JournalChartPainter oldDelegate) =>
+      oldDelegate.samples != samples;
+}
