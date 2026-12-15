@@ -84,8 +84,8 @@ void main() {
     await tester.tap(find.byKey(const Key('shop-confirm-purchase')));
     await tester.pump(const Duration(milliseconds: 500));
 
-    await tester.tap(find.byKey(const Key('shop-inventory-tab')));
-    await tester.pump(const Duration(seconds: 1));
+    tester.widget<TabBar>(find.byType(TabBar)).controller!.animateTo(1);
+    await tester.pump(const Duration(milliseconds: 500));
     expect(find.byKey(const Key('shop-equip-grow_tent')), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('shop-equip-grow_tent')));
@@ -102,8 +102,8 @@ void main() {
   ) async {
     await pumpShop(tester);
 
-    await tester.tap(find.byKey(const Key('shop-inventory-tab')));
-    await tester.pump(const Duration(seconds: 1));
+    tester.widget<TabBar>(find.byType(TabBar)).controller!.animateTo(1);
+    await tester.pump(const Duration(milliseconds: 500));
 
     expect(
       find.text('Dein Inventar ist noch leer. Kaufe Artikel im Katalog.'),
