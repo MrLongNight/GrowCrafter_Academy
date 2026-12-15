@@ -23,13 +23,21 @@ import 'package:material_ui/material_ui.dart';
 /// Landscape grow-room scene with live plant status and validated player actions.
 class GrowRoomScreen extends ConsumerStatefulWidget {
   /// Creates the grow-room screen.
-  const GrowRoomScreen({this.currentJob, this.onOpenHarvest, super.key});
+  const GrowRoomScreen({
+    this.currentJob,
+    this.onOpenHarvest,
+    this.onHapticFeedback,
+    super.key,
+  });
 
   /// Current job definition used to validate real-world shift availability.
   final JobDef? currentJob;
 
   /// Opens the post-harvest workflow.
   final VoidCallback? onOpenHarvest;
+
+  /// Optional haptic hook for embedding and deterministic widget tests.
+  final VoidCallback? onHapticFeedback;
 
   @override
   ConsumerState<GrowRoomScreen> createState() => _GrowRoomScreenState();
@@ -971,7 +979,10 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
     final result = action(actionContext, actionId);
 
     if (result.succeeded) {
-      if (!kIsWeb &&
+      final hapticCallback = widget.onHapticFeedback;
+      if (hapticCallback != null) {
+        hapticCallback();
+      } else if (!kIsWeb &&
           (defaultTargetPlatform == TargetPlatform.android ||
               defaultTargetPlatform == TargetPlatform.iOS)) {
         unawaited(HapticFeedback.lightImpact());
