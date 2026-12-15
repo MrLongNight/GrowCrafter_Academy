@@ -120,10 +120,7 @@ final class DeathReport {
         ? recent
         : recent.sublist(recent.length - deathReportMaximumTimelinePoints);
     final factors = event.contributingFactors
-        .map(
-          (factor) =>
-              factor == 'highHumidity' ? 'excessHumidity' : factor,
-        )
+        .map((factor) => factor == 'highHumidity' ? 'excessHumidity' : factor)
         .toSet()
         .take(deathReportMaximumFactors)
         .toList();
