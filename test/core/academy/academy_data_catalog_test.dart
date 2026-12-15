@@ -58,17 +58,11 @@ void main() {
     test('rejects malformed track and seminar structures', () async {
       final source = await _readObject('assets/data/skill_tree.json');
       expect(
-        () => AcademySkillTree.fromJson({
-          ...source,
-          'schema_version': '2.0.0',
-        }),
+        () => AcademySkillTree.fromJson({...source, 'schema_version': '2.0.0'}),
         throwsFormatException,
       );
       expect(
-        () => AcademySkillTree.fromJson({
-          ...source,
-          'tracks': <Object?>[],
-        }),
+        () => AcademySkillTree.fromJson({...source, 'tracks': <Object?>[]}),
         throwsFormatException,
       );
 
