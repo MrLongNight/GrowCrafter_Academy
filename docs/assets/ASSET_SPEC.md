@@ -34,7 +34,10 @@ NO heavy gradients, NO text, NO letters, NO real brands/logos, NO watermarks, NO
    - Pflichtverbot in jedem Sprite-Prompt:
      `Entire background is a completely flat, uniform solid pure magenta (#FF00FE). Strictly NO drop shadows, NO cast shadows, NO floor shadows, NO ground plane, NO grid lines, NO borders, NO boxes. The hex code #FF00FE is a color value only and must not be rendered as text. Do not render any text.`
    - **Keine Schatten-Rettung:** Eingebackene graue/schwarze Außenschatten gelten als Ausschuss (`_FAIL`) und werden nicht durch aggressives Keying „gerettet“.
-   - **Automatische Eck-Messung:** Weil Generatoren oft z. B. `RGB(236, 19, 145)` statt exakt `#FF00FE` ausgeben, misst `process_game_assets.py` die echte Key-Farbe automatisch aus den 4 Bildecken und entfernt ausschließlich randverbundene Pixel (Flood-Fill mit normalisierten Farbkanalverhältnissen + Anti-Halo-Spill-Suppression).
+   - **Automatische Eck-Messung:** Weil Generatoren oft z. B. `RGB(236, 19, 145)` statt exakt `#FF00FE` ausgeben, misst `process_game_assets.py` die tatsächliche Magenta-Key-Farbe robust am Bildrand. Ohne explizite Key-Direktive wird ausschließlich eine als Magenta erkannte Farbe automatisch entfernt; beliebige einfarbige Ecken (z. B. Grün oder Beige) werden nicht als Key interpretiert.
+   - **Matte & Farbsäume:** Das Sheet wird zuerst in Zellen zerlegt; jede Zelle erhält eine eigene Matte. Harte Key-Pixel werden transparent, halbtransparente Kanten werden über die jeweils nächste sichere Motivfarbe rekonstruiert (lokale Foreground-Projektion statt globalem Maximal-Kontrast). Verdeckte Key-Farbinseln innerhalb eines Motivs werden ebenfalls entfernt; echte magentafarbene LEDs/Details müssen über `keep_magenta_regions` ausdrücklich geschützt werden.
+   - **Texture-Edge-Bleed:** Unter vollständig transparenten Randpixeln wird die RGB-Farbe des nächsten sichtbaren Motivpixels bis zu 2 px erweitert, ohne den Alpha-Kanal zu verändern. Das reduziert Magenta-Säume beim Skalieren und beim Sampling durch die Game-Engine.
+   - **Kein aggressives Keying:** Fehlender deklarierter Key, falsche Key-Farbe oder unerwartet leere Ergebnisse bleiben QA-Fehler/Warnungen; Toleranzen werden nicht automatisch erhöht, um mangelhafte Quellen zu erzwingen.
 
 ---
 
@@ -123,7 +126,7 @@ Der Import kompiliert pro Asset einen normalisierten Schema-v2-Record in `ASSET_
 
 ## 8. Automatisches Pre-QA-Gate & Freigabe
 
-Die GitHub Action (`.github/workflows/process-game-assets.yml`) verarbeitet direkte `*_NEW.{png,jpg,jpeg,webp}`-Eingänge und erzeugt ausschließlich WebP-Ausgaben mit Qualität 90 / Methode 6. Sie prüft jedes erzeugte Bild vollautomatisch:
+Die manuell gestarteten Workflows (`.github/workflows/assets-process-one-scene.yml` und `.github/workflows/assets-process-batch.yml`) verarbeiten `*_NEW.{png,jpg,jpeg,webp}`-Eingänge und erzeugen WebP-Ausgaben mit Qualität 90 / Methode 6. Die One-Scene-Action veröffentlicht Quellen und Ergebnisse nur bei erfolgreicher Verarbeitung und bestandenem QA-Gate auf `main`; `_OK`-Freigabe und Runtime-Promotion bleiben separate manuelle Schritte. Sie prüft jedes erzeugte Bild vollautomatisch:
 - **Leere Zelle:** < 1 % nicht-transparente Pixel → `_FAIL`
 - **Key-Reste / Magenta-Halo:** > 0,5 % Randpixel nahe gemessener Key-Farbe → `_FAIL`
 - **Abgeschnittenes Motiv:** > 20 % opake Pixel direkt an einer ursprünglichen Zell-Schnittkante → `_FAIL`
