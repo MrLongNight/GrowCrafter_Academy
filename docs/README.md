@@ -9,6 +9,13 @@ Die Dokumentation ist nach Themen gegliedert. Diese Datei ist der Einstiegspunkt
 - [Architekturentscheidungen](architecture/DECISIONS.md)
 - [Savegame-Schema](architecture/save_schema.md)
 
+## Produktdaten und Skillsystem
+- [Datenpaket – Übersicht und Integrationshinweise](product/DATENPAKET-README.md)
+- [Kurs- und Skillsystem](product/KURS_UND_SKILLSYSTEM.md)
+- [Growshop-Produktkatalog](product/GROWSHOP_PRODUKTE.md)
+- [Seedshop-Produktkatalog](product/SEEDSHOP_PRODUKTE.md)
+- [Offene Integrations-To-dos](implementation/DATENMODELL-INTEGRATION-TODOS.md)
+
 ## Umsetzung
 - [MVP-Implementierungsplan](implementation/MVP-Implementierungsplan.md)
 - [Feature-Implementierungsplan nach dem MVP](implementation/Features-Implementierungsplan.md)
