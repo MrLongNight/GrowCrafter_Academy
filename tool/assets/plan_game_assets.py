@@ -12,12 +12,13 @@ from typing import Any
 from asset_selection import resolve_asset_selection
 from process_game_assets import (
     EXTS,
+    KEY_OUTER_TOLERANCE,
     _expected_output_stems,
     _scene_integration_metadata,
     parse_source_name,
 )
 
-PROCESSOR_VERSION = "2.2.0"
+PROCESSOR_VERSION = "2.3.0"
 LEDGER_RELATIVE = Path("_state") / "processed_sources.json"
 
 
@@ -87,8 +88,10 @@ def _render_parameters(info: dict[str, Any], integration: dict[str, Any] | None)
             "background": background,
             "tolerance": tolerance,
             "keep_magenta_regions": keep_regions,
+            "outer_tolerance": KEY_OUTER_TOLERANCE,
+            "matte_algorithm": "local_foreground_projection_v1",
         },
-        "processor_contract": "image-render-v2.2",
+        "processor_contract": "image-render-v2.3",
     }
 
 
