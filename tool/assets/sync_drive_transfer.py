@@ -518,6 +518,10 @@ def sync_transfer(folder_id: str = FOLDER_ID, root: str | Path = "game_assets",
         shutil.rmtree(work)
     work.mkdir(parents=True, exist_ok=True)
     downloaded = _download(folder_id, work)
+    if downloaded <= 0:
+        raise RuntimeError(
+            "Drive sync downloaded no files; refusing to import partial or stale transfer contents."
+        )
     stamp = timestamp or dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     manifest_map, batch = _manifest(work, root / "transfer_mapping.json")
     copied = skipped = unmapped = 0
