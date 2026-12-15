@@ -24,6 +24,7 @@ import 'package:growcrafter_academy/ui/harvest/harvest_screen.dart';
 import 'package:growcrafter_academy/ui/home/home_screen.dart';
 import 'package:growcrafter_academy/ui/menu/intro_screen.dart';
 import 'package:growcrafter_academy/ui/onboarding/age_gate_screen.dart';
+import 'package:growcrafter_academy/ui/onboarding/character_selection_screen.dart';
 import 'package:growcrafter_academy/ui/onboarding/legal_notice_screen.dart';
 import 'package:growcrafter_academy/ui/menu/main_menu_screen.dart';
 import 'package:growcrafter_academy/ui/settings/settings_screen.dart';
@@ -62,6 +63,7 @@ class _MyAppState extends ConsumerState<MyApp> {
   bool _sessionReady = false;
   bool _showAgeGate = false;
   bool _showLegalNotice = false;
+  bool _showCharacterSelection = false;
   bool _showIntro = false;
   AppLifecycleService? _lifecycle;
   final List<_AppRoute> _routes = [];
@@ -135,13 +137,19 @@ class _MyAppState extends ConsumerState<MyApp> {
     final ageConfirmed = currentSettings?.ageConfirmedAtUtc != null;
     final legalNoticeAccepted =
         currentSettings?.legalNoticeAcceptedAtUtc != null;
+    final currentPlayer = session.currentState?.player;
+    final characterSelected =
+        currentPlayer?.appearance['characterId'] is String;
     setState(() {
       _sessionReady = true;
       _showAgeGate = !ageConfirmed;
       _showLegalNotice = ageConfirmed && !legalNoticeAccepted;
+      _showCharacterSelection =
+          ageConfirmed && legalNoticeAccepted && !characterSelected;
       _showIntro =
           ageConfirmed &&
           legalNoticeAccepted &&
+          characterSelected &&
           widget.showMainMenu &&
           widget.enableIntro;
     });
@@ -190,6 +198,7 @@ class _MyAppState extends ConsumerState<MyApp> {
         !_sessionReady ||
         _showAgeGate ||
         _showLegalNotice ||
+        _showCharacterSelection ||
         _presentingUiEvents) {
       return;
     }
@@ -378,6 +387,9 @@ class _MyAppState extends ConsumerState<MyApp> {
     );
     if (previous != null) {
       next = next.copyWith(
+        player: next.player.copyWith(
+          appearance: previous.player.appearance,
+        ),
         settings: next.settings.copyWith(
           language: previous.settings.language,
           examsEnabled: previous.settings.examsEnabled,
@@ -409,8 +421,13 @@ class _MyAppState extends ConsumerState<MyApp> {
     setState(() {
       _showAgeGate = false;
       _showLegalNotice = current.settings.legalNoticeAcceptedAtUtc == null;
+      _showCharacterSelection =
+          !_showLegalNotice && current.player.appearance['characterId'] is! String;
       _showIntro =
-          !_showLegalNotice && widget.showMainMenu && widget.enableIntro;
+          !_showLegalNotice &&
+          !_showCharacterSelection &&
+          widget.showMainMenu &&
+          widget.enableIntro;
     });
     if (!_showLegalNotice) _scheduleUiEventPresentation();
   }
@@ -430,6 +447,22 @@ class _MyAppState extends ConsumerState<MyApp> {
     session.scheduleSave();
     setState(() {
       _showLegalNotice = false;
+      _showCharacterSelection = true;
+      _showIntro = false;
+    });
+    _scheduleUiEventPresentation();
+  }
+
+  void _completeCharacterSelection(Map<String, Object?> appearance) {
+    final session = ref.read(gameSessionProvider.notifier);
+    final current = session.currentState;
+    if (current == null) return;
+    session.currentState = current.copyWith(
+      player: current.player.copyWith(appearance: appearance),
+    );
+    session.scheduleSave();
+    setState(() {
+      _showCharacterSelection = false;
       _showIntro = widget.showMainMenu && widget.enableIntro;
     });
     _scheduleUiEventPresentation();
@@ -471,6 +504,7 @@ class _MyAppState extends ConsumerState<MyApp> {
       _routes.clear();
       _showAgeGate = true;
       _showLegalNotice = false;
+      _showCharacterSelection = false;
       _showIntro = false;
     });
   }
@@ -516,6 +550,8 @@ class _MyAppState extends ConsumerState<MyApp> {
                       ? '/age-gate'
                       : _showLegalNotice
                       ? '/legal-notice'
+                      : _showCharacterSelection
+                      ? '/character-selection'
                       : _showIntro
                       ? '/intro'
                       : widget.showMainMenu
@@ -526,6 +562,8 @@ class _MyAppState extends ConsumerState<MyApp> {
                         ? 'age-gate'
                         : _showLegalNotice
                         ? 'legal-notice'
+                        : _showCharacterSelection
+                        ? 'character-selection'
                         : _showIntro
                         ? 'intro'
                         : widget.showMainMenu
@@ -542,6 +580,13 @@ class _MyAppState extends ConsumerState<MyApp> {
                       ? LegalNoticeScreen(
                           onAccept: _acceptLegalNotice,
                           selectedLocale: _selectedLocale,
+                        )
+                      : _showCharacterSelection
+                      ? CharacterSelectionScreen(
+                          initialAppearance:
+                              ref.read(gameSessionProvider)?.player.appearance ??
+                              const <String, Object?>{},
+                          onComplete: _completeCharacterSelection,
                         )
                       : widget.showMainMenu
                       ? (_showIntro
