@@ -136,10 +136,8 @@ class _LegalNoticeScreenState extends State<LegalNoticeScreen> {
     );
   }
 
-  Widget _notice(BuildContext context, String text) => Text(
-    text,
-    style: Theme.of(context).textTheme.bodyLarge,
-  );
+  Widget _notice(BuildContext context, String text) =>
+      Text(text, style: Theme.of(context).textTheme.bodyLarge);
 }
 
 String _t(BuildContext context, String de, String en) =>
