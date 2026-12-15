@@ -54,7 +54,12 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
     if (_syncing) return;
     final currentState = ref.read(gameSessionProvider);
     if (currentState == null) return;
-    if (_lastSyncedSimSeconds == _currentSimSeconds(currentState)) return;
+    final currentSimSeconds = _currentSimSeconds(currentState);
+    if (_lastSyncedSimSeconds != null &&
+        currentSimSeconds - _lastSyncedSimSeconds! <
+            const Duration(hours: 1).inSeconds) {
+      return;
+    }
 
     setState(() {
       _syncing = true;
@@ -68,15 +73,15 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
       final simNow = SimClock.fromState(initialState.sim).simNow;
       final nowSeconds = simNow.millisecondsSinceEpoch ~/ 1000;
       final temperature = _readNumber(
-        _readMap(initialState.room.additionalFields['measuredClimate'])?[
-          'temperatureCelsius'
-        ],
+        _readMap(
+          initialState.room.additionalFields['measuredClimate'],
+        )?['temperatureCelsius'],
         initialState.room.environment.temperatureCelsius,
       );
       final humidity = _readNumber(
-        _readMap(initialState.room.additionalFields['measuredClimate'])?[
-          'relativeHumidityPercent'
-        ],
+        _readMap(
+          initialState.room.additionalFields['measuredClimate'],
+        )?['relativeHumidityPercent'],
         initialState.room.environment.relativeHumidityPercent,
       );
       final nextHarvests = <Object?>[];
@@ -196,7 +201,8 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
                   advanced.drying.currentWeightGrams,
           };
           nextHarvests.add(record);
-          changed = changed ||
+          changed =
+              changed ||
               (elapsedSeconds > 0 &&
                   (process.stage == HarvestProcessStage.drying ||
                       process.stage == HarvestProcessStage.curing));
@@ -250,7 +256,8 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
           'storedWeightGrams': entry['storedWeightGrams'],
         if (process.stage == HarvestProcessStage.stored)
           'storedWeightGrams':
-              process.curing?.dryWeightGrams ?? process.drying.currentWeightGrams,
+              process.curing?.dryWeightGrams ??
+              process.drying.currentWeightGrams,
       });
     }
     session.currentState = state.copyWith(harvests: harvests);
@@ -317,9 +324,8 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
                         .toDouble(),
                     min: 0,
                     max: harvest.dryWeightGrams,
-                    onChanged: (value) => setDialogState(
-                      () => selections[harvest.id] = value,
-                    ),
+                    onChanged: (value) =>
+                        setDialogState(() => selections[harvest.id] = value),
                   ),
                 ],
               ],
@@ -469,16 +475,14 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
       if (snapshot == null) return;
       final plant = PlantState.fromJson(snapshot);
       final strain = catalog.byId(plant.strainId);
-      if (strain == null || strain.status != StrainReviewStatus.approved) return;
+      if (strain == null || strain.status != StrainReviewStatus.approved)
+        return;
       final completed = HarvestProcess.fromJson(latestEntry).finishCuring();
       final report = HarvestReport.fromProcess(
         process: completed,
         plant: plant,
         strain: strain,
-        ripeness: _readNumber(
-          latestEntry['ripeness'],
-          harvestOptimalRipeness,
-        ),
+        ripeness: _readNumber(latestEntry['ripeness'], harvestOptimalRipeness),
       );
       final nextHarvests = <Object?>[];
       for (final raw in latestState.harvests) {
@@ -526,20 +530,25 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
     final harvests = game?.harvests ?? const <Object?>[];
     final stored = _storedHarvests(harvests);
     final processEntries = harvests.whereType<Map>().toList();
-    final hasUnfinished = processEntries.any((entry) =>
-        entry['status'] == 'pendingCalculation' ||
-        (entry['stage'] is String &&
-            entry['stage'] != HarvestProcessStage.stored.name &&
-            entry['stage'] != HarvestProcessStage.completed.name &&
-            entry['stage'] != HarvestProcessStage.disposed.name));
-    final allCompleted = processEntries.isNotEmpty &&
+    final hasUnfinished = processEntries.any(
+      (entry) =>
+          entry['status'] == 'pendingCalculation' ||
+          (entry['stage'] is String &&
+              entry['stage'] != HarvestProcessStage.stored.name &&
+              entry['stage'] != HarvestProcessStage.completed.name &&
+              entry['stage'] != HarvestProcessStage.disposed.name),
+    );
+    final allCompleted =
+        processEntries.isNotEmpty &&
         processEntries.every(
           (entry) =>
               entry['stage'] == HarvestProcessStage.completed.name ||
               entry['stage'] == HarvestProcessStage.disposed.name,
         );
     final canCompleteHarvest =
-        stored.isNotEmpty && !hasUnfinished && !allCompleted &&
+        stored.isNotEmpty &&
+        !hasUnfinished &&
+        !allCompleted &&
         stored.fold<double>(0, (sum, item) => sum + item.dryWeightGrams) <=
             maximumResidencePossessionGrams;
     if (game != null) _scheduleSync();
@@ -556,10 +565,12 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
           IconButton(
             key: const Key('harvest-refresh'),
             tooltip: localizations.harvest_screen_refresh,
-            onPressed: _syncing ? null : () {
-              _lastSyncedSimSeconds = null;
-              _syncWithSimulation();
-            },
+            onPressed: _syncing
+                ? null
+                : () {
+                    _lastSyncedSimSeconds = null;
+                    _syncWithSimulation();
+                  },
             icon: const Icon(Icons.refresh),
           ),
         ],
@@ -576,8 +587,7 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
                       title: Text(localizations.harvest_screen_sync_failed),
                     ),
                   ),
-                if (_syncing)
-                  const LinearProgressIndicator(),
+                if (_syncing) const LinearProgressIndicator(),
                 if (stored.isNotEmpty)
                   _buildStorageCard(
                     stored,
@@ -623,20 +633,19 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
         localizations.harvest_screen_stage_ready_for_curing,
       HarvestProcessStage.curing => localizations.harvest_screen_stage_curing,
       HarvestProcessStage.stored => localizations.harvest_screen_stage_stored,
-      HarvestProcessStage.completed => localizations.harvest_screen_stage_completed,
-      HarvestProcessStage.disposed => localizations.harvest_screen_stage_disposed,
+      HarvestProcessStage.completed =>
+        localizations.harvest_screen_stage_completed,
+      HarvestProcessStage.disposed =>
+        localizations.harvest_screen_stage_disposed,
       HarvestProcessStage.spoiled => localizations.harvest_screen_stage_spoiled,
     };
-    final progress = (process.drying.effectiveSeconds /
-            harvestDryingTargetSeconds)
-        .clamp(0, 1)
-        .toDouble();
-    final currentWeight = process.curing?.dryWeightGrams ??
-        process.drying.currentWeightGrams;
-    final storedWeight = _readNumber(
-      entry['storedWeightGrams'],
-      currentWeight,
-    );
+    final progress =
+        (process.drying.effectiveSeconds / harvestDryingTargetSeconds)
+            .clamp(0, 1)
+            .toDouble();
+    final currentWeight =
+        process.curing?.dryWeightGrams ?? process.drying.currentWeightGrams;
+    final storedWeight = _readNumber(entry['storedWeightGrams'], currentWeight);
 
     return Card(
       key: Key('harvest-card-$id'),
@@ -695,7 +704,8 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
                 alignment: Alignment.centerRight,
                 child: FilledButton(
                   key: Key('harvest-start-curing-$id'),
-                  onPressed: () => _updateProcess(id, (value) => value.startCuring()),
+                  onPressed: () =>
+                      _updateProcess(id, (value) => value.startCuring()),
                   child: Text(localizations.harvest_screen_start_curing),
                 ),
               ),
@@ -712,7 +722,8 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
                 children: [
                   OutlinedButton(
                     key: Key('harvest-burp-$id'),
-                    onPressed: () => _updateProcess(id, (value) => value.burpJar()),
+                    onPressed: () =>
+                        _updateProcess(id, (value) => value.burpJar()),
                     child: Text(localizations.harvest_screen_burp),
                   ),
                   FilledButton(
@@ -740,10 +751,8 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
                 alignment: Alignment.centerRight,
                 child: OutlinedButton(
                   key: Key('harvest-dispose-waste-$id'),
-                  onPressed: () => _updateProcess(
-                    id,
-                    (value) => value.disposeSpoiled(),
-                  ),
+                  onPressed: () =>
+                      _updateProcess(id, (value) => value.disposeSpoiled()),
                   child: Text(localizations.harvest_screen_dispose_waste),
                 ),
               ),
@@ -779,7 +788,9 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
                 Text(localizations.harvest_screen_legal_disposal),
                 const SizedBox(height: 8),
                 Text(
-                  localizations.harvest_screen_legal_disclaimer(legalStatusDate),
+                  localizations.harvest_screen_legal_disclaimer(
+                    legalStatusDate,
+                  ),
                 ),
               ],
             ),
@@ -808,7 +819,8 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
       PossessionStatus.legal => localizations.harvest_screen_storage_legal,
       PossessionStatus.administrativeOffense =>
         localizations.harvest_screen_storage_admin,
-      PossessionStatus.criminal => localizations.harvest_screen_storage_criminal,
+      PossessionStatus.criminal =>
+        localizations.harvest_screen_storage_criminal,
     };
     return Card(
       key: const Key('harvest-storage-summary'),
@@ -849,8 +861,7 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
                   child: Text(localizations.harvest_screen_complete_action),
                 ),
               ),
-            if (isComplete)
-              Text(localizations.harvest_screen_complete_notice),
+            if (isComplete) Text(localizations.harvest_screen_complete_notice),
             if (total > maximumResidencePossessionGrams)
               Align(
                 alignment: Alignment.centerRight,
@@ -887,7 +898,9 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
             child: Row(
               children: [
                 Expanded(
-                  child: Text(_qualityComponentLabel(component.key, localizations)),
+                  child: Text(
+                    _qualityComponentLabel(component.key, localizations),
+                  ),
                 ),
                 SizedBox(
                   width: 52,
@@ -915,8 +928,7 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
   ) => switch (component) {
     HarvestQualityComponent.genetics =>
       localizations.harvest_screen_component_genetics,
-    HarvestQualityComponent.care =>
-      localizations.harvest_screen_component_care,
+    HarvestQualityComponent.care => localizations.harvest_screen_component_care,
     HarvestQualityComponent.harvestTiming =>
       localizations.harvest_screen_component_timing,
     HarvestQualityComponent.dryCure =>
@@ -927,21 +939,21 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
       localizations.harvest_screen_component_equipment,
   };
 
-  String _recommendationLabel(String id, AppLocalizations localizations) =>
-      switch (id) {
-        HarvestLearningIds.genetics =>
-          localizations.harvest_screen_learn_genetics,
-        HarvestLearningIds.care => localizations.harvest_screen_learn_care,
-        HarvestLearningIds.harvestTiming =>
-          localizations.harvest_screen_learn_timing,
-        HarvestLearningIds.dryCure =>
-          localizations.harvest_screen_learn_dry_cure,
-        HarvestLearningIds.cleanliness =>
-          localizations.harvest_screen_learn_cleanliness,
-        HarvestLearningIds.equipment =>
-          localizations.harvest_screen_learn_equipment,
-        _ => id,
-      };
+  String _recommendationLabel(
+    String id,
+    AppLocalizations localizations,
+  ) => switch (id) {
+    HarvestLearningIds.genetics => localizations.harvest_screen_learn_genetics,
+    HarvestLearningIds.care => localizations.harvest_screen_learn_care,
+    HarvestLearningIds.harvestTiming =>
+      localizations.harvest_screen_learn_timing,
+    HarvestLearningIds.dryCure => localizations.harvest_screen_learn_dry_cure,
+    HarvestLearningIds.cleanliness =>
+      localizations.harvest_screen_learn_cleanliness,
+    HarvestLearningIds.equipment =>
+      localizations.harvest_screen_learn_equipment,
+    _ => id,
+  };
 
   Map<String, Object?>? _readMap(Object? value) =>
       value is Map ? Map<String, Object?>.from(value) : null;
