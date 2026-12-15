@@ -329,4 +329,6 @@
   "harvest_screen_stored_notice": "The harvest is available in storage.",
   "harvest_screen_spoiled_notice": "Drying was marked as failed due to sustained high humidity.",
 
+,
+"harvest_screen_harvest_action": "Harvest"
 }

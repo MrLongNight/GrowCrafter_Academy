@@ -19,10 +19,13 @@ import 'package:material_ui/material_ui.dart';
 /// Landscape grow-room scene with live plant status and validated player actions.
 class GrowRoomScreen extends ConsumerStatefulWidget {
   /// Creates the grow-room screen.
-  const GrowRoomScreen({this.currentJob, super.key});
+  const GrowRoomScreen({this.currentJob, this.onOpenHarvest, super.key});
 
   /// Current job definition used to validate real-world shift availability.
   final JobDef? currentJob;
+
+  /// Opens the post-harvest workflow.
+  final VoidCallback? onOpenHarvest;
 
   @override
   ConsumerState<GrowRoomScreen> createState() => _GrowRoomScreenState();
@@ -73,6 +76,13 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                         ),
                       ),
                       const Spacer(),
+                      if (widget.onOpenHarvest != null)
+                        IconButton.filledTonal(
+                          key: const Key('grow-open-harvest'),
+                          tooltip: localizations.harvest_screen_title,
+                          onPressed: widget.onOpenHarvest,
+                          icon: const Icon(Icons.inventory_2_outlined),
+                        ),
                       Text(
                         localizations.grow_room_screen_plant_count(
                           plants.length,
@@ -358,6 +368,12 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
         alive &&
         _canAct(game, 'nutrients') &&
         ActionSupport.hasInventoryItem(game, 'nutrient_set');
+    final harvestAvailable =
+        alive &&
+        plant.stage == PlantStage.ripe &&
+        _canAct(game, 'harvest') &&
+        ActionSupport.hasEquipment(game, 'shears') &&
+        widget.onOpenHarvest != null;
     final findings = Diagnosis.forPlant(plant, climate);
 
     return Container(
@@ -477,6 +493,27 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                   ),
                 ),
               ),
+              if (plant.stage == PlantStage.ripe &&
+                  widget.onOpenHarvest != null)
+                FilledButton.tonalIcon(
+                  key: Key('grow-harvest-' + plant.id),
+                  onPressed: harvestAvailable
+                      ? () {
+                          final succeeded = _runAction(
+                            game,
+                            (actionContext, actionId) => PlayerActions.harvest(
+                              state: game,
+                              context: actionContext,
+                              actionId: actionId,
+                              plantId: plant.id,
+                            ),
+                          );
+                          if (succeeded) widget.onOpenHarvest?.call();
+                        }
+                      : null,
+                  icon: const Icon(Icons.content_cut),
+                  label: Text(localizations.harvest_screen_harvest_action),
+                ),
               OutlinedButton.icon(
                 key: Key('grow-feed-' + plant.id),
                 onPressed: fertilizerAvailable
@@ -876,7 +913,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
   bool _canAct(GameState game, String category) =>
       game.unlocks.categories.contains(category) && _isAtHome(game);
 
-  void _runAction(
+  bool _runAction(
     GameState game,
     ActionResult Function(ActionContext actionContext, String actionId) action,
   ) {
@@ -896,11 +933,12 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
       session.scheduleSave();
     }
 
-    if (!mounted) return;
+    if (!mounted) return result.succeeded;
     final message = _actionResultMessage(result);
     ScaffoldMessenger.of(this.context)
       ..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(content: Text(message)));
+    return result.succeeded;
   }
 
   String _actionResultMessage(ActionResult result) {

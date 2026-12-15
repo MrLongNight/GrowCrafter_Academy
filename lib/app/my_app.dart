@@ -20,6 +20,7 @@ import 'package:growcrafter_academy/ui/events/death_report_dialog.dart';
 import 'package:growcrafter_academy/ui/events/offline_summary_dialog.dart';
 import 'package:growcrafter_academy/ui/events/game_event_mapper.dart';
 import 'package:growcrafter_academy/ui/game/grow_room_screen.dart';
+import 'package:growcrafter_academy/ui/harvest/harvest_screen.dart';
 import 'package:growcrafter_academy/ui/home/home_screen.dart';
 import 'package:growcrafter_academy/ui/menu/intro_screen.dart';
 import 'package:growcrafter_academy/ui/menu/main_menu_screen.dart';
@@ -48,7 +49,7 @@ class MyApp extends ConsumerStatefulWidget {
   ConsumerState<MyApp> createState() => _MyAppState();
 }
 
-enum _AppRoute { dashboard, settings, growRoom, shop }
+enum _AppRoute { dashboard, settings, growRoom, shop, harvest }
 
 class _MyAppState extends ConsumerState<MyApp> {
   final ValueNotifier<Locale?> _selectedLocale = ValueNotifier(null);
@@ -326,7 +327,14 @@ class _MyAppState extends ConsumerState<MyApp> {
       onLocaleChanged: (locale) => _selectedLocale.value = locale,
       onExamsEnabledChanged: _updateExamsEnabled,
     ),
-    _AppRoute.growRoom => const GrowRoomScreen(),
+    _AppRoute.growRoom => GrowRoomScreen(
+      onOpenHarvest: () => _pushRoute(_AppRoute.harvest),
+    ),
+    _AppRoute.harvest => Builder(
+      builder: (routeContext) => HarvestScreen(
+        onBack: () => Navigator.of(routeContext).pop(),
+      ),
+    ),
     _AppRoute.shop => Builder(
       builder: (routeContext) => ShopScreen(
         onBack: () => Navigator.of(routeContext).pop(),

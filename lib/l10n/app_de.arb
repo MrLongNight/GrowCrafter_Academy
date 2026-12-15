@@ -329,4 +329,6 @@
   "harvest_screen_stored_notice": "Die Ernte ist im Lager verfügbar.",
   "harvest_screen_spoiled_notice": "Die Trocknung wurde wegen anhaltend hoher Feuchtigkeit als fehlgeschlagen markiert.",
 
+,
+"harvest_screen_harvest_action": "Ernten"
 }

@@ -47,11 +47,7 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
 
   Future<void> _syncWithSimulation() async {
     if (_syncing) return;
-    final initialState = ref.read(gameSessionProvider);
-    if (initialState == null) return;
-    final simNow = SimClock.fromState(initialState.sim).simNow;
-    final nowSeconds = simNow.millisecondsSinceEpoch ~/ 1000;
-    if (_lastSyncedSimSeconds == nowSeconds) return;
+    if (_lastSyncedSimSeconds == _currentSimSeconds(ref.read(gameSessionProvider)!)) return;
 
     setState(() {
       _syncing = true;
@@ -60,6 +56,10 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
     try {
       final source = await rootBundle.loadString('assets/data/strains.json');
       final catalog = StrainCatalog.fromJsonString(source);
+      final initialState = ref.read(gameSessionProvider);
+      if (initialState == null) return;
+      final simNow = SimClock.fromState(initialState.sim).simNow;
+      final nowSeconds = simNow.millisecondsSinceEpoch ~/ 1000;
       final temperature = _readNumber(
         _readMap(initialState.room.additionalFields['measuredClimate'])?[
           'temperatureCelsius'
@@ -108,7 +108,7 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
             lampEfficiency: _readNumber(entry['lampEfficiency'], 0.4),
             dailyLightHours: _readNumber(entry['dailyLightHours'], 18),
             coverageFraction: _readNumber(entry['coverageFraction'], 0.8),
-            plantCount: _readInt(entry['plantCount'], 1).clamp(1, 3),
+            plantCount: _readInt(entry['plantCount'], 1).clamp(1, 3).toInt(),
           );
           final result = HarvestCalculator.calculateHarvest(
             plant: plant,
@@ -194,6 +194,8 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
       }
       _lastSyncedSimSeconds = nowSeconds;
     } on Object {
+      final latest = ref.read(gameSessionProvider);
+      if (latest != null) _lastSyncedSimSeconds = _currentSimSeconds(latest);
       if (mounted) setState(() => _syncFailed = true);
     } finally {
       if (mounted) setState(() => _syncing = false);
