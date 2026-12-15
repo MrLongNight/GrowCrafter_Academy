@@ -32,6 +32,6 @@ jobs:
         run: python -m pip install --disable-pip-version-check -r tool/assets/requirements.txt
       - name: Run scene action unit tests
         working-directory: tool/assets
-        run: python -m unittest -v test_approve test_import_scene_documents test_pipeline_safety test_plan_game_assets test_process_game_assets test_scene_action test_scene_registry test_scene_spec test_scene_spec_regressions test_sync_drive_transfer
+        run: python -m unittest -v test_approve test_import_scene_documents test_pipeline_safety test_plan_game_assets test_process_game_assets test_scene_action test_scene_registry test_scene_spec test_scene_spec_regressions test_sync_drive_transfer test_two_pass_keyer
       - name: Compile asset tooling
         run: python -m compileall -q tool/assets
