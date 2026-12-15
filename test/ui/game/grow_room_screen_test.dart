@@ -1,5 +1,4 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-// M8.7 integration: included in the unified formatting and quality check.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
@@ -44,47 +43,46 @@ void main() {
       ],
     );
     addTearDown(container.dispose);
-    container.read(gameSessionProvider.notifier).currentState = initial
-        .copyWith(
-          player: initial.player.copyWith(jobId: jobId),
-          unlocks: initial.unlocks.copyWith(
-            categories: ['watering', 'nutrients', 'lighting', 'climate'],
-          ),
-          room: initial.room.copyWith(
-            tent: 'grow_tent',
-            equipment: EquipmentSetup(
-              items: {
-                'watering_can': EquipmentItemState(
-                  id: 'watering_can',
-                  type: 'watering_can',
-                  tier: 'basic',
-                ),
-                'timer': EquipmentItemState(
-                  id: 'timer',
-                  type: 'timer',
-                  tier: 'basic',
-                  attributes: const {'onHour': 6, 'offHour': 0},
-                ),
-                'led_lamp': EquipmentItemState(
-                  id: 'led_lamp',
-                  type: 'led_lamp',
-                  tier: 'basic',
-                  attributes: const {'distanceCentimeters': 30},
-                ),
-                'exhaust_fan': EquipmentItemState(
-                  id: 'exhaust_fan',
-                  type: 'exhaust_fan',
-                  tier: 'basic',
-                  attributes: const {'speed': 1.0},
-                ),
-              },
+    container.read(gameSessionProvider.notifier).currentState = initial.copyWith(
+      player: initial.player.copyWith(jobId: jobId),
+      unlocks: initial.unlocks.copyWith(
+        categories: ['watering', 'nutrients', 'lighting', 'climate'],
+      ),
+      room: initial.room.copyWith(
+        tent: 'grow_tent',
+        equipment: EquipmentSetup(
+          items: {
+            'watering_can': EquipmentItemState(
+              id: 'watering_can',
+              type: 'watering_can',
+              tier: 'basic',
             ),
-          ),
-          plants: [plant],
-          inventory: [
-            {'itemId': 'nutrient_set', 'quantity': 1},
-          ],
-        );
+            'timer': EquipmentItemState(
+              id: 'timer',
+              type: 'timer',
+              tier: 'basic',
+              attributes: const {'onHour': 6, 'offHour': 0},
+            ),
+            'led_lamp': EquipmentItemState(
+              id: 'led_lamp',
+              type: 'led_lamp',
+              tier: 'basic',
+              attributes: const {'distanceCentimeters': 30},
+            ),
+            'exhaust_fan': EquipmentItemState(
+              id: 'exhaust_fan',
+              type: 'exhaust_fan',
+              tier: 'basic',
+              attributes: const {'speed': 1.0},
+            ),
+          },
+        ),
+      ),
+      plants: [plant],
+      inventory: [
+        {'itemId': 'nutrient_set', 'quantity': 1},
+      ],
+    );
 
     await tester.pumpWidget(
       UncontrolledProviderScope(
@@ -168,4 +166,3 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 }
-Formatted 1 file (1 changed) in 0.01 seconds.
