@@ -1,11 +1,6 @@
 name: "ASSETS · Process One Scene"
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - "tool/assets/scene-dry-run.trigger"
   workflow_dispatch:
     inputs:
       scene_id:
