@@ -161,6 +161,30 @@ void main() {
     },
   );
 
+  testWidgets('locks care actions during a configured job shift', (
+    tester,
+  ) async {
+    final job = JobDef(
+      id: 'warehouse',
+      shiftStart: const Duration(hours: 9),
+      shiftEnd: const Duration(hours: 17),
+      payPerShift: 100,
+    );
+    await pumpGrowRoom(
+      tester,
+      jobId: 'warehouse',
+      currentJob: job,
+      nowUtc: DateTime.utc(2026, 12, 15, 10),
+    );
+
+    expect(find.text('Während deiner Arbeitsschicht gesperrt'), findsOneWidget);
+    final waterButton = find.byKey(const Key('grow-water-plant-1'));
+    await tester.ensureVisible(waterButton);
+    await tester.pump();
+    expect(tester.widget<FilledButton>(waterButton).onPressed, isNull);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('unlocks care actions after the configured shift ends', (
     tester,
   ) async {
