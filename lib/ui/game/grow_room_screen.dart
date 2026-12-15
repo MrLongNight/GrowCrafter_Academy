@@ -420,8 +420,16 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
             plant.health,
             icon: plant.health < 40 ? Icons.heart_broken : Icons.favorite,
           ),
-          _plantMetric(_t(context, 'Feuchtigkeit', 'Moisture'), plant.moisture),
-          _plantMetric(_t(context, 'Nährstoffe', 'Nutrients'), plant.nutrients),
+          _plantMetric(
+            _t(context, 'Feuchtigkeit', 'Moisture'),
+            plant.moisture,
+            icon: Icons.water_drop_outlined,
+          ),
+          _plantMetric(
+            _t(context, 'Nährstoffe', 'Nutrients'),
+            plant.nutrients,
+            icon: Icons.science_outlined,
+          ),
           _plantMetric(
             _t(context, 'Stress', 'Stress'),
             plant.stress,
@@ -432,6 +440,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
           _plantMetric(
             _t(context, 'Wurzelgesundheit', 'Root health'),
             plant.rootHealth,
+            icon: Icons.spa_outlined,
           ),
           const SizedBox(height: 10),
           Text(
