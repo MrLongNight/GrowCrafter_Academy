@@ -613,7 +613,6 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
                       title: Text(localizations.harvest_screen_sync_failed),
                     ),
                   ),
-                if (_syncing) const LinearProgressIndicator(),
                 if (stored.isNotEmpty)
                   _buildStorageCard(
                     stored,
