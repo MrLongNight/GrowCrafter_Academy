@@ -130,6 +130,27 @@ final class QualityBreakdown {
   /// Normalized equipment component.
   final double equipment;
 
+  /// Restores normalized quality components from a save or report.
+  factory QualityBreakdown.fromJson(Map<String, Object?> json) =>
+      QualityBreakdown(
+        genetics: _readScore(json['genetics'], 'genetics'),
+        care: _readScore(json['care'], 'care'),
+        harvestTiming: _readScore(json['harvestTiming'], 'harvestTiming'),
+        dryCure: _readScore(json['dryCure'], 'dryCure'),
+        cleanliness: _readScore(json['cleanliness'], 'cleanliness'),
+        equipment: _readScore(json['equipment'], 'equipment'),
+      );
+
+  /// Serializes all six normalized components.
+  Map<String, Object?> toJson() => <String, Object?>{
+    'genetics': genetics,
+    'care': care,
+    'harvestTiming': harvestTiming,
+    'dryCure': dryCure,
+    'cleanliness': cleanliness,
+    'equipment': equipment,
+  };
+
   /// Component values in stable presentation order.
   Map<HarvestQualityComponent, double> get components => Map.unmodifiable({
     HarvestQualityComponent.genetics: genetics,
@@ -159,4 +180,14 @@ final class QualityBreakdown {
     if (score >= harvestScoreTwoStarMinimum) return 2;
     return 1;
   }
+}
+
+double _readScore(Object? value, String field) {
+  if (value is! num ||
+      !value.toDouble().isFinite ||
+      value < 0 ||
+      value > 1) {
+    throw FormatException('Invalid quality.$field.');
+  }
+  return value.toDouble();
 }

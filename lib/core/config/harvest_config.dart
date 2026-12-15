@@ -166,3 +166,9 @@ const int harvestScoreFiveStarMinimum = 85;
 
 /// Components below this normalized value trigger a learning recommendation.
 const double harvestScoreRecommendationThreshold = 0.65;
+
+/// Provisional cleanliness score when no hygiene events were recorded.
+const double harvestUnknownCleanlinessScore = 1;
+
+/// Plant stress at or above this value adds a harvest-report issue.
+const double harvestHighStressIssueThreshold = 40;
