@@ -19,7 +19,7 @@
 - [ ] Architekturentscheidungen DMI-ADR-01 bis DMI-ADR-06 klären, bevor Unlock-/Save-/Kaufverhalten verändert wird.
 - [x] Bestehende Laufzeitmodelle, Parser, Loader, Unlock- und Testpfade inventarisiert; siehe `DATENMODELL-MAPPING.md`.
 - [ ] Read-only Parser/Adapter für `schema_version`, `brands`, `products`, `breeders`, `tracks`, `stages`, `units` und `special_seminars` implementieren.
-- [ ] Schema-Mapping dokumentieren; keine Felder stillschweigend verwerfen.
+- [x] Schema-Mapping dokumentiert; unbekannte Produkt- und Root-Felder bleiben im vollständigen JSON-Round-trip erhalten.
 - [ ] Bestehendes MVP-Schema `assets/data/catalog.json` und `course_unlock_map.json` nicht überschreiben. Migration erst nach vollständiger Abdeckungs- und Rückwärtskompatibilitätsprüfung.
 
 ### DMI-02 – Kurs-/Seminarstruktur
