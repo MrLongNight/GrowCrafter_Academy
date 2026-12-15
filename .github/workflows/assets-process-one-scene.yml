@@ -66,8 +66,7 @@ jobs:
           else
             scene_id="$INPUT_SCENE_ID"
           fi
-          scene_id="${scene_id,,}"
-          if [[ ! "$scene_id" =~ ^[a-z0-9][a-z0-9_-]*$ ]]; then
+          if [[ ! "$scene_id" =~ ^[A-Za-z0-9][A-Za-z0-9_-]*$ ]]; then
             echo "::error::Invalid scene ID: $scene_id"
             exit 1
           fi

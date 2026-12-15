@@ -53,6 +53,8 @@ class SceneRegistryTests(unittest.TestCase):
         )
         self.assertIn('echo "scene_id=$scene_id" >> "$GITHUB_OUTPUT"', workflow)
         self.assertIn("steps.resolve_scene_id.outputs.scene_id", workflow)
+        self.assertNotIn('scene_id="${scene_id,,}"', workflow)
+        self.assertIn("^[A-Za-z0-9][A-Za-z0-9_-]*$", workflow)
         self.assertNotIn("SCENE_ID: ${{ env.SCENE_ID }}", workflow)
 
 
