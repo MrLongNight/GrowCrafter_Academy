@@ -218,8 +218,9 @@ def sync_scene(folder_id: str, root: Path, scene_id: str) -> dict[str, Any]:
             content = _download(session, file_id, token, api_key)
             if destination.read_bytes() == content:
                 continue
-            raise ValueError(f"Refusing to overwrite different existing scene image: {destination}")
-        download_to_path(file_id, destination)
+            destination.write_bytes(content)
+        else:
+            download_to_path(file_id, destination)
         downloaded += 1
 
     report = {
