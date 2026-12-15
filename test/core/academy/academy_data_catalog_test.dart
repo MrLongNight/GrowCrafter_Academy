@@ -58,39 +58,65 @@ void main() {
     test('rejects malformed track and seminar structures', () async {
       final source = await _readObject('assets/data/skill_tree.json');
       expect(
-        () => AcademySkillTree.fromJson({...source, 'schema_version': '2.0.0'}),
+        () => AcademySkillTree.fromJson({
+          ...source,
+          'schema_version': '2.0.0',
+        }),
         throwsFormatException,
       );
       expect(
-        () => AcademySkillTree.fromJson({...source, 'tracks': <Object?>[]}),
+        () => AcademySkillTree.fromJson({
+          ...source,
+          'tracks': <Object?>[],
+        }),
         throwsFormatException,
       );
 
-      final missingTrackId = jsonDecode(jsonEncode(source)) as Map<String, Object?>;
+      final missingTrackId =
+          jsonDecode(jsonEncode(source)) as Map<String, Object?>;
       final tracks = missingTrackId['tracks']! as List<Object?>;
-      final track = Map<String, Object?>.from(tracks.first! as Map<String, Object?>)
-        ..remove('track_id');
+      final track = Map<String, Object?>.from(
+        tracks.first! as Map<String, Object?>,
+      )..remove('track_id');
       tracks[0] = track;
-      expect(() => AcademySkillTree.fromJson(missingTrackId), throwsFormatException);
+      expect(
+        () => AcademySkillTree.fromJson(missingTrackId),
+        throwsFormatException,
+      );
 
-      final emptyStages = jsonDecode(jsonEncode(source)) as Map<String, Object?>;
+      final emptyStages =
+          jsonDecode(jsonEncode(source)) as Map<String, Object?>;
       final stageTracks = emptyStages['tracks']! as List<Object?>;
-      final emptyTrack = Map<String, Object?>.from(stageTracks.first! as Map<String, Object?>)
-        ..['stages'] = <Object?>[];
+      final emptyTrack = Map<String, Object?>.from(
+        stageTracks.first! as Map<String, Object?>,
+      )..['stages'] = <Object?>[];
       stageTracks[0] = emptyTrack;
-      expect(() => AcademySkillTree.fromJson(emptyStages), throwsFormatException);
+      expect(
+        () => AcademySkillTree.fromJson(emptyStages),
+        throwsFormatException,
+      );
 
-      final duplicateSeminar = jsonDecode(jsonEncode(source)) as Map<String, Object?>;
+      final duplicateSeminar =
+          jsonDecode(jsonEncode(source)) as Map<String, Object?>;
       final seminars = duplicateSeminar['special_seminars']! as List<Object?>;
       seminars.add(seminars.first);
-      expect(() => AcademySkillTree.fromJson(duplicateSeminar), throwsFormatException);
+      expect(
+        () => AcademySkillTree.fromJson(duplicateSeminar),
+        throwsFormatException,
+      );
 
-      final invalidSeminar = jsonDecode(jsonEncode(source)) as Map<String, Object?>;
-      final invalidSeminars = invalidSeminar['special_seminars']! as List<Object?>;
-      final seminar = Map<String, Object?>.from(invalidSeminars.first! as Map<String, Object?>)
-        ..['units_count'] = 0;
+      final invalidSeminar =
+          jsonDecode(jsonEncode(source)) as Map<String, Object?>;
+      final invalidSeminars =
+          invalidSeminar['special_seminars']! as List<Object?>;
+      final seminar = Map<String, Object?>.from(
+        invalidSeminars.first! as Map<String, Object?>,
+      )..['units_count'] = 0;
       invalidSeminars[0] = seminar;
-      expect(() => AcademySkillTree.fromJson(invalidSeminar), throwsFormatException);
+      expect(
+        () => AcademySkillTree.fromJson(invalidSeminar),
+        throwsFormatException,
+      );
     });
 
     test('rejects duplicate stage IDs and missing unit identifiers', () async {
@@ -264,43 +290,62 @@ void main() {
         expect(() => ProductCatalog.fromJson(changed), throwsFormatException);
       },
     );
-    test('rejects malformed entity collections and product references', () async {
-      final source = await _readObject('assets/data/growshop_catalog.json');
+    test(
+      'rejects malformed entity collections and product references',
+      () async {
+        final source = await _readObject('assets/data/growshop_catalog.json');
 
-      expect(
-        () => ProductCatalog.fromJson({...source, 'brands': 'not-an-array'}),
-        throwsFormatException,
-      );
+        expect(
+          () => ProductCatalog.fromJson({...source, 'brands': 'not-an-array'}),
+          throwsFormatException,
+        );
 
-      final duplicateBrand = jsonDecode(jsonEncode(source)) as Map<String, Object?>;
-      final brands = duplicateBrand['brands']! as List<Object?>;
-      brands.add(brands.first);
-      expect(() => ProductCatalog.fromJson(duplicateBrand), throwsFormatException);
+        final duplicateBrand =
+            jsonDecode(jsonEncode(source)) as Map<String, Object?>;
+        final brands = duplicateBrand['brands']! as List<Object?>;
+        brands.add(brands.first);
+        expect(
+          () => ProductCatalog.fromJson(duplicateBrand),
+          throwsFormatException,
+        );
 
-      final unknownBrand = jsonDecode(jsonEncode(source)) as Map<String, Object?>;
-      final brandProducts = unknownBrand['products']! as List<Object?>;
-      final unknownBrandProduct = Map<String, Object?>.from(
-        brandProducts.first! as Map<String, Object?>,
-      )..['brand_id'] = 'brand_does_not_exist';
-      brandProducts[0] = unknownBrandProduct;
-      expect(() => ProductCatalog.fromJson(unknownBrand), throwsFormatException);
+        final unknownBrand =
+            jsonDecode(jsonEncode(source)) as Map<String, Object?>;
+        final brandProducts = unknownBrand['products']! as List<Object?>;
+        final unknownBrandProduct = Map<String, Object?>.from(
+          brandProducts.first! as Map<String, Object?>,
+        )..['brand_id'] = 'brand_does_not_exist';
+        brandProducts[0] = unknownBrandProduct;
+        expect(
+          () => ProductCatalog.fromJson(unknownBrand),
+          throwsFormatException,
+        );
 
-      final malformedUnlocks = jsonDecode(jsonEncode(source)) as Map<String, Object?>;
-      final unlockProducts = malformedUnlocks['products']! as List<Object?>;
-      final malformedProduct = Map<String, Object?>.from(
-        unlockProducts.first! as Map<String, Object?>,
-      )..['unlock_any_of'] = 'not-an-array';
-      unlockProducts[0] = malformedProduct;
-      expect(() => ProductCatalog.fromJson(malformedUnlocks), throwsFormatException);
+        final malformedUnlocks =
+            jsonDecode(jsonEncode(source)) as Map<String, Object?>;
+        final unlockProducts = malformedUnlocks['products']! as List<Object?>;
+        final malformedProduct = Map<String, Object?>.from(
+          unlockProducts.first! as Map<String, Object?>,
+        )..['unlock_any_of'] = 'not-an-array';
+        unlockProducts[0] = malformedProduct;
+        expect(
+          () => ProductCatalog.fromJson(malformedUnlocks),
+          throwsFormatException,
+        );
 
-      final missingBreeder = await _readObject('assets/data/seedshop_catalog.json');
-      final seedProducts = missingBreeder['products']! as List<Object?>;
-      final noBreeder = Map<String, Object?>.from(
-        seedProducts.first! as Map<String, Object?>,
-      )..['breeder_id'] = null;
-      seedProducts[0] = noBreeder;
-      expect(() => ProductCatalog.fromJson(missingBreeder), throwsFormatException);
-    });
-
+        final missingBreeder = await _readObject(
+          'assets/data/seedshop_catalog.json',
+        );
+        final seedProducts = missingBreeder['products']! as List<Object?>;
+        final noBreeder = Map<String, Object?>.from(
+          seedProducts.first! as Map<String, Object?>,
+        )..['breeder_id'] = null;
+        seedProducts[0] = noBreeder;
+        expect(
+          () => ProductCatalog.fromJson(missingBreeder),
+          throwsFormatException,
+        );
+      },
+    );
   });
 }
