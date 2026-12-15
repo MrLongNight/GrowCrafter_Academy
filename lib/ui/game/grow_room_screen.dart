@@ -1,4 +1,8 @@
+import 'dart:async';
+
 import 'package:collection/collection.dart';
+import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb;
+import 'package:flutter/services.dart';
 import 'package:flame/game.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
@@ -967,6 +971,11 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
     final result = action(actionContext, actionId);
 
     if (result.succeeded) {
+      if (!kIsWeb &&
+          (defaultTargetPlatform == TargetPlatform.android ||
+              defaultTargetPlatform == TargetPlatform.iOS)) {
+        unawaited(HapticFeedback.lightImpact());
+      }
       final session = ref.read(gameSessionProvider.notifier);
       session.currentState = result.state;
       session.scheduleSave();
