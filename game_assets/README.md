@@ -50,7 +50,7 @@ game_assets/
 
 ## 3. Dateinamen & Suffix-Schema (`snake_case`, ASCII, Suffix in GROSSBUCHSTABEN)
 
-### A. Eingang (Rohdatei → steuert `.github/workflows/process-game-assets.yml` automatisch)
+### A. Eingang (Rohdatei → Verarbeitung über manuell gestartete Asset-Workflows)
 
 - **Bild:** `<name>__<modus>__<groesse>_NEW.{png,jpg,jpeg,webp}`
   - `<modus>`: `full` | `fulltrans` | `crop` | `trans` | `gridCxR` (z. B. `grid4x2`, `grid3x3`, `grid4x4`) | `loopCxR` (z. B. `loop6x1`, `loop4x2`)
