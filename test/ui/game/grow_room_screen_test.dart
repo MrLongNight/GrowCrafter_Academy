@@ -1,4 +1,5 @@
-import 'package:flutter_localizations/flutter_localizations.dart' as flutter_localizations;
+import 'package:flutter_localizations/flutter_localizations.dart'
+    as flutter_localizations;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
@@ -230,7 +231,9 @@ void main() {
     tester,
   ) async {
     tester.binding.platformDispatcher.textScaleFactorTestValue = 1.3;
-    addTearDown(tester.binding.platformDispatcher.clearTextScaleFactorTestValue);
+    addTearDown(
+      tester.binding.platformDispatcher.clearTextScaleFactorTestValue,
+    );
     tester.view.physicalSize = const Size(1920, 1080);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
