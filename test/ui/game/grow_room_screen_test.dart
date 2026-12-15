@@ -169,7 +169,7 @@ void main() {
       platformCalls.any(
         (call) =>
             call.method == 'HapticFeedback.vibrate' &&
-            (call.arguments as Map)['type'] == 'lightImpact',
+            call.arguments == 'lightImpact',
       ),
       isTrue,
     );
