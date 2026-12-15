@@ -109,6 +109,34 @@ def sync_scene(folder_id: str, root: Path, scene_id: str) -> dict[str, Any]:
     for file_id, relative in remote_images:
         mapping[relative.name.casefold()] = (file_id, relative)
 
+    # Repository transfer_mapping.json remains the authoritative source-name map.
+    mapped_sources: dict[str, str] = {}
+    mapping_path = root / "transfer_mapping.json"
+    if mapping_path.is_file():
+        try:
+            mapping_data = json.loads(mapping_path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+            raise ValueError(f"Cannot read repository transfer mapping: {exc}") from exc
+        if not isinstance(mapping_data, dict):
+            raise ValueError("Repository transfer mapping root must be a JSON object")
+        for key in ("items", "files", "assets", "entries"):
+            entries = mapping_data.get(key)
+            if not isinstance(entries, list):
+                continue
+            for entry in entries:
+                if not isinstance(entry, dict):
+                    continue
+                source_name = (entry.get("source_filename") or entry.get("file_name")
+                               or entry.get("filename") or entry.get("name"))
+                mapped_target = (entry.get("repo_target_path") or entry.get("target_path")
+                                 or entry.get("repo_path") or entry.get("path"))
+                if not isinstance(source_name, str) or not isinstance(mapped_target, str):
+                    continue
+                normalized_target = PurePosixPath(mapped_target.replace("\\\\", "/"))
+                if (len(normalized_target.parts) >= 5
+                        and normalized_target.parts[:3] == ("game_assets", "scenes", scene_id)):
+                    mapped_sources[normalized_target.with_suffix("").as_posix().casefold()] = PurePosixPath(
+                        source_name.replace("\\\\", "/")).name
     assignments: list[tuple[str, PurePosixPath, Path]] = []
     used: set[str] = set()
     for asset in assets:
@@ -126,6 +154,8 @@ def sync_scene(folder_id: str, root: Path, scene_id: str) -> dict[str, Any]:
             raise ValueError(f"Unsafe/non-canonical scene target: {target_value}")
 
         source = _source_name(asset)
+        if source is None:
+            source = mapped_sources.get(target.with_suffix("").as_posix().casefold())
         match = mapping.get(source.casefold()) if source else None
         if match is None:
             match = mapping.get(target.name.casefold())
