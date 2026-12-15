@@ -340,7 +340,7 @@ class GameAssetPipelineTests(unittest.TestCase):
                 round((255, 0, 254)[channel] * (1 - alpha) + foreground[channel] * alpha)
                 for channel in range(3)
             )
-            image.putpixel((*point, 255), (*mixed, 255))
+            image.putpixel(point, (*mixed, 255))
 
         result = remove_key(image, background="magenta_#FF00FE", tolerance=12)
 
