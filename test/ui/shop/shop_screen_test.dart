@@ -72,8 +72,7 @@ void main() {
   ) async {
     await pumpShop(tester);
 
-    await tester.tap(find.byKey(const Key('shop-category-climate_tent')));
-    await tester.pump(const Duration(milliseconds: 350));
+    // climate_tent is the first sorted category and is selected by default.
     final buyButton = find.byKey(const Key('shop-buy-grow_tent'));
     await tester.ensureVisible(buyButton);
     await tester.pump();
@@ -102,8 +101,8 @@ void main() {
   ) async {
     await pumpShop(tester);
 
-    await tester.tap(find.byKey(const Key('shop-inventory-tab')));
-    await tester.pump(const Duration(milliseconds: 500));
+    await tester.tap(find.text('Inventar'));
+    await tester.pumpAndSettle();
 
     expect(
       find.text('Dein Inventar ist noch leer. Kaufe Artikel im Katalog.'),
