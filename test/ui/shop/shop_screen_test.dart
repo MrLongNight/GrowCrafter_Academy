@@ -72,8 +72,7 @@ void main() {
   ) async {
     await pumpShop(tester);
 
-    await tester.tap(find.text('Zelt & Klima'));
-    await tester.pump(const Duration(seconds: 1));
+    // climate_tent is the first category and is selected by default.
     expect(find.text('Grow-Zelt'), findsOneWidget);
     final buyButton = find.byKey(const Key('shop-buy-grow_tent'));
     await tester.ensureVisible(buyButton);
@@ -85,8 +84,8 @@ void main() {
     await tester.tap(find.byKey(const Key('shop-confirm-purchase')));
     await tester.pump(const Duration(milliseconds: 500));
 
-    await tester.tap(find.text('Inventar'));
-    await tester.pump(const Duration(milliseconds: 500));
+    await tester.tap(find.byKey(const Key('shop-inventory-tab')));
+    await tester.pump(const Duration(seconds: 1));
     expect(find.byKey(const Key('shop-equip-grow_tent')), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('shop-equip-grow_tent')));
@@ -103,7 +102,7 @@ void main() {
   ) async {
     await pumpShop(tester);
 
-    await tester.tap(find.text('Inventar'));
+    await tester.tap(find.byKey(const Key('shop-inventory-tab')));
     await tester.pump(const Duration(seconds: 1));
 
     expect(
