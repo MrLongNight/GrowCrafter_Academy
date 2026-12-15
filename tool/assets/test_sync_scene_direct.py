@@ -152,6 +152,54 @@ class DirectSceneSyncTests(unittest.TestCase):
                 b"cleanplate",
             )
 
+    def test_reports_all_unmapped_assets_and_unused_drive_images_before_download(self):
+        scene = "S01_growshop"
+        manifest_name = f"{scene}_manifest.json"
+        summary_name = f"{scene}_summary.md"
+        target_one = f"game_assets/scenes/{scene}/l2_static/known__full__raw_NEW.png"
+        target_two = f"game_assets/scenes/{scene}/l2_static/missing__full__raw_NEW.png"
+        manifest = {
+            "scene_id": scene,
+            "assets": [
+                {"id": "known", "source_filename": "001.png", "repo_path": target_one},
+                {"id": "missing", "repo_path": target_two},
+            ],
+        }
+        summary = (
+            "# S01_growshop\\n\\n"
+            "| Asset | Target |\\n|---|---|\\n"
+            f"| known | {Path(target_one).name} |\\n"
+            f"| missing | {Path(target_two).name} |\\n"
+        ).encode()
+        files = [
+            ("manifest-id", PurePosixPath(scene) / manifest_name),
+            ("summary-id", PurePosixPath(scene) / summary_name),
+            ("image-1", PurePosixPath(scene) / "001.png"),
+            ("image-2", PurePosixPath(scene) / "002.png"),
+        ]
+        payloads = {
+            "manifest-id": json.dumps(manifest).encode(),
+            "summary-id": summary,
+            "image-1": b"known-image",
+        }
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp) / "game_assets"
+            root.mkdir()
+            (root / "transfer_mapping.json").write_text(json.dumps({"items": [{
+                "source_filename": "001.png", "repo_target_path": target_one
+            }]}), encoding="utf-8")
+            with (
+                patch.object(sync_scene_direct, "_credentials", return_value=("token", None)),
+                patch.object(sync_scene_direct, "_iter_drive_files", return_value=iter(files)),
+                patch.object(sync_scene_direct, "_download", side_effect=lambda _s, file_id, _t, _k: payloads[file_id]),
+            ) as download:
+                with self.assertRaisesRegex(ValueError, "missing.*002.png"):
+                    sync_scene_direct.sync_scene("folder", root, scene)
+            self.assertEqual(
+                [call.args[1] for call in download.call_args_list],
+                ["manifest-id", "summary-id"],
+            )
+
     def test_count_mismatch_fails_before_image_download(self):
         scene = "S01_growshop"
         manifest_name = f"{scene}_manifest.json"
