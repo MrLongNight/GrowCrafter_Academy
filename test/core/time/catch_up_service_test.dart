@@ -25,6 +25,14 @@ OfflineSegmentResult advanceWithMetrics(GameState state, Duration _) {
     phaseChanges: 1,
     coinsEarned: 5,
     deaths: const [PlantDeathCause.mold],
+    events: const [
+      PlantDied(
+        cause: PlantDeathCause.mold,
+        contributingFactors: ['moldPressure', 'highHumidity'],
+        plantId: 'plant-1',
+        timeSeconds: 123456,
+      ),
+    ],
   );
 }
 
@@ -70,6 +78,14 @@ void main() {
         PlantDeathCause.mold,
         PlantDeathCause.mold,
         PlantDeathCause.mold,
+      ]);
+      final deathEvents = result.events.whereType<PlantDied>().toList();
+      expect(deathEvents, hasLength(4));
+      expect(deathEvents.first.plantId, 'plant-1');
+      expect(deathEvents.first.timeSeconds, 123456);
+      expect(deathEvents.first.contributingFactors, [
+        'moldPressure',
+        'highHumidity',
       ]);
       expect(result.state.lastSeenUtc, start.add(const Duration(days: 1)));
       expect(result.state.sim, liveClock.toState());
