@@ -108,24 +108,51 @@ jobs:
       - name: Build scene-only processing plan
         env:
           FORCE_REPROCESS: ${{ inputs.force_reprocess }}
+          DRY_RUN: ${{ inputs.dry_run }}
         run: |
           set -euo pipefail
-          mapfile -t SELECTORS < <(python -c 'import json; print("\n".join(json.load(open("build/scene_selection.json"))["selectors"]))')
+          mapfile -t SELECTORS < <(python -c 'import json; print("\\n".join(json.load(open("build/scene_selection.json"))["selectors"]))')
           if [[ "${#SELECTORS[@]}" -eq 0 ]]; then
             echo "::error::The selected scene has no declared image sources."
             exit 1
           fi
-          args=(--root game_assets --output build/plan.json)
-          for selector in "${SELECTORS[@]}"; do args+=(--only "$selector"); done
-          if [[ "$FORCE_REPROCESS" == "true" ]]; then args+=(--force); fi
-          python tool/assets/plan_game_assets.py "${args[@]}"
-          python - <<'PY'
+          if [[ "$DRY_RUN" == "true" ]]; then
+            python - <<'PY'
+          import json
+          from pathlib import Path
+          selection=json.loads(Path("build/scene_selection.json").read_text())
+          unavailable=[item["declared"] for item in selection["sources"] if not item["available_locally"]]
+          plan={
+              "schema_version": 1,
+              "processor_version": "not-evaluated-no-image-download",
+              "root": "game_assets",
+              "render": [{"source": selector, "reason": "dry_run_source_not_downloaded", "outputs": []}
+                         for selector in selection["selectors"]],
+              "metadata_only": [],
+              "skip": [],
+              "errors": [],
+              "counts": {"render": len(selection["selectors"]), "metadata_only": 0, "skip": 0, "errors": 0},
+              "dry_run": True,
+              "image_bytes_downloaded": 0,
+              "sources_not_downloaded": unavailable,
+          }
+          Path("build/plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=2)+"\\n")
+          print("Manifest-only dry-run plan:", plan["counts"])
+          print("Image hashes and render decisions are deferred until a real image download.")
+          PY
+          else
+            args=(--root game_assets --output build/plan.json)
+            for selector in "${SELECTORS[@]}"; do args+=(--only "$selector"); done
+            if [[ "$FORCE_REPROCESS" == "true" ]]; then args+=(--force); fi
+            python tool/assets/plan_game_assets.py "${args[@]}"
+            python - <<'PY'
           import json
           p=json.load(open("build/plan.json"))
           print("Scene plan counts:", p.get("counts", {}))
           if p.get("errors"):
               raise SystemExit("Scene plan contains errors; refusing to process.")
           PY
+          fi
       - name: Report dry-run scene plan
         if: ${{ inputs.dry_run }}
         run: |
