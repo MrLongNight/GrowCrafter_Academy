@@ -375,5 +375,33 @@
   "harvest_screen_learn_timing": "Erntereife erkennen",
   "harvest_screen_learn_dry_cure": "Trocknung und Curing",
   "harvest_screen_learn_cleanliness": "Hygiene und Sauberkeit",
-  "harvest_screen_learn_equipment": "Klima-Ausstattung"
+  "harvest_screen_learn_equipment": "Klima-Ausstattung",
+  "harvest_screen_storage_title": "Lagerbestand",
+  "harvest_screen_storage_total": "Gesamtbestand: {grams} g",
+  "@harvest_screen_storage_total": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
+  "harvest_screen_storage_legal": "Innerhalb der 50-g-Grenze",
+  "harvest_screen_storage_admin": "Über der 50-g-Grenze: Überschuss muss entsorgt werden",
+  "harvest_screen_storage_criminal": "Über der 60-g-Schwelle: Bestand sofort reduzieren",
+  "harvest_screen_dispose_surplus": "Überschuss entsorgen",
+  "harvest_screen_disposal_title": "Überschussentsorgung",
+  "harvest_screen_disposal_body": "Lege für jede Ernte fest, wie viel im Lager verbleibt. Die Summe darf höchstens 50 g betragen.",
+  "harvest_screen_disposal_confirm": "Auswahl bestätigen",
+  "harvest_screen_disposal_result": "{disposed} g entsorgt · {remaining} g verbleiben",
+  "@harvest_screen_disposal_result": {
+    "placeholders": {
+      "disposed": {
+        "type": "String"
+      },
+      "remaining": {
+        "type": "String"
+      }
+    }
+  },
+  "harvest_screen_disposal_invalid": "Die Auswahl ist ungültig oder liegt weiterhin über der zulässigen Grenze."
 }

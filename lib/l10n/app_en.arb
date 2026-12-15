@@ -375,5 +375,33 @@
   "harvest_screen_learn_timing": "Recognizing maturity",
   "harvest_screen_learn_dry_cure": "Drying and curing",
   "harvest_screen_learn_cleanliness": "Hygiene and cleanliness",
-  "harvest_screen_learn_equipment": "Climate equipment"
+  "harvest_screen_learn_equipment": "Climate equipment",
+  "harvest_screen_storage_title": "Stored amount",
+  "harvest_screen_storage_total": "Total stored: {grams} g",
+  "@harvest_screen_storage_total": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
+  "harvest_screen_storage_legal": "Within the 50 g limit",
+  "harvest_screen_storage_admin": "Above the 50 g limit: surplus must be disposed of",
+  "harvest_screen_storage_criminal": "Above the 60 g threshold: reduce the stored amount immediately",
+  "harvest_screen_dispose_surplus": "Dispose of surplus",
+  "harvest_screen_disposal_title": "Surplus disposal",
+  "harvest_screen_disposal_body": "Choose how much of each harvest remains in storage. The total must not exceed 50 g.",
+  "harvest_screen_disposal_confirm": "Confirm selection",
+  "harvest_screen_disposal_result": "{disposed} g disposed · {remaining} g remain",
+  "@harvest_screen_disposal_result": {
+    "placeholders": {
+      "disposed": {
+        "type": "String"
+      },
+      "remaining": {
+        "type": "String"
+      }
+    }
+  },
+  "harvest_screen_disposal_invalid": "The selection is invalid or still exceeds the permitted limit."
 }

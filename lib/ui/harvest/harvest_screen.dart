@@ -9,6 +9,8 @@ import 'package:growcrafter_academy/core/sim/genetics/strain_def.dart';
 import 'package:growcrafter_academy/core/sim/harvest/harvest_calculator.dart';
 import 'package:growcrafter_academy/core/sim/harvest/harvest_process.dart';
 import 'package:growcrafter_academy/core/sim/harvest/harvest_report.dart';
+import 'package:growcrafter_academy/core/legal/cang_rules.dart';
+import 'package:growcrafter_academy/core/legal/possession_policy.dart';
 import 'package:growcrafter_academy/core/sim/plant_state.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/core/time/sim_clock.dart';
@@ -253,6 +255,150 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
     _lastSyncedSimSeconds = _currentSimSeconds(state);
   }
 
+  List<StoredHarvest> _storedHarvests(List<Object?> entries) {
+    final stored = <StoredHarvest>[];
+    for (final raw in entries) {
+      if (raw is! Map || raw['stage'] != HarvestProcessStage.stored.name) {
+        continue;
+      }
+      final entry = Map<String, Object?>.from(raw);
+      final weight = _readNumber(
+        entry['storedWeightGrams'],
+        _readNumber(entry['dryWeightGrams'], 0),
+      );
+      if (weight <= 0) continue;
+      final id = entry['id'];
+      final strainId = entry['strainId'];
+      if (id is! String || strainId is! String) continue;
+      stored.add(
+        StoredHarvest(id: id, strainId: strainId, dryWeightGrams: weight),
+      );
+    }
+    return stored;
+  }
+
+  Future<void> _showDisposalDialog(List<StoredHarvest> harvests) async {
+    final total = harvests.fold<double>(
+      0,
+      (sum, harvest) => sum + harvest.dryWeightGrams,
+    );
+    if (total <= maximumResidencePossessionGrams) return;
+    final selections = <String, double>{
+      for (final harvest in harvests)
+        harvest.id:
+            harvest.dryWeightGrams * maximumResidencePossessionGrams / total,
+    };
+    final localizations = AppLocalizations.of(context)!;
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (context, setDialogState) => AlertDialog(
+          title: Text(localizations.harvest_screen_disposal_title),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(localizations.harvest_screen_disposal_body),
+                for (final harvest in harvests) ...[
+                  const SizedBox(height: 12),
+                  Text(
+                    '${harvest.strainId} · '
+                    '${(selections[harvest.id] ?? 0).toStringAsFixed(1)} g',
+                  ),
+                  Slider(
+                    value: (selections[harvest.id] ?? 0)
+                        .clamp(0, harvest.dryWeightGrams)
+                        .toDouble(),
+                    min: 0,
+                    max: harvest.dryWeightGrams,
+                    onChanged: (value) => setDialogState(
+                      () => selections[harvest.id] = value,
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(),
+              child: Text(localizations.menu_cancel),
+            ),
+            FilledButton(
+              onPressed: () {
+                Navigator.of(dialogContext).pop();
+                _applyDisposal(harvests, selections);
+              },
+              child: Text(localizations.harvest_screen_disposal_confirm),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _applyDisposal(
+    List<StoredHarvest> harvests,
+    Map<String, double> selections,
+  ) {
+    final session = ref.read(gameSessionProvider.notifier);
+    final state = session.currentState;
+    if (state == null) return;
+    try {
+      final result = disposeSurplus(
+        harvests: harvests,
+        gramsToKeepByHarvestId: selections,
+      );
+      final remaining = {
+        for (final harvest in result.remainingHarvests) harvest.id: harvest,
+      };
+      final nextHarvests = <Object?>[];
+      for (final raw in state.harvests) {
+        if (raw is! Map || raw['stage'] != HarvestProcessStage.stored.name) {
+          nextHarvests.add(raw);
+          continue;
+        }
+        final entry = Map<String, Object?>.from(raw);
+        final id = entry['id'];
+        if (id is! String || !selections.containsKey(id)) {
+          nextHarvests.add(entry);
+          continue;
+        }
+        final retained = remaining[id];
+        nextHarvests.add({
+          ...entry,
+          'storedWeightGrams': retained?.dryWeightGrams ?? 0,
+          'surplusDisposed': retained == null || result.disposedGrams > 0,
+        });
+      }
+      session.currentState = state.copyWith(harvests: nextHarvests);
+      session.scheduleSave();
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(
+            content: Text(
+              localizations.harvest_screen_disposal_result(
+                result.disposedGrams.toStringAsFixed(1),
+                result.remainingGrams.toStringAsFixed(1),
+              ),
+            ),
+          ),
+        );
+    } on Object {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            AppLocalizations.of(context)!.harvest_screen_disposal_invalid,
+          ),
+        ),
+      );
+    }
+  }
+
   Future<void> _finishCuring(String id) async {
     final initialState = ref.read(gameSessionProvider);
     if (initialState == null) return;
@@ -372,6 +518,8 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
                   ),
                 if (_syncing)
                   const LinearProgressIndicator(),
+                final stored = _storedHarvests(harvests);
+                if (stored.isNotEmpty) _buildStorageCard(stored, localizations),
                 if (harvests.isEmpty)
                   Card(
                     child: Padding(
@@ -521,6 +669,54 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
               Text(
                 localizations.harvest_screen_spoiled_notice,
                 style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildStorageCard(
+    List<StoredHarvest> harvests,
+    AppLocalizations localizations,
+  ) {
+    final total = harvests.fold<double>(
+      0,
+      (sum, harvest) => sum + harvest.dryWeightGrams,
+    );
+    final assessment = assessPossession(total);
+    final statusLabel = switch (assessment.status) {
+      PossessionStatus.legal => localizations.harvest_screen_storage_legal,
+      PossessionStatus.administrativeOffense =>
+        localizations.harvest_screen_storage_admin,
+      PossessionStatus.criminal => localizations.harvest_screen_storage_criminal,
+    };
+    return Card(
+      key: const Key('harvest-storage-summary'),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              localizations.harvest_screen_storage_title,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            const SizedBox(height: 6),
+            Text(
+              localizations.harvest_screen_storage_total(
+                total.toStringAsFixed(1),
+              ),
+            ),
+            Text(statusLabel),
+            if (total > maximumResidencePossessionGrams)
+              Align(
+                alignment: Alignment.centerRight,
+                child: FilledButton(
+                  key: const Key('harvest-dispose-surplus'),
+                  onPressed: () => _showDisposalDialog(harvests),
+                  child: Text(localizations.harvest_screen_dispose_surplus),
+                ),
               ),
           ],
         ),
