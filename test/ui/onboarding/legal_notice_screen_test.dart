@@ -31,10 +31,14 @@ void main() {
     await tester.pumpAndSettle();
     expect(locale.value?.languageCode, 'en');
 
-    await tester.tap(find.byKey(const Key('legal-notice-acknowledgement')));
+    final acknowledgement =
+        find.byKey(const Key('legal-notice-acknowledgement'));
+    await tester.ensureVisible(acknowledgement);
+    await tester.tap(acknowledgement);
     await tester.pump();
     expect(tester.widget<FilledButton>(continueButton).onPressed, isNotNull);
 
+    await tester.ensureVisible(continueButton);
     await tester.tap(continueButton);
     expect(accepted, isTrue);
     locale.dispose();
