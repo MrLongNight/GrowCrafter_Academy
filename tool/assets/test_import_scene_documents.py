@@ -333,7 +333,7 @@ class SceneDocumentImportTests(unittest.TestCase):
             second.mkdir()
 
             first_manifest = {
-                "scene": "S01_growshop", "batch_name": "batch-001",
+                "scene_id": "S01_growshop", "batch_name": "batch-001",
                 "assets": [{
                     "id": "shopkeeper", "repo_path": "game_assets/scenes/S01_growshop/l2/shopkeeper__loop4x1__l_NEW.png",
                     "rows": 1, "columns": 4, "frame_count": 4, "background": None,
@@ -341,7 +341,7 @@ class SceneDocumentImportTests(unittest.TestCase):
                 }]
             }
             second_manifest = {
-                "scene": "S01_growshop", "batch_name": "batch-002",
+                "scene_id": "S01_growshop", "batch_name": "batch-002",
                 "assets": [{
                     "id": "fan", "repo_path": "game_assets/scenes/S01_growshop/l2/fan__loop4x1__s_NEW.png",
                     "mode": "loop4x1", "rows": 1, "columns": 4, "frame_count": 4
@@ -427,7 +427,7 @@ class SceneDocumentImportTests(unittest.TestCase):
                 }]
             }), encoding="utf-8")
             manifest = {
-                "scene": "S01_growshop",
+                "scene_id": "S01_growshop",
                 "assets": [{
                     "id": "new", "repo_path": "game_assets/scenes/S01_growshop/l2/new__loop4x1__s_NEW.png",
                     "mode": "loop4x1", "columns": 4, "rows": 1, "frame_count": 4
