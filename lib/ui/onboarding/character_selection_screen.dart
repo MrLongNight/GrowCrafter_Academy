@@ -35,7 +35,8 @@ class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
       germanName: 'Technik-Fan',
       englishName: 'Tech enthusiast',
       germanDescription: 'Interessiert an Geräten, Messwerten und Präzision.',
-      englishDescription: 'Interested in equipment, measurements and precision.',
+      englishDescription:
+          'Interested in equipment, measurements and precision.',
     ),
     _CharacterPreset(
       id: 'urban_grower',
@@ -53,8 +54,8 @@ class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
   void initState() {
     super.initState();
     final savedId = widget.initialAppearance['characterId'];
-    _selectedId = savedId is String &&
-            _presets.any((preset) => preset.id == savedId)
+    _selectedId =
+        savedId is String && _presets.any((preset) => preset.id == savedId)
         ? savedId
         : null;
   }
@@ -80,7 +81,9 @@ class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    isEnglish ? 'Choose your character' : 'Wähle deinen Charakter',
+                    isEnglish
+                        ? 'Choose your character'
+                        : 'Wähle deinen Charakter',
                     style: Theme.of(context).textTheme.headlineSmall,
                     textAlign: TextAlign.center,
                   ),
