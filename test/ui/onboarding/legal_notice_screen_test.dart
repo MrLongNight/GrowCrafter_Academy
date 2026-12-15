@@ -14,7 +14,8 @@ void main() {
       MaterialApp(
         locale: const Locale('de'),
         supportedLocales: const [Locale('de'), Locale('en')],
-        localizationsDelegates: flutter_localizations.GlobalMaterialLocalizations.delegates,
+        localizationsDelegates:
+            flutter_localizations.GlobalMaterialLocalizations.delegates,
         home: LegalNoticeScreen(
           onAccept: () => accepted = true,
           selectedLocale: selectedLocale,
