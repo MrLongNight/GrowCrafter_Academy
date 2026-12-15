@@ -19,7 +19,8 @@ abstract final class AcademyTheme {
           brightness: Brightness.light,
         ).copyWith(
           primary: darkGreen,
-          secondary: accentOrange,
+          secondary: const Color(0xFF8A4B08),
+          onSecondary: Colors.white,
           tertiary: accentBlue,
           surface: const Color(0xFFFFFCF7),
         );
