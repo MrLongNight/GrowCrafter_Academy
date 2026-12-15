@@ -503,7 +503,7 @@ def _remove_previous_failures(folder,info,meta,source=None,root=None):
         meta["assets"]=[entry for entry in meta.get("assets",[]) if entry.get("file") not in stale_names]
     return stale_names
 
-def _save(image,source,stem,size,anchor,offset,frames,edges,check_key_halo=True,approved_stale=False,require_transparency=False):
+def _save(image,source,stem,size,anchor,offset,frames,edges,check_key_halo=True,approved_stale=False,require_transparency=False,forced_failure=None):
     approved=source.parent/f"{stem}_OK.webp"
     if approved.is_file() and not approved_stale:
         record={"file":approved.name,"w":image.width,"h":image.height,"anchor":anchor,
@@ -516,7 +516,7 @@ def _save(image,source,stem,size,anchor,offset,frames,edges,check_key_halo=True,
             record["loop_frame"]=int(group_match.group(2))
         return approved,record
 
-    reason=qa_fail(image,edges,check_key_halo=check_key_halo,require_transparency=require_transparency)
+    reason=forced_failure or qa_fail(image,edges,check_key_halo=check_key_halo,require_transparency=require_transparency)
     status="FAIL" if reason else "QA"
     out=source.parent/f"{stem}_{status}.webp"
     _encode(image,out,size)
@@ -746,11 +746,20 @@ def process_file(source,root,qa_dir,approved_stale=False):
         background=resolved.get("background")
     background_kind,_=_parse_key_background(background)
     require_transparency=info["mode"]!="full" and background_kind!="skip"
+    keying_was_skipped=any(
+        "automatic keying was skipped" in warning.casefold()
+        or "no magenta chroma key was inferred" in warning.casefold()
+        for warning in keyer_warnings
+    )
+    forced_failure=(
+        "Hintergrund nicht freigestellt: kein Magenta-Key erkannt und keine Quell-Transparenz vorhanden"
+        if require_transparency and keying_was_skipped else None
+    )
     for image,stem,anchor,offset,edges in plan:
         out,record=_save(
             image,source,stem,info["size"],anchor,offset,
             frames_per_sequence if row_grouped else len(plan),
-            edges,check_key_halo,approved_stale,require_transparency
+            edges,check_key_halo,approved_stale,require_transparency,forced_failure
         )
         if integration:
             _apply_scene_integration_to_record(record,integration)
