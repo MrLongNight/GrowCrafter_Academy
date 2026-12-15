@@ -114,8 +114,9 @@ void main() {
   ) async {
     await pumpShop(tester);
 
-    tester.widget<TabBar>(find.byType(TabBar)).controller!.animateTo(1);
-    await tester.pump(const Duration(milliseconds: 500));
+    tester.widget<TabBar>(find.byType(TabBar)).controller!.index = 1;
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
 
     expect(
       find.text('Dein Inventar ist noch leer. Kaufe Artikel im Katalog.'),
