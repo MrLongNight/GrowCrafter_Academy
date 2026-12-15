@@ -170,6 +170,33 @@ class SceneDocumentImportTests(unittest.TestCase):
             self.assertEqual(layouts["animated_props"], "row_groups")
             self.assertEqual(len(result["warnings"]), 2)
 
+    def test_mapping_audit_does_not_flag_existing_baseline_scene_assets(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            existing = root / "scenes/S01_growshop/l2_dynamic/base_asset.jpg"
+            existing.parent.mkdir(parents=True)
+            existing.write_bytes(b"existing")
+            mapping = {
+                "items": [
+                    {
+                        "source_filename": "base_asset.jpg",
+                        "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/base_asset.jpg",
+                    },
+                    {
+                        "source_filename": "new_unmapped.jpg",
+                        "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/new_unmapped.jpg",
+                    },
+                ]
+            }
+
+            unused, orphaned = _mapping_audit("S01_growshop", [], mapping, root)
+
+            self.assertEqual(unused, [])
+            self.assertEqual(
+                [item["source"] for item in orphaned],
+                ["new_unmapped.jpg"],
+            )
+
     def test_rejects_path_escape(self):
         with tempfile.TemporaryDirectory() as temp:
             base = Path(temp)
