@@ -6,11 +6,16 @@ import 'package:material_ui/material_ui.dart';
 void main() {
   testWidgets('requires acknowledgement before continuing', (tester) async {
     var accepted = false;
+    final selectedLocale = ValueNotifier<Locale?>(const Locale('de'));
+    addTearDown(selectedLocale.dispose);
     await tester.pumpWidget(
       MaterialApp(
         locale: const Locale('de'),
         supportedLocales: const [Locale('de'), Locale('en')],
-        home: LegalNoticeScreen(onAccept: () => accepted = true),
+        home: LegalNoticeScreen(
+          onAccept: () => accepted = true,
+          selectedLocale: selectedLocale,
+        ),
       ),
     );
 
