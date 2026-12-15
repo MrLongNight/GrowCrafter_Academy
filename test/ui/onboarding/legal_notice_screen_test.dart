@@ -1,5 +1,6 @@
 import 'package:flutter_localizations/flutter_localizations.dart' as flutter_localizations;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart' as material_ui;
 import 'package:growcrafter_academy/core/legal/cang_rules.dart';
 import 'package:growcrafter_academy/ui/onboarding/legal_notice_screen.dart';
 import 'package:flutter/material.dart';
@@ -24,7 +25,7 @@ void main() {
     expect(find.text('Rechtlicher Hinweis'), findsOneWidget);
     expect(find.textContaining(legalStatusDate), findsOneWidget);
     expect(find.byKey(const Key('legal-notice-continue')), findsOneWidget);
-    expect(tester.widget<FilledButton>(find.byKey(
+    expect(tester.widget<material_ui.FilledButton>(find.byKey(
       const Key('legal-notice-continue'),
     )).onPressed, isNull);
     expect(accepted, isFalse);
