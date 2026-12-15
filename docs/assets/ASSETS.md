@@ -147,7 +147,7 @@ Ein Shop-Sprite darf für die In-Game-Ansicht wiederverwendet werden, wenn Persp
 - Nur das beabsichtigte Merkmal ändert sich. Gehäuse, Anschlüsse, Montage und Außenkontur bleiben stabil.
 - Keine Animation durch Rotation des gesamten Ventilator-Sprites, wenn dadurch Gehäuse oder Halterung mitrotieren würden.
 - Keine zusätzlichen Perspektiven, Formen oder Animationen erstellen, solange sie keinen klaren Zweck im MVP oder finalen Shop erfüllen.
-### 4.5 Growshop (MVP)
+### 4.5 S01_growshop – Growshop (Innenraum, MVP)
 
 | ID | Inhalt |
 |---|---|
@@ -157,7 +157,7 @@ Ein Shop-Sprite darf für die In-Game-Ansicht wiederverwendet werden, wenn Persp
 | `shop_npc_<emotion>` | Verkäufer-Portrait (neutral, froh, überrascht) |
 | `shop_samenbank_<id>` | 3 **fiktive** Samenbank-Logos (nur Symbole, kein Text) |
 
-P2: `shop_mutterraum_bg`, `shop_klon_schneiden_<frame>` (Mutterpflanzenraum mit Schneide-Animation, 4–6 Frames), `shop_baumarkt_bg`.
+P2: `S02_seedshop`: Seedshop / Mutterpflanzen-Growraum mit Verkaufstresen und Schneide-Animation, 4–6 Frames, `shop_baumarkt_bg`.
 
 ### 4.6 UI (MVP)
 
@@ -167,7 +167,7 @@ Mit Material Icons beginnen, nur eigene Icons für Spielspezifisches: `ui_icon_w
 
 `kurs_cover_indoor_basics`, `kurs_teil_<1..7>_icon`, `kurs_stempel_bestanden`, `kurs_abzeichen_<name>` (je Kursteil-Abzeichen, optional). (ca. 10)
 
-### 4.8 Job und Entsorgung (MVP)
+### 4.8 S10_job_lager und S11_entsorgung (MVP)
 
 `job_lager_bg`, `job_lager_prop_<name>` (3), `entsorgung_biotonne_offen`, `entsorgung_garten_sack`, `entsorgung_zerkleinern_icon` (ca. 7).
 

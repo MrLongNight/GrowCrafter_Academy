@@ -3,9 +3,9 @@
     {
       "id": "bedroom_base_candidate_02",
       "type": "background",
-      "scene": "schlafzimmer",
-      "source": "assets/scenes/schlafzimmer/source/background_base_candidate_02.png",
-      "output": "assets/scenes/schlafzimmer/background/candidates/background_base_candidate_02.png",
+      "scene": "S04_schlafzimmer",
+      "source": "assets/scenes/S04_schlafzimmer/source/background_base_candidate_02.png",
+      "output": "assets/scenes/S04_schlafzimmer/background/candidates/background_base_candidate_02.png",
       "width": 1344,
       "height": 768,
       "aspectRatio": 1.75,

@@ -23,9 +23,8 @@ game_assets/
 ├── import_queue.json          # Download-Queue für ChatGPT / Game Asset Studio URLs
 ├── style_anchors/             # 2–3 verbindliche Stil-Referenzbilder
 ├── scenes/                    # Alle 11 Szenen + _shared (maximal 1 Unterebene!)
-│   ├── <szene>/               # growshop, wohnzimmer, schlafzimmer, balkon_terrasse,
-│   │   │                      # mutterpflanzen_growroom, stadt_strasse_01, stadt_strasse_02,
-│   │   │                      # stadtpark, job, entsorgung, gemeinschaftsgarten, _shared
+│   ├── <scene_id>/             # S01_growshop bis S11_entsorgung; IDs siehe `docs/assets/SCENE_REGISTRY.md`
+│   │   │                      # plus _shared (szenenübergreifend)
 │   │   ├── l0_behind/         # Layer 0: Außenwelt hinter Fenstern/Türen (Himmel, Straße, Autos)
 │   │   ├── l1_base/           # Layer 1: Statische Clean Plate (16:9, ohne bewegliche Objekte)
 │   │   ├── l2_dynamic/        # Layer 2: Wechsel-Overlays (Regale, Props), NPCs & Animationen
@@ -80,7 +79,7 @@ game_assets/
 
 ---
 
-## 4. Praxisbeispiel (`game_assets/scenes/growshop/l2_dynamic/`)
+## 4. Praxisbeispiel (`game_assets/scenes/S01_growshop/l2_dynamic/`)
 
 ```text
 cat_sleep__loop6x1__s_NEW.png         # Original-Sheet (6x1, Größe s)

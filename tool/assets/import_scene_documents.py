@@ -11,12 +11,11 @@ from pathlib import Path, PurePosixPath
 from typing import Any
 
 from scene_spec import compile_scene_spec
+from scene_registry import validate_scene_id
 
 
 def _safe_scene(value: Any) -> str:
-    if not isinstance(value, str) or not re.fullmatch(r"[a-z0-9][a-z0-9_-]*", value):
-        raise ValueError(f"Invalid scene identifier: {value!r}")
-    return value
+    return validate_scene_id(value)
 
 
 def _safe_batch(value: Any, fallback: str) -> str:
@@ -227,8 +226,8 @@ def import_scene_documents(
             candidates = [
                 path for path in source_dir.rglob("*.md")
                 if path.is_file() and (
-                    path.name == f"{scene}_summary.md"
-                    if requested_scene else scene in path.name.casefold()
+                    path.name.casefold() == f"{scene}_summary.md".casefold()
+                    if requested_scene else scene.casefold() in path.name.casefold()
                 )
             ]
             if len(candidates) != 1:

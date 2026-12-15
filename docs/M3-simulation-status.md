@@ -15,7 +15,7 @@
 - Tent climate combines room conditions, lamp heat, ventilation, filtration, circulation and plant transpiration.
 - Minute updates are smoothed toward the target without overshoot; current tent climate is persisted in room additional fields.
 - Scenario tests cover daily cycles, lamp heat/off state, exhaust effects on temperature and humidity, sensor offsets, timer schedules, smoothing and bounds.
-- External references and their differences from the project-defined phase ranges are recorded in DECISIONS.md; the project requirements remain authoritative.
+- External references and their differences from the project-defined phase ranges are recorded in `docs/architecture/DECISIONS.md`; the project requirements remain authoritative.
 
 ## M3.3 Plant physiology
 
@@ -56,6 +56,8 @@
 - A separate manual workflow_dispatch workflow generates and uploads the report artifact; the existing unit-test workflow is unchanged.
 - The five-seed, one-strategy deterministic mini test is part of the unit suite.
 
-## Validation state
+## Validation state (updated 2026-12-14)
 
-Implementation is committed to `main`. On 2026-12-10, Flutter Quality [run 48496509122](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48496509122) and Android APK Build [run 48496508779](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48496508779) passed. Android Backup/Restore [run 48496508706](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48496508706) is still running API 30 and API 35 emulator verification after the TCG software-emulation fallback was enabled. The 200-seed report has not yet been generated; it still requires manually dispatching the Simulation Balance Report workflow. M3 final acceptance remains pending until that report, both restore jobs and a playtest are reviewed. All climate and physiology values remain provisional until then.
+M3.1–M3.7 implementation is committed to `main`; this is an implementation statement, not final balancing approval. The previous Quality run [48496509122](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48496509122) and Android APK run [48496508779](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48496508779) passed on 2026-12-10. The API 30/35 Android Backup/Restore run [48496508706](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/48496508706) subsequently ended as `cancelled` on 2026-12-10; it did not provide a successful restore result. The workflow `.github/workflows/dev-test-android-backup-restore.yml` is present and must be dispatched again.
+
+The 200-seed report is still pending in `docs/balance_report.md`; dispatch the manual workflow `.github/workflows/dev-qa-simulation-balance.yml` and review its artifact before approving simulation values. On 2026-12-14, the latest Quality Checks #65 failed at Dart formatting ([run 49413969979](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/49413969979)); this is a repository-wide CI blocker, not evidence that the M3 simulation tests themselves failed. M3 final acceptance remains pending until the 200-seed report, a successful API 30/35 restore run, current green Quality CI and a playtest are reviewed. All climate and physiology values remain provisional until then.

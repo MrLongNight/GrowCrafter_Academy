@@ -1,6 +1,6 @@
 # agents.md – Arbeitsanweisungen für KI-Coding-Agents
 
-Version 2.2 · Stand 09.12.2026 · App-Name: „GrowCrafter Academy“
+Version 2.3 · Stand 14.12.2026 · App-Name: „GrowCrafter Academy“
 
 ## 1. Projekt in Kürze
 
@@ -12,13 +12,13 @@ Sprachen: DE + EN. Offline-fähig, lokale Speicherung, kein Server, kein Account
 ## 2. Pflichtlektüre vor JEDEM Task (in dieser Reihenfolge)
 
 1. `agents.md` (diese Datei)
-2. `docs/ANFORDERUNGEN.md` (Was soll das Spiel sein?)
-3. `docs/COMPLIANCE.md` (Recht, Store-Regeln, Wortwahl, Marken)
-4. `docs/DECISIONS.md` (bisherige Entscheidungen, TBD-Werte)
-5. Der Task-Prompt aus `docs/MVP-Implementierungsplan.md` oder `docs/Features-Implementierungsplan.md`
-6. Bei Asset-Themen: `docs/ASSETS.md`
+2. `docs/product/ANFORDERUNGEN.md` (Was soll das Spiel sein?)
+3. `docs/legal/COMPLIANCE.md` (Recht, Store-Regeln, Wortwahl, Marken)
+4. `docs/architecture/DECISIONS.md` (bisherige Entscheidungen, TBD-Werte)
+5. Der Task-Prompt aus `docs/implementation/MVP-Implementierungsplan.md` oder `docs/implementation/Features-Implementierungsplan.md`
+6. Bei Asset-Themen: `docs/assets/ASSETS.md`
 
-**Vorrang bei Widerspruch:** docs/COMPLIANCE.md > agents.md > docs/ANFORDERUNGEN.md > Task-Prompt.
+**Vorrang bei Widerspruch:** docs/legal/COMPLIANCE.md > agents.md > docs/product/ANFORDERUNGEN.md > Task-Prompt.
 Bei Widerspruch zwischen Task und diesen Dokumenten: **STOPP und konkrete Frage stellen**, nicht raten.
 
 ## 2.1 Verbindlicher Git-Workflow
@@ -34,12 +34,12 @@ Bei Widerspruch zwischen Task und diesen Dokumenten: **STOPP und konkrete Frage 
 ## 3. Begriffe (in den Plänen verwendet)
 
 - **Phase / Task-ID:** `M0`–`M11` = MVP-Phasen, `F1`–`F16` = Feature-Phasen. Task-ID z. B. `M3.2`.
-- **TBD-Wert:** Balancing-Wert ohne Vorgabe. Sinnvollen Default setzen, in `docs/DECISIONS.md` als „TBD nach Playtest“ eintragen, nicht blockieren.
+- **TBD-Wert:** Balancing-Wert ohne Vorgabe. Sinnvollen Default setzen, in `docs/architecture/DECISIONS.md` als „TBD nach Playtest“ eintragen, nicht blockieren.
 - **SimClock / RealClock:** siehe §6.
 - **Coins:** die einzige Ingame-Währung (verdient durch Jobs, Rewarded Ads, gekauft per IAP).
 - **`calculateHarvest`:** Kernfunktion für Ertrag/Qualität, definiert in Task M4.1.
 
-## 4. Tech-Stack (festgelegt; Änderung nur per Eintrag in docs/DECISIONS.md)
+## 4. Tech-Stack (festgelegt; Änderung nur per Eintrag in docs/architecture/DECISIONS.md)
 
 | Bereich | Entscheidung |
 |---|---|
@@ -54,7 +54,7 @@ Bei Widerspruch zwischen Task und diesen Dokumenten: **STOPP und konkrete Frage 
 | Ads / IAP | `google_mobile_ads` + UMP, `in_app_purchase`, jeweils hinter Interface in `core/services/` (Phase F2) |
 | Benachrichtigungen | `flutter_local_notifications` (nur vom Spieler konfigurierte Erinnerungen) |
 | Markdown-Rendering | maintained Paket auf pub.dev prüfen (Wartungsstatus!), Begründung in DECISIONS |
-| Analytics / Crash-SDKs | **keine** (Datenschutz, siehe docs/COMPLIANCE.md §3) |
+| Analytics / Crash-SDKs | **keine** (Datenschutz, siehe docs/legal/COMPLIANCE.md §3) |
 
 ## 5. Goldene Regeln (nicht verhandelbar)
 
@@ -62,8 +62,8 @@ Bei Widerspruch zwischen Task und diesen Dokumenten: **STOPP und konkrete Frage 
 2. **G2 UI ist nur Darstellung.** `lib/ui/` und `lib/game/` enthalten keine Spielregeln.
 3. **G3 Tests:** Jedes öffentliche Verhalten in `lib/core/` hat Unit-Tests in `test/core/` (gespiegelte Ordnerstruktur).
 4. **G4 CI-Qualität:** Nach jedem Task müssen die GitHub Actions auf `main` Formatierung, `flutter analyze --fatal-infos`, `flutter test`, das Core-Coverage-Gate und `dart run tool/check.dart` erfolgreich abschließen. Nur diese Runs gelten als verbindlicher Prüfungsnachweis; lokale Flutter-/Dart-/Android-SDK-Ausführung ist nicht Bestandteil des Workflows.
-5. **G5 Dependencies:** Keine neue ohne Begründung in `docs/DECISIONS.md` (Zweck, Lizenz, Wartung, Größe, Datenschutz). Versionen pinnen.
-6. **G6 Wortwahl:** Keine Bezeichner (Klassen, Funktionen, Variablen, Dateien, Asset-IDs, Package-Name) mit Verkaufs-/Dealer-Vokabular, siehe docs/COMPLIANCE.md §5. Es gibt nur `disposeSurplus()` (legal) und, hinter Feature-Flag, `giveAwaySurplus()`.
+5. **G5 Dependencies:** Keine neue ohne Begründung in `docs/architecture/DECISIONS.md` (Zweck, Lizenz, Wartung, Größe, Datenschutz). Versionen pinnen.
+6. **G6 Wortwahl:** Keine Bezeichner (Klassen, Funktionen, Variablen, Dateien, Asset-IDs, Package-Name) mit Verkaufs-/Dealer-Vokabular, siehe docs/legal/COMPLIANCE.md §5. Es gibt nur `disposeSurplus()` (legal) und, hinter Feature-Flag, `giveAwaySurplus()`.
 7. **G7 Coins:** ausschließlich für Shop-Käufe (Equipment, Verbrauchsmaterial, Samen, Stecklinge) und gesetzliche Abzüge (Bußgeld, Anwaltskosten). Nie für Zeit-Boosts, XP, Kurs-Freischaltungen oder Prüfungen.
 8. **G8 Boosts wirken NUR auf Zeit.** Nie auf Ertrag, Qualität, Skill-Freischaltung oder Prüfungen.
 9. **G9 Kein Pay-to-Win.** Kurs-Freischaltungen sind nie kaufbar. Alle Inhalte sind ohne Echtgeld erreichbar.
@@ -152,16 +152,16 @@ Abhängigkeitsrichtung: `ui/game/app → data → core`. Nie umgekehrt.
 - `CHANGELOG.md` pflegen, SemVer, Build-Nummer automatisch.
 
 **Dokumentation**
-- `docs/DECISIONS.md`: ID, Datum, Frage, Entscheidung, Konsequenz, Status. Pflicht bei jeder nicht-trivialen Entscheidung und jedem TBD-Wert.
-- `docs/legal_status.md`: Stand der Rechtslage (Datum) und Änderungsprotokoll.
+- `docs/architecture/DECISIONS.md`: ID, Datum, Frage, Entscheidung, Konsequenz, Status. Pflicht bei jeder nicht-trivialen Entscheidung und jedem TBD-Wert.
+- `docs/legal/legal_status.md`: Stand der Rechtslage (Datum) und Änderungsprotokoll.
 
-## 8. Recht & Wortwahl (Kurzfassung, Details in docs/COMPLIANCE.md)
+## 8. Recht & Wortwahl (Kurzfassung, Details in docs/legal/COMPLIANCE.md)
 
 - Das Spiel ist **Lernspiel und Anbausimulation**, keine Konsum- oder Handelssimulation. Kein Konsum-Gameplay, keine Konsum-Verherrlichung, keine Werbung für reale Produkte oder Shops, keine echten Bezugsquellen-Links.
 - Der Ingame-Shop verkauft virtuelle Güter für Coins. Es gibt keinen Weg, echte Cannabis-Produkte zu bestellen.
 - Echte Marken (Samenbanken, Hardware-Hersteller, Plattformen) nicht verwenden. Easter-Egg-Namen (Parodien) nur als Bildinhalt/Dialog, zentral in `brand_registry.json`, jederzeit austauschbar.
 - KCanG-Regeln liegen zentral in `lib/core/legal/cang_rules.dart` (Konstanten + Datum „Stand“). Nie Rechtswerte im Code verstreuen.
-- Store-Texte, App-Name, Package-Name folgen docs/COMPLIANCE.md §6.
+- Store-Texte, App-Name, Package-Name folgen docs/legal/COMPLIANCE.md §6.
 
 ## 9. Workflow pro Task
 
@@ -169,9 +169,9 @@ Abhängigkeitsrichtung: `ui/game/app → data → core`. Nie umgekehrt.
 2. Aktuellen Stand von `main` prüfen und vorhandene Änderungen erhalten. Ausschließlich direkt auf `main` arbeiten; keine Branches und keine Pull Requests.
 3. Bei Unklarheit **eine** konkrete Frage stellen (mit Vorschlag), sonst weiter.
 4. Test zuerst oder parallel schreiben, dann implementieren.
-5. Fehlende Assets: Platzhalter-PNG nach Namensschema verwenden und im Commit vermerken (siehe docs/ASSETS.md §8).
+5. Fehlende Assets: Platzhalter-PNG nach Namensschema verwenden und im Commit vermerken (siehe docs/assets/ASSETS.md §8).
 6. Änderungen in logisch abgeschlossenen Commits direkt auf `main` pushen. Jede Commit-Message folgt `[<Phase>] <TaskID>: <kurze Beschreibung>`; Korrektur-Tasks verwenden `[K] Kx: …`, Asset-/Audio-Tasks `[A] A1.x: …`, reine Dokumentations-Tasks `[D] Dx: …`. Lokale Flutter-/Dart-/Android-SDK-Prüfungen sind weder vorgesehen noch Teil des DoD; automatisierte Prüfungen laufen ausschließlich über GitHub Actions.
-7. GitHub Actions auf `main` nach jedem Task prüfen. Workflows niemals temporär verändern oder zur Umgehung von Fehlern deaktivieren; Änderungen an Workflows sind ein eigener Task mit Begründung in `docs/DECISIONS.md`.
+7. GitHub Actions auf `main` nach jedem Task prüfen. Workflows niemals temporär verändern oder zur Umgehung von Fehlern deaktivieren; Änderungen an Workflows sind ein eigener Task mit Begründung in `docs/architecture/DECISIONS.md`.
 8. Bei CI-Fehlern Ursache ermitteln, im zuständigen Task korrigieren und erneut verifizieren. Keine fehlerhaften Ergebnisse als fertig melden.
 9. Definition of Done prüfen und den verifizierten Commit dokumentieren.
 
@@ -179,9 +179,9 @@ Abhängigkeitsrichtung: `ui/game/app → data → core`. Nie umgekehrt.
 - [ ] GitHub Actions auf `main`: Dart-Formatierung, `flutter analyze --fatal-infos`, `flutter test --coverage`, Core-Coverage-Gate und `dart run tool/check.dart` grün
 - [ ] Bei Android-Änderungen: Android-APK-Build in GitHub Actions grün
 - [ ] Neue Core-Logik getestet, Coverage-Gate eingehalten
-- [ ] Keine Verletzung von docs/ANFORDERUNGEN.md / docs/COMPLIANCE.md / Goldenen Regeln
+- [ ] Keine Verletzung von docs/product/ANFORDERUNGEN.md / docs/legal/COMPLIANCE.md / Goldenen Regeln
 - [ ] Alle neuen Texte in ARB (DE + EN) oder Content-Dateien
-- [ ] docs/DECISIONS.md aktualisiert (Entscheidungen, TBD-Werte, neue Dependencies)
+- [ ] docs/architecture/DECISIONS.md aktualisiert (Entscheidungen, TBD-Werte, neue Dependencies)
 - [ ] Commit-Message nach Schema
 
 ## 10. Wann du STOPPST und fragst
@@ -192,12 +192,12 @@ Abhängigkeitsrichtung: `ui/game/app → data → core`. Nie umgekehrt.
 - Neue Dependency mit Netzwerkzugriff oder Tracking
 - Widerspruch zwischen Task und Anforderungen
 
-## 11. TBD-Werte (Defaults setzen, in docs/DECISIONS.md markieren)
+## 11. TBD-Werte (Defaults setzen, in docs/architecture/DECISIONS.md markieren)
 
 | Wert | Default |
 |---|---|
 | `startingMoney` | 500 Coins |
-| Verbrauchsraten Wasser/Nährstoffe | aus Referenzwerten in docs/ANFORDERUNGEN.md §5 ableiten |
+| Verbrauchsraten Wasser/Nährstoffe | aus Referenzwerten in docs/product/ANFORDERUNGEN.md §5 ableiten |
 | Koeffizienten `calculateHarvest`, Ertrag/Qualität pro Tier | so, dass Basis-Setup ca. 20–45 g, mittleres Setup ca. 50–90 g trocken liefert |
 | Prüfungen | Bestehen ab 70 %, Kursteil 3 Min./3–5 Fragen aus Pool ≥ 15, Abschluss 5 Min./8 Fragen |
 | `maxCatchUp` | 60 Tage |

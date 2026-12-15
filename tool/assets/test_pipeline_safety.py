@@ -18,7 +18,7 @@ class MappingMergeTests(unittest.TestCase):
             repo = {
                 "items": [{
                     "source_filename": "existing.jpg",
-                    "repo_target_path": "game_assets/scenes/growshop/l1/cleanplate__full__raw_NEW.jpg",
+                    "repo_target_path": "game_assets/scenes/S01_growshop/l1/cleanplate__full__raw_NEW.jpg",
                     "sequence_layout": "row_groups",
                     "repo_note": "keep-me",
                 }]
@@ -28,11 +28,11 @@ class MappingMergeTests(unittest.TestCase):
                 "items": [
                     {
                         "source_filename": "existing.jpg",
-                        "repo_target_path": "game_assets/scenes/growshop/l1/cleanplate__full__raw_NEW.jpg",
+                        "repo_target_path": "game_assets/scenes/S01_growshop/l1/cleanplate__full__raw_NEW.jpg",
                     },
                     {
                         "source_filename": "new.jpg",
-                        "repo_target_path": "game_assets/scenes/growshop/l2/props__grid2x2__s_NEW.jpg",
+                        "repo_target_path": "game_assets/scenes/S01_growshop/l2/props__grid2x2__s_NEW.jpg",
                     },
                 ],
             }
@@ -55,7 +55,7 @@ class MappingMergeTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             drive = {"items": [{
                 "source_filename": "missing.jpg",
-                "repo_target_path": "game_assets/scenes/growshop/missing__full__raw_NEW.jpg",
+                "repo_target_path": "game_assets/scenes/S01_growshop/missing__full__raw_NEW.jpg",
             }]}
             with self.assertRaisesRegex(ValueError, "source file"):
                 merge_transfer_mapping_data({"items": []}, drive, Path(temp))
@@ -63,11 +63,11 @@ class MappingMergeTests(unittest.TestCase):
     def test_conflicting_repo_target_path_is_rejected(self):
         repo = {"items": [{
             "source_filename": "same.jpg",
-            "repo_target_path": "game_assets/scenes/growshop/a__full__raw_NEW.jpg",
+            "repo_target_path": "game_assets/scenes/S01_growshop/a__full__raw_NEW.jpg",
         }]}
         drive = {"items": [{
             "source_filename": "same.jpg",
-            "repo_target_path": "game_assets/scenes/growshop/b__full__raw_NEW.jpg",
+            "repo_target_path": "game_assets/scenes/S01_growshop/b__full__raw_NEW.jpg",
         }]}
         with self.assertRaisesRegex(ValueError, "repo_target_path"):
             merge_transfer_mapping_data(repo, drive)
@@ -81,14 +81,14 @@ class MappingMergeTests(unittest.TestCase):
             repository_mapping.write_text(json.dumps({
                 "items": [{
                     "source_filename": "shared.jpg",
-                    "repo_target_path": "game_assets/scenes/growshop/a__full__raw_NEW.jpg",
+                    "repo_target_path": "game_assets/scenes/S01_growshop/a__full__raw_NEW.jpg",
                     "sequence_layout": "row_groups",
                 }]
             }), encoding="utf-8")
             (drive / "transfer_mapping.json").write_text(json.dumps({
                 "items": [{
                     "source_filename": "shared.jpg",
-                    "repo_target_path": "game_assets/scenes/growshop/b__full__raw_NEW.jpg",
+                    "repo_target_path": "game_assets/scenes/S01_growshop/b__full__raw_NEW.jpg",
                     "sequence_layout": "single_sequence",
                 }]
             }), encoding="utf-8")
@@ -102,7 +102,7 @@ class MappingMergeTests(unittest.TestCase):
             drive = base / "drive"
             drive.mkdir()
             repository_mapping = base / "transfer_mapping.json"
-            target = "game_assets/scenes/growshop/a__loop4x2__s_NEW.jpg"
+            target = "game_assets/scenes/S01_growshop/a__loop4x2__s_NEW.jpg"
             repository_mapping.write_text(json.dumps({
                 "items": [{
                     "source_filename": "shared.jpg",
@@ -124,12 +124,12 @@ class MappingMergeTests(unittest.TestCase):
     def test_conflicting_sequence_layout_is_rejected(self):
         repo = {"items": [{
             "source_filename": "same.jpg",
-            "repo_target_path": "game_assets/scenes/growshop/a__loop4x2__s_NEW.jpg",
+            "repo_target_path": "game_assets/scenes/S01_growshop/a__loop4x2__s_NEW.jpg",
             "sequence_layout": "row_groups",
         }]}
         drive = {"items": [{
             "source_filename": "same.jpg",
-            "repo_target_path": "game_assets/scenes/growshop/a__loop4x2__s_NEW.jpg",
+            "repo_target_path": "game_assets/scenes/S01_growshop/a__loop4x2__s_NEW.jpg",
             "sequence_layout": "single_sequence",
         }]}
         with self.assertRaisesRegex(ValueError, "sequence_layout"):
@@ -156,8 +156,8 @@ class DependencyPinTests(unittest.TestCase):
 class QueueSelectorTests(unittest.TestCase):
     def test_bare_queue_asset_name_is_rejected_when_present_in_multiple_scenes(self):
         queue = {"items": [
-            {"id": "fan-growshop", "target_path": "game_assets/scenes/growshop/l2_dynamic/fan__loop4x1__m_NEW.png"},
-            {"id": "fan-wohnzimmer", "target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/fan__loop4x1__m_NEW.png"},
+            {"id": "fan-growshop", "target_path": "game_assets/scenes/S01_growshop/l2_dynamic/fan__loop4x1__m_NEW.png"},
+            {"id": "fan-wohnzimmer", "target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/fan__loop4x1__m_NEW.png"},
         ]}
         with self.assertRaisesRegex(ValueError, "ambiguous across scenes"):
             select_queue_entries(queue, ["fan"])
@@ -225,8 +225,8 @@ class PipelineStateTests(unittest.TestCase):
     def test_mapping_basename_collision_does_not_cover_multiple_sources(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp) / "game_assets"
-            first = root / "scenes" / "growshop" / "l1" / "shared__full__raw_NEW.png"
-            second = root / "scenes" / "wohnzimmer" / "l1" / "shared__full__raw_NEW.png"
+            first = root / "scenes" / "S01_growshop" / "l1" / "shared__full__raw_NEW.png"
+            second = root / "scenes" / "S03_wohnzimmer" / "l1" / "shared__full__raw_NEW.png"
             first.parent.mkdir(parents=True)
             second.parent.mkdir(parents=True)
             first.write_bytes(b"first")
@@ -234,7 +234,7 @@ class PipelineStateTests(unittest.TestCase):
             (root / "transfer_mapping.json").write_text(json.dumps({
                 "items": [{
                     "source_filename": first.name,
-                    "repo_target_path": "game_assets/scenes/growshop/l1/shared__full__raw_NEW.png",
+                    "repo_target_path": "game_assets/scenes/S01_growshop/l1/shared__full__raw_NEW.png",
                 }]
             }), encoding="utf-8")
 
@@ -246,7 +246,7 @@ class PipelineStateTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             base = Path(temp)
             root = base / "game_assets"
-            scene = root / "scenes" / "growshop"
+            scene = root / "scenes" / "S01_growshop"
             scene.mkdir(parents=True)
             outside = base / "outside"
             outside.mkdir()
@@ -255,7 +255,7 @@ class PipelineStateTests(unittest.TestCase):
             (root / "transfer_mapping.json").write_text(json.dumps({
                 "items": [{
                     "source_filename": "escape__full__raw_NEW.png",
-                    "repo_target_path": "game_assets/scenes/growshop/linked/escape__full__raw_NEW.png",
+                    "repo_target_path": "game_assets/scenes/S01_growshop/linked/escape__full__raw_NEW.png",
                 }]
             }), encoding="utf-8")
 
@@ -266,7 +266,7 @@ class PipelineStateTests(unittest.TestCase):
     def test_same_output_stem_with_different_grid_specs_is_an_error(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp) / "game_assets"
-            folder = root / "scenes" / "growshop" / "l2_dynamic"
+            folder = root / "scenes" / "S01_growshop" / "l2_dynamic"
             folder.mkdir(parents=True)
             (folder / "growshop_equipment_catalog__grid3x3__s_NEW.png").write_bytes(b"3x3")
             (folder / "growshop_equipment_catalog__grid4x4__s_NEW.png").write_bytes(b"4x4")
@@ -336,7 +336,7 @@ class ProcessingGateTests(unittest.TestCase):
     def test_process_root_returns_structured_failures(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp) / "game_assets"
-            folder = root / "scenes" / "growshop"
+            folder = root / "scenes" / "S01_growshop"
             folder.mkdir(parents=True)
             (folder / "broken__trans__s_NEW.png").write_bytes(b"not-an-image")
 
@@ -388,13 +388,13 @@ class ProcessingGateTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp) / "game_assets"
             sources = [
-                root / "scenes" / "growshop" / "l2" / "cleanplate__full__raw_NEW.png",
-                root / "scenes" / "wohnzimmer" / "l1" / "cleanplate__full__raw_NEW.png",
+                root / "scenes" / "S01_growshop" / "l2" / "cleanplate__full__raw_NEW.png",
+                root / "scenes" / "S03_wohnzimmer" / "l1" / "cleanplate__full__raw_NEW.png",
             ]
             with self.assertRaisesRegex(ValueError, "ambiguous"):
                 resolve_asset_selection(["cleanplate"], sources, root)
 
-            selected = resolve_asset_selection(["growshop/cleanplate"], sources, root)
+            selected = resolve_asset_selection(["S01_growshop/cleanplate"], sources, root)
             self.assertEqual(selected, [sources[0]])
 
 

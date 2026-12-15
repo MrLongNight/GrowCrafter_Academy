@@ -1,17 +1,19 @@
-# Prompts M2.5 bis M3 (Simulation)
+# Historische Prompts M2.5 bis M3 (Simulation)
 
-Für ChatGPT mit GitHub-Plugin. Es gibt keine lokale Toolchain: Prüfung läuft ausschließlich über GitHub Actions. Alle Prompts gelten zusätzlich zu `agents.md` und den Docs in `docs/`.
+> **Archivstatus 14.12.2026:** M2.5 und M3.0–M3.7 sind implementiert. Diese Datei bewahrt die ursprünglichen Arbeits-Prompts als Historie; maßgeblich für den aktuellen Stand sind `docs/implementation/MVP-Implementierungsplan.md` und `docs/M3-simulation-status.md`. Die frühere Formulierung „Du kannst keinen Code ausführen“ ist überholt: Änderungen werden direkt über die GitHub-Integration vorgenommen; verbindliche Prüfungen laufen weiterhin ausschließlich über GitHub Actions.
+
+Historische Arbeitsnotiz: Die ursprünglichen Prompts wurden für eine GitHub-Plugin-Arbeitsweise geschrieben. Sie sind nicht mehr die maßgebliche Taskquelle; verbindlich sind der aktuelle MVP-Plan, `agents.md` und die jeweils verlinkten Projektdokumente.
 
 ## Vorspann (vor jeden Prompt kopieren)
 
 ```
 Arbeitsweise in diesem Repo (verbindlich):
-1. Lies zuerst docs/ANFORDERUNGEN.md, docs/COMPLIANCE.md, docs/DECISIONS.md und agents.md sowie alle Dateien, die der Task erwähnt. Schreibe nichts, bevor du die vorhandenen Dateien gelesen hast.
-2. Du kannst keinen Code ausführen. Schreibe deshalb besonders sorgfältig: orientiere dich am Stil und an der Syntax der bestehenden Dateien (Dart 3.14, z. B. `new(...)`-Konstruktoren wie in lib/core/time/*.dart), halte Dateien klein (< 250 Zeilen), nutze nur Klassen, die du im Repo gesehen hast, und prüfe jeden Import auf Existenz.
+1. Lies zuerst docs/product/ANFORDERUNGEN.md, docs/legal/COMPLIANCE.md, docs/architecture/DECISIONS.md und agents.md sowie alle Dateien, die der Task erwähnt. Schreibe nichts, bevor du die vorhandenen Dateien gelesen hast.
+2. Prüfe den vorhandenen Code und die Dateien im Repository sorgfältig: orientiere dich am Stil und an der Syntax der bestehenden Dateien (Dart 3.14, z. B. `new(...)`-Konstruktoren wie in lib/core/time/*.dart), halte Dateien klein (< 250 Zeilen), nutze nur Klassen, die du im Repo gesehen hast, und prüfe jeden Import auf Existenz.
 3. Schreibe Tests im selben Commit wie den Code (pure Dart in test/core/...). Tests müssen deterministisch sein (FakeClock, SeededRng).
 4. Committe in kleinen Schritten mit Präfix `[M3] M3.2: kurz was` (Phase und Task-ID aus dem Plan). Nach dem Push: prüfe das Ergebnis des GitHub-Actions-Laufs (Quality Checks) für deinen Commit. Ist er rot, lies das Log und repariere im nächsten Commit, bis er grün ist. Melde am Ende Commit-SHA und CI-Ergebnis.
-5. Keine Spielwerte im Code verstreuen: alle Balancing-Zahlen als benannte Konstanten in lib/core/config/*.dart, TBD-Werte zusätzlich in docs/DECISIONS.md eintragen.
-6. Änderungen am Spielstand-Schema: SaveMigrator um eine Migration erweitern (currentVersion + 1), eingefrorene Test-JSON der Vorversion mitliefern, docs/save_schema.md aktualisieren.
+5. Keine Spielwerte im Code verstreuen: alle Balancing-Zahlen als benannte Konstanten in lib/core/config/*.dart, TBD-Werte zusätzlich in docs/architecture/DECISIONS.md eintragen.
+6. Änderungen am Spielstand-Schema: SaveMigrator um eine Migration erweitern (currentVersion + 1), eingefrorene Test-JSON der Vorversion mitliefern, docs/architecture/save_schema.md aktualisieren.
 7. Keine neuen Dependencies ohne Eintrag in DECISIONS.md. CHANGELOG.md pro Task um eine Zeile ergänzen.
 8. Unklar oder widersprüchlich? Stelle eine konkrete Frage mit Vorschlag, statt zu raten.
 ```
@@ -26,7 +28,7 @@ Arbeitsweise in diesem Repo (verbindlich):
 3. `ForegroundTicker`: läuft jede Sekunde nur, wenn die App im Vordergrund ist; bildet über `TimeController.segments` aus realer Zeit seit dem letzten Tick die Simulationszeit (Boost und permanenter Faktor), ruft die Simulation (zunächst eine injizierte Funktion, in M3.0 angebunden) auf und stößt `SaveTrigger.schedule` an. Ticker pausiert bei `paused`.
 Alle Zeitquellen über `Clock`. Keine Spielregeln in `lib/app/`.
 **Tests (test/app/...):** Lifecycle-Simulation mit `tester.binding.handleAppLifecycleStateChanged`: resumed → genau ein Catch-up; paused → genau ein Save; doppeltes resumed → kein doppeltes Catch-up; Ticker mit `FakeClock`/`fake_async`: 90 s Vordergrund ergeben 90 s × Faktor Simulationszeit (x1 und x2).
-**Fertig wenn:** CI grün, `docs/DECISIONS.md` enthält den Eintrag zur Ticker-Taktung.
+**Fertig wenn:** CI grün, `docs/architecture/DECISIONS.md` enthält den Eintrag zur Ticker-Taktung.
 
 ---
 
@@ -37,7 +39,7 @@ Alle Zeitquellen über `Clock`. Keine Spielregeln in `lib/app/`.
 2. `SimulationEngine` mit `GameState advance(GameState state, Duration simElapsed)` (pure, ruft intern einen Schritt `step(state, kSimStep)` je Simulationsminute über `SimClock.advance`, Akkumulator bleibt im GameState erhalten) und `SimulationOutput {GameState state, List<GameEvent> events}`.
 3. Verdrahte `CatchUpService` und `ForegroundTicker` (M2.5) mit `SimulationEngine`, sodass Simulationsschritte laufen (zunächst ohne Pflanzenlogik, nur Zeitfortschritt und Events).
 **Tests:** Chunking-Gleichheit auf GameState-Ebene (`advance(1h)` gleich 60 × `advance(1min)`, auch mit Serialisierung dazwischen), Migration, Catch-up über 24 h ruft die Engine korrekt.
-**Fertig wenn:** CI grün, `docs/save_schema.md` aktualisiert.
+**Fertig wenn:** CI grün, `docs/architecture/save_schema.md` aktualisiert.
 
 ---
 
@@ -49,7 +51,7 @@ Alle Zeitquellen über `Clock`. Keine Spielregeln in `lib/app/`.
 
 ## M3.2 – Raum- und Zeltklima
 
-**Prompt:** `lib/core/sim/climate/`: `RoomClimate` (Basiswerte Temperatur/Luftfeuchte der Wohnung mit Tagesgang über Sim-Zeit, Saison optional; Konstanten in `climate_config.dart`) und `TentClimate`, berechnet aus Raum + Lampenwärme (Watt × Wärmeanteil) + Abluft (Luftdurchsatz im Verhältnis zum Zeltvolumen) + Umluft + Pflanzen-Transpiration. Equipment-Modelle (nur Tier „basic“): LED-Lampe (Watt, Effizienz, Abstand), Abluft (m³/h), Aktivkohlefilter (Strömungswiderstand), Umluft (Luftbewegung), Thermo-/Hygrometer (kleiner Messfehler), Zeitschaltuhr (Ein-/Ausschaltzeiten in Sim-Stunden). Der Klimazustand wird je Simulationsminute stabil und monoton aktualisiert (Glättung gegen Sprünge). Referenzwerte laut `docs/ANFORDERUNGEN.md` §5, Defaults in DECISIONS (TBD).
+**Prompt:** `lib/core/sim/climate/`: `RoomClimate` (Basiswerte Temperatur/Luftfeuchte der Wohnung mit Tagesgang über Sim-Zeit, Saison optional; Konstanten in `climate_config.dart`) und `TentClimate`, berechnet aus Raum + Lampenwärme (Watt × Wärmeanteil) + Abluft (Luftdurchsatz im Verhältnis zum Zeltvolumen) + Umluft + Pflanzen-Transpiration. Equipment-Modelle (nur Tier „basic“): LED-Lampe (Watt, Effizienz, Abstand), Abluft (m³/h), Aktivkohlefilter (Strömungswiderstand), Umluft (Luftbewegung), Thermo-/Hygrometer (kleiner Messfehler), Zeitschaltuhr (Ein-/Ausschaltzeiten in Sim-Stunden). Der Klimazustand wird je Simulationsminute stabil und monoton aktualisiert (Glättung gegen Sprünge). Referenzwerte laut `docs/product/ANFORDERUNGEN.md` §5, Defaults in DECISIONS (TBD).
 **Tests:** Szenarien (zu kleine Abluft → Temperatur steigt; Lampe aus → fällt; Abluft hoch → Luftfeuchte sinkt), Werte bleiben in physikalischen Grenzen, Determinismus.
 **Fertig wenn:** CI grün.
 
@@ -67,7 +69,7 @@ Alle Zeitquellen über `Clock`. Keine Spielregeln in `lib/app/`.
 
 ## M3.5 – Spieleraktionen und CanG-Regeln
 
-**Prompt:** `lib/core/sim/actions/` und `lib/core/legal/cang_rules.dart`. Lege die Konstanten an (25 g unterwegs, 50 g Wohnsitz, 60 g Straftatgrenze, 3 lebende Pflanzen, `legalStatusDate = 2026-12-07`; Quelle: docs/COMPLIANCE.md §1). Aktionen: `water`, `feed`, `setLightSchedule`, `setLampHeight`, `setFan`, `plantSeed(slot, seed, pot, substrate)` (max. 3 lebende Pflanzen, Zählung ab Einpflanzen), `harvest`, `removeDeadPlant`. Jede Aktion liefert `ActionResult` (Erfolg oder Ablehnungsgrund als Enum/Message-Key) plus Events und ändert den GameState nur über Rückgabe eines neuen Zustands. Voraussetzungen: Equipment vorhanden, Kategorie freigeschaltet (zunächst über `UnlockState`), Spieler zuhause laut `JobSchedule.availability`.
+**Prompt:** `lib/core/sim/actions/` und `lib/core/legal/cang_rules.dart`. Lege die Konstanten an (25 g unterwegs, 50 g Wohnsitz, 60 g Straftatgrenze, 3 lebende Pflanzen, `legalStatusDate = 2026-12-07`; Quelle: docs/legal/COMPLIANCE.md §1). Aktionen: `water`, `feed`, `setLightSchedule`, `setLampHeight`, `setFan`, `plantSeed(slot, seed, pot, substrate)` (max. 3 lebende Pflanzen, Zählung ab Einpflanzen), `harvest`, `removeDeadPlant`. Jede Aktion liefert `ActionResult` (Erfolg oder Ablehnungsgrund als Enum/Message-Key) plus Events und ändert den GameState nur über Rückgabe eines neuen Zustands. Voraussetzungen: Equipment vorhanden, Kategorie freigeschaltet (zunächst über `UnlockState`), Spieler zuhause laut `JobSchedule.availability`.
 **Tests:** 4. Pflanze wird abgelehnt (Message-Key für Lerntext), Aktion während der Schicht abgelehnt, doppelte Ausführung idempotent, Wasser-/Düngemengen wirken plausibel.
 **Fertig wenn:** CI grün.
 
@@ -87,7 +89,7 @@ Alle Zeitquellen über `Clock`. Keine Spielregeln in `lib/app/`.
 
 ## Abschluss M3
 
-**Prompt:** Aktualisiere CHANGELOG (je Task eine Zeile), prüfe, dass `docs/DECISIONS.md` alle neuen TBD-Werte enthält und dass `main` im letzten Commit grün ist. Melde mir die Commit-SHA, die offenen Punkte und eine kurze Einschätzung, ob das Balancing nach den Szenario-Tests plausibel wirkt. Danach folgt M4.
+**Prompt:** Aktualisiere CHANGELOG (je Task eine Zeile), prüfe, dass `docs/architecture/DECISIONS.md` alle neuen TBD-Werte enthält und dass `main` im letzten Commit grün ist. Melde mir die Commit-SHA, die offenen Punkte und eine kurze Einschätzung, ob das Balancing nach den Szenario-Tests plausibel wirkt. Danach folgt M4.
 
 ---
 

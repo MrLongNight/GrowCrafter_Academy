@@ -17,6 +17,7 @@ import 'package:growcrafter_academy/ui/home/home_screen.dart';
 import 'package:growcrafter_academy/ui/menu/intro_screen.dart';
 import 'package:growcrafter_academy/ui/menu/main_menu_screen.dart';
 import 'package:growcrafter_academy/ui/settings/settings_screen.dart';
+import 'package:growcrafter_academy/ui/shop/shop_screen.dart';
 import 'package:growcrafter_academy/ui/shell/academy_shell_screen.dart';
 import 'package:growcrafter_academy/ui/theme/academy_theme.dart';
 import 'package:material_ui/material_ui.dart';
@@ -40,7 +41,7 @@ class MyApp extends ConsumerStatefulWidget {
   ConsumerState<MyApp> createState() => _MyAppState();
 }
 
-enum _AppRoute { dashboard, settings, growRoom }
+enum _AppRoute { dashboard, settings, growRoom, shop }
 
 class _MyAppState extends ConsumerState<MyApp> {
   final ValueNotifier<Locale?> _selectedLocale = ValueNotifier(null);
@@ -168,6 +169,7 @@ class _MyAppState extends ConsumerState<MyApp> {
         onReturnToMenu: () => Navigator.of(routeContext).pop(),
         onOpenGame: () => unawaited(_openGrowRoom()),
         onOpenSettings: _openSettings,
+        onOpenShop: () => _pushRoute(_AppRoute.shop),
       ),
     ),
     _AppRoute.settings => SettingsScreen(
@@ -180,6 +182,11 @@ class _MyAppState extends ConsumerState<MyApp> {
       onExamsEnabledChanged: _updateExamsEnabled,
     ),
     _AppRoute.growRoom => const GrowRoomScreen(),
+    _AppRoute.shop => Builder(
+      builder: (routeContext) => ShopScreen(
+        onBack: () => Navigator.of(routeContext).pop(),
+      ),
+    ),
   };
 
   void _openSettings() => _pushRoute(_AppRoute.settings);
@@ -290,6 +297,7 @@ class _MyAppState extends ConsumerState<MyApp> {
                       _AppRoute.dashboard => '/dashboard',
                       _AppRoute.settings => '/settings',
                       _AppRoute.growRoom => '/grow-room',
+                      _AppRoute.shop => '/shop',
                     },
                     key: ValueKey<String>('${_routes[index].name}-$index'),
                     child: _buildRoute(_routes[index]),

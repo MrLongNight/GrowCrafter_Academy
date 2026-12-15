@@ -38,88 +38,88 @@ Im Repository liegen derzeit **91** Bildquellen mit `_NEW`-Suffix, aber noch kei
 - `game_assets/scenes/_shared/l2_dynamic/plant_cart_pedestrian__loop3x2__l_NEW.jpg` — Ledger-Erstbaseline
 - `game_assets/scenes/_shared/l2_dynamic/scooter_rider__loop2x2__l_NEW.jpg` — Ledger-Erstbaseline
 - `game_assets/scenes/_shared/l2_dynamic/skateboarder__loop3x2__l_NEW.jpg` — Ledger-Erstbaseline
-- `game_assets/scenes/growshop/l1_base/cleanplate__full__raw_NEW.jpg` — Ledger-Erstbaseline
-- `game_assets/scenes/growshop/l2_dynamic/animated_props__loop4x4__s_NEW.jpg` — **Key-Farbmigration #FF00FE**
-- `game_assets/scenes/growshop/l2_dynamic/customer_hoodie_browse__loop4x1__l_NEW.jpg` — **Key-Farbmigration #FF00FE**
-- `game_assets/scenes/growshop/l2_dynamic/customer_tote_browse__loop4x1__l_NEW.jpg` — **Key-Farbmigration #FF00FE**
-- `game_assets/scenes/growshop/l2_dynamic/growshop_counter_props__grid4x3__s_NEW.jpg` — Ledger-Erstbaseline
-- `game_assets/scenes/growshop/l2_dynamic/growshop_drinks__grid5x4__xs_NEW.jpg` — Ledger-Erstbaseline
-- `game_assets/scenes/growshop/l2_dynamic/growshop_equipment_action_loops__loop4x3__s_NEW.jpg` — **Key-Farbmigration #FF00FE**
-- `game_assets/scenes/growshop/l2_dynamic/growshop_equipment_catalog__grid3x3__s_NEW.jpg` — Ledger-Erstbaseline
-- `game_assets/scenes/growshop/l2_dynamic/growshop_equipment_catalog__grid4x4__s_NEW.jpg` — Ledger-Erstbaseline
-- `game_assets/scenes/growshop/l2_dynamic/growshop_equipment_props__grid4x4__s_NEW.jpg` — Ledger-Erstbaseline
-- `game_assets/scenes/growshop/l2_dynamic/growshop_knowledge_posters__grid4x3__m_NEW.jpg` — Ledger-Erstbaseline
-- `game_assets/scenes/growshop/l2_dynamic/growshop_small_props__grid5x4__s_NEW.jpg` — Ledger-Erstbaseline
-- `game_assets/scenes/growshop/l2_dynamic/growshop_supply_props__grid3x2__m_NEW.jpg` — Ledger-Erstbaseline
-- `game_assets/scenes/growshop/l2_dynamic/shop_cat_action_variants__grid4x4__s_NEW.jpg` — Ledger-Erstbaseline
-- `game_assets/scenes/growshop/l2_dynamic/shop_cat_poses__grid4x3__s_NEW.jpg` — Ledger-Erstbaseline
-- `game_assets/scenes/growshop/l2_dynamic/shop_cat_sleep_variants__grid4x4__s_NEW.jpg` — Ledger-Erstbaseline
-- `game_assets/scenes/growshop/l2_dynamic/shop_customers_interactions__grid3x1__l_NEW.jpg` — Ledger-Erstbaseline
-- `game_assets/scenes/growshop/l2_dynamic/shop_customers_variants__grid3x1__l_NEW.jpg` — Ledger-Erstbaseline
-- `game_assets/scenes/growshop/l2_dynamic/shopkeeper_clipboard__loop4x1__l_NEW.jpg` — **Key-Farbmigration #FF00FE**
-- `game_assets/scenes/growshop/l2_dynamic/shopkeeper_gesture_variants__grid3x1__l_NEW.jpg` — Ledger-Erstbaseline
-- `game_assets/scenes/growshop/l2_dynamic/shopkeeper_idle__loop4x1__l_NEW.jpg` — **Key-Farbmigration #FF00FE**
-- `game_assets/scenes/growshop/l2_dynamic/shopkeeper_pose_variants__grid3x1__l_NEW.jpg` — Ledger-Erstbaseline
-- `game_assets/scenes/growshop/l2_dynamic/shopkeeper_talk__loop4x1__l_NEW.jpg` — **Key-Farbmigration #FF00FE**
-- `game_assets/scenes/growshop/l2_dynamic/shopkeeper_upper_explain__loop4x2__l_NEW.jpg` — **Key-Farbmigration #FF00FE**
-- `game_assets/scenes/growshop/l2_dynamic/shopkeeper_upper_idle__loop4x2__l_NEW.jpg` — **Key-Farbmigration #FF00FE**
-- `game_assets/scenes/growshop/l2_dynamic/shopkeeper_upper_react__loop4x2__l_NEW.jpg` — **Key-Farbmigration #FF00FE**
-- `game_assets/scenes/growshop/l2_dynamic/shopkeeper_upper_talk__loop4x2__l_NEW.jpg` — **Key-Farbmigration #FF00FE**
-- `game_assets/scenes/growshop/l2_dynamic/shopkeeper_wave__loop4x1__l_NEW.jpg` — **Key-Farbmigration #FF00FE**
-- `game_assets/scenes/growshop/l3_occlusion/door_security__loop4x3__xl_NEW.jpg` — **Key-Farbmigration #FF00FE**
-- `game_assets/scenes/growshop/l4_fx_light/lights_ceiling_disco_a__full__raw_NEW.jpg` — Ledger-Erstbaseline
-- `game_assets/scenes/growshop/l4_fx_light/lights_ceiling_disco_b__full__raw_NEW.jpg` — Ledger-Erstbaseline
-- `game_assets/scenes/growshop/l4_fx_light/lights_ceiling_white__full__raw_NEW.jpg` — Ledger-Erstbaseline
-- `game_assets/scenes/growshop/l4_fx_light/tent_magenta_flare_a__full__raw_NEW.jpg` — Ledger-Erstbaseline
-- `game_assets/scenes/growshop/l4_fx_light/tent_magenta_flare_b__full__raw_NEW.jpg` — Ledger-Erstbaseline
-- `game_assets/scenes/growshop/l4_fx_light/tent_magenta_glow__full__raw_NEW.jpg` — Ledger-Erstbaseline
-- `game_assets/scenes/growshop/l4_fx_light/window_rain_streaks__full__raw_NEW.jpg` — Ledger-Erstbaseline
-- `game_assets/scenes/growshop/l4_fx_light/window_rain_streaks_b__full__raw_NEW.jpg` — Ledger-Erstbaseline
-- `game_assets/scenes/growshop/l4_fx_light/window_rain_streaks_c__full__raw_NEW.jpg` — Ledger-Erstbaseline
-- `game_assets/scenes/growshop/l4_fx_light/window_snow_a__full__raw_NEW.jpg` — Ledger-Erstbaseline
-- `game_assets/scenes/growshop/l4_fx_light/window_snow_b__full__raw_NEW.jpg` — Ledger-Erstbaseline
-- `game_assets/scenes/growshop/l4_fx_light/window_sunbeams__full__raw_NEW.jpg` — Ledger-Erstbaseline
-- `game_assets/scenes/growshop/l4_fx_light/window_sunbeams_b__full__raw_NEW.jpg` — Ledger-Erstbaseline
-- `game_assets/scenes/growshop/l4_fx_light/window_sunbeams_c__full__raw_NEW.jpg` — Ledger-Erstbaseline
-- `game_assets/scenes/stadt_strasse_01/l1_base/stadt_strasse_01__full__raw_NEW.jpg` — Ledger-Erstbaseline
-- `game_assets/scenes/stadt_strasse_01/l1_base/stadt_strasse_01_abend__full__raw_NEW.jpg` — Ledger-Erstbaseline
-- `game_assets/scenes/stadt_strasse_01/l1_base/stadt_strasse_01_nacht__full__raw_NEW.jpg` — Ledger-Erstbaseline
-- `game_assets/scenes/stadt_strasse_01/l1_base/stadt_strasse_01_regen__full__raw_NEW.jpg` — Ledger-Erstbaseline
-- `game_assets/scenes/wohnzimmer/l0_behind/window_view_day__full__raw_NEW.jpg` — Ledger-Erstbaseline
-- `game_assets/scenes/wohnzimmer/l0_behind/window_view_night__full__raw_NEW.jpg` — Ledger-Erstbaseline
-- `game_assets/scenes/wohnzimmer/l1_base/cleanplate__full__raw_NEW.jpg` — Ledger-Erstbaseline
-- `game_assets/scenes/wohnzimmer/l1_base/opposite_view__full__raw_NEW.jpg` — Ledger-Erstbaseline
-- `game_assets/scenes/wohnzimmer/l2_dynamic/ai_robot_actions_a__loop5x2__l_NEW.jpg` — **Key-Farbmigration #FF00FE**
-- `game_assets/scenes/wohnzimmer/l2_dynamic/ai_robot_actions_b__loop5x2__l_NEW.jpg` — **Key-Farbmigration #FF00FE**
-- `game_assets/scenes/wohnzimmer/l2_dynamic/anim_curtains_tea__loop4x2__s_NEW.jpg` — **Key-Farbmigration #FF00FE**
-- `game_assets/scenes/wohnzimmer/l2_dynamic/anim_fan_ceiling__loop4x2__m_NEW.jpg` — **Key-Farbmigration #FF00FE**
-- `game_assets/scenes/wohnzimmer/l2_dynamic/anim_plant_clock__loop4x2__s_NEW.jpg` — **Key-Farbmigration #FF00FE**
-- `game_assets/scenes/wohnzimmer/l2_dynamic/anim_window_street__loop4x2__m_NEW.jpg` — **Key-Farbmigration #FF00FE**
-- `game_assets/scenes/wohnzimmer/l2_dynamic/battery_phone_notif__loop5x4__xs_NEW.jpg` — **Key-Farbmigration #FF00FE**
-- `game_assets/scenes/wohnzimmer/l2_dynamic/decor_posters_s__grid3x2__s_NEW.jpg` — **Key-Farbmigration #FF00FE**
-- `game_assets/scenes/wohnzimmer/l2_dynamic/designer_ceiling_lamps__grid2x2__m_NEW.jpg` — **Key-Farbmigration #FF00FE**
-- `game_assets/scenes/wohnzimmer/l2_dynamic/designer_ceiling_lamps_colors__grid2x2__m_NEW.jpg` — **Key-Farbmigration #FF00FE**
-- `game_assets/scenes/wohnzimmer/l2_dynamic/designer_floor_lamps__grid6x2__l_NEW.jpg` — **Key-Farbmigration #FF00FE**
-- `game_assets/scenes/wohnzimmer/l2_dynamic/furniture_main__grid2x2__xl_NEW.jpg` — **Key-Farbmigration #FF00FE**
-- `game_assets/scenes/wohnzimmer/l2_dynamic/home_swap_props__grid4x3__xs_NEW.jpg` — **Key-Farbmigration #FF00FE**
-- `game_assets/scenes/wohnzimmer/l2_dynamic/houseplants_set__grid3x2__m_NEW.jpg` — **Key-Farbmigration #FF00FE**
-- `game_assets/scenes/wohnzimmer/l2_dynamic/robot_humidifier_zombie__loop5x3__m_NEW.jpg` — **Key-Farbmigration #FF00FE**
-- `game_assets/scenes/wohnzimmer/l2_dynamic/room_props_m__grid4x4__m_NEW.jpg` — **Key-Farbmigration #FF00FE**
-- `game_assets/scenes/wohnzimmer/l2_dynamic/tech_clock_props__grid4x3__xs_NEW.jpg` — **Key-Farbmigration #FF00FE**
-- `game_assets/scenes/wohnzimmer/l2_dynamic/tv_boot_langdumm__loop4x3__m_NEW.jpg` — **Key-Farbmigration #FF00FE**
-- `game_assets/scenes/wohnzimmer/l2_dynamic/tv_content_loops__loop4x3__m_NEW.jpg` — **Key-Farbmigration #FF00FE**
-- `game_assets/scenes/wohnzimmer/l2_dynamic/tv_content_loops_b__loop4x3__m_NEW.jpg` — **Key-Farbmigration #FF00FE**
-- `game_assets/scenes/wohnzimmer/l2_dynamic/tv_content_loops_c__loop4x3__m_NEW.jpg` — **Key-Farbmigration #FF00FE**
-- `game_assets/scenes/wohnzimmer/l2_dynamic/tv_content_loops_d__loop4x3__m_NEW.jpg` — **Key-Farbmigration #FF00FE**
-- `game_assets/scenes/wohnzimmer/l2_dynamic/tv_fireplace_caribbean__loop4x3__m_NEW.jpg` — **Key-Farbmigration #FF00FE**
-- `game_assets/scenes/wohnzimmer/l2_dynamic/tv_motorized__grid2x1__l_NEW.jpg` — **Key-Farbmigration #FF00FE**
-- `game_assets/scenes/wohnzimmer/l2_dynamic/tv_news_weather__loop4x3__m_NEW.jpg` — **Key-Farbmigration #FF00FE**
-- `game_assets/scenes/wohnzimmer/l2_dynamic/tv_ring_jumpscare__loop4x3__m_NEW.jpg` — **Key-Farbmigration #FF00FE**
-- `game_assets/scenes/wohnzimmer/l4_fx_light/ambient_lila_blau_pink__full__raw_NEW.jpg` — Ledger-Erstbaseline
-- `game_assets/scenes/wohnzimmer/l4_fx_light/lights_room_on__full__raw_NEW.jpg` — Ledger-Erstbaseline
-- `game_assets/scenes/wohnzimmer/l4_fx_light/sunbeams_day__full__raw_NEW.jpg` — Ledger-Erstbaseline
-- `game_assets/scenes/wohnzimmer/l4_fx_light/sunbeams_golden_hour__full__raw_NEW.jpg` — Ledger-Erstbaseline
-- `game_assets/scenes/wohnzimmer/l4_fx_light/tv_and_window_glow__full__raw_NEW.jpg` — Ledger-Erstbaseline
+- `game_assets/scenes/S01_growshop/l1_base/cleanplate__full__raw_NEW.jpg` — Ledger-Erstbaseline
+- `game_assets/scenes/S01_growshop/l2_dynamic/animated_props__loop4x4__s_NEW.jpg` — **Key-Farbmigration #FF00FE**
+- `game_assets/scenes/S01_growshop/l2_dynamic/customer_hoodie_browse__loop4x1__l_NEW.jpg` — **Key-Farbmigration #FF00FE**
+- `game_assets/scenes/S01_growshop/l2_dynamic/customer_tote_browse__loop4x1__l_NEW.jpg` — **Key-Farbmigration #FF00FE**
+- `game_assets/scenes/S01_growshop/l2_dynamic/growshop_counter_props__grid4x3__s_NEW.jpg` — Ledger-Erstbaseline
+- `game_assets/scenes/S01_growshop/l2_dynamic/growshop_drinks__grid5x4__xs_NEW.jpg` — Ledger-Erstbaseline
+- `game_assets/scenes/S01_growshop/l2_dynamic/growshop_equipment_action_loops__loop4x3__s_NEW.jpg` — **Key-Farbmigration #FF00FE**
+- `game_assets/scenes/S01_growshop/l2_dynamic/growshop_equipment_catalog__grid3x3__s_NEW.jpg` — Ledger-Erstbaseline
+- `game_assets/scenes/S01_growshop/l2_dynamic/growshop_equipment_catalog__grid4x4__s_NEW.jpg` — Ledger-Erstbaseline
+- `game_assets/scenes/S01_growshop/l2_dynamic/growshop_equipment_props__grid4x4__s_NEW.jpg` — Ledger-Erstbaseline
+- `game_assets/scenes/S01_growshop/l2_dynamic/growshop_knowledge_posters__grid4x3__m_NEW.jpg` — Ledger-Erstbaseline
+- `game_assets/scenes/S01_growshop/l2_dynamic/growshop_small_props__grid5x4__s_NEW.jpg` — Ledger-Erstbaseline
+- `game_assets/scenes/S01_growshop/l2_dynamic/growshop_supply_props__grid3x2__m_NEW.jpg` — Ledger-Erstbaseline
+- `game_assets/scenes/S01_growshop/l2_dynamic/shop_cat_action_variants__grid4x4__s_NEW.jpg` — Ledger-Erstbaseline
+- `game_assets/scenes/S01_growshop/l2_dynamic/shop_cat_poses__grid4x3__s_NEW.jpg` — Ledger-Erstbaseline
+- `game_assets/scenes/S01_growshop/l2_dynamic/shop_cat_sleep_variants__grid4x4__s_NEW.jpg` — Ledger-Erstbaseline
+- `game_assets/scenes/S01_growshop/l2_dynamic/shop_customers_interactions__grid3x1__l_NEW.jpg` — Ledger-Erstbaseline
+- `game_assets/scenes/S01_growshop/l2_dynamic/shop_customers_variants__grid3x1__l_NEW.jpg` — Ledger-Erstbaseline
+- `game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_clipboard__loop4x1__l_NEW.jpg` — **Key-Farbmigration #FF00FE**
+- `game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_gesture_variants__grid3x1__l_NEW.jpg` — Ledger-Erstbaseline
+- `game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_idle__loop4x1__l_NEW.jpg` — **Key-Farbmigration #FF00FE**
+- `game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_pose_variants__grid3x1__l_NEW.jpg` — Ledger-Erstbaseline
+- `game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_talk__loop4x1__l_NEW.jpg` — **Key-Farbmigration #FF00FE**
+- `game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_explain__loop4x2__l_NEW.jpg` — **Key-Farbmigration #FF00FE**
+- `game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_idle__loop4x2__l_NEW.jpg` — **Key-Farbmigration #FF00FE**
+- `game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_react__loop4x2__l_NEW.jpg` — **Key-Farbmigration #FF00FE**
+- `game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_talk__loop4x2__l_NEW.jpg` — **Key-Farbmigration #FF00FE**
+- `game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_wave__loop4x1__l_NEW.jpg` — **Key-Farbmigration #FF00FE**
+- `game_assets/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW.jpg` — **Key-Farbmigration #FF00FE**
+- `game_assets/scenes/S01_growshop/l4_fx_light/lights_ceiling_disco_a__full__raw_NEW.jpg` — Ledger-Erstbaseline
+- `game_assets/scenes/S01_growshop/l4_fx_light/lights_ceiling_disco_b__full__raw_NEW.jpg` — Ledger-Erstbaseline
+- `game_assets/scenes/S01_growshop/l4_fx_light/lights_ceiling_white__full__raw_NEW.jpg` — Ledger-Erstbaseline
+- `game_assets/scenes/S01_growshop/l4_fx_light/tent_magenta_flare_a__full__raw_NEW.jpg` — Ledger-Erstbaseline
+- `game_assets/scenes/S01_growshop/l4_fx_light/tent_magenta_flare_b__full__raw_NEW.jpg` — Ledger-Erstbaseline
+- `game_assets/scenes/S01_growshop/l4_fx_light/tent_magenta_glow__full__raw_NEW.jpg` — Ledger-Erstbaseline
+- `game_assets/scenes/S01_growshop/l4_fx_light/window_rain_streaks__full__raw_NEW.jpg` — Ledger-Erstbaseline
+- `game_assets/scenes/S01_growshop/l4_fx_light/window_rain_streaks_b__full__raw_NEW.jpg` — Ledger-Erstbaseline
+- `game_assets/scenes/S01_growshop/l4_fx_light/window_rain_streaks_c__full__raw_NEW.jpg` — Ledger-Erstbaseline
+- `game_assets/scenes/S01_growshop/l4_fx_light/window_snow_a__full__raw_NEW.jpg` — Ledger-Erstbaseline
+- `game_assets/scenes/S01_growshop/l4_fx_light/window_snow_b__full__raw_NEW.jpg` — Ledger-Erstbaseline
+- `game_assets/scenes/S01_growshop/l4_fx_light/window_sunbeams__full__raw_NEW.jpg` — Ledger-Erstbaseline
+- `game_assets/scenes/S01_growshop/l4_fx_light/window_sunbeams_b__full__raw_NEW.jpg` — Ledger-Erstbaseline
+- `game_assets/scenes/S01_growshop/l4_fx_light/window_sunbeams_c__full__raw_NEW.jpg` — Ledger-Erstbaseline
+- `game_assets/scenes/S06_stadtstrasse_01/l1_base/S06_stadtstrasse_01__full__raw_NEW.jpg` — Ledger-Erstbaseline
+- `game_assets/scenes/S06_stadtstrasse_01/l1_base/S06_stadtstrasse_01_abend__full__raw_NEW.jpg` — Ledger-Erstbaseline
+- `game_assets/scenes/S06_stadtstrasse_01/l1_base/S06_stadtstrasse_01_nacht__full__raw_NEW.jpg` — Ledger-Erstbaseline
+- `game_assets/scenes/S06_stadtstrasse_01/l1_base/S06_stadtstrasse_01_regen__full__raw_NEW.jpg` — Ledger-Erstbaseline
+- `game_assets/scenes/S03_wohnzimmer/l0_behind/window_view_day__full__raw_NEW.jpg` — Ledger-Erstbaseline
+- `game_assets/scenes/S03_wohnzimmer/l0_behind/window_view_night__full__raw_NEW.jpg` — Ledger-Erstbaseline
+- `game_assets/scenes/S03_wohnzimmer/l1_base/cleanplate__full__raw_NEW.jpg` — Ledger-Erstbaseline
+- `game_assets/scenes/S03_wohnzimmer/l1_base/opposite_view__full__raw_NEW.jpg` — Ledger-Erstbaseline
+- `game_assets/scenes/S03_wohnzimmer/l2_dynamic/ai_robot_actions_a__loop5x2__l_NEW.jpg` — **Key-Farbmigration #FF00FE**
+- `game_assets/scenes/S03_wohnzimmer/l2_dynamic/ai_robot_actions_b__loop5x2__l_NEW.jpg` — **Key-Farbmigration #FF00FE**
+- `game_assets/scenes/S03_wohnzimmer/l2_dynamic/anim_curtains_tea__loop4x2__s_NEW.jpg` — **Key-Farbmigration #FF00FE**
+- `game_assets/scenes/S03_wohnzimmer/l2_dynamic/anim_fan_ceiling__loop4x2__m_NEW.jpg` — **Key-Farbmigration #FF00FE**
+- `game_assets/scenes/S03_wohnzimmer/l2_dynamic/anim_plant_clock__loop4x2__s_NEW.jpg` — **Key-Farbmigration #FF00FE**
+- `game_assets/scenes/S03_wohnzimmer/l2_dynamic/anim_window_street__loop4x2__m_NEW.jpg` — **Key-Farbmigration #FF00FE**
+- `game_assets/scenes/S03_wohnzimmer/l2_dynamic/battery_phone_notif__loop5x4__xs_NEW.jpg` — **Key-Farbmigration #FF00FE**
+- `game_assets/scenes/S03_wohnzimmer/l2_dynamic/decor_posters_s__grid3x2__s_NEW.jpg` — **Key-Farbmigration #FF00FE**
+- `game_assets/scenes/S03_wohnzimmer/l2_dynamic/designer_ceiling_lamps__grid2x2__m_NEW.jpg` — **Key-Farbmigration #FF00FE**
+- `game_assets/scenes/S03_wohnzimmer/l2_dynamic/designer_ceiling_lamps_colors__grid2x2__m_NEW.jpg` — **Key-Farbmigration #FF00FE**
+- `game_assets/scenes/S03_wohnzimmer/l2_dynamic/designer_floor_lamps__grid6x2__l_NEW.jpg` — **Key-Farbmigration #FF00FE**
+- `game_assets/scenes/S03_wohnzimmer/l2_dynamic/furniture_main__grid2x2__xl_NEW.jpg` — **Key-Farbmigration #FF00FE**
+- `game_assets/scenes/S03_wohnzimmer/l2_dynamic/home_swap_props__grid4x3__xs_NEW.jpg` — **Key-Farbmigration #FF00FE**
+- `game_assets/scenes/S03_wohnzimmer/l2_dynamic/houseplants_set__grid3x2__m_NEW.jpg` — **Key-Farbmigration #FF00FE**
+- `game_assets/scenes/S03_wohnzimmer/l2_dynamic/robot_humidifier_zombie__loop5x3__m_NEW.jpg` — **Key-Farbmigration #FF00FE**
+- `game_assets/scenes/S03_wohnzimmer/l2_dynamic/room_props_m__grid4x4__m_NEW.jpg` — **Key-Farbmigration #FF00FE**
+- `game_assets/scenes/S03_wohnzimmer/l2_dynamic/tech_clock_props__grid4x3__xs_NEW.jpg` — **Key-Farbmigration #FF00FE**
+- `game_assets/scenes/S03_wohnzimmer/l2_dynamic/tv_boot_langdumm__loop4x3__m_NEW.jpg` — **Key-Farbmigration #FF00FE**
+- `game_assets/scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops__loop4x3__m_NEW.jpg` — **Key-Farbmigration #FF00FE**
+- `game_assets/scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_b__loop4x3__m_NEW.jpg` — **Key-Farbmigration #FF00FE**
+- `game_assets/scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_c__loop4x3__m_NEW.jpg` — **Key-Farbmigration #FF00FE**
+- `game_assets/scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_d__loop4x3__m_NEW.jpg` — **Key-Farbmigration #FF00FE**
+- `game_assets/scenes/S03_wohnzimmer/l2_dynamic/tv_fireplace_caribbean__loop4x3__m_NEW.jpg` — **Key-Farbmigration #FF00FE**
+- `game_assets/scenes/S03_wohnzimmer/l2_dynamic/tv_motorized__grid2x1__l_NEW.jpg` — **Key-Farbmigration #FF00FE**
+- `game_assets/scenes/S03_wohnzimmer/l2_dynamic/tv_news_weather__loop4x3__m_NEW.jpg` — **Key-Farbmigration #FF00FE**
+- `game_assets/scenes/S03_wohnzimmer/l2_dynamic/tv_ring_jumpscare__loop4x3__m_NEW.jpg` — **Key-Farbmigration #FF00FE**
+- `game_assets/scenes/S03_wohnzimmer/l4_fx_light/ambient_lila_blau_pink__full__raw_NEW.jpg` — Ledger-Erstbaseline
+- `game_assets/scenes/S03_wohnzimmer/l4_fx_light/lights_room_on__full__raw_NEW.jpg` — Ledger-Erstbaseline
+- `game_assets/scenes/S03_wohnzimmer/l4_fx_light/sunbeams_day__full__raw_NEW.jpg` — Ledger-Erstbaseline
+- `game_assets/scenes/S03_wohnzimmer/l4_fx_light/sunbeams_golden_hour__full__raw_NEW.jpg` — Ledger-Erstbaseline
+- `game_assets/scenes/S03_wohnzimmer/l4_fx_light/tv_and_window_glow__full__raw_NEW.jpg` — Ledger-Erstbaseline
 - `game_assets/sprites/equipment/grow_tent__grid2x1__xl_NEW.jpg` — Ledger-Erstbaseline
 
 **Gesamt: 91 Bildquellen; davon 39 mit Key-Farbmigration und 52 Ledger-Erstbaseline.**

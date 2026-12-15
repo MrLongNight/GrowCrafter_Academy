@@ -9,9 +9,21 @@ on:
   workflow_dispatch:
     inputs:
       scene_id:
-        description: "Exact scene ID (for example: stadt_strasse_02)"
+        description: "Registered scene ID"
         required: true
-        type: string
+        type: choice
+        options:
+          - S01_growshop
+          - S02_seedshop
+          - S03_wohnzimmer
+          - S04_schlafzimmer
+          - S05_schlafzimmer_growzelt
+          - S06_stadtstrasse_01
+          - S07_stadtstrasse_02
+          - S08_balkon
+          - S09_stadtpark
+          - S10_job_lager
+          - S11_entsorgung
       force_reprocess:
         description: "Re-render this scene's declared sources even when current"
         required: false
@@ -27,7 +39,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: growcrafter-scene-image-${{ inputs.scene_id || 'growshop' }}
+  group: growcrafter-scene-image-${{ inputs.scene_id || 'S01_growshop' }}
   cancel-in-progress: false
 
 jobs:
@@ -44,6 +56,7 @@ jobs:
       - name: Install image dependencies
         run: python -m pip install --disable-pip-version-check -r tool/assets/requirements.txt
       - name: Resolve scene ID for this run
+        id: resolve_scene_id
         env:
           INPUT_SCENE_ID: ${{ inputs.scene_id }}
         run: |
@@ -53,12 +66,14 @@ jobs:
           else
             scene_id="$INPUT_SCENE_ID"
           fi
-          scene_id="${scene_id,,}"
-          if [[ ! "$scene_id" =~ ^[a-z0-9][a-z0-9_-]*$ ]]; then
+          if [[ ! "$scene_id" =~ ^[A-Za-z0-9][A-Za-z0-9_-]*$ ]]; then
             echo "::error::Invalid scene ID: $scene_id"
             exit 1
           fi
           echo "SCENE_ID=$scene_id" >> "$GITHUB_ENV"
+          echo "scene_id=$scene_id" >> "$GITHUB_OUTPUT"
+      - name: Validate scene ID against the fixed scene registry
+        run: python tool/assets/scene_registry.py "$SCENE_ID"
       - name: Run scene action unit tests
         working-directory: tool/assets
         run: python -m unittest -v test_scene_action
@@ -75,10 +90,9 @@ jobs:
             --folder-id "1LCEfE12TT5wLepw6aqlqmcrJuBkD3yPb" \
             --root game_assets \
             --workdir build/drive-transfer \
-            --qa-dir build/asset-qa
+            --qa-dir build/asset-qa \\
+            --scene-id "$SCENE_ID"
       - name: Import only the requested scene document pair from Drive
-        env:
-          SCENE_ID: ${{ env.SCENE_ID }}
         run: |
           set -euo pipefail
           scene_id="$SCENE_ID"
@@ -88,8 +102,6 @@ jobs:
             --scene-id "$scene_id" \
             --report build/import_report.json
       - name: Resolve exact scene document pair and manifest assets
-        env:
-          SCENE_ID: ${{ env.SCENE_ID }}
         run: |
           set -euo pipefail
           scene_id="$SCENE_ID"
@@ -169,13 +181,14 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: scene-${{ env.SCENE_ID }}-qa-${{ github.run_number }}
+          name: scene-${{ steps.resolve_scene_id.outputs.scene_id }}-qa-${{ github.run_number }}
           path: |
             build/scene_selection.json
             build/plan.json
             build/import_report.json
-            build/drive-transfer/
+            build/drive-transfer/**/${{ steps.resolve_scene_id.outputs.scene_id }}_manifest.json
+            build/drive-transfer/**/${{ steps.resolve_scene_id.outputs.scene_id }}_summary.md
             build/asset-qa/
-            game_assets/scenes/${{ env.SCENE_ID }}/
+            game_assets/scenes/${{ steps.resolve_scene_id.outputs.scene_id }}/
           if-no-files-found: warn
           retention-days: 14

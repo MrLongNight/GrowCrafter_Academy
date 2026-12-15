@@ -44,6 +44,7 @@ class DriveImportTests(unittest.TestCase):
         self.assertEqual(count, 2)
         self.assertEqual(downloader.call_args.kwargs["use_cookies"], False)
         self.assertEqual(downloader.call_args.kwargs["retries"], 3)
+        self.assertTrue(downloader.call_args.kwargs["remaining_ok"])
 
     def test_hash_match_precedes_same_filename_fallback(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -52,12 +53,12 @@ class DriveImportTests(unittest.TestCase):
             import hashlib
             digest = hashlib.sha256(b"second-version").hexdigest()
             mapping = {
-                "same.png": "game_assets/scenes/growshop/old__full__raw_NEW.png",
-                f"sha256:{digest}": "game_assets/scenes/wohnzimmer/new__full__raw_NEW.png",
+                "same.png": "game_assets/scenes/S01_growshop/old__full__raw_NEW.png",
+                f"sha256:{digest}": "game_assets/scenes/S03_wohnzimmer/new__full__raw_NEW.png",
             }
             self.assertEqual(
                 resolve_transfer_target(mapping, source),
-                "game_assets/scenes/wohnzimmer/new__full__raw_NEW.png",
+                "game_assets/scenes/S03_wohnzimmer/new__full__raw_NEW.png",
             )
 
     def test_recursive_listing_preserves_nested_relative_paths_and_paginates(self):
@@ -102,6 +103,71 @@ class DriveImportTests(unittest.TestCase):
             self.assertFalse(_write_download_file(target, b"first"))
             with self.assertRaisesRegex(ValueError, "collision"):
                 _write_download_file(target, b"different")
+
+
+    def test_scene_scoped_sync_imports_only_selected_scene_assets_and_documents(self):
+        import json
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            root = base / "game_assets"
+            root.mkdir()
+            work = base / "drive-transfer"
+            qa = base / "qa"
+
+            def fake_download(folder_id, dest):
+                dest.mkdir(parents=True, exist_ok=True)
+                manifest = {
+                    "items": [
+                        {"source_filename": "street.png", "repo_target_path": "game_assets/scenes/S07_stadtstrasse_02/l1_base/street__full__raw_NEW.png"},
+                        {"source_filename": "room.png", "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l1_base/room__full__raw_NEW.png"},
+                    ]
+                }
+                (dest / "S07_stadtstrasse_02_manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+                (dest / "S07_stadtstrasse_02_summary.md").write_text("# Street", encoding="utf-8")
+                (dest / "S03_wohnzimmer_manifest.json").write_text("{}", encoding="utf-8")
+                (dest / "street.png").write_bytes(b"street")
+                (dest / "room.png").write_bytes(b"room")
+                return 5
+
+            with patch("sync_drive_transfer._download", side_effect=fake_download):
+                result = __import__("sync_drive_transfer").sync_transfer(
+                    root=root, workdir=work, qa_dir=qa, scene_id="S07_stadtstrasse_02",
+                    timestamp="20261215T000000Z",
+                )
+
+            selected = root / "scenes/S07_stadtstrasse_02/l1_base/street__full__raw_NEW.png"
+            unrelated = root / "scenes/S03_wohnzimmer/l1_base/room__full__raw_NEW.png"
+            self.assertTrue(selected.is_file())
+            self.assertFalse(unrelated.exists())
+            transfer_logs = root / "_transfer_logs/20261215T000000Z_drive-transfer"
+            self.assertTrue((transfer_logs / "S07_stadtstrasse_02_manifest.json").is_file())
+            self.assertTrue((transfer_logs / "S07_stadtstrasse_02_summary.md").is_file())
+            self.assertFalse((transfer_logs / "S03_wohnzimmer_manifest.json").exists())
+            self.assertEqual(result["copied"], 3)
+
+
+    def test_zero_download_fails_closed_before_importing_partial_files(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            root = base / "game_assets"
+            existing = root / "scenes/S07_stadtstrasse_02/l1_base/street__full__raw_NEW.png"
+            existing.parent.mkdir(parents=True)
+            existing.write_bytes(b"known-good")
+            work = base / "drive-transfer"
+
+            def partial_download(folder_id, dest):
+                dest.mkdir(parents=True, exist_ok=True)
+                (dest / "partial.png").write_bytes(b"partial-transfer")
+                return 0
+
+            with patch("sync_drive_transfer._download", side_effect=partial_download):
+                with self.assertRaisesRegex(RuntimeError, "downloaded no files"):
+                    __import__("sync_drive_transfer").sync_transfer(
+                        root=root, workdir=work, scene_id="S07_stadtstrasse_02"
+                    )
+
+            self.assertEqual(existing.read_bytes(), b"known-good")
+            self.assertFalse((root / "_inbox_unmapped/partial.png").exists())
 
 
 if __name__ == "__main__":

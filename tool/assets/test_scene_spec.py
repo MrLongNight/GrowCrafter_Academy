@@ -9,10 +9,10 @@ class MarkdownDirectiveParserTests(unittest.TestCase):
         guide = "\n".join([
             "# Scene", "",
             fence + "growcrafter-directives",
-            '{"scene":"growshop","directives":[{"asset":"fan","sequences":[{"row":1,"fps":6,"playback":"loop"}]}]}',
+            '{"scene":"S01_growshop","directives":[{"asset":"fan","sequences":[{"row":1,"fps":6,"playback":"loop"}]}]}',
             fence, ""
         ])
-        result = parse_markdown_directives(guide, "growshop")
+        result = parse_markdown_directives(guide, "S01_growshop")
         self.assertFalse(result["errors"])
         self.assertEqual(result["directives"][0]["asset"], "fan")
         self.assertGreater(result["directives"][0]["source_line"], 1)
@@ -20,8 +20,8 @@ class MarkdownDirectiveParserTests(unittest.TestCase):
     def test_invalid_json_reports_markdown_line_number(self):
         fence = chr(96) * 3
         guide = "\n".join(["# Scene", "", fence + "growcrafter-directives",
-                            '{"scene":"growshop", "directives": [', fence, ""])
-        result = parse_markdown_directives(guide, "growshop")
+                            '{"scene":"S01_growshop", "directives": [', fence, ""])
+        result = parse_markdown_directives(guide, "S01_growshop")
         self.assertTrue(result["errors"])
         self.assertIn("line", result["errors"][0].lower())
         self.assertIn("4", result["errors"][0])
@@ -31,7 +31,7 @@ class SceneSpecResolutionTests(unittest.TestCase):
     def _manifest(self, **overrides):
         asset = {
             "id": "fan",
-            "repo_path": "game_assets/scenes/wohnzimmer/l2_dynamic/fan__loop4x2__m_NEW.png",
+            "repo_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/fan__loop4x2__m_NEW.png",
             "mode": "loop4x2",
             "columns": 4,
             "rows": 2,
@@ -40,12 +40,12 @@ class SceneSpecResolutionTests(unittest.TestCase):
             "background": None,
         }
         asset.update(overrides)
-        return {"scene": "wohnzimmer", "assets": [asset]}
+        return {"scene": "S03_wohnzimmer", "assets": [asset]}
 
     def _guide(self, directive):
         fence = chr(96) * 3
         return "\n".join([fence + "growcrafter-directives",
-                           '{"scene":"wohnzimmer","directives":[' + directive + "]}",
+                           '{"scene":"S03_wohnzimmer","directives":[' + directive + "]}",
                            fence, ""])
 
     def test_rows_without_layout_is_an_import_error(self):
@@ -60,7 +60,7 @@ class SceneSpecResolutionTests(unittest.TestCase):
         self.assertTrue(any("sequences" in error.lower() and "2" in error for error in result["errors"]))
 
     def test_row_group_records_derive_frames_per_sequence_without_losing_frame_count(self):
-        manifest = self._manifest(layout="row_groups")
+        manifest = self._manifest(layout="row_groups", cells_or_frames={})
         result = compile_scene_spec(manifest, self._guide(
             '{"asset":"fan","sequences":[{"id":"ceiling_fan","row":1,"fps":6},'
             '{"id":"table_fan","row":2,"fps":5}]}'
@@ -252,11 +252,11 @@ class SceneSpecResolutionTests(unittest.TestCase):
         manifest = self._manifest()
         mapping = {"items": [
             {
-                "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/fan__loop4x2__m_NEW.png",
+                "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/fan__loop4x2__m_NEW.png",
                 "sequence_layout": "row_groups",
             },
             {
-                "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/fan__loop4x2__m_NEW.jpg",
+                "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/fan__loop4x2__m_NEW.jpg",
                 "sequence_layout": "single_sequence",
             },
         ]}
@@ -277,7 +277,7 @@ class SceneSpecResolutionTests(unittest.TestCase):
     def test_legacy_mapping_layout_matches_manifest_target_with_transport_extension_difference(self):
         manifest = self._manifest()
         mapping = {"items": [{
-            "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/fan__loop4x2__m_NEW.jpg",
+            "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/fan__loop4x2__m_NEW.jpg",
             "sequence_layout": "row_groups"
         }]}
         result = compile_scene_spec(manifest, "# Guide", mapping=mapping)

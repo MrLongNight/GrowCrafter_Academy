@@ -8,13 +8,13 @@ import re
 from pathlib import Path, PurePosixPath
 from typing import Any
 
+from scene_registry import validate_scene_id
+
 IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp"}
 
 
 def _scene_id(value: Any) -> str:
-    if not isinstance(value, str) or not re.fullmatch(r"[a-z0-9][a-z0-9_-]*", value):
-        raise ValueError(f"Invalid scene_id {value!r}; use the exact lowercase scene identifier.")
-    return value
+    return validate_scene_id(value)
 
 
 def _one_file(directory: Path, filename: str) -> Path:
