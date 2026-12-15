@@ -126,7 +126,8 @@ abstract final class EquipmentActions {
     }
     final fan = state.room.equipment.items[equipmentId];
     if (fan == null ||
-        (fan.type != 'exhaustFan' && fan.type != 'circulationFan')) {
+        (!_matchesEquipmentType(fan.type, 'exhaustFan') &&
+            !_matchesEquipmentType(fan.type, 'circulationFan'))) {
       return ActionSupport.rejected(state, ActionFailure.equipmentMissing);
     }
     final updated = EquipmentItemState(
@@ -156,7 +157,16 @@ abstract final class EquipmentActions {
 
 EquipmentItemState? _findEquipment(GameState state, String type) {
   for (final item in state.room.equipment.items.values) {
-    if (item.type == type) return item;
+    if (_matchesEquipmentType(item.type, type)) return item;
   }
   return null;
+}
+
+bool _matchesEquipmentType(String actual, String expected) {
+  const aliases = <String, Set<String>>{
+    'ledLamp': {'ledLamp', 'led_lamp'},
+    'exhaustFan': {'exhaustFan', 'exhaust_fan'},
+    'circulationFan': {'circulationFan', 'circulation_fan'},
+  };
+  return (aliases[expected] ?? {expected}).contains(actual);
 }
