@@ -138,9 +138,11 @@ final class GameSettings {
     'language': language,
     'examsEnabled': examsEnabled,
     'reminderIntervalHours': reminderIntervalHours,
-    'ageConfirmedAtUtc': ageConfirmedAtUtc?.toUtc().toIso8601String(),
-    'legalNoticeAcceptedAtUtc':
-        legalNoticeAcceptedAtUtc?.toUtc().toIso8601String(),
+    if (ageConfirmedAtUtc != null)
+      'ageConfirmedAtUtc': ageConfirmedAtUtc!.toUtc().toIso8601String(),
+    if (legalNoticeAcceptedAtUtc != null)
+      'legalNoticeAcceptedAtUtc':
+          legalNoticeAcceptedAtUtc!.toUtc().toIso8601String(),
   };
 }
 
