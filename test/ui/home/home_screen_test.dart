@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/main.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 void main() {
   testWidgets(
@@ -72,7 +72,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.byTooltip('Grow-Raum'), findsOneWidget);
+    expect(find.byKey(const Key('home-open-grow-room')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }
