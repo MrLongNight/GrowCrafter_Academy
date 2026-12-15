@@ -715,7 +715,11 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
     final samples = growJournal?.samples ?? const <JournalSample>[];
     final actions =
         game.journal
-            .where((entry) => entry is Map<String, Object?> && entry['actionType'] is String)
+            .where(
+              (entry) =>
+                  entry is Map<String, Object?> &&
+                  entry['actionType'] is String,
+            )
             .cast<Map<String, Object?>>()
             .toList()
           ..sort((left, right) {
@@ -822,7 +826,8 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
 
   GrowJournal? _readGrowJournal(GameState game) {
     for (final entry in game.journal) {
-      if (entry is Map<String, Object?> && entry['recordType'] == 'growJournal') {
+      if (entry is Map<String, Object?> &&
+          entry['recordType'] == 'growJournal') {
         try {
           return GrowJournal.fromJson(entry);
         } on Object {

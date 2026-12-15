@@ -80,7 +80,6 @@ void main() {
     );
   });
 
-
   test('records and persists two environmental journal samples per day', () {
     final initial = GameState.initial(
       nowUtc: DateTime.utc(2026, 12, 9),
@@ -93,9 +92,7 @@ void main() {
     );
     final rawJournal = result.state.journal.single! as Map<String, Object?>;
     expect(rawJournal['recordType'], 'growJournal');
-    final journal = GrowJournal.fromJson(
-      rawJournal,
-    );
+    final journal = GrowJournal.fromJson(rawJournal);
 
     expect(journal.samples, hasLength(2));
     expect(
@@ -103,11 +100,8 @@ void main() {
       greaterThanOrEqualTo(const Duration(hours: 12).inSeconds),
     );
     final restored = GameState.fromJson(result.state.toJson());
-    final restoredRecord = restored.journal.single! as Map;
-    expect(
-      GrowJournal.fromJson(restoredRecord).samples,
-      hasLength(2),
-    );
+    final restoredRecord = restored.journal.single! as Map<String, Object?>;
+    expect(GrowJournal.fromJson(restoredRecord).samples, hasLength(2));
   });
 
   test('rejects negative elapsed simulation time', () {

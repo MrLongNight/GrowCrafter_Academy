@@ -216,7 +216,8 @@ final class SimulationEngine {
   }) {
     final journal = List<Object?>.from(existingJournal);
     final index = journal.indexWhere(
-      (entry) => entry is Map<String, Object?> && entry['recordType'] == 'growJournal',
+      (entry) =>
+          entry is Map<String, Object?> && entry['recordType'] == 'growJournal',
     );
     GrowJournal growJournal;
     if (index >= 0) {
