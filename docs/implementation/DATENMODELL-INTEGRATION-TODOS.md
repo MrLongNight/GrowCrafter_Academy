@@ -15,8 +15,10 @@
 ## Offene Implementierungs-To-dos
 
 ### DMI-01 – Datenmodell-Abgleich und Adapter
-- [ ] Bestehende Laufzeitmodelle in `lib/core/economy/shop_catalog.dart`, `lib/core/courses/` und den zugehörigen Repositories gegen die neuen JSON-Schemas abgleichen.
-- [ ] Versionierte Parser/Adapter für `schema_version`, `brands`, `products`, `breeders`, `tracks`, `stages`, `units` und `special_seminars` implementieren.
+- [x] Ist-Zustand und Ziel-Mapping dokumentiert: [Datenmodell-Mapping](DATENMODELL-MAPPING.md).
+- [ ] Architekturentscheidungen DMI-ADR-01 bis DMI-ADR-06 klären, bevor Unlock-/Save-/Kaufverhalten verändert wird.
+- [x] Bestehende Laufzeitmodelle, Parser, Loader, Unlock- und Testpfade inventarisiert; siehe `DATENMODELL-MAPPING.md`.
+- [ ] Read-only Parser/Adapter für `schema_version`, `brands`, `products`, `breeders`, `tracks`, `stages`, `units` und `special_seminars` implementieren.
 - [ ] Schema-Mapping dokumentieren; keine Felder stillschweigend verwerfen.
 - [ ] Bestehendes MVP-Schema `assets/data/catalog.json` und `course_unlock_map.json` nicht überschreiben. Migration erst nach vollständiger Abdeckungs- und Rückwärtskompatibilitätsprüfung.
 
