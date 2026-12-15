@@ -450,5 +450,32 @@
         "type": "String"
       }
     }
+  },
+  "harvest_screen_disposal_harvest_amount": "Ernte {number} · {grams} g",
+  "@harvest_screen_disposal_harvest_amount": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
+  "harvest_screen_component_score": "{score} %",
+  "@harvest_screen_component_score": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "harvest_screen_recommendation_item": "• {recommendation}",
+  "@harvest_screen_recommendation_item": {
+    "placeholders": {
+      "recommendation": {
+        "type": "String"
+      }
+    }
   }
 }

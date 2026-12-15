@@ -327,21 +327,23 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
                     maximumResidencePossessionGrams.toStringAsFixed(0),
                   ),
                 ),
-                for (final harvest in harvests) ...[
+                for (var index = 0; index < harvests.length; index++) ...[
                   const SizedBox(height: 12),
-                  // l10n-ignore: plant name and weight are dynamic game data.
                   Text(
-                    '${harvest.strainId} · '
-                    '${(selections[harvest.id] ?? 0).toStringAsFixed(1)} g',
+                    localizations.harvest_screen_disposal_harvest_amount(
+                      (index + 1).toString(),
+                      (selections[harvests[index].id] ?? 0).toStringAsFixed(1),
+                    ),
                   ),
                   Slider(
-                    value: (selections[harvest.id] ?? 0)
-                        .clamp(0, harvest.dryWeightGrams)
+                    value: (selections[harvests[index].id] ?? 0)
+                        .clamp(0, harvests[index].dryWeightGrams)
                         .toDouble(),
                     min: 0,
-                    max: harvest.dryWeightGrams,
-                    onChanged: (value) =>
-                        setDialogState(() => selections[harvest.id] = value),
+                    max: harvests[index].dryWeightGrams,
+                    onChanged: (value) => setDialogState(
+                      () => selections[harvests[index].id] = value,
+                    ),
                   ),
                 ],
               ],
@@ -939,9 +941,10 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
                 ),
                 SizedBox(
                   width: 52,
-                  // l10n-ignore: percentage is a numeric measurement, not UI copy.
                   child: Text(
-                    '${(component.value * 100).round()} %',
+                    localizations.harvest_screen_component_score(
+                      (component.value * 100).round().toString(),
+                    ),
                     textAlign: TextAlign.end,
                   ),
                 ),
@@ -952,8 +955,11 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
           const SizedBox(height: 8),
           Text(localizations.harvest_screen_recommendations),
           for (final item in report.recommendations)
-            // l10n-ignore: bullet marker prefixes a localized recommendation label.
-            Text('• ${_recommendationLabel(item.contentId, localizations)}'),
+            Text(
+              localizations.harvest_screen_recommendation_item(
+                _recommendationLabel(item.contentId, localizations),
+              ),
+            ),
         ],
       ],
     ),
