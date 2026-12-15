@@ -152,9 +152,8 @@ final class ProductCatalogProduct {
   final Map<String, Object?> rawData;
 
   /// Product kind in Seedshop catalogues, such as seeds or clone.
-  String? get unitType => rawData['unit_type'] is String
-      ? rawData['unit_type']! as String
-      : null;
+  String? get unitType =>
+      rawData['unit_type'] is String ? rawData['unit_type']! as String : null;
 }
 
 Map<String, Map<String, Object?>> _readEntities(
