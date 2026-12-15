@@ -61,7 +61,13 @@ class DriveImportTests(unittest.TestCase):
                 local_path=str(root / "S03_wohnzimmer" / "manifest.json"),
             )
             folder_lister = Mock(return_value=[selected, unrelated])
-            file_downloader = Mock(side_effect=lambda url, output, **kwargs: output)
+            def download_file(url, output, **kwargs):
+                target = Path(output)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(b"downloaded")
+                return output
+
+            file_downloader = Mock(side_effect=download_file)
             fake_gdown = SimpleNamespace(download_folder=folder_lister, download=file_downloader)
             with patch.dict("sys.modules", {"gdown": fake_gdown}):
                 count = _gdown("public-folder-id", root, scene_id)
@@ -74,6 +80,39 @@ class DriveImportTests(unittest.TestCase):
             )
             self.assertTrue((root / scene_id).is_dir())
             self.assertFalse((root / "S03_wohnzimmer").exists())
+
+    def test_scene_scoped_gdown_rejects_partial_file_downloads(self):
+        scene_id = "S01_growshop"
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            files = [
+                SimpleNamespace(
+                    id="ok",
+                    path=f"{scene_id}/manifest.json",
+                    local_path=str(root / scene_id / "manifest.json"),
+                ),
+                SimpleNamespace(
+                    id="failed",
+                    path=f"{scene_id}/image.png",
+                    local_path=str(root / scene_id / "image.png"),
+                ),
+            ]
+
+            def download_file(url, output, **kwargs):
+                if "id=failed" in url:
+                    return None
+                target = Path(output)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(b"ok")
+                return output
+
+            fake_gdown = SimpleNamespace(
+                download_folder=Mock(return_value=files),
+                download=Mock(side_effect=download_file),
+            )
+            with patch.dict("sys.modules", {"gdown": fake_gdown}):
+                with self.assertRaisesRegex(RuntimeError, "downloaded only part"):
+                    _gdown("public-folder-id", root, scene_id)
 
     def test_hash_match_precedes_same_filename_fallback(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -211,7 +250,7 @@ class DriveImportTests(unittest.TestCase):
             self.assertFalse((transfer_logs / "S03_wohnzimmer_manifest.json").exists())
             self.assertEqual(result["copied"], 3)
 
-    def test_s01_sync_uses_its_direct_drive_folder_id(self):
+    def test_s01_sync_filters_the_shared_transfer_root_by_scene_id(self):
         import sync_drive_transfer
         with tempfile.TemporaryDirectory() as temp:
             base = Path(temp)
@@ -237,7 +276,7 @@ class DriveImportTests(unittest.TestCase):
 
             self.assertEqual(
                 calls,
-                [("1UnDVunysY_g8bfwb0vvwvbqPAL8PfQN4", None)],
+                [("main-transfer-folder", "S01_growshop")],
             )
 
 
