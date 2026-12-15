@@ -1,4 +1,3 @@
-import 'package:growcrafter_academy/core/config/diagnosis_config.dart';
 import 'package:growcrafter_academy/core/legal/cang_rules.dart';
 import 'package:material_ui/material_ui.dart';
 
