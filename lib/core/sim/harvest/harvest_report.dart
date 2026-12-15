@@ -4,8 +4,8 @@ import 'package:growcrafter_academy/core/config/harvest_config.dart';
 import 'package:growcrafter_academy/core/sim/genetics/phenotype.dart';
 import 'package:growcrafter_academy/core/sim/genetics/strain_def.dart';
 import 'package:growcrafter_academy/core/sim/harvest/harvest_calculator.dart';
-import 'package:growcrafter_academy/core/sim/harvest/quality_breakdown.dart';
 import 'package:growcrafter_academy/core/sim/harvest/harvest_process.dart';
+import 'package:growcrafter_academy/core/sim/harvest/quality_breakdown.dart';
 import 'package:growcrafter_academy/core/sim/plant_state.dart';
 
 export 'package:growcrafter_academy/core/sim/harvest/quality_breakdown.dart';
