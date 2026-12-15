@@ -48,7 +48,11 @@ void main() {
       matching: find.byType(ListTile),
     );
     expect(
-      tester.getSemantics(germanTile).getSemanticsData().flagsCollection.isSelected ==
+      tester
+              .getSemantics(germanTile)
+              .getSemanticsData()
+              .flagsCollection
+              .isSelected ==
           Tristate.isTrue,
       isTrue,
     );
