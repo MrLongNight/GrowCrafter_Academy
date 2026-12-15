@@ -12,6 +12,7 @@ from asset_selection import resolve_asset_selection
 
 EXTS = {".png", ".jpg", ".jpeg", ".webp"}
 KEY_OUTER_TOLERANCE = 64.0
+EDGE_BLEED_RADIUS = 2.0
 SIZES = {"xs": (120, 90), "s": (260, 180), "m": (420, 320), "l": (360, 520), "xl": (550, 720)}
 PATTERN = re.compile(r"^(?P<name>[a-z0-9][a-z0-9_]*)__"
     r"(?P<mode>full|fulltrans|crop|trans|grid[1-9]\d*x[1-9]\d*|loop[1-9]\d*x[1-9]\d*)__"
@@ -271,7 +272,7 @@ def remove_key(image,background=None,tolerance=12,keep_magenta_regions=None,
         distances,nearest=ndimage.distance_transform_edt(
             transparent,return_distances=True,return_indices=True
         )
-        bleed=transparent&(distances<=2.0)
+        bleed=transparent&(distances<=EDGE_BLEED_RADIUS)
         pixels[:,:,:3][bleed]=pixels[nearest[0][bleed],nearest[1][bleed],:3]
 
     return Image.fromarray(pixels,mode="RGBA")
