@@ -229,10 +229,8 @@ void main() {
   testWidgets('compact navigation remains usable at 1.3x text scaling', (
     tester,
   ) async {
-    tester.binding.platformDispatcher.textScalerTestValue = TextScaler.linear(
-      1.3,
-    );
-    addTearDown(tester.binding.platformDispatcher.clearTextScalerTestValue);
+    tester.binding.platformDispatcher.textScaleFactorTestValue = 1.3;
+    addTearDown(tester.binding.platformDispatcher.clearTextScaleFactorTestValue);
     tester.view.physicalSize = const Size(360, 640);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
