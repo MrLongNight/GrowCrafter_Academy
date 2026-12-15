@@ -191,9 +191,8 @@ void main() {
         ],
         supportedLocales: AppLocalizations.supportedLocales,
         builder: (context, child) => MediaQuery(
-          data: MediaQuery.of(context).copyWith(
-            textScaler: TextScaler.linear(1.3),
-          ),
+          data: MediaQuery.of(context)
+              .copyWith(textScaler: TextScaler.linear(1.3)),
           child: child!,
         ),
         home: SettingsScreen(
@@ -220,5 +219,4 @@ void main() {
     examsEnabled.dispose();
     timeFactor.dispose();
   });
-
 }
