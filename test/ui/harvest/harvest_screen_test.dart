@@ -16,10 +16,8 @@ void main() {
   testWidgets('surplus must be disposed before a harvest can be completed', (
     tester,
   ) async {
-    tester.binding.platformDispatcher.textScalerTestValue = TextScaler.linear(
-      1.3,
-    );
-    addTearDown(tester.binding.platformDispatcher.clearTextScalerTestValue);
+    tester.binding.platformDispatcher.textScaleFactorTestValue = 1.3;
+    addTearDown(tester.binding.platformDispatcher.clearTextScaleFactorTestValue);
     final now = DateTime.utc(2026, 12, 15, 12);
     final state = GameState.initial(nowUtc: now, rng: SeededRng(42));
     const result = HarvestResult(
