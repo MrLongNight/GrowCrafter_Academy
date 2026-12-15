@@ -86,10 +86,8 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         localizationsDelegates: [
+          ...flutter_localizations.GlobalMaterialLocalizations.delegates,
           ...AppLocalizations.localizationsDelegates,
-          flutter_localizations.GlobalMaterialLocalizations.delegate,
-          flutter_localizations.GlobalWidgetsLocalizations.delegate,
-          flutter_localizations.GlobalCupertinoLocalizations.delegate,
         ],
         supportedLocales: AppLocalizations.supportedLocales,
         locale: const Locale('de'),
