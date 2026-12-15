@@ -817,7 +817,9 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
             const SizedBox(height: 8),
             Text(localizations.harvest_screen_legal_disposal),
             const SizedBox(height: 8),
-            Text(localizations.harvest_screen_legal_disclaimer(legalStatusDate)),
+            Text(
+              localizations.harvest_screen_legal_disclaimer(legalStatusDate),
+            ),
           ],
         ),
       ),
