@@ -461,10 +461,7 @@ void main() {
       plantId: 'plant-1',
     );
     final missingPlant = PlayerActions.harvest(
-      state: createState(
-        categories: ['harvest'],
-        equipmentTypes: ['shears'],
-      ),
+      state: createState(categories: ['harvest'], equipmentTypes: ['shears']),
       context: home,
       actionId: 'harvest-missing',
       plantId: 'missing',
@@ -523,7 +520,8 @@ void main() {
     expect(harvest.succeeded, isTrue);
     expect(harvest.state.plants, isEmpty);
     expect(harvest.state.harvests, hasLength(1));
-    final harvestRecord = harvest.state.harvests.single! as Map<String, Object?>;
+    final harvestRecord =
+        harvest.state.harvests.single! as Map<String, Object?>;
     expect(harvestRecord['plantSnapshot'], isA<Map<String, Object?>>());
     expect(harvestRecord['harvestedAtSimSeconds'], isA<int>());
     expect(harvestRecord['dailyLightHours'], 18);
