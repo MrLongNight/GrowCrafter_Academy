@@ -57,7 +57,7 @@ def _resolve_source(root_path: Path, relative: PurePosixPath, target: str) -> tu
     raise ValueError(f"Declared scene source is missing after Drive sync: {exact.relative_to(root_path)}")
 
 
-def resolve_scene(root: str | Path, scene_id: str, docs_dir: str | Path | None = None) -> dict[str, Any]:
+def resolve_scene(root: str | Path, scene_id: str, docs_dir: str | Path | None = None, *, allow_missing_sources: bool = False) -> dict[str, Any]:
     root_path = Path(root).resolve()
     scene = _scene_id(scene_id)
     documents = Path(docs_dir).resolve() if docs_dir else root_path
@@ -99,8 +99,20 @@ def resolve_scene(root: str | Path, scene_id: str, docs_dir: str | Path | None =
         if stem_key in seen_stems:
             raise ValueError(f"Duplicate scene asset target: {target}")
         seen_stems.add(stem_key)
-        source, warning = _resolve_source(root_path, relative, target)
-        selector = source.relative_to(root_path).as_posix()
+        source = None
+        warning = None
+        try:
+            source, warning = _resolve_source(root_path, relative, target)
+        except ValueError as exc:
+            if not (allow_missing_sources and "source is missing after Drive sync" in str(exc)):
+                raise
+        # A documents-only dry run uses the canonical manifest target as its selector.
+        # It must not pretend that a local image exists or try to hash/render one.
+        selector = (
+            source.relative_to(root_path).as_posix()
+            if source is not None
+            else PurePosixPath(*relative.parts[1:]).as_posix()
+        )
         if selector in seen:
             raise ValueError(f"Duplicate scene asset target: {target}")
         seen.add(selector)
@@ -109,6 +121,7 @@ def resolve_scene(root: str | Path, scene_id: str, docs_dir: str | Path | None =
             "id": asset.get("id"),
             "declared": relative.as_posix(),
             "resolved": f"game_assets/{selector}",
+            "available_locally": source is not None,
             "extension_mismatch": warning is not None,
         })
         if warning:
@@ -130,8 +143,15 @@ def main() -> int:
     parser.add_argument("--docs-dir", default=None)
     parser.add_argument("--scene-id", required=True)
     parser.add_argument("--output", default="build/scene_selection.json")
+    parser.add_argument(
+        "--allow-missing-sources", action="store_true",
+        help="Resolve manifest selectors without requiring local image downloads (documents-only dry run).",
+    )
     args = parser.parse_args()
-    result = resolve_scene(args.root, args.scene_id, args.docs_dir)
+    result = resolve_scene(
+        args.root, args.scene_id, args.docs_dir,
+        allow_missing_sources=args.allow_missing_sources,
+    )
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
