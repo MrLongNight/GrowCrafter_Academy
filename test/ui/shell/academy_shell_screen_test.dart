@@ -1,6 +1,10 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:growcrafter_academy/app/game_session.dart';
+import 'package:growcrafter_academy/core/random/seeded_rng.dart';
+import 'package:growcrafter_academy/core/sim/plant_state.dart';
+import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/ui/shell/academy_shell_screen.dart';
 import 'package:growcrafter_academy/ui/theme/academy_theme.dart';
@@ -61,9 +65,16 @@ void main() {
     required VoidCallback onOpenGame,
     required VoidCallback onOpenSettings,
     VoidCallback? onOpenShop,
+    GameState? gameState,
   }) async {
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    if (gameState != null) {
+      container.read(gameSessionProvider.notifier).currentState = gameState;
+    }
     await tester.pumpWidget(
-      ProviderScope(
+      UncontrolledProviderScope(
+        container: container,
         child: MaterialApp(
           locale: const Locale('de'),
           theme: AcademyTheme.light(),
@@ -102,6 +113,48 @@ void main() {
     expect(find.text('Tagebuch'), findsOneWidget);
     expect(find.text('Menü'), findsOneWidget);
     expect(find.byKey(const Key('academy-open-grow-room')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('HUD shows real time, speed and diagnosed plant attention', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1920, 1080);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final initial = GameState.initial(
+      nowUtc: DateTime.utc(2026, 12, 15, 12, 34),
+      rng: SeededRng(42),
+    );
+    final plant = PlantState(
+      id: 'hud-test-plant',
+      strainId: 'test-strain',
+      phenotype: const {},
+      stage: PlantStage.vegetative,
+      ageSimSeconds: 60,
+      size: 0.2,
+      moisture: 10,
+      nutrients: 50,
+      health: 90,
+      stress: 10,
+      potSizeLiters: 11,
+      careStats: const {},
+      slotIndex: 0,
+    );
+
+    await pumpShell(
+      tester,
+      onReturnToMenu: () {},
+      onOpenGame: () {},
+      onOpenSettings: () {},
+      gameState: initial.copyWith(plants: [plant]),
+    );
+
+    expect(find.byKey(const Key('academy-hud-real-time')), findsOneWidget);
+    expect(find.byKey(const Key('academy-hud-time-factor')), findsOneWidget);
+    expect(find.byKey(const Key('academy-hud-attention')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
