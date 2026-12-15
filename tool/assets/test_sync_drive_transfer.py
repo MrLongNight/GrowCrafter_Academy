@@ -476,14 +476,14 @@ class SceneDocumentInventoryTests(unittest.TestCase):
                 {"id": "one", "repo_path": "game_assets/scenes/S01_growshop/l1_base/one__full__raw_NEW.png"},
                 {"id": "two", "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/two__loop4x1__l_NEW.png"},
             ]
-            manifest.write_text(json.dumps({"scene": "S01_growshop", "assets": assets}), encoding="utf-8")
+            manifest.write_text(json.dumps({"scene_id": "S01_growshop", "assets": assets}), encoding="utf-8")
             guide.write_text("| Datei | Typ |\\n|---|---|\\n| `one__full__raw_NEW.png` | Base |\\n| `two__loop4x1__l_NEW.png` | Loop |\\n", encoding="utf-8")
             self.assertEqual(validate_scene_document_pair(manifest, guide, "S01_growshop"), 2)
             guide.write_text("| Datei |\\n|---|\\n| `one__full__raw_NEW.png` |\\n", encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "inventory mismatch"):
                 validate_scene_document_pair(manifest, guide, "S01_growshop")
 
-    def test_manifest_accepts_canonical_scene_id_with_legacy_scene_slug(self):
+    def test_manifest_accepts_canonical_scene_id_without_scene_field(self):
         import json
         import tempfile
         from pathlib import Path
@@ -494,7 +494,6 @@ class SceneDocumentInventoryTests(unittest.TestCase):
             guide = root / "S01_growshop_summary.md"
             manifest.write_text(json.dumps({
                 "scene_id": "S01_growshop",
-                "scene": "growshop",
                 "assets": [{
                     "id": "counter",
                     "repo_path": "game_assets/scenes/S01_growshop/l1_base/counter__full__raw_NEW.png",
@@ -505,3 +504,18 @@ class SceneDocumentInventoryTests(unittest.TestCase):
                 encoding="utf-8",
             )
             self.assertEqual(validate_scene_document_pair(manifest, guide, "S01_growshop"), 1)
+
+
+class StrictSceneIdContractTests(unittest.TestCase):
+    def test_manifest_rejects_legacy_scene_field_without_scene_id(self):
+        import json, tempfile
+        from pathlib import Path
+        from sync_drive_transfer import validate_scene_document_pair
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            manifest = root / "S01_growshop_manifest.json"
+            guide = root / "S01_growshop_summary.md"
+            manifest.write_text(json.dumps({"scene": "S01_growshop", "assets": [{"id": "counter", "repo_path": "game_assets/scenes/S01_growshop/l1_base/counter__full__raw_NEW.png"}]}), encoding="utf-8")
+            guide.write_text("| Datei | Typ |\\n|---|---|\\n| `counter__full__raw_NEW.png` | Base |\\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "missing or mismatched scene identifier"):
+                validate_scene_document_pair(manifest, guide, "S01_growshop")
