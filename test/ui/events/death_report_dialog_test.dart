@@ -3,7 +3,7 @@ import 'package:growcrafter_academy/core/events/game_event.dart';
 import 'package:growcrafter_academy/core/sim/harvest/death_report.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/ui/events/death_report_dialog.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 void main() {
   testWidgets('shows the cause, timeline and learning links', (tester) async {
