@@ -14,6 +14,23 @@ ohne Server, Account oder Tracking im MVP.
 - [Feature-Roadmap](docs/Features-Implementierungsplan.md)
 - [Entscheidungen](docs/DECISIONS.md)
 
+## Datenbestand der Academy
+
+Die folgenden Sollwerte werden im Flutter-Quality-Check gegen die tatsächlichen JSON-Assets geprüft. Änderungen an den Katalogdaten müssen deshalb die dokumentierten Zahlen und den Regressionstest gemeinsam aktualisieren.
+
+| Datenbereich | Dokumentierter Umfang |
+|---|---:|
+| Skill-Tree-Tracks | 9 |
+| Skill-Tree-Stufen | 27 |
+| Skill-Tree-Units | 157 |
+| Spezial-Seminare (Metadatensätze) | 8 |
+| Growshop-Marken | 28 |
+| Growshop-Produkte | 148 |
+| Seedshop-Breeder | 6 |
+| Seedshop-Angebote | 34 |
+
+<!-- data-inventory: tracks=9 stages=27 units=157 seminars=8 growshop_brands=28 growshop_products=148 seedshop_breeders=6 seedshop_products=34 -->
+
 ## Entwicklungsworkflow
 
 - Ausschließlich direkt auf `main` arbeiten und committen.
