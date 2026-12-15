@@ -8,11 +8,11 @@ void main() {
   ) async {
     Map<String, Object?>? selectedAppearance;
     await tester.pumpWidget(
-      const MaterialApp(
-        locale: Locale('de'),
+      MaterialApp(
+        locale: const Locale('de'),
         home: CharacterSelectionScreen(
-          initialAppearance: {},
-          onComplete: _unusedAppearanceCallback,
+          initialAppearance: const {},
+          onComplete: (appearance) => selectedAppearance = appearance,
         ),
       ),
     );
@@ -24,21 +24,7 @@ void main() {
 
     await tester.tap(find.byKey(const Key('character-preset-technician')));
     await tester.pump();
-    await tester.tap(continueButton);
-    await tester.pump();
-
-    // Rebuild with a callback that captures the chosen immutable preset id.
-    await tester.pumpWidget(
-      MaterialApp(
-        locale: const Locale('de'),
-        home: CharacterSelectionScreen(
-          initialAppearance: const {},
-          onComplete: (appearance) => selectedAppearance = appearance,
-        ),
-      ),
-    );
-    await tester.tap(find.byKey(const Key('character-preset-technician')));
-    await tester.pump();
+    expect(tester.widget<FilledButton>(continueButton).onPressed, isNotNull);
     await tester.tap(continueButton);
     await tester.pump();
 
@@ -65,5 +51,3 @@ void main() {
     expect(find.text('Choose your character'), findsOneWidget);
   });
 }
-
-void _unusedAppearanceCallback(Map<String, Object?> appearance) {}
