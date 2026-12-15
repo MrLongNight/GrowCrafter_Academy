@@ -40,6 +40,15 @@ void main() {
       ),
     );
 
+    final germanTile = find.ancestor(
+      of: find.text('Deutsch'),
+      matching: find.byType(ListTile),
+    );
+    expect(
+      tester.getSemantics(germanTile).hasFlag(SemanticsFlag.isSelected),
+      isTrue,
+    );
+
     const hint =
         'Wenn deaktiviert, wird ein Kursteil erst abgeschlossen, wenn alle Basisabschnitte geöffnet und als verstanden markiert sind. Bereits freigeschaltete Kategorien bleiben erhalten.';
     expect(find.text(hint), findsOneWidget);
@@ -59,6 +68,7 @@ void main() {
     expect(changedFactor, SpeedFactor.x2);
     expect(timeFactor.value, SpeedFactor.x2);
 
+    semantics.dispose();
     locale.dispose();
     examsEnabled.dispose();
     timeFactor.dispose();

@@ -252,7 +252,10 @@ class _LocaleTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListTile(
       title: Text(title),
-      trailing: isSelected ? const Icon(Icons.check) : null,
+      selected: isSelected,
+      trailing: isSelected
+          ? const ExcludeSemantics(child: Icon(Icons.check))
+          : null,
       onTap: onTap,
     );
   }
