@@ -13,10 +13,10 @@ class SceneDocumentImportTests(unittest.TestCase):
             source.mkdir()
             root = base / "game_assets"
             manifest = {
-                "scene": "wohnzimmer", "aspect_ratio": "16:9", "palette": {"wall": "sage"},
+                "scene": "S03_wohnzimmer", "aspect_ratio": "16:9", "palette": {"wall": "sage"},
                 "assets": [{
-                    "drive_filename": "scenes--wohnzimmer--l1_base--cleanplate__full__raw_NEW.png",
-                    "repo_target_path": "game_assets/scenes/wohnzimmer/l1_base/cleanplate__full__raw_NEW.png",
+                    "drive_filename": "scenes--S03_wohnzimmer--l1_base--cleanplate__full__raw_NEW.png",
+                    "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l1_base/cleanplate__full__raw_NEW.png",
                     "layer": "l1_base", "mode": "full", "size_class": "raw", "columns": 1,
                     "rows": 1, "frame_count": 1, "background": "opaque_no_magenta",
                     "blend_mode": "normal", "anchor": "top_left", "description": "Clean plate",
@@ -24,11 +24,11 @@ class SceneDocumentImportTests(unittest.TestCase):
                     "custom_animation": {"fps": 4, "loop": "ping_pong"}
                 }]
             }
-            (source / "wohnzimmer_batch_manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+            (source / "S03_wohnzimmer_manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
             guide = "# Wohnzimmer\n\nUse BlendMode.screen for FX."
-            (source / "wohnzimmer_batch_summary.md").write_text(guide, encoding="utf-8")
+            (source / "S03_wohnzimmer_summary.md").write_text(guide, encoding="utf-8")
             result = import_scene_documents(source, root)
-            scene = root / "scenes" / "wohnzimmer"
+            scene = root / "scenes" / "S03_wohnzimmer"
             self.assertEqual(result["asset_entries"], 1)
             self.assertEqual(json.loads((scene / "ASSET_MANIFEST.json").read_text()), manifest)
             self.assertEqual((scene / "INTEGRATION_GUIDE.md").read_text(), guide)
@@ -43,10 +43,10 @@ class SceneDocumentImportTests(unittest.TestCase):
             base = Path(temp)
             source = base / "transfer"
             source.mkdir()
-            data = {"scene": "growshop", "assets": [
+            data = {"scene": "S01_growshop", "assets": [
                 {"repo_path": "game_assets/scenes/other/../../evil.png"}]}
-            (source / "growshop_manifest.json").write_text(json.dumps(data), encoding="utf-8")
-            (source / "growshop_guide.md").write_text("# Guide", encoding="utf-8")
+            (source / "S01_growshop_manifest.json").write_text(json.dumps(data), encoding="utf-8")
+            (source / "S01_growshop_summary.md").write_text("# Guide", encoding="utf-8")
             with self.assertRaises(RuntimeError):
                 import_scene_documents(source, base / "game_assets")
 
@@ -55,11 +55,11 @@ class SceneDocumentImportTests(unittest.TestCase):
             base = Path(temp)
             source = base / "transfer"
             source.mkdir()
-            data = {"scene": "growshop", "assets": [
-                {"repo_path": "game_assets/scenes/growshop/l2_dynamic/item__full__raw_NEW.png"}]}
-            (source / "growshop_manifest.json").write_text(json.dumps(data), encoding="utf-8")
-            (source / "growshop_one.md").write_text("# One", encoding="utf-8")
-            (source / "growshop_two.md").write_text("# Two", encoding="utf-8")
+            data = {"scene": "S01_growshop", "assets": [
+                {"repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/item__full__raw_NEW.png"}]}
+            (source / "S01_growshop_manifest.json").write_text(json.dumps(data), encoding="utf-8")
+            (source / "S01_growshop_one.md").write_text("# One", encoding="utf-8")
+            (source / "S01_growshop_two.md").write_text("# Two", encoding="utf-8")
             with self.assertRaises(RuntimeError):
                 import_scene_documents(source, base / "game_assets")
 
@@ -68,17 +68,17 @@ class SceneDocumentImportTests(unittest.TestCase):
         from process_game_assets import _scene_integration_metadata, _apply_scene_integration_to_existing
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp) / "game_assets"
-            folder = root / "scenes" / "wohnzimmer" / "l2_dynamic"
+            folder = root / "scenes" / "S03_wohnzimmer" / "l2_dynamic"
             folder.mkdir(parents=True)
             source = folder / "houseplants_set__grid3x2__m_NEW.jpg"
             index = {
-                "scene": "wohnzimmer",
+                "scene": "S03_wohnzimmer",
                 "assets": [{
-                    "target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/houseplants_set__grid3x2__m_NEW.png",
+                    "target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/houseplants_set__grid3x2__m_NEW.png",
                     "blend_mode": "normal", "anchor": "bottom_center", "frame_count": 6
                 }]
             }
-            (root / "scenes" / "wohnzimmer" / "ASSET_IMPORT_INDEX.json").write_text(
+            (root / "scenes" / "S03_wohnzimmer" / "ASSET_IMPORT_INDEX.json").write_text(
                 json.dumps(index), encoding="utf-8")
             metadata = _scene_integration_metadata(source, root)
             self.assertEqual(metadata["frame_count"], 6)
@@ -95,17 +95,17 @@ class SceneDocumentImportTests(unittest.TestCase):
         from process_game_assets import _scene_integration_metadata
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp) / "game_assets"
-            folder = root / "scenes" / "wohnzimmer" / "l2_dynamic"
+            folder = root / "scenes" / "S03_wohnzimmer" / "l2_dynamic"
             folder.mkdir(parents=True)
             source = folder / "houseplants_set__grid3x2__m_NEW.png"
             index = {
-                "scene": "wohnzimmer",
+                "scene": "S03_wohnzimmer",
                 "assets": [{
-                    "target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/houseplants_set__grid3x2__m_NEW.png",
+                    "target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/houseplants_set__grid3x2__m_NEW.png",
                     "blend_mode": "normal", "anchor": "bottom_center", "frame_count": 6
                 }]
             }
-            (root / "scenes" / "wohnzimmer" / "ASSET_IMPORT_INDEX.json").write_text(
+            (root / "scenes" / "S03_wohnzimmer" / "ASSET_IMPORT_INDEX.json").write_text(
                 json.dumps(index), encoding="utf-8")
             metadata = _scene_integration_metadata(source, root)
             self.assertEqual(metadata["blend_mode"], "normal")
@@ -119,10 +119,10 @@ class SceneDocumentImportTests(unittest.TestCase):
             source = base / "transfer"
             source.mkdir()
             root = base / "game_assets"
-            scene = root / "scenes" / "growshop"
+            scene = root / "scenes" / "S01_growshop"
             scene.mkdir(parents=True)
             index_path = scene / "ASSET_IMPORT_INDEX.json"
-            original = '{"schema_version": 1, "scene": "growshop", "assets": []}\n'
+            original = '{"schema_version": 1, "scene": "S01_growshop", "assets": []}\n'
             index_path.write_text(original, encoding="utf-8")
 
             result = import_scene_documents(source, root, report_path=None)
@@ -152,7 +152,7 @@ class SceneDocumentImportTests(unittest.TestCase):
             base = Path(temp)
             source = base / "transfer"
             source.mkdir()
-            (source / "growshop_manifest.json").write_text("{ invalid json", encoding="utf-8")
+            (source / "S01_growshop_manifest.json").write_text("{ invalid json", encoding="utf-8")
             report = base / "build" / "import_report.json"
             with patch.object(sys, "argv", [
                 "import_scene_documents.py",
@@ -164,7 +164,7 @@ class SceneDocumentImportTests(unittest.TestCase):
             self.assertEqual(exit_code, 1)
             saved = json.loads(report.read_text(encoding="utf-8"))
             self.assertTrue(saved["errors"])
-            self.assertIn("growshop_manifest.json", saved["errors"][0])
+            self.assertIn("S01_growshop_manifest.json", saved["errors"][0])
 
     def test_second_batch_merges_index_and_archives_both_manifest_versions(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -176,29 +176,29 @@ class SceneDocumentImportTests(unittest.TestCase):
             second.mkdir()
 
             first_manifest = {
-                "scene": "growshop", "batch_name": "batch-001",
+                "scene": "S01_growshop", "batch_name": "batch-001",
                 "assets": [{
-                    "id": "shopkeeper", "repo_path": "game_assets/scenes/growshop/l2/shopkeeper__loop4x1__l_NEW.png",
+                    "id": "shopkeeper", "repo_path": "game_assets/scenes/S01_growshop/l2/shopkeeper__loop4x1__l_NEW.png",
                     "rows": 1, "columns": 4, "frame_count": 4, "background": None,
                     "custom_directive": {"keep": True}
                 }]
             }
             second_manifest = {
-                "scene": "growshop", "batch_name": "batch-002",
+                "scene": "S01_growshop", "batch_name": "batch-002",
                 "assets": [{
-                    "id": "fan", "repo_path": "game_assets/scenes/growshop/l2/fan__loop4x1__s_NEW.png",
+                    "id": "fan", "repo_path": "game_assets/scenes/S01_growshop/l2/fan__loop4x1__s_NEW.png",
                     "mode": "loop4x1", "rows": 1, "columns": 4, "frame_count": 4
                 }]
             }
-            (first / "growshop_manifest.json").write_text(json.dumps(first_manifest), encoding="utf-8")
-            (first / "growshop_guide.md").write_text("# First guide", encoding="utf-8")
-            (second / "growshop_manifest.json").write_text(json.dumps(second_manifest), encoding="utf-8")
-            (second / "growshop_guide.md").write_text("# Second guide", encoding="utf-8")
+            (first / "S01_growshop_manifest.json").write_text(json.dumps(first_manifest), encoding="utf-8")
+            (first / "S01_growshop_summary.md").write_text("# First guide", encoding="utf-8")
+            (second / "S01_growshop_manifest.json").write_text(json.dumps(second_manifest), encoding="utf-8")
+            (second / "S01_growshop_summary.md").write_text("# Second guide", encoding="utf-8")
 
             import_scene_documents(first, root)
             result = import_scene_documents(second, root)
 
-            scene = root / "scenes" / "growshop"
+            scene = root / "scenes" / "S01_growshop"
             index = json.loads((scene / "ASSET_IMPORT_INDEX.json").read_text(encoding="utf-8"))
             self.assertEqual(index["schema_version"], 2)
             self.assertEqual({item["id"] for item in index["assets"]}, {"shopkeeper", "fan"})
@@ -211,25 +211,25 @@ class SceneDocumentImportTests(unittest.TestCase):
 
     def test_mapping_audit_reports_unmapped_manifest_targets_and_orphan_scene_mappings(self):
         manifest_assets = [
-            {"id": "mapped", "repo_path": "game_assets/scenes/growshop/l2/mapped__full__raw_NEW.png"},
-            {"id": "unmapped", "repo_path": "game_assets/scenes/growshop/l2/unmapped__full__raw_NEW.png"},
+            {"id": "mapped", "repo_path": "game_assets/scenes/S01_growshop/l2/mapped__full__raw_NEW.png"},
+            {"id": "unmapped", "repo_path": "game_assets/scenes/S01_growshop/l2/unmapped__full__raw_NEW.png"},
         ]
         mapping = {"items": [
-            {"source_filename": "mapped.jpg", "repo_target_path": "game_assets/scenes/growshop/l2/mapped__full__raw_NEW.jpg"},
-            {"source_filename": "orphan.jpg", "repo_target_path": "game_assets/scenes/growshop/l2/orphan__full__raw_NEW.png"},
-            {"source_filename": "other.jpg", "repo_target_path": "game_assets/scenes/wohnzimmer/l2/other__full__raw_NEW.png"},
+            {"source_filename": "mapped.jpg", "repo_target_path": "game_assets/scenes/S01_growshop/l2/mapped__full__raw_NEW.jpg"},
+            {"source_filename": "orphan.jpg", "repo_target_path": "game_assets/scenes/S01_growshop/l2/orphan__full__raw_NEW.png"},
+            {"source_filename": "other.jpg", "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2/other__full__raw_NEW.png"},
         ]}
 
-        unused, orphaned = _mapping_audit("growshop", manifest_assets, mapping)
+        unused, orphaned = _mapping_audit("S01_growshop", manifest_assets, mapping)
 
         self.assertEqual([item["asset"] for item in unused], ["unmapped"])
         self.assertEqual([item["source"] for item in orphaned], ["orphan.jpg"])
 
     def test_replaces_reference_marks_the_superseded_index_record(self):
         records = [
-            {"id": "old_idle", "index": 15, "target_path": "game_assets/scenes/growshop/l2/old__loop4x1__l_NEW.png"},
+            {"id": "old_idle", "index": 15, "target_path": "game_assets/scenes/S01_growshop/l2/old__loop4x1__l_NEW.png"},
             {"id": "new_idle", "index": 40, "replaces_or_extends": "replaces_15",
-             "target_path": "game_assets/scenes/growshop/l2/new__loop4x1__l_NEW.png"},
+             "target_path": "game_assets/scenes/S01_growshop/l2/new__loop4x1__l_NEW.png"},
         ]
 
         unresolved = _apply_replacement_links(records)
@@ -241,7 +241,7 @@ class SceneDocumentImportTests(unittest.TestCase):
     def test_unresolved_replacement_reference_is_reported_without_guessing(self):
         records = [{
             "id": "new_idle", "replaces_or_extends": "replaces_999",
-            "target_path": "game_assets/scenes/growshop/l2/new__loop4x1__l_NEW.png",
+            "target_path": "game_assets/scenes/S01_growshop/l2/new__loop4x1__l_NEW.png",
         }]
 
         unresolved = _apply_replacement_links(records)
@@ -258,26 +258,26 @@ class SceneDocumentImportTests(unittest.TestCase):
             source = base / "transfer"
             source.mkdir()
             root = base / "game_assets"
-            scene = root / "scenes" / "growshop"
+            scene = root / "scenes" / "S01_growshop"
             scene.mkdir(parents=True)
             index_path = scene / "ASSET_IMPORT_INDEX.json"
             index_path.write_text(json.dumps({
                 "schema_version": 1,
-                "scene": "growshop",
+                "scene": "S01_growshop",
                 "assets": [{
-                    "target": "game_assets/scenes/growshop/l2/legacy__loop4x1__l_NEW.png",
+                    "target": "game_assets/scenes/S01_growshop/l2/legacy__loop4x1__l_NEW.png",
                     "legacy_field": "keep"
                 }]
             }), encoding="utf-8")
             manifest = {
-                "scene": "growshop",
+                "scene": "S01_growshop",
                 "assets": [{
-                    "id": "new", "repo_path": "game_assets/scenes/growshop/l2/new__loop4x1__s_NEW.png",
+                    "id": "new", "repo_path": "game_assets/scenes/S01_growshop/l2/new__loop4x1__s_NEW.png",
                     "mode": "loop4x1", "columns": 4, "rows": 1, "frame_count": 4
                 }]
             }
-            (source / "growshop_manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
-            (source / "growshop_guide.md").write_text("# Guide", encoding="utf-8")
+            (source / "S01_growshop_manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+            (source / "S01_growshop_summary.md").write_text("# Guide", encoding="utf-8")
 
             import_scene_documents(source, root)
 

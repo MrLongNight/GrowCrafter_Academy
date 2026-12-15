@@ -3545,7 +3545,7 @@
     },
     {
       "id": "park_bg_01",
-      "file": "assets/backgrounds/scenes/stadtpark/park_bg_01.png",
+      "file": "assets/backgrounds/scenes/S09_stadtpark/park_bg_01.png",
       "phase": "MVP",
       "status": "draft",
       "source": "scene_asset_import",
@@ -3559,7 +3559,7 @@
     },
     {
       "id": "park_bg_02",
-      "file": "assets/backgrounds/scenes/stadtpark/park_bg_02.png",
+      "file": "assets/backgrounds/scenes/S09_stadtpark/park_bg_02.png",
       "phase": "MVP",
       "status": "draft",
       "source": "scene_asset_import",
@@ -3573,7 +3573,7 @@
     },
     {
       "id": "park_bg_03",
-      "file": "assets/backgrounds/scenes/stadtpark/park_bg_03.png",
+      "file": "assets/backgrounds/scenes/S09_stadtpark/park_bg_03.png",
       "phase": "MVP",
       "status": "draft",
       "source": "scene_asset_import",
@@ -3587,7 +3587,7 @@
     },
     {
       "id": "shopping_street_bg_01",
-      "file": "assets/backgrounds/scenes/einkaufsstrasse/shopping_street_bg_01.png",
+      "file": "assets/backgrounds/scenes/S07_stadtstrasse_02/shopping_street_bg_01.png",
       "phase": "MVP",
       "status": "draft",
       "source": "scene_asset_import",
@@ -3601,7 +3601,7 @@
     },
     {
       "id": "shopping_street_bg_02",
-      "file": "assets/backgrounds/scenes/einkaufsstrasse/shopping_street_bg_02.png",
+      "file": "assets/backgrounds/scenes/S07_stadtstrasse_02/shopping_street_bg_02.png",
       "phase": "MVP",
       "status": "draft",
       "source": "scene_asset_import",
@@ -3615,7 +3615,7 @@
     },
     {
       "id": "shopping_street_bg_03",
-      "file": "assets/backgrounds/scenes/einkaufsstrasse/shopping_street_bg_03.png",
+      "file": "assets/backgrounds/scenes/S07_stadtstrasse_02/shopping_street_bg_03.png",
       "phase": "MVP",
       "status": "draft",
       "source": "scene_asset_import",
@@ -3629,7 +3629,7 @@
     },
     {
       "id": "residential_street_bg_01",
-      "file": "assets/backgrounds/scenes/wohnstrasse/residential_street_bg_01.png",
+      "file": "assets/backgrounds/scenes/S06_stadtstrasse_01/residential_street_bg_01.png",
       "phase": "MVP",
       "status": "draft",
       "source": "scene_asset_import",
@@ -3643,7 +3643,7 @@
     },
     {
       "id": "residential_street_bg_02",
-      "file": "assets/backgrounds/scenes/wohnstrasse/residential_street_bg_02.png",
+      "file": "assets/backgrounds/scenes/S06_stadtstrasse_01/residential_street_bg_02.png",
       "phase": "MVP",
       "status": "draft",
       "source": "scene_asset_import",
@@ -3657,7 +3657,7 @@
     },
     {
       "id": "residential_street_bg_03",
-      "file": "assets/backgrounds/scenes/wohnstrasse/residential_street_bg_03.png",
+      "file": "assets/backgrounds/scenes/S06_stadtstrasse_01/residential_street_bg_03.png",
       "phase": "MVP",
       "status": "draft",
       "source": "scene_asset_import",
@@ -3671,7 +3671,7 @@
     },
     {
       "id": "bedroom_bg_01",
-      "file": "assets/backgrounds/scenes/schlafzimmer/bedroom_bg_01.png",
+      "file": "assets/backgrounds/scenes/S04_schlafzimmer/bedroom_bg_01.png",
       "phase": "MVP",
       "status": "draft",
       "source": "scene_asset_import",
@@ -3685,7 +3685,7 @@
     },
     {
       "id": "bedroom_bg_02",
-      "file": "assets/backgrounds/scenes/schlafzimmer/bedroom_bg_02.png",
+      "file": "assets/backgrounds/scenes/S04_schlafzimmer/bedroom_bg_02.png",
       "phase": "MVP",
       "status": "draft",
       "source": "scene_asset_import",
@@ -3699,7 +3699,7 @@
     },
     {
       "id": "bedroom_bg_03",
-      "file": "assets/backgrounds/scenes/schlafzimmer/bedroom_bg_03.png",
+      "file": "assets/backgrounds/scenes/S04_schlafzimmer/bedroom_bg_03.png",
       "phase": "MVP",
       "status": "draft",
       "source": "scene_asset_import",
@@ -3713,7 +3713,7 @@
     },
     {
       "id": "balcony_bg_01",
-      "file": "assets/backgrounds/scenes/balkon/balcony_bg_01.png",
+      "file": "assets/backgrounds/scenes/S08_balkon/balcony_bg_01.png",
       "phase": "MVP",
       "status": "draft",
       "source": "scene_asset_import",
@@ -3727,7 +3727,7 @@
     },
     {
       "id": "balcony_bg_02",
-      "file": "assets/backgrounds/scenes/balkon/balcony_bg_02.png",
+      "file": "assets/backgrounds/scenes/S08_balkon/balcony_bg_02.png",
       "phase": "MVP",
       "status": "draft",
       "source": "scene_asset_import",
@@ -3741,7 +3741,7 @@
     },
     {
       "id": "balcony_bg_03",
-      "file": "assets/backgrounds/scenes/balkon/balcony_bg_03.png",
+      "file": "assets/backgrounds/scenes/S08_balkon/balcony_bg_03.png",
       "phase": "MVP",
       "status": "draft",
       "source": "scene_asset_import",
@@ -3755,7 +3755,7 @@
     },
     {
       "id": "growshop_interior_bg",
-      "file": "assets/backgrounds/scenes/growshop/growshop_interior_bg.png",
+      "file": "assets/backgrounds/scenes/S01_growshop/growshop_interior_bg.png",
       "phase": "MVP",
       "status": "draft",
       "source": "scene_asset_import",
@@ -3769,7 +3769,7 @@
     },
     {
       "id": "warehouse_job_bg",
-      "file": "assets/backgrounds/scenes/lager/warehouse_job_bg.png",
+      "file": "assets/backgrounds/scenes/S10_job_lager/warehouse_job_bg.png",
       "phase": "MVP",
       "status": "draft",
       "source": "scene_asset_import",
@@ -3783,7 +3783,7 @@
     },
     {
       "id": "living_room_day_bg",
-      "file": "assets/backgrounds/scenes/wohnzimmer/living_room_day_bg.png",
+      "file": "assets/backgrounds/scenes/S03_wohnzimmer/living_room_day_bg.png",
       "phase": "MVP",
       "status": "draft",
       "source": "scene_asset_import",
@@ -3797,7 +3797,7 @@
     },
     {
       "id": "grow_tent_interior_bg",
-      "file": "assets/backgrounds/scenes/growzelt/grow_tent_interior_bg.png",
+      "file": "assets/backgrounds/scenes/S05_schlafzimmer_growzelt/grow_tent_interior_bg.png",
       "phase": "MVP",
       "status": "draft",
       "source": "scene_asset_import",
@@ -3811,7 +3811,7 @@
     },
     {
       "id": "living_room_dusk_bg",
-      "file": "assets/backgrounds/scenes/wohnzimmer/living_room_dusk_bg.png",
+      "file": "assets/backgrounds/scenes/S03_wohnzimmer/living_room_dusk_bg.png",
       "phase": "MVP",
       "status": "draft",
       "source": "scene_asset_import",
@@ -3825,7 +3825,7 @@
     },
     {
       "id": "living_room_night_bg",
-      "file": "assets/backgrounds/scenes/wohnzimmer/living_room_night_bg.png",
+      "file": "assets/backgrounds/scenes/S03_wohnzimmer/living_room_night_bg.png",
       "phase": "MVP",
       "status": "draft",
       "source": "scene_asset_import",
@@ -3839,7 +3839,7 @@
     },
     {
       "id": "mother_plant_room_bg",
-      "file": "assets/backgrounds/scenes/mutterpflanzenraum/mother_plant_room_bg.png",
+      "file": "assets/backgrounds/scenes/S02_seedshop/mother_plant_room_bg.png",
       "phase": "MVP",
       "status": "draft",
       "source": "scene_asset_import",
@@ -3853,7 +3853,7 @@
     },
     {
       "id": "community_garden_bg",
-      "file": "assets/backgrounds/scenes/gemeinschaftsgarten/community_garden_bg.png",
+      "file": "assets/backgrounds/scenes/_unassigned/community_garden_bg.png",
       "phase": "MVP",
       "status": "draft",
       "source": "scene_asset_import",
@@ -3867,7 +3867,7 @@
     },
     {
       "id": "bird_flight_01",
-      "file": "assets/animations/scenes/stadtpark/bird_flight_01.png",
+      "file": "assets/animations/scenes/S09_stadtpark/bird_flight_01.png",
       "phase": "MVP",
       "status": "draft",
       "source": "scene_asset_import",
@@ -3881,7 +3881,7 @@
     },
     {
       "id": "bird_flight_02",
-      "file": "assets/animations/scenes/stadtpark/bird_flight_02.png",
+      "file": "assets/animations/scenes/S09_stadtpark/bird_flight_02.png",
       "phase": "MVP",
       "status": "draft",
       "source": "scene_asset_import",
@@ -3895,7 +3895,7 @@
     },
     {
       "id": "bird_flight_03",
-      "file": "assets/animations/scenes/stadtpark/bird_flight_03.png",
+      "file": "assets/animations/scenes/S09_stadtpark/bird_flight_03.png",
       "phase": "MVP",
       "status": "draft",
       "source": "scene_asset_import",
@@ -3909,7 +3909,7 @@
     },
     {
       "id": "bird_flight_04",
-      "file": "assets/animations/scenes/stadtpark/bird_flight_04.png",
+      "file": "assets/animations/scenes/S09_stadtpark/bird_flight_04.png",
       "phase": "MVP",
       "status": "draft",
       "source": "scene_asset_import",
@@ -3923,7 +3923,7 @@
     },
     {
       "id": "butterfly_wing_01",
-      "file": "assets/animations/scenes/stadtpark/butterfly_wing_01.png",
+      "file": "assets/animations/scenes/S09_stadtpark/butterfly_wing_01.png",
       "phase": "MVP",
       "status": "draft",
       "source": "scene_asset_import",
@@ -3937,7 +3937,7 @@
     },
     {
       "id": "butterfly_wing_02",
-      "file": "assets/animations/scenes/stadtpark/butterfly_wing_02.png",
+      "file": "assets/animations/scenes/S09_stadtpark/butterfly_wing_02.png",
       "phase": "MVP",
       "status": "draft",
       "source": "scene_asset_import",
@@ -3951,7 +3951,7 @@
     },
     {
       "id": "butterfly_wing_03",
-      "file": "assets/animations/scenes/stadtpark/butterfly_wing_03.png",
+      "file": "assets/animations/scenes/S09_stadtpark/butterfly_wing_03.png",
       "phase": "MVP",
       "status": "draft",
       "source": "scene_asset_import",
@@ -3965,7 +3965,7 @@
     },
     {
       "id": "butterfly_wing_04",
-      "file": "assets/animations/scenes/stadtpark/butterfly_wing_04.png",
+      "file": "assets/animations/scenes/S09_stadtpark/butterfly_wing_04.png",
       "phase": "MVP",
       "status": "draft",
       "source": "scene_asset_import",
@@ -3979,7 +3979,7 @@
     },
     {
       "id": "car_ambient_overlay",
-      "file": "assets/animations/scenes/einkaufsstrasse/car_ambient_overlay.png",
+      "file": "assets/animations/scenes/S07_stadtstrasse_02/car_ambient_overlay.png",
       "phase": "MVP",
       "status": "draft",
       "source": "scene_asset_import",
@@ -3993,7 +3993,7 @@
     },
     {
       "id": "cloud_ambient_overlay",
-      "file": "assets/animations/scenes/stadtpark/cloud_ambient_overlay.png",
+      "file": "assets/animations/scenes/S09_stadtpark/cloud_ambient_overlay.png",
       "phase": "MVP",
       "status": "draft",
       "source": "scene_asset_import",
@@ -4007,7 +4007,7 @@
     },
     {
       "id": "leaves_ambient_overlay",
-      "file": "assets/animations/scenes/stadtpark/leaves_ambient_overlay.png",
+      "file": "assets/animations/scenes/S09_stadtpark/leaves_ambient_overlay.png",
       "phase": "MVP",
       "status": "draft",
       "source": "scene_asset_import",
@@ -4021,7 +4021,7 @@
     },
     {
       "id": "windblown_leaves_overlay",
-      "file": "assets/animations/scenes/stadtpark/windblown_leaves_overlay.png",
+      "file": "assets/animations/scenes/S09_stadtpark/windblown_leaves_overlay.png",
       "phase": "MVP",
       "status": "draft",
       "source": "scene_asset_import",
@@ -4035,7 +4035,7 @@
     },
     {
       "id": "rain_streaks_overlay",
-      "file": "assets/animations/scenes/wetter/rain_streaks_overlay.png",
+      "file": "assets/animations/scenes/_shared/rain_streaks_overlay.png",
       "phase": "MVP",
       "status": "draft",
       "source": "scene_asset_import",
@@ -4049,7 +4049,7 @@
     },
     {
       "id": "sun_rays_overlay",
-      "file": "assets/animations/scenes/wetter/sun_rays_overlay.png",
+      "file": "assets/animations/scenes/_shared/sun_rays_overlay.png",
       "phase": "MVP",
       "status": "draft",
       "source": "scene_asset_import",
@@ -4063,7 +4063,7 @@
     },
     {
       "id": "dust_pollen_overlay",
-      "file": "assets/animations/scenes/growzelt/dust_pollen_overlay.png",
+      "file": "assets/animations/scenes/S05_schlafzimmer_growzelt/dust_pollen_overlay.png",
       "phase": "MVP",
       "status": "draft",
       "source": "scene_asset_import",

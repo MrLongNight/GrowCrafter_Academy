@@ -81,9 +81,9 @@ Diese 25 Verzeichnisse enthalten aktuell ausschließlich eine README oder einen 
 - `assets/animations/szenen/`
 - `assets/atlases/`
 - `assets/audio/scene-audio/`
-- `assets/backgrounds/entsorgung/`
-- `assets/backgrounds/growshop/`
-- `assets/backgrounds/job/`
+- `assets/backgrounds/S11_entsorgung/`
+- `assets/backgrounds/S01_growshop/`
+- `assets/backgrounds/S10_job_lager/`
 - `assets/backgrounds/wohnung/`
 - `assets/content/de/`
 - `assets/content/en/`
@@ -91,8 +91,8 @@ Diese 25 Verzeichnisse enthalten aktuell ausschließlich eine README oder einen 
 - `assets/source/generated/pflanzen/wachstum/`
 - `assets/source/generated/pflanzen/zustaende/bluete/`
 - `assets/source/generated/pflanzen/zustaende/vegetativ/`
-- `assets/source/references/growshop/`
-- `assets/source/references/mutterpflanzenraum/`
+- `assets/source/references/S01_growshop/`
+- `assets/source/references/S02_seedshop/`
 - `assets/source/references/wohnung/`
 - `assets/sprites/charakter/`
 - `assets/sprites/pflanzen/stecklinge/`
@@ -118,3 +118,8 @@ Diese Ordner bleiben nur bestehen, solange sie einen konkreten geplanten Asset-S
 3. Die 30 neuen CC0-Dateien lokal per SHA-256 gegen die Upstream-Werte prüfen.
 4. Alle 5 Musiktracks auf Telefonlautsprechern/Kopfhörern und Crossfade-Enden abhören.
 5. Die 23 importierten Szenenhintergründe und 15 Overlays/Animationsframes visuell prüfen; erst danach als approved markieren und in `pubspec.yaml` für den Runtime-Build einbinden.
+
+
+## Kanonische Szenen-IDs (gültig)
+
+Seit der Szenen-Neuordnung gilt ausschließlich das verbindliche Register in `docs/assets/SCENE_REGISTRY.md`. Frühere Verzeichnisnamen aus diesem historischen Struktur-Audit sind keine gültigen Szenen-IDs mehr. Laufzeit- und Pipeline-Pfade verwenden `game_assets/scenes/<Szenen-ID>/`.

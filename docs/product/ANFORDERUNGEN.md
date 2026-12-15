@@ -148,12 +148,12 @@ Problem: Ohne legalen Markt hat die Ernte keinen Geldwert. Lösung: Die Belohnun
   3. Wiederholung/mehrere Verstöße: Equipment-Einziehung, Pflanzen vernichtet, Bewährung. Wer die Geldstrafe nicht zahlen kann, muss Equipment mit Verlust verkaufen
   4. Haft nur bei schweren oder wiederholten Fällen (z. B. deutlich zu viele Pflanzen + Weitergabe, Rückfall während Bewährung): Zeitsprung, Pflanzen sterben, Skills bleiben, etwas Coin aus dem Knastjob für ein Starter-Set
 - **Kein Game Over** durch Strafe, Rückschlag statt Ende. ✅
-- Szenen für Konsumverbotszonen und Besitzmengen unterwegs (kein Konsum-Gameplay) als Lernszene „Stadtpark/Spaziergang“, Phase F12. 🔶 (Ersetzt den Joint-Park.)
+- Szenen für Konsumverbotszonen und Besitzmengen unterwegs (kein Konsum-Gameplay) als Lernszene `S09_stadtpark` – Stadtpark/Spaziergang, Phase F12. 🔶 (Ersetzt den Joint-Park.)
 
 ## 12. Szenen und Charakter
 
-- **MVP-Szenen:** Wohnung (Wohnraum + Zelt) und Growshop (statisches Bild mit Kategorien), plus Job-Overlay und Entsorgungs-Moment (Biotonne). ✅
-- **Später:** Baumarkt (Living-Soil-Zutaten), Stecklings-Mutterpflanzenraum, Balkon/Garten, Job-Szenen, Knast, Endszene. ✅
+- **MVP-Szenen:** `S01_growshop`, `S02_seedshop`, `S03_wohnzimmer`, `S04_schlafzimmer`, `S05_schlafzimmer_growzelt`, `S10_job_lager` und `S11_entsorgung`; `S06_stadtstrasse_01` und `S07_stadtstrasse_02` verbinden Wohnung und Stadt bzw. Growshop (Biotonne). ✅
+- **Später:** Baumarkt (Living-Soil-Zutaten), `S08_balkon` als Outdoor-Anbaufläche und weitere Job-Szenen, Knast, Endszene. ✅
 - **Charakter:** MVP einfacher Charakter (Laufen, Stehen, Interagieren), anpassbar (Hautfarbe, Haare, Kleidung), kein aufwendiger Editor. Später: voller Editor, mehr Animationen. ✅ Umsetzungsvorschlag (Teile-Puppe statt Vollframes) in ASSETS.md.
 - **Charakter-Verfügbarkeit:** werktags 8 h bei der Arbeit, siehe Jobs.
 

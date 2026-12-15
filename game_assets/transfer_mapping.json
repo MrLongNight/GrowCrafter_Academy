@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "source_folder_id": "1LCEfE12TT5wLepw6aqlqmcrJuBkD3yPb",
-  "batch_manifest": "growshop_updates_manifest.json + wohnzimmer_batch_manifest.json",
+  "batch_manifest": "S01_growshop_updates_manifest.json + S03_wohnzimmer_batch_manifest.json",
   "items": [
     {
       "source_filename": "1797155277034.jpg",
-      "repo_target_path": "game_assets/scenes/growshop/l1_base/cleanplate__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l1_base/cleanplate__full__raw_NEW.jpg",
       "detected_content": "Leerer Growshop-Innenraum mit Regalen, Theke, Fenster und Deckenlampen; Clean Plate.",
       "mode": "full",
       "size_class": "raw",
@@ -14,7 +14,7 @@
     },
     {
       "source_filename": "1797155286220.jpg",
-      "repo_target_path": "game_assets/scenes/stadt_strasse_01/l1_base/stadt_strasse_01__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S06_stadtstrasse_01/l1_base/S06_stadtstrasse_01__full__raw_NEW.jpg",
       "detected_content": "Frontaler Straßen-Hintergrund mit Häuserzeile bei Tageslicht.",
       "mode": "full",
       "size_class": "raw",
@@ -23,7 +23,7 @@
     },
     {
       "source_filename": "1797155290423.jpg",
-      "repo_target_path": "game_assets/scenes/stadt_strasse_01/l1_base/stadt_strasse_01_abend__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S06_stadtstrasse_01/l1_base/S06_stadtstrasse_01_abend__full__raw_NEW.jpg",
       "detected_content": "Gleiche Häuserzeile bei warmem Abend-/Sonnenuntergangslicht.",
       "mode": "full",
       "size_class": "raw",
@@ -32,7 +32,7 @@
     },
     {
       "source_filename": "1797155294364.jpg",
-      "repo_target_path": "game_assets/scenes/stadt_strasse_01/l1_base/stadt_strasse_01_nacht__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S06_stadtstrasse_01/l1_base/S06_stadtstrasse_01_nacht__full__raw_NEW.jpg",
       "detected_content": "Gleiche Häuserzeile bei Nacht mit Mond und beleuchteten Fenstern.",
       "mode": "full",
       "size_class": "raw",
@@ -41,7 +41,7 @@
     },
     {
       "source_filename": "1797155298329.jpg",
-      "repo_target_path": "game_assets/scenes/stadt_strasse_01/l1_base/stadt_strasse_01_regen__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S06_stadtstrasse_01/l1_base/S06_stadtstrasse_01_regen__full__raw_NEW.jpg",
       "detected_content": "Gleiche Häuserzeile bei Regen mit nasser Straße und grauem Himmel.",
       "mode": "full",
       "size_class": "raw",
@@ -131,7 +131,7 @@
     },
     {
       "source_filename": "1797155333075.jpg",
-      "repo_target_path": "game_assets/scenes/growshop/l2_dynamic/shopkeeper_pose_variants__grid3x1__l_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_pose_variants__grid3x1__l_NEW.jpg",
       "detected_content": "Drei Ganzkörper-Posen des Growshop-Verkäufers: neutral, winkend und erklärend.",
       "mode": "grid3x1",
       "size_class": "l",
@@ -140,7 +140,7 @@
     },
     {
       "source_filename": "1797155335227.jpg",
-      "repo_target_path": "game_assets/scenes/growshop/l2_dynamic/shopkeeper_gesture_variants__grid3x1__l_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_gesture_variants__grid3x1__l_NEW.jpg",
       "detected_content": "Drei Ganzkörper-Gestenvarianten des Verkäufers mit aktiver Handbewegung.",
       "mode": "grid3x1",
       "size_class": "l",
@@ -149,7 +149,7 @@
     },
     {
       "source_filename": "1797155338684.jpg",
-      "repo_target_path": "game_assets/scenes/growshop/l2_dynamic/shop_customers_variants__grid3x1__l_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/shop_customers_variants__grid3x1__l_NEW.jpg",
       "detected_content": "Drei Kundenfiguren: Hoodie-Kunde von hinten, Kundin mit Flasche und älterer Kunde mit Tasche.",
       "mode": "grid3x1",
       "size_class": "l",
@@ -158,7 +158,7 @@
     },
     {
       "source_filename": "1797155342218.jpg",
-      "repo_target_path": "game_assets/scenes/growshop/l2_dynamic/shop_customers_interactions__grid3x1__l_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/shop_customers_interactions__grid3x1__l_NEW.jpg",
       "detected_content": "Drei Kunden-Interaktionsposen im Laden mit unterschiedlichen Blickrichtungen und Kleidung.",
       "mode": "grid3x1",
       "size_class": "l",
@@ -167,7 +167,7 @@
     },
     {
       "source_filename": "1797155344347.jpg",
-      "repo_target_path": "game_assets/scenes/growshop/l2_dynamic/growshop_supply_props__grid3x2__m_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/growshop_supply_props__grid3x2__m_NEW.jpg",
       "detected_content": "Sechs Shop-Versorgungsprops: Substrat, Kartons, Kisten, Schirmständer und Rollenware.",
       "mode": "grid3x2",
       "size_class": "m",
@@ -176,7 +176,7 @@
     },
     {
       "source_filename": "1797155347969.jpg",
-      "repo_target_path": "game_assets/scenes/growshop/l2_dynamic/growshop_equipment_catalog__grid3x3__s_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/growshop_equipment_catalog__grid3x3__s_NEW.jpg",
       "detected_content": "Neun Growshop-Equipment- und Produktgruppen in einem visuell erkennbaren 3×3-Raster, darunter Behälter, Messgeräte, Ventilatoren und Zubehör.",
       "mode": "grid3x3",
       "size_class": "s",
@@ -185,7 +185,7 @@
     },
     {
       "source_filename": "1797155362109.jpg",
-      "repo_target_path": "game_assets/scenes/growshop/l2_dynamic/shopkeeper_idle__loop4x1__l_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_idle__loop4x1__l_NEW.jpg",
       "detected_content": "Growshop-Verkäufer Ganzkörper-Idle-Loop mit vier Frames; neutral, Atmen und Blinzeln.",
       "mode": "loop4x1",
       "size_class": "l",
@@ -194,7 +194,7 @@
     },
     {
       "source_filename": "1797155364609.jpg",
-      "repo_target_path": "game_assets/scenes/growshop/l2_dynamic/shopkeeper_talk__loop4x1__l_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_talk__loop4x1__l_NEW.jpg",
       "detected_content": "Growshop-Verkäufer Ganzkörper-Sprechloop mit vier erklärenden Hand-/Mundposen.",
       "mode": "loop4x1",
       "size_class": "l",
@@ -203,7 +203,7 @@
     },
     {
       "source_filename": "1797155367256.jpg",
-      "repo_target_path": "game_assets/scenes/growshop/l2_dynamic/customer_hoodie_browse__loop4x1__l_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/customer_hoodie_browse__loop4x1__l_NEW.jpg",
       "detected_content": "Hoodie-Kunde mit Rucksack beim Stöbern am Regal; vier Frames mit Regalanschnitt.",
       "mode": "loop4x1",
       "size_class": "l",
@@ -212,7 +212,7 @@
     },
     {
       "source_filename": "1797155373006.jpg",
-      "repo_target_path": "game_assets/scenes/growshop/l2_dynamic/customer_tote_browse__loop4x1__l_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/customer_tote_browse__loop4x1__l_NEW.jpg",
       "detected_content": "Kundin mit Stoffbeutel beim Stöbern und Prüfen einer Flasche am Regal; vier Frames.",
       "mode": "loop4x1",
       "size_class": "l",
@@ -221,7 +221,7 @@
     },
     {
       "source_filename": "1797155375405.jpg",
-      "repo_target_path": "game_assets/scenes/growshop/l2_dynamic/shopkeeper_wave__loop4x1__l_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_wave__loop4x1__l_NEW.jpg",
       "detected_content": "Growshop-Verkäufer winkt in vier aufeinanderfolgenden Frames zur Begrüßung.",
       "mode": "loop4x1",
       "size_class": "l",
@@ -230,7 +230,7 @@
     },
     {
       "source_filename": "1797155377855.jpg",
-      "repo_target_path": "game_assets/scenes/growshop/l2_dynamic/shopkeeper_clipboard__loop4x1__l_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_clipboard__loop4x1__l_NEW.jpg",
       "detected_content": "Growshop-Verkäufer macht Notizen auf einem Klemmbrett; vier Frames.",
       "mode": "loop4x1",
       "size_class": "l",
@@ -239,7 +239,7 @@
     },
     {
       "source_filename": "1797155383030.jpg",
-      "repo_target_path": "game_assets/scenes/growshop/l2_dynamic/shopkeeper_upper_idle__loop4x2__l_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_idle__loop4x2__l_NEW.jpg",
       "detected_content": "Acht Oberkörper-Frames des Verkäufers für Idle, Blinzeln und Kopfreaktionen.",
       "mode": "loop4x2",
       "size_class": "l",
@@ -248,7 +248,7 @@
     },
     {
       "source_filename": "1797155385352.jpg",
-      "repo_target_path": "game_assets/scenes/growshop/l2_dynamic/shopkeeper_upper_talk__loop4x2__l_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_talk__loop4x2__l_NEW.jpg",
       "detected_content": "Acht Oberkörper-Frames des Verkäufers mit Gesprächs- und Handgesten.",
       "mode": "loop4x2",
       "size_class": "l",
@@ -257,7 +257,7 @@
     },
     {
       "source_filename": "1797155387623.jpg",
-      "repo_target_path": "game_assets/scenes/growshop/l2_dynamic/shopkeeper_upper_explain__loop4x2__l_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_explain__loop4x2__l_NEW.jpg",
       "detected_content": "Acht Oberkörper-Frames des Verkäufers mit Beratungs- und Präsentationsgesten.",
       "mode": "loop4x2",
       "size_class": "l",
@@ -266,7 +266,7 @@
     },
     {
       "source_filename": "1797155402992.jpg",
-      "repo_target_path": "game_assets/scenes/growshop/l2_dynamic/shopkeeper_upper_react__loop4x2__l_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_react__loop4x2__l_NEW.jpg",
       "detected_content": "Acht Oberkörper-Frames des Verkäufers mit Daumen hoch, Jubel und Reaktion an der Theke.",
       "mode": "loop4x2",
       "size_class": "l",
@@ -275,7 +275,7 @@
     },
     {
       "source_filename": "1797155408207.jpg",
-      "repo_target_path": "game_assets/scenes/growshop/l2_dynamic/growshop_equipment_props__grid4x4__s_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/growshop_equipment_props__grid4x4__s_NEW.jpg",
       "detected_content": "16 verschiedene Equipment-Props, unter anderem Controller, Behälter, Netze, Lampen und Pflegemittel.",
       "mode": "grid4x4",
       "size_class": "s",
@@ -284,7 +284,7 @@
     },
     {
       "source_filename": "1797155410378.jpg",
-      "repo_target_path": "game_assets/scenes/growshop/l2_dynamic/growshop_counter_props__grid4x3__s_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/growshop_counter_props__grid4x3__s_NEW.jpg",
       "detected_content": "12 Shop-Theken- und Kassenprops wie Kasse, Produktdisplay, Vorratsglas, Ventilator und Werkzeug.",
       "mode": "grid4x3",
       "size_class": "s",
@@ -293,7 +293,7 @@
     },
     {
       "source_filename": "1797155412412.jpg",
-      "repo_target_path": "game_assets/scenes/growshop/l2_dynamic/growshop_knowledge_posters__grid4x3__m_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/growshop_knowledge_posters__grid4x3__m_NEW.jpg",
       "detected_content": "12 kleine illustrierte Growshop-Poster und Infokarten mit Pflanzen-, Klima- und Pflegehinweisen.",
       "mode": "grid4x3",
       "size_class": "m",
@@ -302,7 +302,7 @@
     },
     {
       "source_filename": "1797155418766.jpg",
-      "repo_target_path": "game_assets/scenes/growshop/l2_dynamic/shop_cat_sleep_variants__grid4x4__s_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/shop_cat_sleep_variants__grid4x4__s_NEW.jpg",
       "detected_content": "16 Varianten einer schlafenden orangefarbenen Shop-Katze in zusammengerollter Pose.",
       "mode": "grid4x4",
       "size_class": "s",
@@ -311,7 +311,7 @@
     },
     {
       "source_filename": "1797155422390.jpg",
-      "repo_target_path": "game_assets/scenes/growshop/l2_dynamic/shop_cat_action_variants__grid4x4__s_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/shop_cat_action_variants__grid4x4__s_NEW.jpg",
       "detected_content": "16 Katzen-Posen und Zustände, darunter Sitzen, Liegen, Lecken und Aufstehen.",
       "mode": "grid4x4",
       "size_class": "s",
@@ -320,7 +320,7 @@
     },
     {
       "source_filename": "1797155424179.jpg",
-      "repo_target_path": "game_assets/scenes/growshop/l2_dynamic/shop_cat_poses__grid4x3__s_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/shop_cat_poses__grid4x3__s_NEW.jpg",
       "detected_content": "12 Katzen-Posen mit Sitzen, Pfotenheben, Gähnen, Miauen und Putzen.",
       "mode": "grid4x3",
       "size_class": "s",
@@ -329,7 +329,7 @@
     },
     {
       "source_filename": "1797155441485.jpg",
-      "repo_target_path": "game_assets/scenes/growshop/l2_dynamic/growshop_small_props__grid5x4__s_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/growshop_small_props__grid5x4__s_NEW.jpg",
       "detected_content": "20 kleine Shop- und Pflegeprops, darunter Messgerät, Gießkanne, Sprüher, Schere, Töpfe und Werkzeuge.",
       "mode": "grid5x4",
       "size_class": "s",
@@ -338,7 +338,7 @@
     },
     {
       "source_filename": "1797155444839.jpg",
-      "repo_target_path": "game_assets/scenes/growshop/l2_dynamic/growshop_drinks__grid5x4__xs_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/growshop_drinks__grid5x4__xs_NEW.jpg",
       "detected_content": "20 Getränkebecher-Varianten in fünf Spalten und vier Getränkereihen.",
       "mode": "grid5x4",
       "size_class": "xs",
@@ -347,7 +347,7 @@
     },
     {
       "source_filename": "1797155516294.jpg",
-      "repo_target_path": "game_assets/scenes/growshop/l2_dynamic/growshop_equipment_action_loops__loop4x3__s_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/growshop_equipment_action_loops__loop4x3__s_NEW.jpg",
       "detected_content": "Drei unabhängige 4-Frame-Equipment-Loops zeilenweise: Clip-Ventilator, Klima-Controller und Sprühgerät.",
       "mode": "loop4x3",
       "size_class": "s",
@@ -356,7 +356,7 @@
     },
     {
       "source_filename": "1797155524322.jpg",
-      "repo_target_path": "game_assets/scenes/growshop/l2_dynamic/animated_props__loop4x4__s_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/animated_props__loop4x4__s_NEW.jpg",
       "detected_content": "16 Frames in vier unabhängigen zeilenweisen Loops: DWC-Eimer, Clip-Ventilator, Klima-Controller und Luftbefeuchter.",
       "mode": "loop4x4",
       "size_class": "s",
@@ -365,7 +365,7 @@
     },
     {
       "source_filename": "1797155530977.jpg",
-      "repo_target_path": "game_assets/scenes/growshop/l3_occlusion/door_security__loop4x3__xl_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW.jpg",
       "detected_content": "12 Frames in drei unabhängigen zeilenweisen Sequenzen: Glastür, Überwachungskamera und Türrahmen-Personensensor.",
       "mode": "loop4x3",
       "size_class": "xl",
@@ -374,7 +374,7 @@
     },
     {
       "source_filename": "1797155534948.jpg",
-      "repo_target_path": "game_assets/scenes/growshop/l4_fx_light/lights_ceiling_white__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l4_fx_light/lights_ceiling_white__full__raw_NEW.jpg",
       "detected_content": "Drei warme weiße Deckenlichtkegel auf schwarzem Hintergrund für Screen-Blend.",
       "mode": "full",
       "size_class": "raw",
@@ -383,7 +383,7 @@
     },
     {
       "source_filename": "1797155536614.jpg",
-      "repo_target_path": "game_assets/scenes/growshop/l4_fx_light/tent_magenta_glow__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l4_fx_light/tent_magenta_glow__full__raw_NEW.jpg",
       "detected_content": "Weicher magentafarbener Glow von links unten auf schwarzem Hintergrund.",
       "mode": "full",
       "size_class": "raw",
@@ -392,7 +392,7 @@
     },
     {
       "source_filename": "1797155540550.jpg",
-      "repo_target_path": "game_assets/scenes/growshop/l4_fx_light/window_rain_streaks__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l4_fx_light/window_rain_streaks__full__raw_NEW.jpg",
       "detected_content": "Basisphase A der Regen-Schlieren auf den rechten Schaufensterflächen; schwarzer Hintergrund.",
       "mode": "full",
       "size_class": "raw",
@@ -401,7 +401,7 @@
     },
     {
       "source_filename": "1797155543150.jpg",
-      "repo_target_path": "game_assets/scenes/growshop/l4_fx_light/window_sunbeams__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l4_fx_light/window_sunbeams__full__raw_NEW.jpg",
       "detected_content": "Basisphase A goldener Sonnenstrahlen vom oberen rechten Schaufenster auf schwarzem Hintergrund.",
       "mode": "full",
       "size_class": "raw",
@@ -410,7 +410,7 @@
     },
     {
       "source_filename": "1797155562072.jpg",
-      "repo_target_path": "game_assets/scenes/growshop/l4_fx_light/lights_ceiling_disco_a__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l4_fx_light/lights_ceiling_disco_a__full__raw_NEW.jpg",
       "detected_content": "Disco-Phase A: drei Lichtkegel in Cyan, Orange und Magenta auf schwarzem Hintergrund.",
       "mode": "full",
       "size_class": "raw",
@@ -419,7 +419,7 @@
     },
     {
       "source_filename": "1797155564785.jpg",
-      "repo_target_path": "game_assets/scenes/growshop/l4_fx_light/lights_ceiling_disco_b__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l4_fx_light/lights_ceiling_disco_b__full__raw_NEW.jpg",
       "detected_content": "Disco-Phase B: drei Lichtkegel in Grün, Violett und Cyan mit Bokeh auf schwarzem Hintergrund.",
       "mode": "full",
       "size_class": "raw",
@@ -428,7 +428,7 @@
     },
     {
       "source_filename": "1797155569558.jpg",
-      "repo_target_path": "game_assets/scenes/growshop/l4_fx_light/tent_magenta_flare_a__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l4_fx_light/tent_magenta_flare_a__full__raw_NEW.jpg",
       "detected_content": "Lens-Flare A: pink-magenta Lichtkern, horizontaler Streifen und zwei Bokeh-Ringe.",
       "mode": "full",
       "size_class": "raw",
@@ -437,7 +437,7 @@
     },
     {
       "source_filename": "1797155572953.jpg",
-      "repo_target_path": "game_assets/scenes/growshop/l4_fx_light/tent_magenta_flare_b__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l4_fx_light/tent_magenta_flare_b__full__raw_NEW.jpg",
       "detected_content": "Lens-Flare B: pink-magenta Sternflare mit Halo und diagonalen Bokeh-Kreisen.",
       "mode": "full",
       "size_class": "raw",
@@ -446,7 +446,7 @@
     },
     {
       "source_filename": "1797155577378.jpg",
-      "repo_target_path": "game_assets/scenes/growshop/l4_fx_light/window_rain_streaks_b__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l4_fx_light/window_rain_streaks_b__full__raw_NEW.jpg",
       "detected_content": "Regen-Frame B mit versetzten schrägen Tropfenschlieren und Rinnsalen auf schwarzem Hintergrund.",
       "mode": "full",
       "size_class": "raw",
@@ -455,7 +455,7 @@
     },
     {
       "source_filename": "1797155578866.jpg",
-      "repo_target_path": "game_assets/scenes/growshop/l4_fx_light/window_rain_streaks_c__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l4_fx_light/window_rain_streaks_c__full__raw_NEW.jpg",
       "detected_content": "Regen-Frame C mit weiterer versetzter Phase der Tropfenschlieren auf schwarzem Hintergrund.",
       "mode": "full",
       "size_class": "raw",
@@ -464,7 +464,7 @@
     },
     {
       "source_filename": "1797155583120.jpg",
-      "repo_target_path": "game_assets/scenes/growshop/l4_fx_light/window_sunbeams_b__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l4_fx_light/window_sunbeams_b__full__raw_NEW.jpg",
       "detected_content": "Sonnenstrahlen-Variante B mit kompakterem, steilerem Bündel goldener Strahlen.",
       "mode": "full",
       "size_class": "raw",
@@ -473,7 +473,7 @@
     },
     {
       "source_filename": "1797155585293.jpg",
-      "repo_target_path": "game_assets/scenes/growshop/l4_fx_light/window_sunbeams_c__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l4_fx_light/window_sunbeams_c__full__raw_NEW.jpg",
       "detected_content": "Sonnenstrahlen-Variante C mit drei schmalen, kürzeren Strahlen und Staubpartikeln.",
       "mode": "full",
       "size_class": "raw",
@@ -482,7 +482,7 @@
     },
     {
       "source_filename": "1797155591796.jpg",
-      "repo_target_path": "game_assets/scenes/growshop/l4_fx_light/window_snow_a__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l4_fx_light/window_snow_a__full__raw_NEW.jpg",
       "detected_content": "Schneefall-Frame A mit weißen und eisblauen Flocken auf den rechten Glasflächen; schwarzer Hintergrund.",
       "mode": "full",
       "size_class": "raw",
@@ -491,7 +491,7 @@
     },
     {
       "source_filename": "1797155593803.jpg",
-      "repo_target_path": "game_assets/scenes/growshop/l4_fx_light/window_snow_b__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l4_fx_light/window_snow_b__full__raw_NEW.jpg",
       "detected_content": "Schneefall-Frame B mit leicht versetzt und schräg im Wind treibenden Flocken.",
       "mode": "full",
       "size_class": "raw",
@@ -500,7 +500,7 @@
     },
     {
       "source_filename": "1797187765183.jpg",
-      "repo_target_path": "game_assets/scenes/wohnzimmer/l1_base/cleanplate__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l1_base/cleanplate__full__raw_NEW.jpg",
       "layer": "l1_base",
       "mode": "full",
       "size_class": "raw",
@@ -508,7 +508,7 @@
     },
     {
       "source_filename": "1797187768086.jpg",
-      "repo_target_path": "game_assets/scenes/wohnzimmer/l0_behind/window_view_day__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l0_behind/window_view_day__full__raw_NEW.jpg",
       "layer": "l0_behind",
       "mode": "full",
       "size_class": "raw",
@@ -516,7 +516,7 @@
     },
     {
       "source_filename": "1797187770449.jpg",
-      "repo_target_path": "game_assets/scenes/wohnzimmer/l0_behind/window_view_night__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l0_behind/window_view_night__full__raw_NEW.jpg",
       "layer": "l0_behind",
       "mode": "full",
       "size_class": "raw",
@@ -524,7 +524,7 @@
     },
     {
       "source_filename": "1797187773010.jpg",
-      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/houseplants_set__grid3x2__m_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/houseplants_set__grid3x2__m_NEW.jpg",
       "layer": "l2_dynamic",
       "mode": "grid3x2",
       "size_class": "m",
@@ -532,7 +532,7 @@
     },
     {
       "source_filename": "1797187775527.jpg",
-      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/furniture_main__grid2x2__xl_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/furniture_main__grid2x2__xl_NEW.jpg",
       "layer": "l2_dynamic",
       "mode": "grid2x2",
       "size_class": "xl",
@@ -540,7 +540,7 @@
     },
     {
       "source_filename": "1797187778082.jpg",
-      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/room_props_m__grid4x4__m_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/room_props_m__grid4x4__m_NEW.jpg",
       "layer": "l2_dynamic",
       "mode": "grid4x4",
       "size_class": "m",
@@ -548,7 +548,7 @@
     },
     {
       "source_filename": "1797187780646.jpg",
-      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/designer_ceiling_lamps__grid2x2__m_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/designer_ceiling_lamps__grid2x2__m_NEW.jpg",
       "layer": "l2_dynamic",
       "mode": "grid2x2",
       "size_class": "m",
@@ -556,7 +556,7 @@
     },
     {
       "source_filename": "1797187783288.jpg",
-      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/designer_ceiling_lamps_colors__grid2x2__m_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/designer_ceiling_lamps_colors__grid2x2__m_NEW.jpg",
       "layer": "l2_dynamic",
       "mode": "grid2x2",
       "size_class": "m",
@@ -564,7 +564,7 @@
     },
     {
       "source_filename": "1797187785906.jpg",
-      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/designer_floor_lamps__grid6x2__l_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/designer_floor_lamps__grid6x2__l_NEW.jpg",
       "layer": "l2_dynamic",
       "mode": "grid6x2",
       "size_class": "l",
@@ -572,7 +572,7 @@
     },
     {
       "source_filename": "1797187788104.jpg",
-      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/decor_posters_s__grid3x2__s_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/decor_posters_s__grid3x2__s_NEW.jpg",
       "layer": "l2_dynamic",
       "mode": "grid3x2",
       "size_class": "s",
@@ -580,7 +580,7 @@
     },
     {
       "source_filename": "1797187811588.jpg",
-      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/tech_clock_props__grid4x3__xs_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/tech_clock_props__grid4x3__xs_NEW.jpg",
       "layer": "l2_dynamic",
       "mode": "grid4x3",
       "size_class": "xs",
@@ -588,7 +588,7 @@
     },
     {
       "source_filename": "1797187813520.jpg",
-      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/home_swap_props__grid4x3__xs_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/home_swap_props__grid4x3__xs_NEW.jpg",
       "layer": "l2_dynamic",
       "mode": "grid4x3",
       "size_class": "xs",
@@ -596,7 +596,7 @@
     },
     {
       "source_filename": "1797187816202.jpg",
-      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/anim_fan_ceiling__loop4x2__m_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/anim_fan_ceiling__loop4x2__m_NEW.jpg",
       "layer": "l2_dynamic",
       "mode": "loop4x2",
       "size_class": "m",
@@ -604,7 +604,7 @@
     },
     {
       "source_filename": "1797187821612.jpg",
-      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/anim_curtains_tea__loop4x2__s_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/anim_curtains_tea__loop4x2__s_NEW.jpg",
       "layer": "l2_dynamic",
       "mode": "loop4x2",
       "size_class": "s",
@@ -612,7 +612,7 @@
     },
     {
       "source_filename": "1797187824119.jpg",
-      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/anim_plant_clock__loop4x2__s_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/anim_plant_clock__loop4x2__s_NEW.jpg",
       "layer": "l2_dynamic",
       "mode": "loop4x2",
       "size_class": "s",
@@ -620,7 +620,7 @@
     },
     {
       "source_filename": "1797187838894.jpg",
-      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/anim_window_street__loop4x2__m_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/anim_window_street__loop4x2__m_NEW.jpg",
       "layer": "l2_dynamic",
       "mode": "loop4x2",
       "size_class": "m",
@@ -628,7 +628,7 @@
     },
     {
       "source_filename": "1797187841787.jpg",
-      "repo_target_path": "game_assets/scenes/wohnzimmer/l4_fx_light/lights_room_on__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l4_fx_light/lights_room_on__full__raw_NEW.jpg",
       "layer": "l4_fx_light",
       "mode": "full",
       "size_class": "raw",
@@ -636,7 +636,7 @@
     },
     {
       "source_filename": "1797187844219.jpg",
-      "repo_target_path": "game_assets/scenes/wohnzimmer/l4_fx_light/ambient_lila_blau_pink__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l4_fx_light/ambient_lila_blau_pink__full__raw_NEW.jpg",
       "layer": "l4_fx_light",
       "mode": "full",
       "size_class": "raw",
@@ -644,7 +644,7 @@
     },
     {
       "source_filename": "1797187847123.jpg",
-      "repo_target_path": "game_assets/scenes/wohnzimmer/l4_fx_light/sunbeams_day__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l4_fx_light/sunbeams_day__full__raw_NEW.jpg",
       "layer": "l4_fx_light",
       "mode": "full",
       "size_class": "raw",
@@ -652,7 +652,7 @@
     },
     {
       "source_filename": "1797187851338.jpg",
-      "repo_target_path": "game_assets/scenes/wohnzimmer/l4_fx_light/sunbeams_golden_hour__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l4_fx_light/sunbeams_golden_hour__full__raw_NEW.jpg",
       "layer": "l4_fx_light",
       "mode": "full",
       "size_class": "raw",
@@ -660,7 +660,7 @@
     },
     {
       "source_filename": "1797187873135.jpg",
-      "repo_target_path": "game_assets/scenes/wohnzimmer/l1_base/opposite_view__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l1_base/opposite_view__full__raw_NEW.jpg",
       "layer": "l1_base",
       "mode": "full",
       "size_class": "raw",
@@ -668,7 +668,7 @@
     },
     {
       "source_filename": "1797187876877.jpg",
-      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/tv_motorized__grid2x1__l_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/tv_motorized__grid2x1__l_NEW.jpg",
       "layer": "l2_dynamic",
       "mode": "grid2x1",
       "size_class": "l",
@@ -676,7 +676,7 @@
     },
     {
       "source_filename": "1797187879689.jpg",
-      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/robot_humidifier_zombie__loop5x3__m_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/robot_humidifier_zombie__loop5x3__m_NEW.jpg",
       "layer": "l2_dynamic",
       "mode": "loop5x3",
       "size_class": "m",
@@ -684,7 +684,7 @@
     },
     {
       "source_filename": "1797187883730.jpg",
-      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/battery_phone_notif__loop5x4__xs_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/battery_phone_notif__loop5x4__xs_NEW.jpg",
       "layer": "l2_dynamic",
       "mode": "loop5x4",
       "size_class": "xs",
@@ -692,7 +692,7 @@
     },
     {
       "source_filename": "1797187885855.jpg",
-      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/tv_content_loops__loop4x3__m_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops__loop4x3__m_NEW.jpg",
       "layer": "l2_dynamic",
       "mode": "loop4x3",
       "size_class": "m",
@@ -700,7 +700,7 @@
     },
     {
       "source_filename": "1797187894025.jpg",
-      "repo_target_path": "game_assets/scenes/wohnzimmer/l4_fx_light/tv_and_window_glow__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l4_fx_light/tv_and_window_glow__full__raw_NEW.jpg",
       "layer": "l4_fx_light",
       "mode": "full",
       "size_class": "raw",
@@ -708,7 +708,7 @@
     },
     {
       "source_filename": "1797187903103.jpg",
-      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/tv_content_loops_b__loop4x3__m_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_b__loop4x3__m_NEW.jpg",
       "layer": "l2_dynamic",
       "mode": "loop4x3",
       "size_class": "m",
@@ -716,7 +716,7 @@
     },
     {
       "source_filename": "1797187905632.jpg",
-      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/tv_content_loops_c__loop4x3__m_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_c__loop4x3__m_NEW.jpg",
       "layer": "l2_dynamic",
       "mode": "loop4x3",
       "size_class": "m",
@@ -724,7 +724,7 @@
     },
     {
       "source_filename": "1797187907688.jpg",
-      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/tv_content_loops_d__loop4x3__m_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_d__loop4x3__m_NEW.jpg",
       "layer": "l2_dynamic",
       "mode": "loop4x3",
       "size_class": "m",
@@ -732,7 +732,7 @@
     },
     {
       "source_filename": "1797187910265.jpg",
-      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/ai_robot_actions_a__loop5x2__l_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/ai_robot_actions_a__loop5x2__l_NEW.jpg",
       "layer": "l2_dynamic",
       "mode": "loop5x2",
       "size_class": "l",
@@ -740,7 +740,7 @@
     },
     {
       "source_filename": "1797187912683.jpg",
-      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/ai_robot_actions_b__loop5x2__l_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/ai_robot_actions_b__loop5x2__l_NEW.jpg",
       "layer": "l2_dynamic",
       "mode": "loop5x2",
       "size_class": "l",
@@ -748,7 +748,7 @@
     },
     {
       "source_filename": "1797187923802.jpg",
-      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/tv_boot_langdumm__loop4x3__m_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/tv_boot_langdumm__loop4x3__m_NEW.jpg",
       "layer": "l2_dynamic",
       "mode": "loop4x3",
       "size_class": "m",
@@ -756,7 +756,7 @@
     },
     {
       "source_filename": "1797187926701.jpg",
-      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/tv_news_weather__loop4x3__m_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/tv_news_weather__loop4x3__m_NEW.jpg",
       "layer": "l2_dynamic",
       "mode": "loop4x3",
       "size_class": "m",
@@ -764,7 +764,7 @@
     },
     {
       "source_filename": "1797187931830.jpg",
-      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/tv_fireplace_caribbean__loop4x3__m_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/tv_fireplace_caribbean__loop4x3__m_NEW.jpg",
       "layer": "l2_dynamic",
       "mode": "loop4x3",
       "size_class": "m",
@@ -772,7 +772,7 @@
     },
     {
       "source_filename": "1797187934438.jpg",
-      "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/tv_ring_jumpscare__loop4x3__m_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/tv_ring_jumpscare__loop4x3__m_NEW.jpg",
       "layer": "l2_dynamic",
       "mode": "loop4x3",
       "size_class": "m",

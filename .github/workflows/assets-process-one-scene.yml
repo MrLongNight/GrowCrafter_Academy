@@ -13,17 +13,17 @@ on:
         required: true
         type: choice
         options:
-          - balkon_terrasse
-          - entsorgung
-          - gemeinschaftsgarten
-          - growshop
-          - job
-          - mutterpflanzen_growroom
-          - schlafzimmer
-          - stadt_strasse_01
-          - stadt_strasse_02
-          - stadtpark
-          - wohnzimmer
+          - S01_growshop
+          - S02_seedshop
+          - S03_wohnzimmer
+          - S04_schlafzimmer
+          - S05_schlafzimmer_growzelt
+          - S06_stadtstrasse_01
+          - S07_stadtstrasse_02
+          - S08_balkon
+          - S09_stadtpark
+          - S10_job_lager
+          - S11_entsorgung
       force_reprocess:
         description: "Re-render this scene's declared sources even when current"
         required: false
@@ -39,7 +39,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: growcrafter-scene-image-${{ inputs.scene_id || 'growshop' }}
+  group: growcrafter-scene-image-${{ inputs.scene_id || 'S01_growshop' }}
   cancel-in-progress: false
 
 jobs:
@@ -66,8 +66,7 @@ jobs:
           else
             scene_id="$INPUT_SCENE_ID"
           fi
-          scene_id="${scene_id,,}"
-          if [[ ! "$scene_id" =~ ^[a-z0-9][a-z0-9_-]*$ ]]; then
+          if [[ ! "$scene_id" =~ ^[A-Za-z0-9][A-Za-z0-9_-]*$ ]]; then
             echo "::error::Invalid scene ID: $scene_id"
             exit 1
           fi

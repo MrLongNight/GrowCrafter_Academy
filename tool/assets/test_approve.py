@@ -11,7 +11,7 @@ class ApprovalTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name) / "game_assets"
-        self.folder = self.root / "scenes" / "growshop" / "l2_dynamic"
+        self.folder = self.root / "scenes" / "S01_growshop" / "l2_dynamic"
         self.folder.mkdir(parents=True)
         self.qa = self.folder / "fan_trans_QA.webp"
         self.qa.write_bytes(b"qa-frame")
@@ -29,7 +29,7 @@ class ApprovalTests(unittest.TestCase):
 
     def test_approval_renames_file_and_updates_metadata(self):
         result = approve_files(
-            self.root, ["scenes/growshop/l2_dynamic/fan_trans_QA.webp"],
+            self.root, ["scenes/S01_growshop/l2_dynamic/fan_trans_QA.webp"],
             approved_at="2026-12-13T23:00:00+01:00"
         )
         ok = self.folder / "fan_trans_OK.webp"
@@ -48,7 +48,7 @@ class ApprovalTests(unittest.TestCase):
         grouped = self.folder / "fan_trans_g01_f01_QA.webp"
         grouped.write_bytes(b"grouped-qa-frame")
 
-        resolved = _resolve_files(self.root, None, "growshop", "fan")
+        resolved = _resolve_files(self.root, None, "S01_growshop", "fan")
 
         self.assertEqual(resolved, [grouped])
 
@@ -56,14 +56,14 @@ class ApprovalTests(unittest.TestCase):
         ok = self.folder / "fan_trans_OK.webp"
         ok.write_bytes(b"existing-approved-frame")
         with self.assertRaisesRegex(FileExistsError, "already exists"):
-            approve_files(self.root, ["scenes/growshop/l2_dynamic/fan_trans_QA.webp"])
+            approve_files(self.root, ["scenes/S01_growshop/l2_dynamic/fan_trans_QA.webp"])
         self.assertEqual(ok.read_bytes(), b"existing-approved-frame")
         self.assertTrue(self.qa.is_file())
 
     def test_missing_metadata_record_rejects_approval(self):
         (self.folder / "assets_meta.json").write_text('{"assets":[]}', encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "metadata record"):
-            approve_files(self.root, ["scenes/growshop/l2_dynamic/fan_trans_QA.webp"])
+            approve_files(self.root, ["scenes/S01_growshop/l2_dynamic/fan_trans_QA.webp"])
         self.assertTrue(self.qa.is_file())
 
 

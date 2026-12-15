@@ -9,7 +9,7 @@ Format je Phase: **Ziel**, **Abhängigkeiten**, **Tasks** (Prompts), **Fertig we
 
 ---
 
-## F1 – Stecklinge, Mutterpflanzen, Klon-Szene
+## F1 – Stecklinge, Mutterpflanzen und `S02_seedshop`
 
 **Ziel:** Zweite Genetik-Quelle mit anderem Spielgefühl (teurer, schneller, empfindlich, identische Genetik).
 **Abhängigkeiten:** M3, M7.
@@ -17,7 +17,7 @@ Format je Phase: **Ziel**, **Abhängigkeiten**, **Tasks** (Prompts), **Fertig we
 - **F1.1 Steckling-Modell.** Prompt: Erweitere `Plant` um `origin (seed|cutting)`. Stecklinge starten im Wachstumsstadium (ohne Keimung), haben in den ersten 7–10 Sim-Tagen erhöhte Empfindlichkeit (Luftfeuchte hoch, wenig Licht, Welk-Risiko), Wurzelbildung als Zwischenstufe `rooting`. Genetik **identisch** (Phänotyp wird vom Elternteil kopiert, keine Streuung). Rechtsregel: unverwurzelt und ohne Medium zählt nicht zu den 3 Pflanzen, ab Einpflanzen als Pflanze (COMPLIANCE §1). Tests für Slot-Zählung.
 - **F1.2 Mutterpflanzen.** Prompt: Mutterpflanze als Pflanze im Slot (zählt zu den 3 Pflanzen). Zustand „Mutter“ (dauerhafte Vegetation, Lichtzyklus 18/6). `takeCuttings(motherId, count)` begrenzt nach Größe/Gesundheit, schwächt die Mutter kurz. Lernhinweis: Slots sind knapp, Entscheidung Ernte vs. Mutter. Tests.
 - **F1.3 Klon-Angebot im Shop.** Prompt: Stecklinge im Katalog (`kind: cutting`), kleine stabile Auswahl, selten wechselnd (`ShopRotation` Stecklings-Pool, wöchentlich nur 0–1 Wechsel), eigene Rabattaktionen. Preise über Samen (Config). Kaufen = Steckling im Inventar (zeitlich begrenzt haltbar, z. B. 48 Sim-Stunden, dann eingehen; Lernmoment „Transport/Stress“).
-- **F1.4 Mutterpflanzenraum-Szene.** Prompt: Eigene Growshop-Unterszene: Der Spieler sieht im Mutterpflanzenraum, wie der Verkäufer die gekauften Klone **frisch abschneidet** (kurze Animation, überspringbar). Assets in ASSETS.md Phase 2. Humorvolle Dialoge.
+- **F1.4 `S02_seedshop` – Seedshop / Mutterpflanzen-Growraum.** Prompt: Eigene Szene `S02_seedshop` (Seedshop / Mutterpflanzen-Growraum): Der Spieler sieht im Mutterpflanzenraum, wie der Verkäufer die gekauften Klone **frisch abschneidet** (kurze Animation, überspringbar). Assets in ASSETS.md Phase 2. Humorvolle Dialoge.
 - **F1.5 Lerninhalt Stecklinge.** Prompt: Content-Abschnitt (Basis + Vertiefung) „Stecklinge und Rechtsstand (Stand-Datum, umstritten)“, Quellen aus COMPLIANCE §1, Review-Pflicht.
 
 **Fertig wenn:** Spieler kauft Klon, sieht Schneide-Szene, zieht ihn auf, erntet; Balancing-Harness zeigt kürzere Dauer, höhere Kosten, niedrigere Keimausfall-Rate.
@@ -50,7 +50,7 @@ Format je Phase: **Ziel**, **Abhängigkeiten**, **Tasks** (Prompts), **Fertig we
 - **F3.2 Wetter- und Saisonmodell.** Prompt: Seed-basierter Wettergenerator auf der **SimClock** (Saison = Sim-Datum): Temperatur, Regen, Wind, Frost, Hitze, Hagel, Tageslänge (Deutschland, feste Breite ca. 51°N). Natürlicher Lichtzyklus steuert Photoperiode (Photoperiodische Sorten blühen im Spätsommer; Autos unabhängig). Pflanzzeitfenster, Frostrisiko, Schimmel bei Dauerregen, Schädlinge (Vorbereitung für F13).
 - **F3.3 Outdoor-Pflege und Equipment.** Prompt: Outdoor-Aktionen (gießen mit Schlauch/Gießkanne, düngen, Windschutz, Regenschutz, Pflanzsack/Beet). Neue Shop-Kategorien nach Mapping (siehe F3.4), Preise TBD.
 - **F3.4 Outdoor Basics Kurs.** Prompt: 7 Kursteile (Seeds & Genetics Outdoor/Standortwahl; Erde & Töpfe (Beet/Pflanzsack); Sonnenlicht (Ausrichtung, Beschattung); Klima/Wetter (Saison, Frost, Regen); Gießen (draußen); Düngen (organisch/Basis); Ernte (Erntefenster, Trocknung draußen vs. drinnen)) mit **nur Grundlegendem**, Vertiefung optional; Prüfungen wie MVP; Mapping Kursteil → Shop-Kategorie als neue `course_unlock_map`-Einträge (z. B. Teil 3 → `standort_schutz`, Teil 4 → `wetterschutz`, Teil 5 → `bewaesserung_outdoor`, andere auf bestehende Kategorien). Abschlussprüfung schaltet ebenfalls Grow-Modus (Outdoor) frei; Folgekurse (Living Soil/Steinwolle/Hydro) bei Abschluss eines Basis-Kurses.
-- **F3.5 UI/Szenen.** Prompt: Balkon-/Garten-Szene mit Wettereffekten (Regen, Sonne, Nacht), Wetter-HUD, Pflanzen im Freien; Assets ASSETS.md Phase 2.
+- **F3.5 UI/Szenen.** Prompt: Szene `S08_balkon` (Balkon, 2. OG) mit Wettereffekten (Regen, Sonne, Nacht), Wetter-HUD, Pflanzen im Freien; Assets ASSETS.md Phase 2.
 
 **Fertig wenn:** Outdoor-Grow vollständig (Saat im Frühling → Ernte im Herbst) in der Harness-Simulation und spielbar; Wetterereignisse lösen Lerninfos aus.
 
@@ -103,7 +103,7 @@ Format je Phase: **Ziel**, **Abhängigkeiten**, **Tasks** (Prompts), **Fertig we
 **Ziel:** Mehrere Jobs mit eigener Szene und Alltagsintegration.
 **Abhängigkeiten:** M2.4, M7.5, M9.5.
 
-- **F7.1 Job-Katalog.** Prompt: 4–5 einfache Jobs (z. B. Lager früh, Büro normal, Verkauf spät, Fahrdienst, Nachtschicht), jeweils Zeitfenster (8 h werktags, lokale Zeitzone), Lohn pro Schicht (Config), eigene Szene/Animation, Dialogzeilen (humorvoll).
+- **F7.1 Job-Katalog.** Prompt: 4–5 einfache Jobs (z. B. Lager früh, Büro normal, Verkauf spät, Fahrdienst, Nachtschicht), jeweils Zeitfenster (8 h werktags, lokale Zeitzone), Lohn pro Schicht (Config); MVP-Standort ist `S10_job_lager`, eigene Szene/Animation, Dialogzeilen (humorvoll).
 - **F7.2 Jobwechsel.** Prompt: Wechsel jederzeit möglich; **während der Arbeitszeit** führt er zu **reduziertem Lohn** (Default 50 %) und einer **Sperre für den vorherigen Job** (Default 48 h, TBD); UI zeigt Folgen vorher. Wechsel außerhalb der Arbeitszeit ohne Strafe.
 - **F7.3 Jobwahl als Zeitsteuerung.** Prompt: Jobwahl-UI zeigt Zeitfenster neben deiner Tageszeit („Dein Charakter ist 06–14 Uhr weg“), damit man die Arbeit an den eigenen Alltag anpasst.
 - **F7.4 Karrierestufen (optional).** Prompt: Beförderungen durch XP/Anwesenheit (kein Pay-to-Win), kleine Lohnerhöhung.
@@ -171,7 +171,7 @@ Format je Phase: **Ziel**, **Abhängigkeiten**, **Tasks** (Prompts), **Fertig we
 ## F12 – Baumarkt und Lernszene „Besitz unterwegs“
 
 - **F12.1 Baumarkt-Szene.** Prompt: Zutaten für Living Soil (Kompost, Wurmhumus, Perlite, Mulch, Gesteinsmehl), Zubehör (Töpfe, Schläuche, Pflanzsäcke), Auswahl im Katalog, Kategorie-Gating über Kurse (F5). Eigene Angebote/Rabatte.
-- **F12.2 Lernszene „Spaziergang/Park“.** Prompt: Statt Joint-Szene: Spaziergang im Stadtpark als Lernszene zu **Besitz unterwegs (25 g)** und **Konsumverbotszonen** (Sichtweite zu Schulen, Spielplätzen, Sportstätten; Fußgängerzonen tagsüber). Quiz-/Entscheidungsfragen (z. B. „Wo darf ich was dabei haben?“). **Kein Konsum-Gameplay.** Humorvolle NPC-Dialoge. Rechtsstand mit Datum.
+- **F12.2 Lernszene `S09_stadtpark` – Stadtpark (Spaziergang/Park).** Prompt: Statt Joint-Szene: Spaziergang im Stadtpark als Lernszene zu **Besitz unterwegs (25 g)** und **Konsumverbotszonen** (Sichtweite zu Schulen, Spielplätzen, Sportstätten; Fußgängerzonen tagsüber). Quiz-/Entscheidungsfragen (z. B. „Wo darf ich was dabei haben?“). **Kein Konsum-Gameplay.** Humorvolle NPC-Dialoge. Rechtsstand mit Datum.
 
 ---
 

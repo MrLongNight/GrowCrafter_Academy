@@ -1,0 +1,1187 @@
+{
+  "project": "GrowCrafter Academy",
+  "scene": "S03_wohnzimmer",
+  "aspect_ratio": "16:9",
+  "style": "2D adult comic / cartoon game art (#3B2A20 outlines, flat cel shading, top-left light)",
+  "palette": {
+    "walls": "#D4DBD7",
+    "oak_wood": "#C28E5C",
+    "charcoal": "#2B2B33",
+    "silver": "#C9D1D6",
+    "plant_green_light": "#5FAE4B",
+    "plant_green_dark": "#3E7F3A",
+    "terracotta": "#F28C28",
+    "blue": "#4C9BE8",
+    "grid_bg": "#FF00FE",
+    "fx_bg": "#000000"
+  },
+  "total_sheets": 31,
+  "assets": [
+    {
+      "index": 1,
+      "drive_filename": "scenes--S03_wohnzimmer--l1_base--cleanplate__full__raw_NEW.png",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l1_base/cleanplate__full__raw_NEW.png",
+      "layer": "l1_base",
+      "mode": "full",
+      "size_class": "raw",
+      "grid_or_frames": "1x1 (1 frame)",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "opaque_no_magenta",
+      "blend_mode": "normal",
+      "anchor": "top_left",
+      "description": "Leeres Wohnzimmer in 1-Punkt-Frontalperspektive mit salbeigrauen Wänden (#D4DBD7), Fenster + Balkontür links, leerem Eichenregal & Rahmen mittig, Panoramafenster rechts, Eichendielen und komplett leerer weißer Decke."
+    },
+    {
+      "index": 2,
+      "drive_filename": "scenes--S03_wohnzimmer--l0_behind--window_view_day__full__raw_NEW.png",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l0_behind/window_view_day__full__raw_NEW.png",
+      "layer": "l0_behind",
+      "mode": "full",
+      "size_class": "raw",
+      "grid_or_frames": "1x1 (1 frame)",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "opaque_no_magenta",
+      "blend_mode": "normal",
+      "anchor": "top_left",
+      "description": "Tages-Fensterausblick aus dem 2. OG einer europäischen Stadt mit weichen Wolken, Baumkronen, Fassaden und Balkongeländer links."
+    },
+    {
+      "index": 3,
+      "drive_filename": "scenes--S03_wohnzimmer--l0_behind--window_view_night__full__raw_NEW.png",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l0_behind/window_view_night__full__raw_NEW.png",
+      "layer": "l0_behind",
+      "mode": "full",
+      "size_class": "raw",
+      "grid_or_frames": "1x1 (1 frame)",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "opaque_no_magenta",
+      "blend_mode": "normal",
+      "anchor": "top_left",
+      "description": "Identischer Nacht-Fensterausblick aus dem 2. OG mit dunklem Himmel, Mondsichel, Sternen und warm beleuchteten Fenstern."
+    },
+    {
+      "index": 4,
+      "drive_filename": "scenes--S03_wohnzimmer--l2_dynamic--houseplants_set__grid3x2__m_NEW.png",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/houseplants_set__grid3x2__m_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "grid3x2",
+      "size_class": "m",
+      "grid_or_frames": "3x2 (6 cells)",
+      "columns": 3,
+      "rows": 2,
+      "frame_count": 6,
+      "background": "magenta_#FF00FE",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "description": "Sechs Zimmerpflanzen in modernen Töpfen: Monstera, Ficus elastica, Sansevieria (Row 1); Boston-Farn, Calathea, Zamioculcas (Row 2)."
+    },
+    {
+      "index": 5,
+      "drive_filename": "scenes--S03_wohnzimmer--l2_dynamic--furniture_main__grid2x2__xl_NEW.png",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/furniture_main__grid2x2__xl_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "grid2x2",
+      "size_class": "xl",
+      "grid_or_frames": "2x2 (4 cells)",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "background": "magenta_#FF00FE",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "description": "Hauptmöbel: 3-Sitzer-Sofa & Eichen-Sideboard (Row 1); 2-Sitzer-Loveseat & offenes Eichen-Regal (Row 2)."
+    },
+    {
+      "index": 6,
+      "drive_filename": "scenes--S03_wohnzimmer--l2_dynamic--room_props_m__grid4x4__m_NEW.png",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/room_props_m__grid4x4__m_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "grid4x4",
+      "size_class": "m",
+      "grid_or_frames": "4x4 (16 cells)",
+      "columns": 4,
+      "rows": 4,
+      "frame_count": 16,
+      "background": "magenta_#FF00FE",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "description": "16 mittelgroße Raum-Props inkl. Couchtisch, Beistelltisch, Pouf, Fußhocker, Biotonne (zu/auf), Treteimer (zu/auf), Schirmständer, Wäschekorb, Holzhocker, Teppich, Standventilator, Luftreiniger und Aufbewahrungsboxen."
+    },
+    {
+      "index": 7,
+      "drive_filename": "scenes--S03_wohnzimmer--l2_dynamic--designer_ceiling_lamps__grid2x2__m_NEW.png",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/designer_ceiling_lamps__grid2x2__m_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "grid2x2",
+      "size_class": "m",
+      "grid_or_frames": "2x2 (4 cells)",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "background": "magenta_#FF00FE",
+      "blend_mode": "normal",
+      "anchor": "top_center",
+      "description": "Zwei organische Schichtholz-LED-Deckenlampen (breitere 3-lagige Form Row 1, kompaktere 4-lagige Form Row 2), jeweils AUS [1] und AN [2] mit Lila/Blau/Pink-LEDs ohne äußeren Halo."
+    },
+    {
+      "index": 8,
+      "drive_filename": "scenes--S03_wohnzimmer--l2_dynamic--designer_ceiling_lamps_colors__grid2x2__m_NEW.png",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/designer_ceiling_lamps_colors__grid2x2__m_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "grid2x2",
+      "size_class": "m",
+      "grid_or_frames": "2x2 (4 cells)",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "background": "magenta_#FF00FE",
+      "blend_mode": "normal",
+      "anchor": "top_center",
+      "description": "Vier zusätzliche Farbgewichtungen (Lila-Pink, Blau-Lila, Pink-Blau, dreifarbig gemischt) für beide organischen Schichtholz-Deckenlampen."
+    },
+    {
+      "index": 9,
+      "drive_filename": "scenes--S03_wohnzimmer--l2_dynamic--designer_floor_lamps__grid6x2__l_NEW.png",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/designer_floor_lamps__grid6x2__l_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "grid6x2",
+      "size_class": "l",
+      "grid_or_frames": "6x2 (12 cells)",
+      "columns": 6,
+      "rows": 2,
+      "frame_count": 12,
+      "background": "magenta_#FF00FE",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "row_scale_factors": {
+        "row_1": 1,
+        "row_2": 0.5
+      },
+      "description": "Große Stehlampe (~165 cm, Row 1) und kleine Stehlampe (~70 cm, Row 2, Skalierungsfaktor 0.5 gegenüber Row 1) in 6 Zuständen: AUS, Warmweiß, Lila, Blau, Pink, Lila-Pink-Blau."
+    },
+    {
+      "index": 10,
+      "drive_filename": "scenes--S03_wohnzimmer--l2_dynamic--decor_posters_s__grid3x2__s_NEW.png",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/decor_posters_s__grid3x2__s_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "grid3x2",
+      "size_class": "s",
+      "grid_or_frames": "3x2 (6 cells)",
+      "columns": 3,
+      "rows": 2,
+      "frame_count": 6,
+      "background": "magenta_#FF00FE",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "description": "Drei Regal-Deko-Cluster ohne Regalbrett (Row 1) und drei rahmenlose Hochformat-Poster (Row 2) ohne Text."
+    },
+    {
+      "index": 11,
+      "drive_filename": "scenes--S03_wohnzimmer--l2_dynamic--tech_clock_props__grid4x3__xs_NEW.png",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/tech_clock_props__grid4x3__xs_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "grid4x3",
+      "size_class": "xs",
+      "grid_or_frames": "4x3 (12 cells)",
+      "columns": 4,
+      "rows": 3,
+      "frame_count": 12,
+      "background": "magenta_#FF00FE",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "description": "Lern-Tablet in 4 Perspektiven (Row 1), Smartphone & E-Book-Reader in je 2 Perspektiven (Row 2), zwei Uhren komplett ohne Zeiger & Zahlen plus Tasse und Sukkulente (Row 3)."
+    },
+    {
+      "index": 12,
+      "drive_filename": "scenes--S03_wohnzimmer--l2_dynamic--home_swap_props__grid4x3__xs_NEW.png",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/home_swap_props__grid4x3__xs_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "grid4x3",
+      "size_class": "xs",
+      "grid_or_frames": "4x3 (12 cells)",
+      "columns": 4,
+      "rows": 3,
+      "frame_count": 12,
+      "background": "magenta_#FF00FE",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "description": "12 zufällig wechselbare Alltags-Props für Raumwechsel: Notizbuch, Wasserglas, Obstschale, Fernbedienung, Gießkanne, Schlüssel in Schale, Kerze, Brille, Untersetzer, Sprühflasche, Korb, Kieselstapel."
+    },
+    {
+      "index": 13,
+      "drive_filename": "scenes--S03_wohnzimmer--l2_dynamic--anim_fan_ceiling__loop4x2__m_NEW.png",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/anim_fan_ceiling__loop4x2__m_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "size_class": "m",
+      "grid_or_frames": "4x2 (2x 4-frame loops)",
+      "columns": 4,
+      "rows": 2,
+      "frame_count": 8,
+      "background": "magenta_#FF00FE",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "description": "Zwei 4-Frame-Rotations-Loops: Deckenventilator mit Eichenblättern (Row 1) und kompakter Tisch-/Standventilator (Row 2).",
+      "id": "anim_fan_ceiling",
+      "layout": "row_groups",
+      "sequences": [
+        {
+          "id": "ceiling_fan",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Deckenventilator mit Eichenblättern"
+        },
+        {
+          "id": "table_fan",
+          "row": 2,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Tisch-/Standventilator"
+        }
+      ],
+      "integration_todo": [
+        "Per-row FPS is not specified in the source manifest or guide; fps remains null until an authoritative rate is supplied."
+      ]
+    },
+    {
+      "index": 14,
+      "drive_filename": "scenes--S03_wohnzimmer--l2_dynamic--anim_curtains_tea__loop4x2__s_NEW.png",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/anim_curtains_tea__loop4x2__s_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "size_class": "s",
+      "grid_or_frames": "4x2 (2x 4-frame loops)",
+      "columns": 4,
+      "rows": 2,
+      "frame_count": 8,
+      "background": "magenta_#FF00FE",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "description": "Zwei 4-Frame-Loops: dampfende Teekanne mit Tasse auf Untersetzer (Row 1) und bodenlange halbtransparente Gardinenbahn in leichter Brise (Row 2).",
+      "id": "anim_curtains_tea",
+      "layout": "row_groups",
+      "sequences": [
+        {
+          "id": "tea_steam",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Dampf-Loop von Teekanne und Tasse"
+        },
+        {
+          "id": "curtains",
+          "row": 2,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Gardinenbahn in leichter Brise"
+        }
+      ],
+      "integration_todo": [
+        "Per-row FPS is not specified in the source manifest or guide; fps remains null until an authoritative rate is supplied."
+      ]
+    },
+    {
+      "index": 15,
+      "drive_filename": "scenes--S03_wohnzimmer--l2_dynamic--anim_plant_clock__loop4x2__s_NEW.png",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/anim_plant_clock__loop4x2__s_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "size_class": "s",
+      "grid_or_frames": "4x2 (2x 4-frame loops)",
+      "columns": 4,
+      "rows": 2,
+      "frame_count": 8,
+      "background": "magenta_#FF00FE",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "description": "Zwei 4-Frame-Loops: Zimmerpflanze im Luftzug (Row 1) und flackernde Kerzenflamme im Glas (Row 2).",
+      "id": "anim_plant_clock",
+      "layout": "row_groups",
+      "sequences": [
+        {
+          "id": "plant_sway",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Zimmerpflanze im Luftzug"
+        },
+        {
+          "id": "candle_flame",
+          "row": 2,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Kerzenflamme im Glas"
+        }
+      ],
+      "integration_todo": [
+        "Per-row FPS is not specified in the source manifest or guide; fps remains null until an authoritative rate is supplied."
+      ]
+    },
+    {
+      "index": 16,
+      "drive_filename": "scenes--S03_wohnzimmer--l2_dynamic--anim_window_street__loop4x2__m_NEW.png",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/anim_window_street__loop4x2__m_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "size_class": "m",
+      "grid_or_frames": "4x2 (2x 4-frame loops)",
+      "columns": 4,
+      "rows": 2,
+      "frame_count": 8,
+      "background": "magenta_#FF00FE",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "description": "Zwei 4-Frame-Seitenansichts-Loops für den Straßenaublick: vorbeifahrendes Stadt-Fahrzeug (Row 1) und vorbeispazierender Passant (Row 2).",
+      "id": "anim_window_street",
+      "layout": "row_groups",
+      "sequences": [
+        {
+          "id": "street_vehicle",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "vorbeifahrendes Stadt-Fahrzeug"
+        },
+        {
+          "id": "pedestrian",
+          "row": 2,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "vorbeispazierender Passant"
+        }
+      ],
+      "integration_todo": [
+        "Per-row FPS is not specified in the source manifest or guide; fps remains null until an authoritative rate is supplied."
+      ]
+    },
+    {
+      "index": 17,
+      "drive_filename": "scenes--S03_wohnzimmer--l4_fx_light--lights_room_on__full__raw_NEW.png",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l4_fx_light/lights_room_on__full__raw_NEW.png",
+      "layer": "l4_fx_light",
+      "mode": "full",
+      "size_class": "raw",
+      "grid_or_frames": "1x1 (1 frame)",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "black_#000000",
+      "blend_mode": "screen",
+      "anchor": "top_left",
+      "description": "Warmgoldener Deckenlicht-Schein und warmweißer Boden-Glow rechts für die Stehlampe auf reinem Schwarz (#000000)."
+    },
+    {
+      "index": 18,
+      "drive_filename": "scenes--S03_wohnzimmer--l4_fx_light--ambient_lila_blau_pink__full__raw_NEW.png",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l4_fx_light/ambient_lila_blau_pink__full__raw_NEW.png",
+      "layer": "l4_fx_light",
+      "mode": "full",
+      "size_class": "raw",
+      "grid_or_frames": "1x1 (1 frame)",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "black_#000000",
+      "blend_mode": "screen",
+      "anchor": "top_left",
+      "description": "Stimmungsvolles Ambiente-Licht-Overlay in Lila, Blau und Pink für Decken- und Stehlampen auf reinem Schwarz (#000000)."
+    },
+    {
+      "index": 19,
+      "drive_filename": "scenes--S03_wohnzimmer--l4_fx_light--sunbeams_day__full__raw_NEW.png",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l4_fx_light/sunbeams_day__full__raw_NEW.png",
+      "layer": "l4_fx_light",
+      "mode": "full",
+      "size_class": "raw",
+      "grid_or_frames": "1x1 (1 frame)",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "black_#000000",
+      "blend_mode": "screen",
+      "anchor": "top_left",
+      "description": "Schräge Tageslicht-Sonnenstrahlen mit Lichtbändern aus den bodentiefen Fenstern auf reinem Schwarz (#000000)."
+    },
+    {
+      "index": 20,
+      "drive_filename": "scenes--S03_wohnzimmer--l4_fx_light--sunbeams_golden_hour__full__raw_NEW.png",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l4_fx_light/sunbeams_golden_hour__full__raw_NEW.png",
+      "layer": "l4_fx_light",
+      "mode": "full",
+      "size_class": "raw",
+      "grid_or_frames": "1x1 (1 frame)",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "black_#000000",
+      "blend_mode": "screen",
+      "anchor": "top_left",
+      "description": "Flachere Golden-Hour-Abendsonnenstrahlen aus den Fenstern auf reinem Schwarz (#000000)."
+    },
+    {
+      "index": 21,
+      "drive_filename": "scenes--S03_wohnzimmer--l1_base--opposite_view__full__raw_NEW.png",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l1_base/opposite_view__full__raw_NEW.png",
+      "layer": "l1_base",
+      "mode": "full",
+      "size_class": "raw",
+      "grid_or_frames": "1x1 (1 frame)",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "opaque_no_magenta",
+      "blend_mode": "normal",
+      "anchor": "top_left",
+      "description": "Korrigierte leere Wohnzimmer-Cleanplate aus entgegengesetzter Perspektive mit Fenster links, Holztür rechts, Salbeigrau-Wänden, Eichendielen und leerer weißer Decke (ohne Einrichtung)."
+    },
+    {
+      "index": 22,
+      "drive_filename": "scenes--S03_wohnzimmer--l2_dynamic--tv_motorized__grid2x1__l_NEW.png",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/tv_motorized__grid2x1__l_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "grid2x1",
+      "size_class": "l",
+      "grid_or_frames": "2x1 (2 cells)",
+      "columns": 2,
+      "rows": 1,
+      "frame_count": 2,
+      "background": "magenta_#FF00FE",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "description": "Freistehendes Flatscreen-TV-Panel (ohne Lift oder Standfuß): ausgeschaltet [1] und mit Standby-Lichtpunkt [2]."
+    },
+    {
+      "index": 23,
+      "drive_filename": "scenes--S03_wohnzimmer--l2_dynamic--robot_humidifier_zombie__loop5x3__m_NEW.png",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/robot_humidifier_zombie__loop5x3__m_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "loop5x3",
+      "size_class": "m",
+      "grid_or_frames": "5x3 (3x 5-frame loops)",
+      "columns": 5,
+      "rows": 3,
+      "frame_count": 15,
+      "background": "magenta_#FF00FE",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "description": "Drei 5-Frame-Loops: Saugroboter-Patrouille (Row 1), Designer-Luftbefeuchter mit Dampf (Row 2) und Nacht-Zombie inklusive beider Hände an der Fensterkante (Row 3, ohne Blut/Gore).",
+      "id": "robot_humidifier_zombie",
+      "layout": "row_groups",
+      "sequences": [
+        {
+          "id": "vacuum_robot",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "description": "Saugroboter-Patrouille"
+        },
+        {
+          "id": "humidifier",
+          "row": 2,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "description": "Designer-Luftbefeuchter mit Dampf"
+        },
+        {
+          "id": "zombie",
+          "row": 3,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "description": "Nacht-Zombie mit beiden Händen an der Fensterkante"
+        }
+      ],
+      "integration_todo": [
+        "Per-row FPS is not specified in the source manifest or guide; fps remains null until an authoritative rate is supplied."
+      ]
+    },
+    {
+      "index": 24,
+      "drive_filename": "scenes--S03_wohnzimmer--l2_dynamic--battery_phone_notif__loop5x4__xs_NEW.png",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/battery_phone_notif__loop5x4__xs_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "loop5x4",
+      "size_class": "xs",
+      "grid_or_frames": "5x4 (4x 5-frame loops)",
+      "columns": 5,
+      "rows": 4,
+      "frame_count": 20,
+      "background": "magenta_#FF00FE",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "description": "Vier 5-Frame-Loops: Akku-Ladebalken (Row 1), Smartphone mit Chat-Sprechblase & Vibration (Row 2), Tablet-Benachrichtigung (Row 3) und Wireless-Charging-Ring (Row 4).",
+      "id": "battery_phone_notif",
+      "layout": "row_groups",
+      "sequences": [
+        {
+          "id": "battery_charge",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "description": "Akku-Ladebalken"
+        },
+        {
+          "id": "phone_notification",
+          "row": 2,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "description": "Smartphone-Chat und Vibration"
+        },
+        {
+          "id": "tablet_alert",
+          "row": 3,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "description": "Tablet-Benachrichtigung"
+        },
+        {
+          "id": "wireless_charger",
+          "row": 4,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "description": "Wireless-Charging-Ring"
+        }
+      ],
+      "integration_todo": [
+        "Per-row FPS is not specified in the source manifest or guide; fps remains null until an authoritative rate is supplied."
+      ]
+    },
+    {
+      "index": 25,
+      "drive_filename": "scenes--S03_wohnzimmer--l2_dynamic--tv_content_loops__loop4x3__m_NEW.png",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops__loop4x3__m_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "loop4x3",
+      "size_class": "m",
+      "grid_or_frames": "4x3 (3x 4-frame loops)",
+      "columns": 4,
+      "rows": 3,
+      "frame_count": 12,
+      "background": "magenta_#FF00FE",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "description": "Drei 4-Frame-TV-Loops: Meereswellen (Row 1), Spätnacht-Erotikfilm mit sichtbarem Pärchen (Row 2) und mürrisches Kastenbrot vor Raufasertapete (Row 3).",
+      "id": "tv_content_loops",
+      "layout": "row_groups",
+      "sequences": [
+        {
+          "id": "waves",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Meereswellen"
+        },
+        {
+          "id": "late_night_film",
+          "row": 2,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Spätnacht-TV-Film"
+        },
+        {
+          "id": "bread",
+          "row": 3,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "mürrisches Kastenbrot"
+        }
+      ],
+      "integration_todo": [
+        "Per-row FPS is not specified in the source manifest or guide; fps remains null until an authoritative rate is supplied."
+      ]
+    },
+    {
+      "index": 26,
+      "drive_filename": "scenes--S03_wohnzimmer--l4_fx_light--tv_and_window_glow__full__raw_NEW.png",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l4_fx_light/tv_and_window_glow__full__raw_NEW.png",
+      "layer": "l4_fx_light",
+      "mode": "full",
+      "size_class": "raw",
+      "grid_or_frames": "1x1 (1 frame)",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "black_#000000",
+      "blend_mode": "screen",
+      "anchor": "top_left",
+      "description": "Diffuser TV-Lichtschein vor dem Sideboard und kühler Mondschimmer an den Fensterkanten auf reinem Schwarz (#000000)."
+    },
+    {
+      "index": 27,
+      "drive_filename": "scenes--S03_wohnzimmer--l2_dynamic--tv_content_loops_b__loop4x3__m_NEW.png",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_b__loop4x3__m_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "loop4x3",
+      "size_class": "m",
+      "grid_or_frames": "4x3 (3x 4-frame loops)",
+      "columns": 4,
+      "rows": 3,
+      "frame_count": 12,
+      "background": "magenta_#FF00FE",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "description": "Drei 4-Frame-TV-Loops: Fußball-Liveübertragung (Row 1), Retro-Sci-Fi-Weltraumschlacht (Row 2) und Kochshow (Row 3).",
+      "id": "tv_content_loops_b",
+      "layout": "row_groups",
+      "sequences": [
+        {
+          "id": "football",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Fußball-Liveübertragung"
+        },
+        {
+          "id": "sci_fi_battle",
+          "row": 2,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Retro-Sci-Fi-Weltraumschlacht"
+        },
+        {
+          "id": "cooking_show",
+          "row": 3,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Kochshow"
+        }
+      ],
+      "integration_todo": [
+        "Per-row FPS is not specified in the source manifest or guide; fps remains null until an authoritative rate is supplied."
+      ]
+    },
+    {
+      "index": 28,
+      "drive_filename": "scenes--S03_wohnzimmer--l2_dynamic--tv_content_loops_c__loop4x3__m_NEW.png",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_c__loop4x3__m_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "loop4x3",
+      "size_class": "m",
+      "grid_or_frames": "4x3 (3x 4-frame loops)",
+      "columns": 4,
+      "rows": 3,
+      "frame_count": 12,
+      "background": "magenta_#FF00FE",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "description": "Drei 4-Frame-TV-Loops: knisterndes Kaminfeuer (Row 1), Gewächshaus-/Botanik-Doku mit Schmetterling (Row 2) und Retro-UFO mit Kuh (Row 3).",
+      "id": "tv_content_loops_c",
+      "layout": "row_groups",
+      "sequences": [
+        {
+          "id": "fireplace",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "knisterndes Kaminfeuer"
+        },
+        {
+          "id": "botanical_documentary",
+          "row": 2,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Gewächshaus-/Botanik-Dokumentation"
+        },
+        {
+          "id": "ufo_cow",
+          "row": 3,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Retro-UFO mit Kuh"
+        }
+      ],
+      "integration_todo": [
+        "Per-row FPS is not specified in the source manifest or guide; fps remains null until an authoritative rate is supplied."
+      ]
+    },
+    {
+      "index": 29,
+      "drive_filename": "scenes--S03_wohnzimmer--l2_dynamic--tv_content_loops_d__loop4x3__m_NEW.png",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_d__loop4x3__m_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "loop4x3",
+      "size_class": "m",
+      "grid_or_frames": "4x3 (3x 4-frame loops)",
+      "columns": 4,
+      "rows": 3,
+      "frame_count": 12,
+      "background": "magenta_#FF00FE",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "description": "Drei 4-Frame-TV-Loops: Wetterbericht über Europa ohne Text (Row 1), Synthwave-/Equalizer-Musikkanal (Row 2) und 16-Bit-Platformer-Game (Row 3).",
+      "id": "tv_content_loops_d",
+      "layout": "row_groups",
+      "sequences": [
+        {
+          "id": "weather_report",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Wetterbericht über Europa"
+        },
+        {
+          "id": "synthwave_channel",
+          "row": 2,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Synthwave-/Equalizer-Kanal"
+        },
+        {
+          "id": "platform_game",
+          "row": 3,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "16-Bit-Platformer-Spiel"
+        }
+      ],
+      "integration_todo": [
+        "Per-row FPS is not specified in the source manifest or guide; fps remains null until an authoritative rate is supplied."
+      ]
+    },
+    {
+      "index": 30,
+      "drive_filename": "scenes--S03_wohnzimmer--l2_dynamic--ai_robot_actions_a__loop5x2__l_NEW.png",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/ai_robot_actions_a__loop5x2__l_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "loop5x2",
+      "size_class": "l",
+      "grid_or_frames": "5x2 (2x 5-frame loops)",
+      "columns": 5,
+      "rows": 2,
+      "frame_count": 10,
+      "background": "magenta_#FF00FE",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "description": "Moderner AI-Haushaltsroboter (5x2): Gehzyklus nach rechts (Row 1) und Frontal-Idle mit freundlichem Winken (Row 2).",
+      "id": "ai_robot_actions_a",
+      "layout": "row_groups",
+      "sequences": [
+        {
+          "id": "robot_walk",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "description": "Gehzyklus nach rechts"
+        },
+        {
+          "id": "robot_idle_wave",
+          "row": 2,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "description": "Frontal-Idle mit freundlichem Winken"
+        }
+      ],
+      "integration_todo": [
+        "Per-row FPS is not specified in the source manifest or guide; fps remains null until an authoritative rate is supplied."
+      ]
+    },
+    {
+      "index": 31,
+      "drive_filename": "scenes--S03_wohnzimmer--l2_dynamic--ai_robot_actions_b__loop5x2__l_NEW.png",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/ai_robot_actions_b__loop5x2__l_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "loop5x2",
+      "size_class": "l",
+      "grid_or_frames": "5x2 (2x 5-frame loops)",
+      "columns": 5,
+      "rows": 2,
+      "frame_count": 10,
+      "background": "magenta_#FF00FE",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "description": "Derselbe AI-Haushaltsroboter (5x2): Staubwischen mit Wedel (Row 1) und Gießen mit Gießkanne (Row 2).",
+      "id": "ai_robot_actions_b",
+      "layout": "row_groups",
+      "sequences": [
+        {
+          "id": "robot_dusting",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "description": "Staubwischen mit Wedel"
+        },
+        {
+          "id": "robot_watering",
+          "row": 2,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "description": "Gießen mit Gießkanne"
+        }
+      ],
+      "integration_todo": [
+        "Per-row FPS is not specified in the source manifest or guide; fps remains null until an authoritative rate is supplied."
+      ]
+    },
+    {
+      "index": 32,
+      "drive_filename": "scenes--S03_wohnzimmer--l2_dynamic--tv_boot_langdumm__loop4x3__m_NEW.png",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/tv_boot_langdumm__loop4x3__m_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "loop4x3",
+      "size_class": "m",
+      "grid_or_frames": "4x3 (12 frames, 16:9 cells)",
+      "columns": 4,
+      "rows": 3,
+      "frame_count": 12,
+      "background": "magenta_#FF00FE",
+      "blend_mode": "normal",
+      "anchor": "center",
+      "description": "12-Frame-16:9-TV-Boot-Animation (4x3) als Parodie auf Langdumm / Smartie TV mit buntem Smartie-Lichtring und Übergang zum Startbildschirm.",
+      "id": "tv_boot_langdumm",
+      "layout": "single_sequence",
+      "sequences": [
+        {
+          "id": "tv_boot_langdumm",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "description": "12-Frame-16:9-TV-Boot-Animation (4x3) als Parodie auf Langdumm / Smartie TV mit buntem Smartie-Lichtring und Übergang zum Startbildschirm."
+        }
+      ]
+    },
+    {
+      "index": 33,
+      "drive_filename": "scenes--S03_wohnzimmer--l2_dynamic--tv_news_weather__loop4x3__m_NEW.png",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/tv_news_weather__loop4x3__m_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "loop4x3",
+      "size_class": "m",
+      "grid_or_frames": "4x3 (12 frames, 16:9 cells)",
+      "columns": 4,
+      "rows": 3,
+      "frame_count": 12,
+      "background": "magenta_#FF00FE",
+      "blend_mode": "normal",
+      "anchor": "center",
+      "description": "12-Frame-16:9-TV-Sequenz (4x3) mit Tagesschau-Stil-Nachrichtensprecher (echtes 16:9-Breitbildformat, ohne Text).",
+      "id": "tv_news_weather",
+      "layout": "single_sequence",
+      "sequences": [
+        {
+          "id": "tv_news_weather",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "description": "12-Frame-16:9-TV-Sequenz (4x3) mit Tagesschau-Stil-Nachrichtensprecher (echtes 16:9-Breitbildformat, ohne Text)."
+        }
+      ]
+    },
+    {
+      "index": 34,
+      "drive_filename": "scenes--S03_wohnzimmer--l2_dynamic--tv_fireplace_caribbean__loop4x3__m_NEW.png",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/tv_fireplace_caribbean__loop4x3__m_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "loop4x3",
+      "size_class": "m",
+      "grid_or_frames": "4x3 (12 frames, 16:9 cells)",
+      "columns": 4,
+      "rows": 3,
+      "frame_count": 12,
+      "background": "magenta_#FF00FE",
+      "blend_mode": "normal",
+      "anchor": "center",
+      "description": "12-Frame-16:9-TV-Sequenz (4x3) mit knisterndem Kaminfeuer und aufsteigenden Funken (16:9-Zellen).",
+      "id": "tv_fireplace_caribbean",
+      "layout": "single_sequence",
+      "sequences": [
+        {
+          "id": "tv_fireplace_caribbean",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "description": "12-Frame-16:9-TV-Sequenz (4x3) mit knisterndem Kaminfeuer und aufsteigenden Funken (16:9-Zellen)."
+        }
+      ]
+    },
+    {
+      "index": 35,
+      "drive_filename": "scenes--S03_wohnzimmer--l2_dynamic--tv_ring_jumpscare__loop4x3__m_NEW.png",
+      "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/tv_ring_jumpscare__loop4x3__m_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "loop4x3",
+      "size_class": "m",
+      "grid_or_frames": "4x3 (12 frames, 16:9 cells)",
+      "columns": 4,
+      "rows": 3,
+      "frame_count": 12,
+      "background": "magenta_#FF00FE",
+      "blend_mode": "normal",
+      "anchor": "center",
+      "description": "12-Frame-16:9-TV-Sequenz (4x3) mit Karibik-Unterwasserwelt, Korallen, Luftblasen und tropischen Fischen (16:9-Zellen) sowie Ergänzung der 12-Frame-The-Ring-Jump-Scare-Sequenz aus dem 16:9-TV.",
+      "id": "tv_ring_jumpscare",
+      "layout": "single_sequence",
+      "sequences": [
+        {
+          "id": "tv_ring_jumpscare",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "description": "12-Frame-16:9-TV-Sequenz (4x3) mit Karibik-Unterwasserwelt, Korallen, Luftblasen und tropischen Fischen (16:9-Zellen) sowie Ergänzung der 12-Frame-The-Ring-Jump-Scare-Sequenz aus dem 16:9-TV."
+        }
+      ],
+      "integration_todo": [
+        "Description references both a Caribbean underwater loop and a separate 12-frame The-Ring jump-scare sequence, but frame_count is 12. Verify whether the second sequence is a separate source before splitting; no second sequence was invented."
+      ]
+    }
+  ],
+  "schema_version": 2
+}
