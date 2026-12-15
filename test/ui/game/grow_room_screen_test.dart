@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
+import 'package:growcrafter_academy/core/jobs/job_def.dart';
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/sim/equipment_setup.dart';
 import 'package:growcrafter_academy/core/sim/plant_state.dart';
@@ -14,7 +15,10 @@ void main() {
   Future<ProviderContainer> pumpGrowRoom(
     WidgetTester tester, {
     String? jobId,
+    JobDef? currentJob,
+    DateTime? nowUtc,
   }) async {
+    final currentTime = nowUtc ?? DateTime.utc(2026, 12, 15, 10);
     final initial = GameState.initial(
       nowUtc: DateTime.utc(2026, 12, 15, 10),
       rng: SeededRng(42),
@@ -38,7 +42,7 @@ void main() {
       overrides: [
         gameSessionProvider.overrideWith(GameSession.new),
         clockProvider.overrideWithValue(
-          FakeClock(DateTime.utc(2026, 12, 15, 10)),
+          FakeClock(currentTime),
         ),
       ],
     );
@@ -92,7 +96,7 @@ void main() {
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           locale: Locale('de'),
-          home: GrowRoomScreen(),
+          home: GrowRoomScreen(currentJob: currentJob),
         ),
       ),
     );
@@ -156,6 +160,33 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets('unlocks care actions after the configured shift ends', (
+    tester,
+  ) async {
+    final job = JobDef(
+      id: 'warehouse',
+      shiftStart: const Duration(hours: 9),
+      shiftEnd: const Duration(hours: 17),
+      payPerShift: 100,
+    );
+    await pumpGrowRoom(
+      tester,
+      jobId: 'warehouse',
+      currentJob: job,
+      nowUtc: DateTime.utc(2026, 12, 15, 18),
+    );
+
+    final waterButton = find.byKey(const Key('grow-water-plant-1'));
+    await tester.ensureVisible(waterButton);
+    await tester.pump();
+    expect(tester.widget<FilledButton>(waterButton).onPressed, isNotNull);
+    expect(
+      find.text('Während deiner Arbeitsschicht gesperrt'),
+      findsNothing,
+    );
+    expect(tester.takeException(), isNull);
+  });
 
   testWidgets('exposes timer, lamp and fan controls', (tester) async {
     await pumpGrowRoom(tester);
