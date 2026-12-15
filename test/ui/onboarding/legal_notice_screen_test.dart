@@ -1,0 +1,30 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:growcrafter_academy/core/legal/cang_rules.dart';
+import 'package:growcrafter_academy/ui/onboarding/legal_notice_screen.dart';
+import 'package:material_ui/material_ui.dart';
+
+void main() {
+  testWidgets('requires acknowledgement before continuing', (tester) async {
+    var accepted = false;
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('de'),
+        supportedLocales: const [Locale('de'), Locale('en')],
+        home: LegalNoticeScreen(onAccept: () => accepted = true),
+      ),
+    );
+
+    expect(find.text('Rechtlicher Hinweis'), findsOneWidget);
+    expect(find.textContaining(legalStatusDate), findsOneWidget);
+    expect(find.byKey(const Key('legal-notice-continue')), findsOneWidget);
+    expect(tester.widget<FilledButton>(find.byKey(
+      const Key('legal-notice-continue'),
+    )).onPressed, isNull);
+    expect(accepted, isFalse);
+
+    await tester.tap(find.byKey(const Key('legal-notice-acknowledgement')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('legal-notice-continue')));
+    expect(accepted, isTrue);
+  });
+}
