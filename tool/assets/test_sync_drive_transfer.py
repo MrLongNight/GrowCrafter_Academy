@@ -482,3 +482,26 @@ class SceneDocumentInventoryTests(unittest.TestCase):
             guide.write_text("| Datei |\\n|---|\\n| `one__full__raw_NEW.png` |\\n", encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "inventory mismatch"):
                 validate_scene_document_pair(manifest, guide, "S01_growshop")
+
+    def test_manifest_accepts_canonical_scene_id_with_legacy_scene_slug(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from sync_drive_transfer import validate_scene_document_pair
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            manifest = root / "S01_growshop_manifest.json"
+            guide = root / "S01_growshop_summary.md"
+            manifest.write_text(json.dumps({
+                "scene_id": "S01_growshop",
+                "scene": "growshop",
+                "assets": [{
+                    "id": "counter",
+                    "repo_path": "game_assets/scenes/S01_growshop/l1_base/counter__full__raw_NEW.png",
+                }],
+            }), encoding="utf-8")
+            guide.write_text(
+                "| Datei | Typ |\\n|---|---|\\n| `counter__full__raw_NEW.png` | Base |\\n",
+                encoding="utf-8",
+            )
+            self.assertEqual(validate_scene_document_pair(manifest, guide, "S01_growshop"), 1)
