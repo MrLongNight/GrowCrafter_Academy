@@ -999,8 +999,11 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
   int _readInt(Object? value, int fallback) =>
       value is int && value >= 0 ? value : fallback;
 
-  int _clampInt(int value, int minimum, int maximum) =>
-      value < minimum ? minimum : value > maximum ? maximum : value;
+  int _clampInt(int value, int minimum, int maximum) => value < minimum
+      ? minimum
+      : value > maximum
+      ? maximum
+      : value;
 
   double _readNumber(Object? value, double fallback) =>
       value is num && value.toDouble().isFinite ? value.toDouble() : fallback;
