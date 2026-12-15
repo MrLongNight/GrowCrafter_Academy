@@ -8,8 +8,10 @@ final class ProductCatalog {
   /// Restores and validates one external shop catalogue.
   factory ProductCatalog.fromJson(Map<String, Object?> json) {
     final schemaVersion = _requiredString(json, 'schema_version');
-    if (!RegExp(r'^\d+\.\d+\.\d+$').hasMatch(schemaVersion)) {
-      throw const FormatException('Invalid product-catalog schema version.');
+    if (!const {'1.0.0', '1.1.0'}.contains(schemaVersion)) {
+      throw FormatException(
+        'Unsupported product-catalog schema version: $schemaVersion.',
+      );
     }
     final shopId = _requiredString(json, 'shop_id');
     final shopName = _requiredString(json, 'shop_name');
@@ -150,6 +152,13 @@ final class ProductCatalogProduct {
 
   /// Complete immutable product record, including domain-specific fields.
   final Map<String, Object?> rawData;
+
+  /// Whether any declared Academy unlock requirement has been completed.
+  ///
+  /// This models the source catalogue's `unlock_any_of` OR semantics only;
+  /// callers remain responsible for deciding which IDs count as completed.
+  bool isUnlockedBy(Set<String> completedUnlockIds) =>
+      unlockAnyOf.any(completedUnlockIds.contains);
 
   /// Product kind in Seedshop catalogues, such as seeds or clone.
   String? get unitType =>
