@@ -2,7 +2,7 @@
 
 **Stand:** 15.12.2026  
 **Branch:** `main`  
-**Status:** Bestandsaufnahme abgeschlossen; Adapter-Implementierung noch offen.
+**Status:** Bestandsaufnahme und Read-only Adapter abgeschlossen; Parser-/Round-trip-/Referenztests im Quality-Check erfolgreich. Runtime-Migration bleibt bis zu den Architekturentscheidungen gesperrt.
 
 ## 1. Bestand der bestehenden Laufzeit
 
@@ -45,7 +45,7 @@
 
 - Skill-Tree-Units vergeben `unlocks_categories[]`.
 - Katalogprodukte referenzieren mit `unlock_any_of[]` eine oder mehrere Unit-IDs.
-- Alle 301 Unlock-Referenzen der beiden Produktkataloge zeigen auf existierende Unit-IDs; es wurden keine verwaisten Referenzen gefunden.
+- Alle 301 Unlock-Referenzen der beiden Produktkataloge zeigen auf gültige Academy-Unlock-IDs: 157 Unit-IDs plus 8 Seminar-IDs (`SEM_01` bis `SEM_08`). Die Seminar-IDs sind Metadaten-Unlocks; sie sind keine ausformulierten Seminar-Units.
 - Growshop-Produkte referenzieren eine existierende `brand_id`; Seedshop-Produkte referenzieren einen existierenden `breeder_id`.
 - Growshop und Seedshop sind zwei eigenständige Shops (`S01_growshop`, `S02_seedshop`), keine zwei Kategorien desselben MVP-Katalogs.
 
@@ -57,7 +57,7 @@ Nicht die vorhandenen MVP-Parser erweitern, bis deren Vertrag unklar wird. Statt
 
 - `AcademySkillTree`: Tracks, Stages, Units, Seminar-Metadaten, Quiz-Regeln, XP-Quellen, Ränge und Szenenreferenzen.
 - `ExternalShopCatalog` (oder getrennte Growshop-/Seedshop-Modelle): Shop-Metadaten, Marken/Breeder und Produkte. Produktspezifische Daten wie `sim_stats`, `genetics` und `agronomic_specs` müssen verlustfrei erhalten bleiben.
-- Schema-Versionen als Strings lesen und explizit unterstützen (`1.0.0`, `1.1.0`); unbekannte Hauptversionen ablehnen. Unbekannte optionale Felder nicht verwerfen.
+- Schema-Versionen als Strings lesen und explizit unterstützen (`1.0.0`, `1.1.0`); unbekannte Hauptversionen ablehnen. Unbekannte optionale Felder nicht verwerfen. Der Parser bewahrt das vollständige Quelldokument im Round-trip.
 
 ### 3.2 Unlock-Brücke
 
@@ -102,10 +102,12 @@ Die neue Unlock-Beziehung ist andersherum und granularer als das MVP-Mapping:
 - Beide Kataloge und der Skill Tree sind syntaktisch valides JSON.
 - Produkt-IDs sind innerhalb der beiden Kataloge eindeutig.
 - Alle Produkt-Brand-/Breeder-Referenzen sind auflösbar.
-- Alle Produkt-Unlock-Referenzen zeigen auf existierende Skill-Tree-Units.
+- Alle Produkt-Unlock-Referenzen zeigen auf existierende Academy-Unlock-IDs (Units und Spezial-Seminare).
 - Die bestehenden MVP-Assets und Parser sind weiterhin eigenständig vorhanden.
 - Der neue Datenbestand ist als Flutter-Asset registriert, aber noch nicht von der Laufzeit geladen.
 
-## 6. Nächster Implementierungsschritt
+## 6. Implementierungsstand und nächster Schritt
 
-**DMI-01B – Read-only Adapter für den Skill Tree und die beiden Kataloge.** Zuerst Parser mit vollständigem Round-trip/Unknown-Field-Erhalt und Referenzvalidierung implementieren und testen. Keine Kauf-, Unlock-, Save- oder UI-Verhaltensänderung in diesem Schritt.
+**DMI-01B – Read-only Adapter: implementiert.** `AcademySkillTree` und `ProductCatalog` lesen die drei versionierten Datenassets, stellen die benötigten IDs und Hierarchien bereit, bewahren unbekannte Quelldaten und validieren die Produkt-Unlock-Referenzen. Der Quality-Check auf `main` hat Dart-Analyse, Unit-/Widget-Tests und Core-Coverage erfolgreich durchlaufen; der separate Asset-Testschritt scheiterte unabhängig davon an drei Fehlern in `test_sync_scene_direct.py`.
+
+**Nächster Schritt: DMI-ADR-01 bis DMI-ADR-06.** Vor jeder Runtime-Integration müssen die fachlichen Entscheidungen zu Unlock-Voraussetzungen, Progressions-Persistenz, Preisquelle, Starter-Setup, Clone-Aktivierung und Equipment-Klassifizierung dokumentiert werden. Bis dahin bleiben bestehende Kauf-, Unlock-, Save- und UI-Verträge unverändert.
