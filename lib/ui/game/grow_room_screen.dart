@@ -531,7 +531,9 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                         }
                       : null,
                   icon: const Icon(Icons.content_cut),
-                  label: Text(AppLocalizations.of(context)!.harvest_screen_harvest_action),
+                  label: Text(
+                    AppLocalizations.of(context)!.harvest_screen_harvest_action,
+                  ),
                 ),
               OutlinedButton.icon(
                 key: Key('grow-feed-' + plant.id),
@@ -558,11 +560,8 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
     );
   }
 
-  Widget _plantMetric(
-    String label,
-    double value, {
-    required IconData icon,
-  }) => Semantics(
+  Widget _plantMetric(String label, double value, {required IconData icon}) =>
+      Semantics(
     label: '$label: ${value.round()} %',
     child: ExcludeSemantics(
       child: Padding(
