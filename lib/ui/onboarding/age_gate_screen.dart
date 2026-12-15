@@ -4,12 +4,10 @@ import 'package:material_ui/material_ui.dart';
 class AgeGateScreen extends StatefulWidget {
   const AgeGateScreen({
     required this.onConfirm,
-    required this.onDecline,
     super.key,
   });
 
   final VoidCallback onConfirm;
-  final VoidCallback onDecline;
 
   @override
   State<AgeGateScreen> createState() => _AgeGateScreenState();
