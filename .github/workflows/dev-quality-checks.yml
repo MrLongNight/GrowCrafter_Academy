@@ -24,13 +24,14 @@ permissions:
 
 # Only the newest quality run for a ref is useful; superseded runs stop immediately.
 concurrency:
-  group: flutter-quality-${{ github.ref }}
+  group: dev-quality-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   quality:
     name: Format, Analyze, Test and Guardrails
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
