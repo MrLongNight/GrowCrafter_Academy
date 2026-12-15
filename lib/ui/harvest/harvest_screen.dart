@@ -196,7 +196,10 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
                   advanced.drying.currentWeightGrams,
           };
           nextHarvests.add(record);
-          changed = changed || elapsedSeconds > 0;
+          changed = changed ||
+              (elapsedSeconds > 0 &&
+                  (process.stage == HarvestProcessStage.drying ||
+                      process.stage == HarvestProcessStage.curing));
           continue;
         }
         nextHarvests.add(entry);
@@ -258,7 +261,9 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
   List<StoredHarvest> _storedHarvests(List<Object?> entries) {
     final stored = <StoredHarvest>[];
     for (final raw in entries) {
-      if (raw is! Map || raw['stage'] != HarvestProcessStage.stored.name) {
+      if (raw is! Map ||
+          (raw['stage'] != HarvestProcessStage.stored.name &&
+              raw['stage'] != HarvestProcessStage.completed.name)) {
         continue;
       }
       final entry = Map<String, Object?>.from(raw);
@@ -336,6 +341,39 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
         ),
       ),
     );
+  }
+
+  void _completeHarvest() {
+    final session = ref.read(gameSessionProvider.notifier);
+    final state = session.currentState;
+    if (state == null) return;
+    final stored = _storedHarvests(state.harvests);
+    final total = stored.fold<double>(
+      0,
+      (sum, harvest) => sum + harvest.dryWeightGrams,
+    );
+    if (stored.isEmpty || total > maximumResidencePossessionGrams) return;
+    final nextHarvests = <Object?>[];
+    for (final raw in state.harvests) {
+      if (raw is! Map || raw['stage'] != HarvestProcessStage.stored.name) {
+        nextHarvests.add(raw);
+        continue;
+      }
+      final entry = Map<String, Object?>.from(raw);
+      final completed = HarvestProcess.fromJson(entry).complete();
+      nextHarvests.add({
+        ...completed.toJson(),
+        if (entry['plantSnapshot'] != null)
+          'plantSnapshot': entry['plantSnapshot'],
+        if (entry['ripeness'] is num) 'ripeness': entry['ripeness'],
+        if (entry['report'] != null) 'report': entry['report'],
+        if (entry['storedWeightGrams'] is num)
+          'storedWeightGrams': entry['storedWeightGrams'],
+        'lastAdvancedSimSeconds': _currentSimSeconds(state),
+      });
+    }
+    session.currentState = state.copyWith(harvests: nextHarvests);
+    session.scheduleSave();
   }
 
   void _applyDisposal(
@@ -487,6 +525,20 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
     final game = ref.watch(gameSessionProvider);
     final harvests = game?.harvests ?? const <Object?>[];
     final stored = _storedHarvests(harvests);
+    final processEntries = harvests.whereType<Map>().toList();
+    final hasUnfinished = processEntries.any((entry) =>
+        entry['status'] == 'pendingCalculation' ||
+        (entry['stage'] is String &&
+            entry['stage'] != HarvestProcessStage.stored.name &&
+            entry['stage'] != HarvestProcessStage.completed.name));
+    final allCompleted = processEntries.isNotEmpty &&
+        processEntries.every(
+          (entry) => entry['stage'] == HarvestProcessStage.completed.name,
+        );
+    final canCompleteHarvest =
+        stored.isNotEmpty && !hasUnfinished && !allCompleted &&
+        stored.fold<double>(0, (sum, item) => sum + item.dryWeightGrams) <=
+            maximumResidencePossessionGrams;
     if (game != null) _scheduleSync();
 
     return Scaffold(
@@ -523,7 +575,13 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
                   ),
                 if (_syncing)
                   const LinearProgressIndicator(),
-                if (stored.isNotEmpty) _buildStorageCard(stored, localizations),
+                if (stored.isNotEmpty)
+                  _buildStorageCard(
+                    stored,
+                    localizations,
+                    canComplete: canCompleteHarvest,
+                    isComplete: allCompleted,
+                  ),
                 if (harvests.isEmpty)
                   Card(
                     child: Padding(
@@ -562,6 +620,7 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
         localizations.harvest_screen_stage_ready_for_curing,
       HarvestProcessStage.curing => localizations.harvest_screen_stage_curing,
       HarvestProcessStage.stored => localizations.harvest_screen_stage_stored,
+      HarvestProcessStage.completed => localizations.harvest_screen_stage_completed,
       HarvestProcessStage.spoiled => localizations.harvest_screen_stage_spoiled,
     };
     final progress = (process.drying.effectiveSeconds /
@@ -662,8 +721,11 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
                 ],
               ),
             ],
-            if (process.stage == HarvestProcessStage.stored)
+            if (process.stage == HarvestProcessStage.stored ||
+                process.stage == HarvestProcessStage.completed)
               Text(localizations.harvest_screen_stored_notice),
+            if (process.stage == HarvestProcessStage.completed)
+              Text(localizations.harvest_screen_complete_notice),
             if (entry['report'] is Map)
               _buildReport(
                 HarvestReport.fromJson(_readMap(entry['report'])!),
@@ -682,8 +744,10 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
 
   Widget _buildStorageCard(
     List<StoredHarvest> harvests,
-    AppLocalizations localizations,
-  ) {
+    AppLocalizations localizations, {
+    required bool canComplete,
+    required bool isComplete,
+  }) {
     final total = harvests.fold<double>(
       0,
       (sum, harvest) => sum + harvest.dryWeightGrams,
@@ -713,6 +777,17 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
               ),
             ),
             Text(statusLabel),
+            if (canComplete)
+              Align(
+                alignment: Alignment.centerRight,
+                child: FilledButton(
+                  key: const Key('harvest-complete'),
+                  onPressed: _completeHarvest,
+                  child: Text(localizations.harvest_screen_complete_action),
+                ),
+              ),
+            if (isComplete)
+              Text(localizations.harvest_screen_complete_notice),
             if (total > maximumResidencePossessionGrams)
               Align(
                 alignment: Alignment.centerRight,

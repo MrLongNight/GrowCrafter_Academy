@@ -403,5 +403,8 @@
       }
     }
   },
-  "harvest_screen_disposal_invalid": "The selection is invalid or still exceeds the permitted limit."
+  "harvest_screen_disposal_invalid": "The selection is invalid or still exceeds the permitted limit.",
+  "harvest_screen_stage_completed": "Completed",
+  "harvest_screen_complete_action": "Complete harvest",
+  "harvest_screen_complete_notice": "The grow is complete. The stored amount remains recorded."
 }

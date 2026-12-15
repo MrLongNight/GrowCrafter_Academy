@@ -403,5 +403,8 @@
       }
     }
   },
-  "harvest_screen_disposal_invalid": "Die Auswahl ist ungültig oder liegt weiterhin über der zulässigen Grenze."
+  "harvest_screen_disposal_invalid": "Die Auswahl ist ungültig oder liegt weiterhin über der zulässigen Grenze.",
+  "harvest_screen_stage_completed": "Abgeschlossen",
+  "harvest_screen_complete_action": "Ernte abschließen",
+  "harvest_screen_complete_notice": "Der Grow wurde abgeschlossen. Der Bestand bleibt im Lager dokumentiert."
 }
