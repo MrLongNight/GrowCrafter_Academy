@@ -11,7 +11,7 @@ All notable changes to this project will be documented in this file.
 
 - [M8] M8.9 Ernte-/Curing-Flow technisch umgesetzt: Ernte, Trocknung, Curing, Qualitätsreport, Waagen-/Besitzanzeige, Überschuss- und Abfallentsorgung sowie terminale Prozesszustände `completed`/`disposed`. Lerninhalte und M6-Kursnavigation bleiben fachlich blockiert.
 
-- [CI] DEV · Quality Checks #49473928494 auf Commit `501cc8e` erfolgreich: Formatierung, Analyse, Flutter-Tests, Core-Coverage, Asset-Import-/Alpha-Tests und Projekt-Guardrails vollständig grün. Android APK Build #49473928514 lief zum Zeitpunkt dieses Eintrags noch.
+- [CI] DEV · Quality Checks #49473928494 und Android APK Build #49473928514 auf Commit `501cc8e` erfolgreich. Formatierung, Analyse, Flutter-Tests, Core-Coverage, Asset-Import-/Alpha-Tests, Guardrails und Release-APK-Build vollständig grün; Artefakt `growcrafter-academy-android-apk` bis 14.01.2027 verfügbar.
 - [D] Dokumentationsaudit 14.12.2026: MVP- und Feature-Roadmap, CI-/Backup-Nachweise und M3-Abnahmekriterien aktualisiert; veraltete Dokumentpfade in `agents.md`, Compliance und Produktanforderungen korrigiert; Dokumentationsindex ergänzt; doppelte Entscheidungs-IDs und Rechtsstatus-Protokolleintrag bereinigt; Grow-Room-Prototyp korrekt als nicht freigegebene Vorstufe gekennzeichnet.
 
 - [K] Tastatur-Navigation in der Academy-Seiten- und Boden-Navigation korrigiert: Pfeil- und Tab-Navigation bewegt den Fokus explizit über die verfügbaren Navigationseinträge; Regressionstest für Pfeil-abwärts ergänzt.
