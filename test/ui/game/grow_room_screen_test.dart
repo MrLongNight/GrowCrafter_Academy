@@ -9,7 +9,7 @@ import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/core/time/clock.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/ui/game/grow_room_screen.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 // Shift-boundary behavior uses an injected deterministic clock.
 void main() {
@@ -235,10 +235,10 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
     final semantics = tester.ensureSemantics();
-    addTearDown(semantics.dispose);
     await pumpGrowRoom(tester);
     expect(find.bySemanticsLabel('Gesundheit: 90 %'), findsOneWidget);
     expect(find.bySemanticsLabel('Stress: 20 %'), findsOneWidget);
     expect(tester.takeException(), isNull);
+    semantics.dispose();
   });
 }
