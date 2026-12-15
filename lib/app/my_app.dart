@@ -253,9 +253,11 @@ class _MyAppState extends ConsumerState<MyApp> {
     ScaffoldMessenger.maybeOf(context)?.showSnackBar(
       SnackBar(
         content: Text(
-          'Lerninhalt ' +
-              contentId +
-              ' wird mit den Kurs-Screens aus M6 angebunden.',
+          _eventText(
+            context,
+            'Lerninhalt ' + contentId + ' wird mit den Kurs-Screens aus M6 angebunden.',
+            'Learning content ' + contentId + ' will be connected with the course screens from M6.',
+          ),
         ),
       ),
     );
@@ -478,3 +480,6 @@ Locale _resolveLocale(Locale? systemLocale, Iterable<Locale> supportedLocales) {
 
   return const Locale('de');
 }
+
+String _eventText(BuildContext context, String de, String en) =>
+    Localizations.localeOf(context).languageCode == 'de' ? de : en;
