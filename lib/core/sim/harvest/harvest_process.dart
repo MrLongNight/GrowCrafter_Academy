@@ -98,6 +98,9 @@ final class HarvestProcess {
     if (stage == HarvestProcessStage.spoiled && !drying.moldRisk) {
       throw const FormatException('Spoiled harvest must retain mold-risk data.');
     }
+    if (stage == HarvestProcessStage.disposed && !drying.moldRisk) {
+      throw const FormatException('Disposed waste must retain mold-risk data.');
+    }
     return HarvestProcess._(
       id: id,
       plantId: plantId,
@@ -195,6 +198,14 @@ final class HarvestProcess {
       throw StateError('Only a harvest in curing can be ventilated.');
     }
     return _copyWith(curing: curing!.burpJar());
+  }
+
+  /// Disposes of a spoiled batch so it cannot enter storage.
+  HarvestProcess disposeSpoiled() {
+    if (stage != HarvestProcessStage.spoiled || !drying.moldRisk) {
+      throw StateError('Only a spoiled harvest can be disposed of as waste.');
+    }
+    return _copyWith(stage: HarvestProcessStage.disposed);
   }
 
   /// Finalizes a stored harvest after the full grow's storage check passes.

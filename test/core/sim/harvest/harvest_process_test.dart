@@ -62,6 +62,18 @@ void main() {
       expect(() => spoiled.startCuring(), throwsStateError);
     });
 
+    test('spoiled harvest can only be disposed as waste', () {
+      final spoiled = process().advanceDrying(
+        elapsed: const Duration(days: 4),
+        temperatureCelsius: 20,
+        relativeHumidityPercent: 75,
+      );
+      final disposed = spoiled.disposeSpoiled();
+
+      expect(disposed.stage, HarvestProcessStage.disposed);
+      expect(() => process().disposeSpoiled(), throwsStateError);
+    });
+
     test('rejects invalid lifecycle transitions', () {
       expect(() => process().startCuring(), throwsStateError);
       expect(() => process().finishCuring(), throwsStateError);
