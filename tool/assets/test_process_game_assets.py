@@ -351,6 +351,23 @@ class GameAssetPipelineTests(unittest.TestCase):
             for channel in range(3):
                 self.assertLess(abs(edge[channel] - foreground[channel]), 8)
 
+    def test_one_scene_publish_is_gated_on_processing_and_unwaived_qa(self):
+        workflow = (
+            Path(__file__).resolve().parents[2]
+            / ".github"
+            / "workflows"
+            / "assets-process-one-scene.yml"
+        ).read_text(encoding="utf-8")
+        commit_step = workflow.split(
+            "- name: Commit scene sources and generated processing outputs to main", 1
+        )[1].split("- name: Final One Scene processing gate", 1)[0]
+
+        self.assertIn("if: success() && !cancelled() && inputs.dry_run == false", commit_step)
+        self.assertIn('process_status="$(cat build/scene_process_exit_code', commit_step)
+        self.assertIn('qa_status="$(cat build/scene_qa_validation_exit_code', commit_step)
+        self.assertIn("Publishing skipped because processing/QA did not pass", commit_step)
+        self.assertIn('result.get("unwaived_fail_frames", result.get("fail_frames", []))', workflow)
+
     def test_keyer_recovers_magenta_background_when_a_corner_is_covered(self):
         image = Image.new("RGB", (80, 60), (255, 0, 255))
         draw = ImageDraw.Draw(image)
