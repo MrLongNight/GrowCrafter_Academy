@@ -106,6 +106,12 @@ final class AcademySkillTree {
   /// All unique learning-unit IDs in the main tracks.
   final Set<String> unitIds;
 
+  /// All valid product unlock identifiers, including special seminars.
+  Set<String> get unlockIds => {
+    ...unitIds,
+    ...specialSeminars.map((seminar) => seminar.id),
+  };
+
   final Map<String, Object?> _rawJson;
 
   /// All stages in track and source order.
