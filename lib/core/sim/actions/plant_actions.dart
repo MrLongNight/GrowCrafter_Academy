@@ -3,12 +3,14 @@ import 'package:growcrafter_academy/core/config/plant_config.dart';
 import 'package:growcrafter_academy/core/legal/cang_rules.dart';
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/sim/actions/action_context.dart';
+import 'package:growcrafter_academy/core/sim/climate/climate_equipment.dart';
 import 'package:growcrafter_academy/core/sim/actions/action_result.dart';
 import 'package:growcrafter_academy/core/sim/actions/action_support.dart';
 import 'package:growcrafter_academy/core/sim/genetics/phenotype.dart';
 import 'package:growcrafter_academy/core/sim/genetics/strain_def.dart';
 import 'package:growcrafter_academy/core/sim/plant_state.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
+import 'package:growcrafter_academy/core/time/sim_clock.dart';
 
 /// Planting, harvesting and removal actions.
 abstract final class PlantActions {
@@ -123,12 +125,36 @@ abstract final class PlantActions {
     if (plant.stage != PlantStage.ripe) {
       return ActionSupport.rejected(state, ActionFailure.plantNotReady);
     }
+    final timer = state.room.equipment.items.values.firstWhereOrNull(
+      (item) => item.type == 'timer',
+    );
+    final onHour = timer?.attributes['onHour'];
+    final offHour = timer?.attributes['offHour'];
+    final validTimer = onHour is int &&
+        offHour is int &&
+        onHour >= 0 &&
+        onHour < 24 &&
+        offHour >= 0 &&
+        offHour < 24 &&
+        onHour != offHour;
+    final dailyLightHours = validTimer
+        ? (offHour as int - onHour as int + 24) % 24
+        : ClimateEquipmentSetup.basic.timer.hoursOn;
+    final simSeconds =
+        SimClock.fromState(state.sim).simNow.millisecondsSinceEpoch ~/ 1000;
+    final basicEquipment = ClimateEquipmentSetup.basic;
     final harvest = <String, Object?>{
       'id': 'harvest-$plantId',
       'plantId': plantId,
       'strainId': plant.strainId,
       'harvestedAtUtc': context.realNowUtc.toUtc().toIso8601String(),
-      'plantSize': plant.size,
+      'harvestedAtSimSeconds': simSeconds,
+      'plantSnapshot': plant.toJson(),
+      'plantCount': state.plants.length,
+      'lampPowerWatts': basicEquipment.lamp.powerWatts,
+      'lampEfficiency': basicEquipment.lamp.efficiency,
+      'dailyLightHours': dailyLightHours,
+      'coverageFraction': 0.8,
       'dryWeightGrams': null,
       'qualityScore': null,
       'status': 'pendingCalculation',
