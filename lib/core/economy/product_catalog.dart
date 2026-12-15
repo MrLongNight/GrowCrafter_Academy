@@ -29,6 +29,11 @@ final class ProductCatalog {
     }
     final brands = _readEntities(rawBrands, 'brands', 'brand_id');
     final breeders = _readEntities(rawBreeders, 'breeders', 'breeder_id');
+    if (brands.isEmpty && breeders.isEmpty) {
+      throw const FormatException(
+        'Product catalogue requires at least one brand or breeder.',
+      );
+    }
     final products = <ProductCatalogProduct>[];
     final productIds = <String>{};
     for (final rawProduct in rawProducts) {

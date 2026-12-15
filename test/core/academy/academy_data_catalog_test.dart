@@ -99,6 +99,19 @@ void main() {
         throwsFormatException,
       );
 
+      final missingSeminarId =
+          jsonDecode(jsonEncode(source)) as Map<String, Object?>;
+      final missingSeminarList =
+          missingSeminarId['special_seminars']! as List<Object?>;
+      final seminarWithoutId = Map<String, Object?>.from(
+        missingSeminarList.first! as Map<String, Object?>,
+      )..remove('seminar_id');
+      missingSeminarList[0] = seminarWithoutId;
+      expect(
+        () => AcademySkillTree.fromJson(missingSeminarId),
+        throwsFormatException,
+      );
+
       final invalidSeminar =
           jsonDecode(jsonEncode(source)) as Map<String, Object?>;
       final invalidSeminars =
@@ -312,6 +325,15 @@ void main() {
         brandProducts[0] = unknownBrandProduct;
         expect(
           () => ProductCatalog.fromJson(unknownBrand),
+          throwsFormatException,
+        );
+
+        final emptyEntities =
+            jsonDecode(jsonEncode(source)) as Map<String, Object?>;
+        emptyEntities['brands'] = <Object?>[];
+        emptyEntities['breeders'] = <Object?>[];
+        expect(
+          () => ProductCatalog.fromJson(emptyEntities),
           throwsFormatException,
         );
 
