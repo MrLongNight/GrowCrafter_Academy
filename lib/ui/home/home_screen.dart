@@ -42,6 +42,7 @@ class HomeScreen extends ConsumerWidget {
               title: const Text('GrowCrafter Academy'),
               actions: [
                 IconButton(
+                  key: const Key('home-open-grow-room'),
                   onPressed: () => onOpenGame(context),
                   tooltip: localizations.menu_grow_room,
                   icon: const Icon(Icons.videogame_asset_outlined),
