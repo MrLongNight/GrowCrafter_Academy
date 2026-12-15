@@ -8,6 +8,7 @@ void main() {
   testWidgets('shows the exam-disabled completion hint and persists changes', (
     tester,
   ) async {
+    final semantics = tester.ensureSemantics();
     final locale = ValueNotifier<Locale?>(const Locale('de'));
     final examsEnabled = ValueNotifier(false);
     final timeFactor = ValueNotifier(SpeedFactor.x1);
