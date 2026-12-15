@@ -363,8 +363,12 @@ void main() {
         );
       },
     );
+  });
+
   group('README data inventory', () {
-    test('keeps documented counts in sync with all source data assets', () async {
+    test(
+      'keeps documented counts in sync with all source data assets',
+      () async {
       final readme = await File('README.md').readAsString();
       final inventoryMatch = RegExp(
         r'<!-- data-inventory: ([^>]+) -->',
@@ -374,7 +378,11 @@ void main() {
       final documented = <String, int>{};
       for (final entry in inventoryMatch!.group(1)!.trim().split(' ')) {
         final parts = entry.split('=');
-        expect(parts, hasLength(2), reason: 'Invalid README inventory entry: $entry');
+        expect(
+          parts,
+          hasLength(2),
+          reason: 'Invalid README inventory entry: $entry',
+        );
         documented[parts[0]] = int.parse(parts[1]);
       }
 
@@ -410,8 +418,7 @@ void main() {
         equals(actual),
         reason: 'Update the README data inventory when source asset counts change.',
       );
-    });
-  });
-
+      },
+    );
   });
 }
