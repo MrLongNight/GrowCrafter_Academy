@@ -17,21 +17,6 @@ on:
         required: false
         default: true
         type: boolean
-  push:
-    branches: [main]
-    paths:
-      - "game_assets/import_queue.json"
-      - "game_assets/transfer_mapping.json"
-      - "game_assets/**/*_NEW.png"
-      - "game_assets/**/*_NEW.jpg"
-      - "game_assets/**/*_NEW.jpeg"
-      - "game_assets/**/*_NEW.webp"
-      - "game_assets/**/*_NEW.wav"
-      - "game_assets/**/*_NEW.mp3"
-      - "game_assets/**/*_NEW.ogg"
-      - "game_assets/**/*_NEW.m4a"
-      - "game_assets/**/*_NEW.flac"
-
 permissions:
   contents: write
 
