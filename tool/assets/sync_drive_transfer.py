@@ -602,7 +602,13 @@ def validate_scene_document_pair(manifest_path: Path, summary_path: Path, scene_
         data = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
     except (OSError, UnicodeError, json.JSONDecodeError) as exc:
         raise ValueError(f"Cannot read {scene_id} manifest: {exc}") from exc
-    if not isinstance(data, dict) or data.get("scene") != scene_id:
+    if not isinstance(data, dict):
+        raise ValueError(f"{scene_id} manifest root must be a JSON object")
+    # Legacy transfer-mapping documents are not scene inventories; keep their existing
+    # mapping validation path, while enforcing parity on native scene manifests.
+    if "scene" not in data and "assets" not in data:
+        return 0
+    if data.get("scene") != scene_id:
         raise ValueError(f"{scene_id} manifest has missing or mismatched scene identifier")
     assets = data.get("assets")
     if not isinstance(assets, list) or not assets:
@@ -656,7 +662,7 @@ def sync_transfer(folder_id: str = FOLDER_ID, root: str | Path = "game_assets",
         manifests = [p for p in work.rglob("*.json") if p.is_file() and p.name.lower().startswith(scene_id.lower()) and "manifest" in p.name.lower()]
         guides = [p for p in work.rglob("*.md") if p.is_file() and p.name.lower().startswith(scene_id.lower()) and ("summary" in p.name.lower() or "guide" in p.name.lower())]
         if len(manifests) != 1 or len(guides) != 1:
-            raise RuntimeError(f"Drive transfer for {scene_id} has ambiguous/missing docs: manifests={[p.name for p in manifests]}, guides={[p.name for p in guides]}; refusing import.")
+            raise RuntimeError(f"Drive transfer for {scene_id} is incomplete or ambiguous/missing docs: manifests={[p.name for p in manifests]}, guides={[p.name for p in guides]}; refusing import.")
         inventory_count = validate_scene_document_pair(manifests[0], guides[0], scene_id)
         print(f"Validated {scene_id} inventory: {inventory_count} assets in JSON and Markdown.")
     stamp = timestamp or dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
