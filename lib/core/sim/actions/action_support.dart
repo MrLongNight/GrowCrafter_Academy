@@ -59,8 +59,7 @@ abstract final class ActionSupport {
           (entry) =>
               entry is Map &&
               (acceptedTypes.contains(entry['type']) ||
-                  acceptedTypes.contains(entry['itemType']) ||
-                  acceptedTypes.contains(entry['itemId'])) &&
+                  acceptedTypes.contains(entry['itemType'])) &&
               entry['quantity'] is int &&
               (entry['quantity'] as int) > 0,
         );
