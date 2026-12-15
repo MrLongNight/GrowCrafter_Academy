@@ -1,6 +1,9 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
+import 'package:growcrafter_academy/core/sim/climate/tent_climate.dart';
+import 'package:growcrafter_academy/core/sim/diagnosis/diagnosis.dart';
+import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/ui/home/home_screen.dart';
 import 'package:growcrafter_academy/ui/theme/academy_theme.dart';
@@ -26,8 +29,9 @@ class AcademyShellScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final game = ref.watch(gameSessionProvider);
     final scheme = Theme.of(context).colorScheme;
+    final needsAttention = _needsPlantAttention(game);
 
-    return Scaffold(
+    return Scaffold,
       backgroundColor: scheme.surface,
       body: SafeArea(
         child: LayoutBuilder(
@@ -39,6 +43,10 @@ class AcademyShellScreen extends ConsumerWidget {
                 _AcademyTopBar(
                   showCoins: constraints.maxWidth >= 440 && game != null,
                   coinCount: game?.wallet.coins,
+                  showTimeHud: constraints.maxWidth >= 600,
+                  realTimeUtc: game?.lastSeenUtc,
+                  timeFactorLabel: game?.time.permanentFactor.name,
+                  needsAttention: needsAttention,
                   onOpenGame: onOpenGame,
                   onOpenSettings: onOpenSettings,
                 ),
@@ -94,12 +102,20 @@ class _AcademyTopBar extends StatelessWidget {
   const _AcademyTopBar({
     required this.showCoins,
     required this.coinCount,
+    required this.showTimeHud,
+    required this.realTimeUtc,
+    required this.timeFactorLabel,
+    required this.needsAttention,
     required this.onOpenGame,
     required this.onOpenSettings,
   });
 
   final bool showCoins;
   final int? coinCount;
+  final bool showTimeHud;
+  final DateTime? realTimeUtc;
+  final String? timeFactorLabel;
+  final bool needsAttention;
   final VoidCallback onOpenGame;
   final VoidCallback onOpenSettings;
 
@@ -155,6 +171,49 @@ class _AcademyTopBar extends StatelessWidget {
             ),
             const SizedBox(width: AcademySpacing.small),
           ],
+          if (showTimeHud && realTimeUtc != null) ...[
+            _AcademyHudPill(
+              key: const Key('academy-hud-real-time'),
+              icon: Icons.schedule_outlined,
+              label: _realTimeLabel(context),
+              value: MaterialLocalizations.of(context).formatTimeOfDay(
+                TimeOfDay.fromDateTime(realTimeUtc!.toLocal()),
+              ),
+            ),
+            const SizedBox(width: AcademySpacing.small),
+          ],
+          if (showTimeHud && timeFactorLabel != null) ...[
+            _AcademyHudPill(
+              key: const Key('academy-hud-time-factor'),
+              icon: Icons.speed_outlined,
+              label: _speedFactorLabel(context),
+              value: timeFactorLabel!,
+            ),
+            const SizedBox(width: AcademySpacing.small),
+          ],
+          if (needsAttention)
+            Padding(
+              padding: const EdgeInsets.only(right: AcademySpacing.small),
+              child: Semantics(
+                label: _attentionLabel(context),
+                child: Tooltip(
+                  message: _attentionLabel(context),
+                  child: Container(
+                    key: const Key('academy-hud-attention'),
+                    width: 40,
+                    height: 40,
+                    decoration: BoxDecoration(
+                      color: scheme.tertiaryContainer,
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Icon(
+                      Icons.priority_high_rounded,
+                      color: scheme.onTertiaryContainer,
+                    ),
+                  ),
+                ),
+              ),
+            ),
           IconButton(
             key: const Key('academy-open-grow-room'),
             tooltip: l10n.menu_grow_room,
@@ -172,6 +231,99 @@ class _AcademyTopBar extends StatelessWidget {
     );
   }
 }
+
+
+class _AcademyHudPill extends StatelessWidget {
+  const _AcademyHudPill({
+    required this.icon,
+    required this.label,
+    required this.value,
+    super.key,
+  });
+
+  final IconData icon;
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Container(
+      key: key,
+      constraints: const BoxConstraints(minHeight: 40),
+      padding: const EdgeInsets.symmetric(horizontal: 10),
+      decoration: BoxDecoration(
+        color: scheme.surfaceContainerHigh,
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 17, color: scheme.onSurfaceVariant),
+          const SizedBox(width: 6),
+          Semantics(
+            label: '$label: $value',
+            child: Text(
+              value,
+              style: Theme.of(context).textTheme.labelLarge,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+bool _needsPlantAttention(GameState? game) {
+  if (game == null) return false;
+  final rawClimate = game.room.additionalFields['tentClimate'];
+  final climateData = rawClimate is Map<String, Object?> ? rawClimate : null;
+  double readClimateValue(String key, double fallback) {
+    final value = climateData?[key];
+    return value is num && value.toDouble().isFinite
+        ? value.toDouble()
+        : fallback;
+  }
+
+  final climate = TentClimate(
+    temperatureCelsius: readClimateValue(
+      'temperatureCelsius',
+      game.room.environment.temperatureCelsius,
+    ),
+    relativeHumidityPercent: readClimateValue(
+      'relativeHumidityPercent',
+      game.room.environment.relativeHumidityPercent,
+    ),
+    airExchangeEffectiveness: readClimateValue(
+      'airExchangeEffectiveness',
+      0,
+    ).clamp(0, 1),
+  );
+  return game.plants.any(
+    (plant) =>
+        plant.health > 0 &&
+        plant.rootHealth > 0 &&
+        Diagnosis.forPlant(plant, climate).isNotEmpty,
+  );
+}
+
+// l10n-ignore: HUD accessibility labels are supplied in both supported locales.
+String _realTimeLabel(BuildContext context) =>
+    Localizations.localeOf(context).languageCode == 'de'
+    ? 'Uhrzeit'
+    : 'Current time';
+
+// l10n-ignore: HUD accessibility labels are supplied in both supported locales.
+String _speedFactorLabel(BuildContext context) =>
+    Localizations.localeOf(context).languageCode == 'de'
+    ? 'Zeitfaktor'
+    : 'Time factor';
+
+// l10n-ignore: HUD accessibility labels are supplied in both supported locales.
+String _attentionLabel(BuildContext context) =>
+    Localizations.localeOf(context).languageCode == 'de'
+    ? 'Pflanze braucht Aufmerksamkeit'
+    : 'Plant needs attention';
 
 class _AcademySideNavigation extends StatelessWidget {
   const _AcademySideNavigation({
