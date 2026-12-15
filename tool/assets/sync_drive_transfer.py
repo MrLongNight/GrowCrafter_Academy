@@ -7,9 +7,6 @@ from typing import Any
 from PIL import Image, ImageDraw, ImageFont
 
 FOLDER_ID = "1LCEfE12TT5wLepw6aqlqmcrJuBkD3yPb"
-SCENE_FOLDER_IDS = {
-    "S01_growshop": "1UnDVunysY_g8bfwb0vvwvbqPAL8PfQN4",
-}
 ASSET_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".wav", ".mp3", ".ogg", ".m4a", ".flac"}
 LOG_EXTS = {".json", ".md"}
 
@@ -513,15 +510,29 @@ def _gdown(folder_id: str, dest: Path, scene_id: str | None = None) -> int:
         ]
         if not selected:
             raise FileNotFoundError(f"Drive folder contains no files in scene folder {scene_id!r}")
+        failures = []
+        destination = dest.resolve()
         for file in selected:
             target = Path(file.local_path)
+            try:
+                target.resolve().relative_to(destination)
+            except ValueError as exc:
+                raise ValueError(f"gdown returned a path outside the selected transfer folder: {target}") from exc
             target.parent.mkdir(parents=True, exist_ok=True)
-            gdown.download(
+            downloaded = gdown.download(
                 url=f"https://drive.google.com/uc?id={file.id}",
                 output=str(target),
                 quiet=False,
                 use_cookies=False,
                 retries=3,
+            )
+            if not downloaded or not target.is_file() or target.stat().st_size == 0:
+                failures.append(file.path)
+        if failures:
+            preview = ", ".join(str(item) for item in failures[:10])
+            raise RuntimeError(
+                f"gdown downloaded only part of scene {scene_id}; "
+                f"{len(failures)} of {len(selected)} file(s) failed: {preview}"
             )
         return len(selected)
     result = gdown.download_folder(
@@ -598,10 +609,10 @@ def sync_transfer(folder_id: str = FOLDER_ID, root: str | Path = "game_assets",
     if work.exists():
         shutil.rmtree(work)
     work.mkdir(parents=True, exist_ok=True)
-    selected_folder_id = SCENE_FOLDER_IDS.get(scene_id) if scene_id is not None else None
-    download_folder_id = selected_folder_id or folder_id
-    download_scene_id = None if selected_folder_id else scene_id
-    downloaded = _download(download_folder_id, work, download_scene_id)
+    # Always enumerate the transfer root and filter by the canonical scene folder.
+    # A per-scene folder ID previously pointed at the transfer root, causing gdown
+    # to download unrelated scenes and bypass the scene-scoped listing.
+    downloaded = _download(folder_id, work, scene_id)
     if downloaded <= 0:
         raise RuntimeError(
             "Drive sync downloaded no files; refusing to import partial or stale transfer contents."
