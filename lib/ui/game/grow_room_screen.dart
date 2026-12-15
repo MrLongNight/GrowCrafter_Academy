@@ -512,7 +512,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                         }
                       : null,
                   icon: const Icon(Icons.content_cut),
-                  label: Text(localizations.harvest_screen_harvest_action),
+                  label: Text(AppLocalizations.of(context)!.harvest_screen_harvest_action),
                 ),
               OutlinedButton.icon(
                 key: Key('grow-feed-' + plant.id),

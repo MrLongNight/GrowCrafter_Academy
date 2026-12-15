@@ -3,9 +3,9 @@ import 'package:growcrafter_academy/core/config/plant_config.dart';
 import 'package:growcrafter_academy/core/legal/cang_rules.dart';
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/sim/actions/action_context.dart';
-import 'package:growcrafter_academy/core/sim/climate/climate_equipment.dart';
 import 'package:growcrafter_academy/core/sim/actions/action_result.dart';
 import 'package:growcrafter_academy/core/sim/actions/action_support.dart';
+import 'package:growcrafter_academy/core/sim/climate/climate_equipment.dart';
 import 'package:growcrafter_academy/core/sim/genetics/phenotype.dart';
 import 'package:growcrafter_academy/core/sim/genetics/strain_def.dart';
 import 'package:growcrafter_academy/core/sim/plant_state.dart';
@@ -138,7 +138,7 @@ abstract final class PlantActions {
         offHour < 24 &&
         onHour != offHour;
     final dailyLightHours = validTimer
-        ? (offHour as int - onHour as int + 24) % 24
+        ? (offHour - onHour + 24) % 24
         : ClimateEquipmentSetup.basic.timer.hoursOn;
     final simSeconds =
         SimClock.fromState(state.sim).simNow.millisecondsSinceEpoch ~/ 1000;

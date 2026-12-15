@@ -396,6 +396,11 @@ void main() {
     expect(harvest.succeeded, isTrue);
     expect(harvest.state.plants, isEmpty);
     expect(harvest.state.harvests, hasLength(1));
+    final harvestRecord = harvest.state.harvests.single! as Map<String, Object?>;
+    expect(harvestRecord['plantSnapshot'], isA<Map<String, Object?>>());
+    expect(harvestRecord['harvestedAtSimSeconds'], isA<int>());
+    expect(harvestRecord['dailyLightHours'], 18);
+    expect(harvestRecord['plantCount'], 1);
 
     final deadState = createState(
       categories: ['genetics'],
