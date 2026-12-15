@@ -161,7 +161,7 @@ class SceneDocumentImportTests(unittest.TestCase):
                 )
             )
             layouts = {
-                asset["id"]: asset["sequence_layout"]
+                asset["id"]: asset["layout"]
                 for asset in imported["assets"]
             }
             self.assertEqual(layouts["shopkeeper_upper_idle"], "single_sequence")
