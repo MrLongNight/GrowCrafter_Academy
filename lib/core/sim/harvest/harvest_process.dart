@@ -17,6 +17,12 @@ enum HarvestProcessStage {
 
   /// Mold exposure made the drying batch unsafe to continue.
   spoiled,
+
+  /// Spoiled material was explicitly disposed of as waste.
+  disposed,
+
+  /// Stored harvest was finalized after the possession check.
+  completed,
 }
 
 /// Immutable, serializable drying-to-storage workflow for one harvest.
