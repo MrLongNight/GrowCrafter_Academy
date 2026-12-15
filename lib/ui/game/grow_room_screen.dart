@@ -415,10 +415,20 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
             style: const TextStyle(color: Colors.white70),
           ),
           const SizedBox(height: 12),
-          _plantMetric(_t(context, 'Gesundheit', 'Health'), plant.health),
+          _plantMetric(
+            _t(context, 'Gesundheit', 'Health'),
+            plant.health,
+            icon: plant.health < 40 ? Icons.heart_broken : Icons.favorite,
+          ),
           _plantMetric(_t(context, 'Feuchtigkeit', 'Moisture'), plant.moisture),
           _plantMetric(_t(context, 'Nährstoffe', 'Nutrients'), plant.nutrients),
-          _plantMetric(_t(context, 'Stress', 'Stress'), plant.stress),
+          _plantMetric(
+            _t(context, 'Stress', 'Stress'),
+            plant.stress,
+            icon: plant.stress >= 60
+                ? Icons.warning_amber_rounded
+                : Icons.spa_outlined,
+          ),
           _plantMetric(
             _t(context, 'Wurzelgesundheit', 'Root health'),
             plant.rootHealth,
@@ -539,34 +549,54 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
     );
   }
 
-  Widget _plantMetric(String label, double value) => Padding(
-    padding: const EdgeInsets.only(top: 6),
-    child: Row(
-      children: [
-        SizedBox(
-          width: 140,
-          child: Text(label, style: const TextStyle(color: Colors.white70)),
+  Widget _plantMetric(
+    String label,
+    double value, {
+    required IconData icon,
+  }) => Semantics(
+    label: '$label: ${value.round()} %',
+    child: ExcludeSemantics(
+      child: Padding(
+        padding: const EdgeInsets.only(top: 6),
+        child: Row(
+          children: [
+            Icon(
+              icon,
+              size: 16,
+              color: value < 25
+                  ? const Color(0xFFFFD98A)
+                  : const Color(0xFFB5D9C2),
+            ),
+            const SizedBox(width: 6),
+            SizedBox(
+              width: 132,
+              child: Text(
+                label,
+                style: const TextStyle(color: Colors.white70),
+              ),
+            ),
+            Expanded(
+              child: LinearProgressIndicator(
+                value: (value / 100).clamp(0, 1).toDouble(),
+                minHeight: 7,
+                backgroundColor: const Color(0xFF42564E),
+                color: value < 25
+                    ? const Color(0xFFE7A16B)
+                    : const Color(0xFF8DC9A0),
+              ),
+            ),
+            const SizedBox(width: 10),
+            SizedBox(
+              width: 42,
+              child: Text(
+                value.round().toString() + ' %',
+                textAlign: TextAlign.end,
+                style: const TextStyle(color: Colors.white),
+              ),
+            ),
+          ],
         ),
-        Expanded(
-          child: LinearProgressIndicator(
-            value: (value / 100).clamp(0, 1).toDouble(),
-            minHeight: 7,
-            backgroundColor: const Color(0xFF42564E),
-            color: value < 25
-                ? const Color(0xFFE7A16B)
-                : const Color(0xFF8DC9A0),
-          ),
-        ),
-        const SizedBox(width: 10),
-        SizedBox(
-          width: 42,
-          child: Text(
-            value.round().toString() + ' %',
-            textAlign: TextAlign.end,
-            style: const TextStyle(color: Colors.white),
-          ),
-        ),
-      ],
+      ),
     ),
   );
 

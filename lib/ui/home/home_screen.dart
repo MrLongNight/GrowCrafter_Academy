@@ -43,7 +43,7 @@ class HomeScreen extends ConsumerWidget {
               actions: [
                 IconButton(
                   onPressed: () => onOpenGame(context),
-                  tooltip: 'Grow-Raum öffnen',
+                  tooltip: localizations.menu_grow_room,
                   icon: const Icon(Icons.videogame_asset_outlined),
                 ),
                 IconButton(
@@ -372,9 +372,23 @@ class _PlantSlotCard extends StatelessWidget {
               // l10n-ignore: Growth stage labels are localized in the plant detail screen.
               Text('Phase: ' + plant!.stage.name),
               const SizedBox(height: 12),
-              _PlantMetric(label: 'Gesundheit', value: plant!.health),
-              _PlantMetric(label: 'Feuchtigkeit', value: plant!.moisture),
-              _PlantMetric(label: 'Nährstoffe', value: plant!.nutrients),
+              _PlantMetric(
+                label: 'Gesundheit',
+                value: plant!.health,
+                icon: plant!.health < 40
+                    ? Icons.heart_broken
+                    : Icons.favorite,
+              ),
+              _PlantMetric(
+                label: 'Feuchtigkeit',
+                value: plant!.moisture,
+                icon: Icons.water_drop_outlined,
+              ),
+              _PlantMetric(
+                label: 'Nährstoffe',
+                value: plant!.nutrients,
+                icon: Icons.science_outlined,
+              ),
             ] else
               Text(
                 localizations.home_screen_empty_slot_message,
@@ -389,35 +403,52 @@ class _PlantSlotCard extends StatelessWidget {
 }
 
 class _PlantMetric extends StatelessWidget {
-  const _PlantMetric({required this.label, required this.value});
+  const _PlantMetric({
+    required this.label,
+    required this.value,
+    required this.icon,
+  });
 
   final String label;
   final double value;
+  final IconData icon;
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
+    final colors = Theme.of(context).colorScheme;
+    return Semantics(
+      label: '$label: ${value.round()} %',
+      child: ExcludeSemantics(
+        child: Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(
-                child: Text(
-                  label,
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
+              Row(
+                children: [
+                  Icon(
+                    icon,
+                    size: 16,
+                    color: value < 40 ? colors.error : colors.primary,
+                  ),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Text(
+                      label,
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  ),
+                  Text(
+                    value.round().toString() + ' %',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ],
               ),
-              Text(
-                value.round().toString() + ' %',
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
+              const SizedBox(height: 4),
+              LinearProgressIndicator(value: value / 100, minHeight: 6),
             ],
           ),
-          const SizedBox(height: 4),
-          LinearProgressIndicator(value: value / 100, minHeight: 6),
-        ],
+        ),
       ),
     );
   }
