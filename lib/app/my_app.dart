@@ -81,7 +81,8 @@ class _MyAppState extends ConsumerState<MyApp> {
   void initState() {
     super.initState();
     _sessionReady = !widget.enableLifecycle;
-    _showIntro = widget.showMainMenu && widget.enableIntro && !widget.enableLifecycle;
+    _showIntro =
+        widget.showMainMenu && widget.enableIntro && !widget.enableLifecycle;
     if (widget.enableLifecycle) unawaited(_initializeLifecycle());
   }
 
@@ -144,10 +145,9 @@ class _MyAppState extends ConsumerState<MyApp> {
     final legalNoticeAccepted =
         currentSettings?.legalNoticeAcceptedAtUtc != null;
     final currentPlayer = session.currentState?.player;
-    final characterSelected =
-        _characterPresetIds.contains(
-          currentPlayer?.appearance['characterId'],
-        );
+    final characterSelected = _characterPresetIds.contains(
+      currentPlayer?.appearance['characterId'],
+    );
     setState(() {
       _sessionReady = true;
       _showAgeGate = !ageConfirmed;
@@ -174,17 +174,13 @@ class _MyAppState extends ConsumerState<MyApp> {
   }
 
 
-  void _queueGameEvent(
-    GameEvent event, {
-    bool consumeSessionQueue = true,
-  }) {
+  void _queueGameEvent(GameEvent event, {bool consumeSessionQueue = true}) {
     if (consumeSessionQueue) {
       ref.read(gameSessionProvider.notifier).takeEvents();
     }
     _pendingUiEvents.add(event);
     _pendingUiEvents.sort(
-      (left, right) =>
-          _eventPriority(left).compareTo(_eventPriority(right)),
+      (left, right) => _eventPriority(left).compareTo(_eventPriority(right)),
     );
     _scheduleUiEventPresentation();
   }
@@ -242,9 +238,8 @@ class _MyAppState extends ConsumerState<MyApp> {
               AppLocalizations.of(navigatorContext)!,
               event,
             );
-            ScaffoldMessenger.maybeOf(navigatorContext)?.showSnackBar(
-              SnackBar(content: Text(message)),
-            );
+            ScaffoldMessenger.maybeOf(navigatorContext)
+                ?.showSnackBar(SnackBar(content: Text(message)));
             await Future<void>.delayed(const Duration(milliseconds: 250));
         }
       }
@@ -297,8 +292,12 @@ class _MyAppState extends ConsumerState<MyApp> {
         content: Text(
           _eventText(
             context,
-            'Lerninhalt ' + contentId + ' wird mit den Kurs-Screens aus M6 angebunden.',
-            'Learning content ' + contentId + ' will be connected with the course screens from M6.',
+            'Lerninhalt ' +
+                contentId +
+                ' wird mit den Kurs-Screens aus M6 angebunden.',
+            'Learning content ' +
+                contentId +
+                ' will be connected with the course screens from M6.',
           ),
         ),
       ),
@@ -372,14 +371,12 @@ class _MyAppState extends ConsumerState<MyApp> {
       onOpenHarvest: () => _pushRoute(_AppRoute.harvest),
     ),
     _AppRoute.harvest => Builder(
-      builder: (routeContext) => HarvestScreen(
-        onBack: () => Navigator.of(routeContext).pop(),
-      ),
+      builder: (routeContext) =>
+          HarvestScreen(onBack: () => Navigator.of(routeContext).pop()),
     ),
     _AppRoute.shop => Builder(
-      builder: (routeContext) => ShopScreen(
-        onBack: () => Navigator.of(routeContext).pop(),
-      ),
+      builder: (routeContext) =>
+          ShopScreen(onBack: () => Navigator.of(routeContext).pop()),
     ),
   };
 
@@ -395,16 +392,13 @@ class _MyAppState extends ConsumerState<MyApp> {
     );
     if (previous != null) {
       next = next.copyWith(
-        player: next.player.copyWith(
-          appearance: previous.player.appearance,
-        ),
+        player: next.player.copyWith(appearance: previous.player.appearance),
         settings: next.settings.copyWith(
           language: previous.settings.language,
           examsEnabled: previous.settings.examsEnabled,
           reminderIntervalHours: previous.settings.reminderIntervalHours,
           ageConfirmedAtUtc: previous.settings.ageConfirmedAtUtc,
-          legalNoticeAcceptedAtUtc:
-              previous.settings.legalNoticeAcceptedAtUtc,
+          legalNoticeAcceptedAtUtc: previous.settings.legalNoticeAcceptedAtUtc,
         ),
       );
     }
@@ -449,8 +443,8 @@ class _MyAppState extends ConsumerState<MyApp> {
     final now = ref.read(clockProvider).nowUtc();
     session.currentState = current.copyWith(
       settings: current.settings.copyWith(
-        language: _selectedLocale.value?.languageCode ??
-            current.settings.language,
+        language:
+            _selectedLocale.value?.languageCode ?? current.settings.language,
         legalNoticeAcceptedAtUtc: now,
       ),
     );
@@ -594,7 +588,10 @@ class _MyAppState extends ConsumerState<MyApp> {
                       : _showCharacterSelection
                       ? CharacterSelectionScreen(
                           initialAppearance:
-                              ref.read(gameSessionProvider)?.player.appearance ??
+                              ref
+                                  .read(gameSessionProvider)
+                                  ?.player
+                                  .appearance ??
                               const <String, Object?>{},
                           onComplete: _completeCharacterSelection,
                         )
