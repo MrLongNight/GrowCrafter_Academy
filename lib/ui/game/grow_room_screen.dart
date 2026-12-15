@@ -132,8 +132,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
 
   Widget _workScheduleNotice(GameState game) {
     final hasDefinition =
-        widget.currentJob != null &&
-        widget.currentJob!.id == game.player.jobId;
+        widget.currentJob != null && widget.currentJob!.id == game.player.jobId;
     return Card(
       color: const Color(0xFF594126),
       child: ListTile(

@@ -42,9 +42,7 @@ void main() {
     final container = ProviderContainer(
       overrides: [
         gameSessionProvider.overrideWith(GameSession.new),
-        clockProvider.overrideWithValue(
-          FakeClock(currentTime),
-        ),
+        clockProvider.overrideWithValue(FakeClock(currentTime)),
       ],
     );
     addTearDown(container.dispose);
@@ -206,10 +204,7 @@ void main() {
     await tester.ensureVisible(waterButton);
     await tester.pump();
     expect(tester.widget<FilledButton>(waterButton).onPressed, isNotNull);
-    expect(
-      find.text('Während deiner Arbeitsschicht gesperrt'),
-      findsNothing,
-    );
+    expect(find.text('Während deiner Arbeitsschicht gesperrt'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
