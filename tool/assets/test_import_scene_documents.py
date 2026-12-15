@@ -443,5 +443,52 @@ class SceneDocumentImportTests(unittest.TestCase):
             self.assertEqual(legacy["legacy_field"], "keep")
 
 
+    def test_import_accepts_opaque_background_and_single_frame_description_across_rows(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            source = base / "transfer"
+            source.mkdir()
+            root = base / "game_assets"
+            manifest = {
+                "scene_id": "S01_growshop",
+                "assets": [
+                    {
+                        "id": "cleanplate",
+                        "repo_path": "game_assets/scenes/S01_growshop/l1_base/cleanplate__full__raw_NEW.jpg",
+                        "mode": "full", "columns": 1, "rows": 1, "frame_count": 1,
+                        "background": "opaque",
+                    },
+                    {
+                        "id": "vehicle_car_mint",
+                        "repo_path": "game_assets/scenes/S01_growshop/l0_behind/car__loop2x2__m_NEW.jpg",
+                        "mode": "loop2x2", "columns": 2, "rows": 2, "frame_count": 4,
+                        "background": "magenta_#FF00FF",
+                        "cells_or_frames": {
+                            "fps": 8,
+                            "frames": ["f01-f04: one continuous four-frame driving cycle"]
+                        },
+                    },
+                ],
+            }
+            (source / "S01_growshop_manifest.json").write_text(
+                json.dumps(manifest), encoding="utf-8"
+            )
+            (source / "S01_growshop_summary.md").write_text(
+                "# S01_growshop", encoding="utf-8"
+            )
+
+            result = import_scene_documents(source, root, scene_id="S01_growshop")
+
+            index = json.loads(
+                (root / "scenes/S01_growshop/ASSET_IMPORT_INDEX.json").read_text(
+                    encoding="utf-8"
+                )
+            )
+            records = {asset["id"]: asset for asset in index["assets"]}
+            self.assertEqual(records["cleanplate"]["integration_resolved"]["background"], "opaque")
+            self.assertEqual(records["vehicle_car_mint"]["layout"], "single_sequence")
+            self.assertEqual(len(result["warnings"]), 1)
+
+
 if __name__ == "__main__":
     unittest.main()
