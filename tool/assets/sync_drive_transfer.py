@@ -506,8 +506,11 @@ def _download(folder_id: str, dest: Path) -> int:
 
 def sync_transfer(folder_id: str = FOLDER_ID, root: str | Path = "game_assets",
                   workdir: str | Path = "build/drive-transfer", timestamp: str | None = None,
-                  qa_dir: str | Path = "build/asset-qa") -> dict[str, Any]:
+                  qa_dir: str | Path = "build/asset-qa", scene_id: str | None = None) -> dict[str, Any]:
     root = Path(root).resolve()
+    if scene_id is not None:
+        from scene_registry import validate_scene_id
+        scene_id = validate_scene_id(scene_id)
     if not root.is_dir():
         raise FileNotFoundError(f"Asset root not found: {root}")
     work = Path(workdir).resolve()
@@ -532,6 +535,11 @@ def sync_transfer(folder_id: str = FOLDER_ID, root: str | Path = "game_assets",
                     errors.append(f"{source.name}: mapping merge failed: {type(exc).__name__}: {exc}")
                 continue
             elif source.suffix.lower() in LOG_EXTS:
+                if scene_id is not None and source.name not in {
+                    f"{scene_id}_manifest.json", f"{scene_id}_summary.md"
+                }:
+                    skipped += 1
+                    continue
                 target = transfer_target_path(source.name, root, batch_name=batch, timestamp=stamp)
             elif (mapped_target := resolve_transfer_target(manifest_map, source)) is not None:
                 target = transfer_target_path(mapped_target, root, batch_name=batch, timestamp=stamp)
@@ -539,7 +547,13 @@ def sync_transfer(folder_id: str = FOLDER_ID, root: str | Path = "game_assets",
                     raise ValueError("Mapped asset destination cannot be a log or unmapped inbox path")
                 if not target.stem.endswith("_NEW"):
                     raise ValueError("Mapped media filename must follow the *_NEW input schema")
+                if scene_id is not None and not target.resolve().is_relative_to((root / "scenes" / scene_id).resolve()):
+                    skipped += 1
+                    continue
             else:
+                if scene_id is not None:
+                    skipped += 1
+                    continue
                 source_name = source.name if "--" in source.name else source.relative_to(work).as_posix()
                 target = transfer_target_path(source_name, root, batch_name=batch, timestamp=stamp)
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -559,7 +573,8 @@ def sync_transfer(folder_id: str = FOLDER_ID, root: str | Path = "game_assets",
                     stale.unlink()
         except Exception as exc:
             errors.append(f"{source.name}: {type(exc).__name__}: {exc}")
-    unmapped_images = _make_unmapped_review(root, Path(qa_dir))
+    # A scene-scoped run must not ingest or review unrelated transfer files.
+    unmapped_images = _make_unmapped_review(root, Path(qa_dir)) if scene_id is None else 0
     output = os.getenv("GITHUB_OUTPUT")
     if output:
         with open(output, "a", encoding="utf-8") as f:
@@ -578,9 +593,10 @@ def main() -> int:
     parser.add_argument("--root", default="game_assets")
     parser.add_argument("--workdir", default="build/drive-transfer")
     parser.add_argument("--qa-dir", default="build/asset-qa")
+    parser.add_argument("--scene-id", default=None, help="Only import files mapped to this registered scene")
     args = parser.parse_args()
     try:
-        result = sync_transfer(args.folder_id, args.root, args.workdir, qa_dir=args.qa_dir)
+        result = sync_transfer(args.folder_id, args.root, args.workdir, qa_dir=args.qa_dir, scene_id=args.scene_id)
         return 1 if result.get("errors") else 0
     except Exception as exc:
         print(f"::error::Drive-Transfer-Sync fehlgeschlagen: {type(exc).__name__}: {exc}")
