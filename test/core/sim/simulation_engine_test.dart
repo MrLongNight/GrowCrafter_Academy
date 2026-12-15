@@ -91,10 +91,10 @@ void main() {
       initial,
       const Duration(hours: 13),
     );
-    final rawJournal = result.state.journal.single! as Map;
+    final rawJournal = result.state.journal.single! as Map<String, Object?>;
     expect(rawJournal['recordType'], 'growJournal');
     final journal = GrowJournal.fromJson(
-      Map<String, Object?>.from(rawJournal),
+      rawJournal,
     );
 
     expect(journal.samples, hasLength(2));
@@ -105,7 +105,7 @@ void main() {
     final restored = GameState.fromJson(result.state.toJson());
     final restoredRecord = restored.journal.single! as Map;
     expect(
-      GrowJournal.fromJson(Map<String, Object?>.from(restoredRecord)).samples,
+      GrowJournal.fromJson(restoredRecord).samples,
       hasLength(2),
     );
   });

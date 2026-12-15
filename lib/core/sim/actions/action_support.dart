@@ -18,7 +18,7 @@ abstract final class ActionSupport {
       return rejected(state, ActionFailure.invalidActionId);
     }
     if (state.journal.any(
-      (entry) => entry is Map && entry['actionId'] == actionId,
+      (entry) => entry is Map<String, Object?> && entry['actionId'] == actionId,
     )) {
       return ActionResult(
         state: state,
@@ -57,7 +57,7 @@ abstract final class ActionSupport {
         ) ||
         state.inventory.any(
           (entry) =>
-              entry is Map &&
+              entry is Map<String, Object?> &&
               (acceptedTypes.contains(entry['type']) ||
                   acceptedTypes.contains(entry['itemType'])) &&
               entry['quantity'] is int &&
@@ -69,7 +69,7 @@ abstract final class ActionSupport {
   static bool hasInventoryItem(GameState state, String itemId) =>
       state.inventory.any(
         (entry) =>
-            entry is Map &&
+            entry is Map<String, Object?> &&
             (entry['itemId'] == itemId || entry['id'] == itemId) &&
             entry['quantity'] is int &&
             (entry['quantity'] as int) > 0,
@@ -83,7 +83,7 @@ abstract final class ActionSupport {
     final next = List<Object?>.from(inventory);
     final index = next.indexWhere(
       (entry) =>
-          entry is Map &&
+          entry is Map<String, Object?> &&
           (entry['itemId'] == itemId || entry['id'] == itemId) &&
           entry['quantity'] is int &&
           (entry['quantity'] as int) > 0,

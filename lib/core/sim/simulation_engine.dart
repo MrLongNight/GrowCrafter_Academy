@@ -3,7 +3,6 @@
 
 import 'package:growcrafter_academy/core/events/game_event.dart';
 import 'package:growcrafter_academy/core/journal/grow_journal.dart';
-import 'package:growcrafter_academy/core/journal/journal_sample.dart';
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/sim/climate/climate_equipment.dart';
 import 'package:growcrafter_academy/core/sim/climate/room_climate.dart';
@@ -217,13 +216,13 @@ final class SimulationEngine {
   }) {
     final journal = List<Object?>.from(existingJournal);
     final index = journal.indexWhere(
-      (entry) => entry is Map && entry['recordType'] == 'growJournal',
+      (entry) => entry is Map<String, Object?> && entry['recordType'] == 'growJournal',
     );
     GrowJournal growJournal;
     if (index >= 0) {
       try {
         growJournal = GrowJournal.fromJson(
-          Map<String, Object?>.from(journal[index]! as Map),
+          Map<String, Object?>.from(journal[index]! as Map<String, Object?>),
         );
       } on Object {
         growJournal = GrowJournal(growId: 'main');

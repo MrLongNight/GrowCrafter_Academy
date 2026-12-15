@@ -3,7 +3,6 @@ import 'package:flame/game.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
 import 'package:growcrafter_academy/core/journal/grow_journal.dart';
-import 'package:growcrafter_academy/core/journal/journal_sample.dart';
 import 'package:growcrafter_academy/core/sim/actions/action_context.dart';
 import 'package:growcrafter_academy/core/sim/actions/action_result.dart';
 import 'package:growcrafter_academy/core/sim/actions/action_support.dart';
@@ -18,6 +17,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Landscape grow-room scene with live plant status and validated player actions.
 class GrowRoomScreen extends ConsumerStatefulWidget {
+  /// Creates the grow-room screen.
   const GrowRoomScreen({super.key});
 
   @override
@@ -715,8 +715,8 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
     final samples = growJournal?.samples ?? const <JournalSample>[];
     final actions =
         game.journal
-            .where((entry) => entry is Map && entry['actionType'] is String)
-            .cast<Map>()
+            .where((entry) => entry is Map<String, Object?> && entry['actionType'] is String)
+            .cast<Map<String, Object?>>()
             .toList()
           ..sort((left, right) {
             final leftTime = DateTime.tryParse(left['atUtc'] as String? ?? '');
@@ -822,9 +822,9 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
 
   GrowJournal? _readGrowJournal(GameState game) {
     for (final entry in game.journal) {
-      if (entry is Map && entry['recordType'] == 'growJournal') {
+      if (entry is Map<String, Object?> && entry['recordType'] == 'growJournal') {
         try {
-          return GrowJournal.fromJson(Map<String, Object?>.from(entry));
+          return GrowJournal.fromJson(entry);
         } on Object {
           return null;
         }
@@ -969,7 +969,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
   }
 
   Map<String, Object?>? _readMap(Object? value) =>
-      value is Map ? Map<String, Object?>.from(value) : null;
+      value is Map<String, Object?> ? value : null;
 
   double _readNumber(Object? value, double fallback) =>
       value is num && value.toDouble().isFinite ? value.toDouble() : fallback;
