@@ -88,8 +88,8 @@ void main() {
         localizationsDelegates: [
           ...AppLocalizations.localizationsDelegates,
           flutter_localizations.GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
+          flutter_localizations.GlobalWidgetsLocalizations.delegate,
+          flutter_localizations.GlobalCupertinoLocalizations.delegate,
         ],
         supportedLocales: AppLocalizations.supportedLocales,
         locale: const Locale('de'),
