@@ -1,3 +1,4 @@
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/core/legal/cang_rules.dart';
 import 'package:growcrafter_academy/ui/onboarding/legal_notice_screen.dart';
@@ -12,6 +13,7 @@ void main() {
       MaterialApp(
         locale: const Locale('de'),
         supportedLocales: const [Locale('de'), Locale('en')],
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
         home: LegalNoticeScreen(
           onAccept: () => accepted = true,
           selectedLocale: selectedLocale,
@@ -27,6 +29,9 @@ void main() {
     )).onPressed, isNull);
     expect(accepted, isFalse);
 
+    await tester.ensureVisible(
+      find.byKey(const Key('legal-notice-acknowledgement')),
+    );
     await tester.tap(find.byKey(const Key('legal-notice-acknowledgement')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('legal-notice-continue')));
