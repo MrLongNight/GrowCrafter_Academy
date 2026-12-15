@@ -327,6 +327,51 @@ void main() {
     expect(state.room.equipment.items['timer']?.attributes, isEmpty);
   });
 
+  test('canonical shop equipment IDs are accepted by player actions', () {
+    final state = createState(
+      categories: ['watering', 'lighting', 'climate'],
+      equipmentTypes: ['watering_can', 'timer', 'led_lamp', 'exhaust_fan'],
+      plants: [plant()],
+    );
+
+    final watered = PlayerActions.water(
+      state: state,
+      context: home,
+      actionId: 'canonical-water',
+      plantId: 'plant-1',
+      amountMilliliters: 500,
+    );
+    final scheduled = PlayerActions.setLightSchedule(
+      state: watered.state,
+      context: home,
+      actionId: 'canonical-timer',
+      onHour: 18,
+      offHour: 6,
+    );
+    final lamp = PlayerActions.setLampHeight(
+      state: scheduled.state,
+      context: home,
+      actionId: 'canonical-lamp',
+      distanceCentimeters: 45,
+    );
+    final fan = PlayerActions.setFan(
+      state: lamp.state,
+      context: home,
+      actionId: 'canonical-fan',
+      equipmentId: 'exhaust_fan',
+      speed: 0.6,
+    );
+
+    expect(watered.succeeded, isTrue);
+    expect(scheduled.succeeded, isTrue);
+    expect(lamp.succeeded, isTrue);
+    expect(fan.succeeded, isTrue);
+    expect(fan.state.room.equipment.items['led_lamp']?.attributes[
+      'distanceCentimeters'
+    ], 45);
+    expect(fan.state.room.equipment.items['exhaust_fan']?.attributes['speed'], 0.6);
+  });
+
   test('harvest and dead-plant removal update state only when allowed', () {
     final harvestState = createState(
       categories: ['harvest'],
