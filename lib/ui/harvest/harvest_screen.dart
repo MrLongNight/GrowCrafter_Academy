@@ -215,7 +215,7 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
       }
 
       if (changed) {
-        final session = ref.read(gameSessionProvider.notifier)
+        ref.read(gameSessionProvider.notifier)
           ..currentState = initialState.copyWith(harvests: nextHarvests)
           ..scheduleSave();
       }
@@ -485,7 +485,7 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
       final latestState = ref.read(gameSessionProvider);
       if (latestState == null) return;
       final latestEntry = latestState.harvests
-          .whereType<Map>()
+          .whereType<Map<Object?, Object?>>()
           .map(Map<String, Object?>.from)
           .where((entry) => entry['id'] == id)
           .firstOrNull;
@@ -527,7 +527,7 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
           'report': report.toJson(),
         });
       }
-      final session = ref.read(gameSessionProvider.notifier)
+      ref.read(gameSessionProvider.notifier)
         ..currentState = latestState.copyWith(harvests: nextHarvests)
         ..pendingEvents = [
           HarvestReady(
