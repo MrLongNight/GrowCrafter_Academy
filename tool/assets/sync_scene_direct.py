@@ -26,8 +26,6 @@ def _credentials() -> tuple[str | None, str | None]:
             json.loads(service_json), scopes=["https://www.googleapis.com/auth/drive.readonly"])
         credentials.refresh(Request())
         token = credentials.token
-    if not token and not api_key:
-        raise RuntimeError("Drive credentials missing: configure GOOGLE_DRIVE_API_KEY or GOOGLE_SERVICE_ACCOUNT_JSON")
     return token, api_key
 
 
@@ -58,7 +56,41 @@ def sync_scene(folder_id: str, root: Path, scene_id: str) -> dict[str, Any]:
     scene_dir = root / "scenes" / scene_id
     token, api_key = _credentials()
     session = requests.Session()
-    remote = list(_iter_drive_files(session, folder_id, token, api_key, scene_id))
+    use_gdown = not token and not api_key
+    if use_gdown:
+        import gdown
+        listed = gdown.download_folder(
+            url=f"https://drive.google.com/drive/folders/{folder_id}",
+            output=str(root), quiet=False, use_cookies=False, retries=3, skip_download=True,
+        )
+        remote = [
+            (f"gdown:{item.id}", PurePosixPath(item.path))
+            for item in (listed or [])
+            if PurePosixPath(item.path).parts and PurePosixPath(item.path).parts[0] == scene_id
+        ]
+        if not remote:
+            raise FileNotFoundError(f"Drive folder contains no files in scene folder {scene_id!r}")
+    else:
+        remote = list(_iter_drive_files(session, folder_id, token, api_key, scene_id))
+
+    def download_to_path(file_id: str, destination: Path) -> bytes:
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        if not file_id.startswith("gdown:"):
+            payload = _download(session, file_id, token, api_key)
+            destination.write_bytes(payload)
+            return payload
+        import gdown
+        temporary = destination.with_name(destination.name + ".gdown-download")
+        result = gdown.download(
+            url=f"https://drive.google.com/uc?id={file_id.removeprefix('gdown:')}",
+            output=str(temporary), quiet=False, use_cookies=False, retries=3,
+        )
+        if not result or not temporary.is_file() or temporary.stat().st_size == 0:
+            temporary.unlink(missing_ok=True)
+            raise RuntimeError(f"gdown failed to download {file_id} to {destination}")
+        temporary.replace(destination)
+        return destination.read_bytes()
+
     by_name: dict[str, list[tuple[str, PurePosixPath]]] = {}
     for file_id, relative in remote:
         by_name.setdefault(relative.name.casefold(), []).append((file_id, relative))
@@ -74,12 +106,10 @@ def sync_scene(folder_id: str, root: Path, scene_id: str) -> dict[str, Any]:
     scene_dir.mkdir(parents=True, exist_ok=True)
 
     # Documents are fetched first and placed at their permanent scene location.
-    manifest_bytes = _download(session, manifests[0][0], token, api_key)
-    summary_bytes = _download(session, summaries[0][0], token, api_key)
     manifest_path = scene_dir / manifest_name
     summary_path = scene_dir / summary_name
-    _write_download_file(manifest_path, manifest_bytes) if not manifest_path.exists() else manifest_path.write_bytes(manifest_bytes)
-    _write_download_file(summary_path, summary_bytes) if not summary_path.exists() else summary_path.write_bytes(summary_bytes)
+    manifest_bytes = download_to_path(manifests[0][0], manifest_path)
+    summary_bytes = download_to_path(summaries[0][0], summary_path)
 
     try:
         manifest = json.loads(manifest_bytes.decode("utf-8"))
@@ -184,12 +214,12 @@ def sync_scene(folder_id: str, root: Path, scene_id: str) -> dict[str, Any]:
 
     downloaded = 0
     for file_id, relative, destination in assignments:
-        content = _download(session, file_id, token, api_key)
-        if destination.exists():
+        if destination.exists() and not use_gdown:
+            content = _download(session, file_id, token, api_key)
             if destination.read_bytes() == content:
                 continue
             raise ValueError(f"Refusing to overwrite different existing scene image: {destination}")
-        _write_download_file(destination, content)
+        download_to_path(file_id, destination)
         downloaded += 1
 
     report = {
