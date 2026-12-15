@@ -16,7 +16,7 @@
 
 ### DMI-01 – Datenmodell-Abgleich und Adapter
 - [x] Ist-Zustand und Ziel-Mapping dokumentiert: [Datenmodell-Mapping](DATENMODELL-MAPPING.md).
-- [ ] Architekturentscheidungen DMI-ADR-01 bis DMI-ADR-06 klären, bevor Unlock-/Save-/Kaufverhalten verändert wird.
+- [ ] Architekturentscheidungen DMI-ADR-01 bis DMI-ADR-06 fachlich freigeben oder anpassen; unverbindliche Vorschläge siehe [Datenmodell-ADR-Vorschläge](DATENMODELL-ADR-VORSCHLAEGE.md). Vor der Freigabe keine Unlock-/Save-/Kaufverhalten verändern.
 - [x] Bestehende Laufzeitmodelle, Parser, Loader, Unlock- und Testpfade inventarisiert; siehe `DATENMODELL-MAPPING.md`.
 - [x] Read-only Parser/Adapter für `schema_version`, `brands`, `products`, `breeders`, `tracks`, `stages`, `units` und `special_seminars` implementiert; Unknown-Field-Round-trip und Referenzvalidierung getestet.
 - [x] Schema-Mapping dokumentiert; unbekannte Produkt- und Root-Felder bleiben im vollständigen JSON-Round-trip erhalten.
@@ -41,8 +41,7 @@
 ### DMI-05 – Qualitätssicherung
 - [x] Parserbasierte Schema-Validierung und Referenzintegritäts-Tests laufen als Quality-CI-Schritt; unterstützte Katalogversionen `1.0.0`/`1.1.0` werden explizit geprüft.
 - [x] Parser-Tests für reale Katalogdaten, verlustfreien Round-trip, doppelte Track-/Stage-/Unit-/Produkt-IDs, fehlende Unit-/Produkt-IDs, leere Unlock-Listen, ungültige Entity-Arrays, doppelte Marken/Seminare, fehlende Marken/Breeder, unbekannte Marken/Breeder/Unlock-Referenzen, ungültige Seminar-Metadaten, `unlock_any_of`-OR-Semantik und nicht unterstützte Katalogversionen vorhanden; Flutter-Test- und Coverage-Gates erfolgreich.
-- [ ] Datenumfang und Abdeckung automatisiert gegen README-Angaben prüfen.
-- [ ] Datenumfang und Abdeckung automatisiert gegen README-Angaben prüfen.
+- [ ] Datenumfang und Abdeckung automatisiert gegen README-Angaben prüfen (einmaliger, eindeutiger Prüfschritt).
 - [ ] Erst nach erfolgreichem Mapping die Runtime-Lader umstellen und die alten MVP-Daten in einem separaten, getesteten Schritt ablösen.
 
 ## Festgestellte Grenzen / Risiken
@@ -54,4 +53,4 @@
 
 ## Nächster sinnvoller Implementierungsschritt
 
-**DMI-02 / DMI-ADR-01 bis 06:** Fachliche Entscheidungen zu Unit-/Seminar-Unlocks, Progressions-Save, Preisquelle, Starter-Setup, Clone-Phase und Equipment-Klassifizierung treffen. Erst danach die Runtime-Brücke implementieren; bestehende MVP-Daten und Save-Verträge bis dahin unverändert lassen.
+**Nächster Schritt:** Die sechs unverbindlichen Vorschläge in [Datenmodell-ADR-Vorschläge](DATENMODELL-ADR-VORSCHLAEGE.md) fachlich freigeben oder korrigieren. Danach DMI-05 um automatisierte README-Abdeckungsprüfungen ergänzen und erst anschließend die Runtime-Brücke in getrennten, rückwärtskompatiblen Schritten implementieren.
