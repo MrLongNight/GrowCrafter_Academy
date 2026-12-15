@@ -119,3 +119,8 @@ Der detaillierte Abgleich der neuen Track-/Stage-/Unit-Hierarchie, der MVP-Kernt
 ## 8. DMI-03 – Growshop
 
 Der detaillierte Abgleich von 148 Produkten/28 Marken, 13 Quellkategorien, Unlock-Beziehungen, Preisen, Verbrauch/Haltbarkeit, `sim_stats`, Inventar-IDs und Equipment-Slots ist in [DMI-03-Growshop-Mapping](DMI-03-GROWSHOP-MAPPING.md) dokumentiert. Es wurden keine bestehenden MVP-Shop-, Kauf-, Inventar- oder Equipment-Verträge geändert.
+
+
+## 9. DMI-04 – Seedshop und Pflanzen-/Clone-Vertrag
+
+Der detaillierte Abgleich von 34 Seedshop-Angeboten/6 Breeder, 19 Saatgut- und 15 Clone-Angeboten, 65 gültigen Unlock-Referenzen, Pack-/Einzelsamenbestand sowie den Grenzen von `PlantActions.plantSeed`, Pflanzenlimit und F1-Clone-Sperre ist in [DMI-04-Seedshop-Mapping](DMI-04-SEEDSHOP-MAPPING.md) dokumentiert. Der bestehende Simulations-Pflanzencheck greift beim Einpflanzen; er implementiert keinen Clone-Kauf, der eine Pflanze bereits beim Kauf zählt. Rechtsannahmen bleiben bis zum aktuellen Legal Review unverändert und nicht als Rechtsberatung zu verstehen.
