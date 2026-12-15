@@ -122,6 +122,7 @@ class SceneDocumentImportTests(unittest.TestCase):
                         "mode": "loop4x2",
                         "rows": 2,
                         "cells_or_frames": {
+                            "fps": 4,
                             "frames": [
                                 "Row 1 [f01-f04]: idle and blink",
                                 "Row 2 [f05-f08]: look and return to idle",
@@ -136,6 +137,7 @@ class SceneDocumentImportTests(unittest.TestCase):
                         "rows": 4,
                         "frame_count": 16,
                         "cells_or_frames": {
+                            "fps": 6,
                             "rows": [
                                 "Row 1 [f01-f04]: DWC bucket",
                                 "Row 2 [f05-f08]: fan",
