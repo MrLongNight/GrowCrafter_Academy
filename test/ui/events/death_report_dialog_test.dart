@@ -1,3 +1,4 @@
+import 'package:flutter_localizations/flutter_localizations.dart' as flutter_localizations;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/core/events/game_event.dart';
 import 'package:growcrafter_academy/core/sim/harvest/death_report.dart';
@@ -37,7 +38,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         localizationsDelegates: [
-          ...GlobalMaterialLocalizations.delegates,
+          ...flutter_localizations.GlobalMaterialLocalizations.delegates,
           ...AppLocalizations.localizationsDelegates,
         ],
         supportedLocales: AppLocalizations.supportedLocales,
@@ -84,7 +85,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         localizationsDelegates: [
-          ...GlobalMaterialLocalizations.delegates,
+          ...flutter_localizations.GlobalMaterialLocalizations.delegates,
           ...AppLocalizations.localizationsDelegates,
         ],
         supportedLocales: AppLocalizations.supportedLocales,
