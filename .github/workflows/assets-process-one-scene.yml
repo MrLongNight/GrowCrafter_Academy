@@ -111,7 +111,7 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run }}
         run: |
           set -euo pipefail
-          mapfile -t SELECTORS < <(python -c 'import json; print("\\n".join(json.load(open("build/scene_selection.json"))["selectors"]))')
+          mapfile -t SELECTORS < <(python -c 'import json; print("\n".join(json.load(open("build/scene_selection.json"))["selectors"]))')
           if [[ "${#SELECTORS[@]}" -eq 0 ]]; then
             echo "::error::The selected scene has no declared image sources."
             exit 1
@@ -136,7 +136,7 @@ jobs:
               "image_bytes_downloaded": 0,
               "sources_not_downloaded": unavailable,
           }
-          Path("build/plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=2)+"\\n")
+          Path("build/plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=2)+"\n")
           print("Manifest-only dry-run plan:", plan["counts"])
           print("Image hashes and render decisions are deferred until a real image download.")
           PY
