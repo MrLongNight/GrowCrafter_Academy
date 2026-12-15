@@ -57,7 +57,9 @@ void main() {
     tester,
   ) async {
     tester.binding.platformDispatcher.textScaleFactorTestValue = 1.3;
-    addTearDown(tester.binding.platformDispatcher.clearTextScaleFactorTestValue);
+    addTearDown(
+      tester.binding.platformDispatcher.clearTextScaleFactorTestValue,
+    );
     tester.view.physicalSize = const Size(360, 800);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
