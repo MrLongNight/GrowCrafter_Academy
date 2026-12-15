@@ -1,0 +1,1802 @@
+{
+  "schema_version": "1.0.0",
+  "source_catalog": "assets/data/growshop_catalog.json",
+  "entries": [
+    {
+      "product_id": "sec_t1_01",
+      "placement_kind": "installable",
+      "equipment_slots": [
+        "security"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Indoor-Sicherheitsset; Lagerkomponenten eines Kombi-Sets bleiben Bestandteil des Bundles."
+    },
+    {
+      "product_id": "sec_t1_02",
+      "placement_kind": "installable",
+      "equipment_slots": [
+        "security"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Indoor-Sicherheitsset; Lagerkomponenten eines Kombi-Sets bleiben Bestandteil des Bundles."
+    },
+    {
+      "product_id": "sec_t1_03",
+      "placement_kind": "installable",
+      "equipment_slots": [
+        "security"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Indoor-Sicherheitsset; Lagerkomponenten eines Kombi-Sets bleiben Bestandteil des Bundles."
+    },
+    {
+      "product_id": "sec_t1_out_01",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Outdoor-Schutzkomponente; kein Indoor-Zelt-Slot."
+    },
+    {
+      "product_id": "sec_t1_out_02",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Outdoor-Schutzkomponente; kein Indoor-Zelt-Slot."
+    },
+    {
+      "product_id": "sec_t1_out_03",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Outdoor-Schutzkomponente; kein Indoor-Zelt-Slot."
+    },
+    {
+      "product_id": "tent_t1_01",
+      "placement_kind": "installable",
+      "equipment_slots": [
+        "tent"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+    },
+    {
+      "product_id": "tent_t1_02",
+      "placement_kind": "installable",
+      "equipment_slots": [
+        "tent"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+    },
+    {
+      "product_id": "tent_t1_03",
+      "placement_kind": "installable",
+      "equipment_slots": [
+        "tent"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+    },
+    {
+      "product_id": "tent_t2_01",
+      "placement_kind": "installable",
+      "equipment_slots": [
+        "tent"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+    },
+    {
+      "product_id": "tent_t2_02",
+      "placement_kind": "installable",
+      "equipment_slots": [
+        "tent"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+    },
+    {
+      "product_id": "tent_t2_03",
+      "placement_kind": "installable",
+      "equipment_slots": [
+        "tent"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+    },
+    {
+      "product_id": "tent_t3_01",
+      "placement_kind": "installable",
+      "equipment_slots": [
+        "tent"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+    },
+    {
+      "product_id": "tent_t3_02",
+      "placement_kind": "installable",
+      "equipment_slots": [
+        "tent"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+    },
+    {
+      "product_id": "tent_t3_03",
+      "placement_kind": "installable",
+      "equipment_slots": [
+        "tent"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+    },
+    {
+      "product_id": "out_sh_t2_01",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Outdoor-Struktur/Schutz, kein Indoor-Zelt."
+    },
+    {
+      "product_id": "out_sh_t2_02",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Outdoor-Struktur/Schutz, kein Indoor-Zelt."
+    },
+    {
+      "product_id": "out_sh_t2_03",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Outdoor-Struktur/Schutz, kein Indoor-Zelt."
+    },
+    {
+      "product_id": "out_sh_t3_01",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Outdoor-Struktur/Schutz, kein Indoor-Zelt."
+    },
+    {
+      "product_id": "out_sh_t3_02",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Outdoor-Struktur/Schutz, kein Indoor-Zelt."
+    },
+    {
+      "product_id": "led_t1_01",
+      "placement_kind": "installable",
+      "equipment_slots": [
+        "lamp"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+    },
+    {
+      "product_id": "led_t1_02",
+      "placement_kind": "installable",
+      "equipment_slots": [
+        "lamp"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+    },
+    {
+      "product_id": "led_t1_03",
+      "placement_kind": "installable",
+      "equipment_slots": [
+        "lamp"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+    },
+    {
+      "product_id": "led_acc_t1_01",
+      "placement_kind": "multi_slot_bundle",
+      "equipment_slots": [
+        "timer",
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Zeitschaltuhr plus Aufhängungszubehör."
+    },
+    {
+      "product_id": "led_acc_t1_02",
+      "placement_kind": "multi_slot_bundle",
+      "equipment_slots": [
+        "timer",
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Zeitschaltuhr plus Aufhängungszubehör."
+    },
+    {
+      "product_id": "led_t2_01",
+      "placement_kind": "installable",
+      "equipment_slots": [
+        "lamp"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+    },
+    {
+      "product_id": "led_t2_02",
+      "placement_kind": "installable",
+      "equipment_slots": [
+        "lamp"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+    },
+    {
+      "product_id": "led_t2_03",
+      "placement_kind": "installable",
+      "equipment_slots": [
+        "lamp"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+    },
+    {
+      "product_id": "led_t3_01",
+      "placement_kind": "installable",
+      "equipment_slots": [
+        "lamp"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+    },
+    {
+      "product_id": "led_t3_02",
+      "placement_kind": "installable",
+      "equipment_slots": [
+        "lamp"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+    },
+    {
+      "product_id": "led_t3_03",
+      "placement_kind": "installable",
+      "equipment_slots": [
+        "lamp"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+    },
+    {
+      "product_id": "vent_t1_01",
+      "placement_kind": "multi_slot_bundle",
+      "equipment_slots": [
+        "exhaust",
+        "carbon_filter",
+        "circulation"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Komplettset enthält Abluft, Filter und Clip-Umluft."
+    },
+    {
+      "product_id": "vent_t1_02",
+      "placement_kind": "multi_slot_bundle",
+      "equipment_slots": [
+        "exhaust",
+        "carbon_filter",
+        "circulation"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Komplettset enthält Abluft, Filter und Clip-Umluft."
+    },
+    {
+      "product_id": "vent_t1_03",
+      "placement_kind": "multi_slot_bundle",
+      "equipment_slots": [
+        "exhaust",
+        "carbon_filter",
+        "circulation"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Komplettset enthält Abluft, Filter und Clip-Umluft."
+    },
+    {
+      "product_id": "vent_t2_01",
+      "placement_kind": "multi_slot_bundle",
+      "equipment_slots": [
+        "exhaust",
+        "circulation"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Abluftgerät mit zusätzlicher Umluftkomponente."
+    },
+    {
+      "product_id": "vent_t2_02",
+      "placement_kind": "multi_slot_bundle",
+      "equipment_slots": [
+        "exhaust",
+        "circulation"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Abluftgerät mit zusätzlicher Umluftkomponente."
+    },
+    {
+      "product_id": "vent_t2_03",
+      "placement_kind": "installable",
+      "equipment_slots": [
+        "exhaust"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+    },
+    {
+      "product_id": "akf_t2_01",
+      "placement_kind": "consumable",
+      "equipment_slots": [
+        "carbon_filter"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "pieces",
+      "consumable_units_per_pack": 3,
+      "mvp_active": true,
+      "notes": "3 Vorfilter; genaue Standzeit nicht als Packungsmenge modelliert."
+    },
+    {
+      "product_id": "akf_t2_02",
+      "placement_kind": "consumable",
+      "equipment_slots": [
+        "carbon_filter"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "pieces",
+      "consumable_units_per_pack": 1,
+      "mvp_active": true,
+      "notes": "Ein Filter-/Hygiene-Set; genaue Stückzahl des Hygiene-Zubehörs nicht ausgewiesen."
+    },
+    {
+      "product_id": "akf_t2_03",
+      "placement_kind": "consumable",
+      "equipment_slots": [
+        "carbon_filter"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "pieces",
+      "consumable_units_per_pack": 1,
+      "mvp_active": true,
+      "notes": "Ein Nachfüllfilter; Füllmasse nicht angegeben."
+    },
+    {
+      "product_id": "vent_t3_01",
+      "placement_kind": "installable",
+      "equipment_slots": [
+        "exhaust"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+    },
+    {
+      "product_id": "vent_t3_02",
+      "placement_kind": "multi_slot_bundle",
+      "equipment_slots": [
+        "exhaust",
+        "circulation"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Abluftgerät mit zusätzlicher Umluftkomponente."
+    },
+    {
+      "product_id": "vent_t3_03",
+      "placement_kind": "installable",
+      "equipment_slots": [
+        "exhaust"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+    },
+    {
+      "product_id": "soil_t1_01",
+      "placement_kind": "consumable",
+      "equipment_slots": [
+        "pot"
+      ],
+      "max_installed": 3,
+      "consumable_unit_type": "liters",
+      "consumable_units_per_pack": 40,
+      "mvp_active": true,
+      "notes": "40 L Erde; zusätzlich drei 11-L-Töpfe im Bundle, die Laufzeit muss Bundle-Bestandteile trennen."
+    },
+    {
+      "product_id": "soil_t1_02",
+      "placement_kind": "consumable",
+      "equipment_slots": [
+        "pot"
+      ],
+      "max_installed": 3,
+      "consumable_unit_type": "liters",
+      "consumable_units_per_pack": 50,
+      "mvp_active": true,
+      "notes": "50 L LightMix; zusätzlich drei Töpfe und Mini-Gewächshaus im Bundle."
+    },
+    {
+      "product_id": "soil_t1_03",
+      "placement_kind": "consumable",
+      "equipment_slots": [
+        "pot"
+      ],
+      "max_installed": 3,
+      "consumable_unit_type": "liters",
+      "consumable_units_per_pack": 50,
+      "mvp_active": true,
+      "notes": "50 L Erde; zusätzlich drei 15-L-Töpfe im Bundle."
+    },
+    {
+      "product_id": "soil_t2_01",
+      "placement_kind": "multi_slot_bundle",
+      "equipment_slots": [
+        "pot",
+        "utility"
+      ],
+      "max_installed": 3,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Topf-/Substrat- bzw. Schutzkomponenten im Paket."
+    },
+    {
+      "product_id": "soil_t2_02",
+      "placement_kind": "multi_slot_bundle",
+      "equipment_slots": [
+        "pot",
+        "utility"
+      ],
+      "max_installed": 3,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Topf-/Substrat- bzw. Schutzkomponenten im Paket."
+    },
+    {
+      "product_id": "soil_t2_03",
+      "placement_kind": "multi_slot_bundle",
+      "equipment_slots": [
+        "pot",
+        "utility"
+      ],
+      "max_installed": 3,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Topf-/Substrat- bzw. Schutzkomponenten im Paket."
+    },
+    {
+      "product_id": "out_soil_t1_01",
+      "placement_kind": "consumable",
+      "equipment_slots": [
+        "pot"
+      ],
+      "max_installed": 3,
+      "consumable_unit_type": "liters",
+      "consumable_units_per_pack": 60,
+      "mvp_active": false,
+      "notes": "60 L Balkon-Erde; zusätzlich drei Kübel."
+    },
+    {
+      "product_id": "out_soil_t1_02",
+      "placement_kind": "consumable",
+      "equipment_slots": [
+        "pot"
+      ],
+      "max_installed": 3,
+      "consumable_unit_type": "pieces",
+      "consumable_units_per_pack": 1,
+      "mvp_active": false,
+      "notes": "Drainage- und Erdmenge nicht ausgewiesen; als ein Bundle-Pack geführt."
+    },
+    {
+      "product_id": "out_soil_t1_03",
+      "placement_kind": "multi_slot_bundle",
+      "equipment_slots": [
+        "pot",
+        "utility"
+      ],
+      "max_installed": 3,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Topf-/Substrat- bzw. Schutzkomponenten im Paket."
+    },
+    {
+      "product_id": "out_care_t2_01",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Outdoor- oder Bewässerungs-/Strukturzubehör; keine eindeutige Einzelplatzierung."
+    },
+    {
+      "product_id": "out_care_t3_01",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Outdoor- oder Bewässerungs-/Strukturzubehör; keine eindeutige Einzelplatzierung."
+    },
+    {
+      "product_id": "ls_t1_01",
+      "placement_kind": "consumable",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "liters",
+      "consumable_units_per_pack": 50,
+      "mvp_active": false,
+      "notes": "Explizite Gebindegröße 50 L."
+    },
+    {
+      "product_id": "ls_t1_02",
+      "placement_kind": "consumable",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "liters",
+      "consumable_units_per_pack": 60,
+      "mvp_active": false,
+      "notes": "Explizite Gebindegröße 60 L."
+    },
+    {
+      "product_id": "ls_t1_03",
+      "placement_kind": "multi_slot_bundle",
+      "equipment_slots": [
+        "pot",
+        "utility"
+      ],
+      "max_installed": 3,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Drei Töpfe plus Pflege-/Bewässerungskomponenten."
+    },
+    {
+      "product_id": "ls_t1_out_01",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Boden-/Beet-System oder Zubehör; keine einzelne Equipment-Komponente."
+    },
+    {
+      "product_id": "ls_t1_out_02",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Boden-/Beet-System oder Zubehör; keine einzelne Equipment-Komponente."
+    },
+    {
+      "product_id": "ls_t2_01",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Boden-/Beet-System oder Zubehör; keine einzelne Equipment-Komponente."
+    },
+    {
+      "product_id": "ls_t2_02",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Boden-/Beet-System oder Zubehör; keine einzelne Equipment-Komponente."
+    },
+    {
+      "product_id": "ls_t2_03",
+      "placement_kind": "consumable",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "pieces",
+      "consumable_units_per_pack": 1,
+      "mvp_active": false,
+      "notes": "Mehrkomponenten-Mix ohne Gesamtvolumen/-masse; keine Menge schätzen."
+    },
+    {
+      "product_id": "ls_t2_04",
+      "placement_kind": "consumable",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "liters",
+      "consumable_units_per_pack": 40,
+      "mvp_active": false,
+      "notes": "40 L Kompost-/Pflanzenkohle-Mix; Starter-Frass-Menge nicht ausgewiesen."
+    },
+    {
+      "product_id": "ls_t3_01",
+      "placement_kind": "consumable",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "liters",
+      "consumable_units_per_pack": 20,
+      "mvp_active": false,
+      "notes": "20 L Pflanzenkohle; Mineralmehl-Menge nicht ausgewiesen."
+    },
+    {
+      "product_id": "ls_t3_02",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Boden-/Beet-System oder Zubehör; keine einzelne Equipment-Komponente."
+    },
+    {
+      "product_id": "ls_t3_03",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Boden-/Beet-System oder Zubehör; keine einzelne Equipment-Komponente."
+    },
+    {
+      "product_id": "sl_t1_01",
+      "placement_kind": "consumable",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "liters",
+      "consumable_units_per_pack": 70,
+      "mvp_active": false,
+      "notes": "70 L Kokos; zwölf Steinwollewürfel zusätzlich, separat im Bundle-Parser behandeln."
+    },
+    {
+      "product_id": "sl_t1_02",
+      "placement_kind": "consumable",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "liters",
+      "consumable_units_per_pack": 50,
+      "mvp_active": false,
+      "notes": "50 L Kokos; Anzuchtwürfel zusätzlich, Stückzahl nicht ausgewiesen."
+    },
+    {
+      "product_id": "sl_t1_03",
+      "placement_kind": "multi_slot_bundle",
+      "equipment_slots": [
+        "pot",
+        "utility"
+      ],
+      "max_installed": 3,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Substrat-/Drainagepaket mit zusätzlicher Arbeits-/Systemkomponente."
+    },
+    {
+      "product_id": "sl_t2_01",
+      "placement_kind": "consumable",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "liters",
+      "consumable_units_per_pack": 50,
+      "mvp_active": false,
+      "notes": "Explizite Gebindegröße 50 L."
+    },
+    {
+      "product_id": "sl_t2_02",
+      "placement_kind": "consumable",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "pieces",
+      "consumable_units_per_pack": 6,
+      "mvp_active": false,
+      "notes": "Sechs Steinwolleblöcke; Zahl der Tropf-Spieße nicht ausgewiesen."
+    },
+    {
+      "product_id": "sl_t2_03",
+      "placement_kind": "multi_slot_bundle",
+      "equipment_slots": [
+        "pot",
+        "utility"
+      ],
+      "max_installed": 3,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Substrat-/Drainagepaket mit zusätzlicher Arbeits-/Systemkomponente."
+    },
+    {
+      "product_id": "sl_t3_01",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Substrat- oder Medienpaket; kein einzelnes Gerät."
+    },
+    {
+      "product_id": "sl_t3_02",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Substrat- oder Medienpaket; kein einzelnes Gerät."
+    },
+    {
+      "product_id": "hr_t1_01",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Hydro-/Aero-System als eigenständiges System; MVP-Utility-Platzierung."
+    },
+    {
+      "product_id": "hr_t1_02",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Hydro-/Aero-System als eigenständiges System; MVP-Utility-Platzierung."
+    },
+    {
+      "product_id": "hr_t1_03",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Hydro-/Aero-System als eigenständiges System; MVP-Utility-Platzierung."
+    },
+    {
+      "product_id": "hr_t2_01",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Hydro-/Aero-System als eigenständiges System; MVP-Utility-Platzierung."
+    },
+    {
+      "product_id": "hr_t2_02",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Hydro-/Aero-System als eigenständiges System; MVP-Utility-Platzierung."
+    },
+    {
+      "product_id": "hr_t2_03",
+      "placement_kind": "consumable",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "liters",
+      "consumable_units_per_pack": 50,
+      "mvp_active": false,
+      "notes": "50 L Hybrid-Substrat; Filtervlies zusätzlich."
+    },
+    {
+      "product_id": "hr_t3_01",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Hydro-/Aero-System als eigenständiges System; MVP-Utility-Platzierung."
+    },
+    {
+      "product_id": "hr_t3_02",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Hydro-/Aero-System als eigenständiges System; MVP-Utility-Platzierung."
+    },
+    {
+      "product_id": "hr_t3_03",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Hydro-/Aero-System als eigenständiges System; MVP-Utility-Platzierung."
+    },
+    {
+      "product_id": "ha_t1_01",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Hydro-/Aero-System als eigenständiges System; MVP-Utility-Platzierung."
+    },
+    {
+      "product_id": "ha_t1_02",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Hydro-/Aero-System als eigenständiges System; MVP-Utility-Platzierung."
+    },
+    {
+      "product_id": "ha_t2_01",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Hydro-/Aero-System als eigenständiges System; MVP-Utility-Platzierung."
+    },
+    {
+      "product_id": "ha_t2_02",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Hydro-/Aero-System als eigenständiges System; MVP-Utility-Platzierung."
+    },
+    {
+      "product_id": "ha_t2_03",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Hydro-/Aero-System als eigenständiges System; MVP-Utility-Platzierung."
+    },
+    {
+      "product_id": "ha_t3_01",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Hydro-/Aero-System als eigenständiges System; MVP-Utility-Platzierung."
+    },
+    {
+      "product_id": "ha_t3_02",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Hydro-/Aero-System als eigenständiges System; MVP-Utility-Platzierung."
+    },
+    {
+      "product_id": "ha_t3_03",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Hydro-/Aero-System als eigenständiges System; MVP-Utility-Platzierung."
+    },
+    {
+      "product_id": "nut_t1_01",
+      "placement_kind": "consumable",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "ml",
+      "consumable_units_per_pack": 1000,
+      "mvp_active": true,
+      "notes": "2 × 500 ml = 1.000 ml Gesamtvolumen."
+    },
+    {
+      "product_id": "nut_t1_02",
+      "placement_kind": "consumable",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "ml",
+      "consumable_units_per_pack": 2000,
+      "mvp_active": true,
+      "notes": "2 × 1 L = 2.000 ml Gesamtvolumen."
+    },
+    {
+      "product_id": "nut_t1_03",
+      "placement_kind": "consumable",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "pieces",
+      "consumable_units_per_pack": 1,
+      "mvp_active": false,
+      "notes": "Ein 2-kg-Pelletgebinde; Masse wird mangels Gramm-Einheit als ein Pack geführt."
+    },
+    {
+      "product_id": "nut_t1_ls_01",
+      "placement_kind": "consumable",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "pieces",
+      "consumable_units_per_pack": 1,
+      "mvp_active": false,
+      "notes": "Ein 3-kg-Trockengebinde; Masse wird mangels Gramm-Einheit als ein Pack geführt."
+    },
+    {
+      "product_id": "nut_t1_ls_02",
+      "placement_kind": "consumable",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "ml",
+      "consumable_units_per_pack": 2000,
+      "mvp_active": false,
+      "notes": "2 × 1 L = 2.000 ml Gesamtvolumen."
+    },
+    {
+      "product_id": "nut_t1_sl_01",
+      "placement_kind": "consumable",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "ml",
+      "consumable_units_per_pack": 2000,
+      "mvp_active": false,
+      "notes": "2 × 1 L = 2.000 ml Gesamtvolumen; Pipetten-Set zusätzlich."
+    },
+    {
+      "product_id": "nut_t2_01",
+      "placement_kind": "consumable",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "pieces",
+      "consumable_units_per_pack": 1,
+      "mvp_active": true,
+      "notes": "Mehrkomponenten-Gebinde; Volumen/Masse nicht angegeben."
+    },
+    {
+      "product_id": "nut_t2_02",
+      "placement_kind": "consumable",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "pieces",
+      "consumable_units_per_pack": 1,
+      "mvp_active": true,
+      "notes": "Mehrkomponenten-Gebinde; Volumen/Masse nicht angegeben."
+    },
+    {
+      "product_id": "nut_t2_03",
+      "placement_kind": "consumable",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "pieces",
+      "consumable_units_per_pack": 1,
+      "mvp_active": false,
+      "notes": "Ein Produktgebinde; Volumen/Masse nicht angegeben."
+    },
+    {
+      "product_id": "nut_t2_out_01",
+      "placement_kind": "consumable",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "pieces",
+      "consumable_units_per_pack": 1,
+      "mvp_active": false,
+      "notes": "Ein 2,5-kg-Gebinde; Masse wird mangels Gramm-Einheit als ein Pack geführt."
+    },
+    {
+      "product_id": "nut_t2_org_01",
+      "placement_kind": "consumable",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "pieces",
+      "consumable_units_per_pack": 1,
+      "mvp_active": false,
+      "notes": "Mehrkomponenten-Gebinde; Gesamtvolumen/Masse nicht angegeben."
+    },
+    {
+      "product_id": "nut_t2_bio_01",
+      "placement_kind": "consumable",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "pieces",
+      "consumable_units_per_pack": 1,
+      "mvp_active": false,
+      "notes": "Ein biologisches Kit; Einzelmengen nicht angegeben."
+    },
+    {
+      "product_id": "nut_t2_bio_02",
+      "placement_kind": "consumable",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "pieces",
+      "consumable_units_per_pack": 1,
+      "mvp_active": false,
+      "notes": "Ein Produktgebinde; Volumen/Masse nicht angegeben."
+    },
+    {
+      "product_id": "nut_t3_01",
+      "placement_kind": "consumable",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "pieces",
+      "consumable_units_per_pack": 1,
+      "mvp_active": true,
+      "notes": "Ein Salz-Koffer; Einzelmengen nicht angegeben."
+    },
+    {
+      "product_id": "nut_t3_02",
+      "placement_kind": "consumable",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "pieces",
+      "consumable_units_per_pack": 1,
+      "mvp_active": false,
+      "notes": "Ein Produktgebinde; Volumen/Masse nicht angegeben."
+    },
+    {
+      "product_id": "nut_t3_03",
+      "placement_kind": "consumable",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "pieces",
+      "consumable_units_per_pack": 1,
+      "mvp_active": false,
+      "notes": "Ein Konsortium-Kit; Einzelmengen nicht angegeben."
+    },
+    {
+      "product_id": "met_t1_01",
+      "placement_kind": "installable",
+      "equipment_slots": [
+        "measurement"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+    },
+    {
+      "product_id": "met_t1_02",
+      "placement_kind": "installable",
+      "equipment_slots": [
+        "measurement"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+    },
+    {
+      "product_id": "met_t1_03",
+      "placement_kind": "installable",
+      "equipment_slots": [
+        "measurement"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+    },
+    {
+      "product_id": "met_t2_01",
+      "placement_kind": "installable",
+      "equipment_slots": [
+        "measurement"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+    },
+    {
+      "product_id": "met_t2_02",
+      "placement_kind": "installable",
+      "equipment_slots": [
+        "measurement"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+    },
+    {
+      "product_id": "met_t2_03",
+      "placement_kind": "installable",
+      "equipment_slots": [
+        "measurement"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+    },
+    {
+      "product_id": "met_t2_04",
+      "placement_kind": "installable",
+      "equipment_slots": [
+        "measurement"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+    },
+    {
+      "product_id": "met_t3_01",
+      "placement_kind": "installable",
+      "equipment_slots": [
+        "measurement"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+    },
+    {
+      "product_id": "met_t3_02",
+      "placement_kind": "installable",
+      "equipment_slots": [
+        "measurement"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+    },
+    {
+      "product_id": "met_t3_03",
+      "placement_kind": "installable",
+      "equipment_slots": [
+        "measurement"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+    },
+    {
+      "product_id": "met_t3_04",
+      "placement_kind": "installable",
+      "equipment_slots": [
+        "measurement"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+    },
+    {
+      "product_id": "ph_t1_01",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Ernte-/Trocknungs-/Lagerzubehör ohne separaten MVP-Geräteslot."
+    },
+    {
+      "product_id": "ph_t1_02",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Ernte-/Trocknungs-/Lagerzubehör ohne separaten MVP-Geräteslot."
+    },
+    {
+      "product_id": "ph_t1_03",
+      "placement_kind": "multi_slot_bundle",
+      "equipment_slots": [
+        "measurement",
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Mess-/Analysegerät kombiniert mit Lager- bzw. Arbeitszubehör."
+    },
+    {
+      "product_id": "ph_t2_01",
+      "placement_kind": "multi_slot_bundle",
+      "equipment_slots": [
+        "measurement",
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Mess-/Analysegerät kombiniert mit Lager- bzw. Arbeitszubehör."
+    },
+    {
+      "product_id": "ph_t2_02",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Ernte-/Trocknungs-/Lagerzubehör ohne separaten MVP-Geräteslot."
+    },
+    {
+      "product_id": "ph_t2_03",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Ernte-/Trocknungs-/Lagerzubehör ohne separaten MVP-Geräteslot."
+    },
+    {
+      "product_id": "ph_t3_01",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Ernte-/Trocknungs-/Lagerzubehör ohne separaten MVP-Geräteslot."
+    },
+    {
+      "product_id": "ph_t3_02",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Ernte-/Trocknungs-/Lagerzubehör ohne separaten MVP-Geräteslot."
+    },
+    {
+      "product_id": "ph_t3_03",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": true,
+      "notes": "Ernte-/Trocknungs-/Lagerzubehör ohne separaten MVP-Geräteslot."
+    },
+    {
+      "product_id": "sem01_01",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments."
+    },
+    {
+      "product_id": "sem01_02",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments."
+    },
+    {
+      "product_id": "sem01_03",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments."
+    },
+    {
+      "product_id": "sem02_01",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments."
+    },
+    {
+      "product_id": "sem02_02",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments."
+    },
+    {
+      "product_id": "sem02_03",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments."
+    },
+    {
+      "product_id": "sem03_01",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments."
+    },
+    {
+      "product_id": "sem03_02",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments."
+    },
+    {
+      "product_id": "sem03_03",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments."
+    },
+    {
+      "product_id": "sem04_01",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments."
+    },
+    {
+      "product_id": "sem04_02",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments."
+    },
+    {
+      "product_id": "sem05_01",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments."
+    },
+    {
+      "product_id": "sem05_02",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments."
+    },
+    {
+      "product_id": "sem06_01",
+      "placement_kind": "installable",
+      "equipment_slots": [
+        "lamp"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Zusatzlicht-Modul."
+    },
+    {
+      "product_id": "sem06_02",
+      "placement_kind": "installable",
+      "equipment_slots": [
+        "lamp"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Zusatzlicht-Modul."
+    },
+    {
+      "product_id": "sem06_03",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments."
+    },
+    {
+      "product_id": "sem07_01",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments."
+    },
+    {
+      "product_id": "sem07_02",
+      "placement_kind": "installable",
+      "equipment_slots": [
+        "measurement"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Spektral-/Lichtmessgerät."
+    },
+    {
+      "product_id": "sem08_01",
+      "placement_kind": "consumable",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "pieces",
+      "consumable_units_per_pack": 1,
+      "mvp_active": false,
+      "notes": "Ein Abo-/Hygiene-Kit; Laufzeit und Einzelmengen nicht angegeben."
+    },
+    {
+      "product_id": "sem08_02",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments."
+    },
+    {
+      "product_id": "sem08_03",
+      "placement_kind": "utility_item",
+      "equipment_slots": [
+        "utility"
+      ],
+      "max_installed": 1,
+      "consumable_unit_type": "none",
+      "consumable_units_per_pack": 0,
+      "mvp_active": false,
+      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments."
+    }
+  ]
+}
