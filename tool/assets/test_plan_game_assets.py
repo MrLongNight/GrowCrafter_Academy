@@ -129,6 +129,22 @@ class AssetPlanTests(unittest.TestCase):
         self.assertEqual(len(outputs), 8)
         self.assertTrue(any("_trans_g02_f04" in value for value in outputs))
 
+    def test_renderer_contract_hashes_local_matte_and_transparent_edge_bleed(self):
+        info = parse_source_name(self.source)
+        params = _render_parameters(info, {
+            "background": "magenta_#FF00FE",
+            "key_tolerance": 12,
+        })
+
+        self.assertEqual(PROCESSOR_VERSION, "2.4.0")
+        self.assertEqual(params["key"]["outer_tolerance"], 64.0)
+        self.assertEqual(params["key"]["edge_bleed_radius"], 2.0)
+        self.assertEqual(
+            params["key"]["matte_algorithm"],
+            "local_foreground_projection_v1+rgb_edge_bleed",
+        )
+        self.assertEqual(params["processor_contract"], "image-render-v2.4")
+
     def test_render_parameters_use_resolved_background_when_manifest_value_is_null(self):
         info = parse_source_name(self.source)
         integration = {
