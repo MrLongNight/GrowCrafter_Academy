@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+- [CI] Mehrdeutige `GlobalMaterialLocalizations`-Importe in Flutter-Widgettests entfernt: Tests verwenden die von `material_ui` bereitgestellte Exportquelle und keinen nicht direkt gebundenen `flutter_localizations`-Import.
+
 - [D] GrowCrafter-Academy-Daten- und Dokumentationspaket aus `docs/growcrafter_academy_data_and_docs.zip` vollständig nach `docs/growcrafter_academy_data_and_docs/` entpackt (7 Dateien).
 
 - [M8] M8.6 Shop-UI vollständig umgesetzt und CI-validiert: sieben kursgesteuerte Kategorien, Sperrhinweise, Artikelkarten mit Preisen/Spezifikationen, Kaufbestätigung, Wallet-/Inventartransaktion, Inventaransicht und Ausrüstungsplatzierung; Shop in Academy-Navigation integriert. Shop-Regressionstests stabilisiert; DEV · Quality Checks #49459352518 und Android Release APK Build #49459352597 auf Commit `c7b43c2` erfolgreich.
