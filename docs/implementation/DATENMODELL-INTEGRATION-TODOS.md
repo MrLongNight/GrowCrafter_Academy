@@ -23,10 +23,11 @@
 - [ ] Bestehendes MVP-Schema `assets/data/catalog.json` und `course_unlock_map.json` nicht überschreiben. Migration erst nach vollständiger Abdeckungs- und Rückwärtskompatibilitätsprüfung.
 
 ### DMI-02 – Kurs-/Seminarstruktur
-- [ ] Die 9 Tracks, 27 Stufen und 157 Einheiten in die vorhandene Kursnavigation abbilden.
-- [ ] Die 8 Spezial-Seminare mit jeweils 3 Einheiten ergänzen; derzeit enthält das Quellmodell je Seminar `units_count`, aber keine einzelnen Unit-Datensätze.
-- [ ] Quiz-Pools, Prüfungsregeln, XP und Level 1–30 gegen vorhandene Kurs-/Progressionslogik abgleichen.
-- [ ] Prüfen, ob MVP-Kern (T1, T8, T9) von späteren Kursinhalten getrennt geladen werden muss.
+- [x] Strukturabgleich und eigenständiges Ziel-Mapping für 9 Tracks, 27 Stages und 157 Units erstellt; siehe [DMI-02-Kursstruktur-Mapping](DMI-02-KURSSTRUKTUR-MAPPING.md).
+- [x] MVP-Kern anhand `is_mvp_core` verifiziert: T1, T8 und T9; T2–T7 sind nicht als MVP-Kern markiert.
+- [x] Seminar-Lücke quantifiziert: 8 Metadatensätze mit je 3 angekündigten, aber nicht vorhandenen Units (24 Content-Units fehlen).
+- [x] Quiz-/Stage-Exam-Regeln von den vorhandenen MVP-Exam-Modellen abgegrenzt; echte Fragenpools und Content-Referenzen fehlen.
+- [ ] Eigenständige Academy-Navigation, Progress-Service und Quiz-Laufzeit implementieren – erst nach Freigabe von DMI-ADR-01/02 und Bereitstellung geprüfter Inhalte/Fragen.
 
 ### DMI-03 – Growshop-Katalog
 - [ ] 148 Produkte und 28 Marken gegen bestehende Shop-UI, Kategorien, Tier-Freischaltungen und Inventar-IDs mappen.
@@ -53,4 +54,4 @@
 
 ## Nächster sinnvoller Implementierungsschritt
 
-**Nächster Schritt:** Die sechs unverbindlichen Vorschläge in [Datenmodell-ADR-Vorschläge](DATENMODELL-ADR-VORSCHLAEGE.md) fachlich freigeben oder korrigieren. Danach die verbleibenden DMI-05-Abdeckungsprüfungen für semantische README-Angaben ergänzen und erst anschließend die Runtime-Brücke in getrennten, rückwärtskompatiblen Schritten implementieren.
+**Nächster Schritt:** DMI-02-Strukturmapping ist dokumentiert. Als Nächstes DMI-03 Growshop-Katalog fachlich gegen Shop-/Inventarverträge abgleichen. Runtime-Code für Academy-Progression bleibt bis zur Freigabe der DMI-ADR-01/02 und bis geprüfte Inhalte/Fragen vorliegen gesperrt.
