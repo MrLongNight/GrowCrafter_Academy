@@ -53,7 +53,9 @@ void main() {
     expect(find.text('Dein Grow-Raum'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
-  testWidgets('supports 1.3x text scaling and labels the grow-room action', (
+  testWidgets(
+    'supports 1.3x text scaling and labels the grow-room action',
+    (
     tester,
   ) async {
     tester.binding.platformDispatcher.textScaleFactorTestValue = 1.3;
@@ -64,6 +66,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
+
     await tester.pumpWidget(
       const ProviderScope(
         child: MyApp(
@@ -74,6 +77,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+
     expect(find.byKey(const Key('home-open-grow-room')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
