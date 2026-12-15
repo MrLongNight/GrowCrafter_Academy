@@ -117,7 +117,7 @@ def sync_scene(folder_id: str, root: Path, scene_id: str) -> dict[str, Any]:
         target_value = asset.get("repo_target_path") or asset.get("repo_path") or asset.get("target_path")
         if not isinstance(target_value, str):
             raise ValueError(f"Asset {asset.get('id', '?')} has no repo target path")
-        target = PurePosixPath(target_value.replace("\\\\", "/"))
+        target = PurePosixPath(target_value.replace("\\", "/"))
         if (target.is_absolute() or any(p in {"", ".", ".."} for p in target.parts)
                 or len(target.parts) != 5
                 or target.parts[:3] != ("game_assets", "scenes", scene_id)
