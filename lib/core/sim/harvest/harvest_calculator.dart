@@ -157,6 +157,33 @@ final class HarvestResult {
   /// Yield factor derived from the supplied normalized ripeness.
   final double ripenessYieldFactor;
 
+  /// Restores a validated harvest estimate from save data.
+  factory HarvestResult.fromJson(Map<String, Object?> json) {
+    double read(String key, {double minimum = 0, double? maximum}) {
+      final raw = json[key];
+      if (raw is! num || !raw.toDouble().isFinite) {
+        throw FormatException('Invalid harvest.$key.');
+      }
+      final value = raw.toDouble();
+      if (value < minimum || (maximum != null && value > maximum)) {
+        throw FormatException('Invalid harvest.$key.');
+      }
+      return value;
+    }
+
+    return HarvestResult(
+      wetWeightGrams: read('wetWeightGrams', minimum: 0.000001),
+      dryWeightGrams: read('dryWeightGrams', minimum: 0.000001),
+      qualityFactor: read('qualityFactor', maximum: 1),
+      lightEnergyFactor: read('lightEnergyFactor', minimum: 0.000001),
+      careYieldFactor: read('careYieldFactor', minimum: 0.000001),
+      stressFactor: read('stressFactor', minimum: 0.000001),
+      potSizeFactor: read('potSizeFactor', minimum: 0.000001),
+      plantDensityFactor: read('plantDensityFactor', minimum: 0.000001),
+      ripenessYieldFactor: read('ripenessYieldFactor', minimum: 0.000001),
+    );
+  }
+
   /// Serializes the estimate for deterministic tests and later reports.
   Map<String, Object?> toJson() => <String, Object?>{
     'wetWeightGrams': wetWeightGrams,
