@@ -1,14 +1,14 @@
 # Datenmodell-Integration – To-dos
 
 **Quelle:** Datenpaket vom 15.12.2026, ursprünglich entpackt unter `docs/growcrafter_academy_data_and_docs/`.
-**Status:** Dateien strukturell übernommen; Runtime-Migration noch offen.
+**Status:** Read-only Parser/Adapter implementiert und durch den Quality-Check validiert; Runtime-Migration und fachliche Architekturentscheidungen bleiben offen.
 
 ## Erledigt
 
 - [x] JSON-Datenmodelle nach `assets/data/` verschoben: Skill Tree, Growshop-Katalog und Seedshop-Katalog.
 - [x] Drei fachliche Markdown-Referenzen nach `docs/product/` verschoben.
 - [x] JSON-Syntax geprüft; Produkt-IDs sind innerhalb beider Kataloge eindeutig.
-- [x] Alle 301 Produkt-Unlock-Referenzen zeigen auf vorhandene Kurs-/Seminar-IDs.
+- [x] Alle 301 Produkt-Unlock-Referenzen zeigen auf vorhandene Academy-Unlock-IDs (157 Unit-IDs plus 8 Seminar-IDs).
 - [x] Skill-Tree-Szenenreferenz an das verbindliche 11er-Szenenregister angepasst.
 - [x] Katalogpfade in `skill_tree.json` auf die Repository-Pfade aktualisiert.
 
@@ -18,7 +18,7 @@
 - [x] Ist-Zustand und Ziel-Mapping dokumentiert: [Datenmodell-Mapping](DATENMODELL-MAPPING.md).
 - [ ] Architekturentscheidungen DMI-ADR-01 bis DMI-ADR-06 klären, bevor Unlock-/Save-/Kaufverhalten verändert wird.
 - [x] Bestehende Laufzeitmodelle, Parser, Loader, Unlock- und Testpfade inventarisiert; siehe `DATENMODELL-MAPPING.md`.
-- [ ] Read-only Parser/Adapter für `schema_version`, `brands`, `products`, `breeders`, `tracks`, `stages`, `units` und `special_seminars` implementieren.
+- [x] Read-only Parser/Adapter für `schema_version`, `brands`, `products`, `breeders`, `tracks`, `stages`, `units` und `special_seminars` implementiert; Unknown-Field-Round-trip und Referenzvalidierung getestet.
 - [x] Schema-Mapping dokumentiert; unbekannte Produkt- und Root-Felder bleiben im vollständigen JSON-Round-trip erhalten.
 - [ ] Bestehendes MVP-Schema `assets/data/catalog.json` und `course_unlock_map.json` nicht überschreiben. Migration erst nach vollständiger Abdeckungs- und Rückwärtskompatibilitätsprüfung.
 
@@ -40,7 +40,7 @@
 
 ### DMI-05 – Qualitätssicherung
 - [ ] JSON-Schema-Validierung und Referenzintegritäts-Tests als CI-Schritt ergänzen.
-- [ ] Tests für doppelte IDs, unbekannte Unlock-IDs, ungültige Kategorien/Tiers, fehlende Pflichtfelder und nicht unterstützte Schema-Versionen ergänzen.
+- [x] Parser-Tests für reale Katalogdaten, Round-trip, doppelte IDs und Produktreferenzen vorhanden; [ ] Fehlerfallabdeckung für alle Pflichtfelder, ungültige Daten und nicht unterstützte Schema-Versionen vervollständigen.
 - [ ] Datenumfang und Abdeckung automatisiert gegen README-Angaben prüfen.
 - [ ] Erst nach erfolgreichem Mapping die Runtime-Lader umstellen und die alten MVP-Daten in einem separaten, getesteten Schritt ablösen.
 
@@ -53,4 +53,4 @@
 
 ## Nächster sinnvoller Implementierungsschritt
 
-**DMI-01:** Zunächst die vorhandenen Kurs- und Shop-Modelle samt Parsern und Tests vollständig inventarisieren; anschließend ein verlustfreies Mapping entwerfen. Noch keine bestehende Runtime-Datei ersetzen.
+**DMI-02 / DMI-ADR-01 bis 06:** Fachliche Entscheidungen zu Unit-/Seminar-Unlocks, Progressions-Save, Preisquelle, Starter-Setup, Clone-Phase und Equipment-Klassifizierung treffen. Erst danach die Runtime-Brücke implementieren; bestehende MVP-Daten und Save-Verträge bis dahin unverändert lassen.
