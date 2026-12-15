@@ -1,4 +1,4 @@
-import 'dart:io';
+import 'dart:io';\n// M8.7 integration: included in the unified formatting and quality check.
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/core/jobs/job_def.dart';
