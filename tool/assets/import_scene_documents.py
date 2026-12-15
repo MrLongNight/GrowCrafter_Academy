@@ -25,47 +25,6 @@ def _safe_batch(value: Any, fallback: str) -> str:
     return candidate
 
 
-def _normalize_legacy_scene_paths(data: dict[str, Any], scene: str) -> str | None:
-    """Normalize an explicitly declared legacy scene slug to its canonical scene ID.
-
-    The canonical scene_id is authoritative. Rewriting is allowed only when every
-    declared asset target is already under the manifest's own legacy scene folder
-    or the canonical scene folder; unrelated/out-of-scene paths remain errors.
-    """
-    if not isinstance(data.get("scene_id"), str):
-        return None
-    legacy_slug = data.get("scene")
-    if not isinstance(legacy_slug, str) or legacy_slug == scene:
-        return None
-    if not re.fullmatch(r"[a-z0-9][a-z0-9_-]*", legacy_slug):
-        raise ValueError(f"Invalid legacy scene slug: {legacy_slug!r}")
-
-    entries = data.get("assets")
-    if not isinstance(entries, list):
-        return None
-    legacy_prefix = f"game_assets/scenes/{legacy_slug}/"
-    canonical_prefix = f"game_assets/scenes/{scene}/"
-    changed = False
-    for index, item in enumerate(entries):
-        if not isinstance(item, dict):
-            continue
-        target_keys = [
-            key for key in ("repo_target_path", "repo_path", "target_path")
-            if isinstance(item.get(key), str)
-        ]
-        for key in target_keys:
-            value = item[key].replace("\\", "/")
-            if value.startswith(legacy_prefix):
-                item[key] = canonical_prefix + value[len(legacy_prefix):]
-                changed = True
-            elif not value.startswith(canonical_prefix):
-                raise ValueError(
-                    f"Scene {scene}: asset {item.get('id', index)!r} target is outside "
-                    f"the canonical scene folder and declared legacy folder: {value}"
-                )
-    return legacy_slug if changed else None
-
-
 def _infer_explicit_sequence_layouts(data: dict[str, Any]) -> list[tuple[str, str]]:
     """Fill missing loop layouts only when the manifest's structured rows make them explicit."""
     inferred: list[tuple[str, str]] = []
@@ -293,24 +252,17 @@ def import_scene_documents(
             data = json.loads(raw_bytes.decode("utf-8"))
             if not isinstance(data, dict):
                 raise ValueError("Manifest root must be a JSON object")
-            scene = _safe_scene(data.get("scene_id") or data.get("scene"))
+            scene = _safe_scene(data.get("scene_id"))
             if requested_scene and scene != requested_scene:
                 raise ValueError(f"Requested scene {requested_scene}, but manifest declares {scene}")
-            legacy_slug = _normalize_legacy_scene_paths(data, scene)
-            if legacy_slug:
-                old_prefix = f"game_assets/scenes/{legacy_slug}/"
-                new_prefix = f"game_assets/scenes/{scene}/"
-                warnings.append(
-                    f"{scene}: normalized legacy scene path prefix from "
-                    f"{old_prefix} to {new_prefix}."
-                )
             inferred_layouts = _infer_explicit_sequence_layouts(data)
             for asset_id, layout in inferred_layouts:
                 warnings.append(
                     f"{scene}: inferred layout={layout!r} for {asset_id} "
                     "from the manifest's explicit cells_or_frames structure."
                 )
-            data["scene"] = scene
+            data["scene_id"] = scene
+            data.pop("scene", None)
             if scene in seen_scenes:
                 raise ValueError(f"Multiple manifests found for scene {scene}")
             seen_scenes.add(scene)
@@ -340,16 +292,10 @@ def import_scene_documents(
             guide_path = candidates[0]
             guide_bytes = guide_path.read_bytes()
             guide = guide_bytes.decode("utf-8")
-            if legacy_slug:
-                guide = guide.replace(
-                    f"game_assets/scenes/{legacy_slug}/",
-                    f"game_assets/scenes/{scene}/",
-                )
-                guide_bytes = guide.encode("utf-8")
             if not guide.strip():
                 raise ValueError(f"Scene {scene}: Markdown guide is empty")
 
-            if legacy_slug or inferred_layouts:
+            if inferred_layouts
                 raw_bytes = (json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
             compiled = compile_scene_spec(
                 data, guide, mapping=mapping, waivers=waivers,
