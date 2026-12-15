@@ -1,3 +1,4 @@
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/core/events/game_event.dart';
 import 'package:growcrafter_academy/core/sim/harvest/death_report.dart';
