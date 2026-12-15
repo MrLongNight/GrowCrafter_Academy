@@ -1,0 +1,198 @@
+#!/usr/bin/env python3
+"""Validate a scene's Drive inventory before downloading directly into game_assets."""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+from pathlib import Path, PurePosixPath
+from typing import Any
+
+from scene_registry import validate_scene_id
+from sync_drive_transfer import _iter_drive_files, _write_download_file, validate_scene_document_pair
+
+IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp"}
+FOLDER_MIME = "application/vnd.google-apps.folder"
+
+
+def _credentials() -> tuple[str | None, str | None]:
+    api_key = os.getenv("GOOGLE_DRIVE_API_KEY") or os.getenv("GDRIVE_API_KEY")
+    service_json = os.getenv("GOOGLE_SERVICE_ACCOUNT_JSON") or os.getenv("GDRIVE_SERVICE_ACCOUNT_JSON")
+    token = None
+    if service_json:
+        from google.auth.transport.requests import Request
+        from google.oauth2.service_account import Credentials
+        credentials = Credentials.from_service_account_info(
+            json.loads(service_json), scopes=["https://www.googleapis.com/auth/drive.readonly"])
+        credentials.refresh(Request())
+        token = credentials.token
+    if not token and not api_key:
+        raise RuntimeError("Drive credentials missing: configure GOOGLE_DRIVE_API_KEY or GOOGLE_SERVICE_ACCOUNT_JSON")
+    return token, api_key
+
+
+def _download(session: Any, file_id: str, token: str | None, api_key: str | None) -> bytes:
+    response = session.get(
+        f"https://www.googleapis.com/drive/v3/files/{file_id}",
+        params={"alt": "media", **({"key": api_key} if api_key and not token else {})},
+        headers={"Authorization": f"Bearer {token}"} if token else {},
+        timeout=180,
+    )
+    response.raise_for_status()
+    return response.content
+
+
+def _source_name(asset: dict[str, Any]) -> str | None:
+    for key in ("source_filename", "drive_filename", "source_file", "file_name", "filename"):
+        value = asset.get(key)
+        if isinstance(value, str) and value.strip():
+            return PurePosixPath(value.replace("\\\\", "/")).name
+    return None
+
+
+def sync_scene(folder_id: str, root: Path, scene_id: str) -> dict[str, Any]:
+    import requests
+
+    scene_id = validate_scene_id(scene_id)
+    root = root.resolve()
+    scene_dir = root / "scenes" / scene_id
+    token, api_key = _credentials()
+    session = requests.Session()
+    remote = list(_iter_drive_files(session, folder_id, token, api_key, scene_id))
+    by_name: dict[str, list[tuple[str, PurePosixPath]]] = {}
+    for file_id, relative in remote:
+        by_name.setdefault(relative.name.casefold(), []).append((file_id, relative))
+
+    manifest_name = f"{scene_id}_manifest.json"
+    summary_name = f"{scene_id}_summary.md"
+    manifests = by_name.get(manifest_name.casefold(), [])
+    summaries = by_name.get(summary_name.casefold(), [])
+    if len(manifests) != 1 or len(summaries) != 1:
+        raise RuntimeError(
+            f"Expected exactly one {manifest_name} and {summary_name} in Drive; "
+            f"found manifests={len(manifests)}, summaries={len(summaries)}")
+    scene_dir.mkdir(parents=True, exist_ok=True)
+
+    # Documents are fetched first and placed at their permanent scene location.
+    manifest_bytes = _download(session, manifests[0][0], token, api_key)
+    summary_bytes = _download(session, summaries[0][0], token, api_key)
+    manifest_path = scene_dir / manifest_name
+    summary_path = scene_dir / summary_name
+    _write_download_file(manifest_path, manifest_bytes) if not manifest_path.exists() else manifest_path.write_bytes(manifest_bytes)
+    _write_download_file(summary_path, summary_bytes) if not summary_path.exists() else summary_path.write_bytes(summary_bytes)
+
+    try:
+        manifest = json.loads(manifest_bytes.decode("utf-8"))
+    except (UnicodeError, json.JSONDecodeError) as exc:
+        raise ValueError(f"Invalid scene manifest {manifest_name}: {exc}") from exc
+    if not isinstance(manifest, dict) or manifest.get("scene_id") != scene_id:
+        raise ValueError(f"{manifest_name} must declare canonical scene_id={scene_id!r}")
+    assets = manifest.get("assets")
+    if not isinstance(assets, list) or not assets:
+        raise ValueError(f"{manifest_name} must contain a non-empty assets array")
+
+    # Count and document parity are checked before a single image is downloaded.
+    inventory_count = validate_scene_document_pair(manifest_path, summary_path, scene_id)
+    remote_images = [
+        (file_id, relative) for file_id, relative in remote
+        if relative.suffix.lower() in IMAGE_EXTENSIONS
+    ]
+    if len(remote_images) != len(assets):
+        raise ValueError(
+            f"Drive/manifest image count mismatch for {scene_id}: "
+            f"Drive={len(remote_images)}, JSON={len(assets)}; no images downloaded")
+
+    numeric = sorted(
+        (item for item in remote_images if item[1].stem.isdigit()),
+        key=lambda item: int(item[1].stem))
+    mapping: dict[str, tuple[str, PurePosixPath]] = {}
+    for file_id, relative in remote_images:
+        mapping[relative.name.casefold()] = (file_id, relative)
+
+    assignments: list[tuple[str, PurePosixPath, Path]] = []
+    used: set[str] = set()
+    for asset in assets:
+        if not isinstance(asset, dict):
+            raise ValueError("Manifest assets must all be JSON objects")
+        target_value = asset.get("repo_target_path") or asset.get("repo_path") or asset.get("target_path")
+        if not isinstance(target_value, str):
+            raise ValueError(f"Asset {asset.get('id', '?')} has no repo target path")
+        target = PurePosixPath(target_value.replace("\\\\", "/"))
+        if (target.is_absolute() or any(p in {"", ".", ".."} for p in target.parts)
+                or len(target.parts) != 5
+                or target.parts[:3] != ("game_assets", "scenes", scene_id)
+                or target.suffix.lower() not in IMAGE_EXTENSIONS
+                or not target.stem.endswith("_NEW")):
+            raise ValueError(f"Unsafe/non-canonical scene target: {target_value}")
+
+        source = _source_name(asset)
+        match = mapping.get(source.casefold()) if source else None
+        if match is None:
+            match = mapping.get(target.name.casefold())
+        if match is None and isinstance(asset.get("index"), int) and numeric:
+            index = asset["index"]
+            if 1 <= index <= len(numeric):
+                match = numeric[index - 1]
+        if match is None:
+            raise ValueError(
+                f"Cannot map Drive image to manifest asset {asset.get('id', target.name)}; "
+                "add source_filename/drive_filename or an explicit numeric index")
+        file_id, relative = match
+        if file_id in used:
+            raise ValueError(f"Drive image {relative} is mapped more than once")
+        used.add(file_id)
+        destination = root / Path(*target.parts[1:])
+        if destination.suffix.lower() != relative.suffix.lower():
+            destination = destination.with_suffix(relative.suffix.lower())
+        if not destination.resolve().is_relative_to(scene_dir.resolve()):
+            raise ValueError(f"Image target escapes scene directory: {destination}")
+        assignments.append((file_id, relative, destination))
+
+    if len(used) != len(remote_images):
+        unused = [relative.as_posix() for file_id, relative in remote_images if file_id not in used]
+        raise ValueError(f"Unmapped Drive image(s) for {scene_id}: {unused}; no images downloaded")
+
+    downloaded = 0
+    for file_id, relative, destination in assignments:
+        content = _download(session, file_id, token, api_key)
+        if destination.exists():
+            if destination.read_bytes() == content:
+                continue
+            raise ValueError(f"Refusing to overwrite different existing scene image: {destination}")
+        _write_download_file(destination, content)
+        downloaded += 1
+
+    report = {
+        "scene_id": scene_id,
+        "drive_image_count": len(remote_images),
+        "manifest_asset_count": len(assets),
+        "validated_inventory_count": inventory_count,
+        "downloaded_images": downloaded,
+        "scene_directory": scene_dir.as_posix(),
+        "documents": [manifest_path.as_posix(), summary_path.as_posix()],
+        "images": [destination.relative_to(root).as_posix() for _, _, destination in assignments],
+    }
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    return report
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--folder-id", required=True)
+    parser.add_argument("--root", default="game_assets")
+    parser.add_argument("--scene-id", required=True)
+    parser.add_argument("--report", default="build/scene_direct_sync_report.json")
+    args = parser.parse_args()
+    try:
+        report = sync_scene(args.folder_id, Path(args.root), args.scene_id)
+        output = Path(args.report)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+        return 0
+    except Exception as exc:
+        print(f"::error::Direct scene sync failed: {type(exc).__name__}: {exc}")
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
