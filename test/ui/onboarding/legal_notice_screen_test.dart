@@ -1,40 +1,42 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:growcrafter_academy/core/legal/cang_rules.dart';
 import 'package:growcrafter_academy/ui/onboarding/legal_notice_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
-  testWidgets('requires acknowledgement before continuing', (tester) async {
+  testWidgets('requires legal acknowledgement and applies selected language', (
+    tester,
+  ) async {
+    final locale = ValueNotifier<Locale?>(const Locale('de'));
     var accepted = false;
-    final selectedLocale = ValueNotifier<Locale?>(const Locale('de'));
-    addTearDown(selectedLocale.dispose);
+
     await tester.pumpWidget(
       MaterialApp(
         locale: const Locale('de'),
         supportedLocales: const [Locale('de'), Locale('en')],
-        localizationsDelegates:
-            GlobalMaterialLocalizations.delegates,
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
         home: LegalNoticeScreen(
           onAccept: () => accepted = true,
-          selectedLocale: selectedLocale,
+          selectedLocale: locale,
         ),
       ),
     );
 
-    expect(find.text('Rechtlicher Hinweis'), findsOneWidget);
-    expect(find.textContaining(legalStatusDate), findsOneWidget);
-    expect(find.byKey(const Key('legal-notice-continue')), findsOneWidget);
-    expect(tester.widget<FilledButton>(find.byKey(
-      const Key('legal-notice-continue'),
-    )).onPressed, isNull);
-    expect(accepted, isFalse);
+    final continueButton = find.byKey(const Key('legal-notice-continue'));
+    expect(tester.widget<FilledButton>(continueButton).onPressed, isNull);
+    expect(find.textContaining('2026-12-10'), findsOneWidget);
 
-    await tester.ensureVisible(
-      find.byKey(const Key('legal-notice-acknowledgement')),
-    );
-    await tester.tap(find.byKey(const Key('legal-notice-acknowledgement')));
+    await tester.tap(find.byType(DropdownButton<Locale>));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('legal-notice-continue')));
+    await tester.tap(find.text('English').last);
+    await tester.pumpAndSettle();
+    expect(locale.value?.languageCode, 'en');
+
+    await tester.tap(find.byKey(const Key('legal-notice-acknowledgement')));
+    await tester.pump();
+    expect(tester.widget<FilledButton>(continueButton).onPressed, isNotNull);
+
+    await tester.tap(continueButton);
     expect(accepted, isTrue);
+    locale.dispose();
   });
 }
