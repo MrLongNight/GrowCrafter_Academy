@@ -136,7 +136,7 @@ class AssetPlanTests(unittest.TestCase):
             "key_tolerance": 12,
         })
 
-        self.assertEqual(PROCESSOR_VERSION, "2.5.0")
+        self.assertEqual(PROCESSOR_VERSION, "2.6.0")
         self.assertEqual(params["key"]["outer_tolerance"], 64.0)
         self.assertEqual(params["key"]["edge_bleed_radius"], 2.0)
         self.assertEqual(
@@ -144,7 +144,7 @@ class AssetPlanTests(unittest.TestCase):
             "local_foreground_projection_v1+rgb_edge_bleed",
         )
         self.assertEqual(params["require_transparency"], True)
-        self.assertEqual(params["processor_contract"], "image-render-v2.5")
+        self.assertEqual(params["processor_contract"], "image-render-v2.6")
 
     def test_render_parameters_use_resolved_background_when_manifest_value_is_null(self):
         info = parse_source_name(self.source)
