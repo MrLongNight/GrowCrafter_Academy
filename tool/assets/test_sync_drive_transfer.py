@@ -328,6 +328,31 @@ class DriveHardeningTests(unittest.TestCase):
     def tearDown(self):
         self._temp.cleanup()
 
+    def test_identical_transfer_documents_are_archived_only_once(self):
+        import sync_drive_transfer
+
+        def download(folder_id, dest, scene_id=None):
+            dest.mkdir(parents=True, exist_ok=True)
+            (dest / f"{self.SCENE}_manifest.json").write_text('{"items": []}', encoding="utf-8")
+            (dest / f"{self.SCENE}_summary.md").write_text("# unchanged", encoding="utf-8")
+            return 2
+
+        root = Path(self._temp.name) / "game_assets"
+        root.mkdir(exist_ok=True)
+        for timestamp in ("20261215T010000Z", "20261215T020000Z"):
+            with patch("sync_drive_transfer._download", side_effect=download):
+                sync_drive_transfer.sync_transfer(
+                    root=root,
+                    workdir=Path(self._temp.name) / "drive",
+                    qa_dir=Path(self._temp.name) / "qa",
+                    scene_id=self.SCENE,
+                    timestamp=timestamp,
+                )
+
+        archives = [path for path in (root / "_transfer_logs").iterdir() if path.is_dir()]
+        self.assertEqual(len(archives), 1)
+        self.assertEqual(len(list(archives[0].iterdir())), 2)
+
     def test_failed_download_reports_every_cause_and_never_continues(self):
         import os
         import sync_drive_transfer
