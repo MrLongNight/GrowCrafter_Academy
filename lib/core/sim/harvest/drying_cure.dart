@@ -30,6 +30,45 @@ final class DryingBatch {
     required this.relativeHumidityPercent,
   });
 
+  /// Restores a validated drying batch from save data.
+  factory DryingBatch.fromJson(Map<String, Object?> json) {
+    final wetWeight = _readFiniteNumber(json['wetWeightGrams'], 'wetWeightGrams');
+    final elapsed = _readNonNegativeInt(json['elapsedSeconds'], 'elapsedSeconds');
+    final effective = _readFiniteNumber(json['effectiveSeconds'], 'effectiveSeconds');
+    final moldExposure = _readNonNegativeInt(
+      json['moldExposureSeconds'],
+      'moldExposureSeconds',
+    );
+    final quality = _readUnitNumber(json['initialQuality'], 'initialQuality');
+    final humidity = _readBoundedNumber(
+      json['relativeHumidityPercent'],
+      'relativeHumidityPercent',
+      0,
+      100,
+    );
+    if (wetWeight <= 0 || effective < 0) {
+      throw const FormatException('Invalid drying batch values.');
+    }
+    return DryingBatch._(
+      wetWeightGrams: wetWeight,
+      elapsedSeconds: elapsed,
+      effectiveSeconds: effective,
+      moldExposureSeconds: moldExposure,
+      initialQuality: quality,
+      relativeHumidityPercent: humidity,
+    );
+  }
+
+  /// Serializes every drying input needed for deterministic restoration.
+  Map<String, Object?> toJson() => <String, Object?>{
+    'wetWeightGrams': wetWeightGrams,
+    'elapsedSeconds': elapsedSeconds,
+    'effectiveSeconds': effectiveSeconds,
+    'moldExposureSeconds': moldExposureSeconds,
+    'initialQuality': initialQuality,
+    'relativeHumidityPercent': relativeHumidityPercent,
+  };
+
   /// Original wet harvest mass.
   final double wetWeightGrams;
 
@@ -150,6 +189,43 @@ final class CuringJar {
     required this.burpCount,
   });
 
+  /// Restores a validated curing jar from save data.
+  factory CuringJar.fromJson(Map<String, Object?> json) {
+    final weight = _readFiniteNumber(json['dryWeightGrams'], 'dryWeightGrams');
+    final quality = _readUnitNumber(json['baseQuality'], 'baseQuality');
+    final elapsed = _readNonNegativeInt(json['elapsedSeconds'], 'elapsedSeconds');
+    final humidity = _readNonNegativeInt(
+      json['highHumiditySeconds'],
+      'highHumiditySeconds',
+    );
+    final offset = _readFiniteNumber(
+      json['burpOffsetPercent'],
+      'burpOffsetPercent',
+    );
+    final burps = _readNonNegativeInt(json['burpCount'], 'burpCount');
+    if (weight <= 0 || offset < 0) {
+      throw const FormatException('Invalid curing jar values.');
+    }
+    return CuringJar._(
+      dryWeightGrams: weight,
+      baseQuality: quality,
+      elapsedSeconds: elapsed,
+      highHumiditySeconds: humidity,
+      burpOffsetPercent: offset,
+      burpCount: burps,
+    );
+  }
+
+  /// Serializes the complete curing state for deterministic restoration.
+  Map<String, Object?> toJson() => <String, Object?>{
+    'dryWeightGrams': dryWeightGrams,
+    'baseQuality': baseQuality,
+    'elapsedSeconds': elapsedSeconds,
+    'highHumiditySeconds': highHumiditySeconds,
+    'burpOffsetPercent': burpOffsetPercent,
+    'burpCount': burpCount,
+  };
+
   /// Dry mass stored in this jar.
   final double dryWeightGrams;
 
@@ -231,4 +307,35 @@ final class CuringJar {
     burpOffsetPercent: burpOffsetPercent + harvestCuringBurpHumidityReduction,
     burpCount: burpCount + 1,
   );
+}
+
+double _readFiniteNumber(Object? value, String field) {
+  if (value is! num || !value.toDouble().isFinite) {
+    throw FormatException('Invalid $field.');
+  }
+  return value.toDouble();
+}
+
+int _readNonNegativeInt(Object? value, String field) {
+  if (value is! int || value < 0) throw FormatException('Invalid $field.');
+  return value;
+}
+
+double _readUnitNumber(Object? value, String field) {
+  final number = _readFiniteNumber(value, field);
+  if (number < 0 || number > 1) throw FormatException('Invalid $field.');
+  return number;
+}
+
+double _readBoundedNumber(
+  Object? value,
+  String field,
+  double minimum,
+  double maximum,
+) {
+  final number = _readFiniteNumber(value, field);
+  if (number < minimum || number > maximum) {
+    throw FormatException('Invalid $field.');
+  }
+  return number;
 }

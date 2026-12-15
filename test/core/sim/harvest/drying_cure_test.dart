@@ -44,6 +44,42 @@ void main() {
       expect(batch.qualityFactor, lessThan(0.8));
     });
 
+    test('round-trips every drying field through JSON', () {
+      final original = DryingBatch.start(
+        wetWeightGrams: 180,
+        initialQuality: 0.73,
+      ).advance(
+        elapsed: const Duration(days: 3),
+        temperatureCelsius: 22,
+        relativeHumidityPercent: 68,
+      );
+
+      final restored = DryingBatch.fromJson(original.toJson());
+
+      expect(restored.wetWeightGrams, original.wetWeightGrams);
+      expect(restored.elapsedSeconds, original.elapsedSeconds);
+      expect(restored.effectiveSeconds, original.effectiveSeconds);
+      expect(restored.moldExposureSeconds, original.moldExposureSeconds);
+      expect(restored.initialQuality, original.initialQuality);
+      expect(restored.relativeHumidityPercent, original.relativeHumidityPercent);
+      expect(restored.currentWeightGrams, original.currentWeightGrams);
+      expect(restored.moldRisk, original.moldRisk);
+    });
+
+    test('rejects invalid persisted drying values', () {
+      expect(
+        () => DryingBatch.fromJson({
+          'wetWeightGrams': 100,
+          'elapsedSeconds': -1,
+          'effectiveSeconds': 0,
+          'moldExposureSeconds': 0,
+          'initialQuality': 0.8,
+          'relativeHumidityPercent': 60,
+        }),
+        throwsFormatException,
+      );
+    });
+
     test('rejects invalid environment values', () {
       final batch = DryingBatch.start(wetWeightGrams: 100, initialQuality: 0.8);
       expect(
@@ -94,6 +130,47 @@ void main() {
       expect(
         burped.humidityAfter(Duration.zero, 60),
         lessThan(jar.humidityAfter(Duration.zero, 60)),
+      );
+    });
+
+    test('round-trips every curing field through JSON', () {
+      final dried = DryingBatch.start(
+        wetWeightGrams: 200,
+        initialQuality: 0.8,
+      ).advance(
+        elapsed: const Duration(days: 10),
+        temperatureCelsius: 20,
+        relativeHumidityPercent: 60,
+      );
+      final original = CuringJar.fromDryingBatch(dried)
+          .burpJar()
+          .advance(
+            elapsed: const Duration(days: 5),
+            roomHumidityPercent: 62,
+          );
+
+      final restored = CuringJar.fromJson(original.toJson());
+
+      expect(restored.dryWeightGrams, original.dryWeightGrams);
+      expect(restored.baseQuality, original.baseQuality);
+      expect(restored.elapsedSeconds, original.elapsedSeconds);
+      expect(restored.highHumiditySeconds, original.highHumiditySeconds);
+      expect(restored.burpOffsetPercent, original.burpOffsetPercent);
+      expect(restored.burpCount, original.burpCount);
+      expect(restored.qualityFactor, original.qualityFactor);
+    });
+
+    test('rejects invalid persisted curing values', () {
+      expect(
+        () => CuringJar.fromJson({
+          'dryWeightGrams': 20,
+          'baseQuality': 1.2,
+          'elapsedSeconds': 0,
+          'highHumiditySeconds': 0,
+          'burpOffsetPercent': 0,
+          'burpCount': 0,
+        }),
+        throwsFormatException,
       );
     });
 
