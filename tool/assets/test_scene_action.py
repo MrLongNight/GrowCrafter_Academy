@@ -37,6 +37,7 @@ class SceneActionTests(unittest.TestCase):
         extra.write_bytes(b"not-declared")
         result = resolve_scene(self.root, self.scene, self.docs)
         self.assertEqual(result["selectors"], [f"scenes/{self.scene}/l1_base/street__full__raw_NEW.png"])
+        self.assertEqual(result["warnings"], [])
 
     def test_rejects_target_from_another_scene(self):
         self.write_pair([{"repo_target_path": "game_assets/scenes/S03_wohnzimmer/l1_base/chair__full__raw_NEW.png"}])
@@ -51,6 +52,35 @@ class SceneActionTests(unittest.TestCase):
     def test_requires_exact_summary_pair(self):
         self.summary_path.unlink()
         with self.assertRaisesRegex(ValueError, "_summary.md"):
+            resolve_scene(self.root, self.scene, self.docs)
+
+    def test_png_declaration_resolves_to_transferred_jpg_source(self):
+        # Regression: manifests declare *.png while the Drive transfer is stored as *.jpg.
+        self.asset.unlink()
+        jpg = self.asset.with_suffix(".jpg")
+        jpg.write_bytes(b"jpeg-source")
+        result = resolve_scene(self.root, self.scene, self.docs)
+        self.assertEqual(result["selectors"], [f"scenes/{self.scene}/l1_base/street__full__raw_NEW.jpg"])
+        self.assertTrue(result["sources"][0]["extension_mismatch"])
+        self.assertEqual(len(result["warnings"]), 1)
+
+    def test_exact_extension_is_preferred_when_alternatives_exist(self):
+        self.asset.with_suffix(".jpg").write_bytes(b"other")
+        result = resolve_scene(self.root, self.scene, self.docs)
+        self.assertEqual(result["selectors"], [f"scenes/{self.scene}/l1_base/street__full__raw_NEW.png"])
+        self.assertEqual(result["warnings"], [])
+
+    def test_rejects_ambiguous_alternative_sources(self):
+        self.asset.unlink()
+        self.asset.with_suffix(".jpg").write_bytes(b"a")
+        self.asset.with_suffix(".webp").write_bytes(b"b")
+        with self.assertRaisesRegex(ValueError, "Ambiguous source"):
+            resolve_scene(self.root, self.scene, self.docs)
+
+    def test_rejects_declarations_that_differ_only_by_extension(self):
+        base = f"game_assets/scenes/{self.scene}/l1_base/street__full__raw_NEW"
+        self.write_pair([{"repo_target_path": base + ".png"}, {"repo_target_path": base + ".jpg"}])
+        with self.assertRaisesRegex(ValueError, "Duplicate scene asset target"):
             resolve_scene(self.root, self.scene, self.docs)
 
 

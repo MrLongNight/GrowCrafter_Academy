@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import re
 from pathlib import Path, PurePosixPath
 from typing import Any
 
@@ -22,6 +21,40 @@ def _one_file(directory: Path, filename: str) -> Path:
     if len(matches) != 1:
         raise ValueError(f"Expected exactly one {filename} in {directory}, found {len(matches)}")
     return matches[0]
+
+
+def _resolve_source(root_path: Path, relative: PurePosixPath, target: str) -> tuple[Path, str | None]:
+    """Find the declared source; tolerate a different image extension with the same stem.
+
+    Manifests may declare ``*.png`` while the transfer mapping stores the Drive JPEG as
+    ``*.jpg``. The rest of the pipeline already matches sources by stem, so the scene
+    action must not reject the manifest for that alone. Exactly one alternative is
+    accepted; several alternatives are ambiguous and rejected.
+    """
+    exact = (root_path / Path(*relative.parts[1:])).resolve()
+    if not exact.is_relative_to(root_path):
+        raise ValueError(f"Asset target escapes root: {target}")
+    if exact.is_file():
+        return exact, None
+    alternatives: list[Path] = []
+    if exact.parent.is_dir():
+        wanted = exact.stem.casefold()
+        alternatives = sorted(
+            path for path in exact.parent.iterdir()
+            if path.is_file()
+            and path.stem.casefold() == wanted
+            and path.suffix.lower() in IMAGE_EXTENSIONS
+        )
+    if len(alternatives) == 1:
+        found = alternatives[0]
+        return found.resolve(), (
+            f"Manifest declares {relative.name} but the transferred source is {found.name}; "
+            "using the existing source with the same stem."
+        )
+    if len(alternatives) > 1:
+        names = ", ".join(path.name for path in alternatives)
+        raise ValueError(f"Ambiguous source for declared target {target}: {names}")
+    raise ValueError(f"Declared scene source is missing after Drive sync: {exact.relative_to(root_path)}")
 
 
 def resolve_scene(root: str | Path, scene_id: str, docs_dir: str | Path | None = None) -> dict[str, Any]:
@@ -46,7 +79,10 @@ def resolve_scene(root: str | Path, scene_id: str, docs_dir: str | Path | None =
     if not isinstance(assets, list) or not assets:
         raise ValueError(f"Scene {scene}: manifest must contain a non-empty assets array")
     selectors: list[str] = []
+    sources: list[dict[str, Any]] = []
+    warnings: list[str] = []
     seen: set[str] = set()
+    seen_stems: set[str] = set()
     for index, asset in enumerate(assets):
         if not isinstance(asset, dict):
             raise ValueError(f"Scene {scene}: assets[{index}] must be an object")
@@ -60,22 +96,32 @@ def resolve_scene(root: str | Path, scene_id: str, docs_dir: str | Path | None =
         if (len(relative.parts) != 5 or relative.parts[:3] != ("game_assets", "scenes", scene)
                 or relative.suffix.lower() not in IMAGE_EXTENSIONS or not relative.stem.endswith("_NEW")):
             raise ValueError(f"Asset target must be a *_NEW image inside game_assets/scenes/{scene}/<layer>/: {target}")
-        source = (root_path / Path(*relative.parts[1:])).resolve()
-        if not source.is_relative_to(root_path):
-            raise ValueError(f"Asset target escapes root: {target}")
-        if not source.is_file():
-            raise ValueError(f"Declared scene source is missing after Drive sync: {source.relative_to(root_path)}")
+        stem_key = relative.with_suffix("").as_posix().casefold()
+        if stem_key in seen_stems:
+            raise ValueError(f"Duplicate scene asset target: {target}")
+        seen_stems.add(stem_key)
+        source, warning = _resolve_source(root_path, relative, target)
         selector = source.relative_to(root_path).as_posix()
         if selector in seen:
             raise ValueError(f"Duplicate scene asset target: {target}")
         seen.add(selector)
         selectors.append(selector)
+        sources.append({
+            "id": asset.get("id"),
+            "declared": relative.as_posix(),
+            "resolved": f"game_assets/{selector}",
+            "extension_mismatch": warning is not None,
+        })
+        if warning:
+            warnings.append(f"{asset.get('id') or relative.name}: {warning}")
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "scene_id": scene,
         "manifest": str(manifest_path),
         "summary": str(summary_path),
         "selectors": selectors,
+        "sources": sources,
+        "warnings": warnings,
     }
 
 
@@ -91,6 +137,8 @@ def main() -> int:
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, ensure_ascii=False, indent=2))
+    for warning in result["warnings"]:
+        print(f"::warning::{warning}")
     return 0
 
 
