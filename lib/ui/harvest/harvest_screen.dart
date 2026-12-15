@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:collection/collection.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -47,7 +49,7 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
     _syncScheduled = true;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _syncScheduled = false;
-      if (mounted) _syncWithSimulation();
+      if (mounted) unawaited(_syncWithSimulation());
     });
   }
 
@@ -123,7 +125,7 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
             lampEfficiency: _readNumber(entry['lampEfficiency'], 0.4),
             dailyLightHours: _readNumber(entry['dailyLightHours'], 18),
             coverageFraction: _readNumber(entry['coverageFraction'], 0.8),
-            plantCount: _readInt(entry['plantCount'], 1).clamp(1, 3).toInt(),
+            plantCount: _clampInt(_readInt(entry['plantCount'], 1), 1, 3),
           );
           final result = HarvestCalculator.calculateHarvest(
             plant: plant,
@@ -213,9 +215,9 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
       }
 
       if (changed) {
-        final session = ref.read(gameSessionProvider.notifier);
-        session.currentState = initialState.copyWith(harvests: nextHarvests);
-        session.scheduleSave();
+        final session = ref.read(gameSessionProvider.notifier)
+          ..currentState = initialState.copyWith(harvests: nextHarvests)
+          ..scheduleSave();
       }
       _lastSyncedSimSeconds = nowSeconds;
     } on Object {
@@ -261,8 +263,9 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
               process.drying.currentWeightGrams,
       });
     }
-    session.currentState = state.copyWith(harvests: harvests);
-    session.scheduleSave();
+    session
+      ..currentState = state.copyWith(harvests: harvests)
+      ..scheduleSave();
     _lastSyncedSimSeconds = _currentSimSeconds(state);
   }
 
@@ -390,8 +393,9 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
         'lastAdvancedSimSeconds': _currentSimSeconds(state),
       });
     }
-    session.currentState = state.copyWith(harvests: nextHarvests);
-    session.scheduleSave();
+    session
+      ..currentState = state.copyWith(harvests: nextHarvests)
+      ..scheduleSave();
   }
 
   void _applyDisposal(
@@ -464,7 +468,7 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
     final initialState = ref.read(gameSessionProvider);
     if (initialState == null) return;
     final initialEntry = initialState.harvests
-        .whereType<Map>()
+        .whereType<Map<Object?, Object?>>()
         .map(Map<String, Object?>.from)
         .where((entry) => entry['id'] == id)
         .firstOrNull;
@@ -488,8 +492,9 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
       if (snapshot == null) return;
       final plant = PlantState.fromJson(snapshot);
       final strain = catalog.byId(plant.strainId);
-      if (strain == null || strain.status != StrainReviewStatus.approved)
+      if (strain == null || strain.status != StrainReviewStatus.approved) {
         return;
+      }
       final completed = HarvestProcess.fromJson(latestEntry).finishCuring();
       final report = HarvestReport.fromProcess(
         process: completed,
@@ -520,15 +525,15 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
           'report': report.toJson(),
         });
       }
-      final session = ref.read(gameSessionProvider.notifier);
-      session.currentState = latestState.copyWith(harvests: nextHarvests);
-      session.pendingEvents = [
+      final session = ref.read(gameSessionProvider.notifier)
+        ..currentState = latestState.copyWith(harvests: nextHarvests)
+        ..pendingEvents = [
         HarvestReady(
           dryWeightGrams: report.dryWeightGrams,
           qualityScore: report.score,
         ),
-      ];
-      session.scheduleSave();
+      ]
+        ..scheduleSave();
       _lastSyncedSimSeconds = _currentSimSeconds(latestState);
     } on Object {
       final latest = ref.read(gameSessionProvider);
@@ -548,7 +553,8 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
     final game = ref.watch(gameSessionProvider);
     final harvests = game?.harvests ?? const <Object?>[];
     final stored = _storedHarvests(harvests);
-    final processEntries = harvests.whereType<Map>().toList();
+    final processEntries =
+        harvests.whereType<Map<Object?, Object?>>().toList();
     final hasUnfinished = processEntries.any(
       (entry) =>
           entry['status'] == 'pendingCalculation' ||
@@ -588,14 +594,14 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
                 ? null
                 : () {
                     _lastSyncedSimSeconds = null;
-                    _syncWithSimulation();
+                    unawaited(_syncWithSimulation());
                   },
             icon: const Icon(Icons.refresh),
           ),
         ],
       ),
       body: game == null
-          ? Center(child: CircularProgressIndicator())
+          ? const Center(child: CircularProgressIndicator())
           : ListView(
               padding: const EdgeInsets.all(16),
               children: [
@@ -984,13 +990,16 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
   };
 
   Map<String, Object?>? _readMap(Object? value) =>
-      value is Map ? Map<String, Object?>.from(value) : null;
+      value is Map<Object?, Object?> ? Map<String, Object?>.from(value) : null;
 
   String _readString(Object? value, String fallback) =>
       value is String && value.isNotEmpty ? value : fallback;
 
   int _readInt(Object? value, int fallback) =>
       value is int && value >= 0 ? value : fallback;
+
+  int _clampInt(int value, int minimum, int maximum) =>
+      value < minimum ? minimum : value > maximum ? maximum : value;
 
   double _readNumber(Object? value, double fallback) =>
       value is num && value.toDouble().isFinite ? value.toDouble() : fallback;
