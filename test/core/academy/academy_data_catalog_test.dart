@@ -369,55 +369,56 @@ void main() {
     test(
       'keeps documented counts in sync with all source data assets',
       () async {
-      final readme = await File('README.md').readAsString();
-      final inventoryMatch = RegExp(
-        r'<!-- data-inventory: ([^>]+) -->',
-      ).firstMatch(readme);
-      expect(inventoryMatch, isNotNull);
+        final readme = await File('README.md').readAsString();
+        final inventoryMatch = RegExp(
+          r'<!-- data-inventory: ([^>]+) -->',
+        ).firstMatch(readme);
+        expect(inventoryMatch, isNotNull);
 
-      final documented = <String, int>{};
-      for (final entry in inventoryMatch!.group(1)!.trim().split(' ')) {
-        final parts = entry.split('=');
-        expect(
-          parts,
-          hasLength(2),
-          reason: 'Invalid README inventory entry: $entry',
-        );
-        documented[parts[0]] = int.parse(parts[1]);
-      }
-
-      final skillTree = await _readObject('assets/data/skill_tree.json');
-      final tracks = skillTree['tracks']! as List<Object?>;
-      var stageCount = 0;
-      var unitCount = 0;
-      for (final rawTrack in tracks) {
-        final track = rawTrack! as Map<String, Object?>;
-        final stages = track['stages']! as List<Object?>;
-        stageCount += stages.length;
-        for (final rawStage in stages) {
-          final stage = rawStage! as Map<String, Object?>;
-          unitCount += (stage['units']! as List<Object?>).length;
+        final documented = <String, int>{};
+        for (final entry in inventoryMatch!.group(1)!.trim().split(' ')) {
+          final parts = entry.split('=');
+          expect(
+            parts,
+            hasLength(2),
+            reason: 'Invalid README inventory entry: $entry',
+          );
+          documented[parts[0]] = int.parse(parts[1]);
         }
-      }
 
-      final growshop = await _readObject('assets/data/growshop_catalog.json');
-      final seedshop = await _readObject('assets/data/seedshop_catalog.json');
-      final actual = <String, int>{
-        'tracks': tracks.length,
-        'stages': stageCount,
-        'units': unitCount,
-        'seminars': (skillTree['special_seminars']! as List<Object?>).length,
-        'growshop_brands': (growshop['brands']! as List<Object?>).length,
-        'growshop_products': (growshop['products']! as List<Object?>).length,
-        'seedshop_breeders': (seedshop['breeders']! as List<Object?>).length,
-        'seedshop_products': (seedshop['products']! as List<Object?>).length,
-      };
+        final skillTree = await _readObject('assets/data/skill_tree.json');
+        final tracks = skillTree['tracks']! as List<Object?>;
+        var stageCount = 0;
+        var unitCount = 0;
+        for (final rawTrack in tracks) {
+          final track = rawTrack! as Map<String, Object?>;
+          final stages = track['stages']! as List<Object?>;
+          stageCount += stages.length;
+          for (final rawStage in stages) {
+            final stage = rawStage! as Map<String, Object?>;
+            unitCount += (stage['units']! as List<Object?>).length;
+          }
+        }
 
-      expect(
-        documented,
-        equals(actual),
-        reason: 'Update the README data inventory when source asset counts change.',
-      );
+        final growshop = await _readObject('assets/data/growshop_catalog.json');
+        final seedshop = await _readObject('assets/data/seedshop_catalog.json');
+        final actual = <String, int>{
+          'tracks': tracks.length,
+          'stages': stageCount,
+          'units': unitCount,
+          'seminars': (skillTree['special_seminars']! as List<Object?>).length,
+          'growshop_brands': (growshop['brands']! as List<Object?>).length,
+          'growshop_products': (growshop['products']! as List<Object?>).length,
+          'seedshop_breeders': (seedshop['breeders']! as List<Object?>).length,
+          'seedshop_products': (seedshop['products']! as List<Object?>).length,
+        };
+
+        expect(
+          documented,
+          equals(actual),
+          reason:
+              'Update the README data inventory when source asset counts change.',
+        );
       },
     );
   });
