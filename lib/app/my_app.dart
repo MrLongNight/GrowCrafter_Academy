@@ -23,6 +23,8 @@ import 'package:growcrafter_academy/ui/game/grow_room_screen.dart';
 import 'package:growcrafter_academy/ui/harvest/harvest_screen.dart';
 import 'package:growcrafter_academy/ui/home/home_screen.dart';
 import 'package:growcrafter_academy/ui/menu/intro_screen.dart';
+import 'package:growcrafter_academy/ui/onboarding/age_gate_screen.dart';
+import 'package:growcrafter_academy/ui/onboarding/legal_notice_screen.dart';
 import 'package:growcrafter_academy/ui/menu/main_menu_screen.dart';
 import 'package:growcrafter_academy/ui/settings/settings_screen.dart';
 import 'package:growcrafter_academy/ui/shop/shop_screen.dart';
@@ -58,6 +60,8 @@ class _MyAppState extends ConsumerState<MyApp> {
   bool _hasPendingExamPreference = false;
   bool _hasPendingTimeFactorPreference = false;
   bool _sessionReady = false;
+  bool _showAgeGate = false;
+  bool _showLegalNotice = false;
   bool _showIntro = false;
   AppLifecycleService? _lifecycle;
   final List<_AppRoute> _routes = [];
@@ -69,7 +73,7 @@ class _MyAppState extends ConsumerState<MyApp> {
   void initState() {
     super.initState();
     _sessionReady = !widget.enableLifecycle;
-    _showIntro = widget.showMainMenu && widget.enableIntro;
+    _showIntro = widget.showMainMenu && widget.enableIntro && !widget.enableLifecycle;
     if (widget.enableLifecycle) unawaited(_initializeLifecycle());
   }
 
@@ -103,8 +107,6 @@ class _MyAppState extends ConsumerState<MyApp> {
     for (final event in session.takeEvents()) {
       _queueGameEvent(event, consumeSessionQueue: false);
     }
-    setState(() => _sessionReady = true);
-    _scheduleUiEventPresentation();
     final loadedState = session.currentState;
     if (loadedState != null) {
       if (_hasPendingExamPreference || _hasPendingTimeFactorPreference) {
@@ -128,6 +130,21 @@ class _MyAppState extends ConsumerState<MyApp> {
         _timeFactor.value = loadedState.time.permanentFactor;
       }
     }
+    final currentSettings = session.currentState?.settings;
+    final ageConfirmed = currentSettings?.ageConfirmedAtUtc != null;
+    final legalNoticeAccepted =
+        currentSettings?.legalNoticeAcceptedAtUtc != null;
+    setState(() {
+      _sessionReady = true;
+      _showAgeGate = !ageConfirmed;
+      _showLegalNotice = ageConfirmed && !legalNoticeAccepted;
+      _showIntro =
+          ageConfirmed &&
+          legalNoticeAccepted &&
+          widget.showMainMenu &&
+          widget.enableIntro;
+    });
+    _scheduleUiEventPresentation();
   }
 
   @override
@@ -168,7 +185,13 @@ class _MyAppState extends ConsumerState<MyApp> {
   }
 
   Future<void> _presentPendingUiEvents() async {
-    if (!mounted || !_sessionReady || _presentingUiEvents) return;
+    if (!mounted ||
+        !_sessionReady ||
+        _showAgeGate ||
+        _showLegalNotice ||
+        _presentingUiEvents) {
+      return;
+    }
     final navigatorContext = _navigatorKey.currentContext;
     if (navigatorContext == null) return;
 
@@ -346,18 +369,65 @@ class _MyAppState extends ConsumerState<MyApp> {
 
   void _startNewGame(BuildContext _) {
     final now = ref.read(clockProvider).nowUtc();
-    final next = GameState.initial(
+    final session = ref.read(gameSessionProvider.notifier);
+    final previous = session.currentState;
+    var next = GameState.initial(
       nowUtc: now,
       rng: SeededRng(now.microsecondsSinceEpoch),
     );
+    if (previous != null) {
+      next = next.copyWith(
+        settings: next.settings.copyWith(
+          language: previous.settings.language,
+          examsEnabled: previous.settings.examsEnabled,
+          reminderIntervalHours: previous.settings.reminderIntervalHours,
+          ageConfirmedAtUtc: previous.settings.ageConfirmedAtUtc,
+          legalNoticeAcceptedAtUtc:
+              previous.settings.legalNoticeAcceptedAtUtc,
+        ),
+      );
+    }
     _examsEnabled.value = next.settings.examsEnabled;
     _timeFactor.value = next.time.permanentFactor;
     _hasPendingExamPreference = false;
     _hasPendingTimeFactorPreference = false;
-    final session = ref.read(gameSessionProvider.notifier);
     session.currentState = next;
     session.scheduleSave();
     _openDashboard();
+  }
+
+  void _confirmAge() {
+    final session = ref.read(gameSessionProvider.notifier);
+    final current = session.currentState;
+    if (current == null) return;
+    final now = ref.read(clockProvider).nowUtc();
+    session.currentState = current.copyWith(
+      settings: current.settings.copyWith(ageConfirmedAtUtc: now),
+    );
+    session.scheduleSave();
+    setState(() {
+      _showAgeGate = false;
+      _showLegalNotice = current.settings.legalNoticeAcceptedAtUtc == null;
+      _showIntro =
+          !_showLegalNotice && widget.showMainMenu && widget.enableIntro;
+    });
+    if (!_showLegalNotice) _scheduleUiEventPresentation();
+  }
+
+  void _acceptLegalNotice() {
+    final session = ref.read(gameSessionProvider.notifier);
+    final current = session.currentState;
+    if (current == null) return;
+    final now = ref.read(clockProvider).nowUtc();
+    session.currentState = current.copyWith(
+      settings: current.settings.copyWith(legalNoticeAcceptedAtUtc: now),
+    );
+    session.scheduleSave();
+    setState(() {
+      _showLegalNotice = false;
+      _showIntro = widget.showMainMenu && widget.enableIntro;
+    });
+    _scheduleUiEventPresentation();
   }
 
   void _completeIntro() {
@@ -380,13 +450,24 @@ class _MyAppState extends ConsumerState<MyApp> {
   }
 
   Future<void> _deleteSave() async {
-    await ref.read(gameSessionProvider.notifier).deleteSave();
+    final session = ref.read(gameSessionProvider.notifier);
+    await session.deleteSave();
     if (!mounted) return;
+    final now = ref.read(clockProvider).nowUtc();
+    session.currentState = GameState.initial(
+      nowUtc: now,
+      rng: SeededRng(now.microsecondsSinceEpoch),
+    );
     _examsEnabled.value = true;
     _timeFactor.value = SpeedFactor.x1;
     _hasPendingExamPreference = false;
     _hasPendingTimeFactorPreference = false;
-    setState(_routes.clear);
+    setState(() {
+      _routes.clear();
+      _showAgeGate = true;
+      _showLegalNotice = false;
+      _showIntro = false;
+    });
   }
 
   void _updateTimeFactor(SpeedFactor factor) {
@@ -426,19 +507,35 @@ class _MyAppState extends ConsumerState<MyApp> {
               key: _navigatorKey,
               pages: [
                 MaterialPage<void>(
-                  name: _showIntro
+                  name: _showAgeGate
+                      ? '/age-gate'
+                      : _showLegalNotice
+                      ? '/legal-notice'
+                      : _showIntro
                       ? '/intro'
                       : widget.showMainMenu
                       ? '/menu'
                       : '/home',
                   key: ValueKey<String>(
-                    _showIntro
+                    _showAgeGate
+                        ? 'age-gate'
+                        : _showLegalNotice
+                        ? 'legal-notice'
+                        : _showIntro
                         ? 'intro'
                         : widget.showMainMenu
                         ? 'main-menu'
                         : 'home',
                   ),
-                  child: widget.showMainMenu
+                  child: widget.enableLifecycle && !_sessionReady
+                      ? const Scaffold(
+                          body: Center(child: CircularProgressIndicator()),
+                        )
+                      : _showAgeGate
+                      ? AgeGateScreen(onConfirm: _confirmAge)
+                      : _showLegalNotice
+                      ? LegalNoticeScreen(onAccept: _acceptLegalNotice)
+                      : widget.showMainMenu
                       ? (_showIntro
                             ? IntroScreen(onComplete: _completeIntro)
                             : _mainMenu())
