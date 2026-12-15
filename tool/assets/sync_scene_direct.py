@@ -135,14 +135,19 @@ def sync_scene(folder_id: str, root: Path, scene_id: str) -> dict[str, Any]:
         (item for item in remote_images if item[1].stem.isdigit()),
         key=lambda item: int(item[1].stem))
     mapping: dict[str, tuple[str, PurePosixPath]] = {}
+    remote_by_stem: dict[str, list[tuple[str, PurePosixPath]]] = {}
     for file_id, relative in remote_images:
         key = relative.name.casefold()
         if key in mapping and mapping[key][0] != file_id:
             raise ValueError(f"Ambiguous duplicate Drive image basename: {relative.name}")
         mapping[key] = (file_id, relative)
+        remote_by_stem.setdefault(relative.stem.casefold(), []).append((file_id, relative))
 
     # Repository transfer_mapping.json remains the authoritative source-name map.
+    # Index both the complete target path and its basename so harmless differences
+    # in folder prefixes or source extensions do not break a declared mapping.
     mapped_sources: dict[str, str] = {}
+    mapped_sources_by_basename: dict[str, str] = {}
     mapping_path = root / "transfer_mapping.json"
     if mapping_path.is_file():
         try:
@@ -167,8 +172,15 @@ def sync_scene(folder_id: str, root: Path, scene_id: str) -> dict[str, Any]:
                 normalized_target = PurePosixPath(mapped_target.replace("\\", "/"))
                 if (len(normalized_target.parts) >= 5
                         and normalized_target.parts[:3] == ("game_assets", "scenes", scene_id)):
-                    mapped_sources[normalized_target.with_suffix("").as_posix().casefold()] = PurePosixPath(
-                        source_name.replace("\\", "/")).name
+                    source_basename = PurePosixPath(source_name.replace("\\", "/")).name
+                    mapped_sources[normalized_target.with_suffix("").as_posix().casefold()] = source_basename
+                    basename_key = normalized_target.stem.casefold()
+                    previous = mapped_sources_by_basename.get(basename_key)
+                    if previous is not None and previous.casefold() != source_basename.casefold():
+                        raise ValueError(
+                            f"Repository transfer mapping has conflicting source filenames "
+                            f"for target basename {normalized_target.name}: {previous}, {source_basename}")
+                    mapped_sources_by_basename[basename_key] = source_basename
     assignments: list[tuple[str, PurePosixPath, Path]] = []
     used: set[str] = set()
     for asset in assets:
@@ -188,17 +200,47 @@ def sync_scene(folder_id: str, root: Path, scene_id: str) -> dict[str, Any]:
         source = _source_name(asset)
         if source is None:
             source = mapped_sources.get(target.with_suffix("").as_posix().casefold())
+        if source is None:
+            source = mapped_sources_by_basename.get(target.stem.casefold())
         match = mapping.get(source.casefold()) if source else None
+        if match is None and source:
+            source_stem_matches = remote_by_stem.get(PurePosixPath(source).stem.casefold(), [])
+            if len(source_stem_matches) == 1:
+                match = source_stem_matches[0]
+            elif len(source_stem_matches) > 1:
+                raise ValueError(
+                    f"Ambiguous Drive source stem for asset {asset.get('id', target.name)}: "
+                    f"source={source!r}, candidates={[item[1].as_posix() for item in source_stem_matches]}")
         if match is None:
             match = mapping.get(target.name.casefold())
+        if match is None:
+            target_stem_matches = remote_by_stem.get(target.stem.casefold(), [])
+            if len(target_stem_matches) == 1:
+                match = target_stem_matches[0]
         if match is None and isinstance(asset.get("index"), int) and numeric:
             index = asset["index"]
             if 1 <= index <= len(numeric):
                 match = numeric[index - 1]
         if match is None:
+            mapping_candidates = [
+                {"target": key, "source": value}
+                for key, value in mapped_sources.items()
+                if PurePosixPath(key).stem.casefold() == target.stem.casefold()
+            ]
+            drive_candidates = [
+                relative.as_posix()
+                for _, relative in remote_images
+                if relative.stem.casefold() == target.stem.casefold()
+                or (source and relative.stem.casefold() == PurePosixPath(source).stem.casefold())
+            ]
             raise ValueError(
-                f"Cannot map Drive image to manifest asset {asset.get('id', target.name)}; "
-                "add source_filename/drive_filename or an explicit numeric index")
+                f"Cannot map Drive image to manifest asset {asset.get('id', target.name)}: "
+                f"target={target.as_posix()!r}, declared_source={source!r}, "
+                f"matching_repository_mappings={mapping_candidates}, "
+                f"matching_drive_candidates={drive_candidates[:20]}, "
+                f"drive_image_sample={[relative.name for _, relative in remote_images[:12]]}. "
+                "Correct the manifest source_filename or transfer_mapping.json; "
+                "no image was downloaded.")
         file_id, relative = match
         if file_id in used:
             raise ValueError(f"Drive image {relative} is mapped more than once")
