@@ -608,7 +608,10 @@ def validate_scene_document_pair(manifest_path: Path, summary_path: Path, scene_
     # mapping validation path, while enforcing parity on native scene manifests.
     if "scene" not in data and "assets" not in data:
         return 0
-    if data.get("scene") != scene_id:
+    # Match the importer contract: canonical scene_id takes precedence over the
+    # optional legacy scene slug, which may intentionally differ during migration.
+    declared_scene = data.get("scene_id") or data.get("scene")
+    if declared_scene != scene_id:
         raise ValueError(f"{scene_id} manifest has missing or mismatched scene identifier")
     assets = data.get("assets")
     if not isinstance(assets, list) or not assets:
