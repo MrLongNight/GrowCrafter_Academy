@@ -5,9 +5,10 @@ import 'package:growcrafter_academy/core/state/json_value.dart';
 /// Product-specific fields remain in [ProductCatalogProduct.rawData] so later
 /// domain adapters can map them without discarding simulation or genetics data.
 final class ProductCatalog {
+  /// Restores and validates one external shop catalogue.
   factory ProductCatalog.fromJson(Map<String, Object?> json) {
     final schemaVersion = _requiredString(json, 'schema_version');
-    if (!RegExp(r'^\\d+\\.\\d+\\.\\d+$').hasMatch(schemaVersion)) {
+    if (!RegExp(r'^\d+\.\d+\.\d+$').hasMatch(schemaVersion)) {
       throw const FormatException('Invalid product-catalog schema version.');
     }
     final shopId = _requiredString(json, 'shop_id');
@@ -20,7 +21,9 @@ final class ProductCatalog {
     final rawBrands = json['brands'];
     final rawBreeders = json['breeders'];
     if (rawBrands == null && rawBreeders == null) {
-      throw const FormatException('Product catalogue requires brands or breeders.');
+      throw const FormatException(
+        'Product catalogue requires brands or breeders.',
+      );
     }
     final brands = _readEntities(rawBrands, 'brands', 'brand_id');
     final breeders = _readEntities(rawBreeders, 'breeders', 'breeder_id');
@@ -33,12 +36,15 @@ final class ProductCatalog {
         productJson['unlock_any_of'],
         'product unlock_any_of',
       );
-      if (!productIds.add(id) || unlockAnyOf.isEmpty) {
+      if (!productIds.add(id) ||
+          unlockAnyOf.isEmpty ||
+          unlockAnyOf.any((unitId) => unitId.trim().isEmpty)) {
         throw FormatException('Invalid or duplicate catalogue product: $id.');
       }
       final brandId = productJson['brand_id'];
       final breederId = productJson['breeder_id'];
-      if (brandId != null && (brandId is! String || !brands.containsKey(brandId))) {
+      if (brandId != null &&
+          (brandId is! String || !brands.containsKey(brandId))) {
         throw FormatException('Product $id references an unknown brand.');
       }
       if (breederId != null &&
@@ -78,14 +84,27 @@ final class ProductCatalog {
        products = List.unmodifiable(products),
        _rawJson = freezeJsonObject(rawJson);
 
+  /// Source schema version.
   final String schemaVersion;
+
+  /// Stable shop identifier (for example, S01_growshop).
   final String shopId;
+
+  /// Display name supplied by the source asset.
   final String shopName;
+
+  /// Brand metadata for a Growshop catalogue.
   final List<Map<String, Object?>> brands;
+
+  /// Breeder metadata for a Seedshop catalogue.
   final List<Map<String, Object?>> breeders;
+
+  /// Products in source order.
   final List<ProductCatalogProduct> products;
+
   final Map<String, Object?> _rawJson;
 
+  /// Finds a product by its stable identifier.
   ProductCatalogProduct? productById(String id) {
     for (final product in products) {
       if (product.id == id) return product;
@@ -102,7 +121,8 @@ final class ProductCatalog {
       );
       if (unknown.isNotEmpty) {
         errors.add(
-          'Product ${product.id} references unknown unlock units: ${unknown.join(', ')}.',
+          'Product ${product.id} references unknown unlock units: '
+          '${unknown.join(', ')}.',
         );
       }
     }
@@ -113,15 +133,25 @@ final class ProductCatalog {
   Map<String, Object?> toJson() => copyJsonObject(_rawJson);
 }
 
+/// One product entry with typed unlock references and lossless raw data.
 final class ProductCatalogProduct {
-  ProductCatalogProduct._(this.id, List<String> unlockAnyOf, Map<String, Object?> raw)
-    : unlockAnyOf = List.unmodifiable(unlockAnyOf),
+  ProductCatalogProduct._(
+    this.id,
+    List<String> unlockAnyOf,
+    Map<String, Object?> raw,
+  ) : unlockAnyOf = List.unmodifiable(unlockAnyOf),
       rawData = freezeJsonObject(raw);
 
+  /// Stable product identifier.
   final String id;
+
+  /// Unit IDs; a product is eligible when any one of these is completed.
   final List<String> unlockAnyOf;
+
+  /// Complete immutable product record, including domain-specific fields.
   final Map<String, Object?> rawData;
 
+  /// Product kind in Seedshop catalogues, such as seeds or clone.
   String? get unitType => rawData['unit_type'] is String
       ? rawData['unit_type']! as String
       : null;
