@@ -175,4 +175,50 @@ void main() {
     examsEnabled.dispose();
     timeFactor.dispose();
   });
+  testWidgets('settings remain reachable with 1.3x text scaling', (
+    tester,
+  ) async {
+    final locale = ValueNotifier<Locale?>(const Locale('de'));
+    final examsEnabled = ValueNotifier(true);
+    final timeFactor = ValueNotifier(SpeedFactor.x1);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('de'),
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          ...GlobalMaterialLocalizations.delegates,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context).copyWith(
+            textScaler: TextScaler.linear(1.3),
+          ),
+          child: child!,
+        ),
+        home: SettingsScreen(
+          selectedLocale: locale,
+          onLocaleChanged: (_) {},
+          examsEnabled: examsEnabled,
+          onExamsEnabledChanged: (_) {},
+          timeFactor: timeFactor,
+          onTimeFactorChanged: (_) {},
+          onDeleteSave: () async {},
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Einstellungen'), findsOneWidget);
+    final deleteAction = find.byKey(const Key('settings-delete-save'));
+    await tester.ensureVisible(deleteAction);
+    await tester.pumpAndSettle();
+    expect(deleteAction, findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    locale.dispose();
+    examsEnabled.dispose();
+    timeFactor.dispose();
+  });
+
 }
