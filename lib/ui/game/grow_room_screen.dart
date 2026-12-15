@@ -562,6 +562,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
 
   Widget _plantMetric(String label, double value, {required IconData icon}) =>
       Semantics(
+        container: true,
         label: '$label: ${value.round()} %',
         child: ExcludeSemantics(
           child: Padding(
