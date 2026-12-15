@@ -1,6 +1,3 @@
-import 'package:flutter/foundation.dart'
-    show debugDefaultTargetPlatformOverride, TargetPlatform;
-import 'package:flutter/services.dart' show MethodCall, SystemChannels;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
@@ -21,6 +18,7 @@ void main() {
     String? jobId,
     JobDef? currentJob,
     DateTime? nowUtc,
+    VoidCallback? onHapticFeedback,
   }) async {
     final currentTime = nowUtc ?? DateTime.utc(2026, 12, 15, 10);
     final initial = GameState.initial(
@@ -101,7 +99,10 @@ void main() {
           ],
           supportedLocales: AppLocalizations.supportedLocales,
           locale: Locale('de'),
-          home: GrowRoomScreen(currentJob: currentJob),
+          home: GrowRoomScreen(
+            currentJob: currentJob,
+            onHapticFeedback: onHapticFeedback,
+          ),
         ),
       ),
     );
@@ -134,23 +135,11 @@ void main() {
   testWidgets('shows plant metrics and waters through PlayerActions', (
     tester,
   ) async {
-    debugDefaultTargetPlatformOverride = TargetPlatform.android;
-    final platformCalls = <MethodCall>[];
-    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
-      SystemChannels.platform,
-      (call) async {
-        platformCalls.add(call);
-        return null;
-      },
+    var hapticCalls = 0;
+    final container = await pumpGrowRoom(
+      tester,
+      onHapticFeedback: () => hapticCalls++,
     );
-    addTearDown(() {
-      debugDefaultTargetPlatformOverride = null;
-      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
-        SystemChannels.platform,
-        null,
-      );
-    });
-    final container = await pumpGrowRoom(tester);
 
     expect(find.text('Pflanzen & Pflanzplätze'), findsOneWidget);
     expect(find.text('Hängende Blätter'), findsOneWidget);
@@ -165,14 +154,7 @@ void main() {
       container.read(gameSessionProvider)!.plants.single.moisture,
       greaterThan(10),
     );
-    expect(
-      platformCalls.any(
-        (call) =>
-            call.method == 'HapticFeedback.vibrate' &&
-            call.arguments == 'lightImpact',
-      ),
-      isTrue,
-    );
+    expect(hapticCalls, 1);
     expect(tester.takeException(), isNull);
   });
 
