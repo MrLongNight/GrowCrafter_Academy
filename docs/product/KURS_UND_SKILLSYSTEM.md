@@ -3,7 +3,7 @@
 - **Schema-Version:** `1.1.0`
 - **Rechtsstand (KCanG):** `2026-12-09`
 - **Spielwährung:** `Coins` (1 € = 1 Coin · Startkapital: 500 Coins)
-- **Verknüpfte Kataloge:** `S01_growshop` (`data/growshop_catalog.json`) & `S02_seedshop` (`data/seedshop_catalog.json`)
+- **Verknüpfte Kataloge:** `S01_growshop` (`assets/data/growshop_catalog.json`) & `S02_seedshop` (`assets/data/seedshop_catalog.json`)
 
 ## 1. Kernprinzip des Skillsystems
 
@@ -44,20 +44,21 @@ Das Fortschrittssystem trennt gezielt zwischen **Fachwissen** (Freischaltung im 
 | 25 | **Phytochemie-Meister** | 14500 | −11 % | −30 % | 97 % | 4 Slots |
 | 30 | **GrowCrafter-Koryphäe** | 21000 | −12 % | −35 % | 100 % | 4 Slots |
 
-## 4. Spielszenen-Referenz (`S01_`–`S10_`)
+## 4. Spielszenen-Referenz (kanonische Szenen-IDs)
 
 | Szenen-ID | Bezeichnung |
 | :--- | :--- |
 | `S01_growshop` | Growshop (Innenraum) |
-| `S02_seedshop` | Seedshop / Mutterpflanzen-Growraum (Keller Growshop) |
+| `S02_seedshop` | Seedshop / Mutterpflanzen-Growraum |
 | `S03_wohnzimmer` | Wohnzimmer |
-| `S04_schlafzimmer_growzelt` | Schlafzimmer & Growzelt |
-| `S05_stadtstrasse_01` | Wohnstraße (Heimat-Kiez) |
-| `S06_stadtstrasse_02` | Einkaufsstraße (Growshop-Meile) |
-| `S07_balkon` | Balkon (2. OG) |
-| `S08_stadtpark` | Stadtpark |
-| `S09_job_lager` | Nebenjob – Warenlager / Logistik |
-| `S10_entsorgung` | Entsorgungs-Station (Innenhof) |
+| `S04_schlafzimmer` | Schlafzimmer |
+| `S05_schlafzimmer_growzelt` | Growzelt-Innenansicht |
+| `S06_stadtstrasse_01` | Wohnstraße (Heimat-Kiez) |
+| `S07_stadtstrasse_02` | Einkaufsstraße (Growshop-Meile) |
+| `S08_balkon` | Balkon (2. OG) |
+| `S09_stadtpark` | Stadtpark |
+| `S10_job_lager` | Nebenjob – Warenlager / Logistik |
+| `S11_entsorgung` | Entsorgungs-Station (Innenhof) |
 
 ## 5. Die 9 Haupt-Tracks (27 Kurse · 157 Lerneinheiten)
 

@@ -9,7 +9,7 @@
   ],
   "currency": {
     "name": "Coins",
-    "eur_conversion_rate": 1.0
+    "eur_conversion_rate": 1
   },
   "brands": [
     {
@@ -288,7 +288,7 @@
         "kcang_outdoor_lock": true,
         "wind_reduction_pct": 45,
         "rain_protection": true,
-        "temp_buffer_c": 2.0
+        "temp_buffer_c": 2
       },
       "tradeoff_summary": "Abschließbare Folien-Haube mit Reißverschluss-Schloss und Regenschutz."
     },
@@ -382,7 +382,7 @@
         "area_m2": 0.81,
         "height_cm": 180,
         "reflectivity": 0.94,
-        "light_leak_risk": 0.0,
+        "light_leak_risk": 0,
         "max_pots": 3
       },
       "tradeoff_summary": "Bequem Platz für 3 große Töpfe und verstärkte Ecken für stabilen Unterdruck."
@@ -403,10 +403,10 @@
       "consumable": false,
       "durability_grows": 12,
       "sim_stats": {
-        "area_m2": 1.0,
+        "area_m2": 1,
         "height_cm": 200,
         "reflectivity": 0.96,
-        "light_leak_risk": 0.0,
+        "light_leak_risk": 0,
         "max_pots": 3
       },
       "tradeoff_summary": "1680D-Gewebe, doppelte Lichtfallen, 22-mm-Gestänge für schwere LEDs/AKF."
@@ -427,7 +427,7 @@
       "consumable": false,
       "durability_grows": 16,
       "sim_stats": {
-        "area_m2": 1.0,
+        "area_m2": 1,
         "height_cm": 200,
         "reflectivity": 0.96,
         "thermal_loss_reduction_pct": 10,
@@ -502,7 +502,7 @@
       "consumable": false,
       "durability_grows": 30,
       "sim_stats": {
-        "area_m2": 1.0,
+        "area_m2": 1,
         "height_cm": 210,
         "reflectivity": 0.98,
         "co2_sealed_ready": true,
@@ -579,7 +579,7 @@
         "rain_protection": true,
         "botrytis_risk_reduction_pct": 55,
         "light_transmission": 0.85,
-        "temp_buffer_c": 3.0
+        "temp_buffer_c": 3
       },
       "tradeoff_summary": "Schlagfeste Doppelstegplatten + abschließbare Tür für Balkon/Terrasse."
     },
@@ -699,7 +699,7 @@
           70,
           100
         ],
-        "heat_factor": 1.0
+        "heat_factor": 1
       },
       "tradeoff_summary": "3 Leistungsstufen für Sämling, Vegetation und Blüte; solide Effizienz."
     },
@@ -1182,7 +1182,7 @@
         "airflow_m3h": 720,
         "noise_db": 21,
         "canopy_wind_ms": 0.4,
-        "windburn_risk": 0.0,
+        "windburn_risk": 0,
         "auto_vpd_control": true
       },
       "tradeoff_summary": "Optimale 0,3-0,5 m/s Grenzschicht-Umluft im gesamten Bestand ohne Windbrand."
@@ -1412,7 +1412,7 @@
       "consumable": false,
       "durability_grows": 5,
       "sim_stats": {
-        "frost_protection_c": -3.0,
+        "frost_protection_c": -3,
         "wind_break_protection": true
       },
       "tradeoff_summary": "Schützt vorgezogene Pflanzen im Mai vor Bodenfrost und sommerlichen Böen."
@@ -1688,7 +1688,7 @@
       "sim_stats": {
         "cec_boost": 35,
         "nutrient_retention_bonus": 0.25,
-        "p_overaccumulation_risk": 0.0
+        "p_overaccumulation_risk": 0
       },
       "tradeoff_summary": "Vorbeladene Biochar ohne Nährstoffraub + Einzelmineralien für SLAN-Rezyklierung."
     },
@@ -1709,7 +1709,7 @@
       "durability_grows": 15,
       "sim_stats": {
         "dissolved_oxygen_mg_l": 8.5,
-        "anaerobic_risk": 0.0
+        "anaerobic_risk": 0
       },
       "tradeoff_summary": "Hält aerobe Sauerstoff-Sättigung beim Brauen von Bodenextrakten sicher stabil."
     },
@@ -2176,7 +2176,7 @@
       "durability_grows": 12,
       "sim_stats": {
         "system_type": "dwc",
-        "do_mg_l": 8.0,
+        "do_mg_l": 8,
         "noise_db": 31,
         "temp_insulation": true,
         "max_pots": 3
@@ -2272,7 +2272,7 @@
       "durability_grows": 20,
       "sim_stats": {
         "do_mg_l": 14.5,
-        "hypoxia_risk": 0.0
+        "hypoxia_risk": 0
       },
       "tradeoff_summary": "Sauerstoff-Übersättigung (Oxy-Fertigation) verhindert Wurzelhypoxie zuverlässig."
     },
@@ -2525,7 +2525,7 @@
       "sim_stats": {
         "type": "hydro_chelated",
         "fe_dtpa_stable_ph_max": 6.5,
-        "precipitate_risk": 0.0
+        "precipitate_risk": 0
       },
       "tradeoff_summary": "Verhindert Eisen- und Mangan-Ausfällung in reiner Wasserkultur und Rezirkulation."
     },
@@ -2710,8 +2710,8 @@
       "consumable": false,
       "durability_grows": 6,
       "sim_stats": {
-        "temp_error_c": 2.0,
-        "rh_error_pct": 6.0,
+        "temp_error_c": 2,
+        "rh_error_pct": 6,
         "minmax_memory": false
       },
       "tradeoff_summary": "Günstig, aber ungenau (±6 % rH) und zeigt keine Nacht-Spitzenwerte an."
@@ -2734,7 +2734,7 @@
       "durability_grows": 12,
       "sim_stats": {
         "temp_error_c": 0.8,
-        "rh_error_pct": 3.0,
+        "rh_error_pct": 3,
         "minmax_memory": true,
         "ph_strips": true
       },
@@ -2757,7 +2757,7 @@
       "durability_grows": 15,
       "sim_stats": {
         "temp_error_c": 0.4,
-        "rh_error_pct": 2.0,
+        "rh_error_pct": 2,
         "minmax_memory": true,
         "zones": 2
       },
@@ -2984,8 +2984,8 @@
       "durability_grows": 6,
       "sim_stats": {
         "trichome_accuracy": 0.7,
-        "trim_speed": 1.0,
-        "drying_mold_risk": 1.0
+        "trim_speed": 1,
+        "drying_mold_risk": 1
       },
       "tradeoff_summary": "Enthält alles für die erste einfache Ernte und Dunkeltrocknung im Zelt."
     },
@@ -3124,7 +3124,7 @@
       "durability_grows": 25,
       "sim_stats": {
         "unlocks_aw_reading": true,
-        "mold_risk_in_storage": 0.0,
+        "mold_risk_in_storage": 0,
         "tym_hygiene_pass": true
       },
       "tradeoff_summary": "Präzise Endpunkt-Bestimmung nach ASTM D8197 — eliminiert Lagerschimmel komplett."
@@ -3260,7 +3260,7 @@
       "consumable": false,
       "durability_grows": 12,
       "sim_stats": {
-        "heating_delta_c": 4.0,
+        "heating_delta_c": 4,
         "humidify_rh_boost": 20,
         "watts": 75
       },
@@ -3305,8 +3305,8 @@
       "consumable": false,
       "durability_grows": 30,
       "sim_stats": {
-        "cooling_delta_c": -8.0,
-        "heating_delta_c": 8.0,
+        "cooling_delta_c": -8,
+        "heating_delta_c": 8,
         "dehumidify_l_day": 18,
         "lights_off_dewpoint_guard": true,
         "watts": 480
@@ -3377,7 +3377,7 @@
       "durability_grows": 25,
       "sim_stats": {
         "auto_ph_ec_dosing": true,
-        "water_chiller_target_c": 19.0,
+        "water_chiller_target_c": 19,
         "vacation_days": 21
       },
       "tradeoff_summary": "Vollautomatische Nährlösungs-Regelung plus aktive Tankkühlung für DWC/HPA."
@@ -3443,7 +3443,7 @@
       "sim_stats": {
         "auto_dry_cure_aw": 0.61,
         "terpene_retention_pct": 93,
-        "mold_risk": 0.0,
+        "mold_risk": 0,
         "manual_burping": false
       },
       "tradeoff_summary": "Trocknet und reift die komplette 50-g-Ernte vollautomatisch ohne Handarbeit."
@@ -3466,7 +3466,7 @@
       "sim_stats": {
         "auto_dry_cure_aw": 0.6,
         "terpene_retention_pct": 98,
-        "mold_risk": 0.0,
+        "mold_risk": 0,
         "map_nitrogen_seal": true,
         "manual_burping": false
       },

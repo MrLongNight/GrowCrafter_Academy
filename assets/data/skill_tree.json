@@ -4,12 +4,12 @@
   "legal_baseline_date": "2026-12-09",
   "currency": {
     "name": "Coins",
-    "eur_conversion_rate": 1.0,
+    "eur_conversion_rate": 1,
     "starting_balance": 500
   },
   "linked_catalogs": {
-    "S01_growshop": "data/growshop_catalog.json",
-    "S02_seedshop": "data/seedshop_catalog.json"
+    "S01_growshop": "assets/data/growshop_catalog.json",
+    "S02_seedshop": "assets/data/seedshop_catalog.json"
   },
   "scenes_reference": [
     {
@@ -18,38 +18,42 @@
     },
     {
       "scene_id": "S02_seedshop",
-      "name": "Seedshop / Mutterpflanzen-Growraum (Keller Growshop)"
+      "name": "Seedshop / Mutterpflanzen-Growraum"
     },
     {
       "scene_id": "S03_wohnzimmer",
       "name": "Wohnzimmer"
     },
     {
-      "scene_id": "S04_schlafzimmer_growzelt",
-      "name": "Schlafzimmer & Growzelt"
+      "scene_id": "S04_schlafzimmer",
+      "name": "Schlafzimmer"
     },
     {
-      "scene_id": "S05_stadtstrasse_01",
+      "scene_id": "S05_schlafzimmer_growzelt",
+      "name": "Growzelt-Innenansicht"
+    },
+    {
+      "scene_id": "S06_stadtstrasse_01",
       "name": "Wohnstraße (Heimat-Kiez)"
     },
     {
-      "scene_id": "S06_stadtstrasse_02",
+      "scene_id": "S07_stadtstrasse_02",
       "name": "Einkaufsstraße (Growshop-Meile)"
     },
     {
-      "scene_id": "S07_balkon",
+      "scene_id": "S08_balkon",
       "name": "Balkon (2. OG)"
     },
     {
-      "scene_id": "S08_stadtpark",
+      "scene_id": "S09_stadtpark",
       "name": "Stadtpark"
     },
     {
-      "scene_id": "S09_job_lager",
+      "scene_id": "S10_job_lager",
       "name": "Nebenjob – Warenlager / Logistik"
     },
     {
-      "scene_id": "S10_entsorgung",
+      "scene_id": "S11_entsorgung",
       "name": "Entsorgungs-Station (Innenhof)"
     }
   ],
@@ -157,7 +161,7 @@
       "xp_required": 21000,
       "shop_discount_percent": 12,
       "wear_reduction_percent": 35,
-      "visual_diag_accuracy": 1.0,
+      "visual_diag_accuracy": 1,
       "weekly_deals_slots": 4
     }
   ],
