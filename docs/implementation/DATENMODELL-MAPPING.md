@@ -2,7 +2,7 @@
 
 **Stand:** 15.12.2026  
 **Branch:** `main`  
-**Status:** Bestandsaufnahme und Read-only Adapter abgeschlossen; Parser-/Round-trip-/Referenztests im Quality-Check erfolgreich. Runtime-Migration bleibt bis zu den Architekturentscheidungen gesperrt.
+**Status:** Bestandsaufnahme und Read-only Adapter abgeschlossen; Parser-/Round-trip-/Referenztests einschließlich Fehlerfällen sind durch Flutter-Test- und Core-Coverage-Gates validiert. Unterstützt werden die Katalogversionen `1.0.0` und `1.1.0`; unbekannte Versionen werden abgelehnt. Runtime-Migration bleibt bis zu den Architekturentscheidungen gesperrt.
 
 ## 1. Bestand der bestehenden Laufzeit
 

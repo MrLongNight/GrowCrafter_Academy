@@ -39,9 +39,9 @@
 - [ ] KCanG-Pflanzenzählung und Rechtsverweise vor Implementierung fachlich/rechtlich prüfen; dokumentierter Datenstand ist kein Rechtsgutachten.
 
 ### DMI-05 – Qualitätssicherung
-- [ ] JSON-Schema-Validierung und Referenzintegritäts-Tests als CI-Schritt ergänzen.
-- [x] Parser-Tests für reale Katalogdaten, verlustfreien Round-trip, doppelte Track-/Stage-/Unit-/Produkt-IDs, fehlende Unit-/Produkt-IDs, leere Unlock-Listen, fehlende Marken, unbekannte Breeder-/Unlock-Referenzen, `unlock_any_of`-OR-Semantik und nicht unterstützte Katalogversionen vorhanden; CI-validiert.
-- [ ] Verbleibende Fehlerfälle (u. a. ungültige Typen, doppelte/ungültige Seminar-Metadaten, unbekannte Marken und fehlende Breeder) ergänzen.
+- [x] Parserbasierte Schema-Validierung und Referenzintegritäts-Tests laufen als Quality-CI-Schritt; unterstützte Katalogversionen `1.0.0`/`1.1.0` werden explizit geprüft.
+- [x] Parser-Tests für reale Katalogdaten, verlustfreien Round-trip, doppelte Track-/Stage-/Unit-/Produkt-IDs, fehlende Unit-/Produkt-IDs, leere Unlock-Listen, ungültige Entity-Arrays, doppelte Marken/Seminare, fehlende Marken/Breeder, unbekannte Marken/Breeder/Unlock-Referenzen, ungültige Seminar-Metadaten, `unlock_any_of`-OR-Semantik und nicht unterstützte Katalogversionen vorhanden; Flutter-Test- und Coverage-Gates erfolgreich.
+- [ ] Verbleibende Fehlerfälle wie fehlende Seminar-ID, leere Marken- und Breeder-Sammlungen sowie inkonsistente Datenumfang-Angaben ergänzen.
 - [ ] Datenumfang und Abdeckung automatisiert gegen README-Angaben prüfen.
 - [ ] Erst nach erfolgreichem Mapping die Runtime-Lader umstellen und die alten MVP-Daten in einem separaten, getesteten Schritt ablösen.
 
