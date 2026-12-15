@@ -38,7 +38,7 @@ class SceneDocumentImportTests(unittest.TestCase):
             self.assertEqual(index["assets"][0]["row_scale_factors"], {"row_1": 1.0, "row_2": 0.5})
             self.assertEqual(index["assets"][0]["custom_animation"], {"fps": 4, "loop": "ping_pong"})
 
-    def test_normalizes_explicit_legacy_scene_slug_to_canonical_scene_id(self):
+    def test_imports_canonical_scene_id_without_legacy_scene_field(self):
         with tempfile.TemporaryDirectory() as temp:
             base = Path(temp)
             source = base / "transfer"
@@ -46,11 +46,10 @@ class SceneDocumentImportTests(unittest.TestCase):
             root = base / "game_assets"
             manifest = {
                 "scene_id": "S01_growshop",
-                "scene": "growshop",
                 "batch_name": "growshop-corrections",
                 "assets": [{
                     "id": "shopkeeper_idle",
-                    "repo_path": "game_assets/scenes/growshop/l2_dynamic/shopkeeper__loop4x1__l_NEW.png",
+                    "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper__loop4x1__l_NEW.png",
                     "layer": "l2_dynamic",
                     "mode": "loop4x1",
                     "size_class": "l",
@@ -68,7 +67,7 @@ class SceneDocumentImportTests(unittest.TestCase):
             )
             guide = (
                 "# S01_growshop\n\n"
-                "Assets are stored in game_assets/scenes/growshop/."
+                "Assets are stored in game_assets/scenes/S01_growshop/."
             )
             (source / "S01_growshop_summary.md").write_text(guide, encoding="utf-8")
 
@@ -88,13 +87,12 @@ class SceneDocumentImportTests(unittest.TestCase):
                 "game_assets/scenes/S01_growshop/l2_dynamic/"
                 "shopkeeper__loop4x1__l_NEW.png"
             )
-            self.assertEqual(imported_manifest["scene"], "S01_growshop")
+            self.assertEqual(imported_manifest["scene_id"], "S01_growshop")
+            self.assertNotIn("scene", imported_manifest)
             self.assertEqual(imported_manifest["assets"][0]["repo_path"], canonical_target)
             self.assertIn("game_assets/scenes/S01_growshop/", imported_guide)
             self.assertNotIn("game_assets/scenes/growshop/", imported_guide)
             self.assertEqual(index["assets"][0]["target_path"], canonical_target)
-            self.assertTrue(any("normalized legacy scene path prefix" in item
-                                for item in result["warnings"]))
 
     def test_infers_loop_layouts_from_explicit_manifest_row_descriptions(self):
         with tempfile.TemporaryDirectory() as temp:
