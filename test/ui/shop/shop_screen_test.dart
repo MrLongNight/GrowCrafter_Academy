@@ -10,10 +10,13 @@ import 'package:growcrafter_academy/ui/theme/academy_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
-  Future<void> pumpShop(WidgetTester tester) async {
-    // Resolve the asynchronous asset reads before entering the widget's fake clock.
+  setUpAll(() async {
+    TestWidgetsFlutterBinding.ensureInitialized();
     await rootBundle.loadString('assets/data/catalog.json');
     await rootBundle.loadString('assets/data/course_unlock_map.json');
+  });
+
+  Future<void> pumpShop(WidgetTester tester) async {
     final initialState = GameState.initial(
       nowUtc: DateTime.utc(2026, 1),
       rng: SeededRng(1),
