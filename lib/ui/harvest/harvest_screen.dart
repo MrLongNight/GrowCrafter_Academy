@@ -788,52 +788,49 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
     );
   }
 
-  Future<void> _showLegalInfo(AppLocalizations localizations) =>
-      showDialog<void>(
-        context: context,
-        builder: (dialogContext) => AlertDialog(
-          title: Text(localizations.harvest_screen_legal_info_title),
-          content: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  localizations.harvest_screen_legal_public_limit(
-                    maximumPublicPossessionGrams.toStringAsFixed(0),
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  localizations.harvest_screen_legal_residence_limit(
-                    maximumResidencePossessionGrams.toStringAsFixed(0),
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  localizations.harvest_screen_legal_criminal_threshold(
-                    criminalResidencePossessionThresholdGrams.toStringAsFixed(0),
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Text(localizations.harvest_screen_legal_disposal),
-                const SizedBox(height: 8),
-                Text(
-                  localizations.harvest_screen_legal_disclaimer(
-                    legalStatusDate,
-                  ),
-                ),
-              ],
+  Future<void> _showLegalInfo(
+    AppLocalizations localizations,
+  ) => showDialog<void>(
+    context: context,
+    builder: (dialogContext) => AlertDialog(
+      title: Text(localizations.harvest_screen_legal_info_title),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              localizations.harvest_screen_legal_public_limit(
+                maximumPublicPossessionGrams.toStringAsFixed(0),
+              ),
             ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(dialogContext).pop(),
-              child: Text(localizations.menu_confirm),
+            const SizedBox(height: 8),
+            Text(
+              localizations.harvest_screen_legal_residence_limit(
+                maximumResidencePossessionGrams.toStringAsFixed(0),
+              ),
             ),
+            const SizedBox(height: 8),
+            Text(
+              localizations.harvest_screen_legal_criminal_threshold(
+                criminalResidencePossessionThresholdGrams.toStringAsFixed(0),
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(localizations.harvest_screen_legal_disposal),
+            const SizedBox(height: 8),
+            Text(localizations.harvest_screen_legal_disclaimer(legalStatusDate)),
           ],
         ),
-      );
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(dialogContext).pop(),
+          child: Text(localizations.menu_confirm),
+        ),
+      ],
+    ),
+  );
 
   Widget _buildStorageCard(
     List<StoredHarvest> harvests,
