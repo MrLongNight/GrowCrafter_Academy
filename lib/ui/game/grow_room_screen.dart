@@ -3,6 +3,7 @@ import 'package:flame/game.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
 import 'package:growcrafter_academy/core/journal/grow_journal.dart';
+import 'package:growcrafter_academy/core/jobs/job_def.dart';
 import 'package:growcrafter_academy/core/sim/actions/action_context.dart';
 import 'package:growcrafter_academy/core/sim/actions/action_result.dart';
 import 'package:growcrafter_academy/core/sim/actions/action_support.dart';
@@ -18,7 +19,10 @@ import 'package:material_ui/material_ui.dart';
 /// Landscape grow-room scene with live plant status and validated player actions.
 class GrowRoomScreen extends ConsumerStatefulWidget {
   /// Creates the grow-room screen.
-  const GrowRoomScreen({super.key});
+  const GrowRoomScreen({this.currentJob, super.key});
+
+  /// Current job definition used to validate real-world shift availability.
+  final JobDef? currentJob;
 
   @override
   ConsumerState<GrowRoomScreen> createState() => _GrowRoomScreenState();
@@ -103,8 +107,9 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                           : ListView(
                               padding: const EdgeInsets.all(16),
                               children: [
-                                if (game.player.jobId != null)
-                                  _workScheduleNotice(),
+                                if (game.player.jobId != null &&
+                                    !_isAtHome(game))
+                                  _workScheduleNotice(game),
                                 _buildClimateCard(game, climate),
                                 const SizedBox(height: 12),
                                 _buildPlantsSection(game, climate),
@@ -125,28 +130,45 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
     );
   }
 
-  Widget _workScheduleNotice() => Card(
-    color: const Color(0xFF594126),
-    child: ListTile(
-      leading: const Icon(Icons.schedule, color: Colors.white),
-      title: Text(
-        _t(
-          context,
-          'Arbeitszeit-Prüfung derzeit nicht verfügbar',
-          'Work schedule is currently unavailable',
+  Widget _workScheduleNotice(GameState game) {
+    final hasDefinition =
+        widget.currentJob != null &&
+        widget.currentJob!.id == game.player.jobId;
+    return Card(
+      color: const Color(0xFF594126),
+      child: ListTile(
+        leading: const Icon(Icons.schedule, color: Colors.white),
+        title: Text(
+          hasDefinition
+              ? _t(
+                  context,
+                  'Während deiner Arbeitsschicht gesperrt',
+                  'Locked during your work shift',
+                )
+              : _t(
+                  context,
+                  'Arbeitszeit-Prüfung derzeit nicht verfügbar',
+                  'Work schedule is currently unavailable',
+                ),
+          style: const TextStyle(color: Colors.white),
         ),
-        style: const TextStyle(color: Colors.white),
-      ),
-      subtitle: Text(
-        _t(
-          context,
-          'Für deinen ausgewählten Job fehlt noch ein hinterlegter Schichtplan. Aktionen bleiben vorsichtshalber gesperrt.',
-          'Your selected job has no configured shift schedule yet. Actions remain locked for safety.',
+        subtitle: Text(
+          hasDefinition
+              ? _t(
+                  context,
+                  'Pflegeaktionen sind nach Ende der Schicht wieder verfügbar.',
+                  'Care actions become available again when your shift ends.',
+                )
+              : _t(
+                  context,
+                  'Für deinen ausgewählten Job fehlt noch ein hinterlegter Schichtplan. Aktionen bleiben vorsichtshalber gesperrt.',
+                  'Your selected job has no configured shift schedule yet. Actions remain locked for safety.',
+                ),
+          style: const TextStyle(color: Colors.white70),
         ),
-        style: const TextStyle(color: Colors.white70),
       ),
-    ),
-  );
+    );
+  }
 
   Widget _buildClimateCard(GameState game, TentClimate climate) {
     final measured = _readMap(game.room.additionalFields['measuredClimate']);
@@ -843,18 +865,23 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
     child: Text(message, style: const TextStyle(color: Colors.white70)),
   );
 
+  ActionContext _actionContext() => ActionContext(
+    realNowUtc: ref.read(clockProvider).nowUtc(),
+    utcOffset: DateTime.now().timeZoneOffset,
+    currentJob: widget.currentJob,
+  );
+
+  bool _isAtHome(GameState game) => _actionContext().isAtHome(game);
+
   bool _canAct(GameState game, String category) =>
-      game.player.jobId == null && game.unlocks.categories.contains(category);
+      game.unlocks.categories.contains(category) && _isAtHome(game);
 
   void _runAction(
     GameState game,
     ActionResult Function(ActionContext actionContext, String actionId) action,
   ) {
     final now = ref.read(clockProvider).nowUtc();
-    final actionContext = ActionContext(
-      realNowUtc: now,
-      utcOffset: DateTime.now().timeZoneOffset,
-    );
+    final actionContext = _actionContext();
     final actionId =
         'grow-room-' +
         now.microsecondsSinceEpoch.toString() +
