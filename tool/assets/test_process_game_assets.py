@@ -317,6 +317,16 @@ class GameAssetPipelineTests(unittest.TestCase):
         positions = [workflow.index(f"- name: {name}") for name in ordered_steps]
         self.assertEqual(positions, sorted(positions))
 
+    def test_opaque_non_magenta_background_fails_transparent_sprite_qa(self):
+        image = Image.new("RGBA", (32, 24), (35, 145, 55, 255))
+        ImageDraw.Draw(image).rectangle((10, 6, 21, 17), fill=(220, 210, 180, 255))
+
+        self.assertIn(
+            "Hintergrund nicht freigestellt",
+            qa_fail(image, require_transparency=True),
+        )
+        self.assertIsNone(qa_fail(image, require_transparency=False))
+
     def test_auto_key_does_not_remove_uniform_non_magenta_background(self):
         image = Image.new("RGB", (40, 30), (35, 145, 55))
         ImageDraw.Draw(image).rectangle((12, 8, 27, 21), fill=(220, 210, 180))
