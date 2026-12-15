@@ -52,7 +52,7 @@ void main() {
     expect(find.text('Grow-Zelt'), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('shop-category-genetics')));
-    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump(const Duration(seconds: 1));
 
     expect(find.text('Kursteil 1 abschließen'), findsOneWidget);
     expect(find.text('Amber Drift – Samenpackung'), findsOneWidget);
@@ -72,14 +72,19 @@ void main() {
   ) async {
     await pumpShop(tester);
 
-    await tester.tap(find.byKey(const Key('shop-buy-grow_tent')));
+    await tester.tap(find.byKey(const Key('shop-category-climate_tent')));
+    await tester.pump(const Duration(milliseconds: 350));
+    final buyButton = find.byKey(const Key('shop-buy-grow_tent'));
+    await tester.ensureVisible(buyButton);
+    await tester.pump();
+    await tester.tap(buyButton);
     await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('Grow-Zelt für 90 Coins kaufen?'), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('shop-confirm-purchase')));
     await tester.pump(const Duration(milliseconds: 500));
 
-    await tester.tap(find.byKey(const Key('shop-inventory-tab')));
+    await tester.tap(find.text('Inventar'));
     await tester.pump(const Duration(milliseconds: 500));
     expect(find.byKey(const Key('shop-equip-grow_tent')), findsOneWidget);
 
