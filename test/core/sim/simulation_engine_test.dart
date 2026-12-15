@@ -1,5 +1,4 @@
 import 'dart:io';
-// M8.7 integration: included in the unified formatting and quality check.
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/core/journal/grow_journal.dart';
@@ -62,33 +61,6 @@ void main() {
     );
   });
 
-  test('records and persists two environmental journal samples per day', () {
-    final initial = GameState.initial(
-      nowUtc: DateTime.utc(2026, 12, 9),
-      rng: SeededRng(19),
-    );
-
-    final result = const SimulationEngine().advance(
-      initial,
-      const Duration(hours: 13),
-    );
-    final rawJournal = result.state.journal.single! as Map;
-    expect(rawJournal['recordType'], 'growJournal');
-    final journal = GrowJournal.fromJson(Map<String, Object?>.from(rawJournal));
-
-    expect(journal.samples, hasLength(2));
-    expect(
-      journal.samples.last.timeSeconds - journal.samples.first.timeSeconds,
-      greaterThanOrEqualTo(const Duration(hours: 12).inSeconds),
-    );
-    final restored = GameState.fromJson(result.state.toJson());
-    final restoredRecord = restored.journal.single! as Map;
-    expect(
-      GrowJournal.fromJson(Map<String, Object?>.from(restoredRecord)).samples,
-      hasLength(2),
-    );
-  });
-
   test('retains a partial fixed step in the persisted accumulator', () {
     final start = DateTime.utc(2026, 12, 9);
     final initial = GameState.initial(nowUtc: start, rng: SeededRng(7));
@@ -108,6 +80,36 @@ void main() {
     );
   });
 
+
+  test('records and persists two environmental journal samples per day', () {
+    final initial = GameState.initial(
+      nowUtc: DateTime.utc(2026, 12, 9),
+      rng: SeededRng(19),
+    );
+
+    final result = const SimulationEngine().advance(
+      initial,
+      const Duration(hours: 13),
+    );
+    final rawJournal = result.state.journal.single! as Map;
+    expect(rawJournal['recordType'], 'growJournal');
+    final journal = GrowJournal.fromJson(
+      Map<String, Object?>.from(rawJournal),
+    );
+
+    expect(journal.samples, hasLength(2));
+    expect(
+      journal.samples.last.timeSeconds - journal.samples.first.timeSeconds,
+      greaterThanOrEqualTo(const Duration(hours: 12).inSeconds),
+    );
+    final restored = GameState.fromJson(result.state.toJson());
+    final restoredRecord = restored.journal.single! as Map;
+    expect(
+      GrowJournal.fromJson(Map<String, Object?>.from(restoredRecord)).samples,
+      hasLength(2),
+    );
+  });
+
   test('rejects negative elapsed simulation time', () {
     final state = GameState.initial(
       nowUtc: DateTime.utc(2026, 12, 9),
@@ -121,4 +123,3 @@ void main() {
     );
   });
 }
-Formatted 1 file (1 changed) in 0.01 seconds.

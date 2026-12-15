@@ -1,5 +1,4 @@
 // The worker factory remains beside its JSON isolate configuration.
-// M8.7 integration: included in the unified formatting and quality check.
 // ignore_for_file: sort_constructors_first
 
 import 'package:growcrafter_academy/core/events/game_event.dart';

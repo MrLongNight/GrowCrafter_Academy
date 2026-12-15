@@ -1,5 +1,4 @@
 import 'package:growcrafter_academy/core/sim/actions/action_context.dart';
-// M8.7 integration: included in the unified formatting and quality check.
 import 'package:growcrafter_academy/core/sim/actions/action_result.dart';
 import 'package:growcrafter_academy/core/sim/equipment_setup.dart';
 import 'package:growcrafter_academy/core/sim/plant_state.dart';
