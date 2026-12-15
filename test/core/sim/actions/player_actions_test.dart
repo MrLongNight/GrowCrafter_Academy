@@ -25,6 +25,7 @@ void main() {
   GameState createState({
     List<String> categories = const [],
     List<String> equipmentTypes = const [],
+    Map<String, Map<String, Object?>> equipmentAttributes = const {},
     List<PlantState> plants = const [],
     List<Object?> inventory = const [],
     String? jobId,
@@ -36,7 +37,12 @@ void main() {
     final equipment = EquipmentSetup(
       items: {
         for (final type in equipmentTypes)
-          type: EquipmentItemState(id: type, type: type, tier: 'basic'),
+          type: EquipmentItemState(
+            id: type,
+            type: type,
+            tier: 'basic',
+            attributes: equipmentAttributes[type] ?? const {},
+          ),
       },
     );
     return initial.copyWith(
@@ -379,6 +385,73 @@ void main() {
       fan.state.room.equipment.items['exhaust_fan']?.attributes['speed'],
       0.6,
     );
+  });
+
+  test('harvest rejects locked, unequipped, missing and unripe targets', () {
+    final locked = PlayerActions.harvest(
+      state: createState(
+        equipmentTypes: ['shears'],
+        plants: [plant(stage: PlantStage.ripe)],
+      ),
+      context: home,
+      actionId: 'harvest-locked',
+      plantId: 'plant-1',
+    );
+    final noShears = PlayerActions.harvest(
+      state: createState(
+        categories: ['harvest'],
+        plants: [plant(stage: PlantStage.ripe)],
+      ),
+      context: home,
+      actionId: 'harvest-no-shears',
+      plantId: 'plant-1',
+    );
+    final missingPlant = PlayerActions.harvest(
+      state: createState(
+        categories: ['harvest'],
+        equipmentTypes: ['shears'],
+      ),
+      context: home,
+      actionId: 'harvest-missing',
+      plantId: 'missing',
+    );
+    final unripe = PlayerActions.harvest(
+      state: createState(
+        categories: ['harvest'],
+        equipmentTypes: ['shears'],
+        plants: [plant()],
+      ),
+      context: home,
+      actionId: 'harvest-unripe',
+      plantId: 'plant-1',
+    );
+
+    expect(locked.failure, ActionFailure.categoryLocked);
+    expect(noShears.failure, ActionFailure.equipmentMissing);
+    expect(missingPlant.failure, ActionFailure.plantNotFound);
+    expect(unripe.failure, ActionFailure.plantNotReady);
+  });
+
+  test('harvest uses a valid timer schedule to calculate light hours', () {
+    final state = createState(
+      categories: ['harvest'],
+      equipmentTypes: ['shears', 'timer'],
+      equipmentAttributes: {
+        'timer': {'onHour': 18, 'offHour': 6},
+      },
+      plants: [plant(stage: PlantStage.ripe)],
+    );
+
+    final result = PlayerActions.harvest(
+      state: state,
+      context: home,
+      actionId: 'harvest-timed',
+      plantId: 'plant-1',
+    );
+    final record = result.state.harvests.single! as Map<String, Object?>;
+
+    expect(result.succeeded, isTrue);
+    expect(record['dailyLightHours'], 12);
   });
 
   test('harvest and dead-plant removal update state only when allowed', () {
