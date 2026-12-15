@@ -72,13 +72,20 @@ jobs:
         env:
           GOOGLE_DRIVE_API_KEY: ${{ secrets.GOOGLE_DRIVE_API_KEY }}
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          DRY_RUN: ${{ inputs.dry_run }}
         run: |
           set -euo pipefail
-          python tool/assets/sync_scene_direct.py \
-            --folder-id "1LCEfE12TT5wLepw6aqlqmcrJuBkD3yPb" \
-            --root game_assets \
-            --scene-id "$SCENE_ID" \
+          args=(
+            --folder-id "1LCEfE12TT5wLepw6aqlqmcrJuBkD3yPb"
+            --root game_assets
+            --scene-id "$SCENE_ID"
             --report build/scene_direct_sync_report.json
+          )
+          if [[ "$DRY_RUN" == "true" ]]; then
+            args+=(--documents-only)
+            echo "Dry run: validating complete Drive image inventory and mappings without downloading image files."
+          fi
+          python tool/assets/sync_scene_direct.py "${args[@]}"
       - name: Import and compile the already-synced scene documents
         run: |
           set -euo pipefail
