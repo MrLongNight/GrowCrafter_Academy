@@ -758,8 +758,6 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
             if (process.stage == HarvestProcessStage.stored ||
                 process.stage == HarvestProcessStage.completed)
               Text(localizations.harvest_screen_stored_notice),
-            if (process.stage == HarvestProcessStage.completed)
-              Text(localizations.harvest_screen_complete_notice),
             if (entry['report'] is Map)
               _buildReport(
                 HarvestReport.fromJson(_readMap(entry['report'])!),
