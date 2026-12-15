@@ -40,7 +40,7 @@ def _download(session: Any, file_id: str, token: str | None, api_key: str | None
 
 
 def _source_name(asset: dict[str, Any]) -> str | None:
-    for key in ("source_filename", "drive_filename", "source_file", "file_name", "filename"):
+    for key in ("source_filename", "source_file", "file_name", "filename"):
         value = asset.get(key)
         if isinstance(value, str) and value.strip():
             return PurePosixPath(value.replace("\\", "/")).name
