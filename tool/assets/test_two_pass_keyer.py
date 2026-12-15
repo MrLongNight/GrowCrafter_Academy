@@ -1,8 +1,12 @@
+import json
+import tempfile
 import unittest
+from pathlib import Path
 
 import numpy as np
 from PIL import Image
 
+from process_game_assets import process_file
 from two_pass_keyer import PROFILE_CONFIGS, remove_key_two_pass
 
 
@@ -89,6 +93,46 @@ class TwoPassKeyerTests(unittest.TestCase):
                 background="magenta_#FF00FF",
                 keep_magenta_regions=[{"x": 90, "y": 0, "width": 2, "height": 2}],
             )
+
+    def test_new_pipeline_integrates_alpha_diagnostics_into_normal_processing(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary)
+            root = base / "game_assets"
+            folder = root / "scenes" / "S01_growshop" / "l2_dynamic"
+            folder.mkdir(parents=True)
+            source = folder / "test_sprite__trans__raw_NEW.png"
+            self._sample((48, 48)).save(source)
+            index_path = root / "scenes" / "S01_growshop" / "ASSET_IMPORT_INDEX.json"
+            index_path.write_text(json.dumps({
+                "schema_version": 2,
+                "scene": "S01_growshop",
+                "assets": [{
+                    "id": "test_sprite",
+                    "target_path": "game_assets/scenes/S01_growshop/l2_dynamic/test_sprite__trans__raw_NEW.png",
+                    "background": "magenta_#FF00FF",
+                    "key_tolerance": 10,
+                }],
+            }), encoding="utf-8")
+            qa_dir = base / "qa"
+            diagnostics_dir = qa_dir / "key-diagnostics"
+
+            outputs, records, failures = process_file(
+                source,
+                root,
+                qa_dir,
+                keying_pipeline="two-pass",
+                diagnostics_dir=diagnostics_dir,
+            )
+
+            self.assertEqual(len(outputs), 1)
+            self.assertFalse(failures)
+            self.assertEqual(records[0]["keying_pipeline"], "two_pass_v1")
+            self.assertIn(records[0]["key_profile"], PROFILE_CONFIGS)
+            self.assertTrue(Path(records[0]["key_diagnostics_image"]).is_file())
+            self.assertTrue(Path(records[0]["key_diagnostics_metadata"]).is_file())
+            metadata = json.loads(Path(records[0]["key_diagnostics_metadata"]).read_text())
+            self.assertEqual(metadata["pipeline"], "two_pass_v1")
+            self.assertEqual(len(metadata["frames"]), 1)
 
 
 if __name__ == "__main__":
