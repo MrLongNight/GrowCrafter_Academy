@@ -166,4 +166,3 @@ const Map<String, Set<String>> _equipmentTypeAliases = {
   'circulationFan': {'circulationFan', 'circulation_fan'},
   'shears': {'shears', 'pruning_scissors'},
 };
-Formatted 1 file (0 changed) in 0.01 seconds.

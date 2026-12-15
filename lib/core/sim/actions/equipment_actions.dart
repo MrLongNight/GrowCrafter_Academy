@@ -170,4 +170,3 @@ bool _matchesEquipmentType(String actual, String expected) {
   };
   return (aliases[expected] ?? {expected}).contains(actual);
 }
-Formatted 1 file (0 changed) in 0.01 seconds.

@@ -412,4 +412,3 @@ void main() {
     expect(removal.state.plants, isEmpty);
   });
 }
-Formatted 1 file (1 changed) in 0.01 seconds.

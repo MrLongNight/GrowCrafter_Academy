@@ -292,4 +292,3 @@ final class SimulationEngine {
   double _number(Object? value, double fallback) =>
       value is num && value.toDouble().isFinite ? value.toDouble() : fallback;
 }
-Formatted 1 file (1 changed) in 0.01 seconds.
