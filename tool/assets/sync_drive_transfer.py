@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sync the public GrowCrafter Drive transfer folder before any asset processing."""
+"""Sync all or a selected scene subtree from the public GrowCrafter Drive folder."""
 from __future__ import annotations
 import argparse, base64, datetime as dt, hashlib, json, os, re, shutil, subprocess
 from pathlib import Path, PurePosixPath
@@ -7,6 +7,9 @@ from typing import Any
 from PIL import Image, ImageDraw, ImageFont
 
 FOLDER_ID = "1LCEfE12TT5wLepw6aqlqmcrJuBkD3yPb"
+SCENE_FOLDER_IDS = {
+    "S01_growshop": "1UnDVunysY_g8bfwb0vvwvbqPAL8PfQN4",
+}
 ASSET_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".wav", ".mp3", ".ogg", ".m4a", ".flac"}
 LOG_EXTS = {".json", ".md"}
 
@@ -327,10 +330,12 @@ def resolve_transfer_target(mapping: dict[str, str], source: Path) -> str | None
     return mapping.get(source.name)
 
 
-def _iter_drive_files(session: Any, folder_id: str, token: str | None, api_key: str | None = None):
-    """Yield (file_id, nested relative path) for every file in a Drive folder tree."""
+def _iter_drive_files(session: Any, folder_id: str, token: str | None,
+                      api_key: str | None = None, scene_id: str | None = None):
+    """Yield files from a Drive folder tree, optionally limited to one direct child folder."""
     pending = [(folder_id, PurePosixPath())]
     headers = {"Authorization": f"Bearer {token}"} if token else {}
+    selected_folder_found = scene_id is None
     while pending:
         current_id, prefix = pending.pop()
         page_token = None
@@ -369,12 +374,18 @@ def _iter_drive_files(session: Any, folder_id: str, token: str | None, api_key: 
                     raise ValueError(f"unsafe Drive name in folder {current_id}: {name!r}")
                 relative = prefix / name
                 if item.get("mimeType") == "application/vnd.google-apps.folder":
+                    if not prefix.parts and scene_id is not None:
+                        if name != scene_id:
+                            continue
+                        selected_folder_found = True
                     pending.append((file_id, relative))
-                else:
+                elif prefix.parts or scene_id is None:
                     yield file_id, relative
             page_token = listing.get("nextPageToken")
             if not page_token:
                 break
+    if not selected_folder_found:
+        raise FileNotFoundError(f"Drive folder does not contain scene folder {scene_id!r}")
 
 
 def _write_download_file(target: Path, content: bytes) -> bool:
@@ -448,7 +459,8 @@ def _make_unmapped_review(root: Path, qa_dir: Path) -> int:
     return len(image_files)
 
 
-def _drive_api(folder_id: str, dest: Path, api_key: str | None, service_json: str | None) -> int:
+def _drive_api(folder_id: str, dest: Path, api_key: str | None, service_json: str | None,
+               scene_id: str | None = None) -> int:
     import requests
 
     headers = {}
@@ -464,7 +476,7 @@ def _drive_api(folder_id: str, dest: Path, api_key: str | None, service_json: st
 
     session = requests.Session()
     count = 0
-    for file_id, relative in _iter_drive_files(session, folder_id, token, api_key):
+    for file_id, relative in _iter_drive_files(session, folder_id, token, api_key, scene_id):
         target = dest.joinpath(*relative.parts)
         response = session.get(
             f"https://www.googleapis.com/drive/v3/files/{file_id}",
@@ -482,10 +494,38 @@ def _drive_api(folder_id: str, dest: Path, api_key: str | None, service_json: st
     return count
 
 
-def _gdown(folder_id: str, dest: Path) -> int:
+def _gdown(folder_id: str, dest: Path, scene_id: str | None = None) -> int:
     import gdown
+    folder_url = f"https://drive.google.com/drive/folders/{folder_id}"
+    if scene_id is not None:
+        files = gdown.download_folder(
+            url=folder_url,
+            output=str(dest),
+            quiet=False,
+            use_cookies=False,
+            retries=3,
+            skip_download=True,
+        )
+        selected = [
+            file for file in files
+            if PurePosixPath(file.path).parts
+            and PurePosixPath(file.path).parts[0] == scene_id
+        ]
+        if not selected:
+            raise FileNotFoundError(f"Drive folder contains no files in scene folder {scene_id!r}")
+        for file in selected:
+            target = Path(file.local_path)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            gdown.download(
+                url=f"https://drive.google.com/uc?id={file.id}",
+                output=str(target),
+                quiet=False,
+                use_cookies=False,
+                retries=3,
+            )
+        return len(selected)
     result = gdown.download_folder(
-        url=f"https://drive.google.com/drive/folders/{folder_id}",
+        url=folder_url,
         output=str(dest),
         quiet=False,
         use_cookies=False,
@@ -494,7 +534,7 @@ def _gdown(folder_id: str, dest: Path) -> int:
     return len(result or [])
 
 
-def _rclone(folder_id: str, dest: Path) -> int:
+def _rclone(folder_id: str, dest: Path, scene_id: str | None = None) -> int:
     config = os.environ.get("RCLONE_CONFIG_B64")
     exe = shutil.which("rclone")
     if not config or not exe:
@@ -504,20 +544,22 @@ def _rclone(folder_id: str, dest: Path) -> int:
     conf.write_bytes(base64.b64decode(config))
     env = os.environ.copy(); env["RCLONE_CONFIG"] = str(conf)
     remote = os.environ.get("RCLONE_REMOTE", "gdrive")
-    run = subprocess.run([exe, "copy", f"{remote}:", str(dest), "--drive-root-folder-id", folder_id],
-                         env=env, text=True, capture_output=True)
+    command = [exe, "copy", f"{remote}:", str(dest), "--drive-root-folder-id", folder_id]
+    if scene_id is not None:
+        command.extend(["--include", f"{scene_id}/**", "--exclude", "*"])
+    run = subprocess.run(command, env=env, text=True, capture_output=True)
     if run.returncode:
         raise RuntimeError(run.stderr[-1200:])
     return sum(1 for p in dest.rglob("*") if p.is_file())
 
 
-def _download(folder_id: str, dest: Path) -> int:
+def _download(folder_id: str, dest: Path, scene_id: str | None = None) -> int:
     key = os.getenv("GOOGLE_DRIVE_API_KEY") or os.getenv("GDRIVE_API_KEY")
     service = os.getenv("GOOGLE_SERVICE_ACCOUNT_JSON") or os.getenv("GDRIVE_SERVICE_ACCOUNT_JSON")
     errors = []
     if key or service:
         try:
-            n = _drive_api(folder_id, dest, key, service)
+            n = _drive_api(folder_id, dest, key, service, scene_id)
             if n: print(f"Drive API: {n} Datei(en) geladen."); return n
             errors.append("Drive API: Ordner enthält keine Dateien")
         except Exception as exc:
@@ -528,13 +570,13 @@ def _download(folder_id: str, dest: Path) -> int:
               "GitHub-Runner häufig gedrosselt oder blockiert; ein API-Key ist die zuverlässige Variante.")
     if os.getenv("RCLONE_CONFIG_B64"):
         try:
-            n = _rclone(folder_id, dest)
+            n = _rclone(folder_id, dest, scene_id)
             if n: print(f"rclone: {n} Datei(en) gefunden."); return n
             errors.append("rclone: keine Dateien gefunden")
         except Exception as exc:
             errors.append(f"rclone: {type(exc).__name__}: {exc}")
     try:
-        n = _gdown(folder_id, dest)
+        n = _gdown(folder_id, dest, scene_id)
         if n: print(f"gdown: {n} Datei(en) geladen."); return n
         errors.append("gdown: keine herunterladbaren Dateien im Drive-Ordner gefunden")
     except Exception as exc:
@@ -556,7 +598,10 @@ def sync_transfer(folder_id: str = FOLDER_ID, root: str | Path = "game_assets",
     if work.exists():
         shutil.rmtree(work)
     work.mkdir(parents=True, exist_ok=True)
-    downloaded = _download(folder_id, work)
+    selected_folder_id = SCENE_FOLDER_IDS.get(scene_id) if scene_id is not None else None
+    download_folder_id = selected_folder_id or folder_id
+    download_scene_id = None if selected_folder_id else scene_id
+    downloaded = _download(download_folder_id, work, download_scene_id)
     if downloaded <= 0:
         raise RuntimeError(
             "Drive sync downloaded no files; refusing to import partial or stale transfer contents."

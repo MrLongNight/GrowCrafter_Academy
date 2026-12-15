@@ -46,6 +46,35 @@ class DriveImportTests(unittest.TestCase):
         self.assertEqual(downloader.call_args.kwargs["use_cookies"], False)
         self.assertEqual(downloader.call_args.kwargs["retries"], 3)
 
+    def test_scene_scoped_gdown_downloads_only_the_selected_folder(self):
+        scene_id = "S07_stadtstrasse_02"
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            selected = SimpleNamespace(
+                id="selected-file",
+                path=f"{scene_id}/manifest.json",
+                local_path=str(root / scene_id / "manifest.json"),
+            )
+            unrelated = SimpleNamespace(
+                id="unrelated-file",
+                path="S03_wohnzimmer/manifest.json",
+                local_path=str(root / "S03_wohnzimmer" / "manifest.json"),
+            )
+            folder_lister = Mock(return_value=[selected, unrelated])
+            file_downloader = Mock(side_effect=lambda url, output, **kwargs: output)
+            fake_gdown = SimpleNamespace(download_folder=folder_lister, download=file_downloader)
+            with patch.dict("sys.modules", {"gdown": fake_gdown}):
+                count = _gdown("public-folder-id", root, scene_id)
+
+            self.assertEqual(count, 1)
+            self.assertTrue(folder_lister.call_args.kwargs["skip_download"])
+            self.assertEqual(
+                file_downloader.call_args.kwargs["url"],
+                "https://drive.google.com/uc?id=selected-file",
+            )
+            self.assertTrue((root / scene_id).is_dir())
+            self.assertFalse((root / "S03_wohnzimmer").exists())
+
     def test_hash_match_precedes_same_filename_fallback(self):
         with tempfile.TemporaryDirectory() as temp:
             source = Path(temp) / "same.png"
@@ -83,6 +112,43 @@ class DriveImportTests(unittest.TestCase):
         self.assertEqual(paths, {"same.png", "second.png", "Wohnzimmer/same.png"})
         self.assertIn(("'root' in parents and trashed = false", "root-page-2"), session.calls)
 
+    def test_scene_scoped_api_listing_does_not_descend_into_other_folders(self):
+        pages = {
+            ("'root' in parents and trashed = false", None): {
+                "files": [
+                    {"id": "selected-folder", "name": "S07_stadtstrasse_02",
+                     "mimeType": "application/vnd.google-apps.folder"},
+                    {"id": "other-folder", "name": "S03_wohnzimmer",
+                     "mimeType": "application/vnd.google-apps.folder"},
+                    {"id": "root-image", "name": "root.png", "mimeType": "image/png"},
+                ]
+            },
+            ("'selected-folder' in parents and trashed = false", None): {
+                "files": [{"id": "selected-image", "name": "street.png", "mimeType": "image/png"}]
+            },
+        }
+        session = FakeSession(pages)
+        files = list(_iter_drive_files(
+            session, "root", "test-token", scene_id="S07_stadtstrasse_02"
+        ))
+        self.assertEqual(
+            [(file_id, relative.as_posix()) for file_id, relative in files],
+            [("selected-image", "S07_stadtstrasse_02/street.png")],
+        )
+        self.assertNotIn(("'other-folder' in parents and trashed = false", None), session.calls)
+
+    def test_scene_scoped_api_listing_requires_the_requested_folder(self):
+        pages = {
+            ("'root' in parents and trashed = false", None): {
+                "files": [{"id": "other-folder", "name": "S03_wohnzimmer",
+                           "mimeType": "application/vnd.google-apps.folder"}]
+            }
+        }
+        with self.assertRaisesRegex(FileNotFoundError, "S07_stadtstrasse_02"):
+            list(_iter_drive_files(
+                FakeSession(pages), "root", "test-token", scene_id="S07_stadtstrasse_02"
+            ))
+
     def test_recursive_listing_rejects_path_traversal_in_drive_folder_names(self):
         pages = {
             ("'root' in parents and trashed = false", None): {
@@ -114,7 +180,7 @@ class DriveImportTests(unittest.TestCase):
             work = base / "drive-transfer"
             qa = base / "qa"
 
-            def fake_download(folder_id, dest):
+            def fake_download(folder_id, dest, scene_id=None):
                 dest.mkdir(parents=True, exist_ok=True)
                 manifest = {
                     "items": [
@@ -145,6 +211,35 @@ class DriveImportTests(unittest.TestCase):
             self.assertFalse((transfer_logs / "S03_wohnzimmer_manifest.json").exists())
             self.assertEqual(result["copied"], 3)
 
+    def test_s01_sync_uses_its_direct_drive_folder_id(self):
+        import sync_drive_transfer
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            root = base / "game_assets"
+            root.mkdir()
+            calls = []
+
+            def fake_download(folder_id, dest, scene_id=None):
+                calls.append((folder_id, scene_id))
+                dest.mkdir(parents=True, exist_ok=True)
+                (dest / "S01_growshop_manifest.json").write_text("{}", encoding="utf-8")
+                (dest / "S01_growshop_summary.md").write_text("# Growshop", encoding="utf-8")
+                return 2
+
+            with patch("sync_drive_transfer._download", side_effect=fake_download):
+                sync_drive_transfer.sync_transfer(
+                    folder_id="main-transfer-folder",
+                    root=root,
+                    workdir=base / "drive",
+                    qa_dir=base / "qa",
+                    scene_id="S01_growshop",
+                )
+
+            self.assertEqual(
+                calls,
+                [("1UnDVunysY_g8bfwb0vvwvbqPAL8PfQN4", None)],
+            )
+
 
     def test_zero_download_fails_closed_before_importing_partial_files(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -155,7 +250,7 @@ class DriveImportTests(unittest.TestCase):
             existing.write_bytes(b"known-good")
             work = base / "drive-transfer"
 
-            def partial_download(folder_id, dest):
+            def partial_download(folder_id, dest, scene_id=None):
                 dest.mkdir(parents=True, exist_ok=True)
                 (dest / "partial.png").write_bytes(b"partial-transfer")
                 return 0
@@ -208,7 +303,7 @@ class DriveHardeningTests(unittest.TestCase):
         self.assertIn("Cannot retrieve the folder information", message)
 
     def test_scene_run_requires_exactly_one_manifest_and_summary(self):
-        def download_without_summary(folder_id, dest):
+        def download_without_summary(folder_id, dest, scene_id=None):
             dest.mkdir(parents=True, exist_ok=True)
             (dest / f"{self.SCENE}_manifest.json").write_text("{}", encoding="utf-8")
             (dest / "street.png").write_bytes(b"x")
@@ -225,7 +320,7 @@ class DriveHardeningTests(unittest.TestCase):
             "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l1_base/room__full__raw_NEW.png",
         }]}
 
-        def download(folder_id, dest):
+        def download(folder_id, dest, scene_id=None):
             dest.mkdir(parents=True, exist_ok=True)
             (dest / f"{self.SCENE}_manifest.json").write_text(json.dumps({"items": [{
                 "source_filename": "street.png",
@@ -256,7 +351,7 @@ class DriveHardeningTests(unittest.TestCase):
     def test_scene_report_lists_transfers_and_unmapped_sources(self):
         import json
 
-        def download(folder_id, dest):
+        def download(folder_id, dest, scene_id=None):
             dest.mkdir(parents=True, exist_ok=True)
             (dest / f"{self.SCENE}_manifest.json").write_text(json.dumps({"items": [{
                 "source_filename": "street.png",

@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+- [CI/Assets] Einzelszenen-Sync lädt nur den Ordner der ausgewählten Szene; S01 verwendet seine direkte Drive-Ordner-ID, andere Szenen werden auf den gleichnamigen Unterordner begrenzt. Downloads anderer Szenen werden bei Drive API, rclone und gdown ausgeschlossen. Regressionstests decken Szenenauswahl und das Ausbleiben fremder Downloads ab (Actions-Run #49555853857).
+
 - [CI] Mehrdeutige `GlobalMaterialLocalizations`-Importe in Flutter-Widgettests entfernt: Tests verwenden die von `material_ui` bereitgestellte Exportquelle und keinen nicht direkt gebundenen `flutter_localizations`-Import.
 
 - [D] GrowCrafter-Academy-Daten- und Dokumentationspaket aus `docs/growcrafter_academy_data_and_docs.zip` vollständig nach `docs/growcrafter_academy_data_and_docs/` entpackt (7 Dateien).
