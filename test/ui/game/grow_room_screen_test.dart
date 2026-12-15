@@ -1,10 +1,152 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:growcrafter_academy/app/game_session.dart';
+import 'package:growcrafter_academy/core/random/seeded_rng.dart';
+import 'package:growcrafter_academy/core/sim/equipment_setup.dart';
+import 'package:growcrafter_academy/core/sim/plant_state.dart';
+import 'package:growcrafter_academy/core/state/game_state.dart';
+import 'package:growcrafter_academy/core/time/clock.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/ui/game/grow_room_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
+  Future<ProviderContainer> pumpGrowRoom(
+    WidgetTester tester, {
+    String? jobId,
+  }) async {
+    final initial = GameState.initial(
+      nowUtc: DateTime.utc(2026, 12, 15, 10),
+      rng: SeededRng(42),
+    );
+    final plant = PlantState(
+      id: 'plant-1',
+      strainId: 'amber_drift',
+      phenotype: const {},
+      stage: PlantStage.vegetative,
+      ageSimSeconds: 86400,
+      size: 0.2,
+      moisture: 10,
+      nutrients: 45,
+      health: 90,
+      stress: 20,
+      potSizeLiters: 10,
+      slotIndex: 0,
+      careStats: const {},
+    );
+    final container = ProviderContainer(
+      overrides: [
+        gameSessionProvider.overrideWith(GameSession.new),
+        clockProvider.overrideWithValue(
+          FakeClock(DateTime.utc(2026, 12, 15, 10)),
+        ),
+      ],
+    );
+    addTearDown(container.dispose);
+    container.read(gameSessionProvider.notifier).currentState = initial.copyWith(
+      player: initial.player.copyWith(jobId: jobId),
+      unlocks: initial.unlocks.copyWith(
+        categories: ['watering', 'nutrients', 'lighting', 'climate'],
+      ),
+      room: initial.room.copyWith(
+        tent: 'grow_tent',
+        equipment: EquipmentSetup(
+          items: {
+            'watering_can': EquipmentItemState(
+              id: 'watering_can',
+              type: 'watering_can',
+              tier: 'basic',
+            ),
+            'timer': EquipmentItemState(
+              id: 'timer',
+              type: 'timer',
+              tier: 'basic',
+              attributes: const {'onHour': 6, 'offHour': 0},
+            ),
+            'led_lamp': EquipmentItemState(
+              id: 'led_lamp',
+              type: 'led_lamp',
+              tier: 'basic',
+              attributes: const {'distanceCentimeters': 30},
+            ),
+            'exhaust_fan': EquipmentItemState(
+              id: 'exhaust_fan',
+              type: 'exhaust_fan',
+              tier: 'basic',
+              attributes: const {'speed': 1.0},
+            ),
+          },
+        ),
+      ),
+      plants: [plant],
+      inventory: [
+        {'itemId': 'nutrient_set', 'quantity': 1},
+      ],
+    );
+
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: Locale('de'),
+          home: GrowRoomScreen(),
+        ),
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    return container;
+    testWidgets('shows plant metrics and waters through PlayerActions', (
+    tester,
+  ) async {
+    final container = await pumpGrowRoom(tester);
+
+    expect(find.text('Pflanzen & Pflanzplätze'), findsOneWidget);
+    expect(find.text('Hängende Blätter'), findsOneWidget);
+    final waterButton = find.byKey(const Key('grow-water-plant-1'));
+    await tester.ensureVisible(waterButton);
+    await tester.pump();
+    expect(tester.widget<FilledButton>(waterButton).onPressed, isNotNull);
+    await tester.tap(waterButton);
+    await tester.pump(const Duration(milliseconds: 300));
+
+    expect(
+      container.read(gameSessionProvider)!.plants.single.moisture,
+      greaterThan(10),
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('locks care actions when a selected job has no shift definition', (
+    tester,
+  ) async {
+    await pumpGrowRoom(tester, jobId: 'warehouse');
+
+    expect(
+      find.text('Arbeitszeit-Prüfung derzeit nicht verfügbar'),
+      findsOneWidget,
+    );
+    final waterButton = find.byKey(const Key('grow-water-plant-1'));
+    await tester.ensureVisible(waterButton);
+    await tester.pump();
+    expect(tester.widget<FilledButton>(waterButton).onPressed, isNull);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('exposes timer, lamp and fan controls', (tester) async {
+    await pumpGrowRoom(tester);
+
+    expect(find.byKey(const Key('grow-save-light-schedule')), findsOneWidget);
+    expect(find.byKey(const Key('grow-save-lamp-height')), findsOneWidget);
+    expect(find.byKey(const Key('grow-save-fan-exhaust_fan')), findsOneWidget);
+    expect(find.text('Grow-Tagebuch'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+}
+
   testWidgets('renders the landscape grow-room scene shell', (tester) async {
     await tester.pumpWidget(
       const ProviderScope(
