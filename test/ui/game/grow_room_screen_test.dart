@@ -159,6 +159,11 @@ void main() {
 
   testWidgets('exposes timer, lamp and fan controls', (tester) async {
     await pumpGrowRoom(tester);
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('grow-save-light-schedule')),
+      300,
+    );
+    await tester.pump();
 
     expect(find.byKey(const Key('grow-save-light-schedule')), findsOneWidget);
     expect(find.byKey(const Key('grow-save-lamp-height')), findsOneWidget);
