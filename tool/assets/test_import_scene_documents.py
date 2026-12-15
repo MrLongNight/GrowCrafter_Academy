@@ -38,6 +38,64 @@ class SceneDocumentImportTests(unittest.TestCase):
             self.assertEqual(index["assets"][0]["row_scale_factors"], {"row_1": 1.0, "row_2": 0.5})
             self.assertEqual(index["assets"][0]["custom_animation"], {"fps": 4, "loop": "ping_pong"})
 
+    def test_normalizes_explicit_legacy_scene_slug_to_canonical_scene_id(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            source = base / "transfer"
+            source.mkdir()
+            root = base / "game_assets"
+            manifest = {
+                "scene_id": "S01_growshop",
+                "scene": "growshop",
+                "batch_name": "growshop-corrections",
+                "assets": [{
+                    "id": "shopkeeper_idle",
+                    "repo_path": "game_assets/scenes/growshop/l2_dynamic/shopkeeper__loop4x1__l_NEW.png",
+                    "layer": "l2_dynamic",
+                    "mode": "loop4x1",
+                    "size_class": "l",
+                    "columns": 4,
+                    "rows": 1,
+                    "frame_count": 4,
+                    "background": "magenta_#FF00FF",
+                    "blend_mode": "normal",
+                    "anchor": "bottom_center",
+                    "description": "Shopkeeper idle loop",
+                }],
+            }
+            (source / "S01_growshop_manifest.json").write_text(
+                json.dumps(manifest), encoding="utf-8"
+            )
+            guide = (
+                "# S01_growshop\\n\\n"
+                "Assets are stored in game_assets/scenes/growshop/."
+            )
+            (source / "S01_growshop_summary.md").write_text(guide, encoding="utf-8")
+
+            result = import_scene_documents(
+                source, root, scene_id="S01_growshop"
+            )
+
+            scene = root / "scenes" / "S01_growshop"
+            imported_manifest = json.loads(
+                (scene / "ASSET_MANIFEST.json").read_text(encoding="utf-8")
+            )
+            imported_guide = (scene / "INTEGRATION_GUIDE.md").read_text(encoding="utf-8")
+            index = json.loads(
+                (scene / "ASSET_IMPORT_INDEX.json").read_text(encoding="utf-8")
+            )
+            canonical_target = (
+                "game_assets/scenes/S01_growshop/l2_dynamic/"
+                "shopkeeper__loop4x1__l_NEW.png"
+            )
+            self.assertEqual(imported_manifest["scene"], "S01_growshop")
+            self.assertEqual(imported_manifest["assets"][0]["repo_path"], canonical_target)
+            self.assertIn("game_assets/scenes/S01_growshop/", imported_guide)
+            self.assertNotIn("game_assets/scenes/growshop/", imported_guide)
+            self.assertEqual(index["assets"][0]["target_path"], canonical_target)
+            self.assertTrue(any("normalized legacy scene path prefix" in item
+                                for item in result["warnings"]))
+
     def test_rejects_path_escape(self):
         with tempfile.TemporaryDirectory() as temp:
             base = Path(temp)
