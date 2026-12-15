@@ -350,5 +350,30 @@
   "harvest_screen_finish_curing": "Finish curing",
   "harvest_screen_stored_notice": "The harvest is available in storage.",
   "harvest_screen_spoiled_notice": "Drying was marked as failed due to sustained high humidity.",
-  "harvest_screen_harvest_action": "Harvest"
+  "harvest_screen_harvest_action": "Harvest",
+  "harvest_screen_report_title": "Harvest report",
+  "harvest_screen_report_score": "Quality: {score}/100 · {stars} stars",
+  "@harvest_screen_report_score": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "stars": {
+        "type": "int"
+      }
+    }
+  },
+  "harvest_screen_recommendations": "Learning recommendations",
+  "harvest_screen_component_genetics": "Genetics",
+  "harvest_screen_component_care": "Care",
+  "harvest_screen_component_timing": "Harvest timing",
+  "harvest_screen_component_dry_cure": "Drying & curing",
+  "harvest_screen_component_cleanliness": "Cleanliness",
+  "harvest_screen_component_equipment": "Equipment",
+  "harvest_screen_learn_genetics": "Genetics basics",
+  "harvest_screen_learn_care": "Plant care",
+  "harvest_screen_learn_timing": "Recognizing maturity",
+  "harvest_screen_learn_dry_cure": "Drying and curing",
+  "harvest_screen_learn_cleanliness": "Hygiene and cleanliness",
+  "harvest_screen_learn_equipment": "Climate equipment"
 }

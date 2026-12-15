@@ -350,5 +350,30 @@
   "harvest_screen_finish_curing": "Curing abschließen",
   "harvest_screen_stored_notice": "Die Ernte ist im Lager verfügbar.",
   "harvest_screen_spoiled_notice": "Die Trocknung wurde wegen anhaltend hoher Feuchtigkeit als fehlgeschlagen markiert.",
-  "harvest_screen_harvest_action": "Ernten"
+  "harvest_screen_harvest_action": "Ernten",
+  "harvest_screen_report_title": "Erntebericht",
+  "harvest_screen_report_score": "Qualität: {score}/100 · {stars} Sterne",
+  "@harvest_screen_report_score": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "stars": {
+        "type": "int"
+      }
+    }
+  },
+  "harvest_screen_recommendations": "Lernempfehlungen",
+  "harvest_screen_component_genetics": "Genetik",
+  "harvest_screen_component_care": "Pflege",
+  "harvest_screen_component_timing": "Erntezeitpunkt",
+  "harvest_screen_component_dry_cure": "Trocknung & Curing",
+  "harvest_screen_component_cleanliness": "Sauberkeit",
+  "harvest_screen_component_equipment": "Ausstattung",
+  "harvest_screen_learn_genetics": "Genetik-Grundlagen",
+  "harvest_screen_learn_care": "Pflanzenpflege",
+  "harvest_screen_learn_timing": "Erntereife erkennen",
+  "harvest_screen_learn_dry_cure": "Trocknung und Curing",
+  "harvest_screen_learn_cleanliness": "Hygiene und Sauberkeit",
+  "harvest_screen_learn_equipment": "Klima-Ausstattung"
 }

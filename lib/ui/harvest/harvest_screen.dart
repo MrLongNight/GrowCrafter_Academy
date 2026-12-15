@@ -7,6 +7,7 @@ import 'package:growcrafter_academy/core/sim/genetics/strain_catalog.dart';
 import 'package:growcrafter_academy/core/sim/genetics/strain_def.dart';
 import 'package:growcrafter_academy/core/sim/harvest/harvest_calculator.dart';
 import 'package:growcrafter_academy/core/sim/harvest/harvest_process.dart';
+import 'package:growcrafter_academy/core/sim/harvest/harvest_report.dart';
 import 'package:growcrafter_academy/core/sim/plant_state.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/core/time/sim_clock.dart';
@@ -144,6 +145,8 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
               : process;
           nextHarvests.add({
             ...advanced.toJson(),
+            'plantSnapshot': snapshot,
+            'ripeness': harvestOptimalRipeness,
             'lastAdvancedSimSeconds': nowSeconds,
             if (advanced.stage == HarvestProcessStage.stored)
               'storedWeightGrams': advanced.drying.currentWeightGrams,
@@ -177,6 +180,10 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
           }
           final record = <String, Object?>{
             ...advanced.toJson(),
+            if (entry['plantSnapshot'] != null)
+              'plantSnapshot': entry['plantSnapshot'],
+            if (entry['ripeness'] is num) 'ripeness': entry['ripeness'],
+            if (entry['report'] != null) 'report': entry['report'],
             'lastAdvancedSimSeconds': nowSeconds,
             if (entry['storedWeightGrams'] is num)
               'storedWeightGrams': entry['storedWeightGrams'],
@@ -228,6 +235,10 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
       final process = update(HarvestProcess.fromJson(entry));
       harvests.add({
         ...process.toJson(),
+        if (entry['plantSnapshot'] != null)
+          'plantSnapshot': entry['plantSnapshot'],
+        if (entry['ripeness'] is num) 'ripeness': entry['ripeness'],
+        if (entry['report'] != null) 'report': entry['report'],
         'lastAdvancedSimSeconds': _currentSimSeconds(state),
         if (entry['storedWeightGrams'] is num)
           'storedWeightGrams': entry['storedWeightGrams'],
@@ -239,6 +250,81 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
     session.currentState = state.copyWith(harvests: harvests);
     session.scheduleSave();
     _lastSyncedSimSeconds = _currentSimSeconds(state);
+  }
+
+  Future<void> _finishCuring(String id) async {
+    final initialState = ref.read(gameSessionProvider);
+    if (initialState == null) return;
+    final initialEntry = initialState.harvests
+        .whereType<Map>()
+        .map(Map<String, Object?>.from)
+        .where((entry) => entry['id'] == id)
+        .firstOrNull;
+    if (initialEntry == null || initialEntry['stage'] != 'curing') return;
+    setState(() {
+      _syncing = true;
+      _syncFailed = false;
+    });
+    try {
+      final source = await rootBundle.loadString('assets/data/strains.json');
+      final catalog = StrainCatalog.fromJsonString(source);
+      final latestState = ref.read(gameSessionProvider);
+      if (latestState == null) return;
+      final latestEntry = latestState.harvests
+          .whereType<Map>()
+          .map(Map<String, Object?>.from)
+          .where((entry) => entry['id'] == id)
+          .firstOrNull;
+      if (latestEntry == null || latestEntry['stage'] != 'curing') return;
+      final snapshot = _readMap(latestEntry['plantSnapshot']);
+      if (snapshot == null) return;
+      final plant = PlantState.fromJson(snapshot);
+      final strain = catalog.byId(plant.strainId);
+      if (strain == null || strain.status != StrainReviewStatus.approved) return;
+      final completed = HarvestProcess.fromJson(latestEntry).finishCuring();
+      final report = HarvestReport.fromProcess(
+        process: completed,
+        plant: plant,
+        strain: strain,
+        ripeness: _readNumber(
+          latestEntry['ripeness'],
+          harvestOptimalRipeness,
+        ),
+      );
+      final nextHarvests = <Object?>[];
+      for (final raw in latestState.harvests) {
+        if (raw is! Map) {
+          nextHarvests.add(raw);
+          continue;
+        }
+        final entry = Map<String, Object?>.from(raw);
+        if (entry['id'] != id) {
+          nextHarvests.add(entry);
+          continue;
+        }
+        nextHarvests.add({
+          ...completed.toJson(),
+          'plantSnapshot': snapshot,
+          'ripeness': _readNumber(
+            latestEntry['ripeness'],
+            harvestOptimalRipeness,
+          ),
+          'lastAdvancedSimSeconds': _currentSimSeconds(latestState),
+          'storedWeightGrams': completed.curing!.dryWeightGrams,
+          'report': report.toJson(),
+        });
+      }
+      final session = ref.read(gameSessionProvider.notifier);
+      session.currentState = latestState.copyWith(harvests: nextHarvests);
+      session.scheduleSave();
+      _lastSyncedSimSeconds = _currentSimSeconds(latestState);
+    } on Object {
+      final latest = ref.read(gameSessionProvider);
+      if (latest != null) _lastSyncedSimSeconds = _currentSimSeconds(latest);
+      if (mounted) setState(() => _syncFailed = true);
+    } finally {
+      if (mounted) setState(() => _syncing = false);
+    }
   }
 
   int _currentSimSeconds(GameState state) =>
@@ -416,10 +502,7 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
                   FilledButton(
                     key: Key('harvest-finish-$id'),
                     onPressed: process.curing!.elapsedSeconds > 0
-                        ? () => _updateProcess(
-                            id,
-                            (value) => value.finishCuring(),
-                          )
+                        ? () => _finishCuring(id)
                         : null,
                     child: Text(localizations.harvest_screen_finish_curing),
                   ),
@@ -428,6 +511,11 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
             ],
             if (process.stage == HarvestProcessStage.stored)
               Text(localizations.harvest_screen_stored_notice),
+            if (entry['report'] is Map)
+              _buildReport(
+                HarvestReport.fromJson(_readMap(entry['report'])!),
+                localizations,
+              ),
             if (process.stage == HarvestProcessStage.spoiled)
               Text(
                 localizations.harvest_screen_spoiled_notice,
@@ -438,6 +526,83 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
       ),
     );
   }
+
+  Widget _buildReport(
+    HarvestReport report,
+    AppLocalizations localizations,
+  ) => Padding(
+    padding: const EdgeInsets.only(top: 12),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          localizations.harvest_screen_report_title,
+          style: Theme.of(context).textTheme.titleSmall,
+        ),
+        Text(
+          localizations.harvest_screen_report_score(report.score, report.stars),
+        ),
+        for (final component in report.quality.components.entries)
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(_qualityComponentLabel(component.key, localizations)),
+                ),
+                SizedBox(
+                  width: 52,
+                  child: Text(
+                    '${(component.value * 100).round()} %',
+                    textAlign: TextAlign.end,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        if (report.recommendations.isNotEmpty) ...[
+          const SizedBox(height: 8),
+          Text(localizations.harvest_screen_recommendations),
+          for (final item in report.recommendations)
+            Text('• ${_recommendationLabel(item.contentId, localizations)}'),
+        ],
+      ],
+    ),
+  );
+
+  String _qualityComponentLabel(
+    HarvestQualityComponent component,
+    AppLocalizations localizations,
+  ) => switch (component) {
+    HarvestQualityComponent.genetics =>
+      localizations.harvest_screen_component_genetics,
+    HarvestQualityComponent.care =>
+      localizations.harvest_screen_component_care,
+    HarvestQualityComponent.harvestTiming =>
+      localizations.harvest_screen_component_timing,
+    HarvestQualityComponent.dryCure =>
+      localizations.harvest_screen_component_dry_cure,
+    HarvestQualityComponent.cleanliness =>
+      localizations.harvest_screen_component_cleanliness,
+    HarvestQualityComponent.equipment =>
+      localizations.harvest_screen_component_equipment,
+  };
+
+  String _recommendationLabel(String id, AppLocalizations localizations) =>
+      switch (id) {
+        HarvestLearningIds.genetics =>
+          localizations.harvest_screen_learn_genetics,
+        HarvestLearningIds.care => localizations.harvest_screen_learn_care,
+        HarvestLearningIds.harvestTiming =>
+          localizations.harvest_screen_learn_timing,
+        HarvestLearningIds.dryCure =>
+          localizations.harvest_screen_learn_dry_cure,
+        HarvestLearningIds.cleanliness =>
+          localizations.harvest_screen_learn_cleanliness,
+        HarvestLearningIds.equipment =>
+          localizations.harvest_screen_learn_equipment,
+        _ => id,
+      };
 
   Map<String, Object?>? _readMap(Object? value) =>
       value is Map ? Map<String, Object?>.from(value) : null;
