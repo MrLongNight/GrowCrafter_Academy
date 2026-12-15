@@ -54,6 +54,12 @@ class MyApp extends ConsumerStatefulWidget {
 
 enum _AppRoute { dashboard, settings, growRoom, shop, harvest }
 
+const _characterPresetIds = <String>{
+  'plant_lover',
+  'technician',
+  'urban_grower',
+};
+
 class _MyAppState extends ConsumerState<MyApp> {
   final ValueNotifier<Locale?> _selectedLocale = ValueNotifier(null);
   final ValueNotifier<bool> _examsEnabled = ValueNotifier(true);
@@ -139,7 +145,9 @@ class _MyAppState extends ConsumerState<MyApp> {
         currentSettings?.legalNoticeAcceptedAtUtc != null;
     final currentPlayer = session.currentState?.player;
     final characterSelected =
-        currentPlayer?.appearance['characterId'] is String;
+        _characterPresetIds.contains(
+          currentPlayer?.appearance['characterId'],
+        );
     setState(() {
       _sessionReady = true;
       _showAgeGate = !ageConfirmed;
@@ -422,7 +430,9 @@ class _MyAppState extends ConsumerState<MyApp> {
       _showAgeGate = false;
       _showLegalNotice = current.settings.legalNoticeAcceptedAtUtc == null;
       _showCharacterSelection =
-          !_showLegalNotice && current.player.appearance['characterId'] is! String;
+          !_showLegalNotice && !_characterPresetIds.contains(
+            current.player.appearance['characterId'],
+          );
       _showIntro =
           !_showLegalNotice &&
           !_showCharacterSelection &&
