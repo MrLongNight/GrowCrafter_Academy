@@ -39,6 +39,37 @@ class SceneActionTests(unittest.TestCase):
         self.assertEqual(result["selectors"], [f"scenes/{self.scene}/l1_base/street__full__raw_NEW.png"])
         self.assertEqual(result["warnings"], [])
 
+    def test_canonicalizes_legacy_slug_paths_when_manifest_declares_scene_id(self):
+        scene = "S01_growshop"
+        legacy_folder = self.root / "scenes" / "growshop" / "l2_dynamic"
+        legacy_folder.mkdir(parents=True)
+        canonical_asset = (
+            self.root / "scenes" / scene / "l2_dynamic" / "shopkeeper__full__raw_NEW.png"
+        )
+        canonical_asset.parent.mkdir(parents=True)
+        canonical_asset.write_bytes(b"source")
+        self.manifest_path = self.docs / f"{scene}_manifest.json"
+        self.summary_path = self.docs / f"{scene}_summary.md"
+        self.manifest_path.write_text(json.dumps({
+            "scene_id": scene,
+            "scene": "growshop",
+            "assets": [{
+                "repo_path": (
+                    "game_assets/scenes/growshop/l2_dynamic/"
+                    "shopkeeper__full__raw_NEW.png"
+                )
+            }],
+        }), encoding="utf-8")
+        self.summary_path.write_text("# Growshop", encoding="utf-8")
+
+        result = resolve_scene(self.root, scene, self.docs)
+
+        self.assertEqual(
+            result["selectors"],
+            ["scenes/S01_growshop/l2_dynamic/shopkeeper__full__raw_NEW.png"],
+        )
+        self.assertIn("normalized legacy scene path prefix", result["warnings"][0])
+
     def test_rejects_target_from_another_scene(self):
         self.write_pair([{"repo_target_path": "game_assets/scenes/S03_wohnzimmer/l1_base/chair__full__raw_NEW.png"}])
         with self.assertRaisesRegex(ValueError, r"must be a \*_NEW image inside"):
