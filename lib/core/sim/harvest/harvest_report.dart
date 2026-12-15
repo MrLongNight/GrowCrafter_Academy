@@ -110,7 +110,8 @@ final class HarvestReport {
       phenotype.yieldFactor / strain.yieldFactor +
       phenotype.potencyFactor / strain.potencyFactor
     ) / 2).clamp(0, 1).toDouble();
-    final care = HarvestCareHistory.fromPlantState(plant).optimalCareFraction;
+    final careHistory = HarvestCareHistory.fromPlantState(plant);
+    final care = careHistory.optimalCareFraction;
     final maximumDeviation = math.max(
       harvestOptimalRipeness,
       1 - harvestOptimalRipeness,
@@ -142,7 +143,8 @@ final class HarvestReport {
     if (process.curing!.highHumiditySeconds > 0) {
       issues.add(HarvestIssue.humidCuring);
     }
-    if (care < harvestScoreRecommendationThreshold) {
+    if (careHistory.totalSecondsByStage.isNotEmpty &&
+        care < harvestScoreRecommendationThreshold) {
       issues.add(HarvestIssue.poorCare);
     }
     if (plant.stress >= harvestHighStressIssueThreshold) {

@@ -390,7 +390,7 @@
   "harvest_screen_storage_criminal": "Above the 60 g threshold: reduce the stored amount immediately",
   "harvest_screen_dispose_surplus": "Dispose of surplus",
   "harvest_screen_disposal_title": "Surplus disposal",
-  "harvest_screen_disposal_body": "Choose how much of each harvest remains in storage. The total must not exceed 50 g.",
+  "harvest_screen_disposal_body": "Choose how much of each harvest remains in storage. The total must not exceed {grams} g.",
   "harvest_screen_disposal_confirm": "Confirm selection",
   "harvest_screen_disposal_result": "{disposed} g disposed · {remaining} g remain",
   "@harvest_screen_disposal_result": {
@@ -411,14 +411,42 @@
   "harvest_screen_dispose_waste": "Dispose of waste",
   "harvest_screen_waste_disposed_notice": "The spoiled batch has been marked as waste for disposal.",
   "harvest_screen_legal_info_title": "Legal information about possession limits",
-  "harvest_screen_legal_public_limit": "The public possession limit is 25 g of dried plant material.",
-  "harvest_screen_legal_residence_limit": "The residence limit is 50 g of dried plant material in total. Flowers and other dried plant material such as sugar leaves count.",
-  "harvest_screen_legal_criminal_threshold": "More than 60 g at the residence exceeds the criminal threshold. The in-game display is not an individual legal assessment.",
+  "harvest_screen_legal_public_limit": "The public possession limit is {grams} g of dried plant material.",
+  "harvest_screen_legal_residence_limit": "The residence limit is {grams} g of dried plant material in total. Flowers and other dried plant material such as sugar leaves count.",
+  "harvest_screen_legal_criminal_threshold": "More than {grams} g at the residence exceeds the criminal threshold. The in-game display is not an individual legal assessment.",
   "harvest_screen_legal_disposal": "Surplus must not be passed on and must be destroyed. Specific disposal routes can vary locally; follow local requirements.",
   "harvest_screen_legal_disclaimer": "Legal status date: {date}. This information is for the in-game representation only and is not legal advice.",
   "@harvest_screen_legal_disclaimer": {
     "placeholders": {
       "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@harvest_screen_disposal_body": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
+  "@harvest_screen_legal_public_limit": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
+  "@harvest_screen_legal_residence_limit": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
+  "@harvest_screen_legal_criminal_threshold": {
+    "placeholders": {
+      "grams": {
         "type": "String"
       }
     }

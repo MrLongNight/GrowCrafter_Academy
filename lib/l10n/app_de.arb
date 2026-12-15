@@ -390,7 +390,7 @@
   "harvest_screen_storage_criminal": "Über der 60-g-Schwelle: Bestand sofort reduzieren",
   "harvest_screen_dispose_surplus": "Überschuss entsorgen",
   "harvest_screen_disposal_title": "Überschussentsorgung",
-  "harvest_screen_disposal_body": "Lege für jede Ernte fest, wie viel im Lager verbleibt. Die Summe darf höchstens 50 g betragen.",
+  "harvest_screen_disposal_body": "Lege für jede Ernte fest, wie viel im Lager verbleibt. Die Summe darf höchstens {grams} g betragen.",
   "harvest_screen_disposal_confirm": "Auswahl bestätigen",
   "harvest_screen_disposal_result": "{disposed} g entsorgt · {remaining} g verbleiben",
   "@harvest_screen_disposal_result": {
@@ -411,14 +411,42 @@
   "harvest_screen_dispose_waste": "Abfall entsorgen",
   "harvest_screen_waste_disposed_notice": "Der verdorbene Batch wurde als Abfall zur Entsorgung markiert.",
   "harvest_screen_legal_info_title": "Rechtliche Hinweise zur Besitzgrenze",
-  "harvest_screen_legal_public_limit": "Unterwegs gilt eine Grenze von 25 g getrocknetem Pflanzenmaterial.",
-  "harvest_screen_legal_residence_limit": "Am Wohnsitz gilt eine Grenze von 50 g getrocknetem Pflanzenmaterial insgesamt. Blüten und anderes getrocknetes Pflanzenmaterial wie Zuckerblätter zählen mit.",
-  "harvest_screen_legal_criminal_threshold": "Mehr als 60 g am Wohnsitz überschreiten die strafrechtliche Schwelle. Die spielinterne Anzeige ersetzt keine individuelle Rechtsprüfung.",
+  "harvest_screen_legal_public_limit": "Unterwegs gilt eine Grenze von {grams} g getrocknetem Pflanzenmaterial.",
+  "harvest_screen_legal_residence_limit": "Am Wohnsitz gilt eine Grenze von {grams} g getrocknetem Pflanzenmaterial insgesamt. Blüten und anderes getrocknetes Pflanzenmaterial wie Zuckerblätter zählen mit.",
+  "harvest_screen_legal_criminal_threshold": "Mehr als {grams} g am Wohnsitz überschreiten die strafrechtliche Schwelle. Die spielinterne Anzeige ersetzt keine individuelle Rechtsprüfung.",
   "harvest_screen_legal_disposal": "Überschuss darf nicht weitergegeben werden, sondern muss vernichtet werden. Konkrete Entsorgungswege können lokal unterschiedlich sein; beachte die örtlichen Vorgaben.",
   "harvest_screen_legal_disclaimer": "Rechtsstand: {date}. Diese Angaben dienen nur der spielinternen Darstellung und sind keine Rechtsberatung.",
   "@harvest_screen_legal_disclaimer": {
     "placeholders": {
       "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@harvest_screen_disposal_body": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
+  "@harvest_screen_legal_public_limit": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
+  "@harvest_screen_legal_residence_limit": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
+  "@harvest_screen_legal_criminal_threshold": {
+    "placeholders": {
+      "grams": {
         "type": "String"
       }
     }

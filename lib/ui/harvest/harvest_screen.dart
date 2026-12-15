@@ -295,11 +295,18 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
       (sum, harvest) => sum + harvest.dryWeightGrams,
     );
     if (total <= maximumResidencePossessionGrams) return;
-    final selections = <String, double>{
-      for (final harvest in harvests)
-        harvest.id:
-            harvest.dryWeightGrams * maximumResidencePossessionGrams / total,
-    };
+    final selections = <String, double>{};
+    var remainingCapacity = maximumResidencePossessionGrams;
+    for (var index = 0; index < harvests.length; index++) {
+      final harvest = harvests[index];
+      final selected = index == harvests.length - 1
+          ? remainingCapacity.clamp(0, harvest.dryWeightGrams).toDouble()
+          : (harvest.dryWeightGrams / total * maximumResidencePossessionGrams)
+                .clamp(0, remainingCapacity)
+                .toDouble();
+      selections[harvest.id] = selected;
+      remainingCapacity -= selected;
+    }
     final localizations = AppLocalizations.of(context)!;
     await showDialog<void>(
       context: context,
@@ -311,7 +318,11 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(localizations.harvest_screen_disposal_body),
+                Text(
+                  localizations.harvest_screen_disposal_body(
+                    maximumResidencePossessionGrams.toStringAsFixed(0),
+                  ),
+                ),
                 for (final harvest in harvests) ...[
                   const SizedBox(height: 12),
                   Text(
@@ -421,6 +432,7 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
         });
       }
       session.currentState = state.copyWith(harvests: nextHarvests);
+      if (result.event != null) session.pendingEvents = [result.event!];
       session.scheduleSave();
       if (!mounted) return;
       ScaffoldMessenger.of(context)
@@ -779,11 +791,23 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(localizations.harvest_screen_legal_public_limit),
+                Text(
+                  localizations.harvest_screen_legal_public_limit(
+                    maximumPublicPossessionGrams.toStringAsFixed(0),
+                  ),
+                ),
                 const SizedBox(height: 8),
-                Text(localizations.harvest_screen_legal_residence_limit),
+                Text(
+                  localizations.harvest_screen_legal_residence_limit(
+                    maximumResidencePossessionGrams.toStringAsFixed(0),
+                  ),
+                ),
                 const SizedBox(height: 8),
-                Text(localizations.harvest_screen_legal_criminal_threshold),
+                Text(
+                  localizations.harvest_screen_legal_criminal_threshold(
+                    criminalResidencePossessionThresholdGrams.toStringAsFixed(0),
+                  ),
+                ),
                 const SizedBox(height: 8),
                 Text(localizations.harvest_screen_legal_disposal),
                 const SizedBox(height: 8),
