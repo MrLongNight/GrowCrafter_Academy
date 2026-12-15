@@ -408,6 +408,7 @@ def compile_scene_spec(
                 and (
                     re.fullmatch(r"magenta_#[0-9A-Fa-f]{6}", effective_background)
                     or re.fullmatch(r"black_#[0-9A-Fa-f]{6}", effective_background)
+                    or effective_background == "opaque"
                     or (
                         effective_background.startswith("opaque_")
                         and len(effective_background) > len("opaque_")
