@@ -31,10 +31,10 @@ on:
         type: boolean
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
-  group: growcrafter-scene-image-${{ inputs.scene_id || 'S01_growshop' }}
+  group: growcrafter-one-scene-main-publish
   cancel-in-progress: false
 
 jobs:
@@ -141,25 +141,45 @@ jobs:
           else
             args+=(--plan build/plan.json)
           fi
+          set +e
           python tool/assets/process_game_assets.py "${args[@]}"
+          process_status=$?
+          set -e
+          echo "$process_status" > build/scene_process_exit_code
+          echo "Image processing exit code: $process_status"
       - name: Verify processing result belongs to selected scene
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run == false }}
+        if: ${{ inputs.dry_run == false }}
         run: |
+          set +e
           python - <<'PY'
           import json
           from pathlib import Path
           scene=json.loads(Path("build/scene_selection.json").read_text())["scene_id"]
           plan=json.loads(Path("build/plan.json").read_text())
-          result=json.loads(Path("build/asset-qa/process_result.json").read_text())
+          result_path=Path("build/asset-qa/process_result.json")
+          errors=[]
+          if not result_path.is_file():
+              errors.append("Processing result is missing.")
+          else:
+              result=json.loads(result_path.read_text())
+              if result.get("failed_sources") or result.get("fail_frames"):
+                  errors.append("Processing/QA reported failed sources or frames.")
           for bucket in ("render","metadata_only","skip"):
               for item in plan.get(bucket,[]):
                   source=item.get("source","")
                   if not source.startswith(f"scenes/{scene}/"):
-                      raise SystemExit(f"Out-of-scene plan entry: {source}")
-          if result.get("failed_sources") or result.get("fail_frames"):
-              raise SystemExit("Processing/QA reported failures; outputs require correction.")
-          print(f"QA processing completed for scene {scene}. No promotion or approval was performed.")
+                      errors.append(f"Out-of-scene plan entry: {source}")
+          if errors:
+              Path("build/scene_qa_validation.txt").write_text("\\n".join(errors)+"\\n")
+              print("\\n".join(errors))
+              raise SystemExit(1)
+          Path("build/scene_qa_validation.txt").write_text("OK\\n")
+          print(f"QA processing completed for scene {scene}; no promotion/approval was performed.")
           PY
+          validation_status=$?
+          set -e
+          echo "$validation_status" > build/scene_qa_validation_exit_code
+          exit 0
       - name: Upload scene QA package for manual review
         if: always()
         uses: actions/upload-artifact@v4
@@ -176,3 +196,43 @@ jobs:
             game_assets/scenes/${{ inputs.scene_id }}/
           if-no-files-found: warn
           retention-days: 14
+      - name: Commit scene sources and generated processing outputs to main
+        if: always() && !cancelled()
+        env:
+          SCENE_ID: ${{ inputs.scene_id }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A "game_assets/scenes/$SCENE_ID/"
+          if git diff --cached --quiet; then
+            echo "No scene source or generated output changes to commit."
+            exit 0
+          fi
+          git commit -m "Sync and process $SCENE_ID assets [skip ci]"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              echo "Scene output conflicts with main; refusing automatic overwrite."
+              git rebase --abort || true
+              exit 1
+            fi
+            if git push origin HEAD:main; then
+              echo "Published scene inputs, processed WebP outputs and QA metadata to main."
+              exit 0
+            fi
+            echo "Push race on attempt $attempt/5; retrying."
+          done
+          exit 1
+      - name: Final One Scene processing gate
+        if: always() && !cancelled() && inputs.dry_run == false
+        run: |
+          set -euo pipefail
+          process_status="$(cat build/scene_process_exit_code 2>/dev/null || echo missing)"
+          qa_status="$(cat build/scene_qa_validation_exit_code 2>/dev/null || echo missing)"
+          if [[ "$process_status" != "0" || "$qa_status" != "0" ]]; then
+            echo "::error::One Scene processing failed (process=$process_status, QA=$qa_status). Diagnostics were retained and published where possible."
+            exit 1
+          fi
+          echo "One Scene pipeline completed. Outputs are committed; QA approval/promotion remains a separate manual decision."
+
