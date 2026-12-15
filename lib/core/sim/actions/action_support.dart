@@ -50,15 +50,21 @@ abstract final class ActionSupport {
       );
 
   /// Returns whether an installed equipment item has [type].
-  static bool hasEquipment(GameState state, String type) =>
-      state.room.equipment.items.values.any((item) => item.type == type) ||
-      state.inventory.any(
-        (entry) =>
-            entry is Map &&
-            (entry['type'] == type || entry['itemType'] == type) &&
-            entry['quantity'] is int &&
-            (entry['quantity'] as int) > 0,
-      );
+  static bool hasEquipment(GameState state, String type) {
+    final acceptedTypes = _equipmentTypeAliases[type] ?? {type};
+    return state.room.equipment.items.values.any(
+          (item) => acceptedTypes.contains(item.type),
+        ) ||
+        state.inventory.any(
+          (entry) =>
+              entry is Map &&
+              (acceptedTypes.contains(entry['type']) ||
+                  acceptedTypes.contains(entry['itemType']) ||
+                  acceptedTypes.contains(entry['itemId'])) &&
+              entry['quantity'] is int &&
+              (entry['quantity'] as int) > 0,
+        );
+  }
 
   /// Returns whether inventory contains a positive quantity of [itemId].
   static bool hasInventoryItem(GameState state, String itemId) =>
@@ -152,3 +158,12 @@ abstract final class ActionSupport {
     ActionFailure.itemUnavailable => ActionMessageKey.actionItemUnavailable,
   };
 }
+
+const Map<String, Set<String>> _equipmentTypeAliases = {
+  'pot': {'pot', 'fabric_pot'},
+  'wateringCan': {'wateringCan', 'watering_can'},
+  'ledLamp': {'ledLamp', 'led_lamp'},
+  'exhaustFan': {'exhaustFan', 'exhaust_fan'},
+  'circulationFan': {'circulationFan', 'circulation_fan'},
+  'shears': {'shears', 'pruning_scissors'},
+};
