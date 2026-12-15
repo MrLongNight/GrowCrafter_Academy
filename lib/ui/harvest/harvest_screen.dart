@@ -530,11 +530,11 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
       final session = ref.read(gameSessionProvider.notifier)
         ..currentState = latestState.copyWith(harvests: nextHarvests)
         ..pendingEvents = [
-        HarvestReady(
-          dryWeightGrams: report.dryWeightGrams,
-          qualityScore: report.score,
-        ),
-      ]
+          HarvestReady(
+            dryWeightGrams: report.dryWeightGrams,
+            qualityScore: report.score,
+          ),
+        ]
         ..scheduleSave();
       _lastSyncedSimSeconds = _currentSimSeconds(latestState);
     } on Object {
@@ -555,8 +555,7 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
     final game = ref.watch(gameSessionProvider);
     final harvests = game?.harvests ?? const <Object?>[];
     final stored = _storedHarvests(harvests);
-    final processEntries =
-        harvests.whereType<Map<Object?, Object?>>().toList();
+    final processEntries = harvests.whereType<Map<Object?, Object?>>().toList();
     final hasUnfinished = processEntries.any(
       (entry) =>
           entry['status'] == 'pendingCalculation' ||
