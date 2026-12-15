@@ -176,9 +176,9 @@ class _AcademyTopBar extends StatelessWidget {
               key: const Key('academy-hud-real-time'),
               icon: Icons.schedule_outlined,
               label: _realTimeLabel(context),
-              value: MaterialLocalizations.of(context).formatTimeOfDay(
-                TimeOfDay.fromDateTime(realTimeUtc!.toLocal()),
-              ),
+              value: MaterialLocalizations.of(
+                context,
+              ).formatTimeOfDay(TimeOfDay.fromDateTime(realTimeUtc!.toLocal())),
             ),
             const SizedBox(width: AcademySpacing.small),
           ],
@@ -232,7 +232,6 @@ class _AcademyTopBar extends StatelessWidget {
   }
 }
 
-
 class _AcademyHudPill extends StatelessWidget {
   const _AcademyHudPill({
     required this.icon,
@@ -262,10 +261,7 @@ class _AcademyHudPill extends StatelessWidget {
           const SizedBox(width: 6),
           Semantics(
             label: '$label: $value',
-            child: Text(
-              value,
-              style: Theme.of(context).textTheme.labelLarge,
-            ),
+            child: Text(value, style: Theme.of(context).textTheme.labelLarge),
           ),
         ],
       ),
@@ -473,7 +469,9 @@ class _AcademyBottomNavigation extends StatelessWidget {
                   icon: Icons.storefront_outlined,
                   compactBottom: true,
                   onTap: onOpenShop,
-                  unavailableLabel: onOpenShop == null ? unavailableLabel : null,
+                  unavailableLabel: onOpenShop == null
+                      ? unavailableLabel
+                      : null,
                 ),
               ),
               Expanded(
