@@ -164,7 +164,7 @@ jobs:
               errors.append("Processing result is missing.")
           else:
               result=json.loads(result_path.read_text())
-              if result.get("failed_sources") or result.get("fail_frames"):
+              if result.get("failed_sources") or result.get("unwaived_fail_frames", result.get("fail_frames", [])):
                   errors.append("Processing/QA reported failed sources or frames.")
           for bucket in ("render","metadata_only","skip"):
               for item in plan.get(bucket,[]):
@@ -199,11 +199,17 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
       - name: Commit scene sources and generated processing outputs to main
-        if: always() && !cancelled() && inputs.dry_run == false
+        if: success() && !cancelled() && inputs.dry_run == false
         env:
           SCENE_ID: ${{ inputs.scene_id }}
         run: |
           set -euo pipefail
+          process_status="$(cat build/scene_process_exit_code 2>/dev/null || echo missing)"
+          qa_status="$(cat build/scene_qa_validation_exit_code 2>/dev/null || echo missing)"
+          if [[ "$process_status" != "0" || "$qa_status" != "0" ]]; then
+            echo "::warning::Publishing skipped because processing/QA did not pass (process=$process_status, QA=$qa_status)."
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A "game_assets/scenes/$SCENE_ID/"
