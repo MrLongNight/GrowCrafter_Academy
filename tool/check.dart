@@ -125,17 +125,59 @@ void _checkForbiddenIdentifiers(
     final isArb =
         relativePath.startsWith('lib/l10n/') && relativePath.endsWith('.arb');
 
-    if (isDartSource || isAssetData) {
+    if (isDartSource) {
       _addForbiddenTokens(
         relativePath,
         file.readAsStringSync(),
         forbiddenWords,
         violations,
       );
+    } else if (isAssetData) {
+      _checkJsonIdentifiers(relativePath, file, forbiddenWords, violations);
     } else if (isArb) {
       _checkArbIdentifiers(relativePath, file, forbiddenWords, violations);
     }
   }
+}
+
+void _checkJsonIdentifiers(
+  String relativePath,
+  File file,
+  List<String> forbiddenWords,
+  List<String> violations,
+) {
+  try {
+    final decoded = jsonDecode(file.readAsStringSync());
+    _checkJsonValue(relativePath, decoded, forbiddenWords, violations);
+  } on FormatException {
+    violations.add('$relativePath: invalid JSON file');
+  }
+}
+
+void _checkJsonValue(
+  String relativePath,
+  Object? value,
+  List<String> forbiddenWords,
+  List<String> violations,
+) {
+  if (value is Map<String, Object?>) {
+    for (final entry in value.entries) {
+      _addForbiddenTokens(
+        relativePath,
+        entry.key,
+        forbiddenWords,
+        violations,
+      );
+      _checkJsonValue(relativePath, entry.value, forbiddenWords, violations);
+    }
+  } else if (value is List<Object?>) {
+    for (final item in value) {
+      _checkJsonValue(relativePath, item, forbiddenWords, violations);
+    }
+  } else if (value is String) {
+    _addForbiddenTokens(relativePath, value, forbiddenWords, violations);
+  }
+  // Numeric measurements, prices, rewards and IDs are data, not identifiers.
 }
 
 void _checkArbIdentifiers(
