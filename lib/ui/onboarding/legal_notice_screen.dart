@@ -3,9 +3,14 @@ import 'package:material_ui/material_ui.dart';
 
 /// First-run legal and educational-purpose notice.
 class LegalNoticeScreen extends StatefulWidget {
-  const LegalNoticeScreen({required this.onAccept, super.key});
+  const LegalNoticeScreen({
+    required this.onAccept,
+    required this.selectedLocale,
+    super.key,
+  });
 
   final VoidCallback onAccept;
+  final ValueNotifier<Locale?> selectedLocale;
 
   @override
   State<LegalNoticeScreen> createState() => _LegalNoticeScreenState();
@@ -40,6 +45,38 @@ class _LegalNoticeScreenState extends State<LegalNoticeScreen> {
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 20),
+                  Text(
+                    _t(context, 'Sprache', 'Language'),
+                    style: theme.textTheme.titleMedium,
+                  ),
+                  ValueListenableBuilder<Locale?>(
+                    valueListenable: widget.selectedLocale,
+                    builder: (context, selectedLocale, _) {
+                      final currentLocale =
+                          selectedLocale ?? Localizations.localeOf(context);
+                      return DropdownButton<Locale>(
+                        value: currentLocale.languageCode == 'en'
+                            ? const Locale('en')
+                            : const Locale('de'),
+                        items: const [
+                          DropdownMenuItem(
+                            value: Locale('de'),
+                            child: Text('Deutsch'),
+                          ),
+                          DropdownMenuItem(
+                            value: Locale('en'),
+                            child: Text('English'),
+                          ),
+                        ],
+                        onChanged: (locale) {
+                          if (locale != null) {
+                            widget.selectedLocale.value = locale;
+                          }
+                        },
+                      );
+                    },
+                  ),
+                  const SizedBox(height: 12),
                   _notice(
                     context,
                     _t(
