@@ -907,6 +907,116 @@
       "layer": "sprites/equipment",
       "visual_review": "confirmed",
       "mapping_note": "Explicit S01_growshop manifest reconciliation; source matched by asset description and grid/frame specification."
+    },
+    {
+      "source_filename": "1797155344347.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/floor_props__grid3x2__m_NEW.jpg",
+      "detected_content": "Sechs Shop-Versorgungsprops: Substrat, Kartons, Kisten, Schirmständer und Rollenware.",
+      "mode": "grid3x2",
+      "size_class": "m",
+      "layer": "l2_dynamic",
+      "visual_review": "confirmed",
+      "mapping_note": "Explicit S01 manifest reconciliation; asset description and grid/frame dimensions match the manifest."
+    },
+    {
+      "source_filename": "1797155347969.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/shelf_set_a__grid3x3__s_NEW.jpg",
+      "detected_content": "Neun Growshop-Equipment- und Produktgruppen in einem visuell erkennbaren 3×3-Raster, darunter Behälter, Messgeräte, Ventilatoren und Zubehör.",
+      "mode": "grid3x3",
+      "size_class": "s",
+      "layer": "l2_dynamic",
+      "visual_review": "confirmed",
+      "mapping_note": "Explicit S01 manifest reconciliation; asset description and grid/frame dimensions match the manifest."
+    },
+    {
+      "source_filename": "1797155408207.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/shelf_set_b__grid4x4__s_NEW.jpg",
+      "detected_content": "16 verschiedene Equipment-Props, unter anderem Controller, Behälter, Netze, Lampen und Pflegemittel.",
+      "mode": "grid4x4",
+      "size_class": "s",
+      "layer": "l2_dynamic",
+      "visual_review": "confirmed",
+      "mapping_note": "Explicit S01 manifest reconciliation; asset description and grid/frame dimensions match the manifest."
+    },
+    {
+      "source_filename": "1797155410378.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/counter_props_s__grid4x3__s_NEW.jpg",
+      "detected_content": "12 Shop-Theken- und Kassenprops wie Kasse, Produktdisplay, Vorratsglas, Ventilator und Werkzeug.",
+      "mode": "grid4x3",
+      "size_class": "s",
+      "layer": "l2_dynamic",
+      "visual_review": "confirmed",
+      "mapping_note": "Explicit S01 manifest reconciliation; asset description and grid/frame dimensions match the manifest."
+    },
+    {
+      "source_filename": "1797155412412.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/wall_posters_chalk__grid4x3__s_NEW.jpg",
+      "detected_content": "12 kleine illustrierte Growshop-Poster und Infokarten mit Pflanzen-, Klima- und Pflegehinweisen.",
+      "mode": "grid4x3",
+      "size_class": "m",
+      "layer": "l2_dynamic",
+      "visual_review": "confirmed",
+      "mapping_note": "Explicit S01 manifest reconciliation; asset description and grid/frame dimensions match the manifest."
+    },
+    {
+      "source_filename": "1797155418766.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/cat_sleep__loop4x4__s_NEW.jpg",
+      "detected_content": "16 Varianten einer schlafenden orangefarbenen Shop-Katze in zusammengerollter Pose.",
+      "mode": "grid4x4",
+      "size_class": "s",
+      "layer": "l2_dynamic",
+      "visual_review": "confirmed",
+      "mapping_note": "Explicit S01 manifest reconciliation; asset description and grid/frame dimensions match the manifest."
+    },
+    {
+      "source_filename": "1797155422390.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/cat_wake_greet__loop4x4__s_NEW.jpg",
+      "detected_content": "16 Katzen-Posen und Zustände, darunter Sitzen, Liegen, Lecken und Aufstehen.",
+      "mode": "grid4x4",
+      "size_class": "s",
+      "layer": "l2_dynamic",
+      "visual_review": "confirmed",
+      "mapping_note": "Explicit S01 manifest reconciliation; asset description and grid/frame dimensions match the manifest."
+    },
+    {
+      "source_filename": "1797155424179.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/cat_groom_settle__loop4x3__s_NEW.jpg",
+      "detected_content": "12 Katzen-Posen mit Sitzen, Pfotenheben, Gähnen, Miauen und Putzen.",
+      "mode": "grid4x3",
+      "size_class": "s",
+      "layer": "l2_dynamic",
+      "visual_review": "confirmed",
+      "mapping_note": "Explicit S01 manifest reconciliation; asset description and grid/frame dimensions match the manifest."
+    },
+    {
+      "source_filename": "1797155441485.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/counter_small_props__grid5x4__xs_NEW.jpg",
+      "detected_content": "20 kleine Shop- und Pflegeprops, darunter Messgerät, Gießkanne, Sprüher, Schere, Töpfe und Werkzeuge.",
+      "mode": "grid5x4",
+      "size_class": "s",
+      "layer": "l2_dynamic",
+      "visual_review": "confirmed",
+      "mapping_note": "Explicit S01 manifest reconciliation; asset description and grid/frame dimensions match the manifest."
+    },
+    {
+      "source_filename": "1797155444839.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/mug_steam__loop5x4__xs_NEW.jpg",
+      "detected_content": "20 Getränkebecher-Varianten in fünf Spalten und vier Getränkereihen.",
+      "mode": "grid5x4",
+      "size_class": "xs",
+      "layer": "l2_dynamic",
+      "visual_review": "confirmed",
+      "mapping_note": "Explicit S01 manifest reconciliation; asset description and grid/frame dimensions match the manifest."
+    },
+    {
+      "source_filename": "1797155534948.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l4_fx_light/lights_ceiling_on__full__raw_NEW.jpg",
+      "detected_content": "Drei warme weiße Deckenlichtkegel auf schwarzem Hintergrund für Screen-Blend.",
+      "mode": "full",
+      "size_class": "raw",
+      "layer": "l4_fx_light",
+      "visual_review": "confirmed",
+      "mapping_note": "Explicit S01 manifest reconciliation; asset description and grid/frame dimensions match the manifest."
     }
   ]
 }
