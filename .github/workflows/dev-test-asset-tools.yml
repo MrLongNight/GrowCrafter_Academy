@@ -5,11 +5,13 @@ on:
     paths:
       - "tool/assets/**"
       - ".github/workflows/assets-process-one-scene.yml"
+      - ".github/workflows/assets-process-chroma.yml"
       - ".github/workflows/dev-test-asset-tools.yml"
   pull_request:
     paths:
       - "tool/assets/**"
       - ".github/workflows/assets-process-one-scene.yml"
+      - ".github/workflows/assets-process-chroma.yml"
       - ".github/workflows/dev-test-asset-tools.yml"
   workflow_dispatch:
 

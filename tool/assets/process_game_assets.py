@@ -9,6 +9,7 @@ import numpy as np
 from scipy import ndimage
 from typing import Any
 from asset_selection import resolve_asset_selection
+from two_pass_keyer import remove_key_two_pass
 
 EXTS = {".png", ".jpg", ".jpeg", ".webp"}
 KEY_OUTER_TOLERANCE = 64.0
@@ -388,7 +389,7 @@ def _encode(image,path,size_class):
     else: image=image.convert("RGB")
     image.save(path,format="WEBP",quality=90,method=6,lossless=(size_class=="xs"),exact=True)
 
-def _plan(source,info,root=None,warning_sink=None):
+def _plan(source,info,root=None,warning_sink=None,keying_pipeline="legacy",key_diagnostics=None):
     name,mode,size=info["name"],info["mode"],info["size"]
     warning_sink=warning_sink if warning_sink is not None else []
     raw=Image.open(source).convert("RGBA")
@@ -405,10 +406,22 @@ def _plan(source,info,root=None,warning_sink=None):
     keep_regions=integration.get("keep_magenta_regions") if isinstance(integration,dict) else None
     if keep_regions is None:
         keep_regions=resolved.get("keep_magenta_regions")
+    key_profile=integration.get("key_profile") if isinstance(integration,dict) else None
+    if key_profile is None:
+        key_profile=resolved.get("key_profile","auto")
 
     if raw.getchannel("A").getextrema()[0]<255:
         warning_sink.append("Source already contains alpha; existing transparency is preserved while visible key pixels are processed.")
     def key_image(frame):
+        if keying_pipeline=="two-pass":
+            keyed,diagnostics=remove_key_two_pass(
+                frame,background=background,tolerance=tolerance,
+                keep_magenta_regions=keep_regions,profile=key_profile or "auto",
+                warning_sink=warning_sink
+            )
+            if key_diagnostics is not None:
+                key_diagnostics.append(diagnostics)
+            return keyed
         return remove_key(
             frame,background=background,tolerance=tolerance,
             keep_magenta_regions=keep_regions,warning_sink=warning_sink
@@ -702,7 +715,65 @@ def _apply_scene_integration_to_existing(meta,source,root,matched_sink=None):
     return changed
 
 
-def process_file(source,root,qa_dir,approved_stale=False):
+def _write_key_diagnostics(diagnostics,source,root,diagnostics_dir):
+    """Write side-by-side source, pass-A, pass-B and final-alpha diagnostics."""
+    if not diagnostics or diagnostics_dir is None:
+        return None, None
+    source_path=Path(source)
+    try:
+        relative=source_path.resolve().relative_to(Path(root).resolve())
+    except ValueError:
+        relative=Path(source_path.name)
+    destination=Path(diagnostics_dir)/relative.parent/(relative.stem+"_key_diagnostics.png")
+    destination.parent.mkdir(parents=True,exist_ok=True)
+    panel_width,panel_height,label_height=240,180,24
+    panel_labels=("Original","Pass A · außen","Pass B · innen/Kante","Finale Freistellung")
+    board=Image.new("RGB",(panel_width*4,(panel_height+label_height)*len(diagnostics)),(232,232,232))
+    draw=ImageDraw.Draw(board)
+    records=[]
+    for index,item in enumerate(diagnostics,1):
+        source_image=item["source"].convert("RGB")
+        pass_a=item["pass_a_mask"].convert("RGB")
+        pass_b=item["pass_b_mask"].convert("RGB")
+        final=item["result"].convert("RGBA")
+        checker=Image.new("RGBA",final.size,(220,220,220,255))
+        checker_draw=ImageDraw.Draw(checker)
+        for y in range(0,final.height,12):
+            for x in range(0,final.width,12):
+                if (x//12+y//12)%2:
+                    checker_draw.rectangle((x,y,x+11,y+11),fill=(180,180,180,255))
+        checker.alpha_composite(final)
+        panels=(source_image,pass_a,pass_b,checker.convert("RGB"))
+        y_offset=(index-1)*(panel_height+label_height)
+        for panel_index,(label,panel) in enumerate(zip(panel_labels,panels)):
+            x_offset=panel_index*panel_width
+            draw.text((x_offset+5,y_offset+4),label,fill=(20,20,20))
+            panel=panel.copy()
+            panel.thumbnail((panel_width-8,panel_height-8),Image.Resampling.LANCZOS)
+            px=x_offset+(panel_width-panel.width)//2
+            py=y_offset+label_height+(panel_height-panel.height)//2
+            board.paste(panel,(px,py))
+        records.append({
+            "frame":index,
+            "profile":item.get("profile"),
+            "metrics":item.get("metrics",{}),
+            "key_rgb":item.get("key_rgb"),
+            "stage_a_pixels":item.get("stage_a_pixels",0),
+            "stage_b_enclosed_pixels":item.get("stage_b_enclosed_pixels",0),
+            "stage_b_edge_pixels":item.get("stage_b_edge_pixels",0),
+            "stage_b_unremoved_small_components":item.get("stage_b_unremoved_small_components",0),
+        })
+    board.save(destination,format="PNG",optimize=True)
+    metadata_path=destination.with_suffix(".json")
+    metadata_path.write_text(
+        json.dumps({"source":relative.as_posix(),"pipeline":"two_pass_v1","frames":records},
+                   ensure_ascii=False,indent=2)+"\n",
+        encoding="utf-8"
+    )
+    return destination,metadata_path
+
+
+def process_file(source,root,qa_dir,approved_stale=False,keying_pipeline="legacy",diagnostics_dir=None):
     info=parse_source_name(source)
     integration=_scene_integration_metadata(source,root)
     resolved=integration.get("integration_resolved",{}) if isinstance(integration,dict) else {}
@@ -731,7 +802,8 @@ def process_file(source,root,qa_dir,approved_stale=False):
         )
 
     keyer_warnings=[]
-    plan=_plan(source,info,root,keyer_warnings)
+    key_diagnostics=[]
+    plan=_plan(source,info,root,keyer_warnings,keying_pipeline,key_diagnostics)
     outputs=[]; records=[]; failures=[]
     layout=integration.get("layout") if isinstance(integration,dict) else None
     if not layout:
@@ -759,7 +831,7 @@ def process_file(source,root,qa_dir,approved_stale=False):
         out,record=_save(
             image,source,stem,info["size"],anchor,offset,
             frames_per_sequence if row_grouped else len(plan),
-            edges,check_key_halo,approved_stale,require_transparency,forced_failure
+            edges,check_key_halo,(approved_stale or keying_pipeline=="two-pass"),require_transparency,forced_failure
         )
         if integration:
             _apply_scene_integration_to_record(record,integration)
@@ -768,6 +840,24 @@ def process_file(source,root,qa_dir,approved_stale=False):
         outputs.append(out); records.append(record)
         if record.get("status")=="FAIL" or record.get("reason"):
             failures.append(f"{record.get('file',out.name)}: {record.get('reason') or 'QA failure'}")
+
+    if keying_pipeline=="two-pass" and key_diagnostics:
+        diagnostic_image,diagnostic_json=_write_key_diagnostics(
+            key_diagnostics,source,root,diagnostics_dir
+        )
+        for index,record in enumerate(records):
+            if index>=len(key_diagnostics):
+                break
+            item=key_diagnostics[index]
+            record["keying_pipeline"]="two_pass_v1"
+            record["key_profile"]=item.get("profile")
+            record["key_metrics"]=item.get("metrics",{})
+            record["key_stage_a_pixels"]=item.get("stage_a_pixels",0)
+            record["key_stage_b_enclosed_pixels"]=item.get("stage_b_enclosed_pixels",0)
+            record["key_stage_b_edge_pixels"]=item.get("stage_b_edge_pixels",0)
+            if diagnostic_image is not None:
+                record["key_diagnostics_image"]=diagnostic_image.as_posix()
+                record["key_diagnostics_metadata"]=diagnostic_json.as_posix()
     return outputs,records,failures
 
 
@@ -897,7 +987,7 @@ def _write_process_summary(
         handle.write("\n".join(lines) + "\n")
 
 
-def process_root(root="game_assets",qa_dir="build/asset-qa",only=None,force=False,plan=None):
+def process_root(root="game_assets",qa_dir="build/asset-qa",only=None,force=False,plan=None,keying_pipeline="legacy",diagnostics_dir=None):
     root=Path(root).resolve(); qa_dir=Path(qa_dir).resolve()
     if not root.is_dir(): raise FileNotFoundError(f"Asset root not found: {root}")
     result={"processed":0,"skipped":0,"metadata_updated":[],"failed_sources":[],"fail_frames":[]}
@@ -994,7 +1084,7 @@ def process_root(root="game_assets",qa_dir="build/asset-qa",only=None,force=Fals
             print(f"Processing image source: {relative_source}",flush=True)
             try:
                 stale_ok=bool(plan_item and plan_item.get("stale_ok"))
-                outs,records,failures=process_file(source,root,qa_dir,approved_stale=stale_ok)
+                outs,records,failures=process_file(source,root,qa_dir,approved_stale=stale_ok,keying_pipeline=keying_pipeline,diagnostics_dir=diagnostics_dir)
                 if stale_ok:
                     metadata_changed=_mark_approved_records_stale(meta,records) or metadata_changed
                 names={record["file"] for record in records}
@@ -1044,6 +1134,8 @@ def main():
     p.add_argument("--plan",help="Process only render/metadata_only items from build/plan.json")
     p.add_argument("--gate-result",help="Evaluate a previously written process result without rerendering assets.")
     p.add_argument("--result-file",default="build/asset-qa/process_result.json")
+    p.add_argument("--keying-pipeline",choices=("legacy","two-pass"),default="legacy",help="Select legacy keying or the separate two-pass magenta pipeline.")
+    p.add_argument("--diagnostics-dir",default=None,help="Write integrated alpha-mask/keying comparison panels for the two-pass pipeline.")
     a=p.parse_args()
     root=Path(a.root)
     if a.force and (a.plan or not a.only):
@@ -1058,7 +1150,7 @@ def main():
     else:
         try:
             plan_data=json.loads(Path(a.plan).read_text(encoding="utf-8")) if a.plan else None
-            result=process_root(a.root,a.qa_dir,a.only,a.force,plan_data)
+            result=process_root(a.root,a.qa_dir,a.only,a.force,plan_data,a.keying_pipeline,a.diagnostics_dir)
         except Exception as exc:
             result={"processed":0,"skipped":0,"failed_sources":[{"source":"<pipeline>","error":f"{type(exc).__name__}: {exc}"}],"fail_frames":[]}
     waiver_path=root/"qa_waivers.json"

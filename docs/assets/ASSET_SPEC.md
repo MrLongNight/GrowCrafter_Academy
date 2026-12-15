@@ -30,11 +30,11 @@ NO heavy gradients, NO text, NO letters, NO real brands/logos, NO watermarks, NO
 2. **Clean-Plate-Pflicht (`l1_base`):** Szenenhintergründe werden **100 % leer** von allem Beweglichen, Temporären oder Austauschbaren generiert (keine Regalware, keine Personen, keine Tiere, keine Lichtkegel, keine eingeschalteten Lampen). Fenster-/Türflächen für `l0_behind` einfarbig und klar umrahmt anlegen (leicht ausstanzbar).
 3. **16:9-Safe-Area (Schutz gegen 7:4-Beschnitt):** Gemini (Nano Banana) erzeugt die hochauflösenden Roh-Sheets; unabhängig vom Quellformat müssen wichtige Elemente (Regale, Theke, Zelt-Spot, Fenster) mindestens **10 % Abstand zum linken und rechten Bildrand** halten. Die GitHub Action skaliert/croppt verzerrungsfrei auf exakt `1920×1080`.
 4. **Schattenfreies Freistellen (`trans` / `crop` / `grid` / `loop`):**
-   - Bevorzugt echtes transparentes PNG; alternativ flaches Vollton-Magenta (`#FF00FE`).
+   - Bevorzugt echtes transparentes PNG; alternativ flaches Vollton-Magenta (`#FF00FF`).
    - Pflichtverbot in jedem Sprite-Prompt:
-     `Entire background is a completely flat, uniform solid pure magenta (#FF00FE). Strictly NO drop shadows, NO cast shadows, NO floor shadows, NO ground plane, NO grid lines, NO borders, NO boxes. The hex code #FF00FE is a color value only and must not be rendered as text. Do not render any text.`
+     `Entire background is a completely flat, uniform solid pure magenta (#FF00FF). Strictly NO drop shadows, NO cast shadows, NO floor shadows, NO ground plane, NO grid lines, NO borders, NO boxes. The hex code #FF00FF is a color value only and must not be rendered as text. Do not render any text.`
    - **Keine Schatten-Rettung:** Eingebackene graue/schwarze Außenschatten gelten als Ausschuss (`_FAIL`) und werden nicht durch aggressives Keying „gerettet“.
-   - **Automatische Eck-Messung:** Weil Generatoren oft z. B. `RGB(236, 19, 145)` statt exakt `#FF00FE` ausgeben, misst `process_game_assets.py` die tatsächliche Magenta-Key-Farbe robust am Bildrand. Ohne explizite Key-Direktive wird ausschließlich eine als Magenta erkannte Farbe automatisch entfernt; beliebige einfarbige Ecken (z. B. Grün oder Beige) werden nicht als Key interpretiert.
+   - **Automatische Eck-Messung:** Weil Generatoren oft z. B. `RGB(236, 19, 145)` statt exakt `#FF00FF` ausgeben, misst `process_game_assets.py` die tatsächliche Magenta-Key-Farbe robust am Bildrand. Ohne explizite Key-Direktive wird ausschließlich eine als Magenta erkannte Farbe automatisch entfernt; beliebige einfarbige Ecken (z. B. Grün oder Beige) werden nicht als Key interpretiert.
    - **Matte & Farbsäume:** Das Sheet wird zuerst in Zellen zerlegt; jede Zelle erhält eine eigene Matte. Harte Key-Pixel werden transparent, halbtransparente Kanten werden über die jeweils nächste sichere Motivfarbe rekonstruiert (lokale Foreground-Projektion statt globalem Maximal-Kontrast). Verdeckte Key-Farbinseln innerhalb eines Motivs werden ebenfalls entfernt; echte magentafarbene LEDs/Details müssen über `keep_magenta_regions` ausdrücklich geschützt werden.
    - **Texture-Edge-Bleed:** Unter vollständig transparenten Randpixeln wird die RGB-Farbe des nächsten sichtbaren Motivpixels bis zu 2 px erweitert, ohne den Alpha-Kanal zu verändern. Das reduziert Magenta-Säume beim Skalieren und beim Sampling durch die Game-Engine.
    - **Kein aggressives Keying:** Fehlender deklarierter Key, falsche Key-Farbe oder unerwartet leere Ergebnisse bleiben QA-Fehler/Warnungen; Toleranzen werden nicht automatisch erhöht, um mangelhafte Quellen zu erzwingen.
@@ -134,3 +134,24 @@ Die manuell gestarteten Workflows (`.github/workflows/assets-process-one-scene.y
 - **Außenschatten-Verdacht:** Weiche halbtransparente Grauschleier unterhalb der Objektkontur → `_FAIL`
 
 Alle Prüfergebnisse landen in `QA_REPORT.md` im jeweiligen Ordner + als Checkerboard-Kontaktbogen im Action-Artefakt `growcrafter-asset-qa`. Erst deine manuelle Umbenennung von `_QA` → `_OK` schaltet ein Asset für den Runtime-Export (`assets/`) frei.
+
+
+---
+
+## 9. Neuer Zwei-Pass-Chroma-Workflow
+
+Der neue, eigenständige manuelle Workflow `.github/workflows/assets-process-chroma.yml` verarbeitet eine ausgewählte Szene mit dem neuen `two_pass_v1`-Keyer. Der bisherige One-Scene-Workflow bleibt davon getrennt und verwendet weiterhin den bisherigen Keyer.
+
+### Ablauf
+
+1. Drive-Inventar, Szenenmanifest und Summary prüfen; im Dry Run werden keine Bilddateien heruntergeladen.
+2. Manifestquellen der ausgewählten Szene auflösen und die Szenengrenze strikt validieren.
+3. **Pass A – Außenbereich:** Magenta-Kernpixel werden zunächst nur dann entfernt, wenn sie über zusammenhängende Farbflächen mit dem Bildrand verbunden sind. Ein lokaler weicher Randbereich behandelt Antialiasing und JPEG-Übergänge.
+4. **Pass B – Innenbereiche und Kanten:** Ausreichend große, eingeschlossene Magenta-Kernflächen werden separat entfernt. Eine enge lokale Kantenprüfung reduziert verbliebene Magenta-Farbmischungen, ohne die globale Farbtoleranz zu erhöhen.
+5. Die automatische Profilwahl bewertet Kantenhärte, Kontur-/Detailgrad und den gemessenen Kontrast des Vordergrunds zu Magenta. Profile: `hard_edge`, `soft_edge`, `fine_detail`, `low_contrast`. Ein Asset kann das Profil über `key_profile` im Manifest bzw. im aufgelösten Integrationsdatensatz überschreiben.
+6. Im regulären QA-Lauf entstehen Vergleichsansichten aus Original, Alpha-Maske nach Pass A, Alpha-Maske nach Pass B und finaler Freistellung auf Checkerboard. Profil, Messwerte und entfernte Pixelbereiche werden zusätzlich als JSON protokolliert.
+7. Nur bei erfolgreicher Verarbeitung und bestandenem QA-Gate werden die Ergebnisse der ausgewählten Szene nach `main` übernommen. QA-Freigabe (`_OK`) und Runtime-Promotion bleiben manuell.
+
+Der Keyer bleibt ein klassisches, CPU-basiertes Magenta-Verfahren. Es gibt keine KI-Segmentierung und keine GPU-Abhängigkeit. Die Farberkennung bleibt auf den deklarierten bzw. am Bildrand gemessenen Magenta-Key ausgerichtet. Neue Prompts verwenden #FF00FF; vorhandene Manifeste mit #FF00FE bleiben kompatibel. Die wesentliche Änderung ist die räumliche Trennung zwischen äußerem Hintergrund, eingeschlossenen Bereichen und Kantenresten.
+
+Der Workflow startet ausschließlich über `workflow_dispatch`; weder Push- noch Pull-Request-Ereignisse lösen eine Asset-Verarbeitung aus.
