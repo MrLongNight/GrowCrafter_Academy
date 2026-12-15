@@ -1,3 +1,6 @@
+import 'package:flutter/foundation.dart'
+    show debugDefaultTargetPlatformOverride, TargetPlatform;
+import 'package:flutter/services.dart' show MethodCall, SystemChannels;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
@@ -131,6 +134,22 @@ void main() {
   testWidgets('shows plant metrics and waters through PlayerActions', (
     tester,
   ) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    final platformCalls = <MethodCall>[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        platformCalls.add(call);
+        return null;
+      },
+    );
+    addTearDown(() {
+      debugDefaultTargetPlatformOverride = null;
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      );
+    });
     final container = await pumpGrowRoom(tester);
 
     expect(find.text('Pflanzen & Pflanzplätze'), findsOneWidget);
@@ -145,6 +164,14 @@ void main() {
     expect(
       container.read(gameSessionProvider)!.plants.single.moisture,
       greaterThan(10),
+    );
+    expect(
+      platformCalls.any(
+        (call) =>
+            call.method == 'HapticFeedback.vibrate' &&
+            (call.arguments as Map)['type'] == 'lightImpact',
+      ),
+      isTrue,
     );
     expect(tester.takeException(), isNull);
   });
