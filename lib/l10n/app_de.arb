@@ -300,9 +300,7 @@
   "settings_screen_legal_status_disclaimer": "Die Angaben beschreiben den dokumentierten Rechtsstand für die spielinterne Darstellung und ersetzen keine Rechtsberatung. Vor einer Veröffentlichung muss der aktuelle Gesetzestext erneut geprüft werden.",
   "@settings_screen_legal_status_disclaimer": {
     "description": "Legal information disclaimer shown in settings."
-  }
-,
-
+  },
   "harvest_screen_title": "Ernte & Trocknung",
   "harvest_screen_refresh": "Mit Simulationszeit abgleichen",
   "harvest_screen_sync_failed": "Ernte-Daten konnten nicht aktualisiert werden.",
@@ -315,20 +313,42 @@
   "harvest_screen_stage_stored": "Eingelagert",
   "harvest_screen_stage_spoiled": "Nicht weiterverarbeitbar",
   "harvest_screen_wet_weight": "Frischgewicht: {grams} g",
-  "@harvest_screen_wet_weight": { "placeholders": { "grams": { "type": "String" } } },
+  "@harvest_screen_wet_weight": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
   "harvest_screen_dry_weight": "Aktuelles Trockengewicht: {grams} g",
-  "@harvest_screen_dry_weight": { "placeholders": { "grams": { "type": "String" } } },
+  "@harvest_screen_dry_weight": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
   "harvest_screen_drying_progress": "Trocknungsfortschritt: {percent} %",
-  "@harvest_screen_drying_progress": { "placeholders": { "percent": { "type": "int" } } },
+  "@harvest_screen_drying_progress": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
   "harvest_screen_mold_risk": "Zu hohe Feuchtigkeit hat ein Schimmelrisiko ausgelöst. Dieser Batch kann nicht ins Curing wechseln.",
   "harvest_screen_start_curing": "Ins Curing-Glas geben",
   "harvest_screen_curing_days": "Curing-Zeit: {days} Tage",
-  "@harvest_screen_curing_days": { "placeholders": { "days": { "type": "String" } } },
+  "@harvest_screen_curing_days": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
   "harvest_screen_burp": "Glas lüften",
   "harvest_screen_finish_curing": "Curing abschließen",
   "harvest_screen_stored_notice": "Die Ernte ist im Lager verfügbar.",
   "harvest_screen_spoiled_notice": "Die Trocknung wurde wegen anhaltend hoher Feuchtigkeit als fehlgeschlagen markiert.",
-
-,
-"harvest_screen_harvest_action": "Ernten"
+  "harvest_screen_harvest_action": "Ernten"
 }
