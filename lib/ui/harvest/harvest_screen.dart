@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
 import 'package:growcrafter_academy/core/config/harvest_config.dart';
+import 'package:growcrafter_academy/core/events/game_event.dart';
 import 'package:growcrafter_academy/core/legal/cang_rules.dart';
 import 'package:growcrafter_academy/core/legal/possession_policy.dart';
 import 'package:growcrafter_academy/core/sim/genetics/phenotype.dart';
@@ -521,6 +522,12 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
       }
       final session = ref.read(gameSessionProvider.notifier);
       session.currentState = latestState.copyWith(harvests: nextHarvests);
+      session.pendingEvents = [
+        HarvestReady(
+          dryWeightGrams: report.dryWeightGrams,
+          qualityScore: report.score,
+        ),
+      ];
       session.scheduleSave();
       _lastSyncedSimSeconds = _currentSimSeconds(latestState);
     } on Object {
