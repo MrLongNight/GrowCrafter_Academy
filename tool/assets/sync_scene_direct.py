@@ -47,7 +47,7 @@ def _source_name(asset: dict[str, Any]) -> str | None:
     return None
 
 
-def sync_scene(folder_id: str, root: Path, scene_id: str) -> dict[str, Any]:
+def sync_scene(folder_id: str, root: Path, scene_id: str, *, download_images: bool = True) -> dict[str, Any]:
     import requests
 
     scene_id = validate_scene_id(scene_id)
@@ -264,15 +264,16 @@ def sync_scene(folder_id: str, root: Path, scene_id: str) -> dict[str, Any]:
         raise ValueError(f"Unmapped Drive image(s) for {scene_id}: {unused}; no images downloaded")
 
     downloaded = 0
-    for file_id, relative, destination in assignments:
-        if destination.exists() and not use_gdown:
-            content = _download(session, file_id, token, api_key)
-            if destination.read_bytes() == content:
-                continue
-            destination.write_bytes(content)
-        else:
-            download_to_path(file_id, destination)
-        downloaded += 1
+    if download_images:
+        for file_id, relative, destination in assignments:
+            if destination.exists() and not use_gdown:
+                content = _download(session, file_id, token, api_key)
+                if destination.read_bytes() == content:
+                    continue
+                destination.write_bytes(content)
+            else:
+                download_to_path(file_id, destination)
+            downloaded += 1
 
     report = {
         "scene_id": scene_id,
@@ -280,6 +281,7 @@ def sync_scene(folder_id: str, root: Path, scene_id: str) -> dict[str, Any]:
         "manifest_asset_count": len(assets),
         "validated_inventory_count": inventory_count,
         "downloaded_images": downloaded,
+        "images_downloaded": download_images,
         "scene_directory": scene_dir.as_posix(),
         "documents": [manifest_path.as_posix(), summary_path.as_posix()],
         "images": [destination.relative_to(root).as_posix() for _, _, destination in assignments],
@@ -294,9 +296,17 @@ def main() -> int:
     parser.add_argument("--root", default="game_assets")
     parser.add_argument("--scene-id", required=True)
     parser.add_argument("--report", default="build/scene_direct_sync_report.json")
+    parser.add_argument(
+        "--documents-only",
+        action="store_true",
+        help="Validate the complete Drive image inventory and mappings without downloading image files.",
+    )
     args = parser.parse_args()
     try:
-        report = sync_scene(args.folder_id, Path(args.root), args.scene_id)
+        report = sync_scene(
+            args.folder_id, Path(args.root), args.scene_id,
+            download_images=not args.documents_only,
+        )
         output = Path(args.report)
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
