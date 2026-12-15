@@ -261,6 +261,19 @@ def remove_key(image,background=None,tolerance=12,keep_magenta_regions=None,
     output_alpha=np.clip(alpha_original*key_alpha,0.0,1.0)
     output_alpha[keep]=alpha_original[keep]
     pixels[:,:,3]=np.rint(output_alpha*255.0).astype(np.uint8)
+
+    # Extend foreground RGB a few pixels underneath zero-alpha areas. This
+    # colour bleed leaves transparency untouched but prevents magenta fringes
+    # when game engines sample straight-alpha textures or resize WebP sprites.
+    transparent=output_alpha<=0.03
+    visible_foreground=(output_alpha>0.03)&visible
+    if transparent.any() and visible_foreground.any():
+        distances,nearest=ndimage.distance_transform_edt(
+            transparent,return_distances=True,return_indices=True
+        )
+        bleed=transparent&(distances<=2.0)
+        pixels[:,:,:3][bleed]=pixels[nearest[0][bleed],nearest[1][bleed],:3]
+
     return Image.fromarray(pixels,mode="RGBA")
 
 
