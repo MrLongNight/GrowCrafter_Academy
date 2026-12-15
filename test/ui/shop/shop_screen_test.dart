@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
@@ -10,6 +11,9 @@ import 'package:material_ui/material_ui.dart';
 
 void main() {
   Future<void> pumpShop(WidgetTester tester) async {
+    // Resolve the asynchronous asset reads before entering the widget's fake clock.
+    await rootBundle.loadString('assets/data/catalog.json');
+    await rootBundle.loadString('assets/data/course_unlock_map.json');
     final initialState = GameState.initial(
       nowUtc: DateTime.utc(2026, 1),
       rng: SeededRng(1),
