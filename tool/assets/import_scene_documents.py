@@ -174,7 +174,10 @@ def _apply_replacement_links(records: list[dict[str, Any]]) -> list[dict[str, st
 
 
 def _mapping_audit(
-    scene: str, manifest_assets: list[dict[str, Any]], mapping: dict[str, Any]
+    scene: str,
+    manifest_assets: list[dict[str, Any]],
+    mapping: dict[str, Any],
+    root: Path | None = None,
 ) -> tuple[list[dict[str, str]], list[dict[str, str]]]:
     """Report manifest targets without transfer mappings and scene mappings without manifests."""
     entries = mapping.get("items", []) if isinstance(mapping, dict) else []
@@ -207,14 +210,24 @@ def _mapping_audit(
         }
         for stem, asset in manifest_targets.items() if stem not in mapped_targets
     ]
-    orphaned = [
-        {
+    orphaned = []
+    for stem, entry in mapped_targets.items():
+        if stem in manifest_targets:
+            continue
+        target = str(entry.get("repo_target_path") or entry.get("target_path") or entry.get("repo_path"))
+        if root is not None:
+            parts = PurePosixPath(target.replace("\\", "/")).parts
+            if len(parts) >= 4 and parts[:3] == ("game_assets", "scenes", scene):
+                existing_target = root.joinpath(*parts[1:])
+                if existing_target.is_file():
+                    # Existing scene assets outside a correction-only manifest are baseline,
+                    # not orphaned downloads.
+                    continue
+        orphaned.append({
             "scene": scene,
             "source": str(entry.get("source_filename") or "?"),
-            "target": str(entry.get("repo_target_path") or entry.get("target_path") or entry.get("repo_path")),
-        }
-        for stem, entry in mapped_targets.items() if stem not in manifest_targets
-    ]
+            "target": target,
+        })
     return unused, orphaned
 
 
@@ -343,7 +356,7 @@ def import_scene_documents(
                 source_manifest=manifest_path.name,
             )
             if mapping_available:
-                unused, orphaned = _mapping_audit(scene, entries, mapping)
+                unused, orphaned = _mapping_audit(scene, entries, mapping, root)
                 unused_manifest_entries.extend(unused)
                 orphan_sources.extend(orphaned)
             if compiled["errors"]:
