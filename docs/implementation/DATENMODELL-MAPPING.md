@@ -115,3 +115,7 @@ Die neue Unlock-Beziehung ist andersherum und granularer als das MVP-Mapping:
 ## 7. DMI-02 – Kursnavigation
 
 Der detaillierte Abgleich der neuen Track-/Stage-/Unit-Hierarchie, der MVP-Kerntracks T1/T8/T9, der Prüfungsgrenzen und der 24 fehlenden Seminar-Units ist in [DMI-02-Kursstruktur-Mapping](DMI-02-KURSSTRUKTUR-MAPPING.md) dokumentiert. Die bestehende `Course → CoursePart → Section`-Domäne bleibt davon getrennt.
+
+## 8. DMI-03 – Growshop
+
+Der detaillierte Abgleich von 148 Produkten/28 Marken, 13 Quellkategorien, Unlock-Beziehungen, Preisen, Verbrauch/Haltbarkeit, `sim_stats`, Inventar-IDs und Equipment-Slots ist in [DMI-03-Growshop-Mapping](DMI-03-GROWSHOP-MAPPING.md) dokumentiert. Es wurden keine bestehenden MVP-Shop-, Kauf-, Inventar- oder Equipment-Verträge geändert.
