@@ -15,7 +15,7 @@
 | Kauf-/Inventarlogik | `lib/core/economy/shop_service.dart` | Kauf prüft genau eine `categoryId` gegen `CourseUnlockState.unlockedCategoryIds`; Inventar und Equipment referenzieren stabile Artikel-IDs. |
 | UI / Laden | `lib/ui/shop/shop_screen.dart` | Lädt ausschließlich `assets/data/catalog.json` und `assets/data/course_unlock_map.json`; die zwei Tabs sind Katalog und Inventar. |
 | Unlock-Mapping | `lib/core/courses/course_unlock_models.dart` | `CourseUnlockMap` ordnet jeden bestehenden Kursteil genau einer Shop-Kategorie zu. |
-| Aktuelle Daten | `assets/data/catalog.json`, `assets/data/course_unlock_map.json` | 22 MVP-Artikel und sieben Kursabschnitte/Kategorien. |
+| Aktuelle Daten | `assets/data/catalog.json`, `assets/data/course_unlock_map.json` | 23 MVP-Artikel und sieben Kursabschnitte/Kategorien. |
 
 **Kompatibilitätsgrenze:** `ShopCatalog` kann die neuen Growshop-Produkte nicht direkt lesen. Die neue Datei hat ein anderes Root-Schema und keine MVP-Felder wie `categoryId`, `nameKey`, `basePrice` oder `starterSetup`. `ShopService` benötigt außerdem eine einzelne Kategorie pro kaufbarem Artikel und die vorhandene Inventory-/Equipment-Identität.
 
