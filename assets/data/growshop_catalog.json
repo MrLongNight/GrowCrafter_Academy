@@ -924,7 +924,7 @@
         "controller_port": true,
         "heat_factor": 0.7
       },
-      "tradeoff_summary": "Getrennt steuerbarer Vegetations- und Blütekanal; Spitzenwert für High-PPFD & CO2."
+      "tradeoff_summary": "Getrennt steuerbarer Vegetations- und Blütekanal; Spitzenwert für hoher PPFD & CO2."
     },
     {
       "id": "vent_t1_01",
@@ -1032,7 +1032,7 @@
       "tier": 2,
       "tier_slot": "balanced",
       "brand_id": "brummfrei",
-      "name": "WhisperEC 420 + 2x Schwenk-Umluft",
+      "name": "WhisperEC 400 + 2x Schwenk-Umluft",
       "price_eur": 229,
       "price_coins": 229,
       "unlock_any_of": [
@@ -1883,7 +1883,7 @@
       "tier": 3,
       "tier_slot": "balanced",
       "brand_id": "faserfluss",
-      "name": "High-Density Steinwolle-Slabs (3er) + Crop-Steering-Tisch",
+      "name": "Dichte Steinwolle-Slabs (3er) + Crop-Steering-Tisch",
       "price_eur": 189,
       "price_coins": 189,
       "unlock_any_of": [
@@ -3537,7 +3537,7 @@
         "high_ppfd_unlocked": 1400,
         "trgs900_safety_cutoff_ppm": 5000
       },
-      "tradeoff_summary": "Schaltet High-PPFD (>1000 µmol/m²/s) wirtschaftlich frei; automatische Sicherheitsabschaltung."
+      "tradeoff_summary": "Schaltet hoher PPFD (>1000 µmol/m²/s) wirtschaftlich frei; automatische Sicherheitsabschaltung."
     },
     {
       "id": "sem07_01",
