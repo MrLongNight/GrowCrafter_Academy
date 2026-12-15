@@ -31,8 +31,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(locale.value?.languageCode, 'en');
 
-    final acknowledgement =
-        find.byKey(const Key('legal-notice-acknowledgement'));
+    final acknowledgement = find.byKey(
+      const Key('legal-notice-acknowledgement'),
+    );
     await tester.ensureVisible(acknowledgement);
     await tester.tap(acknowledgement);
     await tester.pump();
