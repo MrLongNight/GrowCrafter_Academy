@@ -56,10 +56,8 @@ void main() {
   testWidgets('supports 1.3x text scaling and labels the grow-room action', (
     tester,
   ) async {
-    tester.binding.platformDispatcher.textScalerTestValue = TextScaler.linear(
-      1.3,
-    );
-    addTearDown(tester.binding.platformDispatcher.clearTextScalerTestValue);
+    tester.binding.platformDispatcher.textScaleFactorTestValue = 1.3;
+    addTearDown(tester.binding.platformDispatcher.clearTextScaleFactorTestValue);
     tester.view.physicalSize = const Size(360, 800);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
