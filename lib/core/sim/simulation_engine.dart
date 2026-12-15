@@ -130,7 +130,23 @@ final class SimulationEngine {
         lightOn: lightOn,
       );
       plants.add(result.plant);
-      events.addAll(result.events);
+      for (final event in result.events) {
+        if (event is PlantDied) {
+          events.add(
+            PlantDied(
+              cause: event.cause,
+              contributingFactors: event.contributingFactors,
+              learnLinkId: event.learnLinkId,
+              plantId: plant.id,
+              timeSeconds:
+                  simNow.add(const Duration(minutes: 1)).millisecondsSinceEpoch ~/
+                  1000,
+            ),
+          );
+        } else {
+          events.add(event);
+        }
+      }
     }
 
     final room = state.room.copyWith(
