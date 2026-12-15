@@ -6,12 +6,19 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:growcrafter_academy/app/app_lifecycle_service.dart';
 import 'package:growcrafter_academy/app/foreground_ticker.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
+import 'package:growcrafter_academy/core/events/game_event.dart';
+import 'package:growcrafter_academy/core/journal/grow_journal.dart';
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
+import 'package:growcrafter_academy/core/sim/harvest/death_report.dart';
+import 'package:growcrafter_academy/core/time/sim_clock.dart';
 import 'package:growcrafter_academy/core/sim/genetics/strain_catalog.dart';
 import 'package:growcrafter_academy/core/sim/simulation_engine.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/core/time/time_controller.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
+import 'package:growcrafter_academy/ui/events/death_report_dialog.dart';
+import 'package:growcrafter_academy/ui/events/offline_summary_dialog.dart';
+import 'package:growcrafter_academy/ui/events/game_event_mapper.dart';
 import 'package:growcrafter_academy/ui/game/grow_room_screen.dart';
 import 'package:growcrafter_academy/ui/home/home_screen.dart';
 import 'package:growcrafter_academy/ui/menu/intro_screen.dart';
@@ -54,6 +61,8 @@ class _MyAppState extends ConsumerState<MyApp> {
   AppLifecycleService? _lifecycle;
   final List<_AppRoute> _routes = [];
   final GlobalKey<NavigatorState> _navigatorKey = GlobalKey<NavigatorState>();
+  final List<GameEvent> _pendingUiEvents = [];
+  bool _presentingUiEvents = false;
 
   @override
   void initState() {
@@ -78,17 +87,23 @@ class _MyAppState extends ConsumerState<MyApp> {
       session: session,
       clock: clock,
       engine: engine,
+      onEvent: _queueGameEvent,
     );
     final lifecycle = AppLifecycleService(
       session: session,
       clock: clock,
       ticker: ticker,
       engine: engine,
+      onEvent: _queueGameEvent,
     )..attach();
     _lifecycle = lifecycle;
     await lifecycle.resume();
     if (!mounted) return;
+    for (final event in session.takeEvents()) {
+      _queueGameEvent(event, consumeSessionQueue: false);
+    }
     setState(() => _sessionReady = true);
+    _scheduleUiEventPresentation();
     final loadedState = session.currentState;
     if (loadedState != null) {
       if (_hasPendingExamPreference || _hasPendingTimeFactorPreference) {
@@ -121,6 +136,134 @@ class _MyAppState extends ConsumerState<MyApp> {
     _examsEnabled.dispose();
     _timeFactor.dispose();
     super.dispose();
+  }
+
+
+  void _queueGameEvent(
+    GameEvent event, {
+    bool consumeSessionQueue = true,
+  }) {
+    if (consumeSessionQueue) {
+      ref.read(gameSessionProvider.notifier).takeEvents();
+    }
+    _pendingUiEvents.add(event);
+    _pendingUiEvents.sort(
+      (left, right) =>
+          _eventPriority(left).compareTo(_eventPriority(right)),
+    );
+    _scheduleUiEventPresentation();
+  }
+
+  int _eventPriority(GameEvent event) => switch (event) {
+    OfflineSummary() => 0,
+    PlantDied() => 1,
+    _ => 2,
+  };
+
+  void _scheduleUiEventPresentation() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      unawaited(_presentPendingUiEvents());
+    });
+  }
+
+  Future<void> _presentPendingUiEvents() async {
+    if (!mounted || !_sessionReady || _presentingUiEvents) return;
+    final navigatorContext = _navigatorKey.currentContext;
+    if (navigatorContext == null) return;
+
+    _presentingUiEvents = true;
+    try {
+      while (_pendingUiEvents.isNotEmpty && mounted) {
+        final event = _pendingUiEvents.removeAt(0);
+        switch (event) {
+          case OfflineSummary():
+            await showDialog<void>(
+              context: navigatorContext,
+              useRootNavigator: false,
+              builder: (_) => OfflineSummaryDialog(summary: event),
+            );
+          case PlantDied():
+            final state = ref.read(gameSessionProvider);
+            final report = _buildDeathReport(event, state);
+            await showDialog<void>(
+              context: navigatorContext,
+              useRootNavigator: false,
+              builder: (dialogContext) => DeathReportDialog(
+                report: report,
+                onOpenLearningContent: (contentId) =>
+                    _openDeathLearningContent(dialogContext, contentId),
+                onNewGrow: () => _startNewGrowFromDeath(dialogContext),
+              ),
+            );
+          default:
+            final message = localizeGameEvent(
+              AppLocalizations.of(navigatorContext)!,
+              event,
+            );
+            ScaffoldMessenger.maybeOf(navigatorContext)?.showSnackBar(
+              SnackBar(content: Text(message)),
+            );
+            await Future<void>.delayed(const Duration(milliseconds: 250));
+        }
+      }
+    } finally {
+      _presentingUiEvents = false;
+      if (_pendingUiEvents.isNotEmpty) _scheduleUiEventPresentation();
+    }
+  }
+
+  DeathReport _buildDeathReport(PlantDied event, GameState? state) {
+    final currentTimeSeconds = state == null
+        ? 0
+        : SimClock.fromState(state.sim).simNow.millisecondsSinceEpoch ~/ 1000;
+    final timeline = <DeathTimelinePoint>[];
+    if (state != null) {
+      for (final entry in state.journal) {
+        if (entry is! Map<String, Object?> ||
+            entry['recordType'] != 'growJournal') {
+          continue;
+        }
+        try {
+          final journal = GrowJournal.fromJson(entry);
+          timeline.addAll(
+            journal.samples.map(
+              (sample) => DeathTimelinePoint(
+                timeSeconds: sample.timeSeconds,
+                moisturePercent: sample.moisturePercent,
+                temperatureCelsius: sample.temperatureCelsius,
+                humidityPercent: sample.humidityPercent,
+                stressPercent: sample.stressPercent,
+              ),
+            ),
+          );
+        } on Object {
+          // Ignore an invalid optional journal record; the death cause remains.
+        }
+      }
+    }
+    return DeathReport.create(
+      event: event,
+      deathTimeSeconds: event.timeSeconds ?? currentTimeSeconds,
+      timeline: timeline,
+    );
+  }
+
+  void _openDeathLearningContent(BuildContext context, String contentId) {
+    Navigator.of(context).pop();
+    ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+      SnackBar(
+        content: Text(
+          'Lerninhalt ' +
+              contentId +
+              ' wird mit den Kurs-Screens aus M6 angebunden.',
+        ),
+      ),
+    );
+  }
+
+  void _startNewGrowFromDeath(BuildContext context) {
+    Navigator.of(context).pop();
+    _startNewGame(context);
   }
 
   Future<void> _openGrowRoom() async {
