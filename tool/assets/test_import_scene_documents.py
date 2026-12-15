@@ -13,7 +13,7 @@ class SceneDocumentImportTests(unittest.TestCase):
             source.mkdir()
             root = base / "game_assets"
             manifest = {
-                "scene": "S03_wohnzimmer", "aspect_ratio": "16:9", "palette": {"wall": "sage"},
+                "scene_id": "S03_wohnzimmer", "aspect_ratio": "16:9", "palette": {"wall": "sage"},
                 "assets": [{
                     "drive_filename": "scenes--S03_wohnzimmer--l1_base--cleanplate__full__raw_NEW.png",
                     "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l1_base/cleanplate__full__raw_NEW.png",
