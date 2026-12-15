@@ -72,7 +72,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.byTooltip('Grow-Raum betreten'), findsOneWidget);
+    expect(find.byTooltip('Grow-Raum'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }
