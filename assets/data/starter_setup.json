@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0.0",
+  "source_catalog": "assets/data/growshop_catalog.json",
+  "currency": "coins",
+  "starting_coins": 500,
+  "max_setup_cost_coins": 480,
+  "total_cost_coins": 317,
+  "remaining_coins": 183,
+  "reserve_purpose": "Reserve für den ersten Saatgutkauf in S02_seedshop.",
+  "items": [
+    {
+      "product_id": "tent_t1_01",
+      "quantity": 1,
+      "price_coins": 69,
+      "slots": [
+        "tent"
+      ],
+      "purpose": "Indoor-Zelt"
+    },
+    {
+      "product_id": "led_t1_01",
+      "quantity": 1,
+      "price_coins": 69,
+      "slots": [
+        "lamp"
+      ],
+      "purpose": "Basis-LED-Leuchte"
+    },
+    {
+      "product_id": "vent_t1_01",
+      "quantity": 1,
+      "price_coins": 79,
+      "slots": [
+        "exhaust",
+        "carbon_filter",
+        "circulation"
+      ],
+      "purpose": "Abluft-Komplettset mit Aktivkohlefilter und Clip-Umluft"
+    },
+    {
+      "product_id": "met_t1_01",
+      "quantity": 1,
+      "price_coins": 9,
+      "slots": [
+        "measurement"
+      ],
+      "purpose": "Temperatur- und Luftfeuchtemessung"
+    },
+    {
+      "product_id": "led_acc_t1_01",
+      "quantity": 1,
+      "price_coins": 14,
+      "slots": [
+        "timer",
+        "utility"
+      ],
+      "purpose": "Mechanische Zeitschaltuhr und Aufhängungszubehör"
+    },
+    {
+      "product_id": "sec_t1_01",
+      "quantity": 1,
+      "price_coins": 9,
+      "slots": [
+        "security"
+      ],
+      "purpose": "Zahlenschloss für das Indoor-Zelt"
+    },
+    {
+      "product_id": "soil_t1_01",
+      "quantity": 1,
+      "price_coins": 24,
+      "slots": [
+        "pot",
+        "utility"
+      ],
+      "purpose": "Drei 11-L-Töpfe und 40 L Universal-Erde"
+    },
+    {
+      "product_id": "nut_t1_01",
+      "quantity": 1,
+      "price_coins": 16,
+      "slots": [
+        "utility"
+      ],
+      "purpose": "Mineralischer Basis-Nährstoffsatz"
+    },
+    {
+      "product_id": "ph_t1_01",
+      "quantity": 1,
+      "price_coins": 28,
+      "slots": [
+        "utility"
+      ],
+      "purpose": "Basis-Ernteausstattung"
+    }
+  ],
+  "missing_catalog_items": [
+    {
+      "item": "Gießkanne",
+      "reason": "Im growshop_catalog.json ist kein eindeutiges Produkt für eine einfache Gießkanne vorhanden; keine Produkt-ID erfunden."
+    }
+  ],
+  "notes": [
+    "Alle Produkt-IDs und Preise sind aus dem Quellkatalog übernommen; die Summe verwendet ausschließlich price_coins.",
+    "Diese neue explizite Starter-Definition gemäß DMI-ADR-04 ändert das bisherige 457-Coin-MVP-Startinventar nicht stillschweigend.",
+    "Starterprodukte sind vorhandene Tier-1-Produkte mit T1-Unlock-Referenzen.",
+    "Das 24-Coin-Topf-/Erde-Paket enthält drei Töpfe; Bundle-Komponenten müssen im Runtime-Adapter getrennt inventarisiert werden.",
+    "Das 79-Coin-Lüftungsset belegt drei Equipment-Slots und ist ein einzelner Kauf."
+  ]
+}
