@@ -132,11 +132,11 @@ def sync_scene(folder_id: str, root: Path, scene_id: str) -> dict[str, Any]:
                                  or entry.get("repo_path") or entry.get("path"))
                 if not isinstance(source_name, str) or not isinstance(mapped_target, str):
                     continue
-                normalized_target = PurePosixPath(mapped_target.replace("\\\\", "/"))
+                normalized_target = PurePosixPath(mapped_target.replace("\\", "/"))
                 if (len(normalized_target.parts) >= 5
                         and normalized_target.parts[:3] == ("game_assets", "scenes", scene_id)):
                     mapped_sources[normalized_target.with_suffix("").as_posix().casefold()] = PurePosixPath(
-                        source_name.replace("\\\\", "/")).name
+                        source_name.replace("\\", "/")).name
     assignments: list[tuple[str, PurePosixPath, Path]] = []
     used: set[str] = set()
     for asset in assets:
