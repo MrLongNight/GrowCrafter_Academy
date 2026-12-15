@@ -437,7 +437,9 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
         });
       }
       session.currentState = state.copyWith(harvests: nextHarvests);
-      if (result.event != null) session.pendingEvents = [result.event!];
+      if (result.event != null) {
+        session.pendingEvents = [...session.pendingEvents, result.event!];
+      }
       session.scheduleSave();
       if (!mounted) return;
       ScaffoldMessenger.of(context)
