@@ -22,6 +22,8 @@ final class GameSettings {
     required this.language,
     required this.examsEnabled,
     this.reminderIntervalHours,
+    this.ageConfirmedAtUtc,
+    this.legalNoticeAcceptedAtUtc,
     Map<String, Object?> additionalFields = const {},
   }) : additionalFields = freezeJsonObject(additionalFields) {
     if (language != 'de' && language != 'en') {
@@ -37,6 +39,8 @@ final class GameSettings {
     final language = json['language'];
     final examsEnabled = json['examsEnabled'];
     final rawReminder = json['reminderIntervalHours'];
+    final rawAgeConfirmation = json['ageConfirmedAtUtc'];
+    final rawLegalNotice = json['legalNoticeAcceptedAtUtc'];
     if (language is! String || (language != 'de' && language != 'en')) {
       throw const FormatException('Invalid settings.language value.');
     }
@@ -48,6 +52,14 @@ final class GameSettings {
         'Invalid settings.reminderIntervalHours value.',
       );
     }
+    if (rawAgeConfirmation != null && rawAgeConfirmation is! String) {
+      throw const FormatException('Invalid settings.ageConfirmedAtUtc value.');
+    }
+    if (rawLegalNotice != null && rawLegalNotice is! String) {
+      throw const FormatException(
+        'Invalid settings.legalNoticeAcceptedAtUtc value.',
+      );
+    }
     if (rawReminder is int && rawReminder < 1) {
       throw const FormatException(
         'Invalid settings.reminderIntervalHours value.',
@@ -57,10 +69,20 @@ final class GameSettings {
       language: language,
       examsEnabled: examsEnabled,
       reminderIntervalHours: rawReminder as int?,
+      ageConfirmedAtUtc: _readOptionalUtcDate(
+        rawAgeConfirmation as String?,
+        'ageConfirmedAtUtc',
+      ),
+      legalNoticeAcceptedAtUtc: _readOptionalUtcDate(
+        rawLegalNotice as String?,
+        'legalNoticeAcceptedAtUtc',
+      ),
       additionalFields: jsonAdditionalFields(json, const {
         'language',
         'examsEnabled',
         'reminderIntervalHours',
+        'ageConfirmedAtUtc',
+        'legalNoticeAcceptedAtUtc',
       }),
     );
   }
@@ -74,6 +96,13 @@ final class GameSettings {
   /// Optional player-configured reminder interval in hours.
   final int? reminderIntervalHours;
 
+  /// UTC timestamp of the player's explicit 18+ confirmation, or null.
+  /// No birth date or age value is collected or persisted.
+  final DateTime? ageConfirmedAtUtc;
+
+  /// UTC timestamp when the player acknowledged the legal learning-game notice.
+  final DateTime? legalNoticeAcceptedAtUtc;
+
   /// Forward-compatible fields not yet modeled by this app version.
   final Map<String, Object?> additionalFields;
 
@@ -83,6 +112,10 @@ final class GameSettings {
     bool? examsEnabled,
     int? reminderIntervalHours,
     bool clearReminderIntervalHours = false,
+    DateTime? ageConfirmedAtUtc,
+    bool clearAgeConfirmedAtUtc = false,
+    DateTime? legalNoticeAcceptedAtUtc,
+    bool clearLegalNoticeAcceptedAtUtc = false,
     Map<String, Object?>? additionalFields,
   }) => GameSettings(
     language: language ?? this.language,
@@ -90,6 +123,12 @@ final class GameSettings {
     reminderIntervalHours: clearReminderIntervalHours
         ? null
         : reminderIntervalHours ?? this.reminderIntervalHours,
+    ageConfirmedAtUtc: clearAgeConfirmedAtUtc
+        ? null
+        : ageConfirmedAtUtc ?? this.ageConfirmedAtUtc,
+    legalNoticeAcceptedAtUtc: clearLegalNoticeAcceptedAtUtc
+        ? null
+        : legalNoticeAcceptedAtUtc ?? this.legalNoticeAcceptedAtUtc,
     additionalFields: additionalFields ?? this.additionalFields,
   );
 
@@ -99,6 +138,9 @@ final class GameSettings {
     'language': language,
     'examsEnabled': examsEnabled,
     'reminderIntervalHours': reminderIntervalHours,
+    'ageConfirmedAtUtc': ageConfirmedAtUtc?.toUtc().toIso8601String(),
+    'legalNoticeAcceptedAtUtc':
+        legalNoticeAcceptedAtUtc?.toUtc().toIso8601String(),
   };
 }
 
@@ -291,4 +333,13 @@ final class RoomState {
     'equipment': equipment.toJson(),
     'environment': environment.toJson(),
   };
+}
+
+DateTime? _readOptionalUtcDate(String? value, String field) {
+  if (value == null) return null;
+  try {
+    return DateTime.parse(value).toUtc();
+  } on FormatException {
+    throw FormatException('Invalid settings.$field timestamp.');
+  }
 }
