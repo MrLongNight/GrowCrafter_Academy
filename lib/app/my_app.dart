@@ -461,7 +461,10 @@ class _MyAppState extends ConsumerState<MyApp> {
   void _completeCharacterSelection(Map<String, Object?> appearance) {
     final session = ref.read(gameSessionProvider.notifier);
     final current = session.currentState;
-    if (current == null) return;
+    if (current == null ||
+        !_characterPresetIds.contains(appearance['characterId'])) {
+      return;
+    }
     session.currentState = current.copyWith(
       player: current.player.copyWith(appearance: appearance),
     );
