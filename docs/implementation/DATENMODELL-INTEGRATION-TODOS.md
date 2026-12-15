@@ -36,9 +36,12 @@
 - [ ] Fachliche Freigabe DMI-ADR-01/03/04/06 sowie typisierte Economy-/Simulations-/Placement-Verträge und Runtime-Adaptertests erstellen.
 
 ### DMI-04 – Seedshop-Katalog
-- [ ] 34 Angebote, 6 Breeder-/In-House-Einträge und `unit_type` (seeds/clone) abgleichen.
-- [ ] Saatgut- und Stecklingslogik nicht vorziehen: Stecklinge/Mutterpflanzen sind laut Feature-Roadmap nachgelagert (F1).
-- [ ] KCanG-Pflanzenzählung und Rechtsverweise vor Implementierung fachlich/rechtlich prüfen; dokumentierter Datenstand ist kein Rechtsgutachten.
+- [x] 34 Angebote/6 Breeder verifiziert: 19 Saatgut, 15 In-House-Stecklinge; Tier-Verteilung 9/13/12, 34 eindeutige IDs und alle Breeder-Referenzen gültig.
+- [x] Alle 65 `unlock_any_of`-Referenzen gegen Skill-Tree-Units geprüft; keine unbekannten Referenzen. `unit_type` und `kcang_counts_as_plant_on_purchase` sind bei allen 34 Produkten konsistent.
+- [x] Saatgut-Packbestand, Einzelsamenverbrauch, `StrainDef`-Brücke und vorhandene Pflanzenlimit-Prüfung gegen `PlantActions.plantSeed` abgeglichen; fehlender Clone-Kauf-/Pflanzenpfad dokumentiert.
+- [x] F1-Sperre für alle 15 Clone-Angebote und Legal-Review-Gate dokumentiert; siehe [DMI-04-Seedshop-Mapping](DMI-04-SEEDSHOP-MAPPING.md).
+- [ ] Seedshop-spezifische Regressionen für Packgrößen, 19/15-Typtrennung, Unlock-Referenzen und Clone-Deaktivierung ergänzen.
+- [ ] Aktuelle rechtliche Prüfung der KCanG-Zählannahmen vor jeder Seedshop-/Clone-Runtime-Freigabe dokumentieren.
 
 ### DMI-05 – Qualitätssicherung
 - [x] Parserbasierte Schema-Validierung und Referenzintegritäts-Tests laufen als Quality-CI-Schritt; unterstützte Katalogversionen `1.0.0`/`1.1.0` werden explizit geprüft.
