@@ -11,6 +11,7 @@ import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/ui/game/grow_room_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
+// Shift-boundary behavior uses an injected deterministic clock.
 void main() {
   Future<ProviderContainer> pumpGrowRoom(
     WidgetTester tester, {

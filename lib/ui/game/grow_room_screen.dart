@@ -865,6 +865,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
     child: Text(message, style: const TextStyle(color: Colors.white70)),
   );
 
+  // Keep UI availability checks aligned with the core action validator.
   ActionContext _actionContext() => ActionContext(
     realNowUtc: ref.read(clockProvider).nowUtc(),
     utcOffset: DateTime.now().timeZoneOffset,
