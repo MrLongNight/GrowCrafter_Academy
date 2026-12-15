@@ -173,7 +173,6 @@ class _MyAppState extends ConsumerState<MyApp> {
     super.dispose();
   }
 
-
   void _queueGameEvent(GameEvent event, {bool consumeSessionQueue = true}) {
     if (consumeSessionQueue) {
       ref.read(gameSessionProvider.notifier).takeEvents();
