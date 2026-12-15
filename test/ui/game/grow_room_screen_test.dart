@@ -1,8 +1,6 @@
-import 'package:flutter_localizations/flutter_localizations.dart'
-    as flutter_localizations;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart' as material_ui;
+import 'package:material_ui/material_ui.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
 import 'package:growcrafter_academy/core/jobs/job_def.dart';
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
@@ -12,7 +10,7 @@ import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/core/time/clock.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/ui/game/grow_room_screen.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Shift-boundary behavior uses an injected deterministic clock.
 void main() {
@@ -96,8 +94,8 @@ void main() {
         container: container,
         child: MaterialApp(
           localizationsDelegates: [
-            ...flutter_localizations.GlobalMaterialLocalizations.delegates,
-            ...AppLocalizations.localizationsDelegates,
+            ...GlobalMaterialLocalizations.delegates,
+            AppLocalizations.delegate,
           ],
           supportedLocales: AppLocalizations.supportedLocales,
           locale: Locale('de'),
@@ -115,8 +113,8 @@ void main() {
       const ProviderScope(
         child: MaterialApp(
           localizationsDelegates: [
-            ...flutter_localizations.GlobalMaterialLocalizations.delegates,
-            ...AppLocalizations.localizationsDelegates,
+            ...GlobalMaterialLocalizations.delegates,
+            AppLocalizations.delegate,
           ],
           supportedLocales: AppLocalizations.supportedLocales,
           locale: Locale('de'),
@@ -141,7 +139,7 @@ void main() {
     final waterButton = find.byKey(const Key('grow-water-plant-1'));
     await tester.ensureVisible(waterButton);
     await tester.pump();
-    expect(tester.widget<material_ui.FilledButton>(waterButton).onPressed, isNotNull);
+    expect(tester.widget<FilledButton>(waterButton).onPressed, isNotNull);
     await tester.tap(waterButton);
     await tester.pump(const Duration(milliseconds: 300));
 
@@ -164,7 +162,7 @@ void main() {
       final waterButton = find.byKey(const Key('grow-water-plant-1'));
       await tester.ensureVisible(waterButton);
       await tester.pump();
-      expect(tester.widget<material_ui.FilledButton>(waterButton).onPressed, isNull);
+      expect(tester.widget<FilledButton>(waterButton).onPressed, isNull);
       expect(tester.takeException(), isNull);
     },
   );
@@ -189,7 +187,7 @@ void main() {
     final waterButton = find.byKey(const Key('grow-water-plant-1'));
     await tester.ensureVisible(waterButton);
     await tester.pump();
-    expect(tester.widget<material_ui.FilledButton>(waterButton).onPressed, isNull);
+    expect(tester.widget<FilledButton>(waterButton).onPressed, isNull);
     expect(tester.takeException(), isNull);
   });
 
@@ -212,7 +210,7 @@ void main() {
     final waterButton = find.byKey(const Key('grow-water-plant-1'));
     await tester.ensureVisible(waterButton);
     await tester.pump();
-    expect(tester.widget<material_ui.FilledButton>(waterButton).onPressed, isNotNull);
+    expect(tester.widget<FilledButton>(waterButton).onPressed, isNotNull);
     expect(find.text('Während deiner Arbeitsschicht gesperrt'), findsNothing);
     expect(tester.takeException(), isNull);
   });
