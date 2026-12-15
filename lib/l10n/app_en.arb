@@ -349,7 +349,7 @@
   "harvest_screen_burp": "Ventilate jar",
   "harvest_screen_finish_curing": "Finish curing",
   "harvest_screen_stored_notice": "The harvest is available in storage.",
-  "harvest_screen_spoiled_notice": "Drying was marked as failed due to sustained high humidity.",
+  "harvest_screen_spoiled_notice": "Drying was marked as failed due to sustained elevated humidity.",
   "harvest_screen_harvest_action": "Harvest",
   "harvest_screen_report_title": "Harvest report",
   "harvest_screen_report_score": "Quality: {score}/100 · {stars} stars",
