@@ -297,8 +297,9 @@ def import_scene_documents(
 
             if inferred_layouts
                 raw_bytes = (json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+            compile_data = {**data, "scene": scene}
             compiled = compile_scene_spec(
-                data, guide, mapping=mapping, waivers=waivers,
+                compile_data, guide, mapping=mapping, waivers=waivers,
                 source_manifest=manifest_path.name,
             )
             if mapping_available:
