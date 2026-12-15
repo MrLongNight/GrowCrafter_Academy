@@ -68,6 +68,26 @@ void main() {
       expect(seedshop.toJson(), seedshopSource);
     });
 
+    test('applies unlock_any_of as OR without changing purchase state', () async {
+      final source = await _readObject('assets/data/growshop_catalog.json');
+      final catalog = ProductCatalog.fromJson(source);
+      final product = catalog.productById('tent_t3_01')!;
+
+      expect(product.unlockAnyOf, ['T1_X03', 'T1_X07']);
+      expect(product.isUnlockedBy({}), isFalse);
+      expect(product.isUnlockedBy({'T1_X03'}), isTrue);
+      expect(product.isUnlockedBy({'T1_X07'}), isTrue);
+      expect(product.isUnlockedBy({'unrelated_unit'}), isFalse);
+    });
+
+    test('rejects unsupported catalogue schema versions', () async {
+      final source = await _readObject('assets/data/growshop_catalog.json');
+      expect(
+        () => ProductCatalog.fromJson({...source, 'schema_version': '2.0.0'}),
+        throwsFormatException,
+      );
+    });
+
     test('validates product unlock references against the skill tree', () async {
       final tree = AcademySkillTree.fromJson(
         await _readObject('assets/data/skill_tree.json'),
