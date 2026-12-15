@@ -30,9 +30,10 @@
 - [ ] Eigenständige Academy-Navigation, Progress-Service und Quiz-Laufzeit implementieren – erst nach Freigabe von DMI-ADR-01/02 und Bereitstellung geprüfter Inhalte/Fragen.
 
 ### DMI-03 – Growshop-Katalog
-- [ ] 148 Produkte und 28 Marken gegen bestehende Shop-UI, Kategorien, Tier-Freischaltungen und Inventar-IDs mappen.
-- [ ] Abweichende Kategorienamen und Unlock-Felder (`category`, `unlock_any_of`, `tier_slot`) in die vorhandene Shop-Domäne überführen.
-- [ ] Preise, Verbrauchbarkeit, Haltbarkeit, `sim_stats` und Trade-offs fachlich gegen Economy-/Simulation-Modelle validieren.
+- [x] Struktur- und Kompatibilitätsabgleich der 148 Produkte/28 Marken mit Shop-UI, 13 Quellkategorien, Inventar-IDs und Equipment-Slots dokumentiert; siehe [DMI-03-Growshop-Mapping](DMI-03-GROWSHOP-MAPPING.md).
+- [x] Unterschied zwischen Produktkategorie, Academy-Unlock-Kategorie und `unlock_any_of` dokumentiert; keine unsichere 1:1-Konvertierung vorgenommen.
+- [x] Preise, Starter-Setup, 35 Verbrauchsprodukte, Haltbarkeit, `sim_stats`, Bundles und fehlende Equipment-Slot-Zuordnung abgegrenzt.
+- [ ] Fachliche Freigabe DMI-ADR-01/03/04/06 sowie typisierte Economy-/Simulations-/Placement-Verträge und Runtime-Adaptertests erstellen.
 
 ### DMI-04 – Seedshop-Katalog
 - [ ] 34 Angebote, 6 Breeder-/In-House-Einträge und `unit_type` (seeds/clone) abgleichen.
@@ -54,4 +55,4 @@
 
 ## Nächster sinnvoller Implementierungsschritt
 
-**Nächster Schritt:** DMI-02-Strukturmapping ist dokumentiert. Als Nächstes DMI-03 Growshop-Katalog fachlich gegen Shop-/Inventarverträge abgleichen. Runtime-Code für Academy-Progression bleibt bis zur Freigabe der DMI-ADR-01/02 und bis geprüfte Inhalte/Fragen vorliegen gesperrt.
+**Nächster Schritt:** DMI-03 Growshop-Mapping ist dokumentiert. Als Nächstes DMI-04 Seedshop-Katalog und Clone-/Pflanzenzählungsverträge abgleichen. Die Growshop-Runtime bleibt bis zur Freigabe der DMI-ADR-01/03/04/06 gesperrt.
