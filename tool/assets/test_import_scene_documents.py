@@ -96,6 +96,78 @@ class SceneDocumentImportTests(unittest.TestCase):
             self.assertTrue(any("normalized legacy scene path prefix" in item
                                 for item in result["warnings"]))
 
+    def test_infers_loop_layouts_from_explicit_manifest_row_descriptions(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            source = base / "transfer"
+            source.mkdir()
+            root = base / "game_assets"
+            common = {
+                "layer": "l2_dynamic",
+                "size_class": "s",
+                "columns": 4,
+                "frame_count": 8,
+                "background": "magenta_#FF00FF",
+                "blend_mode": "normal",
+                "anchor": "bottom_center",
+            }
+            manifest = {
+                "scene_id": "S01_growshop",
+                "scene": "S01_growshop",
+                "assets": [
+                    {
+                        **common,
+                        "id": "shopkeeper_upper_idle",
+                        "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/upper__loop4x2__s_NEW.png",
+                        "mode": "loop4x2",
+                        "rows": 2,
+                        "cells_or_frames": {
+                            "frames": [
+                                "Row 1 [f01-f04]: idle and blink",
+                                "Row 2 [f05-f08]: look and return to idle",
+                            ],
+                        },
+                    },
+                    {
+                        **common,
+                        "id": "animated_props",
+                        "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/props__loop4x4__s_NEW.png",
+                        "mode": "loop4x4",
+                        "rows": 4,
+                        "frame_count": 16,
+                        "cells_or_frames": {
+                            "rows": [
+                                "Row 1 [f01-f04]: DWC bucket",
+                                "Row 2 [f05-f08]: fan",
+                                "Row 3 [f09-f12]: controller",
+                                "Row 4 [f13-f16]: humidifier",
+                            ],
+                        },
+                    },
+                ],
+            }
+            (source / "S01_growshop_manifest.json").write_text(
+                json.dumps(manifest), encoding="utf-8"
+            )
+            (source / "S01_growshop_summary.md").write_text(
+                "# S01_growshop", encoding="utf-8"
+            )
+
+            result = import_scene_documents(source, root, scene_id="S01_growshop")
+
+            imported = json.loads(
+                (root / "scenes/S01_growshop/ASSET_MANIFEST.json").read_text(
+                    encoding="utf-8"
+                )
+            )
+            layouts = {
+                asset["id"]: asset["sequence_layout"]
+                for asset in imported["assets"]
+            }
+            self.assertEqual(layouts["shopkeeper_upper_idle"], "single_sequence")
+            self.assertEqual(layouts["animated_props"], "row_groups")
+            self.assertEqual(len(result["warnings"]), 2)
+
     def test_rejects_path_escape(self):
         with tempfile.TemporaryDirectory() as temp:
             base = Path(temp)
