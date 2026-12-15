@@ -46,7 +46,7 @@ void main() {
       matching: find.byType(ListTile),
     );
     expect(
-      tester.getSemantics(germanTile).hasFlag(SemanticsFlag.isSelected),
+      tester.getSemantics(germanTile).getSemanticsData().flagsCollection.isSelected,
       isTrue,
     );
 
