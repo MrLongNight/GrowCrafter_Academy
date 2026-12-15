@@ -66,6 +66,38 @@ def _normalize_legacy_scene_paths(data: dict[str, Any], scene: str) -> str | Non
     return legacy_slug if changed else None
 
 
+def _infer_explicit_sequence_layouts(data: dict[str, Any]) -> list[tuple[str, str]]:
+    """Fill missing loop layouts only when the manifest's structured rows make them explicit."""
+    inferred: list[tuple[str, str]] = []
+    entries = data.get("assets")
+    if not isinstance(entries, list):
+        return inferred
+    for index, asset in enumerate(entries):
+        if not isinstance(asset, dict):
+            continue
+        mode = str(asset.get("mode") or "").casefold()
+        rows = asset.get("rows")
+        if not mode.startswith("loop") or not isinstance(rows, int) or rows <= 1:
+            continue
+        if asset.get("sequence_layout") is not None or asset.get("layout") is not None:
+            continue
+        details = asset.get("cells_or_frames")
+        if not isinstance(details, dict):
+            continue
+        row_descriptions = details.get("rows")
+        frame_descriptions = details.get("frames")
+        if isinstance(row_descriptions, list) and len(row_descriptions) == rows:
+            layout = "row_groups"
+        elif isinstance(frame_descriptions, list) and len(frame_descriptions) == rows:
+            # A frames list is one ordered animation sequence displayed across rows.
+            layout = "single_sequence"
+        else:
+            continue
+        asset["sequence_layout"] = layout
+        inferred.append((str(asset.get("id") or index), layout))
+    return inferred
+
+
 def _target(item: dict[str, Any], scene: str) -> str:
     value = item.get("repo_target_path") or item.get("repo_path") or item.get("target_path")
     if not isinstance(value, str) or not value:
@@ -256,6 +288,12 @@ def import_scene_documents(
                     f"{scene}: normalized legacy scene path prefix from "
                     f"{old_prefix} to {new_prefix}."
                 )
+            inferred_layouts = _infer_explicit_sequence_layouts(data)
+            for asset_id, layout in inferred_layouts:
+                warnings.append(
+                    f"{scene}: inferred sequence_layout={layout!r} for {asset_id} "
+                    "from the manifest's explicit cells_or_frames structure."
+                )
             data["scene"] = scene
             if scene in seen_scenes:
                 raise ValueError(f"Multiple manifests found for scene {scene}")
@@ -295,7 +333,7 @@ def import_scene_documents(
             if not guide.strip():
                 raise ValueError(f"Scene {scene}: Markdown guide is empty")
 
-            if legacy_slug:
+            if legacy_slug or inferred_layouts:
                 raw_bytes = (json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
             compiled = compile_scene_spec(
                 data, guide, mapping=mapping, waivers=waivers,
