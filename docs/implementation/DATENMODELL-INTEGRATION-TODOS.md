@@ -55,4 +55,4 @@
 
 ## Nächster sinnvoller Implementierungsschritt
 
-**Nächster Schritt:** DMI-03 Growshop-Mapping ist dokumentiert. Als Nächstes DMI-04 Seedshop-Katalog und Clone-/Pflanzenzählungsverträge abgleichen. Die Growshop-Runtime bleibt bis zur Freigabe der DMI-ADR-01/03/04/06 gesperrt.
+**Nächster Schritt:** DMI-04 Seedshop-Strukturmapping ist dokumentiert. Als Nächstes DMI-05 gezielte Seedshop-Regressionen und CI-Nachweis ergänzen. Die Seedshop-/Growshop-Runtime bleibt bis zur fachlichen Freigabe der relevanten DMI-ADRs gesperrt; Rechts- und Pflanzenzählungslogik zusätzlich bis zum Legal Review.
