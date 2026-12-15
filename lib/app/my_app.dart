@@ -451,6 +451,7 @@ class _MyAppState extends ConsumerState<MyApp> {
                       _AppRoute.settings => '/settings',
                       _AppRoute.growRoom => '/grow-room',
                       _AppRoute.shop => '/shop',
+                      _AppRoute.harvest => '/harvest',
                     },
                     key: ValueKey<String>('${_routes[index].name}-$index'),
                     child: _buildRoute(_routes[index]),

@@ -4,6 +4,7 @@ import 'package:growcrafter_academy/app/game_session.dart';
 import 'package:growcrafter_academy/core/config/harvest_config.dart';
 import 'package:growcrafter_academy/core/sim/genetics/phenotype.dart';
 import 'package:growcrafter_academy/core/sim/genetics/strain_catalog.dart';
+import 'package:growcrafter_academy/core/sim/genetics/strain_def.dart';
 import 'package:growcrafter_academy/core/sim/harvest/harvest_calculator.dart';
 import 'package:growcrafter_academy/core/sim/harvest/harvest_process.dart';
 import 'package:growcrafter_academy/core/sim/plant_state.dart';
@@ -47,7 +48,9 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
 
   Future<void> _syncWithSimulation() async {
     if (_syncing) return;
-    if (_lastSyncedSimSeconds == _currentSimSeconds(ref.read(gameSessionProvider)!)) return;
+    final currentState = ref.read(gameSessionProvider);
+    if (currentState == null) return;
+    if (_lastSyncedSimSeconds == _currentSimSeconds(currentState)) return;
 
     setState(() {
       _syncing = true;
@@ -89,7 +92,9 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
           }
           final plant = PlantState.fromJson(snapshot);
           final strain = catalog.byId(plant.strainId);
-          if (strain == null) {
+          if (strain == null ||
+              strain.status != StrainReviewStatus.approved ||
+              strain.type == StrainType.regular) {
             nextHarvests.add(entry);
             continue;
           }
