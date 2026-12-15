@@ -164,7 +164,7 @@ class DeathReportDialog extends StatelessWidget {
     'nutrientBurn' => _t(context, 'Nährstoffbrand', 'Nutrient burn'),
     'heatStress' => _t(context, 'Hitzestress', 'Heat stress'),
     'coldStress' => _t(context, 'Kältestress', 'Cold stress'),
-    'highHumidity' => _t(context, 'Erhöhte Luftfeuchtigkeit', 'Elevated humidity'),
+    'excessHumidity' => _t(context, 'Erhöhte Luftfeuchtigkeit', 'Elevated humidity'),
     'lowHumidity' => _t(context, 'Niedrige Luftfeuchtigkeit', 'Low humidity'),
     'moldPressure' => _t(context, 'Schimmeldruck', 'Mold pressure'),
     'lightInsufficient' => _t(context, 'Zu wenig Licht', 'Insufficient light'),

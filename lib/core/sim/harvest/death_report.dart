@@ -166,7 +166,7 @@ final class DeathReport {
     'nutrientBurn': DeathLearningIds.nutrients,
     'heatStress': DeathLearningIds.climate,
     'coldStress': DeathLearningIds.climate,
-    'highHumidity': DeathLearningIds.climate,
+    'excessHumidity': DeathLearningIds.climate,
     'lowHumidity': DeathLearningIds.climate,
     'moldPressure': DeathLearningIds.climate,
     'lightInsufficient': DeathLearningIds.lighting,

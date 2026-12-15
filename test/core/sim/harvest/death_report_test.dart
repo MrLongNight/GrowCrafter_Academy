@@ -61,7 +61,7 @@ void main() {
       expect(report.timeline.first.timeSeconds, 9 * 86400);
       expect(report.contributingFactors, [
         'moldPressure',
-        'highHumidity',
+        'excessHumidity',
         'underwatering',
       ]);
       expect(report.recommendations, hasLength(2));
