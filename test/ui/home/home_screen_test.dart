@@ -53,9 +53,7 @@ void main() {
     expect(find.text('Dein Grow-Raum'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
-  testWidgets(
-    'supports 1.3x text scaling and labels the grow-room action',
-    (
+  testWidgets('supports 1.3x text scaling and labels the grow-room action', (
     tester,
   ) async {
     tester.binding.platformDispatcher.textScaleFactorTestValue = 1.3;
