@@ -2,6 +2,7 @@ import 'package:flutter_localizations/flutter_localizations.dart'
     as flutter_localizations;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart' as material_ui;
 import 'package:growcrafter_academy/app/game_session.dart';
 import 'package:growcrafter_academy/core/jobs/job_def.dart';
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
@@ -113,7 +114,10 @@ void main() {
     await tester.pumpWidget(
       const ProviderScope(
         child: MaterialApp(
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: [
+            ...flutter_localizations.GlobalMaterialLocalizations.delegates,
+            ...AppLocalizations.localizationsDelegates,
+          ],
           supportedLocales: AppLocalizations.supportedLocales,
           locale: Locale('de'),
           home: GrowRoomScreen(),
@@ -137,7 +141,7 @@ void main() {
     final waterButton = find.byKey(const Key('grow-water-plant-1'));
     await tester.ensureVisible(waterButton);
     await tester.pump();
-    expect(tester.widget<FilledButton>(waterButton).onPressed, isNotNull);
+    expect(tester.widget<material_ui.FilledButton>(waterButton).onPressed, isNotNull);
     await tester.tap(waterButton);
     await tester.pump(const Duration(milliseconds: 300));
 
@@ -160,7 +164,7 @@ void main() {
       final waterButton = find.byKey(const Key('grow-water-plant-1'));
       await tester.ensureVisible(waterButton);
       await tester.pump();
-      expect(tester.widget<FilledButton>(waterButton).onPressed, isNull);
+      expect(tester.widget<material_ui.FilledButton>(waterButton).onPressed, isNull);
       expect(tester.takeException(), isNull);
     },
   );
@@ -185,7 +189,7 @@ void main() {
     final waterButton = find.byKey(const Key('grow-water-plant-1'));
     await tester.ensureVisible(waterButton);
     await tester.pump();
-    expect(tester.widget<FilledButton>(waterButton).onPressed, isNull);
+    expect(tester.widget<material_ui.FilledButton>(waterButton).onPressed, isNull);
     expect(tester.takeException(), isNull);
   });
 
@@ -208,7 +212,7 @@ void main() {
     final waterButton = find.byKey(const Key('grow-water-plant-1'));
     await tester.ensureVisible(waterButton);
     await tester.pump();
-    expect(tester.widget<FilledButton>(waterButton).onPressed, isNotNull);
+    expect(tester.widget<material_ui.FilledButton>(waterButton).onPressed, isNotNull);
     expect(find.text('Während deiner Arbeitsschicht gesperrt'), findsNothing);
     expect(tester.takeException(), isNull);
   });
