@@ -92,7 +92,10 @@ void main() {
       UncontrolledProviderScope(
         container: container,
         child: MaterialApp(
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: [
+            ...GlobalMaterialLocalizations.delegates,
+            ...AppLocalizations.localizationsDelegates,
+          ],
           supportedLocales: AppLocalizations.supportedLocales,
           locale: Locale('de'),
           home: GrowRoomScreen(currentJob: currentJob),
@@ -220,6 +223,20 @@ void main() {
     expect(find.byKey(const Key('grow-save-lamp-height')), findsOneWidget);
     expect(find.byKey(const Key('grow-save-fan-exhaust_fan')), findsOneWidget);
     expect(find.text('Grow-Tagebuch'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+  testWidgets('health and stress use accessible labels at 1.3x scale', (tester) async {
+    tester.binding.platformDispatcher.textScalerTestValue = TextScaler.linear(1.3);
+    addTearDown(tester.binding.platformDispatcher.clearTextScalerTestValue);
+    tester.view.physicalSize = const Size(1920, 1080);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final semantics = tester.ensureSemantics();
+    addTearDown(semantics.dispose);
+    await pumpGrowRoom(tester);
+    expect(find.bySemanticsLabel('Gesundheit: 90 %'), findsOneWidget);
+    expect(find.bySemanticsLabel('Stress: 20 %'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

@@ -24,6 +24,23 @@ void main() {
       theme.filledButtonTheme.style?.minimumSize?.resolve({}),
       const Size(48, 48),
     );
+    expect(theme.outlinedButtonTheme.style?.minimumSize?.resolve({}), const Size(48, 48));
+    expect(theme.iconButtonTheme.style?.minimumSize?.resolve({}), const Size(48, 48));
+    expect(theme.iconButtonTheme.style?.tapTargetSize, MaterialTapTargetSize.padded);
+  });
+
+  test('theme text and primary action colors meet WCAG AA contrast', () {
+    final scheme = AcademyTheme.light().colorScheme;
+    double ratio(Color foreground, Color background) {
+      final first = foreground.computeLuminance();
+      final second = background.computeLuminance();
+      return (first > second ? first + 0.05 : second + 0.05) /
+          (first > second ? second + 0.05 : first + 0.05);
+    }
+    expect(ratio(scheme.onSurface, scheme.surface), greaterThanOrEqualTo(4.5));
+    expect(ratio(scheme.primary, scheme.surface), greaterThanOrEqualTo(4.5));
+    expect(ratio(scheme.onPrimary, scheme.primary), greaterThanOrEqualTo(4.5));
+    expect(ratio(scheme.onSecondary, scheme.secondary), greaterThanOrEqualTo(4.5));
   });
 
   Future<void> pumpShell(
@@ -198,4 +215,16 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+  testWidgets('compact navigation remains usable at 1.3x text scaling', (tester) async {
+    tester.binding.platformDispatcher.textScalerTestValue = TextScaler.linear(1.3);
+    addTearDown(tester.binding.platformDispatcher.clearTextScalerTestValue);
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await pumpShell(tester, onReturnToMenu: () {}, onOpenGame: () {}, onOpenSettings: () {});
+    expect(find.byKey(const Key('academy-bottom-navigation')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
 }

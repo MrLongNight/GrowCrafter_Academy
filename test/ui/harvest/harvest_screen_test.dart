@@ -15,6 +15,8 @@ void main() {
   testWidgets(
     'surplus must be disposed before a harvest can be completed',
     (tester) async {
+      tester.binding.platformDispatcher.textScalerTestValue = TextScaler.linear(1.3);
+      addTearDown(tester.binding.platformDispatcher.clearTextScalerTestValue);
       final now = DateTime.utc(2026, 12, 15, 12);
       final state = GameState.initial(
         nowUtc: now,
@@ -83,6 +85,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
+      expect(find.byTooltip('Zurück'), findsOneWidget);
       expect(find.byKey(const Key('harvest-dispose-surplus')), findsOneWidget);
       expect(find.byKey(const Key('harvest-complete')), findsNothing);
 
