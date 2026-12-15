@@ -124,8 +124,12 @@ void main() {
     );
     expect(tester.takeException(), isNull);
   });
-  testWidgets('catalogue remains usable with 1.3x text scaling', (tester) async {
-    tester.binding.platformDispatcher.textScalerTestValue = TextScaler.linear(1.3);
+  testWidgets('catalogue remains usable with 1.3x text scaling', (
+    tester,
+  ) async {
+    tester.binding.platformDispatcher.textScalerTestValue = TextScaler.linear(
+      1.3,
+    );
     addTearDown(tester.binding.platformDispatcher.clearTextScalerTestValue);
     await pumpShop(tester);
     expect(find.byKey(const Key('shop-catalogue')), findsOneWidget);
