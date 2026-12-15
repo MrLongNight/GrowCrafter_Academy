@@ -60,6 +60,9 @@ flutter:
     - assets/data/strains.json
     - assets/data/course_unlock_map.json
     - assets/data/catalog.json
+    - assets/data/skill_tree.json
+    - assets/data/growshop_catalog.json
+    - assets/data/seedshop_catalog.json
     - assets/content/
     - assets/scenes/
     - assets/sprites/
