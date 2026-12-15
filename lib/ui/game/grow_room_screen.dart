@@ -243,27 +243,34 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
     );
   }
 
-  Widget _climateValue(IconData icon, String label, String value) => Row(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      Icon(icon, color: const Color(0xFFB5D9C2)),
-      const SizedBox(width: 8),
-      Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(label, style: const TextStyle(color: Colors.white70)),
-          Text(
-            value,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 18,
-              fontWeight: FontWeight.w700,
-            ),
+  Widget _climateValue(IconData icon, String label, String value) =>
+      Semantics(
+        container: true,
+        label: '$label: $value',
+        child: ExcludeSemantics(
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, color: const Color(0xFFB5D9C2)),
+              const SizedBox(width: 8),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(label, style: const TextStyle(color: Colors.white70)),
+                  Text(
+                    value,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 18,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ],
+              ),
+            ],
           ),
-        ],
-      ),
-    ],
-  );
+        ),
+      );
 
   Widget _buildPlantsSection(GameState game, TentClimate climate) {
     final slots = game.room.plantSlots;
@@ -302,6 +309,8 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
               max: 1000,
               divisions: 18,
               label: _wateringAmount.round().toString() + ' ml',
+              semanticFormatterCallback: (value) =>
+                  value.round().toString() + ' ml',
               onChanged: (value) => setState(() => _wateringAmount = value),
             ),
             for (var slot = 0; slot < slots; slot++)
@@ -708,6 +717,8 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                 max: 150,
                 divisions: 28,
                 label: (_lampHeights[lamp.id] ?? 30).round().toString() + ' cm',
+                semanticFormatterCallback: (value) =>
+                    value.round().toString() + ' cm',
                 onChanged: (value) =>
                     setState(() => _lampHeights[lamp.id] = value),
               ),
@@ -756,6 +767,8 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                 divisions: 10,
                 label:
                     ((_fanSpeeds[fan.id] ?? 1) * 100).round().toString() + ' %',
+                semanticFormatterCallback: (value) =>
+                    (value * 100).round().toString() + ' %',
                 onChanged: (value) =>
                     setState(() => _fanSpeeds[fan.id] = value),
               ),
