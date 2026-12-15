@@ -186,7 +186,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: scene-${{ inputs.scene_id }}-qa-${{ github.run_number }}
+          name: scene-${{ steps.resolve_scene_id.outputs.scene_id }}-qa-${{ github.run_number }}
           path: |
             build/scene_selection.json
             build/plan.json
