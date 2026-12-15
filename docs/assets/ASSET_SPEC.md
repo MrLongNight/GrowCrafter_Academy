@@ -128,6 +128,7 @@ Der Import kompiliert pro Asset einen normalisierten Schema-v2-Record in `ASSET_
 
 Die manuell gestarteten Workflows (`.github/workflows/assets-process-one-scene.yml` und `.github/workflows/assets-process-batch.yml`) verarbeiten `*_NEW.{png,jpg,jpeg,webp}`-Eingänge und erzeugen WebP-Ausgaben mit Qualität 90 / Methode 6. Die One-Scene-Action veröffentlicht Quellen und Ergebnisse nur bei erfolgreicher Verarbeitung und bestandenem QA-Gate auf `main`; `_OK`-Freigabe und Runtime-Promotion bleiben separate manuelle Schritte. Sie prüft jedes erzeugte Bild vollautomatisch:
 - **Leere Zelle:** < 1 % nicht-transparente Pixel → `_FAIL`
+- **Fehlende Freistellung:** Sprite-Modi (`fulltrans`, `crop`, `trans`, `grid`, `loop`) ohne transparente Pixel → `_FAIL`, außer das Manifest deklariert ausdrücklich `black_*` oder `opaque_*`.
 - **Key-Reste / Magenta-Halo:** > 0,5 % Randpixel nahe gemessener Key-Farbe → `_FAIL`
 - **Abgeschnittenes Motiv:** > 20 % opake Pixel direkt an einer ursprünglichen Zell-Schnittkante → `_FAIL`
 - **Außenschatten-Verdacht:** Weiche halbtransparente Grauschleier unterhalb der Objektkontur → `_FAIL`
