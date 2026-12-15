@@ -1,4 +1,4 @@
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_localizations/flutter_localizations.dart' as flutter_localizations;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
@@ -71,7 +71,7 @@ void main() {
           child: MaterialApp(
             locale: const Locale('de'),
             localizationsDelegates: [
-              ...GlobalMaterialLocalizations.delegates,
+              ...flutter_localizations.GlobalMaterialLocalizations.delegates,
               ...AppLocalizations.localizationsDelegates,
             ],
             supportedLocales: AppLocalizations.supportedLocales,
