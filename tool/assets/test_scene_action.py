@@ -80,6 +80,27 @@ class SceneActionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "source is missing"):
             resolve_scene(self.root, self.scene, self.docs)
 
+    def test_documents_only_dry_run_resolves_manifest_without_local_images(self):
+        self.asset.unlink()
+        result = resolve_scene(
+            self.root, self.scene, self.docs, allow_missing_sources=True
+        )
+        self.assertEqual(
+            result["selectors"],
+            [f"scenes/{self.scene}/l1_base/street__full__raw_NEW.png"],
+        )
+        self.assertFalse(result["sources"][0]["available_locally"])
+        self.assertEqual(result["warnings"], [])
+
+    def test_documents_only_dry_run_still_rejects_ambiguous_local_sources(self):
+        self.asset.unlink()
+        self.asset.with_suffix(".jpg").write_bytes(b"a")
+        self.asset.with_suffix(".webp").write_bytes(b"b")
+        with self.assertRaisesRegex(ValueError, "Ambiguous source"):
+            resolve_scene(
+                self.root, self.scene, self.docs, allow_missing_sources=True
+            )
+
     def test_requires_exact_summary_pair(self):
         self.summary_path.unlink()
         with self.assertRaisesRegex(ValueError, "_summary.md"):
