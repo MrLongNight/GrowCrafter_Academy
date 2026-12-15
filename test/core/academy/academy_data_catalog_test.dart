@@ -54,6 +54,39 @@ void main() {
       units.add(units.first);
       expect(() => AcademySkillTree.fromJson(modified), throwsFormatException);
     });
+
+    test('rejects duplicate stage IDs and missing unit identifiers', () async {
+      final source = await _readObject('assets/data/skill_tree.json');
+      final duplicateStage = jsonDecode(jsonEncode(source)) as Map<String, Object?>;
+      final tracks = duplicateStage['tracks']! as List<Object?>;
+      final firstTrack = tracks.first! as Map<String, Object?>;
+      final stages = firstTrack['stages']! as List<Object?>;
+      final firstStage = stages.first! as Map<String, Object?>;
+      final secondStage = Map<String, Object?>.from(
+        stages[1]! as Map<String, Object?>,
+      );
+      secondStage['stage_id'] = firstStage['stage_id'];
+      stages[1] = secondStage;
+      expect(
+        () => AcademySkillTree.fromJson(duplicateStage),
+        throwsFormatException,
+      );
+
+      final missingUnit = jsonDecode(jsonEncode(source)) as Map<String, Object?>;
+      final unitTracks = missingUnit['tracks']! as List<Object?>;
+      final unitTrack = unitTracks.first! as Map<String, Object?>;
+      final unitStages = unitTrack['stages']! as List<Object?>;
+      final unitStage = unitStages.first! as Map<String, Object?>;
+      final units = unitStage['units']! as List<Object?>;
+      final unit = Map<String, Object?>.from(
+        units.first! as Map<String, Object?>,
+      )..remove('unit_id');
+      units[0] = unit;
+      expect(
+        () => AcademySkillTree.fromJson(missingUnit),
+        throwsFormatException,
+      );
+    });
   });
 
   group('ProductCatalog', () {
@@ -121,6 +154,49 @@ void main() {
         expect(seedshop.validateUnlockReferences(tree.unlockIds), isEmpty);
       },
     );
+
+    test('rejects missing product IDs, empty unlock lists and missing brands', () async {
+      final source = await _readObject('assets/data/growshop_catalog.json');
+
+      final missingId = jsonDecode(jsonEncode(source)) as Map<String, Object?>;
+      final idProducts = missingId['products']! as List<Object?>;
+      final firstWithoutId = Map<String, Object?>.from(
+        idProducts.first! as Map<String, Object?>,
+      )..remove('id');
+      idProducts[0] = firstWithoutId;
+      expect(
+        () => ProductCatalog.fromJson(missingId),
+        throwsFormatException,
+      );
+
+      final emptyUnlocks = jsonDecode(jsonEncode(source)) as Map<String, Object?>;
+      final unlockProducts = emptyUnlocks['products']! as List<Object?>;
+      final firstWithoutUnlocks = Map<String, Object?>.from(
+        unlockProducts.first! as Map<String, Object?>,
+      )..['unlock_any_of'] = <String>[];
+      unlockProducts[0] = firstWithoutUnlocks;
+      expect(
+        () => ProductCatalog.fromJson(emptyUnlocks),
+        throwsFormatException,
+      );
+
+      final missingBrand = jsonDecode(jsonEncode(source)) as Map<String, Object?>;
+      final brandProducts = missingBrand['products']! as List<Object?>;
+      final firstWithoutBrand = Map<String, Object?>.from(
+        brandProducts.first! as Map<String, Object?>,
+      )..['brand_id'] = null;
+      brandProducts[0] = firstWithoutBrand;
+      expect(
+        () => ProductCatalog.fromJson(missingBrand),
+        throwsFormatException,
+      );
+
+      final catalog = ProductCatalog.fromJson(source);
+      expect(
+        catalog.validateUnlockReferences({'unrelated_unlock'}),
+        isNotEmpty,
+      );
+    });
 
     test(
       'rejects duplicate product IDs and unknown breeder references',
