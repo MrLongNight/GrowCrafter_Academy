@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - 'lib/**'
+      # Widget tests and their host-app harnesses are part of the quality gate.
       - 'test/**'
       - 'tool/**'
       - 'assets/content/**'
