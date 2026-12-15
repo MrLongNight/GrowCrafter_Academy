@@ -109,6 +109,7 @@ class _MyAppState extends ConsumerState<MyApp> {
     }
     final loadedState = session.currentState;
     if (loadedState != null) {
+      _selectedLocale.value = Locale(loadedState.settings.language);
       if (_hasPendingExamPreference || _hasPendingTimeFactorPreference) {
         session.currentState = loadedState.copyWith(
           settings: loadedState.settings.copyWith(
@@ -126,7 +127,6 @@ class _MyAppState extends ConsumerState<MyApp> {
         _hasPendingTimeFactorPreference = false;
         session.scheduleSave();
       } else {
-        _selectedLocale.value = Locale(loadedState.settings.language);
         _examsEnabled.value = loadedState.settings.examsEnabled;
         _timeFactor.value = loadedState.time.permanentFactor;
       }
