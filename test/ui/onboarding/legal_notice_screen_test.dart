@@ -1,8 +1,8 @@
-import 'package:flutter_localizations/flutter_localizations.dart' as flutter_localizations;
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/core/legal/cang_rules.dart';
 import 'package:growcrafter_academy/ui/onboarding/legal_notice_screen.dart';
-import 'package:material_ui/material_ui.dart' hide GlobalMaterialLocalizations;
+import 'package:flutter/material.dart';
 
 void main() {
   testWidgets('requires acknowledgement before continuing', (tester) async {
@@ -13,7 +13,7 @@ void main() {
       MaterialApp(
         locale: const Locale('de'),
         supportedLocales: const [Locale('de'), Locale('en')],
-        localizationsDelegates: flutter_localizations.GlobalMaterialLocalizations.delegates,
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
         home: LegalNoticeScreen(
           onAccept: () => accepted = true,
           selectedLocale: selectedLocale,
