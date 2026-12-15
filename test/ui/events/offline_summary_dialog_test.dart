@@ -1,10 +1,8 @@
-import 'package:flutter_localizations/flutter_localizations.dart'
-    as flutter_localizations;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/core/events/game_event.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/ui/events/offline_summary_dialog.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   testWidgets('shows offline time, phase, earnings and warnings', (
@@ -22,8 +20,8 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         localizationsDelegates: [
-          ...flutter_localizations.GlobalMaterialLocalizations.delegates,
-          ...AppLocalizations.localizationsDelegates,
+          ...GlobalMaterialLocalizations.delegates,
+          AppLocalizations.delegate,
         ],
         supportedLocales: AppLocalizations.supportedLocales,
         locale: const Locale('de'),
