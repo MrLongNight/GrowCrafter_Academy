@@ -69,7 +69,7 @@ Echte Sorten werden im späteren Ausbau in mehreren Preisklassen und über **fik
 | Skill-Anforderung | höher (Keimung fehleranfällig, nicht alle keimen) | niedriger, Pflanze zu Beginn empfindlicher |
 | Ergebnis | variable Phänotypen (Seed-RNG) | 100 % identische Genetik, reproduzierbar |
 | Typen | regular, feminisiert, autoflowering | – |
-| Extra | – | eigene Growshop-Szene: Mutterpflanzenraum, Klone werden frisch geschnitten |
+| Extra | – | `S02_seedshop` – Seedshop / Mutterpflanzen-Growraum: Klone werden am Verkaufstresen frisch geschnitten |
 
 ✅ Alle Angaben von dir. 🔶 **MVP nur Samen** (Stecklinge + Mutterpflanzen-Szene in Phase F1). Regular-Samen enthalten männliche Pflanzen: Geschlechtsbestimmung und Aussortieren ab Phase F5/F8 (Lerninhalt „Genetik“).
 
@@ -118,7 +118,7 @@ Echte Sorten werden im späteren Ausbau in mehreren Preisklassen und über **fik
 - Kein Pay-to-Win, keine exklusiven Inhalte, keine Banner, keine Interstitials, Werbung immer freiwillig. ✅
 - Startkapital (TBD): 500 Coins, reicht für ein vollständiges Basis-Setup (Richtpreise im MVP-Plan M7.2).
 
-**Jobs** ✅: Mehrere einfache Jobs zur Auswahl, jeder mit eigener Szene. Werktags 8 Stunden ist der Charakter bei der Arbeit (sichtbar). Der Job dient dazu, dass der Charakter verfügbar ist, wenn du selbst Zeit hast. Jobs wechselbar; wechselt man während der Arbeitszeit, gibt es weniger Lohn und der vorherige Job ist für eine Zeit gesperrt.
+**Jobs** ✅: Mehrere einfache Jobs zur Auswahl. Der MVP-Standort ist `S10_job_lager` – Nebenjob / Warenlager / Logistik; weitere Job-Orte können später eigene Szenen erhalten. Werktags 8 Stunden ist der Charakter bei der Arbeit (sichtbar). Der Job dient dazu, dass der Charakter verfügbar ist, wenn du selbst Zeit hast. Jobs wechselbar; wechselt man während der Arbeitszeit, gibt es weniger Lohn und der vorherige Job ist für eine Zeit gesperrt.
 - 🔶 Jeder Job hat ein festes Zeitfenster (z. B. früh 06–14, normal 08–16, spät 12–20). Die Jobwahl bestimmt, wann der Charakter weg ist. Zeit = lokale Zeitzone.
 - 🔶 Während der Schicht sind Wohnung/Shop-Aktionen gesperrt, Geräte laufen automatisch weiter. **Lernen (Kurse, Prüfungen) bleibt immer möglich.**
 - 🔶 Defaults: Jobwechsel in der Schicht = 50 % Lohn + 48 h Sperre.
@@ -139,7 +139,7 @@ Problem: Ohne legalen Markt hat die Ernte keinen Geldwert. Lösung: Die Belohnun
 
 ## 11. CanG im Spiel: Überschuss und Konsequenzen
 
-- **Legal ✅:** Mehr als 50 g (getrocknet, inkl. Blätter) darf nicht bleiben. Es gibt Funktion + Szene, in der der Charakter den Überschuss und die Ernteabfälle vorschriftsmäßig entsorgt (Bio-/Restmüll, unbrauchbar gemacht, vor Zugriff Dritter geschützt). Funktion: `disposeSurplus()`.
+- **Legal ✅:** Mehr als 50 g (getrocknet, inkl. Blätter) darf nicht bleiben. Die Entsorgungsaktion findet in `S11_entsorgung` – Entsorgungs-Station (Innenhof) statt; der Charakter macht Überschuss und Ernteabfälle vorschriftsmäßig unbrauchbar und schützt sie vor Zugriff Dritter. Funktion: `disposeSurplus()`.
 - **Illegal ✅ (abstrakt, hinter Flag):** Entscheidung, den Überschuss im kleinen Kreis der Freunde weiterzugeben. Keine Anleitung, keine Preise/Märkte/Warenkörbe. Ingame: Risiko-Balken. Funktion: `giveAwaySurplus()`. Der Lerninhalt: Weitergabe (auch unentgeltlich) ist verboten.
 - **Risikomodell 🔶:** Jede illegale Handlung erhöht eine „Aufmerksamkeit“ (0–100). Sie sinkt langsam mit der Zeit. Wer erwischt wurde, hat danach eine Zeit lang erhöhtes Risiko, und Rückfälle werden härter. Selten oder gar nicht erwischt, mit Pech auch beim ersten Mal.
 - **Konsequenzen (realistisch gestaffelt) 🔶:**

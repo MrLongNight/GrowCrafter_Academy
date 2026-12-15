@@ -12,7 +12,7 @@ Stand 10.12.2026 · Ziel: konsistenter 2D-Comic-Stil, keine Highend-Grafik, Fehl
 |---|---|
 | Format | PNG mit Alpha, sRGB, keine eingebetteten Profile |
 | Referenz-Canvas | **1920×1080 (Querformat, 16:9)** |
-| Hintergründe | Szenen-Hintergründe im Querformat mit Ziel-Seitenverhältnis 16:9 generieren; Wohnung, Zelt und Möbel horizontal komponieren, HUD-/Touch-Bereiche freihalten und bei abweichenden Geräte-Seitenverhältnissen adaptiv skalieren oder beschneiden |
+| Hintergründe | `S03_wohnzimmer` (Wohnzimmer), `S04_schlafzimmer` (Schlafzimmer) und `S05_schlafzimmer_growzelt` (Growzelt-Innenansicht) als getrennte 16:9-Szenen komponieren; HUD-/Touch-Bereiche freihalten und bei abweichenden Geräte-Seitenverhältnissen adaptiv skalieren oder beschneiden |
 | Sprites/Items | als Sheets (Raster) erzeugen, danach automatisch ausschneiden, Zielhöhe: Pflanzen 512 px, Items/Icons 256 px, Charakterteile 512 px (Spiel skaliert) |
 | Namensschema | Kleingeschrieben, ASCII, snake_case. Hinweis zum Altbestand: `_final.png` ist derzeit nur ein historischer Ausgabe-Suffix und **keine Freigabe**. Verbindlich sind `assets/manifest.json` (`status`, `licenseVerified`). Neue Dateien erhalten `_final` erst nach visueller und rechtlicher Freigabe. |
 | Ordner | Aktuelle Struktur: `assets/sprites/` (freigestellte Laufzeitgrafiken), `assets/source/` (Master/Quellen), `assets/draft/` (nicht freigegebene Alt-/Arbeitsstände), `assets/backgrounds/scenes/` (23 importierte Szenenhintergründe, Freigabe offen), `assets/animations/scenes/` (15 importierte Overlays/Animationsframes, Freigabe offen), `assets/audio/` (SFX/Musik/Samples getrennt). `assets/images/` ist kein aktiver Asset-Pfad mehr. Details: `docs/assets/ASSET-STRUCTURE-AUDIT.md`. |
@@ -64,16 +64,18 @@ Phase: **MVP** = M-Plan, **P2** = Features F1–F8, **P3** = Features F9–F16.
 | `char_gesicht_<emotion>` | neutral, froh, besorgt | 3 |
 | `portrait_spieler_<emotion>` | Dialog-Portraits | 3 |
 
-### 4.2 Wohnung (MVP)
+### 4.2 `S03_wohnzimmer`, `S04_schlafzimmer` und `S05_schlafzimmer_growzelt` (MVP)
+
+Die frühere Sammelbezeichnung „Wohnung“ ist in drei getrennte Szenen aufgeteilt: Haupt-Wohnraum, privater Indoor-Anbauraum und separate Pflegeansicht des Growzelts.
 
 | ID | Inhalt |
 |---|---|
-| `wohnung_bg_tag`, `_abend`, `_nacht` | Wohnraum, drei Tageszeiten (alternativ 1× Tag + Farb-Overlay im Code) |
-| `wohnung_zelt_geschlossen`, `_offen` | Growzelt außen und mit geöffneter Tür |
-| `wohnung_zelt_innen_bg` | Zelt-Innenansicht für Pflanzenpflege (Slots für 3 Töpfe) |
-| `wohnung_tablet_aus` | Tablet/Smartphone für „Lernen“ |
-| `wohnung_biotonne_zu`, `_offen` | Biotonne |
-| `wohnung_deko_<name>` | 4–6 Deko-Objekte (Sofa, Regal, Pflanze, Poster-Rahmen leer, Teppich) |
+| `wohnung_bg_tag`, `_abend`, `_nacht` | Hintergrund für `S03_wohnzimmer` – Haupt-Wohnraum, drei Tageszeiten (alternativ 1× Tag + Farb-Overlay im Code) |
+| `wohnung_zelt_geschlossen`, `_offen` | Growzelt-Außenansicht in `S04_schlafzimmer`, geschlossen und mit geöffneter Tür |
+| `wohnung_zelt_innen_bg` | `S05_schlafzimmer_growzelt` – Growzelt-Innenansicht für Pflanzenpflege (Slots für bis zu 3 Töpfe) |
+| `wohnung_tablet_aus` | Tablet/Smartphone in `S03_wohnzimmer` für „Lernen“ |
+| `wohnung_biotonne_zu`, `_offen` | Biotonne als Objekt in `S03_wohnzimmer`; die eigentliche Entsorgungsaktion findet in `S11_entsorgung` statt |
+| `wohnung_deko_<name>` | 4–6 Deko-Objekte für `S03_wohnzimmer` und `S04_schlafzimmer` (Sofa, Regal, Pflanze, Poster-Rahmen leer, Teppich) |
 
 ### 4.3 Pflanzen (MVP, vollständiger Lebenszyklus)
 
@@ -179,8 +181,8 @@ Mit Material Icons beginnen, nur eigene Icons für Spielspezifisches: `ui_icon_w
 
 | Bereich | Assets (Größenordnung) |
 |---|---|
-| Outdoor | Balkon/Garten-Szene, Wetter-Overlays (Regen, Sonne, Nacht), Outdoor-Pflanzen, Sichtschutz/Zaun, Pflanzsäcke (ca. 25) |
-| Jobs | 4–5 Job-Szenen + Props (je 3–4) (ca. 25) |
+| Outdoor | `S08_balkon` – Balkon (2. OG): Wetter-Overlays (Regen, Sonne, Nacht), Outdoor-Pflanzen, Sichtschutz/Zaun und Pflanzsäcke (ca. 25) |
+| Jobs | MVP: `S10_job_lager` – Nebenjob / Warenlager / Logistik. Weitere Job-Orte sind spätere, noch nicht registrierte Feature-Szenen; Props je Job (insgesamt ca. 25) |
 | Tablet-UI (GrowTube/Podcast) | Tablet-Rahmen, Listen-Cover (generisch), Player-Icons (ca. 12) |
 | Seminare/Controller | Softbags, Tropfsystem, Netz (Scrog), Controller-Gerät (ca. 10) |
 | Charakter erweitert | weitere Kleidung/Haare, Aktionsposen (ca. 40) |
@@ -345,7 +347,7 @@ Der Workflow führt vor dem Zuschnitt `python -m unittest discover -s tool/asset
 
 - Der Agent erzeugt für **jedes** benötigte Asset sofort ein Platzhalter-PNG nach Namensschema (farbige Fläche mit Dateiname als Text, Größe wie Ziel) und setzt im Manifest `status: placeholder`.
 - Echte Assets ersetzen Dateien 1:1 (gleicher Name); Code ändert sich nicht.
-- Commit-Hinweis bei Platzhaltern: `[M9] M9.2: Wohnung (Platzhalter-Assets für pflanze_*)`.
+- Commit-Hinweis bei Platzhaltern: `[M9] M9.2: S03_wohnzimmer / S04_schlafzimmer / S05_schlafzimmer_growzelt (Platzhalter-Assets für pflanze_*)`.
 
 ## 9. Empfohlene Reihenfolge
 
@@ -353,15 +355,15 @@ Der Workflow führt vor dem Zuschnitt `python -m unittest discover -s tool/asset
 2. A1 Charakter-Spike (T5/T6), Option festlegen.
 3. Pflanzen (T1, T2) komplett → größter Spielwert.
 4. Equipment-Icons (T3) und UI-Icons (T7).
-5. Hintergründe (T4): Wohnung (3 Zeiten), Growshop.
-6. Rest MVP (Job, Entsorgung, Kurs-Icons), App-Icon.
+5. Hintergründe (T4): `S03_wohnzimmer` (3 Tageszeiten), `S04_schlafzimmer`, `S05_schlafzimmer_growzelt` und `S01_growshop`.
+6. Rest MVP: `S10_job_lager`, `S11_entsorgung`, Kurs-Icons und App-Icon.
 7. Phase 2/3 nach den jeweiligen Features.
 
 ## 10. Audio und Fonts (kurz)
 
 - SFX/Musik nur aus Quellen mit kommerziell erlaubter Lizenz (bevorzugt CC0), jede Quelle und Lizenz in `docs/licenses.md`.
 - Importierte CC0-SFX-Kandidaten liegen in `assets/audio/sfx/`; Dateiliste, Zweck und technische Metadaten: `assets/audio/README.md`. Sie sind noch nicht final mix-freigegeben.
-- MVP-Audio-Scope (separat von Musik): Runtime-SFX für UI, Fortschritt, Geräte und Wasser; Samples unter `assets/audio/samples/`; kontinuierliche Szenen-/Hintergrund-Ambience unter `assets/audio/scene-audio/`. Growroom-Lüfter und Roomtone sind explizite offene Assets, nicht als „bewusst weggelassen“ zu behandeln. Bestand, Namensschema und Kandidatenstatus stehen in `assets/audio/README.md`.
+- MVP-Audio-Scope (separat von Musik): Runtime-SFX für UI, Fortschritt, Geräte und Wasser; Samples unter `assets/audio/samples/`; kontinuierliche Szenen-/Hintergrund-Ambience unter `assets/audio/scene-audio/`. Lüfteraudio für `S05_schlafzimmer_growzelt` sowie Roomtone für `S03_wohnzimmer` und `S04_schlafzimmer` sind explizite offene Assets, nicht als „bewusst weggelassen“ zu behandeln. Bestand, Namensschema und Kandidatenstatus stehen in `assets/audio/README.md`.
 - Musikrichtung: Deep House / Dub Techno / Slow House, ruhig und smooth, bevorzugt 95–110 BPM, warmer Subbass, zurückhaltender Kick und Percussion, Dub-Chords mit Delay/Echo, analoge Pads, instrumental ohne Vocals oder harte Drops. Ziel: 3–5 Minuten, sauberer Loop.
 - Ein eigener, prozedural erzeugter Instrumental-Track (100 BPM, 3:50 min, Dm9–Bbmaj7–Fmaj9–Cadd9, ohne externe Samples) wird unter `assets/audio/music/` abgelegt; reproduzierbare Generierung: `tools/audio/generate_growcrafter_music.py`. Er bleibt bis zur Hör- und Loop-Abnahme ein Kandidat.
 - Musik und SFX müssen getrennt abschaltbar sein. Musik leise unter dem Gameplay; UI-Sounds nicht bei jeder wiederholten Animation erneut auslösen.
