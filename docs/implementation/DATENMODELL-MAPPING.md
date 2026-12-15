@@ -111,3 +111,7 @@ Die neue Unlock-Beziehung ist andersherum und granularer als das MVP-Mapping:
 **DMI-01B – Read-only Adapter: implementiert.** `AcademySkillTree` und `ProductCatalog` lesen die drei versionierten Datenassets, stellen die benötigten IDs und Hierarchien bereit, bewahren unbekannte Quelldaten und validieren die Produkt-Unlock-Referenzen. Der Quality-Check auf `main` hat Dart-Analyse, Unit-/Widget-Tests und Core-Coverage erfolgreich durchlaufen; der separate Asset-Testschritt scheiterte unabhängig davon an drei Fehlern in `test_sync_scene_direct.py`.
 
 **Nächster Schritt: DMI-ADR-01 bis DMI-ADR-06.** Vor jeder Runtime-Integration müssen die fachlichen Entscheidungen zu Unlock-Voraussetzungen, Progressions-Persistenz, Preisquelle, Starter-Setup, Clone-Aktivierung und Equipment-Klassifizierung dokumentiert werden. Bis dahin bleiben bestehende Kauf-, Unlock-, Save- und UI-Verträge unverändert.
+
+## 7. DMI-02 – Kursnavigation
+
+Der detaillierte Abgleich der neuen Track-/Stage-/Unit-Hierarchie, der MVP-Kerntracks T1/T8/T9, der Prüfungsgrenzen und der 24 fehlenden Seminar-Units ist in [DMI-02-Kursstruktur-Mapping](DMI-02-KURSSTRUKTUR-MAPPING.md) dokumentiert. Die bestehende `Course → CoursePart → Section`-Domäne bleibt davon getrennt.
