@@ -25,9 +25,9 @@ on:
         default: false
         type: boolean
       dry_run:
-        description: "Only sync, import, select and plan; do not process images"
+        description: "Only sync, validate and plan; do not process images"
         required: false
-        default: true
+        default: false
         type: boolean
 
 permissions:
@@ -50,57 +50,45 @@ jobs:
           python-version: "3.12"
       - name: Install image dependencies
         run: python -m pip install --disable-pip-version-check -r tool/assets/requirements.txt
-      - name: Resolve scene ID for this run
-        id: resolve_scene_id
+      - name: Resolve scene ID for this manual run
         env:
           INPUT_SCENE_ID: ${{ inputs.scene_id }}
         run: |
           set -euo pipefail
-          if [[ "$GITHUB_EVENT_NAME" == "push" ]]; then
-            scene_id="$(tr -d '[:space:]' < tool/assets/scene-dry-run.trigger)"
-          else
-            scene_id="$INPUT_SCENE_ID"
-          fi
+          scene_id="$INPUT_SCENE_ID"
           if [[ ! "$scene_id" =~ ^[A-Za-z0-9][A-Za-z0-9_-]*$ ]]; then
             echo "::error::Invalid scene ID: $scene_id"
             exit 1
           fi
           echo "SCENE_ID=$scene_id" >> "$GITHUB_ENV"
-          echo "scene_id=$scene_id" >> "$GITHUB_OUTPUT"
       - name: Validate scene ID against the fixed scene registry
         run: python tool/assets/scene_registry.py "$SCENE_ID"
       - name: Run scene action unit tests
         working-directory: tool/assets
         run: python -m unittest -v test_scene_action
-      - name: Download selected Google Drive scene folder
+      - name: Validate inventory and sync scene documents/images directly into game_assets
         env:
           GOOGLE_DRIVE_API_KEY: ${{ secrets.GOOGLE_DRIVE_API_KEY }}
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
-          RCLONE_CONFIG_B64: ${{ secrets.RCLONE_CONFIG_B64 }}
-          RCLONE_REMOTE: ${{ vars.RCLONE_REMOTE || 'gdrive' }}
         run: |
           set -euo pipefail
-          mkdir -p build
-          python tool/assets/sync_drive_transfer.py \
+          python tool/assets/sync_scene_direct.py \
             --folder-id "1LCEfE12TT5wLepw6aqlqmcrJuBkD3yPb" \
             --root game_assets \
-            --workdir build/drive-transfer \
-            --qa-dir build/asset-qa \
-            --scene-id "$SCENE_ID"
-      - name: Import only the requested scene document pair from Drive
+            --scene-id "$SCENE_ID" \
+            --report build/scene_direct_sync_report.json
+      - name: Import and compile the already-synced scene documents
         run: |
           set -euo pipefail
-          scene_id="$SCENE_ID"
           python tool/assets/import_scene_documents.py \
-            --source-dir build/drive-transfer \
+            --source-dir "game_assets/scenes/$SCENE_ID" \
             --root game_assets \
-            --scene-id "$scene_id" \
+            --scene-id "$SCENE_ID" \
             --report build/import_report.json
       - name: Resolve exact scene document pair and manifest assets
         run: |
           set -euo pipefail
-          scene_id="$SCENE_ID"
-          python tool/assets/scene_action.py --root game_assets --docs-dir build/drive-transfer --scene-id "$scene_id" --output build/scene_selection.json
+          python tool/assets/scene_action.py --root game_assets --docs-dir "game_assets/scenes/$SCENE_ID" --scene-id "$SCENE_ID" --output build/scene_selection.json
           cat build/scene_selection.json
       - name: Build scene-only processing plan
         env:
@@ -124,7 +112,7 @@ jobs:
               raise SystemExit("Scene plan contains errors; refusing to process.")
           PY
       - name: Report dry-run scene plan
-        if: ${{ github.event_name == 'push' || inputs.dry_run }}
+        if: ${{ inputs.dry_run }}
         run: |
           python - <<'PY'
           import json
@@ -141,7 +129,7 @@ jobs:
           print("No images were processed and no QA approval or promotion was performed.")
           PY
       - name: Process only planned scene images
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run == false }}
+        if: ${{ inputs.dry_run == false }}
         env:
           FORCE_REPROCESS: ${{ inputs.force_reprocess }}
         run: |
@@ -176,13 +164,14 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: scene-${{ steps.resolve_scene_id.outputs.scene_id }}-qa-${{ github.run_number }}
+          name: scene-${{ inputs.scene_id }}-qa-${{ github.run_number }}
           path: |
             build/scene_selection.json
             build/plan.json
             build/import_report.json
-            build/drive-transfer/**/${{ steps.resolve_scene_id.outputs.scene_id }}_manifest.json
-            build/drive-transfer/**/${{ steps.resolve_scene_id.outputs.scene_id }}_summary.md
+            build/scene_direct_sync_report.json
+            game_assets/scenes/${{ inputs.scene_id }}/${{ inputs.scene_id }}_manifest.json
+            game_assets/scenes/${{ inputs.scene_id }}/${{ inputs.scene_id }}_summary.md
             build/asset-qa/
             game_assets/scenes/${{ steps.resolve_scene_id.outputs.scene_id }}/
           if-no-files-found: warn
