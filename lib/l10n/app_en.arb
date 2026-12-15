@@ -301,4 +301,32 @@
   "@settings_screen_legal_status_disclaimer": {
     "description": "Legal information disclaimer shown in settings."
   }
+,
+
+  "harvest_screen_title": "Harvest & Drying",
+  "harvest_screen_refresh": "Sync with simulation time",
+  "harvest_screen_sync_failed": "Harvest data could not be updated.",
+  "harvest_screen_empty": "No harvests yet. Ripe plants can be harvested in the grow room.",
+  "harvest_screen_pending": "Harvest waiting for calculation",
+  "harvest_screen_pending_details": "This older harvest entry no longer contains all calculation inputs.",
+  "harvest_screen_stage_drying": "Drying",
+  "harvest_screen_stage_ready_for_curing": "Drying complete",
+  "harvest_screen_stage_curing": "Curing",
+  "harvest_screen_stage_stored": "Stored",
+  "harvest_screen_stage_spoiled": "Cannot be processed",
+  "harvest_screen_wet_weight": "Wet weight: {grams} g",
+  "@harvest_screen_wet_weight": { "placeholders": { "grams": { "type": "String" } } },
+  "harvest_screen_dry_weight": "Current dry weight: {grams} g",
+  "@harvest_screen_dry_weight": { "placeholders": { "grams": { "type": "String" } } },
+  "harvest_screen_drying_progress": "Drying progress: {percent}%",
+  "@harvest_screen_drying_progress": { "placeholders": { "percent": { "type": "int" } } },
+  "harvest_screen_mold_risk": "Excess humidity triggered mold risk. This batch cannot enter curing.",
+  "harvest_screen_start_curing": "Move into curing jar",
+  "harvest_screen_curing_days": "Curing time: {days} days",
+  "@harvest_screen_curing_days": { "placeholders": { "days": { "type": "String" } } },
+  "harvest_screen_burp": "Ventilate jar",
+  "harvest_screen_finish_curing": "Finish curing",
+  "harvest_screen_stored_notice": "The harvest is available in storage.",
+  "harvest_screen_spoiled_notice": "Drying was marked as failed due to sustained high humidity.",
+
 }

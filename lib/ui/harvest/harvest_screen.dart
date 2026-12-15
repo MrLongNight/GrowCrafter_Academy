@@ -1,0 +1,446 @@
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:growcrafter_academy/app/game_session.dart';
+import 'package:growcrafter_academy/core/config/harvest_config.dart';
+import 'package:growcrafter_academy/core/sim/genetics/phenotype.dart';
+import 'package:growcrafter_academy/core/sim/genetics/strain_catalog.dart';
+import 'package:growcrafter_academy/core/sim/harvest/harvest_calculator.dart';
+import 'package:growcrafter_academy/core/sim/harvest/harvest_process.dart';
+import 'package:growcrafter_academy/core/sim/plant_state.dart';
+import 'package:growcrafter_academy/core/state/game_state.dart';
+import 'package:growcrafter_academy/core/time/sim_clock.dart';
+import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// Manages persisted harvest drying and curing workflows.
+class HarvestScreen extends ConsumerStatefulWidget {
+  /// Creates the harvest and post-harvest screen.
+  const HarvestScreen({required this.onBack, super.key});
+
+  /// Returns to the grow room.
+  final VoidCallback onBack;
+
+  @override
+  ConsumerState<HarvestScreen> createState() => _HarvestScreenState();
+}
+
+class _HarvestScreenState extends ConsumerState<HarvestScreen> {
+  bool _syncing = false;
+  bool _syncScheduled = false;
+  bool _syncFailed = false;
+  int? _lastSyncedSimSeconds;
+
+  @override
+  void initState() {
+    super.initState();
+    _scheduleSync();
+  }
+
+  void _scheduleSync() {
+    if (_syncScheduled) return;
+    _syncScheduled = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _syncScheduled = false;
+      if (mounted) _syncWithSimulation();
+    });
+  }
+
+  Future<void> _syncWithSimulation() async {
+    if (_syncing) return;
+    final initialState = ref.read(gameSessionProvider);
+    if (initialState == null) return;
+    final simNow = SimClock.fromState(initialState.sim).simNow;
+    final nowSeconds = simNow.millisecondsSinceEpoch ~/ 1000;
+    if (_lastSyncedSimSeconds == nowSeconds) return;
+
+    setState(() {
+      _syncing = true;
+      _syncFailed = false;
+    });
+    try {
+      final source = await rootBundle.loadString('assets/data/strains.json');
+      final catalog = StrainCatalog.fromJsonString(source);
+      final temperature = _readNumber(
+        _readMap(initialState.room.additionalFields['measuredClimate'])?[
+          'temperatureCelsius'
+        ],
+        initialState.room.environment.temperatureCelsius,
+      );
+      final humidity = _readNumber(
+        _readMap(initialState.room.additionalFields['measuredClimate'])?[
+          'relativeHumidityPercent'
+        ],
+        initialState.room.environment.relativeHumidityPercent,
+      );
+      final nextHarvests = <Object?>[];
+      var changed = false;
+
+      for (final raw in initialState.harvests) {
+        if (raw is! Map) {
+          nextHarvests.add(raw);
+          continue;
+        }
+        final entry = Map<String, Object?>.from(raw);
+        if (entry['status'] == 'pendingCalculation') {
+          final snapshot = _readMap(entry['plantSnapshot']);
+          if (snapshot == null) {
+            nextHarvests.add(entry);
+            continue;
+          }
+          final plant = PlantState.fromJson(snapshot);
+          final strain = catalog.byId(plant.strainId);
+          if (strain == null) {
+            nextHarvests.add(entry);
+            continue;
+          }
+          final harvestedAtRaw = entry['harvestedAtUtc'];
+          if (harvestedAtRaw is! String) {
+            nextHarvests.add(entry);
+            continue;
+          }
+          final harvestedAt = DateTime.tryParse(harvestedAtRaw);
+          if (harvestedAt == null) {
+            nextHarvests.add(entry);
+            continue;
+          }
+          final equipment = HarvestEquipment(
+            lampPowerWatts: _readNumber(entry['lampPowerWatts'], 100),
+            lampEfficiency: _readNumber(entry['lampEfficiency'], 0.4),
+            dailyLightHours: _readNumber(entry['dailyLightHours'], 18),
+            coverageFraction: _readNumber(entry['coverageFraction'], 0.8),
+            plantCount: _readInt(entry['plantCount'], 1).clamp(1, 3),
+          );
+          final result = HarvestCalculator.calculateHarvest(
+            plant: plant,
+            strain: strain,
+            phenotype: Phenotype.fromJson(plant.phenotype),
+            equipment: equipment,
+            careHistory: HarvestCareHistory.fromPlantState(plant),
+            ripeness: harvestOptimalRipeness,
+          );
+          final process = HarvestProcess.start(
+            id: _readString(entry['id'], 'harvest'),
+            plantId: plant.id,
+            strainId: plant.strainId,
+            harvestedAtUtc: harvestedAt,
+            harvest: result,
+          );
+          final harvestedAtSim = _readInt(
+            entry['harvestedAtSimSeconds'],
+            nowSeconds,
+          );
+          final elapsedSeconds = nowSeconds - harvestedAtSim;
+          final advanced = elapsedSeconds > 0
+              ? process.advanceDrying(
+                  elapsed: Duration(seconds: elapsedSeconds),
+                  temperatureCelsius: temperature,
+                  relativeHumidityPercent: humidity,
+                )
+              : process;
+          nextHarvests.add({
+            ...advanced.toJson(),
+            'lastAdvancedSimSeconds': nowSeconds,
+            if (advanced.stage == HarvestProcessStage.stored)
+              'storedWeightGrams': advanced.drying.currentWeightGrams,
+          });
+          changed = true;
+          continue;
+        }
+
+        if (entry['stage'] is String) {
+          final process = HarvestProcess.fromJson(entry);
+          final lastAdvanced = _readInt(
+            entry['lastAdvancedSimSeconds'],
+            nowSeconds,
+          );
+          final elapsedSeconds = nowSeconds - lastAdvanced;
+          var advanced = process;
+          if (elapsedSeconds > 0) {
+            final elapsed = Duration(seconds: elapsedSeconds);
+            if (process.stage == HarvestProcessStage.drying) {
+              advanced = process.advanceDrying(
+                elapsed: elapsed,
+                temperatureCelsius: temperature,
+                relativeHumidityPercent: humidity,
+              );
+            } else if (process.stage == HarvestProcessStage.curing) {
+              advanced = process.advanceCuring(
+                elapsed: elapsed,
+                roomHumidityPercent: humidity,
+              );
+            }
+          }
+          final record = <String, Object?>{
+            ...advanced.toJson(),
+            'lastAdvancedSimSeconds': nowSeconds,
+            if (entry['storedWeightGrams'] is num)
+              'storedWeightGrams': entry['storedWeightGrams'],
+            if (advanced.stage == HarvestProcessStage.stored)
+              'storedWeightGrams':
+                  advanced.curing?.dryWeightGrams ??
+                  advanced.drying.currentWeightGrams,
+          };
+          nextHarvests.add(record);
+          changed = changed || elapsedSeconds > 0;
+          continue;
+        }
+        nextHarvests.add(entry);
+      }
+
+      if (changed) {
+        final session = ref.read(gameSessionProvider.notifier);
+        session.currentState = initialState.copyWith(harvests: nextHarvests);
+        session.scheduleSave();
+      }
+      _lastSyncedSimSeconds = nowSeconds;
+    } on Object {
+      if (mounted) setState(() => _syncFailed = true);
+    } finally {
+      if (mounted) setState(() => _syncing = false);
+    }
+  }
+
+  void _updateProcess(
+    String id,
+    HarvestProcess Function(HarvestProcess process) update,
+  ) {
+    final session = ref.read(gameSessionProvider.notifier);
+    final state = session.currentState;
+    if (state == null) return;
+    final harvests = <Object?>[];
+    for (final raw in state.harvests) {
+      if (raw is! Map) {
+        harvests.add(raw);
+        continue;
+      }
+      final entry = Map<String, Object?>.from(raw);
+      if (entry['id'] != id || entry['stage'] is! String) {
+        harvests.add(entry);
+        continue;
+      }
+      final process = update(HarvestProcess.fromJson(entry));
+      harvests.add({
+        ...process.toJson(),
+        'lastAdvancedSimSeconds': _currentSimSeconds(state),
+        if (entry['storedWeightGrams'] is num)
+          'storedWeightGrams': entry['storedWeightGrams'],
+        if (process.stage == HarvestProcessStage.stored)
+          'storedWeightGrams':
+              process.curing?.dryWeightGrams ?? process.drying.currentWeightGrams,
+      });
+    }
+    session.currentState = state.copyWith(harvests: harvests);
+    session.scheduleSave();
+    _lastSyncedSimSeconds = _currentSimSeconds(state);
+  }
+
+  int _currentSimSeconds(GameState state) =>
+      SimClock.fromState(state.sim).simNow.millisecondsSinceEpoch ~/ 1000;
+
+  @override
+  Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
+    final game = ref.watch(gameSessionProvider);
+    final harvests = game?.harvests ?? const <Object?>[];
+    if (game != null) _scheduleSync();
+
+    return Scaffold(
+      appBar: AppBar(
+        leading: IconButton(
+          key: const Key('harvest-back'),
+          onPressed: widget.onBack,
+          icon: const Icon(Icons.arrow_back),
+        ),
+        title: Text(localizations.harvest_screen_title),
+        actions: [
+          IconButton(
+            key: const Key('harvest-refresh'),
+            tooltip: localizations.harvest_screen_refresh,
+            onPressed: _syncing ? null : () {
+              _lastSyncedSimSeconds = null;
+              _syncWithSimulation();
+            },
+            icon: const Icon(Icons.refresh),
+          ),
+        ],
+      ),
+      body: game == null
+          ? Center(child: CircularProgressIndicator())
+          : ListView(
+              padding: const EdgeInsets.all(16),
+              children: [
+                if (_syncFailed)
+                  Card(
+                    child: ListTile(
+                      leading: const Icon(Icons.warning_amber),
+                      title: Text(localizations.harvest_screen_sync_failed),
+                    ),
+                  ),
+                if (_syncing)
+                  const LinearProgressIndicator(),
+                if (harvests.isEmpty)
+                  Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(24),
+                      child: Text(localizations.harvest_screen_empty),
+                    ),
+                  ),
+                for (final raw in harvests)
+                  if (raw is Map<String, Object?>)
+                    _buildHarvestCard(raw, localizations),
+              ],
+            ),
+    );
+  }
+
+  Widget _buildHarvestCard(
+    Map<String, Object?> entry,
+    AppLocalizations localizations,
+  ) {
+    final id = entry['id'] is String ? entry['id']! as String : '';
+    if (entry['status'] == 'pendingCalculation') {
+      return Card(
+        child: ListTile(
+          leading: const Icon(Icons.hourglass_empty),
+          title: Text(localizations.harvest_screen_pending),
+          subtitle: Text(localizations.harvest_screen_pending_details),
+        ),
+      );
+    }
+    if (entry['stage'] is! String) return const SizedBox.shrink();
+
+    final process = HarvestProcess.fromJson(entry);
+    final stageLabel = switch (process.stage) {
+      HarvestProcessStage.drying => localizations.harvest_screen_stage_drying,
+      HarvestProcessStage.readyForCuring =>
+        localizations.harvest_screen_stage_ready_for_curing,
+      HarvestProcessStage.curing => localizations.harvest_screen_stage_curing,
+      HarvestProcessStage.stored => localizations.harvest_screen_stage_stored,
+      HarvestProcessStage.spoiled => localizations.harvest_screen_stage_spoiled,
+    };
+    final progress = (process.drying.effectiveSeconds /
+            harvestDryingTargetSeconds)
+        .clamp(0, 1)
+        .toDouble();
+    final currentWeight = process.curing?.dryWeightGrams ??
+        process.drying.currentWeightGrams;
+    final storedWeight = _readNumber(
+      entry['storedWeightGrams'],
+      currentWeight,
+    );
+
+    return Card(
+      key: Key('harvest-card-$id'),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                const Icon(Icons.eco_outlined),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    process.strainId,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                ),
+                Chip(label: Text(stageLabel)),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Text(
+              localizations.harvest_screen_wet_weight(
+                process.harvest.wetWeightGrams.toStringAsFixed(1),
+              ),
+            ),
+            Text(
+              localizations.harvest_screen_dry_weight(
+                (process.stage == HarvestProcessStage.stored
+                        ? storedWeight
+                        : currentWeight)
+                    .toStringAsFixed(1),
+              ),
+            ),
+            if (process.stage == HarvestProcessStage.drying) ...[
+              const SizedBox(height: 12),
+              LinearProgressIndicator(value: progress),
+              const SizedBox(height: 4),
+              Text(
+                localizations.harvest_screen_drying_progress(
+                  (progress * 100).round(),
+                ),
+              ),
+            ],
+            if (process.drying.moldRisk)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(
+                  localizations.harvest_screen_mold_risk,
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                ),
+              ),
+            if (process.stage == HarvestProcessStage.readyForCuring)
+              Align(
+                alignment: Alignment.centerRight,
+                child: FilledButton(
+                  key: Key('harvest-start-curing-$id'),
+                  onPressed: () => _updateProcess(id, (value) => value.startCuring()),
+                  child: Text(localizations.harvest_screen_start_curing),
+                ),
+              ),
+            if (process.stage == HarvestProcessStage.curing) ...[
+              Text(
+                localizations.harvest_screen_curing_days(
+                  (process.curing!.elapsedSeconds / harvestSecondsPerDay)
+                      .toStringAsFixed(1),
+                ),
+              ),
+              Wrap(
+                alignment: WrapAlignment.end,
+                spacing: 8,
+                children: [
+                  OutlinedButton(
+                    key: Key('harvest-burp-$id'),
+                    onPressed: () => _updateProcess(id, (value) => value.burpJar()),
+                    child: Text(localizations.harvest_screen_burp),
+                  ),
+                  FilledButton(
+                    key: Key('harvest-finish-$id'),
+                    onPressed: process.curing!.elapsedSeconds > 0
+                        ? () => _updateProcess(
+                            id,
+                            (value) => value.finishCuring(),
+                          )
+                        : null,
+                    child: Text(localizations.harvest_screen_finish_curing),
+                  ),
+                ],
+              ),
+            ],
+            if (process.stage == HarvestProcessStage.stored)
+              Text(localizations.harvest_screen_stored_notice),
+            if (process.stage == HarvestProcessStage.spoiled)
+              Text(
+                localizations.harvest_screen_spoiled_notice,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Map<String, Object?>? _readMap(Object? value) =>
+      value is Map ? Map<String, Object?>.from(value) : null;
+
+  String _readString(Object? value, String fallback) =>
+      value is String && value.isNotEmpty ? value : fallback;
+
+  int _readInt(Object? value, int fallback) =>
+      value is int && value >= 0 ? value : fallback;
+
+  double _readNumber(Object? value, double fallback) =>
+      value is num && value.toDouble().isFinite ? value.toDouble() : fallback;
+}
