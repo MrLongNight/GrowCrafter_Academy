@@ -1,11 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/sim/equipment_setup.dart';
 import 'package:growcrafter_academy/core/sim/plant_state.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/core/time/clock.dart';
-import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/ui/game/grow_room_screen.dart';
 import 'package:material_ui/material_ui.dart';
@@ -98,7 +98,27 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
     return container;
-    testWidgets('shows plant metrics and waters through PlayerActions', (
+  }
+
+  testWidgets('renders the landscape grow-room scene shell', (tester) async {
+    await tester.pumpWidget(
+      const ProviderScope(
+        child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: Locale('de'),
+          home: GrowRoomScreen(),
+        ),
+      ),
+    );
+    await tester.pump();
+
+    expect(find.text('DEIN GROW-RAUM'), findsOneWidget);
+    expect(find.text('0 Pflanzen'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('shows plant metrics and waters through PlayerActions', (
     tester,
   ) async {
     final container = await pumpGrowRoom(tester);
@@ -142,26 +162,6 @@ void main() {
     expect(find.byKey(const Key('grow-save-lamp-height')), findsOneWidget);
     expect(find.byKey(const Key('grow-save-fan-exhaust_fan')), findsOneWidget);
     expect(find.text('Grow-Tagebuch'), findsOneWidget);
-    expect(tester.takeException(), isNull);
-  });
-
-}
-
-  testWidgets('renders the landscape grow-room scene shell', (tester) async {
-    await tester.pumpWidget(
-      const ProviderScope(
-        child: MaterialApp(
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          locale: Locale('de'),
-          home: GrowRoomScreen(),
-        ),
-      ),
-    );
-    await tester.pump();
-
-    expect(find.text('DEIN GROW-RAUM'), findsOneWidget);
-    expect(find.text('0 Pflanzen'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }
