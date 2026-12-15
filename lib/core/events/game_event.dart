@@ -128,6 +128,8 @@ final class PlantDied extends GameEvent {
   const new({
     required this.cause,
     this.contributingFactors = const [],
+    this.plantId,
+    this.timeSeconds,
     super.learnLinkId,
   });
 
@@ -136,6 +138,12 @@ final class PlantDied extends GameEvent {
 
   /// Stable identifiers for the contributing simulation conditions.
   final List<String> contributingFactors;
+
+  /// Stable identifier of the plant that died, when known.
+  final String? plantId;
+
+  /// Simulation timestamp of the death, in Unix seconds, when known.
+  final int? timeSeconds;
 
   @override
   GameEventMessageKey get messageKey => GameEventMessageKey.plantDied;
@@ -147,6 +155,8 @@ final class PlantDied extends GameEvent {
   Map<String, Object?> get parameters => Map<String, Object?>.unmodifiable({
     'cause': cause,
     'contributingFactors': List<String>.unmodifiable(contributingFactors),
+    if (plantId != null) 'plantId': plantId,
+    if (timeSeconds != null) 'timeSeconds': timeSeconds,
   });
 }
 
