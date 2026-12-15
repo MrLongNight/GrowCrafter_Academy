@@ -344,6 +344,13 @@ Map<String, Object?> _encodeCatchUpResult(
   'phaseChanges': result.summary.phaseChanges,
   'warnings': result.summary.warnings.map((warning) => warning.name).toList(),
   'deaths': result.summary.deaths.map((death) => death.name).toList(),
+  'deathEvents': result.events.whereType<PlantDied>().map((event) => {
+    'cause': event.cause.name,
+    'contributingFactors': event.contributingFactors,
+    'learnLinkId': event.learnLinkId,
+    'plantId': event.plantId,
+    'timeSeconds': event.timeSeconds,
+  }).toList(),
   'boostExpired': result.events.any((event) => event is BoostExpired),
   'remainingAccumulatorMicros': result.remainingAccumulator.inMicroseconds,
 };
@@ -380,8 +387,26 @@ CatchUpResult _decodeCatchUpResult(Map<String, Object?> payload) {
         events.add(const CatchUpCapped());
     }
   }
-  for (final death in deaths) {
-    events.add(PlantDied(cause: death));
+  final rawDeathEvents = payload['deathEvents'];
+  if (rawDeathEvents is List<Object?>) {
+    for (final rawEvent in rawDeathEvents) {
+      if (rawEvent is! Map<String, Object?>) continue;
+      events.add(
+        PlantDied(
+          cause: PlantDeathCause.values.byName(rawEvent['cause']! as String),
+          contributingFactors:
+              (rawEvent['contributingFactors'] as List<Object?>? ?? const [])
+                  .cast<String>(),
+          learnLinkId: rawEvent['learnLinkId'] as String?,
+          plantId: rawEvent['plantId'] as String?,
+          timeSeconds: rawEvent['timeSeconds'] as int?,
+        ),
+      );
+    }
+  } else {
+    for (final death in deaths) {
+      events.add(PlantDied(cause: death));
+    }
   }
   events.add(summary);
 
