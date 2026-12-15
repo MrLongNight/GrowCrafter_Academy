@@ -126,6 +126,7 @@ class _MyAppState extends ConsumerState<MyApp> {
         _hasPendingTimeFactorPreference = false;
         session.scheduleSave();
       } else {
+        _selectedLocale.value = Locale(loadedState.settings.language);
         _examsEnabled.value = loadedState.settings.examsEnabled;
         _timeFactor.value = loadedState.time.permanentFactor;
       }
@@ -420,7 +421,11 @@ class _MyAppState extends ConsumerState<MyApp> {
     if (current == null) return;
     final now = ref.read(clockProvider).nowUtc();
     session.currentState = current.copyWith(
-      settings: current.settings.copyWith(legalNoticeAcceptedAtUtc: now),
+      settings: current.settings.copyWith(
+        language: _selectedLocale.value?.languageCode ??
+            current.settings.language,
+        legalNoticeAcceptedAtUtc: now,
+      ),
     );
     session.scheduleSave();
     setState(() {
@@ -534,7 +539,10 @@ class _MyAppState extends ConsumerState<MyApp> {
                       : _showAgeGate
                       ? AgeGateScreen(onConfirm: _confirmAge)
                       : _showLegalNotice
-                      ? LegalNoticeScreen(onAccept: _acceptLegalNotice)
+                      ? LegalNoticeScreen(
+                          onAccept: _acceptLegalNotice,
+                          selectedLocale: _selectedLocale,
+                        )
                       : widget.showMainMenu
                       ? (_showIntro
                             ? IntroScreen(onComplete: _completeIntro)
