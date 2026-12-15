@@ -31,7 +31,7 @@ class AcademyShellScreen extends ConsumerWidget {
     final scheme = Theme.of(context).colorScheme;
     final needsAttention = _needsPlantAttention(game);
 
-    return Scaffold,
+    return Scaffold(
       backgroundColor: scheme.surface,
       body: SafeArea(
         child: LayoutBuilder(
@@ -297,7 +297,7 @@ bool _needsPlantAttention(GameState? game) {
     airExchangeEffectiveness: readClimateValue(
       'airExchangeEffectiveness',
       0,
-    ).clamp(0, 1),
+    ).clamp(0, 1).toDouble(),
   );
   return game.plants.any(
     (plant) =>
