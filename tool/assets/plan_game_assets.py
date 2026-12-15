@@ -13,12 +13,13 @@ from asset_selection import resolve_asset_selection
 from process_game_assets import (
     EXTS,
     KEY_OUTER_TOLERANCE,
+    EDGE_BLEED_RADIUS,
     _expected_output_stems,
     _scene_integration_metadata,
     parse_source_name,
 )
 
-PROCESSOR_VERSION = "2.3.0"
+PROCESSOR_VERSION = "2.4.0"
 LEDGER_RELATIVE = Path("_state") / "processed_sources.json"
 
 
@@ -89,9 +90,10 @@ def _render_parameters(info: dict[str, Any], integration: dict[str, Any] | None)
             "tolerance": tolerance,
             "keep_magenta_regions": keep_regions,
             "outer_tolerance": KEY_OUTER_TOLERANCE,
-            "matte_algorithm": "local_foreground_projection_v1",
+            "edge_bleed_radius": EDGE_BLEED_RADIUS,
+            "matte_algorithm": "local_foreground_projection_v1+rgb_edge_bleed",
         },
-        "processor_contract": "image-render-v2.3",
+        "processor_contract": "image-render-v2.4",
     }
 
 
