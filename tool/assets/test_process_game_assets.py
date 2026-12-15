@@ -815,6 +815,17 @@ class GameAssetPipelineTests(unittest.TestCase):
         self.assertEqual(result.getpixel((0, 0))[3], 0)
         self.assertEqual(result.getpixel((20, 20))[3], 255)
 
+    def test_keyer_bleeds_neighbouring_foreground_rgb_into_transparent_edge_pixels(self):
+        image = Image.new("RGB", (32, 24), (255, 0, 254))
+        ImageDraw.Draw(image).rectangle((8, 5, 23, 18), fill=(20, 140, 50))
+
+        result = remove_key(image, background="magenta_#FF00FE")
+
+        transparent_edge = result.getpixel((7, 12))
+        self.assertEqual(transparent_edge[3], 0)
+        self.assertNotEqual(transparent_edge[:3], (255, 0, 254))
+        self.assertLess(abs(transparent_edge[1] - 140), 8)
+
     def test_manifest_magenta_key_uses_soft_alpha_and_despills_edge(self):
         image = Image.new("RGBA", (30, 30), (255, 0, 254, 255))
         draw = ImageDraw.Draw(image)
