@@ -79,7 +79,7 @@ void main() {
         await _readObject('assets/data/seedshop_catalog.json'),
       );
 
-      expect(growshop.validateUnlockReferences(tree.unitIds), isEmpty);
+      expect(growshop.validateUnlockReferences(tree.unlockIds), isEmpty);
       expect(seedshop.validateUnlockReferences(tree.unitIds), isEmpty);
     });
 
