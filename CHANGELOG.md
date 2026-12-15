@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
-- [M8] M8.6 Shop-UI begonnen: responsiver Growshop-Katalog mit sieben kursgesteuerten Kategorien, Kaufbestätigung, Wallet-/Inventar-Anbindung, Inventaransicht und Ausrüstungsplatzierung; Shop in Academy-Navigation integriert. Quality-CI deckt Formatierung und Analyse ab; neue Shop-Widget-Tests werden nach Korrektur eines Pump-Timeouts erneut validiert.
+- [M8] M8.6 Shop-UI vollständig umgesetzt und CI-validiert: sieben kursgesteuerte Kategorien, Sperrhinweise, Artikelkarten mit Preisen/Spezifikationen, Kaufbestätigung, Wallet-/Inventartransaktion, Inventaransicht und Ausrüstungsplatzierung; Shop in Academy-Navigation integriert. Shop-Regressionstests stabilisiert; DEV · Quality Checks #49459352518 und Android Release APK Build #49459352597 auf Commit `c7b43c2` erfolgreich.
 
 - [D] Dokumentationsaudit 14.12.2026: MVP- und Feature-Roadmap, CI-/Backup-Nachweise und M3-Abnahmekriterien aktualisiert; veraltete Dokumentpfade in `agents.md`, Compliance und Produktanforderungen korrigiert; Dokumentationsindex ergänzt; doppelte Entscheidungs-IDs und Rechtsstatus-Protokolleintrag bereinigt; Grow-Room-Prototyp korrekt als nicht freigegebene Vorstufe gekennzeichnet.
 
