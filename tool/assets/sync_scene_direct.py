@@ -9,10 +9,9 @@ from pathlib import Path, PurePosixPath
 from typing import Any
 
 from scene_registry import validate_scene_id
-from sync_drive_transfer import _iter_drive_files, _write_download_file, validate_scene_document_pair
+from sync_drive_transfer import _iter_drive_files, validate_scene_document_pair
 
 IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp"}
-FOLDER_MIME = "application/vnd.google-apps.folder"
 
 
 def _credentials() -> tuple[str | None, str | None]:
@@ -137,7 +136,10 @@ def sync_scene(folder_id: str, root: Path, scene_id: str) -> dict[str, Any]:
         key=lambda item: int(item[1].stem))
     mapping: dict[str, tuple[str, PurePosixPath]] = {}
     for file_id, relative in remote_images:
-        mapping[relative.name.casefold()] = (file_id, relative)
+        key = relative.name.casefold()
+        if key in mapping and mapping[key][0] != file_id:
+            raise ValueError(f"Ambiguous duplicate Drive image basename: {relative.name}")
+        mapping[key] = (file_id, relative)
 
     # Repository transfer_mapping.json remains the authoritative source-name map.
     mapped_sources: dict[str, str] = {}
