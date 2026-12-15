@@ -5,6 +5,7 @@ All notable changes to this project will be documented in this file.
 ## Unreleased
 
 - [M8] M8.6 Shop-UI vollständig umgesetzt und CI-validiert: sieben kursgesteuerte Kategorien, Sperrhinweise, Artikelkarten mit Preisen/Spezifikationen, Kaufbestätigung, Wallet-/Inventartransaktion, Inventaransicht und Ausrüstungsplatzierung; Shop in Academy-Navigation integriert. Shop-Regressionstests stabilisiert; DEV · Quality Checks #49459352518 und Android Release APK Build #49459352597 auf Commit `c7b43c2` erfolgreich.
+- [M8] M8.7 Grow-Room-Management umgesetzt und CI-validiert: drei Pflanzplätze, Pflanzenstatus und Diagnose, einstellbares Gießen, Düngen, Lichtzeitplan, Lampenabstand, Lüftersteuerung, Klimaanzeige und Aktionshistorie. `SimulationEngine` persistiert bis zu zwei Umwelt-/Pflanzstatus-Samples je Simulationsdatum im `GrowJournal`; Verlaufsdiagramm im Screen. Job-Schichtprüfung nutzt `ActionContext`/`JobDef` mit fail-safe Sperre bei fehlender Jobdefinition. DEV · Quality Checks #49465522881 und Android APK Build #49465329368 erfolgreich.
 
 - [D] Dokumentationsaudit 14.12.2026: MVP- und Feature-Roadmap, CI-/Backup-Nachweise und M3-Abnahmekriterien aktualisiert; veraltete Dokumentpfade in `agents.md`, Compliance und Produktanforderungen korrigiert; Dokumentationsindex ergänzt; doppelte Entscheidungs-IDs und Rechtsstatus-Protokolleintrag bereinigt; Grow-Room-Prototyp korrekt als nicht freigegebene Vorstufe gekennzeichnet.
 
