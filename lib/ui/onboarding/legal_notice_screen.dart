@@ -61,10 +61,12 @@ class _LegalNoticeScreenState extends State<LegalNoticeScreen> {
                         items: const [
                           DropdownMenuItem(
                             value: Locale('de'),
+                            // l10n-ignore: proper language name in the locale selector.
                             child: Text('Deutsch'),
                           ),
                           DropdownMenuItem(
                             value: Locale('en'),
+                            // l10n-ignore: proper language name in the locale selector.
                             child: Text('English'),
                           ),
                         ],
