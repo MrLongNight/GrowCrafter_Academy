@@ -388,7 +388,7 @@ CatchUpResult _decodeCatchUpResult(Map<String, Object?> payload) {
     }
   }
   final rawDeathEvents = payload['deathEvents'];
-  if (rawDeathEvents is List<Object?>) {
+  if (rawDeathEvents is List<Object?> && rawDeathEvents.isNotEmpty) {
     for (final rawEvent in rawDeathEvents) {
       if (rawEvent is! Map<String, Object?>) continue;
       events.add(
