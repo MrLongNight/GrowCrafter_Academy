@@ -225,8 +225,12 @@ void main() {
     expect(find.text('Grow-Tagebuch'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
-  testWidgets('health and stress use accessible labels at 1.3x scale', (tester) async {
-    tester.binding.platformDispatcher.textScalerTestValue = TextScaler.linear(1.3);
+  testWidgets('health and stress use accessible labels at 1.3x scale', (
+    tester,
+  ) async {
+    tester.binding.platformDispatcher.textScalerTestValue = TextScaler.linear(
+      1.3,
+    );
     addTearDown(tester.binding.platformDispatcher.clearTextScalerTestValue);
     tester.view.physicalSize = const Size(1920, 1080);
     tester.view.devicePixelRatio = 1;
