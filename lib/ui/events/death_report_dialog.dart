@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:growcrafter_academy/core/events/game_event.dart';
 import 'package:growcrafter_academy/core/sim/harvest/death_report.dart';
 
 /// Explains a plant death, recent conditions and related learning content.
