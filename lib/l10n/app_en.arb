@@ -406,5 +406,21 @@
   "harvest_screen_disposal_invalid": "The selection is invalid or still exceeds the permitted limit.",
   "harvest_screen_stage_completed": "Completed",
   "harvest_screen_complete_action": "Complete harvest",
-  "harvest_screen_complete_notice": "The grow is complete. The stored amount remains recorded."
+  "harvest_screen_complete_notice": "The grow is complete. The stored amount remains recorded.",
+  "harvest_screen_stage_disposed": "Disposed",
+  "harvest_screen_dispose_waste": "Dispose of waste",
+  "harvest_screen_waste_disposed_notice": "The spoiled batch has been marked as waste for disposal.",
+  "harvest_screen_legal_info_title": "Legal information about possession limits",
+  "harvest_screen_legal_public_limit": "The public possession limit is 25 g of dried plant material.",
+  "harvest_screen_legal_residence_limit": "The residence limit is 50 g of dried plant material in total. Flowers and other dried plant material such as sugar leaves count.",
+  "harvest_screen_legal_criminal_threshold": "More than 60 g at the residence exceeds the criminal threshold. The in-game display is not an individual legal assessment.",
+  "harvest_screen_legal_disposal": "Surplus must not be passed on and must be destroyed. Specific disposal routes can vary locally; follow local requirements.",
+  "harvest_screen_legal_disclaimer": "Legal status date: {date}. This information is for the in-game representation only and is not legal advice.",
+  "@harvest_screen_legal_disclaimer": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -530,10 +530,13 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
         entry['status'] == 'pendingCalculation' ||
         (entry['stage'] is String &&
             entry['stage'] != HarvestProcessStage.stored.name &&
-            entry['stage'] != HarvestProcessStage.completed.name));
+            entry['stage'] != HarvestProcessStage.completed.name &&
+            entry['stage'] != HarvestProcessStage.disposed.name));
     final allCompleted = processEntries.isNotEmpty &&
         processEntries.every(
-          (entry) => entry['stage'] == HarvestProcessStage.completed.name,
+          (entry) =>
+              entry['stage'] == HarvestProcessStage.completed.name ||
+              entry['stage'] == HarvestProcessStage.disposed.name,
         );
     final canCompleteHarvest =
         stored.isNotEmpty && !hasUnfinished && !allCompleted &&
@@ -621,6 +624,7 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
       HarvestProcessStage.curing => localizations.harvest_screen_stage_curing,
       HarvestProcessStage.stored => localizations.harvest_screen_stage_stored,
       HarvestProcessStage.completed => localizations.harvest_screen_stage_completed,
+      HarvestProcessStage.disposed => localizations.harvest_screen_stage_disposed,
       HarvestProcessStage.spoiled => localizations.harvest_screen_stage_spoiled,
     };
     final progress = (process.drying.effectiveSeconds /
@@ -732,6 +736,20 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
                 localizations,
               ),
             if (process.stage == HarvestProcessStage.spoiled)
+              Align(
+                alignment: Alignment.centerRight,
+                child: OutlinedButton(
+                  key: Key('harvest-dispose-waste-$id'),
+                  onPressed: () => _updateProcess(
+                    id,
+                    (value) => value.disposeSpoiled(),
+                  ),
+                  child: Text(localizations.harvest_screen_dispose_waste),
+                ),
+              ),
+            if (process.stage == HarvestProcessStage.disposed)
+              Text(localizations.harvest_screen_waste_disposed_notice),
+            if (process.stage == HarvestProcessStage.spoiled)
               Text(
                 localizations.harvest_screen_spoiled_notice,
                 style: TextStyle(color: Theme.of(context).colorScheme.error),
@@ -741,6 +759,39 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
       ),
     );
   }
+
+  Future<void> _showLegalInfo(AppLocalizations localizations) =>
+      showDialog<void>(
+        context: context,
+        builder: (dialogContext) => AlertDialog(
+          title: Text(localizations.harvest_screen_legal_info_title),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(localizations.harvest_screen_legal_public_limit),
+                const SizedBox(height: 8),
+                Text(localizations.harvest_screen_legal_residence_limit),
+                const SizedBox(height: 8),
+                Text(localizations.harvest_screen_legal_criminal_threshold),
+                const SizedBox(height: 8),
+                Text(localizations.harvest_screen_legal_disposal),
+                const SizedBox(height: 8),
+                Text(
+                  localizations.harvest_screen_legal_disclaimer(legalStatusDate),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(),
+              child: Text(localizations.menu_confirm),
+            ),
+          ],
+        ),
+      );
 
   Widget _buildStorageCard(
     List<StoredHarvest> harvests,
@@ -766,9 +817,21 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              localizations.harvest_screen_storage_title,
-              style: Theme.of(context).textTheme.titleMedium,
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    localizations.harvest_screen_storage_title,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                ),
+                IconButton(
+                  key: const Key('harvest-legal-info'),
+                  tooltip: localizations.harvest_screen_legal_info_title,
+                  onPressed: () => _showLegalInfo(localizations),
+                  icon: const Icon(Icons.info_outline),
+                ),
+              ],
             ),
             const SizedBox(height: 6),
             Text(

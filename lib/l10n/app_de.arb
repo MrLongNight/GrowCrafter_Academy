@@ -406,5 +406,21 @@
   "harvest_screen_disposal_invalid": "Die Auswahl ist ungültig oder liegt weiterhin über der zulässigen Grenze.",
   "harvest_screen_stage_completed": "Abgeschlossen",
   "harvest_screen_complete_action": "Ernte abschließen",
-  "harvest_screen_complete_notice": "Der Grow wurde abgeschlossen. Der Bestand bleibt im Lager dokumentiert."
+  "harvest_screen_complete_notice": "Der Grow wurde abgeschlossen. Der Bestand bleibt im Lager dokumentiert.",
+  "harvest_screen_stage_disposed": "Entsorgt",
+  "harvest_screen_dispose_waste": "Abfall entsorgen",
+  "harvest_screen_waste_disposed_notice": "Der verdorbene Batch wurde als Abfall zur Entsorgung markiert.",
+  "harvest_screen_legal_info_title": "Rechtliche Hinweise zur Besitzgrenze",
+  "harvest_screen_legal_public_limit": "Unterwegs gilt eine Grenze von 25 g getrocknetem Pflanzenmaterial.",
+  "harvest_screen_legal_residence_limit": "Am Wohnsitz gilt eine Grenze von 50 g getrocknetem Pflanzenmaterial insgesamt. Blüten und anderes getrocknetes Pflanzenmaterial wie Zuckerblätter zählen mit.",
+  "harvest_screen_legal_criminal_threshold": "Mehr als 60 g am Wohnsitz überschreiten die strafrechtliche Schwelle. Die spielinterne Anzeige ersetzt keine individuelle Rechtsprüfung.",
+  "harvest_screen_legal_disposal": "Überschuss darf nicht weitergegeben werden, sondern muss vernichtet werden. Konkrete Entsorgungswege können lokal unterschiedlich sein; beachte die örtlichen Vorgaben.",
+  "harvest_screen_legal_disclaimer": "Rechtsstand: {date}. Diese Angaben dienen nur der spielinternen Darstellung und sind keine Rechtsberatung.",
+  "@harvest_screen_legal_disclaimer": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  }
 }
