@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import re
 from pathlib import Path, PurePosixPath
 from typing import Any
 
@@ -15,20 +14,6 @@ IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp"}
 
 def _scene_id(value: Any) -> str:
     return validate_scene_id(value)
-
-
-def _canonicalize_legacy_target(target: str, scene: str, legacy_slug: str | None) -> tuple[str, bool]:
-    """Rewrite a declared legacy scene folder only when scene_id is authoritative."""
-    if not legacy_slug or legacy_slug == scene:
-        return target, False
-    if not re.fullmatch(r"[a-z0-9][a-z0-9_-]*", legacy_slug):
-        raise ValueError(f"Invalid legacy scene slug: {legacy_slug!r}")
-    normalized = target.replace("\\", "/")
-    legacy_prefix = f"game_assets/scenes/{legacy_slug}/"
-    canonical_prefix = f"game_assets/scenes/{scene}/"
-    if normalized.startswith(legacy_prefix):
-        return canonical_prefix + normalized[len(legacy_prefix):], True
-    return normalized, False
 
 
 def _one_file(directory: Path, filename: str) -> Path:
@@ -84,10 +69,9 @@ def resolve_scene(root: str | Path, scene_id: str, docs_dir: str | Path | None =
         raise ValueError(f"Cannot read scene manifest {manifest_path}: {exc}") from exc
     if not isinstance(manifest, dict):
         raise ValueError("Scene manifest root must be a JSON object")
-    declared_scene = _scene_id(manifest.get("scene_id") or manifest.get("scene"))
+    declared_scene = _scene_id(manifest.get("scene_id"))
     if declared_scene != scene:
         raise ValueError(f"Requested scene {scene}, but manifest declares {declared_scene}")
-    legacy_slug = manifest.get("scene") if isinstance(manifest.get("scene_id"), str) else None
     summary = summary_path.read_text(encoding="utf-8")
     if not summary.strip():
         raise ValueError(f"Scene summary is empty: {summary_path}")
@@ -105,13 +89,7 @@ def resolve_scene(root: str | Path, scene_id: str, docs_dir: str | Path | None =
         target = asset.get("repo_target_path") or asset.get("repo_path") or asset.get("target_path")
         if not isinstance(target, str) or not target.strip():
             raise ValueError(f"Scene {scene}: assets[{index}] has no repo_target_path")
-        normalized, legacy_path = _canonicalize_legacy_target(target, scene, legacy_slug)
-        if legacy_path and not any("normalized legacy scene path prefix" in warning for warning in warnings):
-            warnings.append(
-                f"{scene}: normalized legacy scene path prefix from "
-                f"game_assets/scenes/{legacy_slug}/ to game_assets/scenes/{scene}/."
-            )
-        relative = PurePosixPath(normalized)
+        relative = PurePosixPath(target.replace("\\", "/"))
         if relative.is_absolute() or any(part in {"", ".", ".."} for part in relative.parts):
             raise ValueError(f"Unsafe asset target path: {target}")
         if (len(relative.parts) != 5 or relative.parts[:3] != ("game_assets", "scenes", scene)
