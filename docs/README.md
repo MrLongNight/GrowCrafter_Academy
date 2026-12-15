@@ -14,6 +14,7 @@ Die Dokumentation ist nach Themen gegliedert. Diese Datei ist der Einstiegspunkt
 - [Kurs- und Skillsystem](product/KURS_UND_SKILLSYSTEM.md)
 - [Growshop-Produktkatalog](product/GROWSHOP_PRODUKTE.md)
 - [Seedshop-Produktkatalog](product/SEEDSHOP_PRODUKTE.md)
+- [Datenmodell-Mapping / Bestandsaufnahme](implementation/DATENMODELL-MAPPING.md)
 - [Offene Integrations-To-dos](implementation/DATENMODELL-INTEGRATION-TODOS.md)
 
 ## Umsetzung
