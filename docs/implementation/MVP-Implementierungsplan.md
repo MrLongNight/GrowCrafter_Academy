@@ -36,7 +36,7 @@ Die fachlichen Kursinhalte, Prüfungsfragen und drei vorgesehenen Medienarten we
 
 ### 3. Asset-Reihenfolge – Growshop zuerst
 
-Die Asset-Produktion, QA und Runtime-Integration beginnt mit `growshop`; erst danach folgen:
+Die Asset-Produktion, QA und Runtime-Integration beginnt mit `S01_growshop`; danach folgen `S02_seedshop`, `S03_wohnzimmer`, `S04_schlafzimmer` und `S05_schlafzimmer_growzelt`, anschließend `S06_stadtstrasse_01`/`S07_stadtstrasse_02`, `S08_balkon`, `S09_stadtpark`, `S10_job_lager` und `S11_entsorgung`.
 
 1. **Growshop vollständig:** Clean Plate und benötigte Layer, Theke, Regale/Regalinhalte, Kategorie-Hotspots und -Icons, Verkäufer-NPC samt Zuständen, Samenbank-Symbole sowie passende Wechsel-Overlays. Danach Integration der echten Assets mit Shop-UI und Growshop-Szene.
 2. **Gemeinsame Szenen-Assets (`_shared`):** nur die Außenwelt-, Licht-/Wetter-FX und Props, die für Growshop oder nachfolgende Szenen tatsächlich benötigt werden.
@@ -405,24 +405,24 @@ Die reine Domain- und Logik-Entwicklung wartet nicht auf Grafiken. Die visuelle 
 **Prompt:** `GameWidget` und Szenen-Manager (Wohnung, Growshop, Job-Overlay, Entsorgung) mit klaren Asset-Contracts, Layer-Reihenfolge, Ankern, Hitboxes und Viewport-Scaling aufsetzen. Das Spiel liest Zustand über Provider (nur Lesen) und sendet Aktionen als Intents an den Core (keine Regeln im Game). Kamera/Viewport auf Landscape-Canvas 1920×1080 (16:9) mit Safe-Area auslegen. Keine provisorischen Renderings oder Ersatzgrafiken erstellen; die visuelle Szene wird erst mit den freigegebenen Assets aufgebaut.
 **Fertig wenn:** Szenenarchitektur, Asset-Lader, Fehler-/Missing-Asset-Handling und Input-Routing getestet sind; visuelle Abnahme erfolgt mit echten Assets.
 
-### M9.2 Wohnung und Zelt
-**Prompt:** Horizontale Wohnungsszene im Landscape-Viewport: Layer für Hintergrund Tag/Abend/Nacht nach echter lokaler Zeit, Zelt geschlossen/offen, Pflanzen je Phase/Zustand, Equipment-Sprites, Tablet für „Lernen“ und Biotonne. Die Szene nutzt die 1920×1080-Referenzfläche, ordnet Zelt und Wohnraum nebeneinander an und hält HUD-/Touch-Bereiche frei. Pflanzen-Sprites nach Namensschema `pflanze_<phase>_<zustand>.webp`; die Szene wird erst umgesetzt, wenn die erforderlichen freigegebenen Assets vorliegen. Keine Platzhalter oder prozeduralen Ersatzmotive. Equipment verwendet nur dann eine separate In-Game-Perspektive, wenn die Shop-Ansicht für Montage, Maßstab oder Form nicht passt. Im MVP zeigt die LED-Lampe AUS/EIN über zwei deckungsgleiche Zustandsbilder. Der Umluftventilator spielt Rotorframes abhängig von der eingestellten Drehzahl ab (bei 0 aus, höhere Stufe schneller); das Gehäuse bleibt stehen. Alle übrigen Equipment-Assets bleiben statisch. Flexschlauch und Stromkabel erhalten nur die tatsächlich benötigten Einbau-/Verlaufsformen. Displaywerte werden als dynamisches UI-Overlay gerendert. Interaktion per Tippen auf Objekte öffnet Panels (M8.7).
+### M9.2 `S03_wohnzimmer`, `S04_schlafzimmer` und `S05_schlafzimmer_growzelt`
+**Prompt:** `S03_wohnzimmer` ist der Haupt-Wohnraum für Lernen (Tablet/E-Book), Freizeit und Easter Eggs. `S04_schlafzimmer` ist der private Indoor-Anbauraum und Standort des Growzelts. `S05_schlafzimmer_growzelt` ist die separate Pflegeansicht für bis zu drei Töpfe; sie zeigt Pflanzen, Equipment und Pflegeaktionen. Jede Szene nutzt die 1920×1080-Referenzfläche und hält HUD-/Touch-Bereiche frei. Die Szenen bleiben räumlich getrennt; die Growzelt-Innenansicht wird nur aus dem Schlafzimmer heraus geöffnet. Pflanzen-Sprites nach Namensschema `pflanze_<phase>_<zustand>.webp`; die Szene wird erst umgesetzt, wenn die erforderlichen freigegebenen Assets vorliegen. Keine Platzhalter oder prozeduralen Ersatzmotive. Equipment verwendet nur dann eine separate In-Game-Perspektive, wenn die Shop-Ansicht für Montage, Maßstab oder Form nicht passt. Im MVP zeigt die LED-Lampe AUS/EIN über zwei deckungsgleiche Zustandsbilder. Der Umluftventilator spielt Rotorframes abhängig von der eingestellten Drehzahl ab (bei 0 aus, höhere Stufe schneller); das Gehäuse bleibt stehen. Alle übrigen Equipment-Assets bleiben statisch. Flexschlauch und Stromkabel erhalten nur die tatsächlich benötigten Einbau-/Verlaufsformen. Displaywerte werden als dynamisches UI-Overlay gerendert. Interaktion per Tippen auf Objekte öffnet Panels (M8.7).
 **Fertig wenn:** Alle Phasen/Zustände sichtbar, Tag/Nacht wechselt.
 
 ### M9.3 Charakter
 **Prompt:** Charakter-Komponente nach Entscheidung des Asset-Spikes A1 (ASSETS.md §4.1): Teile-Puppe (Körperteile, Haare, Kleidung als Layer mit Tint) oder Frame-Sets. Animationen Stehen, Laufen, Interagieren (4–8 Frames bzw. Transform-Animation). Kleidung/Haare/Hautfarbe anpassbar. Charakter geht zum Zelt/Tablet/Biotonne; während der Arbeitszeit nicht in der Wohnung sichtbar.
 **Fertig wenn:** Laufen/Stehen/Interagieren, Anpassung gespeichert.
 
-### M9.4 Growshop-Szene
+### M9.4 `S01_growshop` – Growshop-Szene
 **Prompt:** Integriere ausschließlich die freigegebenen Growshop-Assets: Clean Plate/Layer, Theke, Regale je Kategorie (Hotspots), Verkäufer-NPC und Zustände, Samenbank-Symbole und definierte Overlays. Verbinde die Hotspots mit dem fertigen Shop-UI (M8.6/M7.4). Dialoge nur aus freigegebenen lokalisierten ARB-Texten; keine improvisierten Fakten oder nicht abgestimmten Dialoginhalte.
 **Startbedingung:** Alle benötigten Growshop-Assets liegen im Repository, sind durch die Asset-Pipeline verarbeitet und visuell freigegeben.
 **Fertig wenn:** Szene mit echten Assets vollständig interaktiv und mit Shop/Inventar verbunden ist.
 
-### M9.5 Job-Overlay
+### M9.5 `S10_job_lager` – Job-Szene (Warenlager / Logistik)
 **Prompt:** Während der Schicht zeigt die Hauptszene den Job-Ort (Hintergrund + Charakter-Animation), Wohnungsaktionen gesperrt, Lernen weiter möglich. Fortschrittsbalken der Schicht (lokale Uhr).
 **Fertig wenn:** Wechsel zwischen Zuhause/Arbeit entspricht dem Kalender (M2.4).
 
-### M9.6 Entsorgungs-Szene
+### M9.6 `S11_entsorgung` – Entsorgungs-Station (Innenhof)
 **Prompt:** Kurze Szene/Animation: Überschuss und Abfälle werden unbrauchbar gemacht (zerkleinern/vermischen) und in die Biotonne gebracht (Texte aus ARB, kein „Wegwerfen auf Straße“). Zeigt Lern-Eintrag „Warum?“ (CanG).
 **Fertig wenn:** Szene wird nach `disposeSurplus` abgespielt, überspringbar.
 

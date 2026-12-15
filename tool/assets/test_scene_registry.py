@@ -1,28 +1,48 @@
 import unittest
+from pathlib import Path
 
-from scene_registry import SCENE_IDS, validate_scene_id
+from scene_registry import SCENES, SCENE_IDS, validate_scene_id
+
+
+EXPECTED = {
+    "S01_growshop": {"name": "Growshop (Innenraum)", "function": "Einkauf, Beratung & Equipment-Hub"},
+    "S02_seedshop": {"name": "Seedshop / Mutterpflanzen-Growraum", "function": "Saatgut, Stecklinge & Verkaufstresen"},
+    "S03_wohnzimmer": {"name": "Wohnzimmer", "function": "Haupt-Wohnraum, Lernen (Tablet/E-Book), Freizeit & Easter Eggs"},
+    "S04_schlafzimmer": {"name": "Schlafzimmer", "function": "Privater Indoor-Anbauraum (Standort des Growzelts)"},
+    "S05_schlafzimmer_growzelt": {"name": "Growzelt-Innenansicht", "function": "Pflegeansicht für bis zu 3 Töpfe"},
+    "S06_stadtstrasse_01": {"name": "Wohnstraße (Heimat-Kiez)", "function": "Übergang Wohnung und Stadt"},
+    "S07_stadtstrasse_02": {"name": "Einkaufsstraße (Growshop-Meile)", "function": "Übergang zum Growshop"},
+    "S08_balkon": {"name": "Balkon (2. OG)", "function": "Outdoor-Anbau direkt am Wohnzimmer"},
+    "S09_stadtpark": {"name": "Stadtpark", "function": "Öffentliche Erholungs- & Lauf-Szene"},
+    "S10_job_lager": {"name": "Nebenjob – Warenlager / Logistik", "function": "Geld verdienen"},
+    "S11_entsorgung": {"name": "Entsorgungs-Station (Innenhof)", "function": "KCanG-konforme Überschuss-Vernichtung (> 50 g)"},
+}
 
 
 class SceneRegistryTests(unittest.TestCase):
-    def test_city_street_scenes_have_distinct_stable_ids(self):
-        self.assertIn("stadt_strasse_01", SCENE_IDS)
-        self.assertIn("stadt_strasse_02", SCENE_IDS)
-        self.assertNotEqual(
-            validate_scene_id("stadt_strasse_01"),
-            validate_scene_id("stadt_strasse_02"),
-        )
+    def test_registry_contains_exactly_the_eleven_canonical_scene_ids_and_labels(self):
+        self.assertEqual(SCENES, EXPECTED)
+        self.assertEqual(SCENE_IDS, set(EXPECTED))
 
-    def test_unregistered_scene_id_is_rejected(self):
-        with self.assertRaisesRegex(ValueError, "not registered"):
-            validate_scene_id("stadt_strasse_1")
+    def test_every_canonical_scene_id_validates_without_normalization(self):
+        for scene_id in EXPECTED:
+            with self.subTest(scene_id=scene_id):
+                self.assertEqual(validate_scene_id(scene_id), scene_id)
 
-    def test_scene_id_is_not_silently_normalized(self):
-        with self.assertRaisesRegex(ValueError, "not registered"):
-            validate_scene_id("Stadtstrasse 1")
+    def test_legacy_or_unregistered_scene_ids_are_rejected(self):
+        for legacy_id in (
+            "growshop", "mutterpflanzen_growroom", "wohnzimmer",
+            "schlafzimmer", "stadt_strasse_01", "stadt_strasse_02",
+            "balkon_terrasse", "job", "gemeinschaftsgarten",
+            "stadt_strasse_03", "Stadtstrasse 1",
+        ):
+            with self.subTest(legacy_id=legacy_id):
+                with self.assertRaisesRegex(ValueError, "not registered"):
+                    validate_scene_id(legacy_id)
 
-    def test_workflow_uses_registered_choice_and_passes_resolved_id_to_artifacts(self):
+    def test_workflow_choices_match_the_canonical_registry_exactly(self):
         workflow = (
-            __import__("pathlib").Path(__file__).resolve().parents[2]
+            Path(__file__).resolve().parents[2]
             / ".github" / "workflows" / "assets-process-one-scene.yml"
         ).read_text(encoding="utf-8")
         self.assertIn("type: choice", workflow)

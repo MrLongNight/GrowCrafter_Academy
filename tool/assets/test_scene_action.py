@@ -13,7 +13,7 @@ class SceneActionTests(unittest.TestCase):
         self.root = self.base / "game_assets"
         self.docs = self.base / "drive-transfer"
         self.docs.mkdir()
-        self.scene = "stadt_strasse_02"
+        self.scene = "S07_stadtstrasse_02"
         self.asset = self.root / "scenes" / self.scene / "l1_base" / "street__full__raw_NEW.png"
         self.asset.parent.mkdir(parents=True)
         self.asset.write_bytes(b"source-image-placeholder")
@@ -39,7 +39,7 @@ class SceneActionTests(unittest.TestCase):
         self.assertEqual(result["selectors"], [f"scenes/{self.scene}/l1_base/street__full__raw_NEW.png"])
 
     def test_rejects_target_from_another_scene(self):
-        self.write_pair([{"repo_target_path": "game_assets/scenes/wohnzimmer/l1_base/chair__full__raw_NEW.png"}])
+        self.write_pair([{"repo_target_path": "game_assets/scenes/S03_wohnzimmer/l1_base/chair__full__raw_NEW.png"}])
         with self.assertRaisesRegex(ValueError, r"must be a \*_NEW image inside"):
             resolve_scene(self.root, self.scene, self.docs)
 

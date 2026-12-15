@@ -14,11 +14,11 @@ class AssetPlanTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.base = Path(self.temp.name)
         self.root = self.base / "game_assets"
-        self.folder = self.root / "scenes" / "wohnzimmer" / "l2_dynamic"
+        self.folder = self.root / "scenes" / "S03_wohnzimmer" / "l2_dynamic"
         self.folder.mkdir(parents=True)
         self.source = self.folder / "fan__loop4x2__m_NEW.png"
         self.source.write_bytes(b"synthetic-source-v1")
-        self.index_path = self.root / "scenes" / "wohnzimmer" / "ASSET_IMPORT_INDEX.json"
+        self.index_path = self.root / "scenes" / "S03_wohnzimmer" / "ASSET_IMPORT_INDEX.json"
         self._write_index(fps=6)
 
     def tearDown(self):
@@ -27,7 +27,7 @@ class AssetPlanTests(unittest.TestCase):
     def _write_index(self, fps):
         record = {
             "id": "fan",
-            "target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/fan__loop4x2__m_NEW.png",
+            "target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/fan__loop4x2__m_NEW.png",
             "layout": "row_groups",
             "columns": 4,
             "rows": 2,
@@ -50,14 +50,14 @@ class AssetPlanTests(unittest.TestCase):
             "anchor_source": "bottom_center",
         }
         self.index_path.write_text(json.dumps({
-            "schema_version": 2, "scene": "wohnzimmer", "assets": [record]
+            "schema_version": 2, "scene": "S03_wohnzimmer", "assets": [record]
         }), encoding="utf-8")
 
     def _first_plan_and_write_ledger(self):
         plan = build_plan(self.root)
         self.assertEqual(len(plan["render"]), 1)
         item = plan["render"][0]
-        self.assertEqual(item["source"], "scenes/wohnzimmer/l2_dynamic/fan__loop4x2__m_NEW.png")
+        self.assertEqual(item["source"], "scenes/S03_wohnzimmer/l2_dynamic/fan__loop4x2__m_NEW.png")
         ledger = {"schema_version": 1, "sources": {
             item["source"]: {
                 "sha256": item["sha256"],
@@ -155,7 +155,7 @@ class AssetPlanTests(unittest.TestCase):
     def test_force_is_selective_and_never_implicitly_global(self):
         other = self.folder / "curtains__loop4x1__s_NEW.png"
         other.write_bytes(b"other")
-        plan = build_plan(self.root, only=["wohnzimmer/fan"], force=True)
+        plan = build_plan(self.root, only=["S03_wohnzimmer/fan"], force=True)
         self.assertEqual([item["source"].split("/")[-1] for item in plan["render"]], [self.source.name])
         self.assertEqual(plan["skip"], [])
         self.assertFalse(plan["errors"])

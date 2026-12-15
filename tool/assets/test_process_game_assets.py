@@ -108,7 +108,7 @@ class GameAssetPipelineTests(unittest.TestCase):
             folder = Path(temp)
             source = folder / "animated_props__loop2x2__xs_NEW.png"
             (folder / "transfer_mapping.json").write_text(
-                '{"items":[{"repo_target_path":"game_assets/scenes/growshop/l2_dynamic/animated_props__loop2x2__xs_NEW.png",'
+                '{"items":[{"repo_target_path":"game_assets/scenes/S01_growshop/l2_dynamic/animated_props__loop2x2__xs_NEW.png",'
                 '"sequence_layout":"row_groups"}]}',
                 encoding="utf-8",
             )
@@ -258,34 +258,34 @@ class GameAssetPipelineTests(unittest.TestCase):
 
     def test_drive_transfer_double_dash_path_mapping(self):
         target = transfer_target_path(
-            "scenes--growshop--l2_dynamic--shelf_set_a__grid4x2__s_NEW.png",
+            "scenes--S01_growshop--l2_dynamic--shelf_set_a__grid4x2__s_NEW.png",
             "game_assets",
         )
         self.assertEqual(
             target.as_posix(),
-            "game_assets/scenes/growshop/l2_dynamic/shelf_set_a__grid4x2__s_NEW.png",
+            "game_assets/scenes/S01_growshop/l2_dynamic/shelf_set_a__grid4x2__s_NEW.png",
         )
 
     def test_drive_transfer_prefixed_game_assets_path_is_preserved(self):
         target = transfer_target_path(
-            "game_assets/scenes/growshop/l2_dynamic/cat__loop6x1__s_NEW.png",
+            "game_assets/scenes/S01_growshop/l2_dynamic/cat__loop6x1__s_NEW.png",
             "game_assets",
         )
         self.assertEqual(
             target.as_posix(),
-            "game_assets/scenes/growshop/l2_dynamic/cat__loop6x1__s_NEW.png",
+            "game_assets/scenes/S01_growshop/l2_dynamic/cat__loop6x1__s_NEW.png",
         )
 
     def test_drive_transfer_documents_go_to_timestamped_log_folder(self):
         target = transfer_target_path(
             "batch_manifest.json",
             "game_assets",
-            batch_name="growshop_batch_01",
+            batch_name="S01_growshop_batch_01",
             timestamp="20261213T055700Z",
         )
         self.assertEqual(
             target.as_posix(),
-            "game_assets/_transfer_logs/20261213T055700Z_growshop_batch_01/batch_manifest.json",
+            "game_assets/_transfer_logs/20261213T055700Z_S01_growshop_batch_01/batch_manifest.json",
         )
 
     def test_cli_rejects_global_force_without_asset_selector(self):
@@ -403,12 +403,12 @@ class GameAssetPipelineTests(unittest.TestCase):
             repo_mapping.parent.mkdir()
             repo_mapping.write_text(
                 '{"items":[{"source_filename":"1000013250.jpg",'
-                '"repo_target_path":"game_assets/scenes/growshop/l1_base/cleanplate__full__raw_NEW.jpg"}]}',
+                '"repo_target_path":"game_assets/scenes/S01_growshop/l1_base/cleanplate__full__raw_NEW.jpg"}]}',
                 encoding="utf-8",
             )
             (transfer / "transfer_mapping.json").write_text(
-                '{"batch_name":"growshop_import","items":[{"source_filename":"1000013250.jpg",'
-                '"repo_target_path":"game_assets/scenes/growshop/l2_dynamic/shelf_set_a__grid4x2__s_NEW.jpg"}]}',
+                '{"batch_name":"S01_growshop_import","items":[{"source_filename":"1000013250.jpg",'
+                '"repo_target_path":"game_assets/scenes/S01_growshop/l2_dynamic/shelf_set_a__grid4x2__s_NEW.jpg"}]}',
                 encoding="utf-8",
             )
             with self.assertRaisesRegex(ValueError, "repo_target_path"):
@@ -420,16 +420,16 @@ class GameAssetPipelineTests(unittest.TestCase):
             manifest = {
                 "items": [{
                     "source_filename": "987654321.jpg",
-                    "repo_target_path": "game_assets/scenes/growshop/l2_dynamic/test__trans__s_NEW.jpg",
+                    "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/test__trans__s_NEW.jpg",
                 }]
             }
-            (folder / "growshop_updates_manifest.json").write_text(
+            (folder / "S01_growshop_updates_manifest.json").write_text(
                 __import__("json").dumps(manifest), encoding="utf-8"
             )
             mapping, _ = _manifest(folder)
             self.assertEqual(
                 mapping["987654321.jpg"],
-                "game_assets/scenes/growshop/l2_dynamic/test__trans__s_NEW.jpg",
+                "game_assets/scenes/S01_growshop/l2_dynamic/test__trans__s_NEW.jpg",
             )
 
     def test_batch_manifest_drive_filename_maps_exact_source_name(self):
@@ -437,17 +437,17 @@ class GameAssetPipelineTests(unittest.TestCase):
             folder = Path(temp)
             manifest = {
                 "assets": [{
-                    "drive_filename": "scenes--wohnzimmer--l1_base--cleanplate__full__raw_NEW.png",
-                    "repo_target_path": "game_assets/scenes/wohnzimmer/l1_base/cleanplate__full__raw_NEW.png",
+                    "drive_filename": "scenes--S03_wohnzimmer--l1_base--cleanplate__full__raw_NEW.png",
+                    "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l1_base/cleanplate__full__raw_NEW.png",
                 }]
             }
-            (folder / "wohnzimmer_batch_manifest.json").write_text(
+            (folder / "S03_wohnzimmer_manifest.json").write_text(
                 __import__("json").dumps(manifest), encoding="utf-8"
             )
             mapping, _ = _manifest(folder)
             self.assertEqual(
-                mapping["scenes--wohnzimmer--l1_base--cleanplate__full__raw_NEW.png"],
-                "game_assets/scenes/wohnzimmer/l1_base/cleanplate__full__raw_NEW.png",
+                mapping["scenes--S03_wohnzimmer--l1_base--cleanplate__full__raw_NEW.png"],
+                "game_assets/scenes/S03_wohnzimmer/l1_base/cleanplate__full__raw_NEW.png",
             )
 
     def test_indexed_batch_manifest_maps_numeric_drive_files_when_counts_match(self):
@@ -458,12 +458,12 @@ class GameAssetPipelineTests(unittest.TestCase):
             manifest = {
                 "assets": [
                     {"index": 1, "drive_filename": "one.png",
-                     "repo_target_path": "game_assets/scenes/wohnzimmer/l1_base/one__full__raw_NEW.jpg"},
+                     "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l1_base/one__full__raw_NEW.jpg"},
                     {"index": 2, "drive_filename": "two.png",
-                     "repo_target_path": "game_assets/scenes/wohnzimmer/l2_dynamic/two__grid2x1__s_NEW.jpg"},
+                     "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/two__grid2x1__s_NEW.jpg"},
                 ]
             }
-            (folder / "wohnzimmer_batch_manifest.json").write_text(
+            (folder / "S03_wohnzimmer_manifest.json").write_text(
                 __import__("json").dumps(manifest), encoding="utf-8"
             )
             mapping, _ = _manifest(folder)
@@ -477,11 +477,11 @@ class GameAssetPipelineTests(unittest.TestCase):
                 (folder / name).write_bytes(b"image")
             manifest = {
                 "assets": [
-                    {"index": 1, "repo_target_path": "game_assets/scenes/wohnzimmer/l1_base/one__full__raw_NEW.jpg"},
-                    {"index": 2, "repo_target_path": "game_assets/scenes/wohnzimmer/l1_base/two__full__raw_NEW.jpg"},
+                    {"index": 1, "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l1_base/one__full__raw_NEW.jpg"},
+                    {"index": 2, "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l1_base/two__full__raw_NEW.jpg"},
                 ]
             }
-            (folder / "wohnzimmer_batch_manifest.json").write_text(
+            (folder / "S03_wohnzimmer_manifest.json").write_text(
                 __import__("json").dumps(manifest), encoding="utf-8"
             )
             mapping, _ = _manifest(folder)
@@ -517,14 +517,14 @@ class GameAssetPipelineTests(unittest.TestCase):
     def test_metadata_only_plan_fails_if_no_existing_frame_record_matches(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp) / "game_assets"
-            folder = root / "scenes" / "growshop" / "l2_dynamic"
+            folder = root / "scenes" / "S01_growshop" / "l2_dynamic"
             folder.mkdir(parents=True)
             source = folder / "fan__trans__xs_NEW.png"
             source.write_bytes(b"source")
             (folder.parent / "ASSET_IMPORT_INDEX.json").write_text(json.dumps({
                 "schema_version": 2,
                 "assets": [{
-                    "target_path": "game_assets/scenes/growshop/l2_dynamic/fan__trans__xs_NEW.png",
+                    "target_path": "game_assets/scenes/S01_growshop/l2_dynamic/fan__trans__xs_NEW.png",
                     "layout": "single_sequence",
                     "integration_resolved": {"layout": "single_sequence"},
                 }]
@@ -535,13 +535,13 @@ class GameAssetPipelineTests(unittest.TestCase):
             plan = {
                 "render": [],
                 "metadata_only": [{
-                    "source": "scenes/growshop/l2_dynamic/fan__trans__xs_NEW.png",
+                    "source": "scenes/S01_growshop/l2_dynamic/fan__trans__xs_NEW.png",
                     "sha256": "source-sha",
                     "processor_version": "2.2.0",
                     "params_hash": "params",
                     "render_params_hash": "render",
                     "integration_hash": "integration",
-                    "outputs": ["scenes/growshop/l2_dynamic/fan_trans"],
+                    "outputs": ["scenes/S01_growshop/l2_dynamic/fan_trans"],
                 }],
                 "errors": [],
             }
@@ -555,13 +555,13 @@ class GameAssetPipelineTests(unittest.TestCase):
     def test_metadata_only_plan_accepts_already_current_matching_frame_records(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp) / "game_assets"
-            folder = root / "scenes" / "growshop" / "l2_dynamic"
+            folder = root / "scenes" / "S01_growshop" / "l2_dynamic"
             folder.mkdir(parents=True)
             source = folder / "fan__trans__xs_NEW.png"
             source.write_bytes(b"source")
             integration = {
                 "id": "fan",
-                "target_path": "game_assets/scenes/growshop/l2_dynamic/fan__trans__xs_NEW.png",
+                "target_path": "game_assets/scenes/S01_growshop/l2_dynamic/fan__trans__xs_NEW.png",
                 "layout": "single_sequence",
                 "frames_per_sequence": 1,
                 "sequences": [{"id": "fan", "row": 1, "fps": 6, "playback": "loop", "order": [1]}],
@@ -579,13 +579,13 @@ class GameAssetPipelineTests(unittest.TestCase):
             plan = {
                 "render": [],
                 "metadata_only": [{
-                    "source": "scenes/growshop/l2_dynamic/fan__trans__xs_NEW.png",
+                    "source": "scenes/S01_growshop/l2_dynamic/fan__trans__xs_NEW.png",
                     "sha256": "source-sha",
                     "processor_version": "2.2.0",
                     "params_hash": "params",
                     "render_params_hash": "render",
                     "integration_hash": "integration",
-                    "outputs": ["scenes/growshop/l2_dynamic/fan_trans"],
+                    "outputs": ["scenes/S01_growshop/l2_dynamic/fan_trans"],
                 }],
                 "errors": [],
             }
@@ -599,14 +599,14 @@ class GameAssetPipelineTests(unittest.TestCase):
     def test_manifest_layer_must_match_source_scene_layer(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp) / "game_assets"
-            folder = root / "scenes" / "growshop" / "l2_dynamic"
+            folder = root / "scenes" / "S01_growshop" / "l2_dynamic"
             folder.mkdir(parents=True)
             source = folder / "fan__trans__xs_NEW.png"
             Image.new("RGB", (40, 40), (255, 0, 254)).save(source)
             (folder.parent / "ASSET_IMPORT_INDEX.json").write_text(json.dumps({
                 "schema_version": 2,
                 "assets": [{
-                    "target_path": "game_assets/scenes/growshop/l2_dynamic/fan__trans__xs_NEW.png",
+                    "target_path": "game_assets/scenes/S01_growshop/l2_dynamic/fan__trans__xs_NEW.png",
                     "layer": "l1_base",
                     "integration_resolved": {"layer": "l1_base"},
                 }]
@@ -617,20 +617,20 @@ class GameAssetPipelineTests(unittest.TestCase):
     def test_scene_index_layout_is_authoritative_over_legacy_mapping(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp) / "game_assets"
-            folder = root / "scenes" / "growshop" / "l2_dynamic"
+            folder = root / "scenes" / "S01_growshop" / "l2_dynamic"
             folder.mkdir(parents=True)
             source = folder / "fan__loop4x2__m_NEW.png"
             source.write_bytes(b"")
             (root / "transfer_mapping.json").write_text(json.dumps({
                 "items": [{
-                    "repo_target_path": "game_assets/scenes/growshop/l2_dynamic/fan__loop4x2__m_NEW.png",
+                    "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/fan__loop4x2__m_NEW.png",
                     "sequence_layout": "row_groups"
                 }]
             }), encoding="utf-8")
             (folder.parent / "ASSET_IMPORT_INDEX.json").write_text(json.dumps({
                 "schema_version": 2,
                 "assets": [{
-                    "target_path": "game_assets/scenes/growshop/l2_dynamic/fan__loop4x2__m_NEW.png",
+                    "target_path": "game_assets/scenes/S01_growshop/l2_dynamic/fan__loop4x2__m_NEW.png",
                     "layout": "single_sequence",
                     "integration_resolved": {"layout": "single_sequence"}
                 }]
@@ -641,14 +641,14 @@ class GameAssetPipelineTests(unittest.TestCase):
     def test_scene_index_row_groups_is_authoritative_without_mapping_flag(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp) / "game_assets"
-            folder = root / "scenes" / "growshop" / "l2_dynamic"
+            folder = root / "scenes" / "S01_growshop" / "l2_dynamic"
             folder.mkdir(parents=True)
             source = folder / "fan__loop4x2__m_NEW.png"
             source.write_bytes(b"")
             (folder.parent / "ASSET_IMPORT_INDEX.json").write_text(json.dumps({
                 "schema_version": 2,
                 "assets": [{
-                    "target_path": "game_assets/scenes/growshop/l2_dynamic/fan__loop4x2__m_NEW.png",
+                    "target_path": "game_assets/scenes/S01_growshop/l2_dynamic/fan__loop4x2__m_NEW.png",
                     "layout": "row_groups",
                     "sequences": [
                         {"id": "fan_ceiling", "row": 1, "fps": 6, "playback": "loop"},

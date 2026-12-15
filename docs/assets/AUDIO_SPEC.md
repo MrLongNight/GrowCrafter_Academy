@@ -55,9 +55,9 @@ Bereits im Repo vorhanden (alle CC0-Kandidaten, noch ohne finale Hör-/Mix-Freig
 | Gruppe | Ablage unter `game_assets/` | Benötigte Einzeldateien / Varianten | Trigger |
 | --- | --- | --- | --- |
 | **Pflanzenpflege & Ernte** | `audio/sfx/` | Sprühflasche, Erde schütten/Topf abstellen, Flaschendeckel/Dünger, Schere-Schnipp (mehrere), Glas-Deckel | Pflege- & Ernte-Aktionen |
-| **Türen & Growshop** | `scenes/growshop/audio/` | Laden-Türglocke, Kassen-Klingel/Schublade, ruhiges Laden-Roomtone, Flaschen-/Tütenrascheln | Shop-Eintritt & Kauf |
-| **Wohnung & Growroom** | `scenes/wohnzimmer/audio/` | Sehr leises Roomtone (Tag/Nacht), Möbelknarren, Lichtschalter/Zeitschaltuhr, leise Regentropfen | Home-Szene & Wetter |
-| **Straße & Park** | `scenes/stadt_strasse_01/audio/` & `scenes/stadtpark/audio/` | Sehr leise Luft/Blätter-Beds + separate One-Shots (einzelnes Auto, Vogelruf, Flügelschlag, Fahrradklingel, einzelnes Bellen; Hupe nur kontextuell!) | Randomizer mit Cooldown |
+| **Türen & Growshop** | `scenes/S01_growshop/audio/` | Laden-Türglocke, Kassen-Klingel/Schublade, ruhiges Laden-Roomtone, Flaschen-/Tütenrascheln | Shop-Eintritt & Kauf |
+| **Wohnung & Growroom** | `scenes/S03_wohnzimmer/audio/` | Sehr leises Roomtone (Tag/Nacht), Möbelknarren, Lichtschalter/Zeitschaltuhr, leise Regentropfen | Home-Szene & Wetter |
+| **Straße & Park** | `scenes/S06_stadtstrasse_01/audio/` & `scenes/S09_stadtpark/audio/` | Sehr leise Luft/Blätter-Beds + separate One-Shots (einzelnes Auto, Vogelruf, Flügelschlag, Fahrradklingel, einzelnes Bellen; Hupe nur kontextuell!) | Randomizer mit Cooldown |
 
 ---
 

@@ -226,8 +226,8 @@ def import_scene_documents(
             candidates = [
                 path for path in source_dir.rglob("*.md")
                 if path.is_file() and (
-                    path.name == f"{scene}_summary.md"
-                    if requested_scene else scene in path.name.casefold()
+                    path.name.casefold() == f"{scene}_summary.md".casefold()
+                    if requested_scene else scene.casefold() in path.name.casefold()
                 )
             ]
             if len(candidates) != 1:
