@@ -1,3 +1,4 @@
+import 'package:collection/collection.dart';
 import 'package:flame/game.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
@@ -353,7 +354,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
         SizedBox(width: 140, child: Text(label, style: const TextStyle(color: Colors.white70))),
         Expanded(
           child: LinearProgressIndicator(
-            value: (value / 100).clamp(0, 1),
+            value: (value / 100).clamp(0, 1).toDouble(),
             minHeight: 7,
             backgroundColor: const Color(0xFF42564E),
             color: value < 25 ? const Color(0xFFE7A16B) : const Color(0xFF8DC9A0),
@@ -412,7 +413,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
               const SizedBox(height: 12),
               Text(_t(context, 'Lampenabstand', 'Lamp distance'), style: const TextStyle(color: Colors.white)),
               Slider(
-                value: _lampHeights.putIfAbsent(lamp.id, () => _readNumber(lamp.attributes['distanceCentimeters'], 30).clamp(10, 150)),
+                value: _lampHeights.putIfAbsent(lamp.id, () => _readNumber(lamp.attributes['distanceCentimeters'], 30).clamp(10, 150).toDouble()),
                 min: 10,
                 max: 150,
                 divisions: 28,
@@ -439,7 +440,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
               const SizedBox(height: 12),
               Text(fan.id == 'exhaust_fan' ? _t(context, 'Abluft', 'Exhaust fan') : _t(context, 'Umluft', 'Circulation fan'), style: const TextStyle(color: Colors.white)),
               Slider(
-                value: _fanSpeeds.putIfAbsent(fan.id, () => _readNumber(fan.attributes['speed'], 1).clamp(0, 1)),
+                value: _fanSpeeds.putIfAbsent(fan.id, () => _readNumber(fan.attributes['speed'], 1).clamp(0, 1).toDouble()),
                 min: 0,
                 max: 1,
                 divisions: 10,
