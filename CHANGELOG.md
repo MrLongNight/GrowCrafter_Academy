@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
-- [M8] M8.2: DE/EN-Charakterauswahl in den Erststart integriert (Altersbestätigung → Rechtshinweis → Charakter → Intro). Drei stabile Charakterprofile werden im Spielstand gespeichert, beim Laden wiederhergestellt und beim Start eines neuen Spielstands übernommen. Auswahl ist scrollbar und durch Widget-Tests für Pflichtauswahl, Persistenz-Callback und Wiederherstellung abgedeckt. Finale Datenschutz-/Impressumsseiten bleiben offen.
+- [M8] M8.2: DE/EN-Charakterauswahl in den Erststart integriert (Altersbestätigung → Rechtshinweis → Charakter → Intro). Drei stabile Charakterprofile werden im Spielstand gespeichert, beim Laden wiederhergestellt und beim Start eines neuen Spielstands übernommen. Auswahl ist scrollbar und durch Widget-Tests für Pflichtauswahl, Persistenz-Callback und Wiederherstellung abgedeckt. Finale Datenschutz-/Impressumsseiten sowie die Jobauswahl-/JobDef-Anbindung für die Schichtprüfung bleiben offen.
 
 
 - [CI] Legal-Notice-ScrollView nach Layout-Änderung syntaktisch korrekt geschlossen; behebt den Format-Check-Blocker vor Flutter-Analyse und Tests.
