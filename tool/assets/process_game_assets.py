@@ -11,6 +11,7 @@ from typing import Any
 from asset_selection import resolve_asset_selection
 
 EXTS = {".png", ".jpg", ".jpeg", ".webp"}
+KEY_OUTER_TOLERANCE = 64.0
 SIZES = {"xs": (120, 90), "s": (260, 180), "m": (420, 320), "l": (360, 520), "xl": (550, 720)}
 PATTERN = re.compile(r"^(?P<name>[a-z0-9][a-z0-9_]*)__"
     r"(?P<mode>full|fulltrans|crop|trans|grid[1-9]\d*x[1-9]\d*|loop[1-9]\d*x[1-9]\d*)__"
@@ -170,10 +171,19 @@ def remove_key(image,background=None,tolerance=12,keep_magenta_regions=None,
         key=_corner_colour(rgba)
         if key is None:
             if warning_sink is not None:
-                if rgba.getchannel("A").getextrema()[0]<255:
-                    warning_sink.append("Source already contains alpha; no additional chroma key was inferred.")
-                else:
-                    warning_sink.append("No chroma key was inferred from the source perimeter; image was left unchanged.")
+                warning_sink.append("No magenta chroma key was inferred from the source perimeter; image was left unchanged.")
+            return rgba
+        detected_is_magenta = (
+            key[0] > 115
+            and key[2] > 75
+            and key[1] < min(key[0], key[2]) * 0.58
+        )
+        if not detected_is_magenta:
+            if warning_sink is not None:
+                warning_sink.append(
+                    f"Detected perimeter colour RGB{tuple(int(value) for value in key)} is not magenta; "
+                    "automatic keying was skipped to protect the artwork."
+                )
             return rgba
         canonical=(255,0,254)
         if any(abs(int(key[channel])-canonical[channel])>12 for channel in range(3)):
@@ -185,31 +195,47 @@ def remove_key(image,background=None,tolerance=12,keep_magenta_regions=None,
     key_rgb=np.asarray(key,dtype=np.float32)
     distance=np.max(np.abs(rgb-key_rgb[None,None,:]),axis=2)
     inner=float(tolerance)
-    outer=max(inner+1.0,64.0)
-    detected=(distance<=outer)&visible
+    outer=max(inner+1.0,KEY_OUTER_TOLERANCE)
+    detected=(distance<outer)&visible
     if not detected.any():
         if declared_kind=="key":
             raise ValueError(
                 f"expected magenta key {background}, but no visible source pixels matched it within {outer:g} channel levels"
             )
-        if rgba.getchannel("A").getextrema()[0]<255:
-            if warning_sink is not None:
-                warning_sink.append(
-                    "Source already contains alpha but no visible pixels match an inferred magenta key; existing transparency was preserved."
-                )
-            return rgba
         if warning_sink is not None:
             warning_sink.append("No chroma key pixels were found; image was left unchanged.")
         return rgba
 
     keep=_keep_region_mask(rgb.shape[:2],keep_magenta_regions)
-    # Estimate soft alpha from the strongest foreground contrast in
-    # this source. This recovers partially contaminated edge pixels instead
-    # of stretching them across a fixed tolerance band.
-    foreground_contrast=max(float(distance[visible].max()), 1.0)
-    key_alpha=np.clip(distance/foreground_contrast,0.0,1.0)
-    key_alpha[distance<=inner]=0.0
-    key_alpha[~detected]=1.0
+    key_alpha=np.ones(rgb.shape[:2],dtype=np.float32)
+    hard_key=(distance<=inner)&visible
+    key_alpha[hard_key]=0.0
+    soft=(distance>inner)&detected
+    if soft.any():
+        # Estimate each contaminated edge pixel against its nearest confident
+        # foreground sample. This avoids letting an unrelated bright object
+        # elsewhere in the sheet distort every edge's alpha estimate.
+        foreground=(distance>=outer)&visible
+        if foreground.any():
+            _,nearest=ndimage.distance_transform_edt(
+                ~foreground,return_distances=True,return_indices=True
+            )
+            foreground_rgb=rgb[nearest[0][soft],nearest[1][soft]]
+            foreground_vector=foreground_rgb-key_rgb[None,:]
+            observed_vector=rgb[soft]-key_rgb[None,:]
+            denominator=np.sum(foreground_vector*foreground_vector,axis=1)
+            numerator=np.sum(observed_vector*foreground_vector,axis=1)
+            fallback=np.clip((distance[soft]-inner)/(outer-inner),0.0,1.0)
+            alpha=np.divide(
+                numerator,denominator,
+                out=fallback.copy(),
+                where=denominator>1.0,
+            )
+            key_alpha[soft]=np.clip(alpha,0.0,1.0)
+        else:
+            # A key-only or very low-contrast sheet has no reliable foreground
+            # sample. Retain a bounded matte estimate; QA will reject empty cells.
+            key_alpha[soft]=np.clip((distance[soft]-inner)/(outer-inner),0.0,1.0)
     key_alpha[keep]=1.0
 
     removed=(key_alpha<0.999)&~keep&visible
