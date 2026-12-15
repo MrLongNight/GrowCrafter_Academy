@@ -21,6 +21,7 @@ void main() {
     container.read(gameSessionProvider.notifier).currentState = initialState
         .copyWith(
           unlocks: initialState.unlocks.copyWith(categories: ['climate_tent']),
+          wallet: initialState.wallet.copyWith(coins: 500),
         );
 
     await tester.pumpWidget(
@@ -51,7 +52,7 @@ void main() {
     expect(find.text('Grow-Zelt'), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('shop-category-genetics')));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 500));
 
     expect(find.text('Kursteil 1 abschließen'), findsOneWidget);
     expect(find.text('Amber Drift – Samenpackung'), findsOneWidget);
@@ -72,18 +73,18 @@ void main() {
     await pumpShop(tester);
 
     await tester.tap(find.byKey(const Key('shop-buy-grow_tent')));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('Grow-Zelt für 90 Coins kaufen?'), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('shop-confirm-purchase')));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 500));
 
     await tester.tap(find.byKey(const Key('shop-inventory-tab')));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 500));
     expect(find.byKey(const Key('shop-equip-grow_tent')), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('shop-equip-grow_tent')));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 500));
 
     expect(find.text('Platziert'), findsOneWidget);
     expect(find.text('Im Grow-Raum platziert'), findsOneWidget);
@@ -97,7 +98,7 @@ void main() {
     await pumpShop(tester);
 
     await tester.tap(find.byKey(const Key('shop-inventory-tab')));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 500));
 
     expect(
       find.text('Dein Inventar ist noch leer. Kaufe Artikel im Katalog.'),
