@@ -317,6 +317,40 @@ class GameAssetPipelineTests(unittest.TestCase):
         positions = [workflow.index(f"- name: {name}") for name in ordered_steps]
         self.assertEqual(positions, sorted(positions))
 
+    def test_auto_key_does_not_remove_uniform_non_magenta_background(self):
+        image = Image.new("RGB", (40, 30), (35, 145, 55))
+        ImageDraw.Draw(image).rectangle((12, 8, 27, 21), fill=(220, 210, 180))
+
+        result = remove_key(image)
+
+        self.assertEqual(result.getpixel((0, 0))[3], 255)
+        self.assertEqual(result.getpixel((18, 14))[3], 255)
+
+    def test_soft_key_matte_uses_local_foreground_colour_for_edge_recovery(self):
+        image = Image.new("RGBA", (40, 30), (255, 0, 254, 255))
+        draw = ImageDraw.Draw(image)
+        green = (20, 140, 50)
+        yellow = (235, 205, 35)
+        draw.rectangle((5, 5, 15, 24), fill=green)
+        draw.rectangle((24, 5, 34, 24), fill=yellow)
+
+        for point, foreground in (((4, 12), green), ((23, 12), yellow)):
+            alpha = 0.12
+            mixed = tuple(
+                round((255, 0, 254)[channel] * (1 - alpha) + foreground[channel] * alpha)
+                for channel in range(3)
+            )
+            image.putpixel((*point, 255), (*mixed, 255))
+
+        result = remove_key(image, background="magenta_#FF00FE", tolerance=12)
+
+        for point, foreground in (((4, 12), green), ((23, 12), yellow)):
+            edge = result.getpixel(point)
+            self.assertGreater(edge[3], 0)
+            self.assertLess(edge[3], 255)
+            for channel in range(3):
+                self.assertLess(abs(edge[channel] - foreground[channel]), 8)
+
     def test_keyer_recovers_magenta_background_when_a_corner_is_covered(self):
         image = Image.new("RGB", (80, 60), (255, 0, 255))
         draw = ImageDraw.Draw(image)
