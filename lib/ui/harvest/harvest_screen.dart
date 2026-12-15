@@ -345,6 +345,7 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
     final session = ref.read(gameSessionProvider.notifier);
     final state = session.currentState;
     if (state == null) return;
+    final localizations = AppLocalizations.of(context)!;
     try {
       final result = disposeSurplus(
         harvests: harvests,
@@ -366,10 +367,13 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
           continue;
         }
         final retained = remaining[id];
+        final original = harvests.where((item) => item.id == id).firstOrNull;
         nextHarvests.add({
           ...entry,
           'storedWeightGrams': retained?.dryWeightGrams ?? 0,
-          'surplusDisposed': retained == null || result.disposedGrams > 0,
+          'surplusDisposed':
+              original != null &&
+              (retained?.dryWeightGrams ?? 0) < original.dryWeightGrams,
         });
       }
       session.currentState = state.copyWith(harvests: nextHarvests);
@@ -482,6 +486,7 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
     final localizations = AppLocalizations.of(context)!;
     final game = ref.watch(gameSessionProvider);
     final harvests = game?.harvests ?? const <Object?>[];
+    final stored = _storedHarvests(harvests);
     if (game != null) _scheduleSync();
 
     return Scaffold(
@@ -518,7 +523,6 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
                   ),
                 if (_syncing)
                   const LinearProgressIndicator(),
-                final stored = _storedHarvests(harvests);
                 if (stored.isNotEmpty) _buildStorageCard(stored, localizations),
                 if (harvests.isEmpty)
                   Card(
