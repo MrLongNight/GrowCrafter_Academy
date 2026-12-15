@@ -777,6 +777,136 @@
       "mode": "loop4x3",
       "size_class": "m",
       "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797155286220.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l0_behind/sky_street_day__full__raw_NEW.jpg",
+      "detected_content": "Frontaler Straßen-Hintergrund mit Häuserzeile bei Tageslicht.",
+      "mode": "full",
+      "size_class": "raw",
+      "layer": "l1_base",
+      "visual_review": "confirmed",
+      "mapping_note": "Explicit S01_growshop manifest reconciliation; source matched by asset description and grid/frame specification."
+    },
+    {
+      "source_filename": "1797155290423.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l0_behind/sky_street_evening__full__raw_NEW.jpg",
+      "detected_content": "Gleiche Häuserzeile bei warmem Abend-/Sonnenuntergangslicht.",
+      "mode": "full",
+      "size_class": "raw",
+      "layer": "l1_base",
+      "visual_review": "confirmed",
+      "mapping_note": "Explicit S01_growshop manifest reconciliation; source matched by asset description and grid/frame specification."
+    },
+    {
+      "source_filename": "1797155294364.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l0_behind/sky_street_night__full__raw_NEW.jpg",
+      "detected_content": "Gleiche Häuserzeile bei Nacht mit Mond und beleuchteten Fenstern.",
+      "mode": "full",
+      "size_class": "raw",
+      "layer": "l1_base",
+      "visual_review": "confirmed",
+      "mapping_note": "Explicit S01_growshop manifest reconciliation; source matched by asset description and grid/frame specification."
+    },
+    {
+      "source_filename": "1797155298329.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l0_behind/sky_street_rain__full__raw_NEW.jpg",
+      "detected_content": "Gleiche Häuserzeile bei Regen mit nasser Straße und grauem Himmel.",
+      "mode": "full",
+      "size_class": "raw",
+      "layer": "l1_base",
+      "visual_review": "confirmed",
+      "mapping_note": "Explicit S01_growshop manifest reconciliation; source matched by asset description and grid/frame specification."
+    },
+    {
+      "source_filename": "1797155301678.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l0_behind/vehicle_car_mint__loop2x2__m_NEW.jpg",
+      "detected_content": "Vier Frames eines fahrenden grünen Kompaktwagens mit wechselnder Rad-/Fahrposition.",
+      "mode": "loop2x2",
+      "size_class": "m",
+      "layer": "l2_dynamic",
+      "visual_review": "confirmed",
+      "mapping_note": "Explicit S01_growshop manifest reconciliation; source matched by asset description and grid/frame specification."
+    },
+    {
+      "source_filename": "1797155305411.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l0_behind/vehicle_van_white__loop2x2__m_NEW.jpg",
+      "detected_content": "Vier Frames eines weißen Lieferwagens mit Pflanzensymbol an der Seitenwand.",
+      "mode": "loop2x2",
+      "size_class": "m",
+      "layer": "l2_dynamic",
+      "visual_review": "confirmed",
+      "mapping_note": "Explicit S01_growshop manifest reconciliation; source matched by asset description and grid/frame specification."
+    },
+    {
+      "source_filename": "1797155308680.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l0_behind/vehicle_cargobike__loop2x2__m_NEW.jpg",
+      "detected_content": "Vier Frames eines Fahrradkuriers mit Pflanzen-Lieferbox.",
+      "mode": "loop2x2",
+      "size_class": "l",
+      "layer": "l2_dynamic",
+      "visual_review": "confirmed",
+      "mapping_note": "Explicit S01_growshop manifest reconciliation; source matched by asset description and grid/frame specification."
+    },
+    {
+      "source_filename": "1797155312938.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l0_behind/vehicle_scooter__loop2x2__m_NEW.jpg",
+      "detected_content": "Vier Frames einer Person auf einem E-Scooter.",
+      "mode": "loop2x2",
+      "size_class": "l",
+      "layer": "l2_dynamic",
+      "visual_review": "confirmed",
+      "mapping_note": "Explicit S01_growshop manifest reconciliation; source matched by asset description and grid/frame specification."
+    },
+    {
+      "source_filename": "1797155316554.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l0_behind/pedestrian_coffee__loop3x2__m_NEW.jpg",
+      "detected_content": "Sechs Geh-Frames eines Mannes mit Einkaufstasche und Getränkebecher.",
+      "mode": "loop3x2",
+      "size_class": "l",
+      "layer": "l2_dynamic",
+      "visual_review": "confirmed",
+      "mapping_note": "Explicit S01_growshop manifest reconciliation; source matched by asset description and grid/frame specification."
+    },
+    {
+      "source_filename": "1797155321152.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l0_behind/pedestrian_dogwalker__loop3x2__m_NEW.jpg",
+      "detected_content": "Sechs Geh-Frames einer Frau mit Stofftasche und Hund an der Leine.",
+      "mode": "loop3x2",
+      "size_class": "l",
+      "layer": "l2_dynamic",
+      "visual_review": "confirmed",
+      "mapping_note": "Explicit S01_growshop manifest reconciliation; source matched by asset description and grid/frame specification."
+    },
+    {
+      "source_filename": "1797155324582.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l0_behind/pedestrian_skater__loop3x2__m_NEW.jpg",
+      "detected_content": "Sechs Bewegungsframes eines Skateboardfahrers.",
+      "mode": "loop3x2",
+      "size_class": "l",
+      "layer": "l2_dynamic",
+      "visual_review": "confirmed",
+      "mapping_note": "Explicit S01_growshop manifest reconciliation; source matched by asset description and grid/frame specification."
+    },
+    {
+      "source_filename": "1797155327289.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW.jpg",
+      "detected_content": "Sechs Geh-Frames eines Mannes, der einen Pflanzenwagen schiebt.",
+      "mode": "loop3x2",
+      "size_class": "l",
+      "layer": "l2_dynamic",
+      "visual_review": "confirmed",
+      "mapping_note": "Explicit S01_growshop manifest reconciliation; source matched by asset description and grid/frame specification."
+    },
+    {
+      "source_filename": "1797155330255.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/tent_demo__grid2x1__xl_NEW.jpg",
+      "detected_content": "Zwei Growzelt-Zustände: geschlossen sowie geöffnet mit sichtbarem Innenraum.",
+      "mode": "grid2x1",
+      "size_class": "xl",
+      "layer": "sprites/equipment",
+      "visual_review": "confirmed",
+      "mapping_note": "Explicit S01_growshop manifest reconciliation; source matched by asset description and grid/frame specification."
     }
   ]
 }
