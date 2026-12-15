@@ -79,7 +79,10 @@ def _infer_explicit_sequence_layouts(data: dict[str, Any]) -> list[tuple[str, st
         rows = asset.get("rows")
         if not mode.startswith("loop") or not isinstance(rows, int) or rows <= 1:
             continue
-        if asset.get("sequence_layout") is not None or asset.get("layout") is not None:
+        if asset.get("layout") is not None:
+            continue
+        if asset.get("sequence_layout") is not None:
+            asset["layout"] = asset["sequence_layout"]
             continue
         details = asset.get("cells_or_frames")
         if not isinstance(details, dict):
@@ -93,7 +96,7 @@ def _infer_explicit_sequence_layouts(data: dict[str, Any]) -> list[tuple[str, st
             layout = "single_sequence"
         else:
             continue
-        asset["sequence_layout"] = layout
+        asset["layout"] = layout
         inferred.append((str(asset.get("id") or index), layout))
     return inferred
 
@@ -291,7 +294,7 @@ def import_scene_documents(
             inferred_layouts = _infer_explicit_sequence_layouts(data)
             for asset_id, layout in inferred_layouts:
                 warnings.append(
-                    f"{scene}: inferred sequence_layout={layout!r} for {asset_id} "
+                    f"{scene}: inferred layout={layout!r} for {asset_id} "
                     "from the manifest's explicit cells_or_frames structure."
                 )
             data["scene"] = scene
