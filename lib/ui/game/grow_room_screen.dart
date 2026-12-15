@@ -71,7 +71,9 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                       ),
                       const Spacer(),
                       Text(
-                        localizations.grow_room_screen_plant_count(plants.length),
+                        localizations.grow_room_screen_plant_count(
+                          plants.length,
+                        ),
                         style: const TextStyle(
                           color: Colors.white,
                           fontWeight: FontWeight.w600,
@@ -91,14 +93,19 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                       child: game == null
                           ? Center(
                               child: Text(
-                                _t(context, 'Spielstand wird geladen.', 'Loading game state.'),
+                                _t(
+                                  context,
+                                  'Spielstand wird geladen.',
+                                  'Loading game state.',
+                                ),
                                 style: const TextStyle(color: Colors.white),
                               ),
                             )
                           : ListView(
                               padding: const EdgeInsets.all(16),
                               children: [
-                                if (game.player.jobId != null) _workScheduleNotice(),
+                                if (game.player.jobId != null)
+                                  _workScheduleNotice(),
                                 _buildClimateCard(game, climate),
                                 const SizedBox(height: 12),
                                 _buildPlantsSection(game, climate),
@@ -124,7 +131,11 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
     child: ListTile(
       leading: const Icon(Icons.schedule, color: Colors.white),
       title: Text(
-        _t(context, 'Arbeitszeit-Prüfung derzeit nicht verfügbar', 'Work schedule is currently unavailable'),
+        _t(
+          context,
+          'Arbeitszeit-Prüfung derzeit nicht verfügbar',
+          'Work schedule is currently unavailable',
+        ),
         style: const TextStyle(color: Colors.white),
       ),
       subtitle: Text(
@@ -140,8 +151,14 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
 
   Widget _buildClimateCard(GameState game, TentClimate climate) {
     final measured = _readMap(game.room.additionalFields['measuredClimate']);
-    final temperature = _readNumber(measured?['temperatureCelsius'], climate.temperatureCelsius);
-    final humidity = _readNumber(measured?['relativeHumidityPercent'], climate.relativeHumidityPercent);
+    final temperature = _readNumber(
+      measured?['temperatureCelsius'],
+      climate.temperatureCelsius,
+    );
+    final humidity = _readNumber(
+      measured?['relativeHumidityPercent'],
+      climate.relativeHumidityPercent,
+    );
 
     return Card(
       color: const Color(0xFF1D302A),
@@ -152,19 +169,30 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
           children: [
             Text(
               _t(context, 'Klima im Zelt', 'Tent climate'),
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                color: Colors.white,
-                fontWeight: FontWeight.w700,
-              ),
+              style: Theme.of(context).textTheme.titleMedium
+                  ?.copyWith(color: Colors.white, fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 12),
             Wrap(
               spacing: 28,
               runSpacing: 12,
               children: [
-                _climateValue(Icons.thermostat, _t(context, 'Temperatur', 'Temperature'), temperature.toStringAsFixed(1) + ' °C'),
-                _climateValue(Icons.water_drop_outlined, _t(context, 'Luftfeuchtigkeit', 'Humidity'), humidity.toStringAsFixed(0) + ' %'),
-                _climateValue(Icons.air, _t(context, 'Luftaustausch', 'Air exchange'), (climate.airExchangeEffectiveness * 100).round().toString() + ' %'),
+                _climateValue(
+                  Icons.thermostat,
+                  _t(context, 'Temperatur', 'Temperature'),
+                  temperature.toStringAsFixed(1) + ' °C',
+                ),
+                _climateValue(
+                  Icons.water_drop_outlined,
+                  _t(context, 'Luftfeuchtigkeit', 'Humidity'),
+                  humidity.toStringAsFixed(0) + ' %',
+                ),
+                _climateValue(
+                  Icons.air,
+                  _t(context, 'Luftaustausch', 'Air exchange'),
+                  (climate.airExchangeEffectiveness * 100).round().toString() +
+                      ' %',
+                ),
               ],
             ),
           ],
@@ -182,7 +210,14 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(label, style: const TextStyle(color: Colors.white70)),
-          Text(value, style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700)),
+          Text(
+            value,
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 18,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
         ],
       ),
     ],
@@ -199,12 +234,26 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
           children: [
             Text(
               _t(context, 'Pflanzen & Pflanzplätze', 'Plants & grow slots'),
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(color: Colors.white, fontWeight: FontWeight.w700),
+              style: Theme.of(context).textTheme.titleMedium
+                  ?.copyWith(color: Colors.white, fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 4),
-            Text(_t(context, 'Bis zu drei Plätze im Zelt', 'Up to three slots in the tent'), style: const TextStyle(color: Colors.white70)),
+            Text(
+              _t(
+                context,
+                'Bis zu drei Plätze im Zelt',
+                'Up to three slots in the tent',
+              ),
+              style: const TextStyle(color: Colors.white70),
+            ),
             const SizedBox(height: 12),
-            Text(_t(context, 'Gießmenge', 'Water amount') + ': ' + _wateringAmount.round().toString() + ' ml', style: const TextStyle(color: Colors.white)),
+            Text(
+              _t(context, 'Gießmenge', 'Water amount') +
+                  ': ' +
+                  _wateringAmount.round().toString() +
+                  ' ml',
+              style: const TextStyle(color: Colors.white),
+            ),
             Slider(
               value: _wateringAmount,
               min: 100,
@@ -218,31 +267,53 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                 game,
                 climate,
                 slot,
-                game.plants.where((plant) => plant.slotIndex == slot).firstOrNull,
+                game.plants
+                    .where((plant) => plant.slotIndex == slot)
+                    .firstOrNull,
               ),
-            for (final plant in game.plants.where((plant) => plant.slotIndex == null))
+            for (final plant in game.plants.where(
+              (plant) => plant.slotIndex == null,
+            ))
               _buildPlantCard(game, climate, plant, null),
             if (slots == 0)
-              _emptyState(_t(context, 'Installiere zuerst ein Grow-Zelt im Shop.', 'Install a grow tent from the shop first.')),
+              _emptyState(
+                _t(
+                  context,
+                  'Installiere zuerst ein Grow-Zelt im Shop.',
+                  'Install a grow tent from the shop first.',
+                ),
+              ),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildPlantSlot(GameState game, TentClimate climate, int slot, PlantState? plant) {
+  Widget _buildPlantSlot(
+    GameState game,
+    TentClimate climate,
+    int slot,
+    PlantState? plant,
+  ) {
     if (plant != null) return _buildPlantCard(game, climate, plant, slot);
     return Container(
       margin: const EdgeInsets.only(top: 8),
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(color: const Color(0xFF263B34), borderRadius: BorderRadius.circular(12)),
+      decoration: BoxDecoration(
+        color: const Color(0xFF263B34),
+        borderRadius: BorderRadius.circular(12),
+      ),
       child: Row(
         children: [
           const Icon(Icons.local_florist_outlined, color: Colors.white70),
           const SizedBox(width: 10),
           Expanded(
             child: Text(
-              _t(context, 'Pflanzplatz ' + (slot + 1).toString() + ' · Frei', 'Grow slot ' + (slot + 1).toString() + ' · Empty'),
+              _t(
+                context,
+                'Pflanzplatz ' + (slot + 1).toString() + ' · Frei',
+                'Grow slot ' + (slot + 1).toString() + ' · Empty',
+              ),
               style: const TextStyle(color: Colors.white),
             ),
           ),
@@ -252,16 +323,30 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
     );
   }
 
-  Widget _buildPlantCard(GameState game, TentClimate climate, PlantState plant, int? slot) {
+  Widget _buildPlantCard(
+    GameState game,
+    TentClimate climate,
+    PlantState plant,
+    int? slot,
+  ) {
     final alive = plant.health > 0 && plant.rootHealth > 0;
-    final wateringAvailable = alive && _canAct(game, 'watering') && ActionSupport.hasEquipment(game, 'wateringCan');
-    final fertilizerAvailable = alive && _canAct(game, 'nutrients') && ActionSupport.hasInventoryItem(game, 'nutrient_set');
+    final wateringAvailable =
+        alive &&
+        _canAct(game, 'watering') &&
+        ActionSupport.hasEquipment(game, 'wateringCan');
+    final fertilizerAvailable =
+        alive &&
+        _canAct(game, 'nutrients') &&
+        ActionSupport.hasInventoryItem(game, 'nutrient_set');
     final findings = Diagnosis.forPlant(plant, climate);
 
     return Container(
       margin: const EdgeInsets.only(top: 10),
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(color: const Color(0xFF263B34), borderRadius: BorderRadius.circular(12)),
+      decoration: BoxDecoration(
+        color: const Color(0xFF263B34),
+        borderRadius: BorderRadius.circular(12),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -271,35 +356,76 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  _t(context, 'Pflanze ' + (slot == null ? '–' : (slot + 1).toString()), 'Plant ' + (slot == null ? '–' : (slot + 1).toString())),
-                  style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700),
+                  _t(
+                    context,
+                    'Pflanze ' + (slot == null ? '–' : (slot + 1).toString()),
+                    'Plant ' + (slot == null ? '–' : (slot + 1).toString()),
+                  ),
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
-              Text(_plantStage(plant.stage), style: const TextStyle(color: Colors.white70)),
+              Text(
+                _plantStage(plant.stage),
+                style: const TextStyle(color: Colors.white70),
+              ),
             ],
           ),
           const SizedBox(height: 4),
-          Text(plant.strainId + ' · ' + _plantAge(plant.ageSimSeconds), style: const TextStyle(color: Colors.white70)),
+          Text(
+            plant.strainId + ' · ' + _plantAge(plant.ageSimSeconds),
+            style: const TextStyle(color: Colors.white70),
+          ),
           const SizedBox(height: 12),
           _plantMetric(_t(context, 'Gesundheit', 'Health'), plant.health),
           _plantMetric(_t(context, 'Feuchtigkeit', 'Moisture'), plant.moisture),
           _plantMetric(_t(context, 'Nährstoffe', 'Nutrients'), plant.nutrients),
           _plantMetric(_t(context, 'Stress', 'Stress'), plant.stress),
-          _plantMetric(_t(context, 'Wurzelgesundheit', 'Root health'), plant.rootHealth),
+          _plantMetric(
+            _t(context, 'Wurzelgesundheit', 'Root health'),
+            plant.rootHealth,
+          ),
           const SizedBox(height: 10),
-          Text(_t(context, 'Diagnose', 'Diagnosis'), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700)),
+          Text(
+            _t(context, 'Diagnose', 'Diagnosis'),
+            style: const TextStyle(
+              color: Colors.white,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
           if (findings.isEmpty)
-            Text(_t(context, 'Keine auffälligen Symptome erkannt.', 'No notable symptoms detected.'), style: const TextStyle(color: Colors.white70))
+            Text(
+              _t(
+                context,
+                'Keine auffälligen Symptome erkannt.',
+                'No notable symptoms detected.',
+              ),
+              style: const TextStyle(color: Colors.white70),
+            )
           else
             for (final finding in findings)
               Padding(
                 padding: const EdgeInsets.only(top: 4),
                 child: Row(
                   children: [
-                    const Icon(Icons.info_outline, size: 16, color: Color(0xFFFFD98A)),
+                    const Icon(
+                      Icons.info_outline,
+                      size: 16,
+                      color: Color(0xFFFFD98A),
+                    ),
                     const SizedBox(width: 6),
-                    Expanded(child: Text(_symptomLabel(finding.symptom), style: const TextStyle(color: Colors.white70))),
-                    Text((finding.confidence * 100).round().toString() + ' %', style: const TextStyle(color: Colors.white70)),
+                    Expanded(
+                      child: Text(
+                        _symptomLabel(finding.symptom),
+                        style: const TextStyle(color: Colors.white70),
+                      ),
+                    ),
+                    Text(
+                      (finding.confidence * 100).round().toString() + ' %',
+                      style: const TextStyle(color: Colors.white70),
+                    ),
                   ],
                 ),
               ),
@@ -323,7 +449,13 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                       )
                     : null,
                 icon: const Icon(Icons.water_drop_outlined),
-                label: Text(_t(context, _wateringAmount.round().toString() + ' ml gießen', 'Water ' + _wateringAmount.round().toString() + ' ml')),
+                label: Text(
+                  _t(
+                    context,
+                    _wateringAmount.round().toString() + ' ml gießen',
+                    'Water ' + _wateringAmount.round().toString() + ' ml',
+                  ),
+                ),
               ),
               OutlinedButton.icon(
                 key: Key('grow-feed-' + plant.id),
@@ -354,17 +486,29 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
     padding: const EdgeInsets.only(top: 6),
     child: Row(
       children: [
-        SizedBox(width: 140, child: Text(label, style: const TextStyle(color: Colors.white70))),
+        SizedBox(
+          width: 140,
+          child: Text(label, style: const TextStyle(color: Colors.white70)),
+        ),
         Expanded(
           child: LinearProgressIndicator(
             value: (value / 100).clamp(0, 1).toDouble(),
             minHeight: 7,
             backgroundColor: const Color(0xFF42564E),
-            color: value < 25 ? const Color(0xFFE7A16B) : const Color(0xFF8DC9A0),
+            color: value < 25
+                ? const Color(0xFFE7A16B)
+                : const Color(0xFF8DC9A0),
           ),
         ),
         const SizedBox(width: 10),
-        SizedBox(width: 42, child: Text(value.round().toString() + ' %', textAlign: TextAlign.end, style: const TextStyle(color: Colors.white))),
+        SizedBox(
+          width: 42,
+          child: Text(
+            value.round().toString() + ' %',
+            textAlign: TextAlign.end,
+            style: const TextStyle(color: Colors.white),
+          ),
+        ),
       ],
     ),
   );
@@ -373,7 +517,11 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
     final equipment = game.room.equipment.items;
     final timer = equipment['timer'];
     final lamp = equipment['led_lamp'];
-    final fans = equipment.values.where((item) => item.id == 'exhaust_fan' || item.id == 'circulation_fan').toList();
+    final fans = equipment.values
+        .where(
+          (item) => item.id == 'exhaust_fan' || item.id == 'circulation_fan',
+        )
+        .toList();
 
     return Card(
       color: const Color(0xFF1D302A),
@@ -382,73 +530,126 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(_t(context, 'Geräte & Steuerung', 'Equipment & controls'), style: Theme.of(context).textTheme.titleMedium?.copyWith(color: Colors.white, fontWeight: FontWeight.w700)),
+            Text(
+              _t(context, 'Geräte & Steuerung', 'Equipment & controls'),
+              style: Theme.of(context).textTheme.titleMedium
+                  ?.copyWith(color: Colors.white, fontWeight: FontWeight.w700),
+            ),
             if (timer != null) ...[
               const SizedBox(height: 12),
-              Text(_t(context, 'Licht-Zeitplan', 'Light schedule'), style: const TextStyle(color: Colors.white)),
+              Text(
+                _t(context, 'Licht-Zeitplan', 'Light schedule'),
+                style: const TextStyle(color: Colors.white),
+              ),
               Wrap(
                 spacing: 16,
                 runSpacing: 8,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  _hourSelector(_t(context, 'Ein', 'On'), _lightOnHour ?? _readInt(timer.attributes['onHour'], 6), (value) => setState(() => _lightOnHour = value)),
-                  _hourSelector(_t(context, 'Aus', 'Off'), _lightOffHour ?? _readInt(timer.attributes['offHour'], 0), (value) => setState(() => _lightOffHour = value)),
+                  _hourSelector(
+                    _t(context, 'Ein', 'On'),
+                    _lightOnHour ?? _readInt(timer.attributes['onHour'], 6),
+                    (value) => setState(() => _lightOnHour = value),
+                  ),
+                  _hourSelector(
+                    _t(context, 'Aus', 'Off'),
+                    _lightOffHour ?? _readInt(timer.attributes['offHour'], 0),
+                    (value) => setState(() => _lightOffHour = value),
+                  ),
                   FilledButton.tonal(
                     key: const Key('grow-save-light-schedule'),
                     onPressed: _canAct(game, 'lighting')
                         ? () => _runAction(
                             game,
-                            (actionContext, actionId) => PlayerActions.setLightSchedule(
-                              state: game,
-                              context: actionContext,
-                              actionId: actionId,
-                              onHour: _lightOnHour ?? _readInt(timer.attributes['onHour'], 6),
-                              offHour: _lightOffHour ?? _readInt(timer.attributes['offHour'], 0),
-                            ),
+                            (actionContext, actionId) =>
+                                PlayerActions.setLightSchedule(
+                                  state: game,
+                                  context: actionContext,
+                                  actionId: actionId,
+                                  onHour:
+                                      _lightOnHour ??
+                                      _readInt(timer.attributes['onHour'], 6),
+                                  offHour:
+                                      _lightOffHour ??
+                                      _readInt(timer.attributes['offHour'], 0),
+                                ),
                           )
                         : null,
-                    child: Text(_t(context, 'Zeitplan speichern', 'Save schedule')),
+                    child: Text(
+                      _t(context, 'Zeitplan speichern', 'Save schedule'),
+                    ),
                   ),
                 ],
               ),
             ],
             if (lamp != null) ...[
               const SizedBox(height: 12),
-              Text(_t(context, 'Lampenabstand', 'Lamp distance'), style: const TextStyle(color: Colors.white)),
+              Text(
+                _t(context, 'Lampenabstand', 'Lamp distance'),
+                style: const TextStyle(color: Colors.white),
+              ),
               Slider(
-                value: _lampHeights.putIfAbsent(lamp.id, () => _readNumber(lamp.attributes['distanceCentimeters'], 30).clamp(10, 150).toDouble()),
+                value: _lampHeights.putIfAbsent(
+                  lamp.id,
+                  () => _readNumber(
+                    lamp.attributes['distanceCentimeters'],
+                    30,
+                  ).clamp(10, 150).toDouble(),
+                ),
                 min: 10,
                 max: 150,
                 divisions: 28,
                 label: (_lampHeights[lamp.id] ?? 30).round().toString() + ' cm',
-                onChanged: (value) => setState(() => _lampHeights[lamp.id] = value),
+                onChanged: (value) =>
+                    setState(() => _lampHeights[lamp.id] = value),
               ),
               FilledButton.tonal(
                 key: const Key('grow-save-lamp-height'),
                 onPressed: _canAct(game, 'lighting')
                     ? () => _runAction(
                         game,
-                        (actionContext, actionId) => PlayerActions.setLampHeight(
-                          state: game,
-                          context: actionContext,
-                          actionId: actionId,
-                          distanceCentimeters: _lampHeights[lamp.id] ?? _readNumber(lamp.attributes['distanceCentimeters'], 30),
-                        ),
+                        (actionContext, actionId) =>
+                            PlayerActions.setLampHeight(
+                              state: game,
+                              context: actionContext,
+                              actionId: actionId,
+                              distanceCentimeters:
+                                  _lampHeights[lamp.id] ??
+                                  _readNumber(
+                                    lamp.attributes['distanceCentimeters'],
+                                    30,
+                                  ),
+                            ),
                       )
                     : null,
-                child: Text(_t(context, 'Abstand übernehmen', 'Apply distance')),
+                child: Text(
+                  _t(context, 'Abstand übernehmen', 'Apply distance'),
+                ),
               ),
             ],
             for (final fan in fans) ...[
               const SizedBox(height: 12),
-              Text(fan.id == 'exhaust_fan' ? _t(context, 'Abluft', 'Exhaust fan') : _t(context, 'Umluft', 'Circulation fan'), style: const TextStyle(color: Colors.white)),
+              Text(
+                fan.id == 'exhaust_fan'
+                    ? _t(context, 'Abluft', 'Exhaust fan')
+                    : _t(context, 'Umluft', 'Circulation fan'),
+                style: const TextStyle(color: Colors.white),
+              ),
               Slider(
-                value: _fanSpeeds.putIfAbsent(fan.id, () => _readNumber(fan.attributes['speed'], 1).clamp(0, 1).toDouble()),
+                value: _fanSpeeds.putIfAbsent(
+                  fan.id,
+                  () => _readNumber(
+                    fan.attributes['speed'],
+                    1,
+                  ).clamp(0, 1).toDouble(),
+                ),
                 min: 0,
                 max: 1,
                 divisions: 10,
-                label: ((_fanSpeeds[fan.id] ?? 1) * 100).round().toString() + ' %',
-                onChanged: (value) => setState(() => _fanSpeeds[fan.id] = value),
+                label:
+                    ((_fanSpeeds[fan.id] ?? 1) * 100).round().toString() + ' %',
+                onChanged: (value) =>
+                    setState(() => _fanSpeeds[fan.id] = value),
               ),
               FilledButton.tonal(
                 key: Key('grow-save-fan-' + fan.id),
@@ -460,7 +661,9 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                           context: actionContext,
                           actionId: actionId,
                           equipmentId: fan.id,
-                          speed: _fanSpeeds[fan.id] ?? _readNumber(fan.attributes['speed'], 1),
+                          speed:
+                              _fanSpeeds[fan.id] ??
+                              _readNumber(fan.attributes['speed'], 1),
                         ),
                       )
                     : null,
@@ -470,7 +673,13 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
             if (timer == null && lamp == null && fans.isEmpty)
               Padding(
                 padding: const EdgeInsets.only(top: 10),
-                child: _emptyState(_t(context, 'Noch keine steuerbaren Geräte platziert. Installiere Timer, LED-Lampe und Lüfter im Inventar.', 'No controllable equipment installed. Place a timer, LED lamp and fans from inventory.')),
+                child: _emptyState(
+                  _t(
+                    context,
+                    'Noch keine steuerbaren Geräte platziert. Installiere Timer, LED-Lampe und Lüfter im Inventar.',
+                    'No controllable equipment installed. Place a timer, LED lamp and fans from inventory.',
+                  ),
+                ),
               ),
           ],
         ),
@@ -478,39 +687,46 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
     );
   }
 
-  Widget _hourSelector(String label, int value, ValueChanged<int> onChanged) => Row(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      Text(label, style: const TextStyle(color: Colors.white70)),
-      const SizedBox(width: 8),
-      DropdownButton<int>(
-        value: value,
-        dropdownColor: const Color(0xFF263B34),
-        style: const TextStyle(color: Colors.white),
-        items: [
-          for (var hour = 0; hour < 24; hour++)
-            DropdownMenuItem(value: hour, child: Text(hour.toString().padLeft(2, '0') + ':00')),
+  Widget _hourSelector(String label, int value, ValueChanged<int> onChanged) =>
+      Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(label, style: const TextStyle(color: Colors.white70)),
+          const SizedBox(width: 8),
+          DropdownButton<int>(
+            value: value,
+            dropdownColor: const Color(0xFF263B34),
+            style: const TextStyle(color: Colors.white),
+            items: [
+              for (var hour = 0; hour < 24; hour++)
+                DropdownMenuItem(
+                  value: hour,
+                  child: Text(hour.toString().padLeft(2, '0') + ':00'),
+                ),
+            ],
+            onChanged: (next) {
+              if (next != null) onChanged(next);
+            },
+          ),
         ],
-        onChanged: (next) {
-          if (next != null) onChanged(next);
-        },
-      ),
-    ],
-  );
+      );
 
   Widget _buildJournalSection(GameState game) {
     final growJournal = _readGrowJournal(game);
     final samples = growJournal?.samples ?? const <JournalSample>[];
-    final actions = game.journal
-        .where((entry) => entry is Map && entry['actionType'] is String)
-        .cast<Map>()
-        .toList()
-      ..sort((left, right) {
-        final leftTime = DateTime.tryParse(left['atUtc'] as String? ?? '');
-        final rightTime = DateTime.tryParse(right['atUtc'] as String? ?? '');
-        return (rightTime ?? DateTime.fromMillisecondsSinceEpoch(0))
-            .compareTo(leftTime ?? DateTime.fromMillisecondsSinceEpoch(0));
-      });
+    final actions =
+        game.journal
+            .where((entry) => entry is Map && entry['actionType'] is String)
+            .cast<Map>()
+            .toList()
+          ..sort((left, right) {
+            final leftTime = DateTime.tryParse(left['atUtc'] as String? ?? '');
+            final rightTime = DateTime.tryParse(
+              right['atUtc'] as String? ?? '',
+            );
+            return (rightTime ?? DateTime.fromMillisecondsSinceEpoch(0))
+                .compareTo(leftTime ?? DateTime.fromMillisecondsSinceEpoch(0));
+          });
 
     return Card(
       color: const Color(0xFF1D302A),
@@ -519,7 +735,11 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(_t(context, 'Grow-Tagebuch', 'Grow journal'), style: Theme.of(context).textTheme.titleMedium?.copyWith(color: Colors.white, fontWeight: FontWeight.w700)),
+            Text(
+              _t(context, 'Grow-Tagebuch', 'Grow journal'),
+              style: Theme.of(context).textTheme.titleMedium
+                  ?.copyWith(color: Colors.white, fontWeight: FontWeight.w700),
+            ),
             const SizedBox(height: 8),
             if (samples.length >= 2)
               SizedBox(
@@ -528,28 +748,58 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                 child: CustomPaint(painter: _JournalChartPainter(samples)),
               )
             else
-              _emptyState(_t(context, 'Verlaufsdaten erscheinen mit dem Simulationsfortschritt.', 'History appears as the simulation advances.')),
+              _emptyState(
+                _t(
+                  context,
+                  'Verlaufsdaten erscheinen mit dem Simulationsfortschritt.',
+                  'History appears as the simulation advances.',
+                ),
+              ),
             if (samples.length >= 2)
               Wrap(
                 spacing: 14,
                 runSpacing: 6,
                 children: [
-                  _legend(const Color(0xFF8DC9A0), _t(context, 'Feuchte', 'Moisture')),
-                  _legend(const Color(0xFFFFD98A), _t(context, 'Temperatur', 'Temperature')),
-                  _legend(const Color(0xFF86B7E8), _t(context, 'Luftfeuchte', 'Humidity')),
-                  _legend(const Color(0xFFE7A16B), _t(context, 'Stress', 'Stress')),
+                  _legend(
+                    const Color(0xFF8DC9A0),
+                    _t(context, 'Feuchte', 'Moisture'),
+                  ),
+                  _legend(
+                    const Color(0xFFFFD98A),
+                    _t(context, 'Temperatur', 'Temperature'),
+                  ),
+                  _legend(
+                    const Color(0xFF86B7E8),
+                    _t(context, 'Luftfeuchte', 'Humidity'),
+                  ),
+                  _legend(
+                    const Color(0xFFE7A16B),
+                    _t(context, 'Stress', 'Stress'),
+                  ),
                 ],
               ),
             if (actions.isNotEmpty) ...[
               const SizedBox(height: 12),
-              Text(_t(context, 'Letzte Aktionen', 'Recent actions'), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700)),
+              Text(
+                _t(context, 'Letzte Aktionen', 'Recent actions'),
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
               for (final action in actions.take(5))
                 ListTile(
                   dense: true,
                   contentPadding: EdgeInsets.zero,
                   leading: const Icon(Icons.history, color: Color(0xFFB5D9C2)),
-                  title: Text(_actionTypeLabel(action['actionType'] as String), style: const TextStyle(color: Colors.white)),
-                  subtitle: Text(action['atUtc'] as String? ?? '', style: const TextStyle(color: Colors.white60)),
+                  title: Text(
+                    _actionTypeLabel(action['actionType'] as String),
+                    style: const TextStyle(color: Colors.white),
+                  ),
+                  subtitle: Text(
+                    action['atUtc'] as String? ?? '',
+                    style: const TextStyle(color: Colors.white60),
+                  ),
                 ),
             ],
           ],
@@ -601,7 +851,11 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
       realNowUtc: now,
       utcOffset: DateTime.now().timeZoneOffset,
     );
-    final actionId = 'grow-room-' + now.microsecondsSinceEpoch.toString() + '-' + _actionSequence.toString();
+    final actionId =
+        'grow-room-' +
+        now.microsecondsSinceEpoch.toString() +
+        '-' +
+        _actionSequence.toString();
     _actionSequence++;
     final result = action(actionContext, actionId);
 
@@ -620,23 +874,79 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
 
   String _actionResultMessage(ActionResult result) {
     if (result.status == ActionStatus.duplicate) {
-      return _t(context, 'Diese Aktion wurde bereits ausgeführt.', 'This action was already applied.');
+      return _t(
+        context,
+        'Diese Aktion wurde bereits ausgeführt.',
+        'This action was already applied.',
+      );
     }
     return switch (result.failure) {
       null => _t(context, 'Aktion gespeichert.', 'Action saved.'),
-      ActionFailure.playerAtWork => _t(context, 'Während der Arbeitsschicht nicht möglich.', 'Unavailable during your work shift.'),
-      ActionFailure.jobScheduleUnavailable => _t(context, 'Der Schichtplan ist nicht verfügbar; die Aktion wurde gesperrt.', 'The shift schedule is unavailable; the action was blocked.'),
-      ActionFailure.categoryLocked => _t(context, 'Schließe zuerst den zugehörigen Kursteil ab.', 'Complete the related course part first.'),
-      ActionFailure.equipmentMissing => _t(context, 'Das benötigte Gerät ist nicht installiert.', 'The required equipment is not installed.'),
-      ActionFailure.invalidAmount => _t(context, 'Der eingegebene Wert ist ungültig.', 'The supplied value is invalid.'),
-      ActionFailure.plantNotFound => _t(context, 'Pflanze nicht gefunden.', 'Plant not found.'),
-      ActionFailure.plantNotReady => _t(context, 'Die Pflanze ist noch nicht erntereif.', 'The plant is not ready to harvest.'),
-      ActionFailure.plantNotDead => _t(context, 'Die Pflanze ist nicht abgestorben.', 'The plant is not dead.'),
-      ActionFailure.plantLimitReached => _t(context, 'Es sind bereits drei lebende Pflanzen vorhanden.', 'Three living plants already exist.'),
-      ActionFailure.slotUnavailable => _t(context, 'Dieser Pflanzplatz ist nicht verfügbar.', 'This grow slot is unavailable.'),
-      ActionFailure.strainNotApproved => _t(context, 'Diese Sorte ist nicht freigegeben.', 'This strain is not approved.'),
-      ActionFailure.itemUnavailable => _t(context, 'Der benötigte Artikel ist nicht im Inventar.', 'The required item is not in inventory.'),
-      ActionFailure.invalidActionId => _t(context, 'Die Aktion konnte nicht zugeordnet werden.', 'The action could not be identified.'),
+      ActionFailure.playerAtWork => _t(
+        context,
+        'Während der Arbeitsschicht nicht möglich.',
+        'Unavailable during your work shift.',
+      ),
+      ActionFailure.jobScheduleUnavailable => _t(
+        context,
+        'Der Schichtplan ist nicht verfügbar; die Aktion wurde gesperrt.',
+        'The shift schedule is unavailable; the action was blocked.',
+      ),
+      ActionFailure.categoryLocked => _t(
+        context,
+        'Schließe zuerst den zugehörigen Kursteil ab.',
+        'Complete the related course part first.',
+      ),
+      ActionFailure.equipmentMissing => _t(
+        context,
+        'Das benötigte Gerät ist nicht installiert.',
+        'The required equipment is not installed.',
+      ),
+      ActionFailure.invalidAmount => _t(
+        context,
+        'Der eingegebene Wert ist ungültig.',
+        'The supplied value is invalid.',
+      ),
+      ActionFailure.plantNotFound => _t(
+        context,
+        'Pflanze nicht gefunden.',
+        'Plant not found.',
+      ),
+      ActionFailure.plantNotReady => _t(
+        context,
+        'Die Pflanze ist noch nicht erntereif.',
+        'The plant is not ready to harvest.',
+      ),
+      ActionFailure.plantNotDead => _t(
+        context,
+        'Die Pflanze ist nicht abgestorben.',
+        'The plant is not dead.',
+      ),
+      ActionFailure.plantLimitReached => _t(
+        context,
+        'Es sind bereits drei lebende Pflanzen vorhanden.',
+        'Three living plants already exist.',
+      ),
+      ActionFailure.slotUnavailable => _t(
+        context,
+        'Dieser Pflanzplatz ist nicht verfügbar.',
+        'This grow slot is unavailable.',
+      ),
+      ActionFailure.strainNotApproved => _t(
+        context,
+        'Diese Sorte ist nicht freigegeben.',
+        'This strain is not approved.',
+      ),
+      ActionFailure.itemUnavailable => _t(
+        context,
+        'Der benötigte Artikel ist nicht im Inventar.',
+        'The required item is not in inventory.',
+      ),
+      ActionFailure.invalidActionId => _t(
+        context,
+        'Die Aktion konnte nicht zugeordnet werden.',
+        'The action could not be identified.',
+      ),
     };
   }
 
@@ -644,9 +954,18 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
     final tent = _readMap(game?.room.additionalFields['tentClimate']);
     final environment = game?.room.environment;
     return TentClimate(
-      temperatureCelsius: _readNumber(tent?['temperatureCelsius'], environment?.temperatureCelsius ?? 20),
-      relativeHumidityPercent: _readNumber(tent?['relativeHumidityPercent'], environment?.relativeHumidityPercent ?? 50),
-      airExchangeEffectiveness: _readNumber(tent?['airExchangeEffectiveness'], 0).clamp(0, 1),
+      temperatureCelsius: _readNumber(
+        tent?['temperatureCelsius'],
+        environment?.temperatureCelsius ?? 20,
+      ),
+      relativeHumidityPercent: _readNumber(
+        tent?['relativeHumidityPercent'],
+        environment?.relativeHumidityPercent ?? 50,
+      ),
+      airExchangeEffectiveness: _readNumber(
+        tent?['airExchangeEffectiveness'],
+        0,
+      ).clamp(0, 1),
     );
   }
 
@@ -671,22 +990,44 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
   String _plantAge(int seconds) {
     final hours = seconds ~/ 3600;
     final days = hours ~/ 24;
-    return days > 0 ? _t(context, 'Tag ' + days.toString(), 'Day ' + days.toString()) : _t(context, hours.toString() + ' Std.', hours.toString() + ' hr');
+    return days > 0
+        ? _t(context, 'Tag ' + days.toString(), 'Day ' + days.toString())
+        : _t(context, hours.toString() + ' Std.', hours.toString() + ' hr');
   }
 
   String _symptomLabel(PlantSymptom symptom) => switch (symptom) {
     PlantSymptom.droopy => _t(context, 'Hängende Blätter', 'Drooping leaves'),
-    PlantSymptom.crispyTips => _t(context, 'Trockene Blattspitzen', 'Crispy leaf tips'),
-    PlantSymptom.yellowLowerLeaves => _t(context, 'Gelbe untere Blätter', 'Yellow lower leaves'),
-    PlantSymptom.curledUp => _t(context, 'Nach oben eingerollte Blätter', 'Upward leaf curl'),
+    PlantSymptom.crispyTips => _t(
+      context,
+      'Trockene Blattspitzen',
+      'Crispy leaf tips',
+    ),
+    PlantSymptom.yellowLowerLeaves => _t(
+      context,
+      'Gelbe untere Blätter',
+      'Yellow lower leaves',
+    ),
+    PlantSymptom.curledUp => _t(
+      context,
+      'Nach oben eingerollte Blätter',
+      'Upward leaf curl',
+    ),
     PlantSymptom.whiteFuzz => _t(context, 'Weißer Flaum', 'White fuzzy growth'),
   };
 
   String _actionTypeLabel(String type) => switch (type) {
     'water' => _t(context, 'Gießen', 'Watering'),
     'feed' => _t(context, 'Düngen', 'Feeding'),
-    'setLightSchedule' => _t(context, 'Licht-Zeitplan geändert', 'Light schedule changed'),
-    'setLampHeight' => _t(context, 'Lampenabstand geändert', 'Lamp distance changed'),
+    'setLightSchedule' => _t(
+      context,
+      'Licht-Zeitplan geändert',
+      'Light schedule changed',
+    ),
+    'setLampHeight' => _t(
+      context,
+      'Lampenabstand geändert',
+      'Lamp distance changed',
+    ),
     'setFan' => _t(context, 'Lüfter eingestellt', 'Fan adjusted'),
     _ => type,
   };
@@ -694,7 +1035,6 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
 
 String _t(BuildContext context, String de, String en) =>
     Localizations.localeOf(context).languageCode == 'de' ? de : en;
-
 
 class _JournalChartPainter extends CustomPainter {
   _JournalChartPainter(this.samples);
@@ -749,7 +1089,12 @@ class _JournalChartPainter extends CustomPainter {
     );
   }
 
-  void _drawSeries(Canvas canvas, Rect chart, List<double> values, Color color) {
+  void _drawSeries(
+    Canvas canvas,
+    Rect chart,
+    List<double> values,
+    Color color,
+  ) {
     if (values.length < 2) return;
     final path = Path();
     for (var index = 0; index < values.length; index++) {
@@ -775,3 +1120,4 @@ class _JournalChartPainter extends CustomPainter {
   bool shouldRepaint(covariant _JournalChartPainter oldDelegate) =>
       oldDelegate.samples != samples;
 }
+Formatted 1 file (1 changed) in 0.05 seconds.

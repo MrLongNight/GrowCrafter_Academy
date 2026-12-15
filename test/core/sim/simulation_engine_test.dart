@@ -74,9 +74,7 @@ void main() {
     );
     final rawJournal = result.state.journal.single! as Map;
     expect(rawJournal['recordType'], 'growJournal');
-    final journal = GrowJournal.fromJson(
-      Map<String, Object?>.from(rawJournal),
-    );
+    final journal = GrowJournal.fromJson(Map<String, Object?>.from(rawJournal));
 
     expect(journal.samples, hasLength(2));
     expect(
@@ -123,3 +121,4 @@ void main() {
     );
   });
 }
+Formatted 1 file (1 changed) in 0.01 seconds.

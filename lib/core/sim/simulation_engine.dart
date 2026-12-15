@@ -209,7 +209,6 @@ final class SimulationEngine {
     );
   }
 
-
   List<Object?> _appendJournalSample(
     List<Object?> existingJournal, {
     required List<PlantState> plants,
@@ -238,7 +237,8 @@ final class SimulationEngine {
         ? null
         : growJournal.samples.last;
     if (lastSample != null &&
-        timeSeconds - lastSample.timeSeconds < const Duration(hours: 12).inSeconds) {
+        timeSeconds - lastSample.timeSeconds <
+            const Duration(hours: 12).inSeconds) {
       return journal;
     }
 
@@ -293,3 +293,4 @@ final class SimulationEngine {
   double _number(Object? value, double fallback) =>
       value is num && value.toDouble().isFinite ? value.toDouble() : fallback;
 }
+Formatted 1 file (1 changed) in 0.01 seconds.

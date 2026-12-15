@@ -367,10 +367,19 @@ void main() {
     expect(scheduled.succeeded, isTrue);
     expect(lamp.succeeded, isTrue);
     expect(fan.succeeded, isTrue);
-    expect(fan.state.room.equipment.items['led_lamp']?.attributes[
-      'distanceCentimeters'
-    ], 45);
-    expect(fan.state.room.equipment.items['exhaust_fan']?.attributes['speed'], 0.6);
+    expect(
+      fan
+          .state
+          .room
+          .equipment
+          .items['led_lamp']
+          ?.attributes['distanceCentimeters'],
+      45,
+    );
+    expect(
+      fan.state.room.equipment.items['exhaust_fan']?.attributes['speed'],
+      0.6,
+    );
   });
 
   test('harvest and dead-plant removal update state only when allowed', () {
@@ -404,3 +413,4 @@ void main() {
     expect(removal.state.plants, isEmpty);
   });
 }
+Formatted 1 file (1 changed) in 0.01 seconds.
