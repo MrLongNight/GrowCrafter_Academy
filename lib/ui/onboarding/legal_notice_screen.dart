@@ -32,8 +32,8 @@ class _LegalNoticeScreenState extends State<LegalNoticeScreen> {
               child: SingleChildScrollView(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
                   Icon(
                     Icons.gavel_outlined,
                     size: 48,
