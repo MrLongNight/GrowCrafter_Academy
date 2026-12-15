@@ -183,6 +183,7 @@ def sync_scene(folder_id: str, root: Path, scene_id: str) -> dict[str, Any]:
                     mapped_sources_by_basename[basename_key] = source_basename
     assignments: list[tuple[str, PurePosixPath, Path]] = []
     used: set[str] = set()
+    unmapped_assets: list[dict[str, object]] = []
     for asset in assets:
         if not isinstance(asset, dict):
             raise ValueError("Manifest assets must all be JSON objects")
@@ -233,14 +234,14 @@ def sync_scene(folder_id: str, root: Path, scene_id: str) -> dict[str, Any]:
                 if relative.stem.casefold() == target.stem.casefold()
                 or (source and relative.stem.casefold() == PurePosixPath(source).stem.casefold())
             ]
-            raise ValueError(
-                f"Cannot map Drive image to manifest asset {asset.get('id', target.name)}: "
-                f"target={target.as_posix()!r}, declared_source={source!r}, "
-                f"matching_repository_mappings={mapping_candidates}, "
-                f"matching_drive_candidates={drive_candidates[:20]}, "
-                f"drive_image_sample={[relative.name for _, relative in remote_images[:12]]}. "
-                "Correct the manifest source_filename or transfer_mapping.json; "
-                "no image was downloaded.")
+            unmapped_assets.append({
+                "asset_id": asset.get("id", target.name),
+                "target": target.as_posix(),
+                "declared_source": source,
+                "matching_repository_mappings": mapping_candidates,
+                "matching_drive_candidates": drive_candidates[:20],
+            })
+            continue
         file_id, relative = match
         if file_id in used:
             raise ValueError(f"Drive image {relative} is mapped more than once")
@@ -252,8 +253,14 @@ def sync_scene(folder_id: str, root: Path, scene_id: str) -> dict[str, Any]:
             raise ValueError(f"Image target escapes scene directory: {destination}")
         assignments.append((file_id, relative, destination))
 
-    if len(used) != len(remote_images):
-        unused = [relative.as_posix() for file_id, relative in remote_images if file_id not in used]
+    unused = [relative.as_posix() for file_id, relative in remote_images if file_id not in used]
+    if unmapped_assets:
+        raise ValueError(
+            f"Cannot map Drive image to manifest asset(s) for {scene_id}: "
+            f"unmapped_manifest_assets={json.dumps(unmapped_assets, ensure_ascii=False)}; "
+            f"unassigned_drive_images={unused}; "
+            "correct source_filename/transfer_mapping.json; no image was downloaded.")
+    if unused:
         raise ValueError(f"Unmapped Drive image(s) for {scene_id}: {unused}; no images downloaded")
 
     downloaded = 0
