@@ -286,6 +286,60 @@ void main() {
     },
   );
 
+  test('planting rejects invalid size, unavailable seed and occupied slot', () {
+    final available = createState(
+      categories: ['genetics'],
+      equipmentTypes: ['pot'],
+      inventory: [
+        {'itemId': 'seed-available', 'quantity': 1},
+      ],
+    );
+
+    final invalidSize = PlayerActions.plantSeed(
+      state: available,
+      context: home,
+      actionId: 'plant-invalid-size',
+      slot: 0,
+      seedId: 'seed-available',
+      strain: strain,
+      potSizeLiters: 0,
+      substrate: SubstrateType.light,
+    );
+    expect(invalidSize.failure, ActionFailure.invalidAmount);
+
+    final missingSeed = PlayerActions.plantSeed(
+      state: available,
+      context: home,
+      actionId: 'plant-missing-seed',
+      slot: 0,
+      seedId: 'seed-missing',
+      strain: strain,
+      potSizeLiters: 10,
+      substrate: SubstrateType.light,
+    );
+    expect(missingSeed.failure, ActionFailure.itemUnavailable);
+
+    final occupiedState = createState(
+      categories: ['genetics'],
+      equipmentTypes: ['pot'],
+      plants: [plant(slot: 1)],
+      inventory: [
+        {'itemId': 'seed-occupied', 'quantity': 1},
+      ],
+    );
+    final occupiedSlot = PlayerActions.plantSeed(
+      state: occupiedState,
+      context: home,
+      actionId: 'plant-occupied-slot',
+      slot: 1,
+      seedId: 'seed-occupied',
+      strain: strain,
+      potSizeLiters: 10,
+      substrate: SubstrateType.light,
+    );
+    expect(occupiedSlot.failure, ActionFailure.slotUnavailable);
+  });
+
   test('equipment actions update the timer, lamp and fan immutably', () {
     final state = createState(
       categories: ['lighting', 'climate'],
