@@ -1,4 +1,4 @@
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_localizations/flutter_localizations.dart' as flutter_localizations;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/ui/onboarding/age_gate_screen.dart';
 import 'package:flutter/material.dart';
@@ -12,7 +12,7 @@ void main() {
       MaterialApp(
         locale: const Locale('de'),
         supportedLocales: const [Locale('de'), Locale('en')],
-        localizationsDelegates: GlobalMaterialLocalizations.delegates,
+        localizationsDelegates: flutter_localizations.GlobalMaterialLocalizations.delegates,
         home: AgeGateScreen(onConfirm: () => confirmed = true),
       ),
     );
