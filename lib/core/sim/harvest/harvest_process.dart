@@ -86,7 +86,8 @@ final class HarvestProcess {
     );
     final drying = DryingBatch.fromJson(rawDrying);
     if ((stage == HarvestProcessStage.curing ||
-            stage == HarvestProcessStage.stored) &&
+            stage == HarvestProcessStage.stored ||
+            stage == HarvestProcessStage.completed) &&
         rawCuring == null) {
       throw const FormatException('Curing state is required for this stage.');
     }
@@ -194,6 +195,14 @@ final class HarvestProcess {
       throw StateError('Only a harvest in curing can be ventilated.');
     }
     return _copyWith(curing: curing!.burpJar());
+  }
+
+  /// Finalizes a stored harvest after the full grow's storage check passes.
+  HarvestProcess complete() {
+    if (stage != HarvestProcessStage.stored) {
+      throw StateError('Only a stored harvest can be finalized.');
+    }
+    return _copyWith(stage: HarvestProcessStage.completed);
   }
 
   /// Completes curing and makes this harvest available in storage.

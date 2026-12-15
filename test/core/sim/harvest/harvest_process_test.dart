@@ -43,9 +43,11 @@ void main() {
         roomHumidityPercent: 60,
       );
       final stored = advanced.finishCuring();
+      final completed = stored.complete();
 
       expect(stored.stage, HarvestProcessStage.stored);
-      expect(stored.curing!.elapsedSeconds, const Duration(days: 14).inSeconds);
+      expect(completed.stage, HarvestProcessStage.completed);
+      expect(completed.curing!.elapsedSeconds, const Duration(days: 14).inSeconds);
     });
 
     test('mold exposure marks a batch spoiled and prevents curing', () {
@@ -63,6 +65,7 @@ void main() {
     test('rejects invalid lifecycle transitions', () {
       expect(() => process().startCuring(), throwsStateError);
       expect(() => process().finishCuring(), throwsStateError);
+      expect(() => process().complete(), throwsStateError);
       expect(
         () => process().advanceCuring(
           elapsed: const Duration(days: 1),
