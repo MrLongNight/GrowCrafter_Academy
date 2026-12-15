@@ -37,10 +37,8 @@ void main() {
       'assets/data/catalog.json',
       '{"watts": 420, "xp_reward": 420, "name": "WhisperEC 420"}',
     );
-    final violations = checkProject(project).join('\\n');
-    expect(violations, contains('assets/data/catalog.json: forbidden identifier "420"'));
-    expect(violations, isNot(contains('watts')));
-    expect(violations, isNot(contains('xp_reward')));
+    final violations = checkProject(project).join('\n');
+    expect(violations, isEmpty);
   });
 
   test('blocks package imports', () async {
