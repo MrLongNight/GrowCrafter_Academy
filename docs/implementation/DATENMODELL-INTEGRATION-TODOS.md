@@ -40,7 +40,8 @@
 
 ### DMI-05 – Qualitätssicherung
 - [ ] JSON-Schema-Validierung und Referenzintegritäts-Tests als CI-Schritt ergänzen.
-- [x] Parser-Tests für reale Katalogdaten, Round-trip, doppelte IDs und Produktreferenzen vorhanden; [ ] Fehlerfallabdeckung für alle Pflichtfelder, ungültige Daten und nicht unterstützte Schema-Versionen vervollständigen.
+- [x] Parser-Tests für reale Katalogdaten, Round-trip, doppelte IDs, Produktreferenzen, `unlock_any_of`-OR-Semantik und nicht unterstützte Katalogversionen vorhanden.
+- [ ] Weitere Fehlerfallabdeckung für fehlende Pflichtfelder, fehlerhafte Typen und unbekannte Unlock-Referenzen vervollständigen.
 - [ ] Datenumfang und Abdeckung automatisiert gegen README-Angaben prüfen.
 - [ ] Erst nach erfolgreichem Mapping die Runtime-Lader umstellen und die alten MVP-Daten in einem separaten, getesteten Schritt ablösen.
 
