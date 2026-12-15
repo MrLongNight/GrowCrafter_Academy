@@ -650,6 +650,23 @@ def sync_transfer(folder_id: str = FOLDER_ID, root: str | Path = "game_assets",
                 }:
                     skipped += 1
                     continue
+                digest = _sha(source)
+                archive_root = root / "_transfer_logs"
+                existing_archive = next(
+                    (
+                        candidate
+                        for candidate in archive_root.glob(f"*/{source.name}")
+                        if candidate.is_file() and _sha(candidate) == digest
+                    ),
+                    None,
+                )
+                if existing_archive is not None:
+                    skipped += 1
+                    print(
+                        "Transfer log unchanged; existing archive retained: "
+                        f"{existing_archive.relative_to(root).as_posix()}"
+                    )
+                    continue
                 target = transfer_target_path(source.name, root, batch_name=batch, timestamp=stamp)
             elif (mapped_target := resolve_transfer_target(manifest_map, source)) is not None:
                 target = transfer_target_path(mapped_target, root, batch_name=batch, timestamp=stamp)
