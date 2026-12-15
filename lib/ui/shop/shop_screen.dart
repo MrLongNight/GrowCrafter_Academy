@@ -611,9 +611,8 @@ class _ShopItemCard extends StatelessWidget {
                 const SizedBox(width: 4),
                 Expanded(
                   child: Text(
-                    AppLocalizations.of(context)!.academy_shell_coins(
-                      item.basePrice,
-                    ),
+                    AppLocalizations.of(context)!
+                        .academy_shell_coins(item.basePrice),
                     style: Theme.of(context).textTheme.titleSmall,
                   ),
                 ),
