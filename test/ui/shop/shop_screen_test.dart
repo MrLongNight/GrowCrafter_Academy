@@ -95,7 +95,7 @@ void main() {
     await tester.tap(find.byKey(const Key('shop-confirm-purchase')));
     await tester.pump(const Duration(milliseconds: 500));
 
-    tester.widget<TabBar>(find.byType(TabBar)).controller!.animateTo(1);
+    await tester.tap(find.text('Inventar'));
     await tester.pump(const Duration(milliseconds: 500));
     expect(find.byKey(const Key('shop-equip-grow_tent')), findsOneWidget);
 
