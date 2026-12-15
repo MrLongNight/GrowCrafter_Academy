@@ -112,16 +112,16 @@ final class ProductCatalog {
     return null;
   }
 
-  /// Validates every product's OR-unlock references against known skill units.
-  List<String> validateUnlockReferences(Set<String> knownUnitIds) {
+  /// Validates every product's OR-unlock references against known Academy unlock IDs.
+  List<String> validateUnlockReferences(Set<String> knownUnlockIds) {
     final errors = <String>[];
     for (final product in products) {
       final unknown = product.unlockAnyOf.where(
-        (unitId) => !knownUnitIds.contains(unitId),
+        (unitId) => !knownUnlockIds.contains(unitId),
       );
       if (unknown.isNotEmpty) {
         errors.add(
-          'Product ${product.id} references unknown unlock units: '
+          'Product ${product.id} references unknown unlock IDs: '
           '${unknown.join(', ')}.',
         );
       }
