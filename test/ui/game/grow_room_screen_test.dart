@@ -228,10 +228,8 @@ void main() {
   testWidgets('health and stress use accessible labels at 1.3x scale', (
     tester,
   ) async {
-    tester.binding.platformDispatcher.textScalerTestValue = TextScaler.linear(
-      1.3,
-    );
-    addTearDown(tester.binding.platformDispatcher.clearTextScalerTestValue);
+    tester.binding.platformDispatcher.textScaleFactorTestValue = 1.3;
+    addTearDown(tester.binding.platformDispatcher.clearTextScaleFactorTestValue);
     tester.view.physicalSize = const Size(1920, 1080);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
