@@ -1,4 +1,3 @@
-import 'package:flutter_localizations/flutter_localizations.dart' as flutter_localizations;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/core/events/game_event.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
@@ -21,7 +20,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         localizationsDelegates: [
-          ...flutter_localizations.GlobalMaterialLocalizations.delegates,
+          ...GlobalMaterialLocalizations.delegates,
           ...AppLocalizations.localizationsDelegates,
         ],
         supportedLocales: AppLocalizations.supportedLocales,
