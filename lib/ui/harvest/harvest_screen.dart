@@ -329,6 +329,7 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
                 ),
                 for (final harvest in harvests) ...[
                   const SizedBox(height: 12),
+                  // l10n-ignore: plant name and weight are dynamic game data.
                   Text(
                     '${harvest.strainId} · '
                     '${(selections[harvest.id] ?? 0).toStringAsFixed(1)} g',
@@ -938,6 +939,7 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
                 ),
                 SizedBox(
                   width: 52,
+                  // l10n-ignore: percentage is a numeric measurement, not UI copy.
                   child: Text(
                     '${(component.value * 100).round()} %',
                     textAlign: TextAlign.end,
@@ -950,6 +952,7 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
           const SizedBox(height: 8),
           Text(localizations.harvest_screen_recommendations),
           for (final item in report.recommendations)
+            // l10n-ignore: bullet marker prefixes a localized recommendation label.
             Text('• ${_recommendationLabel(item.contentId, localizations)}'),
         ],
       ],
