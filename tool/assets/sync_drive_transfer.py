@@ -596,6 +596,41 @@ def _download(folder_id: str, dest: Path, scene_id: str | None = None) -> int:
     raise RuntimeError("Drive download failed; nothing was imported. " + " | ".join(errors))
 
 
+def validate_scene_document_pair(manifest_path: Path, summary_path: Path, scene_id: str) -> int:
+    """Fail closed unless the JSON asset inventory and Markdown guide describe the same set."""
+    try:
+        data = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        raise ValueError(f"Cannot read {scene_id} manifest: {exc}") from exc
+    if not isinstance(data, dict) or data.get("scene") != scene_id:
+        raise ValueError(f"{scene_id} manifest has missing or mismatched scene identifier")
+    assets = data.get("assets")
+    if not isinstance(assets, list) or not assets:
+        raise ValueError(f"{scene_id} manifest must contain a non-empty assets array")
+    ids, paths = set(), set()
+    for index, asset in enumerate(assets, 1):
+        if not isinstance(asset, dict): raise ValueError(f"{scene_id} manifest asset {index} must be an object")
+        asset_id, target = asset.get("id"), asset.get("repo_path") or asset.get("repo_target_path")
+        if not isinstance(asset_id, str) or not asset_id or not isinstance(target, str):
+            raise ValueError(f"{scene_id} manifest asset {index} lacks id/repo_path")
+        if asset_id in ids or target in paths: raise ValueError(f"{scene_id} manifest has duplicate id/target: {asset_id}")
+        if not target.replace("\\", "/").startswith(f"game_assets/scenes/{scene_id}/"):
+            raise ValueError(f"{scene_id} manifest target escapes its scene: {target}")
+        ids.add(asset_id); paths.add(target)
+    try: guide = Path(summary_path).read_text(encoding="utf-8")
+    except (OSError, UnicodeError) as exc: raise ValueError(f"Cannot read {scene_id} guide: {exc}") from exc
+    guide_names = set()
+    for line in guide.splitlines():
+        if "|" not in line: continue
+        for cell in line.split("|"):
+            value = cell.strip().strip("`").strip()
+            if value.lower().endswith(("_new.png", "_new.jpg", "_new.jpeg", "_new.webp")): guide_names.add(Path(value).name)
+    manifest_names = {Path(path).name for path in paths}
+    missing, extra = sorted(manifest_names - guide_names), sorted(guide_names - manifest_names)
+    if missing or extra:
+        raise ValueError(f"{scene_id} inventory mismatch: JSON={len(manifest_names)}, Markdown={len(guide_names)}, missing={missing}, extra={extra}")
+    return len(assets)
+
 def sync_transfer(folder_id: str = FOLDER_ID, root: str | Path = "game_assets",
                   workdir: str | Path = "build/drive-transfer", timestamp: str | None = None,
                   qa_dir: str | Path = "build/asset-qa", scene_id: str | None = None) -> dict[str, Any]:
@@ -618,13 +653,12 @@ def sync_transfer(folder_id: str = FOLDER_ID, root: str | Path = "game_assets",
             "Drive sync downloaded no files; refusing to import partial or stale transfer contents."
         )
     if scene_id is not None:
-        for required in (f"{scene_id}_manifest.json", f"{scene_id}_summary.md"):
-            found = [path for path in work.rglob(required) if path.is_file()]
-            if len(found) != 1:
-                raise RuntimeError(
-                    f"Drive transfer for {scene_id} is incomplete: expected exactly one {required}, "
-                    f"found {len(found)} (downloaded {downloaded} files); refusing to import."
-                )
+        manifests = [p for p in work.rglob("*.json") if p.is_file() and p.name.lower().startswith(scene_id.lower()) and "manifest" in p.name.lower()]
+        guides = [p for p in work.rglob("*.md") if p.is_file() and p.name.lower().startswith(scene_id.lower()) and ("summary" in p.name.lower() or "guide" in p.name.lower())]
+        if len(manifests) != 1 or len(guides) != 1:
+            raise RuntimeError(f"Drive transfer for {scene_id} has ambiguous/missing docs: manifests={[p.name for p in manifests]}, guides={[p.name for p in guides]}; refusing import.")
+        inventory_count = validate_scene_document_pair(manifests[0], guides[0], scene_id)
+        print(f"Validated {scene_id} inventory: {inventory_count} assets in JSON and Markdown.")
     stamp = timestamp or dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     manifest_map, batch = _manifest(work, root / "transfer_mapping.json", scene_id)
     copied = skipped = unmapped = 0
