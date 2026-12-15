@@ -46,7 +46,7 @@ def _source_name(asset: dict[str, Any]) -> str | None:
     for key in ("source_filename", "drive_filename", "source_file", "file_name", "filename"):
         value = asset.get(key)
         if isinstance(value, str) and value.strip():
-            return PurePosixPath(value.replace("\\\\", "/")).name
+            return PurePosixPath(value.replace("\\", "/")).name
     return None
 
 
@@ -187,7 +187,7 @@ def main() -> int:
         report = sync_scene(args.folder_id, Path(args.root), args.scene_id)
         output = Path(args.report)
         output.parent.mkdir(parents=True, exist_ok=True)
-        output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+        output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         return 0
     except Exception as exc:
         print(f"::error::Direct scene sync failed: {type(exc).__name__}: {exc}")
