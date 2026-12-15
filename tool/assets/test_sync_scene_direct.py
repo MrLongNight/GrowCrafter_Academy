@@ -117,6 +117,41 @@ class DirectSceneSyncTests(unittest.TestCase):
                 b"cleanplate",
             )
 
+
+    def test_drive_filename_logical_path_does_not_override_repository_source_mapping(self):
+        scene = "S01_growshop"
+        manifest_name = f"{scene}_manifest.json"
+        summary_name = f"{scene}_summary.md"
+        target = f"game_assets/scenes/{scene}/l1_base/cleanplate__full__raw_NEW.jpg"
+        manifest = {"scene_id": scene, "assets": [{
+            "id": "cleanplate",
+            "drive_filename": "scenes--S01_growshop--l1_base--cleanplate__full__raw_NEW.jpg",
+            "repo_path": target,
+        }]}
+        summary = f"# Scene\\n\\n| Target |\\n|---|\\n| {Path(target).name} |\\n".encode()
+        files = [
+            ("manifest-id", PurePosixPath(scene) / manifest_name),
+            ("summary-id", PurePosixPath(scene) / summary_name),
+            ("image-id", PurePosixPath(scene) / "1797155277034.jpg"),
+        ]
+        payloads = {"manifest-id": json.dumps(manifest).encode(), "summary-id": summary, "image-id": b"cleanplate"}
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp) / "game_assets"
+            root.mkdir()
+            (root / "transfer_mapping.json").write_text(json.dumps({"items": [{
+                "source_filename": "1797155277034.jpg", "repo_target_path": target
+            }]}), encoding="utf-8")
+            with (
+                patch.object(sync_scene_direct, "_credentials", return_value=("token", None)),
+                patch.object(sync_scene_direct, "_iter_drive_files", return_value=iter(files)),
+                patch.object(sync_scene_direct, "_download", side_effect=lambda _s, file_id, _t, _k: payloads[file_id]),
+            ):
+                sync_scene_direct.sync_scene("folder", root, scene)
+            self.assertEqual(
+                (root / "scenes" / scene / "l1_base/cleanplate__full__raw_NEW.jpg").read_bytes(),
+                b"cleanplate",
+            )
+
     def test_count_mismatch_fails_before_image_download(self):
         scene = "S01_growshop"
         manifest_name = f"{scene}_manifest.json"
