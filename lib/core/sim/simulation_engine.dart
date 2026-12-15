@@ -2,6 +2,8 @@
 // ignore_for_file: sort_constructors_first
 
 import 'package:growcrafter_academy/core/events/game_event.dart';
+import 'package:growcrafter_academy/core/journal/grow_journal.dart';
+import 'package:growcrafter_academy/core/journal/journal_sample.dart';
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/sim/climate/climate_equipment.dart';
 import 'package:growcrafter_academy/core/sim/climate/room_climate.dart';
@@ -142,7 +144,14 @@ final class SimulationEngine {
         },
       },
     );
-    return state.copyWith(plants: plants, room: room);
+    final journal = _appendJournalSample(
+      state.journal,
+      plants: plants,
+      timeSeconds: simNow.millisecondsSinceEpoch ~/ 1000,
+      temperatureCelsius: measurement.temperatureCelsius,
+      humidityPercent: measurement.relativeHumidityPercent,
+    );
+    return state.copyWith(plants: plants, room: room, journal: journal);
   }
 
   ClimateEquipmentSetup _equipmentFor(GameState state) {
@@ -197,6 +206,68 @@ final class SimulationEngine {
       sensor: basic.sensor,
       timer: LightTimer(onHour: onHour, offHour: offHour),
     );
+  }
+
+
+  List<Object?> _appendJournalSample(
+    List<Object?> existingJournal, {
+    required List<PlantState> plants,
+    required int timeSeconds,
+    required double temperatureCelsius,
+    required double humidityPercent,
+  }) {
+    final journal = List<Object?>.from(existingJournal);
+    final index = journal.indexWhere(
+      (entry) => entry is Map && entry['recordType'] == 'growJournal',
+    );
+    GrowJournal growJournal;
+    if (index >= 0) {
+      try {
+        growJournal = GrowJournal.fromJson(
+          Map<String, Object?>.from(journal[index]! as Map),
+        );
+      } on Object {
+        growJournal = GrowJournal(growId: 'main');
+      }
+    } else {
+      growJournal = GrowJournal(growId: 'main');
+    }
+
+    final lastSample = growJournal.samples.isEmpty
+        ? null
+        : growJournal.samples.last;
+    if (lastSample != null &&
+        timeSeconds - lastSample.timeSeconds < const Duration(hours: 12).inSeconds) {
+      return journal;
+    }
+
+    final moisture = plants.isEmpty
+        ? 0.0
+        : plants.fold<double>(0, (total, plant) => total + plant.moisture) /
+              plants.length;
+    final stress = plants.isEmpty
+        ? 0.0
+        : plants.fold<double>(0, (total, plant) => total + plant.stress) /
+              plants.length;
+    growJournal = growJournal.appendSample(
+      JournalSample(
+        timeSeconds: timeSeconds,
+        moisturePercent: moisture,
+        temperatureCelsius: temperatureCelsius,
+        humidityPercent: humidityPercent,
+        stressPercent: stress,
+      ),
+    );
+    final serialized = <String, Object?>{
+      'recordType': 'growJournal',
+      ...growJournal.toJson(),
+    };
+    if (index >= 0) {
+      journal[index] = serialized;
+    } else {
+      journal.add(serialized);
+    }
+    return journal;
   }
 
   TentClimate? _previousClimate(GameState state) {
