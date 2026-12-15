@@ -80,7 +80,7 @@ void main() {
       );
 
       expect(growshop.validateUnlockReferences(tree.unlockIds), isEmpty);
-      expect(seedshop.validateUnlockReferences(tree.unitIds), isEmpty);
+      expect(seedshop.validateUnlockReferences(tree.unlockIds), isEmpty);
     });
 
     test('rejects duplicate product IDs and unknown breeder references', () async {
