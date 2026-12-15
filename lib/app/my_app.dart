@@ -424,7 +424,8 @@ class _MyAppState extends ConsumerState<MyApp> {
       _showAgeGate = false;
       _showLegalNotice = current.settings.legalNoticeAcceptedAtUtc == null;
       _showCharacterSelection =
-          !_showLegalNotice && !_characterPresetIds.contains(
+          !_showLegalNotice &&
+          !_characterPresetIds.contains(
             current.player.appearance['characterId'],
           );
       _showIntro =
