@@ -363,10 +363,12 @@ def _border_key_ratio(im):
     return float((pink&alpha_ring).sum()/ring_count)
 
 
-def qa_fail(image,check_cell_edges=False,check_key_halo=True):
+def qa_fail(image,check_cell_edges=False,check_key_halo=True,require_transparency=False):
     im=image.convert("RGBA"); total=max(1,im.width*im.height)
     visible=sum(a>8 for a in im.getchannel("A").getdata())
     if visible/total < .01: return "leere Zelle: weniger als 1 % sichtbare Pixel"
+    if require_transparency and im.getchannel("A").getextrema()[0]>=255:
+        return "Hintergrund nicht freigestellt: Sprite-Modus erwartet transparente Pixel"
     if check_key_halo:
         halo_ratio=_border_key_ratio(im)
         if halo_ratio > .005:
@@ -501,7 +503,7 @@ def _remove_previous_failures(folder,info,meta,source=None,root=None):
         meta["assets"]=[entry for entry in meta.get("assets",[]) if entry.get("file") not in stale_names]
     return stale_names
 
-def _save(image,source,stem,size,anchor,offset,frames,edges,check_key_halo=True,approved_stale=False):
+def _save(image,source,stem,size,anchor,offset,frames,edges,check_key_halo=True,approved_stale=False,require_transparency=False):
     approved=source.parent/f"{stem}_OK.webp"
     if approved.is_file() and not approved_stale:
         record={"file":approved.name,"w":image.width,"h":image.height,"anchor":anchor,
@@ -514,7 +516,7 @@ def _save(image,source,stem,size,anchor,offset,frames,edges,check_key_halo=True,
             record["loop_frame"]=int(group_match.group(2))
         return approved,record
 
-    reason=qa_fail(image,edges,check_key_halo=check_key_halo)
+    reason=qa_fail(image,edges,check_key_halo=check_key_halo,require_transparency=require_transparency)
     status="FAIL" if reason else "QA"
     out=source.parent/f"{stem}_{status}.webp"
     _encode(image,out,size)
@@ -739,11 +741,16 @@ def process_file(source,root,qa_dir,approved_stale=False):
     if not isinstance(frames_per_sequence,int) or frames_per_sequence<1:
         frames_per_sequence=info["cols"] if row_grouped else len(plan)
     check_key_halo=info["mode"]!="full"
+    background=integration.get("background") if isinstance(integration,dict) else None
+    if background is None:
+        background=resolved.get("background")
+    background_kind,_=_parse_key_background(background)
+    require_transparency=info["mode"]!="full" and background_kind!="skip"
     for image,stem,anchor,offset,edges in plan:
         out,record=_save(
             image,source,stem,info["size"],anchor,offset,
             frames_per_sequence if row_grouped else len(plan),
-            edges,check_key_halo,approved_stale
+            edges,check_key_halo,approved_stale,require_transparency
         )
         if integration:
             _apply_scene_integration_to_record(record,integration)
