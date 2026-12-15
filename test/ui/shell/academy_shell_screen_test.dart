@@ -50,6 +50,7 @@ void main() {
       return (first > second ? first + 0.05 : second + 0.05) /
           (first > second ? second + 0.05 : first + 0.05);
     }
+
     expect(ratio(scheme.onSurface, scheme.surface), greaterThanOrEqualTo(4.5));
     expect(ratio(scheme.primary, scheme.surface), greaterThanOrEqualTo(4.5));
     expect(ratio(scheme.onPrimary, scheme.primary), greaterThanOrEqualTo(4.5));
@@ -283,7 +284,9 @@ void main() {
     tester,
   ) async {
     tester.binding.platformDispatcher.textScaleFactorTestValue = 1.3;
-    addTearDown(tester.binding.platformDispatcher.clearTextScaleFactorTestValue);
+    addTearDown(
+      tester.binding.platformDispatcher.clearTextScaleFactorTestValue,
+    );
     tester.view.physicalSize = const Size(360, 640);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
