@@ -38,6 +38,49 @@ void main() {
       expect(changed.reminderIntervalHours, isNull);
     });
 
+    test('persists only age confirmation and legal notice timestamps', () {
+      final settings = GameSettings.fromJson({
+        'language': 'de',
+        'examsEnabled': true,
+        'reminderIntervalHours': null,
+        'ageConfirmedAtUtc': '2026-12-15T08:00:00Z',
+        'legalNoticeAcceptedAtUtc': '2026-12-15T08:01:00Z',
+      });
+
+      expect(settings.ageConfirmedAtUtc, DateTime.utc(2026, 12, 15, 8));
+      expect(
+        settings.legalNoticeAcceptedAtUtc,
+        DateTime.utc(2026, 12, 15, 8, 1),
+      );
+      expect(settings.toJson()['ageConfirmedAtUtc'], '2026-12-15T08:00:00.000Z');
+      expect(
+        settings.copyWith(clearAgeConfirmedAtUtc: true).ageConfirmedAtUtc,
+        isNull,
+      );
+      expect(
+        settings
+            .copyWith(clearLegalNoticeAcceptedAtUtc: true)
+            .legalNoticeAcceptedAtUtc,
+        isNull,
+      );
+      expect(
+        settings.toJson().containsKey('dateOfBirth'),
+        isFalse,
+      );
+    });
+
+    test('rejects malformed age confirmation timestamps', () {
+      expect(
+        () => GameSettings.fromJson({
+          'language': 'de',
+          'examsEnabled': true,
+          'reminderIntervalHours': null,
+          'ageConfirmedAtUtc': 'not-a-date',
+        }),
+        throwsFormatException,
+      );
+    });
+
     test('rejects unknown languages and invalid reminder intervals', () {
       expect(
         () => GameSettings.fromJson({
