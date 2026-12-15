@@ -67,7 +67,7 @@ class SceneDocumentImportTests(unittest.TestCase):
                 json.dumps(manifest), encoding="utf-8"
             )
             guide = (
-                "# S01_growshop\\n\\n"
+                "# S01_growshop\n\n"
                 "Assets are stored in game_assets/scenes/growshop/."
             )
             (source / "S01_growshop_summary.md").write_text(guide, encoding="utf-8")
