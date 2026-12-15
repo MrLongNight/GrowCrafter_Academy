@@ -41,7 +41,7 @@
 ### DMI-05 – Qualitätssicherung
 - [x] Parserbasierte Schema-Validierung und Referenzintegritäts-Tests laufen als Quality-CI-Schritt; unterstützte Katalogversionen `1.0.0`/`1.1.0` werden explizit geprüft.
 - [x] Parser-Tests für reale Katalogdaten, verlustfreien Round-trip, doppelte Track-/Stage-/Unit-/Produkt-IDs, fehlende Unit-/Produkt-IDs, leere Unlock-Listen, ungültige Entity-Arrays, doppelte Marken/Seminare, fehlende Marken/Breeder, unbekannte Marken/Breeder/Unlock-Referenzen, ungültige Seminar-Metadaten, `unlock_any_of`-OR-Semantik und nicht unterstützte Katalogversionen vorhanden; Flutter-Test- und Coverage-Gates erfolgreich.
-- [ ] Datenumfang und Abdeckung automatisiert gegen README-Angaben prüfen (einmaliger, eindeutiger Prüfschritt).
+- [x] Umfang von Tracks, Stufen, Units, Seminaren, Marken, Growshop-Produkten, Breeder-Einträgen und Seedshop-Angeboten automatisiert gegen die maschinenlesbare README-Inventarliste prüfen.
 - [ ] Erst nach erfolgreichem Mapping die Runtime-Lader umstellen und die alten MVP-Daten in einem separaten, getesteten Schritt ablösen.
 
 ## Festgestellte Grenzen / Risiken
@@ -53,4 +53,4 @@
 
 ## Nächster sinnvoller Implementierungsschritt
 
-**Nächster Schritt:** Die sechs unverbindlichen Vorschläge in [Datenmodell-ADR-Vorschläge](DATENMODELL-ADR-VORSCHLAEGE.md) fachlich freigeben oder korrigieren. Danach DMI-05 um automatisierte README-Abdeckungsprüfungen ergänzen und erst anschließend die Runtime-Brücke in getrennten, rückwärtskompatiblen Schritten implementieren.
+**Nächster Schritt:** Die sechs unverbindlichen Vorschläge in [Datenmodell-ADR-Vorschläge](DATENMODELL-ADR-VORSCHLAEGE.md) fachlich freigeben oder korrigieren. Danach die verbleibenden DMI-05-Abdeckungsprüfungen für semantische README-Angaben ergänzen und erst anschließend die Runtime-Brücke in getrennten, rückwärtskompatiblen Schritten implementieren.
