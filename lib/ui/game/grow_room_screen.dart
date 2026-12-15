@@ -1,4 +1,5 @@
-import 'package:collection/collection.dart';\n// M8.7 integration: included in the unified formatting and quality check.
+import 'package:collection/collection.dart';
+// M8.7 integration: included in the unified formatting and quality check.
 import 'package:flame/game.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
