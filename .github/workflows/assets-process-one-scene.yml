@@ -95,9 +95,15 @@ jobs:
             --scene-id "$SCENE_ID" \
             --report build/import_report.json
       - name: Resolve exact scene document pair and manifest assets
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
         run: |
           set -euo pipefail
-          python tool/assets/scene_action.py --root game_assets --docs-dir "game_assets/scenes/$SCENE_ID" --scene-id "$SCENE_ID" --output build/scene_selection.json
+          args=(--root game_assets --docs-dir "game_assets/scenes/$SCENE_ID" --scene-id "$SCENE_ID" --output build/scene_selection.json)
+          if [[ "$DRY_RUN" == "true" ]]; then
+            args+=(--allow-missing-sources)
+          fi
+          python tool/assets/scene_action.py "${args[@]}"
           cat build/scene_selection.json
       - name: Build scene-only processing plan
         env:
@@ -191,7 +197,7 @@ jobs:
           exit 0
       - name: Upload scene QA package for manual review
         if: always()
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: scene-${{ steps.resolve_scene_id.outputs.scene_id }}-qa-${{ github.run_number }}
           path: |
