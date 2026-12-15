@@ -1,0 +1,1934 @@
+{
+  "schema_version": "1.1.0",
+  "project": "GrowCrafter Academy",
+  "legal_baseline_date": "2026-12-09",
+  "currency": {
+    "name": "Coins",
+    "eur_conversion_rate": 1.0,
+    "starting_balance": 500
+  },
+  "linked_catalogs": {
+    "S01_growshop": "data/growshop_catalog.json",
+    "S02_seedshop": "data/seedshop_catalog.json"
+  },
+  "scenes_reference": [
+    {
+      "scene_id": "S01_growshop",
+      "name": "Growshop (Innenraum)"
+    },
+    {
+      "scene_id": "S02_seedshop",
+      "name": "Seedshop / Mutterpflanzen-Growraum (Keller Growshop)"
+    },
+    {
+      "scene_id": "S03_wohnzimmer",
+      "name": "Wohnzimmer"
+    },
+    {
+      "scene_id": "S04_schlafzimmer_growzelt",
+      "name": "Schlafzimmer & Growzelt"
+    },
+    {
+      "scene_id": "S05_stadtstrasse_01",
+      "name": "Wohnstraße (Heimat-Kiez)"
+    },
+    {
+      "scene_id": "S06_stadtstrasse_02",
+      "name": "Einkaufsstraße (Growshop-Meile)"
+    },
+    {
+      "scene_id": "S07_balkon",
+      "name": "Balkon (2. OG)"
+    },
+    {
+      "scene_id": "S08_stadtpark",
+      "name": "Stadtpark"
+    },
+    {
+      "scene_id": "S09_job_lager",
+      "name": "Nebenjob – Warenlager / Logistik"
+    },
+    {
+      "scene_id": "S10_entsorgung",
+      "name": "Entsorgungs-Station (Innenhof)"
+    }
+  ],
+  "unit_quiz_rules_by_tier": {
+    "1": {
+      "tier_label": "Einsteiger",
+      "questions_per_attempt": 5,
+      "pool_size": 20,
+      "passing_score_percent": 80,
+      "time_limit_seconds": 180,
+      "xp_reward": 60
+    },
+    "2": {
+      "tier_label": "Standard",
+      "questions_per_attempt": 5,
+      "pool_size": 25,
+      "passing_score_percent": 80,
+      "time_limit_seconds": 180,
+      "xp_reward": 100
+    },
+    "3": {
+      "tier_label": "Experte",
+      "questions_per_attempt": 6,
+      "pool_size": 25,
+      "passing_score_percent": 80,
+      "time_limit_seconds": 180,
+      "xp_reward": 150
+    }
+  },
+  "xp_sources": {
+    "unit_quiz_first_pass": "see unit_quiz_rules_by_tier",
+    "stage_exam_first_pass": "see stage.exam.xp_reward",
+    "seminar_exam_first_pass": "see seminar.exam.xp_reward",
+    "kcang_compliant_harvest": 180,
+    "zero_stress_week_bonus": 40,
+    "correct_diagnosis_bonus": 25
+  },
+  "player_ranks": [
+    {
+      "level": 1,
+      "title": "Fensterbank-Neuling",
+      "xp_required": 0,
+      "shop_discount_percent": 0,
+      "wear_reduction_percent": 0,
+      "visual_diag_accuracy": 0.4,
+      "weekly_deals_slots": 1
+    },
+    {
+      "level": 3,
+      "title": "Zelt-Einrichter",
+      "xp_required": 400,
+      "shop_discount_percent": 2,
+      "wear_reduction_percent": 5,
+      "visual_diag_accuracy": 0.55,
+      "weekly_deals_slots": 1
+    },
+    {
+      "level": 5,
+      "title": "KCanG-Musterschüler",
+      "xp_required": 1000,
+      "shop_discount_percent": 3,
+      "wear_reduction_percent": 8,
+      "visual_diag_accuracy": 0.65,
+      "weekly_deals_slots": 2
+    },
+    {
+      "level": 10,
+      "title": "VPD-Regeltechniker",
+      "xp_required": 2800,
+      "shop_discount_percent": 5,
+      "wear_reduction_percent": 12,
+      "visual_diag_accuracy": 0.78,
+      "weekly_deals_slots": 2
+    },
+    {
+      "level": 15,
+      "title": "Substrat-Alchemist",
+      "xp_required": 5500,
+      "shop_discount_percent": 7,
+      "wear_reduction_percent": 18,
+      "visual_diag_accuracy": 0.86,
+      "weekly_deals_slots": 3
+    },
+    {
+      "level": 20,
+      "title": "CEA-Agraringenieur",
+      "xp_required": 9500,
+      "shop_discount_percent": 9,
+      "wear_reduction_percent": 24,
+      "visual_diag_accuracy": 0.93,
+      "weekly_deals_slots": 3
+    },
+    {
+      "level": 25,
+      "title": "Phytochemie-Meister",
+      "xp_required": 14500,
+      "shop_discount_percent": 11,
+      "wear_reduction_percent": 30,
+      "visual_diag_accuracy": 0.97,
+      "weekly_deals_slots": 4
+    },
+    {
+      "level": 30,
+      "title": "GrowCrafter-Koryphäe",
+      "xp_required": 21000,
+      "shop_discount_percent": 12,
+      "wear_reduction_percent": 35,
+      "visual_diag_accuracy": 1.0,
+      "weekly_deals_slots": 4
+    }
+  ],
+  "tracks": [
+    {
+      "track_id": "T1",
+      "slug": "erde_indoor",
+      "title": "Erde und Indoor-Bedarf",
+      "shop_domain": "S01_growshop",
+      "is_mvp_core": true,
+      "stages": [
+        {
+          "stage_id": "T1_S1",
+          "tier": 1,
+          "tier_label": "Einsteiger",
+          "prerequisite_stage_ids": [],
+          "exam": {
+            "questions_per_attempt": 10,
+            "pool_size": 35,
+            "passing_score_percent": 80,
+            "time_limit_seconds": 300,
+            "xp_reward": 250
+          },
+          "units": [
+            {
+              "unit_id": "T1_E01",
+              "title": "Rechtsrahmen KCanG im privaten Eigenanbau",
+              "unlocks_categories": [
+                "security_kcang_t1"
+              ]
+            },
+            {
+              "unit_id": "T1_E02",
+              "title": "Basis-Setup: Growzelt, Abluft und Geruchsfilterung",
+              "unlocks_categories": [
+                "tents_indoor_t1",
+                "ventilation_akf_t1"
+              ]
+            },
+            {
+              "unit_id": "T1_E03",
+              "title": "Grundprinzipien der LED-Beleuchtung und Lichtzyklen",
+              "unlocks_categories": [
+                "lighting_t1",
+                "lighting_accessories_t1"
+              ]
+            },
+            {
+              "unit_id": "T1_E04",
+              "title": "Pflanzsubstrat, Topfwahl und Keimung auf Erde",
+              "unlocks_categories": [
+                "soil_pots_indoor_t1",
+                "seedshop_starter_bridge"
+              ]
+            },
+            {
+              "unit_id": "T1_E05",
+              "title": "Richtig Gießen, Klima-Leitplanken und Basis-Düngung",
+              "unlocks_categories": [
+                "meters_climate_t1",
+                "nutrients_soil_t1"
+              ]
+            },
+            {
+              "unit_id": "T1_E06",
+              "title": "Vom Blütenansatz bis zur rechtskonformen Basis-Ernte",
+              "unlocks_categories": [
+                "post_harvest_basic_t1"
+              ]
+            }
+          ]
+        },
+        {
+          "stage_id": "T1_S2",
+          "tier": 2,
+          "tier_label": "Standard",
+          "prerequisite_stage_ids": [
+            "T1_S1"
+          ],
+          "exam": {
+            "questions_per_attempt": 12,
+            "pool_size": 35,
+            "passing_score_percent": 80,
+            "time_limit_seconds": 360,
+            "xp_reward": 450
+          },
+          "units": [
+            {
+              "unit_id": "T1_S01",
+              "title": "Substrat-pH, Wasseralkalinität und Säure-Pufferung",
+              "unlocks_categories": [
+                "meters_ph_t2"
+              ]
+            },
+            {
+              "unit_id": "T1_S02",
+              "title": "EC-Messung, Salzakkumulation und Drain-Management",
+              "unlocks_categories": [
+                "meters_ec_t2"
+              ]
+            },
+            {
+              "unit_id": "T1_S03",
+              "title": "Sättigungsdampfdruckdefizit (VPD) und Mikroklima-Führung",
+              "unlocks_categories": [
+                "ventilation_ec_t2"
+              ]
+            },
+            {
+              "unit_id": "T1_S04",
+              "title": "PPFD, DLI und räumliche Lichtverteilung optimieren",
+              "unlocks_categories": [
+                "lighting_t2",
+                "meters_par_t2"
+              ]
+            },
+            {
+              "unit_id": "T1_S05",
+              "title": "Systematische Diagnose: Echter Mangel vs. Nährstoff-Lockout",
+              "unlocks_categories": [
+                "nutrients_soil_t2"
+              ]
+            },
+            {
+              "unit_id": "T1_S06",
+              "title": "Gefäßgeometrie, Wurzelbelüftung und Umtopf-Strategie",
+              "unlocks_categories": [
+                "tents_indoor_t2",
+                "soil_pots_t2"
+              ]
+            },
+            {
+              "unit_id": "T1_S07",
+              "title": "AKF-Feuchtephysik und prophylaktische Raumhygiene",
+              "unlocks_categories": [
+                "akf_hygiene_t2"
+              ]
+            }
+          ]
+        },
+        {
+          "stage_id": "T1_S3",
+          "tier": 3,
+          "tier_label": "Experte",
+          "prerequisite_stage_ids": [
+            "T1_S2"
+          ],
+          "exam": {
+            "questions_per_attempt": 12,
+            "pool_size": 35,
+            "passing_score_percent": 80,
+            "time_limit_seconds": 360,
+            "xp_reward": 700
+          },
+          "units": [
+            {
+              "unit_id": "T1_X01",
+              "title": "Stoffbilanz-Fertigation und phasenabhängige Nährstoff-Allokation",
+              "unlocks_categories": [
+                "nutrients_salts_t3"
+              ]
+            },
+            {
+              "unit_id": "T1_X02",
+              "title": "Stickstoff-Formen (NH4+/NO3-), Phosphor-Effizienz und Ionome",
+              "unlocks_categories": [
+                "meters_lab_phec_t3"
+              ]
+            },
+            {
+              "unit_id": "T1_X03",
+              "title": "Blatttemperatur-Energiebilanz, DIF und Transpirations-Kopplung",
+              "unlocks_categories": [
+                "ventilation_pro_t3",
+                "meters_ir_leaf_t3"
+              ]
+            },
+            {
+              "unit_id": "T1_X04",
+              "title": "Photobiologie am Limit: ePAR, Blau-Anteil und Photoinhibition",
+              "unlocks_categories": [
+                "lighting_t3"
+              ]
+            },
+            {
+              "unit_id": "T1_X05",
+              "title": "Kontrollierter Trocken- und Salzstress: Potenziale und Grenzen",
+              "unlocks_categories": [
+                "meters_substrate_tdr_t3"
+              ]
+            },
+            {
+              "unit_id": "T1_X06",
+              "title": "Evidenz-Audit: Flushing und Dunkelphasen vor der Ernte",
+              "unlocks_categories": [
+                "meters_extraction_t3"
+              ]
+            },
+            {
+              "unit_id": "T1_X07",
+              "title": "Energie-, Wasser- und Klimabilanz im geschlossenen Indoor-Anbau",
+              "unlocks_categories": [
+                "tents_indoor_t3",
+                "meters_power_t3"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "track_id": "T2",
+      "slug": "erde_outdoor",
+      "title": "Erde und Outdoor-Bedarf",
+      "shop_domain": "S01_growshop",
+      "is_mvp_core": false,
+      "stages": [
+        {
+          "stage_id": "T2_S1",
+          "tier": 1,
+          "tier_label": "Einsteiger",
+          "prerequisite_stage_ids": [],
+          "exam": {
+            "questions_per_attempt": 10,
+            "pool_size": 35,
+            "passing_score_percent": 80,
+            "time_limit_seconds": 300,
+            "xp_reward": 200
+          },
+          "units": [
+            {
+              "unit_id": "T2_E01",
+              "title": "KCanG-konformer Outdoor-Standort: Licht, Schutz und Sicherung",
+              "unlocks_categories": [
+                "security_outdoor_t1"
+              ]
+            },
+            {
+              "unit_id": "T2_E02",
+              "title": "Aussaatfenster, Frostgrenze und Vorzucht",
+              "unlocks_categories": [
+                "outdoor_frost_t1"
+              ]
+            },
+            {
+              "unit_id": "T2_E03",
+              "title": "Outdoor-Gefäße, Erdvolumen und Drainage bei Regen",
+              "unlocks_categories": [
+                "outdoor_pots_soil_t1"
+              ]
+            },
+            {
+              "unit_id": "T2_E04",
+              "title": "Bewässerung, Windschutz und Basis-Düngung im Freien",
+              "unlocks_categories": [
+                "outdoor_care_t1"
+              ]
+            }
+          ]
+        },
+        {
+          "stage_id": "T2_S2",
+          "tier": 2,
+          "tier_label": "Standard",
+          "prerequisite_stage_ids": [
+            "T2_S1"
+          ],
+          "exam": {
+            "questions_per_attempt": 12,
+            "pool_size": 35,
+            "passing_score_percent": 80,
+            "time_limit_seconds": 360,
+            "xp_reward": 400
+          },
+          "units": [
+            {
+              "unit_id": "T2_S01",
+              "title": "Europäische Photoperiode und kritische Tageslänge (47°-55° N)",
+              "unlocks_categories": [
+                "outdoor_logger_t2"
+              ]
+            },
+            {
+              "unit_id": "T2_S02",
+              "title": "Evapotranspiration, Kulturfaktor (Kc) und Wasserhaushalt",
+              "unlocks_categories": [
+                "outdoor_water_t2"
+              ]
+            },
+            {
+              "unit_id": "T2_S03",
+              "title": "Nährstoffauswaschung und standortangepasste Nachdüngung",
+              "unlocks_categories": [
+                "outdoor_nutrients_t2"
+              ]
+            },
+            {
+              "unit_id": "T2_S04",
+              "title": "Regen-, Hagel- und Herbstfeuchte-Schutz gegen Botrytis",
+              "unlocks_categories": [
+                "outdoor_shelter_t2"
+              ]
+            },
+            {
+              "unit_id": "T2_S05",
+              "title": "Thermischer Stress und Strahlungshaushalt unter Freiland-Sonne",
+              "unlocks_categories": [
+                "outdoor_shade_t2"
+              ]
+            },
+            {
+              "unit_id": "T2_S06",
+              "title": "Freiland-Schädlingskomplex erkennen und mechanisch abwehren",
+              "unlocks_categories": [
+                "outdoor_pest_barrier_t2"
+              ]
+            }
+          ]
+        },
+        {
+          "stage_id": "T2_S3",
+          "tier": 3,
+          "tier_label": "Experte",
+          "prerequisite_stage_ids": [
+            "T2_S2"
+          ],
+          "exam": {
+            "questions_per_attempt": 12,
+            "pool_size": 35,
+            "passing_score_percent": 80,
+            "time_limit_seconds": 360,
+            "xp_reward": 650
+          },
+          "units": [
+            {
+              "unit_id": "T2_X01",
+              "title": "Phänologische Entwicklungsmodellierung (Temperatur und Photoperiode)",
+              "unlocks_categories": [
+                "outdoor_weather_station_t3"
+              ]
+            },
+            {
+              "unit_id": "T2_X02",
+              "title": "Freiland-Bodenphysik, Kalkung und pH-Korrektur im gewachsenen Boden",
+              "unlocks_categories": [
+                "outdoor_soil_lab_t3"
+              ]
+            },
+            {
+              "unit_id": "T2_X03",
+              "title": "Wasserproduktivität (WP) und regulierte Defizitbewässerung",
+              "unlocks_categories": [
+                "outdoor_sdi_t3"
+              ]
+            },
+            {
+              "unit_id": "T2_X04",
+              "title": "Mikroklima-Physik, Wind-Grenzschicht und Verdunstungskälte",
+              "unlocks_categories": [
+                "outdoor_greenhouse_t3"
+              ]
+            },
+            {
+              "unit_id": "T2_X05",
+              "title": "Windbestäubung, Pollenflug-Risiko und Samenfreiheit im Freiland",
+              "unlocks_categories": [
+                "outdoor_pollen_shield_t3"
+              ]
+            },
+            {
+              "unit_id": "T2_X06",
+              "title": "Genotyp-x-Umwelt-Interaktion (GxE) und Pathogen-Resilienz",
+              "unlocks_categories": [
+                "outdoor_trellis_t3"
+              ]
+            },
+            {
+              "unit_id": "T2_X07",
+              "title": "Outdoor-Ökobilanz, Schwermetall-Aufnahme und Boden-Nachhaltigkeit",
+              "unlocks_categories": [
+                "outdoor_heavy_metal_test_t3"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "track_id": "T3",
+      "slug": "indoor_living_soil",
+      "title": "Indoor Living Soil und Organik",
+      "shop_domain": "S01_growshop",
+      "is_mvp_core": false,
+      "stages": [
+        {
+          "stage_id": "T3_S1",
+          "tier": 1,
+          "tier_label": "Einsteiger",
+          "prerequisite_stage_ids": [],
+          "exam": {
+            "questions_per_attempt": 10,
+            "pool_size": 35,
+            "passing_score_percent": 80,
+            "time_limit_seconds": 300,
+            "xp_reward": 200
+          },
+          "units": [
+            {
+              "unit_id": "T3_E01",
+              "title": "Grundprinzip Living Soil: Bodenleben statt Nährsalze",
+              "unlocks_categories": [
+                "living_soil_media_t1"
+              ]
+            },
+            {
+              "unit_id": "T3_E02",
+              "title": "Mindest-Topfvolumen, Kompost-Basis und Mulchschicht",
+              "unlocks_categories": [
+                "living_soil_pots_mulch_t1"
+              ]
+            },
+            {
+              "unit_id": "T3_E03",
+              "title": "Feuchtigkeits-Konstanz und Wasserqualität für Mikroorganismen",
+              "unlocks_categories": [
+                "living_soil_water_t1"
+              ]
+            },
+            {
+              "unit_id": "T3_E04",
+              "title": "Einfache organische Nachdüngung (Top-Dressing und Flüssig-Organik)",
+              "unlocks_categories": [
+                "living_soil_nutrients_t1"
+              ]
+            }
+          ]
+        },
+        {
+          "stage_id": "T3_S2",
+          "tier": 2,
+          "tier_label": "Standard",
+          "prerequisite_stage_ids": [
+            "T3_S1"
+          ],
+          "exam": {
+            "questions_per_attempt": 12,
+            "pool_size": 35,
+            "passing_score_percent": 80,
+            "time_limit_seconds": 360,
+            "xp_reward": 400
+          },
+          "units": [
+            {
+              "unit_id": "T3_S01",
+              "title": "C:N-Verhältnis, Mineralisation und Stickstoff-Immobilisation",
+              "unlocks_categories": [
+                "living_soil_amendments_t2"
+              ]
+            },
+            {
+              "unit_id": "T3_S02",
+              "title": "Organische Stickstoff-Raten in Vegetation und Blüte",
+              "unlocks_categories": [
+                "living_soil_nutrients_t2"
+              ]
+            },
+            {
+              "unit_id": "T3_S03",
+              "title": "Kationenaustauschkapazität (KAK) und natürliche pH-Pufferung",
+              "unlocks_categories": [
+                "living_soil_ph_buffer_t2"
+              ]
+            },
+            {
+              "unit_id": "T3_S04",
+              "title": "Arbuskuläre Mykorrhizapilze (AMF) gezielt inokulieren",
+              "unlocks_categories": [
+                "living_soil_amf_t2"
+              ]
+            },
+            {
+              "unit_id": "T3_S05",
+              "title": "Pflanzenwachstumsfördernde Rhizobakterien (PGPR) und Trichoderma",
+              "unlocks_categories": [
+                "living_soil_pgpr_t2"
+              ]
+            },
+            {
+              "unit_id": "T3_S06",
+              "title": "Großbehälter-Feuchteführung und No-Till-Einstieg (Living-Soil-Beete)",
+              "unlocks_categories": [
+                "living_soil_notill_beds_t2"
+              ]
+            }
+          ]
+        },
+        {
+          "stage_id": "T3_S3",
+          "tier": 3,
+          "tier_label": "Experte",
+          "prerequisite_stage_ids": [
+            "T3_S2"
+          ],
+          "exam": {
+            "questions_per_attempt": 12,
+            "pool_size": 35,
+            "passing_score_percent": 80,
+            "time_limit_seconds": 360,
+            "xp_reward": 650
+          },
+          "units": [
+            {
+              "unit_id": "T3_X01",
+              "title": "Rhizosphären-Biochemie, Wurzelexsudate und mikrobielles Nahrungsnetz",
+              "unlocks_categories": [
+                "living_soil_microscopy_t3"
+              ]
+            },
+            {
+              "unit_id": "T3_X02",
+              "title": "Mikrobielle Modulation von Sekundärmetaboliten",
+              "unlocks_categories": [
+                "living_soil_pro_inoculants_t3"
+              ]
+            },
+            {
+              "unit_id": "T3_X03",
+              "title": "Huminstoffe, Pflanzenkohle (Biochar) und KAK-Langzeitarchitektur",
+              "unlocks_categories": [
+                "living_soil_biochar_t3"
+              ]
+            },
+            {
+              "unit_id": "T3_X04",
+              "title": "Mehrzyklus-Rezyklierung (No-Till) und Basensättigungs-Analytik",
+              "unlocks_categories": [
+                "living_soil_re_amend_t3"
+              ]
+            },
+            {
+              "unit_id": "T3_X05",
+              "title": "Induzierte Systemische Resistenz (ISR) und biologische Bodensuppression",
+              "unlocks_categories": [
+                "living_soil_biocontrol_t3"
+              ]
+            },
+            {
+              "unit_id": "T3_X06",
+              "title": "Nitrifikations-Kinetik, Bodentemperatur und Belüftung in Living Soil",
+              "unlocks_categories": [
+                "living_soil_probes_t3"
+              ]
+            },
+            {
+              "unit_id": "T3_X07",
+              "title": "Evidenz-Audit organischer Zusätze: Kohlenhydrat-Gaben und aerobe Extrakte",
+              "unlocks_categories": [
+                "living_soil_brewer_t3"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "track_id": "T4",
+      "slug": "outdoor_living_soil",
+      "title": "Outdoor Living Soil und Bodenleben",
+      "shop_domain": "S01_growshop",
+      "is_mvp_core": false,
+      "stages": [
+        {
+          "stage_id": "T4_S1",
+          "tier": 1,
+          "tier_label": "Einsteiger",
+          "prerequisite_stage_ids": [],
+          "exam": {
+            "questions_per_attempt": 10,
+            "pool_size": 35,
+            "passing_score_percent": 80,
+            "time_limit_seconds": 300,
+            "xp_reward": 200
+          },
+          "units": [
+            {
+              "unit_id": "T4_E01",
+              "title": "Lebendiger Gartenboden vs. gesichertes Outdoor-Hochbeet",
+              "unlocks_categories": [
+                "outdoor_raised_bed_t1"
+              ]
+            },
+            {
+              "unit_id": "T4_E02",
+              "title": "Mulchschicht, Bodenfeuchte und Schutz vor Bodenerosion",
+              "unlocks_categories": [
+                "outdoor_mulch_t1"
+              ]
+            },
+            {
+              "unit_id": "T4_E03",
+              "title": "Kompost, Wurmhumus und einfache Freiland-Basisversorgung",
+              "unlocks_categories": [
+                "outdoor_compost_t1"
+              ]
+            },
+            {
+              "unit_id": "T4_E04",
+              "title": "Schonende Pflege des Bodenlebens im Saisonverlauf",
+              "unlocks_categories": [
+                "outdoor_soil_tools_t1"
+              ]
+            }
+          ]
+        },
+        {
+          "stage_id": "T4_S2",
+          "tier": 2,
+          "tier_label": "Standard",
+          "prerequisite_stage_ids": [
+            "T4_S1"
+          ],
+          "exam": {
+            "questions_per_attempt": 12,
+            "pool_size": 35,
+            "passing_score_percent": 80,
+            "time_limit_seconds": 360,
+            "xp_reward": 400
+          },
+          "units": [
+            {
+              "unit_id": "T4_S01",
+              "title": "Bodentextur (Sand, Schluff, Ton) und Aggregatstabilität",
+              "unlocks_categories": [
+                "outdoor_texture_t2"
+              ]
+            },
+            {
+              "unit_id": "T4_S02",
+              "title": "Boden-pH, Kalkung und Spurenelement-Verfügbarkeit im Freiland",
+              "unlocks_categories": [
+                "outdoor_lime_ph_t2"
+              ]
+            },
+            {
+              "unit_id": "T4_S03",
+              "title": "Gründüngung, lebender Mulch und Leguminosen-Symbiose",
+              "unlocks_categories": [
+                "outdoor_covercrop_t2"
+              ]
+            },
+            {
+              "unit_id": "T4_S04",
+              "title": "Jahreszeitliche Bodentemperatur und Mineralisations-Timing",
+              "unlocks_categories": [
+                "outdoor_soil_starter_t2"
+              ]
+            },
+            {
+              "unit_id": "T4_S05",
+              "title": "Outdoor-Mykorrhiza und mikrobielle Trockenheits-Pufferung",
+              "unlocks_categories": [
+                "living_soil_amf_t2"
+              ]
+            },
+            {
+              "unit_id": "T4_S06",
+              "title": "Starkregen-Resilienz und organische Auswaschungs-Kontrolle",
+              "unlocks_categories": [
+                "outdoor_biochar_mix_t2"
+              ]
+            }
+          ]
+        },
+        {
+          "stage_id": "T4_S3",
+          "tier": 3,
+          "tier_label": "Experte",
+          "prerequisite_stage_ids": [
+            "T4_S2"
+          ],
+          "exam": {
+            "questions_per_attempt": 12,
+            "pool_size": 35,
+            "passing_score_percent": 80,
+            "time_limit_seconds": 360,
+            "xp_reward": 650
+          },
+          "units": [
+            {
+              "unit_id": "T4_X01",
+              "title": "Humusbilanzierung, Bodenorganische Substanz (SOM) und C-Dynamik",
+              "unlocks_categories": [
+                "outdoor_thermocompost_t3"
+              ]
+            },
+            {
+              "unit_id": "T4_X02",
+              "title": "Mikrobielle Trockenstress-Genregulation durch AMF im Freiland",
+              "unlocks_categories": [
+                "living_soil_pro_inoculants_t3"
+              ]
+            },
+            {
+              "unit_id": "T4_X03",
+              "title": "Endophytische Pilze und mikrobielle Konsortien mit Gesteinsmehl",
+              "unlocks_categories": [
+                "outdoor_rockdust_endophytes_t3"
+              ]
+            },
+            {
+              "unit_id": "T4_X04",
+              "title": "Bodenbürtige Freiland-Pathogene biologisch unterdrücken",
+              "unlocks_categories": [
+                "living_soil_biocontrol_t3"
+              ]
+            },
+            {
+              "unit_id": "T4_X05",
+              "title": "Schwermetall-Risikomanagement und Boden-Schadstoffanalytik",
+              "unlocks_categories": [
+                "outdoor_heavy_metal_test_t3"
+              ]
+            },
+            {
+              "unit_id": "T4_X06",
+              "title": "Urease- und Nitrifikationsdynamik sowie Stickstoffverluste",
+              "unlocks_categories": [
+                "outdoor_redox_broadfork_t3"
+              ]
+            },
+            {
+              "unit_id": "T4_X07",
+              "title": "Mehrjährige regenerative Fruchtfolge und No-Till-Freiland-Ökosysteme",
+              "unlocks_categories": [
+                "outdoor_raised_bed_t3"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "track_id": "T5",
+      "slug": "wasserhaltende_substrate",
+      "title": "Wasserhaltende Substrate (Kokos & Steinwolle)",
+      "shop_domain": "S01_growshop",
+      "is_mvp_core": false,
+      "stages": [
+        {
+          "stage_id": "T5_S1",
+          "tier": 1,
+          "tier_label": "Einsteiger",
+          "prerequisite_stage_ids": [],
+          "exam": {
+            "questions_per_attempt": 10,
+            "pool_size": 35,
+            "passing_score_percent": 80,
+            "time_limit_seconds": 300,
+            "xp_reward": 200
+          },
+          "units": [
+            {
+              "unit_id": "T5_E01",
+              "title": "Einführung in Kokosfaser und Steinwolle",
+              "unlocks_categories": [
+                "soilless_media_t1"
+              ]
+            },
+            {
+              "unit_id": "T5_E02",
+              "title": "Substrat-Vorbereitung: Kokos puffern und Steinwolle konditionieren",
+              "unlocks_categories": [
+                "soilless_buffer_t1"
+              ]
+            },
+            {
+              "unit_id": "T5_E03",
+              "title": "Voll-Fertigation: Warum jeder Gießgang Nährstoffe braucht",
+              "unlocks_categories": [
+                "soilless_nutrients_t1"
+              ]
+            },
+            {
+              "unit_id": "T5_E04",
+              "title": "Richtig Bewässern mit Drain (Runoff) in Kokos und Steinwolle",
+              "unlocks_categories": [
+                "soilless_drain_t1"
+              ]
+            }
+          ]
+        },
+        {
+          "stage_id": "T5_S2",
+          "tier": 2,
+          "tier_label": "Standard",
+          "prerequisite_stage_ids": [
+            "T5_S1"
+          ],
+          "exam": {
+            "questions_per_attempt": 12,
+            "pool_size": 35,
+            "passing_score_percent": 80,
+            "time_limit_seconds": 360,
+            "xp_reward": 400
+          },
+          "units": [
+            {
+              "unit_id": "T5_S01",
+              "title": "Substratphysik: Porosität, AFP, WHC und leicht verfügbares Wasser",
+              "unlocks_categories": [
+                "soilless_media_t2"
+              ]
+            },
+            {
+              "unit_id": "T5_S02",
+              "title": "KAK-Dynamik in Kokos: Kationen-Tausch und Ca/Mg-Bedarf",
+              "unlocks_categories": [
+                "soilless_nutrients_t2"
+              ]
+            },
+            {
+              "unit_id": "T5_S03",
+              "title": "pH-Steuerung im erdlosen Wurzelraum (5,5-6,0) und Alkalinität",
+              "unlocks_categories": [
+                "meters_ph_t2"
+              ]
+            },
+            {
+              "unit_id": "T5_S04",
+              "title": "Phasenoptimierte NPK- und Mg-Konzentrationen in Soilless-Kultur",
+              "unlocks_categories": [
+                "soilless_nutrients_t2"
+              ]
+            },
+            {
+              "unit_id": "T5_S05",
+              "title": "Steinwolle-Hydraulik, Schwerkraft-Gradient und Hydrophobizität",
+              "unlocks_categories": [
+                "soilless_dryback_t2"
+              ]
+            },
+            {
+              "unit_id": "T5_S06",
+              "title": "Drain-Analyse (Runoff-EC, Runoff-pH und Leaching Fraction)",
+              "unlocks_categories": [
+                "soilless_drain_table_t2"
+              ]
+            }
+          ]
+        },
+        {
+          "stage_id": "T5_S3",
+          "tier": 3,
+          "tier_label": "Experte",
+          "prerequisite_stage_ids": [
+            "T5_S2"
+          ],
+          "exam": {
+            "questions_per_attempt": 12,
+            "pool_size": 35,
+            "passing_score_percent": 80,
+            "time_limit_seconds": 360,
+            "xp_reward": 650
+          },
+          "units": [
+            {
+              "unit_id": "T5_X01",
+              "title": "Crop Steering: Vegetative vs. generative Bewässerungs- und EC-Signale",
+              "unlocks_categories": [
+                "meters_substrate_tdr_t3"
+              ]
+            },
+            {
+              "unit_id": "T5_X02",
+              "title": "Osmotisches Potenzial vs. Matrixpotenzial",
+              "unlocks_categories": [
+                "soilless_lysimeter_t3"
+              ]
+            },
+            {
+              "unit_id": "T5_X03",
+              "title": "Transpirationsgetriebene Massenbilanz-Fertigation",
+              "unlocks_categories": [
+                "nutrients_salts_t3"
+              ]
+            },
+            {
+              "unit_id": "T5_X04",
+              "title": "Phosphor-Nachhaltigkeit und Vermeidung von Leachate-Überschüssen",
+              "unlocks_categories": [
+                "meters_photometer_t3"
+              ]
+            },
+            {
+              "unit_id": "T5_X05",
+              "title": "Ammonium-Nitrat-Steuerung zur Rhizosphären-pH-Regelung",
+              "unlocks_categories": [
+                "nutrients_salts_t3"
+              ]
+            },
+            {
+              "unit_id": "T5_X06",
+              "title": "Natrium- und Chlorid-Toleranz sowie Silizium-Ergänzung in Soilless",
+              "unlocks_categories": [
+                "nutrients_silicon_t3"
+              ]
+            },
+            {
+              "unit_id": "T5_X07",
+              "title": "Substrat-x-Genotyp-Interaktion und Kreislauf-Bewertung",
+              "unlocks_categories": [
+                "soilless_slabs_t3"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "track_id": "T6",
+      "slug": "durchfluss_substrate",
+      "title": "Durchfluss-Substrate und Tank-Systeme (Blähton, Ebbe-Flut)",
+      "shop_domain": "S01_growshop",
+      "is_mvp_core": false,
+      "stages": [
+        {
+          "stage_id": "T6_S1",
+          "tier": 1,
+          "tier_label": "Einsteiger",
+          "prerequisite_stage_ids": [],
+          "exam": {
+            "questions_per_attempt": 10,
+            "pool_size": 35,
+            "passing_score_percent": 80,
+            "time_limit_seconds": 300,
+            "xp_reward": 200
+          },
+          "units": [
+            {
+              "unit_id": "T6_E01",
+              "title": "Funktionsprinzip von Durchfluss-Substraten und Tank-Systemen",
+              "unlocks_categories": [
+                "hydro_recirc_t1"
+              ]
+            },
+            {
+              "unit_id": "T6_E02",
+              "title": "Blähton reinigen und pH-stabilisieren",
+              "unlocks_categories": [
+                "hydro_recirc_prep_t1"
+              ]
+            },
+            {
+              "unit_id": "T6_E03",
+              "title": "Zeitschaltuhr-Zyklen und Basis-Tankmanagement",
+              "unlocks_categories": [
+                "hydro_recirc_tank_t1"
+              ]
+            },
+            {
+              "unit_id": "T6_E04",
+              "title": "Ausfallsicherheit und Überlaufschutz im Wohnraum",
+              "unlocks_categories": [
+                "hydro_safety_t1"
+              ]
+            }
+          ]
+        },
+        {
+          "stage_id": "T6_S2",
+          "tier": 2,
+          "tier_label": "Standard",
+          "prerequisite_stage_ids": [
+            "T6_S1"
+          ],
+          "exam": {
+            "questions_per_attempt": 12,
+            "pool_size": 35,
+            "passing_score_percent": 80,
+            "time_limit_seconds": 360,
+            "xp_reward": 400
+          },
+          "units": [
+            {
+              "unit_id": "T6_S01",
+              "title": "Geschlossene Poren in Blähton: Bewässerungsfrequenz",
+              "unlocks_categories": [
+                "hydro_recirc_t2"
+              ]
+            },
+            {
+              "unit_id": "T6_S02",
+              "title": "Rezirkulations-Chemie: pH-Drift und EC-Verschiebung im Tank",
+              "unlocks_categories": [
+                "hydro_recirc_monitor_t2"
+              ]
+            },
+            {
+              "unit_id": "T6_S03",
+              "title": "Gelöster Sauerstoff (DO) und Tanktemperatur im Kreislauf",
+              "unlocks_categories": [
+                "hydro_aeration_t2"
+              ]
+            },
+            {
+              "unit_id": "T6_S04",
+              "title": "Wasserhärte, Bicarbonat-Akkumulation und Mischwasser",
+              "unlocks_categories": [
+                "hydro_recirc_nutrients_t2"
+              ]
+            },
+            {
+              "unit_id": "T6_S05",
+              "title": "Substrat-Mischungen (Blähton-Kokos 1:1) als Hybrid-Puffer",
+              "unlocks_categories": [
+                "hydro_hybrid_media_t2"
+              ]
+            },
+            {
+              "unit_id": "T6_S06",
+              "title": "Biofilm-, Algen- und Wurzelpathogen-Prävention in Leitungen",
+              "unlocks_categories": [
+                "hydro_hygiene_t2"
+              ]
+            }
+          ]
+        },
+        {
+          "stage_id": "T6_S3",
+          "tier": 3,
+          "tier_label": "Experte",
+          "prerequisite_stage_ids": [
+            "T6_S2"
+          ],
+          "exam": {
+            "questions_per_attempt": 12,
+            "pool_size": 35,
+            "passing_score_percent": 80,
+            "time_limit_seconds": 360,
+            "xp_reward": 650
+          },
+          "units": [
+            {
+              "unit_id": "T6_X01",
+              "title": "Geschlossene Massenbilanz-Nachdosierung (Zero-Discharge)",
+              "unlocks_categories": [
+                "hydro_recirc_t3"
+              ]
+            },
+            {
+              "unit_id": "T6_X02",
+              "title": "Ballast-Ionen-Akkumulation und Teil-Entleerung",
+              "unlocks_categories": [
+                "meters_photometer_t3"
+              ]
+            },
+            {
+              "unit_id": "T6_X03",
+              "title": "Flutzyklus-Optimierung nach Wurzelrespiration und LAI",
+              "unlocks_categories": [
+                "hydro_valves_t3"
+              ]
+            },
+            {
+              "unit_id": "T6_X04",
+              "title": "Epidemiologie und Entkeimung in rezirkulierenden Tanks",
+              "unlocks_categories": [
+                "hydro_uvc_t3"
+              ]
+            },
+            {
+              "unit_id": "T6_X05",
+              "title": "Ionenselektive Sensorik (ISE) und Temperaturkompensation",
+              "unlocks_categories": [
+                "meters_inline_pro_t3"
+              ]
+            },
+            {
+              "unit_id": "T6_X06",
+              "title": "Hydraulische Druckverluste, Pumpenkennlinien und Wärmeeintrag",
+              "unlocks_categories": [
+                "hydro_mag_pumps_t3"
+              ]
+            },
+            {
+              "unit_id": "T6_X07",
+              "title": "Systemvergleich: Geschlossene Rezirkulation vs. Drain-to-Waste",
+              "unlocks_categories": [
+                "hydro_recirc_t3"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "track_id": "T7",
+      "slug": "substratfreie_hydro_aero",
+      "title": "Substratfreie Hydro- und Aero-Technik (DWC, NFT, Aeroponik)",
+      "shop_domain": "S01_growshop",
+      "is_mvp_core": false,
+      "stages": [
+        {
+          "stage_id": "T7_S1",
+          "tier": 1,
+          "tier_label": "Einsteiger",
+          "prerequisite_stage_ids": [],
+          "exam": {
+            "questions_per_attempt": 10,
+            "pool_size": 35,
+            "passing_score_percent": 80,
+            "time_limit_seconds": 300,
+            "xp_reward": 220
+          },
+          "units": [
+            {
+              "unit_id": "T7_E01",
+              "title": "DWC, NFT und Aeroponik im Vergleich",
+              "unlocks_categories": [
+                "hydro_dwc_t1"
+              ]
+            },
+            {
+              "unit_id": "T7_E02",
+              "title": "Inbetriebnahme eines DWC-Systems",
+              "unlocks_categories": [
+                "hydro_dwc_air_t1"
+              ]
+            },
+            {
+              "unit_id": "T7_E03",
+              "title": "Nährlösung ohne Substratpuffer: Tägliche Kontrollen",
+              "unlocks_categories": [
+                "hydro_nutrients_t1"
+              ]
+            },
+            {
+              "unit_id": "T7_E04",
+              "title": "Wurzelgesundheit erkennen und Notfallmaßnahmen",
+              "unlocks_categories": [
+                "hydro_dwc_safety_t1"
+              ]
+            }
+          ]
+        },
+        {
+          "stage_id": "T7_S2",
+          "tier": 2,
+          "tier_label": "Standard",
+          "prerequisite_stage_ids": [
+            "T7_S1"
+          ],
+          "exam": {
+            "questions_per_attempt": 12,
+            "pool_size": 35,
+            "passing_score_percent": 80,
+            "time_limit_seconds": 360,
+            "xp_reward": 450
+          },
+          "units": [
+            {
+              "unit_id": "T7_S01",
+              "title": "Sauerstoff-Löslichkeit, Wurzelrespiration und Hypoxie",
+              "unlocks_categories": [
+                "hydro_aeration_t2"
+              ]
+            },
+            {
+              "unit_id": "T7_S02",
+              "title": "RDWC (Rezirkulierende DWC) und thermische Tank-Stabilität",
+              "unlocks_categories": [
+                "hydro_rdwc_t2"
+              ]
+            },
+            {
+              "unit_id": "T7_S03",
+              "title": "NFT-Technik: Gefälle und Sauerstoffabfall",
+              "unlocks_categories": [
+                "hydro_nft_t2"
+              ]
+            },
+            {
+              "unit_id": "T7_S04",
+              "title": "Einstieg in die Aeroponik (Niederdruck-LPA)",
+              "unlocks_categories": [
+                "hydro_lpa_t2"
+              ]
+            },
+            {
+              "unit_id": "T7_S05",
+              "title": "Pythium-Wurzelfäule in Hydroponik: Prävention",
+              "unlocks_categories": [
+                "hydro_biocontrol_t2"
+              ]
+            },
+            {
+              "unit_id": "T7_S06",
+              "title": "Chelatisierte Mikronährstoffe und pH-Fenster in Wasserkultur",
+              "unlocks_categories": [
+                "hydro_nutrients_t2"
+              ]
+            }
+          ]
+        },
+        {
+          "stage_id": "T7_S3",
+          "tier": 3,
+          "tier_label": "Experte",
+          "prerequisite_stage_ids": [
+            "T7_S2"
+          ],
+          "exam": {
+            "questions_per_attempt": 12,
+            "pool_size": 35,
+            "passing_score_percent": 80,
+            "time_limit_seconds": 360,
+            "xp_reward": 700
+          },
+          "units": [
+            {
+              "unit_id": "T7_X01",
+              "title": "Hochdruck-Aeroponik (HPA): Tröpfchengröße und Fluidphysik",
+              "unlocks_categories": [
+                "hydro_hpa_t3"
+              ]
+            },
+            {
+              "unit_id": "T7_X02",
+              "title": "Wurzel-Spross-Allokation und Impulssteuerung in Aero",
+              "unlocks_categories": [
+                "hydro_hpa_t3"
+              ]
+            },
+            {
+              "unit_id": "T7_X03",
+              "title": "Sauerstoff-Übersättigung (Oxy-Fertigation)",
+              "unlocks_categories": [
+                "hydro_oxy_t3"
+              ]
+            },
+            {
+              "unit_id": "T7_X04",
+              "title": "Aktives Wurzel-Thermomanagement und Chiller",
+              "unlocks_categories": [
+                "hydro_chiller_t3"
+              ]
+            },
+            {
+              "unit_id": "T7_X05",
+              "title": "Hochverfügbarkeits-Engineering und USV-Redundanz",
+              "unlocks_categories": [
+                "hydro_redundancy_t3"
+              ]
+            },
+            {
+              "unit_id": "T7_X06",
+              "title": "Sterile vs. biologische Hydro-Protokolle und ORP",
+              "unlocks_categories": [
+                "meters_orp_t3"
+              ]
+            },
+            {
+              "unit_id": "T7_X07",
+              "title": "Aquaponik-Schnittstelle, NaCl-Modulation und Kalium",
+              "unlocks_categories": [
+                "hydro_k_supplement_t3"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "track_id": "T8",
+      "slug": "genetik_samen_stecklinge",
+      "title": "Genetik, Samen und Stecklinge",
+      "shop_domain": "S02_seedshop",
+      "is_mvp_core": true,
+      "catalog_file": "data/seedshop_catalog.json",
+      "stages": [
+        {
+          "stage_id": "T8_S1",
+          "tier": 1,
+          "tier_label": "Einsteiger",
+          "prerequisite_stage_ids": [],
+          "exam": {
+            "questions_per_attempt": 10,
+            "pool_size": 35,
+            "passing_score_percent": 80,
+            "time_limit_seconds": 300,
+            "xp_reward": 200
+          },
+          "units": [
+            {
+              "unit_id": "T8_E01",
+              "title": "Rechtsstand Saatgut und Stecklinge in Deutschland",
+              "unlocks_categories": [
+                "seedshop_tier1_legal",
+                "seedshop_tier1_clones"
+              ]
+            },
+            {
+              "unit_id": "T8_E02",
+              "title": "Geschlechtsausprägung: Weiblich, männlich, regulär und feminisiert",
+              "unlocks_categories": [
+                "seedshop_tier1_reg_fem"
+              ]
+            },
+            {
+              "unit_id": "T8_E03",
+              "title": "Photoperiodische vs. Autoflowering-Genetik",
+              "unlocks_categories": [
+                "seedshop_tier1_auto_photo",
+                "seedshop_tier1_clones"
+              ]
+            },
+            {
+              "unit_id": "T8_E04",
+              "title": "Saatgut-Lagerung, Keimphysiologie und frühe Sämlings-Sicherheit",
+              "unlocks_categories": [
+                "seedshop_tier1_germination"
+              ]
+            }
+          ]
+        },
+        {
+          "stage_id": "T8_S2",
+          "tier": 2,
+          "tier_label": "Standard",
+          "prerequisite_stage_ids": [
+            "T8_S1"
+          ],
+          "exam": {
+            "questions_per_attempt": 12,
+            "pool_size": 35,
+            "passing_score_percent": 80,
+            "time_limit_seconds": 360,
+            "xp_reward": 400
+          },
+          "units": [
+            {
+              "unit_id": "T8_S01",
+              "title": "Chemotypen (I-V) statt Indica/Sativa-Mythen",
+              "unlocks_categories": [
+                "seedshop_tier2_chemotypes",
+                "seedshop_tier2_clones"
+              ]
+            },
+            {
+              "unit_id": "T8_S02",
+              "title": "Genetik der Blüteinduktion: Kritische Tageslänge und Autoflower1",
+              "unlocks_categories": [
+                "seedshop_tier2_photoperiod"
+              ]
+            },
+            {
+              "unit_id": "T8_S03",
+              "title": "Stecklings-Physiologie und vegetative Bewurzelung",
+              "unlocks_categories": [
+                "seedshop_tier2_clones"
+              ]
+            },
+            {
+              "unit_id": "T8_S04",
+              "title": "Phänotyp-Streuung, Heterosis (F1) und GxE",
+              "unlocks_categories": [
+                "seedshop_tier2_f1"
+              ]
+            },
+            {
+              "unit_id": "T8_S05",
+              "title": "Intersexualität (Zwitter): Genetik, Stress und Ertragsfolgen",
+              "unlocks_categories": [
+                "seedshop_tier2_stability"
+              ]
+            },
+            {
+              "unit_id": "T8_S06",
+              "title": "Agronomische Trait-Selektion: Blütezeit, Stretch und Schimmelresistenz",
+              "unlocks_categories": [
+                "seedshop_tier2_outdoor_traits",
+                "seedshop_tier2_clones"
+              ]
+            }
+          ]
+        },
+        {
+          "stage_id": "T8_S3",
+          "tier": 3,
+          "tier_label": "Experte",
+          "prerequisite_stage_ids": [
+            "T8_S2"
+          ],
+          "exam": {
+            "questions_per_attempt": 12,
+            "pool_size": 35,
+            "passing_score_percent": 80,
+            "time_limit_seconds": 360,
+            "xp_reward": 650
+          },
+          "units": [
+            {
+              "unit_id": "T8_X01",
+              "title": "Populationsgenetik, Inzuchtlinien (IBL) und Backcross",
+              "unlocks_categories": [
+                "seedshop_tier3_ibl"
+              ]
+            },
+            {
+              "unit_id": "T8_X02",
+              "title": "Polyploidie: Diploide (2n), Triploide (3n) und Tetraploide (4n)",
+              "unlocks_categories": [
+                "seedshop_tier3_triploid",
+                "seedshop_tier3_hlvd_cuts"
+              ]
+            },
+            {
+              "unit_id": "T8_X03",
+              "title": "Chemische Geschlechtsumkehr (STS) und Feminisierungs-Physiologie",
+              "unlocks_categories": [
+                "seedshop_tier3_breeding"
+              ]
+            },
+            {
+              "unit_id": "T8_X04",
+              "title": "Somatische Mutationen, Mosaizismus und Clonal Decay",
+              "unlocks_categories": [
+                "seedshop_tier3_mothercare",
+                "seedshop_tier3_hlvd_cuts"
+              ]
+            },
+            {
+              "unit_id": "T8_X05",
+              "title": "Molekulare Marker-Diagnostik (SCAR, SNP/PACE)",
+              "unlocks_categories": [
+                "seedshop_tier3_marker",
+                "seedshop_tier3_hlvd_cuts"
+              ]
+            },
+            {
+              "unit_id": "T8_X06",
+              "title": "Genetische Krankheitsresistenzen und Pathogen-Freiheit (HLVd)",
+              "unlocks_categories": [
+                "seedshop_tier3_hlvd_cuts"
+              ]
+            },
+            {
+              "unit_id": "T8_X07",
+              "title": "Biochemische Genetik: Trichom-Entwicklung und Biosynthesewege",
+              "unlocks_categories": [
+                "seedshop_tier3_elite_resin",
+                "seedshop_tier3_hlvd_cuts"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "track_id": "T9",
+      "slug": "ernte_trocknung_curing",
+      "title": "Ernte, Trocknung und Lagerung / Curing",
+      "shop_domain": "S01_growshop",
+      "is_mvp_core": true,
+      "stages": [
+        {
+          "stage_id": "T9_S1",
+          "tier": 1,
+          "tier_label": "Einsteiger",
+          "prerequisite_stage_ids": [],
+          "exam": {
+            "questions_per_attempt": 10,
+            "pool_size": 35,
+            "passing_score_percent": 80,
+            "time_limit_seconds": 300,
+            "xp_reward": 220
+          },
+          "units": [
+            {
+              "unit_id": "T9_E01",
+              "title": "KCanG-Pflichten bei Ernte, Trockengewicht und Entsorgung",
+              "unlocks_categories": [
+                "post_harvest_scales_t1"
+              ]
+            },
+            {
+              "unit_id": "T9_E02",
+              "title": "Erntezeitpunkt bestimmen: Blütenreife und Trichom-Inspektion",
+              "unlocks_categories": [
+                "post_harvest_loupes_t1"
+              ]
+            },
+            {
+              "unit_id": "T9_E03",
+              "title": "Sauberes Ernten, Grob-Trimmen und Masseverlust-Kalkulation",
+              "unlocks_categories": [
+                "post_harvest_basic_t1"
+              ]
+            },
+            {
+              "unit_id": "T9_E04",
+              "title": "Sicheres Trocknen im Dunkeln (Klima und Luftbewegung)",
+              "unlocks_categories": [
+                "post_harvest_drying_t1"
+              ]
+            },
+            {
+              "unit_id": "T9_E05",
+              "title": "Einstieg in das Curing und sichere Lagerung im Glas",
+              "unlocks_categories": [
+                "post_harvest_jars_t1"
+              ]
+            }
+          ]
+        },
+        {
+          "stage_id": "T9_S2",
+          "tier": 2,
+          "tier_label": "Standard",
+          "prerequisite_stage_ids": [
+            "T9_S1"
+          ],
+          "exam": {
+            "questions_per_attempt": 12,
+            "pool_size": 35,
+            "passing_score_percent": 80,
+            "time_limit_seconds": 360,
+            "xp_reward": 420
+          },
+          "units": [
+            {
+              "unit_id": "T9_S01",
+              "title": "Quantitative Reifekinetik: Masse- vs. Cannabinoid-Verlauf",
+              "unlocks_categories": [
+                "post_harvest_microscope_t2"
+              ]
+            },
+            {
+              "unit_id": "T9_S02",
+              "title": "Nass- vs. Trockentrimmen: Cannabinoid- und Terpen-Trade-offs",
+              "unlocks_categories": [
+                "post_harvest_trim_t2"
+              ]
+            },
+            {
+              "unit_id": "T9_S03",
+              "title": "Trocknungsphysik: Konstante vs. fallende Trocknungsrate",
+              "unlocks_categories": [
+                "post_harvest_drytent_t2"
+              ]
+            },
+            {
+              "unit_id": "T9_S04",
+              "title": "Biochemie des Curings: Chlorophyll-, Stärke- und Zuckerabbau",
+              "unlocks_categories": [
+                "post_harvest_violet_t2"
+              ]
+            },
+            {
+              "unit_id": "T9_S05",
+              "title": "Zwei-Wege-Feuchtigkeitsregulierung und Gleichgewichtsfeuchte",
+              "unlocks_categories": [
+                "post_harvest_humidity_packs_t2"
+              ]
+            },
+            {
+              "unit_id": "T9_S06",
+              "title": "Lagerfaktoren: Licht, Temperatur und Zerkleinerungsgrad",
+              "unlocks_categories": [
+                "post_harvest_storage_t2"
+              ]
+            }
+          ]
+        },
+        {
+          "stage_id": "T9_S3",
+          "tier": 3,
+          "tier_label": "Experte",
+          "prerequisite_stage_ids": [
+            "T9_S2"
+          ],
+          "exam": {
+            "questions_per_attempt": 12,
+            "pool_size": 35,
+            "passing_score_percent": 80,
+            "time_limit_seconds": 360,
+            "xp_reward": 680
+          },
+          "units": [
+            {
+              "unit_id": "T9_X01",
+              "title": "Wasseraktivität (aw) vs. Feuchtegehalt und Sorptionsisothermen",
+              "unlocks_categories": [
+                "post_harvest_aw_meter_t3"
+              ]
+            },
+            {
+              "unit_id": "T9_X02",
+              "title": "Mikrobiologische Kontamination, TYM-Schwellen und Hygiene",
+              "unlocks_categories": [
+                "post_harvest_sterile_t3"
+              ]
+            },
+            {
+              "unit_id": "T9_X03",
+              "title": "Terpen-Verflüchtigungskinetik: Monoterpene vs. Sesquiterpene",
+              "unlocks_categories": [
+                "post_harvest_dewpoint_t3"
+              ]
+            },
+            {
+              "unit_id": "T9_X04",
+              "title": "Reaktionskinetik 1. Ordnung: Decarboxylierung und Oxidation",
+              "unlocks_categories": [
+                "post_harvest_lab_monitor_t3"
+              ]
+            },
+            {
+              "unit_id": "T9_X05",
+              "title": "Fortschrittliche Trocknungstechnologien im Vergleich",
+              "unlocks_categories": [
+                "post_harvest_racks_t3"
+              ]
+            },
+            {
+              "unit_id": "T9_X06",
+              "title": "Langzeit-Konservierung: Schutzgas (MAP / N2) und Tieftemperatur",
+              "unlocks_categories": [
+                "post_harvest_map_storage_t3"
+              ]
+            },
+            {
+              "unit_id": "T9_X07",
+              "title": "Zerstörungsfreie Endpunkt-Kontrolle und Standardisierung",
+              "unlocks_categories": [
+                "post_harvest_precision_scale_t3"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "special_seminars": [
+    {
+      "seminar_id": "SEM_01",
+      "title": "Smart Grow-Controller und Sensorik",
+      "recommended_prerequisite": "T1_S2",
+      "units_count": 3,
+      "exam": {
+        "questions_per_attempt": 6,
+        "pool_size": 20,
+        "passing_score_percent": 80,
+        "time_limit_seconds": 180,
+        "xp_reward": 350
+      },
+      "unlocks_categories": [
+        "sem_01_controller"
+      ]
+    },
+    {
+      "seminar_id": "SEM_02",
+      "title": "Aktive Klimatisierung (HVAC)",
+      "recommended_prerequisite": "T1_S2",
+      "units_count": 3,
+      "exam": {
+        "questions_per_attempt": 6,
+        "pool_size": 20,
+        "passing_score_percent": 80,
+        "time_limit_seconds": 180,
+        "xp_reward": 350
+      },
+      "unlocks_categories": [
+        "sem_02_hvac"
+      ]
+    },
+    {
+      "seminar_id": "SEM_03",
+      "title": "Automatisierte Bewässerung, Fertigation und Wasseraufbereitung",
+      "recommended_prerequisite": "T1_S1",
+      "units_count": 3,
+      "exam": {
+        "questions_per_attempt": 6,
+        "pool_size": 20,
+        "passing_score_percent": 80,
+        "time_limit_seconds": 180,
+        "xp_reward": 350
+      },
+      "unlocks_categories": [
+        "sem_03_irrigation_ro"
+      ]
+    },
+    {
+      "seminar_id": "SEM_04",
+      "title": "Automatisierte Erntetechnik und Trimmer",
+      "recommended_prerequisite": "T9_S1",
+      "units_count": 3,
+      "exam": {
+        "questions_per_attempt": 6,
+        "pool_size": 20,
+        "passing_score_percent": 80,
+        "time_limit_seconds": 180,
+        "xp_reward": 350
+      },
+      "unlocks_categories": [
+        "sem_04_trimmer"
+      ]
+    },
+    {
+      "seminar_id": "SEM_05",
+      "title": "Automatische Trocknungs- und Curing-Geräte",
+      "recommended_prerequisite": "T9_S2",
+      "units_count": 3,
+      "exam": {
+        "questions_per_attempt": 6,
+        "pool_size": 20,
+        "passing_score_percent": 80,
+        "time_limit_seconds": 180,
+        "xp_reward": 400
+      },
+      "unlocks_categories": [
+        "sem_05_dry_cabinet"
+      ]
+    },
+    {
+      "seminar_id": "SEM_06",
+      "title": "CO2-Supplementierung und Spektral-Tuning",
+      "recommended_prerequisite": "T1_S3",
+      "units_count": 3,
+      "exam": {
+        "questions_per_attempt": 6,
+        "pool_size": 20,
+        "passing_score_percent": 80,
+        "time_limit_seconds": 180,
+        "xp_reward": 450
+      },
+      "unlocks_categories": [
+        "sem_06_co2_spectral"
+      ]
+    },
+    {
+      "seminar_id": "SEM_07",
+      "title": "Pflanzentraining und Lichtmessung",
+      "recommended_prerequisite": "T1_S2",
+      "units_count": 3,
+      "exam": {
+        "questions_per_attempt": 6,
+        "pool_size": 20,
+        "passing_score_percent": 80,
+        "time_limit_seconds": 180,
+        "xp_reward": 350
+      },
+      "unlocks_categories": [
+        "sem_07_training_par"
+      ]
+    },
+    {
+      "seminar_id": "SEM_08",
+      "title": "Integrierter Pflanzenschutz (IPM) und Hygiene",
+      "recommended_prerequisite": "T1_S2",
+      "units_count": 3,
+      "exam": {
+        "questions_per_attempt": 6,
+        "pool_size": 20,
+        "passing_score_percent": 80,
+        "time_limit_seconds": 180,
+        "xp_reward": 350
+      },
+      "unlocks_categories": [
+        "sem_08_ipm_hygiene"
+      ]
+    }
+  ]
+}

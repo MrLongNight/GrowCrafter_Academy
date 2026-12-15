@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+- [D] GrowCrafter-Academy-Daten- und Dokumentationspaket aus `docs/growcrafter_academy_data_and_docs.zip` vollständig nach `docs/growcrafter_academy_data_and_docs/` entpackt (7 Dateien).
+
 - [M8] M8.6 Shop-UI vollständig umgesetzt und CI-validiert: sieben kursgesteuerte Kategorien, Sperrhinweise, Artikelkarten mit Preisen/Spezifikationen, Kaufbestätigung, Wallet-/Inventartransaktion, Inventaransicht und Ausrüstungsplatzierung; Shop in Academy-Navigation integriert. Shop-Regressionstests stabilisiert; DEV · Quality Checks #49459352518 und Android Release APK Build #49459352597 auf Commit `c7b43c2` erfolgreich.
 - [M8] M8.7 Grow-Room-Management umgesetzt und CI-validiert: drei Pflanzplätze, Pflanzenstatus und Diagnose, einstellbares Gießen, Düngen, Lichtzeitplan, Lampenabstand, Lüftersteuerung, Klimaanzeige und Aktionshistorie. `SimulationEngine` persistiert bis zu zwei Umwelt-/Pflanzstatus-Samples je Simulationsdatum im `GrowJournal`; Verlaufsdiagramm im Screen. Job-Schichtprüfung nutzt `ActionContext`/`JobDef` mit fail-safe Sperre bei fehlender Jobdefinition. DEV · Quality Checks #49465522881 und Android APK Build #49465329368 erfolgreich.
 

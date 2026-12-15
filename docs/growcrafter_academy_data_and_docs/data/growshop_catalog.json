@@ -1,0 +1,3650 @@
+{
+  "schema_version": "1.0.0",
+  "project": "GrowCrafter Academy",
+  "shop_id": "S01_growshop",
+  "shop_name": "GrowCrafter Fach-Growshop",
+  "scope": "equipment_substrates_nutrients_meters_postharvest_seminars_only",
+  "excluded_domains": [
+    "S02_seedshop (Saatgut & Stecklinge folgen separat in seedshop_catalog.json)"
+  ],
+  "currency": {
+    "name": "Coins",
+    "eur_conversion_rate": 1.0
+  },
+  "brands": [
+    {
+      "brand_id": "gluehwurm",
+      "name": "GlühWurm Basics",
+      "positioning": "budget",
+      "specialty": "Beleuchtung & Timer"
+    },
+    {
+      "brand_id": "photonenfuchs",
+      "name": "PhotonenFuchs",
+      "positioning": "mid",
+      "specialty": "LED-Beleuchtung & Lichtmessung"
+    },
+    {
+      "brand_id": "helioscraft",
+      "name": "HeliosCraft Lab",
+      "positioning": "premium",
+      "specialty": "Hocheffizienz-ePAR-Beleuchtung"
+    },
+    {
+      "brand_id": "spektrawerk",
+      "name": "SpektraWerk",
+      "positioning": "premium",
+      "specialty": "Dual-Channel- & Spektral-LEDs"
+    },
+    {
+      "brand_id": "zeltfalter",
+      "name": "ZeltFalter",
+      "positioning": "budget",
+      "specialty": "Einsteiger-Zelte, Schlösser & Schutz"
+    },
+    {
+      "brand_id": "dunkelkammer",
+      "name": "DunkelKammer GmbH",
+      "positioning": "mid",
+      "specialty": "Lichtdichte Growzelte & Trockenboxen"
+    },
+    {
+      "brand_id": "klimabunker",
+      "name": "KlimaBunker Pro",
+      "positioning": "premium",
+      "specialty": "Isolierte Kabinen & Gewächshäuser"
+    },
+    {
+      "brand_id": "sturmkiste",
+      "name": "SturmKiste",
+      "positioning": "budget",
+      "specialty": "Günstige Abluft- & Umluft-Sets"
+    },
+    {
+      "brand_id": "brummfrei",
+      "name": "BrummFrei Klima AG",
+      "positioning": "mid",
+      "specialty": "Leise EC-Lüftung & Heizung"
+    },
+    {
+      "brand_id": "kohlekopf",
+      "name": "KohleKopf Filtertechnik",
+      "positioning": "mid",
+      "specialty": "Aktivkohle- & Geruchsfilter"
+    },
+    {
+      "brand_id": "aerovortex",
+      "name": "AeroVortex Engineering",
+      "positioning": "premium",
+      "specialty": "Premium-HVAC, HEPA & CO2-Technik"
+    },
+    {
+      "brand_id": "topftruppe",
+      "name": "TopfTruppe",
+      "positioning": "budget",
+      "specialty": "Standard-Töpfe, Wannen & Basis-Substrat"
+    },
+    {
+      "brand_id": "wurzelwerkstatt",
+      "name": "WurzelWerkstatt",
+      "positioning": "mid",
+      "specialty": "Air-Prune-Töpfe, Erden & Training"
+    },
+    {
+      "brand_id": "humusheld",
+      "name": "HumusHeld Organik",
+      "positioning": "premium",
+      "specialty": "Living Soil, No-Till-Beete & Kompost"
+    },
+    {
+      "brand_id": "faserfluss",
+      "name": "FaserFluss Substrate",
+      "positioning": "mid",
+      "specialty": "Kokos, Steinwolle & Drain-Tische"
+    },
+    {
+      "brand_id": "hydrowelle",
+      "name": "HydroWelle Systems",
+      "positioning": "mid",
+      "specialty": "Blähton, Ebbe-Flut, DWC, RDWC & NFT"
+    },
+    {
+      "brand_id": "nebelkraft",
+      "name": "NebelKraft Tech",
+      "positioning": "premium",
+      "specialty": "Niederdruck- & Hochdruck-Aeroponik"
+    },
+    {
+      "brand_id": "giessfix",
+      "name": "GießFix",
+      "positioning": "budget",
+      "specialty": "Einfache Basis-Flüssig- & Langzeitdünger"
+    },
+    {
+      "brand_id": "ionenmeister",
+      "name": "IonenMeister",
+      "positioning": "mid",
+      "specialty": "Phasen-Dünger, CalMag & Chelate"
+    },
+    {
+      "brand_id": "stoechiolab",
+      "name": "StöchioLab",
+      "positioning": "premium",
+      "specialty": "Hochreine Einzelsalze & Silizium"
+    },
+    {
+      "brand_id": "mikrobionik",
+      "name": "MikroBionik",
+      "positioning": "premium",
+      "specialty": "AMF, PGPR, Nützlinge & Biokontrolle"
+    },
+    {
+      "brand_id": "pimaldaumen",
+      "name": "PiMalDaumen Tools",
+      "positioning": "budget",
+      "specialty": "Günstige Mess- & Test-Stifte"
+    },
+    {
+      "brand_id": "messenmachtsinn",
+      "name": "MessenMachtSinn",
+      "positioning": "mid",
+      "specialty": "Kalibrierbare pH/EC- & Klima-Meter"
+    },
+    {
+      "brand_id": "praezisonde",
+      "name": "PräziSonde Instruments",
+      "positioning": "premium",
+      "specialty": "Labor-Sonden, TDR, aw-Meter & Spektrometer"
+    },
+    {
+      "brand_id": "klimahirn",
+      "name": "KlimaHirn Automation",
+      "positioning": "premium",
+      "specialty": "Smart-Controller & Dosier-Automaten"
+    },
+    {
+      "brand_id": "scherestein",
+      "name": "SchereStein Ernte",
+      "positioning": "budget",
+      "specialty": "Erntescheren, Trockennetze & Trimmer"
+    },
+    {
+      "brand_id": "klimaglas",
+      "name": "KlimaGlas",
+      "positioning": "mid",
+      "specialty": "Curing-Gläser, Violettglas & Puffer-Packs"
+    },
+    {
+      "brand_id": "curingtresor",
+      "name": "CuringTresor",
+      "positioning": "premium",
+      "specialty": "Trockenschränke, MAP & Lager-Safes"
+    }
+  ],
+  "products": [
+    {
+      "id": "sec_t1_01",
+      "category": "security_kcang",
+      "subcategory": "indoor_lock",
+      "tier": 1,
+      "tier_slot": "budget_pick",
+      "brand_id": "zeltfalter",
+      "name": "KlippSchloss 30",
+      "price_eur": 9,
+      "price_coins": 9,
+      "unlock_any_of": [
+        "T1_E01"
+      ],
+      "consumable": false,
+      "durability_grows": 6,
+      "sim_stats": {
+        "kcang_indoor_lock": true,
+        "storage_lock": false
+      },
+      "tradeoff_summary": "Günstigstes Zahlenschloss für Zelt-Reißverschlüsse; Lagerbox separat nötig."
+    },
+    {
+      "id": "sec_t1_02",
+      "category": "security_kcang",
+      "subcategory": "indoor_lock",
+      "tier": 1,
+      "tier_slot": "balanced",
+      "brand_id": "dunkelkammer",
+      "name": "SafeZip Doppel-Set",
+      "price_eur": 22,
+      "price_coins": 22,
+      "unlock_any_of": [
+        "T1_E01"
+      ],
+      "consumable": false,
+      "durability_grows": 12,
+      "sim_stats": {
+        "kcang_indoor_lock": true,
+        "storage_lock": true,
+        "storage_capacity_g": 50
+      },
+      "tradeoff_summary": "Sichert Growzelt und eine abschließbare 50-g-Erntebox in einem Paket."
+    },
+    {
+      "id": "sec_t1_03",
+      "category": "security_kcang",
+      "subcategory": "indoor_lock",
+      "tier": 1,
+      "tier_slot": "best_in_tier",
+      "brand_id": "klimabunker",
+      "name": "BioRiegel Stahl-Set",
+      "price_eur": 36,
+      "price_coins": 36,
+      "unlock_any_of": [
+        "T1_E01"
+      ],
+      "consumable": false,
+      "durability_grows": 25,
+      "sim_stats": {
+        "kcang_indoor_lock": true,
+        "storage_lock": true,
+        "odor_seal_storage": true
+      },
+      "tradeoff_summary": "Extrem robustes Zahlenschloss + geruchsdichte Metall-Lagerkassette."
+    },
+    {
+      "id": "sec_t1_out_01",
+      "category": "security_kcang",
+      "subcategory": "outdoor_protection",
+      "tier": 1,
+      "tier_slot": "budget_pick",
+      "brand_id": "zeltfalter",
+      "name": "Balkon-Sichtschutz & Gitter-Riegel",
+      "price_eur": 35,
+      "price_coins": 35,
+      "unlock_any_of": [
+        "T2_E01"
+      ],
+      "consumable": false,
+      "durability_grows": 4,
+      "sim_stats": {
+        "kcang_outdoor_lock": true,
+        "wind_reduction_pct": 20,
+        "rain_protection": false
+      },
+      "tradeoff_summary": "Erfüllt § 10 KCanG auf dem Balkon; kein Regenschutz im Herbst."
+    },
+    {
+      "id": "sec_t1_out_02",
+      "category": "security_kcang",
+      "subcategory": "outdoor_protection",
+      "tier": 1,
+      "tier_slot": "balanced",
+      "brand_id": "dunkelkammer",
+      "name": "Balkon-Kleingewächshaus Lock",
+      "price_eur": 68,
+      "price_coins": 68,
+      "unlock_any_of": [
+        "T2_E01"
+      ],
+      "consumable": false,
+      "durability_grows": 6,
+      "sim_stats": {
+        "kcang_outdoor_lock": true,
+        "wind_reduction_pct": 45,
+        "rain_protection": true,
+        "temp_buffer_c": 2.0
+      },
+      "tradeoff_summary": "Abschließbare Folien-Haube mit Reißverschluss-Schloss und Regenschutz."
+    },
+    {
+      "id": "sec_t1_out_03",
+      "category": "security_kcang",
+      "subcategory": "outdoor_protection",
+      "tier": 1,
+      "tier_slot": "best_in_tier",
+      "brand_id": "wurzelwerkstatt",
+      "name": "SafeBalcony Alurahmen-Gitter",
+      "price_eur": 94,
+      "price_coins": 94,
+      "unlock_any_of": [
+        "T2_E01"
+      ],
+      "consumable": false,
+      "durability_grows": 15,
+      "sim_stats": {
+        "kcang_outdoor_lock": true,
+        "wind_reduction_pct": 35,
+        "rain_protection": false,
+        "airflow_loss_pct": 5
+      },
+      "tradeoff_summary": "Abschließbares Aluminium-Sicherheitsgitter ohne Hitzestau im Sommer."
+    },
+    {
+      "id": "tent_t1_01",
+      "category": "tents_structures",
+      "subcategory": "indoor_tent",
+      "tier": 1,
+      "tier_slot": "budget_pick",
+      "brand_id": "zeltfalter",
+      "name": "StartBox 80 (80x80x160 cm)",
+      "price_eur": 69,
+      "price_coins": 69,
+      "unlock_any_of": [
+        "T1_E02"
+      ],
+      "consumable": false,
+      "durability_grows": 3,
+      "sim_stats": {
+        "area_m2": 0.64,
+        "height_cm": 160,
+        "reflectivity": 0.82,
+        "light_leak_risk": 0.08,
+        "max_pots": 3
+      },
+      "tradeoff_summary": "Sehr günstig, aber dünne 210D-Folie mit leichtem Störlichtrisiko nach 3 Grows."
+    },
+    {
+      "id": "tent_t1_02",
+      "category": "tents_structures",
+      "subcategory": "indoor_tent",
+      "tier": 1,
+      "tier_slot": "balanced",
+      "brand_id": "dunkelkammer",
+      "name": "EcoGrow 80 (80x80x180 cm)",
+      "price_eur": 95,
+      "price_coins": 95,
+      "unlock_any_of": [
+        "T1_E02"
+      ],
+      "consumable": false,
+      "durability_grows": 8,
+      "sim_stats": {
+        "area_m2": 0.64,
+        "height_cm": 180,
+        "reflectivity": 0.92,
+        "light_leak_risk": 0.01,
+        "max_pots": 3
+      },
+      "tradeoff_summary": "Lichtdichtes 600D-Mylar und 20 cm mehr Höhe für den Blüte-Stretch."
+    },
+    {
+      "id": "tent_t1_03",
+      "category": "tents_structures",
+      "subcategory": "indoor_tent",
+      "tier": 1,
+      "tier_slot": "best_in_tier",
+      "brand_id": "wurzelwerkstatt",
+      "name": "HomeTent 90 (90x90x180 cm)",
+      "price_eur": 119,
+      "price_coins": 119,
+      "unlock_any_of": [
+        "T1_E02"
+      ],
+      "consumable": false,
+      "durability_grows": 10,
+      "sim_stats": {
+        "area_m2": 0.81,
+        "height_cm": 180,
+        "reflectivity": 0.94,
+        "light_leak_risk": 0.0,
+        "max_pots": 3
+      },
+      "tradeoff_summary": "Bequem Platz für 3 große Töpfe und verstärkte Ecken für stabilen Unterdruck."
+    },
+    {
+      "id": "tent_t2_01",
+      "category": "tents_structures",
+      "subcategory": "indoor_tent",
+      "tier": 2,
+      "tier_slot": "budget_pick",
+      "brand_id": "dunkelkammer",
+      "name": "ProLine 100 (100x100x200 cm)",
+      "price_eur": 159,
+      "price_coins": 159,
+      "unlock_any_of": [
+        "T1_S06"
+      ],
+      "consumable": false,
+      "durability_grows": 12,
+      "sim_stats": {
+        "area_m2": 1.0,
+        "height_cm": 200,
+        "reflectivity": 0.96,
+        "light_leak_risk": 0.0,
+        "max_pots": 3
+      },
+      "tradeoff_summary": "1680D-Gewebe, doppelte Lichtfallen, 22-mm-Gestänge für schwere LEDs/AKF."
+    },
+    {
+      "id": "tent_t2_02",
+      "category": "tents_structures",
+      "subcategory": "indoor_tent",
+      "tier": 2,
+      "tier_slot": "balanced",
+      "brand_id": "klimabunker",
+      "name": "AeroShell 100 (inkl. Anti-Unterdruck-Stangen)",
+      "price_eur": 189,
+      "price_coins": 189,
+      "unlock_any_of": [
+        "T1_S06"
+      ],
+      "consumable": false,
+      "durability_grows": 16,
+      "sim_stats": {
+        "area_m2": 1.0,
+        "height_cm": 200,
+        "reflectivity": 0.96,
+        "thermal_loss_reduction_pct": 10,
+        "max_pots": 3
+      },
+      "tradeoff_summary": "Seitenwände ziehen sich bei starker Abluft nicht zusammen; stabileres Klima."
+    },
+    {
+      "id": "tent_t2_03",
+      "category": "tents_structures",
+      "subcategory": "indoor_tent",
+      "tier": 2,
+      "tier_slot": "best_in_tier",
+      "brand_id": "wurzelwerkstatt",
+      "name": "DualBay 120x60 Panorama",
+      "price_eur": 215,
+      "price_coins": 215,
+      "unlock_any_of": [
+        "T1_S06"
+      ],
+      "consumable": false,
+      "durability_grows": 16,
+      "sim_stats": {
+        "area_m2": 0.72,
+        "height_cm": 200,
+        "reflectivity": 0.97,
+        "airflow_uniformity": 0.92,
+        "max_pots": 3
+      },
+      "tradeoff_summary": "Perfekt für 3 Pflanzen in Reihe (wie in S04_schlafzimmer_growzelt) mit direktem Zugriff."
+    },
+    {
+      "id": "tent_t3_01",
+      "category": "tents_structures",
+      "subcategory": "indoor_tent",
+      "tier": 3,
+      "tier_slot": "budget_pick",
+      "brand_id": "klimabunker",
+      "name": "IsoVault 120 (Akustik- & Thermowand)",
+      "price_eur": 329,
+      "price_coins": 329,
+      "unlock_any_of": [
+        "T1_X03",
+        "T1_X07"
+      ],
+      "consumable": false,
+      "durability_grows": 25,
+      "sim_stats": {
+        "area_m2": 0.96,
+        "height_cm": 210,
+        "reflectivity": 0.98,
+        "thermal_loss_reduction_pct": 35,
+        "noise_dampening_db": 8,
+        "max_pots": 3
+      },
+      "tradeoff_summary": "Spart spürbar Heiz-/Kühlenergie und dämpft Lüftergeräusche im Schlafzimmer."
+    },
+    {
+      "id": "tent_t3_02",
+      "category": "tents_structures",
+      "subcategory": "indoor_tent",
+      "tier": 3,
+      "tier_slot": "balanced",
+      "brand_id": "aerovortex",
+      "name": "LabChamber S3 (Cleanroom-Dichtlippen)",
+      "price_eur": 419,
+      "price_coins": 419,
+      "unlock_any_of": [
+        "T1_X03",
+        "T1_X07"
+      ],
+      "consumable": false,
+      "durability_grows": 30,
+      "sim_stats": {
+        "area_m2": 1.0,
+        "height_cm": 210,
+        "reflectivity": 0.98,
+        "co2_sealed_ready": true,
+        "thermal_loss_reduction_pct": 40,
+        "max_pots": 3
+      },
+      "tradeoff_summary": "Gasdicht für effiziente CO2-Begasung (SEM_06) und minimalen Sporeneintrag."
+    },
+    {
+      "id": "tent_t3_03",
+      "category": "tents_structures",
+      "subcategory": "indoor_tent",
+      "tier": 3,
+      "tier_slot": "best_in_tier",
+      "brand_id": "klimabunker",
+      "name": "StealthSchrank Eiche (Möbel-Growkabine)",
+      "price_eur": 589,
+      "price_coins": 589,
+      "unlock_any_of": [
+        "T1_X07"
+      ],
+      "consumable": false,
+      "durability_grows": 40,
+      "sim_stats": {
+        "area_m2": 0.84,
+        "height_cm": 210,
+        "reflectivity": 0.98,
+        "thermal_loss_reduction_pct": 45,
+        "noise_dampening_db": 14,
+        "kcang_indoor_lock": true,
+        "max_pots": 3
+      },
+      "tradeoff_summary": "Vollisolierte Design-Kabine mit integriertem Schloss — flüsterleise und wohnzimmertauglich."
+    },
+    {
+      "id": "out_sh_t2_01",
+      "category": "tents_structures",
+      "subcategory": "outdoor_shelter",
+      "tier": 2,
+      "tier_slot": "budget_pick",
+      "brand_id": "zeltfalter",
+      "name": "RegenSchirm UV-Dach (Balkon-Haube)",
+      "price_eur": 59,
+      "price_coins": 59,
+      "unlock_any_of": [
+        "T2_S04"
+      ],
+      "consumable": false,
+      "durability_grows": 4,
+      "sim_stats": {
+        "rain_protection": true,
+        "botrytis_risk_reduction_pct": 40,
+        "light_transmission": 0.88
+      },
+      "tradeoff_summary": "Hält herbstlichen Regen von den Blüten fern; seitlich offen gegen Hitzestau."
+    },
+    {
+      "id": "out_sh_t2_02",
+      "category": "tents_structures",
+      "subcategory": "outdoor_shelter",
+      "tier": 2,
+      "tier_slot": "balanced",
+      "brand_id": "dunkelkammer",
+      "name": "PolyCarb Mini-Gewächshaus Lock",
+      "price_eur": 115,
+      "price_coins": 115,
+      "unlock_any_of": [
+        "T2_S04"
+      ],
+      "consumable": false,
+      "durability_grows": 10,
+      "sim_stats": {
+        "kcang_outdoor_lock": true,
+        "rain_protection": true,
+        "botrytis_risk_reduction_pct": 55,
+        "light_transmission": 0.85,
+        "temp_buffer_c": 3.0
+      },
+      "tradeoff_summary": "Schlagfeste Doppelstegplatten + abschließbare Tür für Balkon/Terrasse."
+    },
+    {
+      "id": "out_sh_t2_03",
+      "category": "tents_structures",
+      "subcategory": "outdoor_shelter",
+      "tier": 2,
+      "tier_slot": "best_in_tier",
+      "brand_id": "wurzelwerkstatt",
+      "name": "Schattier- & Hagelschutz-Set (35 %)",
+      "price_eur": 44,
+      "price_coins": 44,
+      "unlock_any_of": [
+        "T2_S05"
+      ],
+      "consumable": false,
+      "durability_grows": 8,
+      "sim_stats": {
+        "heat_stress_reduction_c": 4.5,
+        "hail_protection": true,
+        "light_transmission": 0.65
+      },
+      "tradeoff_summary": "Verhindert Hitzestress (>35 °C) an Südbalkon-Hitzetagen und schützt vor Hagel."
+    },
+    {
+      "id": "out_sh_t3_01",
+      "category": "tents_structures",
+      "subcategory": "outdoor_shelter",
+      "tier": 3,
+      "tier_slot": "balanced",
+      "brand_id": "klimabunker",
+      "name": "Alu-Glas-Balkonhaus mit Firstlüftung",
+      "price_eur": 349,
+      "price_coins": 349,
+      "unlock_any_of": [
+        "T2_X04"
+      ],
+      "consumable": false,
+      "durability_grows": 25,
+      "sim_stats": {
+        "kcang_outdoor_lock": true,
+        "rain_protection": true,
+        "botrytis_risk_reduction_pct": 70,
+        "auto_vent_temp_c": 26,
+        "light_transmission": 0.91
+      },
+      "tradeoff_summary": "Automatischer Fensteröffner verhindert Überhitzung bei vollem Regenschutz."
+    },
+    {
+      "id": "out_sh_t3_02",
+      "category": "tents_structures",
+      "subcategory": "outdoor_shelter",
+      "tier": 3,
+      "tier_slot": "best_in_tier",
+      "brand_id": "aerovortex",
+      "name": "PollenSchutz-Vlies & Filter-Lüftermodul",
+      "price_eur": 149,
+      "price_coins": 149,
+      "unlock_any_of": [
+        "T2_X05"
+      ],
+      "consumable": false,
+      "durability_grows": 8,
+      "sim_stats": {
+        "pollen_exclusion_pct": 98,
+        "airflow_loss_pct": 12
+      },
+      "tradeoff_summary": "Blockiert windbürtigen Nutzhanf- und Zwitterpollen im Freiland zuverlässig."
+    },
+    {
+      "id": "led_t1_01",
+      "category": "lighting",
+      "subcategory": "led_fixture",
+      "tier": 1,
+      "tier_slot": "budget_pick",
+      "brand_id": "gluehwurm",
+      "name": "FunzelBoard 120W (fix)",
+      "price_eur": 69,
+      "price_coins": 69,
+      "unlock_any_of": [
+        "T1_E03"
+      ],
+      "consumable": false,
+      "durability_grows": 6,
+      "sim_stats": {
+        "watts": 120,
+        "ppe_umol_j": 1.95,
+        "uniformity": 0.55,
+        "dimmable": false,
+        "heat_factor": 1.15
+      },
+      "tradeoff_summary": "Unschlagbar günstig, aber kein Dimmer (Steuerung nur über Aufhängehöhe) und zentraler Hotspot."
+    },
+    {
+      "id": "led_t1_02",
+      "category": "lighting",
+      "subcategory": "led_fixture",
+      "tier": 1,
+      "tier_slot": "balanced",
+      "brand_id": "photonenfuchs",
+      "name": "FuchsStart 150W (3-Stufen)",
+      "price_eur": 99,
+      "price_coins": 99,
+      "unlock_any_of": [
+        "T1_E03"
+      ],
+      "consumable": false,
+      "durability_grows": 10,
+      "sim_stats": {
+        "watts": 150,
+        "ppe_umol_j": 2.1,
+        "uniformity": 0.68,
+        "dimmable": true,
+        "dim_steps": [
+          40,
+          70,
+          100
+        ],
+        "heat_factor": 1.0
+      },
+      "tradeoff_summary": "3 Leistungsstufen für Sämling, Vegetation und Blüte; solide Effizienz."
+    },
+    {
+      "id": "led_t1_03",
+      "category": "lighting",
+      "subcategory": "led_fixture",
+      "tier": 1,
+      "tier_slot": "best_in_tier",
+      "brand_id": "photonenfuchs",
+      "name": "MiniSun 150W Stufenlos",
+      "price_eur": 129,
+      "price_coins": 129,
+      "unlock_any_of": [
+        "T1_E03"
+      ],
+      "consumable": false,
+      "durability_grows": 12,
+      "sim_stats": {
+        "watts": 150,
+        "ppe_umol_j": 2.2,
+        "uniformity": 0.74,
+        "dimmable": true,
+        "dim_continuous": true,
+        "heat_factor": 0.95
+      },
+      "tradeoff_summary": "Stufenloser Dimmer spart Strom in der Anzucht und schont junge Blätter."
+    },
+    {
+      "id": "led_acc_t1_01",
+      "category": "lighting",
+      "subcategory": "timer_hanger",
+      "tier": 1,
+      "tier_slot": "budget_pick",
+      "brand_id": "gluehwurm",
+      "name": "KlickUhr Mechanisch + Seilzug-Paar",
+      "price_eur": 14,
+      "price_coins": 14,
+      "unlock_any_of": [
+        "T1_E03"
+      ],
+      "consumable": false,
+      "durability_grows": 6,
+      "sim_stats": {
+        "timer_precision_min": 15,
+        "max_load_kg": 15,
+        "power_outage_backup": false
+      },
+      "tradeoff_summary": "Standard-Zeitschaltuhr im 15-Min.-Raster; verstellt sich bei Stromausfall."
+    },
+    {
+      "id": "led_acc_t1_02",
+      "category": "lighting",
+      "subcategory": "timer_hanger",
+      "tier": 1,
+      "tier_slot": "best_in_tier",
+      "brand_id": "messenmachtsinn",
+      "name": "DigiTakt Zeitschaltuhr + Ratschen-Pro",
+      "price_eur": 26,
+      "price_coins": 26,
+      "unlock_any_of": [
+        "T1_E03"
+      ],
+      "consumable": false,
+      "durability_grows": 15,
+      "sim_stats": {
+        "timer_precision_min": 1,
+        "max_load_kg": 40,
+        "power_outage_backup": true
+      },
+      "tradeoff_summary": "Minutengenau mit Gangreserve-Akku — schützt sicher vor Störlicht-Aussetzern."
+    },
+    {
+      "id": "led_t2_01",
+      "category": "lighting",
+      "subcategory": "led_fixture",
+      "tier": 2,
+      "tier_slot": "budget_pick",
+      "brand_id": "gluehwurm",
+      "name": "QuadPanel 240W Dim",
+      "price_eur": 189,
+      "price_coins": 189,
+      "unlock_any_of": [
+        "T1_S04"
+      ],
+      "consumable": false,
+      "durability_grows": 10,
+      "sim_stats": {
+        "watts": 240,
+        "ppe_umol_j": 2.35,
+        "uniformity": 0.76,
+        "dimmable": true,
+        "controller_port": false,
+        "heat_factor": 1.02
+      },
+      "tradeoff_summary": "Günstigster Einstieg in echte Blüte-PPFD (>750 µmol/m²/s), etwas höhere Abwärme."
+    },
+    {
+      "id": "led_t2_02",
+      "category": "lighting",
+      "subcategory": "led_fixture",
+      "tier": 2,
+      "tier_slot": "balanced",
+      "brand_id": "photonenfuchs",
+      "name": "RasterBar 260W (4-Bar)",
+      "price_eur": 259,
+      "price_coins": 259,
+      "unlock_any_of": [
+        "T1_S04"
+      ],
+      "consumable": false,
+      "durability_grows": 16,
+      "sim_stats": {
+        "watts": 260,
+        "ppe_umol_j": 2.5,
+        "uniformity": 0.86,
+        "dimmable": true,
+        "controller_port": true,
+        "heat_factor": 0.9
+      },
+      "tradeoff_summary": "4-Balken-Verteilung eliminiert Randabfälle und spart ~20 % Strom vs. Tier 1."
+    },
+    {
+      "id": "led_t2_03",
+      "category": "lighting",
+      "subcategory": "led_fixture",
+      "tier": 2,
+      "tier_slot": "best_in_tier",
+      "brand_id": "spektrawerk",
+      "name": "EvoGrid 300W (0-10V Ready)",
+      "price_eur": 319,
+      "price_coins": 319,
+      "unlock_any_of": [
+        "T1_S04"
+      ],
+      "consumable": false,
+      "durability_grows": 20,
+      "sim_stats": {
+        "watts": 300,
+        "ppe_umol_j": 2.6,
+        "uniformity": 0.89,
+        "dimmable": true,
+        "controller_port": true,
+        "heat_factor": 0.86
+      },
+      "tradeoff_summary": "Hohe Flächen-Gleichmäßigkeit und direkt steuerbar durch Smart-Controller (SEM_01)."
+    },
+    {
+      "id": "led_t3_01",
+      "category": "lighting",
+      "subcategory": "led_fixture",
+      "tier": 3,
+      "tier_slot": "budget_pick",
+      "brand_id": "photonenfuchs",
+      "name": "ApexBar 320W (10 % Blau-Optimum)",
+      "price_eur": 419,
+      "price_coins": 419,
+      "unlock_any_of": [
+        "T1_X04"
+      ],
+      "consumable": false,
+      "durability_grows": 22,
+      "sim_stats": {
+        "watts": 320,
+        "ppe_umol_j": 2.78,
+        "uniformity": 0.92,
+        "blue_pct": 10,
+        "dimmable": true,
+        "controller_port": true,
+        "heat_factor": 0.8
+      },
+      "tradeoff_summary": "Vermeidet Blau-Ertragsverluste (−0,77 % je +1 % Blau) bei hoher Effizienz."
+    },
+    {
+      "id": "led_t3_02",
+      "category": "lighting",
+      "subcategory": "led_fixture",
+      "tier": 3,
+      "tier_slot": "balanced",
+      "brand_id": "helioscraft",
+      "name": "ePAR-Matrix 360W (inkl. 6 % Far-Red)",
+      "price_eur": 549,
+      "price_coins": 549,
+      "unlock_any_of": [
+        "T1_X04"
+      ],
+      "consumable": false,
+      "durability_grows": 28,
+      "sim_stats": {
+        "watts": 360,
+        "ppe_umol_j": 2.95,
+        "uniformity": 0.95,
+        "blue_pct": 9,
+        "far_red_pct": 6,
+        "dimmable": true,
+        "controller_port": true,
+        "heat_factor": 0.74
+      },
+      "tradeoff_summary": "Herausragende Effizienz und Emerson-ePAR-Spektrum mit minimaler Abwärme."
+    },
+    {
+      "id": "led_t3_03",
+      "category": "lighting",
+      "subcategory": "led_fixture",
+      "tier": 3,
+      "tier_slot": "best_in_tier",
+      "brand_id": "spektrawerk",
+      "name": "PhotonLab 420W Dual-Channel",
+      "price_eur": 689,
+      "price_coins": 689,
+      "unlock_any_of": [
+        "T1_X04"
+      ],
+      "consumable": false,
+      "durability_grows": 35,
+      "sim_stats": {
+        "watts": 420,
+        "ppe_umol_j": 3.08,
+        "uniformity": 0.96,
+        "dual_spectrum_channel": true,
+        "dimmable": true,
+        "controller_port": true,
+        "heat_factor": 0.7
+      },
+      "tradeoff_summary": "Getrennt steuerbarer Vegetations- und Blütekanal; Spitzenwert für High-PPFD & CO2."
+    },
+    {
+      "id": "vent_t1_01",
+      "category": "ventilation_akf",
+      "subcategory": "exhaust_kit",
+      "tier": 1,
+      "tier_slot": "budget_pick",
+      "brand_id": "sturmkiste",
+      "name": "Röhre 180 Basis-Set (AC + AKF + Clip-Fan)",
+      "price_eur": 79,
+      "price_coins": 79,
+      "unlock_any_of": [
+        "T1_E02"
+      ],
+      "consumable": false,
+      "durability_grows": 4,
+      "sim_stats": {
+        "airflow_m3h": 180,
+        "noise_db": 44,
+        "akf_grows": 1,
+        "akf_max_rh": 60,
+        "watts": 36,
+        "auto_control": false
+      },
+      "tradeoff_summary": "Günstiges Komplett-Set; hörbar laut (44 dB) und AKF nach 1 Grow erschöpft."
+    },
+    {
+      "id": "vent_t1_02",
+      "category": "ventilation_akf",
+      "subcategory": "exhaust_kit",
+      "tier": 1,
+      "tier_slot": "balanced",
+      "brand_id": "kohlekopf",
+      "name": "CleanAir 220 Komplett (2-Stufen + AKF)",
+      "price_eur": 105,
+      "price_coins": 105,
+      "unlock_any_of": [
+        "T1_E02"
+      ],
+      "consumable": false,
+      "durability_grows": 8,
+      "sim_stats": {
+        "airflow_m3h": 220,
+        "noise_db": 38,
+        "akf_grows": 2,
+        "akf_max_rh": 62,
+        "watts": 30,
+        "auto_control": false
+      },
+      "tradeoff_summary": "2-Stufen-Schalter, doppelte AKF-Standzeit und inkl. Ersatz-Vorfiltervlies."
+    },
+    {
+      "id": "vent_t1_03",
+      "category": "ventilation_akf",
+      "subcategory": "exhaust_kit",
+      "tier": 1,
+      "tier_slot": "best_in_tier",
+      "brand_id": "brummfrei",
+      "name": "QuietStart 250 (gedämmt + Clip-Fan)",
+      "price_eur": 135,
+      "price_coins": 135,
+      "unlock_any_of": [
+        "T1_E02"
+      ],
+      "consumable": false,
+      "durability_grows": 10,
+      "sim_stats": {
+        "airflow_m3h": 250,
+        "noise_db": 33,
+        "akf_grows": 2,
+        "akf_max_rh": 64,
+        "watts": 28,
+        "auto_control": false
+      },
+      "tradeoff_summary": "Schallgedämmter Schlauch macht das Schlafzimmer (S04) spürbar ruhiger."
+    },
+    {
+      "id": "vent_t2_01",
+      "category": "ventilation_akf",
+      "subcategory": "exhaust_ec",
+      "tier": 2,
+      "tier_slot": "budget_pick",
+      "brand_id": "sturmkiste",
+      "name": "EC-Boost 350 (Thermo-Fühler + 2x Oszillations-Fan)",
+      "price_eur": 169,
+      "price_coins": 169,
+      "unlock_any_of": [
+        "T1_S03"
+      ],
+      "consumable": false,
+      "durability_grows": 12,
+      "sim_stats": {
+        "airflow_m3h": 350,
+        "noise_db": 32,
+        "watts": 22,
+        "auto_temp_control": true,
+        "auto_vpd_control": false
+      },
+      "tradeoff_summary": "Regelt Drehzahl automatisch nach Temperatur und spart Strom gegenüber AC-Lüftern."
+    },
+    {
+      "id": "vent_t2_02",
+      "category": "ventilation_akf",
+      "subcategory": "exhaust_ec",
+      "tier": 2,
+      "tier_slot": "balanced",
+      "brand_id": "brummfrei",
+      "name": "WhisperEC 420 + 2x Schwenk-Umluft",
+      "price_eur": 229,
+      "price_coins": 229,
+      "unlock_any_of": [
+        "T1_S03"
+      ],
+      "consumable": false,
+      "durability_grows": 18,
+      "sim_stats": {
+        "airflow_m3h": 420,
+        "noise_db": 26,
+        "watts": 18,
+        "auto_temp_control": true,
+        "auto_rh_control": true
+      },
+      "tradeoff_summary": "Sehr leiser EC-Motor mit Temperatur- und rH-Zielwert-Regelung."
+    },
+    {
+      "id": "vent_t2_03",
+      "category": "ventilation_akf",
+      "subcategory": "exhaust_ec",
+      "tier": 2,
+      "tier_slot": "best_in_tier",
+      "brand_id": "aerovortex",
+      "name": "VPD-Inline 480 (EC + Klima-Sonde)",
+      "price_eur": 279,
+      "price_coins": 279,
+      "unlock_any_of": [
+        "T1_S03"
+      ],
+      "consumable": false,
+      "durability_grows": 22,
+      "sim_stats": {
+        "airflow_m3h": 480,
+        "noise_db": 24,
+        "watts": 16,
+        "auto_vpd_control": true,
+        "controller_port": true
+      },
+      "tradeoff_summary": "Hält Ziel-VPD selbstständig stabil und reduziert Schimmelrisiko in der Spätblüte."
+    },
+    {
+      "id": "akf_t2_01",
+      "category": "ventilation_akf",
+      "subcategory": "akf_filter",
+      "tier": 2,
+      "tier_slot": "budget_pick",
+      "brand_id": "kohlekopf",
+      "name": "EcoCarbon 400 + Vorfilter-3er-Pack",
+      "price_eur": 54,
+      "price_coins": 54,
+      "unlock_any_of": [
+        "T1_S07"
+      ],
+      "consumable": true,
+      "durability_grows": 2,
+      "sim_stats": {
+        "airflow_max_m3h": 400,
+        "akf_max_rh": 65,
+        "odor_capture_pct": 98
+      },
+      "tradeoff_summary": "Günstiger Ersatz-AKF mit Vorfiltern und gelben/blauen Klebetafeln im Hygiene-Set."
+    },
+    {
+      "id": "akf_t2_02",
+      "category": "ventilation_akf",
+      "subcategory": "akf_filter",
+      "tier": 2,
+      "tier_slot": "balanced",
+      "brand_id": "kohlekopf",
+      "name": "ProPellet CTC75 (500 m³/h) + Hygiene-Set",
+      "price_eur": 89,
+      "price_coins": 89,
+      "unlock_any_of": [
+        "T1_S07"
+      ],
+      "consumable": true,
+      "durability_grows": 3,
+      "sim_stats": {
+        "airflow_max_m3h": 500,
+        "akf_max_rh": 68,
+        "odor_capture_pct": 99.5
+      },
+      "tradeoff_summary": "Hochaktive Kohle-Pellets gegen Kapillarkondensation bei hoher Blüte-Luftfeuchte."
+    },
+    {
+      "id": "akf_t2_03",
+      "category": "ventilation_akf",
+      "subcategory": "akf_filter",
+      "tier": 2,
+      "tier_slot": "best_in_tier",
+      "brand_id": "aerovortex",
+      "name": "Nachfüll-AKF HydroShield 600",
+      "price_eur": 129,
+      "price_coins": 129,
+      "unlock_any_of": [
+        "T1_S07"
+      ],
+      "consumable": true,
+      "durability_grows": 5,
+      "sim_stats": {
+        "airflow_max_m3h": 600,
+        "akf_max_rh": 72,
+        "odor_capture_pct": 99.9,
+        "refillable": true
+      },
+      "tradeoff_summary": "Nachfüllbares Aluminiumgehäuse mit hydrophobem Vorfilter für 5 Grows Standzeit."
+    },
+    {
+      "id": "vent_t3_01",
+      "category": "ventilation_akf",
+      "subcategory": "exhaust_pro",
+      "tier": 3,
+      "tier_slot": "budget_pick",
+      "brand_id": "brummfrei",
+      "name": "SilentMax EC 680 (Schallgedämmt)",
+      "price_eur": 349,
+      "price_coins": 349,
+      "unlock_any_of": [
+        "T1_X03"
+      ],
+      "consumable": false,
+      "durability_grows": 28,
+      "sim_stats": {
+        "airflow_m3h": 680,
+        "noise_db": 19,
+        "watts": 24,
+        "auto_vpd_control": true
+      },
+      "tradeoff_summary": "Flüsterleise 19 dB bei riesiger Leistungsreserve für warme Sommertage."
+    },
+    {
+      "id": "vent_t3_02",
+      "category": "ventilation_akf",
+      "subcategory": "exhaust_pro",
+      "tier": 3,
+      "tier_slot": "balanced",
+      "brand_id": "aerovortex",
+      "name": "LaminarFlow Pro Set (EC-Turbine + 2x EC-Balken)",
+      "price_eur": 439,
+      "price_coins": 439,
+      "unlock_any_of": [
+        "T1_X03"
+      ],
+      "consumable": false,
+      "durability_grows": 30,
+      "sim_stats": {
+        "airflow_m3h": 720,
+        "noise_db": 21,
+        "canopy_wind_ms": 0.4,
+        "windburn_risk": 0.0,
+        "auto_vpd_control": true
+      },
+      "tradeoff_summary": "Optimale 0,3-0,5 m/s Grenzschicht-Umluft im gesamten Bestand ohne Windbrand."
+    },
+    {
+      "id": "vent_t3_03",
+      "category": "ventilation_akf",
+      "subcategory": "exhaust_pro",
+      "tier": 3,
+      "tier_slot": "best_in_tier",
+      "brand_id": "kohlekopf",
+      "name": "CTC80 Industrie-Set + AeroVortex EC",
+      "price_eur": 499,
+      "price_coins": 499,
+      "unlock_any_of": [
+        "T1_X03"
+      ],
+      "consumable": false,
+      "durability_grows": 35,
+      "sim_stats": {
+        "airflow_m3h": 780,
+        "noise_db": 18,
+        "akf_grows": 5,
+        "akf_max_rh": 74,
+        "odor_capture_pct": 100
+      },
+      "tradeoff_summary": "Maximale Geruchs- und Klimasicherheit — auch bei 3 großen Pflanzen in Spätblüte."
+    },
+    {
+      "id": "soil_t1_01",
+      "category": "containers_substrates_soil",
+      "subcategory": "indoor_soil_pots",
+      "tier": 1,
+      "tier_slot": "budget_pick",
+      "brand_id": "topftruppe",
+      "name": "3x 11-L-Plastiktopf + Universal-Erde 40 L",
+      "price_eur": 24,
+      "price_coins": 24,
+      "unlock_any_of": [
+        "T1_E04"
+      ],
+      "consumable": true,
+      "durability_grows": 1,
+      "sim_stats": {
+        "pot_volume_l": 11,
+        "afp_pct": 12,
+        "pre_fert_weeks": 2,
+        "overwater_risk": 1.15
+      },
+      "tradeoff_summary": "Günstiger Start; Erde verdichtet schneller — vorsichtig gießen!"
+    },
+    {
+      "id": "soil_t1_02",
+      "category": "containers_substrates_soil",
+      "subcategory": "indoor_soil_pots",
+      "tier": 1,
+      "tier_slot": "balanced",
+      "brand_id": "wurzelwerkstatt",
+      "name": "3x 14-L-Vierkant + LightMix 50 L + Mini-Gewächshaus",
+      "price_eur": 34,
+      "price_coins": 34,
+      "unlock_any_of": [
+        "T1_E04"
+      ],
+      "consumable": true,
+      "durability_grows": 1,
+      "sim_stats": {
+        "pot_volume_l": 14,
+        "afp_pct": 18,
+        "pre_fert_weeks": 2,
+        "germination_bonus_pct": 10
+      },
+      "tradeoff_summary": "Strukturstabile Anzucht- und Pflanzerde inkl. Untersetzer und Keimhaube."
+    },
+    {
+      "id": "soil_t1_03",
+      "category": "containers_substrates_soil",
+      "subcategory": "indoor_soil_pots",
+      "tier": 1,
+      "tier_slot": "best_in_tier",
+      "brand_id": "wurzelwerkstatt",
+      "name": "3x 15-L-DrainTopf + AllMix Struktur-Erde 50 L",
+      "price_eur": 44,
+      "price_coins": 44,
+      "unlock_any_of": [
+        "T1_E04"
+      ],
+      "consumable": true,
+      "durability_grows": 1,
+      "sim_stats": {
+        "pot_volume_l": 15,
+        "afp_pct": 21,
+        "pre_fert_weeks": 4,
+        "overwater_risk": 0.85
+      },
+      "tradeoff_summary": "Vorgedüngt für die ersten 4 Wochen mit Perlit-Anteil für entspannten Start."
+    },
+    {
+      "id": "soil_t2_01",
+      "category": "containers_substrates_soil",
+      "subcategory": "air_pots",
+      "tier": 2,
+      "tier_slot": "budget_pick",
+      "brand_id": "topftruppe",
+      "name": "3x 15-L-Stofftopf Basic + Perlit 10 L",
+      "price_eur": 22,
+      "price_coins": 22,
+      "unlock_any_of": [
+        "T1_S06"
+      ],
+      "consumable": false,
+      "durability_grows": 4,
+      "sim_stats": {
+        "pot_volume_l": 15,
+        "afp_pct": 24,
+        "air_pruning": true,
+        "root_health_bonus": 0.12
+      },
+      "tradeoff_summary": "Verhindert Ringwurzeln und senkt Staunässe-Risiko; trocknet etwas schneller ab."
+    },
+    {
+      "id": "soil_t2_02",
+      "category": "containers_substrates_soil",
+      "subcategory": "air_pots",
+      "tier": 2,
+      "tier_slot": "balanced",
+      "brand_id": "wurzelwerkstatt",
+      "name": "3x 15-L-AirPrune Lochtopf + Bims-Strukturmix",
+      "price_eur": 39,
+      "price_coins": 39,
+      "unlock_any_of": [
+        "T1_S06"
+      ],
+      "consumable": false,
+      "durability_grows": 12,
+      "sim_stats": {
+        "pot_volume_l": 15,
+        "afp_pct": 28,
+        "air_pruning": true,
+        "root_health_bonus": 0.18
+      },
+      "tradeoff_summary": "Hochstabile wiederverwendbare Air-Prune-Töpfe mit optimaler Wurzelbelüftung."
+    },
+    {
+      "id": "soil_t2_03",
+      "category": "containers_substrates_soil",
+      "subcategory": "air_pots",
+      "tier": 2,
+      "tier_slot": "best_in_tier",
+      "brand_id": "humusheld",
+      "name": "3x 20-L-Atmungs-Gewebetopf Pro + Untersetzer-Rost",
+      "price_eur": 54,
+      "price_coins": 54,
+      "unlock_any_of": [
+        "T1_S06",
+        "T2_S05"
+      ],
+      "consumable": false,
+      "durability_grows": 10,
+      "sim_stats": {
+        "pot_volume_l": 20,
+        "afp_pct": 29,
+        "air_pruning": true,
+        "perched_water_reduction": true,
+        "root_health_bonus": 0.22
+      },
+      "tradeoff_summary": "Erhöhter Gitter-Untersetzer verhindert Staunässe am Topfboden komplett."
+    },
+    {
+      "id": "out_soil_t1_01",
+      "category": "containers_substrates_soil",
+      "subcategory": "outdoor_basics",
+      "tier": 1,
+      "tier_slot": "budget_pick",
+      "brand_id": "topftruppe",
+      "name": "3x 20-L-Outdoor-Kübel + Balkon-Erde 60 L",
+      "price_eur": 32,
+      "price_coins": 32,
+      "unlock_any_of": [
+        "T2_E03"
+      ],
+      "consumable": true,
+      "durability_grows": 1,
+      "sim_stats": {
+        "pot_volume_l": 20,
+        "drainage_rating": 0.78,
+        "heat_reflection": 0.3
+      },
+      "tradeoff_summary": "Dunkle Kübel heizen sich im Hochsommer stärker auf; solide Drainage."
+    },
+    {
+      "id": "out_soil_t1_02",
+      "category": "containers_substrates_soil",
+      "subcategory": "outdoor_basics",
+      "tier": 1,
+      "tier_slot": "balanced",
+      "brand_id": "wurzelwerkstatt",
+      "name": "3x 25-L-Helltöpfe auf Füßen + Blähton-Drainage + Erde",
+      "price_eur": 49,
+      "price_coins": 49,
+      "unlock_any_of": [
+        "T2_E03"
+      ],
+      "consumable": true,
+      "durability_grows": 1,
+      "sim_stats": {
+        "pot_volume_l": 25,
+        "drainage_rating": 0.92,
+        "heat_reflection": 0.75
+      },
+      "tradeoff_summary": "Helle Topfwände halten Wurzeln in der Sonne kühl; Füße verhindern Staunässe."
+    },
+    {
+      "id": "out_soil_t1_03",
+      "category": "containers_substrates_soil",
+      "subcategory": "outdoor_frost_care",
+      "tier": 1,
+      "tier_slot": "balanced",
+      "brand_id": "wurzelwerkstatt",
+      "name": "Vorzucht-Töpfe + Vlies-Frostschutzhauben (3er) + Stützstäbe",
+      "price_eur": 26,
+      "price_coins": 26,
+      "unlock_any_of": [
+        "T2_E02",
+        "T2_E04"
+      ],
+      "consumable": false,
+      "durability_grows": 5,
+      "sim_stats": {
+        "frost_protection_c": -3.0,
+        "wind_break_protection": true
+      },
+      "tradeoff_summary": "Schützt vorgezogene Pflanzen im Mai vor Bodenfrost und sommerlichen Böen."
+    },
+    {
+      "id": "out_care_t2_01",
+      "category": "containers_substrates_soil",
+      "subcategory": "outdoor_water_pest",
+      "tier": 2,
+      "tier_slot": "balanced",
+      "brand_id": "wurzelwerkstatt",
+      "name": "Regenwasser-Tonne 120 L mit Filter + Schneckenkragen + Netz",
+      "price_eur": 64,
+      "price_coins": 64,
+      "unlock_any_of": [
+        "T2_S02",
+        "T2_S06"
+      ],
+      "consumable": false,
+      "durability_grows": 12,
+      "sim_stats": {
+        "rainwater_harvest": true,
+        "water_alkalinity_reduction": 0.85,
+        "outdoor_pest_block_pct": 75
+      },
+      "tradeoff_summary": "Weiches Regenwasser + mechanische 3-Schichten-Barriere gegen Schnecken & Falter."
+    },
+    {
+      "id": "out_care_t3_01",
+      "category": "containers_substrates_soil",
+      "subcategory": "outdoor_trellis",
+      "tier": 3,
+      "tier_slot": "best_in_tier",
+      "brand_id": "wurzelwerkstatt",
+      "name": "Profi-Spalier & Doppel-Trellis-Rahmen (Outdoor)",
+      "price_eur": 89,
+      "price_coins": 89,
+      "unlock_any_of": [
+        "T2_X06"
+      ],
+      "consumable": false,
+      "durability_grows": 20,
+      "sim_stats": {
+        "canopy_air_corridors": true,
+        "botrytis_risk_reduction_pct": 25,
+        "wind_break_protection": true
+      },
+      "tradeoff_summary": "Öffnet Luftkorridore bei großen Outdoor-Pflanzen gegen Herbst-Botrytis."
+    },
+    {
+      "id": "ls_t1_01",
+      "category": "living_soil_organics",
+      "subcategory": "living_soil_media",
+      "tier": 1,
+      "tier_slot": "budget_pick",
+      "brand_id": "wurzelwerkstatt",
+      "name": "BioBett Living-Start 50 L",
+      "price_eur": 32,
+      "price_coins": 32,
+      "unlock_any_of": [
+        "T3_E01"
+      ],
+      "consumable": true,
+      "durability_grows": 1,
+      "sim_stats": {
+        "cec_meq": 48,
+        "microbe_activity": 0.75,
+        "reusable_cycles": 2
+      },
+      "tradeoff_summary": "Gebrauchsfertige Living-Soil-Mischung für einen einfachen organischen Erst-Grow."
+    },
+    {
+      "id": "ls_t1_02",
+      "category": "living_soil_organics",
+      "subcategory": "living_soil_media",
+      "tier": 1,
+      "tier_slot": "balanced",
+      "brand_id": "humusheld",
+      "name": "LebendErde Vollkompost 60 L + Wurmhumus",
+      "price_eur": 44,
+      "price_coins": 44,
+      "unlock_any_of": [
+        "T3_E01",
+        "T3_E02"
+      ],
+      "consumable": true,
+      "durability_grows": 2,
+      "sim_stats": {
+        "cec_meq": 65,
+        "microbe_activity": 0.88,
+        "reusable_cycles": 4
+      },
+      "tradeoff_summary": "Hohe KAK und aktives Bodenleben; ideal für 20-30-L-Stofftöpfe."
+    },
+    {
+      "id": "ls_t1_03",
+      "category": "living_soil_organics",
+      "subcategory": "living_soil_care",
+      "tier": 1,
+      "tier_slot": "balanced",
+      "brand_id": "humusheld",
+      "name": "3x 30-L-Stofftopf + Hanf-Mulchmatten + Chlor-Aktivkohlebrause",
+      "price_eur": 48,
+      "price_coins": 48,
+      "unlock_any_of": [
+        "T3_E02",
+        "T3_E03"
+      ],
+      "consumable": false,
+      "durability_grows": 6,
+      "sim_stats": {
+        "evaporation_reduction_pct": 35,
+        "chlorine_removal_pct": 95,
+        "microbe_protection": true
+      },
+      "tradeoff_summary": "Senkt Verdunstung um ~35 % und entfernt Chlor/Chloramin zum Schutz der Mikroben."
+    },
+    {
+      "id": "ls_t1_out_01",
+      "category": "living_soil_organics",
+      "subcategory": "outdoor_raised_bed",
+      "tier": 1,
+      "tier_slot": "budget_pick",
+      "brand_id": "topftruppe",
+      "name": "Balkon-Hochbeet 120 L + Sicherungsgitter + Stroh-Mulch",
+      "price_eur": 89,
+      "price_coins": 89,
+      "unlock_any_of": [
+        "T4_E01",
+        "T4_E02"
+      ],
+      "consumable": false,
+      "durability_grows": 8,
+      "sim_stats": {
+        "volume_l": 120,
+        "kcang_outdoor_lock": true,
+        "evaporation_reduction_pct": 30
+      },
+      "tradeoff_summary": "Zugriffssicheres Balkon-Hochbeet inkl. Basis-Mulch und Kompoststarter."
+    },
+    {
+      "id": "ls_t1_out_02",
+      "category": "living_soil_organics",
+      "subcategory": "outdoor_raised_bed",
+      "tier": 1,
+      "tier_slot": "best_in_tier",
+      "brand_id": "humusheld",
+      "name": "Lärche-Hochbeet Lock 180 L + Komposter + Hand-Grabegabel",
+      "price_eur": 149,
+      "price_coins": 149,
+      "unlock_any_of": [
+        "T4_E01",
+        "T4_E03",
+        "T4_E04"
+      ],
+      "consumable": false,
+      "durability_grows": 15,
+      "sim_stats": {
+        "volume_l": 180,
+        "kcang_outdoor_lock": true,
+        "soil_structure_bonus": 0.2
+      },
+      "tradeoff_summary": "Witterungsbeständiges Holz-Hochbeet mit schonender Bodenlockerungs-Gabel."
+    },
+    {
+      "id": "ls_t2_01",
+      "category": "living_soil_organics",
+      "subcategory": "notill_bed",
+      "tier": 2,
+      "tier_slot": "budget_pick",
+      "brand_id": "wurzelwerkstatt",
+      "name": "No-Till Stoffbeet 100 L + Lavagranulat",
+      "price_eur": 69,
+      "price_coins": 69,
+      "unlock_any_of": [
+        "T3_S06"
+      ],
+      "consumable": false,
+      "durability_grows": 10,
+      "sim_stats": {
+        "volume_l": 100,
+        "max_pots": 3,
+        "moisture_stability": 0.85,
+        "reusable_cycles": 8
+      },
+      "tradeoff_summary": "Gemeinsames Beet für bis zu 3 Pflanzen; stabilisiert Feuchte und Bodenleben."
+    },
+    {
+      "id": "ls_t2_02",
+      "category": "living_soil_organics",
+      "subcategory": "notill_bed",
+      "tier": 2,
+      "tier_slot": "balanced",
+      "brand_id": "humusheld",
+      "name": "No-Till Pro-Beet 150 L + Analog-Tensiometer",
+      "price_eur": 109,
+      "price_coins": 109,
+      "unlock_any_of": [
+        "T3_S06"
+      ],
+      "consumable": false,
+      "durability_grows": 15,
+      "sim_stats": {
+        "volume_l": 150,
+        "max_pots": 3,
+        "moisture_stability": 0.94,
+        "fungus_gnat_risk_reduction": 0.35
+      },
+      "tradeoff_summary": "Inklusive Tensiometer zur exakten Feuchteführung gegen Trauermücken."
+    },
+    {
+      "id": "ls_t2_03",
+      "category": "living_soil_organics",
+      "subcategory": "outdoor_living_addons",
+      "tier": 2,
+      "tier_slot": "balanced",
+      "brand_id": "humusheld",
+      "name": "Gründüngung (Weißklee/Phacelia) + Bentonit/Lava + Dolomitkalk",
+      "price_eur": 39,
+      "price_coins": 39,
+      "unlock_any_of": [
+        "T4_S01",
+        "T4_S02",
+        "T4_S03"
+      ],
+      "consumable": true,
+      "durability_grows": 2,
+      "sim_stats": {
+        "n_fixation_bonus": 0.15,
+        "soil_ph_buffer": true,
+        "erosion_reduction_pct": 60
+      },
+      "tradeoff_summary": "Optimiert Bodentextur, pH und biologische Stickstoff-Fixierung im Freiland."
+    },
+    {
+      "id": "ls_t2_04",
+      "category": "living_soil_organics",
+      "subcategory": "biochar_mix",
+      "tier": 2,
+      "tier_slot": "balanced",
+      "brand_id": "humusheld",
+      "name": "Aktiv-Kompost & Pflanzenkohle-Mix 40 L + Starter-Frass",
+      "price_eur": 46,
+      "price_coins": 46,
+      "unlock_any_of": [
+        "T4_S04",
+        "T4_S06"
+      ],
+      "consumable": true,
+      "durability_grows": 2,
+      "sim_stats": {
+        "nitrate_leach_reduction_pct": 45,
+        "spring_mineralization_boost": 0.2
+      },
+      "tradeoff_summary": "Verhindert Nitrat-Auswaschung bei Starkregen und beschleunigt Frühjahrsstart."
+    },
+    {
+      "id": "ls_t3_01",
+      "category": "living_soil_organics",
+      "subcategory": "biochar_humic",
+      "tier": 3,
+      "tier_slot": "balanced",
+      "brand_id": "humusheld",
+      "name": "Ko-Kompostierte Pflanzenkohle (Biochar) 20 L + Rein-Mineralmehle",
+      "price_eur": 79,
+      "price_coins": 79,
+      "unlock_any_of": [
+        "T3_X03",
+        "T3_X04"
+      ],
+      "consumable": true,
+      "durability_grows": 4,
+      "sim_stats": {
+        "cec_boost": 35,
+        "nutrient_retention_bonus": 0.25,
+        "p_overaccumulation_risk": 0.0
+      },
+      "tradeoff_summary": "Vorbeladene Biochar ohne Nährstoffraub + Einzelmineralien für SLAN-Rezyklierung."
+    },
+    {
+      "id": "ls_t3_02",
+      "category": "living_soil_organics",
+      "subcategory": "compost_brewer",
+      "tier": 3,
+      "tier_slot": "balanced",
+      "brand_id": "mikrobionik",
+      "name": "AeroExtrakt DO-Überwachter Komposttee-Brauer 20 L",
+      "price_eur": 149,
+      "price_coins": 149,
+      "unlock_any_of": [
+        "T3_X07"
+      ],
+      "consumable": false,
+      "durability_grows": 15,
+      "sim_stats": {
+        "dissolved_oxygen_mg_l": 8.5,
+        "anaerobic_risk": 0.0
+      },
+      "tradeoff_summary": "Hält aerobe Sauerstoff-Sättigung beim Brauen von Bodenextrakten sicher stabil."
+    },
+    {
+      "id": "ls_t3_03",
+      "category": "living_soil_organics",
+      "subcategory": "pro_raised_bed",
+      "tier": 3,
+      "tier_slot": "best_in_tier",
+      "brand_id": "humusheld",
+      "name": "Modulares Premium-No-Till-Hochbeet + Thermokomposter + Sensorik",
+      "price_eur": 279,
+      "price_coins": 279,
+      "unlock_any_of": [
+        "T4_X01",
+        "T4_X06",
+        "T4_X07"
+      ],
+      "consumable": false,
+      "durability_grows": 25,
+      "sim_stats": {
+        "volume_l": 240,
+        "kcang_outdoor_lock": true,
+        "soil_sensor_integrated": true,
+        "humus_build_bonus": 0.3
+      },
+      "tradeoff_summary": "Geschlossenes Mehrjahres-Ökosystem mit Tiefenlockerer und integrierter Bodensonde."
+    },
+    {
+      "id": "sl_t1_01",
+      "category": "soilless_media",
+      "subcategory": "coco_rockwool",
+      "tier": 1,
+      "tier_slot": "budget_pick",
+      "brand_id": "faserfluss",
+      "name": "Kokos-Ziegel Unbuffered (70 L) + 12x Steinwollewürfel",
+      "price_eur": 15,
+      "price_coins": 15,
+      "unlock_any_of": [
+        "T5_E01"
+      ],
+      "consumable": true,
+      "durability_grows": 1,
+      "sim_stats": {
+        "substrate_type": "coco_unbuffered",
+        "tp_pct": 85,
+        "requires_buffering": true
+      },
+      "tradeoff_summary": "Sehr günstig, muss aber vor Nutzung zwingend ausgewaschen und mit CalMag gepuffert werden."
+    },
+    {
+      "id": "sl_t1_02",
+      "category": "soilless_media",
+      "subcategory": "coco_rockwool",
+      "tier": 1,
+      "tier_slot": "balanced",
+      "brand_id": "faserfluss",
+      "name": "Buffered-Kokos Sack 50 L (EC < 0,4) + Anzucht-Würfel",
+      "price_eur": 26,
+      "price_coins": 26,
+      "unlock_any_of": [
+        "T5_E01"
+      ],
+      "consumable": true,
+      "durability_grows": 1,
+      "sim_stats": {
+        "substrate_type": "coco_buffered",
+        "tp_pct": 86,
+        "eaw_pct": 14,
+        "requires_buffering": false
+      },
+      "tradeoff_summary": "Direkt einsatzbereit, vorgewaschen und Ca/Mg-vorbeladen."
+    },
+    {
+      "id": "sl_t1_03",
+      "category": "soilless_media",
+      "subcategory": "drain_prep",
+      "tier": 1,
+      "tier_slot": "balanced",
+      "brand_id": "topftruppe",
+      "name": "Drain-Auffangwanne 80x80 + Perlit 20 L + CalMag-Pufferbad",
+      "price_eur": 38,
+      "price_coins": 38,
+      "unlock_any_of": [
+        "T5_E02",
+        "T5_E04"
+      ],
+      "consumable": false,
+      "durability_grows": 8,
+      "sim_stats": {
+        "drain_collection": true,
+        "afp_boost_pct": 8,
+        "buffer_ready": true
+      },
+      "tradeoff_summary": "Ermöglicht sauberes 10-20 %-Runoff-Gießen ohne Staunässe im Zelt."
+    },
+    {
+      "id": "sl_t2_01",
+      "category": "soilless_media",
+      "subcategory": "calibrated_media",
+      "tier": 2,
+      "tier_slot": "budget_pick",
+      "brand_id": "faserfluss",
+      "name": "Kokos-Perlit 70/30 Klassiert (50 L)",
+      "price_eur": 29,
+      "price_coins": 29,
+      "unlock_any_of": [
+        "T5_S01"
+      ],
+      "consumable": true,
+      "durability_grows": 1,
+      "sim_stats": {
+        "substrate_type": "coco_perlite_70_30",
+        "tp_pct": 88,
+        "afp_pct": 26,
+        "high_freq_fertigation": true
+      },
+      "tradeoff_summary": "Hohe Luftporosität erlaubt mehrfache tägliche Fertigation ohne Sauerstoffmangel."
+    },
+    {
+      "id": "sl_t2_02",
+      "category": "soilless_media",
+      "subcategory": "calibrated_media",
+      "tier": 2,
+      "tier_slot": "balanced",
+      "brand_id": "faserfluss",
+      "name": "Steinwolle-Block-Set 15x15 (6er) + Tropf-Spieße",
+      "price_eur": 49,
+      "price_coins": 49,
+      "unlock_any_of": [
+        "T5_S01",
+        "T5_S05"
+      ],
+      "consumable": true,
+      "durability_grows": 1,
+      "sim_stats": {
+        "substrate_type": "rockwool_blocks",
+        "tp_pct": 94,
+        "raw_pct": 79,
+        "hydrophobicity_threshold_vwc": 25
+      },
+      "tradeoff_summary": "Extrem hohes leicht verfügbares Wasser (RAW); darf nie unter 25 % VWC austrocknen."
+    },
+    {
+      "id": "sl_t2_03",
+      "category": "soilless_media",
+      "subcategory": "drain_table",
+      "tier": 2,
+      "tier_slot": "best_in_tier",
+      "brand_id": "faserfluss",
+      "name": "Drain-to-Waste Fluttisch 100x60 + Plattformwaage + Extraktor",
+      "price_eur": 119,
+      "price_coins": 119,
+      "unlock_any_of": [
+        "T5_S05",
+        "T5_S06"
+      ],
+      "consumable": false,
+      "durability_grows": 18,
+      "sim_stats": {
+        "drain_to_waste_ready": true,
+        "dryback_weighing": true,
+        "runoff_sampling_accuracy": 0.95
+      },
+      "tradeoff_summary": "Komfortabler Ablauf-Tisch zur präzisen Dryback- und Runoff-EC/pH-Kontrolle."
+    },
+    {
+      "id": "sl_t3_01",
+      "category": "soilless_media",
+      "subcategory": "pro_slabs",
+      "tier": 3,
+      "tier_slot": "balanced",
+      "brand_id": "faserfluss",
+      "name": "High-Density Steinwolle-Slabs (3er) + Crop-Steering-Tisch",
+      "price_eur": 189,
+      "price_coins": 189,
+      "unlock_any_of": [
+        "T5_X07"
+      ],
+      "consumable": false,
+      "durability_grows": 15,
+      "sim_stats": {
+        "substrate_type": "rockwool_hd_slab",
+        "crop_steering_precision": 0.95,
+        "tp_pct": 95
+      },
+      "tradeoff_summary": "Maximale Steuerbarkeit für vegetative und generative P0-P3 Bewässerungssignale."
+    },
+    {
+      "id": "sl_t3_02",
+      "category": "soilless_media",
+      "subcategory": "pro_slabs",
+      "tier": 3,
+      "tier_slot": "best_in_tier",
+      "brand_id": "faserfluss",
+      "name": "EcoCert Kokos-Slabs (3er, mehrfach nutzbar) + Lysimeter-Plattform",
+      "price_eur": 289,
+      "price_coins": 289,
+      "unlock_any_of": [
+        "T5_X02",
+        "T5_X07"
+      ],
+      "consumable": false,
+      "durability_grows": 15,
+      "sim_stats": {
+        "substrate_type": "coco_pro_slab",
+        "gravimetric_transpiration": true,
+        "co2_footprint_reduction_pct": 30
+      },
+      "tradeoff_summary": "Nachhaltige Kokos-Slabs mit gravimetrischer Wägezelle für Live-Transpiration."
+    },
+    {
+      "id": "hr_t1_01",
+      "category": "hydro_recirc_systems",
+      "subcategory": "ebb_flow",
+      "tier": 1,
+      "tier_slot": "budget_pick",
+      "brand_id": "topftruppe",
+      "name": "Flutwanne DIY 60 L + Blähton 45 L + Wasch-Sieb",
+      "price_eur": 95,
+      "price_coins": 95,
+      "unlock_any_of": [
+        "T6_E01",
+        "T6_E02"
+      ],
+      "consumable": false,
+      "durability_grows": 6,
+      "sim_stats": {
+        "tank_l": 60,
+        "system_type": "ebb_flow",
+        "overflow_safety": false,
+        "max_pots": 3
+      },
+      "tradeoff_summary": "Günstigster Ebbe-Flut-Einstieg; ohne Notüberlauf und mit einfacher Tauchpumpe."
+    },
+    {
+      "id": "hr_t1_02",
+      "category": "hydro_recirc_systems",
+      "subcategory": "ebb_flow",
+      "tier": 1,
+      "tier_slot": "balanced",
+      "brand_id": "hydrowelle",
+      "name": "EbbeFlut StartSet 60 L + Digital-Minutentimer + Blähton",
+      "price_eur": 139,
+      "price_coins": 139,
+      "unlock_any_of": [
+        "T6_E01",
+        "T6_E03"
+      ],
+      "consumable": false,
+      "durability_grows": 12,
+      "sim_stats": {
+        "tank_l": 60,
+        "system_type": "ebb_flow",
+        "lightproof_tank": true,
+        "max_pots": 3
+      },
+      "tradeoff_summary": "Lichtdichter Tank gegen Algen + minutengenaue Flutzyklen."
+    },
+    {
+      "id": "hr_t1_03",
+      "category": "hydro_recirc_systems",
+      "subcategory": "safety_kit",
+      "tier": 1,
+      "tier_slot": "best_in_tier",
+      "brand_id": "hydrowelle",
+      "name": "Wohnraum-Auslaufschutz-Set (Notüberlauf + Rückschlag + Wanne)",
+      "price_eur": 49,
+      "price_coins": 49,
+      "unlock_any_of": [
+        "T6_E04"
+      ],
+      "consumable": false,
+      "durability_grows": 20,
+      "sim_stats": {
+        "flood_risk_reduction_pct": 98,
+        "dry_run_protection": true
+      },
+      "tradeoff_summary": "Schützt Wohnung und Parkett vor Pumpenausfall und überlaufenden Flutwannen."
+    },
+    {
+      "id": "hr_t2_01",
+      "category": "hydro_recirc_systems",
+      "subcategory": "recirc_drip",
+      "tier": 2,
+      "tier_slot": "budget_pick",
+      "brand_id": "hydrowelle",
+      "name": "3er-Durchfluss-Eimer Rezirkulation (90-L-Tank)",
+      "price_eur": 189,
+      "price_coins": 189,
+      "unlock_any_of": [
+        "T6_S01",
+        "T6_S02"
+      ],
+      "consumable": false,
+      "durability_grows": 12,
+      "sim_stats": {
+        "tank_l": 90,
+        "system_type": "recirc_drip",
+        "ph_drift_buffer": 0.78,
+        "max_pots": 3
+      },
+      "tradeoff_summary": "Konstante Tropffrequenz verhindert Blähton-Trockenstress (4x Ertrag vs. seltenes Fluten)."
+    },
+    {
+      "id": "hr_t2_02",
+      "category": "hydro_recirc_systems",
+      "subcategory": "recirc_drip",
+      "tier": 2,
+      "tier_slot": "balanced",
+      "brand_id": "hydrowelle",
+      "name": "IsoTank 120 L Rezirkulations-System + Scheibenfilter + Reiniger",
+      "price_eur": 249,
+      "price_coins": 249,
+      "unlock_any_of": [
+        "T6_S01",
+        "T6_S02",
+        "T6_S06"
+      ],
+      "consumable": false,
+      "durability_grows": 16,
+      "sim_stats": {
+        "tank_l": 120,
+        "system_type": "recirc_drip",
+        "ph_drift_buffer": 0.9,
+        "biofilm_risk_reduction": 0.7,
+        "max_pots": 3
+      },
+      "tradeoff_summary": "Großes Tankvolumen puffert pH/EC-Drift; Inline-Filter hält Tropfer frei."
+    },
+    {
+      "id": "hr_t2_03",
+      "category": "hydro_recirc_systems",
+      "subcategory": "hybrid_media",
+      "tier": 2,
+      "tier_slot": "best_in_tier",
+      "brand_id": "faserfluss",
+      "name": "Hybrid-Substrat Blähton-Kokos 1:1 (50 L) + Filtervlies",
+      "price_eur": 42,
+      "price_coins": 42,
+      "unlock_any_of": [
+        "T6_S05"
+      ],
+      "consumable": true,
+      "durability_grows": 2,
+      "sim_stats": {
+        "substrate_type": "leca_coco_50_50",
+        "nutrient_recovery_pct": 45,
+        "yield_stability_bonus": 0.15
+      },
+      "tradeoff_summary": "Kombiniert maximale Blähton-Drainage mit der Speicherleistung von Kokos."
+    },
+    {
+      "id": "hr_t3_01",
+      "category": "hydro_recirc_systems",
+      "subcategory": "zero_discharge",
+      "tier": 3,
+      "tier_slot": "budget_pick",
+      "brand_id": "hydrowelle",
+      "name": "MagnetKreisel-Pumpe Extern + Sekundentakt-Ventile",
+      "price_eur": 169,
+      "price_coins": 169,
+      "unlock_any_of": [
+        "T6_X03",
+        "T6_X06"
+      ],
+      "consumable": false,
+      "durability_grows": 20,
+      "sim_stats": {
+        "pump_heat_input_w": 3,
+        "cycle_precision_sec": 1
+      },
+      "tradeoff_summary": "Externe Pumpe gibt kaum Abwärme ans Wasser ab — schützt DO-Sättigung."
+    },
+    {
+      "id": "hr_t3_02",
+      "category": "hydro_recirc_systems",
+      "subcategory": "zero_discharge",
+      "tier": 3,
+      "tier_slot": "balanced",
+      "brand_id": "hydrowelle",
+      "name": "Zero-Discharge Dual-Tank-Anlage + Inline-UV-C Entkeimer",
+      "price_eur": 489,
+      "price_coins": 489,
+      "unlock_any_of": [
+        "T6_X01",
+        "T6_X04"
+      ],
+      "consumable": false,
+      "durability_grows": 25,
+      "sim_stats": {
+        "tank_l": 150,
+        "zero_discharge_ready": true,
+        "pathogen_kill_pct": 99.5,
+        "max_pots": 3
+      },
+      "tradeoff_summary": "Massenbilanz-Nachspeisung minimiert Wasserwechsel; UV-C stoppt Pythium/Fusarium im Tank."
+    },
+    {
+      "id": "hr_t3_03",
+      "category": "hydro_recirc_systems",
+      "subcategory": "zero_discharge",
+      "tier": 3,
+      "tier_slot": "best_in_tier",
+      "brand_id": "hydrowelle",
+      "name": "Profi-Hybrid-Tisch (Umschaltbar Rezirkulation / Drain-to-Waste)",
+      "price_eur": 579,
+      "price_coins": 579,
+      "unlock_any_of": [
+        "T6_X01",
+        "T6_X07"
+      ],
+      "consumable": false,
+      "durability_grows": 30,
+      "sim_stats": {
+        "tank_l": 160,
+        "switchable_dtw_recirc": true,
+        "zero_discharge_ready": true,
+        "max_pots": 3
+      },
+      "tradeoff_summary": "Freie Umschaltung zwischen geschlossener Rezirkulation und Drain-to-Waste bei Ballast-Ionen."
+    },
+    {
+      "id": "ha_t1_01",
+      "category": "hydro_aero_systems",
+      "subcategory": "dwc_single",
+      "tier": 1,
+      "tier_slot": "budget_pick",
+      "brand_id": "topftruppe",
+      "name": "3x Einzel-DWC-Eimer Basis (Membranpumpe + Luftsteine)",
+      "price_eur": 99,
+      "price_coins": 99,
+      "unlock_any_of": [
+        "T7_E01",
+        "T7_E02"
+      ],
+      "consumable": false,
+      "durability_grows": 6,
+      "sim_stats": {
+        "system_type": "dwc",
+        "do_mg_l": 6.8,
+        "noise_db": 41,
+        "temp_insulation": false,
+        "max_pots": 3
+      },
+      "tradeoff_summary": "Günstiger Einstieg in echte Wasserkultur; jeder Eimer muss einzeln gemessen werden."
+    },
+    {
+      "id": "ha_t1_02",
+      "category": "hydro_aero_systems",
+      "subcategory": "dwc_single",
+      "tier": 1,
+      "tier_slot": "balanced",
+      "brand_id": "hydrowelle",
+      "name": "3x DWC-Pro Eimer (Silent-Pumpe + Isolierhülle + Reserve-Steine)",
+      "price_eur": 149,
+      "price_coins": 149,
+      "unlock_any_of": [
+        "T7_E01",
+        "T7_E02",
+        "T7_E04"
+      ],
+      "consumable": false,
+      "durability_grows": 12,
+      "sim_stats": {
+        "system_type": "dwc",
+        "do_mg_l": 8.0,
+        "noise_db": 31,
+        "temp_insulation": true,
+        "max_pots": 3
+      },
+      "tradeoff_summary": "Isolierte Eimer halten Lösung kühler (<22 °C) und reduzieren Pythium-Gefahr."
+    },
+    {
+      "id": "ha_t2_01",
+      "category": "hydro_aero_systems",
+      "subcategory": "rdwc_nft_lpa",
+      "tier": 2,
+      "tier_slot": "budget_pick",
+      "brand_id": "hydrowelle",
+      "name": "NFT-Fließrinnen-Set (3 Pflanzen, 1 % Gefälle)",
+      "price_eur": 239,
+      "price_coins": 239,
+      "unlock_any_of": [
+        "T7_S03"
+      ],
+      "consumable": false,
+      "durability_grows": 14,
+      "sim_stats": {
+        "system_type": "nft",
+        "do_mg_l": 7.8,
+        "pump_fail_survival_min": 90,
+        "max_pots": 3
+      },
+      "tradeoff_summary": "Minimaler Wasserverbrauch und starkes Wurzelwachstum; empfindlich bei Pumpenausfall."
+    },
+    {
+      "id": "ha_t2_02",
+      "category": "hydro_aero_systems",
+      "subcategory": "rdwc_nft_lpa",
+      "tier": 2,
+      "tier_slot": "balanced",
+      "brand_id": "hydrowelle",
+      "name": "RDWC-3er-System + Externer Kontrolltank + Keramik-Diffusoren",
+      "price_eur": 279,
+      "price_coins": 279,
+      "unlock_any_of": [
+        "T7_S01",
+        "T7_S02"
+      ],
+      "consumable": false,
+      "durability_grows": 18,
+      "sim_stats": {
+        "system_type": "rdwc",
+        "do_mg_l": 8.8,
+        "thermal_stability": 0.88,
+        "central_control_tank": true,
+        "max_pots": 3
+      },
+      "tradeoff_summary": "Zentraler Kontrolltank vereinfacht pH/EC-Pflege und hält hohe DO-Werte."
+    },
+    {
+      "id": "ha_t2_03",
+      "category": "hydro_aero_systems",
+      "subcategory": "rdwc_nft_lpa",
+      "tier": 2,
+      "tier_slot": "best_in_tier",
+      "brand_id": "nebelkraft",
+      "name": "LPA Niederdruck-Aeroponik-Anlage (inkl. Feinfilter & Ersatzdüsen)",
+      "price_eur": 309,
+      "price_coins": 309,
+      "unlock_any_of": [
+        "T7_S04"
+      ],
+      "consumable": false,
+      "durability_grows": 15,
+      "sim_stats": {
+        "system_type": "lpa",
+        "droplet_um": 140,
+        "growth_speed_bonus": 0.14,
+        "pump_fail_survival_min": 45,
+        "max_pots": 3
+      },
+      "tradeoff_summary": "Explosives Wurzelwachstum durch feinen Sprühnebel; regelmäßige Düsenkontrolle nötig."
+    },
+    {
+      "id": "ha_t3_01",
+      "category": "hydro_aero_systems",
+      "subcategory": "hpa_pro",
+      "tier": 3,
+      "tier_slot": "budget_pick",
+      "brand_id": "nebelkraft",
+      "name": "OxyInject Mikroblasen-Generator + Optische DO-Sonde",
+      "price_eur": 289,
+      "price_coins": 289,
+      "unlock_any_of": [
+        "T7_X03"
+      ],
+      "consumable": false,
+      "durability_grows": 20,
+      "sim_stats": {
+        "do_mg_l": 14.5,
+        "hypoxia_risk": 0.0
+      },
+      "tradeoff_summary": "Sauerstoff-Übersättigung (Oxy-Fertigation) verhindert Wurzelhypoxie zuverlässig."
+    },
+    {
+      "id": "ha_t3_02",
+      "category": "hydro_aero_systems",
+      "subcategory": "hpa_pro",
+      "tier": 3,
+      "tier_slot": "balanced",
+      "brand_id": "hydrowelle",
+      "name": "Mini-USV Notstrom + Blasentank + Durchfluss-Alarm",
+      "price_eur": 229,
+      "price_coins": 229,
+      "unlock_any_of": [
+        "T7_X05"
+      ],
+      "consumable": false,
+      "durability_grows": 20,
+      "sim_stats": {
+        "power_outage_backup_hours": 6,
+        "dry_root_fail_protection": true
+      },
+      "tradeoff_summary": "Rettet HPA- und NFT-Wurzeln bei Strom- oder Pumpenausfall über 6 Stunden."
+    },
+    {
+      "id": "ha_t3_03",
+      "category": "hydro_aero_systems",
+      "subcategory": "hpa_pro",
+      "tier": 3,
+      "tier_slot": "best_in_tier",
+      "brand_id": "nebelkraft",
+      "name": "HPA Hochdruck-Aeroponik 50 µm (Impuls-Controller + Blasentank)",
+      "price_eur": 649,
+      "price_coins": 649,
+      "unlock_any_of": [
+        "T7_X01",
+        "T7_X02"
+      ],
+      "consumable": false,
+      "durability_grows": 25,
+      "sim_stats": {
+        "system_type": "hpa",
+        "droplet_um": 50,
+        "growth_speed_bonus": 0.24,
+        "water_savings_pct": 85,
+        "max_pots": 3
+      },
+      "tradeoff_summary": "Königsklasse der Aeroponik mit idealen 50-µm-Nebeltröpfchen und Sekundentakt-Steuerung."
+    },
+    {
+      "id": "nut_t1_01",
+      "category": "nutrients_biology",
+      "subcategory": "mineral_basic",
+      "tier": 1,
+      "tier_slot": "budget_pick",
+      "brand_id": "giessfix",
+      "name": "Grün&Blüte Duo (2x 500 ml)",
+      "price_eur": 16,
+      "price_coins": 16,
+      "unlock_any_of": [
+        "T1_E05"
+      ],
+      "consumable": true,
+      "durability_grows": 2,
+      "sim_stats": {
+        "type": "mineral_2part",
+        "salt_buildup_factor": 1.15,
+        "ease_of_use": 0.85
+      },
+      "tradeoff_summary": "Günstiger Basis-Dünger; bei zu hoher Dosis schneller Versalzungs-Stress."
+    },
+    {
+      "id": "nut_t1_02",
+      "category": "nutrients_biology",
+      "subcategory": "mineral_basic",
+      "tier": 1,
+      "tier_slot": "balanced",
+      "brand_id": "ionenmeister",
+      "name": "StartKomplett A+B (2x 1 L)",
+      "price_eur": 25,
+      "price_coins": 25,
+      "unlock_any_of": [
+        "T1_E05"
+      ],
+      "consumable": true,
+      "durability_grows": 3,
+      "sim_stats": {
+        "type": "mineral_2part",
+        "salt_buildup_factor": 0.95,
+        "ph_buffer_friendly": true
+      },
+      "tradeoff_summary": "Gutmütige Rezeptur mit breitem Dosierfenster — ideal für die ersten Grows."
+    },
+    {
+      "id": "nut_t1_03",
+      "category": "nutrients_biology",
+      "subcategory": "outdoor_slow",
+      "tier": 1,
+      "tier_slot": "balanced",
+      "brand_id": "giessfix",
+      "name": "Outdoor-Langzeit-Pellets (2 kg)",
+      "price_eur": 19,
+      "price_coins": 19,
+      "unlock_any_of": [
+        "T2_E04"
+      ],
+      "consumable": true,
+      "durability_grows": 2,
+      "sim_stats": {
+        "type": "slow_release",
+        "release_weeks": 8,
+        "rain_leach_resistance": 0.7
+      },
+      "tradeoff_summary": "Einmal einarbeiten, 8 Wochen Grundversorgung auf dem Balkon."
+    },
+    {
+      "id": "nut_t1_ls_01",
+      "category": "nutrients_biology",
+      "subcategory": "organic_basic",
+      "tier": 1,
+      "tier_slot": "balanced",
+      "brand_id": "humusheld",
+      "name": "TopDress Bio-Mix (Wurmhumus + Urgesteinsmehl 3 kg)",
+      "price_eur": 22,
+      "price_coins": 22,
+      "unlock_any_of": [
+        "T3_E04"
+      ],
+      "consumable": true,
+      "durability_grows": 2,
+      "sim_stats": {
+        "type": "organic_dry",
+        "mineralization_delay_days": 7,
+        "microbe_friendly": true
+      },
+      "tradeoff_summary": "Muss 1 Woche vor Spitzenbedarf eingearbeitet werden; nährt das Bodenleben."
+    },
+    {
+      "id": "nut_t1_ls_02",
+      "category": "nutrients_biology",
+      "subcategory": "organic_basic",
+      "tier": 1,
+      "tier_slot": "best_in_tier",
+      "brand_id": "humusheld",
+      "name": "Flüssig-Organik Sanft (Veg + Blüte, 2x 1 L)",
+      "price_eur": 29,
+      "price_coins": 29,
+      "unlock_any_of": [
+        "T3_E04"
+      ],
+      "consumable": true,
+      "durability_grows": 3,
+      "sim_stats": {
+        "type": "organic_liquid",
+        "mineralization_delay_days": 2,
+        "microbe_friendly": true
+      },
+      "tradeoff_summary": "Schnellere organische Verfügbarkeit ohne Verbrennungsgefahr."
+    },
+    {
+      "id": "nut_t1_sl_01",
+      "category": "nutrients_biology",
+      "subcategory": "soilless_hydro_basic",
+      "tier": 1,
+      "tier_slot": "balanced",
+      "brand_id": "ionenmeister",
+      "name": "Kokos & Hydro A+B Basis (2x 1 L) + Pipetten-Set",
+      "price_eur": 28,
+      "price_coins": 28,
+      "unlock_any_of": [
+        "T5_E03",
+        "T6_E03",
+        "T7_E03"
+      ],
+      "consumable": true,
+      "durability_grows": 3,
+      "sim_stats": {
+        "type": "soilless_ab",
+        "full_fertigation": true,
+        "chelated_micros": true
+      },
+      "tradeoff_summary": "Vollständig wasserlöslicher A+B-Dünger für Kokos, Steinwolle, Blähton und DWC."
+    },
+    {
+      "id": "nut_t2_01",
+      "category": "nutrients_biology",
+      "subcategory": "mineral_pro",
+      "tier": 2,
+      "tier_slot": "budget_pick",
+      "brand_id": "giessfix",
+      "name": "Phasen-3-Part + CalMag Basis",
+      "price_eur": 38,
+      "price_coins": 38,
+      "unlock_any_of": [
+        "T1_S05",
+        "T5_S02",
+        "T5_S04"
+      ],
+      "consumable": true,
+      "durability_grows": 3,
+      "sim_stats": {
+        "type": "mineral_3part",
+        "calmag_included": true,
+        "lockout_recovery_bonus": 0.15
+      },
+      "tradeoff_summary": "Trennt Wachstum, Blüte und Mikroelemente; gut gegen Ca/Mg-Mangel in Kokos & LED."
+    },
+    {
+      "id": "nut_t2_02",
+      "category": "nutrients_biology",
+      "subcategory": "mineral_pro",
+      "tier": 2,
+      "tier_slot": "balanced",
+      "brand_id": "ionenmeister",
+      "name": "PhasenProfil 3-Part + Einzel-CalMag + Mikro-Fix",
+      "price_eur": 52,
+      "price_coins": 52,
+      "unlock_any_of": [
+        "T1_S05",
+        "T5_S02",
+        "T5_S04",
+        "T6_S04"
+      ],
+      "consumable": true,
+      "durability_grows": 4,
+      "sim_stats": {
+        "type": "mineral_3part",
+        "calmag_included": true,
+        "p_optimized_mg_l": 35,
+        "lockout_recovery_bonus": 0.28
+      },
+      "tradeoff_summary": "Exakte NPK-Steuerung nach Wachstumsphase; reduziert Salzakkumulation."
+    },
+    {
+      "id": "nut_t2_03",
+      "category": "nutrients_biology",
+      "subcategory": "hydro_chelate",
+      "tier": 2,
+      "tier_slot": "best_in_tier",
+      "brand_id": "ionenmeister",
+      "name": "HydroChelat Pro (Fe-DTPA & pH-Stabilisator)",
+      "price_eur": 58,
+      "price_coins": 58,
+      "unlock_any_of": [
+        "T7_S06",
+        "T6_S04"
+      ],
+      "consumable": true,
+      "durability_grows": 4,
+      "sim_stats": {
+        "type": "hydro_chelated",
+        "fe_dtpa_stable_ph_max": 6.5,
+        "precipitate_risk": 0.0
+      },
+      "tradeoff_summary": "Verhindert Eisen- und Mangan-Ausfällung in reiner Wasserkultur und Rezirkulation."
+    },
+    {
+      "id": "nut_t2_out_01",
+      "category": "nutrients_biology",
+      "subcategory": "outdoor_crf",
+      "tier": 2,
+      "tier_slot": "balanced",
+      "brand_id": "ionenmeister",
+      "name": "Outdoor-CRF Kontrollierte Freisetzung (2,5 kg)",
+      "price_eur": 34,
+      "price_coins": 34,
+      "unlock_any_of": [
+        "T2_S03"
+      ],
+      "consumable": true,
+      "durability_grows": 3,
+      "sim_stats": {
+        "type": "crf_outdoor",
+        "rain_leach_resistance": 0.92
+      },
+      "tradeoff_summary": "Minimiert Nitrat-Auswaschung bei sommerlichem Starkregen im Freiland."
+    },
+    {
+      "id": "nut_t2_org_01",
+      "category": "nutrients_biology",
+      "subcategory": "organic_std",
+      "tier": 2,
+      "tier_slot": "balanced",
+      "brand_id": "humusheld",
+      "name": "Organik-Duo Veg/Blüte + Algenkalk + Pflanzenmehle",
+      "price_eur": 46,
+      "price_coins": 46,
+      "unlock_any_of": [
+        "T3_S01",
+        "T3_S02",
+        "T3_S03"
+      ],
+      "consumable": true,
+      "durability_grows": 3,
+      "sim_stats": {
+        "type": "organic_calibrated",
+        "veg_n_mg_l": 389,
+        "bloom_n_mg_l": 170,
+        "ph_buffer_bonus": 0.2
+      },
+      "tradeoff_summary": "Abgestimmt auf experimentelle organische Stickstoff-Optima inkl. KAK-Puffer."
+    },
+    {
+      "id": "nut_t2_bio_01",
+      "category": "nutrients_biology",
+      "subcategory": "microbes_std",
+      "tier": 2,
+      "tier_slot": "balanced",
+      "brand_id": "mikrobionik",
+      "name": "MykoPlus AMF (Rhizophagus) + PGPR/Trichoderma-Kit",
+      "price_eur": 39,
+      "price_coins": 39,
+      "unlock_any_of": [
+        "T3_S04",
+        "T3_S05",
+        "T4_S05"
+      ],
+      "consumable": true,
+      "durability_grows": 3,
+      "sim_stats": {
+        "amf_colonization": true,
+        "root_mass_bonus_pct": 18,
+        "drought_buffer": 0.2
+      },
+      "tradeoff_summary": "Stärkt Wurzelvolumen, Nährstoffaufnahme und Trockenheits-Pufferung."
+    },
+    {
+      "id": "nut_t2_bio_02",
+      "category": "nutrients_biology",
+      "subcategory": "hydro_biocontrol",
+      "tier": 2,
+      "tier_slot": "balanced",
+      "brand_id": "mikrobionik",
+      "name": "HydroGuard Bacillus-Stämme (Pythium-Schutz)",
+      "price_eur": 36,
+      "price_coins": 36,
+      "unlock_any_of": [
+        "T7_S05"
+      ],
+      "consumable": true,
+      "durability_grows": 3,
+      "sim_stats": {
+        "pythium_risk_reduction_pct": 75,
+        "hydro_compatible": true
+      },
+      "tradeoff_summary": "Biologische Wurzelzone-Absicherung für DWC, RDWC, NFT und Blähton-Tanks."
+    },
+    {
+      "id": "nut_t3_01",
+      "category": "nutrients_biology",
+      "subcategory": "mass_balance_salts",
+      "tier": 3,
+      "tier_slot": "balanced",
+      "brand_id": "stoechiolab",
+      "name": "Massenbilanz Einzelsalz-Koffer (NO3-/NH4+ getrennt)",
+      "price_eur": 95,
+      "price_coins": 95,
+      "unlock_any_of": [
+        "T1_X01",
+        "T5_X03",
+        "T5_X05"
+      ],
+      "consumable": true,
+      "durability_grows": 6,
+      "sim_stats": {
+        "type": "single_salts",
+        "p_efficiency_pct": 80,
+        "nh4_ratio_controllable": true,
+        "fertilizer_cost_per_grow_eur": 12
+      },
+      "tradeoff_summary": "Maximale Nährstoffeffizienz (P bei 30 mg/L), aktive Rhizosphären-pH-Steuerung und minimale Folgekosten."
+    },
+    {
+      "id": "nut_t3_02",
+      "category": "nutrients_biology",
+      "subcategory": "silicon_k",
+      "tier": 3,
+      "tier_slot": "balanced",
+      "brand_id": "stoechiolab",
+      "name": "Mono-Silizium K2SiO3 Hochrein + Kalium-Supplement",
+      "price_eur": 64,
+      "price_coins": 64,
+      "unlock_any_of": [
+        "T5_X06",
+        "T7_X07"
+      ],
+      "consumable": true,
+      "durability_grows": 5,
+      "sim_stats": {
+        "mildew_resistance_bonus": 0.35,
+        "stem_strength_bonus": 0.25,
+        "nacl_mitigation": 0.2
+      },
+      "tradeoff_summary": "Stärkt Zellwände gegen Mehltau und kompensiert K-Defizite in Hydro/Aquaponik."
+    },
+    {
+      "id": "nut_t3_03",
+      "category": "nutrients_biology",
+      "subcategory": "elite_microbes",
+      "tier": 3,
+      "tier_slot": "best_in_tier",
+      "brand_id": "mikrobionik",
+      "name": "Sekundär-Konsortium (AMF-Trockenstress + Endophyten + ISR)",
+      "price_eur": 89,
+      "price_coins": 89,
+      "unlock_any_of": [
+        "T3_X02",
+        "T3_X05",
+        "T4_X02",
+        "T4_X03",
+        "T4_X04"
+      ],
+      "consumable": true,
+      "durability_grows": 4,
+      "sim_stats": {
+        "terpene_bonus_pct": 18,
+        "cannabinoid_bonus_pct": 10,
+        "isr_pathogen_suppression": 0.7
+      },
+      "tradeoff_summary": "Fördert nachweislich Sekundärmetabolite und biologische Pathogensuppression."
+    },
+    {
+      "id": "met_t1_01",
+      "category": "meters_diagnostics",
+      "subcategory": "climate_basic",
+      "tier": 1,
+      "tier_slot": "budget_pick",
+      "brand_id": "pimaldaumen",
+      "name": "KlimaMini Thermo-Hygrometer",
+      "price_eur": 9,
+      "price_coins": 9,
+      "unlock_any_of": [
+        "T1_E05"
+      ],
+      "consumable": false,
+      "durability_grows": 6,
+      "sim_stats": {
+        "temp_error_c": 2.0,
+        "rh_error_pct": 6.0,
+        "minmax_memory": false
+      },
+      "tradeoff_summary": "Günstig, aber ungenau (±6 % rH) und zeigt keine Nacht-Spitzenwerte an."
+    },
+    {
+      "id": "met_t1_02",
+      "category": "meters_diagnostics",
+      "subcategory": "climate_basic",
+      "tier": 1,
+      "tier_slot": "balanced",
+      "brand_id": "messenmachtsinn",
+      "name": "DualCheck Digital (Min/Max + pH-Teststreifen)",
+      "price_eur": 19,
+      "price_coins": 19,
+      "unlock_any_of": [
+        "T1_E05",
+        "T5_E02"
+      ],
+      "consumable": false,
+      "durability_grows": 12,
+      "sim_stats": {
+        "temp_error_c": 0.8,
+        "rh_error_pct": 3.0,
+        "minmax_memory": true,
+        "ph_strips": true
+      },
+      "tradeoff_summary": "Erkennt feuchte Nacht-Peaks zuverlässig; inkl. pH-Indikatorstreifen."
+    },
+    {
+      "id": "met_t1_03",
+      "category": "meters_diagnostics",
+      "subcategory": "climate_basic",
+      "tier": 1,
+      "tier_slot": "best_in_tier",
+      "brand_id": "messenmachtsinn",
+      "name": "KlimaFunksensor Duo (2 Zonen + Alarm)",
+      "price_eur": 34,
+      "price_coins": 34,
+      "unlock_any_of": [
+        "T1_E05"
+      ],
+      "consumable": false,
+      "durability_grows": 15,
+      "sim_stats": {
+        "temp_error_c": 0.4,
+        "rh_error_pct": 2.0,
+        "minmax_memory": true,
+        "zones": 2
+      },
+      "tradeoff_summary": "Misst Blätterdach und Zeltboden getrennt und warnt bei kritischer Luftfeuchte."
+    },
+    {
+      "id": "met_t2_01",
+      "category": "meters_diagnostics",
+      "subcategory": "ph_ec_std",
+      "tier": 2,
+      "tier_slot": "budget_pick",
+      "brand_id": "pimaldaumen",
+      "name": "GelbStift pH/EC Kombi (1-Punkt)",
+      "price_eur": 39,
+      "price_coins": 39,
+      "unlock_any_of": [
+        "T1_S01",
+        "T1_S02",
+        "T5_S03"
+      ],
+      "consumable": false,
+      "durability_grows": 4,
+      "sim_stats": {
+        "ph_error": 0.15,
+        "ec_error": 0.2,
+        "drift_rate": 1.6,
+        "atc": false
+      },
+      "tradeoff_summary": "Günstiger Digital-Start, aber starke Elektroden-Drift — häufiges Kalibrieren nötig."
+    },
+    {
+      "id": "met_t2_02",
+      "category": "meters_diagnostics",
+      "subcategory": "ph_ec_std",
+      "tier": 2,
+      "tier_slot": "balanced",
+      "brand_id": "messenmachtsinn",
+      "name": "ProPen pH & EC Set (2-Punkt, ATC, KCl & Puffer)",
+      "price_eur": 89,
+      "price_coins": 89,
+      "unlock_any_of": [
+        "T1_S01",
+        "T1_S02",
+        "T5_S03"
+      ],
+      "consumable": false,
+      "durability_grows": 14,
+      "sim_stats": {
+        "ph_error": 0.05,
+        "ec_error": 0.05,
+        "drift_rate": 0.5,
+        "atc": true,
+        "includes_ph_adjusters": true
+      },
+      "tradeoff_summary": "Temperaturkompensiert, präzise und inkl. KCl-Lagerlösung und pH-Minus/Plus."
+    },
+    {
+      "id": "met_t2_03",
+      "category": "meters_diagnostics",
+      "subcategory": "par_logger_std",
+      "tier": 2,
+      "tier_slot": "balanced",
+      "brand_id": "photonenfuchs",
+      "name": "Lux2PAR Basis-Quantenmeter + Outdoor-Logger",
+      "price_eur": 129,
+      "price_coins": 129,
+      "unlock_any_of": [
+        "T1_S04",
+        "T2_S01"
+      ],
+      "consumable": false,
+      "durability_grows": 18,
+      "sim_stats": {
+        "par_error_pct": 8,
+        "unlocks_ppfd_heatmap": true,
+        "dli_calc": true
+      },
+      "tradeoff_summary": "Schaltet die 9-Punkt-PPFD-Heatmap im Growzelt und DLI-Anzeige frei."
+    },
+    {
+      "id": "met_t2_04",
+      "category": "meters_diagnostics",
+      "subcategory": "tank_soil_std",
+      "tier": 2,
+      "tier_slot": "balanced",
+      "brand_id": "messenmachtsinn",
+      "name": "Dauer-Tankmonitor (pH/EC/Temp) + Boden-Slurry-Kit",
+      "price_eur": 119,
+      "price_coins": 119,
+      "unlock_any_of": [
+        "T6_S02",
+        "T6_S03",
+        "T3_S03",
+        "T4_S02"
+      ],
+      "consumable": false,
+      "durability_grows": 15,
+      "sim_stats": {
+        "continuous_tank_monitor": true,
+        "soil_slurry_ph": true,
+        "water_temp_error_c": 0.3
+      },
+      "tradeoff_summary": "Dauerhafte Tank-Überwachung für Hydro/Blähton sowie Slurry-pH für Living Soil."
+    },
+    {
+      "id": "met_t3_01",
+      "category": "meters_diagnostics",
+      "subcategory": "lab_meters",
+      "tier": 3,
+      "tier_slot": "budget_pick",
+      "brand_id": "praezisonde",
+      "name": "LabBench pH/EC/Temp + Präzisions-Salzwaage",
+      "price_eur": 189,
+      "price_coins": 189,
+      "unlock_any_of": [
+        "T1_X02"
+      ],
+      "consumable": false,
+      "durability_grows": 25,
+      "sim_stats": {
+        "ph_error": 0.01,
+        "ec_error": 0.02,
+        "drift_rate": 0.15,
+        "scale_precision_g": 0.01
+      },
+      "tradeoff_summary": "Wechselbare Glaselektrode auf Labor-Niveau für exakte Einzelsalz-Rezepturen."
+    },
+    {
+      "id": "met_t3_02",
+      "category": "meters_diagnostics",
+      "subcategory": "ir_tdr_sensors",
+      "tier": 3,
+      "tier_slot": "balanced",
+      "brand_id": "praezisonde",
+      "name": "IR-LeafTemp + TDR-Substratsonde (VWC/Poren-EC/Temp)",
+      "price_eur": 269,
+      "price_coins": 269,
+      "unlock_any_of": [
+        "T1_X03",
+        "T1_X05",
+        "T5_X01",
+        "T3_X06"
+      ],
+      "consumable": false,
+      "durability_grows": 25,
+      "sim_stats": {
+        "unlocks_leaf_vpd": true,
+        "vwc_error_pct": 1.5,
+        "pore_ec_live": true
+      },
+      "tradeoff_summary": "Zeigt echtes Blatt-VPD (ΔT) und Live-Drybacks für präzises Crop Steering."
+    },
+    {
+      "id": "met_t3_03",
+      "category": "meters_diagnostics",
+      "subcategory": "lab_analytics",
+      "tier": 3,
+      "tier_slot": "best_in_tier",
+      "brand_id": "praezisonde",
+      "name": "Ionen-Photometer + Inline-Sonde (pH/EC/DO/ORP) + Strommesser",
+      "price_eur": 399,
+      "price_coins": 399,
+      "unlock_any_of": [
+        "T1_X06",
+        "T1_X07",
+        "T5_X04",
+        "T6_X02",
+        "T6_X05",
+        "T7_X06"
+      ],
+      "consumable": false,
+      "durability_grows": 30,
+      "sim_stats": {
+        "ion_photometer": true,
+        "orp_monitor": true,
+        "power_kwh_meter": true,
+        "wue_live": true
+      },
+      "tradeoff_summary": "Misst einzelne Ionen (NO3-/P/Na+/Cl-), ORP und die komplette Strom-/Wasserbilanz."
+    },
+    {
+      "id": "met_t3_04",
+      "category": "meters_diagnostics",
+      "subcategory": "outdoor_lab",
+      "tier": 3,
+      "tier_slot": "specialist",
+      "brand_id": "praezisonde",
+      "name": "Outdoor-Wetterstation + Boden- & Schwermetall-Labor-Kit",
+      "price_eur": 249,
+      "price_coins": 249,
+      "unlock_any_of": [
+        "T2_X01",
+        "T2_X02",
+        "T2_X07",
+        "T3_X01",
+        "T4_X05"
+      ],
+      "consumable": false,
+      "durability_grows": 20,
+      "sim_stats": {
+        "phenology_forecast": true,
+        "heavy_metal_audit": true,
+        "soil_microscopy": true
+      },
+      "tradeoff_summary": "Prognostiziert Outdoor-Erntefenster und schließt Schwermetall-Risiken analytisch aus."
+    },
+    {
+      "id": "ph_t1_01",
+      "category": "post_harvest",
+      "subcategory": "harvest_basic",
+      "tier": 1,
+      "tier_slot": "budget_pick",
+      "brand_id": "scherestein",
+      "name": "Ernte-Startpack (Schere + Trockennetz + 30x Lupe)",
+      "price_eur": 28,
+      "price_coins": 28,
+      "unlock_any_of": [
+        "T1_E06",
+        "T9_E02",
+        "T9_E03",
+        "T9_E04"
+      ],
+      "consumable": false,
+      "durability_grows": 6,
+      "sim_stats": {
+        "trichome_accuracy": 0.7,
+        "trim_speed": 1.0,
+        "drying_mold_risk": 1.0
+      },
+      "tradeoff_summary": "Enthält alles für die erste einfache Ernte und Dunkeltrocknung im Zelt."
+    },
+    {
+      "id": "ph_t1_02",
+      "category": "post_harvest",
+      "subcategory": "harvest_basic",
+      "tier": 1,
+      "tier_slot": "balanced",
+      "brand_id": "scherestein",
+      "name": "SauberSchnitt Comfort (gebogene Schere + Handschuhe + 60x LED-Lupe)",
+      "price_eur": 39,
+      "price_coins": 39,
+      "unlock_any_of": [
+        "T9_E02",
+        "T9_E03"
+      ],
+      "consumable": false,
+      "durability_grows": 10,
+      "sim_stats": {
+        "trichome_accuracy": 0.85,
+        "trim_speed": 1.2,
+        "hygiene_bonus": 0.2
+      },
+      "tradeoff_summary": "LED-Juwelierlupe erkennt milchige vs. bernsteinfarbene Trichome deutlich klarer."
+    },
+    {
+      "id": "ph_t1_03",
+      "category": "post_harvest",
+      "subcategory": "jars_scales",
+      "tier": 1,
+      "tier_slot": "balanced",
+      "brand_id": "klimaglas",
+      "name": "3x Bügelglas + Mini-Hygrometer + Feinwaage (0,1 g)",
+      "price_eur": 36,
+      "price_coins": 36,
+      "unlock_any_of": [
+        "T1_E06",
+        "T9_E01",
+        "T9_E05"
+      ],
+      "consumable": false,
+      "durability_grows": 15,
+      "sim_stats": {
+        "scale_precision_g": 0.1,
+        "kcang_50g_check": true,
+        "curing_quality_bonus": 0.12
+      },
+      "tradeoff_summary": "Ermöglicht exaktes Abwiegen an der 50-g-KCanG-Grenze und kontrolliertes Glas-Curing."
+    },
+    {
+      "id": "ph_t2_01",
+      "category": "post_harvest",
+      "subcategory": "microscope_trim",
+      "tier": 2,
+      "tier_slot": "balanced",
+      "brand_id": "praezisonde",
+      "name": "USB-Standmikroskop 200x + Antihaft-Präzisionsschere & Trimmschale",
+      "price_eur": 74,
+      "price_coins": 74,
+      "unlock_any_of": [
+        "T9_S01",
+        "T9_S02"
+      ],
+      "consumable": false,
+      "durability_grows": 16,
+      "sim_stats": {
+        "trichome_accuracy": 0.96,
+        "dry_trim_terpene_retention": 0.94,
+        "trim_speed": 1.35
+      },
+      "tradeoff_summary": "Exaktes Erntefenster und maximale Terpen-Retention beim Trockentrimmen."
+    },
+    {
+      "id": "ph_t2_02",
+      "category": "post_harvest",
+      "subcategory": "dry_tent",
+      "tier": 2,
+      "tier_slot": "balanced",
+      "brand_id": "dunkelkammer",
+      "name": "DryBox 60 (Separates Trockenzelt + Mini-EC-Abluft)",
+      "price_eur": 129,
+      "price_coins": 129,
+      "unlock_any_of": [
+        "T9_S03"
+      ],
+      "consumable": false,
+      "durability_grows": 15,
+      "sim_stats": {
+        "parallel_drying_slot": true,
+        "drying_curve_control": 0.88,
+        "drying_mold_risk": 0.45
+      },
+      "tradeoff_summary": "Entkoppelt Trocknung vom Hauptzelt — nächster Grow kann sofort starten."
+    },
+    {
+      "id": "ph_t2_03",
+      "category": "post_harvest",
+      "subcategory": "curing_std",
+      "tier": 2,
+      "tier_slot": "best_in_tier",
+      "brand_id": "klimaglas",
+      "name": "Violettglas-Set + 2-Wege-Feuchtepuffer (62 %) + Isolierbox-Logger",
+      "price_eur": 78,
+      "price_coins": 78,
+      "unlock_any_of": [
+        "T9_S04",
+        "T9_S05",
+        "T9_S06"
+      ],
+      "consumable": false,
+      "durability_grows": 12,
+      "sim_stats": {
+        "uv_block_pct": 99,
+        "auto_jar_rh_pct": 62,
+        "burping_effort_reduction": 0.75,
+        "curing_quality_bonus": 0.25
+      },
+      "tradeoff_summary": "Hält Gleichgewichtsfeuchte konstant bei 62 % rH und schützt vor Lichtabbau."
+    },
+    {
+      "id": "ph_t3_01",
+      "category": "post_harvest",
+      "subcategory": "aw_sterile",
+      "tier": 3,
+      "tier_slot": "budget_pick",
+      "brand_id": "praezisonde",
+      "name": "AquaActiv aw-Meter (Wasseraktivität 0,55-0,65) + Steril-Arbeitskit",
+      "price_eur": 289,
+      "price_coins": 289,
+      "unlock_any_of": [
+        "T9_X01",
+        "T9_X02"
+      ],
+      "consumable": false,
+      "durability_grows": 25,
+      "sim_stats": {
+        "unlocks_aw_reading": true,
+        "mold_risk_in_storage": 0.0,
+        "tym_hygiene_pass": true
+      },
+      "tradeoff_summary": "Präzise Endpunkt-Bestimmung nach ASTM D8197 — eliminiert Lagerschimmel komplett."
+    },
+    {
+      "id": "ph_t3_02",
+      "category": "post_harvest",
+      "subcategory": "racks_logger",
+      "tier": 3,
+      "tier_slot": "balanced",
+      "brand_id": "curingtresor",
+      "name": "Horden-Präzisions-Trockenregal + VPD-/Taupunkt-Logger",
+      "price_eur": 219,
+      "price_coins": 219,
+      "unlock_any_of": [
+        "T9_X03",
+        "T9_X05"
+      ],
+      "consumable": false,
+      "durability_grows": 25,
+      "sim_stats": {
+        "monoterpene_retention_pct": 92,
+        "drying_uniformity": 0.95
+      },
+      "tradeoff_summary": "Gleichmäßige Stufentrocknung bei Raumtemperatur erhält empfindliche Monoterpene."
+    },
+    {
+      "id": "ph_t3_03",
+      "category": "post_harvest",
+      "subcategory": "map_storage",
+      "tier": 3,
+      "tier_slot": "best_in_tier",
+      "brand_id": "curingtresor",
+      "name": "BioLock Temperier-Safe + MAP-Stickstoff-Versiegler + 0,01-g-Feuchtewaage",
+      "price_eur": 449,
+      "price_coins": 449,
+      "unlock_any_of": [
+        "T9_X04",
+        "T9_X06",
+        "T9_X07"
+      ],
+      "consumable": false,
+      "durability_grows": 30,
+      "sim_stats": {
+        "kcang_storage_lock": true,
+        "thc_to_cbn_decay_reduction_pct": 95,
+        "storage_shelf_life_months": 36,
+        "scale_precision_g": 0.01
+      },
+      "tradeoff_summary": "Gekühlte, licht- und sauerstofffreie Langzeitlagerung mit maximaler Qualitätsstabilität."
+    },
+    {
+      "id": "sem01_01",
+      "category": "special_seminars",
+      "subcategory": "sem_01_controller",
+      "tier": 2,
+      "tier_slot": "budget_pick",
+      "brand_id": "klimahirn",
+      "name": "VPD-Mini Smart-Controller (2-Kanal)",
+      "price_eur": 119,
+      "price_coins": 119,
+      "unlock_any_of": [
+        "SEM_01"
+      ],
+      "consumable": false,
+      "durability_grows": 20,
+      "sim_stats": {
+        "auto_vpd_pid": true,
+        "channels": 2,
+        "app_alerts": true
+      },
+      "tradeoff_summary": "Regelt Abluft und Licht-Dimmer automatisch nach Ziel-VPD."
+    },
+    {
+      "id": "sem01_02",
+      "category": "special_seminars",
+      "subcategory": "sem_01_controller",
+      "tier": 3,
+      "tier_slot": "balanced",
+      "brand_id": "klimahirn",
+      "name": "ProHub 4-Kanal Klimacomputer (PID)",
+      "price_eur": 249,
+      "price_coins": 249,
+      "unlock_any_of": [
+        "SEM_01"
+      ],
+      "consumable": false,
+      "durability_grows": 25,
+      "sim_stats": {
+        "auto_vpd_pid": true,
+        "channels": 4,
+        "hysteresis_protection": true,
+        "app_alerts": true
+      },
+      "tradeoff_summary": "Schwingungsfreie PID-Kopplung von Licht, Abluft, Entfeuchter und Heizung."
+    },
+    {
+      "id": "sem01_03",
+      "category": "special_seminars",
+      "subcategory": "sem_01_controller",
+      "tier": 3,
+      "tier_slot": "best_in_tier",
+      "brand_id": "klimahirn",
+      "name": "AI-Master Hub + Funk-TDR- & IR-Knoten",
+      "price_eur": 429,
+      "price_coins": 429,
+      "unlock_any_of": [
+        "SEM_01"
+      ],
+      "consumable": false,
+      "durability_grows": 30,
+      "sim_stats": {
+        "auto_vpd_pid": true,
+        "channels": 8,
+        "auto_crop_steering_alerts": true,
+        "drift_self_check": true
+      },
+      "tradeoff_summary": "Vollvernetztes Sensor-Ökosystem mit automatischer Drift-Erkennung."
+    },
+    {
+      "id": "sem02_01",
+      "category": "special_seminars",
+      "subcategory": "sem_02_hvac",
+      "tier": 2,
+      "tier_slot": "budget_pick",
+      "brand_id": "brummfrei",
+      "name": "ZeltHeizmatte 50W + Ultraschall-Befeuchter (RO-Ready)",
+      "price_eur": 79,
+      "price_coins": 79,
+      "unlock_any_of": [
+        "SEM_02"
+      ],
+      "consumable": false,
+      "durability_grows": 12,
+      "sim_stats": {
+        "heating_delta_c": 4.0,
+        "humidify_rh_boost": 20,
+        "watts": 75
+      },
+      "tradeoff_summary": "Verhindert Kältestress im Winter und zu trockene Keimlings-Luft."
+    },
+    {
+      "id": "sem02_02",
+      "category": "special_seminars",
+      "subcategory": "sem_02_hvac",
+      "tier": 2,
+      "tier_slot": "balanced",
+      "brand_id": "aerovortex",
+      "name": "DryMax Kondensations-Entfeuchter 12 L (Dauerablauf)",
+      "price_eur": 199,
+      "price_coins": 199,
+      "unlock_any_of": [
+        "SEM_02"
+      ],
+      "consumable": false,
+      "durability_grows": 18,
+      "sim_stats": {
+        "dehumidify_l_day": 12,
+        "lights_off_dewpoint_guard": true,
+        "watts": 210,
+        "waste_heat_c": 1.5
+      },
+      "tradeoff_summary": "Fängt den nächtlichen rH-Anstieg bei Licht-Aus sicher ab; erzeugt leichte Abwärme."
+    },
+    {
+      "id": "sem02_03",
+      "category": "special_seminars",
+      "subcategory": "sem_02_hvac",
+      "tier": 3,
+      "tier_slot": "best_in_tier",
+      "brand_id": "aerovortex",
+      "name": "Compact-Split Raum-HVAC (Kühlen/Heizen/Entfeuchten)",
+      "price_eur": 599,
+      "price_coins": 599,
+      "unlock_any_of": [
+        "SEM_02"
+      ],
+      "consumable": false,
+      "durability_grows": 30,
+      "sim_stats": {
+        "cooling_delta_c": -8.0,
+        "heating_delta_c": 8.0,
+        "dehumidify_l_day": 18,
+        "lights_off_dewpoint_guard": true,
+        "watts": 480
+      },
+      "tradeoff_summary": "Vollständige Raumklimatisierung für ganzjährig perfekte Zielwerte."
+    },
+    {
+      "id": "sem03_01",
+      "category": "special_seminars",
+      "subcategory": "sem_03_irrigation_ro",
+      "tier": 2,
+      "tier_slot": "budget_pick",
+      "brand_id": "wurzelwerkstatt",
+      "name": "Docht- & Schwerkraft-Autotank (3er-Set)",
+      "price_eur": 69,
+      "price_coins": 69,
+      "unlock_any_of": [
+        "SEM_03"
+      ],
+      "consumable": false,
+      "durability_grows": 15,
+      "sim_stats": {
+        "auto_watering": true,
+        "electricity_w": 0,
+        "vacation_days": 7
+      },
+      "tradeoff_summary": "Stromlose Kapillar-Bewässerung — ideal für Erde & Living Soil im Zeitraffer."
+    },
+    {
+      "id": "sem03_02",
+      "category": "special_seminars",
+      "subcategory": "sem_03_irrigation_ro",
+      "tier": 2,
+      "tier_slot": "balanced",
+      "brand_id": "hydrowelle",
+      "name": "Druckkomp.-Tropfset + Umkehrosmose-Anlage (RO 190 L/d)",
+      "price_eur": 189,
+      "price_coins": 189,
+      "unlock_any_of": [
+        "SEM_03",
+        "T2_X03"
+      ],
+      "consumable": false,
+      "durability_grows": 18,
+      "sim_stats": {
+        "auto_watering": true,
+        "ro_ec_output": 0.02,
+        "sdi_compatible": true,
+        "vacation_days": 14
+      },
+      "tradeoff_summary": "Entfernt hohe Wasserhärte/Na+/Cl- und bewässert präzise nach Zeitplan."
+    },
+    {
+      "id": "sem03_03",
+      "category": "special_seminars",
+      "subcategory": "sem_03_irrigation_ro",
+      "tier": 3,
+      "tier_slot": "best_in_tier",
+      "brand_id": "klimahirn",
+      "name": "Peristaltik pH/EC-Dosierstation + Hydro-Chiller (18-20 °C)",
+      "price_eur": 499,
+      "price_coins": 499,
+      "unlock_any_of": [
+        "SEM_03",
+        "T7_X04"
+      ],
+      "consumable": false,
+      "durability_grows": 25,
+      "sim_stats": {
+        "auto_ph_ec_dosing": true,
+        "water_chiller_target_c": 19.0,
+        "vacation_days": 21
+      },
+      "tradeoff_summary": "Vollautomatische Nährlösungs-Regelung plus aktive Tankkühlung für DWC/HPA."
+    },
+    {
+      "id": "sem04_01",
+      "category": "special_seminars",
+      "subcategory": "sem_04_trimmer",
+      "tier": 2,
+      "tier_slot": "budget_pick",
+      "brand_id": "scherestein",
+      "name": "Kurbel-Schüsseltrimmer 40 cm",
+      "price_eur": 129,
+      "price_coins": 129,
+      "unlock_any_of": [
+        "SEM_04"
+      ],
+      "consumable": false,
+      "durability_grows": 15,
+      "sim_stats": {
+        "trim_time_reduction_pct": 65,
+        "trichome_loss_pct": 9
+      },
+      "tradeoff_summary": "Spart massiv Erntezeit, reibt aber spürbar mehr Trichome ab als Handschnitt."
+    },
+    {
+      "id": "sem04_02",
+      "category": "special_seminars",
+      "subcategory": "sem_04_trimmer",
+      "tier": 3,
+      "tier_slot": "best_in_tier",
+      "brand_id": "scherestein",
+      "name": "SoftTumbler Elektrisch (Nass/Trocken + Trockensieb)",
+      "price_eur": 389,
+      "price_coins": 389,
+      "unlock_any_of": [
+        "SEM_04"
+      ],
+      "consumable": false,
+      "durability_grows": 25,
+      "sim_stats": {
+        "trim_time_reduction_pct": 85,
+        "trichome_loss_pct": 3,
+        "dry_sift_tray": true
+      },
+      "tradeoff_summary": "Schonende Trommel-Mechanik mit minimalem Trichom-Abrieb und blitzschnellem Durchsatz."
+    },
+    {
+      "id": "sem05_01",
+      "category": "special_seminars",
+      "subcategory": "sem_05_dry_cabinet",
+      "tier": 3,
+      "tier_slot": "budget_pick",
+      "brand_id": "curingtresor",
+      "name": "DryCube Compact (Taupunkt-Trockenschrank + Vakuumierer)",
+      "price_eur": 449,
+      "price_coins": 449,
+      "unlock_any_of": [
+        "SEM_05"
+      ],
+      "consumable": false,
+      "durability_grows": 22,
+      "sim_stats": {
+        "auto_dry_cure_aw": 0.61,
+        "terpene_retention_pct": 93,
+        "mold_risk": 0.0,
+        "manual_burping": false
+      },
+      "tradeoff_summary": "Trocknet und reift die komplette 50-g-Ernte vollautomatisch ohne Handarbeit."
+    },
+    {
+      "id": "sem05_02",
+      "category": "special_seminars",
+      "subcategory": "sem_05_dry_cabinet",
+      "tier": 3,
+      "tier_slot": "best_in_tier",
+      "brand_id": "curingtresor",
+      "name": "DewPoint Master-Schrank + Kammer-MAP-Versiegler",
+      "price_eur": 1190,
+      "price_coins": 1190,
+      "unlock_any_of": [
+        "SEM_05"
+      ],
+      "consumable": false,
+      "durability_grows": 35,
+      "sim_stats": {
+        "auto_dry_cure_aw": 0.6,
+        "terpene_retention_pct": 98,
+        "mold_risk": 0.0,
+        "map_nitrogen_seal": true,
+        "manual_burping": false
+      },
+      "tradeoff_summary": "Spitzenklasse für verkrustungsfreie Trocknung, perfektes 0,60-aw-Curing und Langzeit-Versiegelung."
+    },
+    {
+      "id": "sem06_01",
+      "category": "special_seminars",
+      "subcategory": "sem_06_co2_spectral",
+      "tier": 3,
+      "tier_slot": "budget_pick",
+      "brand_id": "spektrawerk",
+      "name": "Far-Red Zusatzbar 40W (730 nm Emerson-Boost)",
+      "price_eur": 119,
+      "price_coins": 119,
+      "unlock_any_of": [
+        "SEM_06"
+      ],
+      "consumable": false,
+      "durability_grows": 20,
+      "sim_stats": {
+        "far_red_boost": true,
+        "photosynthesis_epar_bonus_pct": 8,
+        "watts": 40
+      },
+      "tradeoff_summary": "Aktiviert den Emerson-Effekt und steuert Blattexpansion bei moderatem Strombedarf."
+    },
+    {
+      "id": "sem06_02",
+      "category": "special_seminars",
+      "subcategory": "sem_06_co2_spectral",
+      "tier": 3,
+      "tier_slot": "balanced",
+      "brand_id": "spektrawerk",
+      "name": "UV-A/UV-B Forschungs-Bar 30W (Zeitgesteuert)",
+      "price_eur": 149,
+      "price_coins": 149,
+      "unlock_any_of": [
+        "SEM_06"
+      ],
+      "consumable": false,
+      "durability_grows": 15,
+      "sim_stats": {
+        "uv_experimental": true,
+        "overdose_yield_penalty_pct": -12,
+        "watts": 30
+      },
+      "tradeoff_summary": "Experimentelle Zusatzbar — Vorsicht: Überdosierung senkt Ertrag und Fv/Fm (Evidenz-Audit!)."
+    },
+    {
+      "id": "sem06_03",
+      "category": "special_seminars",
+      "subcategory": "sem_06_co2_spectral",
+      "tier": 3,
+      "tier_slot": "best_in_tier",
+      "brand_id": "aerovortex",
+      "name": "CO2-Druckgas-Set + NDIR-Controller (TRGS-900-Stopp)",
+      "price_eur": 369,
+      "price_coins": 369,
+      "unlock_any_of": [
+        "SEM_06"
+      ],
+      "consumable": false,
+      "durability_grows": 25,
+      "sim_stats": {
+        "co2_target_ppm": 1100,
+        "wue_bonus_pct": 120,
+        "high_ppfd_unlocked": 1400,
+        "trgs900_safety_cutoff_ppm": 5000
+      },
+      "tradeoff_summary": "Schaltet High-PPFD (>1000 µmol/m²/s) wirtschaftlich frei; automatische Sicherheitsabschaltung."
+    },
+    {
+      "id": "sem07_01",
+      "category": "special_seminars",
+      "subcategory": "sem_07_training_par",
+      "tier": 2,
+      "tier_slot": "budget_pick",
+      "brand_id": "wurzelwerkstatt",
+      "name": "LST-Clips + Pflanzendraht + SCROG-Netz",
+      "price_eur": 29,
+      "price_coins": 29,
+      "unlock_any_of": [
+        "SEM_07"
+      ],
+      "consumable": false,
+      "durability_grows": 10,
+      "sim_stats": {
+        "canopy_evenness_bonus": 0.2,
+        "cannabinoid_uniformity_bonus": 0.18
+      },
+      "tradeoff_summary": "Bricht apikale Dominanz für ein ebenes Blätterdach und homogenere Blüten."
+    },
+    {
+      "id": "sem07_02",
+      "category": "special_seminars",
+      "subcategory": "sem_07_training_par",
+      "tier": 3,
+      "tier_slot": "best_in_tier",
+      "brand_id": "praezisonde",
+      "name": "ePAR-Quantenmeter (400-750 nm) + Hand-Spektrometer",
+      "price_eur": 329,
+      "price_coins": 329,
+      "unlock_any_of": [
+        "SEM_07"
+      ],
+      "consumable": false,
+      "durability_grows": 25,
+      "sim_stats": {
+        "par_error_pct": 2,
+        "unlocks_spectrum_analyzer": true,
+        "epar_400_750": true
+      },
+      "tradeoff_summary": "Misst exakt inkl. Far-Red ohne Kosinus- oder Spektralfehler."
+    },
+    {
+      "id": "sem08_01",
+      "category": "special_seminars",
+      "subcategory": "sem_08_ipm_hygiene",
+      "tier": 2,
+      "tier_slot": "budget_pick",
+      "brand_id": "mikrobionik",
+      "name": "Nützlings-Abo (Raubmilben, Nematoden) + Kaliumbicarbonat",
+      "price_eur": 34,
+      "price_coins": 34,
+      "unlock_any_of": [
+        "SEM_08"
+      ],
+      "consumable": true,
+      "durability_grows": 1,
+      "sim_stats": {
+        "spider_mite_control": 0.85,
+        "gnat_control": 0.9,
+        "mildew_control": 0.75
+      },
+      "tradeoff_summary": "Biologische Bekämpfung ohne Rückstände — Klima-Fenster (Persimilis <29 °C) beachten!"
+    },
+    {
+      "id": "sem08_02",
+      "category": "special_seminars",
+      "subcategory": "sem_08_ipm_hygiene",
+      "tier": 2,
+      "tier_slot": "balanced",
+      "brand_id": "aerovortex",
+      "name": "HEPA-Zuluft-Filterbox (H13)",
+      "price_eur": 119,
+      "price_coins": 119,
+      "unlock_any_of": [
+        "SEM_08"
+      ],
+      "consumable": false,
+      "durability_grows": 15,
+      "sim_stats": {
+        "spore_inflow_reduction_pct": 99.9,
+        "pest_inflow_reduction_pct": 95
+      },
+      "tradeoff_summary": "Stoppt Mehltau-Sporen, Pollen und Thripse bereits am Zelteingang."
+    },
+    {
+      "id": "sem08_03",
+      "category": "special_seminars",
+      "subcategory": "sem_08_ipm_hygiene",
+      "tier": 3,
+      "tier_slot": "best_in_tier",
+      "brand_id": "praezisonde",
+      "name": "Kurzzeit-UV-C Hygiene-Modul (3-5 s Mehltau-Protokoll)",
+      "price_eur": 179,
+      "price_coins": 179,
+      "unlock_any_of": [
+        "SEM_08"
+      ],
+      "consumable": false,
+      "durability_grows": 20,
+      "sim_stats": {
+        "mildew_control": 0.96,
+        "no_late_flower_spray_needed": true
+      },
+      "tradeoff_summary": "Rückstandsfreie physikalische Mehltau-Kontrolle auch in sensiblen Blütewochen."
+    }
+  ]
+}

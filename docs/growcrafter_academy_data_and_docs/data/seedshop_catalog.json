@@ -1,0 +1,2516 @@
+{
+  "schema_version": "1.1.0",
+  "project": "GrowCrafter Academy",
+  "shop_id": "S02_seedshop",
+  "shop_name": "GrowCrafter Seedshop & Keller-Mutterraum",
+  "scope": "seeds_and_inhouse_clones_only",
+  "legal_baseline_date": "2026-12-09",
+  "kcang_rules": {
+    "max_living_plants_per_adult": 3,
+    "seeds_count_toward_plant_limit_at_purchase": false,
+    "rooted_clones_count_toward_plant_limit_at_purchase": true,
+    "legal_reference": "KCanG § 9 Abs. 1; BayObLG 206 StRR 315/25 (02.02.2026)"
+  },
+  "currency": {
+    "name": "Coins",
+    "eur_conversion_rate": 1.0
+  },
+  "breeders": [
+    {
+      "breeder_id": "renis_seeds",
+      "name": "Reni's Seeds",
+      "type": "seed_breeder",
+      "origin_region": "Mitteleuropa",
+      "positioning": "budget_to_mid",
+      "specialty": "Robuste, fehlerverzeihende Klassiker und günstige Einsteiger-Genetik"
+    },
+    {
+      "breeder_id": "loyal_green_seeds",
+      "name": "Loyal Green Seeds",
+      "type": "seed_breeder",
+      "origin_region": "Deutschland / Alpenraum",
+      "positioning": "mid_to_premium",
+      "specialty": "Hohe genetische Stabilität, F1-Hybriden, Chemotyp-Vielfalt (I-IV) und IBLs"
+    },
+    {
+      "breeder_id": "dutch_fashion",
+      "name": "Dutch Fashion",
+      "type": "seed_breeder",
+      "origin_region": "Benelux",
+      "positioning": "mid_to_premium",
+      "specialty": "Ertragsstarke Indoor-Linien und frühblühende Nordeuropa-Outdoor-Sorten"
+    },
+    {
+      "breeder_id": "marleys_farm",
+      "name": "Marley’s Farm",
+      "type": "seed_breeder",
+      "origin_region": "International / Botanik-Kollektiv",
+      "positioning": "mid_to_premium",
+      "specialty": "Ausgeprägte Terpen-Profile, wuchsfreudige Living-Soil- & Harz-Linien"
+    },
+    {
+      "breeder_id": "fast_hugs",
+      "name": "Fast Hugs",
+      "type": "seed_breeder",
+      "origin_region": "Nordeuropa",
+      "positioning": "budget_to_premium",
+      "specialty": "Schnelle Autoflowering-Genetik (Autoflower1), kompakte Balkonsorten & Triploide (3n)"
+    },
+    {
+      "breeder_id": "inhouse_seedshop",
+      "name": "GrowCrafter Keller-Genetik (In-House)",
+      "type": "inhouse_clone_nursery",
+      "origin_region": "S02_seedshop (Keller-Mutterraum)",
+      "positioning": "inhouse_clones",
+      "specialty": "Frisch bewurzelte, vegetativ gehaltene (18/6) In-House-Stecklinge direkt aus dem eigenen Mutterpflanzen-Raum"
+    }
+  ],
+  "products": [
+    {
+      "id": "seed_t1_01",
+      "breeder_id": "renis_seeds",
+      "name": "Reni's Balkon-Zwerg Auto",
+      "tier": 1,
+      "tier_slot": "budget_pick",
+      "unit_type": "seeds",
+      "pack_size": 3,
+      "price_eur": 16,
+      "price_coins": 16,
+      "kcang_counts_as_plant_on_purchase": false,
+      "unlock_any_of": [
+        "T1_E04",
+        "T8_E01",
+        "T8_E03"
+      ],
+      "genetics": {
+        "flowering_type": "autoflowering",
+        "sex_type": "feminized",
+        "breeding_generation": "Standard-Auto",
+        "chemotype": "Chemotyp I (THC-dominant)"
+      },
+      "agronomic_specs": {
+        "height_indoor_cm": [
+          55,
+          80
+        ],
+        "height_outdoor_cm": [
+          65,
+          95
+        ],
+        "yield_indoor_g_m2": [
+          320,
+          400
+        ],
+        "yield_indoor_g_plant": [
+          35,
+          55
+        ],
+        "yield_outdoor_g_plant": [
+          40,
+          70
+        ],
+        "flowering_days": null,
+        "seed_to_harvest_days": [
+          68,
+          75
+        ],
+        "stretch_factor": 1.3,
+        "critical_daylength_h": null,
+        "difficulty": "sehr_einfach",
+        "mold_resistance_1_to_5": 4,
+        "cold_tolerance_1_to_5": 4,
+        "nutrient_demand": "niedrig",
+        "ec_tolerance_max": 1.8,
+        "pheno_uniformity": 0.74,
+        "hermie_stability": 0.88,
+        "germination_rate_pct": 90,
+        "hlvd_tested_negative": null,
+        "dominant_terpenes": [
+          "β-Myrcen",
+          "α-Pinen"
+        ],
+        "recommended_environment": [
+          "indoor",
+          "balkon"
+        ]
+      },
+      "agronomic_summary": "Sehr kompakte, schnelle Einsteiger-Autoflower; verzeiht Gieß- und Lichtfehler ideal für Zelt & Balkon."
+    },
+    {
+      "id": "seed_t1_02",
+      "breeder_id": "fast_hugs",
+      "name": "QuickCuddle Auto",
+      "tier": 1,
+      "tier_slot": "balanced",
+      "unit_type": "seeds",
+      "pack_size": 3,
+      "price_eur": 21,
+      "price_coins": 21,
+      "kcang_counts_as_plant_on_purchase": false,
+      "unlock_any_of": [
+        "T1_E04",
+        "T8_E01",
+        "T8_E03"
+      ],
+      "genetics": {
+        "flowering_type": "autoflowering",
+        "sex_type": "feminized",
+        "breeding_generation": "Standard-Auto",
+        "chemotype": "Chemotyp I (THC-dominant)"
+      },
+      "agronomic_specs": {
+        "height_indoor_cm": [
+          65,
+          95
+        ],
+        "height_outdoor_cm": [
+          75,
+          110
+        ],
+        "yield_indoor_g_m2": [
+          380,
+          460
+        ],
+        "yield_indoor_g_plant": [
+          45,
+          70
+        ],
+        "yield_outdoor_g_plant": [
+          55,
+          90
+        ],
+        "flowering_days": null,
+        "seed_to_harvest_days": [
+          63,
+          70
+        ],
+        "stretch_factor": 1.4,
+        "critical_daylength_h": null,
+        "difficulty": "sehr_einfach",
+        "mold_resistance_1_to_5": 4,
+        "cold_tolerance_1_to_5": 4,
+        "nutrient_demand": "mittel",
+        "ec_tolerance_max": 2.0,
+        "pheno_uniformity": 0.78,
+        "hermie_stability": 0.9,
+        "germination_rate_pct": 93,
+        "hlvd_tested_negative": null,
+        "dominant_terpenes": [
+          "Limonen",
+          "β-Caryophyllen"
+        ],
+        "recommended_environment": [
+          "indoor",
+          "balkon"
+        ]
+      },
+      "agronomic_summary": "Extrem kurzer Lebenszyklus (~9-10 Wochen gesamt) mit hoher Keimsicherheit für schnelle Erst-Erfolge."
+    },
+    {
+      "id": "seed_t1_03",
+      "breeder_id": "renis_seeds",
+      "name": "Wiesenklassiker Reg",
+      "tier": 1,
+      "tier_slot": "budget_pick",
+      "unit_type": "seeds",
+      "pack_size": 5,
+      "price_eur": 15,
+      "price_coins": 15,
+      "kcang_counts_as_plant_on_purchase": false,
+      "unlock_any_of": [
+        "T8_E02"
+      ],
+      "genetics": {
+        "flowering_type": "photoperiodic",
+        "sex_type": "regular",
+        "breeding_generation": "Klassik-Polyhybrid",
+        "chemotype": "Chemotyp I (THC-dominant)"
+      },
+      "agronomic_specs": {
+        "height_indoor_cm": [
+          90,
+          130
+        ],
+        "height_outdoor_cm": [
+          150,
+          210
+        ],
+        "yield_indoor_g_m2": [
+          380,
+          470
+        ],
+        "yield_indoor_g_plant": [
+          50,
+          80
+        ],
+        "yield_outdoor_g_plant": [
+          120,
+          220
+        ],
+        "flowering_days": [
+          56,
+          65
+        ],
+        "seed_to_harvest_days": [
+          105,
+          120
+        ],
+        "stretch_factor": 1.8,
+        "critical_daylength_h": 14.75,
+        "difficulty": "einfach",
+        "mold_resistance_1_to_5": 4,
+        "cold_tolerance_1_to_5": 4,
+        "nutrient_demand": "mittel",
+        "ec_tolerance_max": 2.0,
+        "pheno_uniformity": 0.65,
+        "hermie_stability": 0.92,
+        "germination_rate_pct": 91,
+        "hlvd_tested_negative": null,
+        "dominant_terpenes": [
+          "β-Myrcen",
+          "Humulen"
+        ],
+        "recommended_environment": [
+          "indoor",
+          "balkon"
+        ]
+      },
+      "agronomic_summary": "Günstiges 5er-Pack regulärer Samen (~50 % männlich/weiblich) — ideal zum Lernen der Geschlechtsbestimmung."
+    },
+    {
+      "id": "seed_t1_04",
+      "breeder_id": "dutch_fashion",
+      "name": "Canal Classic Fem",
+      "tier": 1,
+      "tier_slot": "balanced",
+      "unit_type": "seeds",
+      "pack_size": 3,
+      "price_eur": 24,
+      "price_coins": 24,
+      "kcang_counts_as_plant_on_purchase": false,
+      "unlock_any_of": [
+        "T1_E04",
+        "T8_E02",
+        "T8_E03"
+      ],
+      "genetics": {
+        "flowering_type": "photoperiodic",
+        "sex_type": "feminized",
+        "breeding_generation": "Klassik-Hybrid",
+        "chemotype": "Chemotyp I (THC-dominant)"
+      },
+      "agronomic_specs": {
+        "height_indoor_cm": [
+          85,
+          120
+        ],
+        "height_outdoor_cm": [
+          140,
+          190
+        ],
+        "yield_indoor_g_m2": [
+          430,
+          520
+        ],
+        "yield_indoor_g_plant": [
+          55,
+          85
+        ],
+        "yield_outdoor_g_plant": [
+          140,
+          240
+        ],
+        "flowering_days": [
+          56,
+          63
+        ],
+        "seed_to_harvest_days": [
+          100,
+          115
+        ],
+        "stretch_factor": 1.6,
+        "critical_daylength_h": 14.75,
+        "difficulty": "einfach",
+        "mold_resistance_1_to_5": 4,
+        "cold_tolerance_1_to_5": 3,
+        "nutrient_demand": "mittel",
+        "ec_tolerance_max": 2.1,
+        "pheno_uniformity": 0.76,
+        "hermie_stability": 0.9,
+        "germination_rate_pct": 92,
+        "hlvd_tested_negative": null,
+        "dominant_terpenes": [
+          "β-Caryophyllen",
+          "α-Pinen"
+        ],
+        "recommended_environment": [
+          "indoor",
+          "balkon"
+        ]
+      },
+      "agronomic_summary": "Ausgewogene photoperiodische Indoor-Klassikerin mit moderatem Stretch und verlässlichem Ertrag."
+    },
+    {
+      "id": "seed_t1_05",
+      "breeder_id": "loyal_green_seeds",
+      "name": "VerlassGrün Balance Fem",
+      "tier": 1,
+      "tier_slot": "best_in_tier",
+      "unit_type": "seeds",
+      "pack_size": 3,
+      "price_eur": 27,
+      "price_coins": 27,
+      "kcang_counts_as_plant_on_purchase": false,
+      "unlock_any_of": [
+        "T8_E03",
+        "T8_E04"
+      ],
+      "genetics": {
+        "flowering_type": "photoperiodic",
+        "sex_type": "feminized",
+        "breeding_generation": "Stabil-Hybrid",
+        "chemotype": "Chemotyp II (THC/CBD ausgeglichen)"
+      },
+      "agronomic_specs": {
+        "height_indoor_cm": [
+          80,
+          110
+        ],
+        "height_outdoor_cm": [
+          130,
+          175
+        ],
+        "yield_indoor_g_m2": [
+          400,
+          490
+        ],
+        "yield_indoor_g_plant": [
+          50,
+          75
+        ],
+        "yield_outdoor_g_plant": [
+          120,
+          200
+        ],
+        "flowering_days": [
+          55,
+          62
+        ],
+        "seed_to_harvest_days": [
+          98,
+          112
+        ],
+        "stretch_factor": 1.5,
+        "critical_daylength_h": 15.0,
+        "difficulty": "einfach",
+        "mold_resistance_1_to_5": 5,
+        "cold_tolerance_1_to_5": 4,
+        "nutrient_demand": "mittel",
+        "ec_tolerance_max": 2.0,
+        "pheno_uniformity": 0.82,
+        "hermie_stability": 0.94,
+        "germination_rate_pct": 95,
+        "hlvd_tested_negative": null,
+        "dominant_terpenes": [
+          "α-Pinen",
+          "Linalool"
+        ],
+        "recommended_environment": [
+          "indoor",
+          "balkon"
+        ]
+      },
+      "agronomic_summary": "Extrem vitale Keimkraft (95 %), hohe Schimmelresistenz und sehr geringe Zwitter-Neigung."
+    },
+    {
+      "id": "seed_t1_06",
+      "breeder_id": "marleys_farm",
+      "name": "Sonnenhang Start Fem",
+      "tier": 1,
+      "tier_slot": "best_in_tier",
+      "unit_type": "seeds",
+      "pack_size": 3,
+      "price_eur": 29,
+      "price_coins": 29,
+      "kcang_counts_as_plant_on_purchase": false,
+      "unlock_any_of": [
+        "T8_E03",
+        "T8_E04"
+      ],
+      "genetics": {
+        "flowering_type": "photoperiodic",
+        "sex_type": "feminized",
+        "breeding_generation": "Aroma-Hybrid",
+        "chemotype": "Chemotyp I (THC-dominant)"
+      },
+      "agronomic_specs": {
+        "height_indoor_cm": [
+          95,
+          130
+        ],
+        "height_outdoor_cm": [
+          150,
+          210
+        ],
+        "yield_indoor_g_m2": [
+          420,
+          510
+        ],
+        "yield_indoor_g_plant": [
+          55,
+          85
+        ],
+        "yield_outdoor_g_plant": [
+          150,
+          250
+        ],
+        "flowering_days": [
+          58,
+          66
+        ],
+        "seed_to_harvest_days": [
+          105,
+          118
+        ],
+        "stretch_factor": 1.7,
+        "critical_daylength_h": 14.5,
+        "difficulty": "einfach",
+        "mold_resistance_1_to_5": 4,
+        "cold_tolerance_1_to_5": 3,
+        "nutrient_demand": "mittel",
+        "ec_tolerance_max": 2.0,
+        "pheno_uniformity": 0.75,
+        "hermie_stability": 0.9,
+        "germination_rate_pct": 92,
+        "hlvd_tested_negative": null,
+        "dominant_terpenes": [
+          "β-Myrcen",
+          "Limonen",
+          "Ocimen"
+        ],
+        "recommended_environment": [
+          "indoor",
+          "balkon"
+        ]
+      },
+      "agronomic_summary": "Aromatische Einsteiger-Sorte mit kräftigem Wurzelwuchs — besonders gutmütig auf Erde & Living Soil."
+    },
+    {
+      "id": "clone_t1_01",
+      "breeder_id": "inhouse_seedshop",
+      "name": "Keller-Start „Grünling“ (In-House)",
+      "tier": 1,
+      "tier_slot": "budget_pick",
+      "unit_type": "clone",
+      "pack_size": 1,
+      "price_eur": 11,
+      "price_coins": 11,
+      "kcang_counts_as_plant_on_purchase": true,
+      "unlock_any_of": [
+        "T8_E01",
+        "T8_E03"
+      ],
+      "genetics": {
+        "flowering_type": "photoperiodic",
+        "sex_type": "female_clone",
+        "breeding_generation": "In-House-Basis-Klon (G2)",
+        "chemotype": "Chemotyp I (THC-dominant)"
+      },
+      "agronomic_specs": {
+        "height_indoor_cm": [
+          75,
+          100
+        ],
+        "height_outdoor_cm": [
+          120,
+          165
+        ],
+        "yield_indoor_g_m2": [
+          400,
+          480
+        ],
+        "yield_indoor_g_plant": [
+          50,
+          75
+        ],
+        "yield_outdoor_g_plant": [
+          120,
+          200
+        ],
+        "flowering_days": [
+          56,
+          62
+        ],
+        "seed_to_harvest_days": [
+          74,
+          84
+        ],
+        "stretch_factor": 1.45,
+        "critical_daylength_h": 14.75,
+        "difficulty": "sehr_einfach",
+        "mold_resistance_1_to_5": 4,
+        "cold_tolerance_1_to_5": 4,
+        "nutrient_demand": "niedrig",
+        "ec_tolerance_max": 1.9,
+        "pheno_uniformity": 1.0,
+        "hermie_stability": 0.93,
+        "germination_rate_pct": null,
+        "hlvd_tested_negative": false,
+        "dominant_terpenes": [
+          "β-Myrcen",
+          "α-Pinen"
+        ],
+        "recommended_environment": [
+          "indoor",
+          "balkon"
+        ]
+      },
+      "agronomic_summary": "Günstigster Einstieg ohne Keimrisiko; sehr genügsam und robust (zählt ab Kauf ins 3-Pflanzen-Limit!)."
+    },
+    {
+      "id": "clone_t1_02",
+      "breeder_id": "inhouse_seedshop",
+      "name": "Keller-Start „Balkonzwerg“ (In-House)",
+      "tier": 1,
+      "tier_slot": "balanced",
+      "unit_type": "clone",
+      "pack_size": 1,
+      "price_eur": 13,
+      "price_coins": 13,
+      "kcang_counts_as_plant_on_purchase": true,
+      "unlock_any_of": [
+        "T8_E01",
+        "T8_E03"
+      ],
+      "genetics": {
+        "flowering_type": "fast_photoperiodic",
+        "sex_type": "female_clone",
+        "breeding_generation": "In-House-Basis-Klon (G2)",
+        "chemotype": "Chemotyp I (THC-dominant)"
+      },
+      "agronomic_specs": {
+        "height_indoor_cm": [
+          65,
+          90
+        ],
+        "height_outdoor_cm": [
+          105,
+          145
+        ],
+        "yield_indoor_g_m2": [
+          410,
+          490
+        ],
+        "yield_indoor_g_plant": [
+          50,
+          75
+        ],
+        "yield_outdoor_g_plant": [
+          130,
+          210
+        ],
+        "flowering_days": [
+          50,
+          56
+        ],
+        "seed_to_harvest_days": [
+          68,
+          78
+        ],
+        "stretch_factor": 1.35,
+        "critical_daylength_h": 15.0,
+        "difficulty": "sehr_einfach",
+        "mold_resistance_1_to_5": 5,
+        "cold_tolerance_1_to_5": 4,
+        "nutrient_demand": "niedrig",
+        "ec_tolerance_max": 1.9,
+        "pheno_uniformity": 1.0,
+        "hermie_stability": 0.94,
+        "germination_rate_pct": null,
+        "hlvd_tested_negative": false,
+        "dominant_terpenes": [
+          "α-Pinen",
+          "Limonen"
+        ],
+        "recommended_environment": [
+          "balkon",
+          "indoor"
+        ]
+      },
+      "agronomic_summary": "Kompakter, wetterfester Einsteiger-Steckling für S07_balkon oder niedrige 160-cm-Einsteigerzelte."
+    },
+    {
+      "id": "clone_t1_03",
+      "breeder_id": "inhouse_seedshop",
+      "name": "Keller-Start „SanftGrün II“ (In-House)",
+      "tier": 1,
+      "tier_slot": "best_in_tier",
+      "unit_type": "clone",
+      "pack_size": 1,
+      "price_eur": 14,
+      "price_coins": 14,
+      "kcang_counts_as_plant_on_purchase": true,
+      "unlock_any_of": [
+        "T8_E01",
+        "T8_E03"
+      ],
+      "genetics": {
+        "flowering_type": "photoperiodic",
+        "sex_type": "female_clone",
+        "breeding_generation": "In-House-Basis-Klon (G2)",
+        "chemotype": "Chemotyp II (THC/CBD ausgeglichen)"
+      },
+      "agronomic_specs": {
+        "height_indoor_cm": [
+          75,
+          100
+        ],
+        "height_outdoor_cm": [
+          120,
+          160
+        ],
+        "yield_indoor_g_m2": [
+          390,
+          470
+        ],
+        "yield_indoor_g_plant": [
+          45,
+          70
+        ],
+        "yield_outdoor_g_plant": [
+          115,
+          195
+        ],
+        "flowering_days": [
+          55,
+          61
+        ],
+        "seed_to_harvest_days": [
+          73,
+          83
+        ],
+        "stretch_factor": 1.4,
+        "critical_daylength_h": 15.0,
+        "difficulty": "sehr_einfach",
+        "mold_resistance_1_to_5": 5,
+        "cold_tolerance_1_to_5": 4,
+        "nutrient_demand": "niedrig",
+        "ec_tolerance_max": 2.0,
+        "pheno_uniformity": 1.0,
+        "hermie_stability": 0.95,
+        "germination_rate_pct": null,
+        "hlvd_tested_negative": false,
+        "dominant_terpenes": [
+          "Linalool",
+          "α-Pinen"
+        ],
+        "recommended_environment": [
+          "indoor",
+          "balkon"
+        ]
+      },
+      "agronomic_summary": "Fehlerverzeihender Chemotyp-II-Steckling mit hervorragender Botrytis-Resistenz für den stressfreien Erst-Grow."
+    },
+    {
+      "id": "seed_t2_01",
+      "breeder_id": "loyal_green_seeds",
+      "name": "ChemoClear III (CBD-Linie)",
+      "tier": 2,
+      "tier_slot": "budget_pick",
+      "unit_type": "seeds",
+      "pack_size": 3,
+      "price_eur": 34,
+      "price_coins": 34,
+      "kcang_counts_as_plant_on_purchase": false,
+      "unlock_any_of": [
+        "T8_S01"
+      ],
+      "genetics": {
+        "flowering_type": "photoperiodic",
+        "sex_type": "feminized",
+        "breeding_generation": "Selektierte S2",
+        "chemotype": "Chemotyp III (CBD-dominant)"
+      },
+      "agronomic_specs": {
+        "height_indoor_cm": [
+          80,
+          110
+        ],
+        "height_outdoor_cm": [
+          130,
+          180
+        ],
+        "yield_indoor_g_m2": [
+          420,
+          500
+        ],
+        "yield_indoor_g_plant": [
+          55,
+          80
+        ],
+        "yield_outdoor_g_plant": [
+          130,
+          210
+        ],
+        "flowering_days": [
+          54,
+          60
+        ],
+        "seed_to_harvest_days": [
+          96,
+          108
+        ],
+        "stretch_factor": 1.4,
+        "critical_daylength_h": 15.0,
+        "difficulty": "einfach",
+        "mold_resistance_1_to_5": 5,
+        "cold_tolerance_1_to_5": 4,
+        "nutrient_demand": "mittel",
+        "ec_tolerance_max": 2.1,
+        "pheno_uniformity": 0.86,
+        "hermie_stability": 0.95,
+        "germination_rate_pct": 94,
+        "hlvd_tested_negative": null,
+        "dominant_terpenes": [
+          "α-Pinen",
+          "β-Myrcen"
+        ],
+        "recommended_environment": [
+          "indoor",
+          "balkon"
+        ]
+      },
+      "agronomic_summary": "Reine Chemotyp-III-Genetik mit sehr früher Reife und exzellenter Beständigkeit gegen Botrytis."
+    },
+    {
+      "id": "seed_t2_02",
+      "breeder_id": "loyal_green_seeds",
+      "name": "AmberPure IV (CBG-Linie)",
+      "tier": 2,
+      "tier_slot": "balanced",
+      "unit_type": "seeds",
+      "pack_size": 3,
+      "price_eur": 39,
+      "price_coins": 39,
+      "kcang_counts_as_plant_on_purchase": false,
+      "unlock_any_of": [
+        "T8_S01"
+      ],
+      "genetics": {
+        "flowering_type": "photoperiodic",
+        "sex_type": "feminized",
+        "breeding_generation": "Selektierte S2",
+        "chemotype": "Chemotyp IV (CBG-dominant)"
+      },
+      "agronomic_specs": {
+        "height_indoor_cm": [
+          85,
+          115
+        ],
+        "height_outdoor_cm": [
+          135,
+          185
+        ],
+        "yield_indoor_g_m2": [
+          400,
+          480
+        ],
+        "yield_indoor_g_plant": [
+          50,
+          75
+        ],
+        "yield_outdoor_g_plant": [
+          125,
+          195
+        ],
+        "flowering_days": [
+          56,
+          62
+        ],
+        "seed_to_harvest_days": [
+          98,
+          110
+        ],
+        "stretch_factor": 1.5,
+        "critical_daylength_h": 14.75,
+        "difficulty": "mittel",
+        "mold_resistance_1_to_5": 4,
+        "cold_tolerance_1_to_5": 4,
+        "nutrient_demand": "mittel",
+        "ec_tolerance_max": 2.0,
+        "pheno_uniformity": 0.85,
+        "hermie_stability": 0.94,
+        "germination_rate_pct": 93,
+        "hlvd_tested_negative": null,
+        "dominant_terpenes": [
+          "Bisabolol",
+          "β-Caryophyllen"
+        ],
+        "recommended_environment": [
+          "indoor",
+          "balkon"
+        ]
+      },
+      "agronomic_summary": "Spezialisierte Chemotyp-IV-Sorte für fortgeschrittene Analytik- und Curing-Durchgänge."
+    },
+    {
+      "id": "seed_t2_03",
+      "breeder_id": "fast_hugs",
+      "name": "TurboBalkon F1 Auto",
+      "tier": 2,
+      "tier_slot": "balanced",
+      "unit_type": "seeds",
+      "pack_size": 3,
+      "price_eur": 44,
+      "price_coins": 44,
+      "kcang_counts_as_plant_on_purchase": false,
+      "unlock_any_of": [
+        "T8_S02",
+        "T8_S04"
+      ],
+      "genetics": {
+        "flowering_type": "autoflowering",
+        "sex_type": "feminized",
+        "breeding_generation": "F1-Hybrid (Auto)",
+        "chemotype": "Chemotyp I (THC-dominant)"
+      },
+      "agronomic_specs": {
+        "height_indoor_cm": [
+          65,
+          85
+        ],
+        "height_outdoor_cm": [
+          75,
+          100
+        ],
+        "yield_indoor_g_m2": [
+          480,
+          560
+        ],
+        "yield_indoor_g_plant": [
+          60,
+          90
+        ],
+        "yield_outdoor_g_plant": [
+          75,
+          115
+        ],
+        "flowering_days": null,
+        "seed_to_harvest_days": [
+          60,
+          66
+        ],
+        "stretch_factor": 1.3,
+        "critical_daylength_h": null,
+        "difficulty": "einfach",
+        "mold_resistance_1_to_5": 5,
+        "cold_tolerance_1_to_5": 4,
+        "nutrient_demand": "mittel",
+        "ec_tolerance_max": 2.2,
+        "pheno_uniformity": 0.92,
+        "hermie_stability": 0.96,
+        "germination_rate_pct": 96,
+        "hlvd_tested_negative": null,
+        "dominant_terpenes": [
+          "Limonen",
+          "Terpinolen"
+        ],
+        "recommended_environment": [
+          "indoor",
+          "balkon"
+        ]
+      },
+      "agronomic_summary": "Echter F1-Heterosis-Vorteil: extrem einheitlicher Wuchs, blitzschnelle 60-66 Tage bis zur Ernte."
+    },
+    {
+      "id": "seed_t2_04",
+      "breeder_id": "dutch_fashion",
+      "name": "Nordwind Frühblüher Fem",
+      "tier": 2,
+      "tier_slot": "balanced",
+      "unit_type": "seeds",
+      "pack_size": 3,
+      "price_eur": 39,
+      "price_coins": 39,
+      "kcang_counts_as_plant_on_purchase": false,
+      "unlock_any_of": [
+        "T8_S02",
+        "T8_S06"
+      ],
+      "genetics": {
+        "flowering_type": "fast_photoperiodic",
+        "sex_type": "feminized",
+        "breeding_generation": "Fast-F1 (Photop.)",
+        "chemotype": "Chemotyp I (THC-dominant)"
+      },
+      "agronomic_specs": {
+        "height_indoor_cm": [
+          95,
+          125
+        ],
+        "height_outdoor_cm": [
+          140,
+          195
+        ],
+        "yield_indoor_g_m2": [
+          480,
+          580
+        ],
+        "yield_indoor_g_plant": [
+          65,
+          95
+        ],
+        "yield_outdoor_g_plant": [
+          170,
+          280
+        ],
+        "flowering_days": [
+          46,
+          53
+        ],
+        "seed_to_harvest_days": [
+          90,
+          102
+        ],
+        "stretch_factor": 1.5,
+        "critical_daylength_h": 15.25,
+        "difficulty": "einfach",
+        "mold_resistance_1_to_5": 5,
+        "cold_tolerance_1_to_5": 5,
+        "nutrient_demand": "mittel",
+        "ec_tolerance_max": 2.2,
+        "pheno_uniformity": 0.87,
+        "hermie_stability": 0.93,
+        "germination_rate_pct": 94,
+        "hlvd_tested_negative": null,
+        "dominant_terpenes": [
+          "α-Pinen",
+          "β-Myrcen",
+          "Humulen"
+        ],
+        "recommended_environment": [
+          "balkon",
+          "indoor"
+        ]
+      },
+      "agronomic_summary": "Kritische Tageslänge 15 h 15 min — blüht in Deutschland rechtzeitig vor dem Herbstregen (ideal für S07_balkon)."
+    },
+    {
+      "id": "seed_t2_05",
+      "breeder_id": "dutch_fashion",
+      "name": "VelvetYield F1 Fem",
+      "tier": 2,
+      "tier_slot": "best_in_tier",
+      "unit_type": "seeds",
+      "pack_size": 3,
+      "price_eur": 49,
+      "price_coins": 49,
+      "kcang_counts_as_plant_on_purchase": false,
+      "unlock_any_of": [
+        "T8_S04",
+        "T8_S06"
+      ],
+      "genetics": {
+        "flowering_type": "photoperiodic",
+        "sex_type": "feminized",
+        "breeding_generation": "F1-Hybrid",
+        "chemotype": "Chemotyp I (THC-dominant)"
+      },
+      "agronomic_specs": {
+        "height_indoor_cm": [
+          90,
+          115
+        ],
+        "height_outdoor_cm": [
+          150,
+          200
+        ],
+        "yield_indoor_g_m2": [
+          540,
+          640
+        ],
+        "yield_indoor_g_plant": [
+          75,
+          110
+        ],
+        "yield_outdoor_g_plant": [
+          180,
+          300
+        ],
+        "flowering_days": [
+          56,
+          63
+        ],
+        "seed_to_harvest_days": [
+          100,
+          112
+        ],
+        "stretch_factor": 1.5,
+        "critical_daylength_h": 14.5,
+        "difficulty": "mittel",
+        "mold_resistance_1_to_5": 4,
+        "cold_tolerance_1_to_5": 3,
+        "nutrient_demand": "hoch",
+        "ec_tolerance_max": 2.3,
+        "pheno_uniformity": 0.93,
+        "hermie_stability": 0.95,
+        "germination_rate_pct": 95,
+        "hlvd_tested_negative": null,
+        "dominant_terpenes": [
+          "β-Caryophyllen",
+          "Limonen"
+        ],
+        "recommended_environment": [
+          "indoor"
+        ]
+      },
+      "agronomic_summary": "Sehr homogene Indoor-F1-Hybride mit hoher Blütendichte und starker Ausnutzung von Standard-LEDs."
+    },
+    {
+      "id": "seed_t2_06",
+      "breeder_id": "marleys_farm",
+      "name": "TerpenGarten Fem",
+      "tier": 2,
+      "tier_slot": "balanced",
+      "unit_type": "seeds",
+      "pack_size": 3,
+      "price_eur": 46,
+      "price_coins": 46,
+      "kcang_counts_as_plant_on_purchase": false,
+      "unlock_any_of": [
+        "T8_S05",
+        "T8_S06"
+      ],
+      "genetics": {
+        "flowering_type": "photoperiodic",
+        "sex_type": "feminized",
+        "breeding_generation": "Selektierte F3",
+        "chemotype": "Chemotyp I (THC-dominant)"
+      },
+      "agronomic_specs": {
+        "height_indoor_cm": [
+          100,
+          135
+        ],
+        "height_outdoor_cm": [
+          160,
+          220
+        ],
+        "yield_indoor_g_m2": [
+          490,
+          580
+        ],
+        "yield_indoor_g_plant": [
+          65,
+          100
+        ],
+        "yield_outdoor_g_plant": [
+          175,
+          290
+        ],
+        "flowering_days": [
+          60,
+          67
+        ],
+        "seed_to_harvest_days": [
+          105,
+          118
+        ],
+        "stretch_factor": 1.8,
+        "critical_daylength_h": 14.5,
+        "difficulty": "mittel",
+        "mold_resistance_1_to_5": 4,
+        "cold_tolerance_1_to_5": 3,
+        "nutrient_demand": "mittel",
+        "ec_tolerance_max": 2.2,
+        "pheno_uniformity": 0.86,
+        "hermie_stability": 0.96,
+        "germination_rate_pct": 94,
+        "hlvd_tested_negative": null,
+        "dominant_terpenes": [
+          "Limonen",
+          "Linalool",
+          "β-Caryophyllen"
+        ],
+        "recommended_environment": [
+          "indoor",
+          "balkon"
+        ]
+      },
+      "agronomic_summary": "Stressgetestete Zuchtlinie mit sehr hoher Zwitter-Stabilität und intensivem Monoterpen-Profil."
+    },
+    {
+      "id": "seed_t2_07",
+      "breeder_id": "renis_seeds",
+      "name": "Reni's Kompakt-Zelt Fem",
+      "tier": 2,
+      "tier_slot": "budget_pick",
+      "unit_type": "seeds",
+      "pack_size": 3,
+      "price_eur": 35,
+      "price_coins": 35,
+      "kcang_counts_as_plant_on_purchase": false,
+      "unlock_any_of": [
+        "T8_S05",
+        "T8_S06"
+      ],
+      "genetics": {
+        "flowering_type": "photoperiodic",
+        "sex_type": "feminized",
+        "breeding_generation": "Selektierter Hybrid",
+        "chemotype": "Chemotyp I (THC-dominant)"
+      },
+      "agronomic_specs": {
+        "height_indoor_cm": [
+          70,
+          95
+        ],
+        "height_outdoor_cm": [
+          115,
+          155
+        ],
+        "yield_indoor_g_m2": [
+          460,
+          540
+        ],
+        "yield_indoor_g_plant": [
+          60,
+          90
+        ],
+        "yield_outdoor_g_plant": [
+          140,
+          220
+        ],
+        "flowering_days": [
+          52,
+          58
+        ],
+        "seed_to_harvest_days": [
+          94,
+          106
+        ],
+        "stretch_factor": 1.35,
+        "critical_daylength_h": 14.75,
+        "difficulty": "einfach",
+        "mold_resistance_1_to_5": 4,
+        "cold_tolerance_1_to_5": 4,
+        "nutrient_demand": "mittel",
+        "ec_tolerance_max": 2.1,
+        "pheno_uniformity": 0.85,
+        "hermie_stability": 0.94,
+        "germination_rate_pct": 93,
+        "hlvd_tested_negative": null,
+        "dominant_terpenes": [
+          "β-Myrcen",
+          "β-Caryophyllen"
+        ],
+        "recommended_environment": [
+          "indoor",
+          "balkon"
+        ]
+      },
+      "agronomic_summary": "Minimaler Stretch (1,35x) — perfekt für niedrige Zelte und stressfreie SCROG-Durchgänge."
+    },
+    {
+      "id": "clone_t2_01",
+      "breeder_id": "inhouse_seedshop",
+      "name": "Keller-Cut „Bernstein“ (In-House)",
+      "tier": 2,
+      "tier_slot": "budget_pick",
+      "unit_type": "clone",
+      "pack_size": 1,
+      "price_eur": 16,
+      "price_coins": 16,
+      "kcang_counts_as_plant_on_purchase": true,
+      "unlock_any_of": [
+        "T8_S03"
+      ],
+      "genetics": {
+        "flowering_type": "photoperiodic",
+        "sex_type": "female_clone",
+        "breeding_generation": "In-House-Klon (G1)",
+        "chemotype": "Chemotyp I (THC-dominant)"
+      },
+      "agronomic_specs": {
+        "height_indoor_cm": [
+          85,
+          110
+        ],
+        "height_outdoor_cm": [
+          135,
+          180
+        ],
+        "yield_indoor_g_m2": [
+          500,
+          590
+        ],
+        "yield_indoor_g_plant": [
+          65,
+          95
+        ],
+        "yield_outdoor_g_plant": [
+          160,
+          260
+        ],
+        "flowering_days": [
+          54,
+          60
+        ],
+        "seed_to_harvest_days": [
+          72,
+          82
+        ],
+        "stretch_factor": 1.5,
+        "critical_daylength_h": 14.75,
+        "difficulty": "einfach",
+        "mold_resistance_1_to_5": 4,
+        "cold_tolerance_1_to_5": 4,
+        "nutrient_demand": "mittel",
+        "ec_tolerance_max": 2.2,
+        "pheno_uniformity": 1.0,
+        "hermie_stability": 0.96,
+        "germination_rate_pct": null,
+        "hlvd_tested_negative": false,
+        "dominant_terpenes": [
+          "β-Myrcen",
+          "α-Pinen"
+        ],
+        "recommended_environment": [
+          "indoor",
+          "balkon"
+        ]
+      },
+      "agronomic_summary": "Bewährter Allround-Steckling aus dem Keller-Mutterraum; spart ~3 Wochen Anzucht (zählt ins 3er-Limit!)."
+    },
+    {
+      "id": "clone_t2_02",
+      "breeder_id": "inhouse_seedshop",
+      "name": "Keller-Cut „Nordstern“ (In-House)",
+      "tier": 2,
+      "tier_slot": "balanced",
+      "unit_type": "clone",
+      "pack_size": 1,
+      "price_eur": 18,
+      "price_coins": 18,
+      "kcang_counts_as_plant_on_purchase": true,
+      "unlock_any_of": [
+        "T8_S03",
+        "T8_S06"
+      ],
+      "genetics": {
+        "flowering_type": "fast_photoperiodic",
+        "sex_type": "female_clone",
+        "breeding_generation": "In-House-Klon (G1)",
+        "chemotype": "Chemotyp I (THC-dominant)"
+      },
+      "agronomic_specs": {
+        "height_indoor_cm": [
+          80,
+          105
+        ],
+        "height_outdoor_cm": [
+          130,
+          175
+        ],
+        "yield_indoor_g_m2": [
+          510,
+          600
+        ],
+        "yield_indoor_g_plant": [
+          70,
+          100
+        ],
+        "yield_outdoor_g_plant": [
+          170,
+          270
+        ],
+        "flowering_days": [
+          48,
+          54
+        ],
+        "seed_to_harvest_days": [
+          66,
+          76
+        ],
+        "stretch_factor": 1.4,
+        "critical_daylength_h": 15.25,
+        "difficulty": "einfach",
+        "mold_resistance_1_to_5": 5,
+        "cold_tolerance_1_to_5": 5,
+        "nutrient_demand": "mittel",
+        "ec_tolerance_max": 2.2,
+        "pheno_uniformity": 1.0,
+        "hermie_stability": 0.96,
+        "germination_rate_pct": null,
+        "hlvd_tested_negative": false,
+        "dominant_terpenes": [
+          "α-Pinen",
+          "Limonen"
+        ],
+        "recommended_environment": [
+          "balkon",
+          "indoor"
+        ]
+      },
+      "agronomic_summary": "Schneller, schimmelresistenter Outdoor-/Balkon-Klon mit früher Blüteinduktion in Mitteleuropa."
+    },
+    {
+      "id": "clone_t2_03",
+      "breeder_id": "inhouse_seedshop",
+      "name": "Keller-Cut „SCROG-Flach“ (In-House)",
+      "tier": 2,
+      "tier_slot": "balanced",
+      "unit_type": "clone",
+      "pack_size": 1,
+      "price_eur": 19,
+      "price_coins": 19,
+      "kcang_counts_as_plant_on_purchase": true,
+      "unlock_any_of": [
+        "T8_S03",
+        "T8_S06"
+      ],
+      "genetics": {
+        "flowering_type": "photoperiodic",
+        "sex_type": "female_clone",
+        "breeding_generation": "In-House-Klon (G1)",
+        "chemotype": "Chemotyp I (THC-dominant)"
+      },
+      "agronomic_specs": {
+        "height_indoor_cm": [
+          65,
+          90
+        ],
+        "height_outdoor_cm": [
+          110,
+          145
+        ],
+        "yield_indoor_g_m2": [
+          520,
+          610
+        ],
+        "yield_indoor_g_plant": [
+          70,
+          100
+        ],
+        "yield_outdoor_g_plant": [
+          145,
+          230
+        ],
+        "flowering_days": [
+          52,
+          58
+        ],
+        "seed_to_harvest_days": [
+          70,
+          80
+        ],
+        "stretch_factor": 1.3,
+        "critical_daylength_h": 14.75,
+        "difficulty": "einfach",
+        "mold_resistance_1_to_5": 4,
+        "cold_tolerance_1_to_5": 4,
+        "nutrient_demand": "mittel",
+        "ec_tolerance_max": 2.2,
+        "pheno_uniformity": 1.0,
+        "hermie_stability": 0.97,
+        "germination_rate_pct": null,
+        "hlvd_tested_negative": false,
+        "dominant_terpenes": [
+          "β-Caryophyllen",
+          "Humulen"
+        ],
+        "recommended_environment": [
+          "indoor"
+        ]
+      },
+      "agronomic_summary": "Extrem kurze Internodien und biegsame Triebe — wie gemacht für LST, Topping und SCROG-Netze (SEM_07)."
+    },
+    {
+      "id": "clone_t2_04",
+      "breeder_id": "inhouse_seedshop",
+      "name": "Keller-Cut „Balance II“ (In-House)",
+      "tier": 2,
+      "tier_slot": "balanced",
+      "unit_type": "clone",
+      "pack_size": 1,
+      "price_eur": 20,
+      "price_coins": 20,
+      "kcang_counts_as_plant_on_purchase": true,
+      "unlock_any_of": [
+        "T8_S03",
+        "T8_S01"
+      ],
+      "genetics": {
+        "flowering_type": "photoperiodic",
+        "sex_type": "female_clone",
+        "breeding_generation": "In-House-Klon (G1)",
+        "chemotype": "Chemotyp II (THC/CBD ausgeglichen)"
+      },
+      "agronomic_specs": {
+        "height_indoor_cm": [
+          75,
+          100
+        ],
+        "height_outdoor_cm": [
+          120,
+          165
+        ],
+        "yield_indoor_g_m2": [
+          470,
+          560
+        ],
+        "yield_indoor_g_plant": [
+          60,
+          90
+        ],
+        "yield_outdoor_g_plant": [
+          150,
+          240
+        ],
+        "flowering_days": [
+          55,
+          60
+        ],
+        "seed_to_harvest_days": [
+          74,
+          84
+        ],
+        "stretch_factor": 1.4,
+        "critical_daylength_h": 15.0,
+        "difficulty": "einfach",
+        "mold_resistance_1_to_5": 5,
+        "cold_tolerance_1_to_5": 4,
+        "nutrient_demand": "mittel",
+        "ec_tolerance_max": 2.1,
+        "pheno_uniformity": 1.0,
+        "hermie_stability": 0.97,
+        "germination_rate_pct": null,
+        "hlvd_tested_negative": false,
+        "dominant_terpenes": [
+          "Linalool",
+          "β-Caryophyllen"
+        ],
+        "recommended_environment": [
+          "indoor",
+          "balkon"
+        ]
+      },
+      "agronomic_summary": "100 % klon-identischer Chemotyp-II-Steckling mit sehr gleichmäßiger Wuchshöhe für 3er-Sets."
+    },
+    {
+      "id": "clone_t2_05",
+      "breeder_id": "inhouse_seedshop",
+      "name": "Keller-Cut „Klara CBD III“ (In-House)",
+      "tier": 2,
+      "tier_slot": "balanced",
+      "unit_type": "clone",
+      "pack_size": 1,
+      "price_eur": 20,
+      "price_coins": 20,
+      "kcang_counts_as_plant_on_purchase": true,
+      "unlock_any_of": [
+        "T8_S03",
+        "T8_S01"
+      ],
+      "genetics": {
+        "flowering_type": "photoperiodic",
+        "sex_type": "female_clone",
+        "breeding_generation": "In-House-Klon (G1)",
+        "chemotype": "Chemotyp III (CBD-dominant)"
+      },
+      "agronomic_specs": {
+        "height_indoor_cm": [
+          80,
+          105
+        ],
+        "height_outdoor_cm": [
+          130,
+          175
+        ],
+        "yield_indoor_g_m2": [
+          460,
+          540
+        ],
+        "yield_indoor_g_plant": [
+          60,
+          85
+        ],
+        "yield_outdoor_g_plant": [
+          145,
+          225
+        ],
+        "flowering_days": [
+          52,
+          58
+        ],
+        "seed_to_harvest_days": [
+          70,
+          80
+        ],
+        "stretch_factor": 1.4,
+        "critical_daylength_h": 15.0,
+        "difficulty": "einfach",
+        "mold_resistance_1_to_5": 5,
+        "cold_tolerance_1_to_5": 4,
+        "nutrient_demand": "mittel",
+        "ec_tolerance_max": 2.1,
+        "pheno_uniformity": 1.0,
+        "hermie_stability": 0.96,
+        "germination_rate_pct": null,
+        "hlvd_tested_negative": false,
+        "dominant_terpenes": [
+          "α-Pinen",
+          "β-Myrcen"
+        ],
+        "recommended_environment": [
+          "indoor",
+          "balkon"
+        ]
+      },
+      "agronomic_summary": "Reiner Chemotyp-III-Steckling mit schneller Blüte und robuster Struktur für Erde & Living Soil."
+    },
+    {
+      "id": "clone_t2_06",
+      "breeder_id": "inhouse_seedshop",
+      "name": "Keller-Cut „Zitrus-Kraft“ (In-House)",
+      "tier": 2,
+      "tier_slot": "best_in_tier",
+      "unit_type": "clone",
+      "pack_size": 1,
+      "price_eur": 23,
+      "price_coins": 23,
+      "kcang_counts_as_plant_on_purchase": true,
+      "unlock_any_of": [
+        "T8_S03",
+        "T8_S05"
+      ],
+      "genetics": {
+        "flowering_type": "photoperiodic",
+        "sex_type": "female_clone",
+        "breeding_generation": "In-House-Klon (G1)",
+        "chemotype": "Chemotyp I (THC-dominant)"
+      },
+      "agronomic_specs": {
+        "height_indoor_cm": [
+          90,
+          115
+        ],
+        "height_outdoor_cm": [
+          145,
+          195
+        ],
+        "yield_indoor_g_m2": [
+          550,
+          640
+        ],
+        "yield_indoor_g_plant": [
+          75,
+          110
+        ],
+        "yield_outdoor_g_plant": [
+          185,
+          295
+        ],
+        "flowering_days": [
+          56,
+          62
+        ],
+        "seed_to_harvest_days": [
+          75,
+          85
+        ],
+        "stretch_factor": 1.55,
+        "critical_daylength_h": 14.5,
+        "difficulty": "mittel",
+        "mold_resistance_1_to_5": 4,
+        "cold_tolerance_1_to_5": 3,
+        "nutrient_demand": "hoch",
+        "ec_tolerance_max": 2.3,
+        "pheno_uniformity": 1.0,
+        "hermie_stability": 0.97,
+        "germination_rate_pct": null,
+        "hlvd_tested_negative": false,
+        "dominant_terpenes": [
+          "Limonen",
+          "Ocimen",
+          "β-Caryophyllen"
+        ],
+        "recommended_environment": [
+          "indoor",
+          "balkon"
+        ]
+      },
+      "agronomic_summary": "Ertragsstärkster Standard-Klon mit hohem Limonen-Anteil; honoriert aktive VPD- und EC-Steuerung."
+    },
+    {
+      "id": "seed_t3_01",
+      "breeder_id": "loyal_green_seeds",
+      "name": "Stabilo IBL-9 Fem",
+      "tier": 3,
+      "tier_slot": "budget_pick",
+      "unit_type": "seeds",
+      "pack_size": 3,
+      "price_eur": 64,
+      "price_coins": 64,
+      "kcang_counts_as_plant_on_purchase": false,
+      "unlock_any_of": [
+        "T8_X01",
+        "T8_X03"
+      ],
+      "genetics": {
+        "flowering_type": "photoperiodic",
+        "sex_type": "feminized",
+        "breeding_generation": "Inzuchtlinie (IBL F7)",
+        "chemotype": "Chemotyp I (THC-dominant)"
+      },
+      "agronomic_specs": {
+        "height_indoor_cm": [
+          85,
+          105
+        ],
+        "height_outdoor_cm": [
+          140,
+          175
+        ],
+        "yield_indoor_g_m2": [
+          560,
+          660
+        ],
+        "yield_indoor_g_plant": [
+          80,
+          115
+        ],
+        "yield_outdoor_g_plant": [
+          190,
+          310
+        ],
+        "flowering_days": [
+          56,
+          62
+        ],
+        "seed_to_harvest_days": [
+          98,
+          108
+        ],
+        "stretch_factor": 1.45,
+        "critical_daylength_h": 14.75,
+        "difficulty": "anspruchsvoll",
+        "mold_resistance_1_to_5": 5,
+        "cold_tolerance_1_to_5": 4,
+        "nutrient_demand": "hoch",
+        "ec_tolerance_max": 2.4,
+        "pheno_uniformity": 0.97,
+        "hermie_stability": 0.98,
+        "germination_rate_pct": 97,
+        "hlvd_tested_negative": null,
+        "dominant_terpenes": [
+          "β-Caryophyllen",
+          "Limonen",
+          "Humulen"
+        ],
+        "recommended_environment": [
+          "indoor",
+          "balkon"
+        ]
+      },
+      "agronomic_summary": "Hochstabile Inzuchtlinie (97 % Homogenität) aus STS-kontrollierter Vermehrung — nahezu klonähnliches Saatgut."
+    },
+    {
+      "id": "seed_t3_02",
+      "breeder_id": "dutch_fashion",
+      "name": "CrownLine BX4 Fem",
+      "tier": 3,
+      "tier_slot": "balanced",
+      "unit_type": "seeds",
+      "pack_size": 3,
+      "price_eur": 74,
+      "price_coins": 74,
+      "kcang_counts_as_plant_on_purchase": false,
+      "unlock_any_of": [
+        "T8_X01",
+        "T8_X05"
+      ],
+      "genetics": {
+        "flowering_type": "photoperiodic",
+        "sex_type": "feminized",
+        "breeding_generation": "Backcross (BX4, SNP-selektiert)",
+        "chemotype": "Chemotyp I (THC-dominant)"
+      },
+      "agronomic_specs": {
+        "height_indoor_cm": [
+          95,
+          120
+        ],
+        "height_outdoor_cm": [
+          155,
+          200
+        ],
+        "yield_indoor_g_m2": [
+          620,
+          740
+        ],
+        "yield_indoor_g_plant": [
+          90,
+          130
+        ],
+        "yield_outdoor_g_plant": [
+          220,
+          360
+        ],
+        "flowering_days": [
+          58,
+          65
+        ],
+        "seed_to_harvest_days": [
+          102,
+          114
+        ],
+        "stretch_factor": 1.6,
+        "critical_daylength_h": 14.5,
+        "difficulty": "experte",
+        "mold_resistance_1_to_5": 4,
+        "cold_tolerance_1_to_5": 3,
+        "nutrient_demand": "hoch",
+        "ec_tolerance_max": 2.5,
+        "pheno_uniformity": 0.96,
+        "hermie_stability": 0.97,
+        "germination_rate_pct": 96,
+        "hlvd_tested_negative": null,
+        "dominant_terpenes": [
+          "Limonen",
+          "β-Myrcen",
+          "β-Caryophyllen"
+        ],
+        "recommended_environment": [
+          "indoor"
+        ]
+      },
+      "agronomic_summary": "Molekular-marker-selektierte Hochertrags-Rückkreuzung; reagiert optimal auf Crop Steering & High-PPFD."
+    },
+    {
+      "id": "seed_t3_03",
+      "breeder_id": "fast_hugs",
+      "name": "TriploMax 3n Auto",
+      "tier": 3,
+      "tier_slot": "best_in_tier",
+      "unit_type": "seeds",
+      "pack_size": 3,
+      "price_eur": 89,
+      "price_coins": 89,
+      "kcang_counts_as_plant_on_purchase": false,
+      "unlock_any_of": [
+        "T8_X02"
+      ],
+      "genetics": {
+        "flowering_type": "autoflowering",
+        "sex_type": "feminized",
+        "breeding_generation": "Triploid (3n, samenfrei)",
+        "chemotype": "Chemotyp I (THC-dominant)"
+      },
+      "agronomic_specs": {
+        "height_indoor_cm": [
+          75,
+          100
+        ],
+        "height_outdoor_cm": [
+          90,
+          125
+        ],
+        "yield_indoor_g_m2": [
+          560,
+          670
+        ],
+        "yield_indoor_g_plant": [
+          80,
+          115
+        ],
+        "yield_outdoor_g_plant": [
+          110,
+          165
+        ],
+        "flowering_days": null,
+        "seed_to_harvest_days": [
+          64,
+          72
+        ],
+        "stretch_factor": 1.4,
+        "critical_daylength_h": null,
+        "difficulty": "anspruchsvoll",
+        "mold_resistance_1_to_5": 5,
+        "cold_tolerance_1_to_5": 4,
+        "nutrient_demand": "hoch",
+        "ec_tolerance_max": 2.4,
+        "pheno_uniformity": 0.95,
+        "hermie_stability": 0.99,
+        "germination_rate_pct": 95,
+        "hlvd_tested_negative": null,
+        "dominant_terpenes": [
+          "Terpinolen",
+          "Limonen",
+          "Ocimen"
+        ],
+        "recommended_environment": [
+          "indoor",
+          "balkon"
+        ]
+      },
+      "agronomic_summary": "Triploide (3n) Genetik: bleibt auch bei Outdoor-Pollenflug zuverlässig samenfrei (>55 % mehr Öl-Retention)."
+    },
+    {
+      "id": "seed_t3_04",
+      "breeder_id": "loyal_green_seeds",
+      "name": "AlpenTriplo 3n Photop.",
+      "tier": 3,
+      "tier_slot": "best_in_tier",
+      "unit_type": "seeds",
+      "pack_size": 3,
+      "price_eur": 94,
+      "price_coins": 94,
+      "kcang_counts_as_plant_on_purchase": false,
+      "unlock_any_of": [
+        "T8_X02",
+        "T8_X05"
+      ],
+      "genetics": {
+        "flowering_type": "fast_photoperiodic",
+        "sex_type": "feminized",
+        "breeding_generation": "Triploid (3n, samenfrei)",
+        "chemotype": "Chemotyp I (THC-dominant)"
+      },
+      "agronomic_specs": {
+        "height_indoor_cm": [
+          95,
+          120
+        ],
+        "height_outdoor_cm": [
+          155,
+          210
+        ],
+        "yield_indoor_g_m2": [
+          600,
+          720
+        ],
+        "yield_indoor_g_plant": [
+          85,
+          125
+        ],
+        "yield_outdoor_g_plant": [
+          230,
+          380
+        ],
+        "flowering_days": [
+          50,
+          57
+        ],
+        "seed_to_harvest_days": [
+          94,
+          105
+        ],
+        "stretch_factor": 1.5,
+        "critical_daylength_h": 15.25,
+        "difficulty": "anspruchsvoll",
+        "mold_resistance_1_to_5": 5,
+        "cold_tolerance_1_to_5": 5,
+        "nutrient_demand": "hoch",
+        "ec_tolerance_max": 2.5,
+        "pheno_uniformity": 0.96,
+        "hermie_stability": 0.99,
+        "germination_rate_pct": 96,
+        "hlvd_tested_negative": null,
+        "dominant_terpenes": [
+          "α-Pinen",
+          "β-Myrcen",
+          "Linalool"
+        ],
+        "recommended_environment": [
+          "balkon",
+          "indoor"
+        ]
+      },
+      "agronomic_summary": "Triploide Frühblüherin speziell für Mitteleuropa — maximale Pollen-Sicherheit und extreme Wüchsigkeit."
+    },
+    {
+      "id": "seed_t3_05",
+      "breeder_id": "marleys_farm",
+      "name": "TrichomPeak Elite Fem",
+      "tier": 3,
+      "tier_slot": "balanced",
+      "unit_type": "seeds",
+      "pack_size": 3,
+      "price_eur": 82,
+      "price_coins": 82,
+      "kcang_counts_as_plant_on_purchase": false,
+      "unlock_any_of": [
+        "T8_X07"
+      ],
+      "genetics": {
+        "flowering_type": "photoperiodic",
+        "sex_type": "feminized",
+        "breeding_generation": "Selektierte F5-Resin-Line",
+        "chemotype": "Chemotyp I (THC-dominant)"
+      },
+      "agronomic_specs": {
+        "height_indoor_cm": [
+          95,
+          125
+        ],
+        "height_outdoor_cm": [
+          150,
+          200
+        ],
+        "yield_indoor_g_m2": [
+          550,
+          650
+        ],
+        "yield_indoor_g_plant": [
+          80,
+          115
+        ],
+        "yield_outdoor_g_plant": [
+          200,
+          320
+        ],
+        "flowering_days": [
+          62,
+          70
+        ],
+        "seed_to_harvest_days": [
+          108,
+          120
+        ],
+        "stretch_factor": 1.75,
+        "critical_daylength_h": 14.25,
+        "difficulty": "experte",
+        "mold_resistance_1_to_5": 4,
+        "cold_tolerance_1_to_5": 3,
+        "nutrient_demand": "hoch",
+        "ec_tolerance_max": 2.4,
+        "pheno_uniformity": 0.94,
+        "hermie_stability": 0.96,
+        "germination_rate_pct": 95,
+        "hlvd_tested_negative": null,
+        "dominant_terpenes": [
+          "Limonen",
+          "Linalool",
+          "β-Caryophyllen",
+          "Valencen"
+        ],
+        "recommended_environment": [
+          "indoor"
+        ]
+      },
+      "agronomic_summary": "Gezüchtet auf maximale Drüsentrichom-Dichte und komplexes Terpenprofil; erfordert präzises VPD & Curing."
+    },
+    {
+      "id": "seed_t3_06",
+      "breeder_id": "renis_seeds",
+      "name": "Reni's Goldreserve Reg (Zucht-IBL)",
+      "tier": 3,
+      "tier_slot": "budget_pick",
+      "unit_type": "seeds",
+      "pack_size": 5,
+      "price_eur": 62,
+      "price_coins": 62,
+      "kcang_counts_as_plant_on_purchase": false,
+      "unlock_any_of": [
+        "T8_X01",
+        "T8_X03"
+      ],
+      "genetics": {
+        "flowering_type": "photoperiodic",
+        "sex_type": "regular",
+        "breeding_generation": "Reinerbige IBL (Regulär)",
+        "chemotype": "Chemotyp I (THC-dominant)"
+      },
+      "agronomic_specs": {
+        "height_indoor_cm": [
+          90,
+          120
+        ],
+        "height_outdoor_cm": [
+          150,
+          205
+        ],
+        "yield_indoor_g_m2": [
+          520,
+          610
+        ],
+        "yield_indoor_g_plant": [
+          75,
+          105
+        ],
+        "yield_outdoor_g_plant": [
+          185,
+          300
+        ],
+        "flowering_days": [
+          56,
+          63
+        ],
+        "seed_to_harvest_days": [
+          100,
+          112
+        ],
+        "stretch_factor": 1.6,
+        "critical_daylength_h": 14.75,
+        "difficulty": "anspruchsvoll",
+        "mold_resistance_1_to_5": 5,
+        "cold_tolerance_1_to_5": 4,
+        "nutrient_demand": "mittel",
+        "ec_tolerance_max": 2.3,
+        "pheno_uniformity": 0.94,
+        "hermie_stability": 0.98,
+        "germination_rate_pct": 96,
+        "hlvd_tested_negative": null,
+        "dominant_terpenes": [
+          "β-Myrcen",
+          "α-Pinen",
+          "Humulen"
+        ],
+        "recommended_environment": [
+          "indoor",
+          "balkon"
+        ]
+      },
+      "agronomic_summary": "Hochstabile reguläre Zuchtlinie ohne Inzuchtdepression — höchste Vitalität bei moderatem Preis."
+    },
+    {
+      "id": "clone_t3_01",
+      "breeder_id": "inhouse_seedshop",
+      "name": "Keller-Elite „Meristem-01“ (HLVd-Free)",
+      "tier": 3,
+      "tier_slot": "budget_pick",
+      "unit_type": "clone",
+      "pack_size": 1,
+      "price_eur": 29,
+      "price_coins": 29,
+      "kcang_counts_as_plant_on_purchase": true,
+      "unlock_any_of": [
+        "T8_X04",
+        "T8_X06"
+      ],
+      "genetics": {
+        "flowering_type": "photoperiodic",
+        "sex_type": "female_clone",
+        "breeding_generation": "Meristem-Verjüngt (G0, HLVd-neg.)",
+        "chemotype": "Chemotyp I (THC-dominant)"
+      },
+      "agronomic_specs": {
+        "height_indoor_cm": [
+          85,
+          105
+        ],
+        "height_outdoor_cm": [
+          135,
+          175
+        ],
+        "yield_indoor_g_m2": [
+          600,
+          710
+        ],
+        "yield_indoor_g_plant": [
+          85,
+          125
+        ],
+        "yield_outdoor_g_plant": [
+          210,
+          340
+        ],
+        "flowering_days": [
+          56,
+          62
+        ],
+        "seed_to_harvest_days": [
+          74,
+          84
+        ],
+        "stretch_factor": 1.45,
+        "critical_daylength_h": 14.75,
+        "difficulty": "anspruchsvoll",
+        "mold_resistance_1_to_5": 5,
+        "cold_tolerance_1_to_5": 4,
+        "nutrient_demand": "hoch",
+        "ec_tolerance_max": 2.5,
+        "pheno_uniformity": 1.0,
+        "hermie_stability": 0.99,
+        "germination_rate_pct": null,
+        "hlvd_tested_negative": true,
+        "dominant_terpenes": [
+          "β-Caryophyllen",
+          "Limonen",
+          "α-Pinen"
+        ],
+        "recommended_environment": [
+          "indoor",
+          "balkon"
+        ]
+      },
+      "agronomic_summary": "Per Meristemkultur verjüngter In-House-Klon (kein Clonal Decay), laborgeprüft HLVd-negativ."
+    },
+    {
+      "id": "clone_t3_02",
+      "breeder_id": "inhouse_seedshop",
+      "name": "Keller-Elite „CropSteer-Pro“ (HLVd-Free)",
+      "tier": 3,
+      "tier_slot": "balanced",
+      "unit_type": "clone",
+      "pack_size": 1,
+      "price_eur": 34,
+      "price_coins": 34,
+      "kcang_counts_as_plant_on_purchase": true,
+      "unlock_any_of": [
+        "T8_X05",
+        "T8_X06"
+      ],
+      "genetics": {
+        "flowering_type": "photoperiodic",
+        "sex_type": "female_clone",
+        "breeding_generation": "SNP-Marker-Cut (G0, HLVd-neg.)",
+        "chemotype": "Chemotyp I (THC-dominant)"
+      },
+      "agronomic_specs": {
+        "height_indoor_cm": [
+          90,
+          110
+        ],
+        "height_outdoor_cm": [
+          140,
+          180
+        ],
+        "yield_indoor_g_m2": [
+          640,
+          760
+        ],
+        "yield_indoor_g_plant": [
+          95,
+          135
+        ],
+        "yield_outdoor_g_plant": [
+          220,
+          350
+        ],
+        "flowering_days": [
+          58,
+          64
+        ],
+        "seed_to_harvest_days": [
+          76,
+          86
+        ],
+        "stretch_factor": 1.5,
+        "critical_daylength_h": 14.5,
+        "difficulty": "experte",
+        "mold_resistance_1_to_5": 4,
+        "cold_tolerance_1_to_5": 3,
+        "nutrient_demand": "hoch",
+        "ec_tolerance_max": 2.6,
+        "pheno_uniformity": 1.0,
+        "hermie_stability": 0.99,
+        "germination_rate_pct": null,
+        "hlvd_tested_negative": true,
+        "dominant_terpenes": [
+          "Limonen",
+          "β-Myrcen",
+          "β-Caryophyllen"
+        ],
+        "recommended_environment": [
+          "indoor"
+        ]
+      },
+      "agronomic_summary": "Hohe EC- und High-PPFD-Toleranz (ideal für Kokos/Steinwolle/HPA + CO2); laborgeprüft HLVd-negativ."
+    },
+    {
+      "id": "clone_t3_03",
+      "breeder_id": "inhouse_seedshop",
+      "name": "Keller-Elite „AlpenSchild 3n“ (HLVd-Free)",
+      "tier": 3,
+      "tier_slot": "balanced",
+      "unit_type": "clone",
+      "pack_size": 1,
+      "price_eur": 36,
+      "price_coins": 36,
+      "kcang_counts_as_plant_on_purchase": true,
+      "unlock_any_of": [
+        "T8_X02",
+        "T8_X06"
+      ],
+      "genetics": {
+        "flowering_type": "fast_photoperiodic",
+        "sex_type": "female_clone",
+        "breeding_generation": "Triploid-Cut 3n (G0, HLVd-neg.)",
+        "chemotype": "Chemotyp I (THC-dominant)"
+      },
+      "agronomic_specs": {
+        "height_indoor_cm": [
+          90,
+          115
+        ],
+        "height_outdoor_cm": [
+          145,
+          195
+        ],
+        "yield_indoor_g_m2": [
+          610,
+          720
+        ],
+        "yield_indoor_g_plant": [
+          90,
+          125
+        ],
+        "yield_outdoor_g_plant": [
+          240,
+          390
+        ],
+        "flowering_days": [
+          49,
+          55
+        ],
+        "seed_to_harvest_days": [
+          67,
+          77
+        ],
+        "stretch_factor": 1.45,
+        "critical_daylength_h": 15.25,
+        "difficulty": "anspruchsvoll",
+        "mold_resistance_1_to_5": 5,
+        "cold_tolerance_1_to_5": 5,
+        "nutrient_demand": "hoch",
+        "ec_tolerance_max": 2.4,
+        "pheno_uniformity": 1.0,
+        "hermie_stability": 0.99,
+        "germination_rate_pct": null,
+        "hlvd_tested_negative": true,
+        "dominant_terpenes": [
+          "α-Pinen",
+          "β-Myrcen",
+          "Humulen"
+        ],
+        "recommended_environment": [
+          "balkon",
+          "indoor"
+        ]
+      },
+      "agronomic_summary": "Triploider In-House-Outdoor-Spitzenklon: 100 % samenfrei bei Pollenflug, extrem kälte- und schimmelresistent."
+    },
+    {
+      "id": "clone_t3_04",
+      "breeder_id": "inhouse_seedshop",
+      "name": "Keller-Elite „LivingSoil Aroma“ (HLVd-Free)",
+      "tier": 3,
+      "tier_slot": "balanced",
+      "unit_type": "clone",
+      "pack_size": 1,
+      "price_eur": 35,
+      "price_coins": 35,
+      "kcang_counts_as_plant_on_purchase": true,
+      "unlock_any_of": [
+        "T8_X06",
+        "T8_X07"
+      ],
+      "genetics": {
+        "flowering_type": "photoperiodic",
+        "sex_type": "female_clone",
+        "breeding_generation": "Mikrobiom-Selekt-Cut (G0, HLVd-neg.)",
+        "chemotype": "Chemotyp I (THC-dominant)"
+      },
+      "agronomic_specs": {
+        "height_indoor_cm": [
+          90,
+          115
+        ],
+        "height_outdoor_cm": [
+          140,
+          185
+        ],
+        "yield_indoor_g_m2": [
+          570,
+          670
+        ],
+        "yield_indoor_g_plant": [
+          85,
+          120
+        ],
+        "yield_outdoor_g_plant": [
+          205,
+          330
+        ],
+        "flowering_days": [
+          58,
+          65
+        ],
+        "seed_to_harvest_days": [
+          76,
+          86
+        ],
+        "stretch_factor": 1.55,
+        "critical_daylength_h": 14.75,
+        "difficulty": "anspruchsvoll",
+        "mold_resistance_1_to_5": 5,
+        "cold_tolerance_1_to_5": 4,
+        "nutrient_demand": "mittel",
+        "ec_tolerance_max": 2.2,
+        "pheno_uniformity": 1.0,
+        "hermie_stability": 0.98,
+        "germination_rate_pct": null,
+        "hlvd_tested_negative": true,
+        "dominant_terpenes": [
+          "Linalool",
+          "Limonen",
+          "Ocimen",
+          "Valencen"
+        ],
+        "recommended_environment": [
+          "indoor",
+          "balkon"
+        ]
+      },
+      "agronomic_summary": "Starke Mykorrhiza-Symbiose (AMF/PGPR-affin) — entfaltet maximales Terpenprofil in Living Soil & Organik."
+    },
+    {
+      "id": "clone_t3_05",
+      "breeder_id": "inhouse_seedshop",
+      "name": "Keller-Elite „LabPure IV CBG“ (HLVd-Free)",
+      "tier": 3,
+      "tier_slot": "specialist",
+      "unit_type": "clone",
+      "pack_size": 1,
+      "price_eur": 33,
+      "price_coins": 33,
+      "kcang_counts_as_plant_on_purchase": true,
+      "unlock_any_of": [
+        "T8_X05",
+        "T8_X06"
+      ],
+      "genetics": {
+        "flowering_type": "photoperiodic",
+        "sex_type": "female_clone",
+        "breeding_generation": "Chemotyp-IV-Cut (G0, HLVd-neg.)",
+        "chemotype": "Chemotyp IV (CBG-dominant)"
+      },
+      "agronomic_specs": {
+        "height_indoor_cm": [
+          80,
+          105
+        ],
+        "height_outdoor_cm": [
+          130,
+          175
+        ],
+        "yield_indoor_g_m2": [
+          540,
+          630
+        ],
+        "yield_indoor_g_plant": [
+          75,
+          110
+        ],
+        "yield_outdoor_g_plant": [
+          185,
+          295
+        ],
+        "flowering_days": [
+          54,
+          60
+        ],
+        "seed_to_harvest_days": [
+          72,
+          82
+        ],
+        "stretch_factor": 1.4,
+        "critical_daylength_h": 15.0,
+        "difficulty": "anspruchsvoll",
+        "mold_resistance_1_to_5": 5,
+        "cold_tolerance_1_to_5": 4,
+        "nutrient_demand": "mittel",
+        "ec_tolerance_max": 2.3,
+        "pheno_uniformity": 1.0,
+        "hermie_stability": 0.99,
+        "germination_rate_pct": null,
+        "hlvd_tested_negative": true,
+        "dominant_terpenes": [
+          "Bisabolol",
+          "β-Caryophyllen",
+          "α-Pinen"
+        ],
+        "recommended_environment": [
+          "indoor",
+          "balkon"
+        ]
+      },
+      "agronomic_summary": "Marker-verifizierter Chemotyp-IV-Eliteklon (CBG-dominant, HLVd-negativ) für anspruchsvolle Analytik-Grows."
+    },
+    {
+      "id": "clone_t3_06",
+      "breeder_id": "inhouse_seedshop",
+      "name": "Keller-Elite „ResinVault“ (HLVd-Free)",
+      "tier": 3,
+      "tier_slot": "best_in_tier",
+      "unit_type": "clone",
+      "pack_size": 1,
+      "price_eur": 42,
+      "price_coins": 42,
+      "kcang_counts_as_plant_on_purchase": true,
+      "unlock_any_of": [
+        "T8_X06",
+        "T8_X07"
+      ],
+      "genetics": {
+        "flowering_type": "photoperiodic",
+        "sex_type": "female_clone",
+        "breeding_generation": "Resin-Selekt-Cut (G0, HLVd-neg.)",
+        "chemotype": "Chemotyp I (THC-dominant)"
+      },
+      "agronomic_specs": {
+        "height_indoor_cm": [
+          95,
+          115
+        ],
+        "height_outdoor_cm": [
+          145,
+          185
+        ],
+        "yield_indoor_g_m2": [
+          590,
+          690
+        ],
+        "yield_indoor_g_plant": [
+          85,
+          125
+        ],
+        "yield_outdoor_g_plant": [
+          205,
+          325
+        ],
+        "flowering_days": [
+          60,
+          67
+        ],
+        "seed_to_harvest_days": [
+          78,
+          88
+        ],
+        "stretch_factor": 1.6,
+        "critical_daylength_h": 14.5,
+        "difficulty": "experte",
+        "mold_resistance_1_to_5": 4,
+        "cold_tolerance_1_to_5": 3,
+        "nutrient_demand": "hoch",
+        "ec_tolerance_max": 2.4,
+        "pheno_uniformity": 1.0,
+        "hermie_stability": 0.98,
+        "germination_rate_pct": null,
+        "hlvd_tested_negative": true,
+        "dominant_terpenes": [
+          "Linalool",
+          "Limonen",
+          "β-Caryophyllen",
+          "Farnesen"
+        ],
+        "recommended_environment": [
+          "indoor"
+        ]
+      },
+      "agronomic_summary": "Flaggschiff-Klon aus dem Reinraum-Mutterbestand mit höchster Trichom-Dichte (HLVd-negativ)."
+    }
+  ]
+}
