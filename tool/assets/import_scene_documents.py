@@ -296,7 +296,7 @@ def import_scene_documents(
                 raise ValueError(f"Scene {scene}: Markdown guide is empty")
 
             if legacy_slug:
-                raw_bytes = (json.dumps(data, ensure_ascii=False, indent=2) + "\\n").encode("utf-8")
+                raw_bytes = (json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
             compiled = compile_scene_spec(
                 data, guide, mapping=mapping, waivers=waivers,
                 source_manifest=manifest_path.name,
