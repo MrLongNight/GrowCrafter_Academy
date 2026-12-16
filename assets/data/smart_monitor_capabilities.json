@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0.0",
+  "source_catalog": "assets/data/growshop_catalog.json",
+  "products": [
+    {
+      "product_id": "met_t1_01",
+      "remote_telemetry": false,
+      "remote_channels": [],
+      "alarm_channels": [],
+      "local_only": true
+    },
+    {
+      "product_id": "met_t1_02",
+      "remote_telemetry": false,
+      "remote_channels": [],
+      "alarm_channels": [],
+      "local_only": true
+    },
+    {
+      "product_id": "met_t1_03",
+      "remote_telemetry": true,
+      "remote_channels": [
+        "temperatureCelsius",
+        "relativeHumidityPercent",
+        "roomTemperatureCelsius",
+        "roomRelativeHumidityPercent"
+      ],
+      "alarm_channels": [
+        "tempHigh",
+        "tempLow",
+        "humidityHigh",
+        "humidityLow"
+      ]
+    },
+    {
+      "product_id": "sem01_01",
+      "remote_telemetry": true,
+      "remote_channels": [
+        "temperatureCelsius",
+        "relativeHumidityPercent",
+        "roomTemperatureCelsius",
+        "roomRelativeHumidityPercent",
+        "vpdKpa",
+        "lightStatus",
+        "fanStatus"
+      ],
+      "alarm_channels": [
+        "tempHigh",
+        "tempLow",
+        "humidityHigh",
+        "humidityLow",
+        "vpdOutOfRange",
+        "lightCycleAnomaly",
+        "fanFailure"
+      ]
+    },
+    {
+      "product_id": "sem01_02",
+      "remote_telemetry": true,
+      "remote_channels": [
+        "temperatureCelsius",
+        "relativeHumidityPercent",
+        "roomTemperatureCelsius",
+        "roomRelativeHumidityPercent",
+        "vpdKpa",
+        "lightStatus",
+        "fanStatus"
+      ],
+      "alarm_channels": [
+        "tempHigh",
+        "tempLow",
+        "humidityHigh",
+        "humidityLow",
+        "vpdOutOfRange",
+        "lightCycleAnomaly",
+        "fanFailure"
+      ]
+    },
+    {
+      "product_id": "met_t2_04",
+      "remote_telemetry": true,
+      "remote_channels": [
+        "temperatureCelsius",
+        "relativeHumidityPercent",
+        "substrateMoisturePercent",
+        "ph",
+        "ec"
+      ],
+      "alarm_channels": [
+        "tempHigh",
+        "tempLow",
+        "humidityHigh",
+        "humidityLow",
+        "substrateMoistureLow",
+        "phDrift",
+        "ecDrift"
+      ]
+    },
+    {
+      "product_id": "met_t3_02",
+      "remote_telemetry": true,
+      "remote_channels": [
+        "temperatureCelsius",
+        "relativeHumidityPercent",
+        "vpdKpa",
+        "substrateMoisturePercent",
+        "ph",
+        "ec",
+        "leafTemperatureCelsius"
+      ],
+      "alarm_channels": [
+        "tempHigh",
+        "tempLow",
+        "humidityHigh",
+        "humidityLow",
+        "vpdOutOfRange",
+        "substrateMoistureLow",
+        "phDrift",
+        "ecDrift",
+        "leafTempAlert"
+      ]
+    },
+    {
+      "product_id": "sem01_03",
+      "remote_telemetry": true,
+      "remote_channels": [
+        "temperatureCelsius",
+        "relativeHumidityPercent",
+        "roomTemperatureCelsius",
+        "roomRelativeHumidityPercent",
+        "vpdKpa",
+        "lightStatus",
+        "fanStatus",
+        "substrateMoisturePercent",
+        "ph",
+        "ec",
+        "leafTemperatureCelsius"
+      ],
+      "alarm_channels": [
+        "tempHigh",
+        "tempLow",
+        "humidityHigh",
+        "humidityLow",
+        "vpdOutOfRange",
+        "lightCycleAnomaly",
+        "fanFailure",
+        "substrateMoistureLow",
+        "phDrift",
+        "ecDrift",
+        "leafTempAlert"
+      ]
+    },
+    {
+      "product_id": "sem06_03",
+      "remote_telemetry": true,
+      "remote_channels": [
+        "co2Ppm"
+      ],
+      "alarm_channels": [
+        "co2Warning"
+      ]
+    },
+    {
+      "product_id": "ha_t3_02",
+      "remote_telemetry": true,
+      "remote_channels": [
+        "powerAvailable"
+      ],
+      "alarm_channels": [
+        "powerOutage"
+      ]
+    },
+    {
+      "product_id": "ls_t3_03",
+      "remote_telemetry": true,
+      "remote_channels": [
+        "substrateMoisturePercent",
+        "ph",
+        "ec"
+      ],
+      "alarm_channels": [
+        "substrateMoistureLow",
+        "phDrift",
+        "ecDrift"
+      ]
+    }
+  ]
+}

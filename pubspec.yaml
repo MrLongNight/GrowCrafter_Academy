@@ -72,6 +72,7 @@ flutter:
     - assets/data/starter_setup.json
     - assets/data/seedshop_strain_mapping.json
     - assets/data/brand_registry.json
+    - assets/data/smart_monitor_capabilities.json
     - assets/content/de/indoor_basics/
     - assets/content/en/
     - assets/manifest.json

@@ -6,7 +6,7 @@ import 'package:growcrafter_academy/core/config/plant_config.dart';
 /// fields are retained so newer optional metadata can survive older readers.
 abstract final class SaveMigrator {
   /// Latest supported game-state schema version.
-  static const int currentVersion = 9;
+  static const int currentVersion = 10;
 
   /// Applies migrations until [currentVersion] is reached.
   static Map<String, Object?> migrate(Map<String, Object?> source) {
@@ -41,6 +41,8 @@ abstract final class SaveMigrator {
           result = _migrateV7ToV8(result);
         case 8:
           result = _migrateV8ToV9(result);
+        case 9:
+          result = _migrateV9ToV10(result);
         default:
           throw FormatException(
             'No migration exists for save schema $version.',
@@ -323,5 +325,25 @@ Map<String, Object?> _migrateV8ToV9(Map<String, Object?> source) {
     throw const FormatException('Invalid academy object in schema v8 save.');
   }
   result['schemaVersion'] = 9;
+  return result;
+}
+
+
+Map<String, Object?> _migrateV9ToV10(Map<String, Object?> source) {
+  final result = Map<String, Object?>.from(source);
+  final rawMonitor = source['smartMonitor'];
+  if (rawMonitor == null) {
+    result['smartMonitor'] = <String, Object?>{
+      'rules': <Object?>[],
+      'quietHoursStartHour': 22,
+      'quietHoursEndHour': 7,
+      'manualCheckReminderHours': null,
+    };
+  } else if (rawMonitor is! Map) {
+    throw const FormatException(
+      'Invalid smart monitor object in schema v9 save.',
+    );
+  }
+  result['schemaVersion'] = 10;
   return result;
 }
