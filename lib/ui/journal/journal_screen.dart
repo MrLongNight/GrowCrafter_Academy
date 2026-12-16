@@ -4,6 +4,7 @@ import 'package:growcrafter_academy/core/journal/grow_journal.dart';
 import 'package:growcrafter_academy/core/journal/journal_sample.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
+import 'package:growcrafter_academy/ui/comic/comic_device_frames.dart';
 
 /// Displays recorded environment samples and player actions from `GrowJournal`.
 class JournalScreen extends ConsumerWidget {
@@ -45,7 +46,7 @@ class JournalScreen extends ConsumerWidget {
         ),
         title: Text(AppLocalizations.of(context)!.journal_grow_journal),
       ),
-      body: SafeArea(
+      body: ComicNotebookFrame(child: SafeArea(
         child: samples.isEmpty && actionEntries.isEmpty
             ? Center(
                 child: Padding(
@@ -110,7 +111,7 @@ class JournalScreen extends ConsumerWidget {
                   ],
                 ],
               ),
-      ),
+      )),
     );
   }
 }
