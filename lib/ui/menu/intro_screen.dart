@@ -1,5 +1,7 @@
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/ui/branding/academy_brand_logo.dart';
+import 'package:growcrafter_academy/ui/comic/comic_panel.dart';
+import 'package:growcrafter_academy/ui/theme/academy_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Skippable, code-drawn startup animation with reduced-motion support.
@@ -81,7 +83,7 @@ class _IntroScreenState extends State<IntroScreen>
     );
 
     return Scaffold(
-      backgroundColor: const Color(0xFF101A18),
+      backgroundColor: AcademyTheme.wallBeige,
       body: SafeArea(
         child: Stack(
           children: [
@@ -95,7 +97,8 @@ class _IntroScreenState extends State<IntroScreen>
                     child: child,
                   ),
                 ),
-                child: Column(
+                child: ComicPanel(
+                  child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     const AcademyBrandLogo(size: 232),
@@ -104,7 +107,7 @@ class _IntroScreenState extends State<IntroScreen>
                       l10n.menu_subtitle,
                       textAlign: TextAlign.center,
                       style: Theme.of(context).textTheme.titleMedium
-                          ?.copyWith(color: Colors.white70),
+                          ?.copyWith(color: AcademyTheme.outline),
                     ),
                     const SizedBox(height: 36),
                     SizedBox(
@@ -113,10 +116,11 @@ class _IntroScreenState extends State<IntroScreen>
                         value: animation.value,
                         minHeight: 3,
                         color: colors.primary,
-                        backgroundColor: Colors.white24,
+                        backgroundColor: AcademyTheme.outline.withValues(alpha: 0.18),
                       ),
                     ),
                   ],
+                  ),
                 ),
               ),
             ),

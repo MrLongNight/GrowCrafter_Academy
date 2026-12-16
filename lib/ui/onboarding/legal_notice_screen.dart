@@ -1,6 +1,8 @@
 import 'package:growcrafter_academy/core/legal/cang_rules.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
+import 'package:growcrafter_academy/ui/comic/comic_panel.dart';
+import 'package:growcrafter_academy/ui/theme/academy_theme.dart';
 
 /// First-run legal and educational-purpose notice.
 class LegalNoticeScreen extends StatefulWidget {
@@ -24,13 +26,15 @@ class _LegalNoticeScreenState extends State<LegalNoticeScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Scaffold(
+      backgroundColor: AcademyTheme.wallBeige,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
           child: Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 720),
-              child: Column(
+              child: ComicPanel(
+                child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -122,6 +126,7 @@ class _LegalNoticeScreenState extends State<LegalNoticeScreen> {
                     ),
                   ),
                 ],
+                ),
               ),
             ),
           ),

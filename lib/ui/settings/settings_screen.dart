@@ -3,6 +3,8 @@ import 'package:growcrafter_academy/core/legal/cang_rules.dart';
 import 'package:growcrafter_academy/core/time/time_controller.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/ui/settings/backup_dialog.dart';
+import 'package:growcrafter_academy/ui/comic/comic_panel.dart';
+import 'package:growcrafter_academy/ui/theme/academy_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Settings screen with locale, simulation, backup, log export, and debug.
@@ -182,6 +184,7 @@ class SettingsScreen extends StatelessWidget {
       builder: (context, locale, _) {
         final l10n = AppLocalizations.of(context)!;
         return Scaffold(
+          backgroundColor: AcademyTheme.wallBeige,
           appBar: AppBar(title: Text(l10n.settings_screen_title)),
           body: SafeArea(
             child: Center(
@@ -189,7 +192,10 @@ class SettingsScreen extends StatelessWidget {
                 key: const Key('settings-content-constraints'),
                 constraints: const BoxConstraints(maxWidth: 720),
                 child: SingleChildScrollView(
-                  child: Column(
+                  padding: const EdgeInsets.all(12),
+                  child: ComicPanel(
+                    padding: EdgeInsets.zero,
+                    child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Padding(
@@ -412,6 +418,7 @@ class SettingsScreen extends StatelessWidget {
                         ),
                       ],
                     ],
+                    ),
                   ),
                 ),
               ),

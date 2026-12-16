@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:growcrafter_academy/ui/comic/comic_panel.dart';
+import 'package:growcrafter_academy/ui/theme/academy_theme.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 
 /// First-run age confirmation. It stores no birth date or age value.
@@ -19,13 +21,15 @@ class _AgeGateScreenState extends State<AgeGateScreen> {
     final colors = Theme.of(context).colorScheme;
     if (_declined) {
       return Scaffold(
+        backgroundColor: AcademyTheme.wallBeige,
         body: SafeArea(
           child: Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 560),
               child: Padding(
                 padding: const EdgeInsets.all(24),
-                child: Column(
+                child: ComicPanel(
+                  child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Icon(Icons.lock_outline, size: 52, color: colors.error),
@@ -48,6 +52,7 @@ class _AgeGateScreenState extends State<AgeGateScreen> {
                       child: Text(AppLocalizations.of(context)!.age_gate_back),
                     ),
                   ],
+                  ),
                 ),
               ),
             ),
@@ -57,13 +62,15 @@ class _AgeGateScreenState extends State<AgeGateScreen> {
     }
 
     return Scaffold(
+      backgroundColor: AcademyTheme.wallBeige,
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 560),
             child: Padding(
               padding: const EdgeInsets.all(24),
-              child: Column(
+              child: ComicPanel(
+                child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [

@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/ui/branding/academy_brand_logo.dart';
+import 'package:growcrafter_academy/ui/comic/comic_panel.dart';
+import 'package:growcrafter_academy/ui/theme/academy_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Main entry point. Only implemented destinations are actionable.
@@ -59,14 +61,15 @@ class MainMenuScreen extends ConsumerWidget {
     final canContinue = sessionReady && hasSave;
 
     return Scaffold(
-      backgroundColor: const Color(0xFF101A18),
+      backgroundColor: AcademyTheme.wallBeige,
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) {
             final wide = constraints.maxWidth >= 760;
             final brand = ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 440),
-              child: Column(
+              child: ComicPanel(
+                child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -75,14 +78,17 @@ class MainMenuScreen extends ConsumerWidget {
                   Text(
                     l10n.menu_subtitle,
                     style: Theme.of(context).textTheme.titleMedium
-                        ?.copyWith(color: Colors.white70),
+                        ?.copyWith(color: AcademyTheme.outline),
                   ),
                 ],
+                ),
               ),
             );
             final actions = ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 440),
-              child: Column(
+              child: ComicPanel(
+                padding: const EdgeInsets.all(20),
+                child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -123,7 +129,7 @@ class MainMenuScreen extends ConsumerWidget {
                       l10n.menu_waiting,
                       textAlign: TextAlign.center,
                       style: Theme.of(context).textTheme.bodySmall
-                          ?.copyWith(color: Colors.white70),
+                          ?.copyWith(color: AcademyTheme.outline.withValues(alpha: 0.7)),
                     ),
                   ],
                   if (canExit) ...[
@@ -136,6 +142,7 @@ class MainMenuScreen extends ConsumerWidget {
                     ),
                   ],
                 ],
+                ),
               ),
             );
 

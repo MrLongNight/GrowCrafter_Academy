@@ -1,141 +1,173 @@
+import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
+import 'package:growcrafter_academy/ui/comic/comic_button.dart';
+import 'package:growcrafter_academy/ui/comic/comic_device_frames.dart';
+import 'package:growcrafter_academy/ui/comic/comic_panel.dart';
+import 'package:growcrafter_academy/ui/comic/comic_palette.dart';
+import 'package:growcrafter_academy/ui/theme/academy_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// First-run character preset selection.
+/// First-run identity screen for the one playable MVP character.
 ///
-/// The selected preset is persisted as a stable identifier; visual character
-/// assets are intentionally not required by this onboarding step.
-class CharacterSelectionScreen extends StatefulWidget {
+/// Text parameters are temporary integration points for GPT-G5 localization.
+/// TODO_ARB: Replace the fallback copy with dedicated character-selection
+/// keys once both ARB files are updated.
+class CharacterSelectionScreen extends StatelessWidget {
   const CharacterSelectionScreen({
     required this.initialAppearance,
     required this.onComplete,
+    this.screenTitle,
+    this.screenDescription,
+    this.characterName,
+    this.characterDescription,
+    this.futureCharacterLabel,
+    this.continueLabel,
     super.key,
   });
 
   final Map<String, Object?> initialAppearance;
   final ValueChanged<Map<String, Object?>> onComplete;
 
-  @override
-  State<CharacterSelectionScreen> createState() =>
-      _CharacterSelectionScreenState();
-}
+  /// Optional localized screen heading supplied during the ARB hand-off.
+  final String? screenTitle;
 
-class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
-  static const _presets = <_CharacterPreset>[
-    _CharacterPreset(
-      id: 'plant_lover',
-      icon: Icons.eco_outlined,
-      germanName: 'Pflanzenfreund',
-      englishName: 'Plant enthusiast',
-      germanDescription: 'Neugierig, geduldig und nah an der Natur.',
-      englishDescription: 'Curious, patient and close to nature.',
-    ),
-    _CharacterPreset(
-      id: 'technician',
-      icon: Icons.handyman_outlined,
-      germanName: 'Technik-Fan',
-      englishName: 'Tech enthusiast',
-      germanDescription: 'Interessiert an Geräten, Messwerten und Präzision.',
-      englishDescription:
-          'Interested in equipment, measurements and precision.',
-    ),
-    _CharacterPreset(
-      id: 'urban_grower',
-      icon: Icons.person_outline,
-      germanName: 'Urban Gardener',
-      englishName: 'Urban gardener',
-      germanDescription: 'Findet auch auf kleinem Raum kreative Lösungen.',
-      englishDescription: 'Finds creative solutions even in small spaces.',
-    ),
-  ];
+  /// Optional localized screen description.
+  final String? screenDescription;
 
-  late String? _selectedId;
+  /// Optional localized label for the fixed MVP character.
+  final String? characterName;
 
-  @override
-  void initState() {
-    super.initState();
-    final savedId = widget.initialAppearance['characterId'];
-    _selectedId =
-        savedId is String && _presets.any((preset) => preset.id == savedId)
-        ? savedId
-        : null;
-  }
+  /// Optional localized character description.
+  final String? characterDescription;
+
+  /// Optional localized preview-slot notice for later characters.
+  final String? futureCharacterLabel;
+
+  /// Optional localized continuation label.
+  final String? continueLabel;
 
   @override
   Widget build(BuildContext context) {
-    final isEnglish = Localizations.localeOf(context).languageCode == 'en';
+    final l10n = AppLocalizations.of(context)!;
+    final textTheme = Theme.of(context).textTheme;
+
     return Scaffold(
+      backgroundColor: AcademyTheme.wallBeige,
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
-          child: Center(
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 900),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Icon(
-                    Icons.face_retouching_natural_outlined,
-                    size: 48,
-                    color: Theme.of(context).colorScheme.primary,
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    isEnglish
-                        ? 'Choose your character'
-                        : 'Wähle deinen Charakter',
-                    style: Theme.of(context).textTheme.headlineSmall,
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    isEnglish
-                        ? 'Choose a starting profile for your academy journey.'
-                        : 'Wähle ein Startprofil für deinen Weg durch die Academy.',
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 24),
-                  for (final preset in _presets)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 12),
-                      child: Card(
-                        child: ListTile(
-                          key: Key('character-preset-${preset.id}'),
-                          selected: _selectedId == preset.id,
-                          leading: Icon(
-                            preset.icon,
-                            size: 32,
-                            color: _selectedId == preset.id
-                                ? Theme.of(context).colorScheme.primary
-                                : null,
+              constraints: const BoxConstraints(maxWidth: 760),
+              child: ComicTabletFrame(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (screenTitle != null)
+                      Text(
+                        screenTitle!,
+                        style: textTheme.headlineSmall,
+                        textAlign: TextAlign.center,
+                      )
+                    else
+                      Text(
+                        l10n.app_shell_title,
+                        style: textTheme.headlineSmall,
+                        textAlign: TextAlign.center,
+                      ),
+                    if (screenDescription != null) ...[
+                      const SizedBox(height: 8),
+                      Text(
+                        screenDescription!,
+                        textAlign: TextAlign.center,
+                      ),
+                    ],
+                    const SizedBox(height: 20),
+                    ComicPanel(
+                      key: const Key('character-selection-fixed-card'),
+                      backgroundColor: ComicPalette.paper,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Container(
+                            width: 144,
+                            height: 184,
+                            decoration: BoxDecoration(
+                              color: ComicPalette.wood,
+                              border: Border.all(
+                                color: ComicPalette.ink,
+                                width: 3,
+                              ),
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                            child: const Center(
+                              child: Icon(
+                                Icons.face_retouching_natural_outlined,
+                                size: 108,
+                                color: ComicPalette.paperLight,
+                              ),
+                            ),
                           ),
-                          title: Text(
-                            isEnglish ? preset.englishName : preset.germanName,
-                          ),
-                          subtitle: Text(
-                            isEnglish
-                                ? preset.englishDescription
-                                : preset.germanDescription,
-                          ),
-                          trailing: _selectedId == preset.id
-                              ? const Icon(Icons.check_circle)
-                              : const Icon(Icons.circle_outlined),
-                          onTap: () => setState(() => _selectedId = preset.id),
-                        ),
+                          if (characterName != null) ...[
+                            const SizedBox(height: 14),
+                            Text(
+                              characterName!,
+                              style: textTheme.titleLarge,
+                              textAlign: TextAlign.center,
+                            ),
+                          ],
+                          if (characterDescription != null) ...[
+                            const SizedBox(height: 8),
+                            ComicSpeechBubble(
+                              child: Text(
+                                characterDescription!,
+                                textAlign: TextAlign.center,
+                              ),
+                            ),
+                          ],
+                          const SizedBox(height: 12),
+                        ],
                       ),
                     ),
-                  const SizedBox(height: 12),
-                  FilledButton(
-                    key: const Key('character-selection-continue'),
-                    onPressed: _selectedId == null
-                        ? null
-                        : () => widget.onComplete({
-                            ...widget.initialAppearance,
-                            'characterId': _selectedId!,
-                          }),
-                    child: Text(isEnglish ? 'Continue' : 'Weiter'),
-                  ),
-                ],
+                    const SizedBox(height: 18),
+                    ComicPanel(
+                      backgroundColor: ComicPalette.paperLight,
+                      padding: const EdgeInsets.all(12),
+                      child: Row(
+                        children: [
+                          const Icon(
+                            Icons.lock_clock_outlined,
+                            color: ComicPalette.ink,
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Text(
+                              futureCharacterLabel ??
+                                  l10n.academy_nav_unavailable,
+                              textAlign: TextAlign.start,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 22),
+                    ComicButton(
+                      key: const Key('character-selection-continue'),
+                      onPressed: () => onComplete({
+                        ...initialAppearance,
+                        'characterId': 'mvp_grower',
+                      }),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(Icons.arrow_forward_rounded),
+                          const SizedBox(width: 8),
+                          Text(continueLabel ?? l10n.legal_notice_continue),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -143,22 +175,4 @@ class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
       ),
     );
   }
-}
-
-class _CharacterPreset {
-  const _CharacterPreset({
-    required this.id,
-    required this.icon,
-    required this.germanName,
-    required this.englishName,
-    required this.germanDescription,
-    required this.englishDescription,
-  });
-
-  final String id;
-  final IconData icon;
-  final String germanName;
-  final String englishName;
-  final String germanDescription;
-  final String englishDescription;
 }
