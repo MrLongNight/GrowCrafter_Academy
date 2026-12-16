@@ -9,6 +9,8 @@ import 'package:growcrafter_academy/core/economy/growshop_service.dart';
 import 'package:growcrafter_academy/core/economy/inventory.dart';
 import 'package:growcrafter_academy/core/economy/product_catalog.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
+import 'package:growcrafter_academy/game/asset_registry.dart';
+import 'package:growcrafter_academy/game/growshop_scene_stage.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -16,13 +18,21 @@ import 'package:material_ui/material_ui.dart';
 /// `growshop_equipment_mapping.json` (`D-061`, `D-063`, `D-064`, `D-066`).
 class DmiGrowshopScreen extends ConsumerStatefulWidget {
   /// Creates the DMI Growshop screen.
-  const new({required this.onBack, this.onOpenSeedshop, super.key});
+  const new({
+    required this.onBack,
+    this.onOpenSeedshop,
+    this.animateScene = true,
+    super.key,
+  });
 
   /// Returns to the dashboard.
   final VoidCallback onBack;
 
   /// Optional shortcut into `S02_seedshop`.
   final VoidCallback? onOpenSeedshop;
+
+  /// Enables periodic sprite animation inside the `S01_growshop` visual stage.
+  final bool animateScene;
 
   @override
   ConsumerState<DmiGrowshopScreen> createState() => _DmiGrowshopScreenState();
@@ -52,12 +62,14 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
     final starterJson = jsonDecode(
       await rootBundle.loadString('assets/data/starter_setup.json'),
     ) as Map<String, Object?>;
+    final registry = await AssetRegistry.loadFromBundle();
     final catalog = ProductCatalog.fromJson(catalogJson);
     final mapping = GrowshopEquipmentMapping.fromJson(mappingJson);
     final starter = StarterSetupConfig.fromJson(starterJson);
     return _DmiShopData(
       service: GrowshopService(catalog: catalog, mapping: mapping),
       starterIds: starter.items.map((item) => item.productId).toSet(),
+      registry: registry,
     );
   }
 
@@ -207,8 +219,41 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
         ? products
         : products.where((p) => p.category == _selectedCategory).toList();
 
+    final hourOfDay = ref.read(clockProvider).nowUtc().toLocal().hour;
     return Column(
       children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxHeight: 200),
+            child: Center(
+              child: GrowshopSceneStage(
+                registry: data.registry,
+                hourOfDay: hourOfDay,
+                animate: widget.animateScene,
+                catalogueLabel: _t(
+                  context,
+                  'Theke · Alle MVP-Artikel anzeigen',
+                  'Counter · Show all MVP items',
+                ),
+                tentsLabel: _t(
+                  context,
+                  'Demo-Zelt · Zelte & Strukturen filtern',
+                  'Demo tent · Filter tents & structures',
+                ),
+                seedshopLabel: _t(
+                  context,
+                  'Tür · Zum Seedshop (S02) wechseln',
+                  'Door · Go to Seed shop (S02)',
+                ),
+                onTapCatalogue: () => setState(() => _selectedCategory = null),
+                onTapTents: () =>
+                    setState(() => _selectedCategory = 'tents_structures'),
+                onTapSeedshop: widget.onOpenSeedshop,
+              ),
+            ),
+          ),
+        ),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
@@ -365,10 +410,15 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
 }
 
 final class _DmiShopData {
-  const _DmiShopData({required this.service, required this.starterIds});
+  const _DmiShopData({
+    required this.service,
+    required this.starterIds,
+    required this.registry,
+  });
 
   final GrowshopService service;
   final Set<String> starterIds;
+  final AssetRegistry registry;
 }
 
 String _t(BuildContext context, String de, String en) =>

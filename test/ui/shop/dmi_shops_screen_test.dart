@@ -18,6 +18,7 @@ void main() {
 
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
+    await rootBundle.loadString('assets/manifest.json');
     await rootBundle.loadString('assets/data/growshop_catalog.json');
     await rootBundle.loadString('assets/data/growshop_equipment_mapping.json');
     await rootBundle.loadString('assets/data/starter_setup.json');
@@ -87,10 +88,14 @@ void main() {
         DmiGrowshopScreen(
           onBack: () {},
           onOpenSeedshop: () => seedshopOpened = true,
+          animateScene: false,
         ),
       ),
     );
     await pumpAfterAssets(tester);
+
+    // S01_growshop visual stage renders inside the Growshop screen.
+    expect(find.byKey(const Key('s01-growshop-stage')), findsOneWidget);
 
     // Seedshop shortcut button works.
     await tester.tap(find.byKey(const Key('dmi-shop-open-seedshop')));
