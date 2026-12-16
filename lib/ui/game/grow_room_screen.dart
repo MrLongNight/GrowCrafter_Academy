@@ -281,12 +281,6 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                                 if (game.player.jobId != null &&
                                     !_isAtHome(game))
                                   _workScheduleNotice(game),
-                                _buildClimateCard(game, climate),
-                                const SizedBox(height: 12),
-                                _buildPlantsSection(game, climate),
-                                const SizedBox(height: 12),
-                                _buildEquipmentSection(game),
-                                const SizedBox(height: 12),
                                 _buildJournalSection(game),
                               ],
                             ),
