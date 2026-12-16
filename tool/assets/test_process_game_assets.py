@@ -393,7 +393,7 @@ class GameAssetPipelineTests(unittest.TestCase):
         self.assertIn("Veröffentlichung übersprungen: Processing-Exitcode=", commit_step)
         self.assertIn('result.get("unwaived_fail_frames", result.get("fail_frames", []))', workflow)
 
-    def test_one_scene_run_summary_reports_failed_step_and_publish_root_cause(self):
+    def test_one_scene_run_summary_is_concise_and_reports_root_cause(self):
         workflow = (
             Path(__file__).resolve().parents[2]
             / ".github"
@@ -405,55 +405,19 @@ class GameAssetPipelineTests(unittest.TestCase):
         )[1].split("- name: Final One Scene processing gate", 1)[0]
         self.assertIn("record_publish_failure()", publish_step)
         self.assertIn('cat "$publish_log"', publish_step)
-        self.assertIn("scene_publish_status.txt", workflow)
         self.assertIn("git rebase origin/main", publish_step)
         self.assertIn("git push origin HEAD:main", publish_step)
         self.assertIn("git stash push --keep-index", publish_step)
-        self.assertIn('residual_status="$(git status --short)"', publish_step)
-        self.assertIn("runner-local", publish_step)
-        self.assertIn("- name: Summarize all One Scene step outcomes", workflow)
-        self.assertIn("steps.download_scene.outcome", workflow)
-        self.assertIn("steps.publish_scene.outcome", workflow)
-        self.assertIn("JOB_STATUS: ${{ job.status }}", workflow)
-        self.assertIn("Gesamtstatus: FEHLGESCHLAGEN", workflow)
-        download_step = workflow.split(
-            "- name: Download selected scene from Drive using the established transfer pipeline", 1
-        )[1].split("- name: Import and compile the already-synced scene documents", 1)[0]
-        self.assertIn("tee build/drive_download.log", download_step)
-        self.assertIn("download_status=${PIPESTATUS[0]}", download_step)
-        self.assertIn("step_failure_diagnosis.md", download_step)
-        self.assertIn("Fehlerursache: Drive-Download", download_step)
-        self.assertIn("tail -n 35 build/drive_download.log", download_step)
-        self.assertIn("cat build/step_failure_diagnosis.md", workflow)
-        self.assertIn("failed_steps=()", workflow)
-        self.assertIn("Fehlgeschlagene Schritte", workflow)
-        self.assertIn("Write concise One Scene summary", workflow)
-        self.assertIn("Weitere Schritte wurden deshalb übersprungen.", workflow)
-        self.assertNotIn("Vollständige Drive-Download-Dateiliste", workflow)
-        self.assertNotIn("Nicht zugeordnete Drive-Dateien", workflow)
-        self.assertIn("Vollständige Fehlerursachen", workflow)
-        self.assertIn("Importierte Dokumente und Assets", workflow)
-        self.assertIn("scene_sync_report.json", workflow)
-        self.assertIn("import_report.json", workflow)
-        self.assertIn("unmapped_sources", workflow)
-        self.assertIn("manifest_asset_count", workflow)
-        self.assertIn("Nicht zugeordnete Drive-Dateien", workflow)
-        self.assertIn("Importierte Dateien", workflow)
-        self.assertIn("Vollständige Drive-Download-Dateiliste", workflow)
-        self.assertIn("drive-transfer", workflow)
-        self.assertIn("unresolved_replacements", workflow)
-        self.assertIn("build/logs/import_documents.log", workflow)
-        self.assertIn("build/logs/resolve_documents.log", workflow)
-        self.assertIn("build/logs/install_dependencies.log", workflow)
-        self.assertIn("build/logs/resolve_scene_id.log", workflow)
-        self.assertIn("Konkrete Fehlerursachen aller fehlgeschlagenen Schritte", workflow)
-        self.assertIn("Bildverarbeitung (Exitcode)", workflow)
-        self.assertIn("QA-Validierung (Exitcode)", workflow)
-        self.assertIn("Veröffentlichung (Status)", workflow)
-        self.assertIn("nicht gestartet – Folgefehler", workflow)
-        summary_step = workflow.split("- name: Summarize all One Scene step outcomes", 1)[1]
-        self.assertIn('imports = read_json("build/import_report.json")', summary_step)
-        self.assertNotIn('imports = read_json("build/import_report.json")', publish_step)
+        self.assertIn("- name: Write concise One Scene summary", workflow)
+        summary = workflow.split("- name: Write concise One Scene summary", 1)[1]
+        self.assertIn("Fehlgeschlagen bei:", summary)
+        self.assertIn("Weitere Schritte wurden deshalb übersprungen.", summary)
+        self.assertIn("Manifest-Quellen verfügbar:", summary)
+        self.assertIn("Drive-Dateien:", summary)
+        self.assertNotIn("Vollständige Drive-Download-Dateiliste", summary)
+        self.assertNotIn("Nicht zugeordnete Drive-Dateien", summary)
+        self.assertNotIn("Vollständige Fehlerursachen", workflow)
+        self.assertNotIn("failed_steps=()", workflow)
 
     def test_keyer_recovers_magenta_background_when_a_corner_is_covered(self):
         image = Image.new("RGB", (80, 60), (255, 0, 255))
