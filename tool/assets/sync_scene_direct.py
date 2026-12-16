@@ -105,7 +105,7 @@ def _list_gdown_scene_files(session: Any, folder_id: str, scene_id: str, root: P
     )
     remote: list[tuple[str, PurePosixPath]] = []
     for item in listed or []:
-        relative = PurePosixPath(item.path.replace("\\\\", "/"))
+        relative = PurePosixPath(item.path.replace("\\", "/"))
         if relative.is_absolute() or any(part in {"", ".", ".."} for part in relative.parts):
             raise ValueError(f"Unsafe path returned by Google Drive inventory: {item.path!r}")
         remote.append((f"gdown:{item.id}", PurePosixPath(scene_id) / relative))
