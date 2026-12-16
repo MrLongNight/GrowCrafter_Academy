@@ -488,8 +488,28 @@ jobs:
                   rows=log.read_text(encoding="utf-8",errors="replace").splitlines()
                   details=[x.strip() for x in rows if any(k in x for k in ("FAIL:","ERROR:","AssertionError:","ImportError:","SyntaxError:"))]
                   out += [f"- {x}" for x in details[-3:]]
+              if name=="Drive-Download":
+                  drive_log=Path("build/drive_download.log")
+                  if drive_log.is_file():
+                      rows=drive_log.read_text(encoding="utf-8",errors="replace").splitlines()
+                      cause=next((row.split("gdown: RuntimeError: ",1)[-1].strip()
+                                  for row in reversed(rows) if "required document pair:" in row),None)
+                      if cause:
+                          if "found manifests=[], summaries=[]" in cause:
+                              out.append("**Ursache:** Im Szenenordner fehlen das Szenenmanifest und die Summary/Guide-Datei.")
+                              import re
+                              match=re.search(r"downloaded files=(\\[.*?\\])",cause)
+                              if match:
+                                  try:
+                                      names=eval(match.group(1),{"__builtins__":{}},{})
+                                      relevant=[x for x in names if str(x).lower().endswith((".json",".md"))]
+                                      if relevant: out.append("**Vorhanden:** "+", ".join(relevant))
+                                  except Exception:
+                                      pass
+                          else:
+                              out.append("**Ursache:** "+cause[:320])
               diagnosis=Path("build/step_failure_diagnosis.md")
-              if diagnosis.is_file():
+              if name!="Drive-Download" and diagnosis.is_file():
                   rows=diagnosis.read_text(encoding="utf-8",errors="replace").splitlines()
                   for row in rows:
                       if row.startswith(("Fehlgeschlagener Befehl:","Exitcode:")): out.append(f"- {row}")

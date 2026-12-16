@@ -617,10 +617,16 @@ def _gdown(folder_id: str, dest: Path, scene_id: str | None = None) -> int:
     )
     if len(manifest_candidates) != 1 or len(summary_candidates) != 1:
         detail = f": {download_error}" if download_error is not None else ""
+        downloaded_files = sorted(
+            path.relative_to(selected_dir).as_posix()
+            for path in selected_dir.rglob("*")
+            if path.is_file()
+        )
         raise RuntimeError(
             f"Drive scene {scene_id} required document pair: expected exactly one manifest and one summary/guide; "
             f"found manifests={[p.name for p in manifest_candidates]}, "
-            f"summaries={[p.name for p in summary_candidates]}{detail}"
+            f"summaries={[p.name for p in summary_candidates]}; "
+            f"downloaded files={downloaded_files}{detail}"
         )
     manifest_source = manifest_candidates[0]
     try:

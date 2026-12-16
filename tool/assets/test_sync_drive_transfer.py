@@ -213,6 +213,41 @@ class DriveImportTests(unittest.TestCase):
                     _gdown("public-folder-id", root, scene_id)
 
 
+    def test_scene_scoped_gdown_reports_mapping_files_when_scene_documents_are_absent(self):
+        scene_id = "S04_schlafzimmer_growzelt"
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            response = SimpleNamespace(
+                text='<a href="/drive/folders/selected-folder-id-123456789012345">S04_schlafzimmer_growzelt</a>',
+                raise_for_status=Mock(),
+            )
+            session = SimpleNamespace(get=Mock(return_value=response))
+
+            def folder_download(**kwargs):
+                target = Path(kwargs["output"])
+                target.mkdir(parents=True, exist_ok=True)
+                (target / "1797208881278.jpg").write_bytes(b"image")
+                (target / "S04_schlafzimmer_growzelt_mapping_report.md").write_text(
+                    "# Mapping report", encoding="utf-8"
+                )
+                (target / "S04_schlafzimmer_growzelt_transfer_mapping.json").write_text(
+                    '{"items": []}', encoding="utf-8"
+                )
+                return ["image", "mapping report", "transfer mapping"]
+
+            fake_gdown = SimpleNamespace(download_folder=Mock(side_effect=folder_download))
+            with (
+                patch.dict("sys.modules", {"gdown": fake_gdown}),
+                patch("requests.Session", return_value=session),
+            ):
+                with self.assertRaisesRegex(RuntimeError, "found manifests=\\[\\], summaries=\\[\\]") as caught:
+                    _gdown("public-folder-id", root, scene_id)
+
+            message = str(caught.exception)
+            self.assertIn("S04_schlafzimmer_growzelt_mapping_report.md", message)
+            self.assertIn("S04_schlafzimmer_growzelt_transfer_mapping.json", message)
+            self.assertIn("1797208881278.jpg", message)
+
     def test_validate_scene_document_pair_accepts_utf8_bom_manifest(self):
         from sync_drive_transfer import validate_scene_document_pair
         with tempfile.TemporaryDirectory() as temp:
