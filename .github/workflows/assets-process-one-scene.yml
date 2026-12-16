@@ -370,6 +370,127 @@ jobs:
                 echo ""
               fi
             } >> "$GITHUB_STEP_SUMMARY"
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          summary = Path(__import__("os").environ["GITHUB_STEP_SUMMARY"])
+          def read_json(path):
+              file = Path(path)
+              if not file.is_file():
+                  return None
+              try:
+                  value = json.loads(file.read_text(encoding="utf-8-sig"))
+                  return value if isinstance(value, dict) else None
+              except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+                  return {"_read_error": f"{type(exc).__name__}: {exc}"}
+
+          def bullet_lines(lines, empty="Keine Einträge."):
+              return "\n".join(f"- {line}" for line in lines) if lines else f"- {empty}"
+
+          imports = read_json("build/import_report.json") or {}
+          sync = read_json("build/asset-qa/scene_sync_report.json") or {}
+          selection = read_json("build/scene_selection.json") or {}
+          plan = read_json("build/plan.json") or {}
+          process = read_json("build/asset-qa/process_result.json") or {}
+          output = ["", "## Importierte Dokumente und Assets", ""]
+          if imports.get("_read_error"):
+              output.append(f"Importbericht konnte nicht gelesen werden: {imports['_read_error']}")
+          imported_scenes = imports.get("scenes", [])
+          if isinstance(imported_scenes, list) and imported_scenes:
+              output.append("### Importierte Dateien")
+              for item in imported_scenes:
+                  if not isinstance(item, dict):
+                      continue
+                  scene = item.get("scene", "unbekannte Szene")
+                  output.append(
+                      f"- **{scene}**: Manifest `{item.get('manifest', 'n/a')}`; "
+                      f"Zusammenfassung/Guide `{item.get('guide', 'n/a')}`; "
+                      f"Batch `{item.get('batch', 'n/a')}`; "
+                      f"{item.get('assets', 0)} importierte Asset-Einträge; "
+                      f"{item.get('total_index_assets', 0)} Einträge im Gesamtindex."
+                  )
+                  output.append(
+                      f"  - Erzeugt/aktualisiert: `game_assets/scenes/{scene}/ASSET_MANIFEST.json`, "
+                      f"`INTEGRATION_GUIDE.md`, `ASSET_IMPORT_INDEX.json` "
+                      f"und Batch-Archiv `_batches/{item.get('batch', 'n/a')}/`."
+                  )
+          else:
+              output.append("Keine Dokumente erfolgreich importiert (Import-Schritt ggf. nicht erreicht oder fehlgeschlagen).")
+          output.append("")
+          output.append("### Drive-Download und Datei-Zuordnung")
+          output.append("")
+          if sync:
+              output.append(f"- Szene: **{sync.get('scene_id', 'unbekannt')}**")
+              output.append(f"- Heruntergeladene Dateien insgesamt: **{sync.get('downloaded', 'n/a')}**")
+              output.append(f"- Manifest-Einträge: **{sync.get('manifest_asset_count', 'n/a')}**")
+              transfers = sync.get("transfers", [])
+              output.append(f"- Erfolgreich zugeordnete/importierte Bilddateien: **{len(transfers) if isinstance(transfers, list) else 0}**")
+              output.append("")
+              output.append("#### Importierte Dateien")
+              mapped_lines = []
+              for item in transfers if isinstance(transfers, list) else []:
+                  if isinstance(item, dict):
+                      mapped_lines.append(
+                          f"`{item.get('source', '?')}` → `{item.get('target', '?')}` "
+                          f"({item.get('status', 'status unbekannt')})"
+                      )
+              output.append(bullet_lines(mapped_lines, "Keine Bilddateien zugeordnet/importiert."))
+              unmapped = sync.get("unmapped_sources", [])
+              output.append("")
+              output.append("#### Nicht zugeordnete Drive-Dateien")
+              output.append(bullet_lines([f"`{name}`" for name in unmapped if isinstance(name, str)] if isinstance(unmapped, list) else []))
+              outside = sync.get("out_of_scene_sources", [])
+              output.append("")
+              output.append("#### Dateien außerhalb der ausgewählten Szene")
+              output.append(bullet_lines([f"`{name}`" for name in outside if isinstance(name, str)] if isinstance(outside, list) else []))
+              sync_errors = sync.get("errors", [])
+              output.append("")
+              output.append("#### Transferfehler")
+              output.append(bullet_lines([str(error) for error in sync_errors] if isinstance(sync_errors, list) else []))
+          else:
+              output.append("Kein scene_sync_report.json vorhanden: Der Download-/Transfer-Schritt wurde nicht abgeschlossen oder nicht erreicht.")
+          output.append("")
+          output.append("### Manifest-Auflösung und Verarbeitungsplan")
+          output.append("")
+          if selection:
+              sources = selection.get("sources", [])
+              available = sum(1 for source in sources if isinstance(source, dict) and source.get("available_locally"))
+              output.append(f"- Manifest-Quellen: **{len(sources) if isinstance(sources, list) else 0}**")
+              output.append(f"- Lokal verfügbare Quellen: **{available}**")
+              output.append(f"- Fehlende Quellen: **{max(0, len(sources) - available) if isinstance(sources, list) else 0}**")
+              for source in sources if isinstance(sources, list) else []:
+                  if isinstance(source, dict):
+                      output.append(f"  - {'OK' if source.get('available_locally') else 'FEHLT'}: `{source.get('declared', '?')}`")
+          else:
+              output.append("Keine scene_selection.json vorhanden; Manifest-Auflösung wurde nicht erreicht.")
+          if plan:
+              output.append(f"- Plan-Zähler: `{json.dumps(plan.get('counts', {}), ensure_ascii=False)}`")
+              for error in plan.get("errors", []) if isinstance(plan.get("errors", []), list) else []:
+                  output.append(f"- Planfehler: {error}")
+          output.append("")
+          output.append("### Import-, Mapping-, QA- und Verarbeitungswarnungen")
+          output.append("")
+          for key, label in (
+              ("errors", "Importfehler"), ("warnings", "Importwarnungen"),
+              ("conflicts", "Integrationskonflikte"),
+              ("unused_manifest_entries", "Nicht verwendete Manifest-Einträge"),
+              ("orphan_sources", "Nicht zugeordnete Quellen"),
+              ("unresolved_replacements", "Nicht auflösbare Replacement-Referenzen"),
+          ):
+              values = imports.get(key, [])
+              if isinstance(values, list) and values:
+                  output.append(f"**{label}:**")
+                  output.extend(f"- {value}" for value in values)
+          for key, label in (("failed_sources", "Fehlgeschlagene Bildquellen"), ("fail_frames", "QA-Fail-Frames"), ("unwaived_fail_frames", "Nicht freigegebene QA-Fail-Frames")):
+              values = process.get(key, [])
+              if isinstance(values, list) and values:
+                  output.append(f"**{label}:**")
+                  output.extend(f"- {value}" for value in values)
+          if len(output) <= 3:
+              output.append("Keine zusätzlichen Import-/Mapping-/QA-Fehlerdaten vorhanden.")
+          summary.open("a", encoding="utf-8").write("\n".join(output) + "\n")
+          PY
             {
               echo "### Fehlerursache: Veröffentlichung auf main"
               echo ""
