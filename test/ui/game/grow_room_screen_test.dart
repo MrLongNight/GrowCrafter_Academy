@@ -225,6 +225,7 @@ void main() {
       utcOffsetFor: (_) => Duration.zero,
       nowUtc: DateTime.utc(2026, 12, 15, 10),
     );
+    await openTentZone(tester, 'floorPots');
 
     expect(find.text('Während deiner Arbeitsschicht gesperrt'), findsOneWidget);
     final waterButton = find.byKey(const Key('grow-water-plant-1'));
@@ -480,6 +481,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
     expect(cues, contains(AudioCue.waterPour));
 
+    await tester.ensureVisible(find.text('Schließen'));
     await tester.tap(find.text('Schließen'));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('tent-zone-lamp')));
