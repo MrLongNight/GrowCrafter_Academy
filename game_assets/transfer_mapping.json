@@ -13,123 +13,6 @@
       "visual_review": "confirmed"
     },
     {
-      "source_filename": "1797155286220.jpg",
-      "repo_target_path": "game_assets/scenes/S06_stadtstrasse_01/l1_base/S06_stadtstrasse_01__full__raw_NEW.jpg",
-      "detected_content": "Frontaler Straßen-Hintergrund mit Häuserzeile bei Tageslicht.",
-      "mode": "full",
-      "size_class": "raw",
-      "layer": "l1_base",
-      "visual_review": "confirmed"
-    },
-    {
-      "source_filename": "1797155290423.jpg",
-      "repo_target_path": "game_assets/scenes/S06_stadtstrasse_01/l1_base/S06_stadtstrasse_01_abend__full__raw_NEW.jpg",
-      "detected_content": "Gleiche Häuserzeile bei warmem Abend-/Sonnenuntergangslicht.",
-      "mode": "full",
-      "size_class": "raw",
-      "layer": "l1_base",
-      "visual_review": "confirmed"
-    },
-    {
-      "source_filename": "1797155294364.jpg",
-      "repo_target_path": "game_assets/scenes/S06_stadtstrasse_01/l1_base/S06_stadtstrasse_01_nacht__full__raw_NEW.jpg",
-      "detected_content": "Gleiche Häuserzeile bei Nacht mit Mond und beleuchteten Fenstern.",
-      "mode": "full",
-      "size_class": "raw",
-      "layer": "l1_base",
-      "visual_review": "confirmed"
-    },
-    {
-      "source_filename": "1797155298329.jpg",
-      "repo_target_path": "game_assets/scenes/S06_stadtstrasse_01/l1_base/S06_stadtstrasse_01_regen__full__raw_NEW.jpg",
-      "detected_content": "Gleiche Häuserzeile bei Regen mit nasser Straße und grauem Himmel.",
-      "mode": "full",
-      "size_class": "raw",
-      "layer": "l1_base",
-      "visual_review": "confirmed"
-    },
-    {
-      "source_filename": "1797155301678.jpg",
-      "repo_target_path": "game_assets/scenes/_shared/l2_dynamic/car_green__loop2x2__m_NEW.jpg",
-      "detected_content": "Vier Frames eines fahrenden grünen Kompaktwagens mit wechselnder Rad-/Fahrposition.",
-      "mode": "loop2x2",
-      "size_class": "m",
-      "layer": "l2_dynamic",
-      "visual_review": "confirmed"
-    },
-    {
-      "source_filename": "1797155305411.jpg",
-      "repo_target_path": "game_assets/scenes/_shared/l2_dynamic/delivery_van__loop2x2__m_NEW.jpg",
-      "detected_content": "Vier Frames eines weißen Lieferwagens mit Pflanzensymbol an der Seitenwand.",
-      "mode": "loop2x2",
-      "size_class": "m",
-      "layer": "l2_dynamic",
-      "visual_review": "confirmed"
-    },
-    {
-      "source_filename": "1797155308680.jpg",
-      "repo_target_path": "game_assets/scenes/_shared/l2_dynamic/bicycle_courier__loop2x2__l_NEW.jpg",
-      "detected_content": "Vier Frames eines Fahrradkuriers mit Pflanzen-Lieferbox.",
-      "mode": "loop2x2",
-      "size_class": "l",
-      "layer": "l2_dynamic",
-      "visual_review": "confirmed"
-    },
-    {
-      "source_filename": "1797155312938.jpg",
-      "repo_target_path": "game_assets/scenes/_shared/l2_dynamic/scooter_rider__loop2x2__l_NEW.jpg",
-      "detected_content": "Vier Frames einer Person auf einem E-Scooter.",
-      "mode": "loop2x2",
-      "size_class": "l",
-      "layer": "l2_dynamic",
-      "visual_review": "confirmed"
-    },
-    {
-      "source_filename": "1797155316554.jpg",
-      "repo_target_path": "game_assets/scenes/_shared/l2_dynamic/pedestrian_shopping_bag__loop3x2__l_NEW.jpg",
-      "detected_content": "Sechs Geh-Frames eines Mannes mit Einkaufstasche und Getränkebecher.",
-      "mode": "loop3x2",
-      "size_class": "l",
-      "layer": "l2_dynamic",
-      "visual_review": "confirmed"
-    },
-    {
-      "source_filename": "1797155321152.jpg",
-      "repo_target_path": "game_assets/scenes/_shared/l2_dynamic/dog_walker__loop3x2__l_NEW.jpg",
-      "detected_content": "Sechs Geh-Frames einer Frau mit Stofftasche und Hund an der Leine.",
-      "mode": "loop3x2",
-      "size_class": "l",
-      "layer": "l2_dynamic",
-      "visual_review": "confirmed"
-    },
-    {
-      "source_filename": "1797155324582.jpg",
-      "repo_target_path": "game_assets/scenes/_shared/l2_dynamic/skateboarder__loop3x2__l_NEW.jpg",
-      "detected_content": "Sechs Bewegungsframes eines Skateboardfahrers.",
-      "mode": "loop3x2",
-      "size_class": "l",
-      "layer": "l2_dynamic",
-      "visual_review": "confirmed"
-    },
-    {
-      "source_filename": "1797155327289.jpg",
-      "repo_target_path": "game_assets/scenes/_shared/l2_dynamic/plant_cart_pedestrian__loop3x2__l_NEW.jpg",
-      "detected_content": "Sechs Geh-Frames eines Mannes, der einen Pflanzenwagen schiebt.",
-      "mode": "loop3x2",
-      "size_class": "l",
-      "layer": "l2_dynamic",
-      "visual_review": "confirmed"
-    },
-    {
-      "source_filename": "1797155330255.jpg",
-      "repo_target_path": "game_assets/sprites/equipment/grow_tent__grid2x1__xl_NEW.jpg",
-      "detected_content": "Zwei Growzelt-Zustände: geschlossen sowie geöffnet mit sichtbarem Innenraum.",
-      "mode": "grid2x1",
-      "size_class": "xl",
-      "layer": "sprites/equipment",
-      "visual_review": "confirmed"
-    },
-    {
       "source_filename": "1797155333075.jpg",
       "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_pose_variants__grid3x1__l_NEW.jpg",
       "detected_content": "Drei Ganzkörper-Posen des Growshop-Verkäufers: neutral, winkend und erklärend.",
@@ -162,24 +45,6 @@
       "detected_content": "Drei Kunden-Interaktionsposen im Laden mit unterschiedlichen Blickrichtungen und Kleidung.",
       "mode": "grid3x1",
       "size_class": "l",
-      "layer": "l2_dynamic",
-      "visual_review": "confirmed"
-    },
-    {
-      "source_filename": "1797155344347.jpg",
-      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/growshop_supply_props__grid3x2__m_NEW.jpg",
-      "detected_content": "Sechs Shop-Versorgungsprops: Substrat, Kartons, Kisten, Schirmständer und Rollenware.",
-      "mode": "grid3x2",
-      "size_class": "m",
-      "layer": "l2_dynamic",
-      "visual_review": "confirmed"
-    },
-    {
-      "source_filename": "1797155347969.jpg",
-      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/growshop_equipment_catalog__grid3x3__s_NEW.jpg",
-      "detected_content": "Neun Growshop-Equipment- und Produktgruppen in einem visuell erkennbaren 3×3-Raster, darunter Behälter, Messgeräte, Ventilatoren und Zubehör.",
-      "mode": "grid3x3",
-      "size_class": "s",
       "layer": "l2_dynamic",
       "visual_review": "confirmed"
     },
@@ -274,78 +139,6 @@
       "visual_review": "confirmed"
     },
     {
-      "source_filename": "1797155408207.jpg",
-      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/growshop_equipment_props__grid4x4__s_NEW.jpg",
-      "detected_content": "16 verschiedene Equipment-Props, unter anderem Controller, Behälter, Netze, Lampen und Pflegemittel.",
-      "mode": "grid4x4",
-      "size_class": "s",
-      "layer": "l2_dynamic",
-      "visual_review": "confirmed"
-    },
-    {
-      "source_filename": "1797155410378.jpg",
-      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/growshop_counter_props__grid4x3__s_NEW.jpg",
-      "detected_content": "12 Shop-Theken- und Kassenprops wie Kasse, Produktdisplay, Vorratsglas, Ventilator und Werkzeug.",
-      "mode": "grid4x3",
-      "size_class": "s",
-      "layer": "l2_dynamic",
-      "visual_review": "confirmed"
-    },
-    {
-      "source_filename": "1797155412412.jpg",
-      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/growshop_knowledge_posters__grid4x3__m_NEW.jpg",
-      "detected_content": "12 kleine illustrierte Growshop-Poster und Infokarten mit Pflanzen-, Klima- und Pflegehinweisen.",
-      "mode": "grid4x3",
-      "size_class": "m",
-      "layer": "l2_dynamic",
-      "visual_review": "confirmed"
-    },
-    {
-      "source_filename": "1797155418766.jpg",
-      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/shop_cat_sleep_variants__grid4x4__s_NEW.jpg",
-      "detected_content": "16 Varianten einer schlafenden orangefarbenen Shop-Katze in zusammengerollter Pose.",
-      "mode": "grid4x4",
-      "size_class": "s",
-      "layer": "l2_dynamic",
-      "visual_review": "confirmed"
-    },
-    {
-      "source_filename": "1797155422390.jpg",
-      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/shop_cat_action_variants__grid4x4__s_NEW.jpg",
-      "detected_content": "16 Katzen-Posen und Zustände, darunter Sitzen, Liegen, Lecken und Aufstehen.",
-      "mode": "grid4x4",
-      "size_class": "s",
-      "layer": "l2_dynamic",
-      "visual_review": "confirmed"
-    },
-    {
-      "source_filename": "1797155424179.jpg",
-      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/shop_cat_poses__grid4x3__s_NEW.jpg",
-      "detected_content": "12 Katzen-Posen mit Sitzen, Pfotenheben, Gähnen, Miauen und Putzen.",
-      "mode": "grid4x3",
-      "size_class": "s",
-      "layer": "l2_dynamic",
-      "visual_review": "confirmed"
-    },
-    {
-      "source_filename": "1797155441485.jpg",
-      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/growshop_small_props__grid5x4__s_NEW.jpg",
-      "detected_content": "20 kleine Shop- und Pflegeprops, darunter Messgerät, Gießkanne, Sprüher, Schere, Töpfe und Werkzeuge.",
-      "mode": "grid5x4",
-      "size_class": "s",
-      "layer": "l2_dynamic",
-      "visual_review": "confirmed"
-    },
-    {
-      "source_filename": "1797155444839.jpg",
-      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/growshop_drinks__grid5x4__xs_NEW.jpg",
-      "detected_content": "20 Getränkebecher-Varianten in fünf Spalten und vier Getränkereihen.",
-      "mode": "grid5x4",
-      "size_class": "xs",
-      "layer": "l2_dynamic",
-      "visual_review": "confirmed"
-    },
-    {
       "source_filename": "1797155516294.jpg",
       "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/growshop_equipment_action_loops__loop4x3__s_NEW.jpg",
       "detected_content": "Drei unabhängige 4-Frame-Equipment-Loops zeilenweise: Clip-Ventilator, Klima-Controller und Sprühgerät.",
@@ -370,15 +163,6 @@
       "mode": "loop4x3",
       "size_class": "xl",
       "layer": "l3_occlusion",
-      "visual_review": "confirmed"
-    },
-    {
-      "source_filename": "1797155534948.jpg",
-      "repo_target_path": "game_assets/scenes/S01_growshop/l4_fx_light/lights_ceiling_white__full__raw_NEW.jpg",
-      "detected_content": "Drei warme weiße Deckenlichtkegel auf schwarzem Hintergrund für Screen-Blend.",
-      "mode": "full",
-      "size_class": "raw",
-      "layer": "l4_fx_light",
       "visual_review": "confirmed"
     },
     {

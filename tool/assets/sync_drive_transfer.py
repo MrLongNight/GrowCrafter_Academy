@@ -110,7 +110,8 @@ def _scene_scoped_mapping(data: dict[str, Any], scene_id: str | None) -> dict[st
 
 def merge_transfer_mapping_data(repository_data: dict[str, Any] | None,
                                 drive_data: dict[str, Any],
-                                source_dir: str | Path | None = None) -> dict[str, Any]:
+                                source_dir: str | Path | None = None,
+                                scene_id: str | None = None) -> dict[str, Any]:
     """Merge a Drive sidecar without allowing it to rewrite repository-owned entries."""
     if repository_data is not None and not isinstance(repository_data, dict):
         raise ValueError("repository mapping root must be a JSON object")
@@ -119,9 +120,14 @@ def merge_transfer_mapping_data(repository_data: dict[str, Any] | None,
     repo = dict(repository_data) if repository_data is not None else {}
     repo_items = _mapping_entries(repo, "Repository transfer_mapping.json", strict=True)
     drive_items = _mapping_entries(drive_data, "Drive transfer_mapping.json", strict=True)
+    scene_prefix = f"game_assets/scenes/{scene_id}/" if scene_id is not None else None
     merged: list[dict[str, Any]] = []
     positions: dict[str, int] = {}
     for item in repo_items:
+        target_norm = item["repo_target_path"].replace("\\", "/")
+        if scene_prefix is not None and not target_norm.startswith(scene_prefix):
+            merged.append(dict(item))
+            continue
         key = _source_key(item["source_filename"])
         if key in positions:
             previous = merged[positions[key]]
@@ -186,7 +192,7 @@ def _merge_repository_mapping(repository_path: Path, drive_path: Path,
     except (OSError, UnicodeError, json.JSONDecodeError) as exc:
         raise ValueError(f"Cannot load transfer mapping: {exc}") from exc
     drive_data = _scene_scoped_mapping(drive_data, scene_id)
-    merged = merge_transfer_mapping_data(repository_data, drive_data, source_dir)
+    merged = merge_transfer_mapping_data(repository_data, drive_data, source_dir, scene_id=scene_id)
     if merged == repository_data:
         return False
     repository_path.parent.mkdir(parents=True, exist_ok=True)
@@ -216,7 +222,8 @@ def _manifest(download_dir: Path, repository_mapping: Path | None = None,
             repository_data = json.loads(repository_mapping.read_text(encoding="utf-8"))
         except (OSError, UnicodeError, json.JSONDecodeError) as exc:
             raise ValueError(f"Cannot read repository mapping {repository_mapping}: {exc}") from exc
-        for item in _mapping_entries(repository_data, "Repository transfer_mapping.json", strict=True):
+        scoped_repository_data = _scene_scoped_mapping(repository_data, scene_id)
+        for item in _mapping_entries(scoped_repository_data, "Repository transfer_mapping.json", strict=True):
             key = _source_key(item["source_filename"])
             target = item["repo_target_path"]
             previous = repository_targets.get(key)

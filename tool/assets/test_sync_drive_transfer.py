@@ -602,3 +602,79 @@ class StrictSceneIdContractTests(unittest.TestCase):
             )
             self.assertEqual(validate_scene_document_pair(manifest, guide, "S03_wohnzimmer"), 1)
 
+    def test_scene_scoped_manifest_and_merge_ignore_unrelated_scene_mapping_conflicts(self):
+        import json, tempfile
+        from pathlib import Path
+        from sync_drive_transfer import _manifest, merge_transfer_mapping_data
+
+        repo_data = {
+            "items": [
+                {
+                    "source_filename": "1797155286220.jpg",
+                    "repo_target_path": "game_assets/scenes/S06_stadtstrasse_01/l1_base/old__full__raw_NEW.jpg",
+                },
+                {
+                    "source_filename": "1797155286220.jpg",
+                    "repo_target_path": "game_assets/scenes/S01_growshop/l0_behind/sky_street_day__full__raw_NEW.jpg",
+                },
+                {
+                    "source_filename": "001.jpg",
+                    "repo_target_path": "game_assets/scenes/S02_seedshop/l1_base/cleanplate__full__raw_NEW.jpg",
+                },
+            ]
+        }
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            work = base / "work"
+            work.mkdir()
+            repo_mapping = base / "transfer_mapping.json"
+            repo_mapping.write_text(json.dumps(repo_data), encoding="utf-8")
+
+            mapping, _ = _manifest(work, repo_mapping, scene_id="S02_seedshop")
+            self.assertEqual(
+                mapping.get("001.jpg"),
+                "game_assets/scenes/S02_seedshop/l1_base/cleanplate__full__raw_NEW.jpg",
+            )
+            self.assertNotIn("1797155286220.jpg", mapping)
+
+            with self.assertRaisesRegex(ValueError, "conflicting targets"):
+                _manifest(work, repo_mapping, scene_id=None)
+
+            merged = merge_transfer_mapping_data(repo_data, {"items": []}, scene_id="S02_seedshop")
+            self.assertEqual(len(merged["items"]), 3)
+
+            conflicting_s02 = {
+                "items": [
+                    {
+                        "source_filename": "001.jpg",
+                        "repo_target_path": "game_assets/scenes/S02_seedshop/l1_base/a__full__raw_NEW.jpg",
+                    },
+                    {
+                        "source_filename": "001.jpg",
+                        "repo_target_path": "game_assets/scenes/S02_seedshop/l1_base/b__full__raw_NEW.jpg",
+                    },
+                ]
+            }
+            repo_mapping.write_text(json.dumps(conflicting_s02), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "conflicting targets"):
+                _manifest(work, repo_mapping, scene_id="S02_seedshop")
+
+    def test_repository_transfer_mapping_has_no_conflicting_source_filenames(self):
+        import json
+        from pathlib import Path
+        from sync_drive_transfer import _mapping_entries, _source_key
+
+        repo_mapping = Path(__file__).resolve().parents[2] / "game_assets" / "transfer_mapping.json"
+        data = json.loads(repo_mapping.read_text(encoding="utf-8"))
+        seen: dict[str, str] = {}
+        for item in _mapping_entries(data, "Repository transfer_mapping.json", strict=True):
+            key = _source_key(item["source_filename"])
+            target = item["repo_target_path"]
+            if key in seen:
+                self.assertEqual(
+                    seen[key], target,
+                    f"Conflicting repository mapping for {item['source_filename']}: {seen[key]} vs {target}",
+                )
+            seen[key] = target
+
+
