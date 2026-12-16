@@ -6,8 +6,17 @@ import 'package:material_ui/material_ui.dart';
 void main() {
   testWidgets('shows the official GrowCrafter Academy logo', (tester) async {
     await tester.pumpWidget(
-      MaterialApp(home: IntroScreen(onComplete: () {})),
+      MaterialApp(
+        locale: const Locale('de'),
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          ...GlobalMaterialLocalizations.delegates,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: IntroScreen(onComplete: () {}),
+      ),
     );
+    await tester.pumpAndSettle();
     expect(find.bySemanticsLabel('GrowCrafter Academy Logo'), findsOneWidget);
   });
 
