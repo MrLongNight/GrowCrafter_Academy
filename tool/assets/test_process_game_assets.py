@@ -430,6 +430,8 @@ class GameAssetPipelineTests(unittest.TestCase):
         self.assertIn("Vollständige Fehlerursachen", workflow)
         self.assertIn("build/logs/import_documents.log", workflow)
         self.assertIn("build/logs/resolve_documents.log", workflow)
+        self.assertIn("build/logs/install_dependencies.log", workflow)
+        self.assertIn("build/logs/resolve_scene_id.log", workflow)
         self.assertIn("Konkrete Fehlerursachen aller fehlgeschlagenen Schritte", workflow)
 
     def test_keyer_recovers_magenta_background_when_a_corner_is_covered(self):
