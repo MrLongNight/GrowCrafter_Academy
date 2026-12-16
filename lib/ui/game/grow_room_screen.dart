@@ -23,10 +23,10 @@ import 'package:growcrafter_academy/core/sim/diagnosis/diagnosis.dart';
 import 'package:growcrafter_academy/core/sim/genetics/strain_def.dart';
 import 'package:growcrafter_academy/core/sim/plant_state.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
-import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/game/tent_interior_stage.dart';
-import 'package:growcrafter_academy/ui/phone/growlink_phone_sheet.dart';
+import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/ui/comic/comic_speech_bubble.dart';
+import 'package:growcrafter_academy/ui/phone/growlink_phone_sheet.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Landscape grow-room scene with live plant status and validated player actions.
