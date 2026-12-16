@@ -76,12 +76,6 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
   final Map<String, double> _lampHeights = {};
   final Map<String, double> _fanSpeeds = {};
 
-  @override
-  void initState() {
-    super.initState();
-    // The zipper cue is played only after the player opens the tent.
-  }
-
   Future<void> _openGrowLink(GameState game) async {
     final raw = jsonDecode(
       await rootBundle.loadString('assets/data/smart_monitor_capabilities.json'),
