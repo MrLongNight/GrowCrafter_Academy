@@ -361,7 +361,7 @@ Der Workflow führt vor dem Zuschnitt `python -m unittest discover -s tool/asset
 
 ## 10. Audio und Fonts (kurz)
 
-- SFX/Musik nur aus Quellen mit kommerziell erlaubter Lizenz (bevorzugt CC0), jede Quelle und Lizenz in `docs/licenses.md`.
+- SFX/Musik nur aus Quellen mit kommerziell erlaubter Lizenz (bevorzugt CC0), jede Quelle und Lizenz in [`docs/legal/licenses.md`](../legal/licenses.md).
 - Importierte CC0-SFX-Kandidaten liegen in `assets/audio/sfx/`; Dateiliste, Zweck und technische Metadaten: `assets/audio/README.md`. Sie sind noch nicht final mix-freigegeben.
 - MVP-Audio-Scope (separat von Musik): Runtime-SFX für UI, Fortschritt, Geräte und Wasser; Samples unter `assets/audio/samples/`; kontinuierliche Szenen-/Hintergrund-Ambience unter `assets/audio/scene-audio/`. Lüfteraudio für `S05_schlafzimmer_growzelt` sowie Roomtone für `S03_wohnzimmer` und `S04_schlafzimmer` sind explizite offene Assets, nicht als „bewusst weggelassen“ zu behandeln. Bestand, Namensschema und Kandidatenstatus stehen in `assets/audio/README.md`.
 - Musikrichtung: Deep House / Dub Techno / Slow House, ruhig und smooth, bevorzugt 95–110 BPM, warmer Subbass, zurückhaltender Kick und Percussion, Dub-Chords mit Delay/Echo, analoge Pads, instrumental ohne Vocals oder harte Drops. Ziel: 3–5 Minuten, sauberer Loop.
