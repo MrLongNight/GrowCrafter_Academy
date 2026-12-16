@@ -446,14 +446,19 @@ class DriveImportTests(unittest.TestCase):
 
             def fake_download(folder_id, dest, scene_id=None):
                 dest.mkdir(parents=True, exist_ok=True)
-                manifest = {
-                    "items": [
-                        {"source_filename": "street.png", "repo_target_path": "game_assets/scenes/S06_stadtstrasse_02/l1_base/street__full__raw_NEW.png"},
-                        {"source_filename": "room.png", "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l1_base/room__full__raw_NEW.png"},
-                    ]
-                }
+                manifest = {"scene_id": "S06_stadtstrasse_02", "assets": [{
+                    "id": "street",
+                    "repo_path": "game_assets/scenes/S06_stadtstrasse_02/l1_base/street__full__raw_NEW.png",
+                }]}
+                mapping = {"items": [
+                    {"source_filename": "street.png", "repo_target_path": "game_assets/scenes/S06_stadtstrasse_02/l1_base/street__full__raw_NEW.png"},
+                    {"source_filename": "room.png", "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l1_base/room__full__raw_NEW.png"},
+                ]}
                 (dest / "S06_stadtstrasse_02_manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
-                (dest / "S06_stadtstrasse_02_summary.md").write_text("# Street", encoding="utf-8")
+                (dest / "S06_stadtstrasse_02_summary.md").write_text(
+                    "| Asset |\\n|---|\\n| street__full__raw_NEW.png |\\n", encoding="utf-8"
+                )
+                (dest / "transfer_mapping.json").write_text(json.dumps(mapping), encoding="utf-8")
                 (dest / "S03_wohnzimmer_manifest.json").write_text("{}", encoding="utf-8")
                 (dest / "street.png").write_bytes(b"street")
                 (dest / "room.png").write_bytes(b"room")
@@ -486,8 +491,13 @@ class DriveImportTests(unittest.TestCase):
             def fake_download(folder_id, dest, scene_id=None):
                 calls.append((folder_id, scene_id))
                 dest.mkdir(parents=True, exist_ok=True)
-                (dest / "S01_growshop_manifest.json").write_text("{}", encoding="utf-8")
-                (dest / "S01_growshop_summary.md").write_text("# Growshop", encoding="utf-8")
+                (dest / "S01_growshop_manifest.json").write_text(json.dumps({
+                    "scene_id": "S01_growshop",
+                    "assets": [{"id": "counter", "repo_path": "game_assets/scenes/S01_growshop/l1_base/counter__full__raw_NEW.png"}],
+                }), encoding="utf-8")
+                (dest / "S01_growshop_summary.md").write_text(
+                    "| Asset |\\n|---|\\n| counter__full__raw_NEW.png |\\n", encoding="utf-8"
+                )
                 return 2
 
             with patch("sync_drive_transfer._download", side_effect=fake_download):
@@ -558,8 +568,13 @@ class DriveHardeningTests(unittest.TestCase):
 
         def download(folder_id, dest, scene_id=None):
             dest.mkdir(parents=True, exist_ok=True)
-            (dest / f"{self.SCENE}_manifest.json").write_text('{"items": []}', encoding="utf-8")
-            (dest / f"{self.SCENE}_summary.md").write_text("# unchanged", encoding="utf-8")
+            (dest / f"{self.SCENE}_manifest.json").write_text(json.dumps({
+                "scene_id": self.SCENE,
+                "assets": [{"id": "street", "repo_path": f"game_assets/scenes/{self.SCENE}/l1_base/street__full__raw_NEW.png"}],
+            }), encoding="utf-8")
+            (dest / f"{self.SCENE}_summary.md").write_text(
+                "| Asset |\\n|---|\\n| street__full__raw_NEW.png |\\n", encoding="utf-8"
+            )
             return 2
 
         root = Path(self._temp.name) / "game_assets"
@@ -611,11 +626,17 @@ class DriveHardeningTests(unittest.TestCase):
 
         def download(folder_id, dest, scene_id=None):
             dest.mkdir(parents=True, exist_ok=True)
-            (dest / f"{self.SCENE}_manifest.json").write_text(json.dumps({"items": [{
+            (dest / f"{self.SCENE}_manifest.json").write_text(json.dumps({
+                "scene_id": self.SCENE,
+                "assets": [{"id": "street", "repo_path": f"game_assets/scenes/{self.SCENE}/l1_base/street__full__raw_NEW.png"}],
+            }), encoding="utf-8")
+            (dest / f"{self.SCENE}_summary.md").write_text(
+                "| Asset |\\n|---|\\n| street__full__raw_NEW.png |\\n", encoding="utf-8"
+            )
+            (dest / "transfer_mapping.json").write_text(json.dumps({"items": [{
                 "source_filename": "street.png",
                 "repo_target_path": f"game_assets/scenes/{self.SCENE}/l1_base/street__full__raw_NEW.png",
             }]}), encoding="utf-8")
-            (dest / f"{self.SCENE}_summary.md").write_text("# s", encoding="utf-8")
             # Another scene's manifest and mapping disagree with the repository mapping.
             (dest / "S03_wohnzimmer_manifest.json").write_text(json.dumps({"items": [{
                 "source_filename": "room.png",
@@ -642,11 +663,17 @@ class DriveHardeningTests(unittest.TestCase):
 
         def download(folder_id, dest, scene_id=None):
             dest.mkdir(parents=True, exist_ok=True)
-            (dest / f"{self.SCENE}_manifest.json").write_text(json.dumps({"items": [{
+            (dest / f"{self.SCENE}_manifest.json").write_text(json.dumps({
+                "scene_id": self.SCENE,
+                "assets": [{"id": "street", "repo_path": f"game_assets/scenes/{self.SCENE}/l1_base/street__full__raw_NEW.png"}],
+            }), encoding="utf-8")
+            (dest / f"{self.SCENE}_summary.md").write_text(
+                "| Asset |\\n|---|\\n| street__full__raw_NEW.png |\\n", encoding="utf-8"
+            )
+            (dest / "transfer_mapping.json").write_text(json.dumps({"items": [{
                 "source_filename": "street.png",
                 "repo_target_path": f"game_assets/scenes/{self.SCENE}/l1_base/street__full__raw_NEW.png",
             }]}), encoding="utf-8")
-            (dest / f"{self.SCENE}_summary.md").write_text("# s", encoding="utf-8")
             (dest / "street.png").write_bytes(b"street")
             (dest / "mystery.png").write_bytes(b"unknown")
             return 4
