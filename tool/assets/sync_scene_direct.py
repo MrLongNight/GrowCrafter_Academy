@@ -4,16 +4,106 @@ from __future__ import annotations
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+from html.parser import HTMLParser
 import json
 import os
-import re
 from pathlib import Path, PurePosixPath
+import re
 from typing import Any
 
 from scene_registry import validate_scene_id
 from sync_drive_transfer import _iter_drive_files, validate_scene_document_pair
 
 IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp"}
+TEXT_DOCUMENT_EXTENSIONS = {".json", ".md"}
+_PUBLIC_FOLDER_UA = (
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/98.0.4758.102 Safari/537.36"
+)
+
+
+class _EmbeddedDriveLinkParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self._href: str | None = None
+        self._text: list[str] = []
+        self.links: list[tuple[str, str]] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag == "a":
+            self._href = dict(attrs).get("href") or ""
+            self._text = []
+
+    def handle_data(self, data: str) -> None:
+        if self._href is not None:
+            self._text.append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "a" and self._href is not None:
+            self.links.append((self._href, "".join(self._text).strip()))
+            self._href = None
+
+
+def _parse_public_drive_folder(session: Any, folder_id: str) -> list[tuple[str, str, str]]:
+    """Return [(kind, id, name), ...] from Drive's public embeddedfolderview HTML."""
+    response = session.get(
+        "https://drive.google.com/embeddedfolderview",
+        params={"id": folder_id},
+        headers={"User-Agent": _PUBLIC_FOLDER_UA},
+        timeout=60,
+    )
+    response.raise_for_status()
+    parser = _EmbeddedDriveLinkParser()
+    parser.feed(response.text)
+    entries: list[tuple[str, str, str]] = []
+    for href, name in parser.links:
+        if not name:
+            continue
+        folder_match = re.match(
+            r"https://drive\.google\.com/drive/folders/([-\w]{10,})",
+            href,
+        )
+        if folder_match:
+            entries.append(("folder", folder_match.group(1), name))
+            continue
+        file_match = re.match(
+            r"https://drive\.google\.com/file/d/([-\w]{10,})/view",
+            href,
+        )
+        if file_match:
+            entries.append(("file", file_match.group(1), name))
+            continue
+        docs_match = re.match(
+            r"https://docs\.google\.com/(\w+)/d/([-\w]{10,})/",
+            href,
+        )
+        if docs_match:
+            doc_kind, doc_id = docs_match.groups()
+            entries.append((f"gdoc:{doc_kind}", doc_id, name))
+    return entries
+
+
+def _list_public_drive_folder_tree(
+    session: Any,
+    scene_folder_id: str,
+    scene_id: str,
+) -> list[tuple[str, PurePosixPath]]:
+    """Recursively list one public Drive scene folder via embeddedfolderview, preserving Google Docs."""
+    remote: list[tuple[str, PurePosixPath]] = []
+    pending: list[tuple[str, PurePosixPath]] = [(scene_folder_id, PurePosixPath(scene_id))]
+    while pending:
+        current_id, prefix = pending.pop()
+        for kind, entry_id, name in _parse_public_drive_folder(session, current_id):
+            if name in {"", ".", ".."} or "/" in name or "\\" in name:
+                raise ValueError(f"unsafe Drive name in folder {current_id}: {name!r}")
+            relative = prefix / name
+            if kind == "folder":
+                pending.append((entry_id, relative))
+            elif kind == "gdoc:document":
+                remote.append((f"gdoc:{entry_id}", relative))
+            else:
+                remote.append((f"gdown:{entry_id}", relative))
+    return remote
 
 
 def _credentials() -> tuple[str | None, str | None]:
@@ -41,6 +131,42 @@ def _download(session: Any, file_id: str, token: str | None, api_key: str | None
     return response.content
 
 
+def _export_google_doc_text(
+    session: Any,
+    file_id: str,
+    token: str | None = None,
+    api_key: str | None = None,
+) -> bytes:
+    """Export a native Google Docs file as plain UTF-8 text (BOM-stripped)."""
+    if token or api_key:
+        response = session.get(
+            f"https://www.googleapis.com/drive/v3/files/{file_id}/export",
+            params={"mimeType": "text/plain", **({"key": api_key} if api_key and not token else {})},
+            headers={"Authorization": f"Bearer {token}"} if token else {},
+            timeout=180,
+        )
+    else:
+        response = session.get(
+            f"https://docs.google.com/document/d/{file_id}/export",
+            params={"format": "txt"},
+            timeout=180,
+        )
+    response.raise_for_status()
+    content_type = str(response.headers.get("Content-Type", "")).casefold()
+    payload = response.content.removeprefix(b"\xef\xbb\xbf")
+    head = payload.lstrip()[:64].lower()
+    if (
+        not payload.strip()
+        or "text/html" in content_type
+        or head.startswith((b"<!doctype html", b"<html"))
+    ):
+        raise RuntimeError(
+            f"Google Docs plain-text export for {file_id} did not return text "
+            f"(content_type={content_type or 'unknown'})"
+        )
+    return payload
+
+
 def _source_name(asset: dict[str, Any]) -> str | None:
     for key in ("source_filename", "source_file", "file_name", "filename"):
         value = asset.get(key)
@@ -64,12 +190,23 @@ def _remove_stale_extension_siblings(destination: Path) -> None:
             sibling.unlink()
 
 
+def _write_atomic_bytes(destination: Path, payload: bytes) -> tuple[bytes, bool]:
+    _remove_stale_extension_siblings(destination)
+    if destination.is_file() and destination.read_bytes() == payload:
+        return payload, False
+    temporary = destination.with_name(destination.name + ".drive-download")
+    temporary.write_bytes(payload)
+    temporary.replace(destination)
+    return payload, True
+
+
 def _list_gdown_scene_files(session: Any, folder_id: str, scene_id: str, root: Path) -> list[tuple[str, PurePosixPath]]:
     """Resolve the selected scene folder, then recurse only inside that folder.
 
     A recursive listing of the whole Drive tree lets an inaccessible file in an
     unrelated scene abort this scene's run. Inspect the root one level deep,
-    then ask gdown to inventory only the selected scene folder.
+    then ask gdown to inventory only the selected scene folder — falling back
+    to embeddedfolderview recursion when gdown chokes on native Google Docs.
     """
     import gdown
     from bs4 import BeautifulSoup
@@ -95,14 +232,20 @@ def _list_gdown_scene_files(session: Any, folder_id: str, scene_id: str, root: P
             f"the configured root; found {len(matches)}"
         )
 
-    listed = gdown.download_folder(
-        id=matches[0],
-        output=str(root / scene_id),
-        quiet=False,
-        use_cookies=True,
-        retries=3,
-        skip_download=True,
-    )
+    try:
+        listed = gdown.download_folder(
+            id=matches[0],
+            output=str(root / scene_id),
+            quiet=False,
+            use_cookies=True,
+            retries=3,
+            skip_download=True,
+        )
+    except Exception as exc:
+        if type(exc).__name__ == "FileURLRetrievalError":
+            return _list_public_drive_folder_tree(session, matches[0], scene_id)
+        raise
+
     remote: list[tuple[str, PurePosixPath]] = []
     for item in listed or []:
         relative = PurePosixPath(item.path.replace("\\", "/"))
@@ -110,6 +253,7 @@ def _list_gdown_scene_files(session: Any, folder_id: str, scene_id: str, root: P
             raise ValueError(f"Unsafe path returned by Google Drive inventory: {item.path!r}")
         remote.append((f"gdown:{item.id}", PurePosixPath(scene_id) / relative))
     return remote
+
 
 def sync_scene(folder_id: str, root: Path, scene_id: str, *, download_images: bool = True) -> dict[str, Any]:
     import requests
@@ -121,7 +265,6 @@ def sync_scene(folder_id: str, root: Path, scene_id: str, *, download_images: bo
     session = requests.Session()
     use_gdown = not token and not api_key
     if use_gdown:
-        import gdown
         remote = _list_gdown_scene_files(session, folder_id, scene_id, root)
         if not remote:
             raise FileNotFoundError(f"Drive folder contains no files in scene folder {scene_id!r}")
@@ -130,31 +273,64 @@ def sync_scene(folder_id: str, root: Path, scene_id: str, *, download_images: bo
 
     def download_to_path(file_id: str, destination: Path, *, http_session: Any = None) -> tuple[bytes, bool]:
         destination.parent.mkdir(parents=True, exist_ok=True)
+        active_session = http_session or session
+        is_text_doc = destination.suffix.lower() in TEXT_DOCUMENT_EXTENSIONS
+        if file_id.startswith("gdoc:"):
+            raw_id = file_id.removeprefix("gdoc:")
+            if not is_text_doc:
+                raise RuntimeError(
+                    f"Google Doc {destination.name} ({raw_id}) cannot be downloaded as a binary image"
+                )
+            payload = _export_google_doc_text(active_session, raw_id)
+            print(
+                f"::notice::Exported Google Doc {destination.name} ({raw_id}) "
+                "as plain text via Docs export."
+            )
+            return _write_atomic_bytes(destination, payload)
         if not file_id.startswith("gdown:"):
-            payload = _download(http_session or session, file_id, token, api_key)
-            _remove_stale_extension_siblings(destination)
-            if destination.is_file() and destination.read_bytes() == payload:
-                return payload, False
-            temporary = destination.with_name(destination.name + ".drive-download")
-            temporary.write_bytes(payload)
-            temporary.replace(destination)
-            return payload, True
+            try:
+                payload = _download(active_session, file_id, token, api_key)
+            except Exception as exc:
+                status_code = getattr(getattr(exc, "response", None), "status_code", None)
+                if is_text_doc and status_code == 403:
+                    try:
+                        payload = _export_google_doc_text(active_session, file_id, token, api_key)
+                    except Exception:
+                        raise exc
+                    print(
+                        f"::notice::Exported Google Doc {destination.name} ({file_id}) "
+                        "as plain text via Drive export."
+                    )
+                else:
+                    raise
+            return _write_atomic_bytes(destination, payload)
         import gdown
+        raw_id = file_id.removeprefix("gdown:")
         temporary = destination.with_name(destination.name + ".gdown-download")
-        result = gdown.download(
-            url=f"https://drive.google.com/uc?id={file_id.removeprefix('gdown:')}",
-            output=str(temporary), quiet=False, use_cookies=True, retries=3,
-        )
-        if not result or not temporary.is_file() or temporary.stat().st_size == 0:
+        try:
+            result = gdown.download(
+                url=f"https://drive.google.com/uc?id={raw_id}",
+                output=str(temporary), quiet=False, use_cookies=True, retries=3,
+            )
+            if not result or not temporary.is_file() or temporary.stat().st_size == 0:
+                temporary.unlink(missing_ok=True)
+                raise RuntimeError(f"gdown failed to download {file_id} to {destination}")
+            payload = temporary.read_bytes()
             temporary.unlink(missing_ok=True)
-            raise RuntimeError(f"gdown failed to download {file_id} to {destination}")
-        payload = temporary.read_bytes()
-        _remove_stale_extension_siblings(destination)
-        if destination.is_file() and destination.read_bytes() == payload:
+        except Exception as exc:
             temporary.unlink(missing_ok=True)
-            return payload, False
-        temporary.replace(destination)
-        return payload, True
+            if is_text_doc:
+                try:
+                    payload = _export_google_doc_text(active_session, raw_id)
+                except Exception:
+                    raise exc
+                print(
+                    f"::notice::Exported Google Doc {destination.name} ({raw_id}) "
+                    "as plain text via Docs export fallback."
+                )
+            else:
+                raise
+        return _write_atomic_bytes(destination, payload)
 
     by_name: dict[str, list[tuple[str, PurePosixPath]]] = {}
     for file_id, relative in remote:
@@ -177,7 +353,7 @@ def sync_scene(folder_id: str, root: Path, scene_id: str, *, download_images: bo
     summary_bytes, _ = download_to_path(summaries[0][0], summary_path)
 
     try:
-        manifest = json.loads(manifest_bytes.decode("utf-8"))
+        manifest = json.loads(manifest_bytes.decode("utf-8-sig"))
     except (UnicodeError, json.JSONDecodeError) as exc:
         raise ValueError(f"Invalid scene manifest {manifest_name}: {exc}") from exc
     if not isinstance(manifest, dict) or manifest.get("scene_id") != scene_id:

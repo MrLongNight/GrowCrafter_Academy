@@ -429,13 +429,24 @@ def compile_scene_spec(
                 f"{asset_id}: invalid blend_mode {effective_blend!r}; expected normal, screen or plus."
             )
         if effective_blend in {"screen", "plus"}:
-            bg_lower = effective_background.strip().casefold() if isinstance(effective_background, str) else ""
-            if mode != "full" or not (
-                bg_lower in {"black", "opaque"} or bg_lower.startswith(("black_", "opaque_"))
-            ):
+            if mode != "full":
                 errors.append(
                     f"{asset_id}: screen/plus blend requires mode full and an explicit black_*/opaque_* background."
                 )
+            elif effective_background is None:
+                effective_background = "black_#000000"
+                warnings.append(
+                    f"{asset_id}: screen/plus blend in mode full omitted background; "
+                    "defaulted integration_resolved.background to 'black_#000000'."
+                )
+            else:
+                bg_lower = effective_background.strip().casefold() if isinstance(effective_background, str) else ""
+                if not (
+                    bg_lower in {"black", "opaque"} or bg_lower.startswith(("black_", "opaque_"))
+                ):
+                    errors.append(
+                        f"{asset_id}: screen/plus blend requires mode full and an explicit black_*/opaque_* background."
+                    )
 
         manifest_sequences = asset.get("sequences")
         md_sequences = directive.get("sequences") if directive else None
@@ -605,8 +616,8 @@ def compile_scene_spec(
         record["integration_resolved"] = {
             "layout": layout,
             "sequences": sequences,
-            "background": resolved_value("background"),
-            "blend_mode": resolved_value("blend_mode"),
+            "background": effective_background,
+            "blend_mode": effective_blend,
             "anchor_source": record["anchor_source"],
             "layer": resolved_value("layer"),
         }

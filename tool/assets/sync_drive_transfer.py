@@ -684,21 +684,29 @@ def validate_scene_document_pair(manifest_path: Path, summary_path: Path, scene_
     ids, paths = set(), set()
     for index, asset in enumerate(assets, 1):
         if not isinstance(asset, dict): raise ValueError(f"{scene_id} manifest asset {index} must be an object")
-        asset_id, target = asset.get("id"), asset.get("repo_path") or asset.get("repo_target_path")
-        if not isinstance(asset_id, str) or not asset_id or not isinstance(target, str):
+        raw_id = asset.get("id")
+        if raw_id is None and isinstance(asset.get("index"), int) and not isinstance(asset.get("index"), bool):
+            raw_id = str(asset["index"])
+        asset_id = raw_id.strip() if isinstance(raw_id, str) and raw_id.strip() else None
+        target = asset.get("repo_path") or asset.get("repo_target_path") or asset.get("target_path")
+        if not asset_id or not isinstance(target, str):
             raise ValueError(f"{scene_id} manifest asset {index} lacks id/repo_path")
         if asset_id in ids or target in paths: raise ValueError(f"{scene_id} manifest has duplicate id/target: {asset_id}")
         if not target.replace("\\", "/").startswith(f"game_assets/scenes/{scene_id}/"):
             raise ValueError(f"{scene_id} manifest target escapes its scene: {target}")
         ids.add(asset_id); paths.add(target)
-    try: guide = Path(summary_path).read_text(encoding="utf-8")
+    try: guide = Path(summary_path).read_text(encoding="utf-8-sig")
     except (OSError, UnicodeError) as exc: raise ValueError(f"Cannot read {scene_id} guide: {exc}") from exc
     guide_names = set()
     for line in guide.splitlines():
         if "|" not in line: continue
         for cell in line.split("|"):
             value = cell.strip().strip("`").strip()
-            if value.lower().endswith(("_new.png", "_new.jpg", "_new.jpeg", "_new.webp")): guide_names.add(Path(value).name)
+            if value.lower().endswith(("_new.png", "_new.jpg", "_new.jpeg", "_new.webp")):
+                name = Path(value.replace("\\", "/")).name
+                if "--" in name and name.lower().startswith(("scenes--", "sprites--", "audio--", "style_anchors--")):
+                    name = name.split("--")[-1]
+                guide_names.add(name)
     manifest_names = {Path(path).name for path in paths}
     missing, extra = sorted(manifest_names - guide_names), sorted(guide_names - manifest_names)
     if missing or extra:

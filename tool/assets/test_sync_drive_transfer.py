@@ -575,3 +575,30 @@ class StrictSceneIdContractTests(unittest.TestCase):
             guide.write_text("| Datei | Typ |\\n|---|---|\\n| `counter__full__raw_NEW.png` | Base |\\n", encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "missing or mismatched scene identifier"):
                 validate_scene_document_pair(manifest, guide, "S01_growshop")
+
+    def test_manifest_index_id_and_double_dash_guide_columns_validate_cleanly(self):
+        import json, tempfile
+        from pathlib import Path
+        from sync_drive_transfer import validate_scene_document_pair
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            manifest = root / "S03_wohnzimmer_manifest.json"
+            guide = root / "S03_wohnzimmer_summary.md"
+            manifest.write_text(
+                "\ufeff" + json.dumps({
+                    "scene_id": "S03_wohnzimmer",
+                    "assets": [{
+                        "index": 1,
+                        "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l1_base/cleanplate__full__raw_NEW.jpg",
+                    }],
+                }),
+                encoding="utf-8",
+            )
+            guide.write_text(
+                "| Drive | Target |\n|---|---|\n"
+                "| `scenes--S03_wohnzimmer--l1_base--cleanplate__full__raw_NEW.jpg` "
+                "| `game_assets/scenes/S03_wohnzimmer/l1_base/cleanplate__full__raw_NEW.jpg` |\n",
+                encoding="utf-8",
+            )
+            self.assertEqual(validate_scene_document_pair(manifest, guide, "S03_wohnzimmer"), 1)
+

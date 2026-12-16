@@ -517,6 +517,71 @@ class SceneDocumentImportTests(unittest.TestCase):
             self.assertIn("S01_growshop", archived)
             self.assertTrue(result["scenes"][0]["batch"].startswith("S01_growshop_"))
 
+    def test_infers_loop_layouts_from_grid_or_frames_when_rows_omitted(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            source = base / "transfer"
+            source.mkdir()
+            root = base / "game_assets"
+            manifest = {
+                "scene_id": "S02_seedshop",
+                "assets": [
+                    {
+                        "id": "11",
+                        "repo_target_path": "game_assets/scenes/S02_seedshop/l2_dynamic/cutting_clone__loop2x2__m_NEW.jpg",
+                        "layer": "l2_dynamic",
+                        "mode": "loop2x2",
+                        "grid_or_frames": "2x2 (1 sequence x 4 frames)",
+                        "blend_mode": "normal",
+                        "anchor": "center",
+                    },
+                    {
+                        "id": "13",
+                        "repo_target_path": "game_assets/scenes/S02_seedshop/l2_dynamic/clip_fan__loop3x2__s_NEW.jpg",
+                        "layer": "l2_dynamic",
+                        "mode": "loop3x2",
+                        "grid_or_frames": "3x2 (1 loop x 6 frames)",
+                        "blend_mode": "normal",
+                        "anchor": "bottom_center",
+                    },
+                    {
+                        "id": "14",
+                        "repo_target_path": "game_assets/scenes/S02_seedshop/l2_dynamic/micro_loops__loop4x3__s_NEW.jpg",
+                        "layer": "l2_dynamic",
+                        "mode": "loop4x3",
+                        "grid_or_frames": "4x3 (3 loops x 4 frames)",
+                        "blend_mode": "normal",
+                        "anchor": "bottom_center",
+                    },
+                    {
+                        "id": "16",
+                        "repo_target_path": "game_assets/scenes/S02_seedshop/l2_dynamic/cat_seq__loop4x2__s_NEW.jpg",
+                        "layer": "l2_dynamic",
+                        "mode": "loop4x2",
+                        "grid_or_frames": "4x2 (2 loops x 4 frames)",
+                        "blend_mode": "normal",
+                        "anchor": "bottom_center",
+                    },
+                ],
+            }
+            (source / "S02_seedshop_manifest.json").write_text(
+                json.dumps(manifest), encoding="utf-8"
+            )
+            (source / "S02_seedshop_summary.md").write_text(
+                "# S02_seedshop", encoding="utf-8"
+            )
+
+            import_scene_documents(source, root, scene_id="S02_seedshop")
+
+            index = json.loads(
+                (root / "scenes/S02_seedshop/ASSET_IMPORT_INDEX.json").read_text(encoding="utf-8")
+            )
+            layouts = {asset["id"]: asset["layout"] for asset in index["assets"]}
+            self.assertEqual(layouts["11"], "single_sequence")
+            self.assertEqual(layouts["13"], "single_sequence")
+            self.assertEqual(layouts["14"], "row_groups")
+            self.assertEqual(layouts["16"], "row_groups")
+
 
 if __name__ == "__main__":
     unittest.main()

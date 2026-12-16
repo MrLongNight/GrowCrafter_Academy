@@ -26,7 +26,7 @@ def _safe_batch(value: Any, fallback: str) -> str:
 
 
 def _infer_explicit_sequence_layouts(data: dict[str, Any]) -> list[tuple[str, str]]:
-    """Fill missing loop layouts only when the manifest's structured rows make them explicit."""
+    """Fill missing loop layouts only when the manifest's structured rows or grid_or_frames make them explicit."""
     inferred: list[tuple[str, str]] = []
     entries = data.get("assets")
     if not isinstance(entries, list):
@@ -35,28 +35,45 @@ def _infer_explicit_sequence_layouts(data: dict[str, Any]) -> list[tuple[str, st
         if not isinstance(asset, dict):
             continue
         mode = str(asset.get("mode") or "").casefold()
+        if not mode.startswith("loop"):
+            continue
         rows = asset.get("rows")
-        if not mode.startswith("loop") or not isinstance(rows, int) or rows <= 1:
+        if not isinstance(rows, int) or isinstance(rows, bool):
+            mode_match = re.fullmatch(r"loop(\d+)x(\d+)", mode)
+            rows = int(mode_match.group(2)) if mode_match else None
+        if not isinstance(rows, int) or rows <= 1:
             continue
         if asset.get("layout") is not None:
             continue
         if asset.get("sequence_layout") is not None:
             asset["layout"] = asset["sequence_layout"]
             continue
+        layout: str | None = None
         details = asset.get("cells_or_frames")
-        if not isinstance(details, dict):
-            continue
-        row_descriptions = details.get("rows")
-        frame_descriptions = details.get("frames")
-        if isinstance(row_descriptions, list) and len(row_descriptions) == rows:
-            layout = "row_groups"
-        elif isinstance(frame_descriptions, list) and (
-            len(frame_descriptions) == rows or len(frame_descriptions) == 1
-        ):
-            # A frames list describes one ordered animation sequence, including
-            # compact single-entry descriptions spanning multiple sheet rows.
-            layout = "single_sequence"
-        else:
+        if isinstance(details, dict):
+            row_descriptions = details.get("rows")
+            frame_descriptions = details.get("frames")
+            if isinstance(row_descriptions, list) and len(row_descriptions) == rows:
+                layout = "row_groups"
+            elif isinstance(frame_descriptions, list) and (
+                len(frame_descriptions) == rows or len(frame_descriptions) == 1
+            ):
+                # A frames list describes one ordered animation sequence, including
+                # compact single-entry descriptions spanning multiple sheet rows.
+                layout = "single_sequence"
+        if layout is None and isinstance(asset.get("grid_or_frames"), str):
+            grid_match = re.search(
+                r"\(\s*(\d+)\s+(?:loops?|sequences?)\b",
+                asset["grid_or_frames"],
+                re.IGNORECASE,
+            )
+            if grid_match:
+                sequence_count = int(grid_match.group(1))
+                if sequence_count == 1:
+                    layout = "single_sequence"
+                elif sequence_count == rows:
+                    layout = "row_groups"
+        if layout is None:
             continue
         asset["layout"] = layout
         inferred.append((str(asset.get("id") or index), layout))
@@ -252,7 +269,7 @@ def import_scene_documents(
     for manifest_path in manifests:
         try:
             raw_bytes = manifest_path.read_bytes()
-            data = json.loads(raw_bytes.decode("utf-8"))
+            data = json.loads(raw_bytes.decode("utf-8-sig"))
             if not isinstance(data, dict):
                 raise ValueError("Manifest root must be a JSON object")
             scene = _safe_scene(data.get("scene_id"))
@@ -262,7 +279,7 @@ def import_scene_documents(
             for asset_id, layout in inferred_layouts:
                 warnings.append(
                     f"{scene}: inferred layout={layout!r} for {asset_id} "
-                    "from the manifest's explicit cells_or_frames structure."
+                    "from the manifest's explicit cells_or_frames/grid_or_frames structure."
                 )
             data["scene_id"] = scene
             data.pop("scene", None)
@@ -294,7 +311,7 @@ def import_scene_documents(
                 )
             guide_path = candidates[0]
             guide_bytes = guide_path.read_bytes()
-            guide = guide_bytes.decode("utf-8")
+            guide = guide_bytes.decode("utf-8-sig")
             if not guide.strip():
                 raise ValueError(f"Scene {scene}: Markdown guide is empty")
 

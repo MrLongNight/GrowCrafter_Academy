@@ -284,6 +284,39 @@ class SceneSpecResolutionTests(unittest.TestCase):
         self.assertFalse(any("no layout" in error for error in result["errors"]))
         self.assertEqual(result["assets"][0]["layout"], "row_groups")
 
+    def test_full_screen_blend_omitted_background_defaults_to_black_overlay(self):
+        manifest = {
+            "scene": "S02_seedshop",
+            "assets": [{
+                "id": "17",
+                "repo_target_path": "game_assets/scenes/S02_seedshop/l4_fx_light/veg_led__full__raw_NEW.jpg",
+                "layer": "l4_fx_light",
+                "mode": "full",
+                "blend_mode": "screen",
+                "anchor": "top_left",
+            }],
+        }
+        result = compile_scene_spec(manifest, "# Guide")
+        self.assertFalse(result["errors"])
+        record = result["assets"][0]
+        self.assertNotIn("background", record)
+        self.assertEqual(record["integration_resolved"]["background"], "black_#000000")
+        self.assertTrue(any("black_#000000" in w for w in result["warnings"]))
+
+    def test_full_screen_blend_still_rejects_magenta_background(self):
+        manifest = {
+            "scene": "S02_seedshop",
+            "assets": [{
+                "id": "17",
+                "repo_target_path": "game_assets/scenes/S02_seedshop/l4_fx_light/veg_led__full__raw_NEW.jpg",
+                "mode": "full",
+                "blend_mode": "screen",
+                "background": "magenta_#FF00FE",
+            }],
+        }
+        result = compile_scene_spec(manifest, "# Guide")
+        self.assertTrue(any("screen/plus blend" in error.lower() for error in result["errors"]))
+
 
 if __name__ == "__main__":
     unittest.main()

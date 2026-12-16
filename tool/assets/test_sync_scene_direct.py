@@ -341,6 +341,159 @@ class DirectSceneSyncTests(unittest.TestCase):
             self.assertIn("does not establish a sharing-permission failure", payload["error"]["remediation"])
             self.assertIn("retry after a cooldown", payload["error"]["remediation"])
 
+    def test_public_drive_listing_exports_google_doc_manifest_and_ignores_sibling_scenes(self):
+        from types import SimpleNamespace
+        scene = "S02_seedshop"
+        manifest_name = f"{scene}_manifest.json"
+        summary_name = f"{scene}_summary.md"
+        target = f"game_assets/scenes/{scene}/l1_base/cleanplate__full__raw_NEW.jpg"
+        manifest = {
+            "scene_id": scene,
+            "assets": [{
+                "id": "01",
+                "source_filename": "001.jpg",
+                "repo_target_path": target,
+            }],
+        }
+        summary = f"# {scene}\n\n| Target |\n|---|\n| {Path(target).name} |\n".encode("utf-8")
+        root_html = (
+            '<a href="https://drive.google.com/drive/folders/OTHER_SCENE_FOLDER_ID_12345">S01_growshop</a>'
+            '<a href="https://drive.google.com/drive/folders/S02_SCENE_FOLDER_ID_1234567">S02_seedshop</a>'
+        )
+        scene_html = (
+            f'<a href="https://docs.google.com/document/d/DOC_MANIFEST_FILE_ID/edit">{manifest_name}</a>'
+            f'<a href="https://drive.google.com/file/d/SUMMARY_FILE_ID_123/view">{summary_name}</a>'
+            '<a href="https://drive.google.com/file/d/IMAGE_FILE_ID_12345/view">001.jpg</a>'
+        )
+        file_url_error = type("FileURLRetrievalError", (Exception,), {})
+
+        def fake_gdown_download_folder(**_kwargs):
+            raise file_url_error("Failed to retrieve file url for Google Doc")
+
+        def fake_gdown_download(url, output, **_kwargs):
+            if "SUMMARY_FILE_ID_123" in url:
+                Path(output).write_bytes(summary)
+                return output
+            if "IMAGE_FILE_ID_12345" in url:
+                Path(output).write_bytes(b"img-bytes")
+                return output
+            raise AssertionError(f"Unexpected gdown download url {url}")
+
+        class FakeResponse:
+            def __init__(self, *, text: str = "", content: bytes = b"", content_type: str = "text/plain; charset=utf-8"):
+                self.text = text
+                self.content = content
+                self.headers = {"Content-Type": content_type}
+            def raise_for_status(self):
+                return None
+
+        class FakeSession:
+            def get(self, url, params=None, **_kwargs):
+                if "embeddedfolderview" in url and params == {"id": "ROOT_FOLDER_ID"}:
+                    return FakeResponse(text=root_html, content_type="text/html")
+                if "embeddedfolderview" in url and params == {"id": "S02_SCENE_FOLDER_ID_1234567"}:
+                    return FakeResponse(text=scene_html, content_type="text/html")
+                if "docs.google.com/document/d/DOC_MANIFEST_FILE_ID/export" in url and params == {"format": "txt"}:
+                    return FakeResponse(content=b"\xef\xbb\xbf" + json.dumps(manifest).encode("utf-8"))
+                raise AssertionError(f"Unexpected request: {url} {params}")
+
+        fake_gdown = SimpleNamespace(
+            download_folder=fake_gdown_download_folder,
+            download=fake_gdown_download,
+        )
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp) / "game_assets"
+            with (
+                patch.object(sync_scene_direct, "_credentials", return_value=(None, None)),
+                patch.dict(sys.modules, {"gdown": fake_gdown}),
+                patch("requests.Session", return_value=FakeSession()),
+            ):
+                result = sync_scene_direct.sync_scene("ROOT_FOLDER_ID", root, scene)
+            self.assertEqual(result["downloaded_images"], 1)
+            written_manifest = (root / "scenes" / scene / manifest_name).read_bytes()
+            self.assertFalse(written_manifest.startswith(b"\xef\xbb\xbf"))
+            self.assertEqual(json.loads(written_manifest.decode("utf-8"))["scene_id"], scene)
+
+    def test_failed_google_docs_export_preserves_original_file_url_retrieval_error(self):
+        from types import SimpleNamespace
+        scene = "S02_seedshop"
+        manifest_name = f"{scene}_manifest.json"
+        summary_name = f"{scene}_summary.md"
+        remote = [
+            ("gdown:private-doc-id", PurePosixPath(scene) / manifest_name),
+            ("gdown:summary-id", PurePosixPath(scene) / summary_name),
+        ]
+        file_url_error = type("FileURLRetrievalError", (Exception,), {})
+
+        def fake_gdown_download(url, output, **_kwargs):
+            raise file_url_error("Drive file unavailable")
+
+        class FakeHtmlResponse:
+            content = b"<!DOCTYPE html><html><body>Sign in</body></html>"
+            headers = {"Content-Type": "text/html; charset=utf-8"}
+            def raise_for_status(self):
+                return None
+
+        class FakeSession:
+            def get(self, _url, **_kwargs):
+                return FakeHtmlResponse()
+
+        fake_gdown = SimpleNamespace(download=fake_gdown_download)
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp) / "game_assets"
+            with (
+                patch.object(sync_scene_direct, "_credentials", return_value=(None, None)),
+                patch.object(sync_scene_direct, "_list_gdown_scene_files", return_value=remote),
+                patch.dict(sys.modules, {"gdown": fake_gdown}),
+                patch("requests.Session", return_value=FakeSession()),
+            ):
+                with self.assertRaises(file_url_error):
+                    sync_scene_direct.sync_scene("folder", root, scene)
+
+    def test_drive_api_403_falls_back_to_google_docs_export_for_json_manifest(self):
+        scene = "S02_seedshop"
+        manifest_name = f"{scene}_manifest.json"
+        summary_name = f"{scene}_summary.md"
+        target = f"game_assets/scenes/{scene}/l1_base/cleanplate__full__raw_NEW.jpg"
+        manifest = {
+            "scene_id": scene,
+            "assets": [{
+                "id": "01",
+                "source_filename": "001.jpg",
+                "repo_target_path": target,
+            }],
+        }
+        summary = f"# {scene}\n\n| Target |\n|---|\n| {Path(target).name} |\n".encode("utf-8")
+        files = [
+            ("doc-manifest-id", PurePosixPath(scene) / manifest_name),
+            ("summary-id", PurePosixPath(scene) / summary_name),
+            ("image-id", PurePosixPath(scene) / "001.jpg"),
+        ]
+
+        class ForbiddenError(Exception):
+            response = type("Resp", (), {"status_code": 403})()
+
+        def fake_download(_s, file_id, _t, _k):
+            if file_id == "doc-manifest-id":
+                raise ForbiddenError("fileNotDownloadable")
+            return summary if file_id == "summary-id" else b"img"
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp) / "game_assets"
+            with (
+                patch.object(sync_scene_direct, "_credentials", return_value=("token", None)),
+                patch.object(sync_scene_direct, "_iter_drive_files", return_value=iter(files)),
+                patch.object(sync_scene_direct, "_download", side_effect=fake_download),
+                patch.object(
+                    sync_scene_direct,
+                    "_export_google_doc_text",
+                    return_value=json.dumps(manifest).encode("utf-8"),
+                ) as export_mock,
+            ):
+                result = sync_scene_direct.sync_scene("folder", root, scene)
+            self.assertEqual(result["downloaded_images"], 1)
+            export_mock.assert_called_once()
+
 
 if __name__ == "__main__":
     unittest.main()
