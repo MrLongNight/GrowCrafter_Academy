@@ -357,7 +357,34 @@ def main() -> int:
         output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         return 0
     except Exception as exc:
+        output = Path(args.report)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        error = {
+            "type": type(exc).__name__,
+            "message": str(exc),
+        }
+        if type(exc).__name__ == "FileURLRetrievalError":
+            error["remediation"] = (
+                "The anonymous Google Drive fallback cannot retrieve this file. "
+                "Share the file with 'Anyone with the link' or configure "
+                "GOOGLE_DRIVE_API_KEY / GOOGLE_SERVICE_ACCOUNT_JSON for authenticated Drive access."
+            )
+        failure_report = {
+            "schema_version": 1,
+            "status": "failed",
+            "scene_id": args.scene_id,
+            "folder_id": args.folder_id,
+            "download_images": not args.documents_only,
+            "error": error,
+        }
+        output.write_text(
+            json.dumps(failure_report, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
         print(f"::error::Direct scene sync failed: {type(exc).__name__}: {exc}")
+        if error.get("remediation"):
+            print(f"::notice::{error['remediation']}")
+        print(f"Direct scene sync diagnostic report: {output}")
         return 1
 
 

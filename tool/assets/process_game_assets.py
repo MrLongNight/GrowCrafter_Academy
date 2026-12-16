@@ -584,7 +584,7 @@ def _is_row_grouped_loop(folder,info,source=None,root=None):
             target=Path(str(item.get("repo_target_path",""))).name
             if target.startswith(marker):
                 print(
-                    f"::warning::Deprecated transfer_mapping.sequence_layout fallback used for {target}; "
+                    f"LEGACY COMPATIBILITY: deprecated transfer_mapping.sequence_layout fallback used for {target}; "
                     "move layout and sequences into the scene manifest."
                 )
                 return True
@@ -1431,7 +1431,7 @@ def main():
     a=p.parse_args()
     root=Path(a.root)
     if a.force and (a.plan or not a.only):
-        print("::error::Forced image processing requires explicit --only selectors and cannot be combined with --plan.")
+        print("Invalid CLI arguments: forced image processing requires explicit --only selectors and cannot be combined with --plan.")
         return 1
     if a.gate_result:
         try:

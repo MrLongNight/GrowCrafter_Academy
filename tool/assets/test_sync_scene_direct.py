@@ -1,5 +1,6 @@
 import json
 import tempfile
+import sys
 import unittest
 from pathlib import Path, PurePosixPath
 from unittest.mock import patch
@@ -258,6 +259,53 @@ class DirectSceneSyncTests(unittest.TestCase):
                 sync_scene_direct.sync_scene("folder", root, scene)
             self.assertFalse(stale.exists())
             self.assertEqual(stale.with_suffix(".jpg").read_bytes(), b"new-jpg")
+
+
+    def test_failed_sync_writes_a_machine_readable_diagnostic_report(self):
+        with tempfile.TemporaryDirectory() as temp:
+            report = Path(temp) / "build" / "scene_direct_sync_report.json"
+            argv = [
+                "sync_scene_direct.py",
+                "--folder-id", "folder-id",
+                "--root", str(Path(temp) / "game_assets"),
+                "--scene-id", "S02_seedshop",
+                "--report", str(report),
+            ]
+            with (
+                patch.object(sys, "argv", argv),
+                patch.object(
+                    sync_scene_direct,
+                    "sync_scene",
+                    side_effect=RuntimeError("FileURLRetrievalError: file is not publicly downloadable"),
+                ),
+            ):
+                self.assertEqual(sync_scene_direct.main(), 1)
+            payload = json.loads(report.read_text(encoding="utf-8"))
+            self.assertEqual(payload["status"], "failed")
+            self.assertEqual(payload["scene_id"], "S02_seedshop")
+            self.assertEqual(payload["error"]["type"], "RuntimeError")
+            self.assertIn("not publicly downloadable", payload["error"]["message"])
+
+    def test_gdown_file_url_error_report_includes_actionable_drive_access_remediation(self):
+        with tempfile.TemporaryDirectory() as temp:
+            report = Path(temp) / "scene_direct_sync_report.json"
+            argv = [
+                "sync_scene_direct.py",
+                "--folder-id", "folder-id",
+                "--root", str(Path(temp) / "game_assets"),
+                "--scene-id", "S02_seedshop",
+                "--report", str(report),
+            ]
+            error_type = type("FileURLRetrievalError", (Exception,), {})
+            error = error_type("Drive file unavailable")
+            with (
+                patch.object(sys, "argv", argv),
+                patch.object(sync_scene_direct, "sync_scene", side_effect=error),
+            ):
+                self.assertEqual(sync_scene_direct.main(), 1)
+            payload = json.loads(report.read_text(encoding="utf-8"))
+            self.assertIn("Anyone with the link", payload["error"]["remediation"])
+            self.assertIn("GOOGLE_SERVICE_ACCOUNT_JSON", payload["error"]["remediation"])
 
 
 if __name__ == "__main__":

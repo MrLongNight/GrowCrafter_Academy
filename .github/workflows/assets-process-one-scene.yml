@@ -80,6 +80,7 @@ jobs:
         working-directory: tool/assets
         run: python -m unittest -v test_scene_action test_sync_scene_direct test_two_pass_keyer test_plan_game_assets test_process_game_assets
       - name: Validate inventory and sync scene documents/images directly into game_assets
+        id: direct_sync
         env:
           GOOGLE_DRIVE_API_KEY: ${{ secrets.GOOGLE_DRIVE_API_KEY }}
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
@@ -295,7 +296,7 @@ jobs:
           done
           exit 1
       - name: Final One Scene processing gate
-        if: always() && !cancelled() && inputs.dry_run == false
+        if: always() && !cancelled() && inputs.dry_run == false && steps.direct_sync.outcome == 'success'
         run: |
           set -euo pipefail
           process_status="$(cat build/scene_process_exit_code 2>/dev/null || echo missing)"
