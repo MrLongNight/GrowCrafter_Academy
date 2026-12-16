@@ -1,12 +1,15 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:growcrafter_academy/core/automation/smart_monitor_capabilities.dart';
+import 'package:growcrafter_academy/core/automation/smart_monitor_evaluator.dart';
 import 'package:growcrafter_academy/app/reminder_service.dart';
 
-final class _Fake implements ReminderScheduler {
+final class _Fake implements ReminderScheduler, SmartAlertScheduler {
   _Fake(this.grant);
   final bool grant;
   int permissionAsks = 0;
   Duration? scheduled;
   int cancels = 0;
+  int smartAlerts = 0;
   @override
   Future<bool> requestPermission() async {
     permissionAsks++;
@@ -19,6 +22,9 @@ final class _Fake implements ReminderScheduler {
     required String title,
     required String body,
   }) async => scheduled = interval;
+
+  @override
+  Future<void> showSmartAlert(SmartAlertEvent event) async => smartAlerts++;
 
   @override
   Future<void> cancel() async => cancels++;
@@ -46,6 +52,26 @@ void main() {
     final ok = await ReminderController(f)
         .setEnabled(enabled: true, intervalHours: null, title: 't', body: 'b');
     expect((ok, f.scheduled, f.cancels), (false, null, 1));
+  });
+
+  test('hardware alerts require explicit notification opt-in', () async {
+    final fake = _Fake(true);
+    final controller = ReminderController(fake);
+    final event = SmartAlertEvent(
+      channel: SmartTelemetryChannel.tempHigh,
+      observedValue: 31,
+      occurredAtUtc: DateTime.utc(2026, 12, 16),
+      roomTemperatureCelsius: 22,
+      roomRelativeHumidityPercent: 50,
+    );
+    await controller.showSmartAlert(event);
+    expect(fake.smartAlerts, 0);
+    expect(await controller.enableSmartAlerts(), isTrue);
+    await controller.showSmartAlert(event);
+    expect(fake.smartAlerts, 1);
+    controller.disableSmartAlerts();
+    await controller.showSmartAlert(event);
+    expect(fake.smartAlerts, 1);
   });
 
   test('disable cancels without prompting; refresh never prompts', () async {
