@@ -65,7 +65,7 @@ class DirectSceneSyncTests(unittest.TestCase):
         summary_name = f"{scene}_summary.md"
         target = f"game_assets/scenes/{scene}/l2_static/street__full__raw_NEW.png"
         manifest = {"scene_id": scene, "assets": [{"id": "street", "repo_path": target}]}
-        summary = f"# Scene\\n\\n| Target |\\n|---|\\n| {Path(target).name} |\\n".encode()
+        summary = f"# Scene\n\n| Target |\n|---|\n| {Path(target).name} |\n".encode()
         files = [
             ("manifest-id", PurePosixPath(scene) / manifest_name),
             ("summary-id", PurePosixPath(scene) / summary_name),
@@ -84,7 +84,10 @@ class DirectSceneSyncTests(unittest.TestCase):
                 patch.object(sync_scene_direct, "_download", side_effect=lambda _s, file_id, _t, _k: payloads[file_id]),
             ):
                 sync_scene_direct.sync_scene("folder", root, scene)
-            self.assertEqual((root / "scenes" / scene / "l2_static/street.png").read_bytes(), b"street-image")
+            self.assertEqual(
+                (root / "scenes" / scene / "l2_static/street__full__raw_NEW.png").read_bytes(),
+                b"street-image",
+            )
 
     def test_repository_mapping_matches_source_by_stem_when_extension_differs(self):
         scene = "S01_growshop"
@@ -92,7 +95,7 @@ class DirectSceneSyncTests(unittest.TestCase):
         summary_name = f"{scene}_summary.md"
         target = f"game_assets/scenes/{scene}/l1_base/cleanplate__full__raw_NEW.png"
         manifest = {"scene_id": scene, "assets": [{"id": "cleanplate", "repo_path": target}]}
-        summary = f"# Scene\\n\\n| Target |\\n|---|\\n| {Path(target).name} |\\n".encode()
+        summary = f"# Scene\n\n| Target |\n|---|\n| {Path(target).name} |\n".encode()
         files = [
             ("manifest-id", PurePosixPath(scene) / manifest_name),
             ("summary-id", PurePosixPath(scene) / summary_name),
@@ -128,7 +131,7 @@ class DirectSceneSyncTests(unittest.TestCase):
             "drive_filename": "scenes--S01_growshop--l1_base--cleanplate__full__raw_NEW.jpg",
             "repo_path": target,
         }]}
-        summary = f"# Scene\\n\\n| Target |\\n|---|\\n| {Path(target).name} |\\n".encode()
+        summary = f"# Scene\n\n| Target |\n|---|\n| {Path(target).name} |\n".encode()
         files = [
             ("manifest-id", PurePosixPath(scene) / manifest_name),
             ("summary-id", PurePosixPath(scene) / summary_name),
@@ -166,10 +169,10 @@ class DirectSceneSyncTests(unittest.TestCase):
             ],
         }
         summary = (
-            "# S01_growshop\\n\\n"
-            "| Asset | Target |\\n|---|---|\\n"
-            f"| known | {Path(target_one).name} |\\n"
-            f"| missing | {Path(target_two).name} |\\n"
+            "# S01_growshop\n\n"
+            "| Asset | Target |\n|---|---|\n"
+            f"| known | {Path(target_one).name} |\n"
+            f"| missing | {Path(target_two).name} |\n"
         ).encode()
         files = [
             ("manifest-id", PurePosixPath(scene) / manifest_name),
@@ -191,8 +194,8 @@ class DirectSceneSyncTests(unittest.TestCase):
             with (
                 patch.object(sync_scene_direct, "_credentials", return_value=("token", None)),
                 patch.object(sync_scene_direct, "_iter_drive_files", return_value=iter(files)),
-                patch.object(sync_scene_direct, "_download", side_effect=lambda _s, file_id, _t, _k: payloads[file_id]),
-            ) as download:
+                patch.object(sync_scene_direct, "_download", side_effect=lambda _s, file_id, _t, _k: payloads[file_id]) as download,
+            ):
                 with self.assertRaisesRegex(ValueError, "missing.*002.png"):
                     sync_scene_direct.sync_scene("folder", root, scene)
             self.assertEqual(
@@ -222,8 +225,8 @@ class DirectSceneSyncTests(unittest.TestCase):
             with (
                 patch.object(sync_scene_direct, "_credentials", return_value=("token", None)),
                 patch.object(sync_scene_direct, "_iter_drive_files", return_value=iter(files)),
-                patch.object(sync_scene_direct, "_download", side_effect=lambda _s, file_id, _t, _k: payloads[file_id]),
-            ) as download:
+                patch.object(sync_scene_direct, "_download", side_effect=lambda _s, file_id, _t, _k: payloads[file_id]) as download,
+            ):
                 with self.assertRaisesRegex(ValueError, "image count mismatch"):
                     sync_scene_direct.sync_scene("folder", root, scene)
             self.assertEqual([call.args[1] for call in download.call_args_list], ["manifest-id", "summary-id"])

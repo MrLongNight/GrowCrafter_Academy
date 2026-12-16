@@ -10,6 +10,7 @@ on:
       - 'test/**'
       - 'tool/**'
       - 'assets/content/**'
+      - 'assets/data/**'
       - 'pubspec.yaml'
       - 'pubspec.lock'
       - 'analysis_options.yaml'
@@ -119,7 +120,7 @@ jobs:
         run: python tool/check_coverage.py
 
       - name: Install asset test dependency
-        run: python -m pip install --disable-pip-version-check Pillow numpy scipy
+        run: python -m pip install --disable-pip-version-check -r tool/assets/requirements.txt
 
       - name: Test asset import and alpha preservation
         run: python -m unittest discover -s tool/assets -p 'test_*.py' -v
