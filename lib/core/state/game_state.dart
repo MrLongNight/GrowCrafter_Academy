@@ -1,3 +1,4 @@
+import 'package:growcrafter_academy/core/academy/academy_progress.dart';
 import 'package:growcrafter_academy/core/config/economy_config.dart';
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/sim/plant_state.dart';
@@ -41,6 +42,7 @@ final class GameState {
         'courseProgress': <String, Object?>{},
         'categories': <Object?>[],
       },
+      'academy': AcademyProgressState.empty.toJson(),
       'room': <String, Object?>{
         'plantSlots': 3,
         'tent': null,
@@ -82,6 +84,9 @@ final class GameState {
       unlocks: UnlockState.fromJson(
         readJsonObject(migrated['unlocks'], 'unlocks'),
       ),
+      academyProgress: AcademyProgressState.fromJson(
+        readJsonObject(migrated['academy'], 'academy'),
+      ),
       room: RoomState.fromJson(readJsonObject(migrated['room'], 'room')),
       plants: _readPlants(migrated['plants']),
       harvests: readJsonArray(migrated['harvests'], 'harvests'),
@@ -104,6 +109,7 @@ final class GameState {
     required this.wallet,
     required List<Object?> inventory,
     required this.unlocks,
+    required this.academyProgress,
     required this.room,
     required List<PlantState> plants,
     required List<Object?> harvests,
@@ -149,8 +155,11 @@ final class GameState {
   /// Purchased equipment and consumable inventory entries.
   final List<Object?> inventory;
 
-  /// Course progress and unlocked shop categories.
+  /// Legacy course progress and unlocked shop categories.
   final UnlockState unlocks;
+
+  /// Versioned `AcademySkillTree` progression namespace (`D-062`).
+  final AcademyProgressState academyProgress;
 
   /// Tent, equipment placement and the maximum three plant slots.
   final RoomState room;
@@ -178,6 +187,7 @@ final class GameState {
     Wallet? wallet,
     List<Object?>? inventory,
     UnlockState? unlocks,
+    AcademyProgressState? academyProgress,
     RoomState? room,
     List<PlantState>? plants,
     List<Object?>? harvests,
@@ -195,6 +205,7 @@ final class GameState {
     wallet: wallet ?? this.wallet,
     inventory: inventory ?? this.inventory,
     unlocks: unlocks ?? this.unlocks,
+    academyProgress: academyProgress ?? this.academyProgress,
     room: room ?? this.room,
     plants: plants ?? this.plants,
     harvests: harvests ?? this.harvests,
@@ -215,6 +226,7 @@ final class GameState {
     'wallet': wallet.toJson(),
     'inventory': copyJsonArray(inventory),
     'unlocks': unlocks.toJson(),
+    'academy': academyProgress.toJson(),
     'room': room.toJson(),
     'plants': plants.map((plant) => plant.toJson()).toList(),
     'harvests': copyJsonArray(harvests),

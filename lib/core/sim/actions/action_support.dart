@@ -34,10 +34,20 @@ abstract final class ActionSupport {
             : ActionFailure.jobScheduleUnavailable,
       );
     }
-    if (!state.unlocks.categories.contains(category)) {
+    if (!_isCategoryUnlocked(state, category)) {
       return rejected(state, ActionFailure.categoryLocked);
     }
     return null;
+  }
+
+  /// Whether [category] is unlocked via legacy `unlocks` or `academyProgress`.
+  static bool _isCategoryUnlocked(GameState state, String category) {
+    final accepted = _categoryAliases[category] ?? {category};
+    if (state.unlocks.categories.any(accepted.contains)) return true;
+    final academyCats = state.academyProgress.unlockedCategories;
+    if (academyCats.any(accepted.contains)) return true;
+    final prefixes = _academyCategoryPrefixes[category] ?? const <String>{};
+    return academyCats.any((unlocked) => prefixes.any(unlocked.startsWith));
   }
 
   /// Builds a typed rejection result without mutating [state].
@@ -59,7 +69,8 @@ abstract final class ActionSupport {
           (entry) =>
               entry is Map<String, Object?> &&
               (acceptedTypes.contains(entry['type']) ||
-                  acceptedTypes.contains(entry['itemType'])) &&
+                  acceptedTypes.contains(entry['itemType']) ||
+                  acceptedTypes.contains(entry['itemId'])) &&
               entry['quantity'] is int &&
               (entry['quantity'] as int) > 0,
         );
@@ -67,15 +78,16 @@ abstract final class ActionSupport {
 
   /// Returns whether inventory contains a positive quantity of [itemId].
   static bool hasInventoryItem(GameState state, String itemId) =>
-      state.inventory.any(
-        (entry) =>
-            entry is Map<String, Object?> &&
-            (entry['itemId'] == itemId || entry['id'] == itemId) &&
-            entry['quantity'] is int &&
-            (entry['quantity'] as int) > 0,
-      );
+      state.inventory.any((entry) {
+        if (entry is! Map<String, Object?>) return false;
+        if (entry['itemId'] != itemId && entry['id'] != itemId) return false;
+        final quantity = entry['quantity'];
+        if (quantity is! int || quantity <= 0) return false;
+        final remaining = entry['remainingUnits'];
+        return remaining == null || (remaining is num && remaining >= 1);
+      });
 
-  /// Consumes one matching item from the immutable inventory.
+  /// Consumes one unit (or one item when `remainingUnits` is absent).
   static List<Object?> consumeInventoryItem(
     List<Object?> inventory,
     String itemId,
@@ -90,6 +102,17 @@ abstract final class ActionSupport {
     );
     if (index < 0) return next;
     final item = Map<String, Object?>.from(next[index]! as Map);
+    final remaining = item['remainingUnits'];
+    if (remaining is num) {
+      final updatedUnits = remaining.toDouble() - 1;
+      if (updatedUnits <= 0) {
+        next.removeAt(index);
+      } else {
+        item['remainingUnits'] = updatedUnits;
+        next[index] = item;
+      }
+      return next;
+    }
     final quantity = item['quantity']! as int;
     if (quantity == 1) {
       next.removeAt(index);
@@ -158,11 +181,33 @@ abstract final class ActionSupport {
   };
 }
 
+const Map<String, Set<String>> _categoryAliases = {
+  'climate': {'climate', 'climate_tent'},
+  'climate_tent': {'climate', 'climate_tent'},
+  'harvest': {'harvest', 'harvest_post_harvest'},
+  'harvest_post_harvest': {'harvest', 'harvest_post_harvest'},
+  'lighting': {'lighting'},
+  'watering': {'watering', 'substrate_pots'},
+  'nutrients': {'nutrients'},
+  'genetics': {'genetics'},
+};
+
+const Map<String, Set<String>> _academyCategoryPrefixes = {
+  'climate': {'ventilation_', 'climate_', 'tents_', 'meters_'},
+  'climate_tent': {'ventilation_', 'climate_', 'tents_', 'meters_'},
+  'lighting': {'lighting_'},
+  'watering': {'watering_', 'soil_pots_', 'containers_soil_', 'tents_'},
+  'nutrients': {'nutrients_'},
+  'genetics': {'seedshop_', 'seeds_', 'genetics_'},
+  'harvest': {'post_harvest_'},
+  'harvest_post_harvest': {'post_harvest_'},
+};
+
 const Map<String, Set<String>> _equipmentTypeAliases = {
-  'pot': {'pot', 'fabric_pot'},
-  'wateringCan': {'wateringCan', 'watering_can'},
+  'pot': {'pot', 'fabric_pot', 'soil_t1_01'},
+  'wateringCan': {'wateringCan', 'watering_can', 'soil_t1_01'},
   'ledLamp': {'ledLamp', 'led_lamp'},
   'exhaustFan': {'exhaustFan', 'exhaust_fan'},
   'circulationFan': {'circulationFan', 'circulation_fan'},
-  'shears': {'shears', 'pruning_scissors'},
+  'shears': {'shears', 'pruning_scissors', 'ph_t1_01', 'ph_t2_01', 'ph_t3_01'},
 };

@@ -1,0 +1,289 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:growcrafter_academy/core/academy/academy_progress.dart';
+import 'package:growcrafter_academy/core/academy/academy_progress_service.dart';
+import 'package:growcrafter_academy/core/academy/academy_skill_tree.dart';
+import 'package:growcrafter_academy/core/economy/growshop_equipment_mapping.dart';
+import 'package:growcrafter_academy/core/economy/growshop_service.dart';
+import 'package:growcrafter_academy/core/economy/inventory.dart';
+import 'package:growcrafter_academy/core/economy/product_catalog.dart';
+import 'package:growcrafter_academy/core/economy/seedshop_service.dart';
+import 'package:growcrafter_academy/core/economy/seedshop_strain_mapping.dart';
+import 'package:growcrafter_academy/core/economy/wallet.dart';
+import 'package:growcrafter_academy/core/random/seeded_rng.dart';
+import 'package:growcrafter_academy/core/sim/actions/action_context.dart';
+import 'package:growcrafter_academy/core/sim/actions/action_result.dart';
+import 'package:growcrafter_academy/core/sim/actions/player_actions.dart';
+import 'package:growcrafter_academy/core/sim/plant_state.dart';
+import 'package:growcrafter_academy/core/state/game_state.dart';
+
+Map<String, Object?> _readJson(String path) =>
+    jsonDecode(File(path).readAsStringSync()) as Map<String, Object?>;
+
+void main() {
+  late AcademySkillTree tree;
+  late ProductCatalog growCatalog;
+  late ProductCatalog seedCatalog;
+  late GrowshopEquipmentMapping equipMapping;
+  late StarterSetupConfig starterSetup;
+  late SeedshopStrainMapping strainMapping;
+  late GrowshopService growshop;
+  late SeedshopService seedshop;
+
+  setUpAll(() {
+    tree = AcademySkillTree.fromJson(_readJson('assets/data/skill_tree.json'));
+    growCatalog = ProductCatalog.fromJson(
+      _readJson('assets/data/growshop_catalog.json'),
+    );
+    seedCatalog = ProductCatalog.fromJson(
+      _readJson('assets/data/seedshop_catalog.json'),
+    );
+    equipMapping = GrowshopEquipmentMapping.fromJson(
+      _readJson('assets/data/growshop_equipment_mapping.json'),
+    );
+    starterSetup = StarterSetupConfig.fromJson(
+      _readJson('assets/data/starter_setup.json'),
+    );
+    strainMapping = SeedshopStrainMapping.fromJson(
+      _readJson('assets/data/seedshop_strain_mapping.json'),
+    );
+    growshop = GrowshopService(catalog: growCatalog, mapping: equipMapping);
+    seedshop = SeedshopService(catalog: seedCatalog, mapping: strainMapping);
+  });
+
+  test('all real GPT-01 and GPT-02 mappings validate 1:1 against catalogs', () {
+    expect(equipMapping.validateAgainstCatalog(growCatalog), isEmpty);
+    expect(starterSetup.validateAgainstCatalog(growCatalog), isEmpty);
+    expect(strainMapping.validateAgainstCatalog(seedCatalog), isEmpty);
+    expect(starterSetup.totalCostCoins, 317);
+    expect(growshop.mvpProducts, hasLength(64));
+
+    final playableStrains = strainMapping.playableStrains(seedCatalog);
+    expect(playableStrains, hasLength(17));
+    expect(strainMapping.entryForStrain('seedshop_seed_t1_01'), isNotNull);
+  });
+
+  test(
+    'Growshop enforces D-061/D-063/D-066, multi-slot bundles and 3 pots',
+    () {
+      final now = DateTime.utc(2026, 12, 16, 10);
+      var state = GameState.initial(nowUtc: now, rng: SeededRng(5));
+
+      // Locked before unit completion.
+      expect(
+        growshop.canBuy('tent_t1_01', state),
+        GrowshopFailure.unlockRequired,
+      );
+      expect(
+        growshop.canBuy('unknown_item', state),
+        GrowshopFailure.unknownProduct,
+      );
+      // Non-MVP item rejected.
+      expect(
+        growshop.canBuy('sec_t1_out_01', state),
+        GrowshopFailure.notActiveInMvp,
+      );
+
+      // Unlock MVP core Tier-1 entry.
+      state = state.copyWith(
+        academyProgress: AcademyProgressService.unlockMvpCoreEntry(
+          tree: tree,
+          progress: state.academyProgress,
+        ).progress,
+      );
+
+      // Buy every item in the 317-coin starter setup; 183 coins remain.
+      for (final item in starterSetup.items) {
+        final res = growshop.purchase(
+          state: state,
+          productId: item.productId,
+          occurredAtUtc: now,
+        );
+        expect(res.succeeded, isTrue, reason: item.productId);
+        state = res.state;
+      }
+      expect(state.wallet.coins, 500 - 317);
+
+      // Equip tent, LED, multi-slot ventilation bundle, timer, and 3 pots.
+      for (final id in const [
+        'tent_t1_01',
+        'led_t1_01',
+        'vent_t1_01',
+        'led_acc_t1_01',
+      ]) {
+        final res = growshop.equipItem(state: state, productId: id);
+        expect(res.succeeded, isTrue, reason: id);
+        state = res.state;
+      }
+      expect(state.room.tent, 'tent_t1_01');
+      expect(state.room.equipment.items['lamp']?.type, 'led_lamp');
+      expect(state.room.equipment.items['exhaust']?.type, 'exhaust_fan');
+      expect(
+        state.room.equipment.items['carbon_filter']?.type,
+        'carbon_filter',
+      );
+      expect(
+        state.room.equipment.items['circulation']?.type,
+        'circulation_fan',
+      );
+      expect(state.room.equipment.items['timer']?.type, 'timer');
+
+      // Hybrid soil_t1_01 equips up to 3 pots; 4th is rejected cleanly.
+      for (var i = 0; i < 3; i++) {
+        final res = growshop.equipItem(state: state, productId: 'soil_t1_01');
+        expect(res.succeeded, isTrue);
+        state = res.state;
+      }
+      expect(
+        growshop.equipItem(state: state, productId: 'soil_t1_01').failure,
+        GrowshopFailure.slotLimitReached,
+      );
+
+      // Pure consumable cannot be equipped.
+      expect(
+        growshop.equipItem(state: state, productId: 'nut_t1_01').failure,
+        GrowshopFailure.notEquipable,
+      );
+      // Unowned equipable item rejected.
+      expect(
+        growshop.equipItem(state: state, productId: 'tent_t1_02').failure,
+        GrowshopFailure.notOwned,
+      );
+
+      // B1 Fix: Fan control works directly with AcademySkillTree unlocks!
+      final ctx = ActionContext(realNowUtc: now, utcOffset: Duration.zero);
+      final fanRes = PlayerActions.setFan(
+        state: state,
+        context: ctx,
+        actionId: 'fan-1',
+        equipmentId: 'exhaust',
+        speed: 0.75,
+      );
+      expect(fanRes.status, ActionStatus.success);
+    },
+  );
+
+  test('Seedshop enforces D-065 clone lock, seed packs and single-seed plant', () {
+    final now = DateTime.utc(2026, 12, 16, 10);
+    var state = GameState.initial(nowUtc: now, rng: SeededRng(9)).copyWith(
+      academyProgress: AcademyProgressService.unlockMvpCoreEntry(
+        tree: tree,
+        progress: AcademyProgressState.empty,
+      ).progress,
+    );
+
+    // Every single clone in seedshop_catalog.json is strictly blocked (D-065).
+    final clones = seedCatalog.products.where((p) => p.unitType == 'clone');
+    expect(clones, hasLength(15));
+    for (final clone in clones) {
+      final res = seedshop.purchase(
+        state: state,
+        productId: clone.id,
+        occurredAtUtc: now,
+      );
+      expect(res.succeeded, isFalse);
+      expect(res.failure, SeedshopFailure.cloneDisabledForMvp);
+      expect(res.state, same(state));
+      expect(
+        () => strainMapping.entryForProduct(clone.id)!.toStrainDef(),
+        throwsStateError,
+      );
+    }
+
+    // Unknown product, locked product and insufficient coins are rejected.
+    expect(
+      seedshop.canBuy('unknown_seed', state),
+      SeedshopFailure.unknownProduct,
+    );
+    expect(
+      seedshop.canBuy(
+        'seed_t1_01',
+        GameState.initial(nowUtc: now, rng: SeededRng(1)),
+      ),
+      SeedshopFailure.unlockRequired,
+    );
+    expect(
+      seedshop.canBuy('seed_t1_01', state.copyWith(wallet: Wallet(coins: 0))),
+      SeedshopFailure.insufficientCoins,
+    );
+
+    // Regular seed rejected in MVP.
+    expect(
+      seedshop.canBuy('seed_t1_03', state),
+      SeedshopFailure.notPlayableInMvp,
+    );
+
+    // Buy two 3-seed packs -> quantity=2, remainingUnits=6, then plant 1 -> 5 left!
+    final buyPack = seedshop.purchase(
+      state: state,
+      productId: 'seed_t1_01',
+      occurredAtUtc: now,
+    );
+    expect(buyPack.succeeded, isTrue);
+    final buySecondPack = seedshop.purchase(
+      state: buyPack.state,
+      productId: 'seed_t1_01',
+      occurredAtUtc: now.add(const Duration(seconds: 1)),
+    );
+    expect(buySecondPack.succeeded, isTrue);
+    state = buySecondPack.state;
+    final packEntry = parseInventory(state.inventory).single;
+    expect(packEntry.quantity, 2);
+    expect(packEntry.remainingUnits, 6);
+
+    final shopTime = now.add(const Duration(seconds: 2));
+    for (final id in const ['tent_t1_01', 'soil_t1_01']) {
+      state = growshop
+          .purchase(state: state, productId: id, occurredAtUtc: shopTime)
+          .state;
+      state = growshop.equipItem(state: state, productId: id).state;
+    }
+
+    final strain = strainMapping.entryForProduct('seed_t1_01')!.toStrainDef();
+    final plantRes = PlayerActions.plantSeed(
+      state: state,
+      context: ActionContext(realNowUtc: now, utcOffset: Duration.zero),
+      actionId: 'plant-1',
+      slot: 0,
+      seedId: 'seed_t1_01',
+      strain: strain,
+      potSizeLiters: 11,
+      substrate: SubstrateType.preFertilized,
+    );
+    expect(plantRes.status, ActionStatus.success);
+    expect(plantRes.state.plants, hasLength(1));
+    final remainingPack = parseInventory(plantRes.state.inventory)
+        .firstWhere((e) => e.itemId == 'seed_t1_01');
+    expect(remainingPack.remainingUnits, 5);
+  });
+
+  test('mapping parsers reject malformed versions and invalid entries', () {
+    expect(
+      () => GrowshopEquipmentMapping.fromJson({'schema_version': '2.0.0'}),
+      throwsFormatException,
+    );
+    expect(
+      () => StarterSetupConfig.fromJson({'schema_version': '2.0.0'}),
+      throwsFormatException,
+    );
+    expect(
+      () => SeedshopStrainMapping.fromJson({'schema_version': '2.0.0'}),
+      throwsFormatException,
+    );
+    expect(
+      () => EquipmentMappingEntry.fromJson({
+        'product_id': 'x',
+        'placement_kind': 'bad',
+        'equipment_slots': <Object?>[],
+        'max_installed': 1,
+        'consumable_unit_type': 'none',
+        'consumable_units_per_pack': 0,
+        'mvp_active': true,
+        'notes': '',
+      }),
+      throwsFormatException,
+    );
+  });
+}

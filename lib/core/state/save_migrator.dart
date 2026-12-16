@@ -6,7 +6,7 @@ import 'package:growcrafter_academy/core/config/plant_config.dart';
 /// fields are retained so newer optional metadata can survive older readers.
 abstract final class SaveMigrator {
   /// Latest supported game-state schema version.
-  static const int currentVersion = 8;
+  static const int currentVersion = 9;
 
   /// Applies migrations until [currentVersion] is reached.
   static Map<String, Object?> migrate(Map<String, Object?> source) {
@@ -39,6 +39,8 @@ abstract final class SaveMigrator {
           result = _migrateV6ToV7(result);
         case 7:
           result = _migrateV7ToV8(result);
+        case 8:
+          result = _migrateV8ToV9(result);
         default:
           throw FormatException(
             'No migration exists for save schema $version.',
@@ -303,5 +305,23 @@ Map<String, Object?> _migrateV7ToV8(Map<String, Object?> source) {
     result['inventory'] = List<Object?>.from(inventory);
   }
   result['schemaVersion'] = 8;
+  return result;
+}
+
+Map<String, Object?> _migrateV8ToV9(Map<String, Object?> source) {
+  final result = Map<String, Object?>.from(source);
+  if (!source.containsKey('academy')) {
+    result['academy'] = <String, Object?>{
+      'completedUnitIds': <Object?>[],
+      'completedStageIds': <Object?>[],
+      'completedSeminarIds': <Object?>[],
+      'understoodSectionKeys': <Object?>[],
+      'unlockedCategories': <Object?>[],
+      'growModeUnlocked': false,
+    };
+  } else if (source['academy'] is! Map) {
+    throw const FormatException('Invalid academy object in schema v8 save.');
+  }
+  result['schemaVersion'] = 9;
   return result;
 }

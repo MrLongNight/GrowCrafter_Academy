@@ -52,7 +52,10 @@ void main() {
         settings.legalNoticeAcceptedAtUtc,
         DateTime.utc(2026, 12, 15, 8, 1),
       );
-      expect(settings.toJson()['ageConfirmedAtUtc'], '2026-12-15T08:00:00.000Z');
+      expect(
+        settings.toJson()['ageConfirmedAtUtc'],
+        '2026-12-15T08:00:00.000Z',
+      );
       expect(
         settings.copyWith(clearAgeConfirmedAtUtc: true).ageConfirmedAtUtc,
         isNull,
@@ -63,10 +66,7 @@ void main() {
             .legalNoticeAcceptedAtUtc,
         isNull,
       );
-      expect(
-        settings.toJson().containsKey('dateOfBirth'),
-        isFalse,
-      );
+      expect(settings.toJson().containsKey('dateOfBirth'), isFalse);
     });
 
     test('rejects malformed age confirmation timestamps', () {

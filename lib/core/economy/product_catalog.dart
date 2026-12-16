@@ -64,7 +64,13 @@ final class ProductCatalog {
       if (breeders.isNotEmpty && breederId == null) {
         throw FormatException('Product $id is missing its breeder reference.');
       }
-      products.add(ProductCatalogProduct._(id, unlockAnyOf, productJson));
+      final priceCoins = productJson['price_coins'];
+      if (priceCoins is! int || priceCoins < 0) {
+        throw FormatException('Product $id has an invalid price_coins value.');
+      }
+      products.add(
+        ProductCatalogProduct._(id, unlockAnyOf, priceCoins, productJson),
+      );
     }
 
     return ProductCatalog._(
@@ -140,11 +146,15 @@ final class ProductCatalog {
   Map<String, Object?> toJson() => copyJsonObject(_rawJson);
 }
 
+/// Alias for [ProductCatalogProduct] used by runtime shop services.
+typedef ProductCatalogEntry = ProductCatalogProduct;
+
 /// One product entry with typed unlock references and lossless raw data.
 final class ProductCatalogProduct {
   ProductCatalogProduct._(
     this.id,
     List<String> unlockAnyOf,
+    this.priceCoins,
     Map<String, Object?> raw,
   ) : unlockAnyOf = List.unmodifiable(unlockAnyOf),
       rawData = freezeJsonObject(raw);
@@ -155,6 +165,9 @@ final class ProductCatalogProduct {
   /// Unit IDs; a product is eligible when any one of these is completed.
   final List<String> unlockAnyOf;
 
+  /// Sole operative in-game purchase price in whole coins (`price_coins`, D-063).
+  final int priceCoins;
+
   /// Complete immutable product record, including domain-specific fields.
   final Map<String, Object?> rawData;
 
@@ -163,11 +176,62 @@ final class ProductCatalogProduct {
   /// This models the source catalogue's `unlock_any_of` OR semantics only;
   /// callers remain responsible for deciding which IDs count as completed.
   bool isUnlockedBy(Set<String> completedUnlockIds) =>
-      unlockAnyOf.any(completedUnlockIds.contains);
+      unlockAnyOf.isEmpty || unlockAnyOf.any(completedUnlockIds.contains);
+
+  /// Source product display name.
+  String get name =>
+      rawData['name'] is String ? rawData['name']! as String : id;
+
+  /// Growshop category identifier, if present.
+  String? get category =>
+      rawData['category'] is String ? rawData['category']! as String : null;
+
+  /// Growshop subcategory identifier, if present.
+  String? get subcategory => rawData['subcategory'] is String
+      ? rawData['subcategory']! as String
+      : null;
+
+  /// Tier level (1..3).
+  int get tier => rawData['tier'] is int ? rawData['tier']! as int : 1;
+
+  /// Tier slot label (for example, budget_pick).
+  String? get tierSlot =>
+      rawData['tier_slot'] is String ? rawData['tier_slot']! as String : null;
+
+  /// Growshop brand identifier, if present.
+  String? get brandId =>
+      rawData['brand_id'] is String ? rawData['brand_id']! as String : null;
+
+  /// Seedshop breeder identifier, if present.
+  String? get breederId =>
+      rawData['breeder_id'] is String ? rawData['breeder_id']! as String : null;
+
+  /// Editorial reference price in EUR (`price_eur`); never used for purchases.
+  int? get editorialPriceEur =>
+      rawData['price_eur'] is int ? rawData['price_eur']! as int : null;
 
   /// Product kind in Seedshop catalogues, such as seeds or clone.
   String? get unitType =>
       rawData['unit_type'] is String ? rawData['unit_type']! as String : null;
+
+  /// Pack size for Seedshop items, if defined.
+  int? get packSize =>
+      rawData['pack_size'] is int ? rawData['pack_size']! as int : null;
+
+  /// Whether the source catalogue flags this product as consumable.
+  bool get isConsumable => rawData['consumable'] == true;
+
+  /// Simulation statistics map for Growshop items.
+  Map<String, Object?> get simStats =>
+      rawData['sim_stats'] is Map<String, Object?>
+      ? rawData['sim_stats']! as Map<String, Object?>
+      : const {};
+
+  /// Agronomic specification map for Seedshop items.
+  Map<String, Object?> get agronomicSpecs =>
+      rawData['agronomic_specs'] is Map<String, Object?>
+      ? rawData['agronomic_specs']! as Map<String, Object?>
+      : const {};
 }
 
 Map<String, Map<String, Object?>> _readEntities(

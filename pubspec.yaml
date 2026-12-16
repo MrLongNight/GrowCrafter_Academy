@@ -66,6 +66,10 @@ flutter:
     - assets/data/skill_tree.json
     - assets/data/growshop_catalog.json
     - assets/data/seedshop_catalog.json
+    - assets/data/growshop_equipment_mapping.json
+    - assets/data/starter_setup.json
+    - assets/data/seedshop_strain_mapping.json
+    - assets/data/brand_registry.json
     - assets/content/de/indoor_basics/
     - assets/content/en/
     - assets/scenes/

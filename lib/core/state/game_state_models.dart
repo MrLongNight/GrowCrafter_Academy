@@ -141,8 +141,9 @@ final class GameSettings {
     if (ageConfirmedAtUtc != null)
       'ageConfirmedAtUtc': ageConfirmedAtUtc!.toUtc().toIso8601String(),
     if (legalNoticeAcceptedAtUtc != null)
-      'legalNoticeAcceptedAtUtc':
-          legalNoticeAcceptedAtUtc!.toUtc().toIso8601String(),
+      'legalNoticeAcceptedAtUtc': legalNoticeAcceptedAtUtc!
+          .toUtc()
+          .toIso8601String(),
   };
 }
 

@@ -11,7 +11,7 @@ void main() {
     final now = DateTime.utc(2026, 12, 9, 8, 30);
     final state = GameState.initial(nowUtc: now, rng: SeededRng(42)).toJson();
 
-    expect(state['schemaVersion'], 8);
+    expect(state['schemaVersion'], 9);
     expect(state['sim'], <String, Object?>{
       'nowUtc': now.toIso8601String(),
       'accumulatorMicros': 0,
@@ -35,7 +35,7 @@ void main() {
     final migrated = SaveMigrator.migrate(source);
     final state = GameState.fromJson(source);
 
-    expect(migrated['schemaVersion'], 8);
+    expect(migrated['schemaVersion'], 9);
     expect(migrated['sim'], <String, Object?>{
       'nowUtc': source['lastSeenUtc'],
       'accumulatorMicros': 0,
@@ -50,7 +50,7 @@ void main() {
       ),
       isFalse,
     );
-    expect(state.schemaVersion, 8);
+    expect(state.schemaVersion, 9);
     expect(state.progress['xp'], 17);
     expect(state.toJson()['sim'], migrated['sim']);
   });
@@ -67,7 +67,7 @@ void main() {
 
     final migrated = SaveMigrator.migrate(source);
 
-    expect(migrated['schemaVersion'], 8);
+    expect(migrated['schemaVersion'], 9);
     expect(migrated['inventory'], [
       {'itemId': 'substrate_mix', 'quantity': 2, 'remainingUnits': 35.5},
     ]);
