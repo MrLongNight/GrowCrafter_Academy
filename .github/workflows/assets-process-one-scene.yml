@@ -78,11 +78,21 @@ jobs:
           echo "scene_id=$scene_id" >> "$GITHUB_OUTPUT"
       - name: Validate scene ID against the fixed scene registry
         id: validate_scene_id
-        run: python tool/assets/scene_registry.py "$SCENE_ID"
+        run: |
+          set -Eeuo pipefail
+          mkdir -p build/logs
+          exec > >(tee -a "build/logs/validate_scene_id.log") 2>&1
+          trap 'status=$?; { echo "### Fehlerursache: validate_scene_id"; echo ""; printf "Fehlgeschlagener Befehl: %s\\n" "$BASH_COMMAND"; printf "Shell-Zeile: %s\\n" "$LINENO"; printf "Exitcode: %s\\n" "$status"; echo ""; echo "Log-Auszug:"; tail -n 60 "build/logs/validate_scene_id.log"; echo ""; } >> build/step_failure_diagnosis.md; exit "$status"' ERR
+          python tool/assets/scene_registry.py "$SCENE_ID"
       - name: Run scene action unit tests
         id: unit_tests
         working-directory: tool/assets
-        run: python -m unittest -v test_scene_action test_sync_drive_transfer test_two_pass_keyer test_plan_game_assets test_process_game_assets
+        run: |
+          set -Eeuo pipefail
+          mkdir -p build/logs
+          exec > >(tee -a "build/logs/unit_tests.log") 2>&1
+          trap 'status=$?; { echo "### Fehlerursache: unit_tests"; echo ""; printf "Fehlgeschlagener Befehl: %s\\n" "$BASH_COMMAND"; printf "Shell-Zeile: %s\\n" "$LINENO"; printf "Exitcode: %s\\n" "$status"; echo ""; echo "Log-Auszug:"; tail -n 60 "build/logs/unit_tests.log"; echo ""; } >> build/step_failure_diagnosis.md; exit "$status"' ERR
+          python -m unittest -v test_scene_action test_sync_drive_transfer test_two_pass_keyer test_plan_game_assets test_process_game_assets
       - name: Download selected scene from Drive using the established transfer pipeline
         id: download_scene
         env:
@@ -114,7 +124,7 @@ jobs:
               echo "--- LOG START ---"
               tail -n 35 build/drive_download.log
               echo "--- LOG ENDE ---"
-            } > build/step_failure_diagnosis.md
+            } >> build/step_failure_diagnosis.md
             cat build/step_failure_diagnosis.md >> "$GITHUB_STEP_SUMMARY"
             echo "::error title=Drive-Download fehlgeschlagen::$(tail -n 1 build/drive_download.log)"
             exit "$download_status"
@@ -122,6 +132,10 @@ jobs:
       - name: Import and compile the already-synced scene documents
         id: import_documents
         run: |
+          set -Eeuo pipefail
+          mkdir -p build/logs
+          exec > >(tee -a "build/logs/import_documents.log") 2>&1
+          trap 'status=$?; { echo "### Fehlerursache: import_documents"; echo ""; printf "Fehlgeschlagener Befehl: %s\\n" "$BASH_COMMAND"; printf "Shell-Zeile: %s\\n" "$LINENO"; printf "Exitcode: %s\\n" "$status"; echo ""; echo "Log-Auszug:"; tail -n 60 "build/logs/import_documents.log"; echo ""; } >> build/step_failure_diagnosis.md; exit "$status"' ERR
           set -euo pipefail
           python tool/assets/import_scene_documents.py \
             --source-dir build/drive-transfer \
@@ -133,6 +147,10 @@ jobs:
         env:
           DRY_RUN: ${{ inputs.dry_run }}
         run: |
+          set -Eeuo pipefail
+          mkdir -p build/logs
+          exec > >(tee -a "build/logs/resolve_documents.log") 2>&1
+          trap 'status=$?; { echo "### Fehlerursache: resolve_documents"; echo ""; printf "Fehlgeschlagener Befehl: %s\\n" "$BASH_COMMAND"; printf "Shell-Zeile: %s\\n" "$LINENO"; printf "Exitcode: %s\\n" "$status"; echo ""; echo "Log-Auszug:"; tail -n 60 "build/logs/resolve_documents.log"; echo ""; } >> build/step_failure_diagnosis.md; exit "$status"' ERR
           set -euo pipefail
           args=(--root game_assets --docs-dir build/drive-transfer --scene-id "$SCENE_ID" --output build/scene_selection.json)
           if [[ "$DRY_RUN" == "true" ]]; then
@@ -147,6 +165,10 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run }}
           KEYING_PIPELINE: ${{ inputs.keying_pipeline }}
         run: |
+          set -Eeuo pipefail
+          mkdir -p build/logs
+          exec > >(tee -a "build/logs/build_plan.log") 2>&1
+          trap 'status=$?; { echo "### Fehlerursache: build_plan"; echo ""; printf "Fehlgeschlagener Befehl: %s\\n" "$BASH_COMMAND"; printf "Shell-Zeile: %s\\n" "$LINENO"; printf "Exitcode: %s\\n" "$status"; echo ""; echo "Log-Auszug:"; tail -n 60 "build/logs/build_plan.log"; echo ""; } >> build/step_failure_diagnosis.md; exit "$status"' ERR
           set -euo pipefail
           mapfile -t SELECTORS < <(python -c 'import json; print("\n".join(json.load(open("build/scene_selection.json"))["selectors"]))')
           if [[ "${#SELECTORS[@]}" -eq 0 ]]; then
@@ -196,6 +218,10 @@ jobs:
         id: dry_run_report
         if: ${{ inputs.dry_run }}
         run: |
+          set -Eeuo pipefail
+          mkdir -p build/logs
+          exec > >(tee -a "build/logs/dry_run_report.log") 2>&1
+          trap 'status=$?; { echo "### Fehlerursache: dry_run_report"; echo ""; printf "Fehlgeschlagener Befehl: %s\\n" "$BASH_COMMAND"; printf "Shell-Zeile: %s\\n" "$LINENO"; printf "Exitcode: %s\\n" "$status"; echo ""; echo "Log-Auszug:"; tail -n 60 "build/logs/dry_run_report.log"; echo ""; } >> build/step_failure_diagnosis.md; exit "$status"' ERR
           python - <<'PY'
           import json
           from pathlib import Path
@@ -228,17 +254,27 @@ jobs:
             args+=(--diagnostics-dir build/asset-qa/key-diagnostics)
           fi
           set +e
-          python tool/assets/process_game_assets.py "${args[@]}"
-          process_status=$?
+          python tool/assets/process_game_assets.py "${args[@]}" 2>&1 | tee build/process_images.log
+          process_status=${PIPESTATUS[0]}
           set -e
           echo "$process_status" > build/scene_process_exit_code
           echo "Image processing exit code: $process_status"
+          if [[ "$process_status" -ne 0 ]]; then
+            {
+              echo "### Fehlerursache: Bildverarbeitung"
+              echo ""
+              echo "**Exitcode:** $process_status"
+              echo ""
+              tail -n 80 build/process_images.log
+              echo ""
+            } >> build/step_failure_diagnosis.md
+          fi
       - name: Verify processing result belongs to selected scene
         id: verify_processing
         if: ${{ inputs.dry_run == false }}
         run: |
           set +e
-          python - <<'PY'
+          python - <<'PY' 2>&1 | tee build/verify_processing.log
           import json
           from pathlib import Path
           scene=json.loads(Path("build/scene_selection.json").read_text())["scene_id"]
@@ -263,9 +299,19 @@ jobs:
           Path("build/scene_qa_validation.txt").write_text("OK\n", encoding="utf-8")
           print(f"QA processing completed for scene {scene}; no promotion/approval was performed.")
           PY
-          validation_status=$?
+          validation_status=${PIPESTATUS[0]}
           set -e
           echo "$validation_status" > build/scene_qa_validation_exit_code
+          if [[ "$validation_status" -ne 0 ]]; then
+            {
+              echo "### Fehlerursache: Verarbeitungsergebnis validieren"
+              echo ""
+              echo "**Exitcode:** $validation_status"
+              echo ""
+              tail -n 80 build/verify_processing.log
+              echo ""
+            } >> build/step_failure_diagnosis.md
+          fi
           exit 0
       - name: Upload scene QA package for manual review
         id: upload_qa
@@ -312,6 +358,14 @@ jobs:
                 echo ""
               fi
             } >> "$GITHUB_STEP_SUMMARY"
+            {
+              echo "### Fehlerursache: Veröffentlichung auf main"
+              echo ""
+              echo "**Ursache:** $reason"
+              echo ""
+              [[ -s "$publish_log" ]] && cat "$publish_log"
+              echo ""
+            } >> build/step_failure_diagnosis.md
             echo "::error title=Veröffentlichung fehlgeschlagen::$reason"
             exit 1
           }
@@ -389,6 +443,12 @@ jobs:
               echo ""
               printf -- '- %s\n' "${errors[@]}"
               echo ""
+              if [[ -s build/step_failure_diagnosis.md ]]; then
+                echo "### Konkrete Fehlerursachen aller fehlgeschlagenen Schritte"
+                echo ""
+                cat build/step_failure_diagnosis.md
+                echo ""
+              fi
               echo "Details: [vollständige Action-Logs]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)"
             } >> "$GITHUB_STEP_SUMMARY"
             printf '::error::%s\n' "${errors[@]}"
@@ -444,9 +504,35 @@ jobs:
             echo "| Veröffentlichung auf main | ${PUBLISH_SCENE:-nicht gestartet} |"
             echo "| Abschließender Gate | ${FINAL_GATE:-nicht gestartet} |"
             echo ""
+            failed_steps=()
+            for item in \
+              "Checkout:$CHECKOUT" "Python einrichten:$SETUP_PYTHON" \
+              "Abhängigkeiten installieren:$INSTALL_DEPS" "Szenen-ID auflösen:$RESOLVE_SCENE" \
+              "Szenen-ID validieren:$VALIDATE_SCENE" "Unit-Tests:$UNIT_TESTS" \
+              "Drive-Download:$DOWNLOAD_SCENE" "Dokumente importieren:$IMPORT_DOCS" \
+              "Dokumente/Manifest auflösen:$RESOLVE_DOCS" "Plan erstellen:$BUILD_PLAN" \
+              "Dry-run-Bericht:$DRY_RUN_REPORT" "Bildverarbeitung:$PROCESS_IMAGES" \
+              "Verarbeitung validieren:$VERIFY_PROCESSING" "QA-Artefakt hochladen:$UPLOAD_QA" \
+              "Veröffentlichung auf main:$PUBLISH_SCENE" "Abschließender Gate:$FINAL_GATE"; do
+              step_name="${item%%:*}"
+              step_outcome="${item#*:}"
+              if [[ "$step_outcome" == "failure" || "$step_outcome" == "cancelled" ]]; then
+                failed_steps+=("$step_name ($step_outcome)")
+              fi
+            done
+            echo "### Fehlgeschlagene Schritte"
+            echo ""
+            if [[ "${#failed_steps[@]}" -gt 0 ]]; then
+              printf -- '- %s\n' "${failed_steps[@]}"
+            else
+              echo "Keine einzelnen Schritte mit Ergebnis failure/cancelled gemeldet."
+            fi
+            echo ""
+            echo "### Vollständige Fehlerursachen"
+            echo ""
             if [[ -s build/step_failure_diagnosis.md ]]; then
               cat build/step_failure_diagnosis.md
             else
-              echo "Keine zusätzliche Fehlerdiagnose-Datei erzeugt. Bei Fehlern vor den instrumentierten Verarbeitungsschritten das jeweilige Schritt-Log prüfen."
+              echo "Keine Fehlerdiagnose-Datei erzeugt. Die fehlerhaften Schritte sind oben aufgelistet; Details stehen in deren Action-Logs."
             fi
           } >> "$GITHUB_STEP_SUMMARY"

@@ -604,6 +604,53 @@ def _gdown(folder_id: str, dest: Path, scene_id: str | None = None) -> int:
                 if last_error is not None:
                     print(f"::warning::Native Google document export failed for {name}: {type(last_error).__name__}: {last_error}")
 
+    # Shared scene folders can retain a shorter historical basename although
+    # the folder and manifest use the canonical scene_id. Resolve by role, then
+    # validate scene_id and create canonical aliases for downstream consumers.
+    manifest_candidates = sorted(
+        path for path in selected_dir.rglob("*.json")
+        if path.is_file() and "manifest" in path.name.casefold()
+    )
+    summary_candidates = sorted(
+        path for path in selected_dir.rglob("*.md")
+        if path.is_file() and ("summary" in path.name.casefold() or "guide" in path.name.casefold())
+    )
+    if len(manifest_candidates) != 1 or len(summary_candidates) != 1:
+        detail = f": {download_error}" if download_error is not None else ""
+        raise RuntimeError(
+            f"Drive scene {scene_id} requires exactly one manifest and one summary/guide; "
+            f"found manifests={[p.name for p in manifest_candidates]}, "
+            f"summaries={[p.name for p in summary_candidates]}{detail}"
+        )
+    manifest_source = manifest_candidates[0]
+    try:
+        manifest_data = json.loads(manifest_source.read_text(encoding="utf-8-sig"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        raise RuntimeError(
+            f"Drive scene {scene_id} manifest {manifest_source.name} is not valid JSON: "
+            f"{type(exc).__name__}: {exc}"
+        ) from exc
+    declared_scene = manifest_data.get("scene_id") if isinstance(manifest_data, dict) else None
+    if declared_scene != scene_id:
+        raise RuntimeError(
+            f"Drive scene folder is {scene_id}, but manifest {manifest_source.name} "
+            f"declares scene_id={declared_scene!r}; expected {scene_id!r}"
+        )
+    canonical_docs = (
+        (manifest_source, selected_dir / f"{scene_id}_manifest.json"),
+        (summary_candidates[0], selected_dir / f"{scene_id}_summary.md"),
+    )
+    for source, canonical in canonical_docs:
+        if source.resolve() == canonical.resolve():
+            continue
+        if canonical.exists() and canonical.read_bytes() != source.read_bytes():
+            raise RuntimeError(
+                f"Cannot normalize Drive document {source.name}: canonical filename "
+                f"{canonical.name} already exists with different content"
+            )
+        if not canonical.exists():
+            shutil.copy2(source, canonical)
+        print(f"Resolved scene document basename: {source.name} -> {canonical.name}")
     required_docs = [
         selected_dir / f"{scene_id}_manifest.json",
         selected_dir / f"{scene_id}_summary.md",
@@ -612,8 +659,8 @@ def _gdown(folder_id: str, dest: Path, scene_id: str | None = None) -> int:
     if missing_docs:
         detail = f": {download_error}" if download_error is not None else ""
         raise RuntimeError(
-            f"Drive scene {scene_id} is incomplete; required document(s) missing: "
-            f"{', '.join(missing_docs)}{detail}"
+            f"Drive scene {scene_id} is incomplete after document resolution; "
+            f"required document(s) missing: {', '.join(missing_docs)}{detail}"
         )
     return sum(1 for path in selected_dir.rglob("*") if path.is_file())
 

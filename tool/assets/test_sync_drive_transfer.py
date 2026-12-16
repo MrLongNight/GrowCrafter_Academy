@@ -124,6 +124,65 @@ class DriveImportTests(unittest.TestCase):
             self.assertEqual(manifest["scene_id"], scene_id)
             self.assertIn("/export?format=txt", session.get.call_args_list[-1].args[0])
 
+    def test_scene_scoped_gdown_normalizes_short_document_basenames_for_canonical_scene(self):
+        scene_id = "S04_schlafzimmer_growzelt"
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            response = SimpleNamespace(
+                text='<a href="/drive/folders/selected-folder-id-123456789012345">S04_schlafzimmer_growzelt</a>',
+                raise_for_status=Mock(),
+            )
+            session = SimpleNamespace(get=Mock(return_value=response))
+            def folder_download(**kwargs):
+                target = Path(kwargs["output"])
+                target.mkdir(parents=True, exist_ok=True)
+                (target / "S04_schlafzimmer_manifest.json").write_text(
+                    json.dumps({"scene_id": scene_id, "assets": []}), encoding="utf-8"
+                )
+                (target / "S04_schlafzimmer_summary.md").write_text(
+                    "# Schlafzimmer Growzelt\\n", encoding="utf-8"
+                )
+                return ["manifest", "summary"]
+            fake_gdown = SimpleNamespace(download_folder=Mock(side_effect=folder_download))
+            with (
+                patch.dict("sys.modules", {"gdown": fake_gdown}),
+                patch("requests.Session", return_value=session),
+            ):
+                count = _gdown("public-folder-id", root, scene_id)
+            scene_dir = root / scene_id
+            self.assertEqual(count, 4)
+            self.assertTrue((scene_dir / f"{scene_id}_manifest.json").is_file())
+            self.assertTrue((scene_dir / f"{scene_id}_summary.md").is_file())
+            self.assertTrue((scene_dir / "S04_schlafzimmer_manifest.json").is_file())
+            self.assertTrue((scene_dir / "S04_schlafzimmer_summary.md").is_file())
+            canonical = json.loads((scene_dir / f"{scene_id}_manifest.json").read_text(encoding="utf-8"))
+            self.assertEqual(canonical["scene_id"], scene_id)
+
+    def test_scene_scoped_gdown_rejects_manifest_with_different_scene_id(self):
+        scene_id = "S04_schlafzimmer_growzelt"
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            response = SimpleNamespace(
+                text='<a href="/drive/folders/selected-folder-id-123456789012345">S04_schlafzimmer_growzelt</a>',
+                raise_for_status=Mock(),
+            )
+            session = SimpleNamespace(get=Mock(return_value=response))
+            def folder_download(**kwargs):
+                target = Path(kwargs["output"])
+                target.mkdir(parents=True, exist_ok=True)
+                (target / "S04_schlafzimmer_manifest.json").write_text(
+                    json.dumps({"scene_id": "S04_schlafzimmer", "assets": []}), encoding="utf-8"
+                )
+                (target / "S04_schlafzimmer_summary.md").write_text("# Summary\\n", encoding="utf-8")
+                return ["manifest", "summary"]
+            fake_gdown = SimpleNamespace(download_folder=Mock(side_effect=folder_download))
+            with (
+                patch.dict("sys.modules", {"gdown": fake_gdown}),
+                patch("requests.Session", return_value=session),
+            ):
+                with self.assertRaisesRegex(RuntimeError, "declares scene_id='S04_schlafzimmer'"):
+                    _gdown("public-folder-id", root, scene_id)
+
     def test_scene_scoped_gdown_rejects_partial_file_downloads(self):
         scene_id = "S01_growshop"
         with tempfile.TemporaryDirectory() as temp:

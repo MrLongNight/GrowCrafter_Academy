@@ -425,6 +425,12 @@ class GameAssetPipelineTests(unittest.TestCase):
         self.assertIn("Fehlerursache: Drive-Download", download_step)
         self.assertIn("tail -n 35 build/drive_download.log", download_step)
         self.assertIn("cat build/step_failure_diagnosis.md", workflow)
+        self.assertIn("failed_steps=()", workflow)
+        self.assertIn("Fehlgeschlagene Schritte", workflow)
+        self.assertIn("Vollständige Fehlerursachen", workflow)
+        self.assertIn("build/logs/import_documents.log", workflow)
+        self.assertIn("build/logs/resolve_documents.log", workflow)
+        self.assertIn("Konkrete Fehlerursachen aller fehlgeschlagenen Schritte", workflow)
 
     def test_keyer_recovers_magenta_background_when_a_corner_is_covered(self):
         image = Image.new("RGB", (80, 60), (255, 0, 255))
