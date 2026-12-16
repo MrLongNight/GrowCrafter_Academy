@@ -1,11 +1,11 @@
 # Savegame-Schema
 
-## Version 8
+## Version 9
 
 The persisted save is a UTF-8 JSON envelope containing `formatVersion`, a
 32-bit FNV-1a `checksum`, and the complete state in `payload`. The checksum is
 for accidental-corruption detection, not cryptographic authenticity. Timestamps
-inside the payload are ISO-8601 UTC strings. The current schema version is `8`;
+inside the payload are ISO-8601 UTC strings. The current schema version is `9`;
 unsupported future versions are rejected rather than silently rewritten.
 
 | Field | Type | Purpose |
@@ -16,11 +16,12 @@ unsupported future versions are rejected rather than silently rewritten.
 | `time` | `TimeState` object | `permanentFactor` (`x1` or `x2`; new saves default to `x1`) and optional single `activeBoost` |
 | `time.activeBoost` | object or null | Boost factor and inclusive-start/exclusive-end UTC timestamps |
 | `rng` | object | Complete versioned PCG32 state from `SeededRng` |
-| `settings` | `GameSettings` object | Language, exam preference and reminder interval |
+| `settings` | `GameSettings` object | Language, exam preference, reminder interval, optional 18+ confirmation timestamp and legal-notice acknowledgement timestamp |
 | `player` | `PlayerState` object | Appearance and selected job |
 | `wallet` | `Wallet` object | Coin balance and ordered transaction ledger |
 | `inventory` | array | Purchased equipment and consumables |
-| `unlocks` | `UnlockState` object | Course progress and unlocked categories |
+| `unlocks` | `UnlockState` object | Legacy course progress and unlocked categories; retained separately for backward compatibility |
+| `academy` | `AcademyProgressState` object | Versioned `AcademySkillTree` progression namespace: completed units/stages/seminars, understood section keys, unlocked categories and Grow Mode unlock state |
 | `room` | `RoomState` object | Tent, typed equipment setup, baseline room environment and three plant slots |
 | `plants` | array of `PlantState` | Typed plant records with phenotype, growth phase, physiology, substrate preset, occupied slot and care statistics |
 | `harvests` | array | Harvest, drying and curing records |
@@ -38,7 +39,29 @@ single active boost factor. A boost is serialized with `factor`,
 exclusive. Catch-up uses the saved time settings and clears the active boost
 when its end is reached, while preserving the permanent factor.
 
-Settings, player, wallet, unlock, room, time, equipment, room environment and plant sections are represented in memory by immutable `GameSettings`, `PlayerState`, `Wallet` (coin balance and typed ledger), `UnlockState`, `RoomState`, `TimeState`, `EquipmentSetup`, `RoomEnvironment` and `PlantState` models. Each model validates its known fields, offers `copyWith`, and preserves unrecognized optional JSON fields for forward compatibility. `PlantState.substrateType` is either `light` or `preFertilized`; `slotIndex` is null only for manually constructed records or legacy overflow records beyond the three room slots. Inventory entries use `itemId`, positive `quantity` and optional non-negative measured `remainingUnits`. Harvest, journal, progress, RNG and simulation records remain deeply immutable JSON-compatible values until their owning feature tasks define their schemas. Known fields with invalid types, invalid timestamps, invalid balances, invalid ledger entries, unsupported languages or an invalid RNG state fail with `FormatException`. Ledger entries persist `atUtc`, direction, reason, positive amount and balance after the transaction. The first ledger entry may follow the initial 500-coin balance; thereafter each new entry records its resulting balance. Unknown entry metadata is retained.
+Settings, player, wallet, unlock, room, time, equipment, room environment and plant sections are represented in memory by immutable `GameSettings`, `PlayerState`, `Wallet` (coin balance and typed ledger), `UnlockState`, `AcademyProgressState`, `RoomState`, `TimeState`, `EquipmentSetup`, `RoomEnvironment` and `PlantState` models. Each model validates its known fields, offers `copyWith`, and preserves unrecognized optional JSON fields for forward compatibility. `PlantState.substrateType` is either `light` or `preFertilized`; `slotIndex` is null only for manually constructed records or legacy overflow records beyond the three room slots. Inventory entries use `itemId`, positive `quantity` and optional non-negative measured `remainingUnits`. Harvest, journal, progress, RNG and simulation records remain deeply immutable JSON-compatible values until their owning feature tasks define their schemas. Known fields with invalid types, invalid timestamps, invalid balances, invalid ledger entries, unsupported languages or an invalid RNG state fail with `FormatException`. Ledger entries persist `atUtc`, direction, reason, positive amount and balance after the transaction. The first ledger entry may follow the initial 500-coin balance; thereafter each new entry records its resulting balance. Unknown entry metadata is retained.
+
+### Settings acceptance timestamps
+
+| Field | Type | Purpose |
+|---|---|---|
+| `settings.ageConfirmedAtUtc` | string or null | UTC timestamp of the player's explicit confirmation that they are at least 18. No birth date or numeric age is collected or persisted. |
+| `settings.legalNoticeAcceptedAtUtc` | string or null | UTC timestamp when the player acknowledged the legal learning-game notice. |
+
+Both values are optional ISO-8601 UTC timestamps. Missing or null values mean that the corresponding confirmation has not been recorded; malformed non-null values fail settings validation.
+
+### Academy progression namespace (schema v9)
+
+The `academy` object is isolated from the legacy `unlocks` object so the new `AcademySkillTree` identities do not reinterpret or overwrite historical course progress. It contains:
+
+- `completedUnitIds`: completed skill-tree unit IDs.
+- `completedStageIds`: completed stage IDs.
+- `completedSeminarIds`: completed seminar IDs.
+- `understoodSectionKeys`: explicitly confirmed section keys (`unitId::sectionId`).
+- `unlockedCategories`: accumulated skill-tree unlock category IDs.
+- `growModeUnlocked`: whether Grow Mode has been unlocked.
+
+The v8→v9 migration initializes a missing `academy` object with empty collections and `growModeUnlocked: false`; existing `unlocks`, `completedPartKeys` and other fields are preserved. Unknown optional fields in `academy` are retained by the model for forward compatibility.
 
 ## File envelope
 
@@ -63,7 +86,8 @@ validates it before saving.
 - **v5 → v6:** Adds `slotIndex` and `careStats.stageStartedAtSeconds` to each plant record. The first three legacy plants receive their stable list index as their slot; any excess legacy records remain unassigned (null) instead of receiving an invalid slot. All migrated plants use their saved age as the start of the current phase; new plants persist the explicitly selected slot and start the first phase at zero.
 - **v6 → v7:** Adds `wallet.ledger: []` to legacy wallets without changing their coin balance. Existing unknown wallet fields are preserved; the initial starting balance is not represented as an income transaction.
 - **v7 → v8:** Initializes a missing inventory as an empty list, preserves existing records and defines the inventory entry contract for new purchases.
-- Frozen v1, v2, v3, v4, v5 and v6 examples are stored in `test/fixtures/save/` and covered by migration tests.
+- **v8 → v9:** Initializes the isolated `academy` progression namespace with empty completion/unlock collections and `growModeUnlocked: false` when absent; existing legacy unlock data and unknown fields are preserved.
+- Frozen legacy examples are stored in `test/fixtures/save/` and covered by sequential migration tests. The exact fixture-version coverage should be kept aligned with the test directory when migrations are added.
 
 ## Immutability
 
