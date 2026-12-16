@@ -1,9 +1,11 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:growcrafter_academy/app/audio_service.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
+import 'package:growcrafter_academy/app/orientation_controller.dart';
 import 'package:growcrafter_academy/core/academy/academy_progress.dart';
 import 'package:growcrafter_academy/core/academy/academy_progress_service.dart';
 import 'package:growcrafter_academy/core/academy/academy_skill_tree.dart';
@@ -74,6 +76,7 @@ class _AcademyScreenState extends ConsumerState<AcademyScreen> {
   final Map<String, Future<UnitLearningContent?>> _contentFutures = {};
   AcademySkillUnit? _selectedUnit;
   AcademySkillStage? _selectedStage;
+  final AppOrientationController _orientation = AppOrientationController();
   bool _darkReader = false;
   double _fontScale = 1.0;
 
@@ -137,6 +140,14 @@ class _AcademyScreenState extends ConsumerState<AcademyScreen> {
   }
 
   @override
+  void dispose() {
+    if (_selectedUnit != null) {
+      unawaited(_orientation.restoreLandscapeAfterEbook());
+    }
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final game = ref.watch(gameSessionProvider);
     final progress = game?.academyProgress ?? AcademyProgressState.empty;
@@ -153,6 +164,7 @@ class _AcademyScreenState extends ConsumerState<AcademyScreen> {
               setState(() {
                 _selectedUnit = null;
                 _selectedStage = null;
+                unawaited(_orientation.restoreLandscapeAfterEbook());
               });
             } else {
               widget.onBack();
@@ -322,6 +334,7 @@ class _AcademyScreenState extends ConsumerState<AcademyScreen> {
                   ? () => setState(() {
                       _selectedStage = stage;
                       _selectedUnit = unit;
+                      unawaited(_orientation.allowPortraitForEbook());
                     })
                   : null,
             ),
