@@ -436,6 +436,8 @@ class GameAssetPipelineTests(unittest.TestCase):
                 self.assertIn("repo_target_path", workflow)
                 self.assertIn("Nicht zugeordnete Drive-Dateien", workflow)
                 self.assertIn("Importierte Dateien", workflow)
+        self.assertIn("Vollständige Drive-Download-Dateiliste", workflow)
+        self.assertIn("drive-transfer", workflow)
                 self.assertIn("unresolved_replacements", workflow)
         self.assertIn("build/logs/import_documents.log", workflow)
         self.assertIn("build/logs/resolve_documents.log", workflow)

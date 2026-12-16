@@ -420,6 +420,14 @@ jobs:
           output.append("")
           output.append("### Drive-Download und Datei-Zuordnung")
           output.append("")
+          transfer_root = Path("build/drive-transfer")
+          downloaded_files = sorted(path for path in transfer_root.rglob("*") if path.is_file()) if transfer_root.is_dir() else []
+          output.append("#### Vollständige Drive-Download-Dateiliste")
+          output.append(bullet_lines([
+              f"`{path.relative_to(transfer_root).as_posix()}` ({path.stat().st_size} Bytes)"
+              for path in downloaded_files
+          ], "Keine Dateien im Transfer-Verzeichnis gefunden."))
+          output.append("")
           if sync:
               output.append(f"- Szene: **{sync.get('scene_id', 'unbekannt')}**")
               output.append(f"- Heruntergeladene Dateien insgesamt: **{sync.get('downloaded', 'n/a')}**")
