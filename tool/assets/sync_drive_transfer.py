@@ -533,28 +533,82 @@ def _gdown(folder_id: str, dest: Path, scene_id: str | None = None) -> int:
 
     selected_dir = dest / scene_id
     selected_dir.mkdir(parents=True, exist_ok=True)
-    result = gdown.download_folder(
-        id=matches[0],
-        output=str(selected_dir),
-        quiet=False,
-        use_cookies=True,
-        retries=3,
-    )
-    files = result or []
-    if not files:
-        raise FileNotFoundError(f"Drive folder contains no downloadable files for scene {scene_id!r}")
-    missing = [
-        str(getattr(item, "path", getattr(item, "local_path", "unknown")))
-        for item in files
-        if not Path(getattr(item, "local_path", "")).is_file()
-        or Path(getattr(item, "local_path", "")).stat().st_size == 0
-    ]
-    if missing:
-        raise RuntimeError(
-            f"gdown downloaded only part of scene {scene_id}: "
-            f"{len(missing)} of {len(files)} file(s) missing or empty: {', '.join(missing[:10])}"
+    download_error: Exception | None = None
+    try:
+        result = gdown.download_folder(
+            id=matches[0],
+            output=str(selected_dir),
+            quiet=False,
+            use_cookies=True,
+            retries=3,
         )
-    return len(files)
+        files = result or []
+    except Exception as exc:
+        download_error = exc
+        files = []
+
+    # gdown cannot retrieve native Google Docs/Sheets as ordinary binary files.
+    # Resolve those documents from the selected folder page and export them.
+    if download_error is not None or not files:
+        listing = session.get(
+            "https://drive.google.com/embeddedfolderview",
+            params={"id": matches[0]},
+            timeout=60,
+        )
+        listing.raise_for_status()
+        folder_soup = BeautifulSoup(listing.text, "html.parser")
+        native_docs: dict[str, str] = {}
+        for link in folder_soup.find_all("a"):
+            href = link.get("href", "")
+            name = link.get_text(" ", strip=True)
+            if not isinstance(href, str) or not name:
+                continue
+            doc_match = re.search(
+                r"/(?:document|spreadsheets|presentation)/d/([A-Za-z0-9_-]{20,})",
+                href,
+            )
+            if doc_match and name.casefold().endswith((".json", ".md")):
+                native_docs[name.casefold()] = doc_match.group(1)
+
+        for name, file_id in native_docs.items():
+            target = selected_dir / name
+            if target.is_file() and target.stat().st_size:
+                continue
+            export_urls = (
+                f"https://docs.google.com/document/d/{file_id}/export?format=txt",
+                f"https://docs.google.com/spreadsheets/d/{file_id}/export?format=csv",
+            )
+            last_error = None
+            for export_url in export_urls:
+                try:
+                    exported = session.get(export_url, timeout=90)
+                    exported.raise_for_status()
+                    payload = exported.content
+                    if not payload or b"<html" in payload[:512].lower():
+                        continue
+                    if target.suffix.lower() == ".json":
+                        json.loads(payload.decode("utf-8-sig"))
+                    _write_download_file(target, payload)
+                    print(f"Exported native Google document: {name}")
+                    break
+                except Exception as exc:
+                    last_error = exc
+            else:
+                if last_error is not None:
+                    print(f"::warning::Native Google document export failed for {name}: {type(last_error).__name__}: {last_error}")
+
+    required_docs = [
+        selected_dir / f"{scene_id}_manifest.json",
+        selected_dir / f"{scene_id}_summary.md",
+    ]
+    missing_docs = [str(path) for path in required_docs if not path.is_file() or not path.stat().st_size]
+    if missing_docs:
+        detail = f": {download_error}" if download_error is not None else ""
+        raise RuntimeError(
+            f"Drive scene {scene_id} is incomplete; required document(s) missing: "
+            f"{', '.join(missing_docs)}{detail}"
+        )
+    return sum(1 for path in selected_dir.rglob("*") if path.is_file())
 
 
 def _rclone(folder_id: str, dest: Path, scene_id: str | None = None) -> int:

@@ -88,6 +88,42 @@ class DriveImportTests(unittest.TestCase):
             self.assertTrue((root / scene_id / "S02_seedshop_manifest.json").is_file())
             self.assertFalse((root / "S03_wohnzimmer").exists())
 
+
+    def test_scene_scoped_gdown_exports_native_google_doc_manifest_after_gdown_failure(self):
+        scene_id = "S02_seedshop"
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            scene_dir = root / scene_id
+            scene_dir.mkdir()
+            (scene_dir / f"{scene_id}_summary.md").write_text("# summary", encoding="utf-8")
+            folder_html = (
+                '<a href="/drive/folders/selected-folder-id-123456789012345">S02_seedshop</a>'
+                '<a href="/document/d/native-doc-id-1234567890123456789012345678901234567890/edit">'
+                'S02_seedshop_manifest.json</a>'
+            )
+            folder_responses = [
+                SimpleNamespace(text=folder_html, raise_for_status=Mock()),
+                SimpleNamespace(text=(
+                    '<a href="/document/d/native-doc-id-1234567890123456789012345678901234567890/edit">'
+                    'S02_seedshop_manifest.json</a>'
+                ), raise_for_status=Mock()),
+            ]
+            exported = SimpleNamespace(
+                content=b'{"scene_id":"S02_seedshop","assets":[]}',
+                raise_for_status=Mock(),
+            )
+            session = SimpleNamespace(get=Mock(side_effect=folder_responses + [exported]))
+            fake_gdown = SimpleNamespace(download_folder=Mock(side_effect=RuntimeError("native doc unsupported")))
+            with (
+                patch.dict("sys.modules", {"gdown": fake_gdown}),
+                patch("requests.Session", return_value=session),
+            ):
+                count = _gdown("public-folder-id", root, scene_id)
+            self.assertEqual(count, 2)
+            manifest = json.loads((scene_dir / f"{scene_id}_manifest.json").read_text(encoding="utf-8"))
+            self.assertEqual(manifest["scene_id"], scene_id)
+            self.assertIn("/export?format=txt", session.get.call_args_list[-1].args[0])
+
     def test_scene_scoped_gdown_rejects_partial_file_downloads(self):
         scene_id = "S01_growshop"
         with tempfile.TemporaryDirectory() as temp:
