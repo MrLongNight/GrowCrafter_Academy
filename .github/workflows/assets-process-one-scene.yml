@@ -123,7 +123,7 @@ jobs:
           set -e
           if [[ "$download_status" -ne 0 ]]; then
             {
-              echo "## Fehlerursache: Drive-Download"
+              echo "## Fehlerursache: Szenen-Transfer (Download / Manifest / Zuordnung)"
               echo ""
               echo "**Szenen-ID:** $SCENE_ID"
               echo ""
@@ -135,7 +135,7 @@ jobs:
               echo "--- LOG ENDE ---"
             } >> build/step_failure_diagnosis.md
             cat build/step_failure_diagnosis.md >> "$GITHUB_STEP_SUMMARY"
-            echo "::error title=Drive-Download fehlgeschlagen::$(tail -n 1 build/drive_download.log)"
+            echo "::error title=Szenen-Transfer fehlgeschlagen::$(tail -n 1 build/drive_download.log)"
             exit "$download_status"
           fi
       - name: Import and compile the already-synced scene documents

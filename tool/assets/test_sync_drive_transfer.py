@@ -305,6 +305,22 @@ class DriveImportTests(unittest.TestCase):
             self.assertIn("S04_schlafzimmer_growzelt_transfer_mapping.json", message)
             self.assertIn("1797208881278.jpg", message)
 
+    def test_validate_scene_document_pair_rejects_manifest_without_scene_id_or_assets(self):
+        from sync_drive_transfer import validate_scene_document_pair
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            scene_id = "S04_schlafzimmer_growzelt"
+            manifest = root / f"{scene_id}_manifest.json"
+            summary = root / f"{scene_id}_summary.md"
+            manifest.write_text(json.dumps({
+                "schema_version": 1,
+                "scene": scene_id,
+                "inventory": [{"id": "bedroom-base"}],
+            }), encoding="utf-8")
+            summary.write_text("# S04 summary\\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "missing or mismatched scene identifier"):
+                validate_scene_document_pair(manifest, summary, scene_id)
+
     def test_validate_scene_document_pair_accepts_utf8_bom_manifest(self):
         from sync_drive_transfer import validate_scene_document_pair
         with tempfile.TemporaryDirectory() as temp:

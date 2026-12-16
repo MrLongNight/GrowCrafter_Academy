@@ -730,10 +730,9 @@ def validate_scene_document_pair(manifest_path: Path, summary_path: Path, scene_
         raise ValueError(f"Cannot read {scene_id} manifest: {exc}") from exc
     if not isinstance(data, dict):
         raise ValueError(f"{scene_id} manifest root must be a JSON object")
-    # Legacy transfer-mapping documents are not scene inventories; keep their existing
-    # mapping validation path, while enforcing parity on native scene manifests.
-    if "scene" not in data and "assets" not in data:
-        return 0
+    # This function is called only for the selected scene's required manifest.
+    # Never treat an unrelated/legacy mapping document as a valid empty inventory:
+    # that previously returned 0 and allowed the transfer to continue misleadingly.
     # The canonical scene_id is mandatory; the legacy "scene" field is never an identifier.
     declared_scene = data.get("scene_id")
     if declared_scene != scene_id:
