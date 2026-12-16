@@ -26,6 +26,7 @@ import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/game/tent_interior_stage.dart';
 import 'package:growcrafter_academy/ui/phone/growlink_phone_sheet.dart';
+import 'package:growcrafter_academy/ui/comic/comic_speech_bubble.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Landscape grow-room scene with live plant status and validated player actions.
@@ -153,7 +154,16 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
       TentZone.ceiling || TentZone.lamp || TentZone.floorUtility =>
         _buildEquipmentSection(game),
       TentZone.poleWall => _buildClimateCard(game, climate),
-      TentZone.floorPots => _buildPlantsSection(game, climate),
+      TentZone.floorPots => Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const ComicSpeechBubble(
+            child: Text('Fingerprobe: Prüfe die obere Substratschicht direkt am Topf.'),
+          ),
+          const SizedBox(height: 12),
+          _buildPlantsSection(game, climate),
+        ],
+      ),
     };
     await showDialog<void>(
       context: context,
