@@ -14,4 +14,40 @@ void main() {
     expect(find.byKey(const Key('growlink-no-sensor')), findsOneWidget);
     expect(find.text('Kein Funksensor / Smart-Controller gekoppelt'), findsOneWidget);
   });
+  testWidgets('exposes only the channels supported by installed remote hardware', (tester) async {
+    final capabilities = SmartMonitorCapabilities.fromJson({
+      'products': [{
+        'product_id': 'remote_sensor',
+        'remote_telemetry': true,
+        'remote_channels': ['temperatureCelsius'],
+        'alarm_channels': ['tempHigh'],
+      }],
+    });
+    var permissionAsked = false;
+    SmartMonitorConfig? changed;
+    await tester.pumpWidget(MaterialApp(home: Scaffold(body: GrowLinkPhoneSheet(
+      equipment: {
+        'remote_sensor': {
+          'id': 'remote_sensor',
+          'type': 'sensor',
+          'tier': 't1',
+          'attributes': <String, Object?>{},
+        },
+      },
+      capabilities: capabilities,
+      config: SmartMonitorConfig.empty,
+      remoteReadings: const {'Temperatur': 24},
+      onConfigChanged: (value) => changed = value,
+      onManualReminder: (_) async => true,
+      onEnableSmartAlerts: () async { permissionAsked = true; return true; },
+    ))));
+    expect(find.byKey(const Key('growlink-no-sensor')), findsNothing);
+    expect(find.byKey(const Key('growlink-alarm-tempHigh')), findsOneWidget);
+    expect(find.text('Temperatur'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('growlink-alarm-tempHigh')));
+    await tester.pumpAndSettle();
+    expect(permissionAsked, isTrue);
+    expect(changed?.rules.single.enabled, isTrue);
+  });
+
 }
