@@ -1,4 +1,5 @@
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:growcrafter_academy/core/automation/smart_monitor_evaluator.dart';
 
 /// Platform scheduler abstraction (fakeable in tests).
 abstract interface class ReminderScheduler {
@@ -16,6 +17,12 @@ abstract interface class ReminderScheduler {
   Future<void> cancel();
 }
 
+/// Optional notification channel for explicit hardware-alert opt-in.
+abstract interface class SmartAlertScheduler {
+  /// Displays one hardware-backed event after notification permission was granted.
+  Future<void> showSmartAlert(SmartAlertEvent event);
+}
+
 /// Reminder interval used when the player configured none.
 const Duration defaultReminderInterval = Duration(hours: 24);
 
@@ -30,6 +37,24 @@ class ReminderController {
   const ReminderController(this._scheduler);
 
   final ReminderScheduler _scheduler;
+  bool _smartAlertsEnabled = false;
+
+  /// Requests notification permission only after the player enables alerts.
+  Future<bool> enableSmartAlerts() async {
+    _smartAlertsEnabled = await _scheduler.requestPermission();
+    return _smartAlertsEnabled;
+  }
+
+  /// Stops future hardware-backed notifications for this controller.
+  void disableSmartAlerts() {
+    _smartAlertsEnabled = false;
+  }
+
+  /// Delivers an alert only after explicit opt-in and on a capable scheduler.
+  Future<void> showSmartAlert(SmartAlertEvent event) async {
+    if (!_smartAlertsEnabled || _scheduler is! SmartAlertScheduler) return;
+    await (_scheduler as SmartAlertScheduler).showSmartAlert(event);
+  }
 
   /// Enables or disables reminders. Returns the resulting enabled state
   /// (false when the player denied the permission).
@@ -69,13 +94,14 @@ class ReminderController {
 }
 
 /// `flutter_local_notifications` backed scheduler (Android).
-final class LocalNotificationsScheduler implements ReminderScheduler {
+final class LocalNotificationsScheduler implements ReminderScheduler, SmartAlertScheduler {
   /// Creates the scheduler.
   LocalNotificationsScheduler([FlutterLocalNotificationsPlugin? plugin])
     : _plugin = plugin ?? FlutterLocalNotificationsPlugin();
 
   static const int _id = 4201;
   static const String _channelId = 'reminders';
+  static const String _smartChannelId = 'smart_alerts';
 
   final FlutterLocalNotificationsPlugin _plugin;
   bool _initialized = false;
@@ -119,6 +145,24 @@ final class LocalNotificationsScheduler implements ReminderScheduler {
           'Reminders',
           importance: Importance.low,
           priority: Priority.low,
+        ),
+      ),
+    );
+  }
+
+  @override
+  Future<void> showSmartAlert(SmartAlertEvent event) async {
+    await _init();
+    await _plugin.show(
+      id: 7310 + event.channel.index,
+      title: 'GrowLink · ' + event.channel.name,
+      body: event.observedValue.toStringAsFixed(1),
+      notificationDetails: const NotificationDetails(
+        android: AndroidNotificationDetails(
+          _smartChannelId,
+          'GrowLink-Alarme',
+          importance: Importance.high,
+          priority: Priority.high,
         ),
       ),
     );
