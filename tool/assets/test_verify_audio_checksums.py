@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""Unit tests for verify_audio_checksums.py."""
+from __future__ import annotations
+
+import hashlib
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from verify_audio_checksums import main, verify_audio_tree
+
+
+class VerifyAudioChecksumsTest(unittest.TestCase):
+    def test_repo_audio_tree_passes(self) -> None:
+        errors = verify_audio_tree(Path("game_assets/audio"))
+        self.assertEqual(errors, [])
+        self.assertEqual(main(["--root", "game_assets/audio"]), 0)
+
+    def test_corrupted_file_fails(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "sfx").mkdir(parents=True)
+            (root / "sfx" / "PIXELARTVFX-CC0-LICENSE.txt").write_text("CC0")
+            audio = root / "sfx" / "ui_click_oneshot_QA.ogg"
+            audio.write_bytes(b"original-bytes")
+            digest = hashlib.sha256(b"original-bytes").hexdigest()
+            (root / "sfx" / "assets_meta.json").write_text(
+                json.dumps({"audio": [{"file": audio.name, "sha256": digest}]})
+            )
+            self.assertEqual(verify_audio_tree(root), [])
+
+            audio.write_bytes(b"corrupted-bytes")
+            errors = verify_audio_tree(root)
+            self.assertEqual(len(errors), 1)
+            self.assertIn("SHA-256 mismatch", errors[0])
+            self.assertEqual(main(["--root", str(root)]), 1)
+
+    def test_missing_file_and_license_fail(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "sfx").mkdir(parents=True)
+            (root / "sfx" / "assets_meta.json").write_text(
+                json.dumps(
+                    {
+                        "audio": [
+                            {
+                                "file": "missing.ogg",
+                                "sha256": "0" * 64,
+                            }
+                        ]
+                    }
+                )
+            )
+            errors = verify_audio_tree(root)
+            self.assertTrue(any("CC0 license" in e for e in errors))
+            self.assertTrue(any("Missing audio file" in e for e in errors))
+
+
+if __name__ == "__main__":
+    unittest.main()

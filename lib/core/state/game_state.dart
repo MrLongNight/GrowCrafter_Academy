@@ -28,6 +28,9 @@ final class GameState {
         'language': 'de',
         'examsEnabled': true,
         'reminderIntervalHours': null,
+        'musicVolume': GameSettings.defaultMusicVolume,
+        'sfxVolume': GameSettings.defaultSfxVolume,
+        'remindersEnabled': false,
       },
       'player': <String, Object?>{
         'appearance': <String, Object?>{},

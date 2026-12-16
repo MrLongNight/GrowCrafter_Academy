@@ -1024,5 +1024,20 @@
         "type": "Object"
       }
     }
+  },
+  "settings_audio_music": "Musik-Lautstärke",
+  "settings_audio_sfx": "Effekt-Lautstärke",
+  "settings_reminders_title": "Erinnerungen",
+  "settings_reminders_hint": "Optionale, neutrale Hinweise, wenn dein Zelt Aufmerksamkeit braucht. Standardmäßig aus.",
+  "reminder_notification_title": "GrowCrafter Academy",
+  "reminder_notification_body": "Dein Zelt wartet auf einen kurzen Check.",
+  "settings_reminders_interval_label": "Erinnerungsintervall",
+  "settings_reminders_interval_hours": "{hours} Std.",
+  "@settings_reminders_interval_hours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
   }
 }

@@ -41,14 +41,17 @@ when its end is reached, while preserving the permanent factor.
 
 Settings, player, wallet, unlock, room, time, equipment, room environment and plant sections are represented in memory by immutable `GameSettings`, `PlayerState`, `Wallet` (coin balance and typed ledger), `UnlockState`, `AcademyProgressState`, `RoomState`, `TimeState`, `EquipmentSetup`, `RoomEnvironment` and `PlantState` models. Each model validates its known fields, offers `copyWith`, and preserves unrecognized optional JSON fields for forward compatibility. `PlantState.substrateType` is either `light` or `preFertilized`; `slotIndex` is null only for manually constructed records or legacy overflow records beyond the three room slots. Inventory entries use `itemId`, positive `quantity` and optional non-negative measured `remainingUnits`. Harvest, journal, progress, RNG and simulation records remain deeply immutable JSON-compatible values until their owning feature tasks define their schemas. Known fields with invalid types, invalid timestamps, invalid balances, invalid ledger entries, unsupported languages or an invalid RNG state fail with `FormatException`. Ledger entries persist `atUtc`, direction, reason, positive amount and balance after the transaction. The first ledger entry may follow the initial 500-coin balance; thereafter each new entry records its resulting balance. Unknown entry metadata is retained.
 
-### Settings acceptance timestamps
+### Settings acceptance, audio & reminder fields
 
 | Field | Type | Purpose |
 |---|---|---|
 | `settings.ageConfirmedAtUtc` | string or null | UTC timestamp of the player's explicit confirmation that they are at least 18. No birth date or numeric age is collected or persisted. |
 | `settings.legalNoticeAcceptedAtUtc` | string or null | UTC timestamp when the player acknowledged the legal learning-game notice. |
+| `settings.musicVolume` | number (`0.0..1.0`) | Optional background-music volume; defaults to `0.6` when omitted in legacy v9 saves. |
+| `settings.sfxVolume` | number (`0.0..1.0`) | Optional UI/interaction sound-effects volume; defaults to `0.8` when omitted in legacy v9 saves. |
+| `settings.remindersEnabled` | boolean | Optional opt-in local reminder flag; defaults to `false` (off) when omitted. |
 
-Both values are optional ISO-8601 UTC timestamps. Missing or null values mean that the corresponding confirmation has not been recorded; malformed non-null values fail settings validation.
+Acceptance timestamps are optional ISO-8601 UTC strings; missing or null values mean that the corresponding confirmation has not been recorded, while malformed non-null values or out-of-range volumes fail settings validation.
 
 ### Academy progression namespace (schema v9)
 

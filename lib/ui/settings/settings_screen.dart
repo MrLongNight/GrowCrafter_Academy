@@ -23,8 +23,40 @@ class SettingsScreen extends StatelessWidget {
     this.onExportLogs,
     this.onOpenDebugMenu,
     this.debugMenuEnabled = false,
+    this.musicVolume,
+    this.sfxVolume,
+    this.onMusicVolumeChanged,
+    this.onSfxVolumeChanged,
+    this.remindersEnabled,
+    this.onRemindersEnabledChanged,
+    this.reminderIntervalHours,
+    this.onReminderIntervalHoursChanged,
     super.key,
   });
+
+  /// Music volume (0..1); the slider is hidden when null.
+  final ValueListenable<double>? musicVolume;
+
+  /// Sound-effect volume (0..1); the slider is hidden when null.
+  final ValueListenable<double>? sfxVolume;
+
+  /// Persists a changed music volume.
+  final ValueChanged<double>? onMusicVolumeChanged;
+
+  /// Persists a changed sound-effect volume.
+  final ValueChanged<double>? onSfxVolumeChanged;
+
+  /// Whether reminder notifications are enabled; hidden when null.
+  final ValueListenable<bool>? remindersEnabled;
+
+  /// Handles the reminder toggle (may request permission).
+  final ValueChanged<bool>? onRemindersEnabledChanged;
+
+  /// Configured reminder interval in hours (defaults to 24 when null).
+  final ValueListenable<int?>? reminderIntervalHours;
+
+  /// Persists a changed reminder interval in hours.
+  final ValueChanged<int>? onReminderIntervalHoursChanged;
 
   /// Current application locale; null means follow the device locale.
   final ValueListenable<Locale?> selectedLocale;
@@ -287,6 +319,72 @@ class SettingsScreen extends StatelessWidget {
                           ),
                         ),
                       ),
+                      if (musicVolume != null && onMusicVolumeChanged != null)
+                        _volumeTile(
+                          l10n.settings_audio_music,
+                          'settings-music-volume',
+                          musicVolume!,
+                          onMusicVolumeChanged!,
+                        ),
+                      if (sfxVolume != null && onSfxVolumeChanged != null)
+                        _volumeTile(
+                          l10n.settings_audio_sfx,
+                          'settings-sfx-volume',
+                          sfxVolume!,
+                          onSfxVolumeChanged!,
+                        ),
+                      if (remindersEnabled != null &&
+                          onRemindersEnabledChanged != null)
+                        ValueListenableBuilder<bool>(
+                          valueListenable: remindersEnabled!,
+                          builder: (context, on, _) => Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              SwitchListTile(
+                                key: const Key('settings-reminders-enabled'),
+                                title: Text(l10n.settings_reminders_title),
+                                subtitle: Text(l10n.settings_reminders_hint),
+                                value: on,
+                                onChanged: onRemindersEnabledChanged,
+                              ),
+                              if (on &&
+                                  reminderIntervalHours != null &&
+                                  onReminderIntervalHoursChanged != null)
+                                ValueListenableBuilder<int?>(
+                                  valueListenable: reminderIntervalHours!,
+                                  builder: (context, hours, _) => ListTile(
+                                    title: Text(
+                                      l10n.settings_reminders_interval_label,
+                                    ),
+                                    trailing: DropdownButton<int>(
+                                      key: const Key(
+                                        'settings-reminders-interval',
+                                      ),
+                                      value: const [12, 24, 48].contains(hours)
+                                          ? hours
+                                          : 24,
+                                      onChanged: (next) {
+                                        if (next != null) {
+                                          onReminderIntervalHoursChanged!(next);
+                                        }
+                                      },
+                                      items: [
+                                        for (final h in const [12, 24, 48])
+                                          DropdownMenuItem<int>(
+                                            value: h,
+                                            child: Text(
+                                              l10n.settings_reminders_interval_hours(
+                                                h,
+                                              ),
+                                            ),
+                                          ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                            ],
+                          ),
+                        ),
                       const Divider(),
                       ListTile(
                         key: const Key('settings-app-version'),
@@ -323,6 +421,26 @@ class SettingsScreen extends StatelessWidget {
       },
     );
   }
+
+  Widget _volumeTile(
+    String label,
+    String keyName,
+    ValueListenable<double> value,
+    ValueChanged<double> onChanged,
+  ) => ValueListenableBuilder<double>(
+    valueListenable: value,
+    builder: (context, v, _) => ListTile(
+      title: Text(label),
+      subtitle: Slider(
+        key: Key(keyName),
+        value: v,
+        divisions: 10,
+        label: '${(v * 100).round()} %',
+        semanticFormatterCallback: (x) => '${(x * 100).round()} %',
+        onChanged: onChanged,
+      ),
+    ),
+  );
 
   Widget _localeTile(String title, bool selected, VoidCallback onTap) =>
       ListTile(

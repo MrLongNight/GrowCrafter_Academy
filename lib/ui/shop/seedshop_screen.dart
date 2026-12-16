@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:growcrafter_academy/app/audio_service.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
 import 'package:growcrafter_academy/core/academy/academy_progress_service.dart';
 import 'package:growcrafter_academy/core/economy/inventory.dart';
@@ -20,13 +21,21 @@ import 'package:material_ui/material_ui.dart';
 /// disabling all 15 clone offers until Phase F1 + Legal Review.
 class SeedshopScreen extends ConsumerStatefulWidget {
   /// Creates the Seedshop screen.
-  const new({required this.onBack, this.animateScene = true, super.key});
+  const new({
+    required this.onBack,
+    this.animateScene = true,
+    this.onPlayAudio,
+    super.key,
+  });
 
   /// Returns to the previous screen.
   final VoidCallback onBack;
 
   /// Enables periodic sprite animation inside the `S02_seedshop` visual stage.
   final bool animateScene;
+
+  /// Optional audio cue hook triggered on seed-pack purchase actions.
+  final ValueChanged<AudioCue>? onPlayAudio;
 
   @override
   ConsumerState<SeedshopScreen> createState() => _SeedshopScreenState();
@@ -66,11 +75,13 @@ class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
       occurredAtUtc: ref.read(clockProvider).nowUtc(),
     );
     if (!result.succeeded) {
+      widget.onPlayAudio?.call(AudioCue.uiError);
       ScaffoldMessenger.maybeOf(context)?.showSnackBar(
         SnackBar(content: Text(_failureText(context, result.failure))),
       );
       return;
     }
+    widget.onPlayAudio?.call(AudioCue.uiConfirm);
     ref.read(gameSessionProvider.notifier)
       ..currentState = result.state
       ..scheduleSave();

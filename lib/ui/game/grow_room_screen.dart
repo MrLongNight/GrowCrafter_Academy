@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb;
 import 'package:flutter/services.dart';
 import 'package:flame/game.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:growcrafter_academy/app/audio_service.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
 import 'package:growcrafter_academy/core/economy/inventory.dart';
 import 'package:growcrafter_academy/core/economy/product_catalog.dart';
@@ -33,6 +34,7 @@ class GrowRoomScreen extends ConsumerStatefulWidget {
     this.utcOffsetFor,
     this.onOpenHarvest,
     this.onHapticFeedback,
+    this.onPlayAudio,
     super.key,
   });
 
@@ -47,6 +49,9 @@ class GrowRoomScreen extends ConsumerStatefulWidget {
 
   /// Optional haptic hook for embedding and deterministic widget tests.
   final VoidCallback? onHapticFeedback;
+
+  /// Optional audio cue hook triggered on grow-room interactions.
+  final ValueChanged<AudioCue>? onPlayAudio;
 
   @override
   ConsumerState<GrowRoomScreen> createState() => _GrowRoomScreenState();
@@ -67,6 +72,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
     _game = GrowRoomGame(
       plants: ref.read(gameSessionProvider)?.plants ?? const <PlantState>[],
     );
+    widget.onPlayAudio?.call(AudioCue.tentZip);
   }
 
   @override
@@ -628,6 +634,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                           plantId: plant.id,
                           amountMilliliters: _wateringAmount,
                         ),
+                        successCue: AudioCue.waterPour,
                       )
                     : null,
                 icon: const Icon(Icons.water_drop_outlined),
@@ -925,6 +932,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                               _fanSpeeds[fan.id] ??
                               _readNumber(fan.attributes['speed'], 1),
                         ),
+                        successCue: AudioCue.fanSwitch,
                       )
                     : null,
                 child: Text(
@@ -1119,8 +1127,10 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
 
   bool _runAction(
     GameState game,
-    ActionResult Function(ActionContext actionContext, String actionId) action,
-  ) {
+    ActionResult Function(ActionContext actionContext, String actionId)
+    action, {
+    AudioCue successCue = AudioCue.uiConfirm,
+  }) {
     final now = ref.read(clockProvider).nowUtc();
     final actionContext = _actionContext();
     final actionId =
@@ -1140,9 +1150,12 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
               defaultTargetPlatform == TargetPlatform.iOS)) {
         unawaited(HapticFeedback.lightImpact());
       }
+      widget.onPlayAudio?.call(successCue);
       final session = ref.read(gameSessionProvider.notifier);
       session.currentState = result.state;
       session.scheduleSave();
+    } else {
+      widget.onPlayAudio?.call(AudioCue.uiError);
     }
 
     if (!mounted) return result.succeeded;

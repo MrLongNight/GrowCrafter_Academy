@@ -1533,4 +1533,32 @@ class AppLocalizationsDe extends AppLocalizations {
   String dmi_growshop_locked_unlock(Object p0) {
     return 'Gesperrt · Freischaltung: $p0';
   }
+
+  @override
+  String get settings_audio_music => 'Musik-Lautstärke';
+
+  @override
+  String get settings_audio_sfx => 'Effekt-Lautstärke';
+
+  @override
+  String get settings_reminders_title => 'Erinnerungen';
+
+  @override
+  String get settings_reminders_hint =>
+      'Optionale, neutrale Hinweise, wenn dein Zelt Aufmerksamkeit braucht. Standardmäßig aus.';
+
+  @override
+  String get reminder_notification_title => 'GrowCrafter Academy';
+
+  @override
+  String get reminder_notification_body =>
+      'Dein Zelt wartet auf einen kurzen Check.';
+
+  @override
+  String get settings_reminders_interval_label => 'Erinnerungsintervall';
+
+  @override
+  String settings_reminders_interval_hours(int hours) {
+    return '$hours Std.';
+  }
 }

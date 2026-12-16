@@ -24,8 +24,17 @@ final class GameSettings {
     this.reminderIntervalHours,
     this.ageConfirmedAtUtc,
     this.legalNoticeAcceptedAtUtc,
+    this.musicVolume = defaultMusicVolume,
+    this.sfxVolume = defaultSfxVolume,
+    this.remindersEnabled = false,
     Map<String, Object?> additionalFields = const {},
   }) : additionalFields = freezeJsonObject(additionalFields) {
+    if (!(musicVolume >= 0 && musicVolume <= 1)) {
+      throw ArgumentError.value(musicVolume, 'musicVolume');
+    }
+    if (!(sfxVolume >= 0 && sfxVolume <= 1)) {
+      throw ArgumentError.value(sfxVolume, 'sfxVolume');
+    }
     if (language != 'de' && language != 'en') {
       throw ArgumentError.value(language, 'language');
     }
@@ -65,9 +74,25 @@ final class GameSettings {
         'Invalid settings.reminderIntervalHours value.',
       );
     }
+    final rawMusic = json['musicVolume'];
+    final rawSfx = json['sfxVolume'];
+    final rawReminders = json['remindersEnabled'];
+    if (rawMusic != null &&
+        (rawMusic is! num || rawMusic < 0 || rawMusic > 1)) {
+      throw const FormatException('Invalid settings.musicVolume value.');
+    }
+    if (rawSfx != null && (rawSfx is! num || rawSfx < 0 || rawSfx > 1)) {
+      throw const FormatException('Invalid settings.sfxVolume value.');
+    }
+    if (rawReminders != null && rawReminders is! bool) {
+      throw const FormatException('Invalid settings.remindersEnabled value.');
+    }
     return GameSettings(
       language: language,
       examsEnabled: examsEnabled,
+      musicVolume: (rawMusic as num?)?.toDouble() ?? defaultMusicVolume,
+      sfxVolume: (rawSfx as num?)?.toDouble() ?? defaultSfxVolume,
+      remindersEnabled: rawReminders as bool? ?? false,
       reminderIntervalHours: rawReminder as int?,
       ageConfirmedAtUtc: _readOptionalUtcDate(
         rawAgeConfirmation as String?,
@@ -83,9 +108,27 @@ final class GameSettings {
         'reminderIntervalHours',
         'ageConfirmedAtUtc',
         'legalNoticeAcceptedAtUtc',
+        'musicVolume',
+        'sfxVolume',
+        'remindersEnabled',
       }),
     );
   }
+
+  /// Default music volume (0..1).
+  static const double defaultMusicVolume = 0.6;
+
+  /// Default sound-effect volume (0..1).
+  static const double defaultSfxVolume = 0.8;
+
+  /// Music volume between 0 and 1.
+  final double musicVolume;
+
+  /// Sound-effect volume between 0 and 1.
+  final double sfxVolume;
+
+  /// Whether the player opted in to local reminder notifications (default off).
+  final bool remindersEnabled;
 
   /// Current application language, restricted to supported locales.
   final String language;
@@ -116,8 +159,14 @@ final class GameSettings {
     bool clearAgeConfirmedAtUtc = false,
     DateTime? legalNoticeAcceptedAtUtc,
     bool clearLegalNoticeAcceptedAtUtc = false,
+    double? musicVolume,
+    double? sfxVolume,
+    bool? remindersEnabled,
     Map<String, Object?>? additionalFields,
   }) => GameSettings(
+    musicVolume: musicVolume ?? this.musicVolume,
+    sfxVolume: sfxVolume ?? this.sfxVolume,
+    remindersEnabled: remindersEnabled ?? this.remindersEnabled,
     language: language ?? this.language,
     examsEnabled: examsEnabled ?? this.examsEnabled,
     reminderIntervalHours: clearReminderIntervalHours
@@ -138,6 +187,9 @@ final class GameSettings {
     'language': language,
     'examsEnabled': examsEnabled,
     'reminderIntervalHours': reminderIntervalHours,
+    'musicVolume': musicVolume,
+    'sfxVolume': sfxVolume,
+    'remindersEnabled': remindersEnabled,
     if (ageConfirmedAtUtc != null)
       'ageConfirmedAtUtc': ageConfirmedAtUtc!.toUtc().toIso8601String(),
     if (legalNoticeAcceptedAtUtc != null)

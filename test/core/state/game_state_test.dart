@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
+import 'package:growcrafter_academy/core/state/game_state_models.dart';
 import 'package:growcrafter_academy/core/state/save_migrator.dart';
 import 'package:growcrafter_academy/core/time/time_controller.dart';
 
@@ -48,6 +49,9 @@ void main() {
         'language': 'en',
         'examsEnabled': false,
         'reminderIntervalHours': 24,
+        'musicVolume': GameSettings.defaultMusicVolume,
+        'sfxVolume': GameSettings.defaultSfxVolume,
+        'remindersEnabled': false,
       };
       json['time'] = <String, Object?>{
         'permanentFactor': 'x1',

@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:growcrafter_academy/app/audio_service.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
 import 'package:growcrafter_academy/core/academy/academy_progress.dart';
 import 'package:growcrafter_academy/core/academy/academy_progress_service.dart';
@@ -47,6 +48,7 @@ class AcademyScreen extends ConsumerStatefulWidget {
     required this.onBack,
     this.contentResolver,
     this.initialFocusId,
+    this.onPlayAudio,
     super.key,
   });
 
@@ -59,6 +61,9 @@ class AcademyScreen extends ConsumerStatefulWidget {
 
   /// Optional unit or learning-link ID to highlight on open.
   final String? initialFocusId;
+
+  /// Optional audio cue hook triggered on learning completion and exams.
+  final ValueChanged<AudioCue>? onPlayAudio;
 
   @override
   ConsumerState<AcademyScreen> createState() => _AcademyScreenState();
@@ -125,6 +130,9 @@ class _AcademyScreenState extends ConsumerState<AcademyScreen> {
       ..scheduleSave();
     if (stageRes.events.isNotEmpty) {
       session.pendingEvents = stageRes.events;
+    }
+    if (!examPassed) {
+      widget.onPlayAudio?.call(AudioCue.uiConfirm);
     }
   }
 
@@ -471,7 +479,12 @@ class _AcademyScreenState extends ConsumerState<AcademyScreen> {
     final passed = await showDialog<bool>(
       context: context,
       barrierDismissible: false,
-      builder: (_) => _ExamDialog(attempt: attempt, engine: engine),
+      builder: (_) => _ExamDialog(
+        attempt: attempt,
+        engine: engine,
+        onResult: (ok) =>
+            widget.onPlayAudio?.call(ok ? AudioCue.levelUp : AudioCue.uiError),
+      ),
     );
     if (passed == true && mounted) {
       _completeUnit(tree: tree, stage: stage, unit: unit, examPassed: true);
@@ -480,10 +493,15 @@ class _AcademyScreenState extends ConsumerState<AcademyScreen> {
 }
 
 class _ExamDialog extends StatefulWidget {
-  const _ExamDialog({required this.attempt, required this.engine});
+  const _ExamDialog({
+    required this.attempt,
+    required this.engine,
+    this.onResult,
+  });
 
   final ExamAttempt attempt;
   final ExamEngine engine;
+  final ValueChanged<bool>? onResult;
 
   @override
   State<_ExamDialog> createState() => _ExamDialogState();
@@ -560,12 +578,14 @@ class _ExamDialogState extends State<_ExamDialog> {
             key: const Key('exam-submit'),
             onPressed: selected == null
                 ? null
-                : () => setState(() {
-                    _result = widget.engine.submit(
+                : () {
+                    final examResult = widget.engine.submit(
                       attempt: widget.attempt,
                       answersByQuestionId: _answers,
                     );
-                  }),
+                    widget.onResult?.call(examResult.passed);
+                    setState(() => _result = examResult);
+                  },
             child: Text(AppLocalizations.of(context)!.academy_ui_submit),
           ),
       ],

@@ -1,6 +1,7 @@
 import 'package:flame/game.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:growcrafter_academy/app/audio_service.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
 import 'package:growcrafter_academy/core/jobs/job_def.dart';
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
@@ -22,6 +23,7 @@ void main() {
     Duration Function(DateTime utcInstant)? utcOffsetFor,
     DateTime? nowUtc,
     VoidCallback? onHapticFeedback,
+    ValueChanged<AudioCue>? onPlayAudio,
   }) async {
     final currentTime = nowUtc ?? DateTime.utc(2026, 12, 15, 10);
     final initial = GameState.initial(
@@ -106,6 +108,7 @@ void main() {
             currentJob: currentJob,
             utcOffsetFor: utcOffsetFor,
             onHapticFeedback: onHapticFeedback,
+            onPlayAudio: onPlayAudio,
           ),
         ),
       ),
@@ -467,6 +470,30 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
 
     expect(container.read(gameSessionProvider)!.plants, isEmpty);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('emits tentZip, waterPour and fanSwitch audio cues', (
+    tester,
+  ) async {
+    final cues = <AudioCue>[];
+    await pumpGrowRoom(tester, onPlayAudio: cues.add);
+
+    expect(cues, contains(AudioCue.tentZip));
+
+    final waterBtn = find.byKey(const Key('grow-water-plant-1'));
+    await tester.ensureVisible(waterBtn);
+    await tester.pump();
+    await tester.tap(waterBtn);
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(cues, contains(AudioCue.waterPour));
+
+    final fanBtn = find.byKey(const Key('grow-save-fan-exhaust_fan'));
+    await tester.ensureVisible(fanBtn);
+    await tester.pump();
+    await tester.tap(fanBtn);
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(cues, contains(AudioCue.fanSwitch));
     expect(tester.takeException(), isNull);
   });
 }

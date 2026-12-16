@@ -1,0 +1,132 @@
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+
+/// Platform scheduler abstraction (fakeable in tests).
+abstract interface class ReminderScheduler {
+  /// Asks the OS for notification permission; returns whether it is granted.
+  Future<bool> requestPermission();
+
+  /// Replaces any scheduled reminder with a repeating one.
+  Future<void> scheduleRepeating({
+    required Duration interval,
+    required String title,
+    required String body,
+  });
+
+  /// Cancels the scheduled reminder.
+  Future<void> cancel();
+}
+
+/// Reminder interval used when the player configured none.
+const Duration defaultReminderInterval = Duration(hours: 24);
+
+/// Resolves the repeat interval from the optional player setting.
+Duration reminderIntervalFor(int? hours) => hours == null || hours < 1
+    ? defaultReminderInterval
+    : Duration(hours: hours);
+
+/// Opt-in reminder logic: permission is requested only when enabling.
+class ReminderController {
+  /// Creates the controller.
+  const ReminderController(this._scheduler);
+
+  final ReminderScheduler _scheduler;
+
+  /// Enables or disables reminders. Returns the resulting enabled state
+  /// (false when the player denied the permission).
+  Future<bool> setEnabled({
+    required bool enabled,
+    required int? intervalHours,
+    required String title,
+    required String body,
+  }) async {
+    if (!enabled) {
+      await _scheduler.cancel();
+      return false;
+    }
+    if (!await _scheduler.requestPermission()) {
+      await _scheduler.cancel();
+      return false;
+    }
+    await _scheduler.scheduleRepeating(
+      interval: reminderIntervalFor(intervalHours),
+      title: title,
+      body: body,
+    );
+    return true;
+  }
+
+  /// Re-applies an already enabled reminder (for example after a language
+  /// change or app start) without prompting for permission.
+  Future<void> refresh({
+    required int? intervalHours,
+    required String title,
+    required String body,
+  }) => _scheduler.scheduleRepeating(
+    interval: reminderIntervalFor(intervalHours),
+    title: title,
+    body: body,
+  );
+}
+
+/// `flutter_local_notifications` backed scheduler (Android).
+final class LocalNotificationsScheduler implements ReminderScheduler {
+  /// Creates the scheduler.
+  LocalNotificationsScheduler([FlutterLocalNotificationsPlugin? plugin])
+    : _plugin = plugin ?? FlutterLocalNotificationsPlugin();
+
+  static const int _id = 4201;
+  static const String _channelId = 'reminders';
+
+  final FlutterLocalNotificationsPlugin _plugin;
+  bool _initialized = false;
+
+  Future<void> _init() async {
+    if (_initialized) return;
+    await _plugin.initialize(
+      settings: const InitializationSettings(
+        android: AndroidInitializationSettings('ic_launcher'),
+      ),
+    );
+    _initialized = true;
+  }
+
+  @override
+  Future<bool> requestPermission() async {
+    await _init();
+    final android = _plugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >();
+    return await android?.requestNotificationsPermission() ?? false;
+  }
+
+  @override
+  Future<void> scheduleRepeating({
+    required Duration interval,
+    required String title,
+    required String body,
+  }) async {
+    await _init();
+    await _plugin.periodicallyShowWithDuration(
+      id: _id,
+      repeatDurationInterval: interval,
+      title: title,
+      body: body,
+      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      notificationDetails: const NotificationDetails(
+        android: AndroidNotificationDetails(
+          _channelId,
+          'Reminders',
+          importance: Importance.low,
+          priority: Priority.low,
+        ),
+      ),
+    );
+  }
+
+  @override
+  Future<void> cancel() async {
+    await _init();
+    await _plugin.cancel(id: _id);
+  }
+}

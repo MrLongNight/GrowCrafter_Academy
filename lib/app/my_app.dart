@@ -5,8 +5,10 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:growcrafter_academy/app/app_lifecycle_service.dart';
+import 'package:growcrafter_academy/app/audio_service.dart';
 import 'package:growcrafter_academy/app/foreground_ticker.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
+import 'package:growcrafter_academy/app/reminder_service.dart';
 import 'package:growcrafter_academy/core/academy/academy_progress_service.dart';
 import 'package:growcrafter_academy/core/academy/academy_skill_tree.dart';
 import 'package:growcrafter_academy/core/economy/product_catalog.dart';
@@ -22,6 +24,7 @@ import 'package:growcrafter_academy/core/sim/harvest/death_report.dart';
 import 'package:growcrafter_academy/core/sim/plant_state.dart';
 import 'package:growcrafter_academy/core/sim/simulation_engine.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
+import 'package:growcrafter_academy/core/state/game_state_models.dart';
 import 'package:growcrafter_academy/core/time/sim_clock.dart';
 import 'package:growcrafter_academy/core/time/time_controller.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
@@ -56,7 +59,17 @@ class MyApp extends ConsumerStatefulWidget {
     this.enableIntro = true,
     this.currentJob,
     this.utcOffsetFor,
+    this.reminderScheduler,
+    this.audioBackend,
   });
+
+  /// Optional reminder scheduler override; defaults to local notifications
+  /// when the runtime lifecycle is enabled.
+  final ReminderScheduler? reminderScheduler;
+
+  /// Optional audio backend override (defaults to `audioplayers` at runtime and
+  /// silence in widget tests with `enableLifecycle: false`).
+  final AudioBackend? audioBackend;
 
   /// Whether this app instance should attach its runtime lifecycle services.
   final bool enableLifecycle;
@@ -95,9 +108,13 @@ const _characterPresetIds = <String>{
   'urban_grower',
 };
 
-class _MyAppState extends ConsumerState<MyApp> {
+class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
   final ValueNotifier<Locale?> _selectedLocale = ValueNotifier(null);
   final ValueNotifier<bool> _examsEnabled = ValueNotifier(true);
+  final ValueNotifier<bool> _remindersEnabled = ValueNotifier(false);
+  final ValueNotifier<int?> _reminderIntervalHours = ValueNotifier(null);
+  late final AudioService _audio;
+  ReminderController? _reminders;
   final ValueNotifier<SpeedFactor> _timeFactor = ValueNotifier(SpeedFactor.x1);
   bool _hasPendingLocalePreference = false;
   bool _hasPendingExamPreference = false;
@@ -133,13 +150,42 @@ class _MyAppState extends ConsumerState<MyApp> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _audio = AudioService(
+      backend:
+          widget.audioBackend ??
+          (widget.enableLifecycle
+              ? AudioplayersBackend()
+              : const SilentAudioBackend()),
+      availableAssets: <String>{},
+    );
     _sessionReady = !widget.enableLifecycle;
+    final scheduler =
+        widget.reminderScheduler ??
+        (widget.enableLifecycle ? LocalNotificationsScheduler() : null);
+    if (scheduler != null) _reminders = ReminderController(scheduler);
     _showIntro =
         widget.showMainMenu && widget.enableIntro && !widget.enableLifecycle;
     if (widget.enableLifecycle) unawaited(_initializeLifecycle());
   }
 
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    switch (state) {
+      case AppLifecycleState.paused:
+      case AppLifecycleState.inactive:
+      case AppLifecycleState.hidden:
+        unawaited(_audio.pauseMusic());
+      case AppLifecycleState.resumed:
+        unawaited(_audio.resumeMusic());
+      case AppLifecycleState.detached:
+        unawaited(_audio.stopMusic());
+    }
+  }
+
   Future<void> _initializeLifecycle() async {
+    final audioAssets = await AudioService.discoverBundledAssets();
+    _audio.updateAvailableAssets(audioAssets);
     final source = await rootBundle.loadString('assets/data/strains.json');
     final seedCatalogRaw = await rootBundle.loadString(
       'assets/data/seedshop_catalog.json',
@@ -203,7 +249,7 @@ class _MyAppState extends ConsumerState<MyApp> {
         if (!_hasPendingLocalePreference) {
           _selectedLocale.value = Locale(loadedState.settings.language);
         }
-        session.currentState = loadedState.copyWith(
+        final updatedState = loadedState.copyWith(
           settings: loadedState.settings.copyWith(
             language: effectiveLanguage,
             examsEnabled: _hasPendingExamPreference
@@ -216,14 +262,17 @@ class _MyAppState extends ConsumerState<MyApp> {
                 : loadedState.time.permanentFactor,
           ),
         );
+        session.currentState = updatedState;
         _hasPendingLocalePreference = false;
         _hasPendingExamPreference = false;
         _hasPendingTimeFactorPreference = false;
+        _applyAudioReminderSettings(updatedState.settings);
         session.scheduleSave();
       } else {
         _selectedLocale.value = Locale(loadedState.settings.language);
         _examsEnabled.value = loadedState.settings.examsEnabled;
         _timeFactor.value = loadedState.time.permanentFactor;
+        _applyAudioReminderSettings(loadedState.settings);
       }
     }
     final currentSettings = session.currentState?.settings;
@@ -252,9 +301,13 @@ class _MyAppState extends ConsumerState<MyApp> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _lifecycle?.dispose();
     _selectedLocale.dispose();
     _examsEnabled.dispose();
+    _remindersEnabled.dispose();
+    _reminderIntervalHours.dispose();
+    _audio.dispose();
     _timeFactor.dispose();
     super.dispose();
   }
@@ -441,6 +494,7 @@ class _MyAppState extends ConsumerState<MyApp> {
       _selectedLocale.value = Locale(restored.settings.language);
       _examsEnabled.value = restored.settings.examsEnabled;
       _timeFactor.value = restored.time.permanentFactor;
+      _applyAudioReminderSettings(restored.settings);
       return null;
     } on Object catch (error) {
       return 'Import fehlgeschlagen: $error';
@@ -522,6 +576,15 @@ class _MyAppState extends ConsumerState<MyApp> {
       onDeleteSave: _deleteSave,
       onLocaleChanged: _updateLocale,
       onExamsEnabledChanged: _updateExamsEnabled,
+      musicVolume: _audio.musicVolume,
+      sfxVolume: _audio.sfxVolume,
+      onMusicVolumeChanged: _updateMusicVolume,
+      onSfxVolumeChanged: _updateSfxVolume,
+      remindersEnabled: _remindersEnabled,
+      onRemindersEnabledChanged: (on) => unawaited(_updateReminders(on)),
+      reminderIntervalHours: _reminderIntervalHours,
+      onReminderIntervalHoursChanged: (h) =>
+          unawaited(_updateReminderInterval(h)),
       onExportSave: _exportSaveJson,
       onImportSave: _importSaveJson,
       debugMenuEnabled: kDebugMode,
@@ -533,6 +596,7 @@ class _MyAppState extends ConsumerState<MyApp> {
       currentJob: _effectiveJob,
       utcOffsetFor: _effectiveUtcOffsetFor,
       onOpenHarvest: () => _pushRoute(_AppRoute.harvest),
+      onPlayAudio: _playAudioCue,
     ),
     _AppRoute.harvest => Builder(
       builder: (routeContext) =>
@@ -542,15 +606,20 @@ class _MyAppState extends ConsumerState<MyApp> {
       builder: (routeContext) => DmiGrowshopScreen(
         onBack: () => Navigator.of(routeContext).pop(),
         onOpenSeedshop: () => _pushRoute(_AppRoute.seedshop),
+        onPlayAudio: _playAudioCue,
       ),
     ),
     _AppRoute.seedshop => Builder(
-      builder: (routeContext) =>
-          SeedshopScreen(onBack: () => Navigator.of(routeContext).pop()),
+      builder: (routeContext) => SeedshopScreen(
+        onBack: () => Navigator.of(routeContext).pop(),
+        onPlayAudio: _playAudioCue,
+      ),
     ),
     _AppRoute.academy => Builder(
-      builder: (routeContext) =>
-          AcademyScreen(onBack: () => Navigator.of(routeContext).pop()),
+      builder: (routeContext) => AcademyScreen(
+        onBack: () => Navigator.of(routeContext).pop(),
+        onPlayAudio: _playAudioCue,
+      ),
     ),
     _AppRoute.journal => Builder(
       builder: (routeContext) =>
@@ -564,6 +633,8 @@ class _MyAppState extends ConsumerState<MyApp> {
       onAdvancePlantStage: _debugAdvancePlantStage,
     ),
   };
+
+  void _playAudioCue(AudioCue cue) => unawaited(_audio.play(cue));
 
   void _openSettings() => _pushRoute(_AppRoute.settings);
 
@@ -584,10 +655,15 @@ class _MyAppState extends ConsumerState<MyApp> {
           reminderIntervalHours: previous.settings.reminderIntervalHours,
           ageConfirmedAtUtc: previous.settings.ageConfirmedAtUtc,
           legalNoticeAcceptedAtUtc: previous.settings.legalNoticeAcceptedAtUtc,
+          musicVolume: previous.settings.musicVolume,
+          sfxVolume: previous.settings.sfxVolume,
+          remindersEnabled: previous.settings.remindersEnabled,
         ),
       );
     }
     _examsEnabled.value = next.settings.examsEnabled;
+    _remindersEnabled.value = next.settings.remindersEnabled;
+    _reminderIntervalHours.value = next.settings.reminderIntervalHours;
     _timeFactor.value = next.time.permanentFactor;
     _hasPendingLocalePreference = false;
     _hasPendingExamPreference = false;
@@ -683,13 +759,15 @@ class _MyAppState extends ConsumerState<MyApp> {
       _hasPendingLocalePreference = true;
       return;
     }
+    final nextSettings = current.settings.copyWith(
+      language: _resolvedLanguageCode(locale),
+    );
     session
-      ..currentState = current.copyWith(
-        settings: current.settings.copyWith(
-          language: _resolvedLanguageCode(locale),
-        ),
-      )
+      ..currentState = current.copyWith(settings: nextSettings)
       ..scheduleSave();
+    if (_remindersEnabled.value) {
+      unawaited(_refreshReminder(nextSettings));
+    }
   }
 
   void _updateExamsEnabled(bool enabled) {
@@ -706,6 +784,95 @@ class _MyAppState extends ConsumerState<MyApp> {
     session.scheduleSave();
   }
 
+  void _patchSettings(GameSettings Function(GameSettings) patch) {
+    final session = ref.read(gameSessionProvider.notifier);
+    final current = session.currentState;
+    if (current == null) return;
+    session.currentState = current.copyWith(settings: patch(current.settings));
+    session.scheduleSave();
+  }
+
+  void _applyAudioReminderSettings(GameSettings settings) {
+    _audio.setSfxVolume(settings.sfxVolume);
+    unawaited(_audio.setMusicVolume(settings.musicVolume));
+    _remindersEnabled.value = settings.remindersEnabled;
+    _reminderIntervalHours.value = settings.reminderIntervalHours;
+    if (settings.remindersEnabled) unawaited(_refreshReminder(settings));
+    final track = _audio.firstAvailableMusicAsset();
+    if (track != null &&
+        settings.musicVolume > 0 &&
+        _audio.currentMusicAsset == null) {
+      unawaited(_audio.startMusic(track));
+    }
+  }
+
+  void _updateMusicVolume(double value) {
+    unawaited(_audio.setMusicVolume(value));
+    if (value > 0 && _audio.currentMusicAsset == null) {
+      final track = _audio.firstAvailableMusicAsset();
+      if (track != null) unawaited(_audio.startMusic(track));
+    }
+    _patchSettings((s) => s.copyWith(musicVolume: value));
+  }
+
+  void _updateSfxVolume(double value) {
+    _audio.setSfxVolume(value);
+    _patchSettings((s) => s.copyWith(sfxVolume: value));
+  }
+
+  AppLocalizations _reminderTexts([String? overrideLanguage]) {
+    final lang =
+        overrideLanguage ??
+        ref
+            .read(gameSessionProvider.notifier)
+            .currentState
+            ?.settings
+            .language ??
+        _resolvedLanguageCode(_selectedLocale.value);
+    return lookupAppLocalizations(Locale(lang == 'en' ? 'en' : 'de'));
+  }
+
+  Future<void> _refreshReminder(GameSettings settings) async {
+    final texts = _reminderTexts(settings.language);
+    await _reminders?.refresh(
+      intervalHours: settings.reminderIntervalHours,
+      title: texts.reminder_notification_title,
+      body: texts.reminder_notification_body,
+    );
+  }
+
+  Future<void> _updateReminders(bool enabled) async {
+    final texts = _reminderTexts();
+    final interval = ref
+        .read(gameSessionProvider.notifier)
+        .currentState
+        ?.settings
+        .reminderIntervalHours;
+    final result =
+        await _reminders?.setEnabled(
+          enabled: enabled,
+          intervalHours: interval,
+          title: texts.reminder_notification_title,
+          body: texts.reminder_notification_body,
+        ) ??
+        enabled;
+    if (!mounted) return;
+    _remindersEnabled.value = result;
+    _patchSettings((s) => s.copyWith(remindersEnabled: result));
+  }
+
+  Future<void> _updateReminderInterval(int hours) async {
+    _reminderIntervalHours.value = hours;
+    _patchSettings((s) => s.copyWith(reminderIntervalHours: hours));
+    final updated = ref
+        .read(gameSessionProvider.notifier)
+        .currentState
+        ?.settings;
+    if (updated != null && updated.remindersEnabled) {
+      await _refreshReminder(updated);
+    }
+  }
+
   Future<void> _deleteSave() async {
     final session = ref.read(gameSessionProvider.notifier);
     await session.deleteSave();
@@ -717,6 +884,16 @@ class _MyAppState extends ConsumerState<MyApp> {
     );
     _selectedLocale.value = null;
     _examsEnabled.value = true;
+    _remindersEnabled.value = false;
+    _reminderIntervalHours.value = null;
+    unawaited(
+      _reminders?.setEnabled(
+        enabled: false,
+        intervalHours: null,
+        title: '',
+        body: '',
+      ),
+    );
     _timeFactor.value = SpeedFactor.x1;
     _hasPendingLocalePreference = false;
     _hasPendingExamPreference = false;

@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:growcrafter_academy/app/audio_service.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
 import 'package:growcrafter_academy/core/academy/academy_progress_service.dart';
 import 'package:growcrafter_academy/core/economy/growshop_equipment_mapping.dart';
@@ -22,6 +23,7 @@ class DmiGrowshopScreen extends ConsumerStatefulWidget {
     required this.onBack,
     this.onOpenSeedshop,
     this.animateScene = true,
+    this.onPlayAudio,
     super.key,
   });
 
@@ -33,6 +35,9 @@ class DmiGrowshopScreen extends ConsumerStatefulWidget {
 
   /// Enables periodic sprite animation inside the `S01_growshop` visual stage.
   final bool animateScene;
+
+  /// Optional audio cue hook triggered on purchase or equip actions.
+  final ValueChanged<AudioCue>? onPlayAudio;
 
   @override
   ConsumerState<DmiGrowshopScreen> createState() => _DmiGrowshopScreenState();
@@ -85,11 +90,13 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
       occurredAtUtc: ref.read(clockProvider).nowUtc(),
     );
     if (!result.succeeded) {
+      widget.onPlayAudio?.call(AudioCue.uiError);
       ScaffoldMessenger.maybeOf(context)?.showSnackBar(
         SnackBar(content: Text(_failureLabel(context, result.failure))),
       );
       return;
     }
+    widget.onPlayAudio?.call(AudioCue.uiConfirm);
     ref.read(gameSessionProvider.notifier)
       ..currentState = result.state
       ..scheduleSave();
@@ -110,11 +117,13 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
   ) {
     final result = service.equipItem(state: game, productId: productId);
     if (!result.succeeded) {
+      widget.onPlayAudio?.call(AudioCue.uiError);
       ScaffoldMessenger.maybeOf(context)?.showSnackBar(
         SnackBar(content: Text(_failureLabel(context, result.failure))),
       );
       return;
     }
+    widget.onPlayAudio?.call(AudioCue.uiConfirm);
     ref.read(gameSessionProvider.notifier)
       ..currentState = result.state
       ..scheduleSave();

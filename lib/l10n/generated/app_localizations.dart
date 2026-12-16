@@ -2673,6 +2673,54 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Gesperrt · Freischaltung: {p0}'**
   String dmi_growshop_locked_unlock(Object p0);
+
+  /// No description provided for @settings_audio_music.
+  ///
+  /// In de, this message translates to:
+  /// **'Musik-Lautstärke'**
+  String get settings_audio_music;
+
+  /// No description provided for @settings_audio_sfx.
+  ///
+  /// In de, this message translates to:
+  /// **'Effekt-Lautstärke'**
+  String get settings_audio_sfx;
+
+  /// No description provided for @settings_reminders_title.
+  ///
+  /// In de, this message translates to:
+  /// **'Erinnerungen'**
+  String get settings_reminders_title;
+
+  /// No description provided for @settings_reminders_hint.
+  ///
+  /// In de, this message translates to:
+  /// **'Optionale, neutrale Hinweise, wenn dein Zelt Aufmerksamkeit braucht. Standardmäßig aus.'**
+  String get settings_reminders_hint;
+
+  /// No description provided for @reminder_notification_title.
+  ///
+  /// In de, this message translates to:
+  /// **'GrowCrafter Academy'**
+  String get reminder_notification_title;
+
+  /// No description provided for @reminder_notification_body.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Zelt wartet auf einen kurzen Check.'**
+  String get reminder_notification_body;
+
+  /// No description provided for @settings_reminders_interval_label.
+  ///
+  /// In de, this message translates to:
+  /// **'Erinnerungsintervall'**
+  String get settings_reminders_interval_label;
+
+  /// No description provided for @settings_reminders_interval_hours.
+  ///
+  /// In de, this message translates to:
+  /// **'{hours} Std.'**
+  String settings_reminders_interval_hours(int hours);
 }
 
 class _AppLocalizationsDelegate

@@ -1,0 +1,123 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:growcrafter_academy/app/audio_service.dart';
+
+final class _Fake implements AudioBackend {
+  final played = <(String, double)>[];
+  double? music;
+  String? musicTrack;
+  bool paused = false;
+  bool resumed = false;
+  bool stopped = false;
+  bool disposed = false;
+
+  @override
+  Future<void> playSfx(String p, double v) async => played.add((p, v));
+
+  @override
+  Future<void> playMusic(String p, double v) async {
+    musicTrack = p;
+    music = v;
+  }
+
+  @override
+  Future<void> setMusicVolume(double v) async => music = v;
+
+  @override
+  Future<void> pauseMusic() async => paused = true;
+
+  @override
+  Future<void> resumeMusic() async => resumed = true;
+
+  @override
+  Future<void> stopMusic() async => stopped = true;
+
+  @override
+  Future<void> dispose() async => disposed = true;
+}
+
+void main() {
+  test(
+    'plays bundled cue (including _oneshot stems), skips missing/muted',
+    () async {
+      final fake = _Fake();
+      final s = AudioService(
+        backend: fake,
+        availableAssets: {'assets/audio/sfx/ui_confirm_oneshot.ogg'},
+        sfxVolume: 0.5,
+      );
+      expect(
+        s.resolveCuePath(AudioCue.uiConfirm),
+        'assets/audio/sfx/ui_confirm_oneshot.ogg',
+      );
+      await s.play(AudioCue.uiConfirm);
+      await s.play(AudioCue.waterPour);
+      expect(fake.played, [('assets/audio/sfx/ui_confirm_oneshot.ogg', 0.5)]);
+      s.setSfxVolume(0);
+      await s.play(AudioCue.uiConfirm);
+      expect(fake.played.length, 1);
+      s.setSfxVolume(7);
+      expect(s.sfxVolume.value, 1);
+      s.dispose();
+      expect(fake.disposed, isTrue);
+    },
+  );
+
+  test(
+    'resolves alternate stems & updates bundled catalog dynamically',
+    () async {
+      final fake = _Fake();
+      final s = AudioService(backend: fake, availableAssets: <String>{});
+      expect(s.isAvailable(AudioCue.fanSwitch), isFalse);
+      s.updateAvailableAssets({
+        'assets/audio/sfx/lever_pull_oneshot.ogg',
+        'assets/audio/music/b_loop.ogg',
+        'assets/audio/music/a_loop.ogg',
+      });
+      expect(s.isAvailable(AudioCue.fanSwitch), isTrue);
+      expect(s.firstAvailableMusicAsset(), 'assets/audio/music/a_loop.ogg');
+      await s.play(AudioCue.fanSwitch);
+      expect(fake.played, [('assets/audio/sfx/lever_pull_oneshot.ogg', 0.8)]);
+      s.dispose();
+    },
+  );
+
+  test('music volume & lifecycle pause/resume work independently', () async {
+    final fake = _Fake();
+    final s = AudioService(
+      backend: fake,
+      availableAssets: {'assets/audio/music/a.ogg'},
+    );
+    await s.resumeMusic();
+    expect(fake.resumed, isFalse);
+
+    await s.startMusic('assets/audio/music/missing.ogg');
+    expect(fake.music, isNull);
+
+    await s.startMusic('assets/audio/music/a.ogg');
+    expect(
+      (s.currentMusicAsset, fake.music),
+      ('assets/audio/music/a.ogg', 0.6),
+    );
+
+    await s.pauseMusic();
+    await s.resumeMusic();
+    expect((fake.paused, fake.resumed), (true, true));
+
+    await s.setMusicVolume(0.2);
+    expect(fake.music, 0.2);
+    expect(s.sfxVolume.value, 0.8);
+
+    await s.stopMusic();
+    expect((s.currentMusicAsset, fake.stopped), (null, true));
+
+    const silent = SilentAudioBackend();
+    await silent.playSfx('x', 1);
+    await silent.playMusic('x', 1);
+    await silent.setMusicVolume(0.5);
+    await silent.pauseMusic();
+    await silent.resumeMusic();
+    await silent.stopMusic();
+    await silent.dispose();
+    s.dispose();
+  });
+}

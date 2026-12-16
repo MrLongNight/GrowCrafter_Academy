@@ -1528,4 +1528,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String dmi_growshop_locked_unlock(Object p0) {
     return 'Locked · Unlock: $p0';
   }
+
+  @override
+  String get settings_audio_music => 'Music volume';
+
+  @override
+  String get settings_audio_sfx => 'Effects volume';
+
+  @override
+  String get settings_reminders_title => 'Reminders';
+
+  @override
+  String get settings_reminders_hint =>
+      'Optional, neutral nudges when your tent needs attention. Off by default.';
+
+  @override
+  String get reminder_notification_title => 'GrowCrafter Academy';
+
+  @override
+  String get reminder_notification_body =>
+      'Your tent is ready for a quick check.';
+
+  @override
+  String get settings_reminders_interval_label => 'Reminder interval';
+
+  @override
+  String settings_reminders_interval_hours(int hours) {
+    return '$hours h';
+  }
 }

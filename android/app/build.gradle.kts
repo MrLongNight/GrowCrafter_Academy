@@ -6,11 +6,13 @@ plugins {
 
 android {
     namespace = "com.mrlongnight.growcrafteracademy"
-    // Google Play new-app/update requirement from 2026-08-31: Android 16 / API 36.
-    compileSdk = 36
+    // Required by androidx.core:core:1.19.0 (flutter_local_notifications 23.2.0);
+    // targetSdk remains 36 for Google Play new-app/update compliance (2026-08-31).
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
@@ -44,6 +46,10 @@ kotlin {
     compilerOptions {
         jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
     }
+}
+
+dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }
 
 flutter {

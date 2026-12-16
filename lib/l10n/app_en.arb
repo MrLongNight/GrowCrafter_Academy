@@ -1024,5 +1024,20 @@
         "type": "Object"
       }
     }
+  },
+  "settings_audio_music": "Music volume",
+  "settings_audio_sfx": "Effects volume",
+  "settings_reminders_title": "Reminders",
+  "settings_reminders_hint": "Optional, neutral nudges when your tent needs attention. Off by default.",
+  "reminder_notification_title": "GrowCrafter Academy",
+  "reminder_notification_body": "Your tent is ready for a quick check.",
+  "settings_reminders_interval_label": "Reminder interval",
+  "settings_reminders_interval_hours": "{hours} h",
+  "@settings_reminders_interval_hours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
   }
 }

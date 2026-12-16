@@ -349,4 +349,91 @@ void main() {
     examsEnabled.dispose();
     timeFactor.dispose();
   });
+
+  testWidgets(
+    'exposes independent audio sliders and opt-in reminder controls',
+    (tester) async {
+      final locale = ValueNotifier<Locale?>(const Locale('de'));
+      final examsEnabled = ValueNotifier(true);
+      final timeFactor = ValueNotifier(SpeedFactor.x1);
+      final musicVol = ValueNotifier(0.6);
+      final sfxVol = ValueNotifier(0.8);
+      final remindersOn = ValueNotifier(false);
+      final reminderInterval = ValueNotifier<int?>(null);
+
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('de'),
+          localizationsDelegates: const [
+            AppLocalizations.delegate,
+            ...GlobalMaterialLocalizations.delegates,
+          ],
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: SettingsScreen(
+            selectedLocale: locale,
+            onLocaleChanged: (_) {},
+            examsEnabled: examsEnabled,
+            onExamsEnabledChanged: (_) {},
+            timeFactor: timeFactor,
+            onTimeFactorChanged: (_) {},
+            onDeleteSave: () async {},
+            musicVolume: musicVol,
+            sfxVolume: sfxVol,
+            onMusicVolumeChanged: (v) => musicVol.value = v,
+            onSfxVolumeChanged: (v) => sfxVol.value = v,
+            remindersEnabled: remindersOn,
+            onRemindersEnabledChanged: (v) => remindersOn.value = v,
+            reminderIntervalHours: reminderInterval,
+            onReminderIntervalHoursChanged: (h) => reminderInterval.value = h,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Reminder switch starts off and interval selector is hidden.
+      final reminderSwitch = find.byKey(
+        const Key('settings-reminders-enabled'),
+      );
+      await tester.ensureVisible(reminderSwitch);
+      await tester.pumpAndSettle();
+      expect(tester.widget<SwitchListTile>(reminderSwitch).value, isFalse);
+      expect(
+        find.byKey(const Key('settings-reminders-interval')),
+        findsNothing,
+      );
+
+      await tester.tap(reminderSwitch);
+      await tester.pumpAndSettle();
+      expect(remindersOn.value, isTrue);
+
+      final intervalDropdown = find.byKey(
+        const Key('settings-reminders-interval'),
+      );
+      expect(intervalDropdown, findsOneWidget);
+      await tester.ensureVisible(intervalDropdown);
+      await tester.tap(intervalDropdown);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('12 Std.').last);
+      await tester.pumpAndSettle();
+      expect(reminderInterval.value, 12);
+
+      // Move music and SFX sliders independently via Slider.onChanged.
+      final musicSlider = find.byKey(const Key('settings-music-volume'));
+      final sfxSlider = find.byKey(const Key('settings-sfx-volume'));
+      await tester.ensureVisible(musicSlider);
+      tester.widget<Slider>(musicSlider).onChanged!(0.2);
+      tester.widget<Slider>(sfxSlider).onChanged!(0.9);
+      await tester.pump();
+      expect(musicVol.value, 0.2);
+      expect(sfxVol.value, 0.9);
+
+      locale.dispose();
+      examsEnabled.dispose();
+      timeFactor.dispose();
+      musicVol.dispose();
+      sfxVol.dispose();
+      remindersOn.dispose();
+      reminderInterval.dispose();
+    },
+  );
 }
