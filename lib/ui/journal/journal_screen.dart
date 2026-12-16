@@ -46,7 +46,7 @@ class JournalScreen extends ConsumerWidget {
         ),
         title: Text(AppLocalizations.of(context)!.journal_grow_journal),
       ),
-      body: ComicNotebookFrame(child: SafeArea(
+      body: LayoutBuilder(builder: (context, constraints) => ComicNotebookFrame(child: SizedBox(height: constraints.maxHeight - 42, child: SafeArea(
         child: samples.isEmpty && actionEntries.isEmpty
             ? Center(
                 child: Padding(
@@ -111,7 +111,7 @@ class JournalScreen extends ConsumerWidget {
                   ],
                 ],
               ),
-      )),
+      )))),
     );
   }
 }
