@@ -498,10 +498,11 @@ jobs:
                           if "found manifests=[], summaries=[]" in cause:
                               out.append("**Ursache:** Im Szenenordner fehlen das Szenenmanifest und die Summary/Guide-Datei.")
                               import re
-                              match=re.search(r"downloaded files=(\\[.*?\\])",cause)
+                              match=re.search(r"downloaded files=(\[.*?\])",cause)
                               if match:
                                   try:
-                                      names=eval(match.group(1),{"__builtins__":{}},{})
+                                      import ast
+                                      names=ast.literal_eval(match.group(1))
                                       relevant=[x for x in names if str(x).lower().endswith((".json",".md"))]
                                       if relevant: out.append("**Vorhanden:** "+", ".join(relevant))
                                   except Exception:
