@@ -99,7 +99,7 @@ def _list_gdown_scene_files(session: Any, folder_id: str, scene_id: str, root: P
         id=matches[0],
         output=str(root / scene_id),
         quiet=False,
-        use_cookies=False,
+        use_cookies=True,
         retries=3,
         skip_download=True,
     )
@@ -143,7 +143,7 @@ def sync_scene(folder_id: str, root: Path, scene_id: str, *, download_images: bo
         temporary = destination.with_name(destination.name + ".gdown-download")
         result = gdown.download(
             url=f"https://drive.google.com/uc?id={file_id.removeprefix('gdown:')}",
-            output=str(temporary), quiet=False, use_cookies=False, retries=3,
+            output=str(temporary), quiet=False, use_cookies=True, retries=3,
         )
         if not result or not temporary.is_file() or temporary.stat().st_size == 0:
             temporary.unlink(missing_ok=True)
@@ -405,9 +405,9 @@ def main() -> int:
         }
         if type(exc).__name__ == "FileURLRetrievalError":
             error["remediation"] = (
-                "The anonymous Google Drive fallback cannot retrieve this file. "
-                "Share the file with 'Anyone with the link' or configure "
-                "GOOGLE_DRIVE_API_KEY / GOOGLE_SERVICE_ACCOUNT_JSON for authenticated Drive access."
+                "Cookie-enabled gdown could not retrieve this file after retries. "
+                "Inspect the Google response and retry after a cooldown; this "
+                "exception alone does not establish a sharing-permission failure."
             )
         failure_report = {
             "schema_version": 1,
@@ -423,7 +423,7 @@ def main() -> int:
         )
         print(f"Direct scene sync failed: {type(exc).__name__}: {exc}")
         if error.get("remediation"):
-            print(f"::notice::{error['remediation']}")
+            print(f"Direct sync remediation: {error['remediation']}")
         print(f"Direct scene sync diagnostic report: {output}")
         return 1
 

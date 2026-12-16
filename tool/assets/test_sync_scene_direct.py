@@ -35,6 +35,7 @@ class DirectSceneSyncTests(unittest.TestCase):
                 requests.Session(), "root-folder", "S02_seedshop", Path("/tmp/game_assets")
             )
         self.assertEqual(calls[0]["id"], "22222222222222222222222222222222")
+        self.assertTrue(calls[0]["use_cookies"], "folder inventory must retain gdown cookies")
         self.assertEqual(
             remote,
             [
