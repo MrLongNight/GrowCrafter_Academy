@@ -499,7 +499,7 @@ def _gdown(folder_id: str, dest: Path, scene_id: str | None = None) -> int:
             url=folder_url,
             output=str(dest),
             quiet=False,
-            use_cookies=False,
+            use_cookies=True,
             retries=3,
             skip_download=True,
         )
@@ -523,7 +523,7 @@ def _gdown(folder_id: str, dest: Path, scene_id: str | None = None) -> int:
                 url=f"https://drive.google.com/uc?id={file.id}",
                 output=str(target),
                 quiet=False,
-                use_cookies=False,
+                use_cookies=True,
                 retries=3,
             )
             if not downloaded or not target.is_file() or target.stat().st_size == 0:
@@ -539,7 +539,7 @@ def _gdown(folder_id: str, dest: Path, scene_id: str | None = None) -> int:
         url=folder_url,
         output=str(dest),
         quiet=False,
-        use_cookies=False,
+        use_cookies=True,
         retries=3,
     )
     return len(result or [])

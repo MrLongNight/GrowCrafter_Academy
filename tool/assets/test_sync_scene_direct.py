@@ -338,8 +338,8 @@ class DirectSceneSyncTests(unittest.TestCase):
             ):
                 self.assertEqual(sync_scene_direct.main(), 1)
             payload = json.loads(report.read_text(encoding="utf-8"))
-            self.assertIn("Anyone with the link", payload["error"]["remediation"])
-            self.assertIn("GOOGLE_SERVICE_ACCOUNT_JSON", payload["error"]["remediation"])
+            self.assertIn("does not establish a sharing-permission failure", payload["error"]["remediation"])
+            self.assertIn("retry after a cooldown", payload["error"]["remediation"])
 
 
 if __name__ == "__main__":

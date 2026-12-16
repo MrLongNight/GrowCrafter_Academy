@@ -43,7 +43,7 @@ class DriveImportTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp, patch.dict("sys.modules", {"gdown": fake_gdown}):
             count = _gdown("public-folder-id", Path(temp))
         self.assertEqual(count, 2)
-        self.assertEqual(downloader.call_args.kwargs["use_cookies"], False)
+        self.assertEqual(downloader.call_args.kwargs["use_cookies"], True)
         self.assertEqual(downloader.call_args.kwargs["retries"], 3)
 
     def test_scene_scoped_gdown_downloads_only_the_selected_folder(self):
@@ -74,6 +74,8 @@ class DriveImportTests(unittest.TestCase):
 
             self.assertEqual(count, 1)
             self.assertTrue(folder_lister.call_args.kwargs["skip_download"])
+            self.assertTrue(folder_lister.call_args.kwargs["use_cookies"])
+            self.assertTrue(file_downloader.call_args.kwargs["use_cookies"])
             self.assertEqual(
                 file_downloader.call_args.kwargs["url"],
                 "https://drive.google.com/uc?id=selected-file",
