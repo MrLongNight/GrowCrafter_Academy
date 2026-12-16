@@ -1,8 +1,8 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:growcrafter_academy/core/events/game_event.dart';
 import 'package:growcrafter_academy/core/sim/harvest/death_report.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/ui/comic/comic_panel.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Explains a plant death, recent conditions and related learning content.
 class DeathReportDialog extends StatelessWidget {
