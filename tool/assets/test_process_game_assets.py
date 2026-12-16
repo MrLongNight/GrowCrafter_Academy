@@ -393,6 +393,27 @@ class GameAssetPipelineTests(unittest.TestCase):
         self.assertIn("Publishing skipped because processing/QA did not pass", commit_step)
         self.assertIn('result.get("unwaived_fail_frames", result.get("fail_frames", []))', workflow)
 
+    def test_one_scene_run_summary_reports_failed_step_and_publish_root_cause(self):
+        workflow = (
+            Path(__file__).resolve().parents[2]
+            / ".github"
+            / "workflows"
+            / "assets-process-one-scene.yml"
+        ).read_text(encoding="utf-8")
+        publish_step = workflow.split(
+            "- name: Commit scene sources and generated processing outputs to main", 1
+        )[1].split("- name: Final One Scene processing gate", 1)[0]
+        self.assertIn("record_publish_failure()", publish_step)
+        self.assertIn('cat "$publish_log"', publish_step)
+        self.assertIn("scene_publish_status.txt", workflow)
+        self.assertIn("git rebase origin/main", publish_step)
+        self.assertIn("git push origin HEAD:main", publish_step)
+        self.assertIn("- name: Summarize all One Scene step outcomes", workflow)
+        self.assertIn("steps.download_scene.outcome", workflow)
+        self.assertIn("steps.publish_scene.outcome", workflow)
+        self.assertIn("JOB_STATUS: ${{ job.status }}", workflow)
+        self.assertIn("Gesamtstatus: FEHLGESCHLAGEN", workflow)
+
     def test_keyer_recovers_magenta_background_when_a_corner_is_covered(self):
         image = Image.new("RGB", (80, 60), (255, 0, 255))
         draw = ImageDraw.Draw(image)

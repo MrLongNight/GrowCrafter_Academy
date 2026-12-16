@@ -50,15 +50,18 @@ jobs:
     timeout-minutes: 45
     steps:
       - name: Checkout
+        id: checkout
         uses: actions/checkout@v5
         with:
           ref: main
           fetch-depth: 0
       - name: Set up Python
+        id: setup_python
         uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Install image dependencies
+        id: install_dependencies
         run: python -m pip install --disable-pip-version-check -r tool/assets/requirements.txt
       - name: Resolve scene ID for this manual run
         id: resolve_scene_id
@@ -74,11 +77,14 @@ jobs:
           echo "SCENE_ID=$scene_id" >> "$GITHUB_ENV"
           echo "scene_id=$scene_id" >> "$GITHUB_OUTPUT"
       - name: Validate scene ID against the fixed scene registry
+        id: validate_scene_id
         run: python tool/assets/scene_registry.py "$SCENE_ID"
       - name: Run scene action unit tests
+        id: unit_tests
         working-directory: tool/assets
         run: python -m unittest -v test_scene_action test_sync_drive_transfer test_two_pass_keyer test_plan_game_assets test_process_game_assets
       - name: Download selected scene from Drive using the established transfer pipeline
+        id: download_scene
         env:
           GOOGLE_DRIVE_API_KEY: ${{ secrets.GOOGLE_DRIVE_API_KEY }}
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
@@ -93,6 +99,7 @@ jobs:
             --qa-dir build/asset-qa \
             --scene-id "$SCENE_ID"
       - name: Import and compile the already-synced scene documents
+        id: import_documents
         run: |
           set -euo pipefail
           python tool/assets/import_scene_documents.py \
@@ -101,6 +108,7 @@ jobs:
             --scene-id "$SCENE_ID" \
             --report build/import_report.json
       - name: Resolve exact scene document pair and manifest assets
+        id: resolve_documents
         env:
           DRY_RUN: ${{ inputs.dry_run }}
         run: |
@@ -112,6 +120,7 @@ jobs:
           python tool/assets/scene_action.py "${args[@]}"
           cat build/scene_selection.json
       - name: Build scene-only processing plan
+        id: build_plan
         env:
           FORCE_REPROCESS: ${{ inputs.force_reprocess }}
           DRY_RUN: ${{ inputs.dry_run }}
@@ -163,6 +172,7 @@ jobs:
           PY
           fi
       - name: Report dry-run scene plan
+        id: dry_run_report
         if: ${{ inputs.dry_run }}
         run: |
           python - <<'PY'
@@ -180,6 +190,7 @@ jobs:
           print("No images were processed and no QA approval or promotion was performed.")
           PY
       - name: Process only planned scene images
+        id: process_images
         if: ${{ inputs.dry_run == false }}
         env:
           KEYING_PIPELINE: ${{ inputs.keying_pipeline }}
@@ -202,6 +213,7 @@ jobs:
           echo "$process_status" > build/scene_process_exit_code
           echo "Image processing exit code: $process_status"
       - name: Verify processing result belongs to selected scene
+        id: verify_processing
         if: ${{ inputs.dry_run == false }}
         run: |
           set +e
@@ -235,6 +247,7 @@ jobs:
           echo "$validation_status" > build/scene_qa_validation_exit_code
           exit 0
       - name: Upload scene QA package for manual review
+        id: upload_qa
         if: always()
         uses: actions/upload-artifact@v6
         with:
@@ -252,50 +265,146 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
       - name: Commit scene sources and generated processing outputs to main
+        id: publish_scene
         if: success() && !cancelled() && inputs.dry_run == false
         env:
           SCENE_ID: ${{ inputs.scene_id }}
         run: |
-          set -euo pipefail
+          set -uo pipefail
+          mkdir -p build
+          publish_status_file="build/scene_publish_status.txt"
+          publish_log="build/scene_publish_git.log"
+          record_publish_failure() {
+            local reason="$1"
+            printf 'failed: %s\n' "$reason" > "$publish_status_file"
+            {
+              echo "### Veröffentlichung auf main: FEHLGESCHLAGEN"
+              echo ""
+              echo "**Ursache:** $reason"
+              echo ""
+              if [[ -s "$publish_log" ]]; then
+                echo "Git-Ausgabe:"
+                echo ""
+                cat "$publish_log"
+                echo ""
+              fi
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "::error title=Veröffentlichung fehlgeschlagen::$reason"
+            exit 1
+          }
+          printf 'running\n' > "$publish_status_file"
           process_status="$(cat build/scene_process_exit_code 2>/dev/null || echo missing)"
           qa_status="$(cat build/scene_qa_validation_exit_code 2>/dev/null || echo missing)"
           if [[ "$process_status" != "0" || "$qa_status" != "0" ]]; then
-            echo "::warning::Publishing skipped because processing/QA did not pass (process=$process_status, QA=$qa_status)."
+            reason="Veröffentlichung übersprungen: Processing-Exitcode=$process_status, QA-Exitcode=$qa_status."
+            printf 'skipped: %s\n' "$reason" > "$publish_status_file"
+            echo "::warning::$reason"
             exit 0
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A "game_assets/scenes/$SCENE_ID/"
+          git config user.name "github-actions[bot]" || record_publish_failure "Git-Benutzername konnte nicht konfiguriert werden."
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com" || record_publish_failure "Git-E-Mail konnte nicht konfiguriert werden."
+          git add -A "game_assets/scenes/$SCENE_ID/" 2>"$publish_log" || record_publish_failure "git add für Szenenordner $SCENE_ID ist fehlgeschlagen."
           if [[ -f game_assets/_state/processed_sources.json ]]; then
-            git add "game_assets/_state/processed_sources.json"
+            git add "game_assets/_state/processed_sources.json" 2>>"$publish_log" || record_publish_failure "git add für processed_sources.json ist fehlgeschlagen."
           fi
           if git diff --cached --quiet; then
-            echo "No scene source or generated output changes to commit."
+            printf 'success: no changes to publish\n' > "$publish_status_file"
+            echo "Keine Änderungen zum Veröffentlichen vorhanden."
             exit 0
           fi
-          git commit -m "Sync and process $SCENE_ID assets [skip ci]"
+          if ! git commit -m "Sync and process $SCENE_ID assets [skip ci]" >"$publish_log" 2>&1; then
+            record_publish_failure "Git-Commit für $SCENE_ID ist fehlgeschlagen."
+          fi
           for attempt in 1 2 3 4 5; do
-            git fetch origin main
-            if ! git rebase origin/main; then
-              echo "Scene output conflicts with main; refusing automatic overwrite."
-              git rebase --abort || true
-              exit 1
+            if ! git fetch origin main >"$publish_log" 2>&1; then
+              record_publish_failure "git fetch origin main ist bei Versuch $attempt/5 fehlgeschlagen."
             fi
-            if git push origin HEAD:main; then
+            if ! git rebase origin/main >"$publish_log" 2>&1; then
+              git rebase --abort >/dev/null 2>&1 || true
+              record_publish_failure "Rebase auf origin/main ist fehlgeschlagen; Konflikt oder lokaler Git-Zustand verhindert die Veröffentlichung."
+            fi
+            if git push origin HEAD:main >"$publish_log" 2>&1; then
+              printf 'success: published to main\n' > "$publish_status_file"
               echo "Published scene inputs, processed WebP outputs and QA metadata to main."
               exit 0
             fi
-            echo "Push race on attempt $attempt/5; retrying."
+            echo "Push-Versuch $attempt/5 fehlgeschlagen:"
+            cat "$publish_log"
+            if [[ "$attempt" -lt 5 ]]; then sleep 2; fi
           done
-          exit 1
+          record_publish_failure "git push origin HEAD:main ist nach 5 Versuchen fehlgeschlagen."
       - name: Final One Scene processing gate
+        id: final_gate
         if: always() && !cancelled() && inputs.dry_run == false
         run: |
-          set -euo pipefail
+          set -uo pipefail
           process_status="$(cat build/scene_process_exit_code 2>/dev/null || echo missing)"
           qa_status="$(cat build/scene_qa_validation_exit_code 2>/dev/null || echo missing)"
-          if [[ "$process_status" != "0" || "$qa_status" != "0" ]]; then
-            echo "::error::One Scene processing failed (process=$process_status, QA=$qa_status). Diagnostics were retained and published where possible."
+          publish_status="$(cat build/scene_publish_status.txt 2>/dev/null || echo not_run)"
+          errors=()
+          [[ "$process_status" == "0" ]] || errors+=("Processing nicht erfolgreich (Exitcode: $process_status).")
+          [[ "$qa_status" == "0" ]] || errors+=("QA nicht erfolgreich (Exitcode: $qa_status).")
+          [[ "$publish_status" == success:* ]] || errors+=("Veröffentlichung nicht erfolgreich: $publish_status")
+          if [[ "${#errors[@]}" -gt 0 ]]; then
+            {
+              echo "### Gesamtstatus: FEHLGESCHLAGEN"
+              echo ""
+              printf -- '- %s\n' "${errors[@]}"
+              echo ""
+              echo "Details: [vollständige Action-Logs]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)"
+            } >> "$GITHUB_STEP_SUMMARY"
+            printf '::error::%s\n' "${errors[@]}"
             exit 1
           fi
-          echo "One Scene pipeline completed. Outputs are committed; QA approval/promotion remains a separate manual decision."
+          echo "### Gesamtstatus: ERFOLGREICH" >> "$GITHUB_STEP_SUMMARY"
+          echo ""
+          echo "Processing, QA und Veröffentlichung auf main waren erfolgreich. QA-Freigabe/Promotion bleibt eine separate manuelle Entscheidung." >> "$GITHUB_STEP_SUMMARY"
+          echo "One Scene pipeline completed."
+      - name: Summarize all One Scene step outcomes
+        id: run_summary
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+          CHECKOUT: ${{ steps.checkout.outcome }}
+          SETUP_PYTHON: ${{ steps.setup_python.outcome }}
+          INSTALL_DEPS: ${{ steps.install_dependencies.outcome }}
+          RESOLVE_SCENE: ${{ steps.resolve_scene_id.outcome }}
+          VALIDATE_SCENE: ${{ steps.validate_scene_id.outcome }}
+          UNIT_TESTS: ${{ steps.unit_tests.outcome }}
+          DOWNLOAD_SCENE: ${{ steps.download_scene.outcome }}
+          IMPORT_DOCS: ${{ steps.import_documents.outcome }}
+          RESOLVE_DOCS: ${{ steps.resolve_documents.outcome }}
+          BUILD_PLAN: ${{ steps.build_plan.outcome }}
+          DRY_RUN_REPORT: ${{ steps.dry_run_report.outcome }}
+          PROCESS_IMAGES: ${{ steps.process_images.outcome }}
+          VERIFY_PROCESSING: ${{ steps.verify_processing.outcome }}
+          UPLOAD_QA: ${{ steps.upload_qa.outcome }}
+          PUBLISH_SCENE: ${{ steps.publish_scene.outcome }}
+          FINAL_GATE: ${{ steps.final_gate.outcome }}
+        run: |
+          {
+            echo "## One Scene – Run-Diagnose"
+            echo ""
+            echo "**Job-Ergebnis:** $JOB_STATUS"
+            echo ""
+            echo "| Schritt | Ergebnis |"
+            echo "|---|---|"
+            echo "| Checkout | ${CHECKOUT:-nicht gestartet} |"
+            echo "| Python einrichten | ${SETUP_PYTHON:-nicht gestartet} |"
+            echo "| Abhängigkeiten installieren | ${INSTALL_DEPS:-nicht gestartet} |"
+            echo "| Szenen-ID auflösen | ${RESOLVE_SCENE:-nicht gestartet} |"
+            echo "| Szenen-ID validieren | ${VALIDATE_SCENE:-nicht gestartet} |"
+            echo "| Unit-Tests | ${UNIT_TESTS:-nicht gestartet} |"
+            echo "| Drive-Download | ${DOWNLOAD_SCENE:-nicht gestartet} |"
+            echo "| Dokumente importieren | ${IMPORT_DOCS:-nicht gestartet} |"
+            echo "| Dokumente/Manifest auflösen | ${RESOLVE_DOCS:-nicht gestartet} |"
+            echo "| Plan erstellen | ${BUILD_PLAN:-nicht gestartet} |"
+            echo "| Dry-run-Bericht | ${DRY_RUN_REPORT:-nicht gestartet} |"
+            echo "| Bildverarbeitung | ${PROCESS_IMAGES:-nicht gestartet} |"
+            echo "| Verarbeitung validieren | ${VERIFY_PROCESSING:-nicht gestartet} |"
+            echo "| QA-Artefakt hochladen | ${UPLOAD_QA:-nicht gestartet} |"
+            echo "| Veröffentlichung auf main | ${PUBLISH_SCENE:-nicht gestartet} |"
+            echo "| Abschließender Gate | ${FINAL_GATE:-nicht gestartet} |"
+            echo ""
+            echo "Bei einem fehlgeschlagenen Schritt stehen konkrete Fehlermeldung und Stacktrace im jeweiligen Schritt-Log."
+          } >> "$GITHUB_STEP_SUMMARY"
