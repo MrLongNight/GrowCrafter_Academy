@@ -1,0 +1,173 @@
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:growcrafter_academy/app/game_session.dart';
+import 'package:growcrafter_academy/core/academy/academy_progress.dart';
+import 'package:growcrafter_academy/core/economy/inventory.dart';
+import 'package:growcrafter_academy/core/economy/wallet.dart';
+import 'package:growcrafter_academy/core/random/seeded_rng.dart';
+import 'package:growcrafter_academy/core/state/game_state.dart';
+import 'package:growcrafter_academy/core/time/clock.dart';
+import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
+import 'package:growcrafter_academy/ui/shop/dmi_growshop_screen.dart';
+import 'package:growcrafter_academy/ui/shop/seedshop_screen.dart';
+import 'package:material_ui/material_ui.dart';
+
+void main() {
+  final nowUtc = DateTime.utc(2026, 12, 16, 10);
+
+  setUpAll(() async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    await rootBundle.loadString('assets/data/growshop_catalog.json');
+    await rootBundle.loadString('assets/data/growshop_equipment_mapping.json');
+    await rootBundle.loadString('assets/data/starter_setup.json');
+    await rootBundle.loadString('assets/data/seedshop_catalog.json');
+    await rootBundle.loadString('assets/data/seedshop_strain_mapping.json');
+  });
+
+  GameState buildFundedState({
+    int extraCoins = 0,
+    Set<String> completedUnitIds = const {},
+  }) {
+    final base = GameState.initial(nowUtc: nowUtc, rng: SeededRng(11));
+    var wallet = base.wallet;
+    if (extraCoins > 0) {
+      final credited = base.wallet.credit(
+        amount: extraCoins,
+        reason: WalletReason.achievement,
+        atUtc: nowUtc,
+      );
+      if (credited is WalletTransactionApplied) {
+        wallet = credited.wallet;
+      }
+    }
+    return base.copyWith(
+      wallet: wallet,
+      academyProgress: AcademyProgressState(completedUnitIds: completedUnitIds),
+    );
+  }
+
+  Widget wrapScreen(ProviderContainer container, Widget home) =>
+      UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp(
+          localizationsDelegates: const [
+            ...GlobalMaterialLocalizations.delegates,
+            AppLocalizations.delegate,
+          ],
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: const Locale('de'),
+          home: home,
+        ),
+      );
+
+  Future<void> pumpAfterAssets(WidgetTester tester) async {
+    await tester.pump();
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 100)),
+    );
+    await tester.pump();
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('DmiGrowshopScreen enforces unlocks, buys and equips items', (
+    tester,
+  ) async {
+    var seedshopOpened = false;
+    final container = ProviderContainer(
+      overrides: [clockProvider.overrideWithValue(FakeClock(nowUtc))],
+    );
+    addTearDown(container.dispose);
+    container.read(gameSessionProvider.notifier).currentState =
+        buildFundedState(completedUnitIds: const {'T1_E02', 'T1_E04'});
+
+    await tester.pumpWidget(
+      wrapScreen(
+        container,
+        DmiGrowshopScreen(
+          onBack: () {},
+          onOpenSeedshop: () => seedshopOpened = true,
+        ),
+      ),
+    );
+    await pumpAfterAssets(tester);
+
+    // Seedshop shortcut button works.
+    await tester.tap(find.byKey(const Key('dmi-shop-open-seedshop')));
+    await tester.pump();
+    expect(seedshopOpened, isTrue);
+
+    // Starter item tent_t1_01 is unlocked via T1_E02 and can be purchased.
+    final buyTent = find.byKey(const Key('dmi-growshop-buy-tent_t1_01'));
+    await tester.scrollUntilVisible(
+      buyTent,
+      300,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.pumpAndSettle();
+    expect(tester.widget<FilledButton>(buyTent).onPressed, isNotNull);
+    await tester.tap(buyTent);
+    await tester.pumpAndSettle();
+
+    final afterBuy = container.read(gameSessionProvider)!;
+    expect(afterBuy.wallet.coins, lessThan(500));
+    expect(
+      parseInventory(afterBuy.inventory).any((e) => e.itemId == 'tent_t1_01'),
+      isTrue,
+    );
+
+    // Switch to Inventory tab and equip the purchased tent.
+    await tester.tap(find.byKey(const Key('dmi-shop-inventory-tab')));
+    await tester.pumpAndSettle();
+    final equipTent = find.byKey(const Key('dmi-equip-tent_t1_01'));
+    expect(equipTent, findsOneWidget);
+    await tester.tap(equipTent);
+    await tester.pumpAndSettle();
+
+    final afterEquip = container.read(gameSessionProvider)!;
+    expect(afterEquip.room.tent, 'tent_t1_01');
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('SeedshopScreen buys unlocked seeds and disables all clones', (
+    tester,
+  ) async {
+    final container = ProviderContainer(
+      overrides: [clockProvider.overrideWithValue(FakeClock(nowUtc))],
+    );
+    addTearDown(container.dispose);
+    container
+        .read(gameSessionProvider.notifier)
+        .currentState = buildFundedState(
+      completedUnitIds: const {'T1_E04', 'T8_E01', 'T8_E03'},
+    );
+
+    await tester.pumpWidget(
+      wrapScreen(container, SeedshopScreen(onBack: () {})),
+    );
+    await pumpAfterAssets(tester);
+
+    // Unlocked feminized seed pack can be purchased.
+    final buySeed = find.byKey(const Key('seedshop-buy-seed_t1_01'));
+    expect(buySeed, findsOneWidget);
+    expect(tester.widget<FilledButton>(buySeed).onPressed, isNotNull);
+    await tester.tap(buySeed);
+    await tester.pumpAndSettle();
+
+    final afterBuy = container.read(gameSessionProvider)!;
+    final seedEntry = parseInventory(afterBuy.inventory)
+        .firstWhere((e) => e.itemId == 'seed_t1_01');
+    expect(seedEntry.remainingUnits, greaterThanOrEqualTo(3));
+
+    // Clones remain strictly disabled even when T8_E01 & T8_E03 are complete.
+    final buyClone = find.byKey(const Key('seedshop-buy-clone_t1_01'));
+    await tester.scrollUntilVisible(
+      buyClone,
+      400,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+    expect(tester.widget<FilledButton>(buyClone).onPressed, isNull);
+    expect(tester.takeException(), isNull);
+  });
+}

@@ -34,14 +34,14 @@ abstract final class ActionSupport {
             : ActionFailure.jobScheduleUnavailable,
       );
     }
-    if (!_isCategoryUnlocked(state, category)) {
+    if (!isCategoryUnlocked(state, category)) {
       return rejected(state, ActionFailure.categoryLocked);
     }
     return null;
   }
 
   /// Whether [category] is unlocked via legacy `unlocks` or `academyProgress`.
-  static bool _isCategoryUnlocked(GameState state, String category) {
+  static bool isCategoryUnlocked(GameState state, String category) {
     final accepted = _categoryAliases[category] ?? {category};
     if (state.unlocks.categories.any(accepted.contains)) return true;
     final academyCats = state.academyProgress.unlockedCategories;

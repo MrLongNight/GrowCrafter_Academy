@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb;
@@ -6,15 +7,19 @@ import 'package:flutter/services.dart';
 import 'package:flame/game.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
+import 'package:growcrafter_academy/core/economy/inventory.dart';
+import 'package:growcrafter_academy/core/economy/product_catalog.dart';
+import 'package:growcrafter_academy/core/economy/seedshop_strain_mapping.dart';
 import 'package:growcrafter_academy/core/journal/grow_journal.dart';
 import 'package:growcrafter_academy/core/jobs/job_def.dart';
 import 'package:growcrafter_academy/core/sim/actions/action_context.dart';
 import 'package:growcrafter_academy/core/sim/actions/action_result.dart';
 import 'package:growcrafter_academy/core/sim/actions/action_support.dart';
 import 'package:growcrafter_academy/core/sim/actions/player_actions.dart';
-import 'package:growcrafter_academy/core/sim/diagnosis/diagnosis.dart';
-import 'package:growcrafter_academy/core/sim/plant_state.dart';
 import 'package:growcrafter_academy/core/sim/climate/tent_climate.dart';
+import 'package:growcrafter_academy/core/sim/diagnosis/diagnosis.dart';
+import 'package:growcrafter_academy/core/sim/genetics/strain_def.dart';
+import 'package:growcrafter_academy/core/sim/plant_state.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/game/grow_room_game.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
@@ -358,6 +363,10 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
     PlantState? plant,
   ) {
     if (plant != null) return _buildPlantCard(game, climate, plant, slot);
+    final canPlant =
+        _canAct(game, 'genetics') &&
+        game.room.tent != null &&
+        ActionSupport.hasEquipment(game, 'pot');
     return Container(
       margin: const EdgeInsets.only(top: 8),
       padding: const EdgeInsets.all(14),
@@ -373,14 +382,137 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
             child: Text(
               _t(
                 context,
-                'Pflanzplatz ' + (slot + 1).toString() + ' · Frei',
-                'Grow slot ' + (slot + 1).toString() + ' · Empty',
+                'Pflanzplatz ${slot + 1} · Frei',
+                'Grow slot ${slot + 1} · Empty',
               ),
               style: const TextStyle(color: Colors.white),
             ),
           ),
-          const Icon(Icons.check_circle_outline, color: Colors.white38),
+          FilledButton.tonalIcon(
+            key: Key('grow-room-plant-slot-$slot'),
+            onPressed: canPlant ? () => _openPlantSeedDialog(game, slot) : null,
+            icon: const Icon(Icons.eco_outlined, size: 18),
+            label: Text(_t(context, 'Pflanzen', 'Plant')),
+          ),
         ],
+      ),
+    );
+  }
+
+  Future<void> _openPlantSeedDialog(GameState game, int slot) async {
+    final catalogJson = jsonDecode(
+      await rootBundle.loadString('assets/data/seedshop_catalog.json'),
+    ) as Map<String, Object?>;
+    final mappingJson = jsonDecode(
+      await rootBundle.loadString('assets/data/seedshop_strain_mapping.json'),
+    ) as Map<String, Object?>;
+    if (!mounted) return;
+    final catalog = ProductCatalog.fromJson(catalogJson);
+    final mapping = SeedshopStrainMapping.fromJson(mappingJson);
+    final owned = parseInventory(game.inventory);
+    final candidates =
+        <({ProductCatalogProduct product, StrainDef strain, int seedsLeft})>[];
+    for (final entry in owned) {
+      final product = catalog.productById(entry.itemId);
+      final strainEntry = mapping.entryForProduct(entry.itemId);
+      if (product == null ||
+          strainEntry == null ||
+          strainEntry.isClone ||
+          !strainEntry.mvpPlayable) {
+        continue;
+      }
+      final left = (entry.remainingUnits ?? entry.quantity).floor();
+      if (left < 1) continue;
+      candidates.add((
+        product: product,
+        strain: strainEntry.toStrainDef(tier: product.tier),
+        seedsLeft: left,
+      ));
+    }
+    var substrate = SubstrateType.preFertilized;
+    await showDialog<void>(
+      context: context,
+      builder: (dc) => StatefulBuilder(
+        builder: (dc, setDialogState) => AlertDialog(
+          title: Text(
+            _t(
+              dc,
+              'Samen in Platz ${slot + 1} pflanzen',
+              'Plant seed in slot ${slot + 1}',
+            ),
+          ),
+          content: candidates.isEmpty
+              ? Text(
+                  _t(
+                    dc,
+                    'Keine spielbaren Samen im Inventar. Kaufe zuerst '
+                        'Saatgut im Seedshop (S02).',
+                    'No playable seeds in inventory. Buy seeds in the '
+                        'Seed shop (S02) first.',
+                  ),
+                  key: const Key('plant-seed-empty-notice'),
+                )
+              : SingleChildScrollView(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      SegmentedButton<SubstrateType>(
+                        segments: [
+                          ButtonSegment(
+                            value: SubstrateType.light,
+                            label: Text(_t(dc, 'Leicht', 'Light')),
+                          ),
+                          ButtonSegment(
+                            value: SubstrateType.preFertilized,
+                            label: Text(_t(dc, 'Vorgedüngt', 'Pre-fed')),
+                          ),
+                        ],
+                        selected: {substrate},
+                        onSelectionChanged: (s) =>
+                            setDialogState(() => substrate = s.first),
+                      ),
+                      const SizedBox(height: 12),
+                      for (final item in candidates)
+                        ListTile(
+                          key: Key('plant-seed-option-${item.product.id}'),
+                          title: Text(item.product.name),
+                          subtitle: Text(
+                            _t(
+                              dc,
+                              '${item.seedsLeft} Samen verfügbar',
+                              '${item.seedsLeft} seeds available',
+                            ),
+                          ),
+                          trailing: FilledButton(
+                            onPressed: () {
+                              Navigator.of(dc).pop();
+                              _runAction(
+                                game,
+                                (ctx, actionId) => PlayerActions.plantSeed(
+                                  state: game,
+                                  context: ctx,
+                                  actionId: actionId,
+                                  slot: slot,
+                                  seedId: item.product.id,
+                                  strain: item.strain,
+                                  potSizeLiters: 11,
+                                  substrate: substrate,
+                                ),
+                              );
+                            },
+                            child: Text(_t(dc, 'Einpflanzen', 'Plant')),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dc).pop(),
+              child: Text(_t(dc, 'Schließen', 'Close')),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -585,6 +717,27 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                 icon: const Icon(Icons.science_outlined),
                 label: Text(_t(context, 'Düngen (+10)', 'Feed (+10)')),
               ),
+              if (!alive)
+                FilledButton.tonalIcon(
+                  key: Key('grow-room-remove-dead-${plant.id}'),
+                  onPressed:
+                      _canAct(game, 'genetics') &&
+                          ActionSupport.hasEquipment(game, 'shears')
+                      ? () => _runAction(
+                          game,
+                          (ctx, actionId) => PlayerActions.removeDeadPlant(
+                            state: game,
+                            context: ctx,
+                            actionId: actionId,
+                            plantId: plant.id,
+                          ),
+                        )
+                      : null,
+                  icon: const Icon(Icons.delete_outline),
+                  label: Text(
+                    _t(context, 'Tote Pflanze entfernen', 'Remove dead plant'),
+                  ),
+                ),
             ],
           ),
         ],
@@ -643,11 +796,26 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
 
   Widget _buildEquipmentSection(GameState game) {
     final equipment = game.room.equipment.items;
-    final timer = equipment['timer'];
-    final lamp = equipment['led_lamp'];
+    final timer =
+        equipment['timer'] ??
+        equipment.values.firstWhereOrNull(
+          (item) => item.type == 'timer' || item.type == 'timer_switch',
+        );
+    final lamp =
+        equipment['led_lamp'] ??
+        equipment['lamp'] ??
+        equipment.values.firstWhereOrNull(
+          (item) => item.type == 'led_lamp' || item.type == 'ledLamp',
+        );
     final fans = equipment.values
         .where(
-          (item) => item.id == 'exhaust_fan' || item.id == 'circulation_fan',
+          (item) =>
+              item.id == 'exhaust_fan' ||
+              item.id == 'circulation_fan' ||
+              item.type == 'exhaust_fan' ||
+              item.type == 'exhaustFan' ||
+              item.type == 'circulation_fan' ||
+              item.type == 'circulationFan',
         )
         .toList();
 
@@ -991,7 +1159,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
   bool _isAtHome(GameState game) => _actionContext().isAtHome(game);
 
   bool _canAct(GameState game, String category) =>
-      game.unlocks.categories.contains(category) && _isAtHome(game);
+      ActionSupport.isCategoryUnlocked(game, category) && _isAtHome(game);
 
   bool _runAction(
     GameState game,

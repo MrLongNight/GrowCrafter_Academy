@@ -324,4 +324,149 @@ void main() {
     expect(tester.takeException(), isNull);
     semantics.dispose();
   });
+
+  testWidgets('plants a seed from inventory into an empty grow slot', (
+    tester,
+  ) async {
+    final nowUtc = DateTime.utc(2026, 12, 16, 10);
+    final initial = GameState.initial(nowUtc: nowUtc, rng: SeededRng(99));
+    final container = ProviderContainer(
+      overrides: [
+        gameSessionProvider.overrideWith(GameSession.new),
+        clockProvider.overrideWithValue(FakeClock(nowUtc)),
+      ],
+    );
+    addTearDown(container.dispose);
+    container.read(gameSessionProvider.notifier).currentState = initial
+        .copyWith(
+          unlocks: initial.unlocks.copyWith(
+            categories: ['genetics', 'seedshop_feminized', 'soil_pots_entry'],
+          ),
+          room: initial.room.copyWith(
+            tent: 'tent_t1_01',
+            equipment: EquipmentSetup(
+              items: {
+                'soil_t1_03': EquipmentItemState(
+                  id: 'soil_t1_03',
+                  type: 'fabric_pot',
+                  tier: '1',
+                ),
+              },
+            ),
+          ),
+          inventory: [
+            {'itemId': 'seed_t1_01', 'quantity': 1, 'remainingUnits': 3},
+            {'itemId': 'soil_t1_01', 'quantity': 1, 'remainingUnits': 20},
+          ],
+        );
+
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: const MaterialApp(
+          localizationsDelegates: [
+            ...GlobalMaterialLocalizations.delegates,
+            AppLocalizations.delegate,
+          ],
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: Locale('de'),
+          home: GrowRoomScreen(),
+        ),
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+
+    final plantButton = find.byKey(const Key('grow-room-plant-slot-0'));
+    await tester.ensureVisible(plantButton);
+    await tester.pump();
+    await tester.tap(plantButton);
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 50)),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+
+    final option = find.byKey(const Key('plant-seed-option-seed_t1_01'));
+    expect(option, findsOneWidget);
+    await tester.tap(
+      find.descendant(of: option, matching: find.byType(FilledButton)),
+    );
+    await tester.pump(const Duration(milliseconds: 300));
+
+    final updated = container.read(gameSessionProvider)!;
+    expect(updated.plants, hasLength(1));
+    expect(updated.plants.single.slotIndex, 0);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('removes a dead plant when shears are equipped', (tester) async {
+    final nowUtc = DateTime.utc(2026, 12, 16, 10);
+    final initial = GameState.initial(nowUtc: nowUtc, rng: SeededRng(101));
+    final deadPlant = PlantState(
+      id: 'plant-dead',
+      strainId: 'amber_drift',
+      phenotype: const {},
+      stage: PlantStage.vegetative,
+      ageSimSeconds: 86400,
+      size: 0.2,
+      moisture: 0,
+      nutrients: 20,
+      health: 0,
+      stress: 100,
+      potSizeLiters: 11,
+      slotIndex: 0,
+      careStats: const {},
+    );
+    final container = ProviderContainer(
+      overrides: [
+        gameSessionProvider.overrideWith(GameSession.new),
+        clockProvider.overrideWithValue(FakeClock(nowUtc)),
+      ],
+    );
+    addTearDown(container.dispose);
+    container.read(gameSessionProvider.notifier).currentState = initial
+        .copyWith(
+          unlocks: initial.unlocks.copyWith(categories: ['genetics']),
+          room: initial.room.copyWith(
+            tent: 'tent_t1_01',
+            equipment: EquipmentSetup(
+              items: {
+                'shears': EquipmentItemState(
+                  id: 'shears',
+                  type: 'shears',
+                  tier: '1',
+                ),
+              },
+            ),
+          ),
+          plants: [deadPlant],
+        );
+
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: const MaterialApp(
+          localizationsDelegates: [
+            ...GlobalMaterialLocalizations.delegates,
+            AppLocalizations.delegate,
+          ],
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: Locale('de'),
+          home: GrowRoomScreen(),
+        ),
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+
+    final removeBtn = find.byKey(const Key('grow-room-remove-dead-plant-dead'));
+    await tester.ensureVisible(removeBtn);
+    await tester.pump();
+    await tester.tap(removeBtn);
+    await tester.pump(const Duration(milliseconds: 300));
+
+    expect(container.read(gameSessionProvider)!.plants, isEmpty);
+    expect(tester.takeException(), isNull);
+  });
 }
