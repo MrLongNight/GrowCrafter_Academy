@@ -618,7 +618,7 @@ def _gdown(folder_id: str, dest: Path, scene_id: str | None = None) -> int:
     if len(manifest_candidates) != 1 or len(summary_candidates) != 1:
         detail = f": {download_error}" if download_error is not None else ""
         raise RuntimeError(
-            f"Drive scene {scene_id} requires exactly one manifest and one summary/guide; "
+            f"Drive scene {scene_id} required document pair: expected exactly one manifest and one summary/guide; "
             f"found manifests={[p.name for p in manifest_candidates]}, "
             f"summaries={[p.name for p in summary_candidates]}{detail}"
         )

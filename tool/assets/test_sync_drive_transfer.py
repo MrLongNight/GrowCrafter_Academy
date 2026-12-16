@@ -66,7 +66,9 @@ class DriveImportTests(unittest.TestCase):
             )
             def folder_download(**kwargs):
                 target = Path(kwargs["output"])
-                (target / "S06_stadtstrasse_02_manifest.json").write_text("{}", encoding="utf-8")
+                (target / "S06_stadtstrasse_02_manifest.json").write_text(
+                    json.dumps({"scene_id": scene_id, "assets": []}), encoding="utf-8"
+                )
                 (target / "S06_stadtstrasse_02_summary.md").write_text("# summary", encoding="utf-8")
                 return [selected_manifest, selected_summary]
 
