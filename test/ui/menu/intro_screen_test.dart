@@ -18,7 +18,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     await tester.pumpAndSettle();
-    expect(find.bySemanticsLabel('GrowCrafter Academy Logo'), findsOneWidget);
+    expect(find.byKey(const Key('academy-brand-logo')), findsOneWidget);
   });
 
   testWidgets('intro can be skipped', (tester) async {
