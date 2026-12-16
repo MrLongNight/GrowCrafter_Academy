@@ -57,7 +57,6 @@ class MainMenuScreen extends ConsumerWidget {
     final game = ref.watch(gameSessionProvider);
     final hasSave = game != null;
     final canContinue = sessionReady && hasSave;
-    final colors = Theme.of(context).colorScheme;
 
     return Scaffold(
       backgroundColor: const Color(0xFF101A18),
