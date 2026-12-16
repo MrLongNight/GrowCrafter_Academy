@@ -72,8 +72,10 @@ class DriveImportTests(unittest.TestCase):
 
             folder_downloader = Mock(side_effect=folder_download)
             fake_gdown = SimpleNamespace(download_folder=folder_downloader)
-            with patch.dict("sys.modules", {"gdown": fake_gdown}), \\
-                 patch("requests.Session", return_value=session):
+            with (
+                patch.dict("sys.modules", {"gdown": fake_gdown}),
+                patch("requests.Session", return_value=session),
+            ):
                 count = _gdown("public-folder-id", root, scene_id)
 
             self.assertEqual(count, 2)
@@ -106,8 +108,10 @@ class DriveImportTests(unittest.TestCase):
                 return files
 
             fake_gdown = SimpleNamespace(download_folder=Mock(side_effect=folder_download))
-            with patch.dict("sys.modules", {"gdown": fake_gdown}), \\
-                 patch("requests.Session", return_value=session):
+            with (
+                patch.dict("sys.modules", {"gdown": fake_gdown}),
+                patch("requests.Session", return_value=session),
+            ):
                 with self.assertRaisesRegex(RuntimeError, "downloaded only part"):
                     _gdown("public-folder-id", root, scene_id)
 
