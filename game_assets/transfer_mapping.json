@@ -801,6 +801,309 @@
       "layer": "l4_fx_light",
       "visual_review": "confirmed",
       "mapping_note": "Explicit S01 manifest reconciliation; asset description and grid/frame dimensions match the manifest."
+    },
+    {
+      "source_filename": "1797208881278.jpg",
+      "repo_target_path": "game_assets/scenes/S04_schlafzimmer_growzelt/l1_base/cleanplate__full__raw_NEW.jpg",
+      "sha256": "cb74d979c7427e32e1bb9137eac4da61a885964feadb72193dc45568c9fb00a5",
+      "detected_content": "Leere Schlafzimmer-Cleanplate (1-Punkt-Frontalperspektive) mit taubenblauen Wänden (#C4CFD6), Doppel-Steckdose links, leerem Eichenregal und 2 leeren Posterrahmen mittig, flachem Fenster mit weißem Heizkörper rechts, Eichendielen und leerer weißer Decke.",
+      "mode": "full",
+      "size_class": "raw",
+      "layer": "l1_base",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797208883207.jpg",
+      "repo_target_path": "game_assets/scenes/S04_schlafzimmer_growzelt/l0_behind/window_view_day__full__raw_NEW.jpg",
+      "sha256": "b2d942f53ebbb707ca8de8a8478687b38a6b5b284f00389d7aa549be6cc094eb",
+      "detected_content": "Flache Parallel-Ansicht aus dem 2. OG auf einen ruhigen europäischen Wohn-Innenhof bei Tageslicht (blauer Himmel, Wolken, Bäume, Wohnhäuser).",
+      "mode": "full",
+      "size_class": "raw",
+      "layer": "l0_behind",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797208885917.jpg",
+      "repo_target_path": "game_assets/scenes/S04_schlafzimmer_growzelt/l0_behind/window_view_evening__full__raw_NEW.jpg",
+      "sha256": "c2b212f23d1b23b9be1da6096b68214421eb503e6de129b79b435428e336e95f",
+      "detected_content": "Deckungsgleicher Fensterausblick bei warmem Sonnenuntergang / Golden Hour mit ersten beleuchteten Fenstern gegenüber.",
+      "mode": "full",
+      "size_class": "raw",
+      "layer": "l0_behind",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797208887901.jpg",
+      "repo_target_path": "game_assets/scenes/S04_schlafzimmer_growzelt/l0_behind/window_view_night__full__raw_NEW.jpg",
+      "sha256": "8b5d697403ab2a9c8c30e63f0d676271dbb6842091ca6476377f8b1a0ca53560",
+      "detected_content": "Deckungsgleicher Fensterausblick bei klarer Nacht mit tiefblauem Himmel, Mondsichel, Sternen und warm beleuchteten Fenstern.",
+      "mode": "full",
+      "size_class": "raw",
+      "layer": "l0_behind",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797208896987.jpg",
+      "repo_target_path": "game_assets/scenes/S04_schlafzimmer_growzelt/l2_dynamic/growtent_outside_seq__loop2x2__xl_NEW.jpg",
+      "sha256": "3f60d12b20a6ba430d192319bfb9079923c1ec774250f86d5dfb6e17ca9a25de",
+      "detected_content": "4-stufige Außen-Öffnungssequenz des mattschwarzen Growzelts in leichter 3/4-Ansicht für die linke Zimmerecke: R1 [1] komplett geschlossen, [2] 40 % geöffnet; R2 [1] Tür locker offen, [2] Tür aufgerollt und leerer silberner Mylar-Innenraum.",
+      "mode": "loop2x2",
+      "size_class": "xl",
+      "layer": "l2_dynamic",
+      "visual_review": "confirmed",
+      "sequence_layout": "single_sequence"
+    },
+    {
+      "source_filename": "1797208900643.jpg",
+      "repo_target_path": "game_assets/scenes/S04_schlafzimmer_growzelt/l2_dynamic/bed_variants__grid2x2__xl_NEW.jpg",
+      "sha256": "d292fe5228258993b27fefa1b9bd313aa3924e4130b6a1d3af89c85782d217f7",
+      "detected_content": "Modernes Eichenholz-Doppelbett in 4 Varianten auf identischer Standlinie: R1 [1] salbeigrün/creme ordentlich, [2] morgens leicht zerwühlt (Easter Egg); R2 [1] terrakotta/sand ordentlich, [2] Feierabend-Variante mit Strickdecke und geschlossenem Buch.",
+      "mode": "grid2x2",
+      "size_class": "xl",
+      "layer": "l2_dynamic",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797208902641.jpg",
+      "repo_target_path": "game_assets/scenes/S04_schlafzimmer_growzelt/l2_dynamic/wardrobe_dresser__grid2x1__xl_NEW.jpg",
+      "sha256": "d06a0bc000ddda1afa868d5f290ae24e8664d0d5310690cca745c81a247db1c6",
+      "detected_content": "Großmöbel in Mattweiß & Eiche: [1] geschlossener moderner Kleiderschrank mit schwarzen Griffen, [2] breite 3-Schubladen-Kommode mit leerer Oberseite.",
+      "mode": "grid2x1",
+      "size_class": "xl",
+      "layer": "l2_dynamic",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797208905103.jpg",
+      "repo_target_path": "game_assets/scenes/S04_schlafzimmer_growzelt/l2_dynamic/room_furniture_m__grid3x2__m_NEW.jpg",
+      "sha256": "7cb00c8b7d69e9f404f0677e4847d942f50b370a598276006cc9461b106b157c",
+      "detected_content": "Mittelgroße Schlafzimmermöbel: R1 [1] Eichen-Nachttisch mit Schublade, [2] offener Metall-Eichen-Nachttisch, [3] gepolsterte Bettende-Sitzbank; R2 [1] leerer Holzstuhl, [2] Easter Egg 'Kleiderstuhl' mit Kleiderstapel, [3] runder Wäschekorb mit Holzdeckel.",
+      "mode": "grid3x2",
+      "size_class": "m",
+      "layer": "l2_dynamic",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797208907415.jpg",
+      "repo_target_path": "game_assets/scenes/S04_schlafzimmer_growzelt/l2_dynamic/bedroom_lamps__grid2x2__m_NEW.jpg",
+      "sha256": "08498931eaf86ce82f71e5bd3986c9f7e296ed8446b1ad21db7533e414e0aa0b",
+      "detected_content": "Zwei Schlafzimmer-Deckenlampen jeweils AUS und AN ohne äußeren Halo: R1 flache runde Stoff-/Eichen-Deckenleuchte [1] AUS, [2] AN; R2 3-lagige organische Eichenholz-LED-Deckenleuchte [1] AUS, [2] AN.",
+      "mode": "grid2x2",
+      "size_class": "m",
+      "layer": "l2_dynamic",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797208909679.jpg",
+      "repo_target_path": "game_assets/scenes/S04_schlafzimmer_growzelt/l2_dynamic/bedside_lamps_plants__grid3x2__s_NEW.jpg",
+      "sha256": "63e731b5c7e4864a6c612abba46a56e81a07c95b0b667584763431ce79e85013",
+      "detected_content": "R1 Nachttischlampen: [1] Eiche/Stoff AUS, [2] Eiche/Stoff AN, [3] Milchglas-Kugellampe AN; R2 Zimmerpflanzen: [1] Einblatt, [2] Bogenhanf, [3] hängende Efeutute fürs Wandregal.",
+      "mode": "grid3x2",
+      "size_class": "s",
+      "layer": "l2_dynamic",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797208919058.jpg",
+      "repo_target_path": "game_assets/scenes/S04_schlafzimmer_growzelt/l2_dynamic/curtains_wall_decor__grid3x2__s_NEW.jpg",
+      "sha256": "d482d72ad28f3393ccf71d4b1747bf881885ae3bfc1f5f1502bcf0fbb68467b7",
+      "detected_content": "R1 Vorhänge & Regal-Deko: [1] geraffte offene Leinen-Vorhänge, [2] geschlossene Verdunkelungsvorhänge, [3] Bücherstapel mit Keramikvase; R2 rahmenlose Hochformat-Poster: [1] Mondphasen, [2] Aquarell-Wellen, [3] Farnblatt.",
+      "mode": "grid3x2",
+      "size_class": "s",
+      "layer": "l2_dynamic",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797208921499.jpg",
+      "repo_target_path": "game_assets/scenes/S04_schlafzimmer_growzelt/l2_dynamic/nightstand_swap_props__grid4x3__xs_NEW.jpg",
+      "sha256": "0a173a268e249f62113dc0b8ce715c654905d46e70e0dec357b7a614fe4d8518",
+      "detected_content": "12 text- und ziffernfreie Wechsel-Props: R1 Holz-Digitalwecker, Karaffe+Glas, 2 Bücher, Schlafmaske; R2 Smartphone am Ladekabel, Kopfhörer, Lesebrille, Kaffeetasse; R3 Filz-Hausschuhe, Duftkerze, Mini-Sukkulente, zeigerlose Wanduhr.",
+      "mode": "grid4x3",
+      "size_class": "xs",
+      "layer": "l2_dynamic",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797208924338.jpg",
+      "repo_target_path": "game_assets/scenes/S04_schlafzimmer_growzelt/l2_dynamic/bedroom_loops__loop4x3__s_NEW.jpg",
+      "sha256": "0eec8fc4ccfa3e26f5db3912f6d29764cac689d4ef89fafeae0aab06f54b74d0",
+      "detected_content": "Drei 4-Frame-Loops: R1 sanft wehende weiße Gardinenbahn, R2 nebelnder Keramik-Aroma-Diffuser, R3 Easter Egg klingelnder Retro-Doppelglockenwecker ohne Ziffern.",
+      "mode": "loop4x3",
+      "size_class": "s",
+      "layer": "l2_dynamic",
+      "visual_review": "confirmed",
+      "sequence_layout": "row_groups"
+    },
+    {
+      "source_filename": "1797208927079.jpg",
+      "repo_target_path": "game_assets/scenes/S04_schlafzimmer_growzelt/l4_fx_light/bedroom_lights_on__full__raw_NEW.jpg",
+      "sha256": "5147da384cc9fa9908941835e6e2d1ba5d0d87c73d83d614b5a81952d369f9ff",
+      "detected_content": "Additives Licht-Overlay auf reinem Schwarz (#000000): warmgoldener Deckenlicht-Schein oben mittig plus zwei weiche Nachttischlampen-Lichthöfe.",
+      "mode": "full",
+      "size_class": "raw",
+      "layer": "l4_fx_light",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797208929684.jpg",
+      "repo_target_path": "game_assets/scenes/S04_schlafzimmer_growzelt/l4_fx_light/tent_light_spill_white__full__raw_NEW.jpg",
+      "sha256": "0ee7bc3dff53b96f13ebb6861effc6942cd026ac2465924027ead89ed2a906a2",
+      "detected_content": "Additives Licht-Overlay auf reinem Schwarz (#000000): warmweißer Vollspektrum-LED-Lichtaustritt aus der linken Growzelt-Ecke auf den Holzboden.",
+      "mode": "full",
+      "size_class": "raw",
+      "layer": "l4_fx_light",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797208932541.jpg",
+      "repo_target_path": "game_assets/scenes/S04_schlafzimmer_growzelt/l4_fx_light/tent_light_spill_magenta__full__raw_NEW.jpg",
+      "sha256": "4b4d2797a7ff9d024da7e18a98814cfc3933eeb20c7fdb52aa3f3f0539691435",
+      "detected_content": "Additives Licht-Overlay auf reinem Schwarz (#000000): pink-violetter Grow-LED-Schein aus der linken Growzelt-Ecke plus kühler silberblauer Mondlicht-Schimmer vom rechten Fenster.",
+      "mode": "full",
+      "size_class": "raw",
+      "layer": "l4_fx_light",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797208935406.jpg",
+      "repo_target_path": "game_assets/scenes/S04_schlafzimmer_growzelt/l4_fx_light/window_sunbeams_morning__full__raw_NEW.jpg",
+      "sha256": "7bbe3d54ff416164ddea164b02f5da7428e07ff22f636b8c7394e66b08f5dc9e",
+      "detected_content": "Additives Licht-Overlay auf reinem Schwarz (#000000): weiche goldene Morgensonne-Strahlen schräg vom rechten Schlafzimmerfenster ins Zimmer.",
+      "mode": "full",
+      "size_class": "raw",
+      "layer": "l4_fx_light",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797463694773.jpg",
+      "repo_target_path": "game_assets/scenes/S04_schlafzimmer_growzelt/l1_base/tent_interior_cleanplate__full__raw_NEW.jpg",
+      "sha256": "eba188159b9c1b5b56da6756ddee29b543aa0bf96fac5ac6f2f6dd59306b574a",
+      "detected_content": "Leere 1-Punkt-Innenansicht des Growzelts (Pflegeansicht für 3 Topf-Slots): silberne Diamant-Mylar-Wände (#C9D1D6), schwarzes Metallgestänge mit 2 oberen Querstangen, wasserdichte Bodenwanne und geschlossene Lüftungsöffnungen.",
+      "mode": "full",
+      "size_class": "raw",
+      "layer": "l1_base",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797463697770.jpg",
+      "repo_target_path": "game_assets/scenes/S04_schlafzimmer_growzelt/l3_occlusion/tent_door_frame__fulltrans__raw_NEW.jpg",
+      "sha256": "cb3f59e3935841cb2a98f626cd1c0448dbfac2e77d8d53a08853ed29d672369d",
+      "detected_content": "Deckungsgleiche Vordergrund-Türblende (Layer 3): schmaler mattschwarzer Zelt-Türrahmen mit grünen Reißverschlüssen und seitlich aufgerollten Türlappen; große Innenfläche (>80 %) in flachem #FF00FF zum Freistellen.",
+      "mode": "fulltrans",
+      "size_class": "raw",
+      "layer": "l3_occlusion",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797463701178.jpg",
+      "repo_target_path": "game_assets/scenes/S04_schlafzimmer_growzelt/l2_dynamic/tent_interior_states__grid3x2__m_NEW.jpg",
+      "sha256": "1b2bf0c47fb05b5d652b70a094ba38dcec534e5f84e3c0920d5df7c04ceddcfa",
+      "detected_content": "Strukturelle Zelt-Innenraum-Overlays: R1 [1] geöffnete passive Zuluftklappe mit Insektenschutznetz, [2] Kabeldurchführung mit Stromkabel, [3] Drain-Rostmatte; R2 [1] Drain-Wasserpfütze, [2] leeres SCROG-Pflanzennetz mit Eckhaken, [3] Paar Rope-Ratchet-Seilzüge.",
+      "mode": "grid3x2",
+      "size_class": "m",
+      "layer": "l2_dynamic",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797463709001.jpg",
+      "repo_target_path": "game_assets/scenes/S04_schlafzimmer_growzelt/l2_dynamic/tent_micro_loops__loop4x2__s_NEW.jpg",
+      "sha256": "f163ce1309474a420a09f7b24b260bd0773d13b59ecb01eb538d94dfd674fa2c",
+      "detected_content": "Zwei 4-Frame-Klima-Loops fürs Zeltinnere: R1 laufende Kondenswasser-Tropfen bei zu hoher Luftfeuchtigkeit, R2 dezente horizontale Umluft-Luftstrom-Linien.",
+      "mode": "loop4x2",
+      "size_class": "s",
+      "layer": "l2_dynamic",
+      "visual_review": "confirmed",
+      "sequence_layout": "row_groups"
+    },
+    {
+      "source_filename": "1797463712997.jpg",
+      "repo_target_path": "game_assets/scenes/S04_schlafzimmer_growzelt/l4_fx_light/tent_led_fullspectrum__full__raw_NEW.jpg",
+      "sha256": "d090c22cc7e086e97db96706c0eee3a3bcbf722df70872dec223c0ddd1203dc9",
+      "detected_content": "Additives Licht-Overlay auf reinem Schwarz (#000000): gleichmäßiger neutral-warmweißer Vollspektrum-LED-Lichtkegel über alle 3 Topf-Slots plus Mylar-Seitenreflexe.",
+      "mode": "full",
+      "size_class": "raw",
+      "layer": "l4_fx_light",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797463716808.jpg",
+      "repo_target_path": "game_assets/scenes/S04_schlafzimmer_growzelt/l4_fx_light/tent_led_magenta__full__raw_NEW.jpg",
+      "sha256": "cb49863ea9ab016964491d417e6b2500f5dbbe5210239e9292bf8416516eed6f",
+      "detected_content": "Additives Licht-Overlay auf reinem Schwarz (#000000): pink-violetter Grow-LED-Lichtkegel über alle 3 Topf-Slots plus pink-violette Mylar-Seitenreflexe.",
+      "mode": "full",
+      "size_class": "raw",
+      "layer": "l4_fx_light",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797463720690.jpg",
+      "repo_target_path": "game_assets/scenes/S04_schlafzimmer_growzelt/l4_fx_light/tent_humidity_mist__full__raw_NEW.jpg",
+      "sha256": "4a1e4b6733ecad37799971b88c8e2b7f1a411e845379f84f7dcd2ada44ea6762",
+      "detected_content": "Additives Atmosphären-Overlay auf reinem Schwarz (#000000): feiner weiß-bläulicher Feuchtigkeits-/Dunstschleier im unteren und mittleren Zeltbereich für Opacity-gesteuertes VPD-Feedback.",
+      "mode": "full",
+      "size_class": "raw",
+      "layer": "l4_fx_light",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797463723772.jpg",
+      "repo_target_path": "game_assets/scenes/S04_schlafzimmer_growzelt/l2_dynamic/tent_zipper_seq_f01__full__raw_NEW.jpg",
+      "sha256": "4ae2e288866404dd613fb5b3b4d13a3a1963e08eefdc1213993ecc83bcada1a9",
+      "detected_content": "Frontale Fullscreen-Reißverschluss-Sequenz Frame 1/6 (0 % offen): komplett geschlossene Zeltfront direkt frontal vor dem Growzelt.",
+      "mode": "full",
+      "size_class": "raw",
+      "layer": "l2_dynamic",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797463726908.jpg",
+      "repo_target_path": "game_assets/scenes/S04_schlafzimmer_growzelt/l2_dynamic/tent_zipper_seq_f02__full__raw_NEW.jpg",
+      "sha256": "0c259db630b3389b58816e152d99215b1dc996804651a15959e40d2b743313f3",
+      "detected_content": "Frontale Fullscreen-Reißverschluss-Sequenz Frame 2/6 (~20 % offen): oberer Reißverschluss rechts aufgezogen, erster Blick auf obere Querstange und Lüftungsport.",
+      "mode": "full",
+      "size_class": "raw",
+      "layer": "l2_dynamic",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797463730829.jpg",
+      "repo_target_path": "game_assets/scenes/S04_schlafzimmer_growzelt/l2_dynamic/tent_zipper_seq_f03__full__raw_NEW.jpg",
+      "sha256": "ab676932a7bee7c06eeae25e874db9cbef5c0136d7c354fcc13b5d2aeeaca093",
+      "detected_content": "Frontale Fullscreen-Reißverschluss-Sequenz Frame 3/6 (~45 % offen): obere Türhälfte klappt herab, silberne Mylar-Innenseite der Tür und obere Zelthälfte sichtbar.",
+      "mode": "full",
+      "size_class": "raw",
+      "layer": "l2_dynamic",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797463734256.jpg",
+      "repo_target_path": "game_assets/scenes/S04_schlafzimmer_growzelt/l2_dynamic/tent_zipper_seq_f04__full__raw_NEW.jpg",
+      "sha256": "b8f5858d88d94e5fe6dd39b63687c73b303707057a93cd667740d725b8af8ad4",
+      "detected_content": "Frontale Fullscreen-Reißverschluss-Sequenz Frame 4/6 (~75 % offen): Türklappe hängt tief im unteren Viertel, Rückwand und beide oberen Lüftungsports frei.",
+      "mode": "full",
+      "size_class": "raw",
+      "layer": "l2_dynamic",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797463737445.jpg",
+      "repo_target_path": "game_assets/scenes/S04_schlafzimmer_growzelt/l2_dynamic/tent_zipper_seq_f05__full__raw_NEW.jpg",
+      "sha256": "2286a7b68e91a4f5a628b1b3f63033a9e28ed1296ed7d7c85960a999d04fbdaf",
+      "detected_content": "Frontale Fullscreen-Reißverschluss-Sequenz Frame 5/6 (~92 % offen): nur noch schmaler Klappenrand ganz unten sichtbar, Bodenwanne fast komplett frei.",
+      "mode": "full",
+      "size_class": "raw",
+      "layer": "l2_dynamic",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797463741538.jpg",
+      "repo_target_path": "game_assets/scenes/S04_schlafzimmer_growzelt/l2_dynamic/tent_zipper_seq_f06__full__raw_NEW.jpg",
+      "sha256": "c301666e566214e7a8a2af524675f9b74779068feeb5a95f4794e7de9c5d5ca5",
+      "detected_content": "Frontale Fullscreen-Reißverschluss-Sequenz Frame 6/6 (100 % offen): Türlappen sauber seitlich festgebunden, deckungsgleicher Übergang auf tent_interior_cleanplate + tent_door_frame.",
+      "mode": "full",
+      "size_class": "raw",
+      "layer": "l2_dynamic",
+      "visual_review": "confirmed"
     }
   ]
 }
