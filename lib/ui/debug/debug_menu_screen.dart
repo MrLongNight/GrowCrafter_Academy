@@ -67,7 +67,7 @@ class _DebugMenuScreenState extends State<DebugMenuScreen> {
 
   String _formatSaveJson(GameState? state) {
     if (state == null) {
-      return _t(context, 'Kein Spielstand geladen.', 'No savegame loaded.');
+      return AppLocalizations.of(context)!.debug_menu_no_savegame_loaded;
     }
     return const JsonEncoder.withIndent('  ').convert(state.toJson());
   }
@@ -98,7 +98,9 @@ class _DebugMenuScreenState extends State<DebugMenuScreen> {
     final textTheme = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
     return Scaffold(
-      appBar: AppBar(title: Text(_t(context, 'Debug-Menü', 'Debug menu'))),
+      appBar: AppBar(
+        title: Text(AppLocalizations.of(context)!.settings_extra_debug_menu),
+      ),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
@@ -116,7 +118,8 @@ class _DebugMenuScreenState extends State<DebugMenuScreen> {
                     child: ExpansionTile(
                       key: const Key('debug-save-json-tile'),
                       title: Text(
-                        _t(context, 'Save-JSON-Snapshot', 'Save JSON snapshot'),
+                        AppLocalizations.of(context)!
+                            .debug_menu_save_json_snapshot,
                       ),
                       children: [
                         Padding(
@@ -155,32 +158,32 @@ class _DebugMenuScreenState extends State<DebugMenuScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            _t(context, 'Spielzustand', 'Game state'),
+            AppLocalizations.of(context)!.debug_menu_game_state,
             style: textTheme.titleMedium,
           ),
           const SizedBox(height: 8),
           _metricRow(
             context,
             const Key('debug-rng-seed'),
-            _t(context, 'RNG-Seed', 'RNG seed'),
+            AppLocalizations.of(context)!.debug_menu_rng_seed,
             _formatSeed(state),
           ),
           _metricRow(
             context,
             const Key('debug-sim-clock'),
-            _t(context, 'Sim-Uhr', 'Sim clock'),
+            AppLocalizations.of(context)!.debug_menu_sim_clock,
             _formatSimClock(state),
           ),
           _metricRow(
             context,
             const Key('debug-coins'),
-            _t(context, 'Coins', 'Coins'),
+            AppLocalizations.of(context)!.debug_menu_coins,
             state == null ? '—' : '${state.wallet.coins}',
           ),
           _metricRow(
             context,
             const Key('debug-plant-count'),
-            _t(context, 'Pflanzen', 'Plants'),
+            AppLocalizations.of(context)!.debug_menu_plants,
             state == null ? '—' : '${state.plants.length}',
           ),
         ],
@@ -196,7 +199,7 @@ class _DebugMenuScreenState extends State<DebugMenuScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            _t(context, 'Zeit & Aktionen', 'Time & actions'),
+            AppLocalizations.of(context)!.debug_menu_time_actions,
             style: textTheme.titleMedium,
           ),
           const SizedBox(height: 12),
@@ -216,19 +219,19 @@ class _DebugMenuScreenState extends State<DebugMenuScreen> {
             children: [
               _actionBtn(
                 'debug-add-coins-500',
-                _t(context, '+500 Coins', '+500 Coins'),
+                AppLocalizations.of(context)!.debug_menu_k_500_coins,
                 widget.onAddCoins == null
                     ? null
                     : () => widget.onAddCoins!(500),
               ),
               _actionBtn(
                 'debug-unlock-mvp-core',
-                _t(context, 'MVP-Kern freischalten', 'Unlock MVP core'),
+                AppLocalizations.of(context)!.debug_menu_unlock_mvp_core,
                 widget.onUnlockMvpCore,
               ),
               _actionBtn(
                 'debug-advance-plant-stage',
-                _t(context, 'Pflanzenphase +1', 'Advance plant stage'),
+                AppLocalizations.of(context)!.debug_menu_advance_plant_stage,
                 widget.onAdvancePlantStage,
               ),
             ],
@@ -254,13 +257,13 @@ class _DebugMenuScreenState extends State<DebugMenuScreen> {
             children: [
               Expanded(
                 child: Text(
-                  _t(context, 'Letzte Log-Zeilen', 'Recent logs'),
+                  AppLocalizations.of(context)!.debug_menu_recent_logs,
                   style: textTheme.titleMedium,
                 ),
               ),
               IconButton(
                 key: const Key('debug-refresh-logs'),
-                tooltip: _t(context, 'Logs aktualisieren', 'Refresh logs'),
+                tooltip: AppLocalizations.of(context)!.debug_menu_refresh_logs,
                 onPressed: () => setState(() {}),
                 icon: const Icon(Icons.refresh),
               ),
@@ -273,11 +276,8 @@ class _DebugMenuScreenState extends State<DebugMenuScreen> {
             textTheme,
             const Key('debug-recent-logs'),
             logs.isEmpty
-                ? _t(
-                    context,
-                    'Keine Log-Einträge vorhanden.',
-                    'No log entries available.',
-                  )
+                ? AppLocalizations.of(context)!
+                      .debug_menu_no_log_entries_available
                 : logs.join('\n'),
           ),
         ],
@@ -342,6 +342,3 @@ class _DebugMenuScreenState extends State<DebugMenuScreen> {
     ),
   );
 }
-
-String _t(BuildContext context, String de, String en) =>
-    Localizations.localeOf(context).languageCode == 'de' ? de : en;

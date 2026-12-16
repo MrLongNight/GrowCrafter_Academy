@@ -1,5 +1,6 @@
 import 'package:growcrafter_academy/core/legal/cang_rules.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 
 /// First-run legal and educational-purpose notice.
 class LegalNoticeScreen extends StatefulWidget {
@@ -40,13 +41,14 @@ class _LegalNoticeScreenState extends State<LegalNoticeScreen> {
                   ),
                   const SizedBox(height: 20),
                   Text(
-                    _t(context, 'Rechtlicher Hinweis', 'Legal notice'),
+                    AppLocalizations.of(context)!.legal_notice_legal_notice,
                     style: theme.textTheme.headlineSmall,
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 20),
                   Text(
-                    _t(context, 'Sprache', 'Language'),
+                    AppLocalizations.of(context)!
+                        .settings_screen_language_label,
                     style: theme.textTheme.titleMedium,
                   ),
                   ValueListenableBuilder<Locale?>(
@@ -81,29 +83,22 @@ class _LegalNoticeScreenState extends State<LegalNoticeScreen> {
                   const SizedBox(height: 12),
                   _notice(
                     context,
-                    _t(
-                      context,
-                      'GrowCrafter Academy bildet ein virtuelles Szenario in Deutschland ab. Die dargestellten Regeln orientieren sich am Konsumcannabisgesetz (KCanG).',
-                      'GrowCrafter Academy depicts a virtual scenario in Germany. The rules shown are based on the German Consumer Cannabis Act (KCanG).',
-                    ),
+                    AppLocalizations.of(context)!
+                        .legal_notice_growcrafter_academy_depicts_a_virtual,
                   ),
                   const SizedBox(height: 12),
                   _notice(
                     context,
-                    _t(
-                      context,
-                      'Rechtsstand dieser Lernspiel-Version: $legalStatusDate. Gesetze können sich ändern. Maßgeblich sind ausschließlich die jeweils geltenden amtlichen Regelungen.',
-                      'Legal reference date for this learning-game version: $legalStatusDate. Laws can change. Only the currently applicable official rules are authoritative.',
-                    ),
+                    AppLocalizations.of(context)!
+                        .legal_notice_legal_reference_date_for_this(
+                          legalStatusDate,
+                        ),
                   ),
                   const SizedBox(height: 12),
                   _notice(
                     context,
-                    _t(
-                      context,
-                      'Die App ist ein Lernspiel und keine Rechts- oder Gesundheitsberatung. Sie fordert nicht zu rechtswidrigen Handlungen auf und ersetzt keine Prüfung der geltenden Vorschriften.',
-                      'This app is an educational game, not legal or health advice. It does not encourage unlawful activity and does not replace checking the applicable rules.',
-                    ),
+                    AppLocalizations.of(context)!
+                        .legal_notice_this_app_is_an_educational,
                   ),
                   const SizedBox(height: 20),
                   CheckboxListTile(
@@ -114,18 +109,17 @@ class _LegalNoticeScreenState extends State<LegalNoticeScreen> {
                     contentPadding: EdgeInsets.zero,
                     controlAffinity: ListTileControlAffinity.leading,
                     title: Text(
-                      _t(
-                        context,
-                        'Ich habe den Hinweis gelesen und verstanden.',
-                        'I have read and understood this notice.',
-                      ),
+                      AppLocalizations.of(context)!
+                          .legal_notice_i_have_read_and_understood,
                     ),
                   ),
                   const SizedBox(height: 12),
                   FilledButton(
                     key: const Key('legal-notice-continue'),
                     onPressed: _understood ? widget.onAccept : null,
-                    child: Text(_t(context, 'Weiter', 'Continue')),
+                    child: Text(
+                      AppLocalizations.of(context)!.legal_notice_continue,
+                    ),
                   ),
                 ],
               ),
@@ -139,6 +133,3 @@ class _LegalNoticeScreenState extends State<LegalNoticeScreen> {
   Widget _notice(BuildContext context, String text) =>
       Text(text, style: Theme.of(context).textTheme.bodyLarge);
 }
-
-String _t(BuildContext context, String de, String en) =>
-    Localizations.localeOf(context).languageCode == 'de' ? de : en;

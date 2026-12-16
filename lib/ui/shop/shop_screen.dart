@@ -82,7 +82,7 @@ class _ShopScreenState extends ConsumerState<ShopScreen>
           onPressed: widget.onBack,
           icon: const Icon(Icons.arrow_back),
         ),
-        title: Text(_t(context, 'Growshop', 'Grow shop')),
+        title: Text(AppLocalizations.of(context)!.legacy_shop_grow_shop),
         actions: [
           if (game != null)
             Padding(
@@ -101,12 +101,12 @@ class _ShopScreenState extends ConsumerState<ShopScreen>
             Tab(
               key: const Key('shop-catalog-tab'),
               icon: const Icon(Icons.storefront_outlined),
-              text: _t(context, 'Katalog', 'Catalogue'),
+              text: AppLocalizations.of(context)!.legacy_shop_catalogue,
             ),
             Tab(
               key: const Key('shop-inventory-tab'),
               icon: const Icon(Icons.inventory_2_outlined),
-              text: _t(context, 'Inventar', 'Inventory'),
+              text: AppLocalizations.of(context)!.dmi_growshop_inventory,
             ),
           ],
         ),
@@ -114,7 +114,7 @@ class _ShopScreenState extends ConsumerState<ShopScreen>
       body: game == null
           ? Center(
               child: Text(
-                _t(context, 'Spielstand wird geladen.', 'Loading game state.'),
+                AppLocalizations.of(context)!.legacy_shop_loading_game_state,
               ),
             )
           : FutureBuilder<_ShopData>(
@@ -123,11 +123,8 @@ class _ShopScreenState extends ConsumerState<ShopScreen>
                 if (snapshot.hasError) {
                   return _ShopMessage(
                     icon: Icons.error_outline,
-                    message: _t(
-                      context,
-                      'Der Shop-Katalog konnte nicht geladen werden.',
-                      'The shop catalogue could not be loaded.',
-                    ),
+                    message: AppLocalizations.of(context)!
+                        .legacy_shop_the_shop_catalogue_could_not,
                   );
                 }
                 if (!snapshot.hasData) {
@@ -182,11 +179,8 @@ class _ShopScreenState extends ConsumerState<ShopScreen>
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
                 child: Text(
-                  _t(
-                    context,
-                    'Ausrüstung und Verbrauchsmaterial für deinen Grow.',
-                    'Equipment and supplies for your grow.',
-                  ),
+                  AppLocalizations.of(context)!
+                      .legacy_shop_equipment_and_supplies_for_your,
                   style: Theme.of(context).textTheme.bodyLarge,
                 ),
               ),
@@ -222,23 +216,14 @@ class _ShopScreenState extends ConsumerState<ShopScreen>
                       leading: const Icon(Icons.lock_outline),
                       title: Text(
                         partNumber == null
-                            ? _t(
-                                context,
-                                'Kategorie gesperrt',
-                                'Category locked',
-                              )
-                            : _t(
-                                context,
-                                'Kursteil $partNumber abschließen',
-                                'Complete course part $partNumber',
-                              ),
+                            ? AppLocalizations.of(context)!
+                                  .legacy_shop_category_locked
+                            : AppLocalizations.of(context)!
+                                  .legacy_shop_complete_course_part(partNumber),
                       ),
                       subtitle: Text(
-                        _t(
-                          context,
-                          'Schließe den zugehörigen Teil von Indoor Basics ab, um diese Artikel freizuschalten.',
-                          'Complete the matching Indoor Basics course part to unlock these items.',
-                        ),
+                        AppLocalizations.of(context)!
+                            .legacy_shop_complete_the_matching_indoor_basics,
                       ),
                     ),
                   ),
@@ -280,11 +265,8 @@ class _ShopScreenState extends ConsumerState<ShopScreen>
     if (inventory.isEmpty && equippedIds.isEmpty) {
       return _ShopMessage(
         icon: Icons.inventory_2_outlined,
-        message: _t(
-          context,
-          'Dein Inventar ist noch leer. Kaufe Artikel im Katalog.',
-          'Your inventory is empty. Purchase items from the catalogue.',
-        ),
+        message: AppLocalizations.of(context)!
+            .legacy_shop_your_inventory_is_empty_purchase,
       );
     }
 
@@ -296,7 +278,7 @@ class _ShopScreenState extends ConsumerState<ShopScreen>
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
             child: Text(
-              _t(context, 'Platziert', 'Installed equipment'),
+              AppLocalizations.of(context)!.legacy_shop_installed_equipment,
               style: Theme.of(context).textTheme.titleMedium,
             ),
           ),
@@ -307,11 +289,8 @@ class _ShopScreenState extends ConsumerState<ShopScreen>
                   leading: CircleAvatar(child: Icon(_itemIcon(item.id))),
                   title: Text(_itemName(context, item)),
                   subtitle: Text(
-                    _t(
-                      context,
-                      'Im Grow-Raum platziert',
-                      'Placed in the grow room',
-                    ),
+                    AppLocalizations.of(context)!
+                        .legacy_shop_placed_in_the_grow_room,
                   ),
                   trailing: const Icon(Icons.check_circle_outline),
                 ),
@@ -322,17 +301,14 @@ class _ShopScreenState extends ConsumerState<ShopScreen>
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 12),
             child: Text(
-              _t(
-                context,
-                'Keine weiteren Artikel im Inventar.',
-                'No additional items in inventory.',
-              ),
+              AppLocalizations.of(context)!
+                  .legacy_shop_no_additional_items_in_inventory,
               style: Theme.of(context).textTheme.bodyMedium,
             ),
           )
         else ...[
           Text(
-            _t(context, 'Nicht platzierte Artikel', 'Items in inventory'),
+            AppLocalizations.of(context)!.legacy_shop_items_in_inventory,
             style: Theme.of(context).textTheme.titleMedium,
           ),
           const SizedBox(height: 8),
@@ -353,7 +329,7 @@ class _ShopScreenState extends ConsumerState<ShopScreen>
       return ListTile(
         title: Text(entry.itemId),
         subtitle: Text(
-          _t(context, 'Unbekannter Katalogeintrag', 'Unknown catalogue item'),
+          AppLocalizations.of(context)!.legacy_shop_unknown_catalogue_item,
         ),
       );
     }
@@ -365,25 +341,18 @@ class _ShopScreenState extends ConsumerState<ShopScreen>
         title: Text(_itemName(context, item)),
         subtitle: Text(
           [
-            _t(
-              context,
-              'Menge: ${entry.quantity}',
-              'Quantity: ${entry.quantity}',
-            ),
+            AppLocalizations.of(context)!.legacy_shop_quantity(entry.quantity),
             if (entry.remainingUnits != null)
-              _t(
-                context,
-                'Restmenge: ${_formatNumber(entry.remainingUnits!)}',
-                'Remaining: ${_formatNumber(entry.remainingUnits!)}',
-              ),
-            if (installed) _t(context, 'Installiert', 'Installed'),
+              AppLocalizations.of(context)!
+                  .legacy_shop_remaining(_formatNumber(entry.remainingUnits!)),
+            if (installed) AppLocalizations.of(context)!.legacy_shop_installed,
           ].join(' · '),
         ),
         trailing: canEquip
             ? FilledButton.tonal(
                 key: Key('shop-equip-${item.id}'),
                 onPressed: () => _equip(item, data.catalog),
-                child: Text(_t(context, 'Platzieren', 'Place')),
+                child: Text(AppLocalizations.of(context)!.legacy_shop_place),
               )
             : installed
             ? const Icon(Icons.check_circle_outline)
@@ -396,23 +365,22 @@ class _ShopScreenState extends ConsumerState<ShopScreen>
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: Text(_t(context, 'Kauf bestätigen', 'Confirm purchase')),
+        title: Text(AppLocalizations.of(context)!.legacy_shop_confirm_purchase),
         content: Text(
-          _t(
-            context,
-            '${_itemName(context, item)} für ${item.basePrice} Coins kaufen?',
-            'Buy ${_itemName(context, item)} for ${item.basePrice} coins?',
+          AppLocalizations.of(context)!.legacy_shop_buy_for_coins(
+            _itemName(context, item),
+            item.basePrice,
           ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
-            child: Text(_t(context, 'Abbrechen', 'Cancel')),
+            child: Text(AppLocalizations.of(context)!.menu_cancel),
           ),
           FilledButton(
             key: const Key('shop-confirm-purchase'),
             onPressed: () => Navigator.pop(dialogContext, true),
-            child: Text(_t(context, 'Kaufen', 'Purchase')),
+            child: Text(AppLocalizations.of(context)!.legacy_shop_purchase),
           ),
         ],
       ),
@@ -433,11 +401,8 @@ class _ShopScreenState extends ConsumerState<ShopScreen>
       session.currentState = result.state;
       session.scheduleSave();
       _showMessage(
-        _t(
-          context,
-          '${_itemName(context, item)} wurde ins Inventar gelegt.',
-          '${_itemName(context, item)} was added to your inventory.',
-        ),
+        AppLocalizations.of(context)!
+            .legacy_shop_was_added_to_your_inventory(_itemName(context, item)),
       );
     } else if (result is ShopPurchaseRejected) {
       _showMessage(_purchaseFailure(result.reason));
@@ -457,11 +422,8 @@ class _ShopScreenState extends ConsumerState<ShopScreen>
       session.currentState = result.state;
       session.scheduleSave();
       _showMessage(
-        _t(
-          context,
-          '${_itemName(context, item)} wurde platziert.',
-          '${_itemName(context, item)} was placed.',
-        ),
+        AppLocalizations.of(context)!
+            .legacy_shop_was_placed(_itemName(context, item)),
       );
     } else if (result is ShopEquipRejected) {
       _showMessage(_equipFailure(result.reason));
@@ -469,44 +431,30 @@ class _ShopScreenState extends ConsumerState<ShopScreen>
   }
 
   String _purchaseFailure(ShopPurchaseFailure reason) => switch (reason) {
-    ShopPurchaseFailure.unknownItem => _t(
+    ShopPurchaseFailure.unknownItem => AppLocalizations.of(
       context,
-      'Artikel nicht gefunden.',
-      'Item not found.',
-    ),
-    ShopPurchaseFailure.categoryLocked => _t(
+    )!.legacy_shop_item_not_found,
+    ShopPurchaseFailure.categoryLocked => AppLocalizations.of(
       context,
-      'Schließe zuerst den Kursteil ab.',
-      'Complete the course part first.',
-    ),
-    ShopPurchaseFailure.insufficientCoins => _t(
+    )!.legacy_shop_complete_the_course_part_first,
+    ShopPurchaseFailure.insufficientCoins => AppLocalizations.of(
       context,
-      'Du hast nicht genügend Coins.',
-      'You do not have enough coins.',
-    ),
+    )!.legacy_shop_you_do_not_have_enough,
   };
 
   String _equipFailure(ShopEquipFailure reason) => switch (reason) {
-    ShopEquipFailure.notOwned => _t(
+    ShopEquipFailure.notOwned => AppLocalizations.of(
       context,
-      'Der Artikel ist nicht im Inventar.',
-      'This item is not in your inventory.',
-    ),
-    ShopEquipFailure.alreadyEquipped => _t(
+    )!.legacy_shop_this_item_is_not_in,
+    ShopEquipFailure.alreadyEquipped => AppLocalizations.of(
       context,
-      'Der Artikel ist bereits platziert.',
-      'This item is already placed.',
-    ),
-    ShopEquipFailure.notEquipment => _t(
+    )!.legacy_shop_this_item_is_already_placed,
+    ShopEquipFailure.notEquipment => AppLocalizations.of(
       context,
-      'Dieser Artikel kann nicht platziert werden.',
-      'This item cannot be placed.',
-    ),
-    ShopEquipFailure.slotOccupied => _t(
+    )!.legacy_shop_this_item_cannot_be_placed,
+    ShopEquipFailure.slotOccupied => AppLocalizations.of(
       context,
-      'Der passende Platz ist bereits belegt.',
-      'The matching slot is already occupied.',
-    ),
+    )!.legacy_shop_the_matching_slot_is_already,
   };
 
   void _showMessage(String message) {
@@ -573,7 +521,7 @@ class _ShopItemCard extends StatelessWidget {
                 else if (owned > 0)
                   Chip(
                     label: Text(
-                      _t(context, 'Im Inventar: $owned', 'Owned: $owned'),
+                      AppLocalizations.of(context)!.legacy_shop_owned(owned),
                     ),
                     visualDensity: VisualDensity.compact,
                   ),
@@ -590,11 +538,8 @@ class _ShopItemCard extends StatelessWidget {
             Expanded(
               child: Text(
                 specs.isEmpty
-                    ? _t(
-                        context,
-                        'Keine weiteren Angaben',
-                        'No further details',
-                      )
+                    ? AppLocalizations.of(context)!
+                          .legacy_shop_no_further_details
                     : specs,
                 maxLines: 3,
                 overflow: TextOverflow.ellipsis,
@@ -623,8 +568,9 @@ class _ShopItemCard extends StatelessWidget {
                       : null,
                   child: Text(
                     availability == ShopAvailability.insufficientCoins
-                        ? _t(context, 'Zu teuer', 'Too expensive')
-                        : _t(context, 'Kaufen', 'Buy'),
+                        ? AppLocalizations.of(context)!
+                              .legacy_shop_too_expensive
+                        : AppLocalizations.of(context)!.legacy_shop_buy,
                   ),
                 ),
               ],
@@ -658,21 +604,16 @@ class _ShopMessage extends StatelessWidget {
   );
 }
 
-String _t(BuildContext context, String de, String en) =>
-    Localizations.localeOf(context).languageCode == 'de' ? de : en;
-
 String _categoryName(BuildContext context, String id) => switch (id) {
-  'genetics' => _t(context, 'Samen & Genetik', 'Seeds & genetics'),
-  'substrate_pots' => _t(context, 'Substrat & Töpfe', 'Substrate & pots'),
-  'lighting' => _t(context, 'Beleuchtung', 'Lighting'),
-  'climate_tent' => _t(context, 'Zelt & Klima', 'Tent & climate'),
-  'watering' => _t(context, 'Bewässerung', 'Watering'),
-  'nutrients' => _t(context, 'Nährstoffe', 'Nutrients'),
-  'harvest_post_harvest' => _t(
+  'genetics' => AppLocalizations.of(context)!.death_report_seeds_genetics,
+  'substrate_pots' => AppLocalizations.of(context)!.death_report_substrate_pots,
+  'lighting' => AppLocalizations.of(context)!.legacy_shop_lighting,
+  'climate_tent' => AppLocalizations.of(context)!.legacy_shop_tent_climate,
+  'watering' => AppLocalizations.of(context)!.legacy_shop_watering,
+  'nutrients' => AppLocalizations.of(context)!.death_report_nutrients,
+  'harvest_post_harvest' => AppLocalizations.of(
     context,
-    'Ernte & Nachernte',
-    'Harvest & post-harvest',
-  ),
+  )!.legacy_shop_harvest_post_harvest,
   _ => id,
 };
 
@@ -728,37 +669,39 @@ String _itemName(BuildContext context, ShopItem item) {
 }
 
 String _specName(BuildContext context, String key) => switch (key) {
-  'plantSlots' => _t(context, 'Pflanzplätze', 'Plant slots'),
-  'sizeClass' => _t(context, 'Größe', 'Size'),
-  'tier' => _t(context, 'Stufe', 'Tier'),
-  'dimmable' => _t(context, 'Dimmbar', 'Dimmable'),
-  'controllerReady' => _t(context, 'Controller-kompatibel', 'Controller-ready'),
-  'compatibleFanTier' => _t(
+  'plantSlots' => AppLocalizations.of(context)!.legacy_shop_plant_slots,
+  'sizeClass' => AppLocalizations.of(context)!.legacy_shop_size,
+  'tier' => AppLocalizations.of(context)!.legacy_shop_tier,
+  'dimmable' => AppLocalizations.of(context)!.legacy_shop_dimmable,
+  'controllerReady' => AppLocalizations.of(
     context,
-    'Passende Lüfterstufe',
-    'Compatible fan tier',
-  ),
-  'speedSteps' => _t(context, 'Stufen', 'Speed steps'),
-  'measuresTemperature' => _t(
+  )!.legacy_shop_controller_ready,
+  'compatibleFanTier' => AppLocalizations.of(
     context,
-    'Temperaturmessung',
-    'Temperature sensing',
-  ),
-  'measuresHumidity' => _t(context, 'Feuchtemessung', 'Humidity sensing'),
-  'scheduleSlots' => _t(context, 'Zeitpläne', 'Schedule slots'),
-  'lockType' => _t(context, 'Schlossart', 'Lock type'),
-  'capacityLiters' => _t(context, 'Fassungsvermögen (l)', 'Capacity (l)'),
-  'volumeLiters' => _t(context, 'Volumen (l)', 'Volume (l)'),
-  'substrateType' => _t(context, 'Substrattyp', 'Substrate type'),
-  'containsGrowthBlend' => _t(context, 'Wachstumsdünger', 'Growth blend'),
-  'containsBloomBlend' => _t(context, 'Blütedünger', 'Bloom blend'),
-  'layers' => _t(context, 'Ebenen', 'Layers'),
-  'capacityUnits' => _t(context, 'Kapazität', 'Capacity'),
-  'precisionGrams' => _t(context, 'Genauigkeit (g)', 'Precision (g)'),
-  'lockable' => _t(context, 'Abschließbar', 'Lockable'),
-  'strainId' => _t(context, 'Genetik', 'Genetics'),
-  'packCount' => _t(context, 'Samen pro Packung', 'Seeds per pack'),
-  'priceTier' => _t(context, 'Preisklasse', 'Price tier'),
+  )!.legacy_shop_compatible_fan_tier,
+  'speedSteps' => AppLocalizations.of(context)!.legacy_shop_speed_steps,
+  'measuresTemperature' => AppLocalizations.of(
+    context,
+  )!.legacy_shop_temperature_sensing,
+  'measuresHumidity' => AppLocalizations.of(
+    context,
+  )!.legacy_shop_humidity_sensing,
+  'scheduleSlots' => AppLocalizations.of(context)!.legacy_shop_schedule_slots,
+  'lockType' => AppLocalizations.of(context)!.legacy_shop_lock_type,
+  'capacityLiters' => AppLocalizations.of(context)!.legacy_shop_capacity_l,
+  'volumeLiters' => AppLocalizations.of(context)!.legacy_shop_volume_l,
+  'substrateType' => AppLocalizations.of(context)!.legacy_shop_substrate_type,
+  'containsGrowthBlend' => AppLocalizations.of(
+    context,
+  )!.legacy_shop_growth_blend,
+  'containsBloomBlend' => AppLocalizations.of(context)!.legacy_shop_bloom_blend,
+  'layers' => AppLocalizations.of(context)!.legacy_shop_layers,
+  'capacityUnits' => AppLocalizations.of(context)!.legacy_shop_capacity,
+  'precisionGrams' => AppLocalizations.of(context)!.legacy_shop_precision_g,
+  'lockable' => AppLocalizations.of(context)!.legacy_shop_lockable,
+  'strainId' => AppLocalizations.of(context)!.harvest_screen_component_genetics,
+  'packCount' => AppLocalizations.of(context)!.legacy_shop_seeds_per_pack,
+  'priceTier' => AppLocalizations.of(context)!.legacy_shop_price_tier,
   _ => key,
 };
 

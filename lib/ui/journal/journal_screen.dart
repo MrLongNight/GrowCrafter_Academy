@@ -3,6 +3,7 @@ import 'package:growcrafter_academy/app/game_session.dart';
 import 'package:growcrafter_academy/core/journal/grow_journal.dart';
 import 'package:growcrafter_academy/core/journal/journal_sample.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 
 /// Displays recorded environment samples and player actions from `GrowJournal`.
 class JournalScreen extends ConsumerWidget {
@@ -41,7 +42,7 @@ class JournalScreen extends ConsumerWidget {
           onPressed: onBack,
           icon: const Icon(Icons.arrow_back),
         ),
-        title: Text(_t(context, 'Grow-Tagebuch', 'Grow journal')),
+        title: Text(AppLocalizations.of(context)!.journal_grow_journal),
       ),
       body: SafeArea(
         child: samples.isEmpty && actionEntries.isEmpty
@@ -49,13 +50,8 @@ class JournalScreen extends ConsumerWidget {
                 child: Padding(
                   padding: const EdgeInsets.all(24),
                   child: Text(
-                    _t(
-                      context,
-                      'Noch keine Tagebucheinträge vorhanden. Starte deinen '
-                          'ersten Grow im Grow-Raum.',
-                      'No journal entries yet. Start your first grow in the '
-                          'grow room.',
-                    ),
+                    AppLocalizations.of(context)!
+                        .journal_no_journal_entries_yet_start,
                     key: const Key('journal-empty-state'),
                     textAlign: TextAlign.center,
                   ),
@@ -66,11 +62,8 @@ class JournalScreen extends ConsumerWidget {
                 children: [
                   if (samples.isNotEmpty) ...[
                     Text(
-                      _t(
-                        context,
-                        'Klima- & Pflanzenverlauf (${samples.length})',
-                        'Climate & plant timeline (${samples.length})',
-                      ),
+                      AppLocalizations.of(context)!
+                          .journal_climate_plant_timeline(samples.length),
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
                     const SizedBox(height: 8),
@@ -85,13 +78,11 @@ class JournalScreen extends ConsumerWidget {
                             '${sample.humidityPercent.toStringAsFixed(0)} % RH',
                           ),
                           subtitle: Text(
-                            _t(
-                              context,
-                              'Wasser: ${sample.moisturePercent.toStringAsFixed(0)} % · '
-                                  'Stress: ${sample.stressPercent.toStringAsFixed(0)} %',
-                              'Moisture: ${sample.moisturePercent.toStringAsFixed(0)} % · '
-                                  'Stress: ${sample.stressPercent.toStringAsFixed(0)} %',
-                            ),
+                            AppLocalizations.of(context)!
+                                .journal_moisture_stress(
+                                  sample.moisturePercent.toStringAsFixed(0),
+                                  sample.stressPercent.toStringAsFixed(0),
+                                ),
                           ),
                         ),
                       ),
@@ -99,11 +90,8 @@ class JournalScreen extends ConsumerWidget {
                   ],
                   if (actionEntries.isNotEmpty) ...[
                     Text(
-                      _t(
-                        context,
-                        'Letzte Aktionen (${actionEntries.length})',
-                        'Recent actions (${actionEntries.length})',
-                      ),
+                      AppLocalizations.of(context)!
+                          .journal_recent_actions(actionEntries.length),
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
                     const SizedBox(height: 8),
@@ -125,6 +113,3 @@ class JournalScreen extends ConsumerWidget {
     );
   }
 }
-
-String _t(BuildContext context, String de, String en) =>
-    Localizations.localeOf(context).languageCode == 'de' ? de : en;

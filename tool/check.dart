@@ -162,12 +162,7 @@ void _checkJsonValue(
 ) {
   if (value is Map<String, Object?>) {
     for (final entry in value.entries) {
-      _addForbiddenTokens(
-        relativePath,
-        entry.key,
-        forbiddenWords,
-        violations,
-      );
+      _addForbiddenTokens(relativePath, entry.key, forbiddenWords, violations);
       _checkJsonValue(relativePath, entry.value, forbiddenWords, violations);
     }
   } else if (value is List<Object?>) {
@@ -259,6 +254,12 @@ void _checkHardcodedUiStrings(Directory root, List<String> violations) {
 
       final relativePath = _relative(root, file);
       final content = file.readAsStringSync();
+      if (RegExp(r'(?<![A-Za-z0-9_])_t\(').hasMatch(content)) {
+        violations.add(
+          '$relativePath: inline _t(...) localization bypass is forbidden; '
+          'use AppLocalizations ARB keys instead',
+        );
+      }
       for (final match in _textLiteralPattern.allMatches(content)) {
         if (!_hasL10nIgnoreBefore(content, match.start)) {
           violations.add(

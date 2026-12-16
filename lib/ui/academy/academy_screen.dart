@@ -12,6 +12,7 @@ import 'package:growcrafter_academy/core/courses/exam_question.dart';
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 
 /// Loaded learning content for one skill-tree unit (from Gemini Markdown/JSON).
 final class UnitLearningContent {
@@ -152,13 +153,13 @@ class _AcademyScreenState extends ConsumerState<AcademyScreen> {
         ),
         title: Text(
           _selectedUnit?.title ??
-              _t(context, 'Akademie · MVP-Kerntracks', 'Academy · MVP core'),
+              AppLocalizations.of(context)!.academy_ui_academy_mvp_core,
         ),
         actions: [
           if (_selectedUnit != null) ...[
             IconButton(
               key: const Key('reader-font-toggle'),
-              tooltip: _t(context, 'Schriftgröße', 'Font size'),
+              tooltip: AppLocalizations.of(context)!.academy_ui_font_size,
               onPressed: () => setState(
                 () => _fontScale = _fontScale >= 1.3 ? 1.0 : _fontScale + 0.15,
               ),
@@ -166,11 +167,8 @@ class _AcademyScreenState extends ConsumerState<AcademyScreen> {
             ),
             IconButton(
               key: const Key('reader-theme-toggle'),
-              tooltip: _t(
-                context,
-                'Lesemodus hell/dunkel',
-                'Light/dark reader',
-              ),
+              tooltip: AppLocalizations.of(context)!
+                  .academy_ui_light_dark_reader,
               onPressed: () => setState(() => _darkReader = !_darkReader),
               icon: Icon(
                 _darkReader
@@ -231,23 +229,13 @@ class _AcademyScreenState extends ConsumerState<AcademyScreen> {
             ),
             title: Text(
               progress.growModeUnlocked
-                  ? _t(
-                      context,
-                      'Grow-Modus freigeschaltet',
-                      'Grow mode unlocked',
-                    )
-                  : _t(
-                      context,
-                      'Schließe Tier 1 in T1, T8 und T9 ab',
-                      'Complete Tier 1 in T1, T8, and T9',
-                    ),
+                  ? AppLocalizations.of(context)!.academy_ui_grow_mode_unlocked
+                  : AppLocalizations.of(context)!
+                        .academy_ui_complete_tier_1_in_t1,
             ),
             subtitle: Text(
-              _t(
-                context,
-                'Abgeschlossene Einheiten: ${progress.completedUnitIds.length}',
-                'Completed units: ${progress.completedUnitIds.length}',
-              ),
+              AppLocalizations.of(context)!
+                  .academy_ui_completed_units(progress.completedUnitIds.length),
             ),
           ),
         ),
@@ -261,11 +249,8 @@ class _AcademyScreenState extends ConsumerState<AcademyScreen> {
               // l10n-ignore: track id and title from skill_tree.json
               title: Text('${track.id} · ${track.title}'),
               subtitle: Text(
-                _t(
-                  context,
-                  '${track.stages.length} Stufen · ${track.shopDomain}',
-                  '${track.stages.length} stages · ${track.shopDomain}',
-                ),
+                AppLocalizations.of(context)!
+                    .academy_ui_stages(track.stages.length, track.shopDomain),
               ),
               children: [
                 for (final stage in track.stages)
@@ -367,13 +352,11 @@ class _AcademyScreenState extends ConsumerState<AcademyScreen> {
                     Icon(Icons.hourglass_empty, size: 42, color: fg),
                     const SizedBox(height: 12),
                     Text(
-                      _t(
-                        context,
-                        'Inhalt für ${unit.id} (${unit.title}) ist in '
-                            'Vorbereitung (Gemini-Import & Freigabe ausstehend).',
-                        'Content for ${unit.id} (${unit.title}) is pending '
-                            'verified import and approval.',
-                      ),
+                      AppLocalizations.of(context)!
+                          .academy_ui_content_for_is_pending_verified(
+                            unit.id,
+                            unit.title,
+                          ),
                       key: const Key('reader-content-pending'),
                       textAlign: TextAlign.center,
                       style: TextStyle(color: fg),
@@ -391,9 +374,14 @@ class _AcademyScreenState extends ConsumerState<AcademyScreen> {
               children: [
                 TabBar(
                   tabs: [
-                    Tab(text: _t(context, 'Basiswissen', 'Essentials')),
+                    Tab(
+                      text: AppLocalizations.of(context)!.academy_ui_essentials,
+                    ),
                     if (content.deepDiveMarkdown != null)
-                      Tab(text: _t(context, 'Vertiefung', 'Deep dive')),
+                      Tab(
+                        text: AppLocalizations.of(context)!
+                            .academy_ui_deep_dive,
+                      ),
                   ],
                 ),
                 Expanded(
@@ -423,7 +411,9 @@ class _AcademyScreenState extends ConsumerState<AcademyScreen> {
                                   examPassed: false,
                                 ),
                           icon: const Icon(Icons.check),
-                          label: Text(_t(context, 'Verstanden', 'Understood')),
+                          label: Text(
+                            AppLocalizations.of(context)!.academy_ui_understood,
+                          ),
                         ),
                       if (examsEnabled &&
                           content.examPool != null &&
@@ -440,7 +430,7 @@ class _AcademyScreenState extends ConsumerState<AcademyScreen> {
                           ),
                           icon: const Icon(Icons.quiz_outlined),
                           label: Text(
-                            _t(context, 'Prüfung starten', 'Start exam'),
+                            AppLocalizations.of(context)!.academy_ui_start_exam,
                           ),
                         ),
                     ],
@@ -511,16 +501,14 @@ class _ExamDialogState extends State<_ExamDialog> {
       return AlertDialog(
         title: Text(
           result.passed
-              ? _t(context, 'Prüfung bestanden!', 'Exam passed!')
-              : _t(context, 'Noch nicht bestanden', 'Not passed yet'),
+              ? AppLocalizations.of(context)!.academy_ui_exam_passed
+              : AppLocalizations.of(context)!.academy_ui_not_passed_yet,
         ),
         content: Text(
-          _t(
-            context,
-            '${result.correctAnswers}/${result.totalQuestions} richtig '
-                '(${result.scorePercent} %).',
-            '${result.correctAnswers}/${result.totalQuestions} correct '
-                '(${result.scorePercent}%).',
+          AppLocalizations.of(context)!.academy_ui_correct(
+            result.correctAnswers,
+            result.totalQuestions,
+            result.scorePercent,
           ),
           key: const Key('exam-result-summary'),
         ),
@@ -528,7 +516,7 @@ class _ExamDialogState extends State<_ExamDialog> {
           FilledButton(
             key: const Key('exam-finish-button'),
             onPressed: () => Navigator.of(context).pop(result.passed),
-            child: Text(_t(context, 'Weiter', 'Continue')),
+            child: Text(AppLocalizations.of(context)!.legal_notice_continue),
           ),
         ],
       );
@@ -565,7 +553,7 @@ class _ExamDialogState extends State<_ExamDialog> {
           FilledButton(
             key: const Key('exam-next-question'),
             onPressed: selected == null ? null : () => setState(() => _index++),
-            child: Text(_t(context, 'Nächste Frage', 'Next question')),
+            child: Text(AppLocalizations.of(context)!.academy_ui_next_question),
           )
         else
           FilledButton(
@@ -578,12 +566,9 @@ class _ExamDialogState extends State<_ExamDialog> {
                       answersByQuestionId: _answers,
                     );
                   }),
-            child: Text(_t(context, 'Abgeben', 'Submit')),
+            child: Text(AppLocalizations.of(context)!.academy_ui_submit),
           ),
       ],
     );
   }
 }
-
-String _t(BuildContext context, String de, String en) =>
-    Localizations.localeOf(context).languageCode == 'de' ? de : en;

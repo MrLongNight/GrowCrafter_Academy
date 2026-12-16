@@ -77,11 +77,8 @@ class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
     ScaffoldMessenger.maybeOf(context)?.showSnackBar(
       SnackBar(
         content: Text(
-          _t(
-            context,
-            'Saatgut-Pack gekauft: ${product.name}',
-            'Purchased seed pack: ${product.name}',
-          ),
+          AppLocalizations.of(context)!
+              .seedshop_purchased_seed_pack(product.name),
         ),
       ),
     );
@@ -98,7 +95,7 @@ class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
           onPressed: widget.onBack,
           icon: const Icon(Icons.arrow_back),
         ),
-        title: Text(_t(context, 'Seedshop (S02)', 'Seed shop (S02)')),
+        title: Text(AppLocalizations.of(context)!.seedshop_seed_shop_s02),
         actions: [
           if (game != null)
             Padding(
@@ -115,7 +112,7 @@ class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
       body: game == null
           ? Center(
               child: Text(
-                _t(context, 'Spielstand wird geladen.', 'Loading savegame.'),
+                AppLocalizations.of(context)!.dmi_growshop_loading_savegame,
               ),
             )
           : FutureBuilder<({SeedshopService service, AssetRegistry registry})>(
@@ -148,26 +145,17 @@ class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
                         child: SeedshopSceneStage(
                           registry: registry,
                           animate: widget.animateScene,
-                          counterViewLabel: _t(
-                            context,
-                            'Sichtfenster · Zur Tresen-Nahansicht wechseln',
-                            'Viewing window · Switch to counter close-up',
-                          ),
-                          cleanroomViewLabel: _t(
-                            context,
-                            'Zurück zur Reinraum-Ansicht',
-                            'Back to cleanroom view',
-                          ),
+                          counterViewLabel: AppLocalizations.of(context)!
+                              .seedshop_viewing_window_switch_to_counter,
+                          cleanroomViewLabel: AppLocalizations.of(context)!
+                              .seedshop_back_to_cleanroom_view,
                         ),
                       ),
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      _t(
-                        context,
-                        'Saatgut (${seeds.length} Angebote)',
-                        'Seeds (${seeds.length} offers)',
-                      ),
+                      AppLocalizations.of(context)!
+                          .seedshop_seeds_offers(seeds.length),
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
                     const SizedBox(height: 8),
@@ -181,11 +169,9 @@ class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
                       ),
                     const SizedBox(height: 16),
                     Text(
-                      _t(
+                      AppLocalizations.of(
                         context,
-                        'Stecklinge (${clones.length} · erst ab Phase F1)',
-                        'Clones (${clones.length} · available from Phase F1)',
-                      ),
+                      )!.seedshop_clones_available_from_phase_f1(clones.length),
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
                     const SizedBox(height: 8),
@@ -221,30 +207,17 @@ class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
     final isClone = product.unitType == 'clone';
     final packSize = product.packSize ?? 1;
     final statusNote = isClone
-        ? _t(
-            context,
-            'In MVP deaktiviert (Phase F1 & Legal Review ausstehend)',
-            'Disabled in MVP (Phase F1 & legal review pending)',
-          )
+        ? AppLocalizations.of(context)!.seedshop_disabled_in_mvp_phase_f1
         : entry?.mvpPlayable == false
-        ? _t(
-            context,
-            'Reguläre Samen erst in späterer Phase spielbar',
-            'Regular seeds available in a later phase',
-          )
+        ? AppLocalizations.of(context)!.seedshop_regular_seeds_available_in_a
         : !unlocked
-        ? _t(
-            context,
-            'Freischaltung über: ${product.unlockAnyOf.join(', ')}',
-            'Unlock via: ${product.unlockAnyOf.join(', ')}',
-          )
+        ? AppLocalizations.of(context)!
+              .seedshop_unlock_via(product.unlockAnyOf.join(', '))
         : owned != null
-        ? _t(
-            context,
-            'Im Inventar: ${(owned.remainingUnits ?? owned.quantity).round()} Samen',
-            'In inventory: ${(owned.remainingUnits ?? owned.quantity).round()} seeds',
+        ? AppLocalizations.of(context)!.seedshop_in_inventory_seeds(
+            (owned.remainingUnits ?? owned.quantity).round(),
           )
-        : _t(context, '$packSize Samen pro Pack', '$packSize seeds per pack');
+        : AppLocalizations.of(context)!.seedshop_seeds_per_pack(packSize);
 
     return Card(
       key: Key('seedshop-item-${product.id}'),
@@ -270,29 +243,18 @@ class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
 
   String _failureText(BuildContext context, SeedshopFailure? failure) =>
       switch (failure) {
-        SeedshopFailure.cloneDisabledForMvp => _t(
+        SeedshopFailure.cloneDisabledForMvp => AppLocalizations.of(
           context,
-          'Stecklinge sind im MVP gesperrt.',
-          'Clones are disabled in the MVP.',
-        ),
-        SeedshopFailure.notPlayableInMvp => _t(
+        )!.seedshop_clones_are_disabled_in_the,
+        SeedshopFailure.notPlayableInMvp => AppLocalizations.of(
           context,
-          'Diese Saatgut-Art ist erst nach dem MVP spielbar.',
-          'This seed type is not playable in the MVP yet.',
-        ),
-        SeedshopFailure.unlockRequired => _t(
+        )!.seedshop_this_seed_type_is_not,
+        SeedshopFailure.unlockRequired => AppLocalizations.of(
           context,
-          'Bitte schließe zuerst die zugehörige Kurs-Einheit ab.',
-          'Complete the required academy unit first.',
-        ),
-        SeedshopFailure.insufficientCoins => _t(
+        )!.seedshop_complete_the_required_academy_unit,
+        SeedshopFailure.insufficientCoins => AppLocalizations.of(
           context,
-          'Nicht genügend Coins vorhanden.',
-          'Insufficient coins.',
-        ),
-        _ => _t(context, 'Kauf nicht möglich.', 'Purchase unavailable.'),
+        )!.dmi_growshop_insufficient_coins,
+        _ => AppLocalizations.of(context)!.seedshop_purchase_unavailable,
       };
 }
-
-String _t(BuildContext context, String de, String en) =>
-    Localizations.localeOf(context).languageCode == 'de' ? de : en;

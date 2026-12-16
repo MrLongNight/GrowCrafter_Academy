@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:growcrafter_academy/core/events/game_event.dart';
 import 'package:growcrafter_academy/core/sim/harvest/death_report.dart';
+import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 
 /// Explains a plant death, recent conditions and related learning content.
 class DeathReportDialog extends StatelessWidget {
@@ -39,7 +40,7 @@ class DeathReportDialog extends StatelessWidget {
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(
-                      _t(context, 'Pflanze verloren', 'Plant lost'),
+                      AppLocalizations.of(context)!.death_report_plant_lost,
                       style: Theme.of(context).textTheme.headlineSmall,
                     ),
                   ),
@@ -47,7 +48,7 @@ class DeathReportDialog extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               Text(
-                _t(context, 'Ursache: ', 'Cause: ') +
+                AppLocalizations.of(context)!.death_report_cause +
                     _causeLabel(context, report.cause),
                 style: Theme.of(context).textTheme.titleMedium,
               ),
@@ -58,7 +59,8 @@ class DeathReportDialog extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        _t(context, 'Verlauf der letzten Tage', 'Recent timeline'),
+                        AppLocalizations.of(context)!
+                            .death_report_recent_timeline,
                         style: Theme.of(context).textTheme.titleSmall,
                       ),
                       const SizedBox(height: 8),
@@ -72,16 +74,14 @@ class DeathReportDialog extends StatelessWidget {
                         )
                       else
                         Text(
-                          _t(
-                            context,
-                            'Für diesen Zeitraum liegen nicht genügend Messwerte vor.',
-                            'There are not enough saved measurements for this period.',
-                          ),
+                          AppLocalizations.of(context)!
+                              .death_report_there_are_not_enough_saved,
                         ),
                       if (report.contributingFactors.isNotEmpty) ...[
                         const SizedBox(height: 16),
                         Text(
-                          _t(context, 'Begünstigende Faktoren', 'Contributing factors'),
+                          AppLocalizations.of(context)!
+                              .death_report_contributing_factors,
                           style: Theme.of(context).textTheme.titleSmall,
                         ),
                         const SizedBox(height: 8),
@@ -96,7 +96,8 @@ class DeathReportDialog extends StatelessWidget {
                       ],
                       const SizedBox(height: 16),
                       Text(
-                        _t(context, 'Passende Lerninhalte', 'Related learning content'),
+                        AppLocalizations.of(context)!
+                            .death_report_related_learning_content,
                         style: Theme.of(context).textTheme.titleSmall,
                       ),
                       const SizedBox(height: 8),
@@ -114,7 +115,10 @@ class DeathReportDialog extends StatelessWidget {
                               ),
                               icon: const Icon(Icons.school_outlined),
                               label: Text(
-                                _learningTitle(context, recommendation.contentId),
+                                _learningTitle(
+                                  context,
+                                  recommendation.contentId,
+                                ),
                               ),
                             ),
                           ),
@@ -130,12 +134,17 @@ class DeathReportDialog extends StatelessWidget {
                 children: [
                   TextButton(
                     onPressed: () => Navigator.of(context).pop(),
-                    child: Text(_t(context, 'Schließen', 'Close')),
+                    child: Text(
+                      AppLocalizations.of(context)!.death_report_close,
+                    ),
                   ),
                   FilledButton(
                     key: const Key('death-report-new-grow'),
                     onPressed: onNewGrow,
-                    child: Text(_t(context, 'Neuen Grow starten', 'Start a new grow')),
+                    child: Text(
+                      AppLocalizations.of(context)!
+                          .death_report_start_a_new_grow,
+                    ),
                   ),
                 ],
               ),
@@ -148,46 +157,83 @@ class DeathReportDialog extends StatelessWidget {
 
   String _causeLabel(BuildContext context, PlantDeathCause cause) =>
       switch (cause) {
-        PlantDeathCause.neglect => _t(context, 'Vernachlässigung', 'Neglect'),
-        PlantDeathCause.rootRot => _t(context, 'Wurzelfäule', 'Root rot'),
-        PlantDeathCause.nutrientBurn => _t(context, 'Nährstoffbrand', 'Nutrient burn'),
-        PlantDeathCause.mold => _t(context, 'Schimmel', 'Mold'),
-        PlantDeathCause.heat => _t(context, 'Hitzeschaden', 'Heat damage'),
-        PlantDeathCause.cold => _t(context, 'Kälteschaden', 'Cold damage'),
-        PlantDeathCause.other => _t(context, 'Unbekannte Ursache', 'Unknown cause'),
+        PlantDeathCause.neglect => AppLocalizations.of(
+          context,
+        )!.game_event_death_cause_neglect,
+        PlantDeathCause.rootRot => AppLocalizations.of(
+          context,
+        )!.game_event_death_cause_root_rot,
+        PlantDeathCause.nutrientBurn => AppLocalizations.of(
+          context,
+        )!.game_event_death_cause_nutrient_burn,
+        PlantDeathCause.mold => AppLocalizations.of(
+          context,
+        )!.game_event_death_cause_mold,
+        PlantDeathCause.heat => AppLocalizations.of(
+          context,
+        )!.death_report_heat_damage,
+        PlantDeathCause.cold => AppLocalizations.of(
+          context,
+        )!.death_report_cold_damage,
+        PlantDeathCause.other => AppLocalizations.of(
+          context,
+        )!.game_event_death_cause_other,
       };
 
   String _factorLabel(BuildContext context, String factor) => switch (factor) {
-    'underwatering' => _t(context, 'Zu wenig Wasser', 'Underwatering'),
-    'overwatering' => _t(context, 'Zu viel Wasser', 'Overwatering'),
-    'nutrientDeficiency' => _t(context, 'Nährstoffmangel', 'Nutrient deficiency'),
-    'nutrientBurn' => _t(context, 'Nährstoffbrand', 'Nutrient burn'),
-    'heatStress' => _t(context, 'Hitzestress', 'Heat stress'),
-    'coldStress' => _t(context, 'Kältestress', 'Cold stress'),
-    'excessHumidity' => _t(context, 'Erhöhte Luftfeuchtigkeit', 'Elevated humidity'),
-    'lowHumidity' => _t(context, 'Niedrige Luftfeuchtigkeit', 'Low humidity'),
-    'moldPressure' => _t(context, 'Schimmeldruck', 'Mold pressure'),
-    'lightInsufficient' => _t(context, 'Zu wenig Licht', 'Insufficient light'),
-    'lightTooClose' => _t(context, 'Lampe zu nah', 'Lamp too close'),
-    'substratePhStress' => _t(context, 'Substrat-pH außerhalb des Bereichs', 'Substrate pH outside range'),
-    'germinationFailed' => _t(context, 'Keimung fehlgeschlagen', 'Germination failed'),
+    'underwatering' => AppLocalizations.of(context)!.death_report_underwatering,
+    'overwatering' => AppLocalizations.of(context)!.death_report_overwatering,
+    'nutrientDeficiency' => AppLocalizations.of(
+      context,
+    )!.death_report_nutrient_deficiency,
+    'nutrientBurn' => AppLocalizations.of(
+      context,
+    )!.game_event_death_cause_nutrient_burn,
+    'heatStress' => AppLocalizations.of(context)!.death_report_heat_stress,
+    'coldStress' => AppLocalizations.of(context)!.death_report_cold_stress,
+    'excessHumidity' => AppLocalizations.of(
+      context,
+    )!.death_report_elevated_humidity,
+    'lowHumidity' => AppLocalizations.of(context)!.death_report_low_humidity,
+    'moldPressure' => AppLocalizations.of(context)!.death_report_mold_pressure,
+    'lightInsufficient' => AppLocalizations.of(
+      context,
+    )!.death_report_insufficient_light,
+    'lightTooClose' => AppLocalizations.of(
+      context,
+    )!.death_report_lamp_too_close,
+    'substratePhStress' => AppLocalizations.of(
+      context,
+    )!.death_report_substrate_ph_outside_range,
+    'germinationFailed' => AppLocalizations.of(
+      context,
+    )!.death_report_germination_failed,
     _ => factor,
   };
 
   String _learningTitle(BuildContext context, String contentId) =>
       switch (contentId) {
-        DeathLearningIds.watering => _t(context, 'Wasser & Gießen', 'Watering'),
-        DeathLearningIds.nutrients => _t(context, 'Nährstoffe', 'Nutrients'),
-        DeathLearningIds.climate => _t(context, 'Klima & Luftfeuchtigkeit', 'Climate & humidity'),
-        DeathLearningIds.lighting => _t(context, 'Licht & Beleuchtung', 'Lighting'),
-        DeathLearningIds.substrate => _t(context, 'Substrat & Töpfe', 'Substrate & pots'),
-        DeathLearningIds.genetics => _t(context, 'Samen & Genetik', 'Seeds & genetics'),
+        DeathLearningIds.watering => AppLocalizations.of(
+          context,
+        )!.death_report_watering,
+        DeathLearningIds.nutrients => AppLocalizations.of(
+          context,
+        )!.death_report_nutrients,
+        DeathLearningIds.climate => AppLocalizations.of(
+          context,
+        )!.death_report_climate_humidity,
+        DeathLearningIds.lighting => AppLocalizations.of(
+          context,
+        )!.death_report_lighting,
+        DeathLearningIds.substrate => AppLocalizations.of(
+          context,
+        )!.death_report_substrate_pots,
+        DeathLearningIds.genetics => AppLocalizations.of(
+          context,
+        )!.death_report_seeds_genetics,
         _ => contentId,
       };
 }
-
-String _t(BuildContext context, String de, String en) =>
-    Localizations.localeOf(context).languageCode == 'de' ? de : en;
 
 class _DeathTimelinePainter extends CustomPainter {
   _DeathTimelinePainter(this.points);

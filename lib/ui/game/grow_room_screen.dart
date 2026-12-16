@@ -91,7 +91,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                   Row(
                     children: [
                       IconButton.filledTonal(
-                        tooltip: _t(context, 'Zurück', 'Back'),
+                        tooltip: AppLocalizations.of(context)!.age_gate_back,
                         onPressed: () => Navigator.of(context).pop(),
                         icon: const Icon(Icons.arrow_back),
                       ),
@@ -135,11 +135,8 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                       child: game == null
                           ? Center(
                               child: Text(
-                                _t(
-                                  context,
-                                  'Spielstand wird geladen.',
-                                  'Loading game state.',
-                                ),
+                                AppLocalizations.of(context)!
+                                    .legacy_shop_loading_game_state,
                                 style: const TextStyle(color: Colors.white),
                               ),
                             )
@@ -178,30 +175,18 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
         leading: const Icon(Icons.schedule, color: Colors.white),
         title: Text(
           hasDefinition
-              ? _t(
-                  context,
-                  'Während deiner Arbeitsschicht gesperrt',
-                  'Locked during your work shift',
-                )
-              : _t(
-                  context,
-                  'Arbeitszeit-Prüfung derzeit nicht verfügbar',
-                  'Work schedule is currently unavailable',
-                ),
+              ? AppLocalizations.of(context)!
+                    .grow_room_locked_during_your_work_shift
+              : AppLocalizations.of(context)!
+                    .grow_room_work_schedule_is_currently_unavailable,
           style: const TextStyle(color: Colors.white),
         ),
         subtitle: Text(
           hasDefinition
-              ? _t(
-                  context,
-                  'Pflegeaktionen sind nach Ende der Schicht wieder verfügbar.',
-                  'Care actions become available again when your shift ends.',
-                )
-              : _t(
-                  context,
-                  'Für deinen ausgewählten Job fehlt noch ein hinterlegter Schichtplan. Aktionen bleiben vorsichtshalber gesperrt.',
-                  'Your selected job has no configured shift schedule yet. Actions remain locked for safety.',
-                ),
+              ? AppLocalizations.of(context)!
+                    .grow_room_care_actions_become_available_again
+              : AppLocalizations.of(context)!
+                    .grow_room_your_selected_job_has_no,
           style: const TextStyle(color: Colors.white70),
         ),
       ),
@@ -227,7 +212,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              _t(context, 'Klima im Zelt', 'Tent climate'),
+              AppLocalizations.of(context)!.grow_room_tent_climate,
               style: Theme.of(context).textTheme.titleMedium
                   ?.copyWith(color: Colors.white, fontWeight: FontWeight.w700),
             ),
@@ -238,17 +223,17 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
               children: [
                 _climateValue(
                   Icons.thermostat,
-                  _t(context, 'Temperatur', 'Temperature'),
+                  AppLocalizations.of(context)!.grow_room_temperature,
                   temperature.toStringAsFixed(1) + ' °C',
                 ),
                 _climateValue(
                   Icons.water_drop_outlined,
-                  _t(context, 'Luftfeuchtigkeit', 'Humidity'),
+                  AppLocalizations.of(context)!.grow_room_humidity,
                   humidity.toStringAsFixed(0) + ' %',
                 ),
                 _climateValue(
                   Icons.air,
-                  _t(context, 'Luftaustausch', 'Air exchange'),
+                  AppLocalizations.of(context)!.grow_room_air_exchange,
                   (climate.airExchangeEffectiveness * 100).round().toString() +
                       ' %',
                 ),
@@ -298,22 +283,18 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              _t(context, 'Pflanzen & Pflanzplätze', 'Plants & grow slots'),
+              AppLocalizations.of(context)!.grow_room_plants_grow_slots,
               style: Theme.of(context).textTheme.titleMedium
                   ?.copyWith(color: Colors.white, fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 4),
             Text(
-              _t(
-                context,
-                'Bis zu drei Plätze im Zelt',
-                'Up to three slots in the tent',
-              ),
+              AppLocalizations.of(context)!.grow_room_up_to_three_slots_in,
               style: const TextStyle(color: Colors.white70),
             ),
             const SizedBox(height: 12),
             Text(
-              _t(context, 'Gießmenge', 'Water amount') +
+              AppLocalizations.of(context)!.grow_room_water_amount +
                   ': ' +
                   _wateringAmount.round().toString() +
                   ' ml',
@@ -344,11 +325,8 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
               _buildPlantCard(game, climate, plant, null),
             if (slots == 0)
               _emptyState(
-                _t(
-                  context,
-                  'Installiere zuerst ein Grow-Zelt im Shop.',
-                  'Install a grow tent from the shop first.',
-                ),
+                AppLocalizations.of(context)!
+                    .grow_room_install_a_grow_tent_from,
               ),
           ],
         ),
@@ -380,11 +358,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
           const SizedBox(width: 10),
           Expanded(
             child: Text(
-              _t(
-                context,
-                'Pflanzplatz ${slot + 1} · Frei',
-                'Grow slot ${slot + 1} · Empty',
-              ),
+              AppLocalizations.of(context)!.grow_room_grow_slot_empty(slot + 1),
               style: const TextStyle(color: Colors.white),
             ),
           ),
@@ -392,7 +366,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
             key: Key('grow-room-plant-slot-$slot'),
             onPressed: canPlant ? () => _openPlantSeedDialog(game, slot) : null,
             icon: const Icon(Icons.eco_outlined, size: 18),
-            label: Text(_t(context, 'Pflanzen', 'Plant')),
+            label: Text(AppLocalizations.of(context)!.grow_room_plant),
           ),
         ],
       ),
@@ -435,21 +409,12 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
       builder: (dc) => StatefulBuilder(
         builder: (dc, setDialogState) => AlertDialog(
           title: Text(
-            _t(
-              dc,
-              'Samen in Platz ${slot + 1} pflanzen',
-              'Plant seed in slot ${slot + 1}',
-            ),
+            AppLocalizations.of(dc)!.grow_room_plant_seed_in_slot(slot + 1),
           ),
           content: candidates.isEmpty
               ? Text(
-                  _t(
-                    dc,
-                    'Keine spielbaren Samen im Inventar. Kaufe zuerst '
-                        'Saatgut im Seedshop (S02).',
-                    'No playable seeds in inventory. Buy seeds in the '
-                        'Seed shop (S02) first.',
-                  ),
+                  AppLocalizations.of(dc)!
+                      .grow_room_no_playable_seeds_in_inventory,
                   key: const Key('plant-seed-empty-notice'),
                 )
               : SingleChildScrollView(
@@ -460,11 +425,15 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                         segments: [
                           ButtonSegment(
                             value: SubstrateType.light,
-                            label: Text(_t(dc, 'Leicht', 'Light')),
+                            label: Text(
+                              AppLocalizations.of(dc)!.grow_room_light,
+                            ),
                           ),
                           ButtonSegment(
                             value: SubstrateType.preFertilized,
-                            label: Text(_t(dc, 'Vorgedüngt', 'Pre-fed')),
+                            label: Text(
+                              AppLocalizations.of(dc)!.grow_room_pre_fed,
+                            ),
                           ),
                         ],
                         selected: {substrate},
@@ -477,11 +446,8 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                           key: Key('plant-seed-option-${item.product.id}'),
                           title: Text(item.product.name),
                           subtitle: Text(
-                            _t(
-                              dc,
-                              '${item.seedsLeft} Samen verfügbar',
-                              '${item.seedsLeft} seeds available',
-                            ),
+                            AppLocalizations.of(dc)!
+                                .grow_room_seeds_available(item.seedsLeft),
                           ),
                           trailing: FilledButton(
                             onPressed: () {
@@ -500,7 +466,9 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                                 ),
                               );
                             },
-                            child: Text(_t(dc, 'Einpflanzen', 'Plant')),
+                            child: Text(
+                              AppLocalizations.of(dc)!.grow_room_plant_2,
+                            ),
                           ),
                         ),
                     ],
@@ -509,7 +477,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
           actions: [
             TextButton(
               onPressed: () => Navigator.of(dc).pop(),
-              child: Text(_t(dc, 'Schließen', 'Close')),
+              child: Text(AppLocalizations.of(dc)!.death_report_close),
             ),
           ],
         ),
@@ -556,10 +524,8 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  _t(
-                    context,
-                    'Pflanze ' + (slot == null ? '–' : (slot + 1).toString()),
-                    'Plant ' + (slot == null ? '–' : (slot + 1).toString()),
+                  AppLocalizations.of(context)!.grow_room_plant_3(
+                    (slot == null ? '–' : (slot + 1).toString()),
                   ),
                   style: const TextStyle(
                     color: Colors.white,
@@ -580,35 +546,35 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
           ),
           const SizedBox(height: 12),
           _plantMetric(
-            _t(context, 'Gesundheit', 'Health'),
+            AppLocalizations.of(context)!.grow_room_health,
             plant.health,
             icon: plant.health < 40 ? Icons.heart_broken : Icons.favorite,
           ),
           _plantMetric(
-            _t(context, 'Feuchtigkeit', 'Moisture'),
+            AppLocalizations.of(context)!.grow_room_moisture,
             plant.moisture,
             icon: Icons.water_drop_outlined,
           ),
           _plantMetric(
-            _t(context, 'Nährstoffe', 'Nutrients'),
+            AppLocalizations.of(context)!.death_report_nutrients,
             plant.nutrients,
             icon: Icons.science_outlined,
           ),
           _plantMetric(
-            _t(context, 'Stress', 'Stress'),
+            AppLocalizations.of(context)!.grow_room_stress,
             plant.stress,
             icon: plant.stress >= 60
                 ? Icons.warning_amber_rounded
                 : Icons.spa_outlined,
           ),
           _plantMetric(
-            _t(context, 'Wurzelgesundheit', 'Root health'),
+            AppLocalizations.of(context)!.grow_room_root_health,
             plant.rootHealth,
             icon: Icons.spa_outlined,
           ),
           const SizedBox(height: 10),
           Text(
-            _t(context, 'Diagnose', 'Diagnosis'),
+            AppLocalizations.of(context)!.grow_room_diagnosis,
             style: const TextStyle(
               color: Colors.white,
               fontWeight: FontWeight.w700,
@@ -616,11 +582,8 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
           ),
           if (findings.isEmpty)
             Text(
-              _t(
-                context,
-                'Keine auffälligen Symptome erkannt.',
-                'No notable symptoms detected.',
-              ),
+              AppLocalizations.of(context)!
+                  .grow_room_no_notable_symptoms_detected,
               style: const TextStyle(color: Colors.white70),
             )
           else
@@ -669,11 +632,8 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                     : null,
                 icon: const Icon(Icons.water_drop_outlined),
                 label: Text(
-                  _t(
-                    context,
-                    _wateringAmount.round().toString() + ' ml gießen',
-                    'Water ' + _wateringAmount.round().toString() + ' ml',
-                  ),
+                  AppLocalizations.of(context)!
+                      .grow_room_water_ml(_wateringAmount.round().toString()),
                 ),
               ),
               if (plant.stage == PlantStage.ripe &&
@@ -715,7 +675,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                       )
                     : null,
                 icon: const Icon(Icons.science_outlined),
-                label: Text(_t(context, 'Düngen (+10)', 'Feed (+10)')),
+                label: Text(AppLocalizations.of(context)!.grow_room_feed_10),
               ),
               if (!alive)
                 FilledButton.tonalIcon(
@@ -735,7 +695,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                       : null,
                   icon: const Icon(Icons.delete_outline),
                   label: Text(
-                    _t(context, 'Tote Pflanze entfernen', 'Remove dead plant'),
+                    AppLocalizations.of(context)!.grow_room_remove_dead_plant,
                   ),
                 ),
             ],
@@ -827,14 +787,14 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              _t(context, 'Geräte & Steuerung', 'Equipment & controls'),
+              AppLocalizations.of(context)!.grow_room_equipment_controls,
               style: Theme.of(context).textTheme.titleMedium
                   ?.copyWith(color: Colors.white, fontWeight: FontWeight.w700),
             ),
             if (timer != null) ...[
               const SizedBox(height: 12),
               Text(
-                _t(context, 'Licht-Zeitplan', 'Light schedule'),
+                AppLocalizations.of(context)!.grow_room_light_schedule,
                 style: const TextStyle(color: Colors.white),
               ),
               Wrap(
@@ -843,12 +803,12 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   _hourSelector(
-                    _t(context, 'Ein', 'On'),
+                    AppLocalizations.of(context)!.grow_room_on,
                     _lightOnHour ?? _readInt(timer.attributes['onHour'], 6),
                     (value) => setState(() => _lightOnHour = value),
                   ),
                   _hourSelector(
-                    _t(context, 'Aus', 'Off'),
+                    AppLocalizations.of(context)!.grow_room_off,
                     _lightOffHour ?? _readInt(timer.attributes['offHour'], 0),
                     (value) => setState(() => _lightOffHour = value),
                   ),
@@ -872,7 +832,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                           )
                         : null,
                     child: Text(
-                      _t(context, 'Zeitplan speichern', 'Save schedule'),
+                      AppLocalizations.of(context)!.grow_room_save_schedule,
                     ),
                   ),
                 ],
@@ -881,7 +841,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
             if (lamp != null) ...[
               const SizedBox(height: 12),
               Text(
-                _t(context, 'Lampenabstand', 'Lamp distance'),
+                AppLocalizations.of(context)!.grow_room_lamp_distance,
                 style: const TextStyle(color: Colors.white),
               ),
               Slider(
@@ -921,7 +881,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                       )
                     : null,
                 child: Text(
-                  _t(context, 'Abstand übernehmen', 'Apply distance'),
+                  AppLocalizations.of(context)!.grow_room_apply_distance,
                 ),
               ),
             ],
@@ -929,8 +889,8 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
               const SizedBox(height: 12),
               Text(
                 fan.id == 'exhaust_fan'
-                    ? _t(context, 'Abluft', 'Exhaust fan')
-                    : _t(context, 'Umluft', 'Circulation fan'),
+                    ? AppLocalizations.of(context)!.grow_room_exhaust_fan
+                    : AppLocalizations.of(context)!.grow_room_circulation_fan,
                 style: const TextStyle(color: Colors.white),
               ),
               Slider(
@@ -967,18 +927,17 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                         ),
                       )
                     : null,
-                child: Text(_t(context, 'Drehzahl übernehmen', 'Apply speed')),
+                child: Text(
+                  AppLocalizations.of(context)!.grow_room_apply_speed,
+                ),
               ),
             ],
             if (timer == null && lamp == null && fans.isEmpty)
               Padding(
                 padding: const EdgeInsets.only(top: 10),
                 child: _emptyState(
-                  _t(
-                    context,
-                    'Noch keine steuerbaren Geräte platziert. Installiere Timer, LED-Lampe und Lüfter im Inventar.',
-                    'No controllable equipment installed. Place a timer, LED lamp and fans from inventory.',
-                  ),
+                  AppLocalizations.of(context)!
+                      .grow_room_no_controllable_equipment_installed_plac,
                 ),
               ),
           ],
@@ -1040,7 +999,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              _t(context, 'Grow-Tagebuch', 'Grow journal'),
+              AppLocalizations.of(context)!.journal_grow_journal,
               style: Theme.of(context).textTheme.titleMedium
                   ?.copyWith(color: Colors.white, fontWeight: FontWeight.w700),
             ),
@@ -1053,11 +1012,8 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
               )
             else
               _emptyState(
-                _t(
-                  context,
-                  'Verlaufsdaten erscheinen mit dem Simulationsfortschritt.',
-                  'History appears as the simulation advances.',
-                ),
+                AppLocalizations.of(context)!
+                    .grow_room_history_appears_as_the_simulation,
               ),
             if (samples.length >= 2)
               Wrap(
@@ -1066,26 +1022,26 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                 children: [
                   _legend(
                     const Color(0xFF8DC9A0),
-                    _t(context, 'Feuchte', 'Moisture'),
+                    AppLocalizations.of(context)!.grow_room_moisture_2,
                   ),
                   _legend(
                     const Color(0xFFFFD98A),
-                    _t(context, 'Temperatur', 'Temperature'),
+                    AppLocalizations.of(context)!.grow_room_temperature,
                   ),
                   _legend(
                     const Color(0xFF86B7E8),
-                    _t(context, 'Luftfeuchte', 'Humidity'),
+                    AppLocalizations.of(context)!.grow_room_humidity_2,
                   ),
                   _legend(
                     const Color(0xFFE7A16B),
-                    _t(context, 'Stress', 'Stress'),
+                    AppLocalizations.of(context)!.grow_room_stress,
                   ),
                 ],
               ),
             if (actions.isNotEmpty) ...[
               const SizedBox(height: 12),
               Text(
-                _t(context, 'Letzte Aktionen', 'Recent actions'),
+                AppLocalizations.of(context)!.grow_room_recent_actions,
                 style: const TextStyle(
                   color: Colors.white,
                   fontWeight: FontWeight.w700,
@@ -1199,79 +1155,50 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
 
   String _actionResultMessage(ActionResult result) {
     if (result.status == ActionStatus.duplicate) {
-      return _t(
-        context,
-        'Diese Aktion wurde bereits ausgeführt.',
-        'This action was already applied.',
-      );
+      return AppLocalizations.of(context)!
+          .grow_room_this_action_was_already_applied;
     }
     return switch (result.failure) {
-      null => _t(context, 'Aktion gespeichert.', 'Action saved.'),
-      ActionFailure.playerAtWork => _t(
+      null => AppLocalizations.of(context)!.grow_room_action_saved,
+      ActionFailure.playerAtWork => AppLocalizations.of(
         context,
-        'Während der Arbeitsschicht nicht möglich.',
-        'Unavailable during your work shift.',
-      ),
-      ActionFailure.jobScheduleUnavailable => _t(
+      )!.grow_room_unavailable_during_your_work_shift,
+      ActionFailure.jobScheduleUnavailable => AppLocalizations.of(
         context,
-        'Der Schichtplan ist nicht verfügbar; die Aktion wurde gesperrt.',
-        'The shift schedule is unavailable; the action was blocked.',
-      ),
-      ActionFailure.categoryLocked => _t(
+      )!.grow_room_the_shift_schedule_is_unavailable,
+      ActionFailure.categoryLocked => AppLocalizations.of(
         context,
-        'Schließe zuerst den zugehörigen Kursteil ab.',
-        'Complete the related course part first.',
-      ),
-      ActionFailure.equipmentMissing => _t(
+      )!.grow_room_complete_the_related_course_part,
+      ActionFailure.equipmentMissing => AppLocalizations.of(
         context,
-        'Das benötigte Gerät ist nicht installiert.',
-        'The required equipment is not installed.',
-      ),
-      ActionFailure.invalidAmount => _t(
+      )!.grow_room_the_required_equipment_is_not,
+      ActionFailure.invalidAmount => AppLocalizations.of(
         context,
-        'Der eingegebene Wert ist ungültig.',
-        'The supplied value is invalid.',
-      ),
-      ActionFailure.plantNotFound => _t(
+      )!.grow_room_the_supplied_value_is_invalid,
+      ActionFailure.plantNotFound => AppLocalizations.of(
         context,
-        'Pflanze nicht gefunden.',
-        'Plant not found.',
-      ),
-      ActionFailure.plantNotReady => _t(
+      )!.grow_room_plant_not_found,
+      ActionFailure.plantNotReady => AppLocalizations.of(
         context,
-        'Die Pflanze ist noch nicht erntereif.',
-        'The plant is not ready to harvest.',
-      ),
-      ActionFailure.plantNotDead => _t(
+      )!.grow_room_the_plant_is_not_ready,
+      ActionFailure.plantNotDead => AppLocalizations.of(
         context,
-        'Die Pflanze ist nicht abgestorben.',
-        'The plant is not dead.',
-      ),
-      ActionFailure.plantLimitReached => _t(
+      )!.grow_room_the_plant_is_not_dead,
+      ActionFailure.plantLimitReached => AppLocalizations.of(
         context,
-        'Es sind bereits drei lebende Pflanzen vorhanden.',
-        'Three living plants already exist.',
-      ),
-      ActionFailure.slotUnavailable => _t(
+      )!.grow_room_three_living_plants_already_exist,
+      ActionFailure.slotUnavailable => AppLocalizations.of(
         context,
-        'Dieser Pflanzplatz ist nicht verfügbar.',
-        'This grow slot is unavailable.',
-      ),
-      ActionFailure.strainNotApproved => _t(
+      )!.grow_room_this_grow_slot_is_unavailable,
+      ActionFailure.strainNotApproved => AppLocalizations.of(
         context,
-        'Diese Sorte ist nicht freigegeben.',
-        'This strain is not approved.',
-      ),
-      ActionFailure.itemUnavailable => _t(
+      )!.grow_room_this_strain_is_not_approved,
+      ActionFailure.itemUnavailable => AppLocalizations.of(
         context,
-        'Der benötigte Artikel ist nicht im Inventar.',
-        'The required item is not in inventory.',
-      ),
-      ActionFailure.invalidActionId => _t(
+      )!.grow_room_the_required_item_is_not,
+      ActionFailure.invalidActionId => AppLocalizations.of(
         context,
-        'Die Aktion konnte nicht zugeordnet werden.',
-        'The action could not be identified.',
-      ),
+      )!.grow_room_the_action_could_not_be,
     };
   }
 
@@ -1303,63 +1230,58 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
   int _readInt(Object? value, int fallback) => value is int ? value : fallback;
 
   String _plantStage(PlantStage stage) => switch (stage) {
-    PlantStage.seed => _t(context, 'Samen', 'Seed'),
-    PlantStage.germination => _t(context, 'Keimung', 'Germination'),
-    PlantStage.seedling => _t(context, 'Sämling', 'Seedling'),
-    PlantStage.vegetative => _t(context, 'Wachstum', 'Vegetative'),
-    PlantStage.preflower => _t(context, 'Vorblüte', 'Pre-flowering'),
-    PlantStage.flowering => _t(context, 'Blüte', 'Flowering'),
-    PlantStage.ripe => _t(context, 'Reif', 'Ripe'),
+    PlantStage.seed => AppLocalizations.of(context)!.grow_room_seed,
+    PlantStage.germination => AppLocalizations.of(
+      context,
+    )!.grow_room_germination,
+    PlantStage.seedling => AppLocalizations.of(context)!.grow_room_seedling,
+    PlantStage.vegetative => AppLocalizations.of(context)!.grow_room_vegetative,
+    PlantStage.preflower => AppLocalizations.of(
+      context,
+    )!.grow_room_pre_flowering,
+    PlantStage.flowering => AppLocalizations.of(context)!.grow_room_flowering,
+    PlantStage.ripe => AppLocalizations.of(context)!.grow_room_ripe,
   };
 
   String _plantAge(int seconds) {
     final hours = seconds ~/ 3600;
     final days = hours ~/ 24;
     return days > 0
-        ? _t(context, 'Tag ' + days.toString(), 'Day ' + days.toString())
-        : _t(context, hours.toString() + ' Std.', hours.toString() + ' hr');
+        ? AppLocalizations.of(context)!.grow_room_day(days.toString())
+        : AppLocalizations.of(context)!.grow_room_hr(hours.toString());
   }
 
   String _symptomLabel(PlantSymptom symptom) => switch (symptom) {
-    PlantSymptom.droopy => _t(context, 'Hängende Blätter', 'Drooping leaves'),
-    PlantSymptom.crispyTips => _t(
+    PlantSymptom.droopy => AppLocalizations.of(
       context,
-      'Trockene Blattspitzen',
-      'Crispy leaf tips',
-    ),
-    PlantSymptom.yellowLowerLeaves => _t(
+    )!.grow_room_drooping_leaves,
+    PlantSymptom.crispyTips => AppLocalizations.of(
       context,
-      'Gelbe untere Blätter',
-      'Yellow lower leaves',
-    ),
-    PlantSymptom.curledUp => _t(
+    )!.grow_room_crispy_leaf_tips,
+    PlantSymptom.yellowLowerLeaves => AppLocalizations.of(
       context,
-      'Nach oben eingerollte Blätter',
-      'Upward leaf curl',
-    ),
-    PlantSymptom.whiteFuzz => _t(context, 'Weißer Flaum', 'White fuzzy growth'),
+    )!.grow_room_yellow_lower_leaves,
+    PlantSymptom.curledUp => AppLocalizations.of(
+      context,
+    )!.grow_room_upward_leaf_curl,
+    PlantSymptom.whiteFuzz => AppLocalizations.of(
+      context,
+    )!.grow_room_white_fuzzy_growth,
   };
 
   String _actionTypeLabel(String type) => switch (type) {
-    'water' => _t(context, 'Gießen', 'Watering'),
-    'feed' => _t(context, 'Düngen', 'Feeding'),
-    'setLightSchedule' => _t(
+    'water' => AppLocalizations.of(context)!.grow_room_watering,
+    'feed' => AppLocalizations.of(context)!.grow_room_feeding,
+    'setLightSchedule' => AppLocalizations.of(
       context,
-      'Licht-Zeitplan geändert',
-      'Light schedule changed',
-    ),
-    'setLampHeight' => _t(
+    )!.grow_room_light_schedule_changed,
+    'setLampHeight' => AppLocalizations.of(
       context,
-      'Lampenabstand geändert',
-      'Lamp distance changed',
-    ),
-    'setFan' => _t(context, 'Lüfter eingestellt', 'Fan adjusted'),
+    )!.grow_room_lamp_distance_changed,
+    'setFan' => AppLocalizations.of(context)!.grow_room_fan_adjusted,
     _ => type,
   };
 }
-
-String _t(BuildContext context, String de, String en) =>
-    Localizations.localeOf(context).languageCode == 'de' ? de : en;
 
 class _JournalChartPainter extends CustomPainter {
   _JournalChartPainter(this.samples);

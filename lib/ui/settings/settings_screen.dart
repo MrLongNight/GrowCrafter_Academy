@@ -128,17 +128,15 @@ class SettingsScreen extends StatelessWidget {
     try {
       final path = await exportLogs();
       if (!context.mounted) return;
-      final label = _t(context, 'Log-Export erstellt', 'Log export saved');
+      final label = AppLocalizations.of(context)!
+          .settings_extra_log_export_saved;
       final msg = '$label: $path';
       ScaffoldMessenger.maybeOf(context)
           ?.showSnackBar(SnackBar(content: Text(msg)));
     } on Object catch (error) {
       if (!context.mounted) return;
-      final label = _t(
-        context,
-        'Log-Export fehlgeschlagen',
-        'Log export failed',
-      );
+      final label = AppLocalizations.of(context)!
+          .settings_extra_log_export_failed;
       final msg = '$label: $error';
       ScaffoldMessenger.maybeOf(context)
           ?.showSnackBar(SnackBar(content: Text(msg)));
@@ -231,20 +229,13 @@ class SettingsScreen extends StatelessWidget {
                             key: const Key('settings-backup-open'),
                             leading: const Icon(Icons.backup_outlined),
                             title: Text(
-                              _t(
-                                context,
-                                'Sicherung & Import',
-                                'Backup & Import',
-                              ),
+                              AppLocalizations.of(context)!
+                                  .settings_extra_backup_import,
                             ),
                             subtitle: Text(
-                              _t(
+                              AppLocalizations.of(
                                 context,
-                                'Android Auto Backup aktivierbar · Spielstand '
-                                    'manuell exportieren oder importieren',
-                                'Supports Android Auto Backup · Manually '
-                                    'export or import your savegame',
-                              ),
+                              )!.settings_extra_supports_android_auto_backup_manually,
                             ),
                             trailing: const Icon(Icons.chevron_right),
                             onTap: () => BackupDialog.show(
@@ -262,16 +253,12 @@ class SettingsScreen extends StatelessWidget {
                           key: const Key('settings-export-logs'),
                           leading: const Icon(Icons.description_outlined),
                           title: Text(
-                            _t(context, 'Logs exportieren', 'Export logs'),
+                            AppLocalizations.of(context)!
+                                .settings_extra_export_logs,
                           ),
                           subtitle: Text(
-                            _t(
-                              context,
-                              'Diagnose-Logs lokal exportieren. Es werden '
-                                  'keine personenbezogenen Daten erhoben.',
-                              'Export local diagnostic logs. No personal data '
-                                  'is collected.',
-                            ),
+                            AppLocalizations.of(context)!
+                                .settings_extra_export_local_diagnostic_logs_no,
                             key: const Key('settings-export-logs-note'),
                           ),
                           onTap: () => _handleExportLogs(context),
@@ -303,7 +290,10 @@ class SettingsScreen extends StatelessWidget {
                       const Divider(),
                       ListTile(
                         key: const Key('settings-app-version'),
-                        title: Text(_t(context, 'App-Version', 'App version')),
+                        title: Text(
+                          AppLocalizations.of(context)!
+                              .settings_extra_app_version,
+                        ),
                         trailing: Text(appVersion),
                       ),
                       if (debugMenuEnabled && onOpenDebugMenu != null) ...[
@@ -311,13 +301,13 @@ class SettingsScreen extends StatelessWidget {
                         ListTile(
                           key: const Key('settings-debug-menu'),
                           leading: const Icon(Icons.bug_report_outlined),
-                          title: Text(_t(context, 'Debug-Menü', 'Debug menu')),
+                          title: Text(
+                            AppLocalizations.of(context)!
+                                .settings_extra_debug_menu,
+                          ),
                           subtitle: Text(
-                            _t(
-                              context,
-                              'Nur im Debug-Build verfügbar',
-                              'Available in debug builds only',
-                            ),
+                            AppLocalizations.of(context)!
+                                .settings_extra_available_in_debug_builds_only,
                           ),
                           trailing: const Icon(Icons.chevron_right),
                           onTap: onOpenDebugMenu,
@@ -374,6 +364,3 @@ class SettingsScreen extends StatelessWidget {
     );
   }
 }
-
-String _t(BuildContext context, String de, String en) =>
-    Localizations.localeOf(context).languageCode == 'de' ? de : en;

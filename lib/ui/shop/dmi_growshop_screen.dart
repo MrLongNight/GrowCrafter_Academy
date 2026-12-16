@@ -96,7 +96,7 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
     ScaffoldMessenger.maybeOf(context)?.showSnackBar(
       SnackBar(
         content: Text(
-          _t(context, 'Gekauft: ${product.name}', 'Purchased: ${product.name}'),
+          AppLocalizations.of(context)!.dmi_growshop_purchased(product.name),
         ),
       ),
     );
@@ -121,7 +121,7 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
     ScaffoldMessenger.maybeOf(context)?.showSnackBar(
       SnackBar(
         content: Text(
-          _t(context, 'Ausrüstung platziert.', 'Equipment installed.'),
+          AppLocalizations.of(context)!.dmi_growshop_equipment_installed,
         ),
       ),
     );
@@ -138,14 +138,14 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
           onPressed: widget.onBack,
           icon: const Icon(Icons.arrow_back),
         ),
-        title: Text(_t(context, 'Growshop (S01)', 'Grow shop (S01)')),
+        title: Text(AppLocalizations.of(context)!.dmi_growshop_grow_shop_s01),
         actions: [
           if (widget.onOpenSeedshop != null)
             TextButton.icon(
               key: const Key('dmi-shop-open-seedshop'),
               onPressed: widget.onOpenSeedshop,
               icon: const Icon(Icons.spa_outlined),
-              label: Text(_t(context, 'Seedshop', 'Seed shop')),
+              label: Text(AppLocalizations.of(context)!.dmi_growshop_seed_shop),
             ),
           if (game != null)
             Padding(
@@ -164,12 +164,12 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
             Tab(
               key: const Key('dmi-shop-catalog-tab'),
               icon: const Icon(Icons.storefront_outlined),
-              text: _t(context, 'Sortiment', 'Catalogue'),
+              text: AppLocalizations.of(context)!.dmi_growshop_catalogue,
             ),
             Tab(
               key: const Key('dmi-shop-inventory-tab'),
               icon: const Icon(Icons.inventory_2_outlined),
-              text: _t(context, 'Inventar', 'Inventory'),
+              text: AppLocalizations.of(context)!.dmi_growshop_inventory,
             ),
           ],
         ),
@@ -177,7 +177,7 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
       body: game == null
           ? Center(
               child: Text(
-                _t(context, 'Spielstand wird geladen.', 'Loading savegame.'),
+                AppLocalizations.of(context)!.dmi_growshop_loading_savegame,
               ),
             )
           : FutureBuilder<_DmiShopData>(
@@ -231,21 +231,12 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
                 registry: data.registry,
                 hourOfDay: hourOfDay,
                 animate: widget.animateScene,
-                catalogueLabel: _t(
-                  context,
-                  'Theke · Alle MVP-Artikel anzeigen',
-                  'Counter · Show all MVP items',
-                ),
-                tentsLabel: _t(
-                  context,
-                  'Demo-Zelt · Zelte & Strukturen filtern',
-                  'Demo tent · Filter tents & structures',
-                ),
-                seedshopLabel: _t(
-                  context,
-                  'Tür · Zum Seedshop (S02) wechseln',
-                  'Door · Go to Seed shop (S02)',
-                ),
+                catalogueLabel: AppLocalizations.of(context)!
+                    .dmi_growshop_counter_show_all_mvp_items,
+                tentsLabel: AppLocalizations.of(context)!
+                    .dmi_growshop_demo_tent_filter_tents_structures,
+                seedshopLabel: AppLocalizations.of(context)!
+                    .dmi_growshop_door_go_to_seed_shop,
                 onTapCatalogue: () => setState(() => _selectedCategory = null),
                 onTapTents: () =>
                     setState(() => _selectedCategory = 'tents_structures'),
@@ -261,11 +252,8 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
             children: [
               ChoiceChip(
                 label: Text(
-                  _t(
-                    context,
-                    'Alle MVP (${products.length})',
-                    'All MVP (${products.length})',
-                  ),
+                  AppLocalizations.of(context)!
+                      .dmi_growshop_all_mvp(products.length),
                 ),
                 selected: _selectedCategory == null,
                 onSelected: (_) => setState(() => _selectedCategory = null),
@@ -303,11 +291,10 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
                   subtitle: Text(
                     unlocked
                         ? 'Tier ${product.tier} · ${product.category ?? ''}'
-                        : _t(
-                            context,
-                            'Gesperrt · Freischaltung: ${product.unlockAnyOf.join(', ')}',
-                            'Locked · Unlock: ${product.unlockAnyOf.join(', ')}',
-                          ),
+                        : AppLocalizations.of(context)!
+                              .dmi_growshop_locked_unlock(
+                                product.unlockAnyOf.join(', '),
+                              ),
                   ),
                   trailing: FilledButton(
                     key: Key('dmi-growshop-buy-${product.id}'),
@@ -337,7 +324,7 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
     if (entries.isEmpty) {
       return Center(
         child: Text(
-          _t(context, 'Noch keine Artikel im Inventar.', 'Inventory is empty.'),
+          AppLocalizations.of(context)!.dmi_growshop_inventory_is_empty,
         ),
       );
     }
@@ -357,12 +344,11 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
             equipable &&
             (!isPot || installedPots < (mapping?.maxInstalled ?? 3));
         final subtitle = entry.remainingUnits != null
-            ? _t(
-                context,
-                'Menge: ${entry.quantity} · Rest: ${entry.remainingUnits!.toStringAsFixed(1)}',
-                'Qty: ${entry.quantity} · Remaining: ${entry.remainingUnits!.toStringAsFixed(1)}',
+            ? AppLocalizations.of(context)!.dmi_growshop_qty_remaining(
+                entry.quantity,
+                entry.remainingUnits!.toStringAsFixed(1),
               )
-            : _t(context, 'Menge: ${entry.quantity}', 'Qty: ${entry.quantity}');
+            : AppLocalizations.of(context)!.dmi_growshop_qty(entry.quantity);
         return Card(
           key: Key('dmi-inventory-${entry.itemId}'),
           margin: const EdgeInsets.only(bottom: 8),
@@ -370,7 +356,7 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
             title: Text(product?.name ?? entry.itemId),
             subtitle: Text(
               isPot
-                  ? '$subtitle · ${_t(context, 'Töpfe platziert: $installedPots/3', 'Pots installed: $installedPots/3')}'
+                  ? '$subtitle · ${AppLocalizations.of(context)!.dmi_growshop_pots_installed_3(installedPots)}'
                   : subtitle,
             ),
             trailing: equipable
@@ -379,7 +365,9 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
                     onPressed: canEquipMore
                         ? () => _equip(context, service, game, entry.itemId)
                         : null,
-                    child: Text(_t(context, 'Platzieren', 'Install')),
+                    child: Text(
+                      AppLocalizations.of(context)!.dmi_growshop_install,
+                    ),
                   )
                 : null,
           ),
@@ -390,22 +378,16 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
 
   String _failureLabel(BuildContext context, GrowshopFailure? failure) =>
       switch (failure) {
-        GrowshopFailure.unlockRequired => _t(
+        GrowshopFailure.unlockRequired => AppLocalizations.of(
           context,
-          'Zuerst die zugehörige Kurs-Einheit abschließen.',
-          'Complete the required academy unit first.',
-        ),
-        GrowshopFailure.insufficientCoins => _t(
+        )!.dmi_growshop_complete_the_required_academy_unit,
+        GrowshopFailure.insufficientCoins => AppLocalizations.of(
           context,
-          'Nicht genügend Coins vorhanden.',
-          'Insufficient coins.',
-        ),
-        GrowshopFailure.slotLimitReached => _t(
+        )!.dmi_growshop_insufficient_coins,
+        GrowshopFailure.slotLimitReached => AppLocalizations.of(
           context,
-          'Maximale Platzierungsanzahl (3 Töpfe) erreicht.',
-          'Maximum installation limit (3 pots) reached.',
-        ),
-        _ => _t(context, 'Aktion nicht verfügbar.', 'Action unavailable.'),
+        )!.dmi_growshop_maximum_installation_limit_3_pots,
+        _ => AppLocalizations.of(context)!.dmi_growshop_action_unavailable,
       };
 }
 
@@ -420,6 +402,3 @@ final class _DmiShopData {
   final Set<String> starterIds;
   final AssetRegistry registry;
 }
-
-String _t(BuildContext context, String de, String en) =>
-    Localizations.localeOf(context).languageCode == 'de' ? de : en;

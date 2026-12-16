@@ -376,9 +376,7 @@ class _PlantSlotCard extends StatelessWidget {
               _PlantMetric(
                 label: 'Gesundheit',
                 value: plant!.health,
-                icon: plant!.health < 40
-                    ? Icons.heart_broken
-                    : Icons.favorite,
+                icon: plant!.health < 40 ? Icons.heart_broken : Icons.favorite,
               ),
               _PlantMetric(
                 label: 'Feuchtigkeit',

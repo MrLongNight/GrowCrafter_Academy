@@ -126,11 +126,8 @@ class _BackupDialogState extends State<BackupDialog> {
     if (widget.onImportSave == null || _busy) return;
     if (_importController.text.trim().isEmpty) {
       _setImportFeedback(
-        _t(
-          context,
-          'Bitte füge zuerst einen Spielstand-JSON-Text ein.',
-          'Please paste a savegame JSON string first.',
-        ),
+        AppLocalizations.of(context)!
+            .backup_dialog_please_paste_a_savegame_json,
         isError: true,
       );
       return;
@@ -151,11 +148,8 @@ class _BackupDialogState extends State<BackupDialog> {
     try {
       final error = await onImport(_importController.text);
       if (!mounted) return;
-      final ok = _t(
-        context,
-        'Spielstand erfolgreich importiert.',
-        'Savegame imported successfully.',
-      );
+      final ok = AppLocalizations.of(context)!
+          .backup_dialog_savegame_imported_successfully;
       _setImportFeedback(error ?? ok, isError: error != null);
     } on Object catch (error) {
       if (mounted) _setImportFeedback('$error', isError: true);
@@ -170,7 +164,7 @@ class _BackupDialogState extends State<BackupDialog> {
     final scheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     return AlertDialog(
-      title: Text(_t(context, 'Sicherung & Import', 'Backup & Import')),
+      title: Text(AppLocalizations.of(context)!.settings_extra_backup_import),
       content: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 520),
         child: SingleChildScrollView(
@@ -184,13 +178,8 @@ class _BackupDialogState extends State<BackupDialog> {
                 Icons.cloud_done_outlined,
                 scheme.surfaceContainerHighest,
                 scheme.onSurface,
-                _t(
-                  context,
-                  'Android Auto Backup sichert den lokalen Spielstand '
-                      'automatisch (bis 25 MB), sofern auf dem Gerät aktiviert.',
-                  'Android Auto Backup automatically backs up your local '
-                      'savegame (up to 25 MB) when enabled on your device.',
-                ),
+                AppLocalizations.of(context)!
+                    .backup_dialog_android_auto_backup_automatically_backs,
               ),
               const SizedBox(height: 8),
               _noticeBox(
@@ -199,15 +188,8 @@ class _BackupDialogState extends State<BackupDialog> {
                 Icons.warning_amber_rounded,
                 scheme.tertiaryContainer,
                 scheme.onTertiaryContainer,
-                _t(
-                  context,
-                  'Hinweis: Alle Coins sind ausschließlich im lokalen '
-                      'Spielstand gespeichert. Ein Import überschreibt deinen '
-                      'aktuellen Spielstand inklusive Coins.',
-                  'Notice: All coins are stored only inside the local '
-                      'savegame. Importing overwrites your current savegame '
-                      'including coins.',
-                ),
+                AppLocalizations.of(context)!
+                    .backup_dialog_notice_all_coins_are_stored,
               ),
               const SizedBox(height: 12),
               SegmentedButton<BackupDialogTab>(
@@ -215,12 +197,16 @@ class _BackupDialogState extends State<BackupDialog> {
                   ButtonSegment(
                     value: BackupDialogTab.export,
                     icon: const Icon(Icons.upload_file_outlined),
-                    label: Text(_t(context, 'Export', 'Export')),
+                    label: Text(
+                      AppLocalizations.of(context)!.backup_dialog_export,
+                    ),
                   ),
                   ButtonSegment(
                     value: BackupDialogTab.import,
                     icon: const Icon(Icons.download_outlined),
-                    label: Text(_t(context, 'Import', 'Import')),
+                    label: Text(
+                      AppLocalizations.of(context)!.backup_dialog_import,
+                    ),
                   ),
                 ],
                 selected: {_tab},
@@ -253,17 +239,19 @@ class _BackupDialogState extends State<BackupDialog> {
   ) {
     final exported = _exportedResult;
     final statusLabel = exported != null && _looksLikeJson(exported)
-        ? _t(context, 'Exportierte JSON-Daten:', 'Exported JSON:')
-        : _t(context, 'Freigebbarer Dateipfad:', 'Shareable file path:');
+        ? AppLocalizations.of(context)!.backup_dialog_exported_json
+        : AppLocalizations.of(context)!.backup_dialog_shareable_file_path;
     final copyLabel = _copied
-        ? _t(context, 'In Zwischenablage kopiert', 'Copied')
-        : _t(context, 'In Zwischenablage kopieren', 'Copy');
+        ? AppLocalizations.of(context)!.backup_dialog_copied
+        : AppLocalizations.of(context)!.backup_dialog_copy;
     return [
       FilledButton.icon(
         key: const Key('backup-export-trigger'),
         onPressed: widget.onExportSave == null || _busy ? null : _handleExport,
         icon: Icon(_busy ? Icons.hourglass_top_outlined : Icons.save_alt),
-        label: Text(_t(context, 'Spielstand exportieren', 'Export savegame')),
+        label: Text(
+          AppLocalizations.of(context)!.backup_dialog_export_savegame,
+        ),
       ),
       if (_exportError != null) ...[
         const SizedBox(height: 10),
@@ -316,7 +304,7 @@ class _BackupDialogState extends State<BackupDialog> {
         key: const Key('backup-pick-file-button'),
         onPressed: _busy ? null : _handlePickImport,
         icon: const Icon(Icons.folder_open_outlined),
-        label: Text(_t(context, 'JSON-Datei wählen', 'Pick JSON file')),
+        label: Text(AppLocalizations.of(context)!.backup_dialog_pick_json_file),
       ),
       const SizedBox(height: 8),
     ],
@@ -332,8 +320,8 @@ class _BackupDialogState extends State<BackupDialog> {
       },
       decoration: InputDecoration(
         border: const OutlineInputBorder(),
-        labelText: _t(context, 'Spielstand-JSON', 'Savegame JSON'),
-        hintText: _t(context, 'JSON hier einfügen …', 'Paste JSON here …'),
+        labelText: AppLocalizations.of(context)!.backup_dialog_savegame_json,
+        hintText: AppLocalizations.of(context)!.backup_dialog_paste_json_here,
       ),
     ),
     const SizedBox(height: 10),
@@ -344,7 +332,9 @@ class _BackupDialogState extends State<BackupDialog> {
             ? null
             : _requestImportConfirm,
         icon: const Icon(Icons.restore_outlined),
-        label: Text(_t(context, 'Spielstand importieren', 'Import savegame')),
+        label: Text(
+          AppLocalizations.of(context)!.backup_dialog_import_savegame,
+        ),
       )
     else
       _noticeBox(
@@ -353,13 +343,8 @@ class _BackupDialogState extends State<BackupDialog> {
         Icons.warning_outlined,
         scheme.errorContainer,
         scheme.onErrorContainer,
-        _t(
-          context,
-          'Aktuellen Spielstand wirklich überschreiben? Dieser Schritt '
-              'ersetzt auch deinen gespeicherten Coin-Stand.',
-          'Overwrite your current savegame? This also replaces your '
-              'saved coin balance.',
-        ),
+        AppLocalizations.of(context)!
+            .backup_dialog_overwrite_your_current_savegame_this,
         actions: [
           TextButton(
             key: const Key('backup-import-confirm-cancel'),
@@ -376,7 +361,7 @@ class _BackupDialogState extends State<BackupDialog> {
             ),
             onPressed: _busy ? null : _confirmImport,
             child: Text(
-              _t(context, 'Überschreiben bestätigen', 'Confirm overwrite'),
+              AppLocalizations.of(context)!.backup_dialog_confirm_overwrite,
             ),
           ),
         ],
@@ -434,6 +419,3 @@ class _BackupDialogState extends State<BackupDialog> {
     ),
   );
 }
-
-String _t(BuildContext context, String de, String en) =>
-    Localizations.localeOf(context).languageCode == 'de' ? de : en;

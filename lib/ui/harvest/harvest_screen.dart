@@ -915,56 +915,57 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
     );
   }
 
-  Widget _buildReport(
-    HarvestReport report,
-    AppLocalizations localizations,
-  ) => Padding(
-    padding: const EdgeInsets.only(top: 12),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          localizations.harvest_screen_report_title,
-          style: Theme.of(context).textTheme.titleSmall,
-        ),
-        Text(
-          localizations.harvest_screen_report_score(report.score, report.stars),
-        ),
-        for (final component in report.quality.components.entries)
-          Padding(
-            padding: const EdgeInsets.only(top: 4),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    _qualityComponentLabel(component.key, localizations),
-                  ),
-                ),
-                SizedBox(
-                  width: 52,
-                  child: Text(
-                    localizations.harvest_screen_component_score(
-                      (component.value * 100).round().toString(),
-                    ),
-                    textAlign: TextAlign.end,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        if (report.recommendations.isNotEmpty) ...[
-          const SizedBox(height: 8),
-          Text(localizations.harvest_screen_recommendations),
-          for (final item in report.recommendations)
+  Widget _buildReport(HarvestReport report, AppLocalizations localizations) =>
+      Padding(
+        padding: const EdgeInsets.only(top: 12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
             Text(
-              localizations.harvest_screen_recommendation_item(
-                _recommendationLabel(item.contentId, localizations),
+              localizations.harvest_screen_report_title,
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
+            Text(
+              localizations.harvest_screen_report_score(
+                report.score,
+                report.stars,
               ),
             ),
-        ],
-      ],
-    ),
-  );
+            for (final component in report.quality.components.entries)
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        _qualityComponentLabel(component.key, localizations),
+                      ),
+                    ),
+                    SizedBox(
+                      width: 52,
+                      child: Text(
+                        localizations.harvest_screen_component_score(
+                          (component.value * 100).round().toString(),
+                        ),
+                        textAlign: TextAlign.end,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            if (report.recommendations.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Text(localizations.harvest_screen_recommendations),
+              for (final item in report.recommendations)
+                Text(
+                  localizations.harvest_screen_recommendation_item(
+                    _recommendationLabel(item.contentId, localizations),
+                  ),
+                ),
+            ],
+          ],
+        ),
+      );
 
   String _qualityComponentLabel(
     HarvestQualityComponent component,

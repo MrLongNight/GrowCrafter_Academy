@@ -477,5 +477,552 @@
         "type": "String"
       }
     }
+  },
+  "journal_grow_journal": "Grow-Tagebuch",
+  "journal_no_journal_entries_yet_start": "Noch keine Tagebucheinträge vorhanden. Starte deinen ersten Grow im Grow-Raum.",
+  "journal_climate_plant_timeline": "Klima- & Pflanzenverlauf ({p0})",
+  "@journal_climate_plant_timeline": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "journal_moisture_stress": "Wasser: {p0} % · Stress: {p1} %",
+  "@journal_moisture_stress": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "journal_recent_actions": "Letzte Aktionen ({p0})",
+  "@journal_recent_actions": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "age_gate_growcrafter_academy_is_available_to": "GrowCrafter Academy ist erst ab 18 Jahren verfügbar.",
+  "age_gate_no_age_information_has_been": "Es wurden keine Altersdaten gespeichert.",
+  "age_gate_back": "Zurück",
+  "age_gate_age_confirmation": "Altersbestätigung",
+  "age_gate_this_learning_game_is_intended": "Dieses Lernspiel richtet sich ausschließlich an Erwachsene. Bitte bestätige, dass du mindestens 18 Jahre alt bist.",
+  "age_gate_i_am_at_least_18": "Ich bin mindestens 18 Jahre alt",
+  "age_gate_no_i_am_under_18": "Nein, ich bin unter 18",
+  "age_gate_no_date_of_birth_is": "Es wird kein Geburtsdatum abgefragt. Gespeichert wird ausschließlich die Bestätigung mit Zeitstempel.",
+  "legal_notice_legal_notice": "Rechtlicher Hinweis",
+  "legal_notice_growcrafter_academy_depicts_a_virtual": "GrowCrafter Academy bildet ein virtuelles Szenario in Deutschland ab. Die dargestellten Regeln orientieren sich am Konsumcannabisgesetz (KCanG).",
+  "legal_notice_legal_reference_date_for_this": "Rechtsstand dieser Lernspiel-Version: {p0}. Gesetze können sich ändern. Maßgeblich sind ausschließlich die jeweils geltenden amtlichen Regelungen.",
+  "@legal_notice_legal_reference_date_for_this": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "legal_notice_this_app_is_an_educational": "Die App ist ein Lernspiel und keine Rechts- oder Gesundheitsberatung. Sie fordert nicht zu rechtswidrigen Handlungen auf und ersetzt keine Prüfung der geltenden Vorschriften.",
+  "legal_notice_i_have_read_and_understood": "Ich habe den Hinweis gelesen und verstanden.",
+  "legal_notice_continue": "Weiter",
+  "settings_extra_log_export_saved": "Log-Export erstellt",
+  "settings_extra_log_export_failed": "Log-Export fehlgeschlagen",
+  "settings_extra_backup_import": "Sicherung & Import",
+  "settings_extra_supports_android_auto_backup_manually": "Android Auto Backup aktivierbar · Spielstand manuell exportieren oder importieren",
+  "settings_extra_export_logs": "Logs exportieren",
+  "settings_extra_export_local_diagnostic_logs_no": "Diagnose-Logs lokal exportieren. Es werden keine personenbezogenen Daten erhoben.",
+  "settings_extra_app_version": "App-Version",
+  "settings_extra_debug_menu": "Debug-Menü",
+  "settings_extra_available_in_debug_builds_only": "Nur im Debug-Build verfügbar",
+  "backup_dialog_please_paste_a_savegame_json": "Bitte füge zuerst einen Spielstand-JSON-Text ein.",
+  "backup_dialog_savegame_imported_successfully": "Spielstand erfolgreich importiert.",
+  "backup_dialog_android_auto_backup_automatically_backs": "Android Auto Backup sichert den lokalen Spielstand automatisch (bis 25 MB), sofern auf dem Gerät aktiviert.",
+  "backup_dialog_notice_all_coins_are_stored": "Hinweis: Alle Coins sind ausschließlich im lokalen Spielstand gespeichert. Ein Import überschreibt deinen aktuellen Spielstand inklusive Coins.",
+  "backup_dialog_export": "Export",
+  "backup_dialog_import": "Import",
+  "backup_dialog_exported_json": "Exportierte JSON-Daten:",
+  "backup_dialog_shareable_file_path": "Freigebbarer Dateipfad:",
+  "backup_dialog_copied": "In Zwischenablage kopiert",
+  "backup_dialog_copy": "In Zwischenablage kopieren",
+  "backup_dialog_export_savegame": "Spielstand exportieren",
+  "backup_dialog_pick_json_file": "JSON-Datei wählen",
+  "backup_dialog_savegame_json": "Spielstand-JSON",
+  "backup_dialog_paste_json_here": "JSON hier einfügen …",
+  "backup_dialog_import_savegame": "Spielstand importieren",
+  "backup_dialog_overwrite_your_current_savegame_this": "Aktuellen Spielstand wirklich überschreiben? Dieser Schritt ersetzt auch deinen gespeicherten Coin-Stand.",
+  "backup_dialog_confirm_overwrite": "Überschreiben bestätigen",
+  "debug_menu_no_savegame_loaded": "Kein Spielstand geladen.",
+  "debug_menu_save_json_snapshot": "Save-JSON-Snapshot",
+  "debug_menu_game_state": "Spielzustand",
+  "debug_menu_rng_seed": "RNG-Seed",
+  "debug_menu_sim_clock": "Sim-Uhr",
+  "debug_menu_coins": "Coins",
+  "debug_menu_plants": "Pflanzen",
+  "debug_menu_time_actions": "Zeit & Aktionen",
+  "debug_menu_k_500_coins": "+500 Coins",
+  "debug_menu_unlock_mvp_core": "MVP-Kern freischalten",
+  "debug_menu_advance_plant_stage": "Pflanzenphase +1",
+  "debug_menu_recent_logs": "Letzte Log-Zeilen",
+  "debug_menu_refresh_logs": "Logs aktualisieren",
+  "debug_menu_no_log_entries_available": "Keine Log-Einträge vorhanden.",
+  "offline_summary_while_you_were_away": "Während du weg warst",
+  "offline_summary_real_time_elapsed": "Echtzeit vergangen",
+  "offline_summary_simulation_time": "Simulationszeit",
+  "offline_summary_stage_changes": "Phasenwechsel",
+  "offline_summary_coins_earned": "Verdienst",
+  "offline_summary_plant_losses": "Pflanzenverluste",
+  "offline_summary_warnings": "Hinweise",
+  "offline_summary_the_device_clock_was_earlier": "Die Geräteuhr lag vor dem letzten Spielstand. Die Zeit wurde nicht zurückgerechnet.",
+  "offline_summary_offline_simulation_was_limited_to": "Die Offline-Simulation wurde auf die zulässige Höchstdauer begrenzt.",
+  "death_report_plant_lost": "Pflanze verloren",
+  "death_report_cause": "Ursache: ",
+  "death_report_recent_timeline": "Verlauf der letzten Tage",
+  "death_report_there_are_not_enough_saved": "Für diesen Zeitraum liegen nicht genügend Messwerte vor.",
+  "death_report_contributing_factors": "Begünstigende Faktoren",
+  "death_report_related_learning_content": "Passende Lerninhalte",
+  "death_report_close": "Schließen",
+  "death_report_start_a_new_grow": "Neuen Grow starten",
+  "death_report_heat_damage": "Hitzeschaden",
+  "death_report_cold_damage": "Kälteschaden",
+  "death_report_underwatering": "Zu wenig Wasser",
+  "death_report_overwatering": "Zu viel Wasser",
+  "death_report_nutrient_deficiency": "Nährstoffmangel",
+  "death_report_heat_stress": "Hitzestress",
+  "death_report_cold_stress": "Kältestress",
+  "death_report_elevated_humidity": "Erhöhte Luftfeuchtigkeit",
+  "death_report_low_humidity": "Niedrige Luftfeuchtigkeit",
+  "death_report_mold_pressure": "Schimmeldruck",
+  "death_report_insufficient_light": "Zu wenig Licht",
+  "death_report_lamp_too_close": "Lampe zu nah",
+  "death_report_substrate_ph_outside_range": "Substrat-pH außerhalb des Bereichs",
+  "death_report_germination_failed": "Keimung fehlgeschlagen",
+  "death_report_watering": "Wasser & Gießen",
+  "death_report_nutrients": "Nährstoffe",
+  "death_report_climate_humidity": "Klima & Luftfeuchtigkeit",
+  "death_report_lighting": "Licht & Beleuchtung",
+  "death_report_substrate_pots": "Substrat & Töpfe",
+  "death_report_seeds_genetics": "Samen & Genetik",
+  "dmi_growshop_purchased": "Gekauft: {p0}",
+  "@dmi_growshop_purchased": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "dmi_growshop_equipment_installed": "Ausrüstung platziert.",
+  "dmi_growshop_grow_shop_s01": "Growshop (S01)",
+  "dmi_growshop_seed_shop": "Seedshop",
+  "dmi_growshop_catalogue": "Sortiment",
+  "dmi_growshop_inventory": "Inventar",
+  "dmi_growshop_loading_savegame": "Spielstand wird geladen.",
+  "dmi_growshop_counter_show_all_mvp_items": "Theke · Alle MVP-Artikel anzeigen",
+  "dmi_growshop_demo_tent_filter_tents_structures": "Demo-Zelt · Zelte & Strukturen filtern",
+  "dmi_growshop_door_go_to_seed_shop": "Tür · Zum Seedshop (S02) wechseln",
+  "dmi_growshop_all_mvp": "Alle MVP ({p0})",
+  "@dmi_growshop_all_mvp": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "dmi_growshop_inventory_is_empty": "Noch keine Artikel im Inventar.",
+  "dmi_growshop_qty_remaining": "Menge: {p0} · Rest: {p1}",
+  "@dmi_growshop_qty_remaining": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "dmi_growshop_qty": "Menge: {p0}",
+  "@dmi_growshop_qty": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "dmi_growshop_pots_installed_3": "Töpfe platziert: {p0}/3",
+  "@dmi_growshop_pots_installed_3": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "dmi_growshop_install": "Platzieren",
+  "dmi_growshop_complete_the_required_academy_unit": "Zuerst die zugehörige Kurs-Einheit abschließen.",
+  "dmi_growshop_insufficient_coins": "Nicht genügend Coins vorhanden.",
+  "dmi_growshop_maximum_installation_limit_3_pots": "Maximale Platzierungsanzahl (3 Töpfe) erreicht.",
+  "dmi_growshop_action_unavailable": "Aktion nicht verfügbar.",
+  "seedshop_purchased_seed_pack": "Saatgut-Pack gekauft: {p0}",
+  "@seedshop_purchased_seed_pack": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "seedshop_seed_shop_s02": "Seedshop (S02)",
+  "seedshop_viewing_window_switch_to_counter": "Sichtfenster · Zur Tresen-Nahansicht wechseln",
+  "seedshop_back_to_cleanroom_view": "Zurück zur Reinraum-Ansicht",
+  "seedshop_seeds_offers": "Saatgut ({p0} Angebote)",
+  "@seedshop_seeds_offers": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "seedshop_clones_available_from_phase_f1": "Stecklinge ({p0} · erst ab Phase F1)",
+  "@seedshop_clones_available_from_phase_f1": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "seedshop_disabled_in_mvp_phase_f1": "In MVP deaktiviert (Phase F1 & Legal Review ausstehend)",
+  "seedshop_regular_seeds_available_in_a": "Reguläre Samen erst in späterer Phase spielbar",
+  "seedshop_in_inventory_seeds": "Im Inventar: {p0} Samen",
+  "@seedshop_in_inventory_seeds": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "seedshop_seeds_per_pack": "{p0} Samen pro Pack",
+  "@seedshop_seeds_per_pack": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "seedshop_clones_are_disabled_in_the": "Stecklinge sind im MVP gesperrt.",
+  "seedshop_this_seed_type_is_not": "Diese Saatgut-Art ist erst nach dem MVP spielbar.",
+  "seedshop_complete_the_required_academy_unit": "Bitte schließe zuerst die zugehörige Kurs-Einheit ab.",
+  "seedshop_purchase_unavailable": "Kauf nicht möglich.",
+  "academy_ui_academy_mvp_core": "Akademie · MVP-Kerntracks",
+  "academy_ui_font_size": "Schriftgröße",
+  "academy_ui_light_dark_reader": "Lesemodus hell/dunkel",
+  "academy_ui_grow_mode_unlocked": "Grow-Modus freigeschaltet",
+  "academy_ui_complete_tier_1_in_t1": "Schließe Tier 1 in T1, T8 und T9 ab",
+  "academy_ui_completed_units": "Abgeschlossene Einheiten: {p0}",
+  "@academy_ui_completed_units": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "academy_ui_stages": "{p0} Stufen · {p1}",
+  "@academy_ui_stages": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "academy_ui_content_for_is_pending_verified": "Inhalt für {p0} ({p1}) ist in Vorbereitung (Gemini-Import & Freigabe ausstehend).",
+  "@academy_ui_content_for_is_pending_verified": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "academy_ui_essentials": "Basiswissen",
+  "academy_ui_deep_dive": "Vertiefung",
+  "academy_ui_understood": "Verstanden",
+  "academy_ui_start_exam": "Prüfung starten",
+  "academy_ui_exam_passed": "Prüfung bestanden!",
+  "academy_ui_not_passed_yet": "Noch nicht bestanden",
+  "academy_ui_correct": "{p0}/{p1} richtig ({p2} %).",
+  "@academy_ui_correct": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      },
+      "p2": {
+        "type": "Object"
+      }
+    }
+  },
+  "academy_ui_next_question": "Nächste Frage",
+  "academy_ui_submit": "Abgeben",
+  "legacy_shop_grow_shop": "Growshop",
+  "legacy_shop_catalogue": "Katalog",
+  "legacy_shop_loading_game_state": "Spielstand wird geladen.",
+  "legacy_shop_the_shop_catalogue_could_not": "Der Shop-Katalog konnte nicht geladen werden.",
+  "legacy_shop_equipment_and_supplies_for_your": "Ausrüstung und Verbrauchsmaterial für deinen Grow.",
+  "legacy_shop_category_locked": "Kategorie gesperrt",
+  "legacy_shop_complete_course_part": "Kursteil {p0} abschließen",
+  "@legacy_shop_complete_course_part": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "legacy_shop_complete_the_matching_indoor_basics": "Schließe den zugehörigen Teil von Indoor Basics ab, um diese Artikel freizuschalten.",
+  "legacy_shop_your_inventory_is_empty_purchase": "Dein Inventar ist noch leer. Kaufe Artikel im Katalog.",
+  "legacy_shop_installed_equipment": "Platziert",
+  "legacy_shop_placed_in_the_grow_room": "Im Grow-Raum platziert",
+  "legacy_shop_no_additional_items_in_inventory": "Keine weiteren Artikel im Inventar.",
+  "legacy_shop_items_in_inventory": "Nicht platzierte Artikel",
+  "legacy_shop_unknown_catalogue_item": "Unbekannter Katalogeintrag",
+  "legacy_shop_quantity": "Menge: {p0}",
+  "@legacy_shop_quantity": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "legacy_shop_remaining": "Restmenge: {p0}",
+  "@legacy_shop_remaining": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "legacy_shop_installed": "Installiert",
+  "legacy_shop_place": "Platzieren",
+  "legacy_shop_confirm_purchase": "Kauf bestätigen",
+  "legacy_shop_buy_for_coins": "{p0} für {p1} Coins kaufen?",
+  "@legacy_shop_buy_for_coins": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "legacy_shop_purchase": "Kaufen",
+  "legacy_shop_was_added_to_your_inventory": "{p0} wurde ins Inventar gelegt.",
+  "@legacy_shop_was_added_to_your_inventory": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "legacy_shop_was_placed": "{p0} wurde platziert.",
+  "@legacy_shop_was_placed": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "legacy_shop_item_not_found": "Artikel nicht gefunden.",
+  "legacy_shop_complete_the_course_part_first": "Schließe zuerst den Kursteil ab.",
+  "legacy_shop_you_do_not_have_enough": "Du hast nicht genügend Coins.",
+  "legacy_shop_this_item_is_not_in": "Der Artikel ist nicht im Inventar.",
+  "legacy_shop_this_item_is_already_placed": "Der Artikel ist bereits platziert.",
+  "legacy_shop_this_item_cannot_be_placed": "Dieser Artikel kann nicht platziert werden.",
+  "legacy_shop_the_matching_slot_is_already": "Der passende Platz ist bereits belegt.",
+  "legacy_shop_owned": "Im Inventar: {p0}",
+  "@legacy_shop_owned": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "legacy_shop_no_further_details": "Keine weiteren Angaben",
+  "legacy_shop_too_expensive": "Zu teuer",
+  "legacy_shop_buy": "Kaufen",
+  "legacy_shop_lighting": "Beleuchtung",
+  "legacy_shop_tent_climate": "Zelt & Klima",
+  "legacy_shop_watering": "Bewässerung",
+  "legacy_shop_harvest_post_harvest": "Ernte & Nachernte",
+  "legacy_shop_plant_slots": "Pflanzplätze",
+  "legacy_shop_size": "Größe",
+  "legacy_shop_tier": "Stufe",
+  "legacy_shop_dimmable": "Dimmbar",
+  "legacy_shop_controller_ready": "Controller-kompatibel",
+  "legacy_shop_compatible_fan_tier": "Passende Lüfterstufe",
+  "legacy_shop_speed_steps": "Stufen",
+  "legacy_shop_temperature_sensing": "Temperaturmessung",
+  "legacy_shop_humidity_sensing": "Feuchtemessung",
+  "legacy_shop_schedule_slots": "Zeitpläne",
+  "legacy_shop_lock_type": "Schlossart",
+  "legacy_shop_capacity_l": "Fassungsvermögen (l)",
+  "legacy_shop_volume_l": "Volumen (l)",
+  "legacy_shop_substrate_type": "Substrattyp",
+  "legacy_shop_growth_blend": "Wachstumsdünger",
+  "legacy_shop_bloom_blend": "Blütedünger",
+  "legacy_shop_layers": "Ebenen",
+  "legacy_shop_capacity": "Kapazität",
+  "legacy_shop_precision_g": "Genauigkeit (g)",
+  "legacy_shop_lockable": "Abschließbar",
+  "legacy_shop_seeds_per_pack": "Samen pro Packung",
+  "legacy_shop_price_tier": "Preisklasse",
+  "grow_room_locked_during_your_work_shift": "Während deiner Arbeitsschicht gesperrt",
+  "grow_room_work_schedule_is_currently_unavailable": "Arbeitszeit-Prüfung derzeit nicht verfügbar",
+  "grow_room_care_actions_become_available_again": "Pflegeaktionen sind nach Ende der Schicht wieder verfügbar.",
+  "grow_room_your_selected_job_has_no": "Für deinen ausgewählten Job fehlt noch ein hinterlegter Schichtplan. Aktionen bleiben vorsichtshalber gesperrt.",
+  "grow_room_tent_climate": "Klima im Zelt",
+  "grow_room_temperature": "Temperatur",
+  "grow_room_humidity": "Luftfeuchtigkeit",
+  "grow_room_air_exchange": "Luftaustausch",
+  "grow_room_plants_grow_slots": "Pflanzen & Pflanzplätze",
+  "grow_room_up_to_three_slots_in": "Bis zu drei Plätze im Zelt",
+  "grow_room_water_amount": "Gießmenge",
+  "grow_room_install_a_grow_tent_from": "Installiere zuerst ein Grow-Zelt im Shop.",
+  "grow_room_grow_slot_empty": "Pflanzplatz {p0} · Frei",
+  "@grow_room_grow_slot_empty": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "grow_room_plant": "Pflanzen",
+  "grow_room_plant_seed_in_slot": "Samen in Platz {p0} pflanzen",
+  "@grow_room_plant_seed_in_slot": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "grow_room_no_playable_seeds_in_inventory": "Keine spielbaren Samen im Inventar. Kaufe zuerst Saatgut im Seedshop (S02).",
+  "grow_room_light": "Leicht",
+  "grow_room_pre_fed": "Vorgedüngt",
+  "grow_room_seeds_available": "{p0} Samen verfügbar",
+  "@grow_room_seeds_available": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "grow_room_plant_2": "Einpflanzen",
+  "grow_room_plant_3": "Pflanze {p0}",
+  "@grow_room_plant_3": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "grow_room_health": "Gesundheit",
+  "grow_room_moisture": "Feuchtigkeit",
+  "grow_room_stress": "Stress",
+  "grow_room_root_health": "Wurzelgesundheit",
+  "grow_room_diagnosis": "Diagnose",
+  "grow_room_no_notable_symptoms_detected": "Keine auffälligen Symptome erkannt.",
+  "grow_room_water_ml": "{p0} ml gießen",
+  "@grow_room_water_ml": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "grow_room_feed_10": "Düngen (+10)",
+  "grow_room_remove_dead_plant": "Tote Pflanze entfernen",
+  "grow_room_equipment_controls": "Geräte & Steuerung",
+  "grow_room_light_schedule": "Licht-Zeitplan",
+  "grow_room_on": "Ein",
+  "grow_room_off": "Aus",
+  "grow_room_save_schedule": "Zeitplan speichern",
+  "grow_room_lamp_distance": "Lampenabstand",
+  "grow_room_apply_distance": "Abstand übernehmen",
+  "grow_room_exhaust_fan": "Abluft",
+  "grow_room_circulation_fan": "Umluft",
+  "grow_room_apply_speed": "Drehzahl übernehmen",
+  "grow_room_no_controllable_equipment_installed_plac": "Noch keine steuerbaren Geräte platziert. Installiere Timer, LED-Lampe und Lüfter im Inventar.",
+  "grow_room_history_appears_as_the_simulation": "Verlaufsdaten erscheinen mit dem Simulationsfortschritt.",
+  "grow_room_moisture_2": "Feuchte",
+  "grow_room_humidity_2": "Luftfeuchte",
+  "grow_room_recent_actions": "Letzte Aktionen",
+  "grow_room_this_action_was_already_applied": "Diese Aktion wurde bereits ausgeführt.",
+  "grow_room_action_saved": "Aktion gespeichert.",
+  "grow_room_unavailable_during_your_work_shift": "Während der Arbeitsschicht nicht möglich.",
+  "grow_room_the_shift_schedule_is_unavailable": "Der Schichtplan ist nicht verfügbar; die Aktion wurde gesperrt.",
+  "grow_room_complete_the_related_course_part": "Schließe zuerst den zugehörigen Kursteil ab.",
+  "grow_room_the_required_equipment_is_not": "Das benötigte Gerät ist nicht installiert.",
+  "grow_room_the_supplied_value_is_invalid": "Der eingegebene Wert ist ungültig.",
+  "grow_room_plant_not_found": "Pflanze nicht gefunden.",
+  "grow_room_the_plant_is_not_ready": "Die Pflanze ist noch nicht erntereif.",
+  "grow_room_the_plant_is_not_dead": "Die Pflanze ist nicht abgestorben.",
+  "grow_room_three_living_plants_already_exist": "Es sind bereits drei lebende Pflanzen vorhanden.",
+  "grow_room_this_grow_slot_is_unavailable": "Dieser Pflanzplatz ist nicht verfügbar.",
+  "grow_room_this_strain_is_not_approved": "Diese Sorte ist nicht freigegeben.",
+  "grow_room_the_required_item_is_not": "Der benötigte Artikel ist nicht im Inventar.",
+  "grow_room_the_action_could_not_be": "Die Aktion konnte nicht zugeordnet werden.",
+  "grow_room_seed": "Samen",
+  "grow_room_germination": "Keimung",
+  "grow_room_seedling": "Sämling",
+  "grow_room_vegetative": "Wachstum",
+  "grow_room_pre_flowering": "Vorblüte",
+  "grow_room_flowering": "Blüte",
+  "grow_room_ripe": "Reif",
+  "grow_room_day": "Tag {p0}",
+  "@grow_room_day": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "grow_room_hr": "{p0} Std.",
+  "@grow_room_hr": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "grow_room_drooping_leaves": "Hängende Blätter",
+  "grow_room_crispy_leaf_tips": "Trockene Blattspitzen",
+  "grow_room_yellow_lower_leaves": "Gelbe untere Blätter",
+  "grow_room_upward_leaf_curl": "Nach oben eingerollte Blätter",
+  "grow_room_white_fuzzy_growth": "Weißer Flaum",
+  "grow_room_watering": "Gießen",
+  "grow_room_feeding": "Düngen",
+  "grow_room_light_schedule_changed": "Licht-Zeitplan geändert",
+  "grow_room_lamp_distance_changed": "Lampenabstand geändert",
+  "grow_room_fan_adjusted": "Lüfter eingestellt",
+  "seedshop_unlock_via": "Freischaltung über: {p0}",
+  "@seedshop_unlock_via": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "dmi_growshop_locked_unlock": "Gesperrt · Freischaltung: {p0}",
+  "@dmi_growshop_locked_unlock": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
   }
 }

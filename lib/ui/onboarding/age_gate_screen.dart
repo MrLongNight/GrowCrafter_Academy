@@ -1,11 +1,9 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 
 /// First-run age confirmation. It stores no birth date or age value.
 class AgeGateScreen extends StatefulWidget {
-  const AgeGateScreen({
-    required this.onConfirm,
-    super.key,
-  });
+  const AgeGateScreen({required this.onConfirm, super.key});
 
   final VoidCallback onConfirm;
 
@@ -33,27 +31,21 @@ class _AgeGateScreenState extends State<AgeGateScreen> {
                     Icon(Icons.lock_outline, size: 52, color: colors.error),
                     const SizedBox(height: 20),
                     Text(
-                      _t(
-                        context,
-                        'GrowCrafter Academy ist erst ab 18 Jahren verfügbar.',
-                        'GrowCrafter Academy is available to adults aged 18 or over.',
-                      ),
+                      AppLocalizations.of(context)!
+                          .age_gate_growcrafter_academy_is_available_to,
                       textAlign: TextAlign.center,
                       style: Theme.of(context).textTheme.titleLarge,
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      _t(
-                        context,
-                        'Es wurden keine Altersdaten gespeichert.',
-                        'No age information has been saved.',
-                      ),
+                      AppLocalizations.of(context)!
+                          .age_gate_no_age_information_has_been,
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 24),
                     OutlinedButton(
                       onPressed: () => setState(() => _declined = false),
-                      child: Text(_t(context, 'Zurück', 'Back')),
+                      child: Text(AppLocalizations.of(context)!.age_gate_back),
                     ),
                   ],
                 ),
@@ -75,20 +67,21 @@ class _AgeGateScreenState extends State<AgeGateScreen> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Icon(Icons.verified_user_outlined, size: 56, color: colors.primary),
+                  Icon(
+                    Icons.verified_user_outlined,
+                    size: 56,
+                    color: colors.primary,
+                  ),
                   const SizedBox(height: 24),
                   Text(
-                    _t(context, 'Altersbestätigung', 'Age confirmation'),
+                    AppLocalizations.of(context)!.age_gate_age_confirmation,
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.headlineSmall,
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    _t(
-                      context,
-                      'Dieses Lernspiel richtet sich ausschließlich an Erwachsene. Bitte bestätige, dass du mindestens 18 Jahre alt bist.',
-                      'This learning game is intended for adults only. Please confirm that you are at least 18 years old.',
-                    ),
+                    AppLocalizations.of(context)!
+                        .age_gate_this_learning_game_is_intended,
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 28),
@@ -96,22 +89,20 @@ class _AgeGateScreenState extends State<AgeGateScreen> {
                     key: const Key('age-confirm-18'),
                     onPressed: widget.onConfirm,
                     child: Text(
-                      _t(context, 'Ich bin mindestens 18 Jahre alt', 'I am at least 18 years old'),
+                      AppLocalizations.of(context)!.age_gate_i_am_at_least_18,
                     ),
                   ),
                   const SizedBox(height: 8),
                   TextButton(
                     key: const Key('age-decline'),
                     onPressed: () => setState(() => _declined = true),
-                    child: Text(_t(context, 'Nein, ich bin unter 18', 'No, I am under 18')),
+                    child: Text(
+                      AppLocalizations.of(context)!.age_gate_no_i_am_under_18,
+                    ),
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    _t(
-                      context,
-                      'Es wird kein Geburtsdatum abgefragt. Gespeichert wird ausschließlich die Bestätigung mit Zeitstempel.',
-                      'No date of birth is requested. Only the confirmation and its timestamp are stored.',
-                    ),
+                    AppLocalizations.of(context)!.age_gate_no_date_of_birth_is,
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
@@ -124,6 +115,3 @@ class _AgeGateScreenState extends State<AgeGateScreen> {
     );
   }
 }
-
-String _t(BuildContext context, String de, String en) =>
-    Localizations.localeOf(context).languageCode == 'de' ? de : en;

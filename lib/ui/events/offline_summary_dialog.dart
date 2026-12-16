@@ -16,7 +16,9 @@ class OfflineSummaryDialog extends StatelessWidget {
     final localizations = AppLocalizations.of(context)!;
     return AlertDialog(
       key: const Key('offline-summary-dialog'),
-      title: Text(_t(context, 'Während du weg warst', 'While you were away')),
+      title: Text(
+        AppLocalizations.of(context)!.offline_summary_while_you_were_away,
+      ),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -26,33 +28,33 @@ class OfflineSummaryDialog extends StatelessWidget {
             const SizedBox(height: 16),
             _summaryRow(
               context,
-              _t(context, 'Echtzeit vergangen', 'Real time elapsed'),
+              AppLocalizations.of(context)!.offline_summary_real_time_elapsed,
               _duration(summary.realTime),
             ),
             _summaryRow(
               context,
-              _t(context, 'Simulationszeit', 'Simulation time'),
+              AppLocalizations.of(context)!.offline_summary_simulation_time,
               _duration(summary.simulatedTime),
             ),
             _summaryRow(
               context,
-              _t(context, 'Phasenwechsel', 'Stage changes'),
+              AppLocalizations.of(context)!.offline_summary_stage_changes,
               summary.phaseChanges.toString(),
             ),
             _summaryRow(
               context,
-              _t(context, 'Verdienst', 'Coins earned'),
+              AppLocalizations.of(context)!.offline_summary_coins_earned,
               summary.coinsEarned.toString() + ' Coins',
             ),
             _summaryRow(
               context,
-              _t(context, 'Pflanzenverluste', 'Plant losses'),
+              AppLocalizations.of(context)!.offline_summary_plant_losses,
               summary.deaths.length.toString(),
             ),
             if (summary.warnings.isNotEmpty) ...[
               const SizedBox(height: 12),
               Text(
-                _t(context, 'Hinweise', 'Warnings'),
+                AppLocalizations.of(context)!.offline_summary_warnings,
                 style: Theme.of(context).textTheme.titleSmall,
               ),
               for (final warning in summary.warnings)
@@ -75,22 +77,23 @@ class OfflineSummaryDialog extends StatelessWidget {
         FilledButton(
           key: const Key('offline-summary-continue'),
           onPressed: () => Navigator.of(context).pop(),
-          child: Text(_t(context, 'Weiter', 'Continue')),
+          child: Text(AppLocalizations.of(context)!.legal_notice_continue),
         ),
       ],
     );
   }
 
-  Widget _summaryRow(BuildContext context, String label, String value) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 4),
-    child: Row(
-      children: [
-        Expanded(child: Text(label)),
-        const SizedBox(width: 12),
-        Text(value, style: const TextStyle(fontWeight: FontWeight.w700)),
-      ],
-    ),
-  );
+  Widget _summaryRow(BuildContext context, String label, String value) =>
+      Padding(
+        padding: const EdgeInsets.symmetric(vertical: 4),
+        child: Row(
+          children: [
+            Expanded(child: Text(label)),
+            const SizedBox(width: 12),
+            Text(value, style: const TextStyle(fontWeight: FontWeight.w700)),
+          ],
+        ),
+      );
 
   String _duration(Duration duration) {
     final hours = duration.inHours;
@@ -103,18 +106,11 @@ class OfflineSummaryDialog extends StatelessWidget {
 
   String _warningLabel(BuildContext context, CatchUpWarningReason warning) =>
       switch (warning) {
-        CatchUpWarningReason.clockMovedBackwards => _t(
+        CatchUpWarningReason.clockMovedBackwards => AppLocalizations.of(
           context,
-          'Die Geräteuhr lag vor dem letzten Spielstand. Die Zeit wurde nicht zurückgerechnet.',
-          'The device clock was earlier than the last save. Time was not reversed.',
-        ),
-        CatchUpWarningReason.catchUpCapped => _t(
+        )!.offline_summary_the_device_clock_was_earlier,
+        CatchUpWarningReason.catchUpCapped => AppLocalizations.of(
           context,
-          'Die Offline-Simulation wurde auf die zulässige Höchstdauer begrenzt.',
-          'Offline simulation was limited to the maximum allowed duration.',
-        ),
+        )!.offline_summary_offline_simulation_was_limited_to,
       };
 }
-
-String _t(BuildContext context, String de, String en) =>
-    Localizations.localeOf(context).languageCode == 'de' ? de : en;

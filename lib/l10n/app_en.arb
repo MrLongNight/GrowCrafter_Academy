@@ -477,5 +477,552 @@
         "type": "String"
       }
     }
+  },
+  "journal_grow_journal": "Grow journal",
+  "journal_no_journal_entries_yet_start": "No journal entries yet. Start your first grow in the grow room.",
+  "journal_climate_plant_timeline": "Climate & plant timeline ({p0})",
+  "@journal_climate_plant_timeline": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "journal_moisture_stress": "Moisture: {p0} % · Stress: {p1} %",
+  "@journal_moisture_stress": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "journal_recent_actions": "Recent actions ({p0})",
+  "@journal_recent_actions": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "age_gate_growcrafter_academy_is_available_to": "GrowCrafter Academy is available to adults aged 18 or over.",
+  "age_gate_no_age_information_has_been": "No age information has been saved.",
+  "age_gate_back": "Back",
+  "age_gate_age_confirmation": "Age confirmation",
+  "age_gate_this_learning_game_is_intended": "This learning game is intended for adults only. Please confirm that you are at least 18 years old.",
+  "age_gate_i_am_at_least_18": "I am at least 18 years old",
+  "age_gate_no_i_am_under_18": "No, I am under 18",
+  "age_gate_no_date_of_birth_is": "No date of birth is requested. Only the confirmation and its timestamp are stored.",
+  "legal_notice_legal_notice": "Legal notice",
+  "legal_notice_growcrafter_academy_depicts_a_virtual": "GrowCrafter Academy depicts a virtual scenario in Germany. The rules shown are based on the German Consumer Cannabis Act (KCanG).",
+  "legal_notice_legal_reference_date_for_this": "Legal reference date for this learning-game version: {p0}. Laws can change. Only the currently applicable official rules are authoritative.",
+  "@legal_notice_legal_reference_date_for_this": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "legal_notice_this_app_is_an_educational": "This app is an educational game, not legal or health advice. It does not encourage unlawful activity and does not replace checking the applicable rules.",
+  "legal_notice_i_have_read_and_understood": "I have read and understood this notice.",
+  "legal_notice_continue": "Continue",
+  "settings_extra_log_export_saved": "Log export saved",
+  "settings_extra_log_export_failed": "Log export failed",
+  "settings_extra_backup_import": "Backup & Import",
+  "settings_extra_supports_android_auto_backup_manually": "Supports Android Auto Backup · Manually export or import your savegame",
+  "settings_extra_export_logs": "Export logs",
+  "settings_extra_export_local_diagnostic_logs_no": "Export local diagnostic logs. No personal data is collected.",
+  "settings_extra_app_version": "App version",
+  "settings_extra_debug_menu": "Debug menu",
+  "settings_extra_available_in_debug_builds_only": "Available in debug builds only",
+  "backup_dialog_please_paste_a_savegame_json": "Please paste a savegame JSON string first.",
+  "backup_dialog_savegame_imported_successfully": "Savegame imported successfully.",
+  "backup_dialog_android_auto_backup_automatically_backs": "Android Auto Backup automatically backs up your local savegame (up to 25 MB) when enabled on your device.",
+  "backup_dialog_notice_all_coins_are_stored": "Notice: All coins are stored only inside the local savegame. Importing overwrites your current savegame including coins.",
+  "backup_dialog_export": "Export",
+  "backup_dialog_import": "Import",
+  "backup_dialog_exported_json": "Exported JSON:",
+  "backup_dialog_shareable_file_path": "Shareable file path:",
+  "backup_dialog_copied": "Copied",
+  "backup_dialog_copy": "Copy",
+  "backup_dialog_export_savegame": "Export savegame",
+  "backup_dialog_pick_json_file": "Pick JSON file",
+  "backup_dialog_savegame_json": "Savegame JSON",
+  "backup_dialog_paste_json_here": "Paste JSON here …",
+  "backup_dialog_import_savegame": "Import savegame",
+  "backup_dialog_overwrite_your_current_savegame_this": "Overwrite your current savegame? This also replaces your saved coin balance.",
+  "backup_dialog_confirm_overwrite": "Confirm overwrite",
+  "debug_menu_no_savegame_loaded": "No savegame loaded.",
+  "debug_menu_save_json_snapshot": "Save JSON snapshot",
+  "debug_menu_game_state": "Game state",
+  "debug_menu_rng_seed": "RNG seed",
+  "debug_menu_sim_clock": "Sim clock",
+  "debug_menu_coins": "Coins",
+  "debug_menu_plants": "Plants",
+  "debug_menu_time_actions": "Time & actions",
+  "debug_menu_k_500_coins": "+500 Coins",
+  "debug_menu_unlock_mvp_core": "Unlock MVP core",
+  "debug_menu_advance_plant_stage": "Advance plant stage",
+  "debug_menu_recent_logs": "Recent logs",
+  "debug_menu_refresh_logs": "Refresh logs",
+  "debug_menu_no_log_entries_available": "No log entries available.",
+  "offline_summary_while_you_were_away": "While you were away",
+  "offline_summary_real_time_elapsed": "Real time elapsed",
+  "offline_summary_simulation_time": "Simulation time",
+  "offline_summary_stage_changes": "Stage changes",
+  "offline_summary_coins_earned": "Coins earned",
+  "offline_summary_plant_losses": "Plant losses",
+  "offline_summary_warnings": "Warnings",
+  "offline_summary_the_device_clock_was_earlier": "The device clock was earlier than the last save. Time was not reversed.",
+  "offline_summary_offline_simulation_was_limited_to": "Offline simulation was limited to the maximum allowed duration.",
+  "death_report_plant_lost": "Plant lost",
+  "death_report_cause": "Cause: ",
+  "death_report_recent_timeline": "Recent timeline",
+  "death_report_there_are_not_enough_saved": "There are not enough saved measurements for this period.",
+  "death_report_contributing_factors": "Contributing factors",
+  "death_report_related_learning_content": "Related learning content",
+  "death_report_close": "Close",
+  "death_report_start_a_new_grow": "Start a new grow",
+  "death_report_heat_damage": "Heat damage",
+  "death_report_cold_damage": "Cold damage",
+  "death_report_underwatering": "Underwatering",
+  "death_report_overwatering": "Overwatering",
+  "death_report_nutrient_deficiency": "Nutrient deficiency",
+  "death_report_heat_stress": "Heat stress",
+  "death_report_cold_stress": "Cold stress",
+  "death_report_elevated_humidity": "Elevated humidity",
+  "death_report_low_humidity": "Low humidity",
+  "death_report_mold_pressure": "Mold pressure",
+  "death_report_insufficient_light": "Insufficient light",
+  "death_report_lamp_too_close": "Lamp too close",
+  "death_report_substrate_ph_outside_range": "Substrate pH outside range",
+  "death_report_germination_failed": "Germination failed",
+  "death_report_watering": "Watering",
+  "death_report_nutrients": "Nutrients",
+  "death_report_climate_humidity": "Climate & humidity",
+  "death_report_lighting": "Lighting",
+  "death_report_substrate_pots": "Substrate & pots",
+  "death_report_seeds_genetics": "Seeds & genetics",
+  "dmi_growshop_purchased": "Purchased: {p0}",
+  "@dmi_growshop_purchased": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "dmi_growshop_equipment_installed": "Equipment installed.",
+  "dmi_growshop_grow_shop_s01": "Grow shop (S01)",
+  "dmi_growshop_seed_shop": "Seed shop",
+  "dmi_growshop_catalogue": "Catalogue",
+  "dmi_growshop_inventory": "Inventory",
+  "dmi_growshop_loading_savegame": "Loading savegame.",
+  "dmi_growshop_counter_show_all_mvp_items": "Counter · Show all MVP items",
+  "dmi_growshop_demo_tent_filter_tents_structures": "Demo tent · Filter tents & structures",
+  "dmi_growshop_door_go_to_seed_shop": "Door · Go to Seed shop (S02)",
+  "dmi_growshop_all_mvp": "All MVP ({p0})",
+  "@dmi_growshop_all_mvp": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "dmi_growshop_inventory_is_empty": "Inventory is empty.",
+  "dmi_growshop_qty_remaining": "Qty: {p0} · Remaining: {p1}",
+  "@dmi_growshop_qty_remaining": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "dmi_growshop_qty": "Qty: {p0}",
+  "@dmi_growshop_qty": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "dmi_growshop_pots_installed_3": "Pots installed: {p0}/3",
+  "@dmi_growshop_pots_installed_3": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "dmi_growshop_install": "Install",
+  "dmi_growshop_complete_the_required_academy_unit": "Complete the required academy unit first.",
+  "dmi_growshop_insufficient_coins": "Insufficient coins.",
+  "dmi_growshop_maximum_installation_limit_3_pots": "Maximum installation limit (3 pots) reached.",
+  "dmi_growshop_action_unavailable": "Action unavailable.",
+  "seedshop_purchased_seed_pack": "Purchased seed pack: {p0}",
+  "@seedshop_purchased_seed_pack": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "seedshop_seed_shop_s02": "Seed shop (S02)",
+  "seedshop_viewing_window_switch_to_counter": "Viewing window · Switch to counter close-up",
+  "seedshop_back_to_cleanroom_view": "Back to cleanroom view",
+  "seedshop_seeds_offers": "Seeds ({p0} offers)",
+  "@seedshop_seeds_offers": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "seedshop_clones_available_from_phase_f1": "Clones ({p0} · available from Phase F1)",
+  "@seedshop_clones_available_from_phase_f1": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "seedshop_disabled_in_mvp_phase_f1": "Disabled in MVP (Phase F1 & legal review pending)",
+  "seedshop_regular_seeds_available_in_a": "Regular seeds available in a later phase",
+  "seedshop_in_inventory_seeds": "In inventory: {p0} seeds",
+  "@seedshop_in_inventory_seeds": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "seedshop_seeds_per_pack": "{p0} seeds per pack",
+  "@seedshop_seeds_per_pack": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "seedshop_clones_are_disabled_in_the": "Clones are disabled in the MVP.",
+  "seedshop_this_seed_type_is_not": "This seed type is not playable in the MVP yet.",
+  "seedshop_complete_the_required_academy_unit": "Complete the required academy unit first.",
+  "seedshop_purchase_unavailable": "Purchase unavailable.",
+  "academy_ui_academy_mvp_core": "Academy · MVP core",
+  "academy_ui_font_size": "Font size",
+  "academy_ui_light_dark_reader": "Light/dark reader",
+  "academy_ui_grow_mode_unlocked": "Grow mode unlocked",
+  "academy_ui_complete_tier_1_in_t1": "Complete Tier 1 in T1, T8, and T9",
+  "academy_ui_completed_units": "Completed units: {p0}",
+  "@academy_ui_completed_units": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "academy_ui_stages": "{p0} stages · {p1}",
+  "@academy_ui_stages": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "academy_ui_content_for_is_pending_verified": "Content for {p0} ({p1}) is pending verified import and approval.",
+  "@academy_ui_content_for_is_pending_verified": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "academy_ui_essentials": "Essentials",
+  "academy_ui_deep_dive": "Deep dive",
+  "academy_ui_understood": "Understood",
+  "academy_ui_start_exam": "Start exam",
+  "academy_ui_exam_passed": "Exam passed!",
+  "academy_ui_not_passed_yet": "Not passed yet",
+  "academy_ui_correct": "{p0}/{p1} correct ({p2}%).",
+  "@academy_ui_correct": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      },
+      "p2": {
+        "type": "Object"
+      }
+    }
+  },
+  "academy_ui_next_question": "Next question",
+  "academy_ui_submit": "Submit",
+  "legacy_shop_grow_shop": "Grow shop",
+  "legacy_shop_catalogue": "Catalogue",
+  "legacy_shop_loading_game_state": "Loading game state.",
+  "legacy_shop_the_shop_catalogue_could_not": "The shop catalogue could not be loaded.",
+  "legacy_shop_equipment_and_supplies_for_your": "Equipment and supplies for your grow.",
+  "legacy_shop_category_locked": "Category locked",
+  "legacy_shop_complete_course_part": "Complete course part {p0}",
+  "@legacy_shop_complete_course_part": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "legacy_shop_complete_the_matching_indoor_basics": "Complete the matching Indoor Basics course part to unlock these items.",
+  "legacy_shop_your_inventory_is_empty_purchase": "Your inventory is empty. Purchase items from the catalogue.",
+  "legacy_shop_installed_equipment": "Installed equipment",
+  "legacy_shop_placed_in_the_grow_room": "Placed in the grow room",
+  "legacy_shop_no_additional_items_in_inventory": "No additional items in inventory.",
+  "legacy_shop_items_in_inventory": "Items in inventory",
+  "legacy_shop_unknown_catalogue_item": "Unknown catalogue item",
+  "legacy_shop_quantity": "Quantity: {p0}",
+  "@legacy_shop_quantity": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "legacy_shop_remaining": "Remaining: {p0}",
+  "@legacy_shop_remaining": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "legacy_shop_installed": "Installed",
+  "legacy_shop_place": "Place",
+  "legacy_shop_confirm_purchase": "Confirm purchase",
+  "legacy_shop_buy_for_coins": "Buy {p0} for {p1} coins?",
+  "@legacy_shop_buy_for_coins": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "legacy_shop_purchase": "Purchase",
+  "legacy_shop_was_added_to_your_inventory": "{p0} was added to your inventory.",
+  "@legacy_shop_was_added_to_your_inventory": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "legacy_shop_was_placed": "{p0} was placed.",
+  "@legacy_shop_was_placed": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "legacy_shop_item_not_found": "Item not found.",
+  "legacy_shop_complete_the_course_part_first": "Complete the course part first.",
+  "legacy_shop_you_do_not_have_enough": "You do not have enough coins.",
+  "legacy_shop_this_item_is_not_in": "This item is not in your inventory.",
+  "legacy_shop_this_item_is_already_placed": "This item is already placed.",
+  "legacy_shop_this_item_cannot_be_placed": "This item cannot be placed.",
+  "legacy_shop_the_matching_slot_is_already": "The matching slot is already occupied.",
+  "legacy_shop_owned": "Owned: {p0}",
+  "@legacy_shop_owned": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "legacy_shop_no_further_details": "No further details",
+  "legacy_shop_too_expensive": "Too expensive",
+  "legacy_shop_buy": "Buy",
+  "legacy_shop_lighting": "Lighting",
+  "legacy_shop_tent_climate": "Tent & climate",
+  "legacy_shop_watering": "Watering",
+  "legacy_shop_harvest_post_harvest": "Harvest & post-harvest",
+  "legacy_shop_plant_slots": "Plant slots",
+  "legacy_shop_size": "Size",
+  "legacy_shop_tier": "Tier",
+  "legacy_shop_dimmable": "Dimmable",
+  "legacy_shop_controller_ready": "Controller-ready",
+  "legacy_shop_compatible_fan_tier": "Compatible fan tier",
+  "legacy_shop_speed_steps": "Speed steps",
+  "legacy_shop_temperature_sensing": "Temperature sensing",
+  "legacy_shop_humidity_sensing": "Humidity sensing",
+  "legacy_shop_schedule_slots": "Schedule slots",
+  "legacy_shop_lock_type": "Lock type",
+  "legacy_shop_capacity_l": "Capacity (l)",
+  "legacy_shop_volume_l": "Volume (l)",
+  "legacy_shop_substrate_type": "Substrate type",
+  "legacy_shop_growth_blend": "Growth blend",
+  "legacy_shop_bloom_blend": "Bloom blend",
+  "legacy_shop_layers": "Layers",
+  "legacy_shop_capacity": "Capacity",
+  "legacy_shop_precision_g": "Precision (g)",
+  "legacy_shop_lockable": "Lockable",
+  "legacy_shop_seeds_per_pack": "Seeds per pack",
+  "legacy_shop_price_tier": "Price tier",
+  "grow_room_locked_during_your_work_shift": "Locked during your work shift",
+  "grow_room_work_schedule_is_currently_unavailable": "Work schedule is currently unavailable",
+  "grow_room_care_actions_become_available_again": "Care actions become available again when your shift ends.",
+  "grow_room_your_selected_job_has_no": "Your selected job has no configured shift schedule yet. Actions remain locked for safety.",
+  "grow_room_tent_climate": "Tent climate",
+  "grow_room_temperature": "Temperature",
+  "grow_room_humidity": "Humidity",
+  "grow_room_air_exchange": "Air exchange",
+  "grow_room_plants_grow_slots": "Plants & grow slots",
+  "grow_room_up_to_three_slots_in": "Up to three slots in the tent",
+  "grow_room_water_amount": "Water amount",
+  "grow_room_install_a_grow_tent_from": "Install a grow tent from the shop first.",
+  "grow_room_grow_slot_empty": "Grow slot {p0} · Empty",
+  "@grow_room_grow_slot_empty": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "grow_room_plant": "Plant",
+  "grow_room_plant_seed_in_slot": "Plant seed in slot {p0}",
+  "@grow_room_plant_seed_in_slot": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "grow_room_no_playable_seeds_in_inventory": "No playable seeds in inventory. Buy seeds in the Seed shop (S02) first.",
+  "grow_room_light": "Light",
+  "grow_room_pre_fed": "Pre-fed",
+  "grow_room_seeds_available": "{p0} seeds available",
+  "@grow_room_seeds_available": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "grow_room_plant_2": "Plant",
+  "grow_room_plant_3": "Plant {p0}",
+  "@grow_room_plant_3": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "grow_room_health": "Health",
+  "grow_room_moisture": "Moisture",
+  "grow_room_stress": "Stress",
+  "grow_room_root_health": "Root health",
+  "grow_room_diagnosis": "Diagnosis",
+  "grow_room_no_notable_symptoms_detected": "No notable symptoms detected.",
+  "grow_room_water_ml": "Water {p0} ml",
+  "@grow_room_water_ml": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "grow_room_feed_10": "Feed (+10)",
+  "grow_room_remove_dead_plant": "Remove dead plant",
+  "grow_room_equipment_controls": "Equipment & controls",
+  "grow_room_light_schedule": "Light schedule",
+  "grow_room_on": "On",
+  "grow_room_off": "Off",
+  "grow_room_save_schedule": "Save schedule",
+  "grow_room_lamp_distance": "Lamp distance",
+  "grow_room_apply_distance": "Apply distance",
+  "grow_room_exhaust_fan": "Exhaust fan",
+  "grow_room_circulation_fan": "Circulation fan",
+  "grow_room_apply_speed": "Apply speed",
+  "grow_room_no_controllable_equipment_installed_plac": "No controllable equipment installed. Place a timer, LED lamp and fans from inventory.",
+  "grow_room_history_appears_as_the_simulation": "History appears as the simulation advances.",
+  "grow_room_moisture_2": "Moisture",
+  "grow_room_humidity_2": "Humidity",
+  "grow_room_recent_actions": "Recent actions",
+  "grow_room_this_action_was_already_applied": "This action was already applied.",
+  "grow_room_action_saved": "Action saved.",
+  "grow_room_unavailable_during_your_work_shift": "Unavailable during your work shift.",
+  "grow_room_the_shift_schedule_is_unavailable": "The shift schedule is unavailable; the action was blocked.",
+  "grow_room_complete_the_related_course_part": "Complete the related course part first.",
+  "grow_room_the_required_equipment_is_not": "The required equipment is not installed.",
+  "grow_room_the_supplied_value_is_invalid": "The supplied value is invalid.",
+  "grow_room_plant_not_found": "Plant not found.",
+  "grow_room_the_plant_is_not_ready": "The plant is not ready to harvest.",
+  "grow_room_the_plant_is_not_dead": "The plant is not dead.",
+  "grow_room_three_living_plants_already_exist": "Three living plants already exist.",
+  "grow_room_this_grow_slot_is_unavailable": "This grow slot is unavailable.",
+  "grow_room_this_strain_is_not_approved": "This strain is not approved.",
+  "grow_room_the_required_item_is_not": "The required item is not in inventory.",
+  "grow_room_the_action_could_not_be": "The action could not be identified.",
+  "grow_room_seed": "Seed",
+  "grow_room_germination": "Germination",
+  "grow_room_seedling": "Seedling",
+  "grow_room_vegetative": "Vegetative",
+  "grow_room_pre_flowering": "Pre-flowering",
+  "grow_room_flowering": "Flowering",
+  "grow_room_ripe": "Ripe",
+  "grow_room_day": "Day {p0}",
+  "@grow_room_day": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "grow_room_hr": "{p0} hr",
+  "@grow_room_hr": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "grow_room_drooping_leaves": "Drooping leaves",
+  "grow_room_crispy_leaf_tips": "Crispy leaf tips",
+  "grow_room_yellow_lower_leaves": "Yellow lower leaves",
+  "grow_room_upward_leaf_curl": "Upward leaf curl",
+  "grow_room_white_fuzzy_growth": "White fuzzy growth",
+  "grow_room_watering": "Watering",
+  "grow_room_feeding": "Feeding",
+  "grow_room_light_schedule_changed": "Light schedule changed",
+  "grow_room_lamp_distance_changed": "Lamp distance changed",
+  "grow_room_fan_adjusted": "Fan adjusted",
+  "seedshop_unlock_via": "Unlock via: {p0}",
+  "@seedshop_unlock_via": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "dmi_growshop_locked_unlock": "Locked · Unlock: {p0}",
+  "@dmi_growshop_locked_unlock": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
   }
 }
