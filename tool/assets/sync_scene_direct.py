@@ -421,7 +421,7 @@ def main() -> int:
             json.dumps(failure_report, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
         )
-        print(f"::error::Direct scene sync failed: {type(exc).__name__}: {exc}")
+        print(f"Direct scene sync failed: {type(exc).__name__}: {exc}")
         if error.get("remediation"):
             print(f"::notice::{error['remediation']}")
         print(f"Direct scene sync diagnostic report: {output}")
