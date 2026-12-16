@@ -55,7 +55,8 @@ class DriveImportTests(unittest.TestCase):
                      '<a href="/drive/folders/other-folder-id-123456789012345">S03_wohnzimmer</a>',
                 raise_for_status=Mock(),
             )
-            session = SimpleNamespace(get=Mock(return_value=response))
+            selected_folder_listing = SimpleNamespace(text="", raise_for_status=Mock())
+            session = SimpleNamespace(get=Mock(side_effect=[response, selected_folder_listing]))
             selected_manifest = SimpleNamespace(
                 path="S06_stadtstrasse_02_manifest.json",
                 local_path=str(root / scene_id / "S06_stadtstrasse_02_manifest.json"),
@@ -81,8 +82,14 @@ class DriveImportTests(unittest.TestCase):
                 count = _gdown("public-folder-id", root, scene_id)
 
             self.assertEqual(count, 2)
-            self.assertEqual(session.get.call_args.args[0], "https://drive.google.com/embeddedfolderview")
-            self.assertEqual(session.get.call_args.kwargs["params"], {"id": "public-folder-id"})
+            self.assertEqual(session.get.call_count, 2)
+            self.assertEqual(session.get.call_args_list[0].args[0], "https://drive.google.com/embeddedfolderview")
+            self.assertEqual(session.get.call_args_list[0].kwargs["params"], {"id": "public-folder-id"})
+            self.assertEqual(session.get.call_args_list[1].args[0], "https://drive.google.com/embeddedfolderview")
+            self.assertEqual(
+                session.get.call_args_list[1].kwargs["params"],
+                {"id": "selected-folder-id-123456789012345"},
+            )
             self.assertEqual(folder_downloader.call_args.kwargs["id"], "selected-folder-id-123456789012345")
             self.assertEqual(folder_downloader.call_args.kwargs["output"], str(root / scene_id))
             self.assertNotIn("skip_download", folder_downloader.call_args.kwargs)
