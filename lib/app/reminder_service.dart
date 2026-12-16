@@ -34,7 +34,7 @@ Duration reminderIntervalFor(int? hours) => hours == null || hours < 1
 /// Opt-in reminder logic: permission is requested only when enabling.
 class ReminderController {
   /// Creates the controller.
-  const ReminderController(this._scheduler);
+  ReminderController(this._scheduler);
 
   final ReminderScheduler _scheduler;
   bool _smartAlertsEnabled = false;
