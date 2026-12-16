@@ -778,3 +778,39 @@ class StrictSceneIdContractTests(unittest.TestCase):
 
 
 
+
+
+class SceneScopedTransferCliTests(unittest.TestCase):
+    def test_scene_run_fails_with_all_unmapped_sources_and_manifest_count(self):
+        import contextlib
+        import io
+        import sync_drive_transfer
+
+        unmapped = [
+            "S04_schlafzimmer_growzelt/1797208881278.jpg",
+            "S04_schlafzimmer_growzelt/1797208883207.jpg",
+        ]
+        result = {
+            "downloaded": 4,
+            "errors": [],
+            "scene_report": {
+                "scene_id": "S04_schlafzimmer_growzelt",
+                "manifest_asset_count": 30,
+                "transfers": [],
+                "out_of_scene_sources": [],
+                "unmapped_sources": unmapped,
+            },
+        }
+        output = io.StringIO()
+        with patch.object(sync_drive_transfer, "sync_transfer", return_value=result), \\
+                patch("sys.argv", [
+                    "sync_drive_transfer.py", "--scene-id", "S04_schlafzimmer_growzelt",
+                ]), contextlib.redirect_stdout(output):
+            status = sync_drive_transfer.main()
+
+        self.assertEqual(status, 1)
+        self.assertIn("30 manifest asset entries", output.getvalue())
+        self.assertIn("0 mapped image files", output.getvalue())
+        self.assertIn("2 unmapped Drive image files", output.getvalue())
+        for source in unmapped:
+            self.assertIn(source, output.getvalue())
