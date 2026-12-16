@@ -359,7 +359,13 @@ class _PlantSlotCard extends StatelessWidget {
                 ),
                 const Spacer(),
                 if (occupied)
-                  const Icon(Icons.circle, size: 9, color: Colors.green),
+                  ExcludeSemantics(
+                    child: Icon(
+                      Icons.check_circle_outline,
+                      size: 16,
+                      color: colors.primary,
+                    ),
+                  ),
               ],
             ),
             const SizedBox(height: 16),

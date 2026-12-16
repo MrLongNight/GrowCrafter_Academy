@@ -39,6 +39,7 @@ class JournalScreen extends ConsumerWidget {
       appBar: AppBar(
         leading: IconButton(
           key: const Key('journal-back'),
+          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
           onPressed: onBack,
           icon: const Icon(Icons.arrow_back),
         ),

@@ -36,7 +36,11 @@ class DeathReportDialog extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  const Icon(Icons.eco_outlined, color: Colors.red, size: 30),
+                  Icon(
+                    Icons.eco_outlined,
+                    color: Theme.of(context).colorScheme.error,
+                    size: 30,
+                  ),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(
@@ -64,15 +68,51 @@ class DeathReportDialog extends StatelessWidget {
                         style: Theme.of(context).textTheme.titleSmall,
                       ),
                       const SizedBox(height: 8),
-                      if (report.timeline.length >= 2)
-                        SizedBox(
-                          height: 150,
-                          width: double.infinity,
-                          child: CustomPaint(
-                            painter: _DeathTimelinePainter(report.timeline),
+                      if (report.timeline.length >= 2) ...[
+                        ExcludeSemantics(
+                          child: SizedBox(
+                            height: 112,
+                            width: double.infinity,
+                            child: CustomPaint(
+                              painter: _DeathTimelinePainter(report.timeline),
+                            ),
                           ),
-                        )
-                      else
+                        ),
+                        const SizedBox(height: 4),
+                        Wrap(
+                          spacing: 10,
+                          runSpacing: 2,
+                          children: [
+                            _legendItem(
+                              context,
+                              Icons.water_drop_outlined,
+                              const Color(0xFF2E7D32),
+                              AppLocalizations.of(context)!
+                                  .grow_room_moisture_2,
+                            ),
+                            _legendItem(
+                              context,
+                              Icons.cloud_outlined,
+                              const Color(0xFF1565C0),
+                              AppLocalizations.of(context)!
+                                  .grow_room_humidity_2,
+                            ),
+                            _legendItem(
+                              context,
+                              Icons.warning_amber_rounded,
+                              const Color(0xFFC65102),
+                              AppLocalizations.of(context)!.grow_room_stress,
+                            ),
+                            _legendItem(
+                              context,
+                              Icons.thermostat,
+                              const Color(0xFF8A5A00),
+                              AppLocalizations.of(context)!
+                                  .grow_room_temperature,
+                            ),
+                          ],
+                        ),
+                      ] else
                         Text(
                           AppLocalizations.of(context)!
                               .death_report_there_are_not_enough_saved,
@@ -154,6 +194,20 @@ class DeathReportDialog extends StatelessWidget {
       ),
     );
   }
+
+  Widget _legendItem(
+    BuildContext context,
+    IconData icon,
+    Color color,
+    String label,
+  ) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Icon(icon, size: 16, color: color),
+      const SizedBox(width: 4),
+      Text(label, style: Theme.of(context).textTheme.labelSmall),
+    ],
+  );
 
   String _causeLabel(BuildContext context, PlantDeathCause cause) =>
       switch (cause) {

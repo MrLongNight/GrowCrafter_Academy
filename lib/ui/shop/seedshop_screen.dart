@@ -103,6 +103,7 @@ class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
       appBar: AppBar(
         leading: IconButton(
           key: const Key('seedshop-back'),
+          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
           onPressed: widget.onBack,
           icon: const Icon(Icons.arrow_back),
         ),

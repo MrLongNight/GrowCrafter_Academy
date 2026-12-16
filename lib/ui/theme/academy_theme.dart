@@ -18,10 +18,12 @@ abstract final class AcademyTheme {
           seedColor: darkGreen,
           brightness: Brightness.light,
         ).copyWith(
-          primary: darkGreen,
+          primary: const Color(0xFF336B30),
+          onPrimary: Colors.white,
           secondary: const Color(0xFF8A4B08),
           onSecondary: Colors.white,
-          tertiary: accentBlue,
+          tertiary: const Color(0xFF1F65AD),
+          onTertiary: Colors.white,
           surface: const Color(0xFFFFFCF7),
         );
     return ThemeData(

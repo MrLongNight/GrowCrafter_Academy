@@ -147,6 +147,7 @@ class _AcademyScreenState extends ConsumerState<AcademyScreen> {
       appBar: AppBar(
         leading: IconButton(
           key: const Key('academy-back'),
+          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
           onPressed: () {
             if (_selectedUnit != null) {
               setState(() {

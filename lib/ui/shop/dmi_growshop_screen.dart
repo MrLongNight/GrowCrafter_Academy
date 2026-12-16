@@ -144,6 +144,7 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
       appBar: AppBar(
         leading: IconButton(
           key: const Key('dmi-shop-back'),
+          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
           onPressed: widget.onBack,
           icon: const Icon(Icons.arrow_back),
         ),
@@ -229,98 +230,120 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
         : products.where((p) => p.category == _selectedCategory).toList();
 
     final hourOfDay = ref.read(clockProvider).nowUtc().toLocal().hour;
-    return Column(
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxHeight: 200),
-            child: Center(
-              child: GrowshopSceneStage(
-                registry: data.registry,
-                hourOfDay: hourOfDay,
-                animate: widget.animateScene,
-                catalogueLabel: AppLocalizations.of(context)!
-                    .dmi_growshop_counter_show_all_mvp_items,
-                tentsLabel: AppLocalizations.of(context)!
-                    .dmi_growshop_demo_tent_filter_tents_structures,
-                seedshopLabel: AppLocalizations.of(context)!
-                    .dmi_growshop_door_go_to_seed_shop,
-                onTapCatalogue: () => setState(() => _selectedCategory = null),
-                onTapTents: () =>
-                    setState(() => _selectedCategory = 'tents_structures'),
-                onTapSeedshop: widget.onOpenSeedshop,
-              ),
+    Widget buildStage(double maxHeight) => Padding(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxHeight: maxHeight),
+        child: Center(
+          child: GrowshopSceneStage(
+            registry: data.registry,
+            hourOfDay: hourOfDay,
+            animate: widget.animateScene,
+            catalogueLabel: AppLocalizations.of(context)!
+                .dmi_growshop_counter_show_all_mvp_items,
+            tentsLabel: AppLocalizations.of(context)!
+                .dmi_growshop_demo_tent_filter_tents_structures,
+            seedshopLabel: AppLocalizations.of(context)!
+                .dmi_growshop_door_go_to_seed_shop,
+            onTapCatalogue: () => setState(() => _selectedCategory = null),
+            onTapTents: () =>
+                setState(() => _selectedCategory = 'tents_structures'),
+            onTapSeedshop: widget.onOpenSeedshop,
+          ),
+        ),
+      ),
+    );
+
+    final chips = SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+      child: Row(
+        children: [
+          ChoiceChip(
+            label: Text(
+              AppLocalizations.of(context)!
+                  .dmi_growshop_all_mvp(products.length),
+            ),
+            selected: _selectedCategory == null,
+            onSelected: (_) => setState(() => _selectedCategory = null),
+          ),
+          for (final cat in categories) ...[
+            const SizedBox(width: 8),
+            ChoiceChip(
+              label: Text(cat),
+              selected: _selectedCategory == cat,
+              onSelected: (_) => setState(() => _selectedCategory = cat),
+            ),
+          ],
+        ],
+      ),
+    );
+
+    Widget buildProductCard(BuildContext context, int index) {
+      final product = filtered[index];
+      final isStarter = data.starterIds.contains(product.id);
+      final unlocked = AcademyProgressService.isProductUnlocked(
+        product,
+        game.academyProgress,
+      );
+      final canBuyFailure = data.service.canBuy(product.id, game);
+      return Card(
+        key: Key('dmi-growshop-item-${product.id}'),
+        margin: const EdgeInsets.only(bottom: 8),
+        child: ListTile(
+          title: Text(isStarter ? '${product.name} · Starter' : product.name),
+          subtitle: Text(
+            unlocked
+                ? 'Tier ${product.tier} · ${product.category ?? ''}'
+                : AppLocalizations.of(
+                    context,
+                  )!.dmi_growshop_locked_unlock(product.unlockAnyOf.join(', ')),
+          ),
+          trailing: FilledButton(
+            key: Key('dmi-growshop-buy-${product.id}'),
+            onPressed: canBuyFailure == null
+                ? () => _purchase(context, data.service, game, product)
+                : null,
+            child: Text(
+              AppLocalizations.of(context)!
+                  .academy_shell_coins(product.priceCoins),
             ),
           ),
         ),
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
-          child: Row(
-            children: [
-              ChoiceChip(
-                label: Text(
-                  AppLocalizations.of(context)!
-                      .dmi_growshop_all_mvp(products.length),
+      );
+    }
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        if (constraints.maxHeight < 410) {
+          return CustomScrollView(
+            slivers: [
+              SliverToBoxAdapter(child: buildStage(160)),
+              SliverToBoxAdapter(child: chips),
+              SliverPadding(
+                padding: const EdgeInsets.all(16),
+                sliver: SliverList.builder(
+                  itemCount: filtered.length,
+                  itemBuilder: buildProductCard,
                 ),
-                selected: _selectedCategory == null,
-                onSelected: (_) => setState(() => _selectedCategory = null),
               ),
-              for (final cat in categories) ...[
-                const SizedBox(width: 8),
-                ChoiceChip(
-                  label: Text(cat),
-                  selected: _selectedCategory == cat,
-                  onSelected: (_) => setState(() => _selectedCategory = cat),
-                ),
-              ],
             ],
-          ),
-        ),
-        Expanded(
-          child: ListView.builder(
-            padding: const EdgeInsets.all(16),
-            itemCount: filtered.length,
-            itemBuilder: (context, index) {
-              final product = filtered[index];
-              final isStarter = data.starterIds.contains(product.id);
-              final unlocked = AcademyProgressService.isProductUnlocked(
-                product,
-                game.academyProgress,
-              );
-              final canBuyFailure = data.service.canBuy(product.id, game);
-              return Card(
-                key: Key('dmi-growshop-item-${product.id}'),
-                margin: const EdgeInsets.only(bottom: 8),
-                child: ListTile(
-                  title: Text(
-                    isStarter ? '${product.name} · Starter' : product.name,
-                  ),
-                  subtitle: Text(
-                    unlocked
-                        ? 'Tier ${product.tier} · ${product.category ?? ''}'
-                        : AppLocalizations.of(context)!
-                              .dmi_growshop_locked_unlock(
-                                product.unlockAnyOf.join(', '),
-                              ),
-                  ),
-                  trailing: FilledButton(
-                    key: Key('dmi-growshop-buy-${product.id}'),
-                    onPressed: canBuyFailure == null
-                        ? () => _purchase(context, data.service, game, product)
-                        : null,
-                    child: Text(
-                      AppLocalizations.of(context)!
-                          .academy_shell_coins(product.priceCoins),
-                    ),
-                  ),
-                ),
-              );
-            },
-          ),
-        ),
-      ],
+          );
+        }
+        return Column(
+          children: [
+            buildStage(200),
+            chips,
+            Expanded(
+              child: ListView.builder(
+                padding: const EdgeInsets.all(16),
+                itemCount: filtered.length,
+                itemBuilder: buildProductCard,
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 

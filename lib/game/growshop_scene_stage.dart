@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/rendering.dart';
 import 'package:growcrafter_academy/game/asset_registry.dart';
@@ -251,12 +252,14 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
     );
   }
 
-  Widget _fullLayerImage(String assetPath, {Key? key}) => Image.asset(
-    assetPath,
-    key: key,
-    fit: BoxFit.cover,
-    gaplessPlayback: true,
-    errorBuilder: (_, _, _) => const SizedBox.shrink(),
+  Widget _fullLayerImage(String assetPath, {Key? key}) => ExcludeSemantics(
+    child: Image.asset(
+      assetPath,
+      key: key,
+      fit: BoxFit.cover,
+      gaplessPlayback: true,
+      errorBuilder: (_, _, _) => const SizedBox.shrink(),
+    ),
   );
 
   Widget _positionedSprite({
@@ -268,12 +271,14 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
     final box = SceneViewport.resolveNormalizedRect(stageRect, normalized);
     return Positioned.fromRect(
       rect: box,
-      child: Image.asset(
-        assetPath,
-        key: key,
-        fit: BoxFit.contain,
-        gaplessPlayback: true,
-        errorBuilder: (_, _, _) => const SizedBox.shrink(),
+      child: ExcludeSemantics(
+        child: Image.asset(
+          assetPath,
+          key: key,
+          fit: BoxFit.contain,
+          gaplessPlayback: true,
+          errorBuilder: (_, _, _) => const SizedBox.shrink(),
+        ),
       ),
     );
   }
@@ -286,11 +291,23 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
     required VoidCallback onTap,
   }) {
     final box = SceneViewport.resolveNormalizedRect(stageRect, normalized);
+    final width = math.max(box.width, 48.0);
+    final height = math.max(box.height, 48.0);
+    var left = box.center.dx - width / 2;
+    var top = box.center.dy - height / 2;
+    if (stageRect.width >= width) {
+      left = left.clamp(stageRect.left, stageRect.right - width).toDouble();
+    }
+    if (stageRect.height >= height) {
+      top = top.clamp(stageRect.top, stageRect.bottom - height).toDouble();
+    }
+    final hitBox = Rect.fromLTWH(left, top, width, height);
     return Positioned.fromRect(
-      rect: box,
+      rect: hitBox,
       child: Semantics(
         button: true,
         label: label,
+        excludeSemantics: true,
         child: Tooltip(
           message: label,
           child: Material(
