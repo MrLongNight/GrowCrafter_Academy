@@ -12,6 +12,7 @@ import 'package:growcrafter_academy/core/economy/product_catalog.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/game/asset_registry.dart';
 import 'package:growcrafter_academy/game/growshop_scene_stage.dart';
+import 'package:growcrafter_academy/game/walker_character.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -48,10 +49,13 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
   late final Future<_DmiShopData> _dataFuture = _loadData();
   late final TabController _tabs = TabController(length: 2, vsync: this);
   String? _selectedCategory;
+  final DraggableScrollableController _catalogSheetController =
+      DraggableScrollableController();
 
   @override
   void dispose() {
     _tabs.dispose();
+    _catalogSheetController.dispose();
     super.dispose();
   }
 
@@ -215,136 +219,148 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
     );
   }
 
-  Widget _buildCatalogTab(
-    BuildContext context,
-    _DmiShopData data,
-    GameState game,
-  ) {
+  void _expandCatalog() {
+    if (_catalogSheetController.isAttached) {
+      _catalogSheetController.animateTo(
+        0.82,
+        duration: const Duration(milliseconds: 260),
+        curve: Curves.easeOutCubic,
+      );
+    }
+  }
+
+  Widget _buildCatalogTab(BuildContext context, _DmiShopData data, GameState game) {
+    final l10n = AppLocalizations.of(context)!;
     final products = data.service.mvpProducts;
-    final categories = {
-      for (final p in products)
-        if (p.category != null) p.category!,
-    }.toList()..sort();
+    final categories = {for (final p in products) if (p.category != null) p.category!}.toList()..sort();
     final filtered = _selectedCategory == null
         ? products
         : products.where((p) => p.category == _selectedCategory).toList();
-
     final hourOfDay = ref.read(clockProvider).nowUtc().toLocal().hour;
-    Widget buildStage(double maxHeight) => Padding(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-      child: ConstrainedBox(
-        constraints: BoxConstraints(maxHeight: maxHeight),
-        child: Center(
-          child: GrowshopSceneStage(
-            registry: data.registry,
-            hourOfDay: hourOfDay,
-            animate: widget.animateScene,
-            catalogueLabel: AppLocalizations.of(context)!
-                .dmi_growshop_counter_show_all_mvp_items,
-            tentsLabel: AppLocalizations.of(context)!
-                .dmi_growshop_demo_tent_filter_tents_structures,
-            seedshopLabel: AppLocalizations.of(context)!
-                .dmi_growshop_door_go_to_seed_shop,
-            onTapCatalogue: () => setState(() => _selectedCategory = null),
-            onTapTents: () =>
-                setState(() => _selectedCategory = 'tents_structures'),
-            onTapSeedshop: widget.onOpenSeedshop,
-          ),
+    final catalogueLabel = l10n.dmi_growshop_counter_show_all_mvp_items;
+    final tentsLabel = l10n.dmi_growshop_demo_tent_filter_tents_structures;
+    final seedshopLabel = l10n.dmi_growshop_door_go_to_seed_shop;
+    final stage = GrowshopSceneStage(
+      registry: data.registry,
+      hourOfDay: hourOfDay,
+      animate: widget.animateScene,
+      catalogueLabel: catalogueLabel,
+      tentsLabel: tentsLabel,
+      seedshopLabel: seedshopLabel,
+    );
+    final hotspots = <WalkerHotspot>[
+      WalkerHotspot(
+        id: 'growshop-counter',
+        bounds: const Rect.fromLTWH(0.30, 0.36, 0.24, 0.46),
+        destination: const Offset(0.42, 0.88),
+        label: catalogueLabel,
+        onArrive: () { setState(() => _selectedCategory = null); _expandCatalog(); },
+      ),
+      WalkerHotspot(
+        id: 'growshop-demo-tent',
+        bounds: const Rect.fromLTWH(0.04, 0.26, 0.23, 0.60),
+        destination: const Offset(0.18, 0.88),
+        label: tentsLabel,
+        onArrive: () { setState(() => _selectedCategory = 'tents_structures'); _expandCatalog(); },
+      ),
+      if (widget.onOpenSeedshop != null)
+        WalkerHotspot(
+          id: 'growshop-seedshop-door',
+          bounds: const Rect.fromLTWH(0.76, 0.18, 0.20, 0.68),
+          destination: const Offset(0.84, 0.88),
+          label: seedshopLabel,
+          onArrive: widget.onOpenSeedshop!,
         ),
-      ),
-    );
-
-    final chips = SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
-      child: Row(
-        children: [
-          ChoiceChip(
-            label: Text(
-              AppLocalizations.of(context)!
-                  .dmi_growshop_all_mvp(products.length),
-            ),
-            selected: _selectedCategory == null,
-            onSelected: (_) => setState(() => _selectedCategory = null),
-          ),
-          for (final cat in categories) ...[
-            const SizedBox(width: 8),
-            ChoiceChip(
-              label: Text(cat),
-              selected: _selectedCategory == cat,
-              onSelected: (_) => setState(() => _selectedCategory = cat),
-            ),
-          ],
-        ],
-      ),
-    );
+    ];
 
     Widget buildProductCard(BuildContext context, int index) {
       final product = filtered[index];
       final isStarter = data.starterIds.contains(product.id);
-      final unlocked = AcademyProgressService.isProductUnlocked(
-        product,
-        game.academyProgress,
-      );
+      final unlocked = AcademyProgressService.isProductUnlocked(product, game.academyProgress);
       final canBuyFailure = data.service.canBuy(product.id, game);
       return Card(
         key: Key('dmi-growshop-item-${product.id}'),
         margin: const EdgeInsets.only(bottom: 8),
         child: ListTile(
           title: Text(isStarter ? '${product.name} · Starter' : product.name),
-          subtitle: Text(
-            unlocked
-                ? 'Tier ${product.tier} · ${product.category ?? ''}'
-                : AppLocalizations.of(
-                    context,
-                  )!.dmi_growshop_locked_unlock(product.unlockAnyOf.join(', ')),
-          ),
+          subtitle: Text(unlocked
+            ? 'Tier ${product.tier} · ${product.category ?? ''}'
+            : l10n.dmi_growshop_locked_unlock(product.unlockAnyOf.join(', '))),
           trailing: FilledButton(
             key: Key('dmi-growshop-buy-${product.id}'),
             onPressed: canBuyFailure == null
-                ? () => _purchase(context, data.service, game, product)
-                : null,
-            child: Text(
-              AppLocalizations.of(context)!
-                  .academy_shell_coins(product.priceCoins),
-            ),
+              ? () => _purchase(context, data.service, game, product)
+              : null,
+            child: Text(l10n.academy_shell_coins(product.priceCoins)),
           ),
         ),
       );
     }
 
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        if (constraints.maxHeight < 410) {
-          return CustomScrollView(
-            slivers: [
-              SliverToBoxAdapter(child: buildStage(160)),
-              SliverToBoxAdapter(child: chips),
-              SliverPadding(
-                padding: const EdgeInsets.all(16),
-                sliver: SliverList.builder(
+    final chips = SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
+      child: Row(children: [
+        ChoiceChip(
+          label: Text(l10n.dmi_growshop_all_mvp(products.length)),
+          selected: _selectedCategory == null,
+          onSelected: (_) => setState(() => _selectedCategory = null),
+        ),
+        for (final category in categories) ...[
+          const SizedBox(width: 8),
+          ChoiceChip(
+            label: Text(category),
+            selected: _selectedCategory == category,
+            onSelected: (_) => setState(() => _selectedCategory = category),
+          ),
+        ],
+      ]),
+    );
+
+    return Stack(fit: StackFit.expand, children: [
+      Center(
+        child: AspectRatio(
+          aspectRatio: 16 / 9,
+          child: WalkerCharacter(
+            key: const Key('dmi-growshop-walker'),
+            characterLabel: l10n.menu_subtitle,
+            child: stage,
+            hotspots: hotspots,
+          ),
+        ),
+      ),
+      DraggableScrollableSheet(
+        controller: _catalogSheetController,
+        initialChildSize: 0.38,
+        minChildSize: 0.22,
+        maxChildSize: 0.84,
+        builder: (context, scrollController) => Material(
+          elevation: 10,
+          color: Theme.of(context).colorScheme.surface,
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+          clipBehavior: Clip.antiAlias,
+          child: SafeArea(
+            top: false,
+            child: Column(children: [
+              const SizedBox(height: 8),
+              Container(width: 42, height: 4, decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.outlineVariant,
+                borderRadius: BorderRadius.circular(4),
+              )),
+              chips,
+              Expanded(
+                child: ListView.builder(
+                  controller: scrollController,
+                  padding: const EdgeInsets.fromLTRB(12, 0, 12, 20),
                   itemCount: filtered.length,
                   itemBuilder: buildProductCard,
                 ),
               ),
-            ],
-          );
-        }
-        return Column(
-          children: [
-            buildStage(200),
-            chips,
-            Expanded(
-              child: ListView.builder(
-                padding: const EdgeInsets.all(16),
-                itemCount: filtered.length,
-                itemBuilder: buildProductCard,
-              ),
-            ),
-          ],
-        );
-      },
-    );
+            ]),
+          ),
+        ),
+      ),
+    ]);
   }
 
   Widget _buildInventoryTab(

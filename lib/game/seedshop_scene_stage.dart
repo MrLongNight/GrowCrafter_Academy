@@ -20,6 +20,7 @@ class SeedshopSceneStage extends StatefulWidget {
     required this.counterViewLabel,
     required this.cleanroomViewLabel,
     this.onTapCounter,
+    this.enableCounterHotspot = true,
     this.animate = true,
     super.key,
   });
@@ -35,6 +36,10 @@ class SeedshopSceneStage extends StatefulWidget {
 
   /// Optional callback when the player taps the viewing window / counter.
   final VoidCallback? onTapCounter;
+
+  /// Whether this stage owns the counter hotspot. Disable when an outer
+  /// tap-to-walk controller handles scene interaction.
+  final bool enableCounterHotspot;
 
   /// Enables periodic sprite-frame playback (disabled when reduced motion).
   final bool animate;
@@ -236,7 +241,7 @@ class _SeedshopSceneStageState extends State<SeedshopSceneStage> {
                         key: const Key('s02-l4-airlock-spill'),
                       ),
                     ),
-                  if (counterCloseup != null)
+                  if (counterCloseup != null && widget.enableCounterHotspot)
                     _hotspot(
                       stageRect: stageRect,
                       normalized: const Rect.fromLTWH(0.34, 0.22, 0.32, 0.42),

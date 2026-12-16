@@ -1,29 +1,28 @@
 import 'dart:ui' as ui;
 
-/// Canonical MVP scene identifiers aligned with `SCENE_REGISTRY.md` (`W3.2`).
+/// Canonical identifiers for the six active MVP scenes.
 enum SceneId {
-  /// Growshop (`S01_growshop`) – equipment & consumables.
+  /// Growshop interior.
   s01Growshop('S01_growshop'),
-
-  /// Seedshop (`S02_seedshop`) – feminized & autoflower seeds (clones locked).
+  /// Seedshop and mother-plant room.
   s02Seedshop('S02_seedshop'),
-
-  /// Living room (`S03_wohnzimmer`) – academy / study hub.
+  /// Player living room and home hub.
   s03Wohnzimmer('S03_wohnzimmer'),
+  /// Bedroom and interactive grow tent.
+  s04SchlafzimmerGrowzelt('S04_schlafzimmer_growzelt'),
+  /// Warehouse shift.
+  s09JobLager('S09_job_lager'),
+  /// Legal excess-disposal station.
+  s10Entsorgung('S10_entsorgung');
 
-  /// Bedroom grow tent (`S05_schlafzimmer_growzelt`) – primary grow room.
-  s05SchlafzimmerGrowzelt('S05_schlafzimmer_growzelt'),
+  /// Creates a scene identifier from its canonical asset-folder name.
+  const SceneId(this.folderName);
 
-  /// Legal disposal (`S11_entsorgung`) – KCanG surplus disposal.
-  s11Entsorgung('S11_entsorgung');
-
-  SceneId(this.folderName);
-
-  /// Folder and manifest identifier (for example `S01_growshop`).
+  /// Exact folder and runtime-manifest identifier.
   final String folderName;
 }
 
-/// Canonical 5-layer z-order shared across all 1920×1080 scenes.
+/// Canonical z-order shared by all 1920×1080 scenes.
 const List<String> canonicalSceneLayers = <String>[
   'l0_behind',
   'l1_base',
@@ -32,7 +31,7 @@ const List<String> canonicalSceneLayers = <String>[
   'l4_fx_light',
 ];
 
-/// Reference 1920×1080 (16:9) viewport transform and safe-area helper (`M9.1`).
+/// Reference 1920×1080 (16:9) viewport transform and safe-area helper.
 final class SceneViewport {
   /// Canonical design width in pixels.
   static const double referenceWidth = 1920;
@@ -43,7 +42,7 @@ final class SceneViewport {
   /// Canonical 16:9 aspect ratio.
   static const double aspectRatio = referenceWidth / referenceHeight;
 
-  /// Computes a centered 16:9 rect inside [availableSize] without stretching.
+  /// Fits a centered 16:9 rect inside [availableSize] without stretching.
   static ui.Rect fitReferenceRect(ui.Size availableSize) {
     if (availableSize.width <= 0 || availableSize.height <= 0) {
       return ui.Rect.zero;
@@ -69,33 +68,32 @@ final class SceneViewport {
     );
   }
 
-  /// Converts a normalized `[0..1]` hotspot rect into pixel coordinates inside
-  /// [stageRect].
-  static ui.Rect resolveNormalizedRect(ui.Rect stageRect, ui.Rect normalized) =>
-      ui.Rect.fromLTWH(
-        stageRect.left + normalized.left * stageRect.width,
-        stageRect.top + normalized.top * stageRect.height,
-        normalized.width * stageRect.width,
-        normalized.height * stageRect.height,
-      );
+  /// Resolves a normalized [0..1] rect into pixel coordinates in [stageRect].
+  static ui.Rect resolveNormalizedRect(
+    ui.Rect stageRect,
+    ui.Rect normalized,
+  ) => ui.Rect.fromLTWH(
+    stageRect.left + normalized.left * stageRect.width,
+    stageRect.top + normalized.top * stageRect.height,
+    normalized.width * stageRect.width,
+    normalized.height * stageRect.height,
+  );
 }
 
-/// Daylight period used to pick `l0_behind` sky/street plates and `l4_fx_light`.
+/// Daylight period used to select sky plates and lighting overlays.
 enum SceneDayPeriod {
-  /// 06:00–17:59 local time.
+  /// Daylight, 06:00–17:59.
   day,
-
-  /// 18:00–20:59 local time.
+  /// Evening, 18:00–20:59.
   evening,
-
-  /// 21:00–05:59 local time.
+  /// Night, 21:00–05:59.
   night,
 }
 
-/// Manages active scene transitions and time-of-day visual state (`M9.1`).
+/// Tracks the active world scene and resolves its time-of-day appearance.
 final class SceneManager {
-  /// Creates a scene manager starting on [initialScene].
-  SceneManager({SceneId initialScene = SceneId.s05SchlafzimmerGrowzelt})
+  /// Creates a scene manager starting in the living-room hub.
+  SceneManager({SceneId initialScene = SceneId.s03Wohnzimmer})
     : _activeScene = initialScene;
 
   SceneId _activeScene;
@@ -103,14 +101,14 @@ final class SceneManager {
   /// Currently active scene.
   SceneId get activeScene => _activeScene;
 
-  /// Switches to [target] and returns `true` if the active scene changed.
+  /// Switches to [target] and returns true when the scene changes.
   bool transitionTo(SceneId target) {
     if (_activeScene == target) return false;
     _activeScene = target;
     return true;
   }
 
-  /// Resolves the daylight period for an hour in `[0..23]`.
+  /// Resolves the daylight period for an hour in the range [0..23].
   static SceneDayPeriod dayPeriodForHour(int hour) {
     final normalized = hour % 24;
     if (normalized >= 6 && normalized < 18) return SceneDayPeriod.day;

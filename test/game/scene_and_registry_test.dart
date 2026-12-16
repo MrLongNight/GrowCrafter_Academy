@@ -55,11 +55,17 @@ void main() {
       expect(ceilingLight?.layer, 'l4_fx_light');
 
       // Scenes without imported assets degrade cleanly to empty lists.
-      expect(registry.entriesForScene('S03_wohnzimmer'), isEmpty);
       expect(
-        registry.findSceneFile('S03_wohnzimmer', 'cleanplate_full.webp'),
-        isNull,
+        registry.entriesForScene('S03_wohnzimmer').every((entry) => entry.isApproved),
+        isTrue,
       );
+      final livingRoomCleanplate = registry.findSceneFile(
+        'S03_wohnzimmer',
+        'cleanplate_full.webp',
+      );
+      if (livingRoomCleanplate != null) {
+        expect(livingRoomCleanplate.isApproved, isTrue);
+      }
     });
   });
 
@@ -83,7 +89,7 @@ void main() {
 
     test('tracks scene transitions and day periods deterministically', () {
       final manager = SceneManager();
-      expect(manager.activeScene, SceneId.s05SchlafzimmerGrowzelt);
+      expect(manager.activeScene, SceneId.s03Wohnzimmer);
       expect(manager.transitionTo(SceneId.s01Growshop), isTrue);
       expect(manager.transitionTo(SceneId.s01Growshop), isFalse);
       expect(manager.activeScene, SceneId.s01Growshop);

@@ -12,6 +12,7 @@ import 'package:growcrafter_academy/core/economy/seedshop_strain_mapping.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/game/asset_registry.dart';
 import 'package:growcrafter_academy/game/seedshop_scene_stage.dart';
+import 'package:growcrafter_academy/game/walker_character.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -42,6 +43,21 @@ class SeedshopScreen extends ConsumerStatefulWidget {
 }
 
 class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
+  final DraggableScrollableController _offersSheetController =
+      DraggableScrollableController();
+
+  @override
+  void dispose() {
+    _offersSheetController.dispose();
+    super.dispose();
+  }
+
+  void _expandOffers() {
+    if (_offersSheetController.isAttached) {
+      _offersSheetController.animateTo(0.82,
+        duration: const Duration(milliseconds: 260), curve: Curves.easeOutCubic);
+    }
+  }
   late final Future<({SeedshopService service, AssetRegistry registry})>
   _dataFuture = _loadData();
 
@@ -148,55 +164,71 @@ class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
                     .where((p) => p.unitType == 'clone')
                     .toList();
                 final inventory = parseInventory(game.inventory);
-                return ListView(
-                  padding: const EdgeInsets.all(16),
-                  children: [
-                    ConstrainedBox(
-                      constraints: const BoxConstraints(maxHeight: 200),
-                      child: Center(
-                        child: SeedshopSceneStage(
-                          registry: registry,
-                          animate: widget.animateScene,
-                          counterViewLabel: AppLocalizations.of(context)!
-                              .seedshop_viewing_window_switch_to_counter,
-                          cleanroomViewLabel: AppLocalizations.of(context)!
-                              .seedshop_back_to_cleanroom_view,
+                return Stack(fit: StackFit.expand, children: [
+                  Center(child: AspectRatio(
+                    aspectRatio: 16 / 9,
+                    child: WalkerCharacter(
+                      key: const Key('seedshop-walker'),
+                      characterLabel: l10n.seedshop_seed_shop_s02,
+                      child: SeedshopSceneStage(
+                        registry: registry,
+                        animate: widget.animateScene,
+                        enableCounterHotspot: false,
+                        counterViewLabel: l10n.seedshop_viewing_window_switch_to_counter,
+                        cleanroomViewLabel: l10n.seedshop_back_to_cleanroom_view,
+                      ),
+                      hotspots: [
+                        WalkerHotspot(
+                          id: 'seedshop-counter',
+                          bounds: const Rect.fromLTWH(0.34, 0.22, 0.32, 0.42),
+                          destination: const Offset(0.50, 0.88),
+                          label: l10n.seedshop_viewing_window_switch_to_counter,
+                          onArrive: _expandOffers,
                         ),
-                      ),
+                      ],
                     ),
-                    const SizedBox(height: 12),
-                    Text(
-                      AppLocalizations.of(context)!
-                          .seedshop_seeds_offers(seeds.length),
-                      style: Theme.of(context).textTheme.titleMedium,
+                  )),
+                  DraggableScrollableSheet(
+                    controller: _offersSheetController,
+                    initialChildSize: 0.40,
+                    minChildSize: 0.22,
+                    maxChildSize: 0.84,
+                    builder: (context, scrollController) => Material(
+                      elevation: 10,
+                      color: Theme.of(context).colorScheme.surface,
+                      borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+                      clipBehavior: Clip.antiAlias,
+                      child: SafeArea(top: false, child: Column(children: [
+                        const SizedBox(height: 8),
+                        Container(width: 42, height: 4, decoration: BoxDecoration(
+                          color: Theme.of(context).colorScheme.outlineVariant,
+                          borderRadius: BorderRadius.circular(4),
+                        )),
+                        Expanded(child: ListView.builder(
+                          controller: scrollController,
+                          padding: const EdgeInsets.fromLTRB(12, 12, 12, 20),
+                          itemCount: seeds.length + clones.length + 2,
+                          itemBuilder: (context, index) {
+                            if (index == 0) {
+                              return Padding(padding: const EdgeInsets.symmetric(vertical: 8),
+                                child: Text(l10n.seedshop_seeds_offers(seeds.length),
+                                  style: Theme.of(context).textTheme.titleMedium));
+                            }
+                            if (index <= seeds.length) {
+                              return _buildOfferCard(context, service, game, seeds[index - 1], inventory);
+                            }
+                            if (index == seeds.length + 1) {
+                              return Padding(padding: const EdgeInsets.symmetric(vertical: 8),
+                                child: Text(l10n.seedshop_clones_available_from_phase_f1(clones.length),
+                                  style: Theme.of(context).textTheme.titleMedium));
+                            }
+                            return _buildOfferCard(context, service, game, clones[index - seeds.length - 2], inventory);
+                          },
+                        )),
+                      ])),
                     ),
-                    const SizedBox(height: 8),
-                    for (final product in seeds)
-                      _buildOfferCard(
-                        context,
-                        service,
-                        game,
-                        product,
-                        inventory,
-                      ),
-                    const SizedBox(height: 16),
-                    Text(
-                      AppLocalizations.of(
-                        context,
-                      )!.seedshop_clones_available_from_phase_f1(clones.length),
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ),
-                    const SizedBox(height: 8),
-                    for (final product in clones)
-                      _buildOfferCard(
-                        context,
-                        service,
-                        game,
-                        product,
-                        inventory,
-                      ),
-                  ],
-                );
+                  ),
+                ]);
               },
             ),
     );

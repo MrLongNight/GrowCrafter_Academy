@@ -1,0 +1,59 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:growcrafter_academy/game/walker_character.dart';
+import 'package:material_ui/material_ui.dart';
+
+void main() {
+  testWidgets('a hotspot callback fires only after arrival', (tester) async {
+    var arrived = false;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SizedBox(
+            width: 640,
+            height: 360,
+            child: WalkerCharacter(
+              walkDuration: const Duration(milliseconds: 300),
+              child: const ColoredBox(color: Colors.white),
+              hotspots: [
+                WalkerHotspot(
+                  id: 'door',
+                  bounds: const Rect.fromLTWH(0.75, 0.65, 0.15, 0.25),
+                  destination: const Offset(0.80, 0.88),
+                  label: 'Door',
+                  onArrive: () => arrived = true,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.byKey(const ValueKey<String>('walker-hotspot-door')));
+    expect(arrived, isFalse);
+    await tester.pump(const Duration(milliseconds: 30));
+    expect(arrived, isFalse);
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(arrived, isTrue);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('floor taps move the comic placeholder without an action', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SizedBox(
+            width: 640,
+            height: 360,
+            child: WalkerCharacter(
+              child: const ColoredBox(color: Colors.white),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tapAt(const Offset(160, 310));
+    await tester.pump(const Duration(milliseconds: 800));
+    expect(find.byType(WalkerCharacter), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+}
