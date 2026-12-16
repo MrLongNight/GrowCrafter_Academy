@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
+import 'package:growcrafter_academy/ui/branding/academy_brand_logo.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Main entry point. Only implemented destinations are actionable.
@@ -70,28 +71,7 @@ class MainMenuScreen extends ConsumerWidget {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Container(
-                    width: 88,
-                    height: 88,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      border: Border.all(color: colors.primary, width: 2),
-                      color: const Color(0xFF1D302A),
-                    ),
-                    child: Icon(
-                      Icons.eco_rounded,
-                      size: 48,
-                      color: colors.primary,
-                    ),
-                  ),
-                  const SizedBox(height: 28),
-                  Text(
-                    l10n.app_shell_title,
-                    style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
+                  const AcademyBrandLogo(size: 272),
                   const SizedBox(height: 12),
                   Text(
                     l10n.menu_subtitle,
