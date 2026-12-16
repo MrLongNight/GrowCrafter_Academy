@@ -89,10 +89,12 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
         }
       }
     }
+    var activeConfig = game.smartMonitor;
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      builder: (sheetContext) => SafeArea(
+      builder: (sheetContext) => StatefulBuilder(
+        builder: (sheetContext, setSheetState) => SafeArea(
         child: SingleChildScrollView(
           padding: EdgeInsets.only(
             left: 16,
@@ -103,9 +105,10 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
           child: GrowLinkPhoneSheet(
             equipment: game.room.equipment.toJson(),
             capabilities: capabilities,
-            config: game.smartMonitor,
+            config: activeConfig,
             remoteReadings: readings,
             onConfigChanged: (config) {
+              setSheetState(() => activeConfig = config);
               final session = ref.read(gameSessionProvider.notifier);
               final current = session.currentState;
               if (current == null) return;
@@ -114,20 +117,21 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                 ..scheduleSave();
             },
             onManualReminder: (hours) {
+              final updated = activeConfig.copyWith(
+                manualCheckReminderHours: hours,
+                clearManualCheckReminderHours: hours == null,
+              );
+              setSheetState(() => activeConfig = updated);
               final session = ref.read(gameSessionProvider.notifier);
               final current = session.currentState;
               if (current == null) return;
               session
-                ..currentState = current.copyWith(
-                  smartMonitor: current.smartMonitor.copyWith(
-                    manualCheckReminderHours: hours,
-                    clearManualCheckReminderHours: hours == null,
-                  ),
-                )
+                ..currentState = current.copyWith(smartMonitor: updated)
                 ..scheduleSave();
             },
           ),
         ),
+      ),
       ),
     );
   }
