@@ -24,6 +24,9 @@ class GrowLinkPhoneSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final profile = capabilities.forEquipment(EquipmentSetup.fromJson(equipment));
+    final supportedReadings = remoteReadings.entries
+        .where((entry) => profile.remoteChannels.contains(entry.key))
+        .toList();
     return ComicPhoneFrame(
       header: const Text('GrowLink', style: TextStyle(fontWeight: FontWeight.w800)),
       child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -31,7 +34,11 @@ class GrowLinkPhoneSheet extends StatelessWidget {
           const ListTile(key: Key('growlink-no-sensor'), leading: Icon(Icons.sensors_off_outlined), title: Text('Kein Funksensor / Smart-Controller gekoppelt'), subtitle: Text('Zelt manuell prüfen.'))
         else ...[
           const Text('Verbundene Messwerte'),
-          for (final entry in remoteReadings.entries) ListTile(dense: true, title: Text(entry.key), trailing: Text(entry.value.toStringAsFixed(1))),
+          if (supportedReadings.isEmpty)
+            const ListTile(title: Text('Noch keine Messwerte empfangen'))
+          else
+            for (final entry in supportedReadings)
+              ListTile(dense: true, title: Text(entry.key), trailing: Text(entry.value.toStringAsFixed(1))),
           const Divider(),
           const Text('Alarmkanäle'),
           for (final channel in profile.alarmChannels)
