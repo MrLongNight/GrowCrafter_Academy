@@ -78,31 +78,26 @@ jobs:
         run: python tool/assets/scene_registry.py "$SCENE_ID"
       - name: Run scene action unit tests
         working-directory: tool/assets
-        run: python -m unittest -v test_scene_action test_sync_scene_direct test_two_pass_keyer test_plan_game_assets test_process_game_assets
-      - name: Validate inventory and sync scene documents/images directly into game_assets
-        id: direct_sync
+        run: python -m unittest -v test_scene_action test_sync_drive_transfer test_two_pass_keyer test_plan_game_assets test_process_game_assets
+      - name: Download selected scene from Drive using the established transfer pipeline
         env:
           GOOGLE_DRIVE_API_KEY: ${{ secrets.GOOGLE_DRIVE_API_KEY }}
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
-          DRY_RUN: ${{ inputs.dry_run }}
+          RCLONE_CONFIG_B64: ${{ secrets.RCLONE_CONFIG_B64 }}
+          RCLONE_REMOTE: ${{ vars.RCLONE_REMOTE || 'gdrive' }}
         run: |
           set -euo pipefail
-          args=(
-            --folder-id "1LCEfE12TT5wLepw6aqlqmcrJuBkD3yPb"
-            --root game_assets
+          python tool/assets/sync_drive_transfer.py \
+            --folder-id "1LCEfE12TT5wLepw6aqlqmcrJuBkD3yPb" \
+            --root game_assets \
+            --workdir build/drive-transfer \
+            --qa-dir build/asset-qa \
             --scene-id "$SCENE_ID"
-            --report build/scene_direct_sync_report.json
-          )
-          if [[ "$DRY_RUN" == "true" ]]; then
-            args+=(--documents-only)
-            echo "Dry run: validating complete Drive image inventory and mappings without downloading image files."
-          fi
-          python tool/assets/sync_scene_direct.py "${args[@]}"
       - name: Import and compile the already-synced scene documents
         run: |
           set -euo pipefail
           python tool/assets/import_scene_documents.py \
-            --source-dir "game_assets/scenes/$SCENE_ID" \
+            --source-dir build/drive-transfer \
             --root game_assets \
             --scene-id "$SCENE_ID" \
             --report build/import_report.json
@@ -111,7 +106,7 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run }}
         run: |
           set -euo pipefail
-          args=(--root game_assets --docs-dir "game_assets/scenes/$SCENE_ID" --scene-id "$SCENE_ID" --output build/scene_selection.json)
+          args=(--root game_assets --docs-dir build/drive-transfer --scene-id "$SCENE_ID" --output build/scene_selection.json)
           if [[ "$DRY_RUN" == "true" ]]; then
             args+=(--allow-missing-sources)
           fi
@@ -249,7 +244,6 @@ jobs:
             build/scene_selection.json
             build/plan.json
             build/import_report.json
-            build/scene_direct_sync_report.json
             build/scene_process_exit_code
             build/scene_qa_validation.txt
             game_assets/scenes/${{ inputs.scene_id }}/${{ inputs.scene_id }}_manifest.json
@@ -296,7 +290,7 @@ jobs:
           done
           exit 1
       - name: Final One Scene processing gate
-        if: always() && !cancelled() && inputs.dry_run == false && steps.direct_sync.outcome == 'success'
+        if: always() && !cancelled() && inputs.dry_run == false
         run: |
           set -euo pipefail
           process_status="$(cat build/scene_process_exit_code 2>/dev/null || echo missing)"
