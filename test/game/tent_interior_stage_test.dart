@@ -5,11 +5,14 @@ import 'package:growcrafter_academy/game/tent_interior_stage.dart';
 void main() {
   testWidgets('opens the tent before exposing the five interactive zones', (tester) async {
     final selected = <TentZone>[];
-    await tester.pumpWidget(MaterialApp(home: Scaffold(body: TentInteriorStage(onZoneSelected: selected.add))));
+    var opened = false;
+    await tester.pumpWidget(MaterialApp(home: Scaffold(body: TentInteriorStage(onZoneSelected: selected.add, onOpenTent: () => opened = true))));
     expect(find.byKey(const Key('tent-open')), findsOneWidget);
     expect(find.byKey(const Key('tent-zone-ceiling')), findsNothing);
+    expect(opened, isFalse);
     await tester.tap(find.byKey(const Key('tent-open')));
     await tester.pumpAndSettle();
+    expect(opened, isTrue);
     for (final zone in TentZone.values) {
       expect(find.byKey(Key('tent-zone-' + zone.name)), findsOneWidget);
     }
