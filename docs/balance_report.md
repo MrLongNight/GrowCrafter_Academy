@@ -1,6 +1,6 @@
 # Simulation balance report
 
-Generated deterministically by `tool/sim_balance.dart` in GitHub Actions workflow **DEV · Simulation Balance QA** (Run `49681724939`, 2026-12-16).
+Generated deterministically by `tool/sim_balance.dart` in GitHub Actions workflow **[DEV · Simulation Balance QA](../.github/workflows/dev-qa-simulation-balance.yml)** (Run [49681724939](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/49681724939), 2026-12-16).
 
 | Strategy | Seeds | Completed | Death rate | Avg. days | Avg. final health | Avg. optimal-care hours |
 |---|---:|---:|---:|---:|---:|---:|
