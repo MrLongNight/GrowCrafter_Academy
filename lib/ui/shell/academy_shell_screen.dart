@@ -15,14 +15,18 @@ class AcademyShellScreen extends ConsumerWidget {
     required this.onReturnToMenu,
     required this.onOpenGame,
     required this.onOpenSettings,
+    this.onOpenAcademy,
     this.onOpenShop,
+    this.onOpenJournal,
     super.key,
   });
 
   final VoidCallback onReturnToMenu;
   final VoidCallback onOpenGame;
   final VoidCallback onOpenSettings;
+  final VoidCallback? onOpenAcademy;
   final VoidCallback? onOpenShop;
+  final VoidCallback? onOpenJournal;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -67,7 +71,9 @@ class AcademyShellScreen extends ConsumerWidget {
                   _AcademyBottomNavigation(
                     onReturnToMenu: onReturnToMenu,
                     unavailableLabel: l10n.academy_nav_unavailable,
+                    onOpenAcademy: onOpenAcademy,
                     onOpenShop: onOpenShop,
+                    onOpenJournal: onOpenJournal,
                   ),
                 ],
               );
@@ -79,7 +85,9 @@ class AcademyShellScreen extends ConsumerWidget {
                   expanded: expandedNavigation,
                   onReturnToMenu: onReturnToMenu,
                   unavailableLabel: l10n.academy_nav_unavailable,
+                  onOpenAcademy: onOpenAcademy,
                   onOpenShop: onOpenShop,
+                  onOpenJournal: onOpenJournal,
                 ),
                 Expanded(child: content),
               ],
@@ -325,13 +333,17 @@ class _AcademySideNavigation extends StatelessWidget {
     required this.expanded,
     required this.onReturnToMenu,
     required this.unavailableLabel,
+    this.onOpenAcademy,
     this.onOpenShop,
+    this.onOpenJournal,
   });
 
   final bool expanded;
   final VoidCallback onReturnToMenu;
   final String unavailableLabel;
+  final VoidCallback? onOpenAcademy;
   final VoidCallback? onOpenShop;
+  final VoidCallback? onOpenJournal;
 
   @override
   Widget build(BuildContext context) {
@@ -376,7 +388,10 @@ class _AcademySideNavigation extends StatelessWidget {
                 label: l10n.academy_nav_learning,
                 icon: Icons.menu_book_outlined,
                 expanded: expanded,
-                unavailableLabel: unavailableLabel,
+                onTap: onOpenAcademy,
+                unavailableLabel: onOpenAcademy == null
+                    ? unavailableLabel
+                    : null,
               ),
               _AcademyNavEntry(
                 entryKey: const Key('academy-nav-shop'),
@@ -393,7 +408,10 @@ class _AcademySideNavigation extends StatelessWidget {
                 label: l10n.academy_nav_diary,
                 icon: Icons.auto_stories_outlined,
                 expanded: expanded,
-                unavailableLabel: unavailableLabel,
+                onTap: onOpenJournal,
+                unavailableLabel: onOpenJournal == null
+                    ? unavailableLabel
+                    : null,
               ),
               const Spacer(),
               _AcademyNavEntry(
@@ -416,12 +434,16 @@ class _AcademyBottomNavigation extends StatelessWidget {
   const _AcademyBottomNavigation({
     required this.onReturnToMenu,
     required this.unavailableLabel,
+    this.onOpenAcademy,
     this.onOpenShop,
+    this.onOpenJournal,
   });
 
   final VoidCallback onReturnToMenu;
   final String unavailableLabel;
+  final VoidCallback? onOpenAcademy;
   final VoidCallback? onOpenShop;
+  final VoidCallback? onOpenJournal;
 
   @override
   Widget build(BuildContext context) {
@@ -458,7 +480,10 @@ class _AcademyBottomNavigation extends StatelessWidget {
                   label: l10n.academy_nav_learning,
                   icon: Icons.menu_book_outlined,
                   compactBottom: true,
-                  unavailableLabel: unavailableLabel,
+                  onTap: onOpenAcademy,
+                  unavailableLabel: onOpenAcademy == null
+                      ? unavailableLabel
+                      : null,
                 ),
               ),
               Expanded(
@@ -481,7 +506,10 @@ class _AcademyBottomNavigation extends StatelessWidget {
                   label: l10n.academy_nav_diary,
                   icon: Icons.auto_stories_outlined,
                   compactBottom: true,
-                  unavailableLabel: unavailableLabel,
+                  onTap: onOpenJournal,
+                  unavailableLabel: onOpenJournal == null
+                      ? unavailableLabel
+                      : null,
                 ),
               ),
               Expanded(

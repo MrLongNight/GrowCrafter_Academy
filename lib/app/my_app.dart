@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -6,23 +7,33 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:growcrafter_academy/app/app_lifecycle_service.dart';
 import 'package:growcrafter_academy/app/foreground_ticker.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
+import 'package:growcrafter_academy/core/academy/academy_progress_service.dart';
+import 'package:growcrafter_academy/core/academy/academy_skill_tree.dart';
+import 'package:growcrafter_academy/core/economy/product_catalog.dart';
+import 'package:growcrafter_academy/core/economy/seedshop_strain_mapping.dart';
+import 'package:growcrafter_academy/core/economy/wallet.dart';
 import 'package:growcrafter_academy/core/events/game_event.dart';
 import 'package:growcrafter_academy/core/jobs/job_def.dart';
 import 'package:growcrafter_academy/core/journal/grow_journal.dart';
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/sim/genetics/strain_catalog.dart';
+import 'package:growcrafter_academy/core/sim/genetics/strain_def.dart';
 import 'package:growcrafter_academy/core/sim/harvest/death_report.dart';
+import 'package:growcrafter_academy/core/sim/plant_state.dart';
 import 'package:growcrafter_academy/core/sim/simulation_engine.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/core/time/sim_clock.dart';
 import 'package:growcrafter_academy/core/time/time_controller.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
+import 'package:growcrafter_academy/ui/academy/academy_screen.dart';
+import 'package:growcrafter_academy/ui/debug/debug_menu_screen.dart';
 import 'package:growcrafter_academy/ui/events/death_report_dialog.dart';
 import 'package:growcrafter_academy/ui/events/game_event_mapper.dart';
 import 'package:growcrafter_academy/ui/events/offline_summary_dialog.dart';
 import 'package:growcrafter_academy/ui/game/grow_room_screen.dart';
 import 'package:growcrafter_academy/ui/harvest/harvest_screen.dart';
 import 'package:growcrafter_academy/ui/home/home_screen.dart';
+import 'package:growcrafter_academy/ui/journal/journal_screen.dart';
 import 'package:growcrafter_academy/ui/menu/intro_screen.dart';
 import 'package:growcrafter_academy/ui/menu/main_menu_screen.dart';
 import 'package:growcrafter_academy/ui/onboarding/age_gate_screen.dart';
@@ -30,7 +41,8 @@ import 'package:growcrafter_academy/ui/onboarding/character_selection_screen.dar
 import 'package:growcrafter_academy/ui/onboarding/legal_notice_screen.dart';
 import 'package:growcrafter_academy/ui/settings/settings_screen.dart';
 import 'package:growcrafter_academy/ui/shell/academy_shell_screen.dart';
-import 'package:growcrafter_academy/ui/shop/shop_screen.dart';
+import 'package:growcrafter_academy/ui/shop/dmi_growshop_screen.dart';
+import 'package:growcrafter_academy/ui/shop/seedshop_screen.dart';
 import 'package:growcrafter_academy/ui/theme/academy_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -65,7 +77,17 @@ class MyApp extends ConsumerStatefulWidget {
   ConsumerState<MyApp> createState() => _MyAppState();
 }
 
-enum _AppRoute { dashboard, settings, growRoom, shop, harvest }
+enum _AppRoute {
+  dashboard,
+  settings,
+  growRoom,
+  shop,
+  seedshop,
+  harvest,
+  academy,
+  journal,
+  debugMenu,
+}
 
 const _characterPresetIds = <String>{
   'plant_lover',
@@ -86,6 +108,8 @@ class _MyAppState extends ConsumerState<MyApp> {
   bool _showCharacterSelection = false;
   bool _showIntro = false;
   AppLifecycleService? _lifecycle;
+  SimulationEngine? _engine;
+  AcademySkillTree? _skillTree;
   final List<_AppRoute> _routes = [];
   final GlobalKey<NavigatorState> _navigatorKey = GlobalKey<NavigatorState>();
   final List<GameEvent> _pendingUiEvents = [];
@@ -117,13 +141,32 @@ class _MyAppState extends ConsumerState<MyApp> {
 
   Future<void> _initializeLifecycle() async {
     final source = await rootBundle.loadString('assets/data/strains.json');
+    final seedCatalogRaw = await rootBundle.loadString(
+      'assets/data/seedshop_catalog.json',
+    );
+    final seedMappingRaw = await rootBundle.loadString(
+      'assets/data/seedshop_strain_mapping.json',
+    );
+    final skillTreeRaw = await rootBundle.loadString(
+      'assets/data/skill_tree.json',
+    );
     if (!mounted) return;
     final catalog = StrainCatalog.fromJsonString(source);
-    final engine = SimulationEngine(
-      strains: Map.unmodifiable({
-        for (final strain in catalog.availableForMvp) strain.id: strain,
-      }),
+    final seedCatalog = ProductCatalog.fromJson(
+      jsonDecode(seedCatalogRaw) as Map<String, Object?>,
     );
+    final seedMapping = SeedshopStrainMapping.fromJson(
+      jsonDecode(seedMappingRaw) as Map<String, Object?>,
+    );
+    _skillTree = AcademySkillTree.fromJson(
+      jsonDecode(skillTreeRaw) as Map<String, Object?>,
+    );
+    final allStrains = <String, StrainDef>{
+      for (final strain in catalog.availableForMvp) strain.id: strain,
+      ...seedMapping.playableStrains(seedCatalog),
+    };
+    final engine = SimulationEngine(strains: Map.unmodifiable(allStrains));
+    _engine = engine;
     final session = ref.read(gameSessionProvider.notifier);
     final clock = ref.read(clockProvider);
     final ticker = ForegroundTicker(
@@ -329,21 +372,7 @@ class _MyAppState extends ConsumerState<MyApp> {
 
   void _openDeathLearningContent(BuildContext context, String contentId) {
     Navigator.of(context).pop();
-    ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-      SnackBar(
-        content: Text(
-          _eventText(
-            context,
-            'Lerninhalt ' +
-                contentId +
-                ' wird mit den Kurs-Screens aus M6 angebunden.',
-            'Learning content ' +
-                contentId +
-                ' will be connected with the course screens from M6.',
-          ),
-        ),
-      ),
-    );
+    _pushRoute(_AppRoute.academy);
   }
 
   void _startNewGrowFromDeath(BuildContext context) {
@@ -391,13 +420,98 @@ class _MyAppState extends ConsumerState<MyApp> {
 
   void _openDashboard() => _pushRoute(_AppRoute.dashboard);
 
+  Future<String> _exportSaveJson() async {
+    final current = ref.read(gameSessionProvider);
+    if (current == null) {
+      throw StateError('No active savegame.');
+    }
+    return const JsonEncoder.withIndent('  ').convert(current.toJson());
+  }
+
+  Future<String?> _importSaveJson(String rawJson) async {
+    try {
+      final decoded = jsonDecode(rawJson);
+      if (decoded is! Map<String, Object?>) {
+        return 'Ungültiges Spielstand-JSON.';
+      }
+      final restored = GameState.fromJson(decoded);
+      final session = ref.read(gameSessionProvider.notifier)
+        ..currentState = restored;
+      await session.saveImmediately(restored);
+      _selectedLocale.value = Locale(restored.settings.language);
+      _examsEnabled.value = restored.settings.examsEnabled;
+      _timeFactor.value = restored.time.permanentFactor;
+      return null;
+    } on Object catch (error) {
+      return 'Import fehlgeschlagen: $error';
+    }
+  }
+
+  void _debugAdvanceTime(Duration delta) {
+    final session = ref.read(gameSessionProvider.notifier);
+    final current = session.currentState;
+    final engine = _engine;
+    if (current == null || engine == null) return;
+    final output = engine.advance(current, delta);
+    session
+      ..currentState = output.state
+      ..scheduleSave();
+  }
+
+  void _debugAddCoins(int amount) {
+    final session = ref.read(gameSessionProvider.notifier);
+    final current = session.currentState;
+    if (current == null) return;
+    final credit = current.wallet.credit(
+      amount: amount,
+      reason: WalletReason.achievement,
+      atUtc: ref.read(clockProvider).nowUtc(),
+    );
+    if (credit is WalletTransactionApplied) {
+      session
+        ..currentState = current.copyWith(wallet: credit.wallet)
+        ..scheduleSave();
+    }
+  }
+
+  void _debugUnlockMvpCore() {
+    final session = ref.read(gameSessionProvider.notifier);
+    final current = session.currentState;
+    final tree = _skillTree;
+    if (current == null || tree == null) return;
+    final transition = AcademyProgressService.unlockMvpCoreEntry(
+      tree: tree,
+      progress: current.academyProgress,
+    );
+    session
+      ..currentState = current.copyWith(academyProgress: transition.progress)
+      ..scheduleSave();
+  }
+
+  void _debugAdvancePlantStage() {
+    final session = ref.read(gameSessionProvider.notifier);
+    final current = session.currentState;
+    if (current == null || current.plants.isEmpty) return;
+    const order = PlantStage.values;
+    final nextPlants = current.plants.map((plant) {
+      final idx = order.indexOf(plant.stage);
+      if (idx < 0 || idx + 1 >= order.length) return plant;
+      return plant.copyWith(stage: order[idx + 1]);
+    }).toList();
+    session
+      ..currentState = current.copyWith(plants: nextPlants)
+      ..scheduleSave();
+  }
+
   Widget _buildRoute(_AppRoute route) => switch (route) {
     _AppRoute.dashboard => Builder(
       builder: (routeContext) => AcademyShellScreen(
         onReturnToMenu: () => Navigator.of(routeContext).pop(),
         onOpenGame: () => unawaited(_openGrowRoom()),
         onOpenSettings: _openSettings,
+        onOpenAcademy: () => _pushRoute(_AppRoute.academy),
         onOpenShop: () => _pushRoute(_AppRoute.shop),
+        onOpenJournal: () => _pushRoute(_AppRoute.journal),
       ),
     ),
     _AppRoute.settings => SettingsScreen(
@@ -408,6 +522,12 @@ class _MyAppState extends ConsumerState<MyApp> {
       onDeleteSave: _deleteSave,
       onLocaleChanged: _updateLocale,
       onExamsEnabledChanged: _updateExamsEnabled,
+      onExportSave: _exportSaveJson,
+      onImportSave: _importSaveJson,
+      debugMenuEnabled: kDebugMode,
+      onOpenDebugMenu: kDebugMode
+          ? () => _pushRoute(_AppRoute.debugMenu)
+          : null,
     ),
     _AppRoute.growRoom => GrowRoomScreen(
       currentJob: _effectiveJob,
@@ -419,8 +539,29 @@ class _MyAppState extends ConsumerState<MyApp> {
           HarvestScreen(onBack: () => Navigator.of(routeContext).pop()),
     ),
     _AppRoute.shop => Builder(
+      builder: (routeContext) => DmiGrowshopScreen(
+        onBack: () => Navigator.of(routeContext).pop(),
+        onOpenSeedshop: () => _pushRoute(_AppRoute.seedshop),
+      ),
+    ),
+    _AppRoute.seedshop => Builder(
       builder: (routeContext) =>
-          ShopScreen(onBack: () => Navigator.of(routeContext).pop()),
+          SeedshopScreen(onBack: () => Navigator.of(routeContext).pop()),
+    ),
+    _AppRoute.academy => Builder(
+      builder: (routeContext) =>
+          AcademyScreen(onBack: () => Navigator.of(routeContext).pop()),
+    ),
+    _AppRoute.journal => Builder(
+      builder: (routeContext) =>
+          JournalScreen(onBack: () => Navigator.of(routeContext).pop()),
+    ),
+    _AppRoute.debugMenu => DebugMenuScreen(
+      state: ref.watch(gameSessionProvider),
+      onAdvanceTime: _debugAdvanceTime,
+      onAddCoins: _debugAddCoins,
+      onUnlockMvpCore: _debugUnlockMvpCore,
+      onAdvancePlantStage: _debugAdvancePlantStage,
     ),
   };
 
@@ -684,7 +825,11 @@ class _MyAppState extends ConsumerState<MyApp> {
                       _AppRoute.settings => '/settings',
                       _AppRoute.growRoom => '/grow-room',
                       _AppRoute.shop => '/shop',
+                      _AppRoute.seedshop => '/seedshop',
                       _AppRoute.harvest => '/harvest',
+                      _AppRoute.academy => '/academy',
+                      _AppRoute.journal => '/journal',
+                      _AppRoute.debugMenu => '/debug',
                     },
                     key: ValueKey<String>('${_routes[index].name}-$index'),
                     child: _buildRoute(_routes[index]),
@@ -722,6 +867,3 @@ Locale _resolveLocale(Locale? systemLocale, Iterable<Locale> supportedLocales) {
 
   return const Locale('de');
 }
-
-String _eventText(BuildContext context, String de, String en) =>
-    Localizations.localeOf(context).languageCode == 'de' ? de : en;
