@@ -1,4 +1,3 @@
-import 'package:flame/game.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/app/audio_service.dart';
@@ -9,7 +8,6 @@ import 'package:growcrafter_academy/core/sim/equipment_setup.dart';
 import 'package:growcrafter_academy/core/sim/plant_state.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/core/time/clock.dart';
-import 'package:growcrafter_academy/game/grow_room_game.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/ui/game/grow_room_screen.dart';
 import 'package:material_ui/material_ui.dart';
@@ -118,11 +116,19 @@ void main() {
     return container;
   }
 
-  testWidgets('exposes climate readings as complete screen-reader labels', (
+  Future<void> openTentZone(WidgetTester tester, String zone) async {
+    await tester.tap(find.byKey(const Key('tent-open')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(Key('tent-zone-' + zone)));
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('exposes local climate readings after opening the sensor panel', (
     tester,
   ) async {
     final semantics = tester.ensureSemantics();
     await pumpGrowRoom(tester);
+    await openTentZone(tester, 'poleWall');
 
     expect(find.bySemanticsLabel(RegExp('Temperatur:')), findsOneWidget);
     expect(find.bySemanticsLabel(RegExp('Luftfeuchtigkeit:')), findsOneWidget);
@@ -159,6 +165,7 @@ void main() {
       tester,
       onHapticFeedback: () => hapticCalls++,
     );
+    await openTentZone(tester, 'floorPots');
 
     expect(find.text('Pflanzen & Pflanzplätze'), findsOneWidget);
     expect(find.text('Hängende Blätter'), findsOneWidget);
@@ -177,40 +184,18 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets(
-    'reuses a single GrowRoomGame instance across session state rebuilds',
-    (tester) async {
-      final container = await pumpGrowRoom(tester);
-
-      final initialWidget = tester.widget<GameWidget<GrowRoomGame>>(
-        find.byType(GameWidget<GrowRoomGame>),
-      );
-      final initialGame = initialWidget.game!;
-      expect(initialGame.plants.single.moisture, 10);
-
-      final waterButton = find.byKey(const Key('grow-water-plant-1'));
-      await tester.ensureVisible(waterButton);
-      await tester.pump();
-      await tester.tap(waterButton);
-      await tester.pump(const Duration(milliseconds: 300));
-
-      final updatedWidget = tester.widget<GameWidget<GrowRoomGame>>(
-        find.byType(GameWidget<GrowRoomGame>),
-      );
-      expect(identical(updatedWidget.game, initialGame), isTrue);
-      expect(
-        updatedWidget.game!.plants.single.moisture,
-        container.read(gameSessionProvider)!.plants.single.moisture,
-      );
-      expect(updatedWidget.game!.plants.single.moisture, greaterThan(10));
-      expect(tester.takeException(), isNull);
-    },
-  );
+  testWidgets('renders the interactive tent stage instead of the legacy Flame overlay', (tester) async {
+    await pumpGrowRoom(tester);
+    expect(find.byKey(const Key('tent-open')), findsOneWidget);
+    expect(find.byType(GrowRoomScreen), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 
   testWidgets(
     'locks care actions when a selected job has no shift definition',
     (tester) async {
       await pumpGrowRoom(tester, jobId: 'warehouse');
+      await openTentZone(tester, 'floorPots');
 
       expect(
         find.text('Arbeitszeit-Prüfung derzeit nicht verfügbar'),
@@ -286,6 +271,7 @@ void main() {
       utcOffsetFor: (_) => Duration.zero,
       nowUtc: DateTime.utc(2026, 12, 15, 18),
     );
+    await openTentZone(tester, 'floorPots');
 
     final waterButton = find.byKey(const Key('grow-water-plant-1'));
     await tester.ensureVisible(waterButton);
@@ -297,6 +283,7 @@ void main() {
 
   testWidgets('exposes timer, lamp and fan controls', (tester) async {
     await pumpGrowRoom(tester);
+    await openTentZone(tester, 'lamp');
     await tester.scrollUntilVisible(
       find.byKey(const Key('grow-save-light-schedule')),
       300,
@@ -322,6 +309,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     final semantics = tester.ensureSemantics();
     await pumpGrowRoom(tester);
+    await openTentZone(tester, 'floorPots');
     expect(find.bySemanticsLabel('Gesundheit: 90 %'), findsOneWidget);
     expect(find.bySemanticsLabel('Stress: 20 %'), findsOneWidget);
     expect(tester.takeException(), isNull);
@@ -379,6 +367,7 @@ void main() {
     );
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
+    await openTentZone(tester, 'floorPots');
 
     final plantButton = find.byKey(const Key('grow-room-plant-slot-0'));
     await tester.ensureVisible(plantButton);
@@ -462,6 +451,7 @@ void main() {
     );
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
+    await openTentZone(tester, 'floorPots');
 
     final removeBtn = find.byKey(const Key('grow-room-remove-dead-plant-dead'));
     await tester.ensureVisible(removeBtn);
@@ -479,6 +469,8 @@ void main() {
     final cues = <AudioCue>[];
     await pumpGrowRoom(tester, onPlayAudio: cues.add);
 
+    expect(cues, isNot(contains(AudioCue.tentZip)));
+    await openTentZone(tester, 'floorPots');
     expect(cues, contains(AudioCue.tentZip));
 
     final waterBtn = find.byKey(const Key('grow-water-plant-1'));
@@ -488,6 +480,10 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
     expect(cues, contains(AudioCue.waterPour));
 
+    await tester.tap(find.text('Schließen'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('tent-zone-lamp')));
+    await tester.pumpAndSettle();
     final fanBtn = find.byKey(const Key('grow-save-fan-exhaust_fan'));
     await tester.ensureVisible(fanBtn);
     await tester.pump();
