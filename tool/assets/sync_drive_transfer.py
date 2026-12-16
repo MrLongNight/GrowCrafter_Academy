@@ -568,7 +568,7 @@ def _gdown(folder_id: str, dest: Path, scene_id: str | None = None) -> int:
                 href,
             )
             if doc_match and name.casefold().endswith((".json", ".md")):
-                native_docs[name.casefold()] = doc_match.group(1)
+                native_docs[name] = doc_match.group(1)
 
         for name, file_id in native_docs.items():
             target = selected_dir / name

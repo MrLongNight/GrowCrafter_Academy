@@ -57,17 +57,17 @@ class DriveImportTests(unittest.TestCase):
             )
             session = SimpleNamespace(get=Mock(return_value=response))
             selected_manifest = SimpleNamespace(
-                path="S02_seedshop_manifest.json",
-                local_path=str(root / scene_id / "S02_seedshop_manifest.json"),
+                path="S07_stadtstrasse_02_manifest.json",
+                local_path=str(root / scene_id / "S07_stadtstrasse_02_manifest.json"),
             )
             selected_summary = SimpleNamespace(
-                path="S02_seedshop_summary.md",
-                local_path=str(root / scene_id / "S02_seedshop_summary.md"),
+                path="S07_stadtstrasse_02_summary.md",
+                local_path=str(root / scene_id / "S07_stadtstrasse_02_summary.md"),
             )
             def folder_download(**kwargs):
                 target = Path(kwargs["output"])
-                (target / "S02_seedshop_manifest.json").write_text("{}", encoding="utf-8")
-                (target / "S02_seedshop_summary.md").write_text("# summary", encoding="utf-8")
+                (target / "S07_stadtstrasse_02_manifest.json").write_text("{}", encoding="utf-8")
+                (target / "S07_stadtstrasse_02_summary.md").write_text("# summary", encoding="utf-8")
                 return [selected_manifest, selected_summary]
 
             folder_downloader = Mock(side_effect=folder_download)
@@ -85,7 +85,7 @@ class DriveImportTests(unittest.TestCase):
             self.assertEqual(folder_downloader.call_args.kwargs["output"], str(root / scene_id))
             self.assertNotIn("skip_download", folder_downloader.call_args.kwargs)
             self.assertTrue(folder_downloader.call_args.kwargs["use_cookies"])
-            self.assertTrue((root / scene_id / "S02_seedshop_manifest.json").is_file())
+            self.assertTrue((root / scene_id / "S07_stadtstrasse_02_manifest.json").is_file())
             self.assertFalse((root / "S03_wohnzimmer").exists())
 
 
@@ -148,7 +148,7 @@ class DriveImportTests(unittest.TestCase):
                 patch.dict("sys.modules", {"gdown": fake_gdown}),
                 patch("requests.Session", return_value=session),
             ):
-                with self.assertRaisesRegex(RuntimeError, "downloaded only part"):
+                with self.assertRaisesRegex(RuntimeError, "required document"):
                     _gdown("public-folder-id", root, scene_id)
 
     def test_hash_match_precedes_same_filename_fallback(self):
