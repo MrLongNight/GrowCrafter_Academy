@@ -7,29 +7,30 @@ import 'package:growcrafter_academy/app/app_lifecycle_service.dart';
 import 'package:growcrafter_academy/app/foreground_ticker.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
 import 'package:growcrafter_academy/core/events/game_event.dart';
+import 'package:growcrafter_academy/core/jobs/job_def.dart';
 import 'package:growcrafter_academy/core/journal/grow_journal.dart';
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
-import 'package:growcrafter_academy/core/sim/harvest/death_report.dart';
-import 'package:growcrafter_academy/core/time/sim_clock.dart';
 import 'package:growcrafter_academy/core/sim/genetics/strain_catalog.dart';
+import 'package:growcrafter_academy/core/sim/harvest/death_report.dart';
 import 'package:growcrafter_academy/core/sim/simulation_engine.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
+import 'package:growcrafter_academy/core/time/sim_clock.dart';
 import 'package:growcrafter_academy/core/time/time_controller.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/ui/events/death_report_dialog.dart';
-import 'package:growcrafter_academy/ui/events/offline_summary_dialog.dart';
 import 'package:growcrafter_academy/ui/events/game_event_mapper.dart';
+import 'package:growcrafter_academy/ui/events/offline_summary_dialog.dart';
 import 'package:growcrafter_academy/ui/game/grow_room_screen.dart';
 import 'package:growcrafter_academy/ui/harvest/harvest_screen.dart';
 import 'package:growcrafter_academy/ui/home/home_screen.dart';
 import 'package:growcrafter_academy/ui/menu/intro_screen.dart';
+import 'package:growcrafter_academy/ui/menu/main_menu_screen.dart';
 import 'package:growcrafter_academy/ui/onboarding/age_gate_screen.dart';
 import 'package:growcrafter_academy/ui/onboarding/character_selection_screen.dart';
 import 'package:growcrafter_academy/ui/onboarding/legal_notice_screen.dart';
-import 'package:growcrafter_academy/ui/menu/main_menu_screen.dart';
 import 'package:growcrafter_academy/ui/settings/settings_screen.dart';
-import 'package:growcrafter_academy/ui/shop/shop_screen.dart';
 import 'package:growcrafter_academy/ui/shell/academy_shell_screen.dart';
+import 'package:growcrafter_academy/ui/shop/shop_screen.dart';
 import 'package:growcrafter_academy/ui/theme/academy_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -41,12 +42,24 @@ class MyApp extends ConsumerStatefulWidget {
     this.enableLifecycle = true,
     this.showMainMenu = true,
     this.enableIntro = true,
+    this.currentJob,
+    this.utcOffsetFor,
   });
 
   /// Whether this app instance should attach its runtime lifecycle services.
   final bool enableLifecycle;
+
+  /// Whether the app starts on the main menu instead of the dashboard.
   final bool showMainMenu;
+
+  /// Whether the intro sequence is shown before the main menu.
   final bool enableIntro;
+
+  /// Optional job definition override for deterministic testing.
+  final JobDef? currentJob;
+
+  /// Optional local UTC offset resolver for deterministic testing.
+  final Duration Function(DateTime utcInstant)? utcOffsetFor;
 
   @override
   ConsumerState<MyApp> createState() => _MyAppState();
@@ -64,6 +77,7 @@ class _MyAppState extends ConsumerState<MyApp> {
   final ValueNotifier<Locale?> _selectedLocale = ValueNotifier(null);
   final ValueNotifier<bool> _examsEnabled = ValueNotifier(true);
   final ValueNotifier<SpeedFactor> _timeFactor = ValueNotifier(SpeedFactor.x1);
+  bool _hasPendingLocalePreference = false;
   bool _hasPendingExamPreference = false;
   bool _hasPendingTimeFactorPreference = false;
   bool _sessionReady = false;
@@ -76,6 +90,21 @@ class _MyAppState extends ConsumerState<MyApp> {
   final GlobalKey<NavigatorState> _navigatorKey = GlobalKey<NavigatorState>();
   final List<GameEvent> _pendingUiEvents = [];
   bool _presentingUiEvents = false;
+
+  late final JobDef _effectiveJob =
+      widget.currentJob ??
+      JobDef(
+        id: 'warehouse',
+        shiftStart: const Duration(hours: 9),
+        shiftEnd: const Duration(hours: 17),
+        payPerShift: 100,
+      );
+
+  Duration Function(DateTime utcInstant) get _effectiveUtcOffsetFor =>
+      widget.utcOffsetFor ?? _systemUtcOffsetFor;
+
+  static Duration _systemUtcOffsetFor(DateTime utcInstant) =>
+      utcInstant.toUtc().toLocal().timeZoneOffset;
 
   @override
   void initState() {
@@ -102,6 +131,8 @@ class _MyAppState extends ConsumerState<MyApp> {
       clock: clock,
       engine: engine,
       onEvent: _queueGameEvent,
+      currentJob: _effectiveJob,
+      utcOffsetFor: _effectiveUtcOffsetFor,
     );
     final lifecycle = AppLifecycleService(
       session: session,
@@ -109,6 +140,8 @@ class _MyAppState extends ConsumerState<MyApp> {
       ticker: ticker,
       engine: engine,
       onEvent: _queueGameEvent,
+      currentJob: _effectiveJob,
+      utcOffsetFor: _effectiveUtcOffsetFor,
     )..attach();
     _lifecycle = lifecycle;
     await lifecycle.resume();
@@ -118,10 +151,18 @@ class _MyAppState extends ConsumerState<MyApp> {
     }
     final loadedState = session.currentState;
     if (loadedState != null) {
-      _selectedLocale.value = Locale(loadedState.settings.language);
-      if (_hasPendingExamPreference || _hasPendingTimeFactorPreference) {
+      if (_hasPendingLocalePreference ||
+          _hasPendingExamPreference ||
+          _hasPendingTimeFactorPreference) {
+        final effectiveLanguage = _hasPendingLocalePreference
+            ? _resolvedLanguageCode(_selectedLocale.value)
+            : loadedState.settings.language;
+        if (!_hasPendingLocalePreference) {
+          _selectedLocale.value = Locale(loadedState.settings.language);
+        }
         session.currentState = loadedState.copyWith(
           settings: loadedState.settings.copyWith(
+            language: effectiveLanguage,
             examsEnabled: _hasPendingExamPreference
                 ? _examsEnabled.value
                 : loadedState.settings.examsEnabled,
@@ -132,10 +173,12 @@ class _MyAppState extends ConsumerState<MyApp> {
                 : loadedState.time.permanentFactor,
           ),
         );
+        _hasPendingLocalePreference = false;
         _hasPendingExamPreference = false;
         _hasPendingTimeFactorPreference = false;
         session.scheduleSave();
       } else {
+        _selectedLocale.value = Locale(loadedState.settings.language);
         _examsEnabled.value = loadedState.settings.examsEnabled;
         _timeFactor.value = loadedState.time.permanentFactor;
       }
@@ -363,10 +406,12 @@ class _MyAppState extends ConsumerState<MyApp> {
       timeFactor: _timeFactor,
       onTimeFactorChanged: _updateTimeFactor,
       onDeleteSave: _deleteSave,
-      onLocaleChanged: (locale) => _selectedLocale.value = locale,
+      onLocaleChanged: _updateLocale,
       onExamsEnabledChanged: _updateExamsEnabled,
     ),
     _AppRoute.growRoom => GrowRoomScreen(
+      currentJob: _effectiveJob,
+      utcOffsetFor: _effectiveUtcOffsetFor,
       onOpenHarvest: () => _pushRoute(_AppRoute.harvest),
     ),
     _AppRoute.harvest => Builder(
@@ -403,10 +448,12 @@ class _MyAppState extends ConsumerState<MyApp> {
     }
     _examsEnabled.value = next.settings.examsEnabled;
     _timeFactor.value = next.time.permanentFactor;
+    _hasPendingLocalePreference = false;
     _hasPendingExamPreference = false;
     _hasPendingTimeFactorPreference = false;
-    session.currentState = next;
-    session.scheduleSave();
+    session
+      ..currentState = next
+      ..scheduleSave();
     _openDashboard();
   }
 
@@ -480,6 +527,30 @@ class _MyAppState extends ConsumerState<MyApp> {
     setState(() => _showIntro = false);
   }
 
+  String _resolvedLanguageCode(Locale? locale) => _resolveLocale(
+    locale ??
+        WidgetsBinding.instance.platformDispatcher.locales.firstOrNull ??
+        WidgetsBinding.instance.platformDispatcher.locale,
+    AppLocalizations.supportedLocales,
+  ).languageCode;
+
+  void _updateLocale(Locale? locale) {
+    _selectedLocale.value = locale;
+    final session = ref.read(gameSessionProvider.notifier);
+    final current = session.currentState;
+    if (current == null) {
+      _hasPendingLocalePreference = true;
+      return;
+    }
+    session
+      ..currentState = current.copyWith(
+        settings: current.settings.copyWith(
+          language: _resolvedLanguageCode(locale),
+        ),
+      )
+      ..scheduleSave();
+  }
+
   void _updateExamsEnabled(bool enabled) {
     _examsEnabled.value = enabled;
     final session = ref.read(gameSessionProvider.notifier);
@@ -503,8 +574,10 @@ class _MyAppState extends ConsumerState<MyApp> {
       nowUtc: now,
       rng: SeededRng(now.microsecondsSinceEpoch),
     );
+    _selectedLocale.value = null;
     _examsEnabled.value = true;
     _timeFactor.value = SpeedFactor.x1;
+    _hasPendingLocalePreference = false;
     _hasPendingExamPreference = false;
     _hasPendingTimeFactorPreference = false;
     setState(() {

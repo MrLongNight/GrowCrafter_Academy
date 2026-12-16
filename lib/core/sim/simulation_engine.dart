@@ -139,7 +139,9 @@ final class SimulationEngine {
               learnLinkId: event.learnLinkId,
               plantId: plant.id,
               timeSeconds:
-                  simNow.add(const Duration(minutes: 1)).millisecondsSinceEpoch ~/
+                  simNow
+                      .add(const Duration(minutes: 1))
+                      .millisecondsSinceEpoch ~/
                   1000,
             ),
           );
@@ -296,9 +298,19 @@ final class SimulationEngine {
     }
   }
 
+  static const Map<String, Set<String>> _equipmentTypeAliases = {
+    'ledLamp': {'ledLamp', 'led_lamp'},
+    'exhaustFan': {'exhaustFan', 'exhaust_fan'},
+    'circulationFan': {'circulationFan', 'circulation_fan'},
+    'carbonFilter': {'carbonFilter', 'carbon_filter'},
+    'thermoHygrometer': {'thermoHygrometer', 'thermo_hygrometer'},
+    'timer': {'timer', 'timer_switch'},
+  };
+
   EquipmentItemState? _itemOfType(GameState state, String type) {
+    final acceptedTypes = _equipmentTypeAliases[type] ?? {type};
     for (final item in state.room.equipment.items.values) {
-      if (item.type == type) return item;
+      if (acceptedTypes.contains(item.type)) return item;
     }
     return null;
   }

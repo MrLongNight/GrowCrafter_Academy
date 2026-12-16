@@ -1,3 +1,4 @@
+import 'package:flame/game.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
@@ -7,6 +8,7 @@ import 'package:growcrafter_academy/core/sim/equipment_setup.dart';
 import 'package:growcrafter_academy/core/sim/plant_state.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/core/time/clock.dart';
+import 'package:growcrafter_academy/game/grow_room_game.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/ui/game/grow_room_screen.dart';
 import 'package:material_ui/material_ui.dart';
@@ -17,6 +19,7 @@ void main() {
     WidgetTester tester, {
     String? jobId,
     JobDef? currentJob,
+    Duration Function(DateTime utcInstant)? utcOffsetFor,
     DateTime? nowUtc,
     VoidCallback? onHapticFeedback,
   }) async {
@@ -93,14 +96,15 @@ void main() {
       UncontrolledProviderScope(
         container: container,
         child: MaterialApp(
-          localizationsDelegates: [
+          localizationsDelegates: const [
             ...GlobalMaterialLocalizations.delegates,
             AppLocalizations.delegate,
           ],
           supportedLocales: AppLocalizations.supportedLocales,
-          locale: Locale('de'),
+          locale: const Locale('de'),
           home: GrowRoomScreen(
             currentJob: currentJob,
+            utcOffsetFor: utcOffsetFor,
             onHapticFeedback: onHapticFeedback,
           ),
         ),
@@ -125,7 +129,7 @@ void main() {
 
   testWidgets('renders the landscape grow-room scene shell', (tester) async {
     await tester.pumpWidget(
-      ProviderScope(
+      const ProviderScope(
         child: MaterialApp(
           localizationsDelegates: [
             ...GlobalMaterialLocalizations.delegates,
@@ -171,6 +175,36 @@ void main() {
   });
 
   testWidgets(
+    'reuses a single GrowRoomGame instance across session state rebuilds',
+    (tester) async {
+      final container = await pumpGrowRoom(tester);
+
+      final initialWidget = tester.widget<GameWidget<GrowRoomGame>>(
+        find.byType(GameWidget<GrowRoomGame>),
+      );
+      final initialGame = initialWidget.game!;
+      expect(initialGame.plants.single.moisture, 10);
+
+      final waterButton = find.byKey(const Key('grow-water-plant-1'));
+      await tester.ensureVisible(waterButton);
+      await tester.pump();
+      await tester.tap(waterButton);
+      await tester.pump(const Duration(milliseconds: 300));
+
+      final updatedWidget = tester.widget<GameWidget<GrowRoomGame>>(
+        find.byType(GameWidget<GrowRoomGame>),
+      );
+      expect(identical(updatedWidget.game, initialGame), isTrue);
+      expect(
+        updatedWidget.game!.plants.single.moisture,
+        container.read(gameSessionProvider)!.plants.single.moisture,
+      );
+      expect(updatedWidget.game!.plants.single.moisture, greaterThan(10));
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
     'locks care actions when a selected job has no shift definition',
     (tester) async {
       await pumpGrowRoom(tester, jobId: 'warehouse');
@@ -200,6 +234,7 @@ void main() {
       tester,
       jobId: 'warehouse',
       currentJob: job,
+      utcOffsetFor: (_) => Duration.zero,
       nowUtc: DateTime.utc(2026, 12, 15, 10),
     );
 
@@ -208,6 +243,27 @@ void main() {
     await tester.ensureVisible(waterButton);
     await tester.pump();
     expect(tester.widget<FilledButton>(waterButton).onPressed, isNull);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('applies injected utcOffsetFor when evaluating work shifts', (
+    tester,
+  ) async {
+    final job = JobDef(
+      id: 'warehouse',
+      shiftStart: const Duration(hours: 9),
+      shiftEnd: const Duration(hours: 17),
+      payPerShift: 100,
+    );
+    await pumpGrowRoom(
+      tester,
+      jobId: 'warehouse',
+      currentJob: job,
+      utcOffsetFor: (_) => const Duration(hours: 2),
+      nowUtc: DateTime.utc(2026, 12, 15, 8),
+    );
+
+    expect(find.text('Während deiner Arbeitsschicht gesperrt'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -224,6 +280,7 @@ void main() {
       tester,
       jobId: 'warehouse',
       currentJob: job,
+      utcOffsetFor: (_) => Duration.zero,
       nowUtc: DateTime.utc(2026, 12, 15, 18),
     );
 

@@ -25,6 +25,7 @@ class GrowRoomScreen extends ConsumerStatefulWidget {
   /// Creates the grow-room screen.
   const GrowRoomScreen({
     this.currentJob,
+    this.utcOffsetFor,
     this.onOpenHarvest,
     this.onHapticFeedback,
     super.key,
@@ -32,6 +33,9 @@ class GrowRoomScreen extends ConsumerStatefulWidget {
 
   /// Current job definition used to validate real-world shift availability.
   final JobDef? currentJob;
+
+  /// Optional local UTC offset resolver for deterministic shift checks.
+  final Duration Function(DateTime utcInstant)? utcOffsetFor;
 
   /// Opens the post-harvest workflow.
   final VoidCallback? onOpenHarvest;
@@ -44,6 +48,7 @@ class GrowRoomScreen extends ConsumerStatefulWidget {
 }
 
 class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
+  late final GrowRoomGame _game;
   int _actionSequence = 0;
   double _wateringAmount = 250;
   int? _lightOnHour;
@@ -52,9 +57,18 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
   final Map<String, double> _fanSpeeds = {};
 
   @override
+  void initState() {
+    super.initState();
+    _game = GrowRoomGame(
+      plants: ref.read(gameSessionProvider)?.plants ?? const <PlantState>[],
+    );
+  }
+
+  @override
   Widget build(BuildContext context) {
     final game = ref.watch(gameSessionProvider);
     final plants = game?.plants ?? const <PlantState>[];
+    _game.updatePlants(plants);
     final localizations = AppLocalizations.of(context)!;
     final climate = _climateFor(game);
 
@@ -62,9 +76,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
       backgroundColor: const Color(0xFF101A18),
       body: Stack(
         children: [
-          Positioned.fill(
-            child: GameWidget(game: GrowRoomGame(plants: plants)),
-          ),
+          Positioned.fill(child: GameWidget(game: _game)),
           SafeArea(
             child: Padding(
               padding: const EdgeInsets.all(16),
@@ -243,34 +255,33 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
     );
   }
 
-  Widget _climateValue(IconData icon, String label, String value) =>
-      Semantics(
-        container: true,
-        label: '$label: $value',
-        child: ExcludeSemantics(
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
+  Widget _climateValue(IconData icon, String label, String value) => Semantics(
+    container: true,
+    label: '$label: $value',
+    child: ExcludeSemantics(
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, color: const Color(0xFFB5D9C2)),
+          const SizedBox(width: 8),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(icon, color: const Color(0xFFB5D9C2)),
-              const SizedBox(width: 8),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(label, style: const TextStyle(color: Colors.white70)),
-                  Text(
-                    value,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 18,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ],
+              Text(label, style: const TextStyle(color: Colors.white70)),
+              Text(
+                value,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 18,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ],
           ),
-        ),
-      );
+        ],
+      ),
+    ),
+  );
 
   Widget _buildPlantsSection(GameState game, TentClimate climate) {
     final slots = game.room.plantSlots;
@@ -966,11 +977,16 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
   );
 
   // Keep UI availability checks aligned with the core action validator.
-  ActionContext _actionContext() => ActionContext(
-    realNowUtc: ref.read(clockProvider).nowUtc(),
-    utcOffset: DateTime.now().timeZoneOffset,
-    currentJob: widget.currentJob,
-  );
+  ActionContext _actionContext() {
+    final nowUtc = ref.read(clockProvider).nowUtc();
+    return ActionContext(
+      realNowUtc: nowUtc,
+      utcOffset:
+          widget.utcOffsetFor?.call(nowUtc) ??
+          nowUtc.toUtc().toLocal().timeZoneOffset,
+      currentJob: widget.currentJob,
+    );
+  }
 
   bool _isAtHome(GameState game) => _actionContext().isAtHome(game);
 

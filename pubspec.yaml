@@ -65,10 +65,13 @@ flutter:
     - assets/data/skill_tree.json
     - assets/data/growshop_catalog.json
     - assets/data/seedshop_catalog.json
-    - assets/content/
+    - assets/content/de/indoor_basics/
+    - assets/content/en/
     - assets/scenes/
     - assets/sprites/
-    - assets/audio/
+    - assets/audio/equipment/
+    - assets/audio/music/
+    - assets/audio/sfx/
     # Runtime media is approved-only: WebP images and OGG Vorbis audio. old_assets/ is never bundled.
 
   # The following line ensures that the Material Icons font is

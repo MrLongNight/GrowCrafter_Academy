@@ -1,6 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
+import 'package:growcrafter_academy/core/random/seeded_rng.dart';
+import 'package:growcrafter_academy/core/state/game_state.dart';
+import 'package:growcrafter_academy/core/time/clock.dart';
 import 'package:growcrafter_academy/core/time/time_controller.dart';
 import 'package:growcrafter_academy/main.dart';
 import 'package:material_ui/material_ui.dart';
@@ -17,11 +20,7 @@ void main() {
     await tester.pumpWidget(
       UncontrolledProviderScope(
         container: container,
-        child: const MyApp(
-          enableLifecycle: false,
-          showMainMenu: true,
-          enableIntro: false,
-        ),
+        child: const MyApp(enableLifecycle: false, enableIntro: false),
       ),
     );
     await tester.pumpAndSettle();
@@ -52,4 +51,90 @@ void main() {
     expect(find.byKey(const Key('menu-new-game')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('persists selected language in GameState.settings.language', (
+    tester,
+  ) async {
+    tester.binding.platformDispatcher.localesTestValue = const [Locale('de')];
+    addTearDown(tester.binding.platformDispatcher.clearLocalesTestValue);
+
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: const MyApp(enableLifecycle: false, enableIntro: false),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('menu-new-game')));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('academy-open-settings')));
+    await tester.pumpAndSettle();
+
+    expect(container.read(gameSessionProvider)?.settings.language, 'de');
+
+    await tester.tap(find.text('Englisch'));
+    await tester.pumpAndSettle();
+    expect(container.read(gameSessionProvider)?.settings.language, 'en');
+
+    await tester.tap(find.text('System default'));
+    await tester.pumpAndSettle();
+    expect(container.read(gameSessionProvider)?.settings.language, 'de');
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+    'wires default warehouse job and UTC offset from MyApp to GrowRoomScreen',
+    (tester) async {
+      tester.binding.platformDispatcher.localesTestValue = const [Locale('de')];
+      addTearDown(tester.binding.platformDispatcher.clearLocalesTestValue);
+
+      final shiftTimeUtc = DateTime.utc(2026, 12, 15, 10);
+      final container = ProviderContainer(
+        overrides: [clockProvider.overrideWithValue(FakeClock(shiftTimeUtc))],
+      );
+      addTearDown(container.dispose);
+      final initial = GameState.initial(
+        nowUtc: shiftTimeUtc,
+        rng: SeededRng(5),
+      );
+      container.read(gameSessionProvider.notifier).currentState = initial
+          .copyWith(player: initial.player.copyWith(jobId: 'warehouse'));
+
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: MyApp(
+            enableLifecycle: false,
+            enableIntro: false,
+            utcOffsetFor: (_) => Duration.zero,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final growRoomButton = find.byKey(const Key('menu-grow-room'));
+      await tester.ensureVisible(growRoomButton);
+      await tester.pumpAndSettle();
+      await tester.tap(growRoomButton);
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 10)),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+
+      expect(
+        find.text('Während deiner Arbeitsschicht gesperrt'),
+        findsOneWidget,
+      );
+      expect(
+        find.text('Arbeitszeit-Prüfung derzeit nicht verfügbar'),
+        findsNothing,
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

@@ -6,9 +6,19 @@ import 'package:growcrafter_academy/core/sim/plant_state.dart';
 
 /// Lightweight Flame scene for the player's grow room.
 class GrowRoomGame extends FlameGame {
-  GrowRoomGame({required this.plants});
+  /// Creates a grow-room Flame scene with the initial [plants].
+  GrowRoomGame({required List<PlantState> plants})
+    : _plants = List<PlantState>.unmodifiable(plants);
 
-  final List<PlantState> plants;
+  List<PlantState> _plants;
+
+  /// Current plants rendered in the grow-room scene.
+  List<PlantState> get plants => _plants;
+
+  /// Updates the rendered plant list without recreating the game instance.
+  void updatePlants(List<PlantState> plants) {
+    _plants = List<PlantState>.unmodifiable(plants);
+  }
 
   @override
   ui.Color backgroundColor() => const ui.Color(0xFF101A18);
