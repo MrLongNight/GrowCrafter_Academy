@@ -10,6 +10,7 @@ class GrowLinkPhoneSheet extends StatelessWidget {
   const GrowLinkPhoneSheet({
     required this.equipment, required this.capabilities, required this.config,
     required this.onConfigChanged, required this.onManualReminder,
+    required this.onEnableSmartAlerts,
     this.remoteReadings = const {}, super.key,
   });
   final Map<String, Object?> equipment;
@@ -17,6 +18,7 @@ class GrowLinkPhoneSheet extends StatelessWidget {
   final SmartMonitorConfig config;
   final ValueChanged<SmartMonitorConfig> onConfigChanged;
   final ValueChanged<int?> onManualReminder;
+  final Future<bool> Function() onEnableSmartAlerts;
   final Map<String, double> remoteReadings;
 
   @override
@@ -97,7 +99,10 @@ class GrowLinkPhoneSheet extends StatelessWidget {
         key: Key('growlink-alarm-' + channel.name),
         title: Text(_channelLabel(channel)),
         value: enabled,
-        onChanged: (value) => saveRule(nextEnabled: value),
+        onChanged: (value) async {
+          if (value && !await onEnableSmartAlerts()) return;
+          saveRule(nextEnabled: value);
+        },
       ),
       children: [
         Row(children: [
