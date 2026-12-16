@@ -51,8 +51,8 @@ class DriveImportTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             response = SimpleNamespace(
-                text='<a href="/drive/folders/selected-folder-id">S07_stadtstrasse_02</a>'
-                     '<a href="/drive/folders/other-folder-id">S03_wohnzimmer</a>',
+                text='<a href="/drive/folders/selected-folder-id-123456789012345">S07_stadtstrasse_02</a>'
+                     '<a href="/drive/folders/other-folder-id-123456789012345">S03_wohnzimmer</a>',
                 raise_for_status=Mock(),
             )
             session = SimpleNamespace(get=Mock(return_value=response))
@@ -81,7 +81,7 @@ class DriveImportTests(unittest.TestCase):
             self.assertEqual(count, 2)
             self.assertEqual(session.get.call_args.args[0], "https://drive.google.com/embeddedfolderview")
             self.assertEqual(session.get.call_args.kwargs["params"], {"id": "public-folder-id"})
-            self.assertEqual(folder_downloader.call_args.kwargs["id"], "selected-folder-id")
+            self.assertEqual(folder_downloader.call_args.kwargs["id"], "selected-folder-id-123456789012345")
             self.assertEqual(folder_downloader.call_args.kwargs["output"], str(root / scene_id))
             self.assertNotIn("skip_download", folder_downloader.call_args.kwargs)
             self.assertTrue(folder_downloader.call_args.kwargs["use_cookies"])
@@ -93,7 +93,7 @@ class DriveImportTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             response = SimpleNamespace(
-                text='<a href="/drive/folders/selected-folder-id">S01_growshop</a>',
+                text='<a href="/drive/folders/selected-folder-id-123456789012345">S01_growshop</a>',
                 raise_for_status=Mock(),
             )
             session = SimpleNamespace(get=Mock(return_value=response))
