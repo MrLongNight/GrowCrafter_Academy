@@ -1886,6 +1886,395 @@
         "scenes/S03_wohnzimmer/l4_fx_light/tv_and_window_glow_full"
       ],
       "processed_at": "2026-12-16T18:13:08+00:00"
+    },
+    "scenes/S04_schlafzimmer_growzelt/l0_behind/window_view_day__full__raw_NEW.jpg": {
+      "sha256": "b2d942f53ebbb707ca8de8a8478687b38a6b5b284f00389d7aa549be6cc094eb",
+      "processor_version": "2.7.0",
+      "params_hash": "eeb0c328ad8dbf5cb94720d0134ed9d868d7c3826f01cb57275b51c0e5cfac38",
+      "render_params_hash": "eac8190722385869de7cc57fd37906989a245651233360420f468f90e2f5422a",
+      "integration_hash": "cb311869c4ed0042f89d5b87fcc87e3b86503077ce0967659731eb4abbbb76b6",
+      "outputs": [
+        "scenes/S04_schlafzimmer_growzelt/l0_behind/window_view_day_full"
+      ],
+      "processed_at": "2026-12-16T23:46:06+00:00"
+    },
+    "scenes/S04_schlafzimmer_growzelt/l0_behind/window_view_evening__full__raw_NEW.jpg": {
+      "sha256": "c2b212f23d1b23b9be1da6096b68214421eb503e6de129b79b435428e336e95f",
+      "processor_version": "2.7.0",
+      "params_hash": "dcb88b11278728ceb966718862214780623aa355fe5c2ce2248e546b371718af",
+      "render_params_hash": "eac8190722385869de7cc57fd37906989a245651233360420f468f90e2f5422a",
+      "integration_hash": "4e4c3d0206606426ddd4d15a6b9af3ccfd1d6e9a7ab5e03adcba7bee62fc85e3",
+      "outputs": [
+        "scenes/S04_schlafzimmer_growzelt/l0_behind/window_view_evening_full"
+      ],
+      "processed_at": "2026-12-16T23:46:06+00:00"
+    },
+    "scenes/S04_schlafzimmer_growzelt/l0_behind/window_view_night__full__raw_NEW.jpg": {
+      "sha256": "8b5d697403ab2a9c8c30e63f0d676271dbb6842091ca6476377f8b1a0ca53560",
+      "processor_version": "2.7.0",
+      "params_hash": "cfeea67aeb1f697acda67b6603b1bae71b462e386b049052c0e8fd14baba78da",
+      "render_params_hash": "eac8190722385869de7cc57fd37906989a245651233360420f468f90e2f5422a",
+      "integration_hash": "5cf65cd4257b07da8dd6198f870f84faa9a3422e881a5b87b92f70892d4d2135",
+      "outputs": [
+        "scenes/S04_schlafzimmer_growzelt/l0_behind/window_view_night_full"
+      ],
+      "processed_at": "2026-12-16T23:46:06+00:00"
+    },
+    "scenes/S04_schlafzimmer_growzelt/l1_base/cleanplate__full__raw_NEW.jpg": {
+      "sha256": "cb74d979c7427e32e1bb9137eac4da61a885964feadb72193dc45568c9fb00a5",
+      "processor_version": "2.7.0",
+      "params_hash": "2c41182bb8b6ae37e9744ac6d7e628b319ec123d82f8ded1f9a3f3336a5e68ff",
+      "render_params_hash": "eac8190722385869de7cc57fd37906989a245651233360420f468f90e2f5422a",
+      "integration_hash": "25ecf0a16f08eb79c580f9dcc29123124ad966749f98bf202564f0bc30cfdb54",
+      "outputs": [
+        "scenes/S04_schlafzimmer_growzelt/l1_base/cleanplate_full"
+      ],
+      "processed_at": "2026-12-16T23:46:06+00:00"
+    },
+    "scenes/S04_schlafzimmer_growzelt/l1_base/tent_interior_cleanplate__full__raw_NEW.jpg": {
+      "sha256": "eba188159b9c1b5b56da6756ddee29b543aa0bf96fac5ac6f2f6dd59306b574a",
+      "processor_version": "2.7.0",
+      "params_hash": "bbbda6a345bcda35802ad0cba90dd61117f37d3461182c6584b9bd1d13c575a5",
+      "render_params_hash": "eac8190722385869de7cc57fd37906989a245651233360420f468f90e2f5422a",
+      "integration_hash": "6e10c4102f11f0a606967d498c6dcb40b0d81a147e2aa57144ac6b05dbfd8865",
+      "outputs": [
+        "scenes/S04_schlafzimmer_growzelt/l1_base/tent_interior_cleanplate_full"
+      ],
+      "processed_at": "2026-12-16T23:46:06+00:00"
+    },
+    "scenes/S04_schlafzimmer_growzelt/l2_dynamic/bed_variants__grid2x2__xl_NEW.jpg": {
+      "sha256": "d292fe5228258993b27fefa1b9bd313aa3924e4130b6a1d3af89c85782d217f7",
+      "processor_version": "2.7.0",
+      "params_hash": "70beeb60306f7c9a8c789e9b53103967d2f1cf5c6c133606305b823a6e1903cd",
+      "render_params_hash": "681379fd94525b76ac974d4dab68886e45e81d14a5e84e27d56773c1452e83f1",
+      "integration_hash": "88632e9b5dea0e5ef26ff4263a66742de734463ccc56281d6c316657f4c355c2",
+      "outputs": [
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/bed_variants_01_trans",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/bed_variants_02_trans",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/bed_variants_03_trans",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/bed_variants_04_trans"
+      ],
+      "processed_at": "2026-12-16T23:46:06+00:00"
+    },
+    "scenes/S04_schlafzimmer_growzelt/l2_dynamic/bedroom_lamps__grid2x2__m_NEW.jpg": {
+      "sha256": "08498931eaf86ce82f71e5bd3986c9f7e296ed8446b1ad21db7533e414e0aa0b",
+      "processor_version": "2.7.0",
+      "params_hash": "be9d7cc8c7681ef9bfe006a946693df0c665daadc0dcf0dd58c6a8dc32ed8586",
+      "render_params_hash": "001d2c96724c32530fdc30735970a506b3fc1104fad5fe341831d8eaed368f47",
+      "integration_hash": "28c28d0c01720da246bd1954e3583e2323b83d694fcc546af556d4c66b53bf7a",
+      "outputs": [
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/bedroom_lamps_01_trans",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/bedroom_lamps_02_trans",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/bedroom_lamps_03_trans",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/bedroom_lamps_04_trans"
+      ],
+      "processed_at": "2026-12-16T23:46:06+00:00"
+    },
+    "scenes/S04_schlafzimmer_growzelt/l2_dynamic/bedroom_loops__loop4x3__s_NEW.jpg": {
+      "sha256": "0eec8fc4ccfa3e26f5db3912f6d29764cac689d4ef89fafeae0aab06f54b74d0",
+      "processor_version": "2.7.0",
+      "params_hash": "faf7da9a92611c448c91c3a0a9f37cc1131ebcab19f44eabe6cc6afa6d3c2421",
+      "render_params_hash": "5f3564bf4b47725feea97ef5cd46f84fb50ecae25467548e69e484da9cb45d19",
+      "integration_hash": "119a2c93727ab913fba1163afb27fecad4fa691f5768e0de02b22a6204d8811a",
+      "outputs": [
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/bedroom_loops_trans_g01_f01",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/bedroom_loops_trans_g01_f02",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/bedroom_loops_trans_g01_f03",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/bedroom_loops_trans_g01_f04",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/bedroom_loops_trans_g02_f01",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/bedroom_loops_trans_g02_f02",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/bedroom_loops_trans_g02_f03",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/bedroom_loops_trans_g02_f04",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/bedroom_loops_trans_g03_f01",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/bedroom_loops_trans_g03_f02",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/bedroom_loops_trans_g03_f03",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/bedroom_loops_trans_g03_f04"
+      ],
+      "processed_at": "2026-12-16T23:46:06+00:00"
+    },
+    "scenes/S04_schlafzimmer_growzelt/l2_dynamic/bedside_lamps_plants__grid3x2__s_NEW.jpg": {
+      "sha256": "63e731b5c7e4864a6c612abba46a56e81a07c95b0b667584763431ce79e85013",
+      "processor_version": "2.7.0",
+      "params_hash": "74d08671c5c9fd6b51fc4b11c96df60d25d1282105c33cbcf34b7e12370dbe2c",
+      "render_params_hash": "e91efbd8817019a903d109e39b4d7049f355d00036ee5e23b6da7d46c139173d",
+      "integration_hash": "c4877f846b24ad7dc12e22e8da0d395e788a799130ecb2396c598635176e08ae",
+      "outputs": [
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/bedside_lamps_plants_01_trans",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/bedside_lamps_plants_02_trans",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/bedside_lamps_plants_03_trans",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/bedside_lamps_plants_04_trans",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/bedside_lamps_plants_05_trans",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/bedside_lamps_plants_06_trans"
+      ],
+      "processed_at": "2026-12-16T23:46:06+00:00"
+    },
+    "scenes/S04_schlafzimmer_growzelt/l2_dynamic/curtains_wall_decor__grid3x2__s_NEW.jpg": {
+      "sha256": "d482d72ad28f3393ccf71d4b1747bf881885ae3bfc1f5f1502bcf0fbb68467b7",
+      "processor_version": "2.7.0",
+      "params_hash": "3885cb0377268be48856c175ab1eba6f9ecdc68e18c05faa1f9cb05d278d9326",
+      "render_params_hash": "e91efbd8817019a903d109e39b4d7049f355d00036ee5e23b6da7d46c139173d",
+      "integration_hash": "c95ba9302d33532326d0b54ac57686d63ff064cfdd8cd664d8c0bd18fccb84e6",
+      "outputs": [
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/curtains_wall_decor_01_trans",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/curtains_wall_decor_02_trans",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/curtains_wall_decor_03_trans",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/curtains_wall_decor_04_trans",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/curtains_wall_decor_05_trans",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/curtains_wall_decor_06_trans"
+      ],
+      "processed_at": "2026-12-16T23:46:06+00:00"
+    },
+    "scenes/S04_schlafzimmer_growzelt/l2_dynamic/growtent_outside_seq__loop2x2__xl_NEW.jpg": {
+      "sha256": "3f60d12b20a6ba430d192319bfb9079923c1ec774250f86d5dfb6e17ca9a25de",
+      "processor_version": "2.7.0",
+      "params_hash": "2432282aafdaae30b747e64e070ae148fefc21d441e5280771dba5b940138ed3",
+      "render_params_hash": "0633cd4131e5d40178ec34c918dd1ee425499cb746608a087dd7c873b03d01fb",
+      "integration_hash": "94121fd66dff17dc14b5102b0bbce21dcad2a775af4962b2b7124121575405d8",
+      "outputs": [
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/growtent_outside_seq_trans_f01",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/growtent_outside_seq_trans_f02",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/growtent_outside_seq_trans_f03",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/growtent_outside_seq_trans_f04"
+      ],
+      "processed_at": "2026-12-16T23:46:06+00:00"
+    },
+    "scenes/S04_schlafzimmer_growzelt/l2_dynamic/nightstand_swap_props__grid4x3__xs_NEW.jpg": {
+      "sha256": "0a173a268e249f62113dc0b8ce715c654905d46e70e0dec357b7a614fe4d8518",
+      "processor_version": "2.7.0",
+      "params_hash": "52d31a71f162e5edb789f979bfd9074bd57b99f38fc51300d21ae7416484d5ff",
+      "render_params_hash": "0d4d2552429b41243b71c47b146cdcde1a05b287a0d3128de64c89eb12813b0f",
+      "integration_hash": "0d8a172e95797b14672c0345f91c49435e58e471244a6b9ce7a17e13969d1b34",
+      "outputs": [
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/nightstand_swap_props_01_trans",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/nightstand_swap_props_02_trans",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/nightstand_swap_props_03_trans",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/nightstand_swap_props_04_trans",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/nightstand_swap_props_05_trans",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/nightstand_swap_props_06_trans",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/nightstand_swap_props_07_trans",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/nightstand_swap_props_08_trans",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/nightstand_swap_props_09_trans",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/nightstand_swap_props_10_trans",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/nightstand_swap_props_11_trans",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/nightstand_swap_props_12_trans"
+      ],
+      "processed_at": "2026-12-16T23:46:06+00:00"
+    },
+    "scenes/S04_schlafzimmer_growzelt/l2_dynamic/room_furniture_m__grid3x2__m_NEW.jpg": {
+      "sha256": "7cb00c8b7d69e9f404f0677e4847d942f50b370a598276006cc9461b106b157c",
+      "processor_version": "2.7.0",
+      "params_hash": "f741bc63633863692da3d8db8996b6f43c21f9580b4752c58320a3f5e1572657",
+      "render_params_hash": "72b923f391aa65128175e8dbde94c67c3b55a8a3ec21931d3277951f9bbe894d",
+      "integration_hash": "55532cc9d6e7b477efa5594bc4a6cdcce260f92df5fed6b3d032f7b5b57cec28",
+      "outputs": [
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/room_furniture_m_01_trans",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/room_furniture_m_02_trans",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/room_furniture_m_03_trans",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/room_furniture_m_04_trans",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/room_furniture_m_05_trans",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/room_furniture_m_06_trans"
+      ],
+      "processed_at": "2026-12-16T23:46:06+00:00"
+    },
+    "scenes/S04_schlafzimmer_growzelt/l2_dynamic/tent_interior_states__grid3x2__m_NEW.jpg": {
+      "sha256": "1b2bf0c47fb05b5d652b70a094ba38dcec534e5f84e3c0920d5df7c04ceddcfa",
+      "processor_version": "2.7.0",
+      "params_hash": "4b624f56bda70621a521447cdfb14c9251081590cfedbdb2d980c5d684a3498c",
+      "render_params_hash": "72b923f391aa65128175e8dbde94c67c3b55a8a3ec21931d3277951f9bbe894d",
+      "integration_hash": "a322576ccfa6d35cbe6d2fdc7cee13da8f7ec69d13ad576789669e777d16f47e",
+      "outputs": [
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/tent_interior_states_01_trans",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/tent_interior_states_02_trans",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/tent_interior_states_03_trans",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/tent_interior_states_04_trans",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/tent_interior_states_05_trans",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/tent_interior_states_06_trans"
+      ],
+      "processed_at": "2026-12-16T23:46:06+00:00"
+    },
+    "scenes/S04_schlafzimmer_growzelt/l2_dynamic/tent_micro_loops__loop4x2__s_NEW.jpg": {
+      "sha256": "f163ce1309474a420a09f7b24b260bd0773d13b59ecb01eb538d94dfd674fa2c",
+      "processor_version": "2.7.0",
+      "params_hash": "a74751b2ebd156b2d0802fea4105066b386210d7e9e0e56f25ddc54cef8f7896",
+      "render_params_hash": "d32a4974a86e7e68015ed47b903be6076e4e0476866f78e0ab2d0fb62a331b6a",
+      "integration_hash": "d1a3e697549819fe30117b8cda465a7fd721255023f4e6adc8370e706708346c",
+      "outputs": [
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/tent_micro_loops_trans_g01_f01",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/tent_micro_loops_trans_g01_f02",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/tent_micro_loops_trans_g01_f03",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/tent_micro_loops_trans_g01_f04",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/tent_micro_loops_trans_g02_f01",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/tent_micro_loops_trans_g02_f02",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/tent_micro_loops_trans_g02_f03",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/tent_micro_loops_trans_g02_f04"
+      ],
+      "processed_at": "2026-12-16T23:46:06+00:00"
+    },
+    "scenes/S04_schlafzimmer_growzelt/l2_dynamic/tent_zipper_seq_f01__full__raw_NEW.jpg": {
+      "sha256": "4ae2e288866404dd613fb5b3b4d13a3a1963e08eefdc1213993ecc83bcada1a9",
+      "processor_version": "2.7.0",
+      "params_hash": "15df325fabf81c9990c2745579b9277e24f8a006a472eb951b40745c6d65cd80",
+      "render_params_hash": "eac8190722385869de7cc57fd37906989a245651233360420f468f90e2f5422a",
+      "integration_hash": "836adff80e5af8a74ce0f4cbb50ac998f7ce390a3f241c1d262ea26126f2e7ab",
+      "outputs": [
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/tent_zipper_seq_f01_full"
+      ],
+      "processed_at": "2026-12-16T23:46:06+00:00"
+    },
+    "scenes/S04_schlafzimmer_growzelt/l2_dynamic/tent_zipper_seq_f02__full__raw_NEW.jpg": {
+      "sha256": "0c259db630b3389b58816e152d99215b1dc996804651a15959e40d2b743313f3",
+      "processor_version": "2.7.0",
+      "params_hash": "275b71016eec30f208b163279fe27051abdb6fe1f8bc55c77e0a39e089a3f047",
+      "render_params_hash": "eac8190722385869de7cc57fd37906989a245651233360420f468f90e2f5422a",
+      "integration_hash": "57600b05442773f13820761dffce7554b165f26683e10d244d9839e409cc14e3",
+      "outputs": [
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/tent_zipper_seq_f02_full"
+      ],
+      "processed_at": "2026-12-16T23:46:06+00:00"
+    },
+    "scenes/S04_schlafzimmer_growzelt/l2_dynamic/tent_zipper_seq_f03__full__raw_NEW.jpg": {
+      "sha256": "ab676932a7bee7c06eeae25e874db9cbef5c0136d7c354fcc13b5d2aeeaca093",
+      "processor_version": "2.7.0",
+      "params_hash": "be2000d1a37310d4ee6bff77f5f9116e6f33932fc3b02976d344a8ac1e89e80e",
+      "render_params_hash": "eac8190722385869de7cc57fd37906989a245651233360420f468f90e2f5422a",
+      "integration_hash": "82b2db9b46c3db615bf7dc6dede7a5ea17126e28848f6c266092964dc251bda2",
+      "outputs": [
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/tent_zipper_seq_f03_full"
+      ],
+      "processed_at": "2026-12-16T23:46:06+00:00"
+    },
+    "scenes/S04_schlafzimmer_growzelt/l2_dynamic/tent_zipper_seq_f04__full__raw_NEW.jpg": {
+      "sha256": "b8f5858d88d94e5fe6dd39b63687c73b303707057a93cd667740d725b8af8ad4",
+      "processor_version": "2.7.0",
+      "params_hash": "2782fbc299abc7e17afc2820f8b3d5438e889923274aec9b69c610c93ca7accd",
+      "render_params_hash": "eac8190722385869de7cc57fd37906989a245651233360420f468f90e2f5422a",
+      "integration_hash": "93b583fcd8b51b60eda254d1dbffefda7057f686e16974d04a0f9fcf11b9e4ae",
+      "outputs": [
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/tent_zipper_seq_f04_full"
+      ],
+      "processed_at": "2026-12-16T23:46:06+00:00"
+    },
+    "scenes/S04_schlafzimmer_growzelt/l2_dynamic/tent_zipper_seq_f05__full__raw_NEW.jpg": {
+      "sha256": "2286a7b68e91a4f5a628b1b3f63033a9e28ed1296ed7d7c85960a999d04fbdaf",
+      "processor_version": "2.7.0",
+      "params_hash": "7d81b4e5e139e14e53ada938c24e82729a41c2f42320c6a82bd2d44f64434643",
+      "render_params_hash": "eac8190722385869de7cc57fd37906989a245651233360420f468f90e2f5422a",
+      "integration_hash": "97d5810911b34e004a773bf2baf02578c2dc281e892c48a493e16dcd08d544e5",
+      "outputs": [
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/tent_zipper_seq_f05_full"
+      ],
+      "processed_at": "2026-12-16T23:46:06+00:00"
+    },
+    "scenes/S04_schlafzimmer_growzelt/l2_dynamic/tent_zipper_seq_f06__full__raw_NEW.jpg": {
+      "sha256": "c301666e566214e7a8a2af524675f9b74779068feeb5a95f4794e7de9c5d5ca5",
+      "processor_version": "2.7.0",
+      "params_hash": "81d3fea39ee83de4a88bef2d867e6092e10977cb21658961dad8f6214a57f341",
+      "render_params_hash": "eac8190722385869de7cc57fd37906989a245651233360420f468f90e2f5422a",
+      "integration_hash": "6cce68a028efa2ce3dadcc881a008520c030025998082828f4e133eb42d48800",
+      "outputs": [
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/tent_zipper_seq_f06_full"
+      ],
+      "processed_at": "2026-12-16T23:46:06+00:00"
+    },
+    "scenes/S04_schlafzimmer_growzelt/l2_dynamic/wardrobe_dresser__grid2x1__xl_NEW.jpg": {
+      "sha256": "d06a0bc000ddda1afa868d5f290ae24e8664d0d5310690cca745c81a247db1c6",
+      "processor_version": "2.7.0",
+      "params_hash": "dac86352e253eabe84d0ac22c9054c598ad2303b0a42ad10cf4491fce07a0082",
+      "render_params_hash": "768ac8377ab93f6512b81cef9f2d1ff4a9d5196c814b3a7676365285161124aa",
+      "integration_hash": "f35881205663354a043021308d2f84f2ed6e46d6fb217de8674588ad97d7a4ed",
+      "outputs": [
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/wardrobe_dresser_01_trans",
+        "scenes/S04_schlafzimmer_growzelt/l2_dynamic/wardrobe_dresser_02_trans"
+      ],
+      "processed_at": "2026-12-16T23:46:06+00:00"
+    },
+    "scenes/S04_schlafzimmer_growzelt/l3_occlusion/tent_door_frame__fulltrans__raw_NEW.jpg": {
+      "sha256": "cb3f59e3935841cb2a98f626cd1c0448dbfac2e77d8d53a08853ed29d672369d",
+      "processor_version": "2.7.0",
+      "params_hash": "537dfb537cd2919150cb9802c46276cded4860b629e83b6e437acaaaea0ef324",
+      "render_params_hash": "9683d8cf6055d25e3e130840c49422605c97048529e393774f2427349e6e285e",
+      "integration_hash": "44bf6e6d98ef604140673f608e643b7a26d7991cdda7eabf9f1abc1930820c42",
+      "outputs": [
+        "scenes/S04_schlafzimmer_growzelt/l3_occlusion/tent_door_frame_fulltrans"
+      ],
+      "processed_at": "2026-12-16T23:46:06+00:00"
+    },
+    "scenes/S04_schlafzimmer_growzelt/l4_fx_light/bedroom_lights_on__full__raw_NEW.jpg": {
+      "sha256": "5147da384cc9fa9908941835e6e2d1ba5d0d87c73d83d614b5a81952d369f9ff",
+      "processor_version": "2.7.0",
+      "params_hash": "91888cc4243c92bf2fe10b7e964456ddb7fa02748d2d026180e97df554fd199d",
+      "render_params_hash": "308e7b285cf7739699d9c92e0e9a577381f3ab9bafddcaea5573702da55c7daa",
+      "integration_hash": "cb38ec6dbf5d5c8c4ebdcd4f0cf5770ed4a0b93693b28f010266aa50c61719cd",
+      "outputs": [
+        "scenes/S04_schlafzimmer_growzelt/l4_fx_light/bedroom_lights_on_full"
+      ],
+      "processed_at": "2026-12-16T23:46:06+00:00"
+    },
+    "scenes/S04_schlafzimmer_growzelt/l4_fx_light/tent_humidity_mist__full__raw_NEW.jpg": {
+      "sha256": "4a1e4b6733ecad37799971b88c8e2b7f1a411e845379f84f7dcd2ada44ea6762",
+      "processor_version": "2.7.0",
+      "params_hash": "80ab219d94cf20a3f61cff2918d6ba8de9347c90b594582c6d0ab632180b520a",
+      "render_params_hash": "308e7b285cf7739699d9c92e0e9a577381f3ab9bafddcaea5573702da55c7daa",
+      "integration_hash": "2691207fd79a8e77d4c3f4a1d2b5ba42e4b87ecba24921e1c70e8e0f5e2121b5",
+      "outputs": [
+        "scenes/S04_schlafzimmer_growzelt/l4_fx_light/tent_humidity_mist_full"
+      ],
+      "processed_at": "2026-12-16T23:46:06+00:00"
+    },
+    "scenes/S04_schlafzimmer_growzelt/l4_fx_light/tent_led_fullspectrum__full__raw_NEW.jpg": {
+      "sha256": "d090c22cc7e086e97db96706c0eee3a3bcbf722df70872dec223c0ddd1203dc9",
+      "processor_version": "2.7.0",
+      "params_hash": "135e7e7ead7965034820c28a83af58f26996f1e3b537890bdc6e954ea932f572",
+      "render_params_hash": "308e7b285cf7739699d9c92e0e9a577381f3ab9bafddcaea5573702da55c7daa",
+      "integration_hash": "15c1521879f5807a8ef0eaeadb34873c7480df1b0850e86fdb72129c03b031d3",
+      "outputs": [
+        "scenes/S04_schlafzimmer_growzelt/l4_fx_light/tent_led_fullspectrum_full"
+      ],
+      "processed_at": "2026-12-16T23:46:06+00:00"
+    },
+    "scenes/S04_schlafzimmer_growzelt/l4_fx_light/tent_led_magenta__full__raw_NEW.jpg": {
+      "sha256": "cb49863ea9ab016964491d417e6b2500f5dbbe5210239e9292bf8416516eed6f",
+      "processor_version": "2.7.0",
+      "params_hash": "6b687075028f192c7bedba34d4da5cf19a3aeaac3cd3e35bcac1851b6d789b91",
+      "render_params_hash": "308e7b285cf7739699d9c92e0e9a577381f3ab9bafddcaea5573702da55c7daa",
+      "integration_hash": "c378086f172d8cbbb997bb7fb91bf7f34cd4198f57b475806551aba6eb2c6cf9",
+      "outputs": [
+        "scenes/S04_schlafzimmer_growzelt/l4_fx_light/tent_led_magenta_full"
+      ],
+      "processed_at": "2026-12-16T23:46:06+00:00"
+    },
+    "scenes/S04_schlafzimmer_growzelt/l4_fx_light/tent_light_spill_magenta__full__raw_NEW.jpg": {
+      "sha256": "4b4d2797a7ff9d024da7e18a98814cfc3933eeb20c7fdb52aa3f3f0539691435",
+      "processor_version": "2.7.0",
+      "params_hash": "afae18acb3671ff0acb0e13cb09454b5faa5b207e7e5db68d4f962e9216ea462",
+      "render_params_hash": "308e7b285cf7739699d9c92e0e9a577381f3ab9bafddcaea5573702da55c7daa",
+      "integration_hash": "8ff2d92d343406e8fd4b528df20f66cf7c597f858a2d4d464a4c9b8ef50510e0",
+      "outputs": [
+        "scenes/S04_schlafzimmer_growzelt/l4_fx_light/tent_light_spill_magenta_full"
+      ],
+      "processed_at": "2026-12-16T23:46:06+00:00"
+    },
+    "scenes/S04_schlafzimmer_growzelt/l4_fx_light/tent_light_spill_white__full__raw_NEW.jpg": {
+      "sha256": "0ee7bc3dff53b96f13ebb6861effc6942cd026ac2465924027ead89ed2a906a2",
+      "processor_version": "2.7.0",
+      "params_hash": "ebe3d1d4b7d06f68866eb8a689dac0a81abacb827da95fa6f4b777213352eeb2",
+      "render_params_hash": "308e7b285cf7739699d9c92e0e9a577381f3ab9bafddcaea5573702da55c7daa",
+      "integration_hash": "a342425631df258ad027bc2f41116f17babc8c979c0214bbdf366aa3bb8cc7e5",
+      "outputs": [
+        "scenes/S04_schlafzimmer_growzelt/l4_fx_light/tent_light_spill_white_full"
+      ],
+      "processed_at": "2026-12-16T23:46:06+00:00"
+    },
+    "scenes/S04_schlafzimmer_growzelt/l4_fx_light/window_sunbeams_morning__full__raw_NEW.jpg": {
+      "sha256": "7bbe3d54ff416164ddea164b02f5da7428e07ff22f636b8c7394e66b08f5dc9e",
+      "processor_version": "2.7.0",
+      "params_hash": "ae6d243bdafd53541ae050a525d4067fd7e16b36563b700ec002b88776e4913f",
+      "render_params_hash": "308e7b285cf7739699d9c92e0e9a577381f3ab9bafddcaea5573702da55c7daa",
+      "integration_hash": "bed691676dc994ad936375a70d95b7926bc17ca3e9b38d3e082c73a4599dad98",
+      "outputs": [
+        "scenes/S04_schlafzimmer_growzelt/l4_fx_light/window_sunbeams_morning_full"
+      ],
+      "processed_at": "2026-12-16T23:46:06+00:00"
     }
   }
 }
