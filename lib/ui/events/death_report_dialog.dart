@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:growcrafter_academy/core/events/game_event.dart';
 import 'package:growcrafter_academy/core/sim/harvest/death_report.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
+import 'package:growcrafter_academy/ui/comic/comic_panel.dart';
 
 /// Explains a plant death, recent conditions and related learning content.
 class DeathReportDialog extends StatelessWidget {
@@ -26,7 +27,7 @@ class DeathReportDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     return Dialog(
       key: const Key('death-report-dialog'),
-      child: ConstrainedBox(
+      child: ComicPanel(child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 720, maxHeight: 680),
         child: Padding(
           padding: const EdgeInsets.all(24),
@@ -191,7 +192,7 @@ class DeathReportDialog extends StatelessWidget {
             ],
           ),
         ),
-      ),
+      )),
     );
   }
 
