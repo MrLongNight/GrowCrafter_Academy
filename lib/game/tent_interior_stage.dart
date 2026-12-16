@@ -62,6 +62,13 @@ class _TentRoomPainter extends CustomPainter {
     canvas.drawRect(Rect.fromLTWH(size.width * .08, size.height * .08, size.width * .84, size.height * .84), Paint()..color = const Color(0xFF2B2B33));
     canvas.drawRect(Rect.fromLTWH(size.width * .12, size.height * .12, size.width * .76, size.height * .76), Paint()..color = const Color(0xFFC9D1D6));
     if (isOpen) {
+      // Dynamic lamp suspension and equipment cabling are drawn by the stage,
+      // never baked into the product sprites.
+      canvas.drawLine(Offset(size.width * .35, size.height * .25), Offset(size.width * .35, size.height * .35), Paint()..color = const Color(0xFF70777B)..strokeWidth = 3);
+      canvas.drawLine(Offset(size.width * .65, size.height * .25), Offset(size.width * .65, size.height * .35), Paint()..color = const Color(0xFF70777B)..strokeWidth = 3);
+      canvas.drawLine(Offset(size.width * .35, size.height * .35), Offset(size.width * .65, size.height * .35), ink..strokeWidth = 4);
+      final cable = Paint()..color = const Color(0xFF3B2A20)..strokeWidth = 2;
+      canvas.drawPath(Path()..moveTo(size.width * .84, size.height * .46)..lineTo(size.width * .9, size.height * .46)..lineTo(size.width * .9, size.height * .88), cable);
       for (final y in [.18, .24]) {
         canvas.drawLine(Offset(size.width * .14, size.height * y), Offset(size.width * .86, size.height * y), ink..strokeWidth = 5);
       }
@@ -69,6 +76,9 @@ class _TentRoomPainter extends CustomPainter {
       for (var i = 0; i < 3; i++) {
         final x = size.width * (.3 + i * .2);
         canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(x - 18, size.height * .69, 36, size.height * .16), const Radius.circular(7)), Paint()..color = const Color(0xFFB67B4B));
+        canvas.drawLine(Offset(x, size.height * .69), Offset(x, size.height * .53), Paint()..color = const Color(0xFF3E7F3A)..strokeWidth = 4);
+        canvas.drawCircle(Offset(x - 10, size.height * .57), 8, Paint()..color = const Color(0xFF5FAE4B));
+        canvas.drawCircle(Offset(x + 10, size.height * .59), 8, Paint()..color = const Color(0xFF5FAE4B));
       }
     } else {
       canvas.drawLine(Offset(size.width * .5, size.height * .1), Offset(size.width * .5, size.height * .91), ink..strokeWidth = 3);
