@@ -448,17 +448,13 @@ class DriveImportTests(unittest.TestCase):
                 dest.mkdir(parents=True, exist_ok=True)
                 manifest = {"scene_id": "S06_stadtstrasse_02", "assets": [{
                     "id": "street",
+                    "source_filename": "street.png",
                     "repo_path": "game_assets/scenes/S06_stadtstrasse_02/l1_base/street__full__raw_NEW.png",
                 }]}
-                mapping = {"items": [
-                    {"source_filename": "street.png", "repo_target_path": "game_assets/scenes/S06_stadtstrasse_02/l1_base/street__full__raw_NEW.png"},
-                    {"source_filename": "room.png", "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l1_base/room__full__raw_NEW.png"},
-                ]}
                 (dest / "S06_stadtstrasse_02_manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
                 (dest / "S06_stadtstrasse_02_summary.md").write_text(
-                    "| Asset |\\n|---|\\n| street__full__raw_NEW.png |\\n", encoding="utf-8"
+                    "| Asset |\n|---|\n| street__full__raw_NEW.png |\n", encoding="utf-8"
                 )
-                (dest / "transfer_mapping.json").write_text(json.dumps(mapping), encoding="utf-8")
                 (dest / "S03_wohnzimmer_manifest.json").write_text("{}", encoding="utf-8")
                 (dest / "street.png").write_bytes(b"street")
                 (dest / "room.png").write_bytes(b"room")
@@ -628,15 +624,15 @@ class DriveHardeningTests(unittest.TestCase):
             dest.mkdir(parents=True, exist_ok=True)
             (dest / f"{self.SCENE}_manifest.json").write_text(json.dumps({
                 "scene_id": self.SCENE,
-                "assets": [{"id": "street", "repo_path": f"game_assets/scenes/{self.SCENE}/l1_base/street__full__raw_NEW.png"}],
+                "assets": [{
+                    "id": "street",
+                    "source_filename": "street.png",
+                    "repo_path": f"game_assets/scenes/{self.SCENE}/l1_base/street__full__raw_NEW.png",
+                }],
             }), encoding="utf-8")
             (dest / f"{self.SCENE}_summary.md").write_text(
-                "| Asset |\\n|---|\\n| street__full__raw_NEW.png |\\n", encoding="utf-8"
+                "| Asset |\n|---|\n| street__full__raw_NEW.png |\n", encoding="utf-8"
             )
-            (dest / "transfer_mapping.json").write_text(json.dumps({"items": [{
-                "source_filename": "street.png",
-                "repo_target_path": f"game_assets/scenes/{self.SCENE}/l1_base/street__full__raw_NEW.png",
-            }]}), encoding="utf-8")
             # Another scene's manifest and mapping disagree with the repository mapping.
             (dest / "S03_wohnzimmer_manifest.json").write_text(json.dumps({"items": [{
                 "source_filename": "room.png",
