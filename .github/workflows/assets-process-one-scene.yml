@@ -89,9 +89,9 @@ jobs:
         working-directory: tool/assets
         run: |
           set -Eeuo pipefail
-          mkdir -p build/logs
-          exec > >(tee -a "build/logs/unit_tests.log") 2>&1
-          trap 'status=$?; { echo "### Fehlerursache: unit_tests"; echo ""; printf "Fehlgeschlagener Befehl: %s\\n" "$BASH_COMMAND"; printf "Shell-Zeile: %s\\n" "$LINENO"; printf "Exitcode: %s\\n" "$status"; echo ""; echo "Log-Auszug:"; tail -n 60 "build/logs/unit_tests.log"; echo ""; } >> build/step_failure_diagnosis.md; exit "$status"' ERR
+          mkdir -p ../../build/logs
+          exec > >(tee -a "../../build/logs/unit_tests.log") 2>&1
+          trap 'status=$?; { echo "### Fehlerursache: unit_tests"; echo ""; printf "Fehlgeschlagener Befehl: %s\\n" "$BASH_COMMAND"; printf "Shell-Zeile: %s\\n" "$LINENO"; printf "Exitcode: %s\\n" "$status"; echo ""; echo "Log-Auszug:"; tail -n 60 "../../build/logs/unit_tests.log"; echo ""; } >> ../../build/step_failure_diagnosis.md; exit "$status"' ERR
           python -m unittest -v test_scene_action test_sync_drive_transfer test_two_pass_keyer test_plan_game_assets test_process_game_assets
       - name: Download selected scene from Drive using the established transfer pipeline
         id: download_scene
@@ -326,6 +326,7 @@ jobs:
             build/scene_process_exit_code
             build/scene_qa_validation.txt
             build/drive_download.log
+            build/logs/
             build/step_failure_diagnosis.md
             game_assets/scenes/${{ inputs.scene_id }}/${{ inputs.scene_id }}_manifest.json
             game_assets/scenes/${{ inputs.scene_id }}/${{ inputs.scene_id }}_summary.md
