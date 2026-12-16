@@ -14,8 +14,19 @@ enum TentZone { ceiling, lamp, poleWall, floorPots, floorUtility }
 
 class _TentInteriorStageState extends State<TentInteriorStage> {
   bool _isOpen = false;
+  bool _approaching = false;
+
   void _openTent() {
-    setState(() => _isOpen = true);
+    if (_approaching) return;
+    setState(() => _approaching = true);
+  }
+
+  void _finishApproach() {
+    if (!_approaching) return;
+    setState(() {
+      _approaching = false;
+      _isOpen = true;
+    });
     widget.onOpenTent?.call();
   }
 
@@ -26,11 +37,23 @@ class _TentInteriorStageState extends State<TentInteriorStage> {
       decoration: BoxDecoration(color: const Color(0xFFF2D9B3), border: Border.all(color: const Color(0xFF3B2A20), width: 4), borderRadius: BorderRadius.circular(14)),
       child: Stack(children: [
         Positioned.fill(child: CustomPaint(painter: _TentRoomPainter(isOpen: _isOpen))),
-        if (!_isOpen)
-          Center(child: Semantics(button: true, label: 'Growzelt öffnen', child: FilledButton.icon(
-            key: const Key('tent-open'), onPressed: _openTent, icon: const Icon(Icons.unfold_more), label: const Text('Reißverschluss öffnen'),
-          )))
-        else ...[
+        if (!_isOpen) ...[
+          Center(child: Semantics(button: true, label: 'Zum Growzelt gehen', child: FilledButton.icon(
+            key: const Key('tent-open'), onPressed: _approaching ? null : _openTent,
+            icon: const Icon(Icons.directions_walk), label: Text(_approaching ? 'Zum Zelt gehen …' : 'Zum Zelt gehen'),
+          ))),
+          Positioned.fill(
+            child: IgnorePointer(
+              child: AnimatedAlign(
+                alignment: _approaching ? const Alignment(0, 0.18) : const Alignment(-0.82, 0.78),
+                duration: const Duration(milliseconds: 550),
+                curve: Curves.easeInOut,
+                onEnd: _finishApproach,
+                child: const Icon(Icons.person, size: 38, color: Color(0xFF3B2A20)),
+              ),
+            ),
+          ),
+        ] else ...[
           _zoneButton(TentZone.ceiling, 'Abluft', const Alignment(0, -0.78)),
           _zoneButton(TentZone.lamp, 'Lampe', const Alignment(0, -0.25)),
           _zoneButton(TentZone.poleWall, 'Sensoren & Lüfter', const Alignment(-0.72, 0.1)),
