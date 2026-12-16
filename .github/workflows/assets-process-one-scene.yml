@@ -450,256 +450,77 @@ jobs:
           [[ "$qa_status" == "0" ]] || errors+=("QA nicht erfolgreich (Exitcode: $qa_status).")
           [[ "$publish_status" == success:* ]] || errors+=("Veröffentlichung nicht erfolgreich: $publish_status")
           if [[ "${#errors[@]}" -gt 0 ]]; then
-            {
-              echo "### Gesamtstatus: FEHLGESCHLAGEN"
-              echo ""
-              printf -- '- %s\n' "${errors[@]}"
-              echo ""
-              if [[ -s build/step_failure_diagnosis.md ]]; then
-                echo "### Konkrete Fehlerursachen aller fehlgeschlagenen Schritte"
-                echo ""
-                cat build/step_failure_diagnosis.md
-                echo ""
-              fi
-              echo "Details: [vollständige Action-Logs]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)"
-            } >> "$GITHUB_STEP_SUMMARY"
-            printf '::error::%s\n' "${errors[@]}"
+            printf '::error::%s\\n' "${errors[@]}"
             exit 1
           fi
           echo "### Gesamtstatus: ERFOLGREICH" >> "$GITHUB_STEP_SUMMARY"
           echo ""
           echo "Processing, QA und Veröffentlichung auf main waren erfolgreich. QA-Freigabe/Promotion bleibt eine separate manuelle Entscheidung." >> "$GITHUB_STEP_SUMMARY"
           echo "One Scene pipeline completed."
-      - name: Summarize all One Scene step outcomes
+      - name: Write concise One Scene summary
         id: run_summary
         if: always()
         env:
+          SCENE_ID: ${{ inputs.scene_id }}
           JOB_STATUS: ${{ job.status }}
-          CHECKOUT: ${{ steps.checkout.outcome }}
-          SETUP_PYTHON: ${{ steps.setup_python.outcome }}
-          INSTALL_DEPS: ${{ steps.install_dependencies.outcome }}
-          RESOLVE_SCENE: ${{ steps.resolve_scene_id.outcome }}
-          VALIDATE_SCENE: ${{ steps.validate_scene_id.outcome }}
           UNIT_TESTS: ${{ steps.unit_tests.outcome }}
           DOWNLOAD_SCENE: ${{ steps.download_scene.outcome }}
           IMPORT_DOCS: ${{ steps.import_documents.outcome }}
           RESOLVE_DOCS: ${{ steps.resolve_documents.outcome }}
           BUILD_PLAN: ${{ steps.build_plan.outcome }}
-          DRY_RUN_REPORT: ${{ steps.dry_run_report.outcome }}
           PROCESS_IMAGES: ${{ steps.process_images.outcome }}
           VERIFY_PROCESSING: ${{ steps.verify_processing.outcome }}
-          UPLOAD_QA: ${{ steps.upload_qa.outcome }}
           PUBLISH_SCENE: ${{ steps.publish_scene.outcome }}
-          FINAL_GATE: ${{ steps.final_gate.outcome }}
           DRY_RUN: ${{ inputs.dry_run }}
         run: |
           python - <<'PY'
-          import json
+          import json, os
           from pathlib import Path
-
-          summary = Path(__import__("os").environ["GITHUB_STEP_SUMMARY"])
-          def read_json(path):
-              file = Path(path)
-              if not file.is_file():
-                  return None
+          e=os.environ
+          out=["## One Scene","",f"**Ergebnis:** {'ERFOLGREICH' if e['JOB_STATUS']=='success' else 'FEHLGESCHLAGEN'}",f"**Szene:** {e['SCENE_ID']}"]
+          steps=[("Unit-Tests",e.get("UNIT_TESTS","")),("Drive-Download",e.get("DOWNLOAD_SCENE","")),("Dokumentenimport",e.get("IMPORT_DOCS","")),("Manifest-Prüfung",e.get("RESOLVE_DOCS","")),("Verarbeitungsplan",e.get("BUILD_PLAN","")),("Bildverarbeitung",e.get("PROCESS_IMAGES","")),("QA-Prüfung",e.get("VERIFY_PROCESSING","")),("Veröffentlichung",e.get("PUBLISH_SCENE",""))]
+          failed=[x for x in steps if x[1]=="failure"]
+          if failed:
+              name,_=failed[0]
+              out+=["",f"**Fehlgeschlagen bei:** {name}"]
+              log=Path("build/logs/unit_tests.log")
+              if name=="Unit-Tests" and log.is_file():
+                  rows=log.read_text(encoding="utf-8",errors="replace").splitlines()
+                  details=[x.strip() for x in rows if any(k in x for k in ("FAIL:","ERROR:","AssertionError:","ImportError:","SyntaxError:"))]
+                  out += [f"- {x}" for x in details[-3:]]
+              diagnosis=Path("build/step_failure_diagnosis.md")
+              if diagnosis.is_file():
+                  rows=diagnosis.read_text(encoding="utf-8",errors="replace").splitlines()
+                  for row in rows:
+                      if row.startswith(("Fehlgeschlagener Befehl:","Exitcode:")): out.append(f"- {row}")
+              out+=["","Weitere Schritte wurden deshalb übersprungen."]
+          elif e.get("DRY_RUN")=="true":
+              out+=["","Dry-run abgeschlossen; keine Bildverarbeitung."]
+          else:
+              out+=["","Download, Import, Manifest-Prüfung, Verarbeitung, QA und Veröffentlichung erfolgreich."]
+          def read(p):
               try:
-                  value = json.loads(file.read_text(encoding="utf-8-sig"))
-                  return value if isinstance(value, dict) else None
-              except (OSError, UnicodeError, json.JSONDecodeError) as exc:
-                  return {"_read_error": f"{type(exc).__name__}: {exc}"}
-
-          def bullet_lines(lines, empty="Keine Einträge."):
-              return "\n".join(f"- {line}" for line in lines) if lines else f"- {empty}"
-
-          imports = read_json("build/import_report.json") or {}
-          sync = read_json("build/asset-qa/scene_sync_report.json") or {}
-          selection = read_json("build/scene_selection.json") or {}
-          plan = read_json("build/plan.json") or {}
-          process = read_json("build/asset-qa/process_result.json") or {}
-          output = ["", "## Importierte Dokumente und Assets", ""]
-          if imports.get("_read_error"):
-              output.append(f"Importbericht konnte nicht gelesen werden: {imports['_read_error']}")
-          imported_scenes = imports.get("scenes", [])
-          if isinstance(imported_scenes, list) and imported_scenes:
-              output.append("### Importierte Dateien")
-              for item in imported_scenes:
-                  if not isinstance(item, dict):
-                      continue
-                  scene = item.get("scene", "unbekannte Szene")
-                  output.append(
-                      f"- **{scene}**: Manifest `{item.get('manifest', 'n/a')}`; "
-                      f"Zusammenfassung/Guide `{item.get('guide', 'n/a')}`; "
-                      f"Batch `{item.get('batch', 'n/a')}`; "
-                      f"{item.get('assets', 0)} importierte Asset-Einträge; "
-                      f"{item.get('total_index_assets', 0)} Einträge im Gesamtindex."
-                  )
-                  output.append(
-                      f"  - Erzeugt/aktualisiert: `game_assets/scenes/{scene}/ASSET_MANIFEST.json`, "
-                      f"`INTEGRATION_GUIDE.md`, `ASSET_IMPORT_INDEX.json` "
-                      f"und Batch-Archiv `_batches/{item.get('batch', 'n/a')}/`."
-                  )
-          else:
-              output.append("Keine Dokumente erfolgreich importiert (Import-Schritt ggf. nicht erreicht oder fehlgeschlagen).")
-          output.append("")
-          output.append("### Drive-Download und Datei-Zuordnung")
-          output.append("")
-          transfer_root = Path("build/drive-transfer")
-          downloaded_files = sorted(path for path in transfer_root.rglob("*") if path.is_file()) if transfer_root.is_dir() else []
-          output.append("#### Vollständige Drive-Download-Dateiliste")
-          output.append(bullet_lines([
-              f"`{path.relative_to(transfer_root).as_posix()}` ({path.stat().st_size} Bytes)"
-              for path in downloaded_files
-          ], "Keine Dateien im Transfer-Verzeichnis gefunden."))
-          output.append("")
-          if sync:
-              output.append(f"- Szene: **{sync.get('scene_id', 'unbekannt')}**")
-              output.append(f"- Heruntergeladene Dateien insgesamt: **{sync.get('downloaded', 'n/a')}**")
-              output.append(f"- Manifest-Einträge: **{sync.get('manifest_asset_count', 'n/a')}**")
-              transfers = sync.get("transfers", [])
-              output.append(f"- Erfolgreich zugeordnete/importierte Bilddateien: **{len(transfers) if isinstance(transfers, list) else 0}**")
-              output.append("")
-              output.append("#### Importierte Dateien")
-              mapped_lines = []
-              for item in transfers if isinstance(transfers, list) else []:
-                  if isinstance(item, dict):
-                      mapped_lines.append(
-                          f"`{item.get('source', '?')}` → `{item.get('target') or item.get('repo_target_path', '?')}` "
-                          f"({item.get('status', 'status unbekannt')})"
-                      )
-              output.append(bullet_lines(mapped_lines, "Keine Bilddateien zugeordnet/importiert."))
-              unmapped = sync.get("unmapped_sources", [])
-              output.append("")
-              output.append("#### Nicht zugeordnete Drive-Dateien")
-              output.append(bullet_lines([f"`{name}`" for name in unmapped if isinstance(name, str)] if isinstance(unmapped, list) else []))
-              outside = sync.get("out_of_scene_sources", [])
-              output.append("")
-              output.append("#### Dateien außerhalb der ausgewählten Szene")
-              output.append(bullet_lines([f"`{name}`" for name in outside if isinstance(name, str)] if isinstance(outside, list) else []))
-              sync_errors = sync.get("errors", [])
-              output.append("")
-              output.append("#### Transferfehler")
-              output.append(bullet_lines([str(error) for error in sync_errors] if isinstance(sync_errors, list) else []))
-          else:
-              output.append("Kein scene_sync_report.json vorhanden: Der Download-/Transfer-Schritt wurde nicht abgeschlossen oder nicht erreicht.")
-          output.append("")
-          output.append("### Manifest-Auflösung und Verarbeitungsplan")
-          output.append("")
-          if selection:
-              sources = selection.get("sources", [])
-              available = sum(1 for source in sources if isinstance(source, dict) and source.get("available_locally"))
-              output.append(f"- Manifest-Quellen: **{len(sources) if isinstance(sources, list) else 0}**")
-              output.append(f"- Lokal verfügbare Quellen: **{available}**")
-              output.append(f"- Fehlende Quellen: **{max(0, len(sources) - available) if isinstance(sources, list) else 0}**")
-              for source in sources if isinstance(sources, list) else []:
-                  if isinstance(source, dict):
-                      output.append(f"  - {'OK' if source.get('available_locally') else 'FEHLT'}: `{source.get('declared', '?')}`")
-          else:
-              output.append("Keine scene_selection.json vorhanden; Manifest-Auflösung wurde nicht erreicht.")
-          if plan:
-              output.append(f"- Plan-Zähler: `{json.dumps(plan.get('counts', {}), ensure_ascii=False)}`")
-              for error in plan.get("errors", []) if isinstance(plan.get("errors", []), list) else []:
-                  output.append(f"- Planfehler: {error}")
-          output.append("")
-          output.append("### Import-, Mapping-, QA- und Verarbeitungswarnungen")
-          output.append("")
-          for key, label in (
-              ("errors", "Importfehler"), ("warnings", "Importwarnungen"),
-              ("conflicts", "Integrationskonflikte"),
-              ("unused_manifest_entries", "Nicht verwendete Manifest-Einträge"),
-              ("orphan_sources", "Nicht zugeordnete Quellen"),
-              ("unresolved_replacements", "Nicht auflösbare Replacement-Referenzen"),
-          ):
-              values = imports.get(key, [])
-              if isinstance(values, list) and values:
-                  output.append(f"**{label}:**")
-                  output.extend(f"- {value}" for value in values)
-          for key, label in (("failed_sources", "Fehlgeschlagene Bildquellen"), ("fail_frames", "QA-Fail-Frames"), ("unwaived_fail_frames", "Nicht freigegebene QA-Fail-Frames")):
-              values = process.get(key, [])
-              if isinstance(values, list) and values:
-                  output.append(f"**{label}:**")
-                  output.extend(f"- {value}" for value in values)
-          if len(output) <= 3:
-              output.append("Keine zusätzlichen Import-/Mapping-/QA-Fehlerdaten vorhanden.")
-          summary.open("a", encoding="utf-8").write("\n".join(output) + "\n")
+                  v=json.loads(Path(p).read_text(encoding="utf-8-sig"))
+                  return v if isinstance(v,dict) else {}
+              except (OSError,ValueError): return {}
+          imp=read("build/import_report.json")
+          scenes=imp.get("scenes",[])
+          if scenes:
+              out+=["","### Import"]
+              for s in scenes:
+                  if isinstance(s,dict): out.append(f"- Manifest: {s.get('manifest','—')}; Guide: {s.get('guide','—')}; Asset-Einträge: {s.get('assets',0)}")
+          sync=read("build/asset-qa/scene_sync_report.json")
+          if sync: out.append(f"- Drive-Dateien: {sync.get('downloaded','—')}; zugeordnet: {len(sync.get('transfers',[]))}; ohne Zuordnung: {len(sync.get('unmapped_sources',[]))}")
+          sel=read("build/scene_selection.json")
+          src=sel.get("sources",[])
+          if src:
+              missing=[x.get("declared","?") for x in src if isinstance(x,dict) and not x.get("available_locally")]
+              out.append(f"- Manifest-Quellen verfügbar: {len(src)-len(missing)}/{len(src)}")
+              out.extend(f"  - FEHLT: {x}" for x in missing[:6])
+              if len(missing)>6: out.append(f"  - … {len(missing)-6} weitere")
+          plan=read("build/plan.json")
+          if plan.get("counts"):
+              c=plan["counts"]
+              out+=["","### Verarbeitung",f"- Renderings: {c.get('render',0)}; Metadaten: {c.get('metadata_only',0)}; übersprungen: {c.get('skip',0)}"]
+          Path(e["GITHUB_STEP_SUMMARY"]).open("a",encoding="utf-8").write("\n".join(out)+"\n")
           PY
-          process_status="$(cat build/scene_process_exit_code 2>/dev/null || echo missing)"
-          qa_status="$(cat build/scene_qa_validation_exit_code 2>/dev/null || echo missing)"
-          publish_status="$(cat build/scene_publish_status.txt 2>/dev/null || echo not_run)"
-          {
-            echo "## One Scene – Run-Diagnose"
-            echo ""
-            echo "**Job-Ergebnis:** $JOB_STATUS"
-            echo ""
-            echo "| Schritt | Ergebnis |"
-            echo "|---|---|"
-            echo "| Checkout | ${CHECKOUT:-nicht gestartet} |"
-            echo "| Python einrichten | ${SETUP_PYTHON:-nicht gestartet} |"
-            echo "| Abhängigkeiten installieren | ${INSTALL_DEPS:-nicht gestartet} |"
-            echo "| Szenen-ID auflösen | ${RESOLVE_SCENE:-nicht gestartet} |"
-            echo "| Szenen-ID validieren | ${VALIDATE_SCENE:-nicht gestartet} |"
-            echo "| Unit-Tests | ${UNIT_TESTS:-nicht gestartet} |"
-            echo "| Drive-Download | ${DOWNLOAD_SCENE:-nicht gestartet} |"
-            echo "| Dokumente importieren | ${IMPORT_DOCS:-nicht gestartet} |"
-            echo "| Dokumente/Manifest auflösen | ${RESOLVE_DOCS:-nicht gestartet} |"
-            echo "| Plan erstellen | ${BUILD_PLAN:-nicht gestartet} |"
-            echo "| Dry-run-Bericht | ${DRY_RUN_REPORT:-nicht gestartet} |"
-            echo "| Bildverarbeitung (Step) | ${PROCESS_IMAGES:-nicht gestartet} |"
-            echo "| Bildverarbeitung (Exitcode) | $process_status |"
-            echo "| QA-Validierung (Step) | ${VERIFY_PROCESSING:-nicht gestartet} |"
-            echo "| QA-Validierung (Exitcode) | $qa_status |"
-            echo "| QA-Artefakt hochladen | ${UPLOAD_QA:-nicht gestartet} |"
-            echo "| Veröffentlichung (Step) | ${PUBLISH_SCENE:-nicht gestartet} |"
-            echo "| Veröffentlichung (Status) | $publish_status |"
-            echo "| Abschließender Gate | ${FINAL_GATE:-nicht gestartet} |"
-            echo ""
-            failed_steps=()
-            for item in \
-              "Checkout:$CHECKOUT" "Python einrichten:$SETUP_PYTHON" \
-              "Abhängigkeiten installieren:$INSTALL_DEPS" "Szenen-ID auflösen:$RESOLVE_SCENE" \
-              "Szenen-ID validieren:$VALIDATE_SCENE" "Unit-Tests:$UNIT_TESTS" \
-              "Drive-Download:$DOWNLOAD_SCENE" "Dokumente importieren:$IMPORT_DOCS" \
-              "Dokumente/Manifest auflösen:$RESOLVE_DOCS" "Plan erstellen:$BUILD_PLAN" \
-              "Dry-run-Bericht:$DRY_RUN_REPORT" "Bildverarbeitung:$PROCESS_IMAGES" \
-              "Verarbeitung validieren:$VERIFY_PROCESSING" "QA-Artefakt hochladen:$UPLOAD_QA" \
-              "Veröffentlichung auf main:$PUBLISH_SCENE" "Abschließender Gate:$FINAL_GATE"; do
-              step_name="${item%%:*}"
-              step_outcome="${item#*:}"
-              if [[ "$step_outcome" == "failure" || "$step_outcome" == "cancelled" ]]; then
-                failed_steps+=("$step_name ($step_outcome)")
-              fi
-            done
-            if [[ "$DRY_RUN" != "true" ]]; then
-              if [[ "$process_status" != "0" ]]; then
-                if [[ "$process_status" == "missing" ]]; then
-                  failed_steps+=("Bildverarbeitung (nicht gestartet – Folgefehler)")
-                else
-                  failed_steps+=("Bildverarbeitung (Exitcode $process_status)")
-                fi
-              fi
-              if [[ "$qa_status" != "0" ]]; then
-                if [[ "$qa_status" == "missing" ]]; then
-                  failed_steps+=("QA-Validierung (nicht gestartet – Folgefehler)")
-                else
-                  failed_steps+=("QA-Validierung (Exitcode $qa_status)")
-                fi
-              fi
-              if [[ "$publish_status" != success:* ]]; then
-                failed_steps+=("Veröffentlichung ($publish_status)")
-              fi
-            fi
-            echo "### Fehlgeschlagene Schritte"
-            echo ""
-            if [[ "${#failed_steps[@]}" -gt 0 ]]; then
-              printf -- '- %s\n' "${failed_steps[@]}"
-            else
-              echo "Keine einzelnen Schritte mit Ergebnis failure/cancelled gemeldet."
-            fi
-            echo ""
-            echo "### Vollständige Fehlerursachen"
-            echo ""
-            if [[ -s build/step_failure_diagnosis.md ]]; then
-              cat build/step_failure_diagnosis.md
-            else
-              echo "Keine Fehlerdiagnose-Datei erzeugt. Die fehlerhaften Schritte sind oben aufgelistet; Details stehen in deren Action-Logs."
-            fi
-          } >> "$GITHUB_STEP_SUMMARY"

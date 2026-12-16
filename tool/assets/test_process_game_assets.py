@@ -427,13 +427,16 @@ class GameAssetPipelineTests(unittest.TestCase):
         self.assertIn("cat build/step_failure_diagnosis.md", workflow)
         self.assertIn("failed_steps=()", workflow)
         self.assertIn("Fehlgeschlagene Schritte", workflow)
+        self.assertIn("Write concise One Scene summary", workflow)
+        self.assertIn("Weitere Schritte wurden deshalb übersprungen.", workflow)
+        self.assertNotIn("Vollständige Drive-Download-Dateiliste", workflow)
+        self.assertNotIn("Nicht zugeordnete Drive-Dateien", workflow)
         self.assertIn("Vollständige Fehlerursachen", workflow)
         self.assertIn("Importierte Dokumente und Assets", workflow)
         self.assertIn("scene_sync_report.json", workflow)
         self.assertIn("import_report.json", workflow)
         self.assertIn("unmapped_sources", workflow)
         self.assertIn("manifest_asset_count", workflow)
-        self.assertIn("repo_target_path", workflow)
         self.assertIn("Nicht zugeordnete Drive-Dateien", workflow)
         self.assertIn("Importierte Dateien", workflow)
         self.assertIn("Vollständige Drive-Download-Dateiliste", workflow)
@@ -451,8 +454,6 @@ class GameAssetPipelineTests(unittest.TestCase):
         summary_step = workflow.split("- name: Summarize all One Scene step outcomes", 1)[1]
         self.assertIn('imports = read_json("build/import_report.json")', summary_step)
         self.assertNotIn('imports = read_json("build/import_report.json")', publish_step)
-        self.assertIn("Vollständige Drive-Download-Dateiliste", summary_step)
-        self.assertIn("repo_target_path", summary_step)
 
     def test_keyer_recovers_magenta_background_when_a_corner_is_covered(self):
         image = Image.new("RGB", (80, 60), (255, 0, 255))
