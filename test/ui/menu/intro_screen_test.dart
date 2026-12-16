@@ -4,6 +4,13 @@ import 'package:growcrafter_academy/ui/menu/intro_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
+  testWidgets('shows the official GrowCrafter Academy logo', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(home: IntroScreen(onComplete: () {})),
+    );
+    expect(find.bySemanticsLabel('GrowCrafter Academy Logo'), findsOneWidget);
+  });
+
   testWidgets('intro can be skipped', (tester) async {
     var completed = false;
     await tester.pumpWidget(
