@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:growcrafter_academy/core/events/game_event.dart';
 import 'package:growcrafter_academy/ui/events/game_event_mapper.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
+import 'package:growcrafter_academy/ui/comic/comic_panel.dart';
 
 /// Presents the real-time and simulation results of an offline catch-up.
 class OfflineSummaryDialog extends StatelessWidget {
@@ -19,7 +20,7 @@ class OfflineSummaryDialog extends StatelessWidget {
       title: Text(
         AppLocalizations.of(context)!.offline_summary_while_you_were_away,
       ),
-      content: SingleChildScrollView(
+      content: ComicPanel(child: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -72,7 +73,7 @@ class OfflineSummaryDialog extends StatelessWidget {
             ],
           ],
         ),
-      ),
+      )),
       actions: [
         FilledButton(
           key: const Key('offline-summary-continue'),
