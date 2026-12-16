@@ -201,7 +201,7 @@ class _AcademyScreenState extends ConsumerState<AcademyScreen> {
           ],
         ],
       ),
-      body: ComicTabletFrame(child: FutureBuilder<AcademySkillTree>(
+      body: LayoutBuilder(builder: (context, constraints) => ComicTabletFrame(child: SizedBox(height: constraints.maxHeight - 46, child: FutureBuilder<AcademySkillTree>(
         future: _treeFuture,
         builder: (context, snapshot) {
           if (snapshot.hasError) {
@@ -228,7 +228,7 @@ class _AcademyScreenState extends ConsumerState<AcademyScreen> {
           }
           return _buildTrackOverview(context, tree, progress);
         },
-      )),
+      )))),
     );
   }
 
