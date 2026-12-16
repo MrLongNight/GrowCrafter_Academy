@@ -28,7 +28,7 @@ Stand: 2026-12-16 · Aktiver Tracker für den Gemini-basierten MVP-Asset-Workflo
 
 ## Archiv: bisheriges NebulaCafe-/PNG-Inventar
 
-<badge>ARCHIVIERT / OBSOLET</badge>
+**ARCHIVIERT / OBSOLET**
 
 Das frühere Inventar mit 134 Runtime-PNGs, 47 Quell-/Master-PNGs, 77 Draft-PNGs, dem 220-Einträge-Manifest und den zugehörigen Alpha-/Transparenz-Audits dokumentiert ausschließlich den historischen Bestand aus dem NebulaCafe-/Game-Asset-Studio-Workflow. Es ist **kein aktiver MVP-Asset-Tracker**, keine Freigabe und kein Nachweis für die neue Gemini-Pipeline. Die alten PNG-Dateien und Audit-Artefakte bleiben als historische Repository-Bestände erhalten, bis sie in einem separaten, freigegebenen Bereinigungs-Task behandelt werden.
 
