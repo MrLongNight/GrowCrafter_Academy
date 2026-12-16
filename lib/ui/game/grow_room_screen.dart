@@ -132,16 +132,51 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
     );
   }
 
-  void _onTentZoneSelected(TentZone zone) {
-    final message = switch (zone) {
+  Future<void> _onTentZoneSelected(
+    TentZone zone,
+    GameState? game,
+    TentClimate climate,
+  ) async {
+    if (game == null) return;
+    final title = switch (zone) {
       TentZone.ceiling => 'Abluft und Filter',
       TentZone.lamp => 'Lichtsteuerung',
       TentZone.poleWall => 'Sensoren, Timer und Lüfter',
       TentZone.floorPots => 'Pflanzen und Töpfe',
       TentZone.floorUtility => 'Werkzeuge und Zubehör',
     };
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message)),
+    final content = switch (zone) {
+      TentZone.ceiling || TentZone.lamp || TentZone.floorUtility =>
+        _buildEquipmentSection(game),
+      TentZone.poleWall => _buildClimateCard(game, climate),
+      TentZone.floorPots => _buildPlantsSection(game, climate),
+    };
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) => Dialog(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 720, maxHeight: 680),
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(18),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(title, style: Theme.of(dialogContext).textTheme.titleLarge),
+                const SizedBox(height: 12),
+                content,
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: TextButton(
+                    onPressed: () => Navigator.of(dialogContext).pop(),
+                    child: const Text('Schließen'),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 
@@ -163,7 +198,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                 child: TentInteriorStage(
                   plantCount: plants.length,
                   onOpenTent: () => widget.onPlayAudio?.call(AudioCue.tentZip),
-                  onZoneSelected: _onTentZoneSelected,
+                  onZoneSelected: (zone) => _onTentZoneSelected(zone, game, climate),
                 ),
               ),
             ),
