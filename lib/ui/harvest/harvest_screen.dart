@@ -18,6 +18,7 @@ import 'package:growcrafter_academy/core/sim/plant_state.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/core/time/sim_clock.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
+import 'package:growcrafter_academy/ui/comic/comic_panel.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Manages persisted harvest drying and curing workflows.
@@ -605,7 +606,7 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
           ),
         ],
       ),
-      body: game == null
+      body: ComicPanel(child: game == null
           ? const Center(child: CircularProgressIndicator())
           : ListView(
               padding: const EdgeInsets.all(16),
@@ -635,7 +636,7 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
                   if (raw is Map<String, Object?>)
                     _buildHarvestCard(raw, localizations),
               ],
-            ),
+            )),
     );
   }
 
