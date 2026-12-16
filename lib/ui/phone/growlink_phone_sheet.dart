@@ -17,7 +17,7 @@ class GrowLinkPhoneSheet extends StatelessWidget {
   final SmartMonitorCapabilities capabilities;
   final SmartMonitorConfig config;
   final ValueChanged<SmartMonitorConfig> onConfigChanged;
-  final ValueChanged<int?> onManualReminder;
+  final Future<bool> Function(int?) onManualReminder;
   final Future<bool> Function() onEnableSmartAlerts;
   final Map<String, double> remoteReadings;
 
@@ -66,7 +66,9 @@ class GrowLinkPhoneSheet extends StatelessWidget {
             DropdownMenuItem(value: 12, child: Text('Alle 12 Stunden')),
             DropdownMenuItem(value: 24, child: Text('Täglich')),
           ],
-          onChanged: onManualReminder,
+          onChanged: (hours) async {
+            await onManualReminder(hours);
+          },
         ),
       ]),
     );
