@@ -1,0 +1,80 @@
+import 'package:flutter/material.dart';
+
+/// Interactive two-step bedroom and tent stage with a procedural comic fallback.
+class TentInteriorStage extends StatefulWidget {
+  const TentInteriorStage({required this.onZoneSelected, this.onOpenTent, this.plantCount = 0, super.key});
+  final ValueChanged<TentZone> onZoneSelected;
+  final VoidCallback? onOpenTent;
+  final int plantCount;
+  @override
+  State<TentInteriorStage> createState() => _TentInteriorStageState();
+}
+
+enum TentZone { ceiling, lamp, poleWall, floorPots, floorUtility }
+
+class _TentInteriorStageState extends State<TentInteriorStage> {
+  bool _isOpen = false;
+  void _openTent() {
+    setState(() => _isOpen = true);
+    widget.onOpenTent?.call();
+  }
+
+  @override
+  Widget build(BuildContext context) => AspectRatio(
+    aspectRatio: 16 / 9,
+    child: DecoratedBox(
+      decoration: BoxDecoration(color: const Color(0xFFF2D9B3), border: Border.all(color: const Color(0xFF3B2A20), width: 4), borderRadius: BorderRadius.circular(14)),
+      child: Stack(children: [
+        Positioned.fill(child: CustomPaint(painter: _TentRoomPainter(isOpen: _isOpen))),
+        if (!_isOpen)
+          Center(child: Semantics(button: true, label: 'Growzelt öffnen', child: FilledButton.icon(
+            key: const Key('tent-open'), onPressed: _openTent, icon: const Icon(Icons.unfold_more), label: const Text('Reißverschluss öffnen'),
+          )))
+        else ...[
+          _zoneButton(TentZone.ceiling, 'Abluft', const Alignment(0, -0.78)),
+          _zoneButton(TentZone.lamp, 'Lampe', const Alignment(0, -0.25)),
+          _zoneButton(TentZone.poleWall, 'Sensoren & Lüfter', const Alignment(-0.72, 0.1)),
+          _zoneButton(TentZone.floorPots, 'Pflanzen (' + widget.plantCount.toString() + '/3)', const Alignment(0, 0.72)),
+          _zoneButton(TentZone.floorUtility, 'Werkzeuge', const Alignment(0.72, 0.72)),
+          Positioned(left: 8, top: 8, child: IconButton.filledTonal(key: const Key('tent-close'), tooltip: 'Zelt schließen', onPressed: () => setState(() => _isOpen = false), icon: const Icon(Icons.arrow_back))),
+        ],
+      ]),
+    ),
+  );
+
+  Widget _zoneButton(TentZone zone, String label, Alignment alignment) => Align(
+    alignment: alignment,
+    child: Padding(padding: const EdgeInsets.all(6), child: FilledButton.tonal(
+      key: Key('tent-zone-' + zone.name), onPressed: () => widget.onZoneSelected(zone),
+      style: FilledButton.styleFrom(minimumSize: const Size(48, 48), foregroundColor: const Color(0xFF3B2A20), backgroundColor: const Color(0xFFFDF4E5)),
+      child: Text(label, textAlign: TextAlign.center),
+    )),
+  );
+}
+
+class _TentRoomPainter extends CustomPainter {
+  const _TentRoomPainter({required this.isOpen});
+  final bool isOpen;
+  @override
+  void paint(Canvas canvas, Size size) {
+    final ink = Paint()..color = const Color(0xFF3B2A20);
+    canvas.drawRect(Offset.zero & size, Paint()..color = const Color(0xFFE7C69D));
+    canvas.drawRect(Rect.fromLTWH(size.width * .08, size.height * .08, size.width * .84, size.height * .84), Paint()..color = const Color(0xFF2B2B33));
+    canvas.drawRect(Rect.fromLTWH(size.width * .12, size.height * .12, size.width * .76, size.height * .76), Paint()..color = const Color(0xFFC9D1D6));
+    if (isOpen) {
+      for (final y in [.18, .24]) {
+        canvas.drawLine(Offset(size.width * .14, size.height * y), Offset(size.width * .86, size.height * y), ink..strokeWidth = 5);
+      }
+      canvas.drawLine(Offset(size.width * .14, size.height * .5), Offset(size.width * .86, size.height * .5), ink..strokeWidth = 3);
+      for (var i = 0; i < 3; i++) {
+        final x = size.width * (.3 + i * .2);
+        canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(x - 18, size.height * .69, 36, size.height * .16), const Radius.circular(7)), Paint()..color = const Color(0xFFB67B4B));
+      }
+    } else {
+      canvas.drawLine(Offset(size.width * .5, size.height * .1), Offset(size.width * .5, size.height * .91), ink..strokeWidth = 3);
+      canvas.drawCircle(Offset(size.width * .5, size.height * .52), 5, ink);
+    }
+  }
+  @override
+  bool shouldRepaint(covariant _TentRoomPainter oldDelegate) => oldDelegate.isOpen != isOpen;
+}
