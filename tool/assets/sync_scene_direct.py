@@ -6,6 +6,7 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
 import os
+import re
 from pathlib import Path, PurePosixPath
 from typing import Any
 
@@ -63,6 +64,53 @@ def _remove_stale_extension_siblings(destination: Path) -> None:
             sibling.unlink()
 
 
+def _list_gdown_scene_files(session: Any, folder_id: str, scene_id: str, root: Path) -> list[tuple[str, PurePosixPath]]:
+    """Resolve the selected scene folder, then recurse only inside that folder.
+
+    A recursive listing of the whole Drive tree lets an inaccessible file in an
+    unrelated scene abort this scene's run. Inspect the root one level deep,
+    then ask gdown to inventory only the selected scene folder.
+    """
+    import gdown
+    from bs4 import BeautifulSoup
+
+    response = session.get(
+        "https://drive.google.com/embeddedfolderview",
+        params={"id": folder_id},
+        timeout=60,
+    )
+    response.raise_for_status()
+    soup = BeautifulSoup(response.text, "html.parser")
+    matches: list[str] = []
+    for link in soup.find_all("a"):
+        href = link.get("href", "")
+        if not isinstance(href, str):
+            continue
+        match = re.search(r"/folders/([A-Za-z0-9_-]{20,})", href)
+        if match and link.get_text(" ", strip=True) == scene_id:
+            matches.append(match.group(1))
+    if len(matches) != 1:
+        raise RuntimeError(
+            f"Expected exactly one Drive folder named {scene_id!r} directly under "
+            f"the configured root; found {len(matches)}"
+        )
+
+    listed = gdown.download_folder(
+        id=matches[0],
+        output=str(root / scene_id),
+        quiet=False,
+        use_cookies=False,
+        retries=3,
+        skip_download=True,
+    )
+    remote: list[tuple[str, PurePosixPath]] = []
+    for item in listed or []:
+        relative = PurePosixPath(item.path.replace("\\\\", "/"))
+        if relative.is_absolute() or any(part in {"", ".", ".."} for part in relative.parts):
+            raise ValueError(f"Unsafe path returned by Google Drive inventory: {item.path!r}")
+        remote.append((f"gdown:{item.id}", PurePosixPath(scene_id) / relative))
+    return remote
+
 def sync_scene(folder_id: str, root: Path, scene_id: str, *, download_images: bool = True) -> dict[str, Any]:
     import requests
 
@@ -74,15 +122,7 @@ def sync_scene(folder_id: str, root: Path, scene_id: str, *, download_images: bo
     use_gdown = not token and not api_key
     if use_gdown:
         import gdown
-        listed = gdown.download_folder(
-            url=f"https://drive.google.com/drive/folders/{folder_id}",
-            output=str(root), quiet=False, use_cookies=False, retries=3, skip_download=True,
-        )
-        remote = [
-            (f"gdown:{item.id}", PurePosixPath(item.path))
-            for item in (listed or [])
-            if PurePosixPath(item.path).parts and PurePosixPath(item.path).parts[0] == scene_id
-        ]
+        remote = _list_gdown_scene_files(session, folder_id, scene_id, root)
         if not remote:
             raise FileNotFoundError(f"Drive folder contains no files in scene folder {scene_id!r}")
     else:

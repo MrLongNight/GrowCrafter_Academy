@@ -9,6 +9,39 @@ import sync_scene_direct
 
 
 class DirectSceneSyncTests(unittest.TestCase):
+    def test_anonymous_inventory_recurses_only_into_the_selected_scene_folder(self):
+        from types import SimpleNamespace
+        import requests
+
+        html = '''<html><body>
+          <a href="https://drive.google.com/drive/folders/11111111111111111111111111111111">S01_growshop</a>
+          <a href="https://drive.google.com/drive/folders/22222222222222222222222222222222">S02_seedshop</a>
+          <a href="https://drive.google.com/drive/folders/33333333333333333333333333333333">S09_stadtpark</a>
+        </body></html>'''
+        response = SimpleNamespace(text=html, raise_for_status=lambda: None)
+        calls = []
+        def list_folder(**kwargs):
+            calls.append(kwargs)
+            return [
+                SimpleNamespace(id="manifest-id", path="S02_seedshop_manifest.json"),
+                SimpleNamespace(id="image-id", path="assets/001.jpg"),
+            ]
+        fake_gdown = SimpleNamespace(download_folder=list_folder)
+        with (
+            patch.object(requests.Session, "get", return_value=response),
+            patch.dict("sys.modules", {"gdown": fake_gdown}),
+        ):
+            remote = sync_scene_direct._list_gdown_scene_files(
+                requests.Session(), "root-folder", "S02_seedshop", Path("/tmp/game_assets")
+            )
+        self.assertEqual(calls[0]["id"], "22222222222222222222222222222222")
+        self.assertEqual(
+            remote,
+            [
+                ("gdown:manifest-id", PurePosixPath("S02_seedshop/S02_seedshop_manifest.json")),
+                ("gdown:image-id", PurePosixPath("S02_seedshop/assets/001.jpg")),
+            ],
+        )
     def test_source_name_accepts_drive_path_fields(self):
         self.assertEqual(
             sync_scene_direct._source_name({"source_filename": "folder/001.png"}),
