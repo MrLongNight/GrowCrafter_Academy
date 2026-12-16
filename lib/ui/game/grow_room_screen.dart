@@ -39,6 +39,7 @@ class GrowRoomScreen extends ConsumerStatefulWidget {
     this.onHapticFeedback,
     this.onPlayAudio,
     this.onEnableSmartAlerts,
+    this.onManualReminderChanged,
     super.key,
   });
 
@@ -59,6 +60,9 @@ class GrowRoomScreen extends ConsumerStatefulWidget {
 
   /// Explicit notification opt-in supplied by the app-level reminder owner.
   final Future<bool> Function()? onEnableSmartAlerts;
+
+  /// Schedules or cancels the optional manual tent-check reminder.
+  final Future<bool> Function(int?)? onManualReminderChanged;
 
   @override
   ConsumerState<GrowRoomScreen> createState() => _GrowRoomScreenState();
@@ -122,7 +126,11 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                 ..currentState = current.copyWith(smartMonitor: config)
                 ..scheduleSave();
             },
-            onManualReminder: (hours) {
+            onManualReminder: (hours) async {
+              final reminderHandler = widget.onManualReminderChanged;
+              if (reminderHandler == null) return false;
+              if (hours != null && !await reminderHandler(hours)) return false;
+              if (hours == null) await reminderHandler(null);
               final updated = activeConfig.copyWith(
                 manualCheckReminderHours: hours,
                 clearManualCheckReminderHours: hours == null,
@@ -134,6 +142,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
               session
                 ..currentState = current.copyWith(smartMonitor: updated)
                 ..scheduleSave();
+              return true;
             },
           ),
         ),
