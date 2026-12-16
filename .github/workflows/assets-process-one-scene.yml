@@ -277,6 +277,7 @@ jobs:
               tail -n 80 build/process_images.log
               echo ""
             } >> build/step_failure_diagnosis.md
+            exit "$process_status"
           fi
       - name: Verify processing result belongs to selected scene
         id: verify_processing
@@ -320,6 +321,7 @@ jobs:
               tail -n 80 build/verify_processing.log
               echo ""
             } >> build/step_failure_diagnosis.md
+            exit "$validation_status"
           fi
           exit 0
       - name: Upload scene QA package for manual review
@@ -489,7 +491,11 @@ jobs:
           UPLOAD_QA: ${{ steps.upload_qa.outcome }}
           PUBLISH_SCENE: ${{ steps.publish_scene.outcome }}
           FINAL_GATE: ${{ steps.final_gate.outcome }}
+          DRY_RUN: ${{ inputs.dry_run }}
         run: |
+          process_status="$(cat build/scene_process_exit_code 2>/dev/null || echo missing)"
+          qa_status="$(cat build/scene_qa_validation_exit_code 2>/dev/null || echo missing)"
+          publish_status="$(cat build/scene_publish_status.txt 2>/dev/null || echo not_run)"
           {
             echo "## One Scene – Run-Diagnose"
             echo ""
@@ -508,10 +514,13 @@ jobs:
             echo "| Dokumente/Manifest auflösen | ${RESOLVE_DOCS:-nicht gestartet} |"
             echo "| Plan erstellen | ${BUILD_PLAN:-nicht gestartet} |"
             echo "| Dry-run-Bericht | ${DRY_RUN_REPORT:-nicht gestartet} |"
-            echo "| Bildverarbeitung | ${PROCESS_IMAGES:-nicht gestartet} |"
-            echo "| Verarbeitung validieren | ${VERIFY_PROCESSING:-nicht gestartet} |"
+            echo "| Bildverarbeitung (Step) | ${PROCESS_IMAGES:-nicht gestartet} |"
+            echo "| Bildverarbeitung (Exitcode) | $process_status |"
+            echo "| QA-Validierung (Step) | ${VERIFY_PROCESSING:-nicht gestartet} |"
+            echo "| QA-Validierung (Exitcode) | $qa_status |"
             echo "| QA-Artefakt hochladen | ${UPLOAD_QA:-nicht gestartet} |"
-            echo "| Veröffentlichung auf main | ${PUBLISH_SCENE:-nicht gestartet} |"
+            echo "| Veröffentlichung (Step) | ${PUBLISH_SCENE:-nicht gestartet} |"
+            echo "| Veröffentlichung (Status) | $publish_status |"
             echo "| Abschließender Gate | ${FINAL_GATE:-nicht gestartet} |"
             echo ""
             failed_steps=()
@@ -530,6 +539,25 @@ jobs:
                 failed_steps+=("$step_name ($step_outcome)")
               fi
             done
+            if [[ "$DRY_RUN" != "true" ]]; then
+              if [[ "$process_status" != "0" ]]; then
+                if [[ "$process_status" == "missing" ]]; then
+                  failed_steps+=("Bildverarbeitung (nicht gestartet – Folgefehler)")
+                else
+                  failed_steps+=("Bildverarbeitung (Exitcode $process_status)")
+                fi
+              fi
+              if [[ "$qa_status" != "0" ]]; then
+                if [[ "$qa_status" == "missing" ]]; then
+                  failed_steps+=("QA-Validierung (nicht gestartet – Folgefehler)")
+                else
+                  failed_steps+=("QA-Validierung (Exitcode $qa_status)")
+                fi
+              fi
+              if [[ "$publish_status" != success:* ]]; then
+                failed_steps+=("Veröffentlichung ($publish_status)")
+              fi
+            fi
             echo "### Fehlgeschlagene Schritte"
             echo ""
             if [[ "${#failed_steps[@]}" -gt 0 ]]; then

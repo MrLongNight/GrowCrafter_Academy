@@ -433,6 +433,10 @@ class GameAssetPipelineTests(unittest.TestCase):
         self.assertIn("build/logs/install_dependencies.log", workflow)
         self.assertIn("build/logs/resolve_scene_id.log", workflow)
         self.assertIn("Konkrete Fehlerursachen aller fehlgeschlagenen Schritte", workflow)
+        self.assertIn("Bildverarbeitung (Exitcode)", workflow)
+        self.assertIn("QA-Validierung (Exitcode)", workflow)
+        self.assertIn("Veröffentlichung (Status)", workflow)
+        self.assertIn("nicht gestartet – Folgefehler", workflow)
 
     def test_keyer_recovers_magenta_background_when_a_corner_is_covered(self):
         image = Image.new("RGB", (80, 60), (255, 0, 255))
