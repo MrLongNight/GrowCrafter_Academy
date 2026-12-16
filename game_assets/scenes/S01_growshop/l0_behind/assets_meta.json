@@ -1,7 +1,7 @@
 {
   "assets": [
     {
-      "file": "pedestrian_coffee_trans_f01_QA.webp",
+      "file": "pedestrian_coffee_trans_f01_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -9,7 +9,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "098770c5d004603cec51dfa6003ff6d183247286aeec0fd28fd12b3913706756",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "10",
@@ -148,10 +148,12 @@
       "key_stage_b_enclosed_pixels": 2166,
       "key_stage_b_edge_pixels": 1430,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_coffee__loop3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_coffee__loop3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_coffee__loop3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "pedestrian_coffee_trans_f02_QA.webp",
+      "file": "pedestrian_coffee_trans_f02_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -159,7 +161,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "bca2580ea1e783a671538feb1c7ef6e16b4f941582f1c0fee437a87dcfb91de2",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "10",
@@ -298,10 +300,12 @@
       "key_stage_b_enclosed_pixels": 306,
       "key_stage_b_edge_pixels": 798,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_coffee__loop3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_coffee__loop3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_coffee__loop3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "pedestrian_coffee_trans_f03_QA.webp",
+      "file": "pedestrian_coffee_trans_f03_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -309,7 +313,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "f5ef23dd1d0c1a64559955af1b905450baa8b50eb9a56feacfbd48ab046b143c",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "10",
@@ -448,10 +452,12 @@
       "key_stage_b_enclosed_pixels": 1006,
       "key_stage_b_edge_pixels": 1273,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_coffee__loop3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_coffee__loop3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_coffee__loop3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "pedestrian_coffee_trans_f04_QA.webp",
+      "file": "pedestrian_coffee_trans_f04_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -459,7 +465,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "6136ebaa4b77f5e82941e3a89a838cd2b704fc8aea06622ebb994952c4332c3d",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "10",
@@ -598,10 +604,12 @@
       "key_stage_b_enclosed_pixels": 3868,
       "key_stage_b_edge_pixels": 1840,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_coffee__loop3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_coffee__loop3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_coffee__loop3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "pedestrian_coffee_trans_f05_QA.webp",
+      "file": "pedestrian_coffee_trans_f05_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -609,7 +617,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "cfe6bcd666a9910ddfda3d7f176dc062faaba367cfdf236a89bdc77e830fddb7",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "10",
@@ -748,10 +756,12 @@
       "key_stage_b_enclosed_pixels": 174,
       "key_stage_b_edge_pixels": 527,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_coffee__loop3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_coffee__loop3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_coffee__loop3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "pedestrian_coffee_trans_f06_QA.webp",
+      "file": "pedestrian_coffee_trans_f06_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -759,7 +769,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "2b0abb4c5e20a57bbd9a134b7bfd5d802fe54a97b22d2f3d0176788b9f53a921",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "10",
@@ -898,10 +908,12 @@
       "key_stage_b_enclosed_pixels": 615,
       "key_stage_b_edge_pixels": 885,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_coffee__loop3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_coffee__loop3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_coffee__loop3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "pedestrian_dogwalker_trans_f01_QA.webp",
+      "file": "pedestrian_dogwalker_trans_f01_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -909,7 +921,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "2cf64a1918d499d42e18bccff5bc00f4df3b431cca857b672a901eeff418029e",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "11",
@@ -1049,10 +1061,12 @@
       "key_stage_b_enclosed_pixels": 31934,
       "key_stage_b_edge_pixels": 6983,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_dogwalker__loop3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_dogwalker__loop3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_dogwalker__loop3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "pedestrian_dogwalker_trans_f02_QA.webp",
+      "file": "pedestrian_dogwalker_trans_f02_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -1060,7 +1074,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "b5c4d96dca4e7dbab92c921668c0611cdf2dad854f9dfdf6a47275d857783847",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "11",
@@ -1200,10 +1214,12 @@
       "key_stage_b_enclosed_pixels": 145,
       "key_stage_b_edge_pixels": 2028,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_dogwalker__loop3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_dogwalker__loop3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_dogwalker__loop3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "pedestrian_dogwalker_trans_f03_QA.webp",
+      "file": "pedestrian_dogwalker_trans_f03_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -1211,7 +1227,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "dcc35ad6be64f4995265b0623059c212dbb8eaae20cf8001b6abd2a3aec78fd5",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "11",
@@ -1351,10 +1367,12 @@
       "key_stage_b_enclosed_pixels": 30477,
       "key_stage_b_edge_pixels": 6852,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_dogwalker__loop3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_dogwalker__loop3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_dogwalker__loop3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "pedestrian_dogwalker_trans_f04_QA.webp",
+      "file": "pedestrian_dogwalker_trans_f04_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -1362,7 +1380,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "bc77a7256f0f46048fd8634822cbc2dbaa4d7c8a545ede6685ba1f1cd688d015",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "11",
@@ -1502,10 +1520,12 @@
       "key_stage_b_enclosed_pixels": 32145,
       "key_stage_b_edge_pixels": 7110,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_dogwalker__loop3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_dogwalker__loop3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_dogwalker__loop3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "pedestrian_dogwalker_trans_f05_QA.webp",
+      "file": "pedestrian_dogwalker_trans_f05_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -1513,7 +1533,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "2ee195ca1f395d3df67d37d44cbf97ede4cea9bc628413bc3500791435307f8f",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "11",
@@ -1653,10 +1673,12 @@
       "key_stage_b_enclosed_pixels": 212,
       "key_stage_b_edge_pixels": 2114,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_dogwalker__loop3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_dogwalker__loop3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_dogwalker__loop3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "pedestrian_dogwalker_trans_f06_QA.webp",
+      "file": "pedestrian_dogwalker_trans_f06_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -1664,7 +1686,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "3d1b78525ff4ee45bf2a0c0ce0773203e7b89d4d6a022c51a9d2e483c11952e0",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "11",
@@ -1804,10 +1826,12 @@
       "key_stage_b_enclosed_pixels": 29994,
       "key_stage_b_edge_pixels": 7078,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_dogwalker__loop3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_dogwalker__loop3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_dogwalker__loop3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "pedestrian_skater_trans_f01_QA.webp",
+      "file": "pedestrian_skater_trans_f01_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -1815,7 +1839,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "95cdcd54008932ca20681cb9c45144d5cf20a1e8899a1062e1b1c312928b047f",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "12",
@@ -1954,10 +1978,12 @@
       "key_stage_b_enclosed_pixels": 9907,
       "key_stage_b_edge_pixels": 1590,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_skater__loop3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_skater__loop3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_skater__loop3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "pedestrian_skater_trans_f02_QA.webp",
+      "file": "pedestrian_skater_trans_f02_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -1965,7 +1991,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "a43625cc1b993ee2d8faa7c931b7f522979f4aabdbe8169848cb48e9a2ef6f9e",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "12",
@@ -2104,10 +2130,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 371,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_skater__loop3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_skater__loop3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_skater__loop3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "pedestrian_skater_trans_f03_QA.webp",
+      "file": "pedestrian_skater_trans_f03_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -2115,7 +2143,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "f6ee3b67d771a18a20f0e50b6d5b4bd13c3f1fa028c51628635a62994ff287b5",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "12",
@@ -2254,10 +2282,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 316,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_skater__loop3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_skater__loop3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_skater__loop3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "pedestrian_skater_trans_f04_QA.webp",
+      "file": "pedestrian_skater_trans_f04_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -2265,7 +2295,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "630ae7c9d5024064cea8e1c25636302fefeb69cc67decb2939bf8cf359feae3e",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "12",
@@ -2404,10 +2434,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 303,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_skater__loop3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_skater__loop3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_skater__loop3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "pedestrian_skater_trans_f05_QA.webp",
+      "file": "pedestrian_skater_trans_f05_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -2415,7 +2447,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "1e979091988963c206fae5143c756280caf08713a730557dbffcefb9318bf317",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "12",
@@ -2554,10 +2586,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 433,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_skater__loop3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_skater__loop3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_skater__loop3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "pedestrian_skater_trans_f06_QA.webp",
+      "file": "pedestrian_skater_trans_f06_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -2565,7 +2599,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "c1e9a7b0dab566b319baa38fc198fc9aac7be95396568530c99d0239586a3f5a",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "12",
@@ -2704,10 +2738,12 @@
       "key_stage_b_enclosed_pixels": 9052,
       "key_stage_b_edge_pixels": 1629,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_skater__loop3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_skater__loop3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_skater__loop3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "pedestrian_wagon3pots_trans_f01_QA.webp",
+      "file": "pedestrian_wagon3pots_trans_f01_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -2715,7 +2751,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "0e889126cd066feb92fd6b6ce84957e78db5860d9e7a2c1a1c60424d11b7837c",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "13",
@@ -2858,10 +2894,12 @@
       "key_stage_b_enclosed_pixels": 1856,
       "key_stage_b_edge_pixels": 4599,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "pedestrian_wagon3pots_trans_f02_QA.webp",
+      "file": "pedestrian_wagon3pots_trans_f02_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -2869,7 +2907,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "34115e23f0bce991d13613ef064f9e44b2f84f39d20dffbd94d7429f995065c4",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "13",
@@ -3012,10 +3050,12 @@
       "key_stage_b_enclosed_pixels": 1855,
       "key_stage_b_edge_pixels": 6516,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "pedestrian_wagon3pots_trans_f03_QA.webp",
+      "file": "pedestrian_wagon3pots_trans_f03_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -3023,7 +3063,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "3b40768f0c2e9c700073be06b81b80e00f90ea1c25394f0b1911da2518f25b5a",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "13",
@@ -3166,10 +3206,12 @@
       "key_stage_b_enclosed_pixels": 1977,
       "key_stage_b_edge_pixels": 4917,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "pedestrian_wagon3pots_trans_f04_QA.webp",
+      "file": "pedestrian_wagon3pots_trans_f04_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -3177,7 +3219,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "1f0683b2b4ab3d700909bfb082c93d8555e06969f1b636a40330326e9ed5e811",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "13",
@@ -3320,10 +3362,12 @@
       "key_stage_b_enclosed_pixels": 1883,
       "key_stage_b_edge_pixels": 6692,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "pedestrian_wagon3pots_trans_f05_QA.webp",
+      "file": "pedestrian_wagon3pots_trans_f05_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -3331,7 +3375,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "2ead96e0901f4032af0929e921f8b43c4db289df4675a4a1b966be97b6bcde1c",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "13",
@@ -3474,10 +3518,12 @@
       "key_stage_b_enclosed_pixels": 1726,
       "key_stage_b_edge_pixels": 4672,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "pedestrian_wagon3pots_trans_f06_QA.webp",
+      "file": "pedestrian_wagon3pots_trans_f06_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -3485,7 +3531,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "7b06efc5a9e9a264195730aa26ea810a93ab19facfa492d73f7099577e8b7f77",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "13",
@@ -3628,10 +3674,12 @@
       "key_stage_b_enclosed_pixels": 1940,
       "key_stage_b_edge_pixels": 4533,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "sky_street_day_full_QA.webp",
+      "file": "sky_street_day_full_OK.webp",
       "w": 1920,
       "h": 1080,
       "anchor": "center",
@@ -3639,7 +3687,7 @@
       "offset_y": 0,
       "frames": 1,
       "sha256": "bb803eb8e39838999b6426109cdb25ccc4456e6c64e58f43709b1890efc364d5",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "02",
@@ -3693,10 +3741,12 @@
       "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
       "blend_mode": "normal",
       "layer": "l0_behind",
-      "background": "opaque"
+      "background": "opaque",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "sky_street_evening_full_QA.webp",
+      "file": "sky_street_evening_full_OK.webp",
       "w": 1920,
       "h": 1080,
       "anchor": "center",
@@ -3704,7 +3754,7 @@
       "offset_y": 0,
       "frames": 1,
       "sha256": "469c0be3758f843dbeb47cf996ebcd8c0246634bc82549f1a035ea3a8300330e",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "03",
@@ -3758,10 +3808,12 @@
       "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
       "blend_mode": "normal",
       "layer": "l0_behind",
-      "background": "opaque"
+      "background": "opaque",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "sky_street_night_full_QA.webp",
+      "file": "sky_street_night_full_OK.webp",
       "w": 1920,
       "h": 1080,
       "anchor": "center",
@@ -3769,7 +3821,7 @@
       "offset_y": 0,
       "frames": 1,
       "sha256": "1a9b9134e5afa9855832d00661ac4abc06e5fdb029103e382ef85688044b05d0",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "04",
@@ -3823,10 +3875,12 @@
       "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
       "blend_mode": "normal",
       "layer": "l0_behind",
-      "background": "opaque"
+      "background": "opaque",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "sky_street_rain_full_QA.webp",
+      "file": "sky_street_rain_full_OK.webp",
       "w": 1920,
       "h": 1080,
       "anchor": "center",
@@ -3834,7 +3888,7 @@
       "offset_y": 0,
       "frames": 1,
       "sha256": "30d384d3dd2c0a59a7abf01a328dbfbf90ddd2e382a864b63474eb4485832d68",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "05",
@@ -3888,10 +3942,12 @@
       "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
       "blend_mode": "normal",
       "layer": "l0_behind",
-      "background": "opaque"
+      "background": "opaque",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "vehicle_car_mint_trans_f01_QA.webp",
+      "file": "vehicle_car_mint_trans_f01_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -3899,7 +3955,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "d6002f74d30d226d2ebb99641d2e260ccd6eb45026a785e0321e63d262251d8d",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "06",
@@ -4027,10 +4083,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 44,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_car_mint__loop2x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_car_mint__loop2x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_car_mint__loop2x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "vehicle_car_mint_trans_f02_QA.webp",
+      "file": "vehicle_car_mint_trans_f02_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -4038,7 +4096,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "824d7ceb9614fb4d011bf2923d302f53a63ad69b751891ac3e33be3e5a62b361",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "06",
@@ -4166,10 +4224,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 30,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_car_mint__loop2x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_car_mint__loop2x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_car_mint__loop2x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "vehicle_car_mint_trans_f03_QA.webp",
+      "file": "vehicle_car_mint_trans_f03_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -4177,7 +4237,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "3170fd6051f9514a4228e37f18466e62c5fe0adca74910a86fb7e050dadf8f1c",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "06",
@@ -4305,10 +4365,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 51,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_car_mint__loop2x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_car_mint__loop2x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_car_mint__loop2x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "vehicle_car_mint_trans_f04_QA.webp",
+      "file": "vehicle_car_mint_trans_f04_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -4316,7 +4378,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "b6861d1c31dfc8299efa85742ccc65ee9ba830c74c83e48a23bd5cd03e46aba0",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "06",
@@ -4444,10 +4506,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 68,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_car_mint__loop2x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_car_mint__loop2x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_car_mint__loop2x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "vehicle_cargobike_trans_f01_QA.webp",
+      "file": "vehicle_cargobike_trans_f01_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -4455,7 +4519,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "64f9883c9c759f7219ec880697c73432d034926f3a4a49824c6fc3223c3d3743",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "08",
@@ -4588,10 +4652,12 @@
       "key_stage_b_enclosed_pixels": 34080,
       "key_stage_b_edge_pixels": 20806,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_cargobike__loop2x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_cargobike__loop2x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_cargobike__loop2x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "vehicle_cargobike_trans_f02_QA.webp",
+      "file": "vehicle_cargobike_trans_f02_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -4599,7 +4665,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "33fa4d175334352a4a4174daaafd89bc597378828f51e078edba29917bc122eb",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "08",
@@ -4732,10 +4798,12 @@
       "key_stage_b_enclosed_pixels": 32228,
       "key_stage_b_edge_pixels": 20802,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_cargobike__loop2x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_cargobike__loop2x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_cargobike__loop2x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "vehicle_cargobike_trans_f03_QA.webp",
+      "file": "vehicle_cargobike_trans_f03_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -4743,7 +4811,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "4c2ba3764dfcfa898f7aa184571c5051260976f939175b146a8e51b539fe1a5d",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "08",
@@ -4876,10 +4944,12 @@
       "key_stage_b_enclosed_pixels": 32632,
       "key_stage_b_edge_pixels": 21008,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_cargobike__loop2x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_cargobike__loop2x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_cargobike__loop2x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "vehicle_cargobike_trans_f04_QA.webp",
+      "file": "vehicle_cargobike_trans_f04_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -4887,7 +4957,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "3533aadd1a6d0efde0f1bac39aeab5eb2b303455ef8462bb04c5d66a7da68bbf",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "08",
@@ -5020,10 +5090,12 @@
       "key_stage_b_enclosed_pixels": 33094,
       "key_stage_b_edge_pixels": 21756,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_cargobike__loop2x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_cargobike__loop2x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_cargobike__loop2x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "vehicle_scooter_trans_f01_QA.webp",
+      "file": "vehicle_scooter_trans_f01_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -5031,7 +5103,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "f48fcb560ccf6b2e3a45a31a5de415edd34917c72afb93913395c24a6d3d08ea",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "09",
@@ -5164,10 +5236,12 @@
       "key_stage_b_enclosed_pixels": 27508,
       "key_stage_b_edge_pixels": 7909,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_scooter__loop2x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_scooter__loop2x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_scooter__loop2x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "vehicle_scooter_trans_f02_QA.webp",
+      "file": "vehicle_scooter_trans_f02_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -5175,7 +5249,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "223acfacbea86c774a5b74a7057808094d1fc7974085cd115cdbbb69d328760c",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "09",
@@ -5308,10 +5382,12 @@
       "key_stage_b_enclosed_pixels": 27317,
       "key_stage_b_edge_pixels": 7836,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_scooter__loop2x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_scooter__loop2x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_scooter__loop2x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "vehicle_scooter_trans_f03_QA.webp",
+      "file": "vehicle_scooter_trans_f03_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -5319,7 +5395,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "dd5d0595cd5bb00a4fe0807fc81b070be8a8f397e374e48e251026e76f6d9e5a",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "09",
@@ -5452,10 +5528,12 @@
       "key_stage_b_enclosed_pixels": 27373,
       "key_stage_b_edge_pixels": 7630,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_scooter__loop2x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_scooter__loop2x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_scooter__loop2x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "vehicle_scooter_trans_f04_QA.webp",
+      "file": "vehicle_scooter_trans_f04_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -5463,7 +5541,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "3f2d130898135c8666ee763104f6993d218773ba356316d5eeec3d618a8d3d6b",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "09",
@@ -5596,10 +5674,12 @@
       "key_stage_b_enclosed_pixels": 27506,
       "key_stage_b_edge_pixels": 8148,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_scooter__loop2x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_scooter__loop2x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_scooter__loop2x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "vehicle_van_white_trans_f01_QA.webp",
+      "file": "vehicle_van_white_trans_f01_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -5607,7 +5687,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "3421ee9d4cfd69b9f152496df36b2089ef87cfca4395276384c1f5b5436c6a02",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "07",
@@ -5735,10 +5815,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 35,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_van_white__loop2x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_van_white__loop2x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_van_white__loop2x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "vehicle_van_white_trans_f02_QA.webp",
+      "file": "vehicle_van_white_trans_f02_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -5746,7 +5828,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "e9929ae0b98a6a649f102db37c8e5b76f717e98671759ade4a4aabf15fe89994",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "07",
@@ -5874,10 +5956,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 53,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_van_white__loop2x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_van_white__loop2x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_van_white__loop2x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "vehicle_van_white_trans_f03_QA.webp",
+      "file": "vehicle_van_white_trans_f03_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -5885,7 +5969,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "712b321f8f83baac67b88616ad9cff69f34eb059b86fc77559be95a242166274",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "07",
@@ -6013,10 +6097,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 29,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_van_white__loop2x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_van_white__loop2x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_van_white__loop2x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "vehicle_van_white_trans_f04_QA.webp",
+      "file": "vehicle_van_white_trans_f04_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -6024,7 +6110,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "80e86c1dbe20e093a2bcaafce831616274f42ee08761781ec577046f7d61f074",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "07",
@@ -6152,7 +6238,9 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 39,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_van_white__loop2x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_van_white__loop2x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_van_white__loop2x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     }
   ]
 }

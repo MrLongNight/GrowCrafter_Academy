@@ -1,7 +1,7 @@
 {
   "assets": [
     {
-      "file": "door_security_trans_g01_f01_QA.webp",
+      "file": "door_security_trans_g01_f01_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "bottom_center",
@@ -9,7 +9,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "8b049008c4e45c82c329779b9407ac95faf739a4fcbd26fe2783c1dcb46d847f",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "loop_group": 1,
       "loop_frame": 1,
@@ -218,10 +218,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 326,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "door_security_trans_g01_f02_QA.webp",
+      "file": "door_security_trans_g01_f02_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "bottom_center",
@@ -229,7 +231,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "b5371e01ac8fe344997bb9a0696bb2a4d22d87979c66dcba814277e4516ac882",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "loop_group": 1,
       "loop_frame": 2,
@@ -438,10 +440,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 974,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "door_security_trans_g01_f03_QA.webp",
+      "file": "door_security_trans_g01_f03_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "bottom_center",
@@ -449,7 +453,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "ccf492e29a3b2c90373383235c05223cc9621667a6ab73045634c91e3529004a",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "loop_group": 1,
       "loop_frame": 3,
@@ -658,10 +662,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 3580,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "door_security_trans_g01_f04_QA.webp",
+      "file": "door_security_trans_g01_f04_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "bottom_center",
@@ -669,7 +675,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "c13add5a987cd832673605a7de24e6fb984b71d7b8279f5f04de4416e83741f5",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "loop_group": 1,
       "loop_frame": 4,
@@ -878,10 +884,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 3396,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "door_security_trans_g02_f01_QA.webp",
+      "file": "door_security_trans_g02_f01_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "bottom_center",
@@ -889,7 +897,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "dd72f93754b81642fe358927981c2a5c88623a8b3d5b31075c91a1d173f10649",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "loop_group": 2,
       "loop_frame": 1,
@@ -1098,10 +1106,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 73,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "door_security_trans_g02_f02_QA.webp",
+      "file": "door_security_trans_g02_f02_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "bottom_center",
@@ -1109,7 +1119,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "c8b8d78a66669b67fd695dbd76a5bdab10838069028bd2c0c19c08e5da2b96ff",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "loop_group": 2,
       "loop_frame": 2,
@@ -1318,10 +1328,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 87,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "door_security_trans_g02_f03_QA.webp",
+      "file": "door_security_trans_g02_f03_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "bottom_center",
@@ -1329,7 +1341,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "df6b8b986474825f90d1bc4e981bfb35d26c8306777e9dd7e12da5014f9ac0a5",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "loop_group": 2,
       "loop_frame": 3,
@@ -1538,10 +1550,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 29,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "door_security_trans_g02_f04_QA.webp",
+      "file": "door_security_trans_g02_f04_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "bottom_center",
@@ -1549,7 +1563,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "04d65c126bd505f9b8fbd0fe7bbac3aeb4cb53393a441234621b57a72eae27b5",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "loop_group": 2,
       "loop_frame": 4,
@@ -1758,10 +1772,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 61,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "door_security_trans_g03_f01_QA.webp",
+      "file": "door_security_trans_g03_f01_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "bottom_center",
@@ -1769,7 +1785,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "ae6fc55ff06a0f6ac06001975521ea9ae858fa33de75aa0831f24359057ab3e1",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "loop_group": 3,
       "loop_frame": 1,
@@ -1978,10 +1994,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 173,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "door_security_trans_g03_f02_QA.webp",
+      "file": "door_security_trans_g03_f02_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "bottom_center",
@@ -1989,7 +2007,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "dceac2a7329889f67bd3e315755f6e149824f423e59d55b068372b7f89f6fdd1",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "loop_group": 3,
       "loop_frame": 2,
@@ -2198,10 +2216,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 172,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "door_security_trans_g03_f03_QA.webp",
+      "file": "door_security_trans_g03_f03_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "bottom_center",
@@ -2209,7 +2229,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "5c250de3e1df0808a0293b8410554cecb736cb3822b32e8fe566386f161600ac",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "loop_group": 3,
       "loop_frame": 3,
@@ -2418,10 +2438,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 50905,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "door_security_trans_g03_f04_QA.webp",
+      "file": "door_security_trans_g03_f04_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "bottom_center",
@@ -2429,7 +2451,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "c6bf556999a5292596e9d18f670cf4a81124acc03cf2316f91e70b5f180fe98c",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "loop_group": 3,
       "loop_frame": 4,
@@ -2638,10 +2660,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 1865,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "door_states_01_trans_QA.webp",
+      "file": "door_states_01_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -2649,7 +2673,7 @@
       "offset_y": 0,
       "frames": 2,
       "sha256": "d523533338d717e1c7c845f643d9310fec1b8ef638dc922ef92417e6b34112f1",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "30_bell",
@@ -2727,10 +2751,12 @@
       "key_stage_b_enclosed_pixels": 5312,
       "key_stage_b_edge_pixels": 33946,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_states__grid2x1__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_states__grid2x1__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_states__grid2x1__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     },
     {
-      "file": "door_states_02_trans_QA.webp",
+      "file": "door_states_02_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -2738,7 +2764,7 @@
       "offset_y": 0,
       "frames": 2,
       "sha256": "1f38780ae3fb393acbd1130d9b74f6f8633b956eb8d505919bf25e29363f41bb",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "30_bell",
@@ -2816,7 +2842,9 @@
       "key_stage_b_enclosed_pixels": 6183,
       "key_stage_b_edge_pixels": 63674,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_states__grid2x1__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_states__grid2x1__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_states__grid2x1__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     }
   ]
 }

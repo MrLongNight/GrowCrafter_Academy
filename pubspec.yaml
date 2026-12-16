@@ -72,14 +72,20 @@ flutter:
     - assets/data/brand_registry.json
     - assets/content/de/indoor_basics/
     - assets/content/en/
+    - assets/manifest.json
     - assets/scenes/
+    - assets/scenes/S01_growshop/l0_behind/
+    - assets/scenes/S01_growshop/l1_base/
+    - assets/scenes/S01_growshop/l2_dynamic/
+    - assets/scenes/S01_growshop/l3_occlusion/
+    - assets/scenes/S01_growshop/l4_fx_light/
     - assets/sprites/
     - assets/audio/equipment/
     - assets/audio/music/
     - assets/audio/sfx/
     - game_assets/logo/growcrafter_logo1_icon.svg
     - game_assets/logo/growcrafter_logo2_full.svg
-    # Runtime media is approved-only: WebP images and OGG Vorbis audio. old_assets/ is never bundled.
+    # Runtime media is approved-only: WebP images and OGG Vorbis audio; legacy drafts are never bundled.
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in

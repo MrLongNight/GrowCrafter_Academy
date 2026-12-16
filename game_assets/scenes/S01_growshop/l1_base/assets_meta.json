@@ -1,7 +1,7 @@
 {
   "assets": [
     {
-      "file": "cleanplate_full_QA.webp",
+      "file": "cleanplate_full_OK.webp",
       "w": 1920,
       "h": 1080,
       "anchor": "center",
@@ -9,7 +9,7 @@
       "offset_y": 0,
       "frames": 1,
       "sha256": "1e9d4ee6a88ad066c49a1cf229a4ff0b24795a11e5170f9e2c1cdc7980f3269a",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "01",
@@ -63,7 +63,9 @@
       "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
       "blend_mode": "normal",
       "layer": "l1_base",
-      "background": "opaque"
+      "background": "opaque",
+      "approval": "approved",
+      "approved_at": "2026-12-16T11:20:03+00:00"
     }
   ]
 }
