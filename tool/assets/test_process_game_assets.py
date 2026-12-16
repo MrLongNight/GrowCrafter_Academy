@@ -448,6 +448,10 @@ class GameAssetPipelineTests(unittest.TestCase):
         self.assertIn("QA-Validierung (Exitcode)", workflow)
         self.assertIn("Veröffentlichung (Status)", workflow)
         self.assertIn("nicht gestartet – Folgefehler", workflow)
+        summary_step = workflow.split("- name: Summarize all One Scene step outcomes", 1)[1]
+        self.assertIn('imports = read_json("build/import_report.json")', summary_step)
+        self.assertNotIn('imports = read_json("build/import_report.json")', publish_step)
+        self.assertIn("Vollständige Drive-Download-Dateiliste", summary_step)
 
     def test_keyer_recovers_magenta_background_when_a_corner_is_covered(self):
         image = Image.new("RGB", (80, 60), (255, 0, 255))
