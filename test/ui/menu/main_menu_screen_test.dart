@@ -8,6 +8,34 @@ import 'package:growcrafter_academy/ui/menu/main_menu_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
+  testWidgets('shows the official GrowCrafter Academy logo', (tester) async {
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp(
+          locale: const Locale('de'),
+          localizationsDelegates: const [
+            AppLocalizations.delegate,
+            ...GlobalMaterialLocalizations.delegates,
+          ],
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: MainMenuScreen(
+            sessionReady: true,
+            canExit: false,
+            onContinue: (_) {},
+            onNewGame: (_) {},
+            onOpenGrowRoom: (_) {},
+            onOpenSettings: (_) {},
+            onExit: () {},
+          ),
+        ),
+      ),
+    );
+    expect(find.bySemanticsLabel('GrowCrafter Academy Logo'), findsOneWidget);
+  });
+
   testWidgets('continue is enabled only when a game session exists', (
     tester,
   ) async {
