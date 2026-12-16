@@ -126,6 +126,56 @@ class DriveImportTests(unittest.TestCase):
             self.assertEqual(manifest["scene_id"], scene_id)
             self.assertIn("/export?format=txt", session.get.call_args_list[-1].args[0])
 
+    def test_scene_scoped_gdown_exports_native_docs_even_when_gdown_download_succeeds(self):
+        scene_id = "S04_schlafzimmer_growzelt"
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            scene_dir = root / scene_id
+            folder_html = (
+                '<a href="/drive/folders/selected-folder-id-123456789012345">S04_schlafzimmer_growzelt</a>'
+                '<a href="/document/d/native-manifest-id-1234567890123456789012345678901234567890/edit">'
+                'S04_schlafzimmer_manifest.json</a>'
+                '<a href="/document/d/native-summary-id-1234567890123456789012345678901234567890/edit">'
+                'S04_schlafzimmer_summary.md</a>'
+            )
+            listing_html = folder_html.split("</a>", 1)[1]
+            listing_html = listing_html.replace(
+                '<a href="/drive/folders/selected-folder-id-123456789012345">S04_schlafzimmer_growzelt</a>', ""
+            )
+            responses = [
+                SimpleNamespace(text=folder_html, raise_for_status=Mock()),
+                SimpleNamespace(text=listing_html, raise_for_status=Mock()),
+                SimpleNamespace(
+                    content=b'{"scene_id":"S04_schlafzimmer_growzelt","assets":[]}',
+                    raise_for_status=Mock(),
+                ),
+                SimpleNamespace(content=b"# S04 summary", raise_for_status=Mock()),
+            ]
+            session = SimpleNamespace(get=Mock(side_effect=responses))
+
+            def successful_download(**kwargs):
+                scene_dir.mkdir(parents=True, exist_ok=True)
+                (scene_dir / "1797208881278.jpg").write_bytes(b"image")
+                (scene_dir / "S04_schlafzimmer_growzelt_transfer_mapping.json").write_text(
+                    '{"items":[]}', encoding="utf-8"
+                )
+                return ["image", "transfer mapping"]
+
+            fake_gdown = SimpleNamespace(download_folder=Mock(side_effect=successful_download))
+            with (
+                patch.dict("sys.modules", {"gdown": fake_gdown}),
+                patch("requests.Session", return_value=session),
+            ):
+                count = _gdown("public-folder-id", root, scene_id)
+
+            self.assertTrue((scene_dir / "S04_schlafzimmer_manifest.json").is_file())
+            self.assertTrue((scene_dir / "S04_schlafzimmer_summary.md").is_file())
+            self.assertTrue((scene_dir / f"{scene_id}_manifest.json").is_file())
+            self.assertTrue((scene_dir / f"{scene_id}_summary.md").is_file())
+            self.assertGreaterEqual(count, 5)
+            self.assertIn("/export?format=txt", session.get.call_args_list[2].args[0])
+            self.assertIn("/export?format=txt", session.get.call_args_list[3].args[0])
+
     def test_scene_scoped_gdown_normalizes_short_document_basenames_for_canonical_scene(self):
         scene_id = "S04_schlafzimmer_growzelt"
         with tempfile.TemporaryDirectory() as temp:

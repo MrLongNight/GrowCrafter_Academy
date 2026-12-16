@@ -556,7 +556,7 @@ def _gdown(folder_id: str, dest: Path, scene_id: str | None = None) -> int:
 
     # gdown cannot retrieve native Google Docs/Sheets as ordinary binary files.
     # Resolve those documents from the selected folder page and export them.
-    if download_error is not None or not files:
+    if scene_id is not None:
         listing = session.get(
             "https://drive.google.com/embeddedfolderview",
             params={"id": matches[0]},
