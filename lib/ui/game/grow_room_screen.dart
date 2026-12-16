@@ -252,7 +252,11 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                   ),
                   const SizedBox(height: 12),
                   Expanded(
-                    child: Container(
+                    child: Align(
+                      alignment: Alignment.bottomCenter,
+                      child: SizedBox(
+                        height: MediaQuery.sizeOf(context).height * 0.38,
+                        child: Container(
                       width: double.infinity,
                       decoration: BoxDecoration(
                         color: const Color(0xE612211D),
@@ -282,6 +286,8 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                                 _buildJournalSection(game),
                               ],
                             ),
+                        ),
+                      ),
                     ),
                   ),
                 ],
