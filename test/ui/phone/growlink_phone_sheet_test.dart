@@ -9,7 +9,7 @@ void main() {
     final capabilities = SmartMonitorCapabilities.fromJson({'products': []});
     await tester.pumpWidget(MaterialApp(home: Scaffold(body: GrowLinkPhoneSheet(
       equipment: const {}, capabilities: capabilities, config: SmartMonitorConfig.empty,
-      onConfigChanged: (_) {}, onManualReminder: (_) {},
+      onConfigChanged: (_) {}, onManualReminder: (_) {}, onEnableSmartAlerts: () async => true,
     ))));
     expect(find.byKey(const Key('growlink-no-sensor')), findsOneWidget);
     expect(find.text('Kein Funksensor / Smart-Controller gekoppelt'), findsOneWidget);
