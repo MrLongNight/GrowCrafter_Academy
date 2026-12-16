@@ -148,9 +148,11 @@ void main() {
     );
 
     await tester.pumpWidget(
-      wrapScreen(container, SeedshopScreen(onBack: () {})),
+      wrapScreen(container, SeedshopScreen(onBack: () {}, animateScene: false)),
     );
     await pumpAfterAssets(tester);
+
+    expect(find.byKey(const Key('s02-seedshop-stage')), findsOneWidget);
 
     // Unlocked feminized seed pack can be purchased.
     final buySeed = find.byKey(const Key('seedshop-buy-seed_t1_01'));

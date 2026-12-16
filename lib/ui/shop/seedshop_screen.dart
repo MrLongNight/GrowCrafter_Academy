@@ -9,6 +9,8 @@ import 'package:growcrafter_academy/core/economy/product_catalog.dart';
 import 'package:growcrafter_academy/core/economy/seedshop_service.dart';
 import 'package:growcrafter_academy/core/economy/seedshop_strain_mapping.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
+import 'package:growcrafter_academy/game/asset_registry.dart';
+import 'package:growcrafter_academy/game/seedshop_scene_stage.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -18,28 +20,37 @@ import 'package:material_ui/material_ui.dart';
 /// disabling all 15 clone offers until Phase F1 + Legal Review.
 class SeedshopScreen extends ConsumerStatefulWidget {
   /// Creates the Seedshop screen.
-  const new({required this.onBack, super.key});
+  const new({required this.onBack, this.animateScene = true, super.key});
 
   /// Returns to the previous screen.
   final VoidCallback onBack;
+
+  /// Enables periodic sprite animation inside the `S02_seedshop` visual stage.
+  final bool animateScene;
 
   @override
   ConsumerState<SeedshopScreen> createState() => _SeedshopScreenState();
 }
 
 class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
-  late final Future<SeedshopService> _serviceFuture = _loadService();
+  late final Future<({SeedshopService service, AssetRegistry registry})>
+  _dataFuture = _loadData();
 
-  Future<SeedshopService> _loadService() async {
+  Future<({SeedshopService service, AssetRegistry registry})>
+  _loadData() async {
     final catalogJson = jsonDecode(
       await rootBundle.loadString('assets/data/seedshop_catalog.json'),
     ) as Map<String, Object?>;
     final mappingJson = jsonDecode(
       await rootBundle.loadString('assets/data/seedshop_strain_mapping.json'),
     ) as Map<String, Object?>;
-    return SeedshopService(
-      catalog: ProductCatalog.fromJson(catalogJson),
-      mapping: SeedshopStrainMapping.fromJson(mappingJson),
+    final registry = await AssetRegistry.loadFromBundle();
+    return (
+      service: SeedshopService(
+        catalog: ProductCatalog.fromJson(catalogJson),
+        mapping: SeedshopStrainMapping.fromJson(mappingJson),
+      ),
+      registry: registry,
     );
   }
 
@@ -107,8 +118,8 @@ class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
                 _t(context, 'Spielstand wird geladen.', 'Loading savegame.'),
               ),
             )
-          : FutureBuilder<SeedshopService>(
-              future: _serviceFuture,
+          : FutureBuilder<({SeedshopService service, AssetRegistry registry})>(
+              future: _dataFuture,
               builder: (context, snapshot) {
                 if (snapshot.hasError) {
                   return Center(
@@ -119,7 +130,8 @@ class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
                 if (!snapshot.hasData) {
                   return const Center(child: CircularProgressIndicator());
                 }
-                final service = snapshot.data!;
+                final service = snapshot.data!.service;
+                final registry = snapshot.data!.registry;
                 final seeds = service.catalog.products
                     .where((p) => p.unitType == 'seeds')
                     .toList();
@@ -130,6 +142,26 @@ class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
                 return ListView(
                   padding: const EdgeInsets.all(16),
                   children: [
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxHeight: 200),
+                      child: Center(
+                        child: SeedshopSceneStage(
+                          registry: registry,
+                          animate: widget.animateScene,
+                          counterViewLabel: _t(
+                            context,
+                            'Sichtfenster · Zur Tresen-Nahansicht wechseln',
+                            'Viewing window · Switch to counter close-up',
+                          ),
+                          cleanroomViewLabel: _t(
+                            context,
+                            'Zurück zur Reinraum-Ansicht',
+                            'Back to cleanroom view',
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
                     Text(
                       _t(
                         context,

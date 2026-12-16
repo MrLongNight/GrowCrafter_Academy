@@ -2,22 +2,23 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/game/asset_registry.dart';
 import 'package:growcrafter_academy/game/growshop_scene_stage.dart';
 import 'package:growcrafter_academy/game/scene_manager.dart';
+import 'package:growcrafter_academy/game/seedshop_scene_stage.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
-  late final AssetRegistry s01Registry;
+  late final AssetRegistry manifestRegistry;
 
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
-    s01Registry = await AssetRegistry.loadFromBundle();
+    manifestRegistry = await AssetRegistry.loadFromBundle();
   });
 
   group('AssetRegistry', () {
-    test('loads all 298 approved S01_growshop assets from manifest.json', () {
-      final registry = s01Registry;
+    test('loads approved S01_growshop and S02_seedshop assets', () {
+      final registry = manifestRegistry;
       expect(registry.schemaVersion, 3);
-      final s01 = registry.entriesForScene('S01_growshop');
-      expect(s01, hasLength(298));
+      expect(registry.entriesForScene('S01_growshop'), hasLength(298));
+      expect(registry.entriesForScene('S02_seedshop'), hasLength(124));
 
       final cleanplate = registry.findSceneFile(
         'S01_growshop',
@@ -27,11 +28,24 @@ void main() {
       expect(cleanplate!.layer, 'l1_base');
       expect(cleanplate.isApproved, isTrue);
 
+      final s02Cleanplate = registry.findSceneFile(
+        'S02_seedshop',
+        'cleanplate_full.webp',
+      );
+      expect(s02Cleanplate, isNotNull);
+      expect(s02Cleanplate!.layer, 'l1_base');
+
       final shopkeeperFrames = registry.findAnimationFrames(
         'S01_growshop',
         'shopkeeper_upper_idle_trans_f',
       );
       expect(shopkeeperFrames, hasLength(8));
+
+      final fanFrames = registry.findAnimationFrames(
+        'S02_seedshop',
+        'clip_fan_loop_trans_f',
+      );
+      expect(fanFrames, hasLength(6));
 
       final ceilingLight = registry.findSceneFile(
         'S01_growshop',
@@ -41,9 +55,9 @@ void main() {
       expect(ceilingLight?.layer, 'l4_fx_light');
 
       // Scenes without imported assets degrade cleanly to empty lists.
-      expect(registry.entriesForScene('S02_seedshop'), isEmpty);
+      expect(registry.entriesForScene('S03_wohnzimmer'), isEmpty);
       expect(
-        registry.findSceneFile('S02_seedshop', 'cleanplate_full.webp'),
+        registry.findSceneFile('S03_wohnzimmer', 'cleanplate_full.webp'),
         isNull,
       );
     });
@@ -85,7 +99,7 @@ void main() {
     testWidgets('renders S01 layers and triggers interactive hotspots', (
       tester,
     ) async {
-      final registry = s01Registry;
+      final registry = manifestRegistry;
       var tentsTapped = false;
       var counterTapped = false;
       var seedshopTapped = false;
@@ -155,6 +169,70 @@ void main() {
 
       expect(find.byKey(const Key('s01-growshop-fallback')), findsOneWidget);
       expect(find.byKey(const Key('s01-l1-cleanplate')), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+  });
+
+  group('SeedshopSceneStage', () {
+    testWidgets('renders S02 layers and toggles cleanroom/counter close-up', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: Center(
+              child: SizedBox(
+                width: 640,
+                child: SeedshopSceneStage(
+                  registry: manifestRegistry,
+                  animate: false,
+                  counterViewLabel: 'Counter closeup',
+                  cleanroomViewLabel: 'Back to cleanroom',
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+
+      expect(find.byKey(const Key('s02-seedshop-stage')), findsOneWidget);
+      expect(find.byKey(const Key('s02-l0-showroom')), findsOneWidget);
+      expect(find.byKey(const Key('s02-l1-cleanplate')), findsOneWidget);
+      expect(find.byKey(const Key('s02-l2-mother-plant')), findsOneWidget);
+      expect(find.byKey(const Key('s02-l2-fan')), findsOneWidget);
+      expect(find.byKey(const Key('s02-l4-veg-led')), findsOneWidget);
+      expect(find.byKey(const Key('s02-seedshop-fallback')), findsNothing);
+
+      // Tap viewing window to toggle to counter close-up and back.
+      await tester.tap(find.byKey(const Key('s02-hotspot-toggle-view')));
+      await tester.pump();
+      expect(find.byKey(const Key('s02-l0-counter-closeup')), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('s02-hotspot-toggle-view')));
+      await tester.pump();
+      expect(find.byKey(const Key('s02-l1-cleanplate')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('renders safe fallback when manifest has no S02 assets', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SeedshopSceneStage(
+              registry: AssetRegistry.empty,
+              animate: false,
+              counterViewLabel: 'Counter',
+              cleanroomViewLabel: 'Cleanroom',
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+
+      expect(find.byKey(const Key('s02-seedshop-fallback')), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   });
