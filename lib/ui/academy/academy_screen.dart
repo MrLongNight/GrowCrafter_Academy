@@ -6,7 +6,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:growcrafter_academy/app/audio_service.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
 import 'package:growcrafter_academy/app/orientation_controller.dart';
-import 'package:growcrafter_academy/ui/comic/comic_device_frames.dart';
 import 'package:growcrafter_academy/core/academy/academy_progress.dart';
 import 'package:growcrafter_academy/core/academy/academy_progress_service.dart';
 import 'package:growcrafter_academy/core/academy/academy_skill_tree.dart';
@@ -15,8 +14,9 @@ import 'package:growcrafter_academy/core/courses/exam_engine.dart';
 import 'package:growcrafter_academy/core/courses/exam_question.dart';
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
+import 'package:growcrafter_academy/ui/comic/comic_device_frames.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Loaded learning content for one skill-tree unit (from Gemini Markdown/JSON).
 final class UnitLearningContent {
