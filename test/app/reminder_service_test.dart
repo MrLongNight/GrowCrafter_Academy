@@ -24,7 +24,9 @@ final class _Fake implements ReminderScheduler, SmartAlertScheduler {
   }) async => scheduled = interval;
 
   @override
-  Future<void> showSmartAlert(SmartAlertEvent event) async => smartAlerts++;
+  Future<void> showSmartAlert(SmartAlertEvent event) async {
+    smartAlerts++;
+  }
 
   @override
   Future<void> cancel() async => cancels++;
