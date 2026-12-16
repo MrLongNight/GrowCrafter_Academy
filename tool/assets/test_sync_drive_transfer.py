@@ -151,6 +151,25 @@ class DriveImportTests(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, "required document"):
                     _gdown("public-folder-id", root, scene_id)
 
+
+    def test_validate_scene_document_pair_accepts_utf8_bom_manifest(self):
+        from sync_drive_transfer import validate_scene_document_pair
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            scene_id = "S02_seedshop"
+            manifest = root / f"{scene_id}_manifest.json"
+            summary = root / f"{scene_id}_summary.md"
+            payload = {
+                "scene_id": scene_id,
+                "assets": [{
+                    "id": "seedshop-test",
+                    "repo_path": "game_assets/scenes/S02_seedshop/test__full__raw_NEW.png"
+                }]
+            }
+            manifest.write_text("\\ufeff" + json.dumps(payload), encoding="utf-8")
+            summary.write_text("| Asset |\\n|---|\\n| test__full__raw_NEW.png |\\n", encoding="utf-8")
+            self.assertEqual(validate_scene_document_pair(manifest, summary, scene_id), 1)
+
     def test_hash_match_precedes_same_filename_fallback(self):
         with tempfile.TemporaryDirectory() as temp:
             source = Path(temp) / "same.png"

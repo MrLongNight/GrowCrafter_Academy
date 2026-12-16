@@ -665,7 +665,7 @@ def _download(folder_id: str, dest: Path, scene_id: str | None = None) -> int:
 def validate_scene_document_pair(manifest_path: Path, summary_path: Path, scene_id: str) -> int:
     """Fail closed unless the JSON asset inventory and Markdown guide describe the same set."""
     try:
-        data = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
+        data = json.loads(Path(manifest_path).read_text(encoding="utf-8-sig"))
     except (OSError, UnicodeError, json.JSONDecodeError) as exc:
         raise ValueError(f"Cannot read {scene_id} manifest: {exc}") from exc
     if not isinstance(data, dict):
