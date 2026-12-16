@@ -1,0 +1,329 @@
+{
+  "schema_version": "1.0.0",
+  "entries": [
+    {
+      "id": "grow_gluehwurm",
+      "kind": "hardware_brand",
+      "display_name": "GlühWurm Basics",
+      "is_fictional": true,
+      "review_status": "needsReview",
+      "trademark_risk_note": "Als fiktive Marke im Projektkatalog geführt; vor Release DPMA/EUIPO-Recherche und visuelle Eigenständigkeit prüfen. Keine fremden Logos oder realen Produktauftritte übernehmen.",
+      "replaceable_at_runtime": true
+    },
+    {
+      "id": "grow_photonenfuchs",
+      "kind": "hardware_brand",
+      "display_name": "PhotonenFuchs",
+      "is_fictional": true,
+      "review_status": "needsReview",
+      "trademark_risk_note": "Als fiktive Marke im Projektkatalog geführt; vor Release DPMA/EUIPO-Recherche und visuelle Eigenständigkeit prüfen. Keine fremden Logos oder realen Produktauftritte übernehmen.",
+      "replaceable_at_runtime": true
+    },
+    {
+      "id": "grow_helioscraft",
+      "kind": "hardware_brand",
+      "display_name": "HeliosCraft Lab",
+      "is_fictional": true,
+      "review_status": "needsReview",
+      "trademark_risk_note": "Fiktiver Katalogname; Namensähnlichkeit bzw. branchenübliche Wortbestandteile vor Release gezielt recherchieren. Keine fremden Logos oder realen Produktauftritte übernehmen.",
+      "replaceable_at_runtime": true
+    },
+    {
+      "id": "grow_spektrawerk",
+      "kind": "hardware_brand",
+      "display_name": "SpektraWerk",
+      "is_fictional": true,
+      "review_status": "needsReview",
+      "trademark_risk_note": "Als fiktive Marke im Projektkatalog geführt; vor Release DPMA/EUIPO-Recherche und visuelle Eigenständigkeit prüfen. Keine fremden Logos oder realen Produktauftritte übernehmen.",
+      "replaceable_at_runtime": true
+    },
+    {
+      "id": "grow_zeltfalter",
+      "kind": "hardware_brand",
+      "display_name": "ZeltFalter",
+      "is_fictional": true,
+      "review_status": "needsReview",
+      "trademark_risk_note": "Als fiktive Marke im Projektkatalog geführt; vor Release DPMA/EUIPO-Recherche und visuelle Eigenständigkeit prüfen. Keine fremden Logos oder realen Produktauftritte übernehmen.",
+      "replaceable_at_runtime": true
+    },
+    {
+      "id": "grow_dunkelkammer",
+      "kind": "hardware_brand",
+      "display_name": "DunkelKammer GmbH",
+      "is_fictional": true,
+      "review_status": "needsReview",
+      "trademark_risk_note": "Fiktiver Katalogname; Namensähnlichkeit bzw. branchenübliche Wortbestandteile vor Release gezielt recherchieren. Keine fremden Logos oder realen Produktauftritte übernehmen.",
+      "replaceable_at_runtime": true
+    },
+    {
+      "id": "grow_klimabunker",
+      "kind": "hardware_brand",
+      "display_name": "KlimaBunker Pro",
+      "is_fictional": true,
+      "review_status": "needsReview",
+      "trademark_risk_note": "Als fiktive Marke im Projektkatalog geführt; vor Release DPMA/EUIPO-Recherche und visuelle Eigenständigkeit prüfen. Keine fremden Logos oder realen Produktauftritte übernehmen.",
+      "replaceable_at_runtime": true
+    },
+    {
+      "id": "grow_sturmkiste",
+      "kind": "hardware_brand",
+      "display_name": "SturmKiste",
+      "is_fictional": true,
+      "review_status": "needsReview",
+      "trademark_risk_note": "Als fiktive Marke im Projektkatalog geführt; vor Release DPMA/EUIPO-Recherche und visuelle Eigenständigkeit prüfen. Keine fremden Logos oder realen Produktauftritte übernehmen.",
+      "replaceable_at_runtime": true
+    },
+    {
+      "id": "grow_brummfrei",
+      "kind": "hardware_brand",
+      "display_name": "BrummFrei Klima AG",
+      "is_fictional": true,
+      "review_status": "needsReview",
+      "trademark_risk_note": "Als fiktive Marke im Projektkatalog geführt; vor Release DPMA/EUIPO-Recherche und visuelle Eigenständigkeit prüfen. Keine fremden Logos oder realen Produktauftritte übernehmen.",
+      "replaceable_at_runtime": true
+    },
+    {
+      "id": "grow_kohlekopf",
+      "kind": "hardware_brand",
+      "display_name": "KohleKopf Filtertechnik",
+      "is_fictional": true,
+      "review_status": "needsReview",
+      "trademark_risk_note": "Als fiktive Marke im Projektkatalog geführt; vor Release DPMA/EUIPO-Recherche und visuelle Eigenständigkeit prüfen. Keine fremden Logos oder realen Produktauftritte übernehmen.",
+      "replaceable_at_runtime": true
+    },
+    {
+      "id": "grow_aerovortex",
+      "kind": "hardware_brand",
+      "display_name": "AeroVortex Engineering",
+      "is_fictional": true,
+      "review_status": "needsReview",
+      "trademark_risk_note": "Fiktiver Katalogname; Namensähnlichkeit bzw. branchenübliche Wortbestandteile vor Release gezielt recherchieren. Keine fremden Logos oder realen Produktauftritte übernehmen.",
+      "replaceable_at_runtime": true
+    },
+    {
+      "id": "grow_topftruppe",
+      "kind": "hardware_brand",
+      "display_name": "TopfTruppe",
+      "is_fictional": true,
+      "review_status": "needsReview",
+      "trademark_risk_note": "Als fiktive Marke im Projektkatalog geführt; vor Release DPMA/EUIPO-Recherche und visuelle Eigenständigkeit prüfen. Keine fremden Logos oder realen Produktauftritte übernehmen.",
+      "replaceable_at_runtime": true
+    },
+    {
+      "id": "grow_wurzelwerkstatt",
+      "kind": "hardware_brand",
+      "display_name": "WurzelWerkstatt",
+      "is_fictional": true,
+      "review_status": "needsReview",
+      "trademark_risk_note": "Als fiktive Marke im Projektkatalog geführt; vor Release DPMA/EUIPO-Recherche und visuelle Eigenständigkeit prüfen. Keine fremden Logos oder realen Produktauftritte übernehmen.",
+      "replaceable_at_runtime": true
+    },
+    {
+      "id": "grow_humusheld",
+      "kind": "hardware_brand",
+      "display_name": "HumusHeld Organik",
+      "is_fictional": true,
+      "review_status": "needsReview",
+      "trademark_risk_note": "Als fiktive Marke im Projektkatalog geführt; vor Release DPMA/EUIPO-Recherche und visuelle Eigenständigkeit prüfen. Keine fremden Logos oder realen Produktauftritte übernehmen.",
+      "replaceable_at_runtime": true
+    },
+    {
+      "id": "grow_faserfluss",
+      "kind": "hardware_brand",
+      "display_name": "FaserFluss Substrate",
+      "is_fictional": true,
+      "review_status": "needsReview",
+      "trademark_risk_note": "Als fiktive Marke im Projektkatalog geführt; vor Release DPMA/EUIPO-Recherche und visuelle Eigenständigkeit prüfen. Keine fremden Logos oder realen Produktauftritte übernehmen.",
+      "replaceable_at_runtime": true
+    },
+    {
+      "id": "grow_hydrowelle",
+      "kind": "hardware_brand",
+      "display_name": "HydroWelle Systems",
+      "is_fictional": true,
+      "review_status": "needsReview",
+      "trademark_risk_note": "Fiktiver Katalogname; Namensähnlichkeit bzw. branchenübliche Wortbestandteile vor Release gezielt recherchieren. Keine fremden Logos oder realen Produktauftritte übernehmen.",
+      "replaceable_at_runtime": true
+    },
+    {
+      "id": "grow_nebelkraft",
+      "kind": "hardware_brand",
+      "display_name": "NebelKraft Tech",
+      "is_fictional": true,
+      "review_status": "needsReview",
+      "trademark_risk_note": "Als fiktive Marke im Projektkatalog geführt; vor Release DPMA/EUIPO-Recherche und visuelle Eigenständigkeit prüfen. Keine fremden Logos oder realen Produktauftritte übernehmen.",
+      "replaceable_at_runtime": true
+    },
+    {
+      "id": "grow_giessfix",
+      "kind": "hardware_brand",
+      "display_name": "GießFix",
+      "is_fictional": true,
+      "review_status": "needsReview",
+      "trademark_risk_note": "Als fiktive Marke im Projektkatalog geführt; vor Release DPMA/EUIPO-Recherche und visuelle Eigenständigkeit prüfen. Keine fremden Logos oder realen Produktauftritte übernehmen.",
+      "replaceable_at_runtime": true
+    },
+    {
+      "id": "grow_ionenmeister",
+      "kind": "hardware_brand",
+      "display_name": "IonenMeister",
+      "is_fictional": true,
+      "review_status": "needsReview",
+      "trademark_risk_note": "Als fiktive Marke im Projektkatalog geführt; vor Release DPMA/EUIPO-Recherche und visuelle Eigenständigkeit prüfen. Keine fremden Logos oder realen Produktauftritte übernehmen.",
+      "replaceable_at_runtime": true
+    },
+    {
+      "id": "grow_stoechiolab",
+      "kind": "hardware_brand",
+      "display_name": "StöchioLab",
+      "is_fictional": true,
+      "review_status": "needsReview",
+      "trademark_risk_note": "Als fiktive Marke im Projektkatalog geführt; vor Release DPMA/EUIPO-Recherche und visuelle Eigenständigkeit prüfen. Keine fremden Logos oder realen Produktauftritte übernehmen.",
+      "replaceable_at_runtime": true
+    },
+    {
+      "id": "grow_mikrobionik",
+      "kind": "hardware_brand",
+      "display_name": "MikroBionik",
+      "is_fictional": true,
+      "review_status": "needsReview",
+      "trademark_risk_note": "Als fiktive Marke im Projektkatalog geführt; vor Release DPMA/EUIPO-Recherche und visuelle Eigenständigkeit prüfen. Keine fremden Logos oder realen Produktauftritte übernehmen.",
+      "replaceable_at_runtime": true
+    },
+    {
+      "id": "grow_pimaldaumen",
+      "kind": "hardware_brand",
+      "display_name": "PiMalDaumen Tools",
+      "is_fictional": true,
+      "review_status": "needsReview",
+      "trademark_risk_note": "Als fiktive Marke im Projektkatalog geführt; vor Release DPMA/EUIPO-Recherche und visuelle Eigenständigkeit prüfen. Keine fremden Logos oder realen Produktauftritte übernehmen.",
+      "replaceable_at_runtime": true
+    },
+    {
+      "id": "grow_messenmachtsinn",
+      "kind": "hardware_brand",
+      "display_name": "MessenMachtSinn",
+      "is_fictional": true,
+      "review_status": "needsReview",
+      "trademark_risk_note": "Als fiktive Marke im Projektkatalog geführt; vor Release DPMA/EUIPO-Recherche und visuelle Eigenständigkeit prüfen. Keine fremden Logos oder realen Produktauftritte übernehmen.",
+      "replaceable_at_runtime": true
+    },
+    {
+      "id": "grow_praezisonde",
+      "kind": "hardware_brand",
+      "display_name": "PräziSonde Instruments",
+      "is_fictional": true,
+      "review_status": "needsReview",
+      "trademark_risk_note": "Als fiktive Marke im Projektkatalog geführt; vor Release DPMA/EUIPO-Recherche und visuelle Eigenständigkeit prüfen. Keine fremden Logos oder realen Produktauftritte übernehmen.",
+      "replaceable_at_runtime": true
+    },
+    {
+      "id": "grow_klimahirn",
+      "kind": "hardware_brand",
+      "display_name": "KlimaHirn Automation",
+      "is_fictional": true,
+      "review_status": "needsReview",
+      "trademark_risk_note": "Als fiktive Marke im Projektkatalog geführt; vor Release DPMA/EUIPO-Recherche und visuelle Eigenständigkeit prüfen. Keine fremden Logos oder realen Produktauftritte übernehmen.",
+      "replaceable_at_runtime": true
+    },
+    {
+      "id": "grow_scherestein",
+      "kind": "hardware_brand",
+      "display_name": "SchereStein Ernte",
+      "is_fictional": true,
+      "review_status": "needsReview",
+      "trademark_risk_note": "Als fiktive Marke im Projektkatalog geführt; vor Release DPMA/EUIPO-Recherche und visuelle Eigenständigkeit prüfen. Keine fremden Logos oder realen Produktauftritte übernehmen.",
+      "replaceable_at_runtime": true
+    },
+    {
+      "id": "grow_klimaglas",
+      "kind": "hardware_brand",
+      "display_name": "KlimaGlas",
+      "is_fictional": true,
+      "review_status": "needsReview",
+      "trademark_risk_note": "Fiktiver Katalogname; Namensähnlichkeit bzw. branchenübliche Wortbestandteile vor Release gezielt recherchieren. Keine fremden Logos oder realen Produktauftritte übernehmen.",
+      "replaceable_at_runtime": true
+    },
+    {
+      "id": "grow_curingtresor",
+      "kind": "hardware_brand",
+      "display_name": "CuringTresor",
+      "is_fictional": true,
+      "review_status": "needsReview",
+      "trademark_risk_note": "Als fiktive Marke im Projektkatalog geführt; vor Release DPMA/EUIPO-Recherche und visuelle Eigenständigkeit prüfen. Keine fremden Logos oder realen Produktauftritte übernehmen.",
+      "replaceable_at_runtime": true
+    },
+    {
+      "id": "breeder_renis_seeds",
+      "kind": "breeder",
+      "display_name": "Reni's Seeds",
+      "is_fictional": true,
+      "review_status": "needsReview",
+      "trademark_risk_note": "Als fiktiver Breeder im Projektkatalog geführt; vor Release DPMA/EUIPO-Recherche und Sortennamenprüfung erforderlich. Sorten-/Genetiknamen separat prüfen.",
+      "replaceable_at_runtime": true
+    },
+    {
+      "id": "breeder_loyal_green_seeds",
+      "kind": "breeder",
+      "display_name": "Loyal Green Seeds",
+      "is_fictional": true,
+      "review_status": "needsReview",
+      "trademark_risk_note": "Als fiktiver Breeder im Projektkatalog geführt; vor Release DPMA/EUIPO-Recherche und Sortennamenprüfung erforderlich. Sorten-/Genetiknamen separat prüfen.",
+      "replaceable_at_runtime": true
+    },
+    {
+      "id": "breeder_dutch_fashion",
+      "kind": "breeder",
+      "display_name": "Dutch Fashion",
+      "is_fictional": true,
+      "review_status": "needsReview",
+      "trademark_risk_note": "Fiktiver Breedername; mögliche Namensnähe zu bekannten Namen prüfen. Sorten-/Genetiknamen separat prüfen.",
+      "replaceable_at_runtime": true
+    },
+    {
+      "id": "breeder_marleys_farm",
+      "kind": "breeder",
+      "display_name": "Marley’s Farm",
+      "is_fictional": true,
+      "review_status": "needsReview",
+      "trademark_risk_note": "Fiktiver Breedername; mögliche Namensnähe zu bekannten Namen prüfen. Sorten-/Genetiknamen separat prüfen.",
+      "replaceable_at_runtime": true
+    },
+    {
+      "id": "breeder_fast_hugs",
+      "kind": "breeder",
+      "display_name": "Fast Hugs",
+      "is_fictional": true,
+      "review_status": "needsReview",
+      "trademark_risk_note": "Als fiktiver Breeder im Projektkatalog geführt; vor Release DPMA/EUIPO-Recherche und Sortennamenprüfung erforderlich. Sorten-/Genetiknamen separat prüfen.",
+      "replaceable_at_runtime": true
+    },
+    {
+      "id": "breeder_inhouse_seedshop",
+      "kind": "inhouse_nursery",
+      "display_name": "GrowCrafter Keller-Genetik (In-House)",
+      "is_fictional": true,
+      "review_status": "needsReview",
+      "trademark_risk_note": "Als fiktiver Breeder im Projektkatalog geführt; vor Release DPMA/EUIPO-Recherche und Sortennamenprüfung erforderlich. Sorten-/Genetiknamen separat prüfen.",
+      "replaceable_at_runtime": true
+    },
+    {
+      "id": "media_video_platform",
+      "kind": "media_easter_egg",
+      "display_name": "GrowTube",
+      "is_fictional": true,
+      "review_status": "needsReview",
+      "trademark_risk_note": "Parodie-Arbeitsname mit erkennbarer Anspielung auf eine reale Videoplattform; erhöhtes Verwechslungs-/Store-Impersonation-Risiko. Nur im Spiel verwenden, ohne Logos, Farbschemata oder UI-Nachbau; zentral austauschbar.",
+      "replaceable_at_runtime": true
+    },
+    {
+      "id": "media_podcast_player",
+      "kind": "media_easter_egg",
+      "display_name": "Weedify",
+      "is_fictional": true,
+      "review_status": "needsReview",
+      "trademark_risk_note": "Parodie-Arbeitsname mit möglicher Nähe zu realen Audio-/Streamingmarken; erhöhtes Marken- und Store-Risiko. Nur im Spiel verwenden, ohne Logos oder UI-Nachbau; zentral austauschbar.",
+      "replaceable_at_runtime": true
+    }
+  ]
+}
