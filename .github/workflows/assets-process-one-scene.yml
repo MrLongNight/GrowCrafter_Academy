@@ -315,13 +315,28 @@ jobs:
           if ! git commit -m "Sync and process $SCENE_ID assets [skip ci]" >"$publish_log" 2>&1; then
             record_publish_failure "Git-Commit für $SCENE_ID ist fehlgeschlagen."
           fi
+          # Processing tools may update tracked workspace metadata outside the scene
+          # after the scene commit. Preserve those residual edits in a runner-local
+          # stash so they cannot block the rebase or be silently mixed into this publish.
+          residual_status="$(git status --short)"
+          if [[ -n "$residual_status" ]]; then
+            {
+              echo "Nicht Teil des Szenen-Commits (wird für den Rebase lokal gesichert):"
+              printf '%s\\n' "$residual_status"
+            } >>"$publish_log"
+            if ! git stash push --keep-index -m "one-scene-$SCENE_ID-residual-worktree"; then
+              record_publish_failure "Verbleibende Arbeitsverzeichnis-Änderungen konnten nicht gesichert werden."
+            fi
+          fi
           for attempt in 1 2 3 4 5; do
             if ! git fetch origin main >"$publish_log" 2>&1; then
               record_publish_failure "git fetch origin main ist bei Versuch $attempt/5 fehlgeschlagen."
             fi
             if ! git rebase origin/main >"$publish_log" 2>&1; then
+              rebase_output="$(cat "$publish_log")"
               git rebase --abort >/dev/null 2>&1 || true
-              record_publish_failure "Rebase auf origin/main ist fehlgeschlagen; Konflikt oder lokaler Git-Zustand verhindert die Veröffentlichung."
+              printf '%s\\n' "$rebase_output" >>"$publish_log"
+              record_publish_failure "Rebase auf origin/main ist fehlgeschlagen; Details stehen in der Git-Ausgabe."
             fi
             if git push origin HEAD:main >"$publish_log" 2>&1; then
               printf 'success: published to main\n' > "$publish_status_file"
