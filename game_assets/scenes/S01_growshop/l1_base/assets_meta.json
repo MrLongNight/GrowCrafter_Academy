@@ -1,0 +1,69 @@
+{
+  "assets": [
+    {
+      "file": "cleanplate_full_QA.webp",
+      "w": 1920,
+      "h": 1080,
+      "anchor": "center",
+      "offset_x": 0,
+      "offset_y": 0,
+      "frames": 1,
+      "sha256": "1e9d4ee6a88ad066c49a1cf229a4ff0b24795a11e5170f9e2c1cdc7980f3269a",
+      "status": "QA",
+      "reason": null,
+      "integration": {
+        "nr": "01",
+        "id": "cleanplate",
+        "asset_status": "base",
+        "replaces_or_extends": "base_01",
+        "drive_filename": "scenes--S01_growshop--l1_base--cleanplate__full__raw_NEW.jpg",
+        "repo_path": "game_assets/scenes/S01_growshop/l1_base/cleanplate__full__raw_NEW.jpg",
+        "repo_target_path": "game_assets/scenes/S01_growshop/l1_base/cleanplate__full__raw_NEW.jpg",
+        "layer": "l1_base",
+        "mode": "full",
+        "size_class": "raw",
+        "columns": 1,
+        "rows": 1,
+        "frame_count": 1,
+        "background": "opaque",
+        "blend_mode": "normal",
+        "anchor": "top_left",
+        "cells_or_frames": {
+          "description": "16:9 Clean Plate Growshop frontal (1-Punkt), 2 leere Eichen-/Stahlregale, leere Theke, leere Wandrahmen, breites flaches Panorama-Schaufenster + Glastür rechts (54-95%), 3 ausgeschaltete Hängelampen."
+        },
+        "schema_version": 2,
+        "layout": null,
+        "frames_per_sequence": 1,
+        "sequences": [],
+        "anchor_source": "top_left",
+        "source_manifest": "S01_growshop_manifest.json",
+        "integration_resolved": {
+          "layout": null,
+          "sequences": [],
+          "background": "opaque",
+          "blend_mode": "normal",
+          "anchor_source": "top_left",
+          "layer": "l1_base"
+        },
+        "batch": "S01_growshop",
+        "first_seen": "2026-12-16",
+        "last_seen": "2026-12-16",
+        "replacement_reference": "base_01"
+      },
+      "integration_resolved": {
+        "layout": null,
+        "sequences": [],
+        "background": "opaque",
+        "blend_mode": "normal",
+        "anchor_source": "top_left",
+        "layer": "l1_base"
+      },
+      "anchor_source": "top_left",
+      "anchor_applied": "center",
+      "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
+      "blend_mode": "normal",
+      "layer": "l1_base",
+      "background": "opaque"
+    }
+  ]
+}

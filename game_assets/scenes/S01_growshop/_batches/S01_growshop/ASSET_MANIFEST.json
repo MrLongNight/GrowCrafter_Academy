@@ -1,0 +1,1369 @@
+{
+  "scene_id": "S01_growshop",
+  "project": "GrowCrafter Academy",
+  "scope": "complete_active_scene_set",
+  "aspect_ratio": "16:9",
+  "reference_resolution": "1920x1080",
+  "source_format": "jpg",
+  "output_format": "webp",
+  "total_assets": 55,
+  "layer_counts": {
+    "l0_behind": 12,
+    "l1_base": 1,
+    "l2_dynamic": 26,
+    "l3_occlusion": 2,
+    "l4_fx_light": 14
+  },
+  "notes": {
+    "canonical_scene_path": "game_assets/scenes/S01_growshop/",
+    "counter_occlusion": "Die Thekenfront-Blende (l3_occlusion) wird 1:1 pixelgenau aus Nr. 01 (cleanplate__full__raw_NEW.jpg) ausgeschnitten und nicht separat generiert.",
+    "missing_optional": "window_snow_c__full__raw_NEW.jpg (3. Schneefall-Phase) wurde wegen des 10-Bilder-Limits noch nicht generiert.",
+    "excluded_superseded_drafts": [
+      "Alte Nr. 15-18 (3x1 statische Personen-Sheets, ersetzt durch 15/16/17/18 als 4x1-Loops)",
+      "Alte Nr. 27 (dwc_bucket 4x3) & Zwischenentwurf 27 (ohne DWC), ersetzt durch animated_props__loop4x4__s_NEW.jpg",
+      "Alte Nr. 30 (door_states 2x1 mit Glocke) & Zwischenentwurf 30 (Stahltür), ersetzt durch door_security__loop4x3__xl_NEW.jpg"
+    ],
+    "retained_5_drive_files": [
+      "1797155333075.jpg -> shopkeeper_states_a__grid3x1__l_NEW.jpg",
+      "1797155335227.jpg -> shopkeeper_states_b__grid3x1__l_NEW.jpg",
+      "1797155338684.jpg -> customers_a__grid3x1__l_NEW.jpg",
+      "1797155342218.jpg -> customers_b__grid3x1__l_NEW.jpg",
+      "1797155516294.jpg -> door_states__grid2x1__xl_NEW.jpg"
+    ]
+  },
+  "assets": [
+    {
+      "nr": "01",
+      "id": "cleanplate",
+      "asset_status": "base",
+      "replaces_or_extends": "base_01",
+      "drive_filename": "scenes--S01_growshop--l1_base--cleanplate__full__raw_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l1_base/cleanplate__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l1_base/cleanplate__full__raw_NEW.jpg",
+      "layer": "l1_base",
+      "mode": "full",
+      "size_class": "raw",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "opaque",
+      "blend_mode": "normal",
+      "anchor": "top_left",
+      "cells_or_frames": {
+        "description": "16:9 Clean Plate Growshop frontal (1-Punkt), 2 leere Eichen-/Stahlregale, leere Theke, leere Wandrahmen, breites flaches Panorama-Schaufenster + Glastür rechts (54-95%), 3 ausgeschaltete Hängelampen."
+      }
+    },
+    {
+      "nr": "02",
+      "id": "sky_street_day",
+      "asset_status": "base",
+      "replaces_or_extends": "base_02",
+      "drive_filename": "scenes--S01_growshop--l0_behind--sky_street_day__full__raw_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l0_behind/sky_street_day__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l0_behind/sky_street_day__full__raw_NEW.jpg",
+      "layer": "l0_behind",
+      "mode": "full",
+      "size_class": "raw",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "opaque",
+      "blend_mode": "normal",
+      "anchor": "top_left",
+      "cells_or_frames": {
+        "description": "Europäische Stadtstraße gegenüber dem Schaufenster bei sonnigem Tag (flache Parallelansicht, pastellige Hintergrundtöne)."
+      }
+    },
+    {
+      "nr": "03",
+      "id": "sky_street_evening",
+      "asset_status": "base",
+      "replaces_or_extends": "base_03",
+      "drive_filename": "scenes--S01_growshop--l0_behind--sky_street_evening__full__raw_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l0_behind/sky_street_evening__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l0_behind/sky_street_evening__full__raw_NEW.jpg",
+      "layer": "l0_behind",
+      "mode": "full",
+      "size_class": "raw",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "opaque",
+      "blend_mode": "normal",
+      "anchor": "top_left",
+      "cells_or_frames": {
+        "description": "Deckungsgleiche Stadtstraße im warmen goldenen Abendlicht / Sonnenuntergang."
+      }
+    },
+    {
+      "nr": "04",
+      "id": "sky_street_night",
+      "asset_status": "base",
+      "replaces_or_extends": "base_04",
+      "drive_filename": "scenes--S01_growshop--l0_behind--sky_street_night__full__raw_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l0_behind/sky_street_night__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l0_behind/sky_street_night__full__raw_NEW.jpg",
+      "layer": "l0_behind",
+      "mode": "full",
+      "size_class": "raw",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "opaque",
+      "blend_mode": "normal",
+      "anchor": "top_left",
+      "cells_or_frames": {
+        "description": "Deckungsgleiche Stadtstraße bei klarer Nacht mit Mondsichel, warmen Straßenlaternen und einzelnen beleuchteten Fenstern."
+      }
+    },
+    {
+      "nr": "05",
+      "id": "sky_street_rain",
+      "asset_status": "base",
+      "replaces_or_extends": "base_05",
+      "drive_filename": "scenes--S01_growshop--l0_behind--sky_street_rain__full__raw_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l0_behind/sky_street_rain__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l0_behind/sky_street_rain__full__raw_NEW.jpg",
+      "layer": "l0_behind",
+      "mode": "full",
+      "size_class": "raw",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "opaque",
+      "blend_mode": "normal",
+      "anchor": "top_left",
+      "cells_or_frames": {
+        "description": "Deckungsgleiche Stadtstraße an bewölktem Regentag mit nassem, leicht reflektierendem Asphalt und Gehweg."
+      }
+    },
+    {
+      "nr": "06",
+      "id": "vehicle_car_mint",
+      "asset_status": "base",
+      "replaces_or_extends": "base_06",
+      "drive_filename": "scenes--S01_growshop--l0_behind--vehicle_car_mint__loop2x2__m_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l0_behind/vehicle_car_mint__loop2x2__m_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l0_behind/vehicle_car_mint__loop2x2__m_NEW.jpg",
+      "layer": "l0_behind",
+      "mode": "loop2x2",
+      "size_class": "m",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "cells_or_frames": {
+        "fps": 8,
+        "frames": [
+          "f01-f04: Mintgrüner Kleinwagen nach rechts mit sichtbarer Fahrerin und identischen rotierenden 4-Speichen-Felgen (0°, 22.5°, 45°, 67.5°)."
+        ]
+      },
+      "layout": "single_sequence"
+    },
+    {
+      "nr": "07",
+      "id": "vehicle_van_white",
+      "asset_status": "base",
+      "replaces_or_extends": "base_07",
+      "drive_filename": "scenes--S01_growshop--l0_behind--vehicle_van_white__loop2x2__m_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l0_behind/vehicle_van_white__loop2x2__m_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l0_behind/vehicle_van_white__loop2x2__m_NEW.jpg",
+      "layer": "l0_behind",
+      "mode": "loop2x2",
+      "size_class": "m",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "cells_or_frames": {
+        "fps": 8,
+        "frames": [
+          "f01-f04: Weißer Paket-Lieferwagen mit grünem Blatt-Symbol nach rechts, sichtbarer Fahrer mit Cap, identische 4-Speichen-Stahlfelgen."
+        ]
+      },
+      "layout": "single_sequence"
+    },
+    {
+      "nr": "08",
+      "id": "vehicle_cargobike",
+      "asset_status": "base",
+      "replaces_or_extends": "base_08",
+      "drive_filename": "scenes--S01_growshop--l0_behind--vehicle_cargobike__loop2x2__m_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l0_behind/vehicle_cargobike__loop2x2__m_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l0_behind/vehicle_cargobike__loop2x2__m_NEW.jpg",
+      "layer": "l0_behind",
+      "mode": "loop2x2",
+      "size_class": "m",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "cells_or_frames": {
+        "fps": 6,
+        "frames": [
+          "f01-f04: Radfahrer auf rostorangenem E-Lastenrad mit Holzkiste voller Kräutertöpfe nach rechts (4-Frame-Tret- & Rad-Loop)."
+        ]
+      },
+      "layout": "single_sequence"
+    },
+    {
+      "nr": "09",
+      "id": "vehicle_scooter",
+      "asset_status": "base",
+      "replaces_or_extends": "base_09",
+      "drive_filename": "scenes--S01_growshop--l0_behind--vehicle_scooter__loop2x2__m_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l0_behind/vehicle_scooter__loop2x2__m_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l0_behind/vehicle_scooter__loop2x2__m_NEW.jpg",
+      "layer": "l0_behind",
+      "mode": "loop2x2",
+      "size_class": "m",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "cells_or_frames": {
+        "fps": 8,
+        "frames": [
+          "f01-f04: Fahrer mit Helm & wehendem Schal auf gelbem Elektroroller nach rechts (4-Frame-Fahr-Loop)."
+        ]
+      },
+      "layout": "single_sequence"
+    },
+    {
+      "nr": "10",
+      "id": "pedestrian_coffee",
+      "asset_status": "base",
+      "replaces_or_extends": "base_10",
+      "drive_filename": "scenes--S01_growshop--l0_behind--pedestrian_coffee__loop3x2__m_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l0_behind/pedestrian_coffee__loop3x2__m_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l0_behind/pedestrian_coffee__loop3x2__m_NEW.jpg",
+      "layer": "l0_behind",
+      "mode": "loop3x2",
+      "size_class": "m",
+      "columns": 3,
+      "rows": 2,
+      "frame_count": 6,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "cells_or_frames": {
+        "fps": 7,
+        "frames": [
+          "f01-f06: Alltags-Passant mit Kaffeebecher & Papiertüte im 6-Frame-Gehzyklus nach rechts."
+        ]
+      },
+      "layout": "single_sequence"
+    },
+    {
+      "nr": "11",
+      "id": "pedestrian_dogwalker",
+      "asset_status": "base",
+      "replaces_or_extends": "base_11",
+      "drive_filename": "scenes--S01_growshop--l0_behind--pedestrian_dogwalker__loop3x2__m_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l0_behind/pedestrian_dogwalker__loop3x2__m_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l0_behind/pedestrian_dogwalker__loop3x2__m_NEW.jpg",
+      "layer": "l0_behind",
+      "mode": "loop3x2",
+      "size_class": "m",
+      "columns": 3,
+      "rows": 2,
+      "frame_count": 6,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "cells_or_frames": {
+        "fps": 7,
+        "frames": [
+          "f01-f06: Hundegängerin mit Hund an der Leine im 6-Frame-Gehzyklus nach rechts."
+        ]
+      },
+      "layout": "single_sequence"
+    },
+    {
+      "nr": "12",
+      "id": "pedestrian_skater",
+      "asset_status": "base",
+      "replaces_or_extends": "base_12",
+      "drive_filename": "scenes--S01_growshop--l0_behind--pedestrian_skater__loop3x2__m_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l0_behind/pedestrian_skater__loop3x2__m_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l0_behind/pedestrian_skater__loop3x2__m_NEW.jpg",
+      "layer": "l0_behind",
+      "mode": "loop3x2",
+      "size_class": "m",
+      "columns": 3,
+      "rows": 2,
+      "frame_count": 6,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "cells_or_frames": {
+        "fps": 7,
+        "frames": [
+          "f01-f06: Skater mit Kopfhörern auf Longboard im 6-Frame-Roll-/Abstoß-Zyklus nach rechts."
+        ]
+      },
+      "layout": "single_sequence"
+    },
+    {
+      "nr": "13",
+      "id": "pedestrian_wagon3pots",
+      "asset_status": "base",
+      "replaces_or_extends": "base_13",
+      "drive_filename": "scenes--S01_growshop--l0_behind--pedestrian_wagon3pots__loop3x2__m_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW.jpg",
+      "layer": "l0_behind",
+      "mode": "loop3x2",
+      "size_class": "m",
+      "columns": 3,
+      "rows": 2,
+      "frame_count": 6,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "cells_or_frames": {
+        "fps": 6,
+        "frames": [
+          "f01-f06: KCanG-Easter-Egg – lächelnde Person zieht roten Bollerwagen mit exakt 3 Topfpflanzen & Vorhängeschloss nach rechts."
+        ]
+      },
+      "layout": "single_sequence"
+    },
+    {
+      "nr": "14",
+      "id": "tent_demo",
+      "asset_status": "base",
+      "replaces_or_extends": "base_14",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--tent_demo__grid2x1__xl_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/tent_demo__grid2x1__xl_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/tent_demo__grid2x1__xl_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "grid2x1",
+      "size_class": "xl",
+      "columns": 2,
+      "rows": 1,
+      "frame_count": 2,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "cells_or_frames": {
+        "cells": [
+          "[1] Geschlossenes mattschwarzes Demo-Growzelt mit grünen Reißverschlüssen",
+          "[2] Offenes Demo-Growzelt mit aufgerollter Tür, silbernem Innenraum, ausgeschalteter LED-Bar und leerer Bodenwanne"
+        ]
+      }
+    },
+    {
+      "nr": "15",
+      "id": "shopkeeper_idle_loop",
+      "asset_status": "correction",
+      "replaces_or_extends": "replaces_15",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--shopkeeper_idle__loop4x1__l_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_idle__loop4x1__l_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_idle__loop4x1__l_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "loop4x1",
+      "size_class": "l",
+      "columns": 4,
+      "rows": 1,
+      "frame_count": 4,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "cells_or_frames": {
+        "fps": 4,
+        "frames": [
+          "f01: Neutral stehend, ruhiges Lächeln",
+          "f02: Leichtes Einatmen, Schultern minimal gehoben",
+          "f03: Entspanntes Blinzeln (Augen geschlossen)",
+          "f04: Ausatmen zurück in neutrale Idle-Pose"
+        ]
+      }
+    },
+    {
+      "nr": "16",
+      "id": "shopkeeper_talk_loop",
+      "asset_status": "correction",
+      "replaces_or_extends": "replaces_16",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--shopkeeper_talk__loop4x1__l_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_talk__loop4x1__l_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_talk__loop4x1__l_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "loop4x1",
+      "size_class": "l",
+      "columns": 4,
+      "rows": 1,
+      "frame_count": 4,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "cells_or_frames": {
+        "fps": 6,
+        "frames": [
+          "f01: Sprechend, rechte Hand erklärend vor der Brust",
+          "f02: Mund weiter geöffnet, aktive Handgeste",
+          "f03: Beide Hände locker erklärend nach vorn",
+          "f04: Freundliches Lächeln, Hände zurück an der Seite"
+        ]
+      }
+    },
+    {
+      "nr": "17",
+      "id": "customer_hoodie_browse_loop",
+      "asset_status": "correction",
+      "replaces_or_extends": "replaces_17",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--customer_hoodie_browse__loop4x1__l_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/customer_hoodie_browse__loop4x1__l_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/customer_hoodie_browse__loop4x1__l_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "loop4x1",
+      "size_class": "l",
+      "columns": 4,
+      "rows": 1,
+      "frame_count": 4,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "cells_or_frames": {
+        "fps": 3,
+        "frames": [
+          "f01: Kunde im dunklen Hoodie mit Rucksack schaut ins obere Regal",
+          "f02: Dreht sich leicht und greift ins mittlere Fach",
+          "f03: Begutachtet Produkt im Regal",
+          "f04: Zurück in ruhige Stehpose mit Blick ins Regal"
+        ]
+      }
+    },
+    {
+      "nr": "18",
+      "id": "customer_tote_browse_loop",
+      "asset_status": "correction",
+      "replaces_or_extends": "replaces_18",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--customer_tote_browse__loop4x1__l_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/customer_tote_browse__loop4x1__l_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/customer_tote_browse__loop4x1__l_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "loop4x1",
+      "size_class": "l",
+      "columns": 4,
+      "rows": 1,
+      "frame_count": 4,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "cells_or_frames": {
+        "fps": 3,
+        "frames": [
+          "f01: Kundin mit Strickjacke und Stoffbeutel schaut ins Regal",
+          "f02: Greift nach einer Flasche im mittleren Fach",
+          "f03: Hält und prüft das Flaschenetikett",
+          "f04: Zurück in entspannte Stöber-Pose"
+        ]
+      }
+    },
+    {
+      "nr": "15b",
+      "id": "shopkeeper_wave_loop",
+      "asset_status": "new_addition",
+      "replaces_or_extends": "extends_15_to_16",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--shopkeeper_wave__loop4x1__l_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_wave__loop4x1__l_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_wave__loop4x1__l_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "loop4x1",
+      "size_class": "l",
+      "columns": 4,
+      "rows": 1,
+      "frame_count": 4,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "cells_or_frames": {
+        "fps": 6,
+        "frames": [
+          "f01-f04: Verkäufer Ganzkörper freundlich winkend zur Begrüßung (4-Frame-Loop)."
+        ]
+      }
+    },
+    {
+      "nr": "16b",
+      "id": "shopkeeper_clipboard_loop",
+      "asset_status": "new_addition",
+      "replaces_or_extends": "extends_15_to_16",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--shopkeeper_clipboard__loop4x1__l_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_clipboard__loop4x1__l_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_clipboard__loop4x1__l_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "loop4x1",
+      "size_class": "l",
+      "columns": 4,
+      "rows": 1,
+      "frame_count": 4,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "cells_or_frames": {
+        "fps": 4,
+        "frames": [
+          "f01-f04: Verkäufer Ganzkörper mit Klemmbrett & Stift beim Schreiben/Prüfen (4-Frame-Loop)."
+        ]
+      }
+    },
+    {
+      "nr": "15c",
+      "id": "shopkeeper_upper_idle_loop",
+      "asset_status": "new_addition",
+      "replaces_or_extends": "extends_15_to_16",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--shopkeeper_upper_idle__loop4x2__l_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_idle__loop4x2__l_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_idle__loop4x2__l_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "size_class": "l",
+      "columns": 4,
+      "rows": 2,
+      "frame_count": 8,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "cells_or_frames": {
+        "fps": 4,
+        "frames": [
+          "Row 1 [f01-f04]: Oberkörper neutral, leichtes Lächeln, Blinzeln, kurzes Aufhorchen",
+          "Row 2 [f05-f08]: Aufmerksamer Blick, freundliches Kopfneigen, zurück in ruhige Idle-Pose"
+        ]
+      },
+      "layout": "single_sequence"
+    },
+    {
+      "nr": "15d",
+      "id": "shopkeeper_upper_talk_loop",
+      "asset_status": "new_addition",
+      "replaces_or_extends": "extends_15_to_16",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--shopkeeper_upper_talk__loop4x2__l_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_talk__loop4x2__l_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_talk__loop4x2__l_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "size_class": "l",
+      "columns": 4,
+      "rows": 2,
+      "frame_count": 8,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "cells_or_frames": {
+        "fps": 6,
+        "frames": [
+          "Row 1 [f01-f04]: Oberkörper sprechend (Hände vor Brust, offene rechte Hand, weiterführende Geste, Innehalten)",
+          "Row 2 [f05-f08]: Gesprächsfluss (beide Hände betonend, freundliches Nicken, Einladungsgeste, ruhiger Abschluss)"
+        ]
+      },
+      "layout": "single_sequence"
+    },
+    {
+      "nr": "16c",
+      "id": "shopkeeper_upper_explain_loop",
+      "asset_status": "new_addition",
+      "replaces_or_extends": "extends_15_to_16",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--shopkeeper_upper_explain__loop4x2__l_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_explain__loop4x2__l_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_explain__loop4x2__l_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "size_class": "l",
+      "columns": 4,
+      "rows": 2,
+      "frame_count": 8,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "cells_or_frames": {
+        "fps": 6,
+        "frames": [
+          "Row 1 [f01-f04]: Beratend/präsentierend (offene Hand zur Seite, Blick zur Seite, erklärende Handmitte, beide Hände offen)",
+          "Row 2 [f05-f08]: Fach-Tipp (erhobener Zeigefinger, offene Präsentationshand, Zuhören, ruhige Ausgangspose)"
+        ]
+      },
+      "layout": "single_sequence"
+    },
+    {
+      "nr": "16d",
+      "id": "shopkeeper_upper_react_loop",
+      "asset_status": "new_addition",
+      "replaces_or_extends": "extends_15_to_16",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--shopkeeper_upper_react__loop4x2__l_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_react__loop4x2__l_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_react__loop4x2__l_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "size_class": "l",
+      "columns": 4,
+      "rows": 2,
+      "frame_count": 8,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "cells_or_frames": {
+        "fps": 6,
+        "frames": [
+          "Row 1 [f01-f04]: Auf Thekenkante gestützt - Lächeln, Daumen hoch, breites Lächeln mit Daumen hoch, Zwinkern mit Daumen hoch",
+          "Row 2 [f05-f08]: Jubelnd beide Hände hoch, fröhliches Klatschen, warmes Lächeln, entspannt an der Theke"
+        ]
+      },
+      "layout": "single_sequence"
+    },
+    {
+      "nr": "19",
+      "id": "floor_props",
+      "asset_status": "base",
+      "replaces_or_extends": "base_19",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--floor_props__grid3x2__m_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/floor_props__grid3x2__m_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/floor_props__grid3x2__m_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "grid3x2",
+      "size_class": "m",
+      "columns": 3,
+      "rows": 2,
+      "frame_count": 6,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "cells_or_frames": {
+        "cells": [
+          "Row 1: [1] Bio-Erdsäcke auf Holzpalette, [2] Lieferkartons mit roter Sackkarre, [3] Holzkiste mit Stofftöpfen",
+          "Row 2: [1] Schirmständer mit 2 Regenschirmen, [2] Hocker mit Vorfilter-Vliesrollen, [3] Offener Versandkarton mit Aluflexschlauch"
+        ]
+      }
+    },
+    {
+      "nr": "20",
+      "id": "shelf_set_a",
+      "asset_status": "base",
+      "replaces_or_extends": "base_20",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--shelf_set_a__grid3x3__s_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/shelf_set_a__grid3x3__s_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/shelf_set_a__grid3x3__s_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "grid3x3",
+      "size_class": "s",
+      "columns": 3,
+      "rows": 3,
+      "frame_count": 9,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "cells_or_frames": {
+        "cells": [
+          "Row 1: [1] Bio-Flüssigdünger-Flaschen, [2] Stofftöpfe/Untersetzer/Perlit, [3] pH-/EC-Meter-Set & Pipetten",
+          "Row 2: [1] Clip-Ventilatoren & Aluflexschlauch, [2] Kraftpapier-Säcke & Schaufeln, [3] LED-Panels, Seilzüge & Zeitschaltuhren",
+          "Row 3: [1] Mini-Gewächshäuser, Einmachgläser & Schere, [2] Halb ausverkauftes Fach, [3] Kokos-Ziegel & Substratsäcke"
+        ]
+      }
+    },
+    {
+      "nr": "21",
+      "id": "shelf_set_b",
+      "asset_status": "grid_extended",
+      "replaces_or_extends": "base_21_extended_4x4",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--shelf_set_b__grid4x4__s_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/shelf_set_b__grid4x4__s_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/shelf_set_b__grid4x4__s_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "grid4x4",
+      "size_class": "s",
+      "columns": 4,
+      "rows": 4,
+      "frame_count": 16,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "cells_or_frames": {
+        "cells": [
+          "Row 1: [1] Smart-Klima-Controller, [2] AKF + Rohrventilator, [3] Tropfbewässerung & Pumpe, [4] Netztöpfe & Blähton",
+          "Row 2: [1] Living-Soil-Gläser/Kelp/Mykorrhiza, [2] Trockennetz/Waage/Hygrometer, [3] Samenpäckchen-Holzaufsteller (Cannabisblatt), [4] Gelb-/Blautafeln & Neemöl",
+          "Row 3: [1] Steinwolle-Trays, [2] Grower-Gießkannen & Messbecher, [3] Easter Egg: Mini-Diskokugel + Sonnenbrille zwischen LED-Treibern, [4] Pflanzdraht/Clips/Bambusstäbe",
+          "Row 4: [1] Mylar-Folie & Panzertape, [2] Pipettenflaschen & Dosierspritzen, [3] Steckdosenleisten/Timer/Kabelbinder, [4] Ernte-Trim-Trays, Handschuhe & Schere"
+        ]
+      }
+    },
+    {
+      "nr": "22",
+      "id": "counter_props_s",
+      "asset_status": "grid_extended",
+      "replaces_or_extends": "base_22_extended_4x3",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--counter_props_s__grid4x3__s_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/counter_props_s__grid4x3__s_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/counter_props_s__grid4x3__s_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "grid4x3",
+      "size_class": "s",
+      "columns": 4,
+      "rows": 3,
+      "frame_count": 12,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "cells_or_frames": {
+        "cells": [
+          "Row 1: [1] Tablet-Kassensystem Rückseite (Kundendisplay ohne Text), [2] Holz-Flyer-/Sticker-Aufsteller, [3] Hanf-Gums Testerglas mit Zange, [4] EC-Kartenterminal",
+          "Row 2: [1] Demo-Clip-Ventilator auf Standfuß, [2] Digitale Edelstahl-Tischwaage, [3] Holzkörbchen mit Pflanzbindern & Etiketten, [4] Thermo-Bondrucker",
+          "Row 3: [1] Kraftpapier-Tragetaschen mit Blatt-Icon, [2] Holz-Stiftehalter mit Markern & Schere, [3] Handdesinfektions-Spender, [4] Ausgeschalteter Hängelampenschirm"
+        ]
+      }
+    },
+    {
+      "nr": "23",
+      "id": "wall_posters_chalk",
+      "asset_status": "grid_extended",
+      "replaces_or_extends": "base_23_extended_4x3",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--wall_posters_chalk__grid4x3__s_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/wall_posters_chalk__grid4x3__s_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/wall_posters_chalk__grid4x3__s_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "grid4x3",
+      "size_class": "s",
+      "columns": 4,
+      "rows": 3,
+      "frame_count": 12,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "cells_or_frames": {
+        "cells": [
+          "Row 1 (Hochformat-Poster ohne Rahmen): [1] Wurzel-/Mikroben-Diagramm, [2] Retro-Fuchs unter LED, [3] Blatt + durchgestrichener Mond + Haken, [4] Lichtspektrum-Kurve",
+          "Row 2 (Querformat-Kreidetafeln ohne Rahmen): [1] Prozent + Düngerflasche, [2] Regenwurm mit Doktorhut + Kaffee, [3] Lupe über Blatt + Mythen-Wolke, [4] pH-Tropfen + Thermometer + Sonne",
+          "Row 3 (Weitere Hochformat-Poster ohne Rahmen): [1] Klima-Infografik, [2] Wachstumszyklus, [3] Hydroponik-DWC-Diagramm, [4] Gießkanne & Keimlinge"
+        ]
+      }
+    },
+    {
+      "nr": "24",
+      "id": "cat_sleep_loop",
+      "asset_status": "grid_extended",
+      "replaces_or_extends": "base_24_extended_4x4",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--cat_sleep__loop4x4__s_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/cat_sleep__loop4x4__s_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/cat_sleep__loop4x4__s_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "loop4x4",
+      "size_class": "s",
+      "columns": 4,
+      "rows": 4,
+      "frame_count": 16,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "cells_or_frames": {
+        "fps": 6,
+        "frames": [
+          "f01-f16: 16-Frame nahtloser Schlaf-, Atem-, Ohrzuck- und Schwanzspitzen-Loop der orange-getigerten Shop-Katze."
+        ]
+      },
+      "layout": "single_sequence"
+    },
+    {
+      "nr": "25",
+      "id": "cat_wake_greet_loop",
+      "asset_status": "grid_extended",
+      "replaces_or_extends": "base_25_extended_4x4",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--cat_wake_greet__loop4x4__s_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/cat_wake_greet__loop4x4__s_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/cat_wake_greet__loop4x4__s_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "loop4x4",
+      "size_class": "s",
+      "columns": 4,
+      "rows": 4,
+      "frame_count": 16,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "cells_or_frames": {
+        "fps": 6,
+        "frames": [
+          "f01-f16: 16-Frame Aufwachen, Blinzeln, Strecken mit Katzenbuckel und Hinsetzen in Brotlaib-Pose."
+        ]
+      },
+      "layout": "single_sequence"
+    },
+    {
+      "nr": "26",
+      "id": "cat_groom_settle_loop",
+      "asset_status": "grid_extended",
+      "replaces_or_extends": "base_26_extended_4x3",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--cat_groom_settle__loop4x3__s_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/cat_groom_settle__loop4x3__s_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/cat_groom_settle__loop4x3__s_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "loop4x3",
+      "size_class": "s",
+      "columns": 4,
+      "rows": 3,
+      "frame_count": 12,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "cells_or_frames": {
+        "fps": 6,
+        "frames": [
+          "f01-f12: 12-Frame Pfote lecken, Ohr putzen, Gähnen und Wiedereinschlafen (Übergang zu cat_sleep)."
+        ]
+      },
+      "layout": "single_sequence"
+    },
+    {
+      "nr": "27",
+      "id": "animated_props_4x4",
+      "asset_status": "correction",
+      "replaces_or_extends": "replaces_27",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--animated_props__loop4x4__s_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/animated_props__loop4x4__s_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/animated_props__loop4x4__s_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "loop4x4",
+      "size_class": "s",
+      "columns": 4,
+      "rows": 4,
+      "frame_count": 16,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "cells_or_frames": {
+        "fps": 6,
+        "rows": [
+          "Row 1 [f01-f04]: Transparenter Hydro-DWC-Demo-Eimer (nahtloser Luftblasen- & Wellen-Loop)",
+          "Row 2 [f05-f08]: Schwenkender Clip-Ventilator (Kopf schwenkt links->mitte->rechts + drehende Rotorblätter)",
+          "Row 3 [f09-f12]: Moderner Smart-Klima-Controller (pulsierende Status-LED + wechselnde Balkenanzeige)",
+          "Row 4 [f13-f16]: Kompakter Ultraschall-Luftbefeuchter (aufsteigender, sich auflösender Dampf-Loop)"
+        ]
+      },
+      "layout": "row_groups"
+    },
+    {
+      "nr": "28",
+      "id": "counter_small_props",
+      "asset_status": "grid_extended",
+      "replaces_or_extends": "base_28_extended_5x4",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--counter_small_props__grid5x4__xs_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/counter_small_props__grid5x4__xs_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/counter_small_props__grid5x4__xs_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "grid5x4",
+      "size_class": "xs",
+      "columns": 5,
+      "rows": 4,
+      "frame_count": 20,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "cells_or_frames": {
+        "cells": [
+          "Row 1: [1] Bro-Science-Schauglas (Eiswürfel-Eimer), [2] pH-Stift im Ständer, [3] Einschlaglupe, [4] Visitenkartenhalter, [5] Mini-Hygrometer",
+          "Row 2: [1] Klemmbrett + Textmarker, [2] Mini-Sukkulente, [3] Trinkgeldglas mit Münzen, [4] Sticker-Rolle, [5] Pipettenflasche",
+          "Row 3: [1] Kleine mattgrüne Gießkanne, [2] Handsprühflasche, [3] Ernteschere + Juteschnur, [4] Belegspieß, [5] Kork-Glasgefäß",
+          "Row 4: [1] Mini-Zeitschaltuhr, [2] Stecketiketten-Bündel, [3] Dosierschaufel + Messbecher, [4] Notizbuch + Stift, [5] Schälchen mit Blatt-Pins"
+        ]
+      }
+    },
+    {
+      "nr": "29",
+      "id": "mug_steam_drinks_loop",
+      "asset_status": "grid_extended",
+      "replaces_or_extends": "base_29_extended_5x4",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--mug_steam__loop5x4__xs_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/mug_steam__loop5x4__xs_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/mug_steam__loop5x4__xs_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "loop5x4",
+      "size_class": "xs",
+      "columns": 5,
+      "rows": 4,
+      "frame_count": 20,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "cells_or_frames": {
+        "fps": 5,
+        "rows": [
+          "Row 1 [f01-f05]: Dampfende Keramik-Kaffeetasse (5-Frame Dampf-Loop)",
+          "Row 2 [f06-f10]: Glas Cola mit Eiswürfeln (5-Frame Sprudel-Loop)",
+          "Row 3 [f11-f15]: Glas Sprudelwasser mit Zitrone (5-Frame Sprudel-Loop)",
+          "Row 4 [f16-f20]: Glas Orangenbrause mit Eiswürfeln (5-Frame Sprudel-Loop)"
+        ]
+      },
+      "layout": "row_groups"
+    },
+    {
+      "nr": "30",
+      "id": "door_security_4x3",
+      "asset_status": "correction",
+      "replaces_or_extends": "replaces_30",
+      "drive_filename": "scenes--S01_growshop--l3_occlusion--door_security__loop4x3__xl_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW.jpg",
+      "layer": "l3_occlusion",
+      "mode": "loop4x3",
+      "size_class": "xl",
+      "columns": 4,
+      "rows": 3,
+      "frame_count": 12,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "cells_or_frames": {
+        "fps": 6,
+        "rows": [
+          "Row 1 [f01-f04]: Mattschwarz gerahmte Glastür (ohne Glocke) öffnet nach innen (geschlossen -> angelehnt -> halboffen -> weit offen)",
+          "Row 2 [f05-f08]: Indoor-Überwachungskamera an Wandhalterung (Schwenk links -> halblinks -> frontal -> rechts mit roter LED)",
+          "Row 3 [f09-f12]: Horizontales Türrahmen-Personenerkennungsgerät (rote LED Standby -> aktiv -> roter Erkennungskegel nach unten -> Puls)"
+        ]
+      },
+      "layout": "row_groups"
+    },
+    {
+      "nr": "31",
+      "id": "lights_ceiling_on",
+      "asset_status": "base",
+      "replaces_or_extends": "base_31",
+      "drive_filename": "scenes--S01_growshop--l4_fx_light--lights_ceiling_on__full__raw_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l4_fx_light/lights_ceiling_on__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l4_fx_light/lights_ceiling_on__full__raw_NEW.jpg",
+      "layer": "l4_fx_light",
+      "mode": "full",
+      "size_class": "raw",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "black_#000000",
+      "blend_mode": "screen",
+      "anchor": "top_left",
+      "cells_or_frames": {
+        "description": "Basis: Drei weiche warmweiße Lichtkegel exakt unter den drei Decken-Hängelampen aus Bild 1."
+      }
+    },
+    {
+      "nr": "31b",
+      "id": "lights_ceiling_disco_a",
+      "asset_status": "special_variant",
+      "replaces_or_extends": "extends_31",
+      "drive_filename": "scenes--S01_growshop--l4_fx_light--lights_ceiling_disco_a__full__raw_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l4_fx_light/lights_ceiling_disco_a__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l4_fx_light/lights_ceiling_disco_a__full__raw_NEW.jpg",
+      "layer": "l4_fx_light",
+      "mode": "full",
+      "size_class": "raw",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "black_#000000",
+      "blend_mode": "screen",
+      "anchor": "top_left",
+      "cells_or_frames": {
+        "fps": 2,
+        "description": "Disco-Mode Phase A: Drei Deckenlampen-Lichtkegel in Cyan, Orange und Magenta."
+      }
+    },
+    {
+      "nr": "31c",
+      "id": "lights_ceiling_disco_b",
+      "asset_status": "special_variant",
+      "replaces_or_extends": "extends_31",
+      "drive_filename": "scenes--S01_growshop--l4_fx_light--lights_ceiling_disco_b__full__raw_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l4_fx_light/lights_ceiling_disco_b__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l4_fx_light/lights_ceiling_disco_b__full__raw_NEW.jpg",
+      "layer": "l4_fx_light",
+      "mode": "full",
+      "size_class": "raw",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "black_#000000",
+      "blend_mode": "screen",
+      "anchor": "top_left",
+      "cells_or_frames": {
+        "fps": 2,
+        "description": "Disco-Mode Phase B: Drei Deckenlampen-Lichtkegel in Smaragdgrün, Violett und Cyan mit feinen Bokeh-Punkten."
+      }
+    },
+    {
+      "nr": "32",
+      "id": "tent_magenta_glow",
+      "asset_status": "base",
+      "replaces_or_extends": "base_32",
+      "drive_filename": "scenes--S01_growshop--l4_fx_light--tent_magenta_glow__full__raw_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l4_fx_light/tent_magenta_glow__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l4_fx_light/tent_magenta_glow__full__raw_NEW.jpg",
+      "layer": "l4_fx_light",
+      "mode": "full",
+      "size_class": "raw",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "black_#000000",
+      "blend_mode": "screen",
+      "anchor": "top_left",
+      "cells_or_frames": {
+        "description": "Basis: Weicher pink-magentafarbener LED-Lichtschein schräg aus der linken Bodenecke (offenes Demo-Zelt)."
+      }
+    },
+    {
+      "nr": "32b",
+      "id": "tent_magenta_flare_a",
+      "asset_status": "special_variant",
+      "replaces_or_extends": "extends_32",
+      "drive_filename": "scenes--S01_growshop--l4_fx_light--tent_magenta_flare_a__full__raw_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l4_fx_light/tent_magenta_flare_a__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l4_fx_light/tent_magenta_flare_a__full__raw_NEW.jpg",
+      "layer": "l4_fx_light",
+      "mode": "full",
+      "size_class": "raw",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "black_#000000",
+      "blend_mode": "screen",
+      "anchor": "top_left",
+      "cells_or_frames": {
+        "fps": 2,
+        "description": "Lens-Flare Variante A: Anamorpher pink-magentafarbener Lichtstreifen mit hellem Kern und 2 Bokeh-Ringen links unten."
+      }
+    },
+    {
+      "nr": "32c",
+      "id": "tent_magenta_flare_b",
+      "asset_status": "special_variant",
+      "replaces_or_extends": "extends_32",
+      "drive_filename": "scenes--S01_growshop--l4_fx_light--tent_magenta_flare_b__full__raw_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l4_fx_light/tent_magenta_flare_b__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l4_fx_light/tent_magenta_flare_b__full__raw_NEW.jpg",
+      "layer": "l4_fx_light",
+      "mode": "full",
+      "size_class": "raw",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "black_#000000",
+      "blend_mode": "screen",
+      "anchor": "top_left",
+      "cells_or_frames": {
+        "fps": 2,
+        "description": "Lens-Flare Variante B: 6-Strahlen-Sternflare in Pink-Magenta mit Halo-Ring und diagonalen Bokeh-Kreisen links unten."
+      }
+    },
+    {
+      "nr": "33",
+      "id": "window_rain_streaks",
+      "asset_status": "base",
+      "replaces_or_extends": "base_33",
+      "drive_filename": "scenes--S01_growshop--l4_fx_light--window_rain_streaks__full__raw_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l4_fx_light/window_rain_streaks__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l4_fx_light/window_rain_streaks__full__raw_NEW.jpg",
+      "layer": "l4_fx_light",
+      "mode": "full",
+      "size_class": "raw",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "black_#000000",
+      "blend_mode": "screen",
+      "anchor": "top_left",
+      "cells_or_frames": {
+        "fps": 4,
+        "description": "Regen-Loop Frame 1 (f1): Schräge Regentropfen-Schlieren exakt auf den rechten Schaufenster-Glasflächen."
+      }
+    },
+    {
+      "nr": "33b",
+      "id": "window_rain_streaks_b",
+      "asset_status": "animation_variant",
+      "replaces_or_extends": "extends_33",
+      "drive_filename": "scenes--S01_growshop--l4_fx_light--window_rain_streaks_b__full__raw_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l4_fx_light/window_rain_streaks_b__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l4_fx_light/window_rain_streaks_b__full__raw_NEW.jpg",
+      "layer": "l4_fx_light",
+      "mode": "full",
+      "size_class": "raw",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "black_#000000",
+      "blend_mode": "screen",
+      "anchor": "top_left",
+      "cells_or_frames": {
+        "fps": 4,
+        "description": "Regen-Loop Frame 2 (f2): Versetzte schräge Regentropfen-Schlieren & Rinnsale auf den rechten Glasflächen."
+      }
+    },
+    {
+      "nr": "33c",
+      "id": "window_rain_streaks_c",
+      "asset_status": "animation_variant",
+      "replaces_or_extends": "extends_33",
+      "drive_filename": "scenes--S01_growshop--l4_fx_light--window_rain_streaks_c__full__raw_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l4_fx_light/window_rain_streaks_c__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l4_fx_light/window_rain_streaks_c__full__raw_NEW.jpg",
+      "layer": "l4_fx_light",
+      "mode": "full",
+      "size_class": "raw",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "black_#000000",
+      "blend_mode": "screen",
+      "anchor": "top_left",
+      "cells_or_frames": {
+        "fps": 4,
+        "description": "Regen-Loop Frame 3 (f3): Dritte versetzte Phase feiner Regentropfen-Schlieren auf den rechten Glasflächen."
+      }
+    },
+    {
+      "nr": "34",
+      "id": "window_sunbeams",
+      "asset_status": "base",
+      "replaces_or_extends": "base_34",
+      "drive_filename": "scenes--S01_growshop--l4_fx_light--window_sunbeams__full__raw_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l4_fx_light/window_sunbeams__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l4_fx_light/window_sunbeams__full__raw_NEW.jpg",
+      "layer": "l4_fx_light",
+      "mode": "full",
+      "size_class": "raw",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "black_#000000",
+      "blend_mode": "screen",
+      "anchor": "top_left",
+      "cells_or_frames": {
+        "fps": 2,
+        "description": "Sonnenstrahlen Basis (f1): Breite warme goldene Sonnenstrahlen mit schwebenden Staubpartikeln von rechts."
+      }
+    },
+    {
+      "nr": "34b",
+      "id": "window_sunbeams_b",
+      "asset_status": "animation_variant",
+      "replaces_or_extends": "extends_34",
+      "drive_filename": "scenes--S01_growshop--l4_fx_light--window_sunbeams_b__full__raw_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l4_fx_light/window_sunbeams_b__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l4_fx_light/window_sunbeams_b__full__raw_NEW.jpg",
+      "layer": "l4_fx_light",
+      "mode": "full",
+      "size_class": "raw",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "black_#000000",
+      "blend_mode": "screen",
+      "anchor": "top_left",
+      "cells_or_frames": {
+        "fps": 2,
+        "description": "Sonnenstrahlen Variante B (f2): Kompakteres, steileres Bündel goldener Sonnenstrahlen aus dem oberen rechten Schaufenster."
+      }
+    },
+    {
+      "nr": "34c",
+      "id": "window_sunbeams_c",
+      "asset_status": "animation_variant",
+      "replaces_or_extends": "extends_34",
+      "drive_filename": "scenes--S01_growshop--l4_fx_light--window_sunbeams_c__full__raw_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l4_fx_light/window_sunbeams_c__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l4_fx_light/window_sunbeams_c__full__raw_NEW.jpg",
+      "layer": "l4_fx_light",
+      "mode": "full",
+      "size_class": "raw",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "black_#000000",
+      "blend_mode": "screen",
+      "anchor": "top_left",
+      "cells_or_frames": {
+        "fps": 2,
+        "description": "Sonnenstrahlen Variante C (f3): Drei schmale, kürzere goldene Lichtstrahlen mit feinen Staubpartikeln von rechts."
+      }
+    },
+    {
+      "nr": "35",
+      "id": "window_snow_a",
+      "asset_status": "new_addition",
+      "replaces_or_extends": "new_35",
+      "drive_filename": "scenes--S01_growshop--l4_fx_light--window_snow_a__full__raw_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l4_fx_light/window_snow_a__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l4_fx_light/window_snow_a__full__raw_NEW.jpg",
+      "layer": "l4_fx_light",
+      "mode": "full",
+      "size_class": "raw",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "black_#000000",
+      "blend_mode": "screen",
+      "anchor": "top_left",
+      "cells_or_frames": {
+        "fps": 3,
+        "description": "Schneefall Frame 1 (Basis): Sanft fallende weiße & eisblaue Schneeflocken/Kristalle exakt auf den rechten Glasflächen."
+      }
+    },
+    {
+      "nr": "35b",
+      "id": "window_snow_b",
+      "asset_status": "animation_variant",
+      "replaces_or_extends": "new_35",
+      "drive_filename": "scenes--S01_growshop--l4_fx_light--window_snow_b__full__raw_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l4_fx_light/window_snow_b__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l4_fx_light/window_snow_b__full__raw_NEW.jpg",
+      "layer": "l4_fx_light",
+      "mode": "full",
+      "size_class": "raw",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "black_#000000",
+      "blend_mode": "screen",
+      "anchor": "top_left",
+      "cells_or_frames": {
+        "fps": 3,
+        "description": "Schneefall Frame 2 (Variation 1): Leicht schräg im Wind treibende Schneeflocken mit versetzten Positionen auf den rechten Glasflächen."
+      }
+    },
+    {
+      "nr": "15_static",
+      "id": "shopkeeper_states_a",
+      "asset_status": "retained_variant",
+      "replaces_or_extends": "base_15_static_poses",
+      "source_filename": "1797155333075.jpg",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--shopkeeper_states_a__grid3x1__l_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_states_a__grid3x1__l_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_states_a__grid3x1__l_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "grid3x1",
+      "size_class": "l",
+      "columns": 3,
+      "rows": 1,
+      "frame_count": 3,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "cells_or_frames": {
+        "cells": [
+          "[1] Growshop-Verkäufer entspannte Idle-Pose",
+          "[2] Growshop-Verkäufer freundlich winkend",
+          "[3] Growshop-Verkäufer hilfsbereit erklärend zur Seite zeigend"
+        ]
+      }
+    },
+    {
+      "nr": "16_static",
+      "id": "shopkeeper_states_b",
+      "asset_status": "retained_variant",
+      "replaces_or_extends": "base_16_static_poses",
+      "source_filename": "1797155335227.jpg",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--shopkeeper_states_b__grid3x1__l_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_states_b__grid3x1__l_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_states_b__grid3x1__l_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "grid3x1",
+      "size_class": "l",
+      "columns": 3,
+      "rows": 1,
+      "frame_count": 3,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "cells_or_frames": {
+        "cells": [
+          "[1] Growshop-Verkäufer sprechend Pose A",
+          "[2] Growshop-Verkäufer sprechend Pose B mit Handgeste",
+          "[3] Growshop-Verkäufer zustimmend mit Daumen hoch"
+        ]
+      }
+    },
+    {
+      "nr": "17_static",
+      "id": "customers_a",
+      "asset_status": "retained_variant",
+      "replaces_or_extends": "base_17_static_poses",
+      "source_filename": "1797155338684.jpg",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--customers_a__grid3x1__l_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/customers_a__grid3x1__l_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/customers_a__grid3x1__l_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "grid3x1",
+      "size_class": "l",
+      "columns": 3,
+      "rows": 1,
+      "frame_count": 3,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "cells_or_frames": {
+        "cells": [
+          "[1] Kunde im Hoodie schaut von hinten ins mittlere Regal",
+          "[2] Kundin mit Stoffbeutel liest Flaschenetikett (3/4-Rückansicht)",
+          "[3] Hobbygärtner (ca. 50) begutachtet Stofftopf (Seitenansicht)"
+        ]
+      }
+    },
+    {
+      "nr": "18_static",
+      "id": "customers_b",
+      "asset_status": "retained_variant",
+      "replaces_or_extends": "base_18_static_poses",
+      "source_filename": "1797155342218.jpg",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--customers_b__grid3x1__l_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/customers_b__grid3x1__l_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/customers_b__grid3x1__l_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "grid3x1",
+      "size_class": "l",
+      "columns": 3,
+      "rows": 1,
+      "frame_count": 3,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "cells_or_frames": {
+        "cells": [
+          "[1] Kundin in Jeansjacke schaut ins obere Regal (Rückansicht)",
+          "[2] Kunde mit modernem Rucksack wartet entspannt (3/4-Ansicht)",
+          "[3] Kundin mit Brille schaut Richtung Demo-Zelt (Seitenansicht)"
+        ]
+      }
+    },
+    {
+      "nr": "30_bell",
+      "id": "door_states_bell",
+      "asset_status": "retained_variant",
+      "replaces_or_extends": "base_30_door_with_bell",
+      "source_filename": "1797155516294.jpg",
+      "drive_filename": "scenes--S01_growshop--l3_occlusion--door_states__grid2x1__xl_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l3_occlusion/door_states__grid2x1__xl_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l3_occlusion/door_states__grid2x1__xl_NEW.jpg",
+      "layer": "l3_occlusion",
+      "mode": "grid2x1",
+      "size_class": "xl",
+      "columns": 2,
+      "rows": 1,
+      "frame_count": 2,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "cells_or_frames": {
+        "cells": [
+          "[1] Mattschwarz gerahmte Glastür halb nach innen geöffnet + Messing-Türglöckchen",
+          "[2] Mattschwarz gerahmte Glastür weit nach innen geöffnet + schwingendes Messing-Türglöckchen"
+        ]
+      }
+    }
+  ]
+}

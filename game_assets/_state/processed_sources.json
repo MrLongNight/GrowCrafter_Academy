@@ -1,0 +1,853 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "scenes/S01_growshop/l0_behind/pedestrian_coffee__loop3x2__m_NEW.jpg": {
+      "sha256": "f87ed68e337cacc20cc905c093a8064fa06e56403bbff084e22ac05e148cc812",
+      "processor_version": "2.7.0",
+      "params_hash": "422d7bd0d36c0e75af79bae48a1d4fee174cf2e7cbd2d7edc4d8f880745d1837",
+      "render_params_hash": "2cbf2387b0b07b7dc480ed6b1aa92e69d9a08405adc39db23ebcfe788b076e76",
+      "integration_hash": "c84f295603a8e3ba489b0b741983f2db2c09dd5487f632c409c4fe2e6fc2aced",
+      "outputs": [
+        "scenes/S01_growshop/l0_behind/pedestrian_coffee_trans_f01",
+        "scenes/S01_growshop/l0_behind/pedestrian_coffee_trans_f02",
+        "scenes/S01_growshop/l0_behind/pedestrian_coffee_trans_f03",
+        "scenes/S01_growshop/l0_behind/pedestrian_coffee_trans_f04",
+        "scenes/S01_growshop/l0_behind/pedestrian_coffee_trans_f05",
+        "scenes/S01_growshop/l0_behind/pedestrian_coffee_trans_f06"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l0_behind/pedestrian_dogwalker__loop3x2__m_NEW.jpg": {
+      "sha256": "3864170778b64882265720bf972e8edf5ab5b5cd12f7491070bfb322b21571cf",
+      "processor_version": "2.7.0",
+      "params_hash": "f546c15fd35872b6634f5a005d7919411703c5771c6f0edc3f73abbb7cf6f4f9",
+      "render_params_hash": "2cbf2387b0b07b7dc480ed6b1aa92e69d9a08405adc39db23ebcfe788b076e76",
+      "integration_hash": "1ed97c3fb845e7b6bc34c2b2cd560d045ba72f2737a32882136c8bcbff1e28b5",
+      "outputs": [
+        "scenes/S01_growshop/l0_behind/pedestrian_dogwalker_trans_f01",
+        "scenes/S01_growshop/l0_behind/pedestrian_dogwalker_trans_f02",
+        "scenes/S01_growshop/l0_behind/pedestrian_dogwalker_trans_f03",
+        "scenes/S01_growshop/l0_behind/pedestrian_dogwalker_trans_f04",
+        "scenes/S01_growshop/l0_behind/pedestrian_dogwalker_trans_f05",
+        "scenes/S01_growshop/l0_behind/pedestrian_dogwalker_trans_f06"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l0_behind/pedestrian_skater__loop3x2__m_NEW.jpg": {
+      "sha256": "1483a9f5da58ea843a79e84cc00f1ef4474cc79fae3b925d7cb49fee49ce57b3",
+      "processor_version": "2.7.0",
+      "params_hash": "aae60f0a65e764e7f10ae5d35af9df91a69ebc502699219e11a34c0b89895313",
+      "render_params_hash": "2cbf2387b0b07b7dc480ed6b1aa92e69d9a08405adc39db23ebcfe788b076e76",
+      "integration_hash": "f407a86385e428e2b790b83bfc170514f0a2c7c663febabbc8ca5cce8b0a6b2c",
+      "outputs": [
+        "scenes/S01_growshop/l0_behind/pedestrian_skater_trans_f01",
+        "scenes/S01_growshop/l0_behind/pedestrian_skater_trans_f02",
+        "scenes/S01_growshop/l0_behind/pedestrian_skater_trans_f03",
+        "scenes/S01_growshop/l0_behind/pedestrian_skater_trans_f04",
+        "scenes/S01_growshop/l0_behind/pedestrian_skater_trans_f05",
+        "scenes/S01_growshop/l0_behind/pedestrian_skater_trans_f06"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW.jpg": {
+      "sha256": "092506d7dcc9bedb442e34c3baf50f6fd104eefcba259c7fee72a95132eeab03",
+      "processor_version": "2.7.0",
+      "params_hash": "125e0ff5a85bd3c2c9f8b129bf90367cda3da7750156bc67471872a8247c4081",
+      "render_params_hash": "2cbf2387b0b07b7dc480ed6b1aa92e69d9a08405adc39db23ebcfe788b076e76",
+      "integration_hash": "2855aca2cdd1d7673615c0d0b190df829b654d2cebbbde4ae7263b0d23af7da0",
+      "outputs": [
+        "scenes/S01_growshop/l0_behind/pedestrian_wagon3pots_trans_f01",
+        "scenes/S01_growshop/l0_behind/pedestrian_wagon3pots_trans_f02",
+        "scenes/S01_growshop/l0_behind/pedestrian_wagon3pots_trans_f03",
+        "scenes/S01_growshop/l0_behind/pedestrian_wagon3pots_trans_f04",
+        "scenes/S01_growshop/l0_behind/pedestrian_wagon3pots_trans_f05",
+        "scenes/S01_growshop/l0_behind/pedestrian_wagon3pots_trans_f06"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l0_behind/sky_street_day__full__raw_NEW.jpg": {
+      "sha256": "a858dbbc5a907c598e33e0c0519ed1bdcbb3ce5cc566807f0941d9bcdd691858",
+      "processor_version": "2.7.0",
+      "params_hash": "572293432a8d2e3b074d56d9a0bf33e5828126e943a961eecd63c9be7c6adf06",
+      "render_params_hash": "eac8190722385869de7cc57fd37906989a245651233360420f468f90e2f5422a",
+      "integration_hash": "7227bdef258a12bfa3d3c25c561d194e855569a358598981188f8b437b38899a",
+      "outputs": [
+        "scenes/S01_growshop/l0_behind/sky_street_day_full"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l0_behind/sky_street_evening__full__raw_NEW.jpg": {
+      "sha256": "04b2d220217c53b14d2c97960b6adf51277ea70da9cfd17aa7b90523e7c1c62e",
+      "processor_version": "2.7.0",
+      "params_hash": "fafe646d0762a5025230e3881992fc336cbd2ecc8e75ddcea656e819c865e5a2",
+      "render_params_hash": "eac8190722385869de7cc57fd37906989a245651233360420f468f90e2f5422a",
+      "integration_hash": "541851c2eccae0a8b0124b7a161189bb712106f92f40c5ebb467c8441a7b67e0",
+      "outputs": [
+        "scenes/S01_growshop/l0_behind/sky_street_evening_full"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l0_behind/sky_street_night__full__raw_NEW.jpg": {
+      "sha256": "41eeced14c110514fb8fdad4ee3804c543225c424b092908dbd952f65078b087",
+      "processor_version": "2.7.0",
+      "params_hash": "948cb031f42534d3f978de85574f7ac65f8ea6662233b942beeb9604d6fbeccc",
+      "render_params_hash": "eac8190722385869de7cc57fd37906989a245651233360420f468f90e2f5422a",
+      "integration_hash": "67f4b1957d4c6162bb9b7a10b41c09b721617cd40b1d4e265d49e9bcb290c71e",
+      "outputs": [
+        "scenes/S01_growshop/l0_behind/sky_street_night_full"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l0_behind/sky_street_rain__full__raw_NEW.jpg": {
+      "sha256": "f4c6e97ec516c34926357b0a36393476107b4c4f5510a27e2c50816528e14a67",
+      "processor_version": "2.7.0",
+      "params_hash": "f5424b3880381e11a733a4127be28f8d7e57a2967f823abad692df6ccc30e643",
+      "render_params_hash": "eac8190722385869de7cc57fd37906989a245651233360420f468f90e2f5422a",
+      "integration_hash": "5ef20912aa893503820e1919018b12fc1ad1f92c2be081a0d5ad194f9c2bac5d",
+      "outputs": [
+        "scenes/S01_growshop/l0_behind/sky_street_rain_full"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l0_behind/vehicle_car_mint__loop2x2__m_NEW.jpg": {
+      "sha256": "c775a8da53336dca0fa1d777854b6bf8fe661af7a381ec34350c112006d2ad70",
+      "processor_version": "2.7.0",
+      "params_hash": "0c15211e59b456b2070db611d5feb67d7fba01c48719da0b5677fadd89bc6ca3",
+      "render_params_hash": "ed7da25f16ac4147f4d2996f23a42ba9a16ad1e0ef14ec669d747acc88a1fa55",
+      "integration_hash": "cd891fb3c6fb54e976e3b15931a6c76169e7fefeaa4f6103814c2f477a706806",
+      "outputs": [
+        "scenes/S01_growshop/l0_behind/vehicle_car_mint_trans_f01",
+        "scenes/S01_growshop/l0_behind/vehicle_car_mint_trans_f02",
+        "scenes/S01_growshop/l0_behind/vehicle_car_mint_trans_f03",
+        "scenes/S01_growshop/l0_behind/vehicle_car_mint_trans_f04"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l0_behind/vehicle_cargobike__loop2x2__m_NEW.jpg": {
+      "sha256": "7e47394388c41bf291cc6ecb1017029b9c330ec6a189f163b92179f905bd5c9c",
+      "processor_version": "2.7.0",
+      "params_hash": "a81831ecec3aa9ed76c10133367c4ad7514bc4f6a9cc112f7db524154363fa8b",
+      "render_params_hash": "ed7da25f16ac4147f4d2996f23a42ba9a16ad1e0ef14ec669d747acc88a1fa55",
+      "integration_hash": "bcd75590eba8e52199946a93fb36a6e2cb8d57ac7aaff673de9e0ecedc5a4160",
+      "outputs": [
+        "scenes/S01_growshop/l0_behind/vehicle_cargobike_trans_f01",
+        "scenes/S01_growshop/l0_behind/vehicle_cargobike_trans_f02",
+        "scenes/S01_growshop/l0_behind/vehicle_cargobike_trans_f03",
+        "scenes/S01_growshop/l0_behind/vehicle_cargobike_trans_f04"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l0_behind/vehicle_scooter__loop2x2__m_NEW.jpg": {
+      "sha256": "08f4ddec62c1446d5fe6f48e85f26f23c284ac3da361a436d41dfffed9071fc7",
+      "processor_version": "2.7.0",
+      "params_hash": "19e5b8ce68fca8753f099e8e3af0e006feaa6db1273b07cabb8305b7bfced140",
+      "render_params_hash": "ed7da25f16ac4147f4d2996f23a42ba9a16ad1e0ef14ec669d747acc88a1fa55",
+      "integration_hash": "fdaa853cf86bc10172ab0c307b9a977a1ec368622ce91bb45428d52f8e091059",
+      "outputs": [
+        "scenes/S01_growshop/l0_behind/vehicle_scooter_trans_f01",
+        "scenes/S01_growshop/l0_behind/vehicle_scooter_trans_f02",
+        "scenes/S01_growshop/l0_behind/vehicle_scooter_trans_f03",
+        "scenes/S01_growshop/l0_behind/vehicle_scooter_trans_f04"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l0_behind/vehicle_van_white__loop2x2__m_NEW.jpg": {
+      "sha256": "697242037580a79b140a15ff8b1c5987dc59078c5899b8861cf7865a2c1b79c1",
+      "processor_version": "2.7.0",
+      "params_hash": "640ec1dbc99c5206134e8eccf5374b573bd96b47da44be6927d99ad0f74f6dfe",
+      "render_params_hash": "ed7da25f16ac4147f4d2996f23a42ba9a16ad1e0ef14ec669d747acc88a1fa55",
+      "integration_hash": "c8b5901d3bb5cf659a90ab02214c1f8cb2636161a337961ab2e346beed6e7d3d",
+      "outputs": [
+        "scenes/S01_growshop/l0_behind/vehicle_van_white_trans_f01",
+        "scenes/S01_growshop/l0_behind/vehicle_van_white_trans_f02",
+        "scenes/S01_growshop/l0_behind/vehicle_van_white_trans_f03",
+        "scenes/S01_growshop/l0_behind/vehicle_van_white_trans_f04"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l1_base/cleanplate__full__raw_NEW.jpg": {
+      "sha256": "add90e587b82639dbbdbedf743687f83421ea74160dfc9eed506794f0bfe4b49",
+      "processor_version": "2.7.0",
+      "params_hash": "761c9959d2914b6293fdb155000c92b6712328e37ffac780a76bb992bbd72a46",
+      "render_params_hash": "eac8190722385869de7cc57fd37906989a245651233360420f468f90e2f5422a",
+      "integration_hash": "f7147b2fac0497fb79b1129286aa25e9dbc086d367edc9727363a67ec1fe0876",
+      "outputs": [
+        "scenes/S01_growshop/l1_base/cleanplate_full"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l2_dynamic/animated_props__loop4x4__s_NEW.jpg": {
+      "sha256": "d7a87b2fbda5cb6777111ef89181d68a0703b24a69ac9c728d96171a11de4065",
+      "processor_version": "2.7.0",
+      "params_hash": "c237df5cc2bc67aeed993125047bb411791f38ba2bf15bf94f9cd2af6a0c71b0",
+      "render_params_hash": "ba46d537196093cb6441db0856d2a99720f2d8bc49557c265b56d76ac7e369fa",
+      "integration_hash": "4b6ce9826275b07fa55e6e83259795862e86d0ee0d640b7b4f5fe25968f5e395",
+      "outputs": [
+        "scenes/S01_growshop/l2_dynamic/animated_props_trans_g01_f01",
+        "scenes/S01_growshop/l2_dynamic/animated_props_trans_g01_f02",
+        "scenes/S01_growshop/l2_dynamic/animated_props_trans_g01_f03",
+        "scenes/S01_growshop/l2_dynamic/animated_props_trans_g01_f04",
+        "scenes/S01_growshop/l2_dynamic/animated_props_trans_g02_f01",
+        "scenes/S01_growshop/l2_dynamic/animated_props_trans_g02_f02",
+        "scenes/S01_growshop/l2_dynamic/animated_props_trans_g02_f03",
+        "scenes/S01_growshop/l2_dynamic/animated_props_trans_g02_f04",
+        "scenes/S01_growshop/l2_dynamic/animated_props_trans_g03_f01",
+        "scenes/S01_growshop/l2_dynamic/animated_props_trans_g03_f02",
+        "scenes/S01_growshop/l2_dynamic/animated_props_trans_g03_f03",
+        "scenes/S01_growshop/l2_dynamic/animated_props_trans_g03_f04",
+        "scenes/S01_growshop/l2_dynamic/animated_props_trans_g04_f01",
+        "scenes/S01_growshop/l2_dynamic/animated_props_trans_g04_f02",
+        "scenes/S01_growshop/l2_dynamic/animated_props_trans_g04_f03",
+        "scenes/S01_growshop/l2_dynamic/animated_props_trans_g04_f04"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l2_dynamic/cat_groom_settle__loop4x3__s_NEW.jpg": {
+      "sha256": "dd5e2b8c6d5ddd69bbc14d72534af2b97af6654d43b19325cb287a29c023a913",
+      "processor_version": "2.7.0",
+      "params_hash": "0b30738c43584ef0106300da3c8c81c9bea22e7dd5bb08cdecca4b5832222b2c",
+      "render_params_hash": "7d0ec40750a9cbbbf5ea198c8063dbbb82d60afbc10d7b71a6ee9547fc7dc5ee",
+      "integration_hash": "6b80cd427c2aa4129d625283edff42f472b8922f1e085678c1836d678b1f83c5",
+      "outputs": [
+        "scenes/S01_growshop/l2_dynamic/cat_groom_settle_trans_f01",
+        "scenes/S01_growshop/l2_dynamic/cat_groom_settle_trans_f02",
+        "scenes/S01_growshop/l2_dynamic/cat_groom_settle_trans_f03",
+        "scenes/S01_growshop/l2_dynamic/cat_groom_settle_trans_f04",
+        "scenes/S01_growshop/l2_dynamic/cat_groom_settle_trans_f05",
+        "scenes/S01_growshop/l2_dynamic/cat_groom_settle_trans_f06",
+        "scenes/S01_growshop/l2_dynamic/cat_groom_settle_trans_f07",
+        "scenes/S01_growshop/l2_dynamic/cat_groom_settle_trans_f08",
+        "scenes/S01_growshop/l2_dynamic/cat_groom_settle_trans_f09",
+        "scenes/S01_growshop/l2_dynamic/cat_groom_settle_trans_f10",
+        "scenes/S01_growshop/l2_dynamic/cat_groom_settle_trans_f11",
+        "scenes/S01_growshop/l2_dynamic/cat_groom_settle_trans_f12"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l2_dynamic/cat_sleep__loop4x4__s_NEW.jpg": {
+      "sha256": "9f78a05d3f7c4e203f3810266c9af00cc4bc4d4206fd423cf9ee96546ec40334",
+      "processor_version": "2.7.0",
+      "params_hash": "a21885eec33a5f2bfbadb7e125a6ce0a616c690f6a9e0d466d658a7b46eb7106",
+      "render_params_hash": "48ff660de2043e5fe3d5b38c1c062f939a1ac62a418b350beffed8d7a22d9572",
+      "integration_hash": "7d7a88dbb4e668f8b6965c3469ab9f85ca74b2a88a1cc4c10ca8cb7ead69a347",
+      "outputs": [
+        "scenes/S01_growshop/l2_dynamic/cat_sleep_trans_f01",
+        "scenes/S01_growshop/l2_dynamic/cat_sleep_trans_f02",
+        "scenes/S01_growshop/l2_dynamic/cat_sleep_trans_f03",
+        "scenes/S01_growshop/l2_dynamic/cat_sleep_trans_f04",
+        "scenes/S01_growshop/l2_dynamic/cat_sleep_trans_f05",
+        "scenes/S01_growshop/l2_dynamic/cat_sleep_trans_f06",
+        "scenes/S01_growshop/l2_dynamic/cat_sleep_trans_f07",
+        "scenes/S01_growshop/l2_dynamic/cat_sleep_trans_f08",
+        "scenes/S01_growshop/l2_dynamic/cat_sleep_trans_f09",
+        "scenes/S01_growshop/l2_dynamic/cat_sleep_trans_f10",
+        "scenes/S01_growshop/l2_dynamic/cat_sleep_trans_f11",
+        "scenes/S01_growshop/l2_dynamic/cat_sleep_trans_f12",
+        "scenes/S01_growshop/l2_dynamic/cat_sleep_trans_f13",
+        "scenes/S01_growshop/l2_dynamic/cat_sleep_trans_f14",
+        "scenes/S01_growshop/l2_dynamic/cat_sleep_trans_f15",
+        "scenes/S01_growshop/l2_dynamic/cat_sleep_trans_f16"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l2_dynamic/cat_wake_greet__loop4x4__s_NEW.jpg": {
+      "sha256": "6c8a564d11341324a851cd46727891b9e72bc9b00dba162ea883df939a0d0274",
+      "processor_version": "2.7.0",
+      "params_hash": "1027b69b7725d3d581dd9299fa5946e2e1766011362208a3debfad0ca816abae",
+      "render_params_hash": "48ff660de2043e5fe3d5b38c1c062f939a1ac62a418b350beffed8d7a22d9572",
+      "integration_hash": "9945ad7d66da59be5211638e1e1fc7703513a1832c5fd71c1913041fc313a85b",
+      "outputs": [
+        "scenes/S01_growshop/l2_dynamic/cat_wake_greet_trans_f01",
+        "scenes/S01_growshop/l2_dynamic/cat_wake_greet_trans_f02",
+        "scenes/S01_growshop/l2_dynamic/cat_wake_greet_trans_f03",
+        "scenes/S01_growshop/l2_dynamic/cat_wake_greet_trans_f04",
+        "scenes/S01_growshop/l2_dynamic/cat_wake_greet_trans_f05",
+        "scenes/S01_growshop/l2_dynamic/cat_wake_greet_trans_f06",
+        "scenes/S01_growshop/l2_dynamic/cat_wake_greet_trans_f07",
+        "scenes/S01_growshop/l2_dynamic/cat_wake_greet_trans_f08",
+        "scenes/S01_growshop/l2_dynamic/cat_wake_greet_trans_f09",
+        "scenes/S01_growshop/l2_dynamic/cat_wake_greet_trans_f10",
+        "scenes/S01_growshop/l2_dynamic/cat_wake_greet_trans_f11",
+        "scenes/S01_growshop/l2_dynamic/cat_wake_greet_trans_f12",
+        "scenes/S01_growshop/l2_dynamic/cat_wake_greet_trans_f13",
+        "scenes/S01_growshop/l2_dynamic/cat_wake_greet_trans_f14",
+        "scenes/S01_growshop/l2_dynamic/cat_wake_greet_trans_f15",
+        "scenes/S01_growshop/l2_dynamic/cat_wake_greet_trans_f16"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l2_dynamic/counter_props_s__grid4x3__s_NEW.jpg": {
+      "sha256": "c98355db2608644d2a13fbc05d8f7bdc070333c0e77c4b0802188f0c7328810a",
+      "processor_version": "2.7.0",
+      "params_hash": "ab070cc074a4ca1e13fcb04655daf31c35709210008df5604c51ffbc84aedb94",
+      "render_params_hash": "2882894d9f15c1ff2f5abdd773d6a8c7af26cc1842fc37d776b156404f551e74",
+      "integration_hash": "039e42ad6232df8df5b0bc3b379dfd3c4365cc1318c31ba833055132ba8bdee1",
+      "outputs": [
+        "scenes/S01_growshop/l2_dynamic/counter_props_s_01_trans",
+        "scenes/S01_growshop/l2_dynamic/counter_props_s_02_trans",
+        "scenes/S01_growshop/l2_dynamic/counter_props_s_03_trans",
+        "scenes/S01_growshop/l2_dynamic/counter_props_s_04_trans",
+        "scenes/S01_growshop/l2_dynamic/counter_props_s_05_trans",
+        "scenes/S01_growshop/l2_dynamic/counter_props_s_06_trans",
+        "scenes/S01_growshop/l2_dynamic/counter_props_s_07_trans",
+        "scenes/S01_growshop/l2_dynamic/counter_props_s_08_trans",
+        "scenes/S01_growshop/l2_dynamic/counter_props_s_09_trans",
+        "scenes/S01_growshop/l2_dynamic/counter_props_s_10_trans",
+        "scenes/S01_growshop/l2_dynamic/counter_props_s_11_trans",
+        "scenes/S01_growshop/l2_dynamic/counter_props_s_12_trans"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l2_dynamic/counter_small_props__grid5x4__xs_NEW.jpg": {
+      "sha256": "d6d25d4e61060dc2ab35ed436b93caccb109611ad63ddfc2e8f81dafadb6551b",
+      "processor_version": "2.7.0",
+      "params_hash": "f11b63d80ef2f96796af1c518e30d4eaf1517edba001f44d4c5c665994b642c9",
+      "render_params_hash": "2a1cd73480a6f86d5afd113b7046fe00747c3651bc3bb446ae4097b2587ccb6c",
+      "integration_hash": "138d06058cb1619f4353a6dec495e72edad875e3a0f116b62dd51a1df53bc3d6",
+      "outputs": [
+        "scenes/S01_growshop/l2_dynamic/counter_small_props_01_trans",
+        "scenes/S01_growshop/l2_dynamic/counter_small_props_02_trans",
+        "scenes/S01_growshop/l2_dynamic/counter_small_props_03_trans",
+        "scenes/S01_growshop/l2_dynamic/counter_small_props_04_trans",
+        "scenes/S01_growshop/l2_dynamic/counter_small_props_05_trans",
+        "scenes/S01_growshop/l2_dynamic/counter_small_props_06_trans",
+        "scenes/S01_growshop/l2_dynamic/counter_small_props_07_trans",
+        "scenes/S01_growshop/l2_dynamic/counter_small_props_08_trans",
+        "scenes/S01_growshop/l2_dynamic/counter_small_props_09_trans",
+        "scenes/S01_growshop/l2_dynamic/counter_small_props_10_trans",
+        "scenes/S01_growshop/l2_dynamic/counter_small_props_11_trans",
+        "scenes/S01_growshop/l2_dynamic/counter_small_props_12_trans",
+        "scenes/S01_growshop/l2_dynamic/counter_small_props_13_trans",
+        "scenes/S01_growshop/l2_dynamic/counter_small_props_14_trans",
+        "scenes/S01_growshop/l2_dynamic/counter_small_props_15_trans",
+        "scenes/S01_growshop/l2_dynamic/counter_small_props_16_trans",
+        "scenes/S01_growshop/l2_dynamic/counter_small_props_17_trans",
+        "scenes/S01_growshop/l2_dynamic/counter_small_props_18_trans",
+        "scenes/S01_growshop/l2_dynamic/counter_small_props_19_trans",
+        "scenes/S01_growshop/l2_dynamic/counter_small_props_20_trans"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l2_dynamic/customer_hoodie_browse__loop4x1__l_NEW.jpg": {
+      "sha256": "e91805d8cf0439da893d550cfaceac1822fdadd195d274edb20859d8227993d4",
+      "processor_version": "2.7.0",
+      "params_hash": "7f25d2f5e164cc4597ffe5058a476e937bf6b3386c4a29f83488c5387a7511bb",
+      "render_params_hash": "bdc9f120b1db99fe0a7141aa42c81cd5b72059c7bcaea93edd69f890a370ae68",
+      "integration_hash": "791a9da0af0d6144779225fb71be2572c8e9bbe1b31b1f036522422b603df6ba",
+      "outputs": [
+        "scenes/S01_growshop/l2_dynamic/customer_hoodie_browse_trans_f01",
+        "scenes/S01_growshop/l2_dynamic/customer_hoodie_browse_trans_f02",
+        "scenes/S01_growshop/l2_dynamic/customer_hoodie_browse_trans_f03",
+        "scenes/S01_growshop/l2_dynamic/customer_hoodie_browse_trans_f04"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l2_dynamic/customer_tote_browse__loop4x1__l_NEW.jpg": {
+      "sha256": "5ec4100610f8e51bec8e27257e61aab16604d22fcb4c03856629d3620ff3a69e",
+      "processor_version": "2.7.0",
+      "params_hash": "848d2315117b09fcf605dd3a447f0d4fa2d153850d0842ed726daf421715d7a2",
+      "render_params_hash": "bdc9f120b1db99fe0a7141aa42c81cd5b72059c7bcaea93edd69f890a370ae68",
+      "integration_hash": "0f7e28b31ecde64ca439d79f769c4203bf955d0a719d433caef3fcc6bc5fb850",
+      "outputs": [
+        "scenes/S01_growshop/l2_dynamic/customer_tote_browse_trans_f01",
+        "scenes/S01_growshop/l2_dynamic/customer_tote_browse_trans_f02",
+        "scenes/S01_growshop/l2_dynamic/customer_tote_browse_trans_f03",
+        "scenes/S01_growshop/l2_dynamic/customer_tote_browse_trans_f04"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l2_dynamic/customers_a__grid3x1__l_NEW.jpg": {
+      "sha256": "890d01e426a2e73465dde7e0f71de9f8c4508a10d232919e1ded6f053e4630e3",
+      "processor_version": "2.7.0",
+      "params_hash": "324e081418124d41721bb06987d1afaf149eef9419eb197ea7ece6c075e8202e",
+      "render_params_hash": "ced07b576197acb7fb63c01af494a88d57b82dadebc4ccc3a323420e379b81c3",
+      "integration_hash": "c0687d372a573a5e086032189dda4ddedb9ecba49fc3572e9e4096bda6d115ca",
+      "outputs": [
+        "scenes/S01_growshop/l2_dynamic/customers_a_01_trans",
+        "scenes/S01_growshop/l2_dynamic/customers_a_02_trans",
+        "scenes/S01_growshop/l2_dynamic/customers_a_03_trans"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l2_dynamic/customers_b__grid3x1__l_NEW.jpg": {
+      "sha256": "6a3484cc704c5e108434eca9593f05c4b0dece614772d1a2deb8a562ed8bb4a7",
+      "processor_version": "2.7.0",
+      "params_hash": "eeba3e190c7bbdfb9f2142d979db1a0ffaa5a6389e77ceb1796f229e89e95e63",
+      "render_params_hash": "ced07b576197acb7fb63c01af494a88d57b82dadebc4ccc3a323420e379b81c3",
+      "integration_hash": "41b3bafeabbc47b059891c81d4d1e0d41652aa5792b39d6a2955ae19fba2fc0e",
+      "outputs": [
+        "scenes/S01_growshop/l2_dynamic/customers_b_01_trans",
+        "scenes/S01_growshop/l2_dynamic/customers_b_02_trans",
+        "scenes/S01_growshop/l2_dynamic/customers_b_03_trans"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l2_dynamic/floor_props__grid3x2__m_NEW.jpg": {
+      "sha256": "6a26b818bc95cc866a9728d865f2e032ee1ec9805c46485dc26d5e7347e62126",
+      "processor_version": "2.7.0",
+      "params_hash": "4fb45007fc2db8fa5bc48dd41dab46469eb269400cace83b1bae59f18841ebf8",
+      "render_params_hash": "72b923f391aa65128175e8dbde94c67c3b55a8a3ec21931d3277951f9bbe894d",
+      "integration_hash": "7f01c3f7c2975687df1b563a06fa353ec4a1eb13580c71921f7198b037d6e82d",
+      "outputs": [
+        "scenes/S01_growshop/l2_dynamic/floor_props_01_trans",
+        "scenes/S01_growshop/l2_dynamic/floor_props_02_trans",
+        "scenes/S01_growshop/l2_dynamic/floor_props_03_trans",
+        "scenes/S01_growshop/l2_dynamic/floor_props_04_trans",
+        "scenes/S01_growshop/l2_dynamic/floor_props_05_trans",
+        "scenes/S01_growshop/l2_dynamic/floor_props_06_trans"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l2_dynamic/mug_steam__loop5x4__xs_NEW.jpg": {
+      "sha256": "cedc6d0ac68b689310d41e6c51cd2153a98b6b576899e7ccf9bef68e35ca8ac4",
+      "processor_version": "2.7.0",
+      "params_hash": "d32b03ac304283389365e8b4d69d9b3a05c25859ef91484fac08e2a59659f457",
+      "render_params_hash": "0c3b06d5d5d9c7c6a23e001058a8277acf3f150a7d8c6ec00ee0868ed38b53fc",
+      "integration_hash": "06e60e8089d078196e47d8322c2e4bb26025c0439b2027669646f06b07812518",
+      "outputs": [
+        "scenes/S01_growshop/l2_dynamic/mug_steam_trans_g01_f01",
+        "scenes/S01_growshop/l2_dynamic/mug_steam_trans_g01_f02",
+        "scenes/S01_growshop/l2_dynamic/mug_steam_trans_g01_f03",
+        "scenes/S01_growshop/l2_dynamic/mug_steam_trans_g01_f04",
+        "scenes/S01_growshop/l2_dynamic/mug_steam_trans_g01_f05",
+        "scenes/S01_growshop/l2_dynamic/mug_steam_trans_g02_f01",
+        "scenes/S01_growshop/l2_dynamic/mug_steam_trans_g02_f02",
+        "scenes/S01_growshop/l2_dynamic/mug_steam_trans_g02_f03",
+        "scenes/S01_growshop/l2_dynamic/mug_steam_trans_g02_f04",
+        "scenes/S01_growshop/l2_dynamic/mug_steam_trans_g02_f05",
+        "scenes/S01_growshop/l2_dynamic/mug_steam_trans_g03_f01",
+        "scenes/S01_growshop/l2_dynamic/mug_steam_trans_g03_f02",
+        "scenes/S01_growshop/l2_dynamic/mug_steam_trans_g03_f03",
+        "scenes/S01_growshop/l2_dynamic/mug_steam_trans_g03_f04",
+        "scenes/S01_growshop/l2_dynamic/mug_steam_trans_g03_f05",
+        "scenes/S01_growshop/l2_dynamic/mug_steam_trans_g04_f01",
+        "scenes/S01_growshop/l2_dynamic/mug_steam_trans_g04_f02",
+        "scenes/S01_growshop/l2_dynamic/mug_steam_trans_g04_f03",
+        "scenes/S01_growshop/l2_dynamic/mug_steam_trans_g04_f04",
+        "scenes/S01_growshop/l2_dynamic/mug_steam_trans_g04_f05"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l2_dynamic/shelf_set_a__grid3x3__s_NEW.jpg": {
+      "sha256": "c123082dc7e9ececc43bcca9fad2e935ede1bf53fdc683fe6258f222a5583bfe",
+      "processor_version": "2.7.0",
+      "params_hash": "d7f5c1005d526ecd0c5e7365bbe809fc51aa980a328ca186b320d0c41a1df0b0",
+      "render_params_hash": "e7758acc7d195a82ca4d8dcf28d716ead7cba920f39bdc29f852e9b6af5eefb0",
+      "integration_hash": "68dc39ade10b8efea18063d3111b21eb4f5f14f12f723c6c9926dac0f8f0cc66",
+      "outputs": [
+        "scenes/S01_growshop/l2_dynamic/shelf_set_a_01_trans",
+        "scenes/S01_growshop/l2_dynamic/shelf_set_a_02_trans",
+        "scenes/S01_growshop/l2_dynamic/shelf_set_a_03_trans",
+        "scenes/S01_growshop/l2_dynamic/shelf_set_a_04_trans",
+        "scenes/S01_growshop/l2_dynamic/shelf_set_a_05_trans",
+        "scenes/S01_growshop/l2_dynamic/shelf_set_a_06_trans",
+        "scenes/S01_growshop/l2_dynamic/shelf_set_a_07_trans",
+        "scenes/S01_growshop/l2_dynamic/shelf_set_a_08_trans",
+        "scenes/S01_growshop/l2_dynamic/shelf_set_a_09_trans"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l2_dynamic/shelf_set_b__grid4x4__s_NEW.jpg": {
+      "sha256": "47a0c96fc7b7b7d631ce14149f581e29093be0bfd6c1c92faab947ca92cd7bbd",
+      "processor_version": "2.7.0",
+      "params_hash": "1c6326d94099d94bbe08d6ff69aab45c10447805b358660e5ecdd236f4749fd7",
+      "render_params_hash": "6d2a9252d1e4cc0d41c09b2d3d96ddbf7436f9aa5ce173f87bec667ba5fad28b",
+      "integration_hash": "dfd5163a89be9b9d494198086c85b507c65825e0ac00f7701810d5c4ad950da2",
+      "outputs": [
+        "scenes/S01_growshop/l2_dynamic/shelf_set_b_01_trans",
+        "scenes/S01_growshop/l2_dynamic/shelf_set_b_02_trans",
+        "scenes/S01_growshop/l2_dynamic/shelf_set_b_03_trans",
+        "scenes/S01_growshop/l2_dynamic/shelf_set_b_04_trans",
+        "scenes/S01_growshop/l2_dynamic/shelf_set_b_05_trans",
+        "scenes/S01_growshop/l2_dynamic/shelf_set_b_06_trans",
+        "scenes/S01_growshop/l2_dynamic/shelf_set_b_07_trans",
+        "scenes/S01_growshop/l2_dynamic/shelf_set_b_08_trans",
+        "scenes/S01_growshop/l2_dynamic/shelf_set_b_09_trans",
+        "scenes/S01_growshop/l2_dynamic/shelf_set_b_10_trans",
+        "scenes/S01_growshop/l2_dynamic/shelf_set_b_11_trans",
+        "scenes/S01_growshop/l2_dynamic/shelf_set_b_12_trans",
+        "scenes/S01_growshop/l2_dynamic/shelf_set_b_13_trans",
+        "scenes/S01_growshop/l2_dynamic/shelf_set_b_14_trans",
+        "scenes/S01_growshop/l2_dynamic/shelf_set_b_15_trans",
+        "scenes/S01_growshop/l2_dynamic/shelf_set_b_16_trans"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l2_dynamic/shopkeeper_clipboard__loop4x1__l_NEW.jpg": {
+      "sha256": "22f5793f1e2d1becf4b150e994818ef91975e91f93f75ab7747a040e5325cef4",
+      "processor_version": "2.7.0",
+      "params_hash": "9743de64bdc386d58087dca1d651c7b1ad5ffae723b7e5179e9d194d37153ef6",
+      "render_params_hash": "bdc9f120b1db99fe0a7141aa42c81cd5b72059c7bcaea93edd69f890a370ae68",
+      "integration_hash": "6233baff72e34318cf95154f51a2946926b8eb6656157a3cf5400334358ca325",
+      "outputs": [
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_clipboard_trans_f01",
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_clipboard_trans_f02",
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_clipboard_trans_f03",
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_clipboard_trans_f04"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l2_dynamic/shopkeeper_idle__loop4x1__l_NEW.jpg": {
+      "sha256": "8c840a6cd86831aade1e511f14c8b72b9ed15495d2eb60dfeea3716aa90517c0",
+      "processor_version": "2.7.0",
+      "params_hash": "0ff46ec79dc2614bc904153dcf938a1dbfc2d11a984fb621f53d67dcc56fca31",
+      "render_params_hash": "bdc9f120b1db99fe0a7141aa42c81cd5b72059c7bcaea93edd69f890a370ae68",
+      "integration_hash": "f8afb3c666f9f1136f99a1da70f76616e7849ef7114aeec1ebb9bfd7e32976c4",
+      "outputs": [
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_idle_trans_f01",
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_idle_trans_f02",
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_idle_trans_f03",
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_idle_trans_f04"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l2_dynamic/shopkeeper_states_a__grid3x1__l_NEW.jpg": {
+      "sha256": "3061e6668eb7c00718e3d2b566c9ba494aae0fbe2e6b5b29b395ea394eac1af4",
+      "processor_version": "2.7.0",
+      "params_hash": "9647376d9992d7890570b1a7bbb3910a78d54b5b0069ac7a26be98258abce988",
+      "render_params_hash": "ced07b576197acb7fb63c01af494a88d57b82dadebc4ccc3a323420e379b81c3",
+      "integration_hash": "91b876ebb224f3a449b46ab8c72f3f5dc16190f6cfd602465e050300d5988adb",
+      "outputs": [
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_states_a_01_trans",
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_states_a_02_trans",
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_states_a_03_trans"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l2_dynamic/shopkeeper_states_b__grid3x1__l_NEW.jpg": {
+      "sha256": "85d35cc3c754fbdc73d37e2000cd7657e3451a5965dc4dff0132c13bccc65e53",
+      "processor_version": "2.7.0",
+      "params_hash": "08ad565ff8363be2086da046262776462b1a87a1f4989bfd9703dc4fcfc3c060",
+      "render_params_hash": "ced07b576197acb7fb63c01af494a88d57b82dadebc4ccc3a323420e379b81c3",
+      "integration_hash": "3a372f667a7c51b05fd9b62fdda724162ff53c61e3f18607212f11093ff46738",
+      "outputs": [
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_states_b_01_trans",
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_states_b_02_trans",
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_states_b_03_trans"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l2_dynamic/shopkeeper_talk__loop4x1__l_NEW.jpg": {
+      "sha256": "b034ba7e170c3901b2630495ce6de018f2ed491b1e398a253975ef35b39dbe90",
+      "processor_version": "2.7.0",
+      "params_hash": "78b90161dbdca88776975d974c10d8bdd1d4f22704ad8e8888c06cad38595a57",
+      "render_params_hash": "bdc9f120b1db99fe0a7141aa42c81cd5b72059c7bcaea93edd69f890a370ae68",
+      "integration_hash": "83919bb168ff62a6f5167cf84de79e261cfc70cdaa1b62ed46198cdce712b056",
+      "outputs": [
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_talk_trans_f01",
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_talk_trans_f02",
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_talk_trans_f03",
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_talk_trans_f04"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l2_dynamic/shopkeeper_upper_explain__loop4x2__l_NEW.jpg": {
+      "sha256": "8270ff3ce3cc1907ca671e3bc880138d0fc4646f456cbb81b99960c9ac452809",
+      "processor_version": "2.7.0",
+      "params_hash": "528cd32bbc08295b4c43fb6214ddeebbd317e75028e6369eff51f5fafeda385e",
+      "render_params_hash": "7c05fe6191bbbb42f64c86a98fee2ebb42abd6b403072964a5ec1a7562f93422",
+      "integration_hash": "415f3328499f6c1f3497cca5fb27563433da9a7aa33a8461a28d0b74a91d17d7",
+      "outputs": [
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_upper_explain_trans_f01",
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_upper_explain_trans_f02",
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_upper_explain_trans_f03",
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_upper_explain_trans_f04",
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_upper_explain_trans_f05",
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_upper_explain_trans_f06",
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_upper_explain_trans_f07",
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_upper_explain_trans_f08"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l2_dynamic/shopkeeper_upper_idle__loop4x2__l_NEW.jpg": {
+      "sha256": "a24b6bbe8393bbf4d5cf412e70aea4c7efe8e6db267f804168eb3e4756d18e5a",
+      "processor_version": "2.7.0",
+      "params_hash": "f2e543439b17482dbdac30fbcf2bbe377d19ce051dafb934eaf0ffefa626805a",
+      "render_params_hash": "7c05fe6191bbbb42f64c86a98fee2ebb42abd6b403072964a5ec1a7562f93422",
+      "integration_hash": "24681bb26ad5e48439eb54802b3e990cc3269e8c4cc4898a084f26b234608528",
+      "outputs": [
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_upper_idle_trans_f01",
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_upper_idle_trans_f02",
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_upper_idle_trans_f03",
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_upper_idle_trans_f04",
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_upper_idle_trans_f05",
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_upper_idle_trans_f06",
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_upper_idle_trans_f07",
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_upper_idle_trans_f08"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l2_dynamic/shopkeeper_upper_react__loop4x2__l_NEW.jpg": {
+      "sha256": "9adb69f61decb31eefab7d6b3702ec7f161d572e1bc08dbb5d72a2b9988d5768",
+      "processor_version": "2.7.0",
+      "params_hash": "6d6386ea92a9cab1c451acf41a1b20e008e2576743af2ef522f79c9822071bd3",
+      "render_params_hash": "7c05fe6191bbbb42f64c86a98fee2ebb42abd6b403072964a5ec1a7562f93422",
+      "integration_hash": "2f9573099b3ffe275961a90762f02086979ded053df8629bdf67b2419f6dfef2",
+      "outputs": [
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_upper_react_trans_f01",
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_upper_react_trans_f02",
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_upper_react_trans_f03",
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_upper_react_trans_f04",
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_upper_react_trans_f05",
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_upper_react_trans_f06",
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_upper_react_trans_f07",
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_upper_react_trans_f08"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l2_dynamic/shopkeeper_upper_talk__loop4x2__l_NEW.jpg": {
+      "sha256": "9afb84f72b4755369e736663bbf8779faf7d4a146f334c107ad2ec4507ed4288",
+      "processor_version": "2.7.0",
+      "params_hash": "bde2b730a4be1458a5ab3acf8a58c50164ed6bc524c5d4a270de4a4e2a477f37",
+      "render_params_hash": "7c05fe6191bbbb42f64c86a98fee2ebb42abd6b403072964a5ec1a7562f93422",
+      "integration_hash": "5d110183951920abdbcb314facdfbd2e6e5c4a9148010b66268fa0ca13fee329",
+      "outputs": [
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_upper_talk_trans_f01",
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_upper_talk_trans_f02",
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_upper_talk_trans_f03",
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_upper_talk_trans_f04",
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_upper_talk_trans_f05",
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_upper_talk_trans_f06",
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_upper_talk_trans_f07",
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_upper_talk_trans_f08"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l2_dynamic/shopkeeper_wave__loop4x1__l_NEW.jpg": {
+      "sha256": "00d03c51cf7d33cddcf3845cd5d88f8d33d38e4e12e2a8b5f9c218ec4879cb70",
+      "processor_version": "2.7.0",
+      "params_hash": "ff3410f9dc2172149cbdf96f82409ee33f1c87e4f56ab582ad644bd7d90e7ebf",
+      "render_params_hash": "bdc9f120b1db99fe0a7141aa42c81cd5b72059c7bcaea93edd69f890a370ae68",
+      "integration_hash": "30e3dd8777f75ad388aa9888773713727393d7d4f823f2e584045d86e06524e1",
+      "outputs": [
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_wave_trans_f01",
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_wave_trans_f02",
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_wave_trans_f03",
+        "scenes/S01_growshop/l2_dynamic/shopkeeper_wave_trans_f04"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l2_dynamic/tent_demo__grid2x1__xl_NEW.jpg": {
+      "sha256": "3c3c0494c926aec62f9eb69663cc7044d8dbe3f9e9b4a8a4e9000c38d67e37b0",
+      "processor_version": "2.7.0",
+      "params_hash": "82abf391f5d02ee5e1580014ae4af20f900919e5b297542601dc2fee55d6b766",
+      "render_params_hash": "768ac8377ab93f6512b81cef9f2d1ff4a9d5196c814b3a7676365285161124aa",
+      "integration_hash": "cc35de98e71811ad76bb40e14d833b77727d57c681df2f556c1aa47d69e17210",
+      "outputs": [
+        "scenes/S01_growshop/l2_dynamic/tent_demo_01_trans",
+        "scenes/S01_growshop/l2_dynamic/tent_demo_02_trans"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l2_dynamic/wall_posters_chalk__grid4x3__s_NEW.jpg": {
+      "sha256": "1d19860b7a894a751e643409406c84ff03ffbd4e31a53c6fb91ca0b8efa660b7",
+      "processor_version": "2.7.0",
+      "params_hash": "a489909bb85bf7f63af13e508c72d069278c3b9a206c2827958e75408106b745",
+      "render_params_hash": "2882894d9f15c1ff2f5abdd773d6a8c7af26cc1842fc37d776b156404f551e74",
+      "integration_hash": "460eb67f8edacedcf2b9df6633c9cbd54b00c8ab1be635a6f1866e854e56b633",
+      "outputs": [
+        "scenes/S01_growshop/l2_dynamic/wall_posters_chalk_01_trans",
+        "scenes/S01_growshop/l2_dynamic/wall_posters_chalk_02_trans",
+        "scenes/S01_growshop/l2_dynamic/wall_posters_chalk_03_trans",
+        "scenes/S01_growshop/l2_dynamic/wall_posters_chalk_04_trans",
+        "scenes/S01_growshop/l2_dynamic/wall_posters_chalk_05_trans",
+        "scenes/S01_growshop/l2_dynamic/wall_posters_chalk_06_trans",
+        "scenes/S01_growshop/l2_dynamic/wall_posters_chalk_07_trans",
+        "scenes/S01_growshop/l2_dynamic/wall_posters_chalk_08_trans",
+        "scenes/S01_growshop/l2_dynamic/wall_posters_chalk_09_trans",
+        "scenes/S01_growshop/l2_dynamic/wall_posters_chalk_10_trans",
+        "scenes/S01_growshop/l2_dynamic/wall_posters_chalk_11_trans",
+        "scenes/S01_growshop/l2_dynamic/wall_posters_chalk_12_trans"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW.jpg": {
+      "sha256": "1c688a869bfb28abeda3ddd442bae423f6487a93e44b5c6440dd4665534499a4",
+      "processor_version": "2.7.0",
+      "params_hash": "b173cc4d599635440025d3e3f2a4393a92aa210e0f13ee928bb2c07fac90e85d",
+      "render_params_hash": "a709166e57eec9417d5394d33a9bf77879c6e6db67d2d2da0ba36e589b2859af",
+      "integration_hash": "ede185b87d401095b5f3a20f53511b2c375ba426e75e50b9e3c22055cddab80f",
+      "outputs": [
+        "scenes/S01_growshop/l3_occlusion/door_security_trans_g01_f01",
+        "scenes/S01_growshop/l3_occlusion/door_security_trans_g01_f02",
+        "scenes/S01_growshop/l3_occlusion/door_security_trans_g01_f03",
+        "scenes/S01_growshop/l3_occlusion/door_security_trans_g01_f04",
+        "scenes/S01_growshop/l3_occlusion/door_security_trans_g02_f01",
+        "scenes/S01_growshop/l3_occlusion/door_security_trans_g02_f02",
+        "scenes/S01_growshop/l3_occlusion/door_security_trans_g02_f03",
+        "scenes/S01_growshop/l3_occlusion/door_security_trans_g02_f04",
+        "scenes/S01_growshop/l3_occlusion/door_security_trans_g03_f01",
+        "scenes/S01_growshop/l3_occlusion/door_security_trans_g03_f02",
+        "scenes/S01_growshop/l3_occlusion/door_security_trans_g03_f03",
+        "scenes/S01_growshop/l3_occlusion/door_security_trans_g03_f04"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l3_occlusion/door_states__grid2x1__xl_NEW.jpg": {
+      "sha256": "c61a525a3f2cb192e29bbb4ca3d7d716efa260a74393fdb5a3962ec4dcc2624e",
+      "processor_version": "2.7.0",
+      "params_hash": "1deb1de53d3448b2b8098f744adf99386515ed4833778e97a2b3242034bb9052",
+      "render_params_hash": "768ac8377ab93f6512b81cef9f2d1ff4a9d5196c814b3a7676365285161124aa",
+      "integration_hash": "1d6e90c405a9981cb148164076d4fdf88dca72923b19311172d9c0f84dcb499e",
+      "outputs": [
+        "scenes/S01_growshop/l3_occlusion/door_states_01_trans",
+        "scenes/S01_growshop/l3_occlusion/door_states_02_trans"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l4_fx_light/lights_ceiling_disco_a__full__raw_NEW.jpg": {
+      "sha256": "f32d3373913fac084e10d7409c25d8cf4105cdb3856a7a61f7a8af7001549649",
+      "processor_version": "2.7.0",
+      "params_hash": "e854124de3c5d154164dfde1395426d527475ccfa39fac2fe93037bb4a26bf68",
+      "render_params_hash": "308e7b285cf7739699d9c92e0e9a577381f3ab9bafddcaea5573702da55c7daa",
+      "integration_hash": "ae95d7e8bdf8007b4c1820051945e88a3c8c0a594c2169330b69402c5e4e67b5",
+      "outputs": [
+        "scenes/S01_growshop/l4_fx_light/lights_ceiling_disco_a_full"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l4_fx_light/lights_ceiling_disco_b__full__raw_NEW.jpg": {
+      "sha256": "48d06d2601f6a5a3b31f4f39c37299f1a43f7313e8eb6a4841f721e3e25bafd3",
+      "processor_version": "2.7.0",
+      "params_hash": "9188405de2fa586a84d3a3218a02904c1bf79802524c5db266ebba277a6e48de",
+      "render_params_hash": "308e7b285cf7739699d9c92e0e9a577381f3ab9bafddcaea5573702da55c7daa",
+      "integration_hash": "651eaf5624d4f7e9875d43e0517c232b88410052f33f9e1fecceb064948364d2",
+      "outputs": [
+        "scenes/S01_growshop/l4_fx_light/lights_ceiling_disco_b_full"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l4_fx_light/lights_ceiling_on__full__raw_NEW.jpg": {
+      "sha256": "581eeb4449f639a9c79f4ef817a99212819b78da135422b5db4ff208fbb7814d",
+      "processor_version": "2.7.0",
+      "params_hash": "cfd250f8adde890e5ff2b2456bb4bf779621072c42ebc2c64930ed5e3b983842",
+      "render_params_hash": "308e7b285cf7739699d9c92e0e9a577381f3ab9bafddcaea5573702da55c7daa",
+      "integration_hash": "84f65866c404f70558104cdbd18599697493a59d12797e7454aba9ef8990545f",
+      "outputs": [
+        "scenes/S01_growshop/l4_fx_light/lights_ceiling_on_full"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l4_fx_light/tent_magenta_flare_a__full__raw_NEW.jpg": {
+      "sha256": "fb31604b3cacbf4e67d2172d36d2112d099678688b28bd724c74c9294567a481",
+      "processor_version": "2.7.0",
+      "params_hash": "b64a6dfee6de7c05242ea709e2c8090343612787ac130c526f26e1ba490747a6",
+      "render_params_hash": "308e7b285cf7739699d9c92e0e9a577381f3ab9bafddcaea5573702da55c7daa",
+      "integration_hash": "42c3da572dc9329c0c5b767e46f7d17c7efa35c4a6a47dc0b0bce7f1e5c5cb22",
+      "outputs": [
+        "scenes/S01_growshop/l4_fx_light/tent_magenta_flare_a_full"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l4_fx_light/tent_magenta_flare_b__full__raw_NEW.jpg": {
+      "sha256": "d5330f08e5acdc5251ec57d52e0a615882bdda7af6a487bd7062d3e183a21d4e",
+      "processor_version": "2.7.0",
+      "params_hash": "e9fb7f2135fa5279e2ff61cf9f50cd4c59be25c54a83df4bf87dae8c67d6a3e4",
+      "render_params_hash": "308e7b285cf7739699d9c92e0e9a577381f3ab9bafddcaea5573702da55c7daa",
+      "integration_hash": "9212cb9abf258849174cbe0a89e60a44c61a60eec3123e450dc61f5bb44bf93b",
+      "outputs": [
+        "scenes/S01_growshop/l4_fx_light/tent_magenta_flare_b_full"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l4_fx_light/tent_magenta_glow__full__raw_NEW.jpg": {
+      "sha256": "5a60a36efa4d1b8c9d04d6acd911c162e261dc2bdda920fa492bf57810cb592d",
+      "processor_version": "2.7.0",
+      "params_hash": "ed2aafd4182a1ea0d68fb2b086a4617f2c93e2fe30e6a06d17b09cdbe73dfc4f",
+      "render_params_hash": "308e7b285cf7739699d9c92e0e9a577381f3ab9bafddcaea5573702da55c7daa",
+      "integration_hash": "d0782e3d6b2e393044494046e5acabc7313a87b7aa0f75e97e8f5fb26e6aef05",
+      "outputs": [
+        "scenes/S01_growshop/l4_fx_light/tent_magenta_glow_full"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l4_fx_light/window_rain_streaks__full__raw_NEW.jpg": {
+      "sha256": "d0e1161961f7bf6d05adbfa69c6c77ed7583eb20770d3f7b72b9e82df43d6411",
+      "processor_version": "2.7.0",
+      "params_hash": "5caf59578cadfb9f6ca0bc077f4da62b21fe6f2d16c1b2bbc2d9d2815b5f5f69",
+      "render_params_hash": "308e7b285cf7739699d9c92e0e9a577381f3ab9bafddcaea5573702da55c7daa",
+      "integration_hash": "5d0e6418fa1bb73bdf5f009713b2826e196c469dc8f4cfc8540e25f6407e1d4f",
+      "outputs": [
+        "scenes/S01_growshop/l4_fx_light/window_rain_streaks_full"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l4_fx_light/window_rain_streaks_b__full__raw_NEW.jpg": {
+      "sha256": "59846db56203ea45d4dc158a635669b2cb57de4db2184392fc7838d6008fbb7d",
+      "processor_version": "2.7.0",
+      "params_hash": "5d2add6dea84e116771ec7a6f741974149d82a2dbe15ef7cb0bd7ca7b09acd2f",
+      "render_params_hash": "308e7b285cf7739699d9c92e0e9a577381f3ab9bafddcaea5573702da55c7daa",
+      "integration_hash": "5bbd12a1ad4d4cf43f7bb8ebd5aefb3a4fb769d0dc5a135c1ad983d79b2643fc",
+      "outputs": [
+        "scenes/S01_growshop/l4_fx_light/window_rain_streaks_b_full"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l4_fx_light/window_rain_streaks_c__full__raw_NEW.jpg": {
+      "sha256": "5468b7edaa92eff5a8373048aef6f1b26dd09ea33dc259c46a8adbf211882ea6",
+      "processor_version": "2.7.0",
+      "params_hash": "9b621b97159427d2ad313b2ef885cf9b9b2af6cebe274941c5ed2a40ac08a415",
+      "render_params_hash": "308e7b285cf7739699d9c92e0e9a577381f3ab9bafddcaea5573702da55c7daa",
+      "integration_hash": "d9f45950d28f4c3b9035add7e8c55dca7aae0b7c2ef9fdcb21f378308a89dcd0",
+      "outputs": [
+        "scenes/S01_growshop/l4_fx_light/window_rain_streaks_c_full"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l4_fx_light/window_snow_a__full__raw_NEW.jpg": {
+      "sha256": "bb3f9fe2d53f1456114f5a10351966f18f6d871c8ba3ad887ae55a24974fbda6",
+      "processor_version": "2.7.0",
+      "params_hash": "2bbf9537a5a68e1f977d6041350a129812565a9def1608902413c5b7810622e2",
+      "render_params_hash": "308e7b285cf7739699d9c92e0e9a577381f3ab9bafddcaea5573702da55c7daa",
+      "integration_hash": "07a0139650843375e5563a808de7394c67ec977a365d2150ed6919e737c4f5fd",
+      "outputs": [
+        "scenes/S01_growshop/l4_fx_light/window_snow_a_full"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l4_fx_light/window_snow_b__full__raw_NEW.jpg": {
+      "sha256": "642c7fcf85dff3b1482960744b2fffc3a723a9334931f93bda185d5ea87558fa",
+      "processor_version": "2.7.0",
+      "params_hash": "6e5f2ba85e075bdefb43d671bff9776566466c2d3ddc6acfacf7a89cec3adac5",
+      "render_params_hash": "308e7b285cf7739699d9c92e0e9a577381f3ab9bafddcaea5573702da55c7daa",
+      "integration_hash": "97f5f87821d38e958d511028531ac85eca9b685af57836668ad72f831621edbb",
+      "outputs": [
+        "scenes/S01_growshop/l4_fx_light/window_snow_b_full"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l4_fx_light/window_sunbeams__full__raw_NEW.jpg": {
+      "sha256": "a30c1692b64527748dd4b80aef6f7aa9eff647a4165e79e6543a468c7de9b315",
+      "processor_version": "2.7.0",
+      "params_hash": "f8059ada7914e7bfee248b4849eaafde7e0d98f905c5ee9ce57e16be417fb69c",
+      "render_params_hash": "308e7b285cf7739699d9c92e0e9a577381f3ab9bafddcaea5573702da55c7daa",
+      "integration_hash": "8897610db36bea647fcef80f818cc2026bc66420a3e8c9152b5ffdf4989a5d54",
+      "outputs": [
+        "scenes/S01_growshop/l4_fx_light/window_sunbeams_full"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l4_fx_light/window_sunbeams_b__full__raw_NEW.jpg": {
+      "sha256": "9fe770c2f5de3638b4a9b47df20dad271ac7d93ee60ebf0e852a7e81775241b6",
+      "processor_version": "2.7.0",
+      "params_hash": "5365d76c59095a50b08b5351397b88426fb2d19cf658af50b5623a6329eea9b8",
+      "render_params_hash": "308e7b285cf7739699d9c92e0e9a577381f3ab9bafddcaea5573702da55c7daa",
+      "integration_hash": "7cfe5906497a7ce429954b71fbeac6566d8df25100528358d985def7fbf9d6fc",
+      "outputs": [
+        "scenes/S01_growshop/l4_fx_light/window_sunbeams_b_full"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S01_growshop/l4_fx_light/window_sunbeams_c__full__raw_NEW.jpg": {
+      "sha256": "11145d84d135338b6e7cc109dbac5f7412c3b1203027a8e13dbe5c3d6b7c4460",
+      "processor_version": "2.7.0",
+      "params_hash": "42b33fcb68fcf930577f15dba0af494b20eb0be2165b925edaf8e27b50fba4b2",
+      "render_params_hash": "308e7b285cf7739699d9c92e0e9a577381f3ab9bafddcaea5573702da55c7daa",
+      "integration_hash": "a59d37444747190a06d673976c235ab967d82e0a5018ab405c690c69cfe6bc2a",
+      "outputs": [
+        "scenes/S01_growshop/l4_fx_light/window_sunbeams_c_full"
+      ],
+      "processed_at": "2026-12-16T00:33:13+00:00"
+    }
+  }
+}
