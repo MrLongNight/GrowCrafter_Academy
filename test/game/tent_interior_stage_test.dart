@@ -9,7 +9,7 @@ void main() {
     expect(find.byKey(const Key('tent-open')), findsOneWidget);
     expect(find.byKey(const Key('tent-zone-ceiling')), findsNothing);
     await tester.tap(find.byKey(const Key('tent-open')));
-    await tester.pump();
+    await tester.pumpAndSettle();
     for (final zone in TentZone.values) {
       expect(find.byKey(Key('tent-zone-' + zone.name)), findsOneWidget);
     }
@@ -20,7 +20,7 @@ void main() {
   testWidgets('closes the tent back to the bedroom view', (tester) async {
     await tester.pumpWidget(MaterialApp(home: Scaffold(body: TentInteriorStage(onZoneSelected: (_) {}))));
     await tester.tap(find.byKey(const Key('tent-open')));
-    await tester.pump();
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('tent-close')));
     await tester.pump();
     expect(find.byKey(const Key('tent-open')), findsOneWidget);
