@@ -77,12 +77,15 @@ class GrowLinkPhoneSheet extends StatelessWidget {
     final minValue = current?.minThreshold;
     final maxValue = current?.maxThreshold;
     void saveRule({bool? nextEnabled, double? min, double? max, int? nextCooldown}) {
+      final nextMin = min ?? minValue;
+      final nextMax = max ?? maxValue;
+      if (nextMin != null && nextMax != null && nextMin > nextMax) return;
       final rules = config.rules.where((rule) => rule.channel != channel).toList()
         ..add(SmartAlertRule(
           channel: channel,
           enabled: nextEnabled ?? enabled,
-          minThreshold: min ?? minValue,
-          maxThreshold: max ?? maxValue,
+          minThreshold: nextMin,
+          maxThreshold: nextMax,
           cooldownMinutes: nextCooldown ?? cooldown,
         ));
       onConfigChanged(config.copyWith(rules: rules));
