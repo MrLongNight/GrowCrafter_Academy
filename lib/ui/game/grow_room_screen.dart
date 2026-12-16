@@ -7,6 +7,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:growcrafter_academy/app/audio_service.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
+import 'package:growcrafter_academy/core/automation/smart_monitor_capabilities.dart';
+import 'package:growcrafter_academy/core/automation/smart_monitor_config.dart';
 import 'package:growcrafter_academy/core/economy/inventory.dart';
 import 'package:growcrafter_academy/core/economy/product_catalog.dart';
 import 'package:growcrafter_academy/core/economy/seedshop_strain_mapping.dart';
@@ -23,6 +25,7 @@ import 'package:growcrafter_academy/core/sim/plant_state.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/game/tent_interior_stage.dart';
+import 'package:growcrafter_academy/ui/phone/growlink_phone_sheet.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Landscape grow-room scene with live plant status and validated player actions.
@@ -68,6 +71,65 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
   void initState() {
     super.initState();
     // The zipper cue is played only after the player opens the tent.
+  }
+
+  Future<void> _openGrowLink(GameState game) async {
+    final raw = jsonDecode(
+      await rootBundle.loadString('assets/data/smart_monitor_capabilities.json'),
+    ) as Map<String, Object?>;
+    if (!mounted) return;
+    final capabilities = SmartMonitorCapabilities.fromJson(raw);
+    final remote = game.room.additionalFields['remoteTelemetry'];
+    final readings = <String, double>{};
+    if (remote is Map) {
+      for (final entry in remote.entries) {
+        final value = entry.value;
+        if (value is num && value.toDouble().isFinite) {
+          readings[entry.key.toString()] = value.toDouble();
+        }
+      }
+    }
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      builder: (sheetContext) => SafeArea(
+        child: SingleChildScrollView(
+          padding: EdgeInsets.only(
+            left: 16,
+            right: 16,
+            top: 16,
+            bottom: MediaQuery.viewInsetsOf(sheetContext).bottom + 16,
+          ),
+          child: GrowLinkPhoneSheet(
+            equipment: game.room.equipment.toJson(),
+            capabilities: capabilities,
+            config: game.smartMonitor,
+            remoteReadings: readings,
+            onConfigChanged: (config) {
+              final session = ref.read(gameSessionProvider.notifier);
+              final current = session.currentState;
+              if (current == null) return;
+              session
+                ..currentState = current.copyWith(smartMonitor: config)
+                ..scheduleSave();
+            },
+            onManualReminder: (hours) {
+              final session = ref.read(gameSessionProvider.notifier);
+              final current = session.currentState;
+              if (current == null) return;
+              session
+                ..currentState = current.copyWith(
+                  smartMonitor: current.smartMonitor.copyWith(
+                    manualCheckReminderHours: hours,
+                    clearManualCheckReminderHours: hours == null,
+                  ),
+                )
+                ..scheduleSave();
+            },
+          ),
+        ),
+      ),
+    );
   }
 
   void _onTentZoneSelected(TentZone zone) {
@@ -129,6 +191,12 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                         ),
                       ),
                       const Spacer(),
+                      IconButton.filledTonal(
+                        key: const Key('grow-open-growlink'),
+                        tooltip: 'GrowLink',
+                        onPressed: game == null ? null : () => _openGrowLink(game),
+                        icon: const Icon(Icons.phone_android),
+                      ),
                       if (widget.onOpenHarvest != null)
                         IconButton.filledTonal(
                           key: const Key('grow-open-harvest'),
