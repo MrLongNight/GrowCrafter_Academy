@@ -314,21 +314,30 @@ def import_scene_documents(
             warnings.extend(f"{scene}: {warning}" for warning in compiled["warnings"])
             conflicts.extend(compiled["conflicts"])
 
+            explicit_batch = data.get("batch_name") or data.get("batch")
             batch = _safe_batch(
-                data.get("batch_name") or data.get("batch"),
+                explicit_batch,
                 manifest_path.stem.removesuffix("_manifest"),
             )
             scene_dir = root / "scenes" / scene
             archive_dir = scene_dir / "_batches" / batch
-            for archived_name, payload in (
-                ("ASSET_MANIFEST.json", raw_bytes),
-                ("INTEGRATION_GUIDE.md", guide_bytes),
-            ):
-                archived = archive_dir / archived_name
-                if archived.exists() and archived.read_bytes() != payload:
+            collision = any(
+                (archive_dir / archived_name).exists()
+                and (archive_dir / archived_name).read_bytes() != payload
+                for archived_name, payload in (
+                    ("ASSET_MANIFEST.json", raw_bytes),
+                    ("INTEGRATION_GUIDE.md", guide_bytes),
+                )
+            )
+            if collision:
+                if explicit_batch:
                     raise ValueError(
-                        f"Batch archive collision: {archived} already contains different source bytes."
+                        f"Batch archive collision: {archive_dir} already contains different source bytes."
                     )
+                import hashlib
+                revision = hashlib.sha256(raw_bytes + b"\0" + guide_bytes).hexdigest()[:8]
+                batch = f"{batch}_{revision}"
+                archive_dir = scene_dir / "_batches" / batch
             prepared.append({
                 "scene": scene,
                 "manifest_path": manifest_path,

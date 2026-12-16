@@ -2,18 +2,26 @@
 """Normalize *_NEW image sheets into QA WebP assets. Inputs are never modified. Targeted [asset:] selectors support safe batch reprocessing."""
 from __future__ import annotations
 import argparse, datetime as dt, hashlib, json, re, statistics, os
-from collections import deque
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageOps
 import numpy as np
 from scipy import ndimage
 from typing import Any
 from asset_selection import resolve_asset_selection
-from two_pass_keyer import remove_key_two_pass
+from two_pass_keyer import (
+    _border_connected,
+    _connected_to_seeds,
+    key_chroma_excess,
+    remove_key_two_pass,
+)
 
 EXTS = {".png", ".jpg", ".jpeg", ".webp"}
 KEY_OUTER_TOLERANCE = 64.0
 EDGE_BLEED_RADIUS = 2.0
+WEBP_METHOD = 5
+_STRUCT_8 = np.ones((3, 3), dtype=bool)
+_MAX_WORKERS = max(1, min(4, os.cpu_count() or 2))
 SIZES = {"xs": (120, 90), "s": (260, 180), "m": (420, 320), "l": (360, 520), "xl": (550, 720)}
 PATTERN = re.compile(r"^(?P<name>[a-z0-9][a-z0-9_]*)__"
     r"(?P<mode>full|fulltrans|crop|trans|grid[1-9]\d*x[1-9]\d*|loop[1-9]\d*x[1-9]\d*)__"
@@ -60,12 +68,12 @@ def _parse_key_background(background):
         raise ValueError(f"background must be a string or null, got {background!r}")
     value=background.strip()
     lowered=value.casefold()
-    if lowered.startswith("black_") or lowered.startswith("opaque_"):
+    if lowered in {"black","opaque"} or lowered.startswith(("black_","opaque_")):
         return "skip", None
     match=re.fullmatch(r"magenta_#?([0-9a-fA-F]{6})",value,re.I)
     if not match:
         raise ValueError(
-            f"Unsupported background directive {background!r}; expected magenta_#RRGGBB, black_* or opaque_*."
+            f"Unsupported background directive {background!r}; expected magenta_#RRGGBB, black_*, opaque or opaque_*."
         )
     hex_value=match.group(1)
     key=tuple(int(hex_value[index:index+2],16) for index in (0,2,4))
@@ -196,6 +204,8 @@ def remove_key(image,background=None,tolerance=12,keep_magenta_regions=None,
 
     key_rgb=np.asarray(key,dtype=np.float32)
     distance=np.max(np.abs(rgb-key_rgb[None,None,:]),axis=2)
+    mex=key_chroma_excess(rgb,key_rgb)
+    key_mex=max(1.0,float(key_chroma_excess(key_rgb,key_rgb)))
     inner=float(tolerance)
     outer=max(inner+1.0,KEY_OUTER_TOLERANCE)
     detected=(distance<outer)&visible
@@ -209,84 +219,209 @@ def remove_key(image,background=None,tolerance=12,keep_magenta_regions=None,
         return rgba
 
     keep=_keep_region_mask(rgb.shape[:2],keep_magenta_regions)
+    hard_key=(distance<=inner)&visible&~keep
+    outside_core=_border_connected(hard_key)
+    jpeg_ring=(distance<=max(inner,26.0))&(mex>=215.0)&visible&~keep
+    if outside_core.any():
+        outside_core=_border_connected(outside_core|jpeg_ring)
+    near_outside_1=ndimage.binary_dilation(outside_core,iterations=1) if outside_core.any() else np.zeros(rgb.shape[:2],dtype=bool)
+    enclosed_core=(
+        hard_key
+        |((distance<=max(inner,26.0))&(mex>=190.0)&visible&~keep&~near_outside_1)
+    )&~outside_core
+    bg_core=outside_core|enclosed_core
+
+    near_bg_1=ndimage.binary_dilation(bg_core,iterations=1)
+    near_bg_4=ndimage.binary_dilation(bg_core,iterations=4)
+    narrow_cand=(
+        (mex>=90.0)&(rgb[:,:,1]<=42.0)&(np.abs(rgb[:,:,0]-rgb[:,:,2])<=36.0)
+        &(rgb[:,:,0]>=115.0)&(rgb[:,:,2]>=105.0)&visible&~bg_core&~keep
+    )
+    narrow_soft=np.zeros(rgb.shape[:2],dtype=bool)
+    if narrow_cand.any():
+        nl,nc=ndimage.label(narrow_cand,structure=_STRUCT_8)
+        ncounts=np.bincount(nl.ravel(),minlength=nc+1)
+        eroded_n=ndimage.binary_erosion(narrow_cand,structure=_STRUCT_8,border_value=0)
+        interior_n=np.bincount(nl.ravel(),weights=eroded_n.ravel().astype(np.float64),minlength=nc+1)
+        nvalid=np.zeros(nc+1,dtype=bool)
+        nvalid[1:]=(ncounts[1:]>=3)&((interior_n[1:]/np.maximum(ncounts[1:],1))<0.65)
+        narrow_soft=nvalid[nl]
+
+    strict_clean_fg=visible&~bg_core&~narrow_soft&~keep&(~near_bg_1)&(mex<=8.0)
+    if strict_clean_fg.any():
+        clean_fg=strict_clean_fg
+    else:
+        clean_fg=(distance>=outer)&visible&~bg_core&~keep
+        if not clean_fg.any():
+            clean_fg=visible&~bg_core&~keep
+
+    translucent_cand=(
+        (mex>50.0)|((mex>10.0)&(rgb[:,:,0]>145.0)&((rgb[:,:,1]>20.0)|(rgb[:,:,2]>110.0)))
+    )&visible&~keep
+    connected_wisp=_connected_to_seeds(translucent_cand,bg_core) if bg_core.any() else np.zeros(rgb.shape[:2],dtype=bool)
+    narrow_band=(
+        ndimage.binary_dilation(narrow_soft,iterations=1)&(mex>50.0)&visible&~bg_core&~keep
+    ) if narrow_soft.any() else np.zeros(rgb.shape[:2],dtype=bool)
+
+    soft_band=(
+        ((distance>inner)&detected&~bg_core&~keep)
+        |(near_bg_4&~bg_core&visible&~keep&(mex>50.0))
+        |connected_wisp
+        |narrow_band
+    )
+
     key_alpha=np.ones(rgb.shape[:2],dtype=np.float32)
-    hard_key=(distance<=inner)&visible
-    key_alpha[hard_key]=0.0
-    soft=(distance>inner)&detected
-    if soft.any():
-        # Estimate each contaminated edge pixel against its nearest confident
-        # foreground sample. This avoids letting an unrelated bright object
-        # elsewhere in the sheet distort every edge's alpha estimate.
-        foreground=(distance>=outer)&visible
-        if foreground.any():
-            _,nearest=ndimage.distance_transform_edt(
-                ~foreground,return_distances=True,return_indices=True
-            )
-            foreground_rgb=rgb[nearest[0][soft],nearest[1][soft]]
+    key_alpha[bg_core]=0.0
+    fg_distances=None
+    fg_nearest=None
+    reliable_map=np.zeros(rgb.shape[:2],dtype=bool)
+    if clean_fg.any():
+        fg_distances,fg_nearest=ndimage.distance_transform_edt(
+            ~clean_fg,return_distances=True,return_indices=True
+        )
+    if soft_band.any():
+        if fg_nearest is not None:
+            obs=rgb[soft_band]
+            foreground_rgb=rgb[fg_nearest[0][soft_band],fg_nearest[1][soft_band]]
             foreground_vector=foreground_rgb-key_rgb[None,:]
-            observed_vector=rgb[soft]-key_rgb[None,:]
+            observed_vector=obs-key_rgb[None,:]
             denominator=np.sum(foreground_vector*foreground_vector,axis=1)
             numerator=np.sum(observed_vector*foreground_vector,axis=1)
-            fallback=np.clip((distance[soft]-inner)/(outer-inner),0.0,1.0)
-            alpha=np.divide(
-                numerator,denominator,
-                out=fallback.copy(),
-                where=denominator>1.0,
+            fallback=np.clip((distance[soft_band]-inner)/(outer-inner),0.0,1.0)
+            proj=np.clip(
+                np.divide(numerator,denominator,out=fallback.copy(),where=denominator>1.0),
+                0.0,1.0,
             )
-            key_alpha[soft]=np.clip(alpha,0.0,1.0)
+            residual=np.linalg.norm(observed_vector-proj[:,None]*foreground_vector,axis=1)
+            fg_len=np.linalg.norm(foreground_vector,axis=1)
+            near_solid=fg_distances[soft_band]<=4.5
+            use_proj=(denominator>1.0)&(residual<=np.maximum(22.0,fg_len*0.18))&near_solid
+            mex_soft=mex[soft_band]
+            fg_mex=np.maximum(0.0,key_chroma_excess(foreground_rgb,key_rgb))
+            cd_alpha=np.clip(
+                (key_mex-mex_soft)/np.maximum(1.0,key_mex-np.where(use_proj,fg_mex,0.0)),
+                0.0,1.0,
+            )
+            alpha=np.where(use_proj,np.minimum(proj,np.where(mex_soft>75.0,cd_alpha+0.04,1.0)),cd_alpha)
+            alpha=np.where(alpha<0.05,0.0,alpha)
+            key_alpha[soft_band]=alpha
+            reliable_map[soft_band]=use_proj
         else:
             # A key-only or very low-contrast sheet has no reliable foreground
             # sample. Retain a bounded matte estimate; QA will reject empty cells.
-            key_alpha[soft]=np.clip((distance[soft]-inner)/(outer-inner),0.0,1.0)
+            key_alpha[soft_band]=np.clip((distance[soft_band]-inner)/(outer-inner),0.0,1.0)
     key_alpha[keep]=1.0
 
     removed=(key_alpha<0.999)&~keep&visible
-    if large_region_threshold>0 and removed.any():
-        labels,count=ndimage.label(removed,structure=np.ones((3,3),dtype=bool))
-        boundary_labels=set(np.unique(np.concatenate((
-            labels[0,:],labels[-1,:],labels[:,0],labels[:,-1]
-        ))).tolist())
-        for component in range(1,count+1):
-            component_mask=labels==component
-            size=int(component_mask.sum())
-            if size>=large_region_threshold and component not in boundary_labels and warning_sink is not None:
-                warning_sink.append(
-                    f"Removed enclosed magenta region of {size} pixels inside the motif; review whether it should be listed in keep_magenta_regions."
-                )
+    if large_region_threshold>0 and removed.any() and warning_sink is not None:
+        labels,count=ndimage.label(removed,structure=_STRUCT_8)
+        if count>0:
+            boundary_labels=set(np.unique(np.concatenate((
+                labels[0,:],labels[-1,:],labels[:,0],labels[:,-1]
+            ))).tolist())
+            sizes=np.bincount(labels.ravel(),minlength=count+1)
+            for component in range(1,count+1):
+                size=int(sizes[component])
+                if size>=large_region_threshold and component not in boundary_labels:
+                    warning_sink.append(
+                        f"Removed enclosed magenta region of {size} pixels inside the motif; review whether it should be listed in keep_magenta_regions."
+                    )
 
-    soft=(key_alpha>0.0)&(key_alpha<1.0)&~keep&visible
+    soft=(key_alpha>0.0)&(key_alpha<0.999)&~keep&visible
     if soft.any():
-        denominator=np.maximum(key_alpha[soft,None],1.0/255.0)
-        recovered=(rgb[soft]-(1.0-key_alpha[soft,None])*key_rgb[None,:])/denominator
+        a_col=key_alpha[soft,None]
+        recovered=np.clip((rgb[soft]-(1.0-a_col)*key_rgb[None,:])/np.maximum(a_col,1.0/255.0),0.0,255.0)
+        if fg_nearest is not None:
+            fg_soft=rgb[fg_nearest[0][soft],fg_nearest[1][soft]]
+            blend_w=np.where(reliable_map[soft,None],np.clip(a_col/0.40,0.0,1.0),1.0)
+            recovered=blend_w*recovered+(1.0-blend_w)*fg_soft
         pixels[:,:,:3][soft]=np.clip(np.rint(recovered),0,255).astype(np.uint8)
 
     output_alpha=np.clip(alpha_original*key_alpha,0.0,1.0)
     output_alpha[keep]=alpha_original[keep]
+
+    semi_or_trans=output_alpha<0.98
+    if semi_or_trans.any() and fg_nearest is not None:
+        despill_band=ndimage.binary_dilation(semi_or_trans,iterations=5)&(output_alpha>0.03)&visible&~keep
+        if despill_band.any():
+            px=pixels[:,:,:3][despill_band].astype(np.float32)
+            fg_d=rgb[fg_nearest[0][despill_band],fg_nearest[1][despill_band]]
+            allowed=np.maximum(0.0,key_chroma_excess(fg_d,key_rgb))
+            allowed=np.where(allowed<=8.0,0.0,allowed)
+            spill=np.maximum(0.0,key_chroma_excess(px,key_rgb)-allowed)
+            hs=spill>0.5
+            if hs.any():
+                sp=spill[hs]
+                px_s=px[hs].copy()
+                bright=px_s[:,1]>90.0
+                px_s[:,0]=np.clip(px_s[:,0]-np.where(bright,sp*0.72,sp),0,255)
+                px_s[:,2]=np.clip(px_s[:,2]-np.where(bright,sp*0.72,sp),0,255)
+                px_s[:,1]=np.clip(px_s[:,1]+np.where(bright,sp*0.28,0.0),0,255)
+                px[hs]=px_s
+                pixels[:,:,:3][despill_band]=np.rint(px).astype(np.uint8)
+
     pixels[:,:,3]=np.rint(output_alpha*255.0).astype(np.uint8)
 
-    # Extend foreground RGB a few pixels underneath zero-alpha areas. This
-    # colour bleed leaves transparency untouched but prevents magenta fringes
-    # when game engines sample straight-alpha textures or resize WebP sprites.
+    # Extend foreground RGB a few pixels underneath zero-alpha areas and zero distant
+    # transparent pixels to prevent GPU edge fringes while speeding up WebP encoding.
     transparent=output_alpha<=0.03
-    visible_foreground=(output_alpha>0.03)&visible
+    visible_foreground=(output_alpha>0.20)&visible
+    if not visible_foreground.any():
+        visible_foreground=(output_alpha>0.03)&visible
     if transparent.any() and visible_foreground.any():
         distances,nearest=ndimage.distance_transform_edt(
-            transparent,return_distances=True,return_indices=True
+            ~visible_foreground,return_distances=True,return_indices=True
         )
-        bleed=transparent&(distances<=EDGE_BLEED_RADIUS)
+        bleed=transparent&(distances<=EDGE_BLEED_RADIUS+0.5)
         pixels[:,:,:3][bleed]=pixels[nearest[0][bleed],nearest[1][bleed],:3]
+        far_trans=(pixels[:,:,3]==0)&(distances>EDGE_BLEED_RADIUS+0.5)
+        pixels[:,:,:3][far_trans]=0
 
     return Image.fromarray(pixels,mode="RGBA")
 
 
 
-def _source_edge_cut(image):
-    rgba=image.convert("RGBA"); w,h=rgba.size
-    border=(list(rgba.crop((0,0,w,1)).getchannel("A").getdata())
-        +list(rgba.crop((0,h-1,w,h)).getchannel("A").getdata())
-        +list(rgba.crop((0,0,1,h)).getchannel("A").getdata())
-        +list(rgba.crop((w-1,0,w,h)).getchannel("A").getdata()))
-    return bool(border) and sum(alpha>8 for alpha in border)/len(border)>.20
+def _source_edge_cut(image,*,check_top=True,check_bottom=True,check_left=True,check_right=True):
+    alpha=np.asarray(image.convert("RGBA").getchannel("A"),dtype=np.uint8)
+    if alpha.size==0:
+        return False
+    sides=[]
+    if check_top: sides.append(alpha[0,:])
+    if check_bottom: sides.append(alpha[-1,:])
+    if check_left: sides.append(alpha[:,0])
+    if check_right: sides.append(alpha[:,-1])
+    if not sides:
+        return False
+    border=np.concatenate(sides)
+    return bool(border.size) and float((border>8).mean())>.20
+
+
+def _cell_edge_cuts(keyed_cells,cols,rows,warning_sink=None):
+    """Check interior grid-cut edges for clipped motifs; warn on outer sheet edge touches."""
+    cuts=[]
+    for index,cell in enumerate(keyed_cells):
+        r,c=divmod(index,cols)
+        interior_cut=_source_edge_cut(
+            cell,
+            check_top=r>0,
+            check_bottom=r<rows-1,
+            check_left=c>0,
+            check_right=c<cols-1,
+        )
+        if not interior_cut and warning_sink is not None:
+            outer_touch=_source_edge_cut(
+                cell,
+                check_top=r==0,
+                check_bottom=r==rows-1,
+                check_left=c==0,
+                check_right=c==cols-1,
+            )
+            if outer_touch:
+                warning_sink.append(
+                    f"Cell ({r+1},{c+1}) touches the outer sheet edge (>20 % opaque); review framing during QA."
+                )
+        cuts.append(interior_cut)
+    return cuts
 
 def trim_alpha(image, padding=4):
     rgba=image.convert("RGBA"); box=rgba.getchannel("A").getbbox()
@@ -309,6 +444,114 @@ def slice_grid(image,cols,rows):
     return [image.crop((round(c*w/cols),round(r*h/rows),round((c+1)*w/cols),round((r+1)*h/rows)))
             for r in range(rows) for c in range(cols)]
 
+
+def _find_gutter_cuts_1d(density: np.ndarray, count: int) -> list[int]:
+    """Find `count - 1` clean background gutter cuts along a 1D foreground density profile."""
+    n=len(density)
+    uniform=[round(i*n/count) for i in range(count+1)]
+    if count<=1 or n<count*4:
+        return uniform
+    if all(density[pos]<=0.002 for pos in uniform[1:-1]):
+        return uniform
+
+    fg=density>0.002
+    bands: list[tuple[int,int]]=[]
+    in_band=False
+    start=0
+    for idx,val in enumerate(fg):
+        if val and not in_band:
+            start=idx; in_band=True
+        elif not val and in_band:
+            if idx-start>=5:
+                bands.append((start,idx-1))
+            in_band=False
+    if in_band and n-start>=5:
+        bands.append((start,n-1))
+    if len(bands)==count:
+        return [0]+[(bands[i][1]+bands[i+1][0])//2 for i in range(count-1)]+[n]
+
+    gutters: list[tuple[int,int,int,int]]=[]
+    in_g=False
+    start=0
+    for idx,val in enumerate(~fg):
+        if val and not in_g:
+            start=idx; in_g=True
+        elif not val and in_g:
+            if start>0 and idx<n:
+                gutters.append((start,idx-1,(start+idx-1)//2,idx-start))
+            in_g=False
+    if len(gutters)>=count-1:
+        m=len(gutters)
+        cell_size=n/count
+        inf=1e18
+        dp=np.full((count-1,m),inf,dtype=np.float64)
+        parent=np.full((count-1,m),-1,dtype=np.int64)
+        for j,(_gs,_ge,gm,gw) in enumerate(gutters):
+            if cell_size*0.25<=gm<=n-cell_size*(count-1)*0.25:
+                dp[0,j]=((gm-uniform[1])/cell_size)**2-min(gw,40)*0.002
+        for k in range(1,count-1):
+            for j,(_gs,_ge,gm,gw) in enumerate(gutters):
+                for prev in range(j):
+                    if dp[k-1,prev]>=inf:
+                        continue
+                    prev_m=gutters[prev][2]
+                    if gm-prev_m<cell_size*0.25 or not fg[prev_m:gm].any():
+                        continue
+                    cost=dp[k-1,prev]+((gm-uniform[k+1])/cell_size)**2-min(gw,40)*0.002
+                    if cost<dp[k,j]:
+                        dp[k,j]=cost
+                        parent[k,j]=prev
+        best_j=int(np.argmin(dp[count-2]))
+        if dp[count-2,best_j]<inf:
+            chosen=[]
+            cur=best_j
+            for k in range(count-2,-1,-1):
+                chosen.append(gutters[cur][2])
+                cur=int(parent[k,cur])
+            chosen.reverse()
+            if fg[:chosen[0]].any() and fg[chosen[-1]:].any():
+                return [0]+chosen+[n]
+    return uniform
+
+
+def slice_sheet(image,cols,rows,background=None,warning_sink=None):
+    """Slice a grid/loop sheet, snapping drifted cuts to clean background gutters when needed."""
+    if cols<1 or rows<1 or cols*rows>64: raise ValueError("Invalid grid dimensions")
+    if cols==1 and rows==1:
+        return [image]
+    declared_kind,declared_key=_parse_key_background(background)
+    if declared_kind=="skip":
+        return slice_grid(image,cols,rows)
+
+    rgba=image.convert("RGBA")
+    pixels=np.asarray(rgba,dtype=np.uint8)
+    alpha=pixels[:,:,3]
+    if int(alpha.min())<255 and declared_kind is None:
+        is_bg=alpha<=8
+    else:
+        key=declared_key if declared_kind=="key" else _corner_colour(rgba)
+        if key is None:
+            return slice_grid(image,cols,rows)
+        if not (key[0]>115 and key[2]>75 and key[1]<min(key[0],key[2])*0.58):
+            return slice_grid(image,cols,rows)
+        rgb=pixels[:,:,:3].astype(np.int16)
+        key_arr=np.asarray(key,dtype=np.int16)
+        dist=np.max(np.abs(rgb-key_arr[None,None,:]),axis=2)
+        mex=np.minimum(rgb[:,:,0],rgb[:,:,2])-rgb[:,:,1]
+        is_bg=(dist<=64)|(mex>=130)
+
+    fg=~is_bg
+    w,h=rgba.size
+    unif_x=[round(i*w/cols) for i in range(cols+1)]
+    unif_y=[round(i*h/rows) for i in range(rows+1)]
+    xcuts=_find_gutter_cuts_1d(fg.mean(axis=0),cols)
+    ycuts=_find_gutter_cuts_1d(fg.mean(axis=1),rows)
+    if (xcuts!=unif_x or ycuts!=unif_y) and warning_sink is not None:
+        warning_sink.append(
+            f"Adjusted drifted grid cuts to clean background gutters (x={xcuts}, y={ycuts})."
+        )
+    return [image.crop((xcuts[c],ycuts[r],xcuts[c+1],ycuts[r+1]))
+            for r in range(rows) for c in range(cols)]
 
 
 def _is_row_grouped_loop(folder,info,source=None,root=None):
@@ -352,7 +595,7 @@ def _border_key_ratio(im):
     alpha=pixels[:,:,3]
     transparent=alpha<=8
     alpha_ring=ndimage.binary_dilation(
-        transparent,structure=np.ones((3,3),dtype=bool)
+        transparent,structure=_STRUCT_8
     )&(alpha>8)
     ring_count=int(alpha_ring.sum())
     if not ring_count:
@@ -365,21 +608,34 @@ def _border_key_ratio(im):
 
 
 def qa_fail(image,check_cell_edges=False,check_key_halo=True,require_transparency=False):
-    im=image.convert("RGBA"); total=max(1,im.width*im.height)
-    visible=sum(a>8 for a in im.getchannel("A").getdata())
+    pixels=np.asarray(image.convert("RGBA"),dtype=np.uint8)
+    alpha=pixels[:,:,3]
+    total=max(1,alpha.size)
+    visible=int((alpha>8).sum())
     if visible/total < .01: return "leere Zelle: weniger als 1 % sichtbare Pixel"
-    if require_transparency and im.getchannel("A").getextrema()[0]>=255:
+    if require_transparency and int(alpha.min())>=255:
         return "Hintergrund nicht freigestellt: Sprite-Modus erwartet transparente Pixel"
     if check_key_halo:
-        halo_ratio=_border_key_ratio(im)
+        halo_ratio=_border_key_ratio(image)
         if halo_ratio > .005:
             return f"Magenta-Halo im Alpha-Randring: {halo_ratio:.3%} (Grenzwert 0.5 %)"
     if check_cell_edges:
         return "Motiv möglicherweise an ursprünglicher Zellkante abgeschnitten (>20 %)"
-    w,h=im.size; bottom=list(im.crop((0,int(h*.82),w,h)).getdata())
-    shadows=sum(1 for r,g,b,a in bottom if 16<a<235 and max(r,g,b)<125 and max(r,g,b)-min(r,g,b)<28)
-    if bottom and shadows/len(bottom)>.015:
-        return "Verdacht auf eingebackenen grauen/schwarzen Außenschatten am unteren Rand"
+    h=pixels.shape[0]
+    bottom_start=int(h*.82)
+    bottom=pixels[bottom_start:,:,:]
+    if bottom.size:
+        b_alpha=bottom[:,:,3]
+        b_rgb=bottom[:,:,:3]
+        max_c=b_rgb.max(axis=2)
+        min_c=b_rgb.min(axis=2)
+        semi_dark=(b_alpha>16)&(b_alpha<225)&(max_c<125)&((max_c-min_c)<28)
+        # Exclude the immediate 2px antialiased border of solid dark outlines so crisp
+        # dark footwear/bases never masquerade as a baked outer drop shadow.
+        opaque_near=ndimage.binary_dilation(alpha>=235,structure=_STRUCT_8,iterations=2)[bottom_start:,:]
+        outer_shadows=semi_dark&~opaque_near
+        if float(outer_shadows.mean())>.015:
+            return "Verdacht auf eingebackenen grauen/schwarzen Außenschatten am unteren Rand"
     return None
 
 
@@ -387,7 +643,7 @@ def _encode(image,path,size_class):
     alpha=image.convert("RGBA") if image.mode in ("RGBA","LA") else None
     if alpha is not None: image=alpha
     else: image=image.convert("RGB")
-    image.save(path,format="WEBP",quality=90,method=6,lossless=(size_class=="xs"),exact=True)
+    image.save(path,format="WEBP",quality=90,method=WEBP_METHOD,lossless=(size_class=="xs"),exact=True)
 
 def _plan(source,info,root=None,warning_sink=None,keying_pipeline="legacy",key_diagnostics=None):
     name,mode,size=info["name"],info["mode"],info["size"]
@@ -412,20 +668,28 @@ def _plan(source,info,root=None,warning_sink=None,keying_pipeline="legacy",key_d
 
     if raw.getchannel("A").getextrema()[0]<255:
         warning_sink.append("Source already contains alpha; existing transparency is preserved while visible key pixels are processed.")
-    def key_image(frame):
+
+    def key_cell(frame):
+        local_warnings=[]
         if keying_pipeline=="two-pass":
             keyed,diagnostics=remove_key_two_pass(
                 frame,background=background,tolerance=tolerance,
                 keep_magenta_regions=keep_regions,profile=key_profile or "auto",
-                warning_sink=warning_sink
+                warning_sink=local_warnings
             )
-            if key_diagnostics is not None:
-                key_diagnostics.append(diagnostics)
-            return keyed
-        return remove_key(
+            return keyed,diagnostics,local_warnings
+        keyed=remove_key(
             frame,background=background,tolerance=tolerance,
-            keep_magenta_regions=keep_regions,warning_sink=warning_sink
+            keep_magenta_regions=keep_regions,warning_sink=local_warnings
         )
+        return keyed,None,local_warnings
+
+    def key_image(frame):
+        keyed,diagnostics,local_warnings=key_cell(frame)
+        warning_sink.extend(local_warnings)
+        if key_diagnostics is not None and diagnostics is not None:
+            key_diagnostics.append(diagnostics)
+        return keyed
 
     if mode=="full":
         original_ratio=raw.width/max(1,raw.height)
@@ -442,18 +706,27 @@ def _plan(source,info,root=None,warning_sink=None,keying_pipeline="legacy",key_d
         keyed=key_image(raw); trimmed,box=trim_alpha(keyed,2); l,t,r,b=box
         offset=(round((l+r)/2*1920/raw.width-960),round((t+b)/2*1080/raw.height-540))
         return [(trimmed,f"{name}_crop","center",offset,False)]
-    cells=slice_grid(raw,info["cols"],info["rows"]) if mode in ("grid","loop") else [raw]
-    keyed_cells=[key_image(cell) for cell in cells]
+    cells=slice_sheet(raw,info["cols"],info["rows"],background=background,warning_sink=warning_sink) if mode in ("grid","loop") else [raw]
+    if len(cells)>1 and _MAX_WORKERS>1:
+        with ThreadPoolExecutor(max_workers=min(_MAX_WORKERS,len(cells))) as pool:
+            cell_results=list(pool.map(key_cell,cells))
+    else:
+        cell_results=[key_cell(cell) for cell in cells]
+    keyed_cells=[]
+    for keyed,diagnostics,local_warnings in cell_results:
+        keyed_cells.append(keyed)
+        warning_sink.extend(local_warnings)
+        if key_diagnostics is not None and diagnostics is not None:
+            key_diagnostics.append(diagnostics)
     frames=[trim_alpha(cell,4)[0] for cell in keyed_cells]; target=SIZES.get(size)
     if mode=="trans":
         return [(contain(frames[0],target) if target else frames[0],f"{name}_trans","center",(0,0),False)]
+    edge_cuts=_cell_edge_cuts(keyed_cells,info["cols"],info["rows"],warning_sink)
     if mode=="grid":
-        edge_cuts=[_source_edge_cut(cell) for cell in keyed_cells]
         return [(contain(frame,target) if target else frame,f"{name}_{i:02d}_trans","center",(0,0),edge_cuts[i-1])
                 for i,frame in enumerate(frames,1)]
     if mode=="loop" and _is_row_grouped_loop(source.parent,info,source,root):
         plan=[]
-        edge_cuts=[_source_edge_cut(cell) for cell in keyed_cells]
         for group in range(info["rows"]):
             first=group*info["cols"]
             group_frames=frames[first:first+info["cols"]]
@@ -466,7 +739,6 @@ def _plan(source,info,root=None,warning_sink=None,keying_pipeline="legacy",key_d
                 stem=f"{name}_trans_g{group+1:02d}_f{frame_index:02d}"
                 plan.append((final,stem,"bottom_center",(0,0),edge_cuts[first+frame_index-1]))
         return plan
-    edge_cuts=[_source_edge_cut(cell) for cell in keyed_cells]
     maxw=max(f.width for f in frames); maxh=max(f.height for f in frames); result=[]
     for frame in frames:
         canvas=Image.new("RGBA",(maxw,maxh),(0,0,0,0))
@@ -546,13 +818,24 @@ def _save(image,source,stem,size,anchor,offset,frames,edges,check_key_halo=True,
     return out,record
 
 
+def _checkerboard(width: int, height: int, tile: int = 16, light: int = 225, dark: int = 192, mode: str = "RGB") -> Image.Image:
+    y = (np.arange(height, dtype=np.int32) // tile)[:, None]
+    x = (np.arange(width, dtype=np.int32) // tile)[None, :]
+    gray = np.where(((x + y) & 1) == 1, dark, light).astype(np.uint8)
+    if mode == "RGBA":
+        arr = np.empty((height, width, 4), dtype=np.uint8)
+        arr[:, :, :3] = gray[:, :, None]
+        arr[:, :, 3] = 255
+        return Image.fromarray(arr, mode="RGBA")
+    arr = np.repeat(gray[:, :, None], 3, axis=2)
+    return Image.fromarray(arr, mode="RGB")
+
+
 def _contact(folder,root,outputs,qa_dir):
     if not outputs:return
     tw,th,label,cols=200,150,24,4; rows=(len(outputs)+cols-1)//cols
-    board=Image.new("RGB",(tw*cols,(th+label)*rows),(225,225,225)); draw=ImageDraw.Draw(board)
-    for y in range(0,board.height,16):
-        for x in range(0,board.width,16):
-            if (x//16+y//16)%2: draw.rectangle((x,y,x+15,y+15),fill=(192,192,192))
+    board=_checkerboard(tw*cols,(th+label)*rows,tile=16,light=225,dark=192,mode="RGB")
+    draw=ImageDraw.Draw(board)
     for i,path in enumerate(outputs):
         im=Image.open(path).convert("RGBA"); im.thumbnail((tw-8,th-8),Image.Resampling.LANCZOS)
         x=i%cols*tw+(tw-im.width)//2; y=i//cols*(th+label)+(th-im.height)//2
@@ -735,21 +1018,18 @@ def _write_key_diagnostics(diagnostics,source,root,diagnostics_dir):
         source_image=item["source"].convert("RGB")
         pass_a=item["pass_a_mask"].convert("RGB")
         pass_b=item["pass_b_mask"].convert("RGB")
-        final=item["result"].convert("RGBA")
-        checker=Image.new("RGBA",final.size,(220,220,220,255))
-        checker_draw=ImageDraw.Draw(checker)
-        for y in range(0,final.height,12):
-            for x in range(0,final.width,12):
-                if (x//12+y//12)%2:
-                    checker_draw.rectangle((x,y,x+11,y+11),fill=(180,180,180,255))
+        final=item["result"].convert("RGBA").copy()
+        final.thumbnail((panel_width-8,panel_height-8),Image.Resampling.LANCZOS)
+        checker=_checkerboard(final.width,final.height,tile=8,light=220,dark=180,mode="RGBA")
         checker.alpha_composite(final)
         panels=(source_image,pass_a,pass_b,checker.convert("RGB"))
         y_offset=(index-1)*(panel_height+label_height)
         for panel_index,(label,panel) in enumerate(zip(panel_labels,panels)):
             x_offset=panel_index*panel_width
             draw.text((x_offset+5,y_offset+4),label,fill=(20,20,20))
-            panel=panel.copy()
-            panel.thumbnail((panel_width-8,panel_height-8),Image.Resampling.LANCZOS)
+            if panel_index<3:
+                panel=panel.copy()
+                panel.thumbnail((panel_width-8,panel_height-8),Image.Resampling.LANCZOS)
             px=x_offset+(panel_width-panel.width)//2
             py=y_offset+label_height+(panel_height-panel.height)//2
             board.paste(panel,(px,py))
@@ -827,16 +1107,28 @@ def process_file(source,root,qa_dir,approved_stale=False,keying_pipeline="legacy
         "Hintergrund nicht freigestellt: kein Magenta-Key erkannt und keine Quell-Transparenz vorhanden"
         if require_transparency and keying_was_skipped else None
     )
-    for image,stem,anchor,offset,edges in plan:
-        out,record=_save(
+    frame_count_value=frames_per_sequence if row_grouped else len(plan)
+    is_stale=approved_stale or keying_pipeline=="two-pass"
+
+    def save_entry(item):
+        image,stem,anchor,offset,edges=item
+        return _save(
             image,source,stem,info["size"],anchor,offset,
-            frames_per_sequence if row_grouped else len(plan),
-            edges,check_key_halo,(approved_stale or keying_pipeline=="two-pass"),require_transparency,forced_failure
+            frame_count_value,edges,check_key_halo,is_stale,require_transparency,forced_failure
         )
+
+    if len(plan)>1 and _MAX_WORKERS>1:
+        with ThreadPoolExecutor(max_workers=min(_MAX_WORKERS,len(plan))) as pool:
+            saved_items=list(pool.map(save_entry,plan))
+    else:
+        saved_items=[save_entry(item) for item in plan]
+
+    deduped_warnings=list(dict.fromkeys(keyer_warnings)) if keyer_warnings else None
+    for out,record in saved_items:
         if integration:
             _apply_scene_integration_to_record(record,integration)
-        if keyer_warnings:
-            record["processing_warnings"]=list(dict.fromkeys(keyer_warnings))
+        if deduped_warnings:
+            record["processing_warnings"]=list(deduped_warnings)
         outputs.append(out); records.append(record)
         if record.get("status")=="FAIL" or record.get("reason"):
             failures.append(f"{record.get('file',out.name)}: {record.get('reason') or 'QA failure'}")

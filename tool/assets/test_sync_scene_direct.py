@@ -232,6 +232,33 @@ class DirectSceneSyncTests(unittest.TestCase):
             self.assertEqual([call.args[1] for call in download.call_args_list], ["manifest-id", "summary-id"])
             self.assertTrue((root / "scenes" / scene / manifest_name).is_file())
 
+    def test_removes_stale_same_stem_sibling_with_different_extension(self):
+        scene = "S01_growshop"
+        manifest_name = f"{scene}_manifest.json"
+        summary_name = f"{scene}_summary.md"
+        target = f"game_assets/scenes/{scene}/l1_base/cleanplate__full__raw_NEW.png"
+        manifest = {"scene_id": scene, "assets": [{"id": "cleanplate", "source_filename": "001.jpg", "repo_path": target}]}
+        summary = f"# Scene\n\n| Target |\n|---|\n| {Path(target).name} |\n".encode()
+        files = [
+            ("manifest-id", PurePosixPath(scene) / manifest_name),
+            ("summary-id", PurePosixPath(scene) / summary_name),
+            ("image-id", PurePosixPath(scene) / "001.jpg"),
+        ]
+        payloads = {"manifest-id": json.dumps(manifest).encode(), "summary-id": summary, "image-id": b"new-jpg"}
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp) / "game_assets"
+            stale = root / "scenes" / scene / "l1_base" / "cleanplate__full__raw_NEW.png"
+            stale.parent.mkdir(parents=True)
+            stale.write_bytes(b"old-png")
+            with (
+                patch.object(sync_scene_direct, "_credentials", return_value=("token", None)),
+                patch.object(sync_scene_direct, "_iter_drive_files", return_value=iter(files)),
+                patch.object(sync_scene_direct, "_download", side_effect=lambda _s, file_id, _t, _k: payloads[file_id]),
+            ):
+                sync_scene_direct.sync_scene("folder", root, scene)
+            self.assertFalse(stale.exists())
+            self.assertEqual(stale.with_suffix(".jpg").read_bytes(), b"new-jpg")
+
 
 if __name__ == "__main__":
     unittest.main()

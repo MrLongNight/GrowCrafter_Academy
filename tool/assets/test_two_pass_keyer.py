@@ -134,6 +134,70 @@ class TwoPassKeyerTests(unittest.TestCase):
             self.assertEqual(metadata["pipeline"], "two_pass_v1")
             self.assertEqual(len(metadata["frames"]), 1)
 
+    def test_bare_opaque_and_black_directives_skip_keying(self):
+        source = Image.new("RGB", (24, 24), (40, 80, 120))
+        for directive in ("opaque", "black", "opaque_no_magenta", "black_#000000"):
+            result, diag = remove_key_two_pass(source, background=directive)
+            self.assertEqual(diag["profile"], "skipped", directive)
+            self.assertEqual(result.getpixel((0, 0))[3], 255)
+
+    def test_jpeg_dark_outline_has_zero_magenta_halo_and_preserves_solid_outline(self):
+        import io
+        from PIL import ImageDraw
+        from process_game_assets import _border_key_ratio
+
+        image = Image.new("RGB", (96, 96), (255, 0, 255))
+        draw = ImageDraw.Draw(image)
+        draw.ellipse((18, 18, 78, 78), fill=(45, 140, 55), outline=(35, 25, 20), width=5)
+        buf = io.BytesIO()
+        image.save(buf, format="JPEG", quality=70, subsampling=2)
+        buf.seek(0)
+        jpg = Image.open(buf)
+
+        result, diag = remove_key_two_pass(jpg, background="magenta_#FF00FF", tolerance=12)
+
+        self.assertEqual(result.getpixel((2, 2))[3], 0)
+        self.assertEqual(result.getpixel((48, 48))[3], 255)
+        self.assertLess(_border_key_ratio(result), 0.005)
+        self.assertGreater(diag["stage_a_pixels"], 0)
+
+    def test_translucent_white_steam_over_magenta_is_recovered_without_pink_cast(self):
+        pixels = np.full((60, 60, 3), (255, 0, 255), dtype=np.uint8)
+        # Solid coffee mug base at bottom
+        pixels[35:54, 15:45] = (140, 85, 50)
+        # Translucent 50% white steam wisp above mug blended onto #FF00FF -> (255, 128, 255)
+        pixels[12:35, 25:35] = (255, 128, 255)
+
+        result, _ = remove_key_two_pass(
+            Image.fromarray(pixels, "RGB"), background="magenta_#FF00FF", tolerance=12
+        )
+        steam_px = result.getpixel((30, 22))
+        self.assertGreater(steam_px[3], 80)
+        self.assertLess(steam_px[3], 180)
+        # Recovered steam RGB must be neutral white/light gray, NOT pink!
+        self.assertLess(min(steam_px[0], steam_px[2]) - steam_px[1], 15)
+
+    def test_high_contrast_object_with_translucent_glow_tail_is_not_low_contrast(self):
+        pixels = np.full((64, 64, 3), (255, 0, 255), dtype=np.uint8)
+        # High-contrast dark sensor housing
+        pixels[10:28, 12:52] = (45, 45, 50)
+        # Soft translucent red glow tail fading down toward magenta
+        for y in range(28, 56):
+            alpha = max(0.08, 0.55 * (1.0 - (y - 28) / 28.0))
+            red = np.array([255.0, 35.0, 25.0])
+            key = np.array([255.0, 0.0, 255.0])
+            pixels[y, 16:48] = np.rint(alpha * red + (1.0 - alpha) * key).astype(np.uint8)
+
+        result, diag = remove_key_two_pass(
+            Image.fromarray(pixels, "RGB"), background="magenta_#FF00FF", tolerance=12
+        )
+        self.assertNotEqual(diag["profile"], "low_contrast")
+        self.assertEqual(result.getpixel((32, 18))[3], 255)
+        glow_px = result.getpixel((32, 42))
+        self.assertGreater(glow_px[3], 20)
+        self.assertLess(glow_px[3], 200)
+        self.assertGreater(glow_px[0], glow_px[2] + 40)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -19,7 +19,7 @@ from process_game_assets import (
     parse_source_name,
 )
 
-PROCESSOR_VERSION = "2.6.0"
+PROCESSOR_VERSION = "2.7.0"
 LEDGER_RELATIVE = Path("_state") / "processed_sources.json"
 
 
@@ -66,7 +66,19 @@ def _record_layout(integration: dict[str, Any] | None) -> str:
     return "single_sequence"
 
 
-def _render_parameters(info: dict[str, Any], integration: dict[str, Any] | None) -> dict[str, Any]:
+def _is_skip_background(background: Any) -> bool:
+    if not isinstance(background, str):
+        return False
+    lowered = background.strip().casefold()
+    return lowered in {"black", "opaque"} or lowered.startswith(("black_", "opaque_"))
+
+
+def _render_parameters(
+    info: dict[str, Any],
+    integration: dict[str, Any] | None,
+    *,
+    keying_pipeline: str = "legacy",
+) -> dict[str, Any]:
     resolved = integration.get("integration_resolved", {}) if isinstance(integration, dict) else {}
     if not isinstance(resolved, dict):
         resolved = {}
@@ -79,22 +91,28 @@ def _render_parameters(info: dict[str, Any], integration: dict[str, Any] | None)
     keep_regions = (integration or {}).get("keep_magenta_regions")
     if keep_regions is None:
         keep_regions = resolved.get("keep_magenta_regions", [])
+    key_profile = (integration or {}).get("key_profile")
+    if key_profile is None:
+        key_profile = resolved.get("key_profile", "auto")
     return {
         "mode": info["mode"],
         "columns": info["cols"],
         "rows": info["rows"],
         "size_class": info["size"],
         "layout": _record_layout(integration),
+        "gutter_aware_slicing": True,
         "key": {
+            "pipeline": keying_pipeline,
+            "profile": key_profile or "auto",
             "background": background,
             "tolerance": tolerance,
             "keep_magenta_regions": keep_regions,
             "outer_tolerance": KEY_OUTER_TOLERANCE,
             "edge_bleed_radius": EDGE_BLEED_RADIUS,
-            "matte_algorithm": "local_foreground_projection_v1+rgb_edge_bleed",
+            "matte_algorithm": "chroma_excess_projection_v2+despill+rgb_edge_bleed",
         },
-        "require_transparency": info["mode"] != "full" and not (isinstance(background, str) and background.casefold().startswith(("black_", "opaque_"))),
-        "processor_contract": "image-render-v2.6",
+        "require_transparency": info["mode"] != "full" and not _is_skip_background(background),
+        "processor_contract": "image-render-v2.7",
     }
 
 
@@ -137,6 +155,7 @@ def build_plan(
     only: list[str] | None = None,
     force: bool = False,
     processor_version: str | None = None,
+    keying_pipeline: str = "legacy",
 ) -> dict[str, Any]:
     """Classify every selected *_NEW source as render, metadata_only or skip."""
     root = Path(root).resolve()
@@ -161,6 +180,7 @@ def build_plan(
     plan: dict[str, Any] = {
         "schema_version": 1,
         "processor_version": version,
+        "keying_pipeline": keying_pipeline,
         "root": root.name,
         "render": [],
         "metadata_only": [],
@@ -173,7 +193,7 @@ def build_plan(
             info = parse_source_name(source)
             source_hash = _sha(source)
             integration = _scene_integration_metadata(source, root)
-            render_params = _render_parameters(info, integration)
+            render_params = _render_parameters(info, integration, keying_pipeline=keying_pipeline)
             integration_params = _integration_parameters(integration)
             render_hash = _hash(render_params)
             integration_hash = _hash(integration_params)
@@ -287,9 +307,10 @@ def main() -> int:
     parser.add_argument("--only", action="append", default=[])
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--processor-version", default=None)
+    parser.add_argument("--keying-pipeline", choices=("legacy", "two-pass"), default="legacy")
     parser.add_argument("--output", default="build/plan.json")
     args = parser.parse_args()
-    plan = build_plan(args.root, args.only, args.force, args.processor_version)
+    plan = build_plan(args.root, args.only, args.force, args.processor_version, args.keying_pipeline)
     path = write_plan(plan, args.output)
     for error in plan["errors"]:
         print(f"::error::{error['source']}: {error['error']}")

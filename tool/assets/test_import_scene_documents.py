@@ -489,6 +489,34 @@ class SceneDocumentImportTests(unittest.TestCase):
             self.assertEqual(records["vehicle_car_mint"]["layout"], "single_sequence")
             self.assertEqual(len(result["warnings"]), 1)
 
+    def test_reimporting_updated_unnamed_scene_manifest_versions_archive_without_collision(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            source = base / "transfer"
+            source.mkdir()
+            root = base / "game_assets"
+            manifest_v1 = {
+                "scene_id": "S01_growshop",
+                "assets": [{
+                    "id": "cleanplate",
+                    "repo_path": "game_assets/scenes/S01_growshop/l1_base/cleanplate__full__raw_NEW.jpg",
+                    "mode": "full", "columns": 1, "rows": 1, "frame_count": 1,
+                    "background": "opaque",
+                }],
+            }
+            (source / "S01_growshop_manifest.json").write_text(json.dumps(manifest_v1), encoding="utf-8")
+            (source / "S01_growshop_summary.md").write_text("# v1", encoding="utf-8")
+            import_scene_documents(source, root, scene_id="S01_growshop")
+
+            (source / "S01_growshop_summary.md").write_text("# v2 updated", encoding="utf-8")
+            result = import_scene_documents(source, root, scene_id="S01_growshop")
+
+            batches_dir = root / "scenes" / "S01_growshop" / "_batches"
+            archived = sorted(p.name for p in batches_dir.iterdir() if p.is_dir())
+            self.assertEqual(len(archived), 2)
+            self.assertIn("S01_growshop", archived)
+            self.assertTrue(result["scenes"][0]["batch"].startswith("S01_growshop_"))
+
 
 if __name__ == "__main__":
     unittest.main()

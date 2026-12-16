@@ -126,21 +126,21 @@ Der Import kompiliert pro Asset einen normalisierten Schema-v2-Record in `ASSET_
 
 ## 8. Automatisches Pre-QA-Gate & Freigabe
 
-Die manuell gestarteten Workflows (`.github/workflows/assets-process-one-scene.yml` und `.github/workflows/assets-process-batch.yml`) verarbeiten `*_NEW.{png,jpg,jpeg,webp}`-Eingänge und erzeugen WebP-Ausgaben mit Qualität 90 / Methode 6. Die One-Scene-Action veröffentlicht Quellen und Ergebnisse nur bei erfolgreicher Verarbeitung und bestandenem QA-Gate auf `main`; `_OK`-Freigabe und Runtime-Promotion bleiben separate manuelle Schritte. Sie prüft jedes erzeugte Bild vollautomatisch:
+Die manuell gestarteten Workflows (`.github/workflows/assets-process-one-scene.yml` und `.github/workflows/assets-process-batch.yml`) verarbeiten `*_NEW.{png,jpg,jpeg,webp}`-Eingänge mit inhaltsbewusster Raster-Gutter-Erkennung (bei verschobenen KI-Sheet-Kanten) und erzeugen WebP-Ausgaben mit Qualität 90 / Methode 5 (`lossless` für `xs`). Die One-Scene-Action veröffentlicht Quellen, verarbeitete Assets und den Inkremental-Ledger (`game_assets/_state/processed_sources.json`) nur bei erfolgreicher Verarbeitung und bestandenem QA-Gate auf `main`; `_OK`-Freigabe und Runtime-Promotion bleiben separate manuelle Schritte. Sie prüft jedes erzeugte Bild vollautomatisch:
 - **Leere Zelle:** < 1 % nicht-transparente Pixel → `_FAIL`
-- **Fehlende Freistellung:** Sprite-Modi (`fulltrans`, `crop`, `trans`, `grid`, `loop`) ohne transparente Pixel → `_FAIL`, außer das Manifest deklariert ausdrücklich `black_*` oder `opaque_*`.
+- **Fehlende Freistellung:** Sprite-Modi (`fulltrans`, `crop`, `trans`, `grid`, `loop`) ohne transparente Pixel → `_FAIL`, außer das Manifest deklariert ausdrücklich `black`, `black_*`, `opaque` oder `opaque_*`.
 - **Key-Reste / Magenta-Halo:** > 0,5 % Randpixel nahe gemessener Key-Farbe → `_FAIL`
 - **Abgeschnittenes Motiv:** > 20 % opake Pixel direkt an einer ursprünglichen Zell-Schnittkante → `_FAIL`
-- **Außenschatten-Verdacht:** Weiche halbtransparente Grauschleier unterhalb der Objektkontur → `_FAIL`
+- **Außenschatten-Verdacht:** Weiche halbtransparente Grauschleier unterhalb/außerhalb der 2-px-Antialiasing-Kontur → `_FAIL`
 
-Alle Prüfergebnisse landen in `QA_REPORT.md` im jeweiligen Ordner + als Checkerboard-Kontaktbogen im Action-Artefakt `growcrafter-asset-qa`. Erst deine manuelle Umbenennung von `_QA` → `_OK` schaltet ein Asset für den Runtime-Export (`assets/`) frei.
+Alle Prüfergebnisse landen in `QA_REPORT.md` im jeweiligen Ordner + als Checkerboard-Kontaktbogen (und bei `two-pass` zusätzlich mit Alpha-Diagnose-Bögen) im Action-Artefakt. Erst deine manuelle Umbenennung von `_QA` → `_OK` schaltet ein Asset für den Runtime-Export (`assets/`) frei.
 
 
 ---
 
-## 9. Neuer Zwei-Pass-Chroma-Workflow
+## 9. Zwei-Pass-Chroma-Keying (`two_pass_v1`)
 
-Der neue, eigenständige manuelle Workflow `.github/workflows/assets-process-chroma.yml` verarbeitet eine ausgewählte Szene mit dem neuen `two_pass_v1`-Keyer. Der bisherige One-Scene-Workflow bleibt davon getrennt und verwendet weiterhin den bisherigen Keyer.
+Der optimierte `two_pass_v1`-Keyer mit Chroma-Excess-Matting, Transparenz-Wisp-Wiederherstellung (Dampf/Glows) und Kanten-Despill steht sowohl als Standard im Einzelszenen-Workflow (`.github/workflows/assets-process-one-scene.yml`, umschaltbar per `keying_pipeline`) als auch im eigenständigen Workflow `.github/workflows/assets-process-chroma.yml` zur Verfügung.
 
 ### Ablauf
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -47,6 +48,21 @@ def _source_name(asset: dict[str, Any]) -> str | None:
     return None
 
 
+def _remove_stale_extension_siblings(destination: Path) -> None:
+    """Remove obsolete same-stem *_NEW siblings with another image extension to prevent ambiguity."""
+    if not destination.parent.is_dir() or destination.suffix.lower() not in IMAGE_EXTENSIONS:
+        return
+    stem_cf = destination.stem.casefold()
+    for sibling in destination.parent.iterdir():
+        if (
+            sibling.is_file()
+            and sibling != destination
+            and sibling.stem.casefold() == stem_cf
+            and sibling.suffix.lower() in IMAGE_EXTENSIONS
+        ):
+            sibling.unlink()
+
+
 def sync_scene(folder_id: str, root: Path, scene_id: str, *, download_images: bool = True) -> dict[str, Any]:
     import requests
 
@@ -72,12 +88,17 @@ def sync_scene(folder_id: str, root: Path, scene_id: str, *, download_images: bo
     else:
         remote = list(_iter_drive_files(session, folder_id, token, api_key, scene_id))
 
-    def download_to_path(file_id: str, destination: Path) -> bytes:
+    def download_to_path(file_id: str, destination: Path, *, http_session: Any = None) -> tuple[bytes, bool]:
         destination.parent.mkdir(parents=True, exist_ok=True)
         if not file_id.startswith("gdown:"):
-            payload = _download(session, file_id, token, api_key)
-            destination.write_bytes(payload)
-            return payload
+            payload = _download(http_session or session, file_id, token, api_key)
+            _remove_stale_extension_siblings(destination)
+            if destination.is_file() and destination.read_bytes() == payload:
+                return payload, False
+            temporary = destination.with_name(destination.name + ".drive-download")
+            temporary.write_bytes(payload)
+            temporary.replace(destination)
+            return payload, True
         import gdown
         temporary = destination.with_name(destination.name + ".gdown-download")
         result = gdown.download(
@@ -87,8 +108,13 @@ def sync_scene(folder_id: str, root: Path, scene_id: str, *, download_images: bo
         if not result or not temporary.is_file() or temporary.stat().st_size == 0:
             temporary.unlink(missing_ok=True)
             raise RuntimeError(f"gdown failed to download {file_id} to {destination}")
+        payload = temporary.read_bytes()
+        _remove_stale_extension_siblings(destination)
+        if destination.is_file() and destination.read_bytes() == payload:
+            temporary.unlink(missing_ok=True)
+            return payload, False
         temporary.replace(destination)
-        return destination.read_bytes()
+        return payload, True
 
     by_name: dict[str, list[tuple[str, PurePosixPath]]] = {}
     for file_id, relative in remote:
@@ -107,8 +133,8 @@ def sync_scene(folder_id: str, root: Path, scene_id: str, *, download_images: bo
     # Documents are fetched first and placed at their permanent scene location.
     manifest_path = scene_dir / manifest_name
     summary_path = scene_dir / summary_name
-    manifest_bytes = download_to_path(manifests[0][0], manifest_path)
-    summary_bytes = download_to_path(summaries[0][0], summary_path)
+    manifest_bytes, _ = download_to_path(manifests[0][0], manifest_path)
+    summary_bytes, _ = download_to_path(summaries[0][0], summary_path)
 
     try:
         manifest = json.loads(manifest_bytes.decode("utf-8"))
@@ -264,16 +290,35 @@ def sync_scene(folder_id: str, root: Path, scene_id: str, *, download_images: bo
         raise ValueError(f"Unmapped Drive image(s) for {scene_id}: {unused}; no images downloaded")
 
     downloaded = 0
-    if download_images:
-        for file_id, relative, destination in assignments:
-            if destination.exists() and not use_gdown:
-                content = _download(session, file_id, token, api_key)
-                if destination.read_bytes() == content:
-                    continue
-                destination.write_bytes(content)
-            else:
-                download_to_path(file_id, destination)
-            downloaded += 1
+    if download_images and assignments:
+        workers = min(3 if use_gdown else 4, len(assignments))
+
+        def _fetch_one(entry: tuple[str, PurePosixPath, Path]) -> tuple[tuple[str, PurePosixPath, Path], bool, Exception | None]:
+            file_id, _rel, destination = entry
+            try:
+                local_session = requests.Session() if workers > 1 and not use_gdown else session
+                try:
+                    _, changed = download_to_path(file_id, destination, http_session=local_session)
+                finally:
+                    if local_session is not session:
+                        local_session.close()
+                return entry, changed, None
+            except Exception as exc:
+                return entry, False, exc
+
+        if workers > 1:
+            with ThreadPoolExecutor(max_workers=workers) as pool:
+                results = list(pool.map(_fetch_one, assignments))
+        else:
+            results = [_fetch_one(entry) for entry in assignments]
+
+        for entry, changed, error in results:
+            if error is not None:
+                # Retry sequentially once to handle transient Drive/gdown rate-limits.
+                file_id, _rel, destination = entry
+                _, changed = download_to_path(file_id, destination)
+            if changed:
+                downloaded += 1
 
     report = {
         "scene_id": scene_id,

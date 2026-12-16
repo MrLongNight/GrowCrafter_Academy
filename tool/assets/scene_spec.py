@@ -429,9 +429,9 @@ def compile_scene_spec(
                 f"{asset_id}: invalid blend_mode {effective_blend!r}; expected normal, screen or plus."
             )
         if effective_blend in {"screen", "plus"}:
+            bg_lower = effective_background.strip().casefold() if isinstance(effective_background, str) else ""
             if mode != "full" or not (
-                isinstance(effective_background, str)
-                and effective_background.startswith(("black_", "opaque_"))
+                bg_lower in {"black", "opaque"} or bg_lower.startswith(("black_", "opaque_"))
             ):
                 errors.append(
                     f"{asset_id}: screen/plus blend requires mode full and an explicit black_*/opaque_* background."

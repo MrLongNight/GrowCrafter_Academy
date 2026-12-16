@@ -29,6 +29,14 @@ on:
         required: false
         default: false
         type: boolean
+      keying_pipeline:
+        description: "Background removal pipeline (two-pass with alpha diagnostics or legacy)"
+        required: false
+        default: two-pass
+        type: choice
+        options:
+          - two-pass
+          - legacy
 
 permissions:
   contents: write
@@ -44,6 +52,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
       - name: Set up Python
         uses: actions/setup-python@v6
         with:
@@ -67,7 +78,7 @@ jobs:
         run: python tool/assets/scene_registry.py "$SCENE_ID"
       - name: Run scene action unit tests
         working-directory: tool/assets
-        run: python -m unittest -v test_scene_action
+        run: python -m unittest -v test_scene_action test_sync_scene_direct test_two_pass_keyer test_plan_game_assets test_process_game_assets
       - name: Validate inventory and sync scene documents/images directly into game_assets
         env:
           GOOGLE_DRIVE_API_KEY: ${{ secrets.GOOGLE_DRIVE_API_KEY }}
@@ -109,6 +120,7 @@ jobs:
         env:
           FORCE_REPROCESS: ${{ inputs.force_reprocess }}
           DRY_RUN: ${{ inputs.dry_run }}
+          KEYING_PIPELINE: ${{ inputs.keying_pipeline }}
         run: |
           set -euo pipefail
           mapfile -t SELECTORS < <(python -c 'import json; print("\n".join(json.load(open("build/scene_selection.json"))["selectors"]))')
@@ -119,12 +131,14 @@ jobs:
           if [[ "$DRY_RUN" == "true" ]]; then
             python - <<'PY'
           import json
+          import os
           from pathlib import Path
           selection=json.loads(Path("build/scene_selection.json").read_text())
           unavailable=[item["declared"] for item in selection["sources"] if not item["available_locally"]]
           plan={
               "schema_version": 1,
               "processor_version": "not-evaluated-no-image-download",
+              "keying_pipeline": os.environ.get("KEYING_PIPELINE", "two-pass"),
               "root": "game_assets",
               "render": [{"source": selector, "reason": "dry_run_source_not_downloaded", "outputs": []}
                          for selector in selection["selectors"]],
@@ -141,7 +155,7 @@ jobs:
           print("Image hashes and render decisions are deferred until a real image download.")
           PY
           else
-            args=(--root game_assets --output build/plan.json)
+            args=(--root game_assets --output build/plan.json --keying-pipeline "$KEYING_PIPELINE")
             for selector in "${SELECTORS[@]}"; do args+=(--only "$selector"); done
             if [[ "$FORCE_REPROCESS" == "true" ]]; then args+=(--force); fi
             python tool/assets/plan_game_assets.py "${args[@]}"
@@ -173,15 +187,18 @@ jobs:
       - name: Process only planned scene images
         if: ${{ inputs.dry_run == false }}
         env:
-          FORCE_REPROCESS: ${{ inputs.force_reprocess }}
+          KEYING_PIPELINE: ${{ inputs.keying_pipeline }}
         run: |
           set -euo pipefail
-          args=(--root game_assets --qa-dir build/asset-qa --result-file build/asset-qa/process_result.json)
-          if [[ "$FORCE_REPROCESS" == "true" ]]; then
-            while IFS= read -r selector; do args+=(--only "$selector"); done < <(python -c 'import json; print("\n".join(json.load(open("build/scene_selection.json"))["selectors"]))')
-            args+=(--force)
-          else
-            args+=(--plan build/plan.json)
+          args=(
+            --root game_assets
+            --qa-dir build/asset-qa
+            --result-file build/asset-qa/process_result.json
+            --plan build/plan.json
+            --keying-pipeline "$KEYING_PIPELINE"
+          )
+          if [[ "$KEYING_PIPELINE" == "two-pass" ]]; then
+            args+=(--diagnostics-dir build/asset-qa/key-diagnostics)
           fi
           set +e
           python tool/assets/process_game_assets.py "${args[@]}"
@@ -212,10 +229,10 @@ jobs:
                   if not source.startswith(f"scenes/{scene}/"):
                       errors.append(f"Out-of-scene plan entry: {source}")
           if errors:
-              Path("build/scene_qa_validation.txt").write_text("\\n".join(errors)+"\\n")
-              print("\\n".join(errors))
+              Path("build/scene_qa_validation.txt").write_text("\n".join(errors)+"\n", encoding="utf-8")
+              print("\n".join(errors))
               raise SystemExit(1)
-          Path("build/scene_qa_validation.txt").write_text("OK\\n")
+          Path("build/scene_qa_validation.txt").write_text("OK\n", encoding="utf-8")
           print(f"QA processing completed for scene {scene}; no promotion/approval was performed.")
           PY
           validation_status=$?
@@ -232,6 +249,8 @@ jobs:
             build/plan.json
             build/import_report.json
             build/scene_direct_sync_report.json
+            build/scene_process_exit_code
+            build/scene_qa_validation.txt
             game_assets/scenes/${{ inputs.scene_id }}/${{ inputs.scene_id }}_manifest.json
             game_assets/scenes/${{ inputs.scene_id }}/${{ inputs.scene_id }}_summary.md
             build/asset-qa/
@@ -253,6 +272,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A "game_assets/scenes/$SCENE_ID/"
+          if [[ -f game_assets/_state/processed_sources.json ]]; then
+            git add "game_assets/_state/processed_sources.json"
+          fi
           if git diff --cached --quiet; then
             echo "No scene source or generated output changes to commit."
             exit 0
@@ -283,4 +305,3 @@ jobs:
             exit 1
           fi
           echo "One Scene pipeline completed. Outputs are committed; QA approval/promotion remains a separate manual decision."
-

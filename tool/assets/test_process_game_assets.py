@@ -945,6 +945,93 @@ class GameAssetPipelineTests(unittest.TestCase):
         self.assertGreater(_border_key_ratio(image), 0.005)
         self.assertIn("Magenta-Halo", qa_fail(image))
 
+    def test_bare_opaque_background_directive_processes_full_scene_asset(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp) / "game_assets"
+            folder = root / "scenes" / "S01_growshop" / "l1_base"
+            folder.mkdir(parents=True)
+            source = folder / "cleanplate__full__raw_NEW.jpg"
+            Image.new("RGB", (320, 180), (90, 110, 80)).save(source, format="JPEG", quality=90)
+            (root / "scenes" / "S01_growshop" / "ASSET_IMPORT_INDEX.json").write_text(json.dumps({
+                "schema_version": 2,
+                "scene": "S01_growshop",
+                "assets": [{
+                    "id": "cleanplate",
+                    "target_path": "game_assets/scenes/S01_growshop/l1_base/cleanplate__full__raw_NEW.jpg",
+                    "layer": "l1_base",
+                    "background": "opaque",
+                    "integration_resolved": {"background": "opaque", "layer": "l1_base"},
+                }],
+            }), encoding="utf-8")
+
+            outputs, records, failures = process_file(source, root, root.parent / "qa")
+
+            self.assertEqual(len(outputs), 1)
+            self.assertFalse(failures)
+            self.assertEqual(records[0]["status"], "QA")
+
+    def test_slice_sheet_snaps_drifted_row_cuts_to_clean_magenta_gutters(self):
+        from process_game_assets import slice_sheet
+
+        sheet = Image.new("RGB", (200, 180), (255, 0, 255))
+        draw = ImageDraw.Draw(sheet)
+        # Tall row 1 (y=10..95) crosses the uniform midpoint y=90; row 2 sits at y=120..165
+        draw.rectangle((20, 10, 80, 95), fill=(40, 130, 60))
+        draw.rectangle((120, 10, 180, 95), fill=(40, 130, 60))
+        draw.rectangle((20, 120, 80, 165), fill=(60, 80, 150))
+        draw.rectangle((120, 120, 180, 165), fill=(60, 80, 150))
+
+        warnings = []
+        cells = slice_sheet(sheet, 2, 2, background="magenta_#FF00FF", warning_sink=warnings)
+
+        self.assertEqual(len(cells), 4)
+        self.assertTrue(any("gutters" in w for w in warnings))
+        # Row 1 cells must contain the full green block without clipping y=95
+        self.assertGreater(cells[0].height, 95)
+        self.assertEqual(cells[0].getpixel((50, 94)), (40, 130, 60))
+        self.assertEqual(cells[0].getpixel((50, cells[0].height - 1)), (255, 0, 255))
+
+    def test_shadow_qa_rejects_baked_drop_shadow_but_allows_dark_antialiased_outline(self):
+        # 1) Crisp dark sprite with 1px antialiased outline along bottom edge -> must PASS
+        clean = Image.new("RGBA", (120, 90), (0, 0, 0, 0))
+        draw = ImageDraw.Draw(clean)
+        draw.rectangle((10, 20, 110, 84), fill=(35, 35, 38, 255))
+        draw.line((10, 85, 110, 85), fill=(35, 35, 38, 120), width=1)
+        self.assertIsNone(qa_fail(clean, require_transparency=True))
+
+        # 2) Sprite with a baked wide semi-transparent gray floor shadow extending below -> must FAIL
+        shadowed = Image.new("RGBA", (120, 90), (0, 0, 0, 0))
+        sdraw = ImageDraw.Draw(shadowed)
+        sdraw.rectangle((30, 15, 90, 72), fill=(50, 140, 60, 255))
+        sdraw.ellipse((15, 75, 105, 89), fill=(40, 40, 42, 110))
+        self.assertIn("Außenschatten", qa_fail(shadowed, require_transparency=True))
+
+    def test_cell_edge_qa_flags_interior_slice_cuts_but_warns_on_outer_sheet_border(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            # 1) Flush against outer left border x=0, clean magenta gutter between col 0 and col 1 -> PASS + warning
+            flush_source = folder / "shelf_customer__loop2x1__xs_NEW.png"
+            flush_sheet = Image.new("RGB", (120, 60), (255, 0, 255))
+            fdraw = ImageDraw.Draw(flush_sheet)
+            fdraw.rectangle((0, 6, 40, 54), fill=(90, 120, 70))
+            fdraw.rectangle((70, 6, 110, 54), fill=(90, 120, 70))
+            flush_sheet.save(flush_source)
+
+            outputs, records, failures = process_file(flush_source, folder, folder / "qa")
+            self.assertEqual(len(outputs), 2)
+            self.assertFalse(failures)
+            self.assertTrue(any("outer sheet edge" in w for w in records[0].get("processing_warnings", [])))
+
+            # 2) Motif spanning across the interior cut (no magenta gutter) -> FAIL
+            clipped_source = folder / "clipped__loop2x1__xs_NEW.png"
+            clipped_sheet = Image.new("RGB", (120, 60), (255, 0, 255))
+            ImageDraw.Draw(clipped_sheet).rectangle((20, 6, 100, 54), fill=(90, 120, 70))
+            clipped_sheet.save(clipped_source)
+
+            _, clipped_records, clipped_failures = process_file(clipped_source, folder, folder / "qa")
+            self.assertTrue(clipped_failures)
+            self.assertIn("Zellkante", clipped_records[0]["reason"])
+
 
 if __name__ == "__main__":
     unittest.main()

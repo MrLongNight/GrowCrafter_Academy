@@ -136,15 +136,29 @@ class AssetPlanTests(unittest.TestCase):
             "key_tolerance": 12,
         })
 
-        self.assertEqual(PROCESSOR_VERSION, "2.6.0")
+        self.assertEqual(PROCESSOR_VERSION, "2.7.0")
         self.assertEqual(params["key"]["outer_tolerance"], 64.0)
         self.assertEqual(params["key"]["edge_bleed_radius"], 2.0)
         self.assertEqual(
             params["key"]["matte_algorithm"],
-            "local_foreground_projection_v1+rgb_edge_bleed",
+            "chroma_excess_projection_v2+despill+rgb_edge_bleed",
         )
+        self.assertEqual(params["gutter_aware_slicing"], True)
         self.assertEqual(params["require_transparency"], True)
-        self.assertEqual(params["processor_contract"], "image-render-v2.6")
+        self.assertEqual(params["processor_contract"], "image-render-v2.7")
+
+    def test_bare_opaque_and_black_backgrounds_disable_transparency_requirement(self):
+        info = parse_source_name(self.source)
+        for background in ("opaque", "black", "opaque_no_magenta", "black_#000000"):
+            params = _render_parameters(info, {"background": background})
+            self.assertFalse(params["require_transparency"], background)
+
+    def test_switching_keying_pipeline_triggers_incremental_rerender(self):
+        self._first_plan_and_write_ledger()
+        plan = build_plan(self.root, keying_pipeline="two-pass")
+        self.assertEqual(len(plan["render"]), 1)
+        self.assertEqual(plan["render"][0]["reason"], "render_parameters_changed")
+        self.assertEqual(plan["keying_pipeline"], "two-pass")
 
     def test_render_parameters_use_resolved_background_when_manifest_value_is_null(self):
         info = parse_source_name(self.source)
