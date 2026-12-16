@@ -452,6 +452,7 @@ class GameAssetPipelineTests(unittest.TestCase):
         self.assertIn('imports = read_json("build/import_report.json")', summary_step)
         self.assertNotIn('imports = read_json("build/import_report.json")', publish_step)
         self.assertIn("Vollständige Drive-Download-Dateiliste", summary_step)
+        self.assertIn("repo_target_path", summary_step)
 
     def test_keyer_recovers_magenta_background_when_a_corner_is_covered(self):
         image = Image.new("RGB", (80, 60), (255, 0, 255))
