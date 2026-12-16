@@ -848,6 +848,380 @@
         "scenes/S01_growshop/l4_fx_light/window_sunbeams_c_full"
       ],
       "processed_at": "2026-12-16T00:33:13+00:00"
+    },
+    "scenes/S02_seedshop/l0_behind/commercial_counter_closeup__full__raw_NEW.jpg": {
+      "sha256": "d603aa2acada888ec9e2e16c966cd55a0f76f82adb5d0738471e5861b5a8c866",
+      "processor_version": "2.7.0",
+      "params_hash": "e85d7eb501e502cf51b9cf8e363faddde301909ca6663612ca87a0415eda81e6",
+      "render_params_hash": "eac8190722385869de7cc57fd37906989a245651233360420f468f90e2f5422a",
+      "integration_hash": "1aa982e8bee71db6b82900c33538240fe9d125d94f12bc9082864adf15263231",
+      "outputs": [
+        "scenes/S02_seedshop/l0_behind/commercial_counter_closeup_full"
+      ],
+      "processed_at": "2026-12-16T15:03:56+00:00"
+    },
+    "scenes/S02_seedshop/l0_behind/commercial_showroom_airlock__full__raw_NEW.jpg": {
+      "sha256": "423648493f2cb28ef30a899fc4f453a065a53fac8c174cfdecdd6e50fdcb0051",
+      "processor_version": "2.7.0",
+      "params_hash": "8a9b3ba22130bd37ed3a7e0957711f66c21ecf358363039def603a36d1d51bb0",
+      "render_params_hash": "eac8190722385869de7cc57fd37906989a245651233360420f468f90e2f5422a",
+      "integration_hash": "0d4dc16052ad4cda0c50fd2800e013c85b86e8163fd3c9ad558cc0d0d6e1df35",
+      "outputs": [
+        "scenes/S02_seedshop/l0_behind/commercial_showroom_airlock_full"
+      ],
+      "processed_at": "2026-12-16T15:03:56+00:00"
+    },
+    "scenes/S02_seedshop/l1_base/cleanplate__full__raw_NEW.jpg": {
+      "sha256": "284027fc86f6f0c477a9a75d7b344bab94142b5cabd13043775f624c1c417fb3",
+      "processor_version": "2.7.0",
+      "params_hash": "788d55bf03ddc827a6f58c0fb7fd240876f52a7aac6e3eb00a9471aba26e08a7",
+      "render_params_hash": "eac8190722385869de7cc57fd37906989a245651233360420f468f90e2f5422a",
+      "integration_hash": "8a464bc504fe3188bbec31315b20a8b05c01c9ea0de94864f2866e6fff6b1699",
+      "outputs": [
+        "scenes/S02_seedshop/l1_base/cleanplate_full"
+      ],
+      "processed_at": "2026-12-16T15:03:56+00:00"
+    },
+    "scenes/S02_seedshop/l2_dynamic/airlock_door_states__grid4x1__xl_NEW.jpg": {
+      "sha256": "456cdbabc82b5617c611544d3174976732c3ba856fc336225b7ee50a760c0f9b",
+      "processor_version": "2.7.0",
+      "params_hash": "17c5a713fe66ec7fe3089a047b951655d74bafc2c00b83ed91f30a88fc320295",
+      "render_params_hash": "4f65101bbc2553ff8ca1b54e16739bccf57a88cf95c65906f31d31620c2ad91f",
+      "integration_hash": "8e64d693a8cc1888a25707b97e77fc983cfa63b1de9d8d1239aa54b5762f7bde",
+      "outputs": [
+        "scenes/S02_seedshop/l2_dynamic/airlock_door_states_01_trans",
+        "scenes/S02_seedshop/l2_dynamic/airlock_door_states_02_trans",
+        "scenes/S02_seedshop/l2_dynamic/airlock_door_states_03_trans",
+        "scenes/S02_seedshop/l2_dynamic/airlock_door_states_04_trans"
+      ],
+      "processed_at": "2026-12-16T15:03:56+00:00"
+    },
+    "scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence__loop4x2__s_NEW.jpg": {
+      "sha256": "6534d1f1532f70988d47cdb7dd8b3dbe4df1cae635ea3f27ac9cb88b19591847",
+      "processor_version": "2.7.0",
+      "params_hash": "f7e0f64752bc007c7e81ea4af84835d02329e1d6eb36208ecee1bdc318e1131e",
+      "render_params_hash": "d32a4974a86e7e68015ed47b903be6076e4e0476866f78e0ab2d0fb62a331b6a",
+      "integration_hash": "96898637592c34f70e56b8e07c322e84759a346d8dafa53462ecc9356e4d18e2",
+      "outputs": [
+        "scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence_trans_g01_f01",
+        "scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence_trans_g01_f02",
+        "scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence_trans_g01_f03",
+        "scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence_trans_g01_f04",
+        "scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence_trans_g02_f01",
+        "scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence_trans_g02_f02",
+        "scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence_trans_g02_f03",
+        "scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence_trans_g02_f04"
+      ],
+      "processed_at": "2026-12-16T15:03:56+00:00"
+    },
+    "scenes/S02_seedshop/l2_dynamic/cellar_micro_loops__loop4x3__s_NEW.jpg": {
+      "sha256": "11828760ba04773554d89a0972c20e4e8e9498227658c965150dc8af5c2fe6fb",
+      "processor_version": "2.7.0",
+      "params_hash": "15990353b427907657cdfa504e55571e97aff9008d987057e686b9bde805039d",
+      "render_params_hash": "5f3564bf4b47725feea97ef5cd46f84fb50ecae25467548e69e484da9cb45d19",
+      "integration_hash": "7ef4af17a11ac0ef5002b67ddcc1faf7683a8edaa1ef117bb2b59bef8f20b055",
+      "outputs": [
+        "scenes/S02_seedshop/l2_dynamic/cellar_micro_loops_trans_g01_f01",
+        "scenes/S02_seedshop/l2_dynamic/cellar_micro_loops_trans_g01_f02",
+        "scenes/S02_seedshop/l2_dynamic/cellar_micro_loops_trans_g01_f03",
+        "scenes/S02_seedshop/l2_dynamic/cellar_micro_loops_trans_g01_f04",
+        "scenes/S02_seedshop/l2_dynamic/cellar_micro_loops_trans_g02_f01",
+        "scenes/S02_seedshop/l2_dynamic/cellar_micro_loops_trans_g02_f02",
+        "scenes/S02_seedshop/l2_dynamic/cellar_micro_loops_trans_g02_f03",
+        "scenes/S02_seedshop/l2_dynamic/cellar_micro_loops_trans_g02_f04",
+        "scenes/S02_seedshop/l2_dynamic/cellar_micro_loops_trans_g03_f01",
+        "scenes/S02_seedshop/l2_dynamic/cellar_micro_loops_trans_g03_f02",
+        "scenes/S02_seedshop/l2_dynamic/cellar_micro_loops_trans_g03_f03",
+        "scenes/S02_seedshop/l2_dynamic/cellar_micro_loops_trans_g03_f04"
+      ],
+      "processed_at": "2026-12-16T15:03:56+00:00"
+    },
+    "scenes/S02_seedshop/l2_dynamic/clip_fan_loop__loop3x2__s_NEW.jpg": {
+      "sha256": "3d8bdec5ca65df5268eb820f9022323cd24e9053cbce55140eab9a54f289a28b",
+      "processor_version": "2.7.0",
+      "params_hash": "6cc6f06bb09194ef022b3fe37a14e23ffd7e64915f95cc039dcc4d15b107433b",
+      "render_params_hash": "d11edd38f1fb6ec78ecdefa7b6136f9e9e6df1417806097e5b91fde1bc197bd3",
+      "integration_hash": "a27552c288fd0262a1eb0cf4aad38b435873520e8664074553ee48dcd2c0a7ce",
+      "outputs": [
+        "scenes/S02_seedshop/l2_dynamic/clip_fan_loop_trans_f01",
+        "scenes/S02_seedshop/l2_dynamic/clip_fan_loop_trans_f02",
+        "scenes/S02_seedshop/l2_dynamic/clip_fan_loop_trans_f03",
+        "scenes/S02_seedshop/l2_dynamic/clip_fan_loop_trans_f04",
+        "scenes/S02_seedshop/l2_dynamic/clip_fan_loop_trans_f05",
+        "scenes/S02_seedshop/l2_dynamic/clip_fan_loop_trans_f06"
+      ],
+      "processed_at": "2026-12-16T15:03:56+00:00"
+    },
+    "scenes/S02_seedshop/l2_dynamic/cloning_tools_xs__grid4x3__xs_NEW.jpg": {
+      "sha256": "f445685d61efca27c8c11001cda154bacc472f3580ff0a99d4529cc32c0c1886",
+      "processor_version": "2.7.0",
+      "params_hash": "ecff1deabea2490ec2dc7c18cf5b92e616c2bec0d1595aaf5b03b8ef3902f923",
+      "render_params_hash": "0d4d2552429b41243b71c47b146cdcde1a05b287a0d3128de64c89eb12813b0f",
+      "integration_hash": "6e5acaa9feabe3ee977d036f8063f6c3e2d9f12b025f9cd33554fcdbf87742a9",
+      "outputs": [
+        "scenes/S02_seedshop/l2_dynamic/cloning_tools_xs_01_trans",
+        "scenes/S02_seedshop/l2_dynamic/cloning_tools_xs_02_trans",
+        "scenes/S02_seedshop/l2_dynamic/cloning_tools_xs_03_trans",
+        "scenes/S02_seedshop/l2_dynamic/cloning_tools_xs_04_trans",
+        "scenes/S02_seedshop/l2_dynamic/cloning_tools_xs_05_trans",
+        "scenes/S02_seedshop/l2_dynamic/cloning_tools_xs_06_trans",
+        "scenes/S02_seedshop/l2_dynamic/cloning_tools_xs_07_trans",
+        "scenes/S02_seedshop/l2_dynamic/cloning_tools_xs_08_trans",
+        "scenes/S02_seedshop/l2_dynamic/cloning_tools_xs_09_trans",
+        "scenes/S02_seedshop/l2_dynamic/cloning_tools_xs_10_trans",
+        "scenes/S02_seedshop/l2_dynamic/cloning_tools_xs_11_trans",
+        "scenes/S02_seedshop/l2_dynamic/cloning_tools_xs_12_trans"
+      ],
+      "processed_at": "2026-12-16T15:03:56+00:00"
+    },
+    "scenes/S02_seedshop/l2_dynamic/grow_tables_benches_2x2__grid2x2__xl_NEW.jpg": {
+      "sha256": "b9a20173a3705ad8293378d600aac9d6811a38d8cb7b044c7593ecbe265ddefe",
+      "processor_version": "2.7.0",
+      "params_hash": "b484b0317de77c7d3eb6a7bc296a66471276579df0e211791ad4214ef2435dc6",
+      "render_params_hash": "681379fd94525b76ac974d4dab68886e45e81d14a5e84e27d56773c1452e83f1",
+      "integration_hash": "51507e70fd5cbccab46d35a7cfbaf2e53fc52baf968bb80c631ab0cc8ec7516e",
+      "outputs": [
+        "scenes/S02_seedshop/l2_dynamic/grow_tables_benches_2x2_01_trans",
+        "scenes/S02_seedshop/l2_dynamic/grow_tables_benches_2x2_02_trans",
+        "scenes/S02_seedshop/l2_dynamic/grow_tables_benches_2x2_03_trans",
+        "scenes/S02_seedshop/l2_dynamic/grow_tables_benches_2x2_04_trans"
+      ],
+      "processed_at": "2026-12-16T15:03:56+00:00"
+    },
+    "scenes/S02_seedshop/l2_dynamic/grow_tables_benches__grid4x1__xl_NEW.jpg": {
+      "sha256": "74ca73572de5ea14a3514295dfa9c64aea82644c3c61963fda7bee5fdf1c91d8",
+      "processor_version": "2.7.0",
+      "params_hash": "169b8d995c2717777699ded3ae3921fd5abe1d065fd2c22a3064e45aafce417a",
+      "render_params_hash": "4f65101bbc2553ff8ca1b54e16739bccf57a88cf95c65906f31d31620c2ad91f",
+      "integration_hash": "11db9e2827adebc9c8f38947a11146fc55e0b4f92da0356771d363b9a2512226",
+      "outputs": [
+        "scenes/S02_seedshop/l2_dynamic/grow_tables_benches_01_trans",
+        "scenes/S02_seedshop/l2_dynamic/grow_tables_benches_02_trans",
+        "scenes/S02_seedshop/l2_dynamic/grow_tables_benches_03_trans",
+        "scenes/S02_seedshop/l2_dynamic/grow_tables_benches_04_trans"
+      ],
+      "processed_at": "2026-12-16T15:03:56+00:00"
+    },
+    "scenes/S02_seedshop/l2_dynamic/hygiene_station_m__grid3x2__m_NEW.jpg": {
+      "sha256": "52973a9c8f5bf1ebc3a4255ee74352b379165976acf9763e210265e020d6cbdb",
+      "processor_version": "2.7.0",
+      "params_hash": "2246b579c72c557b9fd78ffa1a766719b00398e05c93e7fb768ddaf3acfa4e7c",
+      "render_params_hash": "72b923f391aa65128175e8dbde94c67c3b55a8a3ec21931d3277951f9bbe894d",
+      "integration_hash": "37c93fcaefe481b886730dd63b666f1fb992b47d0fb5d0e55b165763a5806dfa",
+      "outputs": [
+        "scenes/S02_seedshop/l2_dynamic/hygiene_station_m_01_trans",
+        "scenes/S02_seedshop/l2_dynamic/hygiene_station_m_02_trans",
+        "scenes/S02_seedshop/l2_dynamic/hygiene_station_m_03_trans",
+        "scenes/S02_seedshop/l2_dynamic/hygiene_station_m_04_trans",
+        "scenes/S02_seedshop/l2_dynamic/hygiene_station_m_05_trans",
+        "scenes/S02_seedshop/l2_dynamic/hygiene_station_m_06_trans"
+      ],
+      "processed_at": "2026-12-16T15:03:56+00:00"
+    },
+    "scenes/S02_seedshop/l2_dynamic/led_bars_climate_xl__grid2x2__xl_NEW.jpg": {
+      "sha256": "f2593f7e591a49801704e033c3fb557e6189aff77ffa333c27afc8b8d256dd27",
+      "processor_version": "2.7.0",
+      "params_hash": "78ee0a0e353294291fb7d76a77bbaa48ff7ab909e40fe195c8f869632048f894",
+      "render_params_hash": "681379fd94525b76ac974d4dab68886e45e81d14a5e84e27d56773c1452e83f1",
+      "integration_hash": "124e45780b8596030b0e6fd04799e3b415e3b265d4e8287a079dc78b28a35117",
+      "outputs": [
+        "scenes/S02_seedshop/l2_dynamic/led_bars_climate_xl_01_trans",
+        "scenes/S02_seedshop/l2_dynamic/led_bars_climate_xl_02_trans",
+        "scenes/S02_seedshop/l2_dynamic/led_bars_climate_xl_03_trans",
+        "scenes/S02_seedshop/l2_dynamic/led_bars_climate_xl_04_trans"
+      ],
+      "processed_at": "2026-12-16T15:03:56+00:00"
+    },
+    "scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f1__grid3x2__xl_NEW.jpg": {
+      "sha256": "bdfd1e3ee260a65b169fd47b8b53a45a81647fe9824e5fc4ea4a5ba45162aad2",
+      "processor_version": "2.7.0",
+      "params_hash": "4adb08ece45fc479faf931ea7026e22f5fa91b6efc587bbe088ba7537ff9883a",
+      "render_params_hash": "81f2d05755f5bafac2a95884e5f59ad5aec670105575d33f6b48f7cf3948cf12",
+      "integration_hash": "f562ef756fd07028d4fad34419361b84d2c67047b068363b9df59d8c8b784c1f",
+      "outputs": [
+        "scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f1_01_trans",
+        "scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f1_02_trans",
+        "scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f1_03_trans",
+        "scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f1_04_trans",
+        "scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f1_05_trans",
+        "scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f1_06_trans"
+      ],
+      "processed_at": "2026-12-16T15:03:56+00:00"
+    },
+    "scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f2__grid3x2__xl_NEW.jpg": {
+      "sha256": "24e5ba25e7c9ba7215967f6d88172625ebab965aabbacd1f491a7662f1350e06",
+      "processor_version": "2.7.0",
+      "params_hash": "aca1d0eee32c5c23e5fdb8d24358d6edd7c458b49b2fb46f4940b7b683c56a44",
+      "render_params_hash": "81f2d05755f5bafac2a95884e5f59ad5aec670105575d33f6b48f7cf3948cf12",
+      "integration_hash": "a0efaeeb7085fdb8821b3ef1f77a8656d3d9136da54c53ea0bb34db64cbd945a",
+      "outputs": [
+        "scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f2_01_trans",
+        "scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f2_02_trans",
+        "scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f2_03_trans",
+        "scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f2_04_trans",
+        "scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f2_05_trans",
+        "scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f2_06_trans"
+      ],
+      "processed_at": "2026-12-16T15:03:56+00:00"
+    },
+    "scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f3__grid3x2__xl_NEW.jpg": {
+      "sha256": "a58be38f2bd441afe65fc174aeb27daff4f802f37516ab4539eaf97f6c9fbfb4",
+      "processor_version": "2.7.0",
+      "params_hash": "ea77ca5d784f63162f7d0078c470e011eda205809b927a81fd9b6e0f9198fce5",
+      "render_params_hash": "81f2d05755f5bafac2a95884e5f59ad5aec670105575d33f6b48f7cf3948cf12",
+      "integration_hash": "76c217eb583462539fdb2b51162428a2b632a2227d074f4bc458d72656f0b2ec",
+      "outputs": [
+        "scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f3_01_trans",
+        "scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f3_02_trans",
+        "scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f3_03_trans",
+        "scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f3_04_trans",
+        "scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f3_05_trans",
+        "scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f3_06_trans"
+      ],
+      "processed_at": "2026-12-16T15:03:56+00:00"
+    },
+    "scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f4__grid3x2__xl_NEW.jpg": {
+      "sha256": "131f2aeb87c93bb334a32fef9f274b9471fecacd5b23952f6cd70c4a027f5f24",
+      "processor_version": "2.7.0",
+      "params_hash": "ac00ce92caaa52e0f085f0a383d5498b5b600adb0c7a4b7094bd294a15182388",
+      "render_params_hash": "81f2d05755f5bafac2a95884e5f59ad5aec670105575d33f6b48f7cf3948cf12",
+      "integration_hash": "27df709388fca3635a4144a73ebdad85668a1afbf6cc2137fde189ed0fa915a6",
+      "outputs": [
+        "scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f4_01_trans",
+        "scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f4_02_trans",
+        "scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f4_03_trans",
+        "scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f4_04_trans",
+        "scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f4_05_trans",
+        "scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f4_06_trans"
+      ],
+      "processed_at": "2026-12-16T15:03:56+00:00"
+    },
+    "scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f5__grid3x2__xl_NEW.jpg": {
+      "sha256": "b365937b140e4c3617a5858cc4038039ac6825807f5f127f3158232814f00b98",
+      "processor_version": "2.7.0",
+      "params_hash": "e267a80df199b5835f11c0d4d58324f215fcb9050c3df9fae29df7c6ed8d2a29",
+      "render_params_hash": "81f2d05755f5bafac2a95884e5f59ad5aec670105575d33f6b48f7cf3948cf12",
+      "integration_hash": "760f47b7a3cd1ccc75346307dbb7df9889bd8f2c007608366d9f7ccf6adac14f",
+      "outputs": [
+        "scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f5_01_trans",
+        "scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f5_02_trans",
+        "scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f5_03_trans",
+        "scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f5_04_trans",
+        "scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f5_05_trans",
+        "scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f5_06_trans"
+      ],
+      "processed_at": "2026-12-16T15:03:56+00:00"
+    },
+    "scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f6__grid3x2__xl_NEW.jpg": {
+      "sha256": "72120a75b193e9ef3e953db5d1f77f6e3f64c99455da94c6cffd93dc6d2cffa0",
+      "processor_version": "2.7.0",
+      "params_hash": "81da29a4b2570802356d340ac205edb0f53b10e7ec7243b7d9879b7357bdce06",
+      "render_params_hash": "81f2d05755f5bafac2a95884e5f59ad5aec670105575d33f6b48f7cf3948cf12",
+      "integration_hash": "3d92e5834c7ab71bb4d44c966d0418d146439b14a00617697edd606a3929be6d",
+      "outputs": [
+        "scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f6_01_trans",
+        "scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f6_02_trans",
+        "scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f6_03_trans",
+        "scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f6_04_trans",
+        "scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f6_05_trans",
+        "scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f6_06_trans"
+      ],
+      "processed_at": "2026-12-16T15:03:56+00:00"
+    },
+    "scenes/S02_seedshop/l2_dynamic/mother_plants_set_a__grid3x2__xl_NEW.jpg": {
+      "sha256": "87eeda0b1c1c5c66241f495491c4ce620f03764c4bb65d00d118d7ca39165081",
+      "processor_version": "2.7.0",
+      "params_hash": "24395bab363f3c4cc2f4c4b36a9a35da72575fbad79c1afa1ab49518d7c86209",
+      "render_params_hash": "81f2d05755f5bafac2a95884e5f59ad5aec670105575d33f6b48f7cf3948cf12",
+      "integration_hash": "0477f9e1374cdcc021280c3a86ce5bad8b8c3584f87c79f5edb8aac32d64e4f4",
+      "outputs": [
+        "scenes/S02_seedshop/l2_dynamic/mother_plants_set_a_01_trans",
+        "scenes/S02_seedshop/l2_dynamic/mother_plants_set_a_02_trans",
+        "scenes/S02_seedshop/l2_dynamic/mother_plants_set_a_03_trans",
+        "scenes/S02_seedshop/l2_dynamic/mother_plants_set_a_04_trans",
+        "scenes/S02_seedshop/l2_dynamic/mother_plants_set_a_05_trans",
+        "scenes/S02_seedshop/l2_dynamic/mother_plants_set_a_06_trans"
+      ],
+      "processed_at": "2026-12-16T15:03:56+00:00"
+    },
+    "scenes/S02_seedshop/l2_dynamic/mother_plants_set_b__grid2x2__xl_NEW.jpg": {
+      "sha256": "6517967a2b1a26dac23efcfb8b70062bb607079a04d68c58c5625fe379f51a87",
+      "processor_version": "2.7.0",
+      "params_hash": "0293b1c8c1e994ee57afc89c2d5819b55c4ce5c943faaff19392b11e9779829f",
+      "render_params_hash": "681379fd94525b76ac974d4dab68886e45e81d14a5e84e27d56773c1452e83f1",
+      "integration_hash": "4d60881c16aae3214bddfe0e9cc4277b02cd08f8574d7f94a4a36eda9a712ea3",
+      "outputs": [
+        "scenes/S02_seedshop/l2_dynamic/mother_plants_set_b_01_trans",
+        "scenes/S02_seedshop/l2_dynamic/mother_plants_set_b_02_trans",
+        "scenes/S02_seedshop/l2_dynamic/mother_plants_set_b_03_trans",
+        "scenes/S02_seedshop/l2_dynamic/mother_plants_set_b_04_trans"
+      ],
+      "processed_at": "2026-12-16T15:03:56+00:00"
+    },
+    "scenes/S02_seedshop/l2_dynamic/propagation_domes_m__grid3x2__m_NEW.jpg": {
+      "sha256": "8d48d77aea64309317d0e3ae879e53b73c41ca9133bfef0092d10ffc2f6579ea",
+      "processor_version": "2.7.0",
+      "params_hash": "ae99b0266e06433bca79f8b349b2203f664125f0e58a248f451d98ec76bc57f5",
+      "render_params_hash": "72b923f391aa65128175e8dbde94c67c3b55a8a3ec21931d3277951f9bbe894d",
+      "integration_hash": "6df98a13d514e84a6f62d65c40378ffb56b9093f96c54d1fef38a30860336c45",
+      "outputs": [
+        "scenes/S02_seedshop/l2_dynamic/propagation_domes_m_01_trans",
+        "scenes/S02_seedshop/l2_dynamic/propagation_domes_m_02_trans",
+        "scenes/S02_seedshop/l2_dynamic/propagation_domes_m_03_trans",
+        "scenes/S02_seedshop/l2_dynamic/propagation_domes_m_04_trans",
+        "scenes/S02_seedshop/l2_dynamic/propagation_domes_m_05_trans",
+        "scenes/S02_seedshop/l2_dynamic/propagation_domes_m_06_trans"
+      ],
+      "processed_at": "2026-12-16T15:03:56+00:00"
+    },
+    "scenes/S02_seedshop/l2_dynamic/wall_charts_posters__grid3x2__s_NEW.jpg": {
+      "sha256": "3751888441da04f1625ad647ee5daa4c02985365ea8558ad488dce6765b1937c",
+      "processor_version": "2.7.0",
+      "params_hash": "9ccf4a62242e6363bdd1c78104df1f8aeabb4387ca7e3d294c7ce4f173aa93f8",
+      "render_params_hash": "e91efbd8817019a903d109e39b4d7049f355d00036ee5e23b6da7d46c139173d",
+      "integration_hash": "7621dd0ee203f578be34b47acfa0094359957a5cabdd68f1d46b9eea4ed4cc4e",
+      "outputs": [
+        "scenes/S02_seedshop/l2_dynamic/wall_charts_posters_01_trans",
+        "scenes/S02_seedshop/l2_dynamic/wall_charts_posters_02_trans",
+        "scenes/S02_seedshop/l2_dynamic/wall_charts_posters_03_trans",
+        "scenes/S02_seedshop/l2_dynamic/wall_charts_posters_04_trans",
+        "scenes/S02_seedshop/l2_dynamic/wall_charts_posters_05_trans",
+        "scenes/S02_seedshop/l2_dynamic/wall_charts_posters_06_trans"
+      ],
+      "processed_at": "2026-12-16T15:03:56+00:00"
+    },
+    "scenes/S02_seedshop/l4_fx_light/airlock_showroom_spill__full__raw_NEW.jpg": {
+      "sha256": "359c2e9556342c9a6bfc15434cdedf40b987cd2ba752d081347183f1356bb1ed",
+      "processor_version": "2.7.0",
+      "params_hash": "f33458f9ea066e1373c7e02f18866e56efdcb0d6ea71d815e44f2b578222d60c",
+      "render_params_hash": "308e7b285cf7739699d9c92e0e9a577381f3ab9bafddcaea5573702da55c7daa",
+      "integration_hash": "02ea2e73ab94c1fc434a030ce8b35844f4be06716e7b9a04f32cddcbbe13e8e8",
+      "outputs": [
+        "scenes/S02_seedshop/l4_fx_light/airlock_showroom_spill_full"
+      ],
+      "processed_at": "2026-12-16T15:03:56+00:00"
+    },
+    "scenes/S02_seedshop/l4_fx_light/propagation_shelf_glow__full__raw_NEW.jpg": {
+      "sha256": "76d0749b5321cb5d12c7a9537bddfdffcc3926e9c7817e38c8e12db00825e3f6",
+      "processor_version": "2.7.0",
+      "params_hash": "6e7068a96eee15c152e4229e1117f51a3b6f8add489018fe4eee58fb10feeda1",
+      "render_params_hash": "308e7b285cf7739699d9c92e0e9a577381f3ab9bafddcaea5573702da55c7daa",
+      "integration_hash": "b787ebab9bc3e3375b7236c0eeeb8e0d777cb68d623e0feecd9ebaf1b160c9e8",
+      "outputs": [
+        "scenes/S02_seedshop/l4_fx_light/propagation_shelf_glow_full"
+      ],
+      "processed_at": "2026-12-16T15:03:56+00:00"
+    },
+    "scenes/S02_seedshop/l4_fx_light/veg_led_daylight_on__full__raw_NEW.jpg": {
+      "sha256": "dc365961cf527ecb78d4b81eb8ada941f20d78e32c27576261c818e65b138685",
+      "processor_version": "2.7.0",
+      "params_hash": "f44475f5b6cef39bc9579b05f476cb1f993aab356ac8d98fea8600556bc6a7de",
+      "render_params_hash": "308e7b285cf7739699d9c92e0e9a577381f3ab9bafddcaea5573702da55c7daa",
+      "integration_hash": "34a62229c1718f28e403c4db736b3608609af37054404f115438123544a8a8db",
+      "outputs": [
+        "scenes/S02_seedshop/l4_fx_light/veg_led_daylight_on_full"
+      ],
+      "processed_at": "2026-12-16T15:03:56+00:00"
     }
   }
 }

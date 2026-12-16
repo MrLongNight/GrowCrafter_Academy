@@ -1,0 +1,73 @@
+{
+  "assets": [
+    {
+      "file": "cleanplate_full_QA.webp",
+      "w": 1920,
+      "h": 1080,
+      "anchor": "center",
+      "offset_x": 0,
+      "offset_y": 0,
+      "frames": 1,
+      "sha256": "aa0c2cc7fa05358ccb8e9f1a6f7298c07ef83cb1fb90248d3410de8d61962042",
+      "status": "QA",
+      "reason": null,
+      "integration": {
+        "nr": "01",
+        "id": "cleanplate",
+        "source_filename": "1797373678338.jpg",
+        "drive_filename": "scenes--S02_seedshop--l1_base--cleanplate__full__raw_NEW.jpg",
+        "repo_target_path": "game_assets/scenes/S02_seedshop/l1_base/cleanplate__full__raw_NEW.jpg",
+        "repo_path": "game_assets/scenes/S02_seedshop/l1_base/cleanplate__full__raw_NEW.jpg",
+        "filename": "cleanplate__full__raw_NEW.jpg",
+        "layer": "l1_base",
+        "mode": "full",
+        "size_class": "raw",
+        "columns": 1,
+        "rows": 1,
+        "frame_count": 1,
+        "grid_or_frames": "1x1",
+        "background": "opaque",
+        "blend_mode": "normal",
+        "anchor": "top_left",
+        "integration_mode": "static_background_with_alpha_cutout",
+        "asset_status": "final",
+        "cells_or_frames": {
+          "description": "Kommerzielle Reinraum-Cleanplate ohne Fliesen: glatte hellgrau-weiße FRP-Wandpaneele (#E2E7E9), versiegelter Epoxidboden (#9AA3A8) mit Bodenablauf, doppelte dicke Industrie-Lüftungsrohre mit Auslässen, links Zugangsschleusen-Öffnung + mittig großes Sichtfenster (hellblau zum Ausstanzen für Layer 0)."
+        },
+        "notes": "Hellblaue Öffnungen (Schleusentür + Sichtfenster) für Layer-0-Durchblick ausstanzen.",
+        "schema_version": 2,
+        "layout": null,
+        "frames_per_sequence": 1,
+        "sequences": [],
+        "anchor_source": "top_left",
+        "source_manifest": "S02_seedshop_manifest.json",
+        "integration_resolved": {
+          "layout": null,
+          "sequences": [],
+          "background": "opaque",
+          "blend_mode": "normal",
+          "anchor_source": "top_left",
+          "layer": "l1_base"
+        },
+        "batch": "S02_seedshop",
+        "first_seen": "2026-12-16",
+        "last_seen": "2026-12-16",
+        "replacement_reference": "None"
+      },
+      "integration_resolved": {
+        "layout": null,
+        "sequences": [],
+        "background": "opaque",
+        "blend_mode": "normal",
+        "anchor_source": "top_left",
+        "layer": "l1_base"
+      },
+      "anchor_source": "top_left",
+      "anchor_applied": "center",
+      "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
+      "blend_mode": "normal",
+      "layer": "l1_base",
+      "background": "opaque"
+    }
+  ]
+}

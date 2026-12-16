@@ -1,0 +1,841 @@
+{
+  "scene_id": "S02_seedshop",
+  "drive_folder": "S02_seedshop",
+  "scene_title": "Seedshop & Mutterpflanzen-Reinraum",
+  "project": "GrowCrafter Academy",
+  "aspect_ratio": "16:9",
+  "reference_resolution": "1920x1080",
+  "source_format": "jpg",
+  "output_format": "webp",
+  "total_assets": 25,
+  "total_sheets": 25,
+  "layer_counts": {
+    "l0_behind": 2,
+    "l1_base": 1,
+    "l2_dynamic": 19,
+    "l3_occlusion": 0,
+    "l4_fx_light": 3
+  },
+  "layout_slots": {
+    "l1_cutouts_normalized": {
+      "airlock_doorway_rect": {
+        "x": 0.135,
+        "y": 0.275,
+        "w": 0.135,
+        "h": 0.555
+      },
+      "observation_window_rect": {
+        "x": 0.345,
+        "y": 0.265,
+        "w": 0.31,
+        "h": 0.335
+      }
+    },
+    "mother_plant_table_slots": [
+      {
+        "slot_id": "mother_slot_01",
+        "x": 0.33,
+        "y": 0.72,
+        "anchor": "bottom_center",
+        "recommended_scale": 1.0
+      },
+      {
+        "slot_id": "mother_slot_02",
+        "x": 0.43,
+        "y": 0.72,
+        "anchor": "bottom_center",
+        "recommended_scale": 1.0
+      },
+      {
+        "slot_id": "mother_slot_03",
+        "x": 0.53,
+        "y": 0.72,
+        "anchor": "bottom_center",
+        "recommended_scale": 1.0
+      },
+      {
+        "slot_id": "mother_slot_04",
+        "x": 0.63,
+        "y": 0.72,
+        "anchor": "bottom_center",
+        "recommended_scale": 1.0
+      }
+    ],
+    "propagation_rack_tray_slots": [
+      {
+        "slot_id": "rack_tier1_left",
+        "x": 0.78,
+        "y": 0.43,
+        "anchor": "bottom_center",
+        "tier": 1
+      },
+      {
+        "slot_id": "rack_tier1_right",
+        "x": 0.87,
+        "y": 0.43,
+        "anchor": "bottom_center",
+        "tier": 1
+      },
+      {
+        "slot_id": "rack_tier2_left",
+        "x": 0.78,
+        "y": 0.57,
+        "anchor": "bottom_center",
+        "tier": 2
+      },
+      {
+        "slot_id": "rack_tier2_right",
+        "x": 0.87,
+        "y": 0.57,
+        "anchor": "bottom_center",
+        "tier": 2
+      },
+      {
+        "slot_id": "rack_tier3_left",
+        "x": 0.78,
+        "y": 0.71,
+        "anchor": "bottom_center",
+        "tier": 3
+      },
+      {
+        "slot_id": "rack_tier3_right",
+        "x": 0.87,
+        "y": 0.71,
+        "anchor": "bottom_center",
+        "tier": 3
+      }
+    ],
+    "workbench_slots": [
+      {
+        "slot_id": "workbench_tray_left",
+        "x": 0.56,
+        "y": 0.76,
+        "anchor": "bottom_center"
+      },
+      {
+        "slot_id": "workbench_tools_right",
+        "x": 0.66,
+        "y": 0.76,
+        "anchor": "bottom_center"
+      }
+    ],
+    "navigation_hotspots": {
+      "airlock_to_growshop": {
+        "x": 0.2,
+        "y": 0.55,
+        "target_scene": "S01_growshop"
+      },
+      "observation_window_to_counter_closeup": {
+        "x": 0.5,
+        "y": 0.43,
+        "target_view": "commercial_counter_closeup"
+      }
+    }
+  },
+  "wind_animation_groups": {
+    "mother_plants_giant_woody_loop": {
+      "ordered_asset_ids": [
+        "mother_plants_giant_woody_wind_f1",
+        "mother_plants_giant_woody_wind_f2",
+        "mother_plants_giant_woody_wind_f3",
+        "mother_plants_giant_woody_wind_f4",
+        "mother_plants_giant_woody_wind_f5",
+        "mother_plants_giant_woody_wind_f6"
+      ],
+      "recommended_playback": "cyclic_or_pingpong",
+      "fps": 4,
+      "sync_with_asset_id": "clip_fan_loop",
+      "notes": "Alle 6 Pflanzenzellen (3x2) teilen sich deckungsgleiche Töpfe und verholzte Stämme; nur das vegetative Blattwerk bewegt sich im Luftstrom der Umluftventilatoren."
+    }
+  },
+  "assets": [
+    {
+      "nr": "01",
+      "id": "cleanplate",
+      "source_filename": "1797373678338.jpg",
+      "drive_filename": "scenes--S02_seedshop--l1_base--cleanplate__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S02_seedshop/l1_base/cleanplate__full__raw_NEW.jpg",
+      "repo_path": "game_assets/scenes/S02_seedshop/l1_base/cleanplate__full__raw_NEW.jpg",
+      "filename": "cleanplate__full__raw_NEW.jpg",
+      "layer": "l1_base",
+      "mode": "full",
+      "size_class": "raw",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "grid_or_frames": "1x1",
+      "background": "opaque",
+      "blend_mode": "normal",
+      "anchor": "top_left",
+      "integration_mode": "static_background_with_alpha_cutout",
+      "asset_status": "final",
+      "cells_or_frames": {
+        "description": "Kommerzielle Reinraum-Cleanplate ohne Fliesen: glatte hellgrau-weiße FRP-Wandpaneele (#E2E7E9), versiegelter Epoxidboden (#9AA3A8) mit Bodenablauf, doppelte dicke Industrie-Lüftungsrohre mit Auslässen, links Zugangsschleusen-Öffnung + mittig großes Sichtfenster (hellblau zum Ausstanzen für Layer 0)."
+      },
+      "notes": "Hellblaue Öffnungen (Schleusentür + Sichtfenster) für Layer-0-Durchblick ausstanzen."
+    },
+    {
+      "nr": "02",
+      "id": "commercial_showroom_airlock",
+      "source_filename": "1797362670727.jpg",
+      "drive_filename": "scenes--S02_seedshop--l0_behind--commercial_showroom_airlock__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S02_seedshop/l0_behind/commercial_showroom_airlock__full__raw_NEW.jpg",
+      "repo_path": "game_assets/scenes/S02_seedshop/l0_behind/commercial_showroom_airlock__full__raw_NEW.jpg",
+      "filename": "commercial_showroom_airlock__full__raw_NEW.jpg",
+      "layer": "l0_behind",
+      "mode": "full",
+      "size_class": "raw",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "grid_or_frames": "1x1",
+      "background": "opaque",
+      "blend_mode": "normal",
+      "anchor": "top_left",
+      "integration_mode": "static_behind_cutout",
+      "asset_status": "final",
+      "cells_or_frames": {
+        "description": "Kommerzieller Vorraum hinter Layer 1: links abgetrennte Hygiene-Umziehschleuse (Schutzanzüge, Laborkittel, Spinde, Sitzbank, Waschbecken, Handschuhspender), Mitte/Rechts moderner Verkaufsraum mit Samen- und Stecklings-Verkaufstresen."
+      },
+      "notes": "Räumlich ausgerichtet hinter Schleusentür-Öffnung und Sichtfenster aus 01."
+    },
+    {
+      "nr": "02b",
+      "id": "commercial_counter_closeup",
+      "source_filename": "1797373780446.jpg",
+      "drive_filename": "scenes--S02_seedshop--l0_behind--commercial_counter_closeup__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S02_seedshop/l0_behind/commercial_counter_closeup__full__raw_NEW.jpg",
+      "repo_path": "game_assets/scenes/S02_seedshop/l0_behind/commercial_counter_closeup__full__raw_NEW.jpg",
+      "filename": "commercial_counter_closeup__full__raw_NEW.jpg",
+      "layer": "l0_behind",
+      "mode": "full",
+      "size_class": "raw",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "grid_or_frames": "1x1",
+      "background": "opaque",
+      "blend_mode": "normal",
+      "anchor": "top_left",
+      "integration_mode": "subview_background",
+      "asset_status": "final",
+      "cells_or_frames": {
+        "description": "Nahansicht des Samen- und Stecklings-Verkaufstresens (Eiche/Anthrazit/Glas-Stecklingsvitrine, bunter Samen-Aufsteller ohne Text, POS-Terminal, Blick links in die Umziehschleuse) ohne Topfpflanzen im Verkaufsraum."
+      },
+      "notes": "Unteransicht beim Klick auf das Sichtfenster bzw. den Verkaufs-Hotspot."
+    },
+    {
+      "nr": "03",
+      "id": "airlock_door_states",
+      "source_filename": "1797373690456.jpg",
+      "drive_filename": "scenes--S02_seedshop--l2_dynamic--airlock_door_states__grid4x1__xl_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S02_seedshop/l2_dynamic/airlock_door_states__grid4x1__xl_NEW.jpg",
+      "repo_path": "game_assets/scenes/S02_seedshop/l2_dynamic/airlock_door_states__grid4x1__xl_NEW.jpg",
+      "filename": "airlock_door_states__grid4x1__xl_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "grid4x1",
+      "size_class": "xl",
+      "columns": 4,
+      "rows": 1,
+      "frame_count": 4,
+      "grid_or_frames": "4x1 (4 states)",
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "integration_mode": "state_sequence_interactive",
+      "asset_status": "final",
+      "cells_or_frames": {
+        "cells": [
+          "[1] Reinraum-Schleusentür komplett geschlossen (frontal)",
+          "[2] Schleusentür leicht nach innen geöffnet (~25°)",
+          "[3] Schleusentür halb nach innen geöffnet (~55°)",
+          "[4] Schleusentür weit nach innen geöffnet (~85°)"
+        ]
+      },
+      "notes": "Identische Türhöhe und Bodenlinie in allen 4 Zellen."
+    },
+    {
+      "nr": "04",
+      "id": "grow_tables_benches",
+      "source_filename": "1797373693145.jpg",
+      "drive_filename": "scenes--S02_seedshop--l2_dynamic--grow_tables_benches__grid4x1__xl_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S02_seedshop/l2_dynamic/grow_tables_benches__grid4x1__xl_NEW.jpg",
+      "repo_path": "game_assets/scenes/S02_seedshop/l2_dynamic/grow_tables_benches__grid4x1__xl_NEW.jpg",
+      "filename": "grow_tables_benches__grid4x1__xl_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "grid4x1",
+      "size_class": "xl",
+      "columns": 4,
+      "rows": 1,
+      "frame_count": 4,
+      "grid_or_frames": "4x1 (4 cells)",
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "integration_mode": "static_furniture_props",
+      "asset_status": "final",
+      "cells_or_frames": {
+        "cells": [
+          "[1] Leerer Profi-Ebbe-Flut-Pflanztisch auf Metallgestell",
+          "[2] Leere Edelstahl-Stecklings-Werkbank mit unterer Ablage",
+          "[3] Leeres 3-stöckiges Metall-Anzuchtregal mit LED-Leisten",
+          "[4] Lichtdichter grauer 100-L-Nährstofftank mit Füllstandsschlauch"
+        ]
+      },
+      "notes": "100 % leer ohne Pflanzen/Tools, einheitliche Bodenlinie."
+    },
+    {
+      "nr": "04b",
+      "id": "grow_tables_benches_2x2",
+      "source_filename": "1797373726017.jpg",
+      "drive_filename": "scenes--S02_seedshop--l2_dynamic--grow_tables_benches_2x2__grid2x2__xl_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S02_seedshop/l2_dynamic/grow_tables_benches_2x2__grid2x2__xl_NEW.jpg",
+      "repo_path": "game_assets/scenes/S02_seedshop/l2_dynamic/grow_tables_benches_2x2__grid2x2__xl_NEW.jpg",
+      "filename": "grow_tables_benches_2x2__grid2x2__xl_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "grid2x2",
+      "size_class": "xl",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "grid_or_frames": "2x2 (4 cells)",
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "integration_mode": "static_furniture_props_variant",
+      "asset_status": "final",
+      "cells_or_frames": {
+        "cells": [
+          "Row 1: [1] Leerer Ebbe-Flut-Pflanztisch, [2] Leere Edelstahl-Stecklings-Werkbank",
+          "Row 2: [1] Leeres 3-stöckiges Anzuchtregal, [2] 100-L-Nährstofftank"
+        ]
+      },
+      "notes": "Alternative 2x2-Aufteilung der 4 Möbel-Props aus Drive."
+    },
+    {
+      "nr": "05",
+      "id": "mother_plants_set_a",
+      "source_filename": "1797373695914.jpg",
+      "drive_filename": "scenes--S02_seedshop--l2_dynamic--mother_plants_set_a__grid3x2__xl_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S02_seedshop/l2_dynamic/mother_plants_set_a__grid3x2__xl_NEW.jpg",
+      "repo_path": "game_assets/scenes/S02_seedshop/l2_dynamic/mother_plants_set_a__grid3x2__xl_NEW.jpg",
+      "filename": "mother_plants_set_a__grid3x2__xl_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "grid3x2",
+      "size_class": "xl",
+      "columns": 3,
+      "rows": 2,
+      "frame_count": 6,
+      "grid_or_frames": "3x2 (6 cells)",
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "integration_mode": "slot_selectable_props",
+      "asset_status": "final",
+      "cells_or_frames": {
+        "cells": [
+          "Row 1: [1] Mainline-Bonsai-Mutterpflanze, [2] Gewundener-Stamm-Bonsai, [3] Volle Kuppel-Mutterpflanze",
+          "Row 2: [1] Frisch geschnittene Bonsai-Mutterpflanze, [2] Breite Kandelaber-LST-Mutterpflanze, [3] Kompakter Tisch-Bonsai"
+        ]
+      },
+      "notes": "Alle 6 Pflanzen 100 % rein vegetativ (18/6, strikt ohne Blüten)."
+    },
+    {
+      "nr": "05b",
+      "id": "mother_plants_set_b",
+      "source_filename": "1797373733328.jpg",
+      "drive_filename": "scenes--S02_seedshop--l2_dynamic--mother_plants_set_b__grid2x2__xl_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S02_seedshop/l2_dynamic/mother_plants_set_b__grid2x2__xl_NEW.jpg",
+      "repo_path": "game_assets/scenes/S02_seedshop/l2_dynamic/mother_plants_set_b__grid2x2__xl_NEW.jpg",
+      "filename": "mother_plants_set_b__grid2x2__xl_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "grid2x2",
+      "size_class": "xl",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "grid_or_frames": "2x2 (4 cells)",
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "integration_mode": "slot_selectable_props_variant",
+      "asset_status": "final",
+      "cells_or_frames": {
+        "cells": [
+          "Row 1: [1] Breite buschige tief getoppte Mutterpflanze, [2] Höhere luftig verzweigte Mutterpflanze",
+          "Row 2: [1] Symmetrische Mainline-Bonsai-Mutterpflanze, [2] Frisch geschnittene Mutterpflanze"
+        ]
+      },
+      "notes": "Zusätzliche Mutterpflanzen-Varianten für Tisch-Slots (100 % rein vegetativ)."
+    },
+    {
+      "nr": "06",
+      "id": "led_bars_climate_xl",
+      "source_filename": "1797373736885.jpg",
+      "drive_filename": "scenes--S02_seedshop--l2_dynamic--led_bars_climate_xl__grid2x2__xl_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S02_seedshop/l2_dynamic/led_bars_climate_xl__grid2x2__xl_NEW.jpg",
+      "repo_path": "game_assets/scenes/S02_seedshop/l2_dynamic/led_bars_climate_xl__grid2x2__xl_NEW.jpg",
+      "filename": "led_bars_climate_xl__grid2x2__xl_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "grid2x2",
+      "size_class": "xl",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "grid_or_frames": "2x2 (4 cells)",
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "top_center",
+      "integration_mode": "toggleable_equipment",
+      "asset_status": "final",
+      "cells_or_frames": {
+        "cells": [
+          "Row 1: [1] Bar-LED-Vegetationsleuchte AUS, [2] Bar-LED-Vegetationsleuchte AN (ohne Halo ins Magenta)",
+          "Row 2: [1] Profi-Aktivkohlefilter + EC-Rohrventilator (Deckenmontage), [2] Mobiler Raum-Luftentfeuchter auf Rollen (anchor bottom_center)"
+        ]
+      },
+      "notes": "R1 deckungsgleich für AUS/AN-Toggle; R2[2] mit bottom_center auf dem Boden platzieren."
+    },
+    {
+      "nr": "07",
+      "id": "propagation_domes_m",
+      "source_filename": "1797373740725.jpg",
+      "drive_filename": "scenes--S02_seedshop--l2_dynamic--propagation_domes_m__grid3x2__m_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S02_seedshop/l2_dynamic/propagation_domes_m__grid3x2__m_NEW.jpg",
+      "repo_path": "game_assets/scenes/S02_seedshop/l2_dynamic/propagation_domes_m__grid3x2__m_NEW.jpg",
+      "filename": "propagation_domes_m__grid3x2__m_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "grid3x2",
+      "size_class": "m",
+      "columns": 3,
+      "rows": 2,
+      "frame_count": 6,
+      "grid_or_frames": "3x2 (6 cells)",
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "integration_mode": "slot_selectable_props",
+      "asset_status": "final",
+      "cells_or_frames": {
+        "cells": [
+          "Row 1: [1] Mini-Gewächshaus mit transparenter Haube, [2] Offenes Stecklings-Tray (frisch), [3] Offenes Stecklings-Tray (bewurzelt)",
+          "Row 2: [1] Schwarzer Aero-Kloner mit Neopren-Ringen, [2] Flache Heizmatte + leere Anzuchtschale, [3] Zwei gestapelte graue Euroboxen"
+        ]
+      },
+      "notes": "Flache Unterkante für Regal-Ebenen und Werkbank-Slots."
+    },
+    {
+      "nr": "08",
+      "id": "hygiene_station_m",
+      "source_filename": "1797373747497.jpg",
+      "drive_filename": "scenes--S02_seedshop--l2_dynamic--hygiene_station_m__grid3x2__m_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S02_seedshop/l2_dynamic/hygiene_station_m__grid3x2__m_NEW.jpg",
+      "repo_path": "game_assets/scenes/S02_seedshop/l2_dynamic/hygiene_station_m__grid3x2__m_NEW.jpg",
+      "filename": "hygiene_station_m__grid3x2__m_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "grid3x2",
+      "size_class": "m",
+      "columns": 3,
+      "rows": 2,
+      "frame_count": 6,
+      "grid_or_frames": "3x2 (6 cells)",
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "integration_mode": "static_or_interactive_props",
+      "asset_status": "final",
+      "cells_or_frames": {
+        "cells": [
+          "Row 1: [1] Wand-Hygienestation (Nitrilhandschuhe + Desinfektion), [2] Wand-Garderobe mit weißem Laborkittel, [3] Geschlossenes Quarantäne-Minizelt",
+          "Row 2: [1] Ultraschall-Luftbefeuchter AUS, [2] Edelstahl-Tretmülleimer geschlossen, [3] Edelstahl-Wandwaschbecken mit Seifenspender"
+        ]
+      },
+      "notes": "Komplett ohne Text."
+    },
+    {
+      "nr": "09",
+      "id": "cloning_tools_xs",
+      "source_filename": "1797373750515.jpg",
+      "drive_filename": "scenes--S02_seedshop--l2_dynamic--cloning_tools_xs__grid4x3__xs_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs__grid4x3__xs_NEW.jpg",
+      "repo_path": "game_assets/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs__grid4x3__xs_NEW.jpg",
+      "filename": "cloning_tools_xs__grid4x3__xs_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "grid4x3",
+      "size_class": "xs",
+      "columns": 4,
+      "rows": 3,
+      "frame_count": 12,
+      "grid_or_frames": "4x3 (12 cells)",
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "integration_mode": "on_enter_random_and_interactive",
+      "asset_status": "final",
+      "cells_or_frames": {
+        "cells": [
+          "Row 1: [1] Edelstahl-Stecklingsschere, [2] Skalpell + Glasplatte, [3] Sprühflasche, [4] Isopropanol-Flasche",
+          "Row 2: [1] Bewurzelungsgel + Schälchen, [2] Blaue Nitrilhandschuhe, [3] pH-/EC-Stiftmessgerät (leeres Display), [4] Wand-Thermo-Hygrometer (leer)",
+          "Row 3: [1] Gelb-/Blautafel, [2] Botanik-Lupe, [3] Bunte Blanko-Stecketiketten, [4] Edelstahl-Tablett mit 2 frischen Stecklingen"
+        ]
+      },
+      "notes": "Frei kombinierbare Werkbank-Kleinteile."
+    },
+    {
+      "nr": "12a",
+      "id": "mother_plants_giant_woody_wind_f1",
+      "source_filename": "1797365855555.jpg",
+      "drive_filename": "scenes--S02_seedshop--l2_dynamic--mother_plants_giant_woody_wind_f1__grid3x2__xl_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f1__grid3x2__xl_NEW.jpg",
+      "repo_path": "game_assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f1__grid3x2__xl_NEW.jpg",
+      "filename": "mother_plants_giant_woody_wind_f1__grid3x2__xl_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "grid3x2",
+      "size_class": "xl",
+      "columns": 3,
+      "rows": 2,
+      "frame_count": 6,
+      "grid_or_frames": "3x2 (6 plants, Wind Frame 1/6 Base)",
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "integration_mode": "cross_sheet_wind_animation_frame",
+      "asset_status": "final",
+      "cells_or_frames": {
+        "cells": [
+          "Row 1: [1] Kolossale Mainline-Mutter, [2] Hoher S-Stamm-Bonsai, [3] Große Kuppel-Mutter (40-L-Stofftopf)",
+          "Row 2: [1] Breite Doppelstamm-Mutter, [2] Frisch geerntete verholzte Veteran-Mutter, [3] Grand-Champion-Bonsai"
+        ]
+      },
+      "notes": "Basis-Frame der 6-stufigen Cross-Sheet-Wind-Animation (12a..12f)."
+    },
+    {
+      "nr": "12b",
+      "id": "mother_plants_giant_woody_wind_f2",
+      "source_filename": "1797373792058.jpg",
+      "drive_filename": "scenes--S02_seedshop--l2_dynamic--mother_plants_giant_woody_wind_f2__grid3x2__xl_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f2__grid3x2__xl_NEW.jpg",
+      "repo_path": "game_assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f2__grid3x2__xl_NEW.jpg",
+      "filename": "mother_plants_giant_woody_wind_f2__grid3x2__xl_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "grid3x2",
+      "size_class": "xl",
+      "columns": 3,
+      "rows": 2,
+      "frame_count": 6,
+      "grid_or_frames": "3x2 (6 plants, Wind Frame 2/6)",
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "integration_mode": "cross_sheet_wind_animation_frame",
+      "asset_status": "final",
+      "cells_or_frames": {
+        "cells": [
+          "Row 1 & Row 2 (6 Zellen): Deckungsgleiche 6 große verholzte Bonsai-Mutterpflanzen – Windphase 2/6"
+        ]
+      },
+      "notes": "Cross-Sheet-Wind-Frame 2 für Umluft-Animation."
+    },
+    {
+      "nr": "12c",
+      "id": "mother_plants_giant_woody_wind_f3",
+      "source_filename": "1797373837696.jpg",
+      "drive_filename": "scenes--S02_seedshop--l2_dynamic--mother_plants_giant_woody_wind_f3__grid3x2__xl_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f3__grid3x2__xl_NEW.jpg",
+      "repo_path": "game_assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f3__grid3x2__xl_NEW.jpg",
+      "filename": "mother_plants_giant_woody_wind_f3__grid3x2__xl_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "grid3x2",
+      "size_class": "xl",
+      "columns": 3,
+      "rows": 2,
+      "frame_count": 6,
+      "grid_or_frames": "3x2 (6 plants, Wind Frame 3/6)",
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "integration_mode": "cross_sheet_wind_animation_frame",
+      "asset_status": "final",
+      "cells_or_frames": {
+        "cells": [
+          "Row 1 & Row 2 (6 Zellen): Deckungsgleiche 6 große verholzte Bonsai-Mutterpflanzen – Windphase 3/6 (leichte Rechtsbewegung)"
+        ]
+      },
+      "notes": "Cross-Sheet-Wind-Frame 3 für Umluft-Animation."
+    },
+    {
+      "nr": "12d",
+      "id": "mother_plants_giant_woody_wind_f4",
+      "source_filename": "1797373839641.jpg",
+      "drive_filename": "scenes--S02_seedshop--l2_dynamic--mother_plants_giant_woody_wind_f4__grid3x2__xl_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f4__grid3x2__xl_NEW.jpg",
+      "repo_path": "game_assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f4__grid3x2__xl_NEW.jpg",
+      "filename": "mother_plants_giant_woody_wind_f4__grid3x2__xl_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "grid3x2",
+      "size_class": "xl",
+      "columns": 3,
+      "rows": 2,
+      "frame_count": 6,
+      "grid_or_frames": "3x2 (6 plants, Wind Frame 4/6)",
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "integration_mode": "cross_sheet_wind_animation_frame",
+      "asset_status": "final",
+      "cells_or_frames": {
+        "cells": [
+          "Row 1 & Row 2 (6 Zellen): Deckungsgleiche 6 große verholzte Bonsai-Mutterpflanzen – Windphase 4/6 (mittlere Rechtsbewegung)"
+        ]
+      },
+      "notes": "Cross-Sheet-Wind-Frame 4 für Umluft-Animation."
+    },
+    {
+      "nr": "12e",
+      "id": "mother_plants_giant_woody_wind_f5",
+      "source_filename": "1797373842651.jpg",
+      "drive_filename": "scenes--S02_seedshop--l2_dynamic--mother_plants_giant_woody_wind_f5__grid3x2__xl_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f5__grid3x2__xl_NEW.jpg",
+      "repo_path": "game_assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f5__grid3x2__xl_NEW.jpg",
+      "filename": "mother_plants_giant_woody_wind_f5__grid3x2__xl_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "grid3x2",
+      "size_class": "xl",
+      "columns": 3,
+      "rows": 2,
+      "frame_count": 6,
+      "grid_or_frames": "3x2 (6 plants, Wind Frame 5/6)",
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "integration_mode": "cross_sheet_wind_animation_frame",
+      "asset_status": "final",
+      "cells_or_frames": {
+        "cells": [
+          "Row 1 & Row 2 (6 Zellen): Deckungsgleiche 6 große verholzte Bonsai-Mutterpflanzen – Windphase 5/6 (Peak-Rechts-Ausschlag)"
+        ]
+      },
+      "notes": "Cross-Sheet-Wind-Frame 5 für Umluft-Animation."
+    },
+    {
+      "nr": "12f",
+      "id": "mother_plants_giant_woody_wind_f6",
+      "source_filename": "1797373845325.jpg",
+      "drive_filename": "scenes--S02_seedshop--l2_dynamic--mother_plants_giant_woody_wind_f6__grid3x2__xl_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f6__grid3x2__xl_NEW.jpg",
+      "repo_path": "game_assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f6__grid3x2__xl_NEW.jpg",
+      "filename": "mother_plants_giant_woody_wind_f6__grid3x2__xl_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "grid3x2",
+      "size_class": "xl",
+      "columns": 3,
+      "rows": 2,
+      "frame_count": 6,
+      "grid_or_frames": "3x2 (6 plants, Wind Frame 6/6)",
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "integration_mode": "cross_sheet_wind_animation_frame",
+      "asset_status": "final",
+      "cells_or_frames": {
+        "cells": [
+          "Row 1 & Row 2 (6 Zellen): Deckungsgleiche 6 große verholzte Bonsai-Mutterpflanzen – Windphase 6/6 (Gegenbewegung/Rückschwung links)"
+        ]
+      },
+      "notes": "Cross-Sheet-Wind-Frame 6 für Umluft-Animation."
+    },
+    {
+      "nr": "13",
+      "id": "clip_fan_loop",
+      "source_filename": "1797373798473.jpg",
+      "drive_filename": "scenes--S02_seedshop--l2_dynamic--clip_fan_loop__loop3x2__s_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S02_seedshop/l2_dynamic/clip_fan_loop__loop3x2__s_NEW.jpg",
+      "repo_path": "game_assets/scenes/S02_seedshop/l2_dynamic/clip_fan_loop__loop3x2__s_NEW.jpg",
+      "filename": "clip_fan_loop__loop3x2__s_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "loop3x2",
+      "size_class": "s",
+      "columns": 3,
+      "rows": 2,
+      "frame_count": 6,
+      "grid_or_frames": "3x2 (1 loop x 6 frames)",
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "integration_mode": "ambient_loop",
+      "asset_status": "final",
+      "cells_or_frames": {
+        "fps": 8,
+        "frames": [
+          "f01-f06: Nahtloser 6-Frame-Rotor-Loop eines weißen Umluft-Clip-Ventilators (Gehäuse/Gitter/Clip 100 % statisch, nur der 3-flügelige Rotor dreht sich)."
+        ]
+      },
+      "notes": "Steuert im Spiel die Blatt-Wind-Animation (12a..12f).",
+      "layout": "single_sequence"
+    },
+    {
+      "nr": "14",
+      "id": "cellar_micro_loops",
+      "source_filename": "1797373801663.jpg",
+      "drive_filename": "scenes--S02_seedshop--l2_dynamic--cellar_micro_loops__loop4x3__s_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops__loop4x3__s_NEW.jpg",
+      "repo_path": "game_assets/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops__loop4x3__s_NEW.jpg",
+      "filename": "cellar_micro_loops__loop4x3__s_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "loop4x3",
+      "size_class": "s",
+      "columns": 4,
+      "rows": 3,
+      "frame_count": 12,
+      "grid_or_frames": "4x3 (3 loops x 4 frames)",
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "integration_mode": "ambient_loop",
+      "asset_status": "final",
+      "cells_or_frames": {
+        "fps": 5,
+        "rows": [
+          "Row 1 [f01-f04]: Laufender Ultraschall-Luftbefeuchter mit aufsteigendem Nebelstrahl",
+          "Row 2 [f05-f08]: Blubbernder Aero-Kloner / Sauerstoff-Kontrolltank mit Luftblasen",
+          "Row 3 [f09-f12]: Mattschwarze Klima-Controller-Wandbox mit pulsierenden Status-LEDs (ohne Zahlen)"
+        ]
+      },
+      "notes": "Zeilenweise als 3 unabhängige 4-Frame-Loops slicen.",
+      "layout": "row_groups"
+    },
+    {
+      "nr": "15",
+      "id": "wall_charts_posters",
+      "source_filename": "1797373805801.jpg",
+      "drive_filename": "scenes--S02_seedshop--l2_dynamic--wall_charts_posters__grid3x2__s_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S02_seedshop/l2_dynamic/wall_charts_posters__grid3x2__s_NEW.jpg",
+      "repo_path": "game_assets/scenes/S02_seedshop/l2_dynamic/wall_charts_posters__grid3x2__s_NEW.jpg",
+      "filename": "wall_charts_posters__grid3x2__s_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "grid3x2",
+      "size_class": "s",
+      "columns": 3,
+      "rows": 2,
+      "frame_count": 6,
+      "grid_or_frames": "3x2 (6 cells)",
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "center",
+      "integration_mode": "on_enter_random_wall_swap",
+      "asset_status": "final",
+      "cells_or_frames": {
+        "cells": [
+          "Row 1: [1] Klon-Schnitt-Diagramm, [2] Reinraum-Hygiene-Piktogramm-Tafel, [3] 18/6-Sonne-Mond-Lichtzyklus",
+          "Row 2: [1] Magnet-Sortenplaner-Whiteboard, [2] Klima-Kurven-Whiteboard, [3] Grafische Checkliste"
+        ]
+      },
+      "notes": "Komplett ohne Text und Zahlen."
+    },
+    {
+      "nr": "16",
+      "id": "cellar_cat_sequence",
+      "source_filename": "1797373809325.jpg",
+      "drive_filename": "scenes--S02_seedshop--l2_dynamic--cellar_cat_sequence__loop4x2__s_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence__loop4x2__s_NEW.jpg",
+      "repo_path": "game_assets/scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence__loop4x2__s_NEW.jpg",
+      "filename": "cellar_cat_sequence__loop4x2__s_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "size_class": "s",
+      "columns": 4,
+      "rows": 2,
+      "frame_count": 8,
+      "grid_or_frames": "4x2 (2 loops x 4 frames)",
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "integration_mode": "easter_egg_loop",
+      "asset_status": "final",
+      "cells_or_frames": {
+        "fps": 4,
+        "rows": [
+          "Row 1 [f01-f04]: Orange-getigerte Growshop-Katze lugt, schnuppert und pfotelt neugierig an der Schwelle",
+          "Row 2 [f05-f08]: Dieselbe Katze schläft und atmet ruhig eingerollt auf einer geschlossenen grauen Eurobox"
+        ]
+      },
+      "notes": "Zeilenweise als 2 unabhängige 4-Frame-Loops slicen.",
+      "layout": "row_groups"
+    },
+    {
+      "nr": "17",
+      "id": "veg_led_daylight_on",
+      "source_filename": "1797373812242.jpg",
+      "drive_filename": "scenes--S02_seedshop--l4_fx_light--veg_led_daylight_on__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S02_seedshop/l4_fx_light/veg_led_daylight_on__full__raw_NEW.jpg",
+      "repo_path": "game_assets/scenes/S02_seedshop/l4_fx_light/veg_led_daylight_on__full__raw_NEW.jpg",
+      "filename": "veg_led_daylight_on__full__raw_NEW.jpg",
+      "layer": "l4_fx_light",
+      "mode": "full",
+      "size_class": "raw",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "grid_or_frames": "1x1",
+      "background": "black_#000000",
+      "blend_mode": "screen",
+      "anchor": "top_left",
+      "integration_mode": "screen_blend_overlay",
+      "asset_status": "final",
+      "cells_or_frames": {
+        "description": "Zwei tageslichtweiße Vegetations-LED-Lichtkegel (5500K-6500K) über dem zentralen Mutterpflanzen-Bereich + 3 horizontale Regal-Lichtbänder rechts auf reinem #000000."
+      },
+      "notes": "Kein Chroma-Keying; direkt mit BlendMode.screen rendern."
+    },
+    {
+      "nr": "18",
+      "id": "propagation_shelf_glow",
+      "source_filename": "1797373816138.jpg",
+      "drive_filename": "scenes--S02_seedshop--l4_fx_light--propagation_shelf_glow__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S02_seedshop/l4_fx_light/propagation_shelf_glow__full__raw_NEW.jpg",
+      "repo_path": "game_assets/scenes/S02_seedshop/l4_fx_light/propagation_shelf_glow__full__raw_NEW.jpg",
+      "filename": "propagation_shelf_glow__full__raw_NEW.jpg",
+      "layer": "l4_fx_light",
+      "mode": "full",
+      "size_class": "raw",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "grid_or_frames": "1x1",
+      "background": "black_#000000",
+      "blend_mode": "screen",
+      "anchor": "top_left",
+      "integration_mode": "screen_blend_overlay",
+      "asset_status": "final",
+      "cells_or_frames": {
+        "description": "Kühlweißer Arbeits-/Standby-LED-Schein auf den 3 Anzuchtregal-Ebenen und dem Edelstahl-Werkbank-Spot auf reinem #000000."
+      },
+      "notes": "Kein Chroma-Keying; direkt mit BlendMode.screen rendern."
+    },
+    {
+      "nr": "19",
+      "id": "airlock_showroom_spill",
+      "source_filename": "1797373819340.jpg",
+      "drive_filename": "scenes--S02_seedshop--l4_fx_light--airlock_showroom_spill__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S02_seedshop/l4_fx_light/airlock_showroom_spill__full__raw_NEW.jpg",
+      "repo_path": "game_assets/scenes/S02_seedshop/l4_fx_light/airlock_showroom_spill__full__raw_NEW.jpg",
+      "filename": "airlock_showroom_spill__full__raw_NEW.jpg",
+      "layer": "l4_fx_light",
+      "mode": "full",
+      "size_class": "raw",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "grid_or_frames": "1x1",
+      "background": "black_#000000",
+      "blend_mode": "screen",
+      "anchor": "top_left",
+      "integration_mode": "screen_blend_overlay",
+      "asset_status": "final",
+      "cells_or_frames": {
+        "description": "Warm-neutraler Lichteinfall aus der geöffneten linken Schleusentür auf den Epoxidboden + sanfter Schein durch das zentrale Sichtfenster auf reinem #000000."
+      },
+      "notes": "Kein Chroma-Keying; direkt mit BlendMode.screen rendern."
+    }
+  ]
+}

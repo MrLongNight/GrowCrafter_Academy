@@ -1,0 +1,53 @@
+# S02_seedshop – Asset-Summary & Integrations-Guide (25/25 Drive-Assets)
+
+- **Kanonische Szenen-ID:** `S02_seedshop` (`game_assets/scenes/S02_seedshop/`)
+- **Drive-Ordner:** `S02_seedshop` (**25 von 25** hochgeladenen `.jpg`-Dateien 1:1 zugeordnet)
+- **Referenz-Canvas:** `1920×1080` (16:9)
+- **Quellformat / Zielformat:** `.jpg` → `.webp`
+- **Layer-Verteilung:** `l0_behind`: 2 · `l1_base`: 1 · `l2_dynamic`: 19 · `l3_occlusion`: 0 · `l4_fx_light`: 3 (**Gesamt: 25**)
+
+## 1. Vollständige 1:1-Asset-Zuordnung (25 Dateien)
+
+| Nr. | Drive-Quelle (`source_filename`) | Layer | Kanonischer Zielpfad (`repo_target_path`) | Modus / Raster | Größe | Hintergrund / Blend | Inhalt |
+| :--- | :--- | :--- | :--- | :--- | :---: | :--- | :--- |
+| `01` | `1797373678338.jpg` | `l1_base` | `game_assets/scenes/S02_seedshop/l1_base/cleanplate__full__raw_NEW.jpg` | `full` (1x1) | `raw` | `opaque` / `normal` | Reinraum-Cleanplate ohne Fliesen, doppelte dicke Lüftungsrohre, Schleusentür-Öffnung links + großes Sichtfenster mittig |
+| `02` | `1797362670727.jpg` | `l0_behind` | `game_assets/scenes/S02_seedshop/l0_behind/commercial_showroom_airlock__full__raw_NEW.jpg` | `full` (1x1) | `raw` | `opaque` / `normal` | Kommerzieller Vorraum: links Hygiene-Umziehschleuse (Anzüge/Spinde/Waschbecken), rechts Samen- & Stecklings-Verkaufstresen |
+| `02b` | `1797373780446.jpg` | `l0_behind` | `game_assets/scenes/S02_seedshop/l0_behind/commercial_counter_closeup__full__raw_NEW.jpg` | `full` (1x1) | `raw` | `opaque` / `normal` | Nahansicht Samen- & Stecklings-Verkaufstresen (ohne Topfpflanzen im Verkaufsraum) |
+| `03` | `1797373690456.jpg` | `l2_dynamic` | `game_assets/scenes/S02_seedshop/l2_dynamic/airlock_door_states__grid4x1__xl_NEW.jpg` | `grid4x1` (4x1 (4 states)) | `xl` | `magenta_#FF00FF` / `normal` | Reinraum-Schleusentür mit Sichtfenster: [1] geschlossen, [2] ~25°, [3] ~55°, [4] ~85° geöffnet |
+| `04` | `1797373693145.jpg` | `l2_dynamic` | `game_assets/scenes/S02_seedshop/l2_dynamic/grow_tables_benches__grid4x1__xl_NEW.jpg` | `grid4x1` (4x1 (4 cells)) | `xl` | `magenta_#FF00FF` / `normal` | 4x1-Möbel-Set (leer, einheitliche Standlinie): [1] Ebbe-Flut-Tisch, [2] Edelstahl-Werkbank, [3] 3-Ebenen-Anzuchtregal, [4] 100-L-Tank |
+| `04b` | `1797373726017.jpg` | `l2_dynamic` | `game_assets/scenes/S02_seedshop/l2_dynamic/grow_tables_benches_2x2__grid2x2__xl_NEW.jpg` | `grid2x2` (2x2 (4 cells)) | `xl` | `magenta_#FF00FF` / `normal` | 2x2-Variante der 4 leeren Möbel-Props (höhere Einzelzellen-Auflösung): R1 Tisch & Werkbank · R2 Regal & 100-L-Tank |
+| `05` | `1797373695914.jpg` | `l2_dynamic` | `game_assets/scenes/S02_seedshop/l2_dynamic/mother_plants_set_a__grid3x2__xl_NEW.jpg` | `grid3x2` (3x2 (6 cells)) | `xl` | `magenta_#FF00FF` / `normal` | 6 rein vegetative Bonsai-Mutterpflanzen (25-L-Stofftöpfe, verholzte Stämme): R1 Mainline, gewunden, Kuppel · R2 frisch geschnitten, LST, kompakt |
+| `05b` | `1797373733328.jpg` | `l2_dynamic` | `game_assets/scenes/S02_seedshop/l2_dynamic/mother_plants_set_b__grid2x2__xl_NEW.jpg` | `grid2x2` (2x2 (4 cells)) | `xl` | `magenta_#FF00FF` / `normal` | 4 rein vegetative Mutterpflanzen (2x2-Set, 25-L-Stofftöpfe): R1 buschig & luftig · R2 Bonsai & frisch geschnitten |
+| `06` | `1797373736885.jpg` | `l2_dynamic` | `game_assets/scenes/S02_seedshop/l2_dynamic/led_bars_climate_xl__grid2x2__xl_NEW.jpg` | `grid2x2` (2x2 (4 cells)) | `xl` | `magenta_#FF00FF` / `normal` | R1: [1] Bar-LED AUS, [2] Bar-LED AN · R2: [1] Profi-AKF + EC-Rohrventilator, [2] mobiler Luftentfeuchter |
+| `07` | `1797373740725.jpg` | `l2_dynamic` | `game_assets/scenes/S02_seedshop/l2_dynamic/propagation_domes_m__grid3x2__m_NEW.jpg` | `grid3x2` (3x2 (6 cells)) | `m` | `magenta_#FF00FF` / `normal` | R1: Mini-Gewächshaus, frisches Tray, bewurzeltes Tray · R2: Aero-Kloner, Heizmatte+Schale, gestapelte Euroboxen |
+| `08` | `1797373747497.jpg` | `l2_dynamic` | `game_assets/scenes/S02_seedshop/l2_dynamic/hygiene_station_m__grid3x2__m_NEW.jpg` | `grid3x2` (3x2 (6 cells)) | `m` | `magenta_#FF00FF` / `normal` | R1: Wand-Hygienestation, Laborkittel, Quarantäne-Minizelt · R2: Luftbefeuchter AUS, Tretmülleimer, Wandwaschbecken |
+| `09` | `1797373750515.jpg` | `l2_dynamic` | `game_assets/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs__grid4x3__xs_NEW.jpg` | `grid4x3` (4x3 (12 cells)) | `xs` | `magenta_#FF00FF` / `normal` | 12 Werkzeuge ohne Text: R1 Schere, Skalpell, Sprüher, Iso · R2 Gel, Handschuhe, pH/EC, Hygro · R3 Klebetafel, Lupe, Etiketten, Tablett |
+| `12a` | `1797365855555.jpg` | `l2_dynamic` | `game_assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f1__grid3x2__xl_NEW.jpg` | `grid3x2` (3x2 (6 plants, Wind Frame 1/6 Base)) | `xl` | `magenta_#FF00FF` / `normal` | Wind-Frame 1/6 (Basis): 6 sehr große, stark verholzte rein vegetative Bonsai-Mutterpflanzen (40-L-Töpfe) |
+| `12b` | `1797373792058.jpg` | `l2_dynamic` | `game_assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f2__grid3x2__xl_NEW.jpg` | `grid3x2` (3x2 (6 plants, Wind Frame 2/6)) | `xl` | `magenta_#FF00FF` / `normal` | Wind-Frame 2/6: 6 große verholzte Bonsai-Mutterpflanzen (Blattbewegung Phase 2) |
+| `12c` | `1797373837696.jpg` | `l2_dynamic` | `game_assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f3__grid3x2__xl_NEW.jpg` | `grid3x2` (3x2 (6 plants, Wind Frame 3/6)) | `xl` | `magenta_#FF00FF` / `normal` | Wind-Frame 3/6: 6 große verholzte Bonsai-Mutterpflanzen (leichte Rechtsbewegung der Blätter) |
+| `12d` | `1797373839641.jpg` | `l2_dynamic` | `game_assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f4__grid3x2__xl_NEW.jpg` | `grid3x2` (3x2 (6 plants, Wind Frame 4/6)) | `xl` | `magenta_#FF00FF` / `normal` | Wind-Frame 4/6: 6 große verholzte Bonsai-Mutterpflanzen (mittlere Rechtsbewegung der Blätter) |
+| `12e` | `1797373842651.jpg` | `l2_dynamic` | `game_assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f5__grid3x2__xl_NEW.jpg` | `grid3x2` (3x2 (6 plants, Wind Frame 5/6)) | `xl` | `magenta_#FF00FF` / `normal` | Wind-Frame 5/6: 6 große verholzte Bonsai-Mutterpflanzen (Peak-Ausschlag nach rechts) |
+| `12f` | `1797373845325.jpg` | `l2_dynamic` | `game_assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f6__grid3x2__xl_NEW.jpg` | `grid3x2` (3x2 (6 plants, Wind Frame 6/6)) | `xl` | `magenta_#FF00FF` / `normal` | Wind-Frame 6/6: 6 große verholzte Bonsai-Mutterpflanzen (Gegenbewegung/Rückschwung nach links) |
+| `13` | `1797373798473.jpg` | `l2_dynamic` | `game_assets/scenes/S02_seedshop/l2_dynamic/clip_fan_loop__loop3x2__s_NEW.jpg` | `loop3x2` (3x2 (1 loop x 6 frames)) | `s` | `magenta_#FF00FF` / `normal` | 6-Frame-Rotor-Loop eines weißen Umluft-Clip-Ventilators (single_sequence, 6 Frames) |
+| `14` | `1797373801663.jpg` | `l2_dynamic` | `game_assets/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops__loop4x3__s_NEW.jpg` | `loop4x3` (4x3 (3 loops x 4 frames)) | `s` | `magenta_#FF00FF` / `normal` | 3 separate 4-Frame-Loops (row_groups): R1 Luftbefeuchter · R2 blubbernder Aero-Kloner · R3 Klima-Controller-LEDs |
+| `15` | `1797373805801.jpg` | `l2_dynamic` | `game_assets/scenes/S02_seedshop/l2_dynamic/wall_charts_posters__grid3x2__s_NEW.jpg` | `grid3x2` (3x2 (6 cells)) | `s` | `magenta_#FF00FF` / `normal` | 6 textfreie Wandtafeln: R1 Klon-Grafik, Hygiene-Piktogramme, 18/6-Zyklus · R2 Sortenplaner, Klimakurve, Checkliste |
+| `16` | `1797373809325.jpg` | `l2_dynamic` | `game_assets/scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence__loop4x2__s_NEW.jpg` | `loop4x2` (4x2 (2 loops x 4 frames)) | `s` | `magenta_#FF00FF` / `normal` | 2 animierte 4-Frame-Katzen-Sequenzen (row_groups): R1 neugierig an der Schwelle · R2 schlafend auf Eurobox |
+| `17` | `1797373812242.jpg` | `l4_fx_light` | `game_assets/scenes/S02_seedshop/l4_fx_light/veg_led_daylight_on__full__raw_NEW.jpg` | `full` (1x1) | `raw` | `black_#000000` / `screen` | Tageslichtweiße Vegetations-LED-Lichtkegel + 3 Regal-Lichtbänder auf #000000 (BlendMode.screen) |
+| `18` | `1797373816138.jpg` | `l4_fx_light` | `game_assets/scenes/S02_seedshop/l4_fx_light/propagation_shelf_glow__full__raw_NEW.jpg` | `full` (1x1) | `raw` | `black_#000000` / `screen` | Kühlweißer Arbeits-/Standby-LED-Schein für Anzuchtregal & Werkbank auf #000000 (BlendMode.screen) |
+| `19` | `1797373819340.jpg` | `l4_fx_light` | `game_assets/scenes/S02_seedshop/l4_fx_light/airlock_showroom_spill__full__raw_NEW.jpg` | `full` (1x1) | `raw` | `black_#000000` / `screen` | Lichteinfall aus der linken Schleusentür + sanfter Schein durch das Sichtfenster auf #000000 (BlendMode.screen) |
+
+## 2. Botanik-, Hygiene- & Flutter/Flame-Integrationshinweise
+
+1. **Botanik- & Reinraum-Protokoll (`18/6` rein vegetativ):**
+   - Alle Mutterpflanzen in `mother_plants_set_a`, `mother_plants_set_b` sowie den 6 Wind-Sheets `mother_plants_giant_woody_wind_f1` bis `f6` sind rein vegetativ (starke holzige Bonsai-Stämme, gesägte 5–7-teilige Fingerblätter, ohne Blüten/Buds).
+   - Der kommerzielle Verkaufsraum (`commercial_showroom_airlock` & `commercial_counter_closeup`) bleibt frei von Topfpflanzen; Besucher blicken durch das Sichtfenster in den Reinraum oder passieren links die Hygiene-Umziehschleuse.
+2. **Layer-Aufbau & Ausstanz-Masken (`l0_behind` → `l4_fx_light`):**
+   - `l0_behind`: `commercial_showroom_airlock` liegt direkt hinter den beiden hellblau ausgestanzten Öffnungen von `cleanplate` (Schleusentür `x: 0.135..0.270`, Sichtfenster `x: 0.345..0.655`). Ein Klick auf das Sichtfenster wechselt in die Tresen-Nahansicht `commercial_counter_closeup`.
+   - `l2_dynamic`: Möbel aus `grow_tables_benches` (oder der 2×2-Variante `grow_tables_benches_2x2`) mit `anchor: bottom_center` platzieren; Mutterpflanzen auf `mother_slot_01..04`, Anzucht-Trays aus `propagation_domes_m` auf `rack_tier1..3`.
+   - `l4_fx_light`: `veg_led_daylight_on`, `propagation_shelf_glow` und `airlock_showroom_spill` liegen auf reinem `#000000` (kein Chroma-Keying) und werden mit `BlendMode.screen` (bzw. `BlendMode.plus`) gerendert.
+3. **Blatt-Wind-Animation (`mother_plants_giant_woody_wind_f1` → `f6`):**
+   - Alle 6 `3×2`-Sheets sind zellengenau registriert. Pro Pflanzen-Index `k ∈ {0..5}` werden die gleichnamigen Zellen als `SpriteAnimation` (`3–5 FPS`, zyklisch oder Ping-Pong) abgespielt, sobald der Umluft-Ventilator (`clip_fan_loop`) aktiv ist.
+4. **Loop-Sheets (`loopCxR`):**
+   - `clip_fan_loop` (`loop3x2`): 1 Sequenz × 6 Frames (`single_sequence`).
+   - `cellar_micro_loops` (`loop4x3`): 3 zeilenweise Loops × 4 Frames (`row_groups`: Luftbefeuchter, Aero-Kloner, Klima-Controller).
+   - `cellar_cat_sequence` (`loop4x2`): 2 zeilenweise Loops × 4 Frames (`row_groups`: Katze neugierig an der Schwelle, Katze schlafend auf Eurobox).
