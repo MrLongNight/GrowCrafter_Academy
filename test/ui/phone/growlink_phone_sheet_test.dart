@@ -36,14 +36,14 @@ void main() {
       },
       capabilities: capabilities,
       config: SmartMonitorConfig.empty,
-      remoteReadings: const {'Temperatur': 24},
+      remoteReadings: const {'temperatureCelsius': 24},
       onConfigChanged: (value) => changed = value,
       onManualReminder: (_) async => true,
       onEnableSmartAlerts: () async { permissionAsked = true; return true; },
     ))));
     expect(find.byKey(const Key('growlink-no-sensor')), findsNothing);
     expect(find.byKey(const Key('growlink-alarm-tempHigh')), findsOneWidget);
-    expect(find.text('Temperatur'), findsOneWidget);
+    expect(find.text('temperatureCelsius'), findsOneWidget);
     await tester.tap(find.byKey(const Key('growlink-alarm-tempHigh')));
     await tester.pumpAndSettle();
     expect(permissionAsked, isTrue);
