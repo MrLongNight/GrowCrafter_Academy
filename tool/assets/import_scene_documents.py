@@ -37,9 +37,12 @@ def _infer_explicit_sequence_layouts(data: dict[str, Any]) -> list[tuple[str, st
         mode = str(asset.get("mode") or "").casefold()
         if not mode.startswith("loop"):
             continue
+        mode_match = re.fullmatch(r"loop(\d+)x(\d+)", mode)
+        cols = asset.get("columns")
+        if not isinstance(cols, int) or isinstance(cols, bool):
+            cols = int(mode_match.group(1)) if mode_match else None
         rows = asset.get("rows")
         if not isinstance(rows, int) or isinstance(rows, bool):
-            mode_match = re.fullmatch(r"loop(\d+)x(\d+)", mode)
             rows = int(mode_match.group(2)) if mode_match else None
         if not isinstance(rows, int) or rows <= 1:
             continue
@@ -62,9 +65,10 @@ def _infer_explicit_sequence_layouts(data: dict[str, Any]) -> list[tuple[str, st
                 # compact single-entry descriptions spanning multiple sheet rows.
                 layout = "single_sequence"
         if layout is None and isinstance(asset.get("grid_or_frames"), str):
+            grid_text = asset["grid_or_frames"]
             grid_match = re.search(
                 r"\(\s*(\d+)\s+(?:loops?|sequences?)\b",
-                asset["grid_or_frames"],
+                grid_text,
                 re.IGNORECASE,
             )
             if grid_match:
@@ -73,6 +77,27 @@ def _infer_explicit_sequence_layouts(data: dict[str, Any]) -> list[tuple[str, st
                     layout = "single_sequence"
                 elif sequence_count == rows:
                     layout = "row_groups"
+            if layout is None:
+                mult_match = re.search(
+                    r"\(\s*(\d+)\s*[x×]\s*(\d+)\s*-?\s*frames?\s+(?:loops?|sequences?)\b",
+                    grid_text,
+                    re.IGNORECASE,
+                )
+                if mult_match:
+                    sequence_count = int(mult_match.group(1))
+                    frames_per_seq = int(mult_match.group(2))
+                    if sequence_count == 1 and (cols is None or frames_per_seq == cols * rows):
+                        layout = "single_sequence"
+                    elif sequence_count == rows and (cols is None or frames_per_seq == cols):
+                        layout = "row_groups"
+            if layout is None and isinstance(cols, int) and cols > 0:
+                total_match = re.search(
+                    r"\(\s*(\d+)\s+frames?\b",
+                    grid_text,
+                    re.IGNORECASE,
+                )
+                if total_match and int(total_match.group(1)) == cols * rows:
+                    layout = "single_sequence"
         if layout is None:
             continue
         asset["layout"] = layout

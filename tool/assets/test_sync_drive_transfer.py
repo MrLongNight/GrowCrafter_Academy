@@ -677,4 +677,43 @@ class StrictSceneIdContractTests(unittest.TestCase):
                 )
             seen[key] = target
 
+    def test_logical_layer_asset_markdown_table_validates_and_fails_closed_on_mismatch(self):
+        import json, tempfile
+        from pathlib import Path
+        from sync_drive_transfer import validate_scene_document_pair
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            manifest = root / "S03_wohnzimmer_manifest.json"
+            guide = root / "S03_wohnzimmer_summary.md"
+            manifest.write_text(json.dumps({
+                "scene_id": "S03_wohnzimmer",
+                "assets": [
+                    {
+                        "index": 1,
+                        "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l1_base/cleanplate__full__raw_NEW.jpg",
+                    },
+                    {
+                        "index": 2,
+                        "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/tv_weather__loop4x3__m_NEW.jpg",
+                    },
+                ],
+            }), encoding="utf-8")
+            guide.write_text(
+                "| Nr. | Asset | Layer | Format |\n|---|---|---|---|\n"
+                "| 01 | `l1_base/cleanplate` | `l1_base` | `full` |\n"
+                "| 02 | `l2_dynamic/tv_weather` | `l2_dynamic` | `4x3-Sequenz` |\n",
+                encoding="utf-8",
+            )
+            self.assertEqual(validate_scene_document_pair(manifest, guide, "S03_wohnzimmer"), 2)
+
+            guide.write_text(
+                "| Nr. | Asset | Layer | Format |\n|---|---|---|---|\n"
+                "| 01 | `l1_base/cleanplate` | `l1_base` | `full` |\n",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValueError, "inventory mismatch.*tv_weather"):
+                validate_scene_document_pair(manifest, guide, "S03_wohnzimmer")
+
+
 

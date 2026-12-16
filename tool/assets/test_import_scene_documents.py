@@ -582,6 +582,57 @@ class SceneDocumentImportTests(unittest.TestCase):
             self.assertEqual(layouts["14"], "row_groups")
             self.assertEqual(layouts["16"], "row_groups")
 
+    def test_infers_loop_layouts_from_s03_grid_or_frames_variants(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            source = base / "transfer"
+            source.mkdir()
+            root = base / "game_assets"
+            manifest = {
+                "scene_id": "S03_wohnzimmer",
+                "assets": [
+                    {
+                        "index": 13,
+                        "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/anim_fan_ceiling__loop4x2__m_NEW.jpg",
+                        "layer": "l2_dynamic",
+                        "mode": "loop4x2",
+                        "columns": 4,
+                        "rows": 2,
+                        "frame_count": 8,
+                        "grid_or_frames": "4x2 (2x 4-frame loops)",
+                        "blend_mode": "normal",
+                        "anchor": "center",
+                    },
+                    {
+                        "index": 32,
+                        "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l2_dynamic/tv_boot_langdumm__loop4x3__m_NEW.jpg",
+                        "layer": "l2_dynamic",
+                        "mode": "loop4x3",
+                        "columns": 4,
+                        "rows": 3,
+                        "frame_count": 12,
+                        "grid_or_frames": "4x3 (12 frames, 16:9 cells)",
+                        "blend_mode": "normal",
+                        "anchor": "center",
+                    },
+                ],
+            }
+            (source / "S03_wohnzimmer_manifest.json").write_text(
+                json.dumps(manifest), encoding="utf-8"
+            )
+            (source / "S03_wohnzimmer_summary.md").write_text(
+                "# S03_wohnzimmer", encoding="utf-8"
+            )
+
+            import_scene_documents(source, root, scene_id="S03_wohnzimmer")
+
+            index = json.loads(
+                (root / "scenes/S03_wohnzimmer/ASSET_IMPORT_INDEX.json").read_text(encoding="utf-8")
+            )
+            layouts = {asset["id"]: asset["layout"] for asset in index["assets"]}
+            self.assertEqual(layouts["anim_fan_ceiling"], "row_groups")
+            self.assertEqual(layouts["tv_boot_langdumm"], "single_sequence")
+
 
 if __name__ == "__main__":
     unittest.main()

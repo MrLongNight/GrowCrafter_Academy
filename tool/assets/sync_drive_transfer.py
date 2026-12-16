@@ -705,6 +705,7 @@ def validate_scene_document_pair(manifest_path: Path, summary_path: Path, scene_
     try: guide = Path(summary_path).read_text(encoding="utf-8-sig")
     except (OSError, UnicodeError) as exc: raise ValueError(f"Cannot read {scene_id} guide: {exc}") from exc
     guide_names = set()
+    guide_logical = set()
     for line in guide.splitlines():
         if "|" not in line: continue
         for cell in line.split("|"):
@@ -714,10 +715,29 @@ def validate_scene_document_pair(manifest_path: Path, summary_path: Path, scene_
                 if "--" in name and name.lower().startswith(("scenes--", "sprites--", "audio--", "style_anchors--")):
                     name = name.split("--")[-1]
                 guide_names.add(name)
-    manifest_names = {Path(path).name for path in paths}
-    missing, extra = sorted(manifest_names - guide_names), sorted(guide_names - manifest_names)
-    if missing or extra:
-        raise ValueError(f"{scene_id} inventory mismatch: JSON={len(manifest_names)}, Markdown={len(guide_names)}, missing={missing}, extra={extra}")
+            elif re.fullmatch(r"l\d+_[a-z0-9_]+/[A-Za-z0-9_.-]+", value):
+                guide_logical.add(value)
+    if guide_names:
+        manifest_names = {Path(path).name for path in paths}
+        missing, extra = sorted(manifest_names - guide_names), sorted(guide_names - manifest_names)
+        if missing or extra:
+            raise ValueError(f"{scene_id} inventory mismatch: JSON={len(manifest_names)}, Markdown={len(guide_names)}, missing={missing}, extra={extra}")
+    elif guide_logical:
+        manifest_logical = set()
+        for path in paths:
+            parts = PurePosixPath(path.replace("\\", "/")).parts
+            if len(parts) >= 5:
+                layer = parts[3]
+                base = PurePosixPath(parts[-1]).stem.split("__", 1)[0]
+                manifest_logical.add(f"{layer}/{base}")
+            else:
+                manifest_logical.add(PurePosixPath(path.replace("\\", "/")).stem.split("__", 1)[0])
+        missing, extra = sorted(manifest_logical - guide_logical), sorted(guide_logical - manifest_logical)
+        if missing or extra:
+            raise ValueError(f"{scene_id} inventory mismatch: JSON={len(manifest_logical)}, Markdown={len(guide_logical)}, missing={missing}, extra={extra}")
+    else:
+        manifest_names = {Path(path).name for path in paths}
+        raise ValueError(f"{scene_id} inventory mismatch: JSON={len(manifest_names)}, Markdown=0, missing={sorted(manifest_names)}, extra=[]")
     return len(assets)
 
 def sync_transfer(folder_id: str = FOLDER_ID, root: str | Path = "game_assets",
