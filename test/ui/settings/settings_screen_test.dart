@@ -219,4 +219,134 @@ void main() {
     examsEnabled.dispose();
     timeFactor.dispose();
   });
+
+  testWidgets('shows app version, backup dialog, log export and debug guard', (
+    tester,
+  ) async {
+    final locale = ValueNotifier<Locale?>(const Locale('de'));
+    final examsEnabled = ValueNotifier(true);
+    final timeFactor = ValueNotifier(SpeedFactor.x1);
+    var logExports = 0;
+    var debugOpened = 0;
+    String? importedPayload;
+
+    Widget buildApp({required bool debugEnabled}) => MaterialApp(
+      locale: const Locale('de'),
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ],
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: SettingsScreen(
+        selectedLocale: locale,
+        onLocaleChanged: (_) {},
+        examsEnabled: examsEnabled,
+        onExamsEnabledChanged: (_) {},
+        timeFactor: timeFactor,
+        onTimeFactorChanged: (_) {},
+        onDeleteSave: () async {},
+        appVersion: '1.2.3+9',
+        onExportSave: () async => '{"schemaVersion":8}',
+        onImportSave: (raw) async {
+          if (raw.contains('bad')) return 'Ungültiges JSON';
+          importedPayload = raw;
+          return null;
+        },
+        onExportLogs: () async {
+          logExports++;
+          return '/tmp/growcrafter.log';
+        },
+        onOpenDebugMenu: () => debugOpened++,
+        debugMenuEnabled: debugEnabled,
+      ),
+    );
+
+    // Release mode: debug menu button must not be rendered.
+    await tester.pumpWidget(buildApp(debugEnabled: false));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('settings-debug-menu')), findsNothing);
+
+    final versionTile = find.byKey(const Key('settings-app-version'));
+    await tester.ensureVisible(versionTile);
+    expect(find.text('1.2.3+9'), findsOneWidget);
+
+    // Log export callback triggers and shows SnackBar.
+    final logTile = find.byKey(const Key('settings-export-logs'));
+    await tester.ensureVisible(logTile);
+    await tester.tap(logTile);
+    await tester.pumpAndSettle();
+    expect(logExports, 1);
+    expect(find.textContaining('/tmp/growcrafter.log'), findsOneWidget);
+
+    // Open backup dialog, export JSON, then test import overwrite confirm + error.
+    final backupTile = find.byKey(const Key('settings-backup-open'));
+    await tester.ensureVisible(backupTile);
+    await tester.tap(backupTile);
+    await tester.pumpAndSettle();
+
+    expect(
+      find.byKey(const Key('backup-android-auto-backup-note')),
+      findsOneWidget,
+    );
+    expect(find.byKey(const Key('backup-coins-warning')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('backup-export-trigger')));
+    await tester.pumpAndSettle();
+    expect(find.text('{"schemaVersion":8}'), findsOneWidget);
+
+    // Switch to Import tab and verify invalid payload shows error.
+    await tester.tap(find.text('Import'));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byKey(const Key('backup-import-input')),
+      '{"bad":true}',
+    );
+    await tester.ensureVisible(find.byKey(const Key('backup-import-submit')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('backup-import-submit')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('backup-import-confirm-box')), findsOneWidget);
+    await tester.ensureVisible(
+      find.byKey(const Key('backup-import-confirm-action')),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('backup-import-confirm-action')));
+    await tester.pumpAndSettle();
+    expect(find.text('Ungültiges JSON'), findsOneWidget);
+    expect(importedPayload, isNull);
+
+    // Valid payload succeeds after confirmation.
+    await tester.ensureVisible(find.byKey(const Key('backup-import-input')));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byKey(const Key('backup-import-input')),
+      '{"schemaVersion":8}',
+    );
+    await tester.ensureVisible(find.byKey(const Key('backup-import-submit')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('backup-import-submit')));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(
+      find.byKey(const Key('backup-import-confirm-action')),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('backup-import-confirm-action')));
+    await tester.pumpAndSettle();
+    expect(importedPayload, '{"schemaVersion":8}');
+
+    // Close dialog and verify debug menu renders when debugEnabled is true.
+    await tester.tap(find.text('Abbrechen'));
+    await tester.pumpAndSettle();
+
+    await tester.pumpWidget(buildApp(debugEnabled: true));
+    await tester.pumpAndSettle();
+    final debugTile = find.byKey(const Key('settings-debug-menu'));
+    await tester.ensureVisible(debugTile);
+    await tester.tap(debugTile);
+    await tester.pump();
+    expect(debugOpened, 1);
+
+    locale.dispose();
+    examsEnabled.dispose();
+    timeFactor.dispose();
+  });
 }
