@@ -390,7 +390,7 @@ class GameAssetPipelineTests(unittest.TestCase):
         self.assertIn("if: success() && !cancelled() && inputs.dry_run == false", commit_step)
         self.assertIn('process_status="$(cat build/scene_process_exit_code', commit_step)
         self.assertIn('qa_status="$(cat build/scene_qa_validation_exit_code', commit_step)
-        self.assertIn("Publishing skipped because processing/QA did not pass", commit_step)
+        self.assertIn("Veröffentlichung übersprungen: Processing-Exitcode=", commit_step)
         self.assertIn('result.get("unwaived_fail_frames", result.get("fail_frames", []))', workflow)
 
     def test_one_scene_run_summary_reports_failed_step_and_publish_root_cause(self):
