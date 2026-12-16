@@ -2,9 +2,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
 import 'package:growcrafter_academy/core/journal/grow_journal.dart';
 import 'package:growcrafter_academy/core/journal/journal_sample.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/ui/comic/comic_device_frames.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Displays recorded environment samples and player actions from `GrowJournal`.
 class JournalScreen extends ConsumerWidget {
