@@ -79,6 +79,10 @@ flutter:
     - assets/scenes/S01_growshop/l2_dynamic/
     - assets/scenes/S01_growshop/l3_occlusion/
     - assets/scenes/S01_growshop/l4_fx_light/
+    - assets/scenes/S02_seedshop/l0_behind/
+    - assets/scenes/S02_seedshop/l1_base/
+    - assets/scenes/S02_seedshop/l2_dynamic/
+    - assets/scenes/S02_seedshop/l4_fx_light/
     - assets/sprites/
     - assets/audio/equipment/
     - assets/audio/music/

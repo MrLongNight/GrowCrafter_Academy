@@ -1,7 +1,7 @@
 {
   "assets": [
     {
-      "file": "airlock_showroom_spill_full_QA.webp",
+      "file": "airlock_showroom_spill_full_OK.webp",
       "w": 1920,
       "h": 1080,
       "anchor": "center",
@@ -9,7 +9,7 @@
       "offset_y": 0,
       "frames": 1,
       "sha256": "5a8e2ccf66cfb3de6c4c302a1f45478b605f5b6533c0bc8675156e07c0ee81a1",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "19",
@@ -67,10 +67,12 @@
       "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
       "blend_mode": "screen",
       "layer": "l4_fx_light",
-      "background": "black_#000000"
+      "background": "black_#000000",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "propagation_shelf_glow_full_QA.webp",
+      "file": "propagation_shelf_glow_full_OK.webp",
       "w": 1920,
       "h": 1080,
       "anchor": "center",
@@ -78,7 +80,7 @@
       "offset_y": 0,
       "frames": 1,
       "sha256": "78b72762c4a864e00d89c04fd8f98d0a902b92f811a1ef9d9bd53a35aef81749",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "18",
@@ -136,10 +138,12 @@
       "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
       "blend_mode": "screen",
       "layer": "l4_fx_light",
-      "background": "black_#000000"
+      "background": "black_#000000",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "veg_led_daylight_on_full_QA.webp",
+      "file": "veg_led_daylight_on_full_OK.webp",
       "w": 1920,
       "h": 1080,
       "anchor": "center",
@@ -147,7 +151,7 @@
       "offset_y": 0,
       "frames": 1,
       "sha256": "f000ff9701976e57bc525a28c5423d286eb23d683f7cc06dafa97f05bd3a06e8",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "17",
@@ -205,7 +209,9 @@
       "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
       "blend_mode": "screen",
       "layer": "l4_fx_light",
-      "background": "black_#000000"
+      "background": "black_#000000",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     }
   ]
 }

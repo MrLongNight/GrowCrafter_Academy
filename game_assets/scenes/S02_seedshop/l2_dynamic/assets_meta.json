@@ -1,7 +1,7 @@
 {
   "assets": [
     {
-      "file": "airlock_door_states_01_trans_QA.webp",
+      "file": "airlock_door_states_01_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -9,7 +9,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "0916bfc1b7fe53a3f4b274c8f20baf89b5f3b21c0f26a3335a1d78434e28d8ea",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "03",
@@ -88,10 +88,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 32,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/airlock_door_states__grid4x1__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/airlock_door_states__grid4x1__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/airlock_door_states__grid4x1__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "airlock_door_states_02_trans_QA.webp",
+      "file": "airlock_door_states_02_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -99,7 +101,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "548379323dd39d2940166aebff6840bdd1f990485da35d04daebdd1d241be4ec",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "03",
@@ -178,10 +180,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 20,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/airlock_door_states__grid4x1__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/airlock_door_states__grid4x1__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/airlock_door_states__grid4x1__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "airlock_door_states_03_trans_QA.webp",
+      "file": "airlock_door_states_03_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -189,7 +193,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "95fdc4588cc1ce57b42613aa59e84dd0143d4011481fbe0a00b84cc1b253ea71",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "03",
@@ -268,10 +272,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 35,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/airlock_door_states__grid4x1__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/airlock_door_states__grid4x1__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/airlock_door_states__grid4x1__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "airlock_door_states_04_trans_QA.webp",
+      "file": "airlock_door_states_04_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -279,7 +285,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "6a6d259c3e6260596e353af52bd4adb9b9ac61e2ea0ec5f6d4ddcca166431285",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "03",
@@ -358,10 +364,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 40,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/airlock_door_states__grid4x1__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/airlock_door_states__grid4x1__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/airlock_door_states__grid4x1__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "cellar_cat_sequence_trans_g01_f01_QA.webp",
+      "file": "cellar_cat_sequence_trans_g01_f01_OK.webp",
       "w": 260,
       "h": 180,
       "anchor": "bottom_center",
@@ -369,7 +377,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "c1370b51ef67b74daa405b1873e3d146241dbb567512ff06a1048f4f9bb789c6",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "loop_group": 1,
       "loop_frame": 1,
@@ -543,10 +551,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 447,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence__loop4x2__s_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence__loop4x2__s_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence__loop4x2__s_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "cellar_cat_sequence_trans_g01_f02_QA.webp",
+      "file": "cellar_cat_sequence_trans_g01_f02_OK.webp",
       "w": 260,
       "h": 180,
       "anchor": "bottom_center",
@@ -554,7 +564,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "575998fc511ffdc2b3176ae55369e2dd66ea105e6836b864ac81e725c3c11126",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "loop_group": 1,
       "loop_frame": 2,
@@ -728,10 +738,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 491,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence__loop4x2__s_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence__loop4x2__s_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence__loop4x2__s_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "cellar_cat_sequence_trans_g01_f03_QA.webp",
+      "file": "cellar_cat_sequence_trans_g01_f03_OK.webp",
       "w": 260,
       "h": 180,
       "anchor": "bottom_center",
@@ -739,7 +751,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "4955813792e5596a9400bb2cd68efc90c590e85218b3fb8c64ba989c36cbe7bb",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "loop_group": 1,
       "loop_frame": 3,
@@ -913,10 +925,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 1302,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence__loop4x2__s_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence__loop4x2__s_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence__loop4x2__s_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "cellar_cat_sequence_trans_g01_f04_QA.webp",
+      "file": "cellar_cat_sequence_trans_g01_f04_OK.webp",
       "w": 260,
       "h": 180,
       "anchor": "bottom_center",
@@ -924,7 +938,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "2283abe6ff7c502640fba24728af64e606a0009a4d4a547c442067e680ea28cb",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "loop_group": 1,
       "loop_frame": 4,
@@ -1098,10 +1112,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 449,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence__loop4x2__s_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence__loop4x2__s_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence__loop4x2__s_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "cellar_cat_sequence_trans_g02_f01_QA.webp",
+      "file": "cellar_cat_sequence_trans_g02_f01_OK.webp",
       "w": 260,
       "h": 180,
       "anchor": "bottom_center",
@@ -1109,7 +1125,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "4d4fbe1eb213f5d9354715deb1ebdd0bb841171471e69af88c38c8cdb59f869d",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "loop_group": 2,
       "loop_frame": 1,
@@ -1283,10 +1299,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 207,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence__loop4x2__s_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence__loop4x2__s_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence__loop4x2__s_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "cellar_cat_sequence_trans_g02_f02_QA.webp",
+      "file": "cellar_cat_sequence_trans_g02_f02_OK.webp",
       "w": 260,
       "h": 180,
       "anchor": "bottom_center",
@@ -1294,7 +1312,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "b1eb864349eab59ebc92b3b866e4925d1ee3d53f11b5e394289e8ff33ba3832c",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "loop_group": 2,
       "loop_frame": 2,
@@ -1468,10 +1486,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 394,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence__loop4x2__s_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence__loop4x2__s_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence__loop4x2__s_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "cellar_cat_sequence_trans_g02_f03_QA.webp",
+      "file": "cellar_cat_sequence_trans_g02_f03_OK.webp",
       "w": 260,
       "h": 180,
       "anchor": "bottom_center",
@@ -1479,7 +1499,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "02527d88560d34ad766917ac96438f5aa6fd88f0ca84d6cd0a411939d0935145",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "loop_group": 2,
       "loop_frame": 3,
@@ -1653,10 +1673,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 265,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence__loop4x2__s_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence__loop4x2__s_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence__loop4x2__s_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "cellar_cat_sequence_trans_g02_f04_QA.webp",
+      "file": "cellar_cat_sequence_trans_g02_f04_OK.webp",
       "w": 260,
       "h": 180,
       "anchor": "bottom_center",
@@ -1664,7 +1686,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "b824f454b8bb77522466fbf90a0a3e437041ebe4953409dd7848830a9e241bf3",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "loop_group": 2,
       "loop_frame": 4,
@@ -1838,10 +1860,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 182,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence__loop4x2__s_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence__loop4x2__s_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence__loop4x2__s_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "cellar_micro_loops_trans_g01_f01_QA.webp",
+      "file": "cellar_micro_loops_trans_g01_f01_OK.webp",
       "w": 260,
       "h": 180,
       "anchor": "bottom_center",
@@ -1849,7 +1873,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "22d4c2ec777039932597d752af853e782cd35b38120def20321a46045ce9b229",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "loop_group": 1,
       "loop_frame": 1,
@@ -2062,10 +2086,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 1174,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops__loop4x3__s_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops__loop4x3__s_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops__loop4x3__s_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "cellar_micro_loops_trans_g01_f02_QA.webp",
+      "file": "cellar_micro_loops_trans_g01_f02_OK.webp",
       "w": 260,
       "h": 180,
       "anchor": "bottom_center",
@@ -2073,7 +2099,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "cb9dce89432b57cb37faef01410b3ab304bfc9b3fce29b4bfa4c9831927be029",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "loop_group": 1,
       "loop_frame": 2,
@@ -2286,10 +2312,12 @@
       "key_stage_b_enclosed_pixels": 184,
       "key_stage_b_edge_pixels": 16947,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops__loop4x3__s_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops__loop4x3__s_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops__loop4x3__s_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "cellar_micro_loops_trans_g01_f03_QA.webp",
+      "file": "cellar_micro_loops_trans_g01_f03_OK.webp",
       "w": 260,
       "h": 180,
       "anchor": "bottom_center",
@@ -2297,7 +2325,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "613d0b4b04f90ee4dc5124fedfb8ed25904fb94d01deec9f0f12aeab2c40e2eb",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "loop_group": 1,
       "loop_frame": 3,
@@ -2510,10 +2538,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 26435,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops__loop4x3__s_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops__loop4x3__s_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops__loop4x3__s_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "cellar_micro_loops_trans_g01_f04_QA.webp",
+      "file": "cellar_micro_loops_trans_g01_f04_OK.webp",
       "w": 260,
       "h": 180,
       "anchor": "bottom_center",
@@ -2521,7 +2551,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "6e0f11b6ef89606e983fa23b92c41aac30bbebf7f8fed44936346a72b4813888",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "loop_group": 1,
       "loop_frame": 4,
@@ -2734,10 +2764,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 35359,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops__loop4x3__s_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops__loop4x3__s_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops__loop4x3__s_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "cellar_micro_loops_trans_g02_f01_QA.webp",
+      "file": "cellar_micro_loops_trans_g02_f01_OK.webp",
       "w": 260,
       "h": 180,
       "anchor": "bottom_center",
@@ -2745,7 +2777,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "86c6c6b674e767c1c0ebb6f56e2bd25ec568a1deebc757ca0b372bc2feb4a2ef",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "loop_group": 2,
       "loop_frame": 1,
@@ -2958,10 +2990,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 17,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops__loop4x3__s_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops__loop4x3__s_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops__loop4x3__s_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "cellar_micro_loops_trans_g02_f02_QA.webp",
+      "file": "cellar_micro_loops_trans_g02_f02_OK.webp",
       "w": 260,
       "h": 180,
       "anchor": "bottom_center",
@@ -2969,7 +3003,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "5ab7beabb474f45b10d9b25dd7343f2e853a5864153ac31ce5a949ab411a7597",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "loop_group": 2,
       "loop_frame": 2,
@@ -3182,10 +3216,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 21,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops__loop4x3__s_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops__loop4x3__s_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops__loop4x3__s_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "cellar_micro_loops_trans_g02_f03_QA.webp",
+      "file": "cellar_micro_loops_trans_g02_f03_OK.webp",
       "w": 260,
       "h": 180,
       "anchor": "bottom_center",
@@ -3193,7 +3229,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "c3be0c6ee66f847ea16f59a1913de13798e56aa5faf43a7bd5fccf676396e815",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "loop_group": 2,
       "loop_frame": 3,
@@ -3406,10 +3442,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 27,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops__loop4x3__s_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops__loop4x3__s_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops__loop4x3__s_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "cellar_micro_loops_trans_g02_f04_QA.webp",
+      "file": "cellar_micro_loops_trans_g02_f04_OK.webp",
       "w": 260,
       "h": 180,
       "anchor": "bottom_center",
@@ -3417,7 +3455,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "db7f621028dc9c06f53d52aef020d78037d2c7ca00f3cb6b9ec364567c373e7e",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "loop_group": 2,
       "loop_frame": 4,
@@ -3630,10 +3668,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 16,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops__loop4x3__s_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops__loop4x3__s_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops__loop4x3__s_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "cellar_micro_loops_trans_g03_f01_QA.webp",
+      "file": "cellar_micro_loops_trans_g03_f01_OK.webp",
       "w": 260,
       "h": 180,
       "anchor": "bottom_center",
@@ -3641,7 +3681,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "4d50e49de8c40074e94ab691b99db1d13c18ae0b787ae2d81991a08d5d5bdfd2",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "loop_group": 3,
       "loop_frame": 1,
@@ -3854,10 +3894,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 11,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops__loop4x3__s_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops__loop4x3__s_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops__loop4x3__s_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "cellar_micro_loops_trans_g03_f02_QA.webp",
+      "file": "cellar_micro_loops_trans_g03_f02_OK.webp",
       "w": 260,
       "h": 180,
       "anchor": "bottom_center",
@@ -3865,7 +3907,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "e95100504edc98cf4b90ece8d82da011e15225a73cdf97e90359d13cdff4c94c",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "loop_group": 3,
       "loop_frame": 2,
@@ -4078,10 +4120,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 11,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops__loop4x3__s_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops__loop4x3__s_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops__loop4x3__s_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "cellar_micro_loops_trans_g03_f03_QA.webp",
+      "file": "cellar_micro_loops_trans_g03_f03_OK.webp",
       "w": 260,
       "h": 180,
       "anchor": "bottom_center",
@@ -4089,7 +4133,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "dd2997fdd31b59f7146fbc91065f66d3c0ec0590d6f3a8d18c8a35527736de9d",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "loop_group": 3,
       "loop_frame": 3,
@@ -4302,10 +4346,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 6,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops__loop4x3__s_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops__loop4x3__s_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops__loop4x3__s_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "cellar_micro_loops_trans_g03_f04_QA.webp",
+      "file": "cellar_micro_loops_trans_g03_f04_OK.webp",
       "w": 260,
       "h": 180,
       "anchor": "bottom_center",
@@ -4313,7 +4359,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "f3b3615f7066c272b14c894b0d878bcb036907cf3a7be0ddaf28311e085e8c1c",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "loop_group": 3,
       "loop_frame": 4,
@@ -4526,10 +4572,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 10,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops__loop4x3__s_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops__loop4x3__s_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops__loop4x3__s_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "clip_fan_loop_trans_f01_QA.webp",
+      "file": "clip_fan_loop_trans_f01_OK.webp",
       "w": 260,
       "h": 180,
       "anchor": "bottom_center",
@@ -4537,7 +4585,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "9b2faf617931d8da331b7fed39e1740284b8d0022e3e4db9aa6d39d6f5efc006",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "13",
@@ -4682,10 +4730,12 @@
       "key_stage_b_enclosed_pixels": 36541,
       "key_stage_b_edge_pixels": 40965,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/clip_fan_loop__loop3x2__s_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/clip_fan_loop__loop3x2__s_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/clip_fan_loop__loop3x2__s_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "clip_fan_loop_trans_f02_QA.webp",
+      "file": "clip_fan_loop_trans_f02_OK.webp",
       "w": 260,
       "h": 180,
       "anchor": "bottom_center",
@@ -4693,7 +4743,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "43cfb7c37edf2ff31345a886415f90c5c06f5cfde81ffb9d44ac987647f799d0",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "13",
@@ -4838,10 +4888,12 @@
       "key_stage_b_enclosed_pixels": 36480,
       "key_stage_b_edge_pixels": 40048,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/clip_fan_loop__loop3x2__s_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/clip_fan_loop__loop3x2__s_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/clip_fan_loop__loop3x2__s_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "clip_fan_loop_trans_f03_QA.webp",
+      "file": "clip_fan_loop_trans_f03_OK.webp",
       "w": 260,
       "h": 180,
       "anchor": "bottom_center",
@@ -4849,7 +4901,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "1ae74d148005acf6318988c3723253f39ee495724942b8db62fe2f977c1f46fa",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "13",
@@ -4994,10 +5046,12 @@
       "key_stage_b_enclosed_pixels": 38874,
       "key_stage_b_edge_pixels": 42628,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/clip_fan_loop__loop3x2__s_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/clip_fan_loop__loop3x2__s_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/clip_fan_loop__loop3x2__s_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "clip_fan_loop_trans_f04_QA.webp",
+      "file": "clip_fan_loop_trans_f04_OK.webp",
       "w": 260,
       "h": 180,
       "anchor": "bottom_center",
@@ -5005,7 +5059,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "8c97909cc012bfa6b1f3c387e302da6b15b1b50af67df99c843a076c05f501ce",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "13",
@@ -5150,10 +5204,12 @@
       "key_stage_b_enclosed_pixels": 38235,
       "key_stage_b_edge_pixels": 43471,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/clip_fan_loop__loop3x2__s_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/clip_fan_loop__loop3x2__s_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/clip_fan_loop__loop3x2__s_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "clip_fan_loop_trans_f05_QA.webp",
+      "file": "clip_fan_loop_trans_f05_OK.webp",
       "w": 260,
       "h": 180,
       "anchor": "bottom_center",
@@ -5161,7 +5217,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "b3cd5e519de90b593f2279259939da4e92d430bf3636238aa8ca3b1e12cd3b5b",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "13",
@@ -5306,10 +5362,12 @@
       "key_stage_b_enclosed_pixels": 37349,
       "key_stage_b_edge_pixels": 43207,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/clip_fan_loop__loop3x2__s_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/clip_fan_loop__loop3x2__s_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/clip_fan_loop__loop3x2__s_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "clip_fan_loop_trans_f06_QA.webp",
+      "file": "clip_fan_loop_trans_f06_OK.webp",
       "w": 260,
       "h": 180,
       "anchor": "bottom_center",
@@ -5317,7 +5375,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "f74e5868a1bb5ea0135d8452010c9fc53f4ac188bdf72ee71726c7a6c7d3cf4c",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "13",
@@ -5462,10 +5520,12 @@
       "key_stage_b_enclosed_pixels": 36441,
       "key_stage_b_edge_pixels": 40615,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/clip_fan_loop__loop3x2__s_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/clip_fan_loop__loop3x2__s_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/clip_fan_loop__loop3x2__s_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "cloning_tools_xs_01_trans_QA.webp",
+      "file": "cloning_tools_xs_01_trans_OK.webp",
       "w": 120,
       "h": 90,
       "anchor": "center",
@@ -5473,7 +5533,7 @@
       "offset_y": 0,
       "frames": 12,
       "sha256": "42fed639ab24fac5872022670ec08b78b7e7882b792bda19438cbd50da0e3223",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "09",
@@ -5555,10 +5615,12 @@
       "key_stage_b_enclosed_pixels": 682,
       "key_stage_b_edge_pixels": 1146,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs__grid4x3__xs_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs__grid4x3__xs_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs__grid4x3__xs_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "cloning_tools_xs_02_trans_QA.webp",
+      "file": "cloning_tools_xs_02_trans_OK.webp",
       "w": 120,
       "h": 90,
       "anchor": "center",
@@ -5566,7 +5628,7 @@
       "offset_y": 0,
       "frames": 12,
       "sha256": "6bf1cea16f9d08fdf0f36324a4c60254d568d678694889d9af4476acfea74938",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "09",
@@ -5648,10 +5710,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 369,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs__grid4x3__xs_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs__grid4x3__xs_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs__grid4x3__xs_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "cloning_tools_xs_03_trans_QA.webp",
+      "file": "cloning_tools_xs_03_trans_OK.webp",
       "w": 120,
       "h": 90,
       "anchor": "center",
@@ -5659,7 +5723,7 @@
       "offset_y": 0,
       "frames": 12,
       "sha256": "b133bb0a65702b8741a94a18f1b4dacdc80c47f1089af4c1173572402e1b8650",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "09",
@@ -5741,10 +5805,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 11,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs__grid4x3__xs_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs__grid4x3__xs_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs__grid4x3__xs_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "cloning_tools_xs_04_trans_QA.webp",
+      "file": "cloning_tools_xs_04_trans_OK.webp",
       "w": 120,
       "h": 90,
       "anchor": "center",
@@ -5752,7 +5818,7 @@
       "offset_y": 0,
       "frames": 12,
       "sha256": "a3434234832b24843a666832ead76c985e0b4439d641b6113d44962388dfd5cb",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "09",
@@ -5834,10 +5900,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 169,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs__grid4x3__xs_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs__grid4x3__xs_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs__grid4x3__xs_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "cloning_tools_xs_05_trans_QA.webp",
+      "file": "cloning_tools_xs_05_trans_OK.webp",
       "w": 120,
       "h": 90,
       "anchor": "center",
@@ -5845,7 +5913,7 @@
       "offset_y": 0,
       "frames": 12,
       "sha256": "ed7234a153a9567b33299782eeccdf224cdfeca9786e714f61d157319390e3f8",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "09",
@@ -5927,10 +5995,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 84,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs__grid4x3__xs_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs__grid4x3__xs_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs__grid4x3__xs_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "cloning_tools_xs_06_trans_QA.webp",
+      "file": "cloning_tools_xs_06_trans_OK.webp",
       "w": 120,
       "h": 90,
       "anchor": "center",
@@ -5938,7 +6008,7 @@
       "offset_y": 0,
       "frames": 12,
       "sha256": "0ef29a5e82cfe9001e75665aa5f955c323f3631caf8121a1cc4c7437f3cd56c0",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "09",
@@ -6020,10 +6090,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 974,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs__grid4x3__xs_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs__grid4x3__xs_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs__grid4x3__xs_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "cloning_tools_xs_07_trans_QA.webp",
+      "file": "cloning_tools_xs_07_trans_OK.webp",
       "w": 120,
       "h": 90,
       "anchor": "center",
@@ -6031,7 +6103,7 @@
       "offset_y": 0,
       "frames": 12,
       "sha256": "e1cd3628cc990472b873543c2aa8c88e4b8c46f7b577c6ca76dd35cc2d455ca8",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "09",
@@ -6113,10 +6185,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 19,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs__grid4x3__xs_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs__grid4x3__xs_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs__grid4x3__xs_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "cloning_tools_xs_08_trans_QA.webp",
+      "file": "cloning_tools_xs_08_trans_OK.webp",
       "w": 120,
       "h": 90,
       "anchor": "center",
@@ -6124,7 +6198,7 @@
       "offset_y": 0,
       "frames": 12,
       "sha256": "a0cd37814e2760e08eba3e8a0ecbb34c676cc3e634111a77fb4c31d704233e67",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "09",
@@ -6206,10 +6280,12 @@
       "key_stage_b_enclosed_pixels": 116,
       "key_stage_b_edge_pixels": 644,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs__grid4x3__xs_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs__grid4x3__xs_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs__grid4x3__xs_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "cloning_tools_xs_09_trans_QA.webp",
+      "file": "cloning_tools_xs_09_trans_OK.webp",
       "w": 120,
       "h": 90,
       "anchor": "center",
@@ -6217,7 +6293,7 @@
       "offset_y": 0,
       "frames": 12,
       "sha256": "6ea4ebc949d085711b1aa4d82a9bdbe4fb5fb28e5f22ef0b17d54376bc68e263",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "09",
@@ -6299,10 +6375,12 @@
       "key_stage_b_enclosed_pixels": 50,
       "key_stage_b_edge_pixels": 733,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs__grid4x3__xs_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs__grid4x3__xs_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs__grid4x3__xs_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "cloning_tools_xs_10_trans_QA.webp",
+      "file": "cloning_tools_xs_10_trans_OK.webp",
       "w": 120,
       "h": 90,
       "anchor": "center",
@@ -6310,7 +6388,7 @@
       "offset_y": 0,
       "frames": 12,
       "sha256": "3ed8fb3c1a80cb2fd0b779d7c98b43c33e1e9fbd6deaa5ee164882c8d6ac1e6b",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "09",
@@ -6392,10 +6470,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 131,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs__grid4x3__xs_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs__grid4x3__xs_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs__grid4x3__xs_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "cloning_tools_xs_11_trans_QA.webp",
+      "file": "cloning_tools_xs_11_trans_OK.webp",
       "w": 120,
       "h": 90,
       "anchor": "center",
@@ -6403,7 +6483,7 @@
       "offset_y": 0,
       "frames": 12,
       "sha256": "570a2f750aed13b4983559b60641cfef33997e795da01edf44eb1c6df996af88",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "09",
@@ -6485,10 +6565,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 645,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs__grid4x3__xs_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs__grid4x3__xs_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs__grid4x3__xs_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "cloning_tools_xs_12_trans_QA.webp",
+      "file": "cloning_tools_xs_12_trans_OK.webp",
       "w": 120,
       "h": 90,
       "anchor": "center",
@@ -6496,7 +6578,7 @@
       "offset_y": 0,
       "frames": 12,
       "sha256": "5bd6ad68a2bf8aa19d08d2a3912945f841321d0031be5463050094160f35c5d0",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "09",
@@ -6578,10 +6660,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 266,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs__grid4x3__xs_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs__grid4x3__xs_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs__grid4x3__xs_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "grow_tables_benches_01_trans_QA.webp",
+      "file": "grow_tables_benches_01_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -6589,7 +6673,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "df4807888fee0720fd04f2104ed45becbf8adf8134c5cfcea6d2638e277cb312",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "04",
@@ -6671,10 +6755,12 @@
       "key_stage_b_enclosed_pixels": 47245,
       "key_stage_b_edge_pixels": 9263,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/grow_tables_benches__grid4x1__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/grow_tables_benches__grid4x1__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/grow_tables_benches__grid4x1__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "grow_tables_benches_02_trans_QA.webp",
+      "file": "grow_tables_benches_02_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -6682,7 +6768,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "d245f89e9ecbc781937bdfd71539095b290a5eece753def3c440b4a0a5d1cfb1",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "04",
@@ -6764,10 +6850,12 @@
       "key_stage_b_enclosed_pixels": 54075,
       "key_stage_b_edge_pixels": 5966,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/grow_tables_benches__grid4x1__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/grow_tables_benches__grid4x1__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/grow_tables_benches__grid4x1__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "grow_tables_benches_03_trans_QA.webp",
+      "file": "grow_tables_benches_03_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -6775,7 +6863,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "3dc4055e157c9efc4dee1591328abb4974b6239881bb3dba91655db5bc61519f",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "04",
@@ -6857,10 +6945,12 @@
       "key_stage_b_enclosed_pixels": 209121,
       "key_stage_b_edge_pixels": 31121,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/grow_tables_benches__grid4x1__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/grow_tables_benches__grid4x1__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/grow_tables_benches__grid4x1__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "grow_tables_benches_04_trans_QA.webp",
+      "file": "grow_tables_benches_04_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -6868,7 +6958,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "0a4961f7238bbf1c94406eead9764ffe2a40b4acd2c386bd4a72b91cd1c6e0ed",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "04",
@@ -6950,10 +7040,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 281,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/grow_tables_benches__grid4x1__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/grow_tables_benches__grid4x1__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/grow_tables_benches__grid4x1__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "grow_tables_benches_2x2_01_trans_QA.webp",
+      "file": "grow_tables_benches_2x2_01_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -6961,7 +7053,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "f472b330bbaa31f4447079331be3e96e644baa7582231165aaaa7cca00f94d48",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "04b",
@@ -7038,10 +7130,12 @@
       "key_stage_b_enclosed_pixels": 115961,
       "key_stage_b_edge_pixels": 14742,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/grow_tables_benches_2x2__grid2x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/grow_tables_benches_2x2__grid2x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/grow_tables_benches_2x2__grid2x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "grow_tables_benches_2x2_02_trans_QA.webp",
+      "file": "grow_tables_benches_2x2_02_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -7049,7 +7143,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "284bbbd270a49da95a44a6fe04763a67057cdeecbf02b2dce5f4d69d74acb479",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "04b",
@@ -7126,10 +7220,12 @@
       "key_stage_b_enclosed_pixels": 127137,
       "key_stage_b_edge_pixels": 9204,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/grow_tables_benches_2x2__grid2x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/grow_tables_benches_2x2__grid2x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/grow_tables_benches_2x2__grid2x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "grow_tables_benches_2x2_03_trans_QA.webp",
+      "file": "grow_tables_benches_2x2_03_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -7137,7 +7233,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "c958accba8e66b27a049a5286b46e2f131e823fdfc436edb887e9657c44a12ca",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "04b",
@@ -7214,10 +7310,12 @@
       "key_stage_b_enclosed_pixels": 228724,
       "key_stage_b_edge_pixels": 31349,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/grow_tables_benches_2x2__grid2x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/grow_tables_benches_2x2__grid2x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/grow_tables_benches_2x2__grid2x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "grow_tables_benches_2x2_04_trans_QA.webp",
+      "file": "grow_tables_benches_2x2_04_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -7225,7 +7323,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "ac83f92d72d21d3f084a5905c440a01140abcbbc9b0277f207b40278b018a5db",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "04b",
@@ -7302,10 +7400,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 50,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/grow_tables_benches_2x2__grid2x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/grow_tables_benches_2x2__grid2x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/grow_tables_benches_2x2__grid2x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "hygiene_station_m_01_trans_QA.webp",
+      "file": "hygiene_station_m_01_trans_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "center",
@@ -7313,7 +7413,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "1fd4504526baba66c5f475fc0e70e075691b234db77c3bdb032ad824ede0de82",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "08",
@@ -7390,10 +7490,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 42,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/hygiene_station_m__grid3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/hygiene_station_m__grid3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/hygiene_station_m__grid3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "hygiene_station_m_02_trans_QA.webp",
+      "file": "hygiene_station_m_02_trans_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "center",
@@ -7401,7 +7503,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "57192a5d758256499dc2c397c1f93458d3ad89697a2e8359529e2a609dab89a5",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "08",
@@ -7478,10 +7580,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 430,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/hygiene_station_m__grid3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/hygiene_station_m__grid3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/hygiene_station_m__grid3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "hygiene_station_m_03_trans_QA.webp",
+      "file": "hygiene_station_m_03_trans_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "center",
@@ -7489,7 +7593,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "36193c03e9be53bb98743ddabc95b76107d6bbd51e4b4f8ef84a71099ca0cf5e",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "08",
@@ -7566,10 +7670,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 20,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/hygiene_station_m__grid3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/hygiene_station_m__grid3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/hygiene_station_m__grid3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "hygiene_station_m_04_trans_QA.webp",
+      "file": "hygiene_station_m_04_trans_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "center",
@@ -7577,7 +7683,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "e88f58958fe18e77f754eefc49b5f45fce98951c8377db8fa98c5283f3db99b5",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "08",
@@ -7654,10 +7760,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 41,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/hygiene_station_m__grid3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/hygiene_station_m__grid3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/hygiene_station_m__grid3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "hygiene_station_m_05_trans_QA.webp",
+      "file": "hygiene_station_m_05_trans_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "center",
@@ -7665,7 +7773,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "5633c4bc643f768f9f6341c8b549e1361277f59bb7a412f5726e48e023621abb",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "08",
@@ -7742,10 +7850,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 152,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/hygiene_station_m__grid3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/hygiene_station_m__grid3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/hygiene_station_m__grid3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "hygiene_station_m_06_trans_QA.webp",
+      "file": "hygiene_station_m_06_trans_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "center",
@@ -7753,7 +7863,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "bcafda403b56a722784bf951734ee62038c7875204cbc6337cb6977d5cfb6791",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "08",
@@ -7830,10 +7940,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 253,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/hygiene_station_m__grid3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/hygiene_station_m__grid3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/hygiene_station_m__grid3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "led_bars_climate_xl_01_trans_QA.webp",
+      "file": "led_bars_climate_xl_01_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -7841,7 +7953,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "e9e81cd6f67334a57cfe1a36ca0d496bde186a72e629c966e3ce5f7490e80e3f",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "06",
@@ -7922,10 +8034,12 @@
       "key_stage_b_enclosed_pixels": 9870,
       "key_stage_b_edge_pixels": 22635,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/led_bars_climate_xl__grid2x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/led_bars_climate_xl__grid2x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/led_bars_climate_xl__grid2x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "led_bars_climate_xl_02_trans_QA.webp",
+      "file": "led_bars_climate_xl_02_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -7933,7 +8047,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "b6de27facce97c5033b5d33b9509ae00dd4778951308a602e930d2e5a07d18a7",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "06",
@@ -8014,10 +8128,12 @@
       "key_stage_b_enclosed_pixels": 8933,
       "key_stage_b_edge_pixels": 16099,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/led_bars_climate_xl__grid2x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/led_bars_climate_xl__grid2x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/led_bars_climate_xl__grid2x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "led_bars_climate_xl_03_trans_QA.webp",
+      "file": "led_bars_climate_xl_03_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -8025,7 +8141,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "134975f6c6430d714782e86b9e01b35f922a037525ffb925e883054eaa3cd5d6",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "06",
@@ -8106,10 +8222,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 375,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/led_bars_climate_xl__grid2x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/led_bars_climate_xl__grid2x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/led_bars_climate_xl__grid2x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "led_bars_climate_xl_04_trans_QA.webp",
+      "file": "led_bars_climate_xl_04_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -8117,7 +8235,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "698ff6a151cd707bdc3386460d294360c60daabf9d183af3b90eafbbf2d9ba08",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "06",
@@ -8198,10 +8316,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 55,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/led_bars_climate_xl__grid2x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/led_bars_climate_xl__grid2x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/led_bars_climate_xl__grid2x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "mother_plants_giant_woody_wind_f1_01_trans_QA.webp",
+      "file": "mother_plants_giant_woody_wind_f1_01_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -8209,7 +8329,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "0f2c5eea3c27f08ef534daf115f00180e735916bf6ad6966a3f0b62d451b575c",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "12a",
@@ -8294,10 +8414,12 @@
       "key_stage_b_enclosed_pixels": 8977,
       "key_stage_b_edge_pixels": 17460,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f1__grid3x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f1__grid3x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f1__grid3x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "mother_plants_giant_woody_wind_f1_02_trans_QA.webp",
+      "file": "mother_plants_giant_woody_wind_f1_02_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -8305,7 +8427,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "dc3919387cf241c4f833da8b60cdc122237cf90d7d6b58c0f84ce0550920b124",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "12a",
@@ -8390,10 +8512,12 @@
       "key_stage_b_enclosed_pixels": 10521,
       "key_stage_b_edge_pixels": 15918,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f1__grid3x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f1__grid3x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f1__grid3x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "mother_plants_giant_woody_wind_f1_03_trans_QA.webp",
+      "file": "mother_plants_giant_woody_wind_f1_03_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -8401,7 +8525,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "ee421f05b7a3920aab2be2d1c529a4bcbacad6a74f17b31e1cf88e9f3787bba9",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "12a",
@@ -8486,10 +8610,12 @@
       "key_stage_b_enclosed_pixels": 2401,
       "key_stage_b_edge_pixels": 10281,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f1__grid3x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f1__grid3x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f1__grid3x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "mother_plants_giant_woody_wind_f1_04_trans_QA.webp",
+      "file": "mother_plants_giant_woody_wind_f1_04_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -8497,7 +8623,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "9b0a16de2062c66923697498a867a3c700e9990d6e89cec4190424389255bbdc",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "12a",
@@ -8582,10 +8708,12 @@
       "key_stage_b_enclosed_pixels": 13087,
       "key_stage_b_edge_pixels": 19597,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f1__grid3x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f1__grid3x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f1__grid3x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "mother_plants_giant_woody_wind_f1_05_trans_QA.webp",
+      "file": "mother_plants_giant_woody_wind_f1_05_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -8593,7 +8721,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "60d6c5ccb1efc1db63ce98a08add723af1d8a9f558561fe92c617b8d56020634",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "12a",
@@ -8678,10 +8806,12 @@
       "key_stage_b_enclosed_pixels": 18540,
       "key_stage_b_edge_pixels": 20971,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f1__grid3x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f1__grid3x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f1__grid3x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "mother_plants_giant_woody_wind_f1_06_trans_QA.webp",
+      "file": "mother_plants_giant_woody_wind_f1_06_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -8689,7 +8819,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "b372a2750a81a6ec2f2793c3812242e56e961ae5ab72c8a5ef5e510a41b19b45",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "12a",
@@ -8774,10 +8904,12 @@
       "key_stage_b_enclosed_pixels": 5919,
       "key_stage_b_edge_pixels": 16728,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f1__grid3x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f1__grid3x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f1__grid3x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "mother_plants_giant_woody_wind_f2_01_trans_QA.webp",
+      "file": "mother_plants_giant_woody_wind_f2_01_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -8785,7 +8917,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "0f2c5eea3c27f08ef534daf115f00180e735916bf6ad6966a3f0b62d451b575c",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "12b",
@@ -8869,10 +9001,12 @@
       "key_stage_b_enclosed_pixels": 8977,
       "key_stage_b_edge_pixels": 17460,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f2__grid3x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f2__grid3x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f2__grid3x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "mother_plants_giant_woody_wind_f2_02_trans_QA.webp",
+      "file": "mother_plants_giant_woody_wind_f2_02_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -8880,7 +9014,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "dc3919387cf241c4f833da8b60cdc122237cf90d7d6b58c0f84ce0550920b124",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "12b",
@@ -8964,10 +9098,12 @@
       "key_stage_b_enclosed_pixels": 10521,
       "key_stage_b_edge_pixels": 15918,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f2__grid3x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f2__grid3x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f2__grid3x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "mother_plants_giant_woody_wind_f2_03_trans_QA.webp",
+      "file": "mother_plants_giant_woody_wind_f2_03_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -8975,7 +9111,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "ee421f05b7a3920aab2be2d1c529a4bcbacad6a74f17b31e1cf88e9f3787bba9",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "12b",
@@ -9059,10 +9195,12 @@
       "key_stage_b_enclosed_pixels": 2401,
       "key_stage_b_edge_pixels": 10281,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f2__grid3x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f2__grid3x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f2__grid3x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "mother_plants_giant_woody_wind_f2_04_trans_QA.webp",
+      "file": "mother_plants_giant_woody_wind_f2_04_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -9070,7 +9208,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "9b0a16de2062c66923697498a867a3c700e9990d6e89cec4190424389255bbdc",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "12b",
@@ -9154,10 +9292,12 @@
       "key_stage_b_enclosed_pixels": 13087,
       "key_stage_b_edge_pixels": 19597,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f2__grid3x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f2__grid3x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f2__grid3x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "mother_plants_giant_woody_wind_f2_05_trans_QA.webp",
+      "file": "mother_plants_giant_woody_wind_f2_05_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -9165,7 +9305,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "60d6c5ccb1efc1db63ce98a08add723af1d8a9f558561fe92c617b8d56020634",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "12b",
@@ -9249,10 +9389,12 @@
       "key_stage_b_enclosed_pixels": 18540,
       "key_stage_b_edge_pixels": 20971,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f2__grid3x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f2__grid3x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f2__grid3x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "mother_plants_giant_woody_wind_f2_06_trans_QA.webp",
+      "file": "mother_plants_giant_woody_wind_f2_06_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -9260,7 +9402,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "b372a2750a81a6ec2f2793c3812242e56e961ae5ab72c8a5ef5e510a41b19b45",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "12b",
@@ -9344,10 +9486,12 @@
       "key_stage_b_enclosed_pixels": 5919,
       "key_stage_b_edge_pixels": 16728,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f2__grid3x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f2__grid3x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f2__grid3x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "mother_plants_giant_woody_wind_f3_01_trans_QA.webp",
+      "file": "mother_plants_giant_woody_wind_f3_01_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -9355,7 +9499,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "c52f0d2857067d15e1380ad49834b4baa2bc5ed8ab4879f0670c7d2b049a9545",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "12c",
@@ -9438,10 +9582,12 @@
       "key_stage_b_enclosed_pixels": 8718,
       "key_stage_b_edge_pixels": 18024,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f3__grid3x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f3__grid3x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f3__grid3x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "mother_plants_giant_woody_wind_f3_02_trans_QA.webp",
+      "file": "mother_plants_giant_woody_wind_f3_02_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -9449,7 +9595,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "8207658d387ad9cd968df57ef723bd52bb373de9c3a2e60d1ba6ba4b2e818dbf",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "12c",
@@ -9532,10 +9678,12 @@
       "key_stage_b_enclosed_pixels": 10637,
       "key_stage_b_edge_pixels": 17013,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f3__grid3x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f3__grid3x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f3__grid3x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "mother_plants_giant_woody_wind_f3_03_trans_QA.webp",
+      "file": "mother_plants_giant_woody_wind_f3_03_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -9543,7 +9691,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "8ea5276112c238f120a0edae4896a81a0af6ead5237ba2c584950ea686bd4c67",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "12c",
@@ -9626,10 +9774,12 @@
       "key_stage_b_enclosed_pixels": 1901,
       "key_stage_b_edge_pixels": 8237,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f3__grid3x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f3__grid3x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f3__grid3x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "mother_plants_giant_woody_wind_f3_04_trans_QA.webp",
+      "file": "mother_plants_giant_woody_wind_f3_04_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -9637,7 +9787,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "aaff5fd828d4806823c3ff1c80093ca6e965378a42c03863637797a8f73f1c30",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "12c",
@@ -9720,10 +9870,12 @@
       "key_stage_b_enclosed_pixels": 13255,
       "key_stage_b_edge_pixels": 21761,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f3__grid3x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f3__grid3x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f3__grid3x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "mother_plants_giant_woody_wind_f3_05_trans_QA.webp",
+      "file": "mother_plants_giant_woody_wind_f3_05_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -9731,7 +9883,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "d128c694045a7115f79a6e8e8c62bc8bea1402c1180be494d6c6e33e1d002d90",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "12c",
@@ -9814,10 +9966,12 @@
       "key_stage_b_enclosed_pixels": 15599,
       "key_stage_b_edge_pixels": 24246,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f3__grid3x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f3__grid3x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f3__grid3x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "mother_plants_giant_woody_wind_f3_06_trans_QA.webp",
+      "file": "mother_plants_giant_woody_wind_f3_06_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -9825,7 +9979,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "bf9d4479fe26827422713b3038e7c2b0eed65861aa131785d897c48305ec66c8",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "12c",
@@ -9908,10 +10062,12 @@
       "key_stage_b_enclosed_pixels": 7292,
       "key_stage_b_edge_pixels": 19053,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f3__grid3x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f3__grid3x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f3__grid3x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "mother_plants_giant_woody_wind_f4_01_trans_QA.webp",
+      "file": "mother_plants_giant_woody_wind_f4_01_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -9919,7 +10075,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "d1dad991ca7185d1a029b5dd99fe626c8d468974280346c8d350ad88da27345e",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "12d",
@@ -10002,10 +10158,12 @@
       "key_stage_b_enclosed_pixels": 7057,
       "key_stage_b_edge_pixels": 31646,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f4__grid3x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f4__grid3x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f4__grid3x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "mother_plants_giant_woody_wind_f4_02_trans_QA.webp",
+      "file": "mother_plants_giant_woody_wind_f4_02_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -10013,7 +10171,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "076f0592710fa6e81b921a0f356fd4b80712e6c7beb5690161cdadc0df7bc08d",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "12d",
@@ -10096,10 +10254,12 @@
       "key_stage_b_enclosed_pixels": 8640,
       "key_stage_b_edge_pixels": 28812,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f4__grid3x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f4__grid3x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f4__grid3x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "mother_plants_giant_woody_wind_f4_03_trans_QA.webp",
+      "file": "mother_plants_giant_woody_wind_f4_03_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -10107,7 +10267,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "5f7ce85a9b405fe35ce31b9bfd2038991ebe25f19c0b623f39ee109268249ec2",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "12d",
@@ -10190,10 +10350,12 @@
       "key_stage_b_enclosed_pixels": 1494,
       "key_stage_b_edge_pixels": 15691,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f4__grid3x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f4__grid3x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f4__grid3x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "mother_plants_giant_woody_wind_f4_04_trans_QA.webp",
+      "file": "mother_plants_giant_woody_wind_f4_04_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -10201,7 +10363,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "85d49eb509c1650017fb2278dd38205c12a953676d016d6c8466c791fc691986",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "12d",
@@ -10284,10 +10446,12 @@
       "key_stage_b_enclosed_pixels": 10194,
       "key_stage_b_edge_pixels": 32911,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f4__grid3x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f4__grid3x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f4__grid3x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "mother_plants_giant_woody_wind_f4_05_trans_QA.webp",
+      "file": "mother_plants_giant_woody_wind_f4_05_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -10295,7 +10459,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "9efad9302f0e83e398199f4f8851f389b4445585f4cc516ea73125497671b259",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "12d",
@@ -10378,10 +10542,12 @@
       "key_stage_b_enclosed_pixels": 18715,
       "key_stage_b_edge_pixels": 45937,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f4__grid3x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f4__grid3x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f4__grid3x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "mother_plants_giant_woody_wind_f4_06_trans_QA.webp",
+      "file": "mother_plants_giant_woody_wind_f4_06_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -10389,7 +10555,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "4a83a749bf0dd088b0a86c42230e877040d8cf19ec6a347f9b472d7e1fbd0484",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "12d",
@@ -10472,10 +10638,12 @@
       "key_stage_b_enclosed_pixels": 4346,
       "key_stage_b_edge_pixels": 31524,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f4__grid3x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f4__grid3x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f4__grid3x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "mother_plants_giant_woody_wind_f5_01_trans_QA.webp",
+      "file": "mother_plants_giant_woody_wind_f5_01_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -10483,7 +10651,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "15c4ccced09de5758bab49bcb2e3e0322406ab0f4e5efc2a0e6c833b477483ab",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "12e",
@@ -10566,10 +10734,12 @@
       "key_stage_b_enclosed_pixels": 8262,
       "key_stage_b_edge_pixels": 22550,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f5__grid3x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f5__grid3x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f5__grid3x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "mother_plants_giant_woody_wind_f5_02_trans_QA.webp",
+      "file": "mother_plants_giant_woody_wind_f5_02_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -10577,7 +10747,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "feffc1bba59eff17d3a0bca5950f553f33e211753f8ea685d968371b90d2ceea",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "12e",
@@ -10660,10 +10830,12 @@
       "key_stage_b_enclosed_pixels": 9700,
       "key_stage_b_edge_pixels": 20960,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f5__grid3x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f5__grid3x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f5__grid3x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "mother_plants_giant_woody_wind_f5_03_trans_QA.webp",
+      "file": "mother_plants_giant_woody_wind_f5_03_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -10671,7 +10843,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "20547eb71fb866923d785098fa2a9160d57da1b2913d305e3844363db5beadb5",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "12e",
@@ -10754,10 +10926,12 @@
       "key_stage_b_enclosed_pixels": 1921,
       "key_stage_b_edge_pixels": 11103,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f5__grid3x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f5__grid3x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f5__grid3x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "mother_plants_giant_woody_wind_f5_04_trans_QA.webp",
+      "file": "mother_plants_giant_woody_wind_f5_04_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -10765,7 +10939,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "6c198835ff1be4749857313a27337a71bb7c9542c412ae0aa91d17c35546cd53",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "12e",
@@ -10848,10 +11022,12 @@
       "key_stage_b_enclosed_pixels": 12122,
       "key_stage_b_edge_pixels": 26175,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f5__grid3x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f5__grid3x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f5__grid3x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "mother_plants_giant_woody_wind_f5_05_trans_QA.webp",
+      "file": "mother_plants_giant_woody_wind_f5_05_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -10859,7 +11035,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "5b8b90fb442860e5bd4c3eca2b41af7eef7f3e35208f9356c6d12ab9b758d894",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "12e",
@@ -10942,10 +11118,12 @@
       "key_stage_b_enclosed_pixels": 17726,
       "key_stage_b_edge_pixels": 31460,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f5__grid3x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f5__grid3x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f5__grid3x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "mother_plants_giant_woody_wind_f5_06_trans_QA.webp",
+      "file": "mother_plants_giant_woody_wind_f5_06_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -10953,7 +11131,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "64bdc89dd1a693e89c752841fb47c1148558b76d4ad445931b1e9b3c05c8e45f",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "12e",
@@ -11036,10 +11214,12 @@
       "key_stage_b_enclosed_pixels": 4444,
       "key_stage_b_edge_pixels": 18230,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f5__grid3x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f5__grid3x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f5__grid3x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "mother_plants_giant_woody_wind_f6_01_trans_QA.webp",
+      "file": "mother_plants_giant_woody_wind_f6_01_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -11047,7 +11227,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "23c53d57deddd3bb602febb333a462ad4ed3e550d33ff0a8a912bd18bdbb4d3d",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "12f",
@@ -11132,10 +11312,12 @@
       "key_stage_b_enclosed_pixels": 9195,
       "key_stage_b_edge_pixels": 18960,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f6__grid3x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f6__grid3x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f6__grid3x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "mother_plants_giant_woody_wind_f6_02_trans_QA.webp",
+      "file": "mother_plants_giant_woody_wind_f6_02_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -11143,7 +11325,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "db2451eb0c5191079336dda11c13a895bdde870bc1c0090fe7a4d7b0d7831006",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "12f",
@@ -11228,10 +11410,12 @@
       "key_stage_b_enclosed_pixels": 10476,
       "key_stage_b_edge_pixels": 17221,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f6__grid3x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f6__grid3x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f6__grid3x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "mother_plants_giant_woody_wind_f6_03_trans_QA.webp",
+      "file": "mother_plants_giant_woody_wind_f6_03_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -11239,7 +11423,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "3fc4e4c05423c2f8a5ef8c12cebd4a92ac9d6e65ef1f76a2ad45b22c3b523892",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "12f",
@@ -11324,10 +11508,12 @@
       "key_stage_b_enclosed_pixels": 1968,
       "key_stage_b_edge_pixels": 8097,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f6__grid3x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f6__grid3x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f6__grid3x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "mother_plants_giant_woody_wind_f6_04_trans_QA.webp",
+      "file": "mother_plants_giant_woody_wind_f6_04_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -11335,7 +11521,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "685137da3235363cfa7eba5a195cdc4f719bd21b6df8a9eea9f200006eb323e9",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "12f",
@@ -11420,10 +11606,12 @@
       "key_stage_b_enclosed_pixels": 13026,
       "key_stage_b_edge_pixels": 22735,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f6__grid3x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f6__grid3x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f6__grid3x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "mother_plants_giant_woody_wind_f6_05_trans_QA.webp",
+      "file": "mother_plants_giant_woody_wind_f6_05_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -11431,7 +11619,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "03d3af6576b3a5044178f232ca458c3b6a03884cff1b1be406dd1608d6e1dc5c",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "12f",
@@ -11516,10 +11704,12 @@
       "key_stage_b_enclosed_pixels": 15252,
       "key_stage_b_edge_pixels": 24998,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f6__grid3x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f6__grid3x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f6__grid3x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "mother_plants_giant_woody_wind_f6_06_trans_QA.webp",
+      "file": "mother_plants_giant_woody_wind_f6_06_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -11527,7 +11717,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "0dd8e3c45dd208accf054c230c97a1e81a231bfb706fbf51247646d8ba96fc8d",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "12f",
@@ -11612,10 +11802,12 @@
       "key_stage_b_enclosed_pixels": 7343,
       "key_stage_b_edge_pixels": 20063,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f6__grid3x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f6__grid3x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f6__grid3x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "mother_plants_set_a_01_trans_QA.webp",
+      "file": "mother_plants_set_a_01_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -11623,7 +11815,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "3887a0ddf6e2f0ecd41540b7b08d79e22e0600967462d2bf856b82e4b459c617",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "05",
@@ -11709,10 +11901,12 @@
       "key_stage_b_enclosed_pixels": 12668,
       "key_stage_b_edge_pixels": 18360,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_set_a__grid3x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_set_a__grid3x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_set_a__grid3x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "mother_plants_set_a_02_trans_QA.webp",
+      "file": "mother_plants_set_a_02_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -11720,7 +11914,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "dc1ef9e1030e2b189682d91f413a663b5d203b5960718f411b980180e0ac7868",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "05",
@@ -11806,10 +12000,12 @@
       "key_stage_b_enclosed_pixels": 28648,
       "key_stage_b_edge_pixels": 26513,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_set_a__grid3x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_set_a__grid3x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_set_a__grid3x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "mother_plants_set_a_03_trans_QA.webp",
+      "file": "mother_plants_set_a_03_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -11817,7 +12013,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "45f4f3b20c11bc2c61f793ea03f4d75c4a95a0316304960b862b3cdbf6d1567b",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "05",
@@ -11903,10 +12099,12 @@
       "key_stage_b_enclosed_pixels": 4130,
       "key_stage_b_edge_pixels": 9665,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_set_a__grid3x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_set_a__grid3x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_set_a__grid3x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "mother_plants_set_a_04_trans_QA.webp",
+      "file": "mother_plants_set_a_04_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -11914,7 +12112,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "507d0ac88469358021d1f053333c5aca978279a9365380ee5d638487c85bd370",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "05",
@@ -12000,10 +12198,12 @@
       "key_stage_b_enclosed_pixels": 5904,
       "key_stage_b_edge_pixels": 7690,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_set_a__grid3x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_set_a__grid3x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_set_a__grid3x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "mother_plants_set_a_05_trans_QA.webp",
+      "file": "mother_plants_set_a_05_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -12011,7 +12211,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "1badf187ad48ab83213db57dd9b0fdff52f835f9ccf7cd8301e42a04cd8b8b60",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "05",
@@ -12097,10 +12297,12 @@
       "key_stage_b_enclosed_pixels": 12786,
       "key_stage_b_edge_pixels": 19670,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_set_a__grid3x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_set_a__grid3x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_set_a__grid3x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "mother_plants_set_a_06_trans_QA.webp",
+      "file": "mother_plants_set_a_06_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -12108,7 +12310,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "5bff630682cbd807d0de6d7fbe878ac7ea1c2f175616ef1c11f23b9993d531c9",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "05",
@@ -12194,10 +12396,12 @@
       "key_stage_b_enclosed_pixels": 4098,
       "key_stage_b_edge_pixels": 9952,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_set_a__grid3x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_set_a__grid3x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_set_a__grid3x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "mother_plants_set_b_01_trans_QA.webp",
+      "file": "mother_plants_set_b_01_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -12205,7 +12409,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "a18afad06f27750b822692e65d922c2d0660c389f388ef9f47abe421a4fb8e30",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "05b",
@@ -12289,10 +12493,12 @@
       "key_stage_b_enclosed_pixels": 2876,
       "key_stage_b_edge_pixels": 9229,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_set_b__grid2x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_set_b__grid2x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_set_b__grid2x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "mother_plants_set_b_02_trans_QA.webp",
+      "file": "mother_plants_set_b_02_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -12300,7 +12506,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "5a1f8a970f79ccd32d5e5759048f4cf14a165846338c5035358723c7c9803683",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "05b",
@@ -12384,10 +12590,12 @@
       "key_stage_b_enclosed_pixels": 29306,
       "key_stage_b_edge_pixels": 34655,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_set_b__grid2x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_set_b__grid2x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_set_b__grid2x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "mother_plants_set_b_03_trans_QA.webp",
+      "file": "mother_plants_set_b_03_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -12395,7 +12603,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "608a17846fbf2ae7d48b504b07055793b6355fadbf58a259c92d7bc79f599895",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "05b",
@@ -12479,10 +12687,12 @@
       "key_stage_b_enclosed_pixels": 11466,
       "key_stage_b_edge_pixels": 20484,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_set_b__grid2x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_set_b__grid2x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_set_b__grid2x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "mother_plants_set_b_04_trans_QA.webp",
+      "file": "mother_plants_set_b_04_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -12490,7 +12700,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "cd1a0c3c943dbc788b78afcd0fc10807b800f4897228a481e4b51446fe50edde",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "05b",
@@ -12574,10 +12784,12 @@
       "key_stage_b_enclosed_pixels": 25526,
       "key_stage_b_edge_pixels": 17712,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_set_b__grid2x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_set_b__grid2x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/mother_plants_set_b__grid2x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "propagation_domes_m_01_trans_QA.webp",
+      "file": "propagation_domes_m_01_trans_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "center",
@@ -12585,7 +12797,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "baa2eab0db50ac351760d4cfeb4ba402eb0291251be91649d99bee11a3a17445",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "07",
@@ -12668,10 +12880,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 25,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/propagation_domes_m__grid3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/propagation_domes_m__grid3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/propagation_domes_m__grid3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "propagation_domes_m_02_trans_QA.webp",
+      "file": "propagation_domes_m_02_trans_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "center",
@@ -12679,7 +12893,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "4ef033e2519b96cc1ab53efd879ee04cf30810fd108f4f08f17bb74da8125654",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "07",
@@ -12762,10 +12976,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 1138,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/propagation_domes_m__grid3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/propagation_domes_m__grid3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/propagation_domes_m__grid3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "propagation_domes_m_03_trans_QA.webp",
+      "file": "propagation_domes_m_03_trans_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "center",
@@ -12773,7 +12989,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "33d4edc4ef9d67864f3aa3965509cb888d9de56494df0a93f12f68020c485d48",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "07",
@@ -12856,10 +13072,12 @@
       "key_stage_b_enclosed_pixels": 4571,
       "key_stage_b_edge_pixels": 10852,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/propagation_domes_m__grid3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/propagation_domes_m__grid3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/propagation_domes_m__grid3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "propagation_domes_m_04_trans_QA.webp",
+      "file": "propagation_domes_m_04_trans_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "center",
@@ -12867,7 +13085,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "3b0b0d07a174eb7b5803e47b3d08c3a3ec06a025a961a56548a390f4e8607c67",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "07",
@@ -12950,10 +13168,12 @@
       "key_stage_b_enclosed_pixels": 2294,
       "key_stage_b_edge_pixels": 7855,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/propagation_domes_m__grid3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/propagation_domes_m__grid3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/propagation_domes_m__grid3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "propagation_domes_m_05_trans_QA.webp",
+      "file": "propagation_domes_m_05_trans_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "center",
@@ -12961,7 +13181,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "74b15a3637b59e63909b7aa7439d4937735e5a3b1058fd2f3fc5d5cf65358351",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "07",
@@ -13044,10 +13264,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 73,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/propagation_domes_m__grid3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/propagation_domes_m__grid3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/propagation_domes_m__grid3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "propagation_domes_m_06_trans_QA.webp",
+      "file": "propagation_domes_m_06_trans_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "center",
@@ -13055,7 +13277,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "7ccbfe9c646c9bf31ea163fd5e7cd3cadd6559362940c5bb8f0fddd101c96785",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "07",
@@ -13138,10 +13360,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 407,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/propagation_domes_m__grid3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/propagation_domes_m__grid3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/propagation_domes_m__grid3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "wall_charts_posters_01_trans_QA.webp",
+      "file": "wall_charts_posters_01_trans_OK.webp",
       "w": 260,
       "h": 180,
       "anchor": "center",
@@ -13149,7 +13373,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "63318d61eb9aa18d7f0cbdb3e2994d84b293f308e372dde2b39adb9b3a1abf16",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "15",
@@ -13228,10 +13452,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 9,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/wall_charts_posters__grid3x2__s_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/wall_charts_posters__grid3x2__s_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/wall_charts_posters__grid3x2__s_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "wall_charts_posters_02_trans_QA.webp",
+      "file": "wall_charts_posters_02_trans_OK.webp",
       "w": 260,
       "h": 180,
       "anchor": "center",
@@ -13239,7 +13465,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "9af7b5813c3aef81e15a68b9d5f47fe38e53ea9d6c001b50621d0e3c3583798d",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "15",
@@ -13318,10 +13544,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 7,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/wall_charts_posters__grid3x2__s_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/wall_charts_posters__grid3x2__s_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/wall_charts_posters__grid3x2__s_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "wall_charts_posters_03_trans_QA.webp",
+      "file": "wall_charts_posters_03_trans_OK.webp",
       "w": 260,
       "h": 180,
       "anchor": "center",
@@ -13329,7 +13557,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "9a578451b9cca833adb9e456811a38261213597befc3cdf011e4107fdb7e2284",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "15",
@@ -13408,10 +13636,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 11,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/wall_charts_posters__grid3x2__s_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/wall_charts_posters__grid3x2__s_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/wall_charts_posters__grid3x2__s_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "wall_charts_posters_04_trans_QA.webp",
+      "file": "wall_charts_posters_04_trans_OK.webp",
       "w": 260,
       "h": 180,
       "anchor": "center",
@@ -13419,7 +13649,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "66a71a3043603d1db82a4a30904c58a3169011b754d8f033600cce6cfe720630",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "15",
@@ -13498,10 +13728,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 164,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/wall_charts_posters__grid3x2__s_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/wall_charts_posters__grid3x2__s_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/wall_charts_posters__grid3x2__s_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "wall_charts_posters_05_trans_QA.webp",
+      "file": "wall_charts_posters_05_trans_OK.webp",
       "w": 260,
       "h": 180,
       "anchor": "center",
@@ -13509,7 +13741,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "6f452747368190f32a641e843921898eb6d48602a63daf10ed93b2906dd26112",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "15",
@@ -13588,10 +13820,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 453,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/wall_charts_posters__grid3x2__s_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/wall_charts_posters__grid3x2__s_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/wall_charts_posters__grid3x2__s_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "wall_charts_posters_06_trans_QA.webp",
+      "file": "wall_charts_posters_06_trans_OK.webp",
       "w": 260,
       "h": 180,
       "anchor": "center",
@@ -13599,7 +13833,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "8682f11e3a8d91dc4b04c29b1bfb5c127961a0d19f95cc0e852e540e110253c3",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "15",
@@ -13678,7 +13912,9 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 474,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/wall_charts_posters__grid3x2__s_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/wall_charts_posters__grid3x2__s_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S02_seedshop/l2_dynamic/wall_charts_posters__grid3x2__s_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     }
   ]
 }

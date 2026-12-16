@@ -1,7 +1,7 @@
 {
   "assets": [
     {
-      "file": "commercial_counter_closeup_full_QA.webp",
+      "file": "commercial_counter_closeup_full_OK.webp",
       "w": 1920,
       "h": 1080,
       "anchor": "center",
@@ -9,7 +9,7 @@
       "offset_y": 0,
       "frames": 1,
       "sha256": "4fce1a7dd11fb24ed2a55ebe1a575c188957fec108af5e1cda8b83bc25b59786",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "02b",
@@ -67,10 +67,12 @@
       "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
       "blend_mode": "normal",
       "layer": "l0_behind",
-      "background": "opaque"
+      "background": "opaque",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     },
     {
-      "file": "commercial_showroom_airlock_full_QA.webp",
+      "file": "commercial_showroom_airlock_full_OK.webp",
       "w": 1920,
       "h": 1080,
       "anchor": "center",
@@ -78,7 +80,7 @@
       "offset_y": 0,
       "frames": 1,
       "sha256": "c47ad941aa9806322e486b5c92fdbf452ecb133123b8964d8e7335f0db29e20b",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "02",
@@ -136,7 +138,9 @@
       "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
       "blend_mode": "normal",
       "layer": "l0_behind",
-      "background": "opaque"
+      "background": "opaque",
+      "approval": "approved",
+      "approved_at": "2026-12-16T15:13:30+00:00"
     }
   ]
 }
