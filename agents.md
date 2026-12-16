@@ -27,7 +27,7 @@ Bei Widerspruch zwischen Task und diesen Dokumenten: **STOPP und konkrete Frage 
 - Keine Task-, Feature- oder Release-Branches anlegen. Keine Pull Requests erstellen oder verwenden.
 - Änderungen in kleinen, nachvollziehbaren Commits direkt auf `main` speichern und pushen. Commit-Message: `[<Phase>] <TaskID>: <kurz was>` (z. B. `[M3] M3.2: Klimamodell Zelt`).
 - Vor Änderungen den aktuellen `main`-Stand synchronisieren und den Arbeitsbaum prüfen. Keine fremden oder nicht zugehörigen Änderungen überschreiben.
-- GitHub Actions ist die einzige unterstützte Entwicklungs-, Test-, Qualitäts- und Build-Umgebung. Eine lokale Flutter-/Dart-/Android-SDK-Installation wird nicht vorausgesetzt oder angefordert; lokale Läufe gelten nicht als Prüfungsnachweis.
+- Vor jedem Push auf `main` soll eine lokale Vorabprüfung in der VM durchgeführt werden (`dart format`, `flutter analyze --fatal-infos`, `flutter test`, `tool/check_coverage.py`, `tool/check.dart` sowie relevante Python-Tests, sofern in der VM verfügbar). Verbindlicher End-Nachweis und offizielles Build-Gate bleiben jedoch ausschließlich die GitHub Actions auf `main`; ein Android-SDK wird lokal nicht vorausgesetzt.
 - Nach jedem Task direkt auf `main` committen und pushen, anschließend alle relevanten GitHub-Actions kontrollieren. Bei Fehlern die Ursache in den Run-Logs ermitteln, direkt auf `main` korrigieren und die neuen Runs vollständig grün verifizieren.
 - Niemals `main` per Force-Push überschreiben oder Commit-Historie umschreiben. Bei Konflikten oder unklaren Änderungen stoppen und Rückfrage stellen.
 
@@ -61,7 +61,7 @@ Bei Widerspruch zwischen Task und diesen Dokumenten: **STOPP und konkrete Frage 
 1. **G1 Core ist reines Dart.** `lib/core/` importiert weder `flutter`, `flame`, `dart:ui` noch `dart:io`.
 2. **G2 UI ist nur Darstellung.** `lib/ui/` und `lib/game/` enthalten keine Spielregeln.
 3. **G3 Tests:** Jedes öffentliche Verhalten in `lib/core/` hat Unit-Tests in `test/core/` (gespiegelte Ordnerstruktur).
-4. **G4 CI-Qualität:** Nach jedem Task müssen die GitHub Actions auf `main` Formatierung, `flutter analyze --fatal-infos`, `flutter test`, das Core-Coverage-Gate und `dart run tool/check.dart` erfolgreich abschließen. Nur diese Runs gelten als verbindlicher Prüfungsnachweis; lokale Flutter-/Dart-/Android-SDK-Ausführung ist nicht Bestandteil des Workflows.
+4. **G4 CI-Qualität:** Vor dem Push auf `main` sollen lokale VM-Vorabprüfungen (`dart format`, `flutter analyze --fatal-infos`, `flutter test`, `dart run tool/check.dart`) durchgeführt werden. Nach jedem Task müssen die GitHub Actions auf `main` Formatierung, `flutter analyze --fatal-infos`, `flutter test`, das Core-Coverage-Gate und `dart run tool/check.dart` erfolgreich abschließen; nur diese Runs auf `main` gelten als verbindliches finales Qualitäts-Gate.
 5. **G5 Dependencies:** Keine neue ohne Begründung in `docs/architecture/DECISIONS.md` (Zweck, Lizenz, Wartung, Größe, Datenschutz). Versionen pinnen.
 6. **G6 Wortwahl:** Keine Bezeichner (Klassen, Funktionen, Variablen, Dateien, Asset-IDs, Package-Name) mit Verkaufs-/Dealer-Vokabular, siehe docs/legal/COMPLIANCE.md §5. Es gibt nur `disposeSurplus()` (legal) und, hinter Feature-Flag, `giveAwaySurplus()`.
 7. **G7 Coins:** ausschließlich für Shop-Käufe (Equipment, Verbrauchsmaterial, Samen, Stecklinge) und gesetzliche Abzüge (Bußgeld, Anwaltskosten). Nie für Zeit-Boosts, XP, Kurs-Freischaltungen oder Prüfungen.
@@ -170,13 +170,14 @@ Abhängigkeitsrichtung: `ui/game/app → data → core`. Nie umgekehrt.
 3. Bei Unklarheit **eine** konkrete Frage stellen (mit Vorschlag), sonst weiter.
 4. Test zuerst oder parallel schreiben, dann implementieren.
 5. Fehlende Assets: Platzhalter-PNG nach Namensschema verwenden und im Commit vermerken (siehe docs/assets/ASSETS.md §8).
-6. Änderungen in logisch abgeschlossenen Commits direkt auf `main` pushen. Jede Commit-Message folgt `[<Phase>] <TaskID>: <kurze Beschreibung>`; Korrektur-Tasks verwenden `[K] Kx: …`, Asset-/Audio-Tasks `[A] A1.x: …`, reine Dokumentations-Tasks `[D] Dx: …`. Lokale Flutter-/Dart-/Android-SDK-Prüfungen sind weder vorgesehen noch Teil des DoD; automatisierte Prüfungen laufen ausschließlich über GitHub Actions.
+6. Vor dem Push auf `main` lokale VM-Vorabprüfungen (`dart format`, `flutter analyze --fatal-infos`, `flutter test`, `dart run tool/check.dart`) ausführen und anschließend Änderungen in logisch abgeschlossenen Commits direkt auf `main` pushen. Jede Commit-Message folgt `[<Phase>] <TaskID>: <kurze Beschreibung>`; Korrektur-Tasks verwenden `[K] Kx: …`, Asset-/Audio-Tasks `[A] A1.x: …`, reine Dokumentations-Tasks `[D] Dx: …`. Das verbindliche finale Qualitäts-Gate bleiben die GitHub Actions auf `main`.
 7. GitHub Actions auf `main` nach jedem Task prüfen. Workflows niemals temporär verändern oder zur Umgehung von Fehlern deaktivieren; Änderungen an Workflows sind ein eigener Task mit Begründung in `docs/architecture/DECISIONS.md`.
 8. Bei CI-Fehlern Ursache ermitteln, im zuständigen Task korrigieren und erneut verifizieren. Keine fehlerhaften Ergebnisse als fertig melden.
 9. Definition of Done prüfen und den verifizierten Commit dokumentieren.
 
 **Definition of Done**
-- [ ] GitHub Actions auf `main`: Dart-Formatierung, `flutter analyze --fatal-infos`, `flutter test --coverage`, Core-Coverage-Gate und `dart run tool/check.dart` grün
+- [ ] Lokale VM-Vorabprüfung vor Push durchgeführt (`dart format`, `flutter analyze --fatal-infos`, `flutter test`, `dart run tool/check.dart`)
+- [ ] GitHub Actions auf `main` (verbindliches finales Gate): Dart-Formatierung, `flutter analyze --fatal-infos`, `flutter test --coverage`, Core-Coverage-Gate und `dart run tool/check.dart` grün
 - [ ] Bei Android-Änderungen: Android-APK-Build in GitHub Actions grün
 - [ ] Neue Core-Logik getestet, Coverage-Gate eingehalten
 - [ ] Keine Verletzung von docs/product/ANFORDERUNGEN.md / docs/legal/COMPLIANCE.md / Goldenen Regeln

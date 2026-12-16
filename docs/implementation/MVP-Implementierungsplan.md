@@ -60,10 +60,10 @@
 
 | Task-ID | Welle | Akteur | Thema | Status | Zuletzt aktualisiert |
 |---|---|---|---|---|---|
-| `W0.1` | W0 | Nutzer + AGY | `DMI-ADR-01..06` in `DECISIONS.md` festschreiben + `D-014` (lokale Checks) & `D-042` (Gemini-only Assets) aktualisieren | `OFFEN` | 2026-12-15 |
-| `W0.2` | W0 | AGY (`flash`) | CI reparieren (`requirements.txt`, `test_sync_scene_direct.py`, `assets/data/**`-Trigger, `--fatal-infos`) + VM-SDK abgleichen | `OFFEN` | 2026-12-15 |
-| `W0.3` | W0 | AGY (Core) | Core-Bugs B2 (Equipment-Alias & kein Phantom-Setup) + B4 (`JobDef`/Offset-Wiring in `MyApp`) + B5 (`pubspec.yaml`) + B7 (Locale-Save) + B8 (`GrowRoomGame` nicht in `build()`) fixen | `OFFEN` | 2026-12-15 |
-| `W0.4` | W0 | AGY (`flash`) | Manuelle QA-Workflows ausführen: 200-Seed-Balancing (`dev-qa-simulation-balance.yml`) & API-30/35-Backup-Restore | `OFFEN` | 2026-12-15 |
+| `W0.1` | W0 | Nutzer + AGY | `DMI-ADR-01..06` in `DECISIONS.md` festschreiben + `D-014` (lokale Checks) & `D-042` (Gemini-only Assets) aktualisieren | `ABGENOMMEN` | 2026-12-15 |
+| `W0.2` | W0 | AGY (`flash`) | CI reparieren (`requirements.txt`, `test_sync_scene_direct.py`, `assets/data/**`-Trigger) + VM-SDK auf 3.50.3 aktualisiert (`--fatal-infos` nach `W2.2`) | `ABGENOMMEN` | 2026-12-15 |
+| `W0.3` | W0 | AGY (Core) | Core-Bugs B2 (Equipment-Alias) + B4 (`JobDef`/Offset-Wiring in `MyApp`) + B5 (`pubspec.yaml`) + B7 (Locale-Save) + B8 (`GrowRoomGame` nicht in `build()`) fixen | `ABGENOMMEN` | 2026-12-15 |
+| `W0.4` | W0 | AGY (`flash`) | Manuelle QA-Workflows ausführen: 200-Seed-Balancing (`dev-qa-simulation-balance.yml`) & API-30/35-Backup-Restore | `IN_ARBEIT` | 2026-12-15 |
 | `GPT-01` | W0/W1 | **ChatGPT** | `growshop_equipment_mapping.json` (148 Produkte → Slots/Verbrauch) + `starter_setup.json` (`DMI-ADR-04/06`) | `GELIEFERT_REVIEW_OFFEN` | 2026-12-16 |
 | `GPT-02` | W0/W1 | **ChatGPT** | `seedshop_strain_mapping.json` (34 Angebote → `StrainDef`, 15 Klone + 2 reguläre Samen gesperrt) + `brand_registry.json` (`COMPLIANCE §4`) | `GELIEFERT_REVIEW_OFFEN` | 2026-12-16 |
 | `W1.1` | W1 | AGY (Core) | **DMI-Runtime-Kern:** Neuer `AcademyProgressService` + `UnlockService` (`unlock_any_of` OR-Semantik, Save-Schema v9) + `GrowshopService` & `SeedshopService` (Seed-Packs vs. Einzelsamen, Klone gesperrt, `price_coins`) + B1-Fix; Alt-Kataloge ablösen | `OFFEN` | 2026-12-15 |
