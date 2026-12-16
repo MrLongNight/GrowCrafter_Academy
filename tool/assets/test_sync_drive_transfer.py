@@ -47,27 +47,27 @@ class DriveImportTests(unittest.TestCase):
         self.assertEqual(downloader.call_args.kwargs["retries"], 3)
 
     def test_scene_scoped_gdown_downloads_only_the_selected_folder(self):
-        scene_id = "S07_stadtstrasse_02"
+        scene_id = "S06_stadtstrasse_02"
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             response = SimpleNamespace(
-                text='<a href="/drive/folders/selected-folder-id-123456789012345">S07_stadtstrasse_02</a>'
+                text='<a href="/drive/folders/selected-folder-id-123456789012345">S06_stadtstrasse_02</a>'
                      '<a href="/drive/folders/other-folder-id-123456789012345">S03_wohnzimmer</a>',
                 raise_for_status=Mock(),
             )
             session = SimpleNamespace(get=Mock(return_value=response))
             selected_manifest = SimpleNamespace(
-                path="S07_stadtstrasse_02_manifest.json",
-                local_path=str(root / scene_id / "S07_stadtstrasse_02_manifest.json"),
+                path="S06_stadtstrasse_02_manifest.json",
+                local_path=str(root / scene_id / "S06_stadtstrasse_02_manifest.json"),
             )
             selected_summary = SimpleNamespace(
-                path="S07_stadtstrasse_02_summary.md",
-                local_path=str(root / scene_id / "S07_stadtstrasse_02_summary.md"),
+                path="S06_stadtstrasse_02_summary.md",
+                local_path=str(root / scene_id / "S06_stadtstrasse_02_summary.md"),
             )
             def folder_download(**kwargs):
                 target = Path(kwargs["output"])
-                (target / "S07_stadtstrasse_02_manifest.json").write_text("{}", encoding="utf-8")
-                (target / "S07_stadtstrasse_02_summary.md").write_text("# summary", encoding="utf-8")
+                (target / "S06_stadtstrasse_02_manifest.json").write_text("{}", encoding="utf-8")
+                (target / "S06_stadtstrasse_02_summary.md").write_text("# summary", encoding="utf-8")
                 return [selected_manifest, selected_summary]
 
             folder_downloader = Mock(side_effect=folder_download)
@@ -85,7 +85,7 @@ class DriveImportTests(unittest.TestCase):
             self.assertEqual(folder_downloader.call_args.kwargs["output"], str(root / scene_id))
             self.assertNotIn("skip_download", folder_downloader.call_args.kwargs)
             self.assertTrue(folder_downloader.call_args.kwargs["use_cookies"])
-            self.assertTrue((root / scene_id / "S07_stadtstrasse_02_manifest.json").is_file())
+            self.assertTrue((root / scene_id / "S06_stadtstrasse_02_manifest.json").is_file())
             self.assertFalse((root / "S03_wohnzimmer").exists())
 
 
@@ -211,7 +211,7 @@ class DriveImportTests(unittest.TestCase):
         pages = {
             ("'root' in parents and trashed = false", None): {
                 "files": [
-                    {"id": "selected-folder", "name": "S07_stadtstrasse_02",
+                    {"id": "selected-folder", "name": "S06_stadtstrasse_02",
                      "mimeType": "application/vnd.google-apps.folder"},
                     {"id": "other-folder", "name": "S03_wohnzimmer",
                      "mimeType": "application/vnd.google-apps.folder"},
@@ -224,11 +224,11 @@ class DriveImportTests(unittest.TestCase):
         }
         session = FakeSession(pages)
         files = list(_iter_drive_files(
-            session, "root", "test-token", scene_id="S07_stadtstrasse_02"
+            session, "root", "test-token", scene_id="S06_stadtstrasse_02"
         ))
         self.assertEqual(
             [(file_id, relative.as_posix()) for file_id, relative in files],
-            [("selected-image", "S07_stadtstrasse_02/street.png")],
+            [("selected-image", "S06_stadtstrasse_02/street.png")],
         )
         self.assertNotIn(("'other-folder' in parents and trashed = false", None), session.calls)
 
@@ -239,9 +239,9 @@ class DriveImportTests(unittest.TestCase):
                            "mimeType": "application/vnd.google-apps.folder"}]
             }
         }
-        with self.assertRaisesRegex(FileNotFoundError, "S07_stadtstrasse_02"):
+        with self.assertRaisesRegex(FileNotFoundError, "S06_stadtstrasse_02"):
             list(_iter_drive_files(
-                FakeSession(pages), "root", "test-token", scene_id="S07_stadtstrasse_02"
+                FakeSession(pages), "root", "test-token", scene_id="S06_stadtstrasse_02"
             ))
 
     def test_recursive_listing_rejects_path_traversal_in_drive_folder_names(self):
@@ -279,12 +279,12 @@ class DriveImportTests(unittest.TestCase):
                 dest.mkdir(parents=True, exist_ok=True)
                 manifest = {
                     "items": [
-                        {"source_filename": "street.png", "repo_target_path": "game_assets/scenes/S07_stadtstrasse_02/l1_base/street__full__raw_NEW.png"},
+                        {"source_filename": "street.png", "repo_target_path": "game_assets/scenes/S06_stadtstrasse_02/l1_base/street__full__raw_NEW.png"},
                         {"source_filename": "room.png", "repo_target_path": "game_assets/scenes/S03_wohnzimmer/l1_base/room__full__raw_NEW.png"},
                     ]
                 }
-                (dest / "S07_stadtstrasse_02_manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
-                (dest / "S07_stadtstrasse_02_summary.md").write_text("# Street", encoding="utf-8")
+                (dest / "S06_stadtstrasse_02_manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+                (dest / "S06_stadtstrasse_02_summary.md").write_text("# Street", encoding="utf-8")
                 (dest / "S03_wohnzimmer_manifest.json").write_text("{}", encoding="utf-8")
                 (dest / "street.png").write_bytes(b"street")
                 (dest / "room.png").write_bytes(b"room")
@@ -292,17 +292,17 @@ class DriveImportTests(unittest.TestCase):
 
             with patch("sync_drive_transfer._download", side_effect=fake_download):
                 result = __import__("sync_drive_transfer").sync_transfer(
-                    root=root, workdir=work, qa_dir=qa, scene_id="S07_stadtstrasse_02",
+                    root=root, workdir=work, qa_dir=qa, scene_id="S06_stadtstrasse_02",
                     timestamp="20261215T000000Z",
                 )
 
-            selected = root / "scenes/S07_stadtstrasse_02/l1_base/street__full__raw_NEW.png"
+            selected = root / "scenes/S06_stadtstrasse_02/l1_base/street__full__raw_NEW.png"
             unrelated = root / "scenes/S03_wohnzimmer/l1_base/room__full__raw_NEW.png"
             self.assertTrue(selected.is_file())
             self.assertFalse(unrelated.exists())
             transfer_logs = root / "_transfer_logs/20261215T000000Z_drive-transfer"
-            self.assertTrue((transfer_logs / "S07_stadtstrasse_02_manifest.json").is_file())
-            self.assertTrue((transfer_logs / "S07_stadtstrasse_02_summary.md").is_file())
+            self.assertTrue((transfer_logs / "S06_stadtstrasse_02_manifest.json").is_file())
+            self.assertTrue((transfer_logs / "S06_stadtstrasse_02_summary.md").is_file())
             self.assertFalse((transfer_logs / "S03_wohnzimmer_manifest.json").exists())
             self.assertEqual(result["copied"], 3)
 
@@ -340,7 +340,7 @@ class DriveImportTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             base = Path(temp)
             root = base / "game_assets"
-            existing = root / "scenes/S07_stadtstrasse_02/l1_base/street__full__raw_NEW.png"
+            existing = root / "scenes/S06_stadtstrasse_02/l1_base/street__full__raw_NEW.png"
             existing.parent.mkdir(parents=True)
             existing.write_bytes(b"known-good")
             work = base / "drive-transfer"
@@ -353,7 +353,7 @@ class DriveImportTests(unittest.TestCase):
             with patch("sync_drive_transfer._download", side_effect=partial_download):
                 with self.assertRaisesRegex(RuntimeError, "downloaded no files"):
                     __import__("sync_drive_transfer").sync_transfer(
-                        root=root, workdir=work, scene_id="S07_stadtstrasse_02"
+                        root=root, workdir=work, scene_id="S06_stadtstrasse_02"
                     )
 
             self.assertEqual(existing.read_bytes(), b"known-good")
@@ -361,7 +361,7 @@ class DriveImportTests(unittest.TestCase):
 
 
 class DriveHardeningTests(unittest.TestCase):
-    SCENE = "S07_stadtstrasse_02"
+    SCENE = "S06_stadtstrasse_02"
 
     def _run_scene_sync(self, fake_download, *, mapping=None):
         import json

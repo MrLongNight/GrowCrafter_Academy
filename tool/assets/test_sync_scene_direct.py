@@ -16,7 +16,7 @@ class DirectSceneSyncTests(unittest.TestCase):
         html = '''<html><body>
           <a href="https://drive.google.com/drive/folders/11111111111111111111111111111111">S01_growshop</a>
           <a href="https://drive.google.com/drive/folders/22222222222222222222222222222222">S02_seedshop</a>
-          <a href="https://drive.google.com/drive/folders/33333333333333333333333333333333">S09_stadtpark</a>
+          <a href="https://drive.google.com/drive/folders/33333333333333333333333333333333">S08_stadtpark</a>
         </body></html>'''
         response = SimpleNamespace(text=html, raise_for_status=lambda: None)
         calls = []

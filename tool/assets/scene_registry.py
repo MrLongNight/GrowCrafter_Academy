@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Authoritative registry of the eleven canonical GrowCrafter scene IDs."""
+"""Authoritative registry of the ten canonical GrowCrafter scene IDs."""
 from __future__ import annotations
 
 import argparse
@@ -11,14 +11,13 @@ SCENES = {
     "S01_growshop": {"name": "Growshop (Innenraum)", "function": "Einkauf, Beratung & Equipment-Hub"},
     "S02_seedshop": {"name": "Seedshop / Mutterpflanzen-Growraum", "function": "Saatgut, Stecklinge & Verkaufstresen"},
     "S03_wohnzimmer": {"name": "Wohnzimmer", "function": "Haupt-Wohnraum, Lernen (Tablet/E-Book), Freizeit & Easter Eggs"},
-    "S04_schlafzimmer": {"name": "Schlafzimmer", "function": "Privater Indoor-Anbauraum (Standort des Growzelts)"},
-    "S05_schlafzimmer_growzelt": {"name": "Growzelt-Innenansicht", "function": "Pflegeansicht für bis zu 3 Töpfe"},
-    "S06_stadtstrasse_01": {"name": "Wohnstraße (Heimat-Kiez)", "function": "Übergang Wohnung und Stadt"},
-    "S07_stadtstrasse_02": {"name": "Einkaufsstraße (Growshop-Meile)", "function": "Übergang zum Growshop"},
-    "S08_balkon": {"name": "Balkon (2. OG)", "function": "Outdoor-Anbau direkt am Wohnzimmer"},
-    "S09_stadtpark": {"name": "Stadtpark", "function": "Öffentliche Erholungs- & Lauf-Szene"},
-    "S10_job_lager": {"name": "Nebenjob – Warenlager / Logistik", "function": "Geld verdienen"},
-    "S11_entsorgung": {"name": "Entsorgungs-Station (Innenhof)", "function": "KCanG-konforme Überschuss-Vernichtung (> 50 g)"},
+    "S04_schlafzimmer_growzelt": {"name": "Schlafzimmer & Growzelt", "function": "Privater Indoor-Anbauraum inkl. Growzelt-Innenansicht für bis zu 3 Töpfe"},
+    "S05_stadtstrasse_01": {"name": "Wohnstraße (Heimat-Kiez)", "function": "Übergang Wohnung und Stadt"},
+    "S06_stadtstrasse_02": {"name": "Einkaufsstraße (Growshop-Meile)", "function": "Übergang zum Growshop"},
+    "S07_balkon": {"name": "Balkon (2. OG)", "function": "Outdoor-Anbau direkt am Wohnzimmer"},
+    "S08_stadtpark": {"name": "Stadtpark", "function": "Öffentliche Erholungs- & Lauf-Szene"},
+    "S09_job_lager": {"name": "Nebenjob – Warenlager / Logistik", "function": "Geld verdienen"},
+    "S10_entsorgung": {"name": "Entsorgungs-Station (Innenhof)", "function": "KCanG-konforme Überschuss-Vernichtung (> 50 g)"},
 }
 SCENE_IDS = frozenset(SCENES)
 

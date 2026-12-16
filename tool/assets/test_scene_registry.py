@@ -8,19 +8,18 @@ EXPECTED = {
     "S01_growshop": {"name": "Growshop (Innenraum)", "function": "Einkauf, Beratung & Equipment-Hub"},
     "S02_seedshop": {"name": "Seedshop / Mutterpflanzen-Growraum", "function": "Saatgut, Stecklinge & Verkaufstresen"},
     "S03_wohnzimmer": {"name": "Wohnzimmer", "function": "Haupt-Wohnraum, Lernen (Tablet/E-Book), Freizeit & Easter Eggs"},
-    "S04_schlafzimmer": {"name": "Schlafzimmer", "function": "Privater Indoor-Anbauraum (Standort des Growzelts)"},
-    "S05_schlafzimmer_growzelt": {"name": "Growzelt-Innenansicht", "function": "Pflegeansicht für bis zu 3 Töpfe"},
-    "S06_stadtstrasse_01": {"name": "Wohnstraße (Heimat-Kiez)", "function": "Übergang Wohnung und Stadt"},
-    "S07_stadtstrasse_02": {"name": "Einkaufsstraße (Growshop-Meile)", "function": "Übergang zum Growshop"},
-    "S08_balkon": {"name": "Balkon (2. OG)", "function": "Outdoor-Anbau direkt am Wohnzimmer"},
-    "S09_stadtpark": {"name": "Stadtpark", "function": "Öffentliche Erholungs- & Lauf-Szene"},
-    "S10_job_lager": {"name": "Nebenjob – Warenlager / Logistik", "function": "Geld verdienen"},
-    "S11_entsorgung": {"name": "Entsorgungs-Station (Innenhof)", "function": "KCanG-konforme Überschuss-Vernichtung (> 50 g)"},
+    "S04_schlafzimmer_growzelt": {"name": "Schlafzimmer & Growzelt", "function": "Privater Indoor-Anbauraum inkl. Growzelt-Innenansicht für bis zu 3 Töpfe"},
+    "S05_stadtstrasse_01": {"name": "Wohnstraße (Heimat-Kiez)", "function": "Übergang Wohnung und Stadt"},
+    "S06_stadtstrasse_02": {"name": "Einkaufsstraße (Growshop-Meile)", "function": "Übergang zum Growshop"},
+    "S07_balkon": {"name": "Balkon (2. OG)", "function": "Outdoor-Anbau direkt am Wohnzimmer"},
+    "S08_stadtpark": {"name": "Stadtpark", "function": "Öffentliche Erholungs- & Lauf-Szene"},
+    "S09_job_lager": {"name": "Nebenjob – Warenlager / Logistik", "function": "Geld verdienen"},
+    "S10_entsorgung": {"name": "Entsorgungs-Station (Innenhof)", "function": "KCanG-konforme Überschuss-Vernichtung (> 50 g)"},
 }
 
 
 class SceneRegistryTests(unittest.TestCase):
-    def test_registry_contains_exactly_the_eleven_canonical_scene_ids_and_labels(self):
+    def test_registry_contains_exactly_the_ten_canonical_scene_ids_and_labels(self):
         self.assertEqual(SCENES, EXPECTED)
         self.assertEqual(SCENE_IDS, set(EXPECTED))
 
@@ -34,6 +33,7 @@ class SceneRegistryTests(unittest.TestCase):
             "growshop", "mutterpflanzen_growroom", "wohnzimmer",
             "schlafzimmer", "stadt_strasse_01", "stadt_strasse_02",
             "balkon_terrasse", "job", "gemeinschaftsgarten",
+            "S04_schlafzimmer", "S05_schlafzimmer_growzelt", "S11_entsorgung",
             "stadt_strasse_03", "Stadtstrasse 1",
         ):
             with self.subTest(legacy_id=legacy_id):
@@ -41,10 +41,8 @@ class SceneRegistryTests(unittest.TestCase):
                     validate_scene_id(legacy_id)
 
     def test_workflow_choices_match_the_canonical_registry_exactly(self):
-        workflow = (
-            Path(__file__).resolve().parents[2]
-            / ".github" / "workflows" / "assets-process-one-scene.yml"
-        ).read_text(encoding="utf-8")
+        workflows_dir = Path(__file__).resolve().parents[2] / ".github" / "workflows"
+        workflow = (workflows_dir / "assets-process-one-scene.yml").read_text(encoding="utf-8")
         self.assertIn("type: choice", workflow)
         options = workflow.split("        options:", 1)[1].split("      force_reprocess:", 1)[0]
         self.assertEqual(
@@ -56,6 +54,13 @@ class SceneRegistryTests(unittest.TestCase):
         self.assertNotIn('scene_id="${scene_id,,}"', workflow)
         self.assertIn("^[A-Za-z0-9][A-Za-z0-9_-]*$", workflow)
         self.assertNotIn("SCENE_ID: ${{ env.SCENE_ID }}", workflow)
+
+        chroma_workflow = (workflows_dir / "assets-process-chroma.yml").read_text(encoding="utf-8")
+        chroma_options = chroma_workflow.split("        options:", 1)[1].split("      dry_run:", 1)[0]
+        self.assertEqual(
+            {line.strip()[2:] for line in chroma_options.splitlines() if line.strip().startswith("- ")},
+            set(SCENE_IDS),
+        )
 
 
 if __name__ == "__main__":

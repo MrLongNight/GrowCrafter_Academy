@@ -13,7 +13,7 @@ class SceneActionTests(unittest.TestCase):
         self.root = self.base / "game_assets"
         self.docs = self.base / "drive-transfer"
         self.docs.mkdir()
-        self.scene = "S07_stadtstrasse_02"
+        self.scene = "S06_stadtstrasse_02"
         self.asset = self.root / "scenes" / self.scene / "l1_base" / "street__full__raw_NEW.png"
         self.asset.parent.mkdir(parents=True)
         self.asset.write_bytes(b"source-image-placeholder")
