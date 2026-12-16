@@ -255,7 +255,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                     child: Align(
                       alignment: Alignment.bottomCenter,
                       child: SizedBox(
-                        height: MediaQuery.sizeOf(context).height * 0.38,
+                        height: MediaQuery.sizeOf(context).height * 0.28,
                         child: Container(
                       width: double.infinity,
                       decoration: BoxDecoration(
