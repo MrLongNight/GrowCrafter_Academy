@@ -1222,6 +1222,670 @@
         "scenes/S02_seedshop/l4_fx_light/veg_led_daylight_on_full"
       ],
       "processed_at": "2026-12-16T15:03:56+00:00"
+    },
+    "scenes/S03_wohnzimmer/l0_behind/window_view_day__full__raw_NEW.jpg": {
+      "sha256": "331ed9e0a09e28dbe1f06e1b8ee1a4321c83bd68b25135d9ed8f9d68587176bb",
+      "processor_version": "2.7.0",
+      "params_hash": "366f19ad98609d081d564641150657e40377959c88b622230e82f3e9abe1d636",
+      "render_params_hash": "fd9616201ae4ebc2922fe93179f00bee152b0763dd4e362cf40510f79da1108c",
+      "integration_hash": "815c6c5480c48caaf7002438579185347222a8aa9c3942ac3430855383ca38f8",
+      "outputs": [
+        "scenes/S03_wohnzimmer/l0_behind/window_view_day_full"
+      ],
+      "processed_at": "2026-12-16T18:13:08+00:00"
+    },
+    "scenes/S03_wohnzimmer/l0_behind/window_view_night__full__raw_NEW.jpg": {
+      "sha256": "e633f40fd847de6eac6f47081fde42fc4692825bdde3c6aeecd7b47881054864",
+      "processor_version": "2.7.0",
+      "params_hash": "cce2e015ff6cd3e9145439cad5898c2e4bcb00e850a644d494c1ef4677ff3231",
+      "render_params_hash": "fd9616201ae4ebc2922fe93179f00bee152b0763dd4e362cf40510f79da1108c",
+      "integration_hash": "b1532803a9471b18d9cb395d7d63e95f97876181c8b9cb8a6eb96e99ba62e82a",
+      "outputs": [
+        "scenes/S03_wohnzimmer/l0_behind/window_view_night_full"
+      ],
+      "processed_at": "2026-12-16T18:13:08+00:00"
+    },
+    "scenes/S03_wohnzimmer/l1_base/cleanplate__full__raw_NEW.jpg": {
+      "sha256": "096cdda32c54f5c6e1233a508e1d68e7390fde8765c1032ab139c7d6aba66e08",
+      "processor_version": "2.7.0",
+      "params_hash": "2e4868c0afbb28b53064b13f1d8339fea44512c764ef45ee63bde724b83c55a5",
+      "render_params_hash": "fd9616201ae4ebc2922fe93179f00bee152b0763dd4e362cf40510f79da1108c",
+      "integration_hash": "2d75d4a87337f99a16c29df1bdc8c82849f49e96c64ed25a1108aeb3f359c0d9",
+      "outputs": [
+        "scenes/S03_wohnzimmer/l1_base/cleanplate_full"
+      ],
+      "processed_at": "2026-12-16T18:13:08+00:00"
+    },
+    "scenes/S03_wohnzimmer/l1_base/opposite_view__full__raw_NEW.jpg": {
+      "sha256": "b5195a9287f0ce812f9bb289b1614cd7149291f2f66fef38e802908ea7d2aa87",
+      "processor_version": "2.7.0",
+      "params_hash": "95d390238ff11d5860e09936a0c8feda2e9b8d770704449081866ed1346f9969",
+      "render_params_hash": "fd9616201ae4ebc2922fe93179f00bee152b0763dd4e362cf40510f79da1108c",
+      "integration_hash": "6e77e54c1a74d0a01e9b97f28947bbde68f852a238004f8d1b8c314c2eb5a97c",
+      "outputs": [
+        "scenes/S03_wohnzimmer/l1_base/opposite_view_full"
+      ],
+      "processed_at": "2026-12-16T18:13:08+00:00"
+    },
+    "scenes/S03_wohnzimmer/l2_dynamic/ai_robot_actions_a__loop5x2__l_NEW.jpg": {
+      "sha256": "1bf54fc649ab2e80f996c11dac66fb08f836815aa9bcbf20b2a9db4f01262d5b",
+      "processor_version": "2.7.0",
+      "params_hash": "0c6b77c77819d36cbed33c174924d61e04a5f851d92491f1581c4af12f502cfb",
+      "render_params_hash": "e066ac894dba624423da5580dc956081f9cc074d623ba9a9772050e508535e01",
+      "integration_hash": "0a2ce2cbcffffdbd32a5887b0fd8951a4d509cf1069103403036ea23dc3f57d5",
+      "outputs": [
+        "scenes/S03_wohnzimmer/l2_dynamic/ai_robot_actions_a_trans_g01_f01",
+        "scenes/S03_wohnzimmer/l2_dynamic/ai_robot_actions_a_trans_g01_f02",
+        "scenes/S03_wohnzimmer/l2_dynamic/ai_robot_actions_a_trans_g01_f03",
+        "scenes/S03_wohnzimmer/l2_dynamic/ai_robot_actions_a_trans_g01_f04",
+        "scenes/S03_wohnzimmer/l2_dynamic/ai_robot_actions_a_trans_g01_f05",
+        "scenes/S03_wohnzimmer/l2_dynamic/ai_robot_actions_a_trans_g02_f01",
+        "scenes/S03_wohnzimmer/l2_dynamic/ai_robot_actions_a_trans_g02_f02",
+        "scenes/S03_wohnzimmer/l2_dynamic/ai_robot_actions_a_trans_g02_f03",
+        "scenes/S03_wohnzimmer/l2_dynamic/ai_robot_actions_a_trans_g02_f04",
+        "scenes/S03_wohnzimmer/l2_dynamic/ai_robot_actions_a_trans_g02_f05"
+      ],
+      "processed_at": "2026-12-16T18:13:08+00:00"
+    },
+    "scenes/S03_wohnzimmer/l2_dynamic/ai_robot_actions_b__loop5x2__l_NEW.jpg": {
+      "sha256": "b1123e39d28120d3f58462b0daea154c2b9448004750b45107ab3af6546d2e97",
+      "processor_version": "2.7.0",
+      "params_hash": "528b1bf30a008a5e988f571a3ad83fcbca539aeed9fd15606a93da27a45e8e7d",
+      "render_params_hash": "e066ac894dba624423da5580dc956081f9cc074d623ba9a9772050e508535e01",
+      "integration_hash": "226b15aebada6f91f30978240a1d8ee2c16723d3df00e4665649e78908fd6028",
+      "outputs": [
+        "scenes/S03_wohnzimmer/l2_dynamic/ai_robot_actions_b_trans_g01_f01",
+        "scenes/S03_wohnzimmer/l2_dynamic/ai_robot_actions_b_trans_g01_f02",
+        "scenes/S03_wohnzimmer/l2_dynamic/ai_robot_actions_b_trans_g01_f03",
+        "scenes/S03_wohnzimmer/l2_dynamic/ai_robot_actions_b_trans_g01_f04",
+        "scenes/S03_wohnzimmer/l2_dynamic/ai_robot_actions_b_trans_g01_f05",
+        "scenes/S03_wohnzimmer/l2_dynamic/ai_robot_actions_b_trans_g02_f01",
+        "scenes/S03_wohnzimmer/l2_dynamic/ai_robot_actions_b_trans_g02_f02",
+        "scenes/S03_wohnzimmer/l2_dynamic/ai_robot_actions_b_trans_g02_f03",
+        "scenes/S03_wohnzimmer/l2_dynamic/ai_robot_actions_b_trans_g02_f04",
+        "scenes/S03_wohnzimmer/l2_dynamic/ai_robot_actions_b_trans_g02_f05"
+      ],
+      "processed_at": "2026-12-16T18:13:08+00:00"
+    },
+    "scenes/S03_wohnzimmer/l2_dynamic/anim_curtains_tea__loop4x2__s_NEW.jpg": {
+      "sha256": "006f7732838899dab64c2cf7695337b2e975ff1601973c5d2ddf67bf77f5e171",
+      "processor_version": "2.7.0",
+      "params_hash": "0e38b00ad9417502b8e0282e21e2a0830d6e4ec01aadcaf151bc426cae762530",
+      "render_params_hash": "d32a4974a86e7e68015ed47b903be6076e4e0476866f78e0ab2d0fb62a331b6a",
+      "integration_hash": "ca49e7c5035a28a10a00fbd0b8a7429703f7c573dd652395f0b482acded5cc68",
+      "outputs": [
+        "scenes/S03_wohnzimmer/l2_dynamic/anim_curtains_tea_trans_g01_f01",
+        "scenes/S03_wohnzimmer/l2_dynamic/anim_curtains_tea_trans_g01_f02",
+        "scenes/S03_wohnzimmer/l2_dynamic/anim_curtains_tea_trans_g01_f03",
+        "scenes/S03_wohnzimmer/l2_dynamic/anim_curtains_tea_trans_g01_f04",
+        "scenes/S03_wohnzimmer/l2_dynamic/anim_curtains_tea_trans_g02_f01",
+        "scenes/S03_wohnzimmer/l2_dynamic/anim_curtains_tea_trans_g02_f02",
+        "scenes/S03_wohnzimmer/l2_dynamic/anim_curtains_tea_trans_g02_f03",
+        "scenes/S03_wohnzimmer/l2_dynamic/anim_curtains_tea_trans_g02_f04"
+      ],
+      "processed_at": "2026-12-16T18:13:08+00:00"
+    },
+    "scenes/S03_wohnzimmer/l2_dynamic/anim_fan_ceiling__loop4x2__m_NEW.jpg": {
+      "sha256": "af98d60d1b5ddbee4e8cbb2dc213a684aa9aa8cc790e1af0128d97738de681b9",
+      "processor_version": "2.7.0",
+      "params_hash": "73a040632d3ca73860ae68f5787768635e17aeb40432b9d867efa1719841b9a2",
+      "render_params_hash": "f12daeffb7bb24e6498efe0c9f1cb184877c18d5c6c25f516c8176c8de34078d",
+      "integration_hash": "d4f07cf1d8012423d2d8a9d8702385c42159d1ada630bc7b80280dab92cb3a68",
+      "outputs": [
+        "scenes/S03_wohnzimmer/l2_dynamic/anim_fan_ceiling_trans_g01_f01",
+        "scenes/S03_wohnzimmer/l2_dynamic/anim_fan_ceiling_trans_g01_f02",
+        "scenes/S03_wohnzimmer/l2_dynamic/anim_fan_ceiling_trans_g01_f03",
+        "scenes/S03_wohnzimmer/l2_dynamic/anim_fan_ceiling_trans_g01_f04",
+        "scenes/S03_wohnzimmer/l2_dynamic/anim_fan_ceiling_trans_g02_f01",
+        "scenes/S03_wohnzimmer/l2_dynamic/anim_fan_ceiling_trans_g02_f02",
+        "scenes/S03_wohnzimmer/l2_dynamic/anim_fan_ceiling_trans_g02_f03",
+        "scenes/S03_wohnzimmer/l2_dynamic/anim_fan_ceiling_trans_g02_f04"
+      ],
+      "processed_at": "2026-12-16T18:13:08+00:00"
+    },
+    "scenes/S03_wohnzimmer/l2_dynamic/anim_plant_clock__loop4x2__s_NEW.jpg": {
+      "sha256": "ea27f74d727c7d3b04f1072173e3c9d6681c7380b139580255342e3b015314bd",
+      "processor_version": "2.7.0",
+      "params_hash": "771d6055f66c741e61ab9a479e5cfc1402a40af72c633ae2e8fe0191baa741c8",
+      "render_params_hash": "d32a4974a86e7e68015ed47b903be6076e4e0476866f78e0ab2d0fb62a331b6a",
+      "integration_hash": "5c69aa212f325d1a3b6c4bc0df1fd894a97711bc96b20e7e3f54c5741c2c4c50",
+      "outputs": [
+        "scenes/S03_wohnzimmer/l2_dynamic/anim_plant_clock_trans_g01_f01",
+        "scenes/S03_wohnzimmer/l2_dynamic/anim_plant_clock_trans_g01_f02",
+        "scenes/S03_wohnzimmer/l2_dynamic/anim_plant_clock_trans_g01_f03",
+        "scenes/S03_wohnzimmer/l2_dynamic/anim_plant_clock_trans_g01_f04",
+        "scenes/S03_wohnzimmer/l2_dynamic/anim_plant_clock_trans_g02_f01",
+        "scenes/S03_wohnzimmer/l2_dynamic/anim_plant_clock_trans_g02_f02",
+        "scenes/S03_wohnzimmer/l2_dynamic/anim_plant_clock_trans_g02_f03",
+        "scenes/S03_wohnzimmer/l2_dynamic/anim_plant_clock_trans_g02_f04"
+      ],
+      "processed_at": "2026-12-16T18:13:08+00:00"
+    },
+    "scenes/S03_wohnzimmer/l2_dynamic/anim_window_street__loop4x2__m_NEW.jpg": {
+      "sha256": "7cf387fb3e642fc635f981966466ba0748c81b405d95eb5a7def4bc1c6ed318c",
+      "processor_version": "2.7.0",
+      "params_hash": "f6ea92b2c9cf5ab9bd714c16f5aa83a0cf28779e85799061df24b5449c437303",
+      "render_params_hash": "f12daeffb7bb24e6498efe0c9f1cb184877c18d5c6c25f516c8176c8de34078d",
+      "integration_hash": "d1295338b2793d2482da12e5ca0514aa69f8b73de5a45c9fe9efeb9912fcf2a1",
+      "outputs": [
+        "scenes/S03_wohnzimmer/l2_dynamic/anim_window_street_trans_g01_f01",
+        "scenes/S03_wohnzimmer/l2_dynamic/anim_window_street_trans_g01_f02",
+        "scenes/S03_wohnzimmer/l2_dynamic/anim_window_street_trans_g01_f03",
+        "scenes/S03_wohnzimmer/l2_dynamic/anim_window_street_trans_g01_f04",
+        "scenes/S03_wohnzimmer/l2_dynamic/anim_window_street_trans_g02_f01",
+        "scenes/S03_wohnzimmer/l2_dynamic/anim_window_street_trans_g02_f02",
+        "scenes/S03_wohnzimmer/l2_dynamic/anim_window_street_trans_g02_f03",
+        "scenes/S03_wohnzimmer/l2_dynamic/anim_window_street_trans_g02_f04"
+      ],
+      "processed_at": "2026-12-16T18:13:08+00:00"
+    },
+    "scenes/S03_wohnzimmer/l2_dynamic/battery_phone_notif__loop5x4__xs_NEW.jpg": {
+      "sha256": "1ea8fd1b64d901a845c9cd1c08a0aa67f922d39994a8b6ce7f31618ad59a71a8",
+      "processor_version": "2.7.0",
+      "params_hash": "cad102a92a2e951450ada760a27e02704f188386b0c6ed2530518323f3079eb4",
+      "render_params_hash": "0c3b06d5d5d9c7c6a23e001058a8277acf3f150a7d8c6ec00ee0868ed38b53fc",
+      "integration_hash": "72c487804b51d42ebed9bffddbf711032f6efc026a2510fd72d9b9441f5c89bd",
+      "outputs": [
+        "scenes/S03_wohnzimmer/l2_dynamic/battery_phone_notif_trans_g01_f01",
+        "scenes/S03_wohnzimmer/l2_dynamic/battery_phone_notif_trans_g01_f02",
+        "scenes/S03_wohnzimmer/l2_dynamic/battery_phone_notif_trans_g01_f03",
+        "scenes/S03_wohnzimmer/l2_dynamic/battery_phone_notif_trans_g01_f04",
+        "scenes/S03_wohnzimmer/l2_dynamic/battery_phone_notif_trans_g01_f05",
+        "scenes/S03_wohnzimmer/l2_dynamic/battery_phone_notif_trans_g02_f01",
+        "scenes/S03_wohnzimmer/l2_dynamic/battery_phone_notif_trans_g02_f02",
+        "scenes/S03_wohnzimmer/l2_dynamic/battery_phone_notif_trans_g02_f03",
+        "scenes/S03_wohnzimmer/l2_dynamic/battery_phone_notif_trans_g02_f04",
+        "scenes/S03_wohnzimmer/l2_dynamic/battery_phone_notif_trans_g02_f05",
+        "scenes/S03_wohnzimmer/l2_dynamic/battery_phone_notif_trans_g03_f01",
+        "scenes/S03_wohnzimmer/l2_dynamic/battery_phone_notif_trans_g03_f02",
+        "scenes/S03_wohnzimmer/l2_dynamic/battery_phone_notif_trans_g03_f03",
+        "scenes/S03_wohnzimmer/l2_dynamic/battery_phone_notif_trans_g03_f04",
+        "scenes/S03_wohnzimmer/l2_dynamic/battery_phone_notif_trans_g03_f05",
+        "scenes/S03_wohnzimmer/l2_dynamic/battery_phone_notif_trans_g04_f01",
+        "scenes/S03_wohnzimmer/l2_dynamic/battery_phone_notif_trans_g04_f02",
+        "scenes/S03_wohnzimmer/l2_dynamic/battery_phone_notif_trans_g04_f03",
+        "scenes/S03_wohnzimmer/l2_dynamic/battery_phone_notif_trans_g04_f04",
+        "scenes/S03_wohnzimmer/l2_dynamic/battery_phone_notif_trans_g04_f05"
+      ],
+      "processed_at": "2026-12-16T18:13:08+00:00"
+    },
+    "scenes/S03_wohnzimmer/l2_dynamic/decor_posters_s__grid3x2__s_NEW.jpg": {
+      "sha256": "1ab3bdcd2e7e5bc28f80b453d120ee91d09b2a11e328a82dd7406318aaeb068f",
+      "processor_version": "2.7.0",
+      "params_hash": "464f3a387a55d00d4590058f4418f3b1ad64db75fcfc45cdb95c5eee63c32508",
+      "render_params_hash": "e91efbd8817019a903d109e39b4d7049f355d00036ee5e23b6da7d46c139173d",
+      "integration_hash": "663d65eda505647a9bd07760bdd06a216f8b6545cca6783ca5c6c153ac38ac04",
+      "outputs": [
+        "scenes/S03_wohnzimmer/l2_dynamic/decor_posters_s_01_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/decor_posters_s_02_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/decor_posters_s_03_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/decor_posters_s_04_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/decor_posters_s_05_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/decor_posters_s_06_trans"
+      ],
+      "processed_at": "2026-12-16T18:13:08+00:00"
+    },
+    "scenes/S03_wohnzimmer/l2_dynamic/designer_ceiling_lamps__grid2x2__m_NEW.jpg": {
+      "sha256": "c37fe20f5eb36da0dece58e97533845309149829d52412a11fefa22febec19f2",
+      "processor_version": "2.7.0",
+      "params_hash": "fe49c35c172c66d31ec725e077d65798d2dd49f3ff884c8fbbb927c6eabcbcf9",
+      "render_params_hash": "001d2c96724c32530fdc30735970a506b3fc1104fad5fe341831d8eaed368f47",
+      "integration_hash": "e5e7cfc3cec816070bb7c2197df2a6379fb411693f4360adcde96d1591404d98",
+      "outputs": [
+        "scenes/S03_wohnzimmer/l2_dynamic/designer_ceiling_lamps_01_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/designer_ceiling_lamps_02_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/designer_ceiling_lamps_03_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/designer_ceiling_lamps_04_trans"
+      ],
+      "processed_at": "2026-12-16T18:13:08+00:00"
+    },
+    "scenes/S03_wohnzimmer/l2_dynamic/designer_ceiling_lamps_colors__grid2x2__m_NEW.jpg": {
+      "sha256": "95bee5c234554629e36cfece3673238829e1b62b5acddd43b46faad9b9a47fc9",
+      "processor_version": "2.7.0",
+      "params_hash": "bbcda0c25f5d00c02d97f21f724284187bf730f3070fc7b89bd6101715a5488c",
+      "render_params_hash": "001d2c96724c32530fdc30735970a506b3fc1104fad5fe341831d8eaed368f47",
+      "integration_hash": "3d1617f5bea1de2a40b94340e48d6d56948db93c54b682e14be7bb34fe48ec07",
+      "outputs": [
+        "scenes/S03_wohnzimmer/l2_dynamic/designer_ceiling_lamps_colors_01_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/designer_ceiling_lamps_colors_02_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/designer_ceiling_lamps_colors_03_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/designer_ceiling_lamps_colors_04_trans"
+      ],
+      "processed_at": "2026-12-16T18:13:08+00:00"
+    },
+    "scenes/S03_wohnzimmer/l2_dynamic/designer_floor_lamps__grid6x2__l_NEW.jpg": {
+      "sha256": "3f751622364012b6ba7c096813f8fb207134447505571dccf5a1d7b289ed565a",
+      "processor_version": "2.7.0",
+      "params_hash": "65725851153e07a1c70ffe4a8b15aea92f470bfd21ddd24fc27acbfa476792be",
+      "render_params_hash": "8297488b21c6cf89b26e4a017cf1deef6d93840151458ec5b38333ca97bf5e0f",
+      "integration_hash": "a44823d6109dd877a4ffce60d09dfd52d474160ff3231c6b2b9e42b98449e495",
+      "outputs": [
+        "scenes/S03_wohnzimmer/l2_dynamic/designer_floor_lamps_01_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/designer_floor_lamps_02_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/designer_floor_lamps_03_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/designer_floor_lamps_04_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/designer_floor_lamps_05_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/designer_floor_lamps_06_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/designer_floor_lamps_07_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/designer_floor_lamps_08_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/designer_floor_lamps_09_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/designer_floor_lamps_10_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/designer_floor_lamps_11_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/designer_floor_lamps_12_trans"
+      ],
+      "processed_at": "2026-12-16T18:13:08+00:00"
+    },
+    "scenes/S03_wohnzimmer/l2_dynamic/furniture_main__grid2x2__xl_NEW.jpg": {
+      "sha256": "7b0ef23e45782d71daa209539cbe12c00c34f33f761a224148f241a49f4d8c54",
+      "processor_version": "2.7.0",
+      "params_hash": "a6c19f186c9afa5bcedeba5118248f87f35432b0907d02777b5e89f8e6ce12c4",
+      "render_params_hash": "681379fd94525b76ac974d4dab68886e45e81d14a5e84e27d56773c1452e83f1",
+      "integration_hash": "10fba09daf47f06810df75d57d11d7c394f81d246acf054204dfaf80a97c75e7",
+      "outputs": [
+        "scenes/S03_wohnzimmer/l2_dynamic/furniture_main_01_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/furniture_main_02_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/furniture_main_03_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/furniture_main_04_trans"
+      ],
+      "processed_at": "2026-12-16T18:13:08+00:00"
+    },
+    "scenes/S03_wohnzimmer/l2_dynamic/home_swap_props__grid4x3__xs_NEW.jpg": {
+      "sha256": "bc31775c49ff308efed9980b8e4c34e21b26032f434527b3836419c717749c4a",
+      "processor_version": "2.7.0",
+      "params_hash": "51fb043afb37760c5013d275527560b84d055d19dd966ad752bfd7f78254dcd3",
+      "render_params_hash": "0d4d2552429b41243b71c47b146cdcde1a05b287a0d3128de64c89eb12813b0f",
+      "integration_hash": "4111045d2bba5fc242011bd5d151e48a439a2122762c5d1f37ddcfc371ffccdd",
+      "outputs": [
+        "scenes/S03_wohnzimmer/l2_dynamic/home_swap_props_01_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/home_swap_props_02_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/home_swap_props_03_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/home_swap_props_04_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/home_swap_props_05_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/home_swap_props_06_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/home_swap_props_07_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/home_swap_props_08_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/home_swap_props_09_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/home_swap_props_10_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/home_swap_props_11_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/home_swap_props_12_trans"
+      ],
+      "processed_at": "2026-12-16T18:13:08+00:00"
+    },
+    "scenes/S03_wohnzimmer/l2_dynamic/houseplants_set__grid3x2__m_NEW.jpg": {
+      "sha256": "9d212beac49ab4de71047a996b15d46eb5a73e3deaee8964a84b232419964101",
+      "processor_version": "2.7.0",
+      "params_hash": "cdf9d06bdc2010a928d18c81ac23cd0695f17209b820c0823f63bd85e2e5e464",
+      "render_params_hash": "72b923f391aa65128175e8dbde94c67c3b55a8a3ec21931d3277951f9bbe894d",
+      "integration_hash": "a5614c01ae5306d15bef0776e00b1cb295bfe1694abbb3cbc44a15bbc90fe49a",
+      "outputs": [
+        "scenes/S03_wohnzimmer/l2_dynamic/houseplants_set_01_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/houseplants_set_02_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/houseplants_set_03_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/houseplants_set_04_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/houseplants_set_05_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/houseplants_set_06_trans"
+      ],
+      "processed_at": "2026-12-16T18:13:08+00:00"
+    },
+    "scenes/S03_wohnzimmer/l2_dynamic/robot_humidifier_zombie__loop5x3__m_NEW.jpg": {
+      "sha256": "3fa38e01ce52389b187751aa193a45b5d9e731016a8a768bb96e4e125ce85bab",
+      "processor_version": "2.7.0",
+      "params_hash": "6cf67b660d4e9889941302e139348f3fe68a83bcc51c0c1a4e4e4d27db761828",
+      "render_params_hash": "46c31830d7d1f1e822f3edc54637f3926ebca15c9c4a3b378d4c641c701a9d77",
+      "integration_hash": "694c8ed75c643c2bb5cc4bedd8cd93cf00687cf97c22b71b7ccb05e8a7c1798f",
+      "outputs": [
+        "scenes/S03_wohnzimmer/l2_dynamic/robot_humidifier_zombie_trans_g01_f01",
+        "scenes/S03_wohnzimmer/l2_dynamic/robot_humidifier_zombie_trans_g01_f02",
+        "scenes/S03_wohnzimmer/l2_dynamic/robot_humidifier_zombie_trans_g01_f03",
+        "scenes/S03_wohnzimmer/l2_dynamic/robot_humidifier_zombie_trans_g01_f04",
+        "scenes/S03_wohnzimmer/l2_dynamic/robot_humidifier_zombie_trans_g01_f05",
+        "scenes/S03_wohnzimmer/l2_dynamic/robot_humidifier_zombie_trans_g02_f01",
+        "scenes/S03_wohnzimmer/l2_dynamic/robot_humidifier_zombie_trans_g02_f02",
+        "scenes/S03_wohnzimmer/l2_dynamic/robot_humidifier_zombie_trans_g02_f03",
+        "scenes/S03_wohnzimmer/l2_dynamic/robot_humidifier_zombie_trans_g02_f04",
+        "scenes/S03_wohnzimmer/l2_dynamic/robot_humidifier_zombie_trans_g02_f05",
+        "scenes/S03_wohnzimmer/l2_dynamic/robot_humidifier_zombie_trans_g03_f01",
+        "scenes/S03_wohnzimmer/l2_dynamic/robot_humidifier_zombie_trans_g03_f02",
+        "scenes/S03_wohnzimmer/l2_dynamic/robot_humidifier_zombie_trans_g03_f03",
+        "scenes/S03_wohnzimmer/l2_dynamic/robot_humidifier_zombie_trans_g03_f04",
+        "scenes/S03_wohnzimmer/l2_dynamic/robot_humidifier_zombie_trans_g03_f05"
+      ],
+      "processed_at": "2026-12-16T18:13:08+00:00"
+    },
+    "scenes/S03_wohnzimmer/l2_dynamic/room_props_m__grid4x4__m_NEW.jpg": {
+      "sha256": "aa511a35b0cdea09cbd977bfbe546d1a7c1f14b7b93243f27874ef92e572b55b",
+      "processor_version": "2.7.0",
+      "params_hash": "286792b775c534183bc99b3a7dd621999f3a7fbde240b21836d25fbc0d3bb872",
+      "render_params_hash": "772faa6077ae24f796ed4dd75bda2d29db0b2c33e018e9d4723287e6ae4e5c0e",
+      "integration_hash": "e03c1e9a6f07653082ca7aed27bbca8bd10838099948a93906c294bea74c9996",
+      "outputs": [
+        "scenes/S03_wohnzimmer/l2_dynamic/room_props_m_01_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/room_props_m_02_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/room_props_m_03_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/room_props_m_04_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/room_props_m_05_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/room_props_m_06_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/room_props_m_07_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/room_props_m_08_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/room_props_m_09_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/room_props_m_10_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/room_props_m_11_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/room_props_m_12_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/room_props_m_13_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/room_props_m_14_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/room_props_m_15_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/room_props_m_16_trans"
+      ],
+      "processed_at": "2026-12-16T18:13:08+00:00"
+    },
+    "scenes/S03_wohnzimmer/l2_dynamic/tech_clock_props__grid4x3__xs_NEW.jpg": {
+      "sha256": "c0a4e18431e3923392077c16c31433b83f2613bf5022dbdb9cbbb00023e97184",
+      "processor_version": "2.7.0",
+      "params_hash": "51d45adc417320b2d8e3c39a98242d2950cd6407f89476f256c9193517306717",
+      "render_params_hash": "0d4d2552429b41243b71c47b146cdcde1a05b287a0d3128de64c89eb12813b0f",
+      "integration_hash": "47f8192e3a3f861841e726cbcda183b3aaf1878ac324d95232bcd38e426bc679",
+      "outputs": [
+        "scenes/S03_wohnzimmer/l2_dynamic/tech_clock_props_01_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/tech_clock_props_02_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/tech_clock_props_03_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/tech_clock_props_04_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/tech_clock_props_05_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/tech_clock_props_06_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/tech_clock_props_07_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/tech_clock_props_08_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/tech_clock_props_09_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/tech_clock_props_10_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/tech_clock_props_11_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/tech_clock_props_12_trans"
+      ],
+      "processed_at": "2026-12-16T18:13:08+00:00"
+    },
+    "scenes/S03_wohnzimmer/l2_dynamic/tv_boot_langdumm__loop4x3__m_NEW.jpg": {
+      "sha256": "39b45a6056ff96d4c40b9602659bdbec18c26c488c7db8d2d9f4ba4c9da3aea4",
+      "processor_version": "2.7.0",
+      "params_hash": "a70a248d1498dfbc1fbb813b04567dd1e3ad1e442bd1d1f4f48e51b514a24dcb",
+      "render_params_hash": "8a0099e2c114958449101c3aaeb024abe031597ae2288ccbcf63ffd39ac630e3",
+      "integration_hash": "fde6784838e94213a68e23e409e5cb160c3ae0f51074901be44eb2a1e8f7870e",
+      "outputs": [
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_boot_langdumm_trans_f01",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_boot_langdumm_trans_f02",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_boot_langdumm_trans_f03",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_boot_langdumm_trans_f04",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_boot_langdumm_trans_f05",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_boot_langdumm_trans_f06",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_boot_langdumm_trans_f07",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_boot_langdumm_trans_f08",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_boot_langdumm_trans_f09",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_boot_langdumm_trans_f10",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_boot_langdumm_trans_f11",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_boot_langdumm_trans_f12"
+      ],
+      "processed_at": "2026-12-16T18:13:08+00:00"
+    },
+    "scenes/S03_wohnzimmer/l2_dynamic/tv_caribbean__loop4x3__m_NEW.jpg": {
+      "sha256": "17f8a023337d6dd9d933fa564aa51c16deffad142a3966aca214021e9009e3e3",
+      "processor_version": "2.7.0",
+      "params_hash": "302369098044b5521a3480c00ba97de3102663594b06d75dc23e7a16c212783b",
+      "render_params_hash": "8a0099e2c114958449101c3aaeb024abe031597ae2288ccbcf63ffd39ac630e3",
+      "integration_hash": "f4f7e46968855c4ea949ff7f7d09403cc07cc6b09602c7df46705005108dad6b",
+      "outputs": [
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_caribbean_trans_f01",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_caribbean_trans_f02",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_caribbean_trans_f03",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_caribbean_trans_f04",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_caribbean_trans_f05",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_caribbean_trans_f06",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_caribbean_trans_f07",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_caribbean_trans_f08",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_caribbean_trans_f09",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_caribbean_trans_f10",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_caribbean_trans_f11",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_caribbean_trans_f12"
+      ],
+      "processed_at": "2026-12-16T18:13:08+00:00"
+    },
+    "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops__loop4x3__m_NEW.jpg": {
+      "sha256": "7ec147f99762d42bee6e3c34d0d6e6633dadf032f317947dbd1c2a20f8867117",
+      "processor_version": "2.7.0",
+      "params_hash": "0021acfcaa29bb97be2d6e8e454e0ab3f1be96c443dcadabc3e2147de70e8d0b",
+      "render_params_hash": "8dd529be76ee242e776ca7a2276dcad58b4009ba200027cd5929d9e289af0bb9",
+      "integration_hash": "fd52d8726bdd546b19d38d9fddd081f9ed0b53223f0616d310feba003fc49f58",
+      "outputs": [
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_trans_g01_f01",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_trans_g01_f02",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_trans_g01_f03",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_trans_g01_f04",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_trans_g02_f01",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_trans_g02_f02",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_trans_g02_f03",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_trans_g02_f04",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_trans_g03_f01",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_trans_g03_f02",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_trans_g03_f03",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_trans_g03_f04"
+      ],
+      "processed_at": "2026-12-16T18:13:08+00:00"
+    },
+    "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_b__loop4x3__m_NEW.jpg": {
+      "sha256": "48daef11972917a9cd38f7f70246511359e128d5577681cee3da99dfae27ad0f",
+      "processor_version": "2.7.0",
+      "params_hash": "f1d5dfa5c62028d19eadbde81711255278a574f6e5c5b9faa06c05320e74638f",
+      "render_params_hash": "8dd529be76ee242e776ca7a2276dcad58b4009ba200027cd5929d9e289af0bb9",
+      "integration_hash": "187bc01f8c3c656729f0a4f702ba251d7b9a630885b3f2b079d2599d19836b4f",
+      "outputs": [
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_b_trans_g01_f01",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_b_trans_g01_f02",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_b_trans_g01_f03",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_b_trans_g01_f04",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_b_trans_g02_f01",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_b_trans_g02_f02",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_b_trans_g02_f03",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_b_trans_g02_f04",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_b_trans_g03_f01",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_b_trans_g03_f02",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_b_trans_g03_f03",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_b_trans_g03_f04"
+      ],
+      "processed_at": "2026-12-16T18:13:08+00:00"
+    },
+    "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_c__loop4x3__m_NEW.jpg": {
+      "sha256": "263b9ac3c12706c6dcfeb52fb7fcc23a47939cb330aded2e9451cefe004901ac",
+      "processor_version": "2.7.0",
+      "params_hash": "65db1dd8843c2392f0c29a646b3e1d2a6e0f5338531675a78794b094b645c7d9",
+      "render_params_hash": "8a0099e2c114958449101c3aaeb024abe031597ae2288ccbcf63ffd39ac630e3",
+      "integration_hash": "f856227b415c351ffe7990664e2fd48a9100360543aae8fe6a215929c1c83956",
+      "outputs": [
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_c_trans_f01",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_c_trans_f02",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_c_trans_f03",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_c_trans_f04",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_c_trans_f05",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_c_trans_f06",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_c_trans_f07",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_c_trans_f08",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_c_trans_f09",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_c_trans_f10",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_c_trans_f11",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_c_trans_f12"
+      ],
+      "processed_at": "2026-12-16T18:13:08+00:00"
+    },
+    "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_d__loop4x3__m_NEW.jpg": {
+      "sha256": "bec8751e44ddf254aa7e0429df86637a4edb3e32520f0c8906518fd6f883f37d",
+      "processor_version": "2.7.0",
+      "params_hash": "6c11fa027bf6a01b0d0237a81ad3167b1b6b65e57656edee9d5e209382eac291",
+      "render_params_hash": "8dd529be76ee242e776ca7a2276dcad58b4009ba200027cd5929d9e289af0bb9",
+      "integration_hash": "98accc280919f6e6f68f6a974b9d1103d46dfda01e3c5fbd60be5779872a8339",
+      "outputs": [
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_d_trans_g01_f01",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_d_trans_g01_f02",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_d_trans_g01_f03",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_d_trans_g01_f04",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_d_trans_g02_f01",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_d_trans_g02_f02",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_d_trans_g02_f03",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_d_trans_g02_f04",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_d_trans_g03_f01",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_d_trans_g03_f02",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_d_trans_g03_f03",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_content_loops_d_trans_g03_f04"
+      ],
+      "processed_at": "2026-12-16T18:13:08+00:00"
+    },
+    "scenes/S03_wohnzimmer/l2_dynamic/tv_fireplace_caribbean__loop4x3__m_NEW.jpg": {
+      "sha256": "7bbd0764827746d94f3051627601044db471b343ee39c4e2fa77a71c6c38753e",
+      "processor_version": "2.7.0",
+      "params_hash": "22617102b70f12f9edb0f753a1351e47dfc584d816726b1434fe0599c08f99cf",
+      "render_params_hash": "8a0099e2c114958449101c3aaeb024abe031597ae2288ccbcf63ffd39ac630e3",
+      "integration_hash": "da0c6d9744a23d628a37fc63db537757e507f930b5c909156838d1a142ad4d55",
+      "outputs": [
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_fireplace_caribbean_trans_f01",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_fireplace_caribbean_trans_f02",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_fireplace_caribbean_trans_f03",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_fireplace_caribbean_trans_f04",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_fireplace_caribbean_trans_f05",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_fireplace_caribbean_trans_f06",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_fireplace_caribbean_trans_f07",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_fireplace_caribbean_trans_f08",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_fireplace_caribbean_trans_f09",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_fireplace_caribbean_trans_f10",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_fireplace_caribbean_trans_f11",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_fireplace_caribbean_trans_f12"
+      ],
+      "processed_at": "2026-12-16T18:13:08+00:00"
+    },
+    "scenes/S03_wohnzimmer/l2_dynamic/tv_motorized__grid2x1__l_NEW.jpg": {
+      "sha256": "a02cb3f67ba73b3ea5490ade2c8b378eb1099a6a119e6b6f5a2db83f88e003f4",
+      "processor_version": "2.7.0",
+      "params_hash": "7b1e5eec585c8539923fd3bb22a1a4233ad225da5a80dccd1556f26f3145506e",
+      "render_params_hash": "3e27fcd078aaa50ab97b2254d85b56f93cd172b82ff0187522f18683f9fba441",
+      "integration_hash": "c2c669013c450f9b6057d738481f560eb0c7e664714d68ea3f7d1712974943f4",
+      "outputs": [
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_motorized_01_trans",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_motorized_02_trans"
+      ],
+      "processed_at": "2026-12-16T18:13:08+00:00"
+    },
+    "scenes/S03_wohnzimmer/l2_dynamic/tv_news_weather__loop4x3__m_NEW.jpg": {
+      "sha256": "5def2cf9497079aa77a02898210a06c4b136bb13fdb7ec4c6227a487698cfa33",
+      "processor_version": "2.7.0",
+      "params_hash": "db1555c875b04cf6a63c266a23563c70fb8e9aa62d7fa89b6dd84ac42566e3fb",
+      "render_params_hash": "8a0099e2c114958449101c3aaeb024abe031597ae2288ccbcf63ffd39ac630e3",
+      "integration_hash": "58f15f48fd2cdb9052a4f3e94a9d10a92e6b60693db839ff44b350ab1e9bea2c",
+      "outputs": [
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_news_weather_trans_f01",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_news_weather_trans_f02",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_news_weather_trans_f03",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_news_weather_trans_f04",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_news_weather_trans_f05",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_news_weather_trans_f06",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_news_weather_trans_f07",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_news_weather_trans_f08",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_news_weather_trans_f09",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_news_weather_trans_f10",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_news_weather_trans_f11",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_news_weather_trans_f12"
+      ],
+      "processed_at": "2026-12-16T18:13:08+00:00"
+    },
+    "scenes/S03_wohnzimmer/l2_dynamic/tv_ring_jumpscare__loop4x3__m_NEW.jpg": {
+      "sha256": "5fa0511c13b07181f2b5240455d94c19780b8d074c743a7ace5db091c714a9e5",
+      "processor_version": "2.7.0",
+      "params_hash": "8f24d0ddc2cdf63f651922e0b439d8a2e1e382d35a79cc76619ce2aed1e8db2a",
+      "render_params_hash": "8a0099e2c114958449101c3aaeb024abe031597ae2288ccbcf63ffd39ac630e3",
+      "integration_hash": "3652767f82318709a9d2f8531e3f5b9cface93d6848347598c99979b5d209b14",
+      "outputs": [
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_ring_jumpscare_trans_f01",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_ring_jumpscare_trans_f02",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_ring_jumpscare_trans_f03",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_ring_jumpscare_trans_f04",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_ring_jumpscare_trans_f05",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_ring_jumpscare_trans_f06",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_ring_jumpscare_trans_f07",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_ring_jumpscare_trans_f08",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_ring_jumpscare_trans_f09",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_ring_jumpscare_trans_f10",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_ring_jumpscare_trans_f11",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_ring_jumpscare_trans_f12"
+      ],
+      "processed_at": "2026-12-16T18:13:08+00:00"
+    },
+    "scenes/S03_wohnzimmer/l2_dynamic/tv_weather__loop4x3__m_NEW.jpg": {
+      "sha256": "338a067a89da856d3c0420c801a3a121d99a9da175c7cb2bb5dc123baae94ecd",
+      "processor_version": "2.7.0",
+      "params_hash": "b60b0581dfe9ba40150ae17e3ba7b0d1e3a88a58171a1836bccb41e60251e80f",
+      "render_params_hash": "8a0099e2c114958449101c3aaeb024abe031597ae2288ccbcf63ffd39ac630e3",
+      "integration_hash": "3a711bd646379f10756e41ca4112e2a2a4729ba236da8ed5c2184e2eac5ec385",
+      "outputs": [
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_weather_trans_f01",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_weather_trans_f02",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_weather_trans_f03",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_weather_trans_f04",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_weather_trans_f05",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_weather_trans_f06",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_weather_trans_f07",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_weather_trans_f08",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_weather_trans_f09",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_weather_trans_f10",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_weather_trans_f11",
+        "scenes/S03_wohnzimmer/l2_dynamic/tv_weather_trans_f12"
+      ],
+      "processed_at": "2026-12-16T18:13:08+00:00"
+    },
+    "scenes/S03_wohnzimmer/l4_fx_light/ambient_lila_blau_pink__full__raw_NEW.jpg": {
+      "sha256": "0691c1369ccf38dc935b886658679896a2ae87f4936ddd809fb4b3e72e75047f",
+      "processor_version": "2.7.0",
+      "params_hash": "f3d1ada12a27e3648999c3a56aa971c1578e5697a8418eb2cd7943ef9f765078",
+      "render_params_hash": "308e7b285cf7739699d9c92e0e9a577381f3ab9bafddcaea5573702da55c7daa",
+      "integration_hash": "8b62618a58856e4c147f5a0f3b60ed914f8228b40d2d3c40055ff6779cb2841c",
+      "outputs": [
+        "scenes/S03_wohnzimmer/l4_fx_light/ambient_lila_blau_pink_full"
+      ],
+      "processed_at": "2026-12-16T18:13:08+00:00"
+    },
+    "scenes/S03_wohnzimmer/l4_fx_light/lights_room_on__full__raw_NEW.jpg": {
+      "sha256": "8f135cd54786de474e2bf2bf25df1be71d62b6b37fc1c316ccaaac384c54b440",
+      "processor_version": "2.7.0",
+      "params_hash": "62eca3070e5550aabd29c236fa6a83fcd34fcadab078f71a8ff0fbbbebf1e06d",
+      "render_params_hash": "308e7b285cf7739699d9c92e0e9a577381f3ab9bafddcaea5573702da55c7daa",
+      "integration_hash": "8763f70f6c8c5c18603c13a8a69fb6e77c95890f1573248b65a9f1f887e43f50",
+      "outputs": [
+        "scenes/S03_wohnzimmer/l4_fx_light/lights_room_on_full"
+      ],
+      "processed_at": "2026-12-16T18:13:08+00:00"
+    },
+    "scenes/S03_wohnzimmer/l4_fx_light/sunbeams_day__full__raw_NEW.jpg": {
+      "sha256": "ae95ba72e1106edb24e567e5c4e5b64a43ea6ff99c2b280ddaf87c8fdee4cc59",
+      "processor_version": "2.7.0",
+      "params_hash": "4aa110e020d02958bad31ee079de527087b470ac5d7096b1f0253f56c1375139",
+      "render_params_hash": "308e7b285cf7739699d9c92e0e9a577381f3ab9bafddcaea5573702da55c7daa",
+      "integration_hash": "b9df8b4669bb926c2ad51ed6c3ee7594993de0cb072596781f85c9ae7575103f",
+      "outputs": [
+        "scenes/S03_wohnzimmer/l4_fx_light/sunbeams_day_full"
+      ],
+      "processed_at": "2026-12-16T18:13:08+00:00"
+    },
+    "scenes/S03_wohnzimmer/l4_fx_light/sunbeams_golden_hour__full__raw_NEW.jpg": {
+      "sha256": "c4f40d0fe6c86d212df00665b0a4faee66fde1325c1e3d059f961f95c12efca6",
+      "processor_version": "2.7.0",
+      "params_hash": "08e03ff0cd42d1233f1471135fb5576892c18ee72b8a580ace1a5d844151fa4f",
+      "render_params_hash": "308e7b285cf7739699d9c92e0e9a577381f3ab9bafddcaea5573702da55c7daa",
+      "integration_hash": "4bc9cc2b13b74dbdf7138062a739b62ff54d20c801e1becaca74c7dfa9099e80",
+      "outputs": [
+        "scenes/S03_wohnzimmer/l4_fx_light/sunbeams_golden_hour_full"
+      ],
+      "processed_at": "2026-12-16T18:13:08+00:00"
+    },
+    "scenes/S03_wohnzimmer/l4_fx_light/tv_and_window_glow__full__raw_NEW.jpg": {
+      "sha256": "84911669338208799e65b0ea1ccc917521bbd1929da51f885097aac54ce9dd05",
+      "processor_version": "2.7.0",
+      "params_hash": "20a5c270c6af979042c3d391fab222461c9c2c85202a7d5c67a87741fb3fb269",
+      "render_params_hash": "308e7b285cf7739699d9c92e0e9a577381f3ab9bafddcaea5573702da55c7daa",
+      "integration_hash": "b9be6998a81aee4fd3f33cff117df09430b46aacdc529ac426ae66c50484bf87",
+      "outputs": [
+        "scenes/S03_wohnzimmer/l4_fx_light/tv_and_window_glow_full"
+      ],
+      "processed_at": "2026-12-16T18:13:08+00:00"
     }
   }
 }
