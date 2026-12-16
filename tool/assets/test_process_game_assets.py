@@ -1032,6 +1032,27 @@ class GameAssetPipelineTests(unittest.TestCase):
             self.assertTrue(clipped_failures)
             self.assertIn("Zellkante", clipped_records[0]["reason"])
 
+    def test_slice_sheet_centers_gutter_when_uniform_cut_grazes_cell_edge(self):
+        from process_game_assets import slice_sheet
+        # 3-row sheet (height 300 -> nominal y cuts at 100 and 200) where
+        # row 0 ends at y=99 and row 2 starts at y=201, with wide magenta
+        # gutters [100..124] and [176..200]. Single-pixel uniform check at
+        # y=100 and y=200 would graze the cells and trigger false Zellkante FAILs.
+        sheet = Image.new("RGB", (120, 300), (255, 0, 255))
+        draw = ImageDraw.Draw(sheet)
+        draw.rectangle((10, 30, 110, 99), fill=(40, 120, 60))
+        draw.rectangle((10, 125, 110, 175), fill=(40, 120, 60))
+        draw.rectangle((10, 201, 110, 270), fill=(40, 120, 60))
+        warnings = []
+        cells = slice_sheet(sheet, 1, 3, background="magenta_#FF00FF", warning_sink=warnings)
+        self.assertEqual(len(cells), 3)
+        self.assertTrue(warnings)
+        # Centered cuts should leave clean magenta rows at the bottom of cell 0
+        # and top of cell 2 (well clear of y=99 and y=201).
+        self.assertGreater(cells[0].height, 105)
+        self.assertEqual(cells[0].getpixel((60, cells[0].height - 1)), (255, 0, 255))
+        self.assertEqual(cells[2].getpixel((60, 0)), (255, 0, 255))
+
 
 if __name__ == "__main__":
     unittest.main()

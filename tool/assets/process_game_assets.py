@@ -451,7 +451,10 @@ def _find_gutter_cuts_1d(density: np.ndarray, count: int) -> list[int]:
     uniform=[round(i*n/count) for i in range(count+1)]
     if count<=1 or n<count*4:
         return uniform
-    if all(density[pos]<=0.002 for pos in uniform[1:-1]):
+    if all(
+        float(density[max(0, pos - 3):min(n, pos + 4)].max()) <= 0.002
+        for pos in uniform[1:-1]
+    ):
         return uniform
 
     fg=density>0.002
