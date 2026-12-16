@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:growcrafter_academy/app/reminder_service.dart';
 import 'package:growcrafter_academy/core/automation/smart_monitor_capabilities.dart';
 import 'package:growcrafter_academy/core/automation/smart_monitor_evaluator.dart';
-import 'package:growcrafter_academy/app/reminder_service.dart';
 
 final class _Fake implements ReminderScheduler, SmartAlertScheduler {
   _Fake(this.grant);
