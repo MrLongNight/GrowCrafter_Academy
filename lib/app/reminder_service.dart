@@ -161,8 +161,8 @@ final class LocalNotificationsScheduler implements ReminderScheduler, SmartAlert
         android: AndroidNotificationDetails(
           _smartChannelId,
           'GrowLink-Alarme',
-          importance: Importance.high,
-          priority: Priority.high,
+          importance: Importance.defaultImportance,
+          priority: Priority.defaultPriority,
         ),
       ),
     );
