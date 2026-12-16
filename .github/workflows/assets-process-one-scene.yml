@@ -563,7 +563,7 @@ jobs:
               for item in transfers if isinstance(transfers, list) else []:
                   if isinstance(item, dict):
                       mapped_lines.append(
-                          f"`{item.get('source', '?')}` → `{item.get('target', '?')}` "
+                          f"`{item.get('source', '?')}` → `{item.get('target') or item.get('repo_target_path', '?')}` "
                           f"({item.get('status', 'status unbekannt')})"
                       )
               output.append(bullet_lines(mapped_lines, "Keine Bilddateien zugeordnet/importiert."))
