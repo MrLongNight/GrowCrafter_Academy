@@ -166,8 +166,8 @@ class DriveImportTests(unittest.TestCase):
                     "repo_path": "game_assets/scenes/S02_seedshop/test__full__raw_NEW.png"
                 }]
             }
-            manifest.write_text("\\ufeff" + json.dumps(payload), encoding="utf-8")
-            summary.write_text("| Asset |\\n|---|\\n| test__full__raw_NEW.png |\\n", encoding="utf-8")
+            manifest.write_text("\ufeff" + json.dumps(payload), encoding="utf-8")
+            summary.write_text("| Asset |\n|---|\n| test__full__raw_NEW.png |\n", encoding="utf-8")
             self.assertEqual(validate_scene_document_pair(manifest, summary, scene_id), 1)
 
     def test_hash_match_precedes_same_filename_fallback(self):
