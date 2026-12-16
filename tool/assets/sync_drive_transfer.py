@@ -808,6 +808,7 @@ def sync_transfer(folder_id: str = FOLDER_ID, root: str | Path = "game_assets",
         raise RuntimeError(
             "Drive sync downloaded no files; refusing to import partial or stale transfer contents."
         )
+    inventory_count: int | None = None
     if scene_id is not None:
         manifests = [p for p in work.rglob("*.json") if p.is_file() and p.name.lower().startswith(scene_id.lower()) and "manifest" in p.name.lower()]
         guides = [p for p in work.rglob("*.md") if p.is_file() and p.name.lower().startswith(scene_id.lower()) and ("summary" in p.name.lower() or "guide" in p.name.lower())]
@@ -908,6 +909,7 @@ def sync_transfer(folder_id: str = FOLDER_ID, root: str | Path = "game_assets",
             "schema_version": 1,
             "scene_id": scene_id,
             "downloaded": downloaded,
+            "manifest_asset_count": inventory_count,
             "transfers": transfers,
             "out_of_scene_sources": sorted(out_of_scene),
             "unmapped_sources": sorted(unmapped_sources),
@@ -947,6 +949,30 @@ def main() -> int:
     args = parser.parse_args()
     try:
         result = sync_transfer(args.folder_id, args.root, args.workdir, qa_dir=args.qa_dir, scene_id=args.scene_id)
+        scene_report = result.get("scene_report") or {}
+        unmapped = scene_report.get("unmapped_sources") or []
+        out_of_scene = scene_report.get("out_of_scene_sources") or []
+        if args.scene_id and (unmapped or out_of_scene):
+            mapped_count = len(scene_report.get("transfers") or [])
+            expected_count = scene_report.get("manifest_asset_count")
+            details = []
+            if expected_count is not None:
+                details.append(f"{expected_count} manifest asset entries")
+            details.append(f"{mapped_count} mapped image files")
+            if unmapped:
+                details.append(f"{len(unmapped)} unmapped Drive image files")
+            if out_of_scene:
+                details.append(f"{len(out_of_scene)} files mapped outside the selected scene")
+            print(
+                f"::error::Scene {args.scene_id} transfer is incomplete: "
+                + ", ".join(details)
+                + "."
+            )
+            for source in unmapped:
+                print(f"Unmapped Drive image: {source}")
+            for source in out_of_scene:
+                print(f"Out-of-scene Drive image: {source}")
+            return 1
         return 1 if result.get("errors") else 0
     except Exception as exc:
         print(f"::error::Drive-Transfer-Sync fehlgeschlagen: {type(exc).__name__}: {exc}")

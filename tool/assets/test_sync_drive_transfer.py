@@ -802,10 +802,9 @@ class SceneScopedTransferCliTests(unittest.TestCase):
             },
         }
         output = io.StringIO()
-        with patch.object(sync_drive_transfer, "sync_transfer", return_value=result), \\
-                patch("sys.argv", [
-                    "sync_drive_transfer.py", "--scene-id", "S04_schlafzimmer_growzelt",
-                ]), contextlib.redirect_stdout(output):
+        with patch.object(sync_drive_transfer, "sync_transfer", return_value=result), patch(
+            "sys.argv", ["sync_drive_transfer.py", "--scene-id", "S04_schlafzimmer_growzelt"]
+        ), contextlib.redirect_stdout(output):
             status = sync_drive_transfer.main()
 
         self.assertEqual(status, 1)
