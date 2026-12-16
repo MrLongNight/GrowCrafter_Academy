@@ -4,7 +4,6 @@ import 'dart:convert';
 import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb;
 import 'package:flutter/services.dart';
-import 'package:flame/game.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:growcrafter_academy/app/audio_service.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
@@ -22,8 +21,8 @@ import 'package:growcrafter_academy/core/sim/diagnosis/diagnosis.dart';
 import 'package:growcrafter_academy/core/sim/genetics/strain_def.dart';
 import 'package:growcrafter_academy/core/sim/plant_state.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
-import 'package:growcrafter_academy/game/grow_room_game.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
+import 'package:growcrafter_academy/game/tent_interior_stage.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Landscape grow-room scene with live plant status and validated player actions.
@@ -58,7 +57,6 @@ class GrowRoomScreen extends ConsumerStatefulWidget {
 }
 
 class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
-  late final GrowRoomGame _game;
   int _actionSequence = 0;
   double _wateringAmount = 250;
   int? _lightOnHour;
@@ -69,17 +67,26 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
   @override
   void initState() {
     super.initState();
-    _game = GrowRoomGame(
-      plants: ref.read(gameSessionProvider)?.plants ?? const <PlantState>[],
+    // The zipper cue is played only after the player opens the tent.
+  }
+
+  void _onTentZoneSelected(TentZone zone) {
+    final message = switch (zone) {
+      TentZone.ceiling => 'Abluft und Filter',
+      TentZone.lamp => 'Lichtsteuerung',
+      TentZone.poleWall => 'Sensoren, Timer und Lüfter',
+      TentZone.floorPots => 'Pflanzen und Töpfe',
+      TentZone.floorUtility => 'Werkzeuge und Zubehör',
+    };
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message)),
     );
-    widget.onPlayAudio?.call(AudioCue.tentZip);
   }
 
   @override
   Widget build(BuildContext context) {
     final game = ref.watch(gameSessionProvider);
     final plants = game?.plants ?? const <PlantState>[];
-    _game.updatePlants(plants);
     final localizations = AppLocalizations.of(context)!;
     final climate = _climateFor(game);
 
@@ -87,7 +94,18 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
       backgroundColor: const Color(0xFF101A18),
       body: Stack(
         children: [
-          Positioned.fill(child: GameWidget(game: _game)),
+          Positioned.fill(
+            child: Center(
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: TentInteriorStage(
+                  plantCount: plants.length,
+                  onOpenTent: () => widget.onPlayAudio?.call(AudioCue.tentZip),
+                  onZoneSelected: _onTentZoneSelected,
+                ),
+              ),
+            ),
+          ),
           SafeArea(
             child: Padding(
               padding: const EdgeInsets.all(16),
