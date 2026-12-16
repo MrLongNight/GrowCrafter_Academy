@@ -1,6 +1,6 @@
 # MVP-Implementierungsplan (v2 – Großes Datenmodell & Multi-AI-Workflow)
 
-**Stand:** 15.12.2026 · **Status:** Verbindlicher MVP-Arbeitsplan (ersetzt den bisherigen Wasserfall-Plan M0–M11)  
+**Stand:** 16.12.2026 · **Status:** Verbindlicher MVP-Arbeitsplan (ersetzt den bisherigen Wasserfall-Plan M0–M11)  
 **MVP-Ziel (Release 1.0):** MVP-Kerntracks (`T1`, `T8`, `T9` aus `skill_tree.json`) abschließbar, ein vollständiger Indoor-Grow (Keimung bis Curing) inkl. `S01_growshop` und `S02_seedshop` (Saatgut) durchspielbar, Überschuss nach KCanG legal entsorgbar, Speichern/Laden/Offline funktioniert.
 
 ---
