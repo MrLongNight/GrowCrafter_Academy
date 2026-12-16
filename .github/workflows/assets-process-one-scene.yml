@@ -91,13 +91,34 @@ jobs:
           RCLONE_CONFIG_B64: ${{ secrets.RCLONE_CONFIG_B64 }}
           RCLONE_REMOTE: ${{ vars.RCLONE_REMOTE || 'gdrive' }}
         run: |
-          set -euo pipefail
+          set -uo pipefail
+          mkdir -p build
+          set +e
           python tool/assets/sync_drive_transfer.py \
             --folder-id "1LCEfE12TT5wLepw6aqlqmcrJuBkD3yPb" \
             --root game_assets \
             --workdir build/drive-transfer \
             --qa-dir build/asset-qa \
-            --scene-id "$SCENE_ID"
+            --scene-id "$SCENE_ID" 2>&1 | tee build/drive_download.log
+          download_status=${PIPESTATUS[0]}
+          set -e
+          if [[ "$download_status" -ne 0 ]]; then
+            {
+              echo "## Fehlerursache: Drive-Download"
+              echo ""
+              echo "**Szenen-ID:** $SCENE_ID"
+              echo ""
+              echo "**Exitcode:** $download_status"
+              echo ""
+              echo "**Konkrete Fehlermeldung (letzte Logzeilen):**"
+              echo "--- LOG START ---"
+              tail -n 35 build/drive_download.log
+              echo "--- LOG ENDE ---"
+            } > build/step_failure_diagnosis.md
+            cat build/step_failure_diagnosis.md >> "$GITHUB_STEP_SUMMARY"
+            echo "::error title=Drive-Download fehlgeschlagen::$(tail -n 1 build/drive_download.log)"
+            exit "$download_status"
+          fi
       - name: Import and compile the already-synced scene documents
         id: import_documents
         run: |
@@ -258,6 +279,8 @@ jobs:
             build/import_report.json
             build/scene_process_exit_code
             build/scene_qa_validation.txt
+            build/drive_download.log
+            build/step_failure_diagnosis.md
             game_assets/scenes/${{ inputs.scene_id }}/${{ inputs.scene_id }}_manifest.json
             game_assets/scenes/${{ inputs.scene_id }}/${{ inputs.scene_id }}_summary.md
             build/asset-qa/
@@ -421,5 +444,9 @@ jobs:
             echo "| Veröffentlichung auf main | ${PUBLISH_SCENE:-nicht gestartet} |"
             echo "| Abschließender Gate | ${FINAL_GATE:-nicht gestartet} |"
             echo ""
-            echo "Bei einem fehlgeschlagenen Schritt stehen konkrete Fehlermeldung und Stacktrace im jeweiligen Schritt-Log."
+            if [[ -s build/step_failure_diagnosis.md ]]; then
+              cat build/step_failure_diagnosis.md
+            else
+              echo "Keine zusätzliche Fehlerdiagnose-Datei erzeugt. Bei Fehlern vor den instrumentierten Verarbeitungsschritten das jeweilige Schritt-Log prüfen."
+            fi
           } >> "$GITHUB_STEP_SUMMARY"

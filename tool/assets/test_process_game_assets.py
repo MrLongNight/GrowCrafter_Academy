@@ -416,6 +416,15 @@ class GameAssetPipelineTests(unittest.TestCase):
         self.assertIn("steps.publish_scene.outcome", workflow)
         self.assertIn("JOB_STATUS: ${{ job.status }}", workflow)
         self.assertIn("Gesamtstatus: FEHLGESCHLAGEN", workflow)
+        download_step = workflow.split(
+            "- name: Download selected scene from Drive using the established transfer pipeline", 1
+        )[1].split("- name: Import and compile the already-synced scene documents", 1)[0]
+        self.assertIn("tee build/drive_download.log", download_step)
+        self.assertIn("download_status=${PIPESTATUS[0]}", download_step)
+        self.assertIn("step_failure_diagnosis.md", download_step)
+        self.assertIn("Fehlerursache: Drive-Download", download_step)
+        self.assertIn("tail -n 35 build/drive_download.log", download_step)
+        self.assertIn("cat build/step_failure_diagnosis.md", workflow)
 
     def test_keyer_recovers_magenta_background_when_a_corner_is_covered(self):
         image = Image.new("RGB", (80, 60), (255, 0, 255))
