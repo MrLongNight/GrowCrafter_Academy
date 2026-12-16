@@ -370,6 +370,129 @@ jobs:
                 echo ""
               fi
             } >> "$GITHUB_STEP_SUMMARY"
+            {
+              echo "### Fehlerursache: Veröffentlichung auf main"
+              echo ""
+              echo "**Ursache:** $reason"
+              echo ""
+              [[ -s "$publish_log" ]] && cat "$publish_log"
+              echo ""
+            } >> build/step_failure_diagnosis.md
+            echo "::error title=Veröffentlichung fehlgeschlagen::$reason"
+            exit 1
+          }
+          printf 'running\n' > "$publish_status_file"
+          process_status="$(cat build/scene_process_exit_code 2>/dev/null || echo missing)"
+          qa_status="$(cat build/scene_qa_validation_exit_code 2>/dev/null || echo missing)"
+          if [[ "$process_status" != "0" || "$qa_status" != "0" ]]; then
+            reason="Veröffentlichung übersprungen: Processing-Exitcode=$process_status, QA-Exitcode=$qa_status."
+            printf 'skipped: %s\n' "$reason" > "$publish_status_file"
+            echo "::warning::$reason"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]" || record_publish_failure "Git-Benutzername konnte nicht konfiguriert werden."
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com" || record_publish_failure "Git-E-Mail konnte nicht konfiguriert werden."
+          git add -A "game_assets/scenes/$SCENE_ID/" 2>"$publish_log" || record_publish_failure "git add für Szenenordner $SCENE_ID ist fehlgeschlagen."
+          if [[ -f game_assets/_state/processed_sources.json ]]; then
+            git add "game_assets/_state/processed_sources.json" 2>>"$publish_log" || record_publish_failure "git add für processed_sources.json ist fehlgeschlagen."
+          fi
+          if git diff --cached --quiet; then
+            printf 'success: no changes to publish\n' > "$publish_status_file"
+            echo "Keine Änderungen zum Veröffentlichen vorhanden."
+            exit 0
+          fi
+          if ! git commit -m "Sync and process $SCENE_ID assets [skip ci]" >"$publish_log" 2>&1; then
+            record_publish_failure "Git-Commit für $SCENE_ID ist fehlgeschlagen."
+          fi
+          # Processing tools may update tracked workspace metadata outside the scene
+          # after the scene commit. Preserve those residual edits in a runner-local
+          # stash so they cannot block the rebase or be silently mixed into this publish.
+          residual_status="$(git status --short)"
+          if [[ -n "$residual_status" ]]; then
+            {
+              echo "Nicht Teil des Szenen-Commits (wird für den Rebase lokal gesichert):"
+              printf '%s\\n' "$residual_status"
+            } >>"$publish_log"
+            if ! git stash push --keep-index -m "one-scene-$SCENE_ID-residual-worktree"; then
+              record_publish_failure "Verbleibende Arbeitsverzeichnis-Änderungen konnten nicht gesichert werden."
+            fi
+          fi
+          for attempt in 1 2 3 4 5; do
+            if ! git fetch origin main >"$publish_log" 2>&1; then
+              record_publish_failure "git fetch origin main ist bei Versuch $attempt/5 fehlgeschlagen."
+            fi
+            if ! git rebase origin/main >"$publish_log" 2>&1; then
+              rebase_output="$(cat "$publish_log")"
+              git rebase --abort >/dev/null 2>&1 || true
+              printf '%s\\n' "$rebase_output" >>"$publish_log"
+              record_publish_failure "Rebase auf origin/main ist fehlgeschlagen; Details stehen in der Git-Ausgabe."
+            fi
+            if git push origin HEAD:main >"$publish_log" 2>&1; then
+              printf 'success: published to main\n' > "$publish_status_file"
+              echo "Published scene inputs, processed WebP outputs and QA metadata to main."
+              exit 0
+            fi
+            echo "Push-Versuch $attempt/5 fehlgeschlagen:"
+            cat "$publish_log"
+            if [[ "$attempt" -lt 5 ]]; then sleep 2; fi
+          done
+          record_publish_failure "git push origin HEAD:main ist nach 5 Versuchen fehlgeschlagen."
+      - name: Final One Scene processing gate
+        id: final_gate
+        if: always() && !cancelled() && inputs.dry_run == false
+        run: |
+          set -uo pipefail
+          process_status="$(cat build/scene_process_exit_code 2>/dev/null || echo missing)"
+          qa_status="$(cat build/scene_qa_validation_exit_code 2>/dev/null || echo missing)"
+          publish_status="$(cat build/scene_publish_status.txt 2>/dev/null || echo not_run)"
+          errors=()
+          [[ "$process_status" == "0" ]] || errors+=("Processing nicht erfolgreich (Exitcode: $process_status).")
+          [[ "$qa_status" == "0" ]] || errors+=("QA nicht erfolgreich (Exitcode: $qa_status).")
+          [[ "$publish_status" == success:* ]] || errors+=("Veröffentlichung nicht erfolgreich: $publish_status")
+          if [[ "${#errors[@]}" -gt 0 ]]; then
+            {
+              echo "### Gesamtstatus: FEHLGESCHLAGEN"
+              echo ""
+              printf -- '- %s\n' "${errors[@]}"
+              echo ""
+              if [[ -s build/step_failure_diagnosis.md ]]; then
+                echo "### Konkrete Fehlerursachen aller fehlgeschlagenen Schritte"
+                echo ""
+                cat build/step_failure_diagnosis.md
+                echo ""
+              fi
+              echo "Details: [vollständige Action-Logs]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)"
+            } >> "$GITHUB_STEP_SUMMARY"
+            printf '::error::%s\n' "${errors[@]}"
+            exit 1
+          fi
+          echo "### Gesamtstatus: ERFOLGREICH" >> "$GITHUB_STEP_SUMMARY"
+          echo ""
+          echo "Processing, QA und Veröffentlichung auf main waren erfolgreich. QA-Freigabe/Promotion bleibt eine separate manuelle Entscheidung." >> "$GITHUB_STEP_SUMMARY"
+          echo "One Scene pipeline completed."
+      - name: Summarize all One Scene step outcomes
+        id: run_summary
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+          CHECKOUT: ${{ steps.checkout.outcome }}
+          SETUP_PYTHON: ${{ steps.setup_python.outcome }}
+          INSTALL_DEPS: ${{ steps.install_dependencies.outcome }}
+          RESOLVE_SCENE: ${{ steps.resolve_scene_id.outcome }}
+          VALIDATE_SCENE: ${{ steps.validate_scene_id.outcome }}
+          UNIT_TESTS: ${{ steps.unit_tests.outcome }}
+          DOWNLOAD_SCENE: ${{ steps.download_scene.outcome }}
+          IMPORT_DOCS: ${{ steps.import_documents.outcome }}
+          RESOLVE_DOCS: ${{ steps.resolve_documents.outcome }}
+          BUILD_PLAN: ${{ steps.build_plan.outcome }}
+          DRY_RUN_REPORT: ${{ steps.dry_run_report.outcome }}
+          PROCESS_IMAGES: ${{ steps.process_images.outcome }}
+          VERIFY_PROCESSING: ${{ steps.verify_processing.outcome }}
+          UPLOAD_QA: ${{ steps.upload_qa.outcome }}
+          PUBLISH_SCENE: ${{ steps.publish_scene.outcome }}
+          FINAL_GATE: ${{ steps.final_gate.outcome }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
           python - <<'PY'
           import json
           from pathlib import Path
@@ -499,129 +622,6 @@ jobs:
               output.append("Keine zusätzlichen Import-/Mapping-/QA-Fehlerdaten vorhanden.")
           summary.open("a", encoding="utf-8").write("\n".join(output) + "\n")
           PY
-            {
-              echo "### Fehlerursache: Veröffentlichung auf main"
-              echo ""
-              echo "**Ursache:** $reason"
-              echo ""
-              [[ -s "$publish_log" ]] && cat "$publish_log"
-              echo ""
-            } >> build/step_failure_diagnosis.md
-            echo "::error title=Veröffentlichung fehlgeschlagen::$reason"
-            exit 1
-          }
-          printf 'running\n' > "$publish_status_file"
-          process_status="$(cat build/scene_process_exit_code 2>/dev/null || echo missing)"
-          qa_status="$(cat build/scene_qa_validation_exit_code 2>/dev/null || echo missing)"
-          if [[ "$process_status" != "0" || "$qa_status" != "0" ]]; then
-            reason="Veröffentlichung übersprungen: Processing-Exitcode=$process_status, QA-Exitcode=$qa_status."
-            printf 'skipped: %s\n' "$reason" > "$publish_status_file"
-            echo "::warning::$reason"
-            exit 0
-          fi
-          git config user.name "github-actions[bot]" || record_publish_failure "Git-Benutzername konnte nicht konfiguriert werden."
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com" || record_publish_failure "Git-E-Mail konnte nicht konfiguriert werden."
-          git add -A "game_assets/scenes/$SCENE_ID/" 2>"$publish_log" || record_publish_failure "git add für Szenenordner $SCENE_ID ist fehlgeschlagen."
-          if [[ -f game_assets/_state/processed_sources.json ]]; then
-            git add "game_assets/_state/processed_sources.json" 2>>"$publish_log" || record_publish_failure "git add für processed_sources.json ist fehlgeschlagen."
-          fi
-          if git diff --cached --quiet; then
-            printf 'success: no changes to publish\n' > "$publish_status_file"
-            echo "Keine Änderungen zum Veröffentlichen vorhanden."
-            exit 0
-          fi
-          if ! git commit -m "Sync and process $SCENE_ID assets [skip ci]" >"$publish_log" 2>&1; then
-            record_publish_failure "Git-Commit für $SCENE_ID ist fehlgeschlagen."
-          fi
-          # Processing tools may update tracked workspace metadata outside the scene
-          # after the scene commit. Preserve those residual edits in a runner-local
-          # stash so they cannot block the rebase or be silently mixed into this publish.
-          residual_status="$(git status --short)"
-          if [[ -n "$residual_status" ]]; then
-            {
-              echo "Nicht Teil des Szenen-Commits (wird für den Rebase lokal gesichert):"
-              printf '%s\\n' "$residual_status"
-            } >>"$publish_log"
-            if ! git stash push --keep-index -m "one-scene-$SCENE_ID-residual-worktree"; then
-              record_publish_failure "Verbleibende Arbeitsverzeichnis-Änderungen konnten nicht gesichert werden."
-            fi
-          fi
-          for attempt in 1 2 3 4 5; do
-            if ! git fetch origin main >"$publish_log" 2>&1; then
-              record_publish_failure "git fetch origin main ist bei Versuch $attempt/5 fehlgeschlagen."
-            fi
-            if ! git rebase origin/main >"$publish_log" 2>&1; then
-              rebase_output="$(cat "$publish_log")"
-              git rebase --abort >/dev/null 2>&1 || true
-              printf '%s\\n' "$rebase_output" >>"$publish_log"
-              record_publish_failure "Rebase auf origin/main ist fehlgeschlagen; Details stehen in der Git-Ausgabe."
-            fi
-            if git push origin HEAD:main >"$publish_log" 2>&1; then
-              printf 'success: published to main\n' > "$publish_status_file"
-              echo "Published scene inputs, processed WebP outputs and QA metadata to main."
-              exit 0
-            fi
-            echo "Push-Versuch $attempt/5 fehlgeschlagen:"
-            cat "$publish_log"
-            if [[ "$attempt" -lt 5 ]]; then sleep 2; fi
-          done
-          record_publish_failure "git push origin HEAD:main ist nach 5 Versuchen fehlgeschlagen."
-      - name: Final One Scene processing gate
-        id: final_gate
-        if: always() && !cancelled() && inputs.dry_run == false
-        run: |
-          set -uo pipefail
-          process_status="$(cat build/scene_process_exit_code 2>/dev/null || echo missing)"
-          qa_status="$(cat build/scene_qa_validation_exit_code 2>/dev/null || echo missing)"
-          publish_status="$(cat build/scene_publish_status.txt 2>/dev/null || echo not_run)"
-          errors=()
-          [[ "$process_status" == "0" ]] || errors+=("Processing nicht erfolgreich (Exitcode: $process_status).")
-          [[ "$qa_status" == "0" ]] || errors+=("QA nicht erfolgreich (Exitcode: $qa_status).")
-          [[ "$publish_status" == success:* ]] || errors+=("Veröffentlichung nicht erfolgreich: $publish_status")
-          if [[ "${#errors[@]}" -gt 0 ]]; then
-            {
-              echo "### Gesamtstatus: FEHLGESCHLAGEN"
-              echo ""
-              printf -- '- %s\n' "${errors[@]}"
-              echo ""
-              if [[ -s build/step_failure_diagnosis.md ]]; then
-                echo "### Konkrete Fehlerursachen aller fehlgeschlagenen Schritte"
-                echo ""
-                cat build/step_failure_diagnosis.md
-                echo ""
-              fi
-              echo "Details: [vollständige Action-Logs]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)"
-            } >> "$GITHUB_STEP_SUMMARY"
-            printf '::error::%s\n' "${errors[@]}"
-            exit 1
-          fi
-          echo "### Gesamtstatus: ERFOLGREICH" >> "$GITHUB_STEP_SUMMARY"
-          echo ""
-          echo "Processing, QA und Veröffentlichung auf main waren erfolgreich. QA-Freigabe/Promotion bleibt eine separate manuelle Entscheidung." >> "$GITHUB_STEP_SUMMARY"
-          echo "One Scene pipeline completed."
-      - name: Summarize all One Scene step outcomes
-        id: run_summary
-        if: always()
-        env:
-          JOB_STATUS: ${{ job.status }}
-          CHECKOUT: ${{ steps.checkout.outcome }}
-          SETUP_PYTHON: ${{ steps.setup_python.outcome }}
-          INSTALL_DEPS: ${{ steps.install_dependencies.outcome }}
-          RESOLVE_SCENE: ${{ steps.resolve_scene_id.outcome }}
-          VALIDATE_SCENE: ${{ steps.validate_scene_id.outcome }}
-          UNIT_TESTS: ${{ steps.unit_tests.outcome }}
-          DOWNLOAD_SCENE: ${{ steps.download_scene.outcome }}
-          IMPORT_DOCS: ${{ steps.import_documents.outcome }}
-          RESOLVE_DOCS: ${{ steps.resolve_documents.outcome }}
-          BUILD_PLAN: ${{ steps.build_plan.outcome }}
-          DRY_RUN_REPORT: ${{ steps.dry_run_report.outcome }}
-          PROCESS_IMAGES: ${{ steps.process_images.outcome }}
-          VERIFY_PROCESSING: ${{ steps.verify_processing.outcome }}
-          UPLOAD_QA: ${{ steps.upload_qa.outcome }}
-          PUBLISH_SCENE: ${{ steps.publish_scene.outcome }}
-          FINAL_GATE: ${{ steps.final_gate.outcome }}
-          DRY_RUN: ${{ inputs.dry_run }}
-        run: |
           process_status="$(cat build/scene_process_exit_code 2>/dev/null || echo missing)"
           qa_status="$(cat build/scene_qa_validation_exit_code 2>/dev/null || echo missing)"
           publish_status="$(cat build/scene_publish_status.txt 2>/dev/null || echo not_run)"
