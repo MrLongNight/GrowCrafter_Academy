@@ -1,6 +1,6 @@
 # COMPLIANCE.md – Recht, Store-Regeln, Datenschutz, Namen
 
-Stand der Recherche: 10.12.2026. **Keine Rechtsberatung.** Vor dem Store-Release eine kurze Prüfung durch eine Anwältin/einen Anwalt (IT-/Medienrecht, ggf. Betäubungsmittelrecht) einplanen. Alle Paragrafen-Nummern vor Verwendung am Gesetzestext prüfen.
+Stand der Recherche: 2026-12-10 (entspricht `legalStatusDate` in `lib/core/legal/cang_rules.dart`). **Keine Rechtsberatung.** Vor dem Store-Release eine kurze Prüfung durch eine Anwältin/einen Anwalt (IT-/Medienrecht, ggf. Betäubungsmittelrecht) einplanen. Alle Paragrafen-Nummern vor Verwendung am Gesetzestext prüfen.
 
 ## 1. Rechtsstand KCanG (virtuelles Deutschland)
 
@@ -57,7 +57,7 @@ Status: Das KCanG wurde zuletzt durch das Gesetz vom 22.10.2026 (BGBl. 2026 I Nr
 - **Echte Sortennamen:** Viele klassische Namen sind frei nutzbar, einige sind Marken (z. B. Gorilla Glue/GG4, Girl Scout Cookies, Zkittlez, Runtz; Liste ist beispielhaft, nicht vollständig). → `assets/data/strains.json` führt pro Sorte `status` (`approved/pending/rejected`) und `reviewNote`. Beim Start nur Sorten, die ohne Bedenken sind; Rest mit Phantasienamen. Personennamen (z. B. Sorten, die nach realen Personen benannt sind) ebenfalls prüfen.
 - **Easter Eggs „Weedify“/„GrowTube“:** Parodie-Namen als reiner Bildinhalt sind meist unkritisch, bleiben aber ein Restrisiko (Markenrecht, Store-Review „Impersonation“). Regeln: keine Logos/Farbschemata der Originale, Namen nur im Spiel (nicht in Store-Text, Package, Code-Bezeichnern), zentral austauschbar. Empfehlung: neutrale Arbeitsnamen im Code (`video_platform`, `podcast_player`), Anzeigenamen in `brand_registry.json`.
 - **KI-Assets:** Rein KI-generierte Bilder genießen in der Regel keinen Urheberrechtsschutz (kein menschlicher Schöpfer) – nutzbar, aber nicht exklusiv schützbar. Keine Prompts mit Marken, lebenden Künstlern oder Figuren. Nachbearbeitung und Zusammenstellung durch dich erhöhen die Schutzfähigkeit.
-- **Fonts, Audio, Musik:** nur Lizenzen, die kommerzielle Nutzung erlauben (OFL, CC0, CC-BY mit Attribution). Lizenzliste `docs/licenses.md`. Open-Source-Lizenzen der Dependencies prüfen (kein GPL im App-Bundle).
+- **Fonts, Audio, Musik:** nur Lizenzen, die kommerzielle Nutzung erlauben (OFL, CC0, CC-BY mit Attribution). Lizenzliste [`docs/legal/licenses.md`](licenses.md). Open-Source-Lizenzen der Dependencies prüfen (kein GPL im App-Bundle).
 
 ## 5. Wortwahl
 
@@ -80,7 +80,7 @@ Status: Das KCanG wurde zuletzt durch das Gesetz vom 22.10.2026 (BGBl. 2026 I Nr
 
 ## 8. Compliance-Checkliste vor dem Store-Release
 
-- [ ] Rechtsstand aktuell (`docs/legal_status.md`), Datum im Spiel sichtbar
+- [ ] Rechtsstand aktuell ([`docs/legal/legal_status.md`](legal_status.md)), Datum im Spiel sichtbar
 - [ ] Alle Lerninhalte `approved`, Quellenliste vollständig
 - [ ] Strain- und Brand-Registry geprüft, keine echten Marken im Spiel
 - [ ] Wortlisten-Check grün; Store-Texte nach §6
