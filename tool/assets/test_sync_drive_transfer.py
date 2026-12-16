@@ -50,37 +50,40 @@ class DriveImportTests(unittest.TestCase):
         scene_id = "S07_stadtstrasse_02"
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
-            selected = SimpleNamespace(
-                id="selected-file",
-                path=f"{scene_id}/manifest.json",
-                local_path=str(root / scene_id / "manifest.json"),
+            response = SimpleNamespace(
+                text='<a href="/drive/folders/selected-folder-id">S07_stadtstrasse_02</a>'
+                     '<a href="/drive/folders/other-folder-id">S03_wohnzimmer</a>',
+                raise_for_status=Mock(),
             )
-            unrelated = SimpleNamespace(
-                id="unrelated-file",
-                path="S03_wohnzimmer/manifest.json",
-                local_path=str(root / "S03_wohnzimmer" / "manifest.json"),
+            session = SimpleNamespace(get=Mock(return_value=response))
+            selected_manifest = SimpleNamespace(
+                path="S02_seedshop_manifest.json",
+                local_path=str(root / scene_id / "S02_seedshop_manifest.json"),
             )
-            folder_lister = Mock(return_value=[selected, unrelated])
-            def download_file(url, output, **kwargs):
-                target = Path(output)
-                target.parent.mkdir(parents=True, exist_ok=True)
-                target.write_bytes(b"downloaded")
-                return output
+            selected_summary = SimpleNamespace(
+                path="S02_seedshop_summary.md",
+                local_path=str(root / scene_id / "S02_seedshop_summary.md"),
+            )
+            def folder_download(**kwargs):
+                target = Path(kwargs["output"])
+                (target / "S02_seedshop_manifest.json").write_text("{}", encoding="utf-8")
+                (target / "S02_seedshop_summary.md").write_text("# summary", encoding="utf-8")
+                return [selected_manifest, selected_summary]
 
-            file_downloader = Mock(side_effect=download_file)
-            fake_gdown = SimpleNamespace(download_folder=folder_lister, download=file_downloader)
-            with patch.dict("sys.modules", {"gdown": fake_gdown}):
+            folder_downloader = Mock(side_effect=folder_download)
+            fake_gdown = SimpleNamespace(download_folder=folder_downloader)
+            with patch.dict("sys.modules", {"gdown": fake_gdown}), \\
+                 patch("requests.Session", return_value=session):
                 count = _gdown("public-folder-id", root, scene_id)
 
-            self.assertEqual(count, 1)
-            self.assertTrue(folder_lister.call_args.kwargs["skip_download"])
-            self.assertTrue(folder_lister.call_args.kwargs["use_cookies"])
-            self.assertTrue(file_downloader.call_args.kwargs["use_cookies"])
-            self.assertEqual(
-                file_downloader.call_args.kwargs["url"],
-                "https://drive.google.com/uc?id=selected-file",
-            )
-            self.assertTrue((root / scene_id).is_dir())
+            self.assertEqual(count, 2)
+            self.assertEqual(session.get.call_args.args[0], "https://drive.google.com/embeddedfolderview")
+            self.assertEqual(session.get.call_args.kwargs["params"], {"id": "public-folder-id"})
+            self.assertEqual(folder_downloader.call_args.kwargs["id"], "selected-folder-id")
+            self.assertEqual(folder_downloader.call_args.kwargs["output"], str(root / scene_id))
+            self.assertNotIn("skip_download", folder_downloader.call_args.kwargs)
+            self.assertTrue(folder_downloader.call_args.kwargs["use_cookies"])
+            self.assertTrue((root / scene_id / "S02_seedshop_manifest.json").is_file())
             self.assertFalse((root / "S03_wohnzimmer").exists())
 
     def test_scene_scoped_gdown_rejects_partial_file_downloads(self):

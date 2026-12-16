@@ -493,56 +493,68 @@ def _drive_api(folder_id: str, dest: Path, api_key: str | None, service_json: st
 
 def _gdown(folder_id: str, dest: Path, scene_id: str | None = None) -> int:
     import gdown
-    folder_url = f"https://drive.google.com/drive/folders/{folder_id}"
-    if scene_id is not None:
-        files = gdown.download_folder(
-            url=folder_url,
+    if scene_id is None:
+        result = gdown.download_folder(
+            url=f"https://drive.google.com/drive/folders/{folder_id}",
             output=str(dest),
             quiet=False,
             use_cookies=True,
             retries=3,
-            skip_download=True,
         )
-        selected = [
-            file for file in files
-            if PurePosixPath(file.path).parts
-            and PurePosixPath(file.path).parts[0] == scene_id
-        ]
-        if not selected:
-            raise FileNotFoundError(f"Drive folder contains no files in scene folder {scene_id!r}")
-        failures = []
-        destination = dest.resolve()
-        for file in selected:
-            target = Path(file.local_path)
-            try:
-                target.resolve().relative_to(destination)
-            except ValueError as exc:
-                raise ValueError(f"gdown returned a path outside the selected transfer folder: {target}") from exc
-            target.parent.mkdir(parents=True, exist_ok=True)
-            downloaded = gdown.download(
-                url=f"https://drive.google.com/uc?id={file.id}",
-                output=str(target),
-                quiet=False,
-                use_cookies=True,
-                retries=3,
-            )
-            if not downloaded or not target.is_file() or target.stat().st_size == 0:
-                failures.append(file.path)
-        if failures:
-            preview = ", ".join(str(item) for item in failures[:10])
-            raise RuntimeError(
-                f"gdown downloaded only part of scene {scene_id}; "
-                f"{len(failures)} of {len(selected)} file(s) failed: {preview}"
-            )
-        return len(selected)
+        return len(result or [])
+
+    # Resolve the selected scene folder from the root listing first. Never ask
+    # gdown to recurse the shared root: unrelated scene files can be private or
+    # temporarily unavailable and must not break this scene's import.
+    import requests
+    from bs4 import BeautifulSoup
+
+    session = requests.Session()
+    response = session.get(
+        "https://drive.google.com/embeddedfolderview",
+        params={"id": folder_id},
+        timeout=60,
+    )
+    response.raise_for_status()
+    soup = BeautifulSoup(response.text, "html.parser")
+    matches: list[str] = []
+    for link in soup.find_all("a"):
+        href = link.get("href", "")
+        if not isinstance(href, str):
+            continue
+        match = re.search(r"/folders/([A-Za-z0-9_-]{20,})", href)
+        if match and link.get_text(" ", strip=True) == scene_id:
+            matches.append(match.group(1))
+    if len(matches) != 1:
+        raise RuntimeError(
+            f"Expected exactly one Drive folder named {scene_id!r} directly under "
+            f"the configured root; found {len(matches)}"
+        )
+
+    selected_dir = dest / scene_id
+    selected_dir.mkdir(parents=True, exist_ok=True)
     result = gdown.download_folder(
-        url=folder_url,
-        output=str(dest),
+        id=matches[0],
+        output=str(selected_dir),
         quiet=False,
         use_cookies=True,
         retries=3,
     )
-    return len(result or [])
+    files = result or []
+    if not files:
+        raise FileNotFoundError(f"Drive folder contains no downloadable files for scene {scene_id!r}")
+    missing = [
+        str(getattr(item, "path", getattr(item, "local_path", "unknown")))
+        for item in files
+        if not Path(getattr(item, "local_path", "")).is_file()
+        or Path(getattr(item, "local_path", "")).stat().st_size == 0
+    ]
+    if missing:
+        raise RuntimeError(
+            f"gdown downloaded only part of scene {scene_id}: "
+            f"{len(missing)} of {len(files)} file(s) missing or empty: {', '.join(missing[:10])}"
+        )
+    return len(files)
 
 
 def _rclone(folder_id: str, dest: Path, scene_id: str | None = None) -> int:
