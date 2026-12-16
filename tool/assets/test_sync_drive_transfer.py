@@ -90,32 +90,24 @@ class DriveImportTests(unittest.TestCase):
         scene_id = "S01_growshop"
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
-            files = [
-                SimpleNamespace(
-                    id="ok",
-                    path=f"{scene_id}/manifest.json",
-                    local_path=str(root / scene_id / "manifest.json"),
-                ),
-                SimpleNamespace(
-                    id="failed",
-                    path=f"{scene_id}/image.png",
-                    local_path=str(root / scene_id / "image.png"),
-                ),
-            ]
-
-            def download_file(url, output, **kwargs):
-                if "id=failed" in url:
-                    return None
-                target = Path(output)
-                target.parent.mkdir(parents=True, exist_ok=True)
-                target.write_bytes(b"ok")
-                return output
-
-            fake_gdown = SimpleNamespace(
-                download_folder=Mock(return_value=files),
-                download=Mock(side_effect=download_file),
+            response = SimpleNamespace(
+                text='<a href="/drive/folders/selected-folder-id">S01_growshop</a>',
+                raise_for_status=Mock(),
             )
-            with patch.dict("sys.modules", {"gdown": fake_gdown}):
+            session = SimpleNamespace(get=Mock(return_value=response))
+            files = [
+                SimpleNamespace(path="manifest.json", local_path=str(root / scene_id / "manifest.json")),
+                SimpleNamespace(path="image.png", local_path=str(root / scene_id / "image.png")),
+            ]
+            def folder_download(**kwargs):
+                target = Path(kwargs["output"])
+                target.mkdir(parents=True, exist_ok=True)
+                (target / "manifest.json").write_text("{}", encoding="utf-8")
+                return files
+
+            fake_gdown = SimpleNamespace(download_folder=Mock(side_effect=folder_download))
+            with patch.dict("sys.modules", {"gdown": fake_gdown}), \\
+                 patch("requests.Session", return_value=session):
                 with self.assertRaisesRegex(RuntimeError, "downloaded only part"):
                     _gdown("public-folder-id", root, scene_id)
 
