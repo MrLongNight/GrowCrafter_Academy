@@ -33,15 +33,26 @@ class GrowLinkPhoneSheet extends StatelessWidget {
           const Divider(),
           const Text('Alarmkanäle'),
           for (final channel in profile.alarmChannels)
-            SwitchListTile(
-              key: Key('growlink-alarm-' + channel.name), title: Text(_channelLabel(channel)),
-              value: config.rules.where((rule) => rule.channel == channel).firstOrNull?.enabled ?? false,
-              onChanged: (enabled) {
-                final rules = config.rules.where((rule) => rule.channel != channel).toList()
-                  ..add(SmartAlertRule(channel: channel, enabled: enabled, cooldownMinutes: 30));
-                onConfigChanged(config.copyWith(rules: rules));
-              },
-            ),
+            _channelControls(channel),
+          const Divider(),
+          const Text('Ruhezeit (UTC)'),
+          Row(children: [
+            Expanded(child: DropdownButtonFormField<int>(
+              key: const Key('growlink-quiet-start'),
+              initialValue: config.quietHoursStartHour,
+              decoration: const InputDecoration(labelText: 'Von'),
+              items: [for (var hour = 0; hour < 24; hour++) DropdownMenuItem(value: hour, child: Text(hour.toString().padLeft(2, '0') + ':00'))],
+              onChanged: (hour) { if (hour != null) onConfigChanged(config.copyWith(quietHoursStartHour: hour)); },
+            )),
+            const SizedBox(width: 12),
+            Expanded(child: DropdownButtonFormField<int>(
+              key: const Key('growlink-quiet-end'),
+              initialValue: config.quietHoursEndHour,
+              decoration: const InputDecoration(labelText: 'Bis'),
+              items: [for (var hour = 0; hour < 24; hour++) DropdownMenuItem(value: hour, child: Text(hour.toString().padLeft(2, '0') + ':00'))],
+              onChanged: (hour) { if (hour != null) onConfigChanged(config.copyWith(quietHoursEndHour: hour)); },
+            )),
+          ]),
         ],
         const Divider(),
         const Text('Manuelle Erinnerung'),
@@ -56,6 +67,66 @@ class GrowLinkPhoneSheet extends StatelessWidget {
           onChanged: onManualReminder,
         ),
       ]),
+    );
+  }
+
+  Widget _channelControls(SmartTelemetryChannel channel) {
+    final current = config.rules.where((rule) => rule.channel == channel).firstOrNull;
+    final enabled = current?.enabled ?? false;
+    final cooldown = current?.cooldownMinutes ?? 30;
+    final minValue = current?.minThreshold;
+    final maxValue = current?.maxThreshold;
+    void saveRule({bool? nextEnabled, double? min, double? max, int? nextCooldown}) {
+      final rules = config.rules.where((rule) => rule.channel != channel).toList()
+        ..add(SmartAlertRule(
+          channel: channel,
+          enabled: nextEnabled ?? enabled,
+          minThreshold: min ?? minValue,
+          maxThreshold: max ?? maxValue,
+          cooldownMinutes: nextCooldown ?? cooldown,
+        ));
+      onConfigChanged(config.copyWith(rules: rules));
+    }
+    return ExpansionTile(
+      key: Key('growlink-rule-' + channel.name),
+      title: SwitchListTile(
+        contentPadding: EdgeInsets.zero,
+        key: Key('growlink-alarm-' + channel.name),
+        title: Text(_channelLabel(channel)),
+        value: enabled,
+        onChanged: (value) => saveRule(nextEnabled: value),
+      ),
+      children: [
+        Row(children: [
+          Expanded(child: TextFormField(
+            key: Key('growlink-min-' + channel.name),
+            initialValue: minValue?.toString() ?? '',
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            decoration: const InputDecoration(labelText: 'Minimum'),
+            onFieldSubmitted: (value) => saveRule(min: double.tryParse(value)),
+          )),
+          const SizedBox(width: 12),
+          Expanded(child: TextFormField(
+            key: Key('growlink-max-' + channel.name),
+            initialValue: maxValue?.toString() ?? '',
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            decoration: const InputDecoration(labelText: 'Maximum'),
+            onFieldSubmitted: (value) => saveRule(max: double.tryParse(value)),
+          )),
+        ]),
+        DropdownButtonFormField<int>(
+          key: Key('growlink-cooldown-' + channel.name),
+          initialValue: [15, 30, 60, 120].contains(cooldown) ? cooldown : 30,
+          decoration: const InputDecoration(labelText: 'Cooldown'),
+          items: const [
+            DropdownMenuItem(value: 15, child: Text('15 Minuten')),
+            DropdownMenuItem(value: 30, child: Text('30 Minuten')),
+            DropdownMenuItem(value: 60, child: Text('60 Minuten')),
+            DropdownMenuItem(value: 120, child: Text('120 Minuten')),
+          ],
+          onChanged: (value) { if (value != null) saveRule(nextCooldown: value); },
+        ),
+      ],
     );
   }
 
