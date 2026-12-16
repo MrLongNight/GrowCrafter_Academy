@@ -38,6 +38,7 @@ class GrowRoomScreen extends ConsumerStatefulWidget {
     this.onOpenHarvest,
     this.onHapticFeedback,
     this.onPlayAudio,
+    this.onEnableSmartAlerts,
     super.key,
   });
 
@@ -55,6 +56,9 @@ class GrowRoomScreen extends ConsumerStatefulWidget {
 
   /// Optional audio cue hook triggered on grow-room interactions.
   final ValueChanged<AudioCue>? onPlayAudio;
+
+  /// Explicit notification opt-in supplied by the app-level reminder owner.
+  final Future<bool> Function()? onEnableSmartAlerts;
 
   @override
   ConsumerState<GrowRoomScreen> createState() => _GrowRoomScreenState();
@@ -108,6 +112,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
             capabilities: capabilities,
             config: activeConfig,
             remoteReadings: readings,
+            onEnableSmartAlerts: widget.onEnableSmartAlerts ?? () async => false,
             onConfigChanged: (config) {
               setSheetState(() => activeConfig = config);
               final session = ref.read(gameSessionProvider.notifier);
