@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:growcrafter_academy/app/audio_service.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
 import 'package:growcrafter_academy/app/orientation_controller.dart';
+import 'package:growcrafter_academy/ui/comic/comic_device_frames.dart';
 import 'package:growcrafter_academy/core/academy/academy_progress.dart';
 import 'package:growcrafter_academy/core/academy/academy_progress_service.dart';
 import 'package:growcrafter_academy/core/academy/academy_skill_tree.dart';
@@ -200,7 +201,7 @@ class _AcademyScreenState extends ConsumerState<AcademyScreen> {
           ],
         ],
       ),
-      body: FutureBuilder<AcademySkillTree>(
+      body: ComicTabletFrame(child: FutureBuilder<AcademySkillTree>(
         future: _treeFuture,
         builder: (context, snapshot) {
           if (snapshot.hasError) {
@@ -227,7 +228,7 @@ class _AcademyScreenState extends ConsumerState<AcademyScreen> {
           }
           return _buildTrackOverview(context, tree, progress);
         },
-      ),
+      )),
     );
   }
 
