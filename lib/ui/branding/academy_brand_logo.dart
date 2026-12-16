@@ -9,6 +9,7 @@ class AcademyBrandLogo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SvgPicture.asset(
+    key: const Key('academy-brand-logo'),
     'game_assets/logo/growcrafter_logo2_full.svg',
     width: size,
     height: size,
