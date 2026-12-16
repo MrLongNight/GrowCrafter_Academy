@@ -33,6 +33,7 @@ void main() {
         ),
       ),
     );
+    await tester.pumpAndSettle();
     expect(find.bySemanticsLabel('GrowCrafter Academy Logo'), findsOneWidget);
   });
 
