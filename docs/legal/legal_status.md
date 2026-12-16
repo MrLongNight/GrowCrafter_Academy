@@ -1,8 +1,8 @@
 # Rechtlicher Status
 
-Stand: 2026-12-14
+Stand: 2026-12-10
 
-Letzter inhaltlicher Rechtsquellen-Check: 2026-12-10. Die Datumsangabe dokumentiert den Dokumentationsstand; sie behauptet keine erneute juristische Prüfung am 14.12.2026.
+Verbindliches Rechtsstand-Datum aus `lib/core/legal/cang_rules.dart` (`legalStatusDate`). Letzter inhaltlicher Rechtsquellen-Check: 2026-12-10. Dieses Datum dokumentiert den letzten Quellencheck und ist keine Zusicherung einer späteren juristischen Prüfung.
 
 Diese Datei dokumentiert den jeweiligen Gesetzesstand fuer die spielinterne Darstellung des
 virtuellen deutschen Rechtsrahmens. Die Angaben ersetzen keine Rechtsberatung.
