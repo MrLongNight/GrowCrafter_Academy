@@ -224,7 +224,10 @@ class _CharacterStage extends StatelessWidget {
             Positioned(
               top: 10,
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 7,
+                ),
                 decoration: BoxDecoration(
                   color: const Color(0xCC293F32),
                   border: Border.all(color: const Color(0xFF8DA56D)),
@@ -277,7 +280,11 @@ class _CharacterStage extends StatelessWidget {
                   fontWeight: FontWeight.w900,
                   letterSpacing: 2,
                   shadows: [
-                    Shadow(color: Colors.black87, blurRadius: 8, offset: Offset(0, 2)),
+                    Shadow(
+                      color: Colors.black87,
+                      blurRadius: 8,
+                      offset: Offset(0, 2),
+                    ),
                   ],
                 ),
               ),
@@ -573,9 +580,7 @@ class _GlowOrb extends StatelessWidget {
     height: size,
     decoration: BoxDecoration(
       shape: BoxShape.circle,
-      gradient: RadialGradient(
-        colors: [color, color.withValues(alpha: 0)],
-      ),
+      gradient: RadialGradient(colors: [color, color.withValues(alpha: 0)]),
     ),
   );
 }
