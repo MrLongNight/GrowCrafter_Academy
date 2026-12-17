@@ -9,7 +9,7 @@ Stand: 09.12.2026. Diese Konvention gilt für alle neuen Pflanzen-, Stecklings-,
 - Dateinamen bestehen aus kleingeschriebenen ASCII-Begriffen, getrennt durch Unterstriche; Umlaute werden transliteriert (`ae`, `oe`, `ue`, `ss`).
 - PNG-Dateinamen enthalten mindestens drei semantische Bestandteile und erfüllen damit den Projekt-Guardrail.
 - Jedes einzelne freigestellte Laufzeit-Asset endet verbindlich auf _final.png. Das Suffix bedeutet: genau ein Motiv, echter Alpha-Hintergrund, keine eingebrannte Checkerboard-Fläche und kein äußerer Schlagschatten. Es ersetzt nicht die separate visuelle Freigabe im Manifest.
-- Nicht freigegebene oder fehlerhafte Generierungen werden mit _draft.png in assets/draft/ archiviert und niemals als Laufzeit-Asset referenziert.
+- Nicht freigegebene oder fehlerhafte Generierungen werden mit _draft.png in game_assets/runtime/draft/ archiviert und niemals als Laufzeit-Asset referenziert.
 - Keine wechselnden Sprachmischungen, Abkürzungen wie `veg1` oder unklare Variantenbezeichnungen wie `refine_v1` in Laufzeitnamen.
 - Die Wachstumsnummer ist eine feste Sortiernummer im Lebenszyklus und wird nicht bei jedem neuen Export neu vergeben.
 - `gesund` kennzeichnet nur den symptomfreien Basiszustand. Zustände stehen immer am Ende des Namens.
@@ -20,7 +20,7 @@ Stand: 09.12.2026. Diese Konvention gilt für alle neuen Pflanzen-, Stecklings-,
 ## Ziel-Ordnerstruktur
 
 ```text
-assets/
+game_assets/runtime/
   source/generated/pflanzen/
     wachstum/
     stecklinge/
@@ -60,7 +60,7 @@ Alle Stufen zeigen dieselbe Pflanzenidentität mit gemeinsamem Basispunkt und gl
 | 10 | Blüte spät | `pflanze_10_bluete_spaet_gesund_final.png` |
 | 11 | Erntereif | `pflanze_11_erntereif_gesund_final.png` |
 
-Pfad aller Basisphasen: `assets/sprites/pflanzen/wachstum/`. Die korrespondierenden Master-Dateien liegen in `assets/source/generated/pflanzen/wachstum/`, zum Beispiel `pflanzen_wachstum_master_v02.png`.
+Pfad aller Basisphasen: `game_assets/runtime/sprites/pflanzen/wachstum/`. Die korrespondierenden Master-Dateien liegen in `game_assets/runtime/source/generated/pflanzen/wachstum/`, zum Beispiel `pflanzen_wachstum_master_v02.png`.
 
 ## Stecklings-Start
 
@@ -72,7 +72,7 @@ Der Stecklingsweg ergänzt nur die frühen Phasen und mündet anschließend in d
 | 01 | Steckling in Bewurzelung | `pflanze_steckling_01_in_bewurzelung_final.png` |
 | 02 | Bewurzelter Steckling | `pflanze_steckling_02_bewurzelt_final.png` |
 
-Pfad: `assets/sprites/pflanzen/stecklinge/`; Quell-Master: `assets/source/generated/pflanzen/stecklinge/pflanzen_stecklinge_master_v01.png`.
+Pfad: `game_assets/runtime/sprites/pflanzen/stecklinge/`; Quell-Master: `game_assets/runtime/source/generated/pflanzen/stecklinge/pflanzen_stecklinge_master_v01.png`.
 
 ## Zustände und Schäden
 
@@ -85,7 +85,7 @@ Beispiele:
 - `pflanze_05_vegetativ_mittel_mangel_final.png`
 - `pflanze_09_bluete_mittel_schimmel_final.png`
 
-Vegetative Zustände liegen in `assets/sprites/pflanzen/zustaende/vegetativ/`, Blütezustände in `assets/sprites/pflanzen/zustaende/bluete/`. Die entsprechenden Quell-Master liegen unter den gleichnamigen Unterordnern von `assets/source/generated/pflanzen/zustaende/`.
+Vegetative Zustände liegen in `game_assets/runtime/sprites/pflanzen/zustaende/vegetativ/`, Blütezustände in `game_assets/runtime/sprites/pflanzen/zustaende/bluete/`. Die entsprechenden Quell-Master liegen unter den gleichnamigen Unterordnern von `game_assets/runtime/source/generated/pflanzen/zustaende/`.
 
 ## Gefäße und Medien
 
@@ -98,7 +98,7 @@ Beispiele:
 - `topf_stoff_gross_leer_final.png`
 - `topf_stoff_gross_perlit_erde_final.png`
 
-Pfad: `assets/sprites/pflanzen/gefaesse/`; Quell-Master: `assets/source/generated/pflanzen/gefaesse/pflanzen_gefaesse_master_v02.png`.
+Pfad: `game_assets/runtime/sprites/pflanzen/gefaesse/`; Quell-Master: `game_assets/runtime/source/generated/pflanzen/gefaesse/pflanzen_gefaesse_master_v02.png`.
 
 ## Ernte und Nachernte-Props
 
@@ -109,7 +109,7 @@ Pfad: `assets/sprites/pflanzen/gefaesse/`; Quell-Master: `assets/source/generate
 | Leeres Vorratsglas | `ernte_vorratsglas_leer_final.png` |
 | Volles Vorratsglas | `ernte_vorratsglas_voll_final.png` |
 
-Pfad: `assets/sprites/pflanzen/ernte/`; Quell-Master: `assets/source/generated/pflanzen/ernte/pflanzen_ernte_master_v02.png`.
+Pfad: `game_assets/runtime/sprites/pflanzen/ernte/`; Quell-Master: `game_assets/runtime/source/generated/pflanzen/ernte/pflanzen_ernte_master_v02.png`.
 
 ## Qualitätsregeln für Pflanzenbilder
 
@@ -122,7 +122,7 @@ Pfad: `assets/sprites/pflanzen/ernte/`; Quell-Master: `assets/source/generated/p
 
 ## Migrationsregel für den aktuellen Altbestand
 
-Die vorhandenen Dateien im bisherigen flachen Ordner `assets/sprites/pflanzen/` sind Altbestand und keine freigegebene Vorlage für die Neugenerierung. Sie werden bei vollständiger Lieferung des neuen Satzes in einem atomaren Schritt in die oben definierten Unterordner verschoben bzw. ersetzt. Dabei werden Manifest, `assets/processing.json`, Dokumentation und alle Code-/Konfigurationsreferenzen gemeinsam aktualisiert. Bis dahin werden bestehende Pfade nicht halbseitig umbenannt.
+Die vorhandenen Dateien im bisherigen flachen Ordner `game_assets/runtime/sprites/pflanzen/` sind Altbestand und keine freigegebene Vorlage für die Neugenerierung. Sie werden bei vollständiger Lieferung des neuen Satzes in einem atomaren Schritt in die oben definierten Unterordner verschoben bzw. ersetzt. Dabei werden Manifest, `game_assets/runtime/processing.json`, Dokumentation und alle Code-/Konfigurationsreferenzen gemeinsam aktualisiert. Bis dahin werden bestehende Pfade nicht halbseitig umbenannt.
 
 ## Quell-Master-Benennung
 
