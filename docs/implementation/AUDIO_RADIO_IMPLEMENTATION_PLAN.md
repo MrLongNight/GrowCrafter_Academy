@@ -1,7 +1,7 @@
 # Audio- und Radio-Implementierungsplan
 
-**Stand:** 17.12.2026  
-**Status:** Planung / Prototyp-Testlauf gestartet  
+**Stand:** 18.12.2026  
+**Status:** Radio-Katalog und No-Repeat-Rotationslogik implementiert; Playback-/Mixer-Integration und Audio-QA offen  
 **Scope:** ausschließlich Game-Audio unter game_assets/audio/; Lern-Audios, Podcasts, Weedify und Kurs-TTS bleiben außerhalb.
 
 ## 1. Zielbild
@@ -42,6 +42,7 @@ Vier Sender sind ein sinnvoller Start. Die Profile sind bewusst verschieden, ble
 | dub_techno | Dub Garden Radio | Dub Techno, tiefe Chords, Tape-Delay, viel Raum, hypnotische Grooves | 95–112 BPM | Growroom, Nacht, konzentriertes Gameplay |
 | jazz_lounge | Velvet Jazz | Modern Jazz, Nu-Jazz, Rhodes, Kontrabass, Besen-Drums, dezente Bläser | 80–110 BPM | Growshop, Zuhause, Lounge-Momente |
 | night_electronica | Night Shift | Downtempo, Ambient Electronica, Leftfield, reduzierte Beats, warme Texturen | 80–108 BPM | Abend-/Nachtstimmung und ruhige Szenen |
+| afterglow | Afterglow FM | Downtempo, Trip-Hop, Ambient Electronica, langsame Breakbeats und cineastische Texturen | 70–105 BPM | Entspannte Szenen, spätes Spiel und ruhige Übergänge |
 
 ### Umfang pro Sender
 
@@ -50,6 +51,8 @@ Vier Sender sind ein sinnvoller Start. Die Profile sind bewusst verschieden, ble
 - Ausbau: 8–12 Tracks pro Sender, damit Wiederholungen nicht zu häufig auffallen.
 - Bestehende fünf Tracks werden erst nach Hörprüfung einem Sender zugeordnet. Die Dateinamen allein reichen nicht für eine belastbare Genrezuordnung.
 - Jeder Track erhält Metadaten: station_id, title, artist_display (kann ein fiktiver Ingame-Artist sein), bpm, mood, duration, loop_start, loop_end, loudness_lufs, source, creator, license, attribution, sha256, status.
+
+**Umsetzungsstand 18.12.2026:** `lib/app/radio_catalog.dart` enthält die fünf kanonischen Senderprofile und typisierte Track-Metadaten. `RadioRotation` dedupliziert Track-IDs und vermeidet Wiederholungen innerhalb der letzten drei Titel; bei Playlists mit weniger als vier Titeln wird die Ausschlussregel kontrolliert gelockert, um einen sofortigen Repeat zu verhindern. Die Station-Playlists sind absichtlich leer, bis konkrete Tracks technische QA, Lizenzprüfung und Nutzer-Hörfreigabe bestanden haben. Tests liegen in `test/app/radio_catalog_test.dart`. Die Implementierung ist noch nicht mit `AudioService`/`audioplayers` verbunden und startet noch keine Wiedergabe.
 
 ### Senderidentität ohne Voice-Packs
 
