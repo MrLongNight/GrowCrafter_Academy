@@ -23,6 +23,19 @@ abstract interface class SmartAlertScheduler {
   Future<void> showSmartAlert(SmartAlertEvent event);
 }
 
+/// Separate scheduler lane for optional manual tent-check reminders.
+abstract interface class ManualReminderScheduler {
+  /// Schedules a manual check without replacing the general reminder.
+  Future<void> scheduleManualRepeating({
+    required Duration interval,
+    required String title,
+    required String body,
+  });
+
+  /// Cancels only the manual tent-check reminder.
+  Future<void> cancelManual();
+}
+
 /// Reminder interval used when the player configured none.
 const Duration defaultReminderInterval = Duration(hours: 24);
 
@@ -54,6 +67,31 @@ class ReminderController {
   Future<void> showSmartAlert(SmartAlertEvent event) async {
     if (!_smartAlertsEnabled || _scheduler is! SmartAlertScheduler) return;
     await (_scheduler as SmartAlertScheduler).showSmartAlert(event);
+  }
+
+  /// Schedules or cancels the optional tent-check reminder independently of
+  /// the general app reminder. Permission is requested only when enabling.
+  Future<bool> setManualReminder({
+    required int? intervalHours,
+    required String title,
+    required String body,
+  }) async {
+    final scheduler = _scheduler;
+    if (scheduler is! ManualReminderScheduler) return false;
+    if (intervalHours == null) {
+      await scheduler.cancelManual();
+      return true;
+    }
+    if (!await scheduler.requestPermission()) {
+      await scheduler.cancelManual();
+      return false;
+    }
+    await scheduler.scheduleManualRepeating(
+      interval: reminderIntervalFor(intervalHours),
+      title: title,
+      body: body,
+    );
+    return true;
   }
 
   /// Enables or disables reminders. Returns the resulting enabled state
@@ -95,13 +133,15 @@ class ReminderController {
 
 /// `flutter_local_notifications` backed scheduler (Android).
 final class LocalNotificationsScheduler
-    implements ReminderScheduler, SmartAlertScheduler {
+    implements ReminderScheduler, SmartAlertScheduler, ManualReminderScheduler {
   /// Creates the scheduler.
   LocalNotificationsScheduler([FlutterLocalNotificationsPlugin? plugin])
     : _plugin = plugin ?? FlutterLocalNotificationsPlugin();
 
   static const int _id = 4201;
+  static const int _manualReminderId = 4202;
   static const String _channelId = 'reminders';
+  static const String _manualReminderChannelId = 'manual_tent_checks';
   static const String _smartChannelId = 'smart_alerts';
 
   final FlutterLocalNotificationsPlugin _plugin;
@@ -149,6 +189,36 @@ final class LocalNotificationsScheduler
         ),
       ),
     );
+  }
+
+  @override
+  Future<void> scheduleManualRepeating({
+    required Duration interval,
+    required String title,
+    required String body,
+  }) async {
+    await _init();
+    await _plugin.periodicallyShowWithDuration(
+      id: _manualReminderId,
+      repeatDurationInterval: interval,
+      title: title,
+      body: body,
+      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      notificationDetails: const NotificationDetails(
+        android: AndroidNotificationDetails(
+          _manualReminderChannelId,
+          'Manuelle Zeltkontrolle',
+          importance: Importance.low,
+          priority: Priority.low,
+        ),
+      ),
+    );
+  }
+
+  @override
+  Future<void> cancelManual() async {
+    await _init();
+    await _plugin.cancel(id: _manualReminderId);
   }
 
   @override
