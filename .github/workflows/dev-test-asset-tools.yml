@@ -4,7 +4,6 @@ on:
   push:
     paths:
       - "tool/assets/**"
-      - "test/tool/test_c01_rig_blueprint.py"
       - "game_assets/runtime/characters/C01_character-male/rig_blueprint.json"
       - ".github/workflows/assets-process-one-scene.yml"
       - ".github/workflows/assets-process-chroma.yml"
