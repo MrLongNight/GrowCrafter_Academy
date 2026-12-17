@@ -34,7 +34,7 @@ def measure_asset(asset: dict[str, Any]) -> dict[str, Any]:
         if bbox is None:
             raise ValueError(f"C01 asset has no visible alpha pixels: {relative_path}")
         left, top, right, bottom = bbox
-        visible_pixels = sum(1 for value in alpha.getdata() if value > 0)
+        visible_pixels = sum(1 for value in alpha.get_flattened_data() if value > 0)
         total_pixels = width * height
 
     return {
