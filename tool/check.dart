@@ -365,12 +365,14 @@ void _checkAssetNames(Directory root, List<String> violations) {
 }
 
 bool _isCanonicalCharacterSpritePath(String path) {
-  return path.startsWith(
-        'game_assets/runtime/sprites/characters/C01_character-male/',
-      ) &&
-      RegExp(
-        r'^game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_[a-z0-9_]+\\.webp
-  return path == 'game_assets/runtime/source' || path.startsWith('game_assets/runtime/source/');
+  const directory =
+      'game_assets/runtime/sprites/characters/C01_character-male/';
+  if (!path.startsWith(directory)) {
+    return false;
+  }
+  final filename = path.substring(directory.length);
+  return RegExp(r'^c01_character-male_[a-z0-9_]+\.webp$')
+      .hasMatch(filename);
 }
 
 void _checkDeclaredAssets(Directory root, List<String> violations) {
