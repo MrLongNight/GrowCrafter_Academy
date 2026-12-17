@@ -656,7 +656,7 @@ jobs:
       - name: Download and import only character assets
         id: download_import_characters
         env:
-          CHARACTER_DRIVE_FOLDER_ID: "15J_XAFtwPqXlF9IzkGl0M1A8S8NdPXDl"
+          CHARACTER_DRIVE_FOLDER_ID: "1iUgH2i9TgAEozKHTK5uWMHa5-fWDTb7E"
           DRY_RUN: ${{ inputs.dry_run }}
           CHARACTER_ID: ${{ inputs.character_id }}
         run: |
@@ -671,7 +671,8 @@ jobs:
           if [[ "$DRY_RUN" == "true" ]]; then
             args+=(--dry-run)
           fi
-          python tool/assets/sync_character_assets.py "${args[@]}"
+          mkdir -p build
+          python tool/assets/sync_character_assets.py "${args[@]}" 2>&1 | tee build/character-import.log
 
       - name: Upload character import report
         if: always()
@@ -742,7 +743,14 @@ jobs:
                   f"- Charakterordner: {', '.join(report.get('characters', {}).keys()) or 'keine'}",
                   f"- Ziel: `{report.get('destination', 'nicht verfügbar')}`",
               ]
-          elif e.get("TESTS") == "failure":
-              lines += ["", "**Fehlerursache:** Der Unit-Test-Schritt ist fehlgeschlagen; Download und Import wurden deshalb nicht gestartet."]
+          else:
+              log_path = Path("build/character-import.log")
+              if log_path.is_file():
+                  errors = [line.strip() for line in log_path.read_text(encoding="utf-8", errors="replace").splitlines()
+                            if any(token in line for token in ("ValueError:", "RuntimeError:", "FileNotFoundError:", "PermissionError:"))]
+                  if errors:
+                      lines += ["", "**Fehlerursache:** " + errors[-1][:500]]
+              if e.get("TESTS") == "failure":
+                  lines += ["", "**Fehlerursache:** Der Unit-Test-Schritt ist fehlgeschlagen; Download und Import wurden deshalb nicht gestartet."]
           Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8").write("\n".join(lines) + "\n")
           PY
