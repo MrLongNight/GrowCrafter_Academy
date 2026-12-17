@@ -178,3 +178,39 @@ Alle fünf Generationen wurden vom Dienst erfolgreich gestartet; beim Start wurd
 - Keine Radio-Moderation oder Sprachpakete ohne separate Scope-Entscheidung.
 - Keine zusätzlichen Audio-Wurzeln und keine szenenlokalen Audio-Unterordner.
 - Bestehende QA-Dateien zuerst kuratieren, bevor unnötig neue Varianten produziert werden.
+
+
+## 11. Aktualisierung: vollständige Radio-Tracks, Formate und Testmatrix (17.12.2026)
+
+Die bisherigen 30-Sekunden-Genreproben aus Abschnitt 9 sind ausschließlich kurze Stil-/Sounddesign-Previews. Sie sind **keine** ausreichende Radio-Track-Abnahme. Für das Radio müssen vollständige Songs produziert und auf Übergänge, Spannungsbogen, Wiederholungen und Ermüdung geprüft werden.
+
+### Radio-Track-Länge und Sender
+
+- ACE-Step-Standarddauer im GitHub-Workflow: **240 Sekunden**; zulässiger Bereich 10–600 Sekunden.
+- Ziel für den Radio-Katalog: 3:30–4:30 Minuten pro Titel. 5–8 freigegebene Titel pro Sender für den MVP-Ausbau.
+- Vier Testprofile: Deep House, Dub Techno, Electronica/Minimal und Late Night Jazz/Nu Jazz.
+- Die fünf vorhandenen QA-Musikdateien zuerst anhören und stilistisch zuordnen; Dateinamen allein reichen nicht. Sie bleiben QA bis zur ausdrücklichen Hörfreigabe.
+- Radio-Tracks sind vollständige Songs, keine Endlosschleifen. Der Asset-Prozess führt sie deshalb als __track_NEW → _track_QA und überspringt die Loop-Naht-Prüfung. Echte Szenen-/BGM-Loops bleiben __loop_NEW.
+
+### Test-Prompts für vier vollständige Tracks
+
+1. **Deep House, 118 BPM:** Instrumental deep house, warm round analog bass, understated four-on-the-floor kick, shuffled hi-hats, Rhodes chords, subtle evolving pads, late-night urban greenhouse mood, restrained melodic progression, no vocals, no EDM drops.
+2. **Dub Techno, 114 BPM:** Instrumental dub techno, deep chord stabs, tape delay feedback, spacious spring reverb, soft analog sub bass, hypnotic minimal percussion, slowly evolving textures, dark blue-hour atmosphere, no vocals.
+3. **Electronica, 110 BPM:** Instrumental leftfield electronica, modular synthesizer sequences, organic broken beat, granular textures, warm low end, detailed but restrained sound design, cinematic night-drive mood, no vocals.
+4. **Jazz, 92 BPM:** Instrumental late-night nu jazz, intimate Rhodes piano, upright bass, brushed drums, muted trumpet and tenor sax phrases, subtle tape warmth, sophisticated small-club performance, no vocals.
+
+### Laufzeitformat und Speicherbudget
+
+- **Runtime: OGG Vorbis, 44.1 kHz**, entsprechend AUDIO_SPEC.md und dem vorhandenen Flutter-Audio-Bundle.
+- Musik in Stereo; aktueller Prozessor nutzt Vorbis VBR Qualität -q:a 5. Das bleibt vorerst der Standard. Ein Hör-/Dateigrößenvergleich mit Qualität 6 ist Teil des Tests, bevor wir den Standard anheben.
+- SFX und Geräte-One-Shots bevorzugt Mono; Stereo nur bei räumlich relevanter Ambience.
+- WAV/PCM nur als Produktionsmaster, nicht als Runtime-Asset. MP3 aus dem Generator wird als _NEW-Quelle archiviert und vom kanonischen Audio-Prozessor nach OGG _QA konvertiert.
+- Bei ungefähr 160 kbit/s benötigt ein vierminütiger Titel überschlägig 4,8 MB. 4 Sender × 8 Titel liegen damit bei rund 154 MB. Der vollständige Katalog darf daher nicht unkontrolliert ins App-Bundle wachsen; MVP startet mit einem kleinen kuratierten Offline-Katalog, spätere Titel können optional nachgeladen werden.
+
+### Pipeline- und Testverbesserungen
+
+- generate-music.yml hat nun 240 Sekunden als Voreinstellung und prüft die tatsächliche Trackdauer, 44.1 kHz, Stereo und Vorbis-Ausgabe.
+- process_audio.py unterstützt track als eigenen Typ. Vollständige Radio-Songs erhalten Musik-Loudness-Normalisierung, aber keine Loop-Grenzenprüfung.
+- Die Audio-Prozessor- und Checksum-Tests sind in den Asset-Testworkflow aufgenommen.
+- Testartefakt muss Generator-MP3, QA-OGG, assets_meta.json und QA_REPORT.md enthalten. Es gibt keine automatische _OK-Freigabe.
+- Die erste echte Radio-Probe besteht aus vier separaten 240-Sekunden-Läufen mit den obigen Genre-Prompts. Ein erfolgreicher Workflow-Dispatch und ein Hörreview sind noch offen; die vorherigen 30-Sekunden-Previews ersetzen diese Abnahme nicht.
