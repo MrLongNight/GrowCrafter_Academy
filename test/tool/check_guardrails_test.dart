@@ -98,6 +98,14 @@ void main() {
     );
   });
 
+  test('allows canonical C01 character sprite asset names', () async {
+    await writeFile(
+      'game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_body_01_trans.webp',
+      'approved',
+    );
+    expect(checkProject(project), isEmpty);
+  });
+
   test('blocks dart:math Random and Random.secure', () async {
     await writeLines('lib/core/r1.dart', [
       "import 'dart:math' as math;",
