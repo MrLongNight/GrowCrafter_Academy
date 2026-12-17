@@ -13,13 +13,15 @@ Stand: 2026-12-17 · Aktiver Tracker für den Gemini-basierten MVP-Asset-Workflo
 
 ## Aktiver MVP-Umfang
 
+Die Szenen-IDs folgen verbindlich `docs/assets/SCENE_REGISTRY.md`: `S01`–`S10`. `S10_entsorgung` ist die kanonische Entsorgungs-Szene; `S11_entsorgung` ist keine gültige ID.
+
 | Asset-Gruppe | Zielumfang | Zielformat | Pipeline / Verarbeitung | Generierung | Import / QA | Sichtprüfung / Freigabe |
 |---|---|---|---|---|---|---|
 | `S01_growshop` | Growshop-Innenraum inkl. benötigter Interaktions-/Hotspot-Flächen | WebP | `ASSETS · Process One Scene` | FREIGEGEBEN | FREIGEGEBEN | FREIGEGEBEN (298 Runtime-WebPs) |
 | `S02_seedshop` | Seedshop-Innenraum inkl. benötigter Interaktions-/Hotspot-Flächen | WebP | `ASSETS · Process One Scene` | FREIGEGEBEN | FREIGEGEBEN | FREIGEGEBEN (124 Runtime-WebPs) |
 | `S03_wohnzimmer` | Wohnzimmer-Hintergrund und benötigte Szenenobjekte | WebP | `ASSETS · Process One Scene` | FREIGEGEBEN | FREIGEGEBEN | FREIGEGEBEN (294 Runtime-WebPs) |
 | `S04_schlafzimmer_growzelt` | Schlafzimmer und Growzelt-Innenraum inkl. Szenenobjekte | WebP | `ASSETS · Process One Scene` | FREIGEGEBEN | FREIGEGEBEN | FREIGEGEBEN (89 Runtime-WebPs) |
-| `S11_entsorgung` | Entsorgungsraum/-bereich und Interaktionsobjekte | WebP | `ASSETS · Process One Scene` | OFFEN | OFFEN | OFFEN |
+| `S10_entsorgung` | Entsorgungsraum/-bereich und Interaktionsobjekte | WebP | `ASSETS · Process One Scene` | OFFEN | OFFEN | OFFEN |
 | Pflanzenkörper | Zusammenhängender Lebenszyklus für die im MVP benötigten Phasen und Zustände; Gefäße bleiben separate Layer | WebP mit Alpha | `ASSETS · Process One Scene` | OFFEN | OFFEN | OFFEN |
 | Charakter | MVP-Spielercharakter inkl. benötigter Basis-/Animationsdarstellung | WebP mit Alpha | `ASSETS · Process One Scene` | OFFEN | OFFEN | OFFEN |
 | P0-SFX | Interaktions-SFX für UI, Gießen, Zelt-Reißverschluss und Lüfterstufen gemäß Audio-Scope | OGG Vorbis | `ASSETS · Process One Scene` / Audio-Import gemäß Pipeline | OFFEN | OFFEN | OFFEN |
