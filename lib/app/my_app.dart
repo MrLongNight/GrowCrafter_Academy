@@ -621,10 +621,13 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
             switch (scene) {
               case SceneId.s01Growshop:
                 _pushRoute(_AppRoute.shop);
+                break;
               case SceneId.s02Seedshop:
                 _pushRoute(_AppRoute.seedshop);
+                break;
               default:
                 setState(() => _activeWorldScene = scene);
+                break;
             }
           },
           onOpenAcademy: () => _pushRoute(_AppRoute.academy),
