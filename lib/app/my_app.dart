@@ -599,7 +599,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
             },
             mapShortcut: l10n.world_hud_map,
             coins: l10n.debug_menu_coins,
-            time: l10n.home_screen_speed_factor,
+            time: l10n.world_hud_time('').replaceAll(': ', ''),
             backpack: l10n.world_hud_backpack,
             phone: l10n.world_hud_phone,
             settings: l10n.world_hud_settings,
