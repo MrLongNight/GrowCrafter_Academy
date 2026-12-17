@@ -23,7 +23,7 @@ WEBP_METHOD = 5
 _STRUCT_8 = np.ones((3, 3), dtype=bool)
 _MAX_WORKERS = max(1, min(4, os.cpu_count() or 2))
 SIZES = {"xs": (120, 90), "s": (260, 180), "m": (420, 320), "l": (360, 520), "xl": (550, 720)}
-PATTERN = re.compile(r"^(?P<name>[a-z0-9][a-z0-9_]*)__"
+PATTERN = re.compile(r"^(?P<name>[A-Za-z0-9][A-Za-z0-9_-]*)__"
     r"(?P<mode>full|fulltrans|crop|trans|grid[1-9]\d*x[1-9]\d*|loop[1-9]\d*x[1-9]\d*)__"
     r"(?P<size>raw|xs|s|m|l|xl)_NEW\.(?:png|jpe?g|webp)$", re.I)
 
