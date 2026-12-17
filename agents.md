@@ -49,7 +49,7 @@ Bei Widerspruch zwischen Task und diesen Dokumenten: **STOPP und konkrete Frage 
 | Core | reines Dart, nur `meta` und `collection` erlaubt |
 | Speicherstand | eine JSON-Datei, `schemaVersion`, Migrationen, atomares Schreiben, `.bak` |
 | i18n | `flutter_localizations` + `gen_l10n` mit ARB-Dateien (ARB ist JSON mit ICU-Plural-Support) |
-| Lerninhalte | eigene Content-Dateien in `assets/content/<lang>/…` (NICHT in ARB) |
+| Lerninhalte | eigene Content-Dateien in `game_assets/runtime/content/<lang>/…` (NICHT in ARB) |
 | Logging | `logging`-Paket hinter eigenem `AppLogger`-Interface |
 | Ads / IAP | `google_mobile_ads` + UMP, `in_app_purchase`, jeweils hinter Interface in `core/services/` (Phase F2) |
 | Benachrichtigungen | `flutter_local_notifications` (nur vom Spieler konfigurierte Erinnerungen) |
@@ -71,7 +71,7 @@ Bei Widerspruch zwischen Task und diesen Dokumenten: **STOPP und konkrete Frage 
 11. **G11 Keine Push-Nachrichten** vom Typ „jetzt gießen“. Erinnerungen nur, wenn der Spieler sie selbst konfiguriert (Intervall) oder ein gekauftes Controller-Item sie bereitstellt.
 12. **G12 Keine hartkodierten Strings** in UI oder Core. Core liefert Message-Keys, Enums und Parameter; die UI übersetzt.
 13. **G13 Determinismus:** Gleicher Startzustand + gleicher Seed + gleiche Eingaben = gleiches Ergebnis (siehe §6).
-14. **G14 Marken & Realnamen:** Keine echten Marken (Samenbanken, Hersteller, Plattformen) außer zentral in `assets/data/brand_registry.json` mit Review-Status. Echte Sortennamen nur mit `status: approved` in `assets/data/strains.json`.
+14. **G14 Marken & Realnamen:** Keine echten Marken (Samenbanken, Hersteller, Plattformen) außer zentral in `game_assets/runtime/data/brand_registry.json` mit Review-Status. Echte Sortennamen nur mit `status: approved` in `game_assets/runtime/data/strains.json`.
 15. **G15 Lerninhalte:** Jede fachliche Aussage hat eine Quelle und einen `reviewStatus` (`draft` / `needsReview` / `approved`). Nur `approved` darf in ein Release.
 16. **G16 Datensparsamkeit:** Keine Konten, kein Standort, keine Analytics, kein Tracking außer Werbe-SDK mit Consent.
 17. **G17 Keine Selbstständigkeit bei Rechtsfragen:** Im Zweifel stoppen und fragen (siehe §10).
@@ -87,7 +87,7 @@ lib/
   ui/          # Flutter-Screens, Widgets, Theme
   app/         # Bootstrap, Riverpod-Provider, Routing, Lifecycle
   l10n/        # app_de.arb, app_en.arb
-assets/ (images/, content/<lang>/, data/, audio/)   test/ (spiegelt lib/)   tool/ (check.dart, Asset-Skripte)
+game_assets/runtime/ (images/, content/<lang>/, data/, audio/)   test/ (spiegelt lib/)   tool/ (check.dart, Asset-Skripte)
 docs/ (content_review/, legal_status.md, strain_catalog_review.md)
 ```
 
