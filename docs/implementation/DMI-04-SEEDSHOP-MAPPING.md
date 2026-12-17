@@ -1,7 +1,7 @@
 # DMI-04 – Seedshop-Katalog und Pflanzen-/Clone-Vertrag
 
 **Stand:** 15.12.2026  
-**Quelle:** `assets/data/seedshop_catalog.json` (Schema `1.1.0`)  
+**Quelle:** `game_assets/runtime/data/seedshop_catalog.json` (Schema `1.1.0`)  
 **Status:** Struktur-, Referenz- und Runtime-Kompatibilitätsabgleich abgeschlossen; keine Seedshop-Kauf- oder Clone-Runtime freigegeben.
 
 ## 1. Verifizierter Datenbestand
