@@ -186,15 +186,15 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
   Future<void> _initializeLifecycle() async {
     final audioAssets = await AudioService.discoverBundledAssets();
     _audio.updateAvailableAssets(audioAssets);
-    final source = await rootBundle.loadString('assets/data/strains.json');
+    final source = await rootBundle.loadString('game_assets/runtime/data/strains.json');
     final seedCatalogRaw = await rootBundle.loadString(
-      'assets/data/seedshop_catalog.json',
+      'game_assets/runtime/data/seedshop_catalog.json',
     );
     final seedMappingRaw = await rootBundle.loadString(
-      'assets/data/seedshop_strain_mapping.json',
+      'game_assets/runtime/data/seedshop_strain_mapping.json',
     );
     final skillTreeRaw = await rootBundle.loadString(
-      'assets/data/skill_tree.json',
+      'game_assets/runtime/data/skill_tree.json',
     );
     if (!mounted) return;
     final catalog = StrainCatalog.fromJsonString(source);
