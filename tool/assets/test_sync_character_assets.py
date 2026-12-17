@@ -79,8 +79,8 @@ class CharacterImportTests(unittest.TestCase):
             }
             mapped = map_character_sheets(root, manifest)
             self.assertEqual(set(mapped), set(CHARACTER_DRIVE_UPLOAD_ORDER))
-            self.assertEqual(mapped["head_hands"].name, "1797454650000.jpg")
-            self.assertEqual(mapped["body"].name, "1797454650001.jpg")
+            self.assertEqual(mapped["body"].name, "1797454650000.jpg")
+            self.assertEqual(mapped["head_hands"].name, "1797454650001.jpg")
 
     def test_processes_manifest_sheets_and_exports_webp_frames(self):
         from PIL import Image, ImageDraw
