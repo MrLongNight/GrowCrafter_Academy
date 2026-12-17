@@ -1,0 +1,653 @@
+{
+  "assets": [
+    {
+      "file": "c01_character-male_body_01_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_body_02_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_body_03_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_body_04_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_body_05_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_body_06_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_body_07_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_body_08_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_body_09_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_face_parts_3q_01_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_face_parts_3q_02_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_face_parts_3q_03_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_face_parts_3q_04_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_face_parts_3q_05_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_face_parts_3q_06_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_face_parts_3q_07_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_face_parts_3q_08_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_face_parts_3q_09_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_face_parts_3q_10_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_face_parts_3q_11_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_face_parts_3q_12_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_face_parts_3q_13_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_face_parts_3q_14_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_face_parts_3q_15_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_face_parts_3q_16_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_face_parts_front_01_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_face_parts_front_02_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_face_parts_front_03_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_face_parts_front_04_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_face_parts_front_05_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_face_parts_front_06_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_face_parts_front_07_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_face_parts_front_08_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_face_parts_front_09_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_face_parts_front_10_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_face_parts_front_11_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_face_parts_front_12_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_face_parts_front_13_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_face_parts_front_14_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_face_parts_front_15_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_face_parts_front_16_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_face_parts_side_01_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_face_parts_side_02_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_face_parts_side_03_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_face_parts_side_04_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_face_parts_side_05_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_face_parts_side_06_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_face_parts_side_07_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_face_parts_side_08_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_face_parts_side_09_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_face_parts_side_10_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_face_parts_side_11_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_face_parts_side_12_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_face_parts_side_13_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_face_parts_side_14_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_face_parts_side_15_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_face_parts_side_16_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_hands_device_01_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_hands_device_02_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_hands_device_03_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_hands_device_04_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_hands_device_05_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_hands_device_06_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_hands_device_07_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_hands_device_08_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_hands_extra_01_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_hands_extra_02_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_hands_extra_03_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_hands_extra_04_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_hands_extra_05_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_hands_extra_06_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_hands_extra_07_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_hands_extra_08_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_head_hands_01_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_head_hands_02_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_head_hands_03_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_head_hands_04_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_head_hands_05_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_head_hands_06_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_head_hands_07_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    },
+    {
+      "file": "c01_character-male_head_hands_08_trans_OK.webp",
+      "status": "OK",
+      "approval": "approved",
+      "approved_at": "2026-12-17T19:35:21+00:00",
+      "role": "character_sprite",
+      "character_id": "C01_character-male"
+    }
+  ],
+  "audio": []
+}
