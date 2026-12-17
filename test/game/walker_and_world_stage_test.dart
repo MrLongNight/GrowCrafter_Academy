@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:growcrafter_academy/game/c01_character_sprite.dart';
 import 'package:growcrafter_academy/game/walker_character.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -56,6 +57,8 @@ void main() {
     await tester.tapAt(const Offset(160, 310));
     await tester.pump(const Duration(milliseconds: 800));
     expect(find.byType(WalkerCharacter), findsOneWidget);
+    expect(find.byType(C01CharacterSprite), findsOneWidget);
+    expect(find.byKey(const Key('c01-walker-character')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }
