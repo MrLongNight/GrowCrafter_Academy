@@ -47,7 +47,6 @@ import 'package:growcrafter_academy/ui/onboarding/age_gate_screen.dart';
 import 'package:growcrafter_academy/ui/onboarding/character_selection_screen.dart';
 import 'package:growcrafter_academy/ui/onboarding/legal_notice_screen.dart';
 import 'package:growcrafter_academy/ui/settings/settings_screen.dart';
-import 'package:growcrafter_academy/ui/shell/academy_shell_screen.dart';
 import 'package:growcrafter_academy/ui/shop/dmi_growshop_screen.dart';
 import 'package:growcrafter_academy/ui/shop/seedshop_screen.dart';
 import 'package:growcrafter_academy/ui/theme/academy_theme.dart';
