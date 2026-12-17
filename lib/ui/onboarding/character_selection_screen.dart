@@ -74,13 +74,11 @@ class CharacterSelectionScreen extends StatelessWidget {
                         style: textTheme.headlineSmall,
                         textAlign: TextAlign.center,
                       ),
-                    if (screenDescription != null) ...[
-                      const SizedBox(height: 8),
-                      Text(
-                        screenDescription!,
-                        textAlign: TextAlign.center,
-                      ),
-                    ],
+                    const SizedBox(height: 8),
+                    Text(
+                      screenDescription ?? l10n.character_selection_description,
+                      textAlign: TextAlign.center,
+                    ),
                     const SizedBox(height: 20),
                     ComicPanel(
                       key: const Key('character-selection-fixed-card'),
@@ -107,23 +105,20 @@ class CharacterSelectionScreen extends StatelessWidget {
                               ),
                             ),
                           ),
-                          if (characterName != null) ...[
-                            const SizedBox(height: 14),
-                            Text(
-                              characterName!,
-                              style: textTheme.titleLarge,
+                          const SizedBox(height: 14),
+                          Text(
+                            characterName ?? l10n.character_selection_name,
+                            style: textTheme.titleLarge,
+                            textAlign: TextAlign.center,
+                          ),
+                          const SizedBox(height: 8),
+                          ComicSpeechBubble(
+                            child: Text(
+                              characterDescription ??
+                                  l10n.character_selection_character_description,
                               textAlign: TextAlign.center,
                             ),
-                          ],
-                          if (characterDescription != null) ...[
-                            const SizedBox(height: 8),
-                            ComicSpeechBubble(
-                              child: Text(
-                                characterDescription!,
-                                textAlign: TextAlign.center,
-                              ),
-                            ),
-                          ],
+                          ),
                           const SizedBox(height: 12),
                         ],
                       ),
