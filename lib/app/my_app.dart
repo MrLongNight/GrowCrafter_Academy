@@ -8,6 +8,7 @@ import 'package:growcrafter_academy/app/app_lifecycle_service.dart';
 import 'package:growcrafter_academy/app/audio_service.dart';
 import 'package:growcrafter_academy/app/foreground_ticker.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
+import 'package:growcrafter_academy/app/orientation_controller.dart';
 import 'package:growcrafter_academy/app/reminder_service.dart';
 import 'package:growcrafter_academy/core/academy/academy_progress_service.dart';
 import 'package:growcrafter_academy/core/academy/academy_skill_tree.dart';
@@ -26,6 +27,8 @@ import 'package:growcrafter_academy/core/sim/simulation_engine.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/core/state/game_state_models.dart';
 import 'package:growcrafter_academy/core/time/sim_clock.dart';
+import 'package:growcrafter_academy/game/asset_registry.dart';
+import 'package:growcrafter_academy/game/scene_manager.dart';
 import 'package:growcrafter_academy/core/time/time_controller.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/ui/academy/academy_screen.dart';
@@ -34,6 +37,7 @@ import 'package:growcrafter_academy/ui/events/death_report_dialog.dart';
 import 'package:growcrafter_academy/ui/events/game_event_mapper.dart';
 import 'package:growcrafter_academy/ui/events/offline_summary_dialog.dart';
 import 'package:growcrafter_academy/ui/game/grow_room_screen.dart';
+import 'package:growcrafter_academy/ui/game/world_stage_screen.dart';
 import 'package:growcrafter_academy/ui/harvest/harvest_screen.dart';
 import 'package:growcrafter_academy/ui/home/home_screen.dart';
 import 'package:growcrafter_academy/ui/journal/journal_screen.dart';
@@ -132,6 +136,8 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
   final GlobalKey<NavigatorState> _navigatorKey = GlobalKey<NavigatorState>();
   final List<GameEvent> _pendingUiEvents = [];
   bool _presentingUiEvents = false;
+  AssetRegistry _assetRegistry = AssetRegistry.empty;
+  SceneId _activeWorldScene = SceneId.s03Wohnzimmer;
 
   late final JobDef _effectiveJob =
       widget.currentJob ??
@@ -152,6 +158,8 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    unawaited(AppOrientationController().lockLandscapeFullscreen());
+    unawaited(_loadWorldAssets());
     _audio = AudioService(
       backend:
           widget.audioBackend ??
@@ -168,6 +176,12 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
     _showIntro =
         widget.showMainMenu && widget.enableIntro && !widget.enableLifecycle;
     if (widget.enableLifecycle) unawaited(_initializeLifecycle());
+  }
+
+  Future<void> _loadWorldAssets() async {
+    final registry = await AssetRegistry.loadFromBundle();
+    if (!mounted) return;
+    setState(() => _assetRegistry = registry);
   }
 
   @override
@@ -562,14 +576,68 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
 
   Widget _buildRoute(_AppRoute route) => switch (route) {
     _AppRoute.dashboard => Builder(
-      builder: (routeContext) => AcademyShellScreen(
-        onReturnToMenu: () => Navigator.of(routeContext).pop(),
-        onOpenGame: () => unawaited(_openGrowRoom()),
-        onOpenSettings: _openSettings,
-        onOpenAcademy: () => _pushRoute(_AppRoute.academy),
-        onOpenShop: () => _pushRoute(_AppRoute.shop),
-        onOpenJournal: () => _pushRoute(_AppRoute.journal),
-      ),
+      builder: (routeContext) {
+        final l10n = AppLocalizations.of(routeContext)!;
+        final game = ref.watch(gameSessionProvider);
+        final simNow = game == null
+            ? DateTime.now().toUtc()
+            : SimClock.fromState(game.sim).simNow;
+        return WorldStageScreen(
+          registry: _assetRegistry,
+          scene: _activeWorldScene,
+          coins: game?.wallet.coins ?? 0,
+          nowUtc: simNow,
+          speedLabel: '${game?.time.permanentFactor.multiplier ?? 1}×',
+          labels: WorldStageLabels(
+            scenes: {
+              SceneId.s01Growshop: l10n.world_scene_growshop,
+              SceneId.s02Seedshop: l10n.world_scene_seedshop,
+              SceneId.s03Wohnzimmer: l10n.world_scene_living_room,
+              SceneId.s04SchlafzimmerGrowzelt: l10n.world_scene_bedroom,
+              SceneId.s09JobLager: l10n.world_scene_job_warehouse,
+              SceneId.s10Entsorgung: l10n.world_scene_disposal_station,
+            },
+            mapShortcut: l10n.world_hud_map,
+            coins: l10n.debug_menu_coins,
+            time: l10n.home_screen_speed_factor,
+            backpack: l10n.world_hud_backpack,
+            phone: l10n.world_hud_phone,
+            settings: l10n.world_hud_settings,
+            tablet: l10n.world_hud_tablet,
+            notebook: l10n.world_hud_notebook,
+            bedroomDoor: l10n.world_hud_bedroom_door,
+            apartmentDoor: l10n.world_hud_apartment_door,
+            startShift: l10n.world_hud_start_shift,
+            disposeSurplus: l10n.world_hud_dispose_surplus,
+            navigationTitle: l10n.world_hud_navigation_title,
+            back: l10n.age_gate_back,
+            character: l10n.world_hud_character,
+            livingRoom: l10n.world_scene_living_room,
+            jobWarehouse: l10n.world_scene_job_warehouse,
+            disposalStation: l10n.world_scene_disposal_station,
+            assetFallback: l10n.world_hud_asset_fallback,
+          ),
+          onNavigate: (scene) {
+            switch (scene) {
+              case SceneId.s01Growshop:
+                _pushRoute(_AppRoute.shop);
+              case SceneId.s02Seedshop:
+                _pushRoute(_AppRoute.seedshop);
+              default:
+                setState(() => _activeWorldScene = scene);
+            }
+          },
+          onOpenAcademy: () => _pushRoute(_AppRoute.academy),
+          onOpenJournal: () => _pushRoute(_AppRoute.journal),
+          onOpenBackpack: () => _pushRoute(_AppRoute.growRoom),
+          onOpenGrowLink: () => _pushRoute(_AppRoute.growRoom),
+          onOpenSettings: _openSettings,
+          onStartShift: () => unawaited(_openGrowRoom()),
+          onDisposeSurplus: () => _pushRoute(_AppRoute.harvest),
+          onOpenGrowRoom: () => unawaited(_openGrowRoom()),
+          canDisposeSurplus: false,
+        );
+      },
     ),
     _AppRoute.settings => SettingsScreen(
       selectedLocale: _selectedLocale,
