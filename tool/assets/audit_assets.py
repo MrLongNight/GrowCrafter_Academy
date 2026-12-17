@@ -82,8 +82,8 @@ def main():
     args=parser.parse_args()
     root=args.root.resolve(); output=args.output.resolve()
     groups={}; records=[]
-    for base,runtime in ((root/"assets/sprites",True),(root/"assets/ui",True),
-                         (root/"assets/source/generated",False),(root/"assets/draft",False)):
+    for base,runtime in ((root/"game_assets/runtime/sprites",True),(root/"game_assets/runtime/ui",True),
+                         (root/"game_assets/runtime/source/generated",False),(root/"game_assets/runtime/draft",False)):
         if not base.exists(): continue
         for path in sorted(base.rglob("*.png")):
             try: record,preview=inspect(path,root,runtime)
