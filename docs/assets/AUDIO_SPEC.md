@@ -34,7 +34,7 @@
 
 Bereits im Repo vorhanden (alle CC0-Kandidaten, noch ohne finale Hör-/Mix-Freigabe):
 - **10 Basis-SFX (`game_assets/audio/sfx/`):** 6× UI (`click`, `confirm`, `cancel`, `error`, `popup`, `menu_open`), 1× `level_up`, 1× `lever_pull`, 2× Wasser (`water_pour` 12,5 s → muss auf kurze Segmente getrimmt werden!, `water_splash` 4,8 s).
-- **30 Kenney CC0-SFX (`game_assets/audio/sfx/`):** 5× Beton-Schritte, 5× Holz-Schritte, 5× Gras-Schritte, 5× leichtes Glas, 3× schweres Glas, 4× Türschließer, 3× Soft-Fall-Akzente (lokaler SHA-256-Abgleich + Hörprobe noch offen).
+- **30 zusätzliche SFX (`game_assets/audio/sfx/`):** 15× Schritte, 8× Glas-Impacts, 4× Türschließer, 3× Soft-Fall-Akzente. Ältere Inventurtexte ordnen sie Kenney zu; ein passender Import-/Downloadnachweis und eine eindeutige Datei-zu-Lizenz-Zuordnung sind im aktuellen `audio-downloads.json`/Lizenzregister nicht vorhanden. Daher Lizenzstatus für diese 30 Dateien bis zum Herkunftsnachweis ungeklärt; keine Runtime-Freigabe.
 - **5 prozedurale Musik-OGGs (`game_assets/audio/music/`):** Eigene Generierung (Hör-/Loop-Abnahme offen). *(Die 2 Incompetech-MP3s liegen unter `game_assets/archive/old_assets/audio/music/candidates/incompetech/`, sind nur Vergleichskandidaten mit CC BY 4.0 und bleiben außerhalb des Builds.)*
 - **0 freigegebene `scene-audio`-Beds / Geräte-Loops.**
 
