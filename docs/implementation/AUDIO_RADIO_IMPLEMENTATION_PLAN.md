@@ -41,7 +41,7 @@ Vier Sender sind ein sinnvoller Start. Die Profile sind bewusst verschieden, ble
 | deep_house | Blue Hour FM | Deep House, Organic/Slow House, warme Basslines, dezente Percussion, melodische Pads | 100–116 BPM | Hauptsender / entspannter Spielfluss |
 | dub_techno | Dub Garden Radio | Dub Techno, tiefe Chords, Tape-Delay, viel Raum, hypnotische Grooves | 95–112 BPM | Growroom, Nacht, konzentriertes Gameplay |
 | jazz_lounge | Velvet Jazz | Modern Jazz, Nu-Jazz, Rhodes, Kontrabass, Besen-Drums, dezente Bläser | 80–110 BPM | Growshop, Zuhause, Lounge-Momente |
-| night_electronica | Night Shift | Downtempo, Ambient Electronica, Leftfield, reduzierte Beats, warme Texturen | 80–108 BPM | Abend-/Nachtstimmung und ruhige Szenen |
+| night_electronica | Night Shift | Melodic Electronica, Progressive Electronica, Leftfield, Synth-Arpeggios und cineastische Melodien | 80–108 BPM | Abend-/Nachtstimmung und ruhige Szenen |
 | afterglow | Afterglow FM | Downtempo, Trip-Hop, Ambient Electronica, langsame Breakbeats und cineastische Texturen | 70–105 BPM | Entspannte Szenen, spätes Spiel und ruhige Übergänge |
 
 ### Umfang pro Sender
