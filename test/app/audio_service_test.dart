@@ -42,16 +42,16 @@ void main() {
       final fake = _Fake();
       final s = AudioService(
         backend: fake,
-        availableAssets: {'assets/audio/sfx/ui_confirm_oneshot.ogg'},
+        availableAssets: {'game_assets/runtime/audio/sfx/ui_confirm_oneshot.ogg'},
         sfxVolume: 0.5,
       );
       expect(
         s.resolveCuePath(AudioCue.uiConfirm),
-        'assets/audio/sfx/ui_confirm_oneshot.ogg',
+        'game_assets/runtime/audio/sfx/ui_confirm_oneshot.ogg',
       );
       await s.play(AudioCue.uiConfirm);
       await s.play(AudioCue.waterPour);
-      expect(fake.played, [('assets/audio/sfx/ui_confirm_oneshot.ogg', 0.5)]);
+      expect(fake.played, [('game_assets/runtime/audio/sfx/ui_confirm_oneshot.ogg', 0.5)]);
       s.setSfxVolume(0);
       await s.play(AudioCue.uiConfirm);
       expect(fake.played.length, 1);
@@ -69,14 +69,14 @@ void main() {
       final s = AudioService(backend: fake, availableAssets: <String>{});
       expect(s.isAvailable(AudioCue.fanSwitch), isFalse);
       s.updateAvailableAssets({
-        'assets/audio/sfx/lever_pull_oneshot.ogg',
-        'assets/audio/music/b_loop.ogg',
-        'assets/audio/music/a_loop.ogg',
+        'game_assets/runtime/audio/sfx/lever_pull_oneshot.ogg',
+        'game_assets/runtime/audio/music/b_loop.ogg',
+        'game_assets/runtime/audio/music/a_loop.ogg',
       });
       expect(s.isAvailable(AudioCue.fanSwitch), isTrue);
-      expect(s.firstAvailableMusicAsset(), 'assets/audio/music/a_loop.ogg');
+      expect(s.firstAvailableMusicAsset(), 'game_assets/runtime/audio/music/a_loop.ogg');
       await s.play(AudioCue.fanSwitch);
-      expect(fake.played, [('assets/audio/sfx/lever_pull_oneshot.ogg', 0.8)]);
+      expect(fake.played, [('game_assets/runtime/audio/sfx/lever_pull_oneshot.ogg', 0.8)]);
       s.dispose();
     },
   );
@@ -85,18 +85,18 @@ void main() {
     final fake = _Fake();
     final s = AudioService(
       backend: fake,
-      availableAssets: {'assets/audio/music/a.ogg'},
+      availableAssets: {'game_assets/runtime/audio/music/a.ogg'},
     );
     await s.resumeMusic();
     expect(fake.resumed, isFalse);
 
-    await s.startMusic('assets/audio/music/missing.ogg');
+    await s.startMusic('game_assets/runtime/audio/music/missing.ogg');
     expect(fake.music, isNull);
 
-    await s.startMusic('assets/audio/music/a.ogg');
+    await s.startMusic('game_assets/runtime/audio/music/a.ogg');
     expect(
       (s.currentMusicAsset, fake.music),
-      ('assets/audio/music/a.ogg', 0.6),
+      ('game_assets/runtime/audio/music/a.ogg', 0.6),
     );
 
     await s.pauseMusic();
