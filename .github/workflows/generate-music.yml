@@ -16,7 +16,7 @@ on:
       duration:
         description: "Duration in seconds (10–600)"
         required: true
-        default: "30.0"
+        default: 30.0
         type: number
       seed:
         description: "Seed for reproducible generation"
@@ -32,6 +32,19 @@ jobs:
     name: Generate MP3
     runs-on: ubuntu-latest
     steps:
+      - name: Validate generation inputs
+        shell: bash
+        env:
+          DURATION: ${{ inputs.duration }}
+        run: |
+          python3 - <<'PY'
+          import math
+          import os
+          duration = float(os.environ["DURATION"])
+          if not math.isfinite(duration) or not 10 <= duration <= 600:
+              raise SystemExit("duration must be between 10 and 600 seconds")
+          PY
+
       - name: Generate music with ACE-Step 1.5
         id: ace-step
         # The upstream action currently documents @main; a v1 ref was not found.
