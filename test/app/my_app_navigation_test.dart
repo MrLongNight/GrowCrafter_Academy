@@ -71,7 +71,7 @@ void main() {
     await tester.tap(find.byKey(const Key('menu-new-game')));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byKey(const Key('academy-open-settings')));
+    await tester.tap(find.byKey(const Key('world-hud-settings')));
     await tester.pumpAndSettle();
 
     expect(container.read(gameSessionProvider)?.settings.language, 'de');
