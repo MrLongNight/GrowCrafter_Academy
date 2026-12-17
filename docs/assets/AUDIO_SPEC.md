@@ -1,8 +1,12 @@
 # AUDIO_SPEC.md – Modulare Audio-Architektur, Bestand & Import-Matrix
 
-**Stand:** 13.12.2026 · **Konsolidiert:** `game_assets/archive/old_assets/audio/README.md`, `AUDIO-ASSET-MATRIX.md` und `AUDIO-IMPORT-BACKLOG.md` in das einheitliche `game_assets/`-Suffix-Schema (`_NEW` / `_QA` / `_FAIL` / `_OK`).
+**Stand:** 17.12.2026 · **Konsolidiert:** `game_assets/archive/old_assets/audio/README.md`, `AUDIO-ASSET-MATRIX.md` und `AUDIO-IMPORT-BACKLOG.md` in das einheitliche `game_assets/`-Suffix-Schema (`_NEW` / `_QA` / `_FAIL` / `_OK`).
 
 ---
+
+**Verbindliche Inventur und Fehlbestandsliste:** [AUDIO_INVENTORY.md](AUDIO_INVENTORY.md). Game-Audio wird ausschließlich unter game_assets/audio/{sfx,equipment,scene-audio,music}/ gepflegt. Szenen erhalten keine eigenen Audio-Unterordner; Szenen-IDs stehen im Dateinamen und in assets_meta.json. game_assets/runtime/audio/ ist ausschließlich der freigegebene Runtime-Spiegel.
+
+**Abgrenzung:** Podcasts, Weedify, Lern-Audios und TTS-Lerninhalte sind separate Lern-/Medieninhalte und ausdrücklich nicht Teil dieser Game-Audio-Spezifikation.
 
 ## 1. Grundprinzipien & Format
 
@@ -56,8 +60,8 @@ Bereits im Repo vorhanden (alle CC0-Kandidaten, noch ohne finale Hör-/Mix-Freig
 | --- | --- | --- | --- |
 | **Pflanzenpflege & Ernte** | `audio/sfx/` | Sprühflasche, Erde schütten/Topf abstellen, Flaschendeckel/Dünger, Schere-Schnipp (mehrere), Glas-Deckel | Pflege- & Ernte-Aktionen |
 | **`S01_growshop` – Growshop (Innenraum)** | `scenes/S01_growshop/audio/` | Laden-Türglocke, Kassen-Klingel/Schublade, ruhiges Laden-Roomtone, Flaschen-/Tütenrascheln | Shop-Eintritt & Kauf |
-| **`S03_wohnzimmer`, `S04_schlafzimmer` und `S05_schlafzimmer_growzelt`** | `scenes/S03_wohnzimmer/audio/`, `scenes/S04_schlafzimmer/audio/`, `scenes/S05_schlafzimmer_growzelt/audio/` | Sehr leises Roomtone (Tag/Nacht), Möbelknarren, Lichtschalter/Zeitschaltuhr, leise Regentropfen und Zelt-Reißverschluss-/Pflege-SFX | Wohnen, Indoor-Anbau & Pflanzenpflege |
-| **`S06_stadtstrasse_01`, `S07_stadtstrasse_02` und `S09_stadtpark`** | `scenes/S06_stadtstrasse_01/audio/`, `scenes/S07_stadtstrasse_02/audio/` und `scenes/S09_stadtpark/audio/` | Sehr leise Luft/Blätter-Beds + separate One-Shots (einzelnes Auto, Vogelruf, Flügelschlag, Fahrradklingel, einzelnes Bellen; Hupe nur kontextuell!) | Randomizer mit Cooldown |
+| **`S03_wohnzimmer`, `S04_schlafzimmer` und `S05_schlafzimmer_growzelt`** | `audio/scene-audio/` (Dateipräfixe `s03_wohnzimmer_`, `s04_schlafzimmer_`, `s05_schlafzimmer_growzelt_`) | Sehr leises Roomtone (Tag/Nacht), Möbelknarren, Lichtschalter/Zeitschaltuhr, leise Regentropfen und Zelt-Reißverschluss-/Pflege-SFX | Wohnen, Indoor-Anbau & Pflanzenpflege |
+| **`S06_stadtstrasse_01`, `S07_stadtstrasse_02` und `S09_stadtpark`** | `audio/scene-audio/` (Dateipräfixe `s06_stadtstrasse_01_`, `s07_stadtstrasse_02_`, `s09_stadtpark_`) | Sehr leise Luft/Blätter-Beds + separate One-Shots (einzelnes Auto, Vogelruf, Flügelschlag, Fahrradklingel, einzelnes Bellen; Hupe nur kontextuell!) | Randomizer mit Cooldown |
 
 ---
 
@@ -78,3 +82,8 @@ Jeder Gag nutzt maximal 1–2 einfache Overlays + kurze One-Shots (mit Cooldown 
 | `COMEDY_SKATEBOARD_PASS` | 1 Skater-Sprite gleitet vorbei (`l0`) | Rollen + 1 Pflasterstein-Klack |
 | `COMEDY_SLIP_RECOVER` | 2-Frame Rutsch-Pose | Schuh-Quietsch + Soft-Fall (Kenney vorhanden!) |
 | `COMEDY_DOG_BARK_STARTLE` | Hund-Sprite + kleiner Code-Hopser | Einzelnes Bellen + Halsband-Klimpern |
+
+
+## 6. Verbindliche Scope- und Strukturentscheidung
+
+Die zentrale Quellstruktur und der Runtime-Spiegel sind in game_assets/README.md beschrieben. Keine Audioquellen unter game_assets/scenes/<scene_id>/audio/ anlegen. Vor der ersten Datei in audio/scene-audio/ sind verify_audio_checksums.py samt Tests um diese Kategorie zu erweitern und game_assets/runtime/audio/scene-audio/ in pubspec.yaml zu deklarieren. Podcasts und Lern-Audios bleiben vollständig außerhalb dieser Game-Audio-Pipeline.
