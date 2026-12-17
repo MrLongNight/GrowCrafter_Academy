@@ -1,0 +1,208 @@
+name: Chatterbox TTS – Kartoffelbox
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Kartoffelbox-Modellvariante
+        type: choice
+        required: true
+        default: standard
+        options:
+          - standard
+          - turbo
+      exaggeration:
+        description: Emotionale Intensität (Standard 0.5; ausdrucksstark 0.7)
+        type: number
+        required: true
+        default: 0.5
+      cfg_weight:
+        description: CFG-Gewichtung (Standard 0.5; ausdrucksstark 0.3)
+        type: number
+        required: true
+        default: 0.5
+
+permissions:
+  contents: read
+
+concurrency:
+  group: chatterbox-tts-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    name: Generate German speech
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+
+    env:
+      PYTHONUNBUFFERED: "1"
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install system audio tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes ffmpeg
+
+      - name: Install Chatterbox TTS
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install chatterbox-tts
+
+      - name: Validate input and prepare output
+        run: |
+          if [ ! -s input.txt ]; then
+            echo "::error file=input.txt::input.txt fehlt oder ist leer. Bitte deutschen Text in input.txt im Repository ablegen."
+            exit 1
+          fi
+          mkdir -p output
+
+      - name: Generate MP3 files with Kartoffelbox
+        env:
+          MODEL_VARIANT: ${{ github.event.inputs.model || 'standard' }}
+          EXAGGERATION: ${{ github.event.inputs.exaggeration || '0.5' }}
+          CFG_WEIGHT: ${{ github.event.inputs.cfg_weight || '0.5' }}
+        run: |
+          python <<'PY'
+          import os
+          import re
+          import subprocess
+          from pathlib import Path
+
+          import soundfile as sf
+          import torch
+          from huggingface_hub import hf_hub_download
+
+          MODEL_VARIANT = os.environ.get("MODEL_VARIANT", "standard").strip().lower()
+          EXAGGERATION = float(os.environ.get("EXAGGERATION", "0.5"))
+          CFG_WEIGHT = float(os.environ.get("CFG_WEIGHT", "0.5"))
+
+          if MODEL_VARIANT not in {"standard", "turbo"}:
+              raise SystemExit(f"Unbekannte Modellvariante: {MODEL_VARIANT}")
+          if not 0.0 <= EXAGGERATION <= 2.0:
+              raise SystemExit("exaggeration muss zwischen 0.0 und 2.0 liegen.")
+          if not 0.0 <= CFG_WEIGHT <= 1.0:
+              raise SystemExit("cfg_weight muss zwischen 0.0 und 1.0 liegen.")
+
+          # GitHub-hosted Ubuntu runner: CPU-only inference.
+          device = "cpu"
+          torch.set_num_threads(max(1, min(4, os.cpu_count() or 1)))
+          print(f"Loading Kartoffelbox ({MODEL_VARIANT}) on {device}...")
+
+          if MODEL_VARIANT == "standard":
+              from chatterbox.tts import ChatterboxTTS
+              from safetensors.torch import load_file
+
+              model = ChatterboxTTS.from_pretrained(device=device)
+              checkpoint = hf_hub_download(
+                  repo_id="SebastianBodza/Kartoffelbox-v0.1",
+                  filename="t3_cfg.safetensors",
+                  token=os.environ.get("HF_TOKEN") or None,
+              )
+              t3_state = load_file(checkpoint, device="cpu")
+              model.t3.load_state_dict(t3_state)
+              model.t3.eval()
+              print("Kartoffelbox-v0.1 weights applied to model.t3.")
+
+          else:
+              from chatterbox.tts_turbo import ChatterboxTurboTTS
+
+              # Kartoffelbox Turbo is a t3 fine-tune: load the official base
+              # Turbo architecture first, then replace its t3 weights.
+              model = ChatterboxTurboTTS.from_pretrained(device)
+              checkpoint = hf_hub_download(
+                  repo_id="SebastianBodza/Kartoffelbox_Turbo",
+                  filename="model.pt",
+                  token=os.environ.get("HF_TOKEN") or None,
+              )
+              checkpoint_state = torch.load(
+                  checkpoint, map_location=device, weights_only=True
+              )
+              cleaned_state_dict = {
+                  key.replace("_orig_mod.", ""): value
+                  for key, value in checkpoint_state.items()
+              }
+              model.t3.load_state_dict(cleaned_state_dict)
+              model.t3.eval()
+              print("Kartoffelbox Turbo weights applied to model.t3.")
+
+              # The published Turbo generate() API does not expose
+              # exaggeration/cfg_weight. Do not silently pretend they work.
+              if EXAGGERATION != 0.5 or CFG_WEIGHT != 0.5:
+                  raise SystemExit(
+                      "Kartoffelbox Turbo unterstützt laut veröffentlichter "
+                      "API keine Parameter exaggeration/cfg_weight. "
+                      "Für diese Regler bitte model=standard wählen."
+                  )
+              print(
+                  "Hinweis: Turbo nutzt die Standard-API; "
+                  "exaggeration/cfg_weight sind dort nicht verfügbar."
+              )
+
+          input_path = Path("input.txt")
+          output_dir = Path("output")
+          output_dir.mkdir(parents=True, exist_ok=True)
+
+          raw_text = input_path.read_text(encoding="utf-8-sig")
+          # One audio file per non-empty paragraph; blank lines separate clips.
+          paragraphs = [
+              re.sub(r"\s+", " ", part).strip()
+              for part in re.split(r"\n\s*\n", raw_text)
+              if part.strip()
+          ]
+          if not paragraphs:
+              raise SystemExit("input.txt enthält keinen verwendbaren Text.")
+
+          for index, text in enumerate(paragraphs, start=1):
+              stem = f"speech_{index:03d}"
+              wav_path = output_dir / f"{stem}.wav"
+              mp3_path = output_dir / f"{stem}.mp3"
+              print(f"Generating {stem} ({len(text)} characters)...")
+
+              with torch.inference_mode():
+                  if MODEL_VARIANT == "standard":
+                      wav = model.generate(
+                          text,
+                          exaggeration=EXAGGERATION,
+                          cfg_weight=CFG_WEIGHT,
+                      )
+                  else:
+                      wav = model.generate(text)
+
+              audio = wav.squeeze().detach().cpu().numpy()
+              sf.write(str(wav_path), audio, model.sr)
+              subprocess.run(
+                  [
+                      "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+                      "-i", str(wav_path), "-codec:a", "libmp3lame",
+                      "-q:a", "2", str(mp3_path),
+                  ],
+                  check=True,
+              )
+              wav_path.unlink(missing_ok=True)
+              print(f"Saved {mp3_path}")
+
+          print(f"Done: {len(paragraphs)} MP3 file(s) in {output_dir}/")
+          PY
+
+      - name: Upload generated MP3 files
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chatterbox-kartoffelbox-audio
+          path: output/
+          if-no-files-found: warn
+          retention-days: 14
