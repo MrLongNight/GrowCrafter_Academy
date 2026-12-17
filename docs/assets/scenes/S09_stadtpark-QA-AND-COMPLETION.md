@@ -9,7 +9,7 @@ Arbeitsregel: Erst Stadtpark vollständig abschließen, danach eine andere Szene
 ## Tatsächlicher Bestand in main
 
 ### Basis-Hintergründe
-Pfad: `assets/backgrounds/scenes/S09_stadtpark/`
+Pfad: `game_assets/runtime/backgrounds/scenes/S09_stadtpark/`
 - `park_bg_01.png`
 - `park_bg_02.png`
 - `park_bg_03.png`
@@ -17,7 +17,7 @@ Pfad: `assets/backgrounds/scenes/S09_stadtpark/`
 Die drei Dateien sind vorhanden. Drei Varianten sind jedoch nicht automatisch drei aufeinander abgestimmte Animationsframes. Vor einer Verwendung als Loop müssen unveränderte Bildbereiche, Kamerastandpunkt, Perspektive, Horizont, Baum-/Wegkanten und Lichtführung verglichen werden. Bis dahin als alternative Hintergrund-Kandidaten behandeln, nicht als nahtlose Animation.
 
 ### Vorhandene szenenbezogene Overlays
-Pfad: `assets/animations/scenes/S09_stadtpark/`
+Pfad: `game_assets/runtime/animations/scenes/S09_stadtpark/`
 - Vogel: `bird_flight_01.png` bis `bird_flight_04.png`
 - Schmetterling: `butterfly_wing_01.png` bis `butterfly_wing_04.png`
 - `cloud_ambient_overlay.png`
@@ -39,7 +39,7 @@ Diese 11 Overlay-Dateien sind im Repository vorhanden. Die Importdokumentation b
 
 ## Wichtige Korrektur zum Importstatus
 
-Der zentrale Asset-Audit dokumentiert 23 Hintergründe und 15 Overlays als importiert. Das aktuelle `assets/scene-import-report.json` enthält dagegen nur einen einzelnen Eintrag (`bedroom_base_candidate_02`) aus einem anderen Szenenpfad. Dieser Bericht ist daher **kein vollständiger Nachweis** für den 38-Dateien-Import und muss bei der nächsten QA-Runde aus dem tatsächlichen Git-Tree/Manifest neu aufgebaut werden. Nicht behaupten, der aktuelle Report belege alle 38 Assets.
+Der zentrale Asset-Audit dokumentiert 23 Hintergründe und 15 Overlays als importiert. Das aktuelle `game_assets/runtime/scene-import-report.json` enthält dagegen nur einen einzelnen Eintrag (`bedroom_base_candidate_02`) aus einem anderen Szenenpfad. Dieser Bericht ist daher **kein vollständiger Nachweis** für den 38-Dateien-Import und muss bei der nächsten QA-Runde aus dem tatsächlichen Git-Tree/Manifest neu aufgebaut werden. Nicht behaupten, der aktuelle Report belege alle 38 Assets.
 
 ## Abnahmekriterien
 
@@ -70,7 +70,7 @@ Der zentrale Asset-Audit dokumentiert 23 Hintergründe und 15 Overlays als impor
 | Blätter-Ambience | `leaves_ambient_overlay.png` | 1 Datei im Git-Tree, Manifest `draft` |
 | Windbewegte Blätter | `windblown_leaves_overlay.png` | 1 Datei im Git-Tree, Manifest `draft` |
 
-Für alle 14 Einträge existieren laut Git-Tree sowohl Quelldatei unter `assets/source/scenes/` als auch verarbeitete Ausgabe unter den jeweiligen Stadtpark-Pfaden. Die Manifestfelder lauten `transferStatus: in_repo`, `status: draft` und `licenseVerified: false`. Das belegt das Vorhandensein, nicht die visuelle Qualität oder Abnahme.
+Für alle 14 Einträge existieren laut Git-Tree sowohl Quelldatei unter `game_assets/runtime/source/scenes/` als auch verarbeitete Ausgabe unter den jeweiligen Stadtpark-Pfaden. Die Manifestfelder lauten `transferStatus: in_repo`, `status: draft` und `licenseVerified: false`. Das belegt das Vorhandensein, nicht die visuelle Qualität oder Abnahme.
 
 ### Technische Vorgaben aus der Asset-Bibel
 
