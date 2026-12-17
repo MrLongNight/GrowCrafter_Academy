@@ -409,32 +409,42 @@ class CharacterSelectionScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildFooter() => const Row(
-    children: [
-      Icon(Icons.spa_outlined, color: Color(0xFF849C77), size: 15),
-      SizedBox(width: 7),
-      // l10n-ignore: fixed game slogan.
-      Text(
-        'GROW. LEARN. BUILD YOUR LEGACY.',
-        style: TextStyle(
-          color: Color(0xFF849C77),
-          fontSize: 9,
-          fontWeight: FontWeight.w800,
-          letterSpacing: 1.4,
+  Widget _buildFooter() => LayoutBuilder(
+    builder: (context, constraints) => Wrap(
+      alignment: WrapAlignment.spaceBetween,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: 12,
+      runSpacing: 6,
+      children: [
+        const Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.spa_outlined, color: Color(0xFF849C77), size: 15),
+            SizedBox(width: 7),
+            // l10n-ignore: fixed game slogan.
+            Text(
+              'GROW. LEARN. BUILD YOUR LEGACY.',
+              style: TextStyle(
+                color: Color(0xFF849C77),
+                fontSize: 9,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 1.4,
+              ),
+            ),
+          ],
         ),
-      ),
-      Spacer(),
-      // l10n-ignore: fixed game brand in the footer.
-      Text(
-        'GROWCRAFTER ACADEMY',
-        style: TextStyle(
-          color: Color(0xFF849C77),
-          fontSize: 9,
-          fontWeight: FontWeight.w800,
-          letterSpacing: 1,
+        // l10n-ignore: fixed game brand in the footer.
+        const Text(
+          'GROWCRAFTER ACADEMY',
+          style: TextStyle(
+            color: Color(0xFF849C77),
+            fontSize: 9,
+            fontWeight: FontWeight.w800,
+            letterSpacing: 1,
+          ),
         ),
-      ),
-    ],
+      ],
+    ),
   );
 }
 
