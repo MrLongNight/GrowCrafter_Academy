@@ -3,6 +3,10 @@ name: Chatterbox TTS – Kartoffelbox
 on:
   workflow_dispatch:
     inputs:
+      text:
+        description: Deutscher Text für die Sprachgenerierung
+        type: string
+        required: true
       model:
         description: Kartoffelbox-Modellvariante
         type: choice
@@ -60,9 +64,14 @@ jobs:
           python -m pip install chatterbox-tts
 
       - name: Validate input and prepare output
+        env:
+          TEXT_INPUT: ${{ github.event.inputs.text }}
         run: |
+          if [ -n "$TEXT_INPUT" ]; then
+            printf '%s\\n' "$TEXT_INPUT" > input.txt
+          fi
           if [ ! -s input.txt ]; then
-            echo "::error file=input.txt::input.txt fehlt oder ist leer. Bitte deutschen Text in input.txt im Repository ablegen."
+            echo "::error file=input.txt::Kein Text übergeben und input.txt fehlt oder ist leer."
             exit 1
           fi
           mkdir -p output
