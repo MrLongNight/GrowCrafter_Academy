@@ -102,3 +102,11 @@ poster_02__trans__s_NEW.png           # ALLEIN -> sofort sichtbar: noch nicht ve
 3. Bei `*_FAIL` bessert ChatGPT max. 1× nach.
 4. Du prüfst am Ende eines Batches nur die fertigen `*_QA`-Dateien (oder Kontaktbögen) und gibst `_OK` frei.
 5. `tool/assets/sync_ok_to_runtime.py` übernimmt ausschließlich `*_OK`-Dateien in den Flutter-Ordner `game_assets/runtime/`.
+
+
+## 6. Separater Charakter-Import
+
+Der manuelle Workflow `.github/workflows/assets-process-one-scene.yml` bietet die Auswahl `asset_source`:
+- `scene`: lädt ausschließlich die ausgewählte Szene aus dem bisherigen Szenen-Drive-Ordner und führt den bestehenden Szenenprozess aus.
+- `characters`: lädt ausschließlich den separaten Drive-Ordner `Assets_Character` (Ordner-ID `15J_XAFtwPqXlF9IzkGl0M1A8S8NdPXDl`). Die zehn kanonischen Ordner `C01_character_male` bis `C05_character_male` und `C01_character_female` bis `C05_character_female` werden zentral nach `game_assets/sprites/characters/<character-folder>/` importiert. Szenen-Download, Szenenmanifest und Bild-Keying werden in diesem Modus nicht ausgeführt.
+- Ein Charakter-Dry-Run lädt und validiert die Charakterquelle, schreibt aber keine Dateien ins Asset-Verzeichnis und committet nichts. Unterschiedliche vorhandene Dateien werden nicht überschrieben; identische Dateien bleiben unverändert.
