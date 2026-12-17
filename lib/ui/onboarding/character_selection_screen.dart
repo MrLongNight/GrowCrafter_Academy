@@ -121,7 +121,9 @@ class CharacterSelectionScreen extends StatelessWidget {
           border: Border.all(color: const Color(0xFF78916F), width: 1.4),
           borderRadius: BorderRadius.circular(9),
         ),
-        child: const Row(
+        child:
+          // l10n-ignore: fixed game brand in the HUD.
+          const Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(Icons.eco_rounded, color: Color(0xFFB5D58B), size: 19),
