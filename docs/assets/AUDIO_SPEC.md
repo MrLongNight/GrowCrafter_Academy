@@ -12,11 +12,11 @@
 
 - **Modulares, eventgetriebenes Audio:** Da Szenen über dynamische Overlays und spielergesteuerte Geräte funktionieren, gibt es **keine** lauten, durchgehenden „Stadt-/Park-Lärmteppiche“. Die Grundszene wirkt bewusst ruhig.
 - **Sprache = 100 % TTS-only:** Keine Sprach-Samples, kein Stimmengewirr, keine Voiceover-Packs importieren.
-- **Musik strikt getrennt:** Hintergrundmusik (Deep House / Dub Techno / Slow House, 95–110 BPM, 3–5 Min. Loop, prozedural via `tools/audio/generate_growcrafter_music.py`) liegt separat in `game_assets/audio/music/` und ist unabhängig von SFX/Ambience abschaltbar.
+- **Musik strikt getrennt:** Hintergrundmusik (Deep House / Dub Techno / Slow House, 95–122 BPM; full radio tracks 3–5 Min. plus separate short BGM loops, prozedural via `tools/audio/generate_growcrafter_music.py`) liegt separat in `game_assets/audio/music/` und ist unabhängig von SFX/Ambience abschaltbar.
 - **Laufzeitformat:** `.ogg` (Vorbis, 44.1 kHz; Mono für SFX/Events/Geräte, Stereo für Musik).
 - **Ablage & Suffix-Workflow (identisch zu Bildern):**
-  - Rohdatei: `<name>__<loop|oneshot>_NEW.<wav|mp3|ogg|m4a|flac>`
-  - Verarbeitet (direkt im selben Ordner): `<name>_<loop|oneshot>_<QA|FAIL|OK>.ogg`
+  - Rohdatei: `<name>__<loop|oneshot|track>_NEW.<wav|mp3|ogg|m4a|flac>`
+  - Verarbeitet (direkt im selben Ordner): `<name>_<loop|oneshot|track>_<QA|FAIL|OK>.ogg`
   - Lizenz- & Quellennachweis (CC0 bevorzugt, Creator, URL, SHA-256) in `docs/legal/licenses.md` bzw. `assets_meta.json`.
 
 ---
