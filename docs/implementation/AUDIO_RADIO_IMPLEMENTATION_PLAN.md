@@ -1,0 +1,180 @@
+# Audio- und Radio-Implementierungsplan
+
+**Stand:** 17.12.2026  
+**Status:** Planung / Prototyp-Testlauf gestartet  
+**Scope:** ausschließlich Game-Audio unter game_assets/audio/; Lern-Audios, Podcasts, Weedify und Kurs-TTS bleiben außerhalb.
+
+## 1. Zielbild
+
+GrowCrafter Academy erhält ein eigenständiges, offlinefähiges Ingame-Radio nach dem Vorbild großer Open-World-Spiele: mehrere klar profilierte Sender, kuratierte Playlists, Senderkennungen, Trackwechsel und eine eigene Lautstärke. Das Radio soll die Spielwelt atmosphärisch unterstützen, darf aber Gameplay-Sounds nicht überdecken.
+
+Die Soundeffekte werden als getrennte Audioebenen produziert und verwaltet: UI, Gameplay, Schritte, Geräte, Szenen-Ambience und optionale Easter-Egg-Sounds.
+
+**MVP-Entscheidung:** keine gesprochenen DJs, Werbespots oder NPC-Voice-Packs. Die bestehende Audio-Spezifikation schließt Sprach-Samples und Stimmengewirr aus. Senderidentität entsteht zunächst über kurze nichtsprachliche Sonic-Logos/Jingles. Falls später Moderation gewünscht ist, muss das als eigener TTS-only-Scope beschlossen werden.
+
+## 2. Bestandsaufnahme und Optimierungspunkte
+
+Grundlage ist docs/assets/AUDIO_INVENTORY.md samt AUDIO_SPEC.md und dem aktuellen Repository-Stand.
+
+- 40 SFX und 5 Musiktracks liegen als _QA vor; sie sind noch nicht hörfreigegeben.
+- Die Runtime enthält laut Inventur keine freigegebenen Audioassets.
+- Die fünf bestehenden Musiktracks heißen growcrafter_blue_hour, growcrafter_deep_dub_loop, growcrafter_glass_garden, growcrafter_night_shift und growcrafter_soft_circuit.
+- Die Metadaten weisen für diese Tracks 384 bis 672 Sekunden aus (6:24 bis 11:12). Das steht im Widerspruch zur Spezifikation, die 3–5 Minuten nennt. Vor der Senderproduktion ist zu entscheiden: bestehende lange Tracks als Ambient-/BGM-Beds behalten und für Radiosender 3–5-Minuten-Radio-Edits erstellen.
+- Die vorhandene Musik-Build-Action normalisiert auf -18 LUFS; process_audio.py verwendet für Musik-Loops derzeit -16 LUFS. Diese Zielwerte müssen vereinheitlicht und in Tests abgesichert werden.
+- verify_audio_checksums.py prüft aktuell sfx, music und equipment, aber nicht scene-audio. Die Runtime-Promotion und pubspec.yaml müssen diese Kategorie ebenfalls berücksichtigen, bevor dort Assets freigegeben werden.
+- Das zentrale Ablageprinzip verbietet Audio-Unterordner in Szenen. Im Repository liegen noch historische game_assets/scenes/*/audio/.gitkeep-Platzhalter; diese sind bei der Strukturkonsolidierung zu entfernen.
+- Die Wasser-Splash-Dauer ist in Inventur und Spezifikation unterschiedlich angegeben (1,88 s bzw. 4,8 s). Die Metadaten und reale Datei müssen als Quelle der Wahrheit geprüft werden.
+- Die Metadaten zeigen extrem kurze Takes bei einzelnen Tür-/Schritt-Sounds. Diese dürfen nicht automatisch freigegeben werden; Hörprüfung auf abgeschnittene Transienten ist erforderlich.
+
+### Laufzeit-Architektur: aktueller Engpass
+
+lib/app/audio_service.dart hat derzeit einen Musikplayer und einen SFX-Player. Musik kann als einzelner Track geloopt werden; eine Senderliste, Trackrotation, Shuffle, No-Repeat, Crossfade oder Stationswechsel fehlen. Der SFX-Player stoppt vor jedem neuen Effekt den vorherigen Sound. Dadurch können schnelle oder überlappende Ereignisse (Schritte, UI, Wasser plus Geräte) einander abschneiden.
+
+**Optimierung:** Radio-/Musiksteuerung und SFX-Mixer werden als getrennte Dienste aufgebaut. Für Crossfades werden zwei Musik-Player verwendet; für überlappende One-Shots ein kleiner Pool aus mehreren SFX-Playern mit Priorität und Cooldown.
+
+## 3. Senderkonzept für den ersten Ausbau
+
+Vier Sender sind ein sinnvoller Start. Die Profile sind bewusst verschieden, bleiben aber im GrowCrafter-Sounduniversum.
+
+| Sender-ID | Arbeitstitel | Stilprofil | Zieltempo | Funktion |
+|---|---|---|---:|---|
+| deep_house | Blue Hour FM | Deep House, Organic/Slow House, warme Basslines, dezente Percussion, melodische Pads | 100–116 BPM | Hauptsender / entspannter Spielfluss |
+| dub_techno | Dub Garden Radio | Dub Techno, tiefe Chords, Tape-Delay, viel Raum, hypnotische Grooves | 95–112 BPM | Growroom, Nacht, konzentriertes Gameplay |
+| jazz_lounge | Velvet Jazz | Modern Jazz, Nu-Jazz, Rhodes, Kontrabass, Besen-Drums, dezente Bläser | 80–110 BPM | Growshop, Zuhause, Lounge-Momente |
+| night_electronica | Night Shift | Downtempo, Ambient Electronica, Leftfield, reduzierte Beats, warme Texturen | 80–108 BPM | Abend-/Nachtstimmung und ruhige Szenen |
+
+### Umfang pro Sender
+
+- Prototyp: 1–2 Tracks pro Sender, um Klangprofil und technische Integration zu testen.
+- MVP: mindestens 5–6 freigegebene Tracks pro Sender (20–24 Tracks insgesamt).
+- Ausbau: 8–12 Tracks pro Sender, damit Wiederholungen nicht zu häufig auffallen.
+- Bestehende fünf Tracks werden erst nach Hörprüfung einem Sender zugeordnet. Die Dateinamen allein reichen nicht für eine belastbare Genrezuordnung.
+- Jeder Track erhält Metadaten: station_id, title, artist_display (kann ein fiktiver Ingame-Artist sein), bpm, mood, duration, loop_start, loop_end, loudness_lufs, source, creator, license, attribution, sha256, status.
+
+### Senderidentität ohne Voice-Packs
+
+Jeder Sender bekommt ein 1–3 Sekunden langes nichtsprachliches Sonic-Logo. Optional folgen kurze Instrumental-Stinger beim Senderwechsel. Keine gesprochenen Moderationen im MVP, damit der bestehende Ausschluss von Voice-Packs eingehalten wird.
+
+## 4. Radio-Funktionalität
+
+### Spielerfunktionen
+
+- Radio ein/aus und Senderwechsel.
+- Anzeige von Sendername, aktuellem Track und Trackfortschritt.
+- Lautstärke getrennt von SFX und Ambience.
+- Vorheriger/nächster Track; Senderwechsel mit weichem Übergang.
+- Zufallsrotation ohne direkte Wiederholung (mindestens die letzten drei Tracks ausschließen).
+- Optionaler Favoritensender, persistiert in den Spieleinstellungen.
+- Offline-Wiedergabe aus gebündelten OGG-Dateien; keine externe Streaming-Abhängigkeit.
+
+### Technische Bausteine
+
+1. RadioStation und RadioTrack als typisierte Modelle.
+2. Sender-/Track-Katalog als JSON unter der zentralen Audio-Quelle; Runtime-Kopie wird durch den Asset-Sync kontrolliert bereitgestellt.
+3. RadioService verwaltet Sender, Playlist, Shuffle, History, aktuellen Track und Crossfade.
+4. AudioMixer verwaltet getrennte Busse: Radio/Musik, Ambience, Geräte, Gameplay-SFX und UI-SFX.
+5. Ducking senkt die Musik bei wichtigen Interaktionen temporär ab (Startwert z. B. -6 dB; im Spiel feinjustieren).
+6. App-Lifecycle und Audio-Fokus behandeln Pause, Resume, Unterbrechungen und Stop zuverlässig.
+
+## 5. Vollständige Game-Sound-Produktion
+
+### P0 – zuerst, da direkt spielrelevant
+
+| Paket | Umfang | Quelle / Maßnahme |
+|---|---|---|
+| Zelt | Reißverschluss öffnen/schließen kurz und lang, 2–3 Takes, Stoffrascheln, Klett lösen/befestigen | Neu produzieren; vorhandene HookSounds-Preview nur als Referenz, nicht als Runtime-Asset |
+| Clip-Umluftventilator | Start, Low, Mid, High, Stop und Übergänge | Eigene Klangfarbe, Rotorstufen synchron zur Animation |
+| Rohr-Abluftventilator | Start, Low, Mid, High, Stop und Übergänge | Deutlich tiefer/kräftiger als Clip-Ventilator; nicht dieselbe Loop verwenden |
+| Gießen | Start, kurze Gießsegmente, Stopp, Wasser auf Erde, einzelne Tropfen | Vorhandenes langes water_pour in triggerbare Segmente aufteilen; Splash-Dauer abgleichen |
+| Grow-Controller | Taster, Drehregler-Rasten, Bestätigung/Warnung, Relais | Kurze, klare One-Shots; Warnungen nicht mit UI-Fehler verwechseln |
+| Schritte | Beton, Holz, Gras vorhandene 15 Takes prüfen; Fliese/Kies nur ergänzen, wenn Szenen sie benötigen | Takes variieren, Cooldown/No-Repeat |
+| UI / Progression | Vorhandene 6 UI-Sounds, Level-up und Hebel prüfen | Bestand hören, Lautheit und Charakter angleichen |
+
+### P1 – Welt und Interaktionen
+
+- Pflanzenpflege: Sprühflasche, Erde schütten, Topf abstellen, Düngerflasche öffnen/schließen und dosieren.
+- Ernte/Curing: mehrere Scheren-Schnitte, Glasdeckel öffnen/schließen.
+- Growshop: Türglocke, Kasse/Schublade, Tüten-/Flaschenrascheln und sehr leises Roomtone.
+- Zuhause/Growroom: leise Tag-/Nacht-Roomtones, Lichtschalter, Zeitschaltuhr, Möbelknarren und leise Lüfterbetten.
+- Stadt/Park: leise Luft-/Blätter-Beds; einzelne Autos, Vögel, Fahrradklingel und Bellen mit langen Pausen, Cooldowns und No-Repeat.
+- Comedy/Easter Eggs nur produzieren, wenn das zugehörige Event tatsächlich im Spiel existiert. Vorhandene Glas- und Soft-Fall-Takes wiederverwenden.
+
+### P2 – optional
+
+Wetter-One-Shots und weitere Oberflächen nur bei tatsächlichem Szenen-/Gameplay-Bedarf. Keine dauerhaften lauten Stadt- oder Park-Lärmteppiche.
+
+## 6. Produktions- und Freigabe-Pipeline
+
+1. **Briefing:** Asset-ID, Trigger, gewünschte Dauer, Mono/Stereo, Loop/One-Shot, Lautheit und Lizenzanforderung festlegen.
+2. **Erzeugung/Beschaffung:** ACE-Step 1.5 für Musikprototypen und Originaltracks; lizenzierte CC0-Quellen oder eigene Aufnahmen für SFX. KI-generierte SFX können als Entwurf dienen, werden aber erst nach Prüfung der Nutzungsrechte übernommen.
+3. **Source of Truth:** Original immer als *_NEW direkt im passenden Ordner unter game_assets/audio/{music,sfx,equipment,scene-audio}/ ablegen. Testausgaben aus externen Tools nicht ungeprüft importieren.
+4. **Metadaten:** Prompt, Modell/Version, Seed, Anbieter, Erstellungsdatum, Quelle, Lizenz-/Nutzungsnachweis und SHA-256 erfassen.
+5. **Technische QA:** process_audio.py erzeugt _QA.ogg; ffprobe prüft Codec, 44,1 kHz, Kanäle und Dauer. One-Shots werden getrimmt, Peaks begrenzt; Loops werden auf Pegel und Naht geprüft.
+6. **Kreative QA:** Kopfhörer und Smartphone-Lautsprecher; auf Artefakte, unangenehme Frequenzen, abgeschnittene Transienten, Loop-Klicks und Wiederholungswirkung prüfen.
+7. **Manuelle Freigabe:** Nur nach ausdrücklicher Hörfreigabe wird _QA zu _OK.
+8. **Runtime-Promotion:** sync_ok_to_runtime.py --strict, Manifest-Prüfung und Flutter-Tests. Kein _QA und kein _NEW im App-Bundle.
+
+### Geplante Pipeline-Verbesserungen
+
+- ACE-Step-Workflow um Sender-/Kategorie-Metadaten und einen Radio-Track-Preset erweitern; Produktionsdauer standardmäßig 180–300 Sekunden statt 30 Sekunden. Seed bleibt reproduzierbar.
+- MP3-Ausgabe in den bestehenden _NEW-Importpfad überführen; danach ausschließlich die bestehende process_audio.py-QA verwenden.
+- Einen separaten SFX-Import-/Generierungsweg ergänzen, der One-Shots, Geräte-Loops und Ambience korrekt trennt.
+- verify_audio_checksums.py, zugehörige Tests, Runtime-Sync und pubspec.yaml um scene-audio ergänzen.
+- Musik-Loudness-Ziel zwischen Originalmusik-Workflow und process_audio.py vereinheitlichen.
+- Loop-Prüfung verbessern: Sample-Sprung am Übergang, kurze Hörprobe der Naht und optional Crossfade-/Loop-Point-Metadaten. Eine reine Sample-Differenz ist nur ein technischer Indikator, keine vollständige Hörfreigabe.
+
+## 7. Test- und Abnahmekriterien
+
+### Automatisierte Tests
+
+- Senderkatalog lädt nur freigegebene Runtime-Tracks.
+- Senderwechsel, nächster/vorheriger Track und No-Repeat funktionieren deterministisch testbar.
+- Crossfade stoppt den vorherigen Track sauber und erzeugt keine Lautstärkespitze.
+- Musik, Ambience, Geräte, Gameplay-SFX und UI-SFX haben unabhängige Lautstärken.
+- Mehrere SFX können überlappen; Priorität und Cooldown verhindern Sound-Spam.
+- Pause/Resume, App-Unterbrechungen, fehlende Assets und Mute-Zustände brechen das Gameplay nicht.
+- Asset-Validator prüft SHA-256, Lizenznachweise, Metadaten, Kanalzahl, Sample-Rate, Dauer und Status.
+
+### Manuelle Abnahme
+
+- Alle vier Sender sind über mindestens 10 Minuten hörbar und wirken unterscheidbar.
+- Keine direkte Trackwiederholung innerhalb eines Senders.
+- Senderwechsel ohne harten Pegelsprung.
+- Gameplay-SFX bleiben bei laufendem Radio klar hörbar.
+- Radio lässt sich unabhängig von SFX und Ambience stummschalten.
+- Smartphone-Lautsprecher und Kopfhörer geprüft; Hintergrundwechsel/Unterbrechungen getestet.
+
+## 8. Umsetzung in Phasen
+
+| Phase | Inhalt | Ergebnis / Gate |
+|---|---|---|
+| 0 – Audit & Standards | QA-Bestand anhören; Metadaten-/Dauerabweichungen klären; Loudness-Ziele festlegen; Szenen-Audio-Platzhalter bereinigen | Verlässliche Ausgangsbasis, keine ungeklärten Lizenz-/Formatfragen |
+| 1 – Audio-Core | AudioMixer, SFX-Voice-Pool, getrennte Busse, Lifecycle und Ducking | Überlappende Effekte und stabile Lautstärkeregelung |
+| 2 – Radio-MVP | Modelle, Senderkatalog, RadioService, Shuffle/No-Repeat, Crossfade, UI | Vier Sender technisch auswählbar |
+| 3 – Content | Bestehende fünf Tracks kuratieren; je Sender 5–6 Tracks produzieren/freigeben; Sonic-Logos erstellen | 20–24 freigegebene Radio-Tracks |
+| 4 – P0-Sounds | Zelt, beide Lüfterfamilien, Gießen, Controller und fehlende UI-/Schritt-Sounds | Kerninteraktionen vollständig vertont |
+| 5 – Szenen/P1 | Growshop, Zuhause, Growroom, Straße/Park und optionale Easter Eggs | Szenen-Audio ohne dauerhafte Lärmteppiche |
+| 6 – Release-QA | Geräteprüfung, Manifest, Asset-Bundle-Größe, Lizenzprüfung und Regressionstests | Freigabefähiger Audio-MVP |
+
+**Grobe Aufwandsplanung:** Phasen 0–2 zuerst als zusammenhängender Technik-MVP; Content-Produktion und P0-Sounds parallelisieren. Die genaue Dauer wird nach dem ersten Hörreview und der vorhandenen Testabdeckung festgelegt.
+
+## 9. Prototyp-Testlauf vom 17.12.2026
+
+Ein separater Testlauf wurde außerhalb des Game-Asset-Verzeichnisses angelegt. Er soll Klangprofile und Prompt-Richtung prüfen, nicht Runtime-Dateien erzeugen.
+
+- 30 s Deep House, 110 BPM, warme Bassline und zurückhaltende Percussion.
+- 30 s Dub Techno, 105 BPM, Dub-Chords, Tape-Delay und räumliche Textur.
+- 30 s Jazz Lounge, 92 BPM, Rhodes, Kontrabass und Besen-Drums.
+- 3 s Zelt-Reißverschluss mit Stoffrascheln.
+- 4 s Clip-Ventilator-Start mit ansteigendem Motor-/Luftgeräusch.
+
+Alle fünf Generationen wurden vom Dienst erfolgreich gestartet; beim Start wurden keine Fehlschläge gemeldet. Die Ergebnisse sind zunächst Prototypen und müssen nach Fertigstellung angehört werden. Geschätzter Lauf: 1.420 Credits. Sie wurden nicht in game_assets/ importiert und sind nicht als _QA oder _OK freigegeben.
+
+## 10. Entscheidungsregeln
+
+- Keine automatische _OK-Freigabe.
+- Keine ungeprüften externen Preview-Dateien im Runtime-Bundle.
+- Keine Musik-/SFX-Generierung ohne Asset-ID und nachvollziehbare Herkunft.
+- Keine Radio-Moderation oder Sprachpakete ohne separate Scope-Entscheidung.
+- Keine zusätzlichen Audio-Wurzeln und keine szenenlokalen Audio-Unterordner.
+- Bestehende QA-Dateien zuerst kuratieren, bevor unnötig neue Varianten produziert werden.
