@@ -12,7 +12,7 @@ import 'package:growcrafter_academy/core/sim/plant_state.dart';
 
 Map<String, Object?> _capabilitiesJson() =>
     jsonDecode(
-          File('assets/data/smart_monitor_capabilities.json').readAsStringSync(),
+          File('game_assets/runtime/data/smart_monitor_capabilities.json').readAsStringSync(),
         )
         as Map<String, Object?>;
 
