@@ -150,6 +150,16 @@ class CharacterImportTests(unittest.TestCase):
         draw.ellipse((20, 88, 80, 98), fill=(75, 75, 75, 110))
         self.assertIn("Außenschatten", qa_fail(image, check_key_halo=False))
 
+    def test_ignores_thin_detached_facial_accent_at_bottom(self):
+        from PIL import Image, ImageDraw
+        from process_game_assets import qa_fail
+
+        image = Image.new("RGBA", (100, 100), (0, 0, 0, 0))
+        draw = ImageDraw.Draw(image)
+        draw.ellipse((25, 30, 75, 70), fill=(35, 35, 35, 255))
+        draw.line((38, 91, 62, 91), fill=(70, 70, 70, 110), width=2)
+        self.assertIsNone(qa_fail(image, check_key_halo=False))
+
     def test_rejects_unknown_character_id(self):
         with tempfile.TemporaryDirectory() as temp:
             source = self.make_source(Path(temp) / "download")
