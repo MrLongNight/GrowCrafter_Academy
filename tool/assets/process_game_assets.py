@@ -633,9 +633,10 @@ def qa_fail(image,check_cell_edges=False,check_key_halo=True,require_transparenc
         max_c=b_rgb.max(axis=2)
         min_c=b_rgb.min(axis=2)
         semi_dark=(b_alpha>16)&(b_alpha<225)&(max_c<125)&((max_c-min_c)<28)
-        # Exclude the immediate 2px antialiased border of solid dark outlines so crisp
-        # dark footwear/bases never masquerade as a baked outer drop shadow.
-        opaque_near=ndimage.binary_dilation(alpha>=235,structure=_STRUCT_8,iterations=2)[bottom_start:,:]
+        # JPEG 4:2:0 transport plus the two-pass soft matte can leave a several-pixel
+        # semitransparent fringe around legitimate dark outlines. Exclude that local
+        # antialias/keying fringe; a detached or broad shadow beyond it still fails QA.
+        opaque_near=ndimage.binary_dilation(alpha>=235,structure=_STRUCT_8,iterations=6)[bottom_start:,:]
         outer_shadows=semi_dark&~opaque_near
         if float(outer_shadows.mean())>.015:
             return "Verdacht auf eingebackenen grauen/schwarzen Außenschatten am unteren Rand"
