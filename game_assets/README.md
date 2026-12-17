@@ -30,7 +30,6 @@ game_assets/
 │   │   ├── l2_dynamic/        # Layer 2: Wechsel-Overlays (Regale, Props), NPCs & Animationen
 │   │   ├── l3_occlusion/      # Layer 3: Vordergrund-Blenden vor Layer 2 (Thekenfront, Rahmen)
 │   │   ├── l4_fx_light/       # Layer 4: Licht-Glows, Tageszeit-Tints, Wetter-Overlays
-│   │   └── audio/             # Szenenspezifische leise Beds & Event-One-Shots
 ├── sprites/                   # Szenenübergreifende Kerngruppen (flach pro Kategorie)
 │   ├── pflanzen/              # Wachstum (00–11), Stecklinge (00–02), Zustände
 │   ├── gefaesse/              # Leere & gefüllte Töpfe
@@ -40,11 +39,16 @@ game_assets/
 │   └── ui/                    # Spielspezifische UI-, Kurs-, Shop-Kategorie-Icons
 └── audio/                     # Globales Audio (Details in docs/assets/AUDIO_SPEC.md)
     ├── sfx/                   # UI, Schritte, Türen, Gießen, Gärtnern, Comedy-One-Shots
-    ├── equipment/             # Zustands-Loops (Clip-Fan, Abluft, Controller, Timer)
+    ├── equipment/             # Geräte-Loops und Geräte-One-Shots
+    ├── scene-audio/           # Szenen-Ambience, Dateinamen mit Szenen-ID
     └── music/                 # Prozedurale Deep-House/Dub-Techno-Tracks (separat von SFX)
 ```
 
 > Leere Unterordner müssen nur angelegt werden, wenn eine Szene den jeweiligen Layer nutzt.
+
+### Audio-Ablage (verbindlich)
+
+Game-Audio wird ausschließlich zentral unter game_assets/audio/ gepflegt: sfx/ für One-Shots, equipment/ für Geräteklänge, scene-audio/ für leise szenenspezifische Ambience und music/ für Hintergrundmusik. Szenenordner erhalten keine eigenen audio/-Unterordner. Die Szenenzuordnung erfolgt über Dateinamen und assets_meta.json (z. B. s03_wohnzimmer_roomtone_day_loop). Podcasts, Weedify und Lern-Audios sind separate Lerninhalte und gehören ausdrücklich nicht in diese Game-Audio-Struktur. Der Runtime-Spiegel liegt ausschließlich unter game_assets/runtime/audio/ und enthält nur freigegebene OGG-Dateien ohne Statussuffix.
 
 ---
 
