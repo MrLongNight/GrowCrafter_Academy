@@ -81,7 +81,7 @@ class _C01CharacterSpriteState extends State<C01CharacterSprite>
       key: const Key('c01-character-full-body'),
       fit: BoxFit.contain,
       alignment: Alignment.bottomCenter,
-      filterQuality: FilterQuality.high,
+      filterQuality: FilterQuality.values.last,
       errorBuilder: (context, error, stackTrace) => const SizedBox.shrink(),
     );
 
