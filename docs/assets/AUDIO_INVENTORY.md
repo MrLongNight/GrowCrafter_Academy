@@ -75,11 +75,11 @@ Die fünf vorhandenen Musikdateien sind QA-Kandidaten und werden nicht als freig
 | AUD-P1-01 | Sprühflasche, Erde schütten, Topf abstellen | Pflanzenpflege |
 | AUD-P1-02 | Flaschen-/Düngerdeckel öffnen/schließen, Flüssigkeit dosieren | Düngen |
 | AUD-P1-03 | Mehrere Scheren-Schnitte, Glasdeckel öffnen/schließen | Ernte, Curing und Lagerung |
-| AUD-P1-04 | Growshop-Türglocke, Kassenklingel/-schublade, Flaschen-/Tütenrascheln | S01_growshop |
-| AUD-P1-05 | Leises Roomtone Tag/Nacht, Möbelknarren, Lichtschalter/Zeitschaltuhr | S03_wohnzimmer, S04_schlafzimmer |
-| AUD-P1-06 | Leises Growroom-/Zelt-Roomtone, Lüfterbett, optional einzelne Tropfen | S05_schlafzimmer_growzelt |
-| AUD-P1-07 | Leise Luft-/Blätter-Beds | Straßen- und Park-Szenen |
-| AUD-P1-08 | Einzelne Autos, Vogelruf/Flügelschlag, Fahrradklingel, einzelnes Bellen | Ambient-One-Shots mit großzügigen Pausen, Cooldown und No-Repeat |
+| AUD-P1-04 | Growshop-/Seedshop-Türglocke, Kassenklingel/-schublade, Flaschen-/Tütenrascheln, leises Shop-Roomtone | S01_growshop, S02_seedshop |
+| AUD-P1-05 | Leises Roomtone Tag/Nacht, Möbelknarren, Lichtschalter/Zeitschaltuhr | S03_wohnzimmer, S04_schlafzimmer_growzelt |
+| AUD-P1-06 | Leises Growroom-/Zelt-Roomtone, Lüfterbett, optional einzelne Tropfen | S04_schlafzimmer_growzelt |
+| AUD-P1-07 | Leise Luft-/Blätter-Beds | S05_stadtstrasse_01, S06_stadtstrasse_02, S07_balkon, S08_stadtpark, S09_job_lager |
+| AUD-P1-08 | Einzelne Autos, Vogelruf/Flügelschlag, Fahrradklingel, einzelnes Bellen | S05_stadtstrasse_01, S06_stadtstrasse_02, S08_stadtpark; Ambient-One-Shots mit großzügigen Pausen, Cooldown und No-Repeat |
 | AUD-P1-09 | Fehlende Comedy-Akzente: Ball-Abprall, Metallton Mülltonne, Schaukelquietschen, Skateboard-Rollen, Hund/Klebe-SFX | Nur bei tatsächlich implementierten Easter Eggs; vorhandene Glas-/Soft-Fall-Takes wiederverwenden |
 
 ### P2 – Optional / nur bei Feature-Bedarf
