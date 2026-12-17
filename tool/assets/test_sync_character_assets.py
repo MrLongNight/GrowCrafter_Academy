@@ -1,4 +1,5 @@
 """Tests for the isolated character Drive importer."""
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -59,7 +60,7 @@ class CharacterImportTests(unittest.TestCase):
     def test_rejects_missing_canonical_character_folder(self):
         with tempfile.TemporaryDirectory() as temp:
             source = self.make_source(Path(temp) / "download")
-            (source / CHARACTER_FOLDERS[-1]).rmdir()
+            shutil.rmtree(source / CHARACTER_FOLDERS[-1])
             with self.assertRaisesRegex(ValueError, "Missing required character folder"):
                 validate_character_root(source)
 
