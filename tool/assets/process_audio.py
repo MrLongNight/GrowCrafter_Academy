@@ -6,7 +6,7 @@ from pathlib import Path
 
 EXTS={".wav",".mp3",".ogg",".m4a",".flac"}
 PATTERN=re.compile(r"^(?P<name>[a-z0-9][a-z0-9_]*)__"
-    r"(?P<kind>loop|oneshot)_NEW\.(?P<ext>wav|mp3|ogg|m4a|flac)$",re.I)
+    r"(?P<kind>loop|oneshot|track)_NEW\.(?P<ext>wav|mp3|ogg|m4a|flac)$",re.I)
 
 def parse_audio_source_name(path):
     m=PATTERN.fullmatch(Path(path).name)
@@ -110,7 +110,7 @@ def _has_processed(folder,name,kind):
 def process_file(source):
     info=parse_audio_source_name(source)
     channels=_channels_for(source)
-    target=(-16 if "music" in {p.lower() for p in source.parts} else -24) if info["kind"]=="loop" else None
+    target=(-16 if "music" in {p.lower() for p in source.parts} else -24) if info["kind"] in {"loop", "track"} else None
     output=source.with_name(f"{info['name']}_{info['kind']}_QA.ogg")
     duration=None
     try:
@@ -146,7 +146,7 @@ AUDIO_PROCESSOR_VERSION = "1.1.0"
 
 def _audio_params_hash(info, source):
     channels = _channels_for(Path(source))
-    target = (-16 if "music" in {p.lower() for p in Path(source).parts} else -24) if info["kind"] == "loop" else None
+    target = (-16 if "music" in {p.lower() for p in Path(source).parts} else -24) if info["kind"] in {"loop", "track"} else None
     peak_target = -3.0 if info["kind"] == "oneshot" else -1.3
     payload = {
         "kind": info["kind"],
