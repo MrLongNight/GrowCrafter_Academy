@@ -150,8 +150,7 @@ class CharacterSelectionScreen extends StatelessWidget {
             letterSpacing: 1.2,
           ),
         ),
-      if (!wide)
-        const Icon(Icons.more_horiz, color: Color(0xFFB7C4B5)),
+      if (!wide) const Icon(Icons.more_horiz, color: Color(0xFFB7C4B5)),
     ],
   );
 
@@ -309,10 +308,7 @@ class CharacterSelectionScreen extends StatelessWidget {
               children: [
                 const Row(
                   children: [
-                    Icon(
-                      Icons.person_pin_circle,
-                      color: Color(0xFFB9D18D),
-                    ),
+                    Icon(Icons.person_pin_circle, color: Color(0xFFB9D18D)),
                     SizedBox(width: 8),
                     // l10n-ignore: fixed game HUD label.
                     Text(
@@ -377,10 +373,7 @@ class CharacterSelectionScreen extends StatelessWidget {
                 shadowColor: const Color(0x99000000),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(9),
-                  side: const BorderSide(
-                    color: Color(0xFFE0E8B4),
-                    width: 1.5,
-                  ),
+                  side: const BorderSide(color: Color(0xFFE0E8B4), width: 1.5),
                 ),
               ),
               child: Row(
@@ -497,9 +490,7 @@ class _CharacterBackdrop extends StatelessWidget {
                   const Color(0xFF0B120F).withValues(alpha: 0.75),
                 ],
               ),
-              border: const Border(
-                top: BorderSide(color: Color(0x335E7858)),
-              ),
+              border: const Border(top: BorderSide(color: Color(0x335E7858))),
             ),
           ),
         ),
