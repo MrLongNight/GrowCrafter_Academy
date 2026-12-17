@@ -15,9 +15,10 @@ from verify_audio_checksums import main, verify_audio_tree
 
 class VerifyAudioChecksumsTest(unittest.TestCase):
     def test_repo_audio_tree_passes(self) -> None:
-        errors = verify_audio_tree(Path("game_assets/audio"))
+        audio_root = Path(__file__).resolve().parents[2] / "game_assets" / "audio"
+        errors = verify_audio_tree(audio_root)
         self.assertEqual(errors, [])
-        self.assertEqual(main(["--root", "game_assets/audio"]), 0)
+        self.assertEqual(main(["--root", str(audio_root)]), 0)
 
     def test_corrupted_file_fails(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
