@@ -23,7 +23,7 @@ Die Szenen-IDs folgen verbindlich `docs/assets/SCENE_REGISTRY.md`: `S01`–`S10`
 | `S04_schlafzimmer_growzelt` | Schlafzimmer und Growzelt-Innenraum inkl. Szenenobjekte | WebP | `ASSETS · Process One Scene` | FREIGEGEBEN | FREIGEGEBEN | FREIGEGEBEN (89 Runtime-WebPs) |
 | `S10_entsorgung` | Entsorgungsraum/-bereich und Interaktionsobjekte | WebP | `ASSETS · Process One Scene` | OFFEN | OFFEN | OFFEN |
 | Pflanzenkörper | Zusammenhängender Lebenszyklus für die im MVP benötigten Phasen und Zustände; Gefäße bleiben separate Layer | WebP mit Alpha | `ASSETS · Process One Scene` | OFFEN | OFFEN | OFFEN |
-| Charakter | MVP-Spielercharakter inkl. benötigter Basis-/Animationsdarstellung | WebP mit Alpha | `ASSETS · Process One Scene` | OFFEN | OFFEN | OFFEN |
+| `C01_character-male` | MVP-Spielercharakter: 81 transparente WebP-Frames aus 7 Sheets | WebP mit Alpha | `ASSETS · Process One Scene` + `ASSETS · Approve Character for Game` | FREIGEGEBEN | FREIGEGEBEN (81 Frames, QA erfolgreich) | FREIGEGEBEN (Runtime-Manifest: 81× `approved`) |
 | P0-SFX | Interaktions-SFX für UI, Gießen, Zelt-Reißverschluss und Lüfterstufen gemäß Audio-Scope | OGG Vorbis | `ASSETS · Process One Scene` / Audio-Import gemäß Pipeline | OFFEN | OFFEN | OFFEN |
 
 **Freigabe-/Integrationsstand (2026-12-17):** S01–S04 sind vom Nutzer für die Asset-Ablage in `game_assets/` freigegeben: insgesamt 805 `_OK.webp`-Dateien (S01 298, S02 124, S03 294, S04 89). Die Freigabe wurde in den jeweiligen Layer-Metadaten dokumentiert. S03/S04 wurden von `_QA.webp` nach `_OK.webp` umbenannt. Diese Freigabe bedeutet ausdrücklich keine Übernahme nach `assets/`; Runtime-Sync ist ein separater Implementierungsschritt. Die QA-Anchor-Hinweise bleiben nachvollziehbar. `licenseVerified` bleibt bis zur separaten Lizenzprüfung `false`.
@@ -40,3 +40,6 @@ Insbesondere gelten weiterhin:
 - Kein altes Asset wird durch diesen Dokumentations-Sync automatisch als rechtlich, technisch oder visuell freigegeben eingestuft.
 - Die alte NebulaCafe-/Game-Asset-Studio-Rechteprüfung ist kein Ersatz für Quellen-/Lizenznachweise der neuen Assets.
 
+
+
+**Charakterfreigabe (2026-12-17):** `C01_character-male` ist nach erfolgreichem QA-Lauf #86 und expliziter Nutzerfreigabe durch Approval-Run #1 in den Game-Runtime-Bestand übernommen. Alle 81 Frames sind im `game_assets/runtime/manifest.json` mit `status: approved` und `approval: approved` registriert. Die Runtime-Dateien liegen unter `game_assets/runtime/sprites/characters/C01_character-male/`; die Quelldateien und `_OK.webp`-Freigabekopien verbleiben in `game_assets/sprites/characters/C01_character-male/`. `licenseVerified` bleibt bis zur separaten Lizenzprüfung `false`.
