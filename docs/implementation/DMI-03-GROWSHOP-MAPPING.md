@@ -5,7 +5,7 @@
 
 ## 1. Verifizierter Quellumfang
 
-Quelle: `assets/data/growshop_catalog.json`, Schema `1.0.0`, Shop-ID `S01_growshop`.
+Quelle: `game_assets/runtime/data/growshop_catalog.json`, Schema `1.0.0`, Shop-ID `S01_growshop`.
 
 - 28 Marken; alle 28 werden von mindestens einem Produkt referenziert.
 - 148 Produkte in 13 Quellkategorien.
