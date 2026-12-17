@@ -36,6 +36,11 @@ class GameAssetPipelineTests(unittest.TestCase):
         self.assertEqual((grid["mode"], grid["cols"], grid["rows"]), ("grid", 4, 2))
         self.assertEqual((loop["mode"], loop["cols"], loop["rows"]), ("loop", 6, 1))
 
+    def test_parse_character_source_name_with_canonical_id(self):
+        parsed = parse_source_name("C01_character-male_head_hands__grid4x2__raw_NEW.jpg")
+        self.assertEqual(parsed["name"], "c01_character-male_head_hands")
+        self.assertEqual((parsed["mode"], parsed["cols"], parsed["rows"]), ("grid", 4, 2))
+
     def test_rejects_noncanonical_source_name(self):
         with self.assertRaises(ValueError):
             parse_source_name("bad image name.png")
