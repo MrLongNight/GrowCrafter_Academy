@@ -92,3 +92,5 @@ jobs:
             game_assets/audio/music/QA_REPORT.md
           if-no-files-found: error
           retention-days: 30
+
+# Trigger commit: launch the initial four-station QA batch.
