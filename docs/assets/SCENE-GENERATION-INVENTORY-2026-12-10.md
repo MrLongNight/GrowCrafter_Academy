@@ -76,8 +76,8 @@ Diese vier Sheets sind Konzeptquellen und zählen als vier generierte Dateien, n
 ## D. Import- und QA-Status
 
 - Quelle: Game Asset Studio; die verlinkten PNGs sind externe Konzeptdateien.
-- Repository-Import: abgeschlossen. 23 Hintergründe liegen unter `assets/backgrounds/scenes/`, 15 Overlays/Animationsframes unter `assets/animations/scenes/`; die 38 unveränderten Quellen liegen unter `assets/source/scenes/`.
-- `assets/manifest.json`: alle 38 Ausgaben registriert, Status `draft`, `licenseVerified: false`.
+- Repository-Import: abgeschlossen. 23 Hintergründe liegen unter `game_assets/runtime/backgrounds/scenes/`, 15 Overlays/Animationsframes unter `game_assets/runtime/animations/scenes/`; die 38 unveränderten Quellen liegen unter `game_assets/runtime/source/scenes/`.
+- `game_assets/runtime/manifest.json`: alle 38 Ausgaben registriert, Status `draft`, `licenseVerified: false`.
 - Hintergründe: opak, auf 1344×768 verarbeitet (Seitenverhältnis 1,75; nicht 16:9).
 - Overlays: auf 1024×1024 verarbeitet; randverbundene Magenta-Flächen entfernt, eingeschlossene Pixel erhalten.
 - Technische Decode-Prüfung und QA-Kontaktbögen wurden erstellt und als Action-Artefakt hochgeladen.
