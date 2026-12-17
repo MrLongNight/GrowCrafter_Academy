@@ -1,6 +1,6 @@
 # Gemini-MVP-Asset-Tracking
 
-Stand: 2026-12-16 · Aktiver Tracker für den Gemini-basierten MVP-Asset-Workflow.
+Stand: 2026-12-17 · Aktiver Tracker für den Gemini-basierten MVP-Asset-Workflow.
 
 ## Verbindlicher Workflow
 
@@ -15,16 +15,16 @@ Stand: 2026-12-16 · Aktiver Tracker für den Gemini-basierten MVP-Asset-Workflo
 
 | Asset-Gruppe | Zielumfang | Zielformat | Pipeline / Verarbeitung | Generierung | Import / QA | Sichtprüfung / Freigabe |
 |---|---|---|---|---|---|---|
-| `S01_growshop` | Growshop-Innenraum inkl. benötigter Interaktions-/Hotspot-Flächen | WebP | `ASSETS · Process One Scene` | OFFEN | OFFEN | OFFEN |
-| `S02_seedshop` | Seedshop-Innenraum inkl. benötigter Interaktions-/Hotspot-Flächen | WebP | `ASSETS · Process One Scene` | OFFEN | OFFEN | OFFEN |
-| `S03_wohnzimmer` | Wohnzimmer-Hintergrund und benötigte Szenenobjekte | WebP | `ASSETS · Process One Scene` | OFFEN | OFFEN | OFFEN |
+| `S01_growshop` | Growshop-Innenraum inkl. benötigter Interaktions-/Hotspot-Flächen | WebP | `ASSETS · Process One Scene` | FREIGEGEBEN | FREIGEGEBEN | FREIGEGEBEN (298 Runtime-WebPs) |
+| `S02_seedshop` | Seedshop-Innenraum inkl. benötigter Interaktions-/Hotspot-Flächen | WebP | `ASSETS · Process One Scene` | FREIGEGEBEN | FREIGEGEBEN | FREIGEGEBEN (124 Runtime-WebPs) |
+| `S03_wohnzimmer` | Wohnzimmer-Hintergrund und benötigte Szenenobjekte | WebP | `ASSETS · Process One Scene` | FREIGEGEBEN | FREIGEGEBEN | FREIGEGEBEN (294 Runtime-WebPs) |
 | `S05_schlafzimmer_growzelt` | Growzelt-Innenraum und Szenenobjekte | WebP | `ASSETS · Process One Scene` | OFFEN | OFFEN | OFFEN |
 | `S11_entsorgung` | Entsorgungsraum/-bereich und Interaktionsobjekte | WebP | `ASSETS · Process One Scene` | OFFEN | OFFEN | OFFEN |
 | Pflanzenkörper | Zusammenhängender Lebenszyklus für die im MVP benötigten Phasen und Zustände; Gefäße bleiben separate Layer | WebP mit Alpha | `ASSETS · Process One Scene` | OFFEN | OFFEN | OFFEN |
 | Charakter | MVP-Spielercharakter inkl. benötigter Basis-/Animationsdarstellung | WebP mit Alpha | `ASSETS · Process One Scene` | OFFEN | OFFEN | OFFEN |
 | P0-SFX | Interaktions-SFX für UI, Gießen, Zelt-Reißverschluss und Lüfterstufen gemäß Audio-Scope | OGG Vorbis | `ASSETS · Process One Scene` / Audio-Import gemäß Pipeline | OFFEN | OFFEN | OFFEN |
 
-**Hinweis zum Status:** Die Zeilen sind Tracking-Slots, keine Behauptung, dass Dateien bereits generiert oder importiert wurden. Der zugehörige Implementierungs-/Importfortschritt ist in W3.1–W3.3 des [MVP-Implementierungsplans](../implementation/MVP-Implementierungsplan.md) nachzuhalten.
+**Freigabe-/Integrationsstand (2026-12-17):** S01–S04 sind vom Nutzer freigegeben und in `assets/scenes/` integriert: 805 Runtime-WebPs (S01 298, S02 124, S03 294, S04 89). S03/S04 wurden in `game_assets/scenes/` von `_QA.webp` nach `_OK.webp` umbenannt; `assets/manifest.json` und die Layer-Metadaten wurden synchronisiert. Die QA-Anchor-Hinweise bleiben in `assets_meta.json` nachvollziehbar; `anchorApplied` wurde unverändert übernommen. `licenseVerified` bleibt bewusst `false` und ist separat rechtlich zu prüfen. Übrige Zeilen sind offene Tracking-Slots.
 
 ## Archiv: bisheriges NebulaCafe-/PNG-Inventar
 
