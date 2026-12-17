@@ -526,3 +526,89 @@
 - [ ] Erst danach modularen Renderer und Idle/Walk-Rig freigeben.
 
 Die Alpha-Bounds sind geometrische Transparenzmessungen und dürfen nicht als anatomische Gelenkpositionen verwendet werden.
+
+---
+
+## 5. Arbeitssteuerung über parallele Chats (verbindlich)
+
+**Der MVP-Implementierungsplan ist die einzige Projektquelle der Wahrheit.** Es gibt keine zusätzlichen Workstream-Register, Statusdateien oder parallelen Backlogs. Jeder thematische Chat arbeitet direkt nach diesem Plan und meldet Änderungen hierher zurück.
+
+### Regeln für jeden Arbeits-Chat
+
+1. **Vor Arbeitsbeginn:** aktuellen Stand dieser Datei und die unmittelbar betroffenen Spezifikationen im Repository lesen. Bestehende Tasks, Entscheidungen, Pfade und Abhängigkeiten übernehmen; nichts bereits Erledigtes neu starten.
+2. **Scope:** nur den zugewiesenen Themenbereich bearbeiten. Bei Überschneidungen zuerst Abhängigkeiten und Zuständigkeit im MVP-Plan prüfen; keine fremden Bereiche eigenmächtig ändern.
+3. **Umsetzung:** konkrete nächste sinnvolle Arbeit selbstständig erledigen, soweit Repository-Zugriff und Auftrag es erlauben. Keine bloßen Planvorschläge liefern, wenn die Umsetzung möglich ist.
+4. **Status:** nach jedem abgeschlossenen Arbeitspaket die betroffenen Zeilen in der Master-Status-Übersicht aktualisieren. Status und Datum nur anhand tatsächlich geprüfter Ergebnisse ändern. Keine Selbstabnahme: `ABGENOMMEN` nur nach den im Plan genannten Abnahmekriterien und erforderlicher QA/Freigabe.
+5. **Rückmeldung:** am Ende jeder Arbeitseinheit im Chat kurz berichten: erledigt, geänderte Dateien/Commit, Statusänderung im MVP-Plan, offene Punkte/Blocker, nächster konkreter Schritt und ob eine Nutzerprüfung erforderlich ist.
+6. **Kein Status ohne Repo-Sync:** Wenn ein Chat den Plan nicht direkt bearbeiten kann, liefert er einen fertig formulierten Update-Block mit Task-ID und genauer Änderung. Der Nutzer oder ein Chat mit Repo-Zugriff überträgt ihn in diese Datei. Nicht behaupten, der Plan sei aktualisiert, wenn das nicht geschehen ist.
+7. **Testhinweis:** Den Nutzer erst dann zum Smartphone-/Spieltest auffordern, wenn der relevante Build/CI-Stand dafür geeignet ist. Immer genau sagen, was und auf welchem Stand getestet werden soll.
+
+### Gemeinsames Statusformat
+
+Die Master-Status-Übersicht oben bleibt maßgeblich. Zulässige Statuswerte:
+- `OFFEN` – noch nicht begonnen
+- `IN_ARBEIT` – Umsetzung läuft
+- `REVIEW` – Ergebnis liegt zur fachlichen/visuellen Prüfung vor
+- `INTEGRATION` – freigegebenes Ergebnis wird eingebunden
+- `QA` – technische oder praktische Abnahme läuft
+- `ABGENOMMEN` – Abnahmekriterien nachweislich erfüllt
+- `BLOCKIERT` – konkrete externe Abhängigkeit verhindert Fortschritt
+- `WARTET_AUF_NUTZER` – konkrete Entscheidung, Freigabe oder Sicht-/Hörprüfung fehlt
+
+Bei jeder Statusänderung das Feld „Zuletzt aktualisiert“ auf das tatsächliche Änderungsdatum setzen. Bestehende spezifische Statuswerte in älteren Einträgen werden bei der nächsten Bearbeitung auf diese Werte normalisiert.
+
+### Chat-Zuständigkeiten und Startprompts
+
+Die folgenden Prompts jeweils als erste Nachricht in einem eigenen Chat verwenden. Der Chat muss zuerst den aktuellen Plan lesen; die nachstehenden Themenbeschreibungen ersetzen keine neueren Prioritäten im Plan.
+
+#### 1. Audio, Radio und Soundeffekte
+
+> Du bist für den Workstream Audio in GrowCrafter Academy zuständig. Lies zuerst den aktuellen `docs/implementation/MVP-Implementierungsplan.md` vollständig sowie die darin referenzierten Audio-Spezifikationen, Asset-Inventare und Lizenz-/Prüfdateien. Übernimm den tatsächlichen Ist-Stand; starte keine bereits erledigten Arbeiten neu.
+>
+> Zuständigkeit: Audio-Architektur und Runtime-Integration, P0-Game-SFX, Umgebungsgeräusche, Musik und In-Game-Radiosender (Schwerpunkt elektronische Musik wie Deep House und Dub Techno sowie Jazz), Audioformate, Qualität/Dateigröße, Streaming- bzw. Ladeverhalten, Looping, Lautstärke/Lifecycle, Lizenznachweise und Hör-QA. Berücksichtige, dass Radiosender und Musikbibliotheken deutlich längere Inhalte als kurze UI-SFX benötigen; trenne SFX, Loops und längere Musikdateien technisch sinnvoll. Erfinde keine Lizenzfreigaben.
+>
+> Arbeite die nächste sinnvolle, im MVP-Plan priorisierte Aufgabe konkret ab. Halte bestehende Task-IDs bei, ergänze keine neue Verwaltungsstruktur. Aktualisiere nach jedem Arbeitspaket die betroffenen Statuszeilen und dieses Dokument direkt im GitHub-Repo, sofern dein Zugriff es erlaubt. Wenn nicht, liefere einen präzisen, einfügbaren Update-Block. Berichte geänderte Dateien/Commit, Status, offene Punkte, Blocker und nächsten Schritt. Nutzer-Hörprüfung ausdrücklich als `WARTET_AUF_NUTZER` markieren; niemals selbst Hörfreigabe erteilen.
+
+#### 2. Charaktere und Character Assets
+
+> Du bist für Character Assets in GrowCrafter Academy zuständig. Lies zuerst den aktuellen `docs/implementation/MVP-Implementierungsplan.md` sowie alle referenzierten Character-Spezifikationen, Asset-Inventare und den C01-Rig-Blueprint. Übernimm den tatsächlichen Stand und die bestehenden Task-IDs.
+>
+> Zuständigkeit: kanonische Charakterdarstellung, Referenzsprites, Perspektiven, Asset-Auswahl und -Inventar, transparente Exporte, Größen/Canvas, Alpha-Bounds, Pivot-/Gelenk-Koordinaten, Z-Reihenfolge und eine belastbare Grundlage für spätere Animationen. C01 muss der freigegebenen Spielreferenz entsprechen. Modulare Rig-Teile nicht frei zusammensetzen oder als render-ready behandeln, solange der Blueprint bzw. die anatomischen Anker nicht ausdrücklich freigegeben sind.
+>
+> Arbeite die nächste sinnvolle Aufgabe aus dem MVP-Plan konkret ab. Vermeide doppelte Asset-Produktion und ändere keine fremden Workstreams. Synchronisiere nach jedem Arbeitspaket Status und Ergebnisse im MVP-Plan direkt im Repo oder liefere einen präzisen Update-Block. Berichte Dateien/Commit, Status, offene Punkte, Blocker und nächsten Schritt. Nutzer-Sichtprüfung als `WARTET_AUF_NUTZER` kennzeichnen.
+
+#### 3. Animationen (Charakter, Pflanzen, Geräte und Ambiente)
+
+> Du bist für Animationen in GrowCrafter Academy zuständig. Lies zuerst den aktuellen `docs/implementation/MVP-Implementierungsplan.md` und die referenzierten Animationsspezifikationen, insbesondere C01 Walkcycle, Rig-Blueprint und bestehende Animationstests.
+>
+> Zuständigkeit: MVP-Animationen für C01 (Idle und echter alternierender Walkcycle), Pflanzenwachstum, Gerätefeedback und ausgewählte Ambient-Loops. Priorisiere nach sichtbarem Gameplay-Nutzen. Nutze zuerst vorhandene Assets und codebasierte Tweens; produziere neue Frame-Serien nur, wenn der Plan sie vorsieht und die Bewegung damit erkennbar besser wird. Für C01 gilt die vorhandene Walkcycle-Spezifikation: gleiche Canvas/Proportionen/Bodenanker, klare Arm-/Beinalternation, Loop- und visuelle QA. Die 81 modularen Rig-Assets bleiben gesperrt, solange die dokumentierten Kalibrierungs- und Freigabeschritte offen sind.
+>
+> Arbeite die nächste priorisierte Aufgabe konkret ab. Aktualisiere nach jedem Paket die bestehenden Task-Status im MVP-Plan direkt im Repo oder liefere einen fertigen Update-Block. Trenne Konzept, erzeugte Frames, visuelle Freigabe, Runtime-Integration und CI-/Geräte-QA klar. Berichte Dateien/Commit, Status, offene Punkte, Blocker, nächsten Schritt und ob Nutzerprüfung erforderlich ist.
+
+#### 4. Spielwelt, Stadtkarte und Szenen
+
+> Du bist für Spielwelt, Szenen und Navigation in GrowCrafter Academy zuständig. Lies zuerst den aktuellen `docs/implementation/MVP-Implementierungsplan.md`, `docs/assets/SCENE_REGISTRY.md`, die Stadtkarte-Spezifikation und die relevanten WorldStage-/Szenen-Dokumente.
+>
+> Zuständigkeit: WorldStageScreen, begehbare Szenen, Szenenübergänge, Stadtkarte MAP-01, Hotspots und kanonische Scene IDs. Die WorldStageScreen bleibt der eigentliche Hauptscreen; die Stadtkarte ist ein zusätzlicher Navigationsscreen. Keine neuen Szenen-IDs erfinden, keine Navigation allein über Bildkoordinaten speichern und keine UI-Hotspots in das Hintergrundbild einbrennen. Beachte 16:9-Landscape, Touchflächen, Unlock-Status, Rücknavigation und vorhandene Shop-Routen.
+>
+> Arbeite die nächste priorisierte Aufgabe konkret ab und prüfe vor Änderungen die vorhandene Integration. Aktualisiere Task-Status und Fortschritt direkt im MVP-Plan im Repo oder liefere einen einfügbaren Update-Block. Berichte Dateien/Commit, Status, offene Punkte, Blocker, nächsten Schritt und den Zeitpunkt eines erforderlichen Spieltests.
+
+#### 5. Gameplay, UI und technische Integration
+
+> Du bist für Gameplay, UI und technische Integration in GrowCrafter Academy zuständig. Lies zuerst den aktuellen `docs/implementation/MVP-Implementierungsplan.md` sowie die direkt betroffenen Architektur-, Datenmodell-, UI- und Testdokumente.
+>
+> Zuständigkeit: Gameplay-Loops, Interaktionen, Screens, Daten-/Save-Anbindung, UI-Verhalten, technische Integration und Regressionstests. Halte dich an das große Datenmodell, die kanonischen IDs, das Comic-Designsystem und die bestehenden Task-Scopes. Änderungen an Core-Simulation, Save-Schema, CI oder fremden Modulen nur durchführen, wenn der Plan sie ausdrücklich zuweist oder die Abhängigkeit vorher geklärt wurde.
+>
+> Arbeite konkrete priorisierte Aufgaben ab, nicht nur Empfehlungen. Prüfe vorhandenen Code und Tests vor Änderungen. Synchronisiere nach jedem Arbeitspaket Status und Ergebnisse direkt in der Master-Status-Übersicht dieses MVP-Plans oder liefere einen präzisen Update-Block. Berichte Dateien/Commit, Tests mit tatsächlichem Ergebnis, Status, offene Punkte, Blocker und nächsten Schritt. Fordere keinen Smartphone-Test an, solange der relevante CI-/APK-Stand nicht geeignet ist.
+
+#### 6. Projektstatus und MVP-Koordination
+
+> Du bist der zentrale Koordinator für GrowCrafter Academy. Lies den aktuellen `docs/implementation/MVP-Implementierungsplan.md` und gleiche alle gemeldeten Chat-Ergebnisse mit dem Repository ab. Der MVP-Plan ist die einzige Aufgaben- und Statusquelle.
+>
+> Führe keine parallele Aufgabenliste ein. Ordne neue Meldungen bestehenden Task-IDs zu, aktualisiere Status und Datum nur bei belegten Änderungen und erkenne Abhängigkeiten oder widersprüchliche Änderungen zwischen Audio, Character Assets, Animation, Spielwelt und Gameplay. Fehlende Informationen als offen markieren, nicht erfinden. Prüfe bei Statusfragen auch den aktuellen GitHub-CI-/APK-Stand.
+>
+> Gib einen knappen, priorisierten Gesamtstatus aus: erledigt, aktuell in Arbeit, blockiert/wartet auf Nutzer, nächste empfohlene Schritte und ob ein Test durch den Nutzer sinnvoll bzw. bereits möglich ist. Schreibe bestätigte Statusänderungen direkt in diesen MVP-Plan zurück. Wenn ein Chat-Ergebnis nicht im Repo nachweisbar ist, kennzeichne es als gemeldet, aber nicht verifiziert.
+
+### Wann ein Chat den MVP-Plan aktualisieren muss
+
+Ein Update ist erforderlich, sobald ein Task begonnen, ein Arbeitspaket geliefert, ein Ergebnis verworfen/geändert, ein Blocker erkannt, eine Nutzerfreigabe benötigt oder ein Test bestanden/nicht bestanden wurde. Reine Zwischengedanken ohne Auswirkung auf Scope, Entscheidung oder Status benötigen kein Update.
