@@ -8,9 +8,8 @@ import 'package:material_ui/material_ui.dart';
 
 /// First-run identity screen for the one playable MVP character.
 ///
-/// Text parameters are temporary integration points for GPT-G5 localization.
-/// TODO_ARB: Replace the fallback copy with dedicated character-selection
-/// keys once both ARB files are updated.
+/// Optional text overrides support embedding the character flow in other shells;
+/// the standalone screen uses the generated DE/EN localization catalog.
 class CharacterSelectionScreen extends StatelessWidget {
   const CharacterSelectionScreen({
     required this.initialAppearance,
@@ -71,7 +70,7 @@ class CharacterSelectionScreen extends StatelessWidget {
                       )
                     else
                       Text(
-                        l10n.app_shell_title,
+                        l10n.character_selection_title,
                         style: textTheme.headlineSmall,
                         textAlign: TextAlign.center,
                       ),
@@ -143,7 +142,7 @@ class CharacterSelectionScreen extends StatelessWidget {
                           Expanded(
                             child: Text(
                               futureCharacterLabel ??
-                                  l10n.academy_nav_unavailable,
+                                  l10n.character_selection_future_label,
                               textAlign: TextAlign.start,
                             ),
                           ),
@@ -162,7 +161,7 @@ class CharacterSelectionScreen extends StatelessWidget {
                         children: [
                           const Icon(Icons.arrow_forward_rounded),
                           const SizedBox(width: 8),
-                          Text(continueLabel ?? l10n.legal_notice_continue),
+                          Text(continueLabel ?? l10n.character_selection_continue),
                         ],
                       ),
                     ),
