@@ -20,6 +20,7 @@ Die Dokumentation ist nach Themen gegliedert. Diese Datei ist der Einstiegspunkt
 ## Umsetzung
 - [MVP-Implementierungsplan](implementation/MVP-Implementierungsplan.md)
 - [Feature-Implementierungsplan nach dem MVP](implementation/Features-Implementierungsplan.md)
+- [Audio- und Radio-Implementierungsplan](implementation/AUDIO_RADIO_IMPLEMENTATION_PLAN.md)
 - [Nacharbeiten und Korrekturen](implementation/Nacharbeiten&Korrekturen.md)
 - [M3 – Simulations-Implementierungsstatus und Abnahme](M3-simulation-status.md)
 - [M2.5–M3: Historische Umsetzungs-Prompts](implementation/to-do-rework.md)
