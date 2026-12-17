@@ -39,6 +39,23 @@ class CharacterImportTests(unittest.TestCase):
                 )
             self.assertEqual(sentinel.read_text(encoding="utf-8"), "unchanged")
 
+    def test_imports_only_selected_character(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            source = self.make_source(base / "download")
+            assets = base / "game_assets"
+            selected = CHARACTER_FOLDERS[0]
+            result = import_character_tree(source, assets, character_id=selected)
+            self.assertEqual(result["copied"], 1)
+            self.assertTrue((assets / "sprites" / "characters" / selected / "body.png").is_file())
+            self.assertFalse((assets / "sprites" / "characters" / CHARACTER_FOLDERS[1]).exists())
+
+    def test_rejects_unknown_character_id(self):
+        with tempfile.TemporaryDirectory() as temp:
+            source = self.make_source(Path(temp) / "download")
+            with self.assertRaisesRegex(ValueError, "Unknown character ID"):
+                import_character_tree(source, Path(temp) / "game_assets", character_id="C99_character-male")
+
     def test_rejects_missing_canonical_character_folder(self):
         with tempfile.TemporaryDirectory() as temp:
             source = self.make_source(Path(temp) / "download")
