@@ -1039,5 +1039,305 @@
         "type": "int"
       }
     }
+  },
+  "character_selection_title": "Dein Charakter",
+  "@character_selection_title": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "character_selection_description": "Wähle deinen Spielercharakter für den Start. Im MVP steht eine Figur zur Verfügung.",
+  "@character_selection_description": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "character_selection_name": "Alex",
+  "@character_selection_name": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "character_selection_character_description": "Ich begleite dich durch dein Zuhause und deine Academy.",
+  "@character_selection_character_description": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "character_selection_future_label": "Weitere Charaktere folgen in einem späteren Update.",
+  "@character_selection_future_label": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "character_selection_continue": "Weiter",
+  "@character_selection_continue": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "world_scene_growshop": "Growshop",
+  "@world_scene_growshop": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "world_scene_seedshop": "Seedshop",
+  "@world_scene_seedshop": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "world_scene_living_room": "Wohnzimmer",
+  "@world_scene_living_room": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "world_scene_bedroom": "Schlafzimmer & Growzelt",
+  "@world_scene_bedroom": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "world_scene_job_warehouse": "Warenlager",
+  "@world_scene_job_warehouse": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "world_scene_disposal_station": "Entsorgungsstation",
+  "@world_scene_disposal_station": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "world_hud_map": "Karte",
+  "@world_hud_map": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "world_hud_backpack": "Rucksack",
+  "@world_hud_backpack": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "world_hud_phone": "GrowLink",
+  "@world_hud_phone": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "world_hud_settings": "Einstellungen",
+  "@world_hud_settings": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "world_hud_tablet": "Academy-Tablet",
+  "@world_hud_tablet": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "world_hud_notebook": "Tagebuch",
+  "@world_hud_notebook": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "world_hud_bedroom_door": "Zum Schlafzimmer",
+  "@world_hud_bedroom_door": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "world_hud_apartment_door": "Wohnung verlassen",
+  "@world_hud_apartment_door": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "world_hud_start_shift": "Schicht starten",
+  "@world_hud_start_shift": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "world_hud_dispose_surplus": "Überschuss entsorgen",
+  "@world_hud_dispose_surplus": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "world_hud_navigation_title": "Wohin möchtest du gehen?",
+  "@world_hud_navigation_title": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "world_hud_back": "Zurück",
+  "@world_hud_back": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "world_hud_character": "Spielercharakter",
+  "@world_hud_character": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "world_hud_asset_fallback": "Szenenillustration wird als Ersatzdarstellung angezeigt.",
+  "@world_hud_asset_fallback": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "world_hud_coins": "Coins: {count}",
+  "@world_hud_coins": {
+    "description": "Localized label or message used by the Game-First comic interface.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "125"
+      }
+    }
+  },
+  "world_hud_time": "Spielzeit: {time}",
+  "@world_hud_time": {
+    "description": "Localized label or message used by the Game-First comic interface.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "08:30"
+      }
+    }
+  },
+  "tent_open_action": "Zum Growzelt gehen",
+  "@tent_open_action": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "tent_opening_action": "Du gehst zum Growzelt …",
+  "@tent_opening_action": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "tent_close_action": "Zelt schließen",
+  "@tent_close_action": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "tent_zone_ceiling": "Abluft & Aktivkohlefilter",
+  "@tent_zone_ceiling": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "tent_zone_lamp": "Lampe",
+  "@tent_zone_lamp": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "tent_zone_pole_wall": "Sensoren, Controller & Lüfter",
+  "@tent_zone_pole_wall": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "tent_zone_plants": "Pflanzen ({count}/3)",
+  "@tent_zone_plants": {
+    "description": "Localized label or message used by the Game-First comic interface.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "tent_zone_utility": "Werkzeuge & Zubehör",
+  "@tent_zone_utility": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "tent_finger_check": "Die Fingerprobe hilft dir, die Feuchtigkeit des Substrats einzuschätzen.",
+  "@tent_finger_check": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "tent_zip_opening": "Der Reißverschluss des Zelts wird geöffnet.",
+  "@tent_zip_opening": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "growlink_no_sensor_title": "Kein Funksensor oder Smart-Controller gekoppelt",
+  "@growlink_no_sensor_title": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "growlink_no_sensor_body": "Prüfe das Zelt direkt vor Ort. Ohne passende Hardware sind keine Messwerte aus der Ferne verfügbar.",
+  "@growlink_no_sensor_body": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "growlink_readings_title": "Verbundene Messwerte",
+  "@growlink_readings_title": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "growlink_no_readings": "Noch keine Messwerte empfangen.",
+  "@growlink_no_readings": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "growlink_alarm_channels": "Alarmkanäle",
+  "@growlink_alarm_channels": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "growlink_quiet_hours": "Ruhezeit (UTC)",
+  "@growlink_quiet_hours": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "growlink_manual_reminder": "Manuelle Erinnerung",
+  "@growlink_manual_reminder": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "growlink_reminder_off": "Aus",
+  "@growlink_reminder_off": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "growlink_reminder_every_six_hours": "Alle 6 Stunden",
+  "@growlink_reminder_every_six_hours": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "growlink_reminder_every_twelve_hours": "Alle 12 Stunden",
+  "@growlink_reminder_every_twelve_hours": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "growlink_reminder_daily": "Täglich",
+  "@growlink_reminder_daily": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "growlink_from": "Von",
+  "@growlink_from": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "growlink_until": "Bis",
+  "@growlink_until": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "growlink_minimum": "Minimum",
+  "@growlink_minimum": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "growlink_maximum": "Maximum",
+  "@growlink_maximum": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "growlink_cooldown": "Wartezeit",
+  "@growlink_cooldown": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "growlink_minutes": "{count} Minuten",
+  "@growlink_minutes": {
+    "description": "Localized label or message used by the Game-First comic interface.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "30"
+      }
+    }
+  },
+  "growlink_channel_temp_high": "Temperatur zu hoch",
+  "@growlink_channel_temp_high": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "growlink_channel_temp_low": "Temperatur zu niedrig",
+  "@growlink_channel_temp_low": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "growlink_channel_humidity_high": "Luftfeuchte zu hoch",
+  "@growlink_channel_humidity_high": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "growlink_channel_humidity_low": "Luftfeuchte zu niedrig",
+  "@growlink_channel_humidity_low": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "growlink_channel_vpd": "VPD außerhalb des Bereichs",
+  "@growlink_channel_vpd": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "growlink_channel_light_cycle": "Lichtzyklus",
+  "@growlink_channel_light_cycle": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "growlink_channel_fan": "Lüfterstatus",
+  "@growlink_channel_fan": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "growlink_channel_substrate_moisture": "Substratfeuchte",
+  "@growlink_channel_substrate_moisture": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "growlink_channel_ph": "pH-Wert",
+  "@growlink_channel_ph": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "growlink_channel_ec": "EC-Wert",
+  "@growlink_channel_ec": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "growlink_channel_leaf_temp": "Blatttemperatur",
+  "@growlink_channel_leaf_temp": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "growlink_channel_co2": "CO₂-Wert",
+  "@growlink_channel_co2": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "growlink_channel_power": "Stromversorgung",
+  "@growlink_channel_power": {
+    "description": "Localized label or message used by the Game-First comic interface."
+  },
+  "ebook_portrait_hint": "Für die schriftliche Leseansicht wird das Gerät ins Hochformat gedreht. Beim Verlassen kehrt das Spiel ins Querformat zurück.",
+  "@ebook_portrait_hint": {
+    "description": "Localized label or message used by the Game-First comic interface."
   }
 }
