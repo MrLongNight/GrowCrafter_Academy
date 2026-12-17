@@ -11,7 +11,7 @@ void main() {
 
   setUp(() {
     catalog = StrainCatalog.fromJsonString(
-      File('assets/data/strains.json').readAsStringSync(),
+      File('game_assets/runtime/data/strains.json').readAsStringSync(),
     );
   });
 
