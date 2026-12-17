@@ -122,8 +122,16 @@ final class SilentAudioBackend implements AudioBackend {
 final class AudioplayersBackend implements AudioBackend {
   /// Creates separate music and low-latency SFX players.
   AudioplayersBackend({AudioPlayer? musicPlayer, AudioPlayer? sfxPlayer})
-    : _musicPlayer = musicPlayer ?? AudioPlayer(playerId: 'growcrafter_music', audioCache: AudioCache(prefix: 'game_assets/runtime/')),
-      _sfxPlayer = sfxPlayer ?? AudioPlayer(playerId: 'growcrafter_sfx', audioCache: AudioCache(prefix: 'game_assets/runtime/'));
+    : _musicPlayer = musicPlayer ??
+          AudioPlayer(
+            playerId: 'growcrafter_music',
+            audioCache: AudioCache(prefix: 'game_assets/runtime/'),
+          ),
+      _sfxPlayer = sfxPlayer ??
+          AudioPlayer(
+            playerId: 'growcrafter_sfx',
+            audioCache: AudioCache(prefix: 'game_assets/runtime/'),
+          );
 
   final AudioPlayer _musicPlayer;
   final AudioPlayer _sfxPlayer;
