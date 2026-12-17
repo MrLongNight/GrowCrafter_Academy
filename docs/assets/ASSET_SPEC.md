@@ -3,7 +3,7 @@
 **Stand:** 13.12.2026 · **Ersetzt & konsolidiert:** `ASSETS.md`, `ASSET_NAMING.md`, `ASSET-STRUCTURE-AUDIT.md`, `SCENE-GENERATION-INVENTORY-2026-12-10.md` und `STADTPARK-QA-AND-COMPLETION.md`.
 **Audio-Detailreferenz:** `docs/assets/AUDIO_SPEC.md` (konsolidiert aus `AUDIO-ASSET-MATRIX.md` & `AUDIO-IMPORT-BACKLOG.md`).
 
-> **Scope-Prinzip:** Wir trennen bei der Generierung **nicht** künstlich nach „nur MVP“ vs. „später“, sondern produzieren den gesamten Asset-Bestand sauber durch (Limit: 100 Generierungs-Calls/Tag). Die **Reihenfolge der Tages-Batches** stellt sicher, dass die wichtigsten Kern-Szenen und -Sprites zuerst fertig sind.
+> **Scope-Prinzip:** Der Asset-Katalog darf vollständig vorbereitet werden; Generierung, QA und Runtime-Integration werden jedoch strikt nach MVP-Priorität gesteuert. Das Tageslimit von 100 Generierungs-Calls ist eine Obergrenze, kein Produktionsziel. v1.1+-Assets dürfen den MVP-Laufzyklus und dessen QA nicht blockieren.
 
 ---
 
@@ -71,7 +71,7 @@ Alle Zielgrößen sind fest an die Referenz-Szene **1920×1080 (≈ 3,0 m Raumh�
    - Maximal **4–6 Frames** bei 4–8 FPS mit zufälligen Pausen im Code.
    - `process_game_assets.py` normiert alle Frames eines `loopCxR` automatisch auf **identische Canvas-Größe mit `bottom_center`-Anker** → 0 px Hüpfen im Spiel.
 3. **Schlanke Charakter-Architektur:**
-   - **Spieler-Charakter (m/w):** Je 1 modularer Satz (Sheet A Körperteile `4×3`, Sheet B Hände `4×2`, Sheet C Kopf/Augen/Mimik `4×3`, Sheet D isolierte Münder *ohne Nase/Kinn* im dichten `4×3`- oder `4×4`-Grid passend zur Gesichtsgröße) + 3 Dialog-Portraits.
+   - **Spieler-Charakter (MVP):** Genau 1 fester Charakter C01 mit vollständigem freigestelltem Front-Sprite. Idle bevorzugt als Code-Tween; für den sichtbaren Laufzyklus 4–6 konsistente Frames aus derselben Referenz. Die vorhandenen modularen Rig-Sheets bleiben als spätere Erweiterung erhalten, bis Gelenke, Pivot und Perspektive vollständig kalibriert und visuell abgenommen sind. Keine m/w-Varianten oder Charaktereditor im MVP.
    - **Neben-NPCs (Growshop-Verkäufer, Nachbar, Job-Kollege):** Kein 40-Teile-Skelett-Rig! Pro Neben-NPC nur 1 stehende Basis-Pose + 2–3 einfache Zustands-/Mimik-Varianten (neutral, winkend/erklärend, sprechend 2-Frame-Loop).
 4. **Dynamik & Easter Eggs mit minimalem Aufwand:**
    - Jede besuchbare Szene erhält 4–8 einfache statische Wechsel-Overlays (`on_enter_random` pro Besuch + optional `flipX`), z. B. wechselnde Regalinhalte, Lieferkartons, Poster/Tafel-Motive und den wandernden Gartenzwerg.
