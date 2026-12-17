@@ -225,7 +225,7 @@ class CharacterSelectionScreen extends StatelessWidget {
             child: SizedBox(
               height: spriteHeight,
               width: spriteHeight * 0.68,
-              child: const C01CharacterSprite(),
+              child: const C01CharacterSprite(idleAnimation: true),
             ),
           ),
           Positioned(
