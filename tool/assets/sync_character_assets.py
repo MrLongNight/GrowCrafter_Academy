@@ -32,40 +32,54 @@ def validate_character_root(source_root: str | Path, character_id: str | None = 
         raise ValueError(f"Character source directory does not exist: {source_root}")
     if character_id is not None and character_id not in CHARACTER_FOLDERS:
         raise ValueError(f"Unknown character ID: {character_id}")
-    files = [path for path in source.rglob("*") if path.is_file()]
-    if not files:
-        raise ValueError(f"Character source directory is empty: {source}")
     if any(path.is_symlink() for path in source.rglob("*")):
         raise ValueError("Symlinks are not allowed in character source folders.")
-    return {character_id or source.name: len(files)}
+    if character_id is None:
+        counts: dict[str, int] = {}
+        for folder in CHARACTER_FOLDERS:
+            directory = source / folder
+            if not directory.is_dir():
+                raise ValueError(f"Missing required character folder: {folder}")
+            files = [path for path in directory.rglob("*") if path.is_file()]
+            if not files:
+                raise ValueError(f"Character folder is empty: {folder}")
+            counts[folder] = len(files)
+        return counts
+    directory = source / character_id if (source / character_id).is_dir() else source
+    files = [path for path in directory.rglob("*") if path.is_file()]
+    if not files:
+        raise ValueError(f"Character source directory is empty: {directory}")
+    return {character_id: len(files)}
 
 
 def import_character_tree(source_root: str | Path, game_assets_root: str | Path,
                           *, dry_run: bool = False, character_id: str | None = None) -> dict[str, Any]:
     """Legacy safe-copy helper retained for non-manifest character trees."""
     source = Path(source_root).resolve()
-    validate_character_root(source, character_id)
-    if character_id is None:
-        raise ValueError("A character_id is required for a selected character import.")
-    target_root = Path(game_assets_root).resolve() / "sprites" / "characters" / character_id
+    counts = validate_character_root(source, character_id)
+    selected_folders = (character_id,) if character_id else CHARACTER_FOLDERS
+    central = Path(game_assets_root).resolve() / "sprites" / "characters"
     copied = unchanged = 0
-    for src in sorted(source.rglob("*")):
-        if not src.is_file():
-            continue
-        dst = target_root / src.relative_to(source)
-        if dst.exists():
-            if not dst.is_file() or src.read_bytes() != dst.read_bytes():
-                raise ValueError(f"Refusing to overwrite different character asset: {dst}")
-            unchanged += 1
-            continue
-        copied += 1
-        if not dry_run:
-            dst.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(src, dst)
+    for folder in selected_folders:
+        src_dir = source / folder if (source / folder).is_dir() else source
+        target_root = central / folder
+        for src in sorted(src_dir.rglob("*")):
+            if not src.is_file():
+                continue
+            dst = target_root / src.relative_to(src_dir)
+            if dst.exists():
+                if not dst.is_file() or src.read_bytes() != dst.read_bytes():
+                    raise ValueError(f"Refusing to overwrite different character asset: {dst}")
+                unchanged += 1
+                continue
+            copied += 1
+            if not dry_run:
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(src, dst)
     return {
         "source": str(source),
-        "destination": str(target_root),
-        "characters": {character_id: len([p for p in source.rglob("*") if p.is_file()])},
+        "destination": str(central),
+        "characters": counts,
         "copied": copied,
         "unchanged": unchanged,
         "dry_run": dry_run,
