@@ -25,14 +25,14 @@ Die Dokumentation ist nach Themen gegliedert. Diese Datei ist der Einstiegspunkt
 - [M2.5–M3: Historische Umsetzungs-Prompts](implementation/to-do-rework.md)
 
 ## Assets
-- [Szenen-Generierungsinventar (10.12.2026)](assets/SCENE-GENERATION-INVENTORY-2026-12-10.md)
-- [Asset-Struktur-Audit](assets/ASSET-STRUCTURE-AUDIT.md)
-- [Asset-Workflow und Übersicht](assets/ASSETS.md)
-- [Asset-Namenskonventionen](assets/ASSET_NAMING.md)
-- [Asset-Status und Verifikation](assets/ASSET_STATUS.md)
+- [Szenen-Generierungsinventar (10.12.2026)](game_assets/runtime/SCENE-GENERATION-INVENTORY-2026-12-10.md)
+- [Asset-Struktur-Audit](game_assets/runtime/ASSET-STRUCTURE-AUDIT.md)
+- [Asset-Workflow und Übersicht](game_assets/runtime/ASSETS.md)
+- [Asset-Namenskonventionen](game_assets/runtime/ASSET_NAMING.md)
+- [Asset-Status und Verifikation](game_assets/runtime/ASSET_STATUS.md)
 
 ## Audio
-- [Audio-Spezifikation](assets/AUDIO_SPEC.md)
+- [Audio-Spezifikation](game_assets/runtime/AUDIO_SPEC.md)
 - [TTS-Alternativen](audio/tts-alternatives.md)
 
 ## Qualität und Betrieb
