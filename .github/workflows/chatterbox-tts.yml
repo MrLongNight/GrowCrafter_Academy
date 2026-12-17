@@ -1,9 +1,6 @@
 name: Chatterbox TTS – Kartoffelbox
 
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
     inputs:
       text:
