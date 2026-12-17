@@ -43,3 +43,6 @@ Insbesondere gelten weiterhin:
 
 
 **Charakterfreigabe (2026-12-17):** `C01_character-male` ist nach erfolgreichem QA-Lauf #86 und expliziter Nutzerfreigabe durch Approval-Run #1 in den Game-Runtime-Bestand übernommen. Alle 81 Frames sind im `game_assets/runtime/manifest.json` mit `status: approved` und `approval: approved` registriert. Die Runtime-Dateien liegen unter `game_assets/runtime/sprites/characters/C01_character-male/`; die Quelldateien und `_OK.webp`-Freigabekopien verbleiben in `game_assets/sprites/characters/C01_character-male/`. `licenseVerified` bleibt bis zur separaten Lizenzprüfung `false`.
+
+
+**C01-Spielintegration (branch `feature/c01-character-game-integration`):** Die Flutter-Onboarding-Karte und der Tap-to-Walk-Renderer verwenden die freigegebenen C01-Runtime-WebP-Frames. `pubspec.yaml` bindet den dedizierten Character-Ordner ein. Der Save-Key bleibt kompatibel als `player.appearance.characterId = mvp_grower`; die App akzeptiert diesen Wert jetzt als gültige MVP-Auswahl. Build-/Widget-Test-Ergebnis wird durch CI nach Commit geprüft.
