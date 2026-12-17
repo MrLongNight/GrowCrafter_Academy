@@ -8,6 +8,8 @@ from process_audio import (
     _audio_needs_processing,
     _audio_params_hash,
     _select_audio_sources,
+    parse_audio_source_name,
+    process_file,
     process_root,
 )
 
@@ -150,6 +152,34 @@ class AudioIncrementalTests(unittest.TestCase):
             root.mkdir()
             with self.assertRaisesRegex(ValueError, "explicit audio selector"):
                 process_root(root, force=True)
+
+    def test_radio_track_is_parsed_as_full_track_not_loop(self):
+        info = parse_audio_source_name("station_jazz__track_NEW.mp3")
+        self.assertEqual(info, {"name": "station_jazz", "kind": "track", "ext": "mp3"})
+
+    def test_full_music_track_skips_loop_boundary_check(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp) / "game_assets" / "audio" / "music"
+            folder.mkdir(parents=True)
+            source = folder / "station_jazz__track_NEW.mp3"
+            source.write_bytes(b"source")
+            output = folder / "station_jazz_track_QA.ogg"
+
+            def fake_encode(_source, target, _kind, _channels, _loudness):
+                target.write_bytes(b"encoded ogg")
+
+            with patch("process_audio._probe", return_value=({"channels": 2}, 240.0)), \
+                 patch("process_audio._run_ffmpeg", side_effect=fake_encode), \
+                 patch("process_audio._apply_peak_headroom", return_value=(-2.0, -18.0, 0.0)), \
+                 patch("process_audio._loop_boundary_check") as boundary:
+                result, record, error = process_file(source)
+
+            self.assertEqual(result, output)
+            self.assertIsNone(error)
+            self.assertEqual(record["status"], "QA")
+            self.assertIsNone(record["loop_boundary_checked"])
+            boundary.assert_not_called()
 
 
 if __name__ == "__main__":
