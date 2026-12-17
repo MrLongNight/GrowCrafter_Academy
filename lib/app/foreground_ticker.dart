@@ -17,6 +17,7 @@ final class ForegroundTicker {
     required this.session,
     required this.clock,
     this.onEvent,
+    this.onStateUpdated,
     this.engine = const SimulationEngine(),
     this.currentJob,
     this.utcOffset = Duration.zero,
@@ -31,6 +32,9 @@ final class ForegroundTicker {
 
   /// Receives boost and simulation events.
   final void Function(GameEvent event)? onEvent;
+
+  /// Receives each committed foreground state snapshot after simulation.
+  final void Function(GameState state)? onStateUpdated;
 
   /// Pure simulation engine used for each elapsed time segment.
   final SimulationEngine engine;
@@ -114,6 +118,7 @@ final class ForegroundTicker {
     }
     final updated = nextState.copyWith(lastSeenUtc: now, time: timeSettings);
     session.currentState = updated;
+    onStateUpdated?.call(updated);
     session.pendingEvents = events;
     events.forEach(onEvent ?? _ignoreEvent);
     session.scheduleSave();
