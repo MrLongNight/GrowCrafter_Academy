@@ -59,9 +59,9 @@ Bereits im Repo vorhanden (alle CC0-Kandidaten, noch ohne finale Hör-/Mix-Freig
 | Gruppe | Ablage unter `game_assets/` | Benötigte Einzeldateien / Varianten | Trigger |
 | --- | --- | --- | --- |
 | **Pflanzenpflege & Ernte** | `audio/sfx/` | Sprühflasche, Erde schütten/Topf abstellen, Flaschendeckel/Dünger, Schere-Schnipp (mehrere), Glas-Deckel | Pflege- & Ernte-Aktionen |
-| **`S01_growshop` – Growshop (Innenraum)** | `scenes/S01_growshop/audio/` | Laden-Türglocke, Kassen-Klingel/Schublade, ruhiges Laden-Roomtone, Flaschen-/Tütenrascheln | Shop-Eintritt & Kauf |
-| **`S03_wohnzimmer`, `S04_schlafzimmer` und `S05_schlafzimmer_growzelt`** | `audio/scene-audio/` (Dateipräfixe `s03_wohnzimmer_`, `s04_schlafzimmer_`, `s05_schlafzimmer_growzelt_`) | Sehr leises Roomtone (Tag/Nacht), Möbelknarren, Lichtschalter/Zeitschaltuhr, leise Regentropfen und Zelt-Reißverschluss-/Pflege-SFX | Wohnen, Indoor-Anbau & Pflanzenpflege |
-| **`S06_stadtstrasse_01`, `S07_stadtstrasse_02` und `S09_stadtpark`** | `audio/scene-audio/` (Dateipräfixe `s06_stadtstrasse_01_`, `s07_stadtstrasse_02_`, `s09_stadtpark_`) | Sehr leise Luft/Blätter-Beds + separate One-Shots (einzelnes Auto, Vogelruf, Flügelschlag, Fahrradklingel, einzelnes Bellen; Hupe nur kontextuell!) | Randomizer mit Cooldown |
+| **`S01_growshop` / `S02_seedshop` – Shops** | `audio/scene-audio/` (Präfixe `s01_growshop_`, `s02_seedshop_`) | Türglocke, Kassen-Klingel/Schublade, ruhiges Shop-Roomtone, Flaschen-/Tütenrascheln | Shop-Eintritt & Kauf |
+| **`S03_wohnzimmer` und `S04_schlafzimmer_growzelt`** | `audio/scene-audio/` (Präfixe `s03_wohnzimmer_`, `s04_schlafzimmer_growzelt_`) | Sehr leises Roomtone (Tag/Nacht), Möbelknarren, Lichtschalter/Zeitschaltuhr, leise Regentropfen; Zelt-Reißverschluss-/Pflege-SFX bleiben kontextuelle One-Shots in `audio/sfx/` | Wohnen, Indoor-Anbau & Pflanzenpflege |
+| **`S05_stadtstrasse_01`, `S06_stadtstrasse_02`, `S07_balkon`, `S08_stadtpark` und `S09_job_lager`** | `audio/scene-audio/` (jeweilige kanonische Scene-ID als Dateipräfix) | Sehr leise Luft-/Blätter-Beds + separate One-Shots (einzelnes Auto, Vogelruf, Flügelschlag, Fahrradklingel, einzelnes Bellen; Hupe nur kontextuell!) | Randomizer mit Cooldown |
 
 ---
 
