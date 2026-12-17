@@ -3,9 +3,18 @@ name: "ASSETS · Process One Scene"
 on:
   workflow_dispatch:
     inputs:
-      scene_id:
-        description: "Registered scene ID"
+      asset_source:
+        description: "Import source: one scene or the separate character Drive folder"
         required: true
+        default: scene
+        type: choice
+        options:
+          - scene
+          - characters
+      scene_id:
+        description: "Registered scene ID (used only when asset_source=scene)"
+        required: false
+        default: S01_growshop
         type: choice
         options:
           - S01_growshop
@@ -46,6 +55,7 @@ concurrency:
 
 jobs:
   process:
+    if: ${{ inputs.asset_source == 'scene' }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -601,3 +611,69 @@ jobs:
               out+=["","### Details"]+details
           Path(e["GITHUB_STEP_SUMMARY"]).open("a",encoding="utf-8").write("\n".join(out)+"\n")
           PY
+
+
+  import_characters:
+    if: ${{ inputs.asset_source == 'characters' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install asset dependencies
+        run: python -m pip install --disable-pip-version-check -r tool/assets/requirements.txt
+
+      - name: Test character importer
+        working-directory: tool/assets
+        run: python -m unittest -v test_sync_character_assets
+
+      - name: Download and import only character assets
+        env:
+          CHARACTER_DRIVE_FOLDER_ID: "15J_XAFtwPqXlF9IzkGl0M1A8S8NdPXDl"
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -Eeuo pipefail
+          args=(
+            --folder-id "$CHARACTER_DRIVE_FOLDER_ID"
+            --root game_assets
+            --workdir build/character-drive-transfer
+            --report build/character-import-report.json
+          )
+          if [[ "$DRY_RUN" == "true" ]]; then
+            args+=(--dry-run)
+          fi
+          python tool/assets/sync_character_assets.py "${args[@]}"
+
+      - name: Upload character import report
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: characters-import-${{ github.run_number }}
+          path: |
+            build/character-import-report.json
+            build/character-drive-transfer/
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Commit only central character assets
+        if: success() && !cancelled() && inputs.dry_run == false
+        run: |
+          set -Eeuo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A game_assets/sprites/characters/
+          if git diff --cached --quiet; then
+            echo "Keine Änderungen an game_assets/sprites/characters/."
+            exit 0
+          fi
+          git commit -m "Import character assets from Drive [skip ci]"
+          git push origin main
