@@ -147,7 +147,7 @@ class CharacterSelectionScreen extends StatelessWidget {
                       key: const Key('character-selection-continue'),
                       onPressed: () => onComplete({
                         ...initialAppearance,
-                        'characterId': 'mvp_grower',
+                        'characterId': C01CharacterSprite.characterId,
                       }),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
