@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tool" / "assets"))
 
 from build_c01_rig_blueprint import build_asset_slots, validate_blueprint  # noqa: E402
+from measure_c01_alpha_bounds import build_report  # noqa: E402
 
 
 class C01RigBlueprintTest(unittest.TestCase):
@@ -48,6 +49,14 @@ class C01RigBlueprintTest(unittest.TestCase):
     def test_blueprint_matches_runtime_manifest_and_is_not_falsely_render_ready(self) -> None:
         self.assertFalse(self.blueprint["calibration"]["renderReady"])
         self.assertEqual(validate_blueprint(self.blueprint, self.manifest), [])
+
+    def test_alpha_report_measures_all_assets_without_guessing_pivots(self) -> None:
+        report = build_report(self.manifest)
+        self.assertEqual(report['assetCount'], 81)
+        self.assertEqual(len(report['assets']), 81)
+        self.assertTrue(all(item['measurement'] == 'pillow_alpha_channel_nonzero_bbox' for item in report['assets']))
+        self.assertTrue(all(item['pivotStatus'] == 'not_inferred_requires_anatomical_review' for item in report['assets']))
+        self.assertTrue(all(item['alphaBounds']['rightExclusive'] > item['alphaBounds']['left'] for item in report['assets']))
 
     def test_uncalibrated_anchors_block_render_ready(self) -> None:
         broken = json.loads(json.dumps(self.blueprint))
