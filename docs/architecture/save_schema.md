@@ -17,7 +17,7 @@ unsupported future versions are rejected rather than silently rewritten.
 | `time.activeBoost` | object or null | Boost factor and inclusive-start/exclusive-end UTC timestamps |
 | `rng` | object | Complete versioned PCG32 state from `SeededRng` |
 | `settings` | `GameSettings` object | Language, exam preference, reminder interval, optional 18+ confirmation timestamp and legal-notice acknowledgement timestamp |
-| `player` | `PlayerState` object | Appearance and selected job; optional `characterId` is retained as forward-compatible player metadata (MVP value: `mvp_grower`) |
+| `player` | `PlayerState` object | Appearance and selected job; `appearance.characterId` stores the selected character preset (MVP value: `mvp_grower`) |
 | `wallet` | `Wallet` object | Coin balance and ordered transaction ledger |
 | `inventory` | array | Purchased equipment and consumables |
 | `unlocks` | `UnlockState` object | Legacy course progress and unlocked categories; retained separately for backward compatibility |
@@ -81,7 +81,7 @@ validates it before saving.
 
 The top-level `smartMonitor` object is parsed by `SmartMonitorConfig`. It contains `rules` (one entry per supported telemetry channel), `quietHoursStartHour` and `quietHoursEndHour` (UTC hours, defaults `22` and `7`), and optional `manualCheckReminderHours`. Each rule stores `channel`, `enabled`, optional `minThreshold` / `maxThreshold`, and `cooldownMinutes` (default `30`). The v9→v10 migration initializes an empty configuration with those defaults when the field is absent; malformed non-object values are rejected. Remote readings and alerts are only meaningful for telemetry channels supported by equipment installed in the room.
 
-The optional `player.characterId` is forward-compatible metadata carried by `PlayerState.additionalFields`; the first-run character flow writes `mvp_grower`. It is not a separate required schema field and older saves without it remain valid.
+The selected character is stored as `player.appearance.characterId` (MVP value `mvp_grower`). It remains an optional appearance-map entry; older saves without it remain valid.
 
 ## Migration history
 

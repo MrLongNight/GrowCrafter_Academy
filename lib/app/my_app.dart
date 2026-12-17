@@ -103,6 +103,7 @@ enum _AppRoute {
 }
 
 const _characterPresetIds = <String>{
+  'mvp_grower',
   'plant_lover',
   'technician',
   'urban_grower',

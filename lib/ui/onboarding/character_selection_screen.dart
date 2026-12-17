@@ -1,3 +1,4 @@
+import 'package:growcrafter_academy/game/c01_character_sprite.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/ui/comic/comic_button.dart';
 import 'package:growcrafter_academy/ui/comic/comic_device_frames.dart';
@@ -88,23 +89,19 @@ class CharacterSelectionScreen extends StatelessWidget {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Container(
+                            key: const Key('c01-character-preview'),
                             width: 144,
-                            height: 184,
+                            height: 200,
+                            padding: const EdgeInsets.all(4),
                             decoration: BoxDecoration(
-                              color: ComicPalette.wood,
+                              color: ComicPalette.paperLight,
                               border: Border.all(
                                 color: ComicPalette.ink,
-                                width: 3,
+                                width: 2,
                               ),
-                              borderRadius: BorderRadius.circular(20),
+                              borderRadius: BorderRadius.circular(16),
                             ),
-                            child: const Center(
-                              child: Icon(
-                                Icons.face_retouching_natural_outlined,
-                                size: 108,
-                                color: ComicPalette.paperLight,
-                              ),
-                            ),
+                            child: const C01CharacterSprite(),
                           ),
                           const SizedBox(height: 14),
                           Text(
@@ -150,7 +147,7 @@ class CharacterSelectionScreen extends StatelessWidget {
                       key: const Key('character-selection-continue'),
                       onPressed: () => onComplete({
                         ...initialAppearance,
-                        'characterId': 'mvp_grower',
+                        'characterId': C01CharacterSprite.characterId,
                       }),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,

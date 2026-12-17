@@ -2,7 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/animation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:growcrafter_academy/ui/comic/comic_palette.dart';
+import 'package:growcrafter_academy/game/c01_character_sprite.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A world interaction target that runs its callback only after arrival.
@@ -241,7 +241,7 @@ class _WalkerCharacterState extends State<WalkerCharacter>
           final characterHeight = 94 * depthScale;
           final left = position.dx * width - characterWidth / 2;
           final top = position.dy * height - characterHeight;
-          final phase = _controller.isAnimating
+          final walkPhase = _controller.isAnimating
               ? _controller.value * math.pi * 8
               : 0.0;
           return Stack(
@@ -269,14 +269,9 @@ class _WalkerCharacterState extends State<WalkerCharacter>
                       scaleX: _facingLeft ? -1 : 1,
                       child:
                           widget.characterSprite ??
-                          CustomPaint(
-                            painter: _WalkerPainter(
-                              phase: phase,
-                              ink: ComicPalette.ink,
-                              body: ComicPalette.green,
-                              clothes: ComicPalette.blue,
-                              skin: const Color(0xFFE7B68D),
-                            ),
+                          C01CharacterSprite(
+                            key: const Key('c01-walker-character'),
+                            walkPhase: walkPhase,
                           ),
                     ),
                   ),
@@ -330,89 +325,3 @@ class _WalkerCharacterState extends State<WalkerCharacter>
   }
 }
 
-class _WalkerPainter extends CustomPainter {
-  const _WalkerPainter({
-    required this.phase,
-    required this.ink,
-    required this.body,
-    required this.clothes,
-    required this.skin,
-  });
-
-  final double phase;
-  final Color ink;
-  final Color body;
-  final Color clothes;
-  final Color skin;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    canvas.save();
-    canvas.scale(size.width / 54, size.height / 94);
-    final outline = Paint()
-      ..color = ink
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 3
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round;
-    final fill = Paint()..style = PaintingStyle.fill;
-
-    fill.color = skin;
-    canvas.drawOval(const Rect.fromLTWH(17, 3, 21, 24), fill);
-    fill.color = ink;
-    canvas.drawArc(
-      const Rect.fromLTWH(15, 0, 25, 20),
-      math.pi,
-      math.pi,
-      false,
-      outline,
-    );
-    canvas.drawOval(const Rect.fromLTWH(17, 3, 21, 24), outline);
-
-    fill.color = body;
-    final torso = Path()
-      ..moveTo(13, 30)
-      ..quadraticBezierTo(27, 24, 41, 31)
-      ..lineTo(44, 60)
-      ..quadraticBezierTo(27, 66, 10, 60)
-      ..close();
-    canvas.drawPath(torso, fill);
-    canvas.drawPath(torso, outline);
-
-    final armSwing = math.sin(phase) * 7;
-    final leftArm = Path()
-      ..moveTo(13, 35)
-      ..lineTo(5 - armSwing, 55)
-      ..lineTo(9 - armSwing, 61);
-    final rightArm = Path()
-      ..moveTo(41, 35)
-      ..lineTo(48 + armSwing, 54)
-      ..lineTo(44 + armSwing, 61);
-    canvas.drawPath(leftArm, outline);
-    canvas.drawPath(rightArm, outline);
-
-    fill.color = clothes;
-    canvas.drawRect(const Rect.fromLTWH(15, 59, 24, 14), fill);
-    canvas.drawRect(const Rect.fromLTWH(15, 59, 24, 14), outline);
-    final legSwing = math.sin(phase) * 8;
-    final leftLeg = Path()
-      ..moveTo(20, 72)
-      ..lineTo(17 - legSwing, 87)
-      ..lineTo(12 - legSwing, 89);
-    final rightLeg = Path()
-      ..moveTo(34, 72)
-      ..lineTo(37 + legSwing, 87)
-      ..lineTo(42 + legSwing, 89);
-    canvas.drawPath(leftLeg, outline);
-    canvas.drawPath(rightLeg, outline);
-    canvas.restore();
-  }
-
-  @override
-  bool shouldRepaint(_WalkerPainter oldDelegate) =>
-      phase != oldDelegate.phase ||
-      ink != oldDelegate.ink ||
-      body != oldDelegate.body ||
-      clothes != oldDelegate.clothes ||
-      skin != oldDelegate.skin;
-}
