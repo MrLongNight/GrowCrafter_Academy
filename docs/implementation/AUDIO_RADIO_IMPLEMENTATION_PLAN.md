@@ -1,7 +1,7 @@
 # Audio- und Radio-Implementierungsplan
 
 **Stand:** 18.12.2026  
-**Status:** Radio-Katalog und No-Repeat-Rotationslogik implementiert; Playback-/Mixer-Integration und Audio-QA offen  
+**Status:** Radio-Katalog und No-Repeat-Rotationslogik implementiert; vier 240-s-Generierungen laufen in zwei versehentlich parallel ausgelösten Workflows (acht Jobs); Playback-/Mixer-Integration und Audio-QA offen  
 **Scope:** ausschließlich Game-Audio unter game_assets/audio/; Lern-Audios, Podcasts, Weedify und Kurs-TTS bleiben außerhalb.
 
 ## 1. Zielbild
@@ -209,6 +209,7 @@ Die bisherigen 30-Sekunden-Genreproben aus Abschnitt 9 sind ausschließlich kurz
 - SFX und Geräte-One-Shots bevorzugt Mono; Stereo nur bei räumlich relevanter Ambience.
 - WAV/PCM nur als Produktionsmaster, nicht als Runtime-Asset. MP3 aus dem Generator wird als _NEW-Quelle archiviert und vom kanonischen Audio-Prozessor nach OGG _QA konvertiert.
 - Bei ungefähr 160 kbit/s benötigt ein vierminütiger Titel überschlägig 4,8 MB. 4 Sender × 8 Titel liegen damit bei rund 154 MB. Der vollständige Katalog darf daher nicht unkontrolliert ins App-Bundle wachsen; MVP startet mit einem kleinen kuratierten Offline-Katalog, spätere Titel können optional nachgeladen werden.
+- Gemessener Ist-Bestand (GitHub-Dateigrößen): 40 SFX-QA-OGGs zusammen 0,40 MiB; 5 Musik-QA-OGGs zusammen 34,59 MiB (43,02 MiB `__NEW`-Quellen) bei 2.496 Sekunden / 41:36 Minuten Spielzeit. Runtime-Audioordner enthalten derzeit nur `.gitkeep`, keine freigegebenen Audio-Binaries. Das bestätigt: Musik nicht pauschal in die APK bundeln; nur kuratierte Startauswahl, Rest später optionaler Download.
 
 ### Pipeline- und Testverbesserungen
 
@@ -216,4 +217,4 @@ Die bisherigen 30-Sekunden-Genreproben aus Abschnitt 9 sind ausschließlich kurz
 - process_audio.py unterstützt track als eigenen Typ. Vollständige Radio-Songs erhalten Musik-Loudness-Normalisierung, aber keine Loop-Grenzenprüfung.
 - Die Audio-Prozessor- und Checksum-Tests sind in den Asset-Testworkflow aufgenommen.
 - Testartefakt muss Generator-MP3, QA-OGG, assets_meta.json und QA_REPORT.md enthalten. Es gibt keine automatische _OK-Freigabe.
-- Die erste echte Radio-Probe besteht aus vier separaten 240-Sekunden-Läufen mit den obigen Genre-Prompts. Ein erfolgreicher Workflow-Dispatch und ein Hörreview sind noch offen; die vorherigen 30-Sekunden-Previews ersetzen diese Abnahme nicht.
+- Die erste echte Radio-Probe wurde am 17.12.2026 über `generate-radio-pack.yml` ausgelöst: zwei Runs (#1 und #2) mit je vier 240-Sekunden-Jobs laufen noch. Die doppelte Auslösung entstand, weil die neue Workflow-Datei zunächst zusätzlich auf `push` reagierte; dieser Trigger wurde entfernt, künftig nur noch manueller Dispatch. Noch keine QA-Artefakte/Tracks als fertig melden; die 30-Sekunden-Previews ersetzen die Abnahme nicht.
