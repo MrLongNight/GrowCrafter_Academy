@@ -3,7 +3,7 @@
 - **Schema-Version:** `1.1.0`
 - **Rechtsstand (KCanG):** `2026-12-09`
 - **Spielwährung:** `Coins` (1 € = 1 Coin · Startkapital: 500 Coins)
-- **Verknüpfte Kataloge:** `S01_growshop` (`assets/data/growshop_catalog.json`) & `S02_seedshop` (`assets/data/seedshop_catalog.json`)
+- **Verknüpfte Kataloge:** `S01_growshop` (`game_assets/runtime/data/growshop_catalog.json`) & `S02_seedshop` (`game_assets/runtime/data/seedshop_catalog.json`)
 
 ## 1. Kernprinzip des Skillsystems
 
