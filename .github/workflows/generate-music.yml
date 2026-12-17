@@ -29,7 +29,7 @@ permissions:
 
 jobs:
   generate:
-    name: Generate MP3
+    name: Generate full track and QA OGG
     runs-on: ubuntu-latest
     steps:
       - name: Validate generation inputs
@@ -58,7 +58,7 @@ jobs:
           lyrics: ${{ inputs.lyrics }}
           duration: ${{ inputs.duration }}
           seed: ${{ inputs.seed }}
-          output_path: game_assets/audio/music/ace_step_radio_${{ github.run_id }}_${{ github.run_attempt }}__loop_NEW.mp3
+          output_path: game_assets/audio/music/ace_step_radio_${{ github.run_id }}_${{ github.run_attempt }}__track_NEW.mp3
 
       - name: Process source through the canonical audio QA pipeline
         shell: bash
@@ -72,7 +72,7 @@ jobs:
           test -s "$source"
           file "$source"
           python tool/assets/process_audio.py --only "ace_step_radio_${{ github.run_id }}_${{ github.run_attempt }}"
-          qa="game_assets/audio/music/ace_step_radio_${{ github.run_id }}_${{ github.run_attempt }}_loop_QA.ogg"
+          qa="game_assets/audio/music/ace_step_radio_${{ github.run_id }}_${{ github.run_attempt }}_track_QA.ogg"
           test -s "$qa"
           stream="$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate,channels -of csv=p=0 "$qa")"
           test "$stream" = "vorbis,44100,2"
