@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/animation.dart';
 import 'package:flutter/gestures.dart';
+import 'package:growcrafter_academy/game/c01_character_sprite.dart';
 import 'package:growcrafter_academy/ui/comic/comic_palette.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -269,14 +270,8 @@ class _WalkerCharacterState extends State<WalkerCharacter>
                       scaleX: _facingLeft ? -1 : 1,
                       child:
                           widget.characterSprite ??
-                          CustomPaint(
-                            painter: _WalkerPainter(
-                              phase: phase,
-                              ink: ComicPalette.ink,
-                              body: ComicPalette.green,
-                              clothes: ComicPalette.blue,
-                              skin: const Color(0xFFE7B68D),
-                            ),
+                          const C01CharacterSprite(
+                            key: Key('c01-walker-character'),
                           ),
                     ),
                   ),
