@@ -85,7 +85,7 @@ class ReminderController {
       await scheduler.cancelManual();
       return true;
     }
-    if (!await scheduler.requestPermission()) {
+    if (!await _scheduler.requestPermission()) {
       await scheduler.cancelManual();
       return false;
     }
