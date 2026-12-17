@@ -49,3 +49,18 @@ Insbesondere gelten weiterhin:
 
 
 **C01-Walkcycle-Freigabekriterium (2026-12-17):** Die Zwischenbewegung ist kein vollständiger Laufzyklus. Für A0 wird eine 4–6-Frame-Sequenz aus vollständigen C01-Frontansichten nach `docs/assets/C01_WALK_CYCLE_SPEC.md` benötigt. `renderReady=false`, fehlende getrennte Front-Gliedmaßen und nicht kalibrierte Alpha-Pivots schließen eine ungeprüfte Rig-Montage aus. Erst nach visuellem Frame-QA und Manifest-Freigabe darf die Sequenz in der Runtime verwendet werden.
+
+
+## C01 Character Asset Audit – 2026-12-18
+
+**Bestandsaufnahme auf `main` (Manifest-SHA `8c239458003c5373a57bc131846c6b5dc11ff56b`):**
+
+- Runtime-Bestand: **82 C01-Dateien** – 81 modulare Einzelassets plus 1 vollständiger Front-Referenzsprite (`c01_character-male_full_front.webp`). Alle 82 Einträge stehen im Runtime-Manifest auf `approved`; die 81 modularen Einträge besitzen zusätzlich `approval: approved`. Bei allen 82 Einträgen bleibt `licenseVerified: false`; Asset-Freigabe ist keine Lizenzfreigabe.
+- Quellenbestand: **7 Master-Sheets** unter `game_assets/sprites/characters/C01_character-male/`, dazu `C01_character-male_manifest.json`, `assets_meta.json` und `C01_character-male_summary.md`. Die 81 freigegebenen `*_OK.webp`-Einzelkopien verbleiben im Quellordner; Runtime-Kopien liegen getrennt unter `game_assets/runtime/sprites/characters/C01_character-male/`.
+- Modul-Verteilung laut Rig-Blueprint: 9 Körperteile (6 Front, 2 Back, 1 Three-quarter-Schuhe), 4 Kopfansichten, 48 Gesichtsausdruck-/Gesichtsvarianten (16 Front, 16 Three-quarter, 16 Side) sowie 20 Hand-/Interaktionsposen (16 Geräteposen, 4 generische Handposen).
+- Der Blueprint verwendet einen **1000×1000 normierten Referenzraum** mit Ursprung links oben und Bodenlinie (y=0.985). Das ist ausdrücklich nicht der Nachweis, dass jede einzelne WebP-Datei 1000×1000 Pixel groß ist.
+- Gelenk-Landmarks: 17 Punkte (Beckenwurzel, Wirbelsäule, Hals/Kopf, je Schulter/Ellbogen/Handgelenk und Hüfte/Knie/Knöchel links/rechts). Sämtliche Koordinaten haben weiterhin den Status `provisional_reference_estimate`; sämtliche 81 Asset-Anker sind `null` / `needs_alpha_bbox_calibration`. Z-Reihenfolge ist als zehn Layer von Füßen (10) bis Gesicht (90) dokumentiert.
+- Perspektiven: Front nur teilweise rigbar; Three-quarter und Side enthalten nur Kopf/Gesicht; Back enthält Torso/Becken. Fehlende Gliedmaßen-/Schuhpaare sind im Blueprint benannt. Keine Perspektiv-Mischung und keine Spiegelung einzelner asymmetrischer Teile.
+- `renderReady=false`, alle modularen Slots `enabled=false`, `mirrorAllowed=false`. Der vollständige Front-Sprite bleibt verbindlicher Runtime-Fallback und darf nicht durch freie Rig-Montage ersetzt werden.
+
+**Kalibrierungsgrenze / offene QA:** Die GitHub-Repository-Metadaten belegen Dateibestand und Dateigrößen, aber nicht die tatsächlichen Pixelmaße oder Alpha-Bounds. Das Messskript `tool/assets/measure_c01_alpha_bounds.py` ist vorhanden und erzeugt den Bericht als CI-Artefakt; der Bericht muss noch visuell gegen die C01-Referenz ausgewertet werden. Alpha-Bounds dürfen nicht als anatomische Gelenkpivots interpretiert werden. Pixelgenaue Canvas-/Transparenzprüfung und anatomische Anschlusskoordinaten bleiben daher offen. Keine Asset-Datei wurde im Audit verändert.
