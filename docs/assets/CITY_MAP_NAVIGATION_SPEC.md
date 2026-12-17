@@ -1,0 +1,94 @@
+# Stadtkarte – Navigations-Artwork & MVP-Implementierung
+
+**Task:** MAP-01  
+**Stand:** 2026-12-17  
+**Status:** Konzept dokumentiert; Bildgenerierung, Runtime-Asset und UI-Integration offen.
+
+## Produktziel
+
+Die Stadtkarte ist ein eigenständiger Navigationsscreen der Game-First-2D-Spielwelt. Sie ergänzt die WorldStageScreen, ersetzt sie nicht. Der Spieler wählt reale Spielorte direkt auf einer zusammenhängenden Stadtillustration aus.
+
+## Kanonische Orte und Zuordnung
+
+Die Szenen-IDs aus docs/assets/SCENE_REGISTRY.md bleiben unverändert. Die Stadtkarte erfindet keine zusätzlichen Szenen-IDs.
+
+| Karte / Landmarke | Kanonische Szene | Funktion |
+|---|---|---|
+| Wohnblock mit sichtbarer Wohnung | S03_wohnzimmer | Hauptbasis; Balkonzugang zu S07_balkon |
+| Growshop an der Einkaufsstraße | S01_growshop | Shop-Route |
+| Seedshop / Pflanzenladen | S02_seedshop | Seedshop-Route |
+| Wohnungseingang / Wohnstraße | S05_stadtstrasse_01 | Übergang Wohnviertel |
+| Einkaufsstraße / Growshop-Meile | S06_stadtstrasse_02 | Übergang Einkaufsviertel |
+| Balkon am Wohnblock | S07_balkon | Outdoor-Anbau |
+| Stadtpark | S08_stadtpark | Erholung / Lauf-Szene |
+| Warenlager am Gewerberand | S09_job_lager | Nebenjob |
+| Entsorgungsstation im Innenhof | S10_entsorgung | Entsorgungs-Flow |
+
+S04_schlafzimmer_growzelt ist ein Innenraum der Wohnung und wird über die Wohnungs-/Home-Landmarke oder aus S03 erreicht, nicht als separates Gebäude auf der Stadtkarte dargestellt.
+
+## Interaktions- und Runtime-Regeln
+
+- Das Kartenbild ist ausschließlich die statische, dekorative Basisebene. Es enthält keine UI-Texte, Szenen-IDs, Pins, Buttons, Wegweiser-Labels oder Statussymbole.
+- Alle Hotspots, Ortsnamen, Schloss-/Freischaltzustände, aktuelle Position und Touch-Ziele werden als Flutter-UI über dem Bild gerendert. So bleiben Beschriftungen lokalisiert, barrierefrei, testbar und später verschiebbar.
+- Jeder Hotspot verwendet eine stabile Szenen-ID aus dem kanonischen Register; niemals Koordinaten oder Labels als Szenenidentität speichern.
+- Hotspots müssen mindestens 48 dp Touchfläche haben und auch bei 1,3× Textskalierung nutzbar bleiben.
+- Gesperrte Orte bleiben sichtbar, sind nicht navigierbar und zeigen den echten Freischaltgrund. Keine Freischaltung allein aufgrund der Kartenillustration.
+- Aktueller Ort wird mit einer dezenten Spieler-Markierung angezeigt; Karte öffnet sich ohne Veränderung des Spielstands.
+- Zurück führt zum vorherigen Screen / zur vorherigen Szene; Auswahl von S01/S02 nutzt die vorhandenen Shop-Routen. Die übrigen Szenen werden über den bestehenden WorldStage-Navigationsvertrag geöffnet.
+- Die Karte muss bei 16:9-Landscape auf typischen Smartphone- und Tablet-Auflösungen lesbar sein. Kein Scrollen im MVP, sofern die gesamte Stadt in 16:9 gut erkennbar bleibt.
+- Reduced Motion: keine animierten Marker erforderlich; optionale Pulsanimation muss abschaltbar sein.
+
+## Empfohlener Asset-Aufbau
+
+1. Ein zusammenhängendes Stadtbild als 16:9-Basis, bevorzugt 2560×1440 oder 1920×1080.
+2. WebP als Runtime-Format; verlustbehaftete Qualität nach visueller QA wählen. Kein Alpha nötig, da das Bild vollflächig ist.
+3. Separat im Code: Hotspot-Layout mit normalisierten Koordinaten (0.0–1.0), Szenen-ID, Lokalisierungsschlüssel und Freischaltbedingung.
+4. Spätere Option: einzelne Vordergrund-Layer (z. B. Wetter / Tageszeit) nur bei echtem Gameplay-Nutzen; nicht für MVP voraussetzen.
+
+## Gemini-Bildprompt – Master
+
+Erzeuge eine hochwertige, zusammenhängende 2D-Comic-Spielwelt-Stadtkarte für ein Mobile-Game namens GrowCrafter Academy. Die Karte ist eine reine Hintergrundillustration für einen interaktiven Navigationsscreen, keine fertige UI.
+
+**Format und Perspektive:** exakt 16:9 Landscape, ideal 2560×1440, weite isometrische 3/4-Vogelperspektive mit klar lesbarem Stadtgrundriss. Die gesamte Stadt liegt innerhalb des Bildrahmens. Einheitliche Architektur, Perspektive, Maßstäbe, Lichtführung und Linienführung. Hochwertiger handillustrierter Adult-Comic-/Graphic-Novel-Stil, saubere Ink-Outlines, detailreiche aber nicht überladene Gebäude, warme natürliche Farben, glaubwürdige urbane europäische Nachbarschaft, leicht stilisiert und spielerisch, nicht kindlich, nicht fotorealistisch.
+
+**Stadtaufbau – alle Landmarken sichtbar und räumlich verbunden:**
+- Ein markanter mehrstöckiger Wohnblock im ruhigen Wohnviertel mit erkennbarer Wohnung und kleinem Balkon; dieser ist die Heimatbasis.
+- Eine lebendige Einkaufsstraße mit einem eigenständigen Growshop-Gebäude und einem separaten Seed-/Pflanzenladen. Beide Ladenfronten müssen klar unterscheidbar sein, ohne lesbare Schrift oder Logos.
+- Eine erkennbare Wohnstraße als Verbindung zwischen Wohnblock und Einkaufsstraße.
+- Ein kleiner Stadtpark mit Bäumen, Bänken, Weg und Grünfläche.
+- Ein Warenlager / Logistikgebäude am Rand des Viertels, mit Laderampe und Lieferfahrzeug.
+- Eine diskrete, kommunal wirkende Entsorgungsstation in einem Innenhof, sauber und neutral gestaltet.
+- Straßen, Gehwege, Kreuzungen, Höfe und Grünstreifen verbinden alle Bereiche zu EINER konsistenten Stadt. Die Wegeführung soll intuitiv sein und genügend freie Flächen um die Gebäude lassen, damit später interaktive Hotspots darübergelegt werden können.
+
+**Komposition:** Wohnblock als visuell gut auffindbarer Anker, Einkaufsstraße als zweiter Schwerpunkt, Park und Lager als klar getrennte Nebenbereiche. Alle genannten Landmarken müssen vollständig im Bild sein und dürfen sich nicht gegenseitig verdecken. Ausreichend ruhige Flächen rund um jeden Ort für spätere Flutter-Hotspots und Beschriftungen. Gebäude und Straßen nicht zu dicht packen. Keine extreme Weitwinkelverzerrung.
+
+**Wichtig – Bild bleibt reine Art-Ebene:** KEINE Texte, Buchstaben, Zahlen, Beschriftungen, Logos, Wasserzeichen, Legenden, Kartenpins, Marker, Buttons, UI-Rahmen, Quest-Symbole, Schloss-Symbole oder eingeblendete Szenen-Namen. Keine falschen Schriftzeichen. Keine separaten Kacheln oder Panels. Keine isometrischen Gebäude-Icons auf einem abstrakten Raster. Das Ergebnis muss eine einzige zusammenhängende Stadtillustration sein, die direkt als vollflächiger 16:9-Spielhintergrund verwendet werden kann.
+
+**Stil-Konsistenz:** orientiere dich an der bestehenden GrowCrafter Academy 2D-Comic-Spielwelt: klare Silhouetten, warme gedämpfte Grüntöne, erdige Braun- und Sandtöne, dezente Akzentfarben, kräftige aber kontrollierte Konturen, gut lesbare Gebäudeformen. Nicht im Stil eines Brettspiels, nicht pixel art, nicht Anime, nicht 3D-Render.
+
+## Generierungs- und Freigabeablauf
+
+- Quelle bleibt der verbindliche Gemini-Asset-Workflow.
+- Zuerst 1 Masterbild generieren, dann auf Perspektive, Gebäudeklarheit, Landmarken-Vollständigkeit und Platz für Hotspots prüfen.
+- Nach Freigabe durch den Nutzer über ASSETS · Process One Scene importieren; keine manuelle Umgehung der Pipeline.
+- Erst nach technischer QA, Sichtprüfung und Nutzerfreigabe in Runtime-Manifest als approved aufnehmen.
+- Zielpfad und Szenen-Zuordnung vor dem Import mit dem Asset-Workflow abstimmen; die Stadtkarte ist ein globales UI-/World-Navigationsasset und keine neue kanonische Szene.
+
+## Umsetzungsschritte
+
+1. Aktuellen Quality-Run stabilisieren; keine neue Navigationsfunktion auf fehlerhaftem Teststand aufbauen.
+2. C01-Walkcycle und verbleibende A0-Animationen abschließen.
+3. Stadtkarte als separaten Task in MVP-Plan aufnehmen und Master-Artwork generieren/freigeben.
+4. Navigationsscreen mit responsiven Hotspots, echten Szenen-IDs, Unlock-State und Zurück-Navigation implementieren.
+5. Tests: Szenen-ID-Mapping, gesperrte Orte, Shop-Routen, Zurück-Navigation, Touchflächen, 16:9-/Tablet-Layout, Reduced Motion.
+6. Erst danach weitere Szenen-/Audio-/Performance-Abnahme fortsetzen.
+
+## Abnahmekriterien
+
+- Eine einzige stimmige 16:9-Stadtillustration; alle vorgesehenen Landmarken sichtbar.
+- Kein eingebrannter Text und keine UI-Elemente im Bild.
+- Alle klickbaren Orte verwenden kanonische Szenen-IDs und vorhandene Freischaltregeln.
+- S01/S02 öffnen ihre bestehenden Shop-Screens; S03/S04/S07/S08/S09/S10 führen in die vorgesehenen Flows.
+- S05/S06 dienen als Straßen-/Übergangsszenen, falls diese Szenen später als eigene begehbare Orte aktiviert werden.
+- Keine unbeabsichtigte Änderung an Save-Schema oder Simulationszustand beim Öffnen/Schließen der Karte.
+- Sichtprüfung auf echtem Android-Gerät abgeschlossen.
