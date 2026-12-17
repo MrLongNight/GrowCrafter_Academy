@@ -15,7 +15,7 @@ class RuntimeManifestMetadataTests(unittest.TestCase):
         self.folder.mkdir(parents=True)
         self.source = self.folder / "fan_trans_g01_f01_OK.webp"
         self.source.write_bytes(b"approved-webp")
-        self.runtime = self.base / "assets"
+        self.runtime = self.root / "runtime"
         self.pubspec = self.base / "pubspec.yaml"
         self.pubspec.write_text(
             "assets:\n  - game_assets/runtime/scenes/\n  - game_assets/runtime/sprites/\n"
@@ -93,7 +93,7 @@ class RuntimeManifestMetadataTests(unittest.TestCase):
         manifest = self.runtime / "manifest.json"
         manifest.write_text(json.dumps({
             "schemaVersion": 2, "customLegacyField": {"keep": True},
-            "assets": [{"id": "external", "file": "assets/scenes/old.png", "managedBy": "external"}],
+            "assets": [{"id": "external", "file": "game_assets/runtime/scenes/old.png", "managedBy": "external"}],
         }), encoding="utf-8")
         sync(self.root, self.runtime, self.pubspec, run_check=False)
         data = json.loads(manifest.read_text())
