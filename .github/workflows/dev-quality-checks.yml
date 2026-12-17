@@ -9,8 +9,8 @@ on:
       # Widget tests and their host-app harnesses are part of the quality gate.
       - 'test/**'
       - 'tool/**'
-      - 'assets/content/**'
-      - 'assets/data/**'
+      - 'game_assets/runtime/content/**'
+      - 'game_assets/runtime/data/**'
       - 'pubspec.yaml'
       - 'pubspec.lock'
       - 'analysis_options.yaml'
