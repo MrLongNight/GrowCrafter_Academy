@@ -1,7 +1,7 @@
 {
   "assets": [
     {
-      "file": "window_view_day_full_QA.webp",
+      "file": "window_view_day_full_OK.webp",
       "w": 1920,
       "h": 1080,
       "anchor": "center",
@@ -9,7 +9,7 @@
       "offset_y": 0,
       "frames": 1,
       "sha256": "ade442062cca10ca5407338eb6f9422210ed3bf895be90505de60eac1cd00993",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "02",
@@ -68,10 +68,13 @@
       "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
       "blend_mode": "normal",
       "layer": "l0_behind",
-      "background": "opaque"
+      "background": "opaque",
+      "approval": "approved",
+      "approved_at": "2026-12-17",
+      "approval_note": "Freigabe durch Nutzer für S01–S04 am 2026-12-17."
     },
     {
-      "file": "window_view_evening_full_QA.webp",
+      "file": "window_view_evening_full_OK.webp",
       "w": 1920,
       "h": 1080,
       "anchor": "center",
@@ -79,7 +82,7 @@
       "offset_y": 0,
       "frames": 1,
       "sha256": "615fc33cff4f7d02bb20b3224c5ada28d33583842b103c375898d73a7d206991",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "03",
@@ -139,10 +142,13 @@
       "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
       "blend_mode": "normal",
       "layer": "l0_behind",
-      "background": "opaque"
+      "background": "opaque",
+      "approval": "approved",
+      "approved_at": "2026-12-17",
+      "approval_note": "Freigabe durch Nutzer für S01–S04 am 2026-12-17."
     },
     {
-      "file": "window_view_night_full_QA.webp",
+      "file": "window_view_night_full_OK.webp",
       "w": 1920,
       "h": 1080,
       "anchor": "center",
@@ -150,7 +156,7 @@
       "offset_y": 0,
       "frames": 1,
       "sha256": "f356006241d69286dbd89f5ecd2bd5e1524983341fac54f408d9d9e9d2934764",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "04",
@@ -210,7 +216,10 @@
       "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
       "blend_mode": "normal",
       "layer": "l0_behind",
-      "background": "opaque"
+      "background": "opaque",
+      "approval": "approved",
+      "approved_at": "2026-12-17",
+      "approval_note": "Freigabe durch Nutzer für S01–S04 am 2026-12-17."
     }
   ]
 }

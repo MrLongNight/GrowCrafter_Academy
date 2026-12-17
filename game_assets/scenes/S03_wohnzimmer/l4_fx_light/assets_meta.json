@@ -1,7 +1,7 @@
 {
   "assets": [
     {
-      "file": "ambient_lila_blau_pink_full_QA.webp",
+      "file": "ambient_lila_blau_pink_full_OK.webp",
       "w": 1920,
       "h": 1080,
       "anchor": "center",
@@ -9,7 +9,7 @@
       "offset_y": 0,
       "frames": 1,
       "sha256": "d43166fba375541d1ed63f84e205619820dd35321a500dae6b555325d077c055",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 18,
@@ -61,10 +61,13 @@
       "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
       "blend_mode": "screen",
       "layer": "l4_fx_light",
-      "background": "black_#000000"
+      "background": "black_#000000",
+      "approval": "approved",
+      "approved_at": "2026-12-17",
+      "approval_note": "Freigabe durch Nutzer für S01–S04 am 2026-12-17."
     },
     {
-      "file": "lights_room_on_full_QA.webp",
+      "file": "lights_room_on_full_OK.webp",
       "w": 1920,
       "h": 1080,
       "anchor": "center",
@@ -72,7 +75,7 @@
       "offset_y": 0,
       "frames": 1,
       "sha256": "7c53444fd62eac3fff03c811b43b6010357ffc226a3c4558c48f7a498020893f",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 17,
@@ -124,10 +127,13 @@
       "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
       "blend_mode": "screen",
       "layer": "l4_fx_light",
-      "background": "black_#000000"
+      "background": "black_#000000",
+      "approval": "approved",
+      "approved_at": "2026-12-17",
+      "approval_note": "Freigabe durch Nutzer für S01–S04 am 2026-12-17."
     },
     {
-      "file": "sunbeams_day_full_QA.webp",
+      "file": "sunbeams_day_full_OK.webp",
       "w": 1920,
       "h": 1080,
       "anchor": "center",
@@ -135,7 +141,7 @@
       "offset_y": 0,
       "frames": 1,
       "sha256": "22316e9800298f0ec716f9252898950e6978b5107d3f5a62256132ab65e5daea",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 19,
@@ -187,10 +193,13 @@
       "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
       "blend_mode": "screen",
       "layer": "l4_fx_light",
-      "background": "black_#000000"
+      "background": "black_#000000",
+      "approval": "approved",
+      "approved_at": "2026-12-17",
+      "approval_note": "Freigabe durch Nutzer für S01–S04 am 2026-12-17."
     },
     {
-      "file": "sunbeams_golden_hour_full_QA.webp",
+      "file": "sunbeams_golden_hour_full_OK.webp",
       "w": 1920,
       "h": 1080,
       "anchor": "center",
@@ -198,7 +207,7 @@
       "offset_y": 0,
       "frames": 1,
       "sha256": "f17673eb32508d4a3615524494169f1bc409ab9999d24789294afd2b2ab6b8dc",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 20,
@@ -250,10 +259,13 @@
       "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
       "blend_mode": "screen",
       "layer": "l4_fx_light",
-      "background": "black_#000000"
+      "background": "black_#000000",
+      "approval": "approved",
+      "approved_at": "2026-12-17",
+      "approval_note": "Freigabe durch Nutzer für S01–S04 am 2026-12-17."
     },
     {
-      "file": "tv_and_window_glow_full_QA.webp",
+      "file": "tv_and_window_glow_full_OK.webp",
       "w": 1920,
       "h": 1080,
       "anchor": "center",
@@ -261,7 +273,7 @@
       "offset_y": 0,
       "frames": 1,
       "sha256": "2454bd502a484f1138d32303b1c92ab8f800383567a504886aaaf3da173e5c5c",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 26,
@@ -313,7 +325,10 @@
       "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
       "blend_mode": "screen",
       "layer": "l4_fx_light",
-      "background": "black_#000000"
+      "background": "black_#000000",
+      "approval": "approved",
+      "approved_at": "2026-12-17",
+      "approval_note": "Freigabe durch Nutzer für S01–S04 am 2026-12-17."
     }
   ]
 }

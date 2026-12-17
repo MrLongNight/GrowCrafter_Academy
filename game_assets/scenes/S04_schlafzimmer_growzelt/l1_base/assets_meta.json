@@ -1,7 +1,7 @@
 {
   "assets": [
     {
-      "file": "cleanplate_full_QA.webp",
+      "file": "cleanplate_full_OK.webp",
       "w": 1920,
       "h": 1080,
       "anchor": "center",
@@ -9,7 +9,7 @@
       "offset_y": 0,
       "frames": 1,
       "sha256": "f4c0cd1f835160906fcb963962f2cca5cb146622a652f93ba6c57de929b6946c",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "01",
@@ -66,10 +66,13 @@
       "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
       "blend_mode": "normal",
       "layer": "l1_base",
-      "background": "opaque"
+      "background": "opaque",
+      "approval": "approved",
+      "approved_at": "2026-12-17",
+      "approval_note": "Freigabe durch Nutzer für S01–S04 am 2026-12-17."
     },
     {
-      "file": "tent_interior_cleanplate_full_QA.webp",
+      "file": "tent_interior_cleanplate_full_OK.webp",
       "w": 1920,
       "h": 1080,
       "anchor": "center",
@@ -77,7 +80,7 @@
       "offset_y": 0,
       "frames": 1,
       "sha256": "b67aa82db576cfb6e6222d982964f0e04127254fc0877d99fd3d186369c4a8eb",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "18",
@@ -137,7 +140,10 @@
       "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
       "blend_mode": "normal",
       "layer": "l1_base",
-      "background": "opaque"
+      "background": "opaque",
+      "approval": "approved",
+      "approved_at": "2026-12-17",
+      "approval_note": "Freigabe durch Nutzer für S01–S04 am 2026-12-17."
     }
   ]
 }
