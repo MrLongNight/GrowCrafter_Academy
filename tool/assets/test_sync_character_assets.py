@@ -130,6 +130,26 @@ class CharacterImportTests(unittest.TestCase):
             self.assertEqual(len(list((base / "game_assets" / "sprites" / "characters" /
                                       character_id).glob("*_QA.webp"))), 81)
 
+    def test_character_edge_antialiasing_is_not_misclassified_as_outer_shadow(self):
+        from PIL import Image, ImageDraw
+        from process_game_assets import qa_fail
+
+        image = Image.new("RGBA", (100, 100), (0, 0, 0, 0))
+        draw = ImageDraw.Draw(image)
+        draw.ellipse((18, 38, 82, 90), outline=(70, 70, 70, 100), width=5)
+        draw.ellipse((23, 43, 77, 85), fill=(35, 35, 35, 255))
+        self.assertIsNone(qa_fail(image, check_key_halo=False))
+
+    def test_rejects_detached_outer_shadow_at_bottom(self):
+        from PIL import Image, ImageDraw
+        from process_game_assets import qa_fail
+
+        image = Image.new("RGBA", (100, 100), (0, 0, 0, 0))
+        draw = ImageDraw.Draw(image)
+        draw.rectangle((30, 45, 70, 68), fill=(35, 35, 35, 255))
+        draw.ellipse((20, 88, 80, 98), fill=(75, 75, 75, 110))
+        self.assertIn("Außenschatten", qa_fail(image, check_key_halo=False))
+
     def test_rejects_unknown_character_id(self):
         with tempfile.TemporaryDirectory() as temp:
             source = self.make_source(Path(temp) / "download")
