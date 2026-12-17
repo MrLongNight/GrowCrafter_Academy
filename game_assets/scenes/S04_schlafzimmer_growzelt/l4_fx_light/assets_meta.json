@@ -1,7 +1,7 @@
 {
   "assets": [
     {
-      "file": "bedroom_lights_on_full_QA.webp",
+      "file": "bedroom_lights_on_full_OK.webp",
       "w": 1920,
       "h": 1080,
       "anchor": "center",
@@ -9,7 +9,7 @@
       "offset_y": 0,
       "frames": 1,
       "sha256": "1700ba346568d7dd530bace23e971861376b044a1340bab67ebfdd72b1ad0c6e",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "14",
@@ -70,10 +70,13 @@
       "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
       "blend_mode": "screen",
       "layer": "l4_fx_light",
-      "background": "black_#000000"
+      "background": "black_#000000",
+      "approval": "approved",
+      "approved_at": "2026-12-17",
+      "approval_note": "Freigabe durch Nutzer für S01–S04 am 2026-12-17."
     },
     {
-      "file": "tent_humidity_mist_full_QA.webp",
+      "file": "tent_humidity_mist_full_OK.webp",
       "w": 1920,
       "h": 1080,
       "anchor": "center",
@@ -81,7 +84,7 @@
       "offset_y": 0,
       "frames": 1,
       "sha256": "e9cff2dcd2ae107658f60bf47a131bd1447fecf6e70cb9479229d1d9e6baea4f",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "24",
@@ -140,10 +143,13 @@
       "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
       "blend_mode": "screen",
       "layer": "l4_fx_light",
-      "background": "black_#000000"
+      "background": "black_#000000",
+      "approval": "approved",
+      "approved_at": "2026-12-17",
+      "approval_note": "Freigabe durch Nutzer für S01–S04 am 2026-12-17."
     },
     {
-      "file": "tent_led_fullspectrum_full_QA.webp",
+      "file": "tent_led_fullspectrum_full_OK.webp",
       "w": 1920,
       "h": 1080,
       "anchor": "center",
@@ -151,7 +157,7 @@
       "offset_y": 0,
       "frames": 1,
       "sha256": "1a7bf88e208d7e49014747e3e500d349f891a998ae0095f5feb8ff38e7196761",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "22",
@@ -210,10 +216,13 @@
       "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
       "blend_mode": "screen",
       "layer": "l4_fx_light",
-      "background": "black_#000000"
+      "background": "black_#000000",
+      "approval": "approved",
+      "approved_at": "2026-12-17",
+      "approval_note": "Freigabe durch Nutzer für S01–S04 am 2026-12-17."
     },
     {
-      "file": "tent_led_magenta_full_QA.webp",
+      "file": "tent_led_magenta_full_OK.webp",
       "w": 1920,
       "h": 1080,
       "anchor": "center",
@@ -221,7 +230,7 @@
       "offset_y": 0,
       "frames": 1,
       "sha256": "a02237f394fd23cbc69cc7dd43f85482c880157f9bfc7c8d66115c794e6e4be7",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "23",
@@ -280,10 +289,13 @@
       "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
       "blend_mode": "screen",
       "layer": "l4_fx_light",
-      "background": "black_#000000"
+      "background": "black_#000000",
+      "approval": "approved",
+      "approved_at": "2026-12-17",
+      "approval_note": "Freigabe durch Nutzer für S01–S04 am 2026-12-17."
     },
     {
-      "file": "tent_light_spill_magenta_full_QA.webp",
+      "file": "tent_light_spill_magenta_full_OK.webp",
       "w": 1920,
       "h": 1080,
       "anchor": "center",
@@ -291,7 +303,7 @@
       "offset_y": 0,
       "frames": 1,
       "sha256": "7c73dfbd99e49cd4cfdb90f3639a1f678870b344fd4934c696a9a379ec61c69e",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "16",
@@ -352,10 +364,13 @@
       "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
       "blend_mode": "screen",
       "layer": "l4_fx_light",
-      "background": "black_#000000"
+      "background": "black_#000000",
+      "approval": "approved",
+      "approved_at": "2026-12-17",
+      "approval_note": "Freigabe durch Nutzer für S01–S04 am 2026-12-17."
     },
     {
-      "file": "tent_light_spill_white_full_QA.webp",
+      "file": "tent_light_spill_white_full_OK.webp",
       "w": 1920,
       "h": 1080,
       "anchor": "center",
@@ -363,7 +378,7 @@
       "offset_y": 0,
       "frames": 1,
       "sha256": "c4be8b6dd6e9c17ab34e8537b09640b412326b89957dc328f9f5d6676e650df4",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "15",
@@ -423,10 +438,13 @@
       "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
       "blend_mode": "screen",
       "layer": "l4_fx_light",
-      "background": "black_#000000"
+      "background": "black_#000000",
+      "approval": "approved",
+      "approved_at": "2026-12-17",
+      "approval_note": "Freigabe durch Nutzer für S01–S04 am 2026-12-17."
     },
     {
-      "file": "window_sunbeams_morning_full_QA.webp",
+      "file": "window_sunbeams_morning_full_OK.webp",
       "w": 1920,
       "h": 1080,
       "anchor": "center",
@@ -434,7 +452,7 @@
       "offset_y": 0,
       "frames": 1,
       "sha256": "8cef1a68258607476e8d44179c418aca5fccf41b6e40c3056e97ae5ff82d23da",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "17",
@@ -494,7 +512,10 @@
       "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
       "blend_mode": "screen",
       "layer": "l4_fx_light",
-      "background": "black_#000000"
+      "background": "black_#000000",
+      "approval": "approved",
+      "approved_at": "2026-12-17",
+      "approval_note": "Freigabe durch Nutzer für S01–S04 am 2026-12-17."
     }
   ]
 }

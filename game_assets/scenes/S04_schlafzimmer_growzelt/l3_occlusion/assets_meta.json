@@ -1,7 +1,7 @@
 {
   "assets": [
     {
-      "file": "tent_door_frame_fulltrans_QA.webp",
+      "file": "tent_door_frame_fulltrans_OK.webp",
       "w": 1920,
       "h": 1080,
       "anchor": "center",
@@ -9,7 +9,7 @@
       "offset_y": 0,
       "frames": 1,
       "sha256": "2dec5a132ec9f64bca0e1a3f3807139fd7ce6edbd514231d2865e393b21b62d8",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "nr": "19",
@@ -76,7 +76,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 181.0,
+        "contrast_p10": 181,
         "soft_edge_ratio": 0.8545,
         "boundary_to_area_ratio": 0.0106,
         "object_component_count": 1
@@ -85,7 +85,10 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 2446,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S04_schlafzimmer_growzelt/l3_occlusion/tent_door_frame__fulltrans__raw_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S04_schlafzimmer_growzelt/l3_occlusion/tent_door_frame__fulltrans__raw_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S04_schlafzimmer_growzelt/l3_occlusion/tent_door_frame__fulltrans__raw_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-17",
+      "approval_note": "Freigabe durch Nutzer für S01–S04 am 2026-12-17."
     }
   ]
 }
