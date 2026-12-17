@@ -1,6 +1,6 @@
 # GrowCrafter Academy – Seedshop & Keller-Mutterraum (`S02_seedshop`)
 
-- **Datenquelle:** `assets/data/seedshop_catalog.json` (Schema `1.1.0`)
+- **Datenquelle:** `game_assets/runtime/data/seedshop_catalog.json` (Schema `1.1.0`)
 - **Rechtsstand (KCanG):** `2026-12-09` (KCanG § 9 Abs. 1; BayObLG 206 StRR 315/25 (02.02.2026))
 - **Umfang:** **34 Angebote** (**19 Saatgut-Sorten** von 5 fiktiven Breedern + **15 hauseigene In-House-Stecklinge**)
 - **KCanG-Regel im Spiel:**
