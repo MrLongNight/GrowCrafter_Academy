@@ -1,6 +1,6 @@
 # Audio-Inventur – GrowCrafter Academy
 
-**Stand:** 17.12.2026  
+**Stand:** 18.12.2026  
 **Quelle:** GitHub main, Audio-Spezifikation, Audio-Metadaten, Runtime-Manifest, pubspec.yaml, Audio-Service und Asset-Tools.
 
 ## 1. Abgrenzung
@@ -22,7 +22,9 @@ Diese Inventur umfasst ausschließlich **Game-Audio**: UI-Sounds, Gameplay-SFX, 
 | Vergleichs-Samples | 16 laut archiviertem Struktur-Audit | Archiv/Kandidaten | Nicht als Runtime-Audio behandeln |
 | Incompetech-Musik | 2 MP3 | Archiv/Kandidaten | CC BY 4.0, Attribution nötig; nicht für Runtime freigegeben |
 
-**Wichtig zum Status:** Die 40 SFX und 5 Musikdateien stehen in ihren assets_meta.json-Dateien auf QA; sie sind keine _OK-Freigaben. Der Runtime-Manifestbestand enthält derzeit keine Audioeinträge. Die Runtime-Musikvarianten, die im Lizenzregister unter game_assets/runtime/audio/music/variants/ erwähnt werden, müssen separat gegen den tatsächlichen Dateibestand und die aktuelle pubspec.yaml abgeglichen werden; sie werden deshalb nicht in die 5 QA-Quelltracks eingerechnet.
+**Wichtig zum Status:** Die 40 SFX und 5 Musikdateien stehen in ihren assets_meta.json-Dateien auf QA; sie sind keine _OK-Freigaben. Der Runtime-Manifestbestand enthält derzeit keine Audioeinträge. Die im Lizenzregister erwähnten `game_assets/runtime/audio/music/variants/*.ogg` sind im aktuell geprüften Runtime-Verzeichnis nicht als Dateien nachgewiesen und werden deshalb nicht in die 5 QA-Quelltracks eingerechnet. `pubspec.yaml` deklariert die Runtime-Ordner, aber die Audio-Unterordner enthalten derzeit keine nachgewiesenen freigegebenen Tracks.
+
+**Metadaten-/Lizenzlücke (Audit 18.12.2026):** Die aktuellen `assets_meta.json`-Einträge enthalten technische Felder (Datei, Dauer, Sample-Rate, Kanäle, Codec, Lautheit/Peak, SHA-256, Status), aber keine individuellen Felder für `source`, `creator`, `license` und `attribution`. Die Lizenzgrundlagen stehen teils zentral in `docs/legal/licenses.md` und Lizenztexten im Archiv bzw. Audioordner. Vor einer `_OK`-Promotion muss jede Datei eindeutig auf ihren Herkunftsnachweis abgebildet werden; ein bloßer CC0-Lizenztext im Ordner belegt nicht automatisch die Lizenz jeder einzelnen Audiodatei. Alle 45 vorhandenen QA-Dateien bleiben bis dahin gesperrt.
 
 ## 3. Bereits vorhandene Dateien – gruppiert
 
@@ -50,7 +52,7 @@ Alle fünf Tracks sind als eigene Musik-Kandidaten vorhanden. Vor Freigabe: auf 
 
 ## 4. Radio-Musik – Erweiterung des Bestands
 
-Die fünf vorhandenen Musikdateien sind QA-Kandidaten und werden nicht als freigegebene Radio-Rotation gezählt. Für das Radio-MVP sind vier Profile vorgesehen: Deep House, Dub Techno, Electronica/Minimal und Late Night Jazz/Nu Jazz. Pro Profil zunächst vier vollständige Tracks à 3:30–4:30 Minuten generieren und anhören; anschließend auf 5–8 freigegebene Titel pro Sender ausbauen. Radio-Tracks sind vollständige Songs und werden als `__track_NEW` / `_track_QA` verwaltet, nicht als nahtlos loopbare `loop`-Assets. Der erste ACE-Step-Workflow-Batch nutzt 240 Sekunden pro Titel und konvertiert nach OGG-Vorbis-QA.
+Die fünf vorhandenen Musikdateien sind QA-Kandidaten und werden nicht als freigegebene Radio-Rotation gezählt. Der implementierte Katalog definiert fünf Profile: Deep House, Dub Techno, Electronic/Melodic/Leftfield, Late Night Jazz/Nu Jazz sowie Downtempo/Trip-Hop/Ambient Electronica. Pro Profil zunächst vier vollständige Tracks à 3:30–4:30 Minuten generieren und anhören; anschließend auf 5–8 freigegebene Titel pro Sender ausbauen. Radio-Tracks sind vollständige Songs und werden als `__track_NEW` / `_track_QA` verwaltet, nicht als nahtlos loopbare `loop`-Assets. Der erste ACE-Step-Workflow-Batch nutzt 240 Sekunden pro Titel und konvertiert nach OGG-Vorbis-QA.
 
 ## 5. Fehlende Game-Audio-Assets – Produktionsliste
 
