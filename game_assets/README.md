@@ -1,7 +1,7 @@
 # Game Assets – Einheitliche Arbeits- & Ablagekonvention
 
 `game_assets/` ist die **einzige Arbeits- und QA-Zone** für alle Grafik- und Audio-Assets von *GrowCrafter Academy*.
-`assets/` ist ausschließlich der **Flutter-Runtime-Ordner** und wird erst aus freigegebenen `*_OK.webp`- und `*_OK.ogg`-Dateien befüllt.
+`game_assets/runtime/` ist der **einzige Flutter-Runtime-Ordner**. Es gibt keine parallelen `assets/`- oder `old_assets/`-Wurzeln mehr. Historische Dateien bleiben unter `game_assets/archive/old_assets/` erhalten.
 
 ---
 
@@ -19,7 +19,7 @@ Unbearbeitete Originale (`*_NEW`) und verarbeitete Ergebnisse (`*_QA`, `*_FAIL`,
 
 ```text
 game_assets/
-├── README.md                  # Diese Kurzreferenz
+├── README.md                  # Diese Kurzreferenz\n├── runtime/                   # Einziger Flutter-Bundle-Ordner (data/, content/, manifest.json, scenes/, sprites/, audio/)\n├── archive/old_assets/        # Vollständig erhaltenes historisches Altmaterial
 ├── import_queue.json          # Download-Queue für ChatGPT / Game Asset Studio URLs
 ├── style_anchors/             # 2–3 verbindliche Stil-Referenzbilder
 ├── scenes/                    # Alle 11 Szenen + _shared (maximal 1 Unterebene!)
@@ -75,7 +75,7 @@ game_assets/
 | `_NEW` | Neu heruntergeladen / generiert, unbearbeitet |
 | `_QA` | Durch GitHub Action verarbeitet & technisch vorgeprüft, wartet auf deine Sicht-/Hörprüfung |
 | `_FAIL` | Automatisch oder manuell beanstandet → Nacharbeit erforderlich (Grund in `QA_REPORT.md`) |
-| `_OK` | Von dir freigegeben → einzig gültiger Status für den Export nach `assets/` |
+| `_OK` | Von dir freigegeben → einzig gültiger Status für den Export nach `game_assets/runtime/` |
 
 ---
 
@@ -101,4 +101,4 @@ poster_02__trans__s_NEW.png           # ALLEIN -> sofort sichtbar: noch nicht ve
 3. Der Einzelszenen-Workflow `.github/workflows/assets-process-one-scene.yml` nutzt standardmäßig die optimierte zweistufige Magenta-Freistellung (`two-pass` / `two_pass_v1`, umschaltbar auf `legacy`) inklusive inhaltsbewusster Raster-Gutter-Erkennung, Alpha-Diagnose-Bögen und Inkremental-Ledger; `.github/workflows/assets-process-chroma.yml` steht weiterhin als dedizierter Zwei-Pass-Workflow zur Verfügung, und `.github/workflows/assets-process-batch.yml` deckt Batch-Läufe ab. Alle Asset-Workflows starten ausschließlich per `workflow_dispatch`. QA-Freigabe (`_OK`) und Runtime-Promotion bleiben manuell.
 3. Bei `*_FAIL` bessert ChatGPT max. 1× nach.
 4. Du prüfst am Ende eines Batches nur die fertigen `*_QA`-Dateien (oder Kontaktbögen) und gibst `_OK` frei.
-5. `tool/assets/sync_ok_to_runtime.py` übernimmt ausschließlich `*_OK`-Dateien in den Flutter-Ordner `assets/`.
+5. `tool/assets/sync_ok_to_runtime.py` übernimmt ausschließlich `*_OK`-Dateien in den Flutter-Ordner `game_assets/runtime/`.
