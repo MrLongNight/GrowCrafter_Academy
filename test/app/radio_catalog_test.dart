@@ -23,9 +23,18 @@ void main() {
         RadioCatalog.stationById('night_electronica')?.genre,
         contains('Melodic'),
       );
-      expect(RadioCatalog.stationById('jazz_lounge')?.genre, contains('Jazz'));
-      expect(RadioCatalog.stationById('afterglow')?.genre, contains('Trip-Hop'));
-      expect(RadioCatalog.stations.every((station) => station.tracks.isEmpty), isTrue);
+      expect(
+        RadioCatalog.stationById('jazz_lounge')?.genre,
+        contains('Jazz'),
+      );
+      expect(
+        RadioCatalog.stationById('afterglow')?.genre,
+        contains('Trip-Hop'),
+      );
+      expect(
+        RadioCatalog.stations.every((station) => station.tracks.isEmpty),
+        isTrue,
+      );
       expect(RadioCatalog.stationById('unknown'), isNull);
     });
   });
@@ -48,8 +57,7 @@ void main() {
       );
 
       final played = <String>[
-        for (var i = 0; i < 4; i++)
-          rotation.nextTrack(randomIndex: 0)!.id,
+        for (var i = 0; i < 4; i++) rotation.nextTrack(randomIndex: 0)!.id,
       ];
 
       expect(played.toSet(), hasLength(4));
@@ -58,7 +66,9 @@ void main() {
     });
 
     test('small playlists do not repeat the current track when possible', () {
-      final rotation = RadioRotation(tracks: <RadioTrack>[_track('a'), _track('b')]);
+      final rotation = RadioRotation(
+        tracks: <RadioTrack>[_track('a'), _track('b')],
+      );
       final first = rotation.nextTrack(randomIndex: 0);
       final second = rotation.nextTrack(randomIndex: 0);
       expect(first?.id, 'a');
