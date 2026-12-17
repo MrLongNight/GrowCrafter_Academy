@@ -44,6 +44,29 @@ void main() {
     });
   }
 
+  test('publishes the committed state after each foreground tick', () {
+    final clock = FakeClock(start);
+    final container = ProviderContainer(
+      overrides: [clockProvider.overrideWithValue(clock)],
+    );
+    addTearDown(container.dispose);
+    final session = container.read(gameSessionProvider.notifier);
+    session.currentState = GameState.initial(nowUtc: start, rng: SeededRng(7));
+    GameState? observed;
+    final ticker = ForegroundTicker(
+      session: session,
+      clock: clock,
+      onStateUpdated: (state) => observed = state,
+    );
+
+    ticker.start();
+    clock.advance(const Duration(seconds: 1));
+    ticker.tick();
+
+    expect(observed, same(session.state));
+    ticker.dispose();
+  });
+
   test('credits a shift completed during foreground ticking', () {
     final shiftEnd = DateTime.utc(2026, 12, 9, 17);
     final clock = FakeClock(shiftEnd.subtract(const Duration(seconds: 1)));
