@@ -1,6 +1,6 @@
 # Gemini-MVP-Asset-Tracking
 
-Stand: 2026-12-17 · Aktiver Tracker für den Gemini-basierten MVP-Asset-Workflow.
+Stand: 2026-12-18 · Aktiver Tracker für den Gemini-basierten MVP-Asset-Workflow.
 
 ## Verbindlicher Workflow
 
@@ -68,4 +68,10 @@ Insbesondere gelten weiterhin:
 
 - CI-Alpha-Bounds-Bericht #50170440063 technisch ausgewertet: 81/81 modulare Assets vermessen; 48 Gesichtssprites je 120×90 px, 33 übrige Assets mit individuellen Abmessungen. Randkontakt der Alpha-Bounds bei 34/48 Gesichtssprites links/rechts und 15/48 oben/unten als visueller Prüfhinweis dokumentiert; keine Pivot-Koordinaten daraus abgeleitet. Full-Body-Referenz nicht im Bericht enthalten.
 
-**Kalibrierungsgrenze / offene QA:** Alpha-Bounds dürfen nicht als anatomische Gelenkpivots interpretiert werden. Noch offen sind die visuelle Einzelprüfung der 48 randberührenden Gesichts-Crops, die Konsistenz-/Nutzungsprüfung der unterschiedlichen Canvas-Größen, die separate Vermessung des Full-Body-Sprites und die anatomischen Anschlusskoordinaten. Keine Asset-Datei wurde im Audit verändert.
+**Visuelle Stichprobe und Full-Body-Messung (2026-12-18):**
+- Alle 7 Quell-Master-Sheets wurden visuell stichprobenartig geprüft und technisch vermessen: jedes Sheet ist **2720×1530 px (16:9)**. Die JPG-Master zeigen den laut Quellmanifest vorgesehenen Magenta-Chroma-Key-Hintergrund (`#FF00FF`); daraus darf keine Aussage über Runtime-Transparenz abgeleitet werden.
+- Die Runtime-Referenz `c01_character-male_full_front.webp` misst **88×257 px**. Der WebP-Extended-Header weist einen Alpha-Kanal aus. Das Seitenverhältnis (0,342) stimmt mit der im Walker-Code dokumentierten Proportion überein. Das Quellmanifest nennt 480 px Ziel-Stehhöhe; bei exakt 480 px Ausgabehöhe entspräche dies einer Skalierung um ca. **1,87×**. Ob dadurch auf realen Geräten sichtbare Weichzeichnung entsteht, ist noch durch Geräte-Sichtprüfung zu klären.
+- Repräsentative Runtime-Dateien aus Körper, Kopf und Gesicht wurden visuell geöffnet. Die Dateien besitzen Alpha-Freistellung. Bei mehreren modularen Stichproben ist ein **grünlicher Saum an Außenkonturen** sichtbar. Das ist ein Qualitätsprüfhinweis (mögliche Kanten-/Keying-Artefakte), aber noch keine pauschale Fehlerdiagnose; keine Datei wurde retuschiert oder ersetzt.
+- Die Master-Sheet-Canvas-Konsistenz ist damit technisch bestätigt. Die 48 Gesichtscrops wurden nicht einzeln visuell abgenommen; die zuvor gemessenen Randkontakte bleiben bis zur Einzelprüfung offen.
+
+**Kalibrierungsgrenze / offene QA:** Alpha-Bounds dürfen nicht als anatomische Gelenkpivots interpretiert werden. Offen bleiben die vollständige Sichtprüfung der randberührenden Gesichtscrops und Kontursäume, die Bewertung der Full-Body-Schärfe bei der tatsächlichen Geräte-Ausgabegröße sowie die anatomischen Anschlusskoordinaten. Die frühere Nutzer-/Pipeline-Freigabe der C01-Assets bleibt als Freigabestatus bestehen; sie hebt diese zusätzliche Rig-/Qualitätsprüfung nicht auf. Keine Asset-Datei wurde im Audit verändert.
