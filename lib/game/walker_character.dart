@@ -275,6 +275,7 @@ class _WalkerCharacterState extends State<WalkerCharacter>
                           C01CharacterSprite(
                             key: const Key('c01-walker-character'),
                             walkPhase: walkPhase,
+                            walking: _controller.isAnimating,
                           ),
                     ),
                   ),
