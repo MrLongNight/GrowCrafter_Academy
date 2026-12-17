@@ -17,9 +17,6 @@ def _resolve_license_file(root: Path, explicit: Path | None) -> Path:
     local_license = root / "sfx" / "PIXELARTVFX-CC0-LICENSE.txt"
     if local_license.is_file():
         return local_license
-    legacy_license = Path("old_assets/audio/sfx/PIXELARTVFX-CC0-LICENSE.txt")
-    if root == Path("game_assets/audio") and legacy_license.is_file():
-        return legacy_license
     return local_license
 
 
