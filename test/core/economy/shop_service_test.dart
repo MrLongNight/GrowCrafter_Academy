@@ -9,7 +9,7 @@ import 'package:growcrafter_academy/core/economy/wallet.dart';
 
 Future<ShopCatalog> _loadCatalog() async {
   final decoded = jsonDecode(
-    await File('assets/data/catalog.json').readAsString(),
+    await File('game_assets/runtime/data/catalog.json').readAsString(),
   ) as Map<String, Object?>;
   return ShopCatalog.fromJson(decoded);
 }
