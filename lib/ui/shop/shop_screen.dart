@@ -58,10 +58,10 @@ class _ShopScreenState extends ConsumerState<ShopScreen>
 
   Future<_ShopData> _loadShopData() async {
     final catalogJson = jsonDecode(
-      await rootBundle.loadString('assets/data/catalog.json'),
+      await rootBundle.loadString('game_assets/runtime/data/catalog.json'),
     ) as Map<String, Object?>;
     final unlockJson = jsonDecode(
-      await rootBundle.loadString('assets/data/course_unlock_map.json'),
+      await rootBundle.loadString('game_assets/runtime/data/course_unlock_map.json'),
     ) as Map<String, Object?>;
     return _ShopData(
       catalog: ShopCatalog.fromJson(catalogJson),
