@@ -1,0 +1,63 @@
+"""Tests for the isolated character Drive importer."""
+import tempfile
+import unittest
+from pathlib import Path
+
+from sync_character_assets import CHARACTER_FOLDERS, import_character_tree, validate_character_root
+
+
+class CharacterImportTests(unittest.TestCase):
+    def make_source(self, root: Path) -> Path:
+        root.mkdir(parents=True)
+        for folder in CHARACTER_FOLDERS:
+            directory = root / folder
+            directory.mkdir()
+            (directory / "body.png").write_bytes(folder.encode("utf-8"))
+        return root
+
+    def test_imports_ten_folders_only_to_central_character_directory(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            source = self.make_source(base / "download")
+            assets = base / "game_assets"
+            scene = assets / "scenes" / "S01_growshop"
+            scene.mkdir(parents=True)
+            sentinel = scene / "keep.txt"
+            sentinel.write_text("unchanged", encoding="utf-8")
+            result = import_character_tree(source, assets)
+            self.assertEqual(result["copied"], 10)
+            for folder in CHARACTER_FOLDERS:
+                self.assertEqual(
+                    (assets / "sprites" / "characters" / folder / "body.png").read_bytes(),
+                    folder.encode("utf-8"),
+                )
+            self.assertEqual(sentinel.read_text(encoding="utf-8"), "unchanged")
+
+    def test_rejects_missing_canonical_character_folder(self):
+        with tempfile.TemporaryDirectory() as temp:
+            source = self.make_source(Path(temp) / "download")
+            (source / CHARACTER_FOLDERS[-1]).rmdir()
+            with self.assertRaisesRegex(ValueError, "Missing required character folder"):
+                validate_character_root(source)
+
+    def test_refuses_to_overwrite_different_existing_asset(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            source = self.make_source(base / "download")
+            target = base / "game_assets" / "sprites" / "characters" / CHARACTER_FOLDERS[0]
+            target.mkdir(parents=True)
+            (target / "body.png").write_bytes(b"different")
+            with self.assertRaisesRegex(ValueError, "Refusing to overwrite"):
+                import_character_tree(source, base / "game_assets")
+
+    def test_dry_run_does_not_create_destination_files(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            source = self.make_source(base / "download")
+            result = import_character_tree(source, base / "game_assets", dry_run=True)
+            self.assertEqual(result["copied"], 10)
+            self.assertFalse((base / "game_assets" / "sprites" / "characters").exists())
+
+
+if __name__ == "__main__":
+    unittest.main()
