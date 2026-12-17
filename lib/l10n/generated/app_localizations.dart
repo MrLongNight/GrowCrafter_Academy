@@ -2721,6 +2721,420 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'{hours} Std.'**
   String settings_reminders_interval_hours(int hours);
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Charakter'**
+  String get character_selection_title;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Wähle deinen Spielercharakter für den Start. Im MVP steht eine Figur zur Verfügung.'**
+  String get character_selection_description;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'MVP-Charakter'**
+  String get character_selection_name;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Charakter begleitet dich durch dein Zuhause und deine Academy.'**
+  String get character_selection_character_description;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Weitere Charaktere folgen in einem späteren Update.'**
+  String get character_selection_future_label;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter'**
+  String get character_selection_continue;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Growshop'**
+  String get world_scene_growshop;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Seedshop'**
+  String get world_scene_seedshop;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Wohnzimmer'**
+  String get world_scene_living_room;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Schlafzimmer & Growzelt'**
+  String get world_scene_bedroom;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Warenlager'**
+  String get world_scene_job_warehouse;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Entsorgungsstation'**
+  String get world_scene_disposal_station;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Karte'**
+  String get world_hud_map;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Rucksack'**
+  String get world_hud_backpack;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'GrowLink'**
+  String get world_hud_phone;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Einstellungen'**
+  String get world_hud_settings;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Academy-Tablet'**
+  String get world_hud_tablet;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Tagebuch'**
+  String get world_hud_notebook;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Schlafzimmer'**
+  String get world_hud_bedroom_door;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Wohnung verlassen'**
+  String get world_hud_apartment_door;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Schicht starten'**
+  String get world_hud_start_shift;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Überschuss entsorgen'**
+  String get world_hud_dispose_surplus;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Wohin möchtest du gehen?'**
+  String get world_hud_navigation_title;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurück'**
+  String get world_hud_back;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Spielercharakter'**
+  String get world_hud_character;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Szenenillustration wird als Ersatzdarstellung angezeigt.'**
+  String get world_hud_asset_fallback;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Coins: {count}'**
+  String world_hud_coins(int count);
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Spielzeit: {time}'**
+  String world_hud_time(String time);
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Growzelt gehen'**
+  String get tent_open_action;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Du gehst zum Growzelt …'**
+  String get tent_opening_action;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Zelt schließen'**
+  String get tent_close_action;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Abluft & Aktivkohlefilter'**
+  String get tent_zone_ceiling;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Lampe'**
+  String get tent_zone_lamp;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Sensoren, Controller & Lüfter'**
+  String get tent_zone_pole_wall;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Pflanzen ({count}/3)'**
+  String tent_zone_plants(int count);
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Werkzeuge & Zubehör'**
+  String get tent_zone_utility;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Fingerprobe hilft dir, die Feuchtigkeit des Substrats einzuschätzen.'**
+  String get tent_finger_check;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Reißverschluss des Zelts wird geöffnet.'**
+  String get tent_zip_opening;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Kein Funksensor oder Smart-Controller gekoppelt'**
+  String get growlink_no_sensor_title;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Prüfe das Zelt direkt vor Ort. Ohne passende Hardware sind keine Messwerte aus der Ferne verfügbar.'**
+  String get growlink_no_sensor_body;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Verbundene Messwerte'**
+  String get growlink_readings_title;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch keine Messwerte empfangen.'**
+  String get growlink_no_readings;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Alarmkanäle'**
+  String get growlink_alarm_channels;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Ruhezeit (UTC)'**
+  String get growlink_quiet_hours;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Manuelle Erinnerung'**
+  String get growlink_manual_reminder;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Aus'**
+  String get growlink_reminder_off;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle 6 Stunden'**
+  String get growlink_reminder_every_six_hours;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle 12 Stunden'**
+  String get growlink_reminder_every_twelve_hours;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Täglich'**
+  String get growlink_reminder_daily;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Von'**
+  String get growlink_from;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Bis'**
+  String get growlink_until;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Minimum'**
+  String get growlink_minimum;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Maximum'**
+  String get growlink_maximum;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Wartezeit'**
+  String get growlink_cooldown;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'{count} Minuten'**
+  String growlink_minutes(int count);
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Temperatur zu hoch'**
+  String get growlink_channel_temp_high;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Temperatur zu niedrig'**
+  String get growlink_channel_temp_low;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Luftfeuchte zu hoch'**
+  String get growlink_channel_humidity_high;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Luftfeuchte zu niedrig'**
+  String get growlink_channel_humidity_low;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'VPD außerhalb des Bereichs'**
+  String get growlink_channel_vpd;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Lichtzyklus'**
+  String get growlink_channel_light_cycle;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Lüfterstatus'**
+  String get growlink_channel_fan;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Substratfeuchte'**
+  String get growlink_channel_substrate_moisture;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'pH-Wert'**
+  String get growlink_channel_ph;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'EC-Wert'**
+  String get growlink_channel_ec;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Blatttemperatur'**
+  String get growlink_channel_leaf_temp;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'CO₂-Wert'**
+  String get growlink_channel_co2;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Stromversorgung'**
+  String get growlink_channel_power;
+
+  /// Localized label or message used by the Game-First comic interface.
+  ///
+  /// In de, this message translates to:
+  /// **'Für die schriftliche Leseansicht wird das Gerät ins Hochformat gedreht. Beim Verlassen kehrt das Spiel ins Querformat zurück.'**
+  String get ebook_portrait_hint;
 }
 
 class _AppLocalizationsDelegate

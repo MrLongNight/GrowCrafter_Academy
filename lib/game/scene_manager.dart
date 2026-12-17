@@ -4,14 +4,19 @@ import 'dart:ui' as ui;
 enum SceneId {
   /// Growshop interior.
   s01Growshop('S01_growshop'),
+
   /// Seedshop and mother-plant room.
   s02Seedshop('S02_seedshop'),
+
   /// Player living room and home hub.
   s03Wohnzimmer('S03_wohnzimmer'),
+
   /// Bedroom and interactive grow tent.
   s04SchlafzimmerGrowzelt('S04_schlafzimmer_growzelt'),
+
   /// Warehouse shift.
   s09JobLager('S09_job_lager'),
+
   /// Legal excess-disposal station.
   s10Entsorgung('S10_entsorgung');
 
@@ -69,23 +74,23 @@ final class SceneViewport {
   }
 
   /// Resolves a normalized [0..1] rect into pixel coordinates in [stageRect].
-  static ui.Rect resolveNormalizedRect(
-    ui.Rect stageRect,
-    ui.Rect normalized,
-  ) => ui.Rect.fromLTWH(
-    stageRect.left + normalized.left * stageRect.width,
-    stageRect.top + normalized.top * stageRect.height,
-    normalized.width * stageRect.width,
-    normalized.height * stageRect.height,
-  );
+  static ui.Rect resolveNormalizedRect(ui.Rect stageRect, ui.Rect normalized) =>
+      ui.Rect.fromLTWH(
+        stageRect.left + normalized.left * stageRect.width,
+        stageRect.top + normalized.top * stageRect.height,
+        normalized.width * stageRect.width,
+        normalized.height * stageRect.height,
+      );
 }
 
 /// Daylight period used to select sky plates and lighting overlays.
 enum SceneDayPeriod {
   /// Daylight, 06:00–17:59.
   day,
+
   /// Evening, 18:00–20:59.
   evening,
+
   /// Night, 21:00–05:59.
   night,
 }

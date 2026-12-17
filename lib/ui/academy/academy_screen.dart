@@ -201,34 +201,41 @@ class _AcademyScreenState extends ConsumerState<AcademyScreen> {
           ],
         ],
       ),
-      body: LayoutBuilder(builder: (context, constraints) => ComicTabletFrame(child: SizedBox(height: constraints.maxHeight - 46, child: FutureBuilder<AcademySkillTree>(
-        future: _treeFuture,
-        builder: (context, snapshot) {
-          if (snapshot.hasError) {
-            return Center(
-              // l10n-ignore: diagnostic asset load error
-              child: Text('${snapshot.error}'),
-            );
-          }
-          if (!snapshot.hasData) {
-            return const Center(child: CircularProgressIndicator());
-          }
-          final tree = snapshot.data!;
-          if (_selectedUnit != null && _selectedStage != null) {
-            return _buildUnitReader(
-              context,
-              tree,
-              _selectedStage!,
-              _selectedUnit!,
-              progress,
-              examsEnabled,
-              lang,
-              game,
-            );
-          }
-          return _buildTrackOverview(context, tree, progress);
-        },
-      )))),
+      body: LayoutBuilder(
+        builder: (context, constraints) => ComicTabletFrame(
+          child: SizedBox(
+            height: constraints.maxHeight - 46,
+            child: FutureBuilder<AcademySkillTree>(
+              future: _treeFuture,
+              builder: (context, snapshot) {
+                if (snapshot.hasError) {
+                  return Center(
+                    // l10n-ignore: diagnostic asset load error
+                    child: Text('${snapshot.error}'),
+                  );
+                }
+                if (!snapshot.hasData) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+                final tree = snapshot.data!;
+                if (_selectedUnit != null && _selectedStage != null) {
+                  return _buildUnitReader(
+                    context,
+                    tree,
+                    _selectedStage!,
+                    _selectedUnit!,
+                    progress,
+                    examsEnabled,
+                    lang,
+                    game,
+                  );
+                }
+                return _buildTrackOverview(context, tree, progress);
+              },
+            ),
+          ),
+        ),
+      ),
     );
   }
 

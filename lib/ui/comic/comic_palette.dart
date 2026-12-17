@@ -24,7 +24,7 @@ abstract final class ComicPalette {
   static const Color orange = Color(0xFFF28C28);
 
   /// Deep blue accent.
-  static const Color blue = Color(0xFF1F65AD);
+  static const Color blue = Color(0xFF1B5799);
 
   /// Light blue accent.
   static const Color blueLight = Color(0xFF4C9BE8);

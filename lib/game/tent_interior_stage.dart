@@ -2,7 +2,12 @@ import 'package:flutter/material.dart';
 
 /// Interactive two-step bedroom and tent stage with a procedural comic fallback.
 class TentInteriorStage extends StatefulWidget {
-  const TentInteriorStage({required this.onZoneSelected, this.onOpenTent, this.plantCount = 0, super.key});
+  const TentInteriorStage({
+    required this.onZoneSelected,
+    this.onOpenTent,
+    this.plantCount = 0,
+    super.key,
+  });
   final ValueChanged<TentZone> onZoneSelected;
   final VoidCallback? onOpenTent;
   final int plantCount;
@@ -34,44 +39,97 @@ class _TentInteriorStageState extends State<TentInteriorStage> {
   Widget build(BuildContext context) => AspectRatio(
     aspectRatio: 16 / 9,
     child: DecoratedBox(
-      decoration: BoxDecoration(color: const Color(0xFFF2D9B3), border: Border.all(color: const Color(0xFF3B2A20), width: 4), borderRadius: BorderRadius.circular(14)),
-      child: Stack(children: [
-        Positioned.fill(child: CustomPaint(painter: _TentRoomPainter(isOpen: _isOpen))),
-        if (!_isOpen) ...[
-          Center(child: Semantics(button: true, label: 'Zum Growzelt gehen', child: FilledButton.icon(
-            key: const Key('tent-open'), onPressed: _approaching ? null : _openTent,
-            icon: const Icon(Icons.directions_walk), label: Text(_approaching ? 'Zum Zelt gehen …' : 'Zum Zelt gehen'),
-          ))),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF2D9B3),
+        border: Border.all(color: const Color(0xFF3B2A20), width: 4),
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Stack(
+        children: [
           Positioned.fill(
-            child: IgnorePointer(
-              child: AnimatedAlign(
-                alignment: _approaching ? const Alignment(0, 0.18) : const Alignment(-0.82, 0.78),
-                duration: const Duration(milliseconds: 550),
-                curve: Curves.easeInOut,
-                onEnd: _finishApproach,
-                child: const Icon(Icons.person, size: 38, color: Color(0xFF3B2A20)),
+            child: CustomPaint(painter: _TentRoomPainter(isOpen: _isOpen)),
+          ),
+          if (!_isOpen) ...[
+            Center(
+              child: Semantics(
+                button: true,
+                label: 'Zum Growzelt gehen',
+                child: FilledButton.icon(
+                  key: const Key('tent-open'),
+                  onPressed: _approaching ? null : _openTent,
+                  icon: const Icon(Icons.directions_walk),
+                  label: Text(
+                    _approaching ? 'Zum Zelt gehen …' : 'Zum Zelt gehen',
+                  ),
+                ),
               ),
             ),
-          ),
-        ] else ...[
-          _zoneButton(TentZone.ceiling, 'Abluft', const Alignment(0, -0.78)),
-          _zoneButton(TentZone.lamp, 'Lampe', const Alignment(0, -0.25)),
-          _zoneButton(TentZone.poleWall, 'Sensoren & Lüfter', const Alignment(-0.72, 0.1)),
-          _zoneButton(TentZone.floorPots, 'Pflanzen (' + widget.plantCount.toString() + '/3)', const Alignment(0, 0.32)),
-          _zoneButton(TentZone.floorUtility, 'Werkzeuge', const Alignment(0.72, 0.32)),
-          Positioned(left: 8, top: 8, child: IconButton.filledTonal(key: const Key('tent-close'), tooltip: 'Zelt schließen', onPressed: () => setState(() => _isOpen = false), icon: const Icon(Icons.arrow_back))),
+            Positioned.fill(
+              child: IgnorePointer(
+                child: AnimatedAlign(
+                  alignment: _approaching
+                      ? const Alignment(0, 0.18)
+                      : const Alignment(-0.82, 0.78),
+                  duration: const Duration(milliseconds: 550),
+                  curve: Curves.easeInOut,
+                  onEnd: _finishApproach,
+                  child: const Icon(
+                    Icons.person,
+                    size: 38,
+                    color: Color(0xFF3B2A20),
+                  ),
+                ),
+              ),
+            ),
+          ] else ...[
+            _zoneButton(TentZone.ceiling, 'Abluft', const Alignment(0, -0.78)),
+            _zoneButton(TentZone.lamp, 'Lampe', const Alignment(0, -0.25)),
+            _zoneButton(
+              TentZone.poleWall,
+              'Sensoren & Lüfter',
+              const Alignment(-0.72, 0.1),
+            ),
+            _zoneButton(
+              TentZone.floorPots,
+              'Pflanzen (' + widget.plantCount.toString() + '/3)',
+              const Alignment(0, 0.32),
+            ),
+            _zoneButton(
+              TentZone.floorUtility,
+              'Werkzeuge',
+              const Alignment(0.72, 0.32),
+            ),
+            Positioned(
+              left: 8,
+              top: 8,
+              child: IconButton.filledTonal(
+                key: const Key('tent-close'),
+                tooltip: 'Zelt schließen',
+                onPressed: () => setState(() => _isOpen = false),
+                icon: const Icon(Icons.arrow_back),
+              ),
+            ),
+          ],
         ],
-      ]),
+      ),
     ),
   );
 
   Widget _zoneButton(TentZone zone, String label, Alignment alignment) => Align(
     alignment: alignment,
-    child: Padding(padding: const EdgeInsets.all(6), child: FilledButton.tonal(
-      key: Key('tent-zone-' + zone.name), onPressed: () => widget.onZoneSelected(zone),
-      style: FilledButton.styleFrom(minimumSize: const Size(48, 48), foregroundColor: const Color(0xFF3B2A20), backgroundColor: const Color(0xFFFDF4E5)),
-      child: Text(label, textAlign: TextAlign.center),
-    )),
+    child: Padding(
+      padding: const EdgeInsets.all(6),
+      child: FilledButton.tonal(
+        key: Key('tent-zone-' + zone.name),
+        onPressed: () => widget.onZoneSelected(zone),
+        style: FilledButton.styleFrom(
+          minimumSize: const Size(48, 48),
+          foregroundColor: const Color(0xFF3B2A20),
+          backgroundColor: const Color(0xFFFDF4E5),
+        ),
+        child: Text(label, textAlign: TextAlign.center),
+      ),
+    ),
   );
 }
 
@@ -81,33 +139,110 @@ class _TentRoomPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final ink = Paint()..color = const Color(0xFF3B2A20);
-    canvas.drawRect(Offset.zero & size, Paint()..color = const Color(0xFFE7C69D));
-    canvas.drawRect(Rect.fromLTWH(size.width * .08, size.height * .08, size.width * .84, size.height * .84), Paint()..color = const Color(0xFF2B2B33));
-    canvas.drawRect(Rect.fromLTWH(size.width * .12, size.height * .12, size.width * .76, size.height * .76), Paint()..color = const Color(0xFFC9D1D6));
+    canvas.drawRect(
+      Offset.zero & size,
+      Paint()..color = const Color(0xFFE7C69D),
+    );
+    canvas.drawRect(
+      Rect.fromLTWH(
+        size.width * .08,
+        size.height * .08,
+        size.width * .84,
+        size.height * .84,
+      ),
+      Paint()..color = const Color(0xFF2B2B33),
+    );
+    canvas.drawRect(
+      Rect.fromLTWH(
+        size.width * .12,
+        size.height * .12,
+        size.width * .76,
+        size.height * .76,
+      ),
+      Paint()..color = const Color(0xFFC9D1D6),
+    );
     if (isOpen) {
       // Dynamic lamp suspension and equipment cabling are drawn by the stage,
       // never baked into the product sprites.
-      canvas.drawLine(Offset(size.width * .35, size.height * .25), Offset(size.width * .35, size.height * .35), Paint()..color = const Color(0xFF70777B)..strokeWidth = 3);
-      canvas.drawLine(Offset(size.width * .65, size.height * .25), Offset(size.width * .65, size.height * .35), Paint()..color = const Color(0xFF70777B)..strokeWidth = 3);
-      canvas.drawLine(Offset(size.width * .35, size.height * .35), Offset(size.width * .65, size.height * .35), ink..strokeWidth = 4);
-      final cable = Paint()..color = const Color(0xFF3B2A20)..strokeWidth = 2;
-      canvas.drawPath(Path()..moveTo(size.width * .84, size.height * .46)..lineTo(size.width * .9, size.height * .46)..lineTo(size.width * .9, size.height * .88), cable);
+      canvas.drawLine(
+        Offset(size.width * .35, size.height * .25),
+        Offset(size.width * .35, size.height * .35),
+        Paint()
+          ..color = const Color(0xFF70777B)
+          ..strokeWidth = 3,
+      );
+      canvas.drawLine(
+        Offset(size.width * .65, size.height * .25),
+        Offset(size.width * .65, size.height * .35),
+        Paint()
+          ..color = const Color(0xFF70777B)
+          ..strokeWidth = 3,
+      );
+      canvas.drawLine(
+        Offset(size.width * .35, size.height * .35),
+        Offset(size.width * .65, size.height * .35),
+        ink..strokeWidth = 4,
+      );
+      final cable = Paint()
+        ..color = const Color(0xFF3B2A20)
+        ..strokeWidth = 2;
+      canvas.drawPath(
+        Path()
+          ..moveTo(size.width * .84, size.height * .46)
+          ..lineTo(size.width * .9, size.height * .46)
+          ..lineTo(size.width * .9, size.height * .88),
+        cable,
+      );
       for (final y in [.18, .24]) {
-        canvas.drawLine(Offset(size.width * .14, size.height * y), Offset(size.width * .86, size.height * y), ink..strokeWidth = 5);
+        canvas.drawLine(
+          Offset(size.width * .14, size.height * y),
+          Offset(size.width * .86, size.height * y),
+          ink..strokeWidth = 5,
+        );
       }
-      canvas.drawLine(Offset(size.width * .14, size.height * .5), Offset(size.width * .86, size.height * .5), ink..strokeWidth = 3);
+      canvas.drawLine(
+        Offset(size.width * .14, size.height * .5),
+        Offset(size.width * .86, size.height * .5),
+        ink..strokeWidth = 3,
+      );
       for (var i = 0; i < 3; i++) {
         final x = size.width * (.3 + i * .2);
-        canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(x - 18, size.height * .69, 36, size.height * .16), const Radius.circular(7)), Paint()..color = const Color(0xFFB67B4B));
-        canvas.drawLine(Offset(x, size.height * .69), Offset(x, size.height * .53), Paint()..color = const Color(0xFF3E7F3A)..strokeWidth = 4);
-        canvas.drawCircle(Offset(x - 10, size.height * .57), 8, Paint()..color = const Color(0xFF5FAE4B));
-        canvas.drawCircle(Offset(x + 10, size.height * .59), 8, Paint()..color = const Color(0xFF5FAE4B));
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(
+            Rect.fromLTWH(x - 18, size.height * .69, 36, size.height * .16),
+            const Radius.circular(7),
+          ),
+          Paint()..color = const Color(0xFFB67B4B),
+        );
+        canvas.drawLine(
+          Offset(x, size.height * .69),
+          Offset(x, size.height * .53),
+          Paint()
+            ..color = const Color(0xFF3E7F3A)
+            ..strokeWidth = 4,
+        );
+        canvas.drawCircle(
+          Offset(x - 10, size.height * .57),
+          8,
+          Paint()..color = const Color(0xFF5FAE4B),
+        );
+        canvas.drawCircle(
+          Offset(x + 10, size.height * .59),
+          8,
+          Paint()..color = const Color(0xFF5FAE4B),
+        );
       }
     } else {
-      canvas.drawLine(Offset(size.width * .5, size.height * .1), Offset(size.width * .5, size.height * .91), ink..strokeWidth = 3);
+      canvas.drawLine(
+        Offset(size.width * .5, size.height * .1),
+        Offset(size.width * .5, size.height * .91),
+        ink..strokeWidth = 3,
+      );
       canvas.drawCircle(Offset(size.width * .5, size.height * .52), 5, ink);
     }
   }
+
   @override
-  bool shouldRepaint(covariant _TentRoomPainter oldDelegate) => oldDelegate.isOpen != isOpen;
+  bool shouldRepaint(covariant _TentRoomPainter oldDelegate) =>
+      oldDelegate.isOpen != isOpen;
 }

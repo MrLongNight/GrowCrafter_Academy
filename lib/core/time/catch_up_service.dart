@@ -344,13 +344,18 @@ Map<String, Object?> _encodeCatchUpResult(
   'phaseChanges': result.summary.phaseChanges,
   'warnings': result.summary.warnings.map((warning) => warning.name).toList(),
   'deaths': result.summary.deaths.map((death) => death.name).toList(),
-  'deathEvents': result.events.whereType<PlantDied>().map((event) => {
-    'cause': event.cause.name,
-    'contributingFactors': event.contributingFactors,
-    'learnLinkId': event.learnLinkId,
-    'plantId': event.plantId,
-    'timeSeconds': event.timeSeconds,
-  }).toList(),
+  'deathEvents': result.events
+      .whereType<PlantDied>()
+      .map(
+        (event) => {
+          'cause': event.cause.name,
+          'contributingFactors': event.contributingFactors,
+          'learnLinkId': event.learnLinkId,
+          'plantId': event.plantId,
+          'timeSeconds': event.timeSeconds,
+        },
+      )
+      .toList(),
   'boostExpired': result.events.any((event) => event is BoostExpired),
   'remainingAccumulatorMicros': result.remainingAccumulator.inMicroseconds,
 };

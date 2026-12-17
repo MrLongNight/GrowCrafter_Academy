@@ -70,7 +70,9 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
       _syncFailed = false;
     });
     try {
-      final source = await rootBundle.loadString('game_assets/runtime/data/strains.json');
+      final source = await rootBundle.loadString(
+        'game_assets/runtime/data/strains.json',
+      );
       final catalog = StrainCatalog.fromJsonString(source);
       final initialState = ref.read(gameSessionProvider);
       if (initialState == null) return;
@@ -484,7 +486,9 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
       _syncFailed = false;
     });
     try {
-      final source = await rootBundle.loadString('game_assets/runtime/data/strains.json');
+      final source = await rootBundle.loadString(
+        'game_assets/runtime/data/strains.json',
+      );
       final catalog = StrainCatalog.fromJsonString(source);
       final latestState = ref.read(gameSessionProvider);
       if (latestState == null) return;
@@ -606,37 +610,39 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
           ),
         ],
       ),
-      body: ComicPanel(child: game == null
-          ? const Center(child: CircularProgressIndicator())
-          : ListView(
-              padding: const EdgeInsets.all(16),
-              children: [
-                if (_syncFailed)
-                  Card(
-                    child: ListTile(
-                      leading: const Icon(Icons.warning_amber),
-                      title: Text(localizations.harvest_screen_sync_failed),
+      body: ComicPanel(
+        child: game == null
+            ? const Center(child: CircularProgressIndicator())
+            : ListView(
+                padding: const EdgeInsets.all(16),
+                children: [
+                  if (_syncFailed)
+                    Card(
+                      child: ListTile(
+                        leading: const Icon(Icons.warning_amber),
+                        title: Text(localizations.harvest_screen_sync_failed),
+                      ),
                     ),
-                  ),
-                if (stored.isNotEmpty)
-                  _buildStorageCard(
-                    stored,
-                    localizations,
-                    canComplete: canCompleteHarvest,
-                    isComplete: allCompleted,
-                  ),
-                if (harvests.isEmpty)
-                  Card(
-                    child: Padding(
-                      padding: const EdgeInsets.all(24),
-                      child: Text(localizations.harvest_screen_empty),
+                  if (stored.isNotEmpty)
+                    _buildStorageCard(
+                      stored,
+                      localizations,
+                      canComplete: canCompleteHarvest,
+                      isComplete: allCompleted,
                     ),
-                  ),
-                for (final raw in harvests)
-                  if (raw is Map<String, Object?>)
-                    _buildHarvestCard(raw, localizations),
-              ],
-            )),
+                  if (harvests.isEmpty)
+                    Card(
+                      child: Padding(
+                        padding: const EdgeInsets.all(24),
+                        child: Text(localizations.harvest_screen_empty),
+                      ),
+                    ),
+                  for (final raw in harvests)
+                    if (raw is Map<String, Object?>)
+                      _buildHarvestCard(raw, localizations),
+                ],
+              ),
+      ),
     );
   }
 

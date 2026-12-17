@@ -42,7 +42,9 @@ void main() {
       final fake = _Fake();
       final s = AudioService(
         backend: fake,
-        availableAssets: {'game_assets/runtime/audio/sfx/ui_confirm_oneshot.ogg'},
+        availableAssets: {
+          'game_assets/runtime/audio/sfx/ui_confirm_oneshot.ogg',
+        },
         sfxVolume: 0.5,
       );
       expect(
@@ -51,7 +53,9 @@ void main() {
       );
       await s.play(AudioCue.uiConfirm);
       await s.play(AudioCue.waterPour);
-      expect(fake.played, [('game_assets/runtime/audio/sfx/ui_confirm_oneshot.ogg', 0.5)]);
+      expect(fake.played, [
+        ('game_assets/runtime/audio/sfx/ui_confirm_oneshot.ogg', 0.5),
+      ]);
       s.setSfxVolume(0);
       await s.play(AudioCue.uiConfirm);
       expect(fake.played.length, 1);
@@ -74,9 +78,14 @@ void main() {
         'game_assets/runtime/audio/music/a_loop.ogg',
       });
       expect(s.isAvailable(AudioCue.fanSwitch), isTrue);
-      expect(s.firstAvailableMusicAsset(), 'game_assets/runtime/audio/music/a_loop.ogg');
+      expect(
+        s.firstAvailableMusicAsset(),
+        'game_assets/runtime/audio/music/a_loop.ogg',
+      );
       await s.play(AudioCue.fanSwitch);
-      expect(fake.played, [('game_assets/runtime/audio/sfx/lever_pull_oneshot.ogg', 0.8)]);
+      expect(fake.played, [
+        ('game_assets/runtime/audio/sfx/lever_pull_oneshot.ogg', 0.8),
+      ]);
       s.dispose();
     },
   );

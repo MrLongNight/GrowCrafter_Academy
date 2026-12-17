@@ -130,7 +130,8 @@ abstract final class PlantActions {
     );
     final onHour = timer?.attributes['onHour'];
     final offHour = timer?.attributes['offHour'];
-    final validTimer = onHour is int &&
+    final validTimer =
+        onHour is int &&
         offHour is int &&
         onHour >= 0 &&
         onHour < 24 &&

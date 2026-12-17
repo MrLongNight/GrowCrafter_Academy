@@ -58,11 +58,19 @@ void main() {
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
     await rootBundle.loadString('game_assets/runtime/manifest.json');
-    await rootBundle.loadString('game_assets/runtime/data/growshop_catalog.json');
-    await rootBundle.loadString('game_assets/runtime/data/growshop_equipment_mapping.json');
+    await rootBundle.loadString(
+      'game_assets/runtime/data/growshop_catalog.json',
+    );
+    await rootBundle.loadString(
+      'game_assets/runtime/data/growshop_equipment_mapping.json',
+    );
     await rootBundle.loadString('game_assets/runtime/data/starter_setup.json');
-    await rootBundle.loadString('game_assets/runtime/data/seedshop_catalog.json');
-    await rootBundle.loadString('game_assets/runtime/data/seedshop_strain_mapping.json');
+    await rootBundle.loadString(
+      'game_assets/runtime/data/seedshop_catalog.json',
+    );
+    await rootBundle.loadString(
+      'game_assets/runtime/data/seedshop_strain_mapping.json',
+    );
     await rootBundle.loadString('game_assets/runtime/data/skill_tree.json');
   });
 
@@ -276,9 +284,9 @@ void main() {
       await pumpAfterAssets(tester);
 
       for (final key in const [
-        Key('s01-hotspot-tents'),
-        Key('s01-hotspot-counter'),
-        Key('s01-hotspot-seedshop'),
+        ValueKey<String>('walker-hotspot-growshop-demo-tent'),
+        ValueKey<String>('walker-hotspot-growshop-counter'),
+        ValueKey<String>('walker-hotspot-growshop-seedshop-door'),
       ]) {
         final size = tester.getSize(find.byKey(key));
         expect(size.width, greaterThanOrEqualTo(48));
@@ -300,7 +308,7 @@ void main() {
       await pumpAfterAssets(tester);
 
       final s02Size = tester.getSize(
-        find.byKey(const Key('s02-hotspot-toggle-view')),
+        find.byKey(const ValueKey<String>('walker-hotspot-seedshop-counter')),
       );
       expect(s02Size.width, greaterThanOrEqualTo(48));
       expect(s02Size.height, greaterThanOrEqualTo(48));

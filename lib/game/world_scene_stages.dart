@@ -23,22 +23,31 @@ final class WorldSceneLabels {
 
   /// Living-room scene title.
   final String livingRoom;
+
   /// Warehouse scene title.
   final String jobWarehouse;
+
   /// Disposal scene title.
   final String disposalStation;
+
   /// Notice shown when approved artwork is unavailable.
   final String assetFallback;
+
   /// Accessible label for the Academy tablet hotspot.
   final String tablet;
+
   /// Accessible label for the journal hotspot.
   final String notebook;
+
   /// Accessible label for the bedroom door.
   final String bedroomDoor;
+
   /// Accessible label for the apartment exit.
   final String apartmentDoor;
+
   /// Accessible label for the job-shift hotspot.
   final String startShift;
+
   /// Accessible label for the surplus-disposal hotspot.
   final String disposeSurplus;
 }
@@ -58,17 +67,21 @@ class WorldSceneStages extends StatelessWidget {
 
   /// Approved runtime asset lookup.
   final AssetRegistry registry;
+
   /// Scene whose background is being displayed.
   final SceneId scene;
+
   /// Local hour in the range [0..23].
   final int hourOfDay;
+
   /// Localized scene labels.
   final WorldSceneLabels labels;
 
   @override
   Widget build(BuildContext context) {
     final sceneId = scene.folderName;
-    final base = registry.findSceneFile(sceneId, 'cleanplate_full.webp') ??
+    final base =
+        registry.findSceneFile(sceneId, 'cleanplate_full.webp') ??
         registry.findSceneFile(sceneId, 'opposite_view_full.webp');
     final isLivingRoom = scene == SceneId.s03Wohnzimmer;
     final window = isLivingRoom
@@ -153,11 +166,17 @@ class _FallbackScene extends StatelessWidget {
         fit: StackFit.expand,
         children: [
           const Positioned(
-            left: 0, right: 0, top: 0, height: 62,
+            left: 0,
+            right: 0,
+            top: 0,
+            height: 62,
             child: ColoredBox(color: Color(0xFFE7E8DE)),
           ),
           const Positioned(
-            left: 0, right: 0, bottom: 0, height: 130,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            height: 130,
             child: ColoredBox(color: Color(0xFFC28E5C)),
           ),
           Center(

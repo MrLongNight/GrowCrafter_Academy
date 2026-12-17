@@ -112,7 +112,10 @@ Widget preview() => const Text('Preview');
   test('accepts canonical WebP and OGG runtime media', () async {
     await writeFile('game_assets/runtime/sprites/pot_ingame.webp', 'webp');
     await writeFile('game_assets/runtime/scenes/cleanplate_full.webp', 'webp');
-    await writeFile('game_assets/runtime/audio/sfx/door_close_oneshot.ogg', 'ogg');
+    await writeFile(
+      'game_assets/runtime/audio/sfx/door_close_oneshot.ogg',
+      'ogg',
+    );
     expect(checkProject(project), isEmpty);
   });
 

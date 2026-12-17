@@ -7,9 +7,7 @@ final class _FakeOrientationPlatform implements AppOrientationPlatform {
   SystemUiMode? mode;
 
   @override
-  Future<void> setPreferredOrientations(
-    List<DeviceOrientation> value,
-  ) async {
+  Future<void> setPreferredOrientations(List<DeviceOrientation> value) async {
     orientations = List<DeviceOrientation>.from(value);
   }
 

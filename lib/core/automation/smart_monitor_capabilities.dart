@@ -87,8 +87,9 @@ final class SmartMonitorCapabilityProfile {
 
 /// Catalog-backed hardware capability registry for Smart Monitor.
 final class SmartMonitorCapabilities {
-  SmartMonitorCapabilities._(Map<String, SmartMonitorProductCapability> products)
-    : products = Map<String, SmartMonitorProductCapability>.unmodifiable(
+  SmartMonitorCapabilities._(
+    Map<String, SmartMonitorProductCapability> products,
+  ) : products = Map<String, SmartMonitorProductCapability>.unmodifiable(
         products,
       );
 
@@ -96,9 +97,7 @@ final class SmartMonitorCapabilities {
   factory SmartMonitorCapabilities.fromJson(Map<String, Object?> json) {
     final rawProducts = json['products'];
     if (rawProducts is! List) {
-      throw const FormatException(
-        'Invalid smart monitor products collection.',
-      );
+      throw const FormatException('Invalid smart monitor products collection.');
     }
     final products = <String, SmartMonitorProductCapability>{};
     for (final rawProduct in rawProducts) {

@@ -56,7 +56,9 @@ void main() {
 
       // Scenes without imported assets degrade cleanly to empty lists.
       expect(
-        registry.entriesForScene('S03_wohnzimmer').every((entry) => entry.isApproved),
+        registry
+            .entriesForScene('S03_wohnzimmer')
+            .every((entry) => entry.isApproved),
         isTrue,
       );
       final livingRoomCleanplate = registry.findSceneFile(

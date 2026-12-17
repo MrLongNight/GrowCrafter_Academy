@@ -18,7 +18,9 @@ void main() {
     test(
       'loads the complete versioned skill tree and preserves its data',
       () async {
-        final source = await _readObject('game_assets/runtime/data/skill_tree.json');
+        final source = await _readObject(
+          'game_assets/runtime/data/skill_tree.json',
+        );
         final tree = AcademySkillTree.fromJson(source);
 
         expect(tree.tracks, hasLength(9));
@@ -32,7 +34,9 @@ void main() {
     );
 
     test('rejects duplicate track, stage and unit identifiers', () async {
-      final source = await _readObject('game_assets/runtime/data/skill_tree.json');
+      final source = await _readObject(
+        'game_assets/runtime/data/skill_tree.json',
+      );
       final tracks = source['tracks']! as List<Object?>;
       final duplicateTrack = Map<String, Object?>.from(
         tracks.first! as Map<String, Object?>,
@@ -56,7 +60,9 @@ void main() {
     });
 
     test('rejects malformed track and seminar structures', () async {
-      final source = await _readObject('game_assets/runtime/data/skill_tree.json');
+      final source = await _readObject(
+        'game_assets/runtime/data/skill_tree.json',
+      );
       expect(
         () => AcademySkillTree.fromJson({...source, 'schema_version': '2.0.0'}),
         throwsFormatException,
@@ -127,7 +133,9 @@ void main() {
     });
 
     test('rejects duplicate stage IDs and missing unit identifiers', () async {
-      final source = await _readObject('game_assets/runtime/data/skill_tree.json');
+      final source = await _readObject(
+        'game_assets/runtime/data/skill_tree.json',
+      );
       final duplicateStage =
           jsonDecode(jsonEncode(source)) as Map<String, Object?>;
       final tracks = duplicateStage['tracks']! as List<Object?>;
@@ -190,7 +198,9 @@ void main() {
     test(
       'applies unlock_any_of as OR without changing purchase state',
       () async {
-        final source = await _readObject('game_assets/runtime/data/growshop_catalog.json');
+        final source = await _readObject(
+          'game_assets/runtime/data/growshop_catalog.json',
+        );
         final catalog = ProductCatalog.fromJson(source);
         final product = catalog.productById('tent_t3_01')!;
 
@@ -203,7 +213,9 @@ void main() {
     );
 
     test('rejects unsupported catalogue schema versions', () async {
-      final source = await _readObject('game_assets/runtime/data/growshop_catalog.json');
+      final source = await _readObject(
+        'game_assets/runtime/data/growshop_catalog.json',
+      );
       expect(
         () => ProductCatalog.fromJson({...source, 'schema_version': '2.0.0'}),
         throwsFormatException,
@@ -231,7 +243,9 @@ void main() {
     test(
       'rejects missing product IDs, empty unlock lists and missing brands',
       () async {
-        final source = await _readObject('game_assets/runtime/data/growshop_catalog.json');
+        final source = await _readObject(
+          'game_assets/runtime/data/growshop_catalog.json',
+        );
 
         final missingId =
             jsonDecode(jsonEncode(source)) as Map<String, Object?>;
@@ -277,7 +291,9 @@ void main() {
     test(
       'rejects duplicate product IDs and unknown breeder references',
       () async {
-        final source = await _readObject('game_assets/runtime/data/seedshop_catalog.json');
+        final source = await _readObject(
+          'game_assets/runtime/data/seedshop_catalog.json',
+        );
         final products = source['products']! as List<Object?>;
         expect(
           () => ProductCatalog.fromJson({
@@ -300,7 +316,9 @@ void main() {
     test(
       'rejects malformed entity collections and product references',
       () async {
-        final source = await _readObject('game_assets/runtime/data/growshop_catalog.json');
+        final source = await _readObject(
+          'game_assets/runtime/data/growshop_catalog.json',
+        );
 
         expect(
           () => ProductCatalog.fromJson({...source, 'brands': 'not-an-array'}),
@@ -383,7 +401,9 @@ void main() {
         documented[parts[0]] = int.parse(parts[1]);
       }
 
-      final skillTree = await _readObject('game_assets/runtime/data/skill_tree.json');
+      final skillTree = await _readObject(
+        'game_assets/runtime/data/skill_tree.json',
+      );
       final tracks = skillTree['tracks']! as List<Object?>;
       var stageCount = 0;
       var unitCount = 0;
@@ -397,8 +417,12 @@ void main() {
         }
       }
 
-      final growshop = await _readObject('game_assets/runtime/data/growshop_catalog.json');
-      final seedshop = await _readObject('game_assets/runtime/data/seedshop_catalog.json');
+      final growshop = await _readObject(
+        'game_assets/runtime/data/growshop_catalog.json',
+      );
+      final seedshop = await _readObject(
+        'game_assets/runtime/data/seedshop_catalog.json',
+      );
       final actual = <String, int>{
         'tracks': tracks.length,
         'stages': stageCount,

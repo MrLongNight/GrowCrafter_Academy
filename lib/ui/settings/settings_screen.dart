@@ -196,228 +196,235 @@ class SettingsScreen extends StatelessWidget {
                   child: ComicPanel(
                     padding: EdgeInsets.zero,
                     child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(16, 24, 16, 8),
-                        child: Text(
-                          l10n.settings_screen_language_label,
-                          style: Theme.of(context).textTheme.titleMedium,
-                        ),
-                      ),
-                      _localeTile(
-                        l10n.settings_screen_language_system,
-                        locale == null,
-                        () => onLocaleChanged(null),
-                      ),
-                      _localeTile(
-                        l10n.settings_screen_language_german,
-                        locale == const Locale('de'),
-                        () => onLocaleChanged(const Locale('de')),
-                      ),
-                      _localeTile(
-                        l10n.settings_screen_language_english,
-                        locale == const Locale('en'),
-                        () => onLocaleChanged(const Locale('en')),
-                      ),
-                      const Divider(),
-                      ValueListenableBuilder<SpeedFactor>(
-                        valueListenable: timeFactor,
-                        builder: (context, factor, _) => ListTile(
-                          title: Text(l10n.settings_screen_time_factor_label),
-                          trailing: DropdownButton<SpeedFactor>(
-                            key: const Key('settings-time-factor'),
-                            value: factor,
-                            items: [
-                              DropdownMenuItem(
-                                value: SpeedFactor.x1,
-                                child: Text(
-                                  l10n.settings_screen_time_factor_x1,
-                                ),
-                              ),
-                              DropdownMenuItem(
-                                value: SpeedFactor.x2,
-                                child: Text(
-                                  l10n.settings_screen_time_factor_x2,
-                                ),
-                              ),
-                            ],
-                            onChanged: (next) {
-                              if (next != null) onTimeFactorChanged(next);
-                            },
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(16, 24, 16, 8),
+                          child: Text(
+                            l10n.settings_screen_language_label,
+                            style: Theme.of(context).textTheme.titleMedium,
                           ),
                         ),
-                      ),
-                      const Divider(),
-                      ListTile(
-                        key: const Key('settings-legal-status'),
-                        title: Text(l10n.settings_screen_legal_status),
-                        subtitle: const Text(legalStatusDate),
-                        onTap: () => _showLegalDialog(context, l10n),
-                      ),
-                      const Divider(),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 8,
+                        _localeTile(
+                          l10n.settings_screen_language_system,
+                          locale == null,
+                          () => onLocaleChanged(null),
                         ),
-                        child: Card(
-                          key: const Key('settings-backup-card'),
-                          child: ListTile(
-                            key: const Key('settings-backup-open'),
-                            leading: const Icon(Icons.backup_outlined),
+                        _localeTile(
+                          l10n.settings_screen_language_german,
+                          locale == const Locale('de'),
+                          () => onLocaleChanged(const Locale('de')),
+                        ),
+                        _localeTile(
+                          l10n.settings_screen_language_english,
+                          locale == const Locale('en'),
+                          () => onLocaleChanged(const Locale('en')),
+                        ),
+                        const Divider(),
+                        ValueListenableBuilder<SpeedFactor>(
+                          valueListenable: timeFactor,
+                          builder: (context, factor, _) => ListTile(
+                            title: Text(l10n.settings_screen_time_factor_label),
+                            trailing: DropdownButton<SpeedFactor>(
+                              key: const Key('settings-time-factor'),
+                              value: factor,
+                              items: [
+                                DropdownMenuItem(
+                                  value: SpeedFactor.x1,
+                                  child: Text(
+                                    l10n.settings_screen_time_factor_x1,
+                                  ),
+                                ),
+                                DropdownMenuItem(
+                                  value: SpeedFactor.x2,
+                                  child: Text(
+                                    l10n.settings_screen_time_factor_x2,
+                                  ),
+                                ),
+                              ],
+                              onChanged: (next) {
+                                if (next != null) onTimeFactorChanged(next);
+                              },
+                            ),
+                          ),
+                        ),
+                        const Divider(),
+                        ListTile(
+                          key: const Key('settings-legal-status'),
+                          title: Text(l10n.settings_screen_legal_status),
+                          subtitle: const Text(legalStatusDate),
+                          onTap: () => _showLegalDialog(context, l10n),
+                        ),
+                        const Divider(),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 8,
+                          ),
+                          child: Card(
+                            key: const Key('settings-backup-card'),
+                            child: ListTile(
+                              key: const Key('settings-backup-open'),
+                              leading: const Icon(Icons.backup_outlined),
+                              title: Text(
+                                AppLocalizations.of(context)!
+                                    .settings_extra_backup_import,
+                              ),
+                              subtitle: Text(
+                                AppLocalizations.of(
+                                  context,
+                                )!.settings_extra_supports_android_auto_backup_manually,
+                              ),
+                              trailing: const Icon(Icons.chevron_right),
+                              onTap: () => BackupDialog.show(
+                                context,
+                                onExportSave: onExportSave,
+                                onImportSave: onImportSave,
+                                onPickImportJson: onPickImportJson,
+                              ),
+                            ),
+                          ),
+                        ),
+                        if (onExportLogs != null) ...[
+                          const Divider(),
+                          ListTile(
+                            key: const Key('settings-export-logs'),
+                            leading: const Icon(Icons.description_outlined),
                             title: Text(
                               AppLocalizations.of(context)!
-                                  .settings_extra_backup_import,
+                                  .settings_extra_export_logs,
                             ),
                             subtitle: Text(
                               AppLocalizations.of(
                                 context,
-                              )!.settings_extra_supports_android_auto_backup_manually,
+                              )!.settings_extra_export_local_diagnostic_logs_no,
+                              key: const Key('settings-export-logs-note'),
                             ),
-                            trailing: const Icon(Icons.chevron_right),
-                            onTap: () => BackupDialog.show(
-                              context,
-                              onExportSave: onExportSave,
-                              onImportSave: onImportSave,
-                              onPickImportJson: onPickImportJson,
-                            ),
+                            onTap: () => _handleExportLogs(context),
                           ),
-                        ),
-                      ),
-                      if (onExportLogs != null) ...[
+                        ],
                         const Divider(),
                         ListTile(
-                          key: const Key('settings-export-logs'),
-                          leading: const Icon(Icons.description_outlined),
-                          title: Text(
-                            AppLocalizations.of(context)!
-                                .settings_extra_export_logs,
-                          ),
-                          subtitle: Text(
-                            AppLocalizations.of(context)!
-                                .settings_extra_export_local_diagnostic_logs_no,
-                            key: const Key('settings-export-logs-note'),
-                          ),
-                          onTap: () => _handleExportLogs(context),
+                          key: const Key('settings-delete-save'),
+                          title: Text(l10n.settings_screen_delete_save),
+                          subtitle: Text(l10n.settings_screen_delete_save_hint),
+                          textColor: Theme.of(context).colorScheme.error,
+                          onTap: () => _confirmDeleteSave(context, l10n),
                         ),
-                      ],
-                      const Divider(),
-                      ListTile(
-                        key: const Key('settings-delete-save'),
-                        title: Text(l10n.settings_screen_delete_save),
-                        subtitle: Text(l10n.settings_screen_delete_save_hint),
-                        textColor: Theme.of(context).colorScheme.error,
-                        onTap: () => _confirmDeleteSave(context, l10n),
-                      ),
-                      const Divider(),
-                      ValueListenableBuilder<bool>(
-                        valueListenable: examsEnabled,
-                        builder: (context, isEnabled, _) => ListTile(
-                          title: Text(l10n.settings_screen_exams_enabled),
-                          subtitle: isEnabled
-                              ? null
-                              : Text(l10n.settings_screen_exams_disabled_hint),
-                          trailing: Switch(
-                            key: const Key('settings-exams-enabled'),
-                            value: isEnabled,
-                            onChanged: onExamsEnabledChanged,
-                          ),
-                        ),
-                      ),
-                      if (musicVolume != null && onMusicVolumeChanged != null)
-                        _volumeTile(
-                          l10n.settings_audio_music,
-                          'settings-music-volume',
-                          musicVolume!,
-                          onMusicVolumeChanged!,
-                        ),
-                      if (sfxVolume != null && onSfxVolumeChanged != null)
-                        _volumeTile(
-                          l10n.settings_audio_sfx,
-                          'settings-sfx-volume',
-                          sfxVolume!,
-                          onSfxVolumeChanged!,
-                        ),
-                      if (remindersEnabled != null &&
-                          onRemindersEnabledChanged != null)
+                        const Divider(),
                         ValueListenableBuilder<bool>(
-                          valueListenable: remindersEnabled!,
-                          builder: (context, on, _) => Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              SwitchListTile(
-                                key: const Key('settings-reminders-enabled'),
-                                title: Text(l10n.settings_reminders_title),
-                                subtitle: Text(l10n.settings_reminders_hint),
-                                value: on,
-                                onChanged: onRemindersEnabledChanged,
-                              ),
-                              if (on &&
-                                  reminderIntervalHours != null &&
-                                  onReminderIntervalHoursChanged != null)
-                                ValueListenableBuilder<int?>(
-                                  valueListenable: reminderIntervalHours!,
-                                  builder: (context, hours, _) => ListTile(
-                                    title: Text(
-                                      l10n.settings_reminders_interval_label,
-                                    ),
-                                    trailing: DropdownButton<int>(
-                                      key: const Key(
-                                        'settings-reminders-interval',
+                          valueListenable: examsEnabled,
+                          builder: (context, isEnabled, _) => ListTile(
+                            title: Text(l10n.settings_screen_exams_enabled),
+                            subtitle: isEnabled
+                                ? null
+                                : Text(
+                                    l10n.settings_screen_exams_disabled_hint,
+                                  ),
+                            trailing: Switch(
+                              key: const Key('settings-exams-enabled'),
+                              value: isEnabled,
+                              onChanged: onExamsEnabledChanged,
+                            ),
+                          ),
+                        ),
+                        if (musicVolume != null && onMusicVolumeChanged != null)
+                          _volumeTile(
+                            l10n.settings_audio_music,
+                            'settings-music-volume',
+                            musicVolume!,
+                            onMusicVolumeChanged!,
+                          ),
+                        if (sfxVolume != null && onSfxVolumeChanged != null)
+                          _volumeTile(
+                            l10n.settings_audio_sfx,
+                            'settings-sfx-volume',
+                            sfxVolume!,
+                            onSfxVolumeChanged!,
+                          ),
+                        if (remindersEnabled != null &&
+                            onRemindersEnabledChanged != null)
+                          ValueListenableBuilder<bool>(
+                            valueListenable: remindersEnabled!,
+                            builder: (context, on, _) => Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                SwitchListTile(
+                                  key: const Key('settings-reminders-enabled'),
+                                  title: Text(l10n.settings_reminders_title),
+                                  subtitle: Text(l10n.settings_reminders_hint),
+                                  value: on,
+                                  onChanged: onRemindersEnabledChanged,
+                                ),
+                                if (on &&
+                                    reminderIntervalHours != null &&
+                                    onReminderIntervalHoursChanged != null)
+                                  ValueListenableBuilder<int?>(
+                                    valueListenable: reminderIntervalHours!,
+                                    builder: (context, hours, _) => ListTile(
+                                      title: Text(
+                                        l10n.settings_reminders_interval_label,
                                       ),
-                                      value: const [12, 24, 48].contains(hours)
-                                          ? hours
-                                          : 24,
-                                      onChanged: (next) {
-                                        if (next != null) {
-                                          onReminderIntervalHoursChanged!(next);
-                                        }
-                                      },
-                                      items: [
-                                        for (final h in const [12, 24, 48])
-                                          DropdownMenuItem<int>(
-                                            value: h,
-                                            child: Text(
-                                              l10n.settings_reminders_interval_hours(
-                                                h,
+                                      trailing: DropdownButton<int>(
+                                        key: const Key(
+                                          'settings-reminders-interval',
+                                        ),
+                                        value:
+                                            const [12, 24, 48].contains(hours)
+                                            ? hours
+                                            : 24,
+                                        onChanged: (next) {
+                                          if (next != null) {
+                                            onReminderIntervalHoursChanged!(
+                                              next,
+                                            );
+                                          }
+                                        },
+                                        items: [
+                                          for (final h in const [12, 24, 48])
+                                            DropdownMenuItem<int>(
+                                              value: h,
+                                              child: Text(
+                                                l10n.settings_reminders_interval_hours(
+                                                  h,
+                                                ),
                                               ),
                                             ),
-                                          ),
-                                      ],
+                                        ],
+                                      ),
                                     ),
                                   ),
-                                ),
-                            ],
+                              ],
+                            ),
                           ),
-                        ),
-                      const Divider(),
-                      ListTile(
-                        key: const Key('settings-app-version'),
-                        title: Text(
-                          AppLocalizations.of(context)!
-                              .settings_extra_app_version,
-                        ),
-                        trailing: Text(appVersion),
-                      ),
-                      if (debugMenuEnabled && onOpenDebugMenu != null) ...[
                         const Divider(),
                         ListTile(
-                          key: const Key('settings-debug-menu'),
-                          leading: const Icon(Icons.bug_report_outlined),
+                          key: const Key('settings-app-version'),
                           title: Text(
                             AppLocalizations.of(context)!
-                                .settings_extra_debug_menu,
+                                .settings_extra_app_version,
                           ),
-                          subtitle: Text(
-                            AppLocalizations.of(context)!
-                                .settings_extra_available_in_debug_builds_only,
-                          ),
-                          trailing: const Icon(Icons.chevron_right),
-                          onTap: onOpenDebugMenu,
+                          trailing: Text(appVersion),
                         ),
+                        if (debugMenuEnabled && onOpenDebugMenu != null) ...[
+                          const Divider(),
+                          ListTile(
+                            key: const Key('settings-debug-menu'),
+                            leading: const Icon(Icons.bug_report_outlined),
+                            title: Text(
+                              AppLocalizations.of(context)!
+                                  .settings_extra_debug_menu,
+                            ),
+                            subtitle: Text(
+                              AppLocalizations.of(
+                                context,
+                              )!.settings_extra_available_in_debug_builds_only,
+                            ),
+                            trailing: const Icon(Icons.chevron_right),
+                            onTap: onOpenDebugMenu,
+                          ),
+                        ],
                       ],
-                    ],
                     ),
                   ),
                 ),

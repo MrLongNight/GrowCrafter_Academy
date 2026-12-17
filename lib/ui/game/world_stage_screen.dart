@@ -35,42 +35,61 @@ final class WorldStageLabels {
 
   /// Localized title by scene identifier.
   final Map<SceneId, String> scenes;
+
   /// Map-shortcut label.
   final String mapShortcut;
+
   /// Coin-balance label.
   final String coins;
+
   /// Simulation-time label.
   final String time;
+
   /// Backpack label.
   final String backpack;
+
   /// GrowLink phone label.
   final String phone;
+
   /// Settings label.
   final String settings;
+
   /// Academy tablet label.
   final String tablet;
+
   /// Journal notebook label.
   final String notebook;
+
   /// Bedroom-door label.
   final String bedroomDoor;
+
   /// Apartment-exit label.
   final String apartmentDoor;
+
   /// Warehouse shift-action label.
   final String startShift;
+
   /// Surplus-disposal action label.
   final String disposeSurplus;
+
   /// Destination-picker heading.
   final String navigationTitle;
+
   /// Back action label.
   final String back;
+
   /// Player-character semantics label.
   final String character;
+
   /// Living-room title.
   final String livingRoom;
+
   /// Warehouse title.
   final String jobWarehouse;
+
   /// Disposal-station title.
   final String disposalStation;
+
   /// Fallback-art notice.
   final String assetFallback;
 }
@@ -101,36 +120,52 @@ class WorldStageScreen extends StatefulWidget {
 
   /// Approved runtime art lookup.
   final AssetRegistry registry;
+
   /// Currently active scene.
   final SceneId scene;
+
   /// Current coin balance.
   final int coins;
+
   /// Current simulation instant.
   final DateTime nowUtc;
+
   /// Localized simulation speed label.
   final String speedLabel;
+
   /// Localized labels for HUD and scene interactions.
   final WorldStageLabels labels;
+
   /// Navigates to a selected destination.
   final ValueChanged<SceneId> onNavigate;
+
   /// Opens the Academy tablet.
   final VoidCallback onOpenAcademy;
+
   /// Opens the journal.
   final VoidCallback onOpenJournal;
+
   /// Opens the backpack.
   final VoidCallback onOpenBackpack;
+
   /// Opens the GrowLink phone.
   final VoidCallback onOpenGrowLink;
+
   /// Opens settings.
   final VoidCallback onOpenSettings;
+
   /// Starts or resumes the warehouse shift.
   final VoidCallback? onStartShift;
+
   /// Performs the approved disposal action.
   final VoidCallback? onDisposeSurplus;
+
   /// Opens the interactive grow-room screen.
   final VoidCallback? onOpenGrowRoom;
+
   /// Must only be true when the legal dry-weight total exceeds 50 g.
   final bool canDisposeSurplus;
+
   /// Localized warehouse shift status, when applicable.
   final String? shiftStatusLabel;
 
@@ -181,15 +216,16 @@ class _WorldStageScreenState extends State<WorldStageScreen> {
       ),
     ],
     SceneId.s10Entsorgung
-        when widget.canDisposeSurplus && widget.onDisposeSurplus != null => [
-      WalkerHotspot(
-        id: 'dispose-surplus',
-        bounds: const Rect.fromLTWH(0.35, 0.30, 0.30, 0.42),
-        destination: const Offset(0.50, 0.88),
-        label: widget.labels.disposeSurplus,
-        onArrive: widget.onDisposeSurplus!,
-      ),
-    ],
+        when widget.canDisposeSurplus && widget.onDisposeSurplus != null =>
+      [
+        WalkerHotspot(
+          id: 'dispose-surplus',
+          bounds: const Rect.fromLTWH(0.35, 0.30, 0.30, 0.42),
+          destination: const Offset(0.50, 0.88),
+          label: widget.labels.disposeSurplus,
+          onArrive: widget.onDisposeSurplus!,
+        ),
+      ],
     _ => const [],
   };
 
@@ -274,55 +310,90 @@ class _WorldStageScreenState extends State<WorldStageScreen> {
               ),
             ),
             Positioned(
-              left: 10, right: 10, top: 10,
+              left: 10,
+              right: 10,
+              top: 10,
               child: SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: Row(
                   children: [
                     ComicPanel(
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 8,
+                      ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Text(
-                            widget.labels.scenes[widget.scene] ?? widget.scene.folderName,
+                            widget.labels.scenes[widget.scene] ??
+                                widget.scene.folderName,
                             style: Theme.of(context).textTheme.titleMedium,
                           ),
                           const SizedBox(width: 14),
                           Text(
-                            widget.labels.coins + ': ' + widget.coins.toString(),
+                            widget.labels.coins +
+                                ': ' +
+                                widget.coins.toString(),
                             key: const Key('world-hud-coins'),
                           ),
                           const SizedBox(width: 14),
                           Text(
-                            widget.labels.time + ': ' + _timeLabel + ' · ' + widget.speedLabel,
+                            widget.labels.time +
+                                ': ' +
+                                _timeLabel +
+                                ' · ' +
+                                widget.speedLabel,
                             key: const Key('world-hud-time'),
                           ),
                         ],
                       ),
                     ),
                     const SizedBox(width: 8),
-                    _hudButton('world-hud-map', Icons.map_outlined, widget.labels.mapShortcut, _showMap),
+                    _hudButton(
+                      'world-hud-map',
+                      Icons.map_outlined,
+                      widget.labels.mapShortcut,
+                      _showMap,
+                    ),
                   ],
                 ),
               ),
             ),
-            if (widget.scene == SceneId.s09JobLager && widget.shiftStatusLabel != null)
+            if (widget.scene == SceneId.s09JobLager &&
+                widget.shiftStatusLabel != null)
               Positioned(
                 left: 10,
                 top: 76,
                 child: ComicPanel(child: Text(widget.shiftStatusLabel!)),
               ),
             Positioned(
-              left: 10, right: 10, bottom: 10,
+              left: 10,
+              right: 10,
+              bottom: 10,
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  _hudButton('world-hud-backpack', Icons.backpack_outlined, widget.labels.backpack, widget.onOpenBackpack),
+                  _hudButton(
+                    'world-hud-backpack',
+                    Icons.backpack_outlined,
+                    widget.labels.backpack,
+                    widget.onOpenBackpack,
+                  ),
                   const SizedBox(width: 8),
-                  _hudButton('world-hud-growlink', Icons.phone_iphone_outlined, widget.labels.phone, widget.onOpenGrowLink),
+                  _hudButton(
+                    'world-hud-growlink',
+                    Icons.phone_iphone_outlined,
+                    widget.labels.phone,
+                    widget.onOpenGrowLink,
+                  ),
                   const SizedBox(width: 8),
-                  _hudButton('world-hud-settings', Icons.settings_outlined, widget.labels.settings, widget.onOpenSettings),
+                  _hudButton(
+                    'world-hud-settings',
+                    Icons.settings_outlined,
+                    widget.labels.settings,
+                    widget.onOpenSettings,
+                  ),
                 ],
               ),
             ),

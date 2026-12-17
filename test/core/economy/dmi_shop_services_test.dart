@@ -33,7 +33,9 @@ void main() {
   late SeedshopService seedshop;
 
   setUpAll(() {
-    tree = AcademySkillTree.fromJson(_readJson('game_assets/runtime/data/skill_tree.json'));
+    tree = AcademySkillTree.fromJson(
+      _readJson('game_assets/runtime/data/skill_tree.json'),
+    );
     growCatalog = ProductCatalog.fromJson(
       _readJson('game_assets/runtime/data/growshop_catalog.json'),
     );

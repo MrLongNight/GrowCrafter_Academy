@@ -19,7 +19,9 @@ void main() {
   late ProductCatalog growshop;
 
   setUpAll(() {
-    tree = AcademySkillTree.fromJson(_readJson('game_assets/runtime/data/skill_tree.json'));
+    tree = AcademySkillTree.fromJson(
+      _readJson('game_assets/runtime/data/skill_tree.json'),
+    );
     growshop = ProductCatalog.fromJson(
       _readJson('game_assets/runtime/data/growshop_catalog.json'),
     );
@@ -210,7 +212,7 @@ void main() {
     expect(fromV7.academyProgress.completedUnitIds, isEmpty);
 
     final fromV8 = GameState.fromJson(v8);
-    expect(fromV8.schemaVersion, 9);
+    expect(fromV8.schemaVersion, SaveMigrator.currentVersion);
     expect(fromV8.unlocks.categories, contains('genetics'));
     expect(fromV8.academyProgress.growModeUnlocked, isFalse);
 
@@ -218,11 +220,11 @@ void main() {
     final brokenV8 = Map<String, Object?>.from(v8)..['academy'] = 'invalid';
     expect(() => SaveMigrator.migrate(brokenV8), throwsFormatException);
 
-    // Fresh state starts at schema v9.
+    // Fresh state starts at current schema version.
     final fresh = GameState.initial(
       nowUtc: DateTime.utc(2026, 12, 16, 8),
       rng: SeededRng(12),
     );
-    expect(fresh.schemaVersion, 9);
+    expect(fresh.schemaVersion, SaveMigrator.currentVersion);
   });
 }

@@ -183,10 +183,7 @@ final class QualityBreakdown {
 }
 
 double _readScore(Object? value, String field) {
-  if (value is! num ||
-      !value.toDouble().isFinite ||
-      value < 0 ||
-      value > 1) {
+  if (value is! num || !value.toDouble().isFinite || value < 0 || value > 1) {
     throw FormatException('Invalid quality.$field.');
   }
   return value.toDouble();

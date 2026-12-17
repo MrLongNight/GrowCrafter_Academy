@@ -1,15 +1,18 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/ui/onboarding/character_selection_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
-  testWidgets('requires a character preset and returns its stable id', (
+  testWidgets('returns the single MVP character id on continue', (
     tester,
   ) async {
     Map<String, Object?>? selectedAppearance;
     await tester.pumpWidget(
       MaterialApp(
         locale: const Locale('de'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: CharacterSelectionScreen(
           initialAppearance: const {},
           onComplete: (appearance) => selectedAppearance = appearance,
@@ -20,34 +23,37 @@ void main() {
     final continueButton = find.byKey(
       const Key('character-selection-continue'),
     );
-    expect(tester.widget<FilledButton>(continueButton).onPressed, isNull);
-
-    await tester.tap(find.byKey(const Key('character-preset-technician')));
-    await tester.pump();
-    expect(tester.widget<FilledButton>(continueButton).onPressed, isNotNull);
+    expect(continueButton, findsOneWidget);
+    await tester.ensureVisible(continueButton);
     await tester.tap(continueButton);
     await tester.pump();
 
-    expect(selectedAppearance, {'characterId': 'technician'});
+    expect(selectedAppearance, {'characterId': 'mvp_grower'});
   });
 
-  testWidgets('restores a previously selected character', (tester) async {
+  testWidgets('preserves existing appearance fields and renders English copy', (
+    tester,
+  ) async {
     Map<String, Object?>? selectedAppearance;
     await tester.pumpWidget(
       MaterialApp(
         locale: const Locale('en'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: CharacterSelectionScreen(
-          initialAppearance: const {'characterId': 'plant_lover'},
+          initialAppearance: const {'characterId': 'plant_lover', 'hat': 'cap'},
           onComplete: (appearance) => selectedAppearance = appearance,
         ),
       ),
     );
 
-    await tester.tap(
-      find.byKey(const Key('character-selection-continue')),
+    final continueButton = find.byKey(
+      const Key('character-selection-continue'),
     );
+    await tester.ensureVisible(continueButton);
+    await tester.tap(continueButton);
     await tester.pump();
-    expect(selectedAppearance, {'characterId': 'plant_lover'});
-    expect(find.text('Choose your character'), findsOneWidget);
+    expect(selectedAppearance, {'characterId': 'mvp_grower', 'hat': 'cap'});
+    expect(find.text('Your character'), findsOneWidget);
   });
 }

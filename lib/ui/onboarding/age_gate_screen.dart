@@ -30,28 +30,30 @@ class _AgeGateScreenState extends State<AgeGateScreen> {
                 padding: const EdgeInsets.all(24),
                 child: ComicPanel(
                   child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(Icons.lock_outline, size: 52, color: colors.error),
-                    const SizedBox(height: 20),
-                    Text(
-                      AppLocalizations.of(context)!
-                          .age_gate_growcrafter_academy_is_available_to,
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.titleLarge,
-                    ),
-                    const SizedBox(height: 12),
-                    Text(
-                      AppLocalizations.of(context)!
-                          .age_gate_no_age_information_has_been,
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: 24),
-                    OutlinedButton(
-                      onPressed: () => setState(() => _declined = false),
-                      child: Text(AppLocalizations.of(context)!.age_gate_back),
-                    ),
-                  ],
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.lock_outline, size: 52, color: colors.error),
+                      const SizedBox(height: 20),
+                      Text(
+                        AppLocalizations.of(context)!
+                            .age_gate_growcrafter_academy_is_available_to,
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
+                      const SizedBox(height: 12),
+                      Text(
+                        AppLocalizations.of(context)!
+                            .age_gate_no_age_information_has_been,
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 24),
+                      OutlinedButton(
+                        onPressed: () => setState(() => _declined = false),
+                        child: Text(
+                          AppLocalizations.of(context)!.age_gate_back,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),
@@ -71,49 +73,51 @@ class _AgeGateScreenState extends State<AgeGateScreen> {
               padding: const EdgeInsets.all(24),
               child: ComicPanel(
                 child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Icon(
-                    Icons.verified_user_outlined,
-                    size: 56,
-                    color: colors.primary,
-                  ),
-                  const SizedBox(height: 24),
-                  Text(
-                    AppLocalizations.of(context)!.age_gate_age_confirmation,
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.headlineSmall,
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    AppLocalizations.of(context)!
-                        .age_gate_this_learning_game_is_intended,
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 28),
-                  FilledButton(
-                    key: const Key('age-confirm-18'),
-                    onPressed: widget.onConfirm,
-                    child: Text(
-                      AppLocalizations.of(context)!.age_gate_i_am_at_least_18,
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Icon(
+                      Icons.verified_user_outlined,
+                      size: 56,
+                      color: colors.primary,
                     ),
-                  ),
-                  const SizedBox(height: 8),
-                  TextButton(
-                    key: const Key('age-decline'),
-                    onPressed: () => setState(() => _declined = true),
-                    child: Text(
-                      AppLocalizations.of(context)!.age_gate_no_i_am_under_18,
+                    const SizedBox(height: 24),
+                    Text(
+                      AppLocalizations.of(context)!.age_gate_age_confirmation,
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.headlineSmall,
                     ),
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    AppLocalizations.of(context)!.age_gate_no_date_of_birth_is,
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
-                ],
+                    const SizedBox(height: 16),
+                    Text(
+                      AppLocalizations.of(context)!
+                          .age_gate_this_learning_game_is_intended,
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 28),
+                    FilledButton(
+                      key: const Key('age-confirm-18'),
+                      onPressed: widget.onConfirm,
+                      child: Text(
+                        AppLocalizations.of(context)!.age_gate_i_am_at_least_18,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    TextButton(
+                      key: const Key('age-decline'),
+                      onPressed: () => setState(() => _declined = true),
+                      child: Text(
+                        AppLocalizations.of(context)!.age_gate_no_i_am_under_18,
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    Text(
+                      AppLocalizations.of(context)!
+                          .age_gate_no_date_of_birth_is,
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

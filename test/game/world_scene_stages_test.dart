@@ -45,7 +45,9 @@ void main() {
     expect(SceneManager().activeScene, SceneId.s03Wohnzimmer);
   });
 
-  testWidgets('home world has a slim HUD without live plant metrics', (tester) async {
+  testWidgets('home world has a slim HUD without live plant metrics', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       MaterialApp(
         home: SizedBox(
@@ -79,35 +81,43 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('surplus disposal remains unavailable until over the legal limit', (tester) async {
-    await tester.pumpWidget(
-      MaterialApp(
-        home: SizedBox(
-          width: 960,
-          height: 540,
-          child: WorldStageScreen(
-            registry: AssetRegistry.empty,
-            scene: SceneId.s10Entsorgung,
-            coins: 0,
-            nowUtc: DateTime.utc(2026, 12, 16, 12),
-            speedLabel: '1×',
-            labels: _labels(),
-            onNavigate: (_) {},
-            onOpenAcademy: () {},
-            onOpenJournal: () {},
-            onOpenBackpack: () {},
-            onOpenGrowLink: () {},
-            onOpenSettings: () {},
-            onDisposeSurplus: () {},
+  testWidgets(
+    'surplus disposal remains unavailable until over the legal limit',
+    (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: SizedBox(
+            width: 960,
+            height: 540,
+            child: WorldStageScreen(
+              registry: AssetRegistry.empty,
+              scene: SceneId.s10Entsorgung,
+              coins: 0,
+              nowUtc: DateTime.utc(2026, 12, 16, 12),
+              speedLabel: '1×',
+              labels: _labels(),
+              onNavigate: (_) {},
+              onOpenAcademy: () {},
+              onOpenJournal: () {},
+              onOpenBackpack: () {},
+              onOpenGrowLink: () {},
+              onOpenSettings: () {},
+              onDisposeSurplus: () {},
+            ),
           ),
         ),
-      ),
-    );
-    expect(find.byKey(const ValueKey<String>('walker-hotspot-dispose-surplus')), findsNothing);
-    expect(tester.takeException(), isNull);
-  });
+      );
+      expect(
+        find.byKey(const ValueKey<String>('walker-hotspot-dispose-surplus')),
+        findsNothing,
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
 
-  testWidgets('world scenes use a safe comic fallback without approved art', (tester) async {
+  testWidgets('world scenes use a safe comic fallback without approved art', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       MaterialApp(
         home: SizedBox(

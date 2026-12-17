@@ -184,12 +184,15 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('renders the interactive tent stage instead of the legacy Flame overlay', (tester) async {
-    await pumpGrowRoom(tester);
-    expect(find.byKey(const Key('tent-open')), findsOneWidget);
-    expect(find.byType(GrowRoomScreen), findsOneWidget);
-    expect(tester.takeException(), isNull);
-  });
+  testWidgets(
+    'renders the interactive tent stage instead of the legacy Flame overlay',
+    (tester) async {
+      await pumpGrowRoom(tester);
+      expect(find.byKey(const Key('tent-open')), findsOneWidget);
+      expect(find.byType(GrowRoomScreen), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   testWidgets(
     'locks care actions when a selected job has no shift definition',
@@ -288,6 +291,7 @@ void main() {
     await tester.scrollUntilVisible(
       find.byKey(const Key('grow-save-light-schedule')),
       300,
+      scrollable: find.byType(Scrollable).last,
     );
     await tester.pump();
 

@@ -122,16 +122,14 @@ final class SilentAudioBackend implements AudioBackend {
 final class AudioplayersBackend implements AudioBackend {
   /// Creates separate music and low-latency SFX players.
   AudioplayersBackend({AudioPlayer? musicPlayer, AudioPlayer? sfxPlayer})
-    : _musicPlayer = musicPlayer ??
-          AudioPlayer(
-            playerId: 'growcrafter_music',
-            audioCache: AudioCache(prefix: 'game_assets/runtime/'),
-          ),
-      _sfxPlayer = sfxPlayer ??
-          AudioPlayer(
-            playerId: 'growcrafter_sfx',
-            audioCache: AudioCache(prefix: 'game_assets/runtime/'),
-          );
+    : _musicPlayer =
+          musicPlayer ??
+          (AudioPlayer(playerId: 'growcrafter_music')
+            ..audioCache = AudioCache(prefix: 'game_assets/runtime/')),
+      _sfxPlayer =
+          sfxPlayer ??
+          (AudioPlayer(playerId: 'growcrafter_sfx')
+            ..audioCache = AudioCache(prefix: 'game_assets/runtime/'));
 
   final AudioPlayer _musicPlayer;
   final AudioPlayer _sfxPlayer;
@@ -252,7 +250,9 @@ class AudioService {
       return manifest
           .listAssets()
           .where(
-            (key) => key.startsWith('game_assets/runtime/audio/') && key.endsWith('.ogg'),
+            (key) =>
+                key.startsWith('game_assets/runtime/audio/') &&
+                key.endsWith('.ogg'),
           )
           .toSet();
     } on Object catch (_) {
@@ -269,7 +269,9 @@ class AudioService {
   String? firstAvailableMusicAsset() {
     final tracks =
         _available
-            .where((path) => path.startsWith('game_assets/runtime/audio/music/'))
+            .where(
+              (path) => path.startsWith('game_assets/runtime/audio/music/'),
+            )
             .toList()
           ..sort();
     return tracks.isEmpty ? null : tracks.first;

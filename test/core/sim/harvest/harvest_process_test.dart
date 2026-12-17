@@ -47,7 +47,10 @@ void main() {
 
       expect(stored.stage, HarvestProcessStage.stored);
       expect(completed.stage, HarvestProcessStage.completed);
-      expect(completed.curing!.elapsedSeconds, const Duration(days: 14).inSeconds);
+      expect(
+        completed.curing!.elapsedSeconds,
+        const Duration(days: 14).inSeconds,
+      );
     });
 
     test('mold exposure marks a batch spoiled and prevents curing', () {
@@ -108,7 +111,10 @@ void main() {
       expect(restored.strainId, original.strainId);
       expect(restored.harvestedAtUtc, original.harvestedAtUtc);
       expect(restored.harvest.dryWeightGrams, original.harvest.dryWeightGrams);
-      expect(restored.drying.currentWeightGrams, original.drying.currentWeightGrams);
+      expect(
+        restored.drying.currentWeightGrams,
+        original.drying.currentWeightGrams,
+      );
       expect(restored.curing!.burpCount, original.curing!.burpCount);
       expect(restored.curing!.qualityFactor, original.curing!.qualityFactor);
       expect(restored.stage, original.stage);

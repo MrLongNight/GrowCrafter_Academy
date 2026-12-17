@@ -14,8 +14,9 @@ Future<Map<String, Object?>> _readObject(String path) async {
   return decoded;
 }
 
-Future<ShopCatalog> _loadCatalog() async =>
-    ShopCatalog.fromJson(await _readObject('game_assets/runtime/data/catalog.json'));
+Future<ShopCatalog> _loadCatalog() async => ShopCatalog.fromJson(
+  await _readObject('game_assets/runtime/data/catalog.json'),
+);
 
 Future<CourseUnlockMap> _loadUnlockMap() async => CourseUnlockMap.fromJson(
   await _readObject('game_assets/runtime/data/course_unlock_map.json'),
@@ -63,7 +64,9 @@ void main() {
     test(
       'round-trips catalogue and unknown metadata without losing fields',
       () async {
-        final source = await _readObject('game_assets/runtime/data/catalog.json');
+        final source = await _readObject(
+          'game_assets/runtime/data/catalog.json',
+        );
         source['futureField'] = {'flag': true};
         final restored = ShopCatalog.fromJson(source);
 

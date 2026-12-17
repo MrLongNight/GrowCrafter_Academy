@@ -206,9 +206,9 @@ void main() {
       final migrated = SaveMigrator.migrate(source);
       final state = GameState.fromJson(source);
 
-      expect(migrated['schemaVersion'], 9);
+      expect(migrated['schemaVersion'], SaveMigrator.currentVersion);
       expect(migrated['progress'], <String, Object?>{'xp': 0});
-      expect(state.schemaVersion, 9);
+      expect(state.schemaVersion, SaveMigrator.currentVersion);
       expect(state.progress['xp'], 0);
       expect(state.wallet.coins, 500);
     });
@@ -219,7 +219,7 @@ void main() {
 
       final state = GameState.fromJson(source);
 
-      expect(state.schemaVersion, 9);
+      expect(state.schemaVersion, SaveMigrator.currentVersion);
       expect(state.plants, hasLength(1));
       expect(state.plants.single.id, 'plant-old');
       expect(state.plants.single.strainId, 'legacy_unknown');
@@ -241,7 +241,7 @@ void main() {
 
         final state = GameState.fromJson(source);
 
-        expect(state.schemaVersion, 9);
+        expect(state.schemaVersion, SaveMigrator.currentVersion);
         expect(state.plants.single.id, 'plant-v4');
         expect(state.plants.single.substrateType.name, 'light');
       },
@@ -253,7 +253,7 @@ void main() {
 
       final state = GameState.fromJson(source);
 
-      expect(state.schemaVersion, 9);
+      expect(state.schemaVersion, SaveMigrator.currentVersion);
       expect(state.plants.single.id, 'plant-v4');
       expect(state.plants.single.substrateType.name, 'light');
       expect(state.plants.single.slotIndex, 0);
@@ -272,9 +272,9 @@ void main() {
         final state = GameState.fromJson(source);
         final migratedWallet = migrated['wallet']! as Map<String, Object?>;
 
-        expect(migrated['schemaVersion'], 9);
+        expect(migrated['schemaVersion'], SaveMigrator.currentVersion);
         expect(migratedWallet['ledger'], <Object?>[]);
-        expect(state.schemaVersion, 9);
+        expect(state.schemaVersion, SaveMigrator.currentVersion);
         expect(state.wallet.coins, 500);
         expect(state.wallet.ledger, isEmpty);
         expect(sourceWallet.containsKey('ledger'), isFalse);
@@ -305,7 +305,7 @@ void main() {
         'plants': <Object?>[],
       });
       expect(migrated['unknown'], 'keep');
-      expect(migrated['schemaVersion'], 9);
+      expect(migrated['schemaVersion'], SaveMigrator.currentVersion);
     });
   });
 }

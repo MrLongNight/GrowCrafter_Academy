@@ -80,7 +80,10 @@ void main() {
 
   test('checks nested WebP names and exempts source', () async {
     await writeFile('game_assets/runtime/nested/icon-bad.webp', 'bad');
-    await writeFile('game_assets/runtime/nested/shop_item_lampe_led.webp', 'good');
+    await writeFile(
+      'game_assets/runtime/nested/shop_item_lampe_led.webp',
+      'good',
+    );
     await writeFile('game_assets/runtime/source/icon.png', 'source');
     final violations = checkProject(project).join('\n');
     expect(violations, contains('game_assets/runtime/nested/icon-bad.webp'));
@@ -120,7 +123,9 @@ void main() {
       '    - game_assets/runtime/source/',
       '    - game_assets/runtime/sprites/',
     ]);
-    expectViolation('game_assets/runtime/source/ must not be declared under flutter.assets');
+    expectViolation(
+      'game_assets/runtime/source/ must not be declared under flutter.assets',
+    );
     expectViolation('*_test.png must not be declared under flutter.assets');
   });
 }

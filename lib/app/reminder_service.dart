@@ -94,7 +94,8 @@ class ReminderController {
 }
 
 /// `flutter_local_notifications` backed scheduler (Android).
-final class LocalNotificationsScheduler implements ReminderScheduler, SmartAlertScheduler {
+final class LocalNotificationsScheduler
+    implements ReminderScheduler, SmartAlertScheduler {
   /// Creates the scheduler.
   LocalNotificationsScheduler([FlutterLocalNotificationsPlugin? plugin])
     : _plugin = plugin ?? FlutterLocalNotificationsPlugin();

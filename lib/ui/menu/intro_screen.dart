@@ -99,27 +99,29 @@ class _IntroScreenState extends State<IntroScreen>
                 ),
                 child: ComicPanel(
                   child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const AcademyBrandLogo(size: 232),
-                    const SizedBox(height: 10),
-                    Text(
-                      l10n.menu_subtitle,
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.titleMedium
-                          ?.copyWith(color: AcademyTheme.outline),
-                    ),
-                    const SizedBox(height: 36),
-                    SizedBox(
-                      width: 180,
-                      child: LinearProgressIndicator(
-                        value: animation.value,
-                        minHeight: 3,
-                        color: colors.primary,
-                        backgroundColor: AcademyTheme.outline.withValues(alpha: 0.18),
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const AcademyBrandLogo(size: 232),
+                      const SizedBox(height: 10),
+                      Text(
+                        l10n.menu_subtitle,
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.titleMedium
+                            ?.copyWith(color: AcademyTheme.outline),
                       ),
-                    ),
-                  ],
+                      const SizedBox(height: 36),
+                      SizedBox(
+                        width: 180,
+                        child: LinearProgressIndicator(
+                          value: animation.value,
+                          minHeight: 3,
+                          color: colors.primary,
+                          backgroundColor: AcademyTheme.outline.withValues(
+                            alpha: 0.18,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),

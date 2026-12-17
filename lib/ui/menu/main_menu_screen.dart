@@ -70,17 +70,17 @@ class MainMenuScreen extends ConsumerWidget {
               constraints: const BoxConstraints(maxWidth: 440),
               child: ComicPanel(
                 child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const AcademyBrandLogo(size: 272),
-                  const SizedBox(height: 12),
-                  Text(
-                    l10n.menu_subtitle,
-                    style: Theme.of(context).textTheme.titleMedium
-                        ?.copyWith(color: AcademyTheme.outline),
-                  ),
-                ],
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const AcademyBrandLogo(size: 272),
+                    const SizedBox(height: 12),
+                    Text(
+                      l10n.menu_subtitle,
+                      style: Theme.of(context).textTheme.titleMedium
+                          ?.copyWith(color: AcademyTheme.outline),
+                    ),
+                  ],
                 ),
               ),
             );
@@ -89,59 +89,60 @@ class MainMenuScreen extends ConsumerWidget {
               child: ComicPanel(
                 padding: const EdgeInsets.all(20),
                 child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  FilledButton.icon(
-                    key: const Key('menu-continue'),
-                    onPressed: canContinue ? () => onContinue(context) : null,
-                    icon: const Icon(Icons.play_arrow_rounded),
-                    label: Text(l10n.menu_continue),
-                  ),
-                  const SizedBox(height: 12),
-                  OutlinedButton.icon(
-                    key: const Key('menu-new-game'),
-                    onPressed: sessionReady
-                        ? () => _confirmNewGame(context, hasSave)
-                        : null,
-                    icon: const Icon(Icons.add_rounded),
-                    label: Text(l10n.menu_new_game),
-                  ),
-                  const SizedBox(height: 12),
-                  OutlinedButton.icon(
-                    key: const Key('menu-grow-room'),
-                    onPressed: canContinue
-                        ? () => onOpenGrowRoom(context)
-                        : null,
-                    icon: const Icon(Icons.spa_outlined),
-                    label: Text(l10n.menu_grow_room),
-                  ),
-                  const SizedBox(height: 12),
-                  OutlinedButton.icon(
-                    key: const Key('menu-settings'),
-                    onPressed: () => onOpenSettings(context),
-                    icon: const Icon(Icons.settings_outlined),
-                    label: Text(l10n.home_screen_settings_action),
-                  ),
-                  if (!sessionReady) ...[
-                    const SizedBox(height: 16),
-                    Text(
-                      l10n.menu_waiting,
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.bodySmall
-                          ?.copyWith(color: AcademyTheme.outline.withValues(alpha: 0.7)),
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    FilledButton.icon(
+                      key: const Key('menu-continue'),
+                      onPressed: canContinue ? () => onContinue(context) : null,
+                      icon: const Icon(Icons.play_arrow_rounded),
+                      label: Text(l10n.menu_continue),
                     ),
-                  ],
-                  if (canExit) ...[
-                    const SizedBox(height: 24),
-                    TextButton.icon(
-                      key: const Key('menu-exit'),
-                      onPressed: onExit,
-                      icon: const Icon(Icons.exit_to_app_rounded),
-                      label: Text(l10n.menu_exit),
+                    const SizedBox(height: 12),
+                    OutlinedButton.icon(
+                      key: const Key('menu-new-game'),
+                      onPressed: sessionReady
+                          ? () => _confirmNewGame(context, hasSave)
+                          : null,
+                      icon: const Icon(Icons.add_rounded),
+                      label: Text(l10n.menu_new_game),
                     ),
+                    const SizedBox(height: 12),
+                    OutlinedButton.icon(
+                      key: const Key('menu-grow-room'),
+                      onPressed: canContinue
+                          ? () => onOpenGrowRoom(context)
+                          : null,
+                      icon: const Icon(Icons.spa_outlined),
+                      label: Text(l10n.menu_grow_room),
+                    ),
+                    const SizedBox(height: 12),
+                    OutlinedButton.icon(
+                      key: const Key('menu-settings'),
+                      onPressed: () => onOpenSettings(context),
+                      icon: const Icon(Icons.settings_outlined),
+                      label: Text(l10n.home_screen_settings_action),
+                    ),
+                    if (!sessionReady) ...[
+                      const SizedBox(height: 16),
+                      Text(
+                        l10n.menu_waiting,
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: AcademyTheme.outline.withValues(alpha: 0.7),
+                        ),
+                      ),
+                    ],
+                    if (canExit) ...[
+                      const SizedBox(height: 24),
+                      TextButton.icon(
+                        key: const Key('menu-exit'),
+                        onPressed: onExit,
+                        icon: const Icon(Icons.exit_to_app_rounded),
+                        label: Text(l10n.menu_exit),
+                      ),
+                    ],
                   ],
-                ],
                 ),
               ),
             );

@@ -61,7 +61,9 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
 
   Future<_DmiShopData> _loadData() async {
     final catalogJson = jsonDecode(
-      await rootBundle.loadString('game_assets/runtime/data/growshop_catalog.json'),
+      await rootBundle.loadString(
+        'game_assets/runtime/data/growshop_catalog.json',
+      ),
     ) as Map<String, Object?>;
     final mappingJson = jsonDecode(
       await rootBundle.loadString(
@@ -69,7 +71,9 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
       ),
     ) as Map<String, Object?>;
     final starterJson = jsonDecode(
-      await rootBundle.loadString('game_assets/runtime/data/starter_setup.json'),
+      await rootBundle.loadString(
+        'game_assets/runtime/data/starter_setup.json',
+      ),
     ) as Map<String, Object?>;
     final registry = await AssetRegistry.loadFromBundle();
     final catalog = ProductCatalog.fromJson(catalogJson);
@@ -229,10 +233,17 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
     }
   }
 
-  Widget _buildCatalogTab(BuildContext context, _DmiShopData data, GameState game) {
+  Widget _buildCatalogTab(
+    BuildContext context,
+    _DmiShopData data,
+    GameState game,
+  ) {
     final l10n = AppLocalizations.of(context)!;
     final products = data.service.mvpProducts;
-    final categories = {for (final p in products) if (p.category != null) p.category!}.toList()..sort();
+    final categories = {
+      for (final p in products)
+        if (p.category != null) p.category!,
+    }.toList()..sort();
     final filtered = _selectedCategory == null
         ? products
         : products.where((p) => p.category == _selectedCategory).toList();
@@ -254,14 +265,20 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
         bounds: const Rect.fromLTWH(0.30, 0.36, 0.24, 0.46),
         destination: const Offset(0.42, 0.88),
         label: catalogueLabel,
-        onArrive: () { setState(() => _selectedCategory = null); _expandCatalog(); },
+        onArrive: () {
+          setState(() => _selectedCategory = null);
+          _expandCatalog();
+        },
       ),
       WalkerHotspot(
         id: 'growshop-demo-tent',
         bounds: const Rect.fromLTWH(0.04, 0.26, 0.23, 0.60),
         destination: const Offset(0.18, 0.88),
         label: tentsLabel,
-        onArrive: () { setState(() => _selectedCategory = 'tents_structures'); _expandCatalog(); },
+        onArrive: () {
+          setState(() => _selectedCategory = 'tents_structures');
+          _expandCatalog();
+        },
       ),
       if (widget.onOpenSeedshop != null)
         WalkerHotspot(
@@ -276,21 +293,28 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
     Widget buildProductCard(BuildContext context, int index) {
       final product = filtered[index];
       final isStarter = data.starterIds.contains(product.id);
-      final unlocked = AcademyProgressService.isProductUnlocked(product, game.academyProgress);
+      final unlocked = AcademyProgressService.isProductUnlocked(
+        product,
+        game.academyProgress,
+      );
       final canBuyFailure = data.service.canBuy(product.id, game);
       return Card(
         key: Key('dmi-growshop-item-${product.id}'),
         margin: const EdgeInsets.only(bottom: 8),
         child: ListTile(
           title: Text(isStarter ? '${product.name} · Starter' : product.name),
-          subtitle: Text(unlocked
-            ? 'Tier ${product.tier} · ${product.category ?? ''}'
-            : l10n.dmi_growshop_locked_unlock(product.unlockAnyOf.join(', '))),
+          subtitle: Text(
+            unlocked
+                ? 'Tier ${product.tier} · ${product.category ?? ''}'
+                : l10n.dmi_growshop_locked_unlock(
+                    product.unlockAnyOf.join(', '),
+                  ),
+          ),
           trailing: FilledButton(
             key: Key('dmi-growshop-buy-${product.id}'),
             onPressed: canBuyFailure == null
-              ? () => _purchase(context, data.service, game, product)
-              : null,
+                ? () => _purchase(context, data.service, game, product)
+                : null,
             child: Text(l10n.academy_shell_coins(product.priceCoins)),
           ),
         ),
@@ -300,67 +324,78 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
     final chips = SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
-      child: Row(children: [
-        ChoiceChip(
-          label: Text(l10n.dmi_growshop_all_mvp(products.length)),
-          selected: _selectedCategory == null,
-          onSelected: (_) => setState(() => _selectedCategory = null),
-        ),
-        for (final category in categories) ...[
-          const SizedBox(width: 8),
+      child: Row(
+        children: [
           ChoiceChip(
-            label: Text(category),
-            selected: _selectedCategory == category,
-            onSelected: (_) => setState(() => _selectedCategory = category),
+            label: Text(l10n.dmi_growshop_all_mvp(products.length)),
+            selected: _selectedCategory == null,
+            onSelected: (_) => setState(() => _selectedCategory = null),
           ),
+          for (final category in categories) ...[
+            const SizedBox(width: 8),
+            ChoiceChip(
+              label: Text(category),
+              selected: _selectedCategory == category,
+              onSelected: (_) => setState(() => _selectedCategory = category),
+            ),
+          ],
         ],
-      ]),
+      ),
     );
 
-    return Stack(fit: StackFit.expand, children: [
-      Center(
-        child: AspectRatio(
-          aspectRatio: 16 / 9,
-          child: WalkerCharacter(
-            key: const Key('dmi-growshop-walker'),
-            characterLabel: l10n.menu_subtitle,
-            child: stage,
-            hotspots: hotspots,
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        Center(
+          child: AspectRatio(
+            aspectRatio: 16 / 9,
+            child: WalkerCharacter(
+              key: const Key('dmi-growshop-walker'),
+              characterLabel: l10n.menu_subtitle,
+              child: stage,
+              hotspots: hotspots,
+            ),
           ),
         ),
-      ),
-      DraggableScrollableSheet(
-        controller: _catalogSheetController,
-        initialChildSize: 0.38,
-        minChildSize: 0.22,
-        maxChildSize: 0.84,
-        builder: (context, scrollController) => Material(
-          elevation: 10,
-          color: Theme.of(context).colorScheme.surface,
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
-          clipBehavior: Clip.antiAlias,
-          child: SafeArea(
-            top: false,
-            child: Column(children: [
-              const SizedBox(height: 8),
-              Container(width: 42, height: 4, decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.outlineVariant,
-                borderRadius: BorderRadius.circular(4),
-              )),
-              chips,
-              Expanded(
-                child: ListView.builder(
-                  controller: scrollController,
-                  padding: const EdgeInsets.fromLTRB(12, 0, 12, 20),
-                  itemCount: filtered.length,
-                  itemBuilder: buildProductCard,
-                ),
+        DraggableScrollableSheet(
+          controller: _catalogSheetController,
+          initialChildSize: 0.38,
+          minChildSize: 0.22,
+          maxChildSize: 0.84,
+          builder: (context, scrollController) => Material(
+            elevation: 10,
+            color: Theme.of(context).colorScheme.surface,
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+            clipBehavior: Clip.antiAlias,
+            child: SafeArea(
+              top: false,
+              child: Column(
+                children: [
+                  const SizedBox(height: 8),
+                  Container(
+                    width: 42,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).colorScheme.outlineVariant,
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                  ),
+                  chips,
+                  Expanded(
+                    child: ListView.builder(
+                      controller: scrollController,
+                      padding: const EdgeInsets.fromLTRB(12, 0, 12, 20),
+                      itemCount: filtered.length,
+                      itemBuilder: buildProductCard,
+                    ),
+                  ),
+                ],
               ),
-            ]),
+            ),
           ),
         ),
-      ),
-    ]);
+      ],
+    );
   }
 
   Widget _buildInventoryTab(

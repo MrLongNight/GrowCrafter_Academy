@@ -45,14 +45,12 @@ void main() {
     });
 
     test('round-trips every drying field through JSON', () {
-      final original = DryingBatch.start(
-        wetWeightGrams: 180,
-        initialQuality: 0.73,
-      ).advance(
-        elapsed: const Duration(days: 3),
-        temperatureCelsius: 22,
-        relativeHumidityPercent: 68,
-      );
+      final original =
+          DryingBatch.start(wetWeightGrams: 180, initialQuality: 0.73).advance(
+            elapsed: const Duration(days: 3),
+            temperatureCelsius: 22,
+            relativeHumidityPercent: 68,
+          );
 
       final restored = DryingBatch.fromJson(original.toJson());
 
@@ -61,7 +59,10 @@ void main() {
       expect(restored.effectiveSeconds, original.effectiveSeconds);
       expect(restored.moldExposureSeconds, original.moldExposureSeconds);
       expect(restored.initialQuality, original.initialQuality);
-      expect(restored.relativeHumidityPercent, original.relativeHumidityPercent);
+      expect(
+        restored.relativeHumidityPercent,
+        original.relativeHumidityPercent,
+      );
       expect(restored.currentWeightGrams, original.currentWeightGrams);
       expect(restored.moldRisk, original.moldRisk);
     });
@@ -134,20 +135,15 @@ void main() {
     });
 
     test('round-trips every curing field through JSON', () {
-      final dried = DryingBatch.start(
-        wetWeightGrams: 200,
-        initialQuality: 0.8,
-      ).advance(
-        elapsed: const Duration(days: 10),
-        temperatureCelsius: 20,
-        relativeHumidityPercent: 60,
-      );
+      final dried = DryingBatch.start(wetWeightGrams: 200, initialQuality: 0.8)
+          .advance(
+            elapsed: const Duration(days: 10),
+            temperatureCelsius: 20,
+            relativeHumidityPercent: 60,
+          );
       final original = CuringJar.fromDryingBatch(dried)
           .burpJar()
-          .advance(
-            elapsed: const Duration(days: 5),
-            roomHumidityPercent: 62,
-          );
+          .advance(elapsed: const Duration(days: 5), roomHumidityPercent: 62);
 
       final restored = CuringJar.fromJson(original.toJson());
 

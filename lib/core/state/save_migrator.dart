@@ -328,7 +328,6 @@ Map<String, Object?> _migrateV8ToV9(Map<String, Object?> source) {
   return result;
 }
 
-
 Map<String, Object?> _migrateV9ToV10(Map<String, Object?> source) {
   final result = Map<String, Object?>.from(source);
   final rawMonitor = source['smartMonitor'];

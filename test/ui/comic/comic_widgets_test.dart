@@ -29,9 +29,16 @@ void main() {
       ),
     );
 
-    expect(find.byKey(const Key('character-selection-fixed-card')), findsOneWidget);
+    expect(
+      find.byKey(const Key('character-selection-fixed-card')),
+      findsOneWidget,
+    );
     expect(find.text('More characters in version 1.1'), findsOneWidget);
-    await tester.tap(find.byKey(const Key('character-selection-continue')));
+    final continueButton = find.byKey(
+      const Key('character-selection-continue'),
+    );
+    await tester.ensureVisible(continueButton);
+    await tester.tap(continueButton);
     expect(appearance, {'characterId': 'mvp_grower'});
   });
 
@@ -40,18 +47,18 @@ void main() {
   ) async {
     await tester.pumpWidget(
       const MaterialApp(
-        home: Scaffold(
-          body: ComicPanel(child: Text('Panel content')),
-        ),
+        home: Scaffold(body: ComicPanel(child: Text('Panel content'))),
       ),
     );
 
     expect(find.text('Panel content'), findsOneWidget);
     final panel = tester.widget<Container>(
-      find.descendant(
-        of: find.byType(ComicPanel),
-        matching: find.byType(Container),
-      ).first,
+      find
+          .descendant(
+            of: find.byType(ComicPanel),
+            matching: find.byType(Container),
+          )
+          .first,
     );
     final decoration = panel.decoration! as BoxDecoration;
     expect(decoration.border, isNotNull);

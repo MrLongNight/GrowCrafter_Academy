@@ -35,97 +35,97 @@ class _LegalNoticeScreenState extends State<LegalNoticeScreen> {
               constraints: const BoxConstraints(maxWidth: 720),
               child: ComicPanel(
                 child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Icon(
-                    Icons.gavel_outlined,
-                    size: 48,
-                    color: theme.colorScheme.primary,
-                  ),
-                  const SizedBox(height: 20),
-                  Text(
-                    AppLocalizations.of(context)!.legal_notice_legal_notice,
-                    style: theme.textTheme.headlineSmall,
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 20),
-                  Text(
-                    AppLocalizations.of(context)!
-                        .settings_screen_language_label,
-                    style: theme.textTheme.titleMedium,
-                  ),
-                  ValueListenableBuilder<Locale?>(
-                    valueListenable: widget.selectedLocale,
-                    builder: (context, selectedLocale, _) {
-                      final locale =
-                          selectedLocale ?? Localizations.localeOf(context);
-                      return DropdownButton<Locale>(
-                        value: locale.languageCode == 'en'
-                            ? const Locale('en')
-                            : const Locale('de'),
-                        items: const [
-                          DropdownMenuItem(
-                            value: Locale('de'),
-                            // l10n-ignore: proper language name in the locale selector.
-                            child: Text('Deutsch'),
-                          ),
-                          DropdownMenuItem(
-                            value: Locale('en'),
-                            // l10n-ignore: proper language name in the locale selector.
-                            child: Text('English'),
-                          ),
-                        ],
-                        onChanged: (value) {
-                          if (value != null) {
-                            widget.selectedLocale.value = value;
-                          }
-                        },
-                      );
-                    },
-                  ),
-                  const SizedBox(height: 12),
-                  _notice(
-                    context,
-                    AppLocalizations.of(context)!
-                        .legal_notice_growcrafter_academy_depicts_a_virtual,
-                  ),
-                  const SizedBox(height: 12),
-                  _notice(
-                    context,
-                    AppLocalizations.of(context)!
-                        .legal_notice_legal_reference_date_for_this(
-                          legalStatusDate,
-                        ),
-                  ),
-                  const SizedBox(height: 12),
-                  _notice(
-                    context,
-                    AppLocalizations.of(context)!
-                        .legal_notice_this_app_is_an_educational,
-                  ),
-                  const SizedBox(height: 20),
-                  CheckboxListTile(
-                    key: const Key('legal-notice-acknowledgement'),
-                    value: _understood,
-                    onChanged: (value) =>
-                        setState(() => _understood = value ?? false),
-                    contentPadding: EdgeInsets.zero,
-                    controlAffinity: ListTileControlAffinity.leading,
-                    title: Text(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Icon(
+                      Icons.gavel_outlined,
+                      size: 48,
+                      color: theme.colorScheme.primary,
+                    ),
+                    const SizedBox(height: 20),
+                    Text(
+                      AppLocalizations.of(context)!.legal_notice_legal_notice,
+                      style: theme.textTheme.headlineSmall,
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 20),
+                    Text(
                       AppLocalizations.of(context)!
-                          .legal_notice_i_have_read_and_understood,
+                          .settings_screen_language_label,
+                      style: theme.textTheme.titleMedium,
                     ),
-                  ),
-                  const SizedBox(height: 12),
-                  FilledButton(
-                    key: const Key('legal-notice-continue'),
-                    onPressed: _understood ? widget.onAccept : null,
-                    child: Text(
-                      AppLocalizations.of(context)!.legal_notice_continue,
+                    ValueListenableBuilder<Locale?>(
+                      valueListenable: widget.selectedLocale,
+                      builder: (context, selectedLocale, _) {
+                        final locale =
+                            selectedLocale ?? Localizations.localeOf(context);
+                        return DropdownButton<Locale>(
+                          value: locale.languageCode == 'en'
+                              ? const Locale('en')
+                              : const Locale('de'),
+                          items: const [
+                            DropdownMenuItem(
+                              value: Locale('de'),
+                              // l10n-ignore: proper language name in the locale selector.
+                              child: Text('Deutsch'),
+                            ),
+                            DropdownMenuItem(
+                              value: Locale('en'),
+                              // l10n-ignore: proper language name in the locale selector.
+                              child: Text('English'),
+                            ),
+                          ],
+                          onChanged: (value) {
+                            if (value != null) {
+                              widget.selectedLocale.value = value;
+                            }
+                          },
+                        );
+                      },
                     ),
-                  ),
-                ],
+                    const SizedBox(height: 12),
+                    _notice(
+                      context,
+                      AppLocalizations.of(context)!
+                          .legal_notice_growcrafter_academy_depicts_a_virtual,
+                    ),
+                    const SizedBox(height: 12),
+                    _notice(
+                      context,
+                      AppLocalizations.of(context)!
+                          .legal_notice_legal_reference_date_for_this(
+                            legalStatusDate,
+                          ),
+                    ),
+                    const SizedBox(height: 12),
+                    _notice(
+                      context,
+                      AppLocalizations.of(context)!
+                          .legal_notice_this_app_is_an_educational,
+                    ),
+                    const SizedBox(height: 20),
+                    CheckboxListTile(
+                      key: const Key('legal-notice-acknowledgement'),
+                      value: _understood,
+                      onChanged: (value) =>
+                          setState(() => _understood = value ?? false),
+                      contentPadding: EdgeInsets.zero,
+                      controlAffinity: ListTileControlAffinity.leading,
+                      title: Text(
+                        AppLocalizations.of(context)!
+                            .legal_notice_i_have_read_and_understood,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    FilledButton(
+                      key: const Key('legal-notice-continue'),
+                      onPressed: _understood ? widget.onAccept : null,
+                      child: Text(
+                        AppLocalizations.of(context)!.legal_notice_continue,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),

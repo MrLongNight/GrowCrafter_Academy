@@ -124,7 +124,7 @@ class _ComicDeviceFrame extends StatelessWidget {
     padding: EdgeInsets.all(borderWidth),
     child: ClipRRect(
       borderRadius: BorderRadius.circular(radius - borderWidth),
-      child: ColoredBox(
+      child: Material(
         color: backgroundColor,
         child: Padding(
           padding: padding,
@@ -132,10 +132,7 @@ class _ComicDeviceFrame extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              if (header != null) ...[
-                header!,
-                const SizedBox(height: 8),
-              ],
+              if (header != null) ...[header!, const SizedBox(height: 8)],
               child,
             ],
           ),

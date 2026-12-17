@@ -27,10 +27,11 @@ class DeathReportDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     return Dialog(
       key: const Key('death-report-dialog'),
-      child: ComicPanel(child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 720, maxHeight: 680),
-        child: Padding(
-          padding: const EdgeInsets.all(24),
+      insetPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+      child: ComicPanel(
+        padding: const EdgeInsets.all(16),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 720, maxHeight: 680),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -192,7 +193,7 @@ class DeathReportDialog extends StatelessWidget {
             ],
           ),
         ),
-      )),
+      ),
     );
   }
 

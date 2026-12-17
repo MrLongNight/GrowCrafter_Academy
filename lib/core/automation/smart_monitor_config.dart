@@ -86,8 +86,7 @@ final class SmartMonitorConfig {
         quietHoursStartHour > 23 ||
         quietHoursEndHour < 0 ||
         quietHoursEndHour > 23 ||
-        (manualCheckReminderHours != null &&
-            manualCheckReminderHours! < 1)) {
+        (manualCheckReminderHours != null && manualCheckReminderHours! < 1)) {
       throw ArgumentError('Invalid smart monitor schedule.');
     }
     final channels = <SmartTelemetryChannel>{};
@@ -127,10 +126,11 @@ final class SmartMonitorConfig {
     }
     final rules = <SmartAlertRule>[];
     for (final rawRule in rawRules) {
-      rules.add(SmartAlertRule.fromJson(readJsonObject(
-        rawRule,
-        'smartMonitor.rules[]',
-      )));
+      rules.add(
+        SmartAlertRule.fromJson(
+          readJsonObject(rawRule, 'smartMonitor.rules[]'),
+        ),
+      );
     }
     try {
       return SmartMonitorConfig(

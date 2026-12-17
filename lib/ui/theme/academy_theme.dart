@@ -15,21 +15,22 @@ abstract final class AcademyTheme {
 
   /// Builds the warm-paper theme with strong outlines and readable contrast.
   static ThemeData light() {
-    final scheme = ColorScheme.fromSeed(
-      seedColor: darkGreen,
-      brightness: Brightness.light,
-    ).copyWith(
-      primary: darkGreen,
-      onPrimary: Colors.white,
-      secondary: const Color(0xFF8A4B08),
-      onSecondary: Colors.white,
-      tertiary: ComicPalette.blue,
-      onTertiary: Colors.white,
-      surface: ComicPalette.paperLight,
-      onSurface: outline,
-      error: const Color(0xFF9B1C1C),
-      onError: Colors.white,
-    );
+    final scheme =
+        ColorScheme.fromSeed(
+          seedColor: darkGreen,
+          brightness: Brightness.light,
+        ).copyWith(
+          primary: darkGreen,
+          onPrimary: Colors.white,
+          secondary: const Color(0xFF8A4B08),
+          onSecondary: Colors.white,
+          tertiary: ComicPalette.blue,
+          onTertiary: Colors.white,
+          surface: ComicPalette.paperLight,
+          onSurface: outline,
+          error: const Color(0xFF9B1C1C),
+          onError: Colors.white,
+        );
     final baseText = ThemeData.light().textTheme.apply(
       bodyColor: outline,
       displayColor: outline,
@@ -49,12 +50,8 @@ abstract final class AcademyTheme {
       headlineMedium: baseText.headlineMedium?.copyWith(
         fontWeight: FontWeight.w800,
       ),
-      titleLarge: baseText.titleLarge?.copyWith(
-        fontWeight: FontWeight.w800,
-      ),
-      labelLarge: baseText.labelLarge?.copyWith(
-        fontWeight: FontWeight.w800,
-      ),
+      titleLarge: baseText.titleLarge?.copyWith(fontWeight: FontWeight.w800),
+      labelLarge: baseText.labelLarge?.copyWith(fontWeight: FontWeight.w800),
     );
 
     return ThemeData(
@@ -67,9 +64,7 @@ abstract final class AcademyTheme {
         elevation: 0,
         centerTitle: false,
         titleTextStyle: comicText.titleLarge,
-        shape: const Border(
-          bottom: BorderSide(color: outline, width: 2.5),
-        ),
+        shape: const Border(bottom: BorderSide(color: outline, width: 2.5)),
       ),
       focusColor: accentBlue.withValues(alpha: 0.18),
       hoverColor: darkGreen.withValues(alpha: 0.08),

@@ -35,7 +35,9 @@ final class HarvestProcess {
     required DateTime harvestedAtUtc,
     required HarvestResult harvest,
   }) {
-    if (id.trim().isEmpty || plantId.trim().isEmpty || strainId.trim().isEmpty) {
+    if (id.trim().isEmpty ||
+        plantId.trim().isEmpty ||
+        strainId.trim().isEmpty) {
       throw ArgumentError('Harvest identifiers must not be empty.');
     }
     return HarvestProcess._(
@@ -102,7 +104,9 @@ final class HarvestProcess {
       throw const FormatException('Drying state does not allow curing.');
     }
     if (stage == HarvestProcessStage.spoiled && !drying.moldRisk) {
-      throw const FormatException('Spoiled harvest must retain mold-risk data.');
+      throw const FormatException(
+        'Spoiled harvest must retain mold-risk data.',
+      );
     }
     if (stage == HarvestProcessStage.disposed && !drying.moldRisk) {
       throw const FormatException('Disposed waste must retain mold-risk data.');

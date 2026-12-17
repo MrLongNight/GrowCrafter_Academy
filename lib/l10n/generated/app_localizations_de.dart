@@ -1561,4 +1561,227 @@ class AppLocalizationsDe extends AppLocalizations {
   String settings_reminders_interval_hours(int hours) {
     return '$hours Std.';
   }
+
+  @override
+  String get character_selection_title => 'Dein Charakter';
+
+  @override
+  String get character_selection_description =>
+      'Wähle deinen Spielercharakter für den Start. Im MVP steht eine Figur zur Verfügung.';
+
+  @override
+  String get character_selection_name => 'MVP-Charakter';
+
+  @override
+  String get character_selection_character_description =>
+      'Dein Charakter begleitet dich durch dein Zuhause und deine Academy.';
+
+  @override
+  String get character_selection_future_label =>
+      'Weitere Charaktere folgen in einem späteren Update.';
+
+  @override
+  String get character_selection_continue => 'Weiter';
+
+  @override
+  String get world_scene_growshop => 'Growshop';
+
+  @override
+  String get world_scene_seedshop => 'Seedshop';
+
+  @override
+  String get world_scene_living_room => 'Wohnzimmer';
+
+  @override
+  String get world_scene_bedroom => 'Schlafzimmer & Growzelt';
+
+  @override
+  String get world_scene_job_warehouse => 'Warenlager';
+
+  @override
+  String get world_scene_disposal_station => 'Entsorgungsstation';
+
+  @override
+  String get world_hud_map => 'Karte';
+
+  @override
+  String get world_hud_backpack => 'Rucksack';
+
+  @override
+  String get world_hud_phone => 'GrowLink';
+
+  @override
+  String get world_hud_settings => 'Einstellungen';
+
+  @override
+  String get world_hud_tablet => 'Academy-Tablet';
+
+  @override
+  String get world_hud_notebook => 'Tagebuch';
+
+  @override
+  String get world_hud_bedroom_door => 'Zum Schlafzimmer';
+
+  @override
+  String get world_hud_apartment_door => 'Wohnung verlassen';
+
+  @override
+  String get world_hud_start_shift => 'Schicht starten';
+
+  @override
+  String get world_hud_dispose_surplus => 'Überschuss entsorgen';
+
+  @override
+  String get world_hud_navigation_title => 'Wohin möchtest du gehen?';
+
+  @override
+  String get world_hud_back => 'Zurück';
+
+  @override
+  String get world_hud_character => 'Spielercharakter';
+
+  @override
+  String get world_hud_asset_fallback =>
+      'Szenenillustration wird als Ersatzdarstellung angezeigt.';
+
+  @override
+  String world_hud_coins(int count) {
+    return 'Coins: $count';
+  }
+
+  @override
+  String world_hud_time(String time) {
+    return 'Spielzeit: $time';
+  }
+
+  @override
+  String get tent_open_action => 'Zum Growzelt gehen';
+
+  @override
+  String get tent_opening_action => 'Du gehst zum Growzelt …';
+
+  @override
+  String get tent_close_action => 'Zelt schließen';
+
+  @override
+  String get tent_zone_ceiling => 'Abluft & Aktivkohlefilter';
+
+  @override
+  String get tent_zone_lamp => 'Lampe';
+
+  @override
+  String get tent_zone_pole_wall => 'Sensoren, Controller & Lüfter';
+
+  @override
+  String tent_zone_plants(int count) {
+    return 'Pflanzen ($count/3)';
+  }
+
+  @override
+  String get tent_zone_utility => 'Werkzeuge & Zubehör';
+
+  @override
+  String get tent_finger_check =>
+      'Die Fingerprobe hilft dir, die Feuchtigkeit des Substrats einzuschätzen.';
+
+  @override
+  String get tent_zip_opening => 'Der Reißverschluss des Zelts wird geöffnet.';
+
+  @override
+  String get growlink_no_sensor_title =>
+      'Kein Funksensor oder Smart-Controller gekoppelt';
+
+  @override
+  String get growlink_no_sensor_body =>
+      'Prüfe das Zelt direkt vor Ort. Ohne passende Hardware sind keine Messwerte aus der Ferne verfügbar.';
+
+  @override
+  String get growlink_readings_title => 'Verbundene Messwerte';
+
+  @override
+  String get growlink_no_readings => 'Noch keine Messwerte empfangen.';
+
+  @override
+  String get growlink_alarm_channels => 'Alarmkanäle';
+
+  @override
+  String get growlink_quiet_hours => 'Ruhezeit (UTC)';
+
+  @override
+  String get growlink_manual_reminder => 'Manuelle Erinnerung';
+
+  @override
+  String get growlink_reminder_off => 'Aus';
+
+  @override
+  String get growlink_reminder_every_six_hours => 'Alle 6 Stunden';
+
+  @override
+  String get growlink_reminder_every_twelve_hours => 'Alle 12 Stunden';
+
+  @override
+  String get growlink_reminder_daily => 'Täglich';
+
+  @override
+  String get growlink_from => 'Von';
+
+  @override
+  String get growlink_until => 'Bis';
+
+  @override
+  String get growlink_minimum => 'Minimum';
+
+  @override
+  String get growlink_maximum => 'Maximum';
+
+  @override
+  String get growlink_cooldown => 'Wartezeit';
+
+  @override
+  String growlink_minutes(int count) {
+    return '$count Minuten';
+  }
+
+  @override
+  String get growlink_channel_temp_high => 'Temperatur zu hoch';
+
+  @override
+  String get growlink_channel_temp_low => 'Temperatur zu niedrig';
+
+  @override
+  String get growlink_channel_humidity_high => 'Luftfeuchte zu hoch';
+
+  @override
+  String get growlink_channel_humidity_low => 'Luftfeuchte zu niedrig';
+
+  @override
+  String get growlink_channel_vpd => 'VPD außerhalb des Bereichs';
+
+  @override
+  String get growlink_channel_light_cycle => 'Lichtzyklus';
+
+  @override
+  String get growlink_channel_fan => 'Lüfterstatus';
+
+  @override
+  String get growlink_channel_substrate_moisture => 'Substratfeuchte';
+
+  @override
+  String get growlink_channel_ph => 'pH-Wert';
+
+  @override
+  String get growlink_channel_ec => 'EC-Wert';
+
+  @override
+  String get growlink_channel_leaf_temp => 'Blatttemperatur';
+
+  @override
+  String get growlink_channel_co2 => 'CO₂-Wert';
+
+  @override
+  String get growlink_channel_power => 'Stromversorgung';
+
+  @override
+  String get ebook_portrait_hint =>
+      'Für die schriftliche Leseansicht wird das Gerät ins Hochformat gedreht. Beim Verlassen kehrt das Spiel ins Querformat zurück.';
 }

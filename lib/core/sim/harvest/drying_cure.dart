@@ -32,9 +32,18 @@ final class DryingBatch {
 
   /// Restores a validated drying batch from save data.
   factory DryingBatch.fromJson(Map<String, Object?> json) {
-    final wetWeight = _readFiniteNumber(json['wetWeightGrams'], 'wetWeightGrams');
-    final elapsed = _readNonNegativeInt(json['elapsedSeconds'], 'elapsedSeconds');
-    final effective = _readFiniteNumber(json['effectiveSeconds'], 'effectiveSeconds');
+    final wetWeight = _readFiniteNumber(
+      json['wetWeightGrams'],
+      'wetWeightGrams',
+    );
+    final elapsed = _readNonNegativeInt(
+      json['elapsedSeconds'],
+      'elapsedSeconds',
+    );
+    final effective = _readFiniteNumber(
+      json['effectiveSeconds'],
+      'effectiveSeconds',
+    );
     final moldExposure = _readNonNegativeInt(
       json['moldExposureSeconds'],
       'moldExposureSeconds',
@@ -193,7 +202,10 @@ final class CuringJar {
   factory CuringJar.fromJson(Map<String, Object?> json) {
     final weight = _readFiniteNumber(json['dryWeightGrams'], 'dryWeightGrams');
     final quality = _readUnitNumber(json['baseQuality'], 'baseQuality');
-    final elapsed = _readNonNegativeInt(json['elapsedSeconds'], 'elapsedSeconds');
+    final elapsed = _readNonNegativeInt(
+      json['elapsedSeconds'],
+      'elapsedSeconds',
+    );
     final humidity = _readNonNegativeInt(
       json['highHumiditySeconds'],
       'highHumiditySeconds',

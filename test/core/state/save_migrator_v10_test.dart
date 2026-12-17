@@ -15,15 +15,12 @@ void main() {
     final migrated = SaveMigrator.migrate(v9);
 
     expect(migrated['schemaVersion'], 10);
-    expect(
-      migrated['smartMonitor'],
-      {
-        'rules': <Object?>[],
-        'quietHoursStartHour': 22,
-        'quietHoursEndHour': 7,
-        'manualCheckReminderHours': null,
-      },
-    );
+    expect(migrated['smartMonitor'], {
+      'rules': <Object?>[],
+      'quietHoursStartHour': 22,
+      'quietHoursEndHour': 7,
+      'manualCheckReminderHours': null,
+    });
     expect(migrated['existingDomain'], v9['existingDomain']);
     expect(v9.containsKey('smartMonitor'), isFalse);
   });
@@ -59,18 +56,13 @@ void main() {
     );
     final json = state.toJson();
     expect(json['schemaVersion'], 10);
-    expect(
-      GameState.fromJson(json).toJson(),
-      json,
-    );
+    expect(GameState.fromJson(json).toJson(), json);
   });
 
   test('v9 migration rejects a malformed monitor section', () {
     expect(
-      () => SaveMigrator.migrate({
-        'schemaVersion': 9,
-        'smartMonitor': 'invalid',
-      }),
+      () =>
+          SaveMigrator.migrate({'schemaVersion': 9, 'smartMonitor': 'invalid'}),
       throwsFormatException,
     );
   });

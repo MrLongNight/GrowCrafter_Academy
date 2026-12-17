@@ -37,7 +37,9 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('floor taps move the comic placeholder without an action', (tester) async {
+  testWidgets('floor taps move the comic placeholder without an action', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(

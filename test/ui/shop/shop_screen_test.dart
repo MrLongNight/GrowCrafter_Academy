@@ -13,7 +13,9 @@ void main() {
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
     await rootBundle.loadString('game_assets/runtime/data/catalog.json');
-    await rootBundle.loadString('game_assets/runtime/data/course_unlock_map.json');
+    await rootBundle.loadString(
+      'game_assets/runtime/data/course_unlock_map.json',
+    );
   });
 
   Future<void> pumpShop(WidgetTester tester) async {
@@ -128,7 +130,9 @@ void main() {
     tester,
   ) async {
     tester.binding.platformDispatcher.textScaleFactorTestValue = 1.3;
-    addTearDown(tester.binding.platformDispatcher.clearTextScaleFactorTestValue);
+    addTearDown(
+      tester.binding.platformDispatcher.clearTextScaleFactorTestValue,
+    );
     await pumpShop(tester);
     expect(find.byKey(const Key('shop-catalogue')), findsOneWidget);
     expect(tester.takeException(), isNull);

@@ -3,6 +3,7 @@ import 'package:growcrafter_academy/ui/comic/comic_button.dart';
 import 'package:growcrafter_academy/ui/comic/comic_device_frames.dart';
 import 'package:growcrafter_academy/ui/comic/comic_panel.dart';
 import 'package:growcrafter_academy/ui/comic/comic_palette.dart';
+import 'package:growcrafter_academy/ui/comic/comic_speech_bubble.dart';
 import 'package:growcrafter_academy/ui/theme/academy_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -156,7 +157,9 @@ class CharacterSelectionScreen extends StatelessWidget {
                         children: [
                           const Icon(Icons.arrow_forward_rounded),
                           const SizedBox(width: 8),
-                          Text(continueLabel ?? l10n.character_selection_continue),
+                          Text(
+                            continueLabel ?? l10n.character_selection_continue,
+                          ),
                         ],
                       ),
                     ),

@@ -148,24 +148,25 @@ void main() {
         careHistory: HarvestCareHistory.fromPlantState(plant),
         ripeness: 0.65,
       );
-      final process = HarvestProcess.start(
-        id: 'report-harvest',
-        plantId: plant.id,
-        strainId: strain.id,
-        harvestedAtUtc: DateTime.utc(2026, 12, 15),
-        harvest: estimate,
-      )
-          .advanceDrying(
-            elapsed: const Duration(days: 10),
-            temperatureCelsius: 20,
-            relativeHumidityPercent: 60,
-          )
-          .startCuring()
-          .advanceCuring(
-            elapsed: const Duration(days: 14),
-            roomHumidityPercent: 60,
-          )
-          .finishCuring();
+      final process =
+          HarvestProcess.start(
+                id: 'report-harvest',
+                plantId: plant.id,
+                strainId: strain.id,
+                harvestedAtUtc: DateTime.utc(2026, 12, 15),
+                harvest: estimate,
+              )
+              .advanceDrying(
+                elapsed: const Duration(days: 10),
+                temperatureCelsius: 20,
+                relativeHumidityPercent: 60,
+              )
+              .startCuring()
+              .advanceCuring(
+                elapsed: const Duration(days: 14),
+                roomHumidityPercent: 60,
+              )
+              .finishCuring();
 
       final report = HarvestReport.fromProcess(
         process: process,

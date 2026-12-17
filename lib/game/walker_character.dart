@@ -192,9 +192,9 @@ class _WalkerCharacterState extends State<WalkerCharacter>
       final safeDenominator = denominator.abs() < 0.000001
           ? 0.000001
           : denominator;
-      final crosses = (a.dy > point.dy) != (b.dy > point.dy) &&
-          point.dx <
-              (b.dx - a.dx) * (point.dy - a.dy) / safeDenominator + a.dx;
+      final crosses =
+          (a.dy > point.dy) != (b.dy > point.dy) &&
+          point.dx < (b.dx - a.dx) * (point.dy - a.dy) / safeDenominator + a.dx;
       if (crosses) inside = !inside;
     }
     return inside;
@@ -235,8 +235,8 @@ class _WalkerCharacterState extends State<WalkerCharacter>
         animation: _controller,
         builder: (context, _) {
           final position = _currentPosition;
-          final depthScale =
-              (0.82 + position.dy.clamp(0.0, 1.0) * 0.25).toDouble();
+          final depthScale = (0.82 + position.dy.clamp(0.0, 1.0) * 0.25)
+              .toDouble();
           final characterWidth = 54 * depthScale;
           final characterHeight = 94 * depthScale;
           final left = position.dx * width - characterWidth / 2;
@@ -267,7 +267,8 @@ class _WalkerCharacterState extends State<WalkerCharacter>
                     label: widget.characterLabel,
                     child: Transform.scale(
                       scaleX: _facingLeft ? -1 : 1,
-                      child: widget.characterSprite ??
+                      child:
+                          widget.characterSprite ??
                           CustomPaint(
                             painter: _WalkerPainter(
                               phase: phase,

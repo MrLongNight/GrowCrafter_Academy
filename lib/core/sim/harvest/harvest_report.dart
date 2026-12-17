@@ -25,10 +25,7 @@ final class HarvestLearningRecommendation {
   final String reason;
 
   /// Serializes the stable learning link and its localizable reason key.
-  Map<String, Object?> toJson() => {
-    'contentId': contentId,
-    'reason': reason,
-  };
+  Map<String, Object?> toJson() => {'contentId': contentId, 'reason': reason};
 
   /// Restores a recommendation from report JSON.
   factory HarvestLearningRecommendation.fromJson(Map<String, Object?> json) {
@@ -106,23 +103,26 @@ final class HarvestReport {
       throw ArgumentError('Harvest report inputs are inconsistent.');
     }
     final phenotype = Phenotype.fromJson(plant.phenotype);
-    final genetics = ((
-      phenotype.yieldFactor / strain.yieldFactor +
-      phenotype.potencyFactor / strain.potencyFactor
-    ) / 2).clamp(0, 1).toDouble();
+    final genetics =
+        ((phenotype.yieldFactor / strain.yieldFactor +
+                    phenotype.potencyFactor / strain.potencyFactor) /
+                2)
+            .clamp(0, 1)
+            .toDouble();
     final careHistory = HarvestCareHistory.fromPlantState(plant);
     final care = careHistory.optimalCareFraction;
     final maximumDeviation = math.max(
       harvestOptimalRipeness,
       1 - harvestOptimalRipeness,
     );
-    final timing = (
-      1 - (ripeness - harvestOptimalRipeness).abs() / maximumDeviation
-    ).clamp(0, 1).toDouble();
+    final timing =
+        (1 - (ripeness - harvestOptimalRipeness).abs() / maximumDeviation)
+            .clamp(0, 1)
+            .toDouble();
     final dryCure = process.curing!.qualityFactor;
     final rawCleanliness = plant.careStats['cleanlinessScore'];
-    final cleanliness = rawCleanliness is num &&
-            rawCleanliness.toDouble().isFinite
+    final cleanliness =
+        rawCleanliness is num && rawCleanliness.toDouble().isFinite
         ? rawCleanliness.toDouble().clamp(0, 1).toDouble()
         : harvestUnknownCleanlinessScore;
     final equipment = process.harvest.lightEnergyFactor.clamp(0, 1).toDouble();
@@ -137,7 +137,8 @@ final class HarvestReport {
     final issues = <HarvestIssue>[];
     if (process.drying.moldRisk) issues.add(HarvestIssue.humidDrying);
     if (process.drying.elapsedSeconds > 0 &&
-        process.drying.effectiveSeconds / process.drying.elapsedSeconds > 1.15) {
+        process.drying.effectiveSeconds / process.drying.elapsedSeconds >
+            1.15) {
       issues.add(HarvestIssue.fastDrying);
     }
     if (process.curing!.highHumiditySeconds > 0) {

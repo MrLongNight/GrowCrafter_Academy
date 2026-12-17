@@ -20,60 +20,62 @@ class OfflineSummaryDialog extends StatelessWidget {
       title: Text(
         AppLocalizations.of(context)!.offline_summary_while_you_were_away,
       ),
-      content: ComicPanel(child: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(localizeGameEvent(localizations, summary)),
-            const SizedBox(height: 16),
-            _summaryRow(
-              context,
-              AppLocalizations.of(context)!.offline_summary_real_time_elapsed,
-              _duration(summary.realTime),
-            ),
-            _summaryRow(
-              context,
-              AppLocalizations.of(context)!.offline_summary_simulation_time,
-              _duration(summary.simulatedTime),
-            ),
-            _summaryRow(
-              context,
-              AppLocalizations.of(context)!.offline_summary_stage_changes,
-              summary.phaseChanges.toString(),
-            ),
-            _summaryRow(
-              context,
-              AppLocalizations.of(context)!.offline_summary_coins_earned,
-              summary.coinsEarned.toString() + ' Coins',
-            ),
-            _summaryRow(
-              context,
-              AppLocalizations.of(context)!.offline_summary_plant_losses,
-              summary.deaths.length.toString(),
-            ),
-            if (summary.warnings.isNotEmpty) ...[
-              const SizedBox(height: 12),
-              Text(
-                AppLocalizations.of(context)!.offline_summary_warnings,
-                style: Theme.of(context).textTheme.titleSmall,
+      content: ComicPanel(
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(localizeGameEvent(localizations, summary)),
+              const SizedBox(height: 16),
+              _summaryRow(
+                context,
+                AppLocalizations.of(context)!.offline_summary_real_time_elapsed,
+                _duration(summary.realTime),
               ),
-              for (final warning in summary.warnings)
-                Padding(
-                  padding: const EdgeInsets.only(top: 6),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Icon(Icons.warning_amber, size: 18),
-                      const SizedBox(width: 8),
-                      Expanded(child: Text(_warningLabel(context, warning))),
-                    ],
-                  ),
+              _summaryRow(
+                context,
+                AppLocalizations.of(context)!.offline_summary_simulation_time,
+                _duration(summary.simulatedTime),
+              ),
+              _summaryRow(
+                context,
+                AppLocalizations.of(context)!.offline_summary_stage_changes,
+                summary.phaseChanges.toString(),
+              ),
+              _summaryRow(
+                context,
+                AppLocalizations.of(context)!.offline_summary_coins_earned,
+                summary.coinsEarned.toString() + ' Coins',
+              ),
+              _summaryRow(
+                context,
+                AppLocalizations.of(context)!.offline_summary_plant_losses,
+                summary.deaths.length.toString(),
+              ),
+              if (summary.warnings.isNotEmpty) ...[
+                const SizedBox(height: 12),
+                Text(
+                  AppLocalizations.of(context)!.offline_summary_warnings,
+                  style: Theme.of(context).textTheme.titleSmall,
                 ),
+                for (final warning in summary.warnings)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 6),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Icon(Icons.warning_amber, size: 18),
+                        const SizedBox(width: 8),
+                        Expanded(child: Text(_warningLabel(context, warning))),
+                      ],
+                    ),
+                  ),
+              ],
             ],
-          ],
+          ),
         ),
-      )),
+      ),
       actions: [
         FilledButton(
           key: const Key('offline-summary-continue'),

@@ -8,7 +8,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:growcrafter_academy/app/audio_service.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
 import 'package:growcrafter_academy/core/automation/smart_monitor_capabilities.dart';
-import 'package:growcrafter_academy/core/automation/smart_monitor_config.dart';
 import 'package:growcrafter_academy/core/economy/inventory.dart';
 import 'package:growcrafter_academy/core/economy/product_catalog.dart';
 import 'package:growcrafter_academy/core/economy/seedshop_strain_mapping.dart';
@@ -78,7 +77,9 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
 
   Future<void> _openGrowLink(GameState game) async {
     final raw = jsonDecode(
-      await rootBundle.loadString('game_assets/runtime/data/smart_monitor_capabilities.json'),
+      await rootBundle.loadString(
+        'game_assets/runtime/data/smart_monitor_capabilities.json',
+      ),
     ) as Map<String, Object?>;
     if (!mounted) return;
     final capabilities = SmartMonitorCapabilities.fromJson(raw);
@@ -98,49 +99,51 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
       isScrollControlled: true,
       builder: (sheetContext) => StatefulBuilder(
         builder: (sheetContext, setSheetState) => SafeArea(
-        child: SingleChildScrollView(
-          padding: EdgeInsets.only(
-            left: 16,
-            right: 16,
-            top: 16,
-            bottom: MediaQuery.viewInsetsOf(sheetContext).bottom + 16,
-          ),
-          child: GrowLinkPhoneSheet(
-            equipment: game.room.equipment.toJson(),
-            capabilities: capabilities,
-            config: activeConfig,
-            remoteReadings: readings,
-            onEnableSmartAlerts: widget.onEnableSmartAlerts ?? () async => false,
-            onConfigChanged: (config) {
-              setSheetState(() => activeConfig = config);
-              final session = ref.read(gameSessionProvider.notifier);
-              final current = session.currentState;
-              if (current == null) return;
-              session
-                ..currentState = current.copyWith(smartMonitor: config)
-                ..scheduleSave();
-            },
-            onManualReminder: (hours) async {
-              final reminderHandler = widget.onManualReminderChanged;
-              if (reminderHandler == null) return false;
-              if (hours != null && !await reminderHandler(hours)) return false;
-              if (hours == null) await reminderHandler(null);
-              final updated = activeConfig.copyWith(
-                manualCheckReminderHours: hours,
-                clearManualCheckReminderHours: hours == null,
-              );
-              setSheetState(() => activeConfig = updated);
-              final session = ref.read(gameSessionProvider.notifier);
-              final current = session.currentState;
-              if (current == null) return;
-              session
-                ..currentState = current.copyWith(smartMonitor: updated)
-                ..scheduleSave();
-              return true;
-            },
+          child: SingleChildScrollView(
+            padding: EdgeInsets.only(
+              left: 16,
+              right: 16,
+              top: 16,
+              bottom: MediaQuery.viewInsetsOf(sheetContext).bottom + 16,
+            ),
+            child: GrowLinkPhoneSheet(
+              equipment: game.room.equipment.toJson(),
+              capabilities: capabilities,
+              config: activeConfig,
+              remoteReadings: readings,
+              onEnableSmartAlerts:
+                  widget.onEnableSmartAlerts ?? () async => false,
+              onConfigChanged: (config) {
+                setSheetState(() => activeConfig = config);
+                final session = ref.read(gameSessionProvider.notifier);
+                final current = session.currentState;
+                if (current == null) return;
+                session
+                  ..currentState = current.copyWith(smartMonitor: config)
+                  ..scheduleSave();
+              },
+              onManualReminder: (hours) async {
+                final reminderHandler = widget.onManualReminderChanged;
+                if (reminderHandler == null) return false;
+                if (hours != null && !await reminderHandler(hours))
+                  return false;
+                if (hours == null) await reminderHandler(null);
+                final updated = activeConfig.copyWith(
+                  manualCheckReminderHours: hours,
+                  clearManualCheckReminderHours: hours == null,
+                );
+                setSheetState(() => activeConfig = updated);
+                final session = ref.read(gameSessionProvider.notifier);
+                final current = session.currentState;
+                if (current == null) return false;
+                session
+                  ..currentState = current.copyWith(smartMonitor: updated)
+                  ..scheduleSave();
+                return true;
+              },
+            ),
           ),
         ),
-      ),
       ),
     );
   }
@@ -151,23 +154,23 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
     TentClimate climate,
   ) async {
     if (game == null) return;
+    final l10n = AppLocalizations.of(context)!;
     final title = switch (zone) {
-      TentZone.ceiling => 'Abluft und Filter',
-      TentZone.lamp => 'Lichtsteuerung',
-      TentZone.poleWall => 'Sensoren, Timer und Lüfter',
-      TentZone.floorPots => 'Pflanzen und Töpfe',
-      TentZone.floorUtility => 'Werkzeuge und Zubehör',
+      TentZone.ceiling => l10n.tent_zone_ceiling,
+      TentZone.lamp => l10n.tent_zone_lamp,
+      TentZone.poleWall => l10n.tent_zone_pole_wall,
+      TentZone.floorPots => l10n.tent_zone_plants(game.plants.length),
+      TentZone.floorUtility => l10n.tent_zone_utility,
     };
     final content = switch (zone) {
-      TentZone.ceiling || TentZone.lamp || TentZone.floorUtility =>
-        _buildEquipmentSection(game),
+      TentZone.ceiling ||
+      TentZone.lamp ||
+      TentZone.floorUtility => _buildEquipmentSection(game),
       TentZone.poleWall => _buildClimateCard(game, climate),
       TentZone.floorPots => Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const ComicSpeechBubble(
-            child: Text('Fingerprobe: Prüfe die obere Substratschicht direkt am Topf.'),
-          ),
+          ComicSpeechBubble(child: Text(l10n.tent_finger_check)),
           const SizedBox(height: 12),
           _buildPlantsSection(game, climate),
         ],
@@ -184,14 +187,19 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(title, style: Theme.of(dialogContext).textTheme.titleLarge),
+                Text(
+                  title,
+                  style: Theme.of(dialogContext).textTheme.titleLarge,
+                ),
                 const SizedBox(height: 12),
                 content,
                 Align(
                   alignment: Alignment.centerRight,
                   child: TextButton(
                     onPressed: () => Navigator.of(dialogContext).pop(),
-                    child: const Text('Schließen'),
+                    child: Text(
+                      MaterialLocalizations.of(dialogContext).closeButtonLabel,
+                    ),
                   ),
                 ),
               ],
@@ -220,7 +228,8 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                 child: TentInteriorStage(
                   plantCount: plants.length,
                   onOpenTent: () => widget.onPlayAudio?.call(AudioCue.tentZip),
-                  onZoneSelected: (zone) => _onTentZoneSelected(zone, game, climate),
+                  onZoneSelected: (zone) =>
+                      _onTentZoneSelected(zone, game, climate),
                 ),
               ),
             ),
@@ -251,7 +260,9 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                       IconButton.filledTonal(
                         key: const Key('grow-open-growlink'),
                         tooltip: 'GrowLink',
-                        onPressed: game == null ? null : () => _openGrowLink(game),
+                        onPressed: game == null
+                            ? null
+                            : () => _openGrowLink(game),
                         icon: const Icon(Icons.phone_android),
                       ),
                       if (widget.onOpenHarvest != null)
@@ -279,29 +290,29 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                       child: SizedBox(
                         height: MediaQuery.sizeOf(context).height * 0.28,
                         child: Container(
-                      width: double.infinity,
-                      decoration: BoxDecoration(
-                        color: const Color(0xE612211D),
-                        borderRadius: BorderRadius.circular(18),
-                        border: Border.all(color: const Color(0x557FA58F)),
-                      ),
-                      child: game == null
-                          ? Center(
-                              child: Text(
-                                AppLocalizations.of(context)!
-                                    .legacy_shop_loading_game_state,
-                                style: const TextStyle(color: Colors.white),
-                              ),
-                            )
-                          : ListView(
-                              padding: const EdgeInsets.all(16),
-                              children: [
-                                if (game.player.jobId != null &&
-                                    !_isAtHome(game))
-                                  _workScheduleNotice(game),
-                                _buildJournalSection(game),
-                              ],
-                            ),
+                          width: double.infinity,
+                          decoration: BoxDecoration(
+                            color: const Color(0xE612211D),
+                            borderRadius: BorderRadius.circular(18),
+                            border: Border.all(color: const Color(0x557FA58F)),
+                          ),
+                          child: game == null
+                              ? Center(
+                                  child: Text(
+                                    AppLocalizations.of(context)!
+                                        .legacy_shop_loading_game_state,
+                                    style: const TextStyle(color: Colors.white),
+                                  ),
+                                )
+                              : ListView(
+                                  padding: const EdgeInsets.all(16),
+                                  children: [
+                                    if (game.player.jobId != null &&
+                                        !_isAtHome(game))
+                                      _workScheduleNotice(game),
+                                    _buildJournalSection(game),
+                                  ],
+                                ),
                         ),
                       ),
                     ),
@@ -524,10 +535,14 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
 
   Future<void> _openPlantSeedDialog(GameState game, int slot) async {
     final catalogJson = jsonDecode(
-      await rootBundle.loadString('game_assets/runtime/data/seedshop_catalog.json'),
+      await rootBundle.loadString(
+        'game_assets/runtime/data/seedshop_catalog.json',
+      ),
     ) as Map<String, Object?>;
     final mappingJson = jsonDecode(
-      await rootBundle.loadString('game_assets/runtime/data/seedshop_strain_mapping.json'),
+      await rootBundle.loadString(
+        'game_assets/runtime/data/seedshop_strain_mapping.json',
+      ),
     ) as Map<String, Object?>;
     if (!mounted) return;
     final catalog = ProductCatalog.fromJson(catalogJson);

@@ -3,10 +3,21 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/game/tent_interior_stage.dart';
 
 void main() {
-  testWidgets('opens the tent before exposing the five interactive zones', (tester) async {
+  testWidgets('opens the tent before exposing the five interactive zones', (
+    tester,
+  ) async {
     final selected = <TentZone>[];
     var opened = false;
-    await tester.pumpWidget(MaterialApp(home: Scaffold(body: TentInteriorStage(onZoneSelected: selected.add, onOpenTent: () => opened = true))));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: TentInteriorStage(
+            onZoneSelected: selected.add,
+            onOpenTent: () => opened = true,
+          ),
+        ),
+      ),
+    );
     expect(find.byKey(const Key('tent-open')), findsOneWidget);
     expect(find.byKey(const Key('tent-zone-ceiling')), findsNothing);
     expect(opened, isFalse);
@@ -21,7 +32,11 @@ void main() {
   });
 
   testWidgets('closes the tent back to the bedroom view', (tester) async {
-    await tester.pumpWidget(MaterialApp(home: Scaffold(body: TentInteriorStage(onZoneSelected: (_) {}))));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(body: TentInteriorStage(onZoneSelected: (_) {})),
+      ),
+    );
     await tester.tap(find.byKey(const Key('tent-open')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('tent-close')));

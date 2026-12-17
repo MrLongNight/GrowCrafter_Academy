@@ -123,8 +123,7 @@ bool _crossedBoundary(SmartAlertRule rule, double value) {
     SmartTelemetryChannel.vpdOutOfRange ||
     SmartTelemetryChannel.phDrift ||
     SmartTelemetryChannel.ecDrift ||
-    SmartTelemetryChannel.leafTempAlert =>
-      value < min || value > max,
+    SmartTelemetryChannel.leafTempAlert => value < min || value > max,
   };
 }
 
@@ -179,13 +178,13 @@ Map<SmartTelemetryChannel, double> _readings({
         tentClimate.relativeHumidityPercent;
   }
   if (supports('vpdKpa')) {
-    final saturation = 0.6108 *
+    final saturation =
+        0.6108 *
         math.exp(
           (17.27 * tentClimate.temperatureCelsius) /
               (tentClimate.temperatureCelsius + 237.3),
         );
-    final vpd = saturation *
-        (1 - tentClimate.relativeHumidityPercent / 100);
+    final vpd = saturation * (1 - tentClimate.relativeHumidityPercent / 100);
     values[SmartTelemetryChannel.vpdOutOfRange] = vpd;
   }
   if (supports('lightStatus') &&
@@ -197,13 +196,13 @@ Map<SmartTelemetryChannel, double> _readings({
     values[SmartTelemetryChannel.fanFailure] = 1;
   }
   if (supports('substrateMoisturePercent') && plants.isNotEmpty) {
-    values[SmartTelemetryChannel.substrateMoistureLow] =
-        plants.map((plant) => plant.moisture).reduce((a, b) => a < b ? a : b);
+    values[SmartTelemetryChannel.substrateMoistureLow] = plants
+        .map((plant) => plant.moisture)
+        .reduce((a, b) => a < b ? a : b);
   }
   if (supports('ph') && plants.isNotEmpty) {
-    values[SmartTelemetryChannel.phDrift] = plants
-            .map((plant) => plant.substratePh)
-            .reduce((a, b) => a + b) /
+    values[SmartTelemetryChannel.phDrift] =
+        plants.map((plant) => plant.substratePh).reduce((a, b) => a + b) /
         plants.length;
   }
   if (supports('ec')) {
@@ -211,10 +210,10 @@ Map<SmartTelemetryChannel, double> _readings({
     if (reading != null) values[SmartTelemetryChannel.ecDrift] = reading;
   }
   if (supports('leafTemperatureCelsius')) {
-    final reading = _plantNumber(
-      plants,
-      const ['leafTemperatureCelsius', 'leafTempCelsius'],
-    );
+    final reading = _plantNumber(plants, const [
+      'leafTemperatureCelsius',
+      'leafTempCelsius',
+    ]);
     if (reading != null) values[SmartTelemetryChannel.leafTempAlert] = reading;
   }
   if (supports('co2Ppm')) {
@@ -240,11 +239,7 @@ bool _equipmentFlag(EquipmentSetup equipment, List<String> keys) {
   return false;
 }
 
-bool _equipmentFlagEquals(
-  EquipmentSetup equipment,
-  String key,
-  bool expected,
-) {
+bool _equipmentFlagEquals(EquipmentSetup equipment, String key, bool expected) {
   for (final item in equipment.items.values) {
     if (item.attributes[key] == expected) return true;
   }
