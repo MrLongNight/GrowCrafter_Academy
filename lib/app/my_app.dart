@@ -1032,6 +1032,14 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
         body: '',
       ),
     );
+    unawaited(
+      _reminders?.setManualReminder(
+        intervalHours: null,
+        title: '',
+        body: '',
+      ),
+    );
+    _smartAlertLastFiredAt.clear();
     _timeFactor.value = SpeedFactor.x1;
     _hasPendingLocalePreference = false;
     _hasPendingExamPreference = false;
