@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/widgets.dart';
 
 /// Modular runtime rendering of the approved C01 MVP character.
@@ -6,7 +8,10 @@ import 'package:flutter/widgets.dart';
 /// widget assembles the three-quarter standing pose from those parts so the
 /// same character art is used by onboarding and the tap-to-walk world.
 class C01CharacterSprite extends StatelessWidget {
-  const C01CharacterSprite({super.key});
+  const C01CharacterSprite({this.walkPhase = 0, super.key});
+
+  /// Normalized animation phase supplied by the tap-to-walk controller.
+  final double walkPhase;
 
   /// Save-game identity used by the one-character MVP.
   static const String characterId = 'mvp_grower';
@@ -36,6 +41,7 @@ class C01CharacterSprite extends StatelessWidget {
         required double w,
         required double h,
         bool flipX = false,
+        double angle = 0,
         String? key,
       }) {
         Widget image = Image.asset(
@@ -49,6 +55,13 @@ class C01CharacterSprite extends StatelessWidget {
         );
         if (flipX) {
           image = Transform.scale(scaleX: -1, child: image);
+        }
+        if (angle != 0) {
+          image = Transform.rotate(
+            angle: angle,
+            alignment: Alignment.topCenter,
+            child: image,
+          );
         }
         return Positioned(
           left: x * width,
@@ -69,6 +82,7 @@ class C01CharacterSprite extends StatelessWidget {
             y: 0.79,
             w: 0.20,
             h: 0.18,
+            angle: math.sin(walkPhase) * 0.10,
             key: 'c01-left-lower-leg',
           ),
           part(
@@ -78,6 +92,7 @@ class C01CharacterSprite extends StatelessWidget {
             w: 0.20,
             h: 0.18,
             flipX: true,
+            angle: -math.sin(walkPhase) * 0.10,
             key: 'c01-right-lower-leg',
           ),
           part(
@@ -105,6 +120,7 @@ class C01CharacterSprite extends StatelessWidget {
             y: 0.30,
             w: 0.30,
             h: 0.32,
+            angle: -math.sin(walkPhase) * 0.12,
             key: 'c01-left-upper-arm',
           ),
           part(
@@ -114,6 +130,7 @@ class C01CharacterSprite extends StatelessWidget {
             w: 0.30,
             h: 0.32,
             flipX: true,
+            angle: math.sin(walkPhase) * 0.12,
             key: 'c01-right-upper-arm',
           ),
           part(
@@ -122,6 +139,7 @@ class C01CharacterSprite extends StatelessWidget {
             y: 0.48,
             w: 0.27,
             h: 0.28,
+            angle: -math.sin(walkPhase) * 0.08,
             key: 'c01-left-forearm',
           ),
           part(
@@ -131,6 +149,7 @@ class C01CharacterSprite extends StatelessWidget {
             w: 0.27,
             h: 0.28,
             flipX: true,
+            angle: math.sin(walkPhase) * 0.08,
             key: 'c01-right-forearm',
           ),
 
@@ -185,6 +204,7 @@ class C01CharacterSprite extends StatelessWidget {
             y: 0.67,
             w: 0.22,
             h: 0.15,
+            angle: -math.sin(walkPhase) * 0.08,
             key: 'c01-left-hand',
           ),
           part(
@@ -194,6 +214,7 @@ class C01CharacterSprite extends StatelessWidget {
             w: 0.22,
             h: 0.15,
             flipX: true,
+            angle: math.sin(walkPhase) * 0.08,
             key: 'c01-right-hand',
           ),
         ],
