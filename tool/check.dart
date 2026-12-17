@@ -527,4 +527,3 @@ String _relative(Directory root, File file) {
       .substring(root.path.length + 1)
       .replaceAll(Platform.pathSeparator, '/');
 }
-
