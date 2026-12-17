@@ -52,6 +52,9 @@ class ReminderController {
   final ReminderScheduler _scheduler;
   bool _smartAlertsEnabled = false;
 
+  /// Whether explicit smart-alert permission has been granted in this session.
+  bool get smartAlertsEnabled => _smartAlertsEnabled;
+
   /// Requests notification permission only after the player enables alerts.
   Future<bool> enableSmartAlerts() async {
     _smartAlertsEnabled = await _scheduler.requestPermission();
