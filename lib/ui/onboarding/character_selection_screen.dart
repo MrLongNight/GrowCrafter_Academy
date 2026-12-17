@@ -75,7 +75,6 @@ class CharacterSelectionScreen extends StatelessWidget {
                                     child: _buildDetails(
                                       title: title,
                                       description: description,
-                                      name: name,
                                       bio: bio,
                                       future: future,
                                       continueText: continueText,
@@ -91,7 +90,6 @@ class CharacterSelectionScreen extends StatelessWidget {
                                     _buildDetails(
                                       title: title,
                                       description: description,
-                                      name: name,
                                       bio: bio,
                                       future: future,
                                       continueText: continueText,
@@ -258,7 +256,6 @@ class CharacterSelectionScreen extends StatelessWidget {
   Widget _buildDetails({
     required String title,
     required String description,
-    required String name,
     required String bio,
     required String future,
     required String continueText,
