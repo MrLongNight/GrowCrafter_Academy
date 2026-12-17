@@ -37,12 +37,8 @@ class CharacterSelectionScreen extends StatelessWidget {
         screenDescription ?? l10n.character_selection_description;
     final name = characterName ?? l10n.character_selection_name;
     final bio = characterDescription ?? l10n.character_selection_character_description;
-characterDescription ??
-        l10n.character_selection_character_description;
     final future = futureCharacterLabel ?? l10n.character_selection_future_label;
-        l10n.character_selection_future_label;
     final continueText = continueLabel ?? l10n.character_selection_continue;
-continueLabel ?? l10n.character_selection_continue;
 
     return Scaffold(
       backgroundColor: const Color(0xFF14221D),
@@ -577,7 +573,6 @@ class _GlowOrb extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     width: size,
-    height: size,
     decoration: BoxDecoration(
       shape: BoxShape.circle,
       gradient: RadialGradient(colors: [color, color.withValues(alpha: 0)]),
