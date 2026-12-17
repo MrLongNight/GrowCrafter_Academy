@@ -27,9 +27,9 @@ void main() {
 
     await tester.tap(find.byKey(const Key('menu-new-game')));
     await tester.pumpAndSettle();
-    expect(find.text('Dein Grow-Raum'), findsOneWidget);
+    expect(find.byKey(const Key('world-stage-S03_wohnzimmer')), findsOneWidget);
 
-    await tester.tap(find.byKey(const Key('academy-open-settings')));
+    await tester.tap(find.byKey(const Key('world-hud-settings')));
     await tester.pumpAndSettle();
     expect(find.text('Einstellungen'), findsOneWidget);
 
@@ -44,9 +44,9 @@ void main() {
 
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
-    expect(find.text('Dein Grow-Raum'), findsOneWidget);
+    expect(find.byKey(const Key('world-stage-S03_wohnzimmer')), findsOneWidget);
 
-    await tester.tap(find.byKey(const Key('academy-nav-menu')));
+    await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('menu-new-game')), findsOneWidget);
     expect(tester.takeException(), isNull);
