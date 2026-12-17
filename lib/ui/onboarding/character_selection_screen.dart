@@ -264,6 +264,7 @@ class _CharacterStage extends StatelessWidget {
             child: SizedBox(
               height: spriteHeight,
               width: spriteHeight * 0.68,
+              key: const Key('c01-character-preview'),
               child: const C01CharacterSprite(),
             ),
           ),
