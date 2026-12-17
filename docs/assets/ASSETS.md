@@ -14,9 +14,9 @@ Stand 10.12.2026 · Ziel: konsistenter 2D-Comic-Stil, keine Highend-Grafik, Fehl
 | Referenz-Canvas | **1920×1080 (Querformat, 16:9)** |
 | Hintergründe | `S03_wohnzimmer` (Wohnzimmer), `S04_schlafzimmer` (Schlafzimmer) und `S05_schlafzimmer_growzelt` (Growzelt-Innenansicht) als getrennte 16:9-Szenen komponieren; HUD-/Touch-Bereiche freihalten und bei abweichenden Geräte-Seitenverhältnissen adaptiv skalieren oder beschneiden |
 | Sprites/Items | als Sheets (Raster) erzeugen, danach automatisch ausschneiden, Zielhöhe: Pflanzen 512 px, Items/Icons 256 px, Charakterteile 512 px (Spiel skaliert) |
-| Namensschema | Kleingeschrieben, ASCII, snake_case. Hinweis zum Altbestand: `_final.png` ist derzeit nur ein historischer Ausgabe-Suffix und **keine Freigabe**. Verbindlich sind `assets/manifest.json` (`status`, `licenseVerified`). Neue Dateien erhalten `_final` erst nach visueller und rechtlicher Freigabe. |
-| Ordner | Aktuelle Struktur: `assets/sprites/` (freigestellte Laufzeitgrafiken), `assets/source/` (Master/Quellen), `assets/draft/` (nicht freigegebene Alt-/Arbeitsstände), `assets/backgrounds/scenes/` (23 importierte Szenenhintergründe, Freigabe offen), `assets/animations/scenes/` (15 importierte Overlays/Animationsframes, Freigabe offen), `assets/audio/` (SFX/Musik/Samples getrennt). `assets/images/` ist kein aktiver Asset-Pfad mehr. Details: `docs/assets/ASSET-STRUCTURE-AUDIT.md`. |
-| Manifest | `assets/manifest.json`: je Asset `id`, `file`, `phase (MVP/2/3)`, `status (placeholder|draft|approved)`, `promptId`, `source (chatgpt|manual)`, `date`, `notes` |
+| Namensschema | Kleingeschrieben, ASCII, snake_case. Hinweis zum Altbestand: `_final.png` ist derzeit nur ein historischer Ausgabe-Suffix und **keine Freigabe**. Verbindlich sind `game_assets/runtime/manifest.json` (`status`, `licenseVerified`). Neue Dateien erhalten `_final` erst nach visueller und rechtlicher Freigabe. |
+| Ordner | Aktuelle Struktur: `game_assets/runtime/sprites/` (freigestellte Laufzeitgrafiken), `game_assets/runtime/source/` (Master/Quellen), `game_assets/runtime/draft/` (nicht freigegebene Alt-/Arbeitsstände), `game_assets/runtime/backgrounds/scenes/` (23 importierte Szenenhintergründe, Freigabe offen), `game_assets/runtime/animations/scenes/` (15 importierte Overlays/Animationsframes, Freigabe offen), `game_assets/runtime/audio/` (SFX/Musik/Samples getrennt). `game_assets/runtime/images/` ist kein aktiver Asset-Pfad mehr. Details: `docs/assets/ASSET-STRUCTURE-AUDIT.md`. |
+| Manifest | `game_assets/runtime/manifest.json`: je Asset `id`, `file`, `phase (MVP/2/3)`, `status (placeholder|draft|approved)`, `promptId`, `source (chatgpt|manual)`, `date`, `notes` |
 | Keine Texte im Bild | Beschriftungen immer per Flutter/Flame (Übersetzbarkeit). Ausnahme: bewusst gestaltete Easter-Egg-Poster, die zentral in der `brand_registry.json` stehen |
 | Keine Marken | keine echten Logos/Hersteller/Plattformen in Prompts oder Bildern |
 
@@ -79,7 +79,7 @@ Die frühere Sammelbezeichnung „Wohnung“ ist in drei getrennte Szenen aufget
 
 ### 4.3 Pflanzen (MVP, vollständiger Lebenszyklus)
 
-Verbindliche Ordner- und Namenskonvention: [`docs/ASSET_NAMING.md`](ASSET_NAMING.md). Der bisherige Pflanzenzyklus (23 Laufzeit-Sprites plus 16 Quellen) wurde wegen uneinheitlicher Größen, Wuchsformen und Bud-Strukturen vollständig nach assets/draft/pflanzen/altbestand/ verschoben. Aktive Pflanzenkörper gibt es erst wieder, wenn der neue, logisch zusammenhängende Satz einzeln generiert, freigestellt und geprüft wurde. Gefäße und Nachernte-Props bleiben als separate Assets erhalten.
+Verbindliche Ordner- und Namenskonvention: [`docs/ASSET_NAMING.md`](ASSET_NAMING.md). Der bisherige Pflanzenzyklus (23 Laufzeit-Sprites plus 16 Quellen) wurde wegen uneinheitlicher Größen, Wuchsformen und Bud-Strukturen vollständig nach game_assets/runtime/draft/pflanzen/altbestand/ verschoben. Aktive Pflanzenkörper gibt es erst wieder, wenn der neue, logisch zusammenhängende Satz einzeln generiert, freigestellt und geprüft wurde. Gefäße und Nachernte-Props bleiben als separate Assets erhalten.
 
 **Grundregel:** Pflanzenkörper werden ohne Topf, Untersetzer, Substrat/Medium, Boden und Kontaktschatten erzeugt. Gefäße sind vollständig eigene Layer. Kein Schatten darf in Pflanzenkörpern, Gefäßen oder Ernte-Props eingebrannt sein.
 
@@ -135,13 +135,13 @@ Ein Shop-Sprite darf für die In-Game-Ansicht wiederverwendet werden, wenn Persp
 
 **Einheitliche Ablage, Produkt-IDs und Dateinamen:**
 
-- Quell-Master: `assets/source/generated/equipment/<product_id>/`
-- Freigegebene Laufzeit-Sprites: `assets/sprites/equipment/<product_id>/`
+- Quell-Master: `game_assets/runtime/source/generated/equipment/<product_id>/`
+- Freigegebene Laufzeit-Sprites: `game_assets/runtime/sprites/equipment/<product_id>/`
 - Statische Produkt-/Einbauansicht: `equip_<product_id>_shop_final.png` und `equip_<product_id>_ingame_final.png`
 - Schaltzustände: `equip_<product_id>_state_off_final.png`, `equip_<product_id>_state_on_final.png`
 - Animationsframes: `equip_<product_id>_anim_01_final.png` … `_08.png`
 - `product_id` ist eindeutig, kleingeschrieben, ASCII, snake_case und bleibt stabil. Keine Dateinamen mit wechselnden Anzeigenamen, Preisen oder Hersteller-Marketingnamen.
-- Quelldateien und Laufzeitdateien bleiben getrennt. Nur einzeln freigestellte Laufzeitdateien mit _final.png werden importiert; Draft-Dateien tragen _draft.png und liegen ausschließlich unter assets/draft/.
+- Quelldateien und Laufzeitdateien bleiben getrennt. Nur einzeln freigestellte Laufzeitdateien mit _final.png werden importiert; Draft-Dateien tragen _draft.png und liegen ausschließlich unter game_assets/runtime/draft/.
 
 
 **QA- und Konsistenzregeln für Varianten:**
@@ -304,12 +304,12 @@ Bei Fehlschlag: Prompt vereinfachen, weniger Objekte, Referenz erneut hochladen;
 
 ## 7. Verarbeitungs-Pipeline (mit optionaler Hintergrundentfernung)
 
-Der Import-Workflow liegt unter `.github/workflows/import-game-assets.yml`. Unveränderte Original-PNGs bleiben unter `assets/source/generated/`. `tool/assets/process.py` kann vorhandene Alpha-Transparenz übernehmen oder bei ausdrücklich konfigurierten Quellen vor dem Zuschnitt einen Chroma-Key-Hintergrund entfernen.
+Der Import-Workflow liegt unter `.github/workflows/import-game-assets.yml`. Unveränderte Original-PNGs bleiben unter `game_assets/runtime/source/generated/`. `tool/assets/process.py` kann vorhandene Alpha-Transparenz übernehmen oder bei ausdrücklich konfigurierten Quellen vor dem Zuschnitt einen Chroma-Key-Hintergrund entfernen.
 
 ### 7.1 Transparenz und Chroma-Key
 
 - Bereits vorhandene Alpha-Transparenz wird unverändert übernommen; Alpha-Kanten werden beim Skalieren interpoliert.
-- Opaque Quellen werden standardmäßig abgelehnt. Eine Hintergrundfarbe wird nur entfernt, wenn die jeweilige Quelle in `assets/processing.json` explizit `background_removal` konfiguriert hat.
+- Opaque Quellen werden standardmäßig abgelehnt. Eine Hintergrundfarbe wird nur entfernt, wenn die jeweilige Quelle in `game_assets/runtime/processing.json` explizit `background_removal` konfiguriert hat.
 - Der Chroma-Key vergleicht normalisierte Farbkanal-Verhältnisse statt nur einen exakten RGB-Wert. Dadurch können auch abgedunkelte, farblich passende Schatten erkannt werden.
 - Entfernt werden nur passende Pixel, die mit dem Bildrand verbunden sind. Eingeschlossene gleichfarbige Details im Objekt bleiben erhalten.
 - Die Quell-Masterdatei bleibt unverändert; die Freistellung landet im verarbeiteten Sprite.
@@ -317,7 +317,7 @@ Der Import-Workflow liegt unter `.github/workflows/import-game-assets.yml`. Unve
 
 ### 7.2 Master-Sheets trennen
 
-Der Processor schneidet Rasterzellen in Leserichtung links→rechts und oben→unten aus. Die Rasterdefinitionen und Dateinamen stehen in `assets/processing.json`.
+Der Processor schneidet Rasterzellen in Leserichtung links→rechts und oben→unten aus. Die Rasterdefinitionen und Dateinamen stehen in `game_assets/runtime/processing.json`.
 
 | Master-Sheet | Raster | Ausgabe |
 |---|---:|---:|
@@ -326,7 +326,7 @@ Der Processor schneidet Rasterzellen in Leserichtung links→rechts und oben→u
 | Grow-Zubehör | 3 × 3 | 9 Zubehör-Sprites |
 | Status-Icons | 3 × 4 | 12 UI-Icons |
 
-Die Zeltvarianten sind Einzelbilder. Einzelbilder und Rasterzellen werden auf PNG-Quadrate normiert; vorhandene Quelltransparenz bleibt erhalten. Die fünf Pflanzenzellen werden mit einer gemeinsamen Skalierung normiert. Für einzelne Motive kann `content_scale` (Werte größer 0 bis maximal 1) in `assets/processing.json` gesetzt werden. Damit bleibt die PNG-Canvas-Größe gleich, aber das sichtbare Objekt wird innerhalb der transparenten Fläche gezielt kleiner gesetzt. Standard ist `1.0`; es wird nur nach Sichtprüfung für tatsächlich überdimensionierte Einzelmotive reduziert.
+Die Zeltvarianten sind Einzelbilder. Einzelbilder und Rasterzellen werden auf PNG-Quadrate normiert; vorhandene Quelltransparenz bleibt erhalten. Die fünf Pflanzenzellen werden mit einer gemeinsamen Skalierung normiert. Für einzelne Motive kann `content_scale` (Werte größer 0 bis maximal 1) in `game_assets/runtime/processing.json` gesetzt werden. Damit bleibt die PNG-Canvas-Größe gleich, aber das sichtbare Objekt wird innerhalb der transparenten Fläche gezielt kleiner gesetzt. Standard ist `1.0`; es wird nur nach Sichtprüfung für tatsächlich überdimensionierte Einzelmotive reduziert.
 
 ### 7.3 QA und Freigabe
 
@@ -362,10 +362,10 @@ Der Workflow führt vor dem Zuschnitt `python -m unittest discover -s tool/asset
 ## 10. Audio und Fonts (kurz)
 
 - SFX/Musik nur aus Quellen mit kommerziell erlaubter Lizenz (bevorzugt CC0), jede Quelle und Lizenz in [`docs/legal/licenses.md`](../legal/licenses.md).
-- Importierte CC0-SFX-Kandidaten liegen in `assets/audio/sfx/`; Dateiliste, Zweck und technische Metadaten: `assets/audio/README.md`. Sie sind noch nicht final mix-freigegeben.
-- MVP-Audio-Scope (separat von Musik): Runtime-SFX für UI, Fortschritt, Geräte und Wasser; Samples unter `assets/audio/samples/`; kontinuierliche Szenen-/Hintergrund-Ambience unter `assets/audio/scene-audio/`. Lüfteraudio für `S05_schlafzimmer_growzelt` sowie Roomtone für `S03_wohnzimmer` und `S04_schlafzimmer` sind explizite offene Assets, nicht als „bewusst weggelassen“ zu behandeln. Bestand, Namensschema und Kandidatenstatus stehen in `assets/audio/README.md`.
+- Importierte CC0-SFX-Kandidaten liegen in `game_assets/runtime/audio/sfx/`; Dateiliste, Zweck und technische Metadaten: `game_assets/runtime/audio/README.md`. Sie sind noch nicht final mix-freigegeben.
+- MVP-Audio-Scope (separat von Musik): Runtime-SFX für UI, Fortschritt, Geräte und Wasser; Samples unter `game_assets/runtime/audio/samples/`; kontinuierliche Szenen-/Hintergrund-Ambience unter `game_assets/runtime/audio/scene-audio/`. Lüfteraudio für `S05_schlafzimmer_growzelt` sowie Roomtone für `S03_wohnzimmer` und `S04_schlafzimmer` sind explizite offene Assets, nicht als „bewusst weggelassen“ zu behandeln. Bestand, Namensschema und Kandidatenstatus stehen in `game_assets/runtime/audio/README.md`.
 - Musikrichtung: Deep House / Dub Techno / Slow House, ruhig und smooth, bevorzugt 95–110 BPM, warmer Subbass, zurückhaltender Kick und Percussion, Dub-Chords mit Delay/Echo, analoge Pads, instrumental ohne Vocals oder harte Drops. Ziel: 3–5 Minuten, sauberer Loop.
-- Ein eigener, prozedural erzeugter Instrumental-Track (100 BPM, 3:50 min, Dm9–Bbmaj7–Fmaj9–Cadd9, ohne externe Samples) wird unter `assets/audio/music/` abgelegt; reproduzierbare Generierung: `tools/audio/generate_growcrafter_music.py`. Er bleibt bis zur Hör- und Loop-Abnahme ein Kandidat.
+- Ein eigener, prozedural erzeugter Instrumental-Track (100 BPM, 3:50 min, Dm9–Bbmaj7–Fmaj9–Cadd9, ohne externe Samples) wird unter `game_assets/runtime/audio/music/` abgelegt; reproduzierbare Generierung: `tools/audio/generate_growcrafter_music.py`. Er bleibt bis zur Hör- und Loop-Abnahme ein Kandidat.
 - Musik und SFX müssen getrennt abschaltbar sein. Musik leise unter dem Gameplay; UI-Sounds nicht bei jeder wiederholten Animation erneut auslösen.
 - Vor Integration: auf Smartphone-Lautsprechern und Kopfhörern abhören, Lautheit angleichen, Loop-Naht prüfen, Lifecycle/Pause/Resume testen.
 - Fonts: lizenzfreie Schrift (z. B. OFL), mit guter Lesbarkeit auch in kleinen Größen.
