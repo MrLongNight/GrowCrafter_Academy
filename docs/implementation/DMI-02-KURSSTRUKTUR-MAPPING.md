@@ -5,7 +5,7 @@
 
 ## 1. Verbindliche Quellstruktur
 
-Die Datenquelle ist `assets/data/skill_tree.json` (Schema `1.1.0`). Ihre Hierarchie ist eigenständig:
+Die Datenquelle ist `game_assets/runtime/data/skill_tree.json` (Schema `1.1.0`). Ihre Hierarchie ist eigenständig:
 
 `AcademySkillTree → Track → Stage → Unit`
 
