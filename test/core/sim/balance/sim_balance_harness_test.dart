@@ -7,7 +7,7 @@ import 'package:growcrafter_academy/core/sim/genetics/strain_catalog.dart';
 void main() {
   test('mini balancing report is formatted and deterministic', () {
     final catalog = StrainCatalog.fromJsonString(
-      File('assets/data/strains.json').readAsStringSync(),
+      File('game_assets/runtime/data/strains.json').readAsStringSync(),
     );
 
     final first = SimBalanceHarness.run(
@@ -29,7 +29,7 @@ void main() {
 
   test('runs all six strategies against the same seed catalogue', () {
     final catalog = StrainCatalog.fromJsonString(
-      File('assets/data/strains.json').readAsStringSync(),
+      File('game_assets/runtime/data/strains.json').readAsStringSync(),
     );
 
     final report = SimBalanceHarness.run(
@@ -56,7 +56,7 @@ void main() {
 
   test('rejects empty seed counts and strategy lists', () {
     final catalog = StrainCatalog.fromJsonString(
-      File('assets/data/strains.json').readAsStringSync(),
+      File('game_assets/runtime/data/strains.json').readAsStringSync(),
     );
 
     expect(
