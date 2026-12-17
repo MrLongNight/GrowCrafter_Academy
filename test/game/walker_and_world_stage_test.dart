@@ -59,6 +59,10 @@ void main() {
     expect(find.byType(WalkerCharacter), findsOneWidget);
     expect(find.byType(C01CharacterSprite), findsOneWidget);
     expect(find.byKey(const Key('c01-walker-character')), findsOneWidget);
+    expect(
+      tester.getSize(find.byKey(const Key('c01-walker-character'))).height,
+      greaterThan(140),
+    );
     expect(tester.takeException(), isNull);
   });
 }
