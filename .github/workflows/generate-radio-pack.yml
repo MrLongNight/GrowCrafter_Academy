@@ -1,9 +1,6 @@
 name: "Generate Radio Pack · 4 Stations"
 
 on:
-  push:
-    paths:
-      - ".github/workflows/generate-radio-pack.yml"
   workflow_dispatch:
 
 permissions:
