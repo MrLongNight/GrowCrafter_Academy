@@ -5,6 +5,7 @@ import 'package:growcrafter_academy/core/economy/job_pay_service.dart';
 import 'package:growcrafter_academy/core/events/game_event.dart';
 import 'package:growcrafter_academy/core/jobs/job_def.dart';
 import 'package:growcrafter_academy/core/sim/simulation_engine.dart';
+import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/core/time/clock.dart';
 import 'package:growcrafter_academy/core/time/time_controller.dart';
 
