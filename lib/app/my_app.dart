@@ -298,12 +298,14 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
         _hasPendingExamPreference = false;
         _hasPendingTimeFactorPreference = false;
         _applyAudioReminderSettings(updatedState.settings);
+        _applySmartMonitorReminderSettings(updatedState);
         session.scheduleSave();
       } else {
         _selectedLocale.value = Locale(loadedState.settings.language);
         _examsEnabled.value = loadedState.settings.examsEnabled;
         _timeFactor.value = loadedState.time.permanentFactor;
         _applyAudioReminderSettings(loadedState.settings);
+        _applySmartMonitorReminderSettings(loadedState);
       }
     }
     final currentSettings = session.currentState?.settings;
@@ -526,6 +528,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
       _examsEnabled.value = restored.settings.examsEnabled;
       _timeFactor.value = restored.time.permanentFactor;
       _applyAudioReminderSettings(restored.settings);
+      _applySmartMonitorReminderSettings(restored);
       return null;
     } on Object catch (error) {
       return 'Import fehlgeschlagen: $error';
@@ -953,6 +956,17 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
 
   Future<bool> _enableSmartAlerts() async =>
       await _reminders?.enableSmartAlerts() ?? false;
+
+  void _applySmartMonitorReminderSettings(GameState state) {
+    final texts = _reminderTexts(state.settings.language);
+    unawaited(
+      _reminders?.refreshManualReminder(
+        intervalHours: state.smartMonitor.manualCheckReminderHours,
+        title: texts.reminder_notification_title,
+        body: texts.reminder_notification_body,
+      ),
+    );
+  }
 
   Future<bool> _updateManualReminder(int? hours) async {
     final texts = _reminderTexts();
