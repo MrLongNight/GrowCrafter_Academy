@@ -48,7 +48,11 @@ Die 30 Kenney-Dateien benötigen weiterhin lokalen SHA-256-Abgleich und vollstä
 
 Alle fünf Tracks sind als eigene Musik-Kandidaten vorhanden. Vor Freigabe: auf Smartphone-Lautsprechern und Kopfhörern abhören, Lautheit/Mix prüfen und Loop-Naht kontrollieren.
 
-## 4. Fehlende Game-Audio-Assets – Produktionsliste
+## 4. Radio-Musik – Erweiterung des Bestands
+
+Die fünf vorhandenen Musikdateien sind QA-Kandidaten und werden nicht als freigegebene Radio-Rotation gezählt. Für das Radio-MVP sind vier Profile vorgesehen: Deep House, Dub Techno, Electronica/Minimal und Late Night Jazz/Nu Jazz. Pro Profil zunächst vier vollständige Tracks à 3:30–4:30 Minuten generieren und anhören; anschließend auf 5–8 freigegebene Titel pro Sender ausbauen. Radio-Tracks sind vollständige Songs und werden als `__track_NEW` / `_track_QA` verwaltet, nicht als nahtlos loopbare `loop`-Assets. Der erste ACE-Step-Workflow-Batch nutzt 240 Sekunden pro Titel und konvertiert nach OGG-Vorbis-QA.
+
+## 5. Fehlende Game-Audio-Assets – Produktionsliste
 
 ### P0 – Kern-Gameplay
 
@@ -82,7 +86,7 @@ Alle fünf Tracks sind als eigene Musik-Kandidaten vorhanden. Vor Freigabe: auf 
 - Wetter-One-Shots (einzelne Regentropfen, Windstoß), keine dauerhaften lauten Stadt-/Park-Lärmteppiche.
 - Weitere Musikstücke erst nach Abnahme der vorhandenen fünf Tracks und wenn Gameplay-Szenen musikalisch tatsächlich unterschiedliche Stimmungen benötigen.
 
-## 5. Empfohlene Zielstruktur in game_assets/
+## 6. Empfohlene Zielstruktur in game_assets/
 
 Alle Audioquellen und QA-Ausgaben liegen zentral unter game_assets/audio/. Szenen erhalten keine eigenen Audio-Unterordner mehr. Das vermeidet verteilte Quellen, doppelte Metadaten und komplizierte Runtime-Pfade.
 
@@ -124,7 +128,7 @@ Alle Audioquellen und QA-Ausgaben liegen zentral unter game_assets/audio/. Szene
 5. Ambient-Loops und Geräte-Loops werden nicht als SFX-One-Shots einsortiert. Musik bleibt separat.
 6. Podcasts und Lern-Audios bleiben außerhalb dieser Struktur in der separaten Lerncontent-/Medienpipeline.
 
-## 6. Pipeline- und Integrationslücken
+## 7. Pipeline- und Integrationslücken
 
 - tool/assets/process_audio.py verarbeitet Audioquellen nach dem Suffixschema und erzeugt OGG-Vorbis-QA-Ausgaben.
 - tool/assets/sync_ok_to_runtime.py kann freigegebene OGG-Dateien aus game_assets/audio/ nach game_assets/runtime/audio/ synchronisieren.
@@ -133,7 +137,7 @@ Alle Audioquellen und QA-Ausgaben liegen zentral unter game_assets/audio/. Szene
 - Die aktuelle AudioService-Fassade nutzt audioplayers und hat bereits Cues für UI-Klick/Bestätigung/Abbruch/Fehler, Level-up, Wasser, Zelt-Zip und Fan-Switch. Nicht alle vorhandenen QA-SFX sind bereits als AudioCue angebunden (u. a. Popup, Menü öffnen, Wasser-Splash, Schritte).
 - Der Runtime-Manifest-Sync sollte vor dem ersten Audio-_OK-Import mit --strict laufen; fehlende oder veraltete Metadatensätze dürfen nicht stillschweigend in den Build gelangen.
 
-## 7. Qualitäts- und Freigabekriterien
+## 8. Qualitäts- und Freigabekriterien
 
 - Laufzeitformat: OGG Vorbis, 44,1 kHz; Mono für SFX/Geräte, Stereo für Musik.
 - One-Shots: kurz, sauber getrimmt, keine Stille am Anfang/Ende, Peak unter -1 dBFS.
