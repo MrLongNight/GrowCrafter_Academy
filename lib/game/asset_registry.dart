@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 
-/// One approved runtime asset entry from `assets/manifest.json` (schema v3).
+/// One approved runtime asset entry from `game_assets/runtime/manifest.json` (schema v3).
 final class AssetManifestEntry {
   /// Creates a runtime asset entry.
   const AssetManifestEntry({
@@ -40,7 +40,7 @@ final class AssetManifestEntry {
   /// Stable manifest identifier.
   final String id;
 
-  /// Flutter bundle asset path (for example `assets/scenes/S01_growshop/...`).
+  /// Flutter bundle asset path (for example `game_assets/runtime/scenes/S01_growshop/...`).
   final String file;
 
   /// Approval status (`approved` or `stale`).
@@ -76,19 +76,20 @@ final class AssetManifestEntry {
   /// Whether this entry is approved for runtime display.
   bool get isApproved => status == 'approved' && file.isNotEmpty;
 
-  /// Scene identifier extracted from `assets/scenes/<sceneId>/...`, if any.
+  /// Scene identifier extracted from `game_assets/runtime/scenes/<sceneId>/...`, if any.
   String? get sceneId {
     final segments = file.split('/');
-    if (segments.length >= 3 &&
-        segments[0] == 'assets' &&
-        segments[1] == 'scenes') {
-      return segments[2];
+    if (segments.length >= 4 &&
+        segments[0] == 'game_assets' &&
+        segments[1] == 'runtime' &&
+        segments[2] == 'scenes') {
+      return segments[3];
     }
     return null;
   }
 }
 
-/// Read-only runtime registry backed by `assets/manifest.json` (`M9.2`).
+/// Read-only runtime registry backed by `game_assets/runtime/manifest.json` (`M9.2`).
 ///
 /// Provides safe lookup with deterministic missing-asset fallback so scenes
 /// whose Gemini artwork has not yet been imported never crash the app.
@@ -100,13 +101,13 @@ final class AssetRegistry {
   }) : entries = List.unmodifiable(entries),
        _byFile = {for (final entry in entries) entry.file: entry};
 
-  /// Empty fallback registry used when `assets/manifest.json` is absent.
+  /// Empty fallback registry used when `game_assets/runtime/manifest.json` is absent.
   static final AssetRegistry empty = AssetRegistry(
     schemaVersion: 3,
     entries: const [],
   );
 
-  /// Parses `assets/manifest.json` JSON text.
+  /// Parses `game_assets/runtime/manifest.json` JSON text.
   factory AssetRegistry.fromJsonString(String rawJson) {
     final decoded = jsonDecode(rawJson);
     if (decoded is! Map<String, Object?>) {
@@ -129,11 +130,11 @@ final class AssetRegistry {
     return AssetRegistry(schemaVersion: schemaVersion, entries: parsed);
   }
 
-  /// Loads `assets/manifest.json` from [bundle], falling back to [empty].
+  /// Loads `game_assets/runtime/manifest.json` from [bundle], falling back to [empty].
   static Future<AssetRegistry> loadFromBundle([AssetBundle? bundle]) async {
     final source = bundle ?? rootBundle;
     try {
-      final raw = await source.loadString('assets/manifest.json');
+      final raw = await source.loadString('game_assets/runtime/manifest.json');
       return AssetRegistry.fromJsonString(raw);
     } on Object {
       return AssetRegistry.empty;
