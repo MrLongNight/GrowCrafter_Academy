@@ -51,6 +51,7 @@ class CharacterSelectionScreen extends StatelessWidget {
           builder: (context, constraints) {
             final wide = constraints.maxWidth >= 720;
             return Stack(
+              key: const Key('character-selection-game-screen'),
               fit: StackFit.expand,
               children: [
                 const _CharacterSelectBackdrop(),
@@ -194,7 +195,10 @@ class _CharacterStage extends StatelessWidget {
       final spriteHeight = (height * (wide ? 0.88 : 0.72))
           .clamp(220.0, wide ? 470.0 : 340.0)
           .toDouble();
-      return Stack(
+      return SizedBox(
+        width: double.infinity,
+        height: wide ? 500 : 330,
+        child: Stack(
         alignment: Alignment.center,
         children: [
           Positioned(
@@ -275,6 +279,7 @@ class _CharacterStage extends StatelessWidget {
             ),
           ),
         ],
+      ),
       );
     },
   );
