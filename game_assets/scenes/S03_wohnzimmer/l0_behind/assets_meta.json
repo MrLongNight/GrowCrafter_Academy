@@ -1,7 +1,7 @@
 {
   "assets": [
     {
-      "file": "window_view_day_full_QA.webp",
+      "file": "window_view_day_full_OK.webp",
       "w": 1920,
       "h": 1080,
       "anchor": "center",
@@ -9,7 +9,7 @@
       "offset_y": 0,
       "frames": 1,
       "sha256": "34da404b9f3b5c14c53f7cc356e3f3fc38671649f804e787231e4765e51d214a",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 2,
@@ -61,10 +61,13 @@
       "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
       "blend_mode": "normal",
       "layer": "l0_behind",
-      "background": "opaque_no_magenta"
+      "background": "opaque_no_magenta",
+      "approval": "approved",
+      "approved_at": "2026-12-17",
+      "approval_note": "Freigabe durch Nutzer für S01–S04 am 2026-12-17."
     },
     {
-      "file": "window_view_night_full_QA.webp",
+      "file": "window_view_night_full_OK.webp",
       "w": 1920,
       "h": 1080,
       "anchor": "center",
@@ -72,7 +75,7 @@
       "offset_y": 0,
       "frames": 1,
       "sha256": "9cb678b530c9f627e7f801bcbb51894e8085af5d6fb7ad1e1b4c4f27fe4bc601",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 3,
@@ -124,7 +127,10 @@
       "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
       "blend_mode": "normal",
       "layer": "l0_behind",
-      "background": "opaque_no_magenta"
+      "background": "opaque_no_magenta",
+      "approval": "approved",
+      "approved_at": "2026-12-17",
+      "approval_note": "Freigabe durch Nutzer für S01–S04 am 2026-12-17."
     }
   ]
 }
