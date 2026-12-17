@@ -1,10 +1,25 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:growcrafter_academy/game/asset_registry.dart';
 import 'package:growcrafter_academy/game/c01_character_sprite.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/ui/onboarding/character_selection_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
+  test('all C01 character runtime frames are approved in the asset manifest', () async {
+    final rawManifest = await rootBundle.loadString(
+      'game_assets/runtime/manifest.json',
+    );
+    final registry = AssetRegistry.fromJsonString(rawManifest);
+    final characterEntries = registry.entries
+        .where((entry) => entry.file.contains('/C01_character-male/'))
+        .toList();
+
+    expect(characterEntries, hasLength(81));
+    expect(characterEntries.every((entry) => entry.isApproved), isTrue);
+  });
+
   testWidgets('returns the single MVP character id on continue', (
     tester,
   ) async {
