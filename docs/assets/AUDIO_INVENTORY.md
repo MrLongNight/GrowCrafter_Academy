@@ -1,0 +1,145 @@
+# Audio-Inventur – GrowCrafter Academy
+
+**Stand:** 17.12.2026  
+**Quelle:** GitHub main, Audio-Spezifikation, Audio-Metadaten, Runtime-Manifest, pubspec.yaml, Audio-Service und Asset-Tools.
+
+## 1. Abgrenzung
+
+Diese Inventur umfasst ausschließlich **Game-Audio**: UI-Sounds, Gameplay-SFX, Geräteklänge, Szenen-Ambience und Hintergrundmusik.
+
+**Podcasts, Weedify, Lern-Audios, TTS-Lerninhalte und gesprochene Kursinhalte sind ausdrücklich ausgeschlossen.** Sie bleiben ein eigenständiger Medien-/Lerncontent-Bereich und werden nicht in game_assets/audio/ verwaltet. Sprach-Samples, NPC-Voice-Packs und Stimmengewirr werden für das Game-Audio nicht eingeplant.
+
+## 2. Tatsächlicher Bestand
+
+| Bereich | Bestand | Status | Einordnung |
+|---|---:|---|---|
+| UI-/Gameplay-SFX | 40 OGG | 40 × QA | Vorhanden, noch nicht hör-/mixfreigegeben |
+| Davon Basis-SFX | 10 OGG | QA | 6 UI, Level-up, Hebel, 2 Wasser |
+| Davon Kenney CC0 | 30 OGG | QA | 15 Schritte, 8 Glas-Impacts, 4 Türschließer, 3 Soft-Fall |
+| Original-Musik | 5 OGG | 5 × QA | Eigene prozedurale Tracks, Hör-/Loop-Abnahme offen |
+| Geräteklänge | 0 nachweisbare Quell-Metadatensätze | fehlt | Kein Gerätepaket in game_assets/audio/equipment/ nachgewiesen |
+| Szenen-Ambience | 0 freigegebene Beds | fehlt | Roomtone und Growroom-/Geräte-Loops offen |
+| Vergleichs-Samples | 16 laut archiviertem Struktur-Audit | Archiv/Kandidaten | Nicht als Runtime-Audio behandeln |
+| Incompetech-Musik | 2 MP3 | Archiv/Kandidaten | CC BY 4.0, Attribution nötig; nicht für Runtime freigegeben |
+
+**Wichtig zum Status:** Die 40 SFX und 5 Musikdateien stehen in ihren assets_meta.json-Dateien auf QA; sie sind keine _OK-Freigaben. Der Runtime-Manifestbestand enthält derzeit keine Audioeinträge. Die Runtime-Musikvarianten, die im Lizenzregister unter game_assets/runtime/audio/music/variants/ erwähnt werden, müssen separat gegen den tatsächlichen Dateibestand und die aktuelle pubspec.yaml abgeglichen werden; sie werden deshalb nicht in die 5 QA-Quelltracks eingerechnet.
+
+## 3. Bereits vorhandene Dateien – gruppiert
+
+### SFX (40 × QA)
+
+- **UI (6):** ui_click, ui_confirm, ui_cancel, ui_error, ui_popup, ui_menu_open.
+- **Progress/Interaktion (2):** level_up, lever_pull.
+- **Wasser (2):** water_pour (verarbeitet ca. 12,49 s; für kurze Gießaktionen zu lang), water_splash (verarbeitet ca. 1,88 s).
+- **Schritte (15):** je 5 Takes für Beton, Holz und Gras.
+- **Tür (4):** Türschließer.
+- **Glas (8):** 5 leichte und 3 schwere Glas-Impacts.
+- **Soft-Fall (3):** kurze Fall-/Rutsch-Akzente.
+
+Die 30 Kenney-Dateien benötigen weiterhin lokalen SHA-256-Abgleich und vollständige Hör-/Mixprüfung. Die 10 Basis-SFX benötigen ebenfalls finale Hörprüfung und gegebenenfalls Zuschnitt.
+
+### Musik (5 × QA)
+
+- growcrafter_blue_hour_loop
+- growcrafter_deep_dub_loop
+- growcrafter_glass_garden_loop
+- growcrafter_night_shift_loop
+- growcrafter_soft_circuit_loop
+
+Alle fünf Tracks sind als eigene Musik-Kandidaten vorhanden. Vor Freigabe: auf Smartphone-Lautsprechern und Kopfhörern abhören, Lautheit/Mix prüfen und Loop-Naht kontrollieren.
+
+## 4. Fehlende Game-Audio-Assets – Produktionsliste
+
+### P0 – Kern-Gameplay
+
+| ID | Benötigte Assets | Hinweise |
+|---|---|---|
+| AUD-P0-01 | Zelt-Reißverschluss öffnen/schließen: kurz und lang, je 2–3 Takes | Noch nicht vorhanden; AudioCue.tentZip erwartet bereits einen Runtime-Cue |
+| AUD-P0-02 | Zeltstoff rascheln, Klett lösen/befestigen | Ergänzt die Zelt-Interaktion |
+| AUD-P0-03 | Clip-Umluftventilator: Start, Low, Mid, High, Stop und Übergänge | Eigene Klangfarbe; Loop passend zur Rotorstufe |
+| AUD-P0-04 | Rohr-Abluftventilator: Start, Low, Mid, High, Stop | Muss klar anders klingen als Clip-Ventilator |
+| AUD-P0-05 | Gießen: kurzer Start, kurze Gießsegmente, Stopp, Wasser auf Erde, einzelne Tropfen | Vorhandenes langes water_pour in kurze, gut triggerbare Segmente aufteilen |
+| AUD-P0-06 | Grow-Controller: Taster, Drehregler-Rasten, Bestätigungs-/Warn-Piep, Relais | Für Controller-Feature; nur bei tatsächlicher UI-/Geräteinteraktion abspielen |
+| AUD-P0-07 | Schritt-Surface-Check | Vorhandene 15 Takes anhören; nur fehlende im Spiel genutzte Untergründe (z. B. Fliese/Kies) ergänzen |
+
+### P1 – Pflege, Ernte und Szenen
+
+| ID | Benötigte Assets | Szenen/Trigger |
+|---|---|---|
+| AUD-P1-01 | Sprühflasche, Erde schütten, Topf abstellen | Pflanzenpflege |
+| AUD-P1-02 | Flaschen-/Düngerdeckel öffnen/schließen, Flüssigkeit dosieren | Düngen |
+| AUD-P1-03 | Mehrere Scheren-Schnitte, Glasdeckel öffnen/schließen | Ernte, Curing und Lagerung |
+| AUD-P1-04 | Growshop-Türglocke, Kassenklingel/-schublade, Flaschen-/Tütenrascheln | S01_growshop |
+| AUD-P1-05 | Leises Roomtone Tag/Nacht, Möbelknarren, Lichtschalter/Zeitschaltuhr | S03_wohnzimmer, S04_schlafzimmer |
+| AUD-P1-06 | Leises Growroom-/Zelt-Roomtone, Lüfterbett, optional einzelne Tropfen | S05_schlafzimmer_growzelt |
+| AUD-P1-07 | Leise Luft-/Blätter-Beds | Straßen- und Park-Szenen |
+| AUD-P1-08 | Einzelne Autos, Vogelruf/Flügelschlag, Fahrradklingel, einzelnes Bellen | Ambient-One-Shots mit großzügigen Pausen, Cooldown und No-Repeat |
+| AUD-P1-09 | Fehlende Comedy-Akzente: Ball-Abprall, Metallton Mülltonne, Schaukelquietschen, Skateboard-Rollen, Hund/Klebe-SFX | Nur bei tatsächlich implementierten Easter Eggs; vorhandene Glas-/Soft-Fall-Takes wiederverwenden |
+
+### P2 – Optional / nur bei Feature-Bedarf
+
+- Zusätzliche Türvarianten und weitere Schrittoberflächen, falls neue Szenen dies benötigen.
+- Wetter-One-Shots (einzelne Regentropfen, Windstoß), keine dauerhaften lauten Stadt-/Park-Lärmteppiche.
+- Weitere Musikstücke erst nach Abnahme der vorhandenen fünf Tracks und wenn Gameplay-Szenen musikalisch tatsächlich unterschiedliche Stimmungen benötigen.
+
+## 5. Empfohlene Zielstruktur in game_assets/
+
+Alle Audioquellen und QA-Ausgaben liegen zentral unter game_assets/audio/. Szenen erhalten keine eigenen Audio-Unterordner mehr. Das vermeidet verteilte Quellen, doppelte Metadaten und komplizierte Runtime-Pfade.
+
+    game_assets/
+    ├── audio/                         # einzige Game-Audio-Quelle / QA-Zone
+    │   ├── sfx/                       # alle One-Shots: UI, Gameplay, Schritte, Comedy
+    │   │   ├── *_NEW.wav              # Rohquellen
+    │   │   ├── *_QA.ogg               # technische QA, wartet auf Hörfreigabe
+    │   │   ├── *_FAIL.ogg             # beanstandete Ausgabe
+    │   │   ├── *_OK.ogg               # manuell freigegeben
+    │   │   ├── assets_meta.json
+    │   │   └── QA_REPORT.md
+    │   ├── equipment/                 # Geräte-Loops und Geräte-One-Shots
+    │   │   ├── assets_meta.json
+    │   │   └── QA_REPORT.md
+    │   ├── scene-audio/               # leise, szenenspezifische Ambience-Loops
+    │   │   ├── assets_meta.json
+    │   │   └── QA_REPORT.md
+    │   └── music/                     # Musik-Loops, strikt getrennt von SFX
+    │       ├── assets_meta.json
+    │       └── QA_REPORT.md
+    ├── runtime/
+    │   └── audio/                     # ausschließlich freigegebene Runtime-Dateien
+    │       ├── sfx/
+    │       ├── equipment/
+    │       ├── scene-audio/
+    │       └── music/
+    └── archive/
+        └── old_assets/audio/          # historische Samples und nicht ausgewählte Kandidaten
+
+**Szenen-Zuordnung ohne Unterordner:** Szene im Dateinamen und in Metadaten führen, z. B. s03_wohnzimmer_roomtone_day_loop_NEW.wav, s05_growzelt_fan_low_loop_NEW.wav, s01_growshop_door_bell_oneshot_NEW.wav. So bleiben die Quellordner flach und der Flutter-Asset-Bundle-Pfad stabil.
+
+### Verbindliche Ablageregeln
+
+1. game_assets/audio/ ist die einzige bearbeitbare Audio-Quelle. Keine zusätzlichen Audio-Wurzeln in game_assets/scenes/<id>/audio/.
+2. game_assets/runtime/audio/ enthält nur aus _OK synchronisierte OGG-Dateien ohne Statussuffix. Keine Kandidaten, Samples oder _QA-Dateien bundeln.
+3. assets_meta.json pro Audio-Kategorie hält mindestens id, file, kind, sceneId (falls szenengebunden), duration, sample_rate, channels, codec, sha256, status, source, creator, license und attribution.
+4. Rohdatei und Ausgabe liegen im selben Ordner; _NEW bleibt bis zur erfolgreichen Freigabe erhalten.
+5. Ambient-Loops und Geräte-Loops werden nicht als SFX-One-Shots einsortiert. Musik bleibt separat.
+6. Podcasts und Lern-Audios bleiben außerhalb dieser Struktur in der separaten Lerncontent-/Medienpipeline.
+
+## 6. Pipeline- und Integrationslücken
+
+- tool/assets/process_audio.py verarbeitet Audioquellen nach dem Suffixschema und erzeugt OGG-Vorbis-QA-Ausgaben.
+- tool/assets/sync_ok_to_runtime.py kann freigegebene OGG-Dateien aus game_assets/audio/ nach game_assets/runtime/audio/ synchronisieren.
+- tool/assets/verify_audio_checksums.py prüft derzeit nur sfx, music und equipment. Vor dem ersten Asset in scene-audio/ muss diese Kategorie in Prüfer und Tests ergänzt werden.
+- pubspec.yaml deklariert derzeit runtime/audio/sfx/, equipment/ und music/. runtime/audio/scene-audio/ muss vor der ersten Runtime-Promotion ergänzt werden.
+- Die aktuelle AudioService-Fassade nutzt audioplayers und hat bereits Cues für UI-Klick/Bestätigung/Abbruch/Fehler, Level-up, Wasser, Zelt-Zip und Fan-Switch. Nicht alle vorhandenen QA-SFX sind bereits als AudioCue angebunden (u. a. Popup, Menü öffnen, Wasser-Splash, Schritte).
+- Der Runtime-Manifest-Sync sollte vor dem ersten Audio-_OK-Import mit --strict laufen; fehlende oder veraltete Metadatensätze dürfen nicht stillschweigend in den Build gelangen.
+
+## 7. Qualitäts- und Freigabekriterien
+
+- Laufzeitformat: OGG Vorbis, 44,1 kHz; Mono für SFX/Geräte, Stereo für Musik.
+- One-Shots: kurz, sauber getrimmt, keine Stille am Anfang/Ende, Peak unter -1 dBFS.
+- Loops: hörbar nahtlos; Zielpegel für Musik und Ambience gemäß Audio-Spezifikation, keine hörbaren Klicks an der Loop-Naht.
+- Mix: Musik und SFX separat regelbar/abschaltbar; Ambience leise; kontextuelle SFX erhalten Ducking-Priorität.
+- Variationen: mehrere Takes nur dort, wo Wiederholung auffällt; zufällige Sounds mit Cooldown und No-Repeat.
+- Lizenz: kommerzielle Nutzung schriftlich nachvollziehbar; CC0 bevorzugt. CC-BY nur mit vollständiger Attribution im Lizenzregister.
+- Hörfreigabe auf Smartphone-Lautsprecher und Kopfhörern vor _OK.
+- Nur _OK wird in den Runtime-Ordner synchronisiert.
