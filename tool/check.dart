@@ -438,7 +438,7 @@ void _checkDeclaredAssets(Directory root, List<String> violations) {
     final normalized = declaredPath.startsWith('./')
         ? declaredPath.substring(2)
         : declaredPath;
-    if (normalized == 'old_assets' || normalized.startsWith('old_assets/') || normalized == 'assets' || normalized.startsWith('game_assets/runtime/')) {
+    if (normalized == 'old_assets' || normalized.startsWith('old_assets/') || normalized == 'assets' || normalized.startsWith('assets/')) {
       violations.add('pubspec.yaml: legacy asset roots must never be bundled');
     }
     if (normalized == 'game_assets/runtime/source' ||
