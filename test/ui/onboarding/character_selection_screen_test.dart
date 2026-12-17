@@ -56,6 +56,10 @@ void main() {
     expect(selectedAppearance, {'characterId': 'mvp_grower'});
     expect(find.byType(C01CharacterSprite), findsOneWidget);
     expect(
+      find.byKey(const Key('c01-character-idle-animation')),
+      findsOneWidget,
+    );
+    expect(
       find.byKey(const Key('c01-character-full-body')),
       findsOneWidget,
     );
@@ -108,5 +112,4 @@ testWidgets('animates the C01 preview while character selection is open', (
 
   expect(after, isNot(equals(before)));
 });
-
 }
