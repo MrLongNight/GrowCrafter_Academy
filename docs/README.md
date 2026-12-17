@@ -32,8 +32,9 @@ Die Dokumentation ist nach Themen gegliedert. Diese Datei ist der Einstiegspunkt
 - [Asset-Status und Verifikation](game_assets/runtime/ASSET_STATUS.md)
 
 ## Audio
-- [Audio-Spezifikation](game_assets/runtime/AUDIO_SPEC.md)
-- [TTS-Alternativen](audio/tts-alternatives.md)
+- [Audio-Inventur und Fehlbestandsliste](assets/AUDIO_INVENTORY.md)
+- [Game-Audio-Spezifikation](assets/AUDIO_SPEC.md)
+- [TTS-Alternativen für Lerninhalte](audio/tts-alternatives.md)
 
 ## Qualität und Betrieb
 - [Performance-Baselines](quality/perf.md)
