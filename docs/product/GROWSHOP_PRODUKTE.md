@@ -1,6 +1,6 @@
 # GrowCrafter Academy – Growshop Produktkatalog (`S01_growshop`)
 
-- **Datenquelle:** `assets/data/growshop_catalog.json` (Schema `1.0.0`)
+- **Datenquelle:** `game_assets/runtime/data/growshop_catalog.json` (Schema `1.0.0`)
 - **Umfang:** **28 fiktive Hersteller** · **148 Produkte** in 13 Kategorien
 - **Verteilung nach Preisklasse:** Tier 1 (Einsteiger): **48** · Tier 2 (Standard): **55** · Tier 3 (Premium): **45**
 - **Abgrenzung:** Enthält ausschließlich Equipment, Substrate, Dünger, Sensorik, Post-Harvest und Seminar-Geräte. Saatgut & Stecklinge liegen separat in `S02_seedshop` (`docs/SEEDSHOP_PRODUKTE.md`).
