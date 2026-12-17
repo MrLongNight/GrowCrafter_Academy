@@ -648,11 +648,11 @@ def _encode(image,path,size_class):
     else: image=image.convert("RGB")
     image.save(path,format="WEBP",quality=90,method=WEBP_METHOD,lossless=(size_class=="xs"),exact=True)
 
-def _plan(source,info,root=None,warning_sink=None,keying_pipeline="legacy",key_diagnostics=None):
+def _plan(source,info,root=None,warning_sink=None,keying_pipeline="legacy",key_diagnostics=None,integration_override=None):
     name,mode,size=info["name"],info["mode"],info["size"]
     warning_sink=warning_sink if warning_sink is not None else []
     raw=Image.open(source).convert("RGBA")
-    integration=_scene_integration_metadata(source,root) if root is not None else None
+    integration=integration_override if integration_override is not None else (_scene_integration_metadata(source,root) if root is not None else None)
     resolved=integration.get("integration_resolved",{}) if isinstance(integration,dict) else {}
     if not isinstance(resolved,dict):
         resolved={}
@@ -1056,9 +1056,9 @@ def _write_key_diagnostics(diagnostics,source,root,diagnostics_dir):
     return destination,metadata_path
 
 
-def process_file(source,root,qa_dir,approved_stale=False,keying_pipeline="legacy",diagnostics_dir=None):
+def process_file(source,root,qa_dir,approved_stale=False,keying_pipeline="legacy",diagnostics_dir=None,integration_override=None):
     info=parse_source_name(source)
-    integration=_scene_integration_metadata(source,root)
+    integration=integration_override if integration_override is not None else _scene_integration_metadata(source,root)
     resolved=integration.get("integration_resolved",{}) if isinstance(integration,dict) else {}
     if not isinstance(resolved,dict):
         resolved={}
@@ -1086,7 +1086,7 @@ def process_file(source,root,qa_dir,approved_stale=False,keying_pipeline="legacy
 
     keyer_warnings=[]
     key_diagnostics=[]
-    plan=_plan(source,info,root,keyer_warnings,keying_pipeline,key_diagnostics)
+    plan=_plan(source,info,root,keyer_warnings,keying_pipeline,key_diagnostics,integration_override=integration)
     outputs=[]; records=[]; failures=[]
     layout=integration.get("layout") if isinstance(integration,dict) else None
     if not layout:
