@@ -25,7 +25,7 @@ def classify_asset(asset: dict[str, Any]) -> dict[str, Any] | None:
     z_index = 0
     kind = "sprite"
 
-    match = re.fullmatch(r"c01_character-male_body_(\\d+)_trans\\.webp", file_name)
+    match = re.fullmatch(r"c01_character-male_body_(\d+)_trans\.webp", file_name)
     if match:
         number = int(match.group(1))
         mapping = {
@@ -44,7 +44,7 @@ def classify_asset(asset: dict[str, Any]) -> dict[str, Any] | None:
         slot, perspective, z_index = mapping[number]
         kind = "body_part"
     else:
-        match = re.fullmatch(r"c01_character-male_head_hands_(\\d+)_trans\\.webp", file_name)
+        match = re.fullmatch(r"c01_character-male_head_hands_(\d+)_trans\.webp", file_name)
         if match:
             number = int(match.group(1))
             if number <= 4:
@@ -58,7 +58,7 @@ def classify_asset(asset: dict[str, Any]) -> dict[str, Any] | None:
                 raise ValueError(f"Unknown C01 head/hands asset: {file_name}")
         else:
             match = re.fullmatch(
-                r"c01_character-male_face_parts_(3q|front|side)_(\\d+)_trans\\.webp",
+                r"c01_character-male_face_parts_(3q|front|side)_(\d+)_trans\.webp",
                 file_name,
             )
             if match:
@@ -68,7 +68,7 @@ def classify_asset(asset: dict[str, Any]) -> dict[str, Any] | None:
                 z_index, kind = 90, "face_overlay"
             else:
                 match = re.fullmatch(
-                    r"c01_character-male_hands_(device|extra)_(\\d+)_trans\\.webp",
+                    r"c01_character-male_hands_(device|extra)_(\d+)_trans\.webp",
                     file_name,
                 )
                 if not match:
@@ -157,10 +157,10 @@ def main() -> int:
     blueprint = json.loads(BLUEPRINT_PATH.read_text(encoding="utf-8"))
     if args.write:
         blueprint["assetSlots"] = build_asset_slots(manifest)
-        BLUEPRINT_PATH.write_text(json.dumps(blueprint, indent=2) + "\\n", encoding="utf-8")
+        BLUEPRINT_PATH.write_text(json.dumps(blueprint, indent=2) + "\n", encoding="utf-8")
     errors = validate_blueprint(blueprint, manifest)
     if errors:
-        print("\\n".join(errors))
+        print("\n".join(errors))
         return 1
     print(f"C01 rig blueprint valid: {len(blueprint['assetSlots'])} modular assets, {len(blueprint['joints'])} joints.")
     return 0
