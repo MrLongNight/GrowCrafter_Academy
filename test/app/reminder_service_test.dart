@@ -92,6 +92,19 @@ void main() {
     expect(fake.cancels, 0);
   });
 
+  test('saved manual reminder restores without prompting', () async {
+    final fake = _Fake(true);
+    final controller = ReminderController(fake);
+    await controller.refreshManualReminder(
+      intervalHours: 6,
+      title: 'check',
+      body: 'tent',
+    );
+    expect(fake.manualScheduled, const Duration(hours: 6));
+    expect(fake.permissionAsks, 0);
+    expect(fake.scheduled, isNull);
+  });
+
   test('denied manual reminder permission cancels only manual schedule', () async {
     final fake = _Fake(false);
     final controller = ReminderController(fake);
