@@ -18,12 +18,12 @@ void main() {
 
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
-    await rootBundle.loadString('assets/manifest.json');
-    await rootBundle.loadString('assets/data/growshop_catalog.json');
-    await rootBundle.loadString('assets/data/growshop_equipment_mapping.json');
-    await rootBundle.loadString('assets/data/starter_setup.json');
-    await rootBundle.loadString('assets/data/seedshop_catalog.json');
-    await rootBundle.loadString('assets/data/seedshop_strain_mapping.json');
+    await rootBundle.loadString('game_assets/runtime/manifest.json');
+    await rootBundle.loadString('game_assets/runtime/data/growshop_catalog.json');
+    await rootBundle.loadString('game_assets/runtime/data/growshop_equipment_mapping.json');
+    await rootBundle.loadString('game_assets/runtime/data/starter_setup.json');
+    await rootBundle.loadString('game_assets/runtime/data/seedshop_catalog.json');
+    await rootBundle.loadString('game_assets/runtime/data/seedshop_strain_mapping.json');
   });
 
   GameState buildFundedState({
