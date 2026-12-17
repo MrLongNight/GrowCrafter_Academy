@@ -171,6 +171,12 @@ def sync(
             raise RuntimeError(f"Two approved sources map to {dest_rel}")
         destinations[dest_rel] = digest
 
+    try:
+        runtime_relative = runtime.relative_to(root.parent)
+    except ValueError:
+        runtime_relative = Path(runtime.name)
+    runtime_prefix = runtime_relative.as_posix().rstrip("/") + "/"
+
     if manifest.is_file():
         try:
             data = json.loads(manifest.read_text(encoding="utf-8"))
@@ -213,7 +219,7 @@ def sync(
         role = category[:-1] if category.endswith("s") else category
         manifest_item = {
             "id": item_id,
-            "file": (runtime.relative_to(Path.cwd()) / Path(dest_rel)).as_posix(),
+            "file": (runtime_relative / Path(dest_rel)).as_posix(),
             "status": "stale" if runtime_metadata.get("approval") == "stale" else "approved",
             "managedBy": "game_assets_sync",
             "source": "game_assets",
