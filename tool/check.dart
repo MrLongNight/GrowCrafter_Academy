@@ -21,7 +21,9 @@ List<String> checkProject(Directory root, {List<String>? forbiddenWords}) {
 
   if (Directory(_join(root, 'assets')).existsSync() ||
       Directory(_join(root, 'old_assets')).existsSync()) {
-    violations.add('Repository must keep all asset content under game_assets/ only');
+    violations.add(
+      'Repository must keep all asset content under game_assets/ only',
+    );
   }
   _checkCoreImports(root, violations);
   _checkForbiddenIdentifiers(root, words, violations);
@@ -525,3 +527,4 @@ String _relative(Directory root, File file) {
       .substring(root.path.length + 1)
       .replaceAll(Platform.pathSeparator, '/');
 }
+
