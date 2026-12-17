@@ -41,4 +41,4 @@ Nur `approved` darf in einem Release-Build geladen werden. Die App-Validierung w
 
 - `part_template.md`: verbindliche Vorlage.
 - `review_prompt.md`: Arbeits-Prompt für einen neuen Kursteil.
-- `assets/content/de/indoor_basics/seeds_genetics.md`: Beispielteil und Formatmuster; bewusst noch `needsReview`.
+- `game_assets/runtime/content/de/indoor_basics/seeds_genetics.md`: Beispielteil und Formatmuster; bewusst noch `needsReview`.
