@@ -154,7 +154,7 @@ Problem: Ohne legalen Markt hat die Ernte keinen Geldwert. Lösung: Die Belohnun
 
 - **MVP-Szenen:** `S01_growshop`, `S02_seedshop`, `S03_wohnzimmer`, `S04_schlafzimmer`, `S05_schlafzimmer_growzelt`, `S10_job_lager` und `S11_entsorgung`; `S06_stadtstrasse_01` und `S07_stadtstrasse_02` verbinden Wohnung und Stadt bzw. Growshop (Biotonne). ✅
 - **Später:** Baumarkt (Living-Soil-Zutaten), `S08_balkon` als Outdoor-Anbaufläche und weitere Job-Szenen, Knast, Endszene. ✅
-- **Charakter:** MVP einfacher Charakter (Laufen, Stehen, Interagieren), anpassbar (Hautfarbe, Haare, Kleidung), kein aufwendiger Editor. Später: voller Editor, mehr Animationen. ✅ Umsetzungsvorschlag (Teile-Puppe statt Vollframes) in ASSETS.md.
+- **Charakter (MVP, konsolidiert am 17.12.2026):** genau ein fester C01-Charakter. Pflichtumfang: Idle/Stehen, ein erkennbarer Laufzyklus und einfache Interaktionsreaktion. Keine Anpassung von Hautfarbe/Haare/Kleidung und kein Editor in Release 1.0. Der vorhandene vollständige Front-Sprite ist die visuelle Basis; modulare Rig-Teile werden erst nach Gelenk-/Pivot-Kalibrierung verwendet. Der Laufzyklus ist als offener MVP-Punkt im `MVP-Implementierungsplan.md` geführt.
 - **Charakter-Verfügbarkeit:** werktags 8 h bei der Arbeit, siehe Jobs.
 
 ## 13. Assets
