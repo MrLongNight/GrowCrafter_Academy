@@ -1,11 +1,11 @@
 # Savegame-Schema
 
-## Version 9
+## Version 10
 
 The persisted save is a UTF-8 JSON envelope containing `formatVersion`, a
 32-bit FNV-1a `checksum`, and the complete state in `payload`. The checksum is
 for accidental-corruption detection, not cryptographic authenticity. Timestamps
-inside the payload are ISO-8601 UTC strings. The current schema version is `9`;
+inside the payload are ISO-8601 UTC strings. The current schema version is `10`;
 unsupported future versions are rejected rather than silently rewritten.
 
 | Field | Type | Purpose |
@@ -17,11 +17,12 @@ unsupported future versions are rejected rather than silently rewritten.
 | `time.activeBoost` | object or null | Boost factor and inclusive-start/exclusive-end UTC timestamps |
 | `rng` | object | Complete versioned PCG32 state from `SeededRng` |
 | `settings` | `GameSettings` object | Language, exam preference, reminder interval, optional 18+ confirmation timestamp and legal-notice acknowledgement timestamp |
-| `player` | `PlayerState` object | Appearance and selected job |
+| `player` | `PlayerState` object | Appearance and selected job; optional `characterId` is retained as forward-compatible player metadata (MVP value: `mvp_grower`) |
 | `wallet` | `Wallet` object | Coin balance and ordered transaction ledger |
 | `inventory` | array | Purchased equipment and consumables |
 | `unlocks` | `UnlockState` object | Legacy course progress and unlocked categories; retained separately for backward compatibility |
 | `academy` | `AcademyProgressState` object | Versioned `AcademySkillTree` progression namespace: completed units/stages/seminars, understood section keys, unlocked categories and Grow Mode unlock state |
+| `smartMonitor` | `SmartMonitorConfig` object | Hardware-backed alarm rules, per-channel thresholds/cooldowns, UTC quiet hours and optional manual tent-check reminder |
 | `room` | `RoomState` object | Tent, typed equipment setup, baseline room environment and three plant slots |
 | `plants` | array of `PlantState` | Typed plant records with phenotype, growth phase, physiology, substrate preset, occupied slot and care statistics |
 | `harvests` | array | Harvest, drying and curing records |
@@ -53,7 +54,7 @@ Settings, player, wallet, unlock, room, time, equipment, room environment and pl
 
 Acceptance timestamps are optional ISO-8601 UTC strings; missing or null values mean that the corresponding confirmation has not been recorded, while malformed non-null values or out-of-range volumes fail settings validation.
 
-### Academy progression namespace (schema v9)
+### Academy progression namespace (schema v9; retained in v10)
 
 The `academy` object is isolated from the legacy `unlocks` object so the new `AcademySkillTree` identities do not reinterpret or overwrite historical course progress. It contains:
 
@@ -76,6 +77,12 @@ backup and emits `SaveRecovered`. Export copies the validated persisted
 envelope; import accepts either the envelope or a raw state JSON object and
 validates it before saving.
 
+### Smart Monitor configuration (schema v10)
+
+The top-level `smartMonitor` object is parsed by `SmartMonitorConfig`. It contains `rules` (one entry per supported telemetry channel), `quietHoursStartHour` and `quietHoursEndHour` (UTC hours, defaults `22` and `7`), and optional `manualCheckReminderHours`. Each rule stores `channel`, `enabled`, optional `minThreshold` / `maxThreshold`, and `cooldownMinutes` (default `30`). The v9→v10 migration initializes an empty configuration with those defaults when the field is absent; malformed non-object values are rejected. Remote readings and alerts are only meaningful for telemetry channels supported by equipment installed in the room.
+
+The optional `player.characterId` is forward-compatible metadata carried by `PlayerState.additionalFields`; the first-run character flow writes `mvp_grower`. It is not a separate required schema field and older saves without it remain valid.
+
 ## Migration history
 
 - **v1 → v2:** Adds the `progress` object with `xp: 0` when absent and updates
@@ -90,6 +97,7 @@ validates it before saving.
 - **v6 → v7:** Adds `wallet.ledger: []` to legacy wallets without changing their coin balance. Existing unknown wallet fields are preserved; the initial starting balance is not represented as an income transaction.
 - **v7 → v8:** Initializes a missing inventory as an empty list, preserves existing records and defines the inventory entry contract for new purchases.
 - **v8 → v9:** Initializes the isolated `academy` progression namespace with empty completion/unlock collections and `growModeUnlocked: false` when absent; existing legacy unlock data and unknown fields are preserved.
+- **v9 → v10:** Initializes `smartMonitor` with empty rules, UTC quiet hours (`22`–`7`) and no manual reminder when absent; existing monitor data and all unrelated fields are preserved. Invalid non-object monitor values are rejected. `player.characterId` remains optional forward-compatible metadata.
 - Frozen legacy examples are stored in `test/fixtures/save/` and covered by sequential migration tests. The exact fixture-version coverage should be kept aligned with the test directory when migrations are added.
 
 ## Immutability
