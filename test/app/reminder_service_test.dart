@@ -3,13 +3,16 @@ import 'package:growcrafter_academy/app/reminder_service.dart';
 import 'package:growcrafter_academy/core/automation/smart_monitor_capabilities.dart';
 import 'package:growcrafter_academy/core/automation/smart_monitor_evaluator.dart';
 
-final class _Fake implements ReminderScheduler, SmartAlertScheduler {
+final class _Fake
+    implements ReminderScheduler, SmartAlertScheduler, ManualReminderScheduler {
   _Fake(this.grant);
   final bool grant;
   int permissionAsks = 0;
   Duration? scheduled;
   int cancels = 0;
   int smartAlerts = 0;
+  Duration? manualScheduled;
+  int manualCancels = 0;
   @override
   Future<bool> requestPermission() async {
     permissionAsks++;
@@ -22,6 +25,16 @@ final class _Fake implements ReminderScheduler, SmartAlertScheduler {
     required String title,
     required String body,
   }) async => scheduled = interval;
+
+  @override
+  Future<void> scheduleManualRepeating({
+    required Duration interval,
+    required String title,
+    required String body,
+  }) async => manualScheduled = interval;
+
+  @override
+  Future<void> cancelManual() async => manualCancels++;
 
   @override
   Future<void> showSmartAlert(SmartAlertEvent event) async {
@@ -54,6 +67,45 @@ void main() {
     final ok = await ReminderController(f)
         .setEnabled(enabled: true, intervalHours: null, title: 't', body: 'b');
     expect((ok, f.scheduled, f.cancels), (false, null, 1));
+  });
+
+  test('manual reminder uses a separate schedule and asks permission', () async {
+    final fake = _Fake(true);
+    final controller = ReminderController(fake);
+    expect(
+      await controller.setManualReminder(
+        intervalHours: 8,
+        title: 'check',
+        body: 'tent',
+      ),
+      isTrue,
+    );
+    expect(fake.manualScheduled, const Duration(hours: 8));
+    expect(fake.scheduled, isNull);
+    expect(fake.permissionAsks, 1);
+    expect(await controller.setManualReminder(
+      intervalHours: null,
+      title: '',
+      body: '',
+    ), isTrue);
+    expect(fake.manualCancels, 1);
+    expect(fake.cancels, 0);
+  });
+
+  test('denied manual reminder permission cancels only manual schedule', () async {
+    final fake = _Fake(false);
+    final controller = ReminderController(fake);
+    expect(
+      await controller.setManualReminder(
+        intervalHours: 8,
+        title: 'check',
+        body: 'tent',
+      ),
+      isFalse,
+    );
+    expect(fake.manualScheduled, isNull);
+    expect(fake.manualCancels, 1);
+    expect(fake.cancels, 0);
   });
 
   test('hardware alerts require explicit notification opt-in', () async {
