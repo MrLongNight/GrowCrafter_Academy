@@ -4,6 +4,18 @@
   "notes": "Only user-approved *_OK.webp and *_OK.ogg files are mirrored here by tool/assets/sync_ok_to_runtime.py. Source and QA files remain in game_assets/. old_assets/ is excluded from runtime and checks.",
   "assets": [
     {
+      "id": "character_c01_full_front_reference",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_full_front.webp",
+      "status": "approved",
+      "managedBy": "character_reference_integration",
+      "source": "user_supplied_reference",
+      "sourceFile": "conversation_reference_front_view",
+      "role": "character_sprite",
+      "characterId": "C01_character-male",
+      "sha256": "3146f0731acb87031fd80a9e7de0208b9d193586a46322777b1edc708db642f5",
+      "licenseVerified": false
+    },
+    {
       "id": "scenes_s01_growshop_l0_behind_pedestrian_coffee_trans_f01",
       "file": "game_assets/runtime/scenes/S01_growshop/l0_behind/pedestrian_coffee_trans_f01.webp",
       "status": "approved",
