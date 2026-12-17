@@ -522,7 +522,8 @@
 - [x] Runtime- und Quellbestand gegen Manifest und Git-Tree abgeglichen: 81 modulare WebP-Einzelassets + 1 vollständiger Front-Referenzsprite; 7 Master-Sheets und 81 freigegebene Quellkopien vorhanden.
 - [x] Blueprint-Struktur geprüft: 17 vorläufige Gelenk-Landmarks, 10 Z-Layer, Perspektiven-Mapping und 81 Asset-Slots stimmen mit dem Runtime-Manifest überein; alle Slots bleiben deaktiviert.
 - [x] Asset-Freigabe und Lizenzstatus getrennt dokumentiert: Runtime-Status approved, `licenseVerified=false`.
-- [ ] Pixelmaße/Alpha-Bounds-Bericht aller 81 Assets aus CI-Artefakt auswerten und Canvas-/Transparenz-Konsistenz prüfen.
+- [x] CI-Alpha-Bounds-Bericht technisch ausgewertet: 81/81 modulare Assets vermessen; 48 Gesichtsassets 120×90 px, 33 übrige Assets mit individuellen Abmessungen. Randberührung bei 34/48 Gesichtsassets links/rechts und 15/48 oben/unten dokumentiert (Prüfhinweis, kein Beweis für Clipping).
+- [ ] Visuelle Einzelprüfung der randberührenden Gesichtscrops und Canvas-Konsistenz; Full-Body-Referenz separat auf Pixelmaß/Alpha-Bounds prüfen.
 - [ ] Anatomische Gelenkpunkte und per-Asset-Pivots gegen den freigegebenen Ganzkörper-Sprite visuell kalibrieren; danach erst Front-Overlay abnehmen.
 - [ ] Keine Freigabe des modularen Renderers, bis alle Kalibrierungsschritte und Sichtprüfung abgeschlossen sind.
 
