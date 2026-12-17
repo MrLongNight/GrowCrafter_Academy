@@ -783,7 +783,7 @@ jobs:
                   errors = [line.strip() for line in import_log.read_text(encoding="utf-8", errors="replace").splitlines()
                             if any(token in line for token in ("NameError:", "ImportError:", "ModuleNotFoundError:", "ValueError:", "RuntimeError:", "FileNotFoundError:", "PermissionError:", "AssertionError:"))]
                   if errors:
-                      lines += ["", "**Fehlerursache:** " + errors[-1][:700]]
+                      lines += ["", "**Fehlerursache:**", "```text", errors[-1][:700], "```"]
                   else:
                       lines += ["", "**Fehlerursache:** Import-Schritt fehlgeschlagen. Letzte Logzeilen:", "```text"]
                       lines += import_log.read_text(encoding="utf-8", errors="replace").splitlines()[-25:]
