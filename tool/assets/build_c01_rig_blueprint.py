@@ -99,7 +99,7 @@ def classify_asset(asset: dict[str, Any]) -> dict[str, Any] | None:
 def build_asset_slots(manifest: dict[str, Any]) -> list[dict[str, Any]]:
     assets = [
         asset for asset in manifest.get("assets", [])
-        if asset.get("characterId") == "C01_character-male"
+        if asset.get("file", "").startswith("game_assets/runtime/sprites/characters/C01_character-male/")
         and asset.get("id") != "character_c01_full_front_reference"
     ]
     slots = [classify_asset(asset) for asset in assets]
