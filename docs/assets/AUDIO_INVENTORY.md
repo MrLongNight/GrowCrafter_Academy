@@ -15,7 +15,7 @@ Diese Inventur umfasst ausschließlich **Game-Audio**: UI-Sounds, Gameplay-SFX, 
 |---|---:|---|---|
 | UI-/Gameplay-SFX | 40 OGG | 40 × QA | Vorhanden, noch nicht hör-/mixfreigegeben |
 | Davon Basis-SFX | 10 OGG | QA | 6 UI, Level-up, Hebel, 2 Wasser |
-| Davon Kenney CC0 | 30 OGG | QA | 15 Schritte, 8 Glas-Impacts, 4 Türschließer, 3 Soft-Fall |
+| Zusätzliche SFX (ältere Zuordnung: Kenney, unbelegt) | 30 OGG | QA / Lizenz ungeklärt | 15 Schritte, 8 Glas-Impacts, 4 Türschließer, 3 Soft-Fall; kein passender Import-/Downloadbeleg im aktuellen Quellenmanifest |
 | Original-Musik | 5 OGG | 5 × QA | Eigene prozedurale Tracks, Hör-/Loop-Abnahme offen |
 | Geräteklänge | 0 nachweisbare Quell-Metadatensätze | fehlt | Kein Gerätepaket in game_assets/audio/equipment/ nachgewiesen |
 | Szenen-Ambience | 0 freigegebene Beds | fehlt | Roomtone und Growroom-/Geräte-Loops offen |
@@ -24,7 +24,7 @@ Diese Inventur umfasst ausschließlich **Game-Audio**: UI-Sounds, Gameplay-SFX, 
 
 **Wichtig zum Status:** Die 40 SFX und 5 Musikdateien stehen in ihren assets_meta.json-Dateien auf QA; sie sind keine _OK-Freigaben. Der Runtime-Manifestbestand enthält derzeit keine Audioeinträge. Die im Lizenzregister erwähnten `game_assets/runtime/audio/music/variants/*.ogg` sind im aktuell geprüften Runtime-Verzeichnis nicht als Dateien nachgewiesen und werden deshalb nicht in die 5 QA-Quelltracks eingerechnet. `pubspec.yaml` deklariert die Runtime-Ordner, aber die Audio-Unterordner enthalten derzeit keine nachgewiesenen freigegebenen Tracks.
 
-**Metadaten-/Lizenzlücke (Audit 18.12.2026):** Die aktuellen `assets_meta.json`-Einträge enthalten technische Felder (Datei, Dauer, Sample-Rate, Kanäle, Codec, Lautheit/Peak, SHA-256, Status), aber keine individuellen Felder für `source`, `creator`, `license` und `attribution`. Die Lizenzgrundlagen stehen teils zentral in `docs/legal/licenses.md` und Lizenztexten im Archiv bzw. Audioordner. Vor einer `_OK`-Promotion muss jede Datei eindeutig auf ihren Herkunftsnachweis abgebildet werden; ein bloßer CC0-Lizenztext im Ordner belegt nicht automatisch die Lizenz jeder einzelnen Audiodatei. Alle 45 vorhandenen QA-Dateien bleiben bis dahin gesperrt.
+**Metadaten-/Lizenzlücke (Audit 18.12.2026):** Die aktuellen `assets_meta.json`-Einträge enthalten technische Felder (Datei, Dauer, Sample-Rate, Kanäle, Codec, Lautheit/Peak, SHA-256, Status), aber keine individuellen Felder für `source`, `creator`, `license` und `attribution`. Die Lizenzgrundlagen stehen teils zentral in `docs/legal/licenses.md` und Lizenztexten im Archiv bzw. Audioordner. Vor einer `_OK`-Promotion muss jede Datei eindeutig auf ihren Herkunftsnachweis abgebildet werden; ein bloßer CC0-Lizenztext im Ordner belegt nicht automatisch die Lizenz jeder einzelnen Audiodatei. Alle 45 vorhandenen QA-Dateien bleiben bis dahin gesperrt. Zusätzlich ist die ältere Kenney-Zuordnung für 30 SFX nicht durch den aktuellen Downloadnachweis belegt; diese 30 sind lizenzseitig ausdrücklich ungeklärt.
 
 ## 3. Bereits vorhandene Dateien – gruppiert
 
@@ -38,7 +38,7 @@ Diese Inventur umfasst ausschließlich **Game-Audio**: UI-Sounds, Gameplay-SFX, 
 - **Glas (8):** 5 leichte und 3 schwere Glas-Impacts.
 - **Soft-Fall (3):** kurze Fall-/Rutsch-Akzente.
 
-Die 30 Kenney-Dateien benötigen weiterhin lokalen SHA-256-Abgleich und vollständige Hör-/Mixprüfung. Die 10 Basis-SFX benötigen ebenfalls finale Hörprüfung und gegebenenfalls Zuschnitt.
+Die 30 zusätzlichen SFX haben derzeit keine belastbare Datei-zu-Quelle-Zuordnung: `audio-downloads.json` dokumentiert Kenney Interface Sounds nur als nicht importierte Kandidaten und führt kein passendes Footstep-/Glass-/Door-/Fall-Paket. Die Lizenzzuordnung ist daher ungeklärt; vor einer `_OK`-Promotion muss der tatsächliche Ursprung belegt werden. Alle 40 SFX benötigen zusätzlich Hör-/Mixprüfung; die 10 Basis-SFX ggf. Zuschnitt.
 
 ### Musik (5 × QA)
 
