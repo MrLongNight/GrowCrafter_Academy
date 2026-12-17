@@ -86,4 +86,27 @@ void main() {
     expect(selectedAppearance, {'characterId': 'mvp_grower', 'hat': 'cap'});
     expect(find.text('Your character'), findsOneWidget);
   });
+
+testWidgets('animates the C01 preview while character selection is open', (
+  tester,
+) async {
+  await tester.pumpWidget(
+    const MaterialApp(
+      home: Scaffold(
+        body: Center(child: C01CharacterSprite(idleAnimation: true)),
+      ),
+    ),
+  );
+
+  await tester.pump();
+  final animation = find.byKey(const Key('c01-character-idle-animation'));
+  expect(animation, findsOneWidget);
+  final before = tester.widget<Transform>(animation).transform;
+
+  await tester.pump(const Duration(milliseconds: 500));
+  final after = tester.widget<Transform>(animation).transform;
+
+  expect(after, isNot(equals(before)));
+});
+
 }
