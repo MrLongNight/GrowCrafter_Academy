@@ -18,8 +18,14 @@ void main() {
           .where((entry) => entry.file.contains('/C01_character-male/'))
           .toList();
 
-      expect(characterEntries, hasLength(81));
+      expect(characterEntries, hasLength(82));
       expect(characterEntries.every((entry) => entry.isApproved), isTrue);
+      expect(
+        characterEntries.any(
+          (entry) => entry.file == C01CharacterSprite.assetPath,
+        ),
+        isTrue,
+      );
     },
   );
 
@@ -49,15 +55,8 @@ void main() {
 
     expect(selectedAppearance, {'characterId': 'mvp_grower'});
     expect(find.byType(C01CharacterSprite), findsOneWidget);
-    expect(find.byKey(const Key('c01-character-preview')), findsOneWidget);
-    expect(find.byKey(const ValueKey<String>('c01-head')), findsOneWidget);
-    expect(find.byKey(const ValueKey<String>('c01-torso')), findsOneWidget);
     expect(
-      find.byKey(const ValueKey<String>('c01-eyes-neutral')),
-      findsOneWidget,
-    );
-    expect(
-      find.byKey(const ValueKey<String>('c01-mouth-smile')),
+      find.byKey(const Key('c01-character-full-body')),
       findsOneWidget,
     );
   });
