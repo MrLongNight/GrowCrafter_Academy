@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "project": "GrowCrafter Academy",
-  "notes": "Only user-approved *_OK.webp and *_OK.ogg files are mirrored here by tool/assets/sync_ok_to_runtime.py. Source and QA files remain in game_assets/. old_assets/ is excluded from runtime and checks.",
+  "notes": "Runtime contains approved *_OK.webp and *_OK.ogg imports from tool/assets/sync_ok_to_runtime.py plus explicitly approved manual integrations such as the user-referenced C01 full-body sprite. Source and QA files remain in game_assets/. old_assets/ is excluded from runtime and checks.",
   "assets": [
     {
       "id": "character_c01_full_front_reference",
