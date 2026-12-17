@@ -32,6 +32,10 @@ void main() {
   testWidgets('returns the single MVP character id on continue', (
     tester,
   ) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
     Map<String, Object?>? selectedAppearance;
     await tester.pumpWidget(
       MaterialApp(
@@ -68,6 +72,10 @@ void main() {
   testWidgets('preserves existing appearance fields and renders English copy', (
     tester,
   ) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
     Map<String, Object?>? selectedAppearance;
     await tester.pumpWidget(
       MaterialApp(
