@@ -11,6 +11,22 @@ on:
         options:
           - scene
           - characters
+      character_id:
+        description: "Exact character folder to import (used only when asset_source=characters)"
+        required: false
+        default: C01_character-male
+        type: choice
+        options:
+          - C01_character-male
+          - C02_character-male
+          - C03_character-male
+          - C04_character-male
+          - C05_character-male
+          - C01_character-female
+          - C02_character-female
+          - C03_character-female
+          - C04_character-female
+          - C05_character-female
       scene_id:
         description: "Registered scene ID (used only when asset_source=scene)"
         required: false
@@ -640,10 +656,12 @@ jobs:
         env:
           CHARACTER_DRIVE_FOLDER_ID: "15J_XAFtwPqXlF9IzkGl0M1A8S8NdPXDl"
           DRY_RUN: ${{ inputs.dry_run }}
+          CHARACTER_ID: ${{ inputs.character_id }}
         run: |
           set -Eeuo pipefail
           args=(
             --folder-id "$CHARACTER_DRIVE_FOLDER_ID"
+            --character-id "$CHARACTER_ID"
             --root game_assets
             --workdir build/character-drive-transfer
             --report build/character-import-report.json
