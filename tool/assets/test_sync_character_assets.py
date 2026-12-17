@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from sync_character_assets import CHARACTER_FOLDERS, import_character_tree, validate_character_root
+from sync_character_assets import (CHARACTER_DRIVE_UPLOAD_ORDER, CHARACTER_FOLDERS, import_character_tree, map_character_sheets, process_character_assets, validate_character_root)
 
 
 class CharacterImportTests(unittest.TestCase):
@@ -63,6 +63,71 @@ class CharacterImportTests(unittest.TestCase):
             target = assets / "sprites" / "characters" / selected / "body.png"
             self.assertEqual(result["copied"], 1)
             self.assertEqual(target.read_bytes(), b"selected-character")
+
+
+    def test_maps_timestamp_drive_images_to_manifest_ids_in_verified_order(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            for index in range(7):
+                (root / f"179745465{index:04d}.jpg").write_bytes(b"image")
+            manifest = {
+                "assets": [{"id": asset_id} for asset_id in (
+                    "body", "head_hands", "face_parts_3q", "face_parts_front",
+                    "face_parts_side", "hands_extra", "hands_device"
+                )]
+            }
+            mapped = map_character_sheets(root, manifest)
+            self.assertEqual(set(mapped), set(CHARACTER_DRIVE_UPLOAD_ORDER))
+            self.assertEqual(mapped["head_hands"].name, "1797454650000.jpg")
+            self.assertEqual(mapped["body"].name, "1797454650001.jpg")
+
+    def test_processes_manifest_sheets_and_exports_webp_frames(self):
+        from PIL import Image, ImageDraw
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            source = base / "source"
+            source.mkdir()
+            character_id = CHARACTER_FOLDERS[0]
+            ids = ["body", "head_hands", "face_parts_3q", "face_parts_front",
+                   "face_parts_side", "hands_extra", "hands_device"]
+            modes = ["grid3x3", "grid4x2", "grid4x4", "grid4x4",
+                     "grid4x4", "grid4x2", "grid4x2"]
+            counts = [9, 8, 16, 16, 16, 8, 8]
+            assets = []
+            for index, asset_id in enumerate(CHARACTER_DRIVE_UPLOAD_ORDER):
+                mode = modes[ids.index(asset_id)]
+                filename = f"{character_id}_{asset_id}__{mode}__raw_NEW.png"
+                image = Image.new("RGB", (480, 270), (255, 0, 255))
+                draw = ImageDraw.Draw(image)
+                cols, rows = map(int, mode.replace("grid", "").split("x"))
+                for cell in range(cols * rows):
+                    col, row = cell % cols, cell // cols
+                    x0, y0 = col * (480 // cols), row * (270 // rows)
+                    draw.rectangle((x0 + 8, y0 + 8, x0 + 480 // cols - 8,
+                                    y0 + 270 // rows - 8), fill=(40 + index * 10, 120, 60))
+                image.save(source / f"179745465{index:04d}.jpg", format="JPEG")
+                assets.append({
+                    "id": asset_id, "filename": filename, "mode": mode,
+                    "columns": cols, "rows": rows, "frame_count": counts[ids.index(asset_id)],
+                    "background": "magenta_#FF00FF"
+                })
+            manifest = {
+                "character_id": character_id, "assets": assets,
+                "total_assets": 7, "total_cells": 81,
+                "source_format": "png", "target_runtime_format": "webp"
+            }
+            (source / f"{character_id}_manifest.json").write_text(
+                json.dumps(manifest), encoding="utf-8"
+            )
+            result = process_character_assets(
+                source, base / "game_assets", character_id,
+                qa_dir=base / "qa", diagnostics_dir=base / "qa" / "diagnostics"
+            )
+            self.assertEqual(result["sheets_processed"], 7)
+            self.assertEqual(result["frames_exported"], 81)
+            self.assertEqual(result["qa_failed"], 0)
+            self.assertEqual(len(list((base / "game_assets" / "sprites" / "characters" /
+                                      character_id).glob("*_QA.webp"))), 81)
 
     def test_rejects_unknown_character_id(self):
         with tempfile.TemporaryDirectory() as temp:
