@@ -36,8 +36,8 @@ class CharacterSelectionScreen extends StatelessWidget {
     final description =
         screenDescription ?? l10n.character_selection_description;
     final name = characterName ?? l10n.character_selection_name;
-    final bio = characterDescription ?? l10n.character_selection_character_description;
-    final future = futureCharacterLabel ?? l10n.character_selection_future_label;
+    final bio =
+        characterDescription ?? l10n.character_selection_character_description;
     final continueText = continueLabel ?? l10n.character_selection_continue;
 
     return Scaffold(
@@ -173,7 +173,6 @@ class _TopGameBar extends StatelessWidget {
           ),
         ),
       if (!wide) const Icon(Icons.more_horiz, color: Color(0xFFB7C4B5)),
-        const Icon(Icons.more_horiz, color: Color(0xFFB7C4B5)),
     ],
   );
 }
@@ -520,11 +519,7 @@ class _CharacterSelectBackdrop extends StatelessWidget {
       gradient: LinearGradient(
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
-        colors: [
-          Color(0xFF263B30),
-          Color(0xFF182A22),
-          Color(0xFF101A17),
-        ],
+        colors: [Color(0xFF263B30), Color(0xFF182A22), Color(0xFF101A17)],
       ),
     ),
     child: Stack(
@@ -579,3 +574,5 @@ class _GlowOrb extends StatelessWidget {
     ),
   );
 }
+    final future =
+        futureCharacterLabel ?? l10n.character_selection_future_label;
