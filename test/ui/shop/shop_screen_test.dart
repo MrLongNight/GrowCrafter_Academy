@@ -12,8 +12,8 @@ import 'package:material_ui/material_ui.dart';
 void main() {
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
-    await rootBundle.loadString('assets/data/catalog.json');
-    await rootBundle.loadString('assets/data/course_unlock_map.json');
+    await rootBundle.loadString('game_assets/runtime/data/catalog.json');
+    await rootBundle.loadString('game_assets/runtime/data/course_unlock_map.json');
   });
 
   Future<void> pumpShop(WidgetTester tester) async {
