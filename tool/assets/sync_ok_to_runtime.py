@@ -198,9 +198,8 @@ def sync(
     desired_files = {dest_rel for _, _, _, dest_rel, _ in staged}
     for previous in previous_managed:
         relative = previous.get("file", "")
-        runtime_prefix = runtime.relative_to(Path.cwd()).as_posix().rstrip("/") + "/"
         if isinstance(relative, str) and relative.startswith(runtime_prefix):
-            stale = Path.cwd() / relative
+            stale = root.parent / relative
             if relative[len(runtime_prefix):] not in desired_files and stale.is_file():
                 stale.unlink()
 
