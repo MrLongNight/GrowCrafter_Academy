@@ -151,6 +151,7 @@ class _TopGameBar extends StatelessWidget {
           children: [
             Icon(Icons.eco_rounded, color: Color(0xFFB5D58B), size: 19),
             SizedBox(width: 8),
+            // l10n-ignore: fixed game brand in the HUD.
             Text(
               'GROWCRAFTER  /  ACADEMY',
               style: TextStyle(
@@ -165,6 +166,7 @@ class _TopGameBar extends StatelessWidget {
       ),
       const Spacer(),
       if (wide)
+        // l10n-ignore: fixed game progression label in the HUD.
         const Text(
           'CHARAKTER ERSTELLEN     •     01 / 04',
           style: TextStyle(
@@ -228,6 +230,7 @@ class _CharacterStage extends StatelessWidget {
                 border: Border.all(color: const Color(0xFF8DA56D)),
                 borderRadius: BorderRadius.circular(6),
               ),
+              // l10n-ignore: fixed game-world marker.
               child: const Text(
                 'SPIELBARER CHARAKTER',
                 style: TextStyle(
@@ -310,6 +313,7 @@ class _CharacterDetails extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
+        // l10n-ignore: fixed game-world section marker.
         const Text(
           'DEIN ABENTEUER BEGINNT',
           style: TextStyle(
