@@ -632,7 +632,7 @@ jobs:
   import_characters:
     if: ${{ inputs.asset_source == 'characters' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -653,7 +653,7 @@ jobs:
         working-directory: tool/assets
         run: python -m unittest -v test_sync_character_assets
 
-      - name: Download and import only character assets
+      - name: Download, slice, remove background and export character WebP assets
         id: download_import_characters
         env:
           CHARACTER_DRIVE_FOLDER_ID: "1iUgH2i9TgAEozKHTK5uWMHa5-fWDTb7E"
@@ -682,6 +682,7 @@ jobs:
           path: |
             build/character-import-report.json
             build/character-drive-transfer/
+            build/character-qa/
           if-no-files-found: warn
           retention-days: 14
 
@@ -697,7 +698,7 @@ jobs:
             echo "Keine Änderungen an game_assets/sprites/characters/."
             exit 0
           fi
-          git commit -m "Import character assets from Drive [skip ci]"
+          git commit -m "Process character sprite sheets into transparent WebP [skip ci]"
           git push origin main
 
       - name: Write character import run summary
@@ -738,9 +739,12 @@ jobs:
               lines += [
                   "",
                   "### Importdetails",
-                  f"- Kopiert: {report.get('copied', 0)} Dateien",
-                  f"- Unverändert: {report.get('unchanged', 0)} Dateien",
-                  f"- Charakterordner: {', '.join(report.get('characters', {}).keys()) or 'keine'}",
+                  f"- Sheets verarbeitet: {report.get('sheets_processed', 0)}/{report.get('sheets_declared', 0)}",
+                  f"- Einzel-Frames exportiert: {report.get('frames_exported', 0)}",
+                  f"- QA bestanden/fehlgeschlagen: {report.get('qa_passed', 0)}/{report.get('qa_failed', 0)}",
+                  f"- Keying: {report.get('keying_pipeline', 'nicht ausgeführt')}",
+                  f"- Zielformat: {report.get('output_format', 'nicht ausgeführt')}",
+                  f"- Kontaktbogen: {report.get('contact_sheet', 'nicht erstellt')}",
                   f"- Ziel: `{report.get('destination', 'nicht verfügbar')}`",
               ]
           else:
