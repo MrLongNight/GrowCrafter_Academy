@@ -104,7 +104,7 @@ final class CourseContentLoader {
   }
 
   static String _assetPath(String language, String courseId, String partId) =>
-      'assets/content/$language/$courseId/$partId.md';
+      'game_assets/runtime/content/$language/$courseId/$partId.md';
 
   static void _validatePathSegment(String value, String field) {
     if (value.isEmpty ||
