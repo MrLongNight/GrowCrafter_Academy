@@ -16,7 +16,7 @@ void main() {
 
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
-    await rootBundle.loadString('assets/data/skill_tree.json');
+    await rootBundle.loadString('game_assets/runtime/data/skill_tree.json');
   });
 
   ExamPool buildSyntheticPool(String partId) => ExamPool(
