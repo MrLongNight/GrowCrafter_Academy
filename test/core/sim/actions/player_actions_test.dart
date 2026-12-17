@@ -14,7 +14,7 @@ import 'package:growcrafter_academy/core/state/game_state.dart';
 
 void main() {
   final strain = StrainCatalog.fromJsonString(
-    File('assets/data/strains.json').readAsStringSync(),
+    File('game_assets/runtime/data/strains.json').readAsStringSync(),
   ).availableForMvp.first;
 
   final home = ActionContext(
