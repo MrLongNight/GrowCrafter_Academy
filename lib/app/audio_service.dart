@@ -10,52 +10,52 @@ import 'package:flutter/services.dart';
 enum AudioCue {
   /// Light click UI feedback.
   uiClick(<String>[
-    'assets/audio/sfx/ui_click_oneshot.ogg',
-    'assets/audio/sfx/ui_click.ogg',
+    'game_assets/runtime/audio/sfx/ui_click_oneshot.ogg',
+    'game_assets/runtime/audio/sfx/ui_click.ogg',
   ]),
 
   /// Positive UI feedback.
   uiConfirm(<String>[
-    'assets/audio/sfx/ui_confirm_oneshot.ogg',
-    'assets/audio/sfx/ui_confirm.ogg',
+    'game_assets/runtime/audio/sfx/ui_confirm_oneshot.ogg',
+    'game_assets/runtime/audio/sfx/ui_confirm.ogg',
   ]),
 
   /// Dismiss / back UI feedback.
   uiCancel(<String>[
-    'assets/audio/sfx/ui_cancel_oneshot.ogg',
-    'assets/audio/sfx/ui_cancel.ogg',
+    'game_assets/runtime/audio/sfx/ui_cancel_oneshot.ogg',
+    'game_assets/runtime/audio/sfx/ui_cancel.ogg',
   ]),
 
   /// Error UI feedback.
   uiError(<String>[
-    'assets/audio/sfx/ui_error_oneshot.ogg',
-    'assets/audio/sfx/ui_error.ogg',
+    'game_assets/runtime/audio/sfx/ui_error_oneshot.ogg',
+    'game_assets/runtime/audio/sfx/ui_error.ogg',
   ]),
 
   /// Progression / achievement jingle.
   levelUp(<String>[
-    'assets/audio/sfx/level_up_oneshot.ogg',
-    'assets/audio/sfx/level_up.ogg',
+    'game_assets/runtime/audio/sfx/level_up_oneshot.ogg',
+    'game_assets/runtime/audio/sfx/level_up.ogg',
   ]),
 
   /// Watering the plants.
   waterPour(<String>[
-    'assets/audio/sfx/water_pour_oneshot.ogg',
-    'assets/audio/sfx/water_pour.ogg',
+    'game_assets/runtime/audio/sfx/water_pour_oneshot.ogg',
+    'game_assets/runtime/audio/sfx/water_pour.ogg',
   ]),
 
   /// Tent opening / closing.
   tentZip(<String>[
-    'assets/audio/sfx/tent_zipper_open_short_oneshot.ogg',
-    'assets/audio/sfx/tent_zip_oneshot.ogg',
-    'assets/audio/sfx/tent_zip.ogg',
+    'game_assets/runtime/audio/sfx/tent_zipper_open_short_oneshot.ogg',
+    'game_assets/runtime/audio/sfx/tent_zip_oneshot.ogg',
+    'game_assets/runtime/audio/sfx/tent_zip.ogg',
   ]),
 
   /// Fan level change.
   fanSwitch(<String>[
-    'assets/audio/sfx/fan_switch_oneshot.ogg',
-    'assets/audio/sfx/lever_pull_oneshot.ogg',
-    'assets/audio/sfx/fan_switch.ogg',
+    'game_assets/runtime/audio/sfx/fan_switch_oneshot.ogg',
+    'game_assets/runtime/audio/sfx/lever_pull_oneshot.ogg',
+    'game_assets/runtime/audio/sfx/fan_switch.ogg',
   ]);
 
   const AudioCue(this.candidatePaths);
@@ -122,16 +122,16 @@ final class SilentAudioBackend implements AudioBackend {
 final class AudioplayersBackend implements AudioBackend {
   /// Creates separate music and low-latency SFX players.
   AudioplayersBackend({AudioPlayer? musicPlayer, AudioPlayer? sfxPlayer})
-    : _musicPlayer = musicPlayer ?? AudioPlayer(playerId: 'growcrafter_music'),
-      _sfxPlayer = sfxPlayer ?? AudioPlayer(playerId: 'growcrafter_sfx');
+    : _musicPlayer = musicPlayer ?? AudioPlayer(playerId: 'growcrafter_music', audioCache: AudioCache(prefix: 'game_assets/runtime/')),
+      _sfxPlayer = sfxPlayer ?? AudioPlayer(playerId: 'growcrafter_sfx', audioCache: AudioCache(prefix: 'game_assets/runtime/'));
 
   final AudioPlayer _musicPlayer;
   final AudioPlayer _sfxPlayer;
   bool _musicPlaying = false;
 
   static String _toAssetSourcePath(String assetPath) =>
-      assetPath.startsWith('assets/')
-      ? assetPath.substring('assets/'.length)
+      assetPath.startsWith('game_assets/runtime/')
+      ? assetPath.substring('game_assets/runtime/'.length)
       : assetPath;
 
   @override
@@ -233,7 +233,7 @@ class AudioService {
   /// Currently started background music track, or null if stopped.
   String? get currentMusicAsset => _currentMusicAsset;
 
-  /// Discovers approved `.ogg` files bundled under `assets/audio/`.
+  /// Discovers approved `.ogg` files bundled under `game_assets/runtime/audio/`.
   static Future<Set<String>> discoverBundledAssets([
     AssetBundle? bundle,
   ]) async {
@@ -244,7 +244,7 @@ class AudioService {
       return manifest
           .listAssets()
           .where(
-            (key) => key.startsWith('assets/audio/') && key.endsWith('.ogg'),
+            (key) => key.startsWith('game_assets/runtime/audio/') && key.endsWith('.ogg'),
           )
           .toSet();
     } on Object catch (_) {
@@ -261,7 +261,7 @@ class AudioService {
   String? firstAvailableMusicAsset() {
     final tracks =
         _available
-            .where((path) => path.startsWith('assets/audio/music/'))
+            .where((path) => path.startsWith('game_assets/runtime/audio/music/'))
             .toList()
           ..sort();
     return tracks.isEmpty ? null : tracks.first;
