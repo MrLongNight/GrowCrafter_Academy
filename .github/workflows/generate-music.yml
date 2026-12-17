@@ -49,9 +49,11 @@ jobs:
         id: ace-step
         # The upstream action currently documents @main; a v1 ref was not found.
         # Its action input is named "caption", so the workflow's "prompt" maps to it.
-        # ACE-Step 1.5 is published under MIT; the separate legacy ACE-Step-v1-3.5B
-        # model is Apache-2.0. The v1.5 model weights are not Apache-2.0.
-        # Commercial use is permitted under the applicable license terms.
+        # ACE-Step 1.5 source repository states MIT, but the Hugging Face model-weight
+        # repository had no standalone LICENSE at audit time. A maintainer reply
+        # says commercial use is allowed, while a later issue still requests
+        # explicit written clarification. See docs/legal/licenses.md; generated
+        # tracks remain QA-only pending project legal review.
         uses: audiohacking/acestep-action@main
         with:
           caption: ${{ inputs.prompt }}
