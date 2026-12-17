@@ -649,10 +649,12 @@ jobs:
         run: python -m pip install --disable-pip-version-check -r tool/assets/requirements.txt
 
       - name: Test character importer
+        id: test_character_importer
         working-directory: tool/assets
         run: python -m unittest -v test_sync_character_assets
 
       - name: Download and import only character assets
+        id: download_import_characters
         env:
           CHARACTER_DRIVE_FOLDER_ID: "15J_XAFtwPqXlF9IzkGl0M1A8S8NdPXDl"
           DRY_RUN: ${{ inputs.dry_run }}
@@ -683,6 +685,7 @@ jobs:
           retention-days: 14
 
       - name: Commit only central character assets
+        id: publish_characters
         if: success() && !cancelled() && inputs.dry_run == false
         run: |
           set -Eeuo pipefail
@@ -695,3 +698,51 @@ jobs:
           fi
           git commit -m "Import character assets from Drive [skip ci]"
           git push origin main
+
+      - name: Write character import run summary
+        if: always()
+        env:
+          CHARACTER_ID: ${{ inputs.character_id }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          JOB_STATUS: ${{ job.status }}
+          TESTS: ${{ steps.test_character_importer.outcome }}
+          IMPORT: ${{ steps.download_import_characters.outcome }}
+          PUBLISH: ${{ steps.publish_characters.outcome }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          e = os.environ
+          report_path = Path("build/character-import-report.json")
+          report = {}
+          if report_path.is_file():
+              try:
+                  report = json.loads(report_path.read_text(encoding="utf-8"))
+              except (OSError, ValueError):
+                  pass
+          lines = [
+              "## Character Asset Import",
+              "",
+              f"**Run-Ergebnis:** {'ERFOLGREICH' if e.get('JOB_STATUS') == 'success' else 'FEHLGESCHLAGEN'}",
+              f"**Ausgewählter Charakter:** `{e.get('CHARACTER_ID', 'nicht gesetzt')}`",
+              f"**Dry-run:** {e.get('DRY_RUN', 'false')}",
+              "",
+              "| Schritt | Ergebnis |",
+              "|---|---|",
+              f"| Unit-Tests | {e.get('TESTS', 'nicht ausgeführt')} |",
+              f"| Download und Import | {e.get('IMPORT', 'nicht ausgeführt')} |",
+              f"| Veröffentlichung auf main | {e.get('PUBLISH', 'nicht ausgeführt')} |",
+          ]
+          if report:
+              lines += [
+                  "",
+                  "### Importdetails",
+                  f"- Kopiert: {report.get('copied', 0)} Dateien",
+                  f"- Unverändert: {report.get('unchanged', 0)} Dateien",
+                  f"- Charakterordner: {', '.join(report.get('characters', {}).keys()) or 'keine'}",
+                  f"- Ziel: `{report.get('destination', 'nicht verfügbar')}`",
+              ]
+          elif e.get("TESTS") == "failure":
+              lines += ["", "**Fehlerursache:** Der Unit-Test-Schritt ist fehlgeschlagen; Download und Import wurden deshalb nicht gestartet."]
+          Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8").write("\n".join(lines) + "\n")
+          PY
