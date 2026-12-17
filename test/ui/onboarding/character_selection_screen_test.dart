@@ -52,8 +52,14 @@ void main() {
     expect(find.byKey(const Key('c01-character-preview')), findsOneWidget);
     expect(find.byKey(const ValueKey<String>('c01-head')), findsOneWidget);
     expect(find.byKey(const ValueKey<String>('c01-torso')), findsOneWidget);
-    expect(find.byKey(const ValueKey<String>('c01-eyes-neutral')), findsOneWidget);
-    expect(find.byKey(const ValueKey<String>('c01-mouth-smile')), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey<String>('c01-eyes-neutral')),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const ValueKey<String>('c01-mouth-smile')),
+      findsOneWidget,
+    );
   });
 
   testWidgets('preserves existing appearance fields and renders English copy', (
