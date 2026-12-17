@@ -19,9 +19,9 @@ void main() {
   late ProductCatalog growshop;
 
   setUpAll(() {
-    tree = AcademySkillTree.fromJson(_readJson('assets/data/skill_tree.json'));
+    tree = AcademySkillTree.fromJson(_readJson('game_assets/runtime/data/skill_tree.json'));
     growshop = ProductCatalog.fromJson(
-      _readJson('assets/data/growshop_catalog.json'),
+      _readJson('game_assets/runtime/data/growshop_catalog.json'),
     );
   });
 
