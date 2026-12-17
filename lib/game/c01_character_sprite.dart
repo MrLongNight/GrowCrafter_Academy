@@ -10,12 +10,19 @@ import 'package:flutter/widgets.dart';
 class C01CharacterSprite extends StatefulWidget {
   const C01CharacterSprite({
     this.walkPhase = 0,
+    this.walking = false,
     this.idleAnimation = false,
     super.key,
   });
 
-  /// Normalized animation phase supplied by the tap-to-walk controller.
+  /// Normalized gait phase supplied by the tap-to-walk controller.
   final double walkPhase;
+
+  /// Enables the code-driven whole-body gait while the character is moving.
+  ///
+  /// This is a lightweight interim gait, not a substitute for calibrated
+  /// limb animation frames. The full-body reference remains the visual source.
+  final bool walking;
 
   /// Plays a subtle breathing and weight-shift loop for character previews.
   final bool idleAnimation;
@@ -78,11 +85,26 @@ class _C01CharacterSpriteState extends State<C01CharacterSprite>
       errorBuilder: (context, error, stackTrace) => const SizedBox.shrink(),
     );
 
-    if (!widget.idleAnimation) {
+    if (widget.walking) {
+      final phase = widget.walkPhase;
+      final stepBounce = (1 - math.cos(phase * 2)) * 1.15;
       return Transform.translate(
-        offset: Offset(0, math.sin(widget.walkPhase) * 2.2),
-        child: sprite,
+        key: const Key('c01-character-walk-animation'),
+        offset: Offset(math.sin(phase) * 1.1, -stepBounce),
+        child: Transform.rotate(
+          angle: math.sin(phase) * 0.012,
+          alignment: Alignment.bottomCenter,
+          child: Transform.scale(
+            scaleY: 1 - stepBounce * 0.0015,
+            alignment: Alignment.bottomCenter,
+            child: sprite,
+          ),
+        ),
       );
+    }
+
+    if (!widget.idleAnimation) {
+      return sprite;
     }
 
     return AnimatedBuilder(
