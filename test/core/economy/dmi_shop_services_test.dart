@@ -33,21 +33,21 @@ void main() {
   late SeedshopService seedshop;
 
   setUpAll(() {
-    tree = AcademySkillTree.fromJson(_readJson('assets/data/skill_tree.json'));
+    tree = AcademySkillTree.fromJson(_readJson('game_assets/runtime/data/skill_tree.json'));
     growCatalog = ProductCatalog.fromJson(
-      _readJson('assets/data/growshop_catalog.json'),
+      _readJson('game_assets/runtime/data/growshop_catalog.json'),
     );
     seedCatalog = ProductCatalog.fromJson(
-      _readJson('assets/data/seedshop_catalog.json'),
+      _readJson('game_assets/runtime/data/seedshop_catalog.json'),
     );
     equipMapping = GrowshopEquipmentMapping.fromJson(
-      _readJson('assets/data/growshop_equipment_mapping.json'),
+      _readJson('game_assets/runtime/data/growshop_equipment_mapping.json'),
     );
     starterSetup = StarterSetupConfig.fromJson(
-      _readJson('assets/data/starter_setup.json'),
+      _readJson('game_assets/runtime/data/starter_setup.json'),
     );
     strainMapping = SeedshopStrainMapping.fromJson(
-      _readJson('assets/data/seedshop_strain_mapping.json'),
+      _readJson('game_assets/runtime/data/seedshop_strain_mapping.json'),
     );
     growshop = GrowshopService(catalog: growCatalog, mapping: equipMapping);
     seedshop = SeedshopService(catalog: seedCatalog, mapping: strainMapping);
