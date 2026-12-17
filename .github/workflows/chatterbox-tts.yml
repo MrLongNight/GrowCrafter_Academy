@@ -68,7 +68,7 @@ jobs:
           TEXT_INPUT: ${{ github.event.inputs.text }}
         run: |
           if [ -n "$TEXT_INPUT" ]; then
-            printf '%s\\n' "$TEXT_INPUT" > input.txt
+            printf '%s\n' "$TEXT_INPUT" > input.txt
           fi
           if [ ! -s input.txt ]; then
             echo "::error file=input.txt::Kein Text übergeben und input.txt fehlt oder ist leer."
