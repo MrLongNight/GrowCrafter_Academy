@@ -18,8 +18,8 @@ class RuntimeManifestMetadataTests(unittest.TestCase):
         self.runtime = self.base / "assets"
         self.pubspec = self.base / "pubspec.yaml"
         self.pubspec.write_text(
-            "assets:\n  - assets/scenes/\n  - assets/sprites/\n"
-            "  - assets/audio/\n  - assets/data/\n  - assets/content/\n",
+            "assets:\n  - game_assets/runtime/scenes/\n  - game_assets/runtime/sprites/\n"
+            "  - game_assets/runtime/audio/\n  - game_assets/runtime/data/\n  - game_assets/runtime/content/\n",
             encoding="utf-8",
         )
         self.meta_path = self.folder / "assets_meta.json"
