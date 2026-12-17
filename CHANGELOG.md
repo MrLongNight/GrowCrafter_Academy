@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+- [Assets] `C01_character-male` nach QA-Lauf #86 und expliziter Freigabe über `ASSETS · Approve Character for Game` (Run #1) vollständig in die Game-Runtime übernommen: 81 transparente WebP-Frames, `_OK`-Quellenstatus, `assets_meta.json` und 81 freigegebene Runtime-Manifest-Einträge (`status/approval: approved`). Approval-Workflow und Dokumentation der Charakterfreigabe ergänzt; Lizenzprüfung bleibt separat offen.
+
 - [M8] M8.2: DE/EN-Charakterauswahl in den Erststart integriert (Altersbestätigung → Rechtshinweis → Charakter → Intro). Drei stabile Charakterprofile werden im Spielstand gespeichert, beim Laden wiederhergestellt und beim Start eines neuen Spielstands übernommen. Auswahl ist scrollbar und durch Widget-Tests für Pflichtauswahl, Persistenz-Callback und Wiederherstellung abgedeckt. Finale Datenschutz-/Impressumsseiten sowie die Jobauswahl-/JobDef-Anbindung für die Schichtprüfung bleiben offen.
 
 
