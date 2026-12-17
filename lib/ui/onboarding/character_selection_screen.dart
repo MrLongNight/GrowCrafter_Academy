@@ -114,6 +114,7 @@ class CharacterSelectionScreen extends StatelessWidget {
   Widget _buildHeader(bool wide) => Row(
     children: [
       Container(
+        width: wide ? 280 : 220,
         padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 9),
         decoration: BoxDecoration(
           color: const Color(0xFF263B31),
