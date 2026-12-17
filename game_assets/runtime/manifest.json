@@ -5,7 +5,7 @@
   "assets": [
     {
       "id": "scenes_s01_growshop_l0_behind_pedestrian_coffee_trans_f01",
-      "file": "assets/scenes/S01_growshop/l0_behind/pedestrian_coffee_trans_f01.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l0_behind/pedestrian_coffee_trans_f01.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -71,7 +71,7 @@
     },
     {
       "id": "scenes_s01_growshop_l0_behind_pedestrian_coffee_trans_f02",
-      "file": "assets/scenes/S01_growshop/l0_behind/pedestrian_coffee_trans_f02.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l0_behind/pedestrian_coffee_trans_f02.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -137,7 +137,7 @@
     },
     {
       "id": "scenes_s01_growshop_l0_behind_pedestrian_coffee_trans_f03",
-      "file": "assets/scenes/S01_growshop/l0_behind/pedestrian_coffee_trans_f03.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l0_behind/pedestrian_coffee_trans_f03.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -203,7 +203,7 @@
     },
     {
       "id": "scenes_s01_growshop_l0_behind_pedestrian_coffee_trans_f04",
-      "file": "assets/scenes/S01_growshop/l0_behind/pedestrian_coffee_trans_f04.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l0_behind/pedestrian_coffee_trans_f04.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -269,7 +269,7 @@
     },
     {
       "id": "scenes_s01_growshop_l0_behind_pedestrian_coffee_trans_f05",
-      "file": "assets/scenes/S01_growshop/l0_behind/pedestrian_coffee_trans_f05.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l0_behind/pedestrian_coffee_trans_f05.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -335,7 +335,7 @@
     },
     {
       "id": "scenes_s01_growshop_l0_behind_pedestrian_coffee_trans_f06",
-      "file": "assets/scenes/S01_growshop/l0_behind/pedestrian_coffee_trans_f06.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l0_behind/pedestrian_coffee_trans_f06.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -401,7 +401,7 @@
     },
     {
       "id": "scenes_s01_growshop_l0_behind_pedestrian_dogwalker_trans_f01",
-      "file": "assets/scenes/S01_growshop/l0_behind/pedestrian_dogwalker_trans_f01.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l0_behind/pedestrian_dogwalker_trans_f01.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -467,7 +467,7 @@
     },
     {
       "id": "scenes_s01_growshop_l0_behind_pedestrian_dogwalker_trans_f02",
-      "file": "assets/scenes/S01_growshop/l0_behind/pedestrian_dogwalker_trans_f02.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l0_behind/pedestrian_dogwalker_trans_f02.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -533,7 +533,7 @@
     },
     {
       "id": "scenes_s01_growshop_l0_behind_pedestrian_dogwalker_trans_f03",
-      "file": "assets/scenes/S01_growshop/l0_behind/pedestrian_dogwalker_trans_f03.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l0_behind/pedestrian_dogwalker_trans_f03.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -599,7 +599,7 @@
     },
     {
       "id": "scenes_s01_growshop_l0_behind_pedestrian_dogwalker_trans_f04",
-      "file": "assets/scenes/S01_growshop/l0_behind/pedestrian_dogwalker_trans_f04.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l0_behind/pedestrian_dogwalker_trans_f04.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -665,7 +665,7 @@
     },
     {
       "id": "scenes_s01_growshop_l0_behind_pedestrian_dogwalker_trans_f05",
-      "file": "assets/scenes/S01_growshop/l0_behind/pedestrian_dogwalker_trans_f05.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l0_behind/pedestrian_dogwalker_trans_f05.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -731,7 +731,7 @@
     },
     {
       "id": "scenes_s01_growshop_l0_behind_pedestrian_dogwalker_trans_f06",
-      "file": "assets/scenes/S01_growshop/l0_behind/pedestrian_dogwalker_trans_f06.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l0_behind/pedestrian_dogwalker_trans_f06.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -797,7 +797,7 @@
     },
     {
       "id": "scenes_s01_growshop_l0_behind_pedestrian_skater_trans_f01",
-      "file": "assets/scenes/S01_growshop/l0_behind/pedestrian_skater_trans_f01.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l0_behind/pedestrian_skater_trans_f01.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -863,7 +863,7 @@
     },
     {
       "id": "scenes_s01_growshop_l0_behind_pedestrian_skater_trans_f02",
-      "file": "assets/scenes/S01_growshop/l0_behind/pedestrian_skater_trans_f02.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l0_behind/pedestrian_skater_trans_f02.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -929,7 +929,7 @@
     },
     {
       "id": "scenes_s01_growshop_l0_behind_pedestrian_skater_trans_f03",
-      "file": "assets/scenes/S01_growshop/l0_behind/pedestrian_skater_trans_f03.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l0_behind/pedestrian_skater_trans_f03.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -995,7 +995,7 @@
     },
     {
       "id": "scenes_s01_growshop_l0_behind_pedestrian_skater_trans_f04",
-      "file": "assets/scenes/S01_growshop/l0_behind/pedestrian_skater_trans_f04.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l0_behind/pedestrian_skater_trans_f04.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -1061,7 +1061,7 @@
     },
     {
       "id": "scenes_s01_growshop_l0_behind_pedestrian_skater_trans_f05",
-      "file": "assets/scenes/S01_growshop/l0_behind/pedestrian_skater_trans_f05.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l0_behind/pedestrian_skater_trans_f05.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -1127,7 +1127,7 @@
     },
     {
       "id": "scenes_s01_growshop_l0_behind_pedestrian_skater_trans_f06",
-      "file": "assets/scenes/S01_growshop/l0_behind/pedestrian_skater_trans_f06.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l0_behind/pedestrian_skater_trans_f06.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -1193,7 +1193,7 @@
     },
     {
       "id": "scenes_s01_growshop_l0_behind_pedestrian_wagon3pots_trans_f01",
-      "file": "assets/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots_trans_f01.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots_trans_f01.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -1259,7 +1259,7 @@
     },
     {
       "id": "scenes_s01_growshop_l0_behind_pedestrian_wagon3pots_trans_f02",
-      "file": "assets/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots_trans_f02.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots_trans_f02.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -1325,7 +1325,7 @@
     },
     {
       "id": "scenes_s01_growshop_l0_behind_pedestrian_wagon3pots_trans_f03",
-      "file": "assets/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots_trans_f03.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots_trans_f03.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -1391,7 +1391,7 @@
     },
     {
       "id": "scenes_s01_growshop_l0_behind_pedestrian_wagon3pots_trans_f04",
-      "file": "assets/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots_trans_f04.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots_trans_f04.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -1457,7 +1457,7 @@
     },
     {
       "id": "scenes_s01_growshop_l0_behind_pedestrian_wagon3pots_trans_f05",
-      "file": "assets/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots_trans_f05.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots_trans_f05.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -1523,7 +1523,7 @@
     },
     {
       "id": "scenes_s01_growshop_l0_behind_pedestrian_wagon3pots_trans_f06",
-      "file": "assets/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots_trans_f06.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots_trans_f06.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -1589,7 +1589,7 @@
     },
     {
       "id": "scenes_s01_growshop_l0_behind_sky_street_day_full",
-      "file": "assets/scenes/S01_growshop/l0_behind/sky_street_day_full.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l0_behind/sky_street_day_full.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -1622,7 +1622,7 @@
     },
     {
       "id": "scenes_s01_growshop_l0_behind_sky_street_evening_full",
-      "file": "assets/scenes/S01_growshop/l0_behind/sky_street_evening_full.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l0_behind/sky_street_evening_full.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -1655,7 +1655,7 @@
     },
     {
       "id": "scenes_s01_growshop_l0_behind_sky_street_night_full",
-      "file": "assets/scenes/S01_growshop/l0_behind/sky_street_night_full.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l0_behind/sky_street_night_full.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -1688,7 +1688,7 @@
     },
     {
       "id": "scenes_s01_growshop_l0_behind_sky_street_rain_full",
-      "file": "assets/scenes/S01_growshop/l0_behind/sky_street_rain_full.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l0_behind/sky_street_rain_full.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -1721,7 +1721,7 @@
     },
     {
       "id": "scenes_s01_growshop_l0_behind_vehicle_car_mint_trans_f01",
-      "file": "assets/scenes/S01_growshop/l0_behind/vehicle_car_mint_trans_f01.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l0_behind/vehicle_car_mint_trans_f01.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -1783,7 +1783,7 @@
     },
     {
       "id": "scenes_s01_growshop_l0_behind_vehicle_car_mint_trans_f02",
-      "file": "assets/scenes/S01_growshop/l0_behind/vehicle_car_mint_trans_f02.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l0_behind/vehicle_car_mint_trans_f02.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -1845,7 +1845,7 @@
     },
     {
       "id": "scenes_s01_growshop_l0_behind_vehicle_car_mint_trans_f03",
-      "file": "assets/scenes/S01_growshop/l0_behind/vehicle_car_mint_trans_f03.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l0_behind/vehicle_car_mint_trans_f03.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -1907,7 +1907,7 @@
     },
     {
       "id": "scenes_s01_growshop_l0_behind_vehicle_car_mint_trans_f04",
-      "file": "assets/scenes/S01_growshop/l0_behind/vehicle_car_mint_trans_f04.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l0_behind/vehicle_car_mint_trans_f04.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -1969,7 +1969,7 @@
     },
     {
       "id": "scenes_s01_growshop_l0_behind_vehicle_cargobike_trans_f01",
-      "file": "assets/scenes/S01_growshop/l0_behind/vehicle_cargobike_trans_f01.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l0_behind/vehicle_cargobike_trans_f01.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -2031,7 +2031,7 @@
     },
     {
       "id": "scenes_s01_growshop_l0_behind_vehicle_cargobike_trans_f02",
-      "file": "assets/scenes/S01_growshop/l0_behind/vehicle_cargobike_trans_f02.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l0_behind/vehicle_cargobike_trans_f02.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -2093,7 +2093,7 @@
     },
     {
       "id": "scenes_s01_growshop_l0_behind_vehicle_cargobike_trans_f03",
-      "file": "assets/scenes/S01_growshop/l0_behind/vehicle_cargobike_trans_f03.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l0_behind/vehicle_cargobike_trans_f03.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -2155,7 +2155,7 @@
     },
     {
       "id": "scenes_s01_growshop_l0_behind_vehicle_cargobike_trans_f04",
-      "file": "assets/scenes/S01_growshop/l0_behind/vehicle_cargobike_trans_f04.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l0_behind/vehicle_cargobike_trans_f04.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -2217,7 +2217,7 @@
     },
     {
       "id": "scenes_s01_growshop_l0_behind_vehicle_scooter_trans_f01",
-      "file": "assets/scenes/S01_growshop/l0_behind/vehicle_scooter_trans_f01.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l0_behind/vehicle_scooter_trans_f01.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -2279,7 +2279,7 @@
     },
     {
       "id": "scenes_s01_growshop_l0_behind_vehicle_scooter_trans_f02",
-      "file": "assets/scenes/S01_growshop/l0_behind/vehicle_scooter_trans_f02.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l0_behind/vehicle_scooter_trans_f02.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -2341,7 +2341,7 @@
     },
     {
       "id": "scenes_s01_growshop_l0_behind_vehicle_scooter_trans_f03",
-      "file": "assets/scenes/S01_growshop/l0_behind/vehicle_scooter_trans_f03.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l0_behind/vehicle_scooter_trans_f03.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -2403,7 +2403,7 @@
     },
     {
       "id": "scenes_s01_growshop_l0_behind_vehicle_scooter_trans_f04",
-      "file": "assets/scenes/S01_growshop/l0_behind/vehicle_scooter_trans_f04.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l0_behind/vehicle_scooter_trans_f04.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -2465,7 +2465,7 @@
     },
     {
       "id": "scenes_s01_growshop_l0_behind_vehicle_van_white_trans_f01",
-      "file": "assets/scenes/S01_growshop/l0_behind/vehicle_van_white_trans_f01.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l0_behind/vehicle_van_white_trans_f01.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -2527,7 +2527,7 @@
     },
     {
       "id": "scenes_s01_growshop_l0_behind_vehicle_van_white_trans_f02",
-      "file": "assets/scenes/S01_growshop/l0_behind/vehicle_van_white_trans_f02.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l0_behind/vehicle_van_white_trans_f02.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -2589,7 +2589,7 @@
     },
     {
       "id": "scenes_s01_growshop_l0_behind_vehicle_van_white_trans_f03",
-      "file": "assets/scenes/S01_growshop/l0_behind/vehicle_van_white_trans_f03.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l0_behind/vehicle_van_white_trans_f03.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -2651,7 +2651,7 @@
     },
     {
       "id": "scenes_s01_growshop_l0_behind_vehicle_van_white_trans_f04",
-      "file": "assets/scenes/S01_growshop/l0_behind/vehicle_van_white_trans_f04.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l0_behind/vehicle_van_white_trans_f04.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -2713,7 +2713,7 @@
     },
     {
       "id": "scenes_s01_growshop_l1_base_cleanplate_full",
-      "file": "assets/scenes/S01_growshop/l1_base/cleanplate_full.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l1_base/cleanplate_full.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -2746,7 +2746,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_animated_props_trans_g01_f01",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/animated_props_trans_g01_f01.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/animated_props_trans_g01_f01.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -2844,7 +2844,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_animated_props_trans_g01_f02",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/animated_props_trans_g01_f02.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/animated_props_trans_g01_f02.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -2942,7 +2942,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_animated_props_trans_g01_f03",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/animated_props_trans_g01_f03.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/animated_props_trans_g01_f03.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -3040,7 +3040,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_animated_props_trans_g01_f04",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/animated_props_trans_g01_f04.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/animated_props_trans_g01_f04.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -3138,7 +3138,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_animated_props_trans_g02_f01",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/animated_props_trans_g02_f01.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/animated_props_trans_g02_f01.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -3236,7 +3236,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_animated_props_trans_g02_f02",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/animated_props_trans_g02_f02.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/animated_props_trans_g02_f02.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -3334,7 +3334,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_animated_props_trans_g02_f03",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/animated_props_trans_g02_f03.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/animated_props_trans_g02_f03.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -3432,7 +3432,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_animated_props_trans_g02_f04",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/animated_props_trans_g02_f04.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/animated_props_trans_g02_f04.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -3530,7 +3530,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_animated_props_trans_g03_f01",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/animated_props_trans_g03_f01.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/animated_props_trans_g03_f01.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -3628,7 +3628,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_animated_props_trans_g03_f02",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/animated_props_trans_g03_f02.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/animated_props_trans_g03_f02.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -3726,7 +3726,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_animated_props_trans_g03_f03",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/animated_props_trans_g03_f03.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/animated_props_trans_g03_f03.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -3824,7 +3824,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_animated_props_trans_g03_f04",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/animated_props_trans_g03_f04.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/animated_props_trans_g03_f04.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -3922,7 +3922,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_animated_props_trans_g04_f01",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/animated_props_trans_g04_f01.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/animated_props_trans_g04_f01.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -4020,7 +4020,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_animated_props_trans_g04_f02",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/animated_props_trans_g04_f02.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/animated_props_trans_g04_f02.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -4118,7 +4118,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_animated_props_trans_g04_f03",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/animated_props_trans_g04_f03.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/animated_props_trans_g04_f03.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -4216,7 +4216,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_animated_props_trans_g04_f04",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/animated_props_trans_g04_f04.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/animated_props_trans_g04_f04.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -4314,7 +4314,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_cat_groom_settle_trans_f01",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/cat_groom_settle_trans_f01.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/cat_groom_settle_trans_f01.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -4392,7 +4392,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_cat_groom_settle_trans_f02",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/cat_groom_settle_trans_f02.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/cat_groom_settle_trans_f02.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -4470,7 +4470,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_cat_groom_settle_trans_f03",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/cat_groom_settle_trans_f03.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/cat_groom_settle_trans_f03.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -4548,7 +4548,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_cat_groom_settle_trans_f04",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/cat_groom_settle_trans_f04.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/cat_groom_settle_trans_f04.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -4626,7 +4626,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_cat_groom_settle_trans_f05",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/cat_groom_settle_trans_f05.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/cat_groom_settle_trans_f05.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -4704,7 +4704,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_cat_groom_settle_trans_f06",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/cat_groom_settle_trans_f06.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/cat_groom_settle_trans_f06.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -4782,7 +4782,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_cat_groom_settle_trans_f07",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/cat_groom_settle_trans_f07.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/cat_groom_settle_trans_f07.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -4860,7 +4860,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_cat_groom_settle_trans_f08",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/cat_groom_settle_trans_f08.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/cat_groom_settle_trans_f08.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -4938,7 +4938,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_cat_groom_settle_trans_f09",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/cat_groom_settle_trans_f09.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/cat_groom_settle_trans_f09.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -5016,7 +5016,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_cat_groom_settle_trans_f10",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/cat_groom_settle_trans_f10.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/cat_groom_settle_trans_f10.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -5094,7 +5094,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_cat_groom_settle_trans_f11",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/cat_groom_settle_trans_f11.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/cat_groom_settle_trans_f11.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -5172,7 +5172,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_cat_groom_settle_trans_f12",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/cat_groom_settle_trans_f12.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/cat_groom_settle_trans_f12.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -5250,7 +5250,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_cat_sleep_trans_f01",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/cat_sleep_trans_f01.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/cat_sleep_trans_f01.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -5336,7 +5336,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_cat_sleep_trans_f02",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/cat_sleep_trans_f02.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/cat_sleep_trans_f02.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -5422,7 +5422,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_cat_sleep_trans_f03",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/cat_sleep_trans_f03.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/cat_sleep_trans_f03.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -5508,7 +5508,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_cat_sleep_trans_f04",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/cat_sleep_trans_f04.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/cat_sleep_trans_f04.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -5594,7 +5594,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_cat_sleep_trans_f05",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/cat_sleep_trans_f05.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/cat_sleep_trans_f05.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -5680,7 +5680,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_cat_sleep_trans_f06",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/cat_sleep_trans_f06.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/cat_sleep_trans_f06.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -5766,7 +5766,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_cat_sleep_trans_f07",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/cat_sleep_trans_f07.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/cat_sleep_trans_f07.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -5852,7 +5852,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_cat_sleep_trans_f08",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/cat_sleep_trans_f08.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/cat_sleep_trans_f08.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -5938,7 +5938,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_cat_sleep_trans_f09",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/cat_sleep_trans_f09.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/cat_sleep_trans_f09.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -6024,7 +6024,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_cat_sleep_trans_f10",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/cat_sleep_trans_f10.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/cat_sleep_trans_f10.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -6110,7 +6110,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_cat_sleep_trans_f11",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/cat_sleep_trans_f11.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/cat_sleep_trans_f11.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -6196,7 +6196,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_cat_sleep_trans_f12",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/cat_sleep_trans_f12.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/cat_sleep_trans_f12.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -6282,7 +6282,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_cat_sleep_trans_f13",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/cat_sleep_trans_f13.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/cat_sleep_trans_f13.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -6368,7 +6368,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_cat_sleep_trans_f14",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/cat_sleep_trans_f14.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/cat_sleep_trans_f14.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -6454,7 +6454,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_cat_sleep_trans_f15",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/cat_sleep_trans_f15.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/cat_sleep_trans_f15.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -6540,7 +6540,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_cat_sleep_trans_f16",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/cat_sleep_trans_f16.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/cat_sleep_trans_f16.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -6626,7 +6626,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_cat_wake_greet_trans_f01",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/cat_wake_greet_trans_f01.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/cat_wake_greet_trans_f01.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -6712,7 +6712,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_cat_wake_greet_trans_f02",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/cat_wake_greet_trans_f02.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/cat_wake_greet_trans_f02.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -6798,7 +6798,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_cat_wake_greet_trans_f03",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/cat_wake_greet_trans_f03.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/cat_wake_greet_trans_f03.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -6884,7 +6884,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_cat_wake_greet_trans_f04",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/cat_wake_greet_trans_f04.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/cat_wake_greet_trans_f04.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -6970,7 +6970,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_cat_wake_greet_trans_f05",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/cat_wake_greet_trans_f05.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/cat_wake_greet_trans_f05.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -7056,7 +7056,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_cat_wake_greet_trans_f06",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/cat_wake_greet_trans_f06.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/cat_wake_greet_trans_f06.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -7142,7 +7142,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_cat_wake_greet_trans_f07",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/cat_wake_greet_trans_f07.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/cat_wake_greet_trans_f07.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -7228,7 +7228,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_cat_wake_greet_trans_f08",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/cat_wake_greet_trans_f08.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/cat_wake_greet_trans_f08.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -7314,7 +7314,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_cat_wake_greet_trans_f09",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/cat_wake_greet_trans_f09.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/cat_wake_greet_trans_f09.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -7400,7 +7400,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_cat_wake_greet_trans_f10",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/cat_wake_greet_trans_f10.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/cat_wake_greet_trans_f10.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -7486,7 +7486,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_cat_wake_greet_trans_f11",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/cat_wake_greet_trans_f11.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/cat_wake_greet_trans_f11.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -7572,7 +7572,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_cat_wake_greet_trans_f12",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/cat_wake_greet_trans_f12.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/cat_wake_greet_trans_f12.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -7658,7 +7658,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_cat_wake_greet_trans_f13",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/cat_wake_greet_trans_f13.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/cat_wake_greet_trans_f13.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -7744,7 +7744,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_cat_wake_greet_trans_f14",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/cat_wake_greet_trans_f14.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/cat_wake_greet_trans_f14.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -7830,7 +7830,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_cat_wake_greet_trans_f15",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/cat_wake_greet_trans_f15.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/cat_wake_greet_trans_f15.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -7916,7 +7916,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_cat_wake_greet_trans_f16",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/cat_wake_greet_trans_f16.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/cat_wake_greet_trans_f16.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -8002,7 +8002,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_counter_props_s_01_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/counter_props_s_01_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/counter_props_s_01_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -8035,7 +8035,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_counter_props_s_02_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/counter_props_s_02_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/counter_props_s_02_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -8068,7 +8068,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_counter_props_s_03_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/counter_props_s_03_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/counter_props_s_03_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -8101,7 +8101,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_counter_props_s_04_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/counter_props_s_04_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/counter_props_s_04_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -8134,7 +8134,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_counter_props_s_05_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/counter_props_s_05_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/counter_props_s_05_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -8167,7 +8167,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_counter_props_s_06_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/counter_props_s_06_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/counter_props_s_06_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -8200,7 +8200,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_counter_props_s_07_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/counter_props_s_07_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/counter_props_s_07_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -8233,7 +8233,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_counter_props_s_08_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/counter_props_s_08_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/counter_props_s_08_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -8266,7 +8266,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_counter_props_s_09_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/counter_props_s_09_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/counter_props_s_09_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -8299,7 +8299,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_counter_props_s_10_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/counter_props_s_10_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/counter_props_s_10_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -8332,7 +8332,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_counter_props_s_11_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/counter_props_s_11_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/counter_props_s_11_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -8365,7 +8365,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_counter_props_s_12_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/counter_props_s_12_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/counter_props_s_12_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -8398,7 +8398,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_counter_small_props_01_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/counter_small_props_01_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/counter_small_props_01_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -8431,7 +8431,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_counter_small_props_02_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/counter_small_props_02_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/counter_small_props_02_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -8464,7 +8464,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_counter_small_props_03_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/counter_small_props_03_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/counter_small_props_03_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -8497,7 +8497,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_counter_small_props_04_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/counter_small_props_04_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/counter_small_props_04_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -8530,7 +8530,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_counter_small_props_05_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/counter_small_props_05_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/counter_small_props_05_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -8563,7 +8563,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_counter_small_props_06_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/counter_small_props_06_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/counter_small_props_06_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -8596,7 +8596,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_counter_small_props_07_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/counter_small_props_07_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/counter_small_props_07_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -8629,7 +8629,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_counter_small_props_08_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/counter_small_props_08_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/counter_small_props_08_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -8662,7 +8662,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_counter_small_props_09_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/counter_small_props_09_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/counter_small_props_09_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -8695,7 +8695,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_counter_small_props_10_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/counter_small_props_10_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/counter_small_props_10_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -8728,7 +8728,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_counter_small_props_11_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/counter_small_props_11_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/counter_small_props_11_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -8761,7 +8761,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_counter_small_props_12_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/counter_small_props_12_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/counter_small_props_12_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -8794,7 +8794,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_counter_small_props_13_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/counter_small_props_13_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/counter_small_props_13_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -8827,7 +8827,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_counter_small_props_14_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/counter_small_props_14_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/counter_small_props_14_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -8860,7 +8860,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_counter_small_props_15_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/counter_small_props_15_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/counter_small_props_15_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -8893,7 +8893,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_counter_small_props_16_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/counter_small_props_16_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/counter_small_props_16_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -8926,7 +8926,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_counter_small_props_17_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/counter_small_props_17_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/counter_small_props_17_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -8959,7 +8959,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_counter_small_props_18_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/counter_small_props_18_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/counter_small_props_18_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -8992,7 +8992,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_counter_small_props_19_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/counter_small_props_19_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/counter_small_props_19_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -9025,7 +9025,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_counter_small_props_20_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/counter_small_props_20_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/counter_small_props_20_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -9058,7 +9058,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_customer_hoodie_browse_trans_f01",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/customer_hoodie_browse_trans_f01.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/customer_hoodie_browse_trans_f01.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -9120,7 +9120,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_customer_hoodie_browse_trans_f02",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/customer_hoodie_browse_trans_f02.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/customer_hoodie_browse_trans_f02.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -9182,7 +9182,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_customer_hoodie_browse_trans_f03",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/customer_hoodie_browse_trans_f03.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/customer_hoodie_browse_trans_f03.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -9244,7 +9244,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_customer_hoodie_browse_trans_f04",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/customer_hoodie_browse_trans_f04.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/customer_hoodie_browse_trans_f04.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -9306,7 +9306,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_customer_tote_browse_trans_f01",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/customer_tote_browse_trans_f01.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/customer_tote_browse_trans_f01.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -9368,7 +9368,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_customer_tote_browse_trans_f02",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/customer_tote_browse_trans_f02.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/customer_tote_browse_trans_f02.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -9430,7 +9430,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_customer_tote_browse_trans_f03",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/customer_tote_browse_trans_f03.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/customer_tote_browse_trans_f03.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -9492,7 +9492,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_customer_tote_browse_trans_f04",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/customer_tote_browse_trans_f04.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/customer_tote_browse_trans_f04.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -9554,7 +9554,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_customers_a_01_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/customers_a_01_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/customers_a_01_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -9587,7 +9587,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_customers_a_02_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/customers_a_02_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/customers_a_02_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -9620,7 +9620,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_customers_a_03_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/customers_a_03_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/customers_a_03_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -9653,7 +9653,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_customers_b_01_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/customers_b_01_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/customers_b_01_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -9686,7 +9686,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_customers_b_02_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/customers_b_02_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/customers_b_02_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -9719,7 +9719,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_customers_b_03_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/customers_b_03_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/customers_b_03_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -9752,7 +9752,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_floor_props_01_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/floor_props_01_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/floor_props_01_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -9785,7 +9785,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_floor_props_02_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/floor_props_02_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/floor_props_02_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -9818,7 +9818,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_floor_props_03_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/floor_props_03_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/floor_props_03_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -9851,7 +9851,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_floor_props_04_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/floor_props_04_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/floor_props_04_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -9884,7 +9884,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_floor_props_05_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/floor_props_05_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/floor_props_05_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -9917,7 +9917,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_floor_props_06_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/floor_props_06_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/floor_props_06_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -9950,7 +9950,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_mug_steam_trans_g01_f01",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/mug_steam_trans_g01_f01.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/mug_steam_trans_g01_f01.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -10053,7 +10053,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_mug_steam_trans_g01_f02",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/mug_steam_trans_g01_f02.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/mug_steam_trans_g01_f02.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -10156,7 +10156,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_mug_steam_trans_g01_f03",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/mug_steam_trans_g01_f03.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/mug_steam_trans_g01_f03.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -10259,7 +10259,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_mug_steam_trans_g01_f04",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/mug_steam_trans_g01_f04.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/mug_steam_trans_g01_f04.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -10362,7 +10362,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_mug_steam_trans_g01_f05",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/mug_steam_trans_g01_f05.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/mug_steam_trans_g01_f05.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -10465,7 +10465,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_mug_steam_trans_g02_f01",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/mug_steam_trans_g02_f01.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/mug_steam_trans_g02_f01.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -10568,7 +10568,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_mug_steam_trans_g02_f02",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/mug_steam_trans_g02_f02.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/mug_steam_trans_g02_f02.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -10671,7 +10671,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_mug_steam_trans_g02_f03",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/mug_steam_trans_g02_f03.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/mug_steam_trans_g02_f03.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -10774,7 +10774,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_mug_steam_trans_g02_f04",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/mug_steam_trans_g02_f04.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/mug_steam_trans_g02_f04.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -10877,7 +10877,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_mug_steam_trans_g02_f05",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/mug_steam_trans_g02_f05.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/mug_steam_trans_g02_f05.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -10980,7 +10980,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_mug_steam_trans_g03_f01",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/mug_steam_trans_g03_f01.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/mug_steam_trans_g03_f01.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -11083,7 +11083,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_mug_steam_trans_g03_f02",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/mug_steam_trans_g03_f02.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/mug_steam_trans_g03_f02.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -11186,7 +11186,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_mug_steam_trans_g03_f03",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/mug_steam_trans_g03_f03.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/mug_steam_trans_g03_f03.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -11289,7 +11289,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_mug_steam_trans_g03_f04",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/mug_steam_trans_g03_f04.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/mug_steam_trans_g03_f04.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -11392,7 +11392,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_mug_steam_trans_g03_f05",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/mug_steam_trans_g03_f05.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/mug_steam_trans_g03_f05.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -11495,7 +11495,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_mug_steam_trans_g04_f01",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/mug_steam_trans_g04_f01.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/mug_steam_trans_g04_f01.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -11598,7 +11598,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_mug_steam_trans_g04_f02",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/mug_steam_trans_g04_f02.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/mug_steam_trans_g04_f02.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -11701,7 +11701,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_mug_steam_trans_g04_f03",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/mug_steam_trans_g04_f03.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/mug_steam_trans_g04_f03.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -11804,7 +11804,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_mug_steam_trans_g04_f04",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/mug_steam_trans_g04_f04.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/mug_steam_trans_g04_f04.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -11907,7 +11907,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_mug_steam_trans_g04_f05",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/mug_steam_trans_g04_f05.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/mug_steam_trans_g04_f05.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -12010,7 +12010,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shelf_set_a_01_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shelf_set_a_01_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shelf_set_a_01_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -12043,7 +12043,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shelf_set_a_02_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shelf_set_a_02_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shelf_set_a_02_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -12076,7 +12076,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shelf_set_a_03_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shelf_set_a_03_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shelf_set_a_03_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -12109,7 +12109,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shelf_set_a_04_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shelf_set_a_04_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shelf_set_a_04_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -12142,7 +12142,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shelf_set_a_05_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shelf_set_a_05_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shelf_set_a_05_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -12175,7 +12175,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shelf_set_a_06_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shelf_set_a_06_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shelf_set_a_06_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -12208,7 +12208,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shelf_set_a_07_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shelf_set_a_07_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shelf_set_a_07_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -12241,7 +12241,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shelf_set_a_08_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shelf_set_a_08_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shelf_set_a_08_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -12274,7 +12274,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shelf_set_a_09_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shelf_set_a_09_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shelf_set_a_09_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -12307,7 +12307,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shelf_set_b_01_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shelf_set_b_01_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shelf_set_b_01_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -12340,7 +12340,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shelf_set_b_02_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shelf_set_b_02_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shelf_set_b_02_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -12373,7 +12373,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shelf_set_b_03_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shelf_set_b_03_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shelf_set_b_03_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -12406,7 +12406,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shelf_set_b_04_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shelf_set_b_04_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shelf_set_b_04_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -12439,7 +12439,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shelf_set_b_05_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shelf_set_b_05_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shelf_set_b_05_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -12472,7 +12472,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shelf_set_b_06_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shelf_set_b_06_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shelf_set_b_06_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -12505,7 +12505,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shelf_set_b_07_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shelf_set_b_07_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shelf_set_b_07_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -12538,7 +12538,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shelf_set_b_08_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shelf_set_b_08_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shelf_set_b_08_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -12571,7 +12571,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shelf_set_b_09_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shelf_set_b_09_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shelf_set_b_09_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -12604,7 +12604,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shelf_set_b_10_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shelf_set_b_10_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shelf_set_b_10_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -12637,7 +12637,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shelf_set_b_11_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shelf_set_b_11_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shelf_set_b_11_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -12670,7 +12670,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shelf_set_b_12_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shelf_set_b_12_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shelf_set_b_12_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -12703,7 +12703,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shelf_set_b_13_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shelf_set_b_13_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shelf_set_b_13_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -12736,7 +12736,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shelf_set_b_14_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shelf_set_b_14_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shelf_set_b_14_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -12769,7 +12769,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shelf_set_b_15_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shelf_set_b_15_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shelf_set_b_15_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -12802,7 +12802,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shelf_set_b_16_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shelf_set_b_16_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shelf_set_b_16_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -12835,7 +12835,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_clipboard_trans_f01",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_clipboard_trans_f01.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_clipboard_trans_f01.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -12897,7 +12897,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_clipboard_trans_f02",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_clipboard_trans_f02.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_clipboard_trans_f02.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -12959,7 +12959,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_clipboard_trans_f03",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_clipboard_trans_f03.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_clipboard_trans_f03.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -13021,7 +13021,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_clipboard_trans_f04",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_clipboard_trans_f04.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_clipboard_trans_f04.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -13083,7 +13083,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_idle_trans_f01",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_idle_trans_f01.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_idle_trans_f01.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -13145,7 +13145,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_idle_trans_f02",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_idle_trans_f02.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_idle_trans_f02.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -13207,7 +13207,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_idle_trans_f03",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_idle_trans_f03.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_idle_trans_f03.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -13269,7 +13269,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_idle_trans_f04",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_idle_trans_f04.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_idle_trans_f04.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -13331,7 +13331,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_states_a_01_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_states_a_01_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_states_a_01_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -13364,7 +13364,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_states_a_02_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_states_a_02_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_states_a_02_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -13397,7 +13397,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_states_a_03_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_states_a_03_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_states_a_03_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -13430,7 +13430,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_states_b_01_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_states_b_01_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_states_b_01_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -13463,7 +13463,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_states_b_02_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_states_b_02_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_states_b_02_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -13496,7 +13496,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_states_b_03_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_states_b_03_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_states_b_03_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -13529,7 +13529,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_talk_trans_f01",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_talk_trans_f01.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_talk_trans_f01.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -13591,7 +13591,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_talk_trans_f02",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_talk_trans_f02.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_talk_trans_f02.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -13653,7 +13653,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_talk_trans_f03",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_talk_trans_f03.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_talk_trans_f03.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -13715,7 +13715,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_talk_trans_f04",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_talk_trans_f04.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_talk_trans_f04.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -13777,7 +13777,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_upper_explain_trans_f01",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_explain_trans_f01.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_explain_trans_f01.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -13847,7 +13847,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_upper_explain_trans_f02",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_explain_trans_f02.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_explain_trans_f02.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -13917,7 +13917,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_upper_explain_trans_f03",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_explain_trans_f03.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_explain_trans_f03.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -13987,7 +13987,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_upper_explain_trans_f04",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_explain_trans_f04.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_explain_trans_f04.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -14057,7 +14057,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_upper_explain_trans_f05",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_explain_trans_f05.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_explain_trans_f05.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -14127,7 +14127,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_upper_explain_trans_f06",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_explain_trans_f06.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_explain_trans_f06.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -14197,7 +14197,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_upper_explain_trans_f07",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_explain_trans_f07.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_explain_trans_f07.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -14267,7 +14267,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_upper_explain_trans_f08",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_explain_trans_f08.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_explain_trans_f08.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -14337,7 +14337,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_upper_idle_trans_f01",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_idle_trans_f01.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_idle_trans_f01.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -14407,7 +14407,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_upper_idle_trans_f02",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_idle_trans_f02.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_idle_trans_f02.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -14477,7 +14477,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_upper_idle_trans_f03",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_idle_trans_f03.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_idle_trans_f03.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -14547,7 +14547,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_upper_idle_trans_f04",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_idle_trans_f04.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_idle_trans_f04.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -14617,7 +14617,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_upper_idle_trans_f05",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_idle_trans_f05.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_idle_trans_f05.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -14687,7 +14687,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_upper_idle_trans_f06",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_idle_trans_f06.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_idle_trans_f06.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -14757,7 +14757,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_upper_idle_trans_f07",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_idle_trans_f07.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_idle_trans_f07.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -14827,7 +14827,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_upper_idle_trans_f08",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_idle_trans_f08.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_idle_trans_f08.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -14897,7 +14897,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_upper_react_trans_f01",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_react_trans_f01.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_react_trans_f01.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -14967,7 +14967,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_upper_react_trans_f02",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_react_trans_f02.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_react_trans_f02.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -15037,7 +15037,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_upper_react_trans_f03",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_react_trans_f03.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_react_trans_f03.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -15107,7 +15107,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_upper_react_trans_f04",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_react_trans_f04.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_react_trans_f04.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -15177,7 +15177,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_upper_react_trans_f05",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_react_trans_f05.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_react_trans_f05.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -15247,7 +15247,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_upper_react_trans_f06",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_react_trans_f06.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_react_trans_f06.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -15317,7 +15317,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_upper_react_trans_f07",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_react_trans_f07.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_react_trans_f07.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -15387,7 +15387,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_upper_react_trans_f08",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_react_trans_f08.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_react_trans_f08.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -15457,7 +15457,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_upper_talk_trans_f01",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_talk_trans_f01.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_talk_trans_f01.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -15527,7 +15527,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_upper_talk_trans_f02",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_talk_trans_f02.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_talk_trans_f02.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -15597,7 +15597,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_upper_talk_trans_f03",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_talk_trans_f03.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_talk_trans_f03.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -15667,7 +15667,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_upper_talk_trans_f04",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_talk_trans_f04.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_talk_trans_f04.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -15737,7 +15737,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_upper_talk_trans_f05",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_talk_trans_f05.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_talk_trans_f05.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -15807,7 +15807,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_upper_talk_trans_f06",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_talk_trans_f06.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_talk_trans_f06.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -15877,7 +15877,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_upper_talk_trans_f07",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_talk_trans_f07.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_talk_trans_f07.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -15947,7 +15947,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_upper_talk_trans_f08",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_talk_trans_f08.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_talk_trans_f08.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -16017,7 +16017,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_wave_trans_f01",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_wave_trans_f01.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_wave_trans_f01.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -16079,7 +16079,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_wave_trans_f02",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_wave_trans_f02.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_wave_trans_f02.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -16141,7 +16141,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_wave_trans_f03",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_wave_trans_f03.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_wave_trans_f03.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -16203,7 +16203,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_shopkeeper_wave_trans_f04",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/shopkeeper_wave_trans_f04.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/shopkeeper_wave_trans_f04.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -16265,7 +16265,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_tent_demo_01_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/tent_demo_01_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/tent_demo_01_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -16298,7 +16298,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_tent_demo_02_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/tent_demo_02_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/tent_demo_02_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -16331,7 +16331,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_wall_posters_chalk_01_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/wall_posters_chalk_01_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/wall_posters_chalk_01_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -16364,7 +16364,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_wall_posters_chalk_02_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/wall_posters_chalk_02_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/wall_posters_chalk_02_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -16397,7 +16397,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_wall_posters_chalk_03_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/wall_posters_chalk_03_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/wall_posters_chalk_03_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -16430,7 +16430,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_wall_posters_chalk_04_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/wall_posters_chalk_04_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/wall_posters_chalk_04_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -16463,7 +16463,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_wall_posters_chalk_05_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/wall_posters_chalk_05_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/wall_posters_chalk_05_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -16496,7 +16496,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_wall_posters_chalk_06_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/wall_posters_chalk_06_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/wall_posters_chalk_06_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -16529,7 +16529,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_wall_posters_chalk_07_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/wall_posters_chalk_07_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/wall_posters_chalk_07_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -16562,7 +16562,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_wall_posters_chalk_08_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/wall_posters_chalk_08_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/wall_posters_chalk_08_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -16595,7 +16595,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_wall_posters_chalk_09_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/wall_posters_chalk_09_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/wall_posters_chalk_09_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -16628,7 +16628,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_wall_posters_chalk_10_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/wall_posters_chalk_10_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/wall_posters_chalk_10_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -16661,7 +16661,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_wall_posters_chalk_11_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/wall_posters_chalk_11_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/wall_posters_chalk_11_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -16694,7 +16694,7 @@
     },
     {
       "id": "scenes_s01_growshop_l2_dynamic_wall_posters_chalk_12_trans",
-      "file": "assets/scenes/S01_growshop/l2_dynamic/wall_posters_chalk_12_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l2_dynamic/wall_posters_chalk_12_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -16727,7 +16727,7 @@
     },
     {
       "id": "scenes_s01_growshop_l3_occlusion_door_security_trans_g01_f01",
-      "file": "assets/scenes/S01_growshop/l3_occlusion/door_security_trans_g01_f01.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l3_occlusion/door_security_trans_g01_f01.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -16813,7 +16813,7 @@
     },
     {
       "id": "scenes_s01_growshop_l3_occlusion_door_security_trans_g01_f02",
-      "file": "assets/scenes/S01_growshop/l3_occlusion/door_security_trans_g01_f02.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l3_occlusion/door_security_trans_g01_f02.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -16899,7 +16899,7 @@
     },
     {
       "id": "scenes_s01_growshop_l3_occlusion_door_security_trans_g01_f03",
-      "file": "assets/scenes/S01_growshop/l3_occlusion/door_security_trans_g01_f03.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l3_occlusion/door_security_trans_g01_f03.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -16985,7 +16985,7 @@
     },
     {
       "id": "scenes_s01_growshop_l3_occlusion_door_security_trans_g01_f04",
-      "file": "assets/scenes/S01_growshop/l3_occlusion/door_security_trans_g01_f04.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l3_occlusion/door_security_trans_g01_f04.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -17071,7 +17071,7 @@
     },
     {
       "id": "scenes_s01_growshop_l3_occlusion_door_security_trans_g02_f01",
-      "file": "assets/scenes/S01_growshop/l3_occlusion/door_security_trans_g02_f01.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l3_occlusion/door_security_trans_g02_f01.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -17157,7 +17157,7 @@
     },
     {
       "id": "scenes_s01_growshop_l3_occlusion_door_security_trans_g02_f02",
-      "file": "assets/scenes/S01_growshop/l3_occlusion/door_security_trans_g02_f02.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l3_occlusion/door_security_trans_g02_f02.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -17243,7 +17243,7 @@
     },
     {
       "id": "scenes_s01_growshop_l3_occlusion_door_security_trans_g02_f03",
-      "file": "assets/scenes/S01_growshop/l3_occlusion/door_security_trans_g02_f03.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l3_occlusion/door_security_trans_g02_f03.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -17329,7 +17329,7 @@
     },
     {
       "id": "scenes_s01_growshop_l3_occlusion_door_security_trans_g02_f04",
-      "file": "assets/scenes/S01_growshop/l3_occlusion/door_security_trans_g02_f04.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l3_occlusion/door_security_trans_g02_f04.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -17415,7 +17415,7 @@
     },
     {
       "id": "scenes_s01_growshop_l3_occlusion_door_security_trans_g03_f01",
-      "file": "assets/scenes/S01_growshop/l3_occlusion/door_security_trans_g03_f01.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l3_occlusion/door_security_trans_g03_f01.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -17501,7 +17501,7 @@
     },
     {
       "id": "scenes_s01_growshop_l3_occlusion_door_security_trans_g03_f02",
-      "file": "assets/scenes/S01_growshop/l3_occlusion/door_security_trans_g03_f02.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l3_occlusion/door_security_trans_g03_f02.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -17587,7 +17587,7 @@
     },
     {
       "id": "scenes_s01_growshop_l3_occlusion_door_security_trans_g03_f03",
-      "file": "assets/scenes/S01_growshop/l3_occlusion/door_security_trans_g03_f03.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l3_occlusion/door_security_trans_g03_f03.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -17673,7 +17673,7 @@
     },
     {
       "id": "scenes_s01_growshop_l3_occlusion_door_security_trans_g03_f04",
-      "file": "assets/scenes/S01_growshop/l3_occlusion/door_security_trans_g03_f04.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l3_occlusion/door_security_trans_g03_f04.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -17759,7 +17759,7 @@
     },
     {
       "id": "scenes_s01_growshop_l3_occlusion_door_states_01_trans",
-      "file": "assets/scenes/S01_growshop/l3_occlusion/door_states_01_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l3_occlusion/door_states_01_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -17792,7 +17792,7 @@
     },
     {
       "id": "scenes_s01_growshop_l3_occlusion_door_states_02_trans",
-      "file": "assets/scenes/S01_growshop/l3_occlusion/door_states_02_trans.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l3_occlusion/door_states_02_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -17825,7 +17825,7 @@
     },
     {
       "id": "scenes_s01_growshop_l4_fx_light_lights_ceiling_disco_a_full",
-      "file": "assets/scenes/S01_growshop/l4_fx_light/lights_ceiling_disco_a_full.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l4_fx_light/lights_ceiling_disco_a_full.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -17858,7 +17858,7 @@
     },
     {
       "id": "scenes_s01_growshop_l4_fx_light_lights_ceiling_disco_b_full",
-      "file": "assets/scenes/S01_growshop/l4_fx_light/lights_ceiling_disco_b_full.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l4_fx_light/lights_ceiling_disco_b_full.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -17891,7 +17891,7 @@
     },
     {
       "id": "scenes_s01_growshop_l4_fx_light_lights_ceiling_on_full",
-      "file": "assets/scenes/S01_growshop/l4_fx_light/lights_ceiling_on_full.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l4_fx_light/lights_ceiling_on_full.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -17924,7 +17924,7 @@
     },
     {
       "id": "scenes_s01_growshop_l4_fx_light_tent_magenta_flare_a_full",
-      "file": "assets/scenes/S01_growshop/l4_fx_light/tent_magenta_flare_a_full.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l4_fx_light/tent_magenta_flare_a_full.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -17957,7 +17957,7 @@
     },
     {
       "id": "scenes_s01_growshop_l4_fx_light_tent_magenta_flare_b_full",
-      "file": "assets/scenes/S01_growshop/l4_fx_light/tent_magenta_flare_b_full.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l4_fx_light/tent_magenta_flare_b_full.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -17990,7 +17990,7 @@
     },
     {
       "id": "scenes_s01_growshop_l4_fx_light_tent_magenta_glow_full",
-      "file": "assets/scenes/S01_growshop/l4_fx_light/tent_magenta_glow_full.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l4_fx_light/tent_magenta_glow_full.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -18023,7 +18023,7 @@
     },
     {
       "id": "scenes_s01_growshop_l4_fx_light_window_rain_streaks_b_full",
-      "file": "assets/scenes/S01_growshop/l4_fx_light/window_rain_streaks_b_full.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l4_fx_light/window_rain_streaks_b_full.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -18056,7 +18056,7 @@
     },
     {
       "id": "scenes_s01_growshop_l4_fx_light_window_rain_streaks_c_full",
-      "file": "assets/scenes/S01_growshop/l4_fx_light/window_rain_streaks_c_full.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l4_fx_light/window_rain_streaks_c_full.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -18089,7 +18089,7 @@
     },
     {
       "id": "scenes_s01_growshop_l4_fx_light_window_rain_streaks_full",
-      "file": "assets/scenes/S01_growshop/l4_fx_light/window_rain_streaks_full.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l4_fx_light/window_rain_streaks_full.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -18122,7 +18122,7 @@
     },
     {
       "id": "scenes_s01_growshop_l4_fx_light_window_snow_a_full",
-      "file": "assets/scenes/S01_growshop/l4_fx_light/window_snow_a_full.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l4_fx_light/window_snow_a_full.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -18155,7 +18155,7 @@
     },
     {
       "id": "scenes_s01_growshop_l4_fx_light_window_snow_b_full",
-      "file": "assets/scenes/S01_growshop/l4_fx_light/window_snow_b_full.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l4_fx_light/window_snow_b_full.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -18188,7 +18188,7 @@
     },
     {
       "id": "scenes_s01_growshop_l4_fx_light_window_sunbeams_b_full",
-      "file": "assets/scenes/S01_growshop/l4_fx_light/window_sunbeams_b_full.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l4_fx_light/window_sunbeams_b_full.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -18221,7 +18221,7 @@
     },
     {
       "id": "scenes_s01_growshop_l4_fx_light_window_sunbeams_c_full",
-      "file": "assets/scenes/S01_growshop/l4_fx_light/window_sunbeams_c_full.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l4_fx_light/window_sunbeams_c_full.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -18254,7 +18254,7 @@
     },
     {
       "id": "scenes_s01_growshop_l4_fx_light_window_sunbeams_full",
-      "file": "assets/scenes/S01_growshop/l4_fx_light/window_sunbeams_full.webp",
+      "file": "game_assets/runtime/scenes/S01_growshop/l4_fx_light/window_sunbeams_full.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -18287,7 +18287,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l0_behind_commercial_counter_closeup_full",
-      "file": "assets/scenes/S02_seedshop/l0_behind/commercial_counter_closeup_full.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l0_behind/commercial_counter_closeup_full.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -18320,7 +18320,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l0_behind_commercial_showroom_airlock_full",
-      "file": "assets/scenes/S02_seedshop/l0_behind/commercial_showroom_airlock_full.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l0_behind/commercial_showroom_airlock_full.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -18353,7 +18353,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l1_base_cleanplate_full",
-      "file": "assets/scenes/S02_seedshop/l1_base/cleanplate_full.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l1_base/cleanplate_full.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -18386,7 +18386,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_airlock_door_states_01_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/airlock_door_states_01_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/airlock_door_states_01_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -18419,7 +18419,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_airlock_door_states_02_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/airlock_door_states_02_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/airlock_door_states_02_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -18452,7 +18452,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_airlock_door_states_03_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/airlock_door_states_03_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/airlock_door_states_03_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -18485,7 +18485,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_airlock_door_states_04_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/airlock_door_states_04_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/airlock_door_states_04_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -18518,7 +18518,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_cellar_cat_sequence_trans_g01_f01",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence_trans_g01_f01.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence_trans_g01_f01.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -18592,7 +18592,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_cellar_cat_sequence_trans_g01_f02",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence_trans_g01_f02.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence_trans_g01_f02.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -18666,7 +18666,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_cellar_cat_sequence_trans_g01_f03",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence_trans_g01_f03.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence_trans_g01_f03.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -18740,7 +18740,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_cellar_cat_sequence_trans_g01_f04",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence_trans_g01_f04.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence_trans_g01_f04.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -18814,7 +18814,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_cellar_cat_sequence_trans_g02_f01",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence_trans_g02_f01.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence_trans_g02_f01.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -18888,7 +18888,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_cellar_cat_sequence_trans_g02_f02",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence_trans_g02_f02.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence_trans_g02_f02.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -18962,7 +18962,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_cellar_cat_sequence_trans_g02_f03",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence_trans_g02_f03.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence_trans_g02_f03.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -19036,7 +19036,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_cellar_cat_sequence_trans_g02_f04",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence_trans_g02_f04.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/cellar_cat_sequence_trans_g02_f04.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -19110,7 +19110,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_cellar_micro_loops_trans_g01_f01",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops_trans_g01_f01.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops_trans_g01_f01.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -19196,7 +19196,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_cellar_micro_loops_trans_g01_f02",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops_trans_g01_f02.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops_trans_g01_f02.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -19282,7 +19282,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_cellar_micro_loops_trans_g01_f03",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops_trans_g01_f03.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops_trans_g01_f03.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -19368,7 +19368,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_cellar_micro_loops_trans_g01_f04",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops_trans_g01_f04.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops_trans_g01_f04.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -19454,7 +19454,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_cellar_micro_loops_trans_g02_f01",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops_trans_g02_f01.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops_trans_g02_f01.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -19540,7 +19540,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_cellar_micro_loops_trans_g02_f02",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops_trans_g02_f02.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops_trans_g02_f02.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -19626,7 +19626,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_cellar_micro_loops_trans_g02_f03",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops_trans_g02_f03.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops_trans_g02_f03.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -19712,7 +19712,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_cellar_micro_loops_trans_g02_f04",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops_trans_g02_f04.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops_trans_g02_f04.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -19798,7 +19798,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_cellar_micro_loops_trans_g03_f01",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops_trans_g03_f01.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops_trans_g03_f01.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -19884,7 +19884,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_cellar_micro_loops_trans_g03_f02",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops_trans_g03_f02.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops_trans_g03_f02.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -19970,7 +19970,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_cellar_micro_loops_trans_g03_f03",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops_trans_g03_f03.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops_trans_g03_f03.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -20056,7 +20056,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_cellar_micro_loops_trans_g03_f04",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops_trans_g03_f04.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/cellar_micro_loops_trans_g03_f04.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -20142,7 +20142,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_clip_fan_loop_trans_f01",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/clip_fan_loop_trans_f01.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/clip_fan_loop_trans_f01.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -20208,7 +20208,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_clip_fan_loop_trans_f02",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/clip_fan_loop_trans_f02.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/clip_fan_loop_trans_f02.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -20274,7 +20274,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_clip_fan_loop_trans_f03",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/clip_fan_loop_trans_f03.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/clip_fan_loop_trans_f03.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -20340,7 +20340,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_clip_fan_loop_trans_f04",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/clip_fan_loop_trans_f04.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/clip_fan_loop_trans_f04.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -20406,7 +20406,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_clip_fan_loop_trans_f05",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/clip_fan_loop_trans_f05.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/clip_fan_loop_trans_f05.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -20472,7 +20472,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_clip_fan_loop_trans_f06",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/clip_fan_loop_trans_f06.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/clip_fan_loop_trans_f06.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -20538,7 +20538,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_cloning_tools_xs_01_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs_01_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs_01_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -20571,7 +20571,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_cloning_tools_xs_02_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs_02_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs_02_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -20604,7 +20604,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_cloning_tools_xs_03_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs_03_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs_03_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -20637,7 +20637,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_cloning_tools_xs_04_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs_04_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs_04_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -20670,7 +20670,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_cloning_tools_xs_05_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs_05_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs_05_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -20703,7 +20703,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_cloning_tools_xs_06_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs_06_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs_06_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -20736,7 +20736,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_cloning_tools_xs_07_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs_07_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs_07_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -20769,7 +20769,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_cloning_tools_xs_08_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs_08_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs_08_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -20802,7 +20802,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_cloning_tools_xs_09_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs_09_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs_09_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -20835,7 +20835,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_cloning_tools_xs_10_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs_10_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs_10_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -20868,7 +20868,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_cloning_tools_xs_11_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs_11_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs_11_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -20901,7 +20901,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_cloning_tools_xs_12_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs_12_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/cloning_tools_xs_12_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -20934,7 +20934,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_grow_tables_benches_01_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/grow_tables_benches_01_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/grow_tables_benches_01_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -20967,7 +20967,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_grow_tables_benches_02_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/grow_tables_benches_02_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/grow_tables_benches_02_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -21000,7 +21000,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_grow_tables_benches_03_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/grow_tables_benches_03_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/grow_tables_benches_03_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -21033,7 +21033,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_grow_tables_benches_04_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/grow_tables_benches_04_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/grow_tables_benches_04_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -21066,7 +21066,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_grow_tables_benches_2x2_01_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/grow_tables_benches_2x2_01_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/grow_tables_benches_2x2_01_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -21099,7 +21099,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_grow_tables_benches_2x2_02_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/grow_tables_benches_2x2_02_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/grow_tables_benches_2x2_02_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -21132,7 +21132,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_grow_tables_benches_2x2_03_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/grow_tables_benches_2x2_03_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/grow_tables_benches_2x2_03_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -21165,7 +21165,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_grow_tables_benches_2x2_04_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/grow_tables_benches_2x2_04_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/grow_tables_benches_2x2_04_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -21198,7 +21198,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_hygiene_station_m_01_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/hygiene_station_m_01_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/hygiene_station_m_01_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -21231,7 +21231,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_hygiene_station_m_02_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/hygiene_station_m_02_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/hygiene_station_m_02_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -21264,7 +21264,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_hygiene_station_m_03_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/hygiene_station_m_03_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/hygiene_station_m_03_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -21297,7 +21297,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_hygiene_station_m_04_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/hygiene_station_m_04_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/hygiene_station_m_04_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -21330,7 +21330,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_hygiene_station_m_05_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/hygiene_station_m_05_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/hygiene_station_m_05_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -21363,7 +21363,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_hygiene_station_m_06_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/hygiene_station_m_06_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/hygiene_station_m_06_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -21396,7 +21396,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_led_bars_climate_xl_01_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/led_bars_climate_xl_01_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/led_bars_climate_xl_01_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -21429,7 +21429,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_led_bars_climate_xl_02_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/led_bars_climate_xl_02_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/led_bars_climate_xl_02_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -21462,7 +21462,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_led_bars_climate_xl_03_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/led_bars_climate_xl_03_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/led_bars_climate_xl_03_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -21495,7 +21495,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_led_bars_climate_xl_04_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/led_bars_climate_xl_04_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/led_bars_climate_xl_04_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -21528,7 +21528,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_mother_plants_giant_woody_wind_f1_01_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f1_01_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f1_01_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -21561,7 +21561,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_mother_plants_giant_woody_wind_f1_02_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f1_02_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f1_02_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -21594,7 +21594,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_mother_plants_giant_woody_wind_f1_03_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f1_03_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f1_03_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -21627,7 +21627,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_mother_plants_giant_woody_wind_f1_04_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f1_04_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f1_04_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -21660,7 +21660,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_mother_plants_giant_woody_wind_f1_05_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f1_05_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f1_05_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -21693,7 +21693,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_mother_plants_giant_woody_wind_f1_06_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f1_06_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f1_06_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -21726,7 +21726,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_mother_plants_giant_woody_wind_f2_01_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f2_01_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f2_01_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -21759,7 +21759,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_mother_plants_giant_woody_wind_f2_02_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f2_02_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f2_02_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -21792,7 +21792,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_mother_plants_giant_woody_wind_f2_03_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f2_03_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f2_03_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -21825,7 +21825,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_mother_plants_giant_woody_wind_f2_04_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f2_04_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f2_04_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -21858,7 +21858,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_mother_plants_giant_woody_wind_f2_05_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f2_05_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f2_05_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -21891,7 +21891,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_mother_plants_giant_woody_wind_f2_06_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f2_06_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f2_06_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -21924,7 +21924,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_mother_plants_giant_woody_wind_f3_01_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f3_01_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f3_01_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -21957,7 +21957,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_mother_plants_giant_woody_wind_f3_02_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f3_02_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f3_02_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -21990,7 +21990,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_mother_plants_giant_woody_wind_f3_03_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f3_03_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f3_03_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -22023,7 +22023,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_mother_plants_giant_woody_wind_f3_04_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f3_04_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f3_04_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -22056,7 +22056,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_mother_plants_giant_woody_wind_f3_05_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f3_05_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f3_05_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -22089,7 +22089,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_mother_plants_giant_woody_wind_f3_06_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f3_06_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f3_06_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -22122,7 +22122,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_mother_plants_giant_woody_wind_f4_01_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f4_01_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f4_01_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -22155,7 +22155,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_mother_plants_giant_woody_wind_f4_02_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f4_02_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f4_02_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -22188,7 +22188,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_mother_plants_giant_woody_wind_f4_03_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f4_03_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f4_03_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -22221,7 +22221,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_mother_plants_giant_woody_wind_f4_04_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f4_04_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f4_04_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -22254,7 +22254,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_mother_plants_giant_woody_wind_f4_05_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f4_05_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f4_05_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -22287,7 +22287,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_mother_plants_giant_woody_wind_f4_06_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f4_06_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f4_06_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -22320,7 +22320,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_mother_plants_giant_woody_wind_f5_01_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f5_01_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f5_01_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -22353,7 +22353,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_mother_plants_giant_woody_wind_f5_02_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f5_02_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f5_02_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -22386,7 +22386,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_mother_plants_giant_woody_wind_f5_03_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f5_03_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f5_03_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -22419,7 +22419,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_mother_plants_giant_woody_wind_f5_04_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f5_04_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f5_04_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -22452,7 +22452,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_mother_plants_giant_woody_wind_f5_05_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f5_05_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f5_05_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -22485,7 +22485,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_mother_plants_giant_woody_wind_f5_06_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f5_06_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f5_06_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -22518,7 +22518,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_mother_plants_giant_woody_wind_f6_01_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f6_01_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f6_01_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -22551,7 +22551,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_mother_plants_giant_woody_wind_f6_02_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f6_02_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f6_02_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -22584,7 +22584,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_mother_plants_giant_woody_wind_f6_03_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f6_03_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f6_03_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -22617,7 +22617,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_mother_plants_giant_woody_wind_f6_04_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f6_04_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f6_04_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -22650,7 +22650,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_mother_plants_giant_woody_wind_f6_05_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f6_05_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f6_05_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -22683,7 +22683,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_mother_plants_giant_woody_wind_f6_06_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f6_06_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/mother_plants_giant_woody_wind_f6_06_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -22716,7 +22716,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_mother_plants_set_a_01_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/mother_plants_set_a_01_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/mother_plants_set_a_01_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -22749,7 +22749,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_mother_plants_set_a_02_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/mother_plants_set_a_02_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/mother_plants_set_a_02_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -22782,7 +22782,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_mother_plants_set_a_03_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/mother_plants_set_a_03_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/mother_plants_set_a_03_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -22815,7 +22815,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_mother_plants_set_a_04_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/mother_plants_set_a_04_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/mother_plants_set_a_04_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -22848,7 +22848,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_mother_plants_set_a_05_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/mother_plants_set_a_05_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/mother_plants_set_a_05_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -22881,7 +22881,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_mother_plants_set_a_06_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/mother_plants_set_a_06_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/mother_plants_set_a_06_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -22914,7 +22914,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_mother_plants_set_b_01_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/mother_plants_set_b_01_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/mother_plants_set_b_01_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -22947,7 +22947,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_mother_plants_set_b_02_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/mother_plants_set_b_02_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/mother_plants_set_b_02_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -22980,7 +22980,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_mother_plants_set_b_03_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/mother_plants_set_b_03_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/mother_plants_set_b_03_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -23013,7 +23013,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_mother_plants_set_b_04_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/mother_plants_set_b_04_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/mother_plants_set_b_04_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -23046,7 +23046,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_propagation_domes_m_01_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/propagation_domes_m_01_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/propagation_domes_m_01_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -23079,7 +23079,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_propagation_domes_m_02_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/propagation_domes_m_02_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/propagation_domes_m_02_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -23112,7 +23112,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_propagation_domes_m_03_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/propagation_domes_m_03_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/propagation_domes_m_03_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -23145,7 +23145,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_propagation_domes_m_04_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/propagation_domes_m_04_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/propagation_domes_m_04_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -23178,7 +23178,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_propagation_domes_m_05_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/propagation_domes_m_05_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/propagation_domes_m_05_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -23211,7 +23211,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_propagation_domes_m_06_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/propagation_domes_m_06_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/propagation_domes_m_06_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -23244,7 +23244,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_wall_charts_posters_01_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/wall_charts_posters_01_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/wall_charts_posters_01_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -23277,7 +23277,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_wall_charts_posters_02_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/wall_charts_posters_02_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/wall_charts_posters_02_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -23310,7 +23310,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_wall_charts_posters_03_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/wall_charts_posters_03_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/wall_charts_posters_03_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -23343,7 +23343,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_wall_charts_posters_04_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/wall_charts_posters_04_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/wall_charts_posters_04_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -23376,7 +23376,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_wall_charts_posters_05_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/wall_charts_posters_05_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/wall_charts_posters_05_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -23409,7 +23409,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l2_dynamic_wall_charts_posters_06_trans",
-      "file": "assets/scenes/S02_seedshop/l2_dynamic/wall_charts_posters_06_trans.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l2_dynamic/wall_charts_posters_06_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -23442,7 +23442,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l4_fx_light_airlock_showroom_spill_full",
-      "file": "assets/scenes/S02_seedshop/l4_fx_light/airlock_showroom_spill_full.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l4_fx_light/airlock_showroom_spill_full.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -23475,7 +23475,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l4_fx_light_propagation_shelf_glow_full",
-      "file": "assets/scenes/S02_seedshop/l4_fx_light/propagation_shelf_glow_full.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l4_fx_light/propagation_shelf_glow_full.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -23508,7 +23508,7 @@
     },
     {
       "id": "scenes_s02_seedshop_l4_fx_light_veg_led_daylight_on_full",
-      "file": "assets/scenes/S02_seedshop/l4_fx_light/veg_led_daylight_on_full.webp",
+      "file": "game_assets/runtime/scenes/S02_seedshop/l4_fx_light/veg_led_daylight_on_full.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
