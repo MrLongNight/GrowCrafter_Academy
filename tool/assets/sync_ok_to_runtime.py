@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mirror approved WebP/OGG assets and all resolved integration metadata into Flutter assets/."""
+"""Mirror approved WebP/OGG assets and all resolved integration metadata into Flutter bundle under game_assets/runtime/."""
 from __future__ import annotations
 
 import argparse
@@ -34,7 +34,7 @@ def _runtime_rel(source_rel: str | Path) -> Path | None:
 
 def _check_pubspec(pubspec: str | Path) -> None:
     text = Path(pubspec).read_text(encoding="utf-8")
-    required = ("assets/scenes/", "assets/sprites/", "assets/audio/", "assets/data/", "assets/content/")
+    required = ("game_assets/runtime/scenes/", "game_assets/runtime/sprites/", "game_assets/runtime/audio/", "game_assets/runtime/data/", "game_assets/runtime/content/")
     missing = [entry for entry in required if entry not in text]
     if missing:
         raise RuntimeError("pubspec.yaml missing runtime asset declarations: " + ", ".join(missing))
@@ -117,7 +117,7 @@ def _runtime_metadata(record: dict[str, Any] | None) -> dict[str, Any]:
 
 def sync(
     root="game_assets",
-    runtime="assets",
+    runtime="game_assets/runtime",
     pubspec="pubspec.yaml",
     manifest=None,
     run_check=True,
@@ -192,9 +192,10 @@ def sync(
     desired_files = {dest_rel for _, _, _, dest_rel, _ in staged}
     for previous in previous_managed:
         relative = previous.get("file", "")
-        if isinstance(relative, str) and relative.startswith(runtime.name + "/"):
-            stale = runtime.parent / relative
-            if relative[len(runtime.name) + 1:] not in desired_files and stale.is_file():
+        runtime_prefix = runtime.relative_to(Path.cwd()).as_posix().rstrip("/") + "/"
+        if isinstance(relative, str) and relative.startswith(runtime_prefix):
+            stale = Path.cwd() / relative
+            if relative[len(runtime_prefix):] not in desired_files and stale.is_file():
                 stale.unlink()
 
     data["assets"] = [
@@ -212,7 +213,7 @@ def sync(
         role = category[:-1] if category.endswith("s") else category
         manifest_item = {
             "id": item_id,
-            "file": (Path(runtime.name) / Path(dest_rel)).as_posix(),
+            "file": (runtime.relative_to(Path.cwd()) / Path(dest_rel)).as_posix(),
             "status": "stale" if runtime_metadata.get("approval") == "stale" else "approved",
             "managedBy": "game_assets_sync",
             "source": "game_assets",
@@ -245,7 +246,7 @@ def sync(
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", default="game_assets")
-    parser.add_argument("--runtime", default="assets")
+    parser.add_argument("--runtime", default="game_assets/runtime")
     parser.add_argument("--pubspec", default="pubspec.yaml")
     parser.add_argument("--manifest")
     parser.add_argument("--skip-dart-check", action="store_true")
