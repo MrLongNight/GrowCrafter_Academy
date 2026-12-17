@@ -1,6 +1,9 @@
 name: Chatterbox TTS – Kartoffelbox
 
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
     inputs:
       text:
@@ -86,6 +89,7 @@ jobs:
           import os
           import re
           import subprocess
+          import time
           from pathlib import Path
 
           import soundfile as sf
@@ -107,6 +111,7 @@ jobs:
           device = "cpu"
           torch.set_num_threads(max(1, min(4, os.cpu_count() or 1)))
           print(f"Loading Kartoffelbox ({MODEL_VARIANT}) on {device}...")
+          model_load_started = time.perf_counter()
 
           if MODEL_VARIANT == "standard":
               from chatterbox.tts import ChatterboxTTS
@@ -158,6 +163,9 @@ jobs:
                   "exaggeration/cfg_weight sind dort nicht verfügbar."
               )
 
+          model_load_seconds = time.perf_counter() - model_load_started
+          print(f"METRIC model_load_seconds={model_load_seconds:.2f}")
+
           input_path = Path("input.txt")
           output_dir = Path("output")
           output_dir.mkdir(parents=True, exist_ok=True)
@@ -178,6 +186,7 @@ jobs:
               mp3_path = output_dir / f"{stem}.mp3"
               print(f"Generating {stem} ({len(text)} characters)...")
 
+              generation_started = time.perf_counter()
               with torch.inference_mode():
                   if MODEL_VARIANT == "standard":
                       wav = model.generate(
@@ -188,7 +197,15 @@ jobs:
                   else:
                       wav = model.generate(text)
 
+              generation_seconds = time.perf_counter() - generation_started
               audio = wav.squeeze().detach().cpu().numpy()
+              audio_duration_seconds = len(audio) / model.sr
+              realtime_factor = generation_seconds / max(audio_duration_seconds, 0.001)
+              print(
+                  f"METRIC {stem} generation_seconds={generation_seconds:.2f} "
+                  f"audio_seconds={audio_duration_seconds:.2f} "
+                  f"realtime_factor={realtime_factor:.2f}"
+              )
               sf.write(str(wav_path), audio, model.sr)
               subprocess.run(
                   [
