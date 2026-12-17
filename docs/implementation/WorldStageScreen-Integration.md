@@ -21,6 +21,7 @@ Die in GPT-G3 vorbereitete `WorldStageScreen` ist nicht länger nur ein isoliert
 - GrowRoom erhält die expliziten Smart-Alert- und manuellen Kontroll-Erinnerungs-Callbacks aus `MyApp`.
 - `SmartMonitorCapabilities` wird aus dem Runtime-Katalog geladen. Nach jedem committed Foreground-Tick wertet `SmartMonitorEvaluator` den aktuellen Simulationszustand aus; `showSmartAlert` wird ausschließlich nach explizitem Smart-Alert-Opt-in aufgerufen.
 - Manuelle Zeltkontroll-Erinnerungen verwenden eine eigene Notification-ID und ersetzen daher nicht die allgemeinen App-Erinnerungen.
+- Ein gespeicherter manueller Kontrollrhythmus wird beim Laden oder Importieren eines Spielstands ohne erneute Berechtigungsabfrage wiederhergestellt.
 
 ## Bewusste Übergangsgrenzen
 
@@ -32,7 +33,7 @@ Die in GPT-G3 vorbereitete `WorldStageScreen` ist nicht länger nur ein isoliert
 
 ## Navigation und Tests
 
-Der App-Navigationstest wurde auf den WorldStage-Hauptscreen umgestellt. Er prüft den WorldStage-Einstieg nach „Neues Spiel“, den Settings-Shortcut und die Rückkehr zum Menü über die Navigator-Pop-Navigation. Ergänzend prüfen App-Tests den Foreground-State-Callback und die getrennte manuelle Erinnerungsplanung.
+Der App-Navigationstest wurde auf den WorldStage-Hauptscreen umgestellt. Er prüft den WorldStage-Einstieg nach „Neues Spiel“, den Settings-Shortcut und die Rückkehr zum Menü über die Navigator-Pop-Navigation. Ergänzend prüfen App-Tests den Foreground-State-Callback sowie getrennte Planung, Berechtigungsablehnung und Wiederherstellung der manuellen Erinnerung.
 
 ## Noch auszuführende Validierung
 
