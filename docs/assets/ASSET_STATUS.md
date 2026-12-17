@@ -24,7 +24,7 @@ Stand: 2026-12-17 · Aktiver Tracker für den Gemini-basierten MVP-Asset-Workflo
 | Charakter | MVP-Spielercharakter inkl. benötigter Basis-/Animationsdarstellung | WebP mit Alpha | `ASSETS · Process One Scene` | OFFEN | OFFEN | OFFEN |
 | P0-SFX | Interaktions-SFX für UI, Gießen, Zelt-Reißverschluss und Lüfterstufen gemäß Audio-Scope | OGG Vorbis | `ASSETS · Process One Scene` / Audio-Import gemäß Pipeline | OFFEN | OFFEN | OFFEN |
 
-**Freigabe-/Integrationsstand (2026-12-17):** S01–S04 sind vom Nutzer freigegeben und in `assets/scenes/` integriert: 805 Runtime-WebPs (S01 298, S02 124, S03 294, S04 89). S03/S04 wurden in `game_assets/scenes/` von `_QA.webp` nach `_OK.webp` umbenannt; `assets/manifest.json` und die Layer-Metadaten wurden synchronisiert. Die QA-Anchor-Hinweise bleiben in `assets_meta.json` nachvollziehbar; `anchorApplied` wurde unverändert übernommen. `licenseVerified` bleibt bewusst `false` und ist separat rechtlich zu prüfen. Übrige Zeilen sind offene Tracking-Slots.
+**Freigabe-/Integrationsstand (2026-12-17):** S01–S04 sind vom Nutzer für die Asset-Ablage in `game_assets/` freigegeben: insgesamt 805 `_OK.webp`-Dateien (S01 298, S02 124, S03 294, S04 89). Die Freigabe wurde in den jeweiligen Layer-Metadaten dokumentiert. S03/S04 wurden von `_QA.webp` nach `_OK.webp` umbenannt. Diese Freigabe bedeutet ausdrücklich keine Übernahme nach `assets/`; Runtime-Sync ist ein separater Implementierungsschritt. Die QA-Anchor-Hinweise bleiben nachvollziehbar. `licenseVerified` bleibt bis zur separaten Lizenzprüfung `false`.
 
 ## Archiv: bisheriges NebulaCafe-/PNG-Inventar
 
