@@ -11,6 +11,10 @@ void main() {
   testWidgets('MVP character selection returns the one stable character id', (
     tester,
   ) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
     Map<String, Object?>? appearance;
     await tester.pumpWidget(
       MaterialApp(
@@ -30,7 +34,7 @@ void main() {
     );
 
     expect(
-      find.byKey(const Key('character-selection-fixed-card')),
+      find.byKey(const Key('c01-character-preview')),
       findsOneWidget,
     );
     expect(find.text('More characters in version 1.1'), findsOneWidget);
