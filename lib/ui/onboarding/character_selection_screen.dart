@@ -38,6 +38,8 @@ class CharacterSelectionScreen extends StatelessWidget {
     final name = characterName ?? l10n.character_selection_name;
     final bio =
         characterDescription ?? l10n.character_selection_character_description;
+    final future =
+        futureCharacterLabel ?? l10n.character_selection_future_label;
     final continueText = continueLabel ?? l10n.character_selection_continue;
 
     return Scaffold(
