@@ -603,8 +603,8 @@ def process_config(config_path: Path, manifest_path: Path, qa_dir: Path, only_id
 
 def main() -> None:
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config",type=Path,default=Path("assets/processing.json"))
-    parser.add_argument("--manifest",type=Path,default=Path("assets/manifest.json"))
+    parser.add_argument("--config",type=Path,default=Path("game_assets/runtime/processing.json"))
+    parser.add_argument("--manifest",type=Path,default=Path("game_assets/runtime/manifest.json"))
     parser.add_argument("--qa-dir",type=Path,default=Path("build/asset-qa"))
     parser.add_argument("--only",action="append",default=None,help="Process only this asset id; may be repeated")
     args=parser.parse_args()
