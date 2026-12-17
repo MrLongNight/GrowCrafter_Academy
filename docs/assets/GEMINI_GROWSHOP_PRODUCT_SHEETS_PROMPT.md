@@ -249,5 +249,5 @@ Antworte jetzt NUR mit: „Bereit – sende Batch 1 (max. 10 Produkte).“
 
 1. Generierte JPGs nach Sichtprüfung in den Google-Drive-Ordner der Produktcharge legen (z. B. `S01_growshop/products/` oder eigenes `S04_schlafzimmer_growzelt`-Equipment-Transfer-Manifest) mit exakt den oben gelisteten Dateinamen.
 2. **GitHub Action `ASSETS · Process One Scene`** ausführen (`tool/assets/process_game_assets.py` schneidet die `grid2x2`/`grid3x2`/`loop6x1`-Zellen automatisch ohne Rasterlinien zu transparenten WebP-Einzelframes).
-3. Im QA-Kontaktbogen prüfen (`_QA` → `_OK` via `tool/assets/approve.py`) und mit `sync_ok_to_runtime.py` nach `assets/` übernehmen.
+3. Im QA-Kontaktbogen prüfen (`_QA` → `_OK` via `tool/assets/approve.py`) und mit `sync_ok_to_runtime.py` nach `game_assets/runtime/` übernehmen.
 4. Empfehlung: **Zuerst Batch 1–3 komplett durchprüfen** (Zelte, Lampen, `shared_duct_kit` + Lüftungsketten) – erst wenn deren Proportionen und Flansche nahtlos ineinander greifen, Batches 4–13 durchlaufen lassen.
