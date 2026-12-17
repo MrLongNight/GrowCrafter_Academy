@@ -15,13 +15,16 @@ CHARACTER_FOLDERS = tuple(
 )
 
 
-def validate_character_root(source_root: str | Path) -> dict[str, int]:
+def validate_character_root(source_root: str | Path, character_id: str | None = None) -> dict[str, int]:
     """Validate all ten canonical folders and return their regular-file counts."""
     source = Path(source_root).resolve()
     if not source.is_dir():
         raise ValueError(f"Character source directory does not exist: {source_root}")
+    if character_id is not None and character_id not in CHARACTER_FOLDERS:
+        raise ValueError(f"Unknown character ID: {character_id}")
     counts: dict[str, int] = {}
-    for folder in CHARACTER_FOLDERS:
+    selected_folders = (character_id,) if character_id else CHARACTER_FOLDERS
+    for folder in selected_folders:
         directory = source / folder
         if not directory.is_dir():
             raise ValueError(f"Missing required character folder: {folder}")
@@ -36,13 +39,14 @@ def validate_character_root(source_root: str | Path) -> dict[str, int]:
 
 
 def import_character_tree(source_root: str | Path, game_assets_root: str | Path,
-                          *, dry_run: bool = False) -> dict[str, Any]:
+                          *, dry_run: bool = False, character_id: str | None = None) -> dict[str, Any]:
     """Copy the ten character folders without touching scenes or other asset categories."""
     source = Path(source_root).resolve()
-    counts = validate_character_root(source)
+    counts = validate_character_root(source, character_id)
+    selected_folders = (character_id,) if character_id else CHARACTER_FOLDERS
     target_root = Path(game_assets_root).resolve() / "sprites" / "characters"
     copied = unchanged = 0
-    for folder in CHARACTER_FOLDERS:
+    for folder in selected_folders:
         src_dir = source / folder
         for src in sorted(src_dir.rglob("*")):
             if not src.is_file():
@@ -67,12 +71,13 @@ def import_character_tree(source_root: str | Path, game_assets_root: str | Path,
     }
 
 
-def locate_character_root(download_dir: str | Path) -> Path:
+def locate_character_root(download_dir: str | Path, character_id: str | None = None) -> Path:
     """Find the unique directory containing all ten expected character folders."""
     root = Path(download_dir).resolve()
+    required = (character_id,) if character_id else CHARACTER_FOLDERS
     candidates = [
         candidate for candidate in (root, *[p for p in root.rglob("*") if p.is_dir()])
-        if all((candidate / folder).is_dir() for folder in CHARACTER_FOLDERS)
+        if all((candidate / folder).is_dir() for folder in required)
     ]
     if len(candidates) != 1:
         raise ValueError(
@@ -84,7 +89,7 @@ def locate_character_root(download_dir: str | Path) -> Path:
 
 def sync_character_assets(folder_id: str, game_assets_root: str | Path,
                           workdir: str | Path, report_path: str | Path,
-                          *, dry_run: bool = False) -> dict[str, Any]:
+                          *, dry_run: bool = False, character_id: str | None = None) -> dict[str, Any]:
     """Download only the supplied Drive folder, validate it, and import the character tree."""
     if not folder_id or not folder_id.strip():
         raise ValueError("A Google Drive character folder ID is required.")
@@ -102,8 +107,8 @@ def sync_character_assets(folder_id: str, game_assets_root: str | Path,
     )
     if downloaded is None:
         raise RuntimeError("Google Drive character folder download returned no files.")
-    source_root = locate_character_root(work)
-    result = import_character_tree(source_root, game_assets_root, dry_run=dry_run)
+    source_root = locate_character_root(work, character_id)
+    result = import_character_tree(source_root, game_assets_root, dry_run=dry_run, character_id=character_id)
     result["drive_folder_id"] = folder_id
     result["downloaded_items"] = len(downloaded)
     report = Path(report_path)
@@ -118,9 +123,10 @@ def main() -> int:
     parser.add_argument("--root", default="game_assets")
     parser.add_argument("--workdir", default="build/character-drive-transfer")
     parser.add_argument("--report", default="build/character-import-report.json")
+    parser.add_argument("--character-id", choices=CHARACTER_FOLDERS, help="Import only this character folder.")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
-    result = sync_character_assets(args.folder_id, args.root, args.workdir, args.report, dry_run=args.dry_run)
+    result = sync_character_assets(args.folder_id, args.root, args.workdir, args.report, dry_run=args.dry_run, character_id=args.character_id)
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0
 
