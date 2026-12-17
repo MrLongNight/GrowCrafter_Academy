@@ -124,29 +124,29 @@ class CharacterSelectionScreen extends StatelessWidget {
         child:
           // l10n-ignore: fixed game brand in the HUD.
           const Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.eco_rounded, color: Color(0xFFB5D58B), size: 19),
-            SizedBox(width: 8),
-            Flexible(
-              fit: FlexFit.loose,
-              child:
-                // l10n-ignore: fixed game brand in the HUD.
-                const Text(
-                'GROWCRAFTER  /  ACADEMY',
-                maxLines: 1,
-                softWrap: false,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: Color(0xFFE9E6D6),
-                  fontSize: 11,
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: 1.1,
-                ),
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.eco_rounded, color: Color(0xFFB5D58B), size: 19),
+              SizedBox(width: 8),
+              Flexible(
+                fit: FlexFit.loose,
+                child:
+                    // l10n-ignore: fixed game brand in the HUD.
+                    const Text(
+                      'GROWCRAFTER  /  ACADEMY',
+                      maxLines: 1,
+                      softWrap: false,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: Color(0xFFE9E6D6),
+                        fontSize: 11,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: 1.1,
+                      ),
+                    ),
               ),
-            ),
-          ],
-        ),
+            ],
+          ),
       ),
       const Spacer(),
       if (wide)
