@@ -51,6 +51,19 @@ class CharacterImportTests(unittest.TestCase):
             self.assertTrue((assets / "sprites" / "characters" / selected / "body.png").is_file())
             self.assertFalse((assets / "sprites" / "characters" / CHARACTER_FOLDERS[1]).exists())
 
+    def test_imports_selected_character_from_direct_drive_folder_contents(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            source = base / "download"
+            source.mkdir()
+            (source / "body.png").write_bytes(b"selected-character")
+            assets = base / "game_assets"
+            selected = CHARACTER_FOLDERS[0]
+            result = import_character_tree(source, assets, character_id=selected)
+            target = assets / "sprites" / "characters" / selected / "body.png"
+            self.assertEqual(result["copied"], 1)
+            self.assertEqual(target.read_bytes(), b"selected-character")
+
     def test_rejects_unknown_character_id(self):
         with tempfile.TemporaryDirectory() as temp:
             source = self.make_source(Path(temp) / "download")
