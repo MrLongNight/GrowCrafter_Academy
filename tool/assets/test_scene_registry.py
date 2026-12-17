@@ -47,7 +47,7 @@ class SceneRegistryTests(unittest.TestCase):
         self.assertIn("asset_source:", workflow)
         self.assertIn("if: ${{ inputs.asset_source == 'scene' }}", workflow)
         self.assertIn("if: ${{ inputs.asset_source == 'characters' }}", workflow)
-        self.assertIn('CHARACTER_DRIVE_FOLDER_ID: "15J_XAFtwPqXlF9IzkGl0M1A8S8NdPXDl"', workflow)
+        self.assertIn('CHARACTER_DRIVE_FOLDER_ID: "1iUgH2i9TgAEozKHTK5uWMHa5-fWDTb7E"', workflow)
         self.assertIn("game_assets/sprites/characters/", workflow)
         scene_block = workflow.split("      scene_id:", 1)[1].split("      force_reprocess:", 1)[0]
         options = scene_block.split("        options:", 1)[1]
