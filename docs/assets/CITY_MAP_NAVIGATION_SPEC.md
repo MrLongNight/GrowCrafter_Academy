@@ -66,6 +66,29 @@ Erzeuge eine hochwertige, zusammenhängende 2D-Comic-Spielwelt-Stadtkarte für e
 
 **Stil-Konsistenz:** orientiere dich an der bestehenden GrowCrafter Academy 2D-Comic-Spielwelt: klare Silhouetten, warme gedämpfte Grüntöne, erdige Braun- und Sandtöne, dezente Akzentfarben, kräftige aber kontrollierte Konturen, gut lesbare Gebäudeformen. Nicht im Stil eines Brettspiels, nicht pixel art, nicht Anime, nicht 3D-Render.
 
+## Gemini image prompt – production master (English)
+
+Create one premium, seamless 2D comic-game city map background for GrowCrafter Academy, a mature mobile simulation game. This is ONLY the illustrated background layer for a later interactive navigation screen, NOT a finished user interface.
+
+**Canvas and camera:** exact 16:9 landscape composition, preferably 2560×1440. Wide isometric three-quarter bird's-eye view, high enough to read the complete neighborhood layout while keeping buildings recognizable. Show the entire compact European urban district inside the canvas with safe margins. Keep one consistent camera angle, perspective, scale, line weight, lighting direction and architectural language across every building.
+
+**Art direction:** hand-illustrated mature graphic-novel / 2D comic game art, confident clean ink outlines, appealing architectural detail, controlled texture, warm natural daylight, muted greens, earthy browns, sandstone, warm brick and restrained accent colors. Polished premium game background, visually rich but not cluttered, grounded contemporary European neighborhood. Stylized, not childish, not photorealistic, not 3D-rendered, not pixel art, not anime.
+
+**Required connected landmarks – all must be clearly visible and individually recognizable:**
+1. A distinctive multi-storey residential apartment block in a quiet residential quarter. Include one clearly visible small balcony and a recognizable home/apartment entrance; this is the player's home base.
+2. A lively shopping street with TWO separate storefront buildings: a specialist grow equipment shop and a separate seed / plant shop. Make their facades and entrances visually distinct through architecture and window displays only. Do not write signs or brand names.
+3. A residential street connecting the apartment block to the shopping street.
+4. A compact neighborhood park with trees, benches, winding footpaths and a small green open space.
+5. A warehouse / logistics building near the edge of the district, with loading bay, stacked delivery crates and one delivery van.
+6. A discreet, clean municipal disposal / recycling station in a shared courtyard, visually neutral and not dominant.
+7. A clearly readable street network with sidewalks, crossings, courtyards, planted strips and connecting paths. All landmarks must belong to ONE coherent city, not separate floating dioramas.
+
+**Composition and usability:** make the apartment block the primary visual anchor and the shopping street the secondary anchor. Keep the park and warehouse in separate, easy-to-distinguish areas. Do not crop or hide any required landmark. Leave calm, uncluttered open space around each landmark so Flutter can place interactive hotspots, labels, lock states and the current-player marker on top later. Roads and paths should visually suggest how the player moves between places. Avoid extreme wide-angle distortion, dense roof clutter, overlapping buildings and tiny unreadable details. Maintain good contrast at phone-screen scale.
+
+**Strict background-only rules:** no text, no letters, no numbers, no readable signs, no logos, no watermark, no legend, no map pins, no markers, no quest icons, no lock icons, no buttons, no menus, no UI panels, no borders, no scene names, no labels, no interface elements, no speech bubbles. Do not invent gibberish writing. Do not render separate building cards or icons on a board-game grid. The final output must be a single continuous full-bleed city illustration that can be used as a 16:9 game background, with all interactive UI added separately in code.
+
+**Consistency reference:** match the existing GrowCrafter Academy 2D comic world: readable silhouettes, warm muted green and earth-tone palette, controlled dark outlines, detailed but clean architecture. The city should feel like a believable neighborhood in the same game universe as the existing living-room, bedroom/grow-tent and shop scenes.
+
 ## Generierungs- und Freigabeablauf
 
 - Quelle bleibt der verbindliche Gemini-Asset-Workflow.
