@@ -19,6 +19,10 @@ List<String> checkProject(Directory root, {List<String>? forbiddenWords}) {
   final violations = <String>[];
   final words = forbiddenWords ?? _loadForbiddenWords(root, violations);
 
+  if (Directory(_join(root, 'assets')).existsSync() ||
+      Directory(_join(root, 'old_assets')).existsSync()) {
+    violations.add('Repository must keep all asset content under game_assets/ only');
+  }
   _checkCoreImports(root, violations);
   _checkForbiddenIdentifiers(root, words, violations);
   _checkHardcodedUiStrings(root, violations);
@@ -100,7 +104,7 @@ void _checkForbiddenIdentifiers(
 ) {
   final sourceFiles = <File>[
     ..._filesIn(Directory(_join(root, 'lib'))),
-    ..._filesIn(Directory(_join(root, 'assets'))),
+    ..._filesIn(Directory(_join(root, 'game_assets/runtime'))),
   ];
 
   for (final file in sourceFiles) {
@@ -120,7 +124,7 @@ void _checkForbiddenIdentifiers(
     final isDartSource =
         relativePath.startsWith('lib/') && relativePath.endsWith('.dart');
     final isAssetData =
-        relativePath.startsWith('assets/data/') &&
+        relativePath.startsWith('game_assets/runtime/data/') &&
         relativePath.endsWith('.json');
     final isArb =
         relativePath.startsWith('lib/l10n/') && relativePath.endsWith('.arb');
@@ -323,7 +327,7 @@ void _checkLocalizationParity(Directory root, List<String> violations) {
 }
 
 void _checkAssetNames(Directory root, List<String> violations) {
-  final assetDirectory = Directory(_join(root, 'assets'));
+  final assetDirectory = Directory(_join(root, 'game_assets/runtime'));
   for (final file in _filesIn(assetDirectory)) {
     final relativePath = _relative(root, file);
     if (_isSourceAssetPath(relativePath)) {
@@ -360,7 +364,7 @@ void _checkAssetNames(Directory root, List<String> violations) {
 }
 
 bool _isSourceAssetPath(String path) {
-  return path == 'assets/source' || path.startsWith('assets/source/');
+  return path == 'game_assets/runtime/source' || path.startsWith('game_assets/runtime/source/');
 }
 
 void _checkDeclaredAssets(Directory root, List<String> violations) {
@@ -434,14 +438,14 @@ void _checkDeclaredAssets(Directory root, List<String> violations) {
     final normalized = declaredPath.startsWith('./')
         ? declaredPath.substring(2)
         : declaredPath;
-    if (normalized == 'old_assets' || normalized.startsWith('old_assets/')) {
-      violations.add('pubspec.yaml: old_assets/ must never be bundled');
+    if (normalized == 'old_assets' || normalized.startsWith('old_assets/') || normalized == 'assets' || normalized.startsWith('assets/')) {
+      violations.add('pubspec.yaml: legacy asset roots must never be bundled');
     }
-    if (normalized == 'assets/source' ||
-        normalized.startsWith('assets/source/') ||
-        'assets/source'.startsWith('$normalized/')) {
+    if (normalized == 'game_assets/runtime/source' ||
+        normalized.startsWith('game_assets/runtime/source/') ||
+        'game_assets/runtime/source'.startsWith('$normalized/')) {
       violations.add(
-        'pubspec.yaml: assets/source/ must not be declared '
+        'pubspec.yaml: game_assets/runtime/source/ must not be declared '
         'under flutter.assets',
       );
     }
