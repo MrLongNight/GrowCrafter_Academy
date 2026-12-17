@@ -159,7 +159,7 @@ Problem: Ohne legalen Markt hat die Ernte keinen Geldwert. Lösung: Die Belohnun
 
 ## 13. Assets
 
-PNG in `assets/`, Erstellung per ChatGPT-Bildgenerierung. Plan, Stilbibel, Prompts, Qualitätssicherung und vollständige Liste in `ASSETS.md`. Fokus nicht auf Highend-Grafik, sondern auf konsistenten Comic-Stil. ✅
+PNG in `game_assets/runtime/`, Erstellung per ChatGPT-Bildgenerierung. Plan, Stilbibel, Prompts, Qualitätssicherung und vollständige Liste in `ASSETS.md`. Fokus nicht auf Highend-Grafik, sondern auf konsistenten Comic-Stil. ✅
 
 ## 14. Logging und Backup
 
