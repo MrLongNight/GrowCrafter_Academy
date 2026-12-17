@@ -19,7 +19,7 @@ CHARACTER_FOLDERS = tuple(
     + [f"C{i:02d}_character-female" for i in range(1, 6)]
 )
 CHARACTER_DRIVE_UPLOAD_ORDER = (
-    "head_hands", "body", "face_parts_3q", "face_parts_front",
+    "body", "head_hands", "face_parts_3q", "face_parts_front",
     "face_parts_side", "hands_extra", "hands_device",
 )
 IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp"}
