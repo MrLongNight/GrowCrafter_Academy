@@ -36,13 +36,13 @@ class CharacterSelectionScreen extends StatelessWidget {
     final description =
         screenDescription ?? l10n.character_selection_description;
     final name = characterName ?? l10n.character_selection_name;
-    final bio =
-        characterDescription ??
+    final bio = characterDescription ?? l10n.character_selection_character_description;
+characterDescription ??
         l10n.character_selection_character_description;
-    final future = futureCharacterLabel ??
+    final future = futureCharacterLabel ?? l10n.character_selection_future_label;
         l10n.character_selection_future_label;
-    final continueText =
-        continueLabel ?? l10n.character_selection_continue;
+    final continueText = continueLabel ?? l10n.character_selection_continue;
+continueLabel ?? l10n.character_selection_continue;
 
     return Scaffold(
       backgroundColor: const Color(0xFF14221D),
@@ -176,7 +176,7 @@ class _TopGameBar extends StatelessWidget {
             letterSpacing: 1.2,
           ),
         ),
-      if (!wide)
+      if (!wide) const Icon(Icons.more_horiz, color: Color(0xFFB7C4B5)),
         const Icon(Icons.more_horiz, color: Color(0xFFB7C4B5)),
     ],
   );
@@ -201,89 +201,89 @@ class _CharacterStage extends StatelessWidget {
         width: double.infinity,
         height: wide ? 500 : 330,
         child: Stack(
-        alignment: Alignment.center,
-        children: [
-          Positioned(
-            bottom: height * 0.08,
-            child: Container(
-              width: wide ? 330 : 230,
-              height: 34,
-              decoration: BoxDecoration(
-                color: const Color(0x99070E0B),
-                borderRadius: BorderRadius.all(Radius.elliptical(180, 22)),
-                boxShadow: const [
-                  BoxShadow(
-                    color: Color(0x66000000),
-                    blurRadius: 28,
-                    spreadRadius: 8,
-                  ),
-                ],
-              ),
-            ),
-          ),
-          Positioned(
-            top: 10,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-              decoration: BoxDecoration(
-                color: const Color(0xCC293F32),
-                border: Border.all(color: const Color(0xFF8DA56D)),
-                borderRadius: BorderRadius.circular(6),
-              ),
-              // l10n-ignore: fixed game-world marker.
-              child: const Text(
-                'SPIELBARER CHARAKTER',
-                style: TextStyle(
-                  color: Color(0xFFE3E9D1),
-                  fontSize: 10,
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: 1.4,
-                ),
-              ),
-            ),
-          ),
-          Positioned(
-            bottom: height * 0.08,
-            child: Container(
-              width: wide ? 350 : 260,
-              height: wide ? 350 : 260,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: RadialGradient(
-                  colors: [
-                    const Color(0xFFB4C77B).withValues(alpha: 0.22),
-                    const Color(0xFFB4C77B).withValues(alpha: 0.0),
+          alignment: Alignment.center,
+          children: [
+            Positioned(
+              bottom: height * 0.08,
+              child: Container(
+                width: wide ? 330 : 230,
+                height: 34,
+                decoration: BoxDecoration(
+                  color: const Color(0x99070E0B),
+                  borderRadius: BorderRadius.all(Radius.elliptical(180, 22)),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Color(0x66000000),
+                      blurRadius: 28,
+                      spreadRadius: 8,
+                    ),
                   ],
                 ),
               ),
             ),
-          ),
-          Positioned(
-            bottom: height * 0.10,
-            child: SizedBox(
-              height: spriteHeight,
-              width: spriteHeight * 0.68,
-              key: const Key('c01-character-preview'),
-              child: const C01CharacterSprite(),
-            ),
-          ),
-          Positioned(
-            bottom: 4,
-            child: Text(
-              name.toUpperCase(),
-              style: const TextStyle(
-                color: Color(0xFFF2E8C9),
-                fontSize: 13,
-                fontWeight: FontWeight.w900,
-                letterSpacing: 2,
-                shadows: [
-                  Shadow(color: Colors.black87, blurRadius: 8, offset: Offset(0, 2)),
-                ],
+            Positioned(
+              top: 10,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+                decoration: BoxDecoration(
+                  color: const Color(0xCC293F32),
+                  border: Border.all(color: const Color(0xFF8DA56D)),
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                // l10n-ignore: fixed game-world marker.
+                child: const Text(
+                  'SPIELBARER CHARAKTER',
+                  style: TextStyle(
+                    color: Color(0xFFE3E9D1),
+                    fontSize: 10,
+                    fontWeight: FontWeight.w900,
+                    letterSpacing: 1.4,
+                  ),
+                ),
               ),
             ),
-          ),
-        ],
-      ),
+            Positioned(
+              bottom: height * 0.08,
+              child: Container(
+                width: wide ? 350 : 260,
+                height: wide ? 350 : 260,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: RadialGradient(
+                    colors: [
+                      const Color(0xFFB4C77B).withValues(alpha: 0.22),
+                      const Color(0xFFB4C77B).withValues(alpha: 0.0),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            Positioned(
+              bottom: height * 0.10,
+              child: SizedBox(
+                height: spriteHeight,
+                width: spriteHeight * 0.68,
+                key: const Key('c01-character-preview'),
+                child: const C01CharacterSprite(),
+              ),
+            ),
+            Positioned(
+              bottom: 4,
+              child: Text(
+                name.toUpperCase(),
+                style: const TextStyle(
+                  color: Color(0xFFF2E8C9),
+                  fontSize: 13,
+                  fontWeight: FontWeight.w900,
+                  letterSpacing: 2,
+                  shadows: [
+                    Shadow(color: Colors.black87, blurRadius: 8, offset: Offset(0, 2)),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
       );
     },
   );
@@ -384,7 +384,11 @@ class _CharacterDetails extends StatelessWidget {
               const SizedBox(height: 12),
               Row(
                 children: [
-                  const Icon(Icons.lock_outline, color: Color(0xFF9BAA96), size: 16),
+                  const Icon(
+                    Icons.lock_outline,
+                    color: Color(0xFF9BAA96),
+                    size: 16,
+                  ),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
@@ -548,9 +552,7 @@ class _CharacterSelectBackdrop extends StatelessWidget {
                   const Color(0xFF0B120F).withValues(alpha: 0.75),
                 ],
               ),
-              border: const Border(
-                top: BorderSide(color: Color(0x335E7858)),
-              ),
+              border: const Border(top: BorderSide(color: Color(0x335E7858))),
             ),
           ),
         ),
