@@ -10,8 +10,8 @@ from typing import Any
 
 CHARACTER_FOLDER_ID = "15J_XAFtwPqXlF9IzkGl0M1A8S8NdPXDl"
 CHARACTER_FOLDERS = tuple(
-    [f"C{i:02d}_character_male" for i in range(1, 6)]
-    + [f"C{i:02d}_character_female" for i in range(1, 6)]
+    [f"C{i:02d}_character-male" for i in range(1, 6)]
+    + [f"C{i:02d}_character-female" for i in range(1, 6)]
 )
 
 
