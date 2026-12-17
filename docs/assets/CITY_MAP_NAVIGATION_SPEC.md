@@ -2,7 +2,7 @@
 
 **Task:** MAP-01  
 **Stand:** 2026-12-18  
-**Status:** Audit abgeschlossen; Umsetzung in Arbeit. Map-Artwork und Runtime-Integration bleiben offen.
+**Status:** Audit abgeschlossen; Stadt-Artwork laut Nutzer generiert. Binärdateien sind in dieser Unterhaltung noch nicht als importierbare Dateien verfügbar; Import-/Verarbeitungsvertrag wird vorbereitet.
 
 ## Produktziel
 
@@ -124,3 +124,75 @@ Create one premium, seamless 2D comic-game city map background for GrowCrafter A
 - `docs/assets/SCENE_REGISTRY.md` definiert zehn kanonische IDs. `lib/game/scene_manager.dart` enthält aktuell nur die sechs aktiven MVP-IDs (`S01`–`S04`, `S09`, `S10`); `S05`–`S08` müssen als kanonische Navigationsziele typisiert werden, ohne neue IDs zu erfinden. Ihre tatsächliche Spielbarkeit/Freischaltung darf erst nach Prüfung der jeweiligen Szene-Implementierungen freigegeben werden.
 - Im aktuellen Runtime-Manifest ist kein freigegebenes Stadtkarte-Artwork nachgewiesen. Die Karten-Hotspot-Koordinaten werden deshalb erst nach Generierung, Import und visueller Freigabe des Masterbilds festgelegt.
 - `WorldStageScreen`-Hauptscreen-Integration bleibt unverändert. MAP-01 darf ausschließlich einen zusätzlichen Karten-Screen und die Rückkehr zur vorherigen Szene/Route ergänzen.
+
+
+## Stadtkarten-Assetpaket – Import- und Verarbeitungsvertrag (2026-12-18)
+
+### Paketstruktur und stabile Asset-IDs
+
+Das Stadtpaket ist ein globales World-/UI-Asset und **keine Szene**. Es darf deshalb nicht über den bestehenden Workflow `ASSETS · Process One Scene` mit einer künstlichen Scene-ID importiert werden: Dieser Workflow validiert gegen `SCENE_REGISTRY`, verarbeitet Szenenquellen unter `game_assets/scenes/<SceneId>/` und ist auf freigestellte Szenen-Sprites ausgelegt. Eine Stadtkarte ist dagegen eine opake Hintergrundfläche mit mehreren LOD- und FX-Ebenen.
+
+Vorgesehene Runtime-Zielstruktur (Asset-IDs sind technische Asset-Schlüssel, keine Scene-IDs):
+
+```text
+game_assets/world/city_map/
+  source/
+    city_master_original.<ext>
+    city_nw_original.<ext>
+    city_ne_original.<ext>
+    city_sw_original.<ext>
+    city_se_original.<ext>
+    l3_occlusion_original.<ext>
+    fx_night_original.<ext>
+    fx_rain_original.<ext>
+  runtime/
+    city_master.webp
+    city_nw.webp
+    city_ne.webp
+    city_sw.webp
+    city_se.webp
+    l3_occlusion.png
+    fx_night.webp
+    fx_rain.webp
+  city_map_manifest.json
+  README.md
+```
+
+Die `source/`-Originale bleiben unverändert als nachvollziehbare Importquelle erhalten. Runtime-Dateien werden deterministisch aus ihnen erzeugt. Die vier Detailbilder und alle später eintreffenden Overlays sind optionale Paketmitglieder; ein unvollständiges Paket darf als `pending` importiert, aber nicht als vollständig oder `approved` markiert werden.
+
+### Vorgesehene Import Action
+
+Neue, eigenständige manuelle GitHub Action: **`ASSETS · Import City Map`** (separate Workflow-Datei; nicht die One-Scene-Action zweckentfremden).
+
+- Quelle: ein dedizierter Google-Drive-Ordner für genau dieses Stadtpaket, Transfer über die vorhandene authentifizierte Drive-/rclone-Transfer-Infrastruktur. Workflow-Eingabe: Paketordner-ID; optional `dry_run`.
+- Die Action lädt die Dateien zunächst in einen temporären Build-Ordner, ordnet sie über ein explizites Mapping aus Dateiname/Asset-Key zu und bricht bei Mehrdeutigkeiten, fehlenden Pflichtdateien, doppelten Zuordnungen oder unbekannten Dateien nicht stillschweigend weiter.
+- Die Action erzeugt einen Importbericht mit Originalname, Asset-Key, Quellformat, Breite/Höhe, Dateigröße, SHA-256, Zielpfad und Verarbeitungsentscheidung.
+- Vor Veröffentlichung werden Bildsignaturen, tatsächliche Abmessungen, Seitenverhältnis, Alpha-Kanal, Farbraum und Dateiintegrität geprüft. Dateinamen oder die vom Nutzer beschriebene Reihenfolge gelten nicht als technische Bildprüfung.
+- Nach erfolgreicher Validierung veröffentlicht die Action Quellen, Runtime-Varianten und Manifest auf `main` in einem eigenen kleinen Commit. Sie verändert weder Szenen-Manifeste noch Scene Registry oder Save-Daten.
+
+### Bildverarbeitung / LOD-Regeln
+
+| Asset-Key | Validierung | Runtime-Verarbeitung |
+|---|---|---|
+| `city_master` | exakt 16:9; erwartete Referenzgröße 2560×1440, sofern die tatsächliche Datei dies bestätigt | Vollflächiges WebP, keine Skalierung oder Beschnitt ohne dokumentierte Entscheidung |
+| `city_nw/ne/sw/se` | Quadranten-Reihenfolge und tatsächliche Maße prüfen; Perspektive/Alignment gegen Master visuell prüfen | WebP; keine automatische Annahme eines 2×2-Crops, keine unbemerkte Dehnung; Viewport-/UV-Mapping separat im Manifest |
+| `l3_occlusion` | Pixelmaße müssen exakt dem Master entsprechen; Alpha-/Graustufenkanal und Wertebereich prüfen | Verlustfreie PNG- oder lossless-WebP-Maske; niemals JPEG oder verlustbehaftete Kompression; keine Skalierung, Filterung oder Farbkorrektur |
+| `fx_night`, `fx_rain` | Abmessungen und Alpha-Kanal gegen Master prüfen; transparente Bereiche müssen erhalten bleiben | Alpha-erhaltendes PNG/lossless WebP; FX als getrennte, abschaltbare Ebene |
+| weitere FX-/Overlay-Dateien | eigener Asset-Key und deklarierter Blend-Modus, Pivot/Viewport und Abmessungsvertrag erforderlich | keine automatische Aufnahme in Runtime, bis der Vertrag und die QA bestätigt sind |
+
+Für alle Ebenen gilt: gleiche Canvas-Abmessungen wie Master, sofern sie als vollflächiges Overlay definiert sind. Abweichende Abmessungen benötigen explizite normalisierte Bounds im Manifest. Die Tiefenmaske muss pixelgenau deckungsgleich bleiben; sie darf weder auf Mastergröße hochskaliert noch aus dem Masterbild abgeleitet werden. Der Rendervertrag legt die Layer-Reihenfolge fest: Master → LOD-Quadrant (bei Zoom) → dynamische Weltobjekte → FX entsprechend Blend-/Depth-Vertrag → UI-Hotspots. `l3_occlusion` steuert die Verdeckung von dynamischen Objekten und wird nicht als sichtbares Bild über die Karte gelegt.
+
+### Manifest- und Freigabestatus
+
+`city_map_manifest.json` enthält mindestens:
+- `schema_version`, `package_id`, `source_order`, `assets[]`
+- je Asset: `asset_id`, `source_filename`, `source_sha256`, `source_width`, `source_height`, `runtime_path`, `runtime_format`, `runtime_sha256`, `alpha_mode`, `role`, `status`
+- für Quadranten: `lod_level`, `quadrant`, `master_bounds_normalized`
+- für Masken/FX: `blend_mode`, `layer_order`, `alignment_reference`
+- Paketstatus getrennt nach `imported`, `technically_validated`, `visual_review` und `runtime_approved`.
+
+Der Import-Workflow darf ausschließlich `imported` und `technically_validated` setzen. `visual_review` und `runtime_approved` bleiben bis zur Sichtprüfung durch Nutzer/Antigravity offen. Import bedeutet ausdrücklich keine Gameplay-Freigabe.
+
+### Noch benötigte Eingabe
+
+Die im Chat genannten Dateinamen beschreiben zwei unterschiedliche Fünfer-Sets (z. B. `REF34B6007.jpg` / `FBNTi4DtA3c6uSbm.jpg` als Mastervarianten). Die Binärdateien selbst sind hier noch nicht abrufbar. Vor einem echten Import müssen die finale Mastervariante und die zugehörigen vier Quadranten eindeutig zusammen in einem Drive-Ordner liegen. Die noch angekündigten Occlusion-/Nacht-/Regen-Dateien können später demselben Paketordner hinzugefügt und mit einem erneuten Importlauf ergänzt werden.
