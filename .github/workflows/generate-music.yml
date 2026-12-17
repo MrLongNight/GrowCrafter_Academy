@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       prompt:
-        description: "Music generation prompt"
+        description: "Describe genre, instruments, mood, tempo and arrangement"
         required: true
-        default: "chiptune"
+        default: "Instrumental deep house, warm analog bass, restrained four-on-the-floor groove, evolving atmospheric pads, subtle dub delays, sophisticated late-night club mix, no vocals"
         type: string
       lyrics:
         description: "Lyrics, or [inst] for instrumental music"
@@ -14,9 +14,9 @@ on:
         default: "[inst]"
         type: string
       duration:
-        description: "Duration in seconds (10–600)"
+        description: "Full track duration in seconds (10–600; recommended 180–300)"
         required: true
-        default: 30.0
+        default: 240.0
         type: number
       seed:
         description: "Seed for reproducible generation"
@@ -58,19 +58,41 @@ jobs:
           lyrics: ${{ inputs.lyrics }}
           duration: ${{ inputs.duration }}
           seed: ${{ inputs.seed }}
-          output_path: generated/ace-step-${{ github.run_id }}-${{ github.run_attempt }}.mp3
+          output_path: game_assets/audio/music/ace_step_radio_${{ github.run_id }}_${{ github.run_attempt }}__loop_NEW.mp3
 
-      - name: Verify generated MP3
+      - name: Process source through the canonical audio QA pipeline
         shell: bash
         run: |
           set -euo pipefail
-          test -s "generated/ace-step-${{ github.run_id }}-${{ github.run_attempt }}.mp3"
-          file "generated/ace-step-${{ github.run_id }}-${{ github.run_attempt }}.mp3"
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+          source="game_assets/audio/music/ace_step_radio_${{ github.run_id }}_${{ github.run_attempt }}__loop_NEW.mp3"
+          test -s "$source"
+          file "$source"
+          python tool/assets/process_audio.py --only "ace_step_radio_${{ github.run_id }}_${{ github.run_attempt }}"
+          qa="game_assets/audio/music/ace_step_radio_${{ github.run_id }}_${{ github.run_attempt }}_loop_QA.ogg"
+          test -s "$qa"
+          stream="$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate,channels -of csv=p=0 "$qa")"
+          test "$stream" = "vorbis,44100,2"
+          duration_out="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$qa")"
+          python3 - "$duration_out" "${{ inputs.duration }}" <<'PY'
+          import math, sys
+          actual, requested = map(float, sys.argv[1:])
+          if not math.isfinite(actual) or abs(actual - requested) > 2.0:
+              raise SystemExit(f"Unexpected duration: {actual:.2f}s (requested {requested:.2f}s)")
+          PY
+          sha256sum "$source" "$qa"
 
-      - name: Upload generated MP3 as artifact
+      - name: Upload source and QA OGG as review artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ace-step-audio
-          path: generated/*.mp3
+          name: ace-step-audio-${{ github.run_id }}
+          path: |
+            game_assets/audio/music/ace_step_radio_${{ github.run_id }}_${{ github.run_attempt }}__loop_NEW.mp3
+            game_assets/audio/music/ace_step_radio_${{ github.run_id }}_${{ github.run_attempt }}_loop_QA.ogg
+            game_assets/audio/music/assets_meta.json
+            game_assets/audio/music/QA_REPORT.md
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 30
