@@ -241,6 +241,9 @@ class _WalkerCharacterState extends State<WalkerCharacter>
           final characterHeight = 94 * depthScale;
           final left = position.dx * width - characterWidth / 2;
           final top = position.dy * height - characterHeight;
+          final walkPhase = _controller.isAnimating
+              ? _controller.value * math.pi * 8
+              : 0.0;
           return Stack(
             fit: StackFit.expand,
             children: [
@@ -266,8 +269,9 @@ class _WalkerCharacterState extends State<WalkerCharacter>
                       scaleX: _facingLeft ? -1 : 1,
                       child:
                           widget.characterSprite ??
-                          const C01CharacterSprite(
-                            key: Key('c01-walker-character'),
+                          C01CharacterSprite(
+                            key: const Key('c01-walker-character'),
+                            walkPhase: walkPhase,
                           ),
                     ),
                   ),
