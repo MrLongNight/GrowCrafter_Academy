@@ -13,9 +13,9 @@
 | Katalogmodell | `lib/core/economy/shop_catalog.dart` | `ShopCatalog.fromJson` erwartet `schemaVersion: 1` und `items[]`. |
 | Artikelmodell | `lib/core/economy/shop_catalog.dart` | Pflichtfelder: `id`, `categoryId`, `nameKey`, positive ganzzahlige `basePrice`, `starterSetup`, `specs`. Unbekannte Felder bleiben in `additionalFields` erhalten. |
 | Kauf-/Inventarlogik | `lib/core/economy/shop_service.dart` | Kauf prüft genau eine `categoryId` gegen `CourseUnlockState.unlockedCategoryIds`; Inventar und Equipment referenzieren stabile Artikel-IDs. |
-| UI / Laden | `lib/ui/shop/shop_screen.dart` | Lädt ausschließlich `assets/data/catalog.json` und `assets/data/course_unlock_map.json`; die zwei Tabs sind Katalog und Inventar. |
+| UI / Laden | `lib/ui/shop/shop_screen.dart` | Lädt ausschließlich `game_assets/runtime/data/catalog.json` und `game_assets/runtime/data/course_unlock_map.json`; die zwei Tabs sind Katalog und Inventar. |
 | Unlock-Mapping | `lib/core/courses/course_unlock_models.dart` | `CourseUnlockMap` ordnet jeden bestehenden Kursteil genau einer Shop-Kategorie zu. |
-| Aktuelle Daten | `assets/data/catalog.json`, `assets/data/course_unlock_map.json` | 23 MVP-Artikel und sieben Kursabschnitte/Kategorien. |
+| Aktuelle Daten | `game_assets/runtime/data/catalog.json`, `game_assets/runtime/data/course_unlock_map.json` | 23 MVP-Artikel und sieben Kursabschnitte/Kategorien. |
 
 **Kompatibilitätsgrenze:** `ShopCatalog` kann die neuen Growshop-Produkte nicht direkt lesen. Die neue Datei hat ein anderes Root-Schema und keine MVP-Felder wie `categoryId`, `nameKey`, `basePrice` oder `starterSetup`. `ShopService` benötigt außerdem eine einzelne Kategorie pro kaufbarem Artikel und die vorhandene Inventory-/Equipment-Identität.
 
@@ -29,7 +29,7 @@
 | Unlock-Regeln | `lib/core/courses/course_unlock_service.dart` | Schaltet beim Abschluss eines Kursteils genau die in `CourseUnlockMap` hinterlegte Kategorie frei. |
 | Content-Lader | `lib/data/content/course_content_loader.dart` | Lädt Markdown je Sprache/Kurs/Teil und validiert Front Matter, Quellen und Review-Status. |
 | Prüfungen | `lib/core/courses/exam_question.dart`, `exam_attempt.dart`, `exam_engine.dart` | Bestehende Pools enthalten Multiple-Choice-Fragen mit `partId`, `sectionRef`, vier Antworten, Quellen und Review-Status; Engine erwartet feste Mindestgrößen/Prüfungsparameter. |
-| Tatsächliche Content-Dateien | `assets/content/de/indoor_basics/seeds_genetics.md` | Aktuell nur ein einzelner Markdown-Content-Einstieg; keine importierte Skill-Tree-Lektions- oder Quiz-Pool-Sammlung. |
+| Tatsächliche Content-Dateien | `game_assets/runtime/content/de/indoor_basics/seeds_genetics.md` | Aktuell nur ein einzelner Markdown-Content-Einstieg; keine importierte Skill-Tree-Lektions- oder Quiz-Pool-Sammlung. |
 
 **Kompatibilitätsgrenze:** Das vorhandene Kursmodell ist ein redaktionelles Content-/Progressionsmodell. Es bildet weder die neuen Track-/Stage-/Unit-Hierarchien noch Quiz-Regeln pro Tier, XP-Quellen, Spieler-Ränge und Seminar-Metadaten vollständig ab. Die neuen Einheiten besitzen derzeit nur ID, Titel und Kategorie-Unlocks; sie enthalten keine Markdown-Content-Referenz und keine ausformulierten Quizfragen.
 
@@ -37,9 +37,9 @@
 
 | Datenquelle | Struktur | Umfang / Besonderheiten |
 |---|---|---|
-| `assets/data/skill_tree.json` | `tracks → stages → units`, `special_seminars`, Quiz-Regeln, XP-Quellen, Ränge, Szenenreferenz | 9 Tracks, 27 Stufen, 157 Units, 8 Seminar-Metadatensätze; 11 kanonische Szenen-IDs. |
-| `assets/data/growshop_catalog.json` | `brands[]`, `products[]` | 28 Marken, 148 Produkte, 13 Produktkategorien; `schema_version: "1.0.0"`. |
-| `assets/data/seedshop_catalog.json` | `breeders[]`, `products[]`, `kcang_rules` | 6 Breeder-/In-House-Einträge, 34 Produkte (Saatgut und Klone); `schema_version: "1.1.0"`. |
+| `game_assets/runtime/data/skill_tree.json` | `tracks → stages → units`, `special_seminars`, Quiz-Regeln, XP-Quellen, Ränge, Szenenreferenz | 9 Tracks, 27 Stufen, 157 Units, 8 Seminar-Metadatensätze; 11 kanonische Szenen-IDs. |
+| `game_assets/runtime/data/growshop_catalog.json` | `brands[]`, `products[]` | 28 Marken, 148 Produkte, 13 Produktkategorien; `schema_version: "1.0.0"`. |
+| `game_assets/runtime/data/seedshop_catalog.json` | `breeders[]`, `products[]`, `kcang_rules` | 6 Breeder-/In-House-Einträge, 34 Produkte (Saatgut und Klone); `schema_version: "1.1.0"`. |
 
 ### Schlüsselbeziehungen
 
