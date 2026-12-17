@@ -127,7 +127,7 @@ final class EquipmentMappingEntry {
 
 /// Versioned placement matrix covering every product in `growshop_catalog.json`.
 final class GrowshopEquipmentMapping {
-  /// Parses and validates `assets/data/growshop_equipment_mapping.json`.
+  /// Parses and validates `game_assets/runtime/data/growshop_equipment_mapping.json`.
   factory GrowshopEquipmentMapping.fromJson(Map<String, Object?> json) {
     final schemaVersion = _requiredText(json, 'schema_version');
     if (schemaVersion != '1.0.0') {
@@ -195,7 +195,7 @@ final class GrowshopEquipmentMapping {
 
 /// Explicit MVP Tier-1 starter setup configuration (`D-064`).
 final class StarterSetupConfig {
-  /// Parses `assets/data/starter_setup.json`.
+  /// Parses `game_assets/runtime/data/starter_setup.json`.
   factory StarterSetupConfig.fromJson(Map<String, Object?> json) {
     final schemaVersion = _requiredText(json, 'schema_version');
     if (schemaVersion != '1.0.0') {
