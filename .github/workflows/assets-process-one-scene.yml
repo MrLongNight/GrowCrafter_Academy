@@ -651,7 +651,25 @@ jobs:
       - name: Test character importer
         id: test_character_importer
         working-directory: tool/assets
-        run: python -m unittest -v test_sync_character_assets
+        run: |
+          set -Eeuo pipefail
+          mkdir -p ../../build
+          set +e
+          python -m unittest -v test_sync_character_assets 2>&1 | tee ../../build/character-tests.log
+          test_status=${PIPESTATUS[0]}
+          set -e
+          if [[ "$test_status" -ne 0 ]]; then
+            {
+              echo "## Fehlerursache: Character-Importer-Tests"
+              echo ""
+              echo "**Exitcode:** $test_status"
+              echo ""
+              echo "**Fehlerdetails:**"
+              tail -n 50 ../../build/character-tests.log
+            } >> ../../build/character-failure-diagnosis.md
+            echo "::error title=Character-Importer-Tests fehlgeschlagen::$(grep -E '^(NameError|ImportError|ModuleNotFoundError|AssertionError|ERROR:|FAIL:)' ../../build/character-tests.log | tail -n 1 || tail -n 1 ../../build/character-tests.log)"
+            exit "$test_status"
+          fi
 
       - name: Download, slice, remove background and export character WebP assets
         id: download_import_characters
@@ -748,13 +766,27 @@ jobs:
                   f"- Ziel: `{report.get('destination', 'nicht verfügbar')}`",
               ]
           else:
-              log_path = Path("build/character-import.log")
-              if log_path.is_file():
-                  errors = [line.strip() for line in log_path.read_text(encoding="utf-8", errors="replace").splitlines()
-                            if any(token in line for token in ("ValueError:", "RuntimeError:", "FileNotFoundError:", "PermissionError:"))]
-                  if errors:
-                      lines += ["", "**Fehlerursache:** " + errors[-1][:500]]
+              diagnosis = Path("build/character-failure-diagnosis.md")
+              test_log = Path("build/character-tests.log")
+              import_log = Path("build/character-import.log")
               if e.get("TESTS") == "failure":
-                  lines += ["", "**Fehlerursache:** Der Unit-Test-Schritt ist fehlgeschlagen; Download und Import wurden deshalb nicht gestartet."]
+                  lines += ["", "**Fehlerursache:** Character-Importer-Tests fehlgeschlagen; Download und Import wurden nicht gestartet."]
+                  if diagnosis.is_file():
+                      lines += ["", "### Konkrete Fehlermeldung", "```text"]
+                      lines += diagnosis.read_text(encoding="utf-8", errors="replace").splitlines()[-55:]
+                      lines += ["```"]
+                  elif test_log.is_file():
+                      lines += ["", "### Test-Log (letzte Zeilen)", "```text"]
+                      lines += test_log.read_text(encoding="utf-8", errors="replace").splitlines()[-45:]
+                      lines += ["```"]
+              elif import_log.is_file():
+                  errors = [line.strip() for line in import_log.read_text(encoding="utf-8", errors="replace").splitlines()
+                            if any(token in line for token in ("NameError:", "ImportError:", "ModuleNotFoundError:", "ValueError:", "RuntimeError:", "FileNotFoundError:", "PermissionError:", "AssertionError:"))]
+                  if errors:
+                      lines += ["", "**Fehlerursache:** " + errors[-1][:700]]
+                  else:
+                      lines += ["", "**Fehlerursache:** Import-Schritt fehlgeschlagen. Letzte Logzeilen:", "```text"]
+                      lines += import_log.read_text(encoding="utf-8", errors="replace").splitlines()[-25:]
+                      lines += ["```"]
           Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8").write("\n".join(lines) + "\n")
           PY
