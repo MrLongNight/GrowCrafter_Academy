@@ -107,7 +107,7 @@ void main() {
 
     test('builds a report from a completed harvest process', () {
       final catalog = StrainCatalog.fromJsonString(
-        File('assets/data/strains.json').readAsStringSync(),
+        File('game_assets/runtime/data/strains.json').readAsStringSync(),
       );
       final strain = catalog.availableForMvp.first;
       final phenotype = Phenotype.generate(
