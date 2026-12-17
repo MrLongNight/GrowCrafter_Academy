@@ -5,7 +5,7 @@
 
 ## Erledigt
 
-- [x] JSON-Datenmodelle nach `assets/data/` verschoben: Skill Tree, Growshop-Katalog und Seedshop-Katalog.
+- [x] JSON-Datenmodelle nach `game_assets/runtime/data/` verschoben: Skill Tree, Growshop-Katalog und Seedshop-Katalog.
 - [x] Drei fachliche Markdown-Referenzen nach `docs/product/` verschoben.
 - [x] JSON-Syntax geprüft; Produkt-IDs sind innerhalb beider Kataloge eindeutig.
 - [x] Alle 301 Produkt-Unlock-Referenzen zeigen auf vorhandene Academy-Unlock-IDs (157 Unit-IDs plus 8 Seminar-IDs).
@@ -20,7 +20,7 @@
 - [x] Bestehende Laufzeitmodelle, Parser, Loader, Unlock- und Testpfade inventarisiert; siehe `DATENMODELL-MAPPING.md`.
 - [x] Read-only Parser/Adapter für `schema_version`, `brands`, `products`, `breeders`, `tracks`, `stages`, `units` und `special_seminars` implementiert; Unknown-Field-Round-trip und Referenzvalidierung getestet.
 - [x] Schema-Mapping dokumentiert; unbekannte Produkt- und Root-Felder bleiben im vollständigen JSON-Round-trip erhalten.
-- [ ] Bestehendes MVP-Schema `assets/data/catalog.json` und `course_unlock_map.json` nicht überschreiben. Migration erst nach vollständiger Abdeckungs- und Rückwärtskompatibilitätsprüfung.
+- [ ] Bestehendes MVP-Schema `game_assets/runtime/data/catalog.json` und `course_unlock_map.json` nicht überschreiben. Migration erst nach vollständiger Abdeckungs- und Rückwärtskompatibilitätsprüfung.
 
 ### DMI-02 – Kurs-/Seminarstruktur
 - [x] Strukturabgleich und eigenständiges Ziel-Mapping für 9 Tracks, 27 Stages und 157 Units erstellt; siehe [DMI-02-Kursstruktur-Mapping](DMI-02-KURSSTRUKTUR-MAPPING.md).
