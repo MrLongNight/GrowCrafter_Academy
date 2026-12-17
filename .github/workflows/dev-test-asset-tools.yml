@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - "tool/assets/**"
+      - "test/tool/test_c01_rig_blueprint.py"
+      - "game_assets/runtime/characters/C01_character-male/rig_blueprint.json"
       - ".github/workflows/assets-process-one-scene.yml"
       - ".github/workflows/assets-process-chroma.yml"
       - ".github/workflows/dev-test-asset-tools.yml"
@@ -32,6 +34,6 @@ jobs:
         run: python -m pip install --disable-pip-version-check -r tool/assets/requirements.txt
       - name: Run scene action unit tests
         working-directory: tool/assets
-        run: python -m unittest -v test_approve test_import_scene_documents test_pipeline_safety test_plan_game_assets test_process_game_assets test_scene_action test_scene_registry test_scene_spec test_scene_spec_regressions test_sync_drive_transfer test_sync_scene_direct test_two_pass_keyer
+        run: python -m unittest -v test_approve test_import_scene_documents test_pipeline_safety test_plan_game_assets test_process_game_assets test_scene_action test_scene_registry test_scene_spec test_scene_spec_regressions test_sync_drive_transfer test_sync_scene_direct test_two_pass_keyer test_c01_rig_blueprint
       - name: Compile asset tooling
         run: python -m compileall -q tool/assets
