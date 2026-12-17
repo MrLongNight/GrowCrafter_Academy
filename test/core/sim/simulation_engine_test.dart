@@ -34,7 +34,7 @@ void main() {
           ],
         );
     final catalog = StrainCatalog.fromJsonString(
-      File('assets/data/strains.json').readAsStringSync(),
+      File('game_assets/runtime/data/strains.json').readAsStringSync(),
     );
     final engine = SimulationEngine(
       strains: {
@@ -201,7 +201,7 @@ void main() {
     () {
       final start = DateTime.utc(2026, 12, 9, 10);
       final catalog = StrainCatalog.fromJsonString(
-        File('assets/data/strains.json').readAsStringSync(),
+        File('game_assets/runtime/data/strains.json').readAsStringSync(),
       );
       final engine = SimulationEngine(
         strains: {
