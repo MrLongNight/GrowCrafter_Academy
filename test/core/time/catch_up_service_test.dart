@@ -164,7 +164,7 @@ void main() {
     '24-hour worker catch-up advances typed plants through SimulationEngine',
     () async {
       final catalog = StrainCatalog.fromJsonString(
-        File('assets/data/strains.json').readAsStringSync(),
+        File('game_assets/runtime/data/strains.json').readAsStringSync(),
       );
       final engine = SimulationEngine(
         strains: {
