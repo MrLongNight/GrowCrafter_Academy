@@ -14,7 +14,7 @@ SR = 44100
 BPM = 100.0
 BEAT = 60.0 / BPM
 BAR = BAR_SECONDS
-OUT = Path("assets/audio/music/variants")
+OUT = Path("game_assets/runtime/audio/music/variants")
 OUT.mkdir(parents=True, exist_ok=True)
 
 # The chord paths, dub rhythms and melodic motifs intentionally differ.
