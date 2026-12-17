@@ -44,7 +44,13 @@ class SceneRegistryTests(unittest.TestCase):
         workflows_dir = Path(__file__).resolve().parents[2] / ".github" / "workflows"
         workflow = (workflows_dir / "assets-process-one-scene.yml").read_text(encoding="utf-8")
         self.assertIn("type: choice", workflow)
-        options = workflow.split("        options:", 1)[1].split("      force_reprocess:", 1)[0]
+        self.assertIn("asset_source:", workflow)
+        self.assertIn("if: ${{ inputs.asset_source == 'scene' }}", workflow)
+        self.assertIn("if: ${{ inputs.asset_source == 'characters' }}", workflow)
+        self.assertIn('CHARACTER_DRIVE_FOLDER_ID: "15J_XAFtwPqXlF9IzkGl0M1A8S8NdPXDl"', workflow)
+        self.assertIn("game_assets/sprites/characters/", workflow)
+        scene_block = workflow.split("      scene_id:", 1)[1].split("      force_reprocess:", 1)[0]
+        options = scene_block.split("        options:", 1)[1]
         self.assertEqual(
             {line.strip()[2:] for line in options.splitlines() if line.strip().startswith("- ")},
             set(SCENE_IDS),
