@@ -83,7 +83,7 @@ class _AcademyScreenState extends ConsumerState<AcademyScreen> {
 
   Future<AcademySkillTree> _loadTree() async {
     final raw = jsonDecode(
-      await rootBundle.loadString('assets/data/skill_tree.json'),
+      await rootBundle.loadString('game_assets/runtime/data/skill_tree.json'),
     ) as Map<String, Object?>;
     return AcademySkillTree.fromJson(raw);
   }
