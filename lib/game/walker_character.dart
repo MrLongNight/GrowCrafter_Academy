@@ -237,8 +237,11 @@ class _WalkerCharacterState extends State<WalkerCharacter>
           final position = _currentPosition;
           final depthScale = (0.82 + position.dy.clamp(0.0, 1.0) * 0.25)
               .toDouble();
-          final characterWidth = 54 * depthScale;
-          final characterHeight = 94 * depthScale;
+          // C01's canonical full-body sprite is 260:760 (about 0.34:1).
+          // Match the reference standing height instead of squeezing the
+          // complete figure into the old small placeholder dimensions.
+          final characterHeight = height * 0.44 * depthScale;
+          final characterWidth = characterHeight * 0.342;
           final left = position.dx * width - characterWidth / 2;
           final top = position.dy * height - characterHeight;
           final walkPhase = _controller.isAnimating
