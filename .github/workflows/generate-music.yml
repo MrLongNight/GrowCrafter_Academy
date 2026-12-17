@@ -68,7 +68,7 @@ jobs:
             sudo apt-get update -qq
             sudo apt-get install -y -qq ffmpeg
           fi
-          source="game_assets/audio/music/ace_step_radio_${{ github.run_id }}_${{ github.run_attempt }}__loop_NEW.mp3"
+          source="game_assets/audio/music/ace_step_radio_${{ github.run_id }}_${{ github.run_attempt }}__track_NEW.mp3"
           test -s "$source"
           file "$source"
           python tool/assets/process_audio.py --only "ace_step_radio_${{ github.run_id }}_${{ github.run_attempt }}"
@@ -90,8 +90,8 @@ jobs:
         with:
           name: ace-step-audio-${{ github.run_id }}
           path: |
-            game_assets/audio/music/ace_step_radio_${{ github.run_id }}_${{ github.run_attempt }}__loop_NEW.mp3
-            game_assets/audio/music/ace_step_radio_${{ github.run_id }}_${{ github.run_attempt }}_loop_QA.ogg
+            game_assets/audio/music/ace_step_radio_${{ github.run_id }}_${{ github.run_attempt }}__track_NEW.mp3
+            game_assets/audio/music/ace_step_radio_${{ github.run_id }}_${{ github.run_attempt }}_track_QA.ogg
             game_assets/audio/music/assets_meta.json
             game_assets/audio/music/QA_REPORT.md
           if-no-files-found: error
