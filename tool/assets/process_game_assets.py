@@ -638,7 +638,18 @@ def qa_fail(image,check_cell_edges=False,check_key_halo=True,require_transparenc
         # antialias/keying fringe; a detached or broad shadow beyond it still fails QA.
         opaque_near=ndimage.binary_dilation(alpha>=235,structure=_STRUCT_8,iterations=6)[bottom_start:,:]
         outer_shadows=semi_dark&~opaque_near
-        if float(outer_shadows.mean())>.015:
+        # Treat a detached region as a baked shadow only when it has meaningful
+        # area and vertical thickness. Thin facial accents (lashes, creases,
+        # expression strokes) can legitimately sit below the main opaque feature.
+        labels,component_count=ndimage.label(outer_shadows,structure=_STRUCT_8)
+        min_area=max(32,int(total*.003))
+        min_height=max(4,int(h*.04))
+        for component_id in range(1,component_count+1):
+            ys,xs=np.where(labels==component_id)
+            if len(xs)<min_area:
+                continue
+            if int(ys.max()-ys.min()+1)<min_height:
+                continue
             return "Verdacht auf eingebackenen grauen/schwarzen Außenschatten am unteren Rand"
     return None
 
