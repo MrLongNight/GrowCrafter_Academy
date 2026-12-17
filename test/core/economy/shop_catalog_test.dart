@@ -15,10 +15,10 @@ Future<Map<String, Object?>> _readObject(String path) async {
 }
 
 Future<ShopCatalog> _loadCatalog() async =>
-    ShopCatalog.fromJson(await _readObject('assets/data/catalog.json'));
+    ShopCatalog.fromJson(await _readObject('game_assets/runtime/data/catalog.json'));
 
 Future<CourseUnlockMap> _loadUnlockMap() async => CourseUnlockMap.fromJson(
-  await _readObject('assets/data/course_unlock_map.json'),
+  await _readObject('game_assets/runtime/data/course_unlock_map.json'),
 );
 
 void main() {
@@ -63,7 +63,7 @@ void main() {
     test(
       'round-trips catalogue and unknown metadata without losing fields',
       () async {
-        final source = await _readObject('assets/data/catalog.json');
+        final source = await _readObject('game_assets/runtime/data/catalog.json');
         source['futureField'] = {'flag': true};
         final restored = ShopCatalog.fromJson(source);
 
@@ -84,7 +84,7 @@ void main() {
     });
 
     test('rejects duplicate IDs and malformed item values', () async {
-      final source = await _readObject('assets/data/catalog.json');
+      final source = await _readObject('game_assets/runtime/data/catalog.json');
       final items = source['items']! as List<Object?>;
       source['items'] = [items.first, items.first];
 
