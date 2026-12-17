@@ -79,8 +79,8 @@ class ReminderController {
     required String title,
     required String body,
   }) async {
-    final scheduler = _scheduler;
-    if (scheduler is! ManualReminderScheduler) return false;
+    if (_scheduler is! ManualReminderScheduler) return false;
+    final scheduler = _scheduler as ManualReminderScheduler;
     if (intervalHours == null) {
       await scheduler.cancelManual();
       return true;
