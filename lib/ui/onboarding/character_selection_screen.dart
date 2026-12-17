@@ -126,13 +126,19 @@ class CharacterSelectionScreen extends StatelessWidget {
             Icon(Icons.eco_rounded, color: Color(0xFFB5D58B), size: 19),
             SizedBox(width: 8),
             // l10n-ignore: fixed game brand in the HUD.
-            Text(
-              'GROWCRAFTER  /  ACADEMY',
-              style: TextStyle(
-                color: Color(0xFFE9E6D6),
-                fontSize: 11,
-                fontWeight: FontWeight.w900,
-                letterSpacing: 1.1,
+            Flexible(
+              fit: FlexFit.loose,
+              child: Text(
+                'GROWCRAFTER  /  ACADEMY',
+                maxLines: 1,
+                softWrap: false,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: Color(0xFFE9E6D6),
+                  fontSize: 11,
+                  fontWeight: FontWeight.w900,
+                  letterSpacing: 1.1,
+                ),
               ),
             ),
           ],
