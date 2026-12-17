@@ -1,0 +1,1676 @@
+{
+  "schemaVersion": 1,
+  "characterId": "C01_character-male",
+  "saveCharacterId": "mvp_grower",
+  "sourceOfTruth": "game_assets/runtime/manifest.json",
+  "referenceAssetId": "character_c01_full_front_reference",
+  "canvas": {
+    "width": 1000,
+    "height": 1000,
+    "origin": "top_left",
+    "unit": "normalized",
+    "fit": "contain",
+    "groundLineY": 0.985
+  },
+  "calibration": {
+    "status": "provisional",
+    "renderReady": false,
+    "coordinateBasis": "user supplied front turnaround reference plus visual inspection of individual transparent assets",
+    "requiresHumanReview": true,
+    "notes": [
+      "Joint coordinates are initial normalized landmarks, not measured pixel-accurate pivots.",
+      "Per-asset anchors remain null until alpha bounds and anatomical attachment points are calibrated.",
+      "Do not enable modular runtime assembly until front-view overlay passes visual QA.",
+      "Do not mirror asymmetrical limbs or hand poses without explicit visual approval."
+    ]
+  },
+  "perspectives": {
+    "front": {
+      "status": "partial",
+      "head": "head_front",
+      "facePrefix": "face_front",
+      "bodySlots": [
+        "torso_front",
+        "pelvis_front",
+        "arm_upper_generic",
+        "arm_forearm_generic",
+        "leg_upper_front",
+        "leg_lower_front"
+      ],
+      "missing": [
+        "independent left/right arm art",
+        "independent left/right leg art",
+        "front shoe pair"
+      ],
+      "notes": "Best-supported perspective; reference sprite remains visual fallback."
+    },
+    "three_quarter": {
+      "status": "head_and_face_only",
+      "head": "head_three_quarter",
+      "facePrefix": "face_3q",
+      "bodySlots": [],
+      "missing": [
+        "three-quarter torso",
+        "limbs",
+        "feet"
+      ],
+      "notes": "Do not combine three-quarter head with front body until view alignment is approved."
+    },
+    "side": {
+      "status": "head_and_face_only",
+      "head": "head_side",
+      "facePrefix": "face_side",
+      "bodySlots": [],
+      "missing": [
+        "side torso",
+        "side pelvis",
+        "side arms",
+        "side legs",
+        "side shoes"
+      ],
+      "notes": "Profile head assets exist; body rig is not yet supported."
+    },
+    "back": {
+      "status": "partial",
+      "head": "head_back",
+      "bodySlots": [
+        "torso_back",
+        "pelvis_back"
+      ],
+      "missing": [
+        "back arm pair",
+        "back leg pair",
+        "back shoes"
+      ],
+      "notes": "Back torso and pelvis only; keep reference/fallback until missing art exists."
+    }
+  },
+  "joints": [
+    {
+      "id": "root_pelvis",
+      "x": 0.5,
+      "y": 0.64,
+      "parent": null,
+      "space": "character_canvas_normalized",
+      "status": "provisional_reference_estimate"
+    },
+    {
+      "id": "spine_lower",
+      "x": 0.5,
+      "y": 0.58,
+      "parent": "root_pelvis",
+      "space": "character_canvas_normalized",
+      "status": "provisional_reference_estimate"
+    },
+    {
+      "id": "spine_upper",
+      "x": 0.5,
+      "y": 0.34,
+      "parent": "spine_lower",
+      "space": "character_canvas_normalized",
+      "status": "provisional_reference_estimate"
+    },
+    {
+      "id": "neck",
+      "x": 0.5,
+      "y": 0.245,
+      "parent": "spine_upper",
+      "space": "character_canvas_normalized",
+      "status": "provisional_reference_estimate"
+    },
+    {
+      "id": "head_center",
+      "x": 0.5,
+      "y": 0.145,
+      "parent": "neck",
+      "space": "character_canvas_normalized",
+      "status": "provisional_reference_estimate"
+    },
+    {
+      "id": "shoulder_left",
+      "x": 0.355,
+      "y": 0.285,
+      "parent": "spine_upper",
+      "space": "character_canvas_normalized",
+      "status": "provisional_reference_estimate"
+    },
+    {
+      "id": "elbow_left",
+      "x": 0.305,
+      "y": 0.425,
+      "parent": "shoulder_left",
+      "space": "character_canvas_normalized",
+      "status": "provisional_reference_estimate"
+    },
+    {
+      "id": "wrist_left",
+      "x": 0.285,
+      "y": 0.565,
+      "parent": "elbow_left",
+      "space": "character_canvas_normalized",
+      "status": "provisional_reference_estimate"
+    },
+    {
+      "id": "shoulder_right",
+      "x": 0.645,
+      "y": 0.285,
+      "parent": "spine_upper",
+      "space": "character_canvas_normalized",
+      "status": "provisional_reference_estimate"
+    },
+    {
+      "id": "elbow_right",
+      "x": 0.695,
+      "y": 0.425,
+      "parent": "shoulder_right",
+      "space": "character_canvas_normalized",
+      "status": "provisional_reference_estimate"
+    },
+    {
+      "id": "wrist_right",
+      "x": 0.715,
+      "y": 0.565,
+      "parent": "elbow_right",
+      "space": "character_canvas_normalized",
+      "status": "provisional_reference_estimate"
+    },
+    {
+      "id": "hip_left",
+      "x": 0.425,
+      "y": 0.655,
+      "parent": "root_pelvis",
+      "space": "character_canvas_normalized",
+      "status": "provisional_reference_estimate"
+    },
+    {
+      "id": "knee_left",
+      "x": 0.43,
+      "y": 0.805,
+      "parent": "hip_left",
+      "space": "character_canvas_normalized",
+      "status": "provisional_reference_estimate"
+    },
+    {
+      "id": "ankle_left",
+      "x": 0.425,
+      "y": 0.94,
+      "parent": "knee_left",
+      "space": "character_canvas_normalized",
+      "status": "provisional_reference_estimate"
+    },
+    {
+      "id": "hip_right",
+      "x": 0.575,
+      "y": 0.655,
+      "parent": "root_pelvis",
+      "space": "character_canvas_normalized",
+      "status": "provisional_reference_estimate"
+    },
+    {
+      "id": "knee_right",
+      "x": 0.57,
+      "y": 0.805,
+      "parent": "hip_right",
+      "space": "character_canvas_normalized",
+      "status": "provisional_reference_estimate"
+    },
+    {
+      "id": "ankle_right",
+      "x": 0.575,
+      "y": 0.94,
+      "parent": "knee_right",
+      "space": "character_canvas_normalized",
+      "status": "provisional_reference_estimate"
+    }
+  ],
+  "zOrder": [
+    {
+      "index": 10,
+      "layer": "feet_back",
+      "description": "far-side shoe and foot"
+    },
+    {
+      "index": 15,
+      "layer": "legs_back",
+      "description": "far-side lower and upper leg"
+    },
+    {
+      "index": 20,
+      "layer": "legs_front",
+      "description": "near-side legs and trousers"
+    },
+    {
+      "index": 30,
+      "layer": "pelvis",
+      "description": "front/back pelvis"
+    },
+    {
+      "index": 40,
+      "layer": "torso",
+      "description": "torso and jacket"
+    },
+    {
+      "index": 50,
+      "layer": "upper_arms",
+      "description": "upper arms; far side before torso where occluded"
+    },
+    {
+      "index": 60,
+      "layer": "forearms",
+      "description": "forearms and wrists"
+    },
+    {
+      "index": 70,
+      "layer": "hands_props",
+      "description": "hands, device and interaction props"
+    },
+    {
+      "index": 80,
+      "layer": "head",
+      "description": "head and neck"
+    },
+    {
+      "index": 90,
+      "layer": "face",
+      "description": "eyes, brows, mouth and expression overlays"
+    }
+  ],
+  "assetSlots": [
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_body_01_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_body_01_trans.webp",
+      "slot": "torso_front",
+      "kind": "body_part",
+      "perspective": "front",
+      "side": "unassigned",
+      "zIndex": 40,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_body_02_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_body_02_trans.webp",
+      "slot": "pelvis_front",
+      "kind": "body_part",
+      "perspective": "front",
+      "side": "unassigned",
+      "zIndex": 30,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_body_03_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_body_03_trans.webp",
+      "slot": "torso_back",
+      "kind": "body_part",
+      "perspective": "back",
+      "side": "unassigned",
+      "zIndex": 40,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_body_04_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_body_04_trans.webp",
+      "slot": "arm_upper_generic",
+      "kind": "body_part",
+      "perspective": "front",
+      "side": "unassigned",
+      "zIndex": 50,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_body_05_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_body_05_trans.webp",
+      "slot": "arm_forearm_generic",
+      "kind": "body_part",
+      "perspective": "front",
+      "side": "unassigned",
+      "zIndex": 60,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_body_06_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_body_06_trans.webp",
+      "slot": "leg_upper_front",
+      "kind": "body_part",
+      "perspective": "front",
+      "side": "unassigned",
+      "zIndex": 20,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_body_07_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_body_07_trans.webp",
+      "slot": "leg_lower_front",
+      "kind": "body_part",
+      "perspective": "front",
+      "side": "unassigned",
+      "zIndex": 15,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_body_08_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_body_08_trans.webp",
+      "slot": "shoe_three_quarter",
+      "kind": "body_part",
+      "perspective": "three_quarter",
+      "side": "unassigned",
+      "zIndex": 10,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_body_09_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_body_09_trans.webp",
+      "slot": "pelvis_back",
+      "kind": "body_part",
+      "perspective": "back",
+      "side": "unassigned",
+      "zIndex": 30,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_face_parts_3q_01_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_face_parts_3q_01_trans.webp",
+      "slot": "face_3q_variant_01",
+      "kind": "face_overlay",
+      "perspective": "three_quarter",
+      "side": "unassigned",
+      "zIndex": 90,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_face_parts_3q_02_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_face_parts_3q_02_trans.webp",
+      "slot": "face_3q_variant_02",
+      "kind": "face_overlay",
+      "perspective": "three_quarter",
+      "side": "unassigned",
+      "zIndex": 90,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_face_parts_3q_03_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_face_parts_3q_03_trans.webp",
+      "slot": "face_3q_variant_03",
+      "kind": "face_overlay",
+      "perspective": "three_quarter",
+      "side": "unassigned",
+      "zIndex": 90,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_face_parts_3q_04_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_face_parts_3q_04_trans.webp",
+      "slot": "face_3q_variant_04",
+      "kind": "face_overlay",
+      "perspective": "three_quarter",
+      "side": "unassigned",
+      "zIndex": 90,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_face_parts_3q_05_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_face_parts_3q_05_trans.webp",
+      "slot": "face_3q_variant_05",
+      "kind": "face_overlay",
+      "perspective": "three_quarter",
+      "side": "unassigned",
+      "zIndex": 90,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_face_parts_3q_06_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_face_parts_3q_06_trans.webp",
+      "slot": "face_3q_variant_06",
+      "kind": "face_overlay",
+      "perspective": "three_quarter",
+      "side": "unassigned",
+      "zIndex": 90,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_face_parts_3q_07_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_face_parts_3q_07_trans.webp",
+      "slot": "face_3q_variant_07",
+      "kind": "face_overlay",
+      "perspective": "three_quarter",
+      "side": "unassigned",
+      "zIndex": 90,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_face_parts_3q_08_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_face_parts_3q_08_trans.webp",
+      "slot": "face_3q_variant_08",
+      "kind": "face_overlay",
+      "perspective": "three_quarter",
+      "side": "unassigned",
+      "zIndex": 90,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_face_parts_3q_09_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_face_parts_3q_09_trans.webp",
+      "slot": "face_3q_variant_09",
+      "kind": "face_overlay",
+      "perspective": "three_quarter",
+      "side": "unassigned",
+      "zIndex": 90,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_face_parts_3q_10_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_face_parts_3q_10_trans.webp",
+      "slot": "face_3q_variant_10",
+      "kind": "face_overlay",
+      "perspective": "three_quarter",
+      "side": "unassigned",
+      "zIndex": 90,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_face_parts_3q_11_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_face_parts_3q_11_trans.webp",
+      "slot": "face_3q_variant_11",
+      "kind": "face_overlay",
+      "perspective": "three_quarter",
+      "side": "unassigned",
+      "zIndex": 90,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_face_parts_3q_12_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_face_parts_3q_12_trans.webp",
+      "slot": "face_3q_variant_12",
+      "kind": "face_overlay",
+      "perspective": "three_quarter",
+      "side": "unassigned",
+      "zIndex": 90,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_face_parts_3q_13_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_face_parts_3q_13_trans.webp",
+      "slot": "face_3q_variant_13",
+      "kind": "face_overlay",
+      "perspective": "three_quarter",
+      "side": "unassigned",
+      "zIndex": 90,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_face_parts_3q_14_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_face_parts_3q_14_trans.webp",
+      "slot": "face_3q_variant_14",
+      "kind": "face_overlay",
+      "perspective": "three_quarter",
+      "side": "unassigned",
+      "zIndex": 90,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_face_parts_3q_15_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_face_parts_3q_15_trans.webp",
+      "slot": "face_3q_variant_15",
+      "kind": "face_overlay",
+      "perspective": "three_quarter",
+      "side": "unassigned",
+      "zIndex": 90,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_face_parts_3q_16_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_face_parts_3q_16_trans.webp",
+      "slot": "face_3q_variant_16",
+      "kind": "face_overlay",
+      "perspective": "three_quarter",
+      "side": "unassigned",
+      "zIndex": 90,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_face_parts_front_01_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_face_parts_front_01_trans.webp",
+      "slot": "face_front_variant_01",
+      "kind": "face_overlay",
+      "perspective": "front",
+      "side": "unassigned",
+      "zIndex": 90,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_face_parts_front_02_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_face_parts_front_02_trans.webp",
+      "slot": "face_front_variant_02",
+      "kind": "face_overlay",
+      "perspective": "front",
+      "side": "unassigned",
+      "zIndex": 90,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_face_parts_front_03_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_face_parts_front_03_trans.webp",
+      "slot": "face_front_variant_03",
+      "kind": "face_overlay",
+      "perspective": "front",
+      "side": "unassigned",
+      "zIndex": 90,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_face_parts_front_04_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_face_parts_front_04_trans.webp",
+      "slot": "face_front_variant_04",
+      "kind": "face_overlay",
+      "perspective": "front",
+      "side": "unassigned",
+      "zIndex": 90,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_face_parts_front_05_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_face_parts_front_05_trans.webp",
+      "slot": "face_front_variant_05",
+      "kind": "face_overlay",
+      "perspective": "front",
+      "side": "unassigned",
+      "zIndex": 90,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_face_parts_front_06_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_face_parts_front_06_trans.webp",
+      "slot": "face_front_variant_06",
+      "kind": "face_overlay",
+      "perspective": "front",
+      "side": "unassigned",
+      "zIndex": 90,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_face_parts_front_07_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_face_parts_front_07_trans.webp",
+      "slot": "face_front_variant_07",
+      "kind": "face_overlay",
+      "perspective": "front",
+      "side": "unassigned",
+      "zIndex": 90,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_face_parts_front_08_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_face_parts_front_08_trans.webp",
+      "slot": "face_front_variant_08",
+      "kind": "face_overlay",
+      "perspective": "front",
+      "side": "unassigned",
+      "zIndex": 90,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_face_parts_front_09_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_face_parts_front_09_trans.webp",
+      "slot": "face_front_variant_09",
+      "kind": "face_overlay",
+      "perspective": "front",
+      "side": "unassigned",
+      "zIndex": 90,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_face_parts_front_10_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_face_parts_front_10_trans.webp",
+      "slot": "face_front_variant_10",
+      "kind": "face_overlay",
+      "perspective": "front",
+      "side": "unassigned",
+      "zIndex": 90,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_face_parts_front_11_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_face_parts_front_11_trans.webp",
+      "slot": "face_front_variant_11",
+      "kind": "face_overlay",
+      "perspective": "front",
+      "side": "unassigned",
+      "zIndex": 90,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_face_parts_front_12_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_face_parts_front_12_trans.webp",
+      "slot": "face_front_variant_12",
+      "kind": "face_overlay",
+      "perspective": "front",
+      "side": "unassigned",
+      "zIndex": 90,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_face_parts_front_13_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_face_parts_front_13_trans.webp",
+      "slot": "face_front_variant_13",
+      "kind": "face_overlay",
+      "perspective": "front",
+      "side": "unassigned",
+      "zIndex": 90,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_face_parts_front_14_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_face_parts_front_14_trans.webp",
+      "slot": "face_front_variant_14",
+      "kind": "face_overlay",
+      "perspective": "front",
+      "side": "unassigned",
+      "zIndex": 90,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_face_parts_front_15_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_face_parts_front_15_trans.webp",
+      "slot": "face_front_variant_15",
+      "kind": "face_overlay",
+      "perspective": "front",
+      "side": "unassigned",
+      "zIndex": 90,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_face_parts_front_16_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_face_parts_front_16_trans.webp",
+      "slot": "face_front_variant_16",
+      "kind": "face_overlay",
+      "perspective": "front",
+      "side": "unassigned",
+      "zIndex": 90,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_face_parts_side_01_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_face_parts_side_01_trans.webp",
+      "slot": "face_side_variant_01",
+      "kind": "face_overlay",
+      "perspective": "side",
+      "side": "unassigned",
+      "zIndex": 90,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_face_parts_side_02_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_face_parts_side_02_trans.webp",
+      "slot": "face_side_variant_02",
+      "kind": "face_overlay",
+      "perspective": "side",
+      "side": "unassigned",
+      "zIndex": 90,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_face_parts_side_03_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_face_parts_side_03_trans.webp",
+      "slot": "face_side_variant_03",
+      "kind": "face_overlay",
+      "perspective": "side",
+      "side": "unassigned",
+      "zIndex": 90,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_face_parts_side_04_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_face_parts_side_04_trans.webp",
+      "slot": "face_side_variant_04",
+      "kind": "face_overlay",
+      "perspective": "side",
+      "side": "unassigned",
+      "zIndex": 90,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_face_parts_side_05_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_face_parts_side_05_trans.webp",
+      "slot": "face_side_variant_05",
+      "kind": "face_overlay",
+      "perspective": "side",
+      "side": "unassigned",
+      "zIndex": 90,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_face_parts_side_06_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_face_parts_side_06_trans.webp",
+      "slot": "face_side_variant_06",
+      "kind": "face_overlay",
+      "perspective": "side",
+      "side": "unassigned",
+      "zIndex": 90,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_face_parts_side_07_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_face_parts_side_07_trans.webp",
+      "slot": "face_side_variant_07",
+      "kind": "face_overlay",
+      "perspective": "side",
+      "side": "unassigned",
+      "zIndex": 90,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_face_parts_side_08_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_face_parts_side_08_trans.webp",
+      "slot": "face_side_variant_08",
+      "kind": "face_overlay",
+      "perspective": "side",
+      "side": "unassigned",
+      "zIndex": 90,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_face_parts_side_09_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_face_parts_side_09_trans.webp",
+      "slot": "face_side_variant_09",
+      "kind": "face_overlay",
+      "perspective": "side",
+      "side": "unassigned",
+      "zIndex": 90,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_face_parts_side_10_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_face_parts_side_10_trans.webp",
+      "slot": "face_side_variant_10",
+      "kind": "face_overlay",
+      "perspective": "side",
+      "side": "unassigned",
+      "zIndex": 90,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_face_parts_side_11_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_face_parts_side_11_trans.webp",
+      "slot": "face_side_variant_11",
+      "kind": "face_overlay",
+      "perspective": "side",
+      "side": "unassigned",
+      "zIndex": 90,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_face_parts_side_12_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_face_parts_side_12_trans.webp",
+      "slot": "face_side_variant_12",
+      "kind": "face_overlay",
+      "perspective": "side",
+      "side": "unassigned",
+      "zIndex": 90,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_face_parts_side_13_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_face_parts_side_13_trans.webp",
+      "slot": "face_side_variant_13",
+      "kind": "face_overlay",
+      "perspective": "side",
+      "side": "unassigned",
+      "zIndex": 90,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_face_parts_side_14_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_face_parts_side_14_trans.webp",
+      "slot": "face_side_variant_14",
+      "kind": "face_overlay",
+      "perspective": "side",
+      "side": "unassigned",
+      "zIndex": 90,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_face_parts_side_15_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_face_parts_side_15_trans.webp",
+      "slot": "face_side_variant_15",
+      "kind": "face_overlay",
+      "perspective": "side",
+      "side": "unassigned",
+      "zIndex": 90,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_face_parts_side_16_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_face_parts_side_16_trans.webp",
+      "slot": "face_side_variant_16",
+      "kind": "face_overlay",
+      "perspective": "side",
+      "side": "unassigned",
+      "zIndex": 90,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_hands_device_01_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_hands_device_01_trans.webp",
+      "slot": "hand_device_pose_01",
+      "kind": "hand_pose",
+      "perspective": "interaction_pose",
+      "side": "unassigned",
+      "zIndex": 70,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_hands_device_02_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_hands_device_02_trans.webp",
+      "slot": "hand_device_pose_02",
+      "kind": "hand_pose",
+      "perspective": "interaction_pose",
+      "side": "unassigned",
+      "zIndex": 70,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_hands_device_03_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_hands_device_03_trans.webp",
+      "slot": "hand_device_pose_03",
+      "kind": "hand_pose",
+      "perspective": "interaction_pose",
+      "side": "unassigned",
+      "zIndex": 70,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_hands_device_04_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_hands_device_04_trans.webp",
+      "slot": "hand_device_pose_04",
+      "kind": "hand_pose",
+      "perspective": "interaction_pose",
+      "side": "unassigned",
+      "zIndex": 70,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_hands_device_05_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_hands_device_05_trans.webp",
+      "slot": "hand_device_pose_05",
+      "kind": "hand_pose",
+      "perspective": "interaction_pose",
+      "side": "unassigned",
+      "zIndex": 70,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_hands_device_06_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_hands_device_06_trans.webp",
+      "slot": "hand_device_pose_06",
+      "kind": "hand_pose",
+      "perspective": "interaction_pose",
+      "side": "unassigned",
+      "zIndex": 70,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_hands_device_07_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_hands_device_07_trans.webp",
+      "slot": "hand_device_pose_07",
+      "kind": "hand_pose",
+      "perspective": "interaction_pose",
+      "side": "unassigned",
+      "zIndex": 70,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_hands_device_08_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_hands_device_08_trans.webp",
+      "slot": "hand_device_pose_08",
+      "kind": "hand_pose",
+      "perspective": "interaction_pose",
+      "side": "unassigned",
+      "zIndex": 70,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_hands_extra_01_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_hands_extra_01_trans.webp",
+      "slot": "hand_extra_pose_01",
+      "kind": "hand_pose",
+      "perspective": "interaction_pose",
+      "side": "unassigned",
+      "zIndex": 70,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_hands_extra_02_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_hands_extra_02_trans.webp",
+      "slot": "hand_extra_pose_02",
+      "kind": "hand_pose",
+      "perspective": "interaction_pose",
+      "side": "unassigned",
+      "zIndex": 70,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_hands_extra_03_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_hands_extra_03_trans.webp",
+      "slot": "hand_extra_pose_03",
+      "kind": "hand_pose",
+      "perspective": "interaction_pose",
+      "side": "unassigned",
+      "zIndex": 70,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_hands_extra_04_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_hands_extra_04_trans.webp",
+      "slot": "hand_extra_pose_04",
+      "kind": "hand_pose",
+      "perspective": "interaction_pose",
+      "side": "unassigned",
+      "zIndex": 70,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_hands_extra_05_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_hands_extra_05_trans.webp",
+      "slot": "hand_extra_pose_05",
+      "kind": "hand_pose",
+      "perspective": "interaction_pose",
+      "side": "unassigned",
+      "zIndex": 70,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_hands_extra_06_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_hands_extra_06_trans.webp",
+      "slot": "hand_extra_pose_06",
+      "kind": "hand_pose",
+      "perspective": "interaction_pose",
+      "side": "unassigned",
+      "zIndex": 70,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_hands_extra_07_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_hands_extra_07_trans.webp",
+      "slot": "hand_extra_pose_07",
+      "kind": "hand_pose",
+      "perspective": "interaction_pose",
+      "side": "unassigned",
+      "zIndex": 70,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_hands_extra_08_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_hands_extra_08_trans.webp",
+      "slot": "hand_extra_pose_08",
+      "kind": "hand_pose",
+      "perspective": "interaction_pose",
+      "side": "unassigned",
+      "zIndex": 70,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_head_hands_01_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_head_hands_01_trans.webp",
+      "slot": "head_three_quarter",
+      "kind": "head",
+      "perspective": "three_quarter",
+      "side": "unassigned",
+      "zIndex": 80,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_head_hands_02_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_head_hands_02_trans.webp",
+      "slot": "head_front",
+      "kind": "head",
+      "perspective": "front",
+      "side": "unassigned",
+      "zIndex": 80,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_head_hands_03_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_head_hands_03_trans.webp",
+      "slot": "head_side",
+      "kind": "head",
+      "perspective": "side",
+      "side": "unassigned",
+      "zIndex": 80,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_head_hands_04_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_head_hands_04_trans.webp",
+      "slot": "head_back",
+      "kind": "head",
+      "perspective": "back",
+      "side": "unassigned",
+      "zIndex": 80,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_head_hands_05_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_head_hands_05_trans.webp",
+      "slot": "hand_pose_01",
+      "kind": "hand_pose",
+      "perspective": "shared_hand_pose",
+      "side": "unassigned",
+      "zIndex": 70,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_head_hands_06_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_head_hands_06_trans.webp",
+      "slot": "hand_pose_02",
+      "kind": "hand_pose",
+      "perspective": "shared_hand_pose",
+      "side": "unassigned",
+      "zIndex": 70,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_head_hands_07_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_head_hands_07_trans.webp",
+      "slot": "hand_pose_03",
+      "kind": "hand_pose",
+      "perspective": "shared_hand_pose",
+      "side": "unassigned",
+      "zIndex": 70,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    },
+    {
+      "assetId": "sprites_characters_c01_character_male_c01_character_male_head_hands_08_trans",
+      "file": "game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_head_hands_08_trans.webp",
+      "slot": "hand_pose_04",
+      "kind": "hand_pose",
+      "perspective": "shared_hand_pose",
+      "side": "unassigned",
+      "zIndex": 70,
+      "anchor": {
+        "x": null,
+        "y": null,
+        "unit": "normalized_asset_bounds",
+        "status": "needs_alpha_bbox_calibration"
+      },
+      "mirrorAllowed": false,
+      "enabled": false
+    }
+  ],
+  "animationReadiness": {
+    "idle": {
+      "ready": false,
+      "reason": "No calibrated rig anchors."
+    },
+    "walk": {
+      "ready": false,
+      "reason": "No paired limb art or calibrated pivots."
+    },
+    "interactions": {
+      "ready": false,
+      "reason": "Hand poses catalogued but attachment anchors and props not calibrated."
+    }
+  },
+  "fallback": {
+    "assetId": "character_c01_full_front_reference",
+    "enabled": true,
+    "reason": "Approved full-body front sprite prevents broken modular assembly."
+  }
+}
