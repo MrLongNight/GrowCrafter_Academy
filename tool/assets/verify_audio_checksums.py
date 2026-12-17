@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify SHA-256 checksums and CC0 license presence for audio assets."""
+"""Verify audio SHA-256 hashes and the PixelArtVFX notice; not per-file licensing."""
 from __future__ import annotations
 
 import argparse
@@ -108,7 +108,10 @@ def main(argv: list[str] | None = None) -> int:
         if (args.root / "music" / "assets_meta.json").is_file()
         else 0
     )
-    print(f"Audio SHA-256 check passed ({sfx_count} SFX + {music_count} music).")
+    print(
+        f"Audio SHA-256 check passed ({sfx_count} SFX + {music_count} music). "
+        "This check does not verify per-file licensing."
+    )
     return 0
 
 
