@@ -1,8 +1,8 @@
 # Stadtkarte – Navigations-Artwork & MVP-Implementierung
 
 **Task:** MAP-01  
-**Stand:** 2026-12-17  
-**Status:** Konzept dokumentiert; Bildgenerierung, Runtime-Asset und UI-Integration offen.
+**Stand:** 2026-12-18  
+**Status:** Audit abgeschlossen; Umsetzung in Arbeit. Map-Artwork und Runtime-Integration bleiben offen.
 
 ## Produktziel
 
@@ -115,3 +115,12 @@ Create one premium, seamless 2D comic-game city map background for GrowCrafter A
 - S05/S06 dienen als Straßen-/Übergangsszenen, falls diese Szenen später als eigene begehbare Orte aktiviert werden.
 - Keine unbeabsichtigte Änderung an Save-Schema oder Simulationszustand beim Öffnen/Schließen der Karte.
 - Sichtprüfung auf echtem Android-Gerät abgeschlossen.
+
+
+## Repository-Audit (2026-12-18)
+
+- `WorldStageScreen` ist bereits als Dashboard-Hauptscreen in `MyApp` verdrahtet. Die Stadtkarte bleibt ein zusätzlicher Navigationsscreen und darf diese Route nicht ersetzen.
+- Der aktuelle Karten-Shortcut in `WorldStageScreen` öffnet noch ein `showModalBottomSheet` mit vier Zielen; das erfüllt MAP-01 nicht und wird im nächsten Implementierungsschritt durch einen eigenen Screen ersetzt.
+- `docs/assets/SCENE_REGISTRY.md` definiert zehn kanonische IDs. `lib/game/scene_manager.dart` enthält aktuell nur die sechs aktiven MVP-IDs (`S01`–`S04`, `S09`, `S10`); `S05`–`S08` müssen als kanonische Navigationsziele typisiert werden, ohne neue IDs zu erfinden. Ihre tatsächliche Spielbarkeit/Freischaltung darf erst nach Prüfung der jeweiligen Szene-Implementierungen freigegeben werden.
+- Im aktuellen Runtime-Manifest ist kein freigegebenes Stadtkarte-Artwork nachgewiesen. Die Karten-Hotspot-Koordinaten werden deshalb erst nach Generierung, Import und visueller Freigabe des Masterbilds festgelegt.
+- `WorldStageScreen`-Hauptscreen-Integration bleibt unverändert. MAP-01 darf ausschließlich einen zusätzlichen Karten-Screen und die Rückkehr zur vorherigen Szene/Route ergänzen.
