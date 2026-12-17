@@ -1,0 +1,63 @@
+name: "Generate Music · ACE-Step 1.5"
+
+on:
+  workflow_dispatch:
+    inputs:
+      prompt:
+        description: "Music generation prompt"
+        required: true
+        default: "chiptune"
+        type: string
+      lyrics:
+        description: "Lyrics, or [inst] for instrumental music"
+        required: false
+        default: "[inst]"
+        type: string
+      duration:
+        description: "Duration in seconds (10–600)"
+        required: true
+        default: "30.0"
+        type: number
+      seed:
+        description: "Seed for reproducible generation"
+        required: true
+        default: "42"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    name: Generate MP3
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate music with ACE-Step 1.5
+        id: ace-step
+        # The upstream action currently documents @main; a v1 ref was not found.
+        # Its action input is named "caption", so the workflow's "prompt" maps to it.
+        # ACE-Step 1.5 is published under MIT; the separate legacy ACE-Step-v1-3.5B
+        # model is Apache-2.0. The v1.5 model weights are not Apache-2.0.
+        # Commercial use is permitted under the applicable license terms.
+        uses: audiohacking/acestep-action@main
+        with:
+          caption: ${{ inputs.prompt }}
+          lyrics: ${{ inputs.lyrics }}
+          duration: ${{ inputs.duration }}
+          seed: ${{ inputs.seed }}
+          output_path: generated/ace-step-${{ github.run_id }}-${{ github.run_attempt }}.mp3
+
+      - name: Verify generated MP3
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s "generated/ace-step-${{ github.run_id }}-${{ github.run_attempt }}.mp3"
+          file "generated/ace-step-${{ github.run_id }}-${{ github.run_attempt }}.mp3"
+
+      - name: Upload generated MP3 as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ace-step-audio
+          path: generated/*.mp3
+          if-no-files-found: error
+          retention-days: 14
