@@ -61,15 +61,15 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
 
   Future<_DmiShopData> _loadData() async {
     final catalogJson = jsonDecode(
-      await rootBundle.loadString('assets/data/growshop_catalog.json'),
+      await rootBundle.loadString('game_assets/runtime/data/growshop_catalog.json'),
     ) as Map<String, Object?>;
     final mappingJson = jsonDecode(
       await rootBundle.loadString(
-        'assets/data/growshop_equipment_mapping.json',
+        'game_assets/runtime/data/growshop_equipment_mapping.json',
       ),
     ) as Map<String, Object?>;
     final starterJson = jsonDecode(
-      await rootBundle.loadString('assets/data/starter_setup.json'),
+      await rootBundle.loadString('game_assets/runtime/data/starter_setup.json'),
     ) as Map<String, Object?>;
     final registry = await AssetRegistry.loadFromBundle();
     final catalog = ProductCatalog.fromJson(catalogJson);
