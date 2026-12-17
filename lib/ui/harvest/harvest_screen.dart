@@ -70,7 +70,7 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
       _syncFailed = false;
     });
     try {
-      final source = await rootBundle.loadString('assets/data/strains.json');
+      final source = await rootBundle.loadString('game_assets/runtime/data/strains.json');
       final catalog = StrainCatalog.fromJsonString(source);
       final initialState = ref.read(gameSessionProvider);
       if (initialState == null) return;
@@ -484,7 +484,7 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
       _syncFailed = false;
     });
     try {
-      final source = await rootBundle.loadString('assets/data/strains.json');
+      final source = await rootBundle.loadString('game_assets/runtime/data/strains.json');
       final catalog = StrainCatalog.fromJsonString(source);
       final latestState = ref.read(gameSessionProvider);
       if (latestState == null) return;
