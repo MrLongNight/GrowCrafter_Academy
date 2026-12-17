@@ -25,7 +25,7 @@ final class SeedshopStrainEntry {
     required this.reviewNote,
   });
 
-  /// Parses one entry from `assets/data/seedshop_strain_mapping.json`.
+  /// Parses one entry from `game_assets/runtime/data/seedshop_strain_mapping.json`.
   factory SeedshopStrainEntry.fromJson(Map<String, Object?> json) {
     final productId = _requiredText(json, 'product_id');
     final strainId = _requiredText(json, 'strain_id');
@@ -161,9 +161,9 @@ final class SeedshopStrainEntry {
   }
 }
 
-/// Versioned Seedshop-to-simulation genetics bridge (`assets/data/seedshop_strain_mapping.json`).
+/// Versioned Seedshop-to-simulation genetics bridge (`game_assets/runtime/data/seedshop_strain_mapping.json`).
 final class SeedshopStrainMapping {
-  /// Parses and validates `assets/data/seedshop_strain_mapping.json`.
+  /// Parses and validates `game_assets/runtime/data/seedshop_strain_mapping.json`.
   factory SeedshopStrainMapping.fromJson(Map<String, Object?> json) {
     final schemaVersion = _requiredText(json, 'schema_version');
     if (schemaVersion != '1.0.0') {
