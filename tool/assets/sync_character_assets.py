@@ -8,7 +8,7 @@ import shutil
 from pathlib import Path
 from typing import Any
 
-CHARACTER_FOLDER_ID = "15J_XAFtwPqXlF9IzkGl0M1A8S8NdPXDl"
+CHARACTER_FOLDER_ID = "1iUgH2i9TgAEozKHTK5uWMHa5-fWDTb7E"
 CHARACTER_FOLDERS = tuple(
     [f"C{i:02d}_character-male" for i in range(1, 6)]
     + [f"C{i:02d}_character-female" for i in range(1, 6)]
@@ -25,7 +25,7 @@ def validate_character_root(source_root: str | Path, character_id: str | None = 
     counts: dict[str, int] = {}
     selected_folders = (character_id,) if character_id else CHARACTER_FOLDERS
     for folder in selected_folders:
-        directory = source / folder
+        directory = source / folder if (source / folder).is_dir() else source if character_id else source / folder
         if not directory.is_dir():
             raise ValueError(f"Missing required character folder: {folder}")
         paths = list(directory.rglob("*"))
@@ -47,7 +47,7 @@ def import_character_tree(source_root: str | Path, game_assets_root: str | Path,
     target_root = Path(game_assets_root).resolve() / "sprites" / "characters"
     copied = unchanged = 0
     for folder in selected_folders:
-        src_dir = source / folder
+        src_dir = source / folder if (source / folder).is_dir() else source if character_id else source / folder
         for src in sorted(src_dir.rglob("*")):
             if not src.is_file():
                 continue
@@ -86,10 +86,14 @@ def locate_character_root(download_dir: str | Path, character_id: str | None = N
         selected = [
             directory for directory in directories
             if directory.name == character_id
-            and any(path.is_file() for path in directory.rglob('*'))
+            and any(path.is_file() for path in directory.rglob("*"))
         ]
         if len(selected) == 1:
             return selected[0].parent
+        # Some Drive folders contain the selected character's files directly,
+        # without a wrapping Cxx_character-* directory.
+        if any(path.is_file() for path in root.rglob("*")):
+            return root
     observed = [str(path.relative_to(root)) or '.' for path in directories]
     raise ValueError(
         f"Could not locate character folder(s) {", ".join(required)} in the Drive download. "
