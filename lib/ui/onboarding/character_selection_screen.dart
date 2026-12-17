@@ -176,7 +176,6 @@ class _TopGameBar extends StatelessWidget {
             letterSpacing: 1.2,
           ),
         ),
-      ],
       if (!wide)
         const Icon(Icons.more_horiz, color: Color(0xFFB7C4B5)),
     ],
