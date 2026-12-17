@@ -14,7 +14,7 @@ GameState withUnlockedCategories(GameState state, Set<String> categories) =>
     );
 
 Future<ShopCatalog> loadCatalog() async => ShopCatalog.fromJson(
-  jsonDecode(await File('assets/data/catalog.json').readAsString())
+  jsonDecode(await File('game_assets/runtime/data/catalog.json').readAsString())
       as Map<String, Object?>,
 );
 
