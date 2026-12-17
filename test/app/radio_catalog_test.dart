@@ -23,10 +23,7 @@ void main() {
         RadioCatalog.stationById('night_electronica')?.genre,
         contains('Melodic'),
       );
-      expect(
-        RadioCatalog.stationById('jazz_lounge')?.genre,
-        contains('Jazz'),
-      );
+      expect(RadioCatalog.stationById('jazz_lounge')?.genre, contains('Jazz'));
       expect(
         RadioCatalog.stationById('afterglow')?.genre,
         contains('Trip-Hop'),
