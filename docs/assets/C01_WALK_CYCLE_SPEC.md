@@ -5,6 +5,8 @@
 **Charakter:** `C01_character-male` / Save-ID `mvp_grower`  
 **Referenz:** `game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_full_front.webp`
 
+**Konzeptserie:** [F01–F06 – generierte Walkcycle-Konzepte](C01_WALK_CYCLE_CONCEPTS.md). Die Bilder sind externe Konzeptreferenzen und nicht runtime-freigegeben.
+
 ## Ziel
 
 Beim Tap-to-Walk muss C01 als tatsächlich gehende Figur erkennbar sein. Eine reine Positionsinterpolation oder Ganzkörperbewegung mit Bobbing/Neigung genügt nicht. Der MVP benötigt einen geschlossenen, alternierenden Arm-/Beinzyklus.
