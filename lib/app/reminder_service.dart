@@ -97,6 +97,25 @@ class ReminderController {
     return true;
   }
 
+  /// Restores a previously configured manual reminder without prompting.
+  Future<void> refreshManualReminder({
+    required int? intervalHours,
+    required String title,
+    required String body,
+  }) async {
+    if (_scheduler is! ManualReminderScheduler) return;
+    final scheduler = _scheduler as ManualReminderScheduler;
+    if (intervalHours == null) {
+      await scheduler.cancelManual();
+      return;
+    }
+    await scheduler.scheduleManualRepeating(
+      interval: reminderIntervalFor(intervalHours),
+      title: title,
+      body: body,
+    );
+  }
+
   /// Enables or disables reminders. Returns the resulting enabled state
   /// (false when the player denied the permission).
   Future<bool> setEnabled({
