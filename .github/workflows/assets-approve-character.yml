@@ -1,0 +1,65 @@
+name: ASSETS · Approve Character for Game
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "game_assets/approval_requests/characters/*.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: approve-character-assets
+  cancel-in-progress: false
+
+jobs:
+  approve:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Read approval request
+        id: request
+        shell: bash
+        run: |
+          request="$(find game_assets/approval_requests/characters -maxdepth 1 -name '*.json' -type f | sort | tail -n 1)"
+          test -n "$request"
+          character_id="$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["character_id"])' "$request")"
+          echo "character_id=$character_id" >> "$GITHUB_OUTPUT"
+          echo "Approval request: $request"
+      - name: Promote QA assets and synchronize runtime
+        run: |
+          python tool/assets/promote_character_assets.py --character-id "${{ steps.request.outputs.character_id }}"
+      - name: Validate runtime manifest
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          data=json.loads(Path("game_assets/runtime/manifest.json").read_text(encoding="utf-8"))
+          cid="${{ steps.request.outputs.character_id }}"
+          items=[x for x in data["assets"] if cid.lower() in x.get("sourceFile","").lower()]
+          if len(items) != 81:
+              raise SystemExit(f"Expected 81 runtime entries for {cid}, found {len(items)}")
+          if any(x.get("status") != "approved" or x.get("approval") != "approved" for x in items):
+              raise SystemExit("At least one runtime character asset is not approved.")
+          print(f"Validated {len(items)} approved runtime assets for {cid}.")
+          PY
+      - name: Commit approved game assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "game_assets/sprites/characters/${{ steps.request.outputs.character_id }}" game_assets/runtime
+          if git diff --cached --quiet; then
+            echo "No approval changes to commit."
+            exit 0
+          fi
+          git commit -m "Approve character sprites for game runtime"
+          git push origin main
