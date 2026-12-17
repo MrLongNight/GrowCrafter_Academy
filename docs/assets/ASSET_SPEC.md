@@ -133,7 +133,7 @@ Die manuell gestarteten Workflows (`.github/workflows/assets-process-one-scene.y
 - **Abgeschnittenes Motiv:** > 20 % opake Pixel direkt an einer ursprünglichen Zell-Schnittkante → `_FAIL`
 - **Außenschatten-Verdacht:** Weiche halbtransparente Grauschleier unterhalb/außerhalb der 2-px-Antialiasing-Kontur → `_FAIL`
 
-Alle Prüfergebnisse landen in `QA_REPORT.md` im jeweiligen Ordner + als Checkerboard-Kontaktbogen (und bei `two-pass` zusätzlich mit Alpha-Diagnose-Bögen) im Action-Artefakt. Erst deine manuelle Umbenennung von `_QA` → `_OK` schaltet ein Asset für den Runtime-Export (`assets/`) frei.
+Alle Prüfergebnisse landen in `QA_REPORT.md` im jeweiligen Ordner + als Checkerboard-Kontaktbogen (und bei `two-pass` zusätzlich mit Alpha-Diagnose-Bögen) im Action-Artefakt. Erst deine manuelle Umbenennung von `_QA` → `_OK` schaltet ein Asset für den Runtime-Export (`game_assets/runtime/`) frei.
 
 
 ---
