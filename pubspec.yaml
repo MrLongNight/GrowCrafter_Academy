@@ -88,6 +88,7 @@ flutter:
     - game_assets/runtime/scenes/S02_seedshop/l4_fx_light/
     - game_assets/runtime/sprites/
     - game_assets/runtime/sprites/characters/C01_character-male/
+    - game_assets/runtime/characters/C01_character-male/
     - game_assets/runtime/audio/equipment/
     - game_assets/runtime/audio/music/
     - game_assets/runtime/audio/sfx/
