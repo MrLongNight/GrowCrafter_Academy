@@ -27,10 +27,7 @@ class C01CharacterSprite extends StatelessWidget {
     builder: (context, constraints) {
       final width = constraints.maxWidth;
       final height = constraints.maxHeight;
-      if (!width.isFinite ||
-          !height.isFinite ||
-          width <= 0 ||
-          height <= 0) {
+      if (!width.isFinite || !height.isFinite || width <= 0 || height <= 0) {
         return const SizedBox.shrink();
       }
 
@@ -49,8 +46,7 @@ class C01CharacterSprite extends StatelessWidget {
           fit: BoxFit.contain,
           filterQuality: FilterQuality.medium,
           alignment: Alignment.center,
-          errorBuilder: (context, error, stackTrace) =>
-              const SizedBox.shrink(),
+          errorBuilder: (context, error, stackTrace) => const SizedBox.shrink(),
           key: key == null ? null : ValueKey<String>(key),
         );
         if (flipX) {
