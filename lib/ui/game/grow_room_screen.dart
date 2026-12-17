@@ -78,7 +78,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
 
   Future<void> _openGrowLink(GameState game) async {
     final raw = jsonDecode(
-      await rootBundle.loadString('assets/data/smart_monitor_capabilities.json'),
+      await rootBundle.loadString('game_assets/runtime/data/smart_monitor_capabilities.json'),
     ) as Map<String, Object?>;
     if (!mounted) return;
     final capabilities = SmartMonitorCapabilities.fromJson(raw);
@@ -524,10 +524,10 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
 
   Future<void> _openPlantSeedDialog(GameState game, int slot) async {
     final catalogJson = jsonDecode(
-      await rootBundle.loadString('assets/data/seedshop_catalog.json'),
+      await rootBundle.loadString('game_assets/runtime/data/seedshop_catalog.json'),
     ) as Map<String, Object?>;
     final mappingJson = jsonDecode(
-      await rootBundle.loadString('assets/data/seedshop_strain_mapping.json'),
+      await rootBundle.loadString('game_assets/runtime/data/seedshop_strain_mapping.json'),
     ) as Map<String, Object?>;
     if (!mounted) return;
     final catalog = ProductCatalog.fromJson(catalogJson);
