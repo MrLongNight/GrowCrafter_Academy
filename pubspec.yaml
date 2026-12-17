@@ -62,34 +62,34 @@ dev_dependencies:
 flutter:
   generate: true
   assets:
-    - assets/data/strains.json
-    - assets/data/course_unlock_map.json
-    - assets/data/catalog.json
-    - assets/data/skill_tree.json
-    - assets/data/growshop_catalog.json
-    - assets/data/seedshop_catalog.json
-    - assets/data/growshop_equipment_mapping.json
-    - assets/data/starter_setup.json
-    - assets/data/seedshop_strain_mapping.json
-    - assets/data/brand_registry.json
-    - assets/data/smart_monitor_capabilities.json
-    - assets/content/de/indoor_basics/
-    - assets/content/en/
-    - assets/manifest.json
-    - assets/scenes/
-    - assets/scenes/S01_growshop/l0_behind/
-    - assets/scenes/S01_growshop/l1_base/
-    - assets/scenes/S01_growshop/l2_dynamic/
-    - assets/scenes/S01_growshop/l3_occlusion/
-    - assets/scenes/S01_growshop/l4_fx_light/
-    - assets/scenes/S02_seedshop/l0_behind/
-    - assets/scenes/S02_seedshop/l1_base/
-    - assets/scenes/S02_seedshop/l2_dynamic/
-    - assets/scenes/S02_seedshop/l4_fx_light/
-    - assets/sprites/
-    - assets/audio/equipment/
-    - assets/audio/music/
-    - assets/audio/sfx/
+    - game_assets/runtime/data/strains.json
+    - game_assets/runtime/data/course_unlock_map.json
+    - game_assets/runtime/data/catalog.json
+    - game_assets/runtime/data/skill_tree.json
+    - game_assets/runtime/data/growshop_catalog.json
+    - game_assets/runtime/data/seedshop_catalog.json
+    - game_assets/runtime/data/growshop_equipment_mapping.json
+    - game_assets/runtime/data/starter_setup.json
+    - game_assets/runtime/data/seedshop_strain_mapping.json
+    - game_assets/runtime/data/brand_registry.json
+    - game_assets/runtime/data/smart_monitor_capabilities.json
+    - game_assets/runtime/content/de/indoor_basics/
+    - game_assets/runtime/content/en/
+    - game_assets/runtime/manifest.json
+    - game_assets/runtime/scenes/
+    - game_assets/runtime/scenes/S01_growshop/l0_behind/
+    - game_assets/runtime/scenes/S01_growshop/l1_base/
+    - game_assets/runtime/scenes/S01_growshop/l2_dynamic/
+    - game_assets/runtime/scenes/S01_growshop/l3_occlusion/
+    - game_assets/runtime/scenes/S01_growshop/l4_fx_light/
+    - game_assets/runtime/scenes/S02_seedshop/l0_behind/
+    - game_assets/runtime/scenes/S02_seedshop/l1_base/
+    - game_assets/runtime/scenes/S02_seedshop/l2_dynamic/
+    - game_assets/runtime/scenes/S02_seedshop/l4_fx_light/
+    - game_assets/runtime/sprites/
+    - game_assets/runtime/audio/equipment/
+    - game_assets/runtime/audio/music/
+    - game_assets/runtime/audio/sfx/
     - game_assets/logo/growcrafter_logo1_icon.svg
     - game_assets/logo/growcrafter_logo2_full.svg
     # Runtime media is approved-only: WebP images and OGG Vorbis audio; legacy drafts are never bundled.
