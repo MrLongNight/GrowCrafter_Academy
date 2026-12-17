@@ -72,20 +72,29 @@ def import_character_tree(source_root: str | Path, game_assets_root: str | Path,
 
 
 def locate_character_root(download_dir: str | Path, character_id: str | None = None) -> Path:
-    """Find the unique directory containing all ten expected character folders."""
+    """Find the downloaded collection root, allowing the selected folder to be nested."""
     root = Path(download_dir).resolve()
     required = (character_id,) if character_id else CHARACTER_FOLDERS
+    directories = [root, *[p for p in root.rglob("*") if p.is_dir()]]
     candidates = [
-        candidate for candidate in (root, *[p for p in root.rglob("*") if p.is_dir()])
+        candidate for candidate in directories
         if all((candidate / folder).is_dir() for folder in required)
     ]
-    if len(candidates) != 1:
-        raise ValueError(
-            "Expected exactly one downloaded directory containing all ten canonical "
-            f"character folders; found {len(candidates)}."
-        )
-    return candidates[0]
-
+    if len(candidates) == 1:
+        return candidates[0]
+    if character_id:
+        selected = [
+            directory for directory in directories
+            if directory.name == character_id
+            and any(path.is_file() for path in directory.rglob('*'))
+        ]
+        if len(selected) == 1:
+            return selected[0].parent
+    observed = [str(path.relative_to(root)) or '.' for path in directories]
+    raise ValueError(
+        f"Could not locate character folder(s) {", ".join(required)} in the Drive download. "
+        f"Found directories: {", ".join(observed[:80]) or "(none)"}."
+    )
 
 def sync_character_assets(folder_id: str, game_assets_root: str | Path,
                           workdir: str | Path, report_path: str | Path,
