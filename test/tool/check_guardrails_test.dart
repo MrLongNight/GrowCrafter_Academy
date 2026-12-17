@@ -34,7 +34,7 @@ void main() {
 
   test('does not treat numeric JSON values as forbidden identifiers', () async {
     await writeFile(
-      'assets/data/catalog.json',
+      'game_assets/runtime/data/catalog.json',
       '{"watts": 420, "xp_reward": 420, "name": "WhisperEC 420"}',
     );
     final violations = checkProject(project).join('\n');
@@ -79,16 +79,16 @@ void main() {
   });
 
   test('checks nested WebP names and exempts source', () async {
-    await writeFile('assets/nested/icon-bad.webp', 'bad');
-    await writeFile('assets/nested/shop_item_lampe_led.webp', 'good');
-    await writeFile('assets/source/icon.png', 'source');
+    await writeFile('game_assets/runtime/nested/icon-bad.webp', 'bad');
+    await writeFile('game_assets/runtime/nested/shop_item_lampe_led.webp', 'good');
+    await writeFile('game_assets/runtime/source/icon.png', 'source');
     final violations = checkProject(project).join('\n');
-    expect(violations, contains('assets/nested/icon-bad.webp'));
+    expect(violations, contains('game_assets/runtime/nested/icon-bad.webp'));
     expect(
       violations,
-      isNot(contains('assets/nested/shop_item_lampe_led.webp')),
+      isNot(contains('game_assets/runtime/nested/shop_item_lampe_led.webp')),
     );
-    expect(violations, isNot(contains('assets/source/icon.png')));
+    expect(violations, isNot(contains('game_assets/runtime/source/icon.png')));
     expect(
       violations,
       contains('runtime media must use lowercase ASCII snake_case'),
@@ -112,15 +112,15 @@ void main() {
   });
 
   test('blocks source and test PNG asset declarations', () async {
-    await writeFile('assets/source/source.png', 'source');
-    await writeFile('assets/sprites/sample_item_test.png', 'test');
+    await writeFile('game_assets/runtime/source/source.png', 'source');
+    await writeFile('game_assets/runtime/sprites/sample_item_test.png', 'test');
     await writeLines('pubspec.yaml', [
       'flutter:',
       '  assets:',
-      '    - assets/source/',
-      '    - assets/sprites/',
+      '    - game_assets/runtime/source/',
+      '    - game_assets/runtime/sprites/',
     ]);
-    expectViolation('assets/source/ must not be declared under flutter.assets');
+    expectViolation('game_assets/runtime/source/ must not be declared under flutter.assets');
     expectViolation('*_test.png must not be declared under flutter.assets');
   });
 }
