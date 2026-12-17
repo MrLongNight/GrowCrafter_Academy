@@ -1,4 +1,5 @@
 """Tests for the isolated character Drive importer."""
+import json
 import shutil
 import tempfile
 import unittest
