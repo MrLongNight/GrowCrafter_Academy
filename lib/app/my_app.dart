@@ -10,6 +10,8 @@ import 'package:growcrafter_academy/app/foreground_ticker.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
 import 'package:growcrafter_academy/app/orientation_controller.dart';
 import 'package:growcrafter_academy/app/reminder_service.dart';
+import 'package:growcrafter_academy/core/automation/smart_monitor_capabilities.dart';
+import 'package:growcrafter_academy/core/automation/smart_monitor_evaluator.dart';
 import 'package:growcrafter_academy/core/academy/academy_progress_service.dart';
 import 'package:growcrafter_academy/core/academy/academy_skill_tree.dart';
 import 'package:growcrafter_academy/core/economy/product_catalog.dart';
@@ -22,6 +24,8 @@ import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/sim/genetics/strain_catalog.dart';
 import 'package:growcrafter_academy/core/sim/genetics/strain_def.dart';
 import 'package:growcrafter_academy/core/sim/harvest/death_report.dart';
+import 'package:growcrafter_academy/core/sim/climate/room_climate.dart';
+import 'package:growcrafter_academy/core/sim/climate/tent_climate.dart';
 import 'package:growcrafter_academy/core/sim/plant_state.dart';
 import 'package:growcrafter_academy/core/sim/simulation_engine.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
@@ -130,6 +134,8 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
   bool _showIntro = false;
   AppLifecycleService? _lifecycle;
   SimulationEngine? _engine;
+  SmartMonitorEvaluator? _smartMonitorEvaluator;
+  final Map<SmartTelemetryChannel, DateTime> _smartAlertLastFiredAt = {};
   AcademySkillTree? _skillTree;
   final List<_AppRoute> _routes = [];
   final GlobalKey<NavigatorState> _navigatorKey = GlobalKey<NavigatorState>();
@@ -212,6 +218,9 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
     final skillTreeRaw = await rootBundle.loadString(
       'game_assets/runtime/data/skill_tree.json',
     );
+    final monitorCapabilitiesRaw = await rootBundle.loadString(
+      'game_assets/runtime/data/smart_monitor_capabilities.json',
+    );
     if (!mounted) return;
     final catalog = StrainCatalog.fromJsonString(source);
     final seedCatalog = ProductCatalog.fromJson(
@@ -222,6 +231,11 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
     );
     _skillTree = AcademySkillTree.fromJson(
       jsonDecode(skillTreeRaw) as Map<String, Object?>,
+    );
+    _smartMonitorEvaluator = SmartMonitorEvaluator(
+      capabilities: SmartMonitorCapabilities.fromJson(
+        jsonDecode(monitorCapabilitiesRaw) as Map<String, Object?>,
+      ),
     );
     final allStrains = <String, StrainDef>{
       for (final strain in catalog.availableForMvp) strain.id: strain,
@@ -236,6 +250,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
       clock: clock,
       engine: engine,
       onEvent: _queueGameEvent,
+      onStateUpdated: _evaluateSmartMonitorState,
       currentJob: _effectiveJob,
       utcOffsetFor: _effectiveUtcOffsetFor,
     );
@@ -670,6 +685,8 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
       utcOffsetFor: _effectiveUtcOffsetFor,
       onOpenHarvest: () => _pushRoute(_AppRoute.harvest),
       onPlayAudio: _playAudioCue,
+      onEnableSmartAlerts: _enableSmartAlerts,
+      onManualReminderChanged: _updateManualReminder,
     ),
     _AppRoute.harvest => Builder(
       builder: (routeContext) =>
@@ -932,6 +949,54 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
     if (!mounted) return;
     _remindersEnabled.value = result;
     _patchSettings((s) => s.copyWith(remindersEnabled: result));
+  }
+
+  Future<bool> _enableSmartAlerts() async =>
+      await _reminders?.enableSmartAlerts() ?? false;
+
+  Future<bool> _updateManualReminder(int? hours) async {
+    final texts = _reminderTexts();
+    return await _reminders?.setManualReminder(
+          intervalHours: hours,
+          title: texts.reminder_notification_title,
+          body: texts.reminder_notification_body,
+        ) ??
+        false;
+  }
+
+  void _evaluateSmartMonitorState(GameState state) {
+    final evaluator = _smartMonitorEvaluator;
+    if (evaluator == null || !(_reminders?.smartAlertsEnabled ?? false)) {
+      return;
+    }
+    final rawClimate = state.room.additionalFields['tentClimate'];
+    if (rawClimate is! Map) return;
+    final TentClimate tentClimate;
+    try {
+      tentClimate = TentClimate.fromJson(
+        Map<String, Object?>.from(rawClimate),
+      );
+    } on FormatException {
+      return;
+    }
+    final nowUtc = SimClock.fromState(state.sim).simNow;
+    final roomClimate = RoomClimate.at(
+      baseline: state.room.environment,
+      simTimeUtc: nowUtc,
+    );
+    final events = evaluator.evaluate(
+      nowUtc: nowUtc,
+      equipment: state.room.equipment,
+      roomClimate: roomClimate,
+      tentClimate: tentClimate,
+      plants: state.plants,
+      config: state.smartMonitor,
+      lastFiredAt: _smartAlertLastFiredAt,
+    );
+    for (final event in events) {
+      _smartAlertLastFiredAt[event.channel] = event.occurredAtUtc;
+      unawaited(_reminders?.showSmartAlert(event));
+    }
   }
 
   Future<void> _updateReminderInterval(int hours) async {
