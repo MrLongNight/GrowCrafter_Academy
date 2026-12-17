@@ -7,6 +7,12 @@ from sync_character_assets import CHARACTER_FOLDERS, import_character_tree, vali
 
 
 class CharacterImportTests(unittest.TestCase):
+    def test_canonical_source_folder_ids_use_hyphen_before_gender(self):
+        self.assertEqual(CHARACTER_FOLDERS, tuple(
+            [f"C{i:02d}_character-male" for i in range(1, 6)]
+            + [f"C{i:02d}_character-female" for i in range(1, 6)]
+        ))
+
     def make_source(self, root: Path) -> Path:
         root.mkdir(parents=True)
         for folder in CHARACTER_FOLDERS:
