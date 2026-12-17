@@ -49,7 +49,7 @@ void main() {
   test('rejects prohibited identifiers and asset IDs', () async {
     await writeFile('lib/core/economy/seller.dart', 'const sellerCount = 1;\n');
     await writeFile(
-      'assets/data/catalog.json',
+      'game_assets/runtime/data/catalog.json',
       '{"items":[{"id":"dealFlow"}]}',
     );
 
@@ -99,7 +99,7 @@ Widget preview() => const Text('Preview');
   });
 
   test('rejects non-WebP runtime image assets', () async {
-    await writeFile('assets/images/scene.png', 'placeholder');
+    await writeFile('game_assets/runtime/images/scene.png', 'placeholder');
 
     final violations = checkProject(project);
 
@@ -110,9 +110,9 @@ Widget preview() => const Text('Preview');
   });
 
   test('accepts canonical WebP and OGG runtime media', () async {
-    await writeFile('assets/sprites/pot_ingame.webp', 'webp');
-    await writeFile('assets/scenes/cleanplate_full.webp', 'webp');
-    await writeFile('assets/audio/sfx/door_close_oneshot.ogg', 'ogg');
+    await writeFile('game_assets/runtime/sprites/pot_ingame.webp', 'webp');
+    await writeFile('game_assets/runtime/scenes/cleanplate_full.webp', 'webp');
+    await writeFile('game_assets/runtime/audio/sfx/door_close_oneshot.ogg', 'ogg');
     expect(checkProject(project), isEmpty);
   });
 
