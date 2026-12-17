@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import hashlib
+import io
 import json
 import sys
 import tempfile
+from contextlib import redirect_stdout
 import unittest
 from pathlib import Path
 
@@ -19,6 +21,13 @@ class VerifyAudioChecksumsTest(unittest.TestCase):
         errors = verify_audio_tree(audio_root)
         self.assertEqual(errors, [])
         self.assertEqual(main(["--root", str(audio_root)]), 0)
+
+    def test_summary_does_not_claim_per_file_license_verification(self) -> None:
+        audio_root = Path(__file__).resolve().parents[2] / "game_assets" / "audio"
+        output = io.StringIO()
+        with redirect_stdout(output):
+            self.assertEqual(main(["--root", str(audio_root)]), 0)
+        self.assertIn("does not verify per-file licensing", output.getvalue())
 
     def test_corrupted_file_fails(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
