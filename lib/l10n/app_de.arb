@@ -1048,11 +1048,11 @@
   "@character_selection_description": {
     "description": "Localized label or message used by the Game-First comic interface."
   },
-  "character_selection_name": "Alex",
+  "character_selection_name": "MVP-Charakter",
   "@character_selection_name": {
     "description": "Localized label or message used by the Game-First comic interface."
   },
-  "character_selection_character_description": "Ich begleite dich durch dein Zuhause und deine Academy.",
+  "character_selection_character_description": "Dein Charakter begleitet dich durch dein Zuhause und deine Academy.",
   "@character_selection_character_description": {
     "description": "Localized label or message used by the Game-First comic interface."
   },
