@@ -678,3 +678,6 @@ Ein Update ist erforderlich, sobald ein Task begonnen, ein Arbeitspaket geliefer
 - IMPORT_SUMMARY.md als verbindlichen menschenlesbaren Import-/QA-Bericht neu strukturiert; Status, Paketumfang, Manifest-Vorgaben, Import- und Freigabe-Gates dokumentiert.
 - Prompt für zusätzliche Stadt-Animationen wird als separates Produktionsbriefing ergänzt.
 - Einschränkung: aktueller Importer akzeptiert exakt elf Basisdateien. Neue Animationen dürfen erst nach Implementierung eines dynamischen animation_overlays-Importzweigs in denselben Importordner gelegt werden.
+
+- Produktionsbriefing CITY_MAP_ANIMATION_OVERLAYS_PROMPT.md ergänzt: vier getrennte Loops (Fußgänger, Fahrradfahrer, Parkbrunnen, Dach-Dampf) mit Grid, Frame-Anzahl, FPS, Pivot, Render-Layer und Alpha-Regeln.
+- Neue Animationen bleiben außerhalb des bestehenden elf-Dateien-Imports, bis der Importer um dynamische animation_overlays-Unterstützung erweitert ist.
