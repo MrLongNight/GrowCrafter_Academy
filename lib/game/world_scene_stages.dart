@@ -19,7 +19,11 @@ final class WorldSceneLabels {
     required this.apartmentDoor,
     required this.startShift,
     required this.disposeSurplus,
+    this.sceneTitle = '',
   });
+
+  /// Current scene title supplied by the localized app layer.
+  final String sceneTitle;
 
   /// Living-room scene title.
   final String livingRoom;
@@ -84,6 +88,22 @@ class WorldSceneStages extends StatelessWidget {
         registry.findSceneFile(sceneId, 'cleanplate_full.webp') ??
         registry.findSceneFile(sceneId, 'opposite_view_full.webp');
     final isLivingRoom = scene == SceneId.s03Wohnzimmer;
+    final isCityScene = switch (scene) {
+      SceneId.s05Stadtstrasse01 ||
+      SceneId.s06Stadtstrasse02 ||
+      SceneId.s08Stadtpark => true,
+      _ => false,
+    };
+    final dayPeriod = SceneManager.dayPeriodForHour(hourOfDay);
+    final skySceneId = scene == SceneId.s08Stadtpark
+        ? SceneId.s06Stadtstrasse02.folderName
+        : sceneId;
+    final sky = isCityScene
+        ? registry.findSceneFile(
+            skySceneId,
+            'sky_${dayPeriod.name}_full.webp',
+          )
+        : null;
     final window = isLivingRoom
         ? registry.findSceneFile(
             sceneId,
@@ -92,14 +112,12 @@ class WorldSceneStages extends StatelessWidget {
                 : 'window_view_night_full.webp',
           )
         : null;
-    final light = isLivingRoom && hourOfDay >= 6 && hourOfDay < 18
-        ? registry.findSceneFile(sceneId, 'sunbeams_day_full.webp')
-        : null;
+    final light = _sceneLight(registry, scene, hourOfDay, dayPeriod);
     final title = switch (scene) {
       SceneId.s03Wohnzimmer => labels.livingRoom,
       SceneId.s09JobLager => labels.jobWarehouse,
       SceneId.s10Entsorgung => labels.disposalStation,
-      _ => labels.assetFallback,
+      _ => labels.sceneTitle.isEmpty ? labels.assetFallback : labels.sceneTitle,
     };
 
     return ClipRect(
@@ -109,6 +127,13 @@ class WorldSceneStages extends StatelessWidget {
         child: Stack(
           fit: StackFit.expand,
           children: [
+            if (sky != null)
+              Image.asset(
+                sky.file,
+                fit: BoxFit.cover,
+                key: const Key('world-stage-sky'),
+                errorBuilder: (_, _, _) => const SizedBox.shrink(),
+              ),
             if (window != null)
               Image.asset(
                 window.file,
@@ -139,6 +164,34 @@ class WorldSceneStages extends StatelessWidget {
       ),
     );
   }
+}
+
+AssetManifestEntry? _sceneLight(
+  AssetRegistry registry,
+  SceneId scene,
+  int hourOfDay,
+  SceneDayPeriod dayPeriod,
+) {
+  final selection = switch (scene) {
+    SceneId.s03Wohnzimmer when hourOfDay >= 6 && hourOfDay < 18 =>
+      (scene.folderName, 'sunbeams_day_full.webp'),
+    SceneId.s05Stadtstrasse01 when hourOfDay >= 6 && hourOfDay < 10 =>
+      (scene.folderName, 'sunbeams_morning_full.webp'),
+    SceneId.s05Stadtstrasse01 when dayPeriod == SceneDayPeriod.night =>
+      (scene.folderName, 'street_night_lamps_full.webp'),
+    SceneId.s06Stadtstrasse02
+        when dayPeriod == SceneDayPeriod.day && hourOfDay >= 12 =>
+      (scene.folderName, 'sunbeams_afternoon_full.webp'),
+    SceneId.s06Stadtstrasse02 when dayPeriod == SceneDayPeriod.night =>
+      (scene.folderName, 'shopwindows_lamps_night_full.webp'),
+    SceneId.s08Stadtpark when dayPeriod == SceneDayPeriod.day =>
+      (scene.folderName, 'park_sunbeams_day_full.webp'),
+    SceneId.s08Stadtpark when dayPeriod != SceneDayPeriod.day =>
+      (scene.folderName, 'park_lamps_dusk_night_full.webp'),
+    _ => null,
+  };
+  if (selection == null) return null;
+  return registry.findSceneFile(selection.$1, selection.$2);
 }
 
 class _FallbackScene extends StatelessWidget {
