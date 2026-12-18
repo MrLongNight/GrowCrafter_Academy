@@ -39,6 +39,10 @@ void main() {
       'S02_seedshop',
       'S03_wohnzimmer',
       'S04_schlafzimmer_growzelt',
+      'S05_stadtstrasse_01',
+      'S06_stadtstrasse_02',
+      'S07_balkon',
+      'S08_stadtpark',
       'S09_job_lager',
       'S10_entsorgung',
     ]);
