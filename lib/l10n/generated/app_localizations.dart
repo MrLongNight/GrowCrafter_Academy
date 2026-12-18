@@ -1618,6 +1618,12 @@ abstract class AppLocalizations {
   /// **'Platzieren'**
   String get dmi_growshop_install;
 
+  /// Removes installed equipment from the grow room.
+  String get dmi_growshop_remove_equipment;
+
+  /// Confirmation shown after installed equipment was removed.
+  String get dmi_growshop_equipment_removed;
+
   /// No description provided for @dmi_growshop_complete_the_required_academy_unit.
   ///
   /// In de, this message translates to:
@@ -3174,10 +3180,4 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
     'on GitHub with a reproducible sample app and the gen-l10n configuration '
     'that was used.',
   );
-
-  /// Removes installed equipment from the grow room.
-  String get dmi_growshop_remove_equipment;
-
-  /// Confirmation shown after installed equipment was removed.
-  String get dmi_growshop_equipment_removed;
 }
