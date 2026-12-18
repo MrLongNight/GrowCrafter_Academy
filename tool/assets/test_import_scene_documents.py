@@ -634,5 +634,64 @@ class SceneDocumentImportTests(unittest.TestCase):
             self.assertEqual(layouts["tv_boot_langdumm"], "single_sequence")
 
 
+
+    def test_infers_loop_layouts_from_paired_markdown_frame_table(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            source = base / "transfer"
+            source.mkdir()
+            root = base / "game_assets"
+            common = {
+                "layer": "l2_dynamic",
+                "size_class": "l",
+                "background": "magenta_#FF00FF",
+                "blend_mode": "normal",
+                "anchor": "bottom_center",
+            }
+            manifest = {
+                "scene_id": "S08_stadtpark",
+                "assets": [
+                    {
+                        **common,
+                        "id": "buddy_alex_idle_handover",
+                        "repo_target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/buddy_alex_idle_handover__loop4x2__l_NEW.png",
+                        "mode": "loop4x2",
+                        "grid_or_frames": "4x2",
+                        "frame_count": 8,
+                    },
+                    {
+                        **common,
+                        "id": "patrol_officer_walk",
+                        "repo_target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/patrol_officer_walk__loop3x2__l_NEW.png",
+                        "mode": "loop3x2",
+                        "grid_or_frames": "3x2",
+                        "frame_count": 6,
+                    },
+                ],
+            }
+            guide = (
+                "| Nr. | Layer | Ziel-Dateiname | Raster / Frames | Größe |\\n"
+                "|---:|---|---|---|---|\\n"
+                "| 05 | `l2_dynamic` | `buddy_alex_idle_handover__loop4x2__l_NEW.png` | `4x2` (2×4f) | `l` |\\n"
+                "| 09 | `l2_dynamic` | `patrol_officer_walk__loop3x2__l_NEW.png` | `3x2` (6f) | `l` |\\n"
+            )
+            (source / "S08_stadtpark_manifest.json").write_text(
+                json.dumps(manifest), encoding="utf-8"
+            )
+            (source / "S08_stadtpark_summary.md").write_text(
+                guide, encoding="utf-8"
+            )
+
+            import_scene_documents(source, root, scene_id="S08_stadtpark")
+
+            imported = json.loads(
+                (root / "scenes/S08_stadtpark/ASSET_MANIFEST.json").read_text(
+                    encoding="utf-8"
+                )
+            )
+            layouts = {asset["id"]: asset["layout"] for asset in imported["assets"]}
+            self.assertEqual(layouts["buddy_alex_idle_handover"], "row_groups")
+            self.assertEqual(layouts["patrol_officer_walk"], "single_sequence")
+
 if __name__ == "__main__":
     unittest.main()
