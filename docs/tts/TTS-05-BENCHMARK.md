@@ -1,6 +1,6 @@
 # TTS-05 – Zugang, Lizenz, Benchmark und Runner
 
-Stand: 2026-12-18. Dieser Workstream ist P1 und nicht release-blockierend.
+Stand: 2026-12-19. Dieser Workstream ist P1 und nicht release-blockierend.
 
 ## A01 – Zugang und Modellvergleich
 
@@ -111,3 +111,5 @@ python audio/voice_samples/tts_action_runner.py --manifest audio/voice_samples/t
 - Ergebnis Lauf #9: **14 Tests bestanden** (10 Runner-Tests + 4 Hörpaket-Tests); Syntaxprüfung und 20/20 Benchmark-Dry-run erfolgreich.
 - Dry-run bestätigte 20 geplante Jobs, 0 Fehler und 0 erzeugte WAV-Dateien. Die neuen Hörpaket-Tests erzeugen ausschließlich synthetische PCM-Testdaten im temporären Testverzeichnis; kein TTS-Modell wird geladen.
 - Die manuellen Actions bleiben geschützt; Run #9 war ausschließlich der kostengünstige CI-Testworkflow.
+
+- **Aktueller verifizierter CI-Lauf:** Run ID `50406506613`, Commit `1336dcd0953d58ae9304071514febf0971dfaa15` (`Assert persistent backend WAV validity in tests`). Job `Python runner and audition-pack tests` vollständig abgeschlossen mit `success`; Syntaxprüfung, 20/20 Benchmark-Dry-run und **16 Tests bestanden** (12 Runner-Tests + 4 Hörpaket-Tests). Der Dry-run plante 20 Jobs, erzeugte 0 Audiodateien und lud kein Modell. [Workflow-Lauf](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/50406506613) · [Commit](https://github.com/MrLongNight/GrowCrafter_Academy/commit/1336dcd0953d58ae9304071514febf0971dfaa15).
