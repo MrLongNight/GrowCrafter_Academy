@@ -122,6 +122,7 @@ def sync(
     manifest=None,
     run_check=True,
     strict=False,
+    scene_ids: list[str] | None = None,
 ):
     root = Path(root).resolve()
     runtime = Path(runtime).resolve()
@@ -129,6 +130,15 @@ def sync(
         raise FileNotFoundError(root)
     manifest = Path(manifest).resolve() if manifest else runtime / "manifest.json"
     _check_pubspec(pubspec)
+
+    selected_scenes = set(scene_ids) if scene_ids is not None else None
+    if selected_scenes is not None and any(not scene_id or "/" in scene_id or "\\\\" in scene_id for scene_id in selected_scenes):
+        raise ValueError("Scene IDs must be non-empty folder names.")
+
+    def in_scope(source_rel: str) -> bool:
+        return selected_scenes is None or any(
+            source_rel.startswith(f"scenes/{scene_id}/") for scene_id in selected_scenes
+        )
 
     staged = []
     warnings = []
@@ -141,6 +151,8 @@ def sync(
             if not source.is_file():
                 continue
             source_rel = source.relative_to(root).as_posix()
+            if not in_scope(source_rel):
+                continue
             dest_rel = _runtime_rel(source_rel)
             if dest_rel is None:
                 continue
@@ -205,7 +217,18 @@ def sync(
 
     data["assets"] = [
         item for item in data["assets"]
-        if not isinstance(item, dict) or item.get("managedBy") != "game_assets_sync"
+        if not isinstance(item, dict)
+        or item.get("managedBy") != "game_assets_sync"
+        or not (
+            in_scope(str(item.get("sourceFile", "")))
+            if item.get("sourceFile")
+            else selected_scenes is None or (
+                isinstance(item.get("file"), str) and any(
+                    item["file"].startswith(f"{runtime_prefix}scenes/{scene_id}/")
+                    for scene_id in selected_scenes
+                )
+            )
+        )
     ]
     for source, destination, source_rel, dest_rel, runtime_metadata in staged:
         destination.parent.mkdir(parents=True, exist_ok=True)
@@ -256,8 +279,9 @@ def main() -> int:
     parser.add_argument("--manifest")
     parser.add_argument("--skip-dart-check", action="store_true")
     parser.add_argument("--strict", action="store_true", help="Reject missing or stale asset metadata")
+    parser.add_argument("--scene-ids", nargs="+", help="Synchronize only these scene folders; preserve all other runtime assets")
     args = parser.parse_args()
-    sync(args.root, args.runtime, args.pubspec, args.manifest, not args.skip_dart_check, args.strict)
+    sync(args.root, args.runtime, args.pubspec, args.manifest, not args.skip_dart_check, args.strict, args.scene_ids)
     return 0
 
 
