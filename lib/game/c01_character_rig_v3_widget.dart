@@ -37,10 +37,9 @@ class _C01CharacterRigV3WidgetState extends State<C01CharacterRigV3Widget> {
   static const _spriteRoot =
       'game_assets/C01_character-male_import_package/sprites/';
 
-  late final Future<Map<String, dynamic>> _config =
-      rootBundle.loadString(_rigPath).then(
-            (raw) => jsonDecode(raw) as Map<String, dynamic>,
-          );
+  late final Future<Map<String, dynamic>> _config = rootBundle
+      .loadString(_rigPath)
+      .then((raw) => jsonDecode(raw) as Map<String, dynamic>);
 
   double _rad(double degrees) => degrees * math.pi / 180.0;
 
@@ -76,17 +75,17 @@ class _C01CharacterRigV3WidgetState extends State<C01CharacterRigV3Widget> {
   Widget _buildRig(Map<String, dynamic> config, double width, double height) {
     final sprites = config['sprites'] as Map<String, dynamic>;
     final skeleton = config['skeleton'] as Map<String, dynamic>;
-    final bonesJson =
-        skeleton['bones_topological_order'] as List<dynamic>;
+    final bonesJson = skeleton['bones_topological_order'] as List<dynamic>;
     final scale = height / 480.0;
     final animationName = widget.walking ? 'walk' : 'idle';
-    final animation = (config['animations'] as Map<String, dynamic>)[
-        animationName] as Map<String, dynamic>;
+    final animation =
+        (config['animations'] as Map<String, dynamic>)[animationName]
+            as Map<String, dynamic>;
     final pose = widget.actionPose;
     final angles = <String, double>{};
-    final omega = (animation[widget.walking
-                ? 'omega_rad_s'
-                : 'torso_scale_y_omega'] as num)
+    final omega =
+        (animation[widget.walking ? 'omega_rad_s' : 'torso_scale_y_omega']
+                as num)
             .toDouble();
     final phase = widget.walking ? widget.phase : widget.phase * omega;
     final wave = math.sin(phase);
@@ -94,22 +93,20 @@ class _C01CharacterRigV3WidgetState extends State<C01CharacterRigV3Widget> {
     if (widget.walking) {
       final thighAmp = (animation['thigh_amp_deg'] as num).toDouble();
       final shinMax = (animation['shin_bend_max_deg'] as num).toDouble();
-      final shoeRatio =
-          ((animation['shoe_counter_ratio'] ?? 0.85) as num).toDouble();
+      final shoeRatio = ((animation['shoe_counter_ratio'] ?? 0.85) as num)
+          .toDouble();
       for (final side in ['front', 'back']) {
         final p = side == 'front' ? phase : phase + math.pi;
         final thighDeg = -thighAmp * math.sin(p);
         final shinDeg = shinMax * math.max(0.0, math.cos(p));
         angles['leg_${side}_thigh'] = _rad(thighDeg);
         angles['leg_${side}_shin'] = _rad(shinDeg);
-        angles['leg_${side}_shoe'] =
-            _rad(-(thighDeg + shinDeg) * shoeRatio);
+        angles['leg_${side}_shoe'] = _rad(-(thighDeg + shinDeg) * shoeRatio);
       }
       final armAmp = (animation['arm_upper_amp_deg'] as num).toDouble();
-      final forearmBase =
-          (animation['arm_forearm_base_deg'] as num).toDouble();
-      final forearmSwing =
-          (animation['arm_forearm_swing_deg'] as num).toDouble();
+      final forearmBase = (animation['arm_forearm_base_deg'] as num).toDouble();
+      final forearmSwing = (animation['arm_forearm_swing_deg'] as num)
+          .toDouble();
       for (final side in ['front', 'back']) {
         final p = side == 'front' ? phase : phase + math.pi;
         angles['arm_${side}_upper'] = _rad(armAmp * math.sin(p));
@@ -117,24 +114,17 @@ class _C01CharacterRigV3WidgetState extends State<C01CharacterRigV3Widget> {
           forearmBase + forearmSwing * math.max(0.0, -math.sin(p)),
         );
       }
-      angles['torso'] = _rad(
-        ((animation['torso_deg'] ?? 0) as num).toDouble(),
-      );
-      angles['head'] = _rad(
-        ((animation['head_deg'] ?? 0) as num).toDouble(),
-      );
+      angles['torso'] = _rad(((animation['torso_deg'] ?? 0) as num).toDouble());
+      angles['head'] = _rad(((animation['head_deg'] ?? 0) as num).toDouble());
     } else {
       final armAmp = (animation['arm_upper_deg_amp'] as num).toDouble();
       angles['arm_front_upper'] = _rad(armAmp * wave);
       angles['arm_back_upper'] = _rad(-armAmp * wave);
-      final forearm = _rad(
-        (animation['arm_forearm_deg'] as num).toDouble(),
-      );
+      final forearm = _rad((animation['arm_forearm_deg'] as num).toDouble());
       angles['arm_front_forearm'] = forearm;
       angles['arm_back_forearm'] = forearm;
       angles['head'] = _rad(
-        (animation['head_deg_amp'] as num).toDouble() *
-            math.sin(phase * 0.7),
+        (animation['head_deg_amp'] as num).toDouble() * math.sin(phase * 0.7),
       );
     }
 
@@ -181,8 +171,8 @@ class _C01CharacterRigV3WidgetState extends State<C01CharacterRigV3Widget> {
       final attachJson = id == 'face_eyes'
           ? view['face_eyes_attach'] as List<dynamic>
           : id == 'face_mouth'
-              ? view['face_mouth_attach'] as List<dynamic>
-              : bone['attach_on_parent'] as List<dynamic>;
+          ? view['face_mouth_attach'] as List<dynamic>
+          : bone['attach_on_parent'] as List<dynamic>;
       final pivot = C01Vector2(
         (pivotJson[0] as num).toDouble(),
         (pivotJson[1] as num).toDouble(),
@@ -204,34 +194,34 @@ class _C01CharacterRigV3WidgetState extends State<C01CharacterRigV3Widget> {
                       math.sin(phase),
             )
           : C01Vector2.one;
-      transforms.add(C01RigBone(
-        id: id,
-        parentId: bone['parent'] as String?,
-        spriteId: spriteId,
-        zIndex: (bone['z_index'] as num).toInt(),
-        pivot: pivot,
-        attachOnParent: attach,
-        tint: tint,
-        localAngleRad: angles[id] ?? 0,
-        baseRotationRad: useWrist
-            ? _rad(((meta['base_rotation_deg'] ?? 0) as num).toDouble())
-            : 0,
-        attachmentPivot: useWrist && wristJson != null
-            ? C01Vector2(
-                (wristJson[0] as num).toDouble(),
-                (wristJson[1] as num).toDouble(),
-              )
-            : null,
-        localOffset: C01Vector2(
-          (offsetJson[0] as num).toDouble(),
-          (offsetJson[1] as num).toDouble() -
-              (id == 'pelvis' ? (pose?.bodyBob ?? 0) * 480 : 0) -
-              (id == 'arm_front_hand'
-                  ? (pose?.handReach ?? 0) * 12
-                  : 0),
+      transforms.add(
+        C01RigBone(
+          id: id,
+          parentId: bone['parent'] as String?,
+          spriteId: spriteId,
+          zIndex: (bone['z_index'] as num).toInt(),
+          pivot: pivot,
+          attachOnParent: attach,
+          tint: tint,
+          localAngleRad: angles[id] ?? 0,
+          baseRotationRad: useWrist
+              ? _rad(((meta['base_rotation_deg'] ?? 0) as num).toDouble())
+              : 0,
+          attachmentPivot: useWrist && wristJson != null
+              ? C01Vector2(
+                  (wristJson[0] as num).toDouble(),
+                  (wristJson[1] as num).toDouble(),
+                )
+              : null,
+          localOffset: C01Vector2(
+            (offsetJson[0] as num).toDouble(),
+            (offsetJson[1] as num).toDouble() -
+                (id == 'pelvis' ? (pose?.bodyBob ?? 0) * 480 : 0) -
+                (id == 'arm_front_hand' ? (pose?.handReach ?? 0) * 12 : 0),
+          ),
+          localScale: localScale,
         ),
-        localScale: localScale,
-      ));
+      );
       boneVisibility[id] =
           visibleFace || (id != 'face_eyes' && id != 'face_mouth');
     }
@@ -249,18 +239,14 @@ class _C01CharacterRigV3WidgetState extends State<C01CharacterRigV3Widget> {
       final size = sizes[bone.spriteId]!;
       final w = size.width * scale * transform.worldScale.x;
       final h = size.height * scale * transform.worldScale.y;
-      final left = width / 2 +
-          transform.worldPosition.x * scale -
-          bone.pivot.x * w;
-      final top = height +
-          transform.worldPosition.y * scale -
-          bone.pivot.y * h;
+      final left =
+          width / 2 + transform.worldPosition.x * scale - bone.pivot.x * w;
+      final top = height + transform.worldPosition.y * scale - bone.pivot.y * h;
       Widget image = Image.asset(
         _spriteRoot + file,
         fit: BoxFit.fill,
         filterQuality: FilterQuality.medium,
-        errorBuilder: (context, error, stackTrace) =>
-            const SizedBox.shrink(),
+        errorBuilder: (context, error, stackTrace) => const SizedBox.shrink(),
       );
       if (bone.tint != null) {
         image = ColorFiltered(
@@ -274,20 +260,13 @@ class _C01CharacterRigV3WidgetState extends State<C01CharacterRigV3Widget> {
       if (transform.worldAngleRad != 0) {
         image = Transform.rotate(
           angle: transform.worldAngleRad,
-          alignment: Alignment(
-            bone.pivot.x * 2 - 1,
-            bone.pivot.y * 2 - 1,
-          ),
+          alignment: Alignment(bone.pivot.x * 2 - 1, bone.pivot.y * 2 - 1),
           child: image,
         );
       }
-      layers.add(Positioned(
-        left: left,
-        top: top,
-        width: w,
-        height: h,
-        child: image,
-      ));
+      layers.add(
+        Positioned(left: left, top: top, width: w, height: h, child: image),
+      );
     }
     return Stack(
       key: const Key('c01-character-modular-rig'),
