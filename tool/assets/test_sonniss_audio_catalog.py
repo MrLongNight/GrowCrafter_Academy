@@ -10,6 +10,10 @@ class SonnissCatalogTests(unittest.TestCase):
         self.assertNotIn("fans_ventilation", classify("Fantasy Game Inventory.wav"))
         self.assertNotIn("fans_ventilation", classify("Fan Speed Dial Fast.wav"))
         self.assertIn("controller_switch_relay", classify("Fan Speed Dial Fast.wav"))
+        self.assertIn("water", classify("Campfire Water from Bottle Pour.wav"))
+        self.assertIn("water", classify("Spray Bottle, Spray 1.wav"))
+        self.assertNotIn("water", classify("Water Polo League Match.wav"))
+        self.assertNotIn("water", classify("Water Liquid Impact Bubble Sci Fi Hit.wav"))
     def test_tracklist_parser_skips_2023_preamble_rows(self):
         csv_text = "GAME AUDIO BUNDLE 2023 - TRACKLIST,,,,\n,,,,\nFILENAME,LIBRARY NAME,SUPPLIER,URL\nZip Pull.wav,Foley,Creator,https://example.test/library\n"
         rows = parse_tracklist_csv(csv_text, "2023")
