@@ -68,8 +68,7 @@ void main() {
       findsOneWidget,
     );
     expect(find.byKey(const Key('c01-torso')), findsOneWidget);
-    expect(find.byKey(const Key('c01-head')), findsOneWidget,
-    );
+    expect(find.byKey(const Key('c01-head')), findsOneWidget);
   });
 
   testWidgets('preserves existing appearance fields and renders English copy', (
