@@ -114,7 +114,11 @@ void main() {
   ) async {
     final registry = _registry([
       _entry('S06_stadtstrasse_02', 'l1_base', 'cleanplate_full.webp'),
-      _entry('S06_stadtstrasse_02', 'l2_dynamic', 'cafe_street_furniture_01_trans.webp'),
+      _entry(
+        'S06_stadtstrasse_02',
+        'l2_dynamic',
+        'cafe_street_furniture_01_trans.webp',
+      ),
       for (var frame = 1; frame <= 6; frame++)
         _entry(
           'S06_stadtstrasse_02',
@@ -158,9 +162,15 @@ void main() {
       ),
     );
 
-    expect(find.byKey(const Key('world-stage-l2-cafe-furniture')), findsOneWidget);
+    expect(
+      find.byKey(const Key('world-stage-l2-cafe-furniture')),
+      findsOneWidget,
+    );
     expect(find.byKey(const Key('world-stage-l2-pedestrian')), findsOneWidget);
-    expect(find.byKey(const Key('world-stage-l3-urban-foreground-3')), findsOneWidget);
+    expect(
+      find.byKey(const Key('world-stage-l3-urban-foreground-3')),
+      findsOneWidget,
+    );
     expect(tester.takeException(), isNull);
   });
 
@@ -169,8 +179,16 @@ void main() {
   ) async {
     final registry = _registry([
       _entry('S08_stadtpark', 'l1_base', 'cleanplate_full.webp'),
-      _entry('S08_stadtpark', 'l2_dynamic', 'hangout_structures_xl_01_trans.webp'),
-      _entry('S08_stadtpark', 'l2_dynamic', 'hangout_furniture_m_01_trans.webp'),
+      _entry(
+        'S08_stadtpark',
+        'l2_dynamic',
+        'hangout_structures_xl_01_trans.webp',
+      ),
+      _entry(
+        'S08_stadtpark',
+        'l2_dynamic',
+        'hangout_furniture_m_01_trans.webp',
+      ),
       for (var frame = 1; frame <= 6; frame++)
         _entry(
           'S08_stadtpark',
@@ -222,11 +240,20 @@ void main() {
       ),
     );
 
-    expect(find.byKey(const Key('world-stage-l2-hangout-structure')), findsOneWidget);
-    expect(find.byKey(const Key('world-stage-l2-hangout-furniture')), findsOneWidget);
+    expect(
+      find.byKey(const Key('world-stage-l2-hangout-structure')),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const Key('world-stage-l2-hangout-furniture')),
+      findsOneWidget,
+    );
     expect(find.byKey(const Key('world-stage-l2-patrol')), findsOneWidget);
     expect(find.byKey(const Key('world-stage-l2-buddy-alex')), findsOneWidget);
-    expect(find.byKey(const Key('world-stage-l3-park-cover-foreground-2')), findsOneWidget);
+    expect(
+      find.byKey(const Key('world-stage-l3-park-cover-foreground-2')),
+      findsOneWidget,
+    );
     expect(tester.takeException(), isNull);
   });
 
