@@ -52,6 +52,40 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('world HUD opens backpack inventory and GrowLink directly', (
+    tester,
+  ) async {
+    tester.binding.platformDispatcher.localesTestValue = const [Locale('de')];
+    addTearDown(tester.binding.platformDispatcher.clearLocalesTestValue);
+
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: const MyApp(enableLifecycle: false, enableIntro: false),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('menu-new-game')));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('world-hud-backpack')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('shop-inventory')), findsOneWidget);
+    expect(find.byKey(const Key('shop-inventory-tab')), findsOneWidget);
+
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('world-stage-S03_wohnzimmer')), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('world-hud-growlink')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('growlink-no-sensor')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('persists selected language in GameState.settings.language', (
     tester,
   ) async {
