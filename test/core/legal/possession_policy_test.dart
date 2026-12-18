@@ -27,6 +27,33 @@ void main() {
     });
   });
 
+  group('storedDryWeightFromSaveRecords', () {
+    test('counts stored and completed batches but not active batches', () {
+      final total = storedDryWeightFromSaveRecords([
+        {'id': 'stored', 'stage': 'stored', 'storedWeightGrams': 31.5},
+        {'id': 'completed', 'stage': 'completed', 'storedWeightGrams': 20.0},
+        {'id': 'drying', 'stage': 'drying', 'storedWeightGrams': 80.0},
+        {'id': 'curing', 'stage': 'curing', 'storedWeightGrams': 40.0},
+      ]);
+
+      expect(total, 51.5);
+      expect(total > maximumResidencePossessionGrams, isTrue);
+    });
+
+    test('uses the legacy dry-weight fallback and ignores malformed weights', () {
+      expect(
+        storedDryWeightFromSaveRecords([
+          {'stage': 'stored', 'dryWeightGrams': 50},
+          {'stage': 'completed', 'storedWeightGrams': double.nan},
+          {'stage': 'stored', 'storedWeightGrams': -1},
+          {'stage': 'spoiled', 'storedWeightGrams': 100},
+          null,
+        ]),
+        50,
+      );
+    });
+  });
+
   group('disposeSurplus', () {
     final harvests = [
       StoredHarvest(id: 'a', strainId: 'strain_a', dryWeightGrams: 35),
