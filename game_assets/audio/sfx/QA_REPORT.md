@@ -1,18 +1,5 @@
-# Audio QA Report
+# MVP SFX – QA Bestand
 
+Nur sechs projekt-eigene Cues werden durch die zentrale Pipeline generiert: vier Zelt-Zipper-Varianten, UI-Bestätigung und UI-Fehler. Zwei zusätzliche lizenzierte Kenney-Footstep-Takes (Holz/Beton) werden in die kompakte Hörprobe aufgenommen.
 
-- SKIP footstep_concrete_006__oneshot_NEW.ogg: source hash, processor and output are unchanged
-- SKIP footstep_concrete_007__oneshot_NEW.ogg: source hash, processor and output are unchanged
-- SKIP footstep_concrete_008__oneshot_NEW.ogg: source hash, processor and output are unchanged
-- SKIP footstep_concrete_009__oneshot_NEW.ogg: source hash, processor and output are unchanged
-- SKIP footstep_concrete_010__oneshot_NEW.ogg: source hash, processor and output are unchanged
-- SKIP footstep_grass_006__oneshot_NEW.ogg: source hash, processor and output are unchanged
-- SKIP footstep_grass_007__oneshot_NEW.ogg: source hash, processor and output are unchanged
-- SKIP footstep_grass_008__oneshot_NEW.ogg: source hash, processor and output are unchanged
-- SKIP footstep_grass_009__oneshot_NEW.ogg: source hash, processor and output are unchanged
-- SKIP footstep_grass_010__oneshot_NEW.ogg: source hash, processor and output are unchanged
-- SKIP footstep_wood_006__oneshot_NEW.ogg: source hash, processor and output are unchanged
-- SKIP footstep_wood_007__oneshot_NEW.ogg: source hash, processor and output are unchanged
-- SKIP footstep_wood_008__oneshot_NEW.ogg: source hash, processor and output are unchanged
-- SKIP footstep_wood_009__oneshot_NEW.ogg: source hash, processor and output are unchanged
-- SKIP footstep_wood_010__oneshot_NEW.ogg: source hash, processor and output are unchanged
+Alle Dateien sind QA-only. Kein Runtime-Sync, keine OK-Dateien, keine automatische Hörfreigabe.
