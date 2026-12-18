@@ -28,6 +28,9 @@ enum GrowshopFailure {
 
   /// Maximum installed limit (for example 3 pots) is already reached.
   slotLimitReached,
+
+  /// Product is not currently installed in the room.
+  notInstalled,
 }
 
 /// Immutable result of a Growshop eligibility check or transaction.
@@ -241,6 +244,81 @@ final class GrowshopService {
       state: state.copyWith(
         room: state.room.copyWith(
           tent: tent,
+          equipment: EquipmentSetup(items: items),
+        ),
+      ),
+      succeeded: true,
+    );
+  }
+
+  /// Removes all room placements belonging to [productId].
+  ///
+  /// The purchased inventory entry is retained. Multi-slot bundles are removed
+  /// atomically, and repeated pot placements from the same product are all
+  /// removed together so the inventory action has one unambiguous result.
+  GrowshopResult unequipItem({
+    required GameState state,
+    required String productId,
+  }) {
+    final mapEntry = mapping.entryFor(productId);
+    if (mapEntry == null) {
+      return GrowshopResult(
+        state: state,
+        succeeded: false,
+        failure: GrowshopFailure.unknownProduct,
+      );
+    }
+    if (!mapEntry.isEquipable) {
+      return GrowshopResult(
+        state: state,
+        succeeded: false,
+        failure: GrowshopFailure.notEquipable,
+      );
+    }
+
+    final items = Map<String, EquipmentItemState>.from(
+      state.room.equipment.items,
+    );
+    var removed = false;
+    var clearTent = false;
+    for (final slot in mapEntry.equipmentSlots) {
+      if (slot == 'utility') continue;
+      if (slot == 'tent' && state.room.tent == productId) {
+        clearTent = true;
+        removed = true;
+      }
+      if (slot == 'pot') {
+        final matchingKeys = items.entries
+            .where(
+              (entry) =>
+                  entry.value.attributes['sourceProductId'] == productId,
+            )
+            .map((entry) => entry.key)
+            .toList();
+        for (final key in matchingKeys) {
+          items.remove(key);
+          removed = true;
+        }
+        continue;
+      }
+      final installed = items[slot];
+      if (installed?.attributes['sourceProductId'] == productId) {
+        items.remove(slot);
+        removed = true;
+      }
+    }
+
+    if (!removed) {
+      return GrowshopResult(
+        state: state,
+        succeeded: false,
+        failure: GrowshopFailure.notInstalled,
+      );
+    }
+    return GrowshopResult(
+      state: state.copyWith(
+        room: state.room.copyWith(
+          clearTent: clearTent,
           equipment: EquipmentSetup(items: items),
         ),
       ),
