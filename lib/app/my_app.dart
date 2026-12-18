@@ -55,7 +55,6 @@ import 'package:growcrafter_academy/ui/onboarding/legal_notice_screen.dart';
 import 'package:growcrafter_academy/ui/settings/settings_screen.dart';
 import 'package:growcrafter_academy/ui/shop/dmi_growshop_screen.dart';
 import 'package:growcrafter_academy/ui/shop/seedshop_screen.dart';
-import 'package:growcrafter_academy/ui/shop/shop_screen.dart';
 import 'package:growcrafter_academy/ui/theme/academy_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -700,9 +699,11 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
       onManualReminderChanged: _updateManualReminder,
     ),
     _AppRoute.backpack => Builder(
-      builder: (routeContext) => ShopScreen(
+      builder: (routeContext) => DmiGrowshopScreen(
         initialTab: 1,
         onBack: () => Navigator.of(routeContext).pop(),
+        onOpenSeedshop: () => _pushRoute(_AppRoute.seedshop),
+        onPlayAudio: _playAudioCue,
       ),
     ),
     _AppRoute.harvest => Builder(
