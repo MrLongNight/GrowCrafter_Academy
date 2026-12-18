@@ -2728,47 +2728,47 @@
       "status": "QA"
     },
     "audio/sfx/tent_zipper_close_long__oneshot_NEW.wav": {
-      "sha256": "f35e327f88acfc79c7537bc2a4220b79a6de2eb22c905e4043da24d5e7eeeea5",
+      "sha256": "64ed1b9d2a6e652985ba53580ba17d523febfc309dde8e4582ee6b6bae7f94f1",
       "processor_version": "audio-1.1.0",
       "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
       "outputs": [
         "audio/sfx/tent_zipper_close_long_oneshot_QA.ogg"
       ],
-      "output_sha256": "9c415070e75f4537cdaba6e2a8278169688fc54d869ec6da7d857e8143966e0f",
-      "processed_at": "2026-12-18T06:04:53.184074+00:00",
+      "output_sha256": "872fb750d9f93e22dc8afb0da64aea67278b10817fe1808809e2a88146f3a523",
+      "processed_at": "2026-12-18T07:14:57.599697+00:00",
       "status": "QA"
     },
     "audio/sfx/tent_zipper_close_short__oneshot_NEW.wav": {
-      "sha256": "358d5ce0ee7b85047a7748ecc4e5ec7edd99ea5cd67644bc697fa24e0cd401b8",
+      "sha256": "4f1df5bece33f5036d6384ad91c0734310db6a1294b669fc0ba4b4178af2704e",
       "processor_version": "audio-1.1.0",
       "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
       "outputs": [
         "audio/sfx/tent_zipper_close_short_oneshot_QA.ogg"
       ],
-      "output_sha256": "a29869f9777039ccd83f700db5a0543064df693813c57fafd3e44c4d4500617f",
-      "processed_at": "2026-12-18T06:04:53.317404+00:00",
+      "output_sha256": "09a83c9257a365200db51be84e3fcd12430d90b2d52bc6cee097e85357f5651f",
+      "processed_at": "2026-12-18T07:14:57.730714+00:00",
       "status": "QA"
     },
     "audio/sfx/tent_zipper_open_long__oneshot_NEW.wav": {
-      "sha256": "ad380f65dfb43163ace3c937e90a937e860d863609689d95cd22138468123d71",
+      "sha256": "831988f96c644fdfd3bc3da8d9fe3a23461681db385ec4aced5473122f92e844",
       "processor_version": "audio-1.1.0",
       "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
       "outputs": [
         "audio/sfx/tent_zipper_open_long_oneshot_QA.ogg"
       ],
-      "output_sha256": "21d4a2ff77ea5a4adc4560f835ef6c2401e8046fa812aed7f1126e884ffee2fd",
-      "processed_at": "2026-12-18T06:04:53.462475+00:00",
+      "output_sha256": "3ee4f2293923a6968ee50b38917dd41e0e22e04bbc830db2e56827645be5793a",
+      "processed_at": "2026-12-18T07:14:57.871832+00:00",
       "status": "QA"
     },
     "audio/sfx/tent_zipper_open_short__oneshot_NEW.wav": {
-      "sha256": "57e19ce002648063e61644dfa394680ec908a2531b05c9c1256f90f3615df2ee",
+      "sha256": "5bfd23838f92fe420806bf6100bea7dd31d7bdc5586f61395a515a669702e24e",
       "processor_version": "audio-1.1.0",
       "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
       "outputs": [
         "audio/sfx/tent_zipper_open_short_oneshot_QA.ogg"
       ],
-      "output_sha256": "bbbd82a60a2c8d28351d1f39f2ce89bee67358130ebcc3212ed98f32e451c85b",
-      "processed_at": "2026-12-18T06:04:53.594427+00:00",
+      "output_sha256": "5dbffb2676605bcce5d2f286f068ed59040f29c5faf29eaead3c95a4fad85d3e",
+      "processed_at": "2026-12-18T07:14:58.002410+00:00",
       "status": "QA"
     },
     "audio/sfx/water_drop_01__oneshot_NEW.wav": {
@@ -2857,6 +2857,28 @@
       ],
       "output_sha256": "d72f8db1886a879b63b391c2f62096aae99e72970828d729a8c00b696906b0b0",
       "processed_at": "2026-12-18T06:04:54.667358+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/ui_confirm__oneshot_NEW.wav": {
+      "sha256": "c137d086eb7c5617a853813fdaa6dfc9e645fffa785a0782ae453f8624770a6b",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/ui_confirm_oneshot_QA.ogg"
+      ],
+      "output_sha256": "1109ca8d8888784505395e8882eed611cf36a6322f44faef1a8b76104357ac69",
+      "processed_at": "2026-12-18T07:14:58.120924+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/ui_error__oneshot_NEW.wav": {
+      "sha256": "8b6d366c75c5bc8513185b9b6edd954e251d9562dc61b747f82e3c77f9243dd1",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/ui_error_oneshot_QA.ogg"
+      ],
+      "output_sha256": "7a443bd11726f34a87d2e772d665563588a030c4887ed2e4ae0bbf972a9fe822",
+      "processed_at": "2026-12-18T07:14:58.240460+00:00",
       "status": "QA"
     }
   }

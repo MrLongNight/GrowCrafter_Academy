@@ -1,5 +1,9 @@
-# MVP SFX – QA Bestand
+# Audio QA Report
 
-Nur sechs projekt-eigene Cues werden durch die zentrale Pipeline generiert: vier Zelt-Zipper-Varianten, UI-Bestätigung und UI-Fehler. Zwei zusätzliche lizenzierte Kenney-Footstep-Takes (Holz/Beton) werden in die kompakte Hörprobe aufgenommen.
 
-Alle Dateien sind QA-only. Kein Runtime-Sync, keine OK-Dateien, keine automatische Hörfreigabe.
+- QA tent_zipper_close_long__oneshot_NEW.wav: tent_zipper_close_long_oneshot_QA.ogg
+- QA tent_zipper_close_short__oneshot_NEW.wav: tent_zipper_close_short_oneshot_QA.ogg
+- QA tent_zipper_open_long__oneshot_NEW.wav: tent_zipper_open_long_oneshot_QA.ogg
+- QA tent_zipper_open_short__oneshot_NEW.wav: tent_zipper_open_short_oneshot_QA.ogg
+- QA ui_confirm__oneshot_NEW.wav: ui_confirm_oneshot_QA.ogg
+- QA ui_error__oneshot_NEW.wav: ui_error_oneshot_QA.ogg
