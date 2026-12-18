@@ -687,9 +687,6 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
           backLabel: l10n.age_gate_back,
           onBack: () => _navigatorKey.currentState?.pop(),
           onSelect: (scene) {
-            if (_routes.isNotEmpty && _routes.last == _AppRoute.cityMap) {
-              _routes.removeLast();
-            }
             switch (scene) {
               case SceneId.s01Growshop:
                 _pushRoute(_AppRoute.shop);
@@ -698,6 +695,10 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
                 _pushRoute(_AppRoute.seedshop);
                 break;
               default:
+                if (_routes.isNotEmpty &&
+                    _routes.last == _AppRoute.cityMap) {
+                  _routes.removeLast();
+                }
                 setState(() => _activeWorldScene = scene);
             }
           },
