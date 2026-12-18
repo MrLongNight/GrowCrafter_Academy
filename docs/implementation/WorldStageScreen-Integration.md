@@ -66,7 +66,7 @@ Die `WorldStageScreen` ist die Dashboard-Hauptansicht nach Menü/Onboarding. Die
 - Runtime-Promotion erfolgt über `.github/workflows/assets-sync-approved-runtime.yml`; nur die drei explizit ausgewählten Szenen werden synchronisiert. Nicht ausgewählte Runtime-Bestände bleiben erhalten.
 - Regressionstests für S05-Tageshimmel/Morgen-FX und S08-Wiederverwendung des S06-Abendhimmels liegen isoliert in `test/game/city_scene_backgrounds_test.dart`, damit der Renderer unabhängig vom C01-Charakter-Compiler getestet werden kann.
 - Der vollständige Quality-Run `50370313827` kam bis Analyze und wurde dort durch den unabhängigen Fehler `lib/game/c01_rig_geometry.dart:82:61` (nullable `bone.parentId`) gestoppt. Das ist kein WORLD-03-Fehler; die nachfolgenden Test-/Coverage-Schritte wurden übersprungen.
-- Der fokussierte WORLD-03-Testlauf `50371598342` und der APK-Build `50371430975` waren zum Zeitpunkt dieser Dokumentaktualisierung noch nicht abgeschlossen.
+- Der isolierte WORLD-03-Testlauf `50371875105` ist **grün**: Formatprüfung und beide City-Background-Widgettests (S05 sowie S08 mit wiederverwendetem S06-Himmel) bestanden. Der vollständige Quality-Gate-Lauf und ein APK-Build auf demselben aktuellen integrierten HEAD bleiben separate Nachweise.
 
 ## Präzisierung der S10-Integrationsabdeckung (18.12.2026)
 
