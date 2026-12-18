@@ -15,7 +15,7 @@ TRACKLIST_URLS = {
 }
 BUNDLE_URLS = {
     "2026": [f"https://downloads.sonniss.com/Sonniss.com-GDC2026-GameAudioBundle{i}of5.zip" for i in range(1, 6)],
-    "2023": [f"https://downloads.sonniss.com/Sonniss.com-GDC2023-GameAudioBundle{i}of14.zip" for i in range(1, 15)],
+    "2023": [f"https://hippolytus.feralhosting.com/sonniss/Sonniss.com-GDC2023-GameAudioBundle{i}of14.zip" for i in range(1, 15)],
 }
 CATEGORIES = {
     "zipper": (r"zipper|zip pull|zip fastener",),
