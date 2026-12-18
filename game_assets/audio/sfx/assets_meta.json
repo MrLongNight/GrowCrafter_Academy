@@ -7,12 +7,22 @@
       "channels": 1,
       "codec": "vorbis",
       "target_lufs": null,
-      "peak_dbfs": -1.0,
+      "peak_dbfs": -1,
       "mean_dbfs": -19.9,
       "loop_boundary_checked": null,
       "peak_headroom_correction_db": -3.3,
       "sha256": "53784bb1fd25abed99966a1d513bde041845ef2a90c9dd72021bf2f906d370d3",
-      "status": "QA"
+      "status": "QA",
+      "provenance": {
+        "status": "unresolved",
+        "source": null,
+        "source_url": null,
+        "creator": null,
+        "license": null,
+        "license_url": null,
+        "attribution_required": null,
+        "evidence": "No reliable per-file source/license mapping; keep QA-only."
+      }
     },
     {
       "file": "door_close_002_oneshot_QA.ogg",
@@ -26,7 +36,17 @@
       "loop_boundary_checked": null,
       "peak_headroom_correction_db": -3.3,
       "sha256": "e6c5495e16ee09e986b33b3fe6756e5a6bfee974515ab1fb0cc115d74b24f3e7",
-      "status": "QA"
+      "status": "QA",
+      "provenance": {
+        "status": "unresolved",
+        "source": null,
+        "source_url": null,
+        "creator": null,
+        "license": null,
+        "license_url": null,
+        "attribution_required": null,
+        "evidence": "No reliable per-file source/license mapping; keep QA-only."
+      }
     },
     {
       "file": "door_close_003_oneshot_QA.ogg",
@@ -40,7 +60,17 @@
       "loop_boundary_checked": null,
       "peak_headroom_correction_db": -3.3,
       "sha256": "c74f42ed06a714f6d27be62bd332dac2f46986a53f30b80d13dfc28b488d2c3d",
-      "status": "QA"
+      "status": "QA",
+      "provenance": {
+        "status": "unresolved",
+        "source": null,
+        "source_url": null,
+        "creator": null,
+        "license": null,
+        "license_url": null,
+        "attribution_required": null,
+        "evidence": "No reliable per-file source/license mapping; keep QA-only."
+      }
     },
     {
       "file": "door_close_004_oneshot_QA.ogg",
@@ -54,7 +84,17 @@
       "loop_boundary_checked": null,
       "peak_headroom_correction_db": -3.3,
       "sha256": "1e9175e845c71752213ce2182c5ba87306d8ca82688775b2177c5a01e5436916",
-      "status": "QA"
+      "status": "QA",
+      "provenance": {
+        "status": "unresolved",
+        "source": null,
+        "source_url": null,
+        "creator": null,
+        "license": null,
+        "license_url": null,
+        "attribution_required": null,
+        "evidence": "No reliable per-file source/license mapping; keep QA-only."
+      }
     },
     {
       "file": "footstep_concrete_001_oneshot_QA.ogg",
@@ -68,7 +108,17 @@
       "loop_boundary_checked": null,
       "peak_headroom_correction_db": -3.3,
       "sha256": "a41e2f278d06359f35510db5000d40bef9f036367fd1273199dede8d894a5644",
-      "status": "QA"
+      "status": "QA",
+      "provenance": {
+        "status": "unresolved",
+        "source": null,
+        "source_url": null,
+        "creator": null,
+        "license": null,
+        "license_url": null,
+        "attribution_required": null,
+        "evidence": "No reliable per-file source/license mapping; keep QA-only."
+      }
     },
     {
       "file": "footstep_concrete_002_oneshot_QA.ogg",
@@ -82,7 +132,17 @@
       "loop_boundary_checked": null,
       "peak_headroom_correction_db": -3.3,
       "sha256": "4f82c4a094e5687afac4b1f8aba9064738d9f524605527750f8632090ba92e60",
-      "status": "QA"
+      "status": "QA",
+      "provenance": {
+        "status": "unresolved",
+        "source": null,
+        "source_url": null,
+        "creator": null,
+        "license": null,
+        "license_url": null,
+        "attribution_required": null,
+        "evidence": "No reliable per-file source/license mapping; keep QA-only."
+      }
     },
     {
       "file": "footstep_concrete_003_oneshot_QA.ogg",
@@ -96,7 +156,17 @@
       "loop_boundary_checked": null,
       "peak_headroom_correction_db": -3.3,
       "sha256": "d178e8e676c7fa0bf27f6b7d4f152af10309a82fc781c07276a08c1cf451850a",
-      "status": "QA"
+      "status": "QA",
+      "provenance": {
+        "status": "unresolved",
+        "source": null,
+        "source_url": null,
+        "creator": null,
+        "license": null,
+        "license_url": null,
+        "attribution_required": null,
+        "evidence": "No reliable per-file source/license mapping; keep QA-only."
+      }
     },
     {
       "file": "footstep_concrete_004_oneshot_QA.ogg",
@@ -110,7 +180,17 @@
       "loop_boundary_checked": null,
       "peak_headroom_correction_db": -3.3,
       "sha256": "9f128199ec5b241a1af235d86d01ba42a57521405c52e4dc4988b7b2634b1559",
-      "status": "QA"
+      "status": "QA",
+      "provenance": {
+        "status": "unresolved",
+        "source": null,
+        "source_url": null,
+        "creator": null,
+        "license": null,
+        "license_url": null,
+        "attribution_required": null,
+        "evidence": "No reliable per-file source/license mapping; keep QA-only."
+      }
     },
     {
       "file": "footstep_concrete_005_oneshot_QA.ogg",
@@ -124,7 +204,17 @@
       "loop_boundary_checked": null,
       "peak_headroom_correction_db": -3.3,
       "sha256": "72a950b666fd645dc28f63992eb747e8cec377c1d6c39d6b79a0a5495687a616",
-      "status": "QA"
+      "status": "QA",
+      "provenance": {
+        "status": "unresolved",
+        "source": null,
+        "source_url": null,
+        "creator": null,
+        "license": null,
+        "license_url": null,
+        "attribution_required": null,
+        "evidence": "No reliable per-file source/license mapping; keep QA-only."
+      }
     },
     {
       "file": "footstep_grass_001_oneshot_QA.ogg",
@@ -138,7 +228,17 @@
       "loop_boundary_checked": null,
       "peak_headroom_correction_db": -3.3,
       "sha256": "848e66189cb80acdd4e65a306252912bcff7c48b157d77b33140dc042b0c84d9",
-      "status": "QA"
+      "status": "QA",
+      "provenance": {
+        "status": "unresolved",
+        "source": null,
+        "source_url": null,
+        "creator": null,
+        "license": null,
+        "license_url": null,
+        "attribution_required": null,
+        "evidence": "No reliable per-file source/license mapping; keep QA-only."
+      }
     },
     {
       "file": "footstep_grass_002_oneshot_QA.ogg",
@@ -152,7 +252,17 @@
       "loop_boundary_checked": null,
       "peak_headroom_correction_db": -3.3,
       "sha256": "c9d2480f52ecb35710838657b3460d47e9567076547376aad9ce1e6854bec58f",
-      "status": "QA"
+      "status": "QA",
+      "provenance": {
+        "status": "unresolved",
+        "source": null,
+        "source_url": null,
+        "creator": null,
+        "license": null,
+        "license_url": null,
+        "attribution_required": null,
+        "evidence": "No reliable per-file source/license mapping; keep QA-only."
+      }
     },
     {
       "file": "footstep_grass_003_oneshot_QA.ogg",
@@ -166,7 +276,17 @@
       "loop_boundary_checked": null,
       "peak_headroom_correction_db": -3.3,
       "sha256": "955032c5581f3ce3b417a82f8049f039152b60f310d93c5c1f9940cdbea306dc",
-      "status": "QA"
+      "status": "QA",
+      "provenance": {
+        "status": "unresolved",
+        "source": null,
+        "source_url": null,
+        "creator": null,
+        "license": null,
+        "license_url": null,
+        "attribution_required": null,
+        "evidence": "No reliable per-file source/license mapping; keep QA-only."
+      }
     },
     {
       "file": "footstep_grass_004_oneshot_QA.ogg",
@@ -180,7 +300,17 @@
       "loop_boundary_checked": null,
       "peak_headroom_correction_db": -3.3,
       "sha256": "90ca2ae69034c2b84f5c3f656056d563121606a7aa9a4c672d4755e9287ee235",
-      "status": "QA"
+      "status": "QA",
+      "provenance": {
+        "status": "unresolved",
+        "source": null,
+        "source_url": null,
+        "creator": null,
+        "license": null,
+        "license_url": null,
+        "attribution_required": null,
+        "evidence": "No reliable per-file source/license mapping; keep QA-only."
+      }
     },
     {
       "file": "footstep_grass_005_oneshot_QA.ogg",
@@ -194,7 +324,17 @@
       "loop_boundary_checked": null,
       "peak_headroom_correction_db": -3.3,
       "sha256": "de4d5445a3a861942813dc4410d5dca8be6552850b1d867ef7769257475f28d7",
-      "status": "QA"
+      "status": "QA",
+      "provenance": {
+        "status": "unresolved",
+        "source": null,
+        "source_url": null,
+        "creator": null,
+        "license": null,
+        "license_url": null,
+        "attribution_required": null,
+        "evidence": "No reliable per-file source/license mapping; keep QA-only."
+      }
     },
     {
       "file": "footstep_wood_001_oneshot_QA.ogg",
@@ -208,7 +348,17 @@
       "loop_boundary_checked": null,
       "peak_headroom_correction_db": -3.3,
       "sha256": "4a2fd174ba08e0c42ecf37e021f40d12db577c0a0a1a49a1cd2e4c90b47d3145",
-      "status": "QA"
+      "status": "QA",
+      "provenance": {
+        "status": "unresolved",
+        "source": null,
+        "source_url": null,
+        "creator": null,
+        "license": null,
+        "license_url": null,
+        "attribution_required": null,
+        "evidence": "No reliable per-file source/license mapping; keep QA-only."
+      }
     },
     {
       "file": "footstep_wood_002_oneshot_QA.ogg",
@@ -222,7 +372,17 @@
       "loop_boundary_checked": null,
       "peak_headroom_correction_db": -3.3,
       "sha256": "ac0cf080a1196491fd5efdbd65c3ef6e535463b64c7acbc5f114bf52583372ac",
-      "status": "QA"
+      "status": "QA",
+      "provenance": {
+        "status": "unresolved",
+        "source": null,
+        "source_url": null,
+        "creator": null,
+        "license": null,
+        "license_url": null,
+        "attribution_required": null,
+        "evidence": "No reliable per-file source/license mapping; keep QA-only."
+      }
     },
     {
       "file": "footstep_wood_003_oneshot_QA.ogg",
@@ -236,7 +396,17 @@
       "loop_boundary_checked": null,
       "peak_headroom_correction_db": -3.3,
       "sha256": "af4f110b747df72e6923fe9a8f84e221f5ebb9c32e57454e8a3ae321c4dddf1b",
-      "status": "QA"
+      "status": "QA",
+      "provenance": {
+        "status": "unresolved",
+        "source": null,
+        "source_url": null,
+        "creator": null,
+        "license": null,
+        "license_url": null,
+        "attribution_required": null,
+        "evidence": "No reliable per-file source/license mapping; keep QA-only."
+      }
     },
     {
       "file": "footstep_wood_004_oneshot_QA.ogg",
@@ -250,7 +420,17 @@
       "loop_boundary_checked": null,
       "peak_headroom_correction_db": -3.3,
       "sha256": "cce30f93f08103be9794fa59717439ee771d0c91c4606a0c92c271b346c69f02",
-      "status": "QA"
+      "status": "QA",
+      "provenance": {
+        "status": "unresolved",
+        "source": null,
+        "source_url": null,
+        "creator": null,
+        "license": null,
+        "license_url": null,
+        "attribution_required": null,
+        "evidence": "No reliable per-file source/license mapping; keep QA-only."
+      }
     },
     {
       "file": "footstep_wood_005_oneshot_QA.ogg",
@@ -264,7 +444,17 @@
       "loop_boundary_checked": null,
       "peak_headroom_correction_db": -3.3,
       "sha256": "1c952653d0abb874f086970f82ce0f33467d42cc4f803e5e91c7adb633924b3f",
-      "status": "QA"
+      "status": "QA",
+      "provenance": {
+        "status": "unresolved",
+        "source": null,
+        "source_url": null,
+        "creator": null,
+        "license": null,
+        "license_url": null,
+        "attribution_required": null,
+        "evidence": "No reliable per-file source/license mapping; keep QA-only."
+      }
     },
     {
       "file": "level_up_oneshot_QA.ogg",
@@ -276,9 +466,19 @@
       "peak_dbfs": -1.6,
       "mean_dbfs": -11.3,
       "loop_boundary_checked": null,
-      "peak_headroom_correction_db": 0.0,
+      "peak_headroom_correction_db": 0,
       "sha256": "9d1b04c36a8fafbf707a3d2d6bbc756960386a70b955d9bd8f90628aff12e533",
-      "status": "QA"
+      "status": "QA",
+      "provenance": {
+        "status": "verified",
+        "source": "PixelArtVFX all-sfx CC0 pack",
+        "source_url": "https://pixelartvfx.com/sfx-library/packs/all-sfx.zip",
+        "creator": "PixelArtVFX",
+        "license": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "attribution_required": false,
+        "evidence": "game_assets/audio/sfx/PIXELARTVFX-CC0-LICENSE.txt + PIXELARTVFX-README.txt"
+      }
     },
     {
       "file": "lever_pull_oneshot_QA.ogg",
@@ -288,11 +488,21 @@
       "codec": "vorbis",
       "target_lufs": null,
       "peak_dbfs": -1.7,
-      "mean_dbfs": -16.0,
+      "mean_dbfs": -16,
       "loop_boundary_checked": null,
-      "peak_headroom_correction_db": 0.0,
+      "peak_headroom_correction_db": 0,
       "sha256": "a3fa84823d53bd8c1216cc4aa01c4f2d641a5c4b07a002ab8e11f43192c00b49",
-      "status": "QA"
+      "status": "QA",
+      "provenance": {
+        "status": "verified",
+        "source": "PixelArtVFX all-sfx CC0 pack",
+        "source_url": "https://pixelartvfx.com/sfx-library/packs/all-sfx.zip",
+        "creator": "PixelArtVFX",
+        "license": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "attribution_required": false,
+        "evidence": "game_assets/audio/sfx/PIXELARTVFX-CC0-LICENSE.txt + PIXELARTVFX-README.txt"
+      }
     },
     {
       "file": "soft_fall_001_oneshot_QA.ogg",
@@ -306,7 +516,17 @@
       "loop_boundary_checked": null,
       "peak_headroom_correction_db": -3.3,
       "sha256": "810b9fd048022281ae1f1006962a467ab02ca57a8a3eaf027eb4d1bdfc3f1f80",
-      "status": "QA"
+      "status": "QA",
+      "provenance": {
+        "status": "unresolved",
+        "source": null,
+        "source_url": null,
+        "creator": null,
+        "license": null,
+        "license_url": null,
+        "attribution_required": null,
+        "evidence": "No reliable per-file source/license mapping; keep QA-only."
+      }
     },
     {
       "file": "soft_fall_002_oneshot_QA.ogg",
@@ -320,7 +540,17 @@
       "loop_boundary_checked": null,
       "peak_headroom_correction_db": -3.3,
       "sha256": "d8e09a98687864d6ba4a31c9b156a061ffc53650b529da38dda7e13421bdf06d",
-      "status": "QA"
+      "status": "QA",
+      "provenance": {
+        "status": "unresolved",
+        "source": null,
+        "source_url": null,
+        "creator": null,
+        "license": null,
+        "license_url": null,
+        "attribution_required": null,
+        "evidence": "No reliable per-file source/license mapping; keep QA-only."
+      }
     },
     {
       "file": "soft_fall_003_oneshot_QA.ogg",
@@ -334,7 +564,17 @@
       "loop_boundary_checked": null,
       "peak_headroom_correction_db": -3.3,
       "sha256": "49a5e62fe1ec01d888aaeaf8a78f9b7350813bedd5544217ccfe0f9c2a7d9a53",
-      "status": "QA"
+      "status": "QA",
+      "provenance": {
+        "status": "unresolved",
+        "source": null,
+        "source_url": null,
+        "creator": null,
+        "license": null,
+        "license_url": null,
+        "attribution_required": null,
+        "evidence": "No reliable per-file source/license mapping; keep QA-only."
+      }
     },
     {
       "file": "ui_cancel_oneshot_QA.ogg",
@@ -346,9 +586,19 @@
       "peak_dbfs": -1.9,
       "mean_dbfs": -11.6,
       "loop_boundary_checked": null,
-      "peak_headroom_correction_db": 0.0,
+      "peak_headroom_correction_db": 0,
       "sha256": "2194fd13114d7f198775a6ae35e89b64d0aab0030ea2ef97e71b696841ebb573",
-      "status": "QA"
+      "status": "QA",
+      "provenance": {
+        "status": "verified",
+        "source": "PixelArtVFX all-sfx CC0 pack",
+        "source_url": "https://pixelartvfx.com/sfx-library/packs/all-sfx.zip",
+        "creator": "PixelArtVFX",
+        "license": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "attribution_required": false,
+        "evidence": "game_assets/audio/sfx/PIXELARTVFX-CC0-LICENSE.txt + PIXELARTVFX-README.txt"
+      }
     },
     {
       "file": "ui_click_oneshot_QA.ogg",
@@ -358,11 +608,21 @@
       "codec": "vorbis",
       "target_lufs": null,
       "peak_dbfs": -1.9,
-      "mean_dbfs": -9.0,
+      "mean_dbfs": -9,
       "loop_boundary_checked": null,
-      "peak_headroom_correction_db": 0.0,
+      "peak_headroom_correction_db": 0,
       "sha256": "ec8aa11671370b89e9f3f7ae95db86738cd6134eba424164749d67f92f0886e5",
-      "status": "QA"
+      "status": "QA",
+      "provenance": {
+        "status": "verified",
+        "source": "PixelArtVFX all-sfx CC0 pack",
+        "source_url": "https://pixelartvfx.com/sfx-library/packs/all-sfx.zip",
+        "creator": "PixelArtVFX",
+        "license": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "attribution_required": false,
+        "evidence": "game_assets/audio/sfx/PIXELARTVFX-CC0-LICENSE.txt + PIXELARTVFX-README.txt"
+      }
     },
     {
       "file": "ui_confirm_oneshot_QA.ogg",
@@ -374,9 +634,19 @@
       "peak_dbfs": -2.5,
       "mean_dbfs": -10.4,
       "loop_boundary_checked": null,
-      "peak_headroom_correction_db": 0.0,
+      "peak_headroom_correction_db": 0,
       "sha256": "7cdea528f839d501646eec57d2f07bf8cd639121f99ec4fa181ee547e1108de2",
-      "status": "QA"
+      "status": "QA",
+      "provenance": {
+        "status": "verified",
+        "source": "PixelArtVFX all-sfx CC0 pack",
+        "source_url": "https://pixelartvfx.com/sfx-library/packs/all-sfx.zip",
+        "creator": "PixelArtVFX",
+        "license": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "attribution_required": false,
+        "evidence": "game_assets/audio/sfx/PIXELARTVFX-CC0-LICENSE.txt + PIXELARTVFX-README.txt"
+      }
     },
     {
       "file": "ui_error_oneshot_QA.ogg",
@@ -385,12 +655,22 @@
       "channels": 1,
       "codec": "vorbis",
       "target_lufs": null,
-      "peak_dbfs": -2.0,
+      "peak_dbfs": -2,
       "mean_dbfs": -12.2,
       "loop_boundary_checked": null,
-      "peak_headroom_correction_db": 0.0,
+      "peak_headroom_correction_db": 0,
       "sha256": "a2d5d1c3c6c84c5c2df8db44cadb9e75208e1882d611da03eda8f262ac5b424f",
-      "status": "QA"
+      "status": "QA",
+      "provenance": {
+        "status": "verified",
+        "source": "PixelArtVFX all-sfx CC0 pack",
+        "source_url": "https://pixelartvfx.com/sfx-library/packs/all-sfx.zip",
+        "creator": "PixelArtVFX",
+        "license": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "attribution_required": false,
+        "evidence": "game_assets/audio/sfx/PIXELARTVFX-CC0-LICENSE.txt + PIXELARTVFX-README.txt"
+      }
     },
     {
       "file": "ui_menu_open_oneshot_QA.ogg",
@@ -402,9 +682,19 @@
       "peak_dbfs": -2.1,
       "mean_dbfs": -9.2,
       "loop_boundary_checked": null,
-      "peak_headroom_correction_db": 0.0,
+      "peak_headroom_correction_db": 0,
       "sha256": "dcb5614b9d4da0184bfcc3c034962797a61bc83600b42e250b2f96bf05080c69",
-      "status": "QA"
+      "status": "QA",
+      "provenance": {
+        "status": "verified",
+        "source": "PixelArtVFX all-sfx CC0 pack",
+        "source_url": "https://pixelartvfx.com/sfx-library/packs/all-sfx.zip",
+        "creator": "PixelArtVFX",
+        "license": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "attribution_required": false,
+        "evidence": "game_assets/audio/sfx/PIXELARTVFX-CC0-LICENSE.txt + PIXELARTVFX-README.txt"
+      }
     },
     {
       "file": "ui_popup_oneshot_QA.ogg",
@@ -413,12 +703,22 @@
       "channels": 1,
       "codec": "vorbis",
       "target_lufs": null,
-      "peak_dbfs": -2.0,
+      "peak_dbfs": -2,
       "mean_dbfs": -13.5,
       "loop_boundary_checked": null,
-      "peak_headroom_correction_db": 0.0,
+      "peak_headroom_correction_db": 0,
       "sha256": "92c8e2824bf633c7602be492a3c0627ca11a9e1bcc04727c5c52fcc3e1a04117",
-      "status": "QA"
+      "status": "QA",
+      "provenance": {
+        "status": "verified",
+        "source": "PixelArtVFX all-sfx CC0 pack",
+        "source_url": "https://pixelartvfx.com/sfx-library/packs/all-sfx.zip",
+        "creator": "PixelArtVFX",
+        "license": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "attribution_required": false,
+        "evidence": "game_assets/audio/sfx/PIXELARTVFX-CC0-LICENSE.txt + PIXELARTVFX-README.txt"
+      }
     },
     {
       "file": "water_pour_oneshot_QA.ogg",
@@ -430,9 +730,19 @@
       "peak_dbfs": -2.3,
       "mean_dbfs": -24.2,
       "loop_boundary_checked": null,
-      "peak_headroom_correction_db": 0.0,
+      "peak_headroom_correction_db": 0,
       "sha256": "07ea70c9cd8719c50c44aae662e882b6a297359883ee99dae2589ad3976364af",
-      "status": "QA"
+      "status": "QA",
+      "provenance": {
+        "status": "verified",
+        "source": "Uncommon Ear / Freesound water pouring (fd-c7ba268e0d)",
+        "source_url": "https://uncommonear.com/creators/lolamadeus",
+        "creator": "lolamadeus",
+        "license": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "attribution_required": false,
+        "evidence": "docs/legal/licenses.md; GitHub Actions run 47958503698"
+      }
     },
     {
       "file": "water_splash_oneshot_QA.ogg",
@@ -441,12 +751,22 @@
       "channels": 1,
       "codec": "vorbis",
       "target_lufs": null,
-      "peak_dbfs": -2.0,
+      "peak_dbfs": -2,
       "mean_dbfs": -22.9,
       "loop_boundary_checked": null,
-      "peak_headroom_correction_db": 0.0,
+      "peak_headroom_correction_db": 0,
       "sha256": "455d6b6461d367154d2bfc1135a76fa958970317c79adb4a33a8f0bc08a27cc1",
-      "status": "QA"
+      "status": "QA",
+      "provenance": {
+        "status": "verified",
+        "source": "Uncommon Ear / Freesound water splash (fd-728880493e; Freesound 269271)",
+        "source_url": "https://uncommonear.com/t/fd-728880493e/water-splash-by-blukotek",
+        "creator": "blukotek",
+        "license": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "attribution_required": false,
+        "evidence": "docs/legal/licenses.md; GitHub Actions run 47958503698"
+      }
     },
     {
       "file": "window_glass_impact_heavy_001_oneshot_QA.ogg",
@@ -460,7 +780,17 @@
       "loop_boundary_checked": null,
       "peak_headroom_correction_db": -3.3,
       "sha256": "8d2ec807a011460354c3e1c6bc13a3e672f78f57e06699b3d017475a52e5b258",
-      "status": "QA"
+      "status": "QA",
+      "provenance": {
+        "status": "unresolved",
+        "source": null,
+        "source_url": null,
+        "creator": null,
+        "license": null,
+        "license_url": null,
+        "attribution_required": null,
+        "evidence": "No reliable per-file source/license mapping; keep QA-only."
+      }
     },
     {
       "file": "window_glass_impact_heavy_002_oneshot_QA.ogg",
@@ -474,7 +804,17 @@
       "loop_boundary_checked": null,
       "peak_headroom_correction_db": -3.3,
       "sha256": "61c96882060d48aa165eadac582e417a2f86c31c0fdc1e52b7829f5deb1c99d7",
-      "status": "QA"
+      "status": "QA",
+      "provenance": {
+        "status": "unresolved",
+        "source": null,
+        "source_url": null,
+        "creator": null,
+        "license": null,
+        "license_url": null,
+        "attribution_required": null,
+        "evidence": "No reliable per-file source/license mapping; keep QA-only."
+      }
     },
     {
       "file": "window_glass_impact_heavy_003_oneshot_QA.ogg",
@@ -488,7 +828,17 @@
       "loop_boundary_checked": null,
       "peak_headroom_correction_db": -3.3,
       "sha256": "9c6269be2f6e9f609cda60bd1c9a1404ec0922f0715e91be8e7ff06e5eb634d8",
-      "status": "QA"
+      "status": "QA",
+      "provenance": {
+        "status": "unresolved",
+        "source": null,
+        "source_url": null,
+        "creator": null,
+        "license": null,
+        "license_url": null,
+        "attribution_required": null,
+        "evidence": "No reliable per-file source/license mapping; keep QA-only."
+      }
     },
     {
       "file": "window_glass_impact_light_001_oneshot_QA.ogg",
@@ -502,7 +852,17 @@
       "loop_boundary_checked": null,
       "peak_headroom_correction_db": -3.3,
       "sha256": "662a0e13e51cf530a706d0b7d57e357bd66fffa6a8217291211b18cf3c522272",
-      "status": "QA"
+      "status": "QA",
+      "provenance": {
+        "status": "unresolved",
+        "source": null,
+        "source_url": null,
+        "creator": null,
+        "license": null,
+        "license_url": null,
+        "attribution_required": null,
+        "evidence": "No reliable per-file source/license mapping; keep QA-only."
+      }
     },
     {
       "file": "window_glass_impact_light_002_oneshot_QA.ogg",
@@ -516,7 +876,17 @@
       "loop_boundary_checked": null,
       "peak_headroom_correction_db": -3.3,
       "sha256": "ba1ae44c9e841138fff6f9f5d2c06cc85f983c63a4db34097c254a83679b8265",
-      "status": "QA"
+      "status": "QA",
+      "provenance": {
+        "status": "unresolved",
+        "source": null,
+        "source_url": null,
+        "creator": null,
+        "license": null,
+        "license_url": null,
+        "attribution_required": null,
+        "evidence": "No reliable per-file source/license mapping; keep QA-only."
+      }
     },
     {
       "file": "window_glass_impact_light_003_oneshot_QA.ogg",
@@ -526,11 +896,21 @@
       "codec": "vorbis",
       "target_lufs": null,
       "peak_dbfs": -2.4,
-      "mean_dbfs": -21.0,
+      "mean_dbfs": -21,
       "loop_boundary_checked": null,
       "peak_headroom_correction_db": -3.3,
       "sha256": "af3e769f353d0a10bcd4467a451deab7551aa0357d5f516851ddd16956c3b71f",
-      "status": "QA"
+      "status": "QA",
+      "provenance": {
+        "status": "unresolved",
+        "source": null,
+        "source_url": null,
+        "creator": null,
+        "license": null,
+        "license_url": null,
+        "attribution_required": null,
+        "evidence": "No reliable per-file source/license mapping; keep QA-only."
+      }
     },
     {
       "file": "window_glass_impact_light_004_oneshot_QA.ogg",
@@ -544,7 +924,17 @@
       "loop_boundary_checked": null,
       "peak_headroom_correction_db": -3.3,
       "sha256": "4dd9fbc1ba37c6720130c0695aadb8b6e008943405e65b19520463fc62420443",
-      "status": "QA"
+      "status": "QA",
+      "provenance": {
+        "status": "unresolved",
+        "source": null,
+        "source_url": null,
+        "creator": null,
+        "license": null,
+        "license_url": null,
+        "attribution_required": null,
+        "evidence": "No reliable per-file source/license mapping; keep QA-only."
+      }
     },
     {
       "file": "window_glass_impact_light_005_oneshot_QA.ogg",
@@ -554,11 +944,21 @@
       "codec": "vorbis",
       "target_lufs": null,
       "peak_dbfs": -2.5,
-      "mean_dbfs": -22.0,
+      "mean_dbfs": -22,
       "loop_boundary_checked": null,
       "peak_headroom_correction_db": -3.3,
       "sha256": "00cd1e136a0bf8bf578866c21292c80e533dbcda80183ddce759abcf6865a508",
-      "status": "QA"
+      "status": "QA",
+      "provenance": {
+        "status": "unresolved",
+        "source": null,
+        "source_url": null,
+        "creator": null,
+        "license": null,
+        "license_url": null,
+        "attribution_required": null,
+        "evidence": "No reliable per-file source/license mapping; keep QA-only."
+      }
     }
   ]
 }
