@@ -104,10 +104,10 @@ python -m unittest audio/voice_samples/test_tts_action_runner.py audio/voice_sam
 python audio/voice_samples/tts_action_runner.py --manifest audio/voice_samples/tts_benchmark_jobs.json --backend python audio/voice_samples/kartoffelbox_backend.py --backend-persistent --dry-run
 ```
 
-## Verifizierter bisheriger CI-Nachweis
+## Verifizierter CI-Nachweis
 
-- GitHub Actions Workflow: `TTS action runner tests`
-- Run #8: `50369406692`, Job `155392034097`
-- Checkout-Commit: `e35cfc9937b7468156b98277fa2c2009a2d4afd3`
-- Ergebnis: **10 Tests bestanden**. Matrix-Dry-run: **20/20 Jobs geplant**, 0 fehlgeschlagen; WAV-Erzeugung: **0 Dateien**.
-- Der Lazy-Start- und Metrik-Ausbau ist damit ebenfalls durch CI abgedeckt. Der komplette Benchmark-Manifest-Dry-run und die Python-Syntaxprüfung waren ebenfalls erfolgreich.
+- Vorheriger Runner-CI-Lauf #8: `50369406692`, Commit `e35cfc9937b7468156b98277fa2c2009a2d4afd3`; **10 Tests bestanden**.
+- Neuer CI-Lauf #9: `50382406182`, Job `155438418398`, Checkout-Commit `7a8d7dff8805066b6a890474b98af02482562784`.
+- Ergebnis Lauf #9: **14 Tests bestanden** (10 Runner-Tests + 4 Hörpaket-Tests); Syntaxprüfung und 20/20 Benchmark-Dry-run erfolgreich.
+- Dry-run bestätigte 20 geplante Jobs, 0 Fehler und 0 erzeugte WAV-Dateien. Die neuen Hörpaket-Tests erzeugen ausschließlich synthetische PCM-Testdaten im temporären Testverzeichnis; kein TTS-Modell wird geladen.
+- Die manuellen Actions bleiben geschützt; Run #9 war ausschließlich der kostengünstige CI-Testworkflow.
