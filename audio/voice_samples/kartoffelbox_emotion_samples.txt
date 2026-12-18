@@ -69,3 +69,5 @@ Achtung, da kommt die Lösung! <aaaaaaah> Jetzt habe ich es verstanden!
 
 [[name=tag_aaach;exaggeration=0.6;cfg_weight=0.4;temperature=0.8]]
 Aaach, das ist ärgerlich. <aaach> Da waren wir schon fast fertig.
+
+# scheduling diagnostic run
