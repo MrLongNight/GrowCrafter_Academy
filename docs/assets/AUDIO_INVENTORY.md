@@ -16,7 +16,7 @@
 | Nutzer-Hörfreigaben | **0** |
 | Freigegebene SFX in Runtime | **0** |
 | Im AudioService definierte Cue-Familien | 10 |
-| Zusätzliche SFX-Familien, die aus aktiven UI-/Gameplay-Aktionen zu prüfen sind | siehe Abschnitt 4 |
+| Zusätzliche Runtime-Feedback-Lücken mit vorhandenen Cue-Familien | siehe Abschnitt 4 |
 
 **Quellen für die Bestandszahlen:** `game_assets/audio/sfx/assets_meta.json`, `original_mvp_sfx_sources.json`, `kenney_impact_footsteps_sources.json`, `lib/app/audio_service.dart`. Das Verzeichnis `game_assets/runtime/audio/sfx/` enthält derzeit nur `.gitkeep`; es liegen dort keine freigegebenen SFX-Dateien.
 
@@ -62,11 +62,11 @@ Diese Matrix ist gegen den aktuellen Gameplay-Interaktionsvertrag (lib/game/game
 | **S09 Job-Lager** | job.start_shift / Schicht starten | ui.confirm; Ergebnis job.shift_started | Explizit im GameplayInteractionCatalog verdrahtet; kein eigener Job-Cue belegt. |
 | **S10 Entsorgung** | inventory.dispose_surplus / Überschuss entsorgen | ui.confirm; Ergebnis wallet.credited | Explizit im GameplayInteractionCatalog verdrahtet. HarvestScreen-Entsorgungsaktionen separat ohne Cue (Abschnitt 4). |
 
-**Wichtige Footstep-Korrektur:** Die aktuelle WorldStage-Zuordnung S03/S04 → Holz widerspricht AUDIO_SPEC. Holz darf ausschließlich für die Growshop-Treppe verwendet werden. Beton ist für Stadtwege/hartes Außenmaterial vorgesehen; Laminat für Innenräume erst nach bestätigter Materialzuordnung. Diese Runtime-Korrektur gehört zu WORLD-03 und wird in diesem AUDIO-02-Dokument nur als Befund festgehalten.
+**Wichtige Footstep-Korrektur:** Die aktuelle WorldStage-Zuordnung S03/S04 → Holz widerspricht AUDIO_SPEC. Holz darf ausschließlich für die Growshop-Treppe verwendet werden. Außerdem fällt die aktuelle WorldStage-Implementierung für alle übrigen dort gerenderten Szenen pauschal auf Beton zurück. Für S09/S10 ist das tatsächliche Bodenmaterial in den geprüften Audio-Unterlagen nicht belegt; die Beton-Zuordnung ist daher ebenfalls nur ein technischer Fallback, keine bestätigte Materialzuordnung. Laminat für Innenräume und Beton für Außenflächen dürfen erst nach bestätigter Szenen-/Boden-Zuordnung eingesetzt werden. Diese Runtime-Korrektur gehört zu WORLD-03 und wird in diesem AUDIO-02-Dokument nur als Befund festgehalten.
 
-## 4. Fehlende bzw. ungeklärte SFX für vorhandene Gameplay-Aktionen
+## 4. SFX-Abdeckung und offene Runtime-Feedbacks
 
-Die Tabelle ist eine Bedarfsentscheidung, keine Produktionsfreigabe. Bereits vorhandene generische Feedback-Cues werden bevorzugt wiederverwendet. Spezial-Foley wird nur angesetzt, wenn die Aktion im Spiel als konkrete physische Handlung sichtbar ist.
+Die Tabelle ist eine Bedarfsentscheidung, keine Produktionsfreigabe. Eine Runtime-Feedback-Lücke bedeutet nicht automatisch, dass neues Audiomaterial fehlt: Wo möglich, werden vorhandene UI-Cues wiederverwendet. Spezial-Foley wird nur angesetzt, wenn die Aktion im Spiel als konkrete physische Handlung sichtbar ist.
 
 | Priorität | Funktionsgruppe | Aktion / Event | Aktueller Codepfad | Cue jetzt | Soll / Sound-ID | Status / Entscheidung |
 |---|---|---|---|---|---|---|
@@ -77,12 +77,12 @@ Die Tabelle ist eine Bedarfsentscheidung, keine Produktionsfreigabe. Bereits vor
 | P0-Abdeckung | Beleuchtung | Lampenhöhe übernehmen | PlayerActions.setLampHeight | ui.confirm | Generisches Feedback | Abgedeckt; Mechanik-Cue nur bei animierter Verstellung. |
 | P0-Abdeckung | Klima | Lüftergeschwindigkeit übernehmen | PlayerActions.setFan | fanSwitch | Bestehender Cue fanSwitch | Vorhanden; Cue-Bezeichnung/Bedienart validieren, kein neues Asset vor Hörprüfung. |
 | P0-Abdeckung | Post-Harvest | Trocknung → „bereit für Curing“ | Automatischer Simulations-/Statuswechsel | Kein Cue | Kein Cue | Absichtlich stumm; keine Sounds für passive Fortschritts-Ticks. |
-| P0-Abdeckung | Post-Harvest | Curing starten | HarvestScreen._updateProcess(startCuring) | Kein Cue | ui.confirm (bestehend) | **Runtime-Lücke:** manuelle Aktion hat aktuell keine hörbare Bestätigung. Bestehenden Confirm wiederverwenden; kein neues Asset nötig. |
+| P0-Runtime-Lücke | Post-Harvest | Curing starten | HarvestScreen._updateProcess(startCuring) | Kein Cue | ui.confirm (bestehend) | **Runtime-Lücke:** manuelle Aktion hat aktuell keine hörbare Bestätigung. Bestehenden Confirm wiederverwenden; kein neues Asset nötig. |
 | P1 | Post-Harvest | Glas lüften („Burp“) | HarvestScreen._updateProcess(burpJar) | Kein Cue | ui.confirm; optional curing.jar_lid (neu) | **Runtime-Lücke:** Confirm reicht als Mindestfeedback; kurzer Glas-/Deckel-Foley ist optionale spätere Verfeinerung. |
-| P0-Abdeckung | Post-Harvest | Curing abschließen | HarvestScreen._finishCuring | Kein Cue | ui.confirm | **Runtime-Lücke:** vorhandenen Confirm wiederverwenden. |
-| P0-Abdeckung | Lagerung | Ernte abschließen / einlagern | HarvestScreen._completeHarvest | Kein Cue | ui.confirm | **Runtime-Lücke:** vorhandenen Confirm wiederverwenden. |
-| P0-Abdeckung | Entsorgung | Überschussmenge bestätigen | HarvestScreen._showDisposalDialog → _applyDisposal | Kein Cue | ui.confirm / ui.error | **Runtime-Lücke:** Erfolg/Fehler mit vorhandenen Cues unterscheiden; keine neue Soundfamilie. |
-| P0-Abdeckung | Entsorgung | Verdorbene Ernte entsorgen | disposeSpoiled in HarvestScreen | Kein Cue | ui.confirm / ui.error | **Runtime-Lücke:** vorhandenes Feedback wiederverwenden. |
+| P0-Runtime-Lücke | Post-Harvest | Curing abschließen | HarvestScreen._finishCuring | Kein Cue | ui.confirm | **Runtime-Lücke:** vorhandenen Confirm wiederverwenden. |
+| P0-Runtime-Lücke | Lagerung | Ernte abschließen / einlagern | HarvestScreen._completeHarvest | Kein Cue | ui.confirm | **Runtime-Lücke:** vorhandenen Confirm wiederverwenden. |
+| P0-Runtime-Lücke | Entsorgung | Überschussmenge bestätigen | HarvestScreen._showDisposalDialog → _applyDisposal | Kein Cue | ui.confirm / ui.error | **Runtime-Lücke:** Erfolg/Fehler mit vorhandenen Cues unterscheiden; keine neue Soundfamilie. |
+| P0-Runtime-Lücke | Entsorgung | Verdorbene Ernte entsorgen | disposeSpoiled in HarvestScreen | Kein Cue | ui.confirm / ui.error | **Runtime-Lücke:** vorhandenes Feedback wiederverwenden. |
 | P0-Abdeckung | Job | Schicht starten/fortsetzen | start-shift / job.start_shift | ui.confirm | ui.confirm | Bereits im Interaktionsvertrag abgedeckt. Schichtende/-auszahlung nur aufnehmen, wenn eigener aktiver Eventpfad nachgewiesen ist. |
 | P0-Abdeckung | Entsorgung | Überschussentsorgung in S10 | dispose-surplus / inventory.dispose_surplus | ui.confirm | ui.confirm | Bereits im Interaktionsvertrag abgedeckt; nicht mit HarvestScreen-Entsorgung doppelt zählen. |
 | Kein Cue | Navigation | Tablet, Journal, GrowLink, Map, Tür-/Szenenwechsel | WorldStage-/HUD-Aktionen | Teilweise ui.confirm für Tablet/Journal | Kein zusätzlicher Cue | Keine Vertonung reiner Navigation; Tür-Foley nur bei sichtbarer Türanimation. |
@@ -113,7 +113,7 @@ Die Tabelle ist eine Bedarfsentscheidung, keine Produktionsfreigabe. Bereits vor
 | Material | Vorgesehene Nutzung | Soll-Bestand | Ist-Bestand | Status |
 |---|---|---:|---:|---|
 | Holz | Ausschließlich Growshop-Treppe zum Seedshop | 2 Takes | 2 QA | Vorhanden; tatsächlicher Treppen-Trigger im aktuellen Code noch nicht belegt |
-| Beton | Stadtwege und harte Außenflächen | 2 Takes | 2 QA | Vorhanden; Szene-/Boden-Mapping offen |
+| Beton | Stadtwege und harte Außenflächen mit bestätigtem Betonboden | 2 Takes | 2 QA | Dateien vorhanden; S09/S10-Fallback ist kein bestätigter Bodenbeleg |
 | Laminat | Innenräume, sofern der Boden tatsächlich Laminat ist | 2 Takes | 0 | Vorgemerkt; erst nach Material-/Szenenbestätigung |
 | Kies | Wege im Stadtpark S08 | 2 Takes | 0 | Vorgemerkt; erst nach S08-Runtime-Aktivierung |
 
