@@ -20,6 +20,8 @@ import 'package:growcrafter_academy/core/economy/wallet.dart';
 import 'package:growcrafter_academy/core/events/game_event.dart';
 import 'package:growcrafter_academy/core/jobs/job_def.dart';
 import 'package:growcrafter_academy/core/journal/grow_journal.dart';
+import 'package:growcrafter_academy/core/legal/cang_rules.dart';
+import 'package:growcrafter_academy/core/legal/possession_policy.dart';
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/sim/genetics/strain_catalog.dart';
 import 'package:growcrafter_academy/core/sim/genetics/strain_def.dart';
@@ -655,7 +657,9 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
           onStartShift: () => unawaited(_openGrowRoom()),
           onDisposeSurplus: () => _pushRoute(_AppRoute.harvest),
           onOpenGrowRoom: () => unawaited(_openGrowRoom()),
-          canDisposeSurplus: false,
+          canDisposeSurplus:
+              storedDryWeightFromSaveRecords(game?.harvests ?? const []) >
+              maximumResidencePossessionGrams,
         );
       },
     ),
