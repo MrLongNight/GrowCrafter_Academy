@@ -1,0 +1,23 @@
+# Kartoffelbox / Chatterbox – deutsche Emotions-Hörproben
+# Absätze sind einzelne MP3-Clips. Die [[...]]-Zeile ist Metadaten und wird NICHT gesprochen.
+# Die Emotion entsteht aus Textkontext und Prosodie; exaggeration steuert Intensität,
+# cfg_weight kann bei höherer Intensität das Tempo/Pacing ausgleichen.
+# Für diese Profile "standard" wählen. Turbo unterstützt diese Regler nicht.
+
+[[name=neutral;exaggeration=0.5;cfg_weight=0.5;temperature=0.8]]
+Willkommen bei GrowCrafter Academy. Heute schauen wir uns gemeinsam an, wie aus kleinen Schritten echte Fortschritte werden. Nimm dir Zeit und probiere alles in deinem eigenen Tempo aus.
+
+[[name=freude;exaggeration=0.8;cfg_weight=0.3;temperature=0.8]]
+Ja! Das ist großartig! Wir haben es tatsächlich geschafft. Ich wusste, dass sich die ganze Arbeit lohnt. Genau so fühlt sich ein echter Durchbruch an!
+
+[[name=ueberraschung;exaggeration=0.75;cfg_weight=0.35;temperature=0.8]]
+Moment mal ... was ist denn hier passiert? Damit habe ich wirklich nicht gerechnet. Das verändert gerade alles!
+
+[[name=aerger;exaggeration=0.85;cfg_weight=0.3;temperature=0.8]]
+Jetzt reicht es aber! Ich habe dir ganz genau erklärt, worauf du achten musst. Und trotzdem ist derselbe Fehler schon wieder passiert!
+
+[[name=enttaeuschung;exaggeration=0.4;cfg_weight=0.55;temperature=0.8]]
+Ach ... ich hatte mich wirklich darauf gefreut. So viel Mühe, so viel Hoffnung. Und jetzt soll das alles umsonst gewesen sein?
+
+[[name=ruhig_ermutigend;exaggeration=0.55;cfg_weight=0.45;temperature=0.8]]
+Kein Stress. Wir gehen das Schritt für Schritt durch. Ein Fehler bedeutet nicht, dass du gescheitert bist. Du kannst jederzeit neu anfangen.
