@@ -51,7 +51,7 @@
 
 | Task-ID | Welle | Akteur | Thema | Status | Zuletzt aktualisiert |
 |---|---|---|---|---|---|
-| `W3.3` | W3 | AGY + ChatGPT | MVP-P0-SFX: Kenney-CC0-Footsteps, Import-/Provenienzpipeline, technische QA und weitere Interaktions-SFX | `IN_ARBEIT` | 2026-12-18 |
+| `W3.3` | W3 | AGY + ChatGPT | MVP-P0-SFX: ausschließlich tatsächlich ausgelöste, eindeutig lizenzierte Cues; kompakte zentrale Hörprobe | `IN_ARBEIT` | 2026-12-18 |
 | `W0.1` | W0 | Nutzer + AGY | `DMI-ADR-01..06` in `DECISIONS.md` festschreiben + `D-014` (lokale Checks) & `D-042` (Gemini-only Assets) aktualisieren | `ABGENOMMEN` | 2026-12-15 |
 | `W0.2` | W0 | AGY (`flash`) | CI reparieren (`requirements.txt`, `test_sync_scene_direct.py`, `game_assets/runtime/data/**`-Trigger) + VM-SDK auf 3.50.3 aktualisiert | `ABGENOMMEN` | 2026-12-15 |
 | `W0.3` | W0 | AGY (Core) | Core-Bugs B2 (Equipment-Alias) + B4 (`JobDef`/Offset-Wiring in `MyApp`) + B5 (`pubspec.yaml`) + B7 (Locale-Save) + B8 (`GrowRoomGame` nicht in `build()`) fixen | `ABGENOMMEN` | 2026-12-15 |
@@ -1123,3 +1123,14 @@ Die Beschaffung der P0-SFX wird auf das offizielle Sonniss GDC 2026 Bundle als z
 - Zentrale Beschaffung/Erzeugung ist `.github/workflows/audio-build-original-mvp-sfx.yml` („AUDIO · Build Original MVP SFX Candidates“). Sie erzeugt projekt-eigene Sounds, führt Audio-QA aus und dokumentiert die Provenienz/Lizenz.
 - Keine zusätzlichen Audio-Actions oder parallelen Beschaffungskataloge. Die vorhandenen 38 Kandidaten werden nicht pauschal übernommen; der Generator wird auf die tatsächlichen Gameplay-Cues zugeschnitten und QA bleibt von Nutzerfreigabe getrennt.
 - W3.3 bleibt IN_ARBEIT; keine Runtime-Promotion und keine `_OK`-Markierungen ohne Freigabekriterien.
+
+
+### W3.3 – MVP-Audio bereinigt und auf tatsächliche Code-Cues reduziert (18.12.2026)
+
+- Code-Abgleich: Im MVP werden nur Holz-/Beton-Footsteps (Tap-to-Walk), Zelt-Reißverschluss auf/zu, UI-Bestätigung und UI-Fehler tatsächlich ausgelöst.
+- Alle Audio-Dateien ohne eindeutige individuelle Lizenz-/Quellenbelege und alle nicht vom MVP-Code benötigten Audio-Kandidaten werden entfernt. Musik, Samples und generische Altbestände bleiben nicht im MVP-Audio-Bestand.
+- Kenney Impact Sounds 1.0: nur je zwei Holz- und Beton-Footstep-Takes (006/007) bleiben erhalten. CC0-1.0 ist mit der mitgelieferten Lizenzdatei, Quellenmanifest und SHA-256 belegt.
+- Zentrale Action AUDIO · Build Original MVP SFX Candidates wird auf sechs projekt-eigene SFX reduziert: vier Zipper-Varianten, UI-Bestätigung und UI-Fehler. Keine weiteren Audio-Actions.
+- Die Action erstellt eine einzige zusammengefasste Hörprobe mit acht Stichproben (zwei Footsteps, vier Zipper, zwei UI-Cues) und veröffentlicht sie als Workflow-Artefakt.
+- AudioService wird auf sechs tatsächlich verwendete Cue-Familien reduziert. Vier unabhängige SFX-Player und Round-Robin bleiben unverändert.
+- Alle Dateien bleiben QA-only; kein Runtime-Sync, keine OK-Freigabe und keine Hörfreigabe durch Automation. W3.3 bleibt IN_ARBEIT, bis der Nutzer die Hörprobe freigegeben hat.
