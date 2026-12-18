@@ -660,6 +660,31 @@ def _encode(image,path,size_class):
     else: image=image.convert("RGB")
     image.save(path,format="WEBP",quality=90,method=WEBP_METHOD,lossless=(size_class=="xs"),exact=True)
 
+def _s08_park_cover_regions(source,root,raw):
+    """One-source exception: split the irregular S08 park foreground sheet by its actual artwork bounds."""
+    if root is None:
+        return None
+    try:
+        relative=Path(source).resolve().relative_to(Path(root).resolve())
+    except ValueError:
+        return None
+    if (
+        relative.parent.as_posix() != "scenes/S08_stadtpark/l3_occlusion"
+        or relative.stem.casefold() != "park_cover_foreground__grid3x1__xl_new"
+    ):
+        return None
+    if raw.size != (2688,1512):
+        raise ValueError(
+            "S08 park_cover_foreground exception expects the visually verified 2688x1512 source; "
+            f"received {raw.width}x{raw.height}."
+        )
+    # The source contains three free-standing motifs, not three equal-width cells.
+    # Each crop retains magenta clearance around its motif; tree and bush overlap
+    # only in their empty bounding-box area, not in visible artwork.
+    regions=((130,45,550,1460),(570,35,1660,1460),(1430,875,2660,1485))
+    return [raw.crop(region) for region in regions]
+
+
 def _plan(source,info,root=None,warning_sink=None,keying_pipeline="legacy",key_diagnostics=None,integration_override=None):
     name,mode,size=info["name"],info["mode"],info["size"]
     warning_sink=warning_sink if warning_sink is not None else []
@@ -721,7 +746,8 @@ def _plan(source,info,root=None,warning_sink=None,keying_pipeline="legacy",key_d
         keyed=key_image(raw); trimmed,box=trim_alpha(keyed,2); l,t,r,b=box
         offset=(round((l+r)/2*1920/raw.width-960),round((t+b)/2*1080/raw.height-540))
         return [(trimmed,f"{name}_crop","center",offset,False)]
-    cells=slice_sheet(raw,info["cols"],info["rows"],background=background,warning_sink=warning_sink) if mode in ("grid","loop") else [raw]
+    custom_cells=_s08_park_cover_regions(source,root,raw) if mode=="grid" else None
+    cells=custom_cells if custom_cells is not None else (slice_sheet(raw,info["cols"],info["rows"],background=background,warning_sink=warning_sink) if mode in ("grid","loop") else [raw])
     if len(cells)>1 and _MAX_WORKERS>1:
         with ThreadPoolExecutor(max_workers=min(_MAX_WORKERS,len(cells))) as pool:
             cell_results=list(pool.map(key_cell,cells))
@@ -736,7 +762,12 @@ def _plan(source,info,root=None,warning_sink=None,keying_pipeline="legacy",key_d
     frames=[trim_alpha(cell,4)[0] for cell in keyed_cells]; target=SIZES.get(size)
     if mode=="trans":
         return [(contain(frames[0],target) if target else frames[0],f"{name}_trans","center",(0,0),False)]
-    edge_cuts=_cell_edge_cuts(keyed_cells,info["cols"],info["rows"],warning_sink)
+    if custom_cells is not None:
+        edge_cuts=[_source_edge_cut(cell) for cell in keyed_cells]
+        if any(edge_cuts):
+            raise ValueError("S08 park_cover_foreground custom crop touches a motif boundary; review the source-region coordinates.")
+    else:
+        edge_cuts=_cell_edge_cuts(keyed_cells,info["cols"],info["rows"],warning_sink)
     if mode=="grid":
         return [(contain(frame,target) if target else frame,f"{name}_{i:02d}_trans","center",(0,0),edge_cuts[i-1])
                 for i,frame in enumerate(frames,1)]
