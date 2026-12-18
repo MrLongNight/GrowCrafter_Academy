@@ -96,13 +96,13 @@ python audio/voice_samples/tts_action_runner.py --manifest audio/voice_samples/t
 - Dry-run schreibt jetzt ebenfalls einen vollständigen `run_manifest.json`; damit sind Plan- und echte Runs gleichartig auswertbar.
 - Die Action bleibt ausschließlich manuell startbar. Zusätzlich prüft sie vor Installation/Modellzugriff, ob `HF_TOKEN` gesetzt ist und alle Referenzdateien vorhanden sind.
 - Die Referenzpfade in `tts_benchmark_jobs.json` sind Platzhalter. Die drei WAV-Dateien müssen vor einem autorisierten Run unter `audio/voice_samples/references/` liegen und rechtmäßig nutzbar sein.
-- Zehn isolierte Unit-Tests liefen in GitHub Actions Run #6 (Commit e78e812) erfolgreich durch: Dry-run, Manifest, Cache, Referenz-Audio-Hash, Fehlerisolation im Einmal- und Persistent-Modus, persistente Mehrfachjobs, RTF-Metriken, Lazy-Start bei vollständigem Cache und doppelte IDs. Zusätzlich wurden beide Python-Dateien kompiliert und die vollständige 20-Job-Matrix im Dry-run mit 20/20 geplanten Jobs validiert.
+- Zehn isolierte Unit-Tests liefen in GitHub Actions Run #8 (Commit e35cfc9) erfolgreich durch: Dry-run, Manifest, Cache, Referenz-Audio-Hash, Fehlerisolation im Einmal- und Persistent-Modus, persistente Mehrfachjobs, RTF-Metriken, Lazy-Start bei vollständigem Cache und doppelte IDs. Zusätzlich wurden beide Python-Dateien kompiliert und die vollständige 20-Job-Matrix im Dry-run mit 20/20 geplanten Jobs validiert. Ein separater CI-Assert bestätigte 20 geplante Jobs, 0 Fehler und keinerlei erzeugte WAV-Dateien.
 
 
 ### Verifizierter CI-Nachweis
 
 - GitHub Actions Workflow: `TTS action runner tests`
-- Run #6: `50369054688`, Job `155390804243`
-- Checkout-Commit: `e78e812312d89adf69ebef356d2c415dceac38d5`
-- Ergebnis: **10 Tests bestanden**, Laufzeit 0,642 s. Matrix-Dry-run: **20/20 Jobs geplant**, 0 fehlgeschlagen.
+- Run #8: `50369406692`, Job `155392034097`
+- Checkout-Commit: `e35cfc9937b7468156b98277fa2c2009a2d4afd3`
+- Ergebnis: **10 Tests bestanden**. Matrix-Dry-run: **20/20 Jobs geplant**, 0 fehlgeschlagen; WAV-Erzeugung: **0 Dateien**.
 - Der Lazy-Start- und Metrik-Ausbau ist damit ebenfalls durch CI abgedeckt. Der komplette Benchmark-Manifest-Dry-run und die Python-Syntaxprüfung waren ebenfalls erfolgreich.
