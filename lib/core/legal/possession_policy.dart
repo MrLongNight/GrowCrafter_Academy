@@ -122,6 +122,23 @@ final class SurplusDisposalResult {
   final SurplusDisposed? event;
 }
 
+/// Sums only harvest batches that have reached storage in the persisted game state.
+/// In-progress drying/curing batches are deliberately excluded from possession.
+double storedDryWeightFromSaveRecords(Iterable<Object?> records) {
+  var total = 0.0;
+  for (final raw in records) {
+    if (raw is! Map ||
+        (raw['stage'] != 'stored' && raw['stage'] != 'completed')) {
+      continue;
+    }
+    final weight = raw['storedWeightGrams'] ?? raw['dryWeightGrams'];
+    if (weight is num && weight.isFinite && weight > 0) {
+      total += weight.toDouble();
+    }
+  }
+  return total;
+}
+
 /// Assesses stored dried material against the centralized residence limits.
 PossessionAssessment assessPossession(double totalDryWeightGrams) {
   if (!totalDryWeightGrams.isFinite || totalDryWeightGrams < 0) {
