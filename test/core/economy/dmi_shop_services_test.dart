@@ -225,10 +225,11 @@ void main() {
       addTearDown(() => directory.delete(recursive: true));
       final repository = SaveRepository(directory: directory);
       await repository.save(removed.state);
-      final restored = await repository.load();
+      final loaded = await repository.load();
 
-      expect(restored, isNotNull);
-      expect(restored!.room.equipment.items.containsKey('exhaust'), isFalse);
+      expect(loaded, isNotNull);
+      final restored = loaded!;
+      expect(restored.room.equipment.items.containsKey('exhaust'), isFalse);
       expect(restored.room.equipment.items.containsKey('lamp'), isTrue);
       expect(restored.room.tent, 'tent_t1_01');
       expect(
