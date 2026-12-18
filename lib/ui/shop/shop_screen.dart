@@ -32,10 +32,13 @@ const _equipableItemIds = <String>{
 /// Shop catalogue and persistent inventory backed by the existing economy.
 class ShopScreen extends ConsumerStatefulWidget {
   /// Creates the shop screen with its navigation callback.
-  const ShopScreen({required this.onBack, super.key});
+  const ShopScreen({required this.onBack, this.initialTab = 0, super.key});
 
   /// Returns to the Academy dashboard.
   final VoidCallback onBack;
+
+  /// Initial tab index; the world HUD opens directly on the inventory tab.
+  final int initialTab;
 
   @override
   ConsumerState<ShopScreen> createState() => _ShopScreenState();
@@ -47,6 +50,7 @@ class _ShopScreenState extends ConsumerState<ShopScreen>
   late final TabController _tabController = TabController(
     length: 2,
     vsync: this,
+    initialIndex: widget.initialTab.clamp(0, 1),
   );
   String? _selectedCategory;
 
