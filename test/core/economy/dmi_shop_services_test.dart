@@ -296,6 +296,54 @@ void main() {
     },
   );
 
+  test('equipment artwork mappings validate exact approved manifest IDs', () {
+    final manifest = _readJson('game_assets/runtime/manifest.json');
+    final rawAssets = manifest['assets'] as List<Object?>;
+    final assetIds = rawAssets
+        .map((asset) => (asset as Map<String, Object?>)['id'] as String)
+        .toSet();
+
+    expect(equipMapping.validateRuntimeAssets(assetIds), isEmpty);
+
+    final malformed = jsonDecode(
+      jsonEncode(_readJson(
+        'game_assets/runtime/data/growshop_equipment_mapping.json',
+      )),
+    ) as Map<String, Object?>;
+    final entries = malformed['entries'] as List<Object?>;
+    final first = Map<String, Object?>.from(entries.first as Map);
+    first['runtime_asset_id'] = 'not-an-approved-runtime-asset';
+    first['visualization_status'] = 'asset_ready';
+    entries[0] = first;
+    final invalidMapping = GrowshopEquipmentMapping.fromJson(malformed);
+
+    expect(
+      invalidMapping.validateRuntimeAssets(assetIds),
+      contains(
+        contains('references unknown runtime asset: not-an-approved-runtime-asset'),
+      ),
+    );
+  });
+
+  test('asset-ready equipment cannot omit its runtime asset ID', () {
+    final malformed = jsonDecode(
+      jsonEncode(_readJson(
+        'game_assets/runtime/data/growshop_equipment_mapping.json',
+      )),
+    ) as Map<String, Object?>;
+    final entries = malformed['entries'] as List<Object?>;
+    final first = Map<String, Object?>.from(entries.first as Map);
+    first['visualization_status'] = 'asset_ready';
+    first['runtime_asset_id'] = null;
+    entries[0] = first;
+    final invalidMapping = GrowshopEquipmentMapping.fromJson(malformed);
+
+    expect(
+      invalidMapping.validateRuntimeAssets(const <String>[]),
+      contains(contains('asset_ready without runtime_asset_id')),
+    );
+  });
+
   test('non-MVP inventory items cannot be equipped from legacy saves', () {
     final now = DateTime.utc(2026, 12, 16, 10);
     final state = GameState.initial(nowUtc: now, rng: SeededRng(7)).copyWith(
