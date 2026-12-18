@@ -17,7 +17,7 @@ class CityMapImportTests(unittest.TestCase):
             else:
                 size = (cols * 40, rows * 30)
             mode = "RGBA" if spec["kind"] == "rgba_sheet" else "RGB"
-            background = (255, 0, 255, 255) if mode == "RGBA" and spec["kind"] != "rgba_sheet" else ((0, 0, 0, 0) if mode == "RGBA" else ((255, 0, 255) if spec["kind"] in {"keyed_sheet", "occlusion"} else (30, 80, 120)))
+            background = (255, 0, 255, 255) if mode == "RGBA" and spec["kind"] != "rgba_sheet" else ((0, 0, 0, 0) if mode == "RGBA" else ((255, 0, 255) if spec["kind"] in {"keyed_sheet", "occlusion"} else ((0, 0, 0) if spec["kind"] == "screen_fx" else (30, 80, 120))))
             image = Image.new(mode, size, background)
             draw = ImageDraw.Draw(image)
             if spec["kind"] in {"keyed_sheet", "occlusion", "rgba_sheet"}:
