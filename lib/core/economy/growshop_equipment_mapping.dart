@@ -238,7 +238,8 @@ final class GrowshopEquipmentMapping {
     final resolved = <String, EquipmentMappingEntry>{};
     for (final item in installedBySlot.entries) {
       final mapping = entryFor(item.value);
-      if (mapping == null || !mapping.equipmentSlots.contains(item.key)) {
+      final slot = item.key.startsWith('pot_') ? 'pot' : item.key;
+      if (mapping == null || !mapping.equipmentSlots.contains(slot)) {
         continue;
       }
       resolved[item.key] = mapping;
