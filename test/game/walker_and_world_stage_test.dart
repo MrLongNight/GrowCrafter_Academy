@@ -169,13 +169,25 @@ void main() {
         home: MediaQuery(
           data: const MediaQueryData(disableAnimations: true),
           child: const Scaffold(
-            body: C01CharacterSprite(idleAnimation: true, walking: true),
+            body: C01CharacterSprite(
+              idleAnimation: true,
+              walking: true,
+              walkFrameAssetPaths: [
+                'assets/test/c01_f01.webp',
+                'assets/test/c01_f02.webp',
+                'assets/test/c01_f03.webp',
+                'assets/test/c01_f04.webp',
+                'assets/test/c01_f05.webp',
+                'assets/test/c01_f06.webp',
+              ],
+            ),
           ),
         ),
       ),
     );
 
     expect(find.byKey(const Key('c01-character-full-body')), findsOneWidget);
+    expect(find.byKey(const Key('c01-character-walk-frame-F01')), findsNothing);
     expect(find.byKey(const Key('c01-character-idle-animation')), findsNothing);
     expect(find.byKey(const Key('c01-character-walk-animation')), findsNothing);
     await tester.pump(const Duration(seconds: 3));
