@@ -151,6 +151,15 @@ def validate_and_import(source: Path, assets_root: Path, *, dry_run: bool = Fals
 
     manifest_path = package_root / "city_map_manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.is_file() else {}
+    existing_assets = manifest.get("assets", [])
+    existing_by_id = {item.get("id", item.get("asset_id")): item for item in existing_assets if isinstance(item, dict)}
+    merged_assets = []
+    for record in records:
+        asset_id = record["asset_id"]
+        merged = dict(existing_by_id.get(asset_id, {}))
+        merged.update(record)
+        merged["id"] = asset_id
+        merged_assets.append(merged)
     manifest.update({
         "schema_version": "1.0.0",
         "package_id": "growcrafter_city_map",
@@ -161,7 +170,7 @@ def validate_and_import(source: Path, assets_root: Path, *, dry_run: bool = Fals
         "package_status": {"technical_validation":"passed","visual_review":"pending","runtime_approval":"pending","repository_import_completed":True},
         "drive_folder_id": DEFAULT_FOLDER_ID,
         "total_assets": len(records),
-        "assets": records,
+        "assets": merged_assets,
     })
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return {"status":"technically_validated_pending_visual_review","asset_count":len(records),"assets":records,
