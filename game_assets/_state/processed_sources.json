@@ -3639,6 +3639,282 @@
         "scenes/S06_stadtstrasse_02/l4_fx_light/sunbeams_afternoon_full"
       ],
       "processed_at": "2026-12-18T14:28:56+00:00"
+    },
+    "scenes/S05_stadtstrasse_01/l0_behind/sky_day__full__raw_NEW.png": {
+      "sha256": "3a43b572a7ed82c9d4c3103be43cccab5c20f524d3e35ca8e2e2ba6fd892059d",
+      "processor_version": "2.7.0",
+      "params_hash": "ce42b3f145ecba2c1b269708a55909dbdaf86f9fedf25c5f903192ee67308a9f",
+      "render_params_hash": "eac8190722385869de7cc57fd37906989a245651233360420f468f90e2f5422a",
+      "integration_hash": "594bd0b473e22879d0500cf5b605795c343253919d438fa16311f7da79d5449a",
+      "outputs": [
+        "scenes/S05_stadtstrasse_01/l0_behind/sky_day_full"
+      ],
+      "processed_at": "2026-12-18T19:03:01+00:00"
+    },
+    "scenes/S05_stadtstrasse_01/l0_behind/sky_evening__full__raw_NEW.png": {
+      "sha256": "303d79fbf35201515674866acdc905cb5caff5bde040cdd7793fc01c53c8beb4",
+      "processor_version": "2.7.0",
+      "params_hash": "16c9f8f0ad3487996ff2fdd364a429f264e6ef36920512add038c81e02bfb14a",
+      "render_params_hash": "eac8190722385869de7cc57fd37906989a245651233360420f468f90e2f5422a",
+      "integration_hash": "ed834366db4d29e6f486fab8c824cd0ccd1c8f5b9a41245aa7adc79541b83ffc",
+      "outputs": [
+        "scenes/S05_stadtstrasse_01/l0_behind/sky_evening_full"
+      ],
+      "processed_at": "2026-12-18T19:03:01+00:00"
+    },
+    "scenes/S05_stadtstrasse_01/l0_behind/sky_night__full__raw_NEW.png": {
+      "sha256": "bf76e10486792e501faca031760c724a700584f3d5aa788d099932d201195059",
+      "processor_version": "2.7.0",
+      "params_hash": "a8b57e767827a2060c69468045b0cd6db619862813578b0c5a0e63414128844b",
+      "render_params_hash": "eac8190722385869de7cc57fd37906989a245651233360420f468f90e2f5422a",
+      "integration_hash": "3fd97e2a1872e0d0b718e01a6ceb275cd9d07f518dd5d50044e0cbb510700154",
+      "outputs": [
+        "scenes/S05_stadtstrasse_01/l0_behind/sky_night_full"
+      ],
+      "processed_at": "2026-12-18T19:03:01+00:00"
+    },
+    "scenes/S05_stadtstrasse_01/l0_behind/sky_rain__full__raw_NEW.png": {
+      "sha256": "9ba5e99dad83bcb90d070b0eaec52061d4dde38c9260a2a1f35bd7884b763922",
+      "processor_version": "2.7.0",
+      "params_hash": "b532af6c498fd0a20a0f82249d0a4bd8aa7497ccf7936a7909959c513d43d16c",
+      "render_params_hash": "eac8190722385869de7cc57fd37906989a245651233360420f468f90e2f5422a",
+      "integration_hash": "c5d4472adf77aab8e8aa5b70b37220a6472be3bd0ed245b2405e003d185b973f",
+      "outputs": [
+        "scenes/S05_stadtstrasse_01/l0_behind/sky_rain_full"
+      ],
+      "processed_at": "2026-12-18T19:03:01+00:00"
+    },
+    "scenes/S05_stadtstrasse_01/l1_base/cleanplate__full__raw_NEW.png": {
+      "sha256": "9d856ab5d00f755d3be61e51d762e76a15475dc094ee155080be7e13242c9195",
+      "processor_version": "2.7.0",
+      "params_hash": "6591e6616002b5d8cffdf23b1e85ace17689d1d7ca5f411ad43fc2343cd1bd6f",
+      "render_params_hash": "eac8190722385869de7cc57fd37906989a245651233360420f468f90e2f5422a",
+      "integration_hash": "71a1dba1b64d7cab8b93cc93cec729db88ec2c5bb65fac4bfbbbc1e3a3f14c4f",
+      "outputs": [
+        "scenes/S05_stadtstrasse_01/l1_base/cleanplate_full"
+      ],
+      "processed_at": "2026-12-18T19:03:01+00:00"
+    },
+    "scenes/S05_stadtstrasse_01/l2_dynamic/comedy_bin_dog_loops__loop4x2__s_NEW.png": {
+      "sha256": "7021e917f3513b2695e763ccd98b44d162d0b4e50a76a191ee5651ef9ee98927",
+      "processor_version": "2.7.0",
+      "params_hash": "2a0bfbdb778b2fa1879fc92afad2c7c1d8aed5f5c676acf963f5a069fcee2b19",
+      "render_params_hash": "d32a4974a86e7e68015ed47b903be6076e4e0476866f78e0ab2d0fb62a331b6a",
+      "integration_hash": "6856264083624988401e9e879e4c90d2f6718d1fdfb6b269570afd020e927529",
+      "outputs": [
+        "scenes/S05_stadtstrasse_01/l2_dynamic/comedy_bin_dog_loops_trans_g01_f01",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/comedy_bin_dog_loops_trans_g01_f02",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/comedy_bin_dog_loops_trans_g01_f03",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/comedy_bin_dog_loops_trans_g01_f04",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/comedy_bin_dog_loops_trans_g02_f01",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/comedy_bin_dog_loops_trans_g02_f02",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/comedy_bin_dog_loops_trans_g02_f03",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/comedy_bin_dog_loops_trans_g02_f04"
+      ],
+      "processed_at": "2026-12-18T19:03:01+00:00"
+    },
+    "scenes/S05_stadtstrasse_01/l2_dynamic/house_doors_windows__grid3x2__m_NEW.png": {
+      "sha256": "41f402c3a95088788df04a2c5758c6797f041aec8dd1ad9c2ff2e1abe50083a9",
+      "processor_version": "2.7.0",
+      "params_hash": "e00320a0adaca466d9adc3010627eaafe8002e302e98d39e8a9f388cc4c5f23c",
+      "render_params_hash": "72b923f391aa65128175e8dbde94c67c3b55a8a3ec21931d3277951f9bbe894d",
+      "integration_hash": "5509eb89592e138747845875e6f454889c8f50d67838c8c8b78242a4c15bd204",
+      "outputs": [
+        "scenes/S05_stadtstrasse_01/l2_dynamic/house_doors_windows_01_trans",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/house_doors_windows_02_trans",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/house_doors_windows_03_trans",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/house_doors_windows_04_trans",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/house_doors_windows_05_trans",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/house_doors_windows_06_trans"
+      ],
+      "processed_at": "2026-12-18T19:03:01+00:00"
+    },
+    "scenes/S05_stadtstrasse_01/l2_dynamic/parked_cars__grid2x2__xl_NEW.png": {
+      "sha256": "8ddd9ec47e73bf67c305d15ac475f061c66916317a8516246af990a693694184",
+      "processor_version": "2.7.0",
+      "params_hash": "ed2f41727227d36169c6ade7c0599cdd3b68ea63a33557192775a44da7dd8e56",
+      "render_params_hash": "681379fd94525b76ac974d4dab68886e45e81d14a5e84e27d56773c1452e83f1",
+      "integration_hash": "9b7cc22c0f6f92c6ef51a33b78928618c4bc390231724885e5f8a6895b85957e",
+      "outputs": [
+        "scenes/S05_stadtstrasse_01/l2_dynamic/parked_cars_01_trans",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/parked_cars_02_trans",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/parked_cars_03_trans",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/parked_cars_04_trans"
+      ],
+      "processed_at": "2026-12-18T19:03:01+00:00"
+    },
+    "scenes/S05_stadtstrasse_01/l2_dynamic/pedestrian_jogger__loop3x2__m_NEW.png": {
+      "sha256": "bb98d03f04c4bb0a82615f280a767cc00d7c674971d151a88310243d43e0db07",
+      "processor_version": "2.7.0",
+      "params_hash": "e07b1d23043ed349548d6a973b21a2f8801a61af241843d7b2b78db9fe8b691e",
+      "render_params_hash": "2cbf2387b0b07b7dc480ed6b1aa92e69d9a08405adc39db23ebcfe788b076e76",
+      "integration_hash": "31de24c71df28e95086a814f2911b28e2b33f5f5034a59308266b9ffcfbf236d",
+      "outputs": [
+        "scenes/S05_stadtstrasse_01/l2_dynamic/pedestrian_jogger_trans_f01",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/pedestrian_jogger_trans_f02",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/pedestrian_jogger_trans_f03",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/pedestrian_jogger_trans_f04",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/pedestrian_jogger_trans_f05",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/pedestrian_jogger_trans_f06"
+      ],
+      "processed_at": "2026-12-18T19:03:01+00:00"
+    },
+    "scenes/S05_stadtstrasse_01/l2_dynamic/pedestrian_stroller__loop3x2__m_NEW.png": {
+      "sha256": "1b77fcc6066f26f59a485fb50d3668d5991fbb4c066e399fbc6a6a1bf4eee19d",
+      "processor_version": "2.7.0",
+      "params_hash": "2d651eeb40f5bf91928bcb4a0d11ffadfac5ed88060f5149f87f883dfdc5eb67",
+      "render_params_hash": "2cbf2387b0b07b7dc480ed6b1aa92e69d9a08405adc39db23ebcfe788b076e76",
+      "integration_hash": "e55c95d18d13ad7c97f9002ee84736f1556982f3a6cc392be3cc625eb85be9a3",
+      "outputs": [
+        "scenes/S05_stadtstrasse_01/l2_dynamic/pedestrian_stroller_trans_f01",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/pedestrian_stroller_trans_f02",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/pedestrian_stroller_trans_f03",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/pedestrian_stroller_trans_f04",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/pedestrian_stroller_trans_f05",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/pedestrian_stroller_trans_f06"
+      ],
+      "processed_at": "2026-12-18T19:03:01+00:00"
+    },
+    "scenes/S05_stadtstrasse_01/l2_dynamic/pigeon_bird_loops__loop4x2__s_NEW.png": {
+      "sha256": "ba39b8a5968f718b5bc29a93e209a54e31b8d9d693bc4b4d805099ec68be8bf9",
+      "processor_version": "2.7.0",
+      "params_hash": "69b1dbed36b6065f7bb60e3467d9718b9b2286ed3e15376b76e123db9122399a",
+      "render_params_hash": "d32a4974a86e7e68015ed47b903be6076e4e0476866f78e0ab2d0fb62a331b6a",
+      "integration_hash": "97573cd137344cc2b685104a0fa89af6d38f379e1c674c5086c17c10779506f9",
+      "outputs": [
+        "scenes/S05_stadtstrasse_01/l2_dynamic/pigeon_bird_loops_trans_g01_f01",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/pigeon_bird_loops_trans_g01_f02",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/pigeon_bird_loops_trans_g01_f03",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/pigeon_bird_loops_trans_g01_f04",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/pigeon_bird_loops_trans_g02_f01",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/pigeon_bird_loops_trans_g02_f02",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/pigeon_bird_loops_trans_g02_f03",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/pigeon_bird_loops_trans_g02_f04"
+      ],
+      "processed_at": "2026-12-18T19:03:01+00:00"
+    },
+    "scenes/S05_stadtstrasse_01/l2_dynamic/street_bins_bikes_m__grid3x2__m_NEW.png": {
+      "sha256": "9ac48da8928192241021fcda7cd2f2f3a077828842ca4a4321625287a56d7e9d",
+      "processor_version": "2.7.0",
+      "params_hash": "587b25dc45a7c35f2aaf3dc0271c8e8269171e2a84cdecaecb0102a31a51f648",
+      "render_params_hash": "72b923f391aa65128175e8dbde94c67c3b55a8a3ec21931d3277951f9bbe894d",
+      "integration_hash": "7e7d93b9ff94810df84fdc77bd59701d62425abf1791a903eb69a51fe6958bd2",
+      "outputs": [
+        "scenes/S05_stadtstrasse_01/l2_dynamic/street_bins_bikes_m_01_trans",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/street_bins_bikes_m_02_trans",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/street_bins_bikes_m_03_trans",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/street_bins_bikes_m_04_trans",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/street_bins_bikes_m_05_trans",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/street_bins_bikes_m_06_trans"
+      ],
+      "processed_at": "2026-12-18T19:03:01+00:00"
+    },
+    "scenes/S05_stadtstrasse_01/l2_dynamic/street_small_props_xs__grid4x3__xs_NEW.png": {
+      "sha256": "df5574d6efc14a2e7d6fb9b409d4eff84947d6bbe8613bc8c422fdaeec732f2a",
+      "processor_version": "2.7.0",
+      "params_hash": "026cd41098e3e0571987ec39807fd2a75c8f0706a253402ea3f804503643bc0f",
+      "render_params_hash": "0d4d2552429b41243b71c47b146cdcde1a05b287a0d3128de64c89eb12813b0f",
+      "integration_hash": "c2a4951c7ec30218e0c8fa25cd99e7d24e367bae0e26858af785f15de62b0d6b",
+      "outputs": [
+        "scenes/S05_stadtstrasse_01/l2_dynamic/street_small_props_xs_01_trans",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/street_small_props_xs_02_trans",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/street_small_props_xs_03_trans",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/street_small_props_xs_04_trans",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/street_small_props_xs_05_trans",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/street_small_props_xs_06_trans",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/street_small_props_xs_07_trans",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/street_small_props_xs_08_trans",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/street_small_props_xs_09_trans",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/street_small_props_xs_10_trans",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/street_small_props_xs_11_trans",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/street_small_props_xs_12_trans"
+      ],
+      "processed_at": "2026-12-18T19:03:01+00:00"
+    },
+    "scenes/S05_stadtstrasse_01/l2_dynamic/vehicle_bike_commuter__loop2x2__m_NEW.png": {
+      "sha256": "cf6c2b3ef929991faf8b690107a34df227281b6ee10dc497ce6d40b6cfb8498b",
+      "processor_version": "2.7.0",
+      "params_hash": "2a45466650257bab802873cfb18d468b39e03478fe2a29ead86af177811360e7",
+      "render_params_hash": "ed7da25f16ac4147f4d2996f23a42ba9a16ad1e0ef14ec669d747acc88a1fa55",
+      "integration_hash": "aa07af1b46c4f192e0aaa5204d7d816cfd6dfb29c483402c5d66029518d7ddab",
+      "outputs": [
+        "scenes/S05_stadtstrasse_01/l2_dynamic/vehicle_bike_commuter_trans_f01",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/vehicle_bike_commuter_trans_f02",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/vehicle_bike_commuter_trans_f03",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/vehicle_bike_commuter_trans_f04"
+      ],
+      "processed_at": "2026-12-18T19:03:01+00:00"
+    },
+    "scenes/S05_stadtstrasse_01/l2_dynamic/vehicle_kombi_blue__loop2x2__m_NEW.png": {
+      "sha256": "707454d7313f19c80dfb0d623b1d757728a0ce4b349cce66eae262c746482588",
+      "processor_version": "2.7.0",
+      "params_hash": "a804843578dff283420e93d620d250357c509865b24bad122bd6eff61a3df404",
+      "render_params_hash": "ed7da25f16ac4147f4d2996f23a42ba9a16ad1e0ef14ec669d747acc88a1fa55",
+      "integration_hash": "8873a59770ba9ca0aa0317442787d63f5a032742bb65434296c282bf2e9829df",
+      "outputs": [
+        "scenes/S05_stadtstrasse_01/l2_dynamic/vehicle_kombi_blue_trans_f01",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/vehicle_kombi_blue_trans_f02",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/vehicle_kombi_blue_trans_f03",
+        "scenes/S05_stadtstrasse_01/l2_dynamic/vehicle_kombi_blue_trans_f04"
+      ],
+      "processed_at": "2026-12-18T19:03:01+00:00"
+    },
+    "scenes/S05_stadtstrasse_01/l3_occlusion/street_foreground__grid3x1__xl_NEW.png": {
+      "sha256": "3da668b73563cf26cb2c4bd02fc3c7c53f07894a09be724a101b894cb9eaef95",
+      "processor_version": "2.7.0",
+      "params_hash": "f9b95fbabaa9165a7bb8423b85c27525d378ad71425e6e6bb191e763c0eed85d",
+      "render_params_hash": "0d129e01a401b59ff0170aebcde4cd10076304b8fc92c9fbdcd5a655c671d1ca",
+      "integration_hash": "74c31c7349e729ebd3a1e8d758f20dc2171d1a767aa751ebca848765e8d63eb3",
+      "outputs": [
+        "scenes/S05_stadtstrasse_01/l3_occlusion/street_foreground_01_trans",
+        "scenes/S05_stadtstrasse_01/l3_occlusion/street_foreground_02_trans",
+        "scenes/S05_stadtstrasse_01/l3_occlusion/street_foreground_03_trans"
+      ],
+      "processed_at": "2026-12-18T19:03:01+00:00"
+    },
+    "scenes/S05_stadtstrasse_01/l4_fx_light/car_headlights_pass__full__raw_NEW.png": {
+      "sha256": "f6eb4e824eaa72c7909b0fd050f5b537d1c27a2fcc0d25aa02f6d21daef68a28",
+      "processor_version": "2.7.0",
+      "params_hash": "5488df5057583ab56be95c479df0d9aa503805444b330ac102d7fe90b1da759c",
+      "render_params_hash": "308e7b285cf7739699d9c92e0e9a577381f3ab9bafddcaea5573702da55c7daa",
+      "integration_hash": "67c17dd1b1dcbb08071ec4bee64d8f89d5a911cc2b7b60eb13ac28f09180b686",
+      "outputs": [
+        "scenes/S05_stadtstrasse_01/l4_fx_light/car_headlights_pass_full"
+      ],
+      "processed_at": "2026-12-18T19:03:01+00:00"
+    },
+    "scenes/S05_stadtstrasse_01/l4_fx_light/rain_overlay__full__raw_NEW.png": {
+      "sha256": "d6d610f39265516ce7deee9a8493aeb57dc460d16c1bb40e149f6581ac51c3b9",
+      "processor_version": "2.7.0",
+      "params_hash": "5373ff2856cad7202f695b4f5c32d28f53636d769e42318795da5c9188cb2bc4",
+      "render_params_hash": "308e7b285cf7739699d9c92e0e9a577381f3ab9bafddcaea5573702da55c7daa",
+      "integration_hash": "3b0193549ff64a2909dd7a5b6bab7cb464fecd46420712b7b1ec9c5f0a689cc8",
+      "outputs": [
+        "scenes/S05_stadtstrasse_01/l4_fx_light/rain_overlay_full"
+      ],
+      "processed_at": "2026-12-18T19:03:01+00:00"
+    },
+    "scenes/S05_stadtstrasse_01/l4_fx_light/street_night_lamps__full__raw_NEW.png": {
+      "sha256": "42de99a05d2ceb870701188cf83a789984be20b5c443c7e148c5006a4384dfc9",
+      "processor_version": "2.7.0",
+      "params_hash": "2a54cfcd42a0f8f5d626628fcca89df02771dbd6a592004568ade13e728239f1",
+      "render_params_hash": "308e7b285cf7739699d9c92e0e9a577381f3ab9bafddcaea5573702da55c7daa",
+      "integration_hash": "ae24c3cca2d7cab34f103389979ddee915f8b07aa00e24be05c6d7a2a36f7e94",
+      "outputs": [
+        "scenes/S05_stadtstrasse_01/l4_fx_light/street_night_lamps_full"
+      ],
+      "processed_at": "2026-12-18T19:03:01+00:00"
+    },
+    "scenes/S05_stadtstrasse_01/l4_fx_light/sunbeams_morning__full__raw_NEW.png": {
+      "sha256": "528717707e52c470cc5f69a9b8624fd3df3b66531f927a43466fc10a3d2a8c86",
+      "processor_version": "2.7.0",
+      "params_hash": "87a56f3055630c3d5cba2bebc47650623d270aa958e24d189ab1f9eb22cfa238",
+      "render_params_hash": "308e7b285cf7739699d9c92e0e9a577381f3ab9bafddcaea5573702da55c7daa",
+      "integration_hash": "efce468c7b5065a40f8bda6c232f306a8f53e2f498de31c0aada176097cc324f",
+      "outputs": [
+        "scenes/S05_stadtstrasse_01/l4_fx_light/sunbeams_morning_full"
+      ],
+      "processed_at": "2026-12-18T19:03:01+00:00"
     }
   }
 }

@@ -1,0 +1,69 @@
+{
+  "assets": [
+    {
+      "file": "cleanplate_full_QA.webp",
+      "w": 1920,
+      "h": 1080,
+      "anchor": "center",
+      "offset_x": 0,
+      "offset_y": 0,
+      "frames": 1,
+      "sha256": "97d1197fcb23a7298377ead443ccdf6846217e5963cd60e38a7d460316ef01cb",
+      "status": "QA",
+      "reason": null,
+      "integration": {
+        "index": 1,
+        "id": "cleanplate",
+        "scene_id": "S05_stadtstrasse_01",
+        "drive_filename": "scenes--S05_stadtstrasse_01--l1_base--cleanplate__full__raw_NEW.png",
+        "filename": "cleanplate__full__raw_NEW.png",
+        "repo_path": "game_assets/scenes/S05_stadtstrasse_01/l1_base/cleanplate__full__raw_NEW.png",
+        "repo_target_path": "game_assets/scenes/S05_stadtstrasse_01/l1_base/cleanplate__full__raw_NEW.png",
+        "layer": "l1_base",
+        "mode": "full",
+        "size_class": "raw",
+        "grid_or_frames": "1x1",
+        "columns": 1,
+        "rows": 1,
+        "frame_count": 1,
+        "background": "opaque",
+        "blend_mode": "normal",
+        "anchor": "top_left",
+        "integration_mode": "static_cleanplate_sky_cutout",
+        "description": "Leere europäische Wohnstraße in paralleler 2D-Seitenansicht (Creme, Terrakotta-Sand, Steingrau), Spieler-Hauseingang links-mitte, flach hellblauer Himmel zum Ausstanzen.",
+        "schema_version": 2,
+        "layout": null,
+        "frames_per_sequence": 1,
+        "sequences": [],
+        "anchor_source": "top_left",
+        "source_manifest": "S05_stadtstrasse_01_manifest.json",
+        "integration_resolved": {
+          "layout": null,
+          "sequences": [],
+          "background": "opaque",
+          "blend_mode": "normal",
+          "anchor_source": "top_left",
+          "layer": "l1_base"
+        },
+        "batch": "S05_stadtstrasse_01",
+        "first_seen": "2026-12-18",
+        "last_seen": "2026-12-18",
+        "replacement_reference": "None"
+      },
+      "integration_resolved": {
+        "layout": null,
+        "sequences": [],
+        "background": "opaque",
+        "blend_mode": "normal",
+        "anchor_source": "top_left",
+        "layer": "l1_base"
+      },
+      "anchor_source": "top_left",
+      "anchor_applied": "center",
+      "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
+      "blend_mode": "normal",
+      "layer": "l1_base",
+      "background": "opaque"
+    }
+  ]
+}
