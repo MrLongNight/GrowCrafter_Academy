@@ -74,7 +74,7 @@ final class CityMapScreen extends StatelessWidget {
                           context,
                           SceneId.s02Seedshop,
                           left: mapConstraints.maxWidth * .76,
-                          top: mapConstraints.maxHeight * .56,
+                          top: mapConstraints.maxHeight * .58,
                           icon: Icons.local_florist_outlined,
                         ),
                         // Provisional positions remain subject to visual
@@ -110,7 +110,7 @@ final class CityMapScreen extends StatelessWidget {
                           context,
                           SceneId.s08Stadtpark,
                           left: mapConstraints.maxWidth * .51,
-                          top: mapConstraints.maxHeight * .62,
+                          top: mapConstraints.maxHeight * .60,
                           icon: Icons.nature_people_outlined,
                           disabledReason:
                               disabledReasons[SceneId.s08Stadtpark],
@@ -119,7 +119,7 @@ final class CityMapScreen extends StatelessWidget {
                           context,
                           SceneId.s09JobLager,
                           left: mapConstraints.maxWidth * .70,
-                          top: mapConstraints.maxHeight * .82,
+                          top: mapConstraints.maxHeight * .80,
                           icon: Icons.warehouse_outlined,
                           disabledReason:
                               disabledReasons[SceneId.s09JobLager],
