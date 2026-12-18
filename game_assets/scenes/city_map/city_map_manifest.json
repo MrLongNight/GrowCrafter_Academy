@@ -6,10 +6,10 @@
   "aspect_ratio": "16:9",
   "target_runtime_format": "webp",
   "package_status": {
-    "technical_validation": "pending",
+    "technical_validation": "passed",
     "visual_review": "pending",
     "runtime_approval": "pending",
-    "repository_import_completed": false
+    "repository_import_completed": true
   },
   "drive_folder_id": "1I9XhoTxVGTqNCPG_-XgGsBpBolG0VXOH",
   "render_contract": {
@@ -31,11 +31,14 @@
     {
       "id": "city_master",
       "group": "base",
-      "source_filename": "city_master_original.jpeg",
-      "source_format": "jpeg",
-      "actual_pixel_dimensions": null,
-      "file_size_bytes": null,
-      "sha256": null,
+      "source_filename": "1797552683892.jpg",
+      "source_format": "jpg",
+      "actual_pixel_dimensions": {
+        "width": 2720,
+        "height": 1530
+      },
+      "file_size_bytes": 1473963,
+      "sha256": "6f297065710f34351e96c585abf24d4323b460a828e09f3c7707aa696ccdda5b",
       "runtime_path": "game_assets/scenes/city_map/l1_base/city_master.webp",
       "intended_runtime_format": "webp",
       "alpha_mode": "opaque",
@@ -62,19 +65,37 @@
       "render_priority": 0,
       "y_sorting_rule": null,
       "status": {
-        "technical_validation": "pending",
+        "technical_validation": "passed",
         "visual_review": "pending",
         "runtime_approval": "pending"
+      },
+      "asset_id": "city_master",
+      "source_file_size_bytes": 1473963,
+      "source_sha256": "6f297065710f34351e96c585abf24d4323b460a828e09f3c7707aa696ccdda5b",
+      "source_width": 2720,
+      "source_height": 1530,
+      "frame_width": null,
+      "frame_height": null,
+      "runtime_format": "webp",
+      "runtime_sha256": "2a08397be2fcd9c82a447a922d35d1b0f7cf9ae35bbf71ae88dd0eee9f1102a6",
+      "grid": {
+        "columns": 1,
+        "rows": 1,
+        "frame_count": 1,
+        "layout": "single_image"
       }
     },
     {
       "id": "city_nw",
       "group": "lod",
-      "source_filename": "city_nw_original.jpeg",
-      "source_format": "jpeg",
-      "actual_pixel_dimensions": null,
-      "file_size_bytes": null,
-      "sha256": null,
+      "source_filename": "1797552686491.jpg",
+      "source_format": "jpg",
+      "actual_pixel_dimensions": {
+        "width": 2720,
+        "height": 1530
+      },
+      "file_size_bytes": 1207648,
+      "sha256": "6aa63a823a9bd96fc02d092353e17f7634a5178f7b2ce0ce8aff6404017dcf62",
       "runtime_path": "game_assets/scenes/city_map/l1_base/city_nw.webp",
       "intended_runtime_format": "webp",
       "alpha_mode": "opaque",
@@ -96,19 +117,37 @@
       "render_priority": 0,
       "y_sorting_rule": null,
       "status": {
-        "technical_validation": "pending",
+        "technical_validation": "passed",
         "visual_review": "pending",
         "runtime_approval": "pending"
+      },
+      "asset_id": "city_nw",
+      "source_file_size_bytes": 1207648,
+      "source_sha256": "6aa63a823a9bd96fc02d092353e17f7634a5178f7b2ce0ce8aff6404017dcf62",
+      "source_width": 2720,
+      "source_height": 1530,
+      "frame_width": null,
+      "frame_height": null,
+      "runtime_format": "webp",
+      "runtime_sha256": "adf29fcc87d4866f6634cb1df77bdddbdeb71b2308d7a414b64f1fa214e986bc",
+      "grid": {
+        "columns": 1,
+        "rows": 1,
+        "frame_count": 1,
+        "layout": "single_image"
       }
     },
     {
       "id": "city_ne",
       "group": "lod",
-      "source_filename": "city_ne_original.jpeg",
-      "source_format": "jpeg",
-      "actual_pixel_dimensions": null,
-      "file_size_bytes": null,
-      "sha256": null,
+      "source_filename": "1797552689366.jpg",
+      "source_format": "jpg",
+      "actual_pixel_dimensions": {
+        "width": 2720,
+        "height": 1530
+      },
+      "file_size_bytes": 1267162,
+      "sha256": "6583b4793f4240674fff26ada1208393249c751a1589a21583201bc504e9e232",
       "runtime_path": "game_assets/scenes/city_map/l1_base/city_ne.webp",
       "intended_runtime_format": "webp",
       "alpha_mode": "opaque",
@@ -130,19 +169,37 @@
       "render_priority": 0,
       "y_sorting_rule": null,
       "status": {
-        "technical_validation": "pending",
+        "technical_validation": "passed",
         "visual_review": "pending",
         "runtime_approval": "pending"
+      },
+      "asset_id": "city_ne",
+      "source_file_size_bytes": 1267162,
+      "source_sha256": "6583b4793f4240674fff26ada1208393249c751a1589a21583201bc504e9e232",
+      "source_width": 2720,
+      "source_height": 1530,
+      "frame_width": null,
+      "frame_height": null,
+      "runtime_format": "webp",
+      "runtime_sha256": "6e29c73a43a1ad974a5555f09d5a5d407bc75d05309a77d4a3146327ed05aea2",
+      "grid": {
+        "columns": 1,
+        "rows": 1,
+        "frame_count": 1,
+        "layout": "single_image"
       }
     },
     {
       "id": "city_sw",
       "group": "lod",
-      "source_filename": "city_sw_original.jpeg",
-      "source_format": "jpeg",
-      "actual_pixel_dimensions": null,
-      "file_size_bytes": null,
-      "sha256": null,
+      "source_filename": "1797552692631.jpg",
+      "source_format": "jpg",
+      "actual_pixel_dimensions": {
+        "width": 2720,
+        "height": 1530
+      },
+      "file_size_bytes": 1211515,
+      "sha256": "f226fd38c09ffcc2d458b712a98fc313179546f4afb40b8fb2e6ef99cc3a480f",
       "runtime_path": "game_assets/scenes/city_map/l1_base/city_sw.webp",
       "intended_runtime_format": "webp",
       "alpha_mode": "opaque",
@@ -164,19 +221,37 @@
       "render_priority": 0,
       "y_sorting_rule": null,
       "status": {
-        "technical_validation": "pending",
+        "technical_validation": "passed",
         "visual_review": "pending",
         "runtime_approval": "pending"
+      },
+      "asset_id": "city_sw",
+      "source_file_size_bytes": 1211515,
+      "source_sha256": "f226fd38c09ffcc2d458b712a98fc313179546f4afb40b8fb2e6ef99cc3a480f",
+      "source_width": 2720,
+      "source_height": 1530,
+      "frame_width": null,
+      "frame_height": null,
+      "runtime_format": "webp",
+      "runtime_sha256": "45ec45218e5d0721c69a8a036f8b32d9cb20bf836b82a03f72c955fdc38bad6d",
+      "grid": {
+        "columns": 1,
+        "rows": 1,
+        "frame_count": 1,
+        "layout": "single_image"
       }
     },
     {
       "id": "city_se",
       "group": "lod",
-      "source_filename": "city_se_original.jpeg",
-      "source_format": "jpeg",
-      "actual_pixel_dimensions": null,
-      "file_size_bytes": null,
-      "sha256": null,
+      "source_filename": "1797552697362.jpg",
+      "source_format": "jpg",
+      "actual_pixel_dimensions": {
+        "width": 2720,
+        "height": 1530
+      },
+      "file_size_bytes": 1202266,
+      "sha256": "64e9fedd64966329c29275500c73acda3ccc26bf0c584b5ad3e104ec7fa0a7bb",
       "runtime_path": "game_assets/scenes/city_map/l1_base/city_se.webp",
       "intended_runtime_format": "webp",
       "alpha_mode": "opaque",
@@ -198,22 +273,40 @@
       "render_priority": 0,
       "y_sorting_rule": null,
       "status": {
-        "technical_validation": "pending",
+        "technical_validation": "passed",
         "visual_review": "pending",
         "runtime_approval": "pending"
+      },
+      "asset_id": "city_se",
+      "source_file_size_bytes": 1202266,
+      "source_sha256": "64e9fedd64966329c29275500c73acda3ccc26bf0c584b5ad3e104ec7fa0a7bb",
+      "source_width": 2720,
+      "source_height": 1530,
+      "frame_width": null,
+      "frame_height": null,
+      "runtime_format": "webp",
+      "runtime_sha256": "dfa608bc3f8293f891451582791ec8db05e6b8927ff8010ef4320ebcc40c8716",
+      "grid": {
+        "columns": 1,
+        "rows": 1,
+        "frame_count": 1,
+        "layout": "single_image"
       }
     },
     {
       "id": "l2_traffic",
       "group": "existing_overlay",
-      "source_filename": "l2_traffic_original.jpeg",
-      "source_format": "jpeg",
-      "actual_pixel_dimensions": null,
-      "file_size_bytes": null,
-      "sha256": null,
+      "source_filename": "1797552701430.jpg",
+      "source_format": "jpg",
+      "actual_pixel_dimensions": {
+        "width": 2720,
+        "height": 1530
+      },
+      "file_size_bytes": 513080,
+      "sha256": "bdccf9fe215fde78cc56644a37d43203ded7fda0142a6c8e00410cc66a81b18b",
       "runtime_path": "game_assets/scenes/city_map/l2_dynamic/l2_traffic.webp",
       "intended_runtime_format": "webp",
-      "alpha_mode": "chroma_key_magenta",
+      "alpha_mode": "magenta_keyed",
       "transparency_handling": "key_out_#FF00FF",
       "render_layer": "l2_dynamic",
       "sprite_grid": {
@@ -232,22 +325,40 @@
       "render_priority": null,
       "y_sorting_rule": "10 + world_y",
       "status": {
-        "technical_validation": "pending",
+        "technical_validation": "passed",
         "visual_review": "pending",
         "runtime_approval": "pending"
+      },
+      "asset_id": "l2_traffic",
+      "source_file_size_bytes": 513080,
+      "source_sha256": "bdccf9fe215fde78cc56644a37d43203ded7fda0142a6c8e00410cc66a81b18b",
+      "source_width": 2720,
+      "source_height": 1530,
+      "frame_width": null,
+      "frame_height": null,
+      "runtime_format": "webp",
+      "runtime_sha256": "21adb27225eed764ccf5aa5d94339f6ec38c62cc2cec6bb3c198de613384dbe9",
+      "grid": {
+        "columns": 4,
+        "rows": 2,
+        "frame_count": 8,
+        "layout": "packed_atlas"
       }
     },
     {
       "id": "l2_special_vehicles",
       "group": "existing_overlay",
-      "source_filename": "l2_special_vehicles_original.jpeg",
-      "source_format": "jpeg",
-      "actual_pixel_dimensions": null,
-      "file_size_bytes": null,
-      "sha256": null,
+      "source_filename": "1797552704777.jpg",
+      "source_format": "jpg",
+      "actual_pixel_dimensions": {
+        "width": 2720,
+        "height": 1530
+      },
+      "file_size_bytes": 618110,
+      "sha256": "229e6aab2b3dea12e525c3af254ad463463c87e95fb5f56b95a299927f493611",
       "runtime_path": "game_assets/scenes/city_map/l2_dynamic/l2_special_vehicles.webp",
       "intended_runtime_format": "webp",
-      "alpha_mode": "chroma_key_magenta",
+      "alpha_mode": "magenta_keyed",
       "transparency_handling": "key_out_#FF00FF",
       "render_layer": "l2_dynamic",
       "sprite_grid": {
@@ -266,22 +377,40 @@
       "render_priority": null,
       "y_sorting_rule": "10 + world_y",
       "status": {
-        "technical_validation": "pending",
+        "technical_validation": "passed",
         "visual_review": "pending",
         "runtime_approval": "pending"
+      },
+      "asset_id": "l2_special_vehicles",
+      "source_file_size_bytes": 618110,
+      "source_sha256": "229e6aab2b3dea12e525c3af254ad463463c87e95fb5f56b95a299927f493611",
+      "source_width": 2720,
+      "source_height": 1530,
+      "frame_width": null,
+      "frame_height": null,
+      "runtime_format": "webp",
+      "runtime_sha256": "565b5f8bddc8860db16bae0875dd248dba63b49b3616d6023aa9c35f544930d2",
+      "grid": {
+        "columns": 3,
+        "rows": 2,
+        "frame_count": 6,
+        "layout": "packed_atlas"
       }
     },
     {
       "id": "l2_event_props",
       "group": "existing_overlay",
-      "source_filename": "l2_event_props_original.jpeg",
-      "source_format": "jpeg",
-      "actual_pixel_dimensions": null,
-      "file_size_bytes": null,
-      "sha256": null,
+      "source_filename": "1797552708185.jpg",
+      "source_format": "jpg",
+      "actual_pixel_dimensions": {
+        "width": 2720,
+        "height": 1530
+      },
+      "file_size_bytes": 400276,
+      "sha256": "0716cbddc42e8d0d8175b04c2d8443afba81e4bdfc121e90dd9d31ff3de7da7c",
       "runtime_path": "game_assets/scenes/city_map/l2_dynamic/l2_event_props.webp",
       "intended_runtime_format": "webp",
-      "alpha_mode": "chroma_key_magenta",
+      "alpha_mode": "magenta_keyed",
       "transparency_handling": "key_out_#FF00FF",
       "render_layer": "l2_dynamic",
       "sprite_grid": {
@@ -300,22 +429,40 @@
       "render_priority": 6000,
       "y_sorting_rule": "mixed row sorting",
       "status": {
-        "technical_validation": "pending",
+        "technical_validation": "passed",
         "visual_review": "pending",
         "runtime_approval": "pending"
+      },
+      "asset_id": "l2_event_props",
+      "source_file_size_bytes": 400276,
+      "source_sha256": "0716cbddc42e8d0d8175b04c2d8443afba81e4bdfc121e90dd9d31ff3de7da7c",
+      "source_width": 2720,
+      "source_height": 1530,
+      "frame_width": null,
+      "frame_height": null,
+      "runtime_format": "webp",
+      "runtime_sha256": "5d8cd242bd0adee9d35932e8a9504fb64c3364beb42d4dd7dee7d5225a46f7c3",
+      "grid": {
+        "columns": 4,
+        "rows": 2,
+        "frame_count": 8,
+        "layout": "packed_atlas"
       }
     },
     {
       "id": "l3_occlusion",
       "group": "existing_overlay",
-      "source_filename": "l3_occlusion_original.jpeg",
-      "source_format": "jpeg",
-      "actual_pixel_dimensions": null,
-      "file_size_bytes": null,
-      "sha256": null,
+      "source_filename": "1797552712468.jpg",
+      "source_format": "jpg",
+      "actual_pixel_dimensions": {
+        "width": 2720,
+        "height": 1530
+      },
+      "file_size_bytes": 1564793,
+      "sha256": "182d76b1f4e9c4cb23a3bfa17aa69a713a87231d33dd81fbd44e5420fd871f19",
       "runtime_path": "game_assets/scenes/city_map/l3_occlusion/l3_occlusion.webp",
       "intended_runtime_format": "webp",
-      "alpha_mode": "chroma_key_magenta",
+      "alpha_mode": "magenta_keyed",
       "transparency_handling": "key_out_#FF00FF",
       "render_layer": "l3_occlusion",
       "sprite_grid": {
@@ -339,22 +486,40 @@
       "render_priority": 5000,
       "y_sorting_rule": null,
       "status": {
-        "technical_validation": "pending",
+        "technical_validation": "passed",
         "visual_review": "pending",
         "runtime_approval": "pending"
+      },
+      "asset_id": "l3_occlusion",
+      "source_file_size_bytes": 1564793,
+      "source_sha256": "182d76b1f4e9c4cb23a3bfa17aa69a713a87231d33dd81fbd44e5420fd871f19",
+      "source_width": 2720,
+      "source_height": 1530,
+      "frame_width": null,
+      "frame_height": null,
+      "runtime_format": "webp",
+      "runtime_sha256": "7684d64cac8cc68cecb26a4cd0360bf4a8d71b00a393e4958667bb06aeb84043",
+      "grid": {
+        "columns": 1,
+        "rows": 1,
+        "frame_count": 1,
+        "layout": "full_canvas"
       }
     },
     {
       "id": "l4_fx_night",
       "group": "existing_overlay",
-      "source_filename": "l4_fx_night_original.jpeg",
-      "source_format": "jpeg",
-      "actual_pixel_dimensions": null,
-      "file_size_bytes": null,
-      "sha256": null,
+      "source_filename": "1797552715335.jpg",
+      "source_format": "jpg",
+      "actual_pixel_dimensions": {
+        "width": 2720,
+        "height": 1530
+      },
+      "file_size_bytes": 474442,
+      "sha256": "2f40f17204b49802380adf2feeafebe23832b978477a31857dc573d4363d5c83",
       "runtime_path": "game_assets/scenes/city_map/l4_fx_light/l4_fx_night.webp",
       "intended_runtime_format": "webp",
-      "alpha_mode": "additive_black",
+      "alpha_mode": "screen_black",
       "transparency_handling": "none_use_blend_mode_screen",
       "render_layer": "l4_fx_light",
       "sprite_grid": {
@@ -378,22 +543,40 @@
       "render_priority": 7000,
       "y_sorting_rule": null,
       "status": {
-        "technical_validation": "pending",
+        "technical_validation": "passed",
         "visual_review": "pending",
         "runtime_approval": "pending"
+      },
+      "asset_id": "l4_fx_night",
+      "source_file_size_bytes": 474442,
+      "source_sha256": "2f40f17204b49802380adf2feeafebe23832b978477a31857dc573d4363d5c83",
+      "source_width": 2720,
+      "source_height": 1530,
+      "frame_width": null,
+      "frame_height": null,
+      "runtime_format": "webp",
+      "runtime_sha256": "ccb4093ff950a5a1ba8de251372459ba260a203dfe62969275d819c1260fa6f0",
+      "grid": {
+        "columns": 1,
+        "rows": 1,
+        "frame_count": 1,
+        "layout": "single_image"
       }
     },
     {
       "id": "l4_fx_rain",
       "group": "existing_overlay",
-      "source_filename": "l4_fx_rain_original.jpeg",
-      "source_format": "jpeg",
-      "actual_pixel_dimensions": null,
-      "file_size_bytes": null,
-      "sha256": null,
+      "source_filename": "1797552718416.jpg",
+      "source_format": "jpg",
+      "actual_pixel_dimensions": {
+        "width": 2720,
+        "height": 1530
+      },
+      "file_size_bytes": 427755,
+      "sha256": "044dec623d7ea47ce653fb0c8ad3e6e88a42240c1d1b40a666e1bfbcf6b464f4",
       "runtime_path": "game_assets/scenes/city_map/l4_fx_light/l4_fx_rain.webp",
       "intended_runtime_format": "webp",
-      "alpha_mode": "additive_black",
+      "alpha_mode": "screen_black",
       "transparency_handling": "none_use_blend_mode_screen",
       "render_layer": "l4_fx_light",
       "sprite_grid": {
@@ -417,22 +600,40 @@
       "render_priority": 7000,
       "y_sorting_rule": null,
       "status": {
-        "technical_validation": "pending",
+        "technical_validation": "passed",
         "visual_review": "pending",
         "runtime_approval": "pending"
+      },
+      "asset_id": "l4_fx_rain",
+      "source_file_size_bytes": 427755,
+      "source_sha256": "044dec623d7ea47ce653fb0c8ad3e6e88a42240c1d1b40a666e1bfbcf6b464f4",
+      "source_width": 2720,
+      "source_height": 1530,
+      "frame_width": null,
+      "frame_height": null,
+      "runtime_format": "webp",
+      "runtime_sha256": "a09a2df0fa72768ea72b37ffeffa5ecc4af6d0978777572fa44d5fc212864aba",
+      "grid": {
+        "columns": 1,
+        "rows": 1,
+        "frame_count": 1,
+        "layout": "single_image"
       }
     },
     {
       "id": "city_pedestrians_walk",
       "group": "additional_animation",
-      "source_filename": "city_pedestrians_walk_original.png",
+      "source_filename": "1797556923832.png",
       "source_format": "png",
-      "actual_pixel_dimensions": null,
-      "file_size_bytes": null,
-      "sha256": null,
+      "actual_pixel_dimensions": {
+        "width": 2048,
+        "height": 1024
+      },
+      "file_size_bytes": 2916230,
+      "sha256": "3bd42bbf92048b5b7203a82641d47911afd167e2b33e667fea2ca0f11f94555f",
       "runtime_path": "game_assets/scenes/city_map/l2_dynamic/city_pedestrians_walk.webp",
       "intended_runtime_format": "webp",
-      "alpha_mode": "rgba_transparent",
+      "alpha_mode": "rgba_preserved",
       "transparency_handling": "preserve_alpha",
       "render_layer": "l2_dynamic",
       "sprite_grid": {
@@ -451,22 +652,40 @@
       "render_priority": null,
       "y_sorting_rule": "10 + world_y",
       "status": {
-        "technical_validation": "pending",
+        "technical_validation": "passed",
         "visual_review": "pending",
         "runtime_approval": "pending"
+      },
+      "asset_id": "city_pedestrians_walk",
+      "source_file_size_bytes": 2916230,
+      "source_sha256": "3bd42bbf92048b5b7203a82641d47911afd167e2b33e667fea2ca0f11f94555f",
+      "source_width": 2048,
+      "source_height": 1024,
+      "frame_width": 512,
+      "frame_height": 512,
+      "runtime_format": "webp",
+      "runtime_sha256": "2ad79554d21053c272fa63ced356d6e60a6cea3e7b97706c1080abe21064f98f",
+      "grid": {
+        "columns": 4,
+        "rows": 2,
+        "frame_count": 8,
+        "layout": "uniform_frames"
       }
     },
     {
       "id": "city_cyclist_ride",
       "group": "additional_animation",
-      "source_filename": "city_cyclist_ride_original.png",
+      "source_filename": "1797556926393.png",
       "source_format": "png",
-      "actual_pixel_dimensions": null,
-      "file_size_bytes": null,
-      "sha256": null,
+      "actual_pixel_dimensions": {
+        "width": 2048,
+        "height": 1024
+      },
+      "file_size_bytes": 3190640,
+      "sha256": "37b7d0ceff1c81d55b18e9f2dca46fd5f9f1d8697b835db5f41f8b787f92ec27",
       "runtime_path": "game_assets/scenes/city_map/l2_dynamic/city_cyclist_ride.webp",
       "intended_runtime_format": "webp",
-      "alpha_mode": "rgba_transparent",
+      "alpha_mode": "rgba_preserved",
       "transparency_handling": "preserve_alpha",
       "render_layer": "l2_dynamic",
       "sprite_grid": {
@@ -485,22 +704,40 @@
       "render_priority": null,
       "y_sorting_rule": "10 + world_y",
       "status": {
-        "technical_validation": "pending",
+        "technical_validation": "passed",
         "visual_review": "pending",
         "runtime_approval": "pending"
+      },
+      "asset_id": "city_cyclist_ride",
+      "source_file_size_bytes": 3190640,
+      "source_sha256": "37b7d0ceff1c81d55b18e9f2dca46fd5f9f1d8697b835db5f41f8b787f92ec27",
+      "source_width": 2048,
+      "source_height": 1024,
+      "frame_width": 512,
+      "frame_height": 512,
+      "runtime_format": "webp",
+      "runtime_sha256": "9f7f3c39756ca75f55b24be15ab95c62d8a1a7da070c4fbe0376f6283035a19f",
+      "grid": {
+        "columns": 4,
+        "rows": 2,
+        "frame_count": 8,
+        "layout": "uniform_frames"
       }
     },
     {
       "id": "city_fountain_loop",
       "group": "additional_animation",
-      "source_filename": "city_fountain_loop_original.png",
+      "source_filename": "1797556932221.png",
       "source_format": "png",
-      "actual_pixel_dimensions": null,
-      "file_size_bytes": null,
-      "sha256": null,
+      "actual_pixel_dimensions": {
+        "width": 2496,
+        "height": 1664
+      },
+      "file_size_bytes": 6273235,
+      "sha256": "2ed001de73ccd2eced435c62dc388fef65072f96316dae07f13be0c12118e969",
       "runtime_path": "game_assets/scenes/city_map/l2_dynamic/city_fountain_loop.webp",
       "intended_runtime_format": "webp",
-      "alpha_mode": "rgba_transparent",
+      "alpha_mode": "rgba_preserved",
       "transparency_handling": "preserve_alpha",
       "render_layer": "l2_dynamic",
       "sprite_grid": {
@@ -519,22 +756,40 @@
       "render_priority": null,
       "y_sorting_rule": "10 + world_y",
       "status": {
-        "technical_validation": "pending",
+        "technical_validation": "passed",
         "visual_review": "pending",
         "runtime_approval": "pending"
+      },
+      "asset_id": "city_fountain_loop",
+      "source_file_size_bytes": 6273235,
+      "source_sha256": "2ed001de73ccd2eced435c62dc388fef65072f96316dae07f13be0c12118e969",
+      "source_width": 2496,
+      "source_height": 1664,
+      "frame_width": 832,
+      "frame_height": 832,
+      "runtime_format": "webp",
+      "runtime_sha256": "0f57cd702bb3a70f2be2513ecea71ecdb0b798063476c8b1dbade2d81bdf5227",
+      "grid": {
+        "columns": 3,
+        "rows": 2,
+        "frame_count": 6,
+        "layout": "uniform_frames"
       }
     },
     {
       "id": "city_rooftop_steam",
       "group": "additional_animation",
-      "source_filename": "city_rooftop_steam_original.png",
+      "source_filename": "1797556933912.png",
       "source_format": "png",
-      "actual_pixel_dimensions": null,
-      "file_size_bytes": null,
-      "sha256": null,
+      "actual_pixel_dimensions": {
+        "width": 2496,
+        "height": 1664
+      },
+      "file_size_bytes": 4612783,
+      "sha256": "8c6b784cb2718c9bc5e05fb582c5f42f3a8e4ea41975673d58e5604a07ab4ddf",
       "runtime_path": "game_assets/scenes/city_map/l2_dynamic/city_rooftop_steam.webp",
       "intended_runtime_format": "webp",
-      "alpha_mode": "rgba_transparent",
+      "alpha_mode": "rgba_preserved",
       "transparency_handling": "preserve_alpha",
       "render_layer": "l2_dynamic",
       "sprite_grid": {
@@ -553,9 +808,24 @@
       "render_priority": 6000,
       "y_sorting_rule": "6000 only when placed over rooftop vents above l3_occlusion",
       "status": {
-        "technical_validation": "pending",
+        "technical_validation": "passed",
         "visual_review": "pending",
         "runtime_approval": "pending"
+      },
+      "asset_id": "city_rooftop_steam",
+      "source_file_size_bytes": 4612783,
+      "source_sha256": "8c6b784cb2718c9bc5e05fb582c5f42f3a8e4ea41975673d58e5604a07ab4ddf",
+      "source_width": 2496,
+      "source_height": 1664,
+      "frame_width": 832,
+      "frame_height": 832,
+      "runtime_format": "webp",
+      "runtime_sha256": "c23e44de6c3e918cabad5b6cf99c9eae8061c63b4b002c6dd21dd8dac948b06c",
+      "grid": {
+        "columns": 3,
+        "rows": 2,
+        "frame_count": 6,
+        "layout": "uniform_frames"
       }
     }
   ]
