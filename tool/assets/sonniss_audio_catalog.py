@@ -37,12 +37,16 @@ def classify(filename: str) -> list[str]:
     value = norm(filename)
     return [category for category, patterns in CATEGORIES.items() if any(re.search(pattern, value) for pattern in patterns)]
 
-def read_tracklist(session: requests.Session, year: str, url: str) -> dict[str, dict]:
-    response = session.get(url, timeout=45)
-    response.raise_for_status()
-    rows = csv.DictReader(io.StringIO(response.content.decode("utf-8-sig")))
+def parse_tracklist_csv(csv_text: str, year: str) -> dict[str, dict]:
+    rows = list(csv.reader(io.StringIO(csv_text)))
+    header_index = next((index for index, row in enumerate(rows)
+                         if any(cell.strip().casefold() == "filename" for cell in row)), None)
+    if header_index is None:
+        raise RuntimeError(f"Sonniss {year} tracklist CSV has no FILENAME header")
+    headers = [cell.strip() for cell in rows[header_index]]
     result = {}
-    for row in rows:
+    for values in rows[header_index + 1:]:
+        row = dict(zip(headers, values))
         filename = (row.get("FILENAME") or row.get("Filename") or "").strip()
         if filename:
             result[PurePosixPath(filename).name.casefold()] = {
@@ -53,6 +57,11 @@ def read_tracklist(session: requests.Session, year: str, url: str) -> dict[str, 
     if not result:
         raise RuntimeError(f"Sonniss {year} tracklist CSV returned no filename rows")
     return result
+
+def read_tracklist(session: requests.Session, year: str, url: str) -> dict[str, dict]:
+    response = session.get(url, timeout=45)
+    response.raise_for_status()
+    return parse_tracklist_csv(response.content.decode("utf-8-sig"), year)
 
 def verify_range_support(session: requests.Session, url: str) -> None:
     response = session.get(url, headers={"Range": "bytes=0-0"}, stream=True, timeout=45)
