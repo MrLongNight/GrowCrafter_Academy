@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
+import 'c01_animation.dart';
 
 /// Modular C01 cut-out rig shared by character selection and the game world.
 ///
@@ -34,13 +35,17 @@ class C01CharacterSprite extends StatefulWidget {
       'game_assets/runtime/sprites/characters/C01_character-male/';
 
   @override
-  State<C01CharacterSprite> createState() => _C01CharacterSpriteState();
+  State<C01CharacterSprite> createState() => C01CharacterSpriteState();
 }
 
-class _C01CharacterSpriteState extends State<C01CharacterSprite>
+class C01CharacterSpriteState extends State<C01CharacterSprite>
     with SingleTickerProviderStateMixin {
   late final AnimationController _idleController;
   bool _reduceMotion = false;
+  late final AnimationController _actionController;
+  final C01AnimationPlayer _animationPlayer = C01AnimationPlayer();
+  C01Pose? _actionPose;
+  Duration _lastActionElapsed = Duration.zero;
 
   @override
   void initState() {
@@ -49,6 +54,10 @@ class _C01CharacterSpriteState extends State<C01CharacterSprite>
       vsync: this,
       duration: const Duration(milliseconds: 2800),
     );
+    _actionController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 500),
+    )..addListener(_onActionTick);
   }
 
   @override
@@ -56,6 +65,7 @@ class _C01CharacterSpriteState extends State<C01CharacterSprite>
     super.didChangeDependencies();
     _reduceMotion =
         MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+    _animationPlayer.reducedMotion = _reduceMotion;
     _syncIdleController();
   }
 
@@ -64,8 +74,39 @@ class _C01CharacterSpriteState extends State<C01CharacterSprite>
     super.didUpdateWidget(oldWidget);
     if (widget.idleAnimation != oldWidget.idleAnimation ||
         widget.walking != oldWidget.walking) {
+      _animationPlayer.setLocomotion(
+        widget.walking ? C01Locomotion.walk : C01Locomotion.idle,
+      );
       _syncIdleController();
     }
+  }
+
+  /// Starts a registered one-shot action, respecting clip priority.
+  bool playAction(String actionId, {int? priority}) {
+    _animationPlayer.reducedMotion = _reduceMotion;
+    if (!_animationPlayer.playAction(actionId, priority: priority)) {
+      return false;
+    }
+    final clip = _animationPlayer.clips[actionId]!;
+    _actionController.stop();
+    _actionController.duration = clip.duration;
+    _lastActionElapsed = Duration.zero;
+    _actionPose = C01Pose.neutral;
+    _actionController.forward(from: 0);
+    setState(() {});
+    return true;
+  }
+
+  void _onActionTick() {
+    final elapsed = Duration(
+      microseconds: (_actionController.value *
+              _actionController.duration!.inMicroseconds)
+          .round(),
+    );
+    final delta = elapsed - _lastActionElapsed;
+    _lastActionElapsed = elapsed;
+    _actionPose = _animationPlayer.advance(delta);
+    if (mounted) setState(() {});
   }
 
   void _syncIdleController() {
@@ -83,6 +124,9 @@ class _C01CharacterSpriteState extends State<C01CharacterSprite>
 
   @override
   void dispose() {
+    _actionController
+      ..removeListener(_onActionTick)
+      ..dispose();
     _idleController.dispose();
     super.dispose();
   }
@@ -99,6 +143,7 @@ class _C01CharacterSpriteState extends State<C01CharacterSprite>
             context,
             phase: _idleController.value * math.pi * 2,
             idle: true,
+            actionPose: _actionPose,
           ),
         ),
       );
@@ -107,6 +152,7 @@ class _C01CharacterSpriteState extends State<C01CharacterSprite>
       context,
       phase: _reduceMotion || !widget.walking ? 0 : widget.walkPhase,
       idle: false,
+      actionPose: _actionPose,
     );
   }
 
@@ -114,6 +160,7 @@ class _C01CharacterSpriteState extends State<C01CharacterSprite>
     BuildContext context, {
     required double phase,
     required bool idle,
+    C01Pose? actionPose,
   }) {
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -131,7 +178,13 @@ class _C01CharacterSpriteState extends State<C01CharacterSprite>
         final forearmSwing = gait * (idle ? 0.018 : 0.08);
         final legSwing = gait * (idle ? 0.012 : 0.10);
         final handSwing = gait * (idle ? 0.015 : 0.08);
-        final bob = idle ? math.sin(phase * 2) * 0.002 : 0.0;
+        final pose = actionPose;
+        final leftArmAngle = pose?.leftArm ?? -armSwing;
+        final rightArmAngle = pose?.rightArm ?? armSwing;
+        final leftLegAngle = pose?.leftLeg ?? legSwing;
+        final rightLegAngle = pose?.rightLeg ?? -legSwing;
+        final bob = (pose?.bodyBob ?? 0) +
+            (idle ? math.sin(phase * 2) * 0.002 : 0.0);
 
         Widget part(
           String filename, {
@@ -183,7 +236,7 @@ class _C01CharacterSpriteState extends State<C01CharacterSprite>
               y: 0.68,
               w: 0.22,
               h: 0.17,
-              angle: legSwing * 0.55,
+              angle: leftLegAngle * 0.55,
               key: 'c01-left-upper-leg',
             ),
             part(
@@ -193,7 +246,7 @@ class _C01CharacterSpriteState extends State<C01CharacterSprite>
               w: 0.22,
               h: 0.17,
               flipX: true,
-              angle: -legSwing * 0.55,
+              angle: rightLegAngle * 0.55,
               key: 'c01-right-upper-leg',
             ),
 
@@ -204,7 +257,7 @@ class _C01CharacterSpriteState extends State<C01CharacterSprite>
               y: 0.79,
               w: 0.20,
               h: 0.18,
-              angle: legSwing,
+              angle: leftLegAngle,
               key: 'c01-left-lower-leg',
             ),
             part(
@@ -214,7 +267,7 @@ class _C01CharacterSpriteState extends State<C01CharacterSprite>
               w: 0.20,
               h: 0.18,
               flipX: true,
-              angle: -legSwing,
+              angle: rightLegAngle,
               key: 'c01-right-lower-leg',
             ),
             part(
@@ -223,7 +276,7 @@ class _C01CharacterSpriteState extends State<C01CharacterSprite>
               y: 0.91,
               w: 0.30,
               h: 0.09,
-              angle: legSwing * 0.45,
+              angle: leftLegAngle * 0.45,
               key: 'c01-left-shoe',
             ),
             part(
@@ -233,7 +286,7 @@ class _C01CharacterSpriteState extends State<C01CharacterSprite>
               w: 0.30,
               h: 0.09,
               flipX: true,
-              angle: -legSwing * 0.45,
+              angle: rightLegAngle * 0.45,
               key: 'c01-right-shoe',
             ),
 
@@ -244,7 +297,7 @@ class _C01CharacterSpriteState extends State<C01CharacterSprite>
               y: 0.30,
               w: 0.30,
               h: 0.32,
-              angle: -armSwing,
+              angle: leftArmAngle,
               key: 'c01-left-upper-arm',
             ),
             part(
@@ -254,7 +307,7 @@ class _C01CharacterSpriteState extends State<C01CharacterSprite>
               w: 0.30,
               h: 0.32,
               flipX: true,
-              angle: armSwing,
+              angle: rightArmAngle,
               key: 'c01-right-upper-arm',
             ),
             part(
@@ -263,7 +316,7 @@ class _C01CharacterSpriteState extends State<C01CharacterSprite>
               y: 0.48,
               w: 0.27,
               h: 0.28,
-              angle: -forearmSwing,
+              angle: leftArmAngle * 0.6 - forearmSwing,
               key: 'c01-left-forearm',
             ),
             part(
@@ -273,7 +326,7 @@ class _C01CharacterSpriteState extends State<C01CharacterSprite>
               w: 0.27,
               h: 0.28,
               flipX: true,
-              angle: forearmSwing,
+              angle: rightArmAngle * 0.6 + forearmSwing,
               key: 'c01-right-forearm',
             ),
 
@@ -284,6 +337,7 @@ class _C01CharacterSpriteState extends State<C01CharacterSprite>
               y: 0.25,
               w: 0.66,
               h: 0.51,
+              angle: pose?.torsoLean ?? 0,
               key: 'c01-torso',
             ),
             part(
@@ -302,6 +356,7 @@ class _C01CharacterSpriteState extends State<C01CharacterSprite>
               y: 0.00,
               w: 0.50,
               h: 0.36,
+              angle: pose?.headTilt ?? 0,
               key: 'c01-head',
             ),
             part(
