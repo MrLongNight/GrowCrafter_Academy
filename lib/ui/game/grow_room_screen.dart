@@ -645,6 +645,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                                   potSizeLiters: 11,
                                   substrate: substrate,
                                 ),
+                                successCue: AudioCue.plantSeed,
                               );
                             },
                             child: Text(
