@@ -13,7 +13,7 @@ Diese Inventur umfasst ausschließlich **Game-Audio**: UI-Sounds, Gameplay-SFX, 
 
 | Bereich | Bestand | Status | Einordnung |
 |---|---:|---|---|
-| UI-/Gameplay-SFX | 40 OGG | 40 × QA | Vorhanden, noch nicht hör-/mixfreigegeben; QA-Ausgaben zusammen 0,40 MiB |
+| UI-/Gameplay-SFX | 40 NEW + 40 QA OGG | 40 × QA | 40 Rohquellen plus 40 verarbeitete QA-Dateien vorhanden; noch nicht hör-/mixfreigegeben; QA-Ausgaben zusammen 0,40 MiB |
 | Davon Basis-SFX | 10 OGG | QA | 6 UI, Level-up, Hebel, 2 Wasser; Herkunft für alle 10 einzeln in assets_meta.json dokumentiert (CC0) |
 | Zusätzliche SFX (ältere Zuordnung: Kenney, unbelegt) | 30 OGG | QA / Lizenz ungeklärt | 15 Schritte, 8 Glas-Impacts, 4 Türschließer, 3 Soft-Fall; keine belastbare Datei-zu-Quelle-Zuordnung |
 | Original-Musik | 5 OGG | 5 × QA | Eigene prozedurale Tracks; zusammen 34,59 MiB QA / 43,02 MiB NEW; 2.496 s (41:36 min) Gesamtspielzeit; Hör-/Loop-Abnahme offen |
@@ -25,6 +25,15 @@ Diese Inventur umfasst ausschließlich **Game-Audio**: UI-Sounds, Gameplay-SFX, 
 **Wichtig zum Status:** Die 40 SFX und 5 Musikdateien stehen in ihren assets_meta.json-Dateien auf QA; sie sind keine _OK-Freigaben. Der Runtime-Manifestbestand enthält derzeit keine Audioeinträge; in `game_assets/runtime/audio/{sfx,music,equipment}` liegen nur `.gitkeep`-Dateien, keine Audio-Binaries. Die im Lizenzregister erwähnten `game_assets/runtime/audio/music/variants/*.ogg` sind im aktuell geprüften Runtime-Verzeichnis nicht als Dateien nachgewiesen und werden deshalb nicht in die 5 QA-Quelltracks eingerechnet. `pubspec.yaml` deklariert die Runtime-Ordner, aber die Audio-Unterordner enthalten derzeit keine nachgewiesenen freigegebenen Tracks.
 
 **Metadaten-/Lizenz-Audit (18.12.2026, aktualisiert):** game_assets/audio/sfx/assets_meta.json enthält jetzt für alle 40 SFX ein eigenes provenance-Objekt. 8 PixelArtVFX-Sounds und 2 Wasser-Sounds sind mit Quelle, Creator, CC0-1.0, Lizenz-URL und Evidenz zugeordnet. Die übrigen 30 Takes (15 Schritte, 8 Glas, 4 Tür, 3 Soft-Fall) sind ausdrücklich unresolved; sie bleiben QA-only. Die Prüfung bezieht sich auf die Quellenbelege im Repo/Lizenzregister und ersetzt keine rechtliche Einzelprüfung oder Hörfreigabe. Der Audio-Validator prüft nun, dass jede SFX-Metadatenzeile Provenienz enthält, verifizierte Einträge die Pflichtfelder besitzen und ungeklärte Dateien nicht _OK sein dürfen. Alle 40 Dateien bleiben _QA; SHA-256/Formatdaten sind technische Nachweise, keine Hörfreigabe.
+
+### Ergänzender Bestandsabgleich (18.12.2026, GitHub main)
+
+- Dateisystemprüfung von `game_assets/audio/sfx/`: 40 `__oneshot_NEW.ogg` und 40 passende `_oneshot_QA.ogg`; `assets_meta.json` enthält 40 QA-Datensätze. Es gibt keine `_OK`-Einträge.
+- Provenienz in den 40 QA-Datensätzen: 10 `verified` (8 PixelArtVFX + 2 Uncommon Ear), 30 `unresolved` (15 Footsteps, 8 Glas-Impacts, 4 Türschließer, 3 Soft-Fall). Die 30 ungeklärten Dateien dürfen nicht in Runtime übernommen werden.
+- Technische Auffälligkeit: mehrere Takes liegen bei ca. 0,05–0,12 s (u. a. Beton-/Holz-Footsteps, Tür- und Soft-Fall-Takes). Vor einer Auswahl sind Transienten und natürliche Ausklingzeit hörseitig zu prüfen; Dauer allein beweist keinen Fehler.
+- `game_assets/audio/equipment/` enthält nur `.gitkeep`; es gibt noch keine Geräte-Quellassets. `game_assets/runtime/audio/sfx/` und `equipment/` enthalten ebenfalls nur `.gitkeep`; kein Audio ist im Runtime-Bundle nachgewiesen.
+- Die beiden bestehenden Import-Actions decken bereits die 10 verifizierten Basisquellen ab (PixelArtVFX UI/Lever/Level-up sowie Uncommon Ear Wasser). Ein erneuter Import ist für diesen Bestand nicht erforderlich. Der Kandidaten-Collector liefert UI/Jingle/Wasser/Level-up, aber keine passenden Zipper-, Scheren-, Stoff/Klett- oder Geräteaufnahmen.
+- Es steht in der verfügbaren GitHub-Verbindung kein Workflow-Dispatch-Werkzeug zur Verfügung. Daher wurde kein Workflow fälschlich als gestartet gemeldet. Keine kostenpflichtigen oder Post-MVP-Generatoren wurden aufgerufen.
 
 ## 3. Bereits vorhandene Dateien – gruppiert
 
