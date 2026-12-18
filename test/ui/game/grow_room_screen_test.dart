@@ -487,8 +487,10 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
     expect(cues, contains(AudioCue.waterSplash));
 
+    // Close the plant-zone dialog first; the tent zipper is behind it.
+    await tester.tap(find.text('Schließen'));
+    await tester.pumpAndSettle();
     final closeTent = find.byKey(const Key('tent-close'));
-    await tester.ensureVisible(closeTent);
     await tester.tap(closeTent);
     await tester.pump(const Duration(milliseconds: 300));
     expect(cues.where((cue) => cue == AudioCue.tentZip).length, 2);
