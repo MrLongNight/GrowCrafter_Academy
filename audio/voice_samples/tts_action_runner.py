@@ -70,6 +70,10 @@ def run(args: argparse.Namespace) -> int:
     for directory in (output_dir, cache_dir, logs_dir):
         directory.mkdir(parents=True, exist_ok=True)
     results, failures = [], 0
+    persistent = None
+    if args.backend_persistent and not args.dry_run:
+        persistent = subprocess.Popen(args.backend, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL, text=True, bufsize=1, env=os.environ.copy())
     for index, original in enumerate(jobs, start=1):
         job = dict(original)
         key, extension = job_key(job), job["output_format"]
@@ -79,8 +83,11 @@ def run(args: argparse.Namespace) -> int:
         result = {"id": job["id"], "cache_key": key, "status": "failed"}
         if args.dry_run:
             result.update(status="planned", output=str(target))
+            result["wall_seconds"] = round(time.perf_counter() - started, 3)
             print(f"[{index}/{len(jobs)}] PLAN {job['id']} voice={job['voiceId']} emotion={job['emotion']}")
             results.append(result)
+            write_json_atomic(output_dir / "run_manifest.json", {"schema_version": SCHEMA_VERSION,
+                "completed_jobs": len(results), "total_jobs": len(jobs), "failed_jobs": failures, "jobs": results})
             continue
         try:
             if args.resume and cached.is_file() and cached.stat().st_size > 0:
@@ -91,11 +98,24 @@ def run(args: argparse.Namespace) -> int:
                 pending = output_dir / f".{job['id']}.pending.{extension}"
                 pending.unlink(missing_ok=True)
                 job["output_path"] = str(pending)
-                completed = subprocess.run(args.backend, input=canonical_json(job), text=True,
-                    capture_output=True, check=False, timeout=args.timeout, env=os.environ.copy())
-                log_path.write_text(f"exit_code={completed.returncode}\n--- stdout ---\n{completed.stdout}\n--- stderr ---\n{completed.stderr}", encoding="utf-8")
-                if completed.returncode != 0:
-                    raise RuntimeError(f"Backend exit={completed.returncode}; siehe {log_path}")
+                if persistent is not None:
+                    if persistent.poll() is not None:
+                        raise RuntimeError(f"Persistentes Backend wurde mit Exit-Code {persistent.returncode} beendet")
+                    persistent.stdin.write(canonical_json(job) + "\n")
+                    persistent.stdin.flush()
+                    response_line = persistent.stdout.readline()
+                    if not response_line:
+                        raise RuntimeError("Persistentes Backend lieferte keine Antwort")
+                    response = json.loads(response_line)
+                    log_path.write_text(canonical_json(response) + "\n", encoding="utf-8")
+                    if not response.get("ok"):
+                        raise RuntimeError(f"Backend-Fehler: {response.get('error', 'unbekannt')}; siehe {log_path}")
+                else:
+                    completed = subprocess.run(args.backend, input=canonical_json(job), text=True,
+                        capture_output=True, check=False, timeout=args.timeout, env=os.environ.copy())
+                    log_path.write_text(f"exit_code={completed.returncode}\n--- stdout ---\n{completed.stdout}\n--- stderr ---\n{completed.stderr}", encoding="utf-8")
+                    if completed.returncode != 0:
+                        raise RuntimeError(f"Backend exit={completed.returncode}; siehe {log_path}")
                 if not pending.is_file() or pending.stat().st_size == 0:
                     raise RuntimeError("Backend meldete Erfolg, erzeugte aber keine Audiodatei")
                 digest = sha256_file(pending)
@@ -115,6 +135,12 @@ def run(args: argparse.Namespace) -> int:
         results.append(result)
         write_json_atomic(output_dir / "run_manifest.json", {"schema_version": SCHEMA_VERSION,
             "completed_jobs": len(results), "total_jobs": len(jobs), "failed_jobs": failures, "jobs": results})
+    if persistent is not None:
+        try:
+            persistent.stdin.close()
+            persistent.wait(timeout=10)
+        except Exception:
+            persistent.kill()
     summary = {"schema_version": SCHEMA_VERSION, "completed_jobs": len(results),
         "total_jobs": len(jobs), "failed_jobs": failures, "jobs": results}
     write_json_atomic(output_dir / "run_manifest.json", summary)
@@ -130,6 +156,8 @@ def main() -> int:
     parser.add_argument("--logs-dir", default="tts-logs")
     parser.add_argument("--timeout", type=int, default=900)
     parser.add_argument("--dry-run", action="store_true", help="Validate and print the plan; do not generate audio")
+    parser.add_argument("--backend-persistent", action="store_true",
+        help="Keep one backend process alive; protocol is one JSON request and response per line")
     parser.add_argument("--no-resume", dest="resume", action="store_false", help="Ignore cached audio")
     args = parser.parse_args()
     try:
