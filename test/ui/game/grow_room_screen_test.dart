@@ -488,6 +488,7 @@ void main() {
     await tester.ensureVisible(find.text('Schließen'));
     await tester.tap(find.text('Schließen'));
     await tester.pumpAndSettle();
+    expect(cues.where((cue) => cue == AudioCue.tentZip).length, 2);
     await tester.tap(find.byKey(const Key('tent-zone-lamp')));
     await tester.pumpAndSettle();
     final fanBtn = find.byKey(const Key('grow-save-fan-exhaust_fan'));
