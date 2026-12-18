@@ -279,3 +279,15 @@ Dieser Eintrag ersetzt für den aktuellen Stand die früheren Abschnitte, die de
 - Tests: `test/app/audio_service_test.dart`, `test/ui/game/grow_room_screen_test.dart`.
 - Commits: `48bcf903` (Cue-Zuordnungen), `67d34783` (Dart-Formatierung und Grow-Room-Test), `80767e87` (Kenney-Kandidaten), `f5e911da` (Original-P0-Kandidaten).
 - Alle neuen Audiodateien verbleiben in QA. Keine Runtime-Synchronisierung, kein `_OK`, keine Promotion. Musik/Radio und Voice bleiben Post-MVP. Task W3.3 bleibt `IN_ARBEIT`, bis die technische CI abgeschlossen und die Hörfreigabe vom Nutzer erteilt ist.
+
+
+### W3.3 – Loop-Cue-Abdeckung und Review-Artefakte (18.12.2026)
+
+- `AudioLoopCue` ergänzt in `lib/app/audio_service.dart`: sechs explizite Pfadauflösungen für Clip-/Exhaust-Fan low/mid/high unter `game_assets/runtime/audio/equipment/`. Loop-Cues werden getrennt von One-Shot-SFX aufgelöst und nicht in den vierstimmigen Round-Robin-SFX-Pool gemischt. Regression in `test/app/audio_service_test.dart`.
+- Die technischen Review-Pakete enthalten jetzt auch die verarbeiteten QA-OGGs:
+  - [Originale P0-SFX – QA-Review-Paket](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/50237721170/artifacts/17200337211) – 38 NEW-Quellen, 38 QA-OGGs, 6 Lüfter-Loops, Manifest.
+  - [Kenney-Footsteps – QA-Review-Paket](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/50237721242/artifacts/17199509408) – Originalarchiv, Lizenzdatei, 15 Footstep-QA-OGGs und Quellenmanifest.
+- Beide Review-Workflows waren erfolgreich. Der Original-SFX-Import-Run #8 hat alle 38 Kandidaten erneut erzeugt, verarbeitet, Provenienz angehängt, Regression getestet, Artifact veröffentlicht und committed (`69159c17`). Der Kenney-Run #11 war ebenfalls vollständig erfolgreich.
+- Quality-Run #849 (`50237625659`) auf dem Loop-Cue-Code: Formatierung und Analyze erfolgreich; Flutter-Tests/Coverage/Asset-Tests/Guardrails laufen noch. Vorheriger Quality-Run #848 (`50236899015`) war vollständig erfolgreich.
+- Runtime-Audio enthält weiterhin ausschließlich die drei `.gitkeep`-Dateien in SFX/Music/Equipment; null neue Runtime-Binaries und null neue `_OK`-Dateien. Kein Fan-Loop wird abgespielt, bevor Assets freigegeben und eine passende Runtime-Loop-Steuerung freigegeben ist.
+- **Freigabegate bleibt offen:** Die WAV-/OGG-Review-Pakete sind Kandidaten, keine bestätigte Foley-Qualität. Nutzer-Hörfreigabe bleibt erforderlich; W3.3 bleibt `IN_ARBEIT`.
