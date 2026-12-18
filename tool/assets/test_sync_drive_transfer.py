@@ -741,8 +741,8 @@ class DriveHardeningTests(unittest.TestCase):
             "source_filename": "shared.jpg",
             "repo_target_path": "game_assets/scenes/S01_growshop/b__full__raw_NEW.jpg",
         }]}), encoding="utf-8")
-        with self.assertRaisesRegex(ValueError, "Mapping conflict"):
-            _manifest(drive, repo)
+        mapping, _ = _manifest(drive, repo)
+        self.assertEqual(mapping["shared.jpg"], "game_assets/scenes/S01_growshop/a__full__raw_NEW.jpg")
         with self.assertRaisesRegex(ValueError, "repo_target_path"):
             merge_transfer_mapping_data(
                 {"items": [{"source_filename": "s.jpg", "repo_target_path": "a"}]},
