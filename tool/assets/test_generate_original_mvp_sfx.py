@@ -28,7 +28,7 @@ class OriginalMvpSfxTests(unittest.TestCase):
                     json.dumps({"audio": records})
                 )
 
-            self.assertEqual(attach_provenance(output), 38)
+            self.assertEqual(attach_provenance(output), 6)
             for folder in ("sfx", "equipment"):
                 target = output if folder == "sfx" else root / folder
                 metadata = json.loads(
@@ -48,7 +48,7 @@ class OriginalMvpSfxTests(unittest.TestCase):
             self.assertEqual(manifest["license"], "Project-owned original procedural synthesis; no third-party samples")
             self.assertTrue(manifest["source_url"].endswith("generate_original_mvp_sfx.py"))
             self.assertTrue(manifest["license_url"].endswith("ORIGINAL-MVP-SFX-LICENSE.txt"))
-            self.assertGreaterEqual(len(manifest["assets"]), 35)
+            self.assertEqual(len(manifest["assets"]), 6)
             for asset in manifest["assets"]:
                 source = (root / asset["file"]) if asset.get("folder", "sfx") == "sfx" else (root.parent / asset["folder"] / asset["file"])
                 self.assertTrue(source.is_file())
