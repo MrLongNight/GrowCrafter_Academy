@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/animation.dart';
 import 'package:growcrafter_academy/game/asset_registry.dart';
 import 'package:growcrafter_academy/game/c01_character_sprite.dart';
@@ -82,14 +84,20 @@ class _SceneTransitionScreenState extends State<SceneTransitionScreen>
                       hourOfDay: DateTime.now().hour,
                       labels: sceneLabels,
                     ),
-                    Positioned(
-                      left: progress * 1.12 - 0.06,
-                      bottom: 0,
-                      height: 0.48 * MediaQuery.sizeOf(context).height,
+                    Align(
+                      alignment: Alignment.lerp(
+                        const Alignment(-1.15, 0.62),
+                        const Alignment(1.15, 0.62),
+                        progress,
+                      )!,
                       child: IgnorePointer(
-                        child: C01CharacterSprite(
-                          walking: true,
-                          walkPhase: _controller.value * math.pi * 8,
+                        child: FractionallySizedBox(
+                          heightFactor: 0.48,
+                          widthFactor: 0.164,
+                          child: C01CharacterSprite(
+                            walking: true,
+                            walkPhase: _controller.value * math.pi * 8,
+                          ),
                         ),
                       ),
                     ),
