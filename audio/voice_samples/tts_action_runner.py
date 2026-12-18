@@ -38,7 +38,16 @@ def validate_audio(path: Path, output_format: str) -> None:
             with wave.open(str(path), "rb") as audio:
                 if audio.getnchannels() < 1 or audio.getframerate() < 1 or audio.getnframes() < 1:
                     raise ValueError("WAV enthält keine gültigen Audiodaten")
-                audio.readframes(1)
+                channels, sample_width, frames = audio.getnchannels(), audio.getsampwidth(), audio.getnframes()
+                expected_bytes = channels * sample_width * frames
+                actual_bytes = 0
+                while actual_bytes < expected_bytes:
+                    chunk = audio.readframes(min(frames, 65536))
+                    if not chunk:
+                        break
+                    actual_bytes += len(chunk)
+                if actual_bytes != expected_bytes:
+                    raise ValueError(f"WAV ist abgeschnitten: {actual_bytes}/{expected_bytes} Audiodaten-Bytes")
         except (wave.Error, EOFError) as exc:
             raise ValueError(f"Ungültige WAV-Datei: {exc}") from exc
     elif output_format == "flac" and not header.startswith(b"fLaC"):
