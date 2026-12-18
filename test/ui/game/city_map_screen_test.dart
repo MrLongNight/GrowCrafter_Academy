@@ -51,9 +51,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('locked disposal destination cannot be selected', (
-    tester,
-  ) async {
+  testWidgets('locked disposal destination cannot be selected', (tester) async {
     SceneId? selected;
     await tester.pumpWidget(
       MaterialApp(
