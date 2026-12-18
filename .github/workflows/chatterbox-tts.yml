@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       text:
-        description: Deutscher Text für die Sprachgenerierung
+        description: "Deutscher Text; Absätze werden einzelne Clips. Optional pro Absatz [[name=...;exaggeration=...;cfg_weight=...;temperature=...]]"
         type: string
         required: true
       model:
@@ -16,15 +16,25 @@ on:
           - standard
           - turbo
       exaggeration:
-        description: Emotionale Intensität (Standard 0.5; ausdrucksstark 0.7)
+        description: "Basis-Emotionsintensität (Standard 0.5; ausdrucksstark 0.7)"
         type: number
         required: true
         default: 0.5
       cfg_weight:
-        description: CFG-Gewichtung (Standard 0.5; ausdrucksstark 0.3)
+        description: "Basis-CFG/Pacing (Standard 0.5; ausdrucksstark ca. 0.3)"
         type: number
         required: true
         default: 0.5
+      temperature:
+        description: "Sampling-Temperatur für Standard (Standard 0.8)"
+        type: number
+        required: true
+        default: 0.8
+      seed:
+        description: "Reproduzierbarer Seed (0 = zufällig)"
+        type: number
+        required: true
+        default: 42
 
 permissions:
   contents: read
@@ -42,6 +52,7 @@ jobs:
     env:
       PYTHONUNBUFFERED: "1"
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      HF_HOME: ${{ runner.temp }}/huggingface
 
     steps:
       - name: Checkout repository
@@ -53,6 +64,14 @@ jobs:
           python-version: "3.11"
           cache: pip
 
+      - name: Restore Hugging Face model cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/huggingface
+          key: hf-${{ runner.os }}-kartoffelbox-${{ inputs.model }}-v1
+          restore-keys: |
+            hf-${{ runner.os }}-kartoffelbox-
+
       - name: Install system audio tools
         run: |
           sudo apt-get update
@@ -62,31 +81,40 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install chatterbox-tts
+          python -m pip freeze > output-python-packages.txt
 
       - name: Validate input and prepare output
         env:
-          TEXT_INPUT: ${{ github.event.inputs.text }}
+          TEXT_INPUT: ${{ inputs.text }}
         run: |
-          if [ -n "$TEXT_INPUT" ]; then
-            printf '%s\n' "$TEXT_INPUT" > input.txt
-          fi
-          if [ ! -s input.txt ]; then
-            echo "::error file=input.txt::Kein Text übergeben und input.txt fehlt oder ist leer."
-            exit 1
-          fi
-          mkdir -p output
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          text = os.environ.get("TEXT_INPUT", "")
+          if not text.strip():
+              raise SystemExit("::error::Kein Text übergeben.")
+          if len(text) > 20000:
+              raise SystemExit("::error::Text überschreitet das Limit von 20.000 Zeichen.")
+          Path("input.txt").write_text(text, encoding="utf-8")
+          Path("output").mkdir(exist_ok=True)
+          PY
 
       - name: Generate MP3 files with Kartoffelbox
         env:
-          MODEL_VARIANT: ${{ github.event.inputs.model || 'standard' }}
-          EXAGGERATION: ${{ github.event.inputs.exaggeration || '0.5' }}
-          CFG_WEIGHT: ${{ github.event.inputs.cfg_weight || '0.5' }}
+          MODEL_VARIANT: ${{ inputs.model }}
+          EXAGGERATION: ${{ inputs.exaggeration }}
+          CFG_WEIGHT: ${{ inputs.cfg_weight }}
+          TEMPERATURE: ${{ inputs.temperature }}
+          SEED: ${{ inputs.seed }}
         run: |
           python <<'PY'
+          import hashlib
+          import json
           import os
           import re
           import subprocess
           import time
+          from datetime import datetime, timezone
           from pathlib import Path
 
           import soundfile as sf
@@ -94,17 +122,22 @@ jobs:
           from huggingface_hub import hf_hub_download
 
           MODEL_VARIANT = os.environ.get("MODEL_VARIANT", "standard").strip().lower()
-          EXAGGERATION = float(os.environ.get("EXAGGERATION", "0.5"))
-          CFG_WEIGHT = float(os.environ.get("CFG_WEIGHT", "0.5"))
+          DEFAULT_EXAGGERATION = float(os.environ.get("EXAGGERATION", "0.5"))
+          DEFAULT_CFG_WEIGHT = float(os.environ.get("CFG_WEIGHT", "0.5"))
+          DEFAULT_TEMPERATURE = float(os.environ.get("TEMPERATURE", "0.8"))
+          BASE_SEED = int(float(os.environ.get("SEED", "42")))
 
           if MODEL_VARIANT not in {"standard", "turbo"}:
               raise SystemExit(f"Unbekannte Modellvariante: {MODEL_VARIANT}")
-          if not 0.0 <= EXAGGERATION <= 2.0:
+          if not 0.0 <= DEFAULT_EXAGGERATION <= 2.0:
               raise SystemExit("exaggeration muss zwischen 0.0 und 2.0 liegen.")
-          if not 0.0 <= CFG_WEIGHT <= 1.0:
+          if not 0.0 <= DEFAULT_CFG_WEIGHT <= 1.0:
               raise SystemExit("cfg_weight muss zwischen 0.0 und 1.0 liegen.")
+          if not 0.05 <= DEFAULT_TEMPERATURE <= 5.0:
+              raise SystemExit("temperature muss zwischen 0.05 und 5.0 liegen.")
+          if MODEL_VARIANT == "turbo" and DEFAULT_TEMPERATURE != 0.8:
+              raise SystemExit("Turbo unterstützt in dieser Pipeline keine konfigurierbare temperature; bitte 0.8 verwenden.")
 
-          # GitHub-hosted Ubuntu runner: CPU-only inference.
           device = "cpu"
           torch.set_num_threads(max(1, min(4, os.cpu_count() or 1)))
           print(f"Loading Kartoffelbox ({MODEL_VARIANT}) on {device}...")
@@ -124,12 +157,9 @@ jobs:
               model.t3.load_state_dict(t3_state)
               model.t3.eval()
               print("Kartoffelbox-v0.1 weights applied to model.t3.")
-
           else:
               from chatterbox.tts_turbo import ChatterboxTurboTTS
 
-              # Kartoffelbox Turbo is a t3 fine-tune: load the official base
-              # Turbo architecture first, then replace its t3 weights.
               model = ChatterboxTurboTTS.from_pretrained(device)
               checkpoint = hf_hub_download(
                   repo_id="SebastianBodza/Kartoffelbox_Turbo",
@@ -146,83 +176,161 @@ jobs:
               model.t3.load_state_dict(cleaned_state_dict)
               model.t3.eval()
               print("Kartoffelbox Turbo weights applied to model.t3.")
-
-              # The published Turbo generate() API does not expose
-              # exaggeration/cfg_weight. Do not silently pretend they work.
-              if EXAGGERATION != 0.5 or CFG_WEIGHT != 0.5:
+              if DEFAULT_EXAGGERATION != 0.5 or DEFAULT_CFG_WEIGHT != 0.5:
                   raise SystemExit(
-                      "Kartoffelbox Turbo unterstützt laut veröffentlichter "
-                      "API keine Parameter exaggeration/cfg_weight. "
-                      "Für diese Regler bitte model=standard wählen."
+                      "Kartoffelbox Turbo unterstützt laut veröffentlichter API "
+                      "keine Parameter exaggeration/cfg_weight. Für Emotionsregler "
+                      "bitte model=standard wählen."
                   )
-              print(
-                  "Hinweis: Turbo nutzt die Standard-API; "
-                  "exaggeration/cfg_weight sind dort nicht verfügbar."
-              )
 
           model_load_seconds = time.perf_counter() - model_load_started
           print(f"METRIC model_load_seconds={model_load_seconds:.2f}")
 
-          input_path = Path("input.txt")
-          output_dir = Path("output")
-          output_dir.mkdir(parents=True, exist_ok=True)
+          def parse_block(block):
+              lines = block.strip().splitlines()
+              settings = {
+                  "name": None,
+                  "exaggeration": DEFAULT_EXAGGERATION,
+                  "cfg_weight": DEFAULT_CFG_WEIGHT,
+                  "temperature": DEFAULT_TEMPERATURE,
+              }
+              if lines and lines[0].strip().startswith("[[") and lines[0].strip().endswith("]]"):
+                  directive = lines.pop(0).strip()[2:-2]
+                  for item in directive.split(";"):
+                      if "=" not in item:
+                          raise ValueError(f"Ungültige Absatz-Direktive: {item}")
+                      key, value = item.split("=", 1)
+                      key, value = key.strip().lower(), value.strip()
+                      if key == "name":
+                          settings["name"] = value
+                      elif key in {"exaggeration", "cfg_weight", "temperature"}:
+                          settings[key] = float(value)
+                      else:
+                          raise ValueError(f"Unbekannter Direktiven-Parameter: {key}")
+              text = re.sub(r"\s+", " ", " ".join(lines)).strip()
+              if not text:
+                  raise ValueError("Ein Absatz enthält nach der Direktive keinen Sprachtext.")
+              if len(text) > 3000:
+                  raise ValueError("Einzelne Sprachclips dürfen maximal 3.000 Zeichen enthalten.")
+              if not 0.0 <= settings["exaggeration"] <= 2.0:
+                  raise ValueError("exaggeration muss zwischen 0.0 und 2.0 liegen.")
+              if not 0.0 <= settings["cfg_weight"] <= 1.0:
+                  raise ValueError("cfg_weight muss zwischen 0.0 und 1.0 liegen.")
+              if not 0.05 <= settings["temperature"] <= 5.0:
+                  raise ValueError("temperature muss zwischen 0.05 und 5.0 liegen.")
+              if MODEL_VARIANT == "turbo" and (
+                  settings["exaggeration"] != 0.5
+                  or settings["cfg_weight"] != 0.5
+                  or settings["temperature"] != 0.8
+              ):
+                  raise ValueError("Turbo unterstützt keine absatzweisen Emotions-/Sampling-Regler.")
+              return text, settings
 
-          raw_text = input_path.read_text(encoding="utf-8-sig")
-          # One audio file per non-empty paragraph; blank lines separate clips.
-          paragraphs = [
-              re.sub(r"\s+", " ", part).strip()
-              for part in re.split(r"\n\s*\n", raw_text)
-              if part.strip()
-          ]
-          if not paragraphs:
+          raw_text = Path("input.txt").read_text(encoding="utf-8-sig")
+          blocks = [part for part in re.split(r"\n\s*\n", raw_text) if part.strip()]
+          if not blocks:
               raise SystemExit("input.txt enthält keinen verwendbaren Text.")
+          if len(blocks) > 40:
+              raise SystemExit("Maximal 40 Sprachclips pro Workflow-Run.")
 
-          for index, text in enumerate(paragraphs, start=1):
-              stem = f"speech_{index:03d}"
-              wav_path = output_dir / f"{stem}.wav"
-              mp3_path = output_dir / f"{stem}.mp3"
-              print(f"Generating {stem} ({len(text)} characters)...")
+          manifest = {
+              "created_at": datetime.now(timezone.utc).isoformat(),
+              "model_variant": MODEL_VARIANT,
+              "device": device,
+              "sample_rate_hz": int(model.sr),
+              "base_seed": BASE_SEED,
+              "clips": [],
+          }
 
+          for index, block in enumerate(blocks, start=1):
+              text, settings = parse_block(block)
+              label = settings["name"] or f"clip_{index:03d}"
+              safe_label = re.sub(r"[^a-zA-Z0-9_-]+", "-", label).strip("-_")[:40] or f"clip_{index:03d}"
+              stem = f"speech_{index:03d}_{safe_label}"
+              wav_path = Path("output") / f"{stem}.wav"
+              mp3_path = Path("output") / f"{stem}.mp3"
+
+              seed = BASE_SEED + index - 1 if BASE_SEED else int.from_bytes(os.urandom(4), "big")
+              torch.manual_seed(seed)
+              if torch.cuda.is_available():
+                  torch.cuda.manual_seed_all(seed)
+
+              print(
+                  f"Generating {stem}: chars={len(text)} "
+                  f"exaggeration={settings['exaggeration']} "
+                  f"cfg_weight={settings['cfg_weight']} "
+                  f"temperature={settings['temperature']} seed={seed}"
+              )
               generation_started = time.perf_counter()
               with torch.inference_mode():
                   if MODEL_VARIANT == "standard":
                       wav = model.generate(
                           text,
-                          exaggeration=EXAGGERATION,
-                          cfg_weight=CFG_WEIGHT,
+                          exaggeration=settings["exaggeration"],
+                          cfg_weight=settings["cfg_weight"],
+                          temperature=settings["temperature"],
                       )
                   else:
                       wav = model.generate(text)
 
               generation_seconds = time.perf_counter() - generation_started
               audio = wav.squeeze().detach().cpu().numpy()
+              if audio.ndim != 1 or len(audio) == 0:
+                  raise RuntimeError(f"{stem}: ungültiger Audio-Output.")
+              if not bool(torch.isfinite(torch.as_tensor(audio)).all()):
+                  raise RuntimeError(f"{stem}: Audio enthält NaN/Inf.")
               audio_duration_seconds = len(audio) / model.sr
+              if audio_duration_seconds < 0.25:
+                  raise RuntimeError(f"{stem}: Audio ist unerwartet kurz.")
               realtime_factor = generation_seconds / max(audio_duration_seconds, 0.001)
+
+              sf.write(str(wav_path), audio, model.sr, subtype="PCM_16")
+              subprocess.run(
+                  [
+                      "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+                      "-i", str(wav_path), "-codec:a", "libmp3lame",
+                      "-b:a", "192k", "-map_metadata", "-1", str(mp3_path),
+                  ],
+                  check=True,
+              )
+              wav_path.unlink(missing_ok=True)
+
+              digest = hashlib.sha256(mp3_path.read_bytes()).hexdigest()
+              clip = {
+                  "file": mp3_path.name,
+                  "label": label,
+                  "text": text,
+                  "characters": len(text),
+                  "duration_seconds": round(audio_duration_seconds, 3),
+                  "sample_rate_hz": int(model.sr),
+                  "settings": settings,
+                  "seed": seed,
+                  "generation_seconds": round(generation_seconds, 3),
+                  "realtime_factor": round(realtime_factor, 3),
+                  "sha256": digest,
+              }
+              manifest["clips"].append(clip)
               print(
                   f"METRIC {stem} generation_seconds={generation_seconds:.2f} "
                   f"audio_seconds={audio_duration_seconds:.2f} "
                   f"realtime_factor={realtime_factor:.2f}"
               )
-              sf.write(str(wav_path), audio, model.sr)
-              subprocess.run(
-                  [
-                      "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
-                      "-i", str(wav_path), "-codec:a", "libmp3lame",
-                      "-q:a", "2", str(mp3_path),
-                  ],
-                  check=True,
-              )
-              wav_path.unlink(missing_ok=True)
               print(f"Saved {mp3_path}")
 
-          print(f"Done: {len(paragraphs)} MP3 file(s) in {output_dir}/")
+          Path("output/manifest.json").write_text(
+              json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8",
+          )
+          print(f"Done: {len(manifest['clips'])} MP3 file(s) in output/")
           PY
 
-      - name: Upload generated MP3 files
+      - name: Upload generated MP3 files and manifest
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: chatterbox-kartoffelbox-audio
-          path: output/
+          path: |
+            output/
+            output-python-packages.txt
           if-no-files-found: warn
           retention-days: 14
