@@ -468,10 +468,10 @@ class _SceneLoopSpriteState extends State<_SceneLoopSprite>
   Widget build(BuildContext context) => AnimatedBuilder(
     animation: _controller,
     builder: (context, _) {
-      final index = (_controller.value * widget.frames.length).floor().clamp(
-        0,
-        widget.frames.length - 1,
-      );
+      final index = (_controller.value * widget.frames.length)
+          .floor()
+          .clamp(0, widget.frames.length - 1)
+          .toInt();
       final frame = widget.frames[index];
       return Image.asset(
         frame.file,
