@@ -159,6 +159,10 @@ def validate_and_import(source: Path, assets_root: Path, *, dry_run: bool = Fals
         merged = dict(existing_by_id.get(asset_id, {}))
         merged.update(record)
         merged["id"] = asset_id
+        merged["actual_pixel_dimensions"] = {"width": record["source_width"], "height": record["source_height"]}
+        merged["file_size_bytes"] = record["source_file_size_bytes"]
+        merged["sha256"] = record["source_sha256"]
+        merged["runtime_sha256"] = record["runtime_sha256"]
         merged_assets.append(merged)
     manifest.update({
         "schema_version": "1.0.0",
