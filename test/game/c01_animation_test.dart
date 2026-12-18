@@ -1,4 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:growcrafter_academy/game/c01_character_sprite.dart';
 import 'package:growcrafter_academy/game/c01_animation.dart';
 
 void main() {
@@ -84,6 +86,25 @@ void main() {
     test('unknown actions are safely rejected', () {
       expect(C01AnimationPlayer().playAction('not-a-clip'), isFalse);
     });
+  });
+
+  testWidgets('modular C01 renderer exposes the shared action API', (tester) async {
+    final characterKey = GlobalKey<C01CharacterSpriteState>();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: SizedBox(
+          width: 240,
+          height: 500,
+          child: C01CharacterSprite(key: characterKey),
+        ),
+      ),
+    );
+
+    expect(characterKey.currentState!.playAction('water'), isTrue);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 1200));
+    expect(find.byKey(const Key('c01-character-modular-rig')), findsOneWidget);
+    expect(characterKey.currentState!.playAction('unknown_action'), isFalse);
   });
 
   test('MVP action library includes core gameplay interactions', () {
