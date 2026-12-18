@@ -1794,4 +1794,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get ebook_portrait_hint =>
       'The reading view switches the device to portrait. Leaving the reader returns the game to landscape.';
+
+  @override
+  String get dmi_growshop_remove_equipment => 'Remove';
+
+  @override
+  String get dmi_growshop_equipment_removed =>
+      'Equipment removed from the grow tent.';
 }
