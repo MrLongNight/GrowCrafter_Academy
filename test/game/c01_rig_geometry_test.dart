@@ -22,6 +22,36 @@ void main() {
       expect(t.worldAngleRad, closeTo(math.pi / 2, 0.0001));
     });
 
+    test('uses calibrated sprite wrist pivot for child attachment', () {
+      const root = C01RigBone(
+        id: 'hand',
+        spriteId: 'hand',
+        zIndex: 10,
+        pivot: C01Vector2(0.5, 0.5),
+        attachmentPivot: C01Vector2(0.25, 0.25),
+        attachOnParent: C01Vector2(0.5, 0.5),
+      );
+      const child = C01RigBone(
+        id: 'held_item',
+        parentId: 'hand',
+        spriteId: 'item',
+        zIndex: 11,
+        pivot: C01Vector2(0.5, 0.5),
+        attachOnParent: C01Vector2(0.25, 0.25),
+      );
+      final result = const C01RigSolver().solve(
+        bonesInParentOrder: const [root, child],
+        targetSizes: const {
+          'hand': C01Size2(100, 100),
+          'item': C01Size2(20, 20),
+        },
+        groundFootIds: const [],
+      );
+      final heldItem = result.firstWhere((x) => x.bone.id == 'held_item');
+      expect(heldItem.worldPosition.x, closeTo(0, 0.0001));
+      expect(heldItem.worldPosition.y, closeTo(0, 0.0001));
+    });
+
     test('returns a flat z-sorted render list', () {
       const root = C01RigBone(id: 'root', spriteId: 'root', zIndex: 40,
         pivot: C01Vector2(0.5, 0.5), attachOnParent: C01Vector2(0.5, 0.5));
