@@ -1,4 +1,6 @@
 import 'dart:convert';
+import 'dart:io';
+import 'dart:ui' as ui;
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -77,6 +79,62 @@ void main() {
     expect(alignment.x, closeTo(-0.68, 0.001));
     expect(alignment.y, closeTo(-0.8, 0.001));
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('C01 rig fits the viewport and exports a visual proof', (
+    tester,
+  ) async {
+    const viewportKey = Key('c01-rig-visual-proof');
+    await tester.pumpWidget(
+      MaterialApp(
+        home: RepaintBoundary(
+          key: viewportKey,
+          child: const SizedBox(
+            width: 240,
+            height: 480,
+            child: C01CharacterRigV3Widget(phase: 0, idle: true),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    const boneIds = [
+      'pelvis',
+      'leg_back_thigh',
+      'leg_back_shin',
+      'leg_back_shoe',
+      'leg_front_thigh',
+      'leg_front_shin',
+      'leg_front_shoe',
+      'torso',
+      'arm_back_upper',
+      'arm_back_forearm',
+      'arm_back_hand',
+      'head',
+      'face_eyes',
+      'face_mouth',
+      'arm_front_upper',
+      'arm_front_forearm',
+      'arm_front_hand',
+    ];
+    for (final boneId in boneIds) {
+      final rect = tester.getRect(find.byKey(Key('c01-bone-$boneId')));
+      expect(rect.left, greaterThanOrEqualTo(-0.5), reason: boneId);
+      expect(rect.top, greaterThanOrEqualTo(-0.5), reason: boneId);
+      expect(rect.right, lessThanOrEqualTo(240.5), reason: boneId);
+      expect(rect.bottom, lessThanOrEqualTo(480.5), reason: boneId);
+    }
+
+    final boundary = tester.renderObject<RenderRepaintBoundary>(
+      find.byKey(viewportKey),
+    );
+    final rendered = await boundary.toImage(pixelRatio: 2);
+    final png = await rendered.toByteData(format: ui.ImageByteFormat.png);
+    final output = File('build/c01-character-preview.png');
+    await output.parent.create(recursive: true);
+    await output.writeAsBytes(png!.buffer.asUint8List());
+    rendered.dispose();
   });
 
   testWidgets('C01 v3 renderer loads the calibrated sprite layers', (
