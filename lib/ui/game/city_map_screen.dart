@@ -212,7 +212,7 @@ final class CityMapScreen extends StatelessWidget {
                 constraints: const BoxConstraints(
                   minWidth: 52,
                   minHeight: 52,
-                  maxWidth: 148,
+                  maxWidth: 142,
                 ),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(
