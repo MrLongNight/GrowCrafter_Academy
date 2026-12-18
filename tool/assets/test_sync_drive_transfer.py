@@ -82,6 +82,67 @@ class ManifestSummaryFallbackTests(unittest.TestCase):
                 2,
             )
 
+    def test_scene_sync_generates_missing_guide_and_maps_numeric_drive_files(self):
+        import sync_drive_transfer
+
+        scene_id = "S05_stadtstrasse_01"
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            root = base / "game_assets"
+            root.mkdir()
+            work = base / "drive-transfer"
+
+            def download(folder_id, dest, selected_scene=None):
+                dest.mkdir(parents=True, exist_ok=True)
+                manifest = {
+                    "scene_id": scene_id,
+                    "assets": [
+                        {
+                            "index": 1,
+                            "id": "street_cleanplate",
+                            "repo_target_path": (
+                                f"game_assets/scenes/{scene_id}/l1_base/"
+                                "cleanplate__full__raw_NEW.png"
+                            ),
+                        },
+                        {
+                            "index": 2,
+                            "id": "street_props",
+                            "repo_target_path": (
+                                f"game_assets/scenes/{scene_id}/l2_dynamic/"
+                                "props__grid2x1__m_NEW.png"
+                            ),
+                        },
+                    ],
+                }
+                (dest / f"{scene_id}_manifest.json").write_text(
+                    json.dumps(manifest), encoding="utf-8"
+                )
+                (dest / "1797218412662.jpg").write_bytes(b"cleanplate")
+                (dest / "1797218415109.jpg").write_bytes(b"props")
+                return 3
+
+            with patch("sync_drive_transfer._download", side_effect=download):
+                result = sync_drive_transfer.sync_transfer(
+                    root=root,
+                    workdir=work,
+                    qa_dir=base / "qa",
+                    scene_id=scene_id,
+                    timestamp="20261218T150000Z",
+                )
+
+            generated = work / f"{scene_id}_summary.md"
+            self.assertTrue(generated.is_file())
+            self.assertIn("automatisch erzeugtes Asset-Inventar", generated.read_text())
+            self.assertEqual(result["errors"], [])
+            self.assertEqual(result["scene_report"]["unmapped_sources"], [])
+            self.assertTrue(
+                (root / f"scenes/{scene_id}/l1_base/cleanplate__full__raw_NEW.png").is_file()
+            )
+            self.assertTrue(
+                (root / f"scenes/{scene_id}/l2_dynamic/props__grid2x1__m_NEW.png").is_file()
+            )
+
     def test_manifest_summary_fallback_rejects_targets_outside_the_scene(self):
         scene_id = "S05_stadtstrasse_01"
         manifest = {
