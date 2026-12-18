@@ -208,7 +208,6 @@ class C01CharacterSpriteState extends State<C01CharacterSprite>
             -math.sin(_idleController.value * math.pi * 4) * 1.5,
           ),
           child: _buildRig(
-            context,
             phase: _idleController.value * math.pi * 2,
             idle: true,
             actionPose: _actionPose,
@@ -217,15 +216,13 @@ class C01CharacterSpriteState extends State<C01CharacterSprite>
       );
     }
     return _buildRig(
-      context,
       phase: _reduceMotion || !widget.walking ? 0 : widget.walkPhase,
       idle: false,
       actionPose: _actionPose,
     );
   }
 
-  Widget _buildRig(
-    BuildContext context, {
+  Widget _buildRig({
     required double phase,
     required bool idle,
     C01Pose? actionPose,
