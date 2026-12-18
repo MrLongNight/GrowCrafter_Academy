@@ -617,5 +617,5 @@
     }
   ],
   "repo_master_format": "webp_lossless",
-  "repo_master_source_note": "Lossless WebP copies generated from decoded, archived JPG source masters. Original JPGs are retained unchanged; runtime-approved *_OK.webp assets are separate."
+  "repo_master_source_note": "The seven repository master sheets are lossless WebP files. Superseded JPG conversion inputs were removed after pixel-equivalence verification. Approved *_OK.webp runtime assets remain separate."
 }
