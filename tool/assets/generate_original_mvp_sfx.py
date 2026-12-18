@@ -43,19 +43,60 @@ def _tone_sweep(duration: float, start: float, end: float) -> np.ndarray:
 
 
 def _zipper(duration: float, seed: int, reverse: bool = False) -> np.ndarray:
+    """Procedural zipper foley: slider clacks, dense tooth chatter and fabric drag."""
     n = int(RATE * duration)
-    scrape = _filtered_noise(n, seed, 1100, 8500) * _env(n, 0.015, 0.08)
-    count = max(8, int(duration * 34))
-    clicks = np.zeros(n)
+    rng = np.random.default_rng(seed)
+    t = np.arange(n) / RATE
+    progress = t / max(duration, 1e-6)
+
+    # Cloth/fabric drag underneath the teeth: irregular, close-miked friction.
+    cloth = _filtered_noise(n, seed + 11, 420, 7200)
+    roughness = (
+        0.62
+        + 0.20 * np.sin(2 * np.pi * 13.0 * t + 0.4)
+        + 0.12 * np.sin(2 * np.pi * 29.0 * t + 1.1)
+    )
+    cloth_gain = (0.055 + 0.035 * progress) if not reverse else (0.09 - 0.035 * progress)
+    audio = cloth * roughness * cloth_gain * _env(n, 0.018, 0.045)
+
+    # Individual interlocking teeth produce a fast, uneven metallic/plastic chatter.
+    count = max(24, int(duration * 104))
+    nominal = n / count
+    cursor = int(0.018 * RATE)
     for i in range(count):
-        pos = int((i + 0.5) * n / count)
-        width = min(90, n - pos)
-        if width > 0:
-            clicks[pos:pos + width] += np.exp(-np.arange(width) / 13) * (0.25 + 0.2 * (i % 3))
-    if reverse:
-        clicks = clicks[::-1]
-        scrape = scrape[::-1]
-    return scrape * 0.45 + clicks * 0.45 + _tone_sweep(duration, 210, 120) * 0.025
+        jitter = rng.uniform(-0.19, 0.19) * nominal
+        cursor += max(1, int(nominal + jitter))
+        if cursor >= n - int(0.035 * RATE):
+            break
+        tooth_len = int(rng.uniform(0.0022, 0.0048) * RATE)
+        end = min(n, cursor + tooth_len)
+        length = end - cursor
+        x = np.arange(length) / RATE
+        decay = np.exp(-x * rng.uniform(850, 1450))
+        noise = rng.standard_normal(length) * 0.10
+        brightness = 1.0 - progress[min(cursor, n - 1)] if reverse else progress[min(cursor, n - 1)]
+        resonant_freq = 2450 + 1050 * brightness + rng.uniform(-220, 220)
+        tooth = (
+            noise
+            + 0.48 * np.sin(2 * np.pi * resonant_freq * x)
+            + 0.16 * np.sin(2 * np.pi * (resonant_freq * 1.71) * x)
+        ) * decay
+        amplitude = rng.uniform(0.24, 0.43)
+        audio[cursor:end] += tooth * amplitude
+
+    # The pull tab catches/releases with a short, heavier mechanical clack.
+    def slider_clack(position: int, strength: float) -> None:
+        length = min(int(0.032 * RATE), n - position)
+        if length <= 0:
+            return
+        x = np.arange(length) / RATE
+        transient = rng.standard_normal(length) * np.exp(-x * 210)
+        transient += 0.42 * np.sin(2 * np.pi * 930 * x) * np.exp(-x * 115)
+        audio[position:position + length] += transient * strength
+
+    slider_clack(int(0.006 * RATE), 0.42)
+    slider_clack(n - int(0.038 * RATE), 0.34)
+    return audio
 
 
 def _beep(duration: float, frequency: float, seed: int) -> np.ndarray:
@@ -116,7 +157,7 @@ def _write_wav(path: Path, data: np.ndarray) -> str:
 
 
 def build_candidates(output_dir: Path) -> dict:
-    """Generate only the seven SFX cues currently requested by MVP code."""
+    """Generate only the ten SFX cues currently requested by MVP code."""
     specs: list[tuple[str, np.ndarray]] = []
     for direction, reverse in (("open", False), ("close", True)):
         for length, duration in (("short", 0.48), ("long", 1.05)):
@@ -153,7 +194,7 @@ def build_candidates(output_dir: Path) -> dict:
 
     manifest = {
         "generator": "tool/assets/generate_original_mvp_sfx.py",
-        "generator_version": "2.1.0",
+        "generator_version": "2.2.0",
         "creator": CREATOR,
         "license": LICENSE,
         "license_url": LICENSE_URL,
