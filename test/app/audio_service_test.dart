@@ -78,6 +78,27 @@ void main() {
     },
   );
 
+  test('resolves clip and exhaust fan loops by speed tier', () {
+    final assets = AudioLoopCue.values.map((cue) => cue.assetPath).toSet();
+    final service = AudioService(backend: _Fake(), availableAssets: assets);
+
+    for (final cue in AudioLoopCue.values) {
+      expect(service.resolveLoopCuePath(cue), cue.assetPath);
+    }
+    expect(
+      AudioLoopCue.values.map((cue) => cue.assetPath).toSet(),
+      containsAll([
+        'game_assets/runtime/audio/equipment/clip_fan_low_loop.ogg',
+        'game_assets/runtime/audio/equipment/clip_fan_mid_loop.ogg',
+        'game_assets/runtime/audio/equipment/clip_fan_high_loop.ogg',
+        'game_assets/runtime/audio/equipment/exhaust_fan_low_loop.ogg',
+        'game_assets/runtime/audio/equipment/exhaust_fan_mid_loop.ogg',
+        'game_assets/runtime/audio/equipment/exhaust_fan_high_loop.ogg',
+      ]),
+    );
+    service.dispose();
+  });
+
   test('resolves original P0 interaction cue candidates', () {
     final service = AudioService(
       backend: _Fake(),

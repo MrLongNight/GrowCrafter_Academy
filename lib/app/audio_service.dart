@@ -198,6 +198,24 @@ enum AudioCue {
   String get assetPath => candidatePaths.first;
 }
 
+/// Fan motor loop candidates are resolved separately from one-shot SFX.
+enum AudioLoopCue {
+  clipFanLow('clip_fan_low'),
+  clipFanMid('clip_fan_mid'),
+  clipFanHigh('clip_fan_high'),
+  exhaustFanLow('exhaust_fan_low'),
+  exhaustFanMid('exhaust_fan_mid'),
+  exhaustFanHigh('exhaust_fan_high');
+
+  const AudioLoopCue(this.stem);
+
+  final String stem;
+
+  /// Bundled equipment loop path after explicit audio approval/promotion.
+  String get assetPath =>
+      'game_assets/runtime/audio/equipment/${stem}_loop.ogg';
+}
+
 /// Platform playback abstraction (kept small so tests can fake it).
 abstract interface class AudioBackend {
   /// Plays a one-shot [assetPath] at [volume] (0..1).
@@ -466,6 +484,10 @@ class AudioService {
     }
     return null;
   }
+
+  /// Resolves an equipment loop without sending it through the SFX voice pool.
+  String? resolveLoopCuePath(AudioLoopCue cue) =>
+      _available.contains(cue.assetPath) ? cue.assetPath : null;
 
   /// Whether at least one asset candidate of [cue] is bundled.
   bool isAvailable(AudioCue cue) => resolveCuePath(cue) != null;
