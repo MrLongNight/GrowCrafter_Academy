@@ -99,23 +99,24 @@ class WorldSceneStages extends StatelessWidget {
       _ => false,
     };
     final dayPeriod = SceneManager.dayPeriodForHour(hourOfDay);
+    final supportsRain =
+        scene == SceneId.s05Stadtstrasse01 || scene == SceneId.s06Stadtstrasse02;
+    final showRain = isRaining && supportsRain;
     final skySceneId = scene == SceneId.s08Stadtpark
         ? SceneId.s06Stadtstrasse02.folderName
         : sceneId;
     final sky = isCityScene
         ? registry.findSceneFile(
             skySceneId,
-            isRaining ? 'sky_rain_full.webp' : 'sky_${dayPeriod.name}_full.webp',
+            showRain ? 'sky_rain_full.webp' : 'sky_${dayPeriod.name}_full.webp',
           )
         : null;
-    final rainOverlay = isRaining
+    final rainOverlay = showRain
         ? registry.findSceneFile(
             sceneId,
             scene == SceneId.s05Stadtstrasse01
                 ? 'rain_overlay_full.webp'
-                : scene == SceneId.s06Stadtstrasse02
-                ? 'rain_street_fx_full.webp'
-                : '',
+                : 'rain_street_fx_full.webp',
           )
         : null;
     final window = isLivingRoom
