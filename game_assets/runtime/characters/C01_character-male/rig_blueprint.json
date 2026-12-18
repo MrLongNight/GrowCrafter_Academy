@@ -13,15 +13,15 @@
     "groundLineY": 0.985
   },
   "calibration": {
-    "status": "provisional",
+    "status": "measured_pending_visual_qa",
     "renderReady": false,
     "coordinateBasis": "user supplied front turnaround reference plus visual inspection of individual transparent assets",
     "requiresHumanReview": true,
     "notes": [
-      "Joint coordinates are initial normalized landmarks, not measured pixel-accurate pivots.",
-      "Per-asset anchors remain null until alpha bounds and anatomical attachment points are calibrated.",
-      "Do not enable modular runtime assembly until front-view overlay passes visual QA.",
-      "Do not mirror asymmetrical limbs or hand poses without explicit visual approval."
+      "Measured source-sheet crop boxes, target dimensions, sprite pivots and 20 hand wrist pivots are recorded in C01_character-male_rig_calibrated.json.",
+      "Measured pivots are not a visual release: generated sprites must pass the four-pose assembly preview and ground/Z-order checks before renderReady can become true.",
+      "Face sheets must be segmented at projection gutters and use one constant scale factor per perspective; no equal-grid slicing or per-mouth stretching.",
+      "Existing approved runtime images are not modified by the calibrated slicer."
     ]
   },
   "perspectives": {
@@ -285,10 +285,10 @@
       "side": "unassigned",
       "zIndex": 40,
       "anchor": {
-        "x": null,
-        "y": null,
+        "x": 0.5,
+        "y": 0.86,
         "unit": "normalized_asset_bounds",
-        "status": "needs_alpha_bbox_calibration"
+        "status": "measured_from_user_source_sheet_bbox"
       },
       "mirrorAllowed": false,
       "enabled": false
@@ -302,10 +302,10 @@
       "side": "unassigned",
       "zIndex": 30,
       "anchor": {
-        "x": null,
-        "y": null,
+        "x": 0.5,
+        "y": 0.5,
         "unit": "normalized_asset_bounds",
-        "status": "needs_alpha_bbox_calibration"
+        "status": "measured_from_user_source_sheet_bbox"
       },
       "mirrorAllowed": false,
       "enabled": false
@@ -319,10 +319,10 @@
       "side": "unassigned",
       "zIndex": 40,
       "anchor": {
-        "x": null,
-        "y": null,
+        "x": 0.5,
+        "y": 0.86,
         "unit": "normalized_asset_bounds",
-        "status": "needs_alpha_bbox_calibration"
+        "status": "measured_from_user_source_sheet_bbox"
       },
       "mirrorAllowed": false,
       "enabled": false
@@ -336,10 +336,10 @@
       "side": "unassigned",
       "zIndex": 50,
       "anchor": {
-        "x": null,
-        "y": null,
+        "x": 0.5,
+        "y": 0.15,
         "unit": "normalized_asset_bounds",
-        "status": "needs_alpha_bbox_calibration"
+        "status": "measured_from_user_source_sheet_bbox"
       },
       "mirrorAllowed": false,
       "enabled": false
@@ -353,10 +353,10 @@
       "side": "unassigned",
       "zIndex": 60,
       "anchor": {
-        "x": null,
-        "y": null,
+        "x": 0.5,
+        "y": 0.14,
         "unit": "normalized_asset_bounds",
-        "status": "needs_alpha_bbox_calibration"
+        "status": "measured_from_user_source_sheet_bbox"
       },
       "mirrorAllowed": false,
       "enabled": false
@@ -370,10 +370,10 @@
       "side": "unassigned",
       "zIndex": 20,
       "anchor": {
-        "x": null,
-        "y": null,
+        "x": 0.5,
+        "y": 0.14,
         "unit": "normalized_asset_bounds",
-        "status": "needs_alpha_bbox_calibration"
+        "status": "measured_from_user_source_sheet_bbox"
       },
       "mirrorAllowed": false,
       "enabled": false
@@ -387,10 +387,10 @@
       "side": "unassigned",
       "zIndex": 15,
       "anchor": {
-        "x": null,
-        "y": null,
+        "x": 0.5,
+        "y": 0.12,
         "unit": "normalized_asset_bounds",
-        "status": "needs_alpha_bbox_calibration"
+        "status": "measured_from_user_source_sheet_bbox"
       },
       "mirrorAllowed": false,
       "enabled": false
@@ -404,10 +404,10 @@
       "side": "unassigned",
       "zIndex": 10,
       "anchor": {
-        "x": null,
-        "y": null,
+        "x": 0.28,
+        "y": 0.28,
         "unit": "normalized_asset_bounds",
-        "status": "needs_alpha_bbox_calibration"
+        "status": "measured_from_user_source_sheet_bbox"
       },
       "mirrorAllowed": false,
       "enabled": false
@@ -421,10 +421,10 @@
       "side": "unassigned",
       "zIndex": 30,
       "anchor": {
-        "x": null,
-        "y": null,
+        "x": 0.5,
+        "y": 0.5,
         "unit": "normalized_asset_bounds",
-        "status": "needs_alpha_bbox_calibration"
+        "status": "measured_from_user_source_sheet_bbox"
       },
       "mirrorAllowed": false,
       "enabled": false
@@ -1254,10 +1254,10 @@
       "side": "unassigned",
       "zIndex": 70,
       "anchor": {
-        "x": null,
-        "y": null,
+        "x": 0.22,
+        "y": 0.9,
         "unit": "normalized_asset_bounds",
-        "status": "needs_alpha_bbox_calibration"
+        "status": "measured_from_user_source_sheet_bbox"
       },
       "mirrorAllowed": false,
       "enabled": false
@@ -1271,10 +1271,10 @@
       "side": "unassigned",
       "zIndex": 70,
       "anchor": {
-        "x": null,
-        "y": null,
+        "x": 0.06,
+        "y": 0.52,
         "unit": "normalized_asset_bounds",
-        "status": "needs_alpha_bbox_calibration"
+        "status": "measured_from_user_source_sheet_bbox"
       },
       "mirrorAllowed": false,
       "enabled": false
@@ -1288,10 +1288,10 @@
       "side": "unassigned",
       "zIndex": 70,
       "anchor": {
-        "x": null,
-        "y": null,
+        "x": 0.24,
+        "y": 0.9,
         "unit": "normalized_asset_bounds",
-        "status": "needs_alpha_bbox_calibration"
+        "status": "measured_from_user_source_sheet_bbox"
       },
       "mirrorAllowed": false,
       "enabled": false
@@ -1305,10 +1305,10 @@
       "side": "unassigned",
       "zIndex": 70,
       "anchor": {
-        "x": null,
-        "y": null,
+        "x": 0.88,
+        "y": 0.8,
         "unit": "normalized_asset_bounds",
-        "status": "needs_alpha_bbox_calibration"
+        "status": "measured_from_user_source_sheet_bbox"
       },
       "mirrorAllowed": false,
       "enabled": false
@@ -1322,10 +1322,10 @@
       "side": "unassigned",
       "zIndex": 70,
       "anchor": {
-        "x": null,
-        "y": null,
+        "x": 0.06,
+        "y": 0.62,
         "unit": "normalized_asset_bounds",
-        "status": "needs_alpha_bbox_calibration"
+        "status": "measured_from_user_source_sheet_bbox"
       },
       "mirrorAllowed": false,
       "enabled": false
@@ -1339,10 +1339,10 @@
       "side": "unassigned",
       "zIndex": 70,
       "anchor": {
-        "x": null,
-        "y": null,
+        "x": 0.16,
+        "y": 0.14,
         "unit": "normalized_asset_bounds",
-        "status": "needs_alpha_bbox_calibration"
+        "status": "measured_from_user_source_sheet_bbox"
       },
       "mirrorAllowed": false,
       "enabled": false
@@ -1356,10 +1356,10 @@
       "side": "unassigned",
       "zIndex": 70,
       "anchor": {
-        "x": null,
-        "y": null,
+        "x": 0.88,
+        "y": 0.18,
         "unit": "normalized_asset_bounds",
-        "status": "needs_alpha_bbox_calibration"
+        "status": "measured_from_user_source_sheet_bbox"
       },
       "mirrorAllowed": false,
       "enabled": false
@@ -1373,10 +1373,10 @@
       "side": "unassigned",
       "zIndex": 70,
       "anchor": {
-        "x": null,
-        "y": null,
+        "x": 0.86,
+        "y": 0.14,
         "unit": "normalized_asset_bounds",
-        "status": "needs_alpha_bbox_calibration"
+        "status": "measured_from_user_source_sheet_bbox"
       },
       "mirrorAllowed": false,
       "enabled": false
@@ -1390,10 +1390,10 @@
       "side": "unassigned",
       "zIndex": 70,
       "anchor": {
-        "x": null,
-        "y": null,
+        "x": 0.2,
+        "y": 0.9,
         "unit": "normalized_asset_bounds",
-        "status": "needs_alpha_bbox_calibration"
+        "status": "measured_from_user_source_sheet_bbox"
       },
       "mirrorAllowed": false,
       "enabled": false
@@ -1407,10 +1407,10 @@
       "side": "unassigned",
       "zIndex": 70,
       "anchor": {
-        "x": null,
-        "y": null,
+        "x": 0.12,
+        "y": 0.86,
         "unit": "normalized_asset_bounds",
-        "status": "needs_alpha_bbox_calibration"
+        "status": "measured_from_user_source_sheet_bbox"
       },
       "mirrorAllowed": false,
       "enabled": false
@@ -1424,10 +1424,10 @@
       "side": "unassigned",
       "zIndex": 70,
       "anchor": {
-        "x": null,
-        "y": null,
+        "x": 0.16,
+        "y": 0.9,
         "unit": "normalized_asset_bounds",
-        "status": "needs_alpha_bbox_calibration"
+        "status": "measured_from_user_source_sheet_bbox"
       },
       "mirrorAllowed": false,
       "enabled": false
@@ -1441,10 +1441,10 @@
       "side": "unassigned",
       "zIndex": 70,
       "anchor": {
-        "x": null,
-        "y": null,
+        "x": 0.12,
+        "y": 0.85,
         "unit": "normalized_asset_bounds",
-        "status": "needs_alpha_bbox_calibration"
+        "status": "measured_from_user_source_sheet_bbox"
       },
       "mirrorAllowed": false,
       "enabled": false
@@ -1458,10 +1458,10 @@
       "side": "unassigned",
       "zIndex": 70,
       "anchor": {
-        "x": null,
-        "y": null,
+        "x": 0.08,
+        "y": 0.78,
         "unit": "normalized_asset_bounds",
-        "status": "needs_alpha_bbox_calibration"
+        "status": "measured_from_user_source_sheet_bbox"
       },
       "mirrorAllowed": false,
       "enabled": false
@@ -1475,10 +1475,10 @@
       "side": "unassigned",
       "zIndex": 70,
       "anchor": {
-        "x": null,
-        "y": null,
+        "x": 0.42,
+        "y": 0.93,
         "unit": "normalized_asset_bounds",
-        "status": "needs_alpha_bbox_calibration"
+        "status": "measured_from_user_source_sheet_bbox"
       },
       "mirrorAllowed": false,
       "enabled": false
@@ -1492,10 +1492,10 @@
       "side": "unassigned",
       "zIndex": 70,
       "anchor": {
-        "x": null,
-        "y": null,
+        "x": 0.2,
+        "y": 0.92,
         "unit": "normalized_asset_bounds",
-        "status": "needs_alpha_bbox_calibration"
+        "status": "measured_from_user_source_sheet_bbox"
       },
       "mirrorAllowed": false,
       "enabled": false
@@ -1509,10 +1509,10 @@
       "side": "unassigned",
       "zIndex": 70,
       "anchor": {
-        "x": null,
-        "y": null,
+        "x": 0.16,
+        "y": 0.1,
         "unit": "normalized_asset_bounds",
-        "status": "needs_alpha_bbox_calibration"
+        "status": "measured_from_user_source_sheet_bbox"
       },
       "mirrorAllowed": false,
       "enabled": false
@@ -1526,10 +1526,10 @@
       "side": "unassigned",
       "zIndex": 80,
       "anchor": {
-        "x": null,
-        "y": null,
+        "x": 0.48,
+        "y": 0.88,
         "unit": "normalized_asset_bounds",
-        "status": "needs_alpha_bbox_calibration"
+        "status": "measured_from_user_source_sheet_bbox"
       },
       "mirrorAllowed": false,
       "enabled": false
@@ -1543,10 +1543,10 @@
       "side": "unassigned",
       "zIndex": 80,
       "anchor": {
-        "x": null,
-        "y": null,
+        "x": 0.5,
+        "y": 0.88,
         "unit": "normalized_asset_bounds",
-        "status": "needs_alpha_bbox_calibration"
+        "status": "measured_from_user_source_sheet_bbox"
       },
       "mirrorAllowed": false,
       "enabled": false
@@ -1560,10 +1560,10 @@
       "side": "unassigned",
       "zIndex": 80,
       "anchor": {
-        "x": null,
-        "y": null,
+        "x": 0.44,
+        "y": 0.88,
         "unit": "normalized_asset_bounds",
-        "status": "needs_alpha_bbox_calibration"
+        "status": "measured_from_user_source_sheet_bbox"
       },
       "mirrorAllowed": false,
       "enabled": false
@@ -1577,10 +1577,10 @@
       "side": "unassigned",
       "zIndex": 80,
       "anchor": {
-        "x": null,
-        "y": null,
+        "x": 0.5,
+        "y": 0.88,
         "unit": "normalized_asset_bounds",
-        "status": "needs_alpha_bbox_calibration"
+        "status": "measured_from_user_source_sheet_bbox"
       },
       "mirrorAllowed": false,
       "enabled": false
@@ -1594,10 +1594,10 @@
       "side": "unassigned",
       "zIndex": 70,
       "anchor": {
-        "x": null,
-        "y": null,
+        "x": 0.14,
+        "y": 0.88,
         "unit": "normalized_asset_bounds",
-        "status": "needs_alpha_bbox_calibration"
+        "status": "measured_from_user_source_sheet_bbox"
       },
       "mirrorAllowed": false,
       "enabled": false
@@ -1611,10 +1611,10 @@
       "side": "unassigned",
       "zIndex": 70,
       "anchor": {
-        "x": null,
-        "y": null,
+        "x": 0.14,
+        "y": 0.9,
         "unit": "normalized_asset_bounds",
-        "status": "needs_alpha_bbox_calibration"
+        "status": "measured_from_user_source_sheet_bbox"
       },
       "mirrorAllowed": false,
       "enabled": false
@@ -1628,10 +1628,10 @@
       "side": "unassigned",
       "zIndex": 70,
       "anchor": {
-        "x": null,
-        "y": null,
+        "x": 0.1,
+        "y": 0.84,
         "unit": "normalized_asset_bounds",
-        "status": "needs_alpha_bbox_calibration"
+        "status": "measured_from_user_source_sheet_bbox"
       },
       "mirrorAllowed": false,
       "enabled": false
@@ -1645,10 +1645,10 @@
       "side": "unassigned",
       "zIndex": 70,
       "anchor": {
-        "x": null,
-        "y": null,
+        "x": 0.15,
+        "y": 0.92,
         "unit": "normalized_asset_bounds",
-        "status": "needs_alpha_bbox_calibration"
+        "status": "measured_from_user_source_sheet_bbox"
       },
       "mirrorAllowed": false,
       "enabled": false
