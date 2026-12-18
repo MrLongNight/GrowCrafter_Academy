@@ -86,6 +86,31 @@ def _mapping_entries(data: dict[str, Any], label: str, *, strict: bool = False) 
     return result
 
 
+
+def _ignored_source_reasons(data: dict[str, Any], scene_id: str | None = None) -> dict[str, str]:
+    """Return explicitly reviewed source exclusions, scoped to the selected scene."""
+    if not isinstance(data, dict):
+        raise ValueError("Repository transfer mapping root must be an object")
+    entries = data.get("ignored_sources", [])
+    if not isinstance(entries, list):
+        raise ValueError("transfer_mapping.json.ignored_sources must be an array")
+    ignored: dict[str, str] = {}
+    for index, item in enumerate(entries):
+        if not isinstance(item, dict):
+            raise ValueError(f"ignored_sources item {index} must be an object")
+        source = item.get("source_filename")
+        reason = item.get("reason")
+        item_scene = item.get("scene_id")
+        if not isinstance(source, str) or not source.strip() or not isinstance(reason, str) or not reason.strip():
+            raise ValueError(f"ignored_sources item {index} requires source_filename and reason")
+        if scene_id is not None and item_scene not in (None, scene_id):
+            continue
+        key = _source_key(source)
+        if key in ignored and ignored[key] != reason:
+            raise ValueError(f"Conflicting ignore reasons for {source}")
+        ignored[key] = reason.strip()
+    return ignored
+
 def _scene_scoped_mapping(data: dict[str, Any], scene_id: str | None) -> dict[str, Any]:
     """Return a copy of a mapping document that only keeps one scene's targets.
 
@@ -852,13 +877,28 @@ def sync_transfer(folder_id: str = FOLDER_ID, root: str | Path = "game_assets",
         print(f"Validated {scene_id} inventory: {inventory_count} assets in JSON and Markdown.")
     stamp = timestamp or dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     manifest_map, batch = _manifest(work, root / "transfer_mapping.json", scene_id)
+    try:
+        repository_mapping_data = json.loads((root / "transfer_mapping.json").read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        raise ValueError(f"Cannot read repository transfer mapping: {exc}") from exc
+    ignored_reason_by_name = _ignored_source_reasons(repository_mapping_data, scene_id)
     copied = skipped = unmapped = 0
     changed, errors = False, []
     transfers: list[dict[str, str]] = []
     out_of_scene: list[str] = []
     unmapped_sources: list[str] = []
+    ignored_sources: list[dict[str, str]] = []
     for source in sorted(p for p in work.rglob("*") if p.is_file()):
         try:
+            ignored_reason = ignored_reason_by_name.get(source.name.casefold())
+            if ignored_reason is not None:
+                ignored_sources.append({
+                    "source": source.relative_to(work).as_posix(),
+                    "reason": ignored_reason,
+                })
+                skipped += 1
+                print(f"Explicitly ignored reviewed Drive source: {source.name} ({ignored_reason})")
+                continue
             if source.name.lower() == "transfer_mapping.json":
                 try:
                     if _merge_repository_mapping(root / "transfer_mapping.json", source, work, scene_id):
@@ -957,6 +997,7 @@ def sync_transfer(folder_id: str = FOLDER_ID, root: str | Path = "game_assets",
             "transfers": transfers,
             "out_of_scene_sources": sorted(out_of_scene),
             "unmapped_sources": sorted(unmapped_sources),
+            "ignored_sources": sorted(ignored_sources, key=lambda item: item["source"]),
             "errors": errors,
         }
         report_dir = Path(qa_dir)
