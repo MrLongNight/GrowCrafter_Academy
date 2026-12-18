@@ -180,9 +180,7 @@ void main() {
     },
   );
 
-  test(
-    'unequips installed products and preserves remaining equipment on save/load',
-    () async {
+  test('unequips installed products and preserves remaining equipment on save/load', () async {
       final now = DateTime.utc(2026, 12, 16, 10);
       var state = GameState.initial(nowUtc: now, rng: SeededRng(51));
       state = state.copyWith(
@@ -202,10 +200,7 @@ void main() {
         state = equipped.state;
       }
 
-      final removed = growshop.unequipItem(
-        state: state,
-        productId: 'vent_t1_01',
-      );
+      final removed = growshop.unequipItem(state: state, productId: 'vent_t1_01');
       expect(removed.succeeded, isTrue);
       expect(removed.state.room.equipment.items.containsKey('exhaust'), isFalse);
       expect(
@@ -360,8 +355,7 @@ void main() {
     final rawAssets = manifest['assets'] as List<Object?>;
     final approvedAssetIds = rawAssets
         .where(
-          (asset) =>
-              (asset as Map<String, Object?>)['status'] == 'approved',
+          (asset) => (asset as Map<String, Object?>)['status'] == 'approved',
         )
         .map((asset) => (asset as Map<String, Object?>)['id'] as String)
         .toSet();
@@ -369,9 +363,9 @@ void main() {
     expect(equipMapping.validateRuntimeAssets(approvedAssetIds), isEmpty);
 
     final malformed = jsonDecode(
-      jsonEncode(_readJson(
-        'game_assets/runtime/data/growshop_equipment_mapping.json',
-      )),
+      jsonEncode(
+        _readJson('game_assets/runtime/data/growshop_equipment_mapping.json'),
+      ),
     ) as Map<String, Object?>;
     final entries = malformed['entries'] as List<Object?>;
     final first = Map<String, Object?>.from(entries.first as Map);
@@ -382,9 +376,7 @@ void main() {
 
     expect(
       invalidMapping.validateRuntimeAssets(approvedAssetIds),
-      contains(
-        contains('references unknown runtime asset:'),
-      ),
+      contains(contains('references unknown runtime asset:')),
     );
   });
 
@@ -400,8 +392,10 @@ void main() {
 
     expect(resolved.keys, containsAll(['tent', 'lamp', 'exhaust', 'pot_1']));
     expect(resolved['tent']?.productId, 'tent_t1_01');
-    expect(resolved['lamp']?.visualizationStatus,
-        EquipmentVisualizationStatus.assetPending);
+    expect(
+      resolved['lamp']?.visualizationStatus,
+      EquipmentVisualizationStatus.assetPending,
+    );
     expect(resolved['exhaust']?.productId, 'vent_t1_01');
     expect(resolved['pot_1']?.productId, 'soil_t1_01');
     expect(resolved.containsKey('timer'), isFalse);
