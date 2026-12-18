@@ -60,3 +60,11 @@ Der Katalog priorisiert anhand von Dateinamen und Library-Beschreibungen. Das er
 - Die 2023-Tracklist ließ sich lesen, aber die offiziellen 2023-ZIP-Server ignorierten HTTP Range (HTTP 200); der offizielle Mirror reagierte innerhalb des 45-Sekunden-Timeouts nicht. Der Prozess hat deshalb korrekt abgebrochen, ohne ein Archiv vollständig herunterzuladen.
 - Ältere Jahrgänge werden vorerst nicht in den automatischen Download-/Indexlauf aufgenommen. Der belastbare, wiederholbare Pfad bleibt 2026 mit fünf ZIP-Teilen und nachgewiesenem HTTP-Range-Support.
 - Die 2023-Erweiterung wurde zurückgenommen; es gibt keinen Full-Download-Fallback.
+
+
+## Prüfung Open-Source-Generierung auf GitHub Actions
+
+- MOSS-SoundEffect v2.0 ist ein passender Open-Source-Text-to-SFX-Kandidat unter Apache-2.0; das Modell hat 1,3B Parameter und die offizielle Inferenzanleitung lädt es auf CUDA. Modellkarte: https://huggingface.co/OpenMOSS-Team/MOSS-SoundEffect-v2.0.
+- Standard-GitHub-Runner auf öffentlichen Repositories haben CPU/RAM/SSD, aber keine ausgewiesene GPU. GPU-Larger-Runner sind laut GitHub Team-/Enterprise-Cloud-Angebot, nicht der kostenlose Standard-Runner. Deshalb ist MOSS nicht als kostenloser, verlässlicher Standard-Action-Job einsetzbar.
+- Die offizielle MOSS-Demo läuft auf ZeroGPU, verlangt aber einen Hugging-Face-Token und verbraucht das Kontingent dieses Tokens. Das ist keine unabhängige, unbegrenzt kostenlose Batch-Pipeline.
+- Entscheidung: Keine neue prozedurale Ersatz-Synthese und keine kostenpflichtige Inference. Erst die professionellen Sonniss-Aufnahmen aus dem vorhandenen Bundle gezielt auswählen; nur die dort tatsächlich fehlenden Cue-Familien werden später separat entschieden.
