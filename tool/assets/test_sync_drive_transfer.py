@@ -82,6 +82,61 @@ class ManifestSummaryFallbackTests(unittest.TestCase):
                 2,
             )
 
+    def test_scene_sync_normalizes_native_google_doc_summary_without_extension(self):
+        import sync_drive_transfer
+
+        scene_id = "S05_stadtstrasse_01"
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            root = base / "game_assets"
+            root.mkdir()
+            work = base / "drive-transfer"
+            native_guide = (
+                "# Native S05 Summary\\n\\n"
+                "| Nr. | Asset | Layer | Format |\\n"
+                "|---:|---|---|---|\\n"
+                "| 01 | cleanplate__full__raw_NEW.png | l1_base | full |\\n"
+            )
+            manifest = {
+                "scene_id": scene_id,
+                "assets": [{
+                    "index": 1,
+                    "id": "street_cleanplate",
+                    "repo_target_path": (
+                        f"game_assets/scenes/{scene_id}/l1_base/"
+                        "cleanplate__full__raw_NEW.png"
+                    ),
+                    "layer": "l1_base",
+                    "format": "full",
+                }],
+            }
+
+            def download(folder_id, dest, selected_scene=None):
+                scene_dir = dest / scene_id
+                scene_dir.mkdir(parents=True, exist_ok=True)
+                (scene_dir / f"{scene_id}_manifest.json").write_text(
+                    json.dumps(manifest), encoding="utf-8"
+                )
+                (scene_dir / f"{scene_id} Summary").write_text(native_guide, encoding="utf-8")
+                (scene_dir / "1797218412662.jpg").write_bytes(b"cleanplate")
+                return 3
+
+            with patch("sync_drive_transfer._download", side_effect=download):
+                result = sync_drive_transfer.sync_transfer(
+                    root=root,
+                    workdir=work,
+                    qa_dir=base / "qa",
+                    scene_id=scene_id,
+                    timestamp="20261218T190000Z",
+                )
+
+            normalized = work / scene_id / f"{scene_id}_summary.md"
+            self.assertTrue(normalized.is_file())
+            self.assertEqual(normalized.read_text(encoding="utf-8"), native_guide)
+            self.assertFalse((work / scene_id / f"{scene_id} Summary").exists())
+            self.assertEqual(result["scene_report"]["unmapped_sources"], [])
+            self.assertEqual(len(result["scene_report"]["transfers"]), 1)
+
     def test_scene_sync_generates_missing_guide_and_maps_numeric_drive_files(self):
         import sync_drive_transfer
 
