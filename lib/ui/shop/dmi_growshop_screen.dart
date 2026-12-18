@@ -210,6 +210,55 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
     );
   }
 
+  void _unequip(
+    BuildContext context,
+    GrowshopService service,
+    GameState game,
+    String productId,
+  ) {
+    final result = service.unequipItem(state: game, productId: productId);
+    if (!result.succeeded) {
+      widget.onPlayAudio?.call(AudioCue.uiError);
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+        SnackBar(content: Text(_failureLabel(context, result.failure))),
+      );
+      return;
+    }
+    final accepted = widget.onGameplayInteraction?.call(
+      GameplayInteraction(
+        actionId: 'shop.unequip',
+        targetId: productId,
+        sceneId: 'S01_growshop',
+        resultId: 'equipment.removed',
+        saveMutationId: 'equipment.remove',
+        audioEventId: 'ui.confirm',
+        characterAnimationActionId: 'use_tool',
+      ),
+    );
+    if (accepted == false) {
+      widget.onPlayAudio?.call(AudioCue.uiError);
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+        SnackBar(
+          content: Text(
+            AppLocalizations.of(context)!.dmi_growshop_action_unavailable,
+          ),
+        ),
+      );
+      return;
+    }
+    widget.onPlayAudio?.call(AudioCue.uiConfirm);
+    ref.read(gameSessionProvider.notifier)
+      ..currentState = result.state
+      ..scheduleSave();
+    ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+      SnackBar(
+        content: Text(
+          AppLocalizations.of(context)!.dmi_growshop_equipment_removed,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -575,8 +624,15 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
         final mapping = service.mapping.entryFor(entry.itemId);
         final equipable = mapping?.isEquipable ?? false;
         final isPot = mapping?.equipmentSlots.contains('pot') ?? false;
+        final isInstalled =
+            game.room.equipment.items.values.any(
+              (item) => item.attributes['sourceProductId'] == entry.itemId,
+            ) ||
+            ((mapping?.equipmentSlots.contains('tent') ?? false) &&
+                game.room.tent == entry.itemId);
         final canEquipMore =
             equipable &&
+            !isInstalled &&
             (!isPot || installedPots < (mapping?.maxInstalled ?? 3));
         final subtitle = entry.remainingUnits != null
             ? AppLocalizations.of(context)!.dmi_growshop_qty_remaining(
@@ -596,12 +652,20 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
             ),
             trailing: equipable
                 ? FilledButton.tonal(
-                    key: Key('dmi-equip-${entry.itemId}'),
-                    onPressed: canEquipMore
+                    key: Key(
+                      (isInstalled ? 'dmi-unequip-' : 'dmi-equip-') +
+                          entry.itemId,
+                    ),
+                    onPressed: isInstalled
+                        ? () => _unequip(context, service, game, entry.itemId)
+                        : canEquipMore
                         ? () => _equip(context, service, game, entry.itemId)
                         : null,
                     child: Text(
-                      AppLocalizations.of(context)!.dmi_growshop_install,
+                      isInstalled
+                          ? AppLocalizations.of(context)!
+                              .dmi_growshop_remove_equipment
+                          : AppLocalizations.of(context)!.dmi_growshop_install,
                     ),
                   )
                 : null,
