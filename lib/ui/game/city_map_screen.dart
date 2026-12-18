@@ -102,7 +102,7 @@ final class CityMapScreen extends StatelessWidget {
                           SceneId.s07Balkon,
                           left: mapConstraints.maxWidth * .16,
                           top: mapConstraints.maxHeight * .13,
-                          icon: Icons.balcony_outlined,
+                          icon: Icons.deck_outlined,
                           disabledReason:
                               disabledReasons[SceneId.s07Balkon],
                         ),
@@ -111,7 +111,7 @@ final class CityMapScreen extends StatelessWidget {
                           SceneId.s08Stadtpark,
                           left: mapConstraints.maxWidth * .51,
                           top: mapConstraints.maxHeight * .62,
-                          icon: Icons.park_outlined,
+                          icon: Icons.nature_people_outlined,
                           disabledReason:
                               disabledReasons[SceneId.s08Stadtpark],
                         ),
