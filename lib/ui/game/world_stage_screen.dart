@@ -32,6 +32,7 @@ final class WorldStageLabels {
     required this.jobWarehouse,
     required this.disposalStation,
     required this.assetFallback,
+    this.weather = 'Weather',
   });
 
   /// Localized title by scene identifier.
@@ -93,6 +94,9 @@ final class WorldStageLabels {
 
   /// Fallback-art notice.
   final String assetFallback;
+
+  /// Weather control label.
+  final String weather;
 }
 
 /// Full-screen 16:9 home world with tap-to-walk and a compact diegetic HUD.
@@ -118,6 +122,8 @@ class WorldStageScreen extends StatefulWidget {
     this.onPlayAudio,
     this.canDisposeSurplus = false,
     this.shiftStatusLabel,
+    this.isRaining = false,
+    this.onToggleRain,
     super.key,
   });
 
@@ -177,6 +183,12 @@ class WorldStageScreen extends StatefulWidget {
 
   /// Localized warehouse shift status, when applicable.
   final String? shiftStatusLabel;
+
+  /// Whether supported city scenes currently use the rain state.
+  final bool isRaining;
+
+  /// Toggles the shared world weather state.
+  final VoidCallback? onToggleRain;
 
   @override
   State<WorldStageScreen> createState() => _WorldStageScreenState();
@@ -307,6 +319,7 @@ class _WorldStageScreenState extends State<WorldStageScreen> {
       registry: widget.registry,
       scene: widget.scene,
       hourOfDay: widget.nowUtc.toLocal().hour,
+      isRaining: widget.isRaining,
       labels: sceneLabels,
     );
     return Scaffold(
@@ -379,6 +392,19 @@ class _WorldStageScreenState extends State<WorldStageScreen> {
                       ),
                     ),
                     const SizedBox(width: 8),
+                    if ((widget.scene == SceneId.s05Stadtstrasse01 ||
+                            widget.scene == SceneId.s06Stadtstrasse02) &&
+                        widget.onToggleRain != null) ...[
+                      _hudButton(
+                        'world-hud-weather',
+                        widget.isRaining
+                            ? Icons.water_drop_outlined
+                            : Icons.cloud_outlined,
+                        widget.labels.weather,
+                        widget.onToggleRain!,
+                      ),
+                      const SizedBox(width: 8),
+                    ],
                     _hudButton(
                       'world-hud-map',
                       Icons.map_outlined,

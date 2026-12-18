@@ -148,6 +148,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
   bool _presentingUiEvents = false;
   AssetRegistry _assetRegistry = AssetRegistry.empty;
   SceneId _activeWorldScene = SceneId.s03Wohnzimmer;
+  bool _isWorldRaining = false;
 
   late final JobDef _effectiveJob =
       widget.currentJob ??
@@ -633,7 +634,10 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
             jobWarehouse: l10n.world_scene_job_warehouse,
             disposalStation: l10n.world_scene_disposal_station,
             assetFallback: l10n.world_hud_asset_fallback,
+            weather: l10n.world_hud_weather,
           ),
+          isRaining: _isWorldRaining,
+          onToggleRain: () => setState(() => _isWorldRaining = !_isWorldRaining),
           onOpenMap: () => _pushRoute(_AppRoute.cityMap),
           onNavigate: (scene) {
             switch (scene) {

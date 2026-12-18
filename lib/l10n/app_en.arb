@@ -1094,6 +1094,7 @@
     "description": "Localized label or message used by the Game-First comic interface."
   },
   "world_hud_map": "Map",
+  "world_hud_weather": "Weather",
   "@world_hud_map": {
     "description": "Localized label or message used by the Game-First comic interface."
   },
