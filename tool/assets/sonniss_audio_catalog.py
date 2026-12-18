@@ -16,10 +16,9 @@ CATEGORIES = {
     "fabric_velcro": (r"fabric|cloth|velcro|hook.?and.?loop|canvas",),
     "fans_ventilation": (r"\b(?:fan|ventilat\w*)\s+(?:motor|start|stop|running|idle|spinning|whirr|hum|noise|loop|low|medium|high)\b|\b(?:motor|rotor)\s+(?:start|stop|running|idle|spinning|whirr|hum|noise)\b",),
     "controller_switch_relay": (r"\brelay\b|\bswitch\b|\bbutton\b|\bdial\b|\bknob\b|control panel|electronic beep|electronic click",),
-    "water": (r"\bwater\b|\bliquid\b|\bpour\b|\bspray\b|\bdrip\b|droplet|faucet",),
+    "water": (r"\bwater\b.*\b(?:pour|from bottle|splash|drip|flow|spray|running|faucet|tap|watering|hose)\b|\b(?:pour|spray|drip|faucet|tap)\b.*\bwater\b|spray bottle|liquid pour|liquid dispense|liquid spray",),
     "scissors_harvest": (r"scissor|shear|snip|prun|garden tool|harvest cut",),
     "fertilizer_dosing": (r"fertili[sz]er|dosing|measure liquid|liquid dispense|dropper|nutrient solution",),
-    "footsteps": (r"footstep|footsteps|walking on",),
 }
 MAX_PER_CATEGORY = 4
 USER_AGENT = "GrowCrafter-Academy-AudioCatalog/1.2 (metadata-only; range requests)"
@@ -89,7 +88,6 @@ def select_candidates(found: list[dict]) -> list[dict]:
         "water": ("water", "liquid", "pour", "spray", "drip", "faucet"),
         "scissors_harvest": ("scissor", "shear", "snip", "prun", "harvest"),
         "fertilizer_dosing": ("fertilizer", "fertiliser", "dosing", "dropper", "nutrient solution"),
-        "footsteps": ("footstep", "walking on"),
     }
     for item in found:
         for category in item["categories"]:
@@ -125,6 +123,8 @@ def main() -> None:
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "selection_policy": "Filename/library semantic matching against GrowCrafter P0 cues; max four candidates per category; metadata only.",
         "tracklist_entries": len(tracklist), "matched_audio_entries": len(matched), "selected_candidates": len(selected),
+        "coverage_by_category": {category: sum(category in item["categories"] for item in selected) for category in CATEGORIES},
+        "uncovered_categories": [category for category in CATEGORIES if not any(category in item["categories"] for item in selected)],
         "downloaded_audio_bytes": 0, "archives_downloaded": 0, "range_indexed_archives": len(BUNDLE_URLS),
         "candidates": selected,
     }
