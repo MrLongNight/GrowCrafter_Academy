@@ -34,7 +34,12 @@ class C01CharacterSprite extends StatefulWidget {
 
   /// Stable order required by the A0 walk-cycle specification.
   static const List<String> walkFrameIds = [
-    'F01', 'F02', 'F03', 'F04', 'F05', 'F06',
+    'F01',
+    'F02',
+    'F03',
+    'F04',
+    'F05',
+    'F06',
   ];
 
   /// Save-game identity used by the one-character MVP.
