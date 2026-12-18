@@ -120,6 +120,53 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('city map stays within phone and tablet landscape layouts', (
+    tester,
+  ) async {
+    for (final size in [
+      const Size(640, 360),
+      const Size(1280, 720),
+    ]) {
+      await tester.binding.setSurfaceSize(size);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: MediaQuery(
+            data: const MediaQueryData(textScaler: TextScaler.linear(1.3)),
+            child: CityMapScreen(
+              sceneLabels: const {
+                SceneId.s01Growshop: 'Growshop',
+                SceneId.s02Seedshop: 'Seedshop',
+                SceneId.s03Wohnzimmer: 'Home',
+                SceneId.s05Stadtstrasse01: 'Residential street',
+                SceneId.s06Stadtstrasse02: 'Shopping street',
+                SceneId.s07Balkon: 'Balcony',
+                SceneId.s08Stadtpark: 'City park',
+                SceneId.s09JobLager: 'Warehouse',
+                SceneId.s10Entsorgung: 'Disposal',
+              },
+              disabledReasons: const {
+                SceneId.s05Stadtstrasse01: 'Artwork pending',
+                SceneId.s06Stadtstrasse02: 'Artwork pending',
+                SceneId.s07Balkon: 'Artwork pending',
+                SceneId.s08Stadtpark: 'Artwork pending',
+                SceneId.s09JobLager: 'Artwork pending',
+                SceneId.s10Entsorgung: 'Artwork pending',
+              },
+              currentScene: SceneId.s03Wohnzimmer,
+              title: 'City map',
+              backLabel: 'Back',
+              onBack: () {},
+              onSelect: (_) {},
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    }
+    await tester.binding.setSurfaceSize(null);
+  });
+
   testWidgets('locked disposal destination cannot be selected', (tester) async {
     SceneId? selected;
     await tester.pumpWidget(
