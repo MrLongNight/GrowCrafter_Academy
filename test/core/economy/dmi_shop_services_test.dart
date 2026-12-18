@@ -18,6 +18,7 @@ import 'package:growcrafter_academy/core/sim/actions/action_result.dart';
 import 'package:growcrafter_academy/core/sim/actions/player_actions.dart';
 import 'package:growcrafter_academy/core/sim/plant_state.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
+import 'package:growcrafter_academy/data/save/save_repository.dart';
 
 Map<String, Object?> _readJson(String path) =>
     jsonDecode(File(path).readAsStringSync()) as Map<String, Object?>;
@@ -181,7 +182,7 @@ void main() {
 
   test(
     'unequips installed products and preserves remaining equipment on save/load',
-    () {
+    () async {
       final now = DateTime.utc(2026, 12, 16, 10);
       var state = GameState.initial(nowUtc: now, rng: SeededRng(51));
       state = state.copyWith(
@@ -218,8 +219,16 @@ void main() {
       expect(removed.state.room.equipment.items.containsKey('lamp'), isTrue);
       expect(removed.state.room.tent, 'tent_t1_01');
 
-      final restored = GameState.fromJson(removed.state.toJson());
-      expect(restored.room.equipment.items.containsKey('exhaust'), isFalse);
+      final directory = await Directory.systemTemp.createTemp(
+        'growcrafter-equipment-save-',
+      );
+      addTearDown(() => directory.delete(recursive: true));
+      final repository = SaveRepository(directory: directory);
+      await repository.save(removed.state);
+      final restored = await repository.load();
+
+      expect(restored, isNotNull);
+      expect(restored!.room.equipment.items.containsKey('exhaust'), isFalse);
       expect(restored.room.equipment.items.containsKey('lamp'), isTrue);
       expect(restored.room.tent, 'tent_t1_01');
       expect(
