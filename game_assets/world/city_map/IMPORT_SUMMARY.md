@@ -1,47 +1,80 @@
 # GrowCrafter City Map – Import Summary
 
-**Status:** `importer_implemented_pending_drive_run`  
-**Drive-Ordner:** `1I9XhoTxVGTqNCPG_-XgGsBpBolG0VXOH`  
-**Manifest:** `game_assets/world/city_map/city_map_manifest.json`  
-**Stand:** 2026-12-18
+**Paketstatus:** importer_implemented_pending_drive_run  
+**Letzte Aktualisierung:** 2026-12-18  
+**Drive-Ordner:** 1I9XhoTxVGTqNCPG_-XgGsBpBolG0VXOH  
+**Manifest:** game_assets/world/city_map/city_map_manifest.json  
+**Import-Action:** ASSETS · Process One Scene → asset_source=city_map
 
-## Paketumfang
+## Zweck und Geltungsbereich
 
-### Grundkarte / LOD
-- Master Clean Plate (16:9, erwartete Referenz 2560×1440; tatsächliche Maße noch zu verifizieren)
-- Vier Detail-Quadranten: NW, NE, SW, SE
+Diese Datei ist der lesbare Projektstatus. Sie ersetzt nicht das technische city_map_manifest.json. Das Manifest ist die maschinenlesbare Quelle für IDs, Dateipfade, Maße, Hashes, Layer, Animationen und Freigaben.
 
-### Sechs Overlay-Bilder
-1. `l2_traffic`: 4×2 Sprite-Grid, Magenta-Key, Fahrtrichtungen SE/NE plus FlipX
-2. `l2_special_vehicles`: 3×2 Sprite-Grid, Magenta-Key, Straßenbahn/Polizei/Lieferwagen
-3. `l2_event_props`: 4×2 Sprite-Grid, Magenta-Key, Vogelschwarm und vier Event-Props
-4. `l3_occlusion`: Vollbild-Tiefenmaske, pixelgenau zur Master-Clean-Plate
-5. `l4_fx_night`: Vollbild-FX, schwarzer Hintergrund, BlendMode.screen
-6. `l4_fx_rain`: Vollbild-FX, schwarzer Hintergrund, BlendMode.screen
+## Paketbestand
 
-## Render-Reihenfolge
+### Basis und LOD
+- city_master: zusammenhängende 16:9-Masterkarte.
+- city_nw, city_ne, city_sw, city_se: vier Detail-Quadranten. Bounds und Pixelalignment werden aus den echten Quelldateien gemessen, nicht aus einer angenommenen 2×2-Aufteilung abgeleitet.
+
+### Vorhandene sechs Overlay-/FX-Assets
+- l2_traffic: 4×2 Verkehrsspritesheet, SE/NE plus FlipX.
+- l2_special_vehicles: 3×2 Spezialfahrzeuge, SE/NE plus FlipX.
+- l2_event_props: 4×2 Vogelschwarm und vier World-Props.
+- l3_occlusion: pixelgenaue Vollbild-Verdeckungsmaske.
+- l4_fx_night: Nachtlicht, schwarzer Hintergrund, BlendMode.screen.
+- l4_fx_rain: Regen-/Licht-FX, schwarzer Hintergrund, BlendMode.screen.
+
+### Zusätzliche Animationen
+Neue Animationen werden ausschließlich unter animation_overlays.assets[] im Manifest registriert. Jede Animation erhält eine eigene stabile asset_id, Quelldatei, Hashes, Grid-/Frame-Daten, FPS, Loop-Verhalten, Pivot/Anchor, normalisierte Welt-Bounds, Render-Layer und QA-Status. Vorschläge und Produktionsprompt stehen in CITY_MAP_ANIMATION_OVERLAYS_PROMPT.md.
+
+**Wichtig:** Der aktuelle Importer nimmt exakt die elf definierten Basisdateien an und bricht bei unbekannten Bildern absichtlich ab. Neue Animationen daher noch nicht in den bestehenden Drive-Importordner legen. Erst den Importer um einen dynamischen animation_overlays-Zweig erweitern.
+
+## Verbindliche Render-Reihenfolge
 
 | Priorität | Inhalt |
 |---:|---|
 | 0 | Master Clean Plate |
-| 10 + Y | Dynamische Fahrzeuge, Straßenbahn und Y-sortierte Props |
+| 10 + Welt-Y | Fahrzeuge und normale World-Props, Y-sortiert |
 | 5000 | Occlusion-Maske |
-| 6000 | Vögel und Wolkenschatten |
+| 6000 | Vögel und explizite Himmels-/Foreground-Loops |
 | 7000 | Nacht-/Regen-Licht-FX |
 
-## Import- und QA-Regeln
+Animationen dürfen nur dann feste Prioritäten verwenden, wenn sie explizit als Foreground/Himmel/FX klassifiziert sind. Figuren und Props auf Gehwegen/Straßen müssen mit Welt-Y sortiert werden.
 
-- Magenta `#FF00FF` wird nur bei den drei Sprite-Sheets und der Occlusion-Maske ausgestanzt.
-- Schwarze Hintergründe der Nacht-/Regen-FX bleiben erhalten; kein Chroma-Keying.
-- Die Occlusion-Maske wird verlustfrei als PNG verarbeitet, nicht skaliert und nicht resampelt.
-- Die Schienenlinien im Magenta-Bereich der Occlusion-Quelle müssen gezielt auf Magenta bereinigt werden, damit die Tram nicht unter den Schienenlinien verschwindet.
-- Sprite-Grid-Zellmaße, Padding, Pivots, Master-/Quadranten-Bounds und tatsächliche Abmessungen werden erst anhand der Quelldateien festgelegt.
-- Import, technische Validierung, visuelle Freigabe und Runtime-Freigabe bleiben getrennte Status.
+## Manifest-Vorgaben
 
-## Aktueller Blocker
+- Stabile Asset-IDs in snake_case; IDs nie aus Dateinamen oder Reihenfolge zur Laufzeit ableiten.
+- Für jede Datei Quelle und Runtime getrennt dokumentieren: Dateiname, Format, Byte-Größe, Pixelmaße, SHA-256, Runtime-Pfad und Runtime-Hash.
+- Bei Spritesheets: columns, rows, frame_count, frame_width, frame_height, fps, loop, Padding und konsistenter Pivot.
+- Für platzierte Animationen: anchor_type, pivot_normalized, world_bounds_normalized, Render-Layer und Sortierregel.
+- Für Vollbild-Layer: Master-Abmessungen und Alignment-Referenz.
+- Für Chroma-Key/Alpha: Key-Farbe und Toleranz explizit; Alpha-Kanal bevorzugen. Kein Keying auf schwarzen Screen-FX-Layern.
+- Status getrennt führen: source_received, imported, technically_validated, visual_review, runtime_approved.
+- Nicht gemessene Werte bleiben null/pending. Keine Maße, Bounds, Hashes oder Freigaben schätzen.
 
-Die Drive-Ordner-ID ist bekannt, aber in der aktuellen Arbeitsumgebung ist kein Live-Google-Drive-Download verfügbar. Daher sind die Originaldateien noch nicht importiert; Hashes, Abmessungen, Alpha-Kanäle, Zellgrößen und Pixelalignment sind unbestätigt.
+## Summary-Vorgaben
 
-## Nächster Schritt
+Diese Summary muss bei jedem Importlauf mindestens aktualisieren:
+1. Paketstatus, Zeitpunkt, Action-Run/Commit und Quelle.
+2. Anzahl erwartet / gefunden / erfolgreich validiert / importiert / fehlgeschlagen.
+3. Liste je Asset: ID, Quelle, Maße, Hash-Kurzform, Runtime-Pfad und QA-Status.
+4. LOD-/Occlusion-/Overlay-Alignment und bekannte Abweichungen.
+5. Animationen: Frame-Anzahl, FPS, Loop, Pivot, Layer/Sortierung.
+6. Freigabestatus getrennt nach technischer Validierung, visueller Prüfung und Runtime-Freigabe.
+7. Konkrete Blocker und nächster Schritt.
 
-Drive-Transfer für den Ordner aktivieren bzw. die Quelldateien als Upload bereitstellen. Danach die dedizierte GitHub Action `ASSETS · Import City Map` implementieren und einen Dry-Run mit vollständigem Importbericht ausführen.
+## Aktueller Stand
+
+- Importer und Action-Zweig city_map implementiert.
+- Technische Unit-Tests für den Importer ergänzt.
+- Echte Drive-Quelldateien wurden mit diesem Update noch nicht abgerufen oder vermessen.
+- Reale SHA-256-Werte, Abmessungen, LOD-Bounds und Pixelalignment sind daher noch nicht bestätigt.
+- Visuelle Prüfung und Runtime-Freigabe sind nicht erteilt.
+
+## Nächste Schritte
+
+1. Bestehende elf Assets über asset_source=city_map zunächst als Dry-Run prüfen.
+2. Nach erfolgreicher Prüfung regulär importieren und den Bericht sichern.
+3. Master/Quadranten/Masken visuell pixelgenau prüfen.
+4. Zusätzliche Animationen erzeugen, registrieren und erst nach Erweiterung des Importers importieren.
+5. Runtime-Integration und Performance-/Reduced-Motion-QA durchführen.
