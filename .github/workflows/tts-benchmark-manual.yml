@@ -1,0 +1,100 @@
+name: Chatterbox Kartoffelbox voice auditions
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_generation:
+        description: "Authorize gated model download and TTS generation (creates audio artifacts)"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  safe-noop:
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.confirm_generation != true }}
+    name: No generation without explicit manual confirmation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confirm no-op
+        run: echo "No TTS generation requested; gated model and paid services remain untouched."
+
+  generate:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.confirm_generation == true }}
+    name: Generate German speech benchmark
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      PYTHONUNBUFFERED: "1"
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      HF_HOME: ${{ runner.temp }}/huggingface
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate explicit prerequisites
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "${HF_TOKEN}" ]]; then
+            echo "::error::GitHub Secret HF_TOKEN is missing."
+            exit 1
+          fi
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          manifest = json.loads(Path("audio/voice_samples/tts_benchmark_jobs.json").read_text(encoding="utf-8"))
+          missing = sorted({job.get("voiceReference", "") for job in manifest["jobs"]
+                            if not job.get("voiceReference") or not Path(job["voiceReference"]).is_file()})
+          if missing:
+              print("::error::Missing legally cleared voice reference files:")
+              print("\n".join(missing))
+              raise SystemExit(1)
+          print(f"Preflight passed: {len(manifest['jobs'])} benchmark jobs.")
+          PY
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install audio tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes ffmpeg
+
+      - name: Install Chatterbox TTS
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install chatterbox-tts==0.1.7 soundfile safetensors huggingface_hub
+
+      - name: Restore successful per-job audio cache
+        uses: actions/cache@v4
+        with:
+          path: .tts-cache
+          key: chatterbox-v1-${{ hashFiles('audio/voice_samples/tts_benchmark_jobs.json') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            chatterbox-v1-${{ hashFiles('audio/voice_samples/tts_benchmark_jobs.json') }}-
+
+      - name: Generate benchmark through resumable runner
+        run: |
+          python audio/voice_samples/tts_action_runner.py \
+            --manifest audio/voice_samples/tts_benchmark_jobs.json \
+            --backend python audio/voice_samples/kartoffelbox_backend.py \
+            --backend-persistent \
+            --output-dir tts-output \
+            --cache-dir .tts-cache \
+            --logs-dir tts-logs
+
+      - name: Upload benchmark audio and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chatterbox-kartoffelbox-benchmark
+          path: |
+            tts-output/
+            tts-logs/
+          if-no-files-found: warn
+          retention-days: 14
