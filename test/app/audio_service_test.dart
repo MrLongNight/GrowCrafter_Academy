@@ -37,7 +37,7 @@ void main() {
     for (final cue in AudioCue.values) {
       expect(service.resolveCuePath(cue), isNotNull, reason: cue.name);
     }
-    expect(AudioCue.values, hasLength(7));
+    expect(AudioCue.values, hasLength(10));
     service.dispose();
   });
 
