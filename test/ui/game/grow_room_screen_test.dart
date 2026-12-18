@@ -498,7 +498,8 @@ impo  rt 'package:flutter_riverpod/flutter_riverpod.dart';
 
       expect(find.byKey(const Key('tent-asset-slot-led_t1_01')), findsOneWidget);
       expect(tester.takeException(), isNull);
-  });
+    },
+  );
 
   testWidgets('emits tentZip, waterSplash and fanSwitch audio cues', (
     tester,
