@@ -902,11 +902,21 @@ def sync_transfer(folder_id: str = FOLDER_ID, root: str | Path = "game_assets",
                     continue
             else:
                 if scene_id is not None:
-                    unmapped_sources.append(source.relative_to(work).as_posix())
-                    skipped += 1
-                    continue
-                source_name = source.name if "--" in source.name else source.relative_to(work).as_posix()
-                target = transfer_target_path(source_name, root, batch_name=batch, timestamp=stamp)
+                    source_name = source.name
+                    scene_prefix = f"scenes--{scene_id}--".casefold()
+                    if source_name.casefold().startswith(scene_prefix):
+                        target = transfer_target_path(source_name, root, batch_name=batch, timestamp=stamp)
+                        if not target.resolve().is_relative_to((root / "scenes" / scene_id).resolve()):
+                            out_of_scene.append(source.relative_to(work).as_posix())
+                            skipped += 1
+                            continue
+                    else:
+                        unmapped_sources.append(source.relative_to(work).as_posix())
+                        skipped += 1
+                        continue
+                else:
+                    source_name = source.name if "--" in source.name else source.relative_to(work).as_posix()
+                    target = transfer_target_path(source_name, root, batch_name=batch, timestamp=stamp)
             target.parent.mkdir(parents=True, exist_ok=True)
             if target.exists() and _sha(target) == _sha(source):
                 skipped += 1
