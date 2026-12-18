@@ -14,12 +14,11 @@ permissions:
 
 jobs:
   safe-noop:
-    if: ${{ github.event_name != 'workflow_dispatch' || inputs.confirm_generation != true }}
-    name: No generation without explicit manual confirmation
+    name: Safety gate status (never generates audio)
     runs-on: ubuntu-latest
     steps:
-      - name: Confirm no-op
-        run: echo "No TTS generation requested; gated model and paid services remain untouched."
+      - name: Confirm generation guard
+        run: echo "Guardrail job only. Model access and TTS generation are restricted to the explicitly confirmed manual job."
 
   generate:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.confirm_generation == true }}
