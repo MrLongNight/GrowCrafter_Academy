@@ -11,9 +11,21 @@ final class CityMapScreen extends StatelessWidget {
     this.disabledReasons = const {},
     required this.currentScene,
     required this.title,
-    required this.backLabel,
-    required this.onBack,
+    this.backLabel = '',
+    this.onBack,
     required this.onSelect,
+    this.academyLabel,
+    this.onOpenAcademy,
+    this.journalLabel,
+    this.onOpenJournal,
+    this.inventoryLabel,
+    this.onOpenInventory,
+    this.growLinkLabel,
+    this.onOpenGrowLink,
+    this.workLabel,
+    this.onOpenWork,
+    this.settingsLabel,
+    this.onOpenSettings,
     super.key,
   });
 
@@ -22,8 +34,20 @@ final class CityMapScreen extends StatelessWidget {
   final SceneId currentScene;
   final String title;
   final String backLabel;
-  final VoidCallback onBack;
+  final VoidCallback? onBack;
   final ValueChanged<SceneId> onSelect;
+  final String? academyLabel;
+  final VoidCallback? onOpenAcademy;
+  final String? journalLabel;
+  final VoidCallback? onOpenJournal;
+  final String? inventoryLabel;
+  final VoidCallback? onOpenInventory;
+  final String? growLinkLabel;
+  final VoidCallback? onOpenGrowLink;
+  final String? workLabel;
+  final VoidCallback? onOpenWork;
+  final String? settingsLabel;
+  final VoidCallback? onOpenSettings;
 
   static const _mapAsset =
       'game_assets/scenes/city_map/l1_base/city_master.webp';
@@ -140,28 +164,56 @@ final class CityMapScreen extends StatelessWidget {
               ),
               Positioned(
                 left: 12,
+                right: 12,
                 top: 8,
-                child: Material(
-                  color: const Color(0xFFF2D9B3).withValues(alpha: .94),
-                  borderRadius: BorderRadius.circular(14),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      IconButton(
-                        key: const Key('city-map-back'),
-                        tooltip: backLabel,
-                        onPressed: onBack,
-                        icon: const Icon(Icons.arrow_back),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Material(
+                      color: const Color(0xFFF2D9B3).withValues(alpha: .94),
+                      borderRadius: BorderRadius.circular(14),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (onBack != null)
+                            IconButton(
+                              key: const Key('city-map-back'),
+                              tooltip: backLabel,
+                              onPressed: onBack,
+                              icon: const Icon(Icons.arrow_back),
+                            ),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 16,
+                              vertical: 12,
+                            ),
+                            child: Text(
+                              title,
+                              style: Theme.of(context).textTheme.titleLarge,
+                            ),
+                          ),
+                        ],
                       ),
-                      Padding(
-                        padding: const EdgeInsets.only(right: 16),
-                        child: Text(
-                          title,
-                          style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                    Material(
+                      color: const Color(0xFFF2D9B3).withValues(alpha: .94),
+                      borderRadius: BorderRadius.circular(14),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 6),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            _actionButton('academy', Icons.school_outlined, academyLabel, onOpenAcademy),
+                            _actionButton('journal', Icons.menu_book_outlined, journalLabel, onOpenJournal),
+                            _actionButton('inventory', Icons.backpack_outlined, inventoryLabel, onOpenInventory),
+                            _actionButton('growlink', Icons.phone_iphone_outlined, growLinkLabel, onOpenGrowLink),
+                            _actionButton('work', Icons.work_outline, workLabel, onOpenWork),
+                            _actionButton('settings', Icons.settings_outlined, settingsLabel, onOpenSettings),
+                          ],
                         ),
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
             ],
@@ -170,6 +222,21 @@ final class CityMapScreen extends StatelessWidget {
       ),
     ),
   );
+
+  Widget _actionButton(
+    String name,
+    IconData icon,
+    String? label,
+    VoidCallback? onPressed,
+  ) {
+    if (label == null || onPressed == null) return const SizedBox.shrink();
+    return IconButton(
+      key: Key('city-map-$name'),
+      tooltip: label,
+      onPressed: onPressed,
+      icon: Icon(icon),
+    );
+  }
 
   Widget _point(
     BuildContext context,

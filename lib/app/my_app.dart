@@ -48,7 +48,6 @@ import 'package:growcrafter_academy/ui/game/world_stage_screen.dart';
 import 'package:growcrafter_academy/ui/harvest/harvest_screen.dart';
 import 'package:growcrafter_academy/ui/journal/journal_screen.dart';
 import 'package:growcrafter_academy/ui/menu/intro_screen.dart';
-import 'package:growcrafter_academy/ui/menu/main_menu_screen.dart';
 import 'package:growcrafter_academy/ui/onboarding/age_gate_screen.dart';
 import 'package:growcrafter_academy/ui/onboarding/character_selection_screen.dart';
 import 'package:growcrafter_academy/ui/onboarding/legal_notice_screen.dart';
@@ -83,7 +82,8 @@ class MyApp extends ConsumerStatefulWidget {
   /// Whether this app instance should attach its runtime lifecycle services.
   final bool enableLifecycle;
 
-  /// Whether the app starts on the main menu instead of the dashboard.
+  /// Legacy startup option retained for compatibility; the city map is always the hub.
+  @Deprecated('The city map is the application start page.')
   final bool showMainMenu;
 
   /// Whether the intro sequence is shown before the main menu.
@@ -184,8 +184,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
         widget.reminderScheduler ??
         (widget.enableLifecycle ? LocalNotificationsScheduler() : null);
     if (scheduler != null) _reminders = ReminderController(scheduler);
-    _showIntro =
-        widget.showMainMenu && widget.enableIntro && !widget.enableLifecycle;
+    _showIntro = widget.enableIntro && !widget.enableLifecycle;
     if (widget.enableLifecycle) unawaited(_initializeLifecycle());
   }
 
@@ -332,7 +331,6 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
           ageConfirmed &&
           legalNoticeAccepted &&
           characterSelected &&
-          widget.showMainMenu &&
           widget.enableIntro;
     });
     _scheduleUiEventPresentation();
@@ -481,31 +479,11 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
     _pushRoute(_AppRoute.growRoom);
   }
 
-  Widget _mainMenu() => MainMenuScreen(
-    sessionReady: _sessionReady,
-    canExit:
-        !kIsWeb &&
-        (defaultTargetPlatform == TargetPlatform.android ||
-            defaultTargetPlatform == TargetPlatform.iOS),
-    onContinue: (_) => _openDashboard(),
-    onNewGame: _startNewGame,
-    onOpenGrowRoom: (_) => unawaited(_openGrowRoom()),
-    onOpenSettings: (_) => _openSettings(),
-    onExit: () {
-      if (!kIsWeb &&
-          (defaultTargetPlatform == TargetPlatform.android ||
-              defaultTargetPlatform == TargetPlatform.iOS)) {
-        unawaited(SystemNavigator.pop());
-      }
-    },
-  );
-
   void _pushRoute(_AppRoute route) {
     if (!mounted) return;
     setState(() => _routes.add(route));
   }
 
-  void _openDashboard() => _pushRoute(_AppRoute.dashboard);
 
   Future<String> _exportSaveJson() async {
     final current = ref.read(gameSessionProvider);
@@ -641,7 +619,11 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
           ),
           isRaining: _isWorldRaining,
           onToggleRain: () => setState(() => _isWorldRaining = !_isWorldRaining),
-          onOpenMap: () => _pushRoute(_AppRoute.cityMap),
+          onOpenMap: () {
+            if (_routes.isEmpty || _routes.last != _AppRoute.cityMap) {
+              _pushRoute(_AppRoute.cityMap);
+            }
+          },
           onNavigate: (scene) {
             switch (scene) {
               case SceneId.s01Growshop:
@@ -702,7 +684,21 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
           currentScene: _activeWorldScene,
           title: l10n.world_hud_navigation_title,
           backLabel: l10n.age_gate_back,
-          onBack: () => _navigatorKey.currentState?.pop(),
+          onBack: _routes.isNotEmpty && _routes.last == _AppRoute.cityMap
+              ? () => _navigatorKey.currentState?.pop()
+              : null,
+          academyLabel: l10n.academy_title,
+          onOpenAcademy: () => _pushRoute(_AppRoute.academy),
+          journalLabel: l10n.world_hud_notebook,
+          onOpenJournal: () => _pushRoute(_AppRoute.journal),
+          inventoryLabel: l10n.world_hud_backpack,
+          onOpenInventory: () => _pushRoute(_AppRoute.backpack),
+          growLinkLabel: l10n.world_hud_phone,
+          onOpenGrowLink: () => _pushRoute(_AppRoute.growLink),
+          workLabel: l10n.world_hud_start_shift,
+          onOpenWork: () => unawaited(_openGrowRoom()),
+          settingsLabel: l10n.world_hud_settings,
+          onOpenSettings: _openSettings,
           onSelect: (scene) {
             switch (scene) {
               case SceneId.s01Growshop:
@@ -712,11 +708,15 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
                 _pushRoute(_AppRoute.seedshop);
                 break;
               default:
-                if (_routes.isNotEmpty &&
-                    _routes.last == _AppRoute.cityMap) {
-                  _routes.removeLast();
-                }
-                setState(() => _activeWorldScene = scene);
+                setState(() {
+                  _activeWorldScene = scene;
+                  if (_routes.isNotEmpty &&
+                      _routes.last == _AppRoute.cityMap) {
+                    _routes.removeLast();
+                  } else {
+                    _routes.add(_AppRoute.dashboard);
+                  }
+                });
             }
           },
         );
@@ -836,7 +836,9 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
     session
       ..currentState = next
       ..scheduleSave();
-    _openDashboard();
+    _routes.clear();
+    _activeWorldScene = SceneId.s03Wohnzimmer;
+    setState(() {});
   }
 
   void _confirmAge() {
@@ -859,7 +861,6 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
       _showIntro =
           !_showLegalNotice &&
           !_showCharacterSelection &&
-          widget.showMainMenu &&
           widget.enableIntro;
     });
     if (!_showLegalNotice) _scheduleUiEventPresentation();
@@ -899,7 +900,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
     session.scheduleSave();
     setState(() {
       _showCharacterSelection = false;
-      _showIntro = widget.showMainMenu && widget.enableIntro;
+      _showIntro = widget.enableIntro;
     });
     _scheduleUiEventPresentation();
   }
@@ -1180,8 +1181,8 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
                       : _showIntro
                       ? '/intro'
                       : widget.showMainMenu
-                      ? '/menu'
-                      : '/home',
+                      ? '/city-map'
+                      : '/city-map',
                   key: ValueKey<String>(
                     _showAgeGate
                         ? 'age-gate'
@@ -1191,9 +1192,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
                         ? 'character-selection'
                         : _showIntro
                         ? 'intro'
-                        : widget.showMainMenu
-                        ? 'main-menu'
-                        : 'home',
+                        : 'city-map',
                   ),
                   child: widget.enableLifecycle && !_sessionReady
                       ? const Scaffold(
@@ -1216,16 +1215,14 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
                               const <String, Object?>{},
                           onComplete: _completeCharacterSelection,
                         )
-                      : widget.showMainMenu
-                      ? (_showIntro
-                            ? IntroScreen(onComplete: _completeIntro)
-                            : _mainMenu())
-                      : _buildRoute(_AppRoute.dashboard),
+                      : _showIntro
+                      ? IntroScreen(onComplete: _completeIntro)
+                      : _buildRoute(_AppRoute.cityMap),
                 ),
                 for (var index = 0; index < _routes.length; index++)
                   MaterialPage<void>(
                     name: switch (_routes[index]) {
-                      _AppRoute.dashboard => '/dashboard',
+                      _AppRoute.dashboard => '/world',
                       _AppRoute.cityMap => '/city-map',
                       _AppRoute.settings => '/settings',
                       _AppRoute.growRoom => '/grow-room',

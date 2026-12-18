@@ -9,7 +9,7 @@ import 'package:growcrafter_academy/main.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
-  testWidgets('new game, settings and return-to-menu navigation work', (
+  testWidgets('city map is the hub and settings return to it', (
     tester,
   ) async {
     tester.binding.platformDispatcher.localesTestValue = const [Locale('de')];
@@ -25,7 +25,8 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byKey(const Key('menu-new-game')));
+    expect(find.byKey(const Key('city-map-artwork')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('city-map-destination-s03Wohnzimmer')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('world-stage-S03_wohnzimmer')), findsOneWidget);
 
@@ -48,7 +49,7 @@ void main() {
 
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('menu-new-game')), findsOneWidget);
+    expect(find.byKey(const Key('city-map-artwork')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -70,7 +71,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('world-stage-S03_wohnzimmer')), findsOneWidget);
+    expect(find.byKey(const Key('city-map-artwork')), findsOneWidget);
     expect(find.byKey(const Key('home-content-constraints')), findsNothing);
     expect(tester.takeException(), isNull);
   });
@@ -91,10 +92,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byKey(const Key('menu-new-game')));
-    await tester.pumpAndSettle();
-
-    await tester.tap(find.byKey(const Key('world-hud-backpack')));
+    await tester.tap(find.byKey(const Key('city-map-inventory')));
     // Shop UI contains ongoing animations; wait for route rendering without
     // requiring the entire widget tree to become idle.
     await tester.pump(const Duration(milliseconds: 600));
@@ -104,9 +102,9 @@ void main() {
     await tester.binding.handlePopRoute();
     await tester.pump(const Duration(milliseconds: 400));
     await tester.pump();
-    expect(find.byKey(const Key('world-stage-S03_wohnzimmer')), findsOneWidget);
+    expect(find.byKey(const Key('city-map-artwork')), findsOneWidget);
 
-    await tester.tap(find.byKey(const Key('world-hud-growlink')));
+    await tester.tap(find.byKey(const Key('city-map-growlink')));
     await tester.pump(const Duration(milliseconds: 600));
     await tester.pump();
     expect(find.byKey(const Key('growlink-no-sensor')), findsOneWidget);
@@ -129,7 +127,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byKey(const Key('menu-new-game')));
+    await tester.tap(find.byKey(const Key('city-map-destination-s03Wohnzimmer')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('world-hud-map')));
     await tester.pumpAndSettle();
@@ -166,10 +164,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byKey(const Key('menu-new-game')));
-    await tester.pumpAndSettle();
-
-    await tester.tap(find.byKey(const Key('world-hud-settings')));
+    await tester.tap(find.byKey(const Key('city-map-settings')));
     await tester.pumpAndSettle();
 
     expect(container.read(gameSessionProvider)?.settings.language, 'de');
@@ -214,7 +209,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      final growRoomButton = find.byKey(const Key('menu-grow-room'));
+      final growRoomButton = find.byKey(const Key('city-map-work'));
       await tester.ensureVisible(growRoomButton);
       await tester.pumpAndSettle();
       await tester.tap(growRoomButton);
