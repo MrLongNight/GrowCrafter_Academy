@@ -174,9 +174,6 @@ class _TentInteriorStageState extends State<TentInteriorStage> {
     return _labelForMapping(entry, productId);
   }
 
-  String _equipmentLabel(String slot, String productId) =>
-      _labelForMapping(widget.equipmentMappingsBySlot[slot], productId);
-
   String _labelForMapping(EquipmentMappingEntry? mapping, String productId) {
     if (mapping == null) return 'Produkt: $productId · Visual folgt';
     return switch (mapping.visualizationStatus) {
