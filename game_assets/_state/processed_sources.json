@@ -2729,46 +2729,46 @@
     },
     "audio/sfx/tent_zipper_close_long__oneshot_NEW.wav": {
       "sha256": "e609230ab896f5ad1a60987f6a75271fb9ff55b609ba199fc23c58de623aa3f4",
-      "processor_version": "audio-1.1.0",
-      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "processor_version": "audio-1.2.0",
+      "params_hash": "f9d6b39c284f10e093581465732f164b25354ed63cf78caf3fcc2c1d77ef22a2",
       "outputs": [
         "audio/sfx/tent_zipper_close_long_oneshot_QA.ogg"
       ],
-      "output_sha256": "b513329deb2d401f739f8dd9494ee418fc50222ba612ef0a586f964ccf79303d",
-      "processed_at": "2026-12-18T07:29:39.790888+00:00",
+      "output_sha256": "47d3a5aaf393f90a534d54e190be67efdd560f4a8c8b6f172d21061f72c0e234",
+      "processed_at": "2026-12-18T07:43:00.937146+00:00",
       "status": "QA"
     },
     "audio/sfx/tent_zipper_close_short__oneshot_NEW.wav": {
       "sha256": "360850c19600861dbd7419cab6000c6a21b93a173ed8c85e91f45afd2d795f8e",
-      "processor_version": "audio-1.1.0",
-      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "processor_version": "audio-1.2.0",
+      "params_hash": "f9d6b39c284f10e093581465732f164b25354ed63cf78caf3fcc2c1d77ef22a2",
       "outputs": [
         "audio/sfx/tent_zipper_close_short_oneshot_QA.ogg"
       ],
-      "output_sha256": "75273717e6116a2073cec6b0062eec2ee56228dbb8fc3d9cccd167aeded41649",
-      "processed_at": "2026-12-18T07:29:39.970449+00:00",
+      "output_sha256": "08c726e28ec56dcb5cd0f0dc8ecb49e8f381db8343f30dbad8b17a9d5fb36045",
+      "processed_at": "2026-12-18T07:43:01.132511+00:00",
       "status": "QA"
     },
     "audio/sfx/tent_zipper_open_long__oneshot_NEW.wav": {
       "sha256": "0e72c68e3186ddc883dce0acbb8cfbc3a16979dd929cc1054817ecf0f7b4d2f5",
-      "processor_version": "audio-1.1.0",
-      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "processor_version": "audio-1.2.0",
+      "params_hash": "f9d6b39c284f10e093581465732f164b25354ed63cf78caf3fcc2c1d77ef22a2",
       "outputs": [
         "audio/sfx/tent_zipper_open_long_oneshot_QA.ogg"
       ],
-      "output_sha256": "d01bb4e573a861715252eae8a58e4d863d1dcc66daf1b0a50c6086d42a048aed",
-      "processed_at": "2026-12-18T07:29:40.171040+00:00",
+      "output_sha256": "c6f52cfae0b380a92f147e7faa64a34ff58b65a9e89745099cb67629580ead8c",
+      "processed_at": "2026-12-18T07:43:01.345052+00:00",
       "status": "QA"
     },
     "audio/sfx/tent_zipper_open_short__oneshot_NEW.wav": {
       "sha256": "67f6e56be1e77f0994959f4c81bc881cb1f7e52e7cb16590f520011d24c95d4b",
-      "processor_version": "audio-1.1.0",
-      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "processor_version": "audio-1.2.0",
+      "params_hash": "f9d6b39c284f10e093581465732f164b25354ed63cf78caf3fcc2c1d77ef22a2",
       "outputs": [
         "audio/sfx/tent_zipper_open_short_oneshot_QA.ogg"
       ],
-      "output_sha256": "6ca2e903232ee90b31229cf907745574c92c318b4a8a765772da8e5946787aa0",
-      "processed_at": "2026-12-18T07:29:40.358654+00:00",
+      "output_sha256": "8124ee355c061be74ed1cf996e6d8840a551a5109e67ebfd7be4659bd959fc79",
+      "processed_at": "2026-12-18T07:43:01.542900+00:00",
       "status": "QA"
     },
     "audio/sfx/water_drop_01__oneshot_NEW.wav": {
@@ -2861,68 +2861,68 @@
     },
     "audio/sfx/ui_confirm__oneshot_NEW.wav": {
       "sha256": "c137d086eb7c5617a853813fdaa6dfc9e645fffa785a0782ae453f8624770a6b",
-      "processor_version": "audio-1.1.0",
-      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "processor_version": "audio-1.2.0",
+      "params_hash": "f9d6b39c284f10e093581465732f164b25354ed63cf78caf3fcc2c1d77ef22a2",
       "outputs": [
         "audio/sfx/ui_confirm_oneshot_QA.ogg"
       ],
-      "output_sha256": "1109ca8d8888784505395e8882eed611cf36a6322f44faef1a8b76104357ac69",
-      "processed_at": "2026-12-18T07:14:58.120924+00:00",
+      "output_sha256": "1f7586056e456148110c2c662143678f634d729c915f95365ea8986d6aa9c49d",
+      "processed_at": "2026-12-18T07:43:01.730039+00:00",
       "status": "QA"
     },
     "audio/sfx/ui_error__oneshot_NEW.wav": {
       "sha256": "8b6d366c75c5bc8513185b9b6edd954e251d9562dc61b747f82e3c77f9243dd1",
-      "processor_version": "audio-1.1.0",
-      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "processor_version": "audio-1.2.0",
+      "params_hash": "f9d6b39c284f10e093581465732f164b25354ed63cf78caf3fcc2c1d77ef22a2",
       "outputs": [
         "audio/sfx/ui_error_oneshot_QA.ogg"
       ],
-      "output_sha256": "7a443bd11726f34a87d2e772d665563588a030c4887ed2e4ae0bbf972a9fe822",
-      "processed_at": "2026-12-18T07:14:58.240460+00:00",
+      "output_sha256": "e64c5dc078da75c98ba6a7935d395319a943d693acab5c38da8e36775881b1a3",
+      "processed_at": "2026-12-18T07:43:01.914282+00:00",
       "status": "QA"
     },
     "audio/sfx/level_up__oneshot_NEW.wav": {
       "sha256": "cf510678b9d28d677cf7d5a49bb3cf9a21b06ba702081b6e864d48eef126660b",
-      "processor_version": "audio-1.1.0",
-      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "processor_version": "audio-1.2.0",
+      "params_hash": "f9d6b39c284f10e093581465732f164b25354ed63cf78caf3fcc2c1d77ef22a2",
       "outputs": [
         "audio/sfx/level_up_oneshot_QA.ogg"
       ],
-      "output_sha256": "cfe6fd586f4d956db48314056dd67a442b565af2b3a5194d2596e9b7274a1d1b",
-      "processed_at": "2026-12-18T07:36:37.631194+00:00",
+      "output_sha256": "d38945cb54a5a871b1b3838494274b2287e068d74ebb837b1833c6464f41838e",
+      "processed_at": "2026-12-18T07:43:00.531966+00:00",
       "status": "QA"
     },
     "audio/sfx/fan_switch__oneshot_NEW.wav": {
       "sha256": "79ea0fb86be238d5489b35cea3cd910739581dd65048d52f44aaaca8205a9609",
-      "processor_version": "audio-1.1.0",
-      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "processor_version": "audio-1.2.0",
+      "params_hash": "f9d6b39c284f10e093581465732f164b25354ed63cf78caf3fcc2c1d77ef22a2",
       "outputs": [
         "audio/sfx/fan_switch_oneshot_QA.ogg"
       ],
-      "output_sha256": "0cb81382ff144baa7d67338a41ad85b32107f01f8ad1392b6b52e32034403e6b",
-      "processed_at": "2026-12-18T07:36:37.440826+00:00",
+      "output_sha256": "557b7794c372aae296fa425551acd1a8873d89bc93bf71f90ef2af2a8b5e273a",
+      "processed_at": "2026-12-18T07:43:00.329760+00:00",
       "status": "QA"
     },
     "audio/sfx/plant_seed__oneshot_NEW.wav": {
       "sha256": "a8b061e0b6e0d4aac7d0f959a15668041704dfae1f0b5f01314f52a3e07a305e",
-      "processor_version": "audio-1.1.0",
-      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "processor_version": "audio-1.2.0",
+      "params_hash": "f9d6b39c284f10e093581465732f164b25354ed63cf78caf3fcc2c1d77ef22a2",
       "outputs": [
         "audio/sfx/plant_seed_oneshot_QA.ogg"
       ],
-      "output_sha256": "5eeab414cbfc272252e019c1a7cb3d659cb1406b2d5ef27c5c7543852308ed6d",
-      "processed_at": "2026-12-18T07:36:37.827211+00:00",
+      "output_sha256": "387294e4bc7886b3623c2c3b96f59264368cba87adcbefc2f0f4775e8b56b054",
+      "processed_at": "2026-12-18T07:43:00.724821+00:00",
       "status": "QA"
     },
     "audio/sfx/water_splash__oneshot_NEW.wav": {
       "sha256": "a5b5c064144f1d01244798ea725ab336001735bed739f425b5679d2baccea931",
-      "processor_version": "audio-1.1.0",
-      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "processor_version": "audio-1.2.0",
+      "params_hash": "f9d6b39c284f10e093581465732f164b25354ed63cf78caf3fcc2c1d77ef22a2",
       "outputs": [
         "audio/sfx/water_splash_oneshot_QA.ogg"
       ],
-      "output_sha256": "f87f5741f11f4475492389d39c749666488bf27d0741421d52e7531f02c72fc7",
-      "processed_at": "2026-12-18T07:36:38.029491+00:00",
+      "output_sha256": "46395e472d8596d5ab90e42b863fc9149f4f6e91d3c6a9f7ad9b7d35349be1aa",
+      "processed_at": "2026-12-18T07:43:02.109532+00:00",
       "status": "QA"
     }
   }
