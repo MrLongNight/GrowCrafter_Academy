@@ -51,7 +51,9 @@ Die `WorldStageScreen` ist die Dashboard-Hauptansicht nach Menü/Onboarding. Die
 
 ## Aktueller Validierungsstand
 
-- Die genannten Tests sind im Repository vorhanden; in dieser GitHub-only-Umgebung wurden sie in diesem Gameplay/UI-Audit nicht lokal ausgeführt.
-- Quality-Run `50197026105` befindet sich noch im Status `pending` und bezieht sich auf Commit `35b8cd8`, nicht auf den zum Audit gelesenen Main-HEAD.
-- Der letzte erfolgreiche Android-APK-Run `50195138236` gehört zu Commit `d2488ca` und ist damit ebenfalls kein Build-Nachweis für den aktuellen HEAD.
-- Kein Smartphone-/visueller Geräte-Test ist freigegeben. TalkBack-/Geräteprüfung und die reale Sichtprüfung von S03/S04 bleiben offen.
+- Die genannten Regressionstests sind im Repository vorhanden. Der frühere Quality-Run #816 schlug beim AUDIO-Test `emits tentZip, waterSplash and fanSwitch audio cues` fehl; Commit `564c253` korrigierte die Testsequenz, indem das Zelt vor der Lampenzonen-Auswahl erneut geöffnet wird.
+- [DEV · Quality Checks #820](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/50208958824) auf Commit `564c253852e8164aeaf29f9cbfda64534c3a5523` ist vollständig erfolgreich: Formatierung, Analyse, Unit-/Widget-Tests, Core-Coverage, Asset-Tool-Tests und Guardrails bestanden.
+- Der aktuell geprüfte Main-HEAD ist `728bf35e8902f84dff0104aa126181d802d2c65e`. Die drei Commits nach #820 ändern nur Audio-Import-Workflow und Dokumentation, keine Dart-Produktions- oder Testdateien. Ein Quality-Run exakt auf diesem HEAD ist daher nicht vorhanden; ein APK-Nachweis auf diesem HEAD bleibt ebenfalls offen.
+- **Zusätzliche Accessibility-Lücke:** `test/ui/a11y_audit_test.dart` prüft kompakte Ansichten und 1,3× Textskalierung, enthält aber `WorldStageScreen` nicht. Die 52×52-dp-HUD-Buttons sind im Code definiert; explizite Größen- und Semantics-Assertions für Map, Backpack, GrowLink und Settings fehlen. Folgeauftrag: WorldStageScreen isoliert bei 640×360/1,3× prüfen, Trefferflächen >=48×48 dp und zugängliche Labels verifizieren.
+- Der Map-Shortcut öffnet weiterhin ein Bottom-Sheet. Die Ablösung durch den separaten Stadt-Navigationsscreen ist MAP-01 und bleibt beim zuständigen Workstream.
+- Kein Smartphone-/visueller Geräte-Test wird angefordert, bevor Quality Checks und APK auf demselben geeigneten integrierten Commit nachgewiesen sind. TalkBack-/Geräteprüfung und reale Sichtprüfung von S03/S04 bleiben offen.
