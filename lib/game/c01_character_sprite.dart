@@ -210,6 +210,7 @@ class C01CharacterSpriteState extends State<C01CharacterSprite>
         final legSwing = gait * (idle ? 0.012 : 0.10);
         final handSwing = gait * (idle ? 0.015 : 0.08);
         final pose = actionPose;
+        final reach = pose?.handReach ?? 0;
         final leftArmAngle = pose?.leftArm ?? -armSwing;
         final rightArmAngle = pose?.rightArm ?? armSwing;
         final leftLegAngle = pose?.leftLeg ?? legSwing;
@@ -419,8 +420,8 @@ class C01CharacterSpriteState extends State<C01CharacterSprite>
             ),
             part(
               'c01_character-male_head_hands_05_trans.webp',
-              x: 0.68,
-              y: 0.67,
+              x: 0.68 + reach * 0.055,
+              y: 0.67 - reach * 0.075,
               w: 0.22,
               h: 0.15,
               flipX: true,
