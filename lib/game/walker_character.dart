@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/animation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:growcrafter_academy/game/c01_animation.dart';
+import 'package:growcrafter_academy/game/c01_animation.dart';
 import 'package:growcrafter_academy/game/c01_character_sprite.dart';
 import 'package:growcrafter_academy/game/gameplay_interaction.dart';
 import 'package:material_ui/material_ui.dart';
@@ -111,6 +112,8 @@ class _WalkerCharacterState extends State<WalkerCharacter>
   bool _facingLeft = false;
   int _walkStepCount = 1;
   int _lastFootstepIndex = -1;
+  final GlobalKey<C01CharacterSpriteState> _characterKey =
+      GlobalKey<C01CharacterSpriteState>();
   final GlobalKey<C01CharacterSpriteState> _characterKey =
       GlobalKey<C01CharacterSpriteState>();
 
@@ -393,7 +396,9 @@ class _WalkerCharacterState extends State<WalkerCharacter>
               hotspot.destination,
               onArrive: hotspot.onArrive,
               speechBubble: hotspot.speechBubble,
-              interaction: hotspot.interaction,
+              interaction:
+                  hotspot.interaction ??
+                  GameplayInteractionCatalog.forHotspotId(hotspot.id),
             ),
             child: const SizedBox.expand(),
           ),

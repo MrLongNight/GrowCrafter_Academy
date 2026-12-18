@@ -431,7 +431,6 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
             targetId: 'growshop-seedshop-door',
             sceneId: 'S01_growshop',
             resultId: 'scene.open_seedshop',
-            characterAnimationActionId: 'turn',
           ),
           onArrive: widget.onOpenSeedshop!,
         ),

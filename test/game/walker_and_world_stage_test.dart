@@ -5,6 +5,27 @@ import 'package:growcrafter_academy/game/walker_character.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
+  test('world hotspot catalog covers every current MVP hotspot', () {
+    const hotspotIds = [
+      'tablet-academy',
+      'notebook-journal',
+      'bedroom-door',
+      'apartment-door',
+      'start-shift',
+      'dispose-surplus',
+    ];
+    expect(
+      GameplayInteractionCatalog.worldHotspotIds,
+      containsAll(hotspotIds),
+    );
+    for (final hotspotId in hotspotIds) {
+      final interaction = GameplayInteractionCatalog.forHotspotId(hotspotId);
+      expect(interaction, isNotNull);
+      expect(interaction!.targetId, hotspotId);
+      expect(interaction.isValid, isTrue);
+    }
+  });
+
   testWidgets('emits discrete footsteps during movement only', (tester) async {
     var footsteps = 0;
     await tester.pumpWidget(
@@ -174,43 +195,40 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets(
-    'floor movement cancels a pending hotspot action',
-    (tester) async {
-      var actionCount = 0;
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: SizedBox(
-              width: 640,
-              height: 360,
-              child: WalkerCharacter(
-                walkDuration: const Duration(milliseconds: 300),
-                child: const ColoredBox(color: Colors.white),
-                hotspots: [
-                  WalkerHotspot(
-                    id: 'door',
-                    bounds: const Rect.fromLTWH(0.75, 0.65, 0.15, 0.25),
-                    destination: const Offset(0.80, 0.88),
-                    label: 'Door',
-                    onArrive: () => actionCount++,
-                  ),
-                ],
-              ),
+  testWidgets('floor movement cancels a pending hotspot action', (
+    tester,
+  ) async {
+    var actionCount = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SizedBox(
+            width: 640,
+            height: 360,
+            child: WalkerCharacter(
+              walkDuration: const Duration(milliseconds: 300),
+              child: const ColoredBox(color: Colors.white),
+              hotspots: [
+                WalkerHotspot(
+                  id: 'door',
+                  bounds: const Rect.fromLTWH(0.75, 0.65, 0.15, 0.25),
+                  destination: const Offset(0.80, 0.88),
+                  label: 'Door',
+                  onArrive: () => actionCount++,
+                ),
+              ],
             ),
           ),
         ),
-      );
-      await tester.tap(
-        find.byKey(const ValueKey<String>('walker-hotspot-door')),
-      );
-      await tester.pump(const Duration(milliseconds: 40));
-      await tester.tapAt(const Offset(160, 310));
-      await tester.pump(const Duration(seconds: 1));
-      expect(actionCount, 0);
-      expect(tester.takeException(), isNull);
-    },
-  );
+      ),
+    );
+    await tester.tap(find.byKey(const ValueKey<String>('walker-hotspot-door')));
+    await tester.pump(const Duration(milliseconds: 40));
+    await tester.tapAt(const Offset(160, 310));
+    await tester.pump(const Duration(seconds: 1));
+    expect(actionCount, 0);
+    expect(tester.takeException(), isNull);
+  });
 
   testWidgets(
     'rapid repeated hotspot taps execute only the latest pending action once',
@@ -239,14 +257,17 @@ void main() {
           ),
         ),
       );
-      final hotspot = find.byKey(
-        const ValueKey<String>('walker-hotspot-door'),
-      );
+      final hotspot = find.byKey(const ValueKey<String>('walker-hotspot-door'));
       await tester.tap(hotspot);
       await tester.pump(const Duration(milliseconds: 40));
       await tester.tap(hotspot);
       await tester.pump(const Duration(seconds: 1));
       expect(actionCount, 1);
+      final character = tester.state<C01CharacterSpriteState>(
+        find.byType(C01CharacterSprite),
+      );
+      expect(character.activeActionContext?.sceneId, 'S03_wohnzimmer');
+      expect(character.activeActionContext?.targetId, 'bedroom-door');
       expect(tester.takeException(), isNull);
     },
   );
