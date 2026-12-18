@@ -1,0 +1,76 @@
+name: "ASSETS · Sync Approved Assets to Runtime"
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/assets-sync-approved-runtime.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: growcrafter-approved-runtime-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Run runtime-sync regression tests
+        working-directory: tool/assets
+        run: python -m unittest -v test_sync_ok_to_runtime
+
+      - name: Promote all explicitly approved assets
+        run: python tool/assets/sync_ok_to_runtime.py --root game_assets --runtime game_assets/runtime --pubspec pubspec.yaml --skip-dart-check --strict
+
+      - name: Verify approved scene batches
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          manifest = json.loads(Path("game_assets/runtime/manifest.json").read_text(encoding="utf-8"))
+          expected = {
+              "S05_stadtstrasse_01": 76,
+              "S06_stadtstrasse_02": 72,
+              "S08_stadtpark": 163,
+          }
+          for scene_id, count in expected.items():
+              prefix = f"scenes/{scene_id}/"
+              entries = [item for item in manifest["assets"] if item.get("sourceFile", "").startswith(prefix)]
+              if len(entries) != count:
+                  raise SystemExit(f"{scene_id}: expected {count} runtime assets, found {len(entries)}")
+              invalid = [item.get("file", "") for item in entries if item.get("status") != "approved" or item.get("approval") != "approved"]
+              if invalid:
+                  raise SystemExit(f"{scene_id}: non-approved runtime entries: {invalid[:5]}")
+              missing = [item.get("file", "") for item in entries if not Path(item.get("file", "")).is_file()]
+              if missing:
+                  raise SystemExit(f"{scene_id}: missing runtime files: {missing[:5]}")
+              print(f"{scene_id}: {len(entries)} approved runtime assets verified")
+          PY
+
+      - name: Commit runtime assets and manifest
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add game_assets/runtime
+          if git diff --cached --quiet; then
+            echo "Runtime is already synchronized."
+            exit 0
+          fi
+          git commit -m "[WORLD-03] WORLD-03-P2: Sync approved scene assets to runtime"
+          git push origin main
