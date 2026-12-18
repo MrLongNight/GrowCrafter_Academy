@@ -68,7 +68,7 @@ class ManifestSummaryFallbackTests(unittest.TestCase):
             ],
         }
         summary = _manifest_summary_from_data(manifest, scene_id)
-        self.assertIn("automatisch aus dem Szenenmanifest", summary)
+        self.assertIn("ausschließlich aus dem Szenenmanifest erzeugt", summary)
         self.assertIn("1797218412662.jpg", summary)
         self.assertIn("cleanplate__full__raw_NEW.png", summary)
         with tempfile.TemporaryDirectory() as temp:
@@ -769,14 +769,14 @@ class DriveHardeningTests(unittest.TestCase):
         self.assertIn("nothing was imported", message)
         self.assertIn("Cannot retrieve the folder information", message)
 
-    def test_scene_run_requires_exactly_one_manifest_and_summary(self):
+    def test_scene_run_rejects_manifest_without_scene_identity_when_summary_is_missing(self):
         def download_without_summary(folder_id, dest, scene_id=None):
             dest.mkdir(parents=True, exist_ok=True)
             (dest / f"{self.SCENE}_manifest.json").write_text("{}", encoding="utf-8")
             (dest / "street.png").write_bytes(b"x")
             return 2
 
-        with self.assertRaisesRegex(RuntimeError, "incomplete"):
+        with self.assertRaisesRegex(RuntimeError, "missing or mismatched scene identifier"):
             self._run_scene_sync(download_without_summary)
         self.assertFalse((Path(self._temp.name) / "game_assets/_inbox_unmapped").exists())
 
