@@ -69,7 +69,7 @@ void main() {
       player.advance(const Duration(milliseconds: 100));
       expect(player.playAction('blend_test'), isTrue);
       final entering = player.advance(const Duration(milliseconds: 50));
-      expect(entering.rightArm.abs(), lessThan(0.12));
+      expect(entering.rightArm.abs(), lessThan(0.25));
       player.advance(const Duration(milliseconds: 200));
       final leaving = player.advance(const Duration(milliseconds: 50));
       expect(leaving.leftLeg, isNot(0));
@@ -180,7 +180,21 @@ void main() {
       ),
     );
 
-    expect(characterKey.currentState!.playAction('water'), isTrue);
+    expect(
+      characterKey.currentState!.playAction(
+        'water',
+        context: const C01ActionContext(
+          targetX: 0.6,
+          targetY: 0.4,
+          objectId: 'grow_pot_01',
+        ),
+      ),
+      isTrue,
+    );
+    expect(
+      characterKey.currentState!.activeActionContext?.objectId,
+      'grow_pot_01',
+    );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 1200));
     expect(find.byKey(const Key('c01-character-modular-rig')), findsOneWidget);

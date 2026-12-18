@@ -309,17 +309,22 @@ class C01AnimationPlayer {
   void setLocomotion(C01Locomotion state) => locomotion = state;
 
   /// Cancels the active one-shot without changing the persistent locomotion.
-  void cancelAction() {
+  void cancelAction({bool immediate = false}) {
     final action = _active;
     _active = null;
     _activeContext = null;
     _elapsed = Duration.zero;
-    if (action != null) {
-      _blendFrom = _lastPose;
+    if (immediate || action == null || action.blendOut == Duration.zero) {
       _blendElapsed = Duration.zero;
-      _blendDuration = action.blendOut;
-      _blendingOut = _blendDuration > Duration.zero;
+      _blendDuration = Duration.zero;
+      _blendingOut = false;
+      if (immediate) _lastPose = C01Pose.neutral;
+      return;
     }
+    _blendFrom = _lastPose;
+    _blendElapsed = Duration.zero;
+    _blendDuration = action.blendOut;
+    _blendingOut = true;
   }
 
   /// Advances playback and returns the composed pose for this frame.

@@ -75,7 +75,7 @@ class C01CharacterSpriteState extends State<C01CharacterSprite>
       if (_reduceMotion) {
         _animationPlayer.advance(Duration.zero);
       } else {
-        _animationPlayer.cancelAction();
+        _animationPlayer.cancelAction(immediate: true);
       }
       _actionPose = null;
       _lastActionElapsed = Duration.zero;
@@ -116,7 +116,7 @@ class C01CharacterSpriteState extends State<C01CharacterSprite>
     }
     final clip = _animationPlayer.clips[actionId]!;
     _actionController.stop();
-    _actionController.duration = clip.duration;
+    _actionController.duration = clip.duration + clip.blendOut;
     _lastActionElapsed = Duration.zero;
     _actionPose = C01Pose.neutral;
     _actionController.forward(from: 0);
@@ -125,11 +125,21 @@ class C01CharacterSpriteState extends State<C01CharacterSprite>
   }
 
   /// Cancels the current action and resumes the current locomotion state.
-  void cancelAction() {
+  void cancelAction({bool immediate = false}) {
+    final activeId = _animationPlayer.activeActionId;
+    if (activeId == null) return;
+    final clip = _animationPlayer.clips[activeId]!;
     _actionController.stop();
-    _animationPlayer.cancelAction();
-    _actionPose = null;
+    _animationPlayer.cancelAction(immediate: immediate);
     _lastActionElapsed = Duration.zero;
+    if (!immediate && !_reduceMotion && TickerMode.of(context) &&
+        clip.blendOut > Duration.zero) {
+      _actionController.duration = clip.blendOut;
+      _actionPose = _animationPlayer.advance(Duration.zero);
+      _actionController.forward(from: 0);
+    } else {
+      _actionPose = null;
+    }
     if (mounted) setState(() {});
   }
 
@@ -142,8 +152,8 @@ class C01CharacterSpriteState extends State<C01CharacterSprite>
     final delta = elapsed - _lastActionElapsed;
     _lastActionElapsed = elapsed;
     _actionPose = _animationPlayer.advance(delta);
-    if (!_animationPlayer.isActionPlaying) {
-      // Do not freeze the final keyframe: let the current idle/walk pose show.
+    if (!_animationPlayer.isActionPlaying && _actionController.isCompleted) {
+      // Keep the blended return pose until the controller has driven it home.
       _actionPose = null;
     }
     if (mounted) setState(() {});
@@ -156,7 +166,7 @@ class C01CharacterSpriteState extends State<C01CharacterSprite>
       return;
     }
     _actionController.stop();
-    _animationPlayer.cancelAction();
+    _animationPlayer.cancelAction(immediate: true);
     _actionPose = null;
     _lastActionElapsed = Duration.zero;
     if (_idleController.isAnimating) _idleController.stop();
@@ -404,9 +414,9 @@ class C01CharacterSpriteState extends State<C01CharacterSprite>
               key: 'c01-trousers',
             ),
 
-            // Head and matching three-quarter face overlays.
+            // Head and matching front-view face overlays.
             part(
-              'c01_character-male_head_hands_01_trans.webp',
+              'c01_character-male_head_hands_02_trans.webp',
               x: 0.25,
               y: 0.00,
               w: 0.50,
@@ -415,7 +425,7 @@ class C01CharacterSpriteState extends State<C01CharacterSprite>
               key: 'c01-head',
             ),
             part(
-              'c01_character-male_face_parts_3q_01_trans.webp',
+              'c01_character-male_face_parts_front_01_trans.webp',
               x: 0.39,
               y: 0.15,
               w: 0.23,
@@ -423,7 +433,7 @@ class C01CharacterSpriteState extends State<C01CharacterSprite>
               key: 'c01-eyes-neutral',
             ),
             part(
-              'c01_character-male_face_parts_3q_09_trans.webp',
+              'c01_character-male_face_parts_front_09_trans.webp',
               x: 0.42,
               y: 0.22,
               w: 0.16,
