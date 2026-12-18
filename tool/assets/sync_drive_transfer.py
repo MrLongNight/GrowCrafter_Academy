@@ -877,10 +877,14 @@ def sync_transfer(folder_id: str = FOLDER_ID, root: str | Path = "game_assets",
         print(f"Validated {scene_id} inventory: {inventory_count} assets in JSON and Markdown.")
     stamp = timestamp or dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     manifest_map, batch = _manifest(work, root / "transfer_mapping.json", scene_id)
-    try:
-        repository_mapping_data = json.loads((root / "transfer_mapping.json").read_text(encoding="utf-8"))
-    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
-        raise ValueError(f"Cannot read repository transfer mapping: {exc}") from exc
+    repository_mapping_path = root / "transfer_mapping.json"
+    if repository_mapping_path.is_file():
+        try:
+            repository_mapping_data = json.loads(repository_mapping_path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+            raise ValueError(f"Cannot read repository transfer mapping: {exc}") from exc
+    else:
+        repository_mapping_data = {"items": [], "ignored_sources": []}
     ignored_reason_by_name = _ignored_source_reasons(repository_mapping_data, scene_id)
     copied = skipped = unmapped = 0
     changed, errors = False, []
