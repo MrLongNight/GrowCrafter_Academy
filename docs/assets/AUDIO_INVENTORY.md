@@ -19,7 +19,7 @@
 
 ## Ausschlüsse
 
-- Nicht im aktuellen MVP-Code ausgelöste Sounds werden entfernt: Glas-/Tür-/Fall-Impacts, Gras-Schritte, zusätzliche unlizenzierte Footsteps, Wasser-/Dünger-/Ernte-/Controller-/Lüfter-Sounds, Geräte-Loops und generische UI-Varianten.
+- Nicht im aktuellen MVP-Code ausgelöste Sounds werden entfernt: Glas-/Tür-/Fall-Impacts, Gras-Schritte, zusätzliche unlizenzierte Footsteps, weitere Wasser-/Dünger-/Ernte-/Controller-/Lüfter-Motor-Sounds und Geräte-Loops und generische UI-Varianten.
 - Musik, Musik-Kandidaten und Audio-Sample-Kataloge sind Post-MVP und werden aus dem aktiven Game-Audio-Bestand entfernt.
 - Jede Datei ohne eindeutigen individuellen Herkunfts-/Lizenznachweis wird gelöscht.
 - Es gibt keine Runtime-Audio-Binaries und keine _OK-Freigaben aus diesem Arbeitsschritt.
@@ -29,7 +29,7 @@
 Einzige aktive Generierungspipeline: .github/workflows/audio-build-original-mvp-sfx.yml  
 GitHub-Anzeigename: **AUDIO · Build Original MVP SFX Candidates**
 
-Der Workflow erzeugt zehn projekt-eigene SFX (vier Zipper-Varianten, UI-Bestätigung, UI-Fehler, Level-up), verarbeitet sie zu QA-OGG, hängt pro Datei Lizenz-/Quellbeleg und SHA-256 an und erstellt eine einzelne kompakte Hörprobe. Die Hörprobe enthält zusätzlich je einen lizenzierten Kenney-Schritt für Holz und Beton.
+Der Workflow erzeugt zehn projekt-eigene SFX (vier Zipper-Varianten, UI-Bestätigung, UI-Fehler, Level-up, Saat pflanzen, Wasser-Splash, Lüfter-Schalter), verarbeitet sie zu QA-OGG, hängt pro Datei Lizenz-/Quellbeleg und SHA-256 an und erstellt eine einzelne kompakte Hörprobe. Die Hörprobe enthält zusätzlich je einen lizenzierten Kenney-Schritt für Holz und Beton.
 
 Alle Kandidaten bleiben QA; die Hörprobe ist keine Runtime-Freigabe. Der Nutzer prüft nur diese eine zusammengefasste Probe. Nur nach ausdrücklicher Hörfreigabe dürfen ausgewählte Takes später separat technisch geprüft und in Runtime übernommen werden.
 
