@@ -2,7 +2,7 @@
 
 **Task:** MAP-01  
 **Stand:** 2026-12-18  
-**Status:** Artwork und 15 technische Import-Assets liegen im Repository. Ein eigener CityMapScreen ist eingebunden; visuelle Hotspot-Kalibrierung und Runtime-Freigabe bleiben offen.
+**Status:** CityMapScreen und Master-Artwork sind eingebunden. S05/S06/S08 sind als Szenen auswählbar; S07/S09/S10 bleiben bis zum Runtime-Art-Import gesperrt. Visuelle Hotspot-Kalibrierung bleibt offen.
 
 ## Produktziel
 
@@ -259,9 +259,9 @@ Der aktuelle Importer akzeptiert genau die 15 im Manifest deklarierten Assets ei
 
 ## MAP-01 – Integrationsstand (18.12.2026)
 
-- `lib/ui/game/city_map_screen.dart` zeigt das vorhandene Master-Artwork und fünf aktive MVP-Ziele: Wohnung (`S03`), Growshop (`S01`), Seedshop (`S02`), Warenlager (`S09`) und Entsorgungsstation (`S10`).
+- `lib/ui/game/city_map_screen.dart` zeigt das vorhandene Master-Artwork und aktive Ziele für Wohnung (`S03`), Growshop (`S01`), Seedshop (`S02`), Wohnstraße (`S05`), Einkaufsstraße (`S06`) und Stadtpark (`S08`). Warenlager (`S09`), Balkon (`S07`) und Entsorgungsstation (`S10`) bleiben bis zur jeweiligen Runtime-Freigabe gesperrt.
 - `WorldStageScreen` öffnet die eigene Kartenroute über den HUD-Shortcut. Die App-Routen führen S01/S02 in die bestehenden Shop-Screens und die übrigen Ziele in die aktive World-Szene. S10 bleibt bis zum echten Save-State-Nachweis von mehr als 50 g trockener Ernte deaktiviert und zeigt den lokalisierten Freischaltgrund.
 - Das Masterbild wird zunächst als Review-Vorschau aus `game_assets/scenes/city_map/l1_base/` gebündelt. Es wurde nicht in `game_assets/runtime/manifest.json` als approved eingetragen; visuelle Prüfung und Runtime-Freigabe bleiben getrennt.
 - Die fünf Hotspot-Koordinaten sind provisorische Startwerte. Vor Release müssen sie anhand des tatsächlichen Masterbilds kalibriert und auf 16:9-Smartphone-/Tablet-Layouts visuell geprüft werden.
-- S05–S08 sind noch nicht als aktive `SceneId`-Ziele implementiert. Die Karte darf sie deshalb nicht als navigierbare Ziele vortäuschen. S04 bleibt ein Innenraumzugang über die Wohnungs-/Home-Landmarke.
+- S05, S06 und S08 sind als `SceneId`-Ziele und WorldStage-Szenen implementiert und nach Runtime-Asset-Freigabe auf der Karte auswählbar. S07 bleibt bis zum Runtime-Art-Import gesperrt. S04 bleibt ein Innenraumzugang über die Wohnungs-/Home-Landmarke.
 - Widget-Tests für die fünf Ziele und die Zurück-Aktion wurden ergänzt. CI und Geräte-Sichtprüfung sind noch nicht bestätigt.

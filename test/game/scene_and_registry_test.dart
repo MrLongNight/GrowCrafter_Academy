@@ -55,20 +55,14 @@ void main() {
       expect(ceilingLight?.blendMode, 'screen');
       expect(ceilingLight?.layer, 'l4_fx_light');
 
-      // Scenes without imported assets degrade cleanly to empty lists.
-      expect(
-        registry
-            .entriesForScene('S03_wohnzimmer')
-            .every((entry) => entry.isApproved),
-        isTrue,
-      );
       final livingRoomCleanplate = registry.findSceneFile(
         'S03_wohnzimmer',
         'cleanplate_full.webp',
       );
-      if (livingRoomCleanplate != null) {
-        expect(livingRoomCleanplate.isApproved, isTrue);
-      }
+      expect(registry.entriesForScene('S03_wohnzimmer'), hasLength(294));
+      expect(livingRoomCleanplate, isNotNull);
+      expect(livingRoomCleanplate!.isApproved, isTrue);
+      expect(registry.entriesForScene('S04_schlafzimmer_growzelt'), hasLength(89));
     });
 
     test('bundles every approved scene asset and the city map artwork', () async {

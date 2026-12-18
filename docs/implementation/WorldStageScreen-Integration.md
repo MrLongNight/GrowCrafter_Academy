@@ -2,7 +2,7 @@
 
 **Task:** AGY-G6 (Teile 2–4)  
 **Stand:** 18.12.2026  
-**Status:** Teilintegration vorhanden; fokussierte Regen-/Szenentests laufen; Gesamt-CI/APK für den aktuellen HEAD noch nicht nachgewiesen
+**Status:** Szenen-Layer und City-Map-Bundle-Zuordnung korrigiert; CI/APK-Nachweis für den aktuellen Fix ausstehend
 
 ## Ziel
 
@@ -13,10 +13,10 @@ Die `WorldStageScreen` ist die Dashboard-Hauptansicht nach Menü/Onboarding. Die
 - `MyApp` baut die Dashboard-Route als `WorldStageScreen`.
 - `AssetRegistry.loadFromBundle()` lädt das freigegebene Runtime-Manifest; der vorhandene leere Registry-Fallback verhindert einen Absturz bei fehlenden Runtime-Artworks.
 - Der Startzustand ist `S03_wohnzimmer`; die Bedroom-/Grow-Zelt-Tür führt in den vorhandenen interaktiven Grow-Room für S04.
-- S01 und S02 verwenden die bestehenden Shop-Routen. S09 und S10 werden als WorldStage-Szenen geführt.
-- S05 (Wohnstraße), S06 (Einkaufsstraße) und S08 (Stadtpark) sind mit 311 freigegebenen Runtime-WebPs synchronisiert: 76 / 72 / 163. `WorldSceneStages` setzt für diese Szenen Sky-Layer hinter die Cleanplates und wählt zeitabhängige Licht-FX mit Screen-Blend. S08 verwendet die kanonischen Sky-Assets aus `S06_stadtstrasse_02`.
+- S01 und S02 verwenden die bestehenden Shop-Routen. S09 und S10 werden als WorldStage-Szenen geführt, bleiben auf der City Map bis zum Runtime-Art-Import gesperrt.
+- S05 (Wohnstraße), S06 (Einkaufsstraße) und S08 (Stadtpark) sind mit freigegebenen Runtime-WebPs synchronisiert: 76 / 72 / 163. `WorldSceneStages` setzt für diese Szenen Sky-Layer hinter die Cleanplates und wählt zeitabhängige Licht-FX mit Screen-Blend. S08 verwendet die kanonischen Sky-Assets aus `S06_stadtstrasse_02`.
 - **L2/L3 teilweise integriert:** S05 zeigt ein geparktes Fahrzeug, Jogger, Kinderwagen-Passant, zwei Tauben-Gruppen und den Comedy-Bin-Dog-Loop sowie einen fahrenden Kombi und eine fahrende Radfahrerin; S06 Café-Mobiliar, Shopper- und Business-Passant-Loops, einen fahrenden Stadtbus und einen fahrenden Fahrradkurier; S08 Treffpunkt-Mobiliar sowie Patrol-Officer-, Alex-Idle-, Dogwalker- und Birdwatcher-Loops sowie vier dezente Park-Ambient-Loops für Blätter/Motten und weitere Parkbewegung. Die L2-Loops verwenden sortierte Runtime-Frames und die FPS-Angabe aus dem Manifest. Die vier Fahrzeug-Loops durchqueren S05/S06 in getrennten, kontinuierlich wiederholten X-Pfaden; Fußgänger- und Park-Loops bleiben bis zur Pfad-/Gameplay-Kopplung ortsfest. Pro Szene werden die drei freigegebenen L3-Vordergrundobjekte mit ihren Center-Ankern über dem Spieler gerendert. Für S05/S06 ist nun ein expliziter Regenzustand verfügbar: passende Regen-Skyplates plus szenenspezifische L4-Regenoverlays, die nach Spieler und L3-Vordergrund liegen; S08 bleibt mangels freigegebener Regen-FX unverändert. Weitere Props, Wetterzustände wie Schnee, szenenspezifische Interaktions-Hotspots und Gameplay-Kopplung bleiben offen. Lizenzprüfung der importierten Szenenassets bleibt separat offen.
-- S03/S04 sind im Runtime-Manifest mit 294 bzw. 89 freigegebenen Einträgen enthalten. Die 383 Manifest-Pfade wurden zuvor gegen den Git-Tree geprüft; `pubspec.yaml` bindet `game_assets/runtime/scenes/` rekursiv ein. Das ist ein Runtime-Pfadnachweis, keine Geräte-Sichtprüfung.
+- S03/S04 sind im Runtime-Manifest mit 294 bzw. 89 freigegebenen Einträgen enthalten. Die 383 Manifest-Pfade wurden zuvor gegen den Git-Tree geprüft; `pubspec.yaml` listet alle vorhandenen Szenen-Layer-Verzeichnisse explizit; ein Regressionstest vergleicht die freigegebenen Manifest-Pfade mit dem Flutter-Asset-Bundle. Das ist ein Runtime-Pfadnachweis, keine Geräte-Sichtprüfung.
 - Der HUD zeigt Ort, Coins, Simulationszeit/Speed sowie Karten-, Backpack-, GrowLink- und Settings-Shortcuts; Live-Pflanzenwerte werden nicht ohne unterstützte Hardware angezeigt.
 - Tap-to-Walk-Hotspots rufen ihre Aktion nach Ankunft auf. Die Walker-Engine begrenzt Laufziele auf die begehbare Bodenfläche.
 
@@ -61,6 +61,7 @@ Die `WorldStageScreen` ist die Dashboard-Hauptansicht nach Menü/Onboarding. Die
 - **APK:** Ein vorheriger Buildversuch wurde durch HTTP 429 von Maven Central beim Laden der Kotlin-Gradle-Artefakte blockiert und durch neuere Commits abgebrochen. Ein neuer APK-Lauf für den aktuellen HEAD ist unter `50376391804` angestoßen; ein erfolgreicher APK-Nachweis liegt noch nicht vor.
 - **Accessibility-Lücke bleibt offen:** `test/ui/a11y_audit_test.dart` prüft kompakte Ansichten und 1,3× Textskalierung, enthält aber `WorldStageScreen` nicht. Explizite Größen- und Semantics-Assertions für Map, Backpack, GrowLink und Settings fehlen. Folgeauftrag: WorldStageScreen isoliert bei 640×360/1,3× prüfen, Trefferflächen >=48×48 dp und zugängliche Labels verifizieren.
 - Der Map-Shortcut öffnet weiterhin ein Bottom-Sheet. Die Ablösung durch den separaten Stadt-Navigationsscreen ist MAP-01 und bleibt beim zuständigen Workstream.
+- Der City-Map-Shortcut im HUD öffnet die eigenständige `CityMapScreen`; S05/S06/S08 sind dort nach ihrer Runtime-Integration auswählbar. S07/S09/S10 bleiben bis zur passenden Freigabe gesperrt.
 - Kein Smartphone-/visueller Geräte-Test wird angefordert, bevor Quality Checks und APK auf demselben geeigneten integrierten Commit nachgewiesen sind. TalkBack-/Geräteprüfung und reale Sichtprüfung von S03/S04 bleiben offen.
 
 ## Outdoor-Background- und L2/L3-Integration S05/S06/S08 (18.12.2026)

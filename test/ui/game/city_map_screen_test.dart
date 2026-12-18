@@ -114,10 +114,6 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-    expect(selected, isNull);
-    expect(tester.takeException(), isNull);
-  });
-
   testWidgets('integrated outdoor destinations can be selected', (tester) async {
     final selected = <SceneId>[];
     await tester.pumpWidget(
@@ -179,10 +175,7 @@ void main() {
                 SceneId.s10Entsorgung: 'Disposal',
               },
               disabledReasons: const {
-                SceneId.s05Stadtstrasse01: 'Artwork pending',
-                SceneId.s06Stadtstrasse02: 'Artwork pending',
                 SceneId.s07Balkon: 'Artwork pending',
-                SceneId.s08Stadtpark: 'Artwork pending',
                 SceneId.s09JobLager: 'Artwork pending',
                 SceneId.s10Entsorgung: 'Artwork pending',
               },
