@@ -7,12 +7,17 @@ class TentInteriorStage extends StatefulWidget {
     this.onOpenTent,
     this.onCloseTent,
     this.plantCount = 0,
+    this.equipmentProductIds = const {},
     super.key,
   });
   final ValueChanged<TentZone> onZoneSelected;
   final VoidCallback? onOpenTent;
   final VoidCallback? onCloseTent;
   final int plantCount;
+
+  /// Product IDs currently installed in each equipment slot.
+  final Map<String, String> equipmentProductIds;
+
   @override
   State<TentInteriorStage> createState() => _TentInteriorStageState();
 }
@@ -137,22 +142,55 @@ class _TentInteriorStageState extends State<TentInteriorStage> {
     ),
   );
 
-  Widget _zoneButton(TentZone zone, String label, Alignment alignment) => Align(
-    alignment: alignment,
-    child: Padding(
-      padding: const EdgeInsets.all(6),
-      child: FilledButton.tonal(
-        key: Key('tent-zone-' + zone.name),
-        onPressed: () => widget.onZoneSelected(zone),
-        style: FilledButton.styleFrom(
-          minimumSize: const Size(48, 48),
-          foregroundColor: const Color(0xFF3B2A20),
-          backgroundColor: const Color(0xFFFDF4E5),
+  List<String> _productIdsForZone(TentZone zone) {
+    final slots = switch (zone) {
+      TentZone.ceiling => const ['exhaust', 'carbon_filter'],
+      TentZone.lamp => const ['lamp'],
+      TentZone.poleWall => const ['measurement', 'circulation', 'security'],
+      TentZone.floorPots => widget.equipmentProductIds.keys
+          .where((key) => key.startsWith('pot_'))
+          .toList(),
+      TentZone.floorUtility => const ['timer', 'utility'],
+    };
+    final productIds = <String>[];
+    for (final slot in slots) {
+      final productId = widget.equipmentProductIds[slot];
+      if (productId != null) productIds.add(productId);
+    }
+    return productIds;
+  }
+
+  Widget _zoneButton(TentZone zone, String label, Alignment alignment) {
+    final productIds = _productIdsForZone(zone);
+    return Align(
+      alignment: alignment,
+      child: Padding(
+        padding: const EdgeInsets.all(6),
+        child: FilledButton.tonal(
+          key: Key('tent-zone-' + zone.name),
+          onPressed: () => widget.onZoneSelected(zone),
+          style: FilledButton.styleFrom(
+            minimumSize: const Size(48, 48),
+            foregroundColor: const Color(0xFF3B2A20),
+            backgroundColor: const Color(0xFFFDF4E5),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(label, textAlign: TextAlign.center),
+              for (final productId in productIds)
+                Text(
+                  'Asset-Slot: $productId',
+                  key: Key('tent-asset-slot-$productId'),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(fontSize: 10),
+                ),
+            ],
+          ),
         ),
-        child: Text(label, textAlign: TextAlign.center),
       ),
-    ),
-  );
+    );
+  }
 }
 
 class _TentRoomPainter extends CustomPainter {
