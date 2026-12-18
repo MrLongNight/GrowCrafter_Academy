@@ -1,6 +1,6 @@
 {
   "generator": "tool/assets/generate_original_mvp_sfx.py",
-  "generator_version": "2.1.0",
+  "generator_version": "2.2.0",
   "creator": "GrowCrafter Academy audio pipeline",
   "license": "Project-owned original procedural synthesis; no third-party samples",
   "license_url": "https://github.com/MrLongNight/GrowCrafter_Academy/blob/main/game_assets/audio/sfx/ORIGINAL-MVP-SFX-LICENSE.txt",
@@ -14,28 +14,28 @@
       "kind": "oneshot",
       "folder": "sfx",
       "file": "tent_zipper_open_short__oneshot_NEW.wav",
-      "sha256": "5bfd23838f92fe420806bf6100bea7dd31d7bdc5586f61395a515a669702e24e"
+      "sha256": "67f6e56be1e77f0994959f4c81bc881cb1f7e52e7cb16590f520011d24c95d4b"
     },
     {
       "name": "tent_zipper_open_long",
       "kind": "oneshot",
       "folder": "sfx",
       "file": "tent_zipper_open_long__oneshot_NEW.wav",
-      "sha256": "831988f96c644fdfd3bc3da8d9fe3a23461681db385ec4aced5473122f92e844"
+      "sha256": "0e72c68e3186ddc883dce0acbb8cfbc3a16979dd929cc1054817ecf0f7b4d2f5"
     },
     {
       "name": "tent_zipper_close_short",
       "kind": "oneshot",
       "folder": "sfx",
       "file": "tent_zipper_close_short__oneshot_NEW.wav",
-      "sha256": "4f1df5bece33f5036d6384ad91c0734310db6a1294b669fc0ba4b4178af2704e"
+      "sha256": "360850c19600861dbd7419cab6000c6a21b93a173ed8c85e91f45afd2d795f8e"
     },
     {
       "name": "tent_zipper_close_long",
       "kind": "oneshot",
       "folder": "sfx",
       "file": "tent_zipper_close_long__oneshot_NEW.wav",
-      "sha256": "64ed1b9d2a6e652985ba53580ba17d523febfc309dde8e4582ee6b6bae7f94f1"
+      "sha256": "e609230ab896f5ad1a60987f6a75271fb9ff55b609ba199fc23c58de623aa3f4"
     },
     {
       "name": "ui_confirm",
@@ -80,5 +80,5 @@
       "sha256": "0dbdbe22f61d98e5d5b88f9d415911a9a42f91059042821c585424f88ed33d9e"
     }
   ],
-  "manifest_sha256": "f43309d5f0dce0a7db6b35ebf4e9e46e8ef3623f6640716010790f2c625ccd78"
+  "manifest_sha256": "83ebec19f08793180d1b34c765a43c2faceaad3127a77191381fb9552b181a36"
 }
