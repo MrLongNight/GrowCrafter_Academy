@@ -45,6 +45,8 @@ class _C01CharacterSpriteState extends State<C01CharacterSprite>
     with SingleTickerProviderStateMixin {
   late final AnimationController _idleController;
 
+  bool _reduceMotion = false;
+
   @override
   void initState() {
     super.initState();
@@ -52,19 +54,32 @@ class _C01CharacterSpriteState extends State<C01CharacterSprite>
       vsync: this,
       duration: const Duration(milliseconds: 2800),
     );
-    if (widget.idleAnimation) {
-      _idleController.repeat();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final reduceMotion = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+    if (_reduceMotion != reduceMotion) {
+      _reduceMotion = reduceMotion;
+    }
+    _syncIdleController();
+  }
+
+  void _syncIdleController() {
+    if (widget.idleAnimation && !_reduceMotion && TickerMode.of(context)) {
+      if (!_idleController.isAnimating) _idleController.repeat();
+    } else if (_idleController.isAnimating) {
+      _idleController.stop();
+      _idleController.reset();
     }
   }
 
   @override
   void didUpdateWidget(covariant C01CharacterSprite oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.idleAnimation && !oldWidget.idleAnimation) {
-      _idleController.repeat();
-    } else if (!widget.idleAnimation && oldWidget.idleAnimation) {
-      _idleController.stop();
-      _idleController.reset();
+    if (widget.idleAnimation != oldWidget.idleAnimation) {
+      _syncIdleController();
     }
   }
 
@@ -84,6 +99,8 @@ class _C01CharacterSpriteState extends State<C01CharacterSprite>
       filterQuality: FilterQuality.values.last,
       errorBuilder: (context, error, stackTrace) => const SizedBox.shrink(),
     );
+
+    if (_reduceMotion) return sprite;
 
     if (widget.walking) {
       final phase = widget.walkPhase;
