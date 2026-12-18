@@ -7,6 +7,9 @@ class SonnissCatalogTests(unittest.TestCase):
         self.assertIn("fans_ventilation", classify("Ventilation Fan Motor Start.wav"))
         self.assertIn("scissors_harvest", classify("Garden Scissors Snips.wav"))
         self.assertEqual(classify("Epic Cinematic Explosion.wav"), [])
+        self.assertNotIn("fans_ventilation", classify("Fantasy Game Inventory.wav"))
+        self.assertNotIn("fans_ventilation", classify("Fan Speed Dial Fast.wav"))
+        self.assertIn("controller_switch_relay", classify("Fan Speed Dial Fast.wav"))
     def test_normalization(self):
         self.assertEqual(norm("Fan—Motor / START"), "fan motor start")
     def test_candidate_selection_is_capped_and_deduplicated(self):
