@@ -101,7 +101,7 @@ class _C01CharacterSpriteState extends State<C01CharacterSprite>
 
   @override
   Widget build(BuildContext context) {
-    final frameIndex = widget.walking &&
+    final frameIndex = !_reduceMotion && widget.walking &&
             widget.walkFrameAssetPaths.length == C01CharacterSprite.walkFrameIds.length
         ? ((widget.walkPhase / (math.pi * 2)) *
                   C01CharacterSprite.walkFrameIds.length)
@@ -125,6 +125,8 @@ class _C01CharacterSpriteState extends State<C01CharacterSprite>
     );
 
     if (_reduceMotion) return sprite;
+
+    if (widget.walking && frameIndex != null) return sprite;
 
     if (widget.walking) {
       final phase = widget.walkPhase;
