@@ -51,6 +51,7 @@ class WalkerCharacter extends StatefulWidget {
     this.initialPosition = const Offset(0.5, 0.88),
     this.characterSprite,
     this.characterLabel,
+    this.onFootstep,
     this.walkDuration = const Duration(milliseconds: 720),
     super.key,
   });
@@ -73,6 +74,9 @@ class WalkerCharacter extends StatefulWidget {
   /// Accessible semantics label for the player character.
   final String? characterLabel;
 
+  /// Called at discrete intervals while the character is walking.
+  final VoidCallback? onFootstep;
+
   /// Duration for a walk over the full normalized stage diagonal.
   final Duration walkDuration;
 
@@ -89,6 +93,8 @@ class _WalkerCharacterState extends State<WalkerCharacter>
   VoidCallback? _pendingAction;
   Widget? _speechBubble;
   bool _facingLeft = false;
+  int _walkStepCount = 1;
+  int _lastFootstepIndex = -1;
 
   @override
   void initState() {
@@ -99,12 +105,15 @@ class _WalkerCharacterState extends State<WalkerCharacter>
     _controller = AnimationController(
       vsync: this,
       duration: widget.walkDuration,
-    )..addStatusListener(_onAnimationStatus);
+    )
+      ..addListener(_onAnimationTick)
+      ..addStatusListener(_onAnimationStatus);
   }
 
   @override
   void dispose() {
     _controller
+      ..removeListener(_onAnimationTick)
       ..removeStatusListener(_onAnimationStatus)
       ..dispose();
     super.dispose();
@@ -116,6 +125,15 @@ class _WalkerCharacterState extends State<WalkerCharacter>
     return Offset.lerp(_walkStart, _walkEnd, progress)!;
   }
 
+  void _onAnimationTick() {
+    if (!_controller.isAnimating || widget.onFootstep == null) return;
+    final stepIndex = (_controller.value * _walkStepCount)
+        .floor()
+        .clamp(0, _walkStepCount - 1);
+    if (stepIndex == _lastFootstepIndex) return;
+    _lastFootstepIndex = stepIndex;
+    widget.onFootstep?.call();
+  }
   void _onAnimationStatus(AnimationStatus status) {
     if (status != AnimationStatus.completed || !mounted) return;
     _position = _walkEnd;
@@ -136,6 +154,8 @@ class _WalkerCharacterState extends State<WalkerCharacter>
     _controller.stop(canceled: false);
     _walkStart = start;
     _walkEnd = target;
+    _walkStepCount = (distance * 8).round().clamp(1, 8);
+    _lastFootstepIndex = -1;
     _pendingAction = onArrive;
     _facingLeft = target.dx < start.dx;
     _speechBubble = speechBubble;
