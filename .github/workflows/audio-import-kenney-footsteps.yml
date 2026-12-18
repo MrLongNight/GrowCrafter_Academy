@@ -1,6 +1,14 @@
 name: "AUDIO · Import Kenney CC0 Footsteps"
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/audio-import-kenney-footsteps.yml
+      - tool/assets/import_kenney_footsteps.py
+      - tool/assets/process_audio.py
+      - tool/assets/test_import_kenney_footsteps.py
   workflow_dispatch:
 permissions:
   contents: write
