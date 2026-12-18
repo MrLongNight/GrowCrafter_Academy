@@ -110,6 +110,19 @@ void main() {
     await tester.pump();
     expect(seedshopOpened, isTrue);
 
+    // Product cards open catalogue-backed details before a purchase.
+    final tentCard = find.byKey(const Key('dmi-growshop-item-tent_t1_01'));
+    await tester.scrollUntilVisible(
+      tentCard,
+      300,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.tap(tentCard);
+    await tester.pumpAndSettle();
+    expect(find.text('Produkt-ID: tent_t1_01'), findsOneWidget);
+    await tester.tap(find.byType(TextButton).last);
+    await tester.pumpAndSettle();
+
     // Starter item tent_t1_01 is unlocked via T1_E02 and can be purchased.
     final buyTent = find.byKey(const Key('dmi-growshop-buy-tent_t1_01'));
     await tester.scrollUntilVisible(
@@ -161,6 +174,15 @@ void main() {
     await pumpAfterAssets(tester);
 
     expect(find.byKey(const Key('s02-seedshop-stage')), findsOneWidget);
+
+    // Offer cards expose catalogue-backed breeder and pack details.
+    final seedCard = find.byKey(const Key('seedshop-item-seed_t1_01'));
+    await tester.ensureVisible(seedCard);
+    await tester.tap(seedCard);
+    await tester.pumpAndSettle();
+    expect(find.text('Produkt-ID: seed_t1_01'), findsOneWidget);
+    await tester.tap(find.byType(TextButton).last);
+    await tester.pumpAndSettle();
 
     // Unlocked feminized seed pack can be purchased.
     final buySeed = find.byKey(const Key('seedshop-buy-seed_t1_01'));

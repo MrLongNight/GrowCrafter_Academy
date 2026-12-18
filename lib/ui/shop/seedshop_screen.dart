@@ -307,6 +307,67 @@ class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
     );
   }
 
+  void _showOfferDetails(
+    BuildContext context,
+    SeedshopService service,
+    GameState game,
+    ProductCatalogProduct product,
+    InventoryEntry? owned,
+  ) {
+    final l10n = AppLocalizations.of(context)!;
+    final breeder = service.catalog.breeders
+        .where((entry) => entry['breeder_id'] == product.breederId)
+        .firstOrNull;
+    final failure = service.canBuy(product.id, game);
+    final specs = product.agronomicSpecs;
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(product.name),
+        content: SizedBox(
+          width: 480,
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text('Produkt-ID: ${product.id}'),
+                Text('Tier: ${product.tier}'),
+                Text('Packungsgröße: ${product.packSize ?? 1}'),
+                if (breeder?['name'] is String)
+                  Text('Breeder: ${breeder!['name']}'),
+                Text(l10n.academy_shell_coins(product.priceCoins)),
+                if (owned != null)
+                  Text(
+                    l10n.seedshop_in_inventory_seeds(
+                      (owned.remainingUnits ?? owned.quantity).round(),
+                    ),
+                  ),
+                if (specs.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  for (final entry in specs.entries)
+                    Text('${entry.key}: ${entry.value}'),
+                ],
+                if (failure != null) ...[
+                  const SizedBox(height: 8),
+                  Text(_failureText(context, failure)),
+                ],
+              ],
+            ),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: Text(
+              MaterialLocalizations.of(dialogContext).closeButtonLabel,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildOfferCard(
     BuildContext context,
     SeedshopService service,
@@ -340,6 +401,7 @@ class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
       key: Key('seedshop-item-${product.id}'),
       margin: const EdgeInsets.only(bottom: 8),
       child: ListTile(
+        onTap: () => _showOfferDetails(context, service, game, product, owned),
         leading: Icon(isClone ? Icons.lock_clock_outlined : Icons.spa_outlined),
         // l10n-ignore: product name and tier from seedshop_catalog.json
         title: Text('${product.name} (Tier ${product.tier})'),
