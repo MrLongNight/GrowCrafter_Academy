@@ -190,7 +190,7 @@ jobs:
         env:
           FORCE_REPROCESS: ${{ inputs.force_reprocess }}
           DRY_RUN: ${{ inputs.dry_run }}
-          KEYING_PIPELINE: ${{ inputs.keying_pipeline }}
+          KEYING_PIPELINE: ${{ inputs.keying_pipeline || 'two-pass' }}
         run: |
           set -Eeuo pipefail
           mkdir -p build/logs
@@ -357,17 +357,17 @@ jobs:
             build/drive_download.log
             build/logs/
             build/step_failure_diagnosis.md
-            game_assets/scenes/${{ inputs.scene_id }}/${{ inputs.scene_id }}_manifest.json
-            game_assets/scenes/${{ inputs.scene_id }}/${{ inputs.scene_id }}_summary.md
+            game_assets/scenes/${{ inputs.scene_id || 'S08_stadtpark' }}/${{ inputs.scene_id }}_manifest.json
+            game_assets/scenes/${{ inputs.scene_id || 'S08_stadtpark' }}/${{ inputs.scene_id }}_summary.md
             build/asset-qa/
-            game_assets/scenes/${{ inputs.scene_id }}/
+            game_assets/scenes/${{ inputs.scene_id || 'S08_stadtpark' }}/
           if-no-files-found: warn
           retention-days: 14
       - name: Commit scene sources and generated processing outputs to main
         id: publish_scene
         if: success() && !cancelled() && inputs.dry_run == false
         env:
-          SCENE_ID: ${{ inputs.scene_id }}
+          SCENE_ID: ${{ inputs.scene_id || 'S08_stadtpark' }}
         run: |
           set -uo pipefail
           mkdir -p build
