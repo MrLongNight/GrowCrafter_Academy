@@ -141,19 +141,37 @@ Alle Audioquellen und QA-Ausgaben liegen zentral unter game_assets/audio/. Szene
 - Das sind zunächst Runtime-Cue-Hooks: Da weiterhin keine `_OK`-Audio-Binaries im Runtime-Ordner liegen, bleibt die Wiedergabe bis zur Lizenz- und Hörfreigabe stumm. Die vorhandenen 40 QA-SFX werden dadurch nicht automatisch freigegeben.
 - Der Runtime-Manifest-Sync sollte vor dem ersten Audio-_OK-Import mit --strict laufen; fehlende oder veraltete Metadatensätze dürfen nicht stillschweigend in den Build gelangen.
 
-## 7a. Vorhandene GitHub-Actions-Audiopipelines
+## 7a. GitHub-Actions-Inventur
 
-Die Audio-Produktion nutzt zuerst die bereits vorhandenen Repository-Workflows; es wird kein kostenpflichtiger externer Generator eingeführt:
+Die GitHub Actions sind in der Oberfläche einheitlich mit dem Präfix `AUDIO ·` benannt. Die drei zuvor abweichenden Anzeigenamen wurden angepasst: ACE-Step, Radio-Pack und Chatterbox-TTS. Die Workflow-Dateien behalten vorerst ihre bisherigen Pfade; es wurden keine Workflows dupliziert oder technisch umgebaut.
 
-- `.github/workflows/audio-import-cc0-sfx.yml`: importiert die ausgewählten PixelArtVFX-SFX unter CC0 1.0 inklusive Lizenztext und README.
-- `.github/workflows/audio-import-water-sfx.yml`: lädt die dokumentierten CC0-Wasserquellen und konvertiert sie nach OGG Vorbis 44,1 kHz mono.
-- `.github/workflows/audio-download-cc0-sources.yml`: lädt ausschließlich in `assets/audio-downloads.json` deklarierte CC0-Archive zur Inspektion.
-- `tool/assets/process_audio.py`: kanonische Verarbeitung und QA für Audioquellen.
-- `.github/workflows/audio-build-original-music.yml`: erzeugt prozedurale Originalmusik ohne externe Samples; Musik bleibt gemäß MVP-Scope Post-MVP.
-- `.github/workflows/generate-music.yml`: ACE-Step-Musikpipeline. Wegen ungeklärter Modellgewichts-Lizenz nicht als freigegebene kommerzielle Produktionsquelle verwenden; außerdem Post-MVP.
-- `.github/workflows/chatterbox-tts.yml`: vorhandene TTS-Pipeline; Voice Generation folgt erst nach Abschluss des MVP-SFX-Pakets und eigener Lizenzprüfung.
+| Workflow-Datei | Anzeigename | Zweck / Output | Einordnung |
+|---|---|---|---|
+| `.github/workflows/audio-import-cc0-sfx.yml` | `AUDIO · Import CC0 SFX` | Importiert 8 PixelArtVFX-CC0-One-Shots (UI, Level-up, Hebel) samt Lizenztext/README nach `game_assets/audio/sfx/*__oneshot_NEW.ogg`. | MVP-SFX-Quelle; nach Metadaten-/Lizenzprüfung und Hör-QA weiterverarbeiten. |
+| `.github/workflows/audio-import-water-sfx.yml` | `AUDIO · Import Water SFX` | Holt Wasser-Gießen und Splash, konvertiert nach OGG Vorbis 44,1 kHz mono, schreibt `__oneshot_NEW` und stellt Originale als Artifact bereit. | MVP-SFX-Quelle; langer Pour ist für den kurzen Gameplay-Trigger ungeeignet und muss geschnitten werden. |
+| `.github/workflows/audio-download-cc0-sources.yml` | `AUDIO · Download CC0 Sources` | Lädt nur in `assets/audio-downloads.json` deklarierte PixelArtVFX-CC0-ZIP-Archive und veröffentlicht sie als Artifact. | Quellenprüfung/Archiv-Download, kein Runtime-Import. |
+| `.github/workflows/audio-collect-review-candidates.yml` | `AUDIO · Collect Review Candidates` | Sammelt Kenney-Interface-/Jingle-Packs, OpenGameArt-Wasser-/Level-up-Packs sowie optionale Incompetech-Tracks; schreibt Kandidaten nach `game_assets/audio/candidates/`. | Review-/Vergleichsbestand; CC-BY-Tracks benötigen Attribution. Kandidaten werden nicht automatisch Runtime. |
+| `.github/workflows/audio-build-original-music.yml` | `AUDIO · Build Original Music` | Erzeugt deterministische prozedurale Instrumentaltracks aus repo-eigenem Synthesizer und validiert Musik-OGGs. | Musik Post-MVP; Workflow nicht für MVP-SFX verwenden. |
+| `.github/workflows/generate-music.yml` | `AUDIO · Generate Music (ACE-Step, QA only / Post-MVP)` | ACE-Step-Generierung, verarbeitet über `tool/assets/process_audio.py`, liefert NEW-Quelle plus QA-OGG als Artifact. | Post-MVP und nicht für kommerzielle Freigabe geeignet, solange die Modellgewichts-Lizenz ungeklärt ist. |
+| `.github/workflows/generate-radio-pack.yml` | `AUDIO · Generate Radio Pack (Post-MVP)` | Generiert vier Radio-Tracks mit ACE-Step und QA-OGG-Artefakten. | Post-MVP; gleiche offene Modelllizenz wie ACE-Step. |
+| `.github/workflows/chatterbox-tts.yml` | `AUDIO · Voice Generation (Chatterbox / Kartoffelbox, Post-MVP)` | Generiert deutsche Sprachclips aus Eingabetext, liefert MP3-Artefakte. | Voice-Phase nach SFX-MVP; Modell-/Checkpoint-Lizenz vor kommerzieller Verwendung separat verifizieren. |
 
-**Wichtig:** Für die noch fehlenden Gameplay-SFX (insbesondere Schritte, Zelt-Zipper und Ernteschnitt) ist in der aktuellen Workflow-Liste kein dedizierter SFX-Generierungsworkflow nachgewiesen. Zuerst vorhandene CC0-Quellen und Importpfade prüfen bzw. erweitern. Keine ElevenLabs-Nutzung, keine kostenpflichtige Generierung und keine ungeprüften Modellgewichte. Import und technische QA ersetzen weiterhin weder Lizenzprüfung pro Datei noch Hörfreigabe.
+**Ergebnis der Inventur:** Es gibt zwei konkrete SFX-Import-Workflows, einen CC0-Quell-Download und einen Kandidaten-Sammler. Es gibt aktuell keinen dedizierten, repo-eigenen SFX-Synthese-Workflow für fehlende Schritte, Zipper, Schere, Stoff/Klett oder Geräteklänge. Die Musikgeneratoren sind keine SFX-Generatoren. TTS ist ebenfalls keine Game-SFX-Pipeline.
+
+**Benennungsregel:** Workflow-Dateien für Game-Audio beginnen mit `audio-`; GitHub-Anzeigenamen beginnen mit `AUDIO ·`. Bereits passende Dateinamen bleiben unverändert. Anzeigenamen ohne Präfix wurden vereinheitlicht. Ein späteres Umbenennen der Workflow-Dateipfade ist nur sinnvoll, wenn alle Verweise/Badges/Dokumentationen geprüft und angepasst werden.
+
+**Lizenz-Gate:** Der Workflow-Name oder ein JSON-Feld `license: CC0-1.0` ist kein eigenständiger Lizenzbeleg. Vor einer kommerziellen Nutzung muss pro Quelldatei die tatsächliche Quelle, Urheber-/Creator-Angabe, Lizenz-URL bzw. mitgelieferte Lizenzdatei und SHA-256 nachvollziehbar sein. Chatterbox/ACE-Step werden bis zur Prüfung ihrer konkreten Modell-/Checkpoint-Lizenzen nicht als kommerziell freigegebene Quellen behandelt.
+
+## 7b. Empfohlener nächster Ablauf
+
+1. **SFX-Bestand inventarisieren und Herkunft auflösen:** Die 10 Basis-SFX und die 30 Alt-SFX getrennt prüfen. Für jeden Take Quelle und Lizenz belegen; die 30 Schritte/Glas/Tür/Soft-Fall-Sounds ohne Herkunftsnachweis bleiben gesperrt.
+2. **CC0-Importe reproduzierbar ausführen:** Zuerst PixelArtVFX-CC0 und Wasser-Workflow nutzen, danach Kandidaten aus Kenney/OpenGameArt gezielt sichten. Kandidaten-Sammler nicht als Freigabe-Automation behandeln.
+3. **Zentrale Audio-QA vereinheitlichen:** Alle NEW-Dateien über `tool/assets/process_audio.py` verarbeiten; technische Reports, Metadaten und SHA-256 erstellen. `assets_meta.json` muss pro Datei `source`, `creator`, `license`, `licenseUrl`/Attribution und Status führen.
+4. **Fehlende P0-SFX gezielt schließen:** Schritte auf den tatsächlich genutzten Oberflächen, Zelt-Zipper, kurzer Wasserfluss/Splash, Ernteschere, Pflanzenpflege. Nur wenn CC0-Bibliotheken keine geeigneten Sounds liefern, einen repo-eigenen synthetischen SFX-Generator als GitHub Action ergänzen (keine externen Modelle oder kostenpflichtigen Dienste).
+5. **Hörfreigabe und Runtime-Sync:** Erst nach Nutzer-Hörprüfung und bestätigter Lizenz auf `_OK` setzen; nur `_OK` nach `game_assets/runtime/audio/` synchronisieren.
+6. **MVP-Audio testen:** Danach In-Game-Test der Szenen-/Interaktions-Cues und Mix-Lautstärke. Erst nach abgeschlossenem SFX-Paket Voice Generation prüfen; Musik/Radio bleiben Post-MVP.
+
+**Priorität:** Schritt 1–3 zuerst; keine Musik-, Radio- oder TTS-Generierung im aktuellen SFX-MVP starten.
 
 ## 8. Qualitäts- und Freigabekriterien
 
