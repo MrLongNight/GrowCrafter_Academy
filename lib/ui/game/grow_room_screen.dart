@@ -1575,3 +1575,4 @@ class _JournalChartPainter extends CustomPainter {
   bool shouldRepaint(covariant _JournalChartPainter oldDelegate) =>
       oldDelegate.samples != samples;
 }
+

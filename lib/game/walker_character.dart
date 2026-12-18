@@ -382,3 +382,4 @@ class _WalkerCharacterState extends State<WalkerCharacter>
     );
   }
 }
+

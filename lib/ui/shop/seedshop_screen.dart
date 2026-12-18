@@ -475,3 +475,4 @@ class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
         _ => AppLocalizations.of(context)!.seedshop_purchase_unavailable,
       };
 }
+

@@ -306,3 +306,4 @@ class _TentRoomPainter extends CustomPainter {
   bool shouldRepaint(covariant _TentRoomPainter oldDelegate) =>
       oldDelegate.isOpen != isOpen;
 }
+
