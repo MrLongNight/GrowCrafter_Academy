@@ -105,48 +105,63 @@ void main() {
   });
 
 
-  testWidgets('C01 selects the six walk frames in specification order', (tester) async {
-    const frames = [
-      'assets/test/c01_f01.webp',
-      'assets/test/c01_f02.webp',
-      'assets/test/c01_f03.webp',
-      'assets/test/c01_f04.webp',
-      'assets/test/c01_f05.webp',
-      'assets/test/c01_f06.webp',
-    ];
+  testWidgets(
+    'C01 selects the six walk frames in specification order',
+    (tester) async {
+      const frames = [
+        'assets/test/c01_f01.webp',
+        'assets/test/c01_f02.webp',
+        'assets/test/c01_f03.webp',
+        'assets/test/c01_f04.webp',
+        'assets/test/c01_f05.webp',
+        'assets/test/c01_f06.webp',
+      ];
 
-    await tester.pumpWidget(
-      const MaterialApp(
-        home: Scaffold(
-          body: C01CharacterSprite(
-            walking: true,
-            walkPhase: 0,
-            walkFrameAssetPaths: frames,
-          ),
-        ),
-      ),
-    );
-    expect(find.byKey(const Key('c01-character-walk-frame-F01')), findsOneWidget);
-
-    for (var index = 1; index < C01CharacterSprite.walkFrameIds.length; index++) {
       await tester.pumpWidget(
-        MaterialApp(
+        const MaterialApp(
           home: Scaffold(
             body: C01CharacterSprite(
               walking: true,
-              walkPhase: index * math.pi / 3,
+              walkPhase: 0,
               walkFrameAssetPaths: frames,
             ),
           ),
         ),
       );
       expect(
-        find.byKey(Key('c01-character-walk-frame-${C01CharacterSprite.walkFrameIds[index]}')),
+        find.byKey(const Key('c01-character-walk-frame-F01')),
         findsOneWidget,
       );
-    }
-    expect(tester.takeException(), isNull);
-  });
+
+      for (
+        var index = 1;
+        index < C01CharacterSprite.walkFrameIds.length;
+        index++
+      ) {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: C01CharacterSprite(
+                walking: true,
+                walkPhase: index * math.pi / 3,
+                walkFrameAssetPaths: frames,
+              ),
+            ),
+          ),
+        );
+        expect(
+          find.byKey(
+            Key(
+              'c01-character-walk-frame-'
+              '${C01CharacterSprite.walkFrameIds[index]}',
+            ),
+          ),
+          findsOneWidget,
+        );
+      }
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   testWidgets('C01 respects the system reduced-motion setting', (tester) async {
     await tester.pumpWidget(
