@@ -52,14 +52,14 @@ void main() {
         _entry(
           'S05_stadtstrasse_01',
           'l2_dynamic',
-          'vehicle_kombi_blue_trans_f${frame.toString().padLeft(2, '0')}.webp',
+          _frameFile('vehicle_kombi_blue_trans_f', frame),
           fps: 8,
           frames: 4,
         ),
         _entry(
           'S05_stadtstrasse_01',
           'l2_dynamic',
-          'vehicle_bike_commuter_trans_f${frame.toString().padLeft(2, '0')}.webp',
+          _frameFile('vehicle_bike_commuter_trans_f', frame),
           fps: 7,
           frames: 4,
         ),
@@ -90,8 +90,14 @@ void main() {
     );
 
     expect(find.byKey(const Key('world-stage-l2-parked-car')), findsOneWidget);
-    expect(find.byKey(const Key('world-stage-l2-vehicle-kombi')), findsOneWidget);
-    expect(find.byKey(const Key('world-stage-l2-vehicle-bike')), findsOneWidget);
+    expect(
+      find.byKey(const Key('world-stage-l2-vehicle-kombi')),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const Key('world-stage-l2-vehicle-bike')),
+      findsOneWidget,
+    );
     expect(find.byKey(const Key('world-stage-l2-pedestrian')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
@@ -144,14 +150,14 @@ void main() {
         _entry(
           'S06_stadtstrasse_02',
           'l2_dynamic',
-          'vehicle_citybus_trans_f${frame.toString().padLeft(2, '0')}.webp',
+          _frameFile('vehicle_citybus_trans_f', frame),
           fps: 8,
           frames: 4,
         ),
         _entry(
           'S06_stadtstrasse_02',
           'l2_dynamic',
-          'vehicle_bikecourier_trans_f${frame.toString().padLeft(2, '0')}.webp',
+          _frameFile('vehicle_bikecourier_trans_f', frame),
           fps: 8,
           frames: 4,
         ),
