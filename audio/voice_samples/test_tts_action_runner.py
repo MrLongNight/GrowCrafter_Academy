@@ -67,11 +67,11 @@ class TtsActionRunnerTests(unittest.TestCase):
 
     def test_persistent_backend_processes_multiple_jobs(self):
         self.backend.write_text(
-            "import json, pathlib, sys\\n"
-            "for line in sys.stdin:\\n"
-            " job=json.loads(line)\\n"
-            " pathlib.Path(job['output_path']).write_bytes(job['text'].encode())\\n"
-            " print(json.dumps({'ok': True}), flush=True)\\n",
+            "import json, pathlib, sys\n"
+            "for line in sys.stdin:\n"
+            " job=json.loads(line)\n"
+            " pathlib.Path(job['output_path']).write_bytes(job['text'].encode())\n"
+            " print(json.dumps({'ok': True}), flush=True)\n",
             encoding="utf-8")
         self.write_matrix([self.job("one", "Hallo"), self.job("two", "Welt")])
         result = self.invoke("--backend-persistent")
