@@ -137,6 +137,12 @@ jobs:
           print("PASS: measured alpha bounds for all 81 approved C01 assets; no anatomical pivots inferred.")
           PY
 
+      - name: Build full-body reference coordinate plate
+        run: |
+          set -euo pipefail
+          python tool/assets/build_c01_reference_grid.py --output build/c01-candidates/calibration/c01_reference_coordinate_plate.png
+          test -s build/c01-candidates/calibration/c01_reference_coordinate_plate.png
+
       - name: Upload isolated C01 candidate package
         if: always()
         uses: actions/upload-artifact@v6
