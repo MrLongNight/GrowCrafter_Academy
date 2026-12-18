@@ -1,3 +1,4 @@
+import 'package:growcrafter_academy/app/audio_service.dart';
 import 'package:growcrafter_academy/game/asset_registry.dart';
 import 'package:growcrafter_academy/game/scene_manager.dart';
 import 'package:growcrafter_academy/game/walker_character.dart';
@@ -113,6 +114,7 @@ class WorldStageScreen extends StatefulWidget {
     this.onStartShift,
     this.onDisposeSurplus,
     this.onOpenGrowRoom,
+    this.onPlayAudio,
     this.canDisposeSurplus = false,
     this.shiftStatusLabel,
     super.key,
@@ -162,6 +164,9 @@ class WorldStageScreen extends StatefulWidget {
 
   /// Opens the interactive grow-room screen.
   final VoidCallback? onOpenGrowRoom;
+
+  /// Plays an audio cue for movement and world interactions.
+  final ValueChanged<AudioCue>? onPlayAudio;
 
   /// Must only be true when the legal dry-weight total exceeds 50 g.
   final bool canDisposeSurplus;
@@ -304,6 +309,14 @@ class _WorldStageScreenState extends State<WorldStageScreen> {
                 child: WalkerCharacter(
                   key: ValueKey<SceneId>(widget.scene),
                   characterLabel: widget.labels.character,
+                  onFootstep: widget.onPlayAudio == null
+                      ? null
+                      : () => widget.onPlayAudio!(switch (widget.scene) {
+                          SceneId.s03Wohnzimmer ||
+                          SceneId.s04SchlafzimmerGrowzelt => AudioCue.footstepWood,
+                          SceneId.s08Stadtpark => AudioCue.footstepGrass,
+                          _ => AudioCue.footstepConcrete,
+                        }),
                   child: stage,
                   hotspots: _hotspots(),
                 ),
