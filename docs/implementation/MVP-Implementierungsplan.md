@@ -914,7 +914,7 @@ Run 50209132215 lud das Kenney-Archiv erfolgreich und bestand den ZIP-Integritä
 
 ### Zentrale Koordinationsprüfung je Workstream (2026-12-18, 06:42 CET)
 
-**Geprüfter Repository-Stand:** `main` = `d2e0058720c1da65405ccc658c51bf23c4907b21` (05:41:30 UTC). Der Commit enthält nur den letzten Gameplay-Dokumentationsabgleich. Für diesen aktuellen HEAD gibt es keinen erfolgreichen Quality- oder APK-Lauf.
+**Geprüfter Code-Stand vor den anschließenden reinen Koordinations-Doku-Commits:** `main` = `d2e0058720c1da65405ccc658c51bf23c4907b21` (05:41:30 UTC). Für diesen Code-Stand gibt es keinen erfolgreichen Quality- oder APK-Lauf; die nachfolgenden Commits dieses Abschnitts ändern ausschließlich den MVP-Plan.
 
 #### Gemeinsames Integrations-Gate
 - **Quality:** Run `50233743991` / #835 auf `8ac62aae` scheitert an `dart format` in `test/game/walker_and_world_stage_test.dart`. Analyze, Tests, Coverage und Guardrails wurden übersprungen. Die Datei ist auf dem geprüften Main weiterhin nicht formatiert. Zuständig ist CHARACTER ANIMATION / C01, nicht Gameplay.
@@ -923,7 +923,7 @@ Run 50209132215 lud das Kenney-Archiv erfolgreich und bestand den ZIP-Integritä
 
 #### AUDIO – W3.3
 - Kenney-Importlauf #4 (`50233886165`) hat das offizielle Archiv geladen, 15 Footstep-Quellen importiert, technische QA bestanden und Provenienz an 15 QA-Datensätze angehängt. Der Commit-Schritt scheiterte an einem Tab am Ende von Zeile 1 in `game_assets/audio/sfx/KENNEY-IMPACT-SOUNDS-LICENSE.txt` (`git diff --cached --check`). Das Normalisierungsskript entfernt den Tab derzeit nicht korrekt.
-- **Nächster Schritt:** Whitespace-Normalisierung so korrigieren, dass echte Tabs und Leerzeichen entfernt werden; Lizenzdatei prüfen; Import-/Commit-Workflow erneut ausführen. Die 15 neuen Dateien bleiben QA-Kandidaten, keine `_OK`- oder Runtime-Freigabe. Danach weitere P0-SFX ergänzen. Voice erst nach vollständiger SFX-QA; Radio/Musik bleiben Post-MVP.
+- **Nächster Schritt:** Whitespace-Normalisierung so korrigieren, dass echte Tabs und Leerzeichen entfernt werden; Lizenzdatei prüfen; Import-/Commit-Workflow erneut ausführen. Die 15 neuen Dateien bleiben QA-Kandidaten, keine `_OK`- oder Runtime-Freigabe. Danach weitere P0-SFX ergänzen: Zipper/Stoff/Klett, Clip- und Rohrlüfter mit Stufen, Controller-Relais/Piep, Wasser-Segmentierung, Schere/Ernte und Dünger-Dosierung. Voice erst nach vollständiger SFX-QA; Radio/Musik bleiben Post-MVP.
 
 #### CHARACTER ANIMATION / C01
 - Die 81 modularen C01-Assets und der Full-Body-Referenzsprite sind bereits im Repository/Runtime vorhanden und im Projektverlauf vom Nutzer freigegeben. Keine erneute Freigabe anfragen und keine bestehenden `_OK`-Assets überschreiben.
