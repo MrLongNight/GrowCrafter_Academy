@@ -98,6 +98,8 @@ def validate_and_import(source: Path, assets_root: Path, *, dry_run: bool = Fals
         records.append({
             "asset_id": asset_id,
             "source_filename": path.name,
+            "source_format": path.suffix.lower().lstrip("."),
+            "source_file_size_bytes": path.stat().st_size,
             "source_sha256": sha256(path),
             "source_width": width,
             "source_height": height,
