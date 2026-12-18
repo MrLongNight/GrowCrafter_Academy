@@ -1,0 +1,242 @@
+{
+  "source": "Sonniss GDC Game Audio Bundle 2026",
+  "source_url": "https://gdc.sonniss.com/",
+  "tracklist_url": "https://docs.google.com/spreadsheets/d/1MkoGwA6FfgNXhye9wLnY0gNLvjEp4H2iYXM1YxMI6Qs/export?format=csv",
+  "license_url": "https://sonniss.com/gdc-bundle-license/",
+  "license_version": "2.0 (effective 2026-08-27)",
+  "license_scope": "Commercial use in finished games/media projects; no attribution; no redistribution as standalone sound effects or sound libraries; no AI/ML training.",
+  "generated_at": "2026-12-18T06:52:10.556999+00:00",
+  "selection_policy": "Filename/library semantic matching against GrowCrafter P0 cues; max four candidates per category; metadata only.",
+  "tracklist_entries": 347,
+  "matched_audio_entries": 20,
+  "selected_candidates": 14,
+  "downloaded_audio_bytes": 0,
+  "archives_downloaded": 0,
+  "range_indexed_archives": 5,
+  "candidates": [
+    {
+      "filename": "Button Arp Twinkle.wav",
+      "library": "User Interface",
+      "supplier": "Cinematic Sound Design",
+      "library_url": "https://sonniss.com/sound-effects/user-interface/",
+      "source_year": "2026",
+      "archive": "Sonniss.com-GDC2026-GameAudioBundle2of5.zip",
+      "member": "Cinematic Sound Design - User Interface/Button Arp Twinkle.wav",
+      "compressed_bytes": 770372,
+      "uncompressed_bytes": 1046414,
+      "crc32": "8b082454",
+      "categories": [
+        "controller_switch_relay"
+      ],
+      "selection_score": 1
+    },
+    {
+      "filename": "COMTelph_Antique Telephone Rotary Dial Number  9_344 Audio_Antiques - Telephone.wav",
+      "library": "Antique Telephone",
+      "supplier": "344 Audio",
+      "library_url": "https://sonniss.com/sound-effects/antique-telephone/",
+      "source_year": "2026",
+      "archive": "Sonniss.com-GDC2026-GameAudioBundle1of5.zip",
+      "member": "344 Audio - Antique Telephone/COMTelph_Antique Telephone Rotary Dial Number  9_344 Audio_Antiques - Telephone.wav",
+      "compressed_bytes": 1166497,
+      "uncompressed_bytes": 1419044,
+      "crc32": "17e570a5",
+      "categories": [
+        "controller_switch_relay"
+      ],
+      "selection_score": 1
+    },
+    {
+      "filename": "MECHLtch_Click Deep Mechanism Latch Button Nearfield Thunk 02_ESM_HDLM.wav",
+      "library": "HD Lock And Mechanism Sound Design Kit",
+      "supplier": "Epic Stock Media",
+      "library_url": "https://sonniss.com/sound-effects/hd-lock-and-mechanism-sound-design-kit/",
+      "source_year": "2026",
+      "archive": "Sonniss.com-GDC2026-GameAudioBundle2of5.zip",
+      "member": "Epic Stock Media - HD Lock And Mechanism Sound Design Kit/MECHLtch_Click Deep Mechanism Latch Button Nearfield Thunk 02_ESM_HDLM.wav",
+      "compressed_bytes": 454332,
+      "uncompressed_bytes": 588596,
+      "crc32": "7db01a06",
+      "categories": [
+        "controller_switch_relay"
+      ],
+      "selection_score": 1
+    },
+    {
+      "filename": "SBvr_Power Button 003.wav",
+      "library": "Vintage Radio",
+      "supplier": "Sonic Bat",
+      "library_url": "https://sonniss.com/sound-effects/vintage-radio/",
+      "source_year": "2026",
+      "archive": "Sonniss.com-GDC2026-GameAudioBundle4of5.zip",
+      "member": "Sonic Bat - Vintage Radio/SBvr_Power Button 003.wav",
+      "compressed_bytes": 561538,
+      "uncompressed_bytes": 603812,
+      "crc32": "162109b3",
+      "categories": [
+        "controller_switch_relay"
+      ],
+      "selection_score": 1
+    },
+    {
+      "filename": "CLOTHFlp_Action Inventory Open Flip Cloth Canvas Bag Slide Light 02_ESM_FG2.wav",
+      "library": "Fantasy Game 2 - Sound Kit for Enchanted Realms",
+      "supplier": "Epic Stock Media",
+      "library_url": "https://sonniss.com/sound-effects/fantasy-game-2-sound-kit-for-enchanted-realms/",
+      "source_year": "2026",
+      "archive": "Sonniss.com-GDC2026-GameAudioBundle2of5.zip",
+      "member": "Epic Stock Media - Fantasy Game 2 - Sound Kit for Enchanted Realms/CLOTHFlp_Action Inventory Open Flip Cloth Canvas Bag Slide Light 02_ESM_FG2.wav",
+      "compressed_bytes": 939348,
+      "uncompressed_bytes": 1000064,
+      "crc32": "7f8647cc",
+      "categories": [
+        "fabric_velcro"
+      ],
+      "selection_score": 2
+    },
+    {
+      "filename": "FOLYClth_ClothMovement24_InMotionAudio_FoleyT-Shirt.wav",
+      "library": "Foley T-Shirt",
+      "supplier": "InMotionAudio",
+      "library_url": "https://sonniss.com/sound-effects/foley-t-shirt/",
+      "source_year": "2026",
+      "archive": "Sonniss.com-GDC2026-GameAudioBundle3of5.zip",
+      "member": "InMotionAudio - Foley T-Shirt/FOLYClth_ClothMovement24_InMotionAudio_FoleyT-Shirt.wav",
+      "compressed_bytes": 1063552,
+      "uncompressed_bytes": 1319446,
+      "crc32": "59c80bf9",
+      "categories": [
+        "fabric_velcro"
+      ],
+      "selection_score": 1
+    },
+    {
+      "filename": "FOLYClth_ClothMovement29_InMotionAudio_FoleyT-Shirt.wav",
+      "library": "Foley T-Shirt",
+      "supplier": "InMotionAudio",
+      "library_url": "https://sonniss.com/sound-effects/foley-t-shirt/",
+      "source_year": "2026",
+      "archive": "Sonniss.com-GDC2026-GameAudioBundle3of5.zip",
+      "member": "InMotionAudio - Foley T-Shirt/FOLYClth_ClothMovement29_InMotionAudio_FoleyT-Shirt.wav",
+      "compressed_bytes": 723416,
+      "uncompressed_bytes": 871798,
+      "crc32": "51e1e1e0",
+      "categories": [
+        "fabric_velcro"
+      ],
+      "selection_score": 1
+    },
+    {
+      "filename": "OBJTape_VelcroRip29_InMotionAudio_Velcro.wav",
+      "library": "Velcro",
+      "supplier": "InMotionAudio",
+      "library_url": "https://sonniss.com/sound-effects/velcro/",
+      "source_year": "2026",
+      "archive": "Sonniss.com-GDC2026-GameAudioBundle3of5.zip",
+      "member": "InMotionAudio - Velcro/OBJTape_VelcroRip29_InMotionAudio_Velcro.wav",
+      "compressed_bytes": 187972,
+      "uncompressed_bytes": 237612,
+      "crc32": "0e85272c",
+      "categories": [
+        "fabric_velcro"
+      ],
+      "selection_score": 1
+    },
+    {
+      "filename": "AMBPubl_Metro Station Entrance Hall Dings Walla Footsteps 01 Women Shopping_ESM_CPS.wav",
+      "library": "Public Spaces - Crowds Walla and Everyday Ambiences",
+      "supplier": "Epic Stock Media",
+      "library_url": "https://sonniss.com/sound-effects/public-spaces-crowds-walla-and-everyday-ambiences/",
+      "source_year": "2026",
+      "archive": "Sonniss.com-GDC2026-GameAudioBundle2of5.zip",
+      "member": "Epic Stock Media - Public Spaces - Crowds Walla and Everyday Ambiences/AMBPubl_Metro Station Entrance Hall Dings Walla Footsteps 01 Women Shopping_ESM_CPS.wav",
+      "compressed_bytes": 46676865,
+      "uncompressed_bytes": 48364560,
+      "crc32": "644fb427",
+      "categories": [
+        "footsteps"
+      ],
+      "selection_score": 1
+    },
+    {
+      "filename": "OBJMisc_Hair Scissor, Snips 4_344 Audio_Barbershop Vol 2.wav",
+      "library": "Barbershop Vol. 2",
+      "supplier": "344 Audio",
+      "library_url": "https://sonniss.com/sound-effects/barbershop-vol-2/",
+      "source_year": "2026",
+      "archive": "Sonniss.com-GDC2026-GameAudioBundle1of5.zip",
+      "member": "344 Audio - Barbershop Vol. 2/OBJMisc_Hair Scissor, Snips 4_344 Audio_Barbershop Vol 2.wav",
+      "compressed_bytes": 1704650,
+      "uncompressed_bytes": 2990174,
+      "crc32": "a9dbebcd",
+      "categories": [
+        "scissors_harvest"
+      ],
+      "selection_score": 2
+    },
+    {
+      "filename": "42 Campfire, Putting Out Fire, Water from Bottle, Variation, Close.wav",
+      "library": "Campfire - Bonfire FX",
+      "supplier": "Ivo Vicic",
+      "library_url": "https://sonniss.com/sound-effects/campfire-bonfire-fx/",
+      "source_year": "2026",
+      "archive": "Sonniss.com-GDC2026-GameAudioBundle3of5.zip",
+      "member": "Ivo Vicic - Campfire - Bonfire FX/42 Campfire, Putting Out Fire, Water from Bottle, Variation, Close.wav",
+      "compressed_bytes": 14711113,
+      "uncompressed_bytes": 17806148,
+      "crc32": "521d4274",
+      "categories": [
+        "water"
+      ],
+      "selection_score": 1
+    },
+    {
+      "filename": "OBJMisc_Spray Bottle, Spray 1_344 Audio_Barbershop Vol 1.wav",
+      "library": "Barbershop Vol. 1",
+      "supplier": "344 Audio",
+      "library_url": "https://sonniss.com/sound-effects/barbershop-vol-1/",
+      "source_year": "2026",
+      "archive": "Sonniss.com-GDC2026-GameAudioBundle1of5.zip",
+      "member": "344 Audio - Barbershop Vol. 1/OBJMisc_Spray Bottle, Spray 1_344 Audio_Barbershop Vol 1.wav",
+      "compressed_bytes": 251762,
+      "uncompressed_bytes": 303404,
+      "crc32": "a3858c03",
+      "categories": [
+        "water"
+      ],
+      "selection_score": 1
+    },
+    {
+      "filename": "SBspa_Water Polo Feminine League Match Presentation 001.wav",
+      "library": "Swimming Pool Ambience",
+      "supplier": "Sonic Bat",
+      "library_url": "https://sonniss.com/sound-effects/swimming-pool-ambience/",
+      "source_year": "2026",
+      "archive": "Sonniss.com-GDC2026-GameAudioBundle4of5.zip",
+      "member": "Sonic Bat - Swimming Pool Ambience/SBspa_Water Polo Feminine League Match Presentation 001.wav",
+      "compressed_bytes": 131791073,
+      "uncompressed_bytes": 142705680,
+      "crc32": "7227f33d",
+      "categories": [
+        "water"
+      ],
+      "selection_score": 1
+    },
+    {
+      "filename": "WATRMisc_Water, Liquid Impact, Bubble, Sci Fi, Hit 04_344 Audio_Elemental Palette Designed Vol 1.wav",
+      "library": "Elemental Palette Designed Vol. 1",
+      "supplier": "344 Audio",
+      "library_url": "https://sonniss.com/sound-effects/elemental-palette-designed-vol-1/",
+      "source_year": "2026",
+      "archive": "Sonniss.com-GDC2026-GameAudioBundle1of5.zip",
+      "member": "344 Audio - Elemental Palette Designed Vol. 1/WATRMisc_Water, Liquid Impact, Bubble, Sci Fi, Hit 04_344 Audio_Elemental Palette Designed Vol 1.wav",
+      "compressed_bytes": 620782,
+      "uncompressed_bytes": 704692,
+      "crc32": "d805678f",
+      "categories": [
+        "water"
+      ],
+      "selection_score": 2
+    }
+  ]
+}
