@@ -133,11 +133,18 @@ def validate_and_import(source: Path, assets_root: Path, *, dry_run: bool = Fals
         if spec["kind"] == "rgba_sheet" and mode not in {"RGBA", "LA"}:
             raise ValueError(f"{asset_id} must contain true alpha; source mode is {mode}")
         if spec["kind"] == "screen_fx":
+            # Screen-FX artwork may touch the canvas edges (rain streaks/glows),
+            # so corner-only checks reject valid assets. Require a predominantly
+            # near-black canvas instead; JPEG compression can lift black to 1–7.
+            import numpy as np
             rgb = image.convert("RGB")
-            corners = ((0, 0), (width - 1, 0), (0, height - 1), (width - 1, height - 1))
-            # JPEG compression can turn pure black into values of 1–7; these remain black for Screen blending.
-            if any(max(rgb.getpixel(point)) > 8 for point in corners):
-                raise ValueError(f"{asset_id} must use a black background for Screen blending")
+            pixels = np.asarray(rgb, dtype=np.uint8)
+            near_black_ratio = float((pixels.max(axis=2) <= 8).mean())
+            if near_black_ratio < 0.50:
+                raise ValueError(
+                    f"{asset_id} must have a predominantly black background for Screen blending "
+                    f"(near-black pixels: {near_black_ratio:.1%}; required: 50.0%)"
+                )
         cols, rows = spec["grid"]
         records.append({
             "asset_id": asset_id,
