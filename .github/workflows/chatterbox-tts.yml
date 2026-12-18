@@ -42,7 +42,7 @@ jobs:
                             if not job.get("voiceReference") or not Path(job["voiceReference"]).is_file()})
           if missing:
               print("::error::Missing legally cleared voice reference files:")
-              print("\\n".join(missing))
+              print("\n".join(missing))
               raise SystemExit(1)
           print(f"Preflight passed: {len(manifest['jobs'])} benchmark jobs.")
           PY
