@@ -75,7 +75,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('destinations without approved runtime art stay locked', (
+  testWidgets('integrated city scenes are selectable while pending scenes stay locked', (
     tester,
   ) async {
     SceneId? selected;
@@ -90,10 +90,7 @@ void main() {
             SceneId.s09JobLager: 'Warehouse',
           },
           disabledReasons: const {
-            SceneId.s05Stadtstrasse01: 'Artwork pending',
-            SceneId.s06Stadtstrasse02: 'Artwork pending',
             SceneId.s07Balkon: 'Artwork pending',
-            SceneId.s08Stadtpark: 'Artwork pending',
             SceneId.s09JobLager: 'Artwork pending',
           },
           currentScene: SceneId.s03Wohnzimmer,
@@ -106,10 +103,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     for (final scene in [
-      SceneId.s05Stadtstrasse01,
-      SceneId.s06Stadtstrasse02,
       SceneId.s07Balkon,
-      SceneId.s08Stadtpark,
       SceneId.s09JobLager,
     ]) {
       await tester.tap(
@@ -117,6 +111,46 @@ void main() {
       );
     }
     expect(selected, isNull);
+    expect(tester.takeException(), isNull);
+  });
+
+    expect(selected, isNull);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('integrated outdoor destinations can be selected', (tester) async {
+    final selected = <SceneId>[];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: CityMapScreen(
+          sceneLabels: const {
+            SceneId.s05Stadtstrasse01: 'Residential street',
+            SceneId.s06Stadtstrasse02: 'Shopping street',
+            SceneId.s08Stadtpark: 'City park',
+          },
+          currentScene: SceneId.s03Wohnzimmer,
+          title: 'City map',
+          backLabel: 'Back',
+          onBack: () {},
+          onSelect: selected.add,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    for (final scene in [
+      SceneId.s05Stadtstrasse01,
+      SceneId.s06Stadtstrasse02,
+      SceneId.s08Stadtpark,
+    ]) {
+      await tester.tap(find.byKey(Key('city-map-destination-${scene.name}')));
+    }
+
+    expect(selected, [
+      SceneId.s05Stadtstrasse01,
+      SceneId.s06Stadtstrasse02,
+      SceneId.s08Stadtpark,
+    ]);
     expect(tester.takeException(), isNull);
   });
 

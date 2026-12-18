@@ -690,10 +690,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
         return CityMapScreen(
           sceneLabels: sceneLabels,
           disabledReasons: {
-            SceneId.s05Stadtstrasse01: pendingArtwork,
-            SceneId.s06Stadtstrasse02: pendingArtwork,
             SceneId.s07Balkon: pendingArtwork,
-            SceneId.s08Stadtpark: pendingArtwork,
             SceneId.s09JobLager: pendingArtwork,
             SceneId.s10Entsorgung: canDisposeSurplus
                 ? pendingArtwork

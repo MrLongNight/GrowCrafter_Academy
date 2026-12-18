@@ -88,6 +88,29 @@ flutter:
     - game_assets/runtime/scenes/S02_seedshop/l1_base/
     - game_assets/runtime/scenes/S02_seedshop/l2_dynamic/
     - game_assets/runtime/scenes/S02_seedshop/l4_fx_light/
+    - game_assets/runtime/scenes/S03_wohnzimmer/l0_behind/
+    - game_assets/runtime/scenes/S03_wohnzimmer/l1_base/
+    - game_assets/runtime/scenes/S03_wohnzimmer/l2_dynamic/
+    - game_assets/runtime/scenes/S03_wohnzimmer/l4_fx_light/
+    - game_assets/runtime/scenes/S04_schlafzimmer_growzelt/l0_behind/
+    - game_assets/runtime/scenes/S04_schlafzimmer_growzelt/l1_base/
+    - game_assets/runtime/scenes/S04_schlafzimmer_growzelt/l2_dynamic/
+    - game_assets/runtime/scenes/S04_schlafzimmer_growzelt/l3_occlusion/
+    - game_assets/runtime/scenes/S04_schlafzimmer_growzelt/l4_fx_light/
+    - game_assets/runtime/scenes/S05_stadtstrasse_01/l0_behind/
+    - game_assets/runtime/scenes/S05_stadtstrasse_01/l1_base/
+    - game_assets/runtime/scenes/S05_stadtstrasse_01/l2_dynamic/
+    - game_assets/runtime/scenes/S05_stadtstrasse_01/l3_occlusion/
+    - game_assets/runtime/scenes/S05_stadtstrasse_01/l4_fx_light/
+    - game_assets/runtime/scenes/S06_stadtstrasse_02/l0_behind/
+    - game_assets/runtime/scenes/S06_stadtstrasse_02/l1_base/
+    - game_assets/runtime/scenes/S06_stadtstrasse_02/l2_dynamic/
+    - game_assets/runtime/scenes/S06_stadtstrasse_02/l3_occlusion/
+    - game_assets/runtime/scenes/S06_stadtstrasse_02/l4_fx_light/
+    - game_assets/runtime/scenes/S08_stadtpark/l1_base/
+    - game_assets/runtime/scenes/S08_stadtpark/l2_dynamic/
+    - game_assets/runtime/scenes/S08_stadtpark/l3_occlusion/
+    - game_assets/runtime/scenes/S08_stadtpark/l4_fx_light/
     - game_assets/runtime/sprites/
     - game_assets/runtime/sprites/characters/C01_character-male/
     - game_assets/runtime/characters/C01_character-male/

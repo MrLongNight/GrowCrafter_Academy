@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/game/asset_registry.dart';
 import 'package:growcrafter_academy/game/growshop_scene_stage.dart';
@@ -68,6 +69,27 @@ void main() {
       if (livingRoomCleanplate != null) {
         expect(livingRoomCleanplate.isApproved, isTrue);
       }
+    });
+
+    test('bundles every approved scene asset and the city map artwork', () async {
+      final assetManifest = await AssetManifest.loadFromAssetBundle(rootBundle);
+      final bundledPaths = assetManifest.listAssets().toSet();
+      final approvedSceneEntries = manifestRegistry.entries.where(
+        (entry) => entry.isApproved && entry.sceneId != null,
+      );
+
+      for (final entry in approvedSceneEntries) {
+        expect(
+          bundledPaths,
+          contains(entry.file),
+          reason: 'Approved scene asset is missing from the APK bundle: ${entry.file}',
+        );
+      }
+
+      expect(
+        bundledPaths,
+        contains('game_assets/scenes/city_map/l1_base/city_master.webp'),
+      );
     });
   });
 
