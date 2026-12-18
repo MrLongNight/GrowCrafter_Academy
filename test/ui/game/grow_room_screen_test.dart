@@ -472,7 +472,7 @@ void main() {
 
   testWidgets('refreshes visible tent equipment when the saved game state changes', (tester) async {
     final container = await pumpGrowRoom(tester);
-    await openTentZone(tester, 'floorPots');
+    await openTentZone(tester, 'lamp');
     expect(find.byKey(const Key('tent-asset-slot-led_t1_01')), findsNothing);
 
     final current = container.read(gameSessionProvider)!;
