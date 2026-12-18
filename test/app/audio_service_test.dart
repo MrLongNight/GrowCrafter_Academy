@@ -36,6 +36,53 @@ final class _Fake implements AudioBackend {
 }
 
 void main() {
+  test('rotates available footstep takes to avoid a fixed repeated step', () async {
+    final fake = _Fake();
+    final first = 'game_assets/runtime/audio/sfx/footstep_wood_001_oneshot.ogg';
+    final second = 'game_assets/runtime/audio/sfx/footstep_wood_003_oneshot.ogg';
+    final service = AudioService(
+      backend: fake,
+      availableAssets: {first, second},
+    );
+
+    await service.play(AudioCue.footstepWood);
+    await service.play(AudioCue.footstepWood);
+
+    expect(fake.played.map((entry) => entry.$1), [first, second]);
+    service.dispose();
+  });
+
+  test('uses the short water splash cue rather than the long water pour', () async {
+    final fake = _Fake();
+    final shortSplash =
+        'game_assets/runtime/audio/sfx/water_splash_oneshot.ogg';
+    final service = AudioService(
+      backend: fake,
+      availableAssets: {
+        shortSplash,
+        'game_assets/runtime/audio/sfx/water_pour_oneshot.ogg',
+      },
+    );
+
+    await service.play(AudioCue.waterSplash);
+
+    expect(fake.played.single.$1, shortSplash);
+    service.dispose();
+  });
+
+  test('resolves dedicated plant and harvest interaction cues', () {
+    const plant = 'game_assets/runtime/audio/sfx/plant_seed_oneshot.ogg';
+    const harvest =
+        'game_assets/runtime/audio/sfx/pruning_shear_snip_oneshot.ogg';
+    final service = AudioService(
+      backend: _Fake(),
+      availableAssets: {plant, harvest},
+    );
+
+    expect(service.resolveCuePath(AudioCue.plantSeed), plant);
+    expect(service.resolveCuePath(AudioCue.harvestSnip), harvest);
+    service.dispose();
+  });
   test('allocates SFX voices round-robin without reusing the active slot first', () {
     final allocator = SfxVoiceAllocator(voiceCount: 3);
     expect(
