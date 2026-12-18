@@ -88,6 +88,9 @@ class C01CharacterSpriteState extends State<C01CharacterSprite>
     }
   }
 
+  /// Whether a one-shot action is currently overriding locomotion.
+  bool get isActionPlaying => _animationPlayer.isActionPlaying;
+
   /// Starts a registered one-shot action, respecting clip priority.
   bool playAction(String actionId, {int? priority}) {
     _animationPlayer.reducedMotion = _reduceMotion;
@@ -113,6 +116,10 @@ class C01CharacterSpriteState extends State<C01CharacterSprite>
     final delta = elapsed - _lastActionElapsed;
     _lastActionElapsed = elapsed;
     _actionPose = _animationPlayer.advance(delta);
+    if (!_animationPlayer.isActionPlaying) {
+      // Do not freeze the final keyframe: let the current idle/walk pose show.
+      _actionPose = null;
+    }
     if (mounted) setState(() {});
   }
 
