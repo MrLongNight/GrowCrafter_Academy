@@ -2924,6 +2924,449 @@
       "output_sha256": "46395e472d8596d5ab90e42b863fc9149f4f6e91d3c6a9f7ad9b7d35349be1aa",
       "processed_at": "2026-12-18T07:43:02.109532+00:00",
       "status": "QA"
+    },
+    "scenes/S08_stadtpark/l1_base/cleanplate__full__raw_NEW.png": {
+      "sha256": "eb1742dc536bf985d33dba12e538fd84867b75b3307eedeb0ac1cec952805022",
+      "processor_version": "2.7.0",
+      "params_hash": "aa440e6864a8beee3c8003f32fa442a8bfe40c0995a1221b575ec1effd5501f5",
+      "render_params_hash": "ee8b2f38e14614ac7dda99fbb381e626d6fb602ad4820c1cf065412b945be2ba",
+      "integration_hash": "1bf8e0f5f4019f50edeb6ad6b533656b544f7d1f48ee47b37f72dc76310b5398",
+      "outputs": [
+        "scenes/S08_stadtpark/l1_base/cleanplate_full"
+      ],
+      "processed_at": "2026-12-18T11:24:37+00:00"
+    },
+    "scenes/S08_stadtpark/l2_dynamic/buddy_alex_idle_handover__loop4x2__l_NEW.png": {
+      "sha256": "5242adb1af824fa9c17da5922d99042ab27e7f06f9be1d3ba5556522eac1a9df",
+      "processor_version": "2.7.0",
+      "params_hash": "2f9c96e3b110679e66204e9382ac3021d504b08d84b37b365510fbd17232f7f4",
+      "render_params_hash": "b27a1d2c6b6be72986593bf7f0505eb01fc7c942119acd67198d718ba07a748a",
+      "integration_hash": "57b1dc6701157865acd97d2634fe04ed3e718e0f02d86a05f2bb3f65efe2ec14",
+      "outputs": [
+        "scenes/S08_stadtpark/l2_dynamic/buddy_alex_idle_handover_trans_g01_f01",
+        "scenes/S08_stadtpark/l2_dynamic/buddy_alex_idle_handover_trans_g01_f02",
+        "scenes/S08_stadtpark/l2_dynamic/buddy_alex_idle_handover_trans_g01_f03",
+        "scenes/S08_stadtpark/l2_dynamic/buddy_alex_idle_handover_trans_g01_f04",
+        "scenes/S08_stadtpark/l2_dynamic/buddy_alex_idle_handover_trans_g02_f01",
+        "scenes/S08_stadtpark/l2_dynamic/buddy_alex_idle_handover_trans_g02_f02",
+        "scenes/S08_stadtpark/l2_dynamic/buddy_alex_idle_handover_trans_g02_f03",
+        "scenes/S08_stadtpark/l2_dynamic/buddy_alex_idle_handover_trans_g02_f04"
+      ],
+      "processed_at": "2026-12-18T11:24:37+00:00"
+    },
+    "scenes/S08_stadtpark/l2_dynamic/buddy_alex_sit_stealth__loop4x2__l_NEW.png": {
+      "sha256": "b496b263bb7715824776e79ba3678370e23657164858d9f715409d712db55a27",
+      "processor_version": "2.7.0",
+      "params_hash": "e89b143357689ba88821a32480aff981aec37cb4c07d7f4bd72cf38f9df967a8",
+      "render_params_hash": "b27a1d2c6b6be72986593bf7f0505eb01fc7c942119acd67198d718ba07a748a",
+      "integration_hash": "61d57e9830ba0d70b0dfce692928f168647faea6a528d4e7d454c7648f008f46",
+      "outputs": [
+        "scenes/S08_stadtpark/l2_dynamic/buddy_alex_sit_stealth_trans_g01_f01",
+        "scenes/S08_stadtpark/l2_dynamic/buddy_alex_sit_stealth_trans_g01_f02",
+        "scenes/S08_stadtpark/l2_dynamic/buddy_alex_sit_stealth_trans_g01_f03",
+        "scenes/S08_stadtpark/l2_dynamic/buddy_alex_sit_stealth_trans_g01_f04",
+        "scenes/S08_stadtpark/l2_dynamic/buddy_alex_sit_stealth_trans_g02_f01",
+        "scenes/S08_stadtpark/l2_dynamic/buddy_alex_sit_stealth_trans_g02_f02",
+        "scenes/S08_stadtpark/l2_dynamic/buddy_alex_sit_stealth_trans_g02_f03",
+        "scenes/S08_stadtpark/l2_dynamic/buddy_alex_sit_stealth_trans_g02_f04"
+      ],
+      "processed_at": "2026-12-18T11:24:37+00:00"
+    },
+    "scenes/S08_stadtpark/l2_dynamic/buddy_alex_walk__loop3x2__l_NEW.png": {
+      "sha256": "425e0504b3db12a381dbbcb3ae1589511cde5a78652f194c44445967f62cf90b",
+      "processor_version": "2.7.0",
+      "params_hash": "9297c02e8204067aa96aa1b9b8b519cb5f04a8aff35c58c10aa3e5f8f5cf71de",
+      "render_params_hash": "5f708577bf3928413b2b63623a304c7bed6f939746b6e6ad888ae92c1d16cbe4",
+      "integration_hash": "88f620f6c33be70d4c5ce01a2780fb6a064c4acb10fec91c3089981ca5c6ff0a",
+      "outputs": [
+        "scenes/S08_stadtpark/l2_dynamic/buddy_alex_walk_trans_f01",
+        "scenes/S08_stadtpark/l2_dynamic/buddy_alex_walk_trans_f02",
+        "scenes/S08_stadtpark/l2_dynamic/buddy_alex_walk_trans_f03",
+        "scenes/S08_stadtpark/l2_dynamic/buddy_alex_walk_trans_f04",
+        "scenes/S08_stadtpark/l2_dynamic/buddy_alex_walk_trans_f05",
+        "scenes/S08_stadtpark/l2_dynamic/buddy_alex_walk_trans_f06"
+      ],
+      "processed_at": "2026-12-18T11:24:37+00:00"
+    },
+    "scenes/S08_stadtpark/l2_dynamic/buddy_marco_sit_run__loop4x2__l_NEW.png": {
+      "sha256": "e3381eeb39d71658b5c237c8a28c518a0ded581b0178c296b82dab72eb53bb1c",
+      "processor_version": "2.7.0",
+      "params_hash": "5dc45c7b93c01b68d8f9615743ef7ac0809af93dfaeeb2223e8efbff90af57e5",
+      "render_params_hash": "b27a1d2c6b6be72986593bf7f0505eb01fc7c942119acd67198d718ba07a748a",
+      "integration_hash": "438a568c351529f93464e7a385349c5e1814eb8179d51e0b0fbdcc70a55f94f8",
+      "outputs": [
+        "scenes/S08_stadtpark/l2_dynamic/buddy_marco_sit_run_trans_g01_f01",
+        "scenes/S08_stadtpark/l2_dynamic/buddy_marco_sit_run_trans_g01_f02",
+        "scenes/S08_stadtpark/l2_dynamic/buddy_marco_sit_run_trans_g01_f03",
+        "scenes/S08_stadtpark/l2_dynamic/buddy_marco_sit_run_trans_g01_f04",
+        "scenes/S08_stadtpark/l2_dynamic/buddy_marco_sit_run_trans_g02_f01",
+        "scenes/S08_stadtpark/l2_dynamic/buddy_marco_sit_run_trans_g02_f02",
+        "scenes/S08_stadtpark/l2_dynamic/buddy_marco_sit_run_trans_g02_f03",
+        "scenes/S08_stadtpark/l2_dynamic/buddy_marco_sit_run_trans_g02_f04"
+      ],
+      "processed_at": "2026-12-18T11:24:37+00:00"
+    },
+    "scenes/S08_stadtpark/l2_dynamic/buddy_marco_states__loop4x2__l_NEW.png": {
+      "sha256": "3cb2943977201b37dc1dac38aa79324aebd24367d158594ede0f4091a8e14b37",
+      "processor_version": "2.7.0",
+      "params_hash": "e1f4d5c86ec99d93208e08fd682f11b44d1f74ad90f28df232d46877f43a79a1",
+      "render_params_hash": "b27a1d2c6b6be72986593bf7f0505eb01fc7c942119acd67198d718ba07a748a",
+      "integration_hash": "b59a3e23b0cd22e26468a0333812f826833b0f2306f88d33902bd465b9a2bb7a",
+      "outputs": [
+        "scenes/S08_stadtpark/l2_dynamic/buddy_marco_states_trans_g01_f01",
+        "scenes/S08_stadtpark/l2_dynamic/buddy_marco_states_trans_g01_f02",
+        "scenes/S08_stadtpark/l2_dynamic/buddy_marco_states_trans_g01_f03",
+        "scenes/S08_stadtpark/l2_dynamic/buddy_marco_states_trans_g01_f04",
+        "scenes/S08_stadtpark/l2_dynamic/buddy_marco_states_trans_g02_f01",
+        "scenes/S08_stadtpark/l2_dynamic/buddy_marco_states_trans_g02_f02",
+        "scenes/S08_stadtpark/l2_dynamic/buddy_marco_states_trans_g02_f03",
+        "scenes/S08_stadtpark/l2_dynamic/buddy_marco_states_trans_g02_f04"
+      ],
+      "processed_at": "2026-12-18T11:24:37+00:00"
+    },
+    "scenes/S08_stadtpark/l2_dynamic/buddy_sam_sit_walk__loop4x2__l_NEW.png": {
+      "sha256": "51d2be2cc6f20c7b41d9713baaeae7d2db9b35e48f6e52ed27b9f826d08904f4",
+      "processor_version": "2.7.0",
+      "params_hash": "0292e6e6e98e2aefbb78ce94d9e4f0b7ee53738ddf30d883e19aafa0b32fcb07",
+      "render_params_hash": "b27a1d2c6b6be72986593bf7f0505eb01fc7c942119acd67198d718ba07a748a",
+      "integration_hash": "94dd6ea61e084d42724163489cdce1551843811da5e58a56532b94b15d598451",
+      "outputs": [
+        "scenes/S08_stadtpark/l2_dynamic/buddy_sam_sit_walk_trans_g01_f01",
+        "scenes/S08_stadtpark/l2_dynamic/buddy_sam_sit_walk_trans_g01_f02",
+        "scenes/S08_stadtpark/l2_dynamic/buddy_sam_sit_walk_trans_g01_f03",
+        "scenes/S08_stadtpark/l2_dynamic/buddy_sam_sit_walk_trans_g01_f04",
+        "scenes/S08_stadtpark/l2_dynamic/buddy_sam_sit_walk_trans_g02_f01",
+        "scenes/S08_stadtpark/l2_dynamic/buddy_sam_sit_walk_trans_g02_f02",
+        "scenes/S08_stadtpark/l2_dynamic/buddy_sam_sit_walk_trans_g02_f03",
+        "scenes/S08_stadtpark/l2_dynamic/buddy_sam_sit_walk_trans_g02_f04"
+      ],
+      "processed_at": "2026-12-18T11:24:37+00:00"
+    },
+    "scenes/S08_stadtpark/l2_dynamic/buddy_sam_states__loop4x2__l_NEW.png": {
+      "sha256": "22c43b13508650f3d4fd2b14a7a075e96188414a62f191c3b594f6fc5fed6fcf",
+      "processor_version": "2.7.0",
+      "params_hash": "d241e1f877464495f76bd21d2c413ca01968e61344364a37205bbc1b5a31a62d",
+      "render_params_hash": "b27a1d2c6b6be72986593bf7f0505eb01fc7c942119acd67198d718ba07a748a",
+      "integration_hash": "263577b30bebb8a42a4d4f40fe39f3f36200c54f0a9cb52260ae8170fc51b4c6",
+      "outputs": [
+        "scenes/S08_stadtpark/l2_dynamic/buddy_sam_states_trans_g01_f01",
+        "scenes/S08_stadtpark/l2_dynamic/buddy_sam_states_trans_g01_f02",
+        "scenes/S08_stadtpark/l2_dynamic/buddy_sam_states_trans_g01_f03",
+        "scenes/S08_stadtpark/l2_dynamic/buddy_sam_states_trans_g01_f04",
+        "scenes/S08_stadtpark/l2_dynamic/buddy_sam_states_trans_g02_f01",
+        "scenes/S08_stadtpark/l2_dynamic/buddy_sam_states_trans_g02_f02",
+        "scenes/S08_stadtpark/l2_dynamic/buddy_sam_states_trans_g02_f03",
+        "scenes/S08_stadtpark/l2_dynamic/buddy_sam_states_trans_g02_f04"
+      ],
+      "processed_at": "2026-12-18T11:24:37+00:00"
+    },
+    "scenes/S08_stadtpark/l2_dynamic/handover_props_s__grid4x2__s_NEW.png": {
+      "sha256": "1cbf2c43cc7a288bf7ed2446168961a72b6900df26d424144784b90a84c864be",
+      "processor_version": "2.7.0",
+      "params_hash": "fcbf123e6ef8eef0d03ee09d6bb1269f6445fd5f47665710c24e5db397fcaae3",
+      "render_params_hash": "0fb16b1a95384e9f749fc0295b614f50b98457f749a6af60bb0d839c463473bf",
+      "integration_hash": "860ad1d28f248e904bc5a54e376755584aa96aa6cb77326007ac720fc56f9e18",
+      "outputs": [
+        "scenes/S08_stadtpark/l2_dynamic/handover_props_s_01_trans",
+        "scenes/S08_stadtpark/l2_dynamic/handover_props_s_02_trans",
+        "scenes/S08_stadtpark/l2_dynamic/handover_props_s_03_trans",
+        "scenes/S08_stadtpark/l2_dynamic/handover_props_s_04_trans",
+        "scenes/S08_stadtpark/l2_dynamic/handover_props_s_05_trans",
+        "scenes/S08_stadtpark/l2_dynamic/handover_props_s_06_trans",
+        "scenes/S08_stadtpark/l2_dynamic/handover_props_s_07_trans",
+        "scenes/S08_stadtpark/l2_dynamic/handover_props_s_08_trans"
+      ],
+      "processed_at": "2026-12-18T11:24:37+00:00"
+    },
+    "scenes/S08_stadtpark/l2_dynamic/hangout_furniture_m__grid3x2__m_NEW.png": {
+      "sha256": "069e42710bd96c0dcb9a118d93f2c7533d20121fe6f7623bcf5735fd53b4f044",
+      "processor_version": "2.7.0",
+      "params_hash": "82b845ba07446d2963feb97493299fe0a03b4554a1ef2b676c32facdc26aea23",
+      "render_params_hash": "8815dc04c9c27f2d3b57aeb47df9fa8c60b3e2a69e2b285fee4119dfa5bc137c",
+      "integration_hash": "63a133b8bc6ea8ad3783bdad7b446f4b703ebbe06f40342071f09de9b76abd85",
+      "outputs": [
+        "scenes/S08_stadtpark/l2_dynamic/hangout_furniture_m_01_trans",
+        "scenes/S08_stadtpark/l2_dynamic/hangout_furniture_m_02_trans",
+        "scenes/S08_stadtpark/l2_dynamic/hangout_furniture_m_03_trans",
+        "scenes/S08_stadtpark/l2_dynamic/hangout_furniture_m_04_trans",
+        "scenes/S08_stadtpark/l2_dynamic/hangout_furniture_m_05_trans",
+        "scenes/S08_stadtpark/l2_dynamic/hangout_furniture_m_06_trans"
+      ],
+      "processed_at": "2026-12-18T11:24:37+00:00"
+    },
+    "scenes/S08_stadtpark/l2_dynamic/hangout_prop_loops__loop4x2__s_NEW.png": {
+      "sha256": "54a09bd4dd13fc9109765e746cfa99e8c340a64cd206ca5a1cf1e2e1dd5cfa4b",
+      "processor_version": "2.7.0",
+      "params_hash": "96f843264919b88be00977a6accfc6352213ce6f780827943d7ea493bdc85d08",
+      "render_params_hash": "56249d86589ee5a58bae8d500acdb80ee6d1be4c5914aaf4fcaa3772501d097c",
+      "integration_hash": "5ea87b383aad111189a47a1940152880b257d771d7315ea549fd956b9302801d",
+      "outputs": [
+        "scenes/S08_stadtpark/l2_dynamic/hangout_prop_loops_trans_g01_f01",
+        "scenes/S08_stadtpark/l2_dynamic/hangout_prop_loops_trans_g01_f02",
+        "scenes/S08_stadtpark/l2_dynamic/hangout_prop_loops_trans_g01_f03",
+        "scenes/S08_stadtpark/l2_dynamic/hangout_prop_loops_trans_g01_f04",
+        "scenes/S08_stadtpark/l2_dynamic/hangout_prop_loops_trans_g02_f01",
+        "scenes/S08_stadtpark/l2_dynamic/hangout_prop_loops_trans_g02_f02",
+        "scenes/S08_stadtpark/l2_dynamic/hangout_prop_loops_trans_g02_f03",
+        "scenes/S08_stadtpark/l2_dynamic/hangout_prop_loops_trans_g02_f04"
+      ],
+      "processed_at": "2026-12-18T11:24:37+00:00"
+    },
+    "scenes/S08_stadtpark/l2_dynamic/hangout_structures_xl__grid2x1__xl_NEW.png": {
+      "sha256": "5fb85fac9b3d3b4d6b86c72a2e95b9915ccbb80f6e6fac6990cea18af0cc33c1",
+      "processor_version": "2.7.0",
+      "params_hash": "b098f937207c8addef362d0388953ed4677287a11c23eed8f9cbd213c6c689c0",
+      "render_params_hash": "02ecf32425499bf1c1a1ae6bde2a36f125715126ba7bcc4f4c707ec29ff50639",
+      "integration_hash": "d57f7e9e2fcc50e6945c80b5cf35d0067b46372f90af5026c5d0d6574989c2ab",
+      "outputs": [
+        "scenes/S08_stadtpark/l2_dynamic/hangout_structures_xl_01_trans",
+        "scenes/S08_stadtpark/l2_dynamic/hangout_structures_xl_02_trans"
+      ],
+      "processed_at": "2026-12-18T11:24:37+00:00"
+    },
+    "scenes/S08_stadtpark/l2_dynamic/park_ambient_leaves_moths__loop4x2__s_NEW.png": {
+      "sha256": "54617b4fcb0cafc3147926c6beaca26282d000118660e24c8ab14e010eced950",
+      "processor_version": "2.7.0",
+      "params_hash": "6f66280c55dec7583f82f10653f011c773db6a51f5dfb5c9267ffd0f1f32762a",
+      "render_params_hash": "56249d86589ee5a58bae8d500acdb80ee6d1be4c5914aaf4fcaa3772501d097c",
+      "integration_hash": "c9a3c295444030e8d470e358551dc0d5a7a14a84562faf15deeb263d22c60832",
+      "outputs": [
+        "scenes/S08_stadtpark/l2_dynamic/park_ambient_leaves_moths_trans_g01_f01",
+        "scenes/S08_stadtpark/l2_dynamic/park_ambient_leaves_moths_trans_g01_f02",
+        "scenes/S08_stadtpark/l2_dynamic/park_ambient_leaves_moths_trans_g01_f03",
+        "scenes/S08_stadtpark/l2_dynamic/park_ambient_leaves_moths_trans_g01_f04",
+        "scenes/S08_stadtpark/l2_dynamic/park_ambient_leaves_moths_trans_g02_f01",
+        "scenes/S08_stadtpark/l2_dynamic/park_ambient_leaves_moths_trans_g02_f02",
+        "scenes/S08_stadtpark/l2_dynamic/park_ambient_leaves_moths_trans_g02_f03",
+        "scenes/S08_stadtpark/l2_dynamic/park_ambient_leaves_moths_trans_g02_f04"
+      ],
+      "processed_at": "2026-12-18T11:24:37+00:00"
+    },
+    "scenes/S08_stadtpark/l2_dynamic/park_ambient_loops__loop4x2__s_NEW.png": {
+      "sha256": "033b32b1d9c79f1cae7db650cc8c7d1c333f47893359148b95e4eec2264b9b1f",
+      "processor_version": "2.7.0",
+      "params_hash": "96d118742003877ad522d1b39b49a6956c8351aef09b12600384287d2b73f7ac",
+      "render_params_hash": "56249d86589ee5a58bae8d500acdb80ee6d1be4c5914aaf4fcaa3772501d097c",
+      "integration_hash": "02ace8aea8dacb7981cb46d1d56bc5f79326d9a13bf43ad1bf9b3f7460c5f218",
+      "outputs": [
+        "scenes/S08_stadtpark/l2_dynamic/park_ambient_loops_trans_g01_f01",
+        "scenes/S08_stadtpark/l2_dynamic/park_ambient_loops_trans_g01_f02",
+        "scenes/S08_stadtpark/l2_dynamic/park_ambient_loops_trans_g01_f03",
+        "scenes/S08_stadtpark/l2_dynamic/park_ambient_loops_trans_g01_f04",
+        "scenes/S08_stadtpark/l2_dynamic/park_ambient_loops_trans_g02_f01",
+        "scenes/S08_stadtpark/l2_dynamic/park_ambient_loops_trans_g02_f02",
+        "scenes/S08_stadtpark/l2_dynamic/park_ambient_loops_trans_g02_f03",
+        "scenes/S08_stadtpark/l2_dynamic/park_ambient_loops_trans_g02_f04"
+      ],
+      "processed_at": "2026-12-18T11:24:37+00:00"
+    },
+    "scenes/S08_stadtpark/l2_dynamic/park_animals_squirrel_bird__loop4x2__s_NEW.png": {
+      "sha256": "493132de5da3c820432b34e7c1c1317a37260ad850ee7322ec42bb3759eda3ee",
+      "processor_version": "2.7.0",
+      "params_hash": "d08504d1fb779907397dc49cbf24277f87291a297dd59e4909703035b4bfb8ba",
+      "render_params_hash": "56249d86589ee5a58bae8d500acdb80ee6d1be4c5914aaf4fcaa3772501d097c",
+      "integration_hash": "43e43819d51d253523f0c100bd56cc99950f503805290506e08d009c8417bb16",
+      "outputs": [
+        "scenes/S08_stadtpark/l2_dynamic/park_animals_squirrel_bird_trans_g01_f01",
+        "scenes/S08_stadtpark/l2_dynamic/park_animals_squirrel_bird_trans_g01_f02",
+        "scenes/S08_stadtpark/l2_dynamic/park_animals_squirrel_bird_trans_g01_f03",
+        "scenes/S08_stadtpark/l2_dynamic/park_animals_squirrel_bird_trans_g01_f04",
+        "scenes/S08_stadtpark/l2_dynamic/park_animals_squirrel_bird_trans_g02_f01",
+        "scenes/S08_stadtpark/l2_dynamic/park_animals_squirrel_bird_trans_g02_f02",
+        "scenes/S08_stadtpark/l2_dynamic/park_animals_squirrel_bird_trans_g02_f03",
+        "scenes/S08_stadtpark/l2_dynamic/park_animals_squirrel_bird_trans_g02_f04"
+      ],
+      "processed_at": "2026-12-18T11:24:37+00:00"
+    },
+    "scenes/S08_stadtpark/l2_dynamic/park_trees_cover_xl__grid3x1__xl_NEW.png": {
+      "sha256": "87b2d13e1639d2379c6a1a27f96deedd6efbe1028e8065240015b4bac642ec69",
+      "processor_version": "2.7.0",
+      "params_hash": "f35a7cfbfa0dec3b84fecd94ff9c3c3833111e93257053487ccc68439c81b941",
+      "render_params_hash": "f3584e44ff807a6ac1589d383a2b417f763e6ae79ab6a538efbb9dd7c6e6f16a",
+      "integration_hash": "b38e88d69cede0979020ea499b11879eb30c0f4abe2feae2df149f6284bb89f9",
+      "outputs": [
+        "scenes/S08_stadtpark/l2_dynamic/park_trees_cover_xl_01_trans",
+        "scenes/S08_stadtpark/l2_dynamic/park_trees_cover_xl_02_trans",
+        "scenes/S08_stadtpark/l2_dynamic/park_trees_cover_xl_03_trans"
+      ],
+      "processed_at": "2026-12-18T11:24:37+00:00"
+    },
+    "scenes/S08_stadtpark/l2_dynamic/patrol_officer_inspect__loop4x2__l_NEW.png": {
+      "sha256": "f92b5a50bf9a77213723a7edeebd86b91955d8b52cbbe9a05071cfc11e2b0041",
+      "processor_version": "2.7.0",
+      "params_hash": "98a51dce25b0a8649c89a457cf4fc31cdcdce0215665561fd8e18660e1afdd3c",
+      "render_params_hash": "b27a1d2c6b6be72986593bf7f0505eb01fc7c942119acd67198d718ba07a748a",
+      "integration_hash": "fe3d599602a6d153fe315d0211cbca0ea79b3a4b1dd0416474067108b85c69f3",
+      "outputs": [
+        "scenes/S08_stadtpark/l2_dynamic/patrol_officer_inspect_trans_g01_f01",
+        "scenes/S08_stadtpark/l2_dynamic/patrol_officer_inspect_trans_g01_f02",
+        "scenes/S08_stadtpark/l2_dynamic/patrol_officer_inspect_trans_g01_f03",
+        "scenes/S08_stadtpark/l2_dynamic/patrol_officer_inspect_trans_g01_f04",
+        "scenes/S08_stadtpark/l2_dynamic/patrol_officer_inspect_trans_g02_f01",
+        "scenes/S08_stadtpark/l2_dynamic/patrol_officer_inspect_trans_g02_f02",
+        "scenes/S08_stadtpark/l2_dynamic/patrol_officer_inspect_trans_g02_f03",
+        "scenes/S08_stadtpark/l2_dynamic/patrol_officer_inspect_trans_g02_f04"
+      ],
+      "processed_at": "2026-12-18T11:24:37+00:00"
+    },
+    "scenes/S08_stadtpark/l2_dynamic/patrol_officer_night_walk__loop3x2__l_NEW.png": {
+      "sha256": "6369cd0e97c7c2471db6a5427b7794e50970d1bb9aa64c876c63c0aa41eeffc1",
+      "processor_version": "2.7.0",
+      "params_hash": "0f050c49f36a5d44254b5345903537e6f1c2d77b2e945ae4365fcc254cd5d806",
+      "render_params_hash": "5f708577bf3928413b2b63623a304c7bed6f939746b6e6ad888ae92c1d16cbe4",
+      "integration_hash": "52958ff71ca486ce07527a77d1380b7073a42862aa3c25da7b2124daa7cd1610",
+      "outputs": [
+        "scenes/S08_stadtpark/l2_dynamic/patrol_officer_night_walk_trans_f01",
+        "scenes/S08_stadtpark/l2_dynamic/patrol_officer_night_walk_trans_f02",
+        "scenes/S08_stadtpark/l2_dynamic/patrol_officer_night_walk_trans_f03",
+        "scenes/S08_stadtpark/l2_dynamic/patrol_officer_night_walk_trans_f04",
+        "scenes/S08_stadtpark/l2_dynamic/patrol_officer_night_walk_trans_f05",
+        "scenes/S08_stadtpark/l2_dynamic/patrol_officer_night_walk_trans_f06"
+      ],
+      "processed_at": "2026-12-18T11:24:37+00:00"
+    },
+    "scenes/S08_stadtpark/l2_dynamic/patrol_officer_walk__loop3x2__l_NEW.png": {
+      "sha256": "42dbc81ba27e18299621bbc4ef570a605165f6d4ecfe78311649f67519095b51",
+      "processor_version": "2.7.0",
+      "params_hash": "efa8ab03ff63856df9914f0f9466db9f43e624fb35c3f2d61e3c21944183394e",
+      "render_params_hash": "5f708577bf3928413b2b63623a304c7bed6f939746b6e6ad888ae92c1d16cbe4",
+      "integration_hash": "1cbc700b76fb561ad732e3e62402c03efde267d0c6782f80f3cdd97cf990f04c",
+      "outputs": [
+        "scenes/S08_stadtpark/l2_dynamic/patrol_officer_walk_trans_f01",
+        "scenes/S08_stadtpark/l2_dynamic/patrol_officer_walk_trans_f02",
+        "scenes/S08_stadtpark/l2_dynamic/patrol_officer_walk_trans_f03",
+        "scenes/S08_stadtpark/l2_dynamic/patrol_officer_walk_trans_f04",
+        "scenes/S08_stadtpark/l2_dynamic/patrol_officer_walk_trans_f05",
+        "scenes/S08_stadtpark/l2_dynamic/patrol_officer_walk_trans_f06"
+      ],
+      "processed_at": "2026-12-18T11:24:37+00:00"
+    },
+    "scenes/S08_stadtpark/l2_dynamic/risk_stealth_icons_xs__grid4x3__xs_NEW.png": {
+      "sha256": "e683e7b865836f8a45e37fcc053f90704c35726ef22494d2558b8dc48f3ba846",
+      "processor_version": "2.7.0",
+      "params_hash": "561b6c9dd717e9a728cff14d9044ce3c29d1fb868003c1ed6ad327ad836e6942",
+      "render_params_hash": "14e61f0ce4e95f82a9a39216b2e5e5c3c2680c1dc1522a7a648a323e804fab9f",
+      "integration_hash": "fa5cd3ff456985dfc315de43efcc7e4a845b3736d458e3813c1a5947b1becb43",
+      "outputs": [
+        "scenes/S08_stadtpark/l2_dynamic/risk_stealth_icons_xs_01_trans",
+        "scenes/S08_stadtpark/l2_dynamic/risk_stealth_icons_xs_02_trans",
+        "scenes/S08_stadtpark/l2_dynamic/risk_stealth_icons_xs_03_trans",
+        "scenes/S08_stadtpark/l2_dynamic/risk_stealth_icons_xs_04_trans",
+        "scenes/S08_stadtpark/l2_dynamic/risk_stealth_icons_xs_05_trans",
+        "scenes/S08_stadtpark/l2_dynamic/risk_stealth_icons_xs_06_trans",
+        "scenes/S08_stadtpark/l2_dynamic/risk_stealth_icons_xs_07_trans",
+        "scenes/S08_stadtpark/l2_dynamic/risk_stealth_icons_xs_08_trans",
+        "scenes/S08_stadtpark/l2_dynamic/risk_stealth_icons_xs_09_trans",
+        "scenes/S08_stadtpark/l2_dynamic/risk_stealth_icons_xs_10_trans",
+        "scenes/S08_stadtpark/l2_dynamic/risk_stealth_icons_xs_11_trans",
+        "scenes/S08_stadtpark/l2_dynamic/risk_stealth_icons_xs_12_trans"
+      ],
+      "processed_at": "2026-12-18T11:24:37+00:00"
+    },
+    "scenes/S08_stadtpark/l2_dynamic/witness_birdwatcher__loop3x2__m_NEW.png": {
+      "sha256": "60d4dca4f840ec14aab08b401fc340c5e7e880de8237448a02f55d8398f3c8cb",
+      "processor_version": "2.7.0",
+      "params_hash": "0979656065dc752477c064e032f731122b8a422dd5e046bb6c54988dcbb3050a",
+      "render_params_hash": "4f8a1881b55b0347114f55766f73bdda8454822b491e0649c54f3564eba8c1dc",
+      "integration_hash": "5dbb03d23b9e5cac19b6c9057ef38114c6c8111a762ecc7deaddab8794e9f55c",
+      "outputs": [
+        "scenes/S08_stadtpark/l2_dynamic/witness_birdwatcher_trans_f01",
+        "scenes/S08_stadtpark/l2_dynamic/witness_birdwatcher_trans_f02",
+        "scenes/S08_stadtpark/l2_dynamic/witness_birdwatcher_trans_f03",
+        "scenes/S08_stadtpark/l2_dynamic/witness_birdwatcher_trans_f04",
+        "scenes/S08_stadtpark/l2_dynamic/witness_birdwatcher_trans_f05",
+        "scenes/S08_stadtpark/l2_dynamic/witness_birdwatcher_trans_f06"
+      ],
+      "processed_at": "2026-12-18T11:24:37+00:00"
+    },
+    "scenes/S08_stadtpark/l2_dynamic/witness_dogwalker_park__loop3x2__m_NEW.png": {
+      "sha256": "3ac724730c3a0a94990aaccacbbc4ddb81efed8e1821e9e452c51b9f7c3ad1b1",
+      "processor_version": "2.7.0",
+      "params_hash": "2b6899d78883319d14416d71fb558214d1b86a6e5b458aac8e17c19607538fa9",
+      "render_params_hash": "4f8a1881b55b0347114f55766f73bdda8454822b491e0649c54f3564eba8c1dc",
+      "integration_hash": "41688e647e00b4c3de3353f9fff74f1c1a1af22c15dd47aedb3d300097689d5f",
+      "outputs": [
+        "scenes/S08_stadtpark/l2_dynamic/witness_dogwalker_park_trans_f01",
+        "scenes/S08_stadtpark/l2_dynamic/witness_dogwalker_park_trans_f02",
+        "scenes/S08_stadtpark/l2_dynamic/witness_dogwalker_park_trans_f03",
+        "scenes/S08_stadtpark/l2_dynamic/witness_dogwalker_park_trans_f04",
+        "scenes/S08_stadtpark/l2_dynamic/witness_dogwalker_park_trans_f05",
+        "scenes/S08_stadtpark/l2_dynamic/witness_dogwalker_park_trans_f06"
+      ],
+      "processed_at": "2026-12-18T11:24:37+00:00"
+    },
+    "scenes/S08_stadtpark/l2_dynamic/witness_neighbor_walk__loop3x2__m_NEW.png": {
+      "sha256": "8a792ad38766718715ff789707cbba3e3787cf4322d086204ce3d935c49cbbf2",
+      "processor_version": "2.7.0",
+      "params_hash": "37c89f14eff7b45401ab0ad15bb008b96dc60a02aec23f7132a32de466d8e5e6",
+      "render_params_hash": "4f8a1881b55b0347114f55766f73bdda8454822b491e0649c54f3564eba8c1dc",
+      "integration_hash": "17d09e4069665b24242bcc3e82efd705cb4a3123c1d196ca3db68030ca5e09bc",
+      "outputs": [
+        "scenes/S08_stadtpark/l2_dynamic/witness_neighbor_walk_trans_f01",
+        "scenes/S08_stadtpark/l2_dynamic/witness_neighbor_walk_trans_f02",
+        "scenes/S08_stadtpark/l2_dynamic/witness_neighbor_walk_trans_f03",
+        "scenes/S08_stadtpark/l2_dynamic/witness_neighbor_walk_trans_f04",
+        "scenes/S08_stadtpark/l2_dynamic/witness_neighbor_walk_trans_f05",
+        "scenes/S08_stadtpark/l2_dynamic/witness_neighbor_walk_trans_f06"
+      ],
+      "processed_at": "2026-12-18T11:24:37+00:00"
+    },
+    "scenes/S08_stadtpark/l3_occlusion/park_cover_foreground__grid3x1__xl_NEW.png": {
+      "sha256": "85b3654b5ae79229d947b4e68e4e720dea5465b191026f8eb492e295161c11b7",
+      "processor_version": "2.7.0",
+      "params_hash": "7b09bc0f87ebf544b3b98fe5180c991528a000c3bb31725fd5254510d3c68760",
+      "render_params_hash": "f3584e44ff807a6ac1589d383a2b417f763e6ae79ab6a538efbb9dd7c6e6f16a",
+      "integration_hash": "f2dd328142cb090f40524a5b8a52afbaff7886dd1e1ba8f758b8fe3d449ac314",
+      "outputs": [
+        "scenes/S08_stadtpark/l3_occlusion/park_cover_foreground_01_trans",
+        "scenes/S08_stadtpark/l3_occlusion/park_cover_foreground_02_trans",
+        "scenes/S08_stadtpark/l3_occlusion/park_cover_foreground_03_trans"
+      ],
+      "processed_at": "2026-12-18T11:24:37+00:00"
+    },
+    "scenes/S08_stadtpark/l4_fx_light/park_evening_mist__full__raw_NEW.png": {
+      "sha256": "70756098d32d5911f9506de5a41585372c40e330064584835b538206033b60ea",
+      "processor_version": "2.7.0",
+      "params_hash": "67ea738d8c987c58adc597c4d5691c366de40627b5c6c17b2a2aec6a7e5eae84",
+      "render_params_hash": "308e7b285cf7739699d9c92e0e9a577381f3ab9bafddcaea5573702da55c7daa",
+      "integration_hash": "73c80ee515cffc87f3f5dbbf53790a8a5600dc454816055608c931086046ff8e",
+      "outputs": [
+        "scenes/S08_stadtpark/l4_fx_light/park_evening_mist_full"
+      ],
+      "processed_at": "2026-12-18T11:24:37+00:00"
+    },
+    "scenes/S08_stadtpark/l4_fx_light/park_lamps_dusk_night__full__raw_NEW.png": {
+      "sha256": "98611e526ef0ecae5ea80279f4928493230279fcf8c813e094e35c298f680628",
+      "processor_version": "2.7.0",
+      "params_hash": "25f65f64c9a8ee30fc1559833cf36da30f7e0f40fa589be46ec202dfccfe4525",
+      "render_params_hash": "308e7b285cf7739699d9c92e0e9a577381f3ab9bafddcaea5573702da55c7daa",
+      "integration_hash": "5a0500b7c0534590e2fa5990a47d98c849761c171a1053b7f099a7f953253dcd",
+      "outputs": [
+        "scenes/S08_stadtpark/l4_fx_light/park_lamps_dusk_night_full"
+      ],
+      "processed_at": "2026-12-18T11:24:37+00:00"
+    },
+    "scenes/S08_stadtpark/l4_fx_light/park_sunbeams_day__full__raw_NEW.png": {
+      "sha256": "743bcbae38a6208d6f4ab64015fdeff03a996386f8980bac62c6c09bad162f41",
+      "processor_version": "2.7.0",
+      "params_hash": "425e074887964dbdc46a8f25bd451361946266c3e350b5445e7cb4f451284bda",
+      "render_params_hash": "308e7b285cf7739699d9c92e0e9a577381f3ab9bafddcaea5573702da55c7daa",
+      "integration_hash": "334ba7241855ad0efdaa7fc9e34789650d1291397a16ec4adb7513780a6a7847",
+      "outputs": [
+        "scenes/S08_stadtpark/l4_fx_light/park_sunbeams_day_full"
+      ],
+      "processed_at": "2026-12-18T11:24:37+00:00"
+    },
+    "scenes/S08_stadtpark/l4_fx_light/patrol_flashlight_cone__full__raw_NEW.png": {
+      "sha256": "f7859979d558174b6acefc314de4e6beb7338b26ace8b4d51554d6686adee289",
+      "processor_version": "2.7.0",
+      "params_hash": "9b8cb63b6e4869fde511234f3c405d861c4cb4f07b9e4742e5fcb1a17e383163",
+      "render_params_hash": "308e7b285cf7739699d9c92e0e9a577381f3ab9bafddcaea5573702da55c7daa",
+      "integration_hash": "c6ba820927191f14942250290053ef16b21fa3d46435b0407afa9921c2a4edac",
+      "outputs": [
+        "scenes/S08_stadtpark/l4_fx_light/patrol_flashlight_cone_full"
+      ],
+      "processed_at": "2026-12-18T11:24:37+00:00"
     }
   }
 }

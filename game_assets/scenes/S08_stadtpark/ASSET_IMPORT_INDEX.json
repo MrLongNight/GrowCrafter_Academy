@@ -1,0 +1,1842 @@
+{
+  "schema_version": 2,
+  "scene": "S08_stadtpark",
+  "batch": "S08_stadtpark",
+  "source_manifest": "S08_stadtpark_manifest.json",
+  "source_guide": "S08_stadtpark_summary.md",
+  "asset_count": 28,
+  "assets": [
+    {
+      "index": 1,
+      "id": "stadtpark_cleanplate",
+      "scene_id": "S08_stadtpark",
+      "drive_filename": "scenes--S08_stadtpark--l1_base--cleanplate__full__raw_NEW.png",
+      "repo_target_path": "game_assets/scenes/S08_stadtpark/l1_base/cleanplate__full__raw_NEW.png",
+      "repo_path": "game_assets/scenes/S08_stadtpark/l1_base/cleanplate__full__raw_NEW.png",
+      "layer": "l1_base",
+      "mode": "full",
+      "size_class": "raw",
+      "grid_or_frames": "1x1",
+      "blend_mode": "normal",
+      "anchor": "top_left",
+      "target_path": "game_assets/scenes/S08_stadtpark/l1_base/cleanplate__full__raw_NEW.png",
+      "schema_version": 2,
+      "layout": null,
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "frames_per_sequence": 1,
+      "sequences": [],
+      "anchor_source": "top_left",
+      "source_manifest": "S08_stadtpark_manifest.json",
+      "integration_resolved": {
+        "layout": null,
+        "sequences": [],
+        "background": null,
+        "blend_mode": "normal",
+        "anchor_source": "top_left",
+        "layer": "l1_base"
+      },
+      "batch": "S08_stadtpark",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "replacement_reference": "None"
+    },
+    {
+      "index": 5,
+      "id": "buddy_alex_idle_handover",
+      "scene_id": "S08_stadtpark",
+      "drive_filename": "scenes--S08_stadtpark--l2_dynamic--buddy_alex_idle_handover__loop4x2__l_NEW.png",
+      "repo_target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/buddy_alex_idle_handover__loop4x2__l_NEW.png",
+      "repo_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/buddy_alex_idle_handover__loop4x2__l_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "size_class": "l",
+      "grid_or_frames": "4x2",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "layout": "row_groups",
+      "target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/buddy_alex_idle_handover__loop4x2__l_NEW.png",
+      "schema_version": 2,
+      "columns": 4,
+      "rows": 2,
+      "frame_count": 8,
+      "frames_per_sequence": 4,
+      "sequences": [
+        {
+          "id": "buddy_alex_idle_handover_row_01",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "id": "buddy_alex_idle_handover_row_02",
+          "row": 2,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "anchor_source": "bottom_center",
+      "source_manifest": "S08_stadtpark_manifest.json",
+      "integration_resolved": {
+        "layout": "row_groups",
+        "sequences": [
+          {
+            "id": "buddy_alex_idle_handover_row_01",
+            "row": 1,
+            "fps": null,
+            "playback": "loop",
+            "order": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "buddy_alex_idle_handover_row_02",
+            "row": 2,
+            "fps": null,
+            "playback": "loop",
+            "order": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ],
+        "background": null,
+        "blend_mode": "normal",
+        "anchor_source": "bottom_center",
+        "layer": "l2_dynamic"
+      },
+      "batch": "S08_stadtpark",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "replacement_reference": "None"
+    },
+    {
+      "index": 6,
+      "id": "buddy_alex_sit_stealth",
+      "scene_id": "S08_stadtpark",
+      "drive_filename": "scenes--S08_stadtpark--l2_dynamic--buddy_alex_sit_stealth__loop4x2__l_NEW.png",
+      "repo_target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/buddy_alex_sit_stealth__loop4x2__l_NEW.png",
+      "repo_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/buddy_alex_sit_stealth__loop4x2__l_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "size_class": "l",
+      "grid_or_frames": "4x2",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "layout": "row_groups",
+      "target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/buddy_alex_sit_stealth__loop4x2__l_NEW.png",
+      "schema_version": 2,
+      "columns": 4,
+      "rows": 2,
+      "frame_count": 8,
+      "frames_per_sequence": 4,
+      "sequences": [
+        {
+          "id": "buddy_alex_sit_stealth_row_01",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "id": "buddy_alex_sit_stealth_row_02",
+          "row": 2,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "anchor_source": "bottom_center",
+      "source_manifest": "S08_stadtpark_manifest.json",
+      "integration_resolved": {
+        "layout": "row_groups",
+        "sequences": [
+          {
+            "id": "buddy_alex_sit_stealth_row_01",
+            "row": 1,
+            "fps": null,
+            "playback": "loop",
+            "order": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "buddy_alex_sit_stealth_row_02",
+            "row": 2,
+            "fps": null,
+            "playback": "loop",
+            "order": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ],
+        "background": null,
+        "blend_mode": "normal",
+        "anchor_source": "bottom_center",
+        "layer": "l2_dynamic"
+      },
+      "batch": "S08_stadtpark",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "replacement_reference": "None"
+    },
+    {
+      "index": 21,
+      "id": "buddy_alex_walk",
+      "scene_id": "S08_stadtpark",
+      "drive_filename": "scenes--S08_stadtpark--l2_dynamic--buddy_alex_walk__loop3x2__l_NEW.png",
+      "repo_target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/buddy_alex_walk__loop3x2__l_NEW.png",
+      "repo_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/buddy_alex_walk__loop3x2__l_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "loop3x2",
+      "size_class": "l",
+      "grid_or_frames": "3x2",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "layout": "single_sequence",
+      "target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/buddy_alex_walk__loop3x2__l_NEW.png",
+      "schema_version": 2,
+      "columns": 3,
+      "rows": 2,
+      "frame_count": 6,
+      "frames_per_sequence": 6,
+      "sequences": [
+        {
+          "id": "buddy_alex_walk",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "anchor_source": "bottom_center",
+      "source_manifest": "S08_stadtpark_manifest.json",
+      "integration_resolved": {
+        "layout": "single_sequence",
+        "sequences": [
+          {
+            "id": "buddy_alex_walk",
+            "row": 1,
+            "fps": null,
+            "playback": "loop",
+            "order": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        ],
+        "background": null,
+        "blend_mode": "normal",
+        "anchor_source": "bottom_center",
+        "layer": "l2_dynamic"
+      },
+      "batch": "S08_stadtpark",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "replacement_reference": "None"
+    },
+    {
+      "index": 23,
+      "id": "buddy_marco_sit_run",
+      "scene_id": "S08_stadtpark",
+      "drive_filename": "scenes--S08_stadtpark--l2_dynamic--buddy_marco_sit_run__loop4x2__l_NEW.png",
+      "repo_target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/buddy_marco_sit_run__loop4x2__l_NEW.png",
+      "repo_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/buddy_marco_sit_run__loop4x2__l_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "size_class": "l",
+      "grid_or_frames": "4x2",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "layout": "row_groups",
+      "target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/buddy_marco_sit_run__loop4x2__l_NEW.png",
+      "schema_version": 2,
+      "columns": 4,
+      "rows": 2,
+      "frame_count": 8,
+      "frames_per_sequence": 4,
+      "sequences": [
+        {
+          "id": "buddy_marco_sit_run_row_01",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "id": "buddy_marco_sit_run_row_02",
+          "row": 2,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "anchor_source": "bottom_center",
+      "source_manifest": "S08_stadtpark_manifest.json",
+      "integration_resolved": {
+        "layout": "row_groups",
+        "sequences": [
+          {
+            "id": "buddy_marco_sit_run_row_01",
+            "row": 1,
+            "fps": null,
+            "playback": "loop",
+            "order": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "buddy_marco_sit_run_row_02",
+            "row": 2,
+            "fps": null,
+            "playback": "loop",
+            "order": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ],
+        "background": null,
+        "blend_mode": "normal",
+        "anchor_source": "bottom_center",
+        "layer": "l2_dynamic"
+      },
+      "batch": "S08_stadtpark",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "replacement_reference": "None"
+    },
+    {
+      "index": 8,
+      "id": "buddy_marco_states",
+      "scene_id": "S08_stadtpark",
+      "drive_filename": "scenes--S08_stadtpark--l2_dynamic--buddy_marco_states__loop4x2__l_NEW.png",
+      "repo_target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/buddy_marco_states__loop4x2__l_NEW.png",
+      "repo_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/buddy_marco_states__loop4x2__l_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "size_class": "l",
+      "grid_or_frames": "4x2",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "layout": "row_groups",
+      "target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/buddy_marco_states__loop4x2__l_NEW.png",
+      "schema_version": 2,
+      "columns": 4,
+      "rows": 2,
+      "frame_count": 8,
+      "frames_per_sequence": 4,
+      "sequences": [
+        {
+          "id": "buddy_marco_states_row_01",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "id": "buddy_marco_states_row_02",
+          "row": 2,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "anchor_source": "bottom_center",
+      "source_manifest": "S08_stadtpark_manifest.json",
+      "integration_resolved": {
+        "layout": "row_groups",
+        "sequences": [
+          {
+            "id": "buddy_marco_states_row_01",
+            "row": 1,
+            "fps": null,
+            "playback": "loop",
+            "order": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "buddy_marco_states_row_02",
+            "row": 2,
+            "fps": null,
+            "playback": "loop",
+            "order": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ],
+        "background": null,
+        "blend_mode": "normal",
+        "anchor_source": "bottom_center",
+        "layer": "l2_dynamic"
+      },
+      "batch": "S08_stadtpark",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "replacement_reference": "None"
+    },
+    {
+      "index": 22,
+      "id": "buddy_sam_sit_walk",
+      "scene_id": "S08_stadtpark",
+      "drive_filename": "scenes--S08_stadtpark--l2_dynamic--buddy_sam_sit_walk__loop4x2__l_NEW.png",
+      "repo_target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/buddy_sam_sit_walk__loop4x2__l_NEW.png",
+      "repo_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/buddy_sam_sit_walk__loop4x2__l_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "size_class": "l",
+      "grid_or_frames": "4x2",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "layout": "row_groups",
+      "target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/buddy_sam_sit_walk__loop4x2__l_NEW.png",
+      "schema_version": 2,
+      "columns": 4,
+      "rows": 2,
+      "frame_count": 8,
+      "frames_per_sequence": 4,
+      "sequences": [
+        {
+          "id": "buddy_sam_sit_walk_row_01",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "id": "buddy_sam_sit_walk_row_02",
+          "row": 2,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "anchor_source": "bottom_center",
+      "source_manifest": "S08_stadtpark_manifest.json",
+      "integration_resolved": {
+        "layout": "row_groups",
+        "sequences": [
+          {
+            "id": "buddy_sam_sit_walk_row_01",
+            "row": 1,
+            "fps": null,
+            "playback": "loop",
+            "order": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "buddy_sam_sit_walk_row_02",
+            "row": 2,
+            "fps": null,
+            "playback": "loop",
+            "order": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ],
+        "background": null,
+        "blend_mode": "normal",
+        "anchor_source": "bottom_center",
+        "layer": "l2_dynamic"
+      },
+      "batch": "S08_stadtpark",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "replacement_reference": "None"
+    },
+    {
+      "index": 7,
+      "id": "buddy_sam_states",
+      "scene_id": "S08_stadtpark",
+      "drive_filename": "scenes--S08_stadtpark--l2_dynamic--buddy_sam_states__loop4x2__l_NEW.png",
+      "repo_target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/buddy_sam_states__loop4x2__l_NEW.png",
+      "repo_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/buddy_sam_states__loop4x2__l_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "size_class": "l",
+      "grid_or_frames": "4x2",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "layout": "row_groups",
+      "target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/buddy_sam_states__loop4x2__l_NEW.png",
+      "schema_version": 2,
+      "columns": 4,
+      "rows": 2,
+      "frame_count": 8,
+      "frames_per_sequence": 4,
+      "sequences": [
+        {
+          "id": "buddy_sam_states_row_01",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "id": "buddy_sam_states_row_02",
+          "row": 2,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "anchor_source": "bottom_center",
+      "source_manifest": "S08_stadtpark_manifest.json",
+      "integration_resolved": {
+        "layout": "row_groups",
+        "sequences": [
+          {
+            "id": "buddy_sam_states_row_01",
+            "row": 1,
+            "fps": null,
+            "playback": "loop",
+            "order": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "buddy_sam_states_row_02",
+            "row": 2,
+            "fps": null,
+            "playback": "loop",
+            "order": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ],
+        "background": null,
+        "blend_mode": "normal",
+        "anchor_source": "bottom_center",
+        "layer": "l2_dynamic"
+      },
+      "batch": "S08_stadtpark",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "replacement_reference": "None"
+    },
+    {
+      "index": 13,
+      "id": "handover_props_s",
+      "scene_id": "S08_stadtpark",
+      "drive_filename": "scenes--S08_stadtpark--l2_dynamic--handover_props_s__grid4x2__s_NEW.png",
+      "repo_target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/handover_props_s__grid4x2__s_NEW.png",
+      "repo_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/handover_props_s__grid4x2__s_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "grid4x2",
+      "size_class": "s",
+      "grid_or_frames": "4x2",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/handover_props_s__grid4x2__s_NEW.png",
+      "schema_version": 2,
+      "layout": null,
+      "columns": 4,
+      "rows": 2,
+      "frame_count": 8,
+      "frames_per_sequence": 8,
+      "sequences": [],
+      "anchor_source": "bottom_center",
+      "source_manifest": "S08_stadtpark_manifest.json",
+      "integration_resolved": {
+        "layout": null,
+        "sequences": [],
+        "background": null,
+        "blend_mode": "normal",
+        "anchor_source": "bottom_center",
+        "layer": "l2_dynamic"
+      },
+      "batch": "S08_stadtpark",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "replacement_reference": "None"
+    },
+    {
+      "index": 3,
+      "id": "hangout_furniture_m",
+      "scene_id": "S08_stadtpark",
+      "drive_filename": "scenes--S08_stadtpark--l2_dynamic--hangout_furniture_m__grid3x2__m_NEW.png",
+      "repo_target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/hangout_furniture_m__grid3x2__m_NEW.png",
+      "repo_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/hangout_furniture_m__grid3x2__m_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "grid3x2",
+      "size_class": "m",
+      "grid_or_frames": "3x2",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/hangout_furniture_m__grid3x2__m_NEW.png",
+      "schema_version": 2,
+      "layout": null,
+      "columns": 3,
+      "rows": 2,
+      "frame_count": 6,
+      "frames_per_sequence": 6,
+      "sequences": [],
+      "anchor_source": "bottom_center",
+      "source_manifest": "S08_stadtpark_manifest.json",
+      "integration_resolved": {
+        "layout": null,
+        "sequences": [],
+        "background": null,
+        "blend_mode": "normal",
+        "anchor_source": "bottom_center",
+        "layer": "l2_dynamic"
+      },
+      "batch": "S08_stadtpark",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "replacement_reference": "None"
+    },
+    {
+      "index": 28,
+      "id": "hangout_prop_loops",
+      "scene_id": "S08_stadtpark",
+      "drive_filename": "scenes--S08_stadtpark--l2_dynamic--hangout_prop_loops__loop4x2__s_NEW.png",
+      "repo_target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/hangout_prop_loops__loop4x2__s_NEW.png",
+      "repo_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/hangout_prop_loops__loop4x2__s_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "size_class": "s",
+      "grid_or_frames": "4x2",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "layout": "row_groups",
+      "target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/hangout_prop_loops__loop4x2__s_NEW.png",
+      "schema_version": 2,
+      "columns": 4,
+      "rows": 2,
+      "frame_count": 8,
+      "frames_per_sequence": 4,
+      "sequences": [
+        {
+          "id": "hangout_prop_loops_row_01",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "id": "hangout_prop_loops_row_02",
+          "row": 2,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "anchor_source": "bottom_center",
+      "source_manifest": "S08_stadtpark_manifest.json",
+      "integration_resolved": {
+        "layout": "row_groups",
+        "sequences": [
+          {
+            "id": "hangout_prop_loops_row_01",
+            "row": 1,
+            "fps": null,
+            "playback": "loop",
+            "order": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "hangout_prop_loops_row_02",
+            "row": 2,
+            "fps": null,
+            "playback": "loop",
+            "order": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ],
+        "background": null,
+        "blend_mode": "normal",
+        "anchor_source": "bottom_center",
+        "layer": "l2_dynamic"
+      },
+      "batch": "S08_stadtpark",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "replacement_reference": "None"
+    },
+    {
+      "index": 2,
+      "id": "hangout_structures_xl",
+      "scene_id": "S08_stadtpark",
+      "drive_filename": "scenes--S08_stadtpark--l2_dynamic--hangout_structures_xl__grid2x1__xl_NEW.png",
+      "repo_target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/hangout_structures_xl__grid2x1__xl_NEW.png",
+      "repo_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/hangout_structures_xl__grid2x1__xl_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "grid2x1",
+      "size_class": "xl",
+      "grid_or_frames": "2x1",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/hangout_structures_xl__grid2x1__xl_NEW.png",
+      "schema_version": 2,
+      "layout": null,
+      "columns": 2,
+      "rows": 1,
+      "frame_count": 2,
+      "frames_per_sequence": 2,
+      "sequences": [],
+      "anchor_source": "bottom_center",
+      "source_manifest": "S08_stadtpark_manifest.json",
+      "integration_resolved": {
+        "layout": null,
+        "sequences": [],
+        "background": null,
+        "blend_mode": "normal",
+        "anchor_source": "bottom_center",
+        "layer": "l2_dynamic"
+      },
+      "batch": "S08_stadtpark",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "replacement_reference": "None"
+    },
+    {
+      "index": 27,
+      "id": "park_ambient_leaves_moths",
+      "scene_id": "S08_stadtpark",
+      "drive_filename": "scenes--S08_stadtpark--l2_dynamic--park_ambient_leaves_moths__loop4x2__s_NEW.png",
+      "repo_target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/park_ambient_leaves_moths__loop4x2__s_NEW.png",
+      "repo_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/park_ambient_leaves_moths__loop4x2__s_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "size_class": "s",
+      "grid_or_frames": "4x2",
+      "blend_mode": "normal",
+      "anchor": "center",
+      "layout": "row_groups",
+      "target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/park_ambient_leaves_moths__loop4x2__s_NEW.png",
+      "schema_version": 2,
+      "columns": 4,
+      "rows": 2,
+      "frame_count": 8,
+      "frames_per_sequence": 4,
+      "sequences": [
+        {
+          "id": "park_ambient_leaves_moths_row_01",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "id": "park_ambient_leaves_moths_row_02",
+          "row": 2,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "anchor_source": "center",
+      "source_manifest": "S08_stadtpark_manifest.json",
+      "integration_resolved": {
+        "layout": "row_groups",
+        "sequences": [
+          {
+            "id": "park_ambient_leaves_moths_row_01",
+            "row": 1,
+            "fps": null,
+            "playback": "loop",
+            "order": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "park_ambient_leaves_moths_row_02",
+            "row": 2,
+            "fps": null,
+            "playback": "loop",
+            "order": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ],
+        "background": null,
+        "blend_mode": "normal",
+        "anchor_source": "center",
+        "layer": "l2_dynamic"
+      },
+      "batch": "S08_stadtpark",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "replacement_reference": "None"
+    },
+    {
+      "index": 15,
+      "id": "park_ambient_loops",
+      "scene_id": "S08_stadtpark",
+      "drive_filename": "scenes--S08_stadtpark--l2_dynamic--park_ambient_loops__loop4x2__s_NEW.png",
+      "repo_target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/park_ambient_loops__loop4x2__s_NEW.png",
+      "repo_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/park_ambient_loops__loop4x2__s_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "size_class": "s",
+      "grid_or_frames": "4x2",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "layout": "row_groups",
+      "target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/park_ambient_loops__loop4x2__s_NEW.png",
+      "schema_version": 2,
+      "columns": 4,
+      "rows": 2,
+      "frame_count": 8,
+      "frames_per_sequence": 4,
+      "sequences": [
+        {
+          "id": "park_ambient_loops_row_01",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "id": "park_ambient_loops_row_02",
+          "row": 2,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "anchor_source": "bottom_center",
+      "source_manifest": "S08_stadtpark_manifest.json",
+      "integration_resolved": {
+        "layout": "row_groups",
+        "sequences": [
+          {
+            "id": "park_ambient_loops_row_01",
+            "row": 1,
+            "fps": null,
+            "playback": "loop",
+            "order": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "park_ambient_loops_row_02",
+            "row": 2,
+            "fps": null,
+            "playback": "loop",
+            "order": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ],
+        "background": null,
+        "blend_mode": "normal",
+        "anchor_source": "bottom_center",
+        "layer": "l2_dynamic"
+      },
+      "batch": "S08_stadtpark",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "replacement_reference": "None"
+    },
+    {
+      "index": 26,
+      "id": "park_animals_squirrel_bird",
+      "scene_id": "S08_stadtpark",
+      "drive_filename": "scenes--S08_stadtpark--l2_dynamic--park_animals_squirrel_bird__loop4x2__s_NEW.png",
+      "repo_target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/park_animals_squirrel_bird__loop4x2__s_NEW.png",
+      "repo_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/park_animals_squirrel_bird__loop4x2__s_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "size_class": "s",
+      "grid_or_frames": "4x2",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "layout": "row_groups",
+      "target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/park_animals_squirrel_bird__loop4x2__s_NEW.png",
+      "schema_version": 2,
+      "columns": 4,
+      "rows": 2,
+      "frame_count": 8,
+      "frames_per_sequence": 4,
+      "sequences": [
+        {
+          "id": "park_animals_squirrel_bird_row_01",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "id": "park_animals_squirrel_bird_row_02",
+          "row": 2,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "anchor_source": "bottom_center",
+      "source_manifest": "S08_stadtpark_manifest.json",
+      "integration_resolved": {
+        "layout": "row_groups",
+        "sequences": [
+          {
+            "id": "park_animals_squirrel_bird_row_01",
+            "row": 1,
+            "fps": null,
+            "playback": "loop",
+            "order": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "park_animals_squirrel_bird_row_02",
+            "row": 2,
+            "fps": null,
+            "playback": "loop",
+            "order": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ],
+        "background": null,
+        "blend_mode": "normal",
+        "anchor_source": "bottom_center",
+        "layer": "l2_dynamic"
+      },
+      "batch": "S08_stadtpark",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "replacement_reference": "None"
+    },
+    {
+      "index": 16,
+      "id": "park_trees_cover_xl",
+      "scene_id": "S08_stadtpark",
+      "drive_filename": "scenes--S08_stadtpark--l2_dynamic--park_trees_cover_xl__grid3x1__xl_NEW.png",
+      "repo_target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/park_trees_cover_xl__grid3x1__xl_NEW.png",
+      "repo_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/park_trees_cover_xl__grid3x1__xl_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "grid3x1",
+      "size_class": "xl",
+      "grid_or_frames": "3x1",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/park_trees_cover_xl__grid3x1__xl_NEW.png",
+      "schema_version": 2,
+      "layout": null,
+      "columns": 3,
+      "rows": 1,
+      "frame_count": 3,
+      "frames_per_sequence": 3,
+      "sequences": [],
+      "anchor_source": "bottom_center",
+      "source_manifest": "S08_stadtpark_manifest.json",
+      "integration_resolved": {
+        "layout": null,
+        "sequences": [],
+        "background": null,
+        "blend_mode": "normal",
+        "anchor_source": "bottom_center",
+        "layer": "l2_dynamic"
+      },
+      "batch": "S08_stadtpark",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "replacement_reference": "None"
+    },
+    {
+      "index": 10,
+      "id": "patrol_officer_inspect",
+      "scene_id": "S08_stadtpark",
+      "drive_filename": "scenes--S08_stadtpark--l2_dynamic--patrol_officer_inspect__loop4x2__l_NEW.png",
+      "repo_target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/patrol_officer_inspect__loop4x2__l_NEW.png",
+      "repo_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/patrol_officer_inspect__loop4x2__l_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "size_class": "l",
+      "grid_or_frames": "4x2",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "layout": "row_groups",
+      "target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/patrol_officer_inspect__loop4x2__l_NEW.png",
+      "schema_version": 2,
+      "columns": 4,
+      "rows": 2,
+      "frame_count": 8,
+      "frames_per_sequence": 4,
+      "sequences": [
+        {
+          "id": "patrol_officer_inspect_row_01",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "id": "patrol_officer_inspect_row_02",
+          "row": 2,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "anchor_source": "bottom_center",
+      "source_manifest": "S08_stadtpark_manifest.json",
+      "integration_resolved": {
+        "layout": "row_groups",
+        "sequences": [
+          {
+            "id": "patrol_officer_inspect_row_01",
+            "row": 1,
+            "fps": null,
+            "playback": "loop",
+            "order": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "patrol_officer_inspect_row_02",
+            "row": 2,
+            "fps": null,
+            "playback": "loop",
+            "order": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ],
+        "background": null,
+        "blend_mode": "normal",
+        "anchor_source": "bottom_center",
+        "layer": "l2_dynamic"
+      },
+      "batch": "S08_stadtpark",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "replacement_reference": "None"
+    },
+    {
+      "index": 24,
+      "id": "patrol_officer_night_walk",
+      "scene_id": "S08_stadtpark",
+      "drive_filename": "scenes--S08_stadtpark--l2_dynamic--patrol_officer_night_walk__loop3x2__l_NEW.png",
+      "repo_target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/patrol_officer_night_walk__loop3x2__l_NEW.png",
+      "repo_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/patrol_officer_night_walk__loop3x2__l_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "loop3x2",
+      "size_class": "l",
+      "grid_or_frames": "3x2",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "layout": "single_sequence",
+      "target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/patrol_officer_night_walk__loop3x2__l_NEW.png",
+      "schema_version": 2,
+      "columns": 3,
+      "rows": 2,
+      "frame_count": 6,
+      "frames_per_sequence": 6,
+      "sequences": [
+        {
+          "id": "patrol_officer_night_walk",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "anchor_source": "bottom_center",
+      "source_manifest": "S08_stadtpark_manifest.json",
+      "integration_resolved": {
+        "layout": "single_sequence",
+        "sequences": [
+          {
+            "id": "patrol_officer_night_walk",
+            "row": 1,
+            "fps": null,
+            "playback": "loop",
+            "order": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        ],
+        "background": null,
+        "blend_mode": "normal",
+        "anchor_source": "bottom_center",
+        "layer": "l2_dynamic"
+      },
+      "batch": "S08_stadtpark",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "replacement_reference": "None"
+    },
+    {
+      "index": 9,
+      "id": "patrol_officer_walk",
+      "scene_id": "S08_stadtpark",
+      "drive_filename": "scenes--S08_stadtpark--l2_dynamic--patrol_officer_walk__loop3x2__l_NEW.png",
+      "repo_target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/patrol_officer_walk__loop3x2__l_NEW.png",
+      "repo_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/patrol_officer_walk__loop3x2__l_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "loop3x2",
+      "size_class": "l",
+      "grid_or_frames": "3x2",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "layout": "single_sequence",
+      "target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/patrol_officer_walk__loop3x2__l_NEW.png",
+      "schema_version": 2,
+      "columns": 3,
+      "rows": 2,
+      "frame_count": 6,
+      "frames_per_sequence": 6,
+      "sequences": [
+        {
+          "id": "patrol_officer_walk",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "anchor_source": "bottom_center",
+      "source_manifest": "S08_stadtpark_manifest.json",
+      "integration_resolved": {
+        "layout": "single_sequence",
+        "sequences": [
+          {
+            "id": "patrol_officer_walk",
+            "row": 1,
+            "fps": null,
+            "playback": "loop",
+            "order": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        ],
+        "background": null,
+        "blend_mode": "normal",
+        "anchor_source": "bottom_center",
+        "layer": "l2_dynamic"
+      },
+      "batch": "S08_stadtpark",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "replacement_reference": "None"
+    },
+    {
+      "index": 14,
+      "id": "risk_stealth_icons_xs",
+      "scene_id": "S08_stadtpark",
+      "drive_filename": "scenes--S08_stadtpark--l2_dynamic--risk_stealth_icons_xs__grid4x3__xs_NEW.png",
+      "repo_target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/risk_stealth_icons_xs__grid4x3__xs_NEW.png",
+      "repo_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/risk_stealth_icons_xs__grid4x3__xs_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "grid4x3",
+      "size_class": "xs",
+      "grid_or_frames": "4x3",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/risk_stealth_icons_xs__grid4x3__xs_NEW.png",
+      "schema_version": 2,
+      "layout": null,
+      "columns": 4,
+      "rows": 3,
+      "frame_count": 12,
+      "frames_per_sequence": 12,
+      "sequences": [],
+      "anchor_source": "bottom_center",
+      "source_manifest": "S08_stadtpark_manifest.json",
+      "integration_resolved": {
+        "layout": null,
+        "sequences": [],
+        "background": null,
+        "blend_mode": "normal",
+        "anchor_source": "bottom_center",
+        "layer": "l2_dynamic"
+      },
+      "batch": "S08_stadtpark",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "replacement_reference": "None"
+    },
+    {
+      "index": 12,
+      "id": "witness_birdwatcher",
+      "scene_id": "S08_stadtpark",
+      "drive_filename": "scenes--S08_stadtpark--l2_dynamic--witness_birdwatcher__loop3x2__m_NEW.png",
+      "repo_target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/witness_birdwatcher__loop3x2__m_NEW.png",
+      "repo_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/witness_birdwatcher__loop3x2__m_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "loop3x2",
+      "size_class": "m",
+      "grid_or_frames": "3x2",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "layout": "single_sequence",
+      "target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/witness_birdwatcher__loop3x2__m_NEW.png",
+      "schema_version": 2,
+      "columns": 3,
+      "rows": 2,
+      "frame_count": 6,
+      "frames_per_sequence": 6,
+      "sequences": [
+        {
+          "id": "witness_birdwatcher",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "anchor_source": "bottom_center",
+      "source_manifest": "S08_stadtpark_manifest.json",
+      "integration_resolved": {
+        "layout": "single_sequence",
+        "sequences": [
+          {
+            "id": "witness_birdwatcher",
+            "row": 1,
+            "fps": null,
+            "playback": "loop",
+            "order": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        ],
+        "background": null,
+        "blend_mode": "normal",
+        "anchor_source": "bottom_center",
+        "layer": "l2_dynamic"
+      },
+      "batch": "S08_stadtpark",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "replacement_reference": "None"
+    },
+    {
+      "index": 25,
+      "id": "witness_dogwalker_park",
+      "scene_id": "S08_stadtpark",
+      "drive_filename": "scenes--S08_stadtpark--l2_dynamic--witness_dogwalker_park__loop3x2__m_NEW.png",
+      "repo_target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/witness_dogwalker_park__loop3x2__m_NEW.png",
+      "repo_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/witness_dogwalker_park__loop3x2__m_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "loop3x2",
+      "size_class": "m",
+      "grid_or_frames": "3x2",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "layout": "single_sequence",
+      "target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/witness_dogwalker_park__loop3x2__m_NEW.png",
+      "schema_version": 2,
+      "columns": 3,
+      "rows": 2,
+      "frame_count": 6,
+      "frames_per_sequence": 6,
+      "sequences": [
+        {
+          "id": "witness_dogwalker_park",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "anchor_source": "bottom_center",
+      "source_manifest": "S08_stadtpark_manifest.json",
+      "integration_resolved": {
+        "layout": "single_sequence",
+        "sequences": [
+          {
+            "id": "witness_dogwalker_park",
+            "row": 1,
+            "fps": null,
+            "playback": "loop",
+            "order": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        ],
+        "background": null,
+        "blend_mode": "normal",
+        "anchor_source": "bottom_center",
+        "layer": "l2_dynamic"
+      },
+      "batch": "S08_stadtpark",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "replacement_reference": "None"
+    },
+    {
+      "index": 11,
+      "id": "witness_neighbor_walk",
+      "scene_id": "S08_stadtpark",
+      "drive_filename": "scenes--S08_stadtpark--l2_dynamic--witness_neighbor_walk__loop3x2__m_NEW.png",
+      "repo_target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/witness_neighbor_walk__loop3x2__m_NEW.png",
+      "repo_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/witness_neighbor_walk__loop3x2__m_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "loop3x2",
+      "size_class": "m",
+      "grid_or_frames": "3x2",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "layout": "single_sequence",
+      "target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/witness_neighbor_walk__loop3x2__m_NEW.png",
+      "schema_version": 2,
+      "columns": 3,
+      "rows": 2,
+      "frame_count": 6,
+      "frames_per_sequence": 6,
+      "sequences": [
+        {
+          "id": "witness_neighbor_walk",
+          "row": 1,
+          "fps": null,
+          "playback": "loop",
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "anchor_source": "bottom_center",
+      "source_manifest": "S08_stadtpark_manifest.json",
+      "integration_resolved": {
+        "layout": "single_sequence",
+        "sequences": [
+          {
+            "id": "witness_neighbor_walk",
+            "row": 1,
+            "fps": null,
+            "playback": "loop",
+            "order": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        ],
+        "background": null,
+        "blend_mode": "normal",
+        "anchor_source": "bottom_center",
+        "layer": "l2_dynamic"
+      },
+      "batch": "S08_stadtpark",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "replacement_reference": "None"
+    },
+    {
+      "index": 4,
+      "id": "park_cover_foreground_xl",
+      "scene_id": "S08_stadtpark",
+      "drive_filename": "scenes--S08_stadtpark--l3_occlusion--park_cover_foreground__grid3x1__xl_NEW.png",
+      "repo_target_path": "game_assets/scenes/S08_stadtpark/l3_occlusion/park_cover_foreground__grid3x1__xl_NEW.png",
+      "repo_path": "game_assets/scenes/S08_stadtpark/l3_occlusion/park_cover_foreground__grid3x1__xl_NEW.png",
+      "layer": "l3_occlusion",
+      "mode": "grid3x1",
+      "size_class": "xl",
+      "grid_or_frames": "3x1",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "target_path": "game_assets/scenes/S08_stadtpark/l3_occlusion/park_cover_foreground__grid3x1__xl_NEW.png",
+      "schema_version": 2,
+      "layout": null,
+      "columns": 3,
+      "rows": 1,
+      "frame_count": 3,
+      "frames_per_sequence": 3,
+      "sequences": [],
+      "anchor_source": "bottom_center",
+      "source_manifest": "S08_stadtpark_manifest.json",
+      "integration_resolved": {
+        "layout": null,
+        "sequences": [],
+        "background": null,
+        "blend_mode": "normal",
+        "anchor_source": "bottom_center",
+        "layer": "l3_occlusion"
+      },
+      "batch": "S08_stadtpark",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "replacement_reference": "None"
+    },
+    {
+      "index": 20,
+      "id": "park_evening_mist",
+      "scene_id": "S08_stadtpark",
+      "drive_filename": "scenes--S08_stadtpark--l4_fx_light--park_evening_mist__full__raw_NEW.png",
+      "repo_target_path": "game_assets/scenes/S08_stadtpark/l4_fx_light/park_evening_mist__full__raw_NEW.png",
+      "repo_path": "game_assets/scenes/S08_stadtpark/l4_fx_light/park_evening_mist__full__raw_NEW.png",
+      "layer": "l4_fx_light",
+      "mode": "full",
+      "size_class": "raw",
+      "grid_or_frames": "1x1",
+      "blend_mode": "screen",
+      "anchor": "top_left",
+      "target_path": "game_assets/scenes/S08_stadtpark/l4_fx_light/park_evening_mist__full__raw_NEW.png",
+      "schema_version": 2,
+      "layout": null,
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "frames_per_sequence": 1,
+      "sequences": [],
+      "anchor_source": "top_left",
+      "source_manifest": "S08_stadtpark_manifest.json",
+      "integration_resolved": {
+        "layout": null,
+        "sequences": [],
+        "background": "black_#000000",
+        "blend_mode": "screen",
+        "anchor_source": "top_left",
+        "layer": "l4_fx_light"
+      },
+      "batch": "S08_stadtpark",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "replacement_reference": "None"
+    },
+    {
+      "index": 17,
+      "id": "park_lamps_dusk_night",
+      "scene_id": "S08_stadtpark",
+      "drive_filename": "scenes--S08_stadtpark--l4_fx_light--park_lamps_dusk_night__full__raw_NEW.png",
+      "repo_target_path": "game_assets/scenes/S08_stadtpark/l4_fx_light/park_lamps_dusk_night__full__raw_NEW.png",
+      "repo_path": "game_assets/scenes/S08_stadtpark/l4_fx_light/park_lamps_dusk_night__full__raw_NEW.png",
+      "layer": "l4_fx_light",
+      "mode": "full",
+      "size_class": "raw",
+      "grid_or_frames": "1x1",
+      "blend_mode": "screen",
+      "anchor": "top_left",
+      "target_path": "game_assets/scenes/S08_stadtpark/l4_fx_light/park_lamps_dusk_night__full__raw_NEW.png",
+      "schema_version": 2,
+      "layout": null,
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "frames_per_sequence": 1,
+      "sequences": [],
+      "anchor_source": "top_left",
+      "source_manifest": "S08_stadtpark_manifest.json",
+      "integration_resolved": {
+        "layout": null,
+        "sequences": [],
+        "background": "black_#000000",
+        "blend_mode": "screen",
+        "anchor_source": "top_left",
+        "layer": "l4_fx_light"
+      },
+      "batch": "S08_stadtpark",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "replacement_reference": "None"
+    },
+    {
+      "index": 19,
+      "id": "park_sunbeams_day",
+      "scene_id": "S08_stadtpark",
+      "drive_filename": "scenes--S08_stadtpark--l4_fx_light--park_sunbeams_day__full__raw_NEW.png",
+      "repo_target_path": "game_assets/scenes/S08_stadtpark/l4_fx_light/park_sunbeams_day__full__raw_NEW.png",
+      "repo_path": "game_assets/scenes/S08_stadtpark/l4_fx_light/park_sunbeams_day__full__raw_NEW.png",
+      "layer": "l4_fx_light",
+      "mode": "full",
+      "size_class": "raw",
+      "grid_or_frames": "1x1",
+      "blend_mode": "screen",
+      "anchor": "top_left",
+      "target_path": "game_assets/scenes/S08_stadtpark/l4_fx_light/park_sunbeams_day__full__raw_NEW.png",
+      "schema_version": 2,
+      "layout": null,
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "frames_per_sequence": 1,
+      "sequences": [],
+      "anchor_source": "top_left",
+      "source_manifest": "S08_stadtpark_manifest.json",
+      "integration_resolved": {
+        "layout": null,
+        "sequences": [],
+        "background": "black_#000000",
+        "blend_mode": "screen",
+        "anchor_source": "top_left",
+        "layer": "l4_fx_light"
+      },
+      "batch": "S08_stadtpark",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "replacement_reference": "None"
+    },
+    {
+      "index": 18,
+      "id": "patrol_flashlight_cone",
+      "scene_id": "S08_stadtpark",
+      "drive_filename": "scenes--S08_stadtpark--l4_fx_light--patrol_flashlight_cone__full__raw_NEW.png",
+      "repo_target_path": "game_assets/scenes/S08_stadtpark/l4_fx_light/patrol_flashlight_cone__full__raw_NEW.png",
+      "repo_path": "game_assets/scenes/S08_stadtpark/l4_fx_light/patrol_flashlight_cone__full__raw_NEW.png",
+      "layer": "l4_fx_light",
+      "mode": "full",
+      "size_class": "raw",
+      "grid_or_frames": "1x1",
+      "blend_mode": "screen",
+      "anchor": "top_left",
+      "target_path": "game_assets/scenes/S08_stadtpark/l4_fx_light/patrol_flashlight_cone__full__raw_NEW.png",
+      "schema_version": 2,
+      "layout": null,
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "frames_per_sequence": 1,
+      "sequences": [],
+      "anchor_source": "top_left",
+      "source_manifest": "S08_stadtpark_manifest.json",
+      "integration_resolved": {
+        "layout": null,
+        "sequences": [],
+        "background": "black_#000000",
+        "blend_mode": "screen",
+        "anchor_source": "top_left",
+        "layer": "l4_fx_light"
+      },
+      "batch": "S08_stadtpark",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "replacement_reference": "None"
+    }
+  ],
+  "scene_metadata": {
+    "schema_version": "1.0.0",
+    "package_id": "growcrafter_S08_stadtpark",
+    "project": "GrowCrafter Academy",
+    "scene_id": "S08_stadtpark",
+    "scene_title": "Stadtpark (Treffpunkt & Risiko-/Stealth-Szene)",
+    "aspect_ratio": "16:9",
+    "reference_resolution": "1920x1080",
+    "projection": "parallel_2d_side_scroller",
+    "style": "Modern clean 2D adult comic / cartoon game art (#3B2A20 outlines, 1-tone flat cel shading, top-left light)",
+    "total_assets": 28,
+    "reused_shared_assets": {
+      "source_scene": "S06_stadtstrasse_01",
+      "l0_skies": [
+        "game_assets/scenes/S06_stadtstrasse_01/l0_behind/sky_day__full__raw_NEW.png",
+        "game_assets/scenes/S06_stadtstrasse_01/l0_behind/sky_evening__full__raw_NEW.png",
+        "game_assets/scenes/S06_stadtstrasse_01/l0_behind/sky_night__full__raw_NEW.png",
+        "game_assets/scenes/S06_stadtstrasse_01/l0_behind/sky_rain__full__raw_NEW.png"
+      ],
+      "l4_heavy_rain_fx": "game_assets/scenes/S06_stadtstrasse_01/l4_fx_light/rain_overlay__full__raw_NEW.png",
+      "notes": "Keine eigenen L0-Himmelbilder in S08_stadtpark: Der flache hellblaue Himmelsstreifen (obere ~22-26%) der Clean Plate wird ausgestanzt und rendert die vorhandenen Himmel aus S06_stadtstrasse_01 (oder Code-Farbverlaeufe)."
+    },
+    "gameplay_zones_normalized": {
+      "patrol_lane_y": 0.9,
+      "patrol_lane_y_range": {
+        "min": 0.83,
+        "max": 0.98
+      },
+      "hangout_bay_rect": {
+        "x": 0.52,
+        "y": 0.72,
+        "w": 0.4,
+        "h": 0.14
+      },
+      "left_warning_spawn_x": -0.08,
+      "left_sightline_warning_zone_x": {
+        "enter": 0.0,
+        "clear_view_end": 0.48
+      }
+    }
+  },
+  "guide": "INTEGRATION_GUIDE.md",
+  "import_warnings": [
+    "Markdown: legacy filename reference 'rain_overlay__full__raw_NEW.png' found; used for validation only.",
+    "Markdown: legacy filename reference 'l1_base/cleanplate__full__raw_NEW.png' found; used for validation only.",
+    "Markdown: legacy filename reference 'l2_dynamic/hangout_structures_xl__grid2x1__xl_NEW.png' found; used for validation only.",
+    "Markdown: legacy filename reference 'l2_dynamic/hangout_furniture_m__grid3x2__m_NEW.png' found; used for validation only.",
+    "Markdown: legacy filename reference 'l3_occlusion/park_cover_foreground__grid3x1__xl_NEW.png' found; used for validation only.",
+    "Markdown: legacy filename reference 'l2_dynamic/buddy_alex_idle_handover__loop4x2__l_NEW.png' found; used for validation only.",
+    "Markdown: legacy filename reference 'l2_dynamic/buddy_alex_sit_stealth__loop4x2__l_NEW.png' found; used for validation only.",
+    "Markdown: legacy filename reference 'l2_dynamic/buddy_sam_states__loop4x2__l_NEW.png' found; used for validation only.",
+    "Markdown: legacy filename reference 'l2_dynamic/buddy_marco_states__loop4x2__l_NEW.png' found; used for validation only.",
+    "Markdown: legacy filename reference 'l2_dynamic/patrol_officer_walk__loop3x2__l_NEW.png' found; used for validation only.",
+    "Markdown: legacy filename reference 'l2_dynamic/patrol_officer_inspect__loop4x2__l_NEW.png' found; used for validation only.",
+    "Markdown: legacy filename reference 'l2_dynamic/witness_neighbor_walk__loop3x2__m_NEW.png' found; used for validation only.",
+    "Markdown: legacy filename reference 'l2_dynamic/witness_birdwatcher__loop3x2__m_NEW.png' found; used for validation only.",
+    "Markdown: legacy filename reference 'l2_dynamic/handover_props_s__grid4x2__s_NEW.png' found; used for validation only.",
+    "Markdown: legacy filename reference 'l2_dynamic/risk_stealth_icons_xs__grid4x3__xs_NEW.png' found; used for validation only.",
+    "Markdown: legacy filename reference 'l2_dynamic/park_ambient_loops__loop4x2__s_NEW.png' found; used for validation only.",
+    "Markdown: legacy filename reference 'l2_dynamic/park_trees_cover_xl__grid3x1__xl_NEW.png' found; used for validation only.",
+    "Markdown: legacy filename reference 'l4_fx_light/park_lamps_dusk_night__full__raw_NEW.png' found; used for validation only.",
+    "Markdown: legacy filename reference 'l4_fx_light/patrol_flashlight_cone__full__raw_NEW.png' found; used for validation only.",
+    "Markdown: legacy filename reference 'l4_fx_light/park_sunbeams_day__full__raw_NEW.png' found; used for validation only.",
+    "Markdown: legacy filename reference 'l4_fx_light/park_evening_mist__full__raw_NEW.png' found; used for validation only.",
+    "Markdown: legacy filename reference 'l2_dynamic/buddy_alex_walk__loop3x2__l_NEW.png' found; used for validation only.",
+    "Markdown: legacy filename reference 'l2_dynamic/buddy_sam_sit_walk__loop4x2__l_NEW.png' found; used for validation only.",
+    "Markdown: legacy filename reference 'l2_dynamic/buddy_marco_sit_run__loop4x2__l_NEW.png' found; used for validation only.",
+    "Markdown: legacy filename reference 'l2_dynamic/patrol_officer_night_walk__loop3x2__l_NEW.png' found; used for validation only.",
+    "Markdown: legacy filename reference 'l2_dynamic/witness_dogwalker_park__loop3x2__m_NEW.png' found; used for validation only.",
+    "Markdown: legacy filename reference 'l2_dynamic/park_animals_squirrel_bird__loop4x2__s_NEW.png' found; used for validation only.",
+    "Markdown: legacy filename reference 'l2_dynamic/park_ambient_leaves_moths__loop4x2__s_NEW.png' found; used for validation only.",
+    "Markdown: legacy filename reference 'l2_dynamic/hangout_prop_loops__loop4x2__s_NEW.png' found; used for validation only.",
+    "buddy_alex_idle_handover: FPS is not declared per row; the runtime default remains unresolved.",
+    "buddy_alex_sit_stealth: FPS is not declared per row; the runtime default remains unresolved.",
+    "buddy_sam_states: FPS is not declared per row; the runtime default remains unresolved.",
+    "buddy_marco_states: FPS is not declared per row; the runtime default remains unresolved.",
+    "patrol_officer_walk: FPS is not declared; the runtime default remains unresolved.",
+    "patrol_officer_inspect: FPS is not declared per row; the runtime default remains unresolved.",
+    "witness_neighbor_walk: FPS is not declared; the runtime default remains unresolved.",
+    "witness_birdwatcher: FPS is not declared; the runtime default remains unresolved.",
+    "park_ambient_loops: FPS is not declared per row; the runtime default remains unresolved.",
+    "park_lamps_dusk_night: screen/plus blend in mode full omitted background; defaulted integration_resolved.background to 'black_#000000'.",
+    "patrol_flashlight_cone: screen/plus blend in mode full omitted background; defaulted integration_resolved.background to 'black_#000000'.",
+    "park_sunbeams_day: screen/plus blend in mode full omitted background; defaulted integration_resolved.background to 'black_#000000'.",
+    "park_evening_mist: screen/plus blend in mode full omitted background; defaulted integration_resolved.background to 'black_#000000'.",
+    "buddy_alex_walk: FPS is not declared; the runtime default remains unresolved.",
+    "buddy_sam_sit_walk: FPS is not declared per row; the runtime default remains unresolved.",
+    "buddy_marco_sit_run: FPS is not declared per row; the runtime default remains unresolved.",
+    "patrol_officer_night_walk: FPS is not declared; the runtime default remains unresolved.",
+    "witness_dogwalker_park: FPS is not declared; the runtime default remains unresolved.",
+    "park_animals_squirrel_bird: FPS is not declared per row; the runtime default remains unresolved.",
+    "park_ambient_leaves_moths: FPS is not declared per row; the runtime default remains unresolved.",
+    "hangout_prop_loops: FPS is not declared per row; the runtime default remains unresolved."
+  ]
+}

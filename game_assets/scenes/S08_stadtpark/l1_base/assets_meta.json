@@ -1,0 +1,65 @@
+{
+  "assets": [
+    {
+      "file": "cleanplate_full_QA.webp",
+      "w": 1920,
+      "h": 1080,
+      "anchor": "center",
+      "offset_x": 0,
+      "offset_y": 0,
+      "frames": 1,
+      "sha256": "a8bc7ea42e5fd745e7c6c3f9c8a6c98873fb74b055a60afd9bbdf2f1de3f6765",
+      "status": "QA",
+      "reason": null,
+      "integration": {
+        "index": 1,
+        "id": "stadtpark_cleanplate",
+        "scene_id": "S08_stadtpark",
+        "drive_filename": "scenes--S08_stadtpark--l1_base--cleanplate__full__raw_NEW.png",
+        "repo_target_path": "game_assets/scenes/S08_stadtpark/l1_base/cleanplate__full__raw_NEW.png",
+        "repo_path": "game_assets/scenes/S08_stadtpark/l1_base/cleanplate__full__raw_NEW.png",
+        "layer": "l1_base",
+        "mode": "full",
+        "size_class": "raw",
+        "grid_or_frames": "1x1",
+        "blend_mode": "normal",
+        "anchor": "top_left",
+        "schema_version": 2,
+        "layout": null,
+        "columns": 1,
+        "rows": 1,
+        "frame_count": 1,
+        "frames_per_sequence": 1,
+        "sequences": [],
+        "anchor_source": "top_left",
+        "source_manifest": "S08_stadtpark_manifest.json",
+        "integration_resolved": {
+          "layout": null,
+          "sequences": [],
+          "background": null,
+          "blend_mode": "normal",
+          "anchor_source": "top_left",
+          "layer": "l1_base"
+        },
+        "batch": "S08_stadtpark",
+        "first_seen": "2026-12-18",
+        "last_seen": "2026-12-18",
+        "replacement_reference": "None"
+      },
+      "integration_resolved": {
+        "layout": null,
+        "sequences": [],
+        "background": null,
+        "blend_mode": "normal",
+        "anchor_source": "top_left",
+        "layer": "l1_base"
+      },
+      "anchor_source": "top_left",
+      "anchor_applied": "center",
+      "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
+      "blend_mode": "normal",
+      "layer": "l1_base",
+      "background": null
+    }
+  ]
+}

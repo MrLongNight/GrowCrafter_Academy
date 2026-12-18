@@ -1,0 +1,26 @@
+# Asset QA Report
+
+Source folder: scenes/S08_stadtpark/l2_dynamic
+
+- QA buddy_alex_idle_handover__loop4x2__l_NEW.png: 8 output(s)
+- QA buddy_alex_sit_stealth__loop4x2__l_NEW.png: 8 output(s)
+- QA buddy_alex_walk__loop3x2__l_NEW.png: 6 output(s)
+- QA buddy_marco_sit_run__loop4x2__l_NEW.png: 8 output(s)
+- QA buddy_marco_states__loop4x2__l_NEW.png: 8 output(s)
+- QA buddy_sam_sit_walk__loop4x2__l_NEW.png: 8 output(s)
+- QA buddy_sam_states__loop4x2__l_NEW.png: 8 output(s)
+- QA handover_props_s__grid4x2__s_NEW.png: 8 output(s)
+- QA hangout_furniture_m__grid3x2__m_NEW.png: 6 output(s)
+- QA hangout_prop_loops__loop4x2__s_NEW.png: 8 output(s)
+- QA hangout_structures_xl__grid2x1__xl_NEW.png: 2 output(s)
+- QA park_ambient_leaves_moths__loop4x2__s_NEW.png: 8 output(s)
+- QA park_ambient_loops__loop4x2__s_NEW.png: 8 output(s)
+- QA park_animals_squirrel_bird__loop4x2__s_NEW.png: 8 output(s)
+- QA park_trees_cover_xl__grid3x1__xl_NEW.png: 3 output(s)
+- QA patrol_officer_inspect__loop4x2__l_NEW.png: 8 output(s)
+- QA patrol_officer_night_walk__loop3x2__l_NEW.png: 6 output(s)
+- QA patrol_officer_walk__loop3x2__l_NEW.png: 6 output(s)
+- QA risk_stealth_icons_xs__grid4x3__xs_NEW.png: 12 output(s)
+- QA witness_birdwatcher__loop3x2__m_NEW.png: 6 output(s)
+- QA witness_dogwalker_park__loop3x2__m_NEW.png: 6 output(s)
+- QA witness_neighbor_walk__loop3x2__m_NEW.png: 6 output(s)
