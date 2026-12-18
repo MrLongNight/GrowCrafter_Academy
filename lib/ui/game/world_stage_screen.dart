@@ -112,7 +112,7 @@ class WorldStageScreen extends StatefulWidget {
     required this.onOpenGrowLink,
     required this.onOpenSettings,
     this.onOpenMap,
-  this.onStartShift,
+    this.onStartShift,
     this.onDisposeSurplus,
     this.onOpenGrowRoom,
     this.onPlayAudio,
@@ -245,40 +245,40 @@ class _WorldStageScreenState extends State<WorldStageScreen> {
       return;
     }
     await showModalBottomSheet<void>(
-    context: context,
-    showDragHandle: true,
-    builder: (context) => SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              widget.labels.navigationTitle,
-              style: Theme.of(context).textTheme.titleLarge,
-            ),
-            const SizedBox(height: 12),
-            for (final scene in [
-              SceneId.s01Growshop,
-              SceneId.s02Seedshop,
-              SceneId.s09JobLager,
-              SceneId.s10Entsorgung,
-            ])
-              ListTile(
-                key: ValueKey<String>('world-map-' + scene.name),
-                title: Text(widget.labels.scenes[scene] ?? scene.folderName),
-                leading: const Icon(Icons.place_outlined),
-                onTap: () {
-                  Navigator.of(context).pop();
-                  widget.onNavigate(scene);
-                },
+      context: context,
+      showDragHandle: true,
+      builder: (context) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                widget.labels.navigationTitle,
+                style: Theme.of(context).textTheme.titleLarge,
               ),
-          ],
+              const SizedBox(height: 12),
+              for (final scene in [
+                SceneId.s01Growshop,
+                SceneId.s02Seedshop,
+                SceneId.s09JobLager,
+                SceneId.s10Entsorgung,
+              ])
+                ListTile(
+                  key: ValueKey<String>('world-map-' + scene.name),
+                  title: Text(widget.labels.scenes[scene] ?? scene.folderName),
+                  leading: const Icon(Icons.place_outlined),
+                  onTap: () {
+                    Navigator.of(context).pop();
+                    widget.onNavigate(scene);
+                  },
+                ),
+            ],
+          ),
         ),
       ),
-    ),
-  );
+    );
   }
 
   String get _timeLabel {
