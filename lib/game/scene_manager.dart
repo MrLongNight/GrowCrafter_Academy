@@ -1,6 +1,6 @@
 import 'dart:ui' as ui;
 
-/// Canonical identifiers for the six active MVP scenes.
+/// Canonical identifiers for all ten registered world scenes.
 enum SceneId {
   /// Growshop interior.
   s01Growshop('S01_growshop'),
