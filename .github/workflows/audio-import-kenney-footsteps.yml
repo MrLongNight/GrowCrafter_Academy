@@ -80,6 +80,11 @@ jobs:
           path: |
             /tmp/kenney/kenney_impact-sounds.zip
             game_assets/audio/sfx/KENNEY-IMPACT-SOUNDS-LICENSE.txt
+            game_assets/audio/sfx/footstep_*_006_QA.ogg
+            game_assets/audio/sfx/footstep_*_007_QA.ogg
+            game_assets/audio/sfx/footstep_*_008_QA.ogg
+            game_assets/audio/sfx/footstep_*_009_QA.ogg
+            game_assets/audio/sfx/footstep_*_010_QA.ogg
             game_assets/audio/sfx/kenney_impact_footsteps_sources.json
           if-no-files-found: error
           retention-days: 14

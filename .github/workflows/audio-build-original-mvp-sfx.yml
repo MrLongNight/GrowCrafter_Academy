@@ -53,6 +53,8 @@ jobs:
           path: |
             game_assets/audio/sfx/*__NEW.wav
             game_assets/audio/equipment/*__NEW.wav
+            game_assets/audio/sfx/*_QA.ogg
+            game_assets/audio/equipment/*_QA.ogg
             game_assets/audio/sfx/original_mvp_sfx_sources.json
           if-no-files-found: error
           retention-days: 30
