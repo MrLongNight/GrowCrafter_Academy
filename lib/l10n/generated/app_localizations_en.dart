@@ -1597,6 +1597,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get world_scene_disposal_station => 'Disposal station';
 
   @override
+  String get world_scene_residential_street => 'Residential street';
+
+  @override
+  String get world_scene_shopping_street => 'Shopping street';
+
+  @override
+  String get world_scene_balcony => 'Balcony';
+
+  @override
+  String get world_scene_city_park => 'City park';
+
+  @override
+  String get city_map_scene_assets_pending => 'Scene artwork is not approved yet.';
+
+  @override
   String get world_hud_map => 'Map';
 
   @override
