@@ -54,7 +54,10 @@ audio/voice_samples/tts_action_runner.py stellt einen schlanken, backend-neutral
 - jeder Job wird isoliert ausgeführt; Fehler stoppen den Batch nicht;
 - pro Job ein Log, SHA-256 und Laufzeit; run_manifest.json wird nach jedem Job atomar aktualisiert;
 - --dry-run validiert und zeigt den Plan ohne Audio-Generierung;
-- Backend wird als argv ohne Shell ausgeführt und erhält einen JSON-Job über stdin; es muss die Datei an output_path schreiben.
+- Backend wird als argv ohne Shell ausgeführt. Der Standardmodus startet es je Job; der optionale persistente JSONL-Modus hält ein Modell im Speicher und verarbeitet alle Jobs nacheinander in einem Prozess.
+- audio/voice_samples/kartoffelbox_backend.py lädt Kartoffelbox-v0.1 einmalig, verwendet pro Job voiceReference, seed und emotionProfile und gibt Dauer/Generierungszeit als strukturierte Antwort zurück. WAV ist nativ; MP3/OGG/FLAC werden über ffmpeg kodiert.
+- Der Adapter setzt die Chatterbox-API mit audio_prompt_path voraus. Diese Schnittstelle muss beim ersten autorisierten Lauf gegen die installierte chatterbox-tts-Version verifiziert werden; ein erfolgreicher Python-Import allein beweist keine Modellkompatibilität.
+- Der persistente Backend-Modus spricht JSON Lines: eine Job-Anfrage pro Zeile, genau eine JSON-Antwort pro Zeile auf stdout. Diagnoseausgaben gehören auf stderr.
 
 Beispiel:
 ```bash
@@ -77,3 +80,12 @@ python audio/voice_samples/tts_action_runner.py \
 python -m unittest audio/voice_samples/test_tts_action_runner.py -v
 python audio/voice_samples/tts_action_runner.py --manifest audio/voice_samples/tts_benchmark_jobs.json --backend python path/to/approved_backend_adapter.py --dry-run
 ```
+
+
+## Technischer Stand nach Runner-Ausbau
+
+- Der Runner kann ein Backend einmal starten und für die gesamte Matrix offenhalten. Damit wird das Modell nicht mehr für jeden Clip neu geladen.
+- Dry-run schreibt jetzt ebenfalls einen vollständigen `run_manifest.json`; damit sind Plan- und echte Runs gleichartig auswertbar.
+- Die Action bleibt ausschließlich manuell startbar. Zusätzlich prüft sie vor Installation/Modellzugriff, ob `HF_TOKEN` gesetzt ist und alle Referenzdateien vorhanden sind.
+- Die Referenzpfade in `tts_benchmark_jobs.json` sind Platzhalter. Die drei WAV-Dateien müssen vor einem autorisierten Run unter `audio/voice_samples/references/` liegen und rechtmäßig nutzbar sein.
+- Der Runner und der Adapter wurden im Repository ergänzt; eine lokale Ausführung der Python-Tests war in dieser Arbeitsumgebung nicht möglich (kein GitHub-Netzwerkzugriff/kein Repository-Checkout). Es wird daher kein grüner Teststatus behauptet.
