@@ -1,16 +1,16 @@
-impo  rt 'package:flutter_riverpod/flutter_riverpod.dart';
-  import 'package:flutter_test/flutter_test.dart';
-  import 'package:growcrafter_academy/app/audio_service.dart';
-  import 'package:growcrafter_academy/app/game_session.dart';
-  import 'package:growcrafter_academy/core/jobs/job_def.dart';
-  import 'package:growcrafter_academy/core/random/seeded_rng.dart';
-  import 'package:growcrafter_academy/core/sim/equipment_setup.dart';
-  import 'package:growcrafter_academy/core/sim/plant_state.dart';
-  import 'package:growcrafter_academy/core/state/game_state.dart';
-  import 'package:growcrafter_academy/core/time/clock.dart';
-  import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
-  import 'package:growcrafter_academy/ui/game/grow_room_screen.dart';
-  import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:growcrafter_academy/app/audio_service.dart';
+import 'package:growcrafter_academy/app/game_session.dart';
+import 'package:growcrafter_academy/core/jobs/job_def.dart';
+import 'package:growcrafter_academy/core/random/seeded_rng.dart';
+import 'package:growcrafter_academy/core/sim/equipment_setup.dart';
+import 'package:growcrafter_academy/core/sim/plant_state.dart';
+import 'package:growcrafter_academy/core/state/game_state.dart';
+import 'package:growcrafter_academy/core/time/clock.dart';
+import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
+import 'package:growcrafter_academy/ui/game/grow_room_screen.dart';
+import 'package:material_ui/material_ui.dart';
 
   // Shift-boundary behavior uses an injected deterministic clock.
   void main() {
