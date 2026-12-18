@@ -812,6 +812,7 @@ jobs:
         run: python -m pip install --disable-pip-version-check -r tool/assets/requirements.txt
 
       - name: Test shared world-package importer
+        id: test_city_map_importer
         working-directory: tool/assets
         run: python -m unittest -v test_import_city_map
 
@@ -879,7 +880,8 @@ jobs:
         env:
           DRY_RUN: ${{ inputs.dry_run }}
           JOB_STATUS: ${{ job.status }}
-          TESTS: ${{ steps.import_city_map.outcome }}
+          TESTS: ${{ steps.test_city_map_importer.outcome }}
+          IMPORT: ${{ steps.import_city_map.outcome }}
           PUBLISH: ${{ steps.publish_city_map.outcome }}
         run: |
           python - <<'PY'
