@@ -1,6 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:growcrafter_academy/core/economy/growshop_equipment_mapping.dart';
 import 'package:growcrafter_academy/game/tent_interior_stage.dart';
+
+EquipmentMappingEntry _pendingEntry(String productId, String slot) =>
+    EquipmentMappingEntry(
+      productId: productId,
+      placementKind: EquipmentPlacementKind.installable,
+      equipmentSlots: [slot],
+      maxInstalled: 1,
+      consumableUnitType: 'none',
+      consumableUnitsPerPack: 0,
+      mvpActive: true,
+      notes: '',
+      useCase: 'test',
+      runtimeAssetId: null,
+      visualizationStatus: EquipmentVisualizationStatus.assetPending,
+    );
 
 void main() {
   testWidgets('opens the tent before exposing the five interactive zones', (
@@ -69,6 +85,33 @@ void main() {
       );
     },
   );
+
+  testWidgets('shows mapped pending artwork as a neutral visual placeholder', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: TentInteriorStage(
+            onZoneSelected: (_) {},
+            equipmentProductIds: const {
+              'tent': 'tent_t1_01',
+              'lamp': 'led_t1_01',
+            },
+            equipmentMappingsBySlot: {
+              'tent': _pendingEntry('tent_t1_01', 'tent'),
+              'lamp': _pendingEntry('led_t1_01', 'lamp'),
+            },
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.byKey(const Key('tent-open')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Visual folgt: tent_t1_01'), findsOneWidget);
+    expect(find.text('Visual folgt: led_t1_01'), findsOneWidget);
+  });
 
   testWidgets('closes the tent back to the bedroom view', (tester) async {
     await tester.pumpWidget(
