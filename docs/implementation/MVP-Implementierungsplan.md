@@ -731,3 +731,12 @@ Ein Update ist erforderlich, sobald ein Task begonnen, ein Arbeitspaket geliefer
 - **Scope:** Keine Codeänderungen an `lib/app/my_app.dart`, Navigation, Save-Schema oder fremden Workstream-Modulen in diesem Audit. Es wurden nur Integrationsdokumentation und MVP-Statusprotokoll synchronisiert.
 
 **Dokumentationsänderung:** `docs/implementation/WorldStageScreen-Integration.md` korrigiert die veralteten Angaben zu Backpack, GrowLink und S10 und beschreibt die tatsächlichen bestehenden Routen/Regressions-Tests. Der Workstream bleibt `AGY-G6 = IN_ARBEIT`, bis Quality Checks und APK auf demselben aktuellen Commit erfolgreich sind.
+
+### C01 Asset-Inventur – Nutzerfreigabe (2026-12-18)
+- **Task-ID:** `C01-QA-01-APPROVAL` · **Status:** `ASSET_INVENTORY_APPROVED / RIG_BLOCKED`.
+- Der Nutzer hat ausdrücklich bestätigt: „Alle assets inventur C01 sind jetzt freigegeben.“ Gegenprüfung von `game_assets/sprites/characters/C01_character-male/assets_meta.json`: exakt **81/81 Inventur-Assets** sind mit `approval: approved` und `status: OK` geführt. Die Bestätigung ist damit für den vollständigen inventarisierten C01-Bestand dokumentiert.
+- **Abgrenzung:** Diese Nutzerfreigabe hebt die visuelle/Inventurfreigabe der 81 vorhandenen Assets auf. Sie ersetzt nicht die technische Pivot-/Gelenkkalibrierung, die Renderer-Sperre oder die getrennte Lizenzprüfung. `rig_blueprint.json` bleibt `renderReady=false`; 81 Anker bleiben unkalibriert und 18 Gelenkpunkte provisorisch. Keine Freigabe des modularen Renderers.
+- Die 81 neu erzeugten `*_QA.webp`-Kandidaten bleiben isolierte Diagnoseexporte und werden nicht automatisch als Runtime-Assets übernommen oder in bestehende `*_OK`-Dateien umbenannt. Siehe Exportartefakt aus Run `50197369665`.
+- **Animationsübergabe:** Der freigegebene Ganzkörper-Frontsprite kann als visuelle Referenz/Fallback verwendet werden. Die modularen Teile sind noch keine verlässliche rig-basierte Animationsgrundlage, bis Pivots, Gelenke, Anschlussstellen und Composite-Front-Overlay kalibriert sind.
+- **Geänderte Dateien:** nur dieser MVP-Plan-Eintrag; keine Asset-Binaries oder Manifest-Freigaben verändert. **Commit:** wird mit diesem Dokumentationsupdate erzeugt.
+- **Nächster Schritt:** Pivot-/Gelenkkalibrierung gegen den Ganzkörper-Frontsprite beginnen; anschließend Front-Overlay und Zielgrößen-QA. Lizenzherkunft bleibt separat zu klären.
