@@ -672,6 +672,10 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
     _AppRoute.cityMap => Builder(
       builder: (routeContext) {
         final l10n = AppLocalizations.of(routeContext)!;
+        final game = ref.watch(gameSessionProvider);
+        final canDisposeSurplus =
+            storedDryWeightFromSaveRecords(game?.harvests ?? const []) >
+            maximumResidencePossessionGrams;
         final sceneLabels = <SceneId, String>{
           SceneId.s01Growshop: l10n.world_scene_growshop,
           SceneId.s02Seedshop: l10n.world_scene_seedshop,
@@ -682,6 +686,12 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
         };
         return CityMapScreen(
           sceneLabels: sceneLabels,
+          disabledReasons: canDisposeSurplus
+              ? const {}
+              : {
+                  SceneId.s10Entsorgung:
+                      l10n.city_map_disposal_locked_reason,
+                },
           currentScene: _activeWorldScene,
           title: l10n.world_hud_navigation_title,
           backLabel: l10n.age_gate_back,
