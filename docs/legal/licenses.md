@@ -62,3 +62,10 @@ Re-checked on **2026-12-10** against the provider's [Terms of Service](https://p
 This confirms the licensing basis for the selected original PixelArtVFX cues, but the imported files are still provisional until they pass listening, loudness, clipping and in-game mix QA.
 
 | HookSounds catalog candidates (SFX IDs 1635498, 1605131, 1804100, 1804431, 1604201, 1797589, 1605470) | Not yet established | Not yet established | Catalog research only; preview metadata is not a license grant. No files imported. Do not ship until the selected download's account license is checked for intended commercial game use and evidence is recorded. |
+
+
+## C01 character reference and derivative walkcycle assets
+
+Reviewed 2026-12-18. The current runtime full-body reference `character_c01_full_front_reference` is recorded in `game_assets/runtime/manifest.json` as `source: user_supplied_reference` / `sourceFile: conversation_reference_front_view`. This establishes provenance as a user-provided reference, but the repository contains no separate written rights confirmation or license grant. Its `licenseVerified` value therefore remains `false`; runtime approval is not a license approval. Any F01–F06 derivative frames must inherit the same unresolved rights gate until the project owner confirms that the project may use and modify the supplied character reference for the intended game and distribution.
+
+The six older pose concepts documented in `docs/assets/C01_WALK_CYCLE_CONCEPTS.md` are linked to external NebulaCafe image URLs, are not versioned project assets, and have no recorded per-image rights evidence. They are concept-only, not production sources, and must not be imported into runtime or used as source pixels for new frames. This is also consistent with the current MVP source policy that selects Gemini for new image assets and retires the NebulaCafe / Game Asset Studio workflow. The F01–F06 production source must be a versioned, rights-cleared project reference and the approved project image-generation route.
