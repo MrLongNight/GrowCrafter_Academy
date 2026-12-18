@@ -119,7 +119,7 @@ def validate_and_import(source: Path, assets_root: Path, *, dry_run: bool = Fals
             "alpha_mode": "rgba_preserved" if spec["kind"] == "rgba_sheet" else ("magenta_keyed" if spec["kind"] == "keyed_sheet" else ("screen_black" if spec["kind"] == "screen_fx" else "opaque")),
             "grid": {"columns": cols, "rows": rows, "frame_count": cols * rows},
             "fps": spec.get("fps"),
-            "status": "technically_validated",
+            "status": {"technical_validation": "passed", "visual_review": "pending", "runtime_approval": "pending"},
         })
 
     if dry_run:
