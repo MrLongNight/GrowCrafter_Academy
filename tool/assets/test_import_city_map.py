@@ -12,7 +12,7 @@ class CityMapImportTests(unittest.TestCase):
         root.mkdir(parents=True)
         for asset_id, spec in ASSET_SPECS.items():
             cols, rows = spec["grid"]
-            if spec["kind"] in {"master", "occlusion", "screen_fx"}:
+            if asset_id in {"city_master", "city_nw", "city_ne", "city_sw", "city_se", "l3_occlusion", "l4_fx_night", "l4_fx_rain"}:
                 size = (320, 180)
             else:
                 size = (cols * 40, rows * 30)
