@@ -111,7 +111,8 @@ class WorldStageScreen extends StatefulWidget {
     required this.onOpenBackpack,
     required this.onOpenGrowLink,
     required this.onOpenSettings,
-    this.onStartShift,
+    this.onOpenMap,
+  this.onStartShift,
     this.onDisposeSurplus,
     this.onOpenGrowRoom,
     this.onPlayAudio,
@@ -155,6 +156,9 @@ class WorldStageScreen extends StatefulWidget {
 
   /// Opens settings.
   final VoidCallback onOpenSettings;
+
+  /// Opens the dedicated city-map navigation screen.
+  final VoidCallback? onOpenMap;
 
   /// Starts or resumes the warehouse shift.
   final VoidCallback? onStartShift;
@@ -234,7 +238,13 @@ class _WorldStageScreenState extends State<WorldStageScreen> {
     _ => const [],
   };
 
-  Future<void> _showMap() => showModalBottomSheet<void>(
+  Future<void> _showMap() async {
+    final openMap = widget.onOpenMap;
+    if (openMap != null) {
+      openMap();
+      return;
+    }
+    await showModalBottomSheet<void>(
     context: context,
     showDragHandle: true,
     builder: (context) => SafeArea(
@@ -269,6 +279,7 @@ class _WorldStageScreenState extends State<WorldStageScreen> {
       ),
     ),
   );
+  }
 
   String get _timeLabel {
     final local = widget.nowUtc.toLocal();
