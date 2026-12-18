@@ -118,6 +118,11 @@ class C01AnimationLibrary {
       const C01Keyframe(0.5, C01Pose(headTilt: 0.12, torsoLean: 0.08)),
       const C01Keyframe(1, C01Pose.neutral),
     ]),
+    'face_target': _clip('face_target', 420, [
+      const C01Keyframe(0, C01Pose.neutral),
+      const C01Keyframe(0.5, C01Pose(headTilt: 0.12, torsoLean: 0.08)),
+      const C01Keyframe(1, C01Pose.neutral),
+    ]),
     'interact_reach': _clip('interact_reach', 620, [
       const C01Keyframe(0, C01Pose.neutral),
       const C01Keyframe(0.45, C01Pose(
@@ -168,6 +173,26 @@ class C01AnimationLibrary {
       )),
       const C01Keyframe(1, C01Pose.neutral),
     ]),
+    'carry': _clip('carry', 900, [
+      const C01Keyframe(0, C01Pose.neutral),
+      const C01Keyframe(0.35, C01Pose(
+        leftArm: -0.28, rightArm: 0.28, torsoLean: 0.04, handReach: 0.45,
+      )),
+      const C01Keyframe(0.75, C01Pose(
+        leftArm: -0.24, rightArm: 0.24, torsoLean: 0.03, handReach: 0.45,
+      )),
+      const C01Keyframe(1, C01Pose.neutral),
+    ]),
+    'place': _clip('place', 820, [
+      const C01Keyframe(0, C01Pose.neutral),
+      const C01Keyframe(0.4, C01Pose(
+        rightArm: -0.38, torsoLean: 0.18, handReach: 0.8,
+      )),
+      const C01Keyframe(0.72, C01Pose(
+        rightArm: -0.52, torsoLean: 0.12, handReach: 1,
+      )),
+      const C01Keyframe(1, C01Pose.neutral),
+    ]),
     'celebrate': _clip('celebrate', 900, [
       const C01Keyframe(0, C01Pose.neutral),
       const C01Keyframe(0.5, C01Pose(
@@ -211,12 +236,13 @@ class C01AnimationPlayer {
   String? get activeActionId => _active?.id;
   bool get isActionPlaying => _active != null;
 
-  bool playAction(String actionId, {int? priority}) {
+  /// Starts any registered clip, including persistent looping clips.
+  bool playClip(String clipId, {int? priority}) {
     if (reducedMotion) return false;
-    final clip = clips[actionId];
-    if (clip == null || clip.mode != C01ClipMode.oneShot) return false;
-    final currentPriority = _active?.priority ?? -1;
-    if (_active != null && (priority ?? clip.priority) < currentPriority) {
+    final clip = clips[clipId];
+    if (clip == null) return false;
+    final requestedPriority = priority ?? clip.priority;
+    if (_active != null && requestedPriority < _active!.priority) {
       return false;
     }
     _active = priority == null
@@ -225,10 +251,18 @@ class C01AnimationPlayer {
             id: clip.id,
             duration: clip.duration,
             keyframes: clip.keyframes,
+            mode: clip.mode,
             priority: priority,
           );
     _elapsed = Duration.zero;
     return true;
+  }
+
+  /// Starts a gameplay action. Looping clips must use [playClip].
+  bool playAction(String actionId, {int? priority}) {
+    final clip = clips[actionId];
+    if (clip == null || clip.mode != C01ClipMode.oneShot) return false;
+    return playClip(actionId, priority: priority);
   }
 
   void setLocomotion(C01Locomotion state) => locomotion = state;
@@ -252,6 +286,10 @@ class C01AnimationPlayer {
     final action = _active;
     if (action != null) {
       _elapsed += delta;
+      if (action.mode == C01ClipMode.loop) {
+        final cycle = _elapsed.inMicroseconds % action.duration.inMicroseconds;
+        return action.sample(cycle / action.duration.inMicroseconds);
+      }
       final complete = _elapsed >= action.duration;
       final pose = action.sample(
         _elapsed.inMicroseconds / action.duration.inMicroseconds,
