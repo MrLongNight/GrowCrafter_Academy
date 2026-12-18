@@ -43,16 +43,16 @@ void main() {
   });
 
   test('C01 runtime assembly keeps far limbs behind and fixes joint order', () {
-    expect(C01RigAssembly.zIndexFor('arm_back_upper', 15), 14);
-    expect(C01RigAssembly.zIndexFor('arm_back_forearm', 16), 13);
+    expect(C01RigAssembly.zIndexFor('arm_back_upper', 15), 15);
+    expect(C01RigAssembly.zIndexFor('arm_back_forearm', 16), 16);
     expect(C01RigAssembly.zIndexFor('leg_back_thigh', 12), 12);
-    expect(C01RigAssembly.zIndexFor('leg_back_shin', 11), 13);
-    expect(C01RigAssembly.zIndexFor('leg_back_shoe', 10), 14);
-    expect(C01RigAssembly.flipXFor('arm_back_forearm'), isTrue);
-    expect(C01RigAssembly.mouthHorizontalNudge, 0.02);
+    expect(C01RigAssembly.zIndexFor('leg_back_shin', 11), 11);
+    expect(C01RigAssembly.zIndexFor('leg_back_shoe', 10), 10);
+    expect(C01RigAssembly.flipXFor('arm_back_forearm'), isFalse);
+    expect(C01RigAssembly.mouthHorizontalNudge, 0.04);
   });
 
-  testWidgets('C01 renderer uses wrist pivots and mirrors the right forearm', (
+  testWidgets('C01 renderer uses calibrated wrist pivots without mirroring one limb', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -68,7 +68,7 @@ void main() {
 
     expect(
       find.byKey(const Key('c01-bone-flip-arm_back_forearm')),
-      findsOneWidget,
+      findsNothing,
     );
     final handRotation = tester.widget<Transform>(
       find.byKey(const Key('c01-bone-rotation-arm_back_hand')),
