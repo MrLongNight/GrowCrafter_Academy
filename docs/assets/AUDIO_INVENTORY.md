@@ -1,42 +1,70 @@
 # Audio-Inventur – GrowCrafter Academy
 
 **Stand:** 18.12.2026  
-**Geltungsbereich:** ausschließlich Audio, das im MVP-Spielcode tatsächlich ausgelöst wird.
+**Geltungsbereich:** tatsächlich ausgelöste MVP-Cues plus ausdrücklich vorgemerkte Oberflächen für die Welt-Erweiterung.
 
-## Verbindlicher MVP-Audio-Umfang
+## 1. Verbindlicher Audio-Bedarf
 
-| Cue | Auslöser im Spiel | Quelle / Nutzungsrecht | QA-Auswahl |
+### Bewegung / Footsteps
+
+| Oberfläche | Einsatz | Status | Bedarf |
 |---|---|---|---|
-| Holz-Schritt | ausschließlich Treppe im Growshop hinunter zum Seedshop | Kenney Impact Sounds 1.0, CC0-1.0; Original-Lizenzdatei und Datei-Hashes vorhanden | 2 Takes; nur Treppeneinsatz |
-| Beton-Schritt | Stadtwege und harte Außenflächen | Kenney Impact Sounds 1.0, CC0-1.0; Original-Lizenzdatei und Datei-Hashes vorhanden | 2 Takes |
-| Zelt-Reißverschluss auf/zu | Öffnen und Schließen des Growzelts | Projekt-eigene deterministische Synthese, keine Drittanbieter-Samples | je 2 Varianten |
-| UI-Bestätigung | Erfolgreiche Academy-Prüfung | Projekt-eigene deterministische Synthese, keine Drittanbieter-Samples | 1 Take |
-| UI-Fehler | Fehlgeschlagene Growshop-/Seedshop-Aktion | Projekt-eigene deterministische Synthese, keine Drittanbieter-Samples | 1 Take |
-| Level-up | Academy-Prüfungsergebnis / Level-Fortschritt | Projekt-eigene deterministische Synthese, keine Drittanbieter-Samples | 1 Take |
-| Saat pflanzen | Erfolgreiche Pflanzaktion im Growroom | Projekt-eigene deterministische Synthese, keine Drittanbieter-Samples | 1 Take |
-| Wasser-Splash | Erfolgreiche Gießaktion im Growroom | Projekt-eigene deterministische Synthese, keine Drittanbieter-Samples | 1 Take |
-| Lüfter-Schalter | Erfolgreiche Lüfter-Umschaltung im Growroom | Projekt-eigene deterministische Synthese, keine Drittanbieter-Samples | 1 Take |
+| Holz | ausschließlich Treppe im Growshop hinunter zum Seedshop | vorhanden, QA-only | 2 abwechslungsreiche Takes |
+| Beton | Stadtwege und harte Außenflächen | vorhanden, QA-only | 2 abwechslungsreiche Takes |
+| Laminat | Innenräume mit Laminatboden | vorgemerkt, noch nicht vorhanden | 2 Takes |
+| Kies | Wege im Stadtpark (S08) | vorgemerkt, noch nicht vorhanden | 2 Takes |
 
-## Ausschlüsse
+Footsteps werden als wiederholbare Schritt-Einzelereignisse erstellt. Pro Oberfläche mindestens zwei unterschiedliche Takes; Variation durch wechselnde Auswahl und später leicht variierte Wiedergabegeschwindigkeit/Lautstärke. Kein Holz-Fallback für Laminat oder Kies.
 
-- Nicht im aktuellen MVP-Code ausgelöste Sounds werden entfernt: Glas-/Tür-/Fall-Impacts, Gras-Schritte, zusätzliche unlizenzierte Footsteps, weitere Wasser-/Dünger-/Ernte-/Controller-/Lüfter-Motor-Sounds und Geräte-Loops und generische UI-Varianten.
-- Musik, Musik-Kandidaten und Audio-Sample-Kataloge sind Post-MVP und werden aus dem aktiven Game-Audio-Bestand entfernt.
-- Jede Datei ohne eindeutigen individuellen Herkunfts-/Lizenznachweis wird gelöscht.
-- Es gibt keine Runtime-Audio-Binaries und keine _OK-Freigaben aus diesem Arbeitsschritt.
+### Interaktionen / Growroom
 
-## Zentrale Erzeugung und Hörprobe
+| Soundfamilie | Spielauslöser | Varianten | Status |
+|---|---|---:|---|
+| Growzelt-Reißverschluss öffnen | Zelt öffnen | kurz + lang | projekt-eigene Synthese, QA-only |
+| Growzelt-Reißverschluss schließen | Zelt schließen | kurz + lang | projekt-eigene Synthese, QA-only |
+| Saat pflanzen | erfolgreiche Pflanzaktion | 1 | projekt-eigene Synthese, QA-only |
+| Wasser-Splash | erfolgreiche Gießaktion | 1 | projekt-eigene Synthese, QA-only |
+| Lüfter-Schalter | Lüfter ein-/ausschalten | 1 gemeinsamer Schalter-Cue | projekt-eigene Synthese, QA-only |
 
-Einzige aktive Generierungspipeline: .github/workflows/audio-build-original-mvp-sfx.yml  
+### UI / Fortschritt
+
+| Soundfamilie | Spielauslöser | Varianten | Status |
+|---|---|---:|---|
+| UI-Bestätigung | erfolgreiche Shop-/Academy-Aktion | 1 | projekt-eigene Synthese, QA-only |
+| UI-Fehler | fehlgeschlagene Shop-/Growroom-Aktion | 1 | projekt-eigene Synthese, QA-only |
+| Level-up | erfolgreiches Academy-Prüfungsergebnis / Level-Fortschritt | 1 | projekt-eigene Synthese, QA-only |
+
+## 2. Umfang und Priorität
+
+- **Aktuell erzeugt:** 10 Original-SFX (4 Zipper-Varianten + 6 Einzel-Cues).
+- **Aktuell importiert:** 4 Kenney-Footsteps (2 Holz + 2 Beton).
+- **Aktueller QA-Bestand:** 14 Datensätze.
+- **Nach Ergänzung der Welt-Oberflächen:** 18 Footstep-Datensätze insgesamt (je 2 für Holz, Beton, Laminat und Kies), sofern die neuen Oberflächen in den jeweiligen Szenen tatsächlich ausgelöst werden.
+- Laminat und Kies sind Bedarf, aber noch keine vorhandenen oder freigegebenen Dateien.
+
+## 3. Bewusste Ausschlüsse
+
+- Keine Gras-Footsteps, weil kein eigener relevanter Spielbereich definiert ist.
+- Keine separaten Tür-, Glas-, Fall-, Ernte-, Dünger-, Controller- oder generischen Geräte-Cues ohne konkreten MVP-Trigger.
+- Kein Lüftermotor-Loop: der aktuelle MVP-Trigger ist der Schalter, nicht ein dauerhaft laufender Lüfterton.
+- Keine Musik, Radio, Voice/TTS oder generischen Ambience-Loops im MVP-Audio-Bestand.
+- Keine Soundvarianten nur um die Inventarliste zu füllen.
+
+## 4. Erzeugung und Hörprobe
+
+Einzige aktive Pipeline: `.github/workflows/audio-build-original-mvp-sfx.yml`  
 GitHub-Anzeigename: **AUDIO · Build Original MVP SFX Candidates**
 
-Der Workflow erzeugt zehn projekt-eigene SFX (vier Zipper-Varianten, UI-Bestätigung, UI-Fehler, Level-up, Saat pflanzen, Wasser-Splash, Lüfter-Schalter), verarbeitet sie zu QA-OGG, hängt pro Datei Lizenz-/Quellbeleg und SHA-256 an und erstellt eine einzelne kompakte Hörprobe als GitHub-Actions-Artefakt außerhalb des Game-Asset-Baums. Die Hörprobe enthält zusätzlich je einen lizenzierten Kenney-Schritt für Holz und Beton. Holz ist ausschließlich für die Treppe im Growshop zum Seedshop vorgesehen.
+Die Pipeline erzeugt die zehn projekt-eigenen SFX, verarbeitet sie zu QA-OGG, dokumentiert pro Datei Quelle/Lizenz/SHA-256 und veröffentlicht eine einzige kompakte Hörprobe als Actions-Artefakt außerhalb des Runtime-Asset-Baums. Die Probe enthält aktuell die zwei vorhandenen Footstep-Oberflächen (Holz und Beton), vier Zipper-Varianten und sechs Growroom-/UI-Cues.
 
-Alle Kandidaten bleiben QA; die Hörprobe ist keine Runtime-Freigabe. Der Nutzer prüft nur diese eine zusammengefasste Probe. Nur nach ausdrücklicher Hörfreigabe dürfen ausgewählte Takes später separat technisch geprüft und in Runtime übernommen werden.
+Alle Kandidaten bleiben QA. Keine Datei erhält `_OK`; keine Runtime-Promotion ohne ausdrückliche Hörfreigabe des Nutzers.
 
-## Architektur
+## 5. Architektur und Qualitätsregeln
 
-- AudioService enthält nur die zehn aktuell verwendeten Cue-Familien.
-- Holz-Footsteps (zwei Kenney-CC0-Takes) sind ausschließlich für die Treppe im Growshop zum Seedshop vorgesehen; Beton-Footsteps für Stadtwege und harte Außenflächen.
-- Für Innenräume wird Laminat, für den Stadtpark Kies als zusätzliche Footstep-Oberfläche benötigt. Diese beiden Oberflächen sind noch nicht im vorhandenen Kenney-Import enthalten und bleiben bis zur lizenzgeprüften Beschaffung QA-offen.
-- Vier unabhängige SFX-Player und Round-Robin bleiben unverändert.
-- Musik, Ambience, Voice und weitere nicht implementierte Audioereignisse sind nicht Teil des MVP-Audio-Bestands.
+- Vier unabhängige SFX-Player und die bestehende Round-Robin-Zuteilung bleiben erhalten.
+- Mono, 44,1 kHz, OGG/Vorbis für die aktuellen One-Shot-QA-Dateien.
+- Generatoren müssen deterministisch sein: gleicher Seed + gleiche Version = identische Quelldatei.
+- Foley wird aus mehreren physikalisch plausiblen Schichten aufgebaut (Transient, Materialgeräusch, Resonanz/Abklingen), nicht aus einem einzelnen Dauerton.
+- Jede Familie erhält passende Hüllkurve, Frequenzverteilung und Dauer; keine pauschale Einheits-Hüllkurve.
+- Technische QA prüft Dauer, Stille, Peak/Headroom, Hashes und Regressionen. Hörfreigabe bleibt ausschließlich beim Nutzer.
+- Laminat- und Kies-Footsteps benötigen eigene lizenzgeprüfte Quellen oder eigenständige Foley-Generierung plus eigene QA-Takes; sie dürfen nicht durch Holz ersetzt werden.
