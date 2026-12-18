@@ -1,8 +1,8 @@
-# Kartoffelbox / Chatterbox – deutsche Emotions-Hörproben
+# Kartoffelbox / Chatterbox – deutsche Emotions- und Vokalausdrucks-Hörproben
 # Absätze sind einzelne MP3-Clips. Die [[...]]-Zeile ist Metadaten und wird NICHT gesprochen.
-# Die Emotion entsteht aus Textkontext und Prosodie; exaggeration steuert Intensität,
-# cfg_weight kann bei höherer Intensität das Tempo/Pacing ausgleichen.
-# Für diese Profile "standard" wählen. Turbo unterstützt diese Regler nicht.
+# Die Ausdruckstags sind Modell-Tokens aus Kartoffelbox v0.2; sie stehen direkt im gesprochenen Text.
+# Die Unterstützung ist laut Modellautor Preview/experimentell und kann je nach Tag schwanken.
+# Für alle folgenden Profile "standard" verwenden; Turbo unterstützt diese Kartoffelbox-Tags nicht nachweislich.
 # Push in main startet die Hörproben-Action automatisch; workflow_dispatch bleibt zusätzlich verfügbar.
 
 [[name=neutral;exaggeration=0.5;cfg_weight=0.5;temperature=0.8]]
@@ -22,3 +22,49 @@ Ach ... ich hatte mich wirklich darauf gefreut. So viel Mühe, so viel Hoffnung.
 
 [[name=ruhig_ermutigend;exaggeration=0.55;cfg_weight=0.45;temperature=0.8]]
 Kein Stress. Wir gehen das Schritt für Schritt durch. Ein Fehler bedeutet nicht, dass du gescheitert bist. Du kannst jederzeit neu anfangen.
+
+[[name=tag_haha;exaggeration=0.65;cfg_weight=0.4;temperature=0.8]]
+Das war wirklich nicht zu fassen. <haha> Ich kann kaum glauben, dass das gerade passiert ist.
+
+[[name=tag_hahaha;exaggeration=0.7;cfg_weight=0.35;temperature=0.8]]
+Und dann ist ihm auch noch der Eimer vom Kopf gerutscht. <hahaha> Was für ein Anblick!
+
+[[name=tag_hahahaha;exaggeration=0.75;cfg_weight=0.3;temperature=0.8]]
+Du hättest dabei sein müssen, das war einfach unglaublich komisch! <hahahaha>
+
+[[name=tag_chuckle;exaggeration=0.55;cfg_weight=0.45;temperature=0.8]]
+Na, das ist ja eine interessante Lösung. <chuckle> Darauf wäre ich nicht gekommen.
+
+[[name=tag_wuhuuu;exaggeration=0.85;cfg_weight=0.3;temperature=0.8]]
+Geschafft! Alles läuft genau wie geplant. <wuhuuu> Das feiern wir jetzt!
+
+[[name=tag_wow;exaggeration=0.75;cfg_weight=0.35;temperature=0.8]]
+Warte mal ... <wow> Das sieht ja wirklich beeindruckend aus. Damit habe ich nicht gerechnet.
+
+[[name=tag_hmm_neugierig;exaggeration=0.55;cfg_weight=0.45;temperature=0.8]]
+< hmmm >
+Das ist ungewöhnlich. <hmm_neugierig> Ich frage mich, was passiert, wenn wir den nächsten Schritt ausprobieren.
+
+[[name=tag_hmph;exaggeration=0.6;cfg_weight=0.4;temperature=0.8]]
+Ach, wirklich? <hmph> Das hätte nun wirklich nicht sein müssen.
+
+[[name=tag_huh;exaggeration=0.6;cfg_weight=0.4;temperature=0.8]]
+Moment ... <huh> Habe ich das gerade richtig gesehen?
+
+[[name=tag_ohhh;exaggeration=0.65;cfg_weight=0.4;temperature=0.8]]
+Oh, jetzt verstehe ich es! <ohhh> So ergibt das Ganze endlich Sinn.
+
+[[name=tag_oooh;exaggeration=0.65;cfg_weight=0.4;temperature=0.8]]
+Sieh dir das an. <oooh> Das ist ja eine richtig clevere Idee.
+
+[[name=tag_ughh;exaggeration=0.65;cfg_weight=0.4;temperature=0.8]]
+Nicht schon wieder dieser Fehler. <ughh> Jetzt müssen wir das wohl noch einmal machen.
+
+[[name=tag_eeehhh;exaggeration=0.55;cfg_weight=0.45;temperature=0.8]]
+Also ... <eeehhh> ich bin mir noch nicht ganz sicher, ob das wirklich funktioniert.
+
+[[name=tag_aaaaaaah;exaggeration=0.7;cfg_weight=0.35;temperature=0.8]]
+Achtung, da kommt die Lösung! <aaaaaaah> Jetzt habe ich es verstanden!
+
+[[name=tag_aaach;exaggeration=0.6;cfg_weight=0.4;temperature=0.8]]
+Aaach, das ist ärgerlich. <aaach> Da waren wir schon fast fertig.
