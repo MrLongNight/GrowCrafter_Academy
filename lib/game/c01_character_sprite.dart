@@ -93,11 +93,21 @@ class C01CharacterSpriteState extends State<C01CharacterSprite>
 
   /// Whether a one-shot action is currently overriding locomotion.
   bool get isActionPlaying => _animationPlayer.isActionPlaying;
+  C01ActionContext? get activeActionContext =>
+      _animationPlayer.activeContext;
 
-  /// Starts a registered one-shot action, respecting clip priority.
-  bool playAction(String actionId, {int? priority}) {
+  /// Starts a registered one-shot action with optional scene target context.
+  bool playAction(
+    String actionId, {
+    C01ActionContext? context,
+    int? priority,
+  }) {
     _animationPlayer.reducedMotion = _reduceMotion;
-    if (!_animationPlayer.playAction(actionId, priority: priority)) {
+    if (!_animationPlayer.playAction(
+      actionId,
+      context: context,
+      priority: priority,
+    )) {
       return false;
     }
     final clip = _animationPlayer.clips[actionId]!;
@@ -108,6 +118,15 @@ class C01CharacterSpriteState extends State<C01CharacterSprite>
     _actionController.forward(from: 0);
     setState(() {});
     return true;
+  }
+
+  /// Cancels the current action and resumes the current locomotion state.
+  void cancelAction() {
+    _actionController.stop();
+    _animationPlayer.cancelAction();
+    _actionPose = null;
+    _lastActionElapsed = Duration.zero;
+    if (mounted) setState(() {});
   }
 
   void _onActionTick() {
