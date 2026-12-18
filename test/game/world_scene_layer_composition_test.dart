@@ -88,6 +88,22 @@ void main() {
           fps: 6,
           frames: 4,
         ),
+      for (var frame = 1; frame <= 4; frame++) ...[
+        _entry(
+          'S05_stadtstrasse_01',
+          'l2_dynamic',
+          _frameFile('pigeon_bird_loops_trans_g02_f', frame),
+          fps: 6,
+          frames: 4,
+        ),
+        _entry(
+          'S05_stadtstrasse_01',
+          'l2_dynamic',
+          _frameFile('comedy_bin_dog_loops_trans_g01_f', frame),
+          fps: 7,
+          frames: 4,
+        ),
+      ],
     ]);
 
     await tester.pumpWidget(
@@ -120,6 +136,14 @@ void main() {
       findsOneWidget,
     );
     expect(find.byKey(const Key('world-stage-l2-pigeon')), findsOneWidget);
+    expect(
+      find.byKey(const Key('world-stage-l2-pigeon-group-2')),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const Key('world-stage-l2-comedy-bin-dog')),
+      findsOneWidget,
+    );
     expect(tester.takeException(), isNull);
   });
 

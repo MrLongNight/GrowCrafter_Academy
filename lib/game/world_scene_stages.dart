@@ -406,6 +406,24 @@ List<_SceneLoopPlacement> _sceneLoopSprites(
         height: 0.16,
         fallbackFps: 6,
       ),
+      _SceneLoopPlacement(
+        prefix: 'pigeon_bird_loops_trans_g02_f',
+        key: 'world-stage-l2-pigeon-group-2',
+        centerX: 0.56,
+        bottomY: 0.92,
+        width: 0.11,
+        height: 0.16,
+        fallbackFps: 6,
+      ),
+      _SceneLoopPlacement(
+        prefix: 'comedy_bin_dog_loops_trans_g01_f',
+        key: 'world-stage-l2-comedy-bin-dog',
+        centerX: 0.16,
+        bottomY: 0.91,
+        width: 0.13,
+        height: 0.19,
+        fallbackFps: 7,
+      ),
     ],
     SceneId.s06Stadtstrasse02 => const [
       _SceneLoopPlacement(
