@@ -40,7 +40,7 @@ jobs:
           python -m unittest -v test_two_pass_keyer
           python -m py_compile process_game_assets.py two_pass_keyer.py
 
-      - name: Prepare isolated C01 JPG source workspace
+      - name: Prepare isolated C01 lossless WebP source workspace
         run: |
           set -euo pipefail
           mkdir -p build/c01-workspace/game_assets/sprites/characters
@@ -49,22 +49,22 @@ jobs:
           from pathlib import Path
           root=Path("build/c01-workspace/game_assets/sprites/characters/C01_character-male")
           expected=[
-            "C01_character-male_body__grid3x3__raw_NEW.jpg",
-            "C01_character-male_head_hands__grid4x2__raw_NEW.jpg",
-            "C01_character-male_face_parts_3q__grid4x4__xs_NEW.jpg",
-            "C01_character-male_face_parts_front__grid4x4__xs_NEW.jpg",
-            "C01_character-male_face_parts_side__grid4x4__xs_NEW.jpg",
-            "C01_character-male_hands_extra__grid4x2__raw_NEW.jpg",
-            "C01_character-male_hands_device__grid4x2__raw_NEW.jpg",
+            "C01_character-male_body__grid3x3__raw_NEW.webp",
+            "C01_character-male_head_hands__grid4x2__raw_NEW.webp",
+            "C01_character-male_face_parts_3q__grid4x4__xs_NEW.webp",
+            "C01_character-male_face_parts_front__grid4x4__xs_NEW.webp",
+            "C01_character-male_face_parts_side__grid4x4__xs_NEW.webp",
+            "C01_character-male_hands_extra__grid4x2__raw_NEW.webp",
+            "C01_character-male_hands_device__grid4x2__raw_NEW.webp",
           ]
           for name in expected:
               path=root/name
               if not path.is_file():
-                  raise SystemExit(f"Missing JPG master: {path}")
-          print(f"PASS: isolated workspace contains all {len(expected)} declared JPG masters.")
+                  raise SystemExit(f"Missing WebP master: {path}")
+          print(f"PASS: isolated workspace contains all {len(expected)} declared lossless WebP masters.")
           PY
 
-      - name: Run two-pass keying on JPG masters only
+      - name: Run two-pass keying on lossless WebP masters only
         run: |
           set -euo pipefail
           root="build/c01-workspace/game_assets"
@@ -77,13 +77,13 @@ jobs:
             --force
           )
           for source in \
-            "sprites/characters/C01_character-male/C01_character-male_body__grid3x3__raw_NEW.jpg" \
-            "sprites/characters/C01_character-male/C01_character-male_head_hands__grid4x2__raw_NEW.jpg" \
-            "sprites/characters/C01_character-male/C01_character-male_face_parts_3q__grid4x4__xs_NEW.jpg" \
-            "sprites/characters/C01_character-male/C01_character-male_face_parts_front__grid4x4__xs_NEW.jpg" \
-            "sprites/characters/C01_character-male/C01_character-male_face_parts_side__grid4x4__xs_NEW.jpg" \
-            "sprites/characters/C01_character-male/C01_character-male_hands_extra__grid4x2__raw_NEW.jpg" \
-            "sprites/characters/C01_character-male/C01_character-male_hands_device__grid4x2__raw_NEW.jpg"; do
+            "sprites/characters/C01_character-male/C01_character-male_body__grid3x3__raw_NEW.webp" \
+            "sprites/characters/C01_character-male/C01_character-male_head_hands__grid4x2__raw_NEW.webp" \
+            "sprites/characters/C01_character-male/C01_character-male_face_parts_3q__grid4x4__xs_NEW.webp" \
+            "sprites/characters/C01_character-male/C01_character-male_face_parts_front__grid4x4__xs_NEW.webp" \
+            "sprites/characters/C01_character-male/C01_character-male_face_parts_side__grid4x4__xs_NEW.webp" \
+            "sprites/characters/C01_character-male/C01_character-male_hands_extra__grid4x2__raw_NEW.webp" \
+            "sprites/characters/C01_character-male/C01_character-male_hands_device__grid4x2__raw_NEW.webp"; do
             args+=(--only "$source")
           done
           python tool/assets/process_game_assets.py "${args[@]}"
