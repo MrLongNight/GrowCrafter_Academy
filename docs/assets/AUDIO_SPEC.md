@@ -36,7 +36,8 @@ Kein künstlicher Ton-Sweep als Ersatz für mechanisches, flüssiges oder körni
 - Ausgabeformat: mono, 44,1 kHz, OGG/Vorbis.
 - Quelle: deterministische WAV-Dateien mit individuellen SHA-256-Hashes.
 - Prozessierung: Stille trimmen, Pegel/Headroom kontrollieren, dekodierte Ausgabe prüfen und QA-Metadaten dokumentieren.
-- One-Shots erhalten Peak-Headroom; kurze One-Shots werden nicht blind mit einem Musik-LUFS-Ziel normalisiert.
+- One-Shots werden nach Stille-Trim anhand des gemessenen mittleren Pegels auf einen RMS-Zielwert von -22 dBFS ausgesteuert; die Verstärkung ist auf +18 dB begrenzt und zusätzlich durch eine -3 dBFS-Peak-Obergrenze limitiert. So bleiben leise Materialkörper hörbar, ohne Transienten zu übersteuern.
+- Der Prozessor protokolliert Quell-Peak, mittleren Pegel und angewendete Verstärkung; die Processor-Version wird im Hash-Ledger berücksichtigt, damit geänderte Pegelregeln die QA-Dateien neu erzeugen.
 - Technische Regressionen prüfen Determinismus, Nicht-Stille, Dauer, Signalpegel und Unterschiede zwischen Varianten.
 - Ein technischer Test ersetzt niemals die Hörprüfung.
 - Jede Datei bleibt `QA`; kein `_OK` und keine Runtime-Promotion ohne ausdrückliche Nutzerfreigabe.
