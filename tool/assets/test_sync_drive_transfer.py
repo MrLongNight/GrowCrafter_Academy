@@ -1188,7 +1188,7 @@ class SceneScopedTransferCliTests(unittest.TestCase):
         self.assertEqual(status, 1)
         self.assertIn("30 manifest asset entries", output.getvalue())
         self.assertIn("0 mapped image files", output.getvalue())
-        self.assertIn("2 unmapped Drive image files", output.getvalue())
+        self.assertIn("2 unmapped Drive files", output.getvalue())
         for source in unmapped:
             self.assertIn(source, output.getvalue())
 
