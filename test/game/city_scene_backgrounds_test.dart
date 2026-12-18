@@ -159,6 +159,58 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('weather changes fade between dry and rainy city layers', (
+    tester,
+  ) async {
+    var isRaining = false;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: StatefulBuilder(
+          builder: (context, setState) => Column(
+            children: [
+              Expanded(
+                child: WorldSceneStages(
+                  registry: _cityRegistry(
+                    sceneId: 'S05_stadtstrasse_01',
+                    skySceneId: 'S05_stadtstrasse_01',
+                    lightFile: 'sunbeams_morning_full.webp',
+                  ),
+                  scene: SceneId.s05Stadtstrasse01,
+                  hourOfDay: 8,
+                  isRaining: isRaining,
+                  labels: _sceneLabels(),
+                ),
+              ),
+              TextButton(
+                onPressed: () => setState(() => isRaining = !isRaining),
+                child: const Text('Toggle rain'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('Toggle rain'));
+    await tester.pump();
+    expect(find.byType(AnimatedSwitcher), findsNWidgets(2));
+
+    await tester.pump(const Duration(milliseconds: 1000));
+    final sky = tester.widget<Image>(find.byKey(const Key('world-stage-sky')));
+    final rain = tester.widget<Image>(
+      find.byKey(const Key('world-stage-rain-overlay')),
+    );
+    expect(
+      (sky.image as AssetImage).assetName,
+      'game_assets/runtime/scenes/S05_stadtstrasse_01/l0_behind/sky_rain_full.webp',
+    );
+    expect(
+      (rain.image as AssetImage).assetName,
+      'game_assets/runtime/scenes/S05_stadtstrasse_01/l4_fx_light/rain_overlay_full.webp',
+    );
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('city park reuses the approved shopping-street sky assets', (
     tester,
   ) async {
