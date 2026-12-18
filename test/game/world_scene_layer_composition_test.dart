@@ -5,10 +5,8 @@ import 'package:growcrafter_academy/game/walker_character.dart';
 import 'package:growcrafter_academy/game/world_scene_stages.dart';
 import 'package:material_ui/material_ui.dart';
 
-AssetRegistry _registry(List<AssetManifestEntry> entries) => AssetRegistry(
-  schemaVersion: 3,
-  entries: entries,
-);
+AssetRegistry _registry(List<AssetManifestEntry> entries) =>
+    AssetRegistry(schemaVersion: 3, entries: entries);
 
 AssetManifestEntry _entry(
   String scene,
@@ -45,16 +43,8 @@ void main() {
     tester,
   ) async {
     final registry = _registry([
-      _entry(
-        'S05_stadtstrasse_01',
-        'l1_base',
-        'cleanplate_full.webp',
-      ),
-      _entry(
-        'S05_stadtstrasse_01',
-        'l2_dynamic',
-        'parked_cars_01_trans.webp',
-      ),
+      _entry('S05_stadtstrasse_01', 'l1_base', 'cleanplate_full.webp'),
+      _entry('S05_stadtstrasse_01', 'l2_dynamic', 'parked_cars_01_trans.webp'),
       for (var frame = 1; frame <= 6; frame++)
         _entry(
           'S05_stadtstrasse_01',
@@ -129,9 +119,7 @@ void main() {
           height: 540,
           child: WalkerCharacter(
             child: const SizedBox.expand(),
-            characterSprite: const SizedBox(
-              key: Key('test-player-sprite'),
-            ),
+            characterSprite: const SizedBox(key: Key('test-player-sprite')),
             foreground: const ColoredBox(
               key: Key('test-world-foreground'),
               color: Colors.transparent,
