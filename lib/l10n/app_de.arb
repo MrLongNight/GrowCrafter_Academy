@@ -1348,5 +1348,10 @@
   "ebook_portrait_hint": "Für die schriftliche Leseansicht wird das Gerät ins Hochformat gedreht. Beim Verlassen kehrt das Spiel ins Querformat zurück.",
   "@ebook_portrait_hint": {
     "description": "Localized label or message used by the Game-First comic interface."
-  }
+  },
+  "dmi_growshop_remove_equipment": "Entfernen",
+  "@dmi_growshop_remove_equipment": { "description": "Removes the selected installed Growshop equipment from the grow room." },
+  "dmi_growshop_equipment_removed": "Ausrüstung wurde aus dem Growzelt entfernt.",
+  "@dmi_growshop_equipment_removed": { "description": "Confirmation shown after installed equipment was removed." }
+
 }
