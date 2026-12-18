@@ -36,6 +36,7 @@ void main() {
     expect(footsteps, afterWalk);
     expect(tester.takeException(), isNull);
   });
+
   testWidgets('a hotspot callback fires only after arrival', (tester) async {
     var arrived = false;
     await tester.pumpWidget(
@@ -104,18 +105,17 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-
   testWidgets('C01 selects the six walk frames in specification order', (
     tester,
   ) async {
-      const frames = [
-        'assets/test/c01_f01.webp',
-        'assets/test/c01_f02.webp',
-        'assets/test/c01_f03.webp',
-        'assets/test/c01_f04.webp',
-        'assets/test/c01_f05.webp',
-        'assets/test/c01_f06.webp',
-      ];
+    const frames = [
+      'assets/test/c01_f01.webp',
+      'assets/test/c01_f02.webp',
+      'assets/test/c01_f03.webp',
+      'assets/test/c01_f04.webp',
+      'assets/test/c01_f05.webp',
+      'assets/test/c01_f06.webp',
+    ];
 
     await tester.pumpWidget(
       const MaterialApp(
