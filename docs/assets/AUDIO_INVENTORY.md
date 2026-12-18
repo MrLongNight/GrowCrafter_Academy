@@ -12,6 +12,7 @@
 | Zelt-Reißverschluss auf/zu | Öffnen und Schließen des Growzelts | Projekt-eigene deterministische Synthese, keine Drittanbieter-Samples | je 2 Varianten |
 | UI-Bestätigung | Erfolgreiche Academy-Prüfung | Projekt-eigene deterministische Synthese, keine Drittanbieter-Samples | 1 Take |
 | UI-Fehler | Fehlgeschlagene Growshop-/Seedshop-Aktion | Projekt-eigene deterministische Synthese, keine Drittanbieter-Samples | 1 Take |
+| Level-up | Academy-Prüfungsergebnis / Level-Fortschritt | Projekt-eigene deterministische Synthese, keine Drittanbieter-Samples | 1 Take |
 
 ## Ausschlüsse
 
@@ -25,13 +26,13 @@
 Einzige aktive Generierungspipeline: .github/workflows/audio-build-original-mvp-sfx.yml  
 GitHub-Anzeigename: **AUDIO · Build Original MVP SFX Candidates**
 
-Der Workflow erzeugt sechs projekt-eigene SFX (vier Zipper-Varianten, UI-Bestätigung, UI-Fehler), verarbeitet sie zu QA-OGG, hängt pro Datei Lizenz-/Quellbeleg und SHA-256 an und erstellt eine einzelne kompakte Hörprobe. Die Hörprobe enthält zusätzlich je einen lizenzierten Kenney-Schritt für Holz und Beton.
+Der Workflow erzeugt sieben projekt-eigene SFX (vier Zipper-Varianten, UI-Bestätigung, UI-Fehler, Level-up), verarbeitet sie zu QA-OGG, hängt pro Datei Lizenz-/Quellbeleg und SHA-256 an und erstellt eine einzelne kompakte Hörprobe. Die Hörprobe enthält zusätzlich je einen lizenzierten Kenney-Schritt für Holz und Beton.
 
 Alle Kandidaten bleiben QA; die Hörprobe ist keine Runtime-Freigabe. Der Nutzer prüft nur diese eine zusammengefasste Probe. Nur nach ausdrücklicher Hörfreigabe dürfen ausgewählte Takes später separat technisch geprüft und in Runtime übernommen werden.
 
 ## Architektur
 
-- AudioService enthält nur die sechs aktuell verwendeten Cue-Familien.
+- AudioService enthält nur die sieben aktuell verwendeten Cue-Familien.
 - Holz-/Beton-Footsteps nutzen je zwei Kenney-CC0-Takes.
 - Vier unabhängige SFX-Player und Round-Robin bleiben unverändert.
 - Musik, Ambience, Voice und weitere nicht implementierte Audioereignisse sind nicht Teil des MVP-Audio-Bestands.
