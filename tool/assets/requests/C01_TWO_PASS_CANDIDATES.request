@@ -3,4 +3,4 @@ Source: approved trimmed full-body front reference from runtime manifest.
 Pipeline: isolated workspace; two-pass chroma key; QA-only WebP exports; alpha diagnostics; light/dark checkerboard comparison; alpha bounds; 1000x1000 reference coordinate plate using proportional contain-fit and ground-line anchoring.
 Safety: never overwrite *_OK.webp or runtime assets; do not promote or approve; retain outputs as workflow artifact only. Coordinate plate does not infer anatomical pivots.
 
-Run trigger: C01-QA-03 retry after fixing trimmed-reference canvas fit; isolated artifact only; 2026-12-18.
+Run trigger: C01-QA-03 retry after correcting the candidate workflow to use the seven lossless WebP masters (JPG conversion templates were removed); isolated artifact only; 2026-12-18.
