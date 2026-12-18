@@ -1,7 +1,7 @@
 {
   "assets": [
     {
-      "file": "urban_foreground_01_trans_QA.webp",
+      "file": "urban_foreground_01_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -9,7 +9,7 @@
       "offset_y": 0,
       "frames": 3,
       "sha256": "43f52addda699c6b426e6a2cfd47f0ff4bae208eda61233a6add612c9ccf73d6",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 10,
@@ -72,7 +72,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 139.0,
+        "contrast_p10": 139,
         "soft_edge_ratio": 0.6962,
         "boundary_to_area_ratio": 0.0568,
         "object_component_count": 3
@@ -81,10 +81,12 @@
       "key_stage_b_enclosed_pixels": 1520,
       "key_stage_b_edge_pixels": 990,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S06_stadtstrasse_02/l3_occlusion/urban_foreground__grid3x1__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S06_stadtstrasse_02/l3_occlusion/urban_foreground__grid3x1__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S06_stadtstrasse_02/l3_occlusion/urban_foreground__grid3x1__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18T15:32:00+01:00"
     },
     {
-      "file": "urban_foreground_02_trans_QA.webp",
+      "file": "urban_foreground_02_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -92,7 +94,7 @@
       "offset_y": 0,
       "frames": 3,
       "sha256": "0d875bf3075d62a8e26b14f613f970c9c72f7735f1f641311bc7c11d364cb8d1",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 10,
@@ -155,7 +157,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 135.0,
+        "contrast_p10": 135,
         "soft_edge_ratio": 0.6717,
         "boundary_to_area_ratio": 0.0364,
         "object_component_count": 4
@@ -164,10 +166,12 @@
       "key_stage_b_enclosed_pixels": 6810,
       "key_stage_b_edge_pixels": 2683,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S06_stadtstrasse_02/l3_occlusion/urban_foreground__grid3x1__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S06_stadtstrasse_02/l3_occlusion/urban_foreground__grid3x1__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S06_stadtstrasse_02/l3_occlusion/urban_foreground__grid3x1__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18T15:32:00+01:00"
     },
     {
-      "file": "urban_foreground_03_trans_QA.webp",
+      "file": "urban_foreground_03_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -175,7 +179,7 @@
       "offset_y": 0,
       "frames": 3,
       "sha256": "3220e915f6eef33ebbe3daf33f75011d9d7bbf68ac64c63ca0024aec58e65d89",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 10,
@@ -238,7 +242,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 147.0,
+        "contrast_p10": 147,
         "soft_edge_ratio": 0.5293,
         "boundary_to_area_ratio": 0.0102,
         "object_component_count": 1
@@ -247,7 +251,9 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 135,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S06_stadtstrasse_02/l3_occlusion/urban_foreground__grid3x1__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S06_stadtstrasse_02/l3_occlusion/urban_foreground__grid3x1__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S06_stadtstrasse_02/l3_occlusion/urban_foreground__grid3x1__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18T15:32:00+01:00"
     }
   ]
 }

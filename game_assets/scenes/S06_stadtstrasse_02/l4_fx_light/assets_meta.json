@@ -1,7 +1,7 @@
 {
   "assets": [
     {
-      "file": "rain_street_fx_full_QA.webp",
+      "file": "rain_street_fx_full_OK.webp",
       "w": 1920,
       "h": 1080,
       "anchor": "center",
@@ -9,7 +9,7 @@
       "offset_y": 0,
       "frames": 1,
       "sha256": "81073bee245339728252c0d0d4b1c6a372bf8c4972bda7f776183359ce48afee",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 19,
@@ -62,10 +62,12 @@
       "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
       "blend_mode": "screen",
       "layer": "l4_fx_light",
-      "background": "black_#000000"
+      "background": "black_#000000",
+      "approval": "approved",
+      "approved_at": "2026-12-18T15:32:00+01:00"
     },
     {
-      "file": "shopwindows_lamps_night_full_QA.webp",
+      "file": "shopwindows_lamps_night_full_OK.webp",
       "w": 1920,
       "h": 1080,
       "anchor": "center",
@@ -73,7 +75,7 @@
       "offset_y": 0,
       "frames": 1,
       "sha256": "c1dfc938f5b560ef0b7ede82e86618b59de46e3e6420b7b0e433f28d34e883ed",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 17,
@@ -126,10 +128,12 @@
       "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
       "blend_mode": "screen",
       "layer": "l4_fx_light",
-      "background": "black_#000000"
+      "background": "black_#000000",
+      "approval": "approved",
+      "approved_at": "2026-12-18T15:32:00+01:00"
     },
     {
-      "file": "snow_winter_fx_full_QA.webp",
+      "file": "snow_winter_fx_full_OK.webp",
       "w": 1920,
       "h": 1080,
       "anchor": "center",
@@ -137,7 +141,7 @@
       "offset_y": 0,
       "frames": 1,
       "sha256": "994a96b81ff95be1143aa800281fe59bc9805808cf9eeb12f7927a644a09e147",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 20,
@@ -190,10 +194,12 @@
       "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
       "blend_mode": "screen",
       "layer": "l4_fx_light",
-      "background": "black_#000000"
+      "background": "black_#000000",
+      "approval": "approved",
+      "approved_at": "2026-12-18T15:32:00+01:00"
     },
     {
-      "file": "sunbeams_afternoon_full_QA.webp",
+      "file": "sunbeams_afternoon_full_OK.webp",
       "w": 1920,
       "h": 1080,
       "anchor": "center",
@@ -201,7 +207,7 @@
       "offset_y": 0,
       "frames": 1,
       "sha256": "5160b4e265ae0335b35b751091c14c384b9a010e4841b3bbf6759f4741e8f33a",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 18,
@@ -254,7 +260,9 @@
       "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
       "blend_mode": "screen",
       "layer": "l4_fx_light",
-      "background": "black_#000000"
+      "background": "black_#000000",
+      "approval": "approved",
+      "approved_at": "2026-12-18T15:32:00+01:00"
     }
   ]
 }

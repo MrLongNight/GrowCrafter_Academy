@@ -1,7 +1,7 @@
 {
   "assets": [
     {
-      "file": "sky_day_full_QA.webp",
+      "file": "sky_day_full_OK.webp",
       "w": 1920,
       "h": 1080,
       "anchor": "center",
@@ -9,7 +9,7 @@
       "offset_y": 0,
       "frames": 1,
       "sha256": "2397be7bd6f17d03fac50cb66b4c418a9d2b183b8cf69bf30dd74d50670a8c42",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 2,
@@ -62,10 +62,12 @@
       "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
       "blend_mode": "normal",
       "layer": "l0_behind",
-      "background": "opaque"
+      "background": "opaque",
+      "approval": "approved",
+      "approved_at": "2026-12-18T15:32:00+01:00"
     },
     {
-      "file": "sky_evening_full_QA.webp",
+      "file": "sky_evening_full_OK.webp",
       "w": 1920,
       "h": 1080,
       "anchor": "center",
@@ -73,7 +75,7 @@
       "offset_y": 0,
       "frames": 1,
       "sha256": "2922b14c296374009d42d28687768e71259b35d8cc31d23227e886f54efb2838",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 3,
@@ -126,10 +128,12 @@
       "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
       "blend_mode": "normal",
       "layer": "l0_behind",
-      "background": "opaque"
+      "background": "opaque",
+      "approval": "approved",
+      "approved_at": "2026-12-18T15:32:00+01:00"
     },
     {
-      "file": "sky_night_full_QA.webp",
+      "file": "sky_night_full_OK.webp",
       "w": 1920,
       "h": 1080,
       "anchor": "center",
@@ -137,7 +141,7 @@
       "offset_y": 0,
       "frames": 1,
       "sha256": "527939207ce3980d4dd56119388778665442776612218124fc7d96d2f163d8ba",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 4,
@@ -190,10 +194,12 @@
       "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
       "blend_mode": "normal",
       "layer": "l0_behind",
-      "background": "opaque"
+      "background": "opaque",
+      "approval": "approved",
+      "approved_at": "2026-12-18T15:32:00+01:00"
     },
     {
-      "file": "sky_rain_full_QA.webp",
+      "file": "sky_rain_full_OK.webp",
       "w": 1920,
       "h": 1080,
       "anchor": "center",
@@ -201,7 +207,7 @@
       "offset_y": 0,
       "frames": 1,
       "sha256": "5dccd1c704d8db048539ada148842b81effc3045e841f8447191d2f211e95f67",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 5,
@@ -254,7 +260,9 @@
       "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
       "blend_mode": "normal",
       "layer": "l0_behind",
-      "background": "opaque"
+      "background": "opaque",
+      "approval": "approved",
+      "approved_at": "2026-12-18T15:32:00+01:00"
     }
   ]
 }
