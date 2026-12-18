@@ -72,15 +72,20 @@ void main() {
     await tester.pumpAndSettle();
 
     await tester.tap(find.byKey(const Key('world-hud-backpack')));
-    await tester.pumpAndSettle();
+    // Shop UI contains ongoing animations; wait for route rendering without
+    // requiring the entire widget tree to become idle.
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.pump();
     expect(find.byKey(const Key('dmi-shop-inventory-tab')), findsOneWidget);
 
     await tester.binding.handlePopRoute();
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pump();
     expect(find.byKey(const Key('world-stage-S03_wohnzimmer')), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('world-hud-growlink')));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.pump();
     expect(find.byKey(const Key('growlink-no-sensor')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
