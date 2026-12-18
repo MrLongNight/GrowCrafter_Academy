@@ -313,7 +313,8 @@ class _WorldStageScreenState extends State<WorldStageScreen> {
                       ? null
                       : () => widget.onPlayAudio!(switch (widget.scene) {
                           SceneId.s03Wohnzimmer ||
-                          SceneId.s04SchlafzimmerGrowzelt => AudioCue.footstepWood,
+                          SceneId.s04SchlafzimmerGrowzelt =>
+                            AudioCue.footstepWood,
                           _ => AudioCue.footstepConcrete,
                         }),
                   child: stage,

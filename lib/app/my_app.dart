@@ -1003,9 +1003,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
     if (rawClimate is! Map) return;
     final TentClimate tentClimate;
     try {
-      tentClimate = TentClimate.fromJson(
-        Map<String, Object?>.from(rawClimate),
-      );
+      tentClimate = TentClimate.fromJson(Map<String, Object?>.from(rawClimate));
     } on FormatException {
       return;
     }
@@ -1063,11 +1061,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
       ),
     );
     unawaited(
-      _reminders?.setManualReminder(
-        intervalHours: null,
-        title: '',
-        body: '',
-      ),
+      _reminders?.setManualReminder(intervalHours: null, title: '', body: ''),
     );
     _reminders?.disableSmartAlerts();
     _smartAlertLastFiredAt.clear();
