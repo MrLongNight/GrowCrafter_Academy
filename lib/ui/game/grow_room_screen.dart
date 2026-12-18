@@ -808,7 +808,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                           plantId: plant.id,
                           amountMilliliters: _wateringAmount,
                         ),
-                        successCue: AudioCue.waterPour,
+                        successCue: AudioCue.waterSplash,
                       )
                     : null,
                 icon: const Icon(Icons.water_drop_outlined),
