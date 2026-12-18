@@ -1198,3 +1198,12 @@ Die Beschaffung der P0-SFX wird auf das offizielle Sonniss GDC 2026 Bundle als z
 - Nach diesen Zuordnungen bleibt in der 28er-Liste genau eine nicht im Snapshot vorhandene Quelle: `patrol_officer_inspect__loop4x2__l_NEW.png` (Manifest-Position 10). Diese Datei darf nicht durch `patrol_officer_walk` dupliziert oder aus einem anderen Asset synthetisiert werden.
 - Ein push-basierter S08-Verifikationslauf wurde eingerichtet, damit Mapping-Änderungen den One-Scene-Workflow automatisch starten. Lauf #106 prüft die korrigierten Zuordnungen. Ergebnis und nächster Blocker werden nach Abschluss dokumentiert.
 - Bis 28/28 Quellen vorhanden, Verarbeitung und QA bestanden sind, bleibt S08 nicht veröffentlicht und nicht runtime-freigegeben.
+
+
+### S08 – Verifikation nach expliziter Zuordnung der neun Drive-Dateien (18.12.2026)
+
+- Automatischer Lauf [#106](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/50254860843) bestätigt: alle neun numerisch benannten Dateien werden jetzt korrekt importiert. Transfer: 29/29 Dateien, 29 zugeordnet, 0 nicht zugeordnet, 0 Transferfehler.
+- Der Importer kompiliert Manifest + Summary erfolgreich. Die Prüfung findet jetzt genau eine fehlende Quelle statt: `scenes/S08_stadtpark/l2_dynamic/patrol_officer_inspect__loop4x2__l_NEW.png`.
+- Damit ist der bisherige Mapping-Fehler behoben; S08 ist weiterhin nicht importiert/veröffentlicht, weil die Quelle für Manifest-Asset 10 im aktuellen Drive-Download nicht enthalten ist. Keine Duplikation oder Ersetzung mit `patrol_officer_walk`.
+- Der Workflow-Fallback für push-basierte S08-Verifikation setzt nun auch bei nicht vorhandenen manuellen Inputs `SCENE_ID=S08_stadtpark` und `KEYING_PIPELINE=two-pass`.
+- Nächster Schritt: genau die originale Datei `patrol_officer_inspect__loop4x2__l_NEW.png` im verknüpften S08-Drive-Ordner bereitstellen und One-Scene erneut starten. Danach müssen 28/28 Quellen, Verarbeitung, QA und Veröffentlichung separat erfolgreich sein.
