@@ -1036,3 +1036,15 @@ Run 50209132215 lud das Kenney-Archiv erfolgreich und bestand den ZIP-Integritä
 - **Automatisierung/Regression:** Kenney-Importer-Tests: 4/4 erfolgreich im Run #9; Generator-Test: erfolgreich im Run #6. Asset-Tool-Run #319 und Quality-Run #848 werden separat ausgewertet; im Quality-Run sind Formatierung und Analyze bereits erfolgreich, der vollständige Flutter-Test-/Coverage-/Guardrail-Lauf ist zum Zeitpunkt dieses Eintrags noch nicht abgeschlossen.
 - **Wesentliche Commits:** `80767e87` Kenney-QA-Import; `25b0a4a8` Lizenz-Bytevalidierung; `d3ceeffb` Whitespace-Regressionstest; `fc9faae2` Original-SFX-Generator; `fd946f23` Equipment-Loop-Ordner; `9b1bb11e` Fertilizer-Synthese-Fix; `f5e911da` 38 P0-Kandidaten; `48bcf903` AudioCue-Mappings; `67d34783` Formatierungs- und Grow-Room-Testfix.
 - **Freigabestatus:** Keine Promotion nach `game_assets/runtime/audio/**`, kein `_OK`, keine Hörfreigabe. Musik/Radio und Voice bleiben Post-MVP. W3.3 bleibt bis Nutzer-Hörfreigabe und finaler Audio-QA `IN_ARBEIT`.
+
+
+### Repository-Strukturabgleich – kanonische Szenenordner (18.12.2026)
+
+- **Quelle der Soll-IDs:** `docs/assets/SCENE_REGISTRY.md`. Die dort definierten zehn unveränderlichen Szenen-IDs sind maßgeblich für `game_assets/scenes/<Szenen-ID>/`.
+- **Korrektur der vorherigen Prüfung:** Die zuvor genannten abweichenden Ordnernamen stammten ausschließlich aus dem GitHub-Zielrepository. Sie waren kein Nachweis einer fehlerhaften Google-Drive-Transferstruktur. Die Drive-Struktur wurde damit nicht beanstandet.
+- **GitHub-Struktur korrigiert:** `S06_stadtstrasse_01` → `S05_stadtstrasse_01`; `S07_stadtstrasse_02` → `S06_stadtstrasse_02`; `S08_balkon` → `S07_balkon`; `S09_stadtpark` → `S08_stadtpark`; `S10_job_lager` → `S09_job_lager`; `S11_entsorgung` → `S10_entsorgung`.
+- Der verwaiste, leere Platzhalterordner `S05_schlafzimmer_growzelt` wurde entfernt. Die eigentliche Schlafzimmer-/Growzelt-Szene samt 134 Dateien verbleibt unverändert unter `S04_schlafzimmer_growzelt`.
+- **Datenintegrität:** Die sechs verschobenen Szenenordner enthielten ausschließlich je sieben `.gitkeep`-Platzhalterdateien; keine Szenen-Assets wurden umbenannt oder überschrieben. Die Verschiebungen wurden als Git-Tree-Operation mit unveränderten Blob-SHAs durchgeführt.
+- **Commit:** `d362456ec9ad373791ba015972ffa07453a3e702` – `Align scene asset folders with canonical scene registry IDs`.
+- **Verifikation:** Der rekursive GitHub-Tree nach Commit enthält exakt die zehn kanonischen Szenenordner plus `_shared` und `city_map`; keine alten IDs `S11_entsorgung`, `S05_schlafzimmer_growzelt` oder die um eins verschobenen Altpfade sind verblieben.
+- **Abgrenzung:** Dies korrigiert die GitHub-Verzeichnisstruktur. Ein vollständiger inhaltlicher Drive-Transfer-gegen-GitHub-Abgleich (Dateipfade, Größen und Hashes) ist davon unabhängig und bleibt offen.
