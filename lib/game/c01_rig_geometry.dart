@@ -70,14 +70,14 @@ class C01RigSolver {
     final byId = <String, C01RigBone>{};
     for (final bone in bonesInParentOrder) {
       if (byId.containsKey(bone.id)) {
-        throw ArgumentError('Duplicate C01 bone id: \${bone.id}');
+        throw ArgumentError('Duplicate C01 bone id: ' + bone.id);
       }
       if (!targetSizes.containsKey(bone.spriteId)) {
-        throw ArgumentError('Missing target size for \${bone.spriteId}');
+        throw ArgumentError('Missing target size for ' + bone.spriteId);
       }
       if (bone.parentId != null && !byId.containsKey(bone.parentId)) {
         throw ArgumentError(
-          'Bone \${bone.id} must follow parent \${bone.parentId}.',
+          'Bone ' + bone.id + ' must follow parent ' + bone.parentId + '.',
         );
       }
       byId[bone.id] = bone;
