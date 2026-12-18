@@ -50,7 +50,7 @@ Jeder Fachchat muss **vor jeder Statusmeldung oder Ausführung** zuerst sein Ges
 | Rolle | Verantwortung | Verbotener Scope |
 | --- | --- | --- |
 | Zentrale Koordination (dieser Chat) | Einzige Master-Liste pflegen, Reports prüfen, Status konsolidieren, Konflikte/Abhängigkeiten entscheiden. | Keine stillschweigende Änderung fremder Workstream-Dateien. |
-| CHAR-01 Character Animation | Einen echten alternierenden C01-Walkcycle im aktuell verbindlichen Renderer fertigstellen; genau einen Animationspfad verwenden. | Szenen-, Audio- und sonstige Gameplay-Logik; Plan-Datei. |
+| CHAR-01 Character Animation | Modularen C01-Rig aus der Charakterauswahl als gemeinsames, wiederverwendbares System für Idle, Walk und ereignisgesteuerte Interaktions-/Gameplay-Animationen ausbauen. | Szenenrouting, Shop-/Gameplay-Logik, Audio, Plan-Datei. |
 | AUDIO-02 Audio Assets/SFX | Zuerst vollständige, priorisierte Sound-Bedarfsmatrix erstellen und mit dem Nutzer abstimmen; erst danach Beschaffung/Produktion. | Musik/Radio/Ambience/TTS ohne separaten Auftrag, Szenen, Gameplay-Trigger, Workflows. |
 | WORLD-03 World & Scenes | P1 City-Map-Navigation integrieren, P1B Statistik-Startoberfläche durch Game-First-Comic-UI ersetzen, P2 alle Szenen mit vorhandenen freigegebenen Assets verdrahten. | Shop-/Simulationslogik, Charakteranimationen, Audio, Workflows. Fehlende Assets liefert der Nutzer. |
 | GAME-04 Gameplay & Integration | Spielweite Interaktionslogik und Shop-UI/-Logik auf Basis der bestehenden Produktkataloge vorbereiten und vervollständigen; Growzelt-Ausrüstung datengetrieben nutzbar machen. | Weltkarten-/Szenenrouting, Charakter-Rig/Clips, Grafik-/Audio-Assets, Workflows, Plan-Datei. |
