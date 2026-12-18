@@ -156,6 +156,32 @@ jobs:
           python tool/assets/build_c01_reference_grid.py --output build/c01-candidates/calibration/c01_reference_coordinate_plate.png
           test -s build/c01-candidates/calibration/c01_reference_coordinate_plate.png
 
+      - name: Build full-body reference at target standing size
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from PIL import Image
+          root=Path(".")
+          runtime=json.loads((root/"game_assets/runtime/manifest.json").read_text(encoding="utf-8"))
+          reference=next(item for item in runtime["assets"] if item.get("id")=="character_c01_full_front_reference")
+          if reference.get("status") != "approved":
+              raise SystemExit("Full-body C01 reference is not approved in runtime manifest.")
+          character=json.loads((root/"game_assets/sprites/characters/C01_character-male/C01_character-male_manifest.json").read_text(encoding="utf-8-sig"))
+          target_height=int(character["target_standing_height_px"])
+          source=root/reference["file"]
+          with Image.open(source) as image:
+              sprite=image.convert("RGBA")
+          width=max(1,round(sprite.width*target_height/sprite.height))
+          preview=sprite.resize((width,target_height),Image.Resampling.LANCZOS)
+          output=Path("build/c01-candidates/calibration/c01_fullbody_reference_target_size.png")
+          output.parent.mkdir(parents=True,exist_ok=True)
+          preview.save(output)
+          assert preview.height == target_height
+          assert preview.getchannel("A").getbbox() is not None
+          print(f"PASS: target-size reference preview {preview.width}x{preview.height} from {sprite.width}x{sprite.height}; scale={target_height/sprite.height:.4f}x.")
+          PY
+
       - name: Upload isolated C01 candidate package
         if: always()
         uses: actions/upload-artifact@v6
