@@ -64,8 +64,11 @@ void main() {
       findsOneWidget,
     );
     expect(
-      find.byKey(const Key('c01-character-full-body')),
+      find.byKey(const Key('c01-character-modular-rig')),
       findsOneWidget,
+    );
+    expect(find.byKey(const Key('c01-torso')), findsOneWidget);
+    expect(find.byKey(const Key('c01-head')), findsOneWidget,
     );
   });
 
