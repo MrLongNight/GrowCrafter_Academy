@@ -1178,3 +1178,13 @@ Die Beschaffung der P0-SFX wird auf das offizielle Sonniss GDC 2026 Bundle als z
 - Laminat-Footsteps werden für Innenräume benötigt; Kies-Footsteps für die Wege im Stadtpark (S08).
 - Der vorhandene Kenney-Import enthält nur Holz und Beton. Laminat und Kies sind daher noch offene Beschaffungs-/QA-Cues; keine Holz-Substitution und keine Runtime-Promotion.
 - Die bestehende AudioService-/Round-Robin-Architektur bleibt unverändert. Die Oberflächen-Zuordnung wird erst mit den tatsächlich vorhandenen und freigegebenen Takes erweitert.
+
+
+### AUDIO – Inventur und Synthese-Qualität präzisiert (18.12.2026)
+
+- Footsteps sind materialgebunden: Holz ausschließlich auf der Treppe Growshop → Seedshop, Beton auf Stadtwegen, Laminat in Innenräumen und Kies im Stadtpark (S08). Für Laminat und Kies fehlen noch zwei QA-Takes je Oberfläche; keine Materialsubstitution.
+- Aktueller Audio-QA-Bestand bleibt 14 Dateien (10 eigene SFX + 4 Kenney-CC0-Footsteps). Der erweiterte Oberflächenbedarf ergibt nach Beschaffung/Generierung 18 Footstep-Datensätze insgesamt.
+- Die Original-Synthese wurde auf mehrschichtiges Foley umgestellt: Boden-/Materialbett, kurze Transienten, gedämpfte Resonanzen und deterministische Mikrovariation. Saat pflanzen, Wasser-Splash und Lüfter-Schalter erhalten jeweils eigene physikalisch plausiblere Klangmodelle; Level-up erhält eine weichere, abklingende Chime-Struktur.
+- Generatorversion 2.3.0; Regressionstests decken deterministische Ausgabe, Nicht-Stille, Signalgrenzen und Cue-Unterscheidung ab.
+- Offizielle technische Grundlage: SciPy SOS-Filter für numerisch robuste Filterung und FFmpeg Loudness-/True-Peak-Werkzeuge nur passend zum jeweiligen Material; kurze Foley-One-Shots werden nicht pauschal auf Musik-LUFS normalisiert.
+- Hörfreigabe bleibt beim Nutzer. Alle Ausgaben bleiben QA-only; kein _OK und keine Runtime-Promotion.
