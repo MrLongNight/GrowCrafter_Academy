@@ -165,13 +165,22 @@ class _C01CharacterRigV3WidgetState extends State<C01CharacterRigV3Widget> {
       if (id == 'face_eyes') spriteId = eyesId;
       if (id == 'face_mouth') spriteId = mouthId;
       final meta = sprites[spriteId] as Map<String, dynamic>;
-      final pivotJson = id == 'head'
+      final useWrist = (bone['use_sprite_wrist_pivot'] ?? false) as bool;
+      final wristJson = meta['wrist_pivot'] as List<dynamic>?;
+      final calibratedPivot = id == 'head'
           ? view['head_pivot'] as List<dynamic>
           : (bone['pivot'] as List<dynamic>?) ?? const [0.5, 0.5];
+      final pivotJson = useWrist && wristJson != null
+          ? wristJson
+          : calibratedPivot;
       final attachJson = id == 'face_eyes'
           ? view['face_eyes_attach'] as List<dynamic>
           : id == 'face_mouth'
-          ? view['face_mouth_attach'] as List<dynamic>
+          ? [
+              (view['face_mouth_attach'][0] as num).toDouble() +
+                  C01RigAssembly.mouthHorizontalNudge,
+              view['face_mouth_attach'][1],
+            ]
           : bone['attach_on_parent'] as List<dynamic>;
       final pivot = C01Vector2(
         (pivotJson[0] as num).toDouble(),
@@ -181,8 +190,6 @@ class _C01CharacterRigV3WidgetState extends State<C01CharacterRigV3Widget> {
         (attachJson[0] as num).toDouble(),
         (attachJson[1] as num).toDouble(),
       );
-      final useWrist = (bone['use_sprite_wrist_pivot'] ?? false) as bool;
-      final wristJson = meta['wrist_pivot'] as List<dynamic>?;
       final offsetJson =
           (bone['base_offset_px'] as List<dynamic>?) ?? const [0, 0];
       final tint = bone['tint'] as String?;
@@ -199,10 +206,14 @@ class _C01CharacterRigV3WidgetState extends State<C01CharacterRigV3Widget> {
           id: id,
           parentId: bone['parent'] as String?,
           spriteId: spriteId,
-          zIndex: (bone['z_index'] as num).toInt(),
+          zIndex: C01RigAssembly.zIndexFor(
+            id,
+            (bone['z_index'] as num).toInt(),
+          ),
           pivot: pivot,
           attachOnParent: attach,
           tint: tint,
+          flipXInLocal: C01RigAssembly.flipXFor(id),
           localAngleRad: angles[id] ?? 0,
           baseRotationRad: useWrist
               ? _rad(((meta['base_rotation_deg'] ?? 0) as num).toDouble())
@@ -257,15 +268,30 @@ class _C01CharacterRigV3WidgetState extends State<C01CharacterRigV3Widget> {
           child: image,
         );
       }
+      if (bone.flipXInLocal) {
+        image = Transform.flip(
+          key: Key('c01-bone-flip-${bone.id}'),
+          flipX: true,
+          child: image,
+        );
+      }
       if (transform.worldAngleRad != 0) {
         image = Transform.rotate(
+          key: Key('c01-bone-rotation-${bone.id}'),
           angle: transform.worldAngleRad,
           alignment: Alignment(bone.pivot.x * 2 - 1, bone.pivot.y * 2 - 1),
           child: image,
         );
       }
       layers.add(
-        Positioned(left: left, top: top, width: w, height: h, child: image),
+        Positioned(
+          key: Key('c01-bone-${bone.id}'),
+          left: left,
+          top: top,
+          width: w,
+          height: h,
+          child: image,
+        ),
       );
     }
     return Stack(
