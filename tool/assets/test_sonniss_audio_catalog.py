@@ -14,13 +14,13 @@ class SonnissCatalogTests(unittest.TestCase):
         self.assertEqual(norm("Fan—Motor / START"), "fan motor start")
     def test_candidate_selection_is_capped_and_deduplicated(self):
         rows = [{"filename": f"Water Pour {i}.wav", "library": "Water Foley", "categories": ["water"],
-                 "archive": "part1.zip", "member": f"Water Pour {i}.wav"} for i in range(7)]
+                 "archive": "part1.zip", "member": f"Water Pour {i}.wav", "source_year": "2026"} for i in range(7)]
         selected = select_candidates(rows)
         self.assertEqual(len(selected), 4)
         self.assertEqual(len({row["filename"] for row in selected}), 4)
     def test_multicue_file_is_not_duplicated(self):
         row = {"filename": "Fabric Zipper Rustle.wav", "library": "Tent Foley",
-               "categories": ["zipper", "fabric_velcro"], "archive": "part1.zip", "member": "Fabric Zipper Rustle.wav"}
+               "categories": ["zipper", "fabric_velcro"], "archive": "part1.zip", "member": "Fabric Zipper Rustle.wav", "source_year": "2026"}
         selected = select_candidates([row])
         self.assertEqual(len(selected), 1)
         self.assertEqual(set(selected[0]["categories"]), {"zipper", "fabric_velcro"})
