@@ -182,12 +182,15 @@ class _C01CharacterRigV3WidgetState extends State<C01CharacterRigV3Widget> {
               view['face_mouth_attach'][1],
             ]
           : bone['attach_on_parent'] as List<dynamic>;
+      final flipX = C01RigAssembly.flipXFor(id);
+      final pivotX = (pivotJson[0] as num).toDouble();
+      final attachX = (attachJson[0] as num).toDouble();
       final pivot = C01Vector2(
-        (pivotJson[0] as num).toDouble(),
+        flipX ? 1 - pivotX : pivotX,
         (pivotJson[1] as num).toDouble(),
       );
       final attach = C01Vector2(
-        (attachJson[0] as num).toDouble(),
+        flipX ? 1 - attachX : attachX,
         (attachJson[1] as num).toDouble(),
       );
       final offsetJson =
@@ -213,7 +216,7 @@ class _C01CharacterRigV3WidgetState extends State<C01CharacterRigV3Widget> {
           pivot: pivot,
           attachOnParent: attach,
           tint: tint,
-          flipXInLocal: C01RigAssembly.flipXFor(id),
+          flipXInLocal: flipX,
           localAngleRad: angles[id] ?? 0,
           baseRotationRad: useWrist
               ? _rad(((meta['base_rotation_deg'] ?? 0) as num).toDouble())
