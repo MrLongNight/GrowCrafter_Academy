@@ -190,11 +190,9 @@ void main() {
       ).progress,
     );
     for (final id in const ['tent_t1_01', 'led_t1_01', 'vent_t1_01']) {
-      state = growshop.purchase(
-        state: state,
-        productId: id,
-        occurredAtUtc: now,
-      ).state;
+      state = growshop
+          .purchase(state: state, productId: id, occurredAtUtc: now)
+          .state;
       final equipped = growshop.equipItem(state: state, productId: id);
       expect(equipped.succeeded, isTrue, reason: id);
       state = equipped.state;
