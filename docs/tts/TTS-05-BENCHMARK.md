@@ -63,7 +63,23 @@ audio/voice_samples/tts_action_runner.py stellt einen schlanken, backend-neutral
 - Die Kartoffelbox-v0.1-Modellkarte dokumentiert audio_prompt_path sowie exaggeration, temperature und cfg_weight. Die installierte chatterbox-tts-Laufzeit ist beim ersten autorisierten Durchlauf trotzdem technisch zu verifizieren; bis dahin ist kein erfolgreicher Modelllauf behauptet.
 - Der persistente Backend-Modus spricht JSON Lines: eine Job-Anfrage pro Zeile, genau eine JSON-Antwort pro Zeile auf stdout. Diagnoseausgaben gehören auf stderr.
 
-Beispiel:
+### Hörpakete statt 20 Einzeldateien
+
+Nach einem vollständig erfolgreichen Benchmark erstellt `audio/voice_samples/tts_listening_packs.py` automatisch zwei zusammenhängende WAV-Dateien:
+1. **01_stimmenvergleich.wav** – neun Clips, pro Testtext direkt hintereinander Stimme A/B/C. Dadurch ist der Klangvergleich unmittelbar und nicht durch wechselnde Texte verfälscht.
+2. **02_emotionen_und_vokaltags.wav** – zwölf Clips mit neutraler Warnung als Referenz, danach vier Emotionsprofile und sieben Vokal-Tags derselben Stimme.
+
+Zwischen den Clips liegen standardmäßig 1,2 Sekunden Stille. `listening_packs.json` enthält Reihenfolge, Clipnamen sowie Start-/Endzeiten als Sprungmarken. Die 20 Einzelclips bleiben zur Detailprüfung und Bewertung erhalten. Die Sammeldateien werden nur erzeugt, wenn alle 20 Jobs erfolgreich bzw. aus dem Cache wiederhergestellt sind; unvollständige Läufe werden nicht als fertiger Hörvergleich ausgegeben. Die Zusammenstellung nutzt die WAV-Standardbibliothek und benötigt keine zusätzliche Audio-Abhängigkeit.
+
+Beispiel für einen vollständigen Lauf:
+```bash
+python audio/voice_samples/tts_listening_packs.py \
+  --run-manifest tts-output/run_manifest.json \
+  --jobs-manifest audio/voice_samples/tts_benchmark_jobs.json \
+  --output-dir tts-output/listening-packs
+```
+
+Beispiel für einen reinen Planlauf:
 ```bash
 python audio/voice_samples/tts_action_runner.py \
   --manifest audio/voice_samples/tts_benchmark_jobs.json \
@@ -84,22 +100,11 @@ Der vorhandene generate_kartoffelbox.py bleibt als historisches Einzel-Batch-Skr
 ## Reproduzierbare lokale Prüfung
 
 ```bash
-python -m unittest audio/voice_samples/test_tts_action_runner.py -v
+python -m unittest audio/voice_samples/test_tts_action_runner.py audio/voice_samples/test_tts_listening_packs.py -v
 python audio/voice_samples/tts_action_runner.py --manifest audio/voice_samples/tts_benchmark_jobs.json --backend python audio/voice_samples/kartoffelbox_backend.py --backend-persistent --dry-run
 ```
 
-
-## Technischer Stand nach Runner-Ausbau
-
-- Der Runner kann ein Backend einmal starten und für die gesamte Matrix offenhalten. Damit wird das Modell nicht mehr für jeden Clip neu geladen.
-- Die manuelle Action sichert erfolgreiche Job-Caches über `actions/cache` zwischen Runs; fehlgeschlagene Einzeljobs können bei erneutem manuellen Start übersprungen werden, sofern Manifest und Referenz-Audios unverändert sind.
-- Dry-run schreibt jetzt ebenfalls einen vollständigen `run_manifest.json`; damit sind Plan- und echte Runs gleichartig auswertbar.
-- Die Action bleibt ausschließlich manuell startbar. Zusätzlich prüft sie vor Installation/Modellzugriff, ob `HF_TOKEN` gesetzt ist und alle Referenzdateien vorhanden sind.
-- Die Referenzpfade in `tts_benchmark_jobs.json` sind Platzhalter. Die drei WAV-Dateien müssen vor einem autorisierten Run unter `audio/voice_samples/references/` liegen und rechtmäßig nutzbar sein.
-- Zehn isolierte Unit-Tests liefen in GitHub Actions Run #8 (Commit e35cfc9) erfolgreich durch: Dry-run, Manifest, Cache, Referenz-Audio-Hash, Fehlerisolation im Einmal- und Persistent-Modus, persistente Mehrfachjobs, RTF-Metriken, Lazy-Start bei vollständigem Cache und doppelte IDs. Zusätzlich wurden beide Python-Dateien kompiliert und die vollständige 20-Job-Matrix im Dry-run mit 20/20 geplanten Jobs validiert. Ein separater CI-Assert bestätigte 20 geplante Jobs, 0 Fehler und keinerlei erzeugte WAV-Dateien.
-
-
-### Verifizierter CI-Nachweis
+## Verifizierter bisheriger CI-Nachweis
 
 - GitHub Actions Workflow: `TTS action runner tests`
 - Run #8: `50369406692`, Job `155392034097`
