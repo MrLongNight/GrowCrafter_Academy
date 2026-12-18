@@ -39,7 +39,7 @@ class C01CharacterSprite extends StatefulWidget {
 }
 
 class C01CharacterSpriteState extends State<C01CharacterSprite>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   late final AnimationController _idleController;
   bool _reduceMotion = false;
   late final AnimationController _actionController;
