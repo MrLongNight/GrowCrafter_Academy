@@ -5,11 +5,13 @@ class TentInteriorStage extends StatefulWidget {
   const TentInteriorStage({
     required this.onZoneSelected,
     this.onOpenTent,
+    this.onCloseTent,
     this.plantCount = 0,
     super.key,
   });
   final ValueChanged<TentZone> onZoneSelected;
   final VoidCallback? onOpenTent;
+  final VoidCallback? onCloseTent;
   final int plantCount;
   @override
   State<TentInteriorStage> createState() => _TentInteriorStageState();
@@ -24,6 +26,11 @@ class _TentInteriorStageState extends State<TentInteriorStage> {
   void _openTent() {
     if (_approaching) return;
     setState(() => _approaching = true);
+  }
+
+  void _closeTent() {
+    setState(() => _isOpen = false);
+    widget.onCloseTent?.call();
   }
 
   void _finishApproach() {
@@ -105,7 +112,7 @@ class _TentInteriorStageState extends State<TentInteriorStage> {
               child: IconButton.filledTonal(
                 key: const Key('tent-close'),
                 tooltip: 'Zelt schließen',
-                onPressed: () => setState(() => _isOpen = false),
+                onPressed: _closeTent,
                 icon: const Icon(Icons.arrow_back),
               ),
             ),
