@@ -335,11 +335,15 @@ def resolve_transfer_target(mapping: dict[str, str], source: Path) -> str | None
 
 
 def _iter_drive_files(session: Any, folder_id: str, token: str | None,
-                      api_key: str | None = None, scene_id: str | None = None):
-    """Yield files from a Drive folder tree, optionally limited to one direct child folder."""
-    pending = [(folder_id, PurePosixPath())]
+                      api_key: str | None = None, scene_id: str | None = None,
+                      folder_is_scene: bool = False):
+    """Yield files from a Drive tree, optionally rooted at the selected scene folder."""
+    if folder_is_scene and scene_id is None:
+        raise ValueError("folder_is_scene requires scene_id")
+    initial_prefix = PurePosixPath(scene_id) if folder_is_scene and scene_id else PurePosixPath()
+    pending = [(folder_id, initial_prefix)]
     headers = {"Authorization": f"Bearer {token}"} if token else {}
-    selected_folder_found = scene_id is None
+    selected_folder_found = scene_id is None or folder_is_scene
     while pending:
         current_id, prefix = pending.pop()
         page_token = None
@@ -464,7 +468,7 @@ def _make_unmapped_review(root: Path, qa_dir: Path) -> int:
 
 
 def _drive_api(folder_id: str, dest: Path, api_key: str | None, service_json: str | None,
-               scene_id: str | None = None) -> int:
+               scene_id: str | None = None, folder_is_scene: bool = False) -> int:
     import requests
 
     headers = {}
@@ -480,7 +484,7 @@ def _drive_api(folder_id: str, dest: Path, api_key: str | None, service_json: st
 
     session = requests.Session()
     count = 0
-    for file_id, relative in _iter_drive_files(session, folder_id, token, api_key, scene_id):
+    for file_id, relative in _iter_drive_files(session, folder_id, token, api_key, scene_id, folder_is_scene):
         target = dest.joinpath(*relative.parts)
         response = session.get(
             f"https://www.googleapis.com/drive/v3/files/{file_id}",
@@ -498,9 +502,12 @@ def _drive_api(folder_id: str, dest: Path, api_key: str | None, service_json: st
     return count
 
 
-def _gdown(folder_id: str, dest: Path, scene_id: str | None = None) -> int:
+def _gdown(folder_id: str, dest: Path, scene_id: str | None = None,
+           folder_is_scene: bool = False) -> int:
     import gdown
     if scene_id is None:
+        if folder_is_scene:
+            raise ValueError("folder_is_scene requires scene_id")
         result = gdown.download_folder(
             url=f"https://drive.google.com/drive/folders/{folder_id}",
             output=str(dest),
@@ -517,26 +524,29 @@ def _gdown(folder_id: str, dest: Path, scene_id: str | None = None) -> int:
     from bs4 import BeautifulSoup
 
     session = requests.Session()
-    response = session.get(
-        "https://drive.google.com/embeddedfolderview",
-        params={"id": folder_id},
-        timeout=60,
-    )
-    response.raise_for_status()
-    soup = BeautifulSoup(response.text, "html.parser")
-    matches: list[str] = []
-    for link in soup.find_all("a"):
-        href = link.get("href", "")
-        if not isinstance(href, str):
-            continue
-        match = re.search(r"/folders/([A-Za-z0-9_-]{20,})", href)
-        if match and link.get_text(" ", strip=True) == scene_id:
-            matches.append(match.group(1))
-    if len(matches) != 1:
-        raise RuntimeError(
-            f"Expected exactly one Drive folder named {scene_id!r} directly under "
-            f"the configured root; found {len(matches)}"
+    if folder_is_scene:
+        matches = [folder_id]
+    else:
+        response = session.get(
+            "https://drive.google.com/embeddedfolderview",
+            params={"id": folder_id},
+            timeout=60,
         )
+        response.raise_for_status()
+        soup = BeautifulSoup(response.text, "html.parser")
+        matches: list[str] = []
+        for link in soup.find_all("a"):
+            href = link.get("href", "")
+            if not isinstance(href, str):
+                continue
+            match = re.search(r"/folders/([A-Za-z0-9_-]{20,})", href)
+            if match and link.get_text(" ", strip=True) == scene_id:
+                matches.append(match.group(1))
+        if len(matches) != 1:
+            raise RuntimeError(
+                f"Expected exactly one Drive folder named {scene_id!r} directly under "
+                f"the configured root; found {len(matches)}"
+            )
 
     selected_dir = dest / scene_id
     selected_dir.mkdir(parents=True, exist_ok=True)
@@ -671,7 +681,8 @@ def _gdown(folder_id: str, dest: Path, scene_id: str | None = None) -> int:
     return sum(1 for path in selected_dir.rglob("*") if path.is_file())
 
 
-def _rclone(folder_id: str, dest: Path, scene_id: str | None = None) -> int:
+def _rclone(folder_id: str, dest: Path, scene_id: str | None = None,
+            folder_is_scene: bool = False) -> int:
     config = os.environ.get("RCLONE_CONFIG_B64")
     exe = shutil.which("rclone")
     if not config or not exe:
@@ -681,8 +692,10 @@ def _rclone(folder_id: str, dest: Path, scene_id: str | None = None) -> int:
     conf.write_bytes(base64.b64decode(config))
     env = os.environ.copy(); env["RCLONE_CONFIG"] = str(conf)
     remote = os.environ.get("RCLONE_REMOTE", "gdrive")
-    command = [exe, "copy", f"{remote}:", str(dest), "--drive-root-folder-id", folder_id]
-    if scene_id is not None:
+    target_dir = Path(dest) / scene_id if folder_is_scene and scene_id else Path(dest)
+    target_dir.mkdir(parents=True, exist_ok=True)
+    command = [exe, "copy", f"{remote}:", str(target_dir), "--drive-root-folder-id", folder_id]
+    if scene_id is not None and not folder_is_scene:
         command.extend(["--include", f"{scene_id}/**", "--exclude", "*"])
     run = subprocess.run(command, env=env, text=True, capture_output=True)
     if run.returncode:
@@ -690,13 +703,14 @@ def _rclone(folder_id: str, dest: Path, scene_id: str | None = None) -> int:
     return sum(1 for p in dest.rglob("*") if p.is_file())
 
 
-def _download(folder_id: str, dest: Path, scene_id: str | None = None) -> int:
+def _download(folder_id: str, dest: Path, scene_id: str | None = None,
+              folder_is_scene: bool = False) -> int:
     key = os.getenv("GOOGLE_DRIVE_API_KEY") or os.getenv("GDRIVE_API_KEY")
     service = os.getenv("GOOGLE_SERVICE_ACCOUNT_JSON") or os.getenv("GDRIVE_SERVICE_ACCOUNT_JSON")
     errors = []
     if key or service:
         try:
-            n = _drive_api(folder_id, dest, key, service, scene_id)
+            n = _drive_api(folder_id, dest, key, service, scene_id, folder_is_scene)
             if n: print(f"Drive API: {n} Datei(en) geladen."); return n
             errors.append("Drive API: Ordner enthält keine Dateien")
         except Exception as exc:
@@ -707,13 +721,13 @@ def _download(folder_id: str, dest: Path, scene_id: str | None = None) -> int:
               "GitHub-Runner häufig gedrosselt oder blockiert; ein API-Key ist die zuverlässige Variante.")
     if os.getenv("RCLONE_CONFIG_B64"):
         try:
-            n = _rclone(folder_id, dest, scene_id)
+            n = _rclone(folder_id, dest, scene_id, folder_is_scene)
             if n: print(f"rclone: {n} Datei(en) gefunden."); return n
             errors.append("rclone: keine Dateien gefunden")
         except Exception as exc:
             errors.append(f"rclone: {type(exc).__name__}: {exc}")
     try:
-        n = _gdown(folder_id, dest, scene_id)
+        n = _gdown(folder_id, dest, scene_id, folder_is_scene)
         if n: print(f"gdown: {n} Datei(en) geladen."); return n
         errors.append("gdown: keine herunterladbaren Dateien im Drive-Ordner gefunden")
     except Exception as exc:
@@ -794,7 +808,8 @@ def validate_scene_document_pair(manifest_path: Path, summary_path: Path, scene_
 
 def sync_transfer(folder_id: str = FOLDER_ID, root: str | Path = "game_assets",
                   workdir: str | Path = "build/drive-transfer", timestamp: str | None = None,
-                  qa_dir: str | Path = "build/asset-qa", scene_id: str | None = None) -> dict[str, Any]:
+                  qa_dir: str | Path = "build/asset-qa", scene_id: str | None = None,
+                  folder_is_scene: bool = False) -> dict[str, Any]:
     root = Path(root).resolve()
     if scene_id is not None:
         from scene_registry import validate_scene_id
@@ -808,7 +823,7 @@ def sync_transfer(folder_id: str = FOLDER_ID, root: str | Path = "game_assets",
     # Always enumerate the transfer root and filter by the canonical scene folder.
     # A per-scene folder ID previously pointed at the transfer root, causing gdown
     # to download unrelated scenes and bypass the scene-scoped listing.
-    downloaded = _download(folder_id, work, scene_id)
+    downloaded = _download(folder_id, work, scene_id, folder_is_scene)
     # Preserve the exact scene download in the QA artifact when a scene-scoped
     # transfer is run in GitHub Actions. This makes manifest/source mismatches
     # diagnosable without importing unverified files into runtime directories.
@@ -962,9 +977,10 @@ def main() -> int:
     parser.add_argument("--workdir", default="build/drive-transfer")
     parser.add_argument("--qa-dir", default="build/asset-qa")
     parser.add_argument("--scene-id", default=None, help="Only import files mapped to this registered scene")
+    parser.add_argument("--folder-is-scene", action="store_true", help="The supplied folder ID is the selected scene folder itself, not the shared parent folder")
     args = parser.parse_args()
     try:
-        result = sync_transfer(args.folder_id, args.root, args.workdir, qa_dir=args.qa_dir, scene_id=args.scene_id)
+        result = sync_transfer(args.folder_id, args.root, args.workdir, qa_dir=args.qa_dir, scene_id=args.scene_id, folder_is_scene=args.folder_is_scene)
         scene_report = result.get("scene_report") or {}
         unmapped = scene_report.get("unmapped_sources") or []
         out_of_scene = scene_report.get("out_of_scene_sources") or []
