@@ -231,60 +231,66 @@ void main() {
     );
   });
 
-  test('removing a pot bundle clears its placements but retains purchased stock', () {
-    final now = DateTime.utc(2026, 12, 16, 10);
-    var state = GameState.initial(nowUtc: now, rng: SeededRng(52));
-    state = state.copyWith(
-      academyProgress: AcademyProgressService.unlockMvpCoreEntry(
-        tree: tree,
-        progress: state.academyProgress,
-      ).progress,
-    );
+  test(
+    'removing a pot bundle clears its placements but retains purchased stock',
+    () {
+      final now = DateTime.utc(2026, 12, 16, 10);
+      var state = GameState.initial(nowUtc: now, rng: SeededRng(52));
+      state = state.copyWith(
+        academyProgress: AcademyProgressService.unlockMvpCoreEntry(
+          tree: tree,
+          progress: state.academyProgress,
+        ).progress,
+      );
 
-    for (final id in const ['tent_t1_01', 'led_t1_01']) {
-      state = growshop
-          .purchase(state: state, productId: id, occurredAtUtc: now)
-          .state;
-      state = growshop.equipItem(state: state, productId: id).state;
-    }
-    for (var i = 0; i < 3; i++) {
-      state = growshop
-          .purchase(state: state, productId: 'soil_t1_01', occurredAtUtc: now)
-          .state;
-      final equipped = growshop.equipItem(
+      for (final id in const ['tent_t1_01', 'led_t1_01']) {
+        state = growshop
+            .purchase(state: state, productId: id, occurredAtUtc: now)
+            .state;
+        state = growshop.equipItem(state: state, productId: id).state;
+      }
+      for (var i = 0; i < 3; i++) {
+        state = growshop
+            .purchase(state: state, productId: 'soil_t1_01', occurredAtUtc: now)
+            .state;
+        final equipped = growshop.equipItem(
+          state: state,
+          productId: 'soil_t1_01',
+        );
+        expect(equipped.succeeded, isTrue);
+        state = equipped.state;
+      }
+
+      expect(
+        state.room.equipment.items.keys.where((key) => key.startsWith('pot_')),
+        hasLength(3),
+      );
+      final removed = growshop.unequipItem(
         state: state,
         productId: 'soil_t1_01',
       );
-      expect(equipped.succeeded, isTrue);
-      state = equipped.state;
-    }
+      expect(removed.succeeded, isTrue);
+      expect(
+        removed.state.room.equipment.items.keys.where(
+          (key) => key.startsWith('pot_'),
+        ),
+        isEmpty,
+      );
+      expect(removed.state.room.equipment.items.containsKey('lamp'), isTrue);
+      expect(removed.state.room.tent, 'tent_t1_01');
 
-    expect(
-      state.room.equipment.items.keys.where((key) => key.startsWith('pot_')),
-      hasLength(3),
-    );
-    final removed = growshop.unequipItem(state: state, productId: 'soil_t1_01');
-    expect(removed.succeeded, isTrue);
-    expect(
-      removed.state.room.equipment.items.keys.where(
-        (key) => key.startsWith('pot_'),
-      ),
-      isEmpty,
-    );
-    expect(removed.state.room.equipment.items.containsKey('lamp'), isTrue);
-    expect(removed.state.room.tent, 'tent_t1_01');
-
-    final stock = parseInventory(removed.state.inventory).singleWhere(
-      (entry) => entry.itemId == 'soil_t1_01',
-    );
-    expect(stock.quantity, 3);
-    expect(stock.remainingUnits, 120);
-    expect(
-      growshop.unequipItem(state: removed.state, productId: 'soil_t1_01')
-          .failure,
-      GrowshopFailure.notInstalled,
-    );
-  });
+      final stock = parseInventory(removed.state.inventory)
+          .singleWhere((entry) => entry.itemId == 'soil_t1_01');
+      expect(stock.quantity, 3);
+      expect(stock.remainingUnits, 120);
+      expect(
+        growshop
+            .unequipItem(state: removed.state, productId: 'soil_t1_01')
+            .failure,
+        GrowshopFailure.notInstalled,
+      );
+    },
+  );
 
   test('Seedshop enforces D-065 clone lock, seed packs and single-seed plant', () {
     final now = DateTime.utc(2026, 12, 16, 10);
@@ -416,9 +422,9 @@ void main() {
     expect(equipMapping.validateRuntimeAssets(approvedAssetIds), isEmpty);
 
     final malformed = jsonDecode(
-      jsonEncode(_readJson(
-        'game_assets/runtime/data/growshop_equipment_mapping.json',
-      )),
+      jsonEncode(
+        _readJson('game_assets/runtime/data/growshop_equipment_mapping.json'),
+      ),
     ) as Map<String, Object?>;
     final entries = malformed['entries'] as List<Object?>;
     final first = Map<String, Object?>.from(entries.first as Map);
