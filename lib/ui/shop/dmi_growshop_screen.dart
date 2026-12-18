@@ -147,28 +147,6 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
       );
       return;
     }
-    final accepted = widget.onGameplayInteraction?.call(
-      GameplayInteraction(
-        actionId: 'shop.equip',
-        targetId: productId,
-        sceneId: 'S01_growshop',
-        resultId: 'equipment.installed',
-        saveMutationId: 'equipment.install',
-        audioEventId: 'ui.confirm',
-        characterAnimationActionId: 'use_tool',
-      ),
-    );
-    if (accepted == false) {
-      widget.onPlayAudio?.call(AudioCue.uiError);
-      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-        SnackBar(
-          content: Text(
-            AppLocalizations.of(context)!.dmi_growshop_action_unavailable,
-          ),
-        ),
-      );
-      return;
-    }
     widget.onPlayAudio?.call(AudioCue.uiConfirm);
     ref.read(gameSessionProvider.notifier)
       ..currentState = result.state
@@ -193,6 +171,28 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
       widget.onPlayAudio?.call(AudioCue.uiError);
       ScaffoldMessenger.maybeOf(context)?.showSnackBar(
         SnackBar(content: Text(_failureLabel(context, result.failure))),
+      );
+      return;
+    }
+    final accepted = widget.onGameplayInteraction?.call(
+      GameplayInteraction(
+        actionId: 'shop.equip',
+        targetId: productId,
+        sceneId: 'S01_growshop',
+        resultId: 'equipment.installed',
+        saveMutationId: 'equipment.install',
+        audioEventId: 'ui.confirm',
+        characterAnimationActionId: 'use_tool',
+      ),
+    );
+    if (accepted == false) {
+      widget.onPlayAudio?.call(AudioCue.uiError);
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+        SnackBar(
+          content: Text(
+            AppLocalizations.of(context)!.dmi_growshop_action_unavailable,
+          ),
+        ),
       );
       return;
     }

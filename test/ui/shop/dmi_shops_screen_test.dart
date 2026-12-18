@@ -158,6 +158,7 @@ void main() {
 
     final afterEquip = container.read(gameSessionProvider)!;
     expect(afterEquip.room.tent, 'tent_t1_01');
+    expect(interactionEvents, contains('shop.equip'));
     expect(tester.takeException(), isNull);
   });
 
