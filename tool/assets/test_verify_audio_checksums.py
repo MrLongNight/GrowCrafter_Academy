@@ -92,6 +92,44 @@ class VerifyAudioChecksumsTest(unittest.TestCase):
             (root / "sfx" / "assets_meta.json").write_text(json.dumps({"audio": [record]}))
             self.assertTrue(any("cannot be approved" in e for e in verify_audio_tree(root)))
 
+    def test_scene_audio_category_is_checksum_and_provenance_checked(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "sfx").mkdir(parents=True)
+            (root / "sfx" / "PIXELARTVFX-CC0-LICENSE.txt").write_text("CC0")
+            scene_dir = root / "scene-audio"
+            scene_dir.mkdir()
+            audio = scene_dir / "s03_roomtone_loop_QA.ogg"
+            audio.write_bytes(b"scene-audio-fixture")
+            record = {
+                "file": audio.name,
+                "sha256": hashlib.sha256(audio.read_bytes()).hexdigest(),
+                "status": "QA",
+                "provenance": {
+                    "status": "verified", "source": "fixture",
+                    "source_url": "https://example.com/source", "creator": "test",
+                    "license": "CC0-1.0",
+                    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+                },
+            }
+            (scene_dir / "assets_meta.json").write_text(json.dumps({"audio": [record]}))
+            self.assertEqual(verify_audio_tree(root), [])
+            audio.write_bytes(b"tampered")
+            self.assertTrue(any("SHA-256 mismatch" in e for e in verify_audio_tree(root)))
+
+    def test_scene_audio_missing_provenance_fails(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "sfx").mkdir(parents=True)
+            (root / "sfx" / "PIXELARTVFX-CC0-LICENSE.txt").write_text("CC0")
+            scene_dir = root / "scene-audio"
+            scene_dir.mkdir()
+            audio = scene_dir / "roomtone_QA.ogg"
+            audio.write_bytes(b"fixture")
+            record = {"file": audio.name, "sha256": hashlib.sha256(b"fixture").hexdigest()}
+            (scene_dir / "assets_meta.json").write_text(json.dumps({"audio": [record]}))
+            self.assertTrue(any("missing per-file provenance" in e for e in verify_audio_tree(root)))
+
 
 if __name__ == "__main__":
     unittest.main()
