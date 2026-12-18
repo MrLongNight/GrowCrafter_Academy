@@ -16,7 +16,7 @@
     "rotation_positive": "clockwise_in_screen_space",
     "default_facing": "right",
     "flip_x_for_left": true,
-    "ground_y": 0.0,
+    "ground_y": 0,
     "notes": "In Flutter/Flame (Y-down) bei Blickrichtung rechts: negativer Winkel dreht Gliedmassen nach VORN/OBEN, positiver Winkel dreht nach HINTEN/UNTEN."
   },
   "rendering_rules": {
@@ -46,7 +46,7 @@
   "sheets": {
     "body": {
       "filename": "C01_character-male_body__grid3x3__raw_NEW.png",
-      "repo_path": "game_assets/sprites/charaktere/C01_character-male/C01_character-male_body__grid3x3__raw_NEW.png",
+      "repo_path": "game_assets/C01_character-male_import_package/sheets/C01_character-male_body__grid3x3__raw_NEW.png",
       "slice_method": "connected_components",
       "grid": [
         3,
@@ -57,7 +57,7 @@
     },
     "head_hands": {
       "filename": "C01_character-male_head_hands__grid4x2__raw_NEW.png",
-      "repo_path": "game_assets/sprites/charaktere/C01_character-male/C01_character-male_head_hands__grid4x2__raw_NEW.png",
+      "repo_path": "game_assets/C01_character-male_import_package/sheets/C01_character-male_head_hands__grid4x2__raw_NEW.png",
       "slice_method": "connected_components",
       "grid": [
         4,
@@ -68,7 +68,7 @@
     },
     "face_parts_3q": {
       "filename": "C01_character-male_face_parts_3q__grid4x4__xs_NEW.png",
-      "repo_path": "game_assets/sprites/charaktere/C01_character-male/C01_character-male_face_parts_3q__grid4x4__xs_NEW.png",
+      "repo_path": "game_assets/C01_character-male_import_package/sheets/C01_character-male_face_parts_3q__grid4x4__xs_NEW.png",
       "slice_method": "projection_bands",
       "grid": [
         4,
@@ -80,7 +80,7 @@
     },
     "face_parts_front": {
       "filename": "C01_character-male_face_parts_front__grid4x4__xs_NEW.png",
-      "repo_path": "game_assets/sprites/charaktere/C01_character-male/C01_character-male_face_parts_front__grid4x4__xs_NEW.png",
+      "repo_path": "game_assets/C01_character-male_import_package/sheets/C01_character-male_face_parts_front__grid4x4__xs_NEW.png",
       "slice_method": "projection_bands",
       "grid": [
         4,
@@ -92,7 +92,7 @@
     },
     "face_parts_side": {
       "filename": "C01_character-male_face_parts_side__grid4x4__xs_NEW.png",
-      "repo_path": "game_assets/sprites/charaktere/C01_character-male/C01_character-male_face_parts_side__grid4x4__xs_NEW.png",
+      "repo_path": "game_assets/C01_character-male_import_package/sheets/C01_character-male_face_parts_side__grid4x4__xs_NEW.png",
       "slice_method": "projection_bands",
       "grid": [
         4,
@@ -104,7 +104,7 @@
     },
     "hands_ext_general": {
       "filename": "C01_character-male_hands_ext_general__grid4x2__xs_NEW.png",
-      "repo_path": "game_assets/sprites/charaktere/C01_character-male/C01_character-male_hands_ext_general__grid4x2__xs_NEW.png",
+      "repo_path": "game_assets/C01_character-male_import_package/sheets/C01_character-male_hands_ext_general__grid4x2__xs_NEW.png",
       "slice_method": "connected_components",
       "grid": [
         4,
@@ -115,7 +115,7 @@
     },
     "hands_ext_devices": {
       "filename": "C01_character-male_hands_ext_devices__grid4x2__xs_NEW.png",
-      "repo_path": "game_assets/sprites/charaktere/C01_character-male/C01_character-male_hands_ext_devices__grid4x2__xs_NEW.png",
+      "repo_path": "game_assets/C01_character-male_import_package/sheets/C01_character-male_hands_ext_devices__grid4x2__xs_NEW.png",
       "slice_method": "connected_components",
       "grid": [
         4,
@@ -137,12 +137,12 @@
           0.5
         ],
         "attach_on_parent": [
-          0.0,
-          0.0
+          0,
+          0
         ],
         "base_offset_px": [
-          0.0,
-          -205.0
+          0,
+          -205
         ]
       },
       {
@@ -528,58 +528,58 @@
       "torso_scale_y_amp": 0.015,
       "torso_scale_y_omega": 2.2,
       "head_deg_amp": 1.5,
-      "arm_upper_deg_amp": 2.0,
-      "arm_forearm_deg": -8.0,
+      "arm_upper_deg_amp": 2,
+      "arm_forearm_deg": -8,
       "hand_front": "hand_relaxed",
       "hand_back": "hand_relaxed_back"
     },
     "walk": {
       "type": "procedural_cycle",
       "omega_rad_s": 6.5,
-      "torso_deg": 4.0,
-      "head_deg": -3.0,
-      "thigh_amp_deg": 24.0,
+      "torso_deg": 4,
+      "head_deg": -3,
+      "thigh_amp_deg": 24,
       "thigh_sign": -1,
-      "shin_bend_max_deg": 32.0,
+      "shin_bend_max_deg": 32,
       "shoe_counter_ratio": 0.85,
-      "arm_upper_amp_deg": 20.0,
-      "arm_forearm_base_deg": -16.0,
-      "arm_forearm_swing_deg": -14.0,
+      "arm_upper_amp_deg": 20,
+      "arm_forearm_base_deg": -16,
+      "arm_forearm_swing_deg": -14,
       "hand_front": "hand_relaxed",
       "hand_back": "hand_relaxed_back"
     },
     "jog": {
       "type": "procedural_cycle",
-      "omega_rad_s": 10.0,
-      "torso_deg": 9.0,
-      "head_deg": -6.0,
-      "thigh_amp_deg": 36.0,
+      "omega_rad_s": 10,
+      "torso_deg": 9,
+      "head_deg": -6,
+      "thigh_amp_deg": 36,
       "thigh_sign": -1,
-      "shin_bend_max_deg": 50.0,
+      "shin_bend_max_deg": 50,
       "shoe_counter_ratio": 0.85,
-      "arm_upper_amp_deg": 32.0,
-      "arm_forearm_base_deg": -45.0,
-      "arm_forearm_swing_deg": -16.0,
+      "arm_upper_amp_deg": 32,
+      "arm_forearm_base_deg": -45,
+      "arm_forearm_swing_deg": -16,
       "hand_front": "hand_fist",
       "hand_back": "hand_fist"
     },
     "crouch_inspect": {
       "type": "static_hold",
-      "pelvis_deg": 12.0,
-      "torso_deg": 12.0,
-      "head_deg": -16.0,
+      "pelvis_deg": 12,
+      "torso_deg": 12,
+      "head_deg": -16,
       "bones_deg": {
-        "pelvis": 12.0,
-        "leg_front_thigh": -60.0,
-        "leg_front_shin": 96.0,
-        "leg_front_shoe": -48.0,
-        "leg_back_thigh": -46.0,
-        "leg_back_shin": 84.0,
-        "leg_back_shoe": -50.0,
-        "arm_front_upper": -34.0,
-        "arm_front_forearm": -38.0,
-        "arm_back_upper": 6.0,
-        "arm_back_forearm": -24.0
+        "pelvis": 12,
+        "leg_front_thigh": -60,
+        "leg_front_shin": 96,
+        "leg_front_shoe": -48,
+        "leg_back_thigh": -46,
+        "leg_back_shin": 84,
+        "leg_back_shoe": -50,
+        "arm_front_upper": -34,
+        "arm_front_forearm": -38,
+        "arm_back_upper": 6,
+        "arm_back_forearm": -24
       },
       "hand_front": "hand_pinch",
       "hand_back": "hand_relaxed_back",
@@ -587,19 +587,19 @@
     },
     "sit": {
       "type": "static_hold",
-      "torso_deg": -4.0,
-      "head_deg": 2.0,
+      "torso_deg": -4,
+      "head_deg": 2,
       "bones_deg": {
-        "leg_front_thigh": -85.0,
-        "leg_front_shin": 85.0,
-        "leg_front_shoe": 0.0,
-        "leg_back_thigh": -85.0,
-        "leg_back_shin": 85.0,
-        "leg_back_shoe": 0.0,
-        "arm_front_upper": 10.0,
-        "arm_front_forearm": -45.0,
-        "arm_back_upper": 10.0,
-        "arm_back_forearm": -45.0
+        "leg_front_thigh": -85,
+        "leg_front_shin": 85,
+        "leg_front_shoe": 0,
+        "leg_back_thigh": -85,
+        "leg_back_shin": 85,
+        "leg_back_shoe": 0,
+        "arm_front_upper": 10,
+        "arm_front_forearm": -45,
+        "arm_back_upper": 10,
+        "arm_back_forearm": -45
       },
       "hand_front": "hand_relaxed",
       "hand_back": "hand_relaxed_back",
@@ -607,24 +607,24 @@
     },
     "use_tool": {
       "type": "procedural_loop",
-      "torso_deg": 6.0,
-      "head_deg": 8.0,
+      "torso_deg": 6,
+      "head_deg": 8,
       "bones_deg": {
-        "leg_front_thigh": -6.0,
-        "leg_front_shin": 6.0,
-        "leg_front_shoe": 0.0,
-        "leg_back_thigh": 8.0,
-        "leg_back_shin": 4.0,
-        "leg_back_shoe": -12.0,
-        "arm_front_upper": -38.0,
-        "arm_front_forearm": -32.0,
-        "arm_back_upper": 8.0,
-        "arm_back_forearm": -14.0
+        "leg_front_thigh": -6,
+        "leg_front_shin": 6,
+        "leg_front_shoe": 0,
+        "leg_back_thigh": 8,
+        "leg_back_shin": 4,
+        "leg_back_shoe": -12,
+        "arm_front_upper": -38,
+        "arm_front_forearm": -32,
+        "arm_back_upper": 8,
+        "arm_back_forearm": -14
       },
       "wave_bone": {
         "id": "arm_front_forearm",
-        "amp_deg": 10.0,
-        "omega": 5.0
+        "amp_deg": 10,
+        "omega": 5
       },
       "hand_front": "hand_grip",
       "hand_back": "hand_relaxed_back",
@@ -634,17 +634,17 @@
     "carry_box": {
       "type": "procedural_cycle",
       "omega_rad_s": 5.2,
-      "torso_deg": -3.0,
-      "head_deg": 3.0,
-      "thigh_amp_deg": 18.0,
+      "torso_deg": -3,
+      "head_deg": 3,
+      "thigh_amp_deg": 18,
       "thigh_sign": -1,
-      "shin_bend_max_deg": 22.0,
+      "shin_bend_max_deg": 22,
       "shoe_counter_ratio": 0.85,
       "fixed_arms_deg": {
-        "arm_front_upper": -18.0,
-        "arm_front_forearm": -68.0,
-        "arm_back_upper": -22.0,
-        "arm_back_forearm": -64.0
+        "arm_front_upper": -18,
+        "arm_front_forearm": -68,
+        "arm_back_upper": -22,
+        "arm_back_forearm": -64
       },
       "hand_front": "hand_carry_flat",
       "hand_back": "hand_hold_flat_side",
@@ -653,17 +653,17 @@
     },
     "use_tablet": {
       "type": "procedural_loop",
-      "torso_deg": 4.0,
-      "head_deg": 14.0,
+      "torso_deg": 4,
+      "head_deg": 14,
       "bones_deg": {
-        "arm_back_upper": -28.0,
-        "arm_back_forearm": -68.0,
-        "arm_front_upper": -22.0,
-        "arm_front_forearm": -62.0
+        "arm_back_upper": -28,
+        "arm_back_forearm": -68,
+        "arm_front_upper": -22,
+        "arm_front_forearm": -62
       },
       "wave_bone": {
         "id": "arm_front_forearm",
-        "amp_deg": 7.0,
+        "amp_deg": 7,
         "omega": 5.5
       },
       "hand_front_cycle": "tablet_operate",
@@ -673,18 +673,18 @@
     },
     "use_smartphone": {
       "type": "procedural_loop",
-      "torso_deg": 3.0,
-      "head_deg": 16.0,
+      "torso_deg": 3,
+      "head_deg": 16,
       "bones_deg": {
-        "arm_front_upper": -24.0,
-        "arm_front_forearm": -74.0,
-        "arm_back_upper": 6.0,
-        "arm_back_forearm": -14.0
+        "arm_front_upper": -24,
+        "arm_front_forearm": -74,
+        "arm_back_upper": 6,
+        "arm_back_forearm": -14
       },
       "wave_bone": {
         "id": "arm_front_forearm",
         "amp_deg": 3.5,
-        "omega": 4.0
+        "omega": 4
       },
       "hand_front_cycle": "smartphone_scroll",
       "hand_back": "hand_relaxed_back",
@@ -693,13 +693,13 @@
     },
     "think_ponder": {
       "type": "static_hold",
-      "torso_deg": -2.0,
-      "head_deg": 8.0,
+      "torso_deg": -2,
+      "head_deg": 8,
       "bones_deg": {
-        "arm_front_upper": -42.0,
-        "arm_front_forearm": -112.0,
-        "arm_back_upper": 8.0,
-        "arm_back_forearm": -28.0
+        "arm_front_upper": -42,
+        "arm_front_forearm": -112,
+        "arm_back_upper": 8,
+        "arm_back_forearm": -28
       },
       "hand_front": "hand_chin_think",
       "hand_back": "hand_relaxed_back",
@@ -707,18 +707,18 @@
     },
     "wave_greet": {
       "type": "procedural_loop",
-      "torso_deg": -2.0,
-      "head_deg": -4.0,
+      "torso_deg": -2,
+      "head_deg": -4,
       "bones_deg": {
-        "arm_back_upper": -132.0,
-        "arm_back_forearm": -22.0,
-        "arm_front_upper": 6.0,
-        "arm_front_forearm": -12.0
+        "arm_back_upper": -132,
+        "arm_back_forearm": -22,
+        "arm_front_upper": 6,
+        "arm_front_forearm": -12
       },
       "wave_bone": {
         "id": "arm_back_forearm",
-        "amp_deg": 20.0,
-        "omega": 10.0
+        "amp_deg": 20,
+        "omega": 10
       },
       "hand_front": "hand_relaxed",
       "hand_back": "hand_open",
@@ -727,13 +727,13 @@
     "celebrate_ok": {
       "type": "oneshot",
       "duration_ms": 900,
-      "torso_deg": -4.0,
-      "head_deg": -5.0,
+      "torso_deg": -4,
+      "head_deg": -5,
       "bones_deg": {
-        "arm_front_upper": -72.0,
-        "arm_front_forearm": -48.0,
-        "arm_back_upper": -105.0,
-        "arm_back_forearm": -25.0
+        "arm_front_upper": -72,
+        "arm_front_forearm": -48,
+        "arm_back_upper": -105,
+        "arm_back_forearm": -25
       },
       "hand_front": "hand_thumbs_up",
       "hand_back": "hand_peace",
@@ -742,16 +742,16 @@
     "shock_react": {
       "type": "oneshot",
       "duration_ms": 450,
-      "torso_deg": -8.0,
-      "head_deg": -6.0,
+      "torso_deg": -8,
+      "head_deg": -6,
       "bones_deg": {
-        "leg_front_thigh": -12.0,
-        "leg_front_shin": 24.0,
-        "leg_front_shoe": -12.0,
-        "arm_front_upper": -65.0,
-        "arm_front_forearm": -55.0,
-        "arm_back_upper": -65.0,
-        "arm_back_forearm": -55.0
+        "leg_front_thigh": -12,
+        "leg_front_shin": 24,
+        "leg_front_shoe": -12,
+        "arm_front_upper": -65,
+        "arm_front_forearm": -55,
+        "arm_back_upper": -65,
+        "arm_back_forearm": -55
       },
       "hand_front": "hand_open",
       "hand_back": "hand_open",
@@ -773,7 +773,7 @@
       ],
       "target_size_px": [
         118.76,
-        182.0
+        182
       ],
       "file": "body/torso_3q.png",
       "package_path": "sprites/body/torso_3q.png",
@@ -797,7 +797,7 @@
       ],
       "target_size_px": [
         81.98,
-        102.0
+        102
       ],
       "file": "body/pelvis_3q.png",
       "package_path": "sprites/body/pelvis_3q.png",
@@ -821,7 +821,7 @@
       ],
       "target_size_px": [
         120.74,
-        182.0
+        182
       ],
       "file": "body/torso_back.png",
       "package_path": "sprites/body/torso_back.png",
@@ -845,7 +845,7 @@
       ],
       "target_size_px": [
         45.7,
-        92.0
+        92
       ],
       "file": "body/upper_arm.png",
       "package_path": "sprites/body/upper_arm.png",
@@ -869,7 +869,7 @@
       ],
       "target_size_px": [
         30.88,
-        94.0
+        94
       ],
       "file": "body/forearm.png",
       "package_path": "sprites/body/forearm.png",
@@ -893,7 +893,7 @@
       ],
       "target_size_px": [
         51.02,
-        108.0
+        108
       ],
       "file": "body/thigh.png",
       "package_path": "sprites/body/thigh.png",
@@ -917,7 +917,7 @@
       ],
       "target_size_px": [
         44.08,
-        112.0
+        112
       ],
       "file": "body/shin.png",
       "package_path": "sprites/body/shin.png",
@@ -941,7 +941,7 @@
       ],
       "target_size_px": [
         60.31,
-        44.0
+        44
       ],
       "file": "body/shoe_3q.png",
       "package_path": "sprites/body/shoe_3q.png",
@@ -965,7 +965,7 @@
       ],
       "target_size_px": [
         112.67,
-        100.0
+        100
       ],
       "file": "body/pelvis_back.png",
       "package_path": "sprites/body/pelvis_back.png",
@@ -989,7 +989,7 @@
       ],
       "target_size_px": [
         76.96,
-        108.0
+        108
       ],
       "file": "head_hands/head_3q_blank.png",
       "package_path": "sprites/head_hands/head_3q_blank.png",
@@ -1013,7 +1013,7 @@
       ],
       "target_size_px": [
         76.47,
-        108.0
+        108
       ],
       "file": "head_hands/head_front_blank.png",
       "package_path": "sprites/head_hands/head_front_blank.png",
@@ -1037,7 +1037,7 @@
       ],
       "target_size_px": [
         81.4,
-        108.0
+        108
       ],
       "file": "head_hands/head_side_blank.png",
       "package_path": "sprites/head_hands/head_side_blank.png",
@@ -1061,7 +1061,7 @@
       ],
       "target_size_px": [
         77.76,
-        104.0
+        104
       ],
       "file": "head_hands/head_back.png",
       "package_path": "sprites/head_hands/head_back.png",
@@ -1084,14 +1084,14 @@
         440
       ],
       "target_size_px": [
-        42.0,
+        42,
         39.4
       ],
       "wrist_pivot": [
         0.14,
         0.88
       ],
-      "base_rotation_deg": 132.0,
+      "base_rotation_deg": 132,
       "file": "head_hands/hand_relaxed.png",
       "package_path": "sprites/head_hands/hand_relaxed.png",
       "actual_png_size_px": [
@@ -1114,13 +1114,13 @@
       ],
       "target_size_px": [
         40.46,
-        42.0
+        42
       ],
       "wrist_pivot": [
         0.14,
         0.9
       ],
-      "base_rotation_deg": 140.0,
+      "base_rotation_deg": 140,
       "file": "head_hands/hand_grip.png",
       "package_path": "sprites/head_hands/hand_grip.png",
       "actual_png_size_px": [
@@ -1142,14 +1142,14 @@
         417
       ],
       "target_size_px": [
-        42.0,
+        42,
         34.07
       ],
       "wrist_pivot": [
         0.1,
         0.84
       ],
-      "base_rotation_deg": 108.0,
+      "base_rotation_deg": 108,
       "file": "head_hands/hand_point.png",
       "package_path": "sprites/head_hands/hand_point.png",
       "actual_png_size_px": [
@@ -1172,13 +1172,13 @@
       ],
       "target_size_px": [
         37.15,
-        42.0
+        42
       ],
       "wrist_pivot": [
         0.15,
         0.92
       ],
-      "base_rotation_deg": 145.0,
+      "base_rotation_deg": 145,
       "file": "head_hands/hand_open.png",
       "package_path": "sprites/head_hands/hand_open.png",
       "actual_png_size_px": [
@@ -1201,13 +1201,13 @@
       ],
       "target_size_px": [
         35.1,
-        42.0
+        42
       ],
       "wrist_pivot": [
         0.2,
         0.9
       ],
-      "base_rotation_deg": 135.0,
+      "base_rotation_deg": 135,
       "file": "hands_ext_general/hand_fist.png",
       "package_path": "sprites/hands_ext_general/hand_fist.png",
       "actual_png_size_px": [
@@ -1230,13 +1230,13 @@
       ],
       "target_size_px": [
         35.7,
-        42.0
+        42
       ],
       "wrist_pivot": [
         0.12,
         0.86
       ],
-      "base_rotation_deg": 100.0,
+      "base_rotation_deg": 100,
       "file": "hands_ext_general/hand_thumbs_up.png",
       "package_path": "sprites/hands_ext_general/hand_thumbs_up.png",
       "actual_png_size_px": [
@@ -1259,13 +1259,13 @@
       ],
       "target_size_px": [
         36.37,
-        42.0
+        42
       ],
       "wrist_pivot": [
         0.16,
         0.9
       ],
-      "base_rotation_deg": 135.0,
+      "base_rotation_deg": 135,
       "file": "hands_ext_general/hand_pinch.png",
       "package_path": "sprites/hands_ext_general/hand_pinch.png",
       "actual_png_size_px": [
@@ -1287,14 +1287,14 @@
         406
       ],
       "target_size_px": [
-        42.0,
+        42,
         29.1
       ],
       "wrist_pivot": [
         0.12,
         0.85
       ],
-      "base_rotation_deg": 115.0,
+      "base_rotation_deg": 115,
       "file": "hands_ext_general/hand_carry_flat.png",
       "package_path": "sprites/hands_ext_general/hand_carry_flat.png",
       "actual_png_size_px": [
@@ -1316,14 +1316,14 @@
         354
       ],
       "target_size_px": [
-        42.0,
+        42,
         24.06
       ],
       "wrist_pivot": [
         0.08,
         0.78
       ],
-      "base_rotation_deg": 95.0,
+      "base_rotation_deg": 95,
       "file": "hands_ext_general/hand_hold_flat_side.png",
       "package_path": "sprites/hands_ext_general/hand_hold_flat_side.png",
       "actual_png_size_px": [
@@ -1346,13 +1346,13 @@
       ],
       "target_size_px": [
         21.38,
-        42.0
+        42
       ],
       "wrist_pivot": [
         0.42,
         0.93
       ],
-      "base_rotation_deg": 170.0,
+      "base_rotation_deg": 170,
       "file": "hands_ext_general/hand_peace.png",
       "package_path": "sprites/hands_ext_general/hand_peace.png",
       "actual_png_size_px": [
@@ -1375,13 +1375,13 @@
       ],
       "target_size_px": [
         33.79,
-        42.0
+        42
       ],
       "wrist_pivot": [
         0.2,
         0.92
       ],
-      "base_rotation_deg": 150.0,
+      "base_rotation_deg": 150,
       "file": "hands_ext_general/hand_chin_think.png",
       "package_path": "sprites/hands_ext_general/hand_chin_think.png",
       "actual_png_size_px": [
@@ -1404,13 +1404,13 @@
       ],
       "target_size_px": [
         33.74,
-        42.0
+        42
       ],
       "wrist_pivot": [
         0.16,
         0.1
       ],
-      "base_rotation_deg": 30.0,
+      "base_rotation_deg": 30,
       "file": "hands_ext_general/hand_relaxed_back.png",
       "package_path": "sprites/hands_ext_general/hand_relaxed_back.png",
       "actual_png_size_px": [
@@ -1433,13 +1433,13 @@
       ],
       "target_size_px": [
         34.23,
-        42.0
+        42
       ],
       "wrist_pivot": [
         0.22,
         0.9
       ],
-      "base_rotation_deg": 140.0,
+      "base_rotation_deg": 140,
       "file": "hands_ext_devices/hand_phone_cradle.png",
       "package_path": "sprites/hands_ext_devices/hand_phone_cradle.png",
       "actual_png_size_px": [
@@ -1461,14 +1461,14 @@
         287
       ],
       "target_size_px": [
-        42.0,
+        42,
         22.2
       ],
       "wrist_pivot": [
         0.06,
         0.52
       ],
-      "base_rotation_deg": 90.0,
+      "base_rotation_deg": 90,
       "file": "hands_ext_devices/hand_tablet_edge_clamp.png",
       "package_path": "sprites/hands_ext_devices/hand_tablet_edge_clamp.png",
       "actual_png_size_px": [
@@ -1491,13 +1491,13 @@
       ],
       "target_size_px": [
         32.3,
-        42.0
+        42
       ],
       "wrist_pivot": [
         0.24,
         0.9
       ],
-      "base_rotation_deg": 145.0,
+      "base_rotation_deg": 145,
       "file": "hands_ext_devices/hand_phone_back_grip.png",
       "package_path": "sprites/hands_ext_devices/hand_phone_back_grip.png",
       "actual_png_size_px": [
@@ -1519,14 +1519,14 @@
         413
       ],
       "target_size_px": [
-        42.0,
+        42,
         31.54
       ],
       "wrist_pivot": [
         0.88,
         0.8
       ],
-      "base_rotation_deg": -140.0,
+      "base_rotation_deg": -140,
       "file": "hands_ext_devices/hand_thumb_type.png",
       "package_path": "sprites/hands_ext_devices/hand_thumb_type.png",
       "actual_png_size_px": [
@@ -1548,14 +1548,14 @@
         298
       ],
       "target_size_px": [
-        42.0,
+        42,
         19.96
       ],
       "wrist_pivot": [
         0.06,
         0.62
       ],
-      "base_rotation_deg": 85.0,
+      "base_rotation_deg": 85,
       "file": "hands_ext_devices/hand_touch_tap_side.png",
       "package_path": "sprites/hands_ext_devices/hand_touch_tap_side.png",
       "actual_png_size_px": [
@@ -1577,14 +1577,14 @@
         477
       ],
       "target_size_px": [
-        42.0,
+        42,
         41.74
       ],
       "wrist_pivot": [
         0.16,
         0.14
       ],
-      "base_rotation_deg": 40.0,
+      "base_rotation_deg": 40,
       "file": "hands_ext_devices/hand_touch_swipe.png",
       "package_path": "sprites/hands_ext_devices/hand_touch_swipe.png",
       "actual_png_size_px": [
@@ -1606,14 +1606,14 @@
         450
       ],
       "target_size_px": [
-        42.0,
+        42,
         35.39
       ],
       "wrist_pivot": [
         0.88,
         0.18
       ],
-      "base_rotation_deg": -40.0,
+      "base_rotation_deg": -40,
       "file": "hands_ext_devices/hand_touch_pinch_zoom.png",
       "package_path": "sprites/hands_ext_devices/hand_touch_pinch_zoom.png",
       "actual_png_size_px": [
@@ -1635,14 +1635,14 @@
         486
       ],
       "target_size_px": [
-        42.0,
+        42,
         39.71
       ],
       "wrist_pivot": [
         0.86,
         0.14
       ],
-      "base_rotation_deg": -35.0,
+      "base_rotation_deg": -35,
       "file": "hands_ext_devices/hand_touch_two_finger_scroll.png",
       "package_path": "sprites/hands_ext_devices/hand_touch_two_finger_scroll.png",
       "actual_png_size_px": [
