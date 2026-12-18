@@ -317,3 +317,6 @@ Dieser Eintrag ersetzt für den aktuellen Stand die früheren Abschnitte, die de
 
 
 **Ältere Sonniss-Jahrgänge:** 2023 wurde getestet. Die offiziellen ZIP-Server lieferten bei Range-Requests HTTP 200 statt 206; der Mirror überschritt das 45-s-Timeout. Deshalb kein Download und kein Full-Archive-Fallback. Der aktive automatische Index bleibt beim 2026-Bundle mit bestätigtem Range-Support. Die vorläufige 2026-JSON mit unpräzisen Treffern wurde entfernt; die neue, enger gefilterte Katalogausgabe wird durch den aktiven Workflow neu erzeugt.
+
+
+**Open-Source-Generierung geprüft:** MOSS-SoundEffect v2.0 (Apache-2.0) ist technisch der passende Text-to-SFX-Kandidat, benötigt laut offizieller Inferenzanleitung aber CUDA. Standard-GitHub-Runner stellen keine GPU bereit; GPU-Larger-Runner sind kostenpflichtige Team-/Enterprise-Cloud-Angebote. Die ZeroGPU-Demo erfordert einen HF-Token und verbraucht dessen Kontingent. Daher keine kostenlose, zuverlässige automatische MOSS-Batchgenerierung über Standard-GitHub Actions.
