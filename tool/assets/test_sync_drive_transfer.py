@@ -12,6 +12,8 @@ from sync_drive_transfer import (
     _write_download_file,
     resolve_transfer_target,
     _ignored_source_reasons,
+    _manifest_summary_from_data,
+    validate_scene_document_pair,
 )
 
 
@@ -35,6 +37,65 @@ class FakeSession:
         key = (params.get("q"), params.get("pageToken"))
         self.calls.append(key)
         return FakeResponse(self.pages[key])
+
+
+class ManifestSummaryFallbackTests(unittest.TestCase):
+    def test_manifest_only_scene_can_generate_an_exact_inventory_summary(self):
+        scene_id = "S05_stadtstrasse_01"
+        manifest = {
+            "scene_id": scene_id,
+            "assets": [
+                {
+                    "index": 1,
+                    "id": "street_cleanplate",
+                    "drive_filename": "1797218412662.jpg",
+                    "repo_target_path": (
+                        f"game_assets/scenes/{scene_id}/l1_base/"
+                        "cleanplate__full__raw_NEW.png"
+                    ),
+                    "description": "Wohnstraße Cleanplate",
+                },
+                {
+                    "index": 2,
+                    "id": "street_pedestrian",
+                    "drive_filename": "1797218415109.jpg",
+                    "repo_target_path": (
+                        f"game_assets/scenes/{scene_id}/l2_dynamic/"
+                        "pedestrian__loop3x2__m_NEW.png"
+                    ),
+                    "description": "Passanten-Loop",
+                },
+            ],
+        }
+        summary = _manifest_summary_from_data(manifest, scene_id)
+        self.assertIn("automatisch aus dem Szenenmanifest", summary)
+        self.assertIn("1797218412662.jpg", summary)
+        self.assertIn("cleanplate__full__raw_NEW.png", summary)
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            manifest_path = root / f"{scene_id}_manifest.json"
+            summary_path = root / f"{scene_id}_summary.md"
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+            summary_path.write_text(summary, encoding="utf-8")
+            self.assertEqual(
+                validate_scene_document_pair(manifest_path, summary_path, scene_id),
+                2,
+            )
+
+    def test_manifest_summary_fallback_rejects_targets_outside_the_scene(self):
+        scene_id = "S05_stadtstrasse_01"
+        manifest = {
+            "scene_id": scene_id,
+            "assets": [{
+                "id": "wrong-scene",
+                "repo_target_path": (
+                    "game_assets/scenes/S06_stadtstrasse_02/l1_base/"
+                    "cleanplate__full__raw_NEW.png"
+                ),
+            }],
+        }
+        with self.assertRaisesRegex(ValueError, "escapes its scene"):
+            _manifest_summary_from_data(manifest, scene_id)
 
 
 class DriveImportTests(unittest.TestCase):
