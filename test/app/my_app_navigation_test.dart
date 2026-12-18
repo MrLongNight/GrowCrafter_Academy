@@ -9,6 +9,34 @@ import 'package:growcrafter_academy/main.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
+  testWidgets('city destination plays a short street transition first', (
+    tester,
+  ) async {
+    tester.binding.platformDispatcher.localesTestValue = const [Locale('de')];
+    addTearDown(tester.binding.platformDispatcher.clearLocalesTestValue);
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: const MyApp(enableLifecycle: false, enableIntro: false),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('city-map-destination-s03Wohnzimmer')));
+    await tester.pump();
+    expect(find.byKey(const Key('scene-transition-screen')), findsOneWidget);
+    expect(find.byKey(const Key('world-stage-S05_stadtstrasse_01')), findsOneWidget);
+
+    await tester.pump(const Duration(milliseconds: 1300));
+    await tester.pump();
+    expect(find.byKey(const Key('scene-transition-screen')), findsNothing);
+    expect(find.byKey(const Key('world-stage-S03_wohnzimmer')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+
   testWidgets('city map is the hub and settings return to it', (
     tester,
   ) async {

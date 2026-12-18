@@ -44,6 +44,7 @@ import 'package:growcrafter_academy/ui/events/game_event_mapper.dart';
 import 'package:growcrafter_academy/ui/events/offline_summary_dialog.dart';
 import 'package:growcrafter_academy/ui/game/grow_room_screen.dart';
 import 'package:growcrafter_academy/ui/game/city_map_screen.dart';
+import 'package:growcrafter_academy/ui/game/scene_transition_screen.dart';
 import 'package:growcrafter_academy/ui/game/world_stage_screen.dart';
 import 'package:growcrafter_academy/ui/harvest/harvest_screen.dart';
 import 'package:growcrafter_academy/ui/journal/journal_screen.dart';
@@ -101,6 +102,7 @@ class MyApp extends ConsumerStatefulWidget {
 
 enum _AppRoute {
   dashboard,
+  sceneTransition,
   cityMap,
   settings,
   growRoom,
@@ -148,6 +150,8 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
   bool _presentingUiEvents = false;
   AssetRegistry _assetRegistry = AssetRegistry.empty;
   SceneId _activeWorldScene = SceneId.s03Wohnzimmer;
+  SceneId _transitionScene = SceneId.s05Stadtstrasse01;
+  SceneId _transitionTarget = SceneId.s03Wohnzimmer;
   bool _isWorldRaining = false;
 
   late final JobDef _effectiveJob =
@@ -571,6 +575,11 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
   }
 
   Widget _buildRoute(_AppRoute route) => switch (route) {
+    _AppRoute.sceneTransition => SceneTransitionScreen(
+      registry: _assetRegistry,
+      scene: _transitionScene,
+      onComplete: _completeSceneTransition,
+    ),
     _AppRoute.dashboard => Builder(
       builder: (routeContext) {
         final l10n = AppLocalizations.of(routeContext)!;
@@ -707,15 +716,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
                 _pushRoute(_AppRoute.seedshop);
                 break;
               default:
-                setState(() {
-                  _activeWorldScene = scene;
-                  if (_routes.isNotEmpty &&
-                      _routes.last == _AppRoute.cityMap) {
-                    _routes.removeLast();
-                  } else {
-                    _routes.add(_AppRoute.dashboard);
-                  }
-                });
+                _beginSceneTransition(scene);
             }
           },
         );
@@ -797,6 +798,31 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
       onAdvancePlantStage: _debugAdvancePlantStage,
     ),
   };
+
+  void _beginSceneTransition(SceneId target) {
+    final transitionScene =
+        target == SceneId.s01Growshop || target == SceneId.s02Seedshop
+        ? SceneId.s06Stadtstrasse02
+        : SceneId.s05Stadtstrasse01;
+    setState(() {
+      _transitionTarget = target;
+      _transitionScene = transitionScene;
+      if (_routes.isNotEmpty && _routes.last == _AppRoute.cityMap) {
+        _routes.removeLast();
+      }
+      _routes.add(_AppRoute.sceneTransition);
+    });
+  }
+
+  void _completeSceneTransition() {
+    if (!mounted || _routes.isEmpty ||
+        _routes.last != _AppRoute.sceneTransition) return;
+    setState(() {
+      _activeWorldScene = _transitionTarget;
+      _routes.removeLast();
+      if (_routes.isEmpty) _routes.add(_AppRoute.dashboard);
+    });
+  }
 
   void _playAudioCue(AudioCue cue) => unawaited(_audio.play(cue));
 
