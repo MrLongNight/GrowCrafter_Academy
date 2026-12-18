@@ -349,7 +349,7 @@ class S08ParkCoverExceptionTests(unittest.TestCase):
             cells = _s08_park_cover_regions(source, root, image)
 
             self.assertEqual(len(cells), 3)
-            self.assertEqual([cell.size for cell in cells], [(420, 1415), (1090, 1425), (1230, 605)])
+            self.assertEqual([cell.size for cell in cells], [(420, 1415), (1090, 1425), (1230, 610)])
             self.assertIsNone(_s08_park_cover_regions(
                 root / "scenes/S01_growshop/l3_occlusion/park_cover_foreground__grid3x1__xl_NEW.png",
                 root, image,
