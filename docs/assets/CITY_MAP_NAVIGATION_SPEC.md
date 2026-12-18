@@ -237,3 +237,21 @@ Die Event-Props aus Reihe 2 von `l2_event_props` werden als normale Weltobjekte 
 Die sechs Overlay-Dateien ergänzen die fünf Karten-/LOD-Grundbilder; sie ersetzen diese nicht. Der Import ist inkrementell: fehlende optionale Layer bleiben `pending`, bereits validierte Dateien behalten ihren Hash und werden bei Folgeimporten nicht unnötig neu verarbeitet. Manifeststatus unterscheidet `source_received`, `imported`, `technically_validated`, `visual_review` und `runtime_approved`. Keine Action setzt ohne Sichtprüfung `runtime_approved`.
 
 Die vom Nutzer genannte Drive-Ordner-ID ist `1I9XhoTxVGTqNCPG_-XgGsBpBolG0VXOH`. Live-Download war beim Dokumentationsschritt nicht verfügbar; daher sind noch keine tatsächlichen Quellabmessungen, Grid-Zellmaße, Hashes oder visuellen Freistellungsresultate verifiziert.
+
+
+## Manifest-/Summary-Qualitätsvertrag für neue Stadt-Animationen
+
+Das Manifest ist die maschinenlesbare technische Quelle; die Import-Summary ist der menschenlesbare Import-/QA-Bericht. Beide müssen dieselben Asset-IDs und Statuswerte verwenden.
+
+Für zusätzliche Animations-Overlays gilt:
+- eigene stabile Asset-ID in snake_case; keine Wiederverwendung einer bestehenden Asset-ID;
+- Quelldatei, Quellformat, Byte-Größe, Pixelmaße, SHA-256, Runtime-Pfad/-Format/-Hash;
+- Sprite-Grid: Spalten, Reihen, Frame-Anzahl, Frame-Breite/-Höhe, FPS, Loop-Flag, Frame-Padding und Pivot;
+- Platzierung: Anchor-Typ, normalisierter Pivot und normalisierte Bounds in der Master-Karten-Koordinate;
+- Rendering: Layer, Prioritätsregel, Y-Sortierung oder feste Foreground-Priorität, Blend-Modus und Alpha-Vertrag;
+- Validierung getrennt nach Quelle, technischem Import, Frame-/Loop-QA, visueller Prüfung und Runtime-Freigabe.
+Nicht gemessene Werte sind null bzw. pending; niemals aus einer Beispielgrafik ableiten.
+
+Die Summary muss pro Lauf erwartete/gefunden/validierte/importierte/fehlgeschlagene Dateien, Action-Run und Commit, Asset-IDs, Maße/Hashes, Runtime-Pfade, QA-Ergebnisse, Blocker und nächste Schritte enthalten. Sie ist kein zweites Manifest und darf technische Werte nicht unabhängig erfinden.
+
+Der aktuelle Importer akzeptiert genau elf Basisdateien. Zusätzliche Animationen dürfen erst in dessen separatem dynamischen animation_overlays-Importzweig verarbeitet werden; bis dahin bleiben sie außerhalb des bestehenden Drive-Importordners.
