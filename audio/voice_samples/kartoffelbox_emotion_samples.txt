@@ -5,6 +5,7 @@
 # Für alle folgenden Profile "standard" verwenden; Turbo unterstützt diese Kartoffelbox-Tags nicht nachweislich.
 # Push in main startet die Hörproben-Action automatisch; workflow_dispatch bleibt zusätzlich verfügbar.
 # Pipeline refactor trigger: 2026-12-18
+# Run repaired minimal Chatterbox workflow.
 
 [[name=neutral;exaggeration=0.5;cfg_weight=0.5;temperature=0.8]]
 Willkommen bei GrowCrafter Academy. Heute schauen wir uns gemeinsam an, wie aus kleinen Schritten echte Fortschritte werden. Nimm dir Zeit und probiere alles in deinem eigenen Tempo aus.
