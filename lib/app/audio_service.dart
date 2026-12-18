@@ -118,21 +118,72 @@ final class SilentAudioBackend implements AudioBackend {
   Future<void> dispose() async {}
 }
 
+/// Allocates SFX playback voices in round-robin order.
+///
+/// A voice is reused only after every voice in the pool has been selected once.
+/// When the pool is full, the oldest selected voice is the next one eligible
+/// for reuse.
+final class SfxVoiceAllocator {
+  /// Creates an allocator with [voiceCount] independent playback voices.
+  SfxVoiceAllocator({required this.voiceCount}) : _nextVoice = 0 {
+    if (voiceCount < 1) {
+      throw ArgumentError.value(voiceCount, 'voiceCount', 'Must be positive.');
+    }
+  }
+
+  /// Number of independently addressable SFX voices.
+  final int voiceCount;
+  int _nextVoice;
+
+  /// Returns the next voice index.
+  int acquire() {
+    final voice = _nextVoice;
+    _nextVoice = (_nextVoice + 1) % voiceCount;
+    return voice;
+  }
+}
+
 /// `package:audioplayers` backed runtime audio player.
 final class AudioplayersBackend implements AudioBackend {
-  /// Creates separate music and low-latency SFX players.
-  AudioplayersBackend({AudioPlayer? musicPlayer, AudioPlayer? sfxPlayer})
-    : _musicPlayer =
-          musicPlayer ??
+  /// Creates one music player and a pool of low-latency SFX players.
+  ///
+  /// [sfxPlayer] remains available for compatibility with callers that inject
+  /// a single player (primarily tests). Production uses four SFX voices unless
+  /// an explicit [sfxPlayers] pool is supplied.
+  factory AudioplayersBackend({
+    AudioPlayer? musicPlayer,
+    AudioPlayer? sfxPlayer,
+    List<AudioPlayer>? sfxPlayers,
+  }) {
+    final voices =
+        sfxPlayers ??
+        (sfxPlayer != null
+            ? <AudioPlayer>[sfxPlayer]
+            : List<AudioPlayer>.generate(
+                4,
+                (index) => AudioPlayer(
+                  playerId: 'growcrafter_sfx_$index',
+                )..audioCache = AudioCache(prefix: 'game_assets/runtime/'),
+              ));
+    if (voices.isEmpty) {
+      throw ArgumentError.value(sfxPlayers, 'sfxPlayers', 'Must not be empty.');
+    }
+    return AudioplayersBackend._(
+      musicPlayer ??
           (AudioPlayer(playerId: 'growcrafter_music')
             ..audioCache = AudioCache(prefix: 'game_assets/runtime/')),
-      _sfxPlayer =
-          sfxPlayer ??
-          (AudioPlayer(playerId: 'growcrafter_sfx')
-            ..audioCache = AudioCache(prefix: 'game_assets/runtime/'));
+      voices,
+    );
+  }
+
+  AudioplayersBackend._(this._musicPlayer, this._sfxPlayers)
+    : _sfxVoiceAllocator = SfxVoiceAllocator(
+        voiceCount: _sfxPlayers.length,
+      );
 
   final AudioPlayer _musicPlayer;
-  final AudioPlayer _sfxPlayer;
+  final List<AudioPlayer> _sfxPlayers;
+  final SfxVoiceAllocator _sfxVoiceAllocator;
   bool _musicPlaying = false;
 
   static String _toAssetSourcePath(String assetPath) =>
@@ -142,9 +193,11 @@ final class AudioplayersBackend implements AudioBackend {
 
   @override
   Future<void> playSfx(String assetPath, double volume) async {
+    final player = _sfxPlayers[_sfxVoiceAllocator.acquire()];
     try {
-      await _sfxPlayer.stop();
-      await _sfxPlayer.play(
+      // Do not stop a different voice: short gameplay cues may overlap.
+      // If every voice is occupied, round-robin reuse replaces the oldest.
+      await player.play(
         AssetSource(_toAssetSourcePath(assetPath)),
         volume: volume.clamp(0.0, 1.0),
         mode: PlayerMode.lowLatency,
@@ -204,9 +257,11 @@ final class AudioplayersBackend implements AudioBackend {
     try {
       await _musicPlayer.dispose();
     } on Object catch (_) {}
-    try {
-      await _sfxPlayer.dispose();
-    } on Object catch (_) {}
+    for (final player in <AudioPlayer>{_musicPlayer, ..._sfxPlayers}) {
+      try {
+        await player.dispose();
+      } on Object catch (_) {}
+    }
   }
 }
 
