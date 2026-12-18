@@ -526,6 +526,95 @@ def _drive_api(folder_id: str, dest: Path, api_key: str | None, service_json: st
     return count
 
 
+def _manifest_summary_from_data(data: dict[str, Any], scene_id: str) -> str:
+    """Build an inventory-only guide when Drive omitted its paired Markdown file.
+
+    This fallback never invents integration instructions: it reproduces the exact
+    asset IDs, source names, target paths and descriptions already declared by the
+    selected scene's manifest. The normal JSON/Markdown parity validator still runs.
+    """
+    if not isinstance(data, dict) or data.get("scene_id") != scene_id:
+        raise ValueError(f"{scene_id} manifest has missing or mismatched scene identifier")
+    assets = data.get("assets")
+    if not isinstance(assets, list) or not assets:
+        raise ValueError(f"{scene_id} manifest must contain a non-empty assets array")
+
+    rows = [
+        f"# {scene_id} – automatisch erzeugtes Asset-Inventar",
+        "",
+        "> Die Drive-Summary/Integration-Guide-Datei fehlte im Download. "
+        "Dieses Inventar wurde ausschließlich aus dem Szenenmanifest erzeugt; "
+        "es ergänzt keine visuellen oder technischen Freigaben.",
+        "",
+        "| Nr. | Asset-ID | Layer | Drive-Quelldatei | Repository-Ziel | Beschreibung |",
+        "| ---: | --- | --- | --- | --- | --- |",
+    ]
+    for index, asset in enumerate(assets, 1):
+        if not isinstance(asset, dict):
+            raise ValueError(f"{scene_id} manifest asset {index} must be an object")
+        asset_id = asset.get("id")
+        if not isinstance(asset_id, str) or not asset_id.strip():
+            if isinstance(asset.get("index"), int) and not isinstance(asset.get("index"), bool):
+                asset_id = str(asset["index"])
+            else:
+                raise ValueError(f"{scene_id} manifest asset {index} lacks id")
+        target = asset.get("repo_path") or asset.get("repo_target_path") or asset.get("target_path")
+        if not isinstance(target, str):
+            raise ValueError(f"{scene_id} manifest asset {index} lacks repo_path")
+        normalized = target.replace("\\", "/")
+        parts = PurePosixPath(normalized).parts
+        if (
+            len(parts) != 5
+            or parts[:3] != ("game_assets", "scenes", scene_id)
+            or PurePosixPath(normalized).suffix.lower() not in {".png", ".jpg", ".jpeg", ".webp"}
+            or not PurePosixPath(normalized).stem.endswith("_NEW")
+        ):
+            raise ValueError(f"{scene_id} manifest target escapes its scene or is not a *_NEW image: {target}")
+        source = asset.get("drive_filename") or asset.get("source_filename") or ""
+        description = asset.get("description") or ""
+        cells = [
+            str(index),
+            str(asset_id).replace("|", "\\|").replace("\n", " "),
+            parts[3],
+            str(source).replace("|", "\\|").replace("\n", " "),
+            PurePosixPath(normalized).name,
+            str(description).replace("|", "\\|").replace("\n", " "),
+        ]
+        rows.append("| " + " | ".join(cells) + " |")
+    return "\n".join(rows) + "\n"
+
+
+def _ensure_scene_summary(download_dir: Path, scene_id: str) -> bool:
+    """Generate a clearly labelled inventory guide only for a unique manifest-only scene."""
+    manifests = sorted(
+        path for path in download_dir.rglob("*.json")
+        if path.is_file()
+        and path.name.casefold().startswith(scene_id.casefold())
+        and "manifest" in path.name.casefold()
+    )
+    guides = sorted(
+        path for path in download_dir.rglob("*.md")
+        if path.is_file()
+        and path.name.casefold().startswith(scene_id.casefold())
+        and ("summary" in path.name.casefold() or "guide" in path.name.casefold())
+    )
+    if len(manifests) != 1 or guides:
+        return False
+    manifest_path = manifests[0]
+    try:
+        data = json.loads(manifest_path.read_text(encoding="utf-8-sig"))
+        summary = _manifest_summary_from_data(data, scene_id)
+    except (OSError, UnicodeError, json.JSONDecodeError, ValueError) as exc:
+        raise RuntimeError(f"Cannot generate inventory guide for {scene_id}: {exc}") from exc
+    summary_path = manifest_path.parent / f"{scene_id}_summary.md"
+    summary_path.write_text(summary, encoding="utf-8")
+    print(
+        f"::warning::Drive summary missing for {scene_id}; generated an inventory-only "
+        f"guide from {manifest_path.name}. No integration or visual approval was inferred."
+    )
+    return True
+
+
 def _gdown(folder_id: str, dest: Path, scene_id: str | None = None,
            folder_is_scene: bool = False) -> int:
     import gdown
@@ -649,6 +738,12 @@ def _gdown(folder_id: str, dest: Path, scene_id: str | None = None,
         path for path in selected_dir.rglob("*.md")
         if path.is_file() and ("summary" in path.name.casefold() or "guide" in path.name.casefold())
     )
+    if len(manifest_candidates) == 1 and not summary_candidates:
+        _ensure_scene_summary(selected_dir, scene_id)
+        summary_candidates = sorted(
+            path for path in selected_dir.rglob("*.md")
+            if path.is_file() and ("summary" in path.name.casefold() or "guide" in path.name.casefold())
+        )
     if len(manifest_candidates) != 1 or len(summary_candidates) != 1:
         detail = f": {download_error}" if download_error is not None else ""
         downloaded_files = sorted(
@@ -852,6 +947,8 @@ def sync_transfer(folder_id: str = FOLDER_ID, root: str | Path = "game_assets",
         if folder_is_scene
         else _download(folder_id, work, scene_id)
     )
+    if scene_id is not None:
+        _ensure_scene_summary(work, scene_id)
     # Preserve the exact scene download in the QA artifact when a scene-scoped
     # transfer is run in GitHub Actions. This makes manifest/source mismatches
     # diagnosable without importing unverified files into runtime directories.
