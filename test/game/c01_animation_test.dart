@@ -69,6 +69,20 @@ void main() {
       expect(player.playAction('loop_test'), isFalse);
     });
 
+    test('action context remains available until completion or cancel', () {
+      final player = C01AnimationPlayer();
+      const context = C01ActionContext(
+        targetX: 0.72,
+        targetY: 0.41,
+        objectId: 'grow_pot_01',
+      );
+
+      expect(player.playAction('water', context: context), isTrue);
+      expect(player.activeContext?.objectId, 'grow_pot_01');
+      player.cancelAction();
+      expect(player.activeContext, isNull);
+    });
+
     test('higher priority action replaces a lower priority action', () {
       final player = C01AnimationPlayer();
 
