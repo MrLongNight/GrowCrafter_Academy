@@ -1,0 +1,81 @@
+name: Import C01 character ZIP assets
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/import-c01-character-zips.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-c01-character-zips
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Verify and extract the two C01 archives
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path, PurePosixPath
+          from zipfile import ZipFile
+          
+          root = Path.cwd().resolve()
+          destination = (root / "game_assets").resolve()
+          archives = [
+              root / "C01_character-male_part1_rig_and_sprites.zip",
+              root / "C01_character-male_part2_transparent_sheets.zip",
+          ]
+          for archive in archives:
+              if not archive.is_file():
+                  raise SystemExit(f"Required archive missing: {archive.name}")
+              print(f"Checking {archive.name} ({archive.stat().st_size} bytes)")
+              with ZipFile(archive) as zf:
+                  bad = zf.testzip()
+                  if bad:
+                      raise SystemExit(f"Corrupt ZIP member in {archive.name}: {bad}")
+                  for info in zf.infolist():
+                      if info.is_dir():
+                          continue
+                      member = PurePosixPath(info.filename)
+                      if member.is_absolute() or ".." in member.parts:
+                          raise SystemExit(f"Unsafe ZIP path in {archive.name}: {info.filename}")
+                      parts = member.parts
+                      if parts and parts[0] == "game_assets":
+                          parts = parts[1:]
+                      if not parts:
+                          continue
+                      target = (destination.joinpath(*parts)).resolve()
+                      if destination not in target.parents and target != destination:
+                          raise SystemExit(f"ZIP path escapes game_assets: {info.filename}")
+                      target.parent.mkdir(parents=True, exist_ok=True)
+                      with zf.open(info) as src, target.open("wb") as dst:
+                          while chunk := src.read(1024 * 1024):
+                              dst.write(chunk)
+                      print(f"Extracted: game_assets/{'/'.join(parts)}")
+          PY
+
+      - name: Commit imported assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add game_assets/
+          if git diff --cached --quiet; then
+            echo "No changes under game_assets; import already present."
+            exit 0
+          fi
+          git commit -m "Import C01 character ZIP assets into game_assets"
+          git push origin HEAD:main
