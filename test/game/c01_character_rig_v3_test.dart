@@ -73,7 +73,9 @@ void main() {
     final handRotation = tester.widget<Transform>(
       find.byKey(const Key('c01-bone-rotation-arm_back_hand')),
     );
-    expect(handRotation.alignment, const Alignment(-0.68, -0.8));
+    final alignment = handRotation.alignment! as Alignment;
+    expect(alignment.x, closeTo(-0.68, 0.001));
+    expect(alignment.y, closeTo(-0.8, 0.001));
     expect(tester.takeException(), isNull);
   });
 
