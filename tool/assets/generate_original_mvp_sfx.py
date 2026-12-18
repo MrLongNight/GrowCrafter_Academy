@@ -107,38 +107,85 @@ def _beep(duration: float, frequency: float, seed: int) -> np.ndarray:
 
 
 def _plant_seed(seed: int) -> np.ndarray:
-    duration = 0.34
+    """Soft soil displacement: low body, granular scrape and a few loose grains."""
+    duration = 0.42
     n = int(RATE * duration)
-    soil = _filtered_noise(n, seed, 180, 2100) * _env(n, 0.012, 0.15)
-    thump = _tone_sweep(0.13, 125, 72)
-    soil[:len(thump)] += thump * 0.32
-    return soil * 0.22
+    rng = np.random.default_rng(seed)
+    t = np.arange(n) / RATE
+
+    # A muted hand/tool contact followed by a short, irregular soil crumble.
+    body = _filtered_noise(n, seed + 1, 75, 520) * np.exp(-t * 13.0) * 0.22
+    scrape = _filtered_noise(n, seed + 2, 260, 3600)
+    movement = np.zeros(n)
+    movement_start = int(0.045 * RATE)
+    movement_end = int(0.34 * RATE)
+    movement[movement_start:movement_end] = (
+        scrape[movement_start:movement_end]
+        * (0.18 + 0.12 * np.sin(np.linspace(0, np.pi, movement_end - movement_start)))
+    )
+    for _ in range(13):
+        pos = int(rng.uniform(0.055, 0.33) * RATE)
+        length = int(rng.uniform(0.004, 0.016) * RATE)
+        end = min(n, pos + length)
+        x = np.arange(end - pos) / RATE
+        grain = _filtered_noise(end - pos, seed + 100 + _, 900, 6500)
+        movement[pos:end] += grain * np.exp(-x * rng.uniform(90, 210)) * rng.uniform(0.025, 0.075)
+
+    contact = np.zeros(n)
+    click_len = int(0.018 * RATE)
+    click = _filtered_noise(click_len, seed + 3, 500, 4200)
+    contact[:click_len] = click * np.exp(-np.arange(click_len) / RATE * 240) * 0.28
+    return body + movement + contact
 
 
 def _water_splash(seed: int) -> np.ndarray:
-    duration = 0.56
+    """Compact pour impact with a liquid body, splash noise and separate droplets."""
+    duration = 0.62
     n = int(RATE * duration)
-    signal = _filtered_noise(n, seed, 260, 8800) * _env(n, 0.008, 0.20) * 0.17
     rng = np.random.default_rng(seed)
-    for _ in range(5):
-        pos = int(rng.uniform(0.025, 0.42) * RATE)
-        length = int(rng.uniform(0.018, 0.055) * RATE)
+    t = np.arange(n) / RATE
+
+    # Main splash: fast broadband onset, then a softer, darker liquid tail.
+    onset = _filtered_noise(n, seed + 1, 180, 9800)
+    body = _filtered_noise(n, seed + 2, 90, 1450)
+    signal = onset * np.exp(-t * 17.0) * 0.24
+    signal += body * np.exp(-t * 8.5) * 0.18
+
+    # Droplets are short filtered-noise resonances, not synthetic pitched sweeps.
+    for index in range(11):
+        pos = int(rng.uniform(0.035, 0.43) * RATE)
+        length = int(rng.uniform(0.008, 0.035) * RATE)
         end = min(n, pos + length)
         x = np.arange(end - pos) / RATE
-        freq = rng.uniform(1050, 2550)
-        signal[pos:end] += 0.16 * np.sin(2 * np.pi * freq * x) * np.exp(-x * 55)
-    return signal
+        center = rng.uniform(1100, 5200)
+        bandwidth = rng.uniform(500, 1800)
+        droplet = _filtered_noise(end - pos, seed + 20 + index,
+                                  max(120, center - bandwidth), min(10000, center + bandwidth))
+        signal[pos:end] += droplet * np.exp(-x * rng.uniform(65, 150)) * rng.uniform(0.035, 0.085)
+    return signal * _env(n, 0.002, 0.12)
 
 
 def _fan_switch(seed: int) -> np.ndarray:
-    duration = 0.19
+    """Physical toggle: dry plastic snap followed by a quieter relay contact."""
+    duration = 0.16
     n = int(RATE * duration)
-    click = _filtered_noise(n, seed, 700, 9500) * _env(n, 0.001, 0.055) * 0.32
-    relay = np.zeros(n)
-    start = int(0.018 * RATE)
-    pulse = _tone_sweep(0.045, 1850, 620) * 0.32
-    relay[start:start + len(pulse)] += pulse
-    return click + relay
+    rng = np.random.default_rng(seed)
+    signal = np.zeros(n)
+
+    def click(position: int, length_s: float, low: float, high: float, gain: float) -> None:
+        length = min(int(length_s * RATE), n - position)
+        if length <= 0:
+            return
+        noise = _filtered_noise(length, int(rng.integers(0, 2**31 - 1)), low, high)
+        x = np.arange(length) / RATE
+        signal[position:position + length] += noise * np.exp(-x * rng.uniform(170, 330)) * gain
+
+    click(int(0.003 * RATE), 0.026, 350, 7200, 0.46)
+    click(int(0.031 * RATE), 0.018, 700, 9800, 0.20)
+    # Tiny low mechanical body gives the switch weight without a tonal chirp.
+    body = _filtered_noise(n, seed + 7, 95, 430)
+    signal += body * np.exp(-np.arange(n) / RATE * 34) * 0.055
+    return signal * _env(n, 0.001, 0.055)
 
 
 def _write_wav(path: Path, data: np.ndarray) -> str:
@@ -171,10 +218,23 @@ def build_candidates(output_dir: Path) -> dict:
         _beep(0.11, 1320, 502),
     ])
     error = _tone_sweep(0.24, 720, 390)
+    def _level_chime(frequency: float, duration: float, seed: int) -> np.ndarray:
+        n = int(RATE * duration)
+        t = np.arange(n) / RATE
+        # Inharmonic upper partials and a natural exponential decay soften the game tone.
+        phase = 2 * np.pi * frequency * t
+        tone = (
+            np.sin(phase)
+            + 0.24 * np.sin(phase * 2.01 + 0.2)
+            + 0.09 * np.sin(phase * 3.97 + 0.6)
+        )
+        shimmer = _filtered_noise(n, seed, 3600, 9000) * np.exp(-t * 19.0) * 0.012
+        return (tone * np.exp(-t * 5.2) + shimmer) * _env(n, 0.004, 0.035)
+
     level_up = np.concatenate([
-        _beep(0.08, 660, 601), np.zeros(int(RATE * 0.035)),
-        _beep(0.08, 880, 602), np.zeros(int(RATE * 0.035)),
-        _beep(0.13, 1320, 603),
+        _level_chime(660, 0.17, 601), np.zeros(int(RATE * 0.028)),
+        _level_chime(880, 0.18, 602), np.zeros(int(RATE * 0.028)),
+        _level_chime(1320, 0.26, 603),
     ])
     specs.extend([
         ("ui_confirm", confirm), ("ui_error", error), ("level_up", level_up),
@@ -194,7 +254,7 @@ def build_candidates(output_dir: Path) -> dict:
 
     manifest = {
         "generator": "tool/assets/generate_original_mvp_sfx.py",
-        "generator_version": "2.2.0",
+        "generator_version": "2.3.0",
         "creator": CREATOR,
         "license": LICENSE,
         "license_url": LICENSE_URL,
