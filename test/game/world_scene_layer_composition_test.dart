@@ -321,6 +321,36 @@ void main() {
           _frameFile('witness_birdwatcher_trans_f', frame),
           frames: 6,
         ),
+      for (var frame = 1; frame <= 4; frame++) ...[
+        _entry(
+          'S08_stadtpark',
+          'l2_dynamic',
+          _frameFile('park_ambient_leaves_moths_trans_g01_f', frame),
+          fps: 6,
+          frames: 4,
+        ),
+        _entry(
+          'S08_stadtpark',
+          'l2_dynamic',
+          _frameFile('park_ambient_leaves_moths_trans_g02_f', frame),
+          fps: 6,
+          frames: 4,
+        ),
+        _entry(
+          'S08_stadtpark',
+          'l2_dynamic',
+          _frameFile('park_ambient_loops_trans_g01_f', frame),
+          fps: 6,
+          frames: 4,
+        ),
+        _entry(
+          'S08_stadtpark',
+          'l2_dynamic',
+          _frameFile('park_ambient_loops_trans_g02_f', frame),
+          fps: 6,
+          frames: 4,
+        ),
+      ],
       for (var frame = 1; frame <= 3; frame++)
         _entry(
           'S08_stadtpark',
@@ -375,6 +405,22 @@ void main() {
     );
     expect(
       find.byKey(const Key('world-stage-l2-witness-birdwatcher')),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const Key('world-stage-l2-park-leaves-moths-1')),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const Key('world-stage-l2-park-leaves-moths-2')),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const Key('world-stage-l2-park-ambient-1')),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const Key('world-stage-l2-park-ambient-2')),
       findsOneWidget,
     );
     expect(
