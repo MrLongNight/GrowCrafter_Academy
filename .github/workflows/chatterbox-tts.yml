@@ -81,7 +81,7 @@ jobs:
       - name: Install Chatterbox TTS
         run: |
           python -m pip install --upgrade pip
-          python -m pip install chatterbox-tts
+          python -m pip install chatterbox-tts==0.1.7
           python -m pip freeze > output-python-packages.txt
 
       - name: Validate input and prepare output
