@@ -97,7 +97,7 @@ def attach_provenance(output_dir: Path) -> int:
         record = records.get(asset["qa_file"])
         if record is None:
             raise ValueError(f"Missing processed QA metadata for {asset['qa_file']}")
-        if record.get("status") != "QA" or record["qa_file"].endswith("_OK.ogg"):
+        if record.get("status") != "QA" or record["file"].endswith("_OK.ogg"):
             raise ValueError(f"Unexpected approval state for {asset['qa_file']}")
         record["provenance"] = {
             "status": "verified",
