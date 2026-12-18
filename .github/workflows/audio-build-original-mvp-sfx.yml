@@ -1,0 +1,78 @@
+name: "AUDIO · Build Original MVP SFX Candidates"
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/audio-build-original-mvp-sfx.yml
+      - tool/assets/generate_original_mvp_sfx.py
+      - tool/assets/test_generate_original_mvp_sfx.py
+      - tool/assets/process_audio.py
+      - tool/assets/requirements.txt
+  workflow_dispatch:
+permissions:
+  contents: write
+
+concurrency:
+  group: build-original-mvp-sfx
+  cancel-in-progress: false
+
+jobs:
+  build-original-candidates:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Install deterministic synthesis and audio QA dependencies
+        run: |
+          python -m pip install --disable-pip-version-check -r tool/assets/requirements.txt
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+      - name: Generate original P0 candidate sources
+        run: python tool/assets/generate_original_mvp_sfx.py --output-dir game_assets/audio/sfx
+      - name: Process all generated sources into technical QA
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t names < <(python -c 'import json; d=json.load(open("game_assets/audio/sfx/original_mvp_sfx_sources.json")); print("\\n".join(x["name"] for x in d["assets"]))')
+          selectors=()
+          for name in "${names[@]}"; do selectors+=(--only "$name"); done
+          python tool/assets/process_audio.py --root game_assets "${selectors[@]}"
+      - name: Attach source and output hashes to QA metadata
+        run: python tool/assets/generate_original_mvp_sfx.py --output-dir game_assets/audio/sfx --attach-provenance
+      - name: Run generator regression tests
+        working-directory: tool/assets
+        run: python -m unittest test_generate_original_mvp_sfx.py
+      - name: Publish candidate sources and manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: original-mvp-sfx-sources
+          path: |
+            game_assets/audio/sfx/*__NEW.wav
+            game_assets/audio/sfx/original_mvp_sfx_sources.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Commit QA candidates and provenance
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add game_assets/audio/sfx game_assets/_state/processed_sources.json
+          git diff --cached --check
+          if git diff --cached --quiet; then
+            echo "No generated SFX changes to commit."
+            exit 0
+          fi
+          git commit -m "Add original MVP P0 SFX as QA candidates"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+            echo "main moved during push; retry $attempt/5"
+            sleep $((attempt * 2))
+          done
+          exit 1
