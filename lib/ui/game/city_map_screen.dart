@@ -212,6 +212,7 @@ final class CityMapScreen extends StatelessWidget {
                 constraints: const BoxConstraints(
                   minWidth: 52,
                   minHeight: 52,
+                  maxWidth: 164,
                 ),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(
@@ -226,11 +227,16 @@ final class CityMapScreen extends StatelessWidget {
                         color: const Color(0xFF3B2A20),
                       ),
                       const SizedBox(width: 6),
-                      Text(
-                        label,
-                        style: const TextStyle(
-                          color: Color(0xFF3B2A20),
-                          fontWeight: FontWeight.w700,
+                      Flexible(
+                        child: Text(
+                          label,
+                          maxLines: 2,
+                          softWrap: true,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            color: Color(0xFF3B2A20),
+                            fontWeight: FontWeight.w700,
+                          ),
                         ),
                       ),
                     ],
