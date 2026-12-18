@@ -100,6 +100,24 @@ Die fünf vorhandenen Musikdateien sind QA-Kandidaten und werden nicht als freig
 - Wetter-One-Shots (einzelne Regentropfen, Windstoß), keine dauerhaften lauten Stadt-/Park-Lärmteppiche.
 - Weitere Musikstücke erst nach Abnahme der vorhandenen fünf Tracks und wenn Gameplay-Szenen musikalisch tatsächlich unterschiedliche Stimmungen benötigen.
 
+
+### Quellenrecherche – CC0-Kandidaten für P0 (18.12.2026)
+
+Die folgenden Einzelquellen wurden anhand der jeweiligen Soundseite auf CC0 geprüft. Sie sind **Recherche-Kandidaten, keine importierten oder hörfreigegebenen Assets**. Vor einem automatisierten Import müssen Downloadzugriff, unveränderte Lizenzanzeige, Quelldatei und Hash im Repo gesichert und das Ergebnis technisch/hörseitig geprüft werden.
+
+| P0-Bedarf | Quelle / Creator | Lizenzbeleg | Veröffentlichte technische Angaben | Bewertung / nächster Schritt |
+|---|---|---|---|---|
+| Zipper kurz | [Zipper Fast Pull 01](https://freesound.org/people/Rudmer_Rotteveel/sounds/536235/) – Rudmer_Rotteveel | CC0 laut Freesound-Soundseite | WAV, 44,1 kHz, 16-bit, Stereo, 0,687 s | Geeigneter kurzer Einzelzug-Kandidat; Download erfordert Freesound-Login. Nicht automatisiert importieren, solange der Downloadweg nicht reproduzierbar ist. |
+| Zipper lang / Stoff | [Light Fabric Rustling, Zipper Zipping](https://soundspool.com/sounds/light-fabric-rustling-zipper) – bmacphail (Freesound) | CC0 laut Soundseite; Originalquelle Freesound | WAV, 48 kHz, 32-bit, Mono, 18 s | Enthält Stoff und Zipper in einer Aufnahme; vor Nutzung schneiden und einzelne Ereignisse anhören. SoundSpool ist Sekundärnachweis, Original-Freesound-Seite vor Import zusätzlich sichern. |
+| Zipper langsam | [Zipper Zipping Slow](https://soundspool.com/sounds/zipper-zipping-slow) – bmacphail (Freesound) | CC0 laut Soundseite; Originalquelle Freesound | WAV, 48 kHz, 32-bit, Mono, ca. 2 s | Kandidat für langsame Zeltöffnung/-schließung; Originalquelle und Downloadzugriff noch zu verifizieren. |
+| Ernteschnitt | [Scissors / cutting / hair cutting](https://freesound.org/people/Breviceps/sounds/445965/) – Breviceps | CC0 laut Freesound-Soundseite | WAV, 44,1 kHz, 16-bit, Stereo, 2,649 s | Geeigneter Scheren-Foley-Kandidat; mehrere kurze Snips müssten aus dem Take geschnitten und geprüft werden. Download erfordert Freesound-Login. |
+| Ernteschnitt (Alternative) | [Scissors Cutting Air.wav](https://freesound.org/people/RutgerMuller/sounds/51164/) – RutgerMuller | CC0 laut Freesound-Soundseite | WAV, 44,1 kHz, 24-bit, Mono, 3,2 s | Zweiter Schnitt-/Metallkandidat; eher Scherenbewegung in Luft als Pflanzenschnitt, daher nur Vergleichsaufnahme. |
+| Fußschritte (neue, saubere Quelle) | [Kenney Impact Sounds](https://kenney.nl/assets/impact-sounds) – Kenney | CC0 laut Pack-/Quellennachweis; siehe auch [Pack-Inhalt](https://hydecogames.com/art/packs/kenney-impact-sounds/) | Pack enthält OGG-Footsteps u. a. für Carpet, Concrete, Grass, Wood; Einzeldateien teils sehr kurz | Gute Quelle für einen frischen, eindeutig zugeordneten Import. Ersetzt **nicht** rückwirkend die Provenienz der 15 vorhandenen Takes. Zuerst ZIP-Inhalt/Dateinamen und Original-Lizenzdatei im Workflow verifizieren. |
+
+**Noch ohne belastbare P0-Quelle:** eigenständige Clips für Klett lösen/befestigen, Zeltstoff separat, Clip-Umluft- und Rohr-Abluftlüfter (inkl. Stufen/Übergänge), Controller-Relais/Piepsen sowie eine kurze, klare Dünger-Dosierung. Diese Gruppen bleiben offen; keine generischen Sounds als Geräteklang zweckentfremden.
+
+**Importentscheidung:** Für Freesound sind Soundseiten und CC0-Angaben öffentlich prüfbar, Downloads erfordern bei den geprüften Treffern jedoch Anmeldung. Daher wird in diesem Arbeitspaket bewusst keine Download-Automation mit geratenen Endpunkten oder Zugangsdaten angelegt. Der Kenney-Impact-Pack ist der nächste reproduzierbare Importkandidat, sobald ZIP-Struktur und exakte Dateinamen aus dem Originalarchiv geprüft sind.
+
 ## 6. Empfohlene Zielstruktur in game_assets/
 
 Alle Audioquellen und QA-Ausgaben liegen zentral unter game_assets/audio/. Szenen erhalten keine eigenen Audio-Unterordner mehr. Das vermeidet verteilte Quellen, doppelte Metadaten und komplizierte Runtime-Pfade.
