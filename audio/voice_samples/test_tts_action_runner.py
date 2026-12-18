@@ -79,6 +79,24 @@ class TtsActionRunnerTests(unittest.TestCase):
         self.assertEqual((self.root / "out" / "one.wav").read_bytes(), b"Hallo")
         self.assertEqual((self.root / "out" / "two.wav").read_bytes(), b"Welt")
 
+    def test_persistent_backend_failure_does_not_abort_batch(self):
+        self.backend.write_text(
+            "import json, pathlib, sys\n"
+            "for line in sys.stdin:\n"
+            " job=json.loads(line)\n"
+            " if job['text']=='FAIL':\n"
+            "  print(json.dumps({'ok': False, 'error': 'synthetic failure'}), flush=True)\n"
+            " else:\n"
+            "  pathlib.Path(job['output_path']).write_bytes(job['text'].encode())\n"
+            "  print(json.dumps({'ok': True}), flush=True)\n",
+            encoding="utf-8")
+        self.write_matrix([self.job("bad", "FAIL"), self.job("good", "Hallo")])
+        result = self.invoke("--backend-persistent")
+        self.assertEqual(result.returncode, 1)
+        self.assertTrue((self.root / "out" / "good.wav").is_file())
+        summary = json.loads((self.root / "out" / "run_manifest.json").read_text())
+        self.assertEqual([x["status"] for x in summary["jobs"]], ["failed", "generated"])
+
     def test_dry_run_writes_manifest(self):
         self.write_matrix([self.job("one", "Hallo")])
         result = self.invoke("--dry-run")
