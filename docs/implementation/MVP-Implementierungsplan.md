@@ -1115,3 +1115,11 @@ Die Beschaffung der P0-SFX wird auf das offizielle Sonniss GDC 2026 Bundle als z
 - Commits: Test 5b36b001; Importer 5f83bb23; Regex-Korrektur abeae536 / 9ca73305; Test-Fixture-Korrektur 9b754d4e.
 - Asset-Tool-Regression: Workflow #341 / Run 50244413325 auf Commit 9b754d4ef76a329ea1121c6e72bf5bf4d629bc46 erfolgreich. Alle 261 Asset-Tool-Unit-Tests bestanden; Python-Compileall erfolgreich. Der neue Markdown-Regressionstest und die bisherigen JSON-Inferenztests sind enthalten.
 - Die S08-Layouts sind aus dem Summary vollständig 17/17 zugeordnet. Ein separater vollständiger S08-Asset-Importlauf wurde in diesem Schritt noch nicht gestartet; die Workflow-Dispatch-Aktion ist über die verfügbaren GitHub-Aktionen nicht verfügbar. Keine Runtime-Promotion oder Asset-Freigabe erfolgt.
+
+
+### AUDIO – Beschaffungsweg konsolidiert (18.12.2026)
+
+- Die separate Sonniss-Index-Action wurde verworfen und aus dem aktiven Repository entfernt; sie lieferte nur Metadaten und keine ausreichende P0-Abdeckung.
+- Zentrale Beschaffung/Erzeugung ist `.github/workflows/audio-build-original-mvp-sfx.yml` („AUDIO · Build Original MVP SFX Candidates“). Sie erzeugt projekt-eigene Sounds, führt Audio-QA aus und dokumentiert die Provenienz/Lizenz.
+- Keine zusätzlichen Audio-Actions oder parallelen Beschaffungskataloge. Die vorhandenen 38 Kandidaten werden nicht pauschal übernommen; der Generator wird auf die tatsächlichen Gameplay-Cues zugeschnitten und QA bleibt von Nutzerfreigabe getrennt.
+- W3.3 bleibt IN_ARBEIT; keine Runtime-Promotion und keine `_OK`-Markierungen ohne Freigabekriterien.
