@@ -1,0 +1,130 @@
+name: "ASSETS · C01 Two-Pass Candidate Export"
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: c01-two-pass-candidate-export
+  cancel-in-progress: false
+
+jobs:
+  candidates:
+    name: Isolated C01 candidate export and diagnostics
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install asset dependencies
+        run: python -m pip install --disable-pip-version-check -r tool/assets/requirements.txt
+
+      - name: Test two-pass keyer
+        working-directory: tool/assets
+        run: |
+          python -m unittest -v test_two_pass_keyer
+          python -m py_compile process_game_assets.py two_pass_keyer.py
+
+      - name: Prepare isolated C01 JPG source workspace
+        run: |
+          set -euo pipefail
+          mkdir -p build/c01-workspace/game_assets/sprites/characters
+          cp -a game_assets/sprites/characters/C01_character-male build/c01-workspace/game_assets/sprites/characters/
+          python - <<'PY'
+          from pathlib import Path
+          root=Path("build/c01-workspace/game_assets/sprites/characters/C01_character-male")
+          expected=[
+            "C01_character-male_body__grid3x3__raw_NEW.jpg",
+            "C01_character-male_head_hands__grid4x2__raw_NEW.jpg",
+            "C01_character-male_face_parts_3q__grid4x4__xs_NEW.jpg",
+            "C01_character-male_face_parts_front__grid4x4__xs_NEW.jpg",
+            "C01_character-male_face_parts_side__grid4x4__xs_NEW.jpg",
+            "C01_character-male_hands_extra__grid4x2__raw_NEW.jpg",
+            "C01_character-male_hands_device__grid4x2__raw_NEW.jpg",
+          ]
+          for name in expected:
+              path=root/name
+              if not path.is_file():
+                  raise SystemExit(f"Missing JPG master: {path}")
+          print(f"PASS: isolated workspace contains all {len(expected)} declared JPG masters.")
+          PY
+
+      - name: Run two-pass keying on JPG masters only
+        run: |
+          set -euo pipefail
+          root="build/c01-workspace/game_assets"
+          args=(
+            --root "$root"
+            --qa-dir build/c01-candidates
+            --result-file build/c01-candidates/process_result.json
+            --keying-pipeline two-pass
+            --diagnostics-dir build/c01-candidates/key-diagnostics
+            --force
+          )
+          for source in \
+            "sprites/characters/C01_character-male/C01_character-male_body__grid3x3__raw_NEW.jpg" \
+            "sprites/characters/C01_character-male/C01_character-male_head_hands__grid4x2__raw_NEW.jpg" \
+            "sprites/characters/C01_character-male/C01_character-male_face_parts_3q__grid4x4__xs_NEW.jpg" \
+            "sprites/characters/C01_character-male/C01_character-male_face_parts_front__grid4x4__xs_NEW.jpg" \
+            "sprites/characters/C01_character-male/C01_character-male_face_parts_side__grid4x4__xs_NEW.jpg" \
+            "sprites/characters/C01_character-male/C01_character-male_hands_extra__grid4x2__raw_NEW.jpg" \
+            "sprites/characters/C01_character-male/C01_character-male_hands_device__grid4x2__raw_NEW.jpg"; do
+            args+=(--only "$source")
+          done
+          python tool/assets/process_game_assets.py "${args[@]}"
+
+      - name: Build light and dark checkerboard review panels
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image, ImageDraw
+          root=Path("build/c01-workspace/game_assets/sprites/characters/C01_character-male")
+          output=Path("build/c01-candidates/checkerboards")
+          output.mkdir(parents=True,exist_ok=True)
+          candidates=sorted(root.glob("*_trans_QA.webp"))
+          if not candidates:
+              raise SystemExit("No isolated *_QA.webp candidates were exported.")
+          tile=16
+          for source in candidates:
+              with Image.open(source) as image:
+                  rgba=image.convert("RGBA")
+                  panels=[]
+                  for base,name in (((238,238,238),"light"),((34,34,34),"dark")):
+                      bg=Image.new("RGB",rgba.size,base)
+                      draw=ImageDraw.Draw(bg)
+                      for y in range(0,rgba.height,tile):
+                          for x in range(0,rgba.width,tile):
+                              if ((x//tile)+(y//tile))%2:
+                                  draw.rectangle((x,y,x+tile-1,y+tile-1),fill=(base[0]-18,base[1]-18,base[2]-18))
+                      bg.paste(rgba,(0,0),rgba.getchannel("A"))
+                      panels.append((name,bg))
+                  canvas=Image.new("RGB",(rgba.width*2,rgba.height+28),(255,255,255))
+                  draw=ImageDraw.Draw(canvas)
+                  for index,(name,panel) in enumerate(panels):
+                      canvas.paste(panel,(index*rgba.width,28))
+                      draw.text((index*rgba.width+8,8),name,fill=(0,0,0))
+                  canvas.save(output/f"{source.stem}_checkerboards.png")
+          print(f"Generated {len(candidates)} light/dark checkerboard panels.")
+          PY
+
+      - name: Upload isolated C01 candidate package
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: c01-two-pass-candidates-${{ github.run_number }}
+          path: |
+            build/c01-candidates/
+            build/c01-workspace/game_assets/sprites/characters/C01_character-male/*_trans_QA.webp
+            build/c01-workspace/game_assets/sprites/characters/C01_character-male/QA_REPORT.md
+          if-no-files-found: warn
+          retention-days: 14
