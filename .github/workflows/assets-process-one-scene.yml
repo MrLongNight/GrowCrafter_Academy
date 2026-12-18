@@ -4,13 +4,14 @@ on:
   workflow_dispatch:
     inputs:
       asset_source:
-        description: "Import source: one scene or the separate character Drive folder"
+        description: "Import source: one scene, character assets or the global city-map world package"
         required: true
         default: scene
         type: choice
         options:
           - scene
           - characters
+          - city_map
       character_id:
         description: "Exact character folder to import (used only when asset_source=characters)"
         required: false
@@ -789,4 +790,114 @@ jobs:
                       lines += import_log.read_text(encoding="utf-8", errors="replace").splitlines()[-25:]
                       lines += ["```"]
           Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8").write("\n".join(lines) + "\n")
+          PY
+
+  import_city_map:
+    if: ${{ inputs.asset_source == 'city_map' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install image dependencies
+        run: python -m pip install --disable-pip-version-check -r tool/assets/requirements.txt
+
+      - name: Test shared world-package importer
+        working-directory: tool/assets
+        run: python -m unittest -v test_import_city_map
+
+      - name: Download city-map package from its dedicated Drive folder
+        env:
+          CITY_MAP_DRIVE_FOLDER_ID: "1I9XhoTxVGTqNCPG_-XgGsBpBolG0VXOH"
+        run: |
+          set -Eeuo pipefail
+          mkdir -p build/city-map-drive-transfer
+          python - <<'PY'
+          import gdown, os
+          folder_id = os.environ["CITY_MAP_DRIVE_FOLDER_ID"]
+          downloaded = gdown.download_folder(
+              url=f"https://drive.google.com/drive/folders/{folder_id}",
+              output="build/city-map-drive-transfer",
+              quiet=False,
+              use_cookies=True,
+              retries=3,
+          )
+          if not downloaded:
+              raise SystemExit("Google Drive city-map folder returned no downloadable files.")
+          print(f"Downloaded {len(downloaded)} Drive entries.")
+          PY
+
+      - name: Validate package and create runtime variants
+        id: import_city_map
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -Eeuo pipefail
+          args=(--source build/city-map-drive-transfer --root game_assets --report build/city-map-import-report.json)
+          if [[ "$DRY_RUN" == "true" ]]; then args+=(--dry-run); fi
+          python tool/assets/import_city_map.py "${args[@]}" | tee build/city-map-import.log
+
+      - name: Upload city-map import report
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: city-map-import-${{ github.run_number }}
+          path: |
+            build/city-map-import-report.json
+            build/city-map-import.log
+            build/city-map-drive-transfer/
+            game_assets/world/city_map/city_map_manifest.json
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Commit imported city-map package
+        id: publish_city_map
+        if: success() && !cancelled() && inputs.dry_run == false
+        run: |
+          set -Eeuo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A game_assets/world/city_map/
+          if git diff --cached --quiet; then
+            echo "Keine neuen Stadtkarte-Assets."
+            exit 0
+          fi
+          git commit -m "Import and validate city map world assets [skip ci]"
+          git push origin main
+
+      - name: Write city-map import summary
+        if: always()
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+          JOB_STATUS: ${{ job.status }}
+          TESTS: ${{ steps.import_city_map.outcome }}
+          PUBLISH: ${{ steps.publish_city_map.outcome }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          report_path = Path("build/city-map-import-report.json")
+          report = json.loads(report_path.read_text(encoding="utf-8")) if report_path.is_file() else {}
+          lines = [
+              "## City Map Asset Import",
+              "",
+              f"**Run-Ergebnis:** {'ERFOLGREICH' if os.environ.get('JOB_STATUS') == 'success' else 'FEHLGESCHLAGEN'}",
+              f"**Dry-run:** {os.environ.get('DRY_RUN')}",
+              f"**Assets validiert:** {report.get('asset_count', 0)}",
+              f"**Importstatus:** {report.get('status', 'nicht verfügbar')}",
+              f"**Tests/Import:** {os.environ.get('TESTS', 'nicht ausgeführt')}",
+              f"**Veröffentlichung:** {os.environ.get('PUBLISH', 'nicht ausgeführt')}",
+              "",
+              "Visuelle Prüfung und Runtime-Freigabe bleiben ausdrücklich offen.",
+          ]
+          Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8").write("\\n".join(lines) + "\\n")
           PY
