@@ -327,67 +327,6 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
                 if (product.subcategory != null)
                   Text('Unterkategorie: ${product.subcategory}'),
                 Text('Tier: ${product.tier}'),
-                if (brand?['name'] is String) Text('Marke: ${brand!['name']}'),
-                const SizedBox(height: 8),
-                Text(l10n.academy_shell_coins(product.priceCoins)),
-                if (summary is String) ...[
-                  const SizedBox(height: 8),
-                  Text(summary),
-                ],
-                if (stats.isNotEmpty) ...[
-                  const SizedBox(height: 8),
-                  for (final entry in stats.entries)
-                    Text('${entry.key}: ${entry.value}'),
-                ],
-                if (failure != null) ...[
-                  const SizedBox(height: 8),
-                  Text(_failureLabel(context, failure)),
-                ],
-              ],
-            ),
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(),
-            child: Text(
-              MaterialLocalizations.of(dialogContext).closeButtonLabel,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  void _showProductDetails(
-    BuildContext context,
-    _DmiShopData data,
-    GameState game,
-    ProductCatalogProduct product,
-  ) {
-    final l10n = AppLocalizations.of(context)!;
-    final brand = data.service.catalog.brands
-        .where((entry) => entry['brand_id'] == product.brandId)
-        .firstOrNull;
-    final failure = data.service.canBuy(product.id, game);
-    final summary = product.rawData['tradeoff_summary'];
-    final stats = product.simStats;
-    showDialog<void>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(product.name),
-        content: SizedBox(
-          width: 480,
-          child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text('Produkt-ID: ${product.id}'),
-                Text('Kategorie: ${product.category ?? '-'}'),
-                if (product.subcategory != null)
-                  Text('Unterkategorie: ${product.subcategory}'),
-                Text('Tier: ${product.tier}'),
                 if (brand?['name'] is String)
                   Text('Marke: ${brand!['name']}'),
                 const SizedBox(height: 8),
