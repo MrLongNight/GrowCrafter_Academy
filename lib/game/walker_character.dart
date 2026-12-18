@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/animation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:growcrafter_academy/game/c01_character_sprite.dart';
+import 'package:growcrafter_academy/game/gameplay_interaction.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A world interaction target that runs its callback only after arrival.
@@ -15,6 +16,7 @@ final class WalkerHotspot {
     required this.label,
     required this.onArrive,
     this.speechBubble,
+    this.interaction,
   });
 
   /// Stable identifier used by widget tests and diagnostics.
@@ -34,6 +36,9 @@ final class WalkerHotspot {
 
   /// Optional localized bubble shown while walking to the target.
   final Widget? speechBubble;
+
+  /// Stable gameplay metadata emitted after the player reaches this target.
+  final GameplayInteraction? interaction;
 }
 
 /// Animated tap-to-walk character and deferred scene-interaction layer.
@@ -52,6 +57,8 @@ class WalkerCharacter extends StatefulWidget {
     this.characterSprite,
     this.characterLabel,
     this.onFootstep,
+    this.onInteraction,
+    this.onInteractionBlocked,
     this.walkDuration = const Duration(milliseconds: 720),
     super.key,
   });
@@ -77,6 +84,13 @@ class WalkerCharacter extends StatefulWidget {
   /// Called at discrete intervals while the character is walking.
   final VoidCallback? onFootstep;
 
+  /// Validates and dispatches a hotspot interaction after arrival.
+  /// Return false to block its action callback.
+  final bool Function(GameplayInteraction interaction)? onInteraction;
+
+  /// Reports a hotspot interaction rejected by [onInteraction].
+  final ValueChanged<GameplayInteraction>? onInteractionBlocked;
+
   /// Duration for a walk over the full normalized stage diagonal.
   final Duration walkDuration;
 
@@ -91,6 +105,7 @@ class _WalkerCharacterState extends State<WalkerCharacter>
   late Offset _walkStart;
   late Offset _walkEnd;
   VoidCallback? _pendingAction;
+  GameplayInteraction? _pendingInteraction;
   Widget? _speechBubble;
   bool _facingLeft = false;
   int _walkStepCount = 1;
@@ -144,8 +159,16 @@ class _WalkerCharacterState extends State<WalkerCharacter>
       widget.onFootstep!.call();
     }
     final action = _pendingAction;
+    final interaction = _pendingInteraction;
     _pendingAction = null;
+    _pendingInteraction = null;
     setState(() => _speechBubble = null);
+    if (interaction != null &&
+        widget.onInteraction != null &&
+        !widget.onInteraction!(interaction)) {
+      widget.onInteractionBlocked?.call(interaction);
+      return;
+    }
     action?.call();
   }
 
@@ -153,6 +176,7 @@ class _WalkerCharacterState extends State<WalkerCharacter>
     Offset destination, {
     VoidCallback? onArrive,
     Widget? speechBubble,
+    GameplayInteraction? interaction,
   }) {
     final target = _clampToWalkable(destination);
     final start = _currentPosition;
@@ -163,6 +187,7 @@ class _WalkerCharacterState extends State<WalkerCharacter>
     _walkStepCount = (distance * 8).round().clamp(1, 8).toInt();
     _lastFootstepIndex = -1;
     _pendingAction = onArrive;
+    _pendingInteraction = interaction;
     _facingLeft = target.dx < start.dx;
     _speechBubble = speechBubble;
     final fraction = (distance / math.sqrt(2)).clamp(0.12, 1.0);
@@ -350,6 +375,7 @@ class _WalkerCharacterState extends State<WalkerCharacter>
               hotspot.destination,
               onArrive: hotspot.onArrive,
               speechBubble: hotspot.speechBubble,
+              interaction: hotspot.interaction,
             ),
             child: const SizedBox.expand(),
           ),
