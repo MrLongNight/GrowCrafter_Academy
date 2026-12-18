@@ -3,6 +3,7 @@
 # Die Emotion entsteht aus Textkontext und Prosodie; exaggeration steuert Intensität,
 # cfg_weight kann bei höherer Intensität das Tempo/Pacing ausgleichen.
 # Für diese Profile "standard" wählen. Turbo unterstützt diese Regler nicht.
+# Push in main startet die Hörproben-Action automatisch; workflow_dispatch bleibt zusätzlich verfügbar.
 
 [[name=neutral;exaggeration=0.5;cfg_weight=0.5;temperature=0.8]]
 Willkommen bei GrowCrafter Academy. Heute schauen wir uns gemeinsam an, wie aus kleinen Schritten echte Fortschritte werden. Nimm dir Zeit und probiere alles in deinem eigenen Tempo aus.
