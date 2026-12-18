@@ -119,11 +119,11 @@ Create one premium, seamless 2D comic-game city map background for GrowCrafter A
 
 ## Repository-Audit (2026-12-18)
 
-- `WorldStageScreen` ist bereits als Dashboard-Hauptscreen in `MyApp` verdrahtet. Die Stadtkarte bleibt ein zusätzlicher Navigationsscreen und darf diese Route nicht ersetzen.
-- Der Karten-Shortcut in `WorldStageScreen` öffnet jetzt die eigene Route `CityMapScreen`. Das bisherige Bottom-Sheet bleibt nur als Fallback für isolierte Screen-Aufrufe ohne App-Routing-Callback bestehen.
+- Die City Map ist nach Onboarding und optionalem Intro der primäre Startscreen und zentrale Navigations-Hub. `WorldStageScreen` wird nach Auswahl eines tatsächlichen Spielorts geöffnet.
+- Der Karten-Shortcut in `WorldStageScreen` öffnet die City Map als eigene Route und ermöglicht die Rückkehr zum zentralen Hub.
 - `docs/assets/SCENE_REGISTRY.md` definiert zehn kanonische IDs. `lib/game/scene_manager.dart` enthält die kanonischen Szenen-IDs. S05/S06 sind als reine Übergangssequenzen klassifiziert und keine Navigationsziele; S07/S08 werden abhängig von Runtime-Art und Gameplay-Freigabe behandelt.
-- Im aktuellen Runtime-Manifest ist kein freigegebenes Stadtkarte-Artwork nachgewiesen. Die Karten-Hotspot-Koordinaten werden deshalb erst nach Generierung, Import und visueller Freigabe des Masterbilds festgelegt.
-- `WorldStageScreen`-Hauptscreen-Integration bleibt unverändert. MAP-01 darf ausschließlich einen zusätzlichen Karten-Screen und die Rückkehr zur vorherigen Szene/Route ergänzen.
+- Das City-Map-Masterbild ist als Review-Artwork eingebunden. Die Hotspot-Positionen sind provisorisch und benötigen weiterhin visuelle Kalibrierung; Runtime-Freigabe und Sichtprüfung sind getrennte Gates.
+- Die City Map bleibt der zentrale Einstieg. Die WorldStage ist die Laufzeitansicht für den jeweils gewählten Spielort; S05/S06 dürfen nur als kurze, nicht-interaktive Übergangssequenzen zwischen Zielorten laufen.
 
 
 ## Stadtkarten-Assetpaket – Import- und Verarbeitungsvertrag (2026-12-18)
@@ -262,6 +262,6 @@ Der aktuelle Importer akzeptiert genau die 15 im Manifest deklarierten Assets ei
 - `lib/ui/game/city_map_screen.dart` zeigt das vorhandene Master-Artwork und aktive Ziele für Wohnung (`S03`), Growshop (`S01`), Seedshop (`S02`) und Stadtpark (`S08`). Warenlager (`S09`), Balkon (`S07`) und Entsorgungsstation (`S10`) bleiben bis zur jeweiligen Runtime-Freigabe gesperrt.
 - `WorldStageScreen` öffnet die eigene Kartenroute über den HUD-Shortcut. Die App-Routen führen S01/S02 in die bestehenden Shop-Screens und die übrigen Ziele in die aktive World-Szene. S10 bleibt bis zum echten Save-State-Nachweis von mehr als 50 g trockener Ernte deaktiviert und zeigt den lokalisierten Freischaltgrund.
 - Das Masterbild wird zunächst als Review-Vorschau aus `game_assets/scenes/city_map/l1_base/` gebündelt. Es wurde nicht in `game_assets/runtime/manifest.json` als approved eingetragen; visuelle Prüfung und Runtime-Freigabe bleiben getrennt.
-- Die fünf Hotspot-Koordinaten sind provisorische Startwerte. Vor Release müssen sie anhand des tatsächlichen Masterbilds kalibriert und auf 16:9-Smartphone-/Tablet-Layouts visuell geprüft werden.
+- Die Hotspot-Koordinaten sind provisorische Startwerte. Vor Release müssen sie anhand des tatsächlichen Masterbilds kalibriert und auf 16:9-Smartphone-/Tablet-Layouts visuell geprüft werden.
 - S05 und S06 sind reine Übergangsszenen und keine `SceneId`-Ziele der City Map. S08 ist als WorldStage-Spielort integriert. S07 bleibt bis zum Runtime-Art-Import gesperrt. S04 bleibt ein Innenraumzugang über die Wohnungs-/Home-Landmarke.
 - Widget-Tests für die fünf Ziele und die Zurück-Aktion wurden ergänzt. CI und Geräte-Sichtprüfung sind noch nicht bestätigt.
