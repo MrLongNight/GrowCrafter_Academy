@@ -20,14 +20,16 @@ AssetRegistry _cityRegistry({
     ),
     AssetManifestEntry(
       id: 'sky_day',
-      file: 'game_assets/runtime/scenes/$skySceneId/l0_behind/sky_day_full.webp',
+      file:
+          'game_assets/runtime/scenes/$skySceneId/l0_behind/sky_day_full.webp',
       status: 'approved',
       role: 'scene',
       sha256: 'sky-day',
     ),
     AssetManifestEntry(
       id: 'sky_evening',
-      file: 'game_assets/runtime/scenes/$skySceneId/l0_behind/sky_evening_full.webp',
+      file:
+          'game_assets/runtime/scenes/$skySceneId/l0_behind/sky_evening_full.webp',
       status: 'approved',
       role: 'scene',
       sha256: 'sky-evening',
