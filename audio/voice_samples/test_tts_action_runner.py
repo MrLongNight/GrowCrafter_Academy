@@ -97,6 +97,37 @@ class TtsActionRunnerTests(unittest.TestCase):
         summary = json.loads((self.root / "out" / "run_manifest.json").read_text())
         self.assertEqual([x["status"] for x in summary["jobs"]], ["failed", "generated"])
 
+    def test_persistent_backend_records_audio_metrics(self):
+        self.backend.write_text(
+            "import json, pathlib, sys\n"
+            "for line in sys.stdin:\n"
+            " job=json.loads(line)\n"
+            " pathlib.Path(job['output_path']).write_bytes(b'audio')\n"
+            " print(json.dumps({'ok': True, 'duration_seconds': 4.0, 'generation_seconds': 2.0, 'sample_rate_hz': 24000}), flush=True)\n",
+            encoding="utf-8")
+        self.write_matrix([self.job("metrics", "Hallo")])
+        result = self.invoke("--backend-persistent")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        summary = json.loads((self.root / "out" / "run_manifest.json").read_text())
+        job = summary["jobs"][0]
+        self.assertEqual(job["duration_seconds"], 4.0)
+        self.assertEqual(job["generation_seconds"], 2.0)
+        self.assertEqual(job["real_time_factor"], 0.5)
+        self.assertEqual(job["sample_rate_hz"], 24000)
+
+    def test_fully_cached_persistent_run_does_not_start_backend(self):
+        self.write_matrix([self.job("cached", "Hallo")])
+        self.assertEqual(self.invoke().returncode, 0)
+        marker = self.root / "backend_started"
+        self.backend.write_text(
+            "import pathlib, sys\n"
+            + f"pathlib.Path({str(marker)!r}).write_text('started')\n"
+            + "sys.stdin.read()\n",
+            encoding="utf-8")
+        result = self.invoke("--backend-persistent")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertFalse(marker.exists())
+
     def test_dry_run_writes_manifest(self):
         self.write_matrix([self.job("one", "Hallo")])
         result = self.invoke("--dry-run")
