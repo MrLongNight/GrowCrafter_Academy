@@ -12,7 +12,7 @@ Stand: 2026-12-18. Dieser Workstream ist P1 und nicht release-blockierend.
 
 Das offizielle Chatterbox-GitHub-Repository bestätigt MIT für den Code, erklärt das Projekt aber seit August 2026 als archiviertes Research-Projekt ohne Wartung, Support oder kostenpflichtigen TTS-Dienst. Daher ist es kein aktiver Anbieter-/Supportpfad.\n\nHF-Repository-Metadaten zuletzt live abgefragt: v0.1 gated=auto, license=mit, usedStorage≈7.50 GB; Turbo gated=auto, license=cc-by-4.0, usedStorage≈31.63 GB; offizielles Chatterbox gated=false, license=mit.
 
-**Reproduzierter Blocker:** GitHub Actions Run 50265203687 / Run #89, Job 155033395874, Step „Generate MP3 files“ scheitert mit huggingface_hub.errors.GatedRepoError: 403 Client Error; HF sagt, dass das Repository eingeschränkt ist und der Token nicht auf der autorisierten Liste steht. Das Basismodell und die Python-Abhängigkeiten wurden zuvor geladen/installiert. Kein unveränderter Token-Retry.
+**Reproduzierter Blocker:** GitHub Actions Run 50265203687 / Run #89, Job 155033395874, Step „Generate MP3 files“ scheitert mit huggingface_hub.errors.GatedRepoError: 403 Client Error; HF sagt, dass das Repository eingeschränkt ist und der Token nicht auf der autorisierten Liste steht. Eine erneute reine Metadaten-/Pfadprüfung mit dem aktuell verbundenen HF-Konto am 18.12.2026 ergab ebenfalls „access denied for this token“. Es wurde kein Gewicht heruntergeladen und kein unveränderter Generierungs-Retry gestartet.
 
 **Nutzeraktion für Kartoffelbox:** Mit dem eigenen HF-Konto auf der Modellseite anmelden und Zugriff anfragen/Terms akzeptieren. Danach einen HF-Token mit Read-Rechten als GitHub Actions Secret HF_TOKEN hinterlegen/aktualisieren. Token niemals in Chat, Commit oder Logs einfügen. Die Freischaltung muss über einen kontrollierten Zugriffstest bestätigt werden.
 
@@ -35,10 +35,10 @@ Die Beschreibungen sind Auswahlziele, keine Behauptung über bereits vorhandene 
 2. Zahlen/Aussprache: „Die Temperatur liegt bei zweiundzwanzig Komma fünf Grad. Die Luftfeuchtigkeit beträgt fünfundfünfzig Prozent.“
 3. Warnung: „Achtung: Der Filter ist ausgefallen. Bitte prüfe die Abluft, bevor du weitermachst.“
 
-### Vergleichsmatrix
-- **Stimmenvergleich:** alle drei Stimmen × alle drei Texte × neutrales Profil.
-- **Emotionsvergleich:** eine nach Stimmvergleich ausgewählte Stimme × identischer Warn-/Dialogtext in neutral, freundlich-ermutigend, neugierig-überrascht, besorgt-ernst und bestimmt-ärgerlich.
-- **Vokal-Tag-Test:** separat und einzeln <haha>, <chuckle>, <wow>, <hmm_neugierig>, <hmph>, <huh>, <ohhh>. Keine Tags als erfolgreich werten, bevor ein echter Clip hörbar geprüft wurde.
+### Vergleichsmatrix (20 Jobs vorbereitet)
+- **Stimmenvergleich:** alle drei Stimmen × alle drei Texte × neutrales Profil (9 Jobs).
+- **Emotionsvergleich:** eine nach Stimmvergleich ausgewählte Stimme × identischer Warntext in vier zusätzlichen Profilen; neutral ist bereits in den neun Basisjobs enthalten (4 Jobs).
+- **Vokal-Tag-Test:** separat und einzeln <haha>, <chuckle>, <wow>, <hmm_neugierig>, <hmph>, <huh>, <ohhh> (7 Jobs). Keine Tags als erfolgreich werten, bevor ein echter Clip hörbar geprüft wurde.
 
 **Wichtige Trennung:** exaggeration und cfg_weight sind Intensitäts-/Sampling-Regler, keine garantierten Emotion-Klassen. Die Tags aus Kartoffelbox v0.2 sind laut Model Card Preview-Funktionen; sie werden separat bewertet und nicht als allgemeine Emotionssteuerung verkauft. Turbo unterstützt die Kartoffelbox-v0.2-Tags laut Modellkarte wahrscheinlich nicht.
 
@@ -90,4 +90,4 @@ python audio/voice_samples/tts_action_runner.py --manifest audio/voice_samples/t
 - Dry-run schreibt jetzt ebenfalls einen vollständigen `run_manifest.json`; damit sind Plan- und echte Runs gleichartig auswertbar.
 - Die Action bleibt ausschließlich manuell startbar. Zusätzlich prüft sie vor Installation/Modellzugriff, ob `HF_TOKEN` gesetzt ist und alle Referenzdateien vorhanden sind.
 - Die Referenzpfade in `tts_benchmark_jobs.json` sind Platzhalter. Die drei WAV-Dateien müssen vor einem autorisierten Run unter `audio/voice_samples/references/` liegen und rechtmäßig nutzbar sein.
-- Der Runner und der Adapter wurden im Repository ergänzt; eine lokale Ausführung der Python-Tests war in dieser Arbeitsumgebung nicht möglich (kein GitHub-Netzwerkzugriff/kein Repository-Checkout). Es wird daher kein grüner Teststatus behauptet.
+- Acht isolierte Unit-Tests sind vorbereitet (Dry-run, Manifest, Cache, Referenz-Audio-Hash, Fehlerisolation im Einmal- und Persistent-Modus, doppelte IDs). Die Tests sind noch nicht ausgeführt: Der GitHub-Contents-Commit hat keinen gestarteten Test-Run zurückgegeben und ein lokaler Checkout scheiterte am nicht verfügbaren Netzwerk. Kein grüner Teststatus wird behauptet.
