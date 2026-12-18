@@ -32,8 +32,6 @@ final class CityMapScreen extends StatelessWidget {
     body: SafeArea(
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final width = constraints.maxWidth;
-          final height = constraints.maxHeight;
           return Stack(
             fit: StackFit.expand,
             children: [
