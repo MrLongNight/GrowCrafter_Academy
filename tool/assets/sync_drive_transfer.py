@@ -1179,7 +1179,7 @@ def main() -> int:
                 details.append(f"{expected_count} manifest asset entries")
             details.append(f"{mapped_count} mapped image files")
             if unmapped:
-                details.append(f"{len(unmapped)} unmapped Drive image files")
+                details.append(f"{len(unmapped)} unmapped Drive files")
             if out_of_scene:
                 details.append(f"{len(out_of_scene)} files mapped outside the selected scene")
             print(
@@ -1188,7 +1188,7 @@ def main() -> int:
                 + "."
             )
             for source in unmapped:
-                print(f"Unmapped Drive image: {source}")
+                print(f"Unmapped Drive file: {source}")
             for source in out_of_scene:
                 print(f"Out-of-scene Drive image: {source}")
             return 1
