@@ -1,0 +1,65 @@
+name: "ASSETS · Normalize C01 Master Sheets to WebP"
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tool/assets/requests/C01_WEBP_CONVERSION.request"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: c01-master-webp-normalization
+  cancel-in-progress: false
+
+jobs:
+  normalize:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install WebP dependency
+        run: python -m pip install --disable-pip-version-check Pillow
+      - name: Test lossless conversion
+        run: |
+          cd tool/assets
+          python -m unittest -v test_convert_c01_masters_to_webp
+      - name: Convert C01 source masters and verify pixels
+        run: |
+          python tool/assets/convert_c01_masters_to_webp.py
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from PIL import Image
+          root=Path("game_assets/sprites/characters/C01_character-male")
+          manifest=json.loads((root/"C01_character-male_manifest.json").read_text(encoding="utf-8-sig"))
+          if len(manifest.get("assets", [])) != 7:
+              raise SystemExit("Expected exactly seven C01 master sheets.")
+          for asset in manifest["assets"]:
+              path=Path(asset["repo_webp_path"])
+              if not path.is_file() or path.suffix.lower() != ".webp":
+                  raise SystemExit(f"Missing WebP master: {path}")
+              with Image.open(path) as image:
+                  if image.format != "WEBP" or image.size != (2720, 1530):
+                      raise SystemExit(f"Invalid WebP master: {path} ({image.format}, {image.size})")
+          print("PASS: seven 2720x1530 WebP master sheets verified.")
+          PY
+      - name: Commit WebP master copies and metadata
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add game_assets/sprites/characters/C01_character-male/
+          if git diff --cached --quiet; then
+            echo "No C01 master conversion changes."
+            exit 0
+          fi
+          git commit -m "Add lossless WebP copies of C01 master sheets [skip ci]"
+          git push origin main
