@@ -233,6 +233,12 @@ class C01AnimationPlayer {
 
   void setLocomotion(C01Locomotion state) => locomotion = state;
 
+  /// Cancels the active one-shot without changing the persistent locomotion.
+  void cancelAction() {
+    _active = null;
+    _elapsed = Duration.zero;
+  }
+
   /// Advances playback and returns the composed pose for this frame.
   C01Pose advance(Duration delta) {
     if (delta.isNegative) {
