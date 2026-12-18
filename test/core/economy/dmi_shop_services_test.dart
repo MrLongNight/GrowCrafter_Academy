@@ -261,24 +261,38 @@ void main() {
     expect(remainingPack.remainingUnits, 5);
   });
 
-  test('equipment mappings expose product-art slots without inventing assets', () {
-    final lamp = equipMapping.entryFor('led_t1_01')!;
-    expect(lamp.useCase, 'lighting');
-    expect(lamp.visualizationStatus, EquipmentVisualizationStatus.assetPending);
-    expect(lamp.runtimeAssetId, isNull);
-    expect(lamp.hasRuntimeAsset, isFalse);
+  test(
+    'equipment mappings expose product-art slots without inventing assets',
+    () {
+      final lamp = equipMapping.entryFor('led_t1_01')!;
+      expect(lamp.useCase, 'lighting');
+      expect(
+        lamp.visualizationStatus,
+        EquipmentVisualizationStatus.assetPending,
+      );
+      expect(lamp.runtimeAssetId, isNull);
+      expect(lamp.hasRuntimeAsset, isFalse);
 
-    final consumable = equipMapping.entryFor('nut_t1_01')!;
-    expect(consumable.visualizationStatus, EquipmentVisualizationStatus.inventoryOnly);
-    expect(consumable.isEquipable, isFalse);
-  });
+      final consumable = equipMapping.entryFor('nut_t1_01')!;
+      expect(
+        consumable.visualizationStatus,
+        EquipmentVisualizationStatus.inventoryOnly,
+      );
+      expect(consumable.isEquipable, isFalse);
+    },
+  );
 
   test('non-MVP inventory items cannot be equipped from legacy saves', () {
     final now = DateTime.utc(2026, 12, 16, 10);
     final state = GameState.initial(nowUtc: now, rng: SeededRng(7)).copyWith(
-      inventory: [InventoryEntry(itemId: 'sec_t1_out_01', quantity: 1).toJson()],
+      inventory: [
+        InventoryEntry(itemId: 'sec_t1_out_01', quantity: 1).toJson(),
+      ],
     );
-    final result = growshop.equipItem(state: state, productId: 'sec_t1_out_01');
+    final result = growshop.equipItem(
+      state: state,
+      productId: 'sec_t1_out_01',
+    );
     expect(result.succeeded, isFalse);
     expect(result.failure, GrowshopFailure.notActiveInMvp);
     expect(result.state, same(state));

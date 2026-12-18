@@ -70,95 +70,105 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('gameplay interaction metadata is dispatched only after arrival', (tester) async {
-    final events = <String>[];
-    var actionCount = 0;
-    final interaction = GameplayInteraction(
-      actionId: 'world.open_grow_room',
-      targetId: 'bedroom-door',
-      sceneId: 'S03_wohnzimmer',
-      requirementIds: const ['player.at_home'],
-      audioEventId: 'door.open',
-      characterAnimationActionId: 'interact.door.open',
-    );
-    await tester.pumpWidget(
-      MaterialApp(
-        home: Scaffold(
-          body: SizedBox(
-            width: 640,
-            height: 360,
-            child: WalkerCharacter(
-              walkDuration: const Duration(milliseconds: 300),
-              onInteraction: (event) {
-                events.add(event.actionId);
-                return true;
-              },
-              child: const ColoredBox(color: Colors.white),
-              hotspots: [
-                WalkerHotspot(
-                  id: 'bedroom-door',
-                  bounds: const Rect.fromLTWH(0.75, 0.65, 0.15, 0.25),
-                  destination: const Offset(0.80, 0.88),
-                  label: 'Bedroom',
-                  interaction: interaction,
-                  onArrive: () => actionCount++,
-                ),
-              ],
+  testWidgets(
+    'gameplay interaction metadata is dispatched only after arrival',
+    (tester) async {
+      final events = <String>[];
+      var actionCount = 0;
+      final interaction = GameplayInteraction(
+        actionId: 'world.open_grow_room',
+        targetId: 'bedroom-door',
+        sceneId: 'S03_wohnzimmer',
+        requirementIds: ['player.at_home'],
+        audioEventId: 'door.open',
+        characterAnimationActionId: 'interact.door.open',
+      );
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SizedBox(
+              width: 640,
+              height: 360,
+              child: WalkerCharacter(
+                walkDuration: const Duration(milliseconds: 300),
+                onInteraction: (event) {
+                  events.add(event.actionId);
+                  return true;
+                },
+                child: const ColoredBox(color: Colors.white),
+                hotspots: [
+                  WalkerHotspot(
+                    id: 'bedroom-door',
+                    bounds: const Rect.fromLTWH(0.75, 0.65, 0.15, 0.25),
+                    destination: const Offset(0.80, 0.88),
+                    label: 'Bedroom',
+                    interaction: interaction,
+                    onArrive: () => actionCount++,
+                  ),
+                ],
+              ),
             ),
           ),
         ),
-      ),
-    );
-    await tester.tap(find.byKey(const ValueKey<String>('walker-hotspot-bedroom-door')));
-    expect(events, isEmpty);
-    expect(actionCount, 0);
-    await tester.pump(const Duration(milliseconds: 400));
-    expect(events, ['world.open_grow_room']);
-    expect(actionCount, 1);
-    expect(tester.takeException(), isNull);
-  });
+      );
+      await tester.tap(
+        find.byKey(const ValueKey<String>('walker-hotspot-bedroom-door')),
+      );
+      expect(events, isEmpty);
+      expect(actionCount, 0);
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(events, ['world.open_grow_room']);
+      expect(actionCount, 1);
+      expect(tester.takeException(), isNull);
+    },
+  );
 
-  testWidgets('blocked gameplay interaction never runs its action callback', (tester) async {
-    var blocked = false;
-    var actionCount = 0;
-    final interaction = GameplayInteraction(
-      actionId: 'job.start_shift',
-      targetId: 'start-shift',
-      sceneId: 'S09_job_lager',
-      requirementIds: const ['job.unlocked'],
-    );
-    await tester.pumpWidget(
-      MaterialApp(
-        home: Scaffold(
-          body: SizedBox(
-            width: 640,
-            height: 360,
-            child: WalkerCharacter(
-              walkDuration: const Duration(milliseconds: 300),
-              onInteraction: (_) => false,
-              onInteractionBlocked: (_) => blocked = true,
-              child: const ColoredBox(color: Colors.white),
-              hotspots: [
-                WalkerHotspot(
-                  id: 'start-shift',
-                  bounds: const Rect.fromLTWH(0.75, 0.65, 0.15, 0.25),
-                  destination: const Offset(0.80, 0.88),
-                  label: 'Start shift',
-                  interaction: interaction,
-                  onArrive: () => actionCount++,
-                ),
-              ],
+  testWidgets(
+    'blocked gameplay interaction never runs its action callback',
+    (tester) async {
+      var blocked = false;
+      var actionCount = 0;
+      final interaction = GameplayInteraction(
+        actionId: 'job.start_shift',
+        targetId: 'start-shift',
+        sceneId: 'S09_job_lager',
+        requirementIds: ['job.unlocked'],
+      );
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SizedBox(
+              width: 640,
+              height: 360,
+              child: WalkerCharacter(
+                walkDuration: const Duration(milliseconds: 300),
+                onInteraction: (_) => false,
+                onInteractionBlocked: (_) => blocked = true,
+                child: const ColoredBox(color: Colors.white),
+                hotspots: [
+                  WalkerHotspot(
+                    id: 'start-shift',
+                    bounds: const Rect.fromLTWH(0.75, 0.65, 0.15, 0.25),
+                    destination: const Offset(0.80, 0.88),
+                    label: 'Start shift',
+                    interaction: interaction,
+                    onArrive: () => actionCount++,
+                  ),
+                ],
+              ),
             ),
           ),
         ),
-      ),
-    );
-    await tester.tap(find.byKey(const ValueKey<String>('walker-hotspot-start-shift')));
-    await tester.pump(const Duration(milliseconds: 400));
-    expect(blocked, isTrue);
-    expect(actionCount, 0);
-    expect(tester.takeException(), isNull);
-  });
+      );
+      await tester.tap(
+        find.byKey(const ValueKey<String>('walker-hotspot-start-shift')),
+      );
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(blocked, isTrue);
+      expect(actionCount, 0);
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   testWidgets('floor taps move the comic placeholder without an action', (
     tester,
