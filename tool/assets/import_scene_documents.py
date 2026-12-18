@@ -25,9 +25,56 @@ def _safe_batch(value: Any, fallback: str) -> str:
     return candidate
 
 
-def _infer_explicit_sequence_layouts(data: dict[str, Any]) -> list[tuple[str, str]]:
-    """Fill missing loop layouts only when the manifest's structured rows or grid_or_frames make them explicit."""
+def _markdown_sequence_layouts(data: dict[str, Any], guide: str) -> dict[str, str]:
+    """Read explicit frame-count notation from the paired asset table, keyed by target filename."""
+    layouts: dict[str, set[str]] = {}
+    for line in guide.splitlines():
+        if not line.lstrip().startswith("|"):
+            continue
+        cells = [cell.strip().strip("`") for cell in line.strip().strip("|").split("|")]
+        if len(cells) < 4:
+            continue
+        target_cell, frame_cell = cells[2], cells[3]
+        if not re.search(r"__loop\\d+x\\d+__", target_cell, re.IGNORECASE):
+            continue
+        filename = PurePosixPath(target_cell.replace("\\", "/")).name.casefold()
+        grid_match = re.search(
+            r"\\(\\s*(\\d+)\\s*[x×]\\s*(\\d+)\\s*f\\s*\\)",
+            frame_cell,
+            re.IGNORECASE,
+        )
+        layout = None
+        if grid_match:
+            sequence_count, frames_per_sequence = map(int, grid_match.groups())
+            mode_match = re.search(r"__loop(\\d+)x(\\d+)__", filename, re.IGNORECASE)
+            if mode_match:
+                columns, rows = map(int, mode_match.groups())
+                if sequence_count == 1 and frames_per_sequence == columns * rows:
+                    layout = "single_sequence"
+                elif sequence_count == rows and frames_per_sequence == columns:
+                    layout = "row_groups"
+        if layout is None:
+            total_match = re.search(r"\\(\\s*(\\d+)\\s*f\\s*\\)", frame_cell, re.IGNORECASE)
+            mode_match = re.search(r"__loop(\\d+)x(\\d+)__", filename, re.IGNORECASE)
+            if total_match and mode_match:
+                columns, rows = map(int, mode_match.groups())
+                if int(total_match.group(1)) == columns * rows:
+                    layout = "single_sequence"
+        if layout:
+            layouts.setdefault(filename, set()).add(layout)
+    return {
+        filename: next(iter(candidates))
+        for filename, candidates in layouts.items()
+        if len(candidates) == 1
+    }
+
+
+def _infer_explicit_sequence_layouts(
+    data: dict[str, Any], guide: str = ""
+) -> list[tuple[str, str]]:
+    """Infer missing loop layouts from explicit manifest structure or its paired Markdown frame table."""
     inferred: list[tuple[str, str]] = []
+    markdown_layouts = _markdown_sequence_layouts(data, guide) if guide else {}
     entries = data.get("assets")
     if not isinstance(entries, list):
         return inferred
@@ -37,7 +84,7 @@ def _infer_explicit_sequence_layouts(data: dict[str, Any]) -> list[tuple[str, st
         mode = str(asset.get("mode") or "").casefold()
         if not mode.startswith("loop"):
             continue
-        mode_match = re.fullmatch(r"loop(\d+)x(\d+)", mode)
+        mode_match = re.fullmatch(r"loop(\\d+)x(\\d+)", mode)
         cols = asset.get("columns")
         if not isinstance(cols, int) or isinstance(cols, bool):
             cols = int(mode_match.group(1)) if mode_match else None
@@ -61,13 +108,11 @@ def _infer_explicit_sequence_layouts(data: dict[str, Any]) -> list[tuple[str, st
             elif isinstance(frame_descriptions, list) and (
                 len(frame_descriptions) == rows or len(frame_descriptions) == 1
             ):
-                # A frames list describes one ordered animation sequence, including
-                # compact single-entry descriptions spanning multiple sheet rows.
                 layout = "single_sequence"
         if layout is None and isinstance(asset.get("grid_or_frames"), str):
             grid_text = asset["grid_or_frames"]
             grid_match = re.search(
-                r"\(\s*(\d+)\s+(?:loops?|sequences?)\b",
+                r"\\(\\s*(\\d+)\\s+(?:loops?|sequences?)\\b",
                 grid_text,
                 re.IGNORECASE,
             )
@@ -79,7 +124,7 @@ def _infer_explicit_sequence_layouts(data: dict[str, Any]) -> list[tuple[str, st
                     layout = "row_groups"
             if layout is None:
                 mult_match = re.search(
-                    r"\(\s*(\d+)\s*[x×]\s*(\d+)\s*-?\s*frames?\s+(?:loops?|sequences?)\b",
+                    r"\\(\\s*(\\d+)\\s*[x×]\\s*(\\d+)\\s*-?\\s*frames?\\s+(?:loops?|sequences?)\\b",
                     grid_text,
                     re.IGNORECASE,
                 )
@@ -92,18 +137,21 @@ def _infer_explicit_sequence_layouts(data: dict[str, Any]) -> list[tuple[str, st
                         layout = "row_groups"
             if layout is None and isinstance(cols, int) and cols > 0:
                 total_match = re.search(
-                    r"\(\s*(\d+)\s+frames?\b",
+                    r"\\(\\s*(\\d+)\\s+frames?\\b",
                     grid_text,
                     re.IGNORECASE,
                 )
                 if total_match and int(total_match.group(1)) == cols * rows:
                     layout = "single_sequence"
         if layout is None:
+            target = asset.get("repo_target_path") or asset.get("repo_path") or asset.get("target_path")
+            if isinstance(target, str):
+                layout = markdown_layouts.get(PurePosixPath(target.replace("\\", "/")).name.casefold())
+        if layout is None:
             continue
         asset["layout"] = layout
         inferred.append((str(asset.get("id") or index), layout))
     return inferred
-
 
 def _target(item: dict[str, Any], scene: str) -> str:
     value = item.get("repo_target_path") or item.get("repo_path") or item.get("target_path")
@@ -300,12 +348,6 @@ def import_scene_documents(
             scene = _safe_scene(data.get("scene_id"))
             if requested_scene and scene != requested_scene:
                 raise ValueError(f"Requested scene {requested_scene}, but manifest declares {scene}")
-            inferred_layouts = _infer_explicit_sequence_layouts(data)
-            for asset_id, layout in inferred_layouts:
-                warnings.append(
-                    f"{scene}: inferred layout={layout!r} for {asset_id} "
-                    "from the manifest's explicit cells_or_frames/grid_or_frames structure."
-                )
             data["scene_id"] = scene
             data.pop("scene", None)
             if scene in seen_scenes:
@@ -339,6 +381,13 @@ def import_scene_documents(
             guide = guide_bytes.decode("utf-8-sig")
             if not guide.strip():
                 raise ValueError(f"Scene {scene}: Markdown guide is empty")
+
+            inferred_layouts = _infer_explicit_sequence_layouts(data, guide)
+            for asset_id, layout in inferred_layouts:
+                warnings.append(
+                    f"{scene}: inferred layout={layout!r} for {asset_id} "
+                    "from explicit manifest or paired Markdown frame-table structure."
+                )
 
             if inferred_layouts:
                 raw_bytes = (json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
