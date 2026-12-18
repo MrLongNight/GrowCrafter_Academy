@@ -1,6 +1,6 @@
 # GrowCrafter City Map – Import Summary
 
-**Status:** `pending_source_import`  
+**Status:** `importer_implemented_pending_drive_run`  
 **Drive-Ordner:** `1I9XhoTxVGTqNCPG_-XgGsBpBolG0VXOH`  
 **Manifest:** `game_assets/world/city_map/city_map_manifest.json`  
 **Stand:** 2026-12-18
