@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
     paths:
-      - .github/workflows/audio-index-sonniss-multi-year-v2-v2.yml
+      - .github/workflows/audio-index-sonniss-multi-year-v2.yml
       - tool/assets/sonniss_audio_catalog.py
       - tool/assets/test_sonniss_audio_catalog.py
   workflow_dispatch:
