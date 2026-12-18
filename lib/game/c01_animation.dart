@@ -226,6 +226,10 @@ class C01AnimationLibrary {
 }
 
 /// Optional scene/gameplay context carried with an animation request.
+///
+/// [sceneId] and [targetId] mirror the stable identifiers in
+/// GameplayInteraction; [targetX] and [targetY] remain normalized scene space.
+/// The animation layer deliberately does not import or depend on GAME-04.
 class C01ActionContext {
   const C01ActionContext({
     this.targetX,
