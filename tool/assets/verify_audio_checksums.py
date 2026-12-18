@@ -10,9 +10,9 @@ def verify_audio_tree(root: Path = Path("game_assets/audio"), license_file: Path
     errors: list[str] = []
     if not root.is_dir():
         return [f"Missing audio root directory: {root}"]
-    resolved_license = license_file or root / "sfx" / "PIXELARTVFX-CC0-LICENSE.txt"
+    resolved_license = license_file or root / "sfx" / "ORIGINAL-MVP-SFX-LICENSE.txt"
     if not resolved_license.is_file() or resolved_license.stat().st_size == 0:
-        errors.append(f"Missing or empty CC0 license file: {resolved_license}")
+        errors.append(f"Missing or empty audio license file: {resolved_license}")
     found_records = 0
     for sub in AUDIO_SUBDIRS:
         sub_dir = root / sub
