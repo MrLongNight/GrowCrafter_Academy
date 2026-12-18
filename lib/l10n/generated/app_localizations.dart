@@ -3174,4 +3174,10 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
     'on GitHub with a reproducible sample app and the gen-l10n configuration '
     'that was used.',
   );
+
+  /// Removes installed equipment from the grow room.
+  String get dmi_growshop_remove_equipment;
+
+  /// Confirmation shown after installed equipment was removed.
+  String get dmi_growshop_equipment_removed;
 }
