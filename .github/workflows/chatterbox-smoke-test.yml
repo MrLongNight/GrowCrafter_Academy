@@ -1,0 +1,16 @@
+name: Chatterbox workflow smoke test
+
+on:
+  push:
+    paths:
+      - "audio/voice_samples/chatterbox-smoke-trigger.txt"
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confirm workflow scheduling
+        run: echo "GitHub Actions scheduled this job successfully."
