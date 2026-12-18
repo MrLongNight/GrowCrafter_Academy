@@ -244,6 +244,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                 child: TentInteriorStage(
                   plantCount: plants.length,
                   onOpenTent: () => widget.onPlayAudio?.call(AudioCue.tentZip),
+                  onCloseTent: () => widget.onPlayAudio?.call(AudioCue.tentZip),
                   onZoneSelected: (zone) =>
                       _onTentZoneSelected(zone, game, climate),
                 ),
