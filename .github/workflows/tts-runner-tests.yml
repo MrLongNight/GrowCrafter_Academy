@@ -34,5 +34,18 @@ jobs:
             --manifest audio/voice_samples/tts_benchmark_jobs.json \
             --backend python audio/voice_samples/kartoffelbox_backend.py \
             --backend-persistent --dry-run --output-dir tts-plan
+      - name: Assert all benchmark jobs were planned without audio
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          manifest = json.loads(Path("tts-plan/run_manifest.json").read_text(encoding="utf-8"))
+          assert manifest["total_jobs"] == 20, manifest
+          assert manifest["completed_jobs"] == 20, manifest
+          assert manifest["failed_jobs"] == 0, manifest
+          assert all(job["status"] == "planned" for job in manifest["jobs"]), manifest
+          assert not list(Path("tts-plan").glob("*.wav")), "dry-run unexpectedly produced audio"
+          print("Validated 20 planned jobs; no audio generated.")
+          PY
       - name: Run isolated runner tests
         run: python -m unittest audio/voice_samples/test_tts_action_runner.py -v
