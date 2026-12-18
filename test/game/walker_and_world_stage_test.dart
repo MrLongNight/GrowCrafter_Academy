@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/game/c01_character_sprite.dart';
 import 'package:growcrafter_academy/game/walker_character.dart';
@@ -105,148 +103,95 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('C01 selects the six walk frames in specification order', (
+  testWidgets('C01 assembles the approved body parts into one modular rig', (
     tester,
   ) async {
-    const frames = [
-      'assets/test/c01_f01.webp',
-      'assets/test/c01_f02.webp',
-      'assets/test/c01_f03.webp',
-      'assets/test/c01_f04.webp',
-      'assets/test/c01_f05.webp',
-      'assets/test/c01_f06.webp',
-    ];
-
     await tester.pumpWidget(
       const MaterialApp(
         home: Scaffold(
-          body: C01CharacterSprite(
-            walking: true,
-            walkPhase: 0,
-            walkFrameAssetPaths: frames,
+          body: SizedBox(
+            width: 300,
+            height: 600,
+            child: C01CharacterSprite(),
           ),
         ),
       ),
     );
-    expect(
-      find.byKey(const Key('c01-character-walk-frame-F01')),
-      findsOneWidget,
-    );
 
-    for (
-      var index = 1;
-      index < C01CharacterSprite.walkFrameIds.length;
-      index++
-    ) {
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: C01CharacterSprite(
-              walking: true,
-              walkPhase: index * math.pi / 3,
-              walkFrameAssetPaths: frames,
-            ),
-          ),
-        ),
-      );
-      expect(
-        find.byKey(
-          Key(
-            'c01-character-walk-frame-'
-            '${C01CharacterSprite.walkFrameIds[index]}',
-          ),
-        ),
-        findsOneWidget,
-      );
+    expect(find.byKey(const Key('c01-character-modular-rig')), findsOneWidget);
+    for (final part in [
+      'c01-head',
+      'c01-eyes-neutral',
+      'c01-mouth-smile',
+      'c01-torso',
+      'c01-trousers',
+      'c01-left-upper-arm',
+      'c01-right-upper-arm',
+      'c01-left-forearm',
+      'c01-right-forearm',
+      'c01-left-lower-leg',
+      'c01-right-lower-leg',
+      'c01-left-shoe',
+      'c01-right-shoe',
+      'c01-left-hand',
+      'c01-right-hand',
+    ]) {
+      expect(find.byKey(ValueKey<String>(part)), findsOneWidget, reason: part);
     }
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('C01 uses the same modular rig for idle and walking', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: C01CharacterSprite(idleAnimation: true),
+        ),
+      ),
+    );
+    expect(find.byKey(const Key('c01-character-idle-animation')), findsOneWidget);
+    expect(find.byKey(const Key('c01-character-modular-rig')), findsOneWidget);
+
+    await tester.pump(const Duration(milliseconds: 350));
+    expect(find.byKey(const Key('c01-character-idle-animation')), findsOneWidget);
+    expect(find.byKey(const Key('c01-left-upper-arm')), findsOneWidget);
+
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: C01CharacterSprite(walking: true, walkPhase: 1.2),
+        ),
+      ),
+    );
+    expect(find.byKey(const Key('c01-character-idle-animation')), findsNothing);
+    expect(find.byKey(const Key('c01-character-modular-rig')), findsOneWidget);
+    expect(find.byKey(const Key('c01-left-upper-arm')), findsOneWidget);
+    expect(find.byKey(const Key('c01-right-lower-leg')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
   testWidgets('C01 respects the system reduced-motion setting', (tester) async {
     await tester.pumpWidget(
-      MaterialApp(
+      const MaterialApp(
         home: MediaQuery(
-          data: const MediaQueryData(disableAnimations: true),
-          child: const Scaffold(
+          data: MediaQueryData(disableAnimations: true),
+          child: Scaffold(
             body: C01CharacterSprite(
               idleAnimation: true,
               walking: true,
-              walkFrameAssetPaths: [
-                'assets/test/c01_f01.webp',
-                'assets/test/c01_f02.webp',
-                'assets/test/c01_f03.webp',
-                'assets/test/c01_f04.webp',
-                'assets/test/c01_f05.webp',
-                'assets/test/c01_f06.webp',
-              ],
+              walkPhase: 1.0,
             ),
           ),
         ),
       ),
     );
 
-    expect(find.byKey(const Key('c01-character-full-body')), findsOneWidget);
-    expect(find.byKey(const Key('c01-character-walk-frame-F01')), findsNothing);
+    expect(find.byKey(const Key('c01-character-modular-rig')), findsOneWidget);
     expect(find.byKey(const Key('c01-character-idle-animation')), findsNothing);
-    expect(find.byKey(const Key('c01-character-walk-animation')), findsNothing);
     await tester.pump(const Duration(seconds: 3));
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('C01 plays the six walk frames at 8 FPS and returns to idle', (
-    tester,
-  ) async {
-    const frames = [
-      'assets/test/c01_f01.webp',
-      'assets/test/c01_f02.webp',
-      'assets/test/c01_f03.webp',
-      'assets/test/c01_f04.webp',
-      'assets/test/c01_f05.webp',
-      'assets/test/c01_f06.webp',
-    ];
-
-    await tester.pumpWidget(
-      MaterialApp(
-        home: Scaffold(
-          body: SizedBox(
-            width: 640,
-            height: 360,
-            child: WalkerCharacter(
-              initialPosition: const Offset(0.03, 0.66),
-              walkDuration: const Duration(milliseconds: 1024),
-              walkFrameAssetPaths: frames,
-              child: const ColoredBox(color: Colors.white),
-            ),
-          ),
-        ),
-      ),
-    );
-
-    await tester.tapAt(const Offset(621, 353));
-    await tester.pump();
-    expect(
-      find.byKey(const Key('c01-character-walk-frame-F01')),
-      findsOneWidget,
-    );
-
-    await tester.pump(const Duration(milliseconds: 130));
-    expect(
-      find.byKey(const Key('c01-character-walk-frame-F02')),
-      findsOneWidget,
-    );
-
-    await tester.pump(const Duration(milliseconds: 520));
-    expect(
-      find.byKey(const Key('c01-character-walk-frame-F06')),
-      findsOneWidget,
-    );
-
-    await tester.pump(const Duration(milliseconds: 100));
-    expect(find.byKey(const Key('c01-character-full-body')), findsOneWidget);
-    expect(
-      find.byKey(const Key('c01-character-walk-frame-F06')),
-      findsNothing,
-    );
-    expect(tester.takeException(), isNull);
-  });
 }
