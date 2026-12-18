@@ -3,7 +3,7 @@
 # Die Ausdruckstags sind Modell-Tokens aus Kartoffelbox v0.2; sie stehen direkt im gesprochenen Text.
 # Die Unterstützung ist laut Modellautor Preview/experimentell und kann je nach Tag schwanken.
 # Für alle folgenden Profile "standard" verwenden; Turbo unterstützt diese Kartoffelbox-Tags nicht nachweislich.
-# Push in main startet die Hörproben-Action automatisch; workflow_dispatch bleibt zusätzlich verfügbar.
+# Die Hörproben-Action ist ausschließlich manuell startbar und verlangt confirm_generation=true.
 # Pipeline refactor trigger: 2026-12-18
 # Run repaired minimal Chatterbox workflow.
 
