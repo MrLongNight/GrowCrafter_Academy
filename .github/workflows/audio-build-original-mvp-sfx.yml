@@ -32,32 +32,63 @@ jobs:
           python -m pip install --disable-pip-version-check -r tool/assets/requirements.txt
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg
-      - name: Generate original P0 candidate sources
+      - name: Generate only MVP-triggered original SFX
         run: python tool/assets/generate_original_mvp_sfx.py --output-dir game_assets/audio/sfx
-      - name: Process all generated sources into technical QA
+      - name: Process generated sources into technical QA
+        run: |
+          python tool/assets/process_audio.py --root game_assets \
+            --only tent_zipper_open_short --only tent_zipper_open_long \
+            --only tent_zipper_close_short --only tent_zipper_close_long \
+            --only ui_confirm --only ui_error
+      - name: Attach source and output hashes to QA metadata
+        run: python tool/assets/generate_original_mvp_sfx.py --output-dir game_assets/audio/sfx --attach-provenance
+      - name: Build one compact listening probe
         shell: bash
         run: |
           set -euo pipefail
-          mapfile -t names < <(python -c 'import json; d=json.load(open("game_assets/audio/sfx/original_mvp_sfx_sources.json")); print("\n".join(x["name"] for x in d["assets"]))')
-          selectors=()
-          for name in "${names[@]}"; do selectors+=(--only "$name"); done
-          python tool/assets/process_audio.py --root game_assets "${selectors[@]}"
-      - name: Attach source and output hashes to QA metadata
-        run: python tool/assets/generate_original_mvp_sfx.py --output-dir game_assets/audio/sfx --attach-provenance
+          probe="$RUNNER_TEMP/audio-probe"
+          mkdir -p "$probe"
+          files=(
+            game_assets/audio/sfx/footstep_wood_006_oneshot_QA.ogg
+            game_assets/audio/sfx/footstep_concrete_006_oneshot_QA.ogg
+            game_assets/audio/sfx/tent_zipper_open_short_oneshot_QA.ogg
+            game_assets/audio/sfx/tent_zipper_open_long_oneshot_QA.ogg
+            game_assets/audio/sfx/tent_zipper_close_short_oneshot_QA.ogg
+            game_assets/audio/sfx/tent_zipper_close_long_oneshot_QA.ogg
+            game_assets/audio/sfx/ui_confirm_oneshot_QA.ogg
+            game_assets/audio/sfx/ui_error_oneshot_QA.ogg
+          )
+          : > "$probe/list.txt"
+          for i in "${!files[@]}"; do
+            ffmpeg -hide_banner -loglevel error -y -i "${files[$i]}" -ar 44100 -ac 1 -c:a pcm_s16le "$probe/segment_$i.wav"
+            printf "file '%s'\n" "$probe/segment_$i.wav" >> "$probe/list.txt"
+            ffmpeg -hide_banner -loglevel error -y -f lavfi -i anullsrc=r=44100:cl=mono -t 0.45 -c:a pcm_s16le "$probe/silence_$i.wav"
+            printf "file '%s'\n" "$probe/silence_$i.wav" >> "$probe/list.txt"
+          done
+          ffmpeg -hide_banner -loglevel error -y -f concat -safe 0 -i "$probe/list.txt" -c:a libvorbis -q:a 5 game_assets/audio/sfx/MVP-SFX-REVIEW-PROBE.ogg
+          cat > game_assets/audio/sfx/MVP-SFX-REVIEW-PROBE.txt <<'EOF'
+          MVP SFX listening probe – QA only, not runtime-approved.
+          Order: wood footstep (Kenney CC0), concrete footstep (Kenney CC0),
+          zipper open short, zipper open long, zipper close short, zipper close long,
+          UI confirmation, UI error. Short silence separates samples.
+          EOF
       - name: Run generator regression tests
         working-directory: tool/assets
         run: python -m unittest test_generate_original_mvp_sfx.py
-      - name: Publish candidate sources and manifest
+      - name: Publish compact QA review artifact
         uses: actions/upload-artifact@v4
         with:
-          name: original-mvp-sfx-sources
+          name: original-mvp-sfx-review-probe
           path: |
+            game_assets/audio/sfx/MVP-SFX-REVIEW-PROBE.ogg
+            game_assets/audio/sfx/MVP-SFX-REVIEW-PROBE.txt
             game_assets/audio/sfx/*__NEW.wav
-            game_assets/audio/equipment/*__NEW.wav
             game_assets/audio/sfx/*_QA.ogg
-            game_assets/audio/equipment/*_QA.ogg
+            game_assets/audio/sfx/assets_meta.json
             game_assets/audio/sfx/original_mvp_sfx_sources.json
+            game_assets/audio/sfx/kenney_impact_footsteps_sources.json
             game_assets/audio/sfx/ORIGINAL-MVP-SFX-LICENSE.txt
+            game_assets/audio/sfx/KENNEY-IMPACT-SOUNDS-LICENSE.txt
           if-no-files-found: error
           retention-days: 30
       - name: Commit QA candidates and provenance
@@ -67,14 +98,13 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch origin main
-          git restore --source=origin/main -- game_assets/audio/sfx/QA_REPORT.md
           git add game_assets/audio/sfx game_assets/audio/equipment game_assets/_state/processed_sources.json
           git diff --cached --check
           if git diff --cached --quiet; then
             echo "No generated SFX changes to commit."
             exit 0
           fi
-          git commit -m "Add original MVP P0 SFX as QA candidates"
+          git commit -m "Add compact original MVP SFX review probe"
           for attempt in 1 2 3 4 5; do
             git fetch origin main
             git rebase origin/main
