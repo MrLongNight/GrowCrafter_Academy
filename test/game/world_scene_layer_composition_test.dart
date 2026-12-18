@@ -48,6 +48,22 @@ void main() {
     final registry = _registry([
       _entry('S05_stadtstrasse_01', 'l1_base', 'cleanplate_full.webp'),
       _entry('S05_stadtstrasse_01', 'l2_dynamic', 'parked_cars_01_trans.webp'),
+      for (var frame = 1; frame <= 4; frame++) ...[
+        _entry(
+          'S05_stadtstrasse_01',
+          'l2_dynamic',
+          'vehicle_kombi_blue_trans_f${frame.toString().padLeft(2, '0')}.webp',
+          fps: 8,
+          frames: 4,
+        ),
+        _entry(
+          'S05_stadtstrasse_01',
+          'l2_dynamic',
+          'vehicle_bike_commuter_trans_f${frame.toString().padLeft(2, '0')}.webp',
+          fps: 7,
+          frames: 4,
+        ),
+      ],
       for (var frame = 1; frame <= 6; frame++)
         _entry(
           'S05_stadtstrasse_01',
@@ -74,6 +90,8 @@ void main() {
     );
 
     expect(find.byKey(const Key('world-stage-l2-parked-car')), findsOneWidget);
+    expect(find.byKey(const Key('world-stage-l2-vehicle-kombi')), findsOneWidget);
+    expect(find.byKey(const Key('world-stage-l2-vehicle-bike')), findsOneWidget);
     expect(find.byKey(const Key('world-stage-l2-pedestrian')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
@@ -122,6 +140,22 @@ void main() {
         'l2_dynamic',
         'cafe_street_furniture_01_trans.webp',
       ),
+      for (var frame = 1; frame <= 4; frame++) ...[
+        _entry(
+          'S06_stadtstrasse_02',
+          'l2_dynamic',
+          'vehicle_citybus_trans_f${frame.toString().padLeft(2, '0')}.webp',
+          fps: 8,
+          frames: 4,
+        ),
+        _entry(
+          'S06_stadtstrasse_02',
+          'l2_dynamic',
+          'vehicle_bikecourier_trans_f${frame.toString().padLeft(2, '0')}.webp',
+          fps: 8,
+          frames: 4,
+        ),
+      ],
       for (var frame = 1; frame <= 6; frame++)
         _entry(
           'S06_stadtstrasse_02',
@@ -167,6 +201,11 @@ void main() {
 
     expect(
       find.byKey(const Key('world-stage-l2-cafe-furniture')),
+      findsOneWidget,
+    );
+    expect(find.byKey(const Key('world-stage-l2-vehicle-bus')), findsOneWidget);
+    expect(
+      find.byKey(const Key('world-stage-l2-vehicle-courier')),
       findsOneWidget,
     );
     expect(find.byKey(const Key('world-stage-l2-pedestrian')), findsOneWidget);
@@ -258,6 +297,49 @@ void main() {
       find.byKey(const Key('world-stage-l3-park-cover-foreground-2')),
       findsOneWidget,
     );
+    expect(tester.takeException(), isNull);
+  });
+
+
+  testWidgets('S05 vehicle travels across the street while its frames loop', (
+    tester,
+  ) async {
+    final registry = _registry([
+      _entry('S05_stadtstrasse_01', 'l1_base', 'cleanplate_full.webp'),
+      for (var frame = 1; frame <= 4; frame++)
+        _entry(
+          'S05_stadtstrasse_01',
+          'l2_dynamic',
+          'vehicle_kombi_blue_trans_f${frame.toString().padLeft(2, '0')}.webp',
+          fps: 8,
+          frames: 4,
+        ),
+    ]);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: SizedBox(
+          width: 960,
+          height: 540,
+          child: WorldSceneStages(
+            registry: registry,
+            scene: SceneId.s05Stadtstrasse01,
+            hourOfDay: 12,
+            labels: _labels,
+          ),
+        ),
+      ),
+    );
+
+    final travelFinder = find.byKey(
+      const Key('world-stage-l2-vehicle-travel'),
+    );
+    expect(travelFinder, findsOneWidget);
+    final startX = tester.widget<Transform>(travelFinder).transform.getTranslation().x;
+    await tester.pump(const Duration(seconds: 2));
+    final movedX = tester.widget<Transform>(travelFinder).transform.getTranslation().x;
+
+    expect(movedX, greaterThan(startX));
     expect(tester.takeException(), isNull);
   });
 
