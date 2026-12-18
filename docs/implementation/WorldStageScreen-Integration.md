@@ -14,6 +14,8 @@ Die `WorldStageScreen` ist die Dashboard-Hauptansicht nach Menü/Onboarding. Die
 - `AssetRegistry.loadFromBundle()` lädt das freigegebene Runtime-Manifest; der vorhandene leere Registry-Fallback verhindert einen Absturz bei fehlenden Runtime-Artworks.
 - Der Startzustand ist `S03_wohnzimmer`; die Bedroom-/Grow-Zelt-Tür führt in den vorhandenen interaktiven Grow-Room für S04.
 - S01 und S02 verwenden die bestehenden Shop-Routen. S09 und S10 werden als WorldStage-Szenen geführt.
+- S05 (Wohnstraße), S06 (Einkaufsstraße) und S08 (Stadtpark) sind mit 311 freigegebenen Runtime-WebPs synchronisiert: 76 / 72 / 163. `WorldSceneStages` setzt für diese Szenen Sky-Layer hinter die Cleanplates und wählt zeitabhängige Licht-FX mit Screen-Blend. S08 verwendet die kanonischen Sky-Assets aus `S06_stadtstrasse_02`.
+- **Noch offen:** L2-Dynamik (NPCs/Fahrzeuge/Props), L3-Occlusion und szenenspezifische Hotspots sind noch nicht in die Laufzeitkomposition eingebunden. Die statischen Hintergründe sind damit nicht mit einer vollständigen Szenenintegration gleichzusetzen. Lizenzprüfung der importierten Szenenassets bleibt separat offen.
 - S03/S04 sind im Runtime-Manifest mit 294 bzw. 89 freigegebenen Einträgen enthalten. Die 383 Manifest-Pfade wurden zuvor gegen den Git-Tree geprüft; `pubspec.yaml` bindet `game_assets/runtime/scenes/` rekursiv ein. Das ist ein Runtime-Pfadnachweis, keine Geräte-Sichtprüfung.
 - Der HUD zeigt Ort, Coins, Simulationszeit/Speed sowie Karten-, Backpack-, GrowLink- und Settings-Shortcuts; Live-Pflanzenwerte werden nicht ohne unterstützte Hardware angezeigt.
 - Tap-to-Walk-Hotspots rufen ihre Aktion nach Ankunft auf. Die Walker-Engine begrenzt Laufziele auf die begehbare Bodenfläche.
@@ -58,6 +60,13 @@ Die `WorldStageScreen` ist die Dashboard-Hauptansicht nach Menü/Onboarding. Die
 - **Accessibility-Lücke bleibt offen:** `test/ui/a11y_audit_test.dart` prüft kompakte Ansichten und 1,3× Textskalierung, enthält aber `WorldStageScreen` nicht. Die 52×52-dp-HUD-Buttons sind im Code definiert; explizite Größen- und Semantics-Assertions für Map, Backpack, GrowLink und Settings fehlen. Folgeauftrag: WorldStageScreen isoliert bei 640×360/1,3× prüfen, Trefferflächen >=48×48 dp und zugängliche Labels verifizieren.
 - Der Map-Shortcut öffnet weiterhin ein Bottom-Sheet. Die Ablösung durch den separaten Stadt-Navigationsscreen ist MAP-01 und bleibt beim zuständigen Workstream.
 - Kein Smartphone-/visueller Geräte-Test wird angefordert, bevor Quality Checks und APK auf demselben geeigneten integrierten Commit nachgewiesen sind. TalkBack-/Geräteprüfung und reale Sichtprüfung von S03/S04 bleiben offen.
+
+## Outdoor-Background-Integration S05/S06/S08 (18.12.2026)
+
+- Runtime-Promotion erfolgt über `.github/workflows/assets-sync-approved-runtime.yml`; nur die drei explizit ausgewählten Szenen werden synchronisiert. Nicht ausgewählte Runtime-Bestände bleiben erhalten.
+- Regressionstests für S05-Tageshimmel/Morgen-FX und S08-Wiederverwendung des S06-Abendhimmels liegen isoliert in `test/game/city_scene_backgrounds_test.dart`, damit der Renderer unabhängig vom C01-Charakter-Compiler getestet werden kann.
+- Der vollständige Quality-Run `50370313827` kam bis Analyze und wurde dort durch den unabhängigen Fehler `lib/game/c01_rig_geometry.dart:82:61` (nullable `bone.parentId`) gestoppt. Das ist kein WORLD-03-Fehler; die nachfolgenden Test-/Coverage-Schritte wurden übersprungen.
+- Der fokussierte WORLD-03-Testlauf `50371598342` und der APK-Build `50371430975` waren zum Zeitpunkt dieser Dokumentaktualisierung noch nicht abgeschlossen.
 
 ## Präzisierung der S10-Integrationsabdeckung (18.12.2026)
 
