@@ -1,0 +1,39 @@
+name: "DEV · World Scene Stage Tests"
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "lib/game/world_scene_stages.dart"
+      - "lib/ui/game/world_stage_screen.dart"
+      - "test/game/world_scene_stages_test.dart"
+      - ".github/workflows/dev-test-world-scenes.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: growcrafter-world-scene-tests
+  cancel-in-progress: false
+
+jobs:
+  world-scene-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Install dependencies
+        run: flutter pub get
+      - name: Generate localizations
+        run: flutter gen-l10n
+      - name: Verify changed Dart formatting
+        run: dart format --output=none --set-exit-if-changed lib/game/world_scene_stages.dart lib/ui/game/world_stage_screen.dart test/game/world_scene_stages_test.dart
+      - name: Run focused world scene widget tests
+        run: flutter test --no-pub test/game/world_scene_stages_test.dart
