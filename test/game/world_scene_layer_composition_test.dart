@@ -113,6 +113,7 @@ void main() {
     tester,
   ) async {
     final registry = _registry([
+      _entry('S06_stadtstrasse_02', 'l1_base', 'cleanplate_full.webp'),
       _entry('S06_stadtstrasse_02', 'l2_dynamic', 'cafe_street_furniture_01_trans.webp'),
       for (var frame = 1; frame <= 6; frame++)
         _entry(
@@ -167,6 +168,7 @@ void main() {
     tester,
   ) async {
     final registry = _registry([
+      _entry('S08_stadtpark', 'l1_base', 'cleanplate_full.webp'),
       _entry('S08_stadtpark', 'l2_dynamic', 'hangout_structures_xl_01_trans.webp'),
       _entry('S08_stadtpark', 'l2_dynamic', 'hangout_furniture_m_01_trans.webp'),
       for (var frame = 1; frame <= 6; frame++)
