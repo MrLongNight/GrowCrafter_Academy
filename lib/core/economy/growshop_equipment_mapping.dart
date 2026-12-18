@@ -228,6 +228,24 @@ final class GrowshopEquipmentMapping {
     return List<String>.unmodifiable(errors);
   }
 
+  /// Resolves installed slot IDs to their catalog-backed equipment entries.
+  ///
+  /// Unknown products and slot mismatches are omitted rather than assigned a
+  /// guessed presentation. Multi-slot bundles may resolve in each declared slot.
+  Map<String, EquipmentMappingEntry> resolveInstalledProducts(
+    Map<String, String> installedBySlot,
+  ) {
+    final resolved = <String, EquipmentMappingEntry>{};
+    for (final item in installedBySlot.entries) {
+      final mapping = entryFor(item.value);
+      if (mapping == null || !mapping.equipmentSlots.contains(item.key)) {
+        continue;
+      }
+      resolved[item.key] = mapping;
+    }
+    return Map<String, EquipmentMappingEntry>.unmodifiable(resolved);
+  }
+
   /// Validates product-art references against the approved runtime manifest.
   ///
   /// Pending artwork deliberately has no asset ID. A mapping may claim
