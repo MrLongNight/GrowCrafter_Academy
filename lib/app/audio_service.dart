@@ -38,10 +38,52 @@ enum AudioCue {
     'game_assets/runtime/audio/sfx/level_up.ogg',
   ]),
 
-  /// Watering the plants.
-  waterPour(<String>[
-    'game_assets/runtime/audio/sfx/water_pour_oneshot.ogg',
-    'game_assets/runtime/audio/sfx/water_pour.ogg',
+  /// Short water impact for a completed watering interaction.
+  waterSplash(<String>[
+    'game_assets/runtime/audio/sfx/water_splash_oneshot.ogg',
+  ]),
+
+  /// Planting a seed in a pot.
+  plantSeed(<String>[
+    'game_assets/runtime/audio/sfx/plant_seed_oneshot.ogg',
+  ]),
+
+  /// Pruning scissors during harvest.
+  harvestSnip(<String>[
+    'game_assets/runtime/audio/sfx/pruning_shear_snip_oneshot.ogg',
+    'game_assets/runtime/audio/sfx/scissors_snip_oneshot.ogg',
+  ]),
+
+  /// Applying liquid fertilizer.
+  fertilizerPour(<String>[
+    'game_assets/runtime/audio/sfx/fertilizer_pour_oneshot.ogg',
+  ]),
+
+  /// Wooden-floor footsteps with several selectable takes.
+  footstepWood(<String>[
+    'game_assets/runtime/audio/sfx/footstep_wood_001_oneshot.ogg',
+    'game_assets/runtime/audio/sfx/footstep_wood_002_oneshot.ogg',
+    'game_assets/runtime/audio/sfx/footstep_wood_003_oneshot.ogg',
+    'game_assets/runtime/audio/sfx/footstep_wood_004_oneshot.ogg',
+    'game_assets/runtime/audio/sfx/footstep_wood_005_oneshot.ogg',
+  ]),
+
+  /// Concrete-floor footsteps with several selectable takes.
+  footstepConcrete(<String>[
+    'game_assets/runtime/audio/sfx/footstep_concrete_001_oneshot.ogg',
+    'game_assets/runtime/audio/sfx/footstep_concrete_002_oneshot.ogg',
+    'game_assets/runtime/audio/sfx/footstep_concrete_003_oneshot.ogg',
+    'game_assets/runtime/audio/sfx/footstep_concrete_004_oneshot.ogg',
+    'game_assets/runtime/audio/sfx/footstep_concrete_005_oneshot.ogg',
+  ]),
+
+  /// Grass footsteps with several selectable takes.
+  footstepGrass(<String>[
+    'game_assets/runtime/audio/sfx/footstep_grass_001_oneshot.ogg',
+    'game_assets/runtime/audio/sfx/footstep_grass_002_oneshot.ogg',
+    'game_assets/runtime/audio/sfx/footstep_grass_003_oneshot.ogg',
+    'game_assets/runtime/audio/sfx/footstep_grass_004_oneshot.ogg',
+    'game_assets/runtime/audio/sfx/footstep_grass_005_oneshot.ogg',
   ]),
 
   /// Tent opening / closing.
@@ -254,9 +296,6 @@ final class AudioplayersBackend implements AudioBackend {
 
   @override
   Future<void> dispose() async {
-    try {
-      await _musicPlayer.dispose();
-    } on Object catch (_) {}
     for (final player in <AudioPlayer>{_musicPlayer, ..._sfxPlayers}) {
       try {
         await player.dispose();
@@ -282,6 +321,7 @@ class AudioService {
        sfxVolume = ValueNotifier(_clamp(sfxVolume));
 
   final AudioBackend _backend;
+  final Map<AudioCue, int> _cueRotations = <AudioCue, int>{};
   Set<String> _available;
   String? _currentMusicAsset;
 
@@ -347,8 +387,13 @@ class AudioService {
   Future<void> play(AudioCue cue) async {
     final volume = sfxVolume.value;
     if (volume <= 0) return;
-    final path = resolveCuePath(cue);
-    if (path == null) return;
+    final available = cue.candidatePaths
+        .where(_available.contains)
+        .toList(growable: false);
+    if (available.isEmpty) return;
+    final rotation = _cueRotations[cue] ?? 0;
+    final path = available[rotation % available.length];
+    _cueRotations[cue] = rotation + 1;
     await _backend.playSfx(path, volume);
   }
 
