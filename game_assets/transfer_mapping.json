@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "source_folder_id": "1LCEfE12TT5wLepw6aqlqmcrJuBkD3yPb",
-  "batch_manifest": "S01_growshop_updates_manifest.json + S03_wohnzimmer_batch_manifest.json + S08_stadtpark numeric Drive filename mappings (visually verified from One-Scene run 105)",
+  "batch_manifest": "S01_growshop_updates_manifest.json + S03_wohnzimmer_batch_manifest.json + S08_stadtpark numeric Drive filename mappings (visually verified from One-Scene run 105); repository mapping wins over stale Drive sidecar targets",
   "items": [
     {
       "source_filename": "1797155277034.jpg",
