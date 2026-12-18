@@ -807,3 +807,11 @@ Ein Update ist erforderlich, sobald ein Task begonnen, ein Arbeitspaket geliefer
 - **Codekorrektur:** `tool/assets/import_city_map.py` kennt jetzt die 15 geprüften Drive-Dateinamen als explizite Aliase und ignoriert ausschließlich die bekannte Kontaktbogen-Datei. Unbekannte oder doppelte Bilddateien bleiben ein harter Fehler. Ein Regressionstest bildet genau den heruntergeladenen Dateibestand ab.
 - **Commits:** Regressionstest `a0a0bf2`; Importer-Fix `5333b4f`.
 - **Status:** CI-Läufe für den aktuellen Commit laufen. Der echte City-Map-Import wurde mit dem korrigierten Importer noch nicht erneut ausgeführt; technische Validierung und visuelle Freigabe bleiben bis zu diesem Lauf offen.
+
+### C01-QA-05 – Produktionsbrief für sechs Full-Body-Walkcycle-Frames (2026-12-18)
+- **Task-ID:** `C01-QA-05` · **Status:** `PRODUKTIONSBRIEF FESTGELEGT / FRAME-QUELLEN OFFEN`.
+- Nach der visuellen Inventur der neun Frontal-Body-Segmente wurde der MVP-Pfad konkretisiert: sechs vollständige Frontansichten gemäß der bereits freigegebenen Walkcycle-Spezifikation statt eines vorgezogenen Ausbaus des unvollständigen modularen Rigs. Damit werden die fehlenden links/rechts-spezifischen Gliedmaßen und unkalibrierten Anschlussstellen nicht künstlich durch Spiegelung oder Schätzung ersetzt.
+- `docs/assets/C01_WALK_CYCLE_SPEC.md` enthält jetzt die sechs konkreten Frame-IDs und Posen F01–F06, die konsistenten Canvas-/Alpha-/Bodenanker-Vorgaben, den QA-Ablagepfad sowie die Abnahmefolge. Die Lieferung soll als vollständige Figur je Frame erfolgen; bevorzugt verlustfreie PNG-Quellen mit Alpha, WebP erst im reproduzierbaren Export.
+- Bestehende 81 Inventur-Assets bleiben unverändert und freigegeben. Keine Kandidaten erzeugt, keine `*_OK`-Dateien überschrieben, keine Runtime-Dateien oder Manifest-/Blueprint-Daten geändert. Das modulare Rig bleibt `renderReady=false`.
+- **Geänderte Dateien:** `docs/assets/C01_WALK_CYCLE_SPEC.md`, `docs/implementation/MVP-Implementierungsplan.md`. **Spec-Commit:** `9c3bddfa24eeb11b86b2525f9f2d485c7c446094`; Plan-Commit folgt separat.
+- **Nächster Schritt:** Sechs Full-Body-Frame-Quellen F01–F06 nach diesem Brief erstellen und zunächst ausschließlich als QA-Kandidaten prüfen. Erst nach Sichtfreigabe Runtime-Export und Renderer-Integration. Kein In-Game-Test, bis Quality-CI und Android-Build auf demselben Stand erfolgreich sind.
