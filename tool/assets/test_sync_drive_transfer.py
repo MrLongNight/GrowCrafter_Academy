@@ -913,6 +913,31 @@ class StrictSceneIdContractTests(unittest.TestCase):
                 )
             seen[key] = target
 
+    def test_s08_numeric_drive_filenames_map_to_verified_manifest_assets(self):
+        import json
+        from pathlib import Path
+        from sync_drive_transfer import _mapping_entries, _source_key
+
+        repo_mapping = Path(__file__).resolve().parents[2] / "game_assets" / "transfer_mapping.json"
+        data = json.loads(repo_mapping.read_text(encoding="utf-8"))
+        entries = {
+            _source_key(item["source_filename"]): item["repo_target_path"]
+            for item in _mapping_entries(data, "Repository transfer_mapping.json", strict=True)
+        }
+        expected = {
+            "1797562053830.jpg": "game_assets/scenes/S08_stadtpark/l4_fx_light/park_evening_mist__full__raw_NEW.png",
+            "1797562394216.jpg": "game_assets/scenes/S08_stadtpark/l2_dynamic/buddy_alex_walk__loop3x2__l_NEW.png",
+            "1797562398530.jpg": "game_assets/scenes/S08_stadtpark/l2_dynamic/buddy_sam_sit_walk__loop4x2__l_NEW.png",
+            "1797562401832.jpg": "game_assets/scenes/S08_stadtpark/l2_dynamic/buddy_marco_sit_run__loop4x2__l_NEW.png",
+            "1797562404436.jpg": "game_assets/scenes/S08_stadtpark/l2_dynamic/patrol_officer_night_walk__loop3x2__l_NEW.png",
+            "1797562407813.jpg": "game_assets/scenes/S08_stadtpark/l2_dynamic/witness_dogwalker_park__loop3x2__m_NEW.png",
+            "1797562410472.jpg": "game_assets/scenes/S08_stadtpark/l2_dynamic/park_animals_squirrel_bird__loop4x2__s_NEW.png",
+            "1797562414829.jpg": "game_assets/scenes/S08_stadtpark/l2_dynamic/park_ambient_leaves_moths__loop4x2__s_NEW.png",
+            "1797562421919.jpg": "game_assets/scenes/S08_stadtpark/l2_dynamic/hangout_prop_loops__loop4x2__s_NEW.png",
+        }
+        for source, target in expected.items():
+            self.assertEqual(entries.get(source), target, f"Missing or incorrect S08 mapping for {source}")
+
     def test_logical_layer_asset_markdown_table_validates_and_fails_closed_on_mismatch(self):
         import json, tempfile
         from pathlib import Path
