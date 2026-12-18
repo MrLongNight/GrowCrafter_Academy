@@ -83,6 +83,15 @@ void main() {
       expect(player.isActionPlaying, isFalse);
     });
 
+    test('cancelling an action preserves the locomotion state', () {
+      final player = C01AnimationPlayer(locomotion: C01Locomotion.walk);
+
+      expect(player.playAction('water'), isTrue);
+      player.cancelAction();
+      expect(player.isActionPlaying, isFalse);
+      expect(player.advance(const Duration(milliseconds: 100)).leftLeg, isNot(0));
+    });
+
     test('unknown actions are safely rejected', () {
       expect(C01AnimationPlayer().playAction('not-a-clip'), isFalse);
     });
