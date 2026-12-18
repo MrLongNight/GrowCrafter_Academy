@@ -192,4 +192,62 @@ void main() {
     await tester.pump(const Duration(seconds: 3));
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('C01 plays the six walk frames at 8 FPS and returns to idle', (
+    tester,
+  ) async {
+    const frames = [
+      'assets/test/c01_f01.webp',
+      'assets/test/c01_f02.webp',
+      'assets/test/c01_f03.webp',
+      'assets/test/c01_f04.webp',
+      'assets/test/c01_f05.webp',
+      'assets/test/c01_f06.webp',
+    ];
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SizedBox(
+            width: 640,
+            height: 360,
+            child: WalkerCharacter(
+              initialPosition: const Offset(0.03, 0.66),
+              walkDuration: const Duration(milliseconds: 1024),
+              walkFrameAssetPaths: frames,
+              child: const ColoredBox(color: Colors.white),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    await tester.tapAt(const Offset(621, 353));
+    await tester.pump();
+    expect(
+      find.byKey(const Key('c01-character-walk-frame-F01')),
+      findsOneWidget,
+    );
+
+    await tester.pump(const Duration(milliseconds: 130));
+    expect(
+      find.byKey(const Key('c01-character-walk-frame-F02')),
+      findsOneWidget,
+    );
+
+    await tester.pump(const Duration(milliseconds: 520));
+    expect(
+      find.byKey(const Key('c01-character-walk-frame-F06')),
+      findsOneWidget,
+    );
+
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.byKey(const Key('c01-character-full-body')), findsOneWidget);
+    expect(
+      find.byKey(const Key('c01-character-walk-frame-F06')),
+      findsNothing,
+    );
+    expect(tester.takeException(), isNull);
+  });
+
 }
