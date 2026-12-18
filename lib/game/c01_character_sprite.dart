@@ -12,7 +12,6 @@ class C01CharacterSprite extends StatefulWidget {
     this.walkPhase = 0,
     this.walking = false,
     this.idleAnimation = false,
-    this.walkFrameAssetPaths = const [],
     super.key,
   });
 
@@ -24,9 +23,6 @@ class C01CharacterSprite extends StatefulWidget {
 
   /// Runs the same modular rig with a subtle idle motion in character select.
   final bool idleAnimation;
-
-  /// Reserved full-body frame compatibility; modular parts remain authoritative.
-  final List<String> walkFrameAssetPaths;
 
   static const String characterId = 'mvp_grower';
   static const String assetCharacterId = 'C01_character-male';
