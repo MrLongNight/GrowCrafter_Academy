@@ -1079,3 +1079,10 @@ Run 50209132215 lud das Kenney-Archiv erfolgreich und bestand den ZIP-Integritä
 - Import-Run #9 [50238243629](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/50238243629) erfolgreich; Artifact [Original-SFX-Review-Paket](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/50238243629/artifacts/17199913806) enthält Quellen, QA-OGGs, Manifest und Lizenzdatei.
 - Regression ergänzt: `test_generate_original_mvp_sfx.py` prüft jetzt, dass `attach_provenance` alle 38 QA-Datensätze mit nichtleeren Quell- und Lizenz-URLs versieht.
 - Quality #850 wurde vor dem Audio-Validator durch einen neueren Push abgebrochen; Quality #852 (`50238513551`) prüft den korrigierten Stand. W3.3 bleibt `IN_ARBEIT`, bis #852 grün ist und der Nutzer die Hörfreigabe erteilt.
+
+
+### AUDIO – Sonniss-Quellenkatalog (18.12.2026)
+
+Die Beschaffung der P0-SFX wird auf das offizielle Sonniss GDC 2026 Bundle als zentrale Sammelquelle fokussiert. Die GitHub Action `.github/workflows/audio-index-sonniss-gdc.yml` liest die Tracklist und indexiert die fünf ZIP-Central-Directories ausschließlich per HTTP Range; sie lädt keine Audio-Binaries und hat keinen Fallback auf vollständige Archive. Die semantische Vorauswahl umfasst Zipper, Stoff/Klett, Lüfter, Controller/Relais, Wasser, Schere/Ernte, Dünger und Footsteps (maximal vier Kandidaten je Kategorie). Tests liegen unter `tool/assets/test_sonniss_audio_catalog.py`, der Katalog unter `docs/assets/sonniss_gdc2026_catalog.json`.
+
+**Lizenzgrenze:** Das Repository ist öffentlich. Sonniss-Sounds dürfen laut Lizenz nicht als eigenständige Soundeffekte/Soundbibliothek weitergegeben werden. Deshalb werden hier ausschließlich Metadaten veröffentlicht; Audio-Binaries dürfen erst in einem rechtlich geeigneten privaten Review-/Build-Kontext verarbeitet werden. Keine Runtime-Promotion und keine Hörfreigabe durch den automatischen Kataloglauf. W3.3 bleibt `IN_ARBEIT`.
