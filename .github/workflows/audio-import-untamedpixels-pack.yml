@@ -7,25 +7,23 @@ on:
         description: "Fresh direct itch.io download URL (short-lived; never commit it)"
         required: true
         type: string
-  push:
-    paths:
-      - ".github/workflows/audio-import-untamedpixels-pack.yml"
 
 permissions:
   contents: write
 
 jobs:
   download-and-release:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - name: Download pack directly from itch.io
+      - name: Validate input and download pack directly from itch.io
         env:
           DOWNLOAD_URL: ${{ inputs.download_url }}
         run: |
           set -euo pipefail
-          if [[ "$DOWNLOAD_URL" != https://untamedpixels.itch.io/gamesoundeffects/download/* ]]; then
-            echo "Rejected: URL must be the direct download endpoint for this itch.io pack."
+          if [[ -z "$DOWNLOAD_URL" || "$DOWNLOAD_URL" != https://untamedpixels.itch.io/gamesoundeffects/download/* ]]; then
+            echo "::error::Missing or invalid direct itch.io download URL."
             exit 1
           fi
           curl --fail --location --silent --show-error \
@@ -34,7 +32,7 @@ jobs:
             "$DOWNLOAD_URL"
           SIZE="$(stat -c%s 800-game-sound-effects.zip)"
           if (( SIZE < 100000000 )); then
-            echo "Downloaded file is unexpectedly small: ${SIZE} bytes"
+            echo "::error::Downloaded file is unexpectedly small: ${SIZE} bytes"
             file 800-game-sound-effects.zip || true
             exit 1
           fi
@@ -66,6 +64,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          set -euo pipefail
           TAG="audio-source-untamedpixels-$(date -u +%Y%m%d)-${GITHUB_RUN_ID}"
           gh release create "$TAG" 800-game-sound-effects.zip SOURCE-METADATA.txt \
             --repo "$GITHUB_REPOSITORY" \
