@@ -20,7 +20,7 @@ Das GrowCrafter-Academy-GitHub-Repository ist öffentlich. Deshalb dürfen Sonni
 1. Tracklist als CSV lesen; Dateinamen, Library, Supplier und Produktseite auswerten.
 2. HTTP Range-Unterstützung jedes der fünf offiziellen ZIP-Teile prüfen.
 3. Nur ZIP-Central-Directories und Metadaten via HTTP Byte Ranges lesen (remotezip).
-4. Einträge anhand der P0-Cues klassifizieren: Zipper, Stoff/Klett, Lüfter, Controller/Relais, Wasser, Schere/Ernte, Dünger sowie Footsteps.
+4. Einträge anhand der P0-Cues klassifizieren: Zipper, Stoff/Klett, Lüfter, Controller/Relais, Wasser, Schere/Ernte und Dünger.
 5. Höchstens vier Kandidaten je Kategorie kuratieren und Duplikate zusammenführen.
 6. **Kein Fallback auf vollständigen ZIP-Download.** Wenn ein Server keine Byte Ranges unterstützt, bricht der Lauf mit einer klaren Fehlermeldung ab.
 7. Keine Runtime-Promotion und keine _OK-Markierung aus dem Kataloglauf.
@@ -29,8 +29,8 @@ Das GrowCrafter-Academy-GitHub-Repository ist öffentlich. Deshalb dürfen Sonni
 
 - Script: tool/assets/sonniss_audio_catalog.py
 - Tests: tool/assets/test_sonniss_audio_catalog.py
-- Workflow: .github/workflows/audio-index-sonniss-gdc.yml
-- Ergebnis: docs/assets/sonniss_gdc2026_catalog.json
+- Workflow: .github/workflows/audio-index-sonniss-multi-year-v2.yml
+- Ergebnis: docs/assets/sonniss_gdc_catalog.json
 - Die JSON-Ausgabe enthält explizit downloaded_audio_bytes: 0 und archives_downloaded: 0.
 
 ## Freigabeprinzip
@@ -68,3 +68,12 @@ Der Katalog priorisiert anhand von Dateinamen und Library-Beschreibungen. Das er
 - Standard-GitHub-Runner auf öffentlichen Repositories haben CPU/RAM/SSD, aber keine ausgewiesene GPU. GPU-Larger-Runner sind laut GitHub Team-/Enterprise-Cloud-Angebot, nicht der kostenlose Standard-Runner. Deshalb ist MOSS nicht als kostenloser, verlässlicher Standard-Action-Job einsetzbar.
 - Die offizielle MOSS-Demo läuft auf ZeroGPU, verlangt aber einen Hugging-Face-Token und verbraucht das Kontingent dieses Tokens. Das ist keine unabhängige, unbegrenzt kostenlose Batch-Pipeline.
 - Entscheidung: Keine neue prozedurale Ersatz-Synthese und keine kostenpflichtige Inference. Erst die professionellen Sonniss-Aufnahmen aus dem vorhandenen Bundle gezielt auswählen; nur die dort tatsächlich fehlenden Cue-Familien werden später separat entschieden.
+
+
+## Finaler 2026-Kataloglauf (18.12.2026)
+
+- Workflow erfolgreich: 347 Tracklist-Einträge gelesen, fünf ZIP-Central-Directories per Range indexiert, 0 Audio-Bytes heruntergeladen, 0 vollständige Archive geladen.
+- Nach verschärfter semantischer Filterung: 14 Treffer, 11 kuratierte Metadaten-Kandidaten.
+- Abdeckung: Stoff/Klett 4, Controller/Schalter 4, Wasser 2, Schere 1. Nicht abgedeckt: Zipper, echte Lüftergeräusche, Dünger-Dosierung.
+- Die Stichproben zur Quellen-/Klangrichtungsprüfung sollen aus Velcro, Scheren-Snips, Wasser aus Flasche/Sprühflasche und Controller-/Power-Button gewählt werden. Das ist eine Quellenstichprobe, keine automatische Freigabe jedes einzelnen Sounds.
+- Ergebnis: docs/assets/sonniss_gdc_catalog.json. Der Katalog enthält nur Namen, Paket-/Library-Angaben, CRC32 und Größen; keine Audio-Binaries.
