@@ -1,0 +1,370 @@
+{
+  "schema_version": "1.0.0",
+  "package_id": "growcrafter_city_map",
+  "status": "pending_source_import",
+  "drive_folder_id": "1I9XhoTxVGTqNCPG_-XgGsBpBolG0VXOH",
+  "source_order": [
+    "city_master",
+    "city_nw",
+    "city_ne",
+    "city_sw",
+    "city_se",
+    "l2_traffic",
+    "l2_special_vehicles",
+    "l2_event_props",
+    "l3_occlusion",
+    "l4_fx_night",
+    "l4_fx_rain"
+  ],
+  "coordinate_space": {
+    "master_reference_width": 2560,
+    "master_reference_height": 1440,
+    "aspect_ratio": "16:9",
+    "dimensions_verified": false
+  },
+  "render_stack": [
+    {
+      "asset_id": "city_master",
+      "layer": "l1_base",
+      "priority": 0
+    },
+    {
+      "asset_id": "l2_dynamic",
+      "layer": "l2_dynamic",
+      "priority_rule": "10 + world_y.toInt()",
+      "sort": "ascending_world_y"
+    },
+    {
+      "asset_id": "l3_occlusion",
+      "layer": "l3_occlusion",
+      "priority": 5000,
+      "blend_mode": "srcOver"
+    },
+    {
+      "asset_id": "l2_birds_and_cloud_shadows",
+      "layer": "l2_dynamic_foreground",
+      "priority": 6000
+    },
+    {
+      "asset_id": "l4_fx_light",
+      "layer": "l4_fx_light",
+      "priority": 7000,
+      "blend_mode": "screen"
+    }
+  ],
+  "assets": [
+    {
+      "asset_id": "city_master",
+      "role": "master_clean_plate",
+      "kind": "base_background",
+      "source_filename": null,
+      "source_sha256": null,
+      "source_width": null,
+      "source_height": null,
+      "runtime_path": null,
+      "runtime_format": null,
+      "runtime_sha256": null,
+      "alpha_mode": null,
+      "status": "awaiting_source_file",
+      "validation": {
+        "dimensions": "pending",
+        "alignment": "pending",
+        "visual_review": "pending",
+        "runtime_approval": "pending"
+      },
+      "source_stem": "city_master_original"
+    },
+    {
+      "asset_id": "city_nw",
+      "role": "quadrant_nw",
+      "kind": "lod2_background",
+      "source_filename": null,
+      "source_sha256": null,
+      "source_width": null,
+      "source_height": null,
+      "runtime_path": null,
+      "runtime_format": null,
+      "runtime_sha256": null,
+      "alpha_mode": null,
+      "status": "awaiting_source_file",
+      "validation": {
+        "dimensions": "pending",
+        "alignment": "pending",
+        "visual_review": "pending",
+        "runtime_approval": "pending"
+      },
+      "source_stem": "city_nw_original"
+    },
+    {
+      "asset_id": "city_ne",
+      "role": "quadrant_ne",
+      "kind": "lod2_background",
+      "source_filename": null,
+      "source_sha256": null,
+      "source_width": null,
+      "source_height": null,
+      "runtime_path": null,
+      "runtime_format": null,
+      "runtime_sha256": null,
+      "alpha_mode": null,
+      "status": "awaiting_source_file",
+      "validation": {
+        "dimensions": "pending",
+        "alignment": "pending",
+        "visual_review": "pending",
+        "runtime_approval": "pending"
+      },
+      "source_stem": "city_ne_original"
+    },
+    {
+      "asset_id": "city_sw",
+      "role": "quadrant_sw",
+      "kind": "lod2_background",
+      "source_filename": null,
+      "source_sha256": null,
+      "source_width": null,
+      "source_height": null,
+      "runtime_path": null,
+      "runtime_format": null,
+      "runtime_sha256": null,
+      "alpha_mode": null,
+      "status": "awaiting_source_file",
+      "validation": {
+        "dimensions": "pending",
+        "alignment": "pending",
+        "visual_review": "pending",
+        "runtime_approval": "pending"
+      },
+      "source_stem": "city_sw_original"
+    },
+    {
+      "asset_id": "city_se",
+      "role": "quadrant_se",
+      "kind": "lod2_background",
+      "source_filename": null,
+      "source_sha256": null,
+      "source_width": null,
+      "source_height": null,
+      "runtime_path": null,
+      "runtime_format": null,
+      "runtime_sha256": null,
+      "alpha_mode": null,
+      "status": "awaiting_source_file",
+      "validation": {
+        "dimensions": "pending",
+        "alignment": "pending",
+        "visual_review": "pending",
+        "runtime_approval": "pending"
+      },
+      "source_stem": "city_se_original"
+    },
+    {
+      "asset_id": "l2_traffic",
+      "role": "traffic_4x2",
+      "kind": "sprite_sheet",
+      "source_filename": null,
+      "source_sha256": null,
+      "source_width": null,
+      "source_height": null,
+      "runtime_path": null,
+      "runtime_format": null,
+      "runtime_sha256": null,
+      "alpha_mode": null,
+      "status": "awaiting_source_file",
+      "validation": {
+        "dimensions": "pending",
+        "alignment": "pending",
+        "visual_review": "pending",
+        "runtime_approval": "pending"
+      },
+      "source_stem": "l2_traffic_original"
+    },
+    {
+      "asset_id": "l2_special_vehicles",
+      "role": "special_vehicles_3x2",
+      "kind": "sprite_sheet",
+      "source_filename": null,
+      "source_sha256": null,
+      "source_width": null,
+      "source_height": null,
+      "runtime_path": null,
+      "runtime_format": null,
+      "runtime_sha256": null,
+      "alpha_mode": null,
+      "status": "awaiting_source_file",
+      "validation": {
+        "dimensions": "pending",
+        "alignment": "pending",
+        "visual_review": "pending",
+        "runtime_approval": "pending"
+      },
+      "source_stem": "l2_special_vehicles_original"
+    },
+    {
+      "asset_id": "l2_event_props",
+      "role": "birds_and_event_props_4x2",
+      "kind": "sprite_sheet",
+      "source_filename": null,
+      "source_sha256": null,
+      "source_width": null,
+      "source_height": null,
+      "runtime_path": null,
+      "runtime_format": null,
+      "runtime_sha256": null,
+      "alpha_mode": null,
+      "status": "awaiting_source_file",
+      "validation": {
+        "dimensions": "pending",
+        "alignment": "pending",
+        "visual_review": "pending",
+        "runtime_approval": "pending"
+      },
+      "source_stem": "l2_event_props_original"
+    },
+    {
+      "asset_id": "l3_occlusion",
+      "role": "occlusion_full_frame",
+      "kind": "occlusion_mask",
+      "source_filename": null,
+      "source_sha256": null,
+      "source_width": null,
+      "source_height": null,
+      "runtime_path": null,
+      "runtime_format": null,
+      "runtime_sha256": null,
+      "alpha_mode": null,
+      "status": "awaiting_source_file",
+      "validation": {
+        "dimensions": "pending",
+        "alignment": "pending",
+        "visual_review": "pending",
+        "runtime_approval": "pending"
+      },
+      "source_stem": "l3_occlusion_original"
+    },
+    {
+      "asset_id": "l4_fx_night",
+      "role": "night_fx_full_frame",
+      "kind": "screen_blend_fx",
+      "source_filename": null,
+      "source_sha256": null,
+      "source_width": null,
+      "source_height": null,
+      "runtime_path": null,
+      "runtime_format": null,
+      "runtime_sha256": null,
+      "alpha_mode": null,
+      "status": "awaiting_source_file",
+      "validation": {
+        "dimensions": "pending",
+        "alignment": "pending",
+        "visual_review": "pending",
+        "runtime_approval": "pending"
+      },
+      "source_stem": "l4_fx_night_original"
+    },
+    {
+      "asset_id": "l4_fx_rain",
+      "role": "rain_fx_full_frame",
+      "kind": "screen_blend_fx",
+      "source_filename": null,
+      "source_sha256": null,
+      "source_width": null,
+      "source_height": null,
+      "runtime_path": null,
+      "runtime_format": null,
+      "runtime_sha256": null,
+      "alpha_mode": null,
+      "status": "awaiting_source_file",
+      "validation": {
+        "dimensions": "pending",
+        "alignment": "pending",
+        "visual_review": "pending",
+        "runtime_approval": "pending"
+      },
+      "source_stem": "l4_fx_rain_original"
+    }
+  ],
+  "sprite_sheets": {
+    "l2_traffic": {
+      "columns": 4,
+      "rows": 2,
+      "chromakey": "#FF00FF",
+      "row1_direction": "SE",
+      "row2_direction": "NE",
+      "flip_x_directions": [
+        "SW",
+        "NW"
+      ],
+      "cell_dimensions_verified": false
+    },
+    "l2_special_vehicles": {
+      "columns": 3,
+      "rows": 2,
+      "chromakey": "#FF00FF",
+      "directions": [
+        "SE",
+        "NE"
+      ],
+      "flip_x_directions": [
+        "SW",
+        "NW"
+      ],
+      "cell_dimensions_verified": false
+    },
+    "l2_event_props": {
+      "columns": 4,
+      "rows": 2,
+      "chromakey": "#FF00FF",
+      "row1": {
+        "kind": "bird_flock_loop",
+        "frames": 4,
+        "render_priority": 6000
+      },
+      "row2": {
+        "kind": "world_props",
+        "items": [
+          "police_crew_van",
+          "construction_barrier",
+          "forklift_pallet",
+          "pond_sparkle"
+        ]
+      },
+      "cell_dimensions_verified": false
+    }
+  },
+  "occlusion": {
+    "chromakey": "#FF00FF",
+    "output_format": "png",
+    "lossless": true,
+    "scale_allowed": false,
+    "resampling_allowed": false,
+    "magenta_rail_cleanup_required": true,
+    "rail_cleanup_status": "pending_source_file",
+    "pixel_aligned_to": "city_master",
+    "dimensions_must_match_master": true
+  },
+  "fx": {
+    "chromakey_enabled": false,
+    "background": "#000000",
+    "blend_mode": "screen",
+    "night_opacity_driver": "in_game_clock",
+    "rain_opacity_driver": "weather_state",
+    "blue_night_multiply": "separate_runtime_tint"
+  },
+  "approvals": {
+    "source_received": false,
+    "imported": false,
+    "technically_validated": false,
+    "visual_review": false,
+    "runtime_approved": false
+  },
+  "notes": [
+    "Template only: no source files have been downloaded or measured yet.",
+    "Master and quadrant image dimensions, crop bounds and alignment must be measured from the actual files.",
+    "Do not infer quadrant crop bounds from the nominal 2x2 arrangement.",
+    "Row-2 event props are Y-sorted world objects unless explicitly tagged as foreground; birds/cloud shadows render above occlusion.",
+    "Never use lossy compression or resampling for l3_occlusion.",
+    "The One Scene asset workflow must not be used for this global world-asset package."
+  ]
+}
