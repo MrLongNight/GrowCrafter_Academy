@@ -664,8 +664,6 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
           SceneId.s02Seedshop: l10n.world_scene_seedshop,
           SceneId.s03Wohnzimmer: l10n.world_scene_living_room,
           SceneId.s04SchlafzimmerGrowzelt: l10n.world_scene_bedroom,
-          SceneId.s05Stadtstrasse01: l10n.world_scene_residential_street,
-          SceneId.s06Stadtstrasse02: l10n.world_scene_shopping_street,
           SceneId.s07Balkon: l10n.world_scene_balcony,
           SceneId.s08Stadtpark: l10n.world_scene_city_park,
           SceneId.s09JobLager: l10n.world_scene_job_warehouse,

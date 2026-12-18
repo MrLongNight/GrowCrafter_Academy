@@ -2,7 +2,7 @@
 
 **Task:** MAP-01  
 **Stand:** 2026-12-18  
-**Status:** CityMapScreen und Master-Artwork sind eingebunden; die City Map ist der primäre Startscreen und zentrale Hub der App. S05/S06/S08 sind als Szenen auswählbar; S07/S09/S10 bleiben bis zum Runtime-Art-Import gesperrt. Visuelle Hotspot-Kalibrierung bleibt offen. Der Map-Header verbindet zusätzlich Academy, Journal, Inventar, GrowLink, Arbeitsbereich und Einstellungen.
+**Status:** CityMapScreen und Master-Artwork sind eingebunden; die City Map ist der primäre Startscreen und zentrale Hub der App. S08 ist als Spielort auswählbar; S07/S09/S10 bleiben bis zur jeweiligen Runtime-/Gameplay-Freigabe gesperrt. S05/S06 sind ausschließlich kurze Übergangssequenzen und keine Karten-Ziele. Visuelle Hotspot-Kalibrierung bleibt offen. Der Map-Header verbindet zusätzlich Academy, Journal, Inventar, GrowLink, Arbeitsbereich und Einstellungen.
 
 ## Produktziel
 
@@ -24,7 +24,7 @@ Die Szenen-IDs aus docs/assets/SCENE_REGISTRY.md bleiben unverändert. Die Stadt
 | Warenlager am Gewerberand | S09_job_lager | Nebenjob |
 | Entsorgungsstation im Innenhof | S10_entsorgung | Entsorgungs-Flow |
 
-S04_schlafzimmer_growzelt ist ein Innenraum der Wohnung und wird über die Wohnungs-/Home-Landmarke oder aus S03 erreicht, nicht als separates Gebäude auf der Stadtkarte dargestellt.
+S04_schlafzimmer_growzelt ist ein Innenraum der Wohnung und wird über die Wohnungs-/Home-Landmarke oder aus S03 erreicht, nicht als separates Gebäude auf der Stadtkarte dargestellt. S05_stadtstrasse_01 (Wohnstraße) und S06_stadtstrasse_02 (Einkaufsstraße) sind reine Übergangsszenen: Beim Ortswechsel läuft der Charakter jeweils kurz durch das Bild; danach wird direkt der gewählte Zielort geladen. Sie sind weder begehbare Orte noch Hotspots oder eigenständige Ziele auf der City Map.
 
 ## Interaktions- und Runtime-Regeln
 
@@ -112,7 +112,7 @@ Create one premium, seamless 2D comic-game city map background for GrowCrafter A
 - Kein eingebrannter Text und keine UI-Elemente im Bild.
 - Alle klickbaren Orte verwenden kanonische Szenen-IDs und vorhandene Freischaltregeln.
 - S01/S02 öffnen ihre bestehenden Shop-Screens; S03/S04/S07/S08/S09/S10 führen in die vorgesehenen Flows.
-- S05/S06 dienen als Straßen-/Übergangsszenen, falls diese Szenen später als eigene begehbare Orte aktiviert werden.
+- S05/S06 sind ausschließlich kurze, nicht-interaktive Übergangssequenzen. Beim Wechsel zwischen anwählbaren Orten durchquert der Charakter die jeweilige Szene kurz im Bild; anschließend wird das eigentliche Ziel geladen. Sie werden niemals als eigenständige begehbare Orte oder City-Map-Hotspots angeboten.
 - Keine unbeabsichtigte Änderung an Save-Schema oder Simulationszustand beim Öffnen/Schließen der Karte.
 - Sichtprüfung auf echtem Android-Gerät abgeschlossen.
 
@@ -121,7 +121,7 @@ Create one premium, seamless 2D comic-game city map background for GrowCrafter A
 
 - `WorldStageScreen` ist bereits als Dashboard-Hauptscreen in `MyApp` verdrahtet. Die Stadtkarte bleibt ein zusätzlicher Navigationsscreen und darf diese Route nicht ersetzen.
 - Der Karten-Shortcut in `WorldStageScreen` öffnet jetzt die eigene Route `CityMapScreen`. Das bisherige Bottom-Sheet bleibt nur als Fallback für isolierte Screen-Aufrufe ohne App-Routing-Callback bestehen.
-- `docs/assets/SCENE_REGISTRY.md` definiert zehn kanonische IDs. `lib/game/scene_manager.dart` enthält aktuell nur die sechs aktiven MVP-IDs (`S01`–`S04`, `S09`, `S10`); `S05`–`S08` müssen als kanonische Navigationsziele typisiert werden, ohne neue IDs zu erfinden. Ihre tatsächliche Spielbarkeit/Freischaltung darf erst nach Prüfung der jeweiligen Szene-Implementierungen freigegeben werden.
+- `docs/assets/SCENE_REGISTRY.md` definiert zehn kanonische IDs. `lib/game/scene_manager.dart` enthält die kanonischen Szenen-IDs. S05/S06 sind als reine Übergangssequenzen klassifiziert und keine Navigationsziele; S07/S08 werden abhängig von Runtime-Art und Gameplay-Freigabe behandelt.
 - Im aktuellen Runtime-Manifest ist kein freigegebenes Stadtkarte-Artwork nachgewiesen. Die Karten-Hotspot-Koordinaten werden deshalb erst nach Generierung, Import und visueller Freigabe des Masterbilds festgelegt.
 - `WorldStageScreen`-Hauptscreen-Integration bleibt unverändert. MAP-01 darf ausschließlich einen zusätzlichen Karten-Screen und die Rückkehr zur vorherigen Szene/Route ergänzen.
 
@@ -259,9 +259,9 @@ Der aktuelle Importer akzeptiert genau die 15 im Manifest deklarierten Assets ei
 
 ## MAP-01 – Integrationsstand (18.12.2026)
 
-- `lib/ui/game/city_map_screen.dart` zeigt das vorhandene Master-Artwork und aktive Ziele für Wohnung (`S03`), Growshop (`S01`), Seedshop (`S02`), Wohnstraße (`S05`), Einkaufsstraße (`S06`) und Stadtpark (`S08`). Warenlager (`S09`), Balkon (`S07`) und Entsorgungsstation (`S10`) bleiben bis zur jeweiligen Runtime-Freigabe gesperrt.
+- `lib/ui/game/city_map_screen.dart` zeigt das vorhandene Master-Artwork und aktive Ziele für Wohnung (`S03`), Growshop (`S01`), Seedshop (`S02`) und Stadtpark (`S08`). Warenlager (`S09`), Balkon (`S07`) und Entsorgungsstation (`S10`) bleiben bis zur jeweiligen Runtime-Freigabe gesperrt.
 - `WorldStageScreen` öffnet die eigene Kartenroute über den HUD-Shortcut. Die App-Routen führen S01/S02 in die bestehenden Shop-Screens und die übrigen Ziele in die aktive World-Szene. S10 bleibt bis zum echten Save-State-Nachweis von mehr als 50 g trockener Ernte deaktiviert und zeigt den lokalisierten Freischaltgrund.
 - Das Masterbild wird zunächst als Review-Vorschau aus `game_assets/scenes/city_map/l1_base/` gebündelt. Es wurde nicht in `game_assets/runtime/manifest.json` als approved eingetragen; visuelle Prüfung und Runtime-Freigabe bleiben getrennt.
 - Die fünf Hotspot-Koordinaten sind provisorische Startwerte. Vor Release müssen sie anhand des tatsächlichen Masterbilds kalibriert und auf 16:9-Smartphone-/Tablet-Layouts visuell geprüft werden.
-- S05, S06 und S08 sind als `SceneId`-Ziele und WorldStage-Szenen implementiert und nach Runtime-Asset-Freigabe auf der Karte auswählbar. S07 bleibt bis zum Runtime-Art-Import gesperrt. S04 bleibt ein Innenraumzugang über die Wohnungs-/Home-Landmarke.
+- S05 und S06 sind reine Übergangsszenen und keine `SceneId`-Ziele der City Map. S08 ist als WorldStage-Spielort integriert. S07 bleibt bis zum Runtime-Art-Import gesperrt. S04 bleibt ein Innenraumzugang über die Wohnungs-/Home-Landmarke.
 - Widget-Tests für die fünf Ziele und die Zurück-Aktion wurden ergänzt. CI und Geräte-Sichtprüfung sind noch nicht bestätigt.

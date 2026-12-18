@@ -26,6 +26,14 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('city-map-artwork')), findsOneWidget);
+    expect(
+      find.byKey(const Key('city-map-destination-s05Stadtstrasse01')),
+      findsNothing,
+    );
+    expect(
+      find.byKey(const Key('city-map-destination-s06Stadtstrasse02')),
+      findsNothing,
+    );
     await tester.tap(find.byKey(const Key('city-map-destination-s03Wohnzimmer')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('world-stage-S03_wohnzimmer')), findsOneWidget);

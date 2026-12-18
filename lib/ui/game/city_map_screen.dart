@@ -106,24 +106,6 @@ final class CityMapScreen extends StatelessWidget {
                         // calibration after the city-map artwork is approved.
                         _point(
                           context,
-                          SceneId.s05Stadtstrasse01,
-                          left: mapConstraints.maxWidth * .25,
-                          top: mapConstraints.maxHeight * .54,
-                          icon: Icons.route_outlined,
-                          disabledReason:
-                              disabledReasons[SceneId.s05Stadtstrasse01],
-                        ),
-                        _point(
-                          context,
-                          SceneId.s06Stadtstrasse02,
-                          left: mapConstraints.maxWidth * .48,
-                          top: mapConstraints.maxHeight * .19,
-                          icon: Icons.shopping_bag_outlined,
-                          disabledReason:
-                              disabledReasons[SceneId.s06Stadtstrasse02],
-                        ),
-                        _point(
-                          context,
                           SceneId.s07Balkon,
                           left: mapConstraints.maxWidth * .16,
                           top: mapConstraints.maxHeight * .13,
