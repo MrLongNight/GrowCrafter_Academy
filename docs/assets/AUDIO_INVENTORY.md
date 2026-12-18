@@ -323,3 +323,6 @@ Dieser Eintrag ersetzt für den aktuellen Stand die früheren Abschnitte, die de
 
 
 **Finaler Sonniss-2026-Kataloglauf:** 347 Tracklist-Einträge; fünf ZIP-Central-Directories per HTTP Range; 0 Audio-Bytes und 0 vollständige Archive geladen. Nach Filterkorrektur 14 Treffer / 11 Metadaten-Kandidaten. Abdeckung: Stoff/Klett 4, Controller/Schalter 4, Wasser 2, Schere 1. Unabgedeckt: Zipper, echte Lüftergeräusche, Dünger-Dosierung. Katalog: docs/assets/sonniss_gdc_catalog.json. Keine Runtime-Promotion, keine Audio-Binaries im öffentlichen Repo.
+
+
+**Beschaffungsentscheidung korrigiert (18.12.2026):** Die separate Sonniss-Index-Action und ihr Metadaten-Katalog wurden stillgelegt/entfernt. Aktive zentrale Pipeline ist ausschließlich `.github/workflows/audio-build-original-mvp-sfx.yml` („AUDIO · Build Original MVP SFX Candidates“). Sie erzeugt projekt-eigene, deterministische SFX mit eigener kommerzieller Nutzungsgrundlage, verarbeitet sie durch Audio-QA und veröffentlicht ein gemeinsames Review-Artefakt. Keine weiteren Quellen-Indexer oder zusätzlichen Audio-Actions. Die 38 bisherigen Kandidaten bleiben QA-only; die Auswahl wird anhand der tatsächlichen Gameplay-Cues gezielt überarbeitet, nicht einfach mengenmäßig erweitert.
