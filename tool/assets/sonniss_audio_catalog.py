@@ -13,12 +13,12 @@ TRACKLIST_CSV = "https://docs.google.com/spreadsheets/d/1MkoGwA6FfgNXhye9wLnY0gN
 BUNDLE_URLS = [f"https://downloads.sonniss.com/Sonniss.com-GDC2026-GameAudioBundle{i}of5.zip" for i in range(1, 6)]
 CATEGORIES = {
     "zipper": (r"zipper|zip pull|zip fastener",),
-    "fabric_velcro": (r"fabric|cloth|velcro|hook.?and.?loop|canvas|nylon|tent",),
-    "fans_ventilation": (r"fan|ventilat|air.?condition|motor|rotor|electric motor",),
-    "controller_switch_relay": (r"relay|switch|button|dial|knob|control panel|electronic beep|electronic click",),
-    "water": (r"water pour|pouring water|liquid pour|water splash|water drip|tap water|spray bottle",),
-    "scissors_harvest": (r"scissor|shear|snip|cutting|pruning|garden tool",),
-    "fertilizer_dosing": (r"fertili[sz]er|liquid dosing|measuring liquid|bottle pour|liquid dispense|dropper",),
+    "fabric_velcro": (r"fabric|cloth|velcro|hook.?and.?loop|canvas",),
+    "fans_ventilation": (r"\bfan\b|\bventilat\w*|\bair.?condition\w*|\bmotor\b|\brotor\b",),
+    "controller_switch_relay": (r"\brelay\b|\bswitch\b|\bbutton\b|\bdial\b|\bknob\b|control panel|electronic beep|electronic click",),
+    "water": (r"\bwater\b|\bliquid\b|\bpour\b|\bspray\b|\bdrip\b|droplet|faucet",),
+    "scissors_harvest": (r"scissor|shear|snip|prun|garden tool|harvest cut",),
+    "fertilizer_dosing": (r"fertili[sz]er|dosing|measure liquid|liquid dispense|dropper|nutrient solution",),
     "footsteps": (r"footstep|footsteps|walking on",),
 }
 MAX_PER_CATEGORY = 4
@@ -76,12 +76,20 @@ def scan_archives(session: requests.Session, tracklist: dict[str, dict]) -> list
 
 def select_candidates(found: list[dict]) -> list[dict]:
     by_category: dict[str, list[dict]] = defaultdict(list)
+    tokens = {
+        "zipper": ("zipper", "zip pull", "zip fastener"),
+        "fabric_velcro": ("fabric", "cloth", "velcro", "canvas", "hook and loop"),
+        "fans_ventilation": ("fan", "ventilat", "air condition", "motor", "rotor"),
+        "controller_switch_relay": ("relay", "switch", "button", "dial", "knob", "beep"),
+        "water": ("water", "liquid", "pour", "spray", "drip", "faucet"),
+        "scissors_harvest": ("scissor", "shear", "snip", "prun", "harvest"),
+        "fertilizer_dosing": ("fertilizer", "fertiliser", "dosing", "dropper", "nutrient solution"),
+        "footsteps": ("footstep", "walking on"),
+    }
     for item in found:
         for category in item["categories"]:
-            filename = norm(item["filename"] + " " + item["library"])
-            score = sum(3 for token in category.split("_") if token in filename)
-            score += sum(2 for word in ("zipper", "fabric", "velcro", "fan", "water", "scissor", "snip", "relay", "switch", "pour")
-                         if word in filename and word in " ".join(CATEGORIES[category]))
+            filename = norm(item["filename"])
+            score = sum(1 for token in tokens[category] if token in filename)
             by_category[category].append((score, item))
     selected = {}
     for category, rows in by_category.items():
