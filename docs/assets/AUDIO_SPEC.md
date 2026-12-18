@@ -1,58 +1,64 @@
 # AUDIO_SPEC.md – Verbindlicher MVP-Audio-Umfang
 
 **Stand:** 18.12.2026  
-**Geltungsbereich:** ausschließlich Audioereignisse, die im aktuellen MVP-Code tatsächlich ausgelöst werden.
+**Dateigenaue Übersicht:** [AUDIO_INVENTORY.md](AUDIO_INVENTORY.md)
 
-Die aktuelle, dateigenaue Übersicht steht in [AUDIO_INVENTORY.md](AUDIO_INVENTORY.md). Nicht im Spielcode ausgelöste Audioideen sind kein MVP-Bestand und werden nicht vorsorglich beschafft oder generiert.
+## 1. Audio-Bedarf
 
-## 1. Aktive MVP-Cues
+### Footsteps
+- **Holz:** ausschließlich Treppe im Growshop hinunter zum Seedshop; 2 Takes.
+- **Beton:** Stadtwege und harte Außenflächen; 2 Takes.
+- **Laminat:** Innenräume mit Laminatboden; 2 Takes, noch zu beschaffen/erzeugen.
+- **Kies:** Stadtparkwege (S08); 2 Takes, noch zu beschaffen/erzeugen.
 
-| Cue | Spiel-Trigger | Quelle |
-|---|---|---|
-| Holz-Schritt | ausschließlich Treppe im Growshop hinunter zum Seedshop | Kenney Impact Sounds 1.0, CC0-1.0 |
-| Beton-Schritt | Stadtwege und harte Außenflächen | Kenney Impact Sounds 1.0, CC0-1.0 |
-| Zelt-Reißverschluss öffnen | Growzelt öffnen | Projekt-eigene Synthese |
-| Zelt-Reißverschluss schließen | Growzelt schließen | Projekt-eigene Synthese |
-| UI-Bestätigung | Erfolgreiche Shop-/Academy-Aktion | Projekt-eigene Synthese |
-| UI-Fehler | Fehlgeschlagene Shop-/Growroom-Aktion | Projekt-eigene Synthese |
-| Level-up | Erfolgreiches Academy-Prüfungsergebnis | Projekt-eigene Synthese |
-| Saat pflanzen | Erfolgreiche Pflanzaktion im Growroom | Projekt-eigene Synthese |
-| Wasser-Splash | Erfolgreiche Gießaktion im Growroom | Projekt-eigene Synthese |
-| Lüfter-Schalter | Erfolgreiche Lüfter-Umschaltung im Growroom | Projekt-eigene Synthese |
+Laminat und Kies sind vorgemerkte Welt-Oberflächen und werden erst in die Runtime aufgenommen, wenn Szene/Trigger und QA-Dateien existieren. Holz ist kein Ersatzmaterial.
 
-Die Generator-Pipeline erstellt zehn projekt-eigene SFX (vier Zipper-Varianten und sechs Einzel-Cues). Dazu kommen vier ausgewählte Kenney-Footstep-Dateien (je zwei Holz und Beton). Insgesamt sind derzeit 14 Audio-QA-Datensätze vorhanden. Zusätzlich benötigt werden Laminat-Footsteps für Innenräume und Kies-Footsteps für den Stadtpark; diese sind noch nicht beschafft und dürfen nicht durch Holz-Footsteps ersetzt werden.
+### Growroom und UI
+- Zelt-Reißverschluss öffnen/schließen, jeweils kurz/lang.
+- Saat pflanzen, Wasser-Splash und Lüfter-Schalter.
+- UI-Bestätigung, UI-Fehler und Level-up.
 
-## 2. Lizenz- und Herkunftsregeln
+Der aktuelle technische Bestand umfasst 10 projekt-eigene Original-SFX und 4 Kenney-CC0-Footsteps = 14 QA-Datensätze. Nach Ergänzung von Laminat und Kies sind 18 Footstep-QA-Datensätze vorgesehen, sofern je zwei Takes pro Oberfläche vorliegen.
 
-- Kenney Impact Sounds 1.0: CC0-1.0. Original-Lizenzdatei, Pack-URL, Archiv-Hash, Einzeldatei-Hashes und Zuordnung der vier übernommenen Footsteps sind dokumentiert.
-- Projekt-eigene Synthese: GrowCrafter-Academy-Code erzeugt die Audiodaten deterministisch ohne Drittanbieter-Samples. Generator, Lizenztext, Quellen-URL und SHA-256 werden in Manifest und QA-Metadaten dokumentiert.
-- Jeder Audio-QA-Datensatz muss eine individuelle, vollständige Provenienz mit Quelle, Creator, Lizenz, Lizenz-URL und SHA-256 haben.
-- Ungeklärte Herkunft oder fehlende eindeutige Spielverwendung führt zur Entfernung, nicht zur vorsorglichen Aufnahme.
-- Technische QA ist keine Hörfreigabe. Kein _OK und keine Runtime-Promotion ohne ausdrückliche Nutzerfreigabe.
+## 2. Erzeugungsprinzipien
 
-## 3. Zentrale Pipeline und Hörprobe
+Die Synthese bleibt projekt-eigen, deterministisch und ohne Drittanbieter-Samples. Foley-Generatoren kombinieren gezielt:
+- **Transient:** kurzer Kontakt/Anschlag mit kontrolliertem Attack und Decay.
+- **Materialbett:** gefiltertes, zeitlich geformtes Rauschen für Stoff, Erde, Wasser oder mechanische Reibung.
+- **Resonanz:** wenige gedämpfte Teilkomponenten statt eines dominanten Dauertons.
+- **Mikrovariation:** deterministische Ereignispositionen, Pegel und Filterbereiche über Seed.
+- **Kontext:** Dauer und Frequenzbild richten sich nach dem konkreten Spielereignis.
 
-Einzige aktive Erzeugungs-Action: **AUDIO · Build Original MVP SFX Candidates**  
-Workflow: .github/workflows/audio-build-original-mvp-sfx.yml
+Kein künstlicher Ton-Sweep als Ersatz für mechanisches, flüssiges oder körniges Foley. Tonale UI-Cues sind zulässig, wenn sie als bewusstes Interface-Signal erkennbar sind.
 
-Der Push auf die relevanten Generator-/Workflow-Dateien startet automatisch:
-1. deterministische Erzeugung der zehn aktiven Original-SFX;
-2. technische Verarbeitung in QA-OGG mit 44,1 kHz;
-3. individuelle Provenienz- und SHA-256-Anreicherung;
-4. Erstellung einer einzigen Hörprobe mit zwölf Stichproben (zwei Footsteps, vier Zipper-Varianten und sechs UI-/Growroom-Cues).
+## 3. Technische Verarbeitung und QA
 
-Die zusammengefasste Hörprobe wird ausschließlich als GitHub-Actions-Artefakt veröffentlicht und nicht als Game-Asset eingecheckt. Sie enthält kurze Pausen zwischen den Cues, damit der Nutzer nur eine Datei anhören muss.
+- Ausgabeformat: mono, 44,1 kHz, OGG/Vorbis.
+- Quelle: deterministische WAV-Dateien mit individuellen SHA-256-Hashes.
+- Prozessierung: Stille trimmen, Pegel/Headroom kontrollieren, dekodierte Ausgabe prüfen und QA-Metadaten dokumentieren.
+- One-Shots erhalten Peak-Headroom; kurze One-Shots werden nicht blind mit einem Musik-LUFS-Ziel normalisiert.
+- Technische Regressionen prüfen Determinismus, Nicht-Stille, Dauer, Signalpegel und Unterschiede zwischen Varianten.
+- Ein technischer Test ersetzt niemals die Hörprüfung.
+- Jede Datei bleibt `QA`; kein `_OK` und keine Runtime-Promotion ohne ausdrückliche Nutzerfreigabe.
 
-## 4. Runtime- und Wiedergabearchitektur
+## 4. Offizielle technische Referenzen
 
-- AudioService enthält nur die zehn aktuell ausgelösten Cue-Familien.
-- Holz-Footsteps nutzen je zwei Kenney-CC0-Takes ausschließlich für die Treppe im Growshop zum Seedshop.
-- Beton-Footsteps nutzen je zwei Kenney-CC0-Takes für Stadtwege und harte Außenflächen.
-- Laminat-Footsteps sind für Innenräume und Kies-Footsteps für den Stadtpark vorgesehen; beide Oberflächen benötigen noch lizenzgeprüfte Quellen und eigene QA-Takes.
-- Vier unabhängige SFX-Player und die bestehende Round-Robin-Zuteilung bleiben erhalten.
-- Der Runtime-Audio-Ordner bleibt leer, bis die Hörfreigabe und anschließende Promotion erfolgen.
-- Musik, Radio, Ambience-Loops, Geräte-Motor-Loops und Voice/TTS sind nicht Teil des MVP-Audio-Umfangs. Musik/Radio sind Post-MVP; Voice/TTS folgt erst nach Abschluss des SFX-MVP.
+Die aktuelle Implementierung nutzt SciPy und FFmpeg. Die Optimierung orientiert sich an deren offiziellen Dokumentationen:
+- SciPy empfiehlt Second-Order Sections (SOS) für numerisch robuste IIR-Filter; siehe [butter](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.butter.html) und [sosfilt](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.sosfilt.html).
+- `sosfiltfilt` filtert vorwärts/rückwärts und vermeidet Phasenverschiebung; für zeitkritische Transienten bleibt die Wahl des Filterverfahrens bewusst cue-spezifisch: [SciPy sosfiltfilt](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.sosfiltfilt.html).
+- FFmpeg `loudnorm` implementiert EBU R128 Loudness-Normalisierung und True-Peak-Begrenzung. Das ist für geeignete längere Inhalte sinnvoll, aber kein pauschales Lautheitsziel für kurze Foley-One-Shots: [FFmpeg Filters](https://ffmpeg.org/ffmpeg-filters.html#loudnorm).
 
-## 5. Ausgeschlossene Altbestände
+## 5. Runtime und Lizenz
 
-Nicht benötigte oder nicht eindeutig lizenzierte SFX, Gras-Footsteps, Glas-/Tür-/Fall-Impacts, alte Musikdateien, Sample-Kataloge, Lüfter-Motor-/Loop-Varianten sowie zusätzliche Wasser-, Ernte-, Dünger- und Controller-Sounds wurden aus dem aktiven Audio-Bestand entfernt. Separate Beschaffungs- und Musik-Workflows wurden stillgelegt. Es gibt keine parallelen Audio-Kataloge.
+- AudioService, vier unabhängige SFX-Player und Round-Robin bleiben erhalten.
+- Kenney Impact Sounds 1.0 wird mit CC0-1.0 und dokumentierten Einzeldatei-Hashes geführt.
+- Eigene Synthese: Generatorversion, Lizenztext, Quelle und SHA-256 werden pro QA-Datei dokumentiert.
+- Runtime-Audio bleibt leer, bis Hörfreigabe und separate Promotion erfolgen.
+- Musik/Radio, Ambience-Loops und Voice/TTS bleiben außerhalb des MVP.
+
+## 6. Aktive Pipeline
+
+Einzige aktive Action: **AUDIO · Build Original MVP SFX Candidates**  
+Workflow: `.github/workflows/audio-build-original-mvp-sfx.yml`
+
+Push auf Generator-/Test-/Workflow-Dateien startet automatisch die Kandidatenerzeugung, Verarbeitung, Provenienzprüfung, Regressionstests und Veröffentlichung einer einzigen kompakten Hörprobe als Actions-Artefakt.
