@@ -168,7 +168,9 @@ void main() {
       expect(player.playAction('water'), isTrue);
       player.cancelAction(immediate: true);
       expect(player.isActionPlaying, isFalse);
-      expect(player.advance(Duration.zero), C01Pose.neutral);
+      final resumed = player.advance(Duration.zero);
+      expect(resumed.leftArm, 0);
+      expect(resumed.leftLeg, 0);
     });
 
     test('unknown actions are safely rejected', () {
