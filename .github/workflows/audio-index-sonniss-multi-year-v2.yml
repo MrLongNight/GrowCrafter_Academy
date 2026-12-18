@@ -24,7 +24,7 @@ jobs:
       - name: Run selector regression tests
         working-directory: tool/assets
         run: python -m unittest test_sonniss_audio_catalog.py
-      - name: Index 2023 + 2026 official tracklists and ZIP central directories using byte ranges
+      - name: Index official 2026 tracklist and ZIP central directories using byte ranges
         run: python tool/assets/sonniss_audio_catalog.py
       - name: Enforce metadata-only operation
         run: |
