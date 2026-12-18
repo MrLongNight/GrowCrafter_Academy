@@ -154,6 +154,18 @@ void main() {
         GrowshopFailure.notOwned,
       );
 
+      // Equipment product IDs survive the canonical save/load round trip.
+      final restored = GameState.fromJson(state.toJson());
+      expect(restored.room.tent, 'tent_t1_01');
+      expect(
+        restored.room.equipment.items['lamp']?.attributes['sourceProductId'],
+        'led_t1_01',
+      );
+      expect(
+        restored.room.equipment.items['exhaust']?.attributes['sourceProductId'],
+        'vent_t1_01',
+      );
+
       // B1 Fix: Fan control works directly with AcademySkillTree unlocks!
       final ctx = ActionContext(realNowUtc: now, utcOffset: Duration.zero);
       final fanRes = PlayerActions.setFan(
