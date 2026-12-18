@@ -65,6 +65,19 @@ class CityMapImportTests(unittest.TestCase):
             result = validate_and_import(source, base / "game_assets", dry_run=True)
             self.assertEqual(result["asset_count"], 15)
 
+    def test_accepts_screen_fx_with_edge_streaks_on_predominantly_black_canvas(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            source = self.make_package(base / "source")
+            spec = ASSET_SPECS["l4_fx_rain"]
+            image = Image.new("RGB", (320, 180), (0, 0, 0))
+            draw = ImageDraw.Draw(image)
+            draw.line((319, 0, 300, 179), fill=(90, 90, 90), width=3)
+            draw.line((0, 0, 0, 179), fill=(70, 70, 70), width=2)
+            image.save(source / spec["source_filename"], quality=95)
+            result = validate_and_import(source, base / "game_assets", dry_run=True)
+            self.assertEqual(result["asset_count"], 15)
+
     def test_rejects_non_black_screen_fx_background(self):
         with tempfile.TemporaryDirectory() as temp:
             base = Path(temp)
