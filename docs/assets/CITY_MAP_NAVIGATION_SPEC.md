@@ -260,7 +260,7 @@ Der aktuelle Importer akzeptiert genau die 15 im Manifest deklarierten Assets ei
 ## MAP-01 – Integrationsstand (18.12.2026)
 
 - `lib/ui/game/city_map_screen.dart` zeigt das vorhandene Master-Artwork und fünf aktive MVP-Ziele: Wohnung (`S03`), Growshop (`S01`), Seedshop (`S02`), Warenlager (`S09`) und Entsorgungsstation (`S10`).
-- `WorldStageScreen` öffnet die eigene Kartenroute über den HUD-Shortcut. Die App-Routen führen S01/S02 in die bestehenden Shop-Screens und die übrigen Ziele in die aktive World-Szene.
+- `WorldStageScreen` öffnet die eigene Kartenroute über den HUD-Shortcut. Die App-Routen führen S01/S02 in die bestehenden Shop-Screens und die übrigen Ziele in die aktive World-Szene. S10 bleibt bis zum echten Save-State-Nachweis von mehr als 50 g trockener Ernte deaktiviert und zeigt den lokalisierten Freischaltgrund.
 - Das Masterbild wird zunächst als Review-Vorschau aus `game_assets/scenes/city_map/l1_base/` gebündelt. Es wurde nicht in `game_assets/runtime/manifest.json` als approved eingetragen; visuelle Prüfung und Runtime-Freigabe bleiben getrennt.
 - Die fünf Hotspot-Koordinaten sind provisorische Startwerte. Vor Release müssen sie anhand des tatsächlichen Masterbilds kalibriert und auf 16:9-Smartphone-/Tablet-Layouts visuell geprüft werden.
 - S05–S08 sind noch nicht als aktive `SceneId`-Ziele implementiert. Die Karte darf sie deshalb nicht als navigierbare Ziele vortäuschen. S04 bleibt ein Innenraumzugang über die Wohnungs-/Home-Landmarke.
