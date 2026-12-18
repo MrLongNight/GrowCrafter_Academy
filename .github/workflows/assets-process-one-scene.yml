@@ -140,30 +140,17 @@ jobs:
           set -uo pipefail
           mkdir -p build
           set +e
+          folder_args=(--folder-id "1LCEfE12TT5wLepw6aqlqmcrJuBkD3yPb")
+          if [[ "$SCENE_ID" == "S08_stadtpark" ]]; then
+            # The supplied S08 link points directly to the scene folder, not the shared Drive root.
+            folder_args=(--folder-id "1vov9oKKXZAclQNyD7powsxxQa86aBTQY" --folder-is-scene)
+          fi
           python tool/assets/sync_drive_transfer.py \
-            --folder-id "1LCEfE12TT5wLepw6aqlqmcrJuBkD3yPb" \
+            "${folder_args[@]}" \
             --root game_assets \
             --workdir build/drive-transfer \
             --qa-dir build/asset-qa \
             --scene-id "$SCENE_ID" 2>&1 | tee build/drive_download.log
-          download_status=${PIPESTATUS[0]}
-          set -e
-          if [[ "$download_status" -ne 0 ]]; then
-            {
-              echo "## Fehlerursache: Szenen-Transfer (Download / Manifest / Zuordnung)"
-              echo ""
-              echo "**Szenen-ID:** $SCENE_ID"
-              echo ""
-              echo "**Exitcode:** $download_status"
-              echo ""
-              echo "**Konkrete Fehlermeldung (letzte Logzeilen):**"
-              echo "--- LOG START ---"
-              tail -n 35 build/drive_download.log
-              echo "--- LOG ENDE ---"
-            } >> build/step_failure_diagnosis.md
-            echo "::error title=Szenen-Transfer fehlgeschlagen::$(tail -n 1 build/drive_download.log)"
-            exit "$download_status"
-          fi
       - name: Import and compile the already-synced scene documents
         id: import_documents
         run: |
