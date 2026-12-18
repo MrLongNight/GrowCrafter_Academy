@@ -72,6 +72,15 @@ class CityMapImportTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "expected exactly one"):
                 validate_and_import(source, base / "game_assets", dry_run=True)
 
+
+    def test_rejects_ambiguous_source(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            source = self.make_package(base / "source")
+            Image.new("RGB", (320, 180)).save(source / "city_master_original.webp")
+            with self.assertRaisesRegex(ValueError, "expected exactly one"):
+                validate_and_import(source, base / "game_assets", dry_run=True)
+
     def test_rejects_unknown_image_files(self):
         with tempfile.TemporaryDirectory() as temp:
             base = Path(temp)
