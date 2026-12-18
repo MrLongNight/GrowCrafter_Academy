@@ -47,12 +47,27 @@ def _loudnorm_measure(source,target):
 def _channels_for(path):
     return 2 if "music" in {p.lower() for p in path.parts} else 1
 
+def _oneshot_gain_db(peak_dbfs, mean_dbfs, target_rms_dbfs=-22.0,
+                    peak_ceiling_dbfs=-3.0, max_gain_db=18.0):
+    """Balance one-shot body level while preserving transient headroom."""
+    if peak_dbfs == float("-inf") or mean_dbfs == float("-inf"):
+        raise ValueError("komplette Stille")
+    return min(
+        max_gain_db,
+        target_rms_dbfs - mean_dbfs,
+        peak_ceiling_dbfs - peak_dbfs,
+    )
+
+
 def _run_ffmpeg(source,out,kind,channels,target=None):
     if kind=="oneshot":
-        maximum,_,_=_volume_stats(source)
-        if maximum==float("-inf"): raise ValueError("komplette Stille")
-        gain=max(-24.0,min(24.0,-2.0-maximum))
-        print(f"[audio-qa] {source.name}: source_peak={maximum:.2f} dBFS, gain={gain:.2f} dB")
+        maximum,average,_=_volume_stats(source)
+        gain=_oneshot_gain_db(maximum,average)
+        print(
+            f"[audio-qa] {source.name}: source_peak={maximum:.2f} dBFS, "
+            f"source_rms={average:.2f} dBFS, gain={gain:.2f} dB "
+            "(target_rms=-22.0 dBFS, peak_ceiling=-3.0 dBFS)"
+        )
         filters=f"silenceremove=start_periods=1:start_threshold=-55dB:start_silence=0.02:stop_periods=1:stop_threshold=-55dB:stop_silence=0.05,volume={gain:.2f}dB"
     else:
         values=_loudnorm_measure(source,target)
@@ -141,7 +156,7 @@ def process_file(source):
                 "status":"FAIL","reason":str(exc)}
         return failed,record,str(exc)
 
-AUDIO_PROCESSOR_VERSION = "1.1.0"
+AUDIO_PROCESSOR_VERSION = "1.2.0"
 
 
 def _audio_params_hash(info, source):
