@@ -1757,15 +1757,15 @@
     "style": "Modern clean 2D adult comic / cartoon game art (#3B2A20 outlines, 1-tone flat cel shading, top-left light)",
     "total_assets": 28,
     "reused_shared_assets": {
-      "source_scene": "S06_stadtstrasse_01",
+      "source_scene": "S06_stadtstrasse_02",
       "l0_skies": [
-        "game_assets/scenes/S06_stadtstrasse_01/l0_behind/sky_day__full__raw_NEW.png",
-        "game_assets/scenes/S06_stadtstrasse_01/l0_behind/sky_evening__full__raw_NEW.png",
-        "game_assets/scenes/S06_stadtstrasse_01/l0_behind/sky_night__full__raw_NEW.png",
-        "game_assets/scenes/S06_stadtstrasse_01/l0_behind/sky_rain__full__raw_NEW.png"
+        "game_assets/scenes/S06_stadtstrasse_02/l0_behind/sky_day__full__raw_NEW.png",
+        "game_assets/scenes/S06_stadtstrasse_02/l0_behind/sky_evening__full__raw_NEW.png",
+        "game_assets/scenes/S06_stadtstrasse_02/l0_behind/sky_night__full__raw_NEW.png",
+        "game_assets/scenes/S06_stadtstrasse_02/l0_behind/sky_rain__full__raw_NEW.png"
       ],
-      "l4_heavy_rain_fx": "game_assets/scenes/S06_stadtstrasse_01/l4_fx_light/rain_overlay__full__raw_NEW.png",
-      "notes": "Keine eigenen L0-Himmelbilder in S08_stadtpark: Der flache hellblaue Himmelsstreifen (obere ~22-26%) der Clean Plate wird ausgestanzt und rendert die vorhandenen Himmel aus S06_stadtstrasse_01 (oder Code-Farbverlaeufe)."
+      "l4_heavy_rain_fx": "game_assets/scenes/S06_stadtstrasse_02/l4_fx_light/rain_overlay__full__raw_NEW.png",
+      "notes": "Keine eigenen L0-Himmelbilder in S08_stadtpark: Der flache hellblaue Himmelsstreifen (obere ~22-26%) der Clean Plate wird ausgestanzt und rendert die vorhandenen Himmel aus S06_stadtstrasse_02 (oder Code-Farbverlaeufe)."
     },
     "gameplay_zones_normalized": {
       "patrol_lane_y": 0.9,
