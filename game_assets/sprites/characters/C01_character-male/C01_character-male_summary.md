@@ -4,7 +4,7 @@
 - **Bezeichnung:** Spieler-Charakter (Männlich) – Modulares 2D-Cutout-Rig
 - **Repository-Basisverzeichnis:** `game_assets/sprites/charaktere/C01_character-male/`
 - **Referenz-Canvas:** `1920×1080` (16:9) · **Ziel-Standhöhe:** `480 px` (~44 % Bildhöhe)
-- **Quellformat / Zielformat:** `.png` → `.webp`
+- **Repo-Masterformat / Runtimeformat:** `.webp` (verlustfreie Repo-Kopie) → `.webp` (freigestellte Runtime-Assets)
 - **Asset-Umfang:** **7 Sprite-Sheets** (**81 Einzel-Zellen** gesamt: Körper, 4 Köpfe, 20 Handposen, 48 Gesichtsteile über 3 Perspektiven)
 
 ---
@@ -29,3 +29,7 @@
 - **Perspektiv-Wechsel (`view_modes`):** Alle drei Gesichts-Sheets (`face_parts_3q`, `face_parts_front`, `face_parts_side`) verwenden exakt dieselben 16 logischen Zell-Keys (`eyes_neutral`, `eyes_blink`, …, `mouth_shock_o`). Beim Wechsel zwischen `three_quarter`, `front_portrait` und `side_profile` muss im Code lediglich das aktive Face-Sheet umgeschaltet werden.
 - **Symmetrie & Tint:** Alle Master-Teile blicken nach rechts; für Blickrichtung links wird ausschließlich `root.scale.x = -1` gespiegelt. Hintere Gliedmaßen (`leg_back_*`, `arm_back_*`) nutzen dieselben Sprites mit Abdunklungs-Tint `#CFCFCF`.
 - **Keying:** Alle 7 Sheets liegen auf reinem Magenta (`#FF00FF`) und werden über die Asset-Pipeline (`process_game_assets.py`) freigestellt und als `.webp` exportiert.
+
+## WebP-Masterkopien (2026-12-18)
+
+Alle sieben Master-Sheets liegen zusätzlich als verlustfreie WebP-Dateien im Repository. Die WebP-Dateien wurden pixelgenau gegen die dekodierten JPG-Quellen geprüft (identische Abmessungen und RGB-Pixel). Die JPG-Originale bleiben unverändert als Quellarchiv erhalten; die freigegebenen `*_OK.webp`-Runtime-Dateien wurden nicht ersetzt.
