@@ -70,8 +70,8 @@ jobs:
             ffmpeg -hide_banner -loglevel error -y -f lavfi -i anullsrc=r=44100:cl=mono -t 0.45 -c:a pcm_s16le "$probe/silence_$i.wav"
             printf "file '%s'\n" "$probe/silence_$i.wav" >> "$probe/list.txt"
           done
-          ffmpeg -hide_banner -loglevel error -y -f concat -safe 0 -i "$probe/list.txt" -c:a libvorbis -q:a 5 game_assets/audio/sfx/MVP-SFX-REVIEW-PROBE.ogg
-          cat > game_assets/audio/sfx/MVP-SFX-REVIEW-PROBE.txt <<'EOF'
+          ffmpeg -hide_banner -loglevel error -y -f concat -safe 0 -i "$probe/list.txt" -c:a libvorbis -q:a 5 ${{ runner.temp }}/audio-probe/MVP-SFX-REVIEW-PROBE.ogg
+          cat > $probe/MVP-SFX-REVIEW-PROBE.txt <<'EOF'
           MVP SFX listening probe – QA only, not runtime-approved.
           Order: wood footstep (Kenney CC0), concrete footstep (Kenney CC0),
           zipper open short, zipper open long, zipper close short, zipper close long,
