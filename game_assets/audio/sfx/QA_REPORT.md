@@ -1,43 +1,18 @@
 # Audio QA Report
 
 
-- SKIP door_close_001__oneshot_NEW.ogg: processed sibling already exists
-- SKIP door_close_002__oneshot_NEW.ogg: processed sibling already exists
-- SKIP door_close_003__oneshot_NEW.ogg: processed sibling already exists
-- SKIP door_close_004__oneshot_NEW.ogg: processed sibling already exists
-- SKIP footstep_concrete_001__oneshot_NEW.ogg: processed sibling already exists
-- SKIP footstep_concrete_002__oneshot_NEW.ogg: processed sibling already exists
-- SKIP footstep_concrete_003__oneshot_NEW.ogg: processed sibling already exists
-- SKIP footstep_concrete_004__oneshot_NEW.ogg: processed sibling already exists
-- SKIP footstep_concrete_005__oneshot_NEW.ogg: processed sibling already exists
-- SKIP footstep_grass_001__oneshot_NEW.ogg: processed sibling already exists
-- SKIP footstep_grass_002__oneshot_NEW.ogg: processed sibling already exists
-- SKIP footstep_grass_003__oneshot_NEW.ogg: processed sibling already exists
-- SKIP footstep_grass_004__oneshot_NEW.ogg: processed sibling already exists
-- SKIP footstep_grass_005__oneshot_NEW.ogg: processed sibling already exists
-- SKIP footstep_wood_001__oneshot_NEW.ogg: processed sibling already exists
-- SKIP footstep_wood_002__oneshot_NEW.ogg: processed sibling already exists
-- SKIP footstep_wood_003__oneshot_NEW.ogg: processed sibling already exists
-- SKIP footstep_wood_004__oneshot_NEW.ogg: processed sibling already exists
-- SKIP footstep_wood_005__oneshot_NEW.ogg: processed sibling already exists
-- SKIP level_up__oneshot_NEW.ogg: processed sibling already exists
-- SKIP lever_pull__oneshot_NEW.ogg: processed sibling already exists
-- SKIP soft_fall_001__oneshot_NEW.ogg: processed sibling already exists
-- SKIP soft_fall_002__oneshot_NEW.ogg: processed sibling already exists
-- SKIP soft_fall_003__oneshot_NEW.ogg: processed sibling already exists
-- SKIP ui_cancel__oneshot_NEW.ogg: processed sibling already exists
-- SKIP ui_click__oneshot_NEW.ogg: processed sibling already exists
-- SKIP ui_confirm__oneshot_NEW.ogg: processed sibling already exists
-- SKIP ui_error__oneshot_NEW.ogg: processed sibling already exists
-- SKIP ui_menu_open__oneshot_NEW.ogg: processed sibling already exists
-- SKIP ui_popup__oneshot_NEW.ogg: processed sibling already exists
-- SKIP water_pour__oneshot_NEW.ogg: processed sibling already exists
-- SKIP water_splash__oneshot_NEW.ogg: processed sibling already exists
-- SKIP window_glass_impact_heavy_001__oneshot_NEW.ogg: processed sibling already exists
-- SKIP window_glass_impact_heavy_002__oneshot_NEW.ogg: processed sibling already exists
-- SKIP window_glass_impact_heavy_003__oneshot_NEW.ogg: processed sibling already exists
-- SKIP window_glass_impact_light_001__oneshot_NEW.ogg: processed sibling already exists
-- SKIP window_glass_impact_light_002__oneshot_NEW.ogg: processed sibling already exists
-- SKIP window_glass_impact_light_003__oneshot_NEW.ogg: processed sibling already exists
-- SKIP window_glass_impact_light_004__oneshot_NEW.ogg: processed sibling already exists
-- SKIP window_glass_impact_light_005__oneshot_NEW.ogg: processed sibling already exists
+- QA footstep_concrete_006__oneshot_NEW.ogg: footstep_concrete_006_oneshot_QA.ogg
+- QA footstep_concrete_007__oneshot_NEW.ogg: footstep_concrete_007_oneshot_QA.ogg
+- QA footstep_concrete_008__oneshot_NEW.ogg: footstep_concrete_008_oneshot_QA.ogg
+- QA footstep_concrete_009__oneshot_NEW.ogg: footstep_concrete_009_oneshot_QA.ogg
+- QA footstep_concrete_010__oneshot_NEW.ogg: footstep_concrete_010_oneshot_QA.ogg
+- QA footstep_grass_006__oneshot_NEW.ogg: footstep_grass_006_oneshot_QA.ogg
+- QA footstep_grass_007__oneshot_NEW.ogg: footstep_grass_007_oneshot_QA.ogg
+- QA footstep_grass_008__oneshot_NEW.ogg: footstep_grass_008_oneshot_QA.ogg
+- QA footstep_grass_009__oneshot_NEW.ogg: footstep_grass_009_oneshot_QA.ogg
+- QA footstep_grass_010__oneshot_NEW.ogg: footstep_grass_010_oneshot_QA.ogg
+- QA footstep_wood_006__oneshot_NEW.ogg: footstep_wood_006_oneshot_QA.ogg
+- QA footstep_wood_007__oneshot_NEW.ogg: footstep_wood_007_oneshot_QA.ogg
+- QA footstep_wood_008__oneshot_NEW.ogg: footstep_wood_008_oneshot_QA.ogg
+- QA footstep_wood_009__oneshot_NEW.ogg: footstep_wood_009_oneshot_QA.ogg
+- QA footstep_wood_010__oneshot_NEW.ogg: footstep_wood_010_oneshot_QA.ogg

@@ -2275,6 +2275,171 @@
         "scenes/S04_schlafzimmer_growzelt/l4_fx_light/window_sunbeams_morning_full"
       ],
       "processed_at": "2026-12-16T23:46:06+00:00"
+    },
+    "audio/sfx/footstep_concrete_006__oneshot_NEW.ogg": {
+      "sha256": "d7267e183067757c92c169de2a379abea592cfca6b39bb2e8feea15221ad79fe",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/footstep_concrete_006_oneshot_QA.ogg"
+      ],
+      "output_sha256": "b92626b25104b586973e181216f50d484225a55005df34eb02922580d0fcd30a",
+      "processed_at": "2026-12-18T06:00:28.303220+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/footstep_concrete_007__oneshot_NEW.ogg": {
+      "sha256": "507a75eb19b897087855a3be3cf11a12d7fa37d143ad535eeebe0b8031c7325d",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/footstep_concrete_007_oneshot_QA.ogg"
+      ],
+      "output_sha256": "d2ca30d04b8a0e5973853f4072b9ae82c030497d8b4deccb4e04a8378918536d",
+      "processed_at": "2026-12-18T06:00:28.564201+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/footstep_concrete_008__oneshot_NEW.ogg": {
+      "sha256": "b21fa546d74941196b25da8a20b7010abd8c05c4fcf93545d1f344e66a664e13",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/footstep_concrete_008_oneshot_QA.ogg"
+      ],
+      "output_sha256": "bf4af633382b35ec0cfd87fe4138abb5d74260c102f3f66e1c244986ee7bcfc4",
+      "processed_at": "2026-12-18T06:00:28.825388+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/footstep_concrete_009__oneshot_NEW.ogg": {
+      "sha256": "8b513c2f0316324060b9174b8f28df6c2147418c506e6a53b77f18e149a5547b",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/footstep_concrete_009_oneshot_QA.ogg"
+      ],
+      "output_sha256": "cb24b11898d32f3441125bc523e6912bfb55554d2ff5ecddd9b39ea8e03b1c62",
+      "processed_at": "2026-12-18T06:00:29.084026+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/footstep_concrete_010__oneshot_NEW.ogg": {
+      "sha256": "24dd8db2413e5b81ad181e1205c12a1c7801da5f85715d471b92a4b2f632e45e",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/footstep_concrete_010_oneshot_QA.ogg"
+      ],
+      "output_sha256": "9e71b337353d501e499d23ba9e258cb323aad265abfcf4f9c57982f15e70eefd",
+      "processed_at": "2026-12-18T06:00:29.339506+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/footstep_grass_006__oneshot_NEW.ogg": {
+      "sha256": "9d49497777405d78d7cf7f2888e28277f3a23192300cfd1d79d54876b20f479f",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/footstep_grass_006_oneshot_QA.ogg"
+      ],
+      "output_sha256": "7d5c284fd81d53685b3ab43440de1e54cedd875d0cb75b0958f7db38e113ca5f",
+      "processed_at": "2026-12-18T06:00:29.602307+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/footstep_grass_007__oneshot_NEW.ogg": {
+      "sha256": "fb28781bd22b2eefdc14077f1adf5c94d7fe9c3a130194633b55f3e0d39d9f04",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/footstep_grass_007_oneshot_QA.ogg"
+      ],
+      "output_sha256": "d947be8e7f58ff0389408a4e2973cebe17d5c0cdbe57019d9a5e1ddf614ff36d",
+      "processed_at": "2026-12-18T06:00:29.873535+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/footstep_grass_008__oneshot_NEW.ogg": {
+      "sha256": "73a520139f5be716a403bfe9c80e0e94d1e61d8e9de04a354b336392164b53dc",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/footstep_grass_008_oneshot_QA.ogg"
+      ],
+      "output_sha256": "1550dbf32faac76cbc5264da8b8fd2d35e36c84665b958f4a85c27f32dc67d94",
+      "processed_at": "2026-12-18T06:00:30.136588+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/footstep_grass_009__oneshot_NEW.ogg": {
+      "sha256": "0546e1d8ab2def714425701a18bd34c5ee2794b12e858e5b595aabcf38a34137",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/footstep_grass_009_oneshot_QA.ogg"
+      ],
+      "output_sha256": "8ae47ae69073118e725f870b340aa1fae7383de88ccee2385d1feee653815d82",
+      "processed_at": "2026-12-18T06:00:30.406428+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/footstep_grass_010__oneshot_NEW.ogg": {
+      "sha256": "086fd4ab3546a507ea5f5c759a9a10e535c95ade13705c238bc0eeffd7d4e8ba",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/footstep_grass_010_oneshot_QA.ogg"
+      ],
+      "output_sha256": "51809254460161d7a1b6df15a0de19d97e3eb391db85a9ce9c4dfc5b4db5ecb7",
+      "processed_at": "2026-12-18T06:00:30.677782+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/footstep_wood_006__oneshot_NEW.ogg": {
+      "sha256": "5f1c252942a220d658121bd9417448cd19649ded9fff2ff15f6e50899373ce8e",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/footstep_wood_006_oneshot_QA.ogg"
+      ],
+      "output_sha256": "2f8ebbaf0674e5a0cfd6add61451849efb9c024ec564653ee35fd967b096f405",
+      "processed_at": "2026-12-18T06:00:30.949794+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/footstep_wood_007__oneshot_NEW.ogg": {
+      "sha256": "e4f68e1c9fd55b4dc8ca89ed2bbab6f200171bc54bdc18aa96b80d8e7336f462",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/footstep_wood_007_oneshot_QA.ogg"
+      ],
+      "output_sha256": "6b6dd731aee0fa0190cb045e2f89d0aae46ca78b9c83dbaf461bcf51c520b833",
+      "processed_at": "2026-12-18T06:00:31.212539+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/footstep_wood_008__oneshot_NEW.ogg": {
+      "sha256": "9ff095b05cee5eec40b081defe3f0eef7232bb16d4865ce03b9f6dbab875cfdd",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/footstep_wood_008_oneshot_QA.ogg"
+      ],
+      "output_sha256": "0c5adb5d4fddf860c1af75be64ce6a140c97e9c2a90b5d177f910dd64add5875",
+      "processed_at": "2026-12-18T06:00:31.470550+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/footstep_wood_009__oneshot_NEW.ogg": {
+      "sha256": "2a68a083daa9eda08fed0ea5da5280dfbe0de226196c576be02f95259dd139d9",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/footstep_wood_009_oneshot_QA.ogg"
+      ],
+      "output_sha256": "3ae91d9a95cf6e6cb2ee4e03b3acbaf3cb554afdf92daf48530741427522394d",
+      "processed_at": "2026-12-18T06:00:31.730918+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/footstep_wood_010__oneshot_NEW.ogg": {
+      "sha256": "b33e0854e2b3f6b6492e25c25ef8f90447a332f7c6bb25dd02edced9581d3441",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/footstep_wood_010_oneshot_QA.ogg"
+      ],
+      "output_sha256": "f97686b5491774e16dd3dd873e1345d954e182e21e4e6f876b3e1008090cf070",
+      "processed_at": "2026-12-18T06:00:31.994588+00:00",
+      "status": "QA"
     }
   }
 }
