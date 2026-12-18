@@ -91,8 +91,8 @@ final class CityMapScreen extends StatelessWidget {
                         _point(
                           context,
                           SceneId.s06Stadtstrasse02,
-                          left: mapConstraints.maxWidth * .53,
-                          top: mapConstraints.maxHeight * .30,
+                          left: mapConstraints.maxWidth * .48,
+                          top: mapConstraints.maxHeight * .19,
                           icon: Icons.shopping_bag_outlined,
                           disabledReason:
                               disabledReasons[SceneId.s06Stadtstrasse02],
