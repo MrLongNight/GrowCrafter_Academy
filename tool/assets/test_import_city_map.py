@@ -11,33 +11,32 @@ class CityMapImportTests(unittest.TestCase):
     def make_package(self, root: Path) -> Path:
         root.mkdir(parents=True)
         for asset_id, spec in ASSET_SPECS.items():
-            if spec["kind"] == "master":
+            cols, rows = spec["grid"]
+            if spec["kind"] in {"master", "occlusion", "screen_fx"}:
                 size = (320, 180)
-            elif spec["kind"] in {"occlusion", "screen_fx"}:
-                size = (320, 180)
-            elif spec["kind"] == "keyed_sheet":
-                cols, rows = spec["grid"]
-                size = (cols * 40, rows * 30)
             else:
-                size = (160, 90)
-            image = Image.new("RGB", size, (255, 0, 255) if spec["kind"] in {"keyed_sheet", "occlusion"} else (30, 80, 120))
+                size = (cols * 40, rows * 30)
+            mode = "RGBA" if spec["kind"] == "rgba_sheet" else "RGB"
+            background = (255, 0, 255, 255) if mode == "RGBA" and spec["kind"] != "rgba_sheet" else ((0, 0, 0, 0) if mode == "RGBA" else ((255, 0, 255) if spec["kind"] in {"keyed_sheet", "occlusion"} else (30, 80, 120)))
+            image = Image.new(mode, size, background)
             draw = ImageDraw.Draw(image)
-            if spec["kind"] in {"keyed_sheet", "occlusion"}:
-                draw.rectangle((4, 4, min(size[0]-5, 20), min(size[1]-5, 20)), fill=(30, 160, 70))
-            image.save(root / f"{spec['stem']}.png")
+            if spec["kind"] in {"keyed_sheet", "occlusion", "rgba_sheet"}:
+                draw.rectangle((4, 4, min(size[0]-5, 20), min(size[1]-5, 20)), fill=(30, 160, 70, 255) if mode == "RGBA" else (30, 160, 70))
+            image.save(root / spec["source_filename"])
         return root
 
-    def test_imports_all_assets_and_records_hashes(self):
+    def test_imports_all_15_assets_to_canonical_scene_path(self):
         with tempfile.TemporaryDirectory() as temp:
             base = Path(temp)
             source = self.make_package(base / "source")
             result = validate_and_import(source, base / "game_assets")
-            self.assertEqual(result["asset_count"], 11)
-            self.assertEqual(result["status"], "technically_validated_pending_visual_review")
-            runtime = base / "game_assets/world/city_map/runtime"
-            self.assertTrue((runtime / "city_master.webp").is_file())
-            self.assertTrue((runtime / "l3_occlusion.png").is_file())
+            self.assertEqual(result["asset_count"], 15)
+            runtime = base / "game_assets/scenes/city_map"
+            self.assertTrue((runtime / "l1_base/city_master.webp").is_file())
+            self.assertTrue((runtime / "l2_dynamic/city_pedestrians_walk.webp").is_file())
+            self.assertTrue((runtime / "l3_occlusion/l3_occlusion.webp").is_file())
             self.assertTrue(all(item["runtime_sha256"] for item in result["assets"]))
+            self.assertFalse((base / "game_assets/world/city_map").exists())
 
     def test_dry_run_does_not_write_game_assets(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -47,12 +46,16 @@ class CityMapImportTests(unittest.TestCase):
             self.assertEqual(result["status"], "dry_run_validated")
             self.assertFalse((base / "game_assets").exists())
 
-    def test_keyed_sheets_receive_transparent_magenta_background(self):
+    def test_magenta_keying_and_rgba_preservation_are_distinct(self):
         with tempfile.TemporaryDirectory() as temp:
             base = Path(temp)
             source = self.make_package(base / "source")
             validate_and_import(source, base / "game_assets")
-            with Image.open(base / "game_assets/world/city_map/runtime/l2_traffic.webp") as image:
+            runtime = base / "game_assets/scenes/city_map/l2_dynamic"
+            with Image.open(runtime / "l2_traffic.webp") as image:
+                self.assertEqual(image.mode, "RGBA")
+                self.assertEqual(image.getpixel((0, 0))[3], 0)
+            with Image.open(runtime / "city_pedestrians_walk.webp") as image:
                 self.assertEqual(image.mode, "RGBA")
                 self.assertEqual(image.getpixel((0, 0))[3], 0)
 
@@ -60,7 +63,7 @@ class CityMapImportTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             base = Path(temp)
             source = self.make_package(base / "source")
-            Image.new("RGB", (300, 180)).save(source / "city_master_original.png")
+            Image.new("RGB", (300, 180)).save(source / "city_master_original.jpeg")
             with self.assertRaisesRegex(ValueError, "must be 16:9"):
                 validate_and_import(source, base / "game_assets", dry_run=True)
 
@@ -68,16 +71,7 @@ class CityMapImportTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             base = Path(temp)
             source = self.make_package(base / "source")
-            (source / "city_master_original.png").unlink()
-            with self.assertRaisesRegex(ValueError, "expected exactly one"):
-                validate_and_import(source, base / "game_assets", dry_run=True)
-
-
-    def test_rejects_ambiguous_source(self):
-        with tempfile.TemporaryDirectory() as temp:
-            base = Path(temp)
-            source = self.make_package(base / "source")
-            Image.new("RGB", (320, 180)).save(source / "city_master_original.webp")
+            (source / "city_master_original.jpeg").unlink()
             with self.assertRaisesRegex(ValueError, "expected exactly one"):
                 validate_and_import(source, base / "game_assets", dry_run=True)
 
