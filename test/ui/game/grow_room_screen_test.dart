@@ -1,139 +1,139 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_test/flutter_test.dart';
-import 'package:growcrafter_academy/app/audio_service.dart';
-import 'package:growcrafter_academy/app/game_session.dart';
-import 'package:growcrafter_academy/core/jobs/job_def.dart';
-import 'package:growcrafter_academy/core/random/seeded_rng.dart';
-import 'package:growcrafter_academy/core/sim/equipment_setup.dart';
-import 'package:growcrafter_academy/core/sim/plant_state.dart';
-import 'package:growcrafter_academy/core/state/game_state.dart';
-import 'package:growcrafter_academy/core/time/clock.dart';
-import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
-import 'package:growcrafter_academy/ui/game/grow_room_screen.dart';
-import 'package:material_ui/material_ui.dart';
+impo  rt 'package:flutter_riverpod/flutter_riverpod.dart';
+  import 'package:flutter_test/flutter_test.dart';
+  import 'package:growcrafter_academy/app/audio_service.dart';
+  import 'package:growcrafter_academy/app/game_session.dart';
+  import 'package:growcrafter_academy/core/jobs/job_def.dart';
+  import 'package:growcrafter_academy/core/random/seeded_rng.dart';
+  import 'package:growcrafter_academy/core/sim/equipment_setup.dart';
+  import 'package:growcrafter_academy/core/sim/plant_state.dart';
+  import 'package:growcrafter_academy/core/state/game_state.dart';
+  import 'package:growcrafter_academy/core/time/clock.dart';
+  import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
+  import 'package:growcrafter_academy/ui/game/grow_room_screen.dart';
+  import 'package:material_ui/material_ui.dart';
 
-// Shift-boundary behavior uses an injected deterministic clock.
-void main() {
-  Future<ProviderContainer> pumpGrowRoom(
-    WidgetTester tester, {
-    String? jobId,
-    JobDef? currentJob,
-    Duration Function(DateTime utcInstant)? utcOffsetFor,
-    DateTime? nowUtc,
-    VoidCallback? onHapticFeedback,
-    ValueChanged<AudioCue>? onPlayAudio,
-  }) async {
-    final currentTime = nowUtc ?? DateTime.utc(2026, 12, 15, 10);
-    final initial = GameState.initial(
-      nowUtc: DateTime.utc(2026, 12, 15, 10),
-      rng: SeededRng(42),
-    );
-    final plant = PlantState(
-      id: 'plant-1',
-      strainId: 'amber_drift',
-      phenotype: const {},
-      stage: PlantStage.vegetative,
-      ageSimSeconds: 86400,
-      size: 0.2,
-      moisture: 10,
-      nutrients: 45,
-      health: 90,
-      stress: 20,
-      potSizeLiters: 10,
-      slotIndex: 0,
-      careStats: const {},
-    );
-    final container = ProviderContainer(
-      overrides: [
-        gameSessionProvider.overrideWith(GameSession.new),
-        clockProvider.overrideWithValue(FakeClock(currentTime)),
-      ],
-    );
-    addTearDown(container.dispose);
-    container.read(gameSessionProvider.notifier).currentState = initial
-        .copyWith(
-          player: initial.player.copyWith(jobId: jobId),
-          unlocks: initial.unlocks.copyWith(
-            categories: ['watering', 'nutrients', 'lighting', 'climate'],
-          ),
-          room: initial.room.copyWith(
-            tent: 'grow_tent',
-            equipment: EquipmentSetup(
-              items: {
-                'watering_can': EquipmentItemState(
-                  id: 'watering_can',
-                  type: 'watering_can',
-                  tier: 'basic',
-                ),
-                'timer': EquipmentItemState(
-                  id: 'timer',
-                  type: 'timer',
-                  tier: 'basic',
-                  attributes: const {'onHour': 6, 'offHour': 0},
-                ),
-                'led_lamp': EquipmentItemState(
-                  id: 'led_lamp',
-                  type: 'led_lamp',
-                  tier: 'basic',
-                  attributes: const {'distanceCentimeters': 30},
-                ),
-                'exhaust_fan': EquipmentItemState(
-                  id: 'exhaust_fan',
-                  type: 'exhaust_fan',
-                  tier: 'basic',
-                  attributes: const {'speed': 1.0},
-                ),
-              },
+  // Shift-boundary behavior uses an injected deterministic clock.
+  void main() {
+    Future<ProviderContainer> pumpGrowRoom(
+      WidgetTester tester, {
+      String? jobId,
+      JobDef? currentJob,
+      Duration Function(DateTime utcInstant)? utcOffsetFor,
+      DateTime? nowUtc,
+      VoidCallback? onHapticFeedback,
+      ValueChanged<AudioCue>? onPlayAudio,
+    }) async {
+      final currentTime = nowUtc ?? DateTime.utc(2026, 12, 15, 10);
+      final initial = GameState.initial(
+        nowUtc: DateTime.utc(2026, 12, 15, 10),
+        rng: SeededRng(42),
+      );
+      final plant = PlantState(
+        id: 'plant-1',
+        strainId: 'amber_drift',
+        phenotype: const {},
+        stage: PlantStage.vegetative,
+        ageSimSeconds: 86400,
+        size: 0.2,
+        moisture: 10,
+        nutrients: 45,
+        health: 90,
+        stress: 20,
+        potSizeLiters: 10,
+        slotIndex: 0,
+        careStats: const {},
+      );
+      final container = ProviderContainer(
+        overrides: [
+          gameSessionProvider.overrideWith(GameSession.new),
+          clockProvider.overrideWithValue(FakeClock(currentTime)),
+        ],
+      );
+      addTearDown(container.dispose);
+      container.read(gameSessionProvider.notifier).currentState = initial
+          .copyWith(
+            player: initial.player.copyWith(jobId: jobId),
+            unlocks: initial.unlocks.copyWith(
+              categories: ['watering', 'nutrients', 'lighting', 'climate'],
+            ),
+            room: initial.room.copyWith(
+              tent: 'grow_tent',
+              equipment: EquipmentSetup(
+                items: {
+                  'watering_can': EquipmentItemState(
+                    id: 'watering_can',
+                    type: 'watering_can',
+                    tier: 'basic',
+                  ),
+                  'timer': EquipmentItemState(
+                    id: 'timer',
+                    type: 'timer',
+                    tier: 'basic',
+                    attributes: const {'onHour': 6, 'offHour': 0},
+                  ),
+                  'led_lamp': EquipmentItemState(
+                    id: 'led_lamp',
+                    type: 'led_lamp',
+                    tier: 'basic',
+                    attributes: const {'distanceCentimeters': 30},
+                  ),
+                  'exhaust_fan': EquipmentItemState(
+                    id: 'exhaust_fan',
+                    type: 'exhaust_fan',
+                    tier: 'basic',
+                    attributes: const {'speed': 1.0},
+                  ),
+                },
+              ),
+            ),
+            plants: [plant],
+            inventory: [
+              {'itemId': 'nutrient_set', 'quantity': 1},
+            ],
+          );
+
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: MaterialApp(
+            localizationsDelegates: const [
+              ...GlobalMaterialLocalizations.delegates,
+              AppLocalizations.delegate,
+            ],
+            supportedLocales: AppLocalizations.supportedLocales,
+            locale: const Locale('de'),
+            home: GrowRoomScreen(
+              currentJob: currentJob,
+              utcOffsetFor: utcOffsetFor,
+              onHapticFeedback: onHapticFeedback,
+              onPlayAudio: onPlayAudio,
             ),
           ),
-          plants: [plant],
-          inventory: [
-            {'itemId': 'nutrient_set', 'quantity': 1},
-          ],
-        );
-
-    await tester.pumpWidget(
-      UncontrolledProviderScope(
-        container: container,
-        child: MaterialApp(
-          localizationsDelegates: const [
-            ...GlobalMaterialLocalizations.delegates,
-            AppLocalizations.delegate,
-          ],
-          supportedLocales: AppLocalizations.supportedLocales,
-          locale: const Locale('de'),
-          home: GrowRoomScreen(
-            currentJob: currentJob,
-            utcOffsetFor: utcOffsetFor,
-            onHapticFeedback: onHapticFeedback,
-            onPlayAudio: onPlayAudio,
-          ),
         ),
-      ),
-    );
-    await tester.pump();
-    await tester.pump(const Duration(seconds: 1));
-    return container;
-  }
+      );
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      return container;
+    }
 
-  Future<void> openTentZone(WidgetTester tester, String zone) async {
-    await tester.tap(find.byKey(const Key('tent-open')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(Key('tent-zone-' + zone)));
-    await tester.pumpAndSettle();
-  }
+    Future<void> openTentZone(WidgetTester tester, String zone) async {
+      await tester.tap(find.byKey(const Key('tent-open')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(Key('tent-zone-' + zone)));
+      await tester.pumpAndSettle();
+    }
 
-  testWidgets('exposes local climate readings after opening the sensor panel', (
-    tester,
-  ) async {
-    final semantics = tester.ensureSemantics();
-    await pumpGrowRoom(tester);
-    await openTentZone(tester, 'poleWall');
+    testWidgets('exposes local climate readings after opening the sensor panel', (
+      tester,
+    ) async {
+      final semantics = tester.ensureSemantics();
+      await pumpGrowRoom(tester);
+      await openTentZone(tester, 'poleWall');
 
-    expect(find.bySemanticsLabel(RegExp('Temperatur:')), findsOneWidget);
-    expect(find.bySemanticsLabel(RegExp('Luftfeuchtigkeit:')), findsOneWidget);
-    expect(find.bySemanticsLabel(RegExp('Luftaustausch:')), findsOneWidget);
-    semantics.dispose();
+      expect(find.bySemanticsLabel(RegExp('Temperatur:')), findsOneWidget);
+      expect(find.bySemanticsLabel(RegExp('Luftfeuchtigkeit:')), findsOneWidget);
+      expect(find.bySemanticsLabel(RegExp('Luftaustausch:')), findsOneWidget);
+      semantics.dispose();
   });
 
   testWidgets('renders the landscape grow-room scene shell', (tester) async {
