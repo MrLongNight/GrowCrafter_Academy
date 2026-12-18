@@ -56,14 +56,15 @@ audio/voice_samples/tts_action_runner.py stellt einen schlanken, backend-neutral
 - --dry-run validiert und zeigt den Plan ohne Audio-Generierung;
 - Backend wird als argv ohne Shell ausgeführt. Der Standardmodus startet es je Job; der optionale persistente JSONL-Modus hält ein Modell im Speicher und verarbeitet alle Jobs nacheinander in einem Prozess.
 - audio/voice_samples/kartoffelbox_backend.py lädt Kartoffelbox-v0.1 einmalig, verwendet pro Job voiceReference, seed und emotionProfile und gibt Dauer/Generierungszeit als strukturierte Antwort zurück. WAV ist nativ; MP3/OGG/FLAC werden über ffmpeg kodiert.
-- Der Adapter setzt die Chatterbox-API mit audio_prompt_path voraus. Diese Schnittstelle muss beim ersten autorisierten Lauf gegen die installierte chatterbox-tts-Version verifiziert werden; ein erfolgreicher Python-Import allein beweist keine Modellkompatibilität.
+- Die Kartoffelbox-v0.1-Modellkarte dokumentiert audio_prompt_path sowie exaggeration, temperature und cfg_weight. Die installierte chatterbox-tts-Laufzeit ist beim ersten autorisierten Durchlauf trotzdem technisch zu verifizieren; bis dahin ist kein erfolgreicher Modelllauf behauptet.
 - Der persistente Backend-Modus spricht JSON Lines: eine Job-Anfrage pro Zeile, genau eine JSON-Antwort pro Zeile auf stdout. Diagnoseausgaben gehören auf stderr.
 
 Beispiel:
 ```bash
 python audio/voice_samples/tts_action_runner.py \
   --manifest audio/voice_samples/tts_benchmark_jobs.json \
-  --backend python path/to/approved_backend_adapter.py \
+  --backend python audio/voice_samples/kartoffelbox_backend.py \
+  --backend-persistent \
   --dry-run
 ```
 
