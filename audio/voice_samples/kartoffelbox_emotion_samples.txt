@@ -41,8 +41,7 @@ Geschafft! Alles läuft genau wie geplant. <wuhuuu> Das feiern wir jetzt!
 [[name=tag_wow;exaggeration=0.75;cfg_weight=0.35;temperature=0.8]]
 Warte mal ... <wow> Das sieht ja wirklich beeindruckend aus. Damit habe ich nicht gerechnet.
 
-[[name=tag_hmm_neugierig;exaggeration=0.55;cfg_weight=0.45;temperature=0.8]]
-< hmmm >
+[[name=tag_hmm_neugierig;exaggeration=0.55;cfg_weight=0.45;temperature=0.8]] 
 Das ist ungewöhnlich. <hmm_neugierig> Ich frage mich, was passiert, wenn wir den nächsten Schritt ausprobieren.
 
 [[name=tag_hmph;exaggeration=0.6;cfg_weight=0.4;temperature=0.8]]
