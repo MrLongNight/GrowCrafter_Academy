@@ -14,6 +14,10 @@ void main() {
             SceneId.s01Growshop: 'Growshop',
             SceneId.s02Seedshop: 'Seedshop',
             SceneId.s03Wohnzimmer: 'Home',
+            SceneId.s05Stadtstrasse01: 'Residential street',
+            SceneId.s06Stadtstrasse02: 'Shopping street',
+            SceneId.s07Balkon: 'Balcony',
+            SceneId.s08Stadtpark: 'City park',
             SceneId.s09JobLager: 'Warehouse',
             SceneId.s10Entsorgung: 'Disposal',
           },
@@ -45,9 +49,74 @@ void main() {
       findsOneWidget,
     );
     expect(
+      find.byKey(const Key('city-map-destination-s05Stadtstrasse01')),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const Key('city-map-destination-s06Stadtstrasse02')),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const Key('city-map-destination-s07Balkon')),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const Key('city-map-destination-s08Stadtpark')),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const Key('city-map-destination-s09JobLager')),
+      findsOneWidget,
+    );
+    expect(
       find.byKey(const Key('city-map-destination-s10Entsorgung')),
       findsOneWidget,
     );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('destinations without approved runtime art stay locked', (
+    tester,
+  ) async {
+    SceneId? selected;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: CityMapScreen(
+          sceneLabels: const {
+            SceneId.s05Stadtstrasse01: 'Residential street',
+            SceneId.s06Stadtstrasse02: 'Shopping street',
+            SceneId.s07Balkon: 'Balcony',
+            SceneId.s08Stadtpark: 'City park',
+            SceneId.s09JobLager: 'Warehouse',
+          },
+          disabledReasons: const {
+            SceneId.s05Stadtstrasse01: 'Artwork pending',
+            SceneId.s06Stadtstrasse02: 'Artwork pending',
+            SceneId.s07Balkon: 'Artwork pending',
+            SceneId.s08Stadtpark: 'Artwork pending',
+            SceneId.s09JobLager: 'Artwork pending',
+          },
+          currentScene: SceneId.s03Wohnzimmer,
+          title: 'City map',
+          backLabel: 'Back',
+          onBack: () {},
+          onSelect: (scene) => selected = scene,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    for (final scene in [
+      SceneId.s05Stadtstrasse01,
+      SceneId.s06Stadtstrasse02,
+      SceneId.s07Balkon,
+      SceneId.s08Stadtpark,
+      SceneId.s09JobLager,
+    ]) {
+      await tester.tap(
+        find.byKey(Key('city-map-destination-${scene.name}')),
+      );
+    }
+    expect(selected, isNull);
     expect(tester.takeException(), isNull);
   });
 
