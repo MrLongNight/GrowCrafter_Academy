@@ -82,7 +82,7 @@ class C01RigSolver {
       }
       if (bone.parentId != null && !byId.containsKey(bone.parentId)) {
         throw ArgumentError(
-          'Bone ' + bone.id + ' must follow parent ' + bone.parentId + '.',
+          'Bone ${bone.id} must follow parent ${bone.parentId}.',
         );
       }
       byId[bone.id] = bone;
