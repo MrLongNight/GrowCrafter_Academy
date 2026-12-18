@@ -175,6 +175,12 @@ class CharacterSelectionScreen extends StatelessWidget {
       child: Stack(
         alignment: Alignment.center,
         children: [
+          const Positioned.fill(
+            child: CustomPaint(
+              key: Key('c01-character-calibration-grid'),
+              painter: _CharacterCalibrationGridPainter(),
+            ),
+          ),
           Positioned(
             bottom: 30,
             child: Container(
@@ -525,6 +531,92 @@ class _CharacterBackdrop extends StatelessWidget {
       ],
     ),
   );
+}
+
+/// Diagnostic grid for precise visual feedback on C01 proportions and joints.
+/// Small squares are 10 logical pixels; emphasized lines are 50px apart.
+class _CharacterCalibrationGridPainter extends CustomPainter {
+  const _CharacterCalibrationGridPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const minorStep = 10.0;
+    const majorStep = 50.0;
+    final minor = Paint()
+      ..color = const Color(0x337F9B83)
+      ..strokeWidth = 0.55;
+    final major = Paint()
+      ..color = const Color(0x668FAE91)
+      ..strokeWidth = 0.9;
+    final axis = Paint()
+      ..color = const Color(0x99D4DDAF)
+      ..strokeWidth = 1.1;
+
+    for (var x = 0.0; x <= size.width; x += minorStep) {
+      final isMajor = x % majorStep == 0;
+      canvas.drawLine(
+        Offset(x, 0),
+        Offset(x, size.height),
+        isMajor ? major : minor,
+      );
+    }
+    for (var y = 0.0; y <= size.height; y += minorStep) {
+      final isMajor = y % majorStep == 0;
+      canvas.drawLine(
+        Offset(0, y),
+        Offset(size.width, y),
+        isMajor ? major : minor,
+      );
+    }
+
+    final centerX = size.width / 2;
+    canvas.drawLine(Offset(centerX, 0), Offset(centerX, size.height), axis);
+    canvas.drawLine(
+      Offset(0, size.height / 2),
+      Offset(size.width, size.height / 2),
+      axis,
+    );
+
+    final labelStyle = const TextStyle(
+      color: Color(0xFFD8E1D1),
+      fontSize: 8,
+      fontWeight: FontWeight.w700,
+      shadows: [Shadow(color: Color(0xCC101A17), blurRadius: 2)],
+    );
+    for (var x = 0.0; x <= size.width; x += majorStep) {
+      final text = TextPainter(
+        text: TextSpan(text: x.toInt().toString(), style: labelStyle),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      text.paint(canvas, Offset(x + 2, 2));
+    }
+    for (var y = 0.0; y <= size.height; y += majorStep) {
+      final text = TextPainter(
+        text: TextSpan(text: y.toInt().toString(), style: labelStyle),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      text.paint(canvas, Offset(2, y + 2));
+    }
+
+    final legend = TextPainter(
+      text: const TextSpan(
+        text: 'GRID 10 px  |  MAJOR 50 px',
+        style: TextStyle(
+          color: Color(0xFFE1E9D7),
+          fontSize: 8,
+          fontWeight: FontWeight.w900,
+          letterSpacing: 0.4,
+          shadows: [Shadow(color: Color(0xEE101A17), blurRadius: 3)],
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout(maxWidth: size.width - 8);
+    legend.paint(canvas, Offset(4, size.height - legend.height - 4));
+  }
+
+  @override
+  bool shouldRepaint(covariant _CharacterCalibrationGridPainter oldDelegate) =>
+      false;
 }
 
 class _GlowOrb extends StatelessWidget {
