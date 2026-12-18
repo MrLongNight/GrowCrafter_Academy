@@ -65,6 +65,7 @@ class WorldSceneStages extends StatelessWidget {
     required this.registry,
     required this.scene,
     required this.hourOfDay,
+    this.isRaining = false,
     required this.labels,
     super.key,
   });
@@ -77,6 +78,9 @@ class WorldSceneStages extends StatelessWidget {
 
   /// Local hour in the range [0..23].
   final int hourOfDay;
+
+  /// Whether supported city scenes should use their approved rain state.
+  final bool isRaining;
 
   /// Localized scene labels.
   final WorldSceneLabels labels;
@@ -99,7 +103,20 @@ class WorldSceneStages extends StatelessWidget {
         ? SceneId.s06Stadtstrasse02.folderName
         : sceneId;
     final sky = isCityScene
-        ? registry.findSceneFile(skySceneId, 'sky_${dayPeriod.name}_full.webp')
+        ? registry.findSceneFile(
+            skySceneId,
+            isRaining ? 'sky_rain_full.webp' : 'sky_${dayPeriod.name}_full.webp',
+          )
+        : null;
+    final rainOverlay = isRaining
+        ? registry.findSceneFile(
+            sceneId,
+            scene == SceneId.s05Stadtstrasse01
+                ? 'rain_overlay_full.webp'
+                : scene == SceneId.s06Stadtstrasse02
+                ? 'rain_street_fx_full.webp'
+                : '',
+          )
         : null;
     final window = isLivingRoom
         ? registry.findSceneFile(
@@ -156,6 +173,16 @@ class WorldSceneStages extends StatelessWidget {
                     light.file,
                     fit: BoxFit.cover,
                     key: const Key('world-stage-light'),
+                    errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                  ),
+                ),
+              if (rainOverlay != null)
+                Opacity(
+                  opacity: 0.62,
+                  child: Image.asset(
+                    rainOverlay.file,
+                    fit: BoxFit.cover,
+                    key: const Key('world-stage-rain-overlay'),
                     errorBuilder: (_, _, _) => const SizedBox.shrink(),
                   ),
                 ),
