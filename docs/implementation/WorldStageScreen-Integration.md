@@ -2,7 +2,7 @@
 
 **Task:** AGY-G6 (Teile 2–4)  
 **Stand:** 18.12.2026  
-**Status:** Implementierung vorhanden; Gesamt-CI/APK für den aktuellen HEAD noch nicht nachgewiesen
+**Status:** Teilintegration vorhanden; fokussierte Regen-/Szenentests laufen; Gesamt-CI/APK für den aktuellen HEAD noch nicht nachgewiesen
 
 ## Ziel
 
@@ -15,7 +15,7 @@ Die `WorldStageScreen` ist die Dashboard-Hauptansicht nach Menü/Onboarding. Die
 - Der Startzustand ist `S03_wohnzimmer`; die Bedroom-/Grow-Zelt-Tür führt in den vorhandenen interaktiven Grow-Room für S04.
 - S01 und S02 verwenden die bestehenden Shop-Routen. S09 und S10 werden als WorldStage-Szenen geführt.
 - S05 (Wohnstraße), S06 (Einkaufsstraße) und S08 (Stadtpark) sind mit 311 freigegebenen Runtime-WebPs synchronisiert: 76 / 72 / 163. `WorldSceneStages` setzt für diese Szenen Sky-Layer hinter die Cleanplates und wählt zeitabhängige Licht-FX mit Screen-Blend. S08 verwendet die kanonischen Sky-Assets aus `S06_stadtstrasse_02`.
-- **L2/L3 teilweise integriert:** S05 zeigt ein geparktes Fahrzeug, einen animierten Jogger sowie einen fahrenden Kombi und eine fahrende Radfahrerin; S06 Café-Mobiliar, einen animierten Passanten, einen fahrenden Stadtbus und einen fahrenden Fahrradkurier; S08 Treffpunkt-Mobiliar sowie Patrol-Officer- und Alex-Idle-Loops. Die L2-Loops verwenden sortierte Runtime-Frames und die FPS-Angabe aus dem Manifest. Die vier Fahrzeug-Loops durchqueren S05/S06 in getrennten, kontinuierlich wiederholten X-Pfaden; Fußgänger- und Park-Loops bleiben bis zur Pfad-/Gameplay-Kopplung ortsfest. Pro Szene werden die drei freigegebenen L3-Vordergrundobjekte mit ihren Center-Ankern über dem Spieler gerendert. Weitere Props, fahrende Fahrzeugpfade, Wetter-/Zustandswechsel und szenenspezifische Interaktions-Hotspots bleiben offen. Lizenzprüfung der importierten Szenenassets bleibt separat offen.
+- **L2/L3 teilweise integriert:** S05 zeigt ein geparktes Fahrzeug, einen animierten Jogger sowie einen fahrenden Kombi und eine fahrende Radfahrerin; S06 Café-Mobiliar, einen animierten Passanten, einen fahrenden Stadtbus und einen fahrenden Fahrradkurier; S08 Treffpunkt-Mobiliar sowie Patrol-Officer- und Alex-Idle-Loops. Die L2-Loops verwenden sortierte Runtime-Frames und die FPS-Angabe aus dem Manifest. Die vier Fahrzeug-Loops durchqueren S05/S06 in getrennten, kontinuierlich wiederholten X-Pfaden; Fußgänger- und Park-Loops bleiben bis zur Pfad-/Gameplay-Kopplung ortsfest. Pro Szene werden die drei freigegebenen L3-Vordergrundobjekte mit ihren Center-Ankern über dem Spieler gerendert. Für S05/S06 ist nun ein expliziter Regenzustand verfügbar: passende Regen-Skyplates plus szenenspezifische L4-Regenoverlays; S08 bleibt mangels freigegebener Regen-FX unverändert. Weitere Props, Wetterzustände wie Schnee, szenenspezifische Interaktions-Hotspots und Gameplay-Kopplung bleiben offen. Lizenzprüfung der importierten Szenenassets bleibt separat offen.
 - S03/S04 sind im Runtime-Manifest mit 294 bzw. 89 freigegebenen Einträgen enthalten. Die 383 Manifest-Pfade wurden zuvor gegen den Git-Tree geprüft; `pubspec.yaml` bindet `game_assets/runtime/scenes/` rekursiv ein. Das ist ein Runtime-Pfadnachweis, keine Geräte-Sichtprüfung.
 - Der HUD zeigt Ort, Coins, Simulationszeit/Speed sowie Karten-, Backpack-, GrowLink- und Settings-Shortcuts; Live-Pflanzenwerte werden nicht ohne unterstützte Hardware angezeigt.
 - Tap-to-Walk-Hotspots rufen ihre Aktion nach Ankunft auf. Die Walker-Engine begrenzt Laufziele auf die begehbare Bodenfläche.
