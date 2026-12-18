@@ -273,13 +273,13 @@ class _C01CharacterRigV3WidgetState extends State<C01CharacterRigV3Widget> {
         maxY = math.max(maxY, y);
       }
     }
-    final boundsWidth = math.max(1.0, maxX - minX);
-    final boundsHeight = math.max(1.0, maxY - minY);
+    final boundsWidth = math.max(1.0, maxX - minX).toDouble();
+    final boundsHeight = math.max(1.0, maxY - minY).toDouble();
     const viewportInset = 8.0;
     final scale = math.min(
       math.max(1.0, width - viewportInset * 2) / boundsWidth,
       math.max(1.0, height - viewportInset * 2) / boundsHeight,
-    );
+    ).toDouble();
     final offsetX = (width - boundsWidth * scale) / 2 - minX * scale;
     final offsetY = (height - boundsHeight * scale) / 2 - minY * scale;
 
