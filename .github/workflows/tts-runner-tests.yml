@@ -30,9 +30,9 @@ jobs:
         run: python -m py_compile audio/voice_samples/tts_action_runner.py audio/voice_samples/kartoffelbox_backend.py
       - name: Validate full benchmark manifest without model access
         run: |
-          python audio/voice_samples/tts_action_runner.py \\
-            --manifest audio/voice_samples/tts_benchmark_jobs.json \\
-            --backend python audio/voice_samples/kartoffelbox_backend.py \\
+          python audio/voice_samples/tts_action_runner.py \
+            --manifest audio/voice_samples/tts_benchmark_jobs.json \
+            --backend python audio/voice_samples/kartoffelbox_backend.py \
             --backend-persistent --dry-run --output-dir tts-plan
       - name: Run isolated runner tests
         run: python -m unittest audio/voice_samples/test_tts_action_runner.py -v
