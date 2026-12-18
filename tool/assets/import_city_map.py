@@ -121,10 +121,13 @@ def validate_and_import(source: Path, assets_root: Path, *, dry_run: bool = Fals
             if width * 9 != height * 16:
                 raise ValueError(f"city_master must be 16:9, got {width}x{height}")
             master_size = (width, height)
-        if spec["kind"] in {"keyed_sheet", "rgba_sheet"}:
+        # Magenta-keyed world-object sheets are packed atlases on the full
+        # 16:9 canvas, not uniformly tiled sprite sheets. Only RGBA animation
+        # sheets use fixed-size frame cells and therefore require divisibility.
+        if spec["kind"] == "rgba_sheet":
             cols, rows = spec["grid"]
             if width % cols or height % rows:
-                raise ValueError(f"{asset_id} dimensions {width}x{height} are not divisible by {cols}x{rows} grid")
+                raise ValueError(f"{asset_id} dimensions {width}x{height} are not divisible by {cols}x{rows} animation grid")
         if asset_id in {"l3_occlusion", "l4_fx_night", "l4_fx_rain"} and master_size and (width, height) != master_size:
             raise ValueError(f"{asset_id} must match master dimensions {master_size}, got {(width, height)}")
         if spec["kind"] == "rgba_sheet" and mode not in {"RGBA", "LA"}:
@@ -140,13 +143,18 @@ def validate_and_import(source: Path, assets_root: Path, *, dry_run: bool = Fals
             "source_sha256": sha256(path),
             "source_width": width,
             "source_height": height,
-            "frame_width": width // cols,
-            "frame_height": height // rows,
+            "frame_width": width // cols if spec["kind"] == "rgba_sheet" else None,
+            "frame_height": height // rows if spec["kind"] == "rgba_sheet" else None,
             "runtime_path": (Path("game_assets") / CITY_MAP_REL / spec["runtime"]).as_posix(),
             "runtime_format": "webp",
             "runtime_sha256": None,
             "alpha_mode": "rgba_preserved" if spec["kind"] == "rgba_sheet" else ("magenta_keyed" if spec["kind"] == "keyed_sheet" else ("screen_black" if spec["kind"] == "screen_fx" else "opaque")),
-            "grid": {"columns": cols, "rows": rows, "frame_count": cols * rows},
+            "grid": {
+                "columns": cols,
+                "rows": rows,
+                "frame_count": cols * rows,
+                "layout": "uniform_frames" if spec["kind"] == "rgba_sheet" else ("full_canvas" if asset_id == "l3_occlusion" else ("packed_atlas" if spec["kind"] == "keyed_sheet" else "single_image")),
+            },
             "fps": spec.get("fps"),
             "status": {"technical_validation": "passed", "visual_review": "pending", "runtime_approval": "pending"},
         })
