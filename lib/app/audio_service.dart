@@ -8,60 +8,16 @@ import 'package:flutter/services.dart';
 /// asset paths (`*_oneshot.ogg` produced by `sync_ok_to_runtime.py` as well as
 /// un-suffixed legacy stems).
 enum AudioCue {
-  /// Light click UI feedback.
-  uiClick(<String>[
-    'game_assets/runtime/audio/sfx/ui_click_oneshot.ogg',
-    'game_assets/runtime/audio/sfx/ui_click.ogg',
+  uiConfirm(<String>['game_assets/runtime/audio/sfx/ui_confirm_oneshot.ogg']),
+  uiError(<String>['game_assets/runtime/audio/sfx/ui_error_oneshot.ogg']),
+  footstepWood(<String>[
+    'game_assets/runtime/audio/sfx/footstep_wood_006_oneshot.ogg',
+    'game_assets/runtime/audio/sfx/footstep_wood_007_oneshot.ogg',
   ]),
-
-  /// Positive UI feedback.
-  uiConfirm(<String>[
-    'game_assets/runtime/audio/sfx/ui_confirm_oneshot.ogg',
-    'game_assets/runtime/audio/sfx/ui_confirm.ogg',
+  footstepConcrete(<String>[
+    'game_assets/runtime/audio/sfx/footstep_concrete_006_oneshot.ogg',
+    'game_assets/runtime/audio/sfx/footstep_concrete_007_oneshot.ogg',
   ]),
-
-  /// Dismiss / back UI feedback.
-  uiCancel(<String>[
-    'game_assets/runtime/audio/sfx/ui_cancel_oneshot.ogg',
-    'game_assets/runtime/audio/sfx/ui_cancel.ogg',
-  ]),
-
-  /// Error UI feedback.
-  uiError(<String>[
-    'game_assets/runtime/audio/sfx/ui_error_oneshot.ogg',
-    'game_assets/runtime/audio/sfx/ui_error.ogg',
-  ]),
-
-  /// Progression / achievement jingle.
-  levelUp(<String>[
-    'game_assets/runtime/audio/sfx/level_up_oneshot.ogg',
-    'game_assets/runtime/audio/sfx/level_up.ogg',
-  ]),
-
-  /// Short water impact for a completed watering interaction.
-  waterSplash(<String>[
-    'game_assets/runtime/audio/sfx/water_splash_oneshot.ogg',
-  ]),
-
-  /// Planting a seed in a pot.
-  plantSeed(<String>['game_assets/runtime/audio/sfx/plant_seed_oneshot.ogg']),
-
-  /// Pruning scissors during harvest; rotates original takes before legacy fallbacks.
-  harvestSnip(<String>[
-    'game_assets/runtime/audio/sfx/pruning_shear_snip_01_oneshot.ogg',
-    'game_assets/runtime/audio/sfx/pruning_shear_snip_02_oneshot.ogg',
-    'game_assets/runtime/audio/sfx/pruning_shear_snip_03_oneshot.ogg',
-    'game_assets/runtime/audio/sfx/pruning_shear_snip_oneshot.ogg',
-    'game_assets/runtime/audio/sfx/scissors_snip_oneshot.ogg',
-  ]),
-
-  /// Applying liquid fertilizer.
-  fertilizerPour(<String>[
-    'game_assets/runtime/audio/sfx/fertilizer_dose_oneshot.ogg',
-    'game_assets/runtime/audio/sfx/fertilizer_pour_oneshot.ogg',
-  ]),
-
-  /// Zipper direction and length are separate, triggerable interactions.
   tentZipOpen(<String>[
     'game_assets/runtime/audio/sfx/tent_zipper_open_short_oneshot.ogg',
     'game_assets/runtime/audio/sfx/tent_zipper_open_long_oneshot.ogg',
@@ -69,151 +25,11 @@ enum AudioCue {
   tentZipClose(<String>[
     'game_assets/runtime/audio/sfx/tent_zipper_close_short_oneshot.ogg',
     'game_assets/runtime/audio/sfx/tent_zipper_close_long_oneshot.ogg',
-  ]),
-  tentFabricRustle(<String>[
-    'game_assets/runtime/audio/sfx/tent_fabric_rustle_oneshot.ogg',
-  ]),
-  tentVelcroDetach(<String>[
-    'game_assets/runtime/audio/sfx/tent_velcro_detach_oneshot.ogg',
-  ]),
-  tentVelcroAttach(<String>[
-    'game_assets/runtime/audio/sfx/tent_velcro_attach_oneshot.ogg',
-  ]),
-  clipFanStart(<String>[
-    'game_assets/runtime/audio/sfx/clip_fan_start_oneshot.ogg',
-  ]),
-  clipFanStop(<String>[
-    'game_assets/runtime/audio/sfx/clip_fan_stop_oneshot.ogg',
-  ]),
-  clipFanTransitionUp(<String>[
-    'game_assets/runtime/audio/sfx/clip_fan_transition_up_oneshot.ogg',
-  ]),
-  clipFanTransitionDown(<String>[
-    'game_assets/runtime/audio/sfx/clip_fan_transition_down_oneshot.ogg',
-  ]),
-  exhaustFanStart(<String>[
-    'game_assets/runtime/audio/sfx/exhaust_fan_start_oneshot.ogg',
-  ]),
-  exhaustFanStop(<String>[
-    'game_assets/runtime/audio/sfx/exhaust_fan_stop_oneshot.ogg',
-  ]),
-  exhaustFanTransitionUp(<String>[
-    'game_assets/runtime/audio/sfx/exhaust_fan_transition_up_oneshot.ogg',
-  ]),
-  exhaustFanTransitionDown(<String>[
-    'game_assets/runtime/audio/sfx/exhaust_fan_transition_down_oneshot.ogg',
-  ]),
-  waterStart(<String>['game_assets/runtime/audio/sfx/water_start_oneshot.ogg']),
-  waterPourSegment(<String>[
-    'game_assets/runtime/audio/sfx/water_pour_segment_01_oneshot.ogg',
-    'game_assets/runtime/audio/sfx/water_pour_segment_02_oneshot.ogg',
-    'game_assets/runtime/audio/sfx/water_pour_segment_03_oneshot.ogg',
-  ]),
-  waterStop(<String>['game_assets/runtime/audio/sfx/water_stop_oneshot.ogg']),
-  waterOnSoil(<String>[
-    'game_assets/runtime/audio/sfx/water_on_soil_oneshot.ogg',
-  ]),
-  waterDrop(<String>[
-    'game_assets/runtime/audio/sfx/water_drop_01_oneshot.ogg',
-    'game_assets/runtime/audio/sfx/water_drop_02_oneshot.ogg',
-  ]),
-  controllerButton(<String>[
-    'game_assets/runtime/audio/sfx/controller_button_oneshot.ogg',
-  ]),
-  controllerRotaryDetent(<String>[
-    'game_assets/runtime/audio/sfx/controller_rotary_detent_oneshot.ogg',
-  ]),
-  controllerConfirmBeep(<String>[
-    'game_assets/runtime/audio/sfx/controller_confirm_beep_oneshot.ogg',
-  ]),
-  controllerWarningBeep(<String>[
-    'game_assets/runtime/audio/sfx/controller_warning_beep_oneshot.ogg',
-  ]),
-  controllerRelay(<String>[
-    'game_assets/runtime/audio/sfx/controller_relay_oneshot.ogg',
-  ]),
-
-  /// Wooden-floor footsteps with several selectable takes.
-  footstepWood(<String>[
-    'game_assets/runtime/audio/sfx/footstep_wood_001_oneshot.ogg',
-    'game_assets/runtime/audio/sfx/footstep_wood_002_oneshot.ogg',
-    'game_assets/runtime/audio/sfx/footstep_wood_003_oneshot.ogg',
-    'game_assets/runtime/audio/sfx/footstep_wood_004_oneshot.ogg',
-    'game_assets/runtime/audio/sfx/footstep_wood_005_oneshot.ogg',
-    'game_assets/runtime/audio/sfx/footstep_wood_006_oneshot.ogg',
-    'game_assets/runtime/audio/sfx/footstep_wood_007_oneshot.ogg',
-    'game_assets/runtime/audio/sfx/footstep_wood_008_oneshot.ogg',
-    'game_assets/runtime/audio/sfx/footstep_wood_009_oneshot.ogg',
-    'game_assets/runtime/audio/sfx/footstep_wood_010_oneshot.ogg',
-  ]),
-
-  /// Concrete-floor footsteps with several selectable takes.
-  footstepConcrete(<String>[
-    'game_assets/runtime/audio/sfx/footstep_concrete_001_oneshot.ogg',
-    'game_assets/runtime/audio/sfx/footstep_concrete_002_oneshot.ogg',
-    'game_assets/runtime/audio/sfx/footstep_concrete_003_oneshot.ogg',
-    'game_assets/runtime/audio/sfx/footstep_concrete_004_oneshot.ogg',
-    'game_assets/runtime/audio/sfx/footstep_concrete_005_oneshot.ogg',
-    'game_assets/runtime/audio/sfx/footstep_concrete_006_oneshot.ogg',
-    'game_assets/runtime/audio/sfx/footstep_concrete_007_oneshot.ogg',
-    'game_assets/runtime/audio/sfx/footstep_concrete_008_oneshot.ogg',
-    'game_assets/runtime/audio/sfx/footstep_concrete_009_oneshot.ogg',
-    'game_assets/runtime/audio/sfx/footstep_concrete_010_oneshot.ogg',
-  ]),
-
-  /// Grass footsteps with several selectable takes.
-  footstepGrass(<String>[
-    'game_assets/runtime/audio/sfx/footstep_grass_001_oneshot.ogg',
-    'game_assets/runtime/audio/sfx/footstep_grass_002_oneshot.ogg',
-    'game_assets/runtime/audio/sfx/footstep_grass_003_oneshot.ogg',
-    'game_assets/runtime/audio/sfx/footstep_grass_004_oneshot.ogg',
-    'game_assets/runtime/audio/sfx/footstep_grass_005_oneshot.ogg',
-    'game_assets/runtime/audio/sfx/footstep_grass_006_oneshot.ogg',
-    'game_assets/runtime/audio/sfx/footstep_grass_007_oneshot.ogg',
-    'game_assets/runtime/audio/sfx/footstep_grass_008_oneshot.ogg',
-    'game_assets/runtime/audio/sfx/footstep_grass_009_oneshot.ogg',
-    'game_assets/runtime/audio/sfx/footstep_grass_010_oneshot.ogg',
-  ]),
-
-  /// Tent opening / closing.
-  tentZip(<String>[
-    'game_assets/runtime/audio/sfx/tent_zipper_open_short_oneshot.ogg',
-    'game_assets/runtime/audio/sfx/tent_zip_oneshot.ogg',
-    'game_assets/runtime/audio/sfx/tent_zip.ogg',
-  ]),
-
-  /// Fan level change.
-  fanSwitch(<String>[
-    'game_assets/runtime/audio/sfx/fan_switch_oneshot.ogg',
-    'game_assets/runtime/audio/sfx/lever_pull_oneshot.ogg',
-    'game_assets/runtime/audio/sfx/fan_switch.ogg',
   ]);
 
   const AudioCue(this.candidatePaths);
-
-  /// Prioritized runtime asset paths checked against bundled assets.
   final List<String> candidatePaths;
-
-  /// Primary bundled asset path of the cue.
   String get assetPath => candidatePaths.first;
-}
-
-/// Fan motor loop candidates are resolved separately from one-shot SFX.
-enum AudioLoopCue {
-  clipFanLow('clip_fan_low'),
-  clipFanMid('clip_fan_mid'),
-  clipFanHigh('clip_fan_high'),
-  exhaustFanLow('exhaust_fan_low'),
-  exhaustFanMid('exhaust_fan_mid'),
-  exhaustFanHigh('exhaust_fan_high');
-
-  const AudioLoopCue(this.stem);
-
-  final String stem;
-
-  /// Bundled equipment loop path after explicit audio approval/promotion.
-  String get assetPath =>
-      'game_assets/runtime/audio/equipment/${stem}_loop.ogg';
 }
 
 /// Platform playback abstraction (kept small so tests can fake it).
