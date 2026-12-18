@@ -47,8 +47,9 @@ class C01Pose {
 typedef C01Easing = double Function(double value);
 
 double c01Linear(double value) => value;
-double c01EaseInOut(double value) =>
-    value < 0.5 ? 2 * value * value : (1 - math.pow(-2 * value + 2, 2) / 2).toDouble();
+double c01EaseInOut(double value) => value < 0.5
+    ? 2 * value * value
+    : (1 - math.pow(-2 * value + 2, 2) / 2).toDouble();
 
 /// A pose keyframe at a normalized point in a clip's duration.
 class C01Keyframe {
@@ -104,11 +105,7 @@ class C01AnimationClip {
       if (t <= next.at) {
         final previous = keyframes[i - 1];
         final local = (t - previous.at) / (next.at - previous.at);
-        return C01Pose.lerp(
-          previous.pose,
-          next.pose,
-          next.easing(local),
-        );
+        return C01Pose.lerp(previous.pose, next.pose, next.easing(local));
       }
     }
     return keyframes.last.pose;
@@ -132,12 +129,14 @@ class C01AnimationLibrary {
     ]),
     'interact_reach': _clip('interact_reach', 620, [
       const C01Keyframe(0, C01Pose.neutral),
-      const C01Keyframe(0.45, C01Pose(
-        rightArm: -0.55, torsoLean: 0.10, handReach: 1,
-      )),
-      const C01Keyframe(0.72, C01Pose(
-        rightArm: -0.48, torsoLean: 0.08, handReach: 1,
-      )),
+      const C01Keyframe(
+        0.45,
+        C01Pose(rightArm: -0.55, torsoLean: 0.10, handReach: 1),
+      ),
+      const C01Keyframe(
+        0.72,
+        C01Pose(rightArm: -0.48, torsoLean: 0.08, handReach: 1),
+      ),
       const C01Keyframe(1, C01Pose.neutral),
     ]),
     'inspect': _clip('inspect', 900, [
@@ -154,70 +153,94 @@ class C01AnimationLibrary {
     ]),
     'water': _clip('water', 1100, [
       const C01Keyframe(0, C01Pose.neutral),
-      const C01Keyframe(0.25, C01Pose(
-        rightArm: -0.50, torsoLean: 0.12, handReach: 1,
-      )),
-      const C01Keyframe(0.75, C01Pose(
-        rightArm: -0.35, torsoLean: 0.16, handReach: 1,
-      )),
+      const C01Keyframe(
+        0.25,
+        C01Pose(rightArm: -0.50, torsoLean: 0.12, handReach: 1),
+      ),
+      const C01Keyframe(
+        0.75,
+        C01Pose(rightArm: -0.35, torsoLean: 0.16, handReach: 1),
+      ),
       const C01Keyframe(1, C01Pose.neutral),
     ]),
     'plant_seed': _clip('plant_seed', 1250, [
       const C01Keyframe(0, C01Pose.neutral),
-      const C01Keyframe(0.35, C01Pose(
-        torsoLean: 0.30, leftLeg: 0.18, rightLeg: -0.18,
-      )),
-      const C01Keyframe(0.72, C01Pose(
-        torsoLean: 0.34, leftArm: 0.25, rightArm: -0.35, handReach: 1,
-      )),
+      const C01Keyframe(
+        0.35,
+        C01Pose(torsoLean: 0.30, leftLeg: 0.18, rightLeg: -0.18),
+      ),
+      const C01Keyframe(
+        0.72,
+        C01Pose(torsoLean: 0.34, leftArm: 0.25, rightArm: -0.35, handReach: 1),
+      ),
       const C01Keyframe(1, C01Pose.neutral),
     ]),
     'harvest': _clip('harvest', 1050, [
       const C01Keyframe(0, C01Pose.neutral),
       const C01Keyframe(0.3, C01Pose(torsoLean: 0.24, rightArm: -0.35)),
-      const C01Keyframe(0.65, C01Pose(
-        torsoLean: 0.18, rightArm: -0.58, handReach: 1,
-      )),
+      const C01Keyframe(
+        0.65,
+        C01Pose(torsoLean: 0.18, rightArm: -0.58, handReach: 1),
+      ),
       const C01Keyframe(1, C01Pose.neutral),
     ]),
     'carry': _clip('carry', 900, [
       const C01Keyframe(0, C01Pose.neutral),
-      const C01Keyframe(0.35, C01Pose(
-        leftArm: -0.28, rightArm: 0.28, torsoLean: 0.04, handReach: 0.45,
-      )),
-      const C01Keyframe(0.75, C01Pose(
-        leftArm: -0.24, rightArm: 0.24, torsoLean: 0.03, handReach: 0.45,
-      )),
+      const C01Keyframe(
+        0.35,
+        C01Pose(
+          leftArm: -0.28,
+          rightArm: 0.28,
+          torsoLean: 0.04,
+          handReach: 0.45,
+        ),
+      ),
+      const C01Keyframe(
+        0.75,
+        C01Pose(
+          leftArm: -0.24,
+          rightArm: 0.24,
+          torsoLean: 0.03,
+          handReach: 0.45,
+        ),
+      ),
       const C01Keyframe(1, C01Pose.neutral),
     ]),
     'place': _clip('place', 820, [
       const C01Keyframe(0, C01Pose.neutral),
-      const C01Keyframe(0.4, C01Pose(
-        rightArm: -0.38, torsoLean: 0.18, handReach: 0.8,
-      )),
-      const C01Keyframe(0.72, C01Pose(
-        rightArm: -0.52, torsoLean: 0.12, handReach: 1,
-      )),
+      const C01Keyframe(
+        0.4,
+        C01Pose(rightArm: -0.38, torsoLean: 0.18, handReach: 0.8),
+      ),
+      const C01Keyframe(
+        0.72,
+        C01Pose(rightArm: -0.52, torsoLean: 0.12, handReach: 1),
+      ),
       const C01Keyframe(1, C01Pose.neutral),
     ]),
     'celebrate': _clip('celebrate', 900, [
       const C01Keyframe(0, C01Pose.neutral),
-      const C01Keyframe(0.5, C01Pose(
-        leftArm: 0.85, rightArm: -0.85, bodyBob: -0.12,
-      )),
+      const C01Keyframe(
+        0.5,
+        C01Pose(leftArm: 0.85, rightArm: -0.85, bodyBob: -0.12),
+      ),
       const C01Keyframe(1, C01Pose.neutral),
     ]),
     'react': _clip('react', 520, [
       const C01Keyframe(0, C01Pose.neutral),
-      const C01Keyframe(0.3, C01Pose(
-        leftArm: 0.22, rightArm: -0.22, headTilt: 0.18,
-      )),
+      const C01Keyframe(
+        0.3,
+        C01Pose(leftArm: 0.22, rightArm: -0.22, headTilt: 0.18),
+      ),
       const C01Keyframe(1, C01Pose.neutral),
     ]),
   });
 
-  static C01AnimationClip _clip(String id, int milliseconds,
-      List<C01Keyframe> frames) => C01AnimationClip(
+  static C01AnimationClip _clip(
+    String id,
+    int milliseconds,
+    List<C01Keyframe> frames,
+  ) => C01AnimationClip(
     id: id,
     duration: Duration(milliseconds: milliseconds),
     keyframes: List.unmodifiable(frames),
@@ -306,11 +329,7 @@ class C01AnimationPlayer {
   }
 
   /// Starts a gameplay action. Looping clips must use [playClip].
-  bool playAction(
-    String actionId, {
-    C01ActionContext? context,
-    int? priority,
-  }) {
+  bool playAction(String actionId, {C01ActionContext? context, int? priority}) {
     final clip = clips[actionId];
     if (clip == null || clip.mode != C01ClipMode.oneShot) return false;
     final started = playClip(actionId, priority: priority);
@@ -356,8 +375,8 @@ class C01AnimationPlayer {
     final action = _active;
     if (action != null) {
       _elapsed += delta;
-      final complete = action.mode == C01ClipMode.oneShot &&
-          _elapsed >= action.duration;
+      final complete =
+          action.mode == C01ClipMode.oneShot && _elapsed >= action.duration;
       final sampleTime = action.mode == C01ClipMode.loop
           ? _elapsed.inMicroseconds % action.duration.inMicroseconds
           : _elapsed.inMicroseconds.clamp(0, action.duration.inMicroseconds);
@@ -368,8 +387,8 @@ class C01AnimationPlayer {
       final blendProgress = _blendDuration == Duration.zero
           ? 1.0
           : (_blendElapsed.inMicroseconds / _blendDuration.inMicroseconds)
-              .clamp(0.0, 1.0)
-              .toDouble();
+                .clamp(0.0, 1.0)
+                .toDouble();
       final pose = C01Pose.lerp(_blendFrom, sampled, blendProgress);
       _lastPose = pose;
       if (complete) {
@@ -401,10 +420,10 @@ class C01AnimationPlayer {
     }
     if (_blendingOut) {
       _blendElapsed += delta;
-      final progress = (_blendElapsed.inMicroseconds /
-              _blendDuration.inMicroseconds)
-          .clamp(0.0, 1.0)
-          .toDouble();
+      final progress =
+          (_blendElapsed.inMicroseconds / _blendDuration.inMicroseconds)
+              .clamp(0.0, 1.0)
+              .toDouble();
       locomotionPose = C01Pose.lerp(_blendFrom, locomotionPose, progress);
       if (progress >= 1) _blendingOut = false;
     }
