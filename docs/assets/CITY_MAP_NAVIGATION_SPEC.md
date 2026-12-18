@@ -135,7 +135,7 @@ Das Stadtpaket ist ein globales World-/UI-Asset und **keine Szene**. Es darf des
 Vorgesehene Runtime-Zielstruktur (Asset-IDs sind technische Asset-Schlüssel, keine Scene-IDs):
 
 ```text
-game_assets/world/city_map/
+game_assets/scenes/city_map/
   source/
     city_master_original.<ext>
     city_nw_original.<ext>
@@ -158,7 +158,7 @@ game_assets/world/city_map/
   README.md
 ```
 
-Die `source/`-Originale bleiben unverändert als nachvollziehbare Importquelle erhalten. Runtime-Dateien werden deterministisch aus ihnen erzeugt. Die vier Detailbilder und alle später eintreffenden Overlays sind optionale Paketmitglieder; ein unvollständiges Paket darf als `pending` importiert, aber nicht als vollständig oder `approved` markiert werden.
+Die `source/`-Originale bleiben unverändert als nachvollziehbare Importquelle erhalten. Runtime-Dateien werden deterministisch aus ihnen erzeugt. Das Paket umfasst verbindlich 15 Assets gemäß `game_assets/scenes/city_map/city_map_manifest.json`; fehlende Pflichtdateien blockieren den Import.
 
 ### Erweiterung der bestehenden Asset-Actions
 
@@ -167,9 +167,9 @@ Der Stadtimport wird in die bestehende manuelle GitHub Action **`ASSETS · Proce
 - `scene`: unveränderter Szenenimport über Scene Registry, Szenenmanifest und bestehende Transfer-/Processing-Pipeline.
 - `characters`: unveränderter Character-Import über Character-Manifest, Frame-Slicing, Magenta-Keying und transparentes WebP.
 - `city_map`: separates World-Paket aus dem dedizierten Drive-Ordner `1I9XhoTxVGTqNCPG_-XgGsBpBolG0VXOH`; keine Scene-ID, keine Änderung an Scene Registry oder Save-Daten.
-- Gemeinsame Action-Abnahme: eigener Unit-Test, Dry-Run-Option, Importbericht als Workflow-Artefakt und begrenzter Commit ausschließlich unter `game_assets/world/city_map/`.
+- Gemeinsame Action-Abnahme: eigener Unit-Test, Dry-Run-Option, Importbericht als Workflow-Artefakt und begrenzter Commit ausschließlich unter `game_assets/scenes/city_map/`.
 
-Der World-Importer ordnet die elf Asset-Keys über eindeutige Quellnamen zu, prüft Bilddekodierung, 16:9-Master, Sprite-Grid-Divisibilität sowie die Master-Abmessungen der vollflächigen Occlusion-/FX-Ebenen. Er berechnet SHA-256 für Quelle und Runtime-Ausgabe. Master/Quadranten werden als WebP ausgegeben; Magenta wird bei den drei Sprite-Sheets und der Occlusion-Maske transparent gesetzt; die Occlusion bleibt PNG, die Sprite-Sheets werden lossless WebP, die schwarzen FX-Hintergründe bleiben für `BlendMode.screen` erhalten.
+Der World-Importer ordnet die 15 Asset-Keys über eindeutige Quellnamen zu, prüft Bilddekodierung, 16:9-Master, Sprite-Grid-Divisibilität sowie die Master-Abmessungen der vollflächigen Occlusion-/FX-Ebenen. Er berechnet SHA-256 für Quelle und Runtime-Ausgabe. Master/Quadranten werden als WebP ausgegeben; Magenta wird bei den drei Sprite-Sheets und der Occlusion-Maske transparent gesetzt; die Occlusion und alle Sprite-Sheets werden lossless WebP, die schwarzen FX-Hintergründe bleiben für `BlendMode.screen` erhalten.
 
 Die bestehende Character-Verarbeitung bleibt in ihrem eigenen Branch der gemeinsamen Action und wird nicht auf World-Dateien umgebogen. Die Character-Freigabe-Action bleibt ausschließlich für Charaktere zuständig. World-Import setzt nur `imported` und `technically_validated`; visuelle Prüfung und Runtime-Freigabe bleiben ein separater manueller Gate.
 
@@ -254,4 +254,4 @@ Nicht gemessene Werte sind null bzw. pending; niemals aus einer Beispielgrafik a
 
 Die Summary muss pro Lauf erwartete/gefunden/validierte/importierte/fehlgeschlagene Dateien, Action-Run und Commit, Asset-IDs, Maße/Hashes, Runtime-Pfade, QA-Ergebnisse, Blocker und nächste Schritte enthalten. Sie ist kein zweites Manifest und darf technische Werte nicht unabhängig erfinden.
 
-Der aktuelle Importer akzeptiert genau elf Basisdateien. Zusätzliche Animationen dürfen erst in dessen separatem dynamischen animation_overlays-Importzweig verarbeitet werden; bis dahin bleiben sie außerhalb des bestehenden Drive-Importordners.
+Der aktuelle Importer akzeptiert genau die 15 im Manifest deklarierten Assets einschließlich der vier zusätzlichen RGBA-Animations-Sheets. Alle vier Animationen müssen echte Alpha-Transparenz besitzen; Magenta-Keying ist auf sie nicht anzuwenden.
