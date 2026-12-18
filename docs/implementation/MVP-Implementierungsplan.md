@@ -1153,3 +1153,19 @@ Die Beschaffung der P0-SFX wird auf das offizielle Sonniss GDC 2026 Bundle als z
 - Korrektur: S08 verwendet jetzt die direkte Ordner-ID mit `--folder-is-scene`; andere Szenen behalten den bisherigen globalen Root-Pfad. `sync_drive_transfer.py` unterstützt direkte Szenenordner für Drive API, gdown und rclone. Kanonische `scenes--S08_stadtpark--...`-Dateinamen werden deterministisch auf die Manifest-Zielpfade abgebildet; unbekannte Quellen bleiben fail-closed.
 - Regressionstest ergänzt: direkter Szenenordner wird ohne Root-Ordner-Suche geladen. Asset-Tool-CI erfolgreich: Run `50246894505`, Commit `2b53d0dd3eabcc437255cb98e29fca194bf53a35`; 262 Tests bestanden, Compileall erfolgreich.
 - Ein neuer vollständiger S08-Importlauf mit der korrigierten Ordner-ID steht noch aus. Der One-Scene-Workflow ist manuell startbar: `.github/workflows/assets-process-one-scene.yml`, Szene `S08_stadtpark`. Bis zum erfolgreichen Lauf keine Runtime-Promotion oder Asset-Freigabe.
+
+
+### S08 – erneuter Importlauf #103: Drive-Inventar bleibt unvollständig (18.12.2026)
+
+- One-Scene-Lauf #103 / Run `50247652853` verwendete nachweislich den direkten S08-Ordner. Download und Dokumentenimport waren erfolgreich; der Fehler trat erneut erst bei der Manifest-Quellenprüfung auf.
+- Das Drive-Transfer-Log weist genau 20 Einträge aus: 18 Bilder sowie `S08_stadtpark_manifest.json` und `S08_stadtpark_summary.md`. `scene_sync_report.json`: 18 Transfers, 0 nicht zugeordnete Quellen, 0 Transferfehler. Damit ist die frühere Vermutung, allein die falsche Root-Ordner-ID sei Ursache, durch Lauf #103 nicht bestätigt.
+- Das Manifest enthält 28 Assets. Es fehlen im heruntergeladenen Ordner diese zehn Quellen: `patrol_officer_inspect`, `park_evening_mist`, `buddy_alex_walk`, `buddy_sam_sit_walk`, `buddy_marco_sit_run`, `patrol_officer_night_walk`, `witness_dogwalker_park`, `park_animals_squirrel_bird`, `park_ambient_leaves_moths`, `hangout_prop_loops`.
+- Die 17 Loop-Layouts werden weiterhin korrekt aus JSON + Summary erkannt. Der Importer darf die zehn fehlenden Assets nicht durch Duplikate oder angenommene Dateizuordnungen ersetzen. Nächster technischer Schritt ist die Prüfung der tatsächlichen Drive-Ordnerstruktur/Dateifreigaben und ein vollständiger Sync aller 28 Quellen.
+- Keine Bildverarbeitung, QA-Freigabe, Veröffentlichung oder Runtime-Promotion erfolgt. S08 bleibt offen.
+
+### MAP-01 – Stadtkarte als eigener Navigationsscreen integriert (18.12.2026)
+
+- Neue `CityMapScreen`-Vorschau mit dem vorhandenen Master-Artwork unter `game_assets/scenes/city_map/l1_base/city_master.webp`; fünf aktuell implementierte MVP-Ziele: Wohnung, Growshop, Seedshop, Warenlager und Entsorgung.
+- Der Karten-HUD-Shortcut öffnet jetzt eine eigene Route statt des bisherigen Bottom-Sheets. Growshop/Seedshop verwenden die vorhandenen Shop-Routen; die übrigen Ziele wechseln zur aktiven World-Szene. Die Karte verändert keine Save-Daten.
+- Artwork wird als Import-/Review-Vorschau gebündelt, nicht als runtime-approved Asset. Hotspot-Positionen sind vorläufig und müssen anhand der tatsächlichen Mastergrafik visuell kalibriert werden. S05–S08 sind noch keine aktiven `SceneId`-Ziele; S04 bleibt ein Innenraumzugang über die Wohnung.
+- Widget-Tests für Kartenziele und Zurück-Aktion ergänzt. Vollständiges Flutter-Quality-Gate und Geräte-Sichtprüfung stehen noch aus; keine Runtime-Freigabe erteilt.
