@@ -314,3 +314,6 @@ Dieser Eintrag ersetzt für den aktuellen Stand die früheren Abschnitte, die de
 
 
 **Sonniss-2026-Abdeckung:** Der erste Range-Indexlauf war erfolgreich (347 Tracklist-Einträge, fünf ZIP-Central-Directories, 0 Audio-Bytes heruntergeladen). Die 2026-Ausgabe enthält passende Kandidaten für Velcro, Schere, Sprühflasche und einige Controller-Signale, deckt aber Zipper, echte Lüftergeräusche, Dünger-Dosierung und realistische Gießsounds nicht ab. Der Fan-Speed-Dial ist nur ein Bedienelement; der Sci-Fi-Liquid-Impact ist kein Gießsound. Die Matching-Regeln wurden nach diesem ersten Lauf gegen False Positives verschärft. Sonniss 2026 allein ist daher keine vollständige P0-Lösung; die offiziellen älteren Sonniss-Jahrgänge werden als nächster Schritt metadata-/range-basiert geprüft. Keine Audio-Binaries im öffentlichen Repo.
+
+
+**Ältere Sonniss-Jahrgänge:** 2023 wurde getestet. Die offiziellen ZIP-Server lieferten bei Range-Requests HTTP 200 statt 206; der Mirror überschritt das 45-s-Timeout. Deshalb kein Download und kein Full-Archive-Fallback. Der aktive automatische Index bleibt beim 2026-Bundle mit bestätigtem Range-Support. Die vorläufige 2026-JSON mit unpräzisen Treffern wurde entfernt; die neue, enger gefilterte Katalogausgabe wird durch den aktiven Workflow neu erzeugt.
