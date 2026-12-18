@@ -72,6 +72,22 @@ void main() {
           fps: 8,
           frames: 6,
         ),
+      for (var frame = 1; frame <= 6; frame++)
+        _entry(
+          'S05_stadtstrasse_01',
+          'l2_dynamic',
+          _frameFile('pedestrian_stroller_trans_f', frame),
+          fps: 6,
+          frames: 6,
+        ),
+      for (var frame = 1; frame <= 4; frame++)
+        _entry(
+          'S05_stadtstrasse_01',
+          'l2_dynamic',
+          _frameFile('pigeon_bird_loops_trans_g01_f', frame),
+          fps: 6,
+          frames: 4,
+        ),
     ]);
 
     await tester.pumpWidget(
@@ -99,6 +115,11 @@ void main() {
       findsOneWidget,
     );
     expect(find.byKey(const Key('world-stage-l2-pedestrian')), findsOneWidget);
+    expect(
+      find.byKey(const Key('world-stage-l2-pedestrian-stroller')),
+      findsOneWidget,
+    );
+    expect(find.byKey(const Key('world-stage-l2-pigeon')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -170,6 +191,13 @@ void main() {
           fps: 8,
           frames: 6,
         ),
+      for (var frame = 1; frame <= 6; frame++)
+        _entry(
+          'S06_stadtstrasse_02',
+          'l2_dynamic',
+          _frameFile('pedestrian_business_trans_f', frame),
+          frames: 6,
+        ),
       for (var frame = 1; frame <= 3; frame++)
         _entry(
           'S06_stadtstrasse_02',
@@ -216,6 +244,10 @@ void main() {
     );
     expect(find.byKey(const Key('world-stage-l2-pedestrian')), findsOneWidget);
     expect(
+      find.byKey(const Key('world-stage-l2-pedestrian-business')),
+      findsOneWidget,
+    );
+    expect(
       find.byKey(const Key('world-stage-l3-urban-foreground-3')),
       findsOneWidget,
     );
@@ -250,6 +282,20 @@ void main() {
           _frameFile('buddy_alex_idle_handover_trans_g01_f', frame),
           fps: 6,
           frames: 4,
+        ),
+      for (var frame = 1; frame <= 6; frame++)
+        _entry(
+          'S08_stadtpark',
+          'l2_dynamic',
+          _frameFile('witness_dogwalker_park_trans_f', frame),
+          frames: 6,
+        ),
+      for (var frame = 1; frame <= 6; frame++)
+        _entry(
+          'S08_stadtpark',
+          'l2_dynamic',
+          _frameFile('witness_birdwatcher_trans_f', frame),
+          frames: 6,
         ),
       for (var frame = 1; frame <= 3; frame++)
         _entry(
@@ -299,6 +345,14 @@ void main() {
     );
     expect(find.byKey(const Key('world-stage-l2-patrol')), findsOneWidget);
     expect(find.byKey(const Key('world-stage-l2-buddy-alex')), findsOneWidget);
+    expect(
+      find.byKey(const Key('world-stage-l2-witness-dogwalker')),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const Key('world-stage-l2-witness-birdwatcher')),
+      findsOneWidget,
+    );
     expect(
       find.byKey(const Key('world-stage-l3-park-cover-foreground-2')),
       findsOneWidget,
