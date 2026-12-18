@@ -157,7 +157,21 @@ Diese Liste ist bewusst keine Produktionsliste. Dokumentierte Requisiten oder de
 - `lib/ui/academy/academy_screen.dart` – Academy-/Prüfungsfeedback
 - `game_assets/scenes/S08_stadtpark/INTEGRATION_GUIDE.md` – spätere S08-SFX-Kandidaten
 
-## 9. Freigabestatus
+## 9. Hörprüfung – kombinierter QA-Review-Mix
+
+Für die Nutzerprüfung aller aktuell registrierten QA-SFX existiert ein reproduzierbarer GitHub-Actions-Workflow:
+
+- Workflow: `.github/workflows/audio-qa-review-mix.yml`
+- Prüflauf: [Run 50406088308](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/50406088308) – erfolgreich abgeschlossen.
+- Artefakt: `audio-qa-review-mix` (MP3 plus `tracklist.txt`), 14 Dateien in Inventarreihenfolge, jeweils 2 Sekunden Pause.
+- Technisches Ergebnis: 31,16 Sekunden, mono, 44,1 kHz; MP3-Ausgabe.
+- Artefakt-ID: `17273419065`; SHA-256 des Artefakt-ZIP: `9cfc1424f82929f83a2024ebd54c13ae4ee811108dc470052f474e989d63be02`.
+- Aufbewahrung des Artefakts: 14 Tage ab Erstellung; der konkrete Prüflauf läuft am 01.01.2027 aus.
+- Der Workflow prüft jede erwartete Quelldatei auf Existenz und bricht bei fehlenden Dateien ab. Er erzeugt nur das Review-Artefakt und verändert keine Runtime-Dateien.
+
+**Bewertungsregel:** Der Mix ist eine Hörhilfe, keine Freigabe. Bis eine ausdrückliche Nutzerbewertung vorliegt, bleiben sämtliche 14 Quelldateien im Status `QA`; Nutzer-Hörfreigaben und Runtime-Freigaben bleiben bei 0.
+
+## 10. Freigabestatus
 
 | Gate | Status |
 |---|---|
