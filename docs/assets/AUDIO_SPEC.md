@@ -11,8 +11,8 @@
 ## 1. Grundprinzipien & Format
 
 - **Modulares, eventgetriebenes Audio:** Da Szenen über dynamische Overlays und spielergesteuerte Geräte funktionieren, gibt es **keine** lauten, durchgehenden „Stadt-/Park-Lärmteppiche“. Die Grundszene wirkt bewusst ruhig.
-- **Sprache = 100 % TTS-only:** Keine Sprach-Samples, kein Stimmengewirr, keine Voiceover-Packs importieren.
-- **Musik strikt getrennt:** Hintergrundmusik (Deep House / Dub Techno / Slow House, 95–122 BPM; full radio tracks 3–5 Min. plus separate short BGM loops, prozedural via `tools/audio/generate_growcrafter_music.py`) liegt separat in `game_assets/audio/music/` und ist unabhängig von SFX/Ambience abschaltbar.
+- **Verbindliche Phasenfolge:** Zuerst MVP-Game-SFX für Animation, Bewegung, Interaktion, Pflanzen und Geräte. Voice Generation (TTS) folgt erst nach dem SFX-MVP. Keine Sprach-Samples, kein Stimmengewirr und keine vorproduzierten Voiceover-Packs importieren.
+- **Musik ist Post-MVP:** Hintergrundmusik, BGM-Loops, vollständige Tracks und Radio-Sender sind keine Release-1.0-Voraussetzung. Die bestehende Ablage `game_assets/audio/music/` bleibt als spätere Erweiterung erhalten; im aktuellen MVP keine Musik-/Radio-Generierung oder Playback-Integration beginnen.
 - **Laufzeitformat:** `.ogg` (Vorbis, 44.1 kHz; Mono für SFX/Events/Geräte, Stereo für Musik).
 - **Ablage & Suffix-Workflow (identisch zu Bildern):**
   - Rohdatei: `<name>__<loop|oneshot|track>_NEW.<wav|mp3|ogg|m4a|flac>`
@@ -42,10 +42,12 @@ Bereits im Repo vorhanden (alle CC0-Kandidaten, noch ohne finale Hör-/Mix-Freig
 
 ## 4. Fehlende Audio-Assets (Priorisierte Produktions-Matrix)
 
-### P0 – Kern-Interaktion (Zuerst beschaffen/verarbeiten)
+### P0 – MVP-Sounds für Animation, Interaktion und Gameplay (Zuerst beschaffen/verarbeiten)
 
 | Gruppe | Ablage unter `game_assets/` | Benötigte Einzeldateien / Varianten | Trigger |
 | --- | --- | --- | --- |
+| **Schritte / Charakterbewegung** | `audio/sfx/` | Mehrere kurze, saubere Schritte-Takes; mindestens neutraler Indoor-Untergrund, optional Kies/Asphalt erst bei Bedarf | C01-Walkcycle; Trigger synchron zur tatsächlichen Bewegung, Cooldown/Variationen gegen hörbare Wiederholung |
+| **Pflanzenpflege & Ernteaktionen** | `audio/sfx/` | Gießen (kurze Segmente), Sprühflasche, Erde schütten/Topf abstellen, Schere-Schnipp und Ernte-/Objektakzente | Sichtbare Game-Interaktionen an Pflanze, Topf und Grow-Equipment |
 | **Zelt-Reißverschluss** | `audio/sfx/` | `tent_zipper_open_short/long`, `close_short/long` (je 2–3 Takes) | Zelt öffnen/schließen |
 | **Zelt-Stoff & Klett** | `audio/sfx/` | `tent_fabric_rustle`, `tent_velcro_peel/attach` | Zeltklappe bewegen |
 | **Clip-Umluftventilator** | `audio/equipment/` | Eigene Klangfarbe: `start`, `low`, `mid`, `high`, `stop` + Speed-Übergang | Lüfterstufe & Rotor-Loop |
@@ -87,3 +89,9 @@ Jeder Gag nutzt maximal 1–2 einfache Overlays + kurze One-Shots (mit Cooldown 
 ## 6. Verbindliche Scope- und Strukturentscheidung
 
 Die zentrale Quellstruktur und der Runtime-Spiegel sind in game_assets/README.md beschrieben. Keine Audioquellen unter game_assets/scenes/<scene_id>/audio/ anlegen. Vor der ersten Datei in audio/scene-audio/ sind verify_audio_checksums.py samt Tests um diese Kategorie zu erweitern und game_assets/runtime/audio/scene-audio/ in pubspec.yaml zu deklarieren. Podcasts und Lern-Audios bleiben vollständig außerhalb dieser Game-Audio-Pipeline.
+## 9. MVP-Scope und spätere Phasen
+
+- **Jetzt / MVP:** P0-One-Shots für Animationen und Charakterbewegung, Pflanzenaktionen, UI-/Game-Interaktionen, Zelt, Geräte und Shops; anschließend nur ausgewählte leise Szenen-Ambience. Überlappende Ereignisse müssen technisch unterstützt werden, ohne dass jeder neue SFX den vorherigen abschneidet.
+- **Danach / Phase 2:** Voice Generation für Charaktere, Hinweise, Tutorials und Ereignisse. Erst starten, wenn das MVP-SFX-Paket integriert, quellen-/lizenzgeprüft und zur Hörfreigabe bereit ist.
+- **Post-MVP:** Musik, BGM-Loops, vollständige Musiktitel, Radio-Katalog, Senderkennungen, RadioService, Trackrotation, Crossfade und optionale Musik-Downloads. Diese Funktionen blockieren Release 1.0 nicht.
+- Alle Audiodateien bleiben `_QA`, bis technische Prüfung, eindeutiger Herkunfts-/Lizenznachweis und Nutzer-Hörfreigabe erfolgt sind.
