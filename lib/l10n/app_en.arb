@@ -1089,7 +1089,7 @@
   "world_scene_shopping_street": "Shopping street",
   "world_scene_balcony": "Balcony",
   "world_scene_city_park": "City park",
-  "city_map_scene_assets_pending": "Scene artwork is not approved yet."
+  "city_map_scene_assets_pending": "Scene artwork is not approved yet.",
   "@world_scene_disposal_station": {
     "description": "Localized label or message used by the Game-First comic interface."
   },
