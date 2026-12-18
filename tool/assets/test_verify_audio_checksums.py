@@ -38,7 +38,7 @@ class VerifyAudioChecksumsTest(unittest.TestCase):
             audio.write_bytes(b"original-bytes")
             digest = hashlib.sha256(b"original-bytes").hexdigest()
             (root / "sfx" / "assets_meta.json").write_text(
-                json.dumps({"audio": [{"file": audio.name, "sha256": digest}]})
+                json.dumps({"audio": [{"file": audio.name, "sha256": digest, "status": "QA", "provenance": {"status": "verified", "source": "fixture", "source_url": "https://example.com/source", "creator": "test", "license": "CC0-1.0", "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"}}]})
             )
             self.assertEqual(verify_audio_tree(root), [])
 
@@ -67,6 +67,30 @@ class VerifyAudioChecksumsTest(unittest.TestCase):
             errors = verify_audio_tree(root)
             self.assertTrue(any("CC0 license" in e for e in errors))
             self.assertTrue(any("Missing audio file" in e for e in errors))
+
+
+    def test_missing_provenance_fails(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "sfx").mkdir(parents=True)
+            (root / "sfx" / "PIXELARTVFX-CC0-LICENSE.txt").write_text("CC0")
+            audio = root / "sfx" / "ui_click_oneshot_QA.ogg"
+            audio.write_bytes(b"fixture")
+            record = {"file": audio.name, "sha256": hashlib.sha256(b"fixture").hexdigest()}
+            (root / "sfx" / "assets_meta.json").write_text(json.dumps({"audio": [record]}))
+            self.assertTrue(any("missing per-file provenance" in e for e in verify_audio_tree(root)))
+
+    def test_unresolved_provenance_cannot_be_ok(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "sfx").mkdir(parents=True)
+            (root / "sfx" / "PIXELARTVFX-CC0-LICENSE.txt").write_text("CC0")
+            audio = root / "sfx" / "unlicensed_OK.ogg"
+            audio.write_bytes(b"fixture")
+            record = {"file": audio.name, "sha256": hashlib.sha256(b"fixture").hexdigest(),
+                      "status": "OK", "provenance": {"status": "unresolved"}}
+            (root / "sfx" / "assets_meta.json").write_text(json.dumps({"audio": [record]}))
+            self.assertTrue(any("cannot be approved" in e for e in verify_audio_tree(root)))
 
 
 if __name__ == "__main__":
