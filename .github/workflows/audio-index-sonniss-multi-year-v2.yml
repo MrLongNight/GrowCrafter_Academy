@@ -1,4 +1,4 @@
-name: "AUDIO · Index Sonniss GDC 2023 + 2026 (HTTP Range Only)"
+name: "AUDIO · Index Sonniss GDC 2026 only (HTTP Range Only)"
 on:
   push:
     branches: [main]
@@ -35,9 +35,9 @@ jobs:
           assert data["downloaded_audio_bytes"] == 0
           assert data["archives_downloaded"] == 0
           assert data["selected_candidates"] > 0
-          assert data["range_indexed_archives"] == 19
+          assert data["range_indexed_archives"] == 5
           PY
-      - name: Commit multi-year catalog metadata only
+      - name: Commit catalog metadata only
         shell: bash
         run: |
           set -euo pipefail
@@ -47,7 +47,7 @@ jobs:
           git add docs/assets/sonniss_gdc_catalog.json
           git diff --cached --check
           if git diff --cached --quiet; then echo "Sonniss catalog is unchanged."; exit 0; fi
-          git commit -m "[AUDIO] Index curated Sonniss GDC 2023 and 2026 metadata"
+          git commit -m "[AUDIO] Index curated Sonniss GDC 2026 metadata"
           for attempt in 1 2 3 4 5; do
             git fetch origin main
             git rebase origin/main
