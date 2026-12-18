@@ -182,50 +182,50 @@ void main() {
   test(
     'unequips installed products and preserves remaining equipment on save/load',
     () {
-    final now = DateTime.utc(2026, 12, 16, 10);
-    var state = GameState.initial(nowUtc: now, rng: SeededRng(51));
-    state = state.copyWith(
-      academyProgress: AcademyProgressService.unlockMvpCoreEntry(
-        tree: tree,
-        progress: state.academyProgress,
-      ).progress,
-    );
-    for (final id in const ['tent_t1_01', 'led_t1_01', 'vent_t1_01']) {
-      state = growshop.purchase(
+      final now = DateTime.utc(2026, 12, 16, 10);
+      var state = GameState.initial(nowUtc: now, rng: SeededRng(51));
+      state = state.copyWith(
+        academyProgress: AcademyProgressService.unlockMvpCoreEntry(
+          tree: tree,
+          progress: state.academyProgress,
+        ).progress,
+      );
+      for (final id in const ['tent_t1_01', 'led_t1_01', 'vent_t1_01']) {
+        state = growshop.purchase(
+          state: state,
+          productId: id,
+          occurredAtUtc: now,
+        ).state;
+        final equipped = growshop.equipItem(state: state, productId: id);
+        expect(equipped.succeeded, isTrue, reason: id);
+        state = equipped.state;
+      }
+
+      final removed = growshop.unequipItem(
         state: state,
-        productId: id,
-        occurredAtUtc: now,
-      ).state;
-      final equipped = growshop.equipItem(state: state, productId: id);
-      expect(equipped.succeeded, isTrue, reason: id);
-      state = equipped.state;
-    }
+        productId: 'vent_t1_01',
+      );
+      expect(removed.succeeded, isTrue);
+      expect(removed.state.room.equipment.items.containsKey('exhaust'), isFalse);
+      expect(
+        removed.state.room.equipment.items.containsKey('carbon_filter'),
+        isFalse,
+      );
+      expect(
+        removed.state.room.equipment.items.containsKey('circulation'),
+        isFalse,
+      );
+      expect(removed.state.room.equipment.items.containsKey('lamp'), isTrue);
+      expect(removed.state.room.tent, 'tent_t1_01');
 
-    final removed = growshop.unequipItem(
-      state: state,
-      productId: 'vent_t1_01',
-    );
-    expect(removed.succeeded, isTrue);
-    expect(removed.state.room.equipment.items.containsKey('exhaust'), isFalse);
-    expect(
-      removed.state.room.equipment.items.containsKey('carbon_filter'),
-      isFalse,
-    );
-    expect(
-      removed.state.room.equipment.items.containsKey('circulation'),
-      isFalse,
-    );
-    expect(removed.state.room.equipment.items.containsKey('lamp'), isTrue);
-    expect(removed.state.room.tent, 'tent_t1_01');
-
-    final restored = GameState.fromJson(removed.state.toJson());
-    expect(restored.room.equipment.items.containsKey('exhaust'), isFalse);
-    expect(restored.room.equipment.items.containsKey('lamp'), isTrue);
-    expect(restored.room.tent, 'tent_t1_01');
-    expect(
-      growshop.unequipItem(state: restored, productId: 'vent_t1_01').failure,
-      GrowshopFailure.notInstalled,
-    );
+      final restored = GameState.fromJson(removed.state.toJson());
+      expect(restored.room.equipment.items.containsKey('exhaust'), isFalse);
+      expect(restored.room.equipment.items.containsKey('lamp'), isTrue);
+      expect(restored.room.tent, 'tent_t1_01');
+      expect(
+        growshop.unequipItem(state: restored, productId: 'vent_t1_01').failure,
+        GrowshopFailure.notInstalled,
+      );
   });
 
   test('Seedshop enforces D-065 clone lock, seed packs and single-seed plant', () {
