@@ -44,7 +44,7 @@ jobs:
           done
           python tool/assets/process_audio.py --root game_assets "${selectors[@]}"
           python tool/assets/import_kenney_footsteps.py --output-dir game_assets/audio/sfx --attach-provenance
-          python -m unittest tool/assets/test_import_kenney_footsteps.py
+          python -m unittest discover -s tool/assets -p 'test_import_kenney_footsteps.py'
       - name: Publish original archive for review
         uses: actions/upload-artifact@v4
         with:
