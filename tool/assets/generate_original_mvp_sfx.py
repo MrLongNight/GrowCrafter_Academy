@@ -189,7 +189,13 @@ def build_candidates(output_dir: Path) -> dict:
     add("controller_rotary_detent", "oneshot", _click(0.1, 902, metallic=True))
     add("controller_confirm_beep", "oneshot", _beep(0.19, 1320, 903))
     add("controller_warning_beep", "oneshot", _beep(0.34, 610, 904))
-    add("controller_relay", "oneshot", _click(0.22, 905, metallic=True) + np.pad(_click(0.13, 906), (int(RATE * 0.035), 0))[:int(RATE * 0.22)])
+    relay_duration = int(RATE * 0.22)
+    relay = np.zeros(relay_duration)
+    relay_primary = _click(0.22, 905, metallic=True)
+    relay_secondary = _click(0.13, 906)
+    relay[:len(relay_primary)] += relay_primary
+    relay[int(RATE * 0.035):int(RATE * 0.035) + len(relay_secondary)] += relay_secondary
+    add("controller_relay", "oneshot", relay)
 
     for variant, duration in enumerate((0.14, 0.17, 0.2), start=1):
         add(f"pruning_shear_snip_0{variant}", "oneshot", _scissor(duration, 1000 + variant, variant))
