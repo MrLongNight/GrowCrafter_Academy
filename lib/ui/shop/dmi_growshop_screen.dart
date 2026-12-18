@@ -327,8 +327,7 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
                 if (product.subcategory != null)
                   Text('Unterkategorie: ${product.subcategory}'),
                 Text('Tier: ${product.tier}'),
-                if (brand?['name'] is String)
-                  Text('Marke: ${brand!['name']}'),
+                if (brand?['name'] is String) Text('Marke: ${brand!['name']}'),
                 const SizedBox(height: 8),
                 Text(l10n.academy_shell_coins(product.priceCoins)),
                 if (summary is String) ...[
