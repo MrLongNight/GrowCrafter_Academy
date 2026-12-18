@@ -1,4 +1,4 @@
-name: "Generate Radio Pack · 4 Stations"
+name: "AUDIO · Generate Radio Pack (Post-MVP)"
 
 on:
   workflow_dispatch:
