@@ -64,7 +64,7 @@ python audio/voice_samples/tts_action_runner.py \
   --dry-run
 ```
 
-Der vorhandene generate_kartoffelbox.py ist **noch kein Runner-Backend**: Er liest eine globale input.txt, hat keinen per-job voiceId-/Referenzpfad-Vertrag und verarbeitet einen Batch als Ganzes. Ein Adapter wird erst nach geklärtem Modellzugang und bestätigter Modell-/Voice-Auswahl ergänzt; aktuell keine Audio-Produktion.
+**Kosten-/Trigger-Schutz:** Der bisherige automatische Push-Trigger für die TTS-Action wurde entfernt. Die Action ist nur noch per workflow_dispatch verfügbar; der Boolean confirm_generation steht standardmäßig auf false und muss ausdrücklich aktiviert werden. In diesem Auftrag wurde die Action nicht gestartet.\n\nDer vorhandene generate_kartoffelbox.py ist **noch kein Runner-Backend**: Er liest eine globale input.txt, hat keinen per-job voiceId-/Referenzpfad-Vertrag und verarbeitet einen Batch als Ganzes. Ein Adapter wird erst nach geklärtem Modellzugang und bestätigter Modell-/Voice-Auswahl ergänzt; aktuell keine Audio-Produktion.
 
 ## Offene Nutzerentscheidungen
 1. HF-Zugriff auf Kartoffelbox v0.1 beantragen/freischalten und Secret HF_TOKEN aktualisieren.
