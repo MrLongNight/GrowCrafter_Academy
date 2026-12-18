@@ -130,16 +130,30 @@ void main() {
         home: SizedBox(
           width: 960,
           height: 540,
-          child: WorldSceneStages(
-            registry: _cityRegistry(
-              sceneId: 'S05_stadtstrasse_01',
-              skySceneId: 'S05_stadtstrasse_01',
-              lightFile: 'sunbeams_morning_full.webp',
-            ),
-            scene: SceneId.s05Stadtstrasse01,
-            hourOfDay: 8,
-            isRaining: true,
-            labels: _sceneLabels(),
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              WorldSceneStages(
+                registry: _cityRegistry(
+                  sceneId: 'S05_stadtstrasse_01',
+                  skySceneId: 'S05_stadtstrasse_01',
+                  lightFile: 'sunbeams_morning_full.webp',
+                ),
+                scene: SceneId.s05Stadtstrasse01,
+                hourOfDay: 8,
+                isRaining: true,
+                labels: _sceneLabels(),
+              ),
+              WorldSceneForeground(
+                registry: _cityRegistry(
+                  sceneId: 'S05_stadtstrasse_01',
+                  skySceneId: 'S05_stadtstrasse_01',
+                  lightFile: 'sunbeams_morning_full.webp',
+                ),
+                scene: SceneId.s05Stadtstrasse01,
+                isRaining: true,
+              ),
+            ],
           ),
         ),
       ),
@@ -169,16 +183,30 @@ void main() {
           builder: (context, setState) => Column(
             children: [
               Expanded(
-                child: WorldSceneStages(
-                  registry: _cityRegistry(
-                    sceneId: 'S05_stadtstrasse_01',
-                    skySceneId: 'S05_stadtstrasse_01',
-                    lightFile: 'sunbeams_morning_full.webp',
-                  ),
-                  scene: SceneId.s05Stadtstrasse01,
-                  hourOfDay: 8,
-                  isRaining: isRaining,
-                  labels: _sceneLabels(),
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    WorldSceneStages(
+                      registry: _cityRegistry(
+                        sceneId: 'S05_stadtstrasse_01',
+                        skySceneId: 'S05_stadtstrasse_01',
+                        lightFile: 'sunbeams_morning_full.webp',
+                      ),
+                      scene: SceneId.s05Stadtstrasse01,
+                      hourOfDay: 8,
+                      isRaining: isRaining,
+                      labels: _sceneLabels(),
+                    ),
+                    WorldSceneForeground(
+                      registry: _cityRegistry(
+                        sceneId: 'S05_stadtstrasse_01',
+                        skySceneId: 'S05_stadtstrasse_01',
+                        lightFile: 'sunbeams_morning_full.webp',
+                      ),
+                      scene: SceneId.s05Stadtstrasse01,
+                      isRaining: isRaining,
+                    ),
+                  ],
                 ),
               ),
               TextButton(

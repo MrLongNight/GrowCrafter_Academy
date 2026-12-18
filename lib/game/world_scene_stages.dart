@@ -112,14 +112,6 @@ class WorldSceneStages extends StatelessWidget {
             showRain ? 'sky_rain_full.webp' : 'sky_${dayPeriod.name}_full.webp',
           )
         : null;
-    final rainOverlay = showRain
-        ? registry.findSceneFile(
-            sceneId,
-            scene == SceneId.s05Stadtstrasse01
-                ? 'rain_overlay_full.webp'
-                : 'rain_street_fx_full.webp',
-          )
-        : null;
     final window = isLivingRoom
         ? registry.findSceneFile(
             sceneId,
@@ -189,29 +181,6 @@ class WorldSceneStages extends StatelessWidget {
                     errorBuilder: (_, _, _) => const SizedBox.shrink(),
                   ),
                 ),
-              AnimatedSwitcher(
-                duration: const Duration(milliseconds: 900),
-                switchInCurve: Curves.easeInOut,
-                switchOutCurve: Curves.easeInOut,
-                transitionBuilder: (child, animation) =>
-                    FadeTransition(opacity: animation, child: child),
-                child: rainOverlay == null
-                    ? const SizedBox.shrink(
-                        key: ValueKey<String>('rain-overlay-empty'),
-                      )
-                    : KeyedSubtree(
-                        key: ValueKey<String>(rainOverlay.file),
-                        child: Opacity(
-                          opacity: 0.62,
-                          child: Image.asset(
-                            rainOverlay.file,
-                            fit: BoxFit.cover,
-                            key: const Key('world-stage-rain-overlay'),
-                            errorBuilder: (_, _, _) => const SizedBox.shrink(),
-                          ),
-                        ),
-                      ),
-              ),
               if (base == null)
                 _FallbackScene(scene: scene, title: title, labels: labels),
             ],
@@ -228,6 +197,7 @@ class WorldSceneForeground extends StatelessWidget {
   const WorldSceneForeground({
     required this.registry,
     required this.scene,
+    this.isRaining = false,
     super.key,
   });
 
@@ -237,10 +207,23 @@ class WorldSceneForeground extends StatelessWidget {
   /// Active scene.
   final SceneId scene;
 
+  /// Whether an approved foreground rain effect should be rendered.
+  final bool isRaining;
+
   @override
   Widget build(BuildContext context) {
     final sprites = _sceneForegroundSprites(registry, scene);
-    if (sprites.isEmpty) return const SizedBox.shrink();
+    final rainFile = switch (scene) {
+      SceneId.s05Stadtstrasse01 when isRaining => 'rain_overlay_full.webp',
+      SceneId.s06Stadtstrasse02 when isRaining => 'rain_street_fx_full.webp',
+      _ => null,
+    };
+    final rainOverlay = rainFile == null
+        ? null
+        : registry.findSceneFile(scene.folderName, rainFile);
+    if (sprites.isEmpty && rainOverlay == null) {
+      return const SizedBox.shrink();
+    }
     return LayoutBuilder(
       builder: (context, constraints) => Stack(
         key: const Key('world-scene-l3-foreground'),
@@ -248,6 +231,29 @@ class WorldSceneForeground extends StatelessWidget {
         children: [
           for (final sprite in sprites)
             _positionedSprite(registry, scene, sprite, constraints),
+          AnimatedSwitcher(
+            duration: const Duration(milliseconds: 900),
+            switchInCurve: Curves.easeInOut,
+            switchOutCurve: Curves.easeInOut,
+            transitionBuilder: (child, animation) =>
+                FadeTransition(opacity: animation, child: child),
+            child: rainOverlay == null
+                ? const SizedBox.shrink(
+                    key: ValueKey<String>('rain-overlay-empty'),
+                  )
+                : KeyedSubtree(
+                    key: ValueKey<String>(rainOverlay.file),
+                    child: Opacity(
+                      opacity: 0.62,
+                      child: Image.asset(
+                        rainOverlay.file,
+                        fit: BoxFit.cover,
+                        key: const Key('world-stage-rain-overlay'),
+                        errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                      ),
+                    ),
+                  ),
+          ),
         ],
       ),
     );

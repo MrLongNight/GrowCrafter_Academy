@@ -346,6 +346,7 @@ class _WorldStageScreenState extends State<WorldStageScreen> {
                   foreground: WorldSceneForeground(
                     registry: widget.registry,
                     scene: widget.scene,
+                    isRaining: widget.isRaining,
                   ),
                   hotspots: _hotspots(),
                 ),
