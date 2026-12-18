@@ -4,6 +4,36 @@ import 'package:growcrafter_academy/game/walker_character.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
+  testWidgets('emits discrete footsteps during movement only', (tester) async {
+    var footsteps = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SizedBox(
+            width: 640,
+            height: 360,
+            child: WalkerCharacter(
+              walkDuration: const Duration(milliseconds: 400),
+              onFootstep: () => footsteps++,
+              child: const ColoredBox(color: Colors.white),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    await tester.tapAt(const Offset(160, 310));
+    await tester.pump(const Duration(milliseconds: 60));
+    final duringWalk = footsteps;
+    await tester.pump(const Duration(milliseconds: 400));
+
+    expect(duringWalk, greaterThan(0));
+    expect(footsteps, greaterThan(duringWalk));
+    final afterWalk = footsteps;
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(footsteps, afterWalk);
+    expect(tester.takeException(), isNull);
+  });
   testWidgets('a hotspot callback fires only after arrival', (tester) async {
     var arrived = false;
     await tester.pumpWidget(
