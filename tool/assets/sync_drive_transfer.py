@@ -809,6 +809,17 @@ def sync_transfer(folder_id: str = FOLDER_ID, root: str | Path = "game_assets",
     # A per-scene folder ID previously pointed at the transfer root, causing gdown
     # to download unrelated scenes and bypass the scene-scoped listing.
     downloaded = _download(folder_id, work, scene_id)
+    # Preserve the exact scene download in the QA artifact when a scene-scoped
+    # transfer is run in GitHub Actions. This makes manifest/source mismatches
+    # diagnosable without importing unverified files into runtime directories.
+    if scene_id is not None and os.getenv("GITHUB_ACTIONS") == "true":
+        snapshot_root = Path(qa_dir) / "scene_source_snapshot" / scene_id
+        for source_file in sorted(p for p in work.rglob("*") if p.is_file()):
+            relative = source_file.relative_to(work)
+            snapshot_file = snapshot_root / relative
+            snapshot_file.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source_file, snapshot_file)
+        print(f"Saved scene source snapshot for QA: {snapshot_root}")
     if downloaded <= 0:
         raise RuntimeError(
             "Drive sync downloaded no files; refusing to import partial or stale transfer contents."
