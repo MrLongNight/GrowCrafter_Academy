@@ -29,6 +29,7 @@ class C01RigBone {
     this.flipXInLocal = false,
     this.localAngleRad = 0,
     this.baseRotationRad = 0,
+    this.attachmentPivot,
     this.localOffset = C01Vector2.zero,
     this.localScale = C01Vector2.one,
   });
@@ -42,6 +43,8 @@ class C01RigBone {
   final bool flipXInLocal;
   final double localAngleRad;
   final double baseRotationRad;
+  /// Optional sprite-specific wrist pivot used for child attachment only.
+  final C01Vector2? attachmentPivot;
   final C01Vector2 localOffset;
   final C01Vector2 localScale;
 }
@@ -101,10 +104,10 @@ class C01RigSolver {
 
       final parent = solved[parentId]!;
       final parentSize = targetSizes[parent.bone.spriteId]!;
-      final dx = (bone.attachOnParent.x - parent.bone.pivot.x) *
+      final dx = (bone.attachOnParent.x - (parent.bone.attachmentPivot ?? parent.bone.pivot).x) *
           parentSize.width *
           parent.worldScale.x;
-      final dy = (bone.attachOnParent.y - parent.bone.pivot.y) *
+      final dy = (bone.attachOnParent.y - (parent.bone.attachmentPivot ?? parent.bone.pivot).y) *
           parentSize.height *
           parent.worldScale.y;
       final c = math.cos(parent.worldAngleRad);
