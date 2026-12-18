@@ -1,7 +1,7 @@
 {
   "assets": [
     {
-      "file": "park_evening_mist_full_QA.webp",
+      "file": "park_evening_mist_full_OK.webp",
       "w": 1920,
       "h": 1080,
       "anchor": "center",
@@ -9,7 +9,7 @@
       "offset_y": 0,
       "frames": 1,
       "sha256": "dc5453d358bf8bd45e5a55dea98e1512dc0424151e78eedc324e1bcb42e3b7ec",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 20,
@@ -59,10 +59,12 @@
       "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
       "blend_mode": "screen",
       "layer": "l4_fx_light",
-      "background": "black_#000000"
+      "background": "black_#000000",
+      "approval": "approved",
+      "approved_at": "2026-12-18T12:37:00+01:00"
     },
     {
-      "file": "park_lamps_dusk_night_full_QA.webp",
+      "file": "park_lamps_dusk_night_full_OK.webp",
       "w": 1920,
       "h": 1080,
       "anchor": "center",
@@ -70,7 +72,7 @@
       "offset_y": 0,
       "frames": 1,
       "sha256": "8f2ebd87b37939a6156532d71607fbb8dba36415cca702fa5749dc924db993f4",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 17,
@@ -120,10 +122,12 @@
       "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
       "blend_mode": "screen",
       "layer": "l4_fx_light",
-      "background": "black_#000000"
+      "background": "black_#000000",
+      "approval": "approved",
+      "approved_at": "2026-12-18T12:37:00+01:00"
     },
     {
-      "file": "park_sunbeams_day_full_QA.webp",
+      "file": "park_sunbeams_day_full_OK.webp",
       "w": 1920,
       "h": 1080,
       "anchor": "center",
@@ -131,7 +135,7 @@
       "offset_y": 0,
       "frames": 1,
       "sha256": "5f62ad407fa966b5ed3f522f11615af46749a823a6b73f40a55169e2203b015f",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 19,
@@ -181,10 +185,12 @@
       "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
       "blend_mode": "screen",
       "layer": "l4_fx_light",
-      "background": "black_#000000"
+      "background": "black_#000000",
+      "approval": "approved",
+      "approved_at": "2026-12-18T12:37:00+01:00"
     },
     {
-      "file": "patrol_flashlight_cone_full_QA.webp",
+      "file": "patrol_flashlight_cone_full_OK.webp",
       "w": 1920,
       "h": 1080,
       "anchor": "center",
@@ -192,7 +198,7 @@
       "offset_y": 0,
       "frames": 1,
       "sha256": "4852df00a1117eac1f64d1dee6fe98fc093e1667d51745e2984c400637c55910",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 18,
@@ -242,7 +248,9 @@
       "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
       "blend_mode": "screen",
       "layer": "l4_fx_light",
-      "background": "black_#000000"
+      "background": "black_#000000",
+      "approval": "approved",
+      "approved_at": "2026-12-18T12:37:00+01:00"
     }
   ]
 }

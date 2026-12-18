@@ -1,7 +1,7 @@
 {
   "assets": [
     {
-      "file": "park_cover_foreground_01_trans_QA.webp",
+      "file": "park_cover_foreground_01_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -9,7 +9,7 @@
       "offset_y": 0,
       "frames": 3,
       "sha256": "ee356ec25bf1e6621c948dd417a61746230d95019ecde7ac34c2f5bc1283a62e",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 4,
@@ -70,7 +70,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 145.0,
+        "contrast_p10": 145,
         "soft_edge_ratio": 0.6178,
         "boundary_to_area_ratio": 0.0492,
         "object_component_count": 7
@@ -79,10 +79,12 @@
       "key_stage_b_enclosed_pixels": 2362,
       "key_stage_b_edge_pixels": 2585,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S08_stadtpark/l3_occlusion/park_cover_foreground__grid3x1__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S08_stadtpark/l3_occlusion/park_cover_foreground__grid3x1__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S08_stadtpark/l3_occlusion/park_cover_foreground__grid3x1__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18T12:37:00+01:00"
     },
     {
-      "file": "park_cover_foreground_02_trans_QA.webp",
+      "file": "park_cover_foreground_02_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -90,7 +92,7 @@
       "offset_y": 0,
       "frames": 3,
       "sha256": "23a39866d4da747edb901c6c7ed464165050508433b7c1301a1833167f90b384",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 4,
@@ -151,7 +153,7 @@
         "edge_type": "soft",
         "detail_grade": "high",
         "contrast_group": "high",
-        "contrast_p10": 177.0,
+        "contrast_p10": 177,
         "soft_edge_ratio": 0.7154,
         "boundary_to_area_ratio": 0.0156,
         "object_component_count": 19
@@ -160,10 +162,12 @@
       "key_stage_b_enclosed_pixels": 4102,
       "key_stage_b_edge_pixels": 3737,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S08_stadtpark/l3_occlusion/park_cover_foreground__grid3x1__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S08_stadtpark/l3_occlusion/park_cover_foreground__grid3x1__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S08_stadtpark/l3_occlusion/park_cover_foreground__grid3x1__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18T12:37:00+01:00"
     },
     {
-      "file": "park_cover_foreground_03_trans_QA.webp",
+      "file": "park_cover_foreground_03_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -171,7 +175,7 @@
       "offset_y": 0,
       "frames": 3,
       "sha256": "2dc0621ca475e52894d006d097f688fe160390723dfcd03499037a59bed3afaf",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 4,
@@ -232,7 +236,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 171.0,
+        "contrast_p10": 171,
         "soft_edge_ratio": 0.7269,
         "boundary_to_area_ratio": 0.0137,
         "object_component_count": 3
@@ -241,7 +245,9 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 731,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S08_stadtpark/l3_occlusion/park_cover_foreground__grid3x1__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S08_stadtpark/l3_occlusion/park_cover_foreground__grid3x1__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S08_stadtpark/l3_occlusion/park_cover_foreground__grid3x1__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18T12:37:00+01:00"
     }
   ]
 }
