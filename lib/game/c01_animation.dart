@@ -41,6 +41,31 @@ class C01Pose {
     handReach: _mix(a.handReach, b.handReach, t),
   );
 
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is C01Pose &&
+          leftArm == other.leftArm &&
+          rightArm == other.rightArm &&
+          leftLeg == other.leftLeg &&
+          rightLeg == other.rightLeg &&
+          torsoLean == other.torsoLean &&
+          headTilt == other.headTilt &&
+          bodyBob == other.bodyBob &&
+          handReach == other.handReach;
+
+  @override
+  int get hashCode => Object.hash(
+        leftArm,
+        rightArm,
+        leftLeg,
+        rightLeg,
+        torsoLean,
+        headTilt,
+        bodyBob,
+        handReach,
+      );
+
   static double _mix(double a, double b, double t) => a + (b - a) * t;
 }
 
