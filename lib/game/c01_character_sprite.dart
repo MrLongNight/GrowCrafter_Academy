@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
+
 import 'c01_animation.dart';
 
 /// Modular C01 cut-out rig shared by character selection and the game world.
@@ -27,6 +28,7 @@ class C01CharacterSprite extends StatefulWidget {
 
   static const String characterId = 'mvp_grower';
   static const String assetCharacterId = 'C01_character-male';
+
   /// Approved full-body reference retained for manifest validation and visual QA.
   static const String assetPath =
       'game_assets/runtime/sprites/characters/C01_character-male/'
@@ -67,8 +69,7 @@ class C01CharacterSpriteState extends State<C01CharacterSprite>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _reduceMotion =
-        MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+    _reduceMotion = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
     _animationPlayer.reducedMotion = _reduceMotion;
     if (_reduceMotion || !TickerMode.of(context)) {
       _actionController.stop();
@@ -97,18 +98,13 @@ class C01CharacterSpriteState extends State<C01CharacterSprite>
 
   /// Whether a one-shot action is currently overriding locomotion.
   bool get isActionPlaying => _animationPlayer.isActionPlaying;
-  C01ActionContext? get activeActionContext =>
-      _animationPlayer.activeContext;
+  C01ActionContext? get activeActionContext => _animationPlayer.activeContext;
 
   /// Starts a registered one-shot action with optional scene target context.
   ///
   /// The context carries stable scene/hotspot IDs without coupling this widget
   /// to gameplay or scene implementation types.
-  bool playAction(
-    String actionId, {
-    C01ActionContext? context,
-    int? priority,
-  }) {
+  bool playAction(String actionId, {C01ActionContext? context, int? priority}) {
     _animationPlayer.reducedMotion = _reduceMotion;
     if (!_animationPlayer.playAction(
       actionId,
@@ -135,7 +131,9 @@ class C01CharacterSpriteState extends State<C01CharacterSprite>
     _actionController.stop();
     _animationPlayer.cancelAction(immediate: immediate);
     _lastActionElapsed = Duration.zero;
-    if (!immediate && !_reduceMotion && TickerMode.of(context) &&
+    if (!immediate &&
+        !_reduceMotion &&
+        TickerMode.of(context) &&
         clip.blendOut > Duration.zero) {
       _actionController.duration = clip.blendOut;
       _actionPose = _animationPlayer.advance(Duration.zero);
@@ -148,9 +146,9 @@ class C01CharacterSpriteState extends State<C01CharacterSprite>
 
   void _onActionTick() {
     final elapsed = Duration(
-      microseconds: (_actionController.value *
-              _actionController.duration!.inMicroseconds)
-          .round(),
+      microseconds:
+          (_actionController.value * _actionController.duration!.inMicroseconds)
+              .round(),
     );
     final delta = elapsed - _lastActionElapsed;
     _lastActionElapsed = elapsed;
@@ -176,7 +174,8 @@ class C01CharacterSpriteState extends State<C01CharacterSprite>
   }
 
   void _syncIdleController() {
-    final shouldAnimate = widget.idleAnimation &&
+    final shouldAnimate =
+        widget.idleAnimation &&
         !widget.walking &&
         !_reduceMotion &&
         TickerMode.of(context);
@@ -205,7 +204,10 @@ class C01CharacterSpriteState extends State<C01CharacterSprite>
         animation: _idleController,
         builder: (context, _) => Transform.translate(
           key: const Key('c01-character-idle-animation'),
-          offset: Offset(0, -math.sin(_idleController.value * math.pi * 4) * 1.5),
+          offset: Offset(
+            0,
+            -math.sin(_idleController.value * math.pi * 4) * 1.5,
+          ),
           child: _buildRig(
             context,
             phase: _idleController.value * math.pi * 2,
@@ -233,10 +235,7 @@ class C01CharacterSpriteState extends State<C01CharacterSprite>
       builder: (context, constraints) {
         final width = constraints.maxWidth;
         final height = constraints.maxHeight;
-        if (!width.isFinite ||
-            !height.isFinite ||
-            width <= 0 ||
-            height <= 0) {
+        if (!width.isFinite || !height.isFinite || width <= 0 || height <= 0) {
           return const SizedBox.shrink();
         }
 
@@ -251,8 +250,8 @@ class C01CharacterSpriteState extends State<C01CharacterSprite>
         final rightArmAngle = pose?.rightArm ?? armSwing;
         final leftLegAngle = pose?.leftLeg ?? legSwing;
         final rightLegAngle = pose?.rightLeg ?? -legSwing;
-        final bob = (pose?.bodyBob ?? 0) +
-            (idle ? math.sin(phase * 2) * 0.002 : 0.0);
+        final bob =
+            (pose?.bodyBob ?? 0) + (idle ? math.sin(phase * 2) * 0.002 : 0.0);
 
         Widget part(
           String filename, {
