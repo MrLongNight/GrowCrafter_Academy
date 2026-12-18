@@ -910,3 +910,41 @@ Run 50209132215 lud das Kenney-Archiv erfolgreich und bestand den ZIP-Integritä
 - **APK-Gate:** Der jüngste in den letzten Actions-Runs sichtbare erfolgreiche Android-Build #335 (Run `50216409407`) lief auf dem älteren SHA `4d2d3bb2ddba03c0a94ebcce18285a6a3cf3a86b`; kein APK-Nachweis für den aktuellen integrierten HEAD. Damit ist das kombinierte Quality-/APK-Gate weiterhin nicht erfüllt.
 - **Gameplay-Testabgleich:** `test/app/my_app_navigation_test.dart` prüft bereits neue Spielnavigation, Einstellungen, Backpack-Inventar und GrowLink-Shortcut. `test/core/legal/possession_policy_test.dart` prüft die gespeicherte Trockengewichtsaggregation isoliert (stored/completed zählen, drying/curing nicht) sowie die 50-g-Grenze. `test/game/world_scene_stages_test.dart` prüft den S10-Hotspot separat. Es fehlt weiterhin der durchgehende Integrationstest, der einen echten Save-/GameState-Datensatz über die S10-Schwelle in den WorldStage-Hotspot-/Entsorgungsflow führt; ebenso fehlt der S03→S04→Rückkehr-Ablauf mit persistiertem Zustand. Dies sind getrennte Abdeckungsdefizite, keine bestätigten Laufzeitfehler.
 - **Nächster Schritt / Zuständigkeit:** CHARACTER ASSETS korrigiert die Formatierung seiner eigenen Testdatei und stellt einen grünen Quality-Run her; AGY-G6 weist anschließend Quality Checks und APK auf demselben aktuellen integrierten HEAD nach. GAMEPLAY/UI setzt bis dahin Audit/Dokumentations-Sync fort und beginnt danach mit dem WorldStage-Accessibility-Test sowie der save-basierten Integrationsabdeckung. Keine Änderungen an fremden Testdateien, `my_app.dart` oder Save-Schema vor dem Gate.
+
+---
+
+### Zentrale Koordinationsprüfung je Workstream (2026-12-18, 06:42 CET)
+
+**Geprüfter Repository-Stand:** `main` = `d2e0058720c1da65405ccc658c51bf23c4907b21` (05:41:30 UTC). Der Commit enthält nur den letzten Gameplay-Dokumentationsabgleich. Für diesen aktuellen HEAD gibt es keinen erfolgreichen Quality- oder APK-Lauf.
+
+#### Gemeinsames Integrations-Gate
+- **Quality:** Run `50233743991` / #835 auf `8ac62aae` scheitert an `dart format` in `test/game/walker_and_world_stage_test.dart`. Analyze, Tests, Coverage und Guardrails wurden übersprungen. Die Datei ist auf dem geprüften Main weiterhin nicht formatiert. Zuständig ist CHARACTER ANIMATION / C01, nicht Gameplay.
+- **APK:** Jüngster erfolgreicher Android-Build #335 (`50216409407`) lief auf dem älteren Commit `4d2d3bb2`; Build #331 auf `8865e7ef` wurde abgebrochen. Kein APK-Nachweis für den aktuellen Main.
+- **Folge:** Zuerst Character-Formatfix committen, danach Quality vollständig grün bekommen. Anschließend AGY-G6 Quality und APK auf demselben aktuellen HEAD nachweisen. Bis dahin kein Smartphone-Test.
+
+#### AUDIO – W3.3
+- Kenney-Importlauf #4 (`50233886165`) hat das offizielle Archiv geladen, 15 Footstep-Quellen importiert, technische QA bestanden und Provenienz an 15 QA-Datensätze angehängt. Der Commit-Schritt scheiterte an einem Tab am Ende von Zeile 1 in `game_assets/audio/sfx/KENNEY-IMPACT-SOUNDS-LICENSE.txt` (`git diff --cached --check`). Das Normalisierungsskript entfernt den Tab derzeit nicht korrekt.
+- **Nächster Schritt:** Whitespace-Normalisierung so korrigieren, dass echte Tabs und Leerzeichen entfernt werden; Lizenzdatei prüfen; Import-/Commit-Workflow erneut ausführen. Die 15 neuen Dateien bleiben QA-Kandidaten, keine `_OK`- oder Runtime-Freigabe. Danach weitere P0-SFX ergänzen. Voice erst nach vollständiger SFX-QA; Radio/Musik bleiben Post-MVP.
+
+#### CHARACTER ANIMATION / C01
+- Die 81 modularen C01-Assets und der Full-Body-Referenzsprite sind bereits im Repository/Runtime vorhanden und im Projektverlauf vom Nutzer freigegeben. Keine erneute Freigabe anfragen und keine bestehenden `_OK`-Assets überschreiben.
+- Der Renderer unterstützt sechs optionale Full-Body-Walkcycle-Frames; die tatsächlichen F01–F06-Bilddateien liegen noch nicht als versionierte, runtime-fähige Assets vor. Bis dahin bleibt der bisherige Ganzkörper-Tween der Fallback und erfüllt den echten alternierenden Walkcycle nicht.
+- **Nächster Schritt:** Zuerst `test/game/walker_and_world_stage_test.dart` mit Dart Formatter korrigieren und committen, damit Quality-CI weiterlaufen kann. Danach sechs konsistente Full-Body-Frames gemäß `docs/assets/C01_WALK_CYCLE_SPEC.md` über den freigegebenen Gemini-Projektweg erstellen; Alpha, Canvas, Identität, Fußanker und Loop visuell/technisch prüfen. Erst nach QA Runtime-Promotion und Renderer-Pfade ergänzen.
+
+#### WORLD & SCENES – MAP-01 / S08
+- S08-Lauf #99 (`50216750230`) lud 20 Drive-Dateien, kopierte 18 Bildquellen ohne unmapped sources und validierte die 28 Manifest-/Guide-Einträge. Der Dokumentimport stoppte jedoch bei 17 Loop-Sheets: `rows=2` ist angegeben, aber `layout` fehlt; der Importer verlangt `single_sequence` oder `row_groups`. Daher wurden weder Bildverarbeitung noch Veröffentlichung ausgeführt und `S08_stadtpark` wurde nicht nach Main übernommen.
+- **Zusätzlicher ID-Abgleich:** Das kanonische Register definiert `S08_stadtpark`; im Szenenverzeichnis auf Main liegen stattdessen `S08_balkon` und `S09_stadtpark`. Diese Slugs müssen gegen das Register und die tatsächlichen Inhalte abgeglichen werden, bevor Ordner umbenannt oder überschrieben werden.
+- **Nächster Schritt:** Für alle 17 Loop-Sheets anhand der tatsächlichen Frame-Semantik korrekt `layout` (`single_sequence` oder `row_groups`) und fehlende FPS-Metadaten festlegen; nicht pauschal einen Layoutwert setzen. Danach S08-Dokumentimport erneut laufen lassen, anschließend Bildverarbeitung/QA und Veröffentlichung. Separat City-Map-Manifest und Dateinamen synchronisieren: `l2_special_vehicles_ok.webp` und `l3_occlusion_ok.webp` weichen derzeit von den im Manifest genannten Runtime-Pfaden ohne `_ok` ab. Der City-Map-Import-Workflow ist nach den letzten Dateiaustauschen noch nicht als erfolgreich nachgewiesen. Die Manifest-Gates `visual_review` und `runtime_approval` bleiben bis zur jeweiligen Prüfung getrennt.
+
+#### GAMEPLAY & INTEGRATION – AGY-G6
+- WorldStage-Hauptscreen, Landscape-Startlock, Smart-Monitor-/Reminder-Verdrahtung, S03/S04-Runtime-Sync, S10-Hotspot sowie Backpack-/GrowLink-Shortcuts sind laut bisherigem Implementierungsstand integriert. Kein neuer Gameplay-Runtime-Fehler wurde in diesem Audit bestätigt.
+- **Noch fehlende Testabdeckung:** ein durchgehender Save-/GameState-Test vom gespeicherten Trockengewicht über die 50-g-Prüfung bis zum S10-Entsorgungsflow sowie ein persistenter Ablauf S03 → S04 → Rückkehr. Bestehende isolierte Policy-, Hotspot- und Navigationstests ersetzen diese Integrationsfälle nicht.
+- **Nächster Schritt:** Bis zum grünen Quality-Gate keine fremden Character-Testdateien ändern. Danach die beiden Integrationsfälle ergänzen und den WorldStage-Accessibility-/Trefferflächen-Test ausführen. `lib/app/my_app.dart` und Save-Schema nur bei reproduziertem Defekt ändern.
+
+#### Reihenfolge und Abhängigkeiten
+1. CHARACTER ANIMATION: Formatter-Fix im eigenen Testfile.
+2. AUDIO: Tab-Normalisierung korrigieren und 15 CC0-Footsteps erfolgreich als QA-Kandidaten committen.
+3. WORLD & SCENES: S08-Loop-Metadaten korrigieren, S08-Import wiederholen; City-Map-Pfade/Manifest synchronisieren und separaten Import nachweisen.
+4. AGY-G6 / Gameplay: Quality + APK auf demselben aktuellen Main nachweisen; danach die zwei fehlenden End-to-End-Integrationsfälle schließen.
+5. Nutzer-Sicht-/Hörprüfung erst nach vorliegendem, reproduzierbarem QA-Paket anfragen. Keine automatische `_OK`- oder `ABGENOMMEN`-Vergabe durch die Workstreams.
+
