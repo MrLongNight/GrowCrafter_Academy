@@ -50,7 +50,7 @@ class _ShopScreenState extends ConsumerState<ShopScreen>
   late final TabController _tabController = TabController(
     length: 2,
     vsync: this,
-    initialIndex: widget.initialTab.clamp(0, 1),
+    initialIndex: widget.initialTab.clamp(0, 1).toInt(),
   );
   String? _selectedCategory;
 
