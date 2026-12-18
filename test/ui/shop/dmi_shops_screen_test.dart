@@ -83,6 +83,7 @@ void main() {
     tester,
   ) async {
     var seedshopOpened = false;
+    final interactionEvents = <String>[];
     final container = ProviderContainer(
       overrides: [clockProvider.overrideWithValue(FakeClock(nowUtc))],
     );
@@ -96,6 +97,10 @@ void main() {
         DmiGrowshopScreen(
           onBack: () {},
           onOpenSeedshop: () => seedshopOpened = true,
+          onGameplayInteraction: (event) {
+            interactionEvents.add(event.actionId);
+            return true;
+          },
           animateScene: false,
         ),
       ),
@@ -136,6 +141,7 @@ void main() {
     await tester.pumpAndSettle();
 
     final afterBuy = container.read(gameSessionProvider)!;
+    expect(interactionEvents, contains('shop.purchase'));
     expect(afterBuy.wallet.coins, lessThan(500));
     expect(
       parseInventory(afterBuy.inventory).any((e) => e.itemId == 'tent_t1_01'),
@@ -158,6 +164,7 @@ void main() {
   testWidgets('SeedshopScreen buys unlocked seeds and disables all clones', (
     tester,
   ) async {
+    final interactionEvents = <String>[];
     final container = ProviderContainer(
       overrides: [clockProvider.overrideWithValue(FakeClock(nowUtc))],
     );
@@ -169,7 +176,17 @@ void main() {
     );
 
     await tester.pumpWidget(
-      wrapScreen(container, SeedshopScreen(onBack: () {}, animateScene: false)),
+      wrapScreen(
+        container,
+        SeedshopScreen(
+          onBack: () {},
+          animateScene: false,
+          onGameplayInteraction: (event) {
+            interactionEvents.add(event.actionId);
+            return true;
+          },
+        ),
+      ),
     );
     await pumpAfterAssets(tester);
 
@@ -194,6 +211,7 @@ void main() {
     final afterBuy = container.read(gameSessionProvider)!;
     final seedEntry = parseInventory(afterBuy.inventory)
         .firstWhere((e) => e.itemId == 'seed_t1_01');
+    expect(interactionEvents, contains('seedshop.purchase_pack'));
     expect(seedEntry.remainingUnits, greaterThanOrEqualTo(3));
 
     // Clones remain strictly disabled even when T8_E01 & T8_E03 are complete.

@@ -11,6 +11,7 @@ import 'package:growcrafter_academy/core/economy/inventory.dart';
 import 'package:growcrafter_academy/core/economy/product_catalog.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/game/asset_registry.dart';
+import 'package:growcrafter_academy/game/gameplay_interaction.dart';
 import 'package:growcrafter_academy/game/growshop_scene_stage.dart';
 import 'package:growcrafter_academy/game/walker_character.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
@@ -26,6 +27,7 @@ class DmiGrowshopScreen extends ConsumerStatefulWidget {
     this.animateScene = true,
     this.initialTab = 0,
     this.onPlayAudio,
+    this.onGameplayInteraction,
     super.key,
   });
 
@@ -43,6 +45,9 @@ class DmiGrowshopScreen extends ConsumerStatefulWidget {
 
   /// Optional audio cue hook triggered on purchase or equip actions.
   final ValueChanged<AudioCue>? onPlayAudio;
+
+  /// Validates and forwards stable gameplay events to the host integration.
+  final bool Function(GameplayInteraction interaction)? onGameplayInteraction;
 
   @override
   ConsumerState<DmiGrowshopScreen> createState() => _DmiGrowshopScreenState();
@@ -116,6 +121,51 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
       widget.onPlayAudio?.call(AudioCue.uiError);
       ScaffoldMessenger.maybeOf(context)?.showSnackBar(
         SnackBar(content: Text(_failureLabel(context, result.failure))),
+      );
+      return;
+    }
+    final accepted = widget.onGameplayInteraction?.call(
+      GameplayInteraction(
+        actionId: 'shop.purchase',
+        targetId: product.id,
+        sceneId: 'S01_growshop',
+        requirementIds: product.unlockAnyOf,
+        resultId: 'inventory.item_added',
+        saveMutationId: 'wallet.debit_inventory.add',
+        audioEventId: 'ui.confirm',
+        characterAnimationActionId: 'inspect',
+      ),
+    );
+    if (accepted == false) {
+      widget.onPlayAudio?.call(AudioCue.uiError);
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+        SnackBar(
+          content: Text(
+            AppLocalizations.of(context)!.dmi_growshop_action_unavailable,
+          ),
+        ),
+      );
+      return;
+    }
+    final accepted = widget.onGameplayInteraction?.call(
+      GameplayInteraction(
+        actionId: 'shop.equip',
+        targetId: productId,
+        sceneId: 'S01_growshop',
+        resultId: 'equipment.installed',
+        saveMutationId: 'equipment.install',
+        audioEventId: 'ui.confirm',
+        characterAnimationActionId: 'use_tool',
+      ),
+    );
+    if (accepted == false) {
+      widget.onPlayAudio?.call(AudioCue.uiError);
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+        SnackBar(
+          content: Text(
+            AppLocalizations.of(context)!.dmi_growshop_action_unavailable,
+          ),
+        ),
       );
       return;
     }
@@ -310,6 +360,68 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
     );
   }
 
+  void _showProductDetails(
+    BuildContext context,
+    _DmiShopData data,
+    GameState game,
+    ProductCatalogProduct product,
+  ) {
+    final l10n = AppLocalizations.of(context)!;
+    final brand = data.service.catalog.brands
+        .where((entry) => entry['brand_id'] == product.brandId)
+        .firstOrNull;
+    final failure = data.service.canBuy(product.id, game);
+    final summary = product.rawData['tradeoff_summary'];
+    final stats = product.simStats;
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(product.name),
+        content: SizedBox(
+          width: 480,
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text('Produkt-ID: ${product.id}'),
+                Text('Kategorie: ${product.category ?? '-'}'),
+                if (product.subcategory != null)
+                  Text('Unterkategorie: ${product.subcategory}'),
+                Text('Tier: ${product.tier}'),
+                if (brand?['name'] is String)
+                  Text('Marke: ${brand!['name']}'),
+                const SizedBox(height: 8),
+                Text(l10n.academy_shell_coins(product.priceCoins)),
+                if (summary is String) ...[
+                  const SizedBox(height: 8),
+                  Text(summary),
+                ],
+                if (stats.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  for (final entry in stats.entries)
+                    Text('${entry.key}: ${entry.value}'),
+                ],
+                if (failure != null) ...[
+                  const SizedBox(height: 8),
+                  Text(_failureLabel(context, failure)),
+                ],
+              ],
+            ),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: Text(
+              MaterialLocalizations.of(dialogContext).closeButtonLabel,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildCatalogTab(
     BuildContext context,
     _DmiShopData data,
@@ -342,6 +454,13 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
         bounds: const Rect.fromLTWH(0.30, 0.36, 0.24, 0.46),
         destination: const Offset(0.42, 0.88),
         label: catalogueLabel,
+        interaction: GameplayInteraction(
+          actionId: 'shop.open_catalog',
+          targetId: 'growshop-counter',
+          sceneId: 'S01_growshop',
+          resultId: 'catalog.open',
+          characterAnimationActionId: 'inspect',
+        ),
         onArrive: () {
           setState(() => _selectedCategory = null);
           _expandCatalog();
@@ -352,6 +471,13 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
         bounds: const Rect.fromLTWH(0.04, 0.26, 0.23, 0.60),
         destination: const Offset(0.18, 0.88),
         label: tentsLabel,
+        interaction: GameplayInteraction(
+          actionId: 'shop.filter_tents',
+          targetId: 'growshop-demo-tent',
+          sceneId: 'S01_growshop',
+          resultId: 'catalog.filtered',
+          characterAnimationActionId: 'inspect',
+        ),
         onArrive: () {
           setState(() => _selectedCategory = 'tents_structures');
           _expandCatalog();
@@ -363,6 +489,13 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
           bounds: const Rect.fromLTWH(0.76, 0.18, 0.20, 0.68),
           destination: const Offset(0.84, 0.88),
           label: seedshopLabel,
+          interaction: GameplayInteraction(
+            actionId: 'world.open_seedshop',
+            targetId: 'growshop-seedshop-door',
+            sceneId: 'S01_growshop',
+            resultId: 'scene.open_seedshop',
+            characterAnimationActionId: 'turn',
+          ),
           onArrive: widget.onOpenSeedshop!,
         ),
     ];
@@ -431,6 +564,8 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
               key: const Key('dmi-growshop-walker'),
               characterLabel: l10n.menu_subtitle,
               child: stage,
+              onInteraction: (interaction) =>
+                  widget.onGameplayInteraction?.call(interaction) ?? true,
               hotspots: hotspots,
             ),
           ),

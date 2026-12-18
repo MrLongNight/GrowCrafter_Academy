@@ -11,6 +11,7 @@ import 'package:growcrafter_academy/core/economy/seedshop_service.dart';
 import 'package:growcrafter_academy/core/economy/seedshop_strain_mapping.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/game/asset_registry.dart';
+import 'package:growcrafter_academy/game/gameplay_interaction.dart';
 import 'package:growcrafter_academy/game/seedshop_scene_stage.dart';
 import 'package:growcrafter_academy/game/walker_character.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
@@ -26,6 +27,7 @@ class SeedshopScreen extends ConsumerStatefulWidget {
     required this.onBack,
     this.animateScene = true,
     this.onPlayAudio,
+    this.onGameplayInteraction,
     super.key,
   });
 
@@ -37,6 +39,9 @@ class SeedshopScreen extends ConsumerStatefulWidget {
 
   /// Optional audio cue hook triggered on seed-pack purchase actions.
   final ValueChanged<AudioCue>? onPlayAudio;
+
+  /// Validates and forwards stable gameplay events to the host integration.
+  final bool Function(GameplayInteraction interaction)? onGameplayInteraction;
 
   @override
   ConsumerState<SeedshopScreen> createState() => _SeedshopScreenState();
@@ -102,6 +107,29 @@ class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
       widget.onPlayAudio?.call(AudioCue.uiError);
       ScaffoldMessenger.maybeOf(context)?.showSnackBar(
         SnackBar(content: Text(_failureText(context, result.failure))),
+      );
+      return;
+    }
+    final accepted = widget.onGameplayInteraction?.call(
+      GameplayInteraction(
+        actionId: 'seedshop.purchase_pack',
+        targetId: product.id,
+        sceneId: 'S02_seedshop',
+        requirementIds: product.unlockAnyOf,
+        resultId: 'inventory.seeds_added',
+        saveMutationId: 'wallet.debit_inventory.add',
+        audioEventId: 'ui.confirm',
+        characterAnimationActionId: 'inspect',
+      ),
+    );
+    if (accepted == false) {
+      widget.onPlayAudio?.call(AudioCue.uiError);
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+        SnackBar(
+          content: Text(
+            AppLocalizations.of(context)!.seedshop_purchase_unavailable,
+          ),
+        ),
       );
       return;
     }
@@ -190,6 +218,9 @@ class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
                             cleanroomViewLabel:
                                 l10n.seedshop_back_to_cleanroom_view,
                           ),
+                          onInteraction: (interaction) =>
+                              widget.onGameplayInteraction?.call(interaction) ??
+                              true,
                           hotspots: [
                             WalkerHotspot(
                               id: 'seedshop-counter',
@@ -202,6 +233,13 @@ class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
                               destination: const Offset(0.50, 0.88),
                               label: l10n
                                   .seedshop_viewing_window_switch_to_counter,
+                              interaction: GameplayInteraction(
+                                actionId: 'seedshop.open_offers',
+                                targetId: 'seedshop-counter',
+                                sceneId: 'S02_seedshop',
+                                resultId: 'offers.open',
+                                characterAnimationActionId: 'inspect',
+                              ),
                               onArrive: _expandOffers,
                             ),
                           ],
@@ -304,6 +342,67 @@ class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
                 );
               },
             ),
+    );
+  }
+
+  void _showOfferDetails(
+    BuildContext context,
+    SeedshopService service,
+    GameState game,
+    ProductCatalogProduct product,
+    InventoryEntry? owned,
+  ) {
+    final l10n = AppLocalizations.of(context)!;
+    final breeder = service.catalog.breeders
+        .where((entry) => entry['breeder_id'] == product.breederId)
+        .firstOrNull;
+    final failure = service.canBuy(product.id, game);
+    final specs = product.agronomicSpecs;
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(product.name),
+        content: SizedBox(
+          width: 480,
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text('Produkt-ID: ${product.id}'),
+                Text('Tier: ${product.tier}'),
+                Text('Packungsgröße: ${product.packSize ?? 1}'),
+                if (breeder?['name'] is String)
+                  Text('Breeder: ${breeder!['name']}'),
+                Text(l10n.academy_shell_coins(product.priceCoins)),
+                if (owned != null)
+                  Text(
+                    l10n.seedshop_in_inventory_seeds(
+                      (owned.remainingUnits ?? owned.quantity).round(),
+                    ),
+                  ),
+                if (specs.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  for (final entry in specs.entries)
+                    Text('${entry.key}: ${entry.value}'),
+                ],
+                if (failure != null) ...[
+                  const SizedBox(height: 8),
+                  Text(_failureText(context, failure)),
+                ],
+              ],
+            ),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: Text(
+              MaterialLocalizations.of(dialogContext).closeButtonLabel,
+            ),
+          ),
+        ],
+      ),
     );
   }
 
