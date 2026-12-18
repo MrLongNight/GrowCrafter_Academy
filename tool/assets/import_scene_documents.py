@@ -35,18 +35,18 @@ def _markdown_sequence_layouts(data: dict[str, Any], guide: str) -> dict[str, st
         if len(cells) < 4:
             continue
         target_cell, frame_cell = cells[2], cells[3]
-        if not re.search(r"__loop\\d+x\\d+__", target_cell, re.IGNORECASE):
+        if not re.search(r"__loop\d+x\d+__", target_cell, re.IGNORECASE):
             continue
         filename = PurePosixPath(target_cell.replace("\\", "/")).name.casefold()
         grid_match = re.search(
-            r"\(\\s*(\\d+)\\s*[x×]\\s*(\\d+)\\s*f\\s*\\)",
+            r"\(\s*(\d+)\s*[x×]\s*(\d+)\s*f\s*\)",
             frame_cell,
             re.IGNORECASE,
         )
         layout = None
         if grid_match:
             sequence_count, frames_per_sequence = map(int, grid_match.groups())
-            mode_match = re.search(r"__loop(\\d+)x(\\d+)__", filename, re.IGNORECASE)
+            mode_match = re.search(r"__loop(\d+)x(\d+)__", filename, re.IGNORECASE)
             if mode_match:
                 columns, rows = map(int, mode_match.groups())
                 if sequence_count == 1 and frames_per_sequence == columns * rows:
@@ -54,8 +54,8 @@ def _markdown_sequence_layouts(data: dict[str, Any], guide: str) -> dict[str, st
                 elif sequence_count == rows and frames_per_sequence == columns:
                     layout = "row_groups"
         if layout is None:
-            total_match = re.search(r"\(\\s*(\\d+)\\s*f\\s*\\)", frame_cell, re.IGNORECASE)
-            mode_match = re.search(r"__loop(\\d+)x(\\d+)__", filename, re.IGNORECASE)
+            total_match = re.search(r"\(\s*(\d+)\s*f\s*\)", frame_cell, re.IGNORECASE)
+            mode_match = re.search(r"__loop(\d+)x(\d+)__", filename, re.IGNORECASE)
             if total_match and mode_match:
                 columns, rows = map(int, mode_match.groups())
                 if int(total_match.group(1)) == columns * rows:
@@ -84,7 +84,7 @@ def _infer_explicit_sequence_layouts(
         mode = str(asset.get("mode") or "").casefold()
         if not mode.startswith("loop"):
             continue
-        mode_match = re.fullmatch(r"loop(\\d+)x(\\d+)", mode)
+        mode_match = re.fullmatch(r"loop(\d+)x(\d+)", mode)
         cols = asset.get("columns")
         if not isinstance(cols, int) or isinstance(cols, bool):
             cols = int(mode_match.group(1)) if mode_match else None
@@ -112,7 +112,7 @@ def _infer_explicit_sequence_layouts(
         if layout is None and isinstance(asset.get("grid_or_frames"), str):
             grid_text = asset["grid_or_frames"]
             grid_match = re.search(
-                r"\(\\s*(\\d+)\\s+(?:loops?|sequences?)\\b",
+                r"\(\s*(\d+)\s+(?:loops?|sequences?)\b",
                 grid_text,
                 re.IGNORECASE,
             )
@@ -124,7 +124,7 @@ def _infer_explicit_sequence_layouts(
                     layout = "row_groups"
             if layout is None:
                 mult_match = re.search(
-                    r"\(\\s*(\\d+)\\s*[x×]\\s*(\\d+)\\s*-?\\s*frames?\\s+(?:loops?|sequences?)\\b",
+                    r"\(\s*(\d+)\s*[x×]\s*(\d+)\s*-?\s*frames?\s+(?:loops?|sequences?)\b",
                     grid_text,
                     re.IGNORECASE,
                 )
@@ -137,7 +137,7 @@ def _infer_explicit_sequence_layouts(
                         layout = "row_groups"
             if layout is None and isinstance(cols, int) and cols > 0:
                 total_match = re.search(
-                    r"\(\\s*(\\d+)\\s+frames?\\b",
+                    r"\(\s*(\d+)\s+frames?\b",
                     grid_text,
                     re.IGNORECASE,
                 )
