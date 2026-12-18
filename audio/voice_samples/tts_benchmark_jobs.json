@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "description": "Template only. Reference files and model access must be approved before generation.",
+  "jobs": [
+    {
+      "id": "voice_a_neutral_welcome",
+      "voiceId": "de_voice_a",
+      "voiceReference": "references/de_voice_a.wav",
+      "model": "Kartoffelbox-v0.1",
+      "model_version": "v0.1",
+      "text": "Willkommen zurück. Wir prüfen gemeinsam den nächsten Schritt und nehmen uns dafür die nötige Zeit.",
+      "emotion": "neutral",
+      "emotionProfile": {"exaggeration": 0.5, "cfg_weight": 0.5, "temperature": 0.8},
+      "output_format": "wav",
+      "seed": 42
+    },
+    {
+      "id": "voice_b_neutral_welcome",
+      "voiceId": "de_voice_b",
+      "voiceReference": "references/de_voice_b.wav",
+      "model": "Kartoffelbox-v0.1",
+      "model_version": "v0.1",
+      "text": "Willkommen zurück. Wir prüfen gemeinsam den nächsten Schritt und nehmen uns dafür die nötige Zeit.",
+      "emotion": "neutral",
+      "emotionProfile": {"exaggeration": 0.5, "cfg_weight": 0.5, "temperature": 0.8},
+      "output_format": "wav",
+      "seed": 42
+    },
+    {
+      "id": "voice_c_neutral_welcome",
+      "voiceId": "de_voice_c",
+      "voiceReference": "references/de_voice_c.wav",
+      "model": "Kartoffelbox-v0.1",
+      "model_version": "v0.1",
+      "text": "Willkommen zurück. Wir prüfen gemeinsam den nächsten Schritt und nehmen uns dafür die nötige Zeit.",
+      "emotion": "neutral",
+      "emotionProfile": {"exaggeration": 0.5, "cfg_weight": 0.5, "temperature": 0.8},
+      "output_format": "wav",
+      "seed": 42
+    }
+  ]
+}
