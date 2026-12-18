@@ -2,9 +2,9 @@
 
 - **Charakter-ID:** `C01_character-male`
 - **Bezeichnung:** Spieler-Charakter (Männlich) – Modulares 2D-Cutout-Rig
-- **Repository-Basisverzeichnis:** `game_assets/sprites/charaktere/C01_character-male/`
+- **Repository-Basisverzeichnis:** `game_assets/sprites/characters/C01_character-male/`
 - **Referenz-Canvas:** `1920×1080` (16:9) · **Ziel-Standhöhe:** `480 px` (~44 % Bildhöhe)
-- **Quellformat / Zielformat:** `.png` → `.webp`
+- **Quellformat / Zielformat:** `.webp` → `.webp`
 - **Asset-Umfang:** **7 Sprite-Sheets** (**81 Einzel-Zellen** gesamt: Körper, 4 Köpfe, 20 Handposen, 48 Gesichtsteile über 3 Perspektiven)
 
 ---
@@ -13,13 +13,13 @@
 
 | Nr. | Asset-ID (`id`) | Perspektive (`view`) | Zielpfad (`repo_path`) | Layout / Größe | Skalierungsmodus | Beschreibung |
 |---:|---|---|---|---|---|---|
-| `01` | `body` | `three_quarter_and_back` | `game_assets/sprites/charaktere/C01_character-male/C01_character-male_body__grid3x3__raw_NEW.png` | `grid3x3` (raw, 9 Zellen) | `uniform_sheet_scale` | Körper-Baukasten mit Joint Caps: R1 `torso_3q`, `pelvis_3q`, `torso_back`; R2 `upper_arm`, `forearm` (ohne Hand), `thigh`; R3 `shin` (ohne Schuh), `shoe_3q`, `pelvis_back`. |
-| `02` | `head_hands` | `multi_view_and_3q_hands` | `game_assets/sprites/charaktere/C01_character-male/C01_character-male_head_hands__grid4x2__raw_NEW.png` | `grid4x2` (raw, 8 Zellen) | `uniform_sheet_scale` | R1 vier Köpfe (`head_3q_blank`, `head_front_blank`, `head_side_blank` 100 % blanko + `head_back`); R2 vier Basis-Hände (`hand_relaxed`, `hand_grip`, `hand_point`, `hand_open`). |
-| `03` | `face_parts_3q` | `three_quarter` | `game_assets/sprites/charaktere/C01_character-male/C01_character-male_face_parts_3q__grid4x4__xs_NEW.png` | `grid4x4` (xs, 16 Zellen) | `relative_to_head_width` | 8 Augen+Brauen-Paare (R1–R2) und 8 isolierte Münder inkl. Lip-Sync-Phoneme (R3–R4) in 3/4-Ansicht nach rechts für `head_3q_blank`. |
-| `04` | `face_parts_front` | `front_portrait` | `game_assets/sprites/charaktere/C01_character-male/C01_character-male_face_parts_front__grid4x4__xs_NEW.png` | `grid4x4` (xs, 16 Zellen) | `relative_to_head_width` | 8 Augen+Brauen-Paare (R1–R2) und 8 isolierte Münder (R3–R4) in gerader Frontalansicht für `head_front_blank`. |
-| `05` | `face_parts_side` | `side_profile` | `game_assets/sprites/charaktere/C01_character-male/C01_character-male_face_parts_side__grid4x4__xs_NEW.png` | `grid4x4` (xs, 16 Zellen) | `relative_to_head_width` | 8 Profil-Augen+Brauen (R1–R2) und 8 Profil-Münder (R3–R4) im reinen Seitenprofil nach rechts für `head_side_blank`. |
-| `06` | `hands_extra` | `three_quarter` | `game_assets/sprites/charaktere/C01_character-male/C01_character-male_hands_extra__grid4x2__raw_NEW.png` | `grid4x2` (raw, 8 Zellen) | `uniform_sheet_scale` | 8 zusätzliche Handposen: R1 Faust, Daumen hoch, Pinzettengriff, offene Traghand; R2 seitliche Haltehand, Peace-Geste, Nachdenk-Hand, Handrücken-Ansicht. |
-| `07` | `hands_device` | `three_quarter` | `game_assets/sprites/charaktere/C01_character-male/C01_character-male_hands_device__grid4x2__raw_NEW.png` | `grid4x2` (raw, 8 Zellen) | `uniform_sheet_scale` | 8 Smartphone-/Tablet-Handposen: R1 Haltegriff vorn, Randgriff, Haltegriff Rückseite, Daumen-Tippen; R2 seitliches Tippen, Wischen, Pinch-to-Zoom, Zwei-Finger-Scrollen. |
+| `01` | `body` | `three_quarter_and_back` | `game_assets/sprites/charaktere/C01_character-male/C01_character-male_body__grid3x3__raw_NEW.webp` | `grid3x3` (raw, 9 Zellen) | `uniform_sheet_scale` | Körper-Baukasten mit Joint Caps: R1 `torso_3q`, `pelvis_3q`, `torso_back`; R2 `upper_arm`, `forearm` (ohne Hand), `thigh`; R3 `shin` (ohne Schuh), `shoe_3q`, `pelvis_back`. |
+| `02` | `head_hands` | `multi_view_and_3q_hands` | `game_assets/sprites/charaktere/C01_character-male/C01_character-male_head_hands__grid4x2__raw_NEW.webp` | `grid4x2` (raw, 8 Zellen) | `uniform_sheet_scale` | R1 vier Köpfe (`head_3q_blank`, `head_front_blank`, `head_side_blank` 100 % blanko + `head_back`); R2 vier Basis-Hände (`hand_relaxed`, `hand_grip`, `hand_point`, `hand_open`). |
+| `03` | `face_parts_3q` | `three_quarter` | `game_assets/sprites/charaktere/C01_character-male/C01_character-male_face_parts_3q__grid4x4__xs_NEW.webp` | `grid4x4` (xs, 16 Zellen) | `relative_to_head_width` | 8 Augen+Brauen-Paare (R1–R2) und 8 isolierte Münder inkl. Lip-Sync-Phoneme (R3–R4) in 3/4-Ansicht nach rechts für `head_3q_blank`. |
+| `04` | `face_parts_front` | `front_portrait` | `game_assets/sprites/charaktere/C01_character-male/C01_character-male_face_parts_front__grid4x4__xs_NEW.webp` | `grid4x4` (xs, 16 Zellen) | `relative_to_head_width` | 8 Augen+Brauen-Paare (R1–R2) und 8 isolierte Münder (R3–R4) in gerader Frontalansicht für `head_front_blank`. |
+| `05` | `face_parts_side` | `side_profile` | `game_assets/sprites/charaktere/C01_character-male/C01_character-male_face_parts_side__grid4x4__xs_NEW.webp` | `grid4x4` (xs, 16 Zellen) | `relative_to_head_width` | 8 Profil-Augen+Brauen (R1–R2) und 8 Profil-Münder (R3–R4) im reinen Seitenprofil nach rechts für `head_side_blank`. |
+| `06` | `hands_extra` | `three_quarter` | `game_assets/sprites/charaktere/C01_character-male/C01_character-male_hands_extra__grid4x2__raw_NEW.webp` | `grid4x2` (raw, 8 Zellen) | `uniform_sheet_scale` | 8 zusätzliche Handposen: R1 Faust, Daumen hoch, Pinzettengriff, offene Traghand; R2 seitliche Haltehand, Peace-Geste, Nachdenk-Hand, Handrücken-Ansicht. |
+| `07` | `hands_device` | `three_quarter` | `game_assets/sprites/charaktere/C01_character-male/C01_character-male_hands_device__grid4x2__raw_NEW.webp` | `grid4x2` (raw, 8 Zellen) | `uniform_sheet_scale` | 8 Smartphone-/Tablet-Handposen: R1 Haltegriff vorn, Randgriff, Haltegriff Rückseite, Daumen-Tippen; R2 seitliches Tippen, Wischen, Pinch-to-Zoom, Zwei-Finger-Scrollen. |
 
 ---
 
