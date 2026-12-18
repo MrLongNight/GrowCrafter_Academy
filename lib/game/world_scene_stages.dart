@@ -144,13 +144,24 @@ class WorldSceneStages extends StatelessWidget {
           builder: (context, constraints) => Stack(
             fit: StackFit.expand,
             children: [
-              if (sky != null)
-                Image.asset(
-                  sky.file,
-                  fit: BoxFit.cover,
-                  key: const Key('world-stage-sky'),
-                  errorBuilder: (_, _, _) => const SizedBox.shrink(),
-                ),
+              AnimatedSwitcher(
+                duration: const Duration(milliseconds: 700),
+                switchInCurve: Curves.easeInOut,
+                switchOutCurve: Curves.easeInOut,
+                transitionBuilder: (child, animation) =>
+                    FadeTransition(opacity: animation, child: child),
+                child: sky == null
+                    ? const SizedBox.shrink(key: ValueKey<String>('sky-empty'))
+                    : KeyedSubtree(
+                        key: ValueKey<String>(sky.file),
+                        child: Image.asset(
+                          sky.file,
+                          fit: BoxFit.cover,
+                          key: const Key('world-stage-sky'),
+                          errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                        ),
+                      ),
+              ),
               if (window != null)
                 Image.asset(
                   window.file,
@@ -178,16 +189,29 @@ class WorldSceneStages extends StatelessWidget {
                     errorBuilder: (_, _, _) => const SizedBox.shrink(),
                   ),
                 ),
-              if (rainOverlay != null)
-                Opacity(
-                  opacity: 0.62,
-                  child: Image.asset(
-                    rainOverlay.file,
-                    fit: BoxFit.cover,
-                    key: const Key('world-stage-rain-overlay'),
-                    errorBuilder: (_, _, _) => const SizedBox.shrink(),
-                  ),
-                ),
+              AnimatedSwitcher(
+                duration: const Duration(milliseconds: 900),
+                switchInCurve: Curves.easeInOut,
+                switchOutCurve: Curves.easeInOut,
+                transitionBuilder: (child, animation) =>
+                    FadeTransition(opacity: animation, child: child),
+                child: rainOverlay == null
+                    ? const SizedBox.shrink(
+                        key: ValueKey<String>('rain-overlay-empty'),
+                      )
+                    : KeyedSubtree(
+                        key: ValueKey<String>(rainOverlay.file),
+                        child: Opacity(
+                          opacity: 0.62,
+                          child: Image.asset(
+                            rainOverlay.file,
+                            fit: BoxFit.cover,
+                            key: const Key('world-stage-rain-overlay'),
+                            errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                          ),
+                        ),
+                      ),
+              ),
               if (base == null)
                 _FallbackScene(scene: scene, title: title, labels: labels),
             ],
