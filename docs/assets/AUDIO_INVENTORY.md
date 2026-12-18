@@ -301,3 +301,13 @@ Dieser Eintrag ersetzt für den aktuellen Stand die früheren Abschnitte, die de
 - Import-Run #9 [50238243629](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/50238243629) erfolgreich; Artifact [Original-SFX-Review-Paket](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/50238243629/artifacts/17199913806) enthält Quellen, QA-OGGs, Manifest und Lizenzdatei.
 - Regression ergänzt: `test_generate_original_mvp_sfx.py` prüft jetzt, dass `attach_provenance` alle 38 QA-Datensätze mit nichtleeren Quell- und Lizenz-URLs versieht.
 - Quality #850 wurde vor dem Audio-Validator durch einen neueren Push abgebrochen; Quality #852 (`50238513551`) prüft den korrigierten Stand. W3.3 bleibt `IN_ARBEIT`, bis #852 grün ist und der Nutzer die Hörfreigabe erteilt.
+
+
+## Sonniss GDC 2026 – neue Beschaffungs-Pipeline (18.12.2026)
+
+- Als einzige externe Sammelquelle für die nächste P0-Auswahl wurde das offizielle Sonniss GDC 2026 Bundle festgelegt. Die Quelle weist kommerzielle Nutzung in fertigen Spielen/Medienprojekten und keine Attributionspflicht aus; Lizenz v2.0 (wirksam 27.08.2026) untersagt jedoch die Weitergabe als eigenständige Soundeffekte/Soundbibliothek sowie KI-/ML-Training.
+- Das Bundle umfasst 7,47 GB in fünf ZIP-Teilen. Die neue GitHub Action liest zuerst die offizielle Google-Sheets-Tracklist und danach ausschließlich ZIP-Central-Directories per HTTP Range. Ein fehlender Range-Support führt zum Abbruch; es gibt keinen Full-Download-Fallback.
+- Script: `tool/assets/sonniss_audio_catalog.py`; Tests: `tool/assets/test_sonniss_audio_catalog.py`; Workflow: `.github/workflows/audio-index-sonniss-gdc.yml`; Ergebnis: `docs/assets/sonniss_gdc2026_catalog.json`.
+- Kategorien: Zipper, Stoff/Klett, Lüfter, Controller/Relais, Wasser, Schere/Ernte, Dünger und Footsteps; maximal vier Metadaten-Kandidaten je Kategorie, Mehrfachzuordnungen dedupliziert.
+- **Lizenzbedingte Public-Repo-Sperre:** Das Repository ist öffentlich. Deshalb dürfen Sonniss-Quell-WAVs, QA-OGGs oder öffentliche Action-Artefakte nicht in diesem Repository veröffentlicht werden. Der erste Workflow veröffentlicht ausschließlich Katalog-Metadaten. Audio-Binaries benötigen einen rechtlich geeigneten nicht öffentlichen Review-/Build-Kontext.
+- Keine Audio-Downloads, keine Runtime-Promotion und keine `_OK`-Markierung durch den Kataloglauf. W3.3 bleibt `IN_ARBEIT`.
