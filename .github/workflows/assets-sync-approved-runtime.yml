@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/assets-sync-approved-runtime.yml"
+      - "tool/assets/sync_ok_to_runtime.py"
+      - "tool/assets/test_sync_ok_to_runtime.py"
   workflow_dispatch:
 
 permissions:
