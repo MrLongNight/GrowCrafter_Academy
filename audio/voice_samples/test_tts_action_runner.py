@@ -18,10 +18,12 @@ class TtsActionRunnerTests(unittest.TestCase):
         self.manifest = self.root / "matrix.json"
         self.backend = self.root / "fake_backend.py"
         self.backend.write_text(
-            "import json, pathlib, sys\n"
+            "import json, pathlib, sys, wave\n"
             "job=json.load(sys.stdin)\n"
             "if job['text']=='FAIL': raise SystemExit(7)\n"
-            "pathlib.Path(job['output_path']).write_bytes(job['text'].encode())\n",
+            "with wave.open(job['output_path'], 'wb') as w:\n"
+            " w.setparams((1, 2, 24000, 1, 'NONE', 'not compressed'))\n"
+            " w.writeframes(b'\\x00\\x00')\n",
             encoding="utf-8")
 
     def tearDown(self):
@@ -67,10 +69,12 @@ class TtsActionRunnerTests(unittest.TestCase):
 
     def test_persistent_backend_processes_multiple_jobs(self):
         self.backend.write_text(
-            "import json, pathlib, sys\n"
+            "import json, pathlib, sys, wave\n"
             "for line in sys.stdin:\n"
             " job=json.loads(line)\n"
-            " pathlib.Path(job['output_path']).write_bytes(job['text'].encode())\n"
+            " with wave.open(job['output_path'], 'wb') as w:\n"
+            "  w.setparams((1, 2, 24000, 1, 'NONE', 'not compressed'))\n"
+            "  w.writeframes(b'\\x00\\x00')\n"
             " print(json.dumps({'ok': True}), flush=True)\n",
             encoding="utf-8")
         self.write_matrix([self.job("one", "Hallo"), self.job("two", "Welt")])
@@ -81,13 +85,15 @@ class TtsActionRunnerTests(unittest.TestCase):
 
     def test_persistent_backend_failure_does_not_abort_batch(self):
         self.backend.write_text(
-            "import json, pathlib, sys\n"
+            "import json, pathlib, sys, wave\n"
             "for line in sys.stdin:\n"
             " job=json.loads(line)\n"
             " if job['text']=='FAIL':\n"
             "  print(json.dumps({'ok': False, 'error': 'synthetic failure'}), flush=True)\n"
             " else:\n"
-            "  pathlib.Path(job['output_path']).write_bytes(job['text'].encode())\n"
+            "  with wave.open(job['output_path'], 'wb') as w:\n"
+            "   w.setparams((1, 2, 24000, 1, 'NONE', 'not compressed'))\n"
+            "   w.writeframes(b'\\x00\\x00')\n"
             "  print(json.dumps({'ok': True}), flush=True)\n",
             encoding="utf-8")
         self.write_matrix([self.job("bad", "FAIL"), self.job("good", "Hallo")])
@@ -99,10 +105,12 @@ class TtsActionRunnerTests(unittest.TestCase):
 
     def test_persistent_backend_records_audio_metrics(self):
         self.backend.write_text(
-            "import json, pathlib, sys\n"
+            "import json, pathlib, sys, wave\n"
             "for line in sys.stdin:\n"
             " job=json.loads(line)\n"
-            " pathlib.Path(job['output_path']).write_bytes(b'audio')\n"
+            " with wave.open(job['output_path'], 'wb') as w:\n"
+            "  w.setparams((1, 2, 24000, 1, 'NONE', 'not compressed'))\n"
+            "  w.writeframes(b'\\x00\\x00')\n"
             " print(json.dumps({'ok': True, 'duration_seconds': 4.0, 'generation_seconds': 2.0, 'sample_rate_hz': 24000}), flush=True)\n",
             encoding="utf-8")
         self.write_matrix([self.job("metrics", "Hallo")])
@@ -150,6 +158,30 @@ class TtsActionRunnerTests(unittest.TestCase):
         result = self.invoke("--dry-run")
         self.assertEqual(result.returncode, 2)
         self.assertIn("Doppelte Job-ID", result.stderr)
+
+    def test_corrupt_cached_audio_is_regenerated(self):
+        self.write_matrix([self.job("one", "Hallo")])
+        self.assertEqual(self.invoke().returncode, 0)
+        cache_file = next((self.root / "cache").glob("*.wav"))
+        cache_file.write_bytes(b"not a wav file")
+        second = self.invoke()
+        self.assertEqual(second.returncode, 0, second.stderr)
+        summary = json.loads((self.root / "out" / "run_manifest.json").read_text())
+        self.assertEqual(summary["jobs"][0]["status"], "generated")
+        with __import__("wave").open(str(self.root / "out" / "one.wav"), "rb") as audio:
+            self.assertGreater(audio.getnframes(), 0)
+
+    def test_backend_invalid_wav_is_rejected(self):
+        self.write_matrix([self.job("bad_audio", "Hallo")])
+        self.backend.write_text(
+            "import json, pathlib, sys\\n"
+            "job=json.load(sys.stdin)\\n"
+            "pathlib.Path(job['output_path']).write_bytes(b'not a wav file')\\n",
+            encoding="utf-8")
+        result = self.invoke()
+        self.assertEqual(result.returncode, 1)
+        summary = json.loads((self.root / "out" / "run_manifest.json").read_text())
+        self.assertEqual(summary["jobs"][0]["status"], "failed")
 
 if __name__ == "__main__":
     unittest.main()
