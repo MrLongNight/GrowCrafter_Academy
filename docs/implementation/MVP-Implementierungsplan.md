@@ -126,9 +126,7 @@
 
 **MVP-Abnahmereihenfolge:** A0 C01 Idle + Walk → A1 Pflanzen-/Gerätefeedback → A1 Interaktionsreaktionen → A2 ausgewählte Ambience-Loops. A3 ist ausdrücklich nachgelagert. W4.3 Performance prüft zusätzlich stabile Frametimes auf einem realistischen Android-Gerät; Geräte-Sichtprüfung bleibt ein eigenes Freigabetor.
 
-
 ---
-
 
 ### 4.2 Verbindliche Audio-Priorisierung für den MVP (W3.3)
 
@@ -539,7 +537,6 @@
 | 2026-12-18 | `AGY-G6` (Teil 3 – KCanG-Entsorgungsrouting) | `IN_ARBEIT` | `lib/core/legal/possession_policy.dart`; `lib/app/my_app.dart`; `test/core/legal/possession_policy_test.dart`; `test/game/world_scene_stages_test.dart`; `docs/implementation/MVP-Implementierungsplan.md` | Gemeinsame Pure-Dart-Auswertung `storedDryWeightFromSaveRecords` ergänzt: zählt nur `stored`/`completed`, bevorzugt `storedWeightGrams` und unterstützt den bestehenden Legacy-Fallback `dryWeightGrams`; MyApp aktiviert den S10-Hotspot erst oberhalb von 50 g. Tests für aktive Batch-Ausschlüsse, fehlerhafte Gewichte und tatsächlichen Hotspot-Callback ergänzt. Commits: `9a777b0`, `b773caf`, `a535357`, `0eccd42`. Tests lokal nicht ausführbar (GitHub-only); CI läuft nach Plan-Sync. | Offen: CI-Format/Analyze/Flutter-Tests und Android-APK für `0eccd421` abwarten; erst danach ggf. Gerätetest. Keine Save-Schema-Änderung. |
 | 2026-12-18 | `AGY-G6` (Teil 4 – direkte HUD-Shortcuts) | `IN_ARBEIT` | `lib/app/my_app.dart`; `lib/ui/game/grow_room_screen.dart`; `lib/ui/shop/dmi_growshop_screen.dart`; `test/app/my_app_navigation_test.dart`; `docs/implementation/MVP-Implementierungsplan.md` | Backpack führt direkt in den Inventar-Tab des bestehenden `DmiGrowshopScreen` (großes `growshop_catalog.json`-/Mapping-Datenmodell, keine Legacy-`catalog.json`-Ansicht und kein neues Inventar); Inventarnamen werden sowohl aus Growshop- als auch Seedshop-Katalog aufgelöst. GrowLink führt über dieselbe `GrowRoomScreen`-Logik direkt in das bestehende `GrowLinkPhoneSheet`. `GrowRoomScreen.openGrowLinkOnEntry` öffnet die Sheet-UI einmalig nach dem ersten Frame. Navigationstest für beide HUD-Shortcuts ergänzt. Commits: `b0edae7`, `78f52b1`, `869a0ef`, `aefd811`, `bdaa35e`, `91de011`, `9c9aca2`, `c27ee6c`, `5385fed`. GitHub-only: lokale Flutter-Ausführung nicht verfügbar; CI/APK nach Plan-Sync prüfen. | Offen: Quality-Checks inkl. neuem Navigationstest und Android-APK abwarten. Keine Save-Schema-Änderung; bestehende Inventar- und GrowLink-Logik wiederverwendet. Smartphone-Test erst nach grüner CI/APK. |
 
-
 ### C01 Character Assets – Bestandsaufnahme (2026-12-18)
 
 - [x] Runtime- und Quellbestand gegen Manifest und Git-Tree abgeglichen: 81 modulare WebP-Einzelassets + 1 vollständiger Front-Referenzsprite; 7 Master-Sheets und 81 freigegebene Quellkopien vorhanden.
@@ -663,8 +660,6 @@ Die folgenden Prompts jeweils als erste Nachricht in einem eigenen Chat verwende
 
 Ein Update ist erforderlich, sobald ein Task begonnen, ein Arbeitspaket geliefert, ein Ergebnis verworfen/geändert, ein Blocker erkannt, eine Nutzerfreigabe benötigt oder ein Test bestanden/nicht bestanden wurde. Reine Zwischengedanken ohne Auswirkung auf Scope, Entscheidung oder Status benötigen kein Update.
 
-
-
 ### MAP-01 Workstream-Update (2026-12-18)
 - Die bestehende Asset-Action bietet nun drei getrennte Quellen: `scene`, `characters` und `city_map`. Die Szenen- und Character-Zweige bleiben isoliert; der World-Import nutzt keine Scene-ID.
 - Neuer Importer `tool/assets/import_city_map.py` mit eindeutiger Zuordnung der elf Asset-Keys, Bilddekodierung, 16:9-/Grid-/Vollbilddimension-Prüfung, SHA-256 und Runtime-Ausgabe (WebP/PNG, Magenta-Key nur für definierte Ebenen).
@@ -672,16 +667,12 @@ Ein Update ist erforderlich, sobald ein Task begonnen, ein Arbeitspaket geliefer
 - Workflow veröffentlicht ausschließlich `game_assets/world/city_map/`; `visual_review` und `runtime_approved` bleiben false.
 - Noch offen: erster echter Drive-Run, reale Quellmaße/Hashes, visuelle LOD-/Occlusion-/Pivot-QA und Runtime-Freigabe. Kein In-Game-Test angefordert.
 
-
 ### MAP-01 Update – Manifest, Summary und neue Animationen (2026-12-18)
 - city_map_manifest.json um animation_overlays-Schema erweitert: Asset-IDs, Datei-/Hash-/Maßdaten, Grid/Frames/FPS/Loop, Pivot/Anchor, normalisierte Bounds, Layer/Sortierung und QA-Status.
 - IMPORT_SUMMARY.md als verbindlichen menschenlesbaren Import-/QA-Bericht neu strukturiert; Status, Paketumfang, Manifest-Vorgaben, Import- und Freigabe-Gates dokumentiert.
-- Prompt für zusätzliche Stadt-Animationen wird als separates Produktionsbriefing ergänzt.
 - Einschränkung: aktueller Importer akzeptiert exakt elf Basisdateien. Neue Animationen dürfen erst nach Implementierung eines dynamischen animation_overlays-Importzweigs in denselben Importordner gelegt werden.
 
-- Produktionsbriefing CITY_MAP_ANIMATION_OVERLAYS_PROMPT.md ergänzt: vier getrennte Loops (Fußgänger, Fahrradfahrer, Parkbrunnen, Dach-Dampf) mit Grid, Frame-Anzahl, FPS, Pivot, Render-Layer und Alpha-Regeln.
 - Neue Animationen bleiben außerhalb des bestehenden elf-Dateien-Imports, bis der Importer um dynamische animation_overlays-Unterstützung erweitert ist.
-
 
 ### C01-Masterformat-Korrektur (2026-12-18)
 - Die Konvertierungs-Action `ASSETS · Normalize C01 Master Sheets to WebP` ist erfolgreich durchgelaufen (Run `50192270422`). Alle sieben Master-Sheets wurden als verlustfreie WebP-Dateien mit identischer Auflösung und RGB-Pixeln erzeugt und verifiziert.
