@@ -18,7 +18,7 @@ Laminat und Kies sind vorgemerkte Welt-Oberflächen und werden erst in die Runti
 - Saat pflanzen, Wasser-Splash und Lüfter-Schalter.
 - UI-Bestätigung, UI-Fehler und Level-up.
 
-Der aktuelle technische Bestand umfasst 10 projekt-eigene Original-SFX und 4 Kenney-CC0-Footsteps = 14 QA-Datensätze. Nach Ergänzung von Laminat und Kies sind 18 Footstep-QA-Datensätze vorgesehen, sofern je zwei Takes pro Oberfläche vorliegen.
+Der aktuelle technische Bestand umfasst 10 projekt-eigene Original-SFX und 4 Kenney-CC0-Footsteps = 14 QA-Datensätze. Nach Ergänzung von Laminat und Kies sind 8 Footstep-QA-Datensätze vorgesehen (zusammen mit 10 Original-SFX insgesamt 18 Audio-QA-Datensätze), sofern je zwei Takes pro Oberfläche vorliegen.
 
 ## 2. Erzeugungsprinzipien
 
