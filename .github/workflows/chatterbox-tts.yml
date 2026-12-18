@@ -13,8 +13,16 @@ permissions:
   contents: read
 
 jobs:
+  safe-noop:
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.confirm_generation != true }}
+    name: No generation without explicit manual confirmation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confirm no-op
+        run: echo "No TTS generation requested; gated model and paid services remain untouched."
+
   generate:
-    if: ${{ inputs.confirm_generation }}
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.confirm_generation == true }}
     name: Generate German speech benchmark
     runs-on: ubuntu-latest
     timeout-minutes: 360
