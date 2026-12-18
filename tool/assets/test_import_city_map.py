@@ -25,6 +25,37 @@ class CityMapImportTests(unittest.TestCase):
             image.save(root / spec["source_filename"])
         return root
 
+    def test_resolves_actual_google_drive_timestamp_filenames_and_ignores_preview(self):
+        drive_names = {
+            "city_master": "1797552683892.jpg",
+            "city_nw": "1797552686491.jpg",
+            "city_ne": "1797552689366.jpg",
+            "city_sw": "1797552692631.jpg",
+            "city_se": "1797552697362.jpg",
+            "l2_traffic": "1797552701430.jpg",
+            "l2_special_vehicles": "1797552704777.jpg",
+            "l2_event_props": "1797552708185.jpg",
+            "l3_occlusion": "1797552712468.jpg",
+            "l4_fx_night": "1797552715335.jpg",
+            "l4_fx_rain": "1797552718416.jpg",
+            "city_pedestrians_walk": "1797556923832.png",
+            "city_cyclist_ride": "1797556926393.png",
+            "city_fountain_loop": "1797556932221.png",
+            "city_rooftop_steam": "1797556933912.png",
+        }
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            source = base / "source"
+            source.mkdir()
+            canonical_source = self.make_package(base / "canonical")
+            for asset_id, filename in drive_names.items():
+                spec = ASSET_SPECS[asset_id]
+                (canonical_source / spec["source_filename"]).replace(source / filename)
+            Image.new("RGB", (2688, 1512), (255, 255, 255)).save(source / "1797556934381.jpg")
+            result = validate_and_import(source, base / "game_assets", dry_run=True)
+            self.assertEqual(result["asset_count"], 15)
+            self.assertEqual({item["asset_id"] for item in result["assets"]}, set(ASSET_SPECS))
+
     def test_imports_all_15_assets_to_canonical_scene_path(self):
         with tempfile.TemporaryDirectory() as temp:
             base = Path(temp)
