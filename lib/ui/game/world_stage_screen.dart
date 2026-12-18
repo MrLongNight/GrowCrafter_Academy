@@ -301,6 +301,7 @@ class _WorldStageScreenState extends State<WorldStageScreen> {
       apartmentDoor: widget.labels.apartmentDoor,
       startShift: widget.labels.startShift,
       disposeSurplus: widget.labels.disposeSurplus,
+      sceneTitle: widget.labels.scenes[widget.scene] ?? widget.scene.folderName,
     );
     final stage = WorldSceneStages(
       registry: widget.registry,
