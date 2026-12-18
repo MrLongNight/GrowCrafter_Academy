@@ -27,7 +27,7 @@ class VerifyAudioChecksumsTest(unittest.TestCase):
         output = io.StringIO()
         with redirect_stdout(output):
             self.assertEqual(main(["--root", str(audio_root)]), 0)
-        self.assertIn("does not verify per-file licensing", output.getvalue())
+        self.assertIn("does not grant listening approval", output.getvalue())
 
     def test_corrupted_file_fails(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
