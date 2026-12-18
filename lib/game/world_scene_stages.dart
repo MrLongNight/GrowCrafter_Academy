@@ -206,7 +206,7 @@ class _SceneSpritePlacement {
     required this.file,
     required this.key,
     required this.centerX,
-    required this.bottomY,
+    required this.centerY,
     required this.width,
     required this.height,
   });
@@ -214,7 +214,7 @@ class _SceneSpritePlacement {
   final String file;
   final String key;
   final double centerX;
-  final double bottomY;
+  final double centerY;
   final double width;
   final double height;
 }
@@ -224,7 +224,7 @@ class _SceneLoopPlacement {
     required this.prefix,
     required this.key,
     required this.centerX,
-    required this.bottomY,
+    required this.centerY,
     required this.width,
     required this.height,
     required this.fallbackFps,
@@ -233,7 +233,7 @@ class _SceneLoopPlacement {
   final String prefix;
   final String key;
   final double centerX;
-  final double bottomY;
+  final double centerY;
   final double width;
   final double height;
   final double fallbackFps;
@@ -249,7 +249,7 @@ List<_SceneSpritePlacement> _sceneStaticSprites(
         file: 'parked_cars_01_trans.webp',
         key: 'world-stage-l2-parked-car',
         centerX: 0.30,
-        bottomY: 0.79,
+        centerY: 0.68,
         width: 0.286,
         height: 0.667,
       ),
@@ -259,7 +259,7 @@ List<_SceneSpritePlacement> _sceneStaticSprites(
         file: 'cafe_street_furniture_01_trans.webp',
         key: 'world-stage-l2-cafe-furniture',
         centerX: 0.14,
-        bottomY: 0.86,
+        centerY: 0.83,
         width: 0.219,
         height: 0.296,
       ),
@@ -269,7 +269,7 @@ List<_SceneSpritePlacement> _sceneStaticSprites(
         file: 'hangout_structures_xl_01_trans.webp',
         key: 'world-stage-l2-hangout-structure',
         centerX: 0.52,
-        bottomY: 0.84,
+        centerY: 0.66,
         width: 0.286,
         height: 0.667,
       ),
@@ -277,7 +277,7 @@ List<_SceneSpritePlacement> _sceneStaticSprites(
         file: 'hangout_furniture_m_01_trans.webp',
         key: 'world-stage-l2-hangout-furniture',
         centerX: 0.76,
-        bottomY: 0.88,
+        centerY: 0.84,
         width: 0.219,
         height: 0.296,
       ),
@@ -302,7 +302,7 @@ List<_SceneLoopPlacement> _sceneLoopSprites(
         prefix: 'pedestrian_jogger_trans_f',
         key: 'world-stage-l2-pedestrian',
         centerX: 0.70,
-        bottomY: 0.89,
+        centerY: 0.89,
         width: 0.219,
         height: 0.296,
         fallbackFps: 8,
@@ -313,7 +313,7 @@ List<_SceneLoopPlacement> _sceneLoopSprites(
         prefix: 'pedestrian_shopper_trans_f',
         key: 'world-stage-l2-pedestrian',
         centerX: 0.70,
-        bottomY: 0.89,
+        centerY: 0.89,
         width: 0.219,
         height: 0.296,
         fallbackFps: 8,
@@ -324,7 +324,7 @@ List<_SceneLoopPlacement> _sceneLoopSprites(
         prefix: 'patrol_officer_walk_trans_f',
         key: 'world-stage-l2-patrol',
         centerX: 0.28,
-        bottomY: 0.91,
+        centerY: 0.91,
         width: 0.188,
         height: 0.481,
         fallbackFps: 8,
@@ -333,7 +333,7 @@ List<_SceneLoopPlacement> _sceneLoopSprites(
         prefix: 'buddy_alex_idle_handover_trans_g01_f',
         key: 'world-stage-l2-buddy-alex',
         centerX: 0.70,
-        bottomY: 0.89,
+        centerY: 0.89,
         width: 0.188,
         height: 0.481,
         fallbackFps: 6,
@@ -375,7 +375,7 @@ List<_SceneSpritePlacement> _sceneForegroundSprites(
                 '${prefix}${(index + 1).toString().padLeft(2, '0')}_trans.webp',
             key: 'world-stage-l3-$keyPrefix-${index + 1}',
             centerX: positions[index],
-            bottomY: 0.98,
+            centerY: 0.66,
             width: 0.286,
             height: 0.667,
           ),
@@ -398,7 +398,7 @@ Positioned _positionedSprite(
   final height = constraints.maxHeight * sprite.height;
   return Positioned(
     left: constraints.maxWidth * sprite.centerX - width / 2,
-    bottom: constraints.maxHeight * (1 - sprite.bottomY),
+    bottom: constraints.maxHeight * (1 - sprite.centerY),
     width: width,
     height: height,
     child: Image.asset(
@@ -421,7 +421,7 @@ Positioned _positionedLoop(
   final height = constraints.maxHeight * sprite.height;
   return Positioned(
     left: constraints.maxWidth * sprite.centerX - width / 2,
-    bottom: constraints.maxHeight * (1 - sprite.bottomY),
+    bottom: constraints.maxHeight * (1 - sprite.centerY),
     width: width,
     height: height,
     child: _SceneLoopSprite(
