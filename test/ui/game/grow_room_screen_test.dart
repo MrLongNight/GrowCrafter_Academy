@@ -494,6 +494,9 @@ void main() {
     await tester.tap(closeTent);
     await tester.pump(const Duration(milliseconds: 300));
     expect(cues.where((cue) => cue == AudioCue.tentZip).length, 2);
+    // The lamp zone is only available after reopening the tent.
+    await tester.tap(find.byKey(const Key('tent-open')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('tent-zone-lamp')));
     await tester.pumpAndSettle();
     final fanBtn = find.byKey(const Key('grow-save-fan-exhaust_fan'));
