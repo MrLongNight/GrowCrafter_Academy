@@ -210,6 +210,18 @@ def sync(
     desired_files = {dest_rel for _, _, _, dest_rel, _ in staged}
     for previous in previous_managed:
         relative = previous.get("file", "")
+        source_file = previous.get("sourceFile")
+        if selected_scenes is not None:
+            if isinstance(source_file, str) and source_file:
+                if not in_scope(source_file):
+                    continue
+            elif not (
+                isinstance(relative, str) and any(
+                    relative.startswith(f"{runtime_prefix}scenes/{scene_id}/")
+                    for scene_id in selected_scenes
+                )
+            ):
+                continue
         if isinstance(relative, str) and relative.startswith(runtime_prefix):
             stale = root.parent / relative
             if relative[len(runtime_prefix):] not in desired_files and stale.is_file():
