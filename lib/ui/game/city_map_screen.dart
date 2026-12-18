@@ -135,7 +135,9 @@ final class CityMapScreen extends StatelessWidget {
     required IconData icon,
   }) {
     final label = sceneLabels[scene] ?? scene.folderName;
-    final selected = currentScene == scene;
+    final selected = currentScene == scene ||
+        (scene == SceneId.s03Wohnzimmer &&
+            currentScene == SceneId.s04SchlafzimmerGrowzelt);
     return Positioned(
       left: left,
       top: top,
