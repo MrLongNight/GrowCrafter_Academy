@@ -49,7 +49,7 @@ jobs:
                             if not job.get("voiceReference") or not Path(job["voiceReference"]).is_file()})
           if missing:
               print("::error::Missing legally cleared voice reference files:")
-              print("\n".join(missing))
+              print("\\n".join(missing))
               raise SystemExit(1)
           print(f"Preflight passed: {len(manifest['jobs'])} benchmark jobs.")
           PY
@@ -87,7 +87,15 @@ jobs:
             --cache-dir .tts-cache \
             --logs-dir tts-logs
 
-      - name: Upload benchmark audio and diagnostics
+      - name: Build two compact listening files
+        run: |
+          python audio/voice_samples/tts_listening_packs.py \
+            --run-manifest tts-output/run_manifest.json \
+            --jobs-manifest audio/voice_samples/tts_benchmark_jobs.json \
+            --output-dir tts-output/listening-packs \
+            --pause-seconds 1.2
+
+      - name: Upload benchmark audio, listening files and diagnostics
         if: always()
         uses: actions/upload-artifact@v4
         with:
