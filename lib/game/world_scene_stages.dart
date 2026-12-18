@@ -122,7 +122,7 @@ class WorldSceneStages extends StatelessWidget {
 
     return ClipRect(
       child: DecoratedBox(
-        key: Key('world-stage-' + scene.folderName),
+        key: Key('world-stage-${scene.folderName}'),
         decoration: const BoxDecoration(color: Color(0xFFD4DBD7)),
         child: Stack(
           fit: StackFit.expand,
@@ -218,7 +218,6 @@ class _FallbackScene extends StatelessWidget {
       color: ComicPalette.paper,
       child: Center(
         child: ComicPanel(
-          backgroundColor: ComicPalette.paperLight,
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
