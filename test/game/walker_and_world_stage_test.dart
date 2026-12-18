@@ -170,6 +170,83 @@ void main() {
     },
   );
 
+  testWidgets(
+    'floor movement cancels a pending hotspot action',
+    (tester) async {
+      var actionCount = 0;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SizedBox(
+              width: 640,
+              height: 360,
+              child: WalkerCharacter(
+                walkDuration: const Duration(milliseconds: 300),
+                child: const ColoredBox(color: Colors.white),
+                hotspots: [
+                  WalkerHotspot(
+                    id: 'door',
+                    bounds: const Rect.fromLTWH(0.75, 0.65, 0.15, 0.25),
+                    destination: const Offset(0.80, 0.88),
+                    label: 'Door',
+                    onArrive: () => actionCount++,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(
+        find.byKey(const ValueKey<String>('walker-hotspot-door')),
+      );
+      await tester.pump(const Duration(milliseconds: 40));
+      await tester.tapAt(const Offset(160, 310));
+      await tester.pump(const Duration(seconds: 1));
+      expect(actionCount, 0);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'rapid repeated hotspot taps execute only the latest pending action once',
+    (tester) async {
+      var actionCount = 0;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SizedBox(
+              width: 640,
+              height: 360,
+              child: WalkerCharacter(
+                walkDuration: const Duration(milliseconds: 300),
+                child: const ColoredBox(color: Colors.white),
+                hotspots: [
+                  WalkerHotspot(
+                    id: 'door',
+                    bounds: const Rect.fromLTWH(0.75, 0.65, 0.15, 0.25),
+                    destination: const Offset(0.80, 0.88),
+                    label: 'Door',
+                    onArrive: () => actionCount++,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+      final hotspot = find.byKey(
+        const ValueKey<String>('walker-hotspot-door'),
+      );
+      await tester.tap(hotspot);
+      await tester.pump(const Duration(milliseconds: 40));
+      await tester.tap(hotspot);
+      await tester.pump(const Duration(seconds: 1));
+      expect(actionCount, 1);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
   testWidgets('floor taps move the comic placeholder without an action', (
     tester,
   ) async {
