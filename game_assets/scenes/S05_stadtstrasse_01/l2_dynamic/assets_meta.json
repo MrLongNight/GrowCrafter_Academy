@@ -1,7 +1,7 @@
 {
   "assets": [
     {
-      "file": "comedy_bin_dog_loops_trans_g01_f01_QA.webp",
+      "file": "comedy_bin_dog_loops_trans_g01_f01_OK.webp",
       "w": 260,
       "h": 180,
       "anchor": "bottom_center",
@@ -9,7 +9,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "68f962c8bf44adb604b6fcde06497a0ac0b3a886677448500212d33cd466b672",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "loop_group": 1,
       "loop_frame": 1,
@@ -181,7 +181,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 132.0,
+        "contrast_p10": 132,
         "soft_edge_ratio": 0.6243,
         "boundary_to_area_ratio": 0.0126,
         "object_component_count": 1
@@ -190,10 +190,12 @@
       "key_stage_b_enclosed_pixels": 295,
       "key_stage_b_edge_pixels": 447,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/comedy_bin_dog_loops__loop4x2__s_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/comedy_bin_dog_loops__loop4x2__s_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/comedy_bin_dog_loops__loop4x2__s_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "comedy_bin_dog_loops_trans_g01_f02_QA.webp",
+      "file": "comedy_bin_dog_loops_trans_g01_f02_OK.webp",
       "w": 260,
       "h": 180,
       "anchor": "bottom_center",
@@ -201,7 +203,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "ce24bcd2136df1b9aa268ac020b9a5980f697618bbe4d83d3d9bd51aa104a38c",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "loop_group": 1,
       "loop_frame": 2,
@@ -373,7 +375,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 132.0,
+        "contrast_p10": 132,
         "soft_edge_ratio": 0.653,
         "boundary_to_area_ratio": 0.0127,
         "object_component_count": 1
@@ -382,10 +384,12 @@
       "key_stage_b_enclosed_pixels": 269,
       "key_stage_b_edge_pixels": 480,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/comedy_bin_dog_loops__loop4x2__s_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/comedy_bin_dog_loops__loop4x2__s_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/comedy_bin_dog_loops__loop4x2__s_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "comedy_bin_dog_loops_trans_g01_f03_QA.webp",
+      "file": "comedy_bin_dog_loops_trans_g01_f03_OK.webp",
       "w": 260,
       "h": 180,
       "anchor": "bottom_center",
@@ -393,7 +397,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "aabecceaed61bc2c86cd38410c5df14e7ff70a061d99455d4d022fd389166e9d",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "loop_group": 1,
       "loop_frame": 3,
@@ -565,7 +569,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 132.0,
+        "contrast_p10": 132,
         "soft_edge_ratio": 0.6597,
         "boundary_to_area_ratio": 0.0147,
         "object_component_count": 6
@@ -574,10 +578,12 @@
       "key_stage_b_enclosed_pixels": 278,
       "key_stage_b_edge_pixels": 984,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/comedy_bin_dog_loops__loop4x2__s_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/comedy_bin_dog_loops__loop4x2__s_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/comedy_bin_dog_loops__loop4x2__s_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "comedy_bin_dog_loops_trans_g01_f04_QA.webp",
+      "file": "comedy_bin_dog_loops_trans_g01_f04_OK.webp",
       "w": 260,
       "h": 180,
       "anchor": "bottom_center",
@@ -585,7 +591,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "125b5103d1dab7db63feed7c4482c7ea0d203e08da03c567733f102067e693d8",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "loop_group": 1,
       "loop_frame": 4,
@@ -757,7 +763,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 132.0,
+        "contrast_p10": 132,
         "soft_edge_ratio": 0.6192,
         "boundary_to_area_ratio": 0.0126,
         "object_component_count": 1
@@ -766,10 +772,12 @@
       "key_stage_b_enclosed_pixels": 295,
       "key_stage_b_edge_pixels": 444,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/comedy_bin_dog_loops__loop4x2__s_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/comedy_bin_dog_loops__loop4x2__s_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/comedy_bin_dog_loops__loop4x2__s_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "comedy_bin_dog_loops_trans_g02_f01_QA.webp",
+      "file": "comedy_bin_dog_loops_trans_g02_f01_OK.webp",
       "w": 260,
       "h": 180,
       "anchor": "bottom_center",
@@ -777,7 +785,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "00043e4e750cc2c01c6b4becc48a99fe412d0a5ec5be5f78636aae8a58f48d2b",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "loop_group": 2,
       "loop_frame": 1,
@@ -949,7 +957,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 158.0,
+        "contrast_p10": 158,
         "soft_edge_ratio": 0.7103,
         "boundary_to_area_ratio": 0.023,
         "object_component_count": 2
@@ -958,10 +966,12 @@
       "key_stage_b_enclosed_pixels": 460,
       "key_stage_b_edge_pixels": 676,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/comedy_bin_dog_loops__loop4x2__s_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/comedy_bin_dog_loops__loop4x2__s_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/comedy_bin_dog_loops__loop4x2__s_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "comedy_bin_dog_loops_trans_g02_f02_QA.webp",
+      "file": "comedy_bin_dog_loops_trans_g02_f02_OK.webp",
       "w": 260,
       "h": 180,
       "anchor": "bottom_center",
@@ -969,7 +979,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "6b572511e792548269aeb21290fc5ec85e0e14696569d260b277443ebddd8c10",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "loop_group": 2,
       "loop_frame": 2,
@@ -1141,7 +1151,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 158.0,
+        "contrast_p10": 158,
         "soft_edge_ratio": 0.7078,
         "boundary_to_area_ratio": 0.0281,
         "object_component_count": 1
@@ -1150,10 +1160,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 319,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/comedy_bin_dog_loops__loop4x2__s_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/comedy_bin_dog_loops__loop4x2__s_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/comedy_bin_dog_loops__loop4x2__s_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "comedy_bin_dog_loops_trans_g02_f03_QA.webp",
+      "file": "comedy_bin_dog_loops_trans_g02_f03_OK.webp",
       "w": 260,
       "h": 180,
       "anchor": "bottom_center",
@@ -1161,7 +1173,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "55324ab7511354ab32527de75d14758d0c10a852fe039407ddb61ddccf44d71e",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "loop_group": 2,
       "loop_frame": 3,
@@ -1333,7 +1345,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 157.0,
+        "contrast_p10": 157,
         "soft_edge_ratio": 0.6961,
         "boundary_to_area_ratio": 0.0283,
         "object_component_count": 1
@@ -1342,10 +1354,12 @@
       "key_stage_b_enclosed_pixels": 78,
       "key_stage_b_edge_pixels": 525,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/comedy_bin_dog_loops__loop4x2__s_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/comedy_bin_dog_loops__loop4x2__s_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/comedy_bin_dog_loops__loop4x2__s_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "comedy_bin_dog_loops_trans_g02_f04_QA.webp",
+      "file": "comedy_bin_dog_loops_trans_g02_f04_OK.webp",
       "w": 260,
       "h": 180,
       "anchor": "bottom_center",
@@ -1353,7 +1367,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "c451890102fa1e1497bfc05bb748c6285ec68d08b5d7b1020a776f0592962070",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "loop_group": 2,
       "loop_frame": 4,
@@ -1525,7 +1539,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 159.0,
+        "contrast_p10": 159,
         "soft_edge_ratio": 0.6905,
         "boundary_to_area_ratio": 0.0273,
         "object_component_count": 1
@@ -1534,10 +1548,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 314,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/comedy_bin_dog_loops__loop4x2__s_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/comedy_bin_dog_loops__loop4x2__s_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/comedy_bin_dog_loops__loop4x2__s_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "house_doors_windows_01_trans_QA.webp",
+      "file": "house_doors_windows_01_trans_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "center",
@@ -1545,7 +1561,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "c0fbd757dcf4406591c70f391e184667525f888b34a8a6f1baa7b5227ad98a37",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 9,
@@ -1610,7 +1626,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 154.0,
+        "contrast_p10": 154,
         "soft_edge_ratio": 0.6382,
         "boundary_to_area_ratio": 0.008,
         "object_component_count": 1
@@ -1619,10 +1635,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 119,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/house_doors_windows__grid3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/house_doors_windows__grid3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/house_doors_windows__grid3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "house_doors_windows_02_trans_QA.webp",
+      "file": "house_doors_windows_02_trans_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "center",
@@ -1630,7 +1648,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "7925786f73faccc6464835f3238334bfcfd23dc06ef79c881ac96bbe1556b9c7",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 9,
@@ -1695,7 +1713,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 157.0,
+        "contrast_p10": 157,
         "soft_edge_ratio": 0.6857,
         "boundary_to_area_ratio": 0.0079,
         "object_component_count": 1
@@ -1704,10 +1722,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 151,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/house_doors_windows__grid3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/house_doors_windows__grid3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/house_doors_windows__grid3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "house_doors_windows_03_trans_QA.webp",
+      "file": "house_doors_windows_03_trans_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "center",
@@ -1715,7 +1735,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "85ec2c9b0d2790e73f3ffd02fde98ebca730ed6f777e6253bc3af8d4ef148e92",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 9,
@@ -1780,7 +1800,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 141.0,
+        "contrast_p10": 141,
         "soft_edge_ratio": 0.6715,
         "boundary_to_area_ratio": 0.0088,
         "object_component_count": 1
@@ -1789,10 +1809,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 260,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/house_doors_windows__grid3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/house_doors_windows__grid3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/house_doors_windows__grid3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "house_doors_windows_04_trans_QA.webp",
+      "file": "house_doors_windows_04_trans_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "center",
@@ -1800,7 +1822,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "99c6ca9d60f8b4e63d284f574bfc4c8b7bcc5795c3735289bbc3e01d97a3b8cf",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 9,
@@ -1865,7 +1887,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 146.0,
+        "contrast_p10": 146,
         "soft_edge_ratio": 0.8183,
         "boundary_to_area_ratio": 0.0347,
         "object_component_count": 2
@@ -1874,10 +1896,12 @@
       "key_stage_b_enclosed_pixels": 229,
       "key_stage_b_edge_pixels": 8382,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/house_doors_windows__grid3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/house_doors_windows__grid3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/house_doors_windows__grid3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "house_doors_windows_05_trans_QA.webp",
+      "file": "house_doors_windows_05_trans_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "center",
@@ -1885,7 +1909,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "3cd91d05f34f131c9ee6f1cc30ffa3903563797806bdeeca8495ecfa48b31d1e",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 9,
@@ -1950,7 +1974,7 @@
         "edge_type": "soft",
         "detail_grade": "high",
         "contrast_group": "medium",
-        "contrast_p10": 106.0,
+        "contrast_p10": 106,
         "soft_edge_ratio": 0.7732,
         "boundary_to_area_ratio": 0.06,
         "object_component_count": 38
@@ -1959,10 +1983,12 @@
       "key_stage_b_enclosed_pixels": 14644,
       "key_stage_b_edge_pixels": 16261,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/house_doors_windows__grid3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/house_doors_windows__grid3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/house_doors_windows__grid3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "house_doors_windows_06_trans_QA.webp",
+      "file": "house_doors_windows_06_trans_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "center",
@@ -1970,7 +1996,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "2c74ffd4231fbc43ff24ca2f926b96ce3438cef8de0935c78dbe52c2b6504ed7",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 9,
@@ -2035,7 +2061,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 162.0,
+        "contrast_p10": 162,
         "soft_edge_ratio": 0.6531,
         "boundary_to_area_ratio": 0.0125,
         "object_component_count": 1
@@ -2044,10 +2070,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 11,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/house_doors_windows__grid3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/house_doors_windows__grid3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/house_doors_windows__grid3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "parked_cars_01_trans_QA.webp",
+      "file": "parked_cars_01_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -2055,7 +2083,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "4ea03bc4b8d21d953c33b9f1e8df6ab0a8583460e00aab46c819326ed63956b6",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 6,
@@ -2116,7 +2144,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 145.0,
+        "contrast_p10": 145,
         "soft_edge_ratio": 0.6916,
         "boundary_to_area_ratio": 0.0095,
         "object_component_count": 1
@@ -2125,10 +2153,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 188,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/parked_cars__grid2x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/parked_cars__grid2x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/parked_cars__grid2x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "parked_cars_02_trans_QA.webp",
+      "file": "parked_cars_02_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -2136,7 +2166,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "96c27d2a6bce95a771437d5fd5681914c84bc2ebd1bb87a04f1e6911dff0cf82",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 6,
@@ -2197,7 +2227,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 142.0,
+        "contrast_p10": 142,
         "soft_edge_ratio": 0.7091,
         "boundary_to_area_ratio": 0.0096,
         "object_component_count": 1
@@ -2206,10 +2236,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 312,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/parked_cars__grid2x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/parked_cars__grid2x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/parked_cars__grid2x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "parked_cars_03_trans_QA.webp",
+      "file": "parked_cars_03_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -2217,7 +2249,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "1c49866a436af8c724538fb708855eac321cb0e6ad084f0dc72713e97b2d35d5",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 6,
@@ -2278,7 +2310,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 167.0,
+        "contrast_p10": 167,
         "soft_edge_ratio": 0.7054,
         "boundary_to_area_ratio": 0.0096,
         "object_component_count": 1
@@ -2287,10 +2319,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 334,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/parked_cars__grid2x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/parked_cars__grid2x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/parked_cars__grid2x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "parked_cars_04_trans_QA.webp",
+      "file": "parked_cars_04_trans_OK.webp",
       "w": 550,
       "h": 720,
       "anchor": "center",
@@ -2298,7 +2332,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "43fb5a8de4eda07ab8df1e8ecd672d5857353bc6810d40013675f759806461f8",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 6,
@@ -2359,7 +2393,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 153.0,
+        "contrast_p10": 153,
         "soft_edge_ratio": 0.6903,
         "boundary_to_area_ratio": 0.0085,
         "object_component_count": 1
@@ -2368,10 +2402,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 2760,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/parked_cars__grid2x2__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/parked_cars__grid2x2__xl_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/parked_cars__grid2x2__xl_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "pedestrian_jogger_trans_f01_QA.webp",
+      "file": "pedestrian_jogger_trans_f01_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -2379,7 +2415,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "fcb0a9138a07bec1b4f5a4606a9d3080ce31d2bc65338335bad3a26964dfe51f",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 11,
@@ -2505,7 +2541,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 148.0,
+        "contrast_p10": 148,
         "soft_edge_ratio": 0.7142,
         "boundary_to_area_ratio": 0.0419,
         "object_component_count": 1
@@ -2514,10 +2550,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 356,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pedestrian_jogger__loop3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pedestrian_jogger__loop3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pedestrian_jogger__loop3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "pedestrian_jogger_trans_f02_QA.webp",
+      "file": "pedestrian_jogger_trans_f02_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -2525,7 +2563,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "a3bc6cbc149e7d32236bd723072d703fdd6e6e8906f05eb1c86a219c6b7b6da7",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 11,
@@ -2651,7 +2689,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 148.0,
+        "contrast_p10": 148,
         "soft_edge_ratio": 0.7142,
         "boundary_to_area_ratio": 0.036,
         "object_component_count": 2
@@ -2660,10 +2698,12 @@
       "key_stage_b_enclosed_pixels": 341,
       "key_stage_b_edge_pixels": 899,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pedestrian_jogger__loop3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pedestrian_jogger__loop3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pedestrian_jogger__loop3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "pedestrian_jogger_trans_f03_QA.webp",
+      "file": "pedestrian_jogger_trans_f03_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -2671,7 +2711,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "f6e87f7bd58383f8f295f030ddc171febded3b79c27a005548f9fadde5ef03f7",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 11,
@@ -2797,7 +2837,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 150.0,
+        "contrast_p10": 150,
         "soft_edge_ratio": 0.7088,
         "boundary_to_area_ratio": 0.0419,
         "object_component_count": 1
@@ -2806,10 +2846,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 391,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pedestrian_jogger__loop3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pedestrian_jogger__loop3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pedestrian_jogger__loop3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "pedestrian_jogger_trans_f04_QA.webp",
+      "file": "pedestrian_jogger_trans_f04_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -2817,7 +2859,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "4ec51dcc89165850a224cecd775ac51122996dce70287c5468e3e2be7e04693c",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 11,
@@ -2943,7 +2985,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 148.0,
+        "contrast_p10": 148,
         "soft_edge_ratio": 0.7077,
         "boundary_to_area_ratio": 0.0423,
         "object_component_count": 1
@@ -2952,10 +2994,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 344,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pedestrian_jogger__loop3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pedestrian_jogger__loop3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pedestrian_jogger__loop3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "pedestrian_jogger_trans_f05_QA.webp",
+      "file": "pedestrian_jogger_trans_f05_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -2963,7 +3007,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "76bafb8ba07721e6c2e16fcb035bc0739c1ea1783db9f31ae855cad8f474f2e7",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 11,
@@ -3089,7 +3133,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 148.0,
+        "contrast_p10": 148,
         "soft_edge_ratio": 0.6898,
         "boundary_to_area_ratio": 0.0383,
         "object_component_count": 1
@@ -3098,10 +3142,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 297,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pedestrian_jogger__loop3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pedestrian_jogger__loop3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pedestrian_jogger__loop3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "pedestrian_jogger_trans_f06_QA.webp",
+      "file": "pedestrian_jogger_trans_f06_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -3109,7 +3155,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "8bd21289da64d899aeb983c2b87fb77644cada6d185e302546e371f0f97e9de3",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 11,
@@ -3235,7 +3281,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 150.0,
+        "contrast_p10": 150,
         "soft_edge_ratio": 0.7052,
         "boundary_to_area_ratio": 0.0431,
         "object_component_count": 1
@@ -3244,10 +3290,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 307,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pedestrian_jogger__loop3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pedestrian_jogger__loop3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pedestrian_jogger__loop3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "pedestrian_stroller_trans_f01_QA.webp",
+      "file": "pedestrian_stroller_trans_f01_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -3255,7 +3303,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "89b0cef4cf6002173444b8c41a9fc7d409c035bed155f8c07b17489b7e3fcc5a",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 12,
@@ -3385,7 +3433,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 160.0,
+        "contrast_p10": 160,
         "soft_edge_ratio": 0.6936,
         "boundary_to_area_ratio": 0.0359,
         "object_component_count": 4
@@ -3394,10 +3442,12 @@
       "key_stage_b_enclosed_pixels": 1019,
       "key_stage_b_edge_pixels": 1874,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pedestrian_stroller__loop3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pedestrian_stroller__loop3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pedestrian_stroller__loop3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "pedestrian_stroller_trans_f02_QA.webp",
+      "file": "pedestrian_stroller_trans_f02_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -3405,7 +3455,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "9a26692811b03b3b6d3cc4ec28f80d976d89785b9f29ce40f618dafb6466d0bc",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 12,
@@ -3535,7 +3585,7 @@
         "edge_type": "soft",
         "detail_grade": "high",
         "contrast_group": "high",
-        "contrast_p10": 158.0,
+        "contrast_p10": 158,
         "soft_edge_ratio": 0.6745,
         "boundary_to_area_ratio": 0.0347,
         "object_component_count": 13
@@ -3544,10 +3594,12 @@
       "key_stage_b_enclosed_pixels": 3413,
       "key_stage_b_edge_pixels": 3781,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pedestrian_stroller__loop3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pedestrian_stroller__loop3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pedestrian_stroller__loop3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "pedestrian_stroller_trans_f03_QA.webp",
+      "file": "pedestrian_stroller_trans_f03_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -3555,7 +3607,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "c1cb4159bf5053e381ba2fcc66147dc3093d1ed178b183c93aac4b43da4f2988",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 12,
@@ -3685,7 +3737,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 159.0,
+        "contrast_p10": 159,
         "soft_edge_ratio": 0.6915,
         "boundary_to_area_ratio": 0.0348,
         "object_component_count": 7
@@ -3694,10 +3746,12 @@
       "key_stage_b_enclosed_pixels": 1008,
       "key_stage_b_edge_pixels": 1873,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pedestrian_stroller__loop3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pedestrian_stroller__loop3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pedestrian_stroller__loop3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "pedestrian_stroller_trans_f04_QA.webp",
+      "file": "pedestrian_stroller_trans_f04_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -3705,7 +3759,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "ddb254de6ce70e1be46e92bb0c88d3edcfbecdc00f18ae6be1bd7a5a1aac9b4d",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 12,
@@ -3835,7 +3889,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 160.0,
+        "contrast_p10": 160,
         "soft_edge_ratio": 0.6985,
         "boundary_to_area_ratio": 0.0357,
         "object_component_count": 7
@@ -3844,10 +3898,12 @@
       "key_stage_b_enclosed_pixels": 1085,
       "key_stage_b_edge_pixels": 1844,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pedestrian_stroller__loop3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pedestrian_stroller__loop3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pedestrian_stroller__loop3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "pedestrian_stroller_trans_f05_QA.webp",
+      "file": "pedestrian_stroller_trans_f05_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -3855,7 +3911,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "6142a4a0e7df1cb60586c69da30a216ba057f3101275c44aceea64babec0bf3b",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 12,
@@ -3985,7 +4041,7 @@
         "edge_type": "soft",
         "detail_grade": "high",
         "contrast_group": "high",
-        "contrast_p10": 159.0,
+        "contrast_p10": 159,
         "soft_edge_ratio": 0.6945,
         "boundary_to_area_ratio": 0.0333,
         "object_component_count": 10
@@ -3994,10 +4050,12 @@
       "key_stage_b_enclosed_pixels": 1026,
       "key_stage_b_edge_pixels": 3133,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pedestrian_stroller__loop3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pedestrian_stroller__loop3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pedestrian_stroller__loop3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "pedestrian_stroller_trans_f06_QA.webp",
+      "file": "pedestrian_stroller_trans_f06_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -4005,7 +4063,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "9d8b20c2273a6735b671d957aea95186f91ddaed08ef6e5f932d2f2b2b2e9d65",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 12,
@@ -4135,7 +4193,7 @@
         "edge_type": "soft",
         "detail_grade": "high",
         "contrast_group": "high",
-        "contrast_p10": 160.0,
+        "contrast_p10": 160,
         "soft_edge_ratio": 0.6847,
         "boundary_to_area_ratio": 0.036,
         "object_component_count": 10
@@ -4144,10 +4202,12 @@
       "key_stage_b_enclosed_pixels": 1111,
       "key_stage_b_edge_pixels": 3247,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pedestrian_stroller__loop3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pedestrian_stroller__loop3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pedestrian_stroller__loop3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "pigeon_bird_loops_trans_g01_f01_QA.webp",
+      "file": "pigeon_bird_loops_trans_g01_f01_OK.webp",
       "w": 260,
       "h": 180,
       "anchor": "bottom_center",
@@ -4155,7 +4215,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "fb5379a535f814fd26af83a815e28048103090b099b12b7f4e80092ce0753775",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "loop_group": 1,
       "loop_frame": 1,
@@ -4329,7 +4389,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 134.0,
+        "contrast_p10": 134,
         "soft_edge_ratio": 0.7258,
         "boundary_to_area_ratio": 0.0302,
         "object_component_count": 6
@@ -4338,10 +4398,12 @@
       "key_stage_b_enclosed_pixels": 1365,
       "key_stage_b_edge_pixels": 1053,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pigeon_bird_loops__loop4x2__s_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pigeon_bird_loops__loop4x2__s_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pigeon_bird_loops__loop4x2__s_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "pigeon_bird_loops_trans_g01_f02_QA.webp",
+      "file": "pigeon_bird_loops_trans_g01_f02_OK.webp",
       "w": 260,
       "h": 180,
       "anchor": "bottom_center",
@@ -4349,7 +4411,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "52aa6f1488aaf7329a0c28e4c2b463d6b13ec30de0cb72de4046c2b37be1ce22",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "loop_group": 1,
       "loop_frame": 2,
@@ -4523,7 +4585,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 134.0,
+        "contrast_p10": 134,
         "soft_edge_ratio": 0.7284,
         "boundary_to_area_ratio": 0.0307,
         "object_component_count": 6
@@ -4532,10 +4594,12 @@
       "key_stage_b_enclosed_pixels": 1836,
       "key_stage_b_edge_pixels": 1139,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pigeon_bird_loops__loop4x2__s_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pigeon_bird_loops__loop4x2__s_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pigeon_bird_loops__loop4x2__s_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "pigeon_bird_loops_trans_g01_f03_QA.webp",
+      "file": "pigeon_bird_loops_trans_g01_f03_OK.webp",
       "w": 260,
       "h": 180,
       "anchor": "bottom_center",
@@ -4543,7 +4607,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "8440006102c95f536e1cc0d5aca5bbbf94f6e489dbb9469098fead4460672e27",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "loop_group": 1,
       "loop_frame": 3,
@@ -4717,7 +4781,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 136.0,
+        "contrast_p10": 136,
         "soft_edge_ratio": 0.7193,
         "boundary_to_area_ratio": 0.0307,
         "object_component_count": 6
@@ -4726,10 +4790,12 @@
       "key_stage_b_enclosed_pixels": 1973,
       "key_stage_b_edge_pixels": 1122,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pigeon_bird_loops__loop4x2__s_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pigeon_bird_loops__loop4x2__s_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pigeon_bird_loops__loop4x2__s_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "pigeon_bird_loops_trans_g01_f04_QA.webp",
+      "file": "pigeon_bird_loops_trans_g01_f04_OK.webp",
       "w": 260,
       "h": 180,
       "anchor": "bottom_center",
@@ -4737,7 +4803,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "a79f91819a7fcf2b5e0a8db945f5d54c1c45671d53f13cc2171240fb67519259",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "loop_group": 1,
       "loop_frame": 4,
@@ -4911,7 +4977,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 135.0,
+        "contrast_p10": 135,
         "soft_edge_ratio": 0.7192,
         "boundary_to_area_ratio": 0.0306,
         "object_component_count": 1
@@ -4920,10 +4986,12 @@
       "key_stage_b_enclosed_pixels": 1391,
       "key_stage_b_edge_pixels": 1153,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pigeon_bird_loops__loop4x2__s_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pigeon_bird_loops__loop4x2__s_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pigeon_bird_loops__loop4x2__s_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "pigeon_bird_loops_trans_g02_f01_QA.webp",
+      "file": "pigeon_bird_loops_trans_g02_f01_OK.webp",
       "w": 260,
       "h": 180,
       "anchor": "bottom_center",
@@ -4931,7 +4999,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "0e7b15c08d579c7a6fe48b7622ab1d32ea0b1a3870dd9b01d49116b112433bf5",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "loop_group": 2,
       "loop_frame": 1,
@@ -5105,7 +5173,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 136.0,
+        "contrast_p10": 136,
         "soft_edge_ratio": 0.734,
         "boundary_to_area_ratio": 0.026,
         "object_component_count": 1
@@ -5114,10 +5182,12 @@
       "key_stage_b_enclosed_pixels": 172,
       "key_stage_b_edge_pixels": 1238,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pigeon_bird_loops__loop4x2__s_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pigeon_bird_loops__loop4x2__s_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pigeon_bird_loops__loop4x2__s_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "pigeon_bird_loops_trans_g02_f02_QA.webp",
+      "file": "pigeon_bird_loops_trans_g02_f02_OK.webp",
       "w": 260,
       "h": 180,
       "anchor": "bottom_center",
@@ -5125,7 +5195,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "1c9e41d1320f7e2d763039919ff31c565e0603d2394d80fea0bc9db385b4fc89",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "loop_group": 2,
       "loop_frame": 2,
@@ -5299,7 +5369,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 135.0,
+        "contrast_p10": 135,
         "soft_edge_ratio": 0.7345,
         "boundary_to_area_ratio": 0.0288,
         "object_component_count": 2
@@ -5308,10 +5378,12 @@
       "key_stage_b_enclosed_pixels": 193,
       "key_stage_b_edge_pixels": 1461,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pigeon_bird_loops__loop4x2__s_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pigeon_bird_loops__loop4x2__s_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pigeon_bird_loops__loop4x2__s_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "pigeon_bird_loops_trans_g02_f03_QA.webp",
+      "file": "pigeon_bird_loops_trans_g02_f03_OK.webp",
       "w": 260,
       "h": 180,
       "anchor": "bottom_center",
@@ -5319,7 +5391,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "0da5e4ca64f7610992ae58d433f702dce27cabee80abe9a56df0e8f68ec5488d",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "loop_group": 2,
       "loop_frame": 3,
@@ -5493,7 +5565,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 137.0,
+        "contrast_p10": 137,
         "soft_edge_ratio": 0.7023,
         "boundary_to_area_ratio": 0.0259,
         "object_component_count": 1
@@ -5502,10 +5574,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 742,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pigeon_bird_loops__loop4x2__s_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pigeon_bird_loops__loop4x2__s_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pigeon_bird_loops__loop4x2__s_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "pigeon_bird_loops_trans_g02_f04_QA.webp",
+      "file": "pigeon_bird_loops_trans_g02_f04_OK.webp",
       "w": 260,
       "h": 180,
       "anchor": "bottom_center",
@@ -5513,7 +5587,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "eaa2e38518e6c12465d28658de91a653b10fbba751225458a76f6629a5d56462",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "loop_group": 2,
       "loop_frame": 4,
@@ -5687,7 +5761,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 136.0,
+        "contrast_p10": 136,
         "soft_edge_ratio": 0.7083,
         "boundary_to_area_ratio": 0.0268,
         "object_component_count": 1
@@ -5696,10 +5770,12 @@
       "key_stage_b_enclosed_pixels": 176,
       "key_stage_b_edge_pixels": 994,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pigeon_bird_loops__loop4x2__s_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pigeon_bird_loops__loop4x2__s_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/pigeon_bird_loops__loop4x2__s_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "street_bins_bikes_m_01_trans_QA.webp",
+      "file": "street_bins_bikes_m_01_trans_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "center",
@@ -5707,7 +5783,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "17238a1913cff3735d855181fe4859c9cee40f019fb0f9a6da2cbdcc517cb96f",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 13,
@@ -5772,7 +5848,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 170.0,
+        "contrast_p10": 170,
         "soft_edge_ratio": 0.6988,
         "boundary_to_area_ratio": 0.0151,
         "object_component_count": 2
@@ -5781,10 +5857,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 259,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_bins_bikes_m__grid3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_bins_bikes_m__grid3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_bins_bikes_m__grid3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "street_bins_bikes_m_02_trans_QA.webp",
+      "file": "street_bins_bikes_m_02_trans_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "center",
@@ -5792,7 +5870,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "564abc2a442e955c1a391aad30c3f74db3f40139d4728415513ef76fae65fc70",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 13,
@@ -5857,7 +5935,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 119.0,
+        "contrast_p10": 119,
         "soft_edge_ratio": 0.6633,
         "boundary_to_area_ratio": 0.0863,
         "object_component_count": 5
@@ -5866,10 +5944,12 @@
       "key_stage_b_enclosed_pixels": 42555,
       "key_stage_b_edge_pixels": 10017,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_bins_bikes_m__grid3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_bins_bikes_m__grid3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_bins_bikes_m__grid3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "street_bins_bikes_m_03_trans_QA.webp",
+      "file": "street_bins_bikes_m_03_trans_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "center",
@@ -5877,7 +5957,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "d8ced62ae2d385508298388bba315afcfd7bd453a7408081a867e40384b69f7b",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 13,
@@ -5942,7 +6022,7 @@
         "edge_type": "soft",
         "detail_grade": "high",
         "contrast_group": "medium",
-        "contrast_p10": 49.0,
+        "contrast_p10": 49,
         "soft_edge_ratio": 0.7572,
         "boundary_to_area_ratio": 0.0545,
         "object_component_count": 16
@@ -5951,10 +6031,12 @@
       "key_stage_b_enclosed_pixels": 20686,
       "key_stage_b_edge_pixels": 40987,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_bins_bikes_m__grid3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_bins_bikes_m__grid3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_bins_bikes_m__grid3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "street_bins_bikes_m_04_trans_QA.webp",
+      "file": "street_bins_bikes_m_04_trans_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "center",
@@ -5962,7 +6044,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "e18c8e49eddf435633be5c7a5abd2750dd129a3f42fff41399a7907cc5f85e0d",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 13,
@@ -6027,7 +6109,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 179.0,
+        "contrast_p10": 179,
         "soft_edge_ratio": 0.7059,
         "boundary_to_area_ratio": 0.0194,
         "object_component_count": 1
@@ -6036,10 +6118,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 18,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_bins_bikes_m__grid3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_bins_bikes_m__grid3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_bins_bikes_m__grid3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "street_bins_bikes_m_05_trans_QA.webp",
+      "file": "street_bins_bikes_m_05_trans_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "center",
@@ -6047,7 +6131,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "192aa1d6ab71f18f212f29be45a85686f223132fca08ff568c88f5b8eecb36cf",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 13,
@@ -6112,7 +6196,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 150.0,
+        "contrast_p10": 150,
         "soft_edge_ratio": 0.6934,
         "boundary_to_area_ratio": 0.0283,
         "object_component_count": 1
@@ -6121,10 +6205,12 @@
       "key_stage_b_enclosed_pixels": 10077,
       "key_stage_b_edge_pixels": 7408,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_bins_bikes_m__grid3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_bins_bikes_m__grid3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_bins_bikes_m__grid3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "street_bins_bikes_m_06_trans_QA.webp",
+      "file": "street_bins_bikes_m_06_trans_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "center",
@@ -6132,7 +6218,7 @@
       "offset_y": 0,
       "frames": 6,
       "sha256": "d7b04dd661591e64de14eecc0f0b97a8b73a7d7f6c104db95bdee94688a80d90",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 13,
@@ -6197,7 +6283,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 157.0,
+        "contrast_p10": 157,
         "soft_edge_ratio": 0.6846,
         "boundary_to_area_ratio": 0.0412,
         "object_component_count": 3
@@ -6206,10 +6292,12 @@
       "key_stage_b_enclosed_pixels": 22099,
       "key_stage_b_edge_pixels": 3459,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_bins_bikes_m__grid3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_bins_bikes_m__grid3x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_bins_bikes_m__grid3x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "street_small_props_xs_01_trans_QA.webp",
+      "file": "street_small_props_xs_01_trans_OK.webp",
       "w": 120,
       "h": 90,
       "anchor": "center",
@@ -6217,7 +6305,7 @@
       "offset_y": 0,
       "frames": 12,
       "sha256": "c7b75fb3dae95771d18dfa557997dedf0bd7847b16757bd39314e83f2697eeb9",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 14,
@@ -6281,7 +6369,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 188.0,
+        "contrast_p10": 188,
         "soft_edge_ratio": 0.7435,
         "boundary_to_area_ratio": 0.0276,
         "object_component_count": 1
@@ -6290,10 +6378,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 21,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_small_props_xs__grid4x3__xs_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_small_props_xs__grid4x3__xs_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_small_props_xs__grid4x3__xs_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "street_small_props_xs_02_trans_QA.webp",
+      "file": "street_small_props_xs_02_trans_OK.webp",
       "w": 120,
       "h": 90,
       "anchor": "center",
@@ -6301,7 +6391,7 @@
       "offset_y": 0,
       "frames": 12,
       "sha256": "57a5208d714bf7445c96eef1309d7ad0a3ab9a9855851084f2c81af4b1b662c0",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 14,
@@ -6365,7 +6455,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 187.0,
+        "contrast_p10": 187,
         "soft_edge_ratio": 0.7211,
         "boundary_to_area_ratio": 0.0181,
         "object_component_count": 1
@@ -6374,10 +6464,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 34,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_small_props_xs__grid4x3__xs_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_small_props_xs__grid4x3__xs_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_small_props_xs__grid4x3__xs_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "street_small_props_xs_03_trans_QA.webp",
+      "file": "street_small_props_xs_03_trans_OK.webp",
       "w": 120,
       "h": 90,
       "anchor": "center",
@@ -6385,7 +6477,7 @@
       "offset_y": 0,
       "frames": 12,
       "sha256": "2f678132531b0cd89a3efd5b24f6fd5cafdf5468b7ad8c016ef180370b78a792",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 14,
@@ -6449,7 +6541,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 172.0,
+        "contrast_p10": 172,
         "soft_edge_ratio": 0.7672,
         "boundary_to_area_ratio": 0.03,
         "object_component_count": 3
@@ -6458,10 +6550,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 18,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_small_props_xs__grid4x3__xs_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_small_props_xs__grid4x3__xs_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_small_props_xs__grid4x3__xs_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "street_small_props_xs_04_trans_QA.webp",
+      "file": "street_small_props_xs_04_trans_OK.webp",
       "w": 120,
       "h": 90,
       "anchor": "center",
@@ -6469,7 +6563,7 @@
       "offset_y": 0,
       "frames": 12,
       "sha256": "70b0fd9dbb43c2931ff2d5777951ec319eaa1bcf465ee992ad84f1ca171cd1d7",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 14,
@@ -6533,7 +6627,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 165.0,
+        "contrast_p10": 165,
         "soft_edge_ratio": 0.7758,
         "boundary_to_area_ratio": 0.0521,
         "object_component_count": 2
@@ -6542,10 +6636,12 @@
       "key_stage_b_enclosed_pixels": 626,
       "key_stage_b_edge_pixels": 1544,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_small_props_xs__grid4x3__xs_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_small_props_xs__grid4x3__xs_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_small_props_xs__grid4x3__xs_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "street_small_props_xs_05_trans_QA.webp",
+      "file": "street_small_props_xs_05_trans_OK.webp",
       "w": 120,
       "h": 90,
       "anchor": "center",
@@ -6553,7 +6649,7 @@
       "offset_y": 0,
       "frames": 12,
       "sha256": "003e6c4fd762b3840a87c5332a039443ebcde9cc11a729915c8046da3569bf8f",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 14,
@@ -6617,7 +6713,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 142.0,
+        "contrast_p10": 142,
         "soft_edge_ratio": 0.7789,
         "boundary_to_area_ratio": 0.0198,
         "object_component_count": 1
@@ -6626,10 +6722,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 170,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_small_props_xs__grid4x3__xs_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_small_props_xs__grid4x3__xs_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_small_props_xs__grid4x3__xs_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "street_small_props_xs_06_trans_QA.webp",
+      "file": "street_small_props_xs_06_trans_OK.webp",
       "w": 120,
       "h": 90,
       "anchor": "center",
@@ -6637,7 +6735,7 @@
       "offset_y": 0,
       "frames": 12,
       "sha256": "2c3a4a629034d2d6de7db6dccecbb2436a9f58ac0cf84fa83bedfc6a337d5e37",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 14,
@@ -6701,7 +6799,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 161.0,
+        "contrast_p10": 161,
         "soft_edge_ratio": 0.7085,
         "boundary_to_area_ratio": 0.0159,
         "object_component_count": 1
@@ -6710,10 +6808,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 2,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_small_props_xs__grid4x3__xs_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_small_props_xs__grid4x3__xs_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_small_props_xs__grid4x3__xs_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "street_small_props_xs_07_trans_QA.webp",
+      "file": "street_small_props_xs_07_trans_OK.webp",
       "w": 120,
       "h": 90,
       "anchor": "center",
@@ -6721,7 +6821,7 @@
       "offset_y": 0,
       "frames": 12,
       "sha256": "b21754c4f853343a8056042f692840929c9124ab04d0179db8439d3c156e8656",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 14,
@@ -6785,7 +6885,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 153.0,
+        "contrast_p10": 153,
         "soft_edge_ratio": 0.8106,
         "boundary_to_area_ratio": 0.0333,
         "object_component_count": 1
@@ -6794,10 +6894,12 @@
       "key_stage_b_enclosed_pixels": 286,
       "key_stage_b_edge_pixels": 1816,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_small_props_xs__grid4x3__xs_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_small_props_xs__grid4x3__xs_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_small_props_xs__grid4x3__xs_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "street_small_props_xs_08_trans_QA.webp",
+      "file": "street_small_props_xs_08_trans_OK.webp",
       "w": 120,
       "h": 90,
       "anchor": "center",
@@ -6805,7 +6907,7 @@
       "offset_y": 0,
       "frames": 12,
       "sha256": "d7f5a6600ab79fb843c4562a7fb0fb5814ce796cc0d935bcf643f36e4ba1210c",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 14,
@@ -6869,7 +6971,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 136.0,
+        "contrast_p10": 136,
         "soft_edge_ratio": 0.7604,
         "boundary_to_area_ratio": 0.0444,
         "object_component_count": 4
@@ -6878,10 +6980,12 @@
       "key_stage_b_enclosed_pixels": 5992,
       "key_stage_b_edge_pixels": 2457,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_small_props_xs__grid4x3__xs_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_small_props_xs__grid4x3__xs_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_small_props_xs__grid4x3__xs_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "street_small_props_xs_09_trans_QA.webp",
+      "file": "street_small_props_xs_09_trans_OK.webp",
       "w": 120,
       "h": 90,
       "anchor": "center",
@@ -6889,7 +6993,7 @@
       "offset_y": 0,
       "frames": 12,
       "sha256": "d245c396aedec7140978d541d5255f79cf46a5776f503975ec9a8974aca62b0e",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 14,
@@ -6953,7 +7057,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 150.0,
+        "contrast_p10": 150,
         "soft_edge_ratio": 0.7811,
         "boundary_to_area_ratio": 0.0241,
         "object_component_count": 1
@@ -6962,10 +7066,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 715,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_small_props_xs__grid4x3__xs_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_small_props_xs__grid4x3__xs_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_small_props_xs__grid4x3__xs_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "street_small_props_xs_10_trans_QA.webp",
+      "file": "street_small_props_xs_10_trans_OK.webp",
       "w": 120,
       "h": 90,
       "anchor": "center",
@@ -6973,7 +7079,7 @@
       "offset_y": 0,
       "frames": 12,
       "sha256": "dcc0ad8d24f0c2a590427c16a4ba44edaf30b10e6b758c2754ac353a4d7795ad",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 14,
@@ -7037,7 +7143,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 142.0,
+        "contrast_p10": 142,
         "soft_edge_ratio": 0.7562,
         "boundary_to_area_ratio": 0.0233,
         "object_component_count": 4
@@ -7046,10 +7152,12 @@
       "key_stage_b_enclosed_pixels": 41,
       "key_stage_b_edge_pixels": 477,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_small_props_xs__grid4x3__xs_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_small_props_xs__grid4x3__xs_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_small_props_xs__grid4x3__xs_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "street_small_props_xs_11_trans_QA.webp",
+      "file": "street_small_props_xs_11_trans_OK.webp",
       "w": 120,
       "h": 90,
       "anchor": "center",
@@ -7057,7 +7165,7 @@
       "offset_y": 0,
       "frames": 12,
       "sha256": "9781cf21911a726b2122e9f5e79bc093e78ce0b6eaa4883ad3156872be31c169",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 14,
@@ -7121,7 +7229,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 182.0,
+        "contrast_p10": 182,
         "soft_edge_ratio": 0.6601,
         "boundary_to_area_ratio": 0.0235,
         "object_component_count": 1
@@ -7130,10 +7238,12 @@
       "key_stage_b_enclosed_pixels": 1030,
       "key_stage_b_edge_pixels": 449,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_small_props_xs__grid4x3__xs_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_small_props_xs__grid4x3__xs_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_small_props_xs__grid4x3__xs_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "street_small_props_xs_12_trans_QA.webp",
+      "file": "street_small_props_xs_12_trans_OK.webp",
       "w": 120,
       "h": 90,
       "anchor": "center",
@@ -7141,7 +7251,7 @@
       "offset_y": 0,
       "frames": 12,
       "sha256": "55d1992e189d185ecb5c29b8dd134dc9a18a80ac794d9c8820d3acaef3dbbd02",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 14,
@@ -7205,7 +7315,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 148.0,
+        "contrast_p10": 148,
         "soft_edge_ratio": 0.7034,
         "boundary_to_area_ratio": 0.0337,
         "object_component_count": 5
@@ -7214,10 +7324,12 @@
       "key_stage_b_enclosed_pixels": 6710,
       "key_stage_b_edge_pixels": 1842,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_small_props_xs__grid4x3__xs_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_small_props_xs__grid4x3__xs_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/street_small_props_xs__grid4x3__xs_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "vehicle_bike_commuter_trans_f01_QA.webp",
+      "file": "vehicle_bike_commuter_trans_f01_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -7225,7 +7337,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "aa02386ea4056efd6abac8fbb31b55f69cf3a995dd54f5b786593564e4d14344",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 8,
@@ -7347,7 +7459,7 @@
         "edge_type": "soft",
         "detail_grade": "high",
         "contrast_group": "medium",
-        "contrast_p10": 106.0,
+        "contrast_p10": 106,
         "soft_edge_ratio": 0.7258,
         "boundary_to_area_ratio": 0.0696,
         "object_component_count": 54
@@ -7356,10 +7468,12 @@
       "key_stage_b_enclosed_pixels": 72773,
       "key_stage_b_edge_pixels": 19429,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/vehicle_bike_commuter__loop2x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/vehicle_bike_commuter__loop2x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/vehicle_bike_commuter__loop2x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "vehicle_bike_commuter_trans_f02_QA.webp",
+      "file": "vehicle_bike_commuter_trans_f02_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -7367,7 +7481,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "fc541d14ae9f6f289c5991c45e4894f4340601a92c334a20c1d2d7c07723cbf4",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 8,
@@ -7489,7 +7603,7 @@
         "edge_type": "soft",
         "detail_grade": "high",
         "contrast_group": "medium",
-        "contrast_p10": 102.0,
+        "contrast_p10": 102,
         "soft_edge_ratio": 0.7247,
         "boundary_to_area_ratio": 0.0731,
         "object_component_count": 71
@@ -7498,10 +7612,12 @@
       "key_stage_b_enclosed_pixels": 72236,
       "key_stage_b_edge_pixels": 19555,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/vehicle_bike_commuter__loop2x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/vehicle_bike_commuter__loop2x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/vehicle_bike_commuter__loop2x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "vehicle_bike_commuter_trans_f03_QA.webp",
+      "file": "vehicle_bike_commuter_trans_f03_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -7509,7 +7625,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "1d50874dd9fc6a58e73e050ea1232d2126f4995ff7cada098412554a7d4a727e",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 8,
@@ -7631,7 +7747,7 @@
         "edge_type": "soft",
         "detail_grade": "high",
         "contrast_group": "medium",
-        "contrast_p10": 98.0,
+        "contrast_p10": 98,
         "soft_edge_ratio": 0.7265,
         "boundary_to_area_ratio": 0.0744,
         "object_component_count": 62
@@ -7640,10 +7756,12 @@
       "key_stage_b_enclosed_pixels": 73176,
       "key_stage_b_edge_pixels": 19852,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/vehicle_bike_commuter__loop2x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/vehicle_bike_commuter__loop2x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/vehicle_bike_commuter__loop2x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "vehicle_bike_commuter_trans_f04_QA.webp",
+      "file": "vehicle_bike_commuter_trans_f04_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -7651,7 +7769,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "509675cd48bf1dac78958d701e74b38137c6195769bf81529cdaaf353e00b979",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 8,
@@ -7773,7 +7891,7 @@
         "edge_type": "soft",
         "detail_grade": "high",
         "contrast_group": "medium",
-        "contrast_p10": 97.0,
+        "contrast_p10": 97,
         "soft_edge_ratio": 0.722,
         "boundary_to_area_ratio": 0.0715,
         "object_component_count": 50
@@ -7782,10 +7900,12 @@
       "key_stage_b_enclosed_pixels": 74011,
       "key_stage_b_edge_pixels": 19931,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/vehicle_bike_commuter__loop2x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/vehicle_bike_commuter__loop2x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/vehicle_bike_commuter__loop2x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "vehicle_kombi_blue_trans_f01_QA.webp",
+      "file": "vehicle_kombi_blue_trans_f01_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -7793,7 +7913,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "ee4b899b0419bb0cf7fd1f20a629f1914556a352da0d0e8fbcfc1def69c26d95",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 7,
@@ -7916,7 +8036,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 160.0,
+        "contrast_p10": 160,
         "soft_edge_ratio": 0.6392,
         "boundary_to_area_ratio": 0.0095,
         "object_component_count": 1
@@ -7925,10 +8045,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 2275,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/vehicle_kombi_blue__loop2x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/vehicle_kombi_blue__loop2x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/vehicle_kombi_blue__loop2x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "vehicle_kombi_blue_trans_f02_QA.webp",
+      "file": "vehicle_kombi_blue_trans_f02_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -7936,7 +8058,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "326d24b65aa199ae32f21e2e319099eaf7e0342ede6069459baf56def4703249",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 7,
@@ -8059,7 +8181,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 161.0,
+        "contrast_p10": 161,
         "soft_edge_ratio": 0.6518,
         "boundary_to_area_ratio": 0.0096,
         "object_component_count": 1
@@ -8068,10 +8190,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 2336,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/vehicle_kombi_blue__loop2x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/vehicle_kombi_blue__loop2x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/vehicle_kombi_blue__loop2x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "vehicle_kombi_blue_trans_f03_QA.webp",
+      "file": "vehicle_kombi_blue_trans_f03_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -8079,7 +8203,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "665bb444bd99d5e4bea9283c8b902c4eb2f5658ced9c0ac3b44f7e07ad2cab3d",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 7,
@@ -8202,7 +8326,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 160.0,
+        "contrast_p10": 160,
         "soft_edge_ratio": 0.654,
         "boundary_to_area_ratio": 0.0095,
         "object_component_count": 1
@@ -8211,10 +8335,12 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 2231,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/vehicle_kombi_blue__loop2x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/vehicle_kombi_blue__loop2x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/vehicle_kombi_blue__loop2x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "vehicle_kombi_blue_trans_f04_QA.webp",
+      "file": "vehicle_kombi_blue_trans_f04_OK.webp",
       "w": 420,
       "h": 320,
       "anchor": "bottom_center",
@@ -8222,7 +8348,7 @@
       "offset_y": 0,
       "frames": 4,
       "sha256": "87873854730a1f1f0283537dfc94ebf558d3f143c0ca0f66a8c4b96a8521b07d",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 7,
@@ -8345,7 +8471,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 160.0,
+        "contrast_p10": 160,
         "soft_edge_ratio": 0.6557,
         "boundary_to_area_ratio": 0.0095,
         "object_component_count": 1
@@ -8354,7 +8480,9 @@
       "key_stage_b_enclosed_pixels": 0,
       "key_stage_b_edge_pixels": 2259,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/vehicle_kombi_blue__loop2x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/vehicle_kombi_blue__loop2x2__m_NEW_key_diagnostics.json"
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S05_stadtstrasse_01/l2_dynamic/vehicle_kombi_blue__loop2x2__m_NEW_key_diagnostics.json",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     }
   ]
 }

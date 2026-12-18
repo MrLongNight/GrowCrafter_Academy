@@ -1,7 +1,7 @@
 {
   "assets": [
     {
-      "file": "car_headlights_pass_full_QA.webp",
+      "file": "car_headlights_pass_full_OK.webp",
       "w": 1920,
       "h": 1080,
       "anchor": "center",
@@ -9,7 +9,7 @@
       "offset_y": 0,
       "frames": 1,
       "sha256": "c712da5a5b8b39aed10786e92827e752a3e3bb44d80a2ee98024816e30324d26",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 20,
@@ -63,10 +63,12 @@
       "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
       "blend_mode": "screen",
       "layer": "l4_fx_light",
-      "background": "black_#000000"
+      "background": "black_#000000",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "rain_overlay_full_QA.webp",
+      "file": "rain_overlay_full_OK.webp",
       "w": 1920,
       "h": 1080,
       "anchor": "center",
@@ -74,7 +76,7 @@
       "offset_y": 0,
       "frames": 1,
       "sha256": "ae5673f105de9493e3e2a54356f38f8b7e0688bd7ec7bdabb8000954ce1f168d",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 19,
@@ -128,10 +130,12 @@
       "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
       "blend_mode": "screen",
       "layer": "l4_fx_light",
-      "background": "black_#000000"
+      "background": "black_#000000",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "street_night_lamps_full_QA.webp",
+      "file": "street_night_lamps_full_OK.webp",
       "w": 1920,
       "h": 1080,
       "anchor": "center",
@@ -139,7 +143,7 @@
       "offset_y": 0,
       "frames": 1,
       "sha256": "36285ef0e09d27afafd9a88c0acf25f4ad4486f0e63bf751d0a1d6e0adf09194",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 17,
@@ -193,10 +197,12 @@
       "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
       "blend_mode": "screen",
       "layer": "l4_fx_light",
-      "background": "black_#000000"
+      "background": "black_#000000",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     },
     {
-      "file": "sunbeams_morning_full_QA.webp",
+      "file": "sunbeams_morning_full_OK.webp",
       "w": 1920,
       "h": 1080,
       "anchor": "center",
@@ -204,7 +210,7 @@
       "offset_y": 0,
       "frames": 1,
       "sha256": "6b9f73dec7a181acdf720c2ddeba18258a871db856c670becaba8a53abc0e3b7",
-      "status": "QA",
+      "status": "OK",
       "reason": null,
       "integration": {
         "index": 18,
@@ -258,7 +264,9 @@
       "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
       "blend_mode": "screen",
       "layer": "l4_fx_light",
-      "background": "black_#000000"
+      "background": "black_#000000",
+      "approval": "approved",
+      "approved_at": "2026-12-18"
     }
   ]
 }
