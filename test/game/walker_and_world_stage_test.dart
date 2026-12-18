@@ -1,4 +1,4 @@
-import 'package:flutter_test/flutter_test.dart';
+import 'dart:math' as math;\n\nimport 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/game/c01_character_sprite.dart';
 import 'package:growcrafter_academy/game/walker_character.dart';
 import 'package:material_ui/material_ui.dart';
@@ -99,6 +99,50 @@ void main() {
       tester.getSize(find.byKey(const Key('c01-walker-character'))).height,
       greaterThan(140),
     );
+    expect(tester.takeException(), isNull);
+  });
+
+
+  testWidgets('C01 selects the six walk frames in specification order', (tester) async {
+    const frames = [
+      'assets/test/c01_f01.webp',
+      'assets/test/c01_f02.webp',
+      'assets/test/c01_f03.webp',
+      'assets/test/c01_f04.webp',
+      'assets/test/c01_f05.webp',
+      'assets/test/c01_f06.webp',
+    ];
+
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: C01CharacterSprite(
+            walking: true,
+            walkPhase: 0,
+            walkFrameAssetPaths: frames,
+          ),
+        ),
+      ),
+    );
+    expect(find.byKey(const Key('c01-character-walk-frame-F01')), findsOneWidget);
+
+    for (var index = 1; index < C01CharacterSprite.walkFrameIds.length; index++) {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: C01CharacterSprite(
+              walking: true,
+              walkPhase: index * math.pi / 3,
+              walkFrameAssetPaths: frames,
+            ),
+          ),
+        ),
+      );
+      expect(
+        find.byKey(Key('c01-character-walk-frame-${C01CharacterSprite.walkFrameIds[index]}')),
+        findsOneWidget,
+      );
+    }
     expect(tester.takeException(), isNull);
   });
 
