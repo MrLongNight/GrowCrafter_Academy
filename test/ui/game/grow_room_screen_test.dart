@@ -473,31 +473,31 @@ impo  rt 'package:flutter_riverpod/flutter_riverpod.dart';
   testWidgets(
     'refreshes visible tent equipment when the saved game state changes',
     (tester) async {
-    final container = await pumpGrowRoom(tester);
-    await openTentZone(tester, 'lamp');
-    expect(find.byKey(const Key('tent-asset-slot-led_t1_01')), findsNothing);
+      final container = await pumpGrowRoom(tester);
+      await openTentZone(tester, 'lamp');
+      expect(find.byKey(const Key('tent-asset-slot-led_t1_01')), findsNothing);
 
-    final current = container.read(gameSessionProvider)!;
-    container.read(gameSessionProvider.notifier).currentState = current.copyWith(
-      room: current.room.copyWith(
-        equipment: EquipmentSetup(
-          items: {
-            ...current.room.equipment.items,
-            'lamp': EquipmentItemState(
-              id: 'lamp',
-              type: 'led_lamp',
-              tier: 'tier_1',
-              attributes: const {'sourceProductId': 'led_t1_01'},
-            ),
-          },
+      final current = container.read(gameSessionProvider)!;
+      container.read(gameSessionProvider.notifier).currentState = current.copyWith(
+        room: current.room.copyWith(
+          equipment: EquipmentSetup(
+            items: {
+              ...current.room.equipment.items,
+              'lamp': EquipmentItemState(
+                id: 'lamp',
+                type: 'led_lamp',
+                tier: 'tier_1',
+                attributes: const {'sourceProductId': 'led_t1_01'},
+              ),
+            },
+          ),
         ),
-      ),
-    );
-    await tester.pump();
-    await tester.pumpAndSettle();
+      );
+      await tester.pump();
+      await tester.pumpAndSettle();
 
-    expect(find.byKey(const Key('tent-asset-slot-led_t1_01')), findsOneWidget);
-    expect(tester.takeException(), isNull);
+      expect(find.byKey(const Key('tent-asset-slot-led_t1_01')), findsOneWidget);
+      expect(tester.takeException(), isNull);
   });
 
   testWidgets('emits tentZip, waterSplash and fanSwitch audio cues', (
