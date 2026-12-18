@@ -361,9 +361,9 @@ void main() {
     expect(equipMapping.validateRuntimeAssets(approvedAssetIds), isEmpty);
 
     final malformed = jsonDecode(
-      jsonEncode(
-        _readJson('game_assets/runtime/data/growshop_equipment_mapping.json'),
-      ),
+      jsonEncode(_readJson(
+        'game_assets/runtime/data/growshop_equipment_mapping.json',
+      )),
     ) as Map<String, Object?>;
     final entries = malformed['entries'] as List<Object?>;
     final first = Map<String, Object?>.from(entries.first as Map);
