@@ -32,6 +32,27 @@ ASSET_SPECS: dict[str, dict[str, Any]] = {
 }
 IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp"}
 
+# Google Drive currently exports these 15 source assets with timestamp filenames.
+# The mapping was verified against the downloaded workflow artifact (run 50203675756).
+DRIVE_FILENAME_ALIASES = {
+    "city_master": "1797552683892.jpg",
+    "city_nw": "1797552686491.jpg",
+    "city_ne": "1797552689366.jpg",
+    "city_sw": "1797552692631.jpg",
+    "city_se": "1797552697362.jpg",
+    "l2_traffic": "1797552701430.jpg",
+    "l2_special_vehicles": "1797552704777.jpg",
+    "l2_event_props": "1797552708185.jpg",
+    "l3_occlusion": "1797552712468.jpg",
+    "l4_fx_night": "1797552715335.jpg",
+    "l4_fx_rain": "1797552718416.jpg",
+    "city_pedestrians_walk": "1797556923832.png",
+    "city_cyclist_ride": "1797556926393.png",
+    "city_fountain_loop": "1797556932221.png",
+    "city_rooftop_steam": "1797556933912.png",
+}
+IGNORED_DRIVE_FILES = {"1797556934381.jpg"}  # contact-sheet/reference preview, not a runtime asset
+
 
 def sha256(path: Path) -> str:
     digest = hashlib.sha256()
@@ -46,12 +67,20 @@ def locate_assets(source: Path) -> dict[str, Path]:
     result: dict[str, Path] = {}
     for asset_id, spec in ASSET_SPECS.items():
         expected = spec["source_filename"]
-        matches = [p for p in files if p.name.casefold() == expected.casefold()]
+        accepted_names = {expected.casefold()}
+        alias = DRIVE_FILENAME_ALIASES.get(asset_id)
+        if alias:
+            accepted_names.add(alias.casefold())
+        matches = [p for p in files if p.name.casefold() in accepted_names]
         if len(matches) != 1:
-            raise ValueError(f"{asset_id}: expected exactly one file named {expected}; found {len(matches)}")
+            raise ValueError(
+                f"{asset_id}: expected exactly one source named {expected} "
+                f"(or verified Drive alias {alias}); found {len(matches)}"
+            )
         result[asset_id] = matches[0]
     recognized = {p.resolve() for p in result.values()}
-    extras = [p for p in files if p.resolve() not in recognized]
+    ignored = {name.casefold() for name in IGNORED_DRIVE_FILES}
+    extras = [p for p in files if p.resolve() not in recognized and p.name.casefold() not in ignored]
     if extras:
         raise ValueError("Unknown image files in city-map package: " + ", ".join(p.name for p in extras))
     return result
