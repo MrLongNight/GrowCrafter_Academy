@@ -9,8 +9,8 @@ Die aktuelle, dateigenaue Übersicht steht in [AUDIO_INVENTORY.md](AUDIO_INVENTO
 
 | Cue | Spiel-Trigger | Quelle |
 |---|---|---|
-| Holz-Schritt | Tap-to-Walk in S03/S04 | Kenney Impact Sounds 1.0, CC0-1.0 |
-| Beton-Schritt | Tap-to-Walk in übrigen MVP-Szenen | Kenney Impact Sounds 1.0, CC0-1.0 |
+| Holz-Schritt | ausschließlich Treppe im Growshop hinunter zum Seedshop | Kenney Impact Sounds 1.0, CC0-1.0 |
+| Beton-Schritt | Stadtwege und harte Außenflächen | Kenney Impact Sounds 1.0, CC0-1.0 |
 | Zelt-Reißverschluss öffnen | Growzelt öffnen | Projekt-eigene Synthese |
 | Zelt-Reißverschluss schließen | Growzelt schließen | Projekt-eigene Synthese |
 | UI-Bestätigung | Erfolgreiche Shop-/Academy-Aktion | Projekt-eigene Synthese |
@@ -20,7 +20,7 @@ Die aktuelle, dateigenaue Übersicht steht in [AUDIO_INVENTORY.md](AUDIO_INVENTO
 | Wasser-Splash | Erfolgreiche Gießaktion im Growroom | Projekt-eigene Synthese |
 | Lüfter-Schalter | Erfolgreiche Lüfter-Umschaltung im Growroom | Projekt-eigene Synthese |
 
-Die Generator-Pipeline erstellt zehn projekt-eigene SFX (vier Zipper-Varianten und sechs Einzel-Cues). Dazu kommen vier ausgewählte Kenney-Footstep-Dateien (je zwei Holz und Beton). Insgesamt sind 14 Audio-QA-Datensätze vorhanden.
+Die Generator-Pipeline erstellt zehn projekt-eigene SFX (vier Zipper-Varianten und sechs Einzel-Cues). Dazu kommen vier ausgewählte Kenney-Footstep-Dateien (je zwei Holz und Beton). Insgesamt sind derzeit 14 Audio-QA-Datensätze vorhanden. Zusätzlich benötigt werden Laminat-Footsteps für Innenräume und Kies-Footsteps für den Stadtpark; diese sind noch nicht beschafft und dürfen nicht durch Holz-Footsteps ersetzt werden.
 
 ## 2. Lizenz- und Herkunftsregeln
 
@@ -46,7 +46,9 @@ Die zusammengefasste Hörprobe wird ausschließlich als GitHub-Actions-Artefakt 
 ## 4. Runtime- und Wiedergabearchitektur
 
 - AudioService enthält nur die zehn aktuell ausgelösten Cue-Familien.
-- Holz-/Beton-Footsteps nutzen je zwei Kenney-CC0-Takes mit Round-Robin.
+- Holz-Footsteps nutzen je zwei Kenney-CC0-Takes ausschließlich für die Treppe im Growshop zum Seedshop.
+- Beton-Footsteps nutzen je zwei Kenney-CC0-Takes für Stadtwege und harte Außenflächen.
+- Laminat-Footsteps sind für Innenräume und Kies-Footsteps für den Stadtpark vorgesehen; beide Oberflächen benötigen noch lizenzgeprüfte Quellen und eigene QA-Takes.
 - Vier unabhängige SFX-Player und die bestehende Round-Robin-Zuteilung bleiben erhalten.
 - Der Runtime-Audio-Ordner bleibt leer, bis die Hörfreigabe und anschließende Promotion erfolgen.
 - Musik, Radio, Ambience-Loops, Geräte-Motor-Loops und Voice/TTS sind nicht Teil des MVP-Audio-Umfangs. Musik/Radio sind Post-MVP; Voice/TTS folgt erst nach Abschluss des SFX-MVP.
