@@ -83,12 +83,19 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
         'game_assets/runtime/data/starter_setup.json',
       ),
     ) as Map<String, Object?>;
+    final seedCatalogJson = jsonDecode(
+      await rootBundle.loadString(
+        'game_assets/runtime/data/seedshop_catalog.json',
+      ),
+    ) as Map<String, Object?>;
     final registry = await AssetRegistry.loadFromBundle();
     final catalog = ProductCatalog.fromJson(catalogJson);
+    final seedCatalog = ProductCatalog.fromJson(seedCatalogJson);
     final mapping = GrowshopEquipmentMapping.fromJson(mappingJson);
     final starter = StarterSetupConfig.fromJson(starterJson);
     return _DmiShopData(
       service: GrowshopService(catalog: catalog, mapping: mapping),
+      seedCatalog: seedCatalog,
       starterIds: starter.items.map((item) => item.productId).toSet(),
       registry: registry,
     );
@@ -223,7 +230,7 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
                   controller: _tabs,
                   children: [
                     _buildCatalogTab(context, data, game),
-                    _buildInventoryTab(context, data.service, game),
+                    _buildInventoryTab(context, data, game),
                   ],
                 );
               },
@@ -408,9 +415,10 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
 
   Widget _buildInventoryTab(
     BuildContext context,
-    GrowshopService service,
+    _DmiShopData data,
     GameState game,
   ) {
+    final service = data.service;
     final entries = parseInventory(game.inventory);
     if (entries.isEmpty) {
       return Center(
@@ -444,7 +452,7 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
           key: Key('dmi-inventory-${entry.itemId}'),
           margin: const EdgeInsets.only(bottom: 8),
           child: ListTile(
-            title: Text(product?.name ?? entry.itemId),
+            title: Text(product?.name ?? seedProduct?.name ?? entry.itemId),
             subtitle: Text(
               isPot
                   ? '$subtitle · ${AppLocalizations.of(context)!.dmi_growshop_pots_installed_3(installedPots)}'
@@ -485,11 +493,13 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
 final class _DmiShopData {
   const _DmiShopData({
     required this.service,
+    required this.seedCatalog,
     required this.starterIds,
     required this.registry,
   });
 
   final GrowshopService service;
+  final ProductCatalog seedCatalog;
   final Set<String> starterIds;
   final AssetRegistry registry;
 }
