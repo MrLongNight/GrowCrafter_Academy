@@ -1104,3 +1104,14 @@ Die Beschaffung der P0-SFX wird auf das offizielle Sonniss GDC 2026 Bundle als z
 - 2023-Archiv wurde geprüft, aber Range-Zugriff war nicht nutzbar (Primärserver ignoriert Range, Mirror lief in Timeout). Kein Full-Download-Fallback.
 - OpenMOSS MOSS-SoundEffect v2.0 (Apache-2.0) ist ein geeigneter offener Text-to-SFX-Kandidat, benötigt aber CUDA; Standard-GitHub-Runner haben keine GPU. Keine kostenlose, verlässliche Standard-Action-Generierung.
 - W3.3 bleibt IN_ARBEIT. Keine Runtime-Promotion, keine _OK-Markierung und keine automatische Hörfreigabe. Die Nutzerstichprobe dient nur zur Bestätigung der Klangrichtung; die nicht abgedeckten Cue-Familien bleiben offen.
+
+
+### S08 – Importer wertet JSON und gepaarte Markdown-Frame-Tabelle gemeinsam aus (18.12.2026)
+
+- Ursache des Importfehlers: Die bisherige Layout-Inferenz lief vor dem Einlesen des Summary-Markdowns und berücksichtigte daher ausschließlich JSON-Felder. Bei S08 stehen die entscheidenden Sequenzangaben in der Markdown-Tabelle „Raster / Frames“.
+- Importer angepasst: Nach dem Einlesen des gepaarten Guides werden Layouts weiterhin zuerst aus expliziten JSON-Strukturen ermittelt. Falls dort kein Layout vorliegt, wird die Tabellenzeile anhand des exakten Zieldateinamens zugeordnet und die dokumentierte Frame-Notation ausgewertet. Nicht eindeutige oder nicht passende Angaben werden nicht geraten.
+- S08-Zuordnung aus dem vorhandenen Summary: 17/17 Loops erkannt. 4x2 (2×4f) wird als row_groups, 3x2 (6f) als single_sequence interpretiert. Die ermittelten Werte werden in das importierte Manifest geschrieben; Quelldateien bleiben unverändert.
+- Regressionstest ergänzt: Import eines JSON-/Markdown-Paars mit beiden Notationen und Prüfung der resultierenden Layouts.
+- Commits: Test 5b36b001; Importer 5f83bb23; Regex-Korrektur abeae536 / 9ca73305; Test-Fixture-Korrektur 9b754d4e.
+- Asset-Tool-Regression auf aktuellem HEAD: Workflow #341 / Run 50244413325, Commit 9b754d4ef76a329ea1121c6e72bf5bf4d629bc46; Status beim Eintrag: in_progress. Frühere Zwischenläufe #337–#340 liefen auf Zwischenständen und sind nicht als abschließender Nachweis zu werten.
+- Importlauf für S08 und vollständige Asset-Tool-Testbestätigung stehen nach dem CI-Ergebnis noch aus. Keine Runtime-Promotion oder Asset-Freigabe erfolgt.
