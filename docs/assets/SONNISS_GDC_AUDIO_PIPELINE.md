@@ -53,3 +53,10 @@ Der Katalog priorisiert anhand von Dateinamen und Library-Beschreibungen. Das er
 - Gesamtumfang der Indexierung: 19 ZIP-Central-Directories per HTTP Range; weiterhin null vollständige ZIP-Downloads und null heruntergeladene Audiodaten.
 - Ergebnisdatei: docs/assets/sonniss_gdc_catalog.json. Maximal vier Kandidaten pro Kategorie und Jahr, mit Jahresangabe zur eindeutigen Provenienz.
 - Workflow und Tests wurden auf Mehrjahresindexierung umgestellt. Die erneute Action-Ausführung ist der nächste technische Nachweis; bis dahin gelten die aktualisierten Matching-Regeln als eingecheckt, nicht als CI-bestätigt.
+
+
+## Abgrenzung ältere Jahrgänge
+
+- Die 2023-Tracklist ließ sich lesen, aber die offiziellen 2023-ZIP-Server ignorierten HTTP Range (HTTP 200); der offizielle Mirror reagierte innerhalb des 45-Sekunden-Timeouts nicht. Der Prozess hat deshalb korrekt abgebrochen, ohne ein Archiv vollständig herunterzuladen.
+- Ältere Jahrgänge werden vorerst nicht in den automatischen Download-/Indexlauf aufgenommen. Der belastbare, wiederholbare Pfad bleibt 2026 mit fünf ZIP-Teilen und nachgewiesenem HTTP-Range-Support.
+- Die 2023-Erweiterung wurde zurückgenommen; es gibt keinen Full-Download-Fallback.
