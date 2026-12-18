@@ -58,7 +58,6 @@ Die vier Footstep-Dateien sind `footstep_wood_006_oneshot_QA.ogg`, `footstep_woo
 | `SFX_FLASHLIGHT_CLICK` | S08 Stadtpark | Taschenlampe der Nachtstreife ein-/ausschalten | Geräte-Interaktion | Später / bedingt | 0,08–0,3 s | 1 | Mechanischer Schalter/Klick, nicht mit Lüfterschalter verwechselbar | Nur dokumentierter S08-Trigger | — | Erst nach S08-Aktivierung; vorhandenen Fan-Switch nicht ungeprüft wiederverwenden. |
 | `SFX_COMEDY_BIRD_FLYBY` | S08 Stadtpark | Amsel-/Vogel-Flyby-Overlay | Welt / Tier | Später / bedingt | 0,4–1,5 s | 1 | Kurzer Flügelschlag/Vogelbewegung, kein Ambient-Loop | Nur dokumentierter S08-Trigger | — | Nur bei aktivem Overlay/Trigger; kein generischer Vogel-Ambience-Loop. |
 | `SFX_FOOTSTEP_LAMINATE` | Innenräume mit nachgewiesenem Laminatboden, nach Szenen-/Materialprüfung | Schritte auf Laminat | Bewegung / Foley | Später / bedingt | 0,08–0,30 s | 2 | Harte, leicht hohle Laminat-Tritte; nicht als Holz deklarieren | Vorgemerkt, fehlt | — | Zwei echte Laminat-Takes; erst nach Bestätigung der Bodenmaterialien und aktiven Laufwege. |
-| `SFX_FOOTSTEP_GRAVEL` | S08 Parkweg | Schritte auf Kies | Bewegung / Foley | Später / bedingt | 0,08–0,35 s | 2 | Körnig, nah, variabel | Vorgemerkt, fehlt; siehe S08-Eintrag oben | — | Einmalige Soundfamilie, nicht doppelt zählen; an S08-Gameplay koppeln. |
 
 ### 2.1 Szenenabdeckung und derzeitige Lücken
 
@@ -71,7 +70,7 @@ Die vier Footstep-Dateien sind `footstep_wood_006_oneshot_QA.ogg`, `footstep_woo
 | S05_stadtstrasse_01 | Aktuell WorldStage-Fallback Footsteps Beton | Bedingt; konkrete Boden-/Hotspot-Trigger prüfen, keine weiteren belegten SFX |
 | S06_stadtstrasse_02 | Aktuell WorldStage-Fallback Footsteps Beton | Bedingt; konkrete Boden-/Hotspot-Trigger prüfen, keine weiteren belegten SFX |
 | S07_balkon | Keine dedizierten SFX-Trigger in den geprüften aktuellen Code-/Inventarquellen nachgewiesen | Keine neue Produktion ohne konkreten Gameplay-Trigger |
-| S08_stadtpark | Kies-Footsteps und zehn weitere dokumentierte SFX-/Comedy-Trigger; zwei Ambience-Zustände in älterem Szenenguide | Später/bedingt; Szene hat 163 freigegebene Quelldateien, aber laut v6 noch keinen Runtime-Sync |
+| S08_stadtpark | Kies-Footsteps und acht weitere dokumentierte SFX-/Comedy-Trigger; zwei Ambience-Zustände in älterem Szenenguide | Später/bedingt; Szene hat 163 freigegebene Quelldateien, aber laut v6 noch keinen Runtime-Sync |
 | S09_job_lager | Keine dedizierten SFX-Trigger in den geprüften aktuellen Code-/Inventarquellen nachgewiesen | Job-/Schicht-Feedback erst nach konkretem Eventvertrag; generische Sounds nicht vorwegnehmen |
 | S10_entsorgung | Entsorgungsabschluss/-fehler als Bedarf; aktueller Flow liegt im Harvest-/Disposal-Bereich, kein eigener AudioCue nachgewiesen | P0-Integrationslücke; generischen UI-Cue wiederverwenden, falls ausreichend |
 
