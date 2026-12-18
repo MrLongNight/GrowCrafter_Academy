@@ -2793,6 +2793,11 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Entsorgungsstation'**
   String get world_scene_disposal_station;
+  String get world_scene_residential_street;
+  String get world_scene_shopping_street;
+  String get world_scene_balcony;
+  String get world_scene_city_park;
+  String get city_map_scene_assets_pending;
 
   /// Localized label or message used by the Game-First comic interface.
   ///
