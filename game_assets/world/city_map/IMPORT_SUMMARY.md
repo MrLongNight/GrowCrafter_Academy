@@ -25,7 +25,7 @@ Diese Datei ist der lesbare Projektstatus. Sie ersetzt nicht das technische city
 - l4_fx_rain: Regen-/Licht-FX, schwarzer Hintergrund, BlendMode.screen.
 
 ### Zusätzliche Animationen
-Neue Animationen werden ausschließlich unter animation_overlays.assets[] im Manifest registriert. Jede Animation erhält eine eigene stabile asset_id, Quelldatei, Hashes, Grid-/Frame-Daten, FPS, Loop-Verhalten, Pivot/Anchor, normalisierte Welt-Bounds, Render-Layer und QA-Status. Vorschläge und Produktionsprompt stehen in CITY_MAP_ANIMATION_OVERLAYS_PROMPT.md.
+Neue Animationen werden ausschließlich unter animation_overlays.assets[] im Manifest registriert. Jede Animation erhält eine eigene stabile asset_id, Quelldatei, Hashes, Grid-/Frame-Daten, FPS, Loop-Verhalten, Pivot/Anchor, normalisierte Welt-Bounds, Render-Layer und QA-Status. Erstellungs-Prompts und visuelle Produktionsvorgaben werden ausschließlich im zuständigen Chat gepflegt; im Repository verbleiben nur technische Asset-Daten und QA-Ergebnisse.
 
 **Wichtig:** Der aktuelle Importer nimmt exakt die elf definierten Basisdateien an und bricht bei unbekannten Bildern absichtlich ab. Neue Animationen daher noch nicht in den bestehenden Drive-Importordner legen. Erst den Importer um einen dynamischen animation_overlays-Zweig erweitern.
 
