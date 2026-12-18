@@ -31,6 +31,14 @@ void main() {
         reason: 'Missing sprite for bone ${bone['id']}',
       );
     }
+
+    for (final entry in sprites.entries) {
+      final metadata = entry.value as Map<String, dynamic>;
+      final file = metadata['file'] as String;
+      await rootBundle.load(
+        'game_assets/C01_character-male_import_package/sprites/$file',
+      );
+    }
   });
 
   testWidgets('C01 v3 renderer loads the calibrated sprite layers', (
