@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from generate_original_mvp_sfx import attach_provenance, build_candidates
+from generate_original_mvp_sfx import _zipper, attach_provenance, build_candidates
 
 
 class OriginalMvpSfxTests(unittest.TestCase):
@@ -39,6 +39,17 @@ class OriginalMvpSfxTests(unittest.TestCase):
                     self.assertTrue(provenance["source_url"])
                     self.assertTrue(provenance["license_url"])
                     self.assertEqual(record["status"], "QA")
+
+    def test_zipper_has_distinct_open_close_and_short_long_foley(self):
+        opening_short = _zipper(0.48, 101, False)
+        closing_short = _zipper(0.48, 103, True)
+        opening_long = _zipper(1.05, 105, False)
+
+        self.assertEqual(len(opening_short), int(44100 * 0.48))
+        self.assertEqual(len(opening_long), int(44100 * 1.05))
+        self.assertGreater(float(abs(opening_short).max()), 0.1)
+        self.assertFalse((opening_short == closing_short).all())
+        self.assertFalse((opening_short == opening_long[:len(opening_short)]).all())
 
     def test_builds_deterministic_project_owned_qa_sources(self):
         with tempfile.TemporaryDirectory() as temp:
