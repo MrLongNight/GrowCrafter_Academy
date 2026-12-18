@@ -1,0 +1,75 @@
+name: Build combined SFX QA listening review
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/audio-qa-review-mix.yml"
+      - "game_assets/audio/sfx/*_QA.ogg"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-review-mix:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Build one continuous review audio
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist /tmp/audio-review
+          files=(
+            footstep_wood_006_oneshot_QA.ogg
+            footstep_wood_007_oneshot_QA.ogg
+            footstep_concrete_006_oneshot_QA.ogg
+            footstep_concrete_007_oneshot_QA.ogg
+            tent_zipper_open_short_oneshot_QA.ogg
+            tent_zipper_open_long_oneshot_QA.ogg
+            tent_zipper_close_short_oneshot_QA.ogg
+            tent_zipper_close_long_oneshot_QA.ogg
+            plant_seed_oneshot_QA.ogg
+            water_splash_oneshot_QA.ogg
+            fan_switch_oneshot_QA.ogg
+            ui_confirm_oneshot_QA.ogg
+            ui_error_oneshot_QA.ogg
+            level_up_oneshot_QA.ogg
+          )
+          : > /tmp/audio-review/concat.txt
+          : > dist/tracklist.txt
+          index=0
+          for file in "${files[@]}"; do
+            source="game_assets/audio/sfx/$file"
+            test -s "$source"
+            index=$((index + 1))
+            printf '%02d. %s\n' "$index" "$file" >> dist/tracklist.txt
+            segment="/tmp/audio-review/segment_$(printf '%02d' "$index").wav"
+            ffmpeg -nostdin -hide_banner -loglevel error -y -i "$source" -ar 44100 -ac 1 -c:a pcm_s16le "$segment"
+            printf "file '%s'\n" "$segment" >> /tmp/audio-review/concat.txt
+            if [ "$index" -lt "${#files[@]}" ]; then
+              silence="/tmp/audio-review/silence_$(printf '%02d' "$index").wav"
+              ffmpeg -nostdin -hide_banner -loglevel error -y -f lavfi -i anullsrc=r=44100:cl=mono -t 2 -c:a pcm_s16le "$silence"
+              printf "file '%s'\n" "$silence" >> /tmp/audio-review/concat.txt
+            fi
+          done
+          ffmpeg -nostdin -hide_banner -loglevel error -y -f concat -safe 0 -i /tmp/audio-review/concat.txt -c:a libmp3lame -q:a 2 -metadata title="GrowCrafter Academy - SFX QA Review" -metadata comment="14 QA sounds, 2 seconds pause between sounds; not user-approved for runtime" dist/audio-qa-review-mix.mp3
+          test -s dist/audio-qa-review-mix.mp3
+
+      - name: Upload listening review
+        uses: actions/upload-artifact@v4
+        with:
+          name: audio-qa-review-mix
+          path: |
+            dist/audio-qa-review-mix.mp3
+            dist/tracklist.txt
+          if-no-files-found: error
+          retention-days: 14
