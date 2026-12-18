@@ -65,6 +65,41 @@ def _beep(duration: float, frequency: float, seed: int) -> np.ndarray:
     return tone * _env(n, 0.008, 0.035)
 
 
+def _plant_seed(seed: int) -> np.ndarray:
+    duration = 0.34
+    n = int(RATE * duration)
+    soil = _filtered_noise(n, seed, 180, 2100) * _env(n, 0.012, 0.15)
+    thump = _tone_sweep(0.13, 125, 72)
+    soil[:len(thump)] += thump * 0.32
+    return soil * 0.22
+
+
+def _water_splash(seed: int) -> np.ndarray:
+    duration = 0.56
+    n = int(RATE * duration)
+    signal = _filtered_noise(n, seed, 260, 8800) * _env(n, 0.008, 0.20) * 0.17
+    rng = np.random.default_rng(seed)
+    for _ in range(5):
+        pos = int(rng.uniform(0.025, 0.42) * RATE)
+        length = int(rng.uniform(0.018, 0.055) * RATE)
+        end = min(n, pos + length)
+        x = np.arange(end - pos) / RATE
+        freq = rng.uniform(1050, 2550)
+        signal[pos:end] += 0.16 * np.sin(2 * np.pi * freq * x) * np.exp(-x * 55)
+    return signal
+
+
+def _fan_switch(seed: int) -> np.ndarray:
+    duration = 0.19
+    n = int(RATE * duration)
+    click = _filtered_noise(n, seed, 700, 9500) * _env(n, 0.001, 0.055) * 0.32
+    relay = np.zeros(n)
+    start = int(0.018 * RATE)
+    pulse = _tone_sweep(0.045, 1850, 620) * 0.32
+    relay[start:start + len(pulse)] += pulse
+    return click + relay
+
+
 def _write_wav(path: Path, data: np.ndarray) -> str:
     peak = float(np.max(np.abs(data))) if data.size else 0.0
     if peak <= 1e-8:
@@ -100,7 +135,12 @@ def build_candidates(output_dir: Path) -> dict:
         _beep(0.08, 880, 602), np.zeros(int(RATE * 0.035)),
         _beep(0.13, 1320, 603),
     ])
-    specs.extend([("ui_confirm", confirm), ("ui_error", error), ("level_up", level_up)])
+    specs.extend([
+        ("ui_confirm", confirm), ("ui_error", error), ("level_up", level_up),
+        ("plant_seed", _plant_seed(701)),
+        ("water_splash", _water_splash(702)),
+        ("fan_switch", _fan_switch(703)),
+    ])
 
     assets = []
     for name, audio in specs:
@@ -113,7 +153,7 @@ def build_candidates(output_dir: Path) -> dict:
 
     manifest = {
         "generator": "tool/assets/generate_original_mvp_sfx.py",
-        "generator_version": "2.0.0",
+        "generator_version": "2.1.0",
         "creator": CREATOR,
         "license": LICENSE,
         "license_url": LICENSE_URL,
