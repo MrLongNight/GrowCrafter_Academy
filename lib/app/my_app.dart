@@ -46,7 +46,6 @@ import 'package:growcrafter_academy/ui/game/grow_room_screen.dart';
 import 'package:growcrafter_academy/ui/game/city_map_screen.dart';
 import 'package:growcrafter_academy/ui/game/world_stage_screen.dart';
 import 'package:growcrafter_academy/ui/harvest/harvest_screen.dart';
-import 'package:growcrafter_academy/ui/home/home_screen.dart';
 import 'package:growcrafter_academy/ui/journal/journal_screen.dart';
 import 'package:growcrafter_academy/ui/menu/intro_screen.dart';
 import 'package:growcrafter_academy/ui/menu/main_menu_screen.dart';
@@ -481,11 +480,6 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
     _pushRoute(_AppRoute.growRoom);
   }
 
-  Widget _homeScreen() => HomeScreen(
-    onOpenGame: (_) => unawaited(_openGrowRoom()),
-    onOpenSettings: (_) => _openSettings(),
-  );
-
   Widget _mainMenu() => MainMenuScreen(
     sessionReady: _sessionReady,
     canExit:
@@ -681,17 +675,26 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
           SceneId.s02Seedshop: l10n.world_scene_seedshop,
           SceneId.s03Wohnzimmer: l10n.world_scene_living_room,
           SceneId.s04SchlafzimmerGrowzelt: l10n.world_scene_bedroom,
+          SceneId.s05Stadtstrasse01: l10n.world_scene_residential_street,
+          SceneId.s06Stadtstrasse02: l10n.world_scene_shopping_street,
+          SceneId.s07Balkon: l10n.world_scene_balcony,
+          SceneId.s08Stadtpark: l10n.world_scene_city_park,
           SceneId.s09JobLager: l10n.world_scene_job_warehouse,
           SceneId.s10Entsorgung: l10n.world_scene_disposal_station,
         };
+        final pendingArtwork = l10n.city_map_scene_assets_pending;
         return CityMapScreen(
           sceneLabels: sceneLabels,
-          disabledReasons: canDisposeSurplus
-              ? const {}
-              : {
-                  SceneId.s10Entsorgung:
-                      l10n.city_map_disposal_locked_reason,
-                },
+          disabledReasons: {
+            SceneId.s05Stadtstrasse01: pendingArtwork,
+            SceneId.s06Stadtstrasse02: pendingArtwork,
+            SceneId.s07Balkon: pendingArtwork,
+            SceneId.s08Stadtpark: pendingArtwork,
+            SceneId.s09JobLager: pendingArtwork,
+            SceneId.s10Entsorgung: canDisposeSurplus
+                ? pendingArtwork
+                : l10n.city_map_disposal_locked_reason,
+          },
           currentScene: _activeWorldScene,
           title: l10n.world_hud_navigation_title,
           backLabel: l10n.age_gate_back,
@@ -1213,7 +1216,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
                       ? (_showIntro
                             ? IntroScreen(onComplete: _completeIntro)
                             : _mainMenu())
-                      : _homeScreen(),
+                      : _buildRoute(_AppRoute.dashboard),
                 ),
                 for (var index = 0; index < _routes.length; index++)
                   MaterialPage<void>(
