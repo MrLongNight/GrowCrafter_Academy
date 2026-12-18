@@ -1,0 +1,229 @@
+{
+  "source": "Sonniss GDC Game Audio Bundle 2026",
+  "source_url": "https://gdc.sonniss.com/",
+  "tracklist_url": "https://docs.google.com/spreadsheets/d/1MkoGwA6FfgNXhye9wLnY0gNLvjEp4H2iYXM1YxMI6Qs/export?format=csv",
+  "license_url": "https://sonniss.com/gdc-bundle-license/",
+  "license_version": "2.0 (effective 2026-08-27)",
+  "license_scope": "Commercial use in finished games/media projects; no attribution; no redistribution as standalone sound effects or sound libraries; no AI/ML training.",
+  "generated_at": "2026-12-18T06:45:14.775121+00:00",
+  "selection_policy": "Filename/library semantic matching against GrowCrafter P0 cues; max four candidates per category; metadata only.",
+  "tracklist_entries": 347,
+  "matched_audio_entries": 31,
+  "selected_candidates": 14,
+  "downloaded_audio_bytes": 0,
+  "archives_downloaded": 0,
+  "range_indexed_archives": 5,
+  "candidates": [
+    {
+      "filename": "Button Arp Twinkle.wav",
+      "library": "User Interface",
+      "supplier": "Cinematic Sound Design",
+      "library_url": "https://sonniss.com/sound-effects/user-interface/",
+      "archive": "Sonniss.com-GDC2026-GameAudioBundle2of5.zip",
+      "member": "Cinematic Sound Design - User Interface/Button Arp Twinkle.wav",
+      "compressed_bytes": 770372,
+      "uncompressed_bytes": 1046414,
+      "crc32": "8b082454",
+      "categories": [
+        "controller_switch_relay"
+      ],
+      "selection_score": 0
+    },
+    {
+      "filename": "COMTelph_Antique Telephone Rotary Dial Number  9_344 Audio_Antiques - Telephone.wav",
+      "library": "Antique Telephone",
+      "supplier": "344 Audio",
+      "library_url": "https://sonniss.com/sound-effects/antique-telephone/",
+      "archive": "Sonniss.com-GDC2026-GameAudioBundle1of5.zip",
+      "member": "344 Audio - Antique Telephone/COMTelph_Antique Telephone Rotary Dial Number  9_344 Audio_Antiques - Telephone.wav",
+      "compressed_bytes": 1166497,
+      "uncompressed_bytes": 1419044,
+      "crc32": "17e570a5",
+      "categories": [
+        "controller_switch_relay"
+      ],
+      "selection_score": 0
+    },
+    {
+      "filename": "MACHMed_Thermometer_ButtonPress_Beep03_InMotionAudio_MedicalThermometer.wav",
+      "library": "Medical Thermometer",
+      "supplier": "InMotionAudio",
+      "library_url": "https://sonniss.com/sound-effects/medical-thermometer/",
+      "archive": "Sonniss.com-GDC2026-GameAudioBundle3of5.zip",
+      "member": "InMotionAudio - Medical Thermometer/MACHMed_Thermometer_ButtonPress_Beep03_InMotionAudio_MedicalThermometer.wav",
+      "compressed_bytes": 575633,
+      "uncompressed_bytes": 786682,
+      "crc32": "0dbd3808",
+      "categories": [
+        "controller_switch_relay"
+      ],
+      "selection_score": 0
+    },
+    {
+      "filename": "MECHClik_USALightSwitch_On05_InMotionAudio_USAHotel.wav",
+      "library": "USA Hotel",
+      "supplier": "InMotionAudio",
+      "library_url": "https://sonniss.com/sound-effects/usa-hotel/",
+      "archive": "Sonniss.com-GDC2026-GameAudioBundle3of5.zip",
+      "member": "InMotionAudio - USA Hotel/MECHClik_USALightSwitch_On05_InMotionAudio_USAHotel.wav",
+      "compressed_bytes": 114777,
+      "uncompressed_bytes": 151290,
+      "crc32": "5f11e4e7",
+      "categories": [
+        "controller_switch_relay"
+      ],
+      "selection_score": 5
+    },
+    {
+      "filename": "CLOTHFlp_Action Inventory Open Flip Cloth Canvas Bag Slide Light 02_ESM_FG2.wav",
+      "library": "Fantasy Game 2 - Sound Kit for Enchanted Realms",
+      "supplier": "Epic Stock Media",
+      "library_url": "https://sonniss.com/sound-effects/fantasy-game-2-sound-kit-for-enchanted-realms/",
+      "archive": "Sonniss.com-GDC2026-GameAudioBundle2of5.zip",
+      "member": "Epic Stock Media - Fantasy Game 2 - Sound Kit for Enchanted Realms/CLOTHFlp_Action Inventory Open Flip Cloth Canvas Bag Slide Light 02_ESM_FG2.wav",
+      "compressed_bytes": 939348,
+      "uncompressed_bytes": 1000064,
+      "crc32": "7f8647cc",
+      "categories": [
+        "fabric_velcro",
+        "fans_ventilation"
+      ],
+      "selection_score": 2
+    },
+    {
+      "filename": "DSGNMisc_Misc Monster Tentacle Modulated Creature Shadow Abstract Swept Wobble Lfo 02_ESM_AG.wav",
+      "library": "Anime Game",
+      "supplier": "Epic Stock Media",
+      "library_url": "https://sonniss.com/sound-effects/anime-game/",
+      "archive": "Sonniss.com-GDC2026-GameAudioBundle2of5.zip",
+      "member": "Epic Stock Media - Anime Game/DSGNMisc_Misc Monster Tentacle Modulated Creature Shadow Abstract Swept Wobble Lfo 02_ESM_AG.wav",
+      "compressed_bytes": 1640476,
+      "uncompressed_bytes": 1726032,
+      "crc32": "b13c00af",
+      "categories": [
+        "fabric_velcro"
+      ],
+      "selection_score": 0
+    },
+    {
+      "filename": "OBJTape_VelcroRip29_InMotionAudio_Velcro.wav",
+      "library": "Velcro",
+      "supplier": "InMotionAudio",
+      "library_url": "https://sonniss.com/sound-effects/velcro/",
+      "archive": "Sonniss.com-GDC2026-GameAudioBundle3of5.zip",
+      "member": "InMotionAudio - Velcro/OBJTape_VelcroRip29_InMotionAudio_Velcro.wav",
+      "compressed_bytes": 187972,
+      "uncompressed_bytes": 237612,
+      "crc32": "0e85272c",
+      "categories": [
+        "fabric_velcro"
+      ],
+      "selection_score": 5
+    },
+    {
+      "filename": "OBJTape_VelcroSqueeze01_InMotionAudio_Velcro.wav",
+      "library": "Velcro",
+      "supplier": "InMotionAudio",
+      "library_url": "https://sonniss.com/sound-effects/velcro/",
+      "archive": "Sonniss.com-GDC2026-GameAudioBundle3of5.zip",
+      "member": "InMotionAudio - Velcro/OBJTape_VelcroSqueeze01_InMotionAudio_Velcro.wav",
+      "compressed_bytes": 3305980,
+      "uncompressed_bytes": 3866464,
+      "crc32": "d90c17a7",
+      "categories": [
+        "fabric_velcro"
+      ],
+      "selection_score": 5
+    },
+    {
+      "filename": "GAMEMisc_Source Card Tarot Deck Generic Neutral Dry Heavy Shuffle 01_ESM_FG2.wav",
+      "library": "Fantasy Game 2 - Sound Kit for Enchanted Realms",
+      "supplier": "Epic Stock Media",
+      "library_url": "https://sonniss.com/sound-effects/fantasy-game-2-sound-kit-for-enchanted-realms/",
+      "archive": "Sonniss.com-GDC2026-GameAudioBundle2of5.zip",
+      "member": "Epic Stock Media - Fantasy Game 2 - Sound Kit for Enchanted Realms/GAMEMisc_Source Card Tarot Deck Generic Neutral Dry Heavy Shuffle 01_ESM_FG2.wav",
+      "compressed_bytes": 2814705,
+      "uncompressed_bytes": 3430834,
+      "crc32": "33bacce8",
+      "categories": [
+        "fans_ventilation"
+      ],
+      "selection_score": 2
+    },
+    {
+      "filename": "MAGAngl_Magic Light Spell Enchantment Potion Effect Tonal Bright 03_ESM_FG2.wav",
+      "library": "Fantasy Game 2 - Sound Kit for Enchanted Realms",
+      "supplier": "Epic Stock Media",
+      "library_url": "https://sonniss.com/sound-effects/fantasy-game-2-sound-kit-for-enchanted-realms/",
+      "archive": "Sonniss.com-GDC2026-GameAudioBundle2of5.zip",
+      "member": "Epic Stock Media - Fantasy Game 2 - Sound Kit for Enchanted Realms/MAGAngl_Magic Light Spell Enchantment Potion Effect Tonal Bright 03_ESM_FG2.wav",
+      "compressed_bytes": 2307156,
+      "uncompressed_bytes": 3599350,
+      "crc32": "d6247c5f",
+      "categories": [
+        "fans_ventilation"
+      ],
+      "selection_score": 2
+    },
+    {
+      "filename": "UIAlert_Collect Scifi Futuristic Electronic Bass Burst Sweep Heavy 04_ESM_FG2.wav",
+      "library": "Fantasy Game 2 - Sound Kit for Enchanted Realms",
+      "supplier": "Epic Stock Media",
+      "library_url": "https://sonniss.com/sound-effects/fantasy-game-2-sound-kit-for-enchanted-realms/",
+      "archive": "Sonniss.com-GDC2026-GameAudioBundle2of5.zip",
+      "member": "Epic Stock Media - Fantasy Game 2 - Sound Kit for Enchanted Realms/UIAlert_Collect Scifi Futuristic Electronic Bass Burst Sweep Heavy 04_ESM_FG2.wav",
+      "compressed_bytes": 753616,
+      "uncompressed_bytes": 782516,
+      "crc32": "37de456d",
+      "categories": [
+        "fans_ventilation"
+      ],
+      "selection_score": 2
+    },
+    {
+      "filename": "AMBPubl_Metro Station Entrance Hall Dings Walla Footsteps 01 Women Shopping_ESM_CPS.wav",
+      "library": "Public Spaces - Crowds Walla and Everyday Ambiences",
+      "supplier": "Epic Stock Media",
+      "library_url": "https://sonniss.com/sound-effects/public-spaces-crowds-walla-and-everyday-ambiences/",
+      "archive": "Sonniss.com-GDC2026-GameAudioBundle2of5.zip",
+      "member": "Epic Stock Media - Public Spaces - Crowds Walla and Everyday Ambiences/AMBPubl_Metro Station Entrance Hall Dings Walla Footsteps 01 Women Shopping_ESM_CPS.wav",
+      "compressed_bytes": 46676865,
+      "uncompressed_bytes": 48364560,
+      "crc32": "644fb427",
+      "categories": [
+        "footsteps"
+      ],
+      "selection_score": 3
+    },
+    {
+      "filename": "OBJMisc_Hair Scissor, Snips 4_344 Audio_Barbershop Vol 2.wav",
+      "library": "Barbershop Vol. 2",
+      "supplier": "344 Audio",
+      "library_url": "https://sonniss.com/sound-effects/barbershop-vol-2/",
+      "archive": "Sonniss.com-GDC2026-GameAudioBundle1of5.zip",
+      "member": "344 Audio - Barbershop Vol. 2/OBJMisc_Hair Scissor, Snips 4_344 Audio_Barbershop Vol 2.wav",
+      "compressed_bytes": 1704650,
+      "uncompressed_bytes": 2990174,
+      "crc32": "a9dbebcd",
+      "categories": [
+        "scissors_harvest"
+      ],
+      "selection_score": 4
+    },
+    {
+      "filename": "OBJMisc_Spray Bottle, Spray 1_344 Audio_Barbershop Vol 1.wav",
+      "library": "Barbershop Vol. 1",
+      "supplier": "344 Audio",
+      "library_url": "https://sonniss.com/sound-effects/barbershop-vol-1/",
+      "archive": "Sonniss.com-GDC2026-GameAudioBundle1of5.zip",
+      "member": "344 Audio - Barbershop Vol. 1/OBJMisc_Spray Bottle, Spray 1_344 Audio_Barbershop Vol 1.wav",
+      "compressed_bytes": 251762,
+      "uncompressed_bytes": 303404,
+      "crc32": "a3858c03",
+      "categories": [
+        "water"
+      ],
+      "selection_score": 0
+    }
+  ]
+}
