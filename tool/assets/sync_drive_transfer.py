@@ -103,7 +103,7 @@ def _ignored_source_reasons(data: dict[str, Any], scene_id: str | None = None) -
         item_scene = item.get("scene_id")
         if not isinstance(source, str) or not source.strip() or not isinstance(reason, str) or not reason.strip():
             raise ValueError(f"ignored_sources item {index} requires source_filename and reason")
-        if scene_id is not None and item_scene not in (None, scene_id):
+        if item_scene is not None and item_scene != scene_id:
             continue
         key = _source_key(source)
         if key in ignored and ignored[key] != reason:
