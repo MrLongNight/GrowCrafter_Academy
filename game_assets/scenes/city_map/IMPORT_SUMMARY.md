@@ -34,3 +34,10 @@
 - Der vorherige Importlauf scheiterte, weil die heruntergeladenen Dateien nicht die erwarteten logischen Quelldateinamen hatten. Der Importer verlangt jetzt die 15 im Manifest deklarierten Dateinamen und bricht bei fehlenden/mehrdeutigen Quellen sicher ab.
 - Die Workflow-Action muss nach dem Commit mit `asset_source=city_map` zuerst als Dry-run ausgeführt werden. Erst danach regulär importieren.
 - Keine visuelle Abnahme und keine Runtime-Freigabe erteilt.
+
+
+## Google-Drive-Dateizuordnung – Korrektur (2026-12-18)
+
+Der erste echte Importlauf (#89) lud 15 Runtime-Quellbilder und eine zusätzliche Vorschau-/Kontaktbogen-Datei herunter. Google Drive lieferte die Bilddateien mit numerischen Zeitstempel-Namen. Die Zuordnung wurde anhand des heruntergeladenen Workflow-Artefakts visuell und anhand der Bildabmessungen geprüft und im Importer als explizite Alias-Tabelle hinterlegt. Die Vorschau `1797556934381.jpg` wird als Nicht-Asset ignoriert; weitere unbekannte Bilddateien führen weiterhin zum Abbruch.
+
+Die Zuordnung und ein Regressionstest sind in den Commits `a0a0bf2` und `5333b4f` enthalten. Der korrigierte Import ist noch nicht erneut ausgeführt; gemessene Laufzeitdateien und Freigaben bleiben daher ausstehend.
