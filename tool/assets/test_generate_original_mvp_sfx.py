@@ -12,6 +12,8 @@ class OriginalMvpSfxTests(unittest.TestCase):
             manifest = build_candidates(root)
             self.assertEqual(manifest["approval"], "QA_ONLY_WAITING_FOR_USER_LISTENING_APPROVAL")
             self.assertEqual(manifest["license"], "Project-owned original procedural synthesis; no third-party samples")
+            self.assertTrue(manifest["source_url"].endswith("generate_original_mvp_sfx.py"))
+            self.assertTrue(manifest["license_url"].endswith("ORIGINAL-MVP-SFX-LICENSE.txt"))
             self.assertGreaterEqual(len(manifest["assets"]), 35)
             for asset in manifest["assets"]:
                 source = (root / asset["file"]) if asset.get("folder", "sfx") == "sfx" else (root.parent / asset["folder"] / asset["file"])

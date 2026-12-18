@@ -18,6 +18,8 @@ RATE = 44100
 CREATOR = "GrowCrafter Academy audio pipeline"
 LICENSE = "Project-owned original procedural synthesis; no third-party samples"
 APPROVAL = "QA_ONLY_WAITING_FOR_USER_LISTENING_APPROVAL"
+SOURCE_URL = "https://github.com/MrLongNight/GrowCrafter_Academy/blob/main/tool/assets/generate_original_mvp_sfx.py"
+LICENSE_URL = "https://github.com/MrLongNight/GrowCrafter_Academy/blob/main/game_assets/audio/sfx/ORIGINAL-MVP-SFX-LICENSE.txt"
 
 
 def _env(n: int, attack: float = 0.02, release: float = 0.2) -> np.ndarray:
@@ -217,6 +219,8 @@ def build_candidates(output_dir: Path) -> dict:
         "generator_version": "1.0.0",
         "creator": CREATOR,
         "license": LICENSE,
+        "license_url": LICENSE_URL,
+        "source_url": SOURCE_URL,
         "approval": APPROVAL,
         "sample_rate": RATE,
         "channels": 1,
@@ -252,10 +256,10 @@ def attach_provenance(output_dir: Path) -> int:
         record["provenance"] = {
             "status": "verified",
             "source": "Original deterministic procedural synthesis",
-            "source_url": None,
+            "source_url": manifest["source_url"],
             "creator": manifest["creator"],
             "license": manifest["license"],
-            "license_url": None,
+            "license_url": manifest["license_url"],
             "attribution_required": False,
             "evidence": (
                 f"Generator {manifest['generator']} v{manifest['generator_version']}; "

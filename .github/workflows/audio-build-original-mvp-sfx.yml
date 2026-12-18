@@ -10,6 +10,7 @@ on:
       - tool/assets/test_generate_original_mvp_sfx.py
       - tool/assets/process_audio.py
       - tool/assets/requirements.txt
+      - game_assets/audio/sfx/ORIGINAL-MVP-SFX-LICENSE.txt
   workflow_dispatch:
 permissions:
   contents: write
@@ -56,6 +57,7 @@ jobs:
             game_assets/audio/sfx/*_QA.ogg
             game_assets/audio/equipment/*_QA.ogg
             game_assets/audio/sfx/original_mvp_sfx_sources.json
+            game_assets/audio/sfx/ORIGINAL-MVP-SFX-LICENSE.txt
           if-no-files-found: error
           retention-days: 30
       - name: Commit QA candidates and provenance
