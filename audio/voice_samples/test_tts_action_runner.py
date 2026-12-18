@@ -61,6 +61,27 @@ class TtsActionRunnerTests(unittest.TestCase):
         summary = json.loads((self.root / "out" / "run_manifest.json").read_text())
         self.assertEqual(summary["jobs"][0]["status"], "cached")
 
+    def test_persistent_backend_processes_multiple_jobs(self):
+        self.backend.write_text(
+            "import json, pathlib, sys\\n"
+            "for line in sys.stdin:\\n"
+            " job=json.loads(line)\\n"
+            " pathlib.Path(job['output_path']).write_bytes(job['text'].encode())\\n"
+            " print(json.dumps({'ok': True}), flush=True)\\n",
+            encoding="utf-8")
+        self.write_matrix([self.job("one", "Hallo"), self.job("two", "Welt")])
+        result = self.invoke("--backend-persistent")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual((self.root / "out" / "one.wav").read_bytes(), b"Hallo")
+        self.assertEqual((self.root / "out" / "two.wav").read_bytes(), b"Welt")
+
+    def test_dry_run_writes_manifest(self):
+        self.write_matrix([self.job("one", "Hallo")])
+        result = self.invoke("--dry-run")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        summary = json.loads((self.root / "out" / "run_manifest.json").read_text())
+        self.assertEqual(summary["jobs"][0]["status"], "planned")
+
     def test_duplicate_job_ids_are_rejected(self):
         self.write_matrix([self.job("same", "A"), self.job("same", "B")])
         result = self.invoke("--dry-run")
