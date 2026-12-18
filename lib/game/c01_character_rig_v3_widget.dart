@@ -76,7 +76,6 @@ class _C01CharacterRigV3WidgetState extends State<C01CharacterRigV3Widget> {
     final sprites = config['sprites'] as Map<String, dynamic>;
     final skeleton = config['skeleton'] as Map<String, dynamic>;
     final bonesJson = skeleton['bones_topological_order'] as List<dynamic>;
-    final scale = height / 480.0;
     final animationName = widget.walking ? 'walk' : 'idle';
     final animation =
         (config['animations'] as Map<String, dynamic>)[animationName]
@@ -244,6 +243,46 @@ class _C01CharacterRigV3WidgetState extends State<C01CharacterRigV3Widget> {
       bonesInParentOrder: transforms,
       targetSizes: sizes,
     );
+
+    // Fit the actual transformed sprite bounds into the supplied viewport.
+    // The calibrated 480px standing height is a reference, not a guarantee
+    // that every pivot/attachment remains inside a 480px widget.
+    var minX = double.infinity;
+    var minY = double.infinity;
+    var maxX = double.negativeInfinity;
+    var maxY = double.negativeInfinity;
+    for (final transform in solved) {
+      final bone = transform.bone;
+      final size = sizes[bone.spriteId]!;
+      final spriteWidth = size.width * transform.worldScale.x;
+      final spriteHeight = size.height * transform.worldScale.y;
+      final c = math.cos(transform.worldAngleRad);
+      final s = math.sin(transform.worldAngleRad);
+      final corners = <C01Vector2>[
+        C01Vector2(-bone.pivot.x * spriteWidth, -bone.pivot.y * spriteHeight),
+        C01Vector2((1 - bone.pivot.x) * spriteWidth, -bone.pivot.y * spriteHeight),
+        C01Vector2(-bone.pivot.x * spriteWidth, (1 - bone.pivot.y) * spriteHeight),
+        C01Vector2((1 - bone.pivot.x) * spriteWidth, (1 - bone.pivot.y) * spriteHeight),
+      ];
+      for (final corner in corners) {
+        final x = transform.worldPosition.x + corner.x * c - corner.y * s;
+        final y = transform.worldPosition.y + corner.x * s + corner.y * c;
+        minX = math.min(minX, x);
+        minY = math.min(minY, y);
+        maxX = math.max(maxX, x);
+        maxY = math.max(maxY, y);
+      }
+    }
+    final boundsWidth = math.max(1.0, maxX - minX);
+    final boundsHeight = math.max(1.0, maxY - minY);
+    const viewportInset = 8.0;
+    final scale = math.min(
+      math.max(1.0, width - viewportInset * 2) / boundsWidth,
+      math.max(1.0, height - viewportInset * 2) / boundsHeight,
+    );
+    final offsetX = (width - boundsWidth * scale) / 2 - minX * scale;
+    final offsetY = (height - boundsHeight * scale) / 2 - minY * scale;
+
     final layers = <Widget>[];
     for (final transform in solved) {
       final bone = transform.bone;
@@ -254,8 +293,9 @@ class _C01CharacterRigV3WidgetState extends State<C01CharacterRigV3Widget> {
       final w = size.width * scale * transform.worldScale.x;
       final h = size.height * scale * transform.worldScale.y;
       final left =
-          width / 2 + transform.worldPosition.x * scale - bone.pivot.x * w;
-      final top = height + transform.worldPosition.y * scale - bone.pivot.y * h;
+          offsetX + transform.worldPosition.x * scale - bone.pivot.x * w;
+      final top =
+          offsetY + transform.worldPosition.y * scale - bone.pivot.y * h;
       Widget image = Image.asset(
         _spriteRoot + file,
         fit: BoxFit.fill,
