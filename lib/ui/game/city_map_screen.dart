@@ -31,7 +31,7 @@ final class CityMapScreen extends StatelessWidget {
     backgroundColor: const Color(0xFFF2D9B3),
     body: SafeArea(
       child: LayoutBuilder(
-        builder: (context, constraints) {
+        builder: (context, _) {
           return Stack(
             fit: StackFit.expand,
             children: [
