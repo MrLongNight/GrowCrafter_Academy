@@ -39,7 +39,7 @@ jobs:
           python tool/assets/process_audio.py --root game_assets \
             --only tent_zipper_open_short --only tent_zipper_open_long \
             --only tent_zipper_close_short --only tent_zipper_close_long \
-            --only ui_confirm --only ui_error
+            --only ui_confirm --only ui_error --only level_up
       - name: Attach source and output hashes to QA metadata
         run: python tool/assets/generate_original_mvp_sfx.py --output-dir game_assets/audio/sfx --attach-provenance
       - name: Build one compact listening probe
@@ -57,6 +57,7 @@ jobs:
             game_assets/audio/sfx/tent_zipper_close_long_oneshot_QA.ogg
             game_assets/audio/sfx/ui_confirm_oneshot_QA.ogg
             game_assets/audio/sfx/ui_error_oneshot_QA.ogg
+            game_assets/audio/sfx/level_up_oneshot_QA.ogg
           )
           : > "$probe/list.txt"
           for i in "${!files[@]}"; do
@@ -70,7 +71,7 @@ jobs:
           MVP SFX listening probe – QA only, not runtime-approved.
           Order: wood footstep (Kenney CC0), concrete footstep (Kenney CC0),
           zipper open short, zipper open long, zipper close short, zipper close long,
-          UI confirmation, UI error. Short silence separates samples.
+          UI confirmation, UI error, level-up. Short silence separates samples.
           EOF
       - name: Run generator regression tests
         working-directory: tool/assets
