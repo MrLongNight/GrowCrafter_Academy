@@ -1093,3 +1093,14 @@ Run 50209132215 lud das Kenney-Archiv erfolgreich und bestand den ZIP-Integritä
 Die Beschaffung der P0-SFX wird auf das offizielle Sonniss GDC 2026 Bundle als zentrale Sammelquelle fokussiert. Die GitHub Action `.github/workflows/audio-index-sonniss-gdc.yml` liest die Tracklist und indexiert die fünf ZIP-Central-Directories ausschließlich per HTTP Range; sie lädt keine Audio-Binaries und hat keinen Fallback auf vollständige Archive. Die semantische Vorauswahl umfasst Zipper, Stoff/Klett, Lüfter, Controller/Relais, Wasser, Schere/Ernte, Dünger und Footsteps (maximal vier Kandidaten je Kategorie). Tests liegen unter `tool/assets/test_sonniss_audio_catalog.py`, der Katalog unter `docs/assets/sonniss_gdc2026_catalog.json`.
 
 **Lizenzgrenze:** Das Repository ist öffentlich. Sonniss-Sounds dürfen laut Lizenz nicht als eigenständige Soundeffekte/Soundbibliothek weitergegeben werden. Deshalb werden hier ausschließlich Metadaten veröffentlicht; Audio-Binaries dürfen erst in einem rechtlich geeigneten privaten Review-/Build-Kontext verarbeitet werden. Keine Runtime-Promotion und keine Hörfreigabe durch den automatischen Kataloglauf. W3.3 bleibt `IN_ARBEIT`.
+
+
+### AUDIO – finale Sonniss-Quellenindexierung (18.12.2026)
+
+- Der automatische Sonniss-GDC-2026-Indexlauf ist erfolgreich. 347 Tracklist-Einträge gelesen; fünf ZIP-Central-Directories ausschließlich per HTTP Range indexiert. Es wurden null Audio-Bytes und null vollständige ZIP-Archive heruntergeladen.
+- Ergebnis nach verschärfter Filterung: 14 Treffer, 11 Metadaten-Kandidaten. Abdeckung: Stoff/Klett 4, Controller/Schalter 4, Wasser 2, Schere 1. Unabgedeckt bleiben Zipper, echte Lüftergeräusche und Dünger-Dosierung.
+- Ergebnisdatei: docs/assets/sonniss_gdc_catalog.json. Der Katalog enthält nur Metadaten; das öffentliche Repository enthält keine Sonniss-Audio-Binaries oder öffentlichen Hörproben-Artefakte.
+- Lizenz v2.0 erlaubt kommerzielle Nutzung in fertigen Spielen ohne Attribution, verbietet aber eigenständige Weitergabe als SFX/Soundbibliothek sowie KI-/ML-Training. Private Verarbeitung der Audiodateien ist daher erforderlich.
+- 2023-Archiv wurde geprüft, aber Range-Zugriff war nicht nutzbar (Primärserver ignoriert Range, Mirror lief in Timeout). Kein Full-Download-Fallback.
+- OpenMOSS MOSS-SoundEffect v2.0 (Apache-2.0) ist ein geeigneter offener Text-to-SFX-Kandidat, benötigt aber CUDA; Standard-GitHub-Runner haben keine GPU. Keine kostenlose, verlässliche Standard-Action-Generierung.
+- W3.3 bleibt IN_ARBEIT. Keine Runtime-Promotion, keine _OK-Markierung und keine automatische Hörfreigabe. Die Nutzerstichprobe dient nur zur Bestätigung der Klangrichtung; die nicht abgedeckten Cue-Familien bleiben offen.
