@@ -39,8 +39,8 @@ jobs:
       - name: Show formatter diff on failure
         if: failure()
         run: |
-          for file in lib/game/world_scene_stages.dart lib/ui/game/world_stage_screen.dart test/game/world_scene_stages_test.dart; do
+          for file in lib/game/world_scene_stages.dart lib/ui/game/world_stage_screen.dart test/game/city_scene_backgrounds_test.dart; do
             diff -u "$file" <(dart format --output=show "$file") || true
           done
       - name: Run focused world scene widget tests
-        run: flutter test --no-pub test/game/world_scene_stages_test.dart
+        run: flutter test --no-pub test/game/city_scene_backgrounds_test.dart
