@@ -45,3 +45,11 @@ Der Katalog priorisiert anhand von Dateinamen und Library-Beschreibungen. Das er
 - Die 2026-Ausgabe deckt den P0-Bedarf **nicht vollständig** ab: kein passender Zipper-Eintrag, kein echter Lüfterlauf/-Motor-Sound, kein Dünger-Dosier-Sound und kein realistischer Gieß-/Wasserstrahl. Der gelistete Fan-Speed-Dial ist ein Bedienelement, kein Lüftergeräusch; ein Sci-Fi-Liquid-Impact ist kein passender Gießsound.
 - Konsequenz: Sonniss bleibt die bevorzugte Einzelquelle, aber das 2026-Bundle allein reicht nicht. Nächster Beschaffungsschritt ist die gleiche Metadaten-/Range-Prüfung auf die offiziellen älteren Sonniss-GDC-Jahrgänge, bevor überhaupt Audio-Binaries angefasst werden.
 - Die Matching-Regeln wurden nach dem ersten Lauf enger gefasst, damit Begriffe wie „Fantasy“ nicht als „Fan“ und „Fan Speed Dial“ nicht als Lüfteraufnahme gewertet werden. Der erste Lauf ist deshalb ein erfolgreicher Range-/Tracklist-Proof, nicht die endgültige kuratierte Auswahl.
+
+
+## Erweiterung auf den 2023-Jahrgang (18.12.2026)
+
+- Der Kataloger wurde auf die offizielle 2023-Tracklist und die 14 zugehörigen ZIP-Teile erweitert (zusätzlich zu 2026 mit fünf ZIP-Teilen). Die 2023-Dateiliste wird von Sonniss auf der offiziellen Archivseite verlinkt.
+- Gesamtumfang der Indexierung: 19 ZIP-Central-Directories per HTTP Range; weiterhin null vollständige ZIP-Downloads und null heruntergeladene Audiodaten.
+- Ergebnisdatei: docs/assets/sonniss_gdc_catalog.json. Maximal vier Kandidaten pro Kategorie und Jahr, mit Jahresangabe zur eindeutigen Provenienz.
+- Workflow und Tests wurden auf Mehrjahresindexierung umgestellt. Die erneute Action-Ausführung ist der nächste technische Nachweis; bis dahin gelten die aktualisierten Matching-Regeln als eingecheckt, nicht als CI-bestätigt.
