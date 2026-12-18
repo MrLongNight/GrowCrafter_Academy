@@ -521,8 +521,11 @@ class GameAssetPipelineTests(unittest.TestCase):
                 '"repo_target_path":"game_assets/scenes/S01_growshop/l2_dynamic/shelf_set_a__grid4x2__s_NEW.jpg"}]}',
                 encoding="utf-8",
             )
-            with self.assertRaisesRegex(ValueError, "repo_target_path"):
-                _manifest(transfer, repo_mapping)
+            mapping, _ = _manifest(transfer, repo_mapping)
+            self.assertEqual(
+                mapping["1000013250.jpg"],
+                "game_assets/scenes/S01_growshop/l1_base/cleanplate__full__raw_NEW.jpg",
+            )
 
     def test_descriptive_manifest_filename_maps_source_to_repo_path(self):
         with tempfile.TemporaryDirectory() as temp:
