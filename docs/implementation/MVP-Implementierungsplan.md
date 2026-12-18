@@ -1,6 +1,6 @@
 # MVP-Implementierungsplan (v3 – Großes Datenmodell, Game-First 2D-Comic-Umbau & Multi-AI-Workflow)
 
-**Stand:** 18.12.2026 · **Status:** Verbindlicher MVP-Arbeitsplan (ersetzt v2; ergänzt den **Game-First 2D-Comic-Umbau (Welle G)** mit gezielter ChatGPT-Auslagerung zur Kontingent-Schonung)  
+**Stand:** 18.12.2026 · **Status:** Verbindlicher MVP-Arbeitsplan (v3; aktualisiert nach Live-Audit 11:08 CET, fünf Fach-Workstreams plus zentrale Koordination)  
 **MVP-Ziel (Release 1.0):** Ein begehbarer 2D-Adult-Comic-Life-Sim im 16:9-Querformat: MVP-Kerntracks (`T1`, `T8`, `T9` aus `skill_tree.json`) abschließbar, ein vollständiger Indoor-Grow (Keimung bis Curing) direkt an Zelt/Pflanze inkl. Vollbild-`S01_growshop` und `S02_seedshop` (Saatgut) spielbar, hardwareabhängige Smart-Controller-Alarme, KCanG-Entsorgung in `S10_entsorgung`, Speichern/Laden/Offline.
 
 ---
@@ -34,9 +34,10 @@
 
 | Akteur | Exklusive Verantwortung | Tabu / Out-of-Scope |
 |---|---|---|
-| **Antigravity (Review, Endintegration & CI)** | Architektur-Plan (`v3`), gebündeltes Code-Review & `MyApp`-Endintegration (`AGY-G6`), komplexe Core-/Simulations-Freigabe, `flutter analyze` / `flutter test --coverage` / `tool/check.dart` / `tool/check_coverage.py` & GitHub-Actions-APK-Prüfung. | In Welle G keine manuelle Vorab-Implementierung der nach `GPT-G1`–`GPT-G5` ausgelagerten Module; keine erfundenen Kurstexte/Bilder/Audio-Freigaben (`_OK`). |
+| **Antigravity (Review, Endintegration & CI)** | Architektur-Plan, gebündeltes Code-Review & `MyApp`-Endintegration (`AGY-G6`), komplexe Core-/Simulations-Freigabe, lokale Quality-Gates und GitHub-Actions-Quality-/APK-Nachweis auf identischem HEAD. | Keine Vorab-Implementierung ausgelagerter Pakete; keine erfundenen Kurstexte/Bilder/Audio-Freigaben (`_OK`). |
 | **ChatGPT (Extern, `GPT-01`–`GPT-06` & Welle G `GPT-G1`–`GPT-G5`)** | Daten-Mappings, `brand_registry.json`, DE→EN-Übersetzungen, Doku-Sync, Store-/Beta-Texte **sowie in Welle G die abgegrenzten Code-/UI-/Test-Pakete `GPT-G1` bis `GPT-G5` streng innerhalb der jeweils zugewiesenen Dateipfade** + **Status-Updates in dieser Datei**. | **Keine** Dateien außerhalb des eigenen Task-Scopes anfassen; `lib/core/` strikt reines Dart (kein `flutter`, `flame`, `dart:io`, `dart:ui`, `Random()`); keine `_t()`-Aufrufe; keine Wörter aus `tool/forbidden_words.txt` (inkl. `420`); **keine** deutschen Kurstexte/Fragenpools/Bild-Assets; keine Audio-Freigaben (`*_OK`); niemals selbst `ABGENOMMEN` setzen. |
-| **Gemini (Extern)** | Alle fachlichen Kursinhalte (DE, eBook-PDFs/Podcast/Video), Fragenpools (DE) sowie sämtliche neuen 2D-Bild-Assets (`GEM-01` Produktsheets, übrige Szenen, Pflanzen, Charakter; Import via `ASSETS · Process One Scene`). | Kein Dart-Code, keine CI-Änderungen. |
+| **Gemini (Extern)** | Fachliche Kursinhalte (DE), Fragenpools (DE) sowie neue 2D-Bild-Assets; Import via geprüfte Asset-Pipeline. | Kein Dart-Code, keine CI-Änderungen. |
+| **TTS-Fachchat (Workstream 5)** | Kartoffelbox-/Chatterbox-Pipeline, Modell-/Lizenz-/Zugangsprüfung, reproduzierbare Hörproben, Ausdrucks-/Emotionsvarianten, technische Audio-QA und Übergabepaket. | Keine SFX-Freigabe, keine Runtime-Promotion, keine kostenpflichtige Generierung ohne ausdrückliche Freigabe; keine ungeprüften Modell- oder Download-Alternativen. |
 | **Projektverantwortlicher (Nutzer)** | Freigabe von Entscheidungen, Fakten-Review (`approved`), Sicht-/Hörprüfung (`*_OK`), App-Test am Smartphone & Closed-Beta-Steuerung. | – |
 
 ### Antigravity Subagenten- & Kontingent-Spar-Strategie
@@ -51,6 +52,7 @@
 
 | Task-ID | Welle | Akteur | Thema | Status | Zuletzt aktualisiert |
 |---|---|---|---|---|---|
+| `TTS-01` | W3 (parallel, isoliert) | TTS-Fachchat | Kartoffelbox-/Chatterbox-Pipeline, Emotions-/Ausdruckstags, reproduzierbare Hörproben und Modellzugangsprüfung | `IN_ARBEIT` | 2026-12-18 |
 | `W3.3` | W3 | AGY + ChatGPT | MVP-P0-SFX: kompakte Hörprobe; deterministische Foley-Synthese, RMS-basiertes One-Shot-Gain-Staging (-22 dBFS Ziel, max. +18 dB, -3 dBFS Peak-Ceiling) und CI-Regressionstests für Generator + Audio-Prozessor | `IN_ARBEIT` | 2026-12-18 |
 | `W0.1` | W0 | Nutzer + AGY | `DMI-ADR-01..06` in `DECISIONS.md` festschreiben + `D-014` (lokale Checks) & `D-042` (Gemini-only Assets) aktualisieren | `ABGENOMMEN` | 2026-12-15 |
 | `W0.2` | W0 | AGY (`flash`) | CI reparieren (`requirements.txt`, `test_sync_scene_direct.py`, `game_assets/runtime/data/**`-Trigger) + VM-SDK auf 3.50.3 aktualisiert | `ABGENOMMEN` | 2026-12-15 |
@@ -137,7 +139,7 @@
 3. **P0 – Geräte:** getrennte Klangfamilien für Clip-Umluft und Rohr-Abluft; Schalt-/Tasten-/Reglergeräusche und kurze Zustandswechsel. Dauerhafte Geräte-Loops nur, wenn sie im MVP tatsächlich benötigt werden und sich am Simulationszustand orientieren.
 4. **P1 – ausgewählte Atmosphäre:** sehr leise Roomtone-/Außen-Events für tatsächlich aktive MVP-Szenen; keine durchgehenden lauten Geräuschteppiche und keine zufälligen Sounds ohne Cooldown.
 5. **Technische Mindestbasis:** One-Shots dürfen einander nicht grundsätzlich abschneiden; kleiner SFX-Voice-Pool, getrennte Lautstärke und Lifecycle, kontrollierte Priorität/Cooldowns sowie Tests für parallele Ereignisse. Keine vollständige Mehrbus-/Radio-Architektur vorziehen.
-6. **Phase 2 – Voice Generation:** erst beginnen, wenn die MVP-SFX technisch integriert, lizenz-/quellengeprüft und zur Hörfreigabe bereit sind. Voice Generation ist nachgelagert und darf das SFX-MVP nicht verzögern.
+6. **TTS als paralleler Entwicklungs-Workstream:** Der fünfte Fach-Chat darf Pipeline, Modellzugang, Aussprache, Emotionstags und Hörproben parallel entwickeln. Er arbeitet zunächst in einem isolierten Review-Bereich; keine Runtime-Integration und keine Behauptung von MVP-Fertigstellung. Übergabe an AUDIO erst nach erfolgreicher reproduzierbarer Generierung, Modell-/Lizenzprüfung, technischer QA und Nutzer-Hörfreigabe. TTS darf SFX-Arbeit nicht blockieren.
 7. **Post-MVP – Musik & Radio:** Hintergrundmusik, Musikkatalog, Sender, Jingles, RadioService, Shuffle/No-Repeat, Crossfade und optionale Downloads sind ausdrücklich aus Release 1.0 ausgeschlossen. Vorhandene Radio-Katalog-/Planungsarbeit bleibt als spätere Grundlage erhalten.
 
 **Freigabe:** Kein Asset wird allein durch Import oder technische Verarbeitung runtime-fähig. Erst technische Prüfung, eindeutiger Lizenz-/Herkunftsnachweis und Hörprüfung des Nutzers erlauben `_QA → _OK`.
@@ -1207,3 +1209,43 @@ Die Beschaffung der P0-SFX wird auf das offizielle Sonniss GDC 2026 Bundle als z
 - Damit ist der bisherige Mapping-Fehler behoben; S08 ist weiterhin nicht importiert/veröffentlicht, weil die Quelle für Manifest-Asset 10 im aktuellen Drive-Download nicht enthalten ist. Keine Duplikation oder Ersetzung mit `patrol_officer_walk`.
 - Der Workflow-Fallback für push-basierte S08-Verifikation setzt nun auch bei nicht vorhandenen manuellen Inputs `SCENE_ID=S08_stadtpark` und `KEYING_PIPELINE=two-pass`.
 - Nächster Schritt: genau die originale Datei `patrol_officer_inspect__loop4x2__l_NEW.png` im verknüpften S08-Drive-Ordner bereitstellen und One-Scene erneut starten. Danach müssen 28/28 Quellen, Verarbeitung, QA und Veröffentlichung separat erfolgreich sein.
+
+
+---
+
+## 8. Zentrale Koordinationsprüfung & Strategie-Update (2026-12-18, 11:08 CET)
+
+**Geprüfter Repository-Stand:** `main` = `ceb2bab8dae0b9d76ce5eb8ca01d371d27787186`. Die letzten Änderungen betreffen vor allem S08-Transfer-/Importer-Korrekturen und die TTS-/SFX-Workflows. Der Plan ist die verbindliche Statusquelle; ältere Einträge darunter sind Verlauf und werden durch diesen aktuellen Audit überschrieben, nicht rückwirkend gelöscht.
+
+### 8.1 Aktueller belastbarer Stand
+
+| Workstream | Status | Nachweis / Blocker | Nächster konkreter Schritt |
+|---|---|---|---|
+| **1 Character Animation** | `IN_ARBEIT` | C01-Idle-/Reduced-Motion-Basis vorhanden; echter alternierender Walkcycle bleibt Abnahmekriterium. Vorhandene Konzepte/Fremdexports sind nicht automatisch Runtime-Frames. | Nur die sechs benötigten Walk-Frames aus der freigegebenen Referenz fertigstellen; Canvas, Fußanker, Loop, Links/Rechts und Reduced Motion prüfen; dann gezielter CI-Lauf. Rig-Teile nicht neu montieren. |
+| **2 Audio Assets / SFX** | `IN_ARBEIT` | SFX-Import-Run `50266935583` scheiterte beim Download: erwartetes ZIP war tatsächlich eine 28.783-Byte-HTML-Seite. Das ist kein erfolgreicher Asset-Import; das Pack wird nicht als Quelle vorausgesetzt. Runtime-Freigabe/Hörfreigabe bleibt aus. | Den fehlerhaften Download-Endpunkt nicht weiter blind wiederholen. Erst einen tatsächlich erreichbaren, lizenzrechtlich belastbaren Direktdownload verifizieren; danach Archivtyp, Größe, Lizenzdatei und Hash prüfen, erst dann Import. Parallel vorhandene geeignete CC0-Quellen weiter nutzen. |
+| **3 World & Scenes** | `IN_ARBEIT` | S08-Korrekturcommits sind auf `main`; Lauf `50272291458` auf HEAD `ceb2bab` erreichte Download, Dokumentimport, Manifestauflösung und Verarbeitungsplan, scheiterte aber in `PROCESS_IMAGES`; QA/Veröffentlichung wurden übersprungen. Der zugehörige Asset-Tool-Testlauf `50272291623` ist grün. Damit ist S08 noch nicht importiert/veröffentlicht. | Den konkreten Fehler aus `build/process_images.log` bzw. den QA-Artefakten auslesen und genau diesen Verarbeitungsschritt korrigieren. Keine weitere Transfer-Änderung, solange der Fehler nach dem Transfer liegt. Danach einen einzelnen gezielten S08-Lauf mit expliziter Szenenauswahl; Erfolg erst bei QA + Veröffentlichung melden. |
+| **4 Gameplay & Integration** | `IN_ARBEIT` | WorldStage-/HUD-/Smart-Monitor-/S10-Verdrahtung ist implementiert dokumentiert. Quality-Run `50272209709` ist grün auf `e4a905d`, aber nicht auf dem aktuellen HEAD `ceb2bab`; kein passender APK-Nachweis auf exakt demselben SHA. | Zuerst Character-/S08-/Audio-Änderungen integrieren und einfrieren; dann vollständigen Quality-Lauf und APK-Build auf demselben SHA. Erst danach die offenen Save-/S03-S04-Integrationstests und Smartphone-QA. |
+| **5 TTS / Voice Pipeline** | `IN_ARBEIT`, Modellzugang blockiert | Smoke-Test `50265093871` lief erfolgreich, belegt aber nur Workflow-Scheduling. Die eigentliche Hörprobengenerierung `50265203687` scheiterte mit Hugging Face `403 GatedRepoError`: `SebastianBodza/Kartoffelbox-v0.1` ist für den verwendeten Token nicht freigeschaltet. Es wurden keine Hörproben erzeugt. | Keine weiteren identischen Retries. Zuerst Modellzugang/Tokenberechtigung und Lizenzbedingungen klären. Nur wenn rechtlich und technisch verifiziert, gezielter erneuter Einzeltest. Alternativen erst nach vollständiger Prüfung von Modell, Lizenz, Gewichtszugriff, Runtime, Hardwarebedarf und reproduzierbarem Output vorschlagen. |
+ 
+### 8.2 CI-/Release-Gate
+
+- Der aktuelle Main-HEAD ist `ceb2bab8dae0b9d76ce5eb8ca01d371d27787186`.
+- `DEV · Asset Tool Tests` `50272291623` ist auf diesem HEAD erfolgreich.
+- `DEV · Quality Checks` `50272209709` ist erfolgreich, aber auf dem Vorgänger `e4a905d43c5d8457cb1eebabe2c092b4506410e2`; nicht als Nachweis für den aktuellen HEAD werten.
+- `ASSETS · Process One Scene` `50272291458` ist auf aktuellem HEAD fehlgeschlagen.
+- Der TTS-Smoke-Test ist kein Nachweis für generierte Audioausgabe; die echte Generierung ist wegen 403 fehlgeschlagen.
+- **Kein Smartphone-Test und keine Release-Freigabe**, bis Quality und APK auf exakt demselben aktuellen integrierten SHA erfolgreich sind und die jeweiligen Nutzer-Sicht-/Hörfreigaben vorliegen.
+
+### 8.3 Überarbeitete Arbeitsstrategie
+
+1. **Fünf Fach-Chats, ein Koordinations-Chat.** Jeder Fach-Chat besitzt nur seine klar abgegrenzten Dateien/Assets und liefert Status, Commit-SHA, Test-/Workflow-Run-IDs, konkrete Blocker und nächsten Schritt. Dieser Chat konsolidiert den Master-Plan und löst Scope-Konflikte.
+2. **Keine konkurrierenden Änderungen an gemeinsamen Dateien.** `docs/implementation/MVP-Implementierungsplan.md` wird zentral koordiniert. Fach-Chats melden Statusänderungen als Update-Block; parallele Plan-Edits nur nach vorheriger Abstimmung.
+3. **Fehlerursache vor erneutem Lauf.** Fehlgeschlagene Pipeline nicht mit identischen Parametern wiederholen. Zuerst den fehlgeschlagenen Job, Step, Log und das konkrete Artefakt auswerten. Danach genau eine gezielte Korrektur und ein isolierter Test.
+4. **Technische Gates getrennt halten:** Quelle/Lizenz → Download/Integrität → Import/Verarbeitung → technische QA → Runtime-Integration → Nutzer-Sicht-/Hörfreigabe. Ein früheres Gate ersetzt kein späteres.
+5. **CI sparsam und aussagekräftig:** Kleine, abgeschlossene Änderungspakete; lokale Formatter-/Unit-Checks vor Push; keine Push-Schleifen, die Quality-Läufe gegenseitig abbrechen. Quality und APK am Ende auf demselben SHA ausführen.
+6. **TTS parallel, aber isoliert.** Hörproben und Emotionstags sind ein eigenständiges Entwicklungsziel. Keine Abhängigkeit für SFX- oder Gameplay-Fortschritt; keine Integration ins Spiel vor erfolgreicher Zugangs-, Lizenz-, Qualitäts- und Nutzerprüfung.
+7. **MVP zuerst, Dekoration später.** Priorität bleibt: Gameplay-Kern und Stabilität → C01-Walkcycle → S08-/MVP-Szenen-Import → P0-SFX → TTS-Freigabe/Integration → E2E/Performance → Store/Beta. MAP-01 und dekorative Ambience dürfen den Kernloop nicht blockieren, sofern sie nicht als MVP-Abnahmekriterium festgelegt sind.
+
+### 8.4 Zentrale Koordinationsentscheidung
+
+Die bisherigen fünf ChatGPT-Pakete der Welle G sind Implementierungspakete und nicht mit den fünf laufenden Fach-Workstreams gleichzusetzen. Die Workstream-Aufteilung lautet verbindlich: **Character Animation / Audio Assets / World & Scenes / Gameplay & Integration / TTS**. Der aktuelle TTS-Chat wird als fünfter Workstream geführt. W3.3 bleibt der zentrale SFX-Task; TTS erhält `TTS-01` als Arbeitskennung, ohne neue Verwaltungsdatei oder separate Statusverwaltung.
