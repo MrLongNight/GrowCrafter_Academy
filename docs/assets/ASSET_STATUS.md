@@ -21,6 +21,8 @@ Die Szenen-IDs folgen verbindlich `docs/assets/SCENE_REGISTRY.md`: `S01`–`S10`
 | `S02_seedshop` | Seedshop-Innenraum inkl. benötigter Interaktions-/Hotspot-Flächen | WebP | `ASSETS · Process One Scene` | FREIGEGEBEN | FREIGEGEBEN | FREIGEGEBEN (124 Runtime-WebPs) |
 | `S03_wohnzimmer` | Wohnzimmer-Hintergrund und benötigte Szenenobjekte | WebP | `ASSETS · Process One Scene` | FREIGEGEBEN | FREIGEGEBEN | FREIGEGEBEN (294 Runtime-WebPs) |
 | `S04_schlafzimmer_growzelt` | Schlafzimmer und Growzelt-Innenraum inkl. Szenenobjekte | WebP | `ASSETS · Process One Scene` | FREIGEGEBEN | FREIGEGEBEN | FREIGEGEBEN (89 Runtime-WebPs) |
+| `S05_stadtstrasse_01` | Wohnstraße / Heimat-Kiez inkl. Übergang Wohnung–Stadt | WebP | `ASSETS · Process One Scene` | IN_ARBEIT | BLOCKIERT (Drive-Manifest ohne Summary; manifestbasierter Fallback implementiert, erneuter Lauf ausstehend) | OFFEN |
+| `S06_stadtstrasse_02` | Einkaufsstraße / Growshop-Meile inkl. Verkehr, Passanten und Shop-Hotspots | WebP | `ASSETS · Process One Scene` | FREIGEGEBEN | FREIGEGEBEN (72 `_OK.webp`; Metadaten aktualisiert) | FREIGEGEBEN (explizite Nutzerfreigabe 2026-12-18; kein Runtime-Sync) |
 | `S08_stadtpark` | Stadtpark: Cleanplate, dynamische Objekte/NPCs, Vordergrund- und Licht-/FX-Layer | WebP | `ASSETS · Process One Scene` | FREIGEGEBEN | FREIGEGEBEN (163 `_OK.webp`; Metadaten aktualisiert) | FREIGEGEBEN (explizite Nutzerfreigabe 2026-12-18; kein Runtime-Sync) |
 | `S10_entsorgung` | Entsorgungsraum/-bereich und Interaktionsobjekte | WebP | `ASSETS · Process One Scene` | OFFEN | OFFEN | OFFEN |
 | Pflanzenkörper | Zusammenhängender Lebenszyklus für die im MVP benötigten Phasen und Zustände; Gefäße bleiben separate Layer | WebP mit Alpha | `ASSETS · Process One Scene` | OFFEN | OFFEN | OFFEN |
@@ -28,6 +30,8 @@ Die Szenen-IDs folgen verbindlich `docs/assets/SCENE_REGISTRY.md`: `S01`–`S10`
 | P0-SFX | Interaktions-SFX für UI, Gießen, Zelt-Reißverschluss und Lüfterstufen gemäß Audio-Scope | OGG Vorbis | `ASSETS · Process One Scene` / Audio-Import gemäß Pipeline | OFFEN | OFFEN | OFFEN |
 
 **Freigabe-/Integrationsstand (2026-12-17):** S01–S04 sind vom Nutzer für die Asset-Ablage in `game_assets/` freigegeben: insgesamt 805 `_OK.webp`-Dateien (S01 298, S02 124, S03 294, S04 89). Die Freigabe wurde in den jeweiligen Layer-Metadaten dokumentiert. S03/S04 wurden von `_QA.webp` nach `_OK.webp` umbenannt. Diese Freigabe bedeutet ausdrücklich keine Übernahme nach `assets/`; Runtime-Sync ist ein separater Implementierungsschritt. Die QA-Anchor-Hinweise bleiben nachvollziehbar. `licenseVerified` bleibt bis zur separaten Lizenzprüfung `false`.
+
+**S06-Freigabe (2026-12-18):** Nach erfolgreichem Szenenlauf und expliziter Nutzerfreigabe wurden alle 72 QA-WebPs aus `S06_stadtstrasse_02` (L0: 4, L1: 1, L2: 60, L3: 3, L4: 4) durch Umbenennung in `_OK.webp` freigegeben. Die fünf Layer-Metadaten dokumentieren `status: OK`, `approval: approved` und den Freigabezeitpunkt. Die Freigabe betrifft den Quellbestand; Runtime-Sync und Lizenzprüfung sind separat und bleiben offen.
 
 ## Archiv: bisheriges NebulaCafe-/PNG-Inventar
 
