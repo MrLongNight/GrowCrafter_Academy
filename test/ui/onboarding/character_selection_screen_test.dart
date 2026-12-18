@@ -49,6 +49,10 @@ void main() {
       ),
     );
 
+    expect(
+      tester.getSize(find.byKey(const Key('c01-character-preview-viewport'))).height,
+      190,
+    );
     final continueButton = find.byKey(
       const Key('character-selection-continue'),
     );
