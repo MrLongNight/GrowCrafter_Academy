@@ -6,6 +6,8 @@ on:
     paths:
       - "audio/voice_samples/tts_action_runner.py"
       - "audio/voice_samples/test_tts_action_runner.py"
+      - "audio/voice_samples/tts_listening_packs.py"
+      - "audio/voice_samples/test_tts_listening_packs.py"
       - "audio/voice_samples/kartoffelbox_backend.py"
       - "audio/voice_samples/tts_benchmark_jobs.json"
       - ".github/workflows/tts-runner-tests.yml"
@@ -16,7 +18,7 @@ permissions:
 
 jobs:
   runner-tests:
-    name: Python runner unit tests
+    name: Python runner and audition-pack tests
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -26,8 +28,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Compile runner and backend adapter
-        run: python -m py_compile audio/voice_samples/tts_action_runner.py audio/voice_samples/kartoffelbox_backend.py
+      - name: Compile runner, backend adapter and listening pack builder
+        run: python -m py_compile audio/voice_samples/tts_action_runner.py audio/voice_samples/kartoffelbox_backend.py audio/voice_samples/tts_listening_packs.py
       - name: Validate full benchmark manifest without model access
         run: |
           python audio/voice_samples/tts_action_runner.py \
@@ -47,5 +49,5 @@ jobs:
           assert not list(Path("tts-plan").glob("*.wav")), "dry-run unexpectedly produced audio"
           print("Validated 20 planned jobs; no audio generated.")
           PY
-      - name: Run isolated runner tests
-        run: python -m unittest audio/voice_samples/test_tts_action_runner.py -v
+      - name: Run isolated runner and listening-pack tests
+        run: python -m unittest audio/voice_samples/test_tts_action_runner.py audio/voice_samples/test_tts_listening_packs.py -v
