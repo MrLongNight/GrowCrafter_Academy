@@ -287,6 +287,7 @@ void main() {
 
       final consumable = equipMapping.entryFor('nut_t1_01')!;
       expect(consumable.useCase, 'consumable_supply');
+      expect(consumable.useCase, 'consumable_supply');
       expect(
         consumable.visualizationStatus,
         EquipmentVisualizationStatus.inventoryOnly,
@@ -302,10 +303,7 @@ void main() {
         InventoryEntry(itemId: 'sec_t1_out_01', quantity: 1).toJson(),
       ],
     );
-    final result = growshop.equipItem(
-      state: state,
-      productId: 'sec_t1_out_01',
-    );
+    final result = growshop.equipItem(state: state, productId: 'sec_t1_out_01');
     expect(result.succeeded, isFalse);
     expect(result.failure, GrowshopFailure.notActiveInMvp);
     expect(result.state, same(state));
