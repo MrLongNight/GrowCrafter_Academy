@@ -52,6 +52,29 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('game-first root opens the 16:9 world instead of dashboard', (
+    tester,
+  ) async {
+    tester.binding.platformDispatcher.localesTestValue = const [Locale('de')];
+    addTearDown(tester.binding.platformDispatcher.clearLocalesTestValue);
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: const MyApp(
+          enableLifecycle: false,
+          showMainMenu: false,
+          enableIntro: false,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('world-stage-S03_wohnzimmer')), findsOneWidget);
+    expect(find.byKey(const Key('home-content-constraints')), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('world HUD opens backpack inventory and GrowLink directly', (
     tester,
   ) async {
