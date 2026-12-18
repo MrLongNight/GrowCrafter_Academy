@@ -141,6 +141,20 @@ Alle Audioquellen und QA-Ausgaben liegen zentral unter game_assets/audio/. Szene
 - Das sind zunächst Runtime-Cue-Hooks: Da weiterhin keine `_OK`-Audio-Binaries im Runtime-Ordner liegen, bleibt die Wiedergabe bis zur Lizenz- und Hörfreigabe stumm. Die vorhandenen 40 QA-SFX werden dadurch nicht automatisch freigegeben.
 - Der Runtime-Manifest-Sync sollte vor dem ersten Audio-_OK-Import mit --strict laufen; fehlende oder veraltete Metadatensätze dürfen nicht stillschweigend in den Build gelangen.
 
+## 7a. Vorhandene GitHub-Actions-Audiopipelines
+
+Die Audio-Produktion nutzt zuerst die bereits vorhandenen Repository-Workflows; es wird kein kostenpflichtiger externer Generator eingeführt:
+
+- `.github/workflows/audio-import-cc0-sfx.yml`: importiert die ausgewählten PixelArtVFX-SFX unter CC0 1.0 inklusive Lizenztext und README.
+- `.github/workflows/audio-import-water-sfx.yml`: lädt die dokumentierten CC0-Wasserquellen und konvertiert sie nach OGG Vorbis 44,1 kHz mono.
+- `.github/workflows/audio-download-cc0-sources.yml`: lädt ausschließlich in `assets/audio-downloads.json` deklarierte CC0-Archive zur Inspektion.
+- `tool/assets/process_audio.py`: kanonische Verarbeitung und QA für Audioquellen.
+- `.github/workflows/audio-build-original-music.yml`: erzeugt prozedurale Originalmusik ohne externe Samples; Musik bleibt gemäß MVP-Scope Post-MVP.
+- `.github/workflows/generate-music.yml`: ACE-Step-Musikpipeline. Wegen ungeklärter Modellgewichts-Lizenz nicht als freigegebene kommerzielle Produktionsquelle verwenden; außerdem Post-MVP.
+- `.github/workflows/chatterbox-tts.yml`: vorhandene TTS-Pipeline; Voice Generation folgt erst nach Abschluss des MVP-SFX-Pakets und eigener Lizenzprüfung.
+
+**Wichtig:** Für die noch fehlenden Gameplay-SFX (insbesondere Schritte, Zelt-Zipper und Ernteschnitt) ist in der aktuellen Workflow-Liste kein dedizierter SFX-Generierungsworkflow nachgewiesen. Zuerst vorhandene CC0-Quellen und Importpfade prüfen bzw. erweitern. Keine ElevenLabs-Nutzung, keine kostenpflichtige Generierung und keine ungeprüften Modellgewichte. Import und technische QA ersetzen weiterhin weder Lizenzprüfung pro Datei noch Hörfreigabe.
+
 ## 8. Qualitäts- und Freigabekriterien
 
 - Laufzeitformat: OGG Vorbis, 44,1 kHz; Mono für SFX/Geräte, Stereo für Musik.
