@@ -91,6 +91,22 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
     }
   }
 
+  Map<String, String> _equipmentProductIds(GameState? game) {
+    if (game == null) return const {};
+    final result = <String, String>{};
+    for (final entry in game.room.equipment.items.entries) {
+      final productId = entry.value.attributes['sourceProductId'];
+      if (productId is String && productId.isNotEmpty) {
+        result[entry.key] = productId;
+      }
+    }
+    final tentProductId = game.room.tent;
+    if (tentProductId != null && tentProductId.isNotEmpty) {
+      result['tent'] = tentProductId;
+    }
+    return Map<String, String>.unmodifiable(result);
+  }
+
   Future<void> _openGrowLink(GameState game) async {
     final raw = jsonDecode(
       await rootBundle.loadString(
@@ -243,6 +259,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                 padding: const EdgeInsets.all(12),
                 child: TentInteriorStage(
                   plantCount: plants.length,
+                  equipmentProductIds: _equipmentProductIds(game),
                   onOpenTent: () =>
                       widget.onPlayAudio?.call(AudioCue.tentZipOpen),
                   onCloseTent: () =>

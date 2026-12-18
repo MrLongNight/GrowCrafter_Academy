@@ -56,6 +56,21 @@ class _TentInteriorStageState extends State<TentInteriorStage> {
           Positioned.fill(
             child: CustomPaint(painter: _TentRoomPainter(isOpen: _isOpen)),
           ),
+          if (_isOpen && widget.equipmentProductIds['tent'] != null)
+            Positioned(
+              left: 12,
+              bottom: 8,
+              child: Text(
+                'Asset-Slot: ${widget.equipmentProductIds['tent']}',
+                key: Key(
+                  'tent-asset-slot-${widget.equipmentProductIds['tent']}',
+                ),
+                style: const TextStyle(
+                  color: Color(0xFF3B2A20),
+                  fontSize: 11,
+                ),
+              ),
+            ),
           if (!_isOpen) ...[
             Center(
               child: Semantics(

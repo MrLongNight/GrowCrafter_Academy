@@ -31,6 +31,45 @@ void main() {
     expect(selected, [TentZone.lamp]);
   });
 
+  testWidgets(
+    'installed product IDs appear as neutral asset slots in their tent zones',
+    (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: TentInteriorStage(
+              onZoneSelected: (_) {},
+              equipmentProductIds: const {
+                'tent': 'tent_t1_01',
+                'lamp': 'led_t1_01',
+                'exhaust': 'vent_t1_01',
+                'pot_1': 'soil_t1_01',
+              },
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.byKey(const Key('tent-open')));
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const Key('tent-asset-slot-tent_t1_01')),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(const Key('tent-asset-slot-led_t1_01')),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(const Key('tent-asset-slot-vent_t1_01')),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(const Key('tent-asset-slot-soil_t1_01')),
+        findsOneWidget,
+      );
+    },
+  );
+
   testWidgets('closes the tent back to the bedroom view', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
