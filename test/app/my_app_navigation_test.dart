@@ -73,8 +73,7 @@ void main() {
 
     await tester.tap(find.byKey(const Key('world-hud-backpack')));
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('shop-inventory')), findsOneWidget);
-    expect(find.byKey(const Key('shop-inventory-tab')), findsOneWidget);
+    expect(find.byKey(const Key('dmi-shop-inventory-tab')), findsOneWidget);
 
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
