@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "tool/assets/requests/C01_TWO_PASS_CANDIDATES.request"
+      - ".github/workflows/assets-c01-two-pass-candidates.yml"
   workflow_dispatch:
 
 permissions:
@@ -119,6 +120,21 @@ jobs:
                       draw.text((index*rgba.width+8,8),name,fill=(0,0,0))
                   canvas.save(output/f"{source.stem}_checkerboards.png")
           print(f"Generated {len(candidates)} light/dark checkerboard panels.")
+          PY
+
+      - name: Measure approved runtime alpha bounds for pivot review
+        run: |
+          set -euo pipefail
+          mkdir -p build/c01-candidates/calibration
+          python tool/assets/measure_c01_alpha_bounds.py --output build/c01-candidates/calibration/c01_alpha_bounds.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report=json.loads(Path("build/c01-candidates/calibration/c01_alpha_bounds.json").read_text())
+          assert report["assetCount"] == 81, report["assetCount"]
+          assert len(report["assets"]) == 81
+          assert all(item["pivotStatus"] == "not_inferred_requires_anatomical_review" for item in report["assets"])
+          print("PASS: measured alpha bounds for all 81 approved C01 assets; no anatomical pivots inferred.")
           PY
 
       - name: Upload isolated C01 candidate package
