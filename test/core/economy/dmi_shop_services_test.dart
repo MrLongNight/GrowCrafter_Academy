@@ -179,7 +179,9 @@ void main() {
     },
   );
 
-  test('unequips installed products and preserves the remaining equipment on save/load', () {
+  test(
+    'unequips installed products and preserves remaining equipment on save/load',
+    () {
     final now = DateTime.utc(2026, 12, 16, 10);
     var state = GameState.initial(nowUtc: now, rng: SeededRng(51));
     state = state.copyWith(
