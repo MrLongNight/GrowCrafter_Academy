@@ -12,6 +12,7 @@ class C01CharacterSprite extends StatefulWidget {
     this.walkPhase = 0,
     this.walking = false,
     this.idleAnimation = false,
+    this.walkFrameAssetPaths = const [],
     super.key,
   });
 
@@ -26,6 +27,15 @@ class C01CharacterSprite extends StatefulWidget {
 
   /// Plays a subtle breathing and weight-shift loop for character previews.
   final bool idleAnimation;
+
+  /// Optional F01–F06 full-body frames. Used only when all six are supplied;
+  /// otherwise the approved full-body reference and interim gait stay active.
+  final List<String> walkFrameAssetPaths;
+
+  /// Stable order required by the A0 walk-cycle specification.
+  static const List<String> walkFrameIds = [
+    'F01', 'F02', 'F03', 'F04', 'F05', 'F06',
+  ];
 
   /// Save-game identity used by the one-character MVP.
   static const String characterId = 'mvp_grower';
@@ -91,9 +101,23 @@ class _C01CharacterSpriteState extends State<C01CharacterSprite>
 
   @override
   Widget build(BuildContext context) {
+    final frameIndex = widget.walking &&
+            widget.walkFrameAssetPaths.length == C01CharacterSprite.walkFrameIds.length
+        ? ((widget.walkPhase / (math.pi * 2)) *
+                  C01CharacterSprite.walkFrameIds.length)
+              .floor() %
+            C01CharacterSprite.walkFrameIds.length
+        : null;
     final sprite = Image.asset(
-      C01CharacterSprite.assetPath,
-      key: const Key('c01-character-full-body'),
+      frameIndex == null
+          ? C01CharacterSprite.assetPath
+          : widget.walkFrameAssetPaths[frameIndex],
+      key: frameIndex == null
+          ? const Key('c01-character-full-body')
+          : ValueKey<String>(
+              'c01-character-walk-frame-'
+              '${C01CharacterSprite.walkFrameIds[frameIndex]}',
+            ),
       fit: BoxFit.contain,
       alignment: Alignment.bottomCenter,
       filterQuality: FilterQuality.values.last,
