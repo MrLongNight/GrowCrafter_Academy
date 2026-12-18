@@ -138,6 +138,11 @@ class _WalkerCharacterState extends State<WalkerCharacter>
   void _onAnimationStatus(AnimationStatus status) {
     if (status != AnimationStatus.completed || !mounted) return;
     _position = _walkEnd;
+    if (widget.onFootstep != null &&
+        _lastFootstepIndex < _walkStepCount - 1) {
+      _lastFootstepIndex = _walkStepCount - 1;
+      widget.onFootstep!.call();
+    }
     final action = _pendingAction;
     _pendingAction = null;
     setState(() => _speechBubble = null);
