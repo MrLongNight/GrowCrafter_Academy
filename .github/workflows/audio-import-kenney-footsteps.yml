@@ -73,6 +73,13 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python - <<'PY'
+          from pathlib import Path
+          license_file = Path("game_assets/audio/sfx/KENNEY-IMPACT-SOUNDS-LICENSE.txt")
+          if license_file.exists():
+              lines = license_file.read_text(encoding="utf-8-sig").splitlines()
+              license_file.write_text("\n".join(line.rstrip(" \\t") for line in lines) + "\n", encoding="utf-8")
+          PY
           git add game_assets/audio/sfx game_assets/_state/processed_sources.json
           git diff --cached --check
           if git diff --cached --quiet; then
