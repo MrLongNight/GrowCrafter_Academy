@@ -14,7 +14,7 @@
 | 2D-Adult-Comic-/Cartoon-UI überall | Einheitliches Comic-Designsystem (lib/ui/comic/) gemäß docs/assets/ASSET_SPEC.md (#3B2A20 Tusche-Outlines, harte Cel-Schatten, warmes Papier-Beige #F2D9B3/#FFF5E1, Holz #B67B4B, Grün #5FAE4B, WCAG AA) vom Hauptmenü über Age-Gate/Einstellungen bis zu Tablet, Handy, Shop und Notizbuch. |
 | Content- & Bild-Quelle | Gemini liefert sämtliche Kursinhalte, Fragenpools sowie sämtliche neuen Bild-Assets (Import via GitHub Action ASSETS · Process One Scene). Game Asset Studio / NebulaCafe ist abgekündigt; Altbestände unter game_assets/archive/old_assets/ bleiben ungenutzt. |
 | Lokale Vorab-Checks | Antigravity führt dart format, flutter analyze --no-fatal-infos, flutter test --coverage, tool/check_coverage.py, tool/check.dart, Audio-SHA-256-Check und Python-Tests lokal in der VM vor jedem Push aus (D-014-Update). GitHub Actions auf main bleibt verbindlicher End- & APK-Nachweis. |
-| Git-Workflow | Weiterhin direkt auf main, kleine logische Commits nach Schema [<Welle/Akteur>] <TaskID>: <kurz was> (z. B. [WS4] GAME-04: Gameplay-Regressionstests). |
+| Git-Workflow | Weiterhin direkt auf main, kleine logische Commits nach Schema [<Chat-ID>] <Task-ID>: <kurze Beschreibung> (z. B. [GAME-04] GAME-04-A01: Save/Load-Regression). |
 
 ## 2. Technische Basis & Schutzregeln
 Der vorhandene Projektstand ist Arbeitsgrundlage, aber kein pauschaler Fertig- oder QA-Nachweis. Jeder Fachbereich prüft vor Änderungen den aktuellen Code, vorhandene Assets, Spezifikationen und Tests im eigenen Bereich. Freigegebene C01-Referenzen und modulare Assets dürfen nicht überschrieben werden.
@@ -74,7 +74,7 @@ Diese Tabelle ist die einzige aktive Statusübersicht. Fach-Chats berichten an d
 - P0 parallel: CHAR-01, AUDIO-02 und GAME-04. Keine künstliche Abhängigkeit zwischen diesen Chats.
 - P1: WORLD-03 wartet auf Workflow-Korrektur und neuen Run. TTS-05 wartet auf geklärten Modellzugang und Lizenz.
 - WORLD-03 ist nicht Teil des WorldStage-Hauptflows S01–S04/S09/S10 und darf dessen Fortschritt nicht blockieren.
-- WS4: Smartphone-Test erst nach erfolgreichem DEV Quality Checks und APK-Build auf exakt demselben Commit-SHA.
+- GAME-04: Smartphone-Test erst nach erfolgreichem DEV Quality Checks und APK-Build auf exakt demselben Commit-SHA.
 - TTS-05 bleibt isoliert und nicht release-blockierend. Keine Runtime-Integration.
 - Nutzer-Sicht-/Hörfreigaben bleiben eigene Freigabeschritte.
 
