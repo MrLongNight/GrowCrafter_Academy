@@ -555,6 +555,15 @@
 - [ ] Anatomische Gelenkpunkte und per-Asset-Pivots gegen den freigegebenen Ganzkörper-Sprite visuell kalibrieren; danach erst Front-Overlay abnehmen.
 - [ ] Keine Freigabe des modularen Renderers, bis alle Kalibrierungsschritte und Sichtprüfung abgeschlossen sind.
 
+### C01 Chroma-Key-/Export-QA (2026-12-18)
+- [x] Alle 48 Face-Crops visuell geprüft; keine eindeutige Motiv-Clipping-Stelle gefunden, aber wiederkehrende grünliche/rosafarbene Kantenartefakte an Augen-/Mundkonturen notiert.
+- [x] Exportpipeline geprüft: `process_game_assets.py` unterstützt bereits `--keying-pipeline two-pass` und `--diagnostics-dir`; `two_pass_keyer.py` enthält Kanten-Despill und Diagnosepanels. Der CLI-Standard bleibt `legacy`; aus dem Runtime-Manifest ist das historische C01-Keying-Profil nicht rekonstruierbar.
+- [x] Quellformat-Abweichung erkannt: C01-Manifest/Summary dokumentieren PNG als Quellformat, die sieben tatsächlich versionierten Master-Sheets liegen als JPG vor (2720×1530 px). Verlustbehaftete Kompression kann Chroma-Key-Kanten beeinflussen; Kausalität ist ohne A/B-Export nicht bewiesen.
+- [ ] Isolierten C01-Kandidatenexport aus den vorhandenen JPG-Mastern mit Zwei-Pass-Keying und Diagnosepanels erstellen; Originale, bestehende `*_OK.webp`-Assets und Runtime-Manifest unangetastet lassen.
+- [ ] Kandidaten gegen bestehende Freigaben auf hellem/dunklem Checkerboard, Konturtreue, feinen Details und Pipeline-QA vergleichen. Erst danach Nutzerentscheidung zur separaten Freigabe/Runtime-Übernahme einholen.
+- [ ] Verlustfreien Vergleich mit den ursprünglichen PNG-Mastern nachholen, falls diese beschafft werden können; im aktuellen Git-Tree nicht vorhanden.
+
+**Arbeitsregel:** Keine überschriebenen oder ersetzten C01-Freigaben ohne dokumentierten Bildvergleich und ausdrückliche Nutzerentscheidung. Der modulare Renderer bleibt bis Pivot-/Gelenkkalibrierung und Asset-QA gesperrt.
 ### C01 Rig – Alpha-Bounds-Messung
 
 - [x] Asset-Inventar, Perspektiven und Z-Reihenfolge als Blueprint.
