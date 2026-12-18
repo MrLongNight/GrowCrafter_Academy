@@ -1,0 +1,71 @@
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+RUNNER = Path(__file__).with_name("tts_action_runner.py")
+
+class TtsActionRunnerTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        self.manifest = self.root / "matrix.json"
+        self.backend = self.root / "fake_backend.py"
+        self.backend.write_text(
+            "import json, pathlib, sys\n"
+            "job=json.load(sys.stdin)\n"
+            "if job['text']=='FAIL': raise SystemExit(7)\n"
+            "pathlib.Path(job['output_path']).write_bytes(job['text'].encode())\n",
+            encoding="utf-8")
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def write_matrix(self, jobs):
+        self.manifest.write_text(json.dumps({"schema_version": 1, "jobs": jobs}), encoding="utf-8")
+
+    def job(self, job_id, text):
+        return {"id": job_id, "voiceId": "de_voice_a", "text": text,
+                "emotion": "neutral", "output_format": "wav", "model": "fake-v1"}
+
+    def invoke(self, *extra):
+        return subprocess.run(
+            [sys.executable, str(RUNNER), "--manifest", str(self.manifest),
+             "--backend", sys.executable, str(self.backend),
+             "--output-dir", str(self.root / "out"), "--cache-dir", str(self.root / "cache"),
+             "--logs-dir", str(self.root / "logs"), *extra],
+            text=True, capture_output=True, check=False)
+
+    def test_dry_run_does_not_create_audio(self):
+        self.write_matrix([self.job("one", "Hallo")])
+        result = self.invoke("--dry-run")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertFalse((self.root / "out" / "one.wav").exists())
+
+    def test_one_failed_job_does_not_abort_following_jobs(self):
+        self.write_matrix([self.job("bad", "FAIL"), self.job("good", "Hallo")])
+        result = self.invoke()
+        self.assertEqual(result.returncode, 1)
+        self.assertTrue((self.root / "out" / "good.wav").is_file())
+        summary = json.loads((self.root / "out" / "run_manifest.json").read_text())
+        self.assertEqual(summary["failed_jobs"], 1)
+        self.assertEqual([x["status"] for x in summary["jobs"]], ["failed", "generated"])
+
+    def test_second_run_uses_cache(self):
+        self.write_matrix([self.job("one", "Hallo")])
+        self.assertEqual(self.invoke().returncode, 0)
+        second = self.invoke()
+        self.assertEqual(second.returncode, 0, second.stderr)
+        summary = json.loads((self.root / "out" / "run_manifest.json").read_text())
+        self.assertEqual(summary["jobs"][0]["status"], "cached")
+
+    def test_duplicate_job_ids_are_rejected(self):
+        self.write_matrix([self.job("same", "A"), self.job("same", "B")])
+        result = self.invoke("--dry-run")
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("Doppelte Job-ID", result.stderr)
+
+if __name__ == "__main__":
+    unittest.main()
