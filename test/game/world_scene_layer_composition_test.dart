@@ -177,9 +177,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets(
-    'S08 composes its hangout, patrol and buddy sprites with L3 cover',
-    (tester) async {
+  testWidgets('S08 composes L2 and L3 layers', (tester) async {
     final registry = _registry([
       _entry('S08_stadtpark', 'l1_base', 'cleanplate_full.webp'),
       _entry(
