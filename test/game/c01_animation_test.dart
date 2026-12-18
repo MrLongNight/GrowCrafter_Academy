@@ -104,6 +104,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 1200));
     expect(find.byKey(const Key('c01-character-modular-rig')), findsOneWidget);
+    expect(characterKey.currentState!.isActionPlaying, isFalse);
     expect(characterKey.currentState!.playAction('unknown_action'), isFalse);
   });
 
