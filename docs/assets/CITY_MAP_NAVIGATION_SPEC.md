@@ -160,15 +160,18 @@ game_assets/world/city_map/
 
 Die `source/`-Originale bleiben unverändert als nachvollziehbare Importquelle erhalten. Runtime-Dateien werden deterministisch aus ihnen erzeugt. Die vier Detailbilder und alle später eintreffenden Overlays sind optionale Paketmitglieder; ein unvollständiges Paket darf als `pending` importiert, aber nicht als vollständig oder `approved` markiert werden.
 
-### Vorgesehene Import Action
+### Erweiterung der bestehenden Asset-Actions
 
-Neue, eigenständige manuelle GitHub Action: **`ASSETS · Import City Map`** (separate Workflow-Datei; nicht die One-Scene-Action zweckentfremden).
+Der Stadtimport wird in die bestehende manuelle GitHub Action **`ASSETS · Process One Scene`** integriert. Die Action besitzt bereits getrennte Importzweige für Szenen und Character-Pakete; die Eingabe `asset_source` erhält zusätzlich `city_map`. Damit bleibt die Bedienung zentral, während der Stadtimport als isolierter Job mit eigenem Validator und Zielpfad läuft.
 
-- Quelle: ein dedizierter Google-Drive-Ordner für genau dieses Stadtpaket, Transfer über die vorhandene authentifizierte Drive-/rclone-Transfer-Infrastruktur. Workflow-Eingabe: Paketordner-ID; optional `dry_run`.
-- Die Action lädt die Dateien zunächst in einen temporären Build-Ordner, ordnet sie über ein explizites Mapping aus Dateiname/Asset-Key zu und bricht bei Mehrdeutigkeiten, fehlenden Pflichtdateien, doppelten Zuordnungen oder unbekannten Dateien nicht stillschweigend weiter.
-- Die Action erzeugt einen Importbericht mit Originalname, Asset-Key, Quellformat, Breite/Höhe, Dateigröße, SHA-256, Zielpfad und Verarbeitungsentscheidung.
-- Vor Veröffentlichung werden Bildsignaturen, tatsächliche Abmessungen, Seitenverhältnis, Alpha-Kanal, Farbraum und Dateiintegrität geprüft. Dateinamen oder die vom Nutzer beschriebene Reihenfolge gelten nicht als technische Bildprüfung.
-- Nach erfolgreicher Validierung veröffentlicht die Action Quellen, Runtime-Varianten und Manifest auf `main` in einem eigenen kleinen Commit. Sie verändert weder Szenen-Manifeste noch Scene Registry oder Save-Daten.
+- `scene`: unveränderter Szenenimport über Scene Registry, Szenenmanifest und bestehende Transfer-/Processing-Pipeline.
+- `characters`: unveränderter Character-Import über Character-Manifest, Frame-Slicing, Magenta-Keying und transparentes WebP.
+- `city_map`: separates World-Paket aus dem dedizierten Drive-Ordner `1I9XhoTxVGTqNCPG_-XgGsBpBolG0VXOH`; keine Scene-ID, keine Änderung an Scene Registry oder Save-Daten.
+- Gemeinsame Action-Abnahme: eigener Unit-Test, Dry-Run-Option, Importbericht als Workflow-Artefakt und begrenzter Commit ausschließlich unter `game_assets/world/city_map/`.
+
+Der World-Importer ordnet die elf Asset-Keys über eindeutige Quellnamen zu, prüft Bilddekodierung, 16:9-Master, Sprite-Grid-Divisibilität sowie die Master-Abmessungen der vollflächigen Occlusion-/FX-Ebenen. Er berechnet SHA-256 für Quelle und Runtime-Ausgabe. Master/Quadranten werden als WebP ausgegeben; Magenta wird bei den drei Sprite-Sheets und der Occlusion-Maske transparent gesetzt; die Occlusion bleibt PNG, die Sprite-Sheets werden lossless WebP, die schwarzen FX-Hintergründe bleiben für `BlendMode.screen` erhalten.
+
+Die bestehende Character-Verarbeitung bleibt in ihrem eigenen Branch der gemeinsamen Action und wird nicht auf World-Dateien umgebogen. Die Character-Freigabe-Action bleibt ausschließlich für Charaktere zuständig. World-Import setzt nur `imported` und `technically_validated`; visuelle Prüfung und Runtime-Freigabe bleiben ein separater manueller Gate.
 
 ### Bildverarbeitung / LOD-Regeln
 
