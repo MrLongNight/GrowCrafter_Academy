@@ -218,6 +218,20 @@ class C01AnimationLibrary {
   );
 }
 
+/// Optional scene/gameplay context carried with an animation request.
+class C01ActionContext {
+  const C01ActionContext({
+    this.targetX,
+    this.targetY,
+    this.objectId,
+  });
+
+  /// Normalized scene coordinates when a scene supplies a target.
+  final double? targetX;
+  final double? targetY;
+  final String? objectId;
+}
+
 /// Stateful playback coordinator independent of Flutter's ticker lifecycle.
 /// Call [advance] with frame deltas from a Ticker/AnimationController.
 class C01AnimationPlayer {
@@ -232,7 +246,9 @@ class C01AnimationPlayer {
   bool reducedMotion;
   C01AnimationClip? _active;
   Duration _elapsed = Duration.zero;
+  C01ActionContext? _activeContext;
 
+  C01ActionContext? get activeContext => _activeContext;
   String? get activeActionId => _active?.id;
   bool get isActionPlaying => _active != null;
 
@@ -255,14 +271,21 @@ class C01AnimationPlayer {
             priority: priority,
           );
     _elapsed = Duration.zero;
+    _activeContext = null;
     return true;
   }
 
   /// Starts a gameplay action. Looping clips must use [playClip].
-  bool playAction(String actionId, {int? priority}) {
+  bool playAction(
+    String actionId, {
+    C01ActionContext? context,
+    int? priority,
+  }) {
     final clip = clips[actionId];
     if (clip == null || clip.mode != C01ClipMode.oneShot) return false;
-    return playClip(actionId, priority: priority);
+    final started = playClip(actionId, priority: priority);
+    if (started) _activeContext = context;
+    return started;
   }
 
   void setLocomotion(C01Locomotion state) => locomotion = state;
@@ -270,6 +293,7 @@ class C01AnimationPlayer {
   /// Cancels the active one-shot without changing the persistent locomotion.
   void cancelAction() {
     _active = null;
+    _activeContext = null;
     _elapsed = Duration.zero;
   }
 
@@ -296,6 +320,7 @@ class C01AnimationPlayer {
       );
       if (complete) {
         _active = null;
+        _activeContext = null;
         _elapsed = Duration.zero;
       }
       return pose;
