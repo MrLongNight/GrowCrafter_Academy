@@ -49,7 +49,7 @@ Natürlichkeit, Verständlichkeit, Stimmkonsistenz, Emotionserkennbarkeit, deuts
 
 audio/voice_samples/tts_action_runner.py stellt einen schlanken, backend-neutralen Batch-Runner bereit:
 - JSON-Matrix mit voiceId, text, emotion, output_format und beliebigen zusätzlichen Modell-/Profilfeldern.
-- deterministischer Cache-Key über alle Jobdaten außer Job-ID und Ausgabeziel;
+- deterministischer Cache-Key über alle Jobdaten außer Job-ID und Ausgabeziel; Referenz-Audiodateien fließen zusätzlich mit ihrem SHA-256-Inhaltshash ein;
 - Resume über vorhandene Cache-Artefakte;
 - jeder Job wird isoliert ausgeführt; Fehler stoppen den Batch nicht;
 - pro Job ein Log, SHA-256 und Laufzeit; run_manifest.json wird nach jedem Job atomar aktualisiert;
@@ -85,6 +85,7 @@ python audio/voice_samples/tts_action_runner.py --manifest audio/voice_samples/t
 ## Technischer Stand nach Runner-Ausbau
 
 - Der Runner kann ein Backend einmal starten und für die gesamte Matrix offenhalten. Damit wird das Modell nicht mehr für jeden Clip neu geladen.
+- Die manuelle Action sichert erfolgreiche Job-Caches über `actions/cache` zwischen Runs; fehlgeschlagene Einzeljobs können bei erneutem manuellen Start übersprungen werden, sofern Manifest und Referenz-Audios unverändert sind.
 - Dry-run schreibt jetzt ebenfalls einen vollständigen `run_manifest.json`; damit sind Plan- und echte Runs gleichartig auswertbar.
 - Die Action bleibt ausschließlich manuell startbar. Zusätzlich prüft sie vor Installation/Modellzugriff, ob `HF_TOKEN` gesetzt ist und alle Referenzdateien vorhanden sind.
 - Die Referenzpfade in `tts_benchmark_jobs.json` sind Platzhalter. Die drei WAV-Dateien müssen vor einem autorisierten Run unter `audio/voice_samples/references/` liegen und rechtmäßig nutzbar sein.
