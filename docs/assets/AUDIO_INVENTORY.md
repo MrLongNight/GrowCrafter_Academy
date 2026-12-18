@@ -242,3 +242,13 @@ Die GitHub Actions sind in der Oberfläche einheitlich mit dem Präfix `AUDIO ·
 - Es wurden daher keine Kenney-Dateien importiert und keine Provenienz an bestehende Takes angehängt. Der Bestand bleibt unverändert: 40 SFX-QA-Dateien, davon 30 ungeklärte Quellen.
 - Der Workflow wurde mit Browser-User-Agent, Kenney-Referer und robusterem Retry-Verhalten angepasst. Der nächste automatische Lauf muss den Download erst nachweisen; ein erfolgreicher Import wird nicht vorweggenommen.
 - Alle Kandidaten bleiben QA-only; keine Hörfreigabe und keine Runtime-Übernahme.
+
+
+### Kenney-Import: Download erfolgreich, Prozessabhängigkeit fehlte (18.12.2026)
+
+- Der Folge-Run 50209132215 konnte das offizielle Kenney-Archiv laden; `unzip -t` bestätigte alle Archivmitglieder.
+- Der Importer-Schritt scheiterte anschließend beim Start von `process_audio.py`: `ModuleNotFoundError: No module named 'PIL'`. Ursache: Der Workflow installierte ffmpeg, aber nicht die in `tool/assets/requirements.txt` deklarierten Python-Abhängigkeiten (Pillow, NumPy, SciPy u. a.).
+- Korrektur: Der Workflow installiert nun vor der Audioverarbeitung `tool/assets/requirements.txt`; diese Datei ist zusätzlich im Push-Pfadfilter enthalten.
+- Es wurden bei Run 50209132215 keine QA-Audiodateien committed; Archivdownload allein gilt nicht als Import.
+- Qualitätssicherung separat erfolgreich: Run 50208958824 – alle Format-, Analyze-, Test-, Coverage- und Guardrail-Schritte grün.
+- Weiterhin keine Hörfreigabe, keine Runtime-Übernahme, keine `_OK`-Kennzeichnung. W3.3 bleibt `IN_ARBEIT`.
