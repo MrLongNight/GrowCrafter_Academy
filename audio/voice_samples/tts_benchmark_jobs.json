@@ -5,7 +5,7 @@
     {
       "id": "de_voice_a_welcome_neutral",
       "voiceId": "de_voice_a",
-      "voiceReference": "references/de_voice_a.wav",
+      "voiceReference": "audio/voice_samples/references/de_voice_a.wav",
       "model": "Kartoffelbox-v0.1",
       "model_version": "v0.1",
       "text": "Willkommen zurück. Wir prüfen gemeinsam den nächsten Schritt und nehmen uns dafür die nötige Zeit.",
@@ -21,7 +21,7 @@
     {
       "id": "de_voice_a_numbers_neutral",
       "voiceId": "de_voice_a",
-      "voiceReference": "references/de_voice_a.wav",
+      "voiceReference": "audio/voice_samples/references/de_voice_a.wav",
       "model": "Kartoffelbox-v0.1",
       "model_version": "v0.1",
       "text": "Die Temperatur liegt bei zweiundzwanzig Komma fünf Grad. Die Luftfeuchtigkeit beträgt fünfundfünfzig Prozent.",
@@ -37,7 +37,7 @@
     {
       "id": "de_voice_a_warning_neutral",
       "voiceId": "de_voice_a",
-      "voiceReference": "references/de_voice_a.wav",
+      "voiceReference": "audio/voice_samples/references/de_voice_a.wav",
       "model": "Kartoffelbox-v0.1",
       "model_version": "v0.1",
       "text": "Achtung: Der Filter ist ausgefallen. Bitte prüfe die Abluft, bevor du weitermachst.",
@@ -53,7 +53,7 @@
     {
       "id": "de_voice_b_welcome_neutral",
       "voiceId": "de_voice_b",
-      "voiceReference": "references/de_voice_b.wav",
+      "voiceReference": "audio/voice_samples/references/de_voice_b.wav",
       "model": "Kartoffelbox-v0.1",
       "model_version": "v0.1",
       "text": "Willkommen zurück. Wir prüfen gemeinsam den nächsten Schritt und nehmen uns dafür die nötige Zeit.",
@@ -69,7 +69,7 @@
     {
       "id": "de_voice_b_numbers_neutral",
       "voiceId": "de_voice_b",
-      "voiceReference": "references/de_voice_b.wav",
+      "voiceReference": "audio/voice_samples/references/de_voice_b.wav",
       "model": "Kartoffelbox-v0.1",
       "model_version": "v0.1",
       "text": "Die Temperatur liegt bei zweiundzwanzig Komma fünf Grad. Die Luftfeuchtigkeit beträgt fünfundfünfzig Prozent.",
@@ -85,7 +85,7 @@
     {
       "id": "de_voice_b_warning_neutral",
       "voiceId": "de_voice_b",
-      "voiceReference": "references/de_voice_b.wav",
+      "voiceReference": "audio/voice_samples/references/de_voice_b.wav",
       "model": "Kartoffelbox-v0.1",
       "model_version": "v0.1",
       "text": "Achtung: Der Filter ist ausgefallen. Bitte prüfe die Abluft, bevor du weitermachst.",
@@ -101,7 +101,7 @@
     {
       "id": "de_voice_c_welcome_neutral",
       "voiceId": "de_voice_c",
-      "voiceReference": "references/de_voice_c.wav",
+      "voiceReference": "audio/voice_samples/references/de_voice_c.wav",
       "model": "Kartoffelbox-v0.1",
       "model_version": "v0.1",
       "text": "Willkommen zurück. Wir prüfen gemeinsam den nächsten Schritt und nehmen uns dafür die nötige Zeit.",
@@ -117,7 +117,7 @@
     {
       "id": "de_voice_c_numbers_neutral",
       "voiceId": "de_voice_c",
-      "voiceReference": "references/de_voice_c.wav",
+      "voiceReference": "audio/voice_samples/references/de_voice_c.wav",
       "model": "Kartoffelbox-v0.1",
       "model_version": "v0.1",
       "text": "Die Temperatur liegt bei zweiundzwanzig Komma fünf Grad. Die Luftfeuchtigkeit beträgt fünfundfünfzig Prozent.",
@@ -133,23 +133,7 @@
     {
       "id": "de_voice_c_warning_neutral",
       "voiceId": "de_voice_c",
-      "voiceReference": "references/de_voice_c.wav",
-      "model": "Kartoffelbox-v0.1",
-      "model_version": "v0.1",
-      "text": "Achtung: Der Filter ist ausgefallen. Bitte prüfe die Abluft, bevor du weitermachst.",
-      "emotion": "neutral",
-      "emotionProfile": {
-        "exaggeration": 0.5,
-        "cfg_weight": 0.5,
-        "temperature": 0.8
-      },
-      "output_format": "wav",
-      "seed": 42
-    },
-    {
-      "id": "de_voice_a_warning_neutral",
-      "voiceId": "de_voice_a",
-      "voiceReference": "references/de_voice_a.wav",
+      "voiceReference": "audio/voice_samples/references/de_voice_c.wav",
       "model": "Kartoffelbox-v0.1",
       "model_version": "v0.1",
       "text": "Achtung: Der Filter ist ausgefallen. Bitte prüfe die Abluft, bevor du weitermachst.",
@@ -165,7 +149,7 @@
     {
       "id": "de_voice_a_warning_friendly_encouraging",
       "voiceId": "de_voice_a",
-      "voiceReference": "references/de_voice_a.wav",
+      "voiceReference": "audio/voice_samples/references/de_voice_a.wav",
       "model": "Kartoffelbox-v0.1",
       "model_version": "v0.1",
       "text": "Achtung: Der Filter ist ausgefallen. Bitte prüfe die Abluft, bevor du weitermachst.",
@@ -181,7 +165,7 @@
     {
       "id": "de_voice_a_warning_curious_surprised",
       "voiceId": "de_voice_a",
-      "voiceReference": "references/de_voice_a.wav",
+      "voiceReference": "audio/voice_samples/references/de_voice_a.wav",
       "model": "Kartoffelbox-v0.1",
       "model_version": "v0.1",
       "text": "Achtung: Der Filter ist ausgefallen. Bitte prüfe die Abluft, bevor du weitermachst.",
@@ -197,7 +181,7 @@
     {
       "id": "de_voice_a_warning_concerned_serious",
       "voiceId": "de_voice_a",
-      "voiceReference": "references/de_voice_a.wav",
+      "voiceReference": "audio/voice_samples/references/de_voice_a.wav",
       "model": "Kartoffelbox-v0.1",
       "model_version": "v0.1",
       "text": "Achtung: Der Filter ist ausgefallen. Bitte prüfe die Abluft, bevor du weitermachst.",
@@ -213,7 +197,7 @@
     {
       "id": "de_voice_a_warning_firm_angry",
       "voiceId": "de_voice_a",
-      "voiceReference": "references/de_voice_a.wav",
+      "voiceReference": "audio/voice_samples/references/de_voice_a.wav",
       "model": "Kartoffelbox-v0.1",
       "model_version": "v0.1",
       "text": "Achtung: Der Filter ist ausgefallen. Bitte prüfe die Abluft, bevor du weitermachst.",
@@ -229,7 +213,7 @@
     {
       "id": "de_voice_a_tag_haha",
       "voiceId": "de_voice_a",
-      "voiceReference": "references/de_voice_a.wav",
+      "voiceReference": "audio/voice_samples/references/de_voice_a.wav",
       "model": "Kartoffelbox-v0.1",
       "model_version": "v0.1",
       "text": "Das war wirklich nicht zu fassen. <haha> Ich kann kaum glauben, dass das gerade passiert ist.",
@@ -245,7 +229,7 @@
     {
       "id": "de_voice_a_tag_chuckle",
       "voiceId": "de_voice_a",
-      "voiceReference": "references/de_voice_a.wav",
+      "voiceReference": "audio/voice_samples/references/de_voice_a.wav",
       "model": "Kartoffelbox-v0.1",
       "model_version": "v0.1",
       "text": "Na, das ist ja eine interessante Lösung. <chuckle> Darauf wäre ich nicht gekommen.",
@@ -261,7 +245,7 @@
     {
       "id": "de_voice_a_tag_wow",
       "voiceId": "de_voice_a",
-      "voiceReference": "references/de_voice_a.wav",
+      "voiceReference": "audio/voice_samples/references/de_voice_a.wav",
       "model": "Kartoffelbox-v0.1",
       "model_version": "v0.1",
       "text": "Warte mal ... <wow> Das sieht ja wirklich beeindruckend aus.",
@@ -277,7 +261,7 @@
     {
       "id": "de_voice_a_tag_hmm_neugierig",
       "voiceId": "de_voice_a",
-      "voiceReference": "references/de_voice_a.wav",
+      "voiceReference": "audio/voice_samples/references/de_voice_a.wav",
       "model": "Kartoffelbox-v0.1",
       "model_version": "v0.1",
       "text": "Das ist ungewöhnlich. <hmm_neugierig> Was passiert wohl beim nächsten Schritt?",
@@ -293,7 +277,7 @@
     {
       "id": "de_voice_a_tag_hmph",
       "voiceId": "de_voice_a",
-      "voiceReference": "references/de_voice_a.wav",
+      "voiceReference": "audio/voice_samples/references/de_voice_a.wav",
       "model": "Kartoffelbox-v0.1",
       "model_version": "v0.1",
       "text": "Ach, wirklich? <hmph> Das hätte nun wirklich nicht sein müssen.",
@@ -309,7 +293,7 @@
     {
       "id": "de_voice_a_tag_huh",
       "voiceId": "de_voice_a",
-      "voiceReference": "references/de_voice_a.wav",
+      "voiceReference": "audio/voice_samples/references/de_voice_a.wav",
       "model": "Kartoffelbox-v0.1",
       "model_version": "v0.1",
       "text": "Moment ... <huh> Habe ich das gerade richtig gesehen?",
@@ -325,7 +309,7 @@
     {
       "id": "de_voice_a_tag_ohhh",
       "voiceId": "de_voice_a",
-      "voiceReference": "references/de_voice_a.wav",
+      "voiceReference": "audio/voice_samples/references/de_voice_a.wav",
       "model": "Kartoffelbox-v0.1",
       "model_version": "v0.1",
       "text": "Oh, jetzt verstehe ich es! <ohhh> So ergibt das Ganze endlich Sinn.",
