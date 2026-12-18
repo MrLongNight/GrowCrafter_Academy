@@ -14,8 +14,8 @@ Diese Inventur umfasst ausschließlich **Game-Audio**: UI-Sounds, Gameplay-SFX, 
 | Bereich | Bestand | Status | Einordnung |
 |---|---:|---|---|
 | UI-/Gameplay-SFX | 40 OGG | 40 × QA | Vorhanden, noch nicht hör-/mixfreigegeben; QA-Ausgaben zusammen 0,40 MiB |
-| Davon Basis-SFX | 10 OGG | QA | 6 UI, Level-up, Hebel, 2 Wasser |
-| Zusätzliche SFX (ältere Zuordnung: Kenney, unbelegt) | 30 OGG | QA / Lizenz ungeklärt | 15 Schritte, 8 Glas-Impacts, 4 Türschließer, 3 Soft-Fall; kein passender Import-/Downloadbeleg im aktuellen Quellenmanifest |
+| Davon Basis-SFX | 10 OGG | QA | 6 UI, Level-up, Hebel, 2 Wasser; Herkunft für alle 10 einzeln in assets_meta.json dokumentiert (CC0) |
+| Zusätzliche SFX (ältere Zuordnung: Kenney, unbelegt) | 30 OGG | QA / Lizenz ungeklärt | 15 Schritte, 8 Glas-Impacts, 4 Türschließer, 3 Soft-Fall; keine belastbare Datei-zu-Quelle-Zuordnung |
 | Original-Musik | 5 OGG | 5 × QA | Eigene prozedurale Tracks; zusammen 34,59 MiB QA / 43,02 MiB NEW; 2.496 s (41:36 min) Gesamtspielzeit; Hör-/Loop-Abnahme offen |
 | Geräteklänge | 0 nachweisbare Quell-Metadatensätze | fehlt | Kein Gerätepaket in game_assets/audio/equipment/ nachgewiesen |
 | Szenen-Ambience | 0 freigegebene Beds | fehlt | Roomtone und Growroom-/Geräte-Loops offen |
@@ -24,7 +24,7 @@ Diese Inventur umfasst ausschließlich **Game-Audio**: UI-Sounds, Gameplay-SFX, 
 
 **Wichtig zum Status:** Die 40 SFX und 5 Musikdateien stehen in ihren assets_meta.json-Dateien auf QA; sie sind keine _OK-Freigaben. Der Runtime-Manifestbestand enthält derzeit keine Audioeinträge; in `game_assets/runtime/audio/{sfx,music,equipment}` liegen nur `.gitkeep`-Dateien, keine Audio-Binaries. Die im Lizenzregister erwähnten `game_assets/runtime/audio/music/variants/*.ogg` sind im aktuell geprüften Runtime-Verzeichnis nicht als Dateien nachgewiesen und werden deshalb nicht in die 5 QA-Quelltracks eingerechnet. `pubspec.yaml` deklariert die Runtime-Ordner, aber die Audio-Unterordner enthalten derzeit keine nachgewiesenen freigegebenen Tracks.
 
-**Metadaten-/Lizenzlücke (Audit 18.12.2026):** Die aktuellen `assets_meta.json`-Einträge enthalten technische Felder (Datei, Dauer, Sample-Rate, Kanäle, Codec, Lautheit/Peak, SHA-256, Status), aber keine individuellen Felder für `source`, `creator`, `license` und `attribution`. Die Lizenzgrundlagen stehen teils zentral in `docs/legal/licenses.md` und Lizenztexten im Archiv bzw. Audioordner. Vor einer `_OK`-Promotion muss jede Datei eindeutig auf ihren Herkunftsnachweis abgebildet werden; ein bloßer CC0-Lizenztext im Ordner belegt nicht automatisch die Lizenz jeder einzelnen Audiodatei. Alle 45 vorhandenen QA-Dateien bleiben bis dahin gesperrt. Zusätzlich ist die ältere Kenney-Zuordnung für 30 SFX nicht durch den aktuellen Downloadnachweis belegt; diese 30 sind lizenzseitig ausdrücklich ungeklärt.
+**Metadaten-/Lizenz-Audit (18.12.2026, aktualisiert):** game_assets/audio/sfx/assets_meta.json enthält jetzt für alle 40 SFX ein eigenes provenance-Objekt. 8 PixelArtVFX-Sounds und 2 Wasser-Sounds sind mit Quelle, Creator, CC0-1.0, Lizenz-URL und Evidenz zugeordnet. Die übrigen 30 Takes (15 Schritte, 8 Glas, 4 Tür, 3 Soft-Fall) sind ausdrücklich unresolved; sie bleiben QA-only. Die Prüfung bezieht sich auf die Quellenbelege im Repo/Lizenzregister und ersetzt keine rechtliche Einzelprüfung oder Hörfreigabe. Der Audio-Validator prüft nun, dass jede SFX-Metadatenzeile Provenienz enthält, verifizierte Einträge die Pflichtfelder besitzen und ungeklärte Dateien nicht _OK sein dürfen. Alle 40 Dateien bleiben _QA; SHA-256/Formatdaten sind technische Nachweise, keine Hörfreigabe.
 
 ## 3. Bereits vorhandene Dateien – gruppiert
 
@@ -38,7 +38,7 @@ Diese Inventur umfasst ausschließlich **Game-Audio**: UI-Sounds, Gameplay-SFX, 
 - **Glas (8):** 5 leichte und 3 schwere Glas-Impacts.
 - **Soft-Fall (3):** kurze Fall-/Rutsch-Akzente.
 
-Die 30 zusätzlichen SFX haben derzeit keine belastbare Datei-zu-Quelle-Zuordnung: `audio-downloads.json` dokumentiert Kenney Interface Sounds nur als nicht importierte Kandidaten und führt kein passendes Footstep-/Glass-/Door-/Fall-Paket. Die Lizenzzuordnung ist daher ungeklärt; vor einer `_OK`-Promotion muss der tatsächliche Ursprung belegt werden. Alle 40 SFX benötigen zusätzlich Hör-/Mixprüfung; die 10 Basis-SFX ggf. Zuschnitt.
+Die 30 zusätzlichen SFX haben weiterhin keine belastbare Datei-zu-Quelle-Zuordnung: das vorhandene Kenney-Interface-Paket ist nur Kandidat und belegt diese Takes nicht. Ihre Herkunft muss vor jeder Freigabe geklärt werden. Die 10 Basis-SFX sind anhand der hinterlegten CC0-Belege zugeordnet, benötigen aber ebenfalls Hör-/Mixprüfung; Wasser-Pour muss für kurze Trigger geschnitten werden. Alle 40 SFX bleiben _QA.
 
 ### Musik (5 × QA)
 
@@ -66,7 +66,10 @@ Die fünf vorhandenen Musikdateien sind QA-Kandidaten und werden nicht als freig
 | AUD-P0-04 | Rohr-Abluftventilator: Start, Low, Mid, High, Stop | Muss klar anders klingen als Clip-Ventilator |
 | AUD-P0-05 | Gießen: kurzer Start, kurze Gießsegmente, Stopp, Wasser auf Erde, einzelne Tropfen | Vorhandenes langes water_pour in kurze, gut triggerbare Segmente aufteilen |
 | AUD-P0-06 | Grow-Controller: Taster, Drehregler-Rasten, Bestätigungs-/Warn-Piep, Relais | Für Controller-Feature; nur bei tatsächlicher UI-/Geräteinteraktion abspielen |
-| AUD-P0-07 | Schritt-Surface-Check | Vorhandene 15 Takes anhören; nur fehlende im Spiel genutzte Untergründe (z. B. Fliese/Kies) ergänzen |
+| AUD-P0-07 | Schritt-Surface-Check | Vorhandene 15 Takes technisch/hörseitig prüfen; Herkunft für alle 15 klären; extrem kurze Takes (ca. 0,05–0,11 s) auf abgeschnittene Transienten prüfen; nur tatsächlich genutzte Untergründe ergänzen |
+| AUD-P0-08 | Ernteschnitt / Schere | Mehrere kurze, natürliche Snips für den bereits verdrahteten Harvest-Cue; noch keine Runtime-Quelle vorhanden |
+| AUD-P0-09 | Dünger-/Pflanzenaktion | Kurzer, triggerbarer Dosier-/Pour-One-Shot passend zum vorhandenen Fertilizer-Cue; vorhandene UI-/Wasserassets nicht zweckentfremden |
+| AUD-P0-10 | Zelt-Zipper | Open/Close kurz/long, Stoff/Klett nur soweit durch tatsächliche Interaktion benötigt; Cue ist verdrahtet, passende Quellen fehlen |
 
 ### P1 – Pflege, Ernte und Szenen
 
@@ -183,3 +186,13 @@ Die GitHub Actions sind in der Oberfläche einheitlich mit dem Präfix `AUDIO ·
 - Lizenz: kommerzielle Nutzung schriftlich nachvollziehbar; CC0 bevorzugt. CC-BY nur mit vollständiger Attribution im Lizenzregister.
 - Hörfreigabe auf Smartphone-Lautsprecher und Kopfhörern vor _OK.
 - Nur _OK wird in den Runtime-Ordner synchronisiert.
+
+
+## 10. W3.3 – SFX-Quellen- und Lizenz-Audit (18.12.2026)
+
+- Bestand im GitHub-Tree game_assets/audio/sfx/: 40 *_QA.ogg plus 40 zugehörige __oneshot_NEW.ogg; keine freigegebenen Runtime-Binaries.
+- Provenienz in assets_meta.json: 8 PixelArtVFX-SFX und 2 Uncommon Ear/Freesound-Wasser-SFX nachvollziehbar als CC0-1.0 dokumentiert; 30 ältere Takes explizit ungeklärt.
+- Technische Metadaten: 44,1 kHz, Mono, Vorbis, SHA-256 für alle 40 QA-Dateien. Mehrere Schritt-/Türtakes sind auffällig kurz; Hörprüfung auf abgeschnittene Transienten ist Pflicht.
+- Import-Actions: audio-import-cc0-sfx.yml und audio-import-water-sfx.yml sind im Repo bereits umgesetzt und die zugehörigen Quellbestände liegen vor. audio-download-cc0-sources.yml ist nur Download-/Review, audio-collect-review-candidates.yml liefert Kandidaten, keine Runtime-Freigaben. Der aktuelle GitHub-Connector stellt keinen Workflow-Dispatch bereit; diese manuellen Actions konnten aus diesem Chat nicht gestartet werden.
+- P0-Lücken: Zipper open/close, Stoff/Klett, Clip-/Rohrlüfter-Aktionen und Geräte-Loops, Grow-Controller-Taster/Regler/Relais/Piepser, mehrere Scheren-Snips, kurze triggerbare Gießsegmente sowie belastbar lizenzierte/gehörgeprüfte Footsteps.
+- Provenienz-Validator und Regressionstests sind committed; CI muss die Tests noch ausführen. Kein _QA wurde zu _OK hochgestuft.
