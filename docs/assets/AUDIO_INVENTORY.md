@@ -320,3 +320,6 @@ Dieser Eintrag ersetzt für den aktuellen Stand die früheren Abschnitte, die de
 
 
 **Open-Source-Generierung geprüft:** MOSS-SoundEffect v2.0 (Apache-2.0) ist technisch der passende Text-to-SFX-Kandidat, benötigt laut offizieller Inferenzanleitung aber CUDA. Standard-GitHub-Runner stellen keine GPU bereit; GPU-Larger-Runner sind kostenpflichtige Team-/Enterprise-Cloud-Angebote. Die ZeroGPU-Demo erfordert einen HF-Token und verbraucht dessen Kontingent. Daher keine kostenlose, zuverlässige automatische MOSS-Batchgenerierung über Standard-GitHub Actions.
+
+
+**Finaler Sonniss-2026-Kataloglauf:** 347 Tracklist-Einträge; fünf ZIP-Central-Directories per HTTP Range; 0 Audio-Bytes und 0 vollständige Archive geladen. Nach Filterkorrektur 14 Treffer / 11 Metadaten-Kandidaten. Abdeckung: Stoff/Klett 4, Controller/Schalter 4, Wasser 2, Schere 1. Unabgedeckt: Zipper, echte Lüftergeräusche, Dünger-Dosierung. Katalog: docs/assets/sonniss_gdc_catalog.json. Keine Runtime-Promotion, keine Audio-Binaries im öffentlichen Repo.
