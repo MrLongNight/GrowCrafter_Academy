@@ -50,6 +50,25 @@ void main() {
       expect(player.advance(Duration.zero), C01Pose.neutral);
     });
 
+
+    test('looping clips remain active and wrap their normalized time', () {
+      final loop = C01AnimationClip(
+        id: 'loop_test',
+        duration: const Duration(milliseconds: 400),
+        mode: C01ClipMode.loop,
+        keyframes: const [
+          C01Keyframe(0, C01Pose.neutral, easing: c01Linear),
+          C01Keyframe(1, C01Pose(rightArm: 1), easing: c01Linear),
+        ],
+      );
+      final player = C01AnimationPlayer(clips: {'loop_test': loop});
+      expect(player.playClip('loop_test'), isTrue);
+      expect(player.advance(const Duration(milliseconds: 200)).rightArm, 0.5);
+      expect(player.advance(const Duration(milliseconds: 400)).rightArm, 0.5);
+      expect(player.isActionPlaying, isTrue);
+      expect(player.playAction('loop_test'), isFalse);
+    });
+
     test('higher priority action replaces a lower priority action', () {
       final player = C01AnimationPlayer();
 
@@ -120,8 +139,8 @@ void main() {
   test('MVP action library includes core gameplay interactions', () {
     expect(
       C01AnimationLibrary.clips.keys,
-      containsAll(['turn', 'interact_reach', 'inspect', 'use_tool', 'water',
-        'plant_seed', 'harvest', 'celebrate', 'react']),
+      containsAll(['turn', 'face_target', 'interact_reach', 'inspect', 'use_tool',
+        'water', 'plant_seed', 'harvest', 'carry', 'place', 'celebrate', 'react']),
     );
   });
 }
