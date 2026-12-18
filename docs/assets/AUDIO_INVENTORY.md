@@ -42,7 +42,11 @@ Footsteps werden als wiederholbare Schritt-Einzelereignisse erstellt. Pro Oberfl
 - **Nach Ergänzung der Welt-Oberflächen:** 8 Footstep-Datensätze insgesamt (je 2 für Holz, Beton, Laminat und Kies; zusammen mit 10 Original-SFX dann 18 Audio-QA-Datensätze), sofern die neuen Oberflächen in den jeweiligen Szenen tatsächlich ausgelöst werden.
 - Laminat und Kies sind Bedarf, aber noch keine vorhandenen oder freigegebenen Dateien.
 
-## 3. Bewusste Ausschlüsse
+## 3. Externe Quellenrecherche
+
+Die geprüften Freesound-Kandidaten, direkten Originalseiten-Links, Creator-Angaben und recherchierten Lizenzhinweise stehen zentral in [`FREESOUND_SOURCES.md`](FREESOUND_SOURCES.md). Das Register unterscheidet ausdrücklich zwischen recherchierten Kandidaten und tatsächlich importierten Dateien. Vor jedem Import sind Lizenz und Download erneut auf der Originalseite zu prüfen; CC BY benötigt vollständige Attribution, CC BY-NC ist ausgeschlossen. Derzeit sind die Freesound-Kandidaten noch nicht als heruntergeladene Repository-Assets zu zählen.
+
+## 4. Bewusste Ausschlüsse
 
 - Keine Gras-Footsteps, weil kein eigener relevanter Spielbereich definiert ist.
 - Keine separaten Tür-, Glas-, Fall-, Ernte-, Dünger-, Controller- oder generischen Geräte-Cues ohne konkreten MVP-Trigger.
@@ -50,7 +54,7 @@ Footsteps werden als wiederholbare Schritt-Einzelereignisse erstellt. Pro Oberfl
 - Keine Musik, Radio, Voice/TTS oder generischen Ambience-Loops im MVP-Audio-Bestand.
 - Keine Soundvarianten nur um die Inventarliste zu füllen.
 
-## 4. Erzeugung und Hörprobe
+## 5. Erzeugung und Hörprobe
 
 Einzige aktive Pipeline: `.github/workflows/audio-build-original-mvp-sfx.yml`  
 GitHub-Anzeigename: **AUDIO · Build Original MVP SFX Candidates**
@@ -59,7 +63,7 @@ Die Pipeline erzeugt die zehn projekt-eigenen SFX, verarbeitet sie zu QA-OGG, do
 
 Alle Kandidaten bleiben QA. Keine Datei erhält `_OK`; keine Runtime-Promotion ohne ausdrückliche Hörfreigabe des Nutzers.
 
-## 5. Architektur und Qualitätsregeln
+## 6. Architektur und Qualitätsregeln
 
 - Vier unabhängige SFX-Player und die bestehende Round-Robin-Zuteilung bleiben erhalten.
 - Mono, 44,1 kHz, OGG/Vorbis für die aktuellen One-Shot-QA-Dateien.
