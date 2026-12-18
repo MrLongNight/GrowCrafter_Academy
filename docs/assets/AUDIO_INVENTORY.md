@@ -66,5 +66,6 @@ Alle Kandidaten bleiben QA. Keine Datei erhält `_OK`; keine Runtime-Promotion o
 - Generatoren müssen deterministisch sein: gleicher Seed + gleiche Version = identische Quelldatei.
 - Foley wird aus mehreren physikalisch plausiblen Schichten aufgebaut (Transient, Materialgeräusch, Resonanz/Abklingen), nicht aus einem einzelnen Dauerton.
 - Jede Familie erhält passende Hüllkurve, Frequenzverteilung und Dauer; keine pauschale Einheits-Hüllkurve.
-- Technische QA prüft Dauer, Stille, Peak/Headroom, Hashes und Regressionen. Hörfreigabe bleibt ausschließlich beim Nutzer.
+- Technische QA prüft Dauer, Stille, Peak/Headroom, Hashes und Regressionen. One-Shots werden RMS-basiert auf -22 dBFS ausgesteuert, mit maximal +18 dB Verstärkung und -3 dBFS Peak-Ceiling; das verhindert, dass sehr kurze Klick-Transienten im Verhältnis zu längeren Foley-Cues überbetont werden.
+- Die CI führt Generator- und Audio-Prozessor-Regressionstests gemeinsam aus. Hörfreigabe bleibt ausschließlich beim Nutzer.
 - Laminat- und Kies-Footsteps benötigen eigene lizenzgeprüfte Quellen oder eigenständige Foley-Generierung plus eigene QA-Takes; sie dürfen nicht durch Holz ersetzt werden.
