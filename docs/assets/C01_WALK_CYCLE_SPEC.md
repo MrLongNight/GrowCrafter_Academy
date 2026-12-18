@@ -63,3 +63,39 @@ Beim Tap-to-Walk muss C01 als tatsächlich gehende Figur erkennbar sein. Eine re
 6. Quality-CI und Android-APK-Build müssen grün sein. Abschließend Sichtprüfung auf einem realen Android-Gerät im Landscape.
 
 **Nicht Teil dieses MVP-Schritts:** 3/4-, Seiten- oder Rückansicht, Charaktereditor, Outfit-Varianten und vollständiges universelles Skelett-Rig.
+
+## Produktionsbrief – MVP-Walkcycle als Full-Body-Frames (2026-12-18)
+
+**Produktionsentscheidung:** Für den MVP werden sechs vollständige Frontansichten produziert. Die modulare Ergänzung des bestehenden 81er-Bestands ist dafür nicht erforderlich und wird nicht als Voraussetzung behandelt. Diese Entscheidung folgt der bevorzugten Produktionsvariante oben und vermeidet eine Animation auf Basis ungeklärter anatomischer Anschlüsse.
+
+### Verbindliche Frame-Lieferung
+
+| Datei-ID (QA-Kandidat) | Pose und sichtbare Aktion |
+|---|---|
+| `c01_walk_f01_front` | Linker Fuß klar vorne im Bodenkontakt, rechter Fuß hinten; rechter Arm vorne. |
+| `c01_walk_f02_front` | Gewicht auf links, linkes Bein trägt; leichte natürliche Kompression, Arme passieren neutral. |
+| `c01_walk_f03_front` | Rechtes Bein passiert das linke Standbein; linke Armbewegung schwingt nach vorne. |
+| `c01_walk_f04_front` | Rechter Fuß klar vorne im Bodenkontakt, linker Fuß hinten; linker Arm vorne. |
+| `c01_walk_f05_front` | Gewicht auf rechts, rechtes Bein trägt; leichte natürliche Kompression, Arme passieren neutral. |
+| `c01_walk_f06_front` | Linkes Bein passiert das rechte Standbein; rechte Armbewegung schwingt nach vorne. |
+
+### Konsistenz- und Exportvorgaben
+
+- Jeder Frame zeigt dieselbe vollständige Figur in unveränderter Frontkamera, Kleidung, Frisur, Gesichtsidentität, Proportion und Zeichenstil der freigegebenen Referenz `character_c01_full_front_reference`.
+- Pro Frame genau eine Pose; keine Kontaktbögen, Montage, Beschriftungen, Schatteneffekte oder Szenenhintergründe.
+- Einheitliche logische Canvas 1000×1000 px, transparentes RGBA/Alpha, Figur proportional und vollständig innerhalb der Fläche. Identische Skalierung und horizontale Zentrierung.
+- Die Fußkontaktlinie muss zwischen den Frames stabil bleiben. In F01/F04 ist der jeweils vordere Fuß klar belastet; in F02/F05 bleibt der Standfuß optisch verankert.
+- Arme und Beine müssen anatomisch eindeutig alternieren. Keine zusätzliche Gliedmaßen, keine verschmolzenen Hände/Füße, keine wechselnden Kleidungsdetails, keine Spiegelung einzelner Körperteile.
+- Kleine natürliche Schwerpunktbewegung ist zulässig; Kopfgröße, Rumpfbreite und Silhouette dürfen nicht driften.
+- Bevorzugte Lieferung: verlustfreie PNG-Quellen mit Alpha und – falls verfügbar – editierbare Quelldatei. WebP wird erst im reproduzierbaren Export erzeugt.
+- Vorläufige Ablage ausschließlich als QA-Material unter `game_assets/sprites/characters/C01_character-male/walkcycle_candidates/`; Dateinamen mit Frame-ID und Suffix `_QA`. Keine Runtime-Kopie und keine Änderung bestehender `*_OK`-Assets oder des Runtime-Manifests.
+
+### Abnahmefolge
+
+1. Alle sechs Kandidaten gegen die Full-Body-Referenz auf Identität, Maßstab, Canvas, Alpha und Bodenanker prüfen.
+2. F01–F06 als Sequenz bei 8 FPS abspielen; besonders Kontaktwechsel F01→F04 und Loop F06→F01 prüfen.
+3. Checkerboard- und tatsächliche WorldStage-Größenprüfung durchführen; Fußschlupf, Silhouettensprünge und Gliedmaßenfehler dokumentieren.
+4. Erst nach menschlicher Sichtfreigabe Runtime-WebPs exportieren, Manifest-Metadaten ergänzen und Renderer-Integration beginnen.
+5. Quality-CI und Android-Build müssen auf demselben Integrationsstand erfolgreich sein, bevor ein In-Game-Test angefragt wird.
+
+**Abgrenzung:** Die sechs Full-Body-Frames sind der MVP-Pfad. Separate linke/rechte modulare Arme, Beine, ein Front-Schuhpaar und ein neutraler modularer Torso bleiben ein optionaler späterer Rig-Ausbau. Sie sind weder jetzt zu erzeugen noch aus vorhandenen generischen Teilen zu spiegeln. `rig_blueprint.json` bleibt bis zu einer eigenständigen, belegten Kalibrierung `renderReady=false`.
