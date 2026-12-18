@@ -36,6 +36,17 @@ final class _Fake implements AudioBackend {
 }
 
 void main() {
+  test('allocates SFX voices round-robin without reusing the active slot first', () {
+    final allocator = SfxVoiceAllocator(voiceCount: 3);
+    expect(
+      List<int>.generate(7, (_) => allocator.acquire()),
+      [0, 1, 2, 0, 1, 2, 0],
+    );
+  });
+
+  test('rejects an empty SFX voice pool', () {
+    expect(() => SfxVoiceAllocator(voiceCount: 0), throwsArgumentError);
+  });
   test(
     'plays bundled cue (including _oneshot stems), skips missing/muted',
     () async {
