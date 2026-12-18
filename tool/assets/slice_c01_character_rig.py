@@ -130,6 +130,11 @@ def contain_max(image: Image.Image, maximum: int) -> Image.Image:
     return image.resize(size, Image.Resampling.LANCZOS)
 
 
+def scale_face(image: Image.Image, scale: float) -> Image.Image:
+    size = (max(1, round(image.width*scale)), max(1, round(image.height*scale)))
+    return image.resize(size, Image.Resampling.LANCZOS)
+
+
 def save_preview(items: list[tuple[str, Image.Image]], path: Path) -> None:
     cols, cell_w, cell_h, label_h = 9, 180, 150, 24
     rows = (len(items) + cols - 1) // cols
@@ -179,10 +184,17 @@ def main() -> None:
         face_specs[spec["sheet"]].append(spec)
     for sheet_name, specs in face_specs.items():
         cells = face_cells(source_images[sheet_name], keyed[sheet_name], cfg["cropPaddingPx"])
+        view = sheet_name.removeprefix("face_parts_")
+        head_width = cfg["faceScale"]["headWidthsPx"][sheet_name]
+        neutral_eyes_width = cfg["faceScale"][sheet_name]["neutralEyesRawWidth"]
+        head_factor = cfg["faceScale"][sheet_name]["headWidthFactor"]
+        face_scale = (head_width * head_factor) / neutral_eyes_width
         for spec in specs:
             cell = spec["projectionCell"]
             index = cell["row"] * 4 + cell["column"]
-            outputs.append((spec["id"], cells[index]))
+            # One scale per perspective: eyes and mouths retain their raw aspect ratio.
+            scaled = scale_face(cells[index], face_scale)
+            outputs.append((spec["id"], scaled))
 
     expected = cfg["output"]["spriteCount"]
     if len(outputs) != expected or len({name for name, _ in outputs}) != expected:
