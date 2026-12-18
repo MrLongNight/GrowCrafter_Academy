@@ -37,7 +37,7 @@ jobs:
         run: python -m unittest -v test_sync_ok_to_runtime
 
       - name: Promote all explicitly approved assets
-        run: python tool/assets/sync_ok_to_runtime.py --root game_assets --runtime game_assets/runtime --pubspec pubspec.yaml --skip-dart-check --strict
+        run: python tool/assets/sync_ok_to_runtime.py --root game_assets --runtime game_assets/runtime --pubspec pubspec.yaml --skip-dart-check --strict --scene-ids S05_stadtstrasse_01 S06_stadtstrasse_02 S08_stadtpark
 
       - name: Verify approved scene batches
         run: |
