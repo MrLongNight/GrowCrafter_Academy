@@ -1,0 +1,2811 @@
+{
+  "schema_version": "3.0.0",
+  "character_id": "C01_character-male",
+  "project": "GrowCrafter Academy",
+  "target_standing_height_px": 480,
+  "reference_canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "raw_sheet_resolution": {
+    "width": 2720,
+    "height": 1530
+  },
+  "coordinate_convention": {
+    "y_axis": "down_positive",
+    "rotation_positive": "clockwise_in_screen_space",
+    "default_facing": "right",
+    "flip_x_for_left": true,
+    "ground_y": 0.0,
+    "notes": "In Flutter/Flame (Y-down) bei Blickrichtung rechts: negativer Winkel dreht Gliedmassen nach VORN/OBEN, positiver Winkel dreht nach HINTEN/UNTEN."
+  },
+  "rendering_rules": {
+    "architecture": "single_component_forward_kinematics_plus_flat_z_render",
+    "do_not_use_nested_sprite_components": true,
+    "reason": "In Flame rendern Kind-Components immer ueber ihrem Parent; daher wuerden arm_back und leg_back vor torso/pelvis erscheinen. FK berechnet worldPos/worldAngle, render(Canvas) zeichnet flach sortiert nach z_index.",
+    "back_limb_tint_hex": "#CFCFCF",
+    "back_limb_blend_mode": "modulate",
+    "ground_clamp_enabled": true,
+    "ground_clamp_bones": [
+      "leg_front_shoe",
+      "leg_back_shoe"
+    ]
+  },
+  "slicing_rules": {
+    "do_not_use_naive_equal_grid_split": true,
+    "reason": "Sprites ueberschreiten strikte W/cols und H/rows Linien. Immer Connected-Components (body/head_hands/hands_ext_*) bzw. Projektions-Luecken (face_parts_*) oder direkt bbox_2720x1530 aus sprites nutzen.",
+    "chroma_key_hex": "#FF00FF",
+    "chroma_key_method": "float32_global_magenta_key_plus_2px_edge_despill",
+    "preserve_outline_hex": "#3B2A20",
+    "trim_padding_px": 4,
+    "output_format": "png",
+    "chroma_key_notes": "Global #FF00FF removal (instead of border-only flood fill) so enclosed finger loops like hand_pinch / hand_grip / hand_touch_pinch_zoom have clean transparent inner holes.",
+    "original_source_output_format": "webp",
+    "format_note": "Importpaket liefert alle 81 Einzel-Assets und 7 Sheets als verlustfreie transparente PNGs (gemaess Neugenerierungs-Vorgabe); alle kalibrierten Geometrie-, Pivot-, BBox-, Skalierungs-, Z-Index- und Animationswerte aus C01_character-male_rig_calibrated.json (v3.0.0) bleiben 100 % unveraendert."
+  },
+  "sheets": {
+    "body": {
+      "filename": "C01_character-male_body__grid3x3__raw_NEW.png",
+      "repo_path": "game_assets/sprites/charaktere/C01_character-male/C01_character-male_body__grid3x3__raw_NEW.png",
+      "slice_method": "connected_components",
+      "grid": [
+        3,
+        3
+      ],
+      "package_path": "sheets/C01_character-male_body__grid3x3__raw_NEW.png",
+      "background": "transparent_rgba"
+    },
+    "head_hands": {
+      "filename": "C01_character-male_head_hands__grid4x2__raw_NEW.png",
+      "repo_path": "game_assets/sprites/charaktere/C01_character-male/C01_character-male_head_hands__grid4x2__raw_NEW.png",
+      "slice_method": "connected_components",
+      "grid": [
+        4,
+        2
+      ],
+      "package_path": "sheets/C01_character-male_head_hands__grid4x2__raw_NEW.png",
+      "background": "transparent_rgba"
+    },
+    "face_parts_3q": {
+      "filename": "C01_character-male_face_parts_3q__grid4x4__xs_NEW.png",
+      "repo_path": "game_assets/sprites/charaktere/C01_character-male/C01_character-male_face_parts_3q__grid4x4__xs_NEW.png",
+      "slice_method": "projection_bands",
+      "grid": [
+        4,
+        4
+      ],
+      "unified_sheet_scale": 0.062923,
+      "package_path": "sheets/C01_character-male_face_parts_3q__grid4x4__xs_NEW.png",
+      "background": "transparent_rgba"
+    },
+    "face_parts_front": {
+      "filename": "C01_character-male_face_parts_front__grid4x4__xs_NEW.png",
+      "repo_path": "game_assets/sprites/charaktere/C01_character-male/C01_character-male_face_parts_front__grid4x4__xs_NEW.png",
+      "slice_method": "projection_bands",
+      "grid": [
+        4,
+        4
+      ],
+      "unified_sheet_scale": 0.068111,
+      "package_path": "sheets/C01_character-male_face_parts_front__grid4x4__xs_NEW.png",
+      "background": "transparent_rgba"
+    },
+    "face_parts_side": {
+      "filename": "C01_character-male_face_parts_side__grid4x4__xs_NEW.png",
+      "repo_path": "game_assets/sprites/charaktere/C01_character-male/C01_character-male_face_parts_side__grid4x4__xs_NEW.png",
+      "slice_method": "projection_bands",
+      "grid": [
+        4,
+        4
+      ],
+      "unified_sheet_scale": 0.063127,
+      "package_path": "sheets/C01_character-male_face_parts_side__grid4x4__xs_NEW.png",
+      "background": "transparent_rgba"
+    },
+    "hands_ext_general": {
+      "filename": "C01_character-male_hands_ext_general__grid4x2__xs_NEW.png",
+      "repo_path": "game_assets/sprites/charaktere/C01_character-male/C01_character-male_hands_ext_general__grid4x2__xs_NEW.png",
+      "slice_method": "connected_components",
+      "grid": [
+        4,
+        2
+      ],
+      "package_path": "sheets/C01_character-male_hands_ext_general__grid4x2__xs_NEW.png",
+      "background": "transparent_rgba"
+    },
+    "hands_ext_devices": {
+      "filename": "C01_character-male_hands_ext_devices__grid4x2__xs_NEW.png",
+      "repo_path": "game_assets/sprites/charaktere/C01_character-male/C01_character-male_hands_ext_devices__grid4x2__xs_NEW.png",
+      "slice_method": "connected_components",
+      "grid": [
+        4,
+        2
+      ],
+      "package_path": "sheets/C01_character-male_hands_ext_devices__grid4x2__xs_NEW.png",
+      "background": "transparent_rgba"
+    }
+  },
+  "skeleton": {
+    "bones_topological_order": [
+      {
+        "id": "pelvis",
+        "parent": null,
+        "sprite": "pelvis_3q",
+        "z_index": 30,
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "attach_on_parent": [
+          0.0,
+          0.0
+        ],
+        "base_offset_px": [
+          0.0,
+          -205.0
+        ]
+      },
+      {
+        "id": "leg_back_thigh",
+        "parent": "pelvis",
+        "sprite": "thigh",
+        "z_index": 12,
+        "tint": "#CFCFCF",
+        "pivot": [
+          0.5,
+          0.16
+        ],
+        "attach_on_parent": [
+          0.66,
+          0.54
+        ]
+      },
+      {
+        "id": "leg_back_shin",
+        "parent": "leg_back_thigh",
+        "sprite": "shin",
+        "z_index": 11,
+        "tint": "#CFCFCF",
+        "pivot": [
+          0.5,
+          0.14
+        ],
+        "attach_on_parent": [
+          0.48,
+          0.84
+        ]
+      },
+      {
+        "id": "leg_back_shoe",
+        "parent": "leg_back_shin",
+        "sprite": "shoe_3q",
+        "z_index": 10,
+        "tint": "#CFCFCF",
+        "pivot": [
+          0.28,
+          0.22
+        ],
+        "attach_on_parent": [
+          0.5,
+          0.88
+        ]
+      },
+      {
+        "id": "leg_front_thigh",
+        "parent": "pelvis",
+        "sprite": "thigh",
+        "z_index": 32,
+        "pivot": [
+          0.5,
+          0.16
+        ],
+        "attach_on_parent": [
+          0.33,
+          0.54
+        ]
+      },
+      {
+        "id": "leg_front_shin",
+        "parent": "leg_front_thigh",
+        "sprite": "shin",
+        "z_index": 31,
+        "pivot": [
+          0.5,
+          0.14
+        ],
+        "attach_on_parent": [
+          0.48,
+          0.84
+        ]
+      },
+      {
+        "id": "leg_front_shoe",
+        "parent": "leg_front_shin",
+        "sprite": "shoe_3q",
+        "z_index": 29,
+        "pivot": [
+          0.28,
+          0.22
+        ],
+        "attach_on_parent": [
+          0.5,
+          0.88
+        ]
+      },
+      {
+        "id": "torso",
+        "parent": "pelvis",
+        "sprite": "torso_3q",
+        "z_index": 40,
+        "pivot": [
+          0.5,
+          0.88
+        ],
+        "attach_on_parent": [
+          0.5,
+          0.14
+        ]
+      },
+      {
+        "id": "arm_back_upper",
+        "parent": "torso",
+        "sprite": "upper_arm",
+        "z_index": 15,
+        "tint": "#CFCFCF",
+        "pivot": [
+          0.52,
+          0.22
+        ],
+        "attach_on_parent": [
+          0.76,
+          0.28
+        ]
+      },
+      {
+        "id": "arm_back_forearm",
+        "parent": "arm_back_upper",
+        "sprite": "forearm",
+        "z_index": 16,
+        "tint": "#CFCFCF",
+        "pivot": [
+          0.48,
+          0.14
+        ],
+        "attach_on_parent": [
+          0.44,
+          0.84
+        ]
+      },
+      {
+        "id": "arm_back_hand",
+        "parent": "arm_back_forearm",
+        "sprite": "hand_relaxed_back",
+        "z_index": 17,
+        "tint": "#CFCFCF",
+        "use_sprite_wrist_pivot": true,
+        "attach_on_parent": [
+          0.52,
+          0.92
+        ],
+        "socket": {
+          "id": "offhand_socket",
+          "attach": [
+            0.55,
+            0.55
+          ],
+          "z_index": 18
+        }
+      },
+      {
+        "id": "head",
+        "parent": "torso",
+        "sprite": "head_3q_blank",
+        "z_index": 50,
+        "pivot": [
+          0.46,
+          0.9
+        ],
+        "attach_on_parent": [
+          0.48,
+          0.13
+        ]
+      },
+      {
+        "id": "face_eyes",
+        "parent": "head",
+        "sprite": "eyes_3q_neutral",
+        "z_index": 51,
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "attach_on_parent": [
+          0.54,
+          0.51
+        ]
+      },
+      {
+        "id": "face_mouth",
+        "parent": "head",
+        "sprite": "mouth_3q_smile_closed",
+        "z_index": 52,
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "attach_on_parent": [
+          0.58,
+          0.74
+        ]
+      },
+      {
+        "id": "arm_front_upper",
+        "parent": "torso",
+        "sprite": "upper_arm",
+        "z_index": 60,
+        "pivot": [
+          0.58,
+          0.24
+        ],
+        "attach_on_parent": [
+          0.22,
+          0.27
+        ]
+      },
+      {
+        "id": "arm_front_forearm",
+        "parent": "arm_front_upper",
+        "sprite": "forearm",
+        "z_index": 61,
+        "pivot": [
+          0.48,
+          0.14
+        ],
+        "attach_on_parent": [
+          0.44,
+          0.84
+        ]
+      },
+      {
+        "id": "arm_front_hand",
+        "parent": "arm_front_forearm",
+        "sprite": "hand_relaxed",
+        "z_index": 62,
+        "use_sprite_wrist_pivot": true,
+        "attach_on_parent": [
+          0.52,
+          0.92
+        ],
+        "socket": {
+          "id": "grip_socket",
+          "attach": [
+            0.6,
+            0.6
+          ],
+          "z_index": 61
+        }
+      }
+    ]
+  },
+  "view_modes": {
+    "three_quarter": {
+      "torso": "torso_3q",
+      "pelvis": "pelvis_3q",
+      "head": "head_3q_blank",
+      "head_pivot": [
+        0.46,
+        0.9
+      ],
+      "show_face_parts": true,
+      "face_perspective_key": "3q",
+      "face_eyes_attach": [
+        0.54,
+        0.51
+      ],
+      "face_mouth_attach": [
+        0.58,
+        0.74
+      ]
+    },
+    "front_portrait": {
+      "torso": "torso_3q",
+      "pelvis": "pelvis_3q",
+      "head": "head_front_blank",
+      "head_pivot": [
+        0.5,
+        0.9
+      ],
+      "show_face_parts": true,
+      "face_perspective_key": "front",
+      "face_eyes_attach": [
+        0.5,
+        0.52
+      ],
+      "face_mouth_attach": [
+        0.5,
+        0.74
+      ]
+    },
+    "side_profile": {
+      "torso": "torso_3q",
+      "pelvis": "pelvis_3q",
+      "head": "head_side_blank",
+      "head_pivot": [
+        0.42,
+        0.9
+      ],
+      "show_face_parts": true,
+      "face_perspective_key": "side",
+      "face_eyes_attach": [
+        0.68,
+        0.5
+      ],
+      "face_mouth_attach": [
+        0.74,
+        0.72
+      ]
+    },
+    "back": {
+      "torso": "torso_back",
+      "pelvis": "pelvis_back",
+      "head": "head_back",
+      "head_pivot": [
+        0.5,
+        0.9
+      ],
+      "show_face_parts": false
+    }
+  },
+  "mood_presets": {
+    "neutral": {
+      "eyes_suffix": "neutral",
+      "mouth_suffix": "smile_closed"
+    },
+    "happy": {
+      "eyes_suffix": "happy",
+      "mouth_suffix": "wide_ei"
+    },
+    "skeptical": {
+      "eyes_suffix": "skeptical",
+      "mouth_suffix": "skeptical_frown"
+    },
+    "worried": {
+      "eyes_suffix": "worried",
+      "mouth_suffix": "skeptical_frown"
+    },
+    "surprised": {
+      "eyes_suffix": "surprised",
+      "mouth_suffix": "shock_o"
+    },
+    "focused": {
+      "eyes_suffix": "focused",
+      "mouth_suffix": "neutral_mbp"
+    }
+  },
+  "lip_sync": {
+    "eyes_pattern": "eyes_{p}_{suffix}",
+    "mouth_pattern": "mouth_{p}_{suffix}",
+    "interval_ms_range": [
+      80,
+      130
+    ],
+    "blink_interval_sec_range": [
+      2.8,
+      5.5
+    ],
+    "blink_duration_ms": 120,
+    "phoneme_suffix_map": {
+      "rest": "smile_closed",
+      "MBP": "neutral_mbp",
+      "soft": "parted",
+      "AO": "open_ao",
+      "EI": "wide_ei",
+      "UW": "round_uw"
+    }
+  },
+  "hand_cycles": {
+    "tablet_operate": {
+      "step_ms": 240,
+      "sequence": [
+        "hand_touch_tap_side",
+        "hand_touch_swipe",
+        "hand_touch_two_finger_scroll",
+        "hand_touch_pinch_zoom"
+      ]
+    },
+    "smartphone_scroll": {
+      "step_ms": 200,
+      "sequence": [
+        "hand_phone_cradle",
+        "hand_thumb_type"
+      ]
+    }
+  },
+  "pose_transition_ms": 150,
+  "animations": {
+    "idle": {
+      "type": "procedural_loop",
+      "torso_scale_y_amp": 0.015,
+      "torso_scale_y_omega": 2.2,
+      "head_deg_amp": 1.5,
+      "arm_upper_deg_amp": 2.0,
+      "arm_forearm_deg": -8.0,
+      "hand_front": "hand_relaxed",
+      "hand_back": "hand_relaxed_back"
+    },
+    "walk": {
+      "type": "procedural_cycle",
+      "omega_rad_s": 6.5,
+      "torso_deg": 4.0,
+      "head_deg": -3.0,
+      "thigh_amp_deg": 24.0,
+      "thigh_sign": -1,
+      "shin_bend_max_deg": 32.0,
+      "shoe_counter_ratio": 0.85,
+      "arm_upper_amp_deg": 20.0,
+      "arm_forearm_base_deg": -16.0,
+      "arm_forearm_swing_deg": -14.0,
+      "hand_front": "hand_relaxed",
+      "hand_back": "hand_relaxed_back"
+    },
+    "jog": {
+      "type": "procedural_cycle",
+      "omega_rad_s": 10.0,
+      "torso_deg": 9.0,
+      "head_deg": -6.0,
+      "thigh_amp_deg": 36.0,
+      "thigh_sign": -1,
+      "shin_bend_max_deg": 50.0,
+      "shoe_counter_ratio": 0.85,
+      "arm_upper_amp_deg": 32.0,
+      "arm_forearm_base_deg": -45.0,
+      "arm_forearm_swing_deg": -16.0,
+      "hand_front": "hand_fist",
+      "hand_back": "hand_fist"
+    },
+    "crouch_inspect": {
+      "type": "static_hold",
+      "pelvis_deg": 12.0,
+      "torso_deg": 12.0,
+      "head_deg": -16.0,
+      "bones_deg": {
+        "pelvis": 12.0,
+        "leg_front_thigh": -60.0,
+        "leg_front_shin": 96.0,
+        "leg_front_shoe": -48.0,
+        "leg_back_thigh": -46.0,
+        "leg_back_shin": 84.0,
+        "leg_back_shoe": -50.0,
+        "arm_front_upper": -34.0,
+        "arm_front_forearm": -38.0,
+        "arm_back_upper": 6.0,
+        "arm_back_forearm": -24.0
+      },
+      "hand_front": "hand_pinch",
+      "hand_back": "hand_relaxed_back",
+      "mood": "focused"
+    },
+    "sit": {
+      "type": "static_hold",
+      "torso_deg": -4.0,
+      "head_deg": 2.0,
+      "bones_deg": {
+        "leg_front_thigh": -85.0,
+        "leg_front_shin": 85.0,
+        "leg_front_shoe": 0.0,
+        "leg_back_thigh": -85.0,
+        "leg_back_shin": 85.0,
+        "leg_back_shoe": 0.0,
+        "arm_front_upper": 10.0,
+        "arm_front_forearm": -45.0,
+        "arm_back_upper": 10.0,
+        "arm_back_forearm": -45.0
+      },
+      "hand_front": "hand_relaxed",
+      "hand_back": "hand_relaxed_back",
+      "mood": "neutral"
+    },
+    "use_tool": {
+      "type": "procedural_loop",
+      "torso_deg": 6.0,
+      "head_deg": 8.0,
+      "bones_deg": {
+        "leg_front_thigh": -6.0,
+        "leg_front_shin": 6.0,
+        "leg_front_shoe": 0.0,
+        "leg_back_thigh": 8.0,
+        "leg_back_shin": 4.0,
+        "leg_back_shoe": -12.0,
+        "arm_front_upper": -38.0,
+        "arm_front_forearm": -32.0,
+        "arm_back_upper": 8.0,
+        "arm_back_forearm": -14.0
+      },
+      "wave_bone": {
+        "id": "arm_front_forearm",
+        "amp_deg": 10.0,
+        "omega": 5.0
+      },
+      "hand_front": "hand_grip",
+      "hand_back": "hand_relaxed_back",
+      "uses_grip_socket": true,
+      "mood": "focused"
+    },
+    "carry_box": {
+      "type": "procedural_cycle",
+      "omega_rad_s": 5.2,
+      "torso_deg": -3.0,
+      "head_deg": 3.0,
+      "thigh_amp_deg": 18.0,
+      "thigh_sign": -1,
+      "shin_bend_max_deg": 22.0,
+      "shoe_counter_ratio": 0.85,
+      "fixed_arms_deg": {
+        "arm_front_upper": -18.0,
+        "arm_front_forearm": -68.0,
+        "arm_back_upper": -22.0,
+        "arm_back_forearm": -64.0
+      },
+      "hand_front": "hand_carry_flat",
+      "hand_back": "hand_hold_flat_side",
+      "uses_grip_socket": true,
+      "mood": "focused"
+    },
+    "use_tablet": {
+      "type": "procedural_loop",
+      "torso_deg": 4.0,
+      "head_deg": 14.0,
+      "bones_deg": {
+        "arm_back_upper": -28.0,
+        "arm_back_forearm": -68.0,
+        "arm_front_upper": -22.0,
+        "arm_front_forearm": -62.0
+      },
+      "wave_bone": {
+        "id": "arm_front_forearm",
+        "amp_deg": 7.0,
+        "omega": 5.5
+      },
+      "hand_front_cycle": "tablet_operate",
+      "hand_back": "hand_tablet_edge_clamp",
+      "uses_offhand_socket": true,
+      "mood": "focused"
+    },
+    "use_smartphone": {
+      "type": "procedural_loop",
+      "torso_deg": 3.0,
+      "head_deg": 16.0,
+      "bones_deg": {
+        "arm_front_upper": -24.0,
+        "arm_front_forearm": -74.0,
+        "arm_back_upper": 6.0,
+        "arm_back_forearm": -14.0
+      },
+      "wave_bone": {
+        "id": "arm_front_forearm",
+        "amp_deg": 3.5,
+        "omega": 4.0
+      },
+      "hand_front_cycle": "smartphone_scroll",
+      "hand_back": "hand_relaxed_back",
+      "uses_grip_socket": true,
+      "mood": "focused"
+    },
+    "think_ponder": {
+      "type": "static_hold",
+      "torso_deg": -2.0,
+      "head_deg": 8.0,
+      "bones_deg": {
+        "arm_front_upper": -42.0,
+        "arm_front_forearm": -112.0,
+        "arm_back_upper": 8.0,
+        "arm_back_forearm": -28.0
+      },
+      "hand_front": "hand_chin_think",
+      "hand_back": "hand_relaxed_back",
+      "mood": "skeptical"
+    },
+    "wave_greet": {
+      "type": "procedural_loop",
+      "torso_deg": -2.0,
+      "head_deg": -4.0,
+      "bones_deg": {
+        "arm_back_upper": -132.0,
+        "arm_back_forearm": -22.0,
+        "arm_front_upper": 6.0,
+        "arm_front_forearm": -12.0
+      },
+      "wave_bone": {
+        "id": "arm_back_forearm",
+        "amp_deg": 20.0,
+        "omega": 10.0
+      },
+      "hand_front": "hand_relaxed",
+      "hand_back": "hand_open",
+      "mood": "happy"
+    },
+    "celebrate_ok": {
+      "type": "oneshot",
+      "duration_ms": 900,
+      "torso_deg": -4.0,
+      "head_deg": -5.0,
+      "bones_deg": {
+        "arm_front_upper": -72.0,
+        "arm_front_forearm": -48.0,
+        "arm_back_upper": -105.0,
+        "arm_back_forearm": -25.0
+      },
+      "hand_front": "hand_thumbs_up",
+      "hand_back": "hand_peace",
+      "mood": "happy"
+    },
+    "shock_react": {
+      "type": "oneshot",
+      "duration_ms": 450,
+      "torso_deg": -8.0,
+      "head_deg": -6.0,
+      "bones_deg": {
+        "leg_front_thigh": -12.0,
+        "leg_front_shin": 24.0,
+        "leg_front_shoe": -12.0,
+        "arm_front_upper": -65.0,
+        "arm_front_forearm": -55.0,
+        "arm_back_upper": -65.0,
+        "arm_back_forearm": -55.0
+      },
+      "hand_front": "hand_open",
+      "hand_back": "hand_open",
+      "mood": "surprised"
+    },
+    "turn_back": {
+      "type": "view_mode_switch",
+      "view_mode": "back"
+    }
+  },
+  "sprites": {
+    "torso_3q": {
+      "sheet": "body",
+      "bbox_2720x1530": [
+        585,
+        82,
+        338,
+        518
+      ],
+      "target_size_px": [
+        118.76,
+        182.0
+      ],
+      "file": "body/torso_3q.png",
+      "package_path": "sprites/body/torso_3q.png",
+      "actual_png_size_px": [
+        346,
+        526
+      ],
+      "grid_cell": [
+        0,
+        0
+      ],
+      "background": "transparent_rgba"
+    },
+    "pelvis_3q": {
+      "sheet": "body",
+      "bbox_2720x1530": [
+        1210,
+        172,
+        299,
+        372
+      ],
+      "target_size_px": [
+        81.98,
+        102.0
+      ],
+      "file": "body/pelvis_3q.png",
+      "package_path": "sprites/body/pelvis_3q.png",
+      "actual_png_size_px": [
+        307,
+        380
+      ],
+      "grid_cell": [
+        0,
+        1
+      ],
+      "background": "transparent_rgba"
+    },
+    "torso_back": {
+      "sheet": "body",
+      "bbox_2720x1530": [
+        1790,
+        87,
+        341,
+        514
+      ],
+      "target_size_px": [
+        120.74,
+        182.0
+      ],
+      "file": "body/torso_back.png",
+      "package_path": "sprites/body/torso_back.png",
+      "actual_png_size_px": [
+        349,
+        522
+      ],
+      "grid_cell": [
+        0,
+        2
+      ],
+      "background": "transparent_rgba"
+    },
+    "upper_arm": {
+      "sheet": "body",
+      "bbox_2720x1530": [
+        696,
+        685,
+        152,
+        306
+      ],
+      "target_size_px": [
+        45.7,
+        92.0
+      ],
+      "file": "body/upper_arm.png",
+      "package_path": "sprites/body/upper_arm.png",
+      "actual_png_size_px": [
+        160,
+        314
+      ],
+      "grid_cell": [
+        1,
+        0
+      ],
+      "background": "transparent_rgba"
+    },
+    "forearm": {
+      "sheet": "body",
+      "bbox_2720x1530": [
+        1281,
+        666,
+        113,
+        344
+      ],
+      "target_size_px": [
+        30.88,
+        94.0
+      ],
+      "file": "body/forearm.png",
+      "package_path": "sprites/body/forearm.png",
+      "actual_png_size_px": [
+        121,
+        352
+      ],
+      "grid_cell": [
+        1,
+        1
+      ],
+      "background": "transparent_rgba"
+    },
+    "thigh": {
+      "sheet": "body",
+      "bbox_2720x1530": [
+        1871,
+        672,
+        171,
+        362
+      ],
+      "target_size_px": [
+        51.02,
+        108.0
+      ],
+      "file": "body/thigh.png",
+      "package_path": "sprites/body/thigh.png",
+      "actual_png_size_px": [
+        179,
+        370
+      ],
+      "grid_cell": [
+        1,
+        2
+      ],
+      "background": "transparent_rgba"
+    },
+    "shin": {
+      "sheet": "body",
+      "bbox_2720x1530": [
+        696,
+        1081,
+        146,
+        371
+      ],
+      "target_size_px": [
+        44.08,
+        112.0
+      ],
+      "file": "body/shin.png",
+      "package_path": "sprites/body/shin.png",
+      "actual_png_size_px": [
+        154,
+        379
+      ],
+      "grid_cell": [
+        2,
+        0
+      ],
+      "background": "transparent_rgba"
+    },
+    "shoe_3q": {
+      "sheet": "body",
+      "bbox_2720x1530": [
+        1201,
+        1156,
+        318,
+        232
+      ],
+      "target_size_px": [
+        60.31,
+        44.0
+      ],
+      "file": "body/shoe_3q.png",
+      "package_path": "sprites/body/shoe_3q.png",
+      "actual_png_size_px": [
+        326,
+        240
+      ],
+      "grid_cell": [
+        2,
+        1
+      ],
+      "background": "transparent_rgba"
+    },
+    "pelvis_back": {
+      "sheet": "body",
+      "bbox_2720x1530": [
+        1786,
+        1123,
+        329,
+        292
+      ],
+      "target_size_px": [
+        112.67,
+        100.0
+      ],
+      "file": "body/pelvis_back.png",
+      "package_path": "sprites/body/pelvis_back.png",
+      "actual_png_size_px": [
+        337,
+        300
+      ],
+      "grid_cell": [
+        2,
+        2
+      ],
+      "background": "transparent_rgba"
+    },
+    "head_3q_blank": {
+      "sheet": "head_hands",
+      "bbox_2720x1530": [
+        163,
+        118,
+        486,
+        682
+      ],
+      "target_size_px": [
+        76.96,
+        108.0
+      ],
+      "file": "head_hands/head_3q_blank.png",
+      "package_path": "sprites/head_hands/head_3q_blank.png",
+      "actual_png_size_px": [
+        494,
+        690
+      ],
+      "grid_cell": [
+        0,
+        0
+      ],
+      "background": "transparent_rgba"
+    },
+    "head_front_blank": {
+      "sheet": "head_hands",
+      "bbox_2720x1530": [
+        794,
+        114,
+        485,
+        685
+      ],
+      "target_size_px": [
+        76.47,
+        108.0
+      ],
+      "file": "head_hands/head_front_blank.png",
+      "package_path": "sprites/head_hands/head_front_blank.png",
+      "actual_png_size_px": [
+        493,
+        693
+      ],
+      "grid_cell": [
+        0,
+        1
+      ],
+      "background": "transparent_rgba"
+    },
+    "head_side_blank": {
+      "sheet": "head_hands",
+      "bbox_2720x1530": [
+        1427,
+        122,
+        511,
+        678
+      ],
+      "target_size_px": [
+        81.4,
+        108.0
+      ],
+      "file": "head_hands/head_side_blank.png",
+      "package_path": "sprites/head_hands/head_side_blank.png",
+      "actual_png_size_px": [
+        519,
+        686
+      ],
+      "grid_cell": [
+        0,
+        2
+      ],
+      "background": "transparent_rgba"
+    },
+    "head_back": {
+      "sheet": "head_hands",
+      "bbox_2720x1530": [
+        2086,
+        117,
+        486,
+        650
+      ],
+      "target_size_px": [
+        77.76,
+        104.0
+      ],
+      "file": "head_hands/head_back.png",
+      "package_path": "sprites/head_hands/head_back.png",
+      "actual_png_size_px": [
+        494,
+        658
+      ],
+      "grid_cell": [
+        0,
+        3
+      ],
+      "background": "transparent_rgba"
+    },
+    "hand_relaxed": {
+      "sheet": "head_hands",
+      "bbox_2720x1530": [
+        170,
+        959,
+        469,
+        440
+      ],
+      "target_size_px": [
+        42.0,
+        39.4
+      ],
+      "wrist_pivot": [
+        0.14,
+        0.88
+      ],
+      "base_rotation_deg": 132.0,
+      "file": "head_hands/hand_relaxed.png",
+      "package_path": "sprites/head_hands/hand_relaxed.png",
+      "actual_png_size_px": [
+        477,
+        448
+      ],
+      "grid_cell": [
+        1,
+        0
+      ],
+      "background": "transparent_rgba"
+    },
+    "hand_grip": {
+      "sheet": "head_hands",
+      "bbox_2720x1530": [
+        826,
+        961,
+        419,
+        435
+      ],
+      "target_size_px": [
+        40.46,
+        42.0
+      ],
+      "wrist_pivot": [
+        0.14,
+        0.9
+      ],
+      "base_rotation_deg": 140.0,
+      "file": "head_hands/hand_grip.png",
+      "package_path": "sprites/head_hands/hand_grip.png",
+      "actual_png_size_px": [
+        427,
+        443
+      ],
+      "grid_cell": [
+        1,
+        1
+      ],
+      "background": "transparent_rgba"
+    },
+    "hand_point": {
+      "sheet": "head_hands",
+      "bbox_2720x1530": [
+        1419,
+        971,
+        514,
+        417
+      ],
+      "target_size_px": [
+        42.0,
+        34.07
+      ],
+      "wrist_pivot": [
+        0.1,
+        0.84
+      ],
+      "base_rotation_deg": 108.0,
+      "file": "head_hands/hand_point.png",
+      "package_path": "sprites/head_hands/hand_point.png",
+      "actual_png_size_px": [
+        522,
+        425
+      ],
+      "grid_cell": [
+        1,
+        2
+      ],
+      "background": "transparent_rgba"
+    },
+    "hand_open": {
+      "sheet": "head_hands",
+      "bbox_2720x1530": [
+        2106,
+        912,
+        444,
+        502
+      ],
+      "target_size_px": [
+        37.15,
+        42.0
+      ],
+      "wrist_pivot": [
+        0.15,
+        0.92
+      ],
+      "base_rotation_deg": 145.0,
+      "file": "head_hands/hand_open.png",
+      "package_path": "sprites/head_hands/hand_open.png",
+      "actual_png_size_px": [
+        452,
+        510
+      ],
+      "grid_cell": [
+        1,
+        3
+      ],
+      "background": "transparent_rgba"
+    },
+    "hand_fist": {
+      "sheet": "hands_ext_general",
+      "bbox_2720x1530": [
+        207,
+        203,
+        412,
+        493
+      ],
+      "target_size_px": [
+        35.1,
+        42.0
+      ],
+      "wrist_pivot": [
+        0.2,
+        0.9
+      ],
+      "base_rotation_deg": 135.0,
+      "file": "hands_ext_general/hand_fist.png",
+      "package_path": "sprites/hands_ext_general/hand_fist.png",
+      "actual_png_size_px": [
+        420,
+        501
+      ],
+      "grid_cell": [
+        0,
+        0
+      ],
+      "background": "transparent_rgba"
+    },
+    "hand_thumbs_up": {
+      "sheet": "hands_ext_general",
+      "bbox_2720x1530": [
+        792,
+        160,
+        448,
+        527
+      ],
+      "target_size_px": [
+        35.7,
+        42.0
+      ],
+      "wrist_pivot": [
+        0.12,
+        0.86
+      ],
+      "base_rotation_deg": 100.0,
+      "file": "hands_ext_general/hand_thumbs_up.png",
+      "package_path": "sprites/hands_ext_general/hand_thumbs_up.png",
+      "actual_png_size_px": [
+        456,
+        535
+      ],
+      "grid_cell": [
+        0,
+        1
+      ],
+      "background": "transparent_rgba"
+    },
+    "hand_pinch": {
+      "sheet": "hands_ext_general",
+      "bbox_2720x1530": [
+        1409,
+        153,
+        465,
+        537
+      ],
+      "target_size_px": [
+        36.37,
+        42.0
+      ],
+      "wrist_pivot": [
+        0.16,
+        0.9
+      ],
+      "base_rotation_deg": 135.0,
+      "file": "hands_ext_general/hand_pinch.png",
+      "package_path": "sprites/hands_ext_general/hand_pinch.png",
+      "actual_png_size_px": [
+        473,
+        545
+      ],
+      "grid_cell": [
+        0,
+        2
+      ],
+      "background": "transparent_rgba"
+    },
+    "hand_carry_flat": {
+      "sheet": "hands_ext_general",
+      "bbox_2720x1530": [
+        1982,
+        254,
+        586,
+        406
+      ],
+      "target_size_px": [
+        42.0,
+        29.1
+      ],
+      "wrist_pivot": [
+        0.12,
+        0.85
+      ],
+      "base_rotation_deg": 115.0,
+      "file": "hands_ext_general/hand_carry_flat.png",
+      "package_path": "sprites/hands_ext_general/hand_carry_flat.png",
+      "actual_png_size_px": [
+        594,
+        414
+      ],
+      "grid_cell": [
+        0,
+        3
+      ],
+      "background": "transparent_rgba"
+    },
+    "hand_hold_flat_side": {
+      "sheet": "hands_ext_general",
+      "bbox_2720x1530": [
+        148,
+        943,
+        618,
+        354
+      ],
+      "target_size_px": [
+        42.0,
+        24.06
+      ],
+      "wrist_pivot": [
+        0.08,
+        0.78
+      ],
+      "base_rotation_deg": 95.0,
+      "file": "hands_ext_general/hand_hold_flat_side.png",
+      "package_path": "sprites/hands_ext_general/hand_hold_flat_side.png",
+      "actual_png_size_px": [
+        626,
+        362
+      ],
+      "grid_cell": [
+        1,
+        0
+      ],
+      "background": "transparent_rgba"
+    },
+    "hand_peace": {
+      "sheet": "hands_ext_general",
+      "bbox_2720x1530": [
+        907,
+        806,
+        306,
+        601
+      ],
+      "target_size_px": [
+        21.38,
+        42.0
+      ],
+      "wrist_pivot": [
+        0.42,
+        0.93
+      ],
+      "base_rotation_deg": 170.0,
+      "file": "hands_ext_general/hand_peace.png",
+      "package_path": "sprites/hands_ext_general/hand_peace.png",
+      "actual_png_size_px": [
+        314,
+        609
+      ],
+      "grid_cell": [
+        1,
+        1
+      ],
+      "background": "transparent_rgba"
+    },
+    "hand_chin_think": {
+      "sheet": "hands_ext_general",
+      "bbox_2720x1530": [
+        1431,
+        859,
+        416,
+        517
+      ],
+      "target_size_px": [
+        33.79,
+        42.0
+      ],
+      "wrist_pivot": [
+        0.2,
+        0.92
+      ],
+      "base_rotation_deg": 150.0,
+      "file": "hands_ext_general/hand_chin_think.png",
+      "package_path": "sprites/hands_ext_general/hand_chin_think.png",
+      "actual_png_size_px": [
+        424,
+        525
+      ],
+      "grid_cell": [
+        1,
+        2
+      ],
+      "background": "transparent_rgba"
+    },
+    "hand_relaxed_back": {
+      "sheet": "hands_ext_general",
+      "bbox_2720x1530": [
+        2042,
+        846,
+        437,
+        544
+      ],
+      "target_size_px": [
+        33.74,
+        42.0
+      ],
+      "wrist_pivot": [
+        0.16,
+        0.1
+      ],
+      "base_rotation_deg": 30.0,
+      "file": "hands_ext_general/hand_relaxed_back.png",
+      "package_path": "sprites/hands_ext_general/hand_relaxed_back.png",
+      "actual_png_size_px": [
+        445,
+        552
+      ],
+      "grid_cell": [
+        1,
+        3
+      ],
+      "background": "transparent_rgba"
+    },
+    "hand_phone_cradle": {
+      "sheet": "hands_ext_devices",
+      "bbox_2720x1530": [
+        151,
+        232,
+        436,
+        535
+      ],
+      "target_size_px": [
+        34.23,
+        42.0
+      ],
+      "wrist_pivot": [
+        0.22,
+        0.9
+      ],
+      "base_rotation_deg": 140.0,
+      "file": "hands_ext_devices/hand_phone_cradle.png",
+      "package_path": "sprites/hands_ext_devices/hand_phone_cradle.png",
+      "actual_png_size_px": [
+        444,
+        543
+      ],
+      "grid_cell": [
+        0,
+        0
+      ],
+      "background": "transparent_rgba"
+    },
+    "hand_tablet_edge_clamp": {
+      "sheet": "hands_ext_devices",
+      "bbox_2720x1530": [
+        722,
+        315,
+        543,
+        287
+      ],
+      "target_size_px": [
+        42.0,
+        22.2
+      ],
+      "wrist_pivot": [
+        0.06,
+        0.52
+      ],
+      "base_rotation_deg": 90.0,
+      "file": "hands_ext_devices/hand_tablet_edge_clamp.png",
+      "package_path": "sprites/hands_ext_devices/hand_tablet_edge_clamp.png",
+      "actual_png_size_px": [
+        551,
+        295
+      ],
+      "grid_cell": [
+        0,
+        1
+      ],
+      "background": "transparent_rgba"
+    },
+    "hand_phone_back_grip": {
+      "sheet": "hands_ext_devices",
+      "bbox_2720x1530": [
+        1462,
+        228,
+        416,
+        541
+      ],
+      "target_size_px": [
+        32.3,
+        42.0
+      ],
+      "wrist_pivot": [
+        0.24,
+        0.9
+      ],
+      "base_rotation_deg": 145.0,
+      "file": "hands_ext_devices/hand_phone_back_grip.png",
+      "package_path": "sprites/hands_ext_devices/hand_phone_back_grip.png",
+      "actual_png_size_px": [
+        424,
+        549
+      ],
+      "grid_cell": [
+        0,
+        2
+      ],
+      "background": "transparent_rgba"
+    },
+    "hand_thumb_type": {
+      "sheet": "hands_ext_devices",
+      "bbox_2720x1530": [
+        2058,
+        292,
+        550,
+        413
+      ],
+      "target_size_px": [
+        42.0,
+        31.54
+      ],
+      "wrist_pivot": [
+        0.88,
+        0.8
+      ],
+      "base_rotation_deg": -140.0,
+      "file": "hands_ext_devices/hand_thumb_type.png",
+      "package_path": "sprites/hands_ext_devices/hand_thumb_type.png",
+      "actual_png_size_px": [
+        558,
+        421
+      ],
+      "grid_cell": [
+        0,
+        3
+      ],
+      "background": "transparent_rgba"
+    },
+    "hand_touch_tap_side": {
+      "sheet": "hands_ext_devices",
+      "bbox_2720x1530": [
+        109,
+        1003,
+        627,
+        298
+      ],
+      "target_size_px": [
+        42.0,
+        19.96
+      ],
+      "wrist_pivot": [
+        0.06,
+        0.62
+      ],
+      "base_rotation_deg": 85.0,
+      "file": "hands_ext_devices/hand_touch_tap_side.png",
+      "package_path": "sprites/hands_ext_devices/hand_touch_tap_side.png",
+      "actual_png_size_px": [
+        635,
+        306
+      ],
+      "grid_cell": [
+        1,
+        0
+      ],
+      "background": "transparent_rgba"
+    },
+    "hand_touch_swipe": {
+      "sheet": "hands_ext_devices",
+      "bbox_2720x1530": [
+        822,
+        879,
+        480,
+        477
+      ],
+      "target_size_px": [
+        42.0,
+        41.74
+      ],
+      "wrist_pivot": [
+        0.16,
+        0.14
+      ],
+      "base_rotation_deg": 40.0,
+      "file": "hands_ext_devices/hand_touch_swipe.png",
+      "package_path": "sprites/hands_ext_devices/hand_touch_swipe.png",
+      "actual_png_size_px": [
+        488,
+        485
+      ],
+      "grid_cell": [
+        1,
+        1
+      ],
+      "background": "transparent_rgba"
+    },
+    "hand_touch_pinch_zoom": {
+      "sheet": "hands_ext_devices",
+      "bbox_2720x1530": [
+        1453,
+        897,
+        534,
+        450
+      ],
+      "target_size_px": [
+        42.0,
+        35.39
+      ],
+      "wrist_pivot": [
+        0.88,
+        0.18
+      ],
+      "base_rotation_deg": -40.0,
+      "file": "hands_ext_devices/hand_touch_pinch_zoom.png",
+      "package_path": "sprites/hands_ext_devices/hand_touch_pinch_zoom.png",
+      "actual_png_size_px": [
+        542,
+        458
+      ],
+      "grid_cell": [
+        1,
+        2
+      ],
+      "background": "transparent_rgba"
+    },
+    "hand_touch_two_finger_scroll": {
+      "sheet": "hands_ext_devices",
+      "bbox_2720x1530": [
+        2084,
+        879,
+        514,
+        486
+      ],
+      "target_size_px": [
+        42.0,
+        39.71
+      ],
+      "wrist_pivot": [
+        0.86,
+        0.14
+      ],
+      "base_rotation_deg": -35.0,
+      "file": "hands_ext_devices/hand_touch_two_finger_scroll.png",
+      "package_path": "sprites/hands_ext_devices/hand_touch_two_finger_scroll.png",
+      "actual_png_size_px": [
+        522,
+        494
+      ],
+      "grid_cell": [
+        1,
+        3
+      ],
+      "background": "transparent_rgba"
+    },
+    "eyes_3q_neutral": {
+      "sheet": "face_parts_3q",
+      "bbox_2720x1530": [
+        152,
+        194,
+        477,
+        209
+      ],
+      "target_size_px": [
+        30.01,
+        13.15
+      ],
+      "file": "face_parts_3q/eyes_3q_neutral.png",
+      "package_path": "sprites/face_parts_3q/eyes_3q_neutral.png",
+      "actual_png_size_px": [
+        485,
+        217
+      ],
+      "grid_cell": [
+        0,
+        0
+      ],
+      "background": "transparent_rgba"
+    },
+    "eyes_3q_blink": {
+      "sheet": "face_parts_3q",
+      "bbox_2720x1530": [
+        803,
+        192,
+        476,
+        210
+      ],
+      "target_size_px": [
+        29.95,
+        13.21
+      ],
+      "file": "face_parts_3q/eyes_3q_blink.png",
+      "package_path": "sprites/face_parts_3q/eyes_3q_blink.png",
+      "actual_png_size_px": [
+        484,
+        218
+      ],
+      "grid_cell": [
+        0,
+        1
+      ],
+      "background": "transparent_rgba"
+    },
+    "eyes_3q_skeptical": {
+      "sheet": "face_parts_3q",
+      "bbox_2720x1530": [
+        1440,
+        182,
+        486,
+        222
+      ],
+      "target_size_px": [
+        30.58,
+        13.97
+      ],
+      "file": "face_parts_3q/eyes_3q_skeptical.png",
+      "package_path": "sprites/face_parts_3q/eyes_3q_skeptical.png",
+      "actual_png_size_px": [
+        494,
+        230
+      ],
+      "grid_cell": [
+        0,
+        2
+      ],
+      "background": "transparent_rgba"
+    },
+    "eyes_3q_surprised": {
+      "sheet": "face_parts_3q",
+      "bbox_2720x1530": [
+        2106,
+        152,
+        457,
+        253
+      ],
+      "target_size_px": [
+        28.76,
+        15.92
+      ],
+      "file": "face_parts_3q/eyes_3q_surprised.png",
+      "package_path": "sprites/face_parts_3q/eyes_3q_surprised.png",
+      "actual_png_size_px": [
+        465,
+        261
+      ],
+      "grid_cell": [
+        0,
+        3
+      ],
+      "background": "transparent_rgba"
+    },
+    "eyes_3q_happy": {
+      "sheet": "face_parts_3q",
+      "bbox_2720x1530": [
+        153,
+        554,
+        473,
+        219
+      ],
+      "target_size_px": [
+        29.76,
+        13.78
+      ],
+      "file": "face_parts_3q/eyes_3q_happy.png",
+      "package_path": "sprites/face_parts_3q/eyes_3q_happy.png",
+      "actual_png_size_px": [
+        481,
+        227
+      ],
+      "grid_cell": [
+        1,
+        0
+      ],
+      "background": "transparent_rgba"
+    },
+    "eyes_3q_worried": {
+      "sheet": "face_parts_3q",
+      "bbox_2720x1530": [
+        810,
+        540,
+        464,
+        233
+      ],
+      "target_size_px": [
+        29.2,
+        14.66
+      ],
+      "file": "face_parts_3q/eyes_3q_worried.png",
+      "package_path": "sprites/face_parts_3q/eyes_3q_worried.png",
+      "actual_png_size_px": [
+        472,
+        241
+      ],
+      "grid_cell": [
+        1,
+        1
+      ],
+      "background": "transparent_rgba"
+    },
+    "eyes_3q_focused": {
+      "sheet": "face_parts_3q",
+      "bbox_2720x1530": [
+        1442,
+        591,
+        486,
+        182
+      ],
+      "target_size_px": [
+        30.58,
+        11.45
+      ],
+      "file": "face_parts_3q/eyes_3q_focused.png",
+      "package_path": "sprites/face_parts_3q/eyes_3q_focused.png",
+      "actual_png_size_px": [
+        494,
+        190
+      ],
+      "grid_cell": [
+        1,
+        2
+      ],
+      "background": "transparent_rgba"
+    },
+    "eyes_3q_side_look": {
+      "sheet": "face_parts_3q",
+      "bbox_2720x1530": [
+        2096,
+        556,
+        473,
+        216
+      ],
+      "target_size_px": [
+        29.76,
+        13.59
+      ],
+      "file": "face_parts_3q/eyes_3q_side_look.png",
+      "package_path": "sprites/face_parts_3q/eyes_3q_side_look.png",
+      "actual_png_size_px": [
+        481,
+        224
+      ],
+      "grid_cell": [
+        1,
+        3
+      ],
+      "background": "transparent_rgba"
+    },
+    "mouth_3q_smile_closed": {
+      "sheet": "face_parts_3q",
+      "bbox_2720x1530": [
+        206,
+        916,
+        360,
+        121
+      ],
+      "target_size_px": [
+        22.65,
+        7.61
+      ],
+      "file": "face_parts_3q/mouth_3q_smile_closed.png",
+      "package_path": "sprites/face_parts_3q/mouth_3q_smile_closed.png",
+      "actual_png_size_px": [
+        368,
+        129
+      ],
+      "grid_cell": [
+        2,
+        0
+      ],
+      "background": "transparent_rgba"
+    },
+    "mouth_3q_neutral_mbp": {
+      "sheet": "face_parts_3q",
+      "bbox_2720x1530": [
+        921,
+        963,
+        239,
+        64
+      ],
+      "target_size_px": [
+        15.04,
+        4.03
+      ],
+      "file": "face_parts_3q/mouth_3q_neutral_mbp.png",
+      "package_path": "sprites/face_parts_3q/mouth_3q_neutral_mbp.png",
+      "actual_png_size_px": [
+        247,
+        72
+      ],
+      "grid_cell": [
+        2,
+        1
+      ],
+      "background": "transparent_rgba"
+    },
+    "mouth_3q_parted": {
+      "sheet": "face_parts_3q",
+      "bbox_2720x1530": [
+        1575,
+        942,
+        222,
+        128
+      ],
+      "target_size_px": [
+        13.97,
+        8.05
+      ],
+      "file": "face_parts_3q/mouth_3q_parted.png",
+      "package_path": "sprites/face_parts_3q/mouth_3q_parted.png",
+      "actual_png_size_px": [
+        230,
+        136
+      ],
+      "grid_cell": [
+        2,
+        2
+      ],
+      "background": "transparent_rgba"
+    },
+    "mouth_3q_open_ao": {
+      "sheet": "face_parts_3q",
+      "bbox_2720x1530": [
+        2261,
+        919,
+        156,
+        180
+      ],
+      "target_size_px": [
+        9.82,
+        11.33
+      ],
+      "file": "face_parts_3q/mouth_3q_open_ao.png",
+      "package_path": "sprites/face_parts_3q/mouth_3q_open_ao.png",
+      "actual_png_size_px": [
+        164,
+        188
+      ],
+      "grid_cell": [
+        2,
+        3
+      ],
+      "background": "transparent_rgba"
+    },
+    "mouth_3q_wide_ei": {
+      "sheet": "face_parts_3q",
+      "bbox_2720x1530": [
+        230,
+        1212,
+        309,
+        182
+      ],
+      "target_size_px": [
+        19.44,
+        11.45
+      ],
+      "file": "face_parts_3q/mouth_3q_wide_ei.png",
+      "package_path": "sprites/face_parts_3q/mouth_3q_wide_ei.png",
+      "actual_png_size_px": [
+        317,
+        190
+      ],
+      "grid_cell": [
+        3,
+        0
+      ],
+      "background": "transparent_rgba"
+    },
+    "mouth_3q_round_uw": {
+      "sheet": "face_parts_3q",
+      "bbox_2720x1530": [
+        991,
+        1218,
+        111,
+        163
+      ],
+      "target_size_px": [
+        6.98,
+        10.26
+      ],
+      "file": "face_parts_3q/mouth_3q_round_uw.png",
+      "package_path": "sprites/face_parts_3q/mouth_3q_round_uw.png",
+      "actual_png_size_px": [
+        119,
+        171
+      ],
+      "grid_cell": [
+        3,
+        1
+      ],
+      "background": "transparent_rgba"
+    },
+    "mouth_3q_skeptical_frown": {
+      "sheet": "face_parts_3q",
+      "bbox_2720x1530": [
+        1544,
+        1259,
+        258,
+        82
+      ],
+      "target_size_px": [
+        16.23,
+        5.16
+      ],
+      "file": "face_parts_3q/mouth_3q_skeptical_frown.png",
+      "package_path": "sprites/face_parts_3q/mouth_3q_skeptical_frown.png",
+      "actual_png_size_px": [
+        266,
+        90
+      ],
+      "grid_cell": [
+        3,
+        2
+      ],
+      "background": "transparent_rgba"
+    },
+    "mouth_3q_shock_o": {
+      "sheet": "face_parts_3q",
+      "bbox_2720x1530": [
+        2222,
+        1229,
+        215,
+        154
+      ],
+      "target_size_px": [
+        13.53,
+        9.69
+      ],
+      "file": "face_parts_3q/mouth_3q_shock_o.png",
+      "package_path": "sprites/face_parts_3q/mouth_3q_shock_o.png",
+      "actual_png_size_px": [
+        223,
+        162
+      ],
+      "grid_cell": [
+        3,
+        3
+      ],
+      "background": "transparent_rgba"
+    },
+    "eyes_front_neutral": {
+      "sheet": "face_parts_front",
+      "bbox_2720x1530": [
+        94,
+        165,
+        494,
+        224
+      ],
+      "target_size_px": [
+        33.65,
+        15.26
+      ],
+      "file": "face_parts_front/eyes_front_neutral.png",
+      "package_path": "sprites/face_parts_front/eyes_front_neutral.png",
+      "actual_png_size_px": [
+        502,
+        232
+      ],
+      "grid_cell": [
+        0,
+        0
+      ],
+      "background": "transparent_rgba"
+    },
+    "eyes_front_blink": {
+      "sheet": "face_parts_front",
+      "bbox_2720x1530": [
+        774,
+        165,
+        492,
+        224
+      ],
+      "target_size_px": [
+        33.51,
+        15.26
+      ],
+      "file": "face_parts_front/eyes_front_blink.png",
+      "package_path": "sprites/face_parts_front/eyes_front_blink.png",
+      "actual_png_size_px": [
+        500,
+        232
+      ],
+      "grid_cell": [
+        0,
+        1
+      ],
+      "background": "transparent_rgba"
+    },
+    "eyes_front_skeptical": {
+      "sheet": "face_parts_front",
+      "bbox_2720x1530": [
+        1452,
+        149,
+        492,
+        239
+      ],
+      "target_size_px": [
+        33.51,
+        16.28
+      ],
+      "file": "face_parts_front/eyes_front_skeptical.png",
+      "package_path": "sprites/face_parts_front/eyes_front_skeptical.png",
+      "actual_png_size_px": [
+        500,
+        247
+      ],
+      "grid_cell": [
+        0,
+        2
+      ],
+      "background": "transparent_rgba"
+    },
+    "eyes_front_surprised": {
+      "sheet": "face_parts_front",
+      "bbox_2720x1530": [
+        2148,
+        127,
+        462,
+        258
+      ],
+      "target_size_px": [
+        31.47,
+        17.57
+      ],
+      "file": "face_parts_front/eyes_front_surprised.png",
+      "package_path": "sprites/face_parts_front/eyes_front_surprised.png",
+      "actual_png_size_px": [
+        470,
+        266
+      ],
+      "grid_cell": [
+        0,
+        3
+      ],
+      "background": "transparent_rgba"
+    },
+    "eyes_front_happy": {
+      "sheet": "face_parts_front",
+      "bbox_2720x1530": [
+        91,
+        515,
+        499,
+        238
+      ],
+      "target_size_px": [
+        33.99,
+        16.21
+      ],
+      "file": "face_parts_front/eyes_front_happy.png",
+      "package_path": "sprites/face_parts_front/eyes_front_happy.png",
+      "actual_png_size_px": [
+        507,
+        246
+      ],
+      "grid_cell": [
+        1,
+        0
+      ],
+      "background": "transparent_rgba"
+    },
+    "eyes_front_worried": {
+      "sheet": "face_parts_front",
+      "bbox_2720x1530": [
+        776,
+        509,
+        488,
+        243
+      ],
+      "target_size_px": [
+        33.24,
+        16.55
+      ],
+      "file": "face_parts_front/eyes_front_worried.png",
+      "package_path": "sprites/face_parts_front/eyes_front_worried.png",
+      "actual_png_size_px": [
+        496,
+        251
+      ],
+      "grid_cell": [
+        1,
+        1
+      ],
+      "background": "transparent_rgba"
+    },
+    "eyes_front_focused": {
+      "sheet": "face_parts_front",
+      "bbox_2720x1530": [
+        1450,
+        557,
+        497,
+        196
+      ],
+      "target_size_px": [
+        33.85,
+        13.35
+      ],
+      "file": "face_parts_front/eyes_front_focused.png",
+      "package_path": "sprites/face_parts_front/eyes_front_focused.png",
+      "actual_png_size_px": [
+        505,
+        204
+      ],
+      "grid_cell": [
+        1,
+        2
+      ],
+      "background": "transparent_rgba"
+    },
+    "eyes_front_side_look": {
+      "sheet": "face_parts_front",
+      "bbox_2720x1530": [
+        2133,
+        525,
+        492,
+        228
+      ],
+      "target_size_px": [
+        33.51,
+        15.53
+      ],
+      "file": "face_parts_front/eyes_front_side_look.png",
+      "package_path": "sprites/face_parts_front/eyes_front_side_look.png",
+      "actual_png_size_px": [
+        500,
+        236
+      ],
+      "grid_cell": [
+        1,
+        3
+      ],
+      "background": "transparent_rgba"
+    },
+    "mouth_front_smile_closed": {
+      "sheet": "face_parts_front",
+      "bbox_2720x1530": [
+        138,
+        879,
+        406,
+        154
+      ],
+      "target_size_px": [
+        27.65,
+        10.49
+      ],
+      "file": "face_parts_front/mouth_front_smile_closed.png",
+      "package_path": "sprites/face_parts_front/mouth_front_smile_closed.png",
+      "actual_png_size_px": [
+        414,
+        162
+      ],
+      "grid_cell": [
+        2,
+        0
+      ],
+      "background": "transparent_rgba"
+    },
+    "mouth_front_neutral_mbp": {
+      "sheet": "face_parts_front",
+      "bbox_2720x1530": [
+        876,
+        933,
+        288,
+        87
+      ],
+      "target_size_px": [
+        19.62,
+        5.93
+      ],
+      "file": "face_parts_front/mouth_front_neutral_mbp.png",
+      "package_path": "sprites/face_parts_front/mouth_front_neutral_mbp.png",
+      "actual_png_size_px": [
+        296,
+        95
+      ],
+      "grid_cell": [
+        2,
+        1
+      ],
+      "background": "transparent_rgba"
+    },
+    "mouth_front_parted": {
+      "sheet": "face_parts_front",
+      "bbox_2720x1530": [
+        1570,
+        908,
+        258,
+        145
+      ],
+      "target_size_px": [
+        17.57,
+        9.88
+      ],
+      "file": "face_parts_front/mouth_front_parted.png",
+      "package_path": "sprites/face_parts_front/mouth_front_parted.png",
+      "actual_png_size_px": [
+        266,
+        153
+      ],
+      "grid_cell": [
+        2,
+        2
+      ],
+      "background": "transparent_rgba"
+    },
+    "mouth_front_open_ao": {
+      "sheet": "face_parts_front",
+      "bbox_2720x1530": [
+        2281,
+        888,
+        197,
+        197
+      ],
+      "target_size_px": [
+        13.42,
+        13.42
+      ],
+      "file": "face_parts_front/mouth_front_open_ao.png",
+      "package_path": "sprites/face_parts_front/mouth_front_open_ao.png",
+      "actual_png_size_px": [
+        205,
+        205
+      ],
+      "grid_cell": [
+        2,
+        3
+      ],
+      "background": "transparent_rgba"
+    },
+    "mouth_front_wide_ei": {
+      "sheet": "face_parts_front",
+      "bbox_2720x1530": [
+        145,
+        1208,
+        392,
+        201
+      ],
+      "target_size_px": [
+        26.7,
+        13.69
+      ],
+      "file": "face_parts_front/mouth_front_wide_ei.png",
+      "package_path": "sprites/face_parts_front/mouth_front_wide_ei.png",
+      "actual_png_size_px": [
+        400,
+        209
+      ],
+      "grid_cell": [
+        3,
+        0
+      ],
+      "background": "transparent_rgba"
+    },
+    "mouth_front_round_uw": {
+      "sheet": "face_parts_front",
+      "bbox_2720x1530": [
+        932,
+        1236,
+        177,
+        155
+      ],
+      "target_size_px": [
+        12.06,
+        10.56
+      ],
+      "file": "face_parts_front/mouth_front_round_uw.png",
+      "package_path": "sprites/face_parts_front/mouth_front_round_uw.png",
+      "actual_png_size_px": [
+        185,
+        163
+      ],
+      "grid_cell": [
+        3,
+        1
+      ],
+      "background": "transparent_rgba"
+    },
+    "mouth_front_skeptical_frown": {
+      "sheet": "face_parts_front",
+      "bbox_2720x1530": [
+        1542,
+        1260,
+        322,
+        88
+      ],
+      "target_size_px": [
+        21.93,
+        5.99
+      ],
+      "file": "face_parts_front/mouth_front_skeptical_frown.png",
+      "package_path": "sprites/face_parts_front/mouth_front_skeptical_frown.png",
+      "actual_png_size_px": [
+        330,
+        96
+      ],
+      "grid_cell": [
+        3,
+        2
+      ],
+      "background": "transparent_rgba"
+    },
+    "mouth_front_shock_o": {
+      "sheet": "face_parts_front",
+      "bbox_2720x1530": [
+        2218,
+        1228,
+        322,
+        182
+      ],
+      "target_size_px": [
+        21.93,
+        12.4
+      ],
+      "file": "face_parts_front/mouth_front_shock_o.png",
+      "package_path": "sprites/face_parts_front/mouth_front_shock_o.png",
+      "actual_png_size_px": [
+        330,
+        190
+      ],
+      "grid_cell": [
+        3,
+        3
+      ],
+      "background": "transparent_rgba"
+    },
+    "eyes_side_neutral": {
+      "sheet": "face_parts_side",
+      "bbox_2720x1530": [
+        242,
+        135,
+        245,
+        201
+      ],
+      "target_size_px": [
+        15.47,
+        12.69
+      ],
+      "file": "face_parts_side/eyes_side_neutral.png",
+      "package_path": "sprites/face_parts_side/eyes_side_neutral.png",
+      "actual_png_size_px": [
+        253,
+        209
+      ],
+      "grid_cell": [
+        0,
+        0
+      ],
+      "background": "transparent_rgba"
+    },
+    "eyes_side_blink": {
+      "sheet": "face_parts_side",
+      "bbox_2720x1530": [
+        894,
+        139,
+        253,
+        216
+      ],
+      "target_size_px": [
+        15.97,
+        13.64
+      ],
+      "file": "face_parts_side/eyes_side_blink.png",
+      "package_path": "sprites/face_parts_side/eyes_side_blink.png",
+      "actual_png_size_px": [
+        261,
+        224
+      ],
+      "grid_cell": [
+        0,
+        1
+      ],
+      "background": "transparent_rgba"
+    },
+    "eyes_side_skeptical": {
+      "sheet": "face_parts_side",
+      "bbox_2720x1530": [
+        1558,
+        144,
+        284,
+        214
+      ],
+      "target_size_px": [
+        17.93,
+        13.51
+      ],
+      "file": "face_parts_side/eyes_side_skeptical.png",
+      "package_path": "sprites/face_parts_side/eyes_side_skeptical.png",
+      "actual_png_size_px": [
+        292,
+        222
+      ],
+      "grid_cell": [
+        0,
+        2
+      ],
+      "background": "transparent_rgba"
+    },
+    "eyes_side_surprised": {
+      "sheet": "face_parts_side",
+      "bbox_2720x1530": [
+        2243,
+        103,
+        212,
+        284
+      ],
+      "target_size_px": [
+        13.38,
+        17.93
+      ],
+      "file": "face_parts_side/eyes_side_surprised.png",
+      "package_path": "sprites/face_parts_side/eyes_side_surprised.png",
+      "actual_png_size_px": [
+        220,
+        292
+      ],
+      "grid_cell": [
+        0,
+        3
+      ],
+      "background": "transparent_rgba"
+    },
+    "eyes_side_happy": {
+      "sheet": "face_parts_side",
+      "bbox_2720x1530": [
+        232,
+        494,
+        255,
+        223
+      ],
+      "target_size_px": [
+        16.1,
+        14.08
+      ],
+      "file": "face_parts_side/eyes_side_happy.png",
+      "package_path": "sprites/face_parts_side/eyes_side_happy.png",
+      "actual_png_size_px": [
+        263,
+        231
+      ],
+      "grid_cell": [
+        1,
+        0
+      ],
+      "background": "transparent_rgba"
+    },
+    "eyes_side_worried": {
+      "sheet": "face_parts_side",
+      "bbox_2720x1530": [
+        902,
+        486,
+        256,
+        238
+      ],
+      "target_size_px": [
+        16.16,
+        15.02
+      ],
+      "file": "face_parts_side/eyes_side_worried.png",
+      "package_path": "sprites/face_parts_side/eyes_side_worried.png",
+      "actual_png_size_px": [
+        264,
+        246
+      ],
+      "grid_cell": [
+        1,
+        1
+      ],
+      "background": "transparent_rgba"
+    },
+    "eyes_side_focused": {
+      "sheet": "face_parts_side",
+      "bbox_2720x1530": [
+        1557,
+        535,
+        287,
+        183
+      ],
+      "target_size_px": [
+        18.12,
+        11.55
+      ],
+      "file": "face_parts_side/eyes_side_focused.png",
+      "package_path": "sprites/face_parts_side/eyes_side_focused.png",
+      "actual_png_size_px": [
+        295,
+        191
+      ],
+      "grid_cell": [
+        1,
+        2
+      ],
+      "background": "transparent_rgba"
+    },
+    "eyes_side_side_look": {
+      "sheet": "face_parts_side",
+      "bbox_2720x1530": [
+        2235,
+        486,
+        237,
+        221
+      ],
+      "target_size_px": [
+        14.96,
+        13.95
+      ],
+      "file": "face_parts_side/eyes_side_side_look.png",
+      "package_path": "sprites/face_parts_side/eyes_side_side_look.png",
+      "actual_png_size_px": [
+        245,
+        229
+      ],
+      "grid_cell": [
+        1,
+        3
+      ],
+      "background": "transparent_rgba"
+    },
+    "mouth_side_smile_closed": {
+      "sheet": "face_parts_side",
+      "bbox_2720x1530": [
+        230,
+        900,
+        277,
+        124
+      ],
+      "target_size_px": [
+        17.49,
+        7.83
+      ],
+      "file": "face_parts_side/mouth_side_smile_closed.png",
+      "package_path": "sprites/face_parts_side/mouth_side_smile_closed.png",
+      "actual_png_size_px": [
+        285,
+        132
+      ],
+      "grid_cell": [
+        2,
+        0
+      ],
+      "background": "transparent_rgba"
+    },
+    "mouth_side_neutral_mbp": {
+      "sheet": "face_parts_side",
+      "bbox_2720x1530": [
+        910,
+        916,
+        241,
+        104
+      ],
+      "target_size_px": [
+        15.21,
+        6.57
+      ],
+      "file": "face_parts_side/mouth_side_neutral_mbp.png",
+      "package_path": "sprites/face_parts_side/mouth_side_neutral_mbp.png",
+      "actual_png_size_px": [
+        249,
+        112
+      ],
+      "grid_cell": [
+        2,
+        1
+      ],
+      "background": "transparent_rgba"
+    },
+    "mouth_side_parted": {
+      "sheet": "face_parts_side",
+      "bbox_2720x1530": [
+        1587,
+        898,
+        224,
+        156
+      ],
+      "target_size_px": [
+        14.14,
+        9.85
+      ],
+      "file": "face_parts_side/mouth_side_parted.png",
+      "package_path": "sprites/face_parts_side/mouth_side_parted.png",
+      "actual_png_size_px": [
+        232,
+        164
+      ],
+      "grid_cell": [
+        2,
+        2
+      ],
+      "background": "transparent_rgba"
+    },
+    "mouth_side_open_ao": {
+      "sheet": "face_parts_side",
+      "bbox_2720x1530": [
+        2281,
+        869,
+        174,
+        223
+      ],
+      "target_size_px": [
+        10.98,
+        14.08
+      ],
+      "file": "face_parts_side/mouth_side_open_ao.png",
+      "package_path": "sprites/face_parts_side/mouth_side_open_ao.png",
+      "actual_png_size_px": [
+        182,
+        231
+      ],
+      "grid_cell": [
+        2,
+        3
+      ],
+      "background": "transparent_rgba"
+    },
+    "mouth_side_wide_ei": {
+      "sheet": "face_parts_side",
+      "bbox_2720x1530": [
+        217,
+        1211,
+        296,
+        211
+      ],
+      "target_size_px": [
+        18.69,
+        13.32
+      ],
+      "file": "face_parts_side/mouth_side_wide_ei.png",
+      "package_path": "sprites/face_parts_side/mouth_side_wide_ei.png",
+      "actual_png_size_px": [
+        304,
+        219
+      ],
+      "grid_cell": [
+        3,
+        0
+      ],
+      "background": "transparent_rgba"
+    },
+    "mouth_side_round_uw": {
+      "sheet": "face_parts_side",
+      "bbox_2720x1530": [
+        980,
+        1234,
+        141,
+        172
+      ],
+      "target_size_px": [
+        8.9,
+        10.86
+      ],
+      "file": "face_parts_side/mouth_side_round_uw.png",
+      "package_path": "sprites/face_parts_side/mouth_side_round_uw.png",
+      "actual_png_size_px": [
+        149,
+        180
+      ],
+      "grid_cell": [
+        3,
+        1
+      ],
+      "background": "transparent_rgba"
+    },
+    "mouth_side_skeptical_frown": {
+      "sheet": "face_parts_side",
+      "bbox_2720x1530": [
+        1552,
+        1255,
+        271,
+        105
+      ],
+      "target_size_px": [
+        17.11,
+        6.63
+      ],
+      "file": "face_parts_side/mouth_side_skeptical_frown.png",
+      "package_path": "sprites/face_parts_side/mouth_side_skeptical_frown.png",
+      "actual_png_size_px": [
+        279,
+        113
+      ],
+      "grid_cell": [
+        3,
+        2
+      ],
+      "background": "transparent_rgba"
+    },
+    "mouth_side_shock_o": {
+      "sheet": "face_parts_side",
+      "bbox_2720x1530": [
+        2220,
+        1221,
+        247,
+        194
+      ],
+      "target_size_px": [
+        15.59,
+        12.25
+      ],
+      "file": "face_parts_side/mouth_side_shock_o.png",
+      "package_path": "sprites/face_parts_side/mouth_side_shock_o.png",
+      "actual_png_size_px": [
+        255,
+        202
+      ],
+      "grid_cell": [
+        3,
+        3
+      ],
+      "background": "transparent_rgba"
+    }
+  }
+}
