@@ -38,13 +38,12 @@ jobs:
               });
               const noThanks = page.getByText("No thanks, just take me to the downloads", { exact: true });
               await noThanks.waitFor({ state: "visible", timeout: 60000 });
-              await noThanks.click();
-              await page.waitForLoadState("domcontentloaded", { timeout: 60000 }).catch(() => {});
-              const fileLink = page.locator("a").filter({ hasText: "800-game-sound-effects.zip" }).first();
-              await fileLink.waitFor({ state: "visible", timeout: 60000 });
+              // The itch.io "No thanks" action redirects directly to its
+              // tokenized download endpoint; it does not expose a filename link.
+              // Listen for the download on this click, not on a second page action.
               const [download] = await Promise.all([
-                page.waitForEvent("download", { timeout: 120000 }),
-                fileLink.click()
+                page.waitForEvent("download", { timeout: 180000 }),
+                noThanks.click()
               ]);
               const target = "800-game-sound-effects.zip";
               await download.saveAs(target);
