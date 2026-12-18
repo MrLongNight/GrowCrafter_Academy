@@ -551,10 +551,7 @@ class _SceneLoopSpriteState extends State<_SceneLoopSprite>
         animation: travelController,
         builder: (context, _) => Transform.translate(
           key: const Key('world-stage-l2-vehicle-travel'),
-          offset: Offset(
-            widget.travelDistance * travelController.value,
-            0,
-          ),
+          offset: Offset(widget.travelDistance * travelController.value, 0),
           child: image,
         ),
       );
