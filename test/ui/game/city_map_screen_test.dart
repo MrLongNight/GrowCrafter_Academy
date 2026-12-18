@@ -51,6 +51,36 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('locked disposal destination cannot be selected', (
+    tester,
+  ) async {
+    SceneId? selected;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: CityMapScreen(
+          sceneLabels: const {SceneId.s10Entsorgung: 'Disposal'},
+          disabledReasons: const {
+            SceneId.s10Entsorgung: 'Requires more than 50 g.',
+          },
+          currentScene: SceneId.s03Wohnzimmer,
+          title: 'City map',
+          backLabel: 'Back',
+          onBack: () {},
+          onSelect: (scene) => selected = scene,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(
+      find.byKey(const Key('city-map-destination-s10Entsorgung')),
+    );
+    await tester.pump();
+
+    expect(selected, isNull);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('city map back and destination controls invoke their callbacks', (
     tester,
   ) async {
