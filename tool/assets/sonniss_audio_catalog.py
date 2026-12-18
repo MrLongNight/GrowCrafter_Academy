@@ -14,7 +14,7 @@ BUNDLE_URLS = [f"https://downloads.sonniss.com/Sonniss.com-GDC2026-GameAudioBund
 CATEGORIES = {
     "zipper": (r"zipper|zip pull|zip fastener",),
     "fabric_velcro": (r"fabric|cloth|velcro|hook.?and.?loop|canvas",),
-    "fans_ventilation": (r"\bfan\b|\bventilat\w*|\bair.?condition\w*|\bmotor\b|\brotor\b",),
+    "fans_ventilation": (r"\b(?:fan|ventilat\w*)\s+(?:motor|start|stop|running|idle|spinning|whirr|hum|noise|loop|low|medium|high)\b|\b(?:motor|rotor)\s+(?:start|stop|running|idle|spinning|whirr|hum|noise)\b",),
     "controller_switch_relay": (r"\brelay\b|\bswitch\b|\bbutton\b|\bdial\b|\bknob\b|control panel|electronic beep|electronic click",),
     "water": (r"\bwater\b|\bliquid\b|\bpour\b|\bspray\b|\bdrip\b|droplet|faucet",),
     "scissors_harvest": (r"scissor|shear|snip|prun|garden tool|harvest cut",),
