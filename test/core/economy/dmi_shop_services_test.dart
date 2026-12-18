@@ -329,6 +329,26 @@ void main() {
     );
   });
 
+  test('installed products resolve only through declared equipment slots', () {
+    final resolved = equipMapping.resolveInstalledProducts(const {
+      'tent': 'tent_t1_01',
+      'lamp': 'led_t1_01',
+      'exhaust': 'vent_t1_01',
+      'pot_1': 'soil_t1_01',
+      'timer': 'led_t1_01',
+      'utility': 'unknown_product',
+    });
+
+    expect(resolved.keys, containsAll(['tent', 'lamp', 'exhaust', 'pot_1']));
+    expect(resolved['tent']?.productId, 'tent_t1_01');
+    expect(resolved['lamp']?.visualizationStatus,
+        EquipmentVisualizationStatus.assetPending);
+    expect(resolved['exhaust']?.productId, 'vent_t1_01');
+    expect(resolved['pot_1']?.productId, 'soil_t1_01');
+    expect(resolved.containsKey('timer'), isFalse);
+    expect(resolved.containsKey('utility'), isFalse);
+  });
+
   test('asset-ready equipment cannot omit its runtime asset ID', () {
     final malformed = jsonDecode(
       jsonEncode(_readJson(
