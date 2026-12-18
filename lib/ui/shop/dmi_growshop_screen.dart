@@ -24,6 +24,7 @@ class DmiGrowshopScreen extends ConsumerStatefulWidget {
     required this.onBack,
     this.onOpenSeedshop,
     this.animateScene = true,
+    this.initialTab = 0,
     this.onPlayAudio,
     super.key,
   });
@@ -37,6 +38,9 @@ class DmiGrowshopScreen extends ConsumerStatefulWidget {
   /// Enables periodic sprite animation inside the `S01_growshop` visual stage.
   final bool animateScene;
 
+  /// Initial tab index; the world HUD opens directly on inventory.
+  final int initialTab;
+
   /// Optional audio cue hook triggered on purchase or equip actions.
   final ValueChanged<AudioCue>? onPlayAudio;
 
@@ -47,7 +51,11 @@ class DmiGrowshopScreen extends ConsumerStatefulWidget {
 class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
     with SingleTickerProviderStateMixin {
   late final Future<_DmiShopData> _dataFuture = _loadData();
-  late final TabController _tabs = TabController(length: 2, vsync: this);
+  late final TabController _tabs = TabController(
+    length: 2,
+    vsync: this,
+    initialIndex: widget.initialTab.clamp(0, 1).toInt(),
+  );
   String? _selectedCategory;
   final DraggableScrollableController _catalogSheetController =
       DraggableScrollableController();
