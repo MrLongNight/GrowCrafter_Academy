@@ -101,6 +101,9 @@ class C01CharacterSpriteState extends State<C01CharacterSprite>
       _animationPlayer.activeContext;
 
   /// Starts a registered one-shot action with optional scene target context.
+  ///
+  /// The context carries stable scene/hotspot IDs without coupling this widget
+  /// to gameplay or scene implementation types.
   bool playAction(
     String actionId, {
     C01ActionContext? context,
