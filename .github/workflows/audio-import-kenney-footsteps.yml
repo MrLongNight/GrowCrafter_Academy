@@ -65,12 +65,12 @@ jobs:
           from pathlib import Path
           path = Path("game_assets/audio/sfx/KENNEY-IMPACT-SOUNDS-LICENSE.txt")
           data = path.read_bytes()
-          if data.startswith(b"\\xef\\xbb\\xbf"):
+          if data.startswith(b"\xef\xbb\xbf"):
               raise SystemExit("License still contains a UTF-8 BOM")
           for number, line in enumerate(data.splitlines(), start=1):
               if line != line.rstrip():
                   raise SystemExit(f"License line {number} has trailing whitespace")
-          if not data.endswith(b"\\n"):
+          if not data.endswith(b"\n"):
               raise SystemExit("License must end with one newline")
           PY
       - name: Publish original archive for review
