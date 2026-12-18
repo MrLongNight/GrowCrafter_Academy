@@ -37,7 +37,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mapfile -t names < <(python -c 'import json; d=json.load(open("game_assets/audio/sfx/original_mvp_sfx_sources.json")); print("\\n".join(x["name"] for x in d["assets"]))')
+          mapfile -t names < <(python -c 'import json; d=json.load(open("game_assets/audio/sfx/original_mvp_sfx_sources.json")); print("\n".join(x["name"] for x in d["assets"]))')
           selectors=()
           for name in "${names[@]}"; do selectors+=(--only "$name"); done
           python tool/assets/process_audio.py --root game_assets "${selectors[@]}"
