@@ -1,5 +1,5 @@
 import unittest
-from sonniss_audio_catalog import classify, norm, select_candidates
+from sonniss_audio_catalog import classify, norm, parse_tracklist_csv, select_candidates
 
 class SonnissCatalogTests(unittest.TestCase):
     def test_classifies_explicit_physical_audio_terms(self):
@@ -10,6 +10,13 @@ class SonnissCatalogTests(unittest.TestCase):
         self.assertNotIn("fans_ventilation", classify("Fantasy Game Inventory.wav"))
         self.assertNotIn("fans_ventilation", classify("Fan Speed Dial Fast.wav"))
         self.assertIn("controller_switch_relay", classify("Fan Speed Dial Fast.wav"))
+    def test_tracklist_parser_skips_2023_preamble_rows(self):
+        csv_text = "GAME AUDIO BUNDLE 2023 - TRACKLIST,,,,\n,,,,\nFILENAME,LIBRARY NAME,SUPPLIER,URL\nZip Pull.wav,Foley,Creator,https://example.test/library\n"
+        rows = parse_tracklist_csv(csv_text, "2023")
+        self.assertIn("zip pull.wav", rows)
+        self.assertEqual(rows["zip pull.wav"]["library"], "Foley")
+        self.assertEqual(rows["zip pull.wav"]["source_year"], "2023")
+
     def test_normalization(self):
         self.assertEqual(norm("Fan—Motor / START"), "fan motor start")
     def test_candidate_selection_is_capped_and_deduplicated(self):
