@@ -1,0 +1,777 @@
+# MVP-Implementierungsplan (v3 – Großes Datenmodell, Game-First 2D-Comic-Umbau & Multi-AI-Workflow)
+
+**Stand:** 18.12.2026 · **Status:** Verbindlicher MVP-Arbeitsplan (ersetzt v2; ergänzt den **Game-First 2D-Comic-Umbau (Welle G)** mit gezielter ChatGPT-Auslagerung zur Kontingent-Schonung)  
+**MVP-Ziel (Release 1.0):** Ein begehbarer 2D-Adult-Comic-Life-Sim im 16:9-Querformat: MVP-Kerntracks (`T1`, `T8`, `T9` aus `skill_tree.json`) abschließbar, ein vollständiger Indoor-Grow (Keimung bis Curing) direkt an Zelt/Pflanze inkl. Vollbild-`S01_growshop` und `S02_seedshop` (Saatgut) spielbar, hardwareabhängige Smart-Controller-Alarme, KCanG-Entsorgung in `S10_entsorgung`, Speichern/Laden/Offline.
+
+---
+
+## 1. Verbindliche Architektur- & Prozessentscheidungen (Stand 16.12.2026)
+
+| Thema | Verbindliche Festlegung |
+|---|---|
+| **Datenmodell (exklusiv)** | Es wird **ausschließlich das große Datenmodell** genutzt: `game_assets/runtime/data/skill_tree.json` (`1.1.0`), `game_assets/runtime/data/growshop_catalog.json` (`1.0.0`, `S01_growshop`) und `game_assets/runtime/data/seedshop_catalog.json` (`1.1.0`, `S02_seedshop`). Die alten MVP-Altdateien (`catalog.json`, `course_unlock_map.json`, altes `strains.json`) sind abgelöst. |
+| **MVP-Zuschnitt (v1.0)** | Aktiv im MVP sind die als `is_mvp_core: true` markierten Kerntracks **T1** (Erde & Indoor), **T8** (Genetik, Samen & Stecklinge) und **T9** (Ernte, Trocknung & Curing) sowie **`S01_growshop`** und **`S02_seedshop`** (nur Saatgut; die 15 Klone bleiben gemäß `DMI-ADR-05` bis F1 + Legal-Review deaktiviert). Tracks `T2–T7` und die 8 Seminare (`SEM_01–SEM_08`) bleiben im Schema vorbereitet für v1.1+. |
+| **Visual- & Audio-MVP** | Kanonische IDs gemäß `docs/assets/SCENE_REGISTRY.md`: **`S01_growshop`**, **`S02_seedshop`**, **`S03_wohnzimmer`**, **`S04_schlafzimmer_growzelt`**, **`S09_job_lager`**, **`S10_entsorgung`** + Pflanzenkörper-Sprites + 1 MVP-Charakter + P0-Interaktions-SFX. Übrige Szenen (`S05–S08`) folgen in v1.1. |
+| **Game-First 2D-Spielwelt (Welle G)** | Begehbare 16:9-Szenen mit **Tap-to-Walk (Point-&-Click)** statt Material-3-Statistik-Dashboard als Hauptscreen. **1 fester MVP-Charakter** (Datenmodell `characterId` für spätere Auswahl vorbereitet). Wer wissen will, wie es den Pflanzen geht, muss ins Spiel und ans Growzelt gehen – sofern kein Funksensor/Controller verbaut ist. |
+| **Ausrichtung (`D-023`-Präzisierung)** | App startet und läuft durchgehend im **16:9-Querformat + Vollbild**, **außer** in der schriftlichen **eBook-POV** (`AcademyScreen`-Lesemodus): nur dort wird Hochformat/Drehen erlaubt und beim Verlassen sofort wieder auf Querformat gesperrt. |
+| **Hardware-abhängige Smart-Controller-Alarme** | **Kein Fernwissen ohne Hardware:** Ohne Funksensor/Controller keine Fern-Pflanzenwerte und keine Klima-/Pflanzen-Pushs (`met_t1_01`/`met_t1_02` nur lokal im geöffneten Zelt ablesbar). Produktabhängige Erweiterung: `met_t1_03` (Temp/rH-Funk + Alarme), `sem01_01`/`sem01_02` (+ VPD/Lüfter/Licht), `met_t2_04`/`met_t3_02`/`sem01_03`/`sem06_03`/`ha_t3_02` (+ Substratfeuchte, pH/EC, Blatt-Temp, CO₂/Strom). Im In-Game-Handy („GrowLink“) wählt und konfiguriert der Spieler Kanäle, Min/Max-Schwellwerte und Ruhezeiten individuell (optionaler manueller Wecker bleibt). |
+| **2D-Adult-Comic-/Cartoon-UI überall** | Einheitliches Comic-Designsystem (`lib/ui/comic/`) gemäß `docs/assets/ASSET_SPEC.md` (`#3B2A20` Tusche-Outlines, harte Cel-Schatten, warmes Papier-Beige `#F2D9B3`/`#FFF5E1`, Holz `#B67B4B`, Grün `#5FAE4B`, WCAG AA) vom Hauptmenü über Age-Gate/Einstellungen bis zu Tablet, Handy, Shop und Notizbuch. |
+| **Content- & Bild-Quelle** | **Gemini** liefert sämtliche Kursinhalte, Fragenpools sowie sämtliche neuen Bild-Assets (Import via GitHub Action `ASSETS · Process One Scene`). **Game Asset Studio / NebulaCafe ist abgekündigt**; Altbestände unter `game_assets/archive/old_assets/` bleiben ungenutzt. |
+| **Lokale Vorab-Checks** | **Antigravity** führt `dart format`, `flutter analyze --no-fatal-infos`, `flutter test --coverage`, `tool/check_coverage.py`, `tool/check.dart`, Audio-SHA-256-Check und Python-Tests **lokal in der VM vor jedem Push** aus (`D-014`-Update). GitHub Actions auf `main` bleibt verbindlicher End- & APK-Nachweis. |
+| **Git-Workflow** | Weiterhin direkt auf `main`, kleine logische Commits nach Schema `[<Welle/Akteur>] <TaskID>: <kurz was>` (z. B. `[W0] W0.2: CI requirements fixen`, `[GPT] GPT-G1: Smart-Controller-Engine`). |
+
+---
+
+## 2. Status Quo & Kritische Altlasten (Audit-Stand Commit `33bf610`, behoben in W0/W1)
+
+**Bereits stabil vorhanden:** Core-Fundament (`lib/core/`, ≥ 90 % Coverage), `SimClock`/`SeededRng`, atomares `SaveRepository` (Schema v9), Offline-Catch-up im Isolate, Klimamodell, Pflanzenphysiologie, Diagnose, Ernte/Trocknung/Curing, CanG-Besitzlogik, Wallet/Ledger, `AcademySkillTree`/`ProductCatalog`/`GrowshopService`/`SeedshopService`, `AudioService`, `ReminderController`, WCAG-AA-Audit-Fundament sowie 422 importierte `S01_growshop`- & `S02_seedshop`-WebP-Assets.
+
+**Kritische Alt-Defekte B1–B10:** In Welle `W0`, `W1` und `W2.2` vollständig behoben (`W0.3`, `W1.1–W1.4`, `W2.2 = ABGENOMMEN`). Offener Architektur-Befund aus dem Handy-Praxistest (16.12.2026) → wird durch **Welle G (`GPT-G1`–`GPT-G5` + `AGY-G6`)** behoben: die bisherige Material-3-Statistik-Oberfläche (`AcademyShellScreen`, `HomeScreen`, `GrowRoomScreen`-Overlay) muss einer begehbaren 2D-Comic-Spielwelt weichen.
+
+---
+
+## 3. Rollenabgrenzung & Kontingent-schonende Orchestrierung
+
+| Akteur | Exklusive Verantwortung | Tabu / Out-of-Scope |
+|---|---|---|
+| **Antigravity (Review, Endintegration & CI)** | Architektur-Plan (`v3`), gebündeltes Code-Review & `MyApp`-Endintegration (`AGY-G6`), komplexe Core-/Simulations-Freigabe, `flutter analyze` / `flutter test --coverage` / `tool/check.dart` / `tool/check_coverage.py` & GitHub-Actions-APK-Prüfung. | In Welle G keine manuelle Vorab-Implementierung der nach `GPT-G1`–`GPT-G5` ausgelagerten Module; keine erfundenen Kurstexte/Bilder/Audio-Freigaben (`_OK`). |
+| **ChatGPT (Extern, `GPT-01`–`GPT-06` & Welle G `GPT-G1`–`GPT-G5`)** | Daten-Mappings, `brand_registry.json`, DE→EN-Übersetzungen, Doku-Sync, Store-/Beta-Texte **sowie in Welle G die abgegrenzten Code-/UI-/Test-Pakete `GPT-G1` bis `GPT-G5` streng innerhalb der jeweils zugewiesenen Dateipfade** + **Status-Updates in dieser Datei**. | **Keine** Dateien außerhalb des eigenen Task-Scopes anfassen; `lib/core/` strikt reines Dart (kein `flutter`, `flame`, `dart:io`, `dart:ui`, `Random()`); keine `_t()`-Aufrufe; keine Wörter aus `tool/forbidden_words.txt` (inkl. `420`); **keine** deutschen Kurstexte/Fragenpools/Bild-Assets; keine Audio-Freigaben (`*_OK`); niemals selbst `ABGENOMMEN` setzen. |
+| **Gemini (Extern)** | Alle fachlichen Kursinhalte (DE, eBook-PDFs/Podcast/Video), Fragenpools (DE) sowie sämtliche neuen 2D-Bild-Assets (`GEM-01` Produktsheets, übrige Szenen, Pflanzen, Charakter; Import via `ASSETS · Process One Scene`). | Kein Dart-Code, keine CI-Änderungen. |
+| **Projektverantwortlicher (Nutzer)** | Freigabe von Entscheidungen, Fakten-Review (`approved`), Sicht-/Hörprüfung (`*_OK`), App-Test am Smartphone & Closed-Beta-Steuerung. | – |
+
+### Antigravity Subagenten- & Kontingent-Spar-Strategie
+1. **Klare Auslagerung in Welle G:** Die 5 disjunkten Pakete `GPT-G1`–`GPT-G5` besitzen strikt getrennte Datei-Ownership und exakte Verträge, sodass ChatGPT (`GPT-G1` & `GPT-G2` parallel, danach `GPT-G3`, `GPT-G4`, `GPT-G5`) die Hauptlast der Neuimplementierung übernimmt.
+2. **Gebündelte Endabnahme (`AGY-G6`):** Antigravity prüft die gelieferten Pakete, führt die Endverdrahtung in `MyApp` und Tests aus, lässt das komplette lokale Gate (`analyze`, `test`, `coverage`, `check.dart`, A11y) genau einmal durchlaufen und verifiziert die fertige APK in GitHub Actions.
+
+---
+
+## 4. Arbeitsplan nach Wellen (W0–W5 & Game-First-Welle G)
+
+### Master-Status-Übersicht (von Antigravity & ChatGPT aktuell zu halten)
+
+| Task-ID | Welle | Akteur | Thema | Status | Zuletzt aktualisiert |
+|---|---|---|---|---|---|
+| 2026-12-18 | `W3.3` (Kenney-Footstep-Importpipeline) | `IN_ARBEIT` | `.github/workflows/audio-import-kenney-footsteps.yml`; `tool/assets/import_kenney_footsteps.py`; `tool/assets/test_import_kenney_footsteps.py`; `lib/app/audio_service.dart`; `test/app/audio_service_test.dart`; `docs/assets/AUDIO_INVENTORY.md` | Offizielle Kenney-Produktseite weist 130 Dateien und CC0 aus; Pack-Index listet fünf Varianten für Concrete/Wood/Grass. Importer prüft Lizenzdatei im Originalarchiv, importiert nur 15 definierte Footsteps, protokolliert Archiv-/Quelldatei-SHA-256 und hängt verifizierte Provenienz ausschließlich an `_QA`-Metadaten. Varianten 006–010 vermeiden Überschreiben der 15 ungeklärten Alt-Takes; AudioCue-Kandidaten und Regressionstest ergänzt. Unit-Tests für Import, CC0-Gate und QA-Provenienz geschrieben. | Action noch nicht ausgeführt; ZIP-Mitgliedsnamen/Lizenzdatei werden erst beim tatsächlichen Workflow-Lauf gegen das Originalarchiv validiert. Python-/Flutter-Tests und CI für aktuellen HEAD noch nicht ausgewertet. Keine Runtime-Binaries, keine `_OK`-Freigabe. Hörfreigabe `WARTET_AUF_NUTZER`. |
+| `W0.1` | W0 | Nutzer + AGY | `DMI-ADR-01..06` in `DECISIONS.md` festschreiben + `D-014` (lokale Checks) & `D-042` (Gemini-only Assets) aktualisieren | `ABGENOMMEN` | 2026-12-15 |
+| `W0.2` | W0 | AGY (`flash`) | CI reparieren (`requirements.txt`, `test_sync_scene_direct.py`, `game_assets/runtime/data/**`-Trigger) + VM-SDK auf 3.50.3 aktualisiert | `ABGENOMMEN` | 2026-12-15 |
+| `W0.3` | W0 | AGY (Core) | Core-Bugs B2 (Equipment-Alias) + B4 (`JobDef`/Offset-Wiring in `MyApp`) + B5 (`pubspec.yaml`) + B7 (Locale-Save) + B8 (`GrowRoomGame` nicht in `build()`) fixen | `ABGENOMMEN` | 2026-12-15 |
+| `W0.4` | W0 | AGY (`flash`) | Manuelle QA-Workflows ausführen: 200-Seed-Balancing (`dev-qa-simulation-balance.yml` → `docs/balance_report.md` ✅) & API-30/35-Backup-Restore (API-30-Emulator-Boot-Race in CI offen) | `IN_ARBEIT` | 2026-12-16 |
+| `GPT-01` | W0/W1 | **ChatGPT** | `growshop_equipment_mapping.json` (148 Produkte → Slots/Verbrauch) + `starter_setup.json` (`DMI-ADR-04/06`) | `ABGENOMMEN` | 2026-12-16 |
+| `GPT-02` | W0/W1 | **ChatGPT** | `seedshop_strain_mapping.json` (34 Angebote → `StrainDef`, 15 Klone + 2 reguläre Samen gesperrt) + `brand_registry.json` (`COMPLIANCE §4`) | `ABGENOMMEN` | 2026-12-16 |
+| `W1.1` | W1 | AGY (Core) | **DMI-Runtime-Kern:** Neuer `AcademyProgressService` + `UnlockService` (`unlock_any_of` OR-Semantik, Save-Schema v9) + `GrowshopService` & `SeedshopService` (Klone gesperrt, `price_coins`) + B1-Fix; Alt-Kataloge abgelöst | `ABGENOMMEN` | 2026-12-16 |
+| `W1.2` | W1 | AGY (UI) | **Shop- & Grow-Room-Loop (B3):** `S01_growshop`- (`DmiGrowshopScreen`) & `S02_seedshop`-Screens (`SeedshopScreen`) auf neuem Datenmodell, Multi-Pot-Equip (3 Töpfe), `plantSeed`- & `removeDeadPlant`-UI, `JournalScreen` aktiviert | `ABGENOMMEN` | 2026-12-16 |
+| `W1.3` | W1 | AGY (UI) | **Academy-Navigation, eBook-Reader (M8.4) & Prüfungs-UI (M8.5):** Track (`T1/T8/T9`) → Stage → Unit Navigation, eBook-Reader & `ExamEngine`-Prüfungs-UI gegen `skill_tree.json` | `ABGENOMMEN` | 2026-12-16 |
+| `W1.4` | W1 | AGY (`flash`) | **M8.10 Restpunkte, M10.2 Debug-Menü & M10.3 Backup-UI:** Save Export/Import, Log-Export, App-Version, Debug-Menü (`isDebugBuild`) | `ABGENOMMEN` | 2026-12-16 |
+| `W2.1` | W2 | Gemini + Nutzer + AGY | **Gemini-Content-Import (DE):** Kurse inhaltlich fertig; aktuell Erstellung von eBook-PDFs, Podcast-Audio & WeedTube-Videos, anschließend Einbindung in die App + Fakten-Freigabe (`approved`) | `IN_ARBEIT` | 2026-12-16 |
+| `W2.2` | W2 | AGY (`flash`) | **l10n-Bereinigung (B9):** Alle 314 `_t()`-Aufrufe in `lib/ui/` mit 100 % DE/EN-Parität nach `app_de.arb`/`app_en.arb` migriert & `tool/check.dart` gegen `_t()` geschärft | `ABGENOMMEN` | 2026-12-16 |
+| `GPT-03` | W2 | **ChatGPT** | **DE→EN-Übersetzung:** EN-Übersetzung der freigegebenen Gemini-Kursteile & Fragenpools | `OFFEN` | 2026-12-16 |
+| `GPT-04` | W2 | **ChatGPT** | **Dokumentations-Sync:** Rechtsstand 2026-12-10 vereinheitlicht, aktiver Gemini-MVP-Asset-Tracker, Save-Schema v9 und Balance-Report-Verweise synchronisiert | `ABGENOMMEN` | 2026-12-16 |
+| `BRAND-01` | W0 | **ChatGPT** | Original-SVGs integrieren: Android Launcher-App-Icon als VectorDrawable, offizielles Academy-Logo in Intro und Hauptmenü | `ABGENOMMEN` | 2026-12-16 |
+| `W3.1` | W3 | Gemini + Nutzer | **Gemini-Asset-Import (MVP-Szenen):** `S01_growshop` ✅ (298 `*_OK.webp`) & `S02_seedshop` ✅ (124 `*_OK.webp`) in `game_assets/runtime/manifest.json` (422 gesamt); `GEM-01` Produktsheet-Prompt ✅ in `docs/assets/GEMINI_GROWSHOP_PRODUCT_SHEETS_PROMPT.md`; `S01`–`S04` mit 805 freigegebenen `_OK.webp`-Assets in `game_assets/scenes/` integriert; Runtime-Sync nach `game_assets/runtime/` ist ein separater Schritt; `S09_job_lager`, `S10_entsorgung` und Pflanzenkörper offen; C01 ist mit 81 modularen Rig-Frames plus einem vollständigen Front-Referenzsprite in Runtime integriert | `IN_ARBEIT` | 2026-12-16 |
+| `W3.2` | W3 | AGY (Flame) | **M9.1–M9.6 Szenen-Basis:** `AssetRegistry` (`manifest.json`), `SceneViewport`, `GrowshopSceneStage` (`S01_growshop`) & `SeedshopSceneStage` (`S02_seedshop`) live ✅; Weiterentwicklung als Vollbild-Tap-to-Walk in `GPT-G3`/`GPT-G4` | `IN_ARBEIT` | 2026-12-16 |
+| `W3.3` | W3 | AGY (`flash`) + ChatGPT | **MVP-Game-Sounds für Animation, Interaktion und Gameplay:** Vier unabhängige SFX-Player/Round-Robin, Walker-Step-Events und bestehende Gameplay-Cues bleiben implementiert; Regressionstests/Validator (SHA-256 inkl. `scene-audio`, Provenienzpflicht und `_OK`-Sperre für SFX/Equipment/Scene-Audio) sind ergänzt. Bestand vor Kenney-Import: 40 `__oneshot_NEW.ogg` + 40 `_oneshot_QA.ogg`; 10 Quellen CC0-1.0 belegt, 30 ältere Takes ungeklärt; keine Runtime-Binaries. Neue Kenney-Pipeline angelegt: offizieller Impact-Sounds-CC0-Pack, dedizierter Importer/Action für 15 Footsteps (Concrete/Wood/Grass, Varianten 006–010), Lizenzdatei- und SHA-256-Nachweis, bestehende technische QA sowie Provenienz-Anheftung. AudioCue-Kandidaten und Regressionstest für diese 15 Pfade ergänzt. Import-Action noch nicht ausgeführt; 15 neue Quelldateien/QA-Ausgaben daher noch nicht vorhanden. Vorhandene 15 Alt-Footsteps bleiben unresolved. Weitere P0 offen: Zipper/Stoff/Klett, Clip-/Rohrlüfter mit Stufen, Controller-Relais/Piep, Wasser-Segmentierung, Schere/Ernte und Dünger-Dosierung. Nutzer-Hörfreigabe `WARTET_AUF_NUTZER`; Voice erst danach, Musik/Radio Post-MVP. CI für aktuellen Stand noch ausstehend. | `IN_ARBEIT` | 2026-12-18 |
+| `W4.1` | W4 | AGY (`flash`) | **M10.1 Erinnerungs-Basis:** Opt-in-Erinnerungen mit `flutter_local_notifications`, Manifest/Desugaring, Permissions-on-Action & Tests ✅ (wird durch `GPT-G1`/`GPT-G4` auf Smart-Controller-Alarme erweitert) | `ABGENOMMEN` | 2026-12-16 |
+| `W4.2` | W4 | AGY (`flutter_a11y_agent`) | **M8.11 Barrierefreiheit (Basis):** WCAG-AA-Kontraste in `AcademyTheme`, Farbenblind-Check, ≥ 48 dp Hotspots, `a11y_audit_test.dart` (1,3× / 640×360) ✅ & `docs/a11y.md` (Geräte-TalkBack-Lauf offen) | `IN_ARBEIT` | 2026-12-16 |
+| **`G0`** | **G** | **AGY** | **Game-First 2D-Comic-Plan (`v3`) verankert**, `GEM-01`/`W3.3`/`W4.1`/`W4.2` geprüft auf `main` gesichert & Wave-G-Pakete (`GPT-G1`–`GPT-G5`) ausgearbeitet | `ABGENOMMEN` | 2026-12-16 |
+| **`GPT-G1`** | **G** | **ChatGPT** | **Smart-Controller-Matrix & Alarm-Engine:** `game_assets/runtime/data/smart_monitor_capabilities.json`, Pure-Dart Alarm- & Konfig-Engine (`lib/core/automation/`), Save-Migration v10 + Unit-Tests (91,3–99,3 % Coverage) | `ABGENOMMEN` | 2026-12-17 |
+| **`GPT-G2`** | **G** | **ChatGPT** | **Orientierung & 2D-Comic-UI-Kit:** `AppOrientationController` (16:9-Landscape + eBook-POV-Ausnahme), `lib/ui/comic/`-Komponenten nach `ASSET_SPEC.md`, `ComicTheme`, Menü/Onboarding & 1-MVP-Charakter-Screen | `ABGENOMMEN` | 2026-12-17 |
+| **`GPT-G3`** | **G** | **ChatGPT** | **Begehbare 2D-Spielwelt (Tap-to-Walk):** Szenen-ID-Sync (`SCENE_REGISTRY.md`), Tap-to-Walk-Charakter-Engine & Vollbild-`WorldStageScreen` (`S03`, `S01` 298 Assets, `S02` 124 Assets, `S09`, `S10`, Comic-HUD ohne Fernwerte) | `ABGENOMMEN` | 2026-12-17 |
+| **`GPT-G4`** | **G** | **ChatGPT** | **Interaktives Schlafzimmer/Zelt & „GrowLink“-Handy:** `S04_schlafzimmer_growzelt` (Schlafzimmer-Fallback, animierter Lauf, Reißverschluss, 5 Zonen, Pflanzen-/Geräteaktionen) + GrowLink-Konfiguration & Opt-in-Notification-API + eBook-POV/Comic-UI | `ABGENOMMEN` | 2026-12-17 |
+| **`GPT-G5`** | **G** | **ChatGPT** | **Comic-Texte, ARB-Parität & Doku-Sync:** Alle DE/EN-ARB-Keys (505/505 Parität, `gen-l10n` generiert, 0 `_t()`), Comic-Sprechblasen-Dialoge, eBook-POV-Texte & Sync von `save_schema.md` (v10) / `docs/a11y.md` | `ABGENOMMEN` | 2026-12-17 |
+| **`C01-VISUAL`** | **G** | **ChatGPT** | **C01-Referenzdarstellung:** vollständiger transparenter Front-Sprite aus Nutzer-Vorlage; ersetzt die fehleranfällige freie Montage der 81 Rig-Einzelteile in Onboarding und Tap-to-Walk | `GELIEFERT_REVIEW_OFFEN` | 2026-12-17 |
+| **`C01-ANIM`** | **G** | **ChatGPT** | **Animierte Charakterauswahl:** C01 spielt im Auswahlbildschirm automatisch eine wiederholbare Idle-Animation (Atmung, Gewichtsverlagerung und dezentes Schwingen) auf dem vollständigen Front-Sprite; modulare Rig-Frames bleiben bis zur verifizierten Gelenk-Ausrichtung unangetastet | `GELIEFERT_CI_OFFEN` | 2026-12-17 |
+| **`ANIM-A0-WALK`** | **G** | **AGY + Gemini + Nutzer-QA** | **Erkennbarer C01-Laufzyklus:** Tap-to-Walk besitzt eine phasengesteuerte Zwischenanimation mit Regressionstest. Sechs Walkcycle-Posen F01–F06 wurden als externe Konzepte erzeugt und in `docs/assets/C01_WALK_CYCLE_CONCEPTS.md` dokumentiert; sie sind noch keine Runtime-Assets. Der echte alternierende Bein-/Armzyklus bleibt bis zur Konsistenz-, Alpha-, Fußanker- und Loop-QA offen. | `IN_ARBEIT` | 2026-12-17 |
+| **`ANIM-A1-GROW`** | **G** | **AGY + Gemini** | **Pflanzen-/Gerätefeedback:** diskrete Wachstumsphasen, Wind nur bei aktiver Umluft, LED off/on und drehzahlabhängiger Rotor; Runtime-Freigabe je Asset | `IN_ARBEIT` | 2026-12-17 |
+| **`ANIM-A2-AMBIENCE`** | **W3** | **Gemini + AGY** | **Ausgewählte Szenen-Micro-Loops:** nur freigegebene Katze/Dampf/Vogel/Umgebungs-Overlays; Tween vor Bildsequenz; Reduced-Motion- und Loop-QA | `IN_ARBEIT` | 2026-12-17 |
+| **`MAP-01`** | **G** | **AGY + Gemini + Nutzer-QA** | **Interaktive Stadtkarte:** separater 16:9-Navigationsscreen über der bestehenden WorldStage-Spielwelt. Master + vier LOD-Quadranten und sechs Overlay-Bilder laut Nutzer vorhanden/generiert. Overlay-Sandwich festgelegt (Y-sortierte l2_dynamic, pixelgenaue l3_occlusion, Vögel/Wolkenschatten darüber, l4-Nacht/Regen mit screen). Manifest-Template und Import-Summary angelegt. Bestehende Action `ASSETS · Process One Scene` um isolierten `city_map`-Job erweitert; `tool/assets/import_city_map.py` validiert elf Assets, erzeugt Runtime-Varianten und SHA-256-Bericht; Tests ergänzt. Drive-Lauf/echte Quelldaten und visuelle Freigabe stehen noch aus. | `IN_ARBEIT` | 2026-12-18 |
+| **`AGY-G6`** | **G** | **AGY (Review/QA)** | **Gebündeltes Review & `MyApp`-Endintegration:** Teil 1 (Review, Compile-/l10n-/Format-/A11y-/Test-Absicherung aller `GPT-G1`–`GPT-G5`-Module, 491/491 Tests & 93,7 % Core-Coverage) ✅; Teil 2 (WorldStage als Hauptscreen, Landscape-Startlock, Smart-Monitor-/Reminder-Verdrahtung und S03/S04-Runtime-Sync) umgesetzt; Teil 3 (S10-Entsorgungshotspot aus gespeichertem Trockengewicht `stored`/`completed` gegen KCanG-50-g-Grenze aktiviert; aktive Drying-/Curing-Batches ausgeschlossen; Core- und UI-Regressionstests ergänzt) implementiert; Teil 4 (Backpack öffnet bestehende Inventar-Ansicht des großen Growshop-Datenmodells; GrowLink öffnet direkt die bestehende GrowLink-Phone-Sheet-UI; Navigationstest ergänzt) implementiert; Quality-CI/APK für den Gesamtstand ausstehend | `IN_ARBEIT` | 2026-12-18 |
+| `W4.3` | W4 | AGY (QA) | **M11.1 E2E-Tests & M11.2 Performance:** 2 Android-Emulator-Integrationstests (Erfolg + Tod), 30-Tage-Catch-up & Frame-Timing in `docs/quality/perf.md` | `OFFEN` | 2026-12-15 |
+| `GPT-05` | W4/W5 | **ChatGPT** | **Store-Listing, Compliance-Texte & Beta-Plan (`M11.3`/`M11.4`):** `docs/beta_plan.md`, Store-Texte DE/EN, Data-Safety-/IARC-Entwurf, Impressum-/Datenschutz-Rohfassung | `OFFEN` | 2026-12-15 |
+| `W5.1` | W5 | Nutzer + AGY | **M11.4 Compliance & Release-Signing:** Finale Rechts-URLs einbinden, Release-Keystore in CI, `docs/compliance_report.md`, `kEnableIllegalPath = false`, Play Closed Beta (20 Tester) | `OFFEN` | 2026-12-15 |
+| `GPT-06` | Post-MVP | **ChatGPT** | **Vorbereitung v1.1:** Struktur-Entwurf der 24 fehlenden Seminar-Units (`SEM_01–SEM_08`) + CC0-Audio-Lizenz-Tabelle in `docs/legal/licenses.md` | `OFFEN` | 2026-12-15 |
+
+### Kompakter Detail-Überblick je Welle
+- **Welle W0–W2 (abgeschlossen / Content in Arbeit):** Datenmodell, Runtime-Kerne, 314 ARB-Keys, Audio-/Notification-Fundament und A11y-Basis stehen und bleiben unverändert nutzbar.
+- **Welle G (Game-First 2D-Comic-Umbau, jetzt priorisiert vor `W4.3`/Beta):** Verwandelt die Material-3-Oberfläche in eine durchgängige **2D-Adult-Comic-Spielwelt**: **immer 16:9-Landscape** (nur eBook-POV darf drehen), **Tap-to-Walk** mit 1 MVP-Charakter, direktes Arbeiten am offenen Growzelt (`S04_schlafzimmer_growzelt`), Vollbild-`S01`/`S02` und **produktabhängig konfigurierbare Smart-Controller-Alarme** statt pauschaler Fern-Statistik. Zur Kontingent-Schonung an **`GPT-G1`–`GPT-G5`** ausgelagert, gebündelt abgenommen in **`AGY-G6`**.
+- **Welle W3–W5 (parallel / danach):** Gemini-Assets (`GEM-01` 10er-Batches, restliche Szenen, Pflanzen/Charakter), Audio-Hörfreigabe, E2E/Perf (`W4.3`), Store-/Beta-Texte (`GPT-05`) & Closed Beta (`W5.1`).
+
+### 4.1 Verbindlicher MVP-Animationsplan (konsolidiert, Stand 2026-12-17)
+
+**Ziel:** Die Spielwelt wirkt lebendig und die Spielfigur ist beim Bewegen als animierter Charakter erkennbar. Animationen werden nach sichtbarem Gameplay-Nutzen priorisiert. Keine Vollanimationen oder neuen Frame-Serien ohne konkrete Spielaktion.
+
+**Technische Bestandsaufnahme (Ist-Zustand):**
+- C01 wird in Charakterauswahl und WorldStage als vollständiger transparenter Front-Sprite gerendert. Die Charakterauswahl besitzt bereits eine codebasierte Idle-Bewegung (Atmung/kleine Gewichtsverlagerung, 2,8-s-Loop); das ist keine Frame-Sequenz.
+- Tap-to-Walk interpoliert die Position. Der C01-Renderer erhält währenddessen eine phasengesteuerte Zwischenbewegung (Schrittimpuls, seitliche Gewichtsverlagerung, minimale Neigung und vertikale Kompression). Sie bewegt weiterhin den vollständigen Einzel-Sprite; getrennte Arm-/Beinposen und ein alternierender Laufzyklus sind **noch nicht vorhanden**.
+- Die 81 modularen C01-Rig-Assets und der Rig-Blueprint sind vorhanden, aber die Gelenk-/Perspektiven-Kalibrierung ist nicht abgenommen. Sie sind kein Produktionszwang für den MVP und dürfen nicht ungeprüft zusammengesetzt werden.
+- S02 besitzt bereits codegesteuerte Frame-Wechsel für Ventilator, Katze und Mutterpflanzen-Wind. Die Szene berücksichtigt Reduced Motion. Die tatsächliche Laufzeitverfügbarkeit muss je Frame anhand Runtime-Manifest und Dateipfad geprüft werden.
+- Pflanzenwachstumsstufen und Schadbilder sind Zustands-Sprites, keine kontinuierliche Animation. Szenen-Overlays mit Status `draft` oder ohne visuelle Loop-QA bleiben außerhalb des Runtime-Builds.
+
+| Prio / Task | MVP-Verhalten | Umsetzung | Abnahmekriterium | Status |
+|---|---|---|---|---|
+| **A0 – C01 Idle** | Spielfigur lebt in Charakterauswahl und ruhigen Spielsituationen | Bestehender vollständiger C01-Sprite + codebasierter, subtiler Idle-Tween; kein neues Frame-Sheet | Keine sichtbare Größen-/Ankerdrift; Reduced-Motion respektiert; Animation pausiert bei inaktivem Screen/App | Implementiert, CI-/Geräte-QA offen |
+| **A0 – C01 Walk** | Beim Tap-to-Walk klar erkennbarer, alternierender Arm-/Bein-Gehzyklus statt schwebendem Sprite | Bevorzugt 4–6 vollständige C01-Frames aus derselben Referenz; verbindliche Vorgaben in `docs/assets/C01_WALK_CYCLE_SPEC.md`. Keine freie Montage der 81 Rig-Teile, solange `renderReady=false` gilt. Die codebasierte Ganzkörper-Zwischenbewegung bleibt nur Fallback. | Richtung links/rechts korrekt; Füße bleiben am Bodenanker; alternierende Arme/Beine; Loop-Naht sauber; Synchronität mit Laufdauer; Idle beim Anhalten; Hotspot-Callback weiterhin erst bei Ankunft | Zwischenstufe implementiert; echter Frame-Laufzyklus offen – MVP-Blocker |
+| **A1 – Interaktion** | Kurze Reaktion bei Zeltöffnung, Gerätebedienung und Objektaktion | Minimaler 1–2-Zustands-Overlay-/Tween-Effekt; nur bei klarer Lesbarkeit, sonst statische Pose + Audio/Comic-Sprechblase | Kein verzögerter oder doppelter Gameplay-Callback; Interaktion bleibt auch mit Reduced Motion verständlich | Offen – nach A0 |
+| **A1 – Pflanzen & Growroom** | Wachstum wird als Fortschritt erkennbar; Wind nur bei aktiver Umluft | 12 diskrete Wachstumsstufen und Zustands-Sprites; optional kurzer Crossfade beim Phasenwechsel. Mutterpflanzen-Wind nur bei eingeschaltetem Ventilator | Identität, Topfanker und Skalierung bleiben zwischen Stufen konsistent; Ventilator aus = Windanimation aus | Teilweise: Zustands-Assets geplant; S02-Wind-Code vorhanden, QA/Integration je Asset offen |
+| **A1 – Equipment** | Geräte-Zustände sind sofort erkennbar | LED: 2 deckungsgleiche off/on-Zustände bzw. Code-Glow; Umluftventilator: 6 Rotorframes, Gehäuse/Halterung pixelstabil; Rest statisch | Ventilator-Drehzahl steuert FPS/Stillstand; keine Rotation des gesamten Gehäuses; Zustand entspricht Simulations-/Gerätestatus | Teilweise: Frame-/Codebasis vorhanden, vollständige Zelt-Integration offen |
+| **A2 – Szenen-Ambience** | Kleine Bewegungen für Atmosphäre, ohne die Spielbarkeit zu überladen | Vorrangig Tween/Sinus auf statischen Einzel-Sprites; 4–6-Frame-Micro-Loops nur bei echter Formänderung (z. B. Katze, Dampf, Vogel) | Nur freigegebene Runtime-Assets; Loop-Naht, Anker und Reduced Motion geprüft; keine dauerhafte Animation unsichtbarer Szenen | Teilweise: S02-Loops vorhanden; weitere Szenen-Overlays nicht pauschal freigegeben |
+| **A3 – Nebenfiguren / Cinematics** | Zusätzliche NPC-Posen, Emotes, Intro-/Szeneninszenierung | 1 Basispose + höchstens 2–3 Zustände je NPC; aufwendige Rig-/Frame-Animationen erst nach MVP | Kein Einfluss auf Kernloop, Performance oder Release-Abnahme | Nicht MVP / v1.1+ |
+
+**Verbindliche Scope-Entscheidungen:**
+1. Für Release 1.0 gibt es genau einen spielbaren Charakter: C01 / `mvp_grower`. Keine Geschlechts-/Kleidungsvarianten, kein Charaktereditor und kein vollständiges Skelett-Rig im MVP.
+2. Charakteranimation hat Vorrang vor dekorativen Szenen-Loops. A0 umfasst Idle und einen tatsächlich erkennbaren alternierenden Laufzyklus. Die codebasierte Ganzkörper-Gehbewegung ist nur eine Zwischenstufe und erfüllt dieses Abnahmekriterium noch nicht.
+3. Pflanzenphasen sind diskrete Spielzustände, keine ständig wachsende Echtzeit-Animation. Die Simulation bleibt maßgeblich; Animation darf keine Pflanzenwerte verändern.
+4. Animationen werden nur für sichtbare, aktive Szenen gestartet. Beim Szenenwechsel, App-Hintergrund und bei Reduced Motion werden sie pausiert bzw. auf einen statischen Frame reduziert.
+5. Einheitliche technische Leitplanken: 4–6 Frames pro Micro-Loop, in der Regel 4–8 FPS; gleiche Canvas-Größe, stabiler Pivot/Anker und deklarierte Playback-Art im Manifest. Code-Tweens sind für reine Position-/Glow-/Atmungsbewegungen vorzuziehen.
+6. Asset-Lifecycle bleibt strikt: Quelle → QA → visuelle Freigabe → Runtime-Manifest `approved` → `pubspec.yaml`/Registry → Integrationstest. Importiert, vorhanden oder `*_OK` bedeutet nicht automatisch visuell abgenommen oder im Spiel verdrahtet.
+7. Jede Animation muss einen Reduced-Motion-Fallback und Tests für Start/Stop, Szenenwechsel und App-Lifecycle haben. Keine Timer oder Controller dürfen nach Dispose weiterlaufen.
+
+**MVP-Abnahmereihenfolge:** A0 C01 Idle + Walk → A1 Pflanzen-/Gerätefeedback → A1 Interaktionsreaktionen → A2 ausgewählte Ambience-Loops. A3 ist ausdrücklich nachgelagert. W4.3 Performance prüft zusätzlich stabile Frametimes auf einem realistischen Android-Gerät; Geräte-Sichtprüfung bleibt ein eigenes Freigabetor.
+
+---
+
+### 4.2 Verbindliche Audio-Priorisierung für den MVP (W3.3)
+
+**MVP-Ziel:** Die Spielaktionen und Animationen erhalten unmittelbares, verständliches akustisches Feedback. Musik ist keine Voraussetzung für Release 1.0.
+
+1. **P0 – Animation & Bewegung:** Schritte passend zur Bewegung und zum Untergrund; kurze Start-/Stopp- und Bewegungsakzente nur dort, wo sie das Feedback verbessern. Pflanzen-/Ernteaktionen mit Gießen, Sprühen, Schneiden und Objektbewegungen.
+2. **P0 – Game-Interaktionen:** Zelt-Reißverschluss und Stoff/Klett, UI-Klick/Bestätigung/Abbruch/Fehler, Shop-Eintritt/Kauf, Inventar- und Objektinteraktionen sowie Level-/Quest-/Belohnungsfeedback.
+3. **P0 – Geräte:** getrennte Klangfamilien für Clip-Umluft und Rohr-Abluft; Schalt-/Tasten-/Reglergeräusche und kurze Zustandswechsel. Dauerhafte Geräte-Loops nur, wenn sie im MVP tatsächlich benötigt werden und sich am Simulationszustand orientieren.
+4. **P1 – ausgewählte Atmosphäre:** sehr leise Roomtone-/Außen-Events für tatsächlich aktive MVP-Szenen; keine durchgehenden lauten Geräuschteppiche und keine zufälligen Sounds ohne Cooldown.
+5. **Technische Mindestbasis:** One-Shots dürfen einander nicht grundsätzlich abschneiden; kleiner SFX-Voice-Pool, getrennte Lautstärke und Lifecycle, kontrollierte Priorität/Cooldowns sowie Tests für parallele Ereignisse. Keine vollständige Mehrbus-/Radio-Architektur vorziehen.
+6. **Phase 2 – Voice Generation:** erst beginnen, wenn die MVP-SFX technisch integriert, lizenz-/quellengeprüft und zur Hörfreigabe bereit sind. Voice Generation ist nachgelagert und darf das SFX-MVP nicht verzögern.
+7. **Post-MVP – Musik & Radio:** Hintergrundmusik, Musikkatalog, Sender, Jingles, RadioService, Shuffle/No-Repeat, Crossfade und optionale Downloads sind ausdrücklich aus Release 1.0 ausgeschlossen. Vorhandene Radio-Katalog-/Planungsarbeit bleibt als spätere Grundlage erhalten.
+
+**Freigabe:** Kein Asset wird allein durch Import oder technische Verarbeitung runtime-fähig. Erst technische Prüfung, eindeutiger Lizenz-/Herkunftsnachweis und Hörprüfung des Nutzers erlauben `_QA → _OK`.
+
+## 5. Verbindliches Arbeits- & Status-Update-Protokoll für ChatGPT
+
+> [!IMPORTANT]
+> **Gilt für jede ChatGPT-Aufgabe (`GPT-01`–`GPT-06` sowie Welle G `GPT-G1`–`GPT-G5`):**
+> 1. **Strikte Dateigrenzen:** In `GPT-01`–`GPT-06` **kein** Dart-/Flutter-Code (`lib/**`, `test/**`, `.github/**`). In Welle G (`GPT-G1`–`GPT-G5`) bearbeitet jeder Task **ausschließlich die in seinem In-Scope benannten Dateien** (`lib/app/my_app.dart` & `.github/**` bleiben ausschließlich Antigravity-Hoheit in `AGY-G6`).
+> 2. **Architektur- & Guardrail-Gesetze (werden in `AGY-G6` hart geprüft):**
+>    - `lib/core/` bleibt **reines Dart** (kein `package:flutter`, kein `package:flame`, kein `dart:io`, kein `dart:ui`, kein `Random()`).
+>    - **Keine** `_t(...)`-Hilfsfunktionen, **keine** hartkodierten sichtbaren Text-Literale in UI-Widgets (immer über ARB/`AppLocalizations`), **keine** Wörter/Zahlen aus `tool/forbidden_words.txt` (auch kein Zahlenliteral `420`).
+>    - **Keine** erfundenen Kurstexte, Fragen, Marken, Bilder oder Audio-Freigaben (`*_OK`).
+>    - Bestehende Widget-`Key`s in UI/Tests möglichst bewahren; alle neuen Klassen/Widgets mit Unit-/Widget-Tests absichern.
+> 3. **Pflicht-Status-Update im Plan nach jeder Erledigung:**
+>    - In **Abschnitt 4 (Master-Status-Übersicht)** die Zeile der eigenen Aufgabe aktualisieren:
+>      - Erlaubte Statuswerte: `OFFEN` → `IN_ARBEIT` → `GELIEFERT_REVIEW_OFFEN` (ChatGPT darf **niemals** selbst `ABGENOMMEN` setzen; das macht nur Nutzer/Antigravity nach Review & CI-Prüfung).
+>      - Spalte `Zuletzt aktualisiert` auf `YYYY-MM-DD` setzen.
+>    - In **Abschnitt 7 (ChatGPT-Status- & Übergabeprotokoll)** unten eine neue Zeile mit Datum, `Task-ID`, erzeugten/geänderten Dateien, Prüfergebnis und offenen Hinweisen für Antigravity (`AGY-G6`) anhängen.
+>    - Wenn ChatGPT direkten Repo-Zugriff hat: direkt auf `main` mit Commit-Message `[GPT] <TaskID>: <kurze Beschreibung>` committen; ohne Repo-Zugriff vollständige Dateiinhalte **plus** exakten Patch für Abschnitt 4 & 7 ausgeben.
+
+---
+
+## 6. Detail-Aufgaben & Optimale Copy-Paste-Prompts für ChatGPT
+
+### `GPT-01` – Growshop Equipment-Placement-Matrix & Starter-Setup-Konfiguration
+
+- **Welle / Abhängigkeit:** Startet sofort in **W0** (Voraussetzung für `W1.1` Growshop-Runtime).
+- **In-Scope:** Erstellt `game_assets/runtime/data/growshop_equipment_mapping.json` (Zuordnung aller 148 Produkte aus `game_assets/runtime/data/growshop_catalog.json`) und `game_assets/runtime/data/starter_setup.json` (MVP-Starter-Ausstattung für 500 Startcoins).
+- **Out-of-Scope:** Keine Änderung an `growshop_catalog.json` selbst, kein Dart-Code.
+- **Ziel-Schema (`growshop_equipment_mapping.json`):**
+  ```json
+  {
+    "schema_version": "1.0.0",
+    "source_catalog": "game_assets/runtime/data/growshop_catalog.json",
+    "entries": [
+      {
+        "product_id": "string (exakte ID aus growshop_catalog.json)",
+        "placement_kind": "installable | multi_slot_bundle | consumable | utility_item | non_installable",
+        "equipment_slots": ["tent | lamp | exhaust | carbon_filter | circulation | measurement | timer | security | pot | utility"],
+        "max_installed": 1,
+        "consumable_unit_type": "none | liters | ml | pieces | grows",
+        "consumable_units_per_pack": 0,
+        "mvp_active": true,
+        "notes": "kurze fachliche Begründung bei Bundles/Sonderfällen"
+      }
+    ]
+  }
+  ```
+
+**Optimaler Prompt für ChatGPT (`GPT-01`):**
+> Du bearbeitest Task **`GPT-01`** für das Projekt **GrowCrafter Academy** gemäß `docs/implementation/MVP-Implementierungsplan.md`.
+> Lies zuerst `game_assets/runtime/data/growshop_catalog.json`, `docs/implementation/DMI-03-GROWSHOP-MAPPING.md`, `docs/implementation/DATENMODELL-ADR-VORSCHLAEGE.md` (DMI-ADR-04 & DMI-ADR-06) sowie `tool/forbidden_words.txt`.
+>
+> **Aufgabe:**
+> 1. Erstelle `game_assets/runtime/data/growshop_equipment_mapping.json` im exakt definierten Ziel-Schema aus `MVP-Implementierungsplan.md` §6 (`GPT-01`). **Alle 148 Produkte** aus `growshop_catalog.json` müssen exakt einmal vorkommen (keine fehlenden IDs, keine Duplikate, keine erfundenen IDs).
+> 2. Klassifiziere jedes Produkt fachlich sauber:
+>    - Unterstützte Slots: `tent`, `lamp`, `exhaust`, `carbon_filter`, `circulation`, `measurement`, `timer`, `security`, `pot`, `utility`.
+>    - Töpfe erhalten `max_installed: 3`. Kombi-Bundles (z. B. Lüftungsset mit AKF) erhalten `placement_kind: "multi_slot_bundle"` mit allen betroffenen Slots.
+>    - Die 35 Produkte mit `consumable: true` erhalten plausible `consumable_unit_type` + `consumable_units_per_pack` (ohne Heuristik-Raten bei Unklarheit → in `notes` markieren).
+>    - Produkte aus Nicht-MVP-Tracks (`T2–T7`, Seminare `SEM_01–SEM_08`) erhalten `mvp_active: false`, alle Tier-1/MVP-Kern-Produkte (`T1`, `T9`) `mvp_active: true`.
+> 3. Erstelle `game_assets/runtime/data/starter_setup.json` (`schema_version: "1.0.0"`) mit einem **vollständigen Tier-1-MVP-Starter-Setup** aus ausschließlich existierenden `growshop_catalog.json`-IDs (Zelt, Lampe, Abluft/AKF, Umluft, Thermo/Hygro, Zeitschaltuhr, Schloss, Töpfe, Erde, Dünger, Ernte-Basis), dessen `price_coins`-Summe ≤ 480 Coins beträgt (passend zu 500 Startcoins inkl. Reserve für erste Samen im Seedshop). Falls eine Gießkanne im Katalog fehlt, explizit unter `missing_catalog_items` vermerken, statt eine ID zu erfinden.
+>
+> **Regeln:** Kein Dart-Code, keine Änderung an `growshop_catalog.json`, keine Wörter aus `tool/forbidden_words.txt`. Prüfe die JSON-Syntax vollständig.
+> **Pflicht-Abschluss:** Aktualisiere nach Fertigstellung in `docs/implementation/MVP-Implementierungsplan.md` den Status von `GPT-01` auf `GELIEFERT_REVIEW_OFFEN` (Abschnitt 4) und trage Ergebnis, Dateipfade und offene Fragen in Abschnitt 7 ein.
+
+---
+
+### `GPT-02` – Seedshop-zu-Strain-Mapping & Zentrale `brand_registry.json`
+
+- **Welle / Abhängigkeit:** Startet sofort in **W0** (Voraussetzung für `W1.1` Seedshop-Runtime & `COMPLIANCE.md §4`).
+- **In-Scope:** Erstellt `game_assets/runtime/data/seedshop_strain_mapping.json` (Brücke für alle 34 Angebote aus `seedshop_catalog.json`) und `game_assets/runtime/data/brand_registry.json` (alle 28 Growshop-Marken, 6 Breeder & Easter-Eggs `GrowTube`/`Weedify`).
+- **Out-of-Scope:** Keine Änderung an `seedshop_catalog.json`, keine Aktivierung von Klonen, keine Rechtsberatung.
+
+**Optimaler Prompt für ChatGPT (`GPT-02`):**
+> Du bearbeitest Task **`GPT-02`** für **GrowCrafter Academy** gemäß `docs/implementation/MVP-Implementierungsplan.md`.
+> Lies zuerst `game_assets/runtime/data/seedshop_catalog.json`, `game_assets/runtime/data/growshop_catalog.json`, `game_assets/runtime/data/strains.json` (als Referenz für bestehende Simulations-Bandbreiten), `docs/implementation/DMI-04-SEEDSHOP-MAPPING.md`, `docs/legal/COMPLIANCE.md` (§1, §4, §5) und `tool/forbidden_words.txt`.
+>
+> **Aufgabe:**
+> 1. Erstelle `game_assets/runtime/data/seedshop_strain_mapping.json` (`schema_version: "1.0.0"`) mit einem Eintrag für **alle 34 Produkte** aus `seedshop_catalog.json`:
+>    - Pflichtfelder je Eintrag: `product_id`, `unit_type` (`seeds` | `clone`), `mvp_playable` (`true` nur für `seeds` mit Typ `feminized`/`auto`; `false` für alle 15 `clone` und ggf. `regular`-Samen mit Begründung `locked_reason`), `strain_type` (`feminized` | `auto` | `regular`), `flowering_days`, `veg_recommended_days`, `yield_factor`, `potency_factor`, `height_factor`, `stress_tolerance`, `mold_susceptibility`, `germination_rate_min`, `germination_rate_max`, `review_status` (`needsReview`), `review_note`.
+>    - Werte aus `genetics` & `agronomic_specs` des Katalogs ableiten und in den plausiblen Wertebereichen von `game_assets/runtime/data/strains.json` halten.
+>    - **Wichtig (KCanG-Widerspruch):** Für alle 15 Klone `mvp_playable: false` und `locked_reason: "f1_and_legal_review_pending"` setzen; keine Pflanzenzählung beim Kauf annehmen.
+> 2. Erstelle `game_assets/runtime/data/brand_registry.json` (`schema_version: "1.0.0"`) gemäß `COMPLIANCE.md §4`:
+>    - Alle 28 Marken aus `growshop_catalog.json`, alle 6 Breeder aus `seedshop_catalog.json` sowie die Parodie-Plattformen (`video_platform` → `GrowTube`, `podcast_player` → `Weedify`).
+>    - Je Eintrag: `id`, `kind` (`hardware_brand` | `breeder` | `inhouse_nursery` | `media_easter_egg`), `display_name`, `is_fictional`, `review_status` (`needsReview`), `trademark_risk_note`, `replaceable_at_runtime: true`.
+>    - Markiere jeden Namen kritisch, der echten Marken/Sorten gefährlich nahekommt!
+>
+> **Regeln:** Kein Dart-Code, keine Wörter aus `tool/forbidden_words.txt`, valides JSON.
+> **Pflicht-Abschluss:** Aktualisiere in `docs/implementation/MVP-Implementierungsplan.md` den Status von `GPT-02` auf `GELIEFERT_REVIEW_OFFEN` (Abschnitt 4) und trage Ergebnis + Risiken in Abschnitt 7 ein.
+
+---
+
+### `GPT-03` – Zentrale DE → EN Übersetzung (UI-ARB-Batch + Gemini-Kurse & Fragenpools)
+
+- **Welle / Abhängigkeit:** Startet nach `W2.1` (freigegebene Gemini-DE-Kurse) und `W2.2` (bereinigte `app_de.arb`).
+- **In-Scope:** Ergänzt `lib/l10n/app_en.arb` auf 100 % Key-Parität zu `app_de.arb` und übersetzt alle freigegebenen DE-Dateien unter `game_assets/runtime/content/de/` nach `game_assets/runtime/content/en/` (inkl. Fragenpools).
+- **Out-of-Scope:** Keine neuen Keys erfinden, keine Änderung an DE-Dateien, kein Dart-Code.
+
+**Optimaler Prompt für ChatGPT (`GPT-03`):**
+> Du bearbeitest Task **`GPT-03`** für **GrowCrafter Academy** gemäß `docs/implementation/MVP-Implementierungsplan.md`.
+> Lies `lib/l10n/app_de.arb`, `lib/l10n/app_en.arb`, alle als `approved` markierten Dateien unter `game_assets/runtime/content/de/`, `docs/legal/COMPLIANCE.md` (§5) und `tool/forbidden_words.txt`.
+>
+> **Aufgabe:**
+> 1. Gleiche `lib/l10n/app_en.arb` vollständig an `lib/l10n/app_de.arb` an:
+>    - Jeder Key aus `app_de.arb` muss exakt gleich benannt in `app_en.arb` existieren.
+>    - Alle ICU-Platzhalter (`{count}`, `{grams}`, `{percent}`, Plural-Syntax) müssen unverändert erhalten bleiben.
+>    - Ton: klar, fachlich korrekt, locker-humorvoll passend zu einem 2D-Comic-Lernspiel für Erwachsene (18+), ohne Slang aus `tool/forbidden_words.txt`.
+> 2. Übersetze alle freigegebenen DE-Lerneinheiten und Fragenpools nach `game_assets/runtime/content/en/` unter **exakt identischer Ordnerstruktur, Dateinamen, Frontmatter-IDs, `sectionRef`-IDs und `correctIndex`-Werten**.
+>    - Setze im EN-Frontmatter `reviewStatus: needsReview` (Freigabe erfolgt durch den Nutzer).
+>    - Behalte alle KCanG-Bezüge als „German law (KCanG)“ bei (kein Rechtsvergleich mit US/UK!).
+>
+> **Regeln:** Keine Wörter aus `tool/forbidden_words.txt`, keine Änderung an DE-Dateien oder Dart-Code.
+> **Pflicht-Abschluss:** Aktualisiere in `docs/implementation/MVP-Implementierungsplan.md` den Status von `GPT-03` auf `GELIEFERT_REVIEW_OFFEN` (Abschnitt 4) und dokumentiere Anzahl übersetzter Keys/Dateien in Abschnitt 7.
+
+---
+
+### `GPT-04` – Dokumentations-Sync & Bereinigung (`docs/`)
+
+- **Welle / Abhängigkeit:** Kann parallel ab **W2** laufen (sobald `W0.1`, `W0.4` und `W1.1` abgeschlossen sind).
+- **In-Scope:** Bereinigt dokumentierte Inkonsistenzen in `docs/` (ohne Code oder `DECISIONS.md`-Inhalte eigenmächtig umzudeuten).
+- **Out-of-Scope:** Kein Dart-Code, keine Änderung an `game_assets/runtime/data/*.json` oder `.github/workflows/`.
+
+**Optimaler Prompt für ChatGPT (`GPT-04`):**
+> Du bearbeitest Task **`GPT-04`** für **GrowCrafter Academy** gemäß `docs/implementation/MVP-Implementierungsplan.md`.
+> Lies `lib/core/legal/cang_rules.dart` (nur zum Ablesen des verbindlichen `legalStatusDate`), `docs/legal/legal_status.md`, `docs/legal/COMPLIANCE.md`, `docs/M3-simulation-status.md`, `docs/balance_report.md`, `docs/assets/ASSET_STATUS.md`, `docs/architecture/save_schema.md` und `docs/README.md`.
+>
+> **Aufgabe:**
+> 1. **Rechtsstand vereinheitlichen:** Gleiche das Rechtsstand-Datum in `docs/legal/COMPLIANCE.md`, `docs/legal/legal_status.md` und `docs/M3-simulation-status.md` an den verbindlichen Stand in `cang_rules.dart` an; repariere defekte Links (`docs/licenses.md` → `docs/legal/licenses.md`, `docs/legal_status.md` → `docs/legal/legal_status.md`).
+> 2. **Veraltete Dokumente bereinigen:**
+>    - Markiere in `docs/assets/ASSET_STATUS.md` das alte NebulaCafe-/PNG-Inventar eindeutig als archiviert/obsolet und ersetze die aktive Status-Tabelle durch eine schlanke **Gemini-MVP-Asset-Tracking-Tabelle** für die 5 Kern-Szenen (`S01`, `S02`, `S03`, `S05`, `S11`), Pflanzenkörper, Charakter und P0-SFX (Format WebP/OGG, Pipeline `ASSETS · Process One Scene`).
+>    - Aktualisiere in `docs/balance_report.md` den falschen Workflow-Link `sim-balance.yml` auf `.github/workflows/dev-qa-simulation-balance.yml`.
+>    - Aktualisiere `docs/M3-simulation-status.md` (aktuelles Save-Schema statt v6) und ergänze in `docs/architecture/save_schema.md` die bisher undokumentierten Felder (`ageConfirmedAtUtc`, `legalNoticeAcceptedAtUtc` sowie den neuen Save-Namespace aus `W1.1`).
+>
+> **Regeln:** Nur Markdown-Dateien unter `docs/` anfassen; keine fachlichen Entscheidungen erfinden (bei Lücken `[TBD – Nutzer prüfen]` markieren).
+> **Pflicht-Abschluss:** Aktualisiere in `docs/implementation/MVP-Implementierungsplan.md` den Status von `GPT-04` auf `GELIEFERT_REVIEW_OFFEN` (Abschnitt 4) und liste alle geänderten Dateien in Abschnitt 7.
+
+---
+
+### `GPT-05` – Store-Listing, Datenschutz-/Impressums-Rohfassung & Beta-Plan (`M11.3`/`M11.4`)
+
+- **Welle / Abhängigkeit:** Startet ab **W4** (rechtzeitig vor Closed Beta in W5).
+- **In-Scope:** Erstellt `docs/beta_plan.md`, `docs/store/play_store_listing_de_en.md` und `docs/legal/privacy_and_imprint_draft.md` (klar als Entwurf für Nutzer-/Anwaltsprüfung markiert).
+- **Out-of-Scope:** Keine finale Rechtsberatung, keine echten Kontaktdaten erfinden (Platzhalter `[EINTRAGEN: ...]`).
+
+**Optimaler Prompt für ChatGPT (`GPT-05`):**
+> Du bearbeitest Task **`GPT-05`** für **GrowCrafter Academy** gemäß `docs/implementation/MVP-Implementierungsplan.md`.
+> Lies `docs/legal/COMPLIANCE.md` (§2, §3, §5, §6, §8), `docs/product/ANFORDERUNGEN.md` und `tool/forbidden_words.txt`.
+>
+> **Aufgabe:**
+> 1. Erstelle `docs/beta_plan.md` für die verpflichtende Closed Beta (20 Tester: Mischung aus Anfängern, Fortgeschrittenen und mindestens 3 Personen mit echter Grow-Erfahrung):
+>    - Ablaufplan Play Console Closed Testing Track, Onboarding-Anleitung für Tester, Schritt-für-Schritt-Anleitung zum In-App-Log-Export, strukturierter Feedback-Fragebogen (Verständlichkeit Kurse, Balancing, UI/Bedienung, Bugs, Barrierefreiheit) und Auswertungs-Matrix.
+> 2. Erstelle `docs/store/play_store_listing_de_en.md`:
+>    - Kurze Beschreibung (≤ 80 Zeichen) und lange Beschreibung (≤ 4.000 Zeichen) in DE und EN, strikt konform zu `COMPLIANCE.md §6` (Lernspiel & Anbausimulation, 18+, KCanG, kein Konsum, keine Wirkversprechen, keine Bezugsquellen, **0 Wörter** aus `tool/forbidden_words.txt`).
+>    - Entwurf für Google Play **Data Safety** (kein Account, kein Server, keine Analytics, lokaler Spielstand + Android Auto Backup) und **IARC-Fragebogen**-Antworten.
+> 3. Erstelle `docs/legal/privacy_and_imprint_draft.md` als klar gekennzeichnete **Rohfassung für anwaltliche/Nutzer-Prüfung**:
+>    - Datenschutzerklärung (DE/EN) für eine Offline-App ohne Account/Analytics inkl. Hinweis auf lokales Savegame, Android Auto Backup (bis 25 MB im Google-Konto) und optionalen Log-Export.
+>    - Impressums-Struktur (§ 5 DDG) mit expliziten `[EINTRAGEN: ...]`-Feldern.
+>
+> **Regeln:** Keine Rechtsberatung vortäuschen, keine erfundenen Namen/Adressen, Wortlisten-Check gegen `tool/forbidden_words.txt` bestehen.
+> **Pflicht-Abschluss:** Aktualisiere in `docs/implementation/MVP-Implementierungsplan.md` den Status von `GPT-05` auf `GELIEFERT_REVIEW_OFFEN` (Abschnitt 4) und trage Ergebnis + Prüfpunkte in Abschnitt 7 ein.
+
+---
+
+### `GPT-06` – Post-MVP Vorbereitung (v1.1): 24 Seminar-Unit-Strukturen & Audio-Lizenz-Tabelle
+
+- **Welle / Abhängigkeit:** Niedrige Priorität (nach MVP-Kern / parallel zu W5).
+- **In-Scope:** Erstellt `docs/implementation/seminar_units_proposal.json` (Struktur-Vorschlag für die 24 fehlenden Units der 8 Seminare `SEM_01–SEM_08`, als Input für spätere Gemini-Texterstellung) und vervollständigt die CC0-Quellen-Tabelle in `docs/legal/licenses.md` anhand der tatsächlich vorhandenen Dateien unter `game_assets/audio/`.
+- **Out-of-Scope:** Keine Änderung an `game_assets/runtime/data/skill_tree.json`, keine Audio-Dateien freigeben (`*_OK`).
+
+**Optimaler Prompt für ChatGPT (`GPT-06`):**
+> Du bearbeitest Task **`GPT-06`** für **GrowCrafter Academy** gemäß `docs/implementation/MVP-Implementierungsplan.md`.
+> Lies `game_assets/runtime/data/skill_tree.json` (`special_seminars`), `docs/implementation/DMI-02-KURSSTRUKTUR-MAPPING.md` (§4), `docs/legal/licenses.md` und die Audio-Inventare unter `game_assets/runtime/audio/` bzw. `game_assets/audio/`.
+>
+> **Aufgabe:**
+> 1. Erstelle `docs/implementation/seminar_units_proposal.json` (`schema_version: "1.0.0"`, `status: "draft_proposal"`):
+>    - Für jedes der 8 Seminare (`SEM_01` bis `SEM_08`) exakt 3 strukturierte Unit-Metadatensätze (= 24 Units total) mit `unit_id` (z. B. `SEM_01_U1`), `seminar_id`, `title_de`, `title_en`, `learning_goals` (3–4 Stichpunkte), `linked_unlock_categories` (abgeleitet aus `special_seminars`) und `recommended_prerequisites`.
+>    - Keine langen Fließtexte schreiben (die Erstellung der Lerntexte übernimmt später Gemini).
+> 2. Ergänze in `docs/legal/licenses.md` eine übersichtliche Prüf-Tabelle für alle vorhandenen CC0-Audio-Kandidaten (Dateiname, Quelle/URL, deklarierte Lizenz, SHA-256-Status `[Offen: lokal prüfen]`, Hörprüfungs-Status `[Offen]`) und kennzeichne veraltete NebulaCafe-Einträge als „Abgekündigt / nicht im Release“.
+>
+> **Regeln:** Keine Änderung an `skill_tree.json`, kein Dart-Code, keine `approved`-Markierungen.
+> **Pflicht-Abschluss:** Aktualisiere in `docs/implementation/MVP-Implementierungsplan.md` den Status von `GPT-06` auf `GELIEFERT_REVIEW_OFFEN` (Abschnitt 4) und trage Ergebnis in Abschnitt 7 ein.
+
+---
+
+## 6.B Detail-Aufgaben & Copy-Paste-Prompts für ChatGPT – Welle G (Game-First 2D-Comic-Umbau)
+
+> **Kontingent-optimierte Reihenfolge:**
+> 1. **Sofort parallel starten:** **`GPT-G1`** (Pure-Dart Hardware-/Alarm-Core) + **`GPT-G2`** (Orientierung & 2D-Comic-UI-Kit).
+> 2. **Danach parallel oder nacheinander:** **`GPT-G3`** (Begehbare 2D-Spielwelt + Vollbild-Szenen) + **`GPT-G4`** (Schlafzimmer/Growzelt `S04` + In-Game-Handy „GrowLink“ + eBook-POV).
+> 3. **Abschluss vor Übergabe an Antigravity:** **`GPT-G5`** (100 % DE/EN-ARB-Parität, Comic-Dialoge & Doku-Sync).
+> 4. **Einmaliges Review & APK-Build:** **`AGY-G6`** durch Antigravity (`MyApp`-Endintegration, volle lokale Tests & grüne GitHub-Actions-APK).
+
+---
+
+### `GPT-G1` – Smart-Controller-Hardware-Matrix, Alarm-Engine (`lib/core/automation/`) & Save v10
+
+- **Welle / Parallelität:** Startet sofort in **Welle G** (parallel zu `GPT-G2`).
+- **In-Scope (exklusive Dateirechte):**
+  - `game_assets/runtime/data/smart_monitor_capabilities.json` *(neu)*
+  - `lib/core/automation/smart_monitor_capabilities.dart`, `smart_monitor_config.dart`, `smart_monitor_evaluator.dart` *(neu)*
+  - `lib/core/state/save_migrator.dart`, `lib/core/state/game_state.dart`, `lib/core/state/game_state_models.dart`
+  - `pubspec.yaml` *(nur `game_assets/runtime/data/smart_monitor_capabilities.json` registrieren)*
+  - `test/core/automation/smart_monitor_test.dart`, `test/core/state/save_migrator_v10_test.dart`, ggf. `test/core/state/game_state_test.dart`
+- **Out-of-Scope:** `lib/ui/**`, `lib/game/**`, `lib/l10n/**`, `lib/app/my_app.dart`.
+
+**Optimaler Prompt für ChatGPT (`GPT-G1`):**
+> Du bearbeitest Task **`GPT-G1`** für **GrowCrafter Academy** gemäß `docs/implementation/MVP-Implementierungsplan.md` (§3, §5, §6.B).
+> Lies zuerst: `game_assets/runtime/data/growshop_catalog.json`, `game_assets/runtime/data/growshop_equipment_mapping.json`, `lib/core/sim/equipment_setup.dart`, `lib/core/sim/climate/tent_climate.dart`, `lib/core/state/save_migrator.dart` (aktueller Stand auf `main`: `currentVersion = 10`; Ist-Stand prüfen, nicht von einer festen Version ausgehen), `lib/core/state/game_state.dart`, `lib/core/state/game_state_models.dart`, `pubspec.yaml` und `tool/forbidden_words.txt`.
+>
+> **Aufgabe:**
+> 1. **Hardware-Fähigkeiten-Matrix (`game_assets/runtime/data/smart_monitor_capabilities.json`):**
+>    - Ordne reale Katalog-IDs ihren Telemetrie- & Alarm-Fähigkeiten zu (nur exakte IDs aus `growshop_catalog.json`!):
+>      - **Nur lokal im offenen Zelt (kein Fernzugriff, keine Klima-Pushs):** `met_t1_01` (*KlimaMini*), `met_t1_02` (*DualCheck Digital*).
+>      - **Basis-Funk (`met_t1_03` *KlimaFunksensor Duo*, MVP T1, 34 Coins):** Fern-Status `temperatureCelsius` & `relativeHumidityPercent`; Alarm-Kanäle `tempHigh`, `tempLow`, `humidityHigh`, `humidityLow`.
+>      - **Smart-Controller (`sem01_01` *VPD-Mini*, `sem01_02` *ProHub PID*):** zusätzlich VPD-Fernwert, Lichtstatus, Lüfterstatus & Kanäle `vpdOutOfRange`, `lightCycleAnomaly`, `fanFailure`.
+>      - **Profi-Sensoren (`met_t2_04`, `met_t3_02`, `sem01_03`, `sem06_03`, `ha_t3_02`, `ls_t3_03`):** modular zusätzlich `substrateMoistureLow` („Gießen fällig“), `phDrift`, `ecDrift`, `leafTempAlert`, `co2Warning`, `powerOutage`.
+>    - Registriere `game_assets/runtime/data/smart_monitor_capabilities.json` unter `flutter.assets` in `pubspec.yaml`.
+> 2. **Pure-Dart Automation-Paket (`lib/core/automation/`):**
+>    - Definiere unveränderliche Value-Klassen inkl. `toJson`/`fromJson`:
+>      - `SmartTelemetryChannel` (Enum aller Kanäle), `SmartMonitorCapabilities` (ermittelt aus installiertem `EquipmentSetup` + geladener Capabilities-Map, welche Kanäle **überhaupt** fernüberwacht & alarmfähig sind – ohne verbaute Funkhardware gibt es **keinen** Remote-Feed!).
+>      - `SmartAlertRule` (`channel`, `enabled`, `minThreshold`, `maxThreshold`, `cooldownMinutes`), `SmartMonitorConfig` (`rules`, `quietHoursStartHour`, `quietHoursEndHour`, `manualCheckReminderHours` für optionalen manuellen Wecker).
+>      - `SmartMonitorEvaluator`: pure deterministische Funktion `evaluate(nowUtc, equipment, roomClimate, tentClimate, plants, config, lastFiredAt)` → liefert ausgelöste `SmartAlertEvent`s unter Beachtung von Hardware-Verfügbarkeit, individuellen Min/Max-Grenzen, Cooldown und Ruhezeiten.
+> 3. **Save-Schema v10 (`save_migrator.dart`, `game_state.dart`, `game_state_models.dart`):**
+>    - Erhöhe `SaveMigrator.currentVersion` auf `10`, ergänze `_migrateV9ToV10` (setzt Standard-`smartMonitor`-Objekt falls fehlt), speichere `SmartMonitorConfig` typsicher in `GameState` (alle bestehenden `GameSettings`-/`GameState`-Felder bleiben unverändert kompatibel!).
+> 4. **Tests:** Schreibe `test/core/automation/smart_monitor_test.dart` und `test/core/state/save_migrator_v10_test.dart` (testen: kein Funksensor → 0 Fernwerte/0 Klima-Pushs; `met_t1_03` → Temp/rH-Alarme respektieren Min/Max, Cooldown, Ruhezeit; `sem01_01`/`t3_02` erweitern Kanäle; v9→v10-Migration verlustfrei; JSON-Round-Trip).
+>
+> **Harte Regeln:** `lib/core/` strikt reines Dart (KEIN `flutter`, `flame`, `dart:io`, `dart:ui`, `Random()`), `tool/forbidden_words.txt` beachten (auch kein Literal `420`). Keine UI-Dateien ändern.
+> **Pflicht-Abschluss:** Aktualisiere in `docs/implementation/MVP-Implementierungsplan.md` den Status von `GPT-G1` auf `GELIEFERT_REVIEW_OFFEN` (§4) + Protokollzeile (§7).
+
+---
+
+### `GPT-G2` – Orientierung (16:9-Lock + eBook-POV) & 2D-Adult-Comic-UI-System
+
+- **Welle / Parallelität:** Startet sofort in **Welle G** (parallel zu `GPT-G1`).
+- **In-Scope (exklusive Dateirechte):**
+  - `lib/app/orientation_controller.dart` *(neu)*
+  - `lib/ui/comic/comic_palette.dart`, `comic_panel.dart`, `comic_button.dart`, `comic_speech_bubble.dart`, `comic_device_frames.dart` *(neu)*
+  - `lib/ui/theme/academy_theme.dart`
+  - `lib/ui/menu/intro_screen.dart`, `lib/ui/menu/main_menu_screen.dart`
+  - `lib/ui/onboarding/age_gate_screen.dart`, `lib/ui/onboarding/legal_notice_screen.dart`, `lib/ui/onboarding/character_selection_screen.dart`
+  - `lib/ui/settings/settings_screen.dart`
+  - `test/app/orientation_controller_test.dart`, `test/ui/comic/comic_widgets_test.dart` *(neu)*
+- **Out-of-Scope:** `lib/core/**`, `lib/game/**`, `lib/l10n/*.arb`, `lib/app/my_app.dart`, `pubspec.yaml` (keine leeren/erfundenen Font-Binärdateien anlegen!).
+
+**Optimaler Prompt für ChatGPT (`GPT-G2`):**
+> Du bearbeitest Task **`GPT-G2`** für **GrowCrafter Academy** gemäß `docs/implementation/MVP-Implementierungsplan.md` (§1, §3, §5, §6.B).
+> Lies zuerst: `docs/assets/ASSET_SPEC.md` (§1 Stilbibel), `lib/ui/theme/academy_theme.dart`, `lib/ui/menu/intro_screen.dart`, `lib/ui/menu/main_menu_screen.dart`, `lib/ui/onboarding/age_gate_screen.dart`, `lib/ui/onboarding/legal_notice_screen.dart`, `lib/ui/onboarding/character_selection_screen.dart`, `lib/ui/settings/settings_screen.dart`, `lib/l10n/app_de.arb` und `tool/forbidden_words.txt`.
+>
+> **Aufgabe:**
+> 1. **`lib/app/orientation_controller.dart` (`AppOrientationController`):**
+>    - Kapselt `SystemChrome.setPreferredOrientations` + `SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky)` hinter einer in Widget-Tests fakebaren Abstraktion:
+>      - `lockLandscapeFullscreen()`: erzwingt `landscapeLeft`/`landscapeRight` + Vollbild (Spielstandard ab App-Start).
+>      - `allowPortraitForEbook()`: gibt `portraitUp`/`landscapeLeft`/`landscapeRight` frei (nur für die schriftliche eBook-POV!).
+>      - `restoreLandscapeAfterEbook()`: sperrt sofort zurück auf `lockLandscapeFullscreen()`.
+> 2. **2D-Adult-Comic-Komponenten (`lib/ui/comic/` & `academy_theme.dart`):**
+>    - Setze die Farb- und Stilbibel aus `ASSET_SPEC.md §1` konsequent in UI-Komponenten um (`#3B2A20` Tusche-Outlines `2.5–3 px`, harter versetzter Cel-Schatten statt weichem Material-3-Blur, warmes Papier-Beige `#F2D9B3` / `#FFF5E1`, Holz `#B67B4B`, Grün `#5FAE4B`/`#336B30`, Akzent-Orange `#F28C28`, Blau `#1F65AD`/`#4C9BE8`, Mindest-Touchfläche `48×48 dp`, WCAG-AA-Kontrast `≥ 4,5:1`):
+>      - `ComicPanel` (gerundetes Comic-Panel mit `#3B2A20`-Outline & Cel-Schatten),
+>      - `ComicButton` (taktiler Comic-Button mit gedrückter Schatten-Animation),
+>      - `ComicSpeechBubble` (Sprechblase mit Richtungspfeil für Charakter-Monologe/NPCs),
+>      - `ComicTabletFrame` (für eBook/Academy), `ComicPhoneFrame` (für Smartphone/GrowLink/Settings), `ComicNotebookFrame` (für Tagebuch).
+>    - Schärfe `AcademyTheme` mit markanter Comic-Headline-/Body-Typografie (ohne nicht existierende Font-Binärdateien einzubinden) und WCAG-AA-Farbkontrasten.
+> 3. **Comic-Umbau von Menü, Onboarding & Einstellungen:**
+>    - Baue `intro_screen.dart`, `main_menu_screen.dart`, `age_gate_screen.dart`, `legal_notice_screen.dart` und `settings_screen.dart` vollständig in den 2D-Adult-Comic-Stil um (16:9-Landscape-optimiertes Layout, kein weißes Standard-Formular-Feeling).
+>    - **`character_selection_screen.dart`:** Im MVP gibt es **genau 1 festen spielbaren 2D-Comic-Charakter** (`characterId: 'mvp_grower'`, dargestellt in einer Comic-Charakterkarte mit Hinweis über `AppLocalizations` oder Parameter + sichtbarem „Weitere Charaktere folgen in v1.1“-Slot, Datenmodell bleibt kompatibel für spätere Charakterwahl). Bewahre alle vorhandenen Widget-`Key`s (`menu-continue`, `menu-new-game`, `menu-settings`, `character-selection-continue` usw.).
+> 4. **Tests:** `test/app/orientation_controller_test.dart` und `test/ui/comic/comic_widgets_test.dart`.
+>
+> **Harte Regeln:** Keine `_t(...)`-Aufrufe, keine harten String-Literale außerhalb von ARB/`AppLocalizations` (Texte, die noch keinen ARB-Key haben, über optionale Widget-Parameter + klar dokumentierte `TODO_ARB`-Liste für `GPT-G5` übergeben oder vorhandene Keys in `AppLocalizations` verwenden), keine Wörter aus `tool/forbidden_words.txt` (inkl. `420`). `my_app.dart` & `.arb`-Dateien **nicht** verändern.
+> **Pflicht-Abschluss:** Status von `GPT-G2` in §4 auf `GELIEFERT_REVIEW_OFFEN` setzen + Zeile in §7 anhängen.
+
+---
+
+### `GPT-G3` – Begehbare 2D-Spielwelt (`Tap-to-Walk`, Kanonische Szenen & Vollbild-Shop)
+
+- **Welle / Abhängigkeit:** Welle G, nutzt `lib/ui/comic/` aus `GPT-G2`.
+- **In-Scope (exklusive Dateirechte):**
+  - `lib/game/scene_manager.dart`, `lib/game/growshop_scene_stage.dart`, `lib/game/seedshop_scene_stage.dart`
+  - `lib/game/walker_character.dart`, `lib/game/world_scene_stages.dart` *(neu)*
+  - `lib/ui/game/world_stage_screen.dart` *(neu; löst `academy_shell_screen.dart`/`home_screen.dart` als Haupt-Spielscreen ab)*
+  - `lib/ui/shop/dmi_growshop_screen.dart`, `lib/ui/shop/seedshop_screen.dart`
+  - `test/game/scene_and_registry_test.dart`, `test/game/walker_and_world_stage_test.dart` *(neu)*
+- **Out-of-Scope:** `lib/core/**`, `lib/ui/comic/**`, `lib/l10n/*.arb`, `lib/app/my_app.dart`.
+
+**Optimaler Prompt für ChatGPT (`GPT-G3`):**
+> Du bearbeitest Task **`GPT-G3`** für **GrowCrafter Academy** gemäß `docs/implementation/MVP-Implementierungsplan.md` (§1, §3, §5, §6.B).
+> Lies zuerst: `docs/assets/SCENE_REGISTRY.md` (`S01`–`S10`), `docs/assets/ASSET_SPEC.md`, `lib/game/asset_registry.dart`, `lib/game/scene_manager.dart`, `lib/game/growshop_scene_stage.dart`, `lib/game/seedshop_scene_stage.dart`, `lib/ui/shop/dmi_growshop_screen.dart`, `lib/ui/shop/seedshop_screen.dart`, `lib/ui/comic/` (`GPT-G2`) und `tool/forbidden_words.txt`.
+>
+> **Aufgabe:**
+> 1. **Kanonische Szenen-IDs (`lib/game/scene_manager.dart`):**
+>    - Gleiche `SceneId` exakt an `docs/assets/SCENE_REGISTRY.md` an: `s01Growshop('S01_growshop')`, `s02Seedshop('S02_seedshop')`, `s03Wohnzimmer('S03_wohnzimmer')`, `s04SchlafzimmerGrowzelt('S04_schlafzimmer_growzelt')`, `s09JobLager('S09_job_lager')`, `s10Entsorgung('S10_entsorgung')`.
+> 2. **Tap-to-Walk Charakter (`lib/game/walker_character.dart`):**
+>    - Normierte 16:9-Lauffläche (Boden-Polygon/Walkbox pro Szene), Tippen auf freien Boden → Charakter läuft flüssig (Laufzyklus, `flipX` nach Richtung, leichte Tiefenskalierung); Tippen auf Hotspot/Tür/Gerät → Charakter läuft zum Zielpunkt, zeigt bei Bedarf kurze `ComicSpeechBubble`, und löst **erst bei Ankunft** den Interaktions-Callback aus (mind. `48×48 dp` Touch-Ziele!). Rendert geladene Charakter-Sprites aus `AssetRegistry` oder nahtlos einen gestylten 2D-Comic-Platzhalter im `ASSET_SPEC`-Look (`#3B2A20`).
+> 3. **Vollbild-Welt-Bühne (`lib/game/world_scene_stages.dart` & `lib/ui/game/world_stage_screen.dart`):**
+>    - Implementiere `WorldSceneStages` für `S03_wohnzimmer` (Startraum: Tablet → Academy, Notizbuch → Tagebuch, Tür → `S04` Schlafzimmer/Zelt, Wohnungstür → Stadt-Zielwahl `S01`/`S02`/`S09`/`S10`), `S09_job_lager` (Schicht starten/Status) und `S10_entsorgung` (KCanG-Überschuss > 50 g entsorgen) – **immer zuerst mit echten `AssetRegistry`-WebPs falls vorhanden, sonst stimmige 2D-Comic-Bühne im 16:9-Vollbild**.
+>    - **Schlankes Comic-HUD auf `WorldStageScreen`:** Zeigt nur Ort/Karten-Shortcut, Coins, Uhrzeit/Speed, **Rucksack (Inventar)**, **Smartphone („GrowLink“)** und **Einstellungen**. **WICHTIGE REALISMUS-REGEL:** Zeige im HUD/Hauptraum **niemals** live Pflanzen-Gesundheit/Feuchte oder das alte gelbe Ausrufezeichen (`needsAttention`), solange kein aktiver Funksensor/Smart-Controller (`hasRemoteTelemetry`) im Zelt verbaut ist!
+> 4. **Vollbild-`S01_growshop` & `S02_seedshop`:**
+>    - Refaktoriere `DmiGrowshopScreen` (`S01`, 298 WebP-Assets) und `SeedshopScreen` (`S02`, 124 WebP-Assets) vom 200-px-Streifen-über-Liste zu einer **100 %-Vollbild-16:9-Comic-Szene** mit Tap-to-Walk: Theke / Regal / Demo-Zelt antippen → Charakter läuft hin → erst beim Ankommen öffnet sich ein schlankes **Comic-Kaufmenü-Drawer/Modal** mit dem Produktkatalog (alle bestehenden Katalog-/Kauf-Widget-Keys bewahren!).
+> 5. **Tests:** `scene_and_registry_test.dart` auf kanonische `SceneId`s aktualisieren + `test/game/walker_and_world_stage_test.dart` (Tap-to-Walk Ankunft → Callback, Vollbild-S01/S02, HUD versteckt Fernwerte ohne Controller).
+>
+> **Harte Regeln:** Keine `_t()`-Aufrufe; fehlende neue ARB-Texte als dokumentierte Liste für `GPT-G5` + konfigurierbare Parameter/bestehende Keys bereitstellen; keine Wörter aus `tool/forbidden_words.txt` (inkl. `420`).
+> **Pflicht-Abschluss:** Status von `GPT-G3` in §4 auf `GELIEFERT_REVIEW_OFFEN` setzen + Zeile in §7 anhängen.
+
+---
+
+### `GPT-G4` – Schlafzimmer/Growzelt (`S04`), „GrowLink“-Handy-Alarme & eBook-POV
+
+- **Welle / Abhängigkeit:** Welle G, nutzt `lib/core/automation/` (`GPT-G1`) und `lib/ui/comic/` (`GPT-G2`).
+- **In-Scope (exklusive Dateirechte):**
+  - `lib/game/tent_interior_stage.dart` *(neu)*
+  - `lib/ui/game/grow_room_screen.dart`
+  - `lib/ui/phone/growlink_phone_sheet.dart` *(neu)*
+  - `lib/app/reminder_service.dart`
+  - `lib/ui/academy/academy_screen.dart`, `lib/ui/journal/journal_screen.dart`, `lib/ui/harvest/harvest_screen.dart`, `lib/ui/events/death_report_dialog.dart`, `lib/ui/events/offline_summary_dialog.dart`
+  - `test/game/tent_interior_stage_test.dart`, `test/ui/phone/growlink_phone_sheet_test.dart` *(neu)*
+- **Out-of-Scope:** `lib/core/**`, `lib/ui/comic/**`, `lib/game/scene_manager.dart`, `lib/l10n/*.arb`, `lib/app/my_app.dart`.
+
+**Optimaler Prompt für ChatGPT (`GPT-G4`):**
+> Du bearbeitest Task **`GPT-G4`** für **GrowCrafter Academy** gemäß `docs/implementation/MVP-Implementierungsplan.md` (§1, §3, §5, §6.B).
+> Lies zuerst: `docs/assets/GEMINI_GROWSHOP_PRODUCT_SHEETS_PROMPT.md` (§A/§B 5 normierte Zelt-Zonen), `lib/core/automation/` (`GPT-G1`), `lib/ui/comic/` (`GPT-G2`), `lib/app/orientation_controller.dart`, `lib/app/reminder_service.dart`, `lib/ui/game/grow_room_screen.dart`, `lib/ui/academy/academy_screen.dart`, `lib/ui/journal/journal_screen.dart`, `lib/ui/harvest/harvest_screen.dart`, `lib/ui/events/death_report_dialog.dart` und `tool/forbidden_words.txt`.
+>
+> **Aufgabe:**
+> 1. **Interaktives Schlafzimmer & Growzelt (`lib/game/tent_interior_stage.dart` & `grow_room_screen.dart`):**
+>    - Ersetze das bisherige 90-%-Daten-Overlay über `GrowRoomGame` durch echte räumliche Zelt-Interaktion (`S04_schlafzimmer_growzelt`):
+>      - **Stufe 1 (Schlafzimmer):** Das Growzelt steht geschlossen im Raum. Tippt der Spieler darauf, läuft der Charakter hin, Reißverschluss öffnet (`AudioCue.tentZip`) → Übergang zur **16:9-Zelt-Innenansicht**.
+>      - **Stufe 2 (Offenes Zelt – exakt auf die 5 `GEM-01`-Zonen ausgerichtet):** `zone_ceiling` (AKF/Abluft), `zone_lamp` (Lampe + dynamisch gezeichnete Ratschenseile zur Deckenstange), `zone_pole_wall` (Clip-Fan, Thermo-/Hygrometer, Timer/Controller), `zone_floor_pots` (bis zu 3 Töpfe + visuell erkennbare Pflanzenphasen/Schadbilder), `zone_floor_utility` (Flaschen, Werkzeuge). Dynamische Kabelverbindungen zu den Ports sauber in Flutter/Canvas zeichnen.
+>      - **Direkte Objekt-Interaktion statt Statistik-Wand:** Topf/Pflanze antippen → Fingerprobe-Kommentar in `ComicSpeechBubble` + kompaktes Comic-Aktionsmenü (`plantSeed`, Gießen, Düngen, Ernten, Entfernen); Hygrometer/Controller antippen → gezoomtes LCD-Geräte-Display; Lampe/Timer/Lüfter antippen → diegetische Gerätesteuerung; Rucksack-Equipment direkt in Zelt-Slots einbauen.
+> 2. **In-Game-Smartphone „GrowLink“ (`lib/ui/phone/growlink_phone_sheet.dart` & `reminder_service.dart`):**
+>    - Render im `ComicPhoneFrame`:
+>      - **Ohne Funksensor/Smart-Controller im Zelt:** zeigt realistisch „Kein Funksensor / Smart-Controller gekoppelt – Zelt manuell prüfen!“ (plus optionalen manuellen Erinnerungswecker).
+>      - **Mit verbautem Produkt (`met_t1_03`, `sem01_01/02`, `met_t2_04/t3_02` usw.):** zeigt ausschließlich die von dieser Hardware gelieferten Live-Werte + lässt jeden Alarmkanal einzeln an-/ausschalten, Min/Max-Schwellwerte, Cooldown & Ruhezeit konfigurieren.
+>    - Ergänze in `ReminderController` / `LocalNotificationsScheduler` eine saubere `showSmartAlert(SmartAlertEvent)`-Methode (`POST_NOTIFICATIONS` auch hier nur bei explizitem Nutzer-Opt-in).
+> 3. **Comic-Design & eBook-POV-Hochformat (`academy_screen.dart`, `journal_screen.dart`, `harvest_screen.dart`, `death_report_dialog.dart`, `offline_summary_dialog.dart`):**
+>    - `AcademyScreen` im `ComicTabletFrame` im Landscape; **sobald der Nutzer die schriftliche eBook-Lese-POV (`_selectedUnit != null`) öffnet**, rufe `AppOrientationController.allowPortraitForEbook()`, beim Verlassen/Dispose sofort `restoreLandscapeAfterEbook()`.
+>    - Style `JournalScreen` im `ComicNotebookFrame`, `HarvestScreen` & Dialoge im `ComicPanel`-Look (≥ 48 dp Touch-Ziele, bestehende Keys erhalten).
+> 4. **Tests:** `test/game/tent_interior_stage_test.dart` und `test/ui/phone/growlink_phone_sheet_test.dart`.
+>
+> **Harte Regeln:** Keine `_t()`-Aufrufe; fehlende ARB-Texte sauber für `GPT-G5` ausweisen; keine Wörter aus `tool/forbidden_words.txt` (inkl. `420`).
+> **Pflicht-Abschluss:** Status von `GPT-G4` in §4 auf `GELIEFERT_REVIEW_OFFEN` setzen + Zeile in §7 anhängen.
+
+---
+
+### `GPT-G5` – Zentrale DE/EN-ARB-Parität, Comic-Dialoge & Dokumentations-Sync
+
+- **Welle / Abhängigkeit:** Welle G, startet direkt nach `GPT-G2`–`GPT-G4`.
+- **In-Scope (exklusive Dateirechte):**
+  - `lib/l10n/app_de.arb`, `lib/l10n/app_en.arb` *(und falls `GPT-G2`–`GPT-G4` markierte `TODO_ARB`-Stellen hinterlassen haben: deren Austausch gegen die neuen `AppLocalizations`-Getter in den UI-Screens)*
+  - `docs/architecture/save_schema.md` (Schema v10 um `smartMonitor` & `characterId`-MVP-Stand ergänzen)
+  - `docs/a11y.md` (Landscape-Comic-UI + eBook-POV-Ausnahme dokumentieren)
+  - `docs/assets/ASSET_STATUS.md` (Szenen-IDs auf `S01`–`S10` gemäß `SCENE_REGISTRY.md` aktualisieren)
+- **Out-of-Scope:** `lib/core/**`, `lib/app/my_app.dart`, `android/**`, `.github/**`.
+
+**Optimaler Prompt für ChatGPT (`GPT-G5`):**
+> Du bearbeitest Task **`GPT-G5`** für **GrowCrafter Academy** gemäß `docs/implementation/MVP-Implementierungsplan.md` (§3, §5, §6.B).
+> Lies zuerst: alle offenen `TODO_ARB`/Parameter-Hinweise aus `GPT-G2`, `GPT-G3` und `GPT-G4`, `lib/l10n/app_de.arb`, `lib/l10n/app_en.arb`, `docs/architecture/save_schema.md`, `docs/a11y.md`, `docs/assets/ASSET_STATUS.md` und `tool/forbidden_words.txt`.
+>
+> **Aufgabe:**
+> 1. **100 % ARB-Parität (`lib/l10n/app_de.arb` & `app_en.arb`):**
+>    - Ergänze alle neuen Texte für `GPT-G2`–`GPT-G4` (1-MVP-Charakter + Vorschau-Hinweis, Tap-to-Walk-Hinweise, Raum-/Tür-Labels für `S03`/`S04`/`S09`/`S10`, Zelt-Reißverschluss & Fingerprobe-Sprechblasen, GrowLink-Handy-Alarme & fehlender-Sensor-Hinweis, eBook-POV-Hochformat-Hinweis) als saubere DE- und EN-Keys mit exakt gleichen Platzhaltern.
+>    - Verdrahte evtl. verbliebene `TODO_ARB`/Fallback-Parameter aus `GPT-G2`–`GPT-G4` auf `AppLocalizations.of(context)!`. Stelle sicher: **0 `_t(...)`-Aufrufe, 0 fehlende EN-Keys, 0 Wörter aus `tool/forbidden_words.txt` (auch nicht in ARB-Kommentaren).**
+> 2. **Dokumentations-Sync:** Aktualisiere `docs/architecture/save_schema.md` (v10 + `smartMonitor`), `docs/a11y.md` (Comic-Kontraste + Landscape/eBook-Orientierung) und `docs/assets/ASSET_STATUS.md` (`SCENE_REGISTRY.md` `S01`–`S10`).
+>
+> **Pflicht-Abschluss:** Status von `GPT-G5` in §4 auf `GELIEFERT_REVIEW_OFFEN` setzen + ausführliche Übergabezeile für `AGY-G6` in §7 anhängen.
+
+---
+
+## 7. ChatGPT-Status- & Übergabeprotokoll
+
+*(ChatGPT hängt hier nach jeder erledigten oder aktualisierten Aufgabe genau eine Zeile an. Antigravity & Nutzer ergänzen die Abnahme.)*
+
+| Datum | Task-ID | Neuer Status | Erzeugte / geänderte Dateien | Selbst-Check (JSON / Wortliste / Schema) | Offene Fragen / Hinweise an Nutzer & Antigravity |
+|---|---|---|---|---|---|
+| 2026-12-18 | `W3.3` (Game-SFX Runtime-Integration) | `IN_ARBEIT` | `lib/app/audio_service.dart`; `lib/game/walker_character.dart`; `lib/game/tent_interior_stage.dart`; `lib/ui/game/world_stage_screen.dart`; `lib/ui/game/grow_room_screen.dart`; `lib/app/my_app.dart`; zugehörige Tests; `docs/assets/AUDIO_INVENTORY.md` | Vierstimmige SFX-Wiedergabe, rotierende Footstep-Takes, Schritt-Events während des Walkers, Oberflächenzuordnung der aktiven MVP-Szenen, spezifische Cues für Pflanzenaktionen und Zelt-Zipper-Öffnen/Schließen umgesetzt. Regressionstests für Cue-Rotation, Wasser-Splash, Pflanz-Cue, Walker-Step-Events und Zelt-Schließen ergänzt. Quality-Run #772: Format erfolgreich; Analyze fand drei Compile-Fehler (inaktives S08-Enum, veralteter Test-Cue, fehlende Route-Namen für growLink/backpack); Korrekturen in diesem Commit. | Neuer Quality-/APK-Lauf nach diesem Commit erforderlich. Keine Nutzer-Hörprüfung: Runtime enthält keine `_OK`-Audiodateien. Korrektur Audio-Produktion: keine ElevenLabs-Nutzung und keine kostenpflichtige Generierung. Audio-Actions-Inventur in `docs/assets/AUDIO_INVENTORY.md` ergänzt; drei abweichende GitHub-Actions-Anzeigenamen auf `AUDIO · ...` vereinheitlicht (D-069). Vorhandene SFX-Importe: `audio-import-cc0-sfx.yml`, `audio-import-water-sfx.yml`, Quellen-Download `audio-download-cc0-sources.yml`, Kandidaten-Sammlung `audio-collect-review-candidates.yml`; kanonische QA über `tool/assets/process_audio.py`. Die Workflows `audio-build-original-music.yml` und `generate-music.yml` sind Musikpipelines und bleiben wegen Post-MVP-Scope unangetastet; ACE-Step bleibt wegen offener Modelllizenz ungeeignet für Freigabe. Für noch fehlende SFX wie Schritte, Zipper und Ernteschnitt zuerst vorhandene CC0-Quellen/Importpfade und deren Lizenznachweise prüfen; keine externe kostenpflichtige Generierung. |
+| 2026-12-18 | `W3.3` (SFX-Voice-Pool) | `IN_ARBEIT` | `lib/app/audio_service.dart`; `test/app/audio_service_test.dart`; `docs/implementation/MVP-Implementierungsplan.md` | SFX-Wiedergabe auf vier unabhängige Low-Latency-Player umgestellt; Round-Robin-Allocator ergänzt, damit aufeinanderfolgende Schritte/UI-/Gameplay-Cues nicht mehr grundsätzlich den vorherigen Effekt stoppen. Tests für Round-Robin und ungültigen leeren Pool ergänzt. TDD-Test-Commit `5b58bbb`; Implementierung `fe3716e`. | `DEV · Quality Checks` #744 läuft noch; Android APK Build #304 läuft noch. Noch keine Geräte-/Hörprüfung: Runtime-Audioordner enthält keine freigegebenen SFX, daher ist die Änderung zunächst technische Überlappungsfähigkeit. Nach CI-Ergebnis ggf. Format-/Analysekorrektur. |
+| 2026-12-18 | `W3.3` (Scope-Neupriorisierung) | `IN_ARBEIT` | `docs/implementation/MVP-Implementierungsplan.md`; `docs/assets/AUDIO_SPEC.md`; `docs/implementation/AUDIO_RADIO_IMPLEMENTATION_PLAN.md` | Nutzerentscheidung verbindlich übernommen: zuerst MVP-SFX für Animation, Bewegung, Interaktion, Pflanzen und Geräte; Voice Generation danach; Musik und komplexes Radio ausdrücklich Post-MVP. W3.3 und Audio-Startprompt entsprechend umgestellt. | Aktuell keine Hörprüfung erforderlich, bis ein konkretes SFX-Paket integriert und CI-/Build-geprüft ist. Bereits zuvor gestartete Radio-Generierungsläufe sind Altläufe; keine weiteren Radio-/Musik-Generierungen oder Playback-Arbeiten für den MVP starten. |
+| 2026-12-18 | `W3.3` | `IN_ARBEIT` | `lib/app/radio_catalog.dart`; `test/app/radio_catalog_test.dart`; `tool/assets/verify_audio_checksums.py`; `tool/assets/test_verify_audio_checksums.py`; `.github/workflows/generate-radio-pack.yml`; `.github/workflows/generate-music.yml`; `docs/implementation/AUDIO_RADIO_IMPLEMENTATION_PLAN.md`; `docs/assets/AUDIO_INVENTORY.md`; `docs/assets/AUDIO_SPEC.md`; `docs/legal/licenses.md`; `docs/implementation/MVP-Implementierungsplan.md` | Radio-Katalog + No-Repeat-Rotation implementiert (`00da515`, Test-/Format-Fixes `c87719b`, `c96080c`, `94ecce4`). Checksum-Gate gibt seine Lizenzgrenze jetzt explizit aus (`37f9b2c` → absichtlich rot; `c00a504` → grün); `DEV · Asset Tool Tests` #267 erfolgreich: 256 Python-Tests, Alpha-Bounds-Report und Compile-Check. Flutter-Formatierung/Analyze für `c00a504` grün; vollständiger Quality-Run #742 (Flutter-Tests/Coverage/Guardrails) noch in Arbeit. Workflow-Doppeltrigger bereinigt (`b4c7004`); Lizenz- und Herkunftslücken dokumentiert (`651821c`, `8cfa8f1`, `4b11610`, `d083ecd`, `4e78460`, `0efc761`, `1d6fcd3`). Gemessene Audio-Größen und zwei laufende Radio-Batches dokumentiert (`741464b`, `305f0ff`); Night Shift als Melodic/Progressive Electronica klar von Afterglow (Downtempo/Trip-Hop) abgegrenzt (`87e09d4`). APK-Build #303 für den Radio-Katalog-Code-Commit `00da515` erfolgreich. | Zwei bereits ausgelöste 4-Job-Generierungsläufe laufen parallel (acht Jobs insgesamt); noch keine Artefakte verfügbar. Keine Audioinhalte freigegeben. Radio-Playback/Crossfade, SFX-Mixer, P0-Takes, per-file Lizenzzuordnung und Nutzer-Hörprüfung bleiben offen. |
+| 2026-12-18 | `MAP-01` (Audit / Architektur-Gate) | `IN_ARBEIT` | `docs/assets/SCENE_REGISTRY.md`; `docs/assets/CITY_MAP_NAVIGATION_SPEC.md`; `lib/game/scene_manager.dart`; `lib/ui/game/world_stage_screen.dart`; `lib/game/world_scene_stages.dart`; `lib/app/my_app.dart`; `test/game/scene_and_registry_test.dart`; `test/game/world_scene_stages_test.dart` | Bestandsaufnahme gegen Registry und Hauptscreen-Integration: `WorldStageScreen` ist als Dashboard-Hauptscreen verdrahtet; der Map-Shortcut öffnet aktuell nur ein Bottom-Sheet; `SceneId` bildet sechs aktive IDs ab, während das kanonische Register zehn IDs enthält; kein freigegebenes Stadtbild ist als Runtime-Asset nachgewiesen. Keine IDs erfunden und keine Assets als freigegeben angenommen. | Vor UI-Fertigstellung: Quality-Gate wieder grün bekommen (aktueller Fehler außerhalb dieses Workstreams: Dart-Formatierung in `test/app/radio_catalog_test.dart` aus W3.3), kanonische SceneId-Abdeckung einschließlich S05–S08 technisch klären, Gemini-Masterbild generieren und vom Nutzer freigeben. Erst danach Hotspot-Koordinaten finalisieren. Keine Spieltest-Freigabe. |
+| 2026-12-18 | `MAP-01` (Asset-Import-Vertrag) | `IN_ARBEIT` | `docs/assets/CITY_MAP_NAVIGATION_SPEC.md`; `docs/implementation/MVP-Implementierungsplan.md` | Assetpaket als globales World-Asset abgegrenzt; separate Import-Action statt `ASSETS · Process One Scene` festgelegt. Importvertrag definiert Drive-Ordnerquelle, Dateizuordnung, SHA-256-/Dimensions-/Alpha-Prüfung, Runtime-Konvertierung, `city_map_manifest.json`, LOD-Quadranten, pixelgenaue verlustfreie `l3_occlusion`-Maske und getrennte Night/Rain-FX-Layer. Dokumentiert, dass Importstatus keine visuelle oder Runtime-Freigabe bedeutet. | Benötigt wird ein dedizierter Google-Drive-Ordner mit den tatsächlichen Bilddateien und eindeutige Auswahl eines der zwei im Text genannten Master-/Quadranten-Sets. Die Bilddateien waren in der Unterhaltung nicht als Binär-Uploads auffindbar. Weitere Overlays können später ergänzt werden. Noch kein Code-Import, keine Runtime-Freigabe, keine Spieltest-Freigabe. |
+| 2026-12-18 | `MAP-01` (Overlay-Sandwich + Manifest-Grundlage) | `IN_ARBEIT` | `docs/assets/CITY_MAP_NAVIGATION_SPEC.md`; `game_assets/world/city_map/city_map_manifest.json`; `game_assets/world/city_map/IMPORT_SUMMARY.md`; `docs/implementation/MVP-Implementierungsplan.md` | Sechs Overlay-Typen und Renderprioritäten dokumentiert; Chroma-Key nur für Magenta-Sheets/Occlusion, FX schwarz + `BlendMode.screen`; Tram-Schienen-Cleanup und verlustfreie pixelgenaue Occlusion festgelegt. Valides Manifest-Template mit elf Asset-Einträgen (Master, vier Quadranten, sechs Overlays), Sprite-Grid-Metadaten, Hash-/Dimensions-/Freigabefeldern angelegt. Import-Summary erstellt. Commits: `7d2d3ba`, `1f1a971`, `9d89ed3`. | Drive-Ordner-ID dokumentiert, aber kein Live-Drive-Download-Connector in dieser Sitzung verfügbar. Keine Quellbilder abgerufen; daher noch keine verifizierten Bildmaße, Hashes, Sprite-Zellgrößen oder Alignment-QA. Vor Runtime-Import Drive-Transfer aktivieren oder Dateien als Upload bereitstellen. Keine visuelle/Runtime-Freigabe und kein Spieltest. |
+| 2026-12-15 | `INIT` | `ABGENOMMEN` | `docs/implementation/MVP-Implementierungsplan.md` | Plan v2 angelegt | Startbereit für Welle W0 (`W0.1–W0.4`, `GPT-01`, `GPT-02`). |
+| 2026-12-16 | `GPT-01` | `ABGENOMMEN` | `game_assets/runtime/data/growshop_equipment_mapping.json`; `game_assets/runtime/data/starter_setup.json`; `docs/implementation/MVP-Implementierungsplan.md` | JSON-Syntax geprüft; 148/148 eindeutige Produkt-IDs; 35/35 Verbrauchsprodukte typisiert; 64 MVP-aktive Produkte nach T1/T9-Unlock-Referenzen; keine Treffer in `tool/forbidden_words.txt`; Starter-IDs kataloggültig, `price_coins`-Summe 317 (≤ 480), 183 Coins Reserve | Vom Nutzer und Antigravity abgenommen und in `W1.1`/`W1.2` (`GrowshopService`, `DmiGrowshopScreen`) produktiv eingebunden. `Gießkanne` als fehlender Katalogeintrag dokumentiert. |
+| 2026-12-16 | `GPT-02` | `ABGENOMMEN` | `game_assets/runtime/data/seedshop_strain_mapping.json`; `game_assets/runtime/data/brand_registry.json`; `docs/implementation/MVP-Implementierungsplan.md` | JSON-Syntax geprüft; 34/34 eindeutige Produkt-IDs (19 Samen, 15 Klone); 17 spielbare feminisierte/Auto-Samen; 2 reguläre Samen gesperrt; 15 Klone mit `f1_and_legal_review_pending`; alle Simulationswerte in den Wertebereichen der vorhandenen `StrainDef`-Referenzen; 36 Registry-Einträge; keine Treffer in `tool/forbidden_words.txt` | Vom Nutzer und Antigravity abgenommen und in `W1.1`/`W1.2` (`SeedshopService`, `SeedshopScreen`, `MyApp`) produktiv eingebunden. Marken-/Legal-Review vor Release bleibt für `W5.1` vorgemerkt. |
+| 2026-12-16 | `W1.1–W1.4` | `ABGENOMMEN` | `lib/core/academy/*`; `lib/core/economy/*`; `lib/core/state/save_migrator.dart` (v9); `lib/ui/shop/dmi_growshop_screen.dart`; `lib/ui/shop/seedshop_screen.dart`; `lib/ui/academy/academy_screen.dart`; `lib/ui/journal/journal_screen.dart`; `lib/ui/settings/backup_dialog.dart`; `lib/ui/debug/debug_menu_screen.dart`; `lib/app/my_app.dart`; `docs/balance_report.md` | Lokale CI-Checks (Format, Analyze, Unit-/Widget-Tests, Core-Coverage ≥ 90 %, `tool/check.dart`, 250 Python-Asset-Tests) bestanden | Welle W1 vollständig auf dem großen Datenmodell umgesetzt; `W0.4` 200-Seed-Report in `docs/balance_report.md` dokumentiert (Balance-Pass nötig: `perfect`/`solid` ~71 % Todesrate); API-30-Emulator-Boot-Race im Backup-Restore-Workflow offen. |
+| 2026-12-16 | `GPT-04` | `GELIEFERT_REVIEW_OFFEN` | `docs/legal/legal_status.md`; `docs/legal/COMPLIANCE.md`; `docs/M3-simulation-status.md`; `docs/balance_report.md`; `docs/assets/ASSET_STATUS.md`; `docs/architecture/save_schema.md`; `docs/implementation/to-do-rework.md`; `docs/assets/ASSETS.md`; `docs/implementation/Nacharbeiten&Korrekturen.md`; `docs/implementation/MVP-Implementierungsplan.md` | Datumsabgleich gegen `legalStatusDate` 2026-12-10; Save-Schema v9 gegen `SaveMigrator.currentVersion` und `AcademyProgressState` geprüft; Balance-Report-Run/Workflow verlinkt; Asset-Tracker auf Gemini-MVP-Scope umgestellt; Markdown-Verweise korrigiert. Kein Code, keine JSON-Dateien, keine Workflows geändert. | Balance-Werte bleiben vorläufig (71,0 % / 70,5 % Todesrate bei `perfect`/`solid`); API-30/35-Backup-Restore weiterhin ohne erfolgreichen Nachweis; Gemini-Assets noch nicht als generiert/importiert/freigegeben behauptet. Nutzer-/Antigravity-Review erforderlich. |
+| 2026-12-16 | `GEM-01`, `W3.3`, `W4.1`, `W4.2` | `IN_ARBEIT` / `ABGENOMMEN` | `docs/assets/GEMINI_GROWSHOP_PRODUCT_SHEETS_PROMPT.md`; `lib/app/audio_service.dart`; `lib/app/reminder_service.dart`; `lib/app/my_app.dart`; `lib/core/state/game_state*.dart`; `lib/ui/settings/settings_screen.dart`; `lib/ui/theme/academy_theme.dart`; `lib/game/*_scene_stage.dart`; `lib/ui/*`; `android/app/*`; `tool/assets/verify_audio_checksums.py`; `docs/a11y.md`; `test/ui/a11y_audit_test.dart` | Format, Analyze, komplette Flutter-Testsuite, Core-Coverage ≥ 90 %, `tool/check.dart`, Audio-SHA256 & Python-Asset-Tests bestanden; Play-Compliance `targetSdk = 36` mit `compileSdk = 37` für `flutter_local_notifications` | Offen beim Nutzer: Audio-Hörfreigabe (`_QA → _OK`) + fehlende P0-Takes (`tent_zipper`, Lüfter), manueller TalkBack-Gerätelauf (`docs/a11y.md`) sowie Generierung der 13 Growshop-Produkt-Batches nach `GEMINI_GROWSHOP_PRODUCT_SHEETS_PROMPT.md`. |
+| 2026-12-16 | `G0` | `ABGENOMMEN` | `docs/implementation/MVP-Implementierungsplan.md` (v3) | Plan v3 inkl. Game-First 2D-Comic-Entscheidungen, `SCENE_REGISTRY.md`-Sync & Auslagerungspaketen `GPT-G1`–`GPT-G5` angelegt | Startbereit: `GPT-G1` & `GPT-G2` können sofort parallel an ChatGPT übergeben werden (Prompts in §6.B); danach `GPT-G3`–`GPT-G5` und gebündeltes Review/Build (`AGY-G6`). |
+| 2026-12-16 | `GPT-G1` | `GELIEFERT_REVIEW_OFFEN` | `game_assets/runtime/data/smart_monitor_capabilities.json`; `lib/core/automation/smart_monitor_capabilities.dart`; `smart_monitor_config.dart`; `smart_monitor_evaluator.dart`; `lib/core/state/save_migrator.dart` (v10); `lib/core/state/game_state.dart`; `pubspec.yaml`; `test/core/automation/smart_monitor_test.dart`; `test/core/state/save_migrator_v10_test.dart`; `docs/implementation/MVP-Implementierungsplan.md` | Matrix-JSON aus Katalog-IDs aufgebaut; Konfigurations-/Evaluator- und Migrations-Tests hinzugefügt; Remote-Feed ausschließlich bei unterstützter installierter Hardware; Format/Analyze/Test lokal nicht ausführbar, CI nach Commit zu prüfen. | Repository-Audit am 16.12.2026 bestätigt: Smart-Monitor-Matrix, Pure-Dart-Core, Save-v10-Migration und die GPT-G1-Tests sind bereits auf `main` vorhanden. `test/core/academy/academy_progress_service_test.dart` enthält weiterhin feste Erwartungen an Save-Schema v9 außerhalb des GPT-G1-Datei-Scopes; Antigravity muss diese in AGY-G6 auf v10 synchronisieren. Keine lokale VM-/Flutter-Ausführung in dieser Umgebung; CI und Core-Coverage bleiben zu prüfen. Übergabe an Review; keine Abnahme behauptet. |
+| 2026-12-16 | `GPT-G2` | `GELIEFERT_REVIEW_OFFEN` | `lib/app/orientation_controller.dart`; `lib/ui/comic/{comic_palette,comic_panel,comic_button,comic_speech_bubble,comic_device_frames}.dart`; `lib/ui/theme/academy_theme.dart`; Intro-/MainMenu-, AgeGate-, LegalNotice-, CharacterSelection- und Settings-Screens; `test/app/orientation_controller_test.dart`; `test/ui/comic/comic_widgets_test.dart`; `docs/implementation/MVP-Implementierungsplan.md` | Orientierung ist über injizierbare Plattformgrenze testbar; Comic-Panel/Button/Speech-Bubble/Device-Frames mit ≥48-dp-Zielgröße; neue Orientierungs-/Widget-/MVP-Charakter-Tests angelegt; CI-Format/Analyze/Widget-Tests noch nicht ausgewertet. | Repository-Audit am 16.12.2026 bestätigt: Orientierung-Controller samt Fake-Plattformtests, Comic-Komponenten, Theme sowie die Menü-/Onboarding-/Settings-Umbauten sind bereits auf `main` vorhanden. `test/ui/onboarding/character_selection_screen_test.dart` erwartet weiterhin die alte Drei-Preset-Auswahl und muss mit der festen ID `mvp_grower` synchronisiert werden (außerhalb GPT-G2-Datei-Scope). `AGY-G6` muss `lockLandscapeFullscreen()` am App-Einstieg aufrufen; die eBook-POV-Ausnahme bleibt Teil von GPT-G4. Kein `my_app.dart` verändert. Flutter-Format/Analyze/Widget-Tests konnten hier nicht ausgeführt werden; CI-Review erforderlich. |
+| 2026-12-17 | `GPT-G5` | `GELIEFERT_REVIEW_OFFEN` | `lib/l10n/app_de.arb`; `lib/l10n/app_en.arb`; `lib/ui/onboarding/character_selection_screen.dart`; `docs/architecture/save_schema.md`; `docs/a11y.md`; `docs/assets/ASSET_STATUS.md`; `docs/implementation/MVP-Implementierungsplan.md` | JSON-Syntax geprüft; DE/EN-Key-Parität: 505/505; Platzhalter-Metadaten für dynamische Werte gespiegelt; `TODO_ARB` im Charakter-Screen ersetzt; Schema v10 gegen `SaveMigrator.currentVersion`, `GameState.smartMonitor` und `SmartMonitorConfig` abgeglichen; Szenen-Tracker auf kanonische `S10_entsorgung` korrigiert; neue ARB-Werte gegen `tool/forbidden_words.txt` geprüft. Flutter-Gen-L10n/Analyze/Widget-Tests konnten in dieser GitHub-only-Umgebung nicht ausgeführt werden. | Antigravity (`AGY-G6`): `flutter gen-l10n`, `dart format`, `flutter analyze` und Widget-Tests ausführen. Die übrigen sichtbaren Texte in `WorldStageScreen`, `TentInteriorStage` und `GrowLinkPhoneSheet` liegen außerhalb des GPT-G5-Datei-Scopes; die neuen ARB-Keys sind für die anschließende Verdrahtung vorgesehen. `player.characterId` wird als optionales `PlayerState.additionalFields`-Feld gespeichert; die bestehende Auswahl setzt `mvp_grower`; die sichtbare Charakterbezeichnung bleibt neutral (kein erfundener Eigenname). S10-Assets bleiben offen; S01–S04-Freigaben in `game_assets/` werden nicht als Runtime-Sync ausgegeben. Review erforderlich; keine Abnahme behauptet. |
+| 2026-12-16 | `GPT-G4` | `GELIEFERT_REVIEW_OFFEN` | `lib/game/tent_interior_stage.dart`; `lib/ui/game/grow_room_screen.dart`; `lib/ui/phone/growlink_phone_sheet.dart`; `lib/app/reminder_service.dart`; `lib/ui/academy/academy_screen.dart`; `lib/ui/journal/journal_screen.dart`; `lib/ui/harvest/harvest_screen.dart`; `lib/ui/events/death_report_dialog.dart`; `lib/ui/events/offline_summary_dialog.dart`; `test/game/tent_interior_stage_test.dart`; `test/ui/phone/growlink_phone_sheet_test.dart`; `test/app/reminder_service_test.dart`; `test/ui/game/grow_room_screen_test.dart`; `docs/implementation/MVP-Implementierungsplan.md` | Zelt-Stage mit 16:9-Fallback, Laufanimation/Zip-Cue erst nach Ankunft, 5 Zonen & Canvas-Seile/Kabel; Zonen öffnen bestehende Pflanzen-/Geräteaktionen; GrowLink blendet Remote-Werte nur bei Hardware ein und speichert Kanal-/Grenz-/Cooldown-/Ruhezeit-Konfiguration; Notification-API fordert Berechtigung erst über explizites Opt-in an; eBook-POV-Orientierung und Comic-Frames ergänzt. Lokales Flutter/Dart fehlt. GitHub-Quality-Check für Commit `dfa16dc` stoppte ausschließlich an der Formatierung von `test/ui/phone/growlink_phone_sheet_test.dart`; Analyze/Tests wurden übersprungen. Die Formatkorrektur wurde in `926f246` committed; ein erneuter Workflow-Lauf ist für diesen Commit noch nicht sichtbar. | S01–S04 sind vom Nutzer für `game_assets/` freigegeben: 805 `_OK.webp`-Dateien (S01 298, S02 124, S03 294, S04 89). S03/S04 wurden in den jeweiligen Layer-Ordnern von `_QA.webp` nach `_OK.webp` umbenannt; die `assets_meta.json`-Freigabedaten sind synchronisiert. Keine Runtime-Kopien nach `game_assets/runtime/` im Rahmen dieses Tasks; Runtime-Sync bleibt separat. QA-Anchor-Hinweise bleiben dokumentiert, angewendete Ankerwerte unverändert. `licenseVerified=false` bleibt bis zur separaten Lizenzprüfung. `AGY-G6`: `MyApp` muss `onEnableSmartAlerts`/`onManualReminderChanged` mit `ReminderController` verbinden und `SmartMonitorEvaluator`-Events an `showSmartAlert` übergeben; Landscape-Lock am App-Einstieg setzen. `test/ui/game/grow_room_screen_test.dart` wurde auf Zeltöffnung nach Laufanimation und Zonen-Dialoge umgestellt. Fehlende DE/EN-ARB-Keys an `GPT-G5`: Schlafzimmer/Zelt/Reißverschluss/Laufhinweis, fünf Zonen, Fingerprobe, GrowLink-Sensorstatus/Alarmkanäle/Schwellwerte/Cooldown/Ruhezeit/manuelle Erinnerung, eBook-POV-Hinweis. Noch offen: vollständiger Sprite-Laufzyklus, gezoomtes LCD-Geräte-Display und direktes Drag-and-drop aus dem Rucksack. Review erforderlich; keine Abnahme behauptet. |
+| 2026-12-16 | `GPT-G3` | `GELIEFERT_REVIEW_OFFEN` | `lib/game/scene_manager.dart`; `walker_character.dart`; `world_scene_stages.dart`; `lib/ui/game/world_stage_screen.dart`; `lib/ui/shop/dmi_growshop_screen.dart`; `lib/ui/shop/seedshop_screen.dart`; `lib/game/seedshop_scene_stage.dart`; `test/game/scene_and_registry_test.dart`; `walker_and_world_stage_test.dart`; `world_scene_stages_test.dart`; `docs/implementation/MVP-Implementierungsplan.md` | Kanonische SceneIds gegen `SCENE_REGISTRY.md`; Walker-Hotspots mit 48-dp-Mindesttrefferfläche und verzögertem Callback; S03/S09/S10-16:9-Stages mit AssetRegistry-Fallback; Shop-Kataloge als aufziehbare Vollbild-Drawer; Entsorgung nur mit `canDisposeSurplus` (muss >50-g-Grenze abbilden). Flutter-Format/Analyze/Tests noch nicht ausgewertet. | `WorldStageScreen` ist als Zielscreen implementiert, aber wegen GPT-G3-Out-of-Scope `lib/app/my_app.dart` noch nicht in `MyApp` verdrahtet; Endintegration durch `AGY-G6`. S03-Paket mit 294 freigegebenen `_OK.webp`-Assets ist unter `game_assets/scenes/S03_wohnzimmer/` integriert; Quell-Sheets und QA-/Integrationsmetadaten bleiben dort erhalten. Die Runtime-Übernahme nach `game_assets/runtime/` ist ausdrücklich separat. `AGY-G6` muss zusätzlich den veralteten Drei-Preset-Widgettest aus GPT-G2 auf `mvp_grower` aktualisieren. Nutzer-/Antigravity-Review erforderlich. |
+| 2026-12-17 | `AGY-G6` (Teil 1) | `IN_ARBEIT` | `lib/app/audio_service.dart`; `lib/l10n/generated/*`; `lib/ui/comic/{comic_panel,comic_device_frames,comic_palette}.dart`; `lib/ui/onboarding/{age_gate_screen,character_selection_screen}.dart`; `lib/ui/game/grow_room_screen.dart`; `lib/ui/phone/growlink_phone_sheet.dart`; `lib/ui/events/death_report_dialog.dart`; Formatierung + Test-Sync (`audio_service_test`, `academy_progress_service_test`, `save_time_migration_test`, `game_state_test`, `character_selection_screen_test`, `comic_widgets_test`, `grow_room_screen_test`, `growlink_phone_sheet_test`, `a11y_audit_test`) | `flutter gen-l10n`, `dart format lib test`, `flutter analyze --no-fatal-infos` (0 Fehler/Warnungen), `dart run tool/check.dart` (0 Verstöße), `verify_audio_checksums.py` (40 SFX + 5 Musik), `491/491` Flutter-Tests, `93,7 %` Core-Line-Coverage (`4504/4806`) bestanden | `GPT-G1`–`GPT-G5` vollständig abgenommen und abgesichert. Offen für `AGY-G6` (Teil 2): `MyApp`-Endverdrahtung (`WorldStageScreen` als Hauptscreen, `AppOrientationController.lockLandscapeFullscreen()`, `mvp_grower` in `_characterPresetIds`, `SmartMonitorEvaluator` → `showSmartAlert`) sowie Runtime-Sync der bereits freigegebenen `S03`/`S04`-Assets nach `game_assets/runtime/`. |
+| 2026-12-17 | `C01-VISUAL` | `GELIEFERT_REVIEW_OFFEN` | `lib/game/c01_character_sprite.dart`; `lib/game/walker_character.dart`; `game_assets/runtime/sprites/characters/C01_character-male/c01_character-male_full_front.webp`; `game_assets/runtime/manifest.json`; Character- und Walker-Tests | C01 wird als vollständige, transparente Frontansicht aus der vom Nutzer gelieferten Referenz gerendert; die 81 modularen Rig-Assets bleiben für spätere Animation erhalten. Walker-Größe folgt der Referenzproportion und einer 44-%-Bühnenhöhe. | Flutter-Format, Analyze, Tests und APK-Build nach Commit ausführen; Smartphone-Sichtprüfung durch Nutzer. Die zusätzlichen modularen Perspektiven und echte Gelenk-Animation bleiben separater Folgeumfang. |
+| `C01-RIG-01` | G | ChatGPT | C01-Asset-Inventar und Sichtprüfung aller 48 Face-Crops; Master-Sheets 2720×1530 px, Full-Body 88×257 px; wiederkehrende grünlich/rosafarbene Kontursäume in modularen Exports festgestellt; Alpha-Neuexport/Retusche vor Pivot-Kalibrierung nur nach Nutzerentscheidung | `IN_ARBEIT` | 2026-12-18 |
+| 2026-12-17 | `ANIM-A0-WALK` (Zwischenstufe) | `IN_ARBEIT` | `lib/game/c01_character_sprite.dart`; `lib/game/walker_character.dart`; `test/game/walker_and_world_stage_test.dart` | Phasengesteuerte C01-Gehbewegung an Tap-to-Walk angebunden; Test prüft sichtbaren Animationszustand während des Laufens und Rückkehr zum Standbild nach Ankunft. Quality-CI läuft; Android-APK-Build für Commit `d539a0b2` erfolgreich. Sechs externe Walkcycle-Konzepte F01–F06 dokumentiert; Alpha-Bounds-Messwerkzeug für 81 modulare Assets ergänzt. | Kein vollständiger Bein-/Armzyklus behauptet: Rig-Blueprint steht auf `renderReady=false`, Gelenke/Asset-Anker sind provisorisch; Frontalansicht hat keine unabhängigen linken/rechten Gliedmaßen und keine Front-Schuhpaare. Für finale A0-Abnahme müssen Lauf-Frames erzeugt/kalibriert und auf Gerät visuell geprüft werden. |
+| 2026-12-17 | `ANIM-AUDIT` | `GELIEFERT_REVIEW_OFFEN` | `docs/implementation/MVP-Implementierungsplan.md`; `docs/assets/ASSET_SPEC.md`; `docs/product/ANFORDERUNGEN.md` | Animationsumfang über C01, Walker, S02-Loops, Pflanzenzustände und Equipment konsolidiert; Ist-/Soll-Abweichung C01-Laufzyklus dokumentiert; Prioritäten A0–A3, Runtime-Freigabetor, Reduced-Motion-/Lifecycle- und QA-Kriterien festgelegt. | Nachfolgende Zwischenstufe `ANIM-A0-WALK`: codebasierte Ganzkörper-Gehbewegung vorhanden, aber kein alternierender Bein-/Armzyklus. Rig-Blueprint bleibt bis Gelenk-/Pivot-Kalibrierung gesperrt. Verbindliche Frame-Anforderungen jetzt in `docs/assets/C01_WALK_CYCLE_SPEC.md`. Nutzer-/Antigravity-Review erforderlich. |
+| 2026-12-17 | `AGY-G6` (Teil 2 – WorldStage, Smart Monitor & Runtime-Sync) | `IN_ARBEIT` | `lib/app/my_app.dart`; `lib/app/foreground_ticker.dart`; `lib/app/reminder_service.dart`; `test/app/my_app_navigation_test.dart`; `test/app/foreground_ticker_test.dart`; `test/app/reminder_service_test.dart`; `docs/implementation/WorldStageScreen-Integration.md`; `docs/implementation/MVP-Implementierungsplan.md` | `WorldStageScreen` ist die Dashboard-Route; Landscape-/Fullscreen-Lock gesetzt; Foreground-Ticker liefert committed State-Snapshots; Smart-Monitor-Evaluator ist an diese Snapshots gebunden und Smart Alerts bleiben bis zum expliziten Opt-in stumm; manuelle Zeltkontroll-Erinnerung nutzt eine eigene Notification-ID und wird beim Laden/Import eines Spielstands ohne erneute Berechtigungsabfrage wiederhergestellt; Tests decken Planung, Ablehnung und Restore ab. S03/S04-Runtime-Manifest enthält 294 + 89 freigegebene Einträge, alle 383 Pfade im Git-Tree vorhanden und `pubspec.yaml` bindet die Szenen rekursiv ein. CI fand zunächst einen ungenutzten Import, anschließend einen fehlenden Permission-Aufruf im optionalen Reminder-Interface; beide Befunde wurden korrigiert. Formatierung war im ersten Lauf erfolgreich; die Quality- und APK-Läufe für den letzten Stand müssen noch abgeschlossen werden. Analyze/Tests/Guardrails/APK noch nicht als bestanden behauptet. | Noch offen: grüne Quality-Checks und Android-APK-Build abwarten, danach S03/S04 auf Gerät im Landscape visuell prüfen. Backpack-/GrowLink-HUD-Shortcuts wurden im Teil 4 direkt verdrahtet; `canDisposeSurplus` wurde in Teil 3 an die gespeicherte 50-g-Schwelle gebunden. |
+| 2026-12-18 | `AGY-G6` (Teil 3 – KCanG-Entsorgungsrouting) | `IN_ARBEIT` | `lib/core/legal/possession_policy.dart`; `lib/app/my_app.dart`; `test/core/legal/possession_policy_test.dart`; `test/game/world_scene_stages_test.dart`; `docs/implementation/MVP-Implementierungsplan.md` | Gemeinsame Pure-Dart-Auswertung `storedDryWeightFromSaveRecords` ergänzt: zählt nur `stored`/`completed`, bevorzugt `storedWeightGrams` und unterstützt den bestehenden Legacy-Fallback `dryWeightGrams`; MyApp aktiviert den S10-Hotspot erst oberhalb von 50 g. Tests für aktive Batch-Ausschlüsse, fehlerhafte Gewichte und tatsächlichen Hotspot-Callback ergänzt. Commits: `9a777b0`, `b773caf`, `a535357`, `0eccd42`. Tests lokal nicht ausführbar (GitHub-only); CI läuft nach Plan-Sync. | Offen: CI-Format/Analyze/Flutter-Tests und Android-APK für `0eccd421` abwarten; erst danach ggf. Gerätetest. Keine Save-Schema-Änderung. |
+| 2026-12-18 | `AGY-G6` (Teil 4 – direkte HUD-Shortcuts) | `IN_ARBEIT` | `lib/app/my_app.dart`; `lib/ui/game/grow_room_screen.dart`; `lib/ui/shop/dmi_growshop_screen.dart`; `test/app/my_app_navigation_test.dart`; `docs/implementation/MVP-Implementierungsplan.md` | Backpack führt direkt in den Inventar-Tab des bestehenden `DmiGrowshopScreen` (großes `growshop_catalog.json`-/Mapping-Datenmodell, keine Legacy-`catalog.json`-Ansicht und kein neues Inventar); Inventarnamen werden sowohl aus Growshop- als auch Seedshop-Katalog aufgelöst. GrowLink führt über dieselbe `GrowRoomScreen`-Logik direkt in das bestehende `GrowLinkPhoneSheet`. `GrowRoomScreen.openGrowLinkOnEntry` öffnet die Sheet-UI einmalig nach dem ersten Frame. Navigationstest für beide HUD-Shortcuts ergänzt. Commits: `b0edae7`, `78f52b1`, `869a0ef`, `aefd811`, `bdaa35e`, `91de011`, `9c9aca2`, `c27ee6c`, `5385fed`. GitHub-only: lokale Flutter-Ausführung nicht verfügbar; CI/APK nach Plan-Sync prüfen. | Offen: Quality-Checks inkl. neuem Navigationstest und Android-APK abwarten. Keine Save-Schema-Änderung; bestehende Inventar- und GrowLink-Logik wiederverwendet. Smartphone-Test erst nach grüner CI/APK. |
+
+### C01 Character Assets – Bestandsaufnahme (2026-12-18)
+
+- [x] Runtime- und Quellbestand gegen Manifest und Git-Tree abgeglichen: 81 modulare WebP-Einzelassets + 1 vollständiger Front-Referenzsprite; 7 Master-Sheets und 81 freigegebene Quellkopien vorhanden.
+- [x] Blueprint-Struktur geprüft: 17 vorläufige Gelenk-Landmarks, 10 Z-Layer, Perspektiven-Mapping und 81 Asset-Slots stimmen mit dem Runtime-Manifest überein; alle Slots bleiben deaktiviert.
+- [x] Asset-Freigabe und Lizenzstatus getrennt dokumentiert: Runtime-Status approved, `licenseVerified=false`.
+- [x] CI-Alpha-Bounds-Bericht technisch ausgewertet: 81/81 modulare Assets vermessen; 48 Gesichtsassets 120×90 px, 33 übrige Assets mit individuellen Abmessungen. Randberührung bei 34/48 Gesichtsassets links/rechts und 15/48 oben/unten dokumentiert (Prüfhinweis, kein Beweis für Clipping).
+- [x] Alle 7 Master-Sheets visuell stichprobenartig geprüft und technisch vermessen: einheitlich 2720×1530 px (16:9); JPG-Quellen zeigen den dokumentierten Magenta-Chroma-Key-Hintergrund.
+- [x] Full-Body-Referenz separat geprüft: `c01_character-male_full_front.webp` = 88×257 px, WebP-Extended-Header mit Alpha-Kanal; bleibt Runtime-Fallback. Maßstab im Spiel wird durch Widget-Größe bestimmt, nicht durch Blueprint-Canvas.
+- [x] Repräsentative modulare Runtime-Sprites (Körper, Kopf, Gesicht) visuell geprüft: Alpha-Freistellung vorhanden; bei mehreren Stichproben ist ein grünlicher Kontursaum sichtbar und als Qualitätsprüfhinweis dokumentiert, nicht eigenmächtig retuschiert.
+- [x] Alle 48 Face-Crops (16 Front, 16 Three-quarter, 16 Side) einzeln visuell geöffnet: kein eindeutiges Motiv-Clipping festgestellt; wiederkehrende grünliche bzw. rosafarbene Farbsäume an Augen-/Mundkonturen sichtbar. Alpha-Bounds-Randkontakt allein bleibt kein Clipping-Beweis.
+- [ ] Nutzerentscheidung zur Behandlung der bereits freigegebenen modularen Exports: Farbsäume durch sauberen Alpha-Neuexport aus den Master-Quellen korrigieren oder den Bestand unverändert akzeptieren. Bis zur Entscheidung keine freigegebenen Quelldateien überschreiben oder retuschieren.
+- [ ] Full-Body-Schärfe bei tatsächlicher Geräte-Ausgabegröße visuell prüfen; bei 480 px Zielhöhe würde die 88×257-px-Referenz rechnerisch ca. 1,87× hochskaliert.
+- [ ] Anatomische Gelenkpunkte und per-Asset-Pivots gegen den freigegebenen Ganzkörper-Sprite visuell kalibrieren; danach erst Front-Overlay abnehmen.
+- [ ] Keine Freigabe des modularen Renderers, bis alle Kalibrierungsschritte und Sichtprüfung abgeschlossen sind.
+
+### C01 Chroma-Key-/Export-QA (2026-12-18)
+- [x] Alle 48 Face-Crops visuell geprüft; keine eindeutige Motiv-Clipping-Stelle gefunden, aber wiederkehrende grünliche/rosafarbene Kantenartefakte an Augen-/Mundkonturen notiert.
+- [x] Exportpipeline geprüft: `process_game_assets.py` unterstützt bereits `--keying-pipeline two-pass` und `--diagnostics-dir`; `two_pass_keyer.py` enthält Kanten-Despill und Diagnosepanels. Der CLI-Standard bleibt `legacy`; aus dem Runtime-Manifest ist das historische C01-Keying-Profil nicht rekonstruierbar.
+- [x] Quellformat-Abweichung erkannt: C01-Manifest/Summary dokumentieren PNG als Quellformat, die sieben tatsächlich versionierten Master-Sheets liegen als JPG vor (2720×1530 px). Verlustbehaftete Kompression kann Chroma-Key-Kanten beeinflussen; Kausalität ist ohne A/B-Export nicht bewiesen.
+- [ ] Isolierten C01-Kandidatenexport aus den vorhandenen JPG-Mastern mit Zwei-Pass-Keying und Diagnosepanels erstellen; Originale, bestehende `*_OK.webp`-Assets und Runtime-Manifest unangetastet lassen.
+- [ ] Kandidaten gegen bestehende Freigaben auf hellem/dunklem Checkerboard, Konturtreue, feinen Details und Pipeline-QA vergleichen. Erst danach Nutzerentscheidung zur separaten Freigabe/Runtime-Übernahme einholen.
+- [ ] Verlustfreien Vergleich mit den ursprünglichen PNG-Mastern nachholen, falls diese beschafft werden können; im aktuellen Git-Tree nicht vorhanden.
+
+**Arbeitsregel:** Keine überschriebenen oder ersetzten C01-Freigaben ohne dokumentierten Bildvergleich und ausdrückliche Nutzerentscheidung. Der modulare Renderer bleibt bis Pivot-/Gelenkkalibrierung und Asset-QA gesperrt.
+### C01 Rig – Alpha-Bounds-Messung
+
+- [x] Asset-Inventar, Perspektiven und Z-Reihenfolge als Blueprint.
+- [x] Generator/Validator und Regressionstest.
+- [x] Automatische Alpha-Bounds-Messung für alle 81 modularen Assets.
+- [ ] CI-Artefakt visuell auswerten und anatomische Pivot-/Anschlusskoordinaten kalibrieren.
+- [ ] Front-Overlay gegen den freigegebenen Ganzkörper-Sprite abnehmen.
+- [ ] Erst danach modularen Renderer und Idle/Walk-Rig freigeben.
+
+Die Alpha-Bounds sind geometrische Transparenzmessungen und dürfen nicht als anatomische Gelenkpositionen verwendet werden.
+
+---
+
+## 5. Arbeitssteuerung über parallele Chats (verbindlich)
+
+**Der MVP-Implementierungsplan ist die einzige Projektquelle der Wahrheit.** Es gibt keine zusätzlichen Workstream-Register, Statusdateien oder parallelen Backlogs. Jeder thematische Chat arbeitet direkt nach diesem Plan und meldet Änderungen hierher zurück.
+
+### Regeln für jeden Arbeits-Chat
+
+1. **Vor Arbeitsbeginn:** aktuellen Stand dieser Datei und die unmittelbar betroffenen Spezifikationen im Repository lesen. Bestehende Tasks, Entscheidungen, Pfade und Abhängigkeiten übernehmen; nichts bereits Erledigtes neu starten.
+2. **Scope:** nur den zugewiesenen Themenbereich bearbeiten. Bei Überschneidungen zuerst Abhängigkeiten und Zuständigkeit im MVP-Plan prüfen; keine fremden Bereiche eigenmächtig ändern.
+3. **Umsetzung:** konkrete nächste sinnvolle Arbeit selbstständig erledigen, soweit Repository-Zugriff und Auftrag es erlauben. Keine bloßen Planvorschläge liefern, wenn die Umsetzung möglich ist.
+4. **Status:** nach jedem abgeschlossenen Arbeitspaket die betroffenen Zeilen in der Master-Status-Übersicht aktualisieren. Status und Datum nur anhand tatsächlich geprüfter Ergebnisse ändern. Keine Selbstabnahme: `ABGENOMMEN` nur nach den im Plan genannten Abnahmekriterien und erforderlicher QA/Freigabe.
+5. **Rückmeldung:** am Ende jeder Arbeitseinheit im Chat kurz berichten: erledigt, geänderte Dateien/Commit, Statusänderung im MVP-Plan, offene Punkte/Blocker, nächster konkreter Schritt und ob eine Nutzerprüfung erforderlich ist.
+6. **Kein Status ohne Repo-Sync:** Wenn ein Chat den Plan nicht direkt bearbeiten kann, liefert er einen fertig formulierten Update-Block mit Task-ID und genauer Änderung. Der Nutzer oder ein Chat mit Repo-Zugriff überträgt ihn in diese Datei. Nicht behaupten, der Plan sei aktualisiert, wenn das nicht geschehen ist.
+7. **Testhinweis:** Den Nutzer erst dann zum Smartphone-/Spieltest auffordern, wenn der relevante Build/CI-Stand dafür geeignet ist. Immer genau sagen, was und auf welchem Stand getestet werden soll.
+
+### Gemeinsames Statusformat
+
+Die Master-Status-Übersicht oben bleibt maßgeblich. Zulässige Statuswerte:
+- `OFFEN` – noch nicht begonnen
+- `IN_ARBEIT` – Umsetzung läuft
+- `REVIEW` – Ergebnis liegt zur fachlichen/visuellen Prüfung vor
+- `INTEGRATION` – freigegebenes Ergebnis wird eingebunden
+- `QA` – technische oder praktische Abnahme läuft
+- `ABGENOMMEN` – Abnahmekriterien nachweislich erfüllt
+- `BLOCKIERT` – konkrete externe Abhängigkeit verhindert Fortschritt
+- `WARTET_AUF_NUTZER` – konkrete Entscheidung, Freigabe oder Sicht-/Hörprüfung fehlt
+
+Bei jeder Statusänderung das Feld „Zuletzt aktualisiert“ auf das tatsächliche Änderungsdatum setzen. Bestehende spezifische Statuswerte in älteren Einträgen werden bei der nächsten Bearbeitung auf diese Werte normalisiert.
+
+### Chat-Zuständigkeiten und Startprompts
+
+Die folgenden Prompts jeweils als erste Nachricht in einem eigenen Chat verwenden. Der Chat muss zuerst den aktuellen Plan lesen; die nachstehenden Themenbeschreibungen ersetzen keine neueren Prioritäten im Plan.
+
+#### 1. Audio: MVP-Sounds, danach Voice Generation, Musik erst Post-MVP
+
+> Du bist für den Workstream Audio in GrowCrafter Academy zuständig. Lies zuerst den aktuellen `docs/implementation/MVP-Implementierungsplan.md` vollständig sowie die referenzierten Audio-Spezifikationen, Asset-Inventare und Lizenz-/Prüfdateien. Übernimm den tatsächlichen Ist-Stand; starte keine bereits erledigten Arbeiten neu.
+>
+> **Verbindliche Reihenfolge:** (1) MVP-Game-Sounds für Animationen, Charakterbewegung/Schritte, Pflanzenaktionen, UI- und Game-Interaktionen, Zelt, Geräte, Shops und Spielereignisse; (2) erst nach Abschluss dieses SFX-Pakets Voice Generation für Charaktere, Hinweise und Tutorials; (3) Musik und Radio ausschließlich Post-MVP. Das komplexe Radio-System ist kein MVP-Ziel und darf keine MVP-Aufgabe blockieren.
+>
+> Zuständigkeit im aktuellen MVP: P0-Game-SFX, erforderliche Audio-Runtime-Integration, überlappende One-Shots, minimale Prioritäts-/Cooldown-Logik, ausgewählte Geräte-/Ambience-Sounds, Audioformate, Ladeverhalten, Lautstärke/Lifecycle, Lizenznachweise und Hör-QA. Keine neue Musik-/Radio-Implementierung starten. Bestehende Musik-/Radio-Vorarbeiten nur dokumentieren und unangetastet als Post-MVP behalten. Erfinde keine Lizenzfreigaben.
+>
+> Arbeite die nächste sinnvolle MVP-SFX-Aufgabe konkret ab. Halte bestehende Task-ID `W3.3` bei, ergänze keine neue Verwaltungsstruktur. Aktualisiere nach jedem Arbeitspaket die betroffenen Statuszeilen und dieses Dokument direkt im GitHub-Repo. Berichte geänderte Dateien/Commit, Status, offene Punkte, Blocker und nächsten Schritt. Nutzer-Hörprüfung ausdrücklich als `WARTET_AUF_NUTZER` markieren; niemals selbst Hörfreigabe erteilen.
+
+#### 2. Charaktere und Character Assets
+
+> Du bist für Character Assets in GrowCrafter Academy zuständig. Lies zuerst den aktuellen `docs/implementation/MVP-Implementierungsplan.md` sowie alle referenzierten Character-Spezifikationen, Asset-Inventare und den C01-Rig-Blueprint. Übernimm den tatsächlichen Stand und die bestehenden Task-IDs.
+>
+> Zuständigkeit: kanonische Charakterdarstellung, Referenzsprites, Perspektiven, Asset-Auswahl und -Inventar, transparente Exporte, Größen/Canvas, Alpha-Bounds, Pivot-/Gelenk-Koordinaten, Z-Reihenfolge und eine belastbare Grundlage für spätere Animationen. C01 muss der freigegebenen Spielreferenz entsprechen. Modulare Rig-Teile nicht frei zusammensetzen oder als render-ready behandeln, solange der Blueprint bzw. die anatomischen Anker nicht ausdrücklich freigegeben sind.
+>
+> Arbeite die nächste sinnvolle Aufgabe aus dem MVP-Plan konkret ab. Vermeide doppelte Asset-Produktion und ändere keine fremden Workstreams. Synchronisiere nach jedem Arbeitspaket Status und Ergebnisse im MVP-Plan direkt im Repo oder liefere einen präzisen Update-Block. Berichte Dateien/Commit, Status, offene Punkte, Blocker und nächsten Schritt. Nutzer-Sichtprüfung als `WARTET_AUF_NUTZER` kennzeichnen.
+
+#### 3. Animationen (Charakter, Pflanzen, Geräte und Ambiente)
+
+> Du bist für Animationen in GrowCrafter Academy zuständig. Lies zuerst den aktuellen `docs/implementation/MVP-Implementierungsplan.md` und die referenzierten Animationsspezifikationen, insbesondere C01 Walkcycle, Rig-Blueprint und bestehende Animationstests.
+>
+> Zuständigkeit: MVP-Animationen für C01 (Idle und echter alternierender Walkcycle), Pflanzenwachstum, Gerätefeedback und ausgewählte Ambient-Loops. Priorisiere nach sichtbarem Gameplay-Nutzen. Nutze zuerst vorhandene Assets und codebasierte Tweens; produziere neue Frame-Serien nur, wenn der Plan sie vorsieht und die Bewegung damit erkennbar besser wird. Für C01 gilt die vorhandene Walkcycle-Spezifikation: gleiche Canvas/Proportionen/Bodenanker, klare Arm-/Beinalternation, Loop- und visuelle QA. Die 81 modularen Rig-Assets bleiben gesperrt, solange die dokumentierten Kalibrierungs- und Freigabeschritte offen sind.
+>
+> Arbeite die nächste priorisierte Aufgabe konkret ab. Aktualisiere nach jedem Paket die bestehenden Task-Status im MVP-Plan direkt im Repo oder liefere einen fertigen Update-Block. Trenne Konzept, erzeugte Frames, visuelle Freigabe, Runtime-Integration und CI-/Geräte-QA klar. Berichte Dateien/Commit, Status, offene Punkte, Blocker, nächsten Schritt und ob Nutzerprüfung erforderlich ist.
+
+#### 4. Spielwelt, Stadtkarte und Szenen
+
+> Du bist für Spielwelt, Szenen und Navigation in GrowCrafter Academy zuständig. Lies zuerst den aktuellen `docs/implementation/MVP-Implementierungsplan.md`, `docs/assets/SCENE_REGISTRY.md`, die Stadtkarte-Spezifikation und die relevanten WorldStage-/Szenen-Dokumente.
+>
+> Zuständigkeit: WorldStageScreen, begehbare Szenen, Szenenübergänge, Stadtkarte MAP-01, Hotspots und kanonische Scene IDs. Die WorldStageScreen bleibt der eigentliche Hauptscreen; die Stadtkarte ist ein zusätzlicher Navigationsscreen. Keine neuen Szenen-IDs erfinden, keine Navigation allein über Bildkoordinaten speichern und keine UI-Hotspots in das Hintergrundbild einbrennen. Beachte 16:9-Landscape, Touchflächen, Unlock-Status, Rücknavigation und vorhandene Shop-Routen.
+>
+> Arbeite die nächste priorisierte Aufgabe konkret ab und prüfe vor Änderungen die vorhandene Integration. Aktualisiere Task-Status und Fortschritt direkt im MVP-Plan im Repo oder liefere einen einfügbaren Update-Block. Berichte Dateien/Commit, Status, offene Punkte, Blocker, nächsten Schritt und den Zeitpunkt eines erforderlichen Spieltests.
+
+#### 5. Gameplay, UI und technische Integration
+
+> Du bist für Gameplay, UI und technische Integration in GrowCrafter Academy zuständig. Lies zuerst den aktuellen `docs/implementation/MVP-Implementierungsplan.md` sowie die direkt betroffenen Architektur-, Datenmodell-, UI- und Testdokumente.
+>
+> Zuständigkeit: Gameplay-Loops, Interaktionen, Screens, Daten-/Save-Anbindung, UI-Verhalten, technische Integration und Regressionstests. Halte dich an das große Datenmodell, die kanonischen IDs, das Comic-Designsystem und die bestehenden Task-Scopes. Änderungen an Core-Simulation, Save-Schema, CI oder fremden Modulen nur durchführen, wenn der Plan sie ausdrücklich zuweist oder die Abhängigkeit vorher geklärt wurde.
+>
+> Arbeite konkrete priorisierte Aufgaben ab, nicht nur Empfehlungen. Prüfe vorhandenen Code und Tests vor Änderungen. Synchronisiere nach jedem Arbeitspaket Status und Ergebnisse direkt in der Master-Status-Übersicht dieses MVP-Plans oder liefere einen präzisen Update-Block. Berichte Dateien/Commit, Tests mit tatsächlichem Ergebnis, Status, offene Punkte, Blocker und nächsten Schritt. Fordere keinen Smartphone-Test an, solange der relevante CI-/APK-Stand nicht geeignet ist.
+
+#### 6. Projektstatus und MVP-Koordination
+
+> Du bist der zentrale Koordinator für GrowCrafter Academy. Lies den aktuellen `docs/implementation/MVP-Implementierungsplan.md` und gleiche alle gemeldeten Chat-Ergebnisse mit dem Repository ab. Der MVP-Plan ist die einzige Aufgaben- und Statusquelle.
+>
+> Führe keine parallele Aufgabenliste ein. Ordne neue Meldungen bestehenden Task-IDs zu, aktualisiere Status und Datum nur bei belegten Änderungen und erkenne Abhängigkeiten oder widersprüchliche Änderungen zwischen Audio, Character Assets, Animation, Spielwelt und Gameplay. Fehlende Informationen als offen markieren, nicht erfinden. Prüfe bei Statusfragen auch den aktuellen GitHub-CI-/APK-Stand.
+>
+> Gib einen knappen, priorisierten Gesamtstatus aus: erledigt, aktuell in Arbeit, blockiert/wartet auf Nutzer, nächste empfohlene Schritte und ob ein Test durch den Nutzer sinnvoll bzw. bereits möglich ist. Schreibe bestätigte Statusänderungen direkt in diesen MVP-Plan zurück. Wenn ein Chat-Ergebnis nicht im Repo nachweisbar ist, kennzeichne es als gemeldet, aber nicht verifiziert.
+
+### Wann ein Chat den MVP-Plan aktualisieren muss
+
+Ein Update ist erforderlich, sobald ein Task begonnen, ein Arbeitspaket geliefert, ein Ergebnis verworfen/geändert, ein Blocker erkannt, eine Nutzerfreigabe benötigt oder ein Test bestanden/nicht bestanden wurde. Reine Zwischengedanken ohne Auswirkung auf Scope, Entscheidung oder Status benötigen kein Update.
+
+### MAP-01 Workstream-Update (2026-12-18)
+- Die bestehende Asset-Action bietet nun drei getrennte Quellen: `scene`, `characters` und `city_map`. Die Szenen- und Character-Zweige bleiben isoliert; der World-Import nutzt keine Scene-ID.
+- Neuer Importer `tool/assets/import_city_map.py` mit eindeutiger Zuordnung der elf Asset-Keys, Bilddekodierung, 16:9-/Grid-/Vollbilddimension-Prüfung, SHA-256 und Runtime-Ausgabe (WebP/PNG, Magenta-Key nur für definierte Ebenen).
+- Neuer Test `tool/assets/test_import_city_map.py` deckt vollständigen Import, Dry-Run, Chroma-Key, fehlende/mehrdeutige und unbekannte Quellen sowie falsches Master-Seitenverhältnis ab.
+- Workflow veröffentlicht ausschließlich `game_assets/world/city_map/`; `visual_review` und `runtime_approved` bleiben false.
+- Noch offen: erster echter Drive-Run, reale Quellmaße/Hashes, visuelle LOD-/Occlusion-/Pivot-QA und Runtime-Freigabe. Kein In-Game-Test angefordert.
+
+### MAP-01 Update – Manifest, Summary und neue Animationen (2026-12-18)
+- city_map_manifest.json um animation_overlays-Schema erweitert: Asset-IDs, Datei-/Hash-/Maßdaten, Grid/Frames/FPS/Loop, Pivot/Anchor, normalisierte Bounds, Layer/Sortierung und QA-Status.
+- IMPORT_SUMMARY.md als verbindlichen menschenlesbaren Import-/QA-Bericht neu strukturiert; Status, Paketumfang, Manifest-Vorgaben, Import- und Freigabe-Gates dokumentiert.
+- Einschränkung: aktueller Importer akzeptiert exakt elf Basisdateien. Neue Animationen dürfen erst nach Implementierung eines dynamischen animation_overlays-Importzweigs in denselben Importordner gelegt werden.
+
+- Neue Animationen bleiben außerhalb des bestehenden elf-Dateien-Imports, bis der Importer um dynamische animation_overlays-Unterstützung erweitert ist.
+
+### C01-Masterformat-Korrektur (2026-12-18)
+- Die Konvertierungs-Action `ASSETS · Normalize C01 Master Sheets to WebP` ist erfolgreich durchgelaufen (Run `50192270422`). Alle sieben Master-Sheets wurden als verlustfreie WebP-Dateien mit identischer Auflösung und RGB-Pixeln erzeugt und verifiziert.
+- Anschließend wurden die sieben JPG-Konvertierungsvorlagen aus `game_assets/sprites/characters/C01_character-male/` entfernt. Im C01-Quellordner sind damit nur noch WebP-Master sowie die separaten freigegebenen `*_OK.webp`-Runtime-Quellassets vorhanden.
+- Manifest (`repo_master_format: webp_lossless`), Summary und Asset-Status dokumentieren WebP als alleiniges Masterformat. Runtime-Assets wurden nicht überschrieben.
+- Keine In-Game-Prüfung erforderlich; dies ist eine Asset-Ablage-/Formatkorrektur.
+
+
+| 2026-12-18 | `ANIM-A0-WALK` (Accessibility-/Lifecycle-Härtung) | `IN_ARBEIT` | `lib/game/c01_character_sprite.dart`; `test/game/walker_and_world_stage_test.dart` | C01-Idle-Animation respektiert jetzt `MediaQuery.disableAnimations` und `TickerMode`: bei Reduced Motion fällt Idle/Walk-Transform auf den statischen vollständigen Sprite zurück; bei deaktiviertem Ticker wird der Idle-Controller gestoppt. Regressionstest für Reduced Motion ergänzt. Commits: `d2488ca`, `3c51d7b`. | Echter alternierender 6-Frame-Walkcycle weiterhin offen: die vorhandenen F01–F06 sind nur externe Konzepte, keine versionierten Runtime-Frames. 81 modulare Rig-Assets bleiben gesperrt. Nächster Schritt: Frames aus der freigegebenen C01-Referenz produzieren und visuell/technisch prüfen; danach Renderer/Manifest und CI. Noch keine Nutzer-Geräteprüfung erforderlich. |
+
+
+### Zentrale Koordinationsprüfung (2026-12-18)
+
+**Geprüfter Repository-Stand:** `main` = `d4d2a1887a3b33b155b97076d43388699d875731`.
+
+- **AGY-G6 / CI:** WorldStage-Hauptscreen, Landscape-Lock, Smart-Monitor-/Reminder-Verdrahtung, S03/S04-Runtime-Sync, S10-Entsorgungsrouting sowie Backpack-/GrowLink-Shortcuts sind laut den dokumentierten Implementierungen vorhanden. Gesamtintegration bleibt `IN_ARBEIT`. Quality-Run `50195566102` (Commit `7b6cb99`) hat Formatierung und Analyze bestanden; Flutter-Tests, Coverage, Asset-Tests und Guardrails waren bei der Prüfung noch nicht abgeschlossen. APK-Run `50195138236` (Commit `d2488ca`) war ebenfalls noch `in_progress`. Beide Läufe liegen vor dem aktuellen HEAD; kein grüner CI-/APK-Nachweis für den aktuellen Gesamtstand. Kein Smartphone-Test freigegeben.
+- **W3.3 Audio:** SFX-Voice-Pool, Round-Robin, Walker-Step-Events und konkrete Interaktions-Cues sind implementiert; Runtime enthält weiterhin keine hörfreigegebenen Audio-Binaries. 40 SFX bleiben `_QA`, bei 30 älteren Takes ist die Herkunft ungeklärt. Die Audio-Actions-Inventur und die Vereinheitlichung der Workflow-Namen wurden zuletzt dokumentiert (Commits `85e374f`, `12d7097`, `d4d2a18`). Radio-Katalog-Code bleibt ausschließlich vorbereitende Post-MVP-Arbeit. In `AUDIO_RADIO_IMPLEMENTATION_PLAN.md` muss die Phasentabelle noch an die verbindliche Reihenfolge angepasst werden: MVP-SFX zuerst, Voice danach, Musik/Radio Post-MVP; die widersprüchliche Bezeichnung „Radio-MVP“ darf keine Release-1.0-Arbeit auslösen.
+- **Character Assets / C01:** Bestandsaufnahme und WebP-Masterformat sind dokumentiert; 81 modulare Teile bleiben trotz technischer Manifest-Freigabe für den modularen Renderer gesperrt. Offene Entscheidungen: Farbsäume an C01-Exports, Schärfe des 88×257-Referenzsprites bei Zielgröße sowie Pivot-/Gelenk-Kalibrierung. Keine bestehenden `*_OK`-Assets überschreiben. Nächster Schritt ist ein isolierter Zwei-Pass-Keying-Kandidatenexport samt A/B-Diagnose aus den vorhandenen Mastern.
+- **Animation:** Reduced-Motion-/Ticker-Lifecycle-Härtung und Regressionstest wurden ergänzt. Der echte alternierende 4–6-Frame-C01-Walkcycle bleibt MVP-Blocker; die sechs F01–F06-Konzepte sind keine Runtime-Frames. Erst saubere Referenz-/Exportfreigabe aus dem Character-Workstream, dann Frames, Fußanker-/Loop-QA, Renderer und CI. Pflanzen-/Gerätefeedback folgt danach; keine dekorativen Loops vor A0.
+- **MAP-01 / Spielwelt:** Der isolierte Importer und Tests für elf Basisdateien sind vorhanden. Offen bleiben tatsächlicher Drive-Import mit realen Quelldateien, Dimensions-/Hash-Bericht, visuelle LOD-/Occlusion-/Pivot-QA und Nutzerfreigabe. Der Importer unterstützt noch keine dynamischen `animation_overlays`; diese daher nicht in den Basisimport mischen. Hotspots erst nach freigegebenem Master-Artwork finalisieren.
+- **Gameplay / UI:** Keine parallele Neuentwicklung an `MyApp`, Navigation, Audio oder Stadtkarte starten. Bis zum grünen Gesamt-CI/APK nur vorhandene Spielabläufe gegen die Abnahmekriterien auditieren und konkrete Regressionsbefunde an AGY-G6 melden. Danach gezielter Geräte-/Gameplay-Test von Startscreen, Landscape, WorldStage, S03/S04, GrowLink, Backpack und S10.
+
+**Nächste Reihenfolge:** (1) AGY-G6: Quality-/APK-Läufe auf dem aktuellen HEAD abschließen bzw. neu auslösen und Fehler beheben; (2) Character-Assets: isolierte C01-Exportdiagnose ohne Überschreiben; (3) Animation: echten C01-Walkcycle fertigstellen; (4) MAP-01: fehlende Quelldateien importieren und visuell abnehmen; (5) Audio: MVP-SFX-Quellen/Lizenzen und Runtime-Promotion abschließen; (6) erst danach Geräte-QA und nachgelagerte W4.3-Aufgaben.
+
+
+### C01 Character-Assets QA – C01-QA-01 (2026-12-18)
+- **Task-ID:** `C01-QA-01` · **Status:** `IN_ARBEIT` · **Commit:** `3f01ef9`.
+- Neue isolierte Action `.github/workflows/assets-c01-two-pass-candidates.yml`: verarbeitet ausschließlich die sieben deklarierten JPG-Master in einem temporären Workspace über die vorhandene Two-Pass-Keying-Pipeline. Die existierenden Quellmaster, `*_OK`-Dateien, Runtime-Dateien und Produktionsmetadaten werden nicht verändert. Kandidaten werden als `*_QA.webp` exportiert; Diagnosepaket und helle/dunkle Checkerboard-Panels werden als Workflow-Artefakt (14 Tage) bereitgestellt. Kein automatischer Commit und keine Freigabe.
+- **Exportlauf ausgeführt:** [ASSETS · C01 Two-Pass Candidate Export #2](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/50197369665), Commit `39c64d9`. Erfolgreich: 7/7 JPG-Master verarbeitet, 81 isolierte `*_QA.webp`-Kandidaten, 81 helle/dunkle Checkerboard-Panels und 14 Diagnose-Dateien (7 JSON + 7 PNG); `failed_sources=[]`, `fail_frames=[]`, `unwaived_fail_frames=[]`. Zusätzlich bestand `DEV · Asset Tool Tests` (Run `50197369542`). Artefakt `c01-two-pass-candidates-2` (ID `17182566881`, 14 Tage Aufbewahrung). Alle Exporte liegen ausschließlich im Workflow-Artefakt/temporären Workspace; keine `*_OK`-, Runtime- oder Produktionsdatei wurde verändert.
+- **Visuelle Erstprüfung:** Die hellen/dunklen Panels zeigen bei den geprüften Körper- und Gesichtsbeispielen keine großflächigen Magenta-Halos oder offensichtliche Löcher an den Silhouetten. Die Augen-/Brauenkandidaten wirken im Checkerboard-Screening sauber. Bei Mund-/Lippenvarianten bleiben farbige Antialias-Kanten sichtbar; ohne pixelgenaue Überlagerung mit dem passenden Kopf und vergrößerte Sichtprüfung ist nicht belastbar zu trennen, ob dies natürliche Lippenfarbe oder Keying-Restsaum ist. Daher keine pauschale Kantenfreigabe. Die 81 Kandidaten sind QA-only und nicht zur Übernahme freigegeben.
+
+- **Alpha-/Kanten- und Größenbefund:** Alle 81 Kandidaten enthalten Alpha-Transparenz und wurden in hell/dunkel dargestellt. Die 48 Face-Parts sind als 120×90-Zellen exportiert; Körperteile liegen in individuellen, variierenden Bounds. Ein sauberer Checkerboard-Befund beweist weder anatomische Passung noch Lesbarkeit im zusammengesetzten Charakter bei 1920×1080 bzw. WorldStage-Zielhöhe. Dafür fehlt weiterhin ein kalibriertes Front-Overlay gegen den freigegebenen Ganzkörper-Referenzsprite.
+- **Pivot-/Joints:** Keine Kalibrierung vorgenommen. Alpha-Bounds sind geometrische Sichtbarkeitsmaße, keine anatomischen Gelenkpunkte. `rig_blueprint.json` bleibt `renderReady=false`; 81 Asset-Anker bleiben nicht kalibriert und die 18 Gelenkpunkte bleiben Schätzwerte. Front-Overlay/Anschlussstellen sind deshalb nicht renderer-fähig. Die generischen Segmente und fehlenden unabhängigen linken/rechten Gliedmaßen begrenzen zusätzlich die Eignung als Walkcycle-Grundlage.
+- **Runtime-/Lizenzstatus:** Kandidatenexporte wurden nicht in Runtime oder Manifest übernommen. Bestehende Ganzkörperreferenz bleibt der animationsbereite statische Fallback; neue modulare Kandidaten sind nicht animationsbereit. `licenseVerified=false` bleibt getrennt vom visuellen Importstatus und benötigt eine eigenständige Lizenzklärung.
+- **Prüfergebnis / offene Punkte:** Two-pass-Export und Asset-Tool-Tests erfolgreich; Checkerboard-Erstprüfung bestanden ohne offensichtlichen großflächigen Keying-Fehler. Offen: vergrößerte Prüfung aller Mund-/Augenkonturen, Composite-Overlay am Front-Referenzsprite, anatomische Pivot-/Gelenk-Kalibrierung, Zielgrößenprüfung am vollständigen Charakter und separate Lizenzprüfung. Keine Selbstfreigabe und keine Runtime-Promotion.
+- **Manifest-/Rig-Audit:** 81 Assets sind inventarisiert, aber alle 81 Blueprint-Anker stehen weiterhin auf `needs_alpha_bbox_calibration`; 18 Gelenkpunkte sind `provisional_reference_estimate`; `renderReady=false`. Die vorhandenen 9 Körperteile umfassen nur generische Arm-/Beinsegmente, nicht unabhängige linke/rechte Gliedmaßen; das Manifest kennzeichnet die Frontalansicht als partiell und die Perspektiven 3/4/Seite/Rücken als unvollständig. Alpha-Bounds dürfen nicht als anatomische Pivotpunkte missverstanden werden.
+- **Referenz/Overlay:** Der Ganzkörper-Frontsprite bleibt der freigegebene visuelle Fallback. Ein Front-Overlay aus den modularen Teilen ist mangels verifizierter Pivot-/Gelenkwerte nicht belastbar und wird nicht als Renderer-Grundlage freigegeben.
+- **Schärfe/Spielgröße:** Noch nicht bewertet; erforderlich ist ein visueller Vergleich des Kandidatenpakets in 1920×1080-Bühnenmaßstab und in tatsächlicher WorldStage-Skalierung (~44 % Bühnenhöhe), insbesondere Augen-/Mundkonturen.
+- **Runtime-/Lizenzstatus:** Bestehende Runtime-Referenz ist im Runtime-Manifest als `approved` markiert, aber `licenseVerified=false`. Visuelle Importfreigabe und Lizenzprüfung sind getrennte Gates. Keine neue Runtime-Promotion.
+- **Geänderte Dateien:** nur `.github/workflows/assets-c01-two-pass-candidates.yml` in diesem Paket; MVP-Plan wird mit diesem Statusnachtrag aktualisiert. Bestehende `*_OK`-Assets blieben unangetastet.
+- **Offen/Nächste Schritte:** Action manuell starten und das Artefakt visuell auf Key-Halos, Augen-/Mund-Farbsäume, Checkerboard-Ränder und Zielgröße prüfen; danach Alpha-Bounds gegen die Ganzkörperreferenz überlagern und Gelenk-/Pivotkoordinaten anatomisch manuell kalibrieren. Erst nach Nutzerfreigabe dürfen ausgewählte QA-Kandidaten als neue freigegebene Assets übernommen werden.
+
+
+### Gameplay-/UI-Audit (2026-12-18)
+
+**Prüfumfang:** WorldStage-Hauptscreen/Landscape, Tap-to-Walk und Szenen-Hotspots, S03/S04-Runtime-Pfade, GrowLink/Smart Monitor, Backpack/Inventar, S10/50-g-Grenze, Pflanzen-/Geräteaktionen, Save-/Load-Anbindung, Trefferflächen/Comic-UI und vorhandene Accessibility-Tests.
+
+- **Bestätigt im Code:** Dashboard baut `WorldStageScreen`; Startszene ist S03; Bedroom-Tür führt in den bestehenden S04-Grow-Room. Landscape-/Fullscreen-Lock wird beim App-Start aufgerufen. Tap-to-Walk begrenzt Ziele auf die begehbare Fläche und führt Hotspot-Aktionen nach Ankunft aus.
+- **Bestätigt im Code:** GrowLink nutzt die bestehende `GrowRoomScreen`-/ `GrowLinkPhoneSheet`-Implementierung, Hardware-Capabilities und `GameState.smartMonitor`; Remote-Werte sind hardwaregebunden. Backpack nutzt `DmiGrowshopScreen` im Inventar-Tab und löst Namen über Growshop- und Seedshop-Katalog auf.
+- **Bestätigt im Code:** S10 zählt ausschließlich gespeicherte/abgeschlossene Harvest-Batches; aktive Trocknungs-/Curing-Batches bleiben ausgeschlossen. Der Hotspot wird nur bei mehr als 50 g aktiviert und führt in den vorhandenen Harvest-Entsorgungsdialog. Kein neues Save-Schema.
+- **Regressionstests vorhanden:** Orientation-Controller, Walker/Hotspot/Reduced-Motion, WorldSceneStages inkl. S10-Hotspot, Besitzgrenze, Backpack-/GrowLink-Navigation, Grow-Room-Pflanzenaktion und kompakter Accessibility-Audit.
+- **P1-Abdeckungslücke:** Es gibt keinen eigenständigen vollständigen Widget-/E2E-Test für die gesamte WorldStage-Hauptscreen-Sequenz (S03 → S04 → Rückkehr, Shop-Routen und S10 mit realem Save-Datensatz). Die Einzelbausteine sind getestet; Integration über reale Save-Daten bleibt CI-/Geräte-QA-Aufgabe.
+- **P2/offen:** Direkter Drag-and-drop-Transfer vom Backpack in Zelt-Slots fehlt weiterhin; Inventarinstallation und vorhandene Pflanzen-/Geräteaktionen funktionieren über die bestehenden UI-Flows. Kein zweites Inventar aufbauen.
+- **Accessibility:** HUD-Buttons sind 52 dp; Walker-Hotspots besitzen Semantics-Labels und die Walker-Tests prüfen Reduced Motion. Der Geräte-TalkBack-Lauf und die manuelle Sichtprüfung bei 640×360/realer Display-Skalierung bleiben offen.
+- **CI-/APK-Status:** Quality-Run `50197026105` war beim Audit noch `pending` auf SHA `35b8cd8`; der Main-HEAD war bereits `5d1c051`. Letzter erfolgreicher APK-Run `50195138236` ist auf `d2488ca` und damit veraltet. Kein grüner Gesamt-Nachweis für aktuellen HEAD; kein Smartphone-Test freigegeben.
+- **Scope:** Keine Codeänderungen an `lib/app/my_app.dart`, Navigation, Save-Schema oder fremden Workstream-Modulen in diesem Audit. Es wurden nur Integrationsdokumentation und MVP-Statusprotokoll synchronisiert.
+
+**Dokumentationsänderung:** `docs/implementation/WorldStageScreen-Integration.md` korrigiert die veralteten Angaben zu Backpack, GrowLink und S10 und beschreibt die tatsächlichen bestehenden Routen/Regressions-Tests. Der Workstream bleibt `AGY-G6 = IN_ARBEIT`, bis Quality Checks und APK auf demselben aktuellen Commit erfolgreich sind.
+
+### C01 Asset-Inventur – Nutzerfreigabe (2026-12-18)
+- **Task-ID:** `C01-QA-01-APPROVAL` · **Status:** `ASSET_INVENTORY_APPROVED / RIG_BLOCKED`.
+- Der Nutzer hat ausdrücklich bestätigt: „Alle assets inventur C01 sind jetzt freigegeben.“ Gegenprüfung von `game_assets/sprites/characters/C01_character-male/assets_meta.json`: exakt **81/81 Inventur-Assets** sind mit `approval: approved` und `status: OK` geführt. Die Bestätigung ist damit für den vollständigen inventarisierten C01-Bestand dokumentiert.
+- **Abgrenzung:** Diese Nutzerfreigabe hebt die visuelle/Inventurfreigabe der 81 vorhandenen Assets auf. Sie ersetzt nicht die technische Pivot-/Gelenkkalibrierung, die Renderer-Sperre oder die getrennte Lizenzprüfung. `rig_blueprint.json` bleibt `renderReady=false`; 81 Anker bleiben unkalibriert und 18 Gelenkpunkte provisorisch. Keine Freigabe des modularen Renderers.
+- Die 81 neu erzeugten `*_QA.webp`-Kandidaten bleiben isolierte Diagnoseexporte und werden nicht automatisch als Runtime-Assets übernommen oder in bestehende `*_OK`-Dateien umbenannt. Siehe Exportartefakt aus Run `50197369665`.
+- **Animationsübergabe:** Der freigegebene Ganzkörper-Frontsprite kann als visuelle Referenz/Fallback verwendet werden. Die modularen Teile sind noch keine verlässliche rig-basierte Animationsgrundlage, bis Pivots, Gelenke, Anschlussstellen und Composite-Front-Overlay kalibriert sind.
+- **Geänderte Dateien:** nur dieser MVP-Plan-Eintrag; keine Asset-Binaries oder Manifest-Freigaben verändert. **Commit:** wird mit diesem Dokumentationsupdate erzeugt.
+- **Nächster Schritt:** Pivot-/Gelenkkalibrierung gegen den Ganzkörper-Frontsprite beginnen; anschließend Front-Overlay und Zielgrößen-QA. Lizenzherkunft bleibt separat zu klären.
+
+
+### C01 Pivot-Kalibrierung – Alpha-Bounds als Messgrundlage (2026-12-18)
+- **Task-ID:** `C01-QA-02` · **Status:** `IN_ARBEIT` · **Workflow-Code-Commit:** `9bd17aa7a5738ceaf79000feaf5a17c6bdf9fd6b`.
+- Die freigegebene 81er-Inventur und der bestehende Runtime-Bestand bleiben unverändert. Die vorhandene Messroutine `tool/assets/measure_c01_alpha_bounds.py` ermittelt ausschließlich die nichttransparenten Pixel-Bounds (inkl. Bildmaß und sichtbarem Pixelanteil); sie leitet ausdrücklich keine anatomischen Gelenk- oder Pivotpunkte ab.
+- Die isolierte C01-Export-Action wurde erweitert: Sie erzeugt jetzt zusätzlich `build/c01-candidates/calibration/c01_alpha_bounds.json`, prüft automatisiert exakt 81 Datensätze und stellt sicher, dass jeder Eintrag den Status `not_inferred_requires_anatomical_review` trägt. Der Bericht wird zusammen mit den QA-Kandidaten als befristetes Workflow-Artefakt veröffentlicht.
+- Der Push-Trigger umfasst die Workflow-Datei selbst, damit die Messung reproduzierbar auf GitHub Actions ausgeführt wird. Es werden weder Quellassets noch `*_OK`-Dateien, Runtime-Manifest oder Rig-Blueprint geschrieben.
+- **Technischer Stand:** Die Blueprint-Prüfung bestätigt weiterhin `renderReady=false`, 81 nicht kalibrierte Asset-Anker und 18 nur geschätzte Gelenkpunkte. Der Frontal-Rig ist zudem inhaltlich partiell: unabhängige linke/rechte Arm- und Beinzeichnungen sowie ein Front-Schuhpaar fehlen. Alpha-Bounds sind daher nur die geometrische Vorstufe; anatomische Anschlussstellen müssen am Full-Body-Referenzsprite manuell visuell bestimmt werden.
+- **Nächster Schritt:** Actions-Lauf abwarten, den erzeugten Bounds-Bericht und die zugehörigen Bilddateien auswerten, danach eine getrennte visuelle Kalibrierungsvorlage (Overlay/Anschlussstellen) erstellen. Keine Pivotwerte in `rig_blueprint.json` eintragen, solange die tatsächliche Anatomie nicht bildbasiert belegt ist. Keine Renderer-Freigabe und keine In-Game-Prüfung.
+
+
+### C01-QA-02 – Alpha-Bounds-Auswertung (2026-12-18)
+- **Status:** `PASS – Messbericht vollständig` · **Workflow:** [ASSETS · C01 Two-Pass Candidate Export #3](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/50197975512) · **Commit:** `9bd17aa`.
+- Workflow erfolgreich abgeschlossen: 7/7 Master verarbeitet, 81 isolierte QA-Exports, 81 Checkerboard-Panels, 14 Keying-Diagnose-Dateien sowie `c01_alpha_bounds.json` mit exakt 81 Runtime-Messdatensätzen. `process_result.json`: `processed=7`, `skipped=0`, `failed_sources=[]`, `fail_frames=[]`, `unwaived_fail_frames=[]`.
+- Alpha-Bounds-Bericht validiert alle 81 Bilder; jeder Datensatz führt explizit `not_inferred_requires_anatomical_review`. Beispielmessungen: Torso 01 = 350×528 px, Pelvis 02 = 310×384 px, Oberarmsegment 04 = 164×316 px. Diese Werte beschreiben nur die sichtbare Alpha-Fläche und sind keine Gelenk-/Pivotpositionen.
+- **Sichtprüfung des Artefakts:** Checkerboards von Torso, Pelvis, generischem Oberarm, Hosenbein und Kopf wurden vergrößert kontrolliert. In diesen Stichproben keine offensichtlichen großflächigen Magenta-Halos oder Transparenzlöcher; dunkle Konturen sind überwiegend konsistent mit der gezeichneten Outline. Mund-/Gesichtsvarianten zeigen weiterhin feine farbige Antialias-Kanten; ohne passgenaue Composite-Überlagerung ist keine endgültige Freigabe möglich. Dies ist eine Stichprobe, keine Vollfreigabe aller 81 Kandidaten.
+- Artefakt `c01-two-pass-candidates-3` (ID `17183232597`, 11.4 MB, 14 Tage). Kein QA-Kandidat wurde in Runtime übernommen; kein `*_OK`-Asset, Manifest oder Blueprint verändert.
+- **Rig-Entscheidung:** Die Inventurfreigabe bleibt bestehen, der modulare Renderer bleibt blockiert. Die Frontalansicht enthält weiterhin generische statt getrennt gezeichneter linker/rechter Arm-/Beinsegmente. Kein belastbarer Walkcycle-Rig aus diesen 81 Teilen ableitbar.
+
+### C01-QA-03 – Referenz-Koordinatenplatte (2026-12-18)
+- **Status:** `IMPLEMENTIERT – Workflow-Prüfung ausstehend` · Script-Commit `f1e650f` · Workflow-Commit `4e1f1d1`.
+- Neues Tool `tool/assets/build_c01_reference_grid.py` erzeugt aus dem als approved geführten Full-Body-Frontsprite eine 1000×1000-Koordinatenplatte mit 10%-Raster, Pixelbeschriftung, Mittellinie und Groundline aus dem Blueprint. Das Bild dient der manuellen anatomischen Referenzierung; es setzt keine Gelenke oder Pivots und verändert keine Quelldatei.
+- Die C01-Action veröffentlicht die Platte künftig zusammen mit Alpha-Bounds und isolierten QA-Exports. Der nächste Lauf muss Script-Ausführung und Artefaktinhalt bestätigen.
+- **Nächster Schritt:** Koordinatenplatte gegen Ganzkörperreferenz prüfen und daraus ausschließlich manuell belegte Anschlussbereiche für Torso/Pelvis/Gliedmaßensegmente dokumentieren. Solange linke/rechte Gliedmaßen nicht getrennt vorliegen und kein Composite-Overlay visuell passt, bleiben alle Blueprint-Anker null, Gelenke provisorisch und `renderReady=false`. Keine In-Game-Prüfung.
+
+
+### C01-QA-03 – Referenz-Koordinatenplatte (2026-12-18)
+- **Status:** `PASS – Workflow und Artefakt geprüft` · Script-Fix-Commit `8d03c8d` · Retry-Trigger-Commit `38acb78`.
+- Der erste Lauf `50198267054` scheiterte erwartungsgemäß an der Annahme, der Full-Body-Referenzsprite müsse selbst 1000×1000 px groß sein. Tatsächlich ist die freigegebene Datei eng auf den sichtbaren Inhalt zugeschnitten (88×257 px), während das Blueprint eine logische 1000×1000-Fläche vorgibt.
+- Script korrigiert: proportionale `contain`-Skalierung auf die logische Blueprint-Fläche, horizontal zentriert und mit der Unterkante an der konfigurierten Groundline verankert. Es werden weder Quellbild noch Manifest oder Blueprint verändert; keine Gelenke/Pivots werden inferiert oder geschrieben.
+- Retry-Workflow [ASSETS · C01 Two-Pass Candidate Export](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/50198938106) erfolgreich. Artefakt `c01-two-pass-candidates-5`, ID `17182383170`, 11.7 MB, gültig bis 2027-01-01. Enthält Koordinatenplatte, Alpha-Bounds, isolierte QA-Exports und Checkerboard-Panels. `DEV · Asset Tool Tests` auf demselben Commit erfolgreich; `DEV · Quality Checks` wurde abgebrochen und ist damit kein grüner Qualitätsnachweis.
+- **Sichtprüfung Koordinatenplatte:** 1000×1000-Raster, Mittellinie und Groundline korrekt sichtbar; Sprite proportional und vollständig innerhalb der Fläche platziert. Die Platte ist als visuelle Referenz brauchbar, aber kein Pivot-/Joint-Messnachweis. Die Koordinaten sind ab jetzt eine Grundlage für manuelle Anatomie-Review.
+- Keine QA-Kandidaten nach Runtime übernommen; keine `*_OK`-Dateien, Manifestfreigaben oder Blueprint-Anker verändert. `renderReady=false`, 81 Anker unkalibriert, 18 Gelenkpunkte provisorisch. Frontal-Rig bleibt wegen fehlender unabhängig gezeichneter linker/rechter Arme und Beine sowie fehlendem Front-Schuhpaar strukturell unvollständig.
+- **Nächster Schritt:** Referenzplatte und Alpha-Bounds assetweise zur visuellen Zuordnung tatsächlicher Anschlussbereiche nutzen. Erst danach Composite-Overlay erstellen und beurteilen. Keine Pivotwerte aus Alpha-Bounds ableiten; keine Renderer-Freigabe und keine In-Game-Prüfung.
