@@ -6,7 +6,8 @@ on:
       text:
         description: "Deutscher Text; Absätze werden einzelne Clips. Optional pro Absatz [[name=...;exaggeration=...;cfg_weight=...;temperature=...]]"
         type: string
-        required: true
+        required: false
+        default: ""
       model:
         description: Kartoffelbox-Modellvariante
         type: choice
@@ -92,7 +93,11 @@ jobs:
           from pathlib import Path
           text = os.environ.get("TEXT_INPUT", "")
           if not text.strip():
-              raise SystemExit("::error::Kein Text übergeben.")
+              sample_file = Path("audio/voice_samples/kartoffelbox_emotion_samples.txt")
+              if not sample_file.is_file():
+                  raise SystemExit("::error::Kein Text übergeben und Hörproben-Vorlage fehlt.")
+              text = sample_file.read_text(encoding="utf-8")
+              print(f"Using built-in emotion audition script: {sample_file}")
           if len(text) > 20000:
               raise SystemExit("::error::Text überschreitet das Limit von 20.000 Zeichen.")
           Path("input.txt").write_text(text, encoding="utf-8")
@@ -187,7 +192,10 @@ jobs:
           print(f"METRIC model_load_seconds={model_load_seconds:.2f}")
 
           def parse_block(block):
-              lines = block.strip().splitlines()
+              lines = [
+                  line for line in block.strip().splitlines()
+                  if not line.lstrip().startswith("#")
+              ]
               settings = {
                   "name": None,
                   "exaggeration": DEFAULT_EXAGGERATION,
