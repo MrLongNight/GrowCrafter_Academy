@@ -26,6 +26,10 @@ class C01CharacterSprite extends StatefulWidget {
 
   static const String characterId = 'mvp_grower';
   static const String assetCharacterId = 'C01_character-male';
+  /// Approved full-body reference retained for manifest validation and visual QA.
+  static const String assetPath =
+      'game_assets/runtime/sprites/characters/C01_character-male/'
+      'c01_character-male_full_front.webp';
   static const String _root =
       'game_assets/runtime/sprites/characters/C01_character-male/';
 
