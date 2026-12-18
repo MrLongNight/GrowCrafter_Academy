@@ -291,3 +291,13 @@ Dieser Eintrag ersetzt für den aktuellen Stand die früheren Abschnitte, die de
 - Quality-Run #849 (`50237625659`) auf dem Loop-Cue-Code: Formatierung und Analyze erfolgreich; Flutter-Tests/Coverage/Asset-Tests/Guardrails laufen noch. Vorheriger Quality-Run #848 (`50236899015`) war vollständig erfolgreich.
 - Runtime-Audio enthält weiterhin ausschließlich die drei `.gitkeep`-Dateien in SFX/Music/Equipment; null neue Runtime-Binaries und null neue `_OK`-Dateien. Kein Fan-Loop wird abgespielt, bevor Assets freigegeben und eine passende Runtime-Loop-Steuerung freigegeben ist.
 - **Freigabegate bleibt offen:** Die WAV-/OGG-Review-Pakete sind Kandidaten, keine bestätigte Foley-Qualität. Nutzer-Hörfreigabe bleibt erforderlich; W3.3 bleibt `IN_ARBEIT`.
+
+
+### W3.3 – Projekt-Lizenz- und Provenienzschema korrigiert (18.12.2026)
+
+- Quality #849 (`50237625659`) führte Formatierung, Analyze, alle Flutter-Tests und Coverage erfolgreich aus, scheiterte danach im Audio-Validator: Die 38 projekt-eigenen Synthese-Datensätze hatten bislang leere `source_url`-/`license_url`-Felder. Es wurden keine Dateien freigegeben.
+- Korrektur: `game_assets/audio/sfx/ORIGINAL-MVP-SFX-LICENSE.txt` dokumentiert die Projekt-eigene, deterministische Synthese ohne Drittanbieter-Samples. `source_url` verweist auf `tool/assets/generate_original_mvp_sfx.py`; `license_url` verweist auf die Projekt-Lizenzdatei. Der Generator schreibt beide URLs in das Quellenmanifest und jeden der 38 QA-Provenienznachweise.
+- Verifiziert auf Main-HEAD `e6f6a88d62507e9e51bf5a5903a828b22ced52a9`: 38/38 Kandidaten weiterhin `QA`, Provenienz `verified`, 38/38 mit Quell- und Lizenz-URL. Neues Manifest SHA-256: `b3df4f746b082d60195531fa16354875ae8f58e6e5b36cfd5d6543a1529aa45b`.
+- Import-Run #9 [50238243629](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/50238243629) erfolgreich; Artifact [Original-SFX-Review-Paket](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/50238243629/artifacts/17199913806) enthält Quellen, QA-OGGs, Manifest und Lizenzdatei.
+- Regression ergänzt: `test_generate_original_mvp_sfx.py` prüft jetzt, dass `attach_provenance` alle 38 QA-Datensätze mit nichtleeren Quell- und Lizenz-URLs versieht.
+- Quality #850 wurde vor dem Audio-Validator durch einen neueren Push abgebrochen; Quality #852 (`50238513551`) prüft den korrigierten Stand. W3.3 bleibt `IN_ARBEIT`, bis #852 grün ist und der Nutzer die Hörfreigabe erteilt.
