@@ -199,7 +199,11 @@ def build_candidates(output_dir: Path) -> dict:
 
     for variant, duration in enumerate((0.14, 0.17, 0.2), start=1):
         add(f"pruning_shear_snip_0{variant}", "oneshot", _scissor(duration, 1000 + variant, variant))
-    add("fertilizer_dose", "oneshot", _rustle(0.58, 1101) * 0.5 + _water(0.42, 1102, soil=True) * 0.25)
+    fertilizer_duration = int(RATE * 0.58)
+    fertilizer = _rustle(0.58, 1101) * 0.5
+    fertilizer_water = _water(0.42, 1102, soil=True) * 0.25
+    fertilizer[:len(fertilizer_water)] += fertilizer_water
+    add("fertilizer_dose", "oneshot", fertilizer)
 
     assets = []
     for name, kind, data in specs:
