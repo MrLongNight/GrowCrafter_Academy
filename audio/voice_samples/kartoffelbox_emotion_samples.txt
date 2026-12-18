@@ -71,3 +71,5 @@ Achtung, da kommt die Lösung! <aaaaaaah> Jetzt habe ich es verstanden!
 Aaach, das ist ärgerlich. <aaach> Da waren wir schon fast fertig.
 
 # scheduling diagnostic run
+
+# Trigger complete TTS audition run
