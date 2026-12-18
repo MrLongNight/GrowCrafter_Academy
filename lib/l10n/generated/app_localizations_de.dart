@@ -1602,6 +1602,21 @@ class AppLocalizationsDe extends AppLocalizations {
   String get world_scene_disposal_station => 'Entsorgungsstation';
 
   @override
+  String get world_scene_residential_street => 'Wohnstraße';
+
+  @override
+  String get world_scene_shopping_street => 'Einkaufsstraße';
+
+  @override
+  String get world_scene_balcony => 'Balkon';
+
+  @override
+  String get world_scene_city_park => 'Stadtpark';
+
+  @override
+  String get city_map_scene_assets_pending => 'Szenenassets sind noch nicht freigegeben.';
+
+  @override
   String get world_hud_map => 'Karte';
 
   @override
