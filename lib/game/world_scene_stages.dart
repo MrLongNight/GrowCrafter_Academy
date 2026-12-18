@@ -372,7 +372,7 @@ List<_SceneSpritePlacement> _sceneForegroundSprites(
         for (var index = 0; index < positions.length; index++)
           _SceneSpritePlacement(
             file:
-                '${prefix}${(index + 1).toString().padLeft(2, '0')}_trans.webp',
+                '$prefix${(index + 1).toString().padLeft(2, '0')}_trans.webp',
             key: 'world-stage-l3-$keyPrefix-${index + 1}',
             centerX: positions[index],
             centerY: 0.66,
