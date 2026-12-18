@@ -899,5 +899,5 @@ jobs:
               "",
               "Visuelle Prüfung und Runtime-Freigabe bleiben ausdrücklich offen.",
           ]
-          Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8").write("\\n".join(lines) + "\\n")
+          Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8").write("\n".join(lines) + "\n")
           PY
