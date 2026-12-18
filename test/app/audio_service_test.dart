@@ -108,10 +108,7 @@ void main() {
 
   test('resolves dedicated seed-planting interaction cue', () {
     const plant = 'game_assets/runtime/audio/sfx/plant_seed_oneshot.ogg';
-    final service = AudioService(
-      backend: _Fake(),
-      availableAssets: {plant},
-    );
+    final service = AudioService(backend: _Fake(), availableAssets: {plant});
 
     expect(service.resolveCuePath(AudioCue.plantSeed), plant);
     service.dispose();
