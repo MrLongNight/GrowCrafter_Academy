@@ -660,6 +660,7 @@ def _encode(image,path,size_class):
     else: image=image.convert("RGB")
     image.save(path,format="WEBP",quality=90,method=WEBP_METHOD,lossless=(size_class=="xs"),exact=True)
 
+# [GPT] S08: keep this crop exception scoped to the single irregular park foreground sheet.
 def _s08_park_cover_regions(source,root,raw):
     """One-source exception: split the irregular S08 park foreground sheet by its actual artwork bounds."""
     if root is None:
