@@ -64,18 +64,20 @@ Diese Tabelle ist die einzige aktive Statusübersicht. Fach-Chats berichten an d
 
 | Task-ID | Fach-Chat | Prio | Aktueller Auftrag | Status | Letzter belastbarer Stand |
 | --- | --- | --- | --- | --- | --- |
-| CHAR-01 | Character Animation | P0 | Sechs C01-Full-Body-Walkcycle-Frames fertigstellen, im Walker verwenden und gezielt testen. | IN_ARBEIT | Walkcycle offen; Nutzer-Sichtfreigabe ausstehend. |
-| AUDIO-02 | Audio Assets/SFX | P0 | Tatsächlich verdrahtete MVP-Cues mit CC0-belegten oder deterministisch synthetisierten Assets versorgen; Pegel, Round-Robin und Tests prüfen. | IN_ARBEIT | Frühere itch.io-Quelle war HTML statt ZIP (28.783 Byte); ausgeschlossen. |
-| WORLD-03 | World & Scenes | P1 | Nach Workflow-Korrektur S08 gezielt importieren; danach City-Map-Pfade abgleichen. | WARTET_AUF_NUTZER | Run 50272291458 scheiterte durch leeres KEYING_PIPELINE bei Push; Workflow-Korrektur durch Nutzer, neuer Run ausstehend. |
-| GAME-04 | Gameplay & Integration | P0 | Save-/S10- und S03→S04→Rückkehr-Regressionen ergänzen; Quality und APK auf identischem SHA erzeugen. | IN_ARBEIT | Frühere Quality-Läufe auf älterem SHA zählen nicht als Nachweis für aktuellen HEAD. |
+| CHAR-01 | Character Animation | P0 | Einen echten alternierenden C01-Walkcycle im aktuellen Character-Renderer fertigstellen; genau einen Animationspfad verwenden. | IN_ARBEIT | Idle/Walk-Grundintegration vorhanden; echter alternierender Cycle und Nutzer-Sichtfreigabe offen. Architekturpfad vor Umsetzung gegen aktuellen Code verifizieren. |
+| AUDIO-02 | Audio Assets/SFX | P0 | Vollständiges Code-Cue-Inventar der Release-1.0-SFX erstellen und jeden tatsächlich benötigten Cue mit belegtem oder deterministisch synthetisiertem Asset versorgen. | IN_ARBEIT | SFX-Player/Verdrahtung vorhanden; Cue-Umfang muss aus aktuellem Code abgeleitet und eingefroren werden. itch.io-HTML-Download ausgeschlossen. |
+| WORLD-03 | World & Scenes | P0 | Release-1.0-Assets für S10_entsorgung und Pflanzen-Lifecycle bereitstellen; S08 nicht erneut importieren. | IN_ARBEIT | S08: 163 Assets ausdrücklich freigegeben und `_OK`; kein Runtime-Sync. S10 und Pflanzenkörper laut Asset-Tracker offen. |
+| GAME-04 | Gameplay & Integration | P0 | MVP-Abnahmematrix für T1/T8/T9, Shops, Indoor-Grow, Smart-Controller, Save/Load, Offline und S10 erfüllen; Quality/APK auf identischem SHA nachweisen. | IN_ARBEIT | Einzelne Regressionen sind benannt; vollständiger End-to-End-Nachweis aller Release-1.0-Kernpfade fehlt. |
 | TTS-05 | TTS/Voice | P1 | Kartoffelbox-Zugang, Lizenz, Gewichtszugriff, Hardware- und CI-Tauglichkeit klären; erst danach einen gezielten Hörproben-Test. | WARTET_AUF_NUTZER | Generierung 50265203687 scheiterte mit HF 403 GatedRepoError; es existiert keine Hörprobe. |
 
 ### Priorität & Abhängigkeiten
-- P0 parallel: CHAR-01, AUDIO-02 und GAME-04. Keine künstliche Abhängigkeit zwischen diesen Chats.
-- P1: WORLD-03 wartet auf Workflow-Korrektur und neuen Run. TTS-05 wartet auf geklärten Modellzugang und Lizenz.
-- WORLD-03 ist nicht Teil des WorldStage-Hauptflows S01–S04/S09/S10 und darf dessen Fortschritt nicht blockieren.
+- P0 parallel: CHAR-01, AUDIO-02, WORLD-03 und GAME-04. WORLD-03 liefert fehlende Release-1.0-Assets; GAME-04 integriert sie erst nach eindeutigem Übergabe- und Pfadnachweis.
+- P1: TTS-05 bleibt isoliert und wartet auf geklärten Modellzugang und Lizenz.
+- S08 ist ausdrücklich kein MVP-Release-Blocker. Die 163 Assets sind als Quelldateien freigegeben; Runtime-Sync und Lizenzprüfung sind davon getrennte Entscheidungen und werden nur bei tatsächlichem MVP-Bedarf eingeplant.
+- WORLD-03 priorisiert S10_entsorgung und die für T1/T8/T9 benötigten Pflanzenkörper-/Wachstumszustände. City-Map-Arbeiten sind nachrangig und nur zulässig, wenn ein konkreter Release-1.0-Pfad davon abhängt.
+- AUDIO-02 friert den Cue-Umfang erst nach vollständiger Code-Inventur ein; keine Assets für nicht verdrahtete oder nicht benötigte Funktionen produzieren.
 - GAME-04: Smartphone-Test erst nach erfolgreichem DEV Quality Checks und APK-Build auf exakt demselben Commit-SHA.
-- TTS-05 bleibt isoliert und nicht release-blockierend. Keine Runtime-Integration.
+- TTS-05 bleibt nicht release-blockierend. Keine Runtime-Integration in v1.0.
 - Nutzer-Sicht-/Hörfreigaben bleiben eigene Freigabeschritte.
 
 ## 5. Einheitliches Reporting für alle Fach-Chats
@@ -102,87 +104,108 @@ Jeder Fach-Chat liefert nach einem sinnvollen Arbeitspaket einen kopierbaren Rep
 
 ### CHAR-01 — Character Animation (P0)
 **Task-ID: CHAR-01-A01**
-**Aufgabe:** Sechs konsistente Full-Body-Walkcycle-Frames für C01 fertigstellen und als echten alternierenden Cycle im Walker verwenden.
+**Aufgabe:** Einen echten, nahtlosen und alternierenden C01-Walkcycle im aktuell verwendeten Character-Renderer fertigstellen. Das Ergebnis muss in Idle/Walk konsistent aussehen und Reduced Motion unterstützen.
 
-**Ausgangslage:** C01-Referenz und modulare Assets sind freigegeben und dürfen nicht überschrieben werden. Rig-Teile nicht neu montieren. Idle und Reduced Motion sind vorhanden. Der Walkcycle ist der offene Abnahmepunkt.
+**Architektur-Gate vor Umsetzung:** Zuerst aktuellen Code, Renderer, Walker, Asset-Tracker und Tests prüfen. Der Tracker dokumentiert sowohl einen vorbereiteten F01–F06-Full-Body-Pfad als auch eine spätere Wiederintegration des modularen Rigs. Diese Ansätze dürfen nicht parallel weitergebaut werden. CHAR-01 entscheidet anhand des aktuellen HEADs und der tatsächlichen visuellen Qualität verbindlich zwischen (a) sechs vollständigen Full-Body-Frames oder (b) einem anatomisch korrekt kalibrierten modularen Rig. Entscheidung, betroffene Dateien und verworfener Pfad im Report festhalten. Keine Rig-Pivots aus Alpha-Bounds ableiten.
 
-**Erlaubt:** `game_assets/sprites/characters/C01*`, der Charakter-Renderer in `lib/`, zugehörige Tests.
+**Erlaubt:** `game_assets/sprites/characters/C01*`, C01-Runtime-Assets und Character-Renderer in `lib/`, zugehörige Tests.
 
-**Verboten:** Szenen-, Audio- und sonstige Gameplay-Logik; Plan-Datei.
+**Verboten:** Szenen-, Audio- und sonstige Gameplay-Logik; Plan-Datei; Änderungen an freigegebenen Referenzen ohne explizite Freigabe.
 
-**Abnahme:** Genau sechs konsistente Frames, gleiches Canvas, fester Fußanker, nahtloser Loop, alternierender Links-/Rechts-Wechsel und Reduced-Motion-Fallback. Gezielte Unit-/Widget-Tests für Frame-Anzahl, Loop und Anker.
+**Abnahme:** Sichtbar alternierender Links-/Rechts-Schritt statt bloßem Schrittimpuls; stabiler Fuß-/Bodenanker; nahtloser Loop; gleichbleibende Größe/Proportion; Idle-Fallback; Reduced-Motion-Fallback; gezielte Tests; Smartphone-Sichtprüfung durch Nutzer. Genau ein produktiver Animationspfad bleibt aktiv.
 
-**Vorgehen:** Bestehende Referenz und Assets prüfen, Rig nicht neu zusammensetzen. Lokal und gezielt testen; keine Push-Schleifen. Nutzer-Sichtfreigabe bleibt offen, bis erteilt.
+**Vorgehen:** Erst Architektur-Gate, dann Umsetzung in kleinen Schritten. Keine parallele Frame- und Rig-Implementierung. Keine Freigabe allein aufgrund grüner Unit-Tests.
 
-**Report:** Commit-SHA, Testausgabe, geänderte Pfade, Kriterienstatus und Sichtfreigabe-Status.
+**Report:** Commit-SHA, Architekturentscheidung mit Codebeleg, geänderte Pfade, Tests, Abnahmekriterien und Sichtfreigabe-Status.
 
 ### AUDIO-02 — Audio Assets/SFX (P0)
 **Task-ID: AUDIO-02-A01**
-**Aufgabe:** Nur die im Code tatsächlich verdrahteten MVP-Sound-Cues mit prüfbaren Assets versorgen: Interaktionen, Geräte/Controller und Schritte.
+**Aufgabe:** Jeden tatsächlich benötigten und im Release-1.0-Code verdrahteten SFX-Cue mit einem technisch geeigneten, rechtlich belegten oder deterministisch synthetisierten Audio-Asset versorgen.
 
-**Ausgangslage:** SFX-Player und Cue-Verdrahtung existieren. Der itch.io-Import lieferte eine HTML-Datei statt eines ZIP (28.783 Byte) und gilt als fehlgeschlagen. Dieses Pack nicht erneut verwenden; keine ungeprüften Packs vorschlagen.
+**Umfangs-Gate:** Zuerst den aktuellen Code nach Cue-IDs, Player-Aufrufen, Szenen-/UI-Triggern und Fallbacks durchsuchen. Eine vollständige Cue-Matrix erstellen (Cue-ID, Trigger, Datei/Status, Format, Quelle/Lizenz, Hash, Pegel, Test). Der Asset-Tracker nennt beispielhaft UI, Gießen, Zelt-Reißverschluss und Lüfterstufen; diese Liste ist gegen den Code zu verifizieren. Schritte/Fußgeräusche nur aufnehmen, wenn sie im MVP tatsächlich verdrahtet und erforderlich sind. Danach Umfang einfrieren und nicht verdrahtete Sounds aus dem Auftrag ausschließen.
 
 **Erlaubt:** Audio-Assets, Audio-Tools, SFX-Player, Audio-Tests, Lizenz-/Provenienztabelle.
 
-**Verboten:** Musik, Radio, Ambience, TTS, Szenen, Workflows.
+**Verboten:** Musik, Radio, Ambience, TTS, Szenen, Workflows und neue Gameplay-Trigger.
 
-**Vorgehen je Cue:** Tatsächliche Code-Verdrahtung prüfen; Quelle und CC0-Lizenz mit Nachweis dokumentieren; SHA-256 und Format erfassen; anschließend importieren und technisch prüfen. Zielpegel -22 dBFS, Peak-Ceiling -3 dBFS; Round-Robin bei wiederholten Cues. Fehlt eine belastbare Quelle, deterministische Foley-Synthese statt ungeprüfter Downloads.
+**Vorgehen je Cue:** Vorhandene Assets prüfen; andernfalls CC0-/lizenzrechtlich belastbare Quelle mit Nachweis verwenden oder deterministische Foley-Synthese erstellen. SHA-256 und Format erfassen. Zielpegel -22 dBFS, Peak-Ceiling -3 dBFS; Round-Robin nur bei wiederholten Cues, bei denen Variation sinnvoll ist. Das frühere itch.io-Ergebnis (HTML statt ZIP) bleibt ausgeschlossen.
 
-**Abnahme:** Jeder verdrahtete Cue besitzt eine konkrete Datei und Herkunftsnachweis; Pegel-/Formatprüfung und Tests grün. Hörfreigabe ausschließlich durch den Nutzer.
+**Abnahme:** Jeder eingefrorene Cue hat genau eine dokumentierte aktive Asset-Zuordnung, korrekte Format-/Pegelwerte, Herkunft/Lizenz oder Synthese-Rezept, Hash und bestandenen Wiedergabetest. Keine ungenutzten SFX-Bestände als MVP-Fortschritt zählen. Hörfreigabe ausschließlich durch den Nutzer.
 
-**Report:** Commit-SHA, Cue-Liste (vorhanden/fehlt), Quellen-/Lizenznachweise, Hashes, Testausgabe und Hörfreigabe-Status.
+**Report:** Commit-SHA, vollständige Cue-Matrix, Quellen-/Lizenznachweise, Hashes, Pegel-/Formatprüfung, Testausgabe und Hörfreigabe-Status.
 
-### WORLD-03 — World & Scenes (P1)
-**Task-IDs: WORLD-03-A01 (S08-Import), WORLD-03-A02 (City-Map-Abgleich)**
-**Aufgabe:** S08_stadtpark importieren, danach City-Map-Pfade abgleichen. S08 ist nicht Teil des WorldStage-Hauptflows S01–S04/S09/S10.
+### WORLD-03 — World & Scenes (P0)
+**Task-IDs: WORLD-03-A01 (S08-Bestandsabschluss), WORLD-03-A02 (S10-Assets), WORLD-03-A03 (Pflanzen-Lifecycle-Assets), WORLD-03-A04 (MVP-Szenenübergabe)**
 
-**Gesicherter Stand:** Run `50272291458` scheiterte in `process_images`, weil `KEYING_PIPELINE` bei Push-Events leer war. Workflow-Ursache, kein Bildfehler. Der Nutzer korrigiert den Workflow. Transfer, Import, Manifest und Plan mit 28 Render-Aufträgen und 0 Planfehlern funktionieren und dürfen nicht unnötig angefasst werden. Die fehlende Quelle `patrol_officer_inspect__loop4x2__l_NEW.png` ist dokumentiert; nicht duplizieren oder ersetzen.
+**Release-Ziel:** Alle noch fehlenden Welt-/Szenen-Assets bereitstellen, die für die Release-1.0-Pfade S01, S02, S03, S04 und S10 sowie den vollständigen Indoor-Grow von T1/T8/T9 tatsächlich benötigt werden.
 
-**Erlaubt:** `tool/assets/**`, `game_assets/scenes/**`, `game_assets/transfer_mapping.json`.
+**Statuskorrektur S08 (A01):** S08 ist kein offener Importauftrag mehr. Die 163 verarbeiteten Quelldateien wurden auf ausdrückliche Nutzeranweisung auf `_OK` gesetzt und die Metadaten aktualisiert. Diese Freigabe bedeutet weder Runtime-Sync noch Lizenzfreigabe. Keine erneute Verarbeitung oder Umbenennung ohne neuen konkreten Befund. Da S08 laut MVP-Zuschnitt v1.1 zugeordnet ist, ist es kein Release-1.0-Blocker. A01 ist als Asset-Freigabe abgeschlossen; Runtime-Sync wird nur bei späterer Produktentscheidung bearbeitet.
 
-**Verboten:** Gameplay, Audio, Workflows, andere Szenen.
+**A02 — S10_entsorgung:** Benötigte Hintergründe, Interaktionsobjekte und Layer inventarisieren; Quellenstatus prüfen; fehlende Assets gezielt erzeugen/importieren und technische QA dokumentieren. S10 ist für den KCanG-Entsorgungspfad des MVP erforderlich. Keine Änderungen an Gameplay-Logik.
 
-**Vorgehen:** Workflow-Korrektur abwarten. Danach neuen Run und Job-Log sowie `build/process_images.log` prüfen. Nur einen neu belegten Fehler beheben. Bereits erfolgreiche Transfer-/Plan-Schritte nicht wiederholen oder ändern, solange kein konkreter Fehlernachweis vorliegt.
+**A03 — Pflanzen-Lifecycle:** Die für T1/T8/T9 tatsächlich benötigten Pflanzenkörper, Wachstumsphasen und Zustände gegen Skill-Tree, Grow-Logik und vorhandene Runtime-Assets abgleichen. Fehlende Zustände gezielt bereitstellen; Gefäße bleiben separate Layer. Keine unnötigen v1.1-Zustände produzieren.
 
-**Abnahme:** 28/28 Render-Aufträge verarbeitet oder einzeln nachvollziehbar behandelt; QA grün; QA-Paket vorhanden; Veröffentlichung erfolgreich. Bis dahin ist S08 nicht fertig.
+**A04 — MVP-Szenenübergabe:** Für S01/S02/S03/S04/S10 und Pflanzenkörper eine eindeutige Asset-Übergabeliste mit Pfad, Layer, Format, Status, Abmessungen, Metadaten und offenem QA-/Lizenzstatus erstellen. Bereits freigegebene S01–S04-Bestände nicht erneut importieren oder duplizieren. City-Map nur bearbeiten, wenn GAME-04 einen konkreten Release-1.0-Blocker nachweist.
 
-**Report:** Run-ID, Commit-SHA, exaktes Fehlerzitat, Ergebnis je Abnahmekriterium und geänderte Pfade.
+**Erlaubt:** `tool/assets/**`, `game_assets/scenes/**`, `game_assets/transfer_mapping.json`, relevante Asset-Manifeste und Szenen-Metadaten.
+
+**Verboten:** Gameplay, Audio, Workflows, andere Szenen außerhalb eines nachgewiesenen MVP-Bedarfs und Plan-Datei.
+
+**Abnahme:** S10 und alle für die MVP-Kernpfade erforderlichen Pflanzenzustände sind vorhanden oder einzeln mit konkretem Blocker dokumentiert; technische QA ist nachvollziehbar; Asset-Pfade und Metadaten sind konsistent; GAME-04 kann die Dateien ohne Raten zuordnen. Asset-Freigabe, Runtime-Sync, Lizenzprüfung und Spielintegration bleiben getrennte Status.
+
+**Vorgehen:** Vorhandene Dateien und Runtime-Bestand zuerst inventarisieren. Nur echte Lücken schließen. Fehler anhand des konkreten Jobs/Steps/Logs untersuchen; keine identischen Workflow-Retries. S08 nicht wieder öffnen, solange kein neuer Fehlernachweis vorliegt.
+
+**Report:** Task-ID, Commit-SHA, geänderte Pfade, Inventar vorher/nachher, QA-/Importnachweise, Übergabeliste und offene Nutzerentscheidungen.
 
 ### GAME-04 — Gameplay & Integration (P0)
-**Task-IDs: GAME-04-A01 (Save/Load), GAME-04-A02 (S03/S04), GAME-04-A03 (Smart-Controller), GAME-04-A04 (Quality/APK)**
-**Aufgabe:** Offene Regressionstests schreiben und danach Quality- sowie APK-Nachweis erzeugen.
+**Task-IDs: GAME-04-A01 (Save/Load), GAME-04-A02 (S03/S04), GAME-04-A03 (Smart-Controller), GAME-04-A04 (Quality/APK), GAME-04-A05 (MVP-End-to-End-Abnahme)**
 
-**Pflichttests:**
-1. Save/Load mit gespeichertem Trockengewicht über die 50-g-Prüfung bis zum S10-Flow.
-2. Persistenter Integrationstest S03 → S04 → Rückkehr.
-3. Smart-Controller-Alarme und Zustandslogik, soweit noch ungetestet.
+**Release-Ziel:** Die in Abschnitt 1 definierten v1.0-Kernpfade sind in einem zusammenhängenden 16:9-Spielablauf technisch funktionsfähig, persistent und auf einem identischen Commit durch Quality und APK nachgewiesen.
+
+**A01 — Save/Load:** Save/Load-Regression einschließlich gespeichertem Trockengewicht, 50-g-Prüfung und Übergang in den S10-Entsorgungspfad. Offline-Neustart und Wiederherstellung einbeziehen.
+
+**A02 — S03/S04:** Persistenter Integrationstest S03 → S04 → Rückkehr, einschließlich Growzelt-/Pflanzenzustand und UI-/Szenenstatus.
+
+**A03 — Smart-Controller:** Hardwareabhängigkeit testen: Ohne Sensor/Controller keine Fernwerte und keine Klima-/Pflanzen-Pushs; lokale Werte nur im geöffneten Zelt. Mit vorhandener Hardware nur die jeweils unterstützten Messkanäle, Schwellenwerte, Ruhezeiten und Alarme prüfen.
+
+**A04 — Quality/APK:** Lokale Pflichtprüfungen gemäß Abschnitt 1 ausführen. DEV Quality Checks und APK-Build müssen auf exakt demselben Commit-SHA erfolgreich sein. Smartphone-Test erst danach.
+
+**A05 — MVP-End-to-End-Abnahme:** Eine nachvollziehbare Testmatrix aus dem verbindlichen Release-Ziel erstellen und ausführen:
+1. T1, T8 und T9 sind gemäß Skill-Tree abschließbar.
+2. S01 Growshop und S02 Seedshop funktionieren im festgelegten Umfang (Seedshop nur Saatgut).
+3. Vollständiger Indoor-Grow von Keimung bis Curing ist direkt an Zelt/Pflanze spielbar.
+4. Hardwareabhängige Smart-Controller-Regeln sind eingehalten.
+5. Speichern/Laden und Offline-Betrieb funktionieren.
+6. 50-g-Prüfung führt bei Überschuss korrekt in S10_entsorgung.
+7. S03 → S04 → Rückkehr erhält den Spielzustand.
+8. Spiel bleibt im 16:9-Querformat/Vollbild, ausgenommen der definierte eBook-Lesemodus.
 
 **Erlaubt:** Gameplay-Code in `lib/`, WorldStage, HUD, Save, `test/`.
 
-**Verboten:** Assets, Audio-Dateien, Workflows, Plan-Datei.
+**Verboten:** Asset-Dateien, Audio-Dateien, Workflows, Plan-Datei und eigenmächtige Änderungen an fremden Fachbereichsdateien. Fehlende Lieferungen werden als Blocker mit exakten Pfaden gemeldet.
 
-**Gate:** Lokal formatieren und analysieren, dann gezielt die neuen Tests ausführen. Anschließend integrieren und exakten HEAD notieren. DEV Quality Checks und APK-Build müssen auf exakt demselben SHA erfolgreich sein. Smartphone-Test erst danach.
+**Gate:** Erst Code-/Datenfluss prüfen, dann gezielte Regressionen ergänzen, danach MVP-Matrix ausführen. Format, Analyze, Tests, Coverage und weitere lokale Pflichtprüfungen gemäß Abschnitt 1. Quality und APK auf identischem SHA; Smartphone-Test danach.
 
-**Fehlerbehandlung:** Job und Step benennen, Log lesen, Ursache belegen, kleinste Korrektur. Kein identischer Retry. Ein grüner Lauf auf älterem SHA zählt nicht.
+**Abnahme:** Alle acht End-to-End-Punkte mit konkretem Testnachweis oder explizit dokumentierter, vom Nutzer akzeptierter Ausnahme; Quality und APK auf demselben SHA erfolgreich; Smartphone-Prüfung dokumentiert. Ein grüner Einzeltest ersetzt keine MVP-Abnahme.
 
-**Report:** SHA, geänderte Pfade, Testausgaben sowie Quality- und APK-Run-IDs mit jeweiligem SHA; Smartphone-Teststatus.
+**Report:** SHA, geänderte Pfade, Testmatrix mit Einzelstatus, Befehle/Run-IDs, Quality-/APK-SHA, Smartphone-Ergebnis und konkrete Blocker.
 
 ### TTS-05 — TTS/Voice (P1, isoliert, nicht release-blockierend)
 **Task-IDs: TTS-05-A01 (Zugang/Lizenz), TTS-05-A02 (Testgenerierung/Hörprobe)**
-**Aufgabe:** Zugang und technische Machbarkeit der Kartoffelbox-/Chatterbox-Pipeline klären und erst danach einen reproduzierbaren Hörprobentest ausführen.
+
+**Aufgabe:** Eine belastbare Go-/No-Go-Entscheidung zur Kartoffelbox-/Chatterbox-Pipeline für eine mögliche spätere Version treffen und – nur bei bestätigtem Zugang und geklärter Lizenz – eine reproduzierbare Hörprobe erzeugen.
 
 **Ausgangslage:** Smoke-Test `50265093871` belegt nur den Workflow-Start. Generierung `50265203687` scheiterte mit 403 GatedRepoError: `SebastianBodza/Kartoffelbox-v0.1` ist für den verwendeten Token nicht freigeschaltet. Es gibt keine Hörprobe.
 
 **Erlaubt:** TTS-Tools und Workflow-Dokumentation im zugewiesenen Bereich.
 
-**Verboten:** Runtime-Integration, Workflow-Dateien, ungeprüfte Alternativmodelle, kostenpflichtige Generierung ohne ausdrückliche Nutzerfreigabe.
+**Verboten:** Runtime-Integration in v1.0, Workflow-Dateien, ungeprüfte Alternativmodelle, kostenpflichtige Generierung ohne ausdrückliche Nutzerfreigabe.
 
-**Vorgehen:** Prüfen, ob HF-Freischaltung/Nutzeraktion erforderlich ist; Lizenz, Gewichtszugriff, Hardwarebedarf und CI-Tauglichkeit getrennt bewerten. Keine Wiederholung mit unverändertem Token. Erst bei bestätigtem Zugang und geklärter Lizenz genau einen gezielten Einzeltest starten.
+**Vorgehen:** HF-Freischaltung/Nutzeraktion, Lizenz, Gewichtszugriff, Hardwarebedarf und CI-Tauglichkeit getrennt bewerten. Keine Wiederholung mit unverändertem Token. Erst bei bestätigtem Zugang und geklärter Lizenz genau einen gezielten Einzeltest starten. Falls Zugang oder Lizenz nicht beschaffbar sind, dokumentiertes No-Go mit Ursache liefern und Aufgabe schließen.
 
-**Abnahme:** Prüfergebnis je Punkt; bei Erfolg Run-ID und tatsächlich erzeugtes Hörproben-Artefakt. Nutzer erteilt die Hörfreigabe. Bis dahin keine Runtime-Promotion.
+**Abnahme:** Go/No-Go je Prüfpunkt; bei Erfolg Run-ID und tatsächlich erzeugtes Hörproben-Artefakt. Nutzer erteilt die Hörfreigabe. TTS bleibt außerhalb der Release-1.0-Freigabe, bis eine spätere Produktentscheidung erfolgt.
 
 **Report:** Ergebnis je Prüfpunkt, konkrete Nutzeraktion, Commit-SHA falls vorhanden, Run-ID und Link/Pfad zum realen Hörproben-Artefakt oder eindeutige Bestätigung, dass keines existiert.
-
 ## 7. Zentrale Koordination — Arbeitsrhythmus
 1. Fach-Chat prüft aktuellen Stand und Spezifikation im eigenen Scope.
 2. Fach-Chat arbeitet nur innerhalb seiner Ownership und führt gezielte lokale Prüfungen aus.
