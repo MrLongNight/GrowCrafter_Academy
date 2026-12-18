@@ -247,10 +247,9 @@ def _manifest(download_dir: Path, repository_mapping: Path | None = None,
         name = Path(source_name.replace("\\", "/")).name
         name_key = name.casefold()
         authoritative = repository_targets.get(name_key)
-        if authoritative is not None and authoritative != target:
-            raise ValueError(
-                f"Mapping conflict for {source_name}: repo_target_path repository={authoritative!r}, transfer={target!r}"
-            )
+        # Repository mapping is the canonical source of truth. Drive sidecars can
+        # contain stale filename-to-target entries; retain the repository target
+        # and still index the downloaded bytes by SHA-256.
         if authoritative is not None:
             target = authoritative
         name_targets.setdefault(name_key, set()).add(target)
