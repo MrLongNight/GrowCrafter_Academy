@@ -2,7 +2,7 @@
 
 **Task:** MAP-01  
 **Stand:** 2026-12-18  
-**Status:** CityMapScreen und Master-Artwork sind eingebunden. S05/S06/S08 sind als Szenen auswählbar; S07/S09/S10 bleiben bis zum Runtime-Art-Import gesperrt. Visuelle Hotspot-Kalibrierung bleibt offen.
+**Status:** CityMapScreen und Master-Artwork sind eingebunden; die City Map ist der primäre Startscreen und zentrale Hub der App. S05/S06/S08 sind als Szenen auswählbar; S07/S09/S10 bleiben bis zum Runtime-Art-Import gesperrt. Visuelle Hotspot-Kalibrierung bleibt offen. Der Map-Header verbindet zusätzlich Academy, Journal, Inventar, GrowLink, Arbeitsbereich und Einstellungen.
 
 ## Produktziel
 

@@ -61,7 +61,7 @@ Die `WorldStageScreen` ist die Dashboard-Hauptansicht nach Menü/Onboarding. Die
 - **APK:** Ein vorheriger Buildversuch wurde durch HTTP 429 von Maven Central beim Laden der Kotlin-Gradle-Artefakte blockiert und durch neuere Commits abgebrochen. Ein neuer APK-Lauf für den aktuellen HEAD ist unter `50376391804` angestoßen; ein erfolgreicher APK-Nachweis liegt noch nicht vor.
 - **Accessibility-Lücke bleibt offen:** `test/ui/a11y_audit_test.dart` prüft kompakte Ansichten und 1,3× Textskalierung, enthält aber `WorldStageScreen` nicht. Explizite Größen- und Semantics-Assertions für Map, Backpack, GrowLink und Settings fehlen. Folgeauftrag: WorldStageScreen isoliert bei 640×360/1,3× prüfen, Trefferflächen >=48×48 dp und zugängliche Labels verifizieren.
 - Der Map-Shortcut öffnet weiterhin ein Bottom-Sheet. Die Ablösung durch den separaten Stadt-Navigationsscreen ist MAP-01 und bleibt beim zuständigen Workstream.
-- Der City-Map-Shortcut im HUD öffnet die eigenständige `CityMapScreen`; S05/S06/S08 sind dort nach ihrer Runtime-Integration auswählbar. S07/S09/S10 bleiben bis zur passenden Freigabe gesperrt.
+- Die `CityMapScreen` ist die primäre Startseite und der zentrale Navigations-Hub; der City-Map-Shortcut im World-HUD öffnet sie zusätzlich als Rücksprungziel; S05/S06/S08 sind dort nach ihrer Runtime-Integration auswählbar. S07/S09/S10 bleiben bis zur passenden Freigabe gesperrt.
 - Kein Smartphone-/visueller Geräte-Test wird angefordert, bevor Quality Checks und APK auf demselben geeigneten integrierten Commit nachgewiesen sind. TalkBack-/Geräteprüfung und reale Sichtprüfung von S03/S04 bleiben offen.
 
 ## Outdoor-Background- und L2/L3-Integration S05/S06/S08 (18.12.2026)

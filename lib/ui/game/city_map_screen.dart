@@ -1,10 +1,11 @@
 import 'package:growcrafter_academy/game/scene_manager.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Interactive preview of the imported city-map artwork.
+/// Central game hub and primary start page for GrowCrafter Academy.
 ///
-/// The master image is intentionally loaded from the import area, not marked
-/// as runtime-approved. Hotspot positions remain subject to visual calibration.
+/// The city map connects world destinations with the academy, journal,
+/// inventory, GrowLink, work and settings. Hotspot positions remain subject
+/// to visual calibration against the final approved artwork.
 final class CityMapScreen extends StatelessWidget {
   const CityMapScreen({
     required this.sceneLabels,
@@ -203,12 +204,29 @@ final class CityMapScreen extends StatelessWidget {
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            _actionButton('academy', Icons.school_outlined, academyLabel, onOpenAcademy),
-                            _actionButton('journal', Icons.menu_book_outlined, journalLabel, onOpenJournal),
-                            _actionButton('inventory', Icons.backpack_outlined, inventoryLabel, onOpenInventory),
-                            _actionButton('growlink', Icons.phone_iphone_outlined, growLinkLabel, onOpenGrowLink),
-                            _actionButton('work', Icons.work_outline, workLabel, onOpenWork),
-                            _actionButton('settings', Icons.settings_outlined, settingsLabel, onOpenSettings),
+                            _actionButton(
+                              'academy', Icons.school_outlined, academyLabel,
+                              onOpenAcademy,
+                            ),
+                            _actionButton(
+                              'journal', Icons.menu_book_outlined, journalLabel,
+                              onOpenJournal,
+                            ),
+                            _actionButton(
+                              'inventory', Icons.backpack_outlined, inventoryLabel,
+                              onOpenInventory,
+                            ),
+                            _actionButton(
+                              'growlink', Icons.phone_iphone_outlined,
+                              growLinkLabel, onOpenGrowLink,
+                            ),
+                            _actionButton(
+                              'work', Icons.work_outline, workLabel, onOpenWork,
+                            ),
+                            _actionButton(
+                              'settings', Icons.settings_outlined, settingsLabel,
+                              onOpenSettings,
+                            ),
                           ],
                         ),
                       ),

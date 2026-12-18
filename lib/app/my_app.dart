@@ -687,7 +687,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
           onBack: _routes.isNotEmpty && _routes.last == _AppRoute.cityMap
               ? () => _navigatorKey.currentState?.pop()
               : null,
-          academyLabel: l10n.academy_title,
+          academyLabel: l10n.academy_ui_academy_mvp_core,
           onOpenAcademy: () => _pushRoute(_AppRoute.academy),
           journalLabel: l10n.world_hud_notebook,
           onOpenJournal: () => _pushRoute(_AppRoute.journal),
@@ -1180,8 +1180,6 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
                       ? '/character-selection'
                       : _showIntro
                       ? '/intro'
-                      : widget.showMainMenu
-                      ? '/city-map'
                       : '/city-map',
                   key: ValueKey<String>(
                     _showAgeGate
