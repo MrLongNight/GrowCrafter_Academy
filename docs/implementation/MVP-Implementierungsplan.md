@@ -835,3 +835,8 @@ Ein Update ist erforderlich, sobald ein Task begonnen, ein Arbeitspaket geliefer
 ### AUDIO – Status des automatischen Kenney-Footstep-Imports (18.12.2026)
 
 Der automatische Push-Run 50208748408 wurde gestartet, scheiterte jedoch beim Download des offiziellen Kenney-Impact-Sounds-Archivs mit HTTP 403. Der Importer, die Audioverarbeitung und die Importtests wurden nicht ausgeführt. Die Workflow-Downloadstufe wurde um Browser-User-Agent, offiziellen Kenney-Referer und Retry-Verhalten ergänzt. Der nächste Push-Lauf prüft diese Anpassung automatisch. Bis ein erfolgreicher Import mit Lizenzdatei, Hashes und 15 QA-Kandidaten nachgewiesen ist, bleibt der Import offen; es erfolgt keine Runtime-Übernahme und keine _OK-Freigabe. W3.3 bleibt IN_ARBEIT.
+
+
+### AUDIO – Kenney-Import: Python-Abhängigkeiten ergänzt (18.12.2026)
+
+Run 50209132215 lud das Kenney-Archiv erfolgreich und bestand den ZIP-Integritätstest. Die Verarbeitung brach danach mit `ModuleNotFoundError: No module named 'PIL'` ab, weil der Workflow die Asset-Python-Abhängigkeiten nicht installierte. Der Workflow installiert jetzt `tool/assets/requirements.txt` vor `process_audio.py` und reagiert bei Änderungen dieser Requirements-Datei ebenfalls automatisch. Kein Audioimport/Commit aus diesem Lauf; alle Assets bleiben QA-only. Quality-Run 50208958824 ist vollständig erfolgreich. W3.3 bleibt `IN_ARBEIT`.
