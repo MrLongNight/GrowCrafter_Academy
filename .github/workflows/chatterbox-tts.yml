@@ -235,7 +235,10 @@ jobs:
               return text, settings
 
           raw_text = Path("input.txt").read_text(encoding="utf-8-sig")
-          blocks = [part for part in re.split(r"\n\s*\n", raw_text) if part.strip()]
+          blocks = [
+    part for part in re.split(r"\n\s*\n", raw_text)
+    if any(line.strip() and not line.lstrip().startswith("#") for line in part.splitlines())
+]
           if not blocks:
               raise SystemExit("input.txt enthält keinen verwendbaren Text.")
           if len(blocks) > 40:
