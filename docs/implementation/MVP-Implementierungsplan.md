@@ -1127,12 +1127,12 @@ Die Beschaffung der P0-SFX wird auf das offizielle Sonniss GDC 2026 Bundle als z
 
 ### W3.3 – MVP-Audio bereinigt und auf tatsächliche Code-Cues reduziert (18.12.2026)
 
-- Code-Abgleich: Im MVP werden nur Holz-/Beton-Footsteps (Tap-to-Walk), Zelt-Reißverschluss auf/zu, UI-Bestätigung und UI-Fehler tatsächlich ausgelöst.
+- Code-Abgleich: Im MVP werden nur Holz-/Beton-Footsteps (Tap-to-Walk), Zelt-Reißverschluss auf/zu, UI-Bestätigung, UI-Fehler und Level-up tatsächlich ausgelöst.
 - Alle Audio-Dateien ohne eindeutige individuelle Lizenz-/Quellenbelege und alle nicht vom MVP-Code benötigten Audio-Kandidaten werden entfernt. Musik, Samples und generische Altbestände bleiben nicht im MVP-Audio-Bestand.
 - Kenney Impact Sounds 1.0: nur je zwei Holz- und Beton-Footstep-Takes (006/007) bleiben erhalten. CC0-1.0 ist mit der mitgelieferten Lizenzdatei, Quellenmanifest und SHA-256 belegt.
-- Zentrale Action AUDIO · Build Original MVP SFX Candidates wird auf sechs projekt-eigene SFX reduziert: vier Zipper-Varianten, UI-Bestätigung und UI-Fehler. Keine weiteren Audio-Actions.
-- Die Action erstellt eine einzige zusammengefasste Hörprobe mit acht Stichproben (zwei Footsteps, vier Zipper, zwei UI-Cues) und veröffentlicht sie als Workflow-Artefakt.
-- AudioService wird auf sechs tatsächlich verwendete Cue-Familien reduziert. Vier unabhängige SFX-Player und Round-Robin bleiben unverändert.
+- Zentrale Action AUDIO · Build Original MVP SFX Candidates wird auf sieben projekt-eigene SFX reduziert: vier Zipper-Varianten, UI-Bestätigung, UI-Fehler und Level-up. Keine weiteren Audio-Actions.
+- Die Action erstellt eine einzige zusammengefasste Hörprobe mit acht Stichproben (zwei Footsteps, vier Zipper, drei UI-Cues) und veröffentlicht sie als Workflow-Artefakt.
+- AudioService wird auf sieben tatsächlich verwendete Cue-Familien reduziert. Vier unabhängige SFX-Player und Round-Robin bleiben unverändert.
 - Alle Dateien bleiben QA-only; kein Runtime-Sync, keine OK-Freigabe und keine Hörfreigabe durch Automation. W3.3 bleibt IN_ARBEIT, bis der Nutzer die Hörprobe freigegeben hat.
 
 
