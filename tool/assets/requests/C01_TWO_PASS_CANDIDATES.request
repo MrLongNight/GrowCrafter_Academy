@@ -1,0 +1,4 @@
+C01-QA-01
+Source: seven existing JPG master sheets in game_assets/sprites/characters/C01_character-male/
+Pipeline: isolated workspace; two-pass chroma key; QA-only WebP exports; alpha diagnostics; light/dark checkerboard comparison.
+Safety: never overwrite *_OK.webp or runtime assets; do not promote or approve; retain outputs as workflow artifact only.
