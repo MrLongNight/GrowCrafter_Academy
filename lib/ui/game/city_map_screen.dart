@@ -77,12 +77,52 @@ final class CityMapScreen extends StatelessWidget {
                           top: mapConstraints.maxHeight * .56,
                           icon: Icons.local_florist_outlined,
                         ),
+                        // Provisional positions remain subject to visual
+                        // calibration after the city-map artwork is approved.
+                        _point(
+                          context,
+                          SceneId.s05Stadtstrasse01,
+                          left: mapConstraints.maxWidth * .25,
+                          top: mapConstraints.maxHeight * .54,
+                          icon: Icons.route_outlined,
+                          disabledReason:
+                              disabledReasons[SceneId.s05Stadtstrasse01],
+                        ),
+                        _point(
+                          context,
+                          SceneId.s06Stadtstrasse02,
+                          left: mapConstraints.maxWidth * .53,
+                          top: mapConstraints.maxHeight * .30,
+                          icon: Icons.shopping_bag_outlined,
+                          disabledReason:
+                              disabledReasons[SceneId.s06Stadtstrasse02],
+                        ),
+                        _point(
+                          context,
+                          SceneId.s07Balkon,
+                          left: mapConstraints.maxWidth * .16,
+                          top: mapConstraints.maxHeight * .13,
+                          icon: Icons.balcony_outlined,
+                          disabledReason:
+                              disabledReasons[SceneId.s07Balkon],
+                        ),
+                        _point(
+                          context,
+                          SceneId.s08Stadtpark,
+                          left: mapConstraints.maxWidth * .51,
+                          top: mapConstraints.maxHeight * .62,
+                          icon: Icons.park_outlined,
+                          disabledReason:
+                              disabledReasons[SceneId.s08Stadtpark],
+                        ),
                         _point(
                           context,
                           SceneId.s09JobLager,
                           left: mapConstraints.maxWidth * .76,
                           top: mapConstraints.maxHeight * .79,
                           icon: Icons.warehouse_outlined,
+                          disabledReason:
+                              disabledReasons[SceneId.s09JobLager],
                         ),
                         _point(
                           context,
