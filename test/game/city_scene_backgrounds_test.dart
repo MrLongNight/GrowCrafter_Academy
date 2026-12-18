@@ -1,0 +1,141 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:growcrafter_academy/game/asset_registry.dart';
+import 'package:growcrafter_academy/game/scene_manager.dart';
+import 'package:growcrafter_academy/game/world_scene_stages.dart';
+import 'package:material_ui/material_ui.dart';
+
+AssetRegistry _cityRegistry({
+  required String sceneId,
+  required String skySceneId,
+  required String lightFile,
+}) => AssetRegistry(
+  schemaVersion: 3,
+  entries: [
+    AssetManifestEntry(
+      id: 'cleanplate',
+      file: 'game_assets/runtime/scenes/$sceneId/l1_base/cleanplate_full.webp',
+      status: 'approved',
+      role: 'scene',
+      sha256: 'cleanplate',
+    ),
+    AssetManifestEntry(
+      id: 'sky_day',
+      file: 'game_assets/runtime/scenes/$skySceneId/l0_behind/sky_day_full.webp',
+      status: 'approved',
+      role: 'scene',
+      sha256: 'sky-day',
+    ),
+    AssetManifestEntry(
+      id: 'sky_evening',
+      file: 'game_assets/runtime/scenes/$skySceneId/l0_behind/sky_evening_full.webp',
+      status: 'approved',
+      role: 'scene',
+      sha256: 'sky-evening',
+    ),
+    AssetManifestEntry(
+      id: 'light',
+      file: 'game_assets/runtime/scenes/$sceneId/l4_fx_light/$lightFile',
+      status: 'approved',
+      role: 'scene',
+      sha256: 'light',
+      blendMode: 'screen',
+    ),
+  ],
+);
+
+WorldSceneLabels _sceneLabels() => const WorldSceneLabels(
+  livingRoom: 'Home',
+  jobWarehouse: 'Warehouse',
+  disposalStation: 'Disposal',
+  assetFallback: 'Pending',
+  tablet: 'Tablet',
+  notebook: 'Notebook',
+  bedroomDoor: 'Bedroom',
+  apartmentDoor: 'Street',
+  startShift: 'Start',
+  disposeSurplus: 'Dispose',
+);
+
+void main() {
+  testWidgets(
+    'residential street composes the time-of-day sky behind its cleanplate',
+    (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: SizedBox(
+            width: 960,
+            height: 540,
+            child: WorldSceneStages(
+              registry: _cityRegistry(
+                sceneId: 'S05_stadtstrasse_01',
+                skySceneId: 'S05_stadtstrasse_01',
+                lightFile: 'sunbeams_morning_full.webp',
+              ),
+              scene: SceneId.s05Stadtstrasse01,
+              hourOfDay: 8,
+              labels: _sceneLabels(),
+            ),
+          ),
+        ),
+      );
+      final sky = tester.widget<Image>(
+        find.byKey(const Key('world-stage-sky')),
+      );
+      final base = tester.widget<Image>(
+        find.byKey(const Key('world-stage-cleanplate')),
+      );
+      final light = tester.widget<Image>(
+        find.byKey(const Key('world-stage-light')),
+      );
+      expect(
+        (sky.image as AssetImage).assetName,
+        'game_assets/runtime/scenes/S05_stadtstrasse_01/l0_behind/sky_day_full.webp',
+      );
+      expect(
+        (base.image as AssetImage).assetName,
+        'game_assets/runtime/scenes/S05_stadtstrasse_01/l1_base/cleanplate_full.webp',
+      );
+      expect(
+        (light.image as AssetImage).assetName,
+        'game_assets/runtime/scenes/S05_stadtstrasse_01/l4_fx_light/sunbeams_morning_full.webp',
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets('city park reuses the approved shopping-street sky assets', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: SizedBox(
+          width: 960,
+          height: 540,
+          child: WorldSceneStages(
+            registry: _cityRegistry(
+              sceneId: 'S08_stadtpark',
+              skySceneId: 'S06_stadtstrasse_02',
+              lightFile: 'park_lamps_dusk_night_full.webp',
+            ),
+            scene: SceneId.s08Stadtpark,
+            hourOfDay: 20,
+            labels: _sceneLabels(),
+          ),
+        ),
+      ),
+    );
+    final sky = tester.widget<Image>(find.byKey(const Key('world-stage-sky')));
+    final light = tester.widget<Image>(
+      find.byKey(const Key('world-stage-light')),
+    );
+    expect(
+      (sky.image as AssetImage).assetName,
+      'game_assets/runtime/scenes/S06_stadtstrasse_02/l0_behind/sky_evening_full.webp',
+    );
+    expect(
+      (light.image as AssetImage).assetName,
+      'game_assets/runtime/scenes/S08_stadtpark/l4_fx_light/park_lamps_dusk_night_full.webp',
+    );
+    expect(tester.takeException(), isNull);
+  });
+}
