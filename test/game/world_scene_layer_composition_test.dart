@@ -8,6 +8,9 @@ import 'package:material_ui/material_ui.dart';
 AssetRegistry _registry(List<AssetManifestEntry> entries) =>
     AssetRegistry(schemaVersion: 3, entries: entries);
 
+String _frameFile(String prefix, int frame) =>
+    '$prefix${frame.toString().padLeft(2, '0')}.webp';
+
 AssetManifestEntry _entry(
   String scene,
   String layer,
@@ -15,7 +18,7 @@ AssetManifestEntry _entry(
   double? fps,
   int? frames,
 }) => AssetManifestEntry(
-  id: '${scene}_${layer}_${file}',
+  id: '${scene}_${layer}_$file',
   file: 'game_assets/runtime/scenes/$scene/$layer/$file',
   status: 'approved',
   role: 'scene',
@@ -174,9 +177,9 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('S08 composes its hangout, patrol and buddy sprites with L3 cover', (
-    tester,
-  ) async {
+  testWidgets(
+    'S08 composes its hangout, patrol and buddy sprites with L3 cover',
+    (tester) async {
     final registry = _registry([
       _entry('S08_stadtpark', 'l1_base', 'cleanplate_full.webp'),
       _entry(
@@ -193,7 +196,7 @@ void main() {
         _entry(
           'S08_stadtpark',
           'l2_dynamic',
-          'patrol_officer_walk_trans_f${frame.toString().padLeft(2, '0')}.webp',
+          _frameFile('patrol_officer_walk_trans_f', frame),
           fps: 8,
           frames: 6,
         ),
@@ -201,7 +204,7 @@ void main() {
         _entry(
           'S08_stadtpark',
           'l2_dynamic',
-          'buddy_alex_idle_handover_trans_g01_f${frame.toString().padLeft(2, '0')}.webp',
+          _frameFile('buddy_alex_idle_handover_trans_g01_f', frame),
           fps: 6,
           frames: 4,
         ),
@@ -209,7 +212,10 @@ void main() {
         _entry(
           'S08_stadtpark',
           'l3_occlusion',
-          'park_cover_foreground_${frame.toString().padLeft(2, '0')}_trans.webp',
+          _frameFile('park_cover_foreground_', frame).replaceFirst(
+            '.webp',
+            '_trans.webp',
+          ),
         ),
     ]);
 
@@ -261,17 +267,17 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(
-      MaterialApp(
+      const MaterialApp(
         home: SizedBox(
           width: 960,
           height: 540,
           child: WalkerCharacter(
-            child: const SizedBox.expand(),
-            characterSprite: const SizedBox(key: Key('test-player-sprite')),
-            foreground: const ColoredBox(
+            characterSprite: SizedBox(key: Key('test-player-sprite')),
+            foreground: ColoredBox(
               key: Key('test-world-foreground'),
               color: Colors.transparent,
             ),
+            child: SizedBox.expand(),
           ),
         ),
       ),
