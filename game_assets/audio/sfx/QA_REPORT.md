@@ -1,13 +1,15 @@
-# Audio QA Report
+# MVP SFX – QA Bestand
 
+Die zentrale Pipeline erzeugt zehn projekt-eigene Cues für aktuell ausgelöste MVP-Ereignisse:
+- Zelt-Reißverschluss öffnen/schließen: je kurze und lange Variante (4 Dateien)
+- UI-Bestätigung und UI-Fehler
+- Level-up
+- Saat pflanzen
+- Wasser-Splash
+- Lüfter-Schalter
 
-- SKIP fan_switch__oneshot_NEW.wav: source hash, processor and output are unchanged
-- SKIP level_up__oneshot_NEW.wav: source hash, processor and output are unchanged
-- SKIP plant_seed__oneshot_NEW.wav: source hash, processor and output are unchanged
-- SKIP tent_zipper_close_long__oneshot_NEW.wav: source hash, processor and output are unchanged
-- SKIP tent_zipper_close_short__oneshot_NEW.wav: source hash, processor and output are unchanged
-- SKIP tent_zipper_open_long__oneshot_NEW.wav: source hash, processor and output are unchanged
-- SKIP tent_zipper_open_short__oneshot_NEW.wav: source hash, processor and output are unchanged
-- SKIP ui_confirm__oneshot_NEW.wav: source hash, processor and output are unchanged
-- SKIP ui_error__oneshot_NEW.wav: source hash, processor and output are unchanged
-- SKIP water_splash__oneshot_NEW.wav: source hash, processor and output are unchanged
+Zusätzlich bleiben vier eindeutig lizenzierte Kenney-CC0-Footsteps erhalten: je zwei Holz- und Beton-Takes.
+
+Alle 14 QA-Datensätze besitzen verifizierte Provenienz- und SHA-256-Angaben. Die zusammengefasste Hörprobe enthält zwölf Stichproben und wird ausschließlich als GitHub-Actions-Artefakt veröffentlicht.
+
+Alle Kandidaten bleiben QA-only. Kein Runtime-Sync, keine _OK-Dateien, keine automatische Hörfreigabe.
