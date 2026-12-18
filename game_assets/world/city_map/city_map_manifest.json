@@ -365,6 +365,49 @@
     "Do not infer quadrant crop bounds from the nominal 2x2 arrangement.",
     "Row-2 event props are Y-sorted world objects unless explicitly tagged as foreground; birds/cloud shadows render above occlusion.",
     "Never use lossy compression or resampling for l3_occlusion.",
-    "The One Scene asset workflow must not be used for this global world-asset package."
-  ]
+    "The One Scene asset workflow must not be used for this global world-asset package.",
+    "Additional animation overlays are registered in animation_overlays.assets; never add an unregistered file or mark it runtime-approved by generation alone."
+  ],
+  "animation_overlays": {
+    "schema_version": "1.0.0",
+    "policy": "Each additional animation is a separately keyed asset; no implicit runtime approval.",
+    "default_canvas": "transparent RGBA sprite sheet; per-frame cells share dimensions",
+    "frame_rules": {
+      "frame_count_min": 2,
+      "frame_count_max": 12,
+      "loop": "seamless",
+      "padding_px": 0,
+      "consistent_pivot": true,
+      "consistent_scale": true,
+      "no_baked_ui": true
+    },
+    "required_fields": [
+      "asset_id",
+      "source_filename",
+      "source_sha256",
+      "source_width",
+      "source_height",
+      "columns",
+      "rows",
+      "frame_count",
+      "frame_width",
+      "frame_height",
+      "fps",
+      "loop",
+      "pivot_normalized",
+      "anchor_type",
+      "world_bounds_normalized",
+      "render_layer",
+      "render_priority_rule",
+      "blend_mode",
+      "alpha_mode",
+      "runtime_path",
+      "runtime_format",
+      "runtime_sha256",
+      "status",
+      "validation"
+    ],
+    "assets": []
+  },
+  "animation_import_policy": "Current importer accepts exactly the original eleven base assets. Do not place additional animation files into its Drive folder until its dynamic animation_overlays importer branch is implemented; unknown files intentionally fail closed."
 }
