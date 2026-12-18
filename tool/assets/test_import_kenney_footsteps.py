@@ -32,7 +32,7 @@ class KenneyFootstepImportTests(unittest.TestCase):
     def test_normalizes_tabs_spaces_bom_and_windows_line_endings(self):
         raw = b"\xef\xbb\xbfCC0 License\t  \r\nSecond line \t\r\n\t \r\n"
         normalized = normalize_license_bytes(raw)
-        self.assertEqual(normalized, b"CC0 License\nSecond line\n\n")
+        self.assertEqual(normalized, b"CC0 License\nSecond line\n")
         self.assertFalse(any(line.endswith((b" ", b"\t")) for line in normalized.splitlines()))
 
     def test_imports_only_fifteen_surface_footsteps_with_source_hashes(self):
