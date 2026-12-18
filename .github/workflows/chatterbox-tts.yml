@@ -1,17 +1,20 @@
 name: Chatterbox Kartoffelbox voice auditions
 
 on:
-  push:
-    paths:
-      - "audio/voice_samples/kartoffelbox_emotion_samples.txt"
-      - "audio/voice_samples/generate_kartoffelbox.py"
   workflow_dispatch:
+    inputs:
+      confirm_generation:
+        description: "Explicitly authorize model downloads and TTS generation"
+        required: true
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 jobs:
   generate:
+    if: ${{ inputs.confirm_generation }}
     name: Generate German speech and expression auditions
     runs-on: ubuntu-latest
     timeout-minutes: 360
