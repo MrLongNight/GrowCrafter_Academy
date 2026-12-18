@@ -57,6 +57,21 @@ void main() {
     },
   );
 
+  test('resolves imported Kenney footstep variants as additional candidates', () {
+    const wood = 'game_assets/runtime/audio/sfx/footstep_wood_006_oneshot.ogg';
+    const concrete = 'game_assets/runtime/audio/sfx/footstep_concrete_010_oneshot.ogg';
+    const grass = 'game_assets/runtime/audio/sfx/footstep_grass_008_oneshot.ogg';
+    final service = AudioService(
+      backend: _Fake(),
+      availableAssets: {wood, concrete, grass},
+    );
+
+    expect(service.resolveCuePath(AudioCue.footstepWood), wood);
+    expect(service.resolveCuePath(AudioCue.footstepConcrete), concrete);
+    expect(service.resolveCuePath(AudioCue.footstepGrass), grass);
+    service.dispose();
+  });
+
   test(
     'uses the short water splash cue rather than the long water pour',
     () async {
