@@ -196,3 +196,41 @@ Der Import-Workflow darf ausschließlich `imported` und `technically_validated` 
 ### Noch benötigte Eingabe
 
 Die im Chat genannten Dateinamen beschreiben zwei unterschiedliche Fünfer-Sets (z. B. `REF34B6007.jpg` / `FBNTi4DtA3c6uSbm.jpg` als Mastervarianten). Die Binärdateien selbst sind hier noch nicht abrufbar. Vor einem echten Import müssen die finale Mastervariante und die zugehörigen vier Quadranten eindeutig zusammen in einem Drive-Ordner liegen. Die noch angekündigten Occlusion-/Nacht-/Regen-Dateien können später demselben Paketordner hinzugefügt und mit einem erneuten Importlauf ergänzt werden.
+
+
+## Overlay-Sandwich und Rendervertrag (Nutzerdefinition, 2026-12-18)
+
+### Sechs Overlay-/FX-Bilder
+
+| Asset-Key | Ebene | Quelllayout | Inhalt / Verarbeitung |
+|---|---|---|---|
+| `l2_traffic` | `l2_dynamic` | 4×2 Sprite-Grid, Chroma-Key `#FF00FF` | Alltagsverkehr. Reihe 1 fährt SO, Reihe 2 NO. `flipX` erzeugt SW/NW-Gegenrichtungen. |
+| `l2_special_vehicles` | `l2_dynamic` | 3×2 Sprite-Grid, Chroma-Key `#FF00FF` | Straßenbahn, Polizeistreifenwagen, Lieferwagen; Front-/Heckansicht. Die vier Richtungen werden über `flipX` abgeleitet, sofern die Zellgrafiken dies visuell tragen. |
+| `l2_event_props` | `l2_dynamic` / oberer Welt-Layer | 4×2 Sprite-Grid, Chroma-Key `#FF00FF` | Reihe 1: 4-Frame-Vogelschwarm-Loop. Reihe 2: Polizeimannschaftswagen, Baustellenabsperrung, Gabelstapler/Palette, Teich-Glitzer-Patch. Vögel werden oberhalb der Occlusion-Maske gerendert. Statische Props erhalten eigene World-Positionen. |
+| `l3_occlusion` | `l3_occlusion` | 1:1-Vollbild, Chroma-Key `#FF00FF` | Gebäude, Bäume, Zäune und Laternen als Vordergrundmaske. Magenta wird transparent ausgestanzt; verbleibende Pixel müssen pixelgenau zum Master ausgerichtet sein. |
+| `l4_fx_night` | `l4_fx_light` | 1:1-Vollbild, schwarzer Hintergrund `#000000` | Nachtbeleuchtung, ohne Chroma-Keying; `BlendMode.screen`. Opacity an In-Game-Uhrzeit koppeln; dezente blaue Abend-/Nacht-Tönung separat als Farb-Multiply steuern. |
+| `l4_fx_rain` | `l4_fx_light` | 1:1-Vollbild, schwarzer Hintergrund `#000000` | Regen-/Licht-FX, ohne Chroma-Keying; `BlendMode.screen`. Wetterzustand steuert Opacity/Playback. |
+
+### Verbindliche Render-Prioritäten
+
+1. `priority 0`: `l1_base` – Master Clean Plate.
+2. `priority 10 + y.toInt()`: `l2_dynamic` – fahrende Fahrzeuge, Straßenbahn und dynamische Weltobjekte, nach Welt-Y sortiert.
+3. `priority 5000`: `l3_occlusion` – pixelgenaue Vordergrundmaske über dynamischen Objekten.
+4. `priority 6000`: Vögel und Wolkenschatten – ausdrücklich über der Occlusion-Maske.
+5. `priority 7000`: `l4_fx_light` – Nacht-/Regen-Lichtlayer mit `BlendMode.screen`.
+
+Die Event-Props aus Reihe 2 von `l2_event_props` werden als normale Weltobjekte nach ihrer tatsächlichen Y-Position einsortiert, sofern sie hinter/zwischen den Vordergrundobjekten verschwinden sollen. Nur der Vogelschwarm und explizit als Dach-/Himmel-Layer deklarierte Effekte erhalten die feste Priorität 6000. So wird verhindert, dass beispielsweise der Gabelstapler pauschal vor Gebäuden gezeichnet wird.
+
+### Chroma-Key-Verarbeitung und Sonderfall Straßenbahnschienen
+
+- `#FF00FF` ist bei den drei Sprite-Sheets und der Occlusion-Maske ein reiner Key-Farbwert. Die Pipeline entfernt ihn mit definierter Toleranz/Edge-Matting; keine globale Ersetzung ähnlicher Magenta-Farben ohne Sichtprüfung.
+- Für `l3_occlusion` muss der Key nach der Freistellung vollständig transparent sein. Das Ergebnis wird als verlustfreie PNG-Datei ausgegeben; keine JPEG-Kompression, keine Skalierung, kein Resampling und kein Farbprofil-Shift.
+- Die dunklen Schienenlinien im Magenta-Bereich des Occlusion-Quellbilds werden vor dem Keying gezielt vollständig auf `#FF00FF` gesetzt. Diese Bereinigung wird als reproduzierbarer, dokumentierter Verarbeitungsschritt ausgeführt und im Importbericht mit Anzahl/Bounding-Box der bearbeiteten Pixelregion festgehalten. Keine manuelle Änderung am Original.
+- Für schwarze Hintergründe der beiden FX-Bilder wird ausdrücklich **kein** Chroma-Keying durchgeführt. Schwarz bleibt als BlendMode-screen-Hintergrund erhalten.
+- Sprite-Grid-Zellen werden erst nach Prüfung der tatsächlichen Quellabmessungen und gleichmäßigen Zellteilung geschnitten. Grid-Ränder, Padding und Pivot-/Ankerpositionen sind im Manifest zu dokumentieren.
+
+### Runtime- und Importstatus
+
+Die sechs Overlay-Dateien ergänzen die fünf Karten-/LOD-Grundbilder; sie ersetzen diese nicht. Der Import ist inkrementell: fehlende optionale Layer bleiben `pending`, bereits validierte Dateien behalten ihren Hash und werden bei Folgeimporten nicht unnötig neu verarbeitet. Manifeststatus unterscheidet `source_received`, `imported`, `technically_validated`, `visual_review` und `runtime_approved`. Keine Action setzt ohne Sichtprüfung `runtime_approved`.
+
+Die vom Nutzer genannte Drive-Ordner-ID ist `1I9XhoTxVGTqNCPG_-XgGsBpBolG0VXOH`. Live-Download war beim Dokumentationsschritt nicht verfügbar; daher sind noch keine tatsächlichen Quellabmessungen, Grid-Zellmaße, Hashes oder visuellen Freistellungsresultate verifiziert.
