@@ -177,7 +177,7 @@ class _C01CharacterRigV3WidgetState extends State<C01CharacterRigV3Widget> {
       final meta = sprites[spriteId] as Map<String, dynamic>;
       final pivotJson = id == 'head'
           ? view['head_pivot'] as List<dynamic>
-          : bone['pivot'] as List<dynamic>;
+          : (bone['pivot'] as List<dynamic>?) ?? const [0.5, 0.5];
       final attachJson = id == 'face_eyes'
           ? view['face_eyes_attach'] as List<dynamic>
           : id == 'face_mouth'
