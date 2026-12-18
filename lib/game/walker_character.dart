@@ -112,6 +112,7 @@ class _WalkerCharacterState extends State<WalkerCharacter>
   bool _facingLeft = false;
   int _walkStepCount = 1;
   int _lastFootstepIndex = -1;
+  // Accepted hotspot events route character actions through the CHAR-01 API.
   final GlobalKey<C01CharacterSpriteState> _characterKey =
       GlobalKey<C01CharacterSpriteState>();
   final GlobalKey<C01CharacterSpriteState> _characterKey =

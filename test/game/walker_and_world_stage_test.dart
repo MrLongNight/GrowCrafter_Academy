@@ -5,6 +5,7 @@ import 'package:growcrafter_academy/game/walker_character.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
+  // Keep the event catalog aligned with all currently shipped world hotspots.
   test('world hotspot catalog covers every current MVP hotspot', () {
     const hotspotIds = [
       'tablet-academy',

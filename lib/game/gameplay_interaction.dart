@@ -51,6 +51,7 @@ final class GameplayInteraction {
 }
 
 /// Stable mapping for the existing MVP world-stage hotspot inventory.
+/// Keep target IDs aligned with the corresponding WalkerHotspot.id values.
 /// World routing remains owned by WORLD-03; this catalog lets the shared
 /// WalkerCharacter dispatch the same event contract without changing scenes.
 abstract final class GameplayInteractionCatalog {

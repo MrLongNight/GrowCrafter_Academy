@@ -47,6 +47,7 @@ class DmiGrowshopScreen extends ConsumerStatefulWidget {
   final ValueChanged<AudioCue>? onPlayAudio;
 
   /// Validates and forwards stable gameplay events to the host integration.
+  /// A false result leaves the precomputed transaction unapplied.
   final bool Function(GameplayInteraction interaction)? onGameplayInteraction;
 
   @override
