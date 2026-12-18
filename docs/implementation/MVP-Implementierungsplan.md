@@ -1215,7 +1215,7 @@ Die Beschaffung der P0-SFX wird auf das offizielle Sonniss GDC 2026 Bundle als z
 
 ## 8. Zentrale Koordinationsprüfung & Strategie-Update (2026-12-18, 11:08 CET)
 
-**Geprüfter Repository-Stand:** `main` = `ceb2bab8dae0b9d76ce5eb8ca01d371d27787186`. Die letzten Änderungen betreffen vor allem S08-Transfer-/Importer-Korrekturen und die TTS-/SFX-Workflows. Der Plan ist die verbindliche Statusquelle; ältere Einträge darunter sind Verlauf und werden durch diesen aktuellen Audit überschrieben, nicht rückwirkend gelöscht.
+**Geprüfter Code-Stand vor diesem Plan-Commit:** `ceb2bab8dae0b9d76ce5eb8ca01d371d27787186`. Dieser Audit wurde anschließend als reiner Dokumentations-Commit `f00fb63475e264ac0b989457b9ee73cd312a70e8` auf `main` gesichert; dieser ist der aktuelle HEAD. Die letzten Code-Änderungen vor dem Audit betreffen vor allem S08-Transfer-/Importer-Korrekturen und die TTS-/SFX-Workflows. Der Plan ist die verbindliche Statusquelle; ältere Einträge darunter sind Verlauf und werden durch diesen aktuellen Audit überschrieben, nicht rückwirkend gelöscht.
 
 ### 8.1 Aktueller belastbarer Stand
 
@@ -1229,7 +1229,7 @@ Die Beschaffung der P0-SFX wird auf das offizielle Sonniss GDC 2026 Bundle als z
  
 ### 8.2 CI-/Release-Gate
 
-- Der aktuelle Main-HEAD ist `ceb2bab8dae0b9d76ce5eb8ca01d371d27787186`.
+- Der geprüfte Code-HEAD ist `ceb2bab8dae0b9d76ce5eb8ca01d371d27787186`; aktueller `main`-HEAD nach dem Plan-Update ist `f00fb63475e264ac0b989457b9ee73cd312a70e8` (nur Dokumentation).
 - `DEV · Asset Tool Tests` `50272291623` ist auf diesem HEAD erfolgreich.
 - `DEV · Quality Checks` `50272209709` ist erfolgreich, aber auf dem Vorgänger `e4a905d43c5d8457cb1eebabe2c092b4506410e2`; nicht als Nachweis für den aktuellen HEAD werten.
 - `ASSETS · Process One Scene` `50272291458` ist auf aktuellem HEAD fehlgeschlagen.
