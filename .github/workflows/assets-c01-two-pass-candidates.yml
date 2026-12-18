@@ -1,6 +1,10 @@
 name: "ASSETS · C01 Two-Pass Candidate Export"
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "tool/assets/requests/C01_TWO_PASS_CANDIDATES.request"
   workflow_dispatch:
 
 permissions:
