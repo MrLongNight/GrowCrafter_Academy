@@ -947,3 +947,15 @@ Run 50209132215 lud das Kenney-Archiv erfolgreich und bestand den ZIP-Integritä
 4. AGY-G6 / Gameplay: Quality + APK auf demselben aktuellen Main nachweisen; danach die zwei fehlenden End-to-End-Integrationsfälle schließen.
 5. Nutzer-Sicht-/Hörprüfung erst nach vorliegendem, reproduzierbarem QA-Paket anfragen. Keine automatische `_OK`- oder `ABGENOMMEN`-Vergabe durch die Workstreams.
 
+
+
+### CHARACTER ANIMATION – ANIM-A0-WALK Fortschritt (2026-12-18)
+- **Task-ID:** `ANIM-A0-WALK` · **Status:** `FORMATFIX_COMMITTED / FRAME-PRODUKTION GESTARTET / QA OFFEN`.
+- **Main-Prüfung:** Aktuelle Testdatei `test/game/walker_and_world_stage_test.dart` direkt vom Main gelesen. Der Formatter-Diff wurde auf die fehlerhafte Einrückung der `const frames`-Liste und den überzähligen Leerraum eingegrenzt.
+- **Formatfix:** Ausschließlich `test/game/walker_and_world_stage_test.dart` geändert und in Commit `97c555ddb616f0e84b7bfeeb70d7b49fe2610f37` veröffentlicht. Keine anderen Quelldateien in diesem Commit.
+- **CI-Status:** `pre-commit.ci - push` für den Formatfix-Commit meldet beim letzten Abruf `pending`; kein erfolgreicher Formatter-/Quality-Nachweis behauptet. Workflow-Abfrage für Push-Runs lieferte zu diesem Zeitpunkt noch keinen Lauf.
+- **Bildproduktion:** Die freigegebene Runtime-Referenz `c01_character-male_full_front.webp` wurde direkt aus dem Repository als Referenz in einen Bildgenerierungs-Flow geladen. Zwei Einzelbild-Generierungen wurden gestartet: F01 (linker Kontakt) und F02 (linke Down-/Support-Pose), Modell `gemini-3-pro-image`, jeweils 1:1 / 1K. Generation-IDs: `QOyVQFNOaq37ZFgdaLsq` (F01) und `IUbDPIbTuLKWNGSLYbAt` (F02). Die Ergebnisse sind noch nicht technisch oder visuell geprüft und daher ausschließlich unbewertete Generierungskandidaten.
+- **Blockade:** Der Bilddienst meldete unmittelbar danach, dass Generierungen ausgelastet sind; der nächste Take startete nicht und wurde nicht berechnet. F03–F06 sind deshalb noch nicht erzeugt. Es wurden keine vorhandenen `*_OK`-Dateien, Runtime-Assets oder Manifeste verändert.
+- **QA / Integration:** Keine Frame-Datei wurde ins Repository übernommen. Alpha-Kanal, Canvas-Abmessungen, Identität, Proportionen, Fußanker, Kontaktwechsel, F06→F01-Loop und tatsächliche WorldStage-Lesbarkeit sind noch ungeprüft. Rendererpfade bleiben unangetastet; bestehender Fallback bleibt aktiv.
+- **Geänderte Dateien:** `test/game/walker_and_world_stage_test.dart` (Formatfix); dieser MVP-Plan (Status-/Arbeitsprotokoll).
+- **Nächster Schritt:** CI-Formatter-Ergebnis abwarten; F01/F02-Generierungen prüfen und F03–F06 nach Verfügbarkeit des Bilddienstes erzeugen. Danach alle sechs Kandidaten als Sequenz technisch/visuell prüfen. Erst nach bestandener QA Kandidaten in `walkcycle_candidates/` versionieren und Runtime-Integration beginnen.
