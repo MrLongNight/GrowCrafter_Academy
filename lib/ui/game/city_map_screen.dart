@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 final class CityMapScreen extends StatelessWidget {
   const CityMapScreen({
     required this.sceneLabels,
+    this.disabledReasons = const {},
     required this.currentScene,
     required this.title,
     required this.backLabel,
@@ -17,6 +18,7 @@ final class CityMapScreen extends StatelessWidget {
   });
 
   final Map<SceneId, String> sceneLabels;
+  final Map<SceneId, String> disabledReasons;
   final SceneId currentScene;
   final String title;
   final String backLabel;
@@ -133,29 +135,36 @@ final class CityMapScreen extends StatelessWidget {
     required double left,
     required double top,
     required IconData icon,
+    String? disabledReason,
   }) {
     final label = sceneLabels[scene] ?? scene.folderName;
-    final selected = currentScene == scene ||
-        (scene == SceneId.s03Wohnzimmer &&
-            currentScene == SceneId.s04SchlafzimmerGrowzelt);
+    final enabled = disabledReason == null;
+    final semanticLabel = enabled ? label : '$label. $disabledReason';
+    final selected = enabled &&
+        (currentScene == scene ||
+            (scene == SceneId.s03Wohnzimmer &&
+                currentScene == SceneId.s04SchlafzimmerGrowzelt));
     return Positioned(
       left: left,
       top: top,
       child: Tooltip(
-        message: label,
+        message: semanticLabel,
         child: Semantics(
           button: true,
+          enabled: enabled,
           selected: selected,
-          label: label,
+          label: semanticLabel,
           child: Material(
             color: selected
                 ? const Color(0xFF5FAE4B)
-                : const Color(0xFFFFF5E1),
+                : enabled
+                ? const Color(0xFFFFF5E1)
+                : const Color(0xFFD8C9B7),
             elevation: 5,
             borderRadius: BorderRadius.circular(12),
             child: InkWell(
               key: Key('city-map-destination-${scene.name}'),
-              onTap: () => onSelect(scene),
+              onTap: enabled ? () => onSelect(scene) : null,
               borderRadius: BorderRadius.circular(12),
               child: ConstrainedBox(
                 constraints: const BoxConstraints(
@@ -170,7 +179,10 @@ final class CityMapScreen extends StatelessWidget {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(icon, color: const Color(0xFF3B2A20)),
+                      Icon(
+                        enabled ? icon : Icons.lock_outline,
+                        color: const Color(0xFF3B2A20),
+                      ),
                       const SizedBox(width: 6),
                       Text(
                         label,
