@@ -1194,6 +1194,60 @@
       "source_filename": "1797562050022.jpg",
       "repo_target_path": "game_assets/scenes/S08_stadtpark/l4_fx_light/park_sunbeams_day__full__raw_NEW.png",
       "sha256": "743bcbae38a6208d6f4ab64015fdeff03a996386f8980bac62c6c09bad162f41"
+    },
+    {
+      "source_filename": "1797562053830.jpg",
+      "repo_target_path": "game_assets/scenes/S08_stadtpark/l4_fx_light/park_evening_mist__full__raw_NEW.png",
+      "detected_content": "Abend-/Nachtnebel im unteren Drittel mit Niesel-Schlieren; visuell im S08-Run-105-Snapshot bestätigt.",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797562394216.jpg",
+      "repo_target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/buddy_alex_walk__loop3x2__l_NEW.png",
+      "detected_content": "Alex-Gehzyklus, 3x2-Frame-Sheet; visuell bestätigt.",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797562398530.jpg",
+      "repo_target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/buddy_sam_sit_walk__loop4x2__l_NEW.png",
+      "detected_content": "Sam-Sitz- und Gehzyklus, 4x2-Frame-Sheet; visuell bestätigt.",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797562401832.jpg",
+      "repo_target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/buddy_marco_sit_run__loop4x2__l_NEW.png",
+      "detected_content": "Marco-Sitz- und Flucht-Gehzyklus, 4x2-Frame-Sheet; visuell bestätigt.",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797562404436.jpg",
+      "repo_target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/patrol_officer_night_walk__loop3x2__l_NEW.png",
+      "detected_content": "Nachtstreife mit Taschenlampe, 3x2-Frame-Sheet; visuell bestätigt.",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797562407813.jpg",
+      "repo_target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/witness_dogwalker_park__loop3x2__m_NEW.png",
+      "detected_content": "Parkbesucher mit Hund an der Leine, 3x2-Frame-Sheet; visuell bestätigt.",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797562410472.jpg",
+      "repo_target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/park_animals_squirrel_bird__loop4x2__s_NEW.png",
+      "detected_content": "Eichhörnchen- und Amsel-Loops, 4x2-Frame-Sheet; visuell bestätigt.",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797562414829.jpg",
+      "repo_target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/park_ambient_leaves_moths__loop4x2__s_NEW.png",
+      "detected_content": "Blätter- und Nachtfalter-Loops, 4x2-Frame-Sheet; visuell bestätigt.",
+      "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797562421919.jpg",
+      "repo_target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/hangout_prop_loops__loop4x2__s_NEW.png",
+      "detected_content": "Bluetooth-Box- und Rucksack-Loops, 4x2-Frame-Sheet; visuell bestätigt.",
+      "visual_review": "confirmed"
     }
   ]
 }
