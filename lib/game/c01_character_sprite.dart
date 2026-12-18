@@ -92,10 +92,14 @@ class _C01CharacterSpriteState extends State<C01CharacterSprite>
     if (widget.idleAnimation && !widget.walking && !_reduceMotion) {
       return AnimatedBuilder(
         animation: _idleController,
-        builder: (context, _) => _buildRig(
-          context,
-          phase: _idleController.value * math.pi * 2,
-          idle: true,
+        builder: (context, _) => Transform.translate(
+          key: const Key('c01-character-idle-animation'),
+          offset: Offset(0, -math.sin(_idleController.value * math.pi * 4) * 1.5),
+          child: _buildRig(
+            context,
+            phase: _idleController.value * math.pi * 2,
+            idle: true,
+          ),
         ),
       );
     }
@@ -168,6 +172,7 @@ class _C01CharacterSpriteState extends State<C01CharacterSprite>
         }
 
         return Stack(
+          key: const Key('c01-character-modular-rig'),
           clipBehavior: Clip.none,
           children: [
             // Lower legs and shoes: alternating swing around the knee/ankle line.
