@@ -230,12 +230,20 @@ class C01ActionContext {
   const C01ActionContext({
     this.targetX,
     this.targetY,
+    this.sceneId,
+    this.targetId,
     this.objectId,
   });
 
   /// Normalized scene coordinates when a scene supplies a target.
   final double? targetX;
   final double? targetY;
+
+  /// Canonical scene and hotspot identifiers from the gameplay event.
+  final String? sceneId;
+  final String? targetId;
+
+  /// Optional domain object identifier when distinct from the hotspot.
   final String? objectId;
 }
 
