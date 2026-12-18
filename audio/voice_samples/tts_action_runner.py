@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Resumable TTS batch runner with one-shot and lazy persistent JSONL backends."""
 from __future__ import annotations
-import argparse, hashlib, json, os, re, shutil, subprocess, sys, time, select
+import argparse, hashlib, json, os, re, shutil, subprocess, sys, time, select, wave
 from pathlib import Path
 from typing import Any
 
@@ -26,6 +26,29 @@ def sha256_file(path: Path) -> str:
         for chunk in iter(lambda: stream.read(1024 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
+
+def validate_audio(path: Path, output_format: str) -> None:
+    """Reject truncated, mislabeled, or obviously corrupt cached/generated audio."""
+    if not path.is_file() or path.stat().st_size < 16:
+        raise ValueError("Audiodatei fehlt oder ist zu klein")
+    with path.open("rb") as stream:
+        header = stream.read(12)
+    if output_format == "wav":
+        try:
+            with wave.open(str(path), "rb") as audio:
+                if audio.getnchannels() < 1 or audio.getframerate() < 1 or audio.getnframes() < 1:
+                    raise ValueError("WAV enthält keine gültigen Audiodaten")
+                audio.readframes(1)
+        except (wave.Error, EOFError) as exc:
+            raise ValueError(f"Ungültige WAV-Datei: {exc}") from exc
+    elif output_format == "flac" and not header.startswith(b"fLaC"):
+        raise ValueError("Ungültiger FLAC-Dateikopf")
+    elif output_format == "ogg" and not header.startswith(b"OggS"):
+        raise ValueError("Ungültiger OGG-Dateikopf")
+    elif output_format == "mp3" and not (header.startswith(b"ID3") or
+            (len(header) >= 2 and header[0] == 0xFF and header[1] & 0xE0 == 0xE0)):
+        raise ValueError("Ungültiger MP3-Dateikopf")
+
 
 def safe_id(value: str) -> str:
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,79}", value):
@@ -90,7 +113,14 @@ def run(args: argparse.Namespace) -> int:
                 "completed_jobs": len(results), "total_jobs": len(jobs), "failed_jobs": failures, "jobs": results})
             continue
         try:
-            if args.resume and cached.is_file() and cached.stat().st_size > 0:
+            cache_valid = False
+            if args.resume and cached.is_file():
+                try:
+                    validate_audio(cached, extension)
+                    cache_valid = True
+                except ValueError:
+                    cached.unlink(missing_ok=True)
+            if cache_valid:
                 shutil.copy2(cached, target)
                 result.update(status="cached", output=str(target), sha256=sha256_file(target))
                 print(f"[{index}/{len(jobs)}] CACHE {job['id']}")
@@ -126,8 +156,10 @@ def run(args: argparse.Namespace) -> int:
                     log_path.write_text(f"exit_code={completed.returncode}\n--- stdout ---\n{completed.stdout}\n--- stderr ---\n{completed.stderr}", encoding="utf-8")
                     if completed.returncode != 0:
                         raise RuntimeError(f"Backend exit={completed.returncode}; siehe {log_path}")
-                if not pending.is_file() or pending.stat().st_size == 0:
-                    raise RuntimeError("Backend meldete Erfolg, erzeugte aber keine Audiodatei")
+                try:
+                    validate_audio(pending, extension)
+                except ValueError as exc:
+                    raise RuntimeError(f"Backend erzeugte keine gültige {extension.upper()}-Audiodatei: {exc}") from exc
                 digest = sha256_file(pending)
                 cache_pending = cache_dir / f".{key}.{extension}.pending"
                 shutil.copy2(pending, cache_pending)
