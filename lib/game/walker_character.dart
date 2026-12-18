@@ -273,8 +273,9 @@ class _WalkerCharacterState extends State<WalkerCharacter>
           // One six-frame loop takes 750 ms at the specified 8 FPS.
           final walkPhase = _controller.isAnimating
               ? _controller.value *
-                    ( _controller.duration!.inMicroseconds / 750000) *
-                    math.pi * 2
+                    (_controller.duration!.inMicroseconds / 750000) *
+                    math.pi *
+                    2
               : 0.0;
           return Stack(
             fit: StackFit.expand,
