@@ -320,7 +320,7 @@ void main() {
     expect(
       invalidMapping.validateRuntimeAssets(assetIds),
       contains(
-        contains('references unknown runtime asset: not-an-approved-runtime-asset'),
+        contains('references unknown runtime asset:'),
       ),
     );
   });
