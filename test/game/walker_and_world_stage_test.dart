@@ -98,4 +98,24 @@ void main() {
     );
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('C01 respects the system reduced-motion setting', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: MediaQuery(
+          data: const MediaQueryData(disableAnimations: true),
+          child: const Scaffold(
+            body: C01CharacterSprite(idleAnimation: true, walking: true),
+          ),
+        ),
+      ),
+    );
+
+    expect(find.byKey(const Key('c01-character-full-body')), findsOneWidget);
+    expect(find.byKey(const Key('c01-character-idle-animation')), findsNothing);
+    expect(find.byKey(const Key('c01-character-walk-animation')), findsNothing);
+    await tester.pump(const Duration(seconds: 3));
+    expect(tester.takeException(), isNull);
+  });
+
 }
