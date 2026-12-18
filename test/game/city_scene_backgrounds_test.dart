@@ -239,6 +239,59 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('shopping-street rain FX is the topmost L3 foreground layer', (
+    tester,
+  ) async {
+    final baseRegistry = _cityRegistry(
+      sceneId: 'S06_stadtstrasse_02',
+      skySceneId: 'S06_stadtstrasse_02',
+      lightFile: 'sunbeams_morning_full.webp',
+    );
+    final registry = AssetRegistry(
+      schemaVersion: 3,
+      entries: [
+        ...baseRegistry.entries,
+        for (var frame = 1; frame <= 3; frame++)
+          AssetManifestEntry(
+            id: 'foreground_$frame',
+            file:
+                'game_assets/runtime/scenes/S06_stadtstrasse_02/l3_occlusion/urban_foreground_${frame.toString().padLeft(2, '0')}_trans.webp',
+            status: 'approved',
+            role: 'scene',
+            sha256: 'foreground',
+          ),
+      ],
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: SizedBox(
+          width: 960,
+          height: 540,
+          child: WorldSceneForeground(
+            registry: registry,
+            scene: SceneId.s06Stadtstrasse02,
+            isRaining: true,
+          ),
+        ),
+      ),
+    );
+
+    final foreground = tester.widget<Stack>(
+      find.byKey(const Key('world-scene-l3-foreground')),
+    );
+    expect(foreground.children, hasLength(4));
+    expect(foreground.children.last, isA<AnimatedSwitcher>());
+    final rain = tester.widget<Image>(
+      find.byKey(const Key('world-stage-rain-overlay')),
+    );
+    expect(
+      (rain.image as AssetImage).assetName,
+      'game_assets/runtime/scenes/S06_stadtstrasse_02/l4_fx_light/rain_street_fx_full.webp',
+    );
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('city park reuses the approved shopping-street sky assets', (
     tester,
   ) async {
