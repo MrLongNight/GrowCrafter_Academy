@@ -708,3 +708,20 @@ Ein Update ist erforderlich, sobald ein Task begonnen, ein Arbeitspaket geliefer
 - **Runtime-/Lizenzstatus:** Bestehende Runtime-Referenz ist im Runtime-Manifest als `approved` markiert, aber `licenseVerified=false`. Visuelle Importfreigabe und Lizenzprüfung sind getrennte Gates. Keine neue Runtime-Promotion.
 - **Geänderte Dateien:** nur `.github/workflows/assets-c01-two-pass-candidates.yml` in diesem Paket; MVP-Plan wird mit diesem Statusnachtrag aktualisiert. Bestehende `*_OK`-Assets blieben unangetastet.
 - **Offen/Nächste Schritte:** Action manuell starten und das Artefakt visuell auf Key-Halos, Augen-/Mund-Farbsäume, Checkerboard-Ränder und Zielgröße prüfen; danach Alpha-Bounds gegen die Ganzkörperreferenz überlagern und Gelenk-/Pivotkoordinaten anatomisch manuell kalibrieren. Erst nach Nutzerfreigabe dürfen ausgewählte QA-Kandidaten als neue freigegebene Assets übernommen werden.
+
+
+### Gameplay-/UI-Audit (2026-12-18)
+
+**Prüfumfang:** WorldStage-Hauptscreen/Landscape, Tap-to-Walk und Szenen-Hotspots, S03/S04-Runtime-Pfade, GrowLink/Smart Monitor, Backpack/Inventar, S10/50-g-Grenze, Pflanzen-/Geräteaktionen, Save-/Load-Anbindung, Trefferflächen/Comic-UI und vorhandene Accessibility-Tests.
+
+- **Bestätigt im Code:** Dashboard baut `WorldStageScreen`; Startszene ist S03; Bedroom-Tür führt in den bestehenden S04-Grow-Room. Landscape-/Fullscreen-Lock wird beim App-Start aufgerufen. Tap-to-Walk begrenzt Ziele auf die begehbare Fläche und führt Hotspot-Aktionen nach Ankunft aus.
+- **Bestätigt im Code:** GrowLink nutzt die bestehende `GrowRoomScreen`-/ `GrowLinkPhoneSheet`-Implementierung, Hardware-Capabilities und `GameState.smartMonitor`; Remote-Werte sind hardwaregebunden. Backpack nutzt `DmiGrowshopScreen` im Inventar-Tab und löst Namen über Growshop- und Seedshop-Katalog auf.
+- **Bestätigt im Code:** S10 zählt ausschließlich gespeicherte/abgeschlossene Harvest-Batches; aktive Trocknungs-/Curing-Batches bleiben ausgeschlossen. Der Hotspot wird nur bei mehr als 50 g aktiviert und führt in den vorhandenen Harvest-Entsorgungsdialog. Kein neues Save-Schema.
+- **Regressionstests vorhanden:** Orientation-Controller, Walker/Hotspot/Reduced-Motion, WorldSceneStages inkl. S10-Hotspot, Besitzgrenze, Backpack-/GrowLink-Navigation, Grow-Room-Pflanzenaktion und kompakter Accessibility-Audit.
+- **P1-Abdeckungslücke:** Es gibt keinen eigenständigen vollständigen Widget-/E2E-Test für die gesamte WorldStage-Hauptscreen-Sequenz (S03 → S04 → Rückkehr, Shop-Routen und S10 mit realem Save-Datensatz). Die Einzelbausteine sind getestet; Integration über reale Save-Daten bleibt CI-/Geräte-QA-Aufgabe.
+- **P2/offen:** Direkter Drag-and-drop-Transfer vom Backpack in Zelt-Slots fehlt weiterhin; Inventarinstallation und vorhandene Pflanzen-/Geräteaktionen funktionieren über die bestehenden UI-Flows. Kein zweites Inventar aufbauen.
+- **Accessibility:** HUD-Buttons sind 52 dp; Walker-Hotspots besitzen Semantics-Labels und die Walker-Tests prüfen Reduced Motion. Der Geräte-TalkBack-Lauf und die manuelle Sichtprüfung bei 640×360/realer Display-Skalierung bleiben offen.
+- **CI-/APK-Status:** Quality-Run `50197026105` war beim Audit noch `pending` auf SHA `35b8cd8`; der Main-HEAD war bereits `5d1c051`. Letzter erfolgreicher APK-Run `50195138236` ist auf `d2488ca` und damit veraltet. Kein grüner Gesamt-Nachweis für aktuellen HEAD; kein Smartphone-Test freigegeben.
+- **Scope:** Keine Codeänderungen an `lib/app/my_app.dart`, Navigation, Save-Schema oder fremden Workstream-Modulen in diesem Audit. Es wurden nur Integrationsdokumentation und MVP-Statusprotokoll synchronisiert.
+
+**Dokumentationsänderung:** `docs/implementation/WorldStageScreen-Integration.md` korrigiert die veralteten Angaben zu Backpack, GrowLink und S10 und beschreibt die tatsächlichen bestehenden Routen/Regressions-Tests. Der Workstream bleibt `AGY-G6 = IN_ARBEIT`, bis Quality Checks und APK auf demselben aktuellen Commit erfolgreich sind.
