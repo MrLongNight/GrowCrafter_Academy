@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:growcrafter_academy/game/c01_character_rig_v3_widget.dart';
+import 'package:growcrafter_academy/game/c01_rig_geometry.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -39,6 +40,41 @@ void main() {
         'game_assets/C01_character-male_import_package/sprites/$file',
       );
     }
+  });
+
+  test('C01 runtime assembly keeps far limbs behind and fixes joint order', () {
+    expect(C01RigAssembly.zIndexFor('arm_back_upper', 15), 14);
+    expect(C01RigAssembly.zIndexFor('arm_back_forearm', 16), 13);
+    expect(C01RigAssembly.zIndexFor('leg_back_thigh', 12), 12);
+    expect(C01RigAssembly.zIndexFor('leg_back_shin', 11), 13);
+    expect(C01RigAssembly.zIndexFor('leg_back_shoe', 10), 14);
+    expect(C01RigAssembly.flipXFor('arm_back_forearm'), isTrue);
+    expect(C01RigAssembly.mouthHorizontalNudge, 0.02);
+  });
+
+  testWidgets('C01 renderer uses wrist pivots and mirrors the right forearm', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: SizedBox(
+          width: 240,
+          height: 480,
+          child: const C01CharacterRigV3Widget(phase: 0, idle: true),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(
+      find.byKey(const Key('c01-bone-flip-arm_back_forearm')),
+      findsOneWidget,
+    );
+    final handRotation = tester.widget<Transform>(
+      find.byKey(const Key('c01-bone-rotation-arm_back_hand')),
+    );
+    expect(handRotation.alignment, const Alignment(-0.68, -0.8));
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('C01 v3 renderer loads the calibrated sprite layers', (
