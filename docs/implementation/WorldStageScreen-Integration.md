@@ -15,7 +15,7 @@ Die `WorldStageScreen` ist die Dashboard-Hauptansicht nach Menü/Onboarding. Die
 - Der Startzustand ist `S03_wohnzimmer`; die Bedroom-/Grow-Zelt-Tür führt in den vorhandenen interaktiven Grow-Room für S04.
 - S01 und S02 verwenden die bestehenden Shop-Routen. S09 und S10 werden als WorldStage-Szenen geführt.
 - S05 (Wohnstraße), S06 (Einkaufsstraße) und S08 (Stadtpark) sind mit 311 freigegebenen Runtime-WebPs synchronisiert: 76 / 72 / 163. `WorldSceneStages` setzt für diese Szenen Sky-Layer hinter die Cleanplates und wählt zeitabhängige Licht-FX mit Screen-Blend. S08 verwendet die kanonischen Sky-Assets aus `S06_stadtstrasse_02`.
-- **L2/L3 teilweise integriert:** S05 zeigt ein geparktes Fahrzeug und einen animierten Jogger; S06 Café-Mobiliar und einen animierten Passanten; S08 Treffpunkt-Mobiliar sowie Patrol-Officer- und Alex-Idle-Loops. Die L2-Loops verwenden sortierte Runtime-Frames und die FPS-Angabe aus dem Manifest, laufen aktuell aber noch ortsfest. Pro Szene werden die drei freigegebenen L3-Vordergrundobjekte mit ihren Center-Ankern über dem Spieler gerendert. Weitere Props, fahrende Fahrzeugpfade, Wetter-/Zustandswechsel und szenenspezifische Interaktions-Hotspots bleiben offen. Lizenzprüfung der importierten Szenenassets bleibt separat offen.
+- **L2/L3 teilweise integriert:** S05 zeigt ein geparktes Fahrzeug, einen animierten Jogger sowie einen fahrenden Kombi und eine fahrende Radfahrerin; S06 Café-Mobiliar, einen animierten Passanten, einen fahrenden Stadtbus und einen fahrenden Fahrradkurier; S08 Treffpunkt-Mobiliar sowie Patrol-Officer- und Alex-Idle-Loops. Die L2-Loops verwenden sortierte Runtime-Frames und die FPS-Angabe aus dem Manifest. Die vier Fahrzeug-Loops durchqueren S05/S06 in getrennten, kontinuierlich wiederholten X-Pfaden; Fußgänger- und Park-Loops bleiben bis zur Pfad-/Gameplay-Kopplung ortsfest. Pro Szene werden die drei freigegebenen L3-Vordergrundobjekte mit ihren Center-Ankern über dem Spieler gerendert. Weitere Props, fahrende Fahrzeugpfade, Wetter-/Zustandswechsel und szenenspezifische Interaktions-Hotspots bleiben offen. Lizenzprüfung der importierten Szenenassets bleibt separat offen.
 - S03/S04 sind im Runtime-Manifest mit 294 bzw. 89 freigegebenen Einträgen enthalten. Die 383 Manifest-Pfade wurden zuvor gegen den Git-Tree geprüft; `pubspec.yaml` bindet `game_assets/runtime/scenes/` rekursiv ein. Das ist ein Runtime-Pfadnachweis, keine Geräte-Sichtprüfung.
 - Der HUD zeigt Ort, Coins, Simulationszeit/Speed sowie Karten-, Backpack-, GrowLink- und Settings-Shortcuts; Live-Pflanzenwerte werden nicht ohne unterstützte Hardware angezeigt.
 - Tap-to-Walk-Hotspots rufen ihre Aktion nach Ankunft auf. Die Walker-Engine begrenzt Laufziele auf die begehbare Bodenfläche.
@@ -47,7 +47,7 @@ Die `WorldStageScreen` ist die Dashboard-Hauptansicht nach Menü/Onboarding. Die
 - `test/game/walker_and_world_stage_test.dart`: Tap-to-Walk, verzögerte Hotspot-Aktion, Schritte und Reduced Motion.
 - `test/game/world_scene_stages_test.dart`: WorldStage-HUD, fehlende Live-Werte, S10-Hotspot und Artwork-Fallback.
 - `test/game/city_scene_backgrounds_test.dart`: S05-/S08-Sky-Komposition und zeitabhängige Licht-FX.
-- `test/game/world_scene_layer_composition_test.dart`: L2-Props/Animations-Loops für S05/S06/S08, L3-Vordergrundobjekte und Z-Order über dem Walker.
+- `test/game/world_scene_layer_composition_test.dart`: L2-Props/Animations-Loops für S05/S06/S08, vier Fahrzeugpfade mit Bewegungsassertion, L3-Vordergrundobjekte und Z-Order über dem Walker.
 - `test/core/legal/possession_policy_test.dart`: 50-g-Grenze, aktive Batch-Ausschlüsse, Legacy-Fallback und Entsorgungsregeln.
 - `test/app/my_app_navigation_test.dart`: Backpack- und GrowLink-Direktnavigation.
 - `test/ui/game/grow_room_screen_test.dart`: Pflanzen-/Geräteinteraktionen und Grow-Room-UI.
@@ -55,7 +55,7 @@ Die `WorldStageScreen` ist die Dashboard-Hauptansicht nach Menü/Onboarding. Die
 
 ## Aktueller Validierungsstand
 
-- Main-HEAD bei der Aktualisierung: `4e3356268b718da9f2500d104997dc8152601087`.
+- Main-HEAD bei der Aktualisierung: `9a3700a914e15547c044765cb8a3a7a6df593cf6`.
 - WORLD-03 fokussierte Tests liefen auf Commit `6538bc5a5c60601feeb1c057c89ccf754ec4ffee` in Run `50376178603` **grün** (Formatprüfung und L2/L3-Widgettests). Commit `4e3356268b718da9f2500d104997dc8152601087` enthält danach nur noch eine Analyzer-Korrektur in der Dateinamensinterpolation; der erneute fokussierte Lauf `50376391834` ist angestoßen.
 - **DEV · Quality Checks** Run `50375564089` bestand Formatierung, scheiterte aber in Analyze: 642 Info-Diagnosen und eine vorhandene Warnung, keine Analyzer-Errors. Unit-/Widget-Tests, Coverage, Asset-Tests und Guardrails wurden dadurch übersprungen. Die WorldScene-eigenen Hinweise wurden bereinigt; der aktuelle Quality-Lauf `50376391869` ist noch in Arbeit. Der repo-weite Analyzer-Bestand bleibt ein separates Integrationshindernis.
 - **APK:** Ein vorheriger Buildversuch wurde durch HTTP 429 von Maven Central beim Laden der Kotlin-Gradle-Artefakte blockiert und durch neuere Commits abgebrochen. Ein neuer APK-Lauf für den aktuellen HEAD ist unter `50376391804` angestoßen; ein erfolgreicher APK-Nachweis liegt noch nicht vor.
@@ -80,3 +80,12 @@ Die `WorldStageScreen` ist die Dashboard-Hauptansicht nach Menü/Onboarding. Die
 - `test/app/my_app_navigation_test.dart` deckt derzeit weder die S10-Save-zu-Hotspot-Verknüpfung noch die Navigation vom S10-Hotspot zum HarvestScreen ab.
 - **Konkrete fehlende Regression:** App-/WorldStage-Integrationstest mit echten Harvest-Records: genau 50 g (Hotspot nicht verfügbar), mehr als 50 g (Hotspot verfügbar), aktive Drying-/Curing-Batches allein (Hotspot bleibt gesperrt). Danach den S10-Hotspot auslösen und die Navigation zum bestehenden HarvestScreen nachweisen. Die bereits getestete Entsorgung im HarvestScreen wird dabei nicht erneut vollständig getestet.
 - Die Implementierung der S10-Logik wird durch diesen Befund nicht als fehlerhaft eingestuft. Es handelt sich um fehlende End-to-End-Abdeckung der Save-zu-WorldStage-Verknüpfung. Änderungen an `lib/app/my_app.dart` bleiben AGY-G6 vorbehalten; ein Integrationstest soll möglichst über vorhandene öffentliche App-/State-Schnittstellen ergänzt werden.
+
+
+## Fahrzeugbewegungen S05/S06 (18.12.2026)
+
+- S05 bindet die vier freigegebenen Frames von `vehicle_kombi_blue` und `vehicle_bike_commuter` ein.
+- S06 bindet die vier freigegebenen Frames von `vehicle_citybus` und `vehicle_bikecourier` ein.
+- Frame-Animation und X-Bewegung verwenden getrennte Controller: Die Frame-Rate folgt dem Runtime-Manifest (Fallback 7–8 FPS), die Fahrtdauer ist pro Fahrzeug konfiguriert. Fahrzeuge starten außerhalb der linken Stage-Kante und verlassen sie rechts; der Scene-Clip blendet Ein-/Ausfahrt sauber ab.
+- Die Assets sind im Runtime-Manifest mit Status `approved`, `bottom_center`-Anker und den erwarteten vier Frames vorhanden. Für S06 ist im Manifest keine FPS hinterlegt; dort greift der explizite 8-FPS-Fallback.
+- Der Regressionstest prüft die Präsenz aller vier Fahrzeuge und dass der X-Offset eines Fahrzeugs nach verstrichener Simulationszeit zunimmt. Die Pfade sind vorerst kontinuierliche Ambient-Fahrten, noch nicht an Straßenverkehrsregeln, Walker-Kollisionen oder Audio gekoppelt.
