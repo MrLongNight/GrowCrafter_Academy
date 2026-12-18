@@ -775,3 +775,18 @@ Ein Update ist erforderlich, sobald ein Task begonnen, ein Arbeitspaket geliefer
 - **Sichtprüfung Koordinatenplatte:** 1000×1000-Raster, Mittellinie und Groundline korrekt sichtbar; Sprite proportional und vollständig innerhalb der Fläche platziert. Die Platte ist als visuelle Referenz brauchbar, aber kein Pivot-/Joint-Messnachweis. Die Koordinaten sind ab jetzt eine Grundlage für manuelle Anatomie-Review.
 - Keine QA-Kandidaten nach Runtime übernommen; keine `*_OK`-Dateien, Manifestfreigaben oder Blueprint-Anker verändert. `renderReady=false`, 81 Anker unkalibriert, 18 Gelenkpunkte provisorisch. Frontal-Rig bleibt wegen fehlender unabhängig gezeichneter linker/rechter Arme und Beine sowie fehlendem Front-Schuhpaar strukturell unvollständig.
 - **Nächster Schritt:** Referenzplatte und Alpha-Bounds assetweise zur visuellen Zuordnung tatsächlicher Anschlussbereiche nutzen. Erst danach Composite-Overlay erstellen und beurteilen. Keine Pivotwerte aus Alpha-Bounds ableiten; keine Renderer-Freigabe und keine In-Game-Prüfung.
+
+
+### C01-QA-04 – Sichtprüfung der Frontal-Rig-Bauteile (2026-12-18)
+- **Status:** `VISUELLE INVENTUR ERGÄNZT / PIVOT-KALIBRIERUNG BLOCKIERT` · Grundlage: isoliertes Artefakt `c01-two-pass-candidates-5` (ID `17182383170`).
+- Checkerboard-Sichtprüfung der Body-Segmente 01–09 auf hellem und dunklem Hintergrund. Die sichtbaren Formen bestätigen die strukturelle Einschränkung des Front-Rigs:
+  - Body 01: Fronttorso mit bereits integrierten Schulter-/Oberarmkonturen; kein neutraler Torso mit sauber getrennten Schulteranschlüssen.
+  - Body 02: vordere Hose/Beckenpartie als zusammenhängendes Teil.
+  - Body 03: Rückansicht des Oberkörpers.
+  - Body 04/05: je ein generisch gezeichnetes Oberarm-/Unterarmsegment, nicht als anatomisch unterscheidbares linkes/rechtes Paar.
+  - Body 06/07: je ein generisches Hosenbein-/Beinsegment; keine unabhängig gestalteten linken/rechten Gliedmaßen.
+  - Body 08: einzelner Schuh; kein Front-Schuhpaar.
+  - Body 09: rückwärtige Becken-/Hosenansicht.
+- Daraus folgt: Ein Spiegeln der generischen Arm-/Beinteile würde eine nicht belegte anatomische Zuordnung erzeugen und kann asymmetrische Konturen/Details verfälschen. Die Teile lassen sich daher nicht seriös zu einem alternierenden 6-Frame-Walkcycle zusammensetzen. Kein Pivot aus diesen Stichproben abgeleitet.
+- **Nächster Schritt:** Keine numerische Pivot-Kalibrierung auf Basis des aktuellen Frontalbestands. Stattdessen benötigte Asset-Ergänzung spezifizieren: getrennte linke/rechte Armsegmente, getrennte linke/rechte Beinsegmente und zweiter passender Frontschuh; außerdem neutraler Fronttorso mit definierten Schulter-/Hüftanschlüssen oder explizit dokumentierte Overlap-Regeln. Danach erst anatomische Anker und Composite-Overlay prüfen.
+- Bestehende Ganzkörper-Frontreferenz und code-driven Bewegung bleiben Fallback. `renderReady=false`; Renderer bleibt gesperrt. Keine Runtime-Promotion, keine Manifeständerung, keine In-Game-Prüfung.
