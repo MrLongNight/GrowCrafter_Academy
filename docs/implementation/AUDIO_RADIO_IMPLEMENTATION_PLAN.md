@@ -1,3 +1,12 @@
+
+## 0. Verbindliche Audio-Reihenfolge
+
+1. **Jetzt – MVP-SFX:** Animationen und Charakterbewegung (inkl. Schritte), Pflanzenpflege/Ernte, UI- und Game-Interaktionen, Zelt, Geräte, Shops und ausgewählte Spielereignisse. Danach ausgewählte leise Ambience, sofern sie für die MVP-Szenen sinnvoll ist.
+2. **Danach – Voice Generation:** TTS-Stimmen für Charaktere, Hinweise, Tutorials und Ereignisse erst nach dem MVP-SFX-Paket.
+3. **Zuletzt – Musik & Radio (Post-MVP):** BGM, vollständige Tracks, Sender, Jingles, Playlist-Logik, RadioService, Crossfade und optionale Downloads sind aus Release 1.0 ausgeschlossen.
+
+Der SFX-MVP hat Vorrang. Keine weiteren Radio-/Musik-Generierungen, Radio-Playback-Implementierungen oder Crossfade-Arbeiten beginnen, solange der MVP-SFX-Scope offen ist.
+
 # Audio- und Radio-Implementierungsplan
 
 **Stand:** 18.12.2026  
@@ -6,11 +15,11 @@
 
 ## 1. Zielbild
 
-GrowCrafter Academy erhält ein eigenständiges, offlinefähiges Ingame-Radio nach dem Vorbild großer Open-World-Spiele: mehrere klar profilierte Sender, kuratierte Playlists, Senderkennungen, Trackwechsel und eine eigene Lautstärke. Das Radio soll die Spielwelt atmosphärisch unterstützen, darf aber Gameplay-Sounds nicht überdecken.
+**Nicht-MVP / Post-MVP:** Das langfristige Zielbild ist ein eigenständiges, offlinefähiges Ingame-Radio nach dem Vorbild großer Open-World-Spiele: mehrere klar profilierte Sender, kuratierte Playlists, Senderkennungen, Trackwechsel und eine eigene Lautstärke. Dieses Radio ist ausdrücklich kein Release-1.0-Ziel und darf keine MVP-Arbeit blockieren.
 
 Die Soundeffekte werden als getrennte Audioebenen produziert und verwaltet: UI, Gameplay, Schritte, Geräte, Szenen-Ambience und optionale Easter-Egg-Sounds.
 
-**MVP-Entscheidung:** keine gesprochenen DJs, Werbespots oder NPC-Voice-Packs. Die bestehende Audio-Spezifikation schließt Sprach-Samples und Stimmengewirr aus. Senderidentität entsteht zunächst über kurze nichtsprachliche Sonic-Logos/Jingles. Falls später Moderation gewünscht ist, muss das als eigener TTS-only-Scope beschlossen werden.
+**Phasenentscheidung:** Voice Generation wird erst nach Abschluss des MVP-SFX-Pakets als separater Folge-Workstream betrachtet. Musik, Sonic-Logos/Jingles, Moderation, Radio-Playback und Senderverwaltung bleiben Post-MVP.
 
 ## 2. Bestandsaufnahme und Optimierungspunkte
 
@@ -32,7 +41,7 @@ lib/app/audio_service.dart hat derzeit einen Musikplayer und einen SFX-Player. M
 
 **Optimierung:** Radio-/Musiksteuerung und SFX-Mixer werden als getrennte Dienste aufgebaut. Für Crossfades werden zwei Musik-Player verwendet; für überlappende One-Shots ein kleiner Pool aus mehreren SFX-Playern mit Priorität und Cooldown.
 
-## 3. Senderkonzept für den ersten Ausbau
+## 3. Post-MVP: Senderkonzept für einen späteren Ausbau
 
 Vier Sender sind ein sinnvoller Start. Die Profile sind bewusst verschieden, bleiben aber im GrowCrafter-Sounduniversum.
 
@@ -47,7 +56,7 @@ Vier Sender sind ein sinnvoller Start. Die Profile sind bewusst verschieden, ble
 ### Umfang pro Sender
 
 - Prototyp: 1–2 Tracks pro Sender, um Klangprofil und technische Integration zu testen.
-- MVP: mindestens 5–6 freigegebene Tracks pro Sender (20–24 Tracks insgesamt).
+- Post-MVP-Ziel: mindestens 5–6 freigegebene Tracks pro Sender (20–24 Tracks insgesamt); nicht Teil der Release-1.0-Abnahme.
 - Ausbau: 8–12 Tracks pro Sender, damit Wiederholungen nicht zu häufig auffallen.
 - Bestehende fünf Tracks werden erst nach Hörprüfung einem Sender zugeordnet. Die Dateinamen allein reichen nicht für eine belastbare Genrezuordnung.
 - Jeder Track erhält Metadaten: station_id, title, artist_display (kann ein fiktiver Ingame-Artist sein), bpm, mood, duration, loop_start, loop_end, loudness_lufs, source, creator, license, attribution, sha256, status.
@@ -58,7 +67,7 @@ Vier Sender sind ein sinnvoller Start. Die Profile sind bewusst verschieden, ble
 
 Jeder Sender bekommt ein 1–3 Sekunden langes nichtsprachliches Sonic-Logo. Optional folgen kurze Instrumental-Stinger beim Senderwechsel. Keine gesprochenen Moderationen im MVP, damit der bestehende Ausschluss von Voice-Packs eingehalten wird.
 
-## 4. Radio-Funktionalität
+## 4. Post-MVP: Radio-Funktionalität
 
 ### Spielerfunktionen
 
@@ -79,9 +88,9 @@ Jeder Sender bekommt ein 1–3 Sekunden langes nichtsprachliches Sonic-Logo. Opt
 5. Ducking senkt die Musik bei wichtigen Interaktionen temporär ab (Startwert z. B. -6 dB; im Spiel feinjustieren).
 6. App-Lifecycle und Audio-Fokus behandeln Pause, Resume, Unterbrechungen und Stop zuverlässig.
 
-## 5. Vollständige Game-Sound-Produktion
+## 5. Aktueller Fokus: MVP-Game-Sound-Produktion
 
-### P0 – zuerst, da direkt spielrelevant
+### P0 – zuerst: Animation, Bewegung, Interaktion und Gameplay
 
 | Paket | Umfang | Quelle / Maßnahme |
 |---|---|---|
