@@ -1,0 +1,38 @@
+# Sonniss GDC 2026 – automatisierte Audioquellen-Inventur
+
+**Zweck:** Relevante P0-SFX aus einer einzigen kommerziell nutzbaren Quelle finden, ohne das 7,47-GB-Bundle herunterzuladen.
+
+## Quelle und Lizenz
+
+- Quelle: https://gdc.sonniss.com/
+- Offizieller Tracklist: https://docs.google.com/spreadsheets/d/1MkoGwA6FfgNXhye9wLnY0gNLvjEp4H2iYXM1YxMI6Qs/edit
+- Lizenz: https://sonniss.com/gdc-bundle-license/
+- Lizenzversion am 18.12.2026: Version 2.0, wirksam seit 27.08.2026.
+- Kommerzielle Verwendung in fertigen Spielen/Medienprojekten ist gestattet; keine Namensnennung erforderlich.
+- Die Lizenz verbietet die Weitergabe/Veröffentlichung der Sounds als eigenständige Soundeffekte, Soundbibliothek, Asset-Pack oder SDK sowie KI-/ML-Training. Die Sounds bleiben Eigentum der jeweiligen Rechteinhaber.
+
+## Wichtige Repository-Einschränkung
+
+Das GrowCrafter-Academy-GitHub-Repository ist öffentlich. Deshalb dürfen Sonniss-Audiodateien **nicht** als Quell-WAV, QA-OGG, öffentliches Action-Artefakt oder Soundbibliothek in diesem Repository veröffentlicht werden. Der neue Workflow veröffentlicht ausschließlich Dateinamen, Paket-/Library-Zuordnung, technische ZIP-Metadaten und Quellen-/Lizenzverweise. Audio-Binaries werden erst dann in einem rechtlich geeigneten, nicht öffentlichen Review-/Build-Kontext verarbeitet. Ein fertiges Spiel darf die integrierten Sounds gemäß Lizenz enthalten.
+
+## Beschaffungsstrategie
+
+1. Tracklist als CSV lesen; Dateinamen, Library, Supplier und Produktseite auswerten.
+2. HTTP Range-Unterstützung jedes der fünf offiziellen ZIP-Teile prüfen.
+3. Nur ZIP-Central-Directories und Metadaten via HTTP Byte Ranges lesen (remotezip).
+4. Einträge anhand der P0-Cues klassifizieren: Zipper, Stoff/Klett, Lüfter, Controller/Relais, Wasser, Schere/Ernte, Dünger sowie Footsteps.
+5. Höchstens vier Kandidaten je Kategorie kuratieren und Duplikate zusammenführen.
+6. **Kein Fallback auf vollständigen ZIP-Download.** Wenn ein Server keine Byte Ranges unterstützt, bricht der Lauf mit einer klaren Fehlermeldung ab.
+7. Keine Runtime-Promotion und keine _OK-Markierung aus dem Kataloglauf.
+
+## Technische Umsetzung
+
+- Script: tool/assets/sonniss_audio_catalog.py
+- Tests: tool/assets/test_sonniss_audio_catalog.py
+- Workflow: .github/workflows/audio-index-sonniss-gdc.yml
+- Ergebnis: docs/assets/sonniss_gdc2026_catalog.json
+- Die JSON-Ausgabe enthält explizit downloaded_audio_bytes: 0 und archives_downloaded: 0.
+
+## Freigabeprinzip
+
+Der Katalog priorisiert anhand von Dateinamen und Library-Beschreibungen. Das ersetzt keine Klangprüfung. Die geplante Stichprobe soll nach Einrichtung eines rechtlich geeigneten privaten Review-Wegs wenige repräsentative Beispiele enthalten. Die Stichprobe bestätigt die Klangrichtung, nicht automatisch jede einzelne Aufnahme. Einzelne Sounds benötigen weiterhin technische Prüfung, korrekte Cue-Zuordnung und nachvollziehbare Lizenzprovenienz. Keine automatische Hörfreigabe.
