@@ -77,3 +77,8 @@ Der Katalog priorisiert anhand von Dateinamen und Library-Beschreibungen. Das er
 - Abdeckung: Stoff/Klett 4, Controller/Schalter 4, Wasser 2, Schere 1. Nicht abgedeckt: Zipper, echte Lüftergeräusche, Dünger-Dosierung.
 - Die Stichproben zur Quellen-/Klangrichtungsprüfung sollen aus Velcro, Scheren-Snips, Wasser aus Flasche/Sprühflasche und Controller-/Power-Button gewählt werden. Das ist eine Quellenstichprobe, keine automatische Freigabe jedes einzelnen Sounds.
 - Ergebnis: docs/assets/sonniss_gdc_catalog.json. Der Katalog enthält nur Namen, Paket-/Library-Angaben, CRC32 und Größen; keine Audio-Binaries.
+
+
+## Statusentscheidung 18.12.2026
+
+Diese Beschaffungsroute ist eingestellt. Der zusätzliche Sonniss-Index-Workflow, sein Selektor und der erzeugte Metadatenkatalog wurden aus dem aktiven Repository entfernt. Grund: Metadaten-Treffer deckten die benötigten P0-Cues nicht ausreichend ab und hätten eine zweite Beschaffungsschiene erzeugt. Die zentrale Pipeline ist `.github/workflows/audio-build-original-mvp-sfx.yml` („AUDIO · Build Original MVP SFX Candidates“). Es werden keine weiteren Audio-Index-Actions angelegt.
