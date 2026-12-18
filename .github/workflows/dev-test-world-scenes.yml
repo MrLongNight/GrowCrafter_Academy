@@ -7,6 +7,7 @@ on:
       - "lib/game/world_scene_stages.dart"
       - "lib/ui/game/world_stage_screen.dart"
       - "test/game/world_scene_stages_test.dart"
+      - "test/game/city_scene_backgrounds_test.dart"
       - ".github/workflows/dev-test-world-scenes.yml"
   workflow_dispatch:
 
@@ -34,7 +35,7 @@ jobs:
       - name: Generate localizations
         run: flutter gen-l10n
       - name: Verify changed Dart formatting
-        run: dart format --output=none --set-exit-if-changed lib/game/world_scene_stages.dart lib/ui/game/world_stage_screen.dart test/game/world_scene_stages_test.dart
+        run: dart format --output=none --set-exit-if-changed lib/game/world_scene_stages.dart lib/ui/game/world_stage_screen.dart test/game/city_scene_backgrounds_test.dart
       - name: Show formatter diff on failure
         if: failure()
         run: |
