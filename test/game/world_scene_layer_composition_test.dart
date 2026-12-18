@@ -210,10 +210,10 @@ void main() {
         _entry(
           'S08_stadtpark',
           'l3_occlusion',
-          _frameFile('park_cover_foreground_', frame).replaceFirst(
-            '.webp',
-            '_trans.webp',
-          ),
+          _frameFile(
+            'park_cover_foreground_',
+            frame,
+          ).replaceFirst('.webp', '_trans.webp'),
         ),
     ]);
 
