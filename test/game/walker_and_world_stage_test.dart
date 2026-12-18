@@ -193,5 +193,4 @@ void main() {
     await tester.pump(const Duration(seconds: 3));
     expect(tester.takeException(), isNull);
   });
-
 }
