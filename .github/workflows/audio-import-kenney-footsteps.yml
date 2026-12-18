@@ -30,7 +30,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/kenney
-          curl --fail --location --silent --show-error --retry 3 \
+          curl --fail --location --silent --show-error --retry 3 --retry-all-errors --retry-delay 5 \
+            --user-agent "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36" \
+            --referer "https://kenney.nl/assets/impact-sounds" \
             https://kenney.nl/media/pages/assets/impact-sounds/87b4ddecda-1677589768/kenney_impact-sounds.zip \
             --output /tmp/kenney/kenney_impact-sounds.zip
           unzip -t /tmp/kenney/kenney_impact-sounds.zip
