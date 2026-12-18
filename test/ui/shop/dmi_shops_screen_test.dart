@@ -159,6 +159,17 @@ void main() {
     final afterEquip = container.read(gameSessionProvider)!;
     expect(afterEquip.room.tent, 'tent_t1_01');
     expect(interactionEvents, contains('shop.equip'));
+
+    // The inventory action changes to Remove immediately after equip.
+    final removeTent = find.byKey(const Key('dmi-unequip-tent_t1_01'));
+    expect(removeTent, findsOneWidget);
+    await tester.tap(removeTent);
+    await tester.pumpAndSettle();
+
+    final afterUnequip = container.read(gameSessionProvider)!;
+    expect(afterUnequip.room.tent, isNull);
+    expect(afterUnequip.room.equipment.items.containsKey('tent'), isFalse);
+    expect(interactionEvents, contains('shop.unequip'));
     expect(tester.takeException(), isNull);
   });
 
