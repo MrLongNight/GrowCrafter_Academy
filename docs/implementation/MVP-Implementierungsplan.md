@@ -50,9 +50,9 @@ Jeder Fachchat muss **vor jeder Statusmeldung oder Ausführung** zuerst sein Ges
 | Rolle | Verantwortung | Verbotener Scope |
 | --- | --- | --- |
 | Zentrale Koordination (dieser Chat) | Einzige Master-Liste pflegen, Reports prüfen, Status konsolidieren, Konflikte/Abhängigkeiten entscheiden. | Keine stillschweigende Änderung fremder Workstream-Dateien. |
-| CHAR-01 Character Animation | C01-Walkcycle: sechs konsistente Full-Body-Frames und echter alternierender Cycle im Walker. | Szenen-, Audio- und sonstige Gameplay-Logik; Plan-Datei. |
+| CHAR-01 Character Animation | Einen echten alternierenden C01-Walkcycle im aktuell verbindlichen Renderer fertigstellen; genau einen Animationspfad verwenden. | Szenen-, Audio- und sonstige Gameplay-Logik; Plan-Datei. |
 | AUDIO-02 Audio Assets/SFX | Belastbare SFX-Assets für tatsächlich verdrahtete MVP-Cues. | Musik, Radio, Ambience, TTS, Szenen, Workflows. |
-| WORLD-03 World & Scenes | S08-Import; anschließend City-Map-Pfade abgleichen. | Gameplay, Audio, Workflows, andere Szenen. |
+| WORLD-03 World & Scenes | Fehlende Release-1.0-Assets für S10 und Pflanzen-Lifecycle bereitstellen; MVP-Szenen sauber an GAME-04 übergeben. | Gameplay, Audio, Workflows, nicht benötigte v1.1-Szenen. |
 | GAME-04 Gameplay & Integration | Regressionstests und Quality-/APK-Nachweis auf identischem HEAD. | Assets, Audio-Dateien, Workflows, Plan-Datei. |
 | TTS-05 TTS/Voice | Modellzugang, Lizenz und reproduzierbare Hörprobe isoliert prüfen. | Runtime-Integration, Workflow-Dateien, ungeprüfte Alternativmodelle, kostenpflichtige Generierung ohne Freigabe. |
 | Nutzer | Zugangsentscheidungen sowie Sicht-/Hörfreigaben. | — |
