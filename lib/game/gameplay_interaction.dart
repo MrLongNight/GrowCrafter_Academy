@@ -42,7 +42,9 @@ final class GameplayInteraction {
 
   /// Whether all required stable identifiers are present and non-empty.
   bool get isValid =>
-      _hasText(actionId) && _hasText(targetId) && _hasText(sceneId) &&
+      _hasText(actionId) &&
+      _hasText(targetId) &&
+      _hasText(sceneId) &&
       requirementIds.every(_hasText);
 
   static bool _hasText(String value) => value.trim().isNotEmpty;
