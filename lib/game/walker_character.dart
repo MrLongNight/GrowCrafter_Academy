@@ -50,7 +50,6 @@ class WalkerCharacter extends StatefulWidget {
     ],
     this.initialPosition = const Offset(0.5, 0.88),
     this.characterSprite,
-    this.walkFrameAssetPaths = const [],
     this.characterLabel,
     this.onFootstep,
     this.walkDuration = const Duration(milliseconds: 720),
@@ -71,9 +70,6 @@ class WalkerCharacter extends StatefulWidget {
 
   /// Optional approved player sprite from the runtime asset manifest.
   final Widget? characterSprite;
-
-  /// Ordered F01–F06 paths; empty keeps the approved full-body fallback.
-  final List<String> walkFrameAssetPaths;
 
   /// Accessible semantics label for the player character.
   final String? characterLabel;
@@ -310,7 +306,6 @@ class _WalkerCharacterState extends State<WalkerCharacter>
                             key: const Key('c01-walker-character'),
                             walkPhase: walkPhase,
                             walking: _controller.isAnimating,
-                            walkFrameAssetPaths: widget.walkFrameAssetPaths,
                           ),
                     ),
                   ),
