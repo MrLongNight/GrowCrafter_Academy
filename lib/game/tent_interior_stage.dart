@@ -164,9 +164,13 @@ class _TentInteriorStageState extends State<TentInteriorStage> {
   }
 
   String _equipmentLabelForProduct(String productId) {
-    final entry = widget.equipmentMappingsBySlot.values
-        .where((mapping) => mapping.productId == productId)
-        .firstOrNull;
+    EquipmentMappingEntry? entry;
+    for (final mapping in widget.equipmentMappingsBySlot.values) {
+      if (mapping.productId == productId) {
+        entry = mapping;
+        break;
+      }
+    }
     return _labelForMapping(entry, productId);
   }
 
