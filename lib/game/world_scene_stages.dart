@@ -161,7 +161,7 @@ class WorldSceneStages extends StatelessWidget {
                 ),
               if (base == null)
                 _FallbackScene(scene: scene, title: title, labels: labels),
-              ],
+            ],
           ),
         ),
       ),
