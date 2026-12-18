@@ -87,3 +87,30 @@ For every imported original, record:
 The existing `tool/assets/process_audio.py` accepts named source files ending in `__oneshot_NEW` and creates `*_oneshot_QA.ogg`. It does not itself fetch Freesound files or establish source licensing. Do not rename an unrelated source into a cue merely to satisfy the processor. Zipper open/close and short/long variants must be cut from identifiable, appropriate separate movements; never duplicate one sound and present it as four distinct takes. If a candidate does not contain a clean, identifiable action, keep the target pending and choose another source.
 
 No `_OK` labels or runtime promotion are permitted without the user's separate listening approval.
+
+
+## Login-free replacement candidates (researched 2026-12-18)
+
+The Freesound candidates above are **not used for import when the original download is gated by sign-in**. Prefer the following pages, which explicitly state that downloads require no account and allow commercial use. These are CC BY 4.0, not CC0; preserve the required attribution exactly. Their sound descriptions are candidate matches only and still require an actual listen and cue-fit check before importing.
+
+| Target cue | Candidate on page | Source page | Fit / limitation |
+|---|---|---|---|
+| Wood footsteps (growshop stair) | Footsteps - Wooden Stairs Up | https://vinish.dev/free-sound-effects/runs-stairs-and-ladders | Same material/stair context, but recorded as going up; not a confirmed descent take. |
+| Wood footsteps (alternate) | Footsteps - Running on Wood; Stylised Footsteps - Wooden Floor | https://vinish.dev/free-sound-effects/runs-stairs-and-ladders ; https://vinish.dev/free-sound-effects/stylised-footsteps | Wood surface available, but running / stylised floor is not automatically suitable for the growshop stair. |
+| Concrete footsteps | Footsteps - Running on Concrete | https://vinish.dev/free-sound-effects/runs-stairs-and-ladders | Material matches; running cadence, not confirmed walking cadence. |
+| Gravel footsteps | Footsteps - Running on Gravel; Stylised Footsteps - Gravel | https://vinish.dev/free-sound-effects/runs-stairs-and-ladders ; https://vinish.dev/free-sound-effects/stylised-footsteps | Gravel surface available; cadence/style needs listening. |
+| Growtent zipper (one quick movement) | Item - Zipper | https://vinish.dev/free-sound-effects/items-and-inventory | Short bag zipper, not a confirmed growtent zipper. Only one quick pull; does not provide four distinct open/close short/long actions. |
+| Water splash | Water - Small Splash | https://vinish.dev/free-sound-effects/water-and-bubbles | Small splash available; check whether it reads as water hitting soil rather than a splash into a pool. |
+| UI confirm | UI Confirm - Two Note; UI Confirm - Bright Chime; UI Success - Marimba Triad | https://vinish.dev/free-sound-effects/ui-confirm-and-notifications | Direct semantic matches. |
+| UI error | UI Error - Buzzer; UI Error - Falling Notes | https://vinish.dev/free-sound-effects/ui-confirm-and-notifications | Direct semantic matches. |
+| Level-up | Jingle - Level Complete (8-bit); Jingle - Victory Fanfare; Jingle - Quest Complete | https://vinish.dev/free-sound-effects/win-and-lose-jingles | Suitable progression candidates; final tone/style requires listening. |
+| Fan switch | UI Toggle - Switch On; UI Toggle - Switch Off | https://vinish.dev/free-sound-effects/ui-clicks-and-buttons | Switch cues available; choose one shared cue only after listening. |
+
+**Provider terms and attribution:** Vinish.dev states that its library is original work, downloadable without login, supplied as WAV 48 kHz/16-bit plus OGG/MP3, and released under CC BY 4.0 for commercial and personal use. Required library credit:  
+`Sound effects by vinish.dev (https://vinish.dev/free-sound-effects), CC BY 4.0`
+
+Provider overview: https://vinish.dev/free-sound-effects
+
+**Not yet covered by a suitable login-free candidate:** two laminate footsteps, two separate stair-descent wood takes, and the four distinct growtent zipper actions. Do not fill these slots with mismatched surface/action recordings or duplicate one short zipper pull. Keep existing assets and these target slots unchanged until suitable originals are actually obtained and checked.
+
+This section does not mean files have been downloaded. No source has been imported, no SHA-256 has been recorded, and no QA/runtime status has changed.
