@@ -90,6 +90,8 @@ final class CityMapScreen extends StatelessWidget {
                           left: mapConstraints.maxWidth * .43,
                           top: mapConstraints.maxHeight * .79,
                           icon: Icons.recycling_outlined,
+                          disabledReason:
+                              disabledReasons[SceneId.s10Entsorgung],
                         ),
                       ],
                     ),
