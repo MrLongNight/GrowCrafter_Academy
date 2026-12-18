@@ -799,3 +799,11 @@ Ein Update ist erforderlich, sobald ein Task begonnen, ein Arbeitspaket geliefer
 - Die Action `.github/workflows/assets-process-one-scene.yml` veröffentlicht City-Map-Artefakte ausschließlich unter dem kanonischen Szenenpfad. Scene- und Character-Jobs bleiben unverändert.
 - Regressionstests decken 15 Assets, Zielpfad, Dry-run, Alpha-/Keying-Trennung, 16:9-Master und fehlende/unerwartete Dateien ab.
 - **Offen:** Unit-Tests in GitHub Actions ausführen; Drive-Download-Dateinamen gegen die 15 Manifest-Quelldateien abgleichen; Dry-run erfolgreich ausführen; danach Import, visuelle LOD-/Occlusion-Prüfung und separate Runtime-Freigabe. Die Metadaten enthalten bis zur Messung keine erfundenen Maße/Hashes/Bounds.
+
+
+### MAP-01 – Korrektur der Google-Drive-Quelldateizuordnung (2026-12-18)
+- **Befund:** Importlauf #89 lud 15 Runtime-Quellbilder plus eine zusätzliche Kontaktbogen-/Vorschau-JPG-Datei aus dem Drive-Ordner. Die 15 Quellbilder waren unter numerischen Zeitstempel-Dateinamen statt den logischen Manifestnamen abgelegt.
+- **Verifiziert:** Workflow-Artefakt #89 wurde heruntergeladen und visuell geprüft. Die 5 Base-/LOD-Bilder, 3 dynamischen Magenta-Key-Sheets, Occlusion-Maske, 2 Screen-FX sowie 4 RGBA-Animations-Sheets sind anhand des Bildinhalts den 15 Asset-IDs zugeordnet. Die zusätzliche Datei `1797556934381.jpg` ist ein Kontaktbogen und kein Runtime-Asset.
+- **Codekorrektur:** `tool/assets/import_city_map.py` kennt jetzt die 15 geprüften Drive-Dateinamen als explizite Aliase und ignoriert ausschließlich die bekannte Kontaktbogen-Datei. Unbekannte oder doppelte Bilddateien bleiben ein harter Fehler. Ein Regressionstest bildet genau den heruntergeladenen Dateibestand ab.
+- **Commits:** Regressionstest `a0a0bf2`; Importer-Fix `5333b4f`.
+- **Status:** CI-Läufe für den aktuellen Commit laufen. Der echte City-Map-Import wurde mit dem korrigierten Importer noch nicht erneut ausgeführt; technische Validierung und visuelle Freigabe bleiben bis zu diesem Lauf offen.
