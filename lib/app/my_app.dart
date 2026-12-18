@@ -1178,6 +1178,8 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
                       _AppRoute.dashboard => '/dashboard',
                       _AppRoute.settings => '/settings',
                       _AppRoute.growRoom => '/grow-room',
+                      _AppRoute.growLink => '/grow-link',
+                      _AppRoute.backpack => '/backpack',
                       _AppRoute.shop => '/shop',
                       _AppRoute.seedshop => '/seedshop',
                       _AppRoute.harvest => '/harvest',

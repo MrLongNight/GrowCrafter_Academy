@@ -110,7 +110,7 @@ void main() {
         'game_assets/runtime/audio/sfx/ui_confirm_oneshot.ogg',
       );
       await s.play(AudioCue.uiConfirm);
-      await s.play(AudioCue.waterPour);
+      await s.play(AudioCue.waterSplash);
       expect(fake.played, [
         ('game_assets/runtime/audio/sfx/ui_confirm_oneshot.ogg', 0.5),
       ]);

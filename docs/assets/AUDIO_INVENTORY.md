@@ -136,7 +136,9 @@ Alle Audioquellen und QA-Ausgaben liegen zentral unter game_assets/audio/. Szene
 - tool/assets/sync_ok_to_runtime.py kann freigegebene OGG-Dateien aus game_assets/audio/ nach game_assets/runtime/audio/ synchronisieren.
 - tool/assets/verify_audio_checksums.py prüft derzeit nur sfx, music und equipment. Vor dem ersten Asset in scene-audio/ muss diese Kategorie in Prüfer und Tests ergänzt werden.
 - pubspec.yaml deklariert derzeit runtime/audio/sfx/, equipment/ und music/. runtime/audio/scene-audio/ muss vor der ersten Runtime-Promotion ergänzt werden.
-- Die aktuelle AudioService-Fassade nutzt audioplayers und hat bereits Cues für UI-Klick/Bestätigung/Abbruch/Fehler, Level-up, Wasser, Zelt-Zip und Fan-Switch. Nicht alle vorhandenen QA-SFX sind bereits als AudioCue angebunden (u. a. Popup, Menü öffnen, Wasser-Splash, Schritte).
+- Die AudioService-Fassade nutzt `audioplayers` mit vier unabhängigen SFX-Playern (Round-Robin), separater SFX-/Musiklautstärke und Lifecycle-Steuerung. Die Cue-Abdeckung umfasst UI-Klick/Bestätigung/Abbruch/Fehler, Level-up, Wasser-Splash, Einpflanzen, Ernteschnitt, Düngen, Zelt-Zipper und Fan-Switch sowie Schritte auf Holz/Beton/Gras mit rotierenden Takes.
+- `WalkerCharacter` löst diskrete Schritt-Events während tatsächlicher Bewegung aus. `WorldStageScreen` ordnet die aktuell sechs aktiven MVP-Szenen zu: S03/S04 → Holz, übrige aktive Szenen → Beton. Der Gras-Cue bleibt für eine spätere Park-Szene reserviert, da S08 derzeit keine aktive `SceneId` ist. `GrowRoomScreen` koppelt Pflanz-, Gieß-, Dünge- und Ernteaktionen sowie Zelt-Öffnen/Schließen an spezifische Cues.
+- Das sind zunächst Runtime-Cue-Hooks: Da weiterhin keine `_OK`-Audio-Binaries im Runtime-Ordner liegen, bleibt die Wiedergabe bis zur Lizenz- und Hörfreigabe stumm. Die vorhandenen 40 QA-SFX werden dadurch nicht automatisch freigegeben.
 - Der Runtime-Manifest-Sync sollte vor dem ersten Audio-_OK-Import mit --strict laufen; fehlende oder veraltete Metadatensätze dürfen nicht stillschweigend in den Build gelangen.
 
 ## 8. Qualitäts- und Freigabekriterien
