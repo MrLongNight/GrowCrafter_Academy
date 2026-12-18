@@ -11,6 +11,7 @@ from sync_drive_transfer import (
     _iter_drive_files,
     _write_download_file,
     resolve_transfer_target,
+    _ignored_source_reasons,
 )
 
 
@@ -1013,3 +1014,23 @@ class SceneScopedTransferCliTests(unittest.TestCase):
         self.assertIn("2 unmapped Drive image files", output.getvalue())
         for source in unmapped:
             self.assertIn(source, output.getvalue())
+
+
+class IgnoredSourceMappingTests(unittest.TestCase):
+    def test_scene_specific_ignored_sources_are_reported_as_explicit_exclusions(self):
+        data = {"ignored_sources": [
+            {"scene_id": "S08_stadtpark", "source_filename": "1797581753700.jpg",
+             "reason": "Alternative front-facing sheet; side-view source selected."},
+            {"scene_id": "S09_other", "source_filename": "other.jpg", "reason": "Other scene."}
+        ]}
+        ignored = _ignored_source_reasons(data, "S08_stadtpark")
+        self.assertEqual(
+            ignored,
+            {"1797581753700.jpg": "Alternative front-facing sheet; side-view source selected."}
+        )
+
+    def test_ignored_sources_require_a_documented_reason(self):
+        with self.assertRaisesRegex(ValueError, "requires source_filename and reason"):
+            _ignored_source_reasons({"ignored_sources": [
+                {"scene_id": "S08_stadtpark", "source_filename": "ignored.jpg"}
+            ]}, "S08_stadtpark")
