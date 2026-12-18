@@ -66,6 +66,11 @@ enum AudioCue {
     'game_assets/runtime/audio/sfx/footstep_wood_003_oneshot.ogg',
     'game_assets/runtime/audio/sfx/footstep_wood_004_oneshot.ogg',
     'game_assets/runtime/audio/sfx/footstep_wood_005_oneshot.ogg',
+    'game_assets/runtime/audio/sfx/footstep_wood_006_oneshot.ogg',
+    'game_assets/runtime/audio/sfx/footstep_wood_007_oneshot.ogg',
+    'game_assets/runtime/audio/sfx/footstep_wood_008_oneshot.ogg',
+    'game_assets/runtime/audio/sfx/footstep_wood_009_oneshot.ogg',
+    'game_assets/runtime/audio/sfx/footstep_wood_010_oneshot.ogg',
   ]),
 
   /// Concrete-floor footsteps with several selectable takes.
@@ -75,6 +80,11 @@ enum AudioCue {
     'game_assets/runtime/audio/sfx/footstep_concrete_003_oneshot.ogg',
     'game_assets/runtime/audio/sfx/footstep_concrete_004_oneshot.ogg',
     'game_assets/runtime/audio/sfx/footstep_concrete_005_oneshot.ogg',
+    'game_assets/runtime/audio/sfx/footstep_concrete_006_oneshot.ogg',
+    'game_assets/runtime/audio/sfx/footstep_concrete_007_oneshot.ogg',
+    'game_assets/runtime/audio/sfx/footstep_concrete_008_oneshot.ogg',
+    'game_assets/runtime/audio/sfx/footstep_concrete_009_oneshot.ogg',
+    'game_assets/runtime/audio/sfx/footstep_concrete_010_oneshot.ogg',
   ]),
 
   /// Grass footsteps with several selectable takes.
@@ -84,6 +94,11 @@ enum AudioCue {
     'game_assets/runtime/audio/sfx/footstep_grass_003_oneshot.ogg',
     'game_assets/runtime/audio/sfx/footstep_grass_004_oneshot.ogg',
     'game_assets/runtime/audio/sfx/footstep_grass_005_oneshot.ogg',
+    'game_assets/runtime/audio/sfx/footstep_grass_006_oneshot.ogg',
+    'game_assets/runtime/audio/sfx/footstep_grass_007_oneshot.ogg',
+    'game_assets/runtime/audio/sfx/footstep_grass_008_oneshot.ogg',
+    'game_assets/runtime/audio/sfx/footstep_grass_009_oneshot.ogg',
+    'game_assets/runtime/audio/sfx/footstep_grass_010_oneshot.ogg',
   ]),
 
   /// Tent opening / closing.
