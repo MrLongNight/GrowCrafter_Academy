@@ -115,6 +115,46 @@ void main() {
     },
   );
 
+  testWidgets('surplus disposal hotspot activates when the save exceeds 50 g', (
+    tester,
+  ) async {
+    var disposed = false;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: SizedBox(
+          width: 960,
+          height: 540,
+          child: WorldStageScreen(
+            registry: AssetRegistry.empty,
+            scene: SceneId.s10Entsorgung,
+            coins: 0,
+            nowUtc: DateTime.utc(2026, 12, 16, 12),
+            speedLabel: '1×',
+            labels: _labels(),
+            onNavigate: (_) {},
+            onOpenAcademy: () {},
+            onOpenJournal: () {},
+            onOpenBackpack: () {},
+            onOpenGrowLink: () {},
+            onOpenSettings: () {},
+            canDisposeSurplus: true,
+            onDisposeSurplus: () => disposed = true,
+          ),
+        ),
+      ),
+    );
+
+    final hotspot = find.byKey(
+      const ValueKey<String>('walker-hotspot-dispose-surplus'),
+    );
+    expect(hotspot, findsOneWidget);
+    await tester.tap(hotspot);
+    await tester.pumpAndSettle();
+
+    expect(disposed, isTrue);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('world scenes use a safe comic fallback without approved art', (
     tester,
   ) async {
