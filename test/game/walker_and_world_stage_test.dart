@@ -1,4 +1,6 @@
-import 'dart:math' as math;\n\nimport 'package:flutter_test/flutter_test.dart';
+import 'dart:math' as math;
+
+import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/game/c01_character_sprite.dart';
 import 'package:growcrafter_academy/game/walker_character.dart';
 import 'package:material_ui/material_ui.dart';
