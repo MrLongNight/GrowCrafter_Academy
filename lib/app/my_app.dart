@@ -55,6 +55,7 @@ import 'package:growcrafter_academy/ui/onboarding/legal_notice_screen.dart';
 import 'package:growcrafter_academy/ui/settings/settings_screen.dart';
 import 'package:growcrafter_academy/ui/shop/dmi_growshop_screen.dart';
 import 'package:growcrafter_academy/ui/shop/seedshop_screen.dart';
+import 'package:growcrafter_academy/ui/shop/shop_screen.dart';
 import 'package:growcrafter_academy/ui/theme/academy_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -103,6 +104,8 @@ enum _AppRoute {
   dashboard,
   settings,
   growRoom,
+  growLink,
+  backpack,
   shop,
   seedshop,
   harvest,
@@ -651,8 +654,8 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
           },
           onOpenAcademy: () => _pushRoute(_AppRoute.academy),
           onOpenJournal: () => _pushRoute(_AppRoute.journal),
-          onOpenBackpack: () => _pushRoute(_AppRoute.growRoom),
-          onOpenGrowLink: () => _pushRoute(_AppRoute.growRoom),
+          onOpenBackpack: () => _pushRoute(_AppRoute.backpack),
+          onOpenGrowLink: () => _pushRoute(_AppRoute.growLink),
           onOpenSettings: _openSettings,
           onStartShift: () => unawaited(_openGrowRoom()),
           onDisposeSurplus: () => _pushRoute(_AppRoute.harvest),
@@ -687,13 +690,20 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
           ? () => _pushRoute(_AppRoute.debugMenu)
           : null,
     ),
-    _AppRoute.growRoom => GrowRoomScreen(
+    _AppRoute.growRoom || _AppRoute.growLink => GrowRoomScreen(
+      openGrowLinkOnEntry: route == _AppRoute.growLink,
       currentJob: _effectiveJob,
       utcOffsetFor: _effectiveUtcOffsetFor,
       onOpenHarvest: () => _pushRoute(_AppRoute.harvest),
       onPlayAudio: _playAudioCue,
       onEnableSmartAlerts: _enableSmartAlerts,
       onManualReminderChanged: _updateManualReminder,
+    ),
+    _AppRoute.backpack => Builder(
+      builder: (routeContext) => ShopScreen(
+        initialTab: 1,
+        onBack: () => Navigator.of(routeContext).pop(),
+      ),
     ),
     _AppRoute.harvest => Builder(
       builder: (routeContext) =>
