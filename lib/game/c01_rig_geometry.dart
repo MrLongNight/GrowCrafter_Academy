@@ -1,5 +1,22 @@
 import 'dart:math' as math;
 
+/// Runtime assembly corrections kept separate from the imported calibration.
+class C01RigAssembly {
+  static const Map<String, int> _zIndexOverrides = {
+    'arm_back_upper': 14,
+    'arm_back_forearm': 13,
+    'leg_back_shin': 13,
+    'leg_back_shoe': 14,
+  };
+
+  static const double mouthHorizontalNudge = 0.02;
+
+  static int zIndexFor(String boneId, int calibratedZIndex) =>
+      _zIndexOverrides[boneId] ?? calibratedZIndex;
+
+  static bool flipXFor(String boneId) => boneId == 'arm_back_forearm';
+}
+
 /// Small immutable vector used by the C01 rig solver (pixels in rig space).
 class C01Vector2 {
   const C01Vector2(this.x, this.y);
