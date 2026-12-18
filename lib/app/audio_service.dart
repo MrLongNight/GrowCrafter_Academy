@@ -10,6 +10,9 @@ import 'package:flutter/services.dart';
 enum AudioCue {
   uiConfirm(<String>['game_assets/runtime/audio/sfx/ui_confirm_oneshot.ogg']),
   levelUp(<String>['game_assets/runtime/audio/sfx/level_up_oneshot.ogg']),
+  plantSeed(<String>['game_assets/runtime/audio/sfx/plant_seed_oneshot.ogg']),
+  waterSplash(<String>['game_assets/runtime/audio/sfx/water_splash_oneshot.ogg']),
+  fanSwitch(<String>['game_assets/runtime/audio/sfx/fan_switch_oneshot.ogg']),
   uiError(<String>['game_assets/runtime/audio/sfx/ui_error_oneshot.ogg']),
   footstepWood(<String>[
     'game_assets/runtime/audio/sfx/footstep_wood_006_oneshot.ogg',
