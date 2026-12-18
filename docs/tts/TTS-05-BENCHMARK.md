@@ -1,0 +1,79 @@
+# TTS-05 – Zugang, Lizenz, Benchmark und Runner
+
+Stand: 2026-12-18. Dieser Workstream ist P1 und nicht release-blockierend.
+
+## A01 – Zugang und Modellvergleich
+
+| Kandidat | Modellbasis | HF-Metadaten-Lizenz | HF-Gate | Deutsch / Hinweise | Entscheidung |
+| --- | --- | --- | --- | --- | --- |
+| SebastianBodza/Kartoffelbox-v0.1 | ResembleAI/Chatterbox Standard | MIT | auto-gated | Deutscher Fine-Tune; Model Card nennt Entwicklungsstand und 600k Trainingssamples. v0.2-Vokalausdrücke sind Preview/experimentell. | Qualitätskandidat, bis HF-Zugriff freigeschaltet ist blockiert. |
+| SebastianBodza/Kartoffelbox_Turbo | ResembleAI/Chatterbox-Turbo | CC-BY-4.0 | auto-gated | 350M-Basis; Model Card sagt ausdrücklich, dass Training nach Loss-Divergenz abgebrochen wurde und Paralinguistic Tags wahrscheinlich nicht unterstützt werden. | Kein MVP-Favorit; separate Lizenzprüfung und Hörtest nötig. |
+| ResembleAI/chatterbox (Multilingual) | offizielles Chatterbox Multilingual | MIT | nicht gated | 23 Sprachen inkl. Deutsch; aktuelles Model Card beschreibt V3 als neuere multilingual Basis. | Fallback-Kandidat ohne Kartoffelbox-Gate; DE-Qualität noch nicht auditiert. |
+
+HF-Repository-Metadaten zuletzt live abgefragt: v0.1 gated=auto, license=mit, usedStorage≈7.50 GB; Turbo gated=auto, license=cc-by-4.0, usedStorage≈31.63 GB; offizielles Chatterbox gated=false, license=mit.
+
+**Reproduzierter Blocker:** GitHub Actions Run 50265203687 / Run #89, Job 155033395874, Step „Generate MP3 files“ scheitert mit huggingface_hub.errors.GatedRepoError: 403 Client Error; HF sagt, dass das Repository eingeschränkt ist und der Token nicht auf der autorisierten Liste steht. Das Basismodell und die Python-Abhängigkeiten wurden zuvor geladen/installiert. Kein unveränderter Token-Retry.
+
+**Nutzeraktion für Kartoffelbox:** Mit dem eigenen HF-Konto auf der Modellseite anmelden und Zugriff anfragen/Terms akzeptieren. Danach einen HF-Token mit Read-Rechten als GitHub Actions Secret HF_TOKEN hinterlegen/aktualisieren. Token niemals in Chat, Commit oder Logs einfügen. Die Freischaltung muss über einen kontrollierten Zugriffstest bestätigt werden.
+
+**Lizenzhinweis:** Die HF-Metadaten deklarieren die genannten Modelllizenzen. Das ersetzt keine Prüfung von Trainingsdaten, Referenzstimmen, Sprecherrechten oder etwaigen Drittkomponenten. Insbesondere Turbo ist nicht MIT. Keine Referenzstimme ohne dokumentierte Einwilligung/Nutzungsrechte verwenden.
+
+## A02 – Hörbenchmark (noch nicht generiert)
+
+Es werden keine Audiodateien erzeugt, solange Zugriff, Lizenzprüfung und Nutzerfreigabe fehlen. Der Benchmark ist als kontrollierter Hörvergleich vorbereitet:
+
+### Stimmensatz
+Drei deutlich unterschiedliche, rechtmäßig nutzbare deutsche Referenzstimmen:
+- de_voice_a: männlich, mittlere bis tiefe Lage, ruhig/warm.
+- de_voice_b: weiblich, mittlere Lage, klar/lebendig.
+- de_voice_c: männlich oder weiblich, höhere Lage bzw. markant anderer Klang als A/B.
+
+Die Beschreibungen sind Auswahlziele, keine Behauptung über bereits vorhandene Stimmen. Referenzdateien und Sprecher-Einwilligungen fehlen noch; vorliegende Referenzdateien nicht voraussetzen.
+
+### Identische Testtexte
+1. Alltag/Prosodie: „Willkommen zurück. Wir prüfen gemeinsam den nächsten Schritt und nehmen uns dafür die nötige Zeit.“
+2. Zahlen/Aussprache: „Die Temperatur liegt bei zweiundzwanzig Komma fünf Grad. Die Luftfeuchtigkeit beträgt fünfundfünfzig Prozent.“
+3. Warnung: „Achtung: Der Filter ist ausgefallen. Bitte prüfe die Abluft, bevor du weitermachst.“
+
+### Vergleichsmatrix
+- **Stimmenvergleich:** alle drei Stimmen × alle drei Texte × neutrales Profil.
+- **Emotionsvergleich:** eine nach Stimmvergleich ausgewählte Stimme × identischer Warn-/Dialogtext in neutral, freundlich-ermutigend, neugierig-überrascht, besorgt-ernst und bestimmt-ärgerlich.
+- **Vokal-Tag-Test:** separat und einzeln <haha>, <chuckle>, <wow>, <hmm_neugierig>, <hmph>, <huh>, <ohhh>. Keine Tags als erfolgreich werten, bevor ein echter Clip hörbar geprüft wurde.
+
+**Wichtige Trennung:** exaggeration und cfg_weight sind Intensitäts-/Sampling-Regler, keine garantierten Emotion-Klassen. Die Tags aus Kartoffelbox v0.2 sind laut Model Card Preview-Funktionen; sie werden separat bewertet und nicht als allgemeine Emotionssteuerung verkauft. Turbo unterstützt die Kartoffelbox-v0.2-Tags laut Modellkarte wahrscheinlich nicht.
+
+### Bewertungsbogen (je Clip, 1–5)
+Natürlichkeit, Verständlichkeit, Stimmkonsistenz, Emotionserkennbarkeit, deutsche Aussprache, Prosodie/Tempo. Zusätzlich binär: Artefakte, Auslassungen/Wiederholungen, falsche Zahlen/Aussprache. Technische Kennzahlen: Modell-Ladezeit, Generierungszeit, Audiodauer, Echtzeitfaktor, Dateigröße, Fehlerstatus. Ziel ist eine kleine Auswahl von 2–3 Stimmen, nicht eine große Stimmenbibliothek.
+
+## A03 – Action-Runner
+
+audio/voice_samples/tts_action_runner.py stellt einen schlanken, backend-neutralen Batch-Runner bereit:
+- JSON-Matrix mit voiceId, text, emotion, output_format und beliebigen zusätzlichen Modell-/Profilfeldern.
+- deterministischer Cache-Key über alle Jobdaten außer Job-ID und Ausgabeziel;
+- Resume über vorhandene Cache-Artefakte;
+- jeder Job wird isoliert ausgeführt; Fehler stoppen den Batch nicht;
+- pro Job ein Log, SHA-256 und Laufzeit; run_manifest.json wird nach jedem Job atomar aktualisiert;
+- --dry-run validiert und zeigt den Plan ohne Audio-Generierung;
+- Backend wird als argv ohne Shell ausgeführt und erhält einen JSON-Job über stdin; es muss die Datei an output_path schreiben.
+
+Beispiel:
+```bash
+python audio/voice_samples/tts_action_runner.py \
+  --manifest audio/voice_samples/tts_benchmark_jobs.json \
+  --backend python path/to/approved_backend_adapter.py \
+  --dry-run
+```
+
+Der vorhandene generate_kartoffelbox.py ist **noch kein Runner-Backend**: Er liest eine globale input.txt, hat keinen per-job voiceId-/Referenzpfad-Vertrag und verarbeitet einen Batch als Ganzes. Ein Adapter wird erst nach geklärtem Modellzugang und bestätigter Modell-/Voice-Auswahl ergänzt; aktuell keine Audio-Produktion.
+
+## Offene Nutzerentscheidungen
+1. HF-Zugriff auf Kartoffelbox v0.1 beantragen/freischalten und Secret HF_TOKEN aktualisieren.
+2. Drei Referenzstimmen mit dokumentierten Nutzungsrechten bereitstellen oder ausdrücklich erlauben, nur die vorhandenen Modell-Demos als erste Vorprüfung zu nutzen.
+3. Vor dem ersten echten Benchmark-Run ausdrückliche Freigabe erteilen.
+
+## Reproduzierbare lokale Prüfung
+
+```bash
+python -m unittest audio/voice_samples/test_tts_action_runner.py -v
+python audio/voice_samples/tts_action_runner.py --manifest audio/voice_samples/tts_benchmark_jobs.json --backend python path/to/approved_backend_adapter.py --dry-run
+```
