@@ -1799,4 +1799,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get ebook_portrait_hint =>
       'Für die schriftliche Leseansicht wird das Gerät ins Hochformat gedreht. Beim Verlassen kehrt das Spiel ins Querformat zurück.';
+
+  @override
+  String get dmi_growshop_remove_equipment => 'Entfernen';
+
+  @override
+  String get dmi_growshop_equipment_removed =>
+      'Ausrüstung wurde aus dem Growzelt entfernt.';
 }
