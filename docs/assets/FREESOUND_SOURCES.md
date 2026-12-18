@@ -156,7 +156,6 @@ This replaces the SFXMint research pass. **SFXMint is excluded completely.** Sea
 | UI error | Tissman – ui error1 | 3.085 s, WAV, 44.1 kHz/24-bit, stereo; explicit GUI error cue; CC0 | https://freesound.org/people/Tissman/sounds/563583/ |
 | UI error alternate | Breviceps – Error Signal 1 | 0.551 s, WAV, 44.1 kHz/16-bit, stereo; short old-school error signal; CC0 | https://freesound.org/people/Breviceps/sounds/445976/ |
 | Level-up | Beetlemuse – Level Up / Mission Complete | 3.430 s, WAV, 44.1 kHz/16-bit, stereo; explicitly intended for game level-up; CC0 | https://freesound.org/people/Beetlemuse/sounds/528958/ |
-| Level-up alternate | ImATaco – Level Up | 1.314 s, WAV, 44.1 kHz/16-bit, mono; retro 8-bit cue; license page indicates CC BY 4.0, so use only with attribution if selected | https://freesound.org/people/ImATaco/sounds/652330/ |
 
 ### Filter exclusions and unresolved checks
 
