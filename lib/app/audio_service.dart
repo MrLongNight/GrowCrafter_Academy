@@ -48,15 +48,95 @@ enum AudioCue {
     'game_assets/runtime/audio/sfx/plant_seed_oneshot.ogg',
   ]),
 
-  /// Pruning scissors during harvest.
+  /// Pruning scissors during harvest; rotates original takes before legacy fallbacks.
   harvestSnip(<String>[
+    'game_assets/runtime/audio/sfx/pruning_shear_snip_01_oneshot.ogg',
+    'game_assets/runtime/audio/sfx/pruning_shear_snip_02_oneshot.ogg',
+    'game_assets/runtime/audio/sfx/pruning_shear_snip_03_oneshot.ogg',
     'game_assets/runtime/audio/sfx/pruning_shear_snip_oneshot.ogg',
     'game_assets/runtime/audio/sfx/scissors_snip_oneshot.ogg',
   ]),
 
   /// Applying liquid fertilizer.
   fertilizerPour(<String>[
+    'game_assets/runtime/audio/sfx/fertilizer_dose_oneshot.ogg',
     'game_assets/runtime/audio/sfx/fertilizer_pour_oneshot.ogg',
+  ]),
+
+  /// Zipper direction and length are separate, triggerable interactions.
+  tentZipOpen(<String>[
+    'game_assets/runtime/audio/sfx/tent_zipper_open_short_oneshot.ogg',
+    'game_assets/runtime/audio/sfx/tent_zipper_open_long_oneshot.ogg',
+  ]),
+  tentZipClose(<String>[
+    'game_assets/runtime/audio/sfx/tent_zipper_close_short_oneshot.ogg',
+    'game_assets/runtime/audio/sfx/tent_zipper_close_long_oneshot.ogg',
+  ]),
+  tentFabricRustle(<String>[
+    'game_assets/runtime/audio/sfx/tent_fabric_rustle_oneshot.ogg',
+  ]),
+  tentVelcroDetach(<String>[
+    'game_assets/runtime/audio/sfx/tent_velcro_detach_oneshot.ogg',
+  ]),
+  tentVelcroAttach(<String>[
+    'game_assets/runtime/audio/sfx/tent_velcro_attach_oneshot.ogg',
+  ]),
+  clipFanStart(<String>[
+    'game_assets/runtime/audio/sfx/clip_fan_start_oneshot.ogg',
+  ]),
+  clipFanStop(<String>[
+    'game_assets/runtime/audio/sfx/clip_fan_stop_oneshot.ogg',
+  ]),
+  clipFanTransitionUp(<String>[
+    'game_assets/runtime/audio/sfx/clip_fan_transition_up_oneshot.ogg',
+  ]),
+  clipFanTransitionDown(<String>[
+    'game_assets/runtime/audio/sfx/clip_fan_transition_down_oneshot.ogg',
+  ]),
+  exhaustFanStart(<String>[
+    'game_assets/runtime/audio/sfx/exhaust_fan_start_oneshot.ogg',
+  ]),
+  exhaustFanStop(<String>[
+    'game_assets/runtime/audio/sfx/exhaust_fan_stop_oneshot.ogg',
+  ]),
+  exhaustFanTransitionUp(<String>[
+    'game_assets/runtime/audio/sfx/exhaust_fan_transition_up_oneshot.ogg',
+  ]),
+  exhaustFanTransitionDown(<String>[
+    'game_assets/runtime/audio/sfx/exhaust_fan_transition_down_oneshot.ogg',
+  ]),
+  waterStart(<String>[
+    'game_assets/runtime/audio/sfx/water_start_oneshot.ogg',
+  ]),
+  waterPourSegment(<String>[
+    'game_assets/runtime/audio/sfx/water_pour_segment_01_oneshot.ogg',
+    'game_assets/runtime/audio/sfx/water_pour_segment_02_oneshot.ogg',
+    'game_assets/runtime/audio/sfx/water_pour_segment_03_oneshot.ogg',
+  ]),
+  waterStop(<String>[
+    'game_assets/runtime/audio/sfx/water_stop_oneshot.ogg',
+  ]),
+  waterOnSoil(<String>[
+    'game_assets/runtime/audio/sfx/water_on_soil_oneshot.ogg',
+  ]),
+  waterDrop(<String>[
+    'game_assets/runtime/audio/sfx/water_drop_01_oneshot.ogg',
+    'game_assets/runtime/audio/sfx/water_drop_02_oneshot.ogg',
+  ]),
+  controllerButton(<String>[
+    'game_assets/runtime/audio/sfx/controller_button_oneshot.ogg',
+  ]),
+  controllerRotaryDetent(<String>[
+    'game_assets/runtime/audio/sfx/controller_rotary_detent_oneshot.ogg',
+  ]),
+  controllerConfirmBeep(<String>[
+    'game_assets/runtime/audio/sfx/controller_confirm_beep_oneshot.ogg',
+  ]),
+  controllerWarningBeep(<String>[
+    'game_assets/runtime/audio/sfx/controller_warning_beep_oneshot.ogg',
+  ]),
+  controllerRelay(<String>[
+    'game_assets/runtime/audio/sfx/controller_relay_oneshot.ogg',
   ]),
 
   /// Wooden-floor footsteps with several selectable takes.

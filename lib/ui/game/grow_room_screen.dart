@@ -243,8 +243,8 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                 padding: const EdgeInsets.all(12),
                 child: TentInteriorStage(
                   plantCount: plants.length,
-                  onOpenTent: () => widget.onPlayAudio?.call(AudioCue.tentZip),
-                  onCloseTent: () => widget.onPlayAudio?.call(AudioCue.tentZip),
+                  onOpenTent: () => widget.onPlayAudio?.call(AudioCue.tentZipOpen),
+                  onCloseTent: () => widget.onPlayAudio?.call(AudioCue.tentZipClose),
                   onZoneSelected: (zone) =>
                       _onTentZoneSelected(zone, game, climate),
                 ),

@@ -476,9 +476,9 @@ void main() {
     final cues = <AudioCue>[];
     await pumpGrowRoom(tester, onPlayAudio: cues.add);
 
-    expect(cues, isNot(contains(AudioCue.tentZip)));
+    expect(cues, isNot(contains(AudioCue.tentZipOpen)));\n    expect(cues, isNot(contains(AudioCue.tentZipClose)));
     await openTentZone(tester, 'floorPots');
-    expect(cues, contains(AudioCue.tentZip));
+    expect(cues, contains(AudioCue.tentZipOpen));
 
     final waterBtn = find.byKey(const Key('grow-water-plant-1'));
     await tester.ensureVisible(waterBtn);
@@ -493,7 +493,7 @@ void main() {
     final closeTent = find.byKey(const Key('tent-close'));
     await tester.tap(closeTent);
     await tester.pump(const Duration(milliseconds: 300));
-    expect(cues.where((cue) => cue == AudioCue.tentZip).length, 2);
+    expect(cues, contains(AudioCue.tentZipClose));
     // The lamp zone is only available after reopening the tent.
     await tester.tap(find.byKey(const Key('tent-open')));
     await tester.pumpAndSettle();

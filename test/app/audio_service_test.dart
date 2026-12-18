@@ -78,6 +78,52 @@ void main() {
     },
   );
 
+  test('resolves original P0 interaction cue candidates', () {
+    final service = AudioService(
+      backend: _Fake(),
+      availableAssets: {
+        'game_assets/runtime/audio/sfx/tent_zipper_open_short_oneshot.ogg',
+        'game_assets/runtime/audio/sfx/tent_zipper_close_short_oneshot.ogg',
+        'game_assets/runtime/audio/sfx/tent_fabric_rustle_oneshot.ogg',
+        'game_assets/runtime/audio/sfx/tent_velcro_detach_oneshot.ogg',
+        'game_assets/runtime/audio/sfx/tent_velcro_attach_oneshot.ogg',
+        'game_assets/runtime/audio/sfx/clip_fan_start_oneshot.ogg',
+        'game_assets/runtime/audio/sfx/exhaust_fan_transition_up_oneshot.ogg',
+        'game_assets/runtime/audio/sfx/water_pour_segment_02_oneshot.ogg',
+        'game_assets/runtime/audio/sfx/controller_relay_oneshot.ogg',
+        'game_assets/runtime/audio/sfx/controller_warning_beep_oneshot.ogg',
+        'game_assets/runtime/audio/sfx/pruning_shear_snip_02_oneshot.ogg',
+        'game_assets/runtime/audio/sfx/fertilizer_dose_oneshot.ogg',
+      },
+    );
+
+    expect(service.resolveCuePath(AudioCue.tentZipOpen),
+        'game_assets/runtime/audio/sfx/tent_zipper_open_short_oneshot.ogg');
+    expect(service.resolveCuePath(AudioCue.tentZipClose),
+        'game_assets/runtime/audio/sfx/tent_zipper_close_short_oneshot.ogg');
+    expect(service.resolveCuePath(AudioCue.tentFabricRustle),
+        'game_assets/runtime/audio/sfx/tent_fabric_rustle_oneshot.ogg');
+    expect(service.resolveCuePath(AudioCue.tentVelcroDetach),
+        'game_assets/runtime/audio/sfx/tent_velcro_detach_oneshot.ogg');
+    expect(service.resolveCuePath(AudioCue.tentVelcroAttach),
+        'game_assets/runtime/audio/sfx/tent_velcro_attach_oneshot.ogg');
+    expect(service.resolveCuePath(AudioCue.clipFanStart),
+        'game_assets/runtime/audio/sfx/clip_fan_start_oneshot.ogg');
+    expect(service.resolveCuePath(AudioCue.exhaustFanTransitionUp),
+        'game_assets/runtime/audio/sfx/exhaust_fan_transition_up_oneshot.ogg');
+    expect(service.resolveCuePath(AudioCue.waterPourSegment),
+        'game_assets/runtime/audio/sfx/water_pour_segment_02_oneshot.ogg');
+    expect(service.resolveCuePath(AudioCue.controllerRelay),
+        'game_assets/runtime/audio/sfx/controller_relay_oneshot.ogg');
+    expect(service.resolveCuePath(AudioCue.controllerWarningBeep),
+        'game_assets/runtime/audio/sfx/controller_warning_beep_oneshot.ogg');
+    expect(service.resolveCuePath(AudioCue.harvestSnip),
+        'game_assets/runtime/audio/sfx/pruning_shear_snip_02_oneshot.ogg');
+    expect(service.resolveCuePath(AudioCue.fertilizerPour),
+        'game_assets/runtime/audio/sfx/fertilizer_dose_oneshot.ogg');
+    service.dispose();
+  });
+
   test(
     'uses the short water splash cue rather than the long water pour',
     () async {
