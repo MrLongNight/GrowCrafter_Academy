@@ -56,6 +56,24 @@ class CityMapImportTests(unittest.TestCase):
             self.assertEqual(result["asset_count"], 15)
             self.assertEqual({item["asset_id"] for item in result["assets"]}, set(ASSET_SPECS))
 
+    def test_accepts_jpeg_compression_near_black_screen_fx_background(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            source = self.make_package(base / "source")
+            spec = ASSET_SPECS["l4_fx_night"]
+            Image.new("RGB", (320, 180), (1, 1, 1)).save(source / spec["source_filename"], quality=95)
+            result = validate_and_import(source, base / "game_assets", dry_run=True)
+            self.assertEqual(result["asset_count"], 15)
+
+    def test_rejects_non_black_screen_fx_background(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            source = self.make_package(base / "source")
+            spec = ASSET_SPECS["l4_fx_night"]
+            Image.new("RGB", (320, 180), (24, 24, 24)).save(source / spec["source_filename"])
+            with self.assertRaisesRegex(ValueError, "black background for Screen blending"):
+                validate_and_import(source, base / "game_assets", dry_run=True)
+
     def test_accepts_packed_magenta_atlases_that_are_not_uniform_tiles(self):
         with tempfile.TemporaryDirectory() as temp:
             base = Path(temp)
