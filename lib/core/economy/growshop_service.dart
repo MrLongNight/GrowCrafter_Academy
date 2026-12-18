@@ -172,6 +172,13 @@ final class GrowshopService {
         failure: GrowshopFailure.unknownProduct,
       );
     }
+    if (!mapEntry.mvpActive) {
+      return GrowshopResult(
+        state: state,
+        succeeded: false,
+        failure: GrowshopFailure.notActiveInMvp,
+      );
+    }
     if (!mapEntry.isEquipable) {
       return GrowshopResult(
         state: state,

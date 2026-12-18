@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "source_catalog": "assets/data/growshop_catalog.json",
   "entries": [
     {
@@ -12,7 +12,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Indoor-Sicherheitsset; Lagerkomponenten eines Kombi-Sets bleiben Bestandteil des Bundles."
+      "notes": "Indoor-Sicherheitsset; Lagerkomponenten eines Kombi-Sets bleiben Bestandteil des Bundles.",
+      "use_case": "security",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "sec_t1_02",
@@ -24,7 +27,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Indoor-Sicherheitsset; Lagerkomponenten eines Kombi-Sets bleiben Bestandteil des Bundles."
+      "notes": "Indoor-Sicherheitsset; Lagerkomponenten eines Kombi-Sets bleiben Bestandteil des Bundles.",
+      "use_case": "security",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "sec_t1_03",
@@ -36,7 +42,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Indoor-Sicherheitsset; Lagerkomponenten eines Kombi-Sets bleiben Bestandteil des Bundles."
+      "notes": "Indoor-Sicherheitsset; Lagerkomponenten eines Kombi-Sets bleiben Bestandteil des Bundles.",
+      "use_case": "security",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "sec_t1_out_01",
@@ -48,7 +57,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Outdoor-Schutzkomponente; kein Indoor-Zelt-Slot."
+      "notes": "Outdoor-Schutzkomponente; kein Indoor-Zelt-Slot.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "sec_t1_out_02",
@@ -60,7 +72,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Outdoor-Schutzkomponente; kein Indoor-Zelt-Slot."
+      "notes": "Outdoor-Schutzkomponente; kein Indoor-Zelt-Slot.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "sec_t1_out_03",
@@ -72,7 +87,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Outdoor-Schutzkomponente; kein Indoor-Zelt-Slot."
+      "notes": "Outdoor-Schutzkomponente; kein Indoor-Zelt-Slot.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "tent_t1_01",
@@ -84,7 +102,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet.",
+      "use_case": "grow_space",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "tent_t1_02",
@@ -96,7 +117,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet.",
+      "use_case": "grow_space",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "tent_t1_03",
@@ -108,7 +132,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet.",
+      "use_case": "grow_space",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "tent_t2_01",
@@ -120,7 +147,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet.",
+      "use_case": "grow_space",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "tent_t2_02",
@@ -132,7 +162,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet.",
+      "use_case": "grow_space",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "tent_t2_03",
@@ -144,7 +177,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet.",
+      "use_case": "grow_space",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "tent_t3_01",
@@ -156,7 +192,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet.",
+      "use_case": "grow_space",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "tent_t3_02",
@@ -168,7 +207,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet.",
+      "use_case": "grow_space",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "tent_t3_03",
@@ -180,7 +222,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet.",
+      "use_case": "grow_space",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "out_sh_t2_01",
@@ -192,7 +237,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Outdoor-Struktur/Schutz, kein Indoor-Zelt."
+      "notes": "Outdoor-Struktur/Schutz, kein Indoor-Zelt.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "out_sh_t2_02",
@@ -204,7 +252,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Outdoor-Struktur/Schutz, kein Indoor-Zelt."
+      "notes": "Outdoor-Struktur/Schutz, kein Indoor-Zelt.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "out_sh_t2_03",
@@ -216,7 +267,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Outdoor-Struktur/Schutz, kein Indoor-Zelt."
+      "notes": "Outdoor-Struktur/Schutz, kein Indoor-Zelt.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "out_sh_t3_01",
@@ -228,7 +282,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Outdoor-Struktur/Schutz, kein Indoor-Zelt."
+      "notes": "Outdoor-Struktur/Schutz, kein Indoor-Zelt.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "out_sh_t3_02",
@@ -240,7 +297,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Outdoor-Struktur/Schutz, kein Indoor-Zelt."
+      "notes": "Outdoor-Struktur/Schutz, kein Indoor-Zelt.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "led_t1_01",
@@ -252,7 +312,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet.",
+      "use_case": "lighting",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "led_t1_02",
@@ -264,7 +327,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet.",
+      "use_case": "lighting",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "led_t1_03",
@@ -276,7 +342,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet.",
+      "use_case": "lighting",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "led_acc_t1_01",
@@ -289,7 +358,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Zeitschaltuhr plus Aufhängungszubehör."
+      "notes": "Zeitschaltuhr plus Aufhängungszubehör.",
+      "use_case": "automation",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "led_acc_t1_02",
@@ -302,7 +374,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Zeitschaltuhr plus Aufhängungszubehör."
+      "notes": "Zeitschaltuhr plus Aufhängungszubehör.",
+      "use_case": "automation",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "led_t2_01",
@@ -314,7 +389,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet.",
+      "use_case": "lighting",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "led_t2_02",
@@ -326,7 +404,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet.",
+      "use_case": "lighting",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "led_t2_03",
@@ -338,7 +419,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet.",
+      "use_case": "lighting",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "led_t3_01",
@@ -350,7 +434,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet.",
+      "use_case": "lighting",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "led_t3_02",
@@ -362,7 +449,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet.",
+      "use_case": "lighting",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "led_t3_03",
@@ -374,7 +464,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet.",
+      "use_case": "lighting",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "vent_t1_01",
@@ -388,7 +481,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Komplettset enthält Abluft, Filter und Clip-Umluft."
+      "notes": "Komplettset enthält Abluft, Filter und Clip-Umluft.",
+      "use_case": "air_management",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "vent_t1_02",
@@ -402,7 +498,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Komplettset enthält Abluft, Filter und Clip-Umluft."
+      "notes": "Komplettset enthält Abluft, Filter und Clip-Umluft.",
+      "use_case": "air_management",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "vent_t1_03",
@@ -416,7 +515,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Komplettset enthält Abluft, Filter und Clip-Umluft."
+      "notes": "Komplettset enthält Abluft, Filter und Clip-Umluft.",
+      "use_case": "air_management",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "vent_t2_01",
@@ -429,7 +531,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Abluftgerät mit zusätzlicher Umluftkomponente."
+      "notes": "Abluftgerät mit zusätzlicher Umluftkomponente.",
+      "use_case": "air_management",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "vent_t2_02",
@@ -442,7 +547,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Abluftgerät mit zusätzlicher Umluftkomponente."
+      "notes": "Abluftgerät mit zusätzlicher Umluftkomponente.",
+      "use_case": "air_management",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "vent_t2_03",
@@ -454,7 +562,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet.",
+      "use_case": "air_management",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "akf_t2_01",
@@ -466,7 +577,10 @@
       "consumable_unit_type": "pieces",
       "consumable_units_per_pack": 3,
       "mvp_active": true,
-      "notes": "3 Vorfilter; genaue Standzeit nicht als Packungsmenge modelliert."
+      "notes": "3 Vorfilter; genaue Standzeit nicht als Packungsmenge modelliert.",
+      "use_case": "air_management",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "akf_t2_02",
@@ -478,7 +592,10 @@
       "consumable_unit_type": "pieces",
       "consumable_units_per_pack": 1,
       "mvp_active": true,
-      "notes": "Ein Filter-/Hygiene-Set; genaue Stückzahl des Hygiene-Zubehörs nicht ausgewiesen."
+      "notes": "Ein Filter-/Hygiene-Set; genaue Stückzahl des Hygiene-Zubehörs nicht ausgewiesen.",
+      "use_case": "air_management",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "akf_t2_03",
@@ -490,7 +607,10 @@
       "consumable_unit_type": "pieces",
       "consumable_units_per_pack": 1,
       "mvp_active": true,
-      "notes": "Ein Nachfüllfilter; Füllmasse nicht angegeben."
+      "notes": "Ein Nachfüllfilter; Füllmasse nicht angegeben.",
+      "use_case": "air_management",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "vent_t3_01",
@@ -502,7 +622,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet.",
+      "use_case": "air_management",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "vent_t3_02",
@@ -515,7 +638,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Abluftgerät mit zusätzlicher Umluftkomponente."
+      "notes": "Abluftgerät mit zusätzlicher Umluftkomponente.",
+      "use_case": "air_management",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "vent_t3_03",
@@ -527,7 +653,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet.",
+      "use_case": "air_management",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "soil_t1_01",
@@ -539,7 +668,10 @@
       "consumable_unit_type": "liters",
       "consumable_units_per_pack": 40,
       "mvp_active": true,
-      "notes": "40 L Erde; zusätzlich drei 11-L-Töpfe im Bundle, die Laufzeit muss Bundle-Bestandteile trennen."
+      "notes": "40 L Erde; zusätzlich drei 11-L-Töpfe im Bundle, die Laufzeit muss Bundle-Bestandteile trennen.",
+      "use_case": "plant_container",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "soil_t1_02",
@@ -551,7 +683,10 @@
       "consumable_unit_type": "liters",
       "consumable_units_per_pack": 50,
       "mvp_active": true,
-      "notes": "50 L LightMix; zusätzlich drei Töpfe und Mini-Gewächshaus im Bundle."
+      "notes": "50 L LightMix; zusätzlich drei Töpfe und Mini-Gewächshaus im Bundle.",
+      "use_case": "plant_container",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "soil_t1_03",
@@ -563,7 +698,10 @@
       "consumable_unit_type": "liters",
       "consumable_units_per_pack": 50,
       "mvp_active": true,
-      "notes": "50 L Erde; zusätzlich drei 15-L-Töpfe im Bundle."
+      "notes": "50 L Erde; zusätzlich drei 15-L-Töpfe im Bundle.",
+      "use_case": "plant_container",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "soil_t2_01",
@@ -576,7 +714,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Topf-/Substrat- bzw. Schutzkomponenten im Paket."
+      "notes": "Topf-/Substrat- bzw. Schutzkomponenten im Paket.",
+      "use_case": "plant_container",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "soil_t2_02",
@@ -589,7 +730,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Topf-/Substrat- bzw. Schutzkomponenten im Paket."
+      "notes": "Topf-/Substrat- bzw. Schutzkomponenten im Paket.",
+      "use_case": "plant_container",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "soil_t2_03",
@@ -602,7 +746,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Topf-/Substrat- bzw. Schutzkomponenten im Paket."
+      "notes": "Topf-/Substrat- bzw. Schutzkomponenten im Paket.",
+      "use_case": "plant_container",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "out_soil_t1_01",
@@ -614,7 +761,10 @@
       "consumable_unit_type": "liters",
       "consumable_units_per_pack": 60,
       "mvp_active": false,
-      "notes": "60 L Balkon-Erde; zusätzlich drei Kübel."
+      "notes": "60 L Balkon-Erde; zusätzlich drei Kübel.",
+      "use_case": "plant_container",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "out_soil_t1_02",
@@ -626,7 +776,10 @@
       "consumable_unit_type": "pieces",
       "consumable_units_per_pack": 1,
       "mvp_active": false,
-      "notes": "Drainage- und Erdmenge nicht ausgewiesen; als ein Bundle-Pack geführt."
+      "notes": "Drainage- und Erdmenge nicht ausgewiesen; als ein Bundle-Pack geführt.",
+      "use_case": "plant_container",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "out_soil_t1_03",
@@ -639,7 +792,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Topf-/Substrat- bzw. Schutzkomponenten im Paket."
+      "notes": "Topf-/Substrat- bzw. Schutzkomponenten im Paket.",
+      "use_case": "plant_container",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "out_care_t2_01",
@@ -651,7 +807,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Outdoor- oder Bewässerungs-/Strukturzubehör; keine eindeutige Einzelplatzierung."
+      "notes": "Outdoor- oder Bewässerungs-/Strukturzubehör; keine eindeutige Einzelplatzierung.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "out_care_t3_01",
@@ -663,7 +822,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Outdoor- oder Bewässerungs-/Strukturzubehör; keine eindeutige Einzelplatzierung."
+      "notes": "Outdoor- oder Bewässerungs-/Strukturzubehör; keine eindeutige Einzelplatzierung.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "ls_t1_01",
@@ -675,7 +837,10 @@
       "consumable_unit_type": "liters",
       "consumable_units_per_pack": 50,
       "mvp_active": false,
-      "notes": "Explizite Gebindegröße 50 L."
+      "notes": "Explizite Gebindegröße 50 L.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "ls_t1_02",
@@ -687,7 +852,10 @@
       "consumable_unit_type": "liters",
       "consumable_units_per_pack": 60,
       "mvp_active": false,
-      "notes": "Explizite Gebindegröße 60 L."
+      "notes": "Explizite Gebindegröße 60 L.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "ls_t1_03",
@@ -700,7 +868,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Drei Töpfe plus Pflege-/Bewässerungskomponenten."
+      "notes": "Drei Töpfe plus Pflege-/Bewässerungskomponenten.",
+      "use_case": "plant_container",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "ls_t1_out_01",
@@ -712,7 +883,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Boden-/Beet-System oder Zubehör; keine einzelne Equipment-Komponente."
+      "notes": "Boden-/Beet-System oder Zubehör; keine einzelne Equipment-Komponente.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "ls_t1_out_02",
@@ -724,7 +898,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Boden-/Beet-System oder Zubehör; keine einzelne Equipment-Komponente."
+      "notes": "Boden-/Beet-System oder Zubehör; keine einzelne Equipment-Komponente.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "ls_t2_01",
@@ -736,7 +913,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Boden-/Beet-System oder Zubehör; keine einzelne Equipment-Komponente."
+      "notes": "Boden-/Beet-System oder Zubehör; keine einzelne Equipment-Komponente.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "ls_t2_02",
@@ -748,7 +928,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Boden-/Beet-System oder Zubehör; keine einzelne Equipment-Komponente."
+      "notes": "Boden-/Beet-System oder Zubehör; keine einzelne Equipment-Komponente.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "ls_t2_03",
@@ -760,7 +943,10 @@
       "consumable_unit_type": "pieces",
       "consumable_units_per_pack": 1,
       "mvp_active": false,
-      "notes": "Mehrkomponenten-Mix ohne Gesamtvolumen/-masse; keine Menge schätzen."
+      "notes": "Mehrkomponenten-Mix ohne Gesamtvolumen/-masse; keine Menge schätzen.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "ls_t2_04",
@@ -772,7 +958,10 @@
       "consumable_unit_type": "liters",
       "consumable_units_per_pack": 40,
       "mvp_active": false,
-      "notes": "40 L Kompost-/Pflanzenkohle-Mix; Starter-Frass-Menge nicht ausgewiesen."
+      "notes": "40 L Kompost-/Pflanzenkohle-Mix; Starter-Frass-Menge nicht ausgewiesen.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "ls_t3_01",
@@ -784,7 +973,10 @@
       "consumable_unit_type": "liters",
       "consumable_units_per_pack": 20,
       "mvp_active": false,
-      "notes": "20 L Pflanzenkohle; Mineralmehl-Menge nicht ausgewiesen."
+      "notes": "20 L Pflanzenkohle; Mineralmehl-Menge nicht ausgewiesen.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "ls_t3_02",
@@ -796,7 +988,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Boden-/Beet-System oder Zubehör; keine einzelne Equipment-Komponente."
+      "notes": "Boden-/Beet-System oder Zubehör; keine einzelne Equipment-Komponente.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "ls_t3_03",
@@ -808,7 +1003,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Boden-/Beet-System oder Zubehör; keine einzelne Equipment-Komponente."
+      "notes": "Boden-/Beet-System oder Zubehör; keine einzelne Equipment-Komponente.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "sl_t1_01",
@@ -820,7 +1018,10 @@
       "consumable_unit_type": "liters",
       "consumable_units_per_pack": 70,
       "mvp_active": false,
-      "notes": "70 L Kokos; zwölf Steinwollewürfel zusätzlich, separat im Bundle-Parser behandeln."
+      "notes": "70 L Kokos; zwölf Steinwollewürfel zusätzlich, separat im Bundle-Parser behandeln.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "sl_t1_02",
@@ -832,7 +1033,10 @@
       "consumable_unit_type": "liters",
       "consumable_units_per_pack": 50,
       "mvp_active": false,
-      "notes": "50 L Kokos; Anzuchtwürfel zusätzlich, Stückzahl nicht ausgewiesen."
+      "notes": "50 L Kokos; Anzuchtwürfel zusätzlich, Stückzahl nicht ausgewiesen.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "sl_t1_03",
@@ -845,7 +1049,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Substrat-/Drainagepaket mit zusätzlicher Arbeits-/Systemkomponente."
+      "notes": "Substrat-/Drainagepaket mit zusätzlicher Arbeits-/Systemkomponente.",
+      "use_case": "plant_container",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "sl_t2_01",
@@ -857,7 +1064,10 @@
       "consumable_unit_type": "liters",
       "consumable_units_per_pack": 50,
       "mvp_active": false,
-      "notes": "Explizite Gebindegröße 50 L."
+      "notes": "Explizite Gebindegröße 50 L.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "sl_t2_02",
@@ -869,7 +1079,10 @@
       "consumable_unit_type": "pieces",
       "consumable_units_per_pack": 6,
       "mvp_active": false,
-      "notes": "Sechs Steinwolleblöcke; Zahl der Tropf-Spieße nicht ausgewiesen."
+      "notes": "Sechs Steinwolleblöcke; Zahl der Tropf-Spieße nicht ausgewiesen.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "sl_t2_03",
@@ -882,7 +1095,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Substrat-/Drainagepaket mit zusätzlicher Arbeits-/Systemkomponente."
+      "notes": "Substrat-/Drainagepaket mit zusätzlicher Arbeits-/Systemkomponente.",
+      "use_case": "plant_container",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "sl_t3_01",
@@ -894,7 +1110,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Substrat- oder Medienpaket; kein einzelnes Gerät."
+      "notes": "Substrat- oder Medienpaket; kein einzelnes Gerät.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "sl_t3_02",
@@ -906,7 +1125,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Substrat- oder Medienpaket; kein einzelnes Gerät."
+      "notes": "Substrat- oder Medienpaket; kein einzelnes Gerät.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "hr_t1_01",
@@ -918,7 +1140,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Hydro-/Aero-System als eigenständiges System; MVP-Utility-Platzierung."
+      "notes": "Hydro-/Aero-System als eigenständiges System; MVP-Utility-Platzierung.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "hr_t1_02",
@@ -930,7 +1155,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Hydro-/Aero-System als eigenständiges System; MVP-Utility-Platzierung."
+      "notes": "Hydro-/Aero-System als eigenständiges System; MVP-Utility-Platzierung.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "hr_t1_03",
@@ -942,7 +1170,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Hydro-/Aero-System als eigenständiges System; MVP-Utility-Platzierung."
+      "notes": "Hydro-/Aero-System als eigenständiges System; MVP-Utility-Platzierung.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "hr_t2_01",
@@ -954,7 +1185,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Hydro-/Aero-System als eigenständiges System; MVP-Utility-Platzierung."
+      "notes": "Hydro-/Aero-System als eigenständiges System; MVP-Utility-Platzierung.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "hr_t2_02",
@@ -966,7 +1200,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Hydro-/Aero-System als eigenständiges System; MVP-Utility-Platzierung."
+      "notes": "Hydro-/Aero-System als eigenständiges System; MVP-Utility-Platzierung.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "hr_t2_03",
@@ -978,7 +1215,10 @@
       "consumable_unit_type": "liters",
       "consumable_units_per_pack": 50,
       "mvp_active": false,
-      "notes": "50 L Hybrid-Substrat; Filtervlies zusätzlich."
+      "notes": "50 L Hybrid-Substrat; Filtervlies zusätzlich.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "hr_t3_01",
@@ -990,7 +1230,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Hydro-/Aero-System als eigenständiges System; MVP-Utility-Platzierung."
+      "notes": "Hydro-/Aero-System als eigenständiges System; MVP-Utility-Platzierung.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "hr_t3_02",
@@ -1002,7 +1245,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Hydro-/Aero-System als eigenständiges System; MVP-Utility-Platzierung."
+      "notes": "Hydro-/Aero-System als eigenständiges System; MVP-Utility-Platzierung.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "hr_t3_03",
@@ -1014,7 +1260,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Hydro-/Aero-System als eigenständiges System; MVP-Utility-Platzierung."
+      "notes": "Hydro-/Aero-System als eigenständiges System; MVP-Utility-Platzierung.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "ha_t1_01",
@@ -1026,7 +1275,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Hydro-/Aero-System als eigenständiges System; MVP-Utility-Platzierung."
+      "notes": "Hydro-/Aero-System als eigenständiges System; MVP-Utility-Platzierung.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "ha_t1_02",
@@ -1038,7 +1290,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Hydro-/Aero-System als eigenständiges System; MVP-Utility-Platzierung."
+      "notes": "Hydro-/Aero-System als eigenständiges System; MVP-Utility-Platzierung.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "ha_t2_01",
@@ -1050,7 +1305,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Hydro-/Aero-System als eigenständiges System; MVP-Utility-Platzierung."
+      "notes": "Hydro-/Aero-System als eigenständiges System; MVP-Utility-Platzierung.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "ha_t2_02",
@@ -1062,7 +1320,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Hydro-/Aero-System als eigenständiges System; MVP-Utility-Platzierung."
+      "notes": "Hydro-/Aero-System als eigenständiges System; MVP-Utility-Platzierung.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "ha_t2_03",
@@ -1074,7 +1335,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Hydro-/Aero-System als eigenständiges System; MVP-Utility-Platzierung."
+      "notes": "Hydro-/Aero-System als eigenständiges System; MVP-Utility-Platzierung.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "ha_t3_01",
@@ -1086,7 +1350,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Hydro-/Aero-System als eigenständiges System; MVP-Utility-Platzierung."
+      "notes": "Hydro-/Aero-System als eigenständiges System; MVP-Utility-Platzierung.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "ha_t3_02",
@@ -1098,7 +1365,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Hydro-/Aero-System als eigenständiges System; MVP-Utility-Platzierung."
+      "notes": "Hydro-/Aero-System als eigenständiges System; MVP-Utility-Platzierung.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "ha_t3_03",
@@ -1110,7 +1380,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Hydro-/Aero-System als eigenständiges System; MVP-Utility-Platzierung."
+      "notes": "Hydro-/Aero-System als eigenständiges System; MVP-Utility-Platzierung.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "nut_t1_01",
@@ -1122,7 +1395,10 @@
       "consumable_unit_type": "ml",
       "consumable_units_per_pack": 1000,
       "mvp_active": true,
-      "notes": "2 × 500 ml = 1.000 ml Gesamtvolumen."
+      "notes": "2 × 500 ml = 1.000 ml Gesamtvolumen.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "nut_t1_02",
@@ -1134,7 +1410,10 @@
       "consumable_unit_type": "ml",
       "consumable_units_per_pack": 2000,
       "mvp_active": true,
-      "notes": "2 × 1 L = 2.000 ml Gesamtvolumen."
+      "notes": "2 × 1 L = 2.000 ml Gesamtvolumen.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "nut_t1_03",
@@ -1146,7 +1425,10 @@
       "consumable_unit_type": "pieces",
       "consumable_units_per_pack": 1,
       "mvp_active": false,
-      "notes": "Ein 2-kg-Pelletgebinde; Masse wird mangels Gramm-Einheit als ein Pack geführt."
+      "notes": "Ein 2-kg-Pelletgebinde; Masse wird mangels Gramm-Einheit als ein Pack geführt.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "nut_t1_ls_01",
@@ -1158,7 +1440,10 @@
       "consumable_unit_type": "pieces",
       "consumable_units_per_pack": 1,
       "mvp_active": false,
-      "notes": "Ein 3-kg-Trockengebinde; Masse wird mangels Gramm-Einheit als ein Pack geführt."
+      "notes": "Ein 3-kg-Trockengebinde; Masse wird mangels Gramm-Einheit als ein Pack geführt.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "nut_t1_ls_02",
@@ -1170,7 +1455,10 @@
       "consumable_unit_type": "ml",
       "consumable_units_per_pack": 2000,
       "mvp_active": false,
-      "notes": "2 × 1 L = 2.000 ml Gesamtvolumen."
+      "notes": "2 × 1 L = 2.000 ml Gesamtvolumen.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "nut_t1_sl_01",
@@ -1182,7 +1470,10 @@
       "consumable_unit_type": "ml",
       "consumable_units_per_pack": 2000,
       "mvp_active": false,
-      "notes": "2 × 1 L = 2.000 ml Gesamtvolumen; Pipetten-Set zusätzlich."
+      "notes": "2 × 1 L = 2.000 ml Gesamtvolumen; Pipetten-Set zusätzlich.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "nut_t2_01",
@@ -1194,7 +1485,10 @@
       "consumable_unit_type": "pieces",
       "consumable_units_per_pack": 1,
       "mvp_active": true,
-      "notes": "Mehrkomponenten-Gebinde; Volumen/Masse nicht angegeben."
+      "notes": "Mehrkomponenten-Gebinde; Volumen/Masse nicht angegeben.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "nut_t2_02",
@@ -1206,7 +1500,10 @@
       "consumable_unit_type": "pieces",
       "consumable_units_per_pack": 1,
       "mvp_active": true,
-      "notes": "Mehrkomponenten-Gebinde; Volumen/Masse nicht angegeben."
+      "notes": "Mehrkomponenten-Gebinde; Volumen/Masse nicht angegeben.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "nut_t2_03",
@@ -1218,7 +1515,10 @@
       "consumable_unit_type": "pieces",
       "consumable_units_per_pack": 1,
       "mvp_active": false,
-      "notes": "Ein Produktgebinde; Volumen/Masse nicht angegeben."
+      "notes": "Ein Produktgebinde; Volumen/Masse nicht angegeben.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "nut_t2_out_01",
@@ -1230,7 +1530,10 @@
       "consumable_unit_type": "pieces",
       "consumable_units_per_pack": 1,
       "mvp_active": false,
-      "notes": "Ein 2,5-kg-Gebinde; Masse wird mangels Gramm-Einheit als ein Pack geführt."
+      "notes": "Ein 2,5-kg-Gebinde; Masse wird mangels Gramm-Einheit als ein Pack geführt.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "nut_t2_org_01",
@@ -1242,7 +1545,10 @@
       "consumable_unit_type": "pieces",
       "consumable_units_per_pack": 1,
       "mvp_active": false,
-      "notes": "Mehrkomponenten-Gebinde; Gesamtvolumen/Masse nicht angegeben."
+      "notes": "Mehrkomponenten-Gebinde; Gesamtvolumen/Masse nicht angegeben.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "nut_t2_bio_01",
@@ -1254,7 +1560,10 @@
       "consumable_unit_type": "pieces",
       "consumable_units_per_pack": 1,
       "mvp_active": false,
-      "notes": "Ein biologisches Kit; Einzelmengen nicht angegeben."
+      "notes": "Ein biologisches Kit; Einzelmengen nicht angegeben.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "nut_t2_bio_02",
@@ -1266,7 +1575,10 @@
       "consumable_unit_type": "pieces",
       "consumable_units_per_pack": 1,
       "mvp_active": false,
-      "notes": "Ein Produktgebinde; Volumen/Masse nicht angegeben."
+      "notes": "Ein Produktgebinde; Volumen/Masse nicht angegeben.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "nut_t3_01",
@@ -1278,7 +1590,10 @@
       "consumable_unit_type": "pieces",
       "consumable_units_per_pack": 1,
       "mvp_active": true,
-      "notes": "Ein Salz-Koffer; Einzelmengen nicht angegeben."
+      "notes": "Ein Salz-Koffer; Einzelmengen nicht angegeben.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "nut_t3_02",
@@ -1290,7 +1605,10 @@
       "consumable_unit_type": "pieces",
       "consumable_units_per_pack": 1,
       "mvp_active": false,
-      "notes": "Ein Produktgebinde; Volumen/Masse nicht angegeben."
+      "notes": "Ein Produktgebinde; Volumen/Masse nicht angegeben.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "nut_t3_03",
@@ -1302,7 +1620,10 @@
       "consumable_unit_type": "pieces",
       "consumable_units_per_pack": 1,
       "mvp_active": false,
-      "notes": "Ein Konsortium-Kit; Einzelmengen nicht angegeben."
+      "notes": "Ein Konsortium-Kit; Einzelmengen nicht angegeben.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "met_t1_01",
@@ -1314,7 +1635,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet.",
+      "use_case": "climate_measurement",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "met_t1_02",
@@ -1326,7 +1650,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet.",
+      "use_case": "climate_measurement",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "met_t1_03",
@@ -1338,7 +1665,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet.",
+      "use_case": "climate_measurement",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "met_t2_01",
@@ -1350,7 +1680,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet.",
+      "use_case": "climate_measurement",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "met_t2_02",
@@ -1362,7 +1695,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet.",
+      "use_case": "climate_measurement",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "met_t2_03",
@@ -1374,7 +1710,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet.",
+      "use_case": "climate_measurement",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "met_t2_04",
@@ -1386,7 +1725,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet.",
+      "use_case": "climate_measurement",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "met_t3_01",
@@ -1398,7 +1740,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet.",
+      "use_case": "climate_measurement",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "met_t3_02",
@@ -1410,7 +1755,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet.",
+      "use_case": "climate_measurement",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "met_t3_03",
@@ -1422,7 +1770,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet.",
+      "use_case": "climate_measurement",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "met_t3_04",
@@ -1434,7 +1785,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet."
+      "notes": "Explizite Zuordnung anhand von Quellkategorie, Unterkategorie und Produktumfang; nicht aus tier_slot abgeleitet.",
+      "use_case": "climate_measurement",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "ph_t1_01",
@@ -1446,7 +1800,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Ernte-/Trocknungs-/Lagerzubehör ohne separaten MVP-Geräteslot."
+      "notes": "Ernte-/Trocknungs-/Lagerzubehör ohne separaten MVP-Geräteslot.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "ph_t1_02",
@@ -1458,7 +1815,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Ernte-/Trocknungs-/Lagerzubehör ohne separaten MVP-Geräteslot."
+      "notes": "Ernte-/Trocknungs-/Lagerzubehör ohne separaten MVP-Geräteslot.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "ph_t1_03",
@@ -1471,7 +1831,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Mess-/Analysegerät kombiniert mit Lager- bzw. Arbeitszubehör."
+      "notes": "Mess-/Analysegerät kombiniert mit Lager- bzw. Arbeitszubehör.",
+      "use_case": "climate_measurement",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "ph_t2_01",
@@ -1484,7 +1847,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Mess-/Analysegerät kombiniert mit Lager- bzw. Arbeitszubehör."
+      "notes": "Mess-/Analysegerät kombiniert mit Lager- bzw. Arbeitszubehör.",
+      "use_case": "climate_measurement",
+      "runtime_asset_id": null,
+      "visualization_status": "asset_pending"
     },
     {
       "product_id": "ph_t2_02",
@@ -1496,7 +1862,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Ernte-/Trocknungs-/Lagerzubehör ohne separaten MVP-Geräteslot."
+      "notes": "Ernte-/Trocknungs-/Lagerzubehör ohne separaten MVP-Geräteslot.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "ph_t2_03",
@@ -1508,7 +1877,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Ernte-/Trocknungs-/Lagerzubehör ohne separaten MVP-Geräteslot."
+      "notes": "Ernte-/Trocknungs-/Lagerzubehör ohne separaten MVP-Geräteslot.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "ph_t3_01",
@@ -1520,7 +1892,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Ernte-/Trocknungs-/Lagerzubehör ohne separaten MVP-Geräteslot."
+      "notes": "Ernte-/Trocknungs-/Lagerzubehör ohne separaten MVP-Geräteslot.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "ph_t3_02",
@@ -1532,7 +1907,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Ernte-/Trocknungs-/Lagerzubehör ohne separaten MVP-Geräteslot."
+      "notes": "Ernte-/Trocknungs-/Lagerzubehör ohne separaten MVP-Geräteslot.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "ph_t3_03",
@@ -1544,7 +1922,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": true,
-      "notes": "Ernte-/Trocknungs-/Lagerzubehör ohne separaten MVP-Geräteslot."
+      "notes": "Ernte-/Trocknungs-/Lagerzubehör ohne separaten MVP-Geräteslot.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "sem01_01",
@@ -1556,7 +1937,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments."
+      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "sem01_02",
@@ -1568,7 +1952,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments."
+      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "sem01_03",
@@ -1580,7 +1967,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments."
+      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "sem02_01",
@@ -1592,7 +1982,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments."
+      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "sem02_02",
@@ -1604,7 +1997,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments."
+      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "sem02_03",
@@ -1616,7 +2012,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments."
+      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "sem03_01",
@@ -1628,7 +2027,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments."
+      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "sem03_02",
@@ -1640,7 +2042,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments."
+      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "sem03_03",
@@ -1652,7 +2057,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments."
+      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "sem04_01",
@@ -1664,7 +2072,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments."
+      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "sem04_02",
@@ -1676,7 +2087,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments."
+      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "sem05_01",
@@ -1688,7 +2102,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments."
+      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "sem05_02",
@@ -1700,7 +2117,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments."
+      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "sem06_01",
@@ -1712,7 +2132,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Zusatzlicht-Modul."
+      "notes": "Zusatzlicht-Modul.",
+      "use_case": "lighting",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "sem06_02",
@@ -1724,7 +2147,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Zusatzlicht-Modul."
+      "notes": "Zusatzlicht-Modul.",
+      "use_case": "lighting",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "sem06_03",
@@ -1736,7 +2162,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments."
+      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "sem07_01",
@@ -1748,7 +2177,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments."
+      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "sem07_02",
@@ -1760,7 +2192,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Spektral-/Lichtmessgerät."
+      "notes": "Spektral-/Lichtmessgerät.",
+      "use_case": "climate_measurement",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "sem08_01",
@@ -1772,7 +2207,10 @@
       "consumable_unit_type": "pieces",
       "consumable_units_per_pack": 1,
       "mvp_active": false,
-      "notes": "Ein Abo-/Hygiene-Kit; Laufzeit und Einzelmengen nicht angegeben."
+      "notes": "Ein Abo-/Hygiene-Kit; Laufzeit und Einzelmengen nicht angegeben.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "sem08_02",
@@ -1784,7 +2222,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments."
+      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     },
     {
       "product_id": "sem08_03",
@@ -1796,7 +2237,10 @@
       "consumable_unit_type": "none",
       "consumable_units_per_pack": 0,
       "mvp_active": false,
-      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments."
+      "notes": "Seminar-Erweiterungsgerät; nicht Teil des MVP-Kernsortiments.",
+      "use_case": "utility",
+      "runtime_asset_id": null,
+      "visualization_status": "inventory_only"
     }
   ]
 }

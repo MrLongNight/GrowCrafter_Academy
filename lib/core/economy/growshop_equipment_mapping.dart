@@ -33,7 +33,19 @@ const Set<String> supportedEquipmentSlots = {
   'utility',
 };
 
-/// Explicit placement and consumption mapping for one Growshop product.
+/// Product artwork integration state for an equipment mapping.
+enum EquipmentVisualizationStatus {
+  /// A real runtime manifest asset is assigned and validated separately.
+  assetReady,
+
+  /// The equipment is visible as a neutral placeholder until product art arrives.
+  assetPending,
+
+  /// The product is inventory/consumable-only and has no room visual.
+  inventoryOnly,
+}
+
+/// Explicit placement, use-case and visualization mapping for one product.
 final class EquipmentMappingEntry {
   /// Creates a validated placement mapping entry.
   EquipmentMappingEntry({
@@ -45,6 +57,9 @@ final class EquipmentMappingEntry {
     required this.consumableUnitsPerPack,
     required this.mvpActive,
     required this.notes,
+    required this.useCase,
+    required this.runtimeAssetId,
+    required this.visualizationStatus,
   }) : equipmentSlots = List<String>.unmodifiable(equipmentSlots);
 
   /// Parses one mapping entry from JSON.
@@ -67,13 +82,20 @@ final class EquipmentMappingEntry {
     final unitsPerPack = json['consumable_units_per_pack'];
     final mvpActive = json['mvp_active'];
     final notes = json['notes'];
+    final useCase = json['use_case'];
+    final runtimeAssetId = json['runtime_asset_id'];
+    final visualizationStatus = json['visualization_status'];
     if (maxInstalled is! int ||
         maxInstalled < 0 ||
         unitsPerPack is! num ||
         !unitsPerPack.isFinite ||
         unitsPerPack < 0 ||
         mvpActive is! bool ||
-        notes is! String) {
+        notes is! String ||
+        (useCase != null && (useCase is! String || useCase.trim().isEmpty)) ||
+        (runtimeAssetId != null &&
+            (runtimeAssetId is! String || runtimeAssetId.trim().isEmpty)) ||
+        (visualizationStatus != null && visualizationStatus is! String)) {
       throw FormatException('Invalid equipment mapping entry for $productId.');
     }
     return EquipmentMappingEntry(
@@ -85,6 +107,14 @@ final class EquipmentMappingEntry {
       consumableUnitsPerPack: unitsPerPack.toDouble(),
       mvpActive: mvpActive,
       notes: notes,
+      useCase: (useCase as String?) ?? _defaultUseCase(placementKind, slots),
+      runtimeAssetId: runtimeAssetId as String?,
+      visualizationStatus: _parseVisualizationStatus(
+        visualizationStatus as String? ??
+            ((mvpActive && _isEquipable(placementKind, slots, maxInstalled))
+                ? 'asset_pending'
+                : 'inventory_only'),
+      ),
     );
   }
 
@@ -112,17 +142,23 @@ final class EquipmentMappingEntry {
   /// Editorial classification note.
   final String notes;
 
+  /// Stable gameplay purpose, independent from product display names.
+  final String useCase;
+
+  /// Optional exact runtime-manifest asset ID. Null until an approved sheet exists.
+  final String? runtimeAssetId;
+
+  /// Explicit image/placeholder/inventory presentation state.
+  final EquipmentVisualizationStatus visualizationStatus;
+
   /// Whether this product can be equipped into at least one room slot.
-  bool get isEquipable {
-    if (placementKind == EquipmentPlacementKind.nonInstallable) return false;
-    if (placementKind == EquipmentPlacementKind.installable ||
-        placementKind == EquipmentPlacementKind.multiSlotBundle) {
-      return equipmentSlots.isNotEmpty && maxInstalled > 0;
-    }
-    // Hybrid bundles such as soil_t1_01 declare a physical pot slot alongside
-    // consumable substrate units.
-    return equipmentSlots.any((slot) => slot != 'utility') && maxInstalled > 0;
-  }
+  bool get isEquipable =>
+      _isEquipable(placementKind, equipmentSlots, maxInstalled);
+
+  /// True only when a validated runtime manifest asset has been assigned.
+  bool get hasRuntimeAsset =>
+      runtimeAssetId != null &&
+      visualizationStatus == EquipmentVisualizationStatus.assetReady;
 }
 
 /// Versioned placement matrix covering every product in `growshop_catalog.json`.
@@ -130,7 +166,7 @@ final class GrowshopEquipmentMapping {
   /// Parses and validates `game_assets/runtime/data/growshop_equipment_mapping.json`.
   factory GrowshopEquipmentMapping.fromJson(Map<String, Object?> json) {
     final schemaVersion = _requiredText(json, 'schema_version');
-    if (schemaVersion != '1.0.0') {
+    if (schemaVersion != '1.0.0' && schemaVersion != '1.1.0') {
       throw FormatException(
         'Unsupported equipment mapping schema version: $schemaVersion.',
       );
@@ -297,6 +333,46 @@ final class StarterSetupItem {
   /// Expected coin price per unit.
   final int priceCoins;
 }
+
+
+bool _isEquipable(
+  EquipmentPlacementKind placementKind,
+  List<String> equipmentSlots,
+  int maxInstalled,
+) {
+  if (placementKind == EquipmentPlacementKind.nonInstallable) return false;
+  if (placementKind == EquipmentPlacementKind.installable ||
+      placementKind == EquipmentPlacementKind.multiSlotBundle) {
+    return equipmentSlots.isNotEmpty && maxInstalled > 0;
+  }
+  return equipmentSlots.any((slot) => slot != 'utility') && maxInstalled > 0;
+}
+
+String _defaultUseCase(
+  EquipmentPlacementKind placementKind,
+  List<String> slots,
+) {
+  if (slots.contains('exhaust') || slots.contains('carbon_filter') ||
+      slots.contains('circulation')) return 'air_management';
+  if (slots.contains('tent')) return 'grow_space';
+  if (slots.contains('lamp')) return 'lighting';
+  if (slots.contains('measurement')) return 'climate_measurement';
+  if (slots.contains('timer')) return 'automation';
+  if (slots.contains('security')) return 'security';
+  if (slots.contains('pot')) return 'plant_container';
+  if (slots.contains('utility')) return 'utility';
+  return placementKind == EquipmentPlacementKind.nonInstallable
+      ? 'inventory_only'
+      : 'consumable_supply';
+}
+
+EquipmentVisualizationStatus _parseVisualizationStatus(String value) =>
+    switch (value) {
+      'asset_ready' => EquipmentVisualizationStatus.assetReady,
+      'asset_pending' => EquipmentVisualizationStatus.assetPending,
+      'inventory_only' => EquipmentVisualizationStatus.inventoryOnly,
+      _ => throw FormatException('Unknown visualization_status: $value.'),
+    };
 
 EquipmentPlacementKind _parsePlacementKind(String value) => switch (value) {
   'installable' => EquipmentPlacementKind.installable,
