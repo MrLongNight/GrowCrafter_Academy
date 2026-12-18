@@ -54,6 +54,9 @@ class C01CharacterSpriteState extends State<C01CharacterSprite>
       vsync: this,
       duration: const Duration(milliseconds: 2800),
     );
+    _animationPlayer.setLocomotion(
+      widget.walking ? C01Locomotion.walk : C01Locomotion.idle,
+    );
     _actionController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 500),
@@ -66,6 +69,10 @@ class C01CharacterSpriteState extends State<C01CharacterSprite>
     _reduceMotion =
         MediaQuery.maybeOf(context)?.disableAnimations ?? false;
     _animationPlayer.reducedMotion = _reduceMotion;
+    if (_reduceMotion && _actionController.isAnimating) {
+      _actionController.stop();
+      _actionPose = C01Pose.neutral;
+    }
     _syncIdleController();
   }
 
