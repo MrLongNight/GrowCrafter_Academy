@@ -1,0 +1,26 @@
+import unittest
+from sonniss_audio_catalog import classify, norm, select_candidates
+
+class SonnissCatalogTests(unittest.TestCase):
+    def test_classifies_explicit_physical_audio_terms(self):
+        self.assertIn("zipper", classify("Tent Zipper Fast Pull.wav"))
+        self.assertIn("fans_ventilation", classify("Ventilation Fan Motor Start.wav"))
+        self.assertIn("scissors_harvest", classify("Garden Scissors Snips.wav"))
+        self.assertEqual(classify("Epic Cinematic Explosion.wav"), [])
+    def test_normalization(self):
+        self.assertEqual(norm("Fan—Motor / START"), "fan motor start")
+    def test_candidate_selection_is_capped_and_deduplicated(self):
+        rows = [{"filename": f"Water Pour {i}.wav", "library": "Water Foley", "categories": ["water"],
+                 "archive": "part1.zip", "member": f"Water Pour {i}.wav"} for i in range(7)]
+        selected = select_candidates(rows)
+        self.assertEqual(len(selected), 4)
+        self.assertEqual(len({row["filename"] for row in selected}), 4)
+    def test_multicue_file_is_not_duplicated(self):
+        row = {"filename": "Fabric Zipper Rustle.wav", "library": "Tent Foley",
+               "categories": ["zipper", "fabric_velcro"], "archive": "part1.zip", "member": "Fabric Zipper Rustle.wav"}
+        selected = select_candidates([row])
+        self.assertEqual(len(selected), 1)
+        self.assertEqual(set(selected[0]["categories"]), {"zipper", "fabric_velcro"})
+
+if __name__ == "__main__":
+    unittest.main()
