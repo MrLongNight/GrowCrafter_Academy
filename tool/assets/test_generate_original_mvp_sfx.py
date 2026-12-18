@@ -1,3 +1,4 @@
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -24,13 +25,13 @@ class OriginalMvpSfxTests(unittest.TestCase):
                 target = output if folder == "sfx" else root / folder
                 target.mkdir(parents=True, exist_ok=True)
                 (target / "assets_meta.json").write_text(
-                    __import__("json").dumps({"audio": records})
+                    json.dumps({"audio": records})
                 )
 
             self.assertEqual(attach_provenance(output), 38)
             for folder in ("sfx", "equipment"):
                 target = output if folder == "sfx" else root / folder
-                metadata = __import__("json").loads(
+                metadata = json.loads(
                     (target / "assets_meta.json").read_text()
                 )
                 for record in metadata["audio"]:
