@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
 
 import 'c01_animation.dart';
+import 'c01_rig_geometry.dart';
 
 /// Modular C01 cut-out rig shared by character selection and the game world.
 ///
