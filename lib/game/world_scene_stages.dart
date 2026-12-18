@@ -125,43 +125,43 @@ class WorldSceneStages extends StatelessWidget {
           builder: (context, constraints) => Stack(
             fit: StackFit.expand,
             children: [
-            if (sky != null)
-              Image.asset(
-                sky.file,
-                fit: BoxFit.cover,
-                key: const Key('world-stage-sky'),
-                errorBuilder: (_, _, _) => const SizedBox.shrink(),
-              ),
-            if (window != null)
-              Image.asset(
-                window.file,
-                fit: BoxFit.cover,
-                key: const Key('world-stage-window'),
-                errorBuilder: (_, _, _) => const SizedBox.shrink(),
-              ),
-            if (base != null)
-              Image.asset(
-                base.file,
-                fit: BoxFit.cover,
-                key: const Key('world-stage-cleanplate'),
-                errorBuilder: (_, _, _) => const SizedBox.shrink(),
-              ),
-            for (final sprite in _sceneStaticSprites(registry, scene))
-              _positionedSprite(registry, scene, sprite, constraints),
-            for (final sprite in _sceneLoopSprites(registry, scene))
-              _positionedLoop(registry, scene, sprite, constraints),
-            if (light != null)
-              _ScreenBlend(
-                child: Image.asset(
-                  light.file,
+              if (sky != null)
+                Image.asset(
+                  sky.file,
                   fit: BoxFit.cover,
-                  key: const Key('world-stage-light'),
+                  key: const Key('world-stage-sky'),
                   errorBuilder: (_, _, _) => const SizedBox.shrink(),
                 ),
-              ),
-            if (base == null)
-              _FallbackScene(scene: scene, title: title, labels: labels),
-            ],
+              if (window != null)
+                Image.asset(
+                  window.file,
+                  fit: BoxFit.cover,
+                  key: const Key('world-stage-window'),
+                  errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                ),
+              if (base != null)
+                Image.asset(
+                  base.file,
+                  fit: BoxFit.cover,
+                  key: const Key('world-stage-cleanplate'),
+                  errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                ),
+              for (final sprite in _sceneStaticSprites(registry, scene))
+                _positionedSprite(registry, scene, sprite, constraints),
+              for (final sprite in _sceneLoopSprites(registry, scene))
+                _positionedLoop(registry, scene, sprite, constraints),
+              if (light != null)
+                _ScreenBlend(
+                  child: Image.asset(
+                    light.file,
+                    fit: BoxFit.cover,
+                    key: const Key('world-stage-light'),
+                    errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                  ),
+                ),
+              if (base == null)
+                _FallbackScene(scene: scene, title: title, labels: labels),
+              ],
           ),
         ),
       ),
@@ -369,16 +369,17 @@ List<_SceneSpritePlacement> _sceneForegroundSprites(
   };
   const positions = [0.14, 0.52, 0.90];
   return [
-    for (var index = 0; index < positions.length; index++)
-      _SceneSpritePlacement(
-        file: '${prefix}${(index + 1).toString().padLeft(2, '0')}_trans.webp',
-        key: 'world-stage-l3-$keyPrefix-${index + 1}',
-        centerX: positions[index],
-        bottomY: 0.98,
-        width: 0.286,
-        height: 0.667,
-      ),
-  ]
+        for (var index = 0; index < positions.length; index++)
+          _SceneSpritePlacement(
+            file:
+                '${prefix}${(index + 1).toString().padLeft(2, '0')}_trans.webp',
+            key: 'world-stage-l3-$keyPrefix-${index + 1}',
+            centerX: positions[index],
+            bottomY: 0.98,
+            width: 0.286,
+            height: 0.667,
+          ),
+      ]
       .where(
         (sprite) =>
             registry.findSceneFile(scene.folderName, sprite.file) != null,
@@ -432,11 +433,7 @@ Positioned _positionedLoop(
 }
 
 class _SceneLoopSprite extends StatefulWidget {
-  const _SceneLoopSprite({
-    required this.frames,
-    required this.fps,
-    super.key,
-  });
+  const _SceneLoopSprite({required this.frames, required this.fps, super.key});
 
   final List<AssetManifestEntry> frames;
   final double fps;
@@ -452,9 +449,7 @@ class _SceneLoopSpriteState extends State<_SceneLoopSprite>
   @override
   void initState() {
     super.initState();
-    final frameRate = widget.fps.isFinite && widget.fps > 0
-        ? widget.fps
-        : 8.0;
+    final frameRate = widget.fps.isFinite && widget.fps > 0 ? widget.fps : 8.0;
     _controller = AnimationController(
       vsync: this,
       duration: Duration(
@@ -473,9 +468,10 @@ class _SceneLoopSpriteState extends State<_SceneLoopSprite>
   Widget build(BuildContext context) => AnimatedBuilder(
     animation: _controller,
     builder: (context, _) {
-      final index = (_controller.value * widget.frames.length)
-          .floor()
-          .clamp(0, widget.frames.length - 1);
+      final index = (_controller.value * widget.frames.length).floor().clamp(
+        0,
+        widget.frames.length - 1,
+      );
       final frame = widget.frames[index];
       return Image.asset(
         frame.file,
