@@ -114,3 +114,59 @@ Provider overview: https://vinish.dev/free-sound-effects
 **Not yet covered by a suitable login-free candidate:** two laminate footsteps, two separate stair-descent wood takes, and the four distinct growtent zipper actions. Do not fill these slots with mismatched surface/action recordings or duplicate one short zipper pull. Keep existing assets and these target slots unchanged until suitable originals are actually obtained and checked.
 
 This section does not mean files have been downloaded. No source has been imported, no SHA-256 has been recorded, and no QA/runtime status has changed.
+
+
+## Second research pass: no-account, commercial-use sources (2026-12-18)
+
+This pass prioritizes **SFXMint (CC0 1.0)** and supplements with Vinish.dev (CC BY 4.0), Pixabay Content License, and independent CC0 packs. The SFXMint pages state that individual WAV/MP3 files can be downloaded without an account, are CC0 1.0, commercially usable, and require no attribution. The site currently limits free downloads to **3 files per day**. Many SFXMint entries are AI-generated/procedurally synthesized; this is disclosed below and must be considered during listening/quality review. Source pages describe intended use but do not replace listening to the actual file.
+
+### Stronger direct candidates
+
+| Target | Candidate / page | Direct file URL (MP3) | Notes |
+|---|---|---|---|
+| Wood footsteps | Indoor Stair Footsteps #83 — https://sfxmint.com/sounds/footsteps-wood-83 | https://sfxmint.com/dl/footsteps-wood-83.mp3 | AI-generated; described as walking up wooden stairs, so material matches but direction does not. Not a confirmed stair-descent recording. |
+| Wood footsteps | Slow Walking Footsteps On Wooden Floor #60 — https://sfxmint.com/sounds/footsteps-wood-60 | https://sfxmint.com/dl/footsteps-wood-60.mp3 | AI-generated; slow indoor wooden-floor walk. Potential alternate surface take, not stair-specific. |
+| Wood footsteps | Indoor Apartment Footsteps #76 — https://sfxmint.com/sounds/footsteps-wood-76 | https://sfxmint.com/dl/footsteps-wood-76.mp3 | AI-generated; wood-floor indoor footsteps. |
+| Wood footsteps | Indoor Boot Footsteps #77 — https://sfxmint.com/sounds/footsteps-wood-77 | https://sfxmint.com/dl/footsteps-wood-77.mp3 | AI-generated; boot-on-wood variation. |
+| Gravel footsteps | Light Quick Footsteps On Gravel #68 — https://sfxmint.com/sounds/footsteps-gravel-68 | https://sfxmint.com/dl/footsteps-gravel-68.mp3 | AI-generated; 4.2 s sequence, outdoor walking description. |
+| Gravel footsteps | Slow Crunching Footsteps On Gravel #52 — https://sfxmint.com/sounds/footsteps-gravel-52 | https://sfxmint.com/dl/footsteps-gravel-52.mp3 | AI-generated; slow crunching outdoor sequence. Better cadence contrast to #68. |
+| Gravel single-step alternate | Heavy Gravel Footstep #16 — https://sfxmint.com/sounds/footsteps-single-16 | https://sfxmint.com/dl/footsteps-single-16.mp3 | AI-generated; one 0.65 s single step, useful only if a single-step take is needed. |
+| Growtent zipper | Slow Zipper #65 — https://sfxmint.com/sounds/paper-fabric-zipper-65 | https://sfxmint.com/dl/paper-fabric-zipper-65.mp3 | AI-generated; 2.4 s slow zipper movement, bags/clothing. |
+| Growtent zipper | Quick Zip Zipper #57 — https://sfxmint.com/sounds/paper-fabric-zipper-57 | https://sfxmint.com/dl/paper-fabric-zipper-57.mp3 | AI-generated; 2 s quick zipper movement, bags/clothing. |
+| Growtent zipper | Jacket Zipper #42 — https://sfxmint.com/sounds/paper-fabric-zipper-42 | https://sfxmint.com/dl/paper-fabric-zipper-42.mp3 | AI-generated; 3.3 s jacket zipper movement. |
+| Seed planting | Planting Farming Tools #03 — https://sfxmint.com/sounds/farming-tools | Obtain from page's download control | AI-generated; explicitly seedling inserted and soil patted down by hand, 1.3 s. Strong semantic match. |
+| Seed planting alternate | Seed Sowing Farming Tools #06 — https://sfxmint.com/sounds/farming-tools | Obtain from page's download control | AI-generated; seeds scattered onto soil, 1 s. More sowing than single-seed planting. |
+| Watering | Watering Can Farming Tools #09 — https://sfxmint.com/sounds/farming-tools | Obtain from page's download control | AI-generated; watering can pours onto plants and soil, 2.2 s. Better action match than a generic pool splash. |
+| Water splash alternate | Small Water Splash #66 — https://sfxmint.com/sounds/water-splash-66 | https://sfxmint.com/dl/water-splash-66.mp3 | AI-generated; generic splash for water entry/swimming, weaker soil fit. |
+| UI confirm | Clean Digital Confirmation Tone #62 — https://sfxmint.com/sounds/feedback-confirm-62 | https://sfxmint.com/dl/feedback-confirm-62.mp3 | AI-generated; explicit confirmed-action cue, 0.5 s active audio. |
+| UI confirm alternate | Soft Digital Confirmation Chime — https://sfxmint.com/sounds/soft-digital-confirmation-chime | https://sfxmint.com/dl/owner-2026-09-22-short-confirmation.mp3 | AI-generated/composited; 0.35–0.45 s gentle confirm. |
+| UI error | Classic Game Show Wrong Answer Buzzer #10 — https://sfxmint.com/sounds/feedback-buzzer-10 | https://sfxmint.com/dl/feedback-buzzer-10.mp3 | AI-generated; explicit wrong-answer cue, 1.1 s. Could be too quiz-like; listen before selection. |
+| Fan switch | Mechanical Toggle Switch Flip #42 — https://sfxmint.com/sounds/ui-toggle-42 | https://sfxmint.com/dl/ui-toggle-42.mp3 | AI-generated; 0.2 s mechanical toggle. Good semantic match for one shared switch cue. |
+| Level-up | Triumphant Short Level Up Fanfare #68 — https://sfxmint.com/sounds/feedback-level-up-68 | https://sfxmint.com/dl/feedback-level-up-68.mp3 | AI-generated; 1.4 s explicit level-up fanfare. |
+| Level-up alternate | Ascending Arpeggio Level Up Fanfare #51 — https://sfxmint.com/sounds/feedback-level-up-51 | https://sfxmint.com/dl/feedback-level-up-51.mp3 | AI-generated; 1.2 s ascending arpeggio. |
+
+### Additional no-account sources and packs
+
+- **Vinish.dev:** https://vinish.dev/free-sound-effects — says no account/sign-up; WAV 48 kHz/16-bit, OGG and MP3; CC BY 4.0, commercial use allowed with credit. Specific category: https://vinish.dev/free-sound-effects/runs-stairs-and-ladders. Includes running on gravel/wood/concrete and wooden stairs UP (not wooden stairs down).
+- **Pixabay wooden stair descent:** https://pixabay.com/sound-effects/people-basement-stairs-2-98100/ — “Basement Stairs 2”, described as walking down creaky wooden basement stairs; MP3, Pixabay Content License, free download. This is a promising real-recording candidate for the growshop stair but must be listened to and the current license page retained.
+- **Pixabay wooden stairs:** https://pixabay.com/sound-effects/film-special-effects-steps-on-stairs-102729/ — “Steps On Stairs”, described as wooden stair footsteps; MP3, Pixabay Content License.
+- **Pixabay zipper open/close:** https://pixabay.com/sound-effects/film-special-effects-zip-unzip-101864/ — “Zip Unzip”, 9 s, explicitly opening and closing; MP3, Pixabay Content License. One source recording only; must locate distinct opening/closing actions before splitting.
+- **Pixabay zipper alternate:** https://pixabay.com/sound-effects/film-special-effects-production-sounder-button-zipper-usage-85822/ — “Production Sounder: Button Zipper Usage”, crisp zipper open/close, MP3, Pixabay Content License.
+- **Pixabay zipper single:** https://pixabay.com/sound-effects/zipper-455200/ — 2 s zipper foley, MP3, Pixabay Content License.
+- **Pixabay wood floor:** https://pixabay.com/sound-effects/film-special-effects-footsteps-walking-boots-parquet-1-420135/ — “Footsteps Walking Boots Parquet 1”, MP3, Pixabay Content License. Parquet is not proven identical to laminate; use only as a tentative hard-floor fallback after listening.
+- **Pixabay gravel:** https://pixabay.com/sound-effects/film-special-effects-gravel-93504/ — “Gravel”, 10 s, footsteps, MP3, Pixabay Content License.
+- **Pixabay water:** https://pixabay.com/sound-effects/household-zoom0026-tr1-29848/ — generic sound not a soil-watering cue; do not prioritize.
+- **BVKER Foley Footsteps:** https://bvker.com/foley-sound-effects/ — 700+ WAV files, CC0, pack download; potentially useful for material-specific organic footsteps, but the page must be checked for direct no-login download and exact laminate content before import.
+- **FilmCow SFX Library:** https://filmcow.itch.io/filmcow-sfx — 4,000+ recorded SFX, 24-bit/48 kHz WAV, royalty-free commercial use with stated restrictions; very large ZIPs (865 MB recorded + 234 MB designed). Download accessibility and exact cue contents need checking.
+- **BlackRibbonStudios 24 SFX:** https://blackribbonstudios.itch.io/free-sound-effects — 24 WAV, CC0; includes success/wrong-answer/UI cues but no footsteps, zipper or gardening Foley.
+- **UntamedPixels 800 SFX:** https://untamedpixels.itch.io/gamesoundeffects — 800 WAV, CC0; listing claims footsteps on wood, concrete, gravel and UI, but actual downloadable archive must be inspected for exact files and license text before selecting.
+- **Sonniss GDC 2026 bundle:** https://gdc.sonniss.com/ — 7.47 GB+ royalty-free commercial-use bundle, no attribution. Large archive; inspect track list and download terms before use.
+
+### Important limitations found
+
+1. **Laminate is still not verified.** Search results often say wood/parquet/hard floor, not laminate. Do not silently relabel wood or parquet as laminate.
+2. **Wood stair descent:** SFXMint's stair candidate is described as ascending; Vinish's wooden stair is explicitly UP. Pixabay “Basement Stairs 2” is the strongest descent candidate so far.
+3. **Zipper direction:** generic zipper recordings often combine open and close. Need listen to identify and cut four distinct events (open/close × short/long); do not duplicate or reverse a pull without confirming the acoustic result.
+4. **SFXMint quota:** 3 free file downloads per day, so choose the three strongest candidates per day, not the entire catalogue.
+5. **AI disclosure:** SFXMint explicitly says its assets are AI-generated or procedurally synthesized and checked. This is legally convenient CC0 material, but the user must decide whether its sound quality fits the game after hearing it.
+6. **No import has occurred in this research pass.** These are candidate sources and direct links only. Download, listen, verify file properties, hash, process, and provenance remain separate steps.
