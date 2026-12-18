@@ -81,7 +81,7 @@ def _write_wav(path: Path, data: np.ndarray) -> str:
 
 
 def build_candidates(output_dir: Path) -> dict:
-    """Generate only the six SFX cues currently requested by MVP code."""
+    """Generate only the seven SFX cues currently requested by MVP code."""
     specs: list[tuple[str, np.ndarray]] = []
     for direction, reverse in (("open", False), ("close", True)):
         for length, duration in (("short", 0.48), ("long", 1.05)):
@@ -95,7 +95,12 @@ def build_candidates(output_dir: Path) -> dict:
         _beep(0.11, 1320, 502),
     ])
     error = _tone_sweep(0.24, 720, 390)
-    specs.extend([("ui_confirm", confirm), ("ui_error", error)])
+    level_up = np.concatenate([
+        _beep(0.08, 660, 601), np.zeros(int(RATE * 0.035)),
+        _beep(0.08, 880, 602), np.zeros(int(RATE * 0.035)),
+        _beep(0.13, 1320, 603),
+    ])
+    specs.extend([("ui_confirm", confirm), ("ui_error", error), ("level_up", level_up)])
 
     assets = []
     for name, audio in specs:
