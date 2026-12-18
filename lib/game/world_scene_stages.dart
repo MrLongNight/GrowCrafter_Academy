@@ -228,6 +228,7 @@ class _SceneLoopPlacement {
     required this.width,
     required this.height,
     required this.fallbackFps,
+    this.travelDurationSeconds,
   });
 
   final String prefix;
@@ -237,6 +238,7 @@ class _SceneLoopPlacement {
   final double width;
   final double height;
   final double fallbackFps;
+  final double? travelDurationSeconds;
 }
 
 List<_SceneSpritePlacement> _sceneStaticSprites(
@@ -299,6 +301,26 @@ List<_SceneLoopPlacement> _sceneLoopSprites(
   final placements = switch (scene) {
     SceneId.s05Stadtstrasse01 => const [
       _SceneLoopPlacement(
+        prefix: 'vehicle_kombi_blue_trans_f',
+        key: 'world-stage-l2-vehicle-kombi',
+        centerX: 0.5,
+        bottomY: 0.81,
+        width: 0.34,
+        height: 0.30,
+        fallbackFps: 8,
+        travelDurationSeconds: 18,
+      ),
+      _SceneLoopPlacement(
+        prefix: 'vehicle_bike_commuter_trans_f',
+        key: 'world-stage-l2-vehicle-bike',
+        centerX: 0.5,
+        bottomY: 0.88,
+        width: 0.22,
+        height: 0.30,
+        fallbackFps: 7,
+        travelDurationSeconds: 13,
+      ),
+      _SceneLoopPlacement(
         prefix: 'pedestrian_jogger_trans_f',
         key: 'world-stage-l2-pedestrian',
         centerX: 0.70,
@@ -309,6 +331,26 @@ List<_SceneLoopPlacement> _sceneLoopSprites(
       ),
     ],
     SceneId.s06Stadtstrasse02 => const [
+      _SceneLoopPlacement(
+        prefix: 'vehicle_citybus_trans_f',
+        key: 'world-stage-l2-vehicle-bus',
+        centerX: 0.5,
+        bottomY: 0.81,
+        width: 0.40,
+        height: 0.40,
+        fallbackFps: 8,
+        travelDurationSeconds: 24,
+      ),
+      _SceneLoopPlacement(
+        prefix: 'vehicle_bikecourier_trans_f',
+        key: 'world-stage-l2-vehicle-courier',
+        centerX: 0.5,
+        bottomY: 0.89,
+        width: 0.22,
+        height: 0.30,
+        fallbackFps: 8,
+        travelDurationSeconds: 14,
+      ),
       _SceneLoopPlacement(
         prefix: 'pedestrian_shopper_trans_f',
         key: 'world-stage-l2-pedestrian',
@@ -418,8 +460,12 @@ Positioned _positionedLoop(
   final frames = registry.findAnimationFrames(scene.folderName, sprite.prefix);
   final width = constraints.maxWidth * sprite.width;
   final height = constraints.maxHeight * sprite.height;
+  final travelDurationSeconds = sprite.travelDurationSeconds;
+  final isTraveling = travelDurationSeconds != null;
   return Positioned(
-    left: constraints.maxWidth * sprite.centerX - width / 2,
+    left: isTraveling
+        ? -width
+        : constraints.maxWidth * sprite.centerX - width / 2,
     bottom: constraints.maxHeight * (1 - sprite.bottomY),
     width: width,
     height: height,
@@ -427,23 +473,34 @@ Positioned _positionedLoop(
       key: Key(sprite.key),
       frames: frames,
       fps: frames.first.fps ?? sprite.fallbackFps,
+      travelDistance: isTraveling ? constraints.maxWidth + width : 0,
+      travelDurationSeconds: travelDurationSeconds,
     ),
   );
 }
 
 class _SceneLoopSprite extends StatefulWidget {
-  const _SceneLoopSprite({required this.frames, required this.fps, super.key});
+  const _SceneLoopSprite({
+    required this.frames,
+    required this.fps,
+    required this.travelDistance,
+    this.travelDurationSeconds,
+    super.key,
+  });
 
   final List<AssetManifestEntry> frames;
   final double fps;
+  final double travelDistance;
+  final double? travelDurationSeconds;
 
   @override
   State<_SceneLoopSprite> createState() => _SceneLoopSpriteState();
 }
 
 class _SceneLoopSpriteState extends State<_SceneLoopSprite>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   late final AnimationController _controller;
+  AnimationController? _travelController;
 
   @override
   void initState() {
@@ -455,10 +512,20 @@ class _SceneLoopSpriteState extends State<_SceneLoopSprite>
         microseconds: (widget.frames.length * 1000000 / frameRate).round(),
       ),
     )..repeat();
+    final travelDuration = widget.travelDurationSeconds;
+    if (travelDuration != null && travelDuration > 0) {
+      _travelController = AnimationController(
+        vsync: this,
+        duration: Duration(
+          microseconds: (travelDuration * 1000000).round(),
+        ),
+      )..repeat();
+    }
   }
 
   @override
   void dispose() {
+    _travelController?.dispose();
     _controller.dispose();
     super.dispose();
   }
@@ -472,11 +539,24 @@ class _SceneLoopSpriteState extends State<_SceneLoopSprite>
         widget.frames.length - 1,
       );
       final frame = widget.frames[index];
-      return Image.asset(
+      final image = Image.asset(
         frame.file,
         key: ValueKey<String>(frame.file),
         fit: BoxFit.contain,
         errorBuilder: (_, _, _) => const SizedBox.shrink(),
+      );
+      final travelController = _travelController;
+      if (travelController == null) return image;
+      return AnimatedBuilder(
+        animation: travelController,
+        builder: (context, _) => Transform.translate(
+          key: const Key('world-stage-l2-vehicle-travel'),
+          offset: Offset(
+            widget.travelDistance * travelController.value,
+            0,
+          ),
+          child: image,
+        ),
       );
     },
   );
