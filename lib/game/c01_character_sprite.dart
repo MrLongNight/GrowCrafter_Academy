@@ -175,6 +175,28 @@ class _C01CharacterSpriteState extends State<C01CharacterSprite>
           key: const Key('c01-character-modular-rig'),
           clipBehavior: Clip.none,
           children: [
+            // Upper legs: body_06 is the existing separate thigh cut-out.
+            // Its top edge is the hip pivot; body_07 starts at the knee.
+            part(
+              'c01_character-male_body_06_trans.webp',
+              x: 0.31,
+              y: 0.68,
+              w: 0.22,
+              h: 0.17,
+              angle: legSwing * 0.55,
+              key: 'c01-left-upper-leg',
+            ),
+            part(
+              'c01_character-male_body_06_trans.webp',
+              x: 0.47,
+              y: 0.68,
+              w: 0.22,
+              h: 0.17,
+              flipX: true,
+              angle: -legSwing * 0.55,
+              key: 'c01-right-upper-leg',
+            ),
+
             // Lower legs and shoes: alternating swing around the knee/ankle line.
             part(
               'c01_character-male_body_07_trans.webp',
@@ -201,6 +223,7 @@ class _C01CharacterSpriteState extends State<C01CharacterSprite>
               y: 0.91,
               w: 0.30,
               h: 0.09,
+              angle: legSwing * 0.45,
               key: 'c01-left-shoe',
             ),
             part(
@@ -210,6 +233,7 @@ class _C01CharacterSpriteState extends State<C01CharacterSprite>
               w: 0.30,
               h: 0.09,
               flipX: true,
+              angle: -legSwing * 0.45,
               key: 'c01-right-shoe',
             ),
 
