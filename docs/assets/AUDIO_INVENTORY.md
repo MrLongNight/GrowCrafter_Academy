@@ -39,7 +39,7 @@ Footsteps werden als wiederholbare Schritt-Einzelereignisse erstellt. Pro Oberfl
 - **Aktuell erzeugt:** 10 Original-SFX (4 Zipper-Varianten + 6 Einzel-Cues).
 - **Aktuell importiert:** 4 Kenney-Footsteps (2 Holz + 2 Beton).
 - **Aktueller QA-Bestand:** 14 Datensätze.
-- **Nach Ergänzung der Welt-Oberflächen:** 18 Footstep-Datensätze insgesamt (je 2 für Holz, Beton, Laminat und Kies), sofern die neuen Oberflächen in den jeweiligen Szenen tatsächlich ausgelöst werden.
+- **Nach Ergänzung der Welt-Oberflächen:** 8 Footstep-Datensätze insgesamt (je 2 für Holz, Beton, Laminat und Kies; zusammen mit 10 Original-SFX dann 18 Audio-QA-Datensätze), sofern die neuen Oberflächen in den jeweiligen Szenen tatsächlich ausgelöst werden.
 - Laminat und Kies sind Bedarf, aber noch keine vorhandenen oder freigegebenen Dateien.
 
 ## 3. Bewusste Ausschlüsse
