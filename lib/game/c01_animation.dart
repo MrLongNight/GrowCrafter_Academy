@@ -67,8 +67,13 @@ class C01AnimationClip {
     required this.keyframes,
     this.mode = C01ClipMode.oneShot,
     this.priority = 10,
+    this.blendIn = const Duration(milliseconds: 100),
+    this.blendOut = const Duration(milliseconds: 120),
   }) {
     if (id.trim().isEmpty) throw ArgumentError.value(id, 'id');
+    if (blendIn.isNegative || blendOut.isNegative) {
+      throw ArgumentError('Blend durations must not be negative.');
+    }
     if (duration <= Duration.zero) {
       throw ArgumentError.value(duration, 'duration');
     }
@@ -89,6 +94,8 @@ class C01AnimationClip {
   final List<C01Keyframe> keyframes;
   final C01ClipMode mode;
   final int priority;
+  final Duration blendIn;
+  final Duration blendOut;
 
   C01Pose sample(double progress) {
     final t = progress.clamp(0.0, 1.0).toDouble();
@@ -112,7 +119,7 @@ class C01AnimationClip {
 class C01AnimationLibrary {
   C01AnimationLibrary._();
 
-  static final Map<String, C01AnimationClip> clips = {
+  static final Map<String, C01AnimationClip> clips = Map.unmodifiable({
     'turn': _clip('turn', 420, [
       const C01Keyframe(0, C01Pose.neutral),
       const C01Keyframe(0.5, C01Pose(headTilt: 0.12, torsoLean: 0.08)),
@@ -207,7 +214,7 @@ class C01AnimationLibrary {
       )),
       const C01Keyframe(1, C01Pose.neutral),
     ]),
-  };
+  });
 
   static C01AnimationClip _clip(String id, int milliseconds,
       List<C01Keyframe> frames) => C01AnimationClip(
@@ -239,7 +246,7 @@ class C01AnimationPlayer {
     this.reducedMotion = false,
     this.locomotion = C01Locomotion.idle,
     Map<String, C01AnimationClip>? clips,
-  }) : clips = clips ?? C01AnimationLibrary.clips;
+  }) : clips = Map.unmodifiable(clips ?? C01AnimationLibrary.clips);
 
   final Map<String, C01AnimationClip> clips;
   C01Locomotion locomotion;
@@ -247,6 +254,11 @@ class C01AnimationPlayer {
   C01AnimationClip? _active;
   Duration _elapsed = Duration.zero;
   C01ActionContext? _activeContext;
+  C01Pose _lastPose = C01Pose.neutral;
+  C01Pose _blendFrom = C01Pose.neutral;
+  Duration _blendElapsed = Duration.zero;
+  Duration _blendDuration = Duration.zero;
+  bool _blendingOut = false;
 
   C01ActionContext? get activeContext => _activeContext;
   String? get activeActionId => _active?.id;
@@ -269,9 +281,15 @@ class C01AnimationPlayer {
             keyframes: clip.keyframes,
             mode: clip.mode,
             priority: priority,
+            blendIn: clip.blendIn,
+            blendOut: clip.blendOut,
           );
     _elapsed = Duration.zero;
     _activeContext = null;
+    _blendFrom = _lastPose;
+    _blendElapsed = Duration.zero;
+    _blendDuration = clip.blendIn;
+    _blendingOut = false;
     return true;
   }
 
@@ -292,9 +310,16 @@ class C01AnimationPlayer {
 
   /// Cancels the active one-shot without changing the persistent locomotion.
   void cancelAction() {
+    final action = _active;
     _active = null;
     _activeContext = null;
     _elapsed = Duration.zero;
+    if (action != null) {
+      _blendFrom = _lastPose;
+      _blendElapsed = Duration.zero;
+      _blendDuration = action.blendOut;
+      _blendingOut = _blendDuration > Duration.zero;
+    }
   }
 
   /// Advances playback and returns the composed pose for this frame.
@@ -304,37 +329,69 @@ class C01AnimationPlayer {
     }
     if (reducedMotion) {
       _active = null;
+      _activeContext = null;
       _elapsed = Duration.zero;
-      return C01Pose.neutral;
+      _blendingOut = false;
+      _blendDuration = Duration.zero;
+      _lastPose = C01Pose.neutral;
+      return _lastPose;
     }
     final action = _active;
     if (action != null) {
       _elapsed += delta;
-      if (action.mode == C01ClipMode.loop) {
-        final cycle = _elapsed.inMicroseconds % action.duration.inMicroseconds;
-        return action.sample(cycle / action.duration.inMicroseconds);
-      }
-      final complete = _elapsed >= action.duration;
-      final pose = action.sample(
-        _elapsed.inMicroseconds / action.duration.inMicroseconds,
+      final complete = action.mode == C01ClipMode.oneShot &&
+          _elapsed >= action.duration;
+      final sampleTime = action.mode == C01ClipMode.loop
+          ? _elapsed.inMicroseconds % action.duration.inMicroseconds
+          : _elapsed.inMicroseconds.clamp(0, action.duration.inMicroseconds);
+      final sampled = action.sample(
+        sampleTime / action.duration.inMicroseconds,
       );
+      _blendElapsed += delta;
+      final blendProgress = _blendDuration == Duration.zero
+          ? 1.0
+          : (_blendElapsed.inMicroseconds / _blendDuration.inMicroseconds)
+              .clamp(0.0, 1.0)
+              .toDouble();
+      final pose = C01Pose.lerp(_blendFrom, sampled, blendProgress);
+      _lastPose = pose;
       if (complete) {
         _active = null;
         _activeContext = null;
         _elapsed = Duration.zero;
+        _blendFrom = pose;
+        _blendElapsed = Duration.zero;
+        _blendDuration = action.blendOut;
+        _blendingOut = _blendDuration > Duration.zero;
       }
       return pose;
     }
-    if (locomotion == C01Locomotion.idle) return C01Pose.neutral;
-    final phase = (_elapsed + delta).inMicroseconds / 750000 * math.pi * 2;
-    _elapsed += delta;
-    final swing = math.sin(phase) * 0.12;
-    return C01Pose(
-      leftArm: -swing,
-      rightArm: swing,
-      leftLeg: swing * 0.8,
-      rightLeg: -swing * 0.8,
-      bodyBob: math.sin(phase * 2) * 0.025,
-    );
+
+    C01Pose locomotionPose;
+    if (locomotion == C01Locomotion.idle) {
+      locomotionPose = C01Pose.neutral;
+    } else {
+      final phase = (_elapsed + delta).inMicroseconds / 750000 * math.pi * 2;
+      _elapsed += delta;
+      final swing = math.sin(phase) * 0.12;
+      locomotionPose = C01Pose(
+        leftArm: -swing,
+        rightArm: swing,
+        leftLeg: swing * 0.8,
+        rightLeg: -swing * 0.8,
+        bodyBob: math.sin(phase * 2) * 0.025,
+      );
+    }
+    if (_blendingOut) {
+      _blendElapsed += delta;
+      final progress = (_blendElapsed.inMicroseconds /
+              _blendDuration.inMicroseconds)
+          .clamp(0.0, 1.0)
+          .toDouble();
+      locomotionPose = C01Pose.lerp(_blendFrom, locomotionPose, progress);
+      if (progress >= 1) _blendingOut = false;
+    }
+    _lastPose = locomotionPose;
+    return locomotionPose;
   }
 }

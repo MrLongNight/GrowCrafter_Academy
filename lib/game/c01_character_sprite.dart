@@ -70,9 +70,13 @@ class C01CharacterSpriteState extends State<C01CharacterSprite>
     _reduceMotion =
         MediaQuery.maybeOf(context)?.disableAnimations ?? false;
     _animationPlayer.reducedMotion = _reduceMotion;
-    if (_reduceMotion) {
+    if (_reduceMotion || !TickerMode.of(context)) {
       _actionController.stop();
-      _animationPlayer.advance(Duration.zero);
+      if (_reduceMotion) {
+        _animationPlayer.advance(Duration.zero);
+      } else {
+        _animationPlayer.cancelAction();
+      }
       _actionPose = null;
       _lastActionElapsed = Duration.zero;
     }

@@ -51,6 +51,44 @@ void main() {
     });
 
 
+    test('blends into an action and back to the persistent locomotion', () {
+      final clip = C01AnimationClip(
+        id: 'blend_test',
+        duration: const Duration(milliseconds: 200),
+        blendIn: const Duration(milliseconds: 100),
+        blendOut: const Duration(milliseconds: 100),
+        keyframes: const [
+          C01Keyframe(0, C01Pose.neutral, easing: c01Linear),
+          C01Keyframe(1, C01Pose(rightArm: 1), easing: c01Linear),
+        ],
+      );
+      final player = C01AnimationPlayer(
+        locomotion: C01Locomotion.walk,
+        clips: {'blend_test': clip},
+      );
+      player.advance(const Duration(milliseconds: 100));
+      expect(player.playAction('blend_test'), isTrue);
+      final entering = player.advance(const Duration(milliseconds: 50));
+      expect(entering.rightArm.abs(), lessThan(0.12));
+      player.advance(const Duration(milliseconds: 200));
+      final leaving = player.advance(const Duration(milliseconds: 50));
+      expect(leaving.leftLeg, isNot(0));
+      player.advance(const Duration(milliseconds: 100));
+      expect(player.isActionPlaying, isFalse);
+    });
+
+    test('reduced motion clears a previously active action context', () {
+      final player = C01AnimationPlayer();
+      player.playAction(
+        'water',
+        context: const C01ActionContext(objectId: 'pot'),
+      );
+      player.reducedMotion = true;
+      expect(player.advance(Duration.zero), C01Pose.neutral);
+      expect(player.activeContext, isNull);
+      expect(player.isActionPlaying, isFalse);
+    });
+
     test('looping clips remain active and wrap their normalized time', () {
       final loop = C01AnimationClip(
         id: 'loop_test',
