@@ -90,6 +90,43 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('world map opens as a dedicated route and returns home', (
+    tester,
+  ) async {
+    tester.binding.platformDispatcher.localesTestValue = const [Locale('de')];
+    addTearDown(tester.binding.platformDispatcher.clearLocalesTestValue);
+
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: const MyApp(enableLifecycle: false, enableIntro: false),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('menu-new-game')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('world-hud-map')));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('city-map-artwork')), findsOneWidget);
+    expect(
+      find.byKey(const Key('city-map-destination-s03Wohnzimmer')),
+      findsOneWidget,
+    );
+
+    await tester.tap(
+      find.byKey(const Key('city-map-destination-s03Wohnzimmer')),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('city-map-artwork')), findsNothing);
+    expect(find.byKey(const Key('world-stage-S03_wohnzimmer')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('persists selected language in GameState.settings.language', (
     tester,
   ) async {
