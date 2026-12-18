@@ -124,6 +124,8 @@ void main() {
       'c01-mouth-smile',
       'c01-torso',
       'c01-trousers',
+      'c01-left-upper-leg',
+      'c01-right-upper-leg',
       'c01-left-upper-arm',
       'c01-right-upper-arm',
       'c01-left-forearm',
