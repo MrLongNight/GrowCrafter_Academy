@@ -88,6 +88,42 @@ class RuntimeManifestMetadataTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "stale"):
             sync(self.root, self.runtime, self.pubspec, run_check=False, strict=True)
 
+
+    def test_scene_scope_ignores_unselected_sources_and_preserves_runtime_entries(self):
+        unselected_folder = self.root / "scenes" / "city_map" / "l2_dynamic"
+        unselected_folder.mkdir(parents=True)
+        unselected_source = unselected_folder / "l2_special_vehicles_OK.webp"
+        unselected_source.write_bytes(b"not-yet-approved-city-map")
+        existing_runtime = self.runtime / "scenes" / "city_map" / "l2_dynamic" / "l2_special_vehicles.webp"
+        existing_runtime.parent.mkdir(parents=True)
+        existing_runtime.write_bytes(b"existing-runtime")
+        self.runtime.mkdir(parents=True, exist_ok=True)
+        manifest = self.runtime / "manifest.json"
+        manifest.write_text(json.dumps({
+            "schemaVersion": 3,
+            "assets": [{
+                "id": "existing_city_map_asset",
+                "file": "game_assets/runtime/scenes/city_map/l2_dynamic/l2_special_vehicles.webp",
+                "status": "approved",
+                "managedBy": "game_assets_sync",
+                "sourceFile": "scenes/city_map/l2_dynamic/l2_special_vehicles_OK.webp",
+                "role": "scene",
+                "sha256": "existing",
+                "approval": "approved",
+            }],
+        }), encoding="utf-8")
+
+        count = sync(
+            self.root, self.runtime, self.pubspec,
+            run_check=False, strict=True, scene_ids=["growshop"],
+        )
+
+        self.assertEqual(count, 1)
+        data = json.loads(manifest.read_text(encoding="utf-8"))
+        self.assertTrue(any(item["id"] == "existing_city_map_asset" for item in data["assets"]))
+        self.assertTrue(existing_runtime.is_file())
+        self.assertTrue((self.runtime / "scenes" / "growshop" / "l2_dynamic" / "fan_trans_g01_f01.webp").is_file())
+
     def test_old_manifest_fields_are_preserved(self):
         self.runtime.mkdir(parents=True)
         manifest = self.runtime / "manifest.json"
