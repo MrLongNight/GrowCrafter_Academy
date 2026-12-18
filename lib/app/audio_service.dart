@@ -44,9 +44,7 @@ enum AudioCue {
   ]),
 
   /// Planting a seed in a pot.
-  plantSeed(<String>[
-    'game_assets/runtime/audio/sfx/plant_seed_oneshot.ogg',
-  ]),
+  plantSeed(<String>['game_assets/runtime/audio/sfx/plant_seed_oneshot.ogg']),
 
   /// Pruning scissors during harvest; rotates original takes before legacy fallbacks.
   harvestSnip(<String>[
@@ -105,17 +103,13 @@ enum AudioCue {
   exhaustFanTransitionDown(<String>[
     'game_assets/runtime/audio/sfx/exhaust_fan_transition_down_oneshot.ogg',
   ]),
-  waterStart(<String>[
-    'game_assets/runtime/audio/sfx/water_start_oneshot.ogg',
-  ]),
+  waterStart(<String>['game_assets/runtime/audio/sfx/water_start_oneshot.ogg']),
   waterPourSegment(<String>[
     'game_assets/runtime/audio/sfx/water_pour_segment_01_oneshot.ogg',
     'game_assets/runtime/audio/sfx/water_pour_segment_02_oneshot.ogg',
     'game_assets/runtime/audio/sfx/water_pour_segment_03_oneshot.ogg',
   ]),
-  waterStop(<String>[
-    'game_assets/runtime/audio/sfx/water_stop_oneshot.ogg',
-  ]),
+  waterStop(<String>['game_assets/runtime/audio/sfx/water_stop_oneshot.ogg']),
   waterOnSoil(<String>[
     'game_assets/runtime/audio/sfx/water_on_soil_oneshot.ogg',
   ]),
@@ -298,9 +292,9 @@ final class AudioplayersBackend implements AudioBackend {
             ? <AudioPlayer>[sfxPlayer]
             : List<AudioPlayer>.generate(
                 4,
-                (index) => AudioPlayer(
-                  playerId: 'growcrafter_sfx_$index',
-                )..audioCache = AudioCache(prefix: 'game_assets/runtime/'),
+                (index) =>
+                    AudioPlayer(playerId: 'growcrafter_sfx_$index')
+                      ..audioCache = AudioCache(prefix: 'game_assets/runtime/'),
               ));
     if (voices.isEmpty) {
       throw ArgumentError.value(sfxPlayers, 'sfxPlayers', 'Must not be empty.');
@@ -314,9 +308,7 @@ final class AudioplayersBackend implements AudioBackend {
   }
 
   AudioplayersBackend._(this._musicPlayer, this._sfxPlayers)
-    : _sfxVoiceAllocator = SfxVoiceAllocator(
-        voiceCount: _sfxPlayers.length,
-      );
+    : _sfxVoiceAllocator = SfxVoiceAllocator(voiceCount: _sfxPlayers.length);
 
   final AudioPlayer _musicPlayer;
   final List<AudioPlayer> _sfxPlayers;

@@ -476,7 +476,8 @@ void main() {
     final cues = <AudioCue>[];
     await pumpGrowRoom(tester, onPlayAudio: cues.add);
 
-    expect(cues, isNot(contains(AudioCue.tentZipOpen)));\n    expect(cues, isNot(contains(AudioCue.tentZipClose)));
+    expect(cues, isNot(contains(AudioCue.tentZipOpen)));
+    expect(cues, isNot(contains(AudioCue.tentZipClose)));
     await openTentZone(tester, 'floorPots');
     expect(cues, contains(AudioCue.tentZipOpen));
 
