@@ -50,7 +50,14 @@
       "folder": "sfx",
       "file": "ui_error__oneshot_NEW.wav",
       "sha256": "8b6d366c75c5bc8513185b9b6edd954e251d9562dc61b747f82e3c77f9243dd1"
+    },
+    {
+      "name": "level_up",
+      "kind": "oneshot",
+      "folder": "sfx",
+      "file": "level_up__oneshot_NEW.wav",
+      "sha256": "a371e32c5ae4c937fd0e1193d0606b7000d81fce9b6d9441f269bb9032d03c23"
     }
   ],
-  "manifest_sha256": "71bfa5477fe0f5d430b662ee6b4e5be8e6dfa1dd080502ff72fb00ef4f2c41d8"
+  "manifest_sha256": "628ba244f44543a970924744af2cd0a56462dfa8146811b6c2f4c0edba97a4b0"
 }

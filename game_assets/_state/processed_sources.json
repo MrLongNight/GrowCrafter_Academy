@@ -2880,6 +2880,17 @@
       "output_sha256": "7a443bd11726f34a87d2e772d665563588a030c4887ed2e4ae0bbf972a9fe822",
       "processed_at": "2026-12-18T07:14:58.240460+00:00",
       "status": "QA"
+    },
+    "audio/sfx/level_up__oneshot_NEW.wav": {
+      "sha256": "a371e32c5ae4c937fd0e1193d0606b7000d81fce9b6d9441f269bb9032d03c23",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/level_up_oneshot_QA.ogg"
+      ],
+      "output_sha256": "862c9c462157a0f46aa587449d1e1bda4f65e21e187857d75f7cf83bb5cae18e",
+      "processed_at": "2026-12-18T07:15:48.399526+00:00",
+      "status": "QA"
     }
   }
 }

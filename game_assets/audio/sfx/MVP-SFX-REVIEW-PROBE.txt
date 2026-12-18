@@ -1,4 +1,4 @@
 MVP SFX listening probe – QA only, not runtime-approved.
 Order: wood footstep (Kenney CC0), concrete footstep (Kenney CC0),
 zipper open short, zipper open long, zipper close short, zipper close long,
-UI confirmation, UI error. Short silence separates samples.
+UI confirmation, UI error, level-up. Short silence separates samples.
