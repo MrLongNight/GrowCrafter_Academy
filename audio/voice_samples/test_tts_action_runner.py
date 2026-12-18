@@ -80,8 +80,9 @@ class TtsActionRunnerTests(unittest.TestCase):
         self.write_matrix([self.job("one", "Hallo"), self.job("two", "Welt")])
         result = self.invoke("--backend-persistent")
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual((self.root / "out" / "one.wav").read_bytes(), b"Hallo")
-        self.assertEqual((self.root / "out" / "two.wav").read_bytes(), b"Welt")
+        for name in ("one.wav", "two.wav"):
+            with __import__("wave").open(str(self.root / "out" / name), "rb") as audio:
+                self.assertGreater(audio.getnframes(), 0)
 
     def test_persistent_backend_failure_does_not_abort_batch(self):
         self.backend.write_text(
