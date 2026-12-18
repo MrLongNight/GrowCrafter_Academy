@@ -94,6 +94,13 @@ flutter:
     # Calibrated C01 v3.0.0 modular PNG rig (source package remains in game_assets).
     - game_assets/C01_character-male_import_package/C01_character-male_rig_calibrated.json
     - game_assets/C01_character-male_import_package/sprites/
+    - game_assets/C01_character-male_import_package/sprites/body/
+    - game_assets/C01_character-male_import_package/sprites/face_parts_3q/
+    - game_assets/C01_character-male_import_package/sprites/face_parts_front/
+    - game_assets/C01_character-male_import_package/sprites/face_parts_side/
+    - game_assets/C01_character-male_import_package/sprites/hands_ext_devices/
+    - game_assets/C01_character-male_import_package/sprites/hands_ext_general/
+    - game_assets/C01_character-male_import_package/sprites/head_hands/
     - game_assets/runtime/audio/equipment/
     - game_assets/runtime/audio/music/
     - game_assets/runtime/audio/sfx/
