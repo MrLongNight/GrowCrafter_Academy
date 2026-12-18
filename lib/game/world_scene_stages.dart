@@ -161,44 +161,26 @@ class _FallbackScene extends StatelessWidget {
       _ => Icons.home_work_outlined,
     };
     return ColoredBox(
-      color: const Color(0xFFD4DBD7),
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          const Positioned(
-            left: 0,
-            right: 0,
-            top: 0,
-            height: 62,
-            child: ColoredBox(color: Color(0xFFE7E8DE)),
-          ),
-          const Positioned(
-            left: 0,
-            right: 0,
-            bottom: 0,
-            height: 130,
-            child: ColoredBox(color: Color(0xFFC28E5C)),
-          ),
-          Center(
-            child: ComicPanel(
-              backgroundColor: ComicPalette.paperLight,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(icon, size: 78, color: ComicPalette.ink),
-                  const SizedBox(height: 12),
-                  Text(
-                    title,
-                    style: Theme.of(context).textTheme.headlineSmall,
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 6),
-                  Text(labels.assetFallback, textAlign: TextAlign.center),
-                ],
+      key: Key('world-stage-artwork-pending-${scene.folderName}'),
+      color: ComicPalette.paper,
+      child: Center(
+        child: ComicPanel(
+          backgroundColor: ComicPalette.paperLight,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, size: 78, color: ComicPalette.ink),
+              const SizedBox(height: 12),
+              Text(
+                title,
+                style: Theme.of(context).textTheme.headlineSmall,
+                textAlign: TextAlign.center,
               ),
-            ),
+              const SizedBox(height: 6),
+              Text(labels.assetFallback, textAlign: TextAlign.center),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
