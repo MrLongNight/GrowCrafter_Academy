@@ -823,7 +823,11 @@ def sync_transfer(folder_id: str = FOLDER_ID, root: str | Path = "game_assets",
     # Always enumerate the transfer root and filter by the canonical scene folder.
     # A per-scene folder ID previously pointed at the transfer root, causing gdown
     # to download unrelated scenes and bypass the scene-scoped listing.
-    downloaded = _download(folder_id, work, scene_id, folder_is_scene)
+    downloaded = (
+        _download(folder_id, work, scene_id, folder_is_scene=True)
+        if folder_is_scene
+        else _download(folder_id, work, scene_id)
+    )
     # Preserve the exact scene download in the QA artifact when a scene-scoped
     # transfer is run in GitHub Actions. This makes manifest/source mismatches
     # diagnosable without importing unverified files into runtime directories.
