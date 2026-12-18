@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Small, resumable TTS batch runner with a stdin/stdout backend contract."""
+"""Resumable TTS batch runner with one-shot and lazy persistent JSONL backends."""
 from __future__ import annotations
 import argparse, hashlib, json, os, re, shutil, subprocess, sys, time, select
 from pathlib import Path
