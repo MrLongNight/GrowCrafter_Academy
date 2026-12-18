@@ -39,7 +39,7 @@ def _markdown_sequence_layouts(data: dict[str, Any], guide: str) -> dict[str, st
             continue
         filename = PurePosixPath(target_cell.replace("\\", "/")).name.casefold()
         grid_match = re.search(
-            r"\\(\\s*(\\d+)\\s*[x×]\\s*(\\d+)\\s*f\\s*\\)",
+            r"\(\\s*(\\d+)\\s*[x×]\\s*(\\d+)\\s*f\\s*\\)",
             frame_cell,
             re.IGNORECASE,
         )
@@ -54,7 +54,7 @@ def _markdown_sequence_layouts(data: dict[str, Any], guide: str) -> dict[str, st
                 elif sequence_count == rows and frames_per_sequence == columns:
                     layout = "row_groups"
         if layout is None:
-            total_match = re.search(r"\\(\\s*(\\d+)\\s*f\\s*\\)", frame_cell, re.IGNORECASE)
+            total_match = re.search(r"\(\\s*(\\d+)\\s*f\\s*\\)", frame_cell, re.IGNORECASE)
             mode_match = re.search(r"__loop(\\d+)x(\\d+)__", filename, re.IGNORECASE)
             if total_match and mode_match:
                 columns, rows = map(int, mode_match.groups())
@@ -112,7 +112,7 @@ def _infer_explicit_sequence_layouts(
         if layout is None and isinstance(asset.get("grid_or_frames"), str):
             grid_text = asset["grid_or_frames"]
             grid_match = re.search(
-                r"\\(\\s*(\\d+)\\s+(?:loops?|sequences?)\\b",
+                r"\(\\s*(\\d+)\\s+(?:loops?|sequences?)\\b",
                 grid_text,
                 re.IGNORECASE,
             )
@@ -124,7 +124,7 @@ def _infer_explicit_sequence_layouts(
                     layout = "row_groups"
             if layout is None:
                 mult_match = re.search(
-                    r"\\(\\s*(\\d+)\\s*[x×]\\s*(\\d+)\\s*-?\\s*frames?\\s+(?:loops?|sequences?)\\b",
+                    r"\(\\s*(\\d+)\\s*[x×]\\s*(\\d+)\\s*-?\\s*frames?\\s+(?:loops?|sequences?)\\b",
                     grid_text,
                     re.IGNORECASE,
                 )
@@ -137,7 +137,7 @@ def _infer_explicit_sequence_layouts(
                         layout = "row_groups"
             if layout is None and isinstance(cols, int) and cols > 0:
                 total_match = re.search(
-                    r"\\(\\s*(\\d+)\\s+frames?\\b",
+                    r"\(\\s*(\\d+)\\s+frames?\\b",
                     grid_text,
                     re.IGNORECASE,
                 )
