@@ -1,4 +1,4 @@
-name: "AUDIO · Index Sonniss GDC 2026 (HTTP Range Only)"
+name: "AUDIO · Index Sonniss GDC 2023 + 2026 (HTTP Range Only)"
 on:
   push:
     branches: [main]
@@ -24,20 +24,20 @@ jobs:
       - name: Run selector regression tests
         working-directory: tool/assets
         run: python -m unittest test_sonniss_audio_catalog.py
-      - name: Index official tracklist and ZIP central directories using byte ranges
+      - name: Index 2023 + 2026 official tracklists and ZIP central directories using byte ranges
         run: python tool/assets/sonniss_audio_catalog.py
       - name: Enforce metadata-only operation
         run: |
           python - <<'PY'
           import json
           from pathlib import Path
-          data = json.loads(Path("docs/assets/sonniss_gdc2026_catalog.json").read_text())
+          data = json.loads(Path("docs/assets/sonniss_gdc_catalog.json").read_text())
           assert data["downloaded_audio_bytes"] == 0
           assert data["archives_downloaded"] == 0
           assert data["selected_candidates"] > 0
-          assert data["range_indexed_archives"] == 5
+          assert data["range_indexed_archives"] == 19
           PY
-      - name: Commit catalog metadata only
+      - name: Commit multi-year catalog metadata only
         shell: bash
         run: |
           set -euo pipefail
