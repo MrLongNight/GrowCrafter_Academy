@@ -36,3 +36,12 @@ Das GrowCrafter-Academy-GitHub-Repository ist öffentlich. Deshalb dürfen Sonni
 ## Freigabeprinzip
 
 Der Katalog priorisiert anhand von Dateinamen und Library-Beschreibungen. Das ersetzt keine Klangprüfung. Die geplante Stichprobe soll nach Einrichtung eines rechtlich geeigneten privaten Review-Wegs wenige repräsentative Beispiele enthalten. Die Stichprobe bestätigt die Klangrichtung, nicht automatisch jede einzelne Aufnahme. Einzelne Sounds benötigen weiterhin technische Prüfung, korrekte Cue-Zuordnung und nachvollziehbare Lizenzprovenienz. Keine automatische Hörfreigabe.
+
+
+## Ergebnis der ersten Indexierung (18.12.2026)
+
+- Offizielle Tracklist: 347 Einträge; alle fünf ZIP-Central-Directories wurden per HTTP Range erfolgreich indexiert. Der Workflow lief erfolgreich durch; 0 Audio-Bytes und 0 vollständige Archive wurden heruntergeladen.
+- Relevante, tatsächlich erkennbare 2026-Einträge: Velcro-Riss/-Druck (InMotionAudio), Scheren-Snips, Sprühflasche, Controller-/Thermometer-Piep und Schalterklick.
+- Die 2026-Ausgabe deckt den P0-Bedarf **nicht vollständig** ab: kein passender Zipper-Eintrag, kein echter Lüfterlauf/-Motor-Sound, kein Dünger-Dosier-Sound und kein realistischer Gieß-/Wasserstrahl. Der gelistete Fan-Speed-Dial ist ein Bedienelement, kein Lüftergeräusch; ein Sci-Fi-Liquid-Impact ist kein passender Gießsound.
+- Konsequenz: Sonniss bleibt die bevorzugte Einzelquelle, aber das 2026-Bundle allein reicht nicht. Nächster Beschaffungsschritt ist die gleiche Metadaten-/Range-Prüfung auf die offiziellen älteren Sonniss-GDC-Jahrgänge, bevor überhaupt Audio-Binaries angefasst werden.
+- Die Matching-Regeln wurden nach dem ersten Lauf enger gefasst, damit Begriffe wie „Fantasy“ nicht als „Fan“ und „Fan Speed Dial“ nicht als Lüfteraufnahme gewertet werden. Der erste Lauf ist deshalb ein erfolgreicher Range-/Tracklist-Proof, nicht die endgültige kuratierte Auswahl.
