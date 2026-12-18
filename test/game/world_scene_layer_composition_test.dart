@@ -336,9 +336,7 @@ void main() {
       ),
     );
 
-    final travelFinder = find.byKey(
-      const Key('world-stage-l2-vehicle-travel'),
-    );
+    final travelFinder = find.byKey(const Key('world-stage-l2-vehicle-travel'));
     expect(travelFinder, findsOneWidget);
     final startTransform = tester.widget<Transform>(travelFinder).transform;
     final startX = startTransform.getTranslation().x;

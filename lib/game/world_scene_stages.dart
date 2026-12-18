@@ -100,7 +100,8 @@ class WorldSceneStages extends StatelessWidget {
     };
     final dayPeriod = SceneManager.dayPeriodForHour(hourOfDay);
     final supportsRain =
-        scene == SceneId.s05Stadtstrasse01 || scene == SceneId.s06Stadtstrasse02;
+        scene == SceneId.s05Stadtstrasse01 ||
+        scene == SceneId.s06Stadtstrasse02;
     final showRain = isRaining && supportsRain;
     final skySceneId = scene == SceneId.s08Stadtpark
         ? SceneId.s06Stadtstrasse02.folderName
@@ -544,9 +545,7 @@ class _SceneLoopSpriteState extends State<_SceneLoopSprite>
     if (travelDuration != null && travelDuration > 0) {
       _travelController = AnimationController(
         vsync: this,
-        duration: Duration(
-          microseconds: (travelDuration * 1000000).round(),
-        ),
+        duration: Duration(microseconds: (travelDuration * 1000000).round()),
       )..repeat();
     }
   }

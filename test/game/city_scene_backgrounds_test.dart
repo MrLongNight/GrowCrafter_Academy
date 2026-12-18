@@ -28,16 +28,17 @@ AssetRegistry _cityRegistry({
     ),
     AssetManifestEntry(
       id: 'sky_rain',
-      file: 'game_assets/runtime/scenes/$skySceneId/l0_behind/sky_rain_full.webp',
+      file:
+          'game_assets/runtime/scenes/$skySceneId/l0_behind/sky_rain_full.webp',
       status: 'approved',
       role: 'scene',
       sha256: 'sky-rain',
     ),
-    if (sceneId == 'S05_stadtstrasse_01' ||
-        sceneId == 'S06_stadtstrasse_02')
+    if (sceneId == 'S05_stadtstrasse_01' || sceneId == 'S06_stadtstrasse_02')
       AssetManifestEntry(
         id: 'rain_overlay',
-        file: 'game_assets/runtime/scenes/$sceneId/l4_fx_light/${sceneId == 'S05_stadtstrasse_01' ? 'rain_overlay_full.webp' : 'rain_street_fx_full.webp'}',
+        file:
+            'game_assets/runtime/scenes/$sceneId/l4_fx_light/${sceneId == 'S05_stadtstrasse_01' ? 'rain_overlay_full.webp' : 'rain_street_fx_full.webp'}',
         status: 'approved',
         role: 'scene',
         sha256: 'rain-overlay',
