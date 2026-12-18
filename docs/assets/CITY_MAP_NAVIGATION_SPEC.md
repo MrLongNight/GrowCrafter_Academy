@@ -2,7 +2,7 @@
 
 **Task:** MAP-01  
 **Stand:** 2026-12-18  
-**Status:** Audit abgeschlossen; Stadt-Artwork laut Nutzer generiert. Binärdateien sind in dieser Unterhaltung noch nicht als importierbare Dateien verfügbar; Import-/Verarbeitungsvertrag wird vorbereitet.
+**Status:** Artwork und 15 technische Import-Assets liegen im Repository. Ein eigener CityMapScreen ist eingebunden; visuelle Hotspot-Kalibrierung und Runtime-Freigabe bleiben offen.
 
 ## Produktziel
 
@@ -120,7 +120,7 @@ Create one premium, seamless 2D comic-game city map background for GrowCrafter A
 ## Repository-Audit (2026-12-18)
 
 - `WorldStageScreen` ist bereits als Dashboard-Hauptscreen in `MyApp` verdrahtet. Die Stadtkarte bleibt ein zusätzlicher Navigationsscreen und darf diese Route nicht ersetzen.
-- Der aktuelle Karten-Shortcut in `WorldStageScreen` öffnet noch ein `showModalBottomSheet` mit vier Zielen; das erfüllt MAP-01 nicht und wird im nächsten Implementierungsschritt durch einen eigenen Screen ersetzt.
+- Der Karten-Shortcut in `WorldStageScreen` öffnet jetzt die eigene Route `CityMapScreen`. Das bisherige Bottom-Sheet bleibt nur als Fallback für isolierte Screen-Aufrufe ohne App-Routing-Callback bestehen.
 - `docs/assets/SCENE_REGISTRY.md` definiert zehn kanonische IDs. `lib/game/scene_manager.dart` enthält aktuell nur die sechs aktiven MVP-IDs (`S01`–`S04`, `S09`, `S10`); `S05`–`S08` müssen als kanonische Navigationsziele typisiert werden, ohne neue IDs zu erfinden. Ihre tatsächliche Spielbarkeit/Freischaltung darf erst nach Prüfung der jeweiligen Szene-Implementierungen freigegeben werden.
 - Im aktuellen Runtime-Manifest ist kein freigegebenes Stadtkarte-Artwork nachgewiesen. Die Karten-Hotspot-Koordinaten werden deshalb erst nach Generierung, Import und visueller Freigabe des Masterbilds festgelegt.
 - `WorldStageScreen`-Hauptscreen-Integration bleibt unverändert. MAP-01 darf ausschließlich einen zusätzlichen Karten-Screen und die Rückkehr zur vorherigen Szene/Route ergänzen.
@@ -255,3 +255,13 @@ Nicht gemessene Werte sind null bzw. pending; niemals aus einer Beispielgrafik a
 Die Summary muss pro Lauf erwartete/gefunden/validierte/importierte/fehlgeschlagene Dateien, Action-Run und Commit, Asset-IDs, Maße/Hashes, Runtime-Pfade, QA-Ergebnisse, Blocker und nächste Schritte enthalten. Sie ist kein zweites Manifest und darf technische Werte nicht unabhängig erfinden.
 
 Der aktuelle Importer akzeptiert genau die 15 im Manifest deklarierten Assets einschließlich der vier zusätzlichen RGBA-Animations-Sheets. Alle vier Animationen müssen echte Alpha-Transparenz besitzen; Magenta-Keying ist auf sie nicht anzuwenden.
+
+
+## MAP-01 – Integrationsstand (18.12.2026)
+
+- `lib/ui/game/city_map_screen.dart` zeigt das vorhandene Master-Artwork und fünf aktive MVP-Ziele: Wohnung (`S03`), Growshop (`S01`), Seedshop (`S02`), Warenlager (`S09`) und Entsorgungsstation (`S10`).
+- `WorldStageScreen` öffnet die eigene Kartenroute über den HUD-Shortcut. Die App-Routen führen S01/S02 in die bestehenden Shop-Screens und die übrigen Ziele in die aktive World-Szene.
+- Das Masterbild wird zunächst als Review-Vorschau aus `game_assets/scenes/city_map/l1_base/` gebündelt. Es wurde nicht in `game_assets/runtime/manifest.json` als approved eingetragen; visuelle Prüfung und Runtime-Freigabe bleiben getrennt.
+- Die fünf Hotspot-Koordinaten sind provisorische Startwerte. Vor Release müssen sie anhand des tatsächlichen Masterbilds kalibriert und auf 16:9-Smartphone-/Tablet-Layouts visuell geprüft werden.
+- S05–S08 sind noch nicht als aktive `SceneId`-Ziele implementiert. Die Karte darf sie deshalb nicht als navigierbare Ziele vortäuschen. S04 bleibt ein Innenraumzugang über die Wohnungs-/Home-Landmarke.
+- Widget-Tests für die fünf Ziele und die Zurück-Aktion wurden ergänzt. CI und Geräte-Sichtprüfung sind noch nicht bestätigt.
