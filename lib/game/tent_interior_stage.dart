@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:growcrafter_academy/core/economy/growshop_equipment_mapping.dart';
 
 /// Interactive two-step bedroom and tent stage with a procedural comic fallback.
 class TentInteriorStage extends StatefulWidget {
@@ -8,6 +9,7 @@ class TentInteriorStage extends StatefulWidget {
     this.onCloseTent,
     this.plantCount = 0,
     this.equipmentProductIds = const {},
+    this.equipmentMappingsBySlot = const {},
     super.key,
   });
   final ValueChanged<TentZone> onZoneSelected;
@@ -17,6 +19,9 @@ class TentInteriorStage extends StatefulWidget {
 
   /// Product IDs currently installed in each equipment slot.
   final Map<String, String> equipmentProductIds;
+
+  /// Catalog-backed mapping for each installed equipment slot, when loaded.
+  final Map<String, EquipmentMappingEntry> equipmentMappingsBySlot;
 
   @override
   State<TentInteriorStage> createState() => _TentInteriorStageState();
@@ -158,6 +163,25 @@ class _TentInteriorStageState extends State<TentInteriorStage> {
     return productIds;
   }
 
+  String _equipmentLabelForProduct(String productId) {
+    final entry = widget.equipmentMappingsBySlot.values
+        .where((mapping) => mapping.productId == productId)
+        .firstOrNull;
+    return _labelForMapping(entry, productId);
+  }
+
+  String _equipmentLabel(String slot, String productId) =>
+      _labelForMapping(widget.equipmentMappingsBySlot[slot], productId);
+
+  String _labelForMapping(EquipmentMappingEntry? mapping, String productId) {
+    if (mapping == null) return 'Produkt: $productId · Visual folgt';
+    return switch (mapping.visualizationStatus) {
+      EquipmentVisualizationStatus.assetReady => 'Asset bereit: $productId',
+      EquipmentVisualizationStatus.assetPending => 'Visual folgt: $productId',
+      EquipmentVisualizationStatus.inventoryOnly => 'Inventar: $productId',
+    };
+  }
+
   Widget _zoneButton(TentZone zone, String label, Alignment alignment) {
     final productIds = _productIdsForZone(zone);
     return Align(
@@ -178,7 +202,7 @@ class _TentInteriorStageState extends State<TentInteriorStage> {
               Text(label, textAlign: TextAlign.center),
               for (final productId in productIds)
                 Text(
-                  'Asset-Slot: $productId',
+                  _equipmentLabelForProduct(productId),
                   key: Key('tent-asset-slot-$productId'),
                   textAlign: TextAlign.center,
                   style: const TextStyle(fontSize: 10),
