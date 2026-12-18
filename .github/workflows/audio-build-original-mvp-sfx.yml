@@ -8,6 +8,7 @@ on:
       - .github/workflows/audio-build-original-mvp-sfx.yml
       - tool/assets/generate_original_mvp_sfx.py
       - tool/assets/test_generate_original_mvp_sfx.py
+      - tool/assets/test_process_audio.py
       - tool/assets/process_audio.py
       - tool/assets/requirements.txt
       - game_assets/audio/sfx/ORIGINAL-MVP-SFX-LICENSE.txt
@@ -79,7 +80,7 @@ jobs:
           EOF
       - name: Run generator regression tests
         working-directory: tool/assets
-        run: python -m unittest test_generate_original_mvp_sfx.py
+        run: python -m unittest test_generate_original_mvp_sfx.py test_process_audio.py
       - name: Publish compact QA review artifact
         uses: actions/upload-artifact@v4
         with:
