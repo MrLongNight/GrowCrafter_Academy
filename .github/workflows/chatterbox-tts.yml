@@ -14,10 +14,10 @@ jobs:
   generate:
     name: Generate German speech and expression auditions
     runs-on: ubuntu-latest
+    timeout-minutes: 360
     env:
       PYTHONUNBUFFERED: "1"
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
-      HF_HOME: ${{ runner.temp }}/huggingface
       MODEL_VARIANT: standard
       EXAGGERATION: "0.5"
       CFG_WEIGHT: "0.5"
@@ -59,6 +59,8 @@ jobs:
           PY
 
       - name: Generate MP3 files
+        env:
+          HF_HOME: ${{ runner.temp }}/huggingface
         run: python audio/voice_samples/generate_kartoffelbox.py
 
       - name: Upload generated MP3 files and manifest
