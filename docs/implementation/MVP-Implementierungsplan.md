@@ -51,7 +51,7 @@
 
 | Task-ID | Welle | Akteur | Thema | Status | Zuletzt aktualisiert |
 |---|---|---|---|---|---|
-| `W3.3` | W3 | AGY + ChatGPT | MVP-P0-SFX: ausschließlich tatsächlich ausgelöste, eindeutig lizenzierte Cues; kompakte zentrale Hörprobe | `IN_ARBEIT` | 2026-12-18 |
+| `W3.3` | W3 | AGY + ChatGPT | MVP-P0-SFX: kompakte Hörprobe; deterministische Foley-Synthese, RMS-basiertes One-Shot-Gain-Staging (-22 dBFS Ziel, max. +18 dB, -3 dBFS Peak-Ceiling) und CI-Regressionstests für Generator + Audio-Prozessor | `IN_ARBEIT` | 2026-12-18 |
 | `W0.1` | W0 | Nutzer + AGY | `DMI-ADR-01..06` in `DECISIONS.md` festschreiben + `D-014` (lokale Checks) & `D-042` (Gemini-only Assets) aktualisieren | `ABGENOMMEN` | 2026-12-15 |
 | `W0.2` | W0 | AGY (`flash`) | CI reparieren (`requirements.txt`, `test_sync_scene_direct.py`, `game_assets/runtime/data/**`-Trigger) + VM-SDK auf 3.50.3 aktualisiert | `ABGENOMMEN` | 2026-12-15 |
 | `W0.3` | W0 | AGY (Core) | Core-Bugs B2 (Equipment-Alias) + B4 (`JobDef`/Offset-Wiring in `MyApp`) + B5 (`pubspec.yaml`) + B7 (Locale-Save) + B8 (`GrowRoomGame` nicht in `build()`) fixen | `ABGENOMMEN` | 2026-12-15 |
