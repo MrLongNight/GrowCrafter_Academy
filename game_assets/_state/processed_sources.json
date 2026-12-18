@@ -2440,6 +2440,424 @@
       "output_sha256": "f97686b5491774e16dd3dd873e1345d954e182e21e4e6f876b3e1008090cf070",
       "processed_at": "2026-12-18T06:00:31.994588+00:00",
       "status": "QA"
+    },
+    "audio/equipment/clip_fan_high__loop_NEW.wav": {
+      "sha256": "b0da4ed2d0b29ade43acf823cf04245ed9fc4c058d2a20bc9cd2029e8cd488dc",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "04aad07aab372aa4a58aa0b229fe219d70ae9855ea2d6dbddd1262fbd403a7fa",
+      "outputs": [
+        "audio/equipment/clip_fan_high_loop_QA.ogg"
+      ],
+      "output_sha256": "ce14e25f71f84958b9806852b0485579e7b2bef8fe419f553a5f14862737a8b2",
+      "processed_at": "2026-12-18T06:04:49.030574+00:00",
+      "status": "QA"
+    },
+    "audio/equipment/clip_fan_low__loop_NEW.wav": {
+      "sha256": "ea61040251c1355309e163007c547398759536c244d6c98b568391d45fbf2ff5",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "04aad07aab372aa4a58aa0b229fe219d70ae9855ea2d6dbddd1262fbd403a7fa",
+      "outputs": [
+        "audio/equipment/clip_fan_low_loop_QA.ogg"
+      ],
+      "output_sha256": "d39ae3173a258aed34eafbe71031a8e062a803964b4973976434f6acb341389a",
+      "processed_at": "2026-12-18T06:04:49.302886+00:00",
+      "status": "QA"
+    },
+    "audio/equipment/clip_fan_mid__loop_NEW.wav": {
+      "sha256": "ebd333f504d78aed494361519360f01942f6dcbe2ffe125b1a8d9fb30781bcc5",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "04aad07aab372aa4a58aa0b229fe219d70ae9855ea2d6dbddd1262fbd403a7fa",
+      "outputs": [
+        "audio/equipment/clip_fan_mid_loop_QA.ogg"
+      ],
+      "output_sha256": "bf89726e1677cc86464886b91e1150299b2521797d9efecd65b702abc5ec1ae6",
+      "processed_at": "2026-12-18T06:04:49.572019+00:00",
+      "status": "QA"
+    },
+    "audio/equipment/exhaust_fan_high__loop_NEW.wav": {
+      "sha256": "3ef084517873e8fc7a09963f33f051483de56aaaac0f94a426f2181b37f74441",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "04aad07aab372aa4a58aa0b229fe219d70ae9855ea2d6dbddd1262fbd403a7fa",
+      "outputs": [
+        "audio/equipment/exhaust_fan_high_loop_QA.ogg"
+      ],
+      "output_sha256": "dce7dcd4b58685abe487468e203f86c7f6be9f1cbf660eb8e7daf9e753025513",
+      "processed_at": "2026-12-18T06:04:49.843199+00:00",
+      "status": "QA"
+    },
+    "audio/equipment/exhaust_fan_low__loop_NEW.wav": {
+      "sha256": "890fbc2bc3710135b5813b8c5a4429a98bb2f806814ee10b1ff66db4506b43a0",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "04aad07aab372aa4a58aa0b229fe219d70ae9855ea2d6dbddd1262fbd403a7fa",
+      "outputs": [
+        "audio/equipment/exhaust_fan_low_loop_QA.ogg"
+      ],
+      "output_sha256": "84df17baa922817e93d97377760fc83bc81d05b495fec0ccb194002164b40f1b",
+      "processed_at": "2026-12-18T06:04:50.118037+00:00",
+      "status": "QA"
+    },
+    "audio/equipment/exhaust_fan_mid__loop_NEW.wav": {
+      "sha256": "18b664c258f8654cf86c710040fdc04eb7a3f3d6ba77d53884e6e853f801def9",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "04aad07aab372aa4a58aa0b229fe219d70ae9855ea2d6dbddd1262fbd403a7fa",
+      "outputs": [
+        "audio/equipment/exhaust_fan_mid_loop_QA.ogg"
+      ],
+      "output_sha256": "46cef58ba084804845039fb884725895b6a99c2ac9f113e47e153c78c49dc219",
+      "processed_at": "2026-12-18T06:04:50.395523+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/clip_fan_start__oneshot_NEW.wav": {
+      "sha256": "1ef03e8d328c5de278d227eae5f8a2e44131b842b1f2c54b9bcf3963d81ef999",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/clip_fan_start_oneshot_QA.ogg"
+      ],
+      "output_sha256": "3b9735d0b7730c4debb11b97748787be09f18cfc5da2058d1a0d1a40e704993e",
+      "processed_at": "2026-12-18T06:04:50.534252+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/clip_fan_stop__oneshot_NEW.wav": {
+      "sha256": "516bef16331e1e5fae5937d103a360454b9a5ba8566ec4cb4b3ed812ecd24bee",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/clip_fan_stop_oneshot_QA.ogg"
+      ],
+      "output_sha256": "6c350c93707c164b69ecf70da43f1a66b7956cfda5849fec6da012a9aa1db013",
+      "processed_at": "2026-12-18T06:04:50.673871+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/clip_fan_transition_down__oneshot_NEW.wav": {
+      "sha256": "14a04bc2104c0ab15134e6187d59b41ddaae87f982de4e53f72ef186df6e18b6",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/clip_fan_transition_down_oneshot_QA.ogg"
+      ],
+      "output_sha256": "52dd7ce801b39dc7725dede280ed465f5b12f4f7d66ab46fc14bd8a7ca82e34e",
+      "processed_at": "2026-12-18T06:04:50.807451+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/clip_fan_transition_up__oneshot_NEW.wav": {
+      "sha256": "001b224ec7b2edda2f0e9702dda40b458595ceb25bbcc7aadb63f02db826faba",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/clip_fan_transition_up_oneshot_QA.ogg"
+      ],
+      "output_sha256": "e544462d398d22fd32c85a083a09c51bc8b8287983481684e4d785e85e16bd22",
+      "processed_at": "2026-12-18T06:04:50.941521+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/controller_button__oneshot_NEW.wav": {
+      "sha256": "987e7f9f654eddf36cd1477a227eda42d9362643583d401763cefc193f0e00f5",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/controller_button_oneshot_QA.ogg"
+      ],
+      "output_sha256": "ecf418b9297139c53729366a59960343666017064d35281cef2d3d5a351fea88",
+      "processed_at": "2026-12-18T06:04:51.070891+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/controller_confirm_beep__oneshot_NEW.wav": {
+      "sha256": "e481b2f3187afdb328ae9f726a9daa99284aedb71eb0cc5f3e3ef3aafddc00fe",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/controller_confirm_beep_oneshot_QA.ogg"
+      ],
+      "output_sha256": "259b3b5d1e29dbc52feda2cf0fcfead3c92cb09ba41455046e5654b021cffae0",
+      "processed_at": "2026-12-18T06:04:51.199796+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/controller_relay__oneshot_NEW.wav": {
+      "sha256": "b0f230928f947cd37360dcf506a5eae7e34610e4e066c4081c60237b74e43dc7",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/controller_relay_oneshot_QA.ogg"
+      ],
+      "output_sha256": "a7e95fb084553ec133b47c7f8a386384b7e96806ca022745e1d832bfaf1b6715",
+      "processed_at": "2026-12-18T06:04:51.327304+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/controller_rotary_detent__oneshot_NEW.wav": {
+      "sha256": "962fe99eb161f76ce3836ab8ddf6d03eb6d466fb1e73b9754ea827719763ee08",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/controller_rotary_detent_oneshot_QA.ogg"
+      ],
+      "output_sha256": "a926677415e46bb0e29a1582cc6afce096e17d535a2b6dd738b1991137ce0fcc",
+      "processed_at": "2026-12-18T06:04:51.450493+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/controller_warning_beep__oneshot_NEW.wav": {
+      "sha256": "0d3597d960bcad7917bc9d82d9dcfdd286a74e23e209605dc1822eddf5ed2f18",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/controller_warning_beep_oneshot_QA.ogg"
+      ],
+      "output_sha256": "5d9527fd028e513968ffa3613cace29b6b3529b9a63e690c9dffc3b494350a8f",
+      "processed_at": "2026-12-18T06:04:51.577990+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/exhaust_fan_start__oneshot_NEW.wav": {
+      "sha256": "31a35c45ef315db83f4d1e0128bd1865fd2aa9a3b482934dffa371a781e4cfaa",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/exhaust_fan_start_oneshot_QA.ogg"
+      ],
+      "output_sha256": "9fec8ddb041e6f17d5ff0d3dfffc4d1fc22dc2b17e4d0c5d70cb7956e1bea7b2",
+      "processed_at": "2026-12-18T06:04:51.715454+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/exhaust_fan_stop__oneshot_NEW.wav": {
+      "sha256": "1aae113b49fd5cbe241007e687eeb26d180cc8350cb147be8c96d34db179d4b5",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/exhaust_fan_stop_oneshot_QA.ogg"
+      ],
+      "output_sha256": "6a9bd3fe23c8de25c2ed827e17aba9d5692d7b69474a16d5cd1601a5bd4196cc",
+      "processed_at": "2026-12-18T06:04:51.853405+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/exhaust_fan_transition_down__oneshot_NEW.wav": {
+      "sha256": "9f6c21d21efbe9d94b77db2266f8f8d0ed56ec3806a33ae5b2d6dfbf88d60c96",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/exhaust_fan_transition_down_oneshot_QA.ogg"
+      ],
+      "output_sha256": "6aa331fa8e1133251487b1a5798411a4c596980b86ea396a835f7867a5fceafe",
+      "processed_at": "2026-12-18T06:04:51.984095+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/exhaust_fan_transition_up__oneshot_NEW.wav": {
+      "sha256": "4626734a8fe0c1960473863ab3873e0e0aab9001026a3f9a50ca541ad5888128",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/exhaust_fan_transition_up_oneshot_QA.ogg"
+      ],
+      "output_sha256": "c3c39062be01cce691e9d6945aeb818409381b77edf189fba671bbe2460b5581",
+      "processed_at": "2026-12-18T06:04:52.119169+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/fertilizer_dose__oneshot_NEW.wav": {
+      "sha256": "eede6b9469328bd0f9eadb17080079dcba9d1886d6fe17d6c9713d52fa5a309c",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/fertilizer_dose_oneshot_QA.ogg"
+      ],
+      "output_sha256": "7341a7a243e8961850227dd47d73fa93e1c8b020d3cbf5464126c5f392cb3ccd",
+      "processed_at": "2026-12-18T06:04:52.252949+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/pruning_shear_snip_01__oneshot_NEW.wav": {
+      "sha256": "4d68ced93442a0f8878a9512b111b1e068d869d2633a0e9f44582190a2a631ff",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/pruning_shear_snip_01_oneshot_QA.ogg"
+      ],
+      "output_sha256": "90a42cd44dba86b25a6cfc2764d5f1a557f1fe7fb1c9da6890aae46c52a98380",
+      "processed_at": "2026-12-18T06:04:52.379317+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/pruning_shear_snip_02__oneshot_NEW.wav": {
+      "sha256": "ada17b1d6f9224a3eaa6961881ae82eae8849859a19ba2f79df6df0d600fff15",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/pruning_shear_snip_02_oneshot_QA.ogg"
+      ],
+      "output_sha256": "4c411d04445d733aaf5fed5df12a5bdbe13b9b9a0006fea18f14a93a79cb25cc",
+      "processed_at": "2026-12-18T06:04:52.505617+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/pruning_shear_snip_03__oneshot_NEW.wav": {
+      "sha256": "5546cc3f74baeefeff43f3ae553f3642cfaf0815cbe1dad06af17a1814420f4b",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/pruning_shear_snip_03_oneshot_QA.ogg"
+      ],
+      "output_sha256": "e325863ebcbe1dad3ad97329f8f872f618648b85ead33a7918bf6b2b0fca245f",
+      "processed_at": "2026-12-18T06:04:52.632217+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/tent_fabric_rustle__oneshot_NEW.wav": {
+      "sha256": "bef4a894e18b1684e7124d5aea5b51444f44cc39e3a2d1140d6b200098e93e56",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/tent_fabric_rustle_oneshot_QA.ogg"
+      ],
+      "output_sha256": "c11f0ebc946a67d515793c0860c9ab57d20fb433c9bdd876a47ccdb3dfe8b632",
+      "processed_at": "2026-12-18T06:04:52.774570+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/tent_velcro_attach__oneshot_NEW.wav": {
+      "sha256": "6bec556e7f49f08558aa0763c20e6b1713f455e93bf792687eb21ee356a84ec1",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/tent_velcro_attach_oneshot_QA.ogg"
+      ],
+      "output_sha256": "21ece9cebc7b581f5d041ab0977b33f5c349e2d661b7153fd4ba24e5555952ae",
+      "processed_at": "2026-12-18T06:04:52.901327+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/tent_velcro_detach__oneshot_NEW.wav": {
+      "sha256": "df020ae9a399761792515662d2fe7d8d2dfe7b4bbef9e7af5f5acbbc5fadbb1b",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/tent_velcro_detach_oneshot_QA.ogg"
+      ],
+      "output_sha256": "a2c554fc851e5dc7411442238d26bd78134d43a3fd63fa52aff8fbb55956426e",
+      "processed_at": "2026-12-18T06:04:53.036030+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/tent_zipper_close_long__oneshot_NEW.wav": {
+      "sha256": "f35e327f88acfc79c7537bc2a4220b79a6de2eb22c905e4043da24d5e7eeeea5",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/tent_zipper_close_long_oneshot_QA.ogg"
+      ],
+      "output_sha256": "9c415070e75f4537cdaba6e2a8278169688fc54d869ec6da7d857e8143966e0f",
+      "processed_at": "2026-12-18T06:04:53.184074+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/tent_zipper_close_short__oneshot_NEW.wav": {
+      "sha256": "358d5ce0ee7b85047a7748ecc4e5ec7edd99ea5cd67644bc697fa24e0cd401b8",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/tent_zipper_close_short_oneshot_QA.ogg"
+      ],
+      "output_sha256": "a29869f9777039ccd83f700db5a0543064df693813c57fafd3e44c4d4500617f",
+      "processed_at": "2026-12-18T06:04:53.317404+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/tent_zipper_open_long__oneshot_NEW.wav": {
+      "sha256": "ad380f65dfb43163ace3c937e90a937e860d863609689d95cd22138468123d71",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/tent_zipper_open_long_oneshot_QA.ogg"
+      ],
+      "output_sha256": "21d4a2ff77ea5a4adc4560f835ef6c2401e8046fa812aed7f1126e884ffee2fd",
+      "processed_at": "2026-12-18T06:04:53.462475+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/tent_zipper_open_short__oneshot_NEW.wav": {
+      "sha256": "57e19ce002648063e61644dfa394680ec908a2531b05c9c1256f90f3615df2ee",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/tent_zipper_open_short_oneshot_QA.ogg"
+      ],
+      "output_sha256": "bbbd82a60a2c8d28351d1f39f2ce89bee67358130ebcc3212ed98f32e451c85b",
+      "processed_at": "2026-12-18T06:04:53.594427+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/water_drop_01__oneshot_NEW.wav": {
+      "sha256": "eb7f8b086a1f0556b432f573c57f171b8d5b80d0c1551e5a975e151d5d4da805",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/water_drop_01_oneshot_QA.ogg"
+      ],
+      "output_sha256": "c5e2d5e902f629e130904dde1e04cbc034dc479b7b6d01bcfcf38ef7f8f8722a",
+      "processed_at": "2026-12-18T06:04:53.726125+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/water_drop_02__oneshot_NEW.wav": {
+      "sha256": "3df67a634e35304ed4605e17c40008f0ef37765517c8ec91fba8082443ebff6b",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/water_drop_02_oneshot_QA.ogg"
+      ],
+      "output_sha256": "05b670a6a0f72cc94287cf79136af790d509c7c1fc8edbcd3690d3fa2587bb0b",
+      "processed_at": "2026-12-18T06:04:53.862550+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/water_on_soil__oneshot_NEW.wav": {
+      "sha256": "96e6c8b3b4b78304cfa7ad5481bf9c42c086ccd608a6eb184e1ab8f5556ccf9e",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/water_on_soil_oneshot_QA.ogg"
+      ],
+      "output_sha256": "3f20c89ccdaba6ea12ed8acd13cc724f0733b7e8d514414a8bf276c5897e1369",
+      "processed_at": "2026-12-18T06:04:53.998990+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/water_pour_segment_01__oneshot_NEW.wav": {
+      "sha256": "083630970736b1ad34139ef4b50e1dac2dc461c6dfc2657c0c1cc9606ea90699",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/water_pour_segment_01_oneshot_QA.ogg"
+      ],
+      "output_sha256": "6f5fe41d5947f9220b8adb49af8d6188415672ca4c6ffd7c9fd5282b0711e9cd",
+      "processed_at": "2026-12-18T06:04:54.133153+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/water_pour_segment_02__oneshot_NEW.wav": {
+      "sha256": "726da7e46e3e3c06695e2a22f9932cffb73825dc09a0234e8ff7e3aac7bbc5fa",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/water_pour_segment_02_oneshot_QA.ogg"
+      ],
+      "output_sha256": "a61c41322850ee1e2611abfc46db4b42873f88bdf189edd465f63a4895e6c434",
+      "processed_at": "2026-12-18T06:04:54.272657+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/water_pour_segment_03__oneshot_NEW.wav": {
+      "sha256": "6ac9279f56478dc13255976f87ebb7e9b154c84940113f3f6cb4d782a344dc5f",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/water_pour_segment_03_oneshot_QA.ogg"
+      ],
+      "output_sha256": "d5fda55bf099dadafbd2267e74ba8b700e915796c8042917aed0e24ae5f4985f",
+      "processed_at": "2026-12-18T06:04:54.410187+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/water_start__oneshot_NEW.wav": {
+      "sha256": "99b02b2488bc8a09910ced0ca27e416756d7b00e10ab7605f5ff16d03ecdbcdb",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/water_start_oneshot_QA.ogg"
+      ],
+      "output_sha256": "18b749a036ccfa7484fde91a157ea98c791f4a9b0e632618abf6e39017c5979b",
+      "processed_at": "2026-12-18T06:04:54.539792+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/water_stop__oneshot_NEW.wav": {
+      "sha256": "504175652977ae42c45be6da1f2b2356dcb97b98bcd81da6dc6c624b5ad75e77",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/water_stop_oneshot_QA.ogg"
+      ],
+      "output_sha256": "d72f8db1886a879b63b391c2f62096aae99e72970828d729a8c00b696906b0b0",
+      "processed_at": "2026-12-18T06:04:54.667358+00:00",
+      "status": "QA"
     }
   }
 }

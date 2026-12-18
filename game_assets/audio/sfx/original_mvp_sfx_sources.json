@@ -1,0 +1,278 @@
+{
+  "generator": "tool/assets/generate_original_mvp_sfx.py",
+  "generator_version": "1.0.0",
+  "creator": "GrowCrafter Academy audio pipeline",
+  "license": "Project-owned original procedural synthesis; no third-party samples",
+  "approval": "QA_ONLY_WAITING_FOR_USER_LISTENING_APPROVAL",
+  "sample_rate": 44100,
+  "channels": 1,
+  "assets": [
+    {
+      "name": "tent_zipper_open_short",
+      "kind": "oneshot",
+      "folder": "sfx",
+      "file": "tent_zipper_open_short__oneshot_NEW.wav",
+      "sha256": "57e19ce002648063e61644dfa394680ec908a2531b05c9c1256f90f3615df2ee"
+    },
+    {
+      "name": "tent_zipper_open_long",
+      "kind": "oneshot",
+      "folder": "sfx",
+      "file": "tent_zipper_open_long__oneshot_NEW.wav",
+      "sha256": "ad380f65dfb43163ace3c937e90a937e860d863609689d95cd22138468123d71"
+    },
+    {
+      "name": "tent_zipper_close_short",
+      "kind": "oneshot",
+      "folder": "sfx",
+      "file": "tent_zipper_close_short__oneshot_NEW.wav",
+      "sha256": "358d5ce0ee7b85047a7748ecc4e5ec7edd99ea5cd67644bc697fa24e0cd401b8"
+    },
+    {
+      "name": "tent_zipper_close_long",
+      "kind": "oneshot",
+      "folder": "sfx",
+      "file": "tent_zipper_close_long__oneshot_NEW.wav",
+      "sha256": "f35e327f88acfc79c7537bc2a4220b79a6de2eb22c905e4043da24d5e7eeeea5"
+    },
+    {
+      "name": "tent_fabric_rustle",
+      "kind": "oneshot",
+      "folder": "sfx",
+      "file": "tent_fabric_rustle__oneshot_NEW.wav",
+      "sha256": "bef4a894e18b1684e7124d5aea5b51444f44cc39e3a2d1140d6b200098e93e56"
+    },
+    {
+      "name": "tent_velcro_detach",
+      "kind": "oneshot",
+      "folder": "sfx",
+      "file": "tent_velcro_detach__oneshot_NEW.wav",
+      "sha256": "df020ae9a399761792515662d2fe7d8d2dfe7b4bbef9e7af5f5acbbc5fadbb1b"
+    },
+    {
+      "name": "tent_velcro_attach",
+      "kind": "oneshot",
+      "folder": "sfx",
+      "file": "tent_velcro_attach__oneshot_NEW.wav",
+      "sha256": "6bec556e7f49f08558aa0763c20e6b1713f455e93bf792687eb21ee356a84ec1"
+    },
+    {
+      "name": "clip_fan_low",
+      "kind": "loop",
+      "folder": "equipment",
+      "file": "clip_fan_low__loop_NEW.wav",
+      "sha256": "ea61040251c1355309e163007c547398759536c244d6c98b568391d45fbf2ff5"
+    },
+    {
+      "name": "clip_fan_mid",
+      "kind": "loop",
+      "folder": "equipment",
+      "file": "clip_fan_mid__loop_NEW.wav",
+      "sha256": "ebd333f504d78aed494361519360f01942f6dcbe2ffe125b1a8d9fb30781bcc5"
+    },
+    {
+      "name": "clip_fan_high",
+      "kind": "loop",
+      "folder": "equipment",
+      "file": "clip_fan_high__loop_NEW.wav",
+      "sha256": "b0da4ed2d0b29ade43acf823cf04245ed9fc4c058d2a20bc9cd2029e8cd488dc"
+    },
+    {
+      "name": "clip_fan_start",
+      "kind": "oneshot",
+      "folder": "sfx",
+      "file": "clip_fan_start__oneshot_NEW.wav",
+      "sha256": "1ef03e8d328c5de278d227eae5f8a2e44131b842b1f2c54b9bcf3963d81ef999"
+    },
+    {
+      "name": "clip_fan_stop",
+      "kind": "oneshot",
+      "folder": "sfx",
+      "file": "clip_fan_stop__oneshot_NEW.wav",
+      "sha256": "516bef16331e1e5fae5937d103a360454b9a5ba8566ec4cb4b3ed812ecd24bee"
+    },
+    {
+      "name": "clip_fan_transition_up",
+      "kind": "oneshot",
+      "folder": "sfx",
+      "file": "clip_fan_transition_up__oneshot_NEW.wav",
+      "sha256": "001b224ec7b2edda2f0e9702dda40b458595ceb25bbcc7aadb63f02db826faba"
+    },
+    {
+      "name": "clip_fan_transition_down",
+      "kind": "oneshot",
+      "folder": "sfx",
+      "file": "clip_fan_transition_down__oneshot_NEW.wav",
+      "sha256": "14a04bc2104c0ab15134e6187d59b41ddaae87f982de4e53f72ef186df6e18b6"
+    },
+    {
+      "name": "exhaust_fan_low",
+      "kind": "loop",
+      "folder": "equipment",
+      "file": "exhaust_fan_low__loop_NEW.wav",
+      "sha256": "890fbc2bc3710135b5813b8c5a4429a98bb2f806814ee10b1ff66db4506b43a0"
+    },
+    {
+      "name": "exhaust_fan_mid",
+      "kind": "loop",
+      "folder": "equipment",
+      "file": "exhaust_fan_mid__loop_NEW.wav",
+      "sha256": "18b664c258f8654cf86c710040fdc04eb7a3f3d6ba77d53884e6e853f801def9"
+    },
+    {
+      "name": "exhaust_fan_high",
+      "kind": "loop",
+      "folder": "equipment",
+      "file": "exhaust_fan_high__loop_NEW.wav",
+      "sha256": "3ef084517873e8fc7a09963f33f051483de56aaaac0f94a426f2181b37f74441"
+    },
+    {
+      "name": "exhaust_fan_start",
+      "kind": "oneshot",
+      "folder": "sfx",
+      "file": "exhaust_fan_start__oneshot_NEW.wav",
+      "sha256": "31a35c45ef315db83f4d1e0128bd1865fd2aa9a3b482934dffa371a781e4cfaa"
+    },
+    {
+      "name": "exhaust_fan_stop",
+      "kind": "oneshot",
+      "folder": "sfx",
+      "file": "exhaust_fan_stop__oneshot_NEW.wav",
+      "sha256": "1aae113b49fd5cbe241007e687eeb26d180cc8350cb147be8c96d34db179d4b5"
+    },
+    {
+      "name": "exhaust_fan_transition_up",
+      "kind": "oneshot",
+      "folder": "sfx",
+      "file": "exhaust_fan_transition_up__oneshot_NEW.wav",
+      "sha256": "4626734a8fe0c1960473863ab3873e0e0aab9001026a3f9a50ca541ad5888128"
+    },
+    {
+      "name": "exhaust_fan_transition_down",
+      "kind": "oneshot",
+      "folder": "sfx",
+      "file": "exhaust_fan_transition_down__oneshot_NEW.wav",
+      "sha256": "9f6c21d21efbe9d94b77db2266f8f8d0ed56ec3806a33ae5b2d6dfbf88d60c96"
+    },
+    {
+      "name": "water_start",
+      "kind": "oneshot",
+      "folder": "sfx",
+      "file": "water_start__oneshot_NEW.wav",
+      "sha256": "99b02b2488bc8a09910ced0ca27e416756d7b00e10ab7605f5ff16d03ecdbcdb"
+    },
+    {
+      "name": "water_pour_segment_01",
+      "kind": "oneshot",
+      "folder": "sfx",
+      "file": "water_pour_segment_01__oneshot_NEW.wav",
+      "sha256": "083630970736b1ad34139ef4b50e1dac2dc461c6dfc2657c0c1cc9606ea90699"
+    },
+    {
+      "name": "water_pour_segment_02",
+      "kind": "oneshot",
+      "folder": "sfx",
+      "file": "water_pour_segment_02__oneshot_NEW.wav",
+      "sha256": "726da7e46e3e3c06695e2a22f9932cffb73825dc09a0234e8ff7e3aac7bbc5fa"
+    },
+    {
+      "name": "water_pour_segment_03",
+      "kind": "oneshot",
+      "folder": "sfx",
+      "file": "water_pour_segment_03__oneshot_NEW.wav",
+      "sha256": "6ac9279f56478dc13255976f87ebb7e9b154c84940113f3f6cb4d782a344dc5f"
+    },
+    {
+      "name": "water_stop",
+      "kind": "oneshot",
+      "folder": "sfx",
+      "file": "water_stop__oneshot_NEW.wav",
+      "sha256": "504175652977ae42c45be6da1f2b2356dcb97b98bcd81da6dc6c624b5ad75e77"
+    },
+    {
+      "name": "water_on_soil",
+      "kind": "oneshot",
+      "folder": "sfx",
+      "file": "water_on_soil__oneshot_NEW.wav",
+      "sha256": "96e6c8b3b4b78304cfa7ad5481bf9c42c086ccd608a6eb184e1ab8f5556ccf9e"
+    },
+    {
+      "name": "water_drop_01",
+      "kind": "oneshot",
+      "folder": "sfx",
+      "file": "water_drop_01__oneshot_NEW.wav",
+      "sha256": "eb7f8b086a1f0556b432f573c57f171b8d5b80d0c1551e5a975e151d5d4da805"
+    },
+    {
+      "name": "water_drop_02",
+      "kind": "oneshot",
+      "folder": "sfx",
+      "file": "water_drop_02__oneshot_NEW.wav",
+      "sha256": "3df67a634e35304ed4605e17c40008f0ef37765517c8ec91fba8082443ebff6b"
+    },
+    {
+      "name": "controller_button",
+      "kind": "oneshot",
+      "folder": "sfx",
+      "file": "controller_button__oneshot_NEW.wav",
+      "sha256": "987e7f9f654eddf36cd1477a227eda42d9362643583d401763cefc193f0e00f5"
+    },
+    {
+      "name": "controller_rotary_detent",
+      "kind": "oneshot",
+      "folder": "sfx",
+      "file": "controller_rotary_detent__oneshot_NEW.wav",
+      "sha256": "962fe99eb161f76ce3836ab8ddf6d03eb6d466fb1e73b9754ea827719763ee08"
+    },
+    {
+      "name": "controller_confirm_beep",
+      "kind": "oneshot",
+      "folder": "sfx",
+      "file": "controller_confirm_beep__oneshot_NEW.wav",
+      "sha256": "e481b2f3187afdb328ae9f726a9daa99284aedb71eb0cc5f3e3ef3aafddc00fe"
+    },
+    {
+      "name": "controller_warning_beep",
+      "kind": "oneshot",
+      "folder": "sfx",
+      "file": "controller_warning_beep__oneshot_NEW.wav",
+      "sha256": "0d3597d960bcad7917bc9d82d9dcfdd286a74e23e209605dc1822eddf5ed2f18"
+    },
+    {
+      "name": "controller_relay",
+      "kind": "oneshot",
+      "folder": "sfx",
+      "file": "controller_relay__oneshot_NEW.wav",
+      "sha256": "b0f230928f947cd37360dcf506a5eae7e34610e4e066c4081c60237b74e43dc7"
+    },
+    {
+      "name": "pruning_shear_snip_01",
+      "kind": "oneshot",
+      "folder": "sfx",
+      "file": "pruning_shear_snip_01__oneshot_NEW.wav",
+      "sha256": "4d68ced93442a0f8878a9512b111b1e068d869d2633a0e9f44582190a2a631ff"
+    },
+    {
+      "name": "pruning_shear_snip_02",
+      "kind": "oneshot",
+      "folder": "sfx",
+      "file": "pruning_shear_snip_02__oneshot_NEW.wav",
+      "sha256": "ada17b1d6f9224a3eaa6961881ae82eae8849859a19ba2f79df6df0d600fff15"
+    },
+    {
+      "name": "pruning_shear_snip_03",
+      "kind": "oneshot",
+      "folder": "sfx",
+      "file": "pruning_shear_snip_03__oneshot_NEW.wav",
+      "sha256": "5546cc3f74baeefeff43f3ae553f3642cfaf0815cbe1dad06af17a1814420f4b"
+    },
+    {
+      "name": "fertilizer_dose",
+      "kind": "oneshot",
+      "folder": "sfx",
+      "file": "fertilizer_dose__oneshot_NEW.wav",
+      "sha256": "eede6b9469328bd0f9eadb17080079dcba9d1886d6fe17d6c9713d52fa5a309c"
+    }
+  ],
+  "manifest_sha256": "61937427240360f0c1ee7a9b182a75467af553fe7b00ed69356136e8084d54be"
+}
