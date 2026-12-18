@@ -4,7 +4,7 @@ from __future__ import annotations
 import argparse, hashlib, json, sys
 from pathlib import Path
 
-AUDIO_SUBDIRS = ("sfx", "music", "equipment")
+AUDIO_SUBDIRS = ("sfx", "music", "equipment", "scene-audio")
 
 def verify_audio_tree(root: Path = Path("game_assets/audio"), license_file: Path | None = None) -> list[str]:
     errors: list[str] = []
@@ -36,18 +36,18 @@ def verify_audio_tree(root: Path = Path("game_assets/audio"), license_file: Path
             if not isinstance(name, str) or not name:
                 errors.append(f"{meta_path}: entry missing 'file'")
                 continue
-            provenance = entry.get("provenance") if sub == "sfx" else None
-            if sub == "sfx" and not isinstance(provenance, dict):
+            provenance = entry.get("provenance") if sub in {"sfx", "equipment", "scene-audio"} else None
+            if sub in {"sfx", "equipment", "scene-audio"} and not isinstance(provenance, dict):
                 errors.append(f"{meta_path} ({name}): missing per-file provenance")
-            elif sub == "sfx" and provenance.get("status") == "verified":
+            elif sub in {"sfx", "equipment", "scene-audio"} and provenance.get("status") == "verified":
                 required = ("source", "source_url", "creator", "license", "license_url")
                 missing = [key for key in required if not provenance.get(key)]
                 if missing:
                     errors.append(f"{meta_path} ({name}): verified provenance missing {', '.join(missing)}")
-            elif sub == "sfx" and provenance.get("status") == "unresolved":
+            elif sub in {"sfx", "equipment", "scene-audio"} and provenance.get("status") == "unresolved":
                 if entry.get("status") == "OK" or name.endswith("_OK.ogg"):
                     errors.append(f"{meta_path} ({name}): unresolved provenance cannot be approved")
-            elif sub == "sfx":
+            elif sub in {"sfx", "equipment", "scene-audio"}:
                 errors.append(f"{meta_path} ({name}): provenance status must be verified or unresolved")
             if not isinstance(expected, str) or len(expected) != 64:
                 errors.append(f"{meta_path} ({name}): missing/invalid 'sha256'")
