@@ -112,3 +112,13 @@ Insbesondere gelten weiterhin:
 
 
 **S08-Stadtpark-Freigabe (2026-12-18):** Auf ausdrückliche Nutzeranweisung wurden alle 163 technisch verarbeiteten S08-Ausgaben von `_QA.webp` nach `_OK.webp` umbenannt und in den vier Layer-Metadaten mit `status: OK`, `approval: approved` und `approved_at` dokumentiert (l1_base: 1, l2_dynamic: 155, l3_occlusion: 3, l4_fx_light: 4). Die ursprünglichen `_NEW`-Quellen und vorhandenen QA-Berichte bleiben erhalten. Vorhandene Anchor-/Keying-Warnhinweise wurden nicht entfernt oder umgedeutet. Die Freigabe ist keine Lizenzfreigabe und löst keinen Runtime-Sync aus; `licenseVerified` bleibt separat zu prüfen.
+
+
+## C01 v3.0.0 Rig-Reimport – 2026-12-18
+
+- Die beiden Archive `C01_character-male_part1_rig_and_sprites.zip` und `C01_character-male_part2_transparent_sheets.zip` wurden durch die Import-Action geprüft und in `game_assets/C01_character-male_import_package/` bereitgestellt.
+- Paketprüfung: 81 transparente Einzel-PNGs in sieben Gruppen, sieben transparente PNG-Sheets, 17 Bones, vier Perspektiven, 14 Animationsdefinitionen und neun QA-Previews.
+- Das verbindliche v3-Rig-JSON und die dazugehörige Manifest-/Summary-Dokumentation bleiben zusammen im Importpaket. Die fehlerhaften historischen `repo_path`-Angaben wurden auf die tatsächlichen Paketpfade korrigiert.
+- `C01CharacterSprite` verwendet jetzt den datengetriebenen Flutter-Renderer aus `lib/game/c01_character_rig_v3_widget.dart`. Gelenkpivots, Attachments, Spritegrößen und Z-Reihenfolge werden aus dem v3-Rig gelesen; Handgelenk-Pivots werden als separate Attachment-Pivots berücksichtigt. Die alten manuell geschätzten Größen/Anker sind aus dem aktiven Renderer entfernt.
+- Die neuen PNG-Sprites und das v3-Rig-JSON sind in `pubspec.yaml` als Runtime-Assets eingebunden.
+- **Status: technische Integration in Arbeit / Sichtprüfung offen.** CI-Formatierung, Analyse, Tests und Android-APK-Build müssen auf dem finalen Commit erfolgreich sein. Anschließend ist die tatsächliche Darstellung in Charakterauswahl und Spielfeld auf einem Gerät visuell zu prüfen. Erst danach wird C01 v3 als visuell freigegeben markiert.
