@@ -8,6 +8,7 @@ on:
       - .github/workflows/audio-import-kenney-footsteps.yml
       - tool/assets/import_kenney_footsteps.py
       - tool/assets/process_audio.py
+      - tool/assets/requirements.txt
       - tool/assets/test_import_kenney_footsteps.py
   workflow_dispatch:
 permissions:
@@ -44,6 +45,7 @@ jobs:
           python tool/assets/import_kenney_footsteps.py \
             --archive /tmp/kenney/kenney_impact-sounds.zip \
             --output-dir game_assets/audio/sfx
+          python -m pip install --disable-pip-version-check -r tool/assets/requirements.txt
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg
           selectors=()
