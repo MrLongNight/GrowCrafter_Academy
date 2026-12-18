@@ -132,8 +132,12 @@ def validate_and_import(source: Path, assets_root: Path, *, dry_run: bool = Fals
             raise ValueError(f"{asset_id} must match master dimensions {master_size}, got {(width, height)}")
         if spec["kind"] == "rgba_sheet" and mode not in {"RGBA", "LA"}:
             raise ValueError(f"{asset_id} must contain true alpha; source mode is {mode}")
-        if spec["kind"] == "screen_fx" and image.convert("RGB").getpixel((0, 0)) != (0, 0, 0):
-            raise ValueError(f"{asset_id} must use a black background for Screen blending")
+        if spec["kind"] == "screen_fx":
+            rgb = image.convert("RGB")
+            corners = ((0, 0), (width - 1, 0), (0, height - 1), (width - 1, height - 1))
+            # JPEG compression can turn pure black into values of 1–7; these remain black for Screen blending.
+            if any(max(rgb.getpixel(point)) > 8 for point in corners):
+                raise ValueError(f"{asset_id} must use a black background for Screen blending")
         cols, rows = spec["grid"]
         records.append({
             "asset_id": asset_id,
