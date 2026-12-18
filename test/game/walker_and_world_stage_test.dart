@@ -15,10 +15,7 @@ void main() {
       'start-shift',
       'dispose-surplus',
     ];
-    expect(
-      GameplayInteractionCatalog.worldHotspotIds,
-      containsAll(hotspotIds),
-    );
+    expect(GameplayInteractionCatalog.worldHotspotIds, containsAll(hotspotIds));
     for (final hotspotId in hotspotIds) {
       final interaction = GameplayInteractionCatalog.forHotspotId(hotspotId);
       expect(interaction, isNotNull);
@@ -309,11 +306,7 @@ void main() {
     await tester.pumpWidget(
       const MaterialApp(
         home: Scaffold(
-          body: SizedBox(
-            width: 300,
-            height: 600,
-            child: C01CharacterSprite(),
-          ),
+          body: SizedBox(width: 300, height: 600, child: C01CharacterSprite()),
         ),
       ),
     );
@@ -348,12 +341,13 @@ void main() {
   ) async {
     await tester.pumpWidget(
       const MaterialApp(
-        home: Scaffold(
-          body: C01CharacterSprite(idleAnimation: true),
-        ),
+        home: Scaffold(body: C01CharacterSprite(idleAnimation: true)),
       ),
     );
-    expect(find.byKey(const Key('c01-character-idle-animation')), findsOneWidget);
+    expect(
+      find.byKey(const Key('c01-character-idle-animation')),
+      findsOneWidget,
+    );
     expect(find.byKey(const Key('c01-character-modular-rig')), findsOneWidget);
 
     await tester.pump(const Duration(milliseconds: 350));
@@ -362,9 +356,7 @@ void main() {
 
     await tester.pumpWidget(
       const MaterialApp(
-        home: Scaffold(
-          body: C01CharacterSprite(walking: true, walkPhase: 1.2),
-        ),
+        home: Scaffold(body: C01CharacterSprite(walking: true, walkPhase: 1.2)),
       ),
     );
     expect(find.byKey(const Key('c01-character-idle-animation')), findsNothing);
