@@ -108,6 +108,15 @@ jobs:
       - name: Run unit and widget tests with coverage
         run: flutter test --coverage --reporter expanded
 
+      - name: Upload C01 rendered preview for visual review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: c01-character-visual-proof
+          path: build/c01-character-preview.png
+          if-no-files-found: warn
+          retention-days: 7
+
       - name: Set up Python for coverage and asset tooling
         uses: actions/setup-python@v5
         with:
