@@ -681,3 +681,10 @@ Ein Update ist erforderlich, sobald ein Task begonnen, ein Arbeitspaket geliefer
 
 - Produktionsbriefing CITY_MAP_ANIMATION_OVERLAYS_PROMPT.md ergänzt: vier getrennte Loops (Fußgänger, Fahrradfahrer, Parkbrunnen, Dach-Dampf) mit Grid, Frame-Anzahl, FPS, Pivot, Render-Layer und Alpha-Regeln.
 - Neue Animationen bleiben außerhalb des bestehenden elf-Dateien-Imports, bis der Importer um dynamische animation_overlays-Unterstützung erweitert ist.
+
+
+### C01-Masterformat-Korrektur (2026-12-18)
+- Die Konvertierungs-Action `ASSETS · Normalize C01 Master Sheets to WebP` ist erfolgreich durchgelaufen (Run `50192270422`). Alle sieben Master-Sheets wurden als verlustfreie WebP-Dateien mit identischer Auflösung und RGB-Pixeln erzeugt und verifiziert.
+- Anschließend wurden die sieben JPG-Konvertierungsvorlagen aus `game_assets/sprites/characters/C01_character-male/` entfernt. Im C01-Quellordner sind damit nur noch WebP-Master sowie die separaten freigegebenen `*_OK.webp`-Runtime-Quellassets vorhanden.
+- Manifest (`repo_master_format: webp_lossless`), Summary und Asset-Status dokumentieren WebP als alleiniges Masterformat. Runtime-Assets wurden nicht überschrieben.
+- Keine In-Game-Prüfung erforderlich; dies ist eine Asset-Ablage-/Formatkorrektur.
