@@ -351,7 +351,10 @@ void main() {
     expect(find.byKey(const Key('c01-character-modular-rig')), findsOneWidget);
 
     await tester.pump(const Duration(milliseconds: 350));
-    expect(find.byKey(const Key('c01-character-idle-animation')), findsOneWidget);
+    expect(
+      find.byKey(const Key('c01-character-idle-animation')),
+      findsOneWidget,
+    );
     expect(find.byKey(const Key('c01-left-upper-arm')), findsOneWidget);
 
     await tester.pumpWidget(
