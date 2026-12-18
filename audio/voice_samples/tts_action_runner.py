@@ -117,6 +117,9 @@ def run(args: argparse.Namespace) -> int:
                     log_path.write_text(canonical_json(response) + "\n", encoding="utf-8")
                     if not response.get("ok"):
                         raise RuntimeError(f"Backend-Fehler: {response.get('error', 'unbekannt')}; siehe {log_path}")
+                    result.update({k: response[k] for k in ("duration_seconds", "generation_seconds", "sample_rate_hz") if k in response})
+                    if response.get("duration_seconds") and response.get("generation_seconds"):
+                        result["real_time_factor"] = round(response["generation_seconds"] / response["duration_seconds"], 3)
                 else:
                     completed = subprocess.run(args.backend, input=canonical_json(job), text=True,
                         capture_output=True, check=False, timeout=args.timeout, env=os.environ.copy())
