@@ -670,10 +670,10 @@ class SceneDocumentImportTests(unittest.TestCase):
                 ],
             }
             guide = (
-                "| Nr. | Layer | Ziel-Dateiname | Raster / Frames | Größe |\\n"
-                "|---:|---|---|---|---|\\n"
-                "| 05 | `l2_dynamic` | `buddy_alex_idle_handover__loop4x2__l_NEW.png` | `4x2` (2×4f) | `l` |\\n"
-                "| 09 | `l2_dynamic` | `patrol_officer_walk__loop3x2__l_NEW.png` | `3x2` (6f) | `l` |\\n"
+                "| Nr. | Layer | Ziel-Dateiname | Raster / Frames | Größe |\n"
+                "|---:|---|---|---|---|\n"
+                "| 05 | `l2_dynamic` | `buddy_alex_idle_handover__loop4x2__l_NEW.png` | `4x2` (2×4f) | `l` |\n"
+                "| 09 | `l2_dynamic` | `patrol_officer_walk__loop3x2__l_NEW.png` | `3x2` (6f) | `l` |\n"
             )
             (source / "S08_stadtpark_manifest.json").write_text(
                 json.dumps(manifest), encoding="utf-8"
