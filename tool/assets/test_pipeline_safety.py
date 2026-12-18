@@ -332,6 +332,39 @@ abort "image processing must not use global --force" if process_step.fetch("run"
         self.assertEqual(completed.returncode, 0, completed.stderr)
 
 
+class S08ParkCoverExceptionTests(unittest.TestCase):
+    def test_custom_regions_are_limited_to_the_exact_s08_asset_and_keep_clear_edges(self):
+        from PIL import Image, ImageDraw
+        from process_game_assets import _s08_park_cover_regions
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp) / "game_assets"
+            source = root / "scenes/S08_stadtpark/l3_occlusion/park_cover_foreground__grid3x1__xl_NEW.png"
+            source.parent.mkdir(parents=True)
+            image = Image.new("RGB", (2688, 1512), (255, 0, 254))
+            draw = ImageDraw.Draw(image)
+            draw.rectangle((180, 80, 500, 1400), fill=(20, 20, 20))
+            draw.rectangle((620, 90, 1600, 1400), fill=(20, 120, 20))
+            draw.rectangle((1500, 940, 2540, 1400), fill=(20, 160, 20))
+
+            cells = _s08_park_cover_regions(source, root, image)
+
+            self.assertEqual(len(cells), 3)
+            self.assertEqual([cell.size for cell in cells], [(420, 1415), (1090, 1425), (1230, 605)])
+            self.assertIsNone(_s08_park_cover_regions(
+                root / "scenes/S01_growshop/l3_occlusion/park_cover_foreground__grid3x1__xl_NEW.png",
+                root, image,
+            ))
+
+    def test_custom_regions_reject_unverified_source_dimensions(self):
+        from PIL import Image
+        from process_game_assets import _s08_park_cover_regions
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp) / "game_assets"
+            source = root / "scenes/S08_stadtpark/l3_occlusion/park_cover_foreground__grid3x1__xl_NEW.png"
+            with self.assertRaisesRegex(ValueError, "2688x1512"):
+                _s08_park_cover_regions(source, root, Image.new("RGB", (100, 100)))
+
+
 class ProcessingGateTests(unittest.TestCase):
     def test_process_root_returns_structured_failures(self):
         with tempfile.TemporaryDirectory() as temp:
