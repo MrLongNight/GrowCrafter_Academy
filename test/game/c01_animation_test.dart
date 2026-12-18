@@ -1,0 +1,96 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:growcrafter_academy/game/c01_animation.dart';
+
+void main() {
+  group('C01AnimationClip', () {
+    test('samples keyframes and clamps progress to clip boundaries', () {
+      final clip = C01AnimationClip(
+        id: 'reach',
+        duration: const Duration(milliseconds: 500),
+        keyframes: const [
+          C01Keyframe(0, C01Pose.neutral, easing: c01Linear),
+          C01Keyframe(1, C01Pose(rightArm: 1), easing: c01Linear),
+        ],
+      );
+
+      expect(clip.sample(0).rightArm, 0);
+      expect(clip.sample(0.5).rightArm, 0.5);
+      expect(clip.sample(2).rightArm, 1);
+    });
+
+    test('rejects unordered keyframes', () {
+      expect(
+        () => C01AnimationClip(
+          id: 'invalid',
+          duration: const Duration(milliseconds: 100),
+          keyframes: const [
+            C01Keyframe(0, C01Pose.neutral),
+            C01Keyframe(0.8, C01Pose(rightArm: 1)),
+            C01Keyframe(0.7, C01Pose.neutral),
+            C01Keyframe(1, C01Pose.neutral),
+          ],
+        ),
+        throwsArgumentError,
+      );
+    });
+  });
+
+  group('C01AnimationPlayer', () {
+    test('plays a one-shot and returns to idle when it completes', () {
+      final player = C01AnimationPlayer();
+
+      expect(player.playAction('interact_reach'), isTrue);
+      expect(player.activeActionId, 'interact_reach');
+      final activePose = player.advance(const Duration(milliseconds: 300));
+      expect(activePose.handReach, greaterThan(0));
+      player.advance(const Duration(seconds: 1));
+      expect(player.isActionPlaying, isFalse);
+      expect(player.advance(Duration.zero), C01Pose.neutral);
+    });
+
+    test('higher priority action replaces a lower priority action', () {
+      final player = C01AnimationPlayer();
+
+      expect(player.playAction('inspect'), isTrue);
+      expect(player.playAction('celebrate'), isTrue);
+      expect(player.activeActionId, 'celebrate');
+    });
+
+    test('lower priority action cannot interrupt a current action', () {
+      final player = C01AnimationPlayer();
+
+      expect(player.playAction('celebrate'), isTrue);
+      expect(player.playAction('react'), isFalse);
+      expect(player.activeActionId, 'celebrate');
+    });
+
+    test('locomotion resumes after one-shot completion', () {
+      final player = C01AnimationPlayer(locomotion: C01Locomotion.walk);
+
+      player.playAction('water');
+      player.advance(const Duration(seconds: 2));
+      final walkingPose = player.advance(const Duration(milliseconds: 100));
+      expect(walkingPose.leftLeg, isNot(0));
+    });
+
+    test('reduced motion suppresses actions and all animated poses', () {
+      final player = C01AnimationPlayer(reducedMotion: true);
+
+      expect(player.playAction('water'), isFalse);
+      expect(player.advance(const Duration(seconds: 1)), C01Pose.neutral);
+      expect(player.isActionPlaying, isFalse);
+    });
+
+    test('unknown actions are safely rejected', () {
+      expect(C01AnimationPlayer().playAction('not-a-clip'), isFalse);
+    });
+  });
+
+  test('MVP action library includes core gameplay interactions', () {
+    expect(
+      C01AnimationLibrary.clips.keys,
+      containsAll(['turn', 'interact_reach', 'inspect', 'use_tool', 'water',
+        'plant_seed', 'harvest', 'celebrate', 'react']),
+    );
+  });
+}
