@@ -1169,3 +1169,12 @@ Die Beschaffung der P0-SFX wird auf das offizielle Sonniss GDC 2026 Bundle als z
 - Der Karten-HUD-Shortcut öffnet jetzt eine eigene Route statt des bisherigen Bottom-Sheets. Growshop/Seedshop verwenden die vorhandenen Shop-Routen; die übrigen Ziele wechseln zur aktiven World-Szene. Die Karte verändert keine Save-Daten.
 - Artwork wird als Import-/Review-Vorschau gebündelt, nicht als runtime-approved Asset. Hotspot-Positionen sind vorläufig und müssen anhand der tatsächlichen Mastergrafik visuell kalibriert werden. S05–S08 sind noch keine aktiven `SceneId`-Ziele; S04 bleibt ein Innenraumzugang über die Wohnung.
 - Widget-Tests für Kartenziele und Zurück-Aktion ergänzt. Vollständiges Flutter-Quality-Gate und Geräte-Sichtprüfung stehen noch aus; keine Runtime-Freigabe erteilt.
+
+
+### AUDIO – Footstep-Oberflächen präzisiert (18.12.2026)
+
+- Holz-Footsteps sind ausschließlich für die Treppe im Growshop hinunter zum Seedshop vorgesehen; sie sind kein allgemeiner Indoor-/World-Footstep.
+- Beton-Footsteps decken Stadtwege und harte Außenflächen ab.
+- Laminat-Footsteps werden für Innenräume benötigt; Kies-Footsteps für die Wege im Stadtpark (S08).
+- Der vorhandene Kenney-Import enthält nur Holz und Beton. Laminat und Kies sind daher noch offene Beschaffungs-/QA-Cues; keine Holz-Substitution und keine Runtime-Promotion.
+- Die bestehende AudioService-/Round-Robin-Architektur bleibt unverändert. Die Oberflächen-Zuordnung wird erst mit den tatsächlich vorhandenen und freigegebenen Takes erweitert.
