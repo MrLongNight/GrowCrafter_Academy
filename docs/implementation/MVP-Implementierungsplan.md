@@ -1131,7 +1131,7 @@ Die Beschaffung der P0-SFX wird auf das offizielle Sonniss GDC 2026 Bundle als z
 - Alle Audio-Dateien ohne eindeutige individuelle Lizenz-/Quellenbelege und alle nicht vom MVP-Code benötigten Audio-Kandidaten werden entfernt. Musik, Samples und generische Altbestände bleiben nicht im MVP-Audio-Bestand.
 - Kenney Impact Sounds 1.0: nur je zwei Holz- und Beton-Footstep-Takes (006/007) bleiben erhalten. CC0-1.0 ist mit der mitgelieferten Lizenzdatei, Quellenmanifest und SHA-256 belegt.
 - Zentrale Action AUDIO · Build Original MVP SFX Candidates wird auf zehn projekt-eigene SFX reduziert: vier Zipper-Varianten, UI-Bestätigung, UI-Fehler, Level-up, Saat pflanzen, Wasser-Splash und Lüfter-Schalter. Keine weiteren Audio-Actions.
-- Die Action erstellt eine einzige zusammengefasste Hörprobe mit acht Stichproben (zwei Footsteps, vier Zipper, sechs UI-/Growroom-Cues) und veröffentlicht sie als Workflow-Artefakt.
+- Die Action erstellt eine einzige zusammengefasste Hörprobe mit acht Stichproben (zwei Footsteps, vier Zipper, sechs UI-/Growroom-Cues) und veröffentlicht sie ausschließlich als Workflow-Artefakt außerhalb von game_assets.
 - AudioService wird auf zehn tatsächlich verwendete Cue-Familien reduziert. Vier unabhängige SFX-Player und Round-Robin bleiben unverändert.
 - Alle Dateien bleiben QA-only; kein Runtime-Sync, keine OK-Freigabe und keine Hörfreigabe durch Automation. W3.3 bleibt IN_ARBEIT, bis der Nutzer die Hörprobe freigegeben hat.
 
