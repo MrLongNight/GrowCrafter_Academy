@@ -330,6 +330,10 @@ class _WorldStageScreenState extends State<WorldStageScreen> {
                           _ => AudioCue.footstepConcrete,
                         }),
                   child: stage,
+                  foreground: WorldSceneForeground(
+                    registry: widget.registry,
+                    scene: widget.scene,
+                  ),
                   hotspots: _hotspots(),
                 ),
               ),
