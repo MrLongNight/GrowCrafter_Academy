@@ -470,8 +470,7 @@ class _SceneLoopSpriteState extends State<_SceneLoopSprite>
     builder: (context, _) {
       final index = (_controller.value * widget.frames.length)
           .floor()
-          .clamp(0, widget.frames.length - 1)
-          .toInt();
+          .clamp(0, widget.frames.length - 1);
       final frame = widget.frames[index];
       return Image.asset(
         frame.file,
