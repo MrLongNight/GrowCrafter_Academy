@@ -160,78 +160,36 @@ def _write_wav(path: Path, data: np.ndarray) -> str:
 
 
 def build_candidates(output_dir: Path) -> dict:
-    specs: list[tuple[str, str, object]] = []
-    def add(name: str, kind: str, data: np.ndarray) -> None:
-        specs.append((name, kind, data))
-
+    """Generate only cues currently triggered by the MVP game code."""
+    specs: list[tuple[str, str, np.ndarray]] = []
     for direction, reverse in (("open", False), ("close", True)):
-        for length, duration in (("short", 0.48), ("long", 1.25)):
-            add(f"tent_zipper_{direction}_{length}", "oneshot", _zipper(duration, 100 + len(specs), reverse))
-    add("tent_fabric_rustle", "oneshot", _rustle(1.1, 201))
-    add("tent_velcro_detach", "oneshot", _rustle(0.52, 202, True))
-    add("tent_velcro_attach", "oneshot", _rustle(0.32, 203, True) * 0.7)
-
-    for label, base, airy in (("clip", 46.0, True), ("exhaust", 27.0, False)):
-        for level, multiplier in (("low", 0.78), ("mid", 1.0), ("high", 1.28)):
-            add(f"{label}_fan_{level}", "loop", _fan_loop(2.4, base * multiplier, 300 + len(specs), airy))
-        add(f"{label}_fan_start", "oneshot", _fan_transition(0.9, 8, base * 1.15, 400 + len(specs)))
-        add(f"{label}_fan_stop", "oneshot", _fan_transition(0.75, base * 1.15, 5, 500 + len(specs)))
-        add(f"{label}_fan_transition_up", "oneshot", _fan_transition(0.65, base * 0.78, base * 1.28, 600 + len(specs)))
-        add(f"{label}_fan_transition_down", "oneshot", _fan_transition(0.65, base * 1.28, base * 0.78, 700 + len(specs)))
-
-    add("water_start", "oneshot", _water(0.28, 801))
-    for i, duration in enumerate((0.55, 0.7, 0.62), start=1):
-        add(f"water_pour_segment_0{i}", "oneshot", _water(duration, 810 + i))
-    add("water_stop", "oneshot", _click(0.16, 820))
-    add("water_on_soil", "oneshot", _water(0.72, 821, soil=True))
-    add("water_drop_01", "oneshot", _water(0.42, 822, drops=True))
-    add("water_drop_02", "oneshot", _water(0.5, 823, drops=True))
-
-    add("controller_button", "oneshot", _click(0.12, 901))
-    add("controller_rotary_detent", "oneshot", _click(0.1, 902, metallic=True))
-    add("controller_confirm_beep", "oneshot", _beep(0.19, 1320, 903))
-    add("controller_warning_beep", "oneshot", _beep(0.34, 610, 904))
-    relay_duration = int(RATE * 0.22)
-    relay = np.zeros(relay_duration)
-    relay_primary = _click(0.22, 905, metallic=True)
-    relay_secondary = _click(0.13, 906)
-    relay[:len(relay_primary)] += relay_primary
-    relay[int(RATE * 0.035):int(RATE * 0.035) + len(relay_secondary)] += relay_secondary
-    add("controller_relay", "oneshot", relay)
-
-    for variant, duration in enumerate((0.14, 0.17, 0.2), start=1):
-        add(f"pruning_shear_snip_0{variant}", "oneshot", _scissor(duration, 1000 + variant, variant))
-    fertilizer_duration = int(RATE * 0.58)
-    fertilizer = _rustle(0.58, 1101) * 0.5
-    fertilizer_water = _water(0.42, 1102, soil=True) * 0.25
-    fertilizer[:len(fertilizer_water)] += fertilizer_water
-    add("fertilizer_dose", "oneshot", fertilizer)
-
+        for length, duration in (("short", 0.48), ("long", 1.05)):
+            specs.append((f"tent_zipper_{direction}_{length}", "oneshot",
+                          _zipper(duration, 100 + len(specs), reverse)))
+    confirm = np.concatenate([
+        _beep(0.075, 980, 501), np.zeros(int(RATE * 0.045)),
+        _beep(0.11, 1320, 502),
+    ])
+    error = _tone_sweep(0.24, 720, 390, harmonics=2)
+    specs.extend([("ui_confirm", "oneshot", confirm), ("ui_error", "oneshot", error)])
     assets = []
-    for name, kind, data in specs:
-        folder = "equipment" if kind == "loop" else "sfx"
-        asset_dir = output_dir if folder == "sfx" else output_dir.parent / folder
-        source = asset_dir / f"{name}__{kind}_NEW.wav"
-        digest = _write_wav(source, data)
-        assets.append({"name": name, "kind": kind, "folder": folder, "file": source.name, "sha256": digest})
+    for name, kind, audio in specs:
+        source = output_dir / f"{name}__{kind}_NEW.wav"
+        digest = _write_wav(source, audio)
+        assets.append({"name": name, "kind": kind, "folder": "sfx",
+                       "file": source.name, "sha256": digest})
     manifest = {
         "generator": "tool/assets/generate_original_mvp_sfx.py",
-        "generator_version": "1.0.0",
-        "creator": CREATOR,
-        "license": LICENSE,
-        "license_url": LICENSE_URL,
-        "source_url": SOURCE_URL,
-        "approval": APPROVAL,
-        "sample_rate": RATE,
-        "channels": 1,
+        "generator_version": "2.0.0", "creator": CREATOR, "license": LICENSE,
+        "license_url": LICENSE_URL, "source_url": SOURCE_URL,
+        "approval": APPROVAL, "sample_rate": RATE, "channels": 1,
         "assets": assets,
     }
     manifest_path = output_dir / "original_mvp_sfx_sources.json"
-    canonical = json.dumps(manifest, indent=2, ensure_ascii=False) + "\n"
+    canonical = json.dumps(manifest, indent=2, ensure_ascii=False) + "\\n"
     manifest["manifest_sha256"] = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
-    manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
     return manifest
-
 
 def attach_provenance(output_dir: Path) -> int:
     manifest = json.loads((output_dir / "original_mvp_sfx_sources.json").read_text(encoding="utf-8"))
