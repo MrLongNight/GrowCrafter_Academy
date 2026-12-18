@@ -46,6 +46,50 @@ class DriveImportTests(unittest.TestCase):
         self.assertEqual(downloader.call_args.kwargs["use_cookies"], True)
         self.assertEqual(downloader.call_args.kwargs["retries"], 3)
 
+    def test_direct_scene_folder_gdown_downloads_folder_without_root_lookup(self):
+        scene_id = "S08_stadtpark"
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            scene_dir = root / scene_id
+            folder_listing = SimpleNamespace(text="", raise_for_status=Mock())
+            session = SimpleNamespace(get=Mock(return_value=folder_listing))
+
+            def folder_download(**kwargs):
+                target = Path(kwargs["output"])
+                target.mkdir(parents=True, exist_ok=True)
+                (target / f"{scene_id}_manifest.json").write_text(
+                    json.dumps({"scene_id": scene_id, "assets": []}), encoding="utf-8"
+                )
+                (target / f"{scene_id}_summary.md").write_text("# S08 summary", encoding="utf-8")
+                (target / "new-source.png").write_bytes(b"image")
+                return ["manifest", "summary", "image"]
+
+            folder_downloader = Mock(side_effect=folder_download)
+            fake_gdown = SimpleNamespace(download_folder=folder_downloader)
+            with (
+                patch.dict("sys.modules", {"gdown": fake_gdown}),
+                patch("requests.Session", return_value=session),
+            ):
+                count = _gdown(
+                    "direct-scene-folder-id", root, scene_id, folder_is_scene=True
+                )
+
+            self.assertEqual(count, 3)
+            self.assertEqual(session.get.call_count, 1)
+            self.assertEqual(
+                session.get.call_args.kwargs["params"],
+                {"id": "direct-scene-folder-id"},
+            )
+            self.assertEqual(
+                folder_downloader.call_args.kwargs["id"],
+                "direct-scene-folder-id",
+            )
+            self.assertEqual(
+                folder_downloader.call_args.kwargs["output"],
+                str(scene_dir),
+            )
+            self.assertTrue((scene_dir / "new-source.png").is_file())
+
     def test_scene_scoped_gdown_downloads_only_the_selected_folder(self):
         scene_id = "S06_stadtstrasse_02"
         with tempfile.TemporaryDirectory() as temp:
