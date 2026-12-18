@@ -55,7 +55,8 @@ def parse_tracklist_csv(csv_text: str, year: str) -> dict[str, dict]:
                 "source_year": year,
             }
     if not result:
-        raise RuntimeError(f"Sonniss {year} tracklist CSV returned no filename rows")
+        preview = " | ".join(",".join(row[:5]) for row in rows[:8])
+        raise RuntimeError(f"Sonniss {year} tracklist CSV returned no filename rows; preview={preview[:1200]!r}")
     return result
 
 def read_tracklist(session: requests.Session, year: str, url: str) -> dict[str, dict]:
