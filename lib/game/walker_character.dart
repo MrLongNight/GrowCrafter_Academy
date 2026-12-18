@@ -56,6 +56,7 @@ class WalkerCharacter extends StatefulWidget {
     ],
     this.initialPosition = const Offset(0.5, 0.88),
     this.characterSprite,
+    this.foreground,
     this.characterLabel,
     this.onFootstep,
     this.onInteraction,
@@ -78,6 +79,9 @@ class WalkerCharacter extends StatefulWidget {
 
   /// Optional approved player sprite from the runtime asset manifest.
   final Widget? characterSprite;
+
+  /// Optional L3 scene foreground painted above the player sprite.
+  final Widget? foreground;
 
   /// Accessible semantics label for the player character.
   final String? characterLabel;
@@ -319,6 +323,7 @@ class _WalkerCharacterState extends State<WalkerCharacter>
                     2
               : 0.0;
           return Stack(
+            key: const Key('walker-character-stack'),
             fit: StackFit.expand,
             children: [
               Positioned.fill(child: widget.child),
@@ -331,6 +336,7 @@ class _WalkerCharacterState extends State<WalkerCharacter>
               for (final hotspot in widget.hotspots)
                 _buildHotspot(hotspot, width, height),
               Positioned(
+                key: const Key('walker-character-layer'),
                 left: left,
                 top: top,
                 width: characterWidth,
@@ -355,6 +361,11 @@ class _WalkerCharacterState extends State<WalkerCharacter>
                   ),
                 ),
               ),
+              if (widget.foreground != null)
+                Positioned.fill(
+                  key: const Key('walker-foreground-layer'),
+                  child: IgnorePointer(child: widget.foreground!),
+                ),
               if (_speechBubble != null)
                 Positioned(
                   left: (position.dx * width - 95)
