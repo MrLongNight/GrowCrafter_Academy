@@ -26,6 +26,7 @@ class C01RigBone {
     required this.attachOnParent,
     this.parentId,
     this.tint,
+    this.flipXInLocal = false,
     this.localAngleRad = 0,
     this.baseRotationRad = 0,
     this.localOffset = C01Vector2.zero,
@@ -38,6 +39,7 @@ class C01RigBone {
   final C01Vector2 pivot;
   final C01Vector2 attachOnParent;
   final String? tint;
+  final bool flipXInLocal;
   final double localAngleRad;
   final double baseRotationRad;
   final C01Vector2 localOffset;
