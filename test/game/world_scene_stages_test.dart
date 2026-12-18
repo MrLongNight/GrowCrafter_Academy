@@ -32,7 +32,6 @@ WorldStageLabels _labels() => const WorldStageLabels(
   assetFallback: 'Artwork pending',
 );
 
-
 AssetRegistry _cityRegistry({
   required String sceneId,
   required String skySceneId,
@@ -113,6 +112,7 @@ void main() {
             onOpenGrowRoom: () {},
           ),
         ),
+      ),
     );
     expect(find.byKey(const Key('world-hud-coins')), findsOneWidget);
     expect(find.byKey(const Key('world-hud-time')), findsOneWidget);
@@ -198,12 +198,11 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-
-  testWidgets('residential street composes the time-of-day sky behind its cleanplate', (
-    tester,
-  ) async {
-    await tester.pumpWidget(
-      MaterialApp(
+  testWidgets(
+    'residential street composes the time-of-day sky behind its cleanplate',
+    (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
           home: SizedBox(
             width: 960,
             height: 540,
@@ -230,67 +229,64 @@ void main() {
             ),
           ),
         ),
-      ),
-    );
-
-    final sky = tester.widget<Image>(find.byKey(const Key('world-stage-sky')));
-    final base = tester.widget<Image>(
-      find.byKey(const Key('world-stage-cleanplate')),
-    );
-    final light = tester.widget<Image>(
-      find.byKey(const Key('world-stage-light')),
-    );
-    expect(
-      (sky.image as AssetImage).assetName,
-      'game_assets/runtime/scenes/S05_stadtstrasse_01/l0_behind/sky_day_full.webp',
-    );
-    expect(
-      (base.image as AssetImage).assetName,
-      'game_assets/runtime/scenes/S05_stadtstrasse_01/l1_base/cleanplate_full.webp',
-    );
-    expect(
-      (light.image as AssetImage).assetName,
-      'game_assets/runtime/scenes/S05_stadtstrasse_01/l4_fx_light/sunbeams_morning_full.webp',
-    );
-    expect(tester.takeException(), isNull);
-  });
+      );
+      final sky = tester.widget<Image>(
+        find.byKey(const Key('world-stage-sky')),
+      );
+      final base = tester.widget<Image>(
+        find.byKey(const Key('world-stage-cleanplate')),
+      );
+      final light = tester.widget<Image>(
+        find.byKey(const Key('world-stage-light')),
+      );
+      expect(
+        (sky.image as AssetImage).assetName,
+        'game_assets/runtime/scenes/S05_stadtstrasse_01/l0_behind/sky_day_full.webp',
+      );
+      expect(
+        (base.image as AssetImage).assetName,
+        'game_assets/runtime/scenes/S05_stadtstrasse_01/l1_base/cleanplate_full.webp',
+      );
+      expect(
+        (light.image as AssetImage).assetName,
+        'game_assets/runtime/scenes/S05_stadtstrasse_01/l4_fx_light/sunbeams_morning_full.webp',
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   testWidgets('city park reuses the approved shopping-street sky assets', (
     tester,
   ) async {
     await tester.pumpWidget(
-      DefaultAssetBundle(
-        bundle: _OnePixelBundle(),
-        child: MaterialApp(
-          home: SizedBox(
-            width: 960,
-            height: 540,
-            child: WorldSceneStages(
-              registry: _cityRegistry(
-                sceneId: 'S08_stadtpark',
-                skySceneId: 'S06_stadtstrasse_02',
-                lightFile: 'park_lamps_dusk_night_full.webp',
-              ),
-              scene: SceneId.s08Stadtpark,
-              hourOfDay: 20,
-              labels: const WorldSceneLabels(
-                livingRoom: 'Home',
-                jobWarehouse: 'Warehouse',
-                disposalStation: 'Disposal',
-                assetFallback: 'Pending',
-                tablet: 'Tablet',
-                notebook: 'Notebook',
-                bedroomDoor: 'Bedroom',
-                apartmentDoor: 'Street',
-                startShift: 'Start',
-                disposeSurplus: 'Dispose',
-              ),
+      MaterialApp(
+        home: SizedBox(
+          width: 960,
+          height: 540,
+          child: WorldSceneStages(
+            registry: _cityRegistry(
+              sceneId: 'S08_stadtpark',
+              skySceneId: 'S06_stadtstrasse_02',
+              lightFile: 'park_lamps_dusk_night_full.webp',
+            ),
+            scene: SceneId.s08Stadtpark,
+            hourOfDay: 20,
+            labels: const WorldSceneLabels(
+              livingRoom: 'Home',
+              jobWarehouse: 'Warehouse',
+              disposalStation: 'Disposal',
+              assetFallback: 'Pending',
+              tablet: 'Tablet',
+              notebook: 'Notebook',
+              bedroomDoor: 'Bedroom',
+              apartmentDoor: 'Street',
+              startShift: 'Start',
+              disposeSurplus: 'Dispose',
             ),
           ),
         ),
       ),
     );
-
     final sky = tester.widget<Image>(find.byKey(const Key('world-stage-sky')));
     final light = tester.widget<Image>(
       find.byKey(const Key('world-stage-light')),
