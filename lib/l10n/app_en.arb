@@ -1128,6 +1128,10 @@
   "@world_hud_dispose_surplus": {
     "description": "Localized label or message used by the Game-First comic interface."
   },
+  "city_map_disposal_locked_reason": "Available only when more than 50 g of dry harvest is stored.",
+  "@city_map_disposal_locked_reason": {
+    "description": "Reason why the disposal destination is locked on the city map."
+  },
   "world_hud_navigation_title": "Where would you like to go?",
   "@world_hud_navigation_title": {
     "description": "Localized label or message used by the Game-First comic interface."
