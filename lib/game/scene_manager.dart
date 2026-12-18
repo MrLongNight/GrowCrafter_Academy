@@ -14,6 +14,18 @@ enum SceneId {
   /// Bedroom and interactive grow tent.
   s04SchlafzimmerGrowzelt('S04_schlafzimmer_growzelt'),
 
+  /// Residential street transition.
+  s05Stadtstrasse01('S05_stadtstrasse_01'),
+
+  /// Shopping street transition.
+  s06Stadtstrasse02('S06_stadtstrasse_02'),
+
+  /// Balcony attached to the apartment.
+  s07Balkon('S07_balkon'),
+
+  /// Public city park.
+  s08Stadtpark('S08_stadtpark'),
+
   /// Warehouse shift.
   s09JobLager('S09_job_lager'),
 
