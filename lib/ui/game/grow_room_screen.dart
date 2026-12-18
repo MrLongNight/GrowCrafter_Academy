@@ -39,6 +39,7 @@ class GrowRoomScreen extends ConsumerStatefulWidget {
     this.onPlayAudio,
     this.onEnableSmartAlerts,
     this.onManualReminderChanged,
+    this.openGrowLinkOnEntry = false,
     super.key,
   });
 
@@ -63,6 +64,9 @@ class GrowRoomScreen extends ConsumerStatefulWidget {
   /// Schedules or cancels the optional manual tent-check reminder.
   final Future<bool> Function(int?)? onManualReminderChanged;
 
+  /// Opens the existing GrowLink sheet once when entered from the world HUD.
+  final bool openGrowLinkOnEntry;
+
   @override
   ConsumerState<GrowRoomScreen> createState() => _GrowRoomScreenState();
 }
@@ -74,6 +78,18 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
   int? _lightOffHour;
   final Map<String, double> _lampHeights = {};
   final Map<String, double> _fanSpeeds = {};
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.openGrowLinkOnEntry) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        final game = ref.read(gameSessionProvider);
+        if (game != null) unawaited(_openGrowLink(game));
+      });
+    }
+  }
 
   Future<void> _openGrowLink(GameState game) async {
     final raw = jsonDecode(
