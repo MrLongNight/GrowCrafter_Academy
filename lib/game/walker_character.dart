@@ -270,8 +270,11 @@ class _WalkerCharacterState extends State<WalkerCharacter>
           final characterWidth = characterHeight * 0.342;
           final left = position.dx * width - characterWidth / 2;
           final top = position.dy * height - characterHeight;
+          // One six-frame loop takes 750 ms at the specified 8 FPS.
           final walkPhase = _controller.isAnimating
-              ? _controller.value * math.pi * 8
+              ? _controller.value *
+                    ( _controller.duration!.inMicroseconds / 750000) *
+                    math.pi * 2
               : 0.0;
           return Stack(
             fit: StackFit.expand,
