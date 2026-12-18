@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 /// un-suffixed legacy stems).
 enum AudioCue {
   uiConfirm(<String>['game_assets/runtime/audio/sfx/ui_confirm_oneshot.ogg']),
+  levelUp(<String>['game_assets/runtime/audio/sfx/level_up_oneshot.ogg']),
   uiError(<String>['game_assets/runtime/audio/sfx/ui_error_oneshot.ogg']),
   footstepWood(<String>[
     'game_assets/runtime/audio/sfx/footstep_wood_006_oneshot.ogg',
@@ -300,10 +301,6 @@ class AudioService {
     }
     return null;
   }
-
-  /// Resolves an equipment loop without sending it through the SFX voice pool.
-  String? resolveLoopCuePath(AudioLoopCue cue) =>
-      _available.contains(cue.assetPath) ? cue.assetPath : null;
 
   /// Whether at least one asset candidate of [cue] is bundled.
   bool isAvailable(AudioCue cue) => resolveCuePath(cue) != null;
