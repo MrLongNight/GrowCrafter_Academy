@@ -27,6 +27,22 @@ AssetRegistry _cityRegistry({
       sha256: 'sky-day',
     ),
     AssetManifestEntry(
+      id: 'sky_rain',
+      file: 'game_assets/runtime/scenes/$skySceneId/l0_behind/sky_rain_full.webp',
+      status: 'approved',
+      role: 'scene',
+      sha256: 'sky-rain',
+    ),
+    if (sceneId == 'S05_stadtstrasse_01' ||
+        sceneId == 'S06_stadtstrasse_02')
+      AssetManifestEntry(
+        id: 'rain_overlay',
+        file: 'game_assets/runtime/scenes/$sceneId/l4_fx_light/${sceneId == 'S05_stadtstrasse_01' ? 'rain_overlay_full.webp' : 'rain_street_fx_full.webp'}',
+        status: 'approved',
+        role: 'scene',
+        sha256: 'rain-overlay',
+      ),
+    AssetManifestEntry(
       id: 'sky_evening',
       file:
           'game_assets/runtime/scenes/$skySceneId/l0_behind/sky_evening_full.webp',
@@ -104,6 +120,43 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets('rain state selects the rain sky and scene-specific overlay', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: SizedBox(
+          width: 960,
+          height: 540,
+          child: WorldSceneStages(
+            registry: _cityRegistry(
+              sceneId: 'S05_stadtstrasse_01',
+              skySceneId: 'S05_stadtstrasse_01',
+              lightFile: 'sunbeams_morning_full.webp',
+            ),
+            scene: SceneId.s05Stadtstrasse01,
+            hourOfDay: 8,
+            isRaining: true,
+            labels: _sceneLabels(),
+          ),
+        ),
+      ),
+    );
+    final sky = tester.widget<Image>(find.byKey(const Key('world-stage-sky')));
+    final rain = tester.widget<Image>(
+      find.byKey(const Key('world-stage-rain-overlay')),
+    );
+    expect(
+      (sky.image as AssetImage).assetName,
+      'game_assets/runtime/scenes/S05_stadtstrasse_01/l0_behind/sky_rain_full.webp',
+    );
+    expect(
+      (rain.image as AssetImage).assetName,
+      'game_assets/runtime/scenes/S05_stadtstrasse_01/l4_fx_light/rain_overlay_full.webp',
+    );
+    expect(tester.takeException(), isNull);
+  });
 
   testWidgets('city park reuses the approved shopping-street sky assets', (
     tester,
