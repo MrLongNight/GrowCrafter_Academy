@@ -3,6 +3,8 @@
   "generator_version": "1.0.0",
   "creator": "GrowCrafter Academy audio pipeline",
   "license": "Project-owned original procedural synthesis; no third-party samples",
+  "license_url": "https://github.com/MrLongNight/GrowCrafter_Academy/blob/main/game_assets/audio/sfx/ORIGINAL-MVP-SFX-LICENSE.txt",
+  "source_url": "https://github.com/MrLongNight/GrowCrafter_Academy/blob/main/tool/assets/generate_original_mvp_sfx.py",
   "approval": "QA_ONLY_WAITING_FOR_USER_LISTENING_APPROVAL",
   "sample_rate": 44100,
   "channels": 1,
@@ -274,5 +276,5 @@
       "sha256": "eede6b9469328bd0f9eadb17080079dcba9d1886d6fe17d6c9713d52fa5a309c"
     }
   ],
-  "manifest_sha256": "61937427240360f0c1ee7a9b182a75467af553fe7b00ed69356136e8084d54be"
+  "manifest_sha256": "b3df4f746b082d60195531fa16354875ae8f58e6e5b36cfd5d6543a1529aa45b"
 }
