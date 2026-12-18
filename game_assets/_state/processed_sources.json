@@ -2891,6 +2891,39 @@
       "output_sha256": "862c9c462157a0f46aa587449d1e1bda4f65e21e187857d75f7cf83bb5cae18e",
       "processed_at": "2026-12-18T07:15:48.399526+00:00",
       "status": "QA"
+    },
+    "audio/sfx/fan_switch__oneshot_NEW.wav": {
+      "sha256": "0dbdbe22f61d98e5d5b88f9d415911a9a42f91059042821c585424f88ed33d9e",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/fan_switch_oneshot_QA.ogg"
+      ],
+      "output_sha256": "9b23ad163aed33c0c0ffe02960f247f5e02e4280a798e3924753a4c25e342b98",
+      "processed_at": "2026-12-18T07:18:01.040439+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/plant_seed__oneshot_NEW.wav": {
+      "sha256": "4393f3f0c696e1b0c266b9abebdc1044eb1ebec778c81f96d98a1bc3f2b65872",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/plant_seed_oneshot_QA.ogg"
+      ],
+      "output_sha256": "bd0ca3683229b67f2ee577ffadc1080a567b16356c6a0d98ef4f6e51ad5e134f",
+      "processed_at": "2026-12-18T07:18:01.198179+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/water_splash__oneshot_NEW.wav": {
+      "sha256": "41e5cfcc327fb04017334327d0453b44db2172fbb740f146a9be72f1fae7e42a",
+      "processor_version": "audio-1.1.0",
+      "params_hash": "a9c6eec313d7e8b25eb85ca200b10f231184e91592b6ef6c219105db8276f050",
+      "outputs": [
+        "audio/sfx/water_splash_oneshot_QA.ogg"
+      ],
+      "output_sha256": "4f923ad87026d4200a3601ed1cc0d694ff3d0911316a94abb9cb16dafbcbe1e0",
+      "processed_at": "2026-12-18T07:18:01.360606+00:00",
+      "status": "QA"
     }
   }
 }
