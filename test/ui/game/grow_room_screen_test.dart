@@ -468,7 +468,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('emits tentZip, waterPour and fanSwitch audio cues', (
+  testWidgets('emits tentZip, waterSplash and fanSwitch audio cues', (
     tester,
   ) async {
     final cues = <AudioCue>[];
@@ -483,7 +483,7 @@ void main() {
     await tester.pump();
     await tester.tap(waterBtn);
     await tester.pump(const Duration(milliseconds: 300));
-    expect(cues, contains(AudioCue.waterPour));
+    expect(cues, contains(AudioCue.waterSplash));
 
     await tester.ensureVisible(find.text('Schließen'));
     await tester.tap(find.text('Schließen'));
