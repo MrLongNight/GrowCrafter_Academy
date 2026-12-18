@@ -24,7 +24,7 @@
 
 | Funktion | Vorhandene QA-Dateien | Menge | Tatsächliche Verwendung im Code | Bewertung |
 |---|---|---:|---|---|
-| Bewegung – Holz | `footstep_wood_006_oneshot_QA.ogg`, `footstep_wood_007_oneshot_QA.ogg` | 2 | WorldStage: S03 Wohnzimmer und S04 Growzelt | QA; Mapping ist für S04 als Innenraum-Holz nicht durch AUDIO_SPEC belegt |
+| Bewegung – Holz | `footstep_wood_006_oneshot_QA.ogg`, `footstep_wood_007_oneshot_QA.ogg` | 2 | WorldStage: S03 Wohnzimmer und S04 Growzelt | QA; AUDIO_SPEC erlaubt Holz ausschließlich auf der Growshop-Treppe; S03/S04-Mapping ist zu korrigieren |
 | Bewegung – Beton | `footstep_concrete_006_oneshot_QA.ogg`, `footstep_concrete_007_oneshot_QA.ogg` | 2 | WorldStage: alle anderen dort gerenderten Szenen, also aktuell u. a. S09/S10 | QA; Materialzuordnung muss pro Szene bestätigt werden |
 | Growzelt – Reißverschluss | `tent_zipper_open_short_oneshot_QA.ogg`, `tent_zipper_open_long_oneshot_QA.ogg`, `tent_zipper_close_short_oneshot_QA.ogg`, `tent_zipper_close_long_oneshot_QA.ogg` | 4 | `TentInteriorStage.onOpenTent/onCloseTent` | QA; vier Dateien bilden zwei Aktionen mit je zwei Längen |
 | Growzelt – Pflanzenpflege | `plant_seed_oneshot_QA.ogg`, `water_splash_oneshot_QA.ogg` | 2 | Erfolgreiches Pflanzen und Gießen | QA; Düngen besitzt aktuell keinen eigenen Cue |
@@ -41,44 +41,64 @@
 
 ## 3. Aktive Szenen und bestätigte Interaktionen
 
-Diese Tabelle beschreibt den belegten aktuellen MVP-Code, nicht Wunsch-Sounds. Ein fehlender Cue ist eine Abdeckungslücke zur Entscheidung – kein automatischer Produktionsauftrag.
+Diese Matrix ist gegen den aktuellen Gameplay-Interaktionsvertrag (lib/game/gameplay_interaction.dart), AudioService und die aktiven Screen-Aktionen abgeglichen. Sie unterscheidet explizite Audio-Events von Aktionen, die derzeit nur generisches UI-Feedback erhalten.
 
-| Szene / Screen | Tatsächlich vorhandene Interaktionen | Audio-Abdeckung im Code | Offene SFX-Abdeckung |
+| Szene / Screen | Action-ID / Interaktion | Audio-Event im Interaktionsvertrag bzw. Code | Abdeckung / offener Punkt |
 |---|---|---|---|
-| **S01 Growshop** | NPC-/Shop-Szene, Produktdetails, kaufen, aus Inventar ausrüsten, Seedshop-Tür | Kauf/Equip: UI-Confirm oder UI-Error | Keine dedizierten Shop-/NPC-/Tür-Cues. Shop-Walker hat aktuell keinen nachgewiesenen Footstep-Callback. |
-| **S02 Seedshop** | Verkaufsfenster → Tresen, Saatgut-Angebote, Kauf | Kauf: UI-Confirm oder UI-Error | Keine dedizierten Tresen-/Tür-/Produktübergabe-Cues. Shop-Walker hat aktuell keinen nachgewiesenen Footstep-Callback. |
-| **S03 Wohnzimmer** | Tap-to-Walk; Academy-Tablet, Journal, Schlafzimmertür, Wohnungsausgang/Stadtkarte | Footsteps aktuell Holz | Keine dedizierten Interaktions-Cues für Tablet, Journal, Türen oder Szenenwechsel. Holz-Mapping prüfen. |
-| **S04 Schlafzimmer / Growzelt** | Tap-to-Walk; Zelt auf/zu; Pflanzen; Gießen; Düngen; Ernten; tote Pflanze entfernen; Lichtzeitplan; Lampenhöhe; Lüfter einstellen; GrowLink öffnen; Harvest-Screen öffnen | Footsteps Holz; Zipper auf/zu; Saat pflanzen; Gießen; Lüfteränderung; sonstige erfolgreiche Grow-Aktionen UI-Confirm; Fehler UI-Error | Kein eigener Cue für Düngen, Ernte, Entfernen toter Pflanze, Lichtzeitplan, Lampenhöhe oder GrowLink-/Harvest-Aufruf. Prüfen, ob ein gemeinsamer UI-Confirm für reine Einstellungsaktionen reicht. |
-| **S05 Stadtstraße 01** | Kanonische Szene im Register; derzeit nicht als aktive SceneId im WorldStage nachgewiesen | Keine aktive Runtime-Abdeckung nachgewiesen | Nicht als spielbare Szene voraussetzen; erst nach WORLD-03-Aktivierung konkrete Laufwege/Hotspots prüfen. |
-| **S06 Stadtstraße 02** | Kanonische Szene im Register; derzeit nicht als aktive SceneId im WorldStage nachgewiesen | Keine aktive Runtime-Abdeckung nachgewiesen | Wie S05. |
-| **S07 Balkon** | Kanonische Szene im Register; derzeit nicht als aktive SceneId im WorldStage nachgewiesen | Keine aktive Runtime-Abdeckung nachgewiesen | Balkon-/Pflanzenaktionen erst nach belegtem Runtime-Interaktionsvertrag aufnehmen. |
-| **S08 Stadtpark** | Integrationsguide enthält zusätzliche Park-/Stealth-/Comedy-Ereignisse; Szene ist laut v6 noch nicht Runtime-synchronisiert | Keine dieser Spezialaktionen ist als aktiver AudioCue im AudioService belegt | Separate spätere Liste in Abschnitt 6; keine MVP-P0-Produktion vor Aktivierung. |
-| **S09 Job-Lager** | WorldStage-Hotspot zum Starten/Fortsetzen einer Schicht | WorldStage-Footsteps aktuell Beton; Schicht-Hotspot ohne eigenen Cue | Schichtstart/-ende/-auszahlung nur nach Abgleich der tatsächlichen Job-Flow-Events als mögliche SFX aufnehmen. |
-| **S10 Entsorgung** | WorldStage-Hotspot bei erfüllter Entsorgungsberechtigung; Harvest-Screen verwaltet Überschussentsorgung und verdorbene Ernte | Footsteps aktuell Beton; Entsorgungsaktionen ohne AudioCue | Bestätigungs-/Fehlerfeedback für Überschussentsorgung, verdorbene Ernte und rechtliche Bestätigung prüfen. Keine doppelte Bestätigung, falls UI-Confirm genügt. |
+| **S01 Growshop** | Produkt kaufen, Inventar-Produkt ausrüsten | ui.confirm / ui.error über Shop-Service | Abgedeckt durch generisches Erfolgs-/Fehlerfeedback; keine zusätzlichen Kauf-/Equip-Sounds nötig. |
+| **S02 Seedshop** | Saatgut-Angebot kaufen | ui.confirm / ui.error über Shop-Service | Abgedeckt; keine dedizierten Tresen-/Produktübergabe-Cues belegt. |
+| **S03 Wohnzimmer** | academy.open / Tablet; journal.open / Journal | ui.confirm; Animation inspect | Audio-Event explizit im GameplayInteractionCatalog. |
+| **S03 Wohnzimmer** | world.open_grow_room / Schlafzimmertür | Kein Audio-Event | Reiner Szenenwechsel; kein Sound erforderlich, solange keine sichtbare Türaktion abgespielt wird. |
+| **S03 Wohnzimmer** | world.open_map / Wohnungsausgang | Kein Audio-Event; Animation turn | Reine Navigation; kein zusätzlicher Cue erforderlich. |
+| **S03/S04** | Tap-to-Walk / Schritte | Runtime ruft footstepWood für S03 und S04 auf | **Fehlzuordnung:** AUDIO_SPEC reserviert Holz ausschließlich für die Growshop-Treppe. Für Innenräume ist Laminat nur bei bestätigtem Bodenmaterial vorgesehen. Korrektur liegt bei WORLD-03; kein neues Holz-Mapping ergänzen. |
+| **S04 Growzelt** | Zelt öffnen/schließen | tentZipOpen / tentZipClose | Abgedeckt; je Aktion zwei Längenvarianten als QA-Kandidaten. |
+| **S04 Growzelt** | Saat pflanzen / gießen | plantSeed / waterSplash | Abgedeckt; QA, nicht runtime-freigegeben. |
+| **S04 Growzelt** | Düngen / tote Pflanze entfernen / Ernte auslösen | ui.confirm bei Erfolg, ui.error bei Fehler | Generisches Feedback vorhanden; Spezial-Foley fehlt und ist nur nach Sicht-/Interaktionsprüfung sinnvoll. |
+| **S04 Growzelt** | Lichtzeitplan / Lampenhöhe speichern | Generisches ui.confirm | Für nicht-physische Einstellungsbestätigung ausreichend; kein zusätzlicher Cue erforderlich. |
+| **S04 Growzelt** | Lüftergeschwindigkeit ändern | fanSwitch | Vorhanden; prüfen, ob der Cue zur tatsächlichen Bedienung (Schalter vs. Stufenregler) passt. |
+| **S04 Growzelt** | GrowLink-/Harvest-Screen öffnen | Kein eigener Audio-Event-Vertrag | Navigation; kein eigener Sound erforderlich. |
+| **S05/S06/S07** | Szenen-/Hotspot-Aktionen | Noch kein aktiver Runtime-Interaktionsvertrag belegt | Keine P0-Sounds ansetzen, bis WORLD-03 die Szenen/Hotspots aktiviert. |
+| **S08 Stadtpark** | Park-/Stealth-/Comedy-Ereignisse | Nicht als aktive AudioCue-Callsites belegt | Nur spätere Kandidaten, siehe Abschnitt 6. |
+| **S09 Job-Lager** | job.start_shift / Schicht starten | ui.confirm; Ergebnis job.shift_started | Explizit im GameplayInteractionCatalog verdrahtet; kein eigener Job-Cue belegt. |
+| **S10 Entsorgung** | inventory.dispose_surplus / Überschuss entsorgen | ui.confirm; Ergebnis wallet.credited | Explizit im GameplayInteractionCatalog verdrahtet. HarvestScreen-Entsorgungsaktionen separat ohne Cue (Abschnitt 4). |
 
-**Wichtige Korrektur gegenüber der vorherigen Fassung:** Footsteps werden im aktuellen Code nicht pauschal in S01/S02 ausgelöst. Die Shop-Screens verwenden zwar Walker-Charaktere, aber der nachgewiesene `onFootstep`-Audio-Callback sitzt im `WorldStageScreen`. Dort ist Holz für S03/S04 verdrahtet und Beton der Fallback für die übrigen gerenderten Szenen. Das widerspricht der Material-Spezifikation, nach der Holz ausschließlich für die Growshop-Treppe vorgesehen ist.
+**Wichtige Footstep-Korrektur:** Die aktuelle WorldStage-Zuordnung S03/S04 → Holz widerspricht AUDIO_SPEC. Holz darf ausschließlich für die Growshop-Treppe verwendet werden. Beton ist für Stadtwege/hartes Außenmaterial vorgesehen; Laminat für Innenräume erst nach bestätigter Materialzuordnung. Diese Runtime-Korrektur gehört zu WORLD-03 und wird in diesem AUDIO-02-Dokument nur als Befund festgehalten.
 
 ## 4. Fehlende bzw. ungeklärte SFX für vorhandene Gameplay-Aktionen
 
-Nur konkrete, im aktuellen UI/Gameplay-Code gefundene Aktionen sind hier aufgenommen.
+Die Tabelle ist eine Bedarfsentscheidung, keine Produktionsfreigabe. Bereits vorhandene generische Feedback-Cues werden bevorzugt wiederverwendet. Spezial-Foley wird nur angesetzt, wenn die Aktion im Spiel als konkrete physische Handlung sichtbar ist.
 
-| Funktionsgruppe | Aktion / Event | Aktueller Codepfad | Derzeitiger Cue | Bedarf / Entscheidung |
+| Priorität | Funktionsgruppe | Aktion / Event | Aktueller Codepfad | Cue jetzt | Soll / Sound-ID | Status / Entscheidung |
+|---|---|---|---|---|---|---|
+| P0-Abdeckung | Pflanzenpflege | Düngen einer lebenden Pflanze | PlayerActions.feed in GrowRoomScreen | ui.confirm / ui.error | ui.confirm / ui.error | Abgedeckt; kein eigener Cue nötig, solange keine Dosieranimation mit Foley existiert. |
+| P0-Abdeckung | Pflanzenpflege | Ernte einer reifen Pflanze | PlayerActions.harvest → HarvestScreen | ui.confirm | ui.confirm; optional plant.harvest (neu) | Generisches Feedback vorhanden. Eigenständiger Ernte-Foley nur nach Matrix-/Animationsfreigabe; kein Asset beauftragt. |
+| P0-Abdeckung | Pflanzenpflege | Tote Pflanze entfernen | PlayerActions.removeDeadPlant | ui.confirm / ui.error | Generisches Feedback | Abgedeckt; Werkzeug-/Pflanzenkontakt nur bei sichtbarer Animation erwägen. |
+| P0-Abdeckung | Beleuchtung | Lichtzeitplan speichern | PlayerActions.setLightSchedule | ui.confirm | Generisches Feedback | Abgedeckt; kein Motor-/Relais-Sound ohne sichtbaren Schaltvorgang. |
+| P0-Abdeckung | Beleuchtung | Lampenhöhe übernehmen | PlayerActions.setLampHeight | ui.confirm | Generisches Feedback | Abgedeckt; Mechanik-Cue nur bei animierter Verstellung. |
+| P0-Abdeckung | Klima | Lüftergeschwindigkeit übernehmen | PlayerActions.setFan | fanSwitch | Bestehender Cue fanSwitch | Vorhanden; Cue-Bezeichnung/Bedienart validieren, kein neues Asset vor Hörprüfung. |
+| P0-Abdeckung | Post-Harvest | Trocknung → „bereit für Curing“ | Automatischer Simulations-/Statuswechsel | Kein Cue | Kein Cue | Absichtlich stumm; keine Sounds für passive Fortschritts-Ticks. |
+| P0-Abdeckung | Post-Harvest | Curing starten | HarvestScreen._updateProcess(startCuring) | Kein Cue | ui.confirm (bestehend) | **Runtime-Lücke:** manuelle Aktion hat aktuell keine hörbare Bestätigung. Bestehenden Confirm wiederverwenden; kein neues Asset nötig. |
+| P1 | Post-Harvest | Glas lüften („Burp“) | HarvestScreen._updateProcess(burpJar) | Kein Cue | ui.confirm; optional curing.jar_lid (neu) | **Runtime-Lücke:** Confirm reicht als Mindestfeedback; kurzer Glas-/Deckel-Foley ist optionale spätere Verfeinerung. |
+| P0-Abdeckung | Post-Harvest | Curing abschließen | HarvestScreen._finishCuring | Kein Cue | ui.confirm | **Runtime-Lücke:** vorhandenen Confirm wiederverwenden. |
+| P0-Abdeckung | Lagerung | Ernte abschließen / einlagern | HarvestScreen._completeHarvest | Kein Cue | ui.confirm | **Runtime-Lücke:** vorhandenen Confirm wiederverwenden. |
+| P0-Abdeckung | Entsorgung | Überschussmenge bestätigen | HarvestScreen._showDisposalDialog → _applyDisposal | Kein Cue | ui.confirm / ui.error | **Runtime-Lücke:** Erfolg/Fehler mit vorhandenen Cues unterscheiden; keine neue Soundfamilie. |
+| P0-Abdeckung | Entsorgung | Verdorbene Ernte entsorgen | disposeSpoiled in HarvestScreen | Kein Cue | ui.confirm / ui.error | **Runtime-Lücke:** vorhandenes Feedback wiederverwenden. |
+| P0-Abdeckung | Job | Schicht starten/fortsetzen | start-shift / job.start_shift | ui.confirm | ui.confirm | Bereits im Interaktionsvertrag abgedeckt. Schichtende/-auszahlung nur aufnehmen, wenn eigener aktiver Eventpfad nachgewiesen ist. |
+| P0-Abdeckung | Entsorgung | Überschussentsorgung in S10 | dispose-surplus / inventory.dispose_surplus | ui.confirm | ui.confirm | Bereits im Interaktionsvertrag abgedeckt; nicht mit HarvestScreen-Entsorgung doppelt zählen. |
+| Kein Cue | Navigation | Tablet, Journal, GrowLink, Map, Tür-/Szenenwechsel | WorldStage-/HUD-Aktionen | Teilweise ui.confirm für Tablet/Journal | Kein zusätzlicher Cue | Keine Vertonung reiner Navigation; Tür-Foley nur bei sichtbarer Türanimation. |
+
+### Audio-Event-Vertrag (GameplayInteractionCatalog)
+
+| Szene | Target-ID | Action-ID | Audio-Event-ID | Animations-ID |
 |---|---|---|---|---|
-| Pflanzenpflege | Düngen einer lebenden Pflanze | `PlayerActions.feed` in GrowRoomScreen | Standard UI-Confirm | Prüfen: eigener kurzer Material-/Dosier-Cue oder gemeinsamer Confirm ausreichend? |
-| Pflanzenpflege | Ernte einer reifen Pflanze | `PlayerActions.harvest`, danach HarvestScreen | Standard UI-Confirm | Ein eigenständiger Ernte-Foley-Cue ist naheliegend; als fehlend markieren, aber erst nach Matrixfreigabe produzieren. |
-| Pflanzenpflege | Tote Pflanze entfernen | `PlayerActions.removeDeadPlant` | Standard UI-Confirm | Kein eigener Cue nachgewiesen; prüfen, ob kurzer Werkzeug-/Pflanzenkontakt sinnvoll ist. |
-| Beleuchtung | Lichtzeitplan speichern | `PlayerActions.setLightSchedule` | Standard UI-Confirm | Gemeinsamer Confirm wahrscheinlich ausreichend; kein Motor-/Relais-Sound ohne sichtbaren Schaltvorgang erfinden. |
-| Beleuchtung | Lampenhöhe übernehmen | `PlayerActions.setLampHeight` | Standard UI-Confirm | Gemeinsamer Confirm wahrscheinlich ausreichend; dedizierter Mechanik-Cue nur bei animierter Verstellung. |
-| Klima | Lüftergeschwindigkeit übernehmen | `PlayerActions.setFan` | Fan-Switch | Cue heißt Switch, wird aber auch für Geschwindigkeitsänderung verwendet; prüfen, ob Klick oder echter Drehregler-/Stufenwechsel hörbar ist. |
-| Post-Harvest | Trocknung → „bereit für Curing“ | Automatische Simulation / Statuswechsel | Kein Cue | Kein Sound für automatische Fortschritts-Ticks. Nur einen Cue erwägen, falls der Statuswechsel im Spiel aktiv als Ereignis präsentiert wird. |
-| Post-Harvest | Curing starten | `HarvestScreen._updateProcess(startCuring)` | Kein Cue | Fehlende hörbare Bestätigung für manuelle Aktion; generischer Confirm oder dezenter Behälter-/Deckel-Cue. |
-| Post-Harvest | Glas lüften („Burp“) | `HarvestScreen._updateProcess(burpJar)` | Kein Cue | Konkreter manueller Vorgang; möglicher kurzer Deckel-/Glas-Cue. |
-| Post-Harvest | Curing abschließen | `HarvestScreen._finishCuring` | Kein Cue | Abschlussfeedback; gemeinsamer Confirm oder eigener kurzer Abschluss-Cue. |
-| Lagerung | Ernte abschließen / einlagern | `HarvestScreen._completeHarvest` | Kein Cue | Manuelle Abschlussaktion; prüfen, ob UI-Confirm genügt oder Objekt-/Behälterkontakt dargestellt wird. |
-| Entsorgung | Überschussmenge bestätigen | `HarvestScreen._showDisposalDialog` → `_applyDisposal` | Kein Cue | Erfolg/Fehler unterscheiden; vorhandenen UI-Confirm/UI-Error bevorzugt wiederverwenden. |
-| Entsorgung | Verdorbene Ernte entsorgen | `disposeSpoiled` in HarvestScreen | Kein Cue | Vorhandenes UI-Feedback wiederverwenden; eigener Cue nur bei sichtbarer Objektinteraktion. |
-| Job | Schicht starten/fortsetzen | S09 WorldStage-Hotspot `start-shift` | Kein Cue | Schichtablauf-/Payout-Code separat prüfen; nur bei tatsächlichem Start-/Abschlussereignis ergänzen. |
-| Navigation | Tablet, Journal, GrowLink, Map, Tür-/Szenenwechsel | WorldStage-/HUD-Aktionen | Kein dedizierter Cue | Nicht jeden UI-Tap vertonen. Nur physische Tür-/Objektinteraktionen oder klar bestätigte Systemaktionen berücksichtigen. |
+| S03 | tablet-academy | academy.open | ui.confirm | inspect |
+| S03 | notebook-journal | journal.open | ui.confirm | inspect |
+| S03 | bedroom-door | world.open_grow_room | — | — |
+| S03 | apartment-door | world.open_map | — | turn |
+| S09 | start-shift | job.start_shift | ui.confirm | use_tool |
+| S10 | dispose-surplus | inventory.dispose_surplus | ui.confirm | use_tool |
+
+**Abgrenzung:** Der GameplayInteractionCatalog enthält nur die sechs oben gelisteten Welt-Hotspots. GrowRoom-/Shop-/Harvest-UI-Aktionen laufen über ihre jeweiligen Screen-/Service-Codepfade und sind deshalb in der oberen Aktionstabelle dokumentiert; ihnen werden hier keine erfundenen audioEventId-Werte zugeschrieben.
 
 ### Audio-Feedback-Regel
 
