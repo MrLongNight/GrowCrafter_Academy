@@ -90,4 +90,13 @@ python audio/voice_samples/tts_action_runner.py --manifest audio/voice_samples/t
 - Dry-run schreibt jetzt ebenfalls einen vollständigen `run_manifest.json`; damit sind Plan- und echte Runs gleichartig auswertbar.
 - Die Action bleibt ausschließlich manuell startbar. Zusätzlich prüft sie vor Installation/Modellzugriff, ob `HF_TOKEN` gesetzt ist und alle Referenzdateien vorhanden sind.
 - Die Referenzpfade in `tts_benchmark_jobs.json` sind Platzhalter. Die drei WAV-Dateien müssen vor einem autorisierten Run unter `audio/voice_samples/references/` liegen und rechtmäßig nutzbar sein.
-- Acht isolierte Unit-Tests sind vorbereitet (Dry-run, Manifest, Cache, Referenz-Audio-Hash, Fehlerisolation im Einmal- und Persistent-Modus, doppelte IDs). Die Tests sind noch nicht ausgeführt: Der GitHub-Contents-Commit hat keinen gestarteten Test-Run zurückgegeben und ein lokaler Checkout scheiterte am nicht verfügbaren Netzwerk. Kein grüner Teststatus wird behauptet.
+- Acht isolierte Unit-Tests liefen in GitHub Actions Run #2 (Commit e108072) erfolgreich durch: Dry-run, Manifest, Cache, Referenz-Audio-Hash, Fehlerisolation im Einmal- und Persistent-Modus, persistente Mehrfachjobs und doppelte IDs. Zwei zusätzliche Tests für RTF-Metriken und Lazy-Start bei vollständigem Cache wurden danach ergänzt; deren CI-Lauf steht noch aus.
+
+
+### Verifizierter CI-Nachweis
+
+- GitHub Actions Workflow: `TTS action runner tests`
+- Run #2: `50368718578`, Job `155389621782`
+- Checkout-Commit: `e1080729630b9ff355d65e70fc60cf171c632d59`
+- Ergebnis: **8 Tests bestanden**, Laufzeit 0,498 s.
+- Der nachfolgende Lazy-Start- und Metrik-Ausbau ist separat getestet, sobald der nächste CI-Lauf abgeschlossen ist.
