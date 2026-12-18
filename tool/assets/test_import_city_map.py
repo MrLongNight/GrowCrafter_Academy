@@ -56,6 +56,20 @@ class CityMapImportTests(unittest.TestCase):
             self.assertEqual(result["asset_count"], 15)
             self.assertEqual({item["asset_id"] for item in result["assets"]}, set(ASSET_SPECS))
 
+    def test_accepts_packed_magenta_atlases_that_are_not_uniform_tiles(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            source = self.make_package(base / "source")
+            for asset_id in ("l2_traffic", "l2_special_vehicles", "l2_event_props"):
+                spec = ASSET_SPECS[asset_id]
+                Image.new("RGB", (2720, 1530), (255, 0, 255)).save(source / spec["source_filename"])
+            result = validate_and_import(source, base / "game_assets", dry_run=True)
+            assets = {item["asset_id"]: item for item in result["assets"]}
+            for asset_id in ("l2_traffic", "l2_special_vehicles", "l2_event_props"):
+                self.assertEqual(assets[asset_id]["grid"]["layout"], "packed_atlas")
+                self.assertIsNone(assets[asset_id]["frame_width"])
+                self.assertIsNone(assets[asset_id]["frame_height"])
+
     def test_imports_all_15_assets_to_canonical_scene_path(self):
         with tempfile.TemporaryDirectory() as temp:
             base = Path(temp)
