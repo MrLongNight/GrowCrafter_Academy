@@ -5,11 +5,25 @@
   "license_url": "https://sonniss.com/gdc-bundle-license/",
   "license_version": "2.0 (effective 2026-08-27)",
   "license_scope": "Commercial use in finished games/media projects; no attribution; no redistribution as standalone sound effects or sound libraries; no AI/ML training.",
-  "generated_at": "2026-12-18T06:52:34.244107+00:00",
+  "generated_at": "2026-12-18T06:53:04.351369+00:00",
   "selection_policy": "Filename/library semantic matching against GrowCrafter P0 cues; max four candidates per category; metadata only.",
   "tracklist_entries": 347,
-  "matched_audio_entries": 20,
-  "selected_candidates": 14,
+  "matched_audio_entries": 14,
+  "selected_candidates": 11,
+  "coverage_by_category": {
+    "zipper": 0,
+    "fabric_velcro": 4,
+    "fans_ventilation": 0,
+    "controller_switch_relay": 4,
+    "water": 2,
+    "scissors_harvest": 1,
+    "fertilizer_dosing": 0
+  },
+  "uncovered_categories": [
+    "zipper",
+    "fans_ventilation",
+    "fertilizer_dosing"
+  ],
   "downloaded_audio_bytes": 0,
   "archives_downloaded": 0,
   "range_indexed_archives": 5,
@@ -143,22 +157,6 @@
       "selection_score": 1
     },
     {
-      "filename": "AMBPubl_Metro Station Entrance Hall Dings Walla Footsteps 01 Women Shopping_ESM_CPS.wav",
-      "library": "Public Spaces - Crowds Walla and Everyday Ambiences",
-      "supplier": "Epic Stock Media",
-      "library_url": "https://sonniss.com/sound-effects/public-spaces-crowds-walla-and-everyday-ambiences/",
-      "source_year": "2026",
-      "archive": "Sonniss.com-GDC2026-GameAudioBundle2of5.zip",
-      "member": "Epic Stock Media - Public Spaces - Crowds Walla and Everyday Ambiences/AMBPubl_Metro Station Entrance Hall Dings Walla Footsteps 01 Women Shopping_ESM_CPS.wav",
-      "compressed_bytes": 46676865,
-      "uncompressed_bytes": 48364560,
-      "crc32": "644fb427",
-      "categories": [
-        "footsteps"
-      ],
-      "selection_score": 1
-    },
-    {
       "filename": "OBJMisc_Hair Scissor, Snips 4_344 Audio_Barbershop Vol 2.wav",
       "library": "Barbershop Vol. 2",
       "supplier": "344 Audio",
@@ -205,38 +203,6 @@
         "water"
       ],
       "selection_score": 1
-    },
-    {
-      "filename": "SBspa_Water Polo Feminine League Match Presentation 001.wav",
-      "library": "Swimming Pool Ambience",
-      "supplier": "Sonic Bat",
-      "library_url": "https://sonniss.com/sound-effects/swimming-pool-ambience/",
-      "source_year": "2026",
-      "archive": "Sonniss.com-GDC2026-GameAudioBundle4of5.zip",
-      "member": "Sonic Bat - Swimming Pool Ambience/SBspa_Water Polo Feminine League Match Presentation 001.wav",
-      "compressed_bytes": 131791073,
-      "uncompressed_bytes": 142705680,
-      "crc32": "7227f33d",
-      "categories": [
-        "water"
-      ],
-      "selection_score": 1
-    },
-    {
-      "filename": "WATRMisc_Water, Liquid Impact, Bubble, Sci Fi, Hit 04_344 Audio_Elemental Palette Designed Vol 1.wav",
-      "library": "Elemental Palette Designed Vol. 1",
-      "supplier": "344 Audio",
-      "library_url": "https://sonniss.com/sound-effects/elemental-palette-designed-vol-1/",
-      "source_year": "2026",
-      "archive": "Sonniss.com-GDC2026-GameAudioBundle1of5.zip",
-      "member": "344 Audio - Elemental Palette Designed Vol. 1/WATRMisc_Water, Liquid Impact, Bubble, Sci Fi, Hit 04_344 Audio_Elemental Palette Designed Vol 1.wav",
-      "compressed_bytes": 620782,
-      "uncompressed_bytes": 704692,
-      "crc32": "d805678f",
-      "categories": [
-        "water"
-      ],
-      "selection_score": 2
     }
   ]
 }
