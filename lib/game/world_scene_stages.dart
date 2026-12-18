@@ -224,7 +224,7 @@ class _SceneLoopPlacement {
     required this.prefix,
     required this.key,
     required this.centerX,
-    required this.centerY,
+    required this.bottomY,
     required this.width,
     required this.height,
     required this.fallbackFps,
@@ -233,7 +233,7 @@ class _SceneLoopPlacement {
   final String prefix;
   final String key;
   final double centerX;
-  final double centerY;
+  final double bottomY;
   final double width;
   final double height;
   final double fallbackFps;
@@ -302,7 +302,7 @@ List<_SceneLoopPlacement> _sceneLoopSprites(
         prefix: 'pedestrian_jogger_trans_f',
         key: 'world-stage-l2-pedestrian',
         centerX: 0.70,
-        centerY: 0.89,
+        bottomY: 0.89,
         width: 0.219,
         height: 0.296,
         fallbackFps: 8,
@@ -313,7 +313,7 @@ List<_SceneLoopPlacement> _sceneLoopSprites(
         prefix: 'pedestrian_shopper_trans_f',
         key: 'world-stage-l2-pedestrian',
         centerX: 0.70,
-        centerY: 0.89,
+        bottomY: 0.89,
         width: 0.219,
         height: 0.296,
         fallbackFps: 8,
@@ -324,7 +324,7 @@ List<_SceneLoopPlacement> _sceneLoopSprites(
         prefix: 'patrol_officer_walk_trans_f',
         key: 'world-stage-l2-patrol',
         centerX: 0.28,
-        centerY: 0.91,
+        bottomY: 0.91,
         width: 0.188,
         height: 0.481,
         fallbackFps: 8,
@@ -333,7 +333,7 @@ List<_SceneLoopPlacement> _sceneLoopSprites(
         prefix: 'buddy_alex_idle_handover_trans_g01_f',
         key: 'world-stage-l2-buddy-alex',
         centerX: 0.70,
-        centerY: 0.89,
+        bottomY: 0.89,
         width: 0.188,
         height: 0.481,
         fallbackFps: 6,
@@ -398,7 +398,7 @@ Positioned _positionedSprite(
   final height = constraints.maxHeight * sprite.height;
   return Positioned(
     left: constraints.maxWidth * sprite.centerX - width / 2,
-    bottom: constraints.maxHeight * (1 - sprite.centerY),
+    top: constraints.maxHeight * sprite.centerY - height / 2,
     width: width,
     height: height,
     child: Image.asset(
@@ -421,7 +421,7 @@ Positioned _positionedLoop(
   final height = constraints.maxHeight * sprite.height;
   return Positioned(
     left: constraints.maxWidth * sprite.centerX - width / 2,
-    bottom: constraints.maxHeight * (1 - sprite.centerY),
+    bottom: constraints.maxHeight * (1 - sprite.bottomY),
     width: width,
     height: height,
     child: _SceneLoopSprite(
