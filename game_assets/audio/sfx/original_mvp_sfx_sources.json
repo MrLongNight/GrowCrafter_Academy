@@ -1,6 +1,6 @@
 {
   "generator": "tool/assets/generate_original_mvp_sfx.py",
-  "generator_version": "2.2.0",
+  "generator_version": "2.3.0",
   "creator": "GrowCrafter Academy audio pipeline",
   "license": "Project-owned original procedural synthesis; no third-party samples",
   "license_url": "https://github.com/MrLongNight/GrowCrafter_Academy/blob/main/game_assets/audio/sfx/ORIGINAL-MVP-SFX-LICENSE.txt",
@@ -56,29 +56,29 @@
       "kind": "oneshot",
       "folder": "sfx",
       "file": "level_up__oneshot_NEW.wav",
-      "sha256": "a371e32c5ae4c937fd0e1193d0606b7000d81fce9b6d9441f269bb9032d03c23"
+      "sha256": "cf510678b9d28d677cf7d5a49bb3cf9a21b06ba702081b6e864d48eef126660b"
     },
     {
       "name": "plant_seed",
       "kind": "oneshot",
       "folder": "sfx",
       "file": "plant_seed__oneshot_NEW.wav",
-      "sha256": "4393f3f0c696e1b0c266b9abebdc1044eb1ebec778c81f96d98a1bc3f2b65872"
+      "sha256": "a8b061e0b6e0d4aac7d0f959a15668041704dfae1f0b5f01314f52a3e07a305e"
     },
     {
       "name": "water_splash",
       "kind": "oneshot",
       "folder": "sfx",
       "file": "water_splash__oneshot_NEW.wav",
-      "sha256": "41e5cfcc327fb04017334327d0453b44db2172fbb740f146a9be72f1fae7e42a"
+      "sha256": "a5b5c064144f1d01244798ea725ab336001735bed739f425b5679d2baccea931"
     },
     {
       "name": "fan_switch",
       "kind": "oneshot",
       "folder": "sfx",
       "file": "fan_switch__oneshot_NEW.wav",
-      "sha256": "0dbdbe22f61d98e5d5b88f9d415911a9a42f91059042821c585424f88ed33d9e"
+      "sha256": "79ea0fb86be238d5489b35cea3cd910739581dd65048d52f44aaaca8205a9609"
     }
   ],
-  "manifest_sha256": "83ebec19f08793180d1b34c765a43c2faceaad3127a77191381fb9552b181a36"
+  "manifest_sha256": "9940c5603de4859d35d1655a7274970a914d83b26c36a7a35a42354c6357b997"
 }
