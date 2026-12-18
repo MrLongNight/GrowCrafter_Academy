@@ -87,12 +87,11 @@ void main() {
     );
     await tester.tapAt(const Offset(160, 310));
     await tester.pump(const Duration(milliseconds: 80));
-    expect(
-      find.byKey(const Key('c01-character-walk-animation')),
-      findsOneWidget,
-    );
+    expect(find.byKey(const Key('c01-character-modular-rig')), findsOneWidget);
+    expect(find.byKey(const Key('c01-left-upper-arm')), findsOneWidget);
+    expect(find.byKey(const Key('c01-right-lower-leg')), findsOneWidget);
     await tester.pump(const Duration(milliseconds: 800));
-    expect(find.byKey(const Key('c01-character-walk-animation')), findsNothing);
+    expect(find.byKey(const Key('c01-character-modular-rig')), findsOneWidget);
     expect(find.byType(WalkerCharacter), findsOneWidget);
     expect(find.byType(C01CharacterSprite), findsOneWidget);
     expect(find.byKey(const Key('c01-walker-character')), findsOneWidget);
