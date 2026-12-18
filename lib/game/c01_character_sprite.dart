@@ -2,11 +2,11 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
-/// Full-body C01 reference sprite shared by onboarding and the game world.
+/// Modular C01 cut-out rig shared by character selection and the game world.
 ///
-/// Character selection can play a lightweight idle loop on the complete,
-/// approved sprite. The modular rig assets remain separate until a verified
-/// skeletal rig and frame alignment are available.
+/// The renderer composes the approved runtime body parts in a single Stack.
+/// Walking and preview-idle both animate those same layers; no second
+/// character or animation system is introduced.
 class C01CharacterSprite extends StatefulWidget {
   const C01CharacterSprite({
     this.walkPhase = 0,
@@ -16,41 +16,22 @@ class C01CharacterSprite extends StatefulWidget {
     super.key,
   });
 
-  /// Normalized gait phase supplied by the tap-to-walk controller.
+  /// Gait phase supplied by the world movement controller.
   final double walkPhase;
 
-  /// Enables the code-driven whole-body gait while the character is moving.
-  ///
-  /// This is a lightweight interim gait, not a substitute for calibrated
-  /// limb animation frames. The full-body reference remains the visual source.
+  /// True while the world movement controller is moving the character.
   final bool walking;
 
-  /// Plays a subtle breathing and weight-shift loop for character previews.
+  /// Runs the same modular rig with a subtle idle motion in character select.
   final bool idleAnimation;
 
-  /// Optional F01–F06 full-body frames. Used only when all six are supplied;
-  /// otherwise the approved full-body reference and interim gait stay active.
+  /// Reserved full-body frame compatibility; modular parts remain authoritative.
   final List<String> walkFrameAssetPaths;
 
-  /// Stable order required by the A0 walk-cycle specification.
-  static const List<String> walkFrameIds = [
-    'F01',
-    'F02',
-    'F03',
-    'F04',
-    'F05',
-    'F06',
-  ];
-
-  /// Save-game identity used by the one-character MVP.
   static const String characterId = 'mvp_grower';
-
-  /// Approved source identity in the asset pipeline.
   static const String assetCharacterId = 'C01_character-male';
-
-  static const String assetPath =
-      'game_assets/runtime/sprites/characters/C01_character-male/'
-      'c01_character-male_full_front.webp';
+  static const String _root =
+      'game_assets/runtime/sprites/characters/C01_character-male/';
 
   @override
   State<C01CharacterSprite> createState() => _C01CharacterSpriteState();
@@ -59,7 +40,6 @@ class C01CharacterSprite extends StatefulWidget {
 class _C01CharacterSpriteState extends State<C01CharacterSprite>
     with SingleTickerProviderStateMixin {
   late final AnimationController _idleController;
-
   bool _reduceMotion = false;
 
   @override
@@ -74,27 +54,30 @@ class _C01CharacterSpriteState extends State<C01CharacterSprite>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final reduceMotion = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
-    if (_reduceMotion != reduceMotion) {
-      _reduceMotion = reduceMotion;
-    }
+    _reduceMotion =
+        MediaQuery.maybeOf(context)?.disableAnimations ?? false;
     _syncIdleController();
-  }
-
-  void _syncIdleController() {
-    if (widget.idleAnimation && !_reduceMotion && TickerMode.of(context)) {
-      if (!_idleController.isAnimating) _idleController.repeat();
-    } else if (_idleController.isAnimating) {
-      _idleController.stop();
-      _idleController.reset();
-    }
   }
 
   @override
   void didUpdateWidget(covariant C01CharacterSprite oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.idleAnimation != oldWidget.idleAnimation) {
+    if (widget.idleAnimation != oldWidget.idleAnimation ||
+        widget.walking != oldWidget.walking) {
       _syncIdleController();
+    }
+  }
+
+  void _syncIdleController() {
+    final shouldAnimate = widget.idleAnimation &&
+        !widget.walking &&
+        !_reduceMotion &&
+        TickerMode.of(context);
+    if (shouldAnimate) {
+      if (!_idleController.isAnimating) _idleController.repeat();
+    } else if (_idleController.isAnimating) {
+      _idleController.stop();
+      _idleController.reset();
     }
   }
 
@@ -106,75 +89,230 @@ class _C01CharacterSpriteState extends State<C01CharacterSprite>
 
   @override
   Widget build(BuildContext context) {
-    final frameIndex = !_reduceMotion && widget.walking &&
-            widget.walkFrameAssetPaths.length == C01CharacterSprite.walkFrameIds.length
-        ? ((widget.walkPhase / (math.pi * 2)) *
-                  C01CharacterSprite.walkFrameIds.length)
-              .floor() %
-            C01CharacterSprite.walkFrameIds.length
-        : null;
-    final sprite = Image.asset(
-      frameIndex == null
-          ? C01CharacterSprite.assetPath
-          : widget.walkFrameAssetPaths[frameIndex],
-      key: frameIndex == null
-          ? const Key('c01-character-full-body')
-          : ValueKey<String>(
-              'c01-character-walk-frame-'
-              '${C01CharacterSprite.walkFrameIds[frameIndex]}',
-            ),
-      fit: BoxFit.contain,
-      alignment: Alignment.bottomCenter,
-      filterQuality: FilterQuality.values.last,
-      errorBuilder: (context, error, stackTrace) => const SizedBox.shrink(),
-    );
-
-    if (_reduceMotion) return sprite;
-
-    if (widget.walking && frameIndex != null) return sprite;
-
-    if (widget.walking) {
-      final phase = widget.walkPhase;
-      final stepBounce = (1 - math.cos(phase * 2)) * 1.15;
-      return Transform.translate(
-        key: const Key('c01-character-walk-animation'),
-        offset: Offset(math.sin(phase) * 1.1, -stepBounce),
-        child: Transform.rotate(
-          angle: math.sin(phase) * 0.012,
-          alignment: Alignment.bottomCenter,
-          child: Transform.scale(
-            scaleY: 1 - stepBounce * 0.0015,
-            alignment: Alignment.bottomCenter,
-            child: sprite,
-          ),
+    if (widget.idleAnimation && !widget.walking && !_reduceMotion) {
+      return AnimatedBuilder(
+        animation: _idleController,
+        builder: (context, _) => _buildRig(
+          context,
+          phase: _idleController.value * math.pi * 2,
+          idle: true,
         ),
       );
     }
+    return _buildRig(
+      context,
+      phase: _reduceMotion || !widget.walking ? 0 : widget.walkPhase,
+      idle: false,
+    );
+  }
 
-    if (!widget.idleAnimation) {
-      return sprite;
-    }
+  Widget _buildRig(
+    BuildContext context, {
+    required double phase,
+    required bool idle,
+  }) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width = constraints.maxWidth;
+        final height = constraints.maxHeight;
+        if (!width.isFinite ||
+            !height.isFinite ||
+            width <= 0 ||
+            height <= 0) {
+          return const SizedBox.shrink();
+        }
 
-    return AnimatedBuilder(
-      animation: _idleController,
-      child: sprite,
-      builder: (context, child) {
-        final phase = _idleController.value * math.pi * 2;
-        return Transform.translate(
-          key: const Key('c01-character-idle-animation'),
-          offset: Offset(
-            math.sin(phase) * 1.6,
-            math.sin(phase * 2) * 2.4,
-          ),
-          child: Transform.rotate(
-            angle: math.sin(phase) * 0.012,
-            alignment: Alignment.bottomCenter,
-            child: Transform.scale(
-              scaleY: 1 + math.sin(phase * 2) * 0.006,
-              alignment: Alignment.bottomCenter,
-              child: child,
+        final gait = math.sin(phase);
+        final armSwing = gait * (idle ? 0.025 : 0.12);
+        final forearmSwing = gait * (idle ? 0.018 : 0.08);
+        final legSwing = gait * (idle ? 0.012 : 0.10);
+        final handSwing = gait * (idle ? 0.015 : 0.08);
+        final bob = idle ? math.sin(phase * 2) * 0.002 : 0.0;
+
+        Widget part(
+          String filename, {
+          required double x,
+          required double y,
+          required double w,
+          required double h,
+          bool flipX = false,
+          double angle = 0,
+          String? key,
+        }) {
+          Widget image = Image.asset(
+            C01CharacterSprite._root + filename,
+            fit: BoxFit.contain,
+            alignment: Alignment.center,
+            filterQuality: FilterQuality.medium,
+            errorBuilder: (context, error, stackTrace) =>
+                const SizedBox.shrink(),
+            key: key == null ? null : ValueKey<String>(key),
+          );
+          if (flipX) {
+            image = Transform.scale(scaleX: -1, child: image);
+          }
+          if (angle != 0) {
+            image = Transform.rotate(
+              angle: angle,
+              alignment: Alignment.topCenter,
+              child: image,
+            );
+          }
+          return Positioned(
+            left: x * width,
+            top: (y + bob) * height,
+            width: w * width,
+            height: h * height,
+            child: image,
+          );
+        }
+
+        return Stack(
+          clipBehavior: Clip.none,
+          children: [
+            // Lower legs and shoes: alternating swing around the knee/ankle line.
+            part(
+              'c01_character-male_body_07_trans.webp',
+              x: 0.32,
+              y: 0.79,
+              w: 0.20,
+              h: 0.18,
+              angle: legSwing,
+              key: 'c01-left-lower-leg',
             ),
-          ),
+            part(
+              'c01_character-male_body_07_trans.webp',
+              x: 0.49,
+              y: 0.79,
+              w: 0.20,
+              h: 0.18,
+              flipX: true,
+              angle: -legSwing,
+              key: 'c01-right-lower-leg',
+            ),
+            part(
+              'c01_character-male_body_08_trans.webp',
+              x: 0.24,
+              y: 0.91,
+              w: 0.30,
+              h: 0.09,
+              key: 'c01-left-shoe',
+            ),
+            part(
+              'c01_character-male_body_08_trans.webp',
+              x: 0.47,
+              y: 0.91,
+              w: 0.30,
+              h: 0.09,
+              flipX: true,
+              key: 'c01-right-shoe',
+            ),
+
+            // Arms are behind the torso and swing opposite to the legs.
+            part(
+              'c01_character-male_body_04_trans.webp',
+              x: 0.08,
+              y: 0.30,
+              w: 0.30,
+              h: 0.32,
+              angle: -armSwing,
+              key: 'c01-left-upper-arm',
+            ),
+            part(
+              'c01_character-male_body_04_trans.webp',
+              x: 0.62,
+              y: 0.30,
+              w: 0.30,
+              h: 0.32,
+              flipX: true,
+              angle: armSwing,
+              key: 'c01-right-upper-arm',
+            ),
+            part(
+              'c01_character-male_body_05_trans.webp',
+              x: 0.08,
+              y: 0.48,
+              w: 0.27,
+              h: 0.28,
+              angle: -forearmSwing,
+              key: 'c01-left-forearm',
+            ),
+            part(
+              'c01_character-male_body_05_trans.webp',
+              x: 0.65,
+              y: 0.48,
+              w: 0.27,
+              h: 0.28,
+              flipX: true,
+              angle: forearmSwing,
+              key: 'c01-right-forearm',
+            ),
+
+            // Central body layers.
+            part(
+              'c01_character-male_body_01_trans.webp',
+              x: 0.17,
+              y: 0.25,
+              w: 0.66,
+              h: 0.51,
+              key: 'c01-torso',
+            ),
+            part(
+              'c01_character-male_body_02_trans.webp',
+              x: 0.29,
+              y: 0.65,
+              w: 0.42,
+              h: 0.25,
+              key: 'c01-trousers',
+            ),
+
+            // Head and matching three-quarter face overlays.
+            part(
+              'c01_character-male_head_hands_01_trans.webp',
+              x: 0.25,
+              y: 0.00,
+              w: 0.50,
+              h: 0.36,
+              key: 'c01-head',
+            ),
+            part(
+              'c01_character-male_face_parts_3q_01_trans.webp',
+              x: 0.39,
+              y: 0.15,
+              w: 0.23,
+              h: 0.09,
+              key: 'c01-eyes-neutral',
+            ),
+            part(
+              'c01_character-male_face_parts_3q_09_trans.webp',
+              x: 0.42,
+              y: 0.22,
+              w: 0.16,
+              h: 0.07,
+              key: 'c01-mouth-smile',
+            ),
+
+            // Relaxed hand sprites close the arm silhouettes.
+            part(
+              'c01_character-male_head_hands_05_trans.webp',
+              x: 0.10,
+              y: 0.67,
+              w: 0.22,
+              h: 0.15,
+              angle: -handSwing,
+              key: 'c01-left-hand',
+            ),
+            part(
+              'c01_character-male_head_hands_05_trans.webp',
+              x: 0.68,
+              y: 0.67,
+              w: 0.22,
+              h: 0.15,
+              flipX: true,
+              angle: handSwing,
+              key: 'c01-right-hand',
+            ),
+          ],
         );
       },
     );
