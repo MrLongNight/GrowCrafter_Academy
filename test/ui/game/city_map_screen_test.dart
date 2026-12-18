@@ -75,9 +75,9 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('integrated city scenes are selectable while pending scenes stay locked', (
-    tester,
-  ) async {
+  testWidgets(
+    'integrated city scenes are selectable while pending scenes stay locked',
+    (tester) async {
     SceneId? selected;
     await tester.pumpWidget(
       MaterialApp(
@@ -102,10 +102,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    for (final scene in [
-      SceneId.s07Balkon,
-      SceneId.s09JobLager,
-    ]) {
+    for (final scene in [SceneId.s07Balkon, SceneId.s09JobLager]) {
       await tester.tap(
         find.byKey(Key('city-map-destination-${scene.name}')),
       );
@@ -114,7 +111,9 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('integrated outdoor destinations can be selected', (tester) async {
+  testWidgets('integrated outdoor destinations can be selected', (
+    tester,
+  ) async {
     final selected = <SceneId>[];
     await tester.pumpWidget(
       MaterialApp(
@@ -153,10 +152,7 @@ void main() {
   testWidgets('city map stays within phone and tablet landscape layouts', (
     tester,
   ) async {
-    for (final size in [
-      const Size(640, 360),
-      const Size(1280, 720),
-    ]) {
+    for (final size in [const Size(640, 360), const Size(1280, 720)]) {
       await tester.binding.setSurfaceSize(size);
       await tester.pumpWidget(
         MaterialApp(
