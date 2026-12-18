@@ -659,6 +659,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
           onStartShift: () => unawaited(_openGrowRoom()),
           onDisposeSurplus: () => _pushRoute(_AppRoute.harvest),
           onOpenGrowRoom: () => unawaited(_openGrowRoom()),
+          onPlayAudio: _playAudioCue,
           canDisposeSurplus:
               storedDryWeightFromSaveRecords(game?.harvests ?? const []) >
               maximumResidencePossessionGrams,
