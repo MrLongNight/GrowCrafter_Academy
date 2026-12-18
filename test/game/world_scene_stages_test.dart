@@ -1,7 +1,3 @@
-import 'dart:convert';
-import 'dart:typed_data';
-
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/game/asset_registry.dart';
 import 'package:growcrafter_academy/game/scene_manager.dart';
@@ -37,15 +33,6 @@ WorldStageLabels _labels() => const WorldStageLabels(
 );
 
 
-class _OnePixelBundle extends CachingAssetBundle {
-  static final Uint8List _png = base64Decode(
-    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/lS8AAAAASUVORK5CYII=',
-  );
-
-  @override
-  Future<ByteData> load(String key) async => ByteData.sublistView(_png);
-}
-
 AssetRegistry _cityRegistry({
   required String sceneId,
   required String skySceneId,
@@ -61,11 +48,18 @@ AssetRegistry _cityRegistry({
       sha256: 'cleanplate',
     ),
     AssetManifestEntry(
-      id: 'sky',
+      id: 'sky_day',
       file: 'game_assets/runtime/scenes/$skySceneId/l0_behind/sky_day_full.webp',
       status: 'approved',
       role: 'scene',
-      sha256: 'sky',
+      sha256: 'sky-day',
+    ),
+    AssetManifestEntry(
+      id: 'sky_evening',
+      file: 'game_assets/runtime/scenes/$skySceneId/l0_behind/sky_evening_full.webp',
+      status: 'approved',
+      role: 'scene',
+      sha256: 'sky-evening',
     ),
     AssetManifestEntry(
       id: 'light',
@@ -119,7 +113,6 @@ void main() {
             onOpenGrowRoom: () {},
           ),
         ),
-      ),
     );
     expect(find.byKey(const Key('world-hud-coins')), findsOneWidget);
     expect(find.byKey(const Key('world-hud-time')), findsOneWidget);
@@ -210,9 +203,7 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(
-      DefaultAssetBundle(
-        bundle: _OnePixelBundle(),
-        child: MaterialApp(
+      MaterialApp(
           home: SizedBox(
             width: 960,
             height: 540,
@@ -249,12 +240,18 @@ void main() {
     final light = tester.widget<Image>(
       find.byKey(const Key('world-stage-light')),
     );
-    expect((sky.image as AssetImage).assetName,
-        'game_assets/runtime/scenes/S05_stadtstrasse_01/l0_behind/sky_day_full.webp');
-    expect((base.image as AssetImage).assetName,
-        'game_assets/runtime/scenes/S05_stadtstrasse_01/l1_base/cleanplate_full.webp');
-    expect((light.image as AssetImage).assetName,
-        'game_assets/runtime/scenes/S05_stadtstrasse_01/l4_fx_light/sunbeams_morning_full.webp');
+    expect(
+      (sky.image as AssetImage).assetName,
+      'game_assets/runtime/scenes/S05_stadtstrasse_01/l0_behind/sky_day_full.webp',
+    );
+    expect(
+      (base.image as AssetImage).assetName,
+      'game_assets/runtime/scenes/S05_stadtstrasse_01/l1_base/cleanplate_full.webp',
+    );
+    expect(
+      (light.image as AssetImage).assetName,
+      'game_assets/runtime/scenes/S05_stadtstrasse_01/l4_fx_light/sunbeams_morning_full.webp',
+    );
     expect(tester.takeException(), isNull);
   });
 
@@ -298,10 +295,14 @@ void main() {
     final light = tester.widget<Image>(
       find.byKey(const Key('world-stage-light')),
     );
-    expect((sky.image as AssetImage).assetName,
-        'game_assets/runtime/scenes/S06_stadtstrasse_02/l0_behind/sky_evening_full.webp');
-    expect((light.image as AssetImage).assetName,
-        'game_assets/runtime/scenes/S08_stadtpark/l4_fx_light/park_lamps_dusk_night_full.webp');
+    expect(
+      (sky.image as AssetImage).assetName,
+      'game_assets/runtime/scenes/S06_stadtstrasse_02/l0_behind/sky_evening_full.webp',
+    );
+    expect(
+      (light.image as AssetImage).assetName,
+      'game_assets/runtime/scenes/S08_stadtpark/l4_fx_light/park_lamps_dusk_night_full.webp',
+    );
     expect(tester.takeException(), isNull);
   });
 
