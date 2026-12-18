@@ -252,3 +252,30 @@ Die GitHub Actions sind in der Oberfläche einheitlich mit dem Präfix `AUDIO ·
 - Es wurden bei Run 50209132215 keine QA-Audiodateien committed; Archivdownload allein gilt nicht als Import.
 - Qualitätssicherung separat erfolgreich: Run 50208958824 – alle Format-, Analyze-, Test-, Coverage- und Guardrail-Schritte grün.
 - Weiterhin keine Hörfreigabe, keine Runtime-Übernahme, keine `_OK`-Kennzeichnung. W3.3 bleibt `IN_ARBEIT`.
+
+
+### W3.3 – Import- und P0-Kandidatenlieferung (18.12.2026; aktueller Stand)
+
+Dieser Eintrag ersetzt für den aktuellen Stand die früheren Abschnitte, die den Kenney-Import noch als fehlgeschlagen bzw. nicht gestartet beschreiben.
+
+**Kenney CC0-Import**
+- Erfolgreicher Workflow: [50236395697](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/50236395697), Commit `80767e87`.
+- 15 Kandidaten: concrete/wood/grass, jeweils Zielvarianten 006–010. 15/15 QA-Metadatensätze besitzen `status=QA`, `provenance.status=verified`, Quell-SHA-256 und Output-SHA-256.
+- Archiv-SHA-256: `029d734af1582474edf3a694d1b0cebc97c1c152f2f39fa34d2c2bafc5de77f8`.
+- Original-Lizenzbytes SHA-256: `b49aa9c56b04528b95913de13e506a0f7c5e807b9925db9bfef86af1f91120db`; normalisierte Repository-Lizenzdatei `KENNEY-IMPACT-SOUNDS-LICENSE.txt` SHA-256: `94283f9120e58e6a1cae5762053df42ee280d37fe34be22589c92b7dbc7b2d39`. CC0-1.0 wird ausdrücklich aus der im offiziellen Archiv enthaltenen Lizenzdatei abgeleitet. Tabs, nachgestellte Whitespace-Zeichen, BOM und Zeilenenden werden normalisiert/geprüft.
+- Importer-Regression: 4 Tests bestanden; Lizenz-Whitespace-Regression deckt Tabulator, Leerzeichen, BOM und Windows-Line-Endings ab. Originalarchiv und Lizenzmanifest wurden als GitHub Actions Artifact veröffentlicht.
+
+**Originale MVP-P0-SFX**
+- Erfolgreicher Workflow: [50236899053](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/50236899053), Commit `f5e911da`.
+- 38 reproduzierbare, projekt-eigene Kandidaten: 32 One-Shots in `game_assets/audio/sfx/`, 6 Lüfter-Loops in `game_assets/audio/equipment/`. 38/38 QA-Datensätze mit verifizierter Provenienz und SHA-256 sowohl für NEW-Quelle als auch QA-Output.
+- Kategorien: Zipper open/close kurz/lang, Stoff/Klett, Clip-Fan und Exhaust-Fan mit low/mid/high-Loops sowie Start/Stop/Übergängen, Wasserstart/-stopp, drei Pour-Segmente, Wasser auf Erde/Tropfen, Controller-Button/Rotary/Confirm-/Warning-Beep/Relais, drei Ernte-Snips und Dünger-Dosierung.
+- Generator: `tool/assets/generate_original_mvp_sfx.py`; Regression: `tool/assets/test_generate_original_mvp_sfx.py`; Workflow: `.github/workflows/audio-build-original-mvp-sfx.yml`.
+- Manifest: `original_mvp_sfx_sources.json`, Manifest-SHA-256 `61937427240360f0c1ee7a9b182a75467af553fe7b00ed69356136e8084d54be`. Workflow-Artefakt-Digest: `sha256:4f3e1630f225b37025eb43e90aaca21366c75a428eb9156187fc3baad567ddac`.
+- Quelle: deterministische projekt-eigene Synthese, keine Drittanbieter-Samples. Die generierten Kandidaten sind keine fertige Foley-Hörfreigabe; Nutzer-Hörprüfung bleibt zwingend.
+
+**Code-/Cue-Regressionen**
+- `lib/app/audio_service.dart`: neue P0-Cue-Pfade, Harvest/Fertilizer-Priorisierung; bestehende vier SFX-Player und Round-Robin unverändert.
+- `lib/ui/game/grow_room_screen.dart`: Tent-Open und Tent-Close verwenden getrennte Cues.
+- Tests: `test/app/audio_service_test.dart`, `test/ui/game/grow_room_screen_test.dart`.
+- Commits: `48bcf903` (Cue-Zuordnungen), `67d34783` (Dart-Formatierung und Grow-Room-Test), `80767e87` (Kenney-Kandidaten), `f5e911da` (Original-P0-Kandidaten).
+- Alle neuen Audiodateien verbleiben in QA. Keine Runtime-Synchronisierung, kein `_OK`, keine Promotion. Musik/Radio und Voice bleiben Post-MVP. Task W3.3 bleibt `IN_ARBEIT`, bis die technische CI abgeschlossen und die Hörfreigabe vom Nutzer erteilt ist.
