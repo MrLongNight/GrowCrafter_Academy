@@ -74,9 +74,6 @@ def run(args: argparse.Namespace) -> int:
         directory.mkdir(parents=True, exist_ok=True)
     results, failures = [], 0
     persistent = None
-    if args.backend_persistent and not args.dry_run:
-        persistent = subprocess.Popen(args.backend, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-            stderr=subprocess.DEVNULL, text=True, bufsize=1, env=os.environ.copy())
     for index, original in enumerate(jobs, start=1):
         job = dict(original)
         key, extension = job_key(job), job["output_format"]
@@ -101,7 +98,10 @@ def run(args: argparse.Namespace) -> int:
                 pending = output_dir / f".{job['id']}.pending.{extension}"
                 pending.unlink(missing_ok=True)
                 job["output_path"] = str(pending)
-                if persistent is not None:
+                if args.backend_persistent:
+                    if persistent is None:
+                        persistent = subprocess.Popen(args.backend, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                            stderr=subprocess.DEVNULL, text=True, bufsize=1, env=os.environ.copy())
                     if persistent.poll() is not None:
                         raise RuntimeError(f"Persistentes Backend wurde mit Exit-Code {persistent.returncode} beendet")
                     persistent.stdin.write(canonical_json(job) + "\n")
