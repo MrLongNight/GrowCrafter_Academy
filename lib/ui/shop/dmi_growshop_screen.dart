@@ -436,6 +436,7 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
       itemBuilder: (context, index) {
         final entry = entries[index];
         final product = service.catalog.productById(entry.itemId);
+        final seedProduct = data.seedCatalog.productById(entry.itemId);
         final mapping = service.mapping.entryFor(entry.itemId);
         final equipable = mapping?.isEquipable ?? false;
         final isPot = mapping?.equipmentSlots.contains('pot') ?? false;
