@@ -1,4 +1,4 @@
-name: "Generate Music · ACE-Step 1.5"
+name: "AUDIO · Generate Music (ACE-Step, QA only / Post-MVP)"
 
 on:
   workflow_dispatch:
