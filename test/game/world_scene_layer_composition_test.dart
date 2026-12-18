@@ -109,6 +109,125 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('S06 composes the cafe props, shopper loop and L3 street edge', (
+    tester,
+  ) async {
+    final registry = _registry([
+      _entry('S06_stadtstrasse_02', 'l2_dynamic', 'cafe_street_furniture_01_trans.webp'),
+      for (var frame = 1; frame <= 6; frame++)
+        _entry(
+          'S06_stadtstrasse_02',
+          'l2_dynamic',
+          'pedestrian_shopper_trans_f${frame.toString().padLeft(2, '0')}.webp',
+          fps: 8,
+          frames: 6,
+        ),
+      for (var frame = 1; frame <= 3; frame++)
+        _entry(
+          'S06_stadtstrasse_02',
+          'l3_occlusion',
+          'urban_foreground_${frame.toString().padLeft(2, '0')}_trans.webp',
+        ),
+    ]);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: SizedBox(
+          width: 960,
+          height: 540,
+          child: Column(
+            children: [
+              Expanded(
+                child: WorldSceneStages(
+                  registry: registry,
+                  scene: SceneId.s06Stadtstrasse02,
+                  hourOfDay: 14,
+                  labels: _labels,
+                ),
+              ),
+              Expanded(
+                child: WorldSceneForeground(
+                  registry: registry,
+                  scene: SceneId.s06Stadtstrasse02,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+
+    expect(find.byKey(const Key('world-stage-l2-cafe-furniture')), findsOneWidget);
+    expect(find.byKey(const Key('world-stage-l2-pedestrian')), findsOneWidget);
+    expect(find.byKey(const Key('world-stage-l3-urban-foreground-3')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('S08 composes its hangout, patrol and buddy sprites with L3 cover', (
+    tester,
+  ) async {
+    final registry = _registry([
+      _entry('S08_stadtpark', 'l2_dynamic', 'hangout_structures_xl_01_trans.webp'),
+      _entry('S08_stadtpark', 'l2_dynamic', 'hangout_furniture_m_01_trans.webp'),
+      for (var frame = 1; frame <= 6; frame++)
+        _entry(
+          'S08_stadtpark',
+          'l2_dynamic',
+          'patrol_officer_walk_trans_f${frame.toString().padLeft(2, '0')}.webp',
+          fps: 8,
+          frames: 6,
+        ),
+      for (var frame = 1; frame <= 4; frame++)
+        _entry(
+          'S08_stadtpark',
+          'l2_dynamic',
+          'buddy_alex_idle_handover_trans_g01_f${frame.toString().padLeft(2, '0')}.webp',
+          fps: 6,
+          frames: 4,
+        ),
+      for (var frame = 1; frame <= 3; frame++)
+        _entry(
+          'S08_stadtpark',
+          'l3_occlusion',
+          'park_cover_foreground_${frame.toString().padLeft(2, '0')}_trans.webp',
+        ),
+    ]);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: SizedBox(
+          width: 960,
+          height: 540,
+          child: Column(
+            children: [
+              Expanded(
+                child: WorldSceneStages(
+                  registry: registry,
+                  scene: SceneId.s08Stadtpark,
+                  hourOfDay: 20,
+                  labels: _labels,
+                ),
+              ),
+              Expanded(
+                child: WorldSceneForeground(
+                  registry: registry,
+                  scene: SceneId.s08Stadtpark,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+
+    expect(find.byKey(const Key('world-stage-l2-hangout-structure')), findsOneWidget);
+    expect(find.byKey(const Key('world-stage-l2-hangout-furniture')), findsOneWidget);
+    expect(find.byKey(const Key('world-stage-l2-patrol')), findsOneWidget);
+    expect(find.byKey(const Key('world-stage-l2-buddy-alex')), findsOneWidget);
+    expect(find.byKey(const Key('world-stage-l3-park-cover-foreground-2')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('WalkerCharacter paints L3 foreground after the player', (
     tester,
   ) async {
