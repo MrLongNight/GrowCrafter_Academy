@@ -62,7 +62,10 @@ void main() {
       expect(registry.entriesForScene('S03_wohnzimmer'), hasLength(294));
       expect(livingRoomCleanplate, isNotNull);
       expect(livingRoomCleanplate!.isApproved, isTrue);
-      expect(registry.entriesForScene('S04_schlafzimmer_growzelt'), hasLength(89));
+      expect(
+        registry.entriesForScene('S04_schlafzimmer_growzelt'),
+        hasLength(89),
+      );
     });
 
     test('bundles every approved scene asset and the city map artwork', () async {
@@ -76,7 +79,8 @@ void main() {
         expect(
           bundledPaths,
           contains(entry.file),
-          reason: 'Approved scene asset is missing from the APK bundle: ${entry.file}',
+          reason:
+              'Approved scene asset is missing from the APK bundle: ${entry.file}',
         );
       }
 
