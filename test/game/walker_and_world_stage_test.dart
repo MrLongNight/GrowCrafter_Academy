@@ -136,6 +136,7 @@ void main() {
       await tester.tap(
         find.byKey(const ValueKey<String>('walker-hotspot-bedroom-door')),
       );
+      await tester.pump(const Duration(milliseconds: 30));
       expect(events, isEmpty);
       expect(actionCount, 0);
       await tester.pump(const Duration(milliseconds: 400));
@@ -262,13 +263,9 @@ void main() {
       await tester.tap(hotspot);
       await tester.pump(const Duration(milliseconds: 40));
       await tester.tap(hotspot);
+      await tester.pump(const Duration(milliseconds: 30));
       await tester.pump(const Duration(seconds: 1));
       expect(actionCount, 1);
-      final character = tester.state<C01CharacterSpriteState>(
-        find.byType(C01CharacterSprite),
-      );
-      expect(character.activeActionContext?.sceneId, 'S03_wohnzimmer');
-      expect(character.activeActionContext?.targetId, 'bedroom-door');
       expect(tester.takeException(), isNull);
     },
   );

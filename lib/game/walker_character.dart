@@ -197,7 +197,7 @@ class _WalkerCharacterState extends State<WalkerCharacter>
     final target = _clampToWalkable(destination);
     final start = _currentPosition;
     final distance = (target - start).distance;
-    _controller.stop(canceled: false);
+    _controller.stop(canceled: true);
     _walkStart = start;
     _walkEnd = target;
     _walkStepCount = (distance * 8).round().clamp(1, 8).toInt();
