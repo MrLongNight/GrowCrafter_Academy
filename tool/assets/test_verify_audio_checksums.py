@@ -33,7 +33,7 @@ class VerifyAudioChecksumsTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "sfx").mkdir(parents=True)
-            (root / "sfx" / "PIXELARTVFX-CC0-LICENSE.txt").write_text("CC0")
+            (root / "sfx" / "ORIGINAL-MVP-SFX-LICENSE.txt").write_text("CC0")
             audio = root / "sfx" / "ui_click_oneshot_QA.ogg"
             audio.write_bytes(b"original-bytes")
             digest = hashlib.sha256(b"original-bytes").hexdigest()
@@ -65,7 +65,7 @@ class VerifyAudioChecksumsTest(unittest.TestCase):
                 )
             )
             errors = verify_audio_tree(root)
-            self.assertTrue(any("CC0 license" in e for e in errors))
+            self.assertTrue(any("license file" in e for e in errors))
             self.assertTrue(any("Missing audio file" in e for e in errors))
 
 
@@ -73,7 +73,7 @@ class VerifyAudioChecksumsTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "sfx").mkdir(parents=True)
-            (root / "sfx" / "PIXELARTVFX-CC0-LICENSE.txt").write_text("CC0")
+            (root / "sfx" / "ORIGINAL-MVP-SFX-LICENSE.txt").write_text("CC0")
             audio = root / "sfx" / "ui_click_oneshot_QA.ogg"
             audio.write_bytes(b"fixture")
             record = {"file": audio.name, "sha256": hashlib.sha256(b"fixture").hexdigest()}
@@ -84,7 +84,7 @@ class VerifyAudioChecksumsTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "sfx").mkdir(parents=True)
-            (root / "sfx" / "PIXELARTVFX-CC0-LICENSE.txt").write_text("CC0")
+            (root / "sfx" / "ORIGINAL-MVP-SFX-LICENSE.txt").write_text("CC0")
             audio = root / "sfx" / "unlicensed_OK.ogg"
             audio.write_bytes(b"fixture")
             record = {"file": audio.name, "sha256": hashlib.sha256(b"fixture").hexdigest(),
@@ -96,7 +96,7 @@ class VerifyAudioChecksumsTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "sfx").mkdir(parents=True)
-            (root / "sfx" / "PIXELARTVFX-CC0-LICENSE.txt").write_text("CC0")
+            (root / "sfx" / "ORIGINAL-MVP-SFX-LICENSE.txt").write_text("CC0")
             scene_dir = root / "scene-audio"
             scene_dir.mkdir()
             audio = scene_dir / "s03_roomtone_loop_QA.ogg"
@@ -121,7 +121,7 @@ class VerifyAudioChecksumsTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "sfx").mkdir(parents=True)
-            (root / "sfx" / "PIXELARTVFX-CC0-LICENSE.txt").write_text("CC0")
+            (root / "sfx" / "ORIGINAL-MVP-SFX-LICENSE.txt").write_text("CC0")
             scene_dir = root / "scene-audio"
             scene_dir.mkdir()
             audio = scene_dir / "roomtone_QA.ogg"
