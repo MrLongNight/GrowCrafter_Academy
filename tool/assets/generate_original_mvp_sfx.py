@@ -211,8 +211,9 @@ def build_candidates(output_dir: Path) -> dict:
         "assets": assets,
     }
     manifest_path = output_dir / "original_mvp_sfx_sources.json"
+    canonical = json.dumps(manifest, indent=2, ensure_ascii=False) + "\n"
+    manifest["manifest_sha256"] = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
     manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    manifest["manifest_sha256"] = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
     return manifest
 
 
