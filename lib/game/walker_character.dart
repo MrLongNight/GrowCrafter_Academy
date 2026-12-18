@@ -129,7 +129,8 @@ class _WalkerCharacterState extends State<WalkerCharacter>
     if (!_controller.isAnimating || widget.onFootstep == null) return;
     final stepIndex = (_controller.value * _walkStepCount)
         .floor()
-        .clamp(0, _walkStepCount - 1);
+        .clamp(0, _walkStepCount - 1)
+        .toInt();
     if (stepIndex == _lastFootstepIndex) return;
     _lastFootstepIndex = stepIndex;
     widget.onFootstep?.call();
@@ -154,7 +155,7 @@ class _WalkerCharacterState extends State<WalkerCharacter>
     _controller.stop(canceled: false);
     _walkStart = start;
     _walkEnd = target;
-    _walkStepCount = (distance * 8).round().clamp(1, 8);
+    _walkStepCount = (distance * 8).round().clamp(1, 8).toInt();
     _lastFootstepIndex = -1;
     _pendingAction = onArrive;
     _facingLeft = target.dx < start.dx;
