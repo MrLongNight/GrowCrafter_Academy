@@ -12,7 +12,7 @@
   - **Haupt-Kiesweg (Patrouille & Passanten):** `patrol_lane_y = 0.90` (Spanne `0.83–0.98`)
   - **Treffpunkt-Bucht (mitte-rechts, halb-geschützt):** `hangout_bay_rect = { x: 0.52, y: 0.72, w: 0.40, h: 0.14 }`
   - **Frühwarnung links:** `left_warning_spawn_x = -0.08`, Sichtfenster `0.00–0.48`
-- **Shared-Assets aus `S06_stadtstrasse_01`:**
+- **Shared-Assets aus `S06_stadtstrasse_02`:**
   - Himmel (`l0_behind`): `sky_day`, `sky_evening`, `sky_night`, `sky_rain` hinter dem ausgestanzten oberen Himmelsstreifen von Asset 01.
   - Starkregen (`l4_fx_light`): `rain_overlay__full__raw_NEW.png` per `screen`-Blend.
 - **Hintergrund- & Blend-Regeln:**
