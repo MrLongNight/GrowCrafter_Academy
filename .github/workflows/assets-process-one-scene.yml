@@ -135,7 +135,7 @@ jobs:
           mkdir -p ../../build/logs
           exec > >(tee -a "../../build/logs/unit_tests.log") 2>&1
           trap 'status=$?; { echo "### Fehlerursache: unit_tests"; echo ""; printf "Fehlgeschlagener Befehl: %s\\n" "$BASH_COMMAND"; printf "Shell-Zeile: %s\\n" "$LINENO"; printf "Exitcode: %s\\n" "$status"; echo ""; echo "Log-Auszug:"; tail -n 60 "../../build/logs/unit_tests.log"; echo ""; } >> ../../build/step_failure_diagnosis.md; exit "$status"' ERR
-          python -m unittest -v test_scene_action test_sync_drive_transfer test_two_pass_keyer test_plan_game_assets test_process_game_assets
+          python -m unittest -v test_scene_action test_sync_drive_transfer test_two_pass_keyer test_plan_game_assets test_process_game_assets test_one_scene_workflow
       - name: Download selected scene from Drive using the established transfer pipeline
         id: download_scene
         env:
@@ -269,7 +269,7 @@ jobs:
         id: process_images
         if: ${{ inputs.dry_run == false }}
         env:
-          KEYING_PIPELINE: ${{ inputs.keying_pipeline }}
+          KEYING_PIPELINE: ${{ inputs.keying_pipeline || 'two-pass' }}
         run: |
           set -euo pipefail
           args=(
@@ -431,7 +431,7 @@ jobs:
           if [[ -n "$residual_status" ]]; then
             {
               echo "Nicht Teil des Szenen-Commits (wird für den Rebase lokal gesichert):"
-              printf '%s\\n' "$residual_status"
+              printf '%s\n' "$residual_status"
             } >>"$publish_log"
             if ! git stash push --keep-index -m "one-scene-$SCENE_ID-residual-worktree"; then
               record_publish_failure "Verbleibende Arbeitsverzeichnis-Änderungen konnten nicht gesichert werden."
@@ -444,7 +444,7 @@ jobs:
             if ! git rebase origin/main >"$publish_log" 2>&1; then
               rebase_output="$(cat "$publish_log")"
               git rebase --abort >/dev/null 2>&1 || true
-              printf '%s\\n' "$rebase_output" >>"$publish_log"
+              printf '%s\n' "$rebase_output" >>"$publish_log"
               record_publish_failure "Rebase auf origin/main ist fehlgeschlagen; Details stehen in der Git-Ausgabe."
             fi
             if git push origin HEAD:main >"$publish_log" 2>&1; then
@@ -478,7 +478,7 @@ jobs:
         id: run_summary
         if: always()
         env:
-          SCENE_ID: ${{ inputs.scene_id }}
+          SCENE_ID: ${{ inputs.scene_id || 'S08_stadtpark' }}
           JOB_STATUS: ${{ job.status }}
           UNIT_TESTS: ${{ steps.unit_tests.outcome }}
           DOWNLOAD_SCENE: ${{ steps.download_scene.outcome }}
