@@ -99,10 +99,7 @@ class WorldSceneStages extends StatelessWidget {
         ? SceneId.s06Stadtstrasse02.folderName
         : sceneId;
     final sky = isCityScene
-        ? registry.findSceneFile(
-            skySceneId,
-            'sky_${dayPeriod.name}_full.webp',
-          )
+        ? registry.findSceneFile(skySceneId, 'sky_${dayPeriod.name}_full.webp')
         : null;
     final window = isLivingRoom
         ? registry.findSceneFile(
@@ -173,21 +170,33 @@ AssetManifestEntry? _sceneLight(
   SceneDayPeriod dayPeriod,
 ) {
   final selection = switch (scene) {
-    SceneId.s03Wohnzimmer when hourOfDay >= 6 && hourOfDay < 18 =>
-      (scene.folderName, 'sunbeams_day_full.webp'),
-    SceneId.s05Stadtstrasse01 when hourOfDay >= 6 && hourOfDay < 10 =>
-      (scene.folderName, 'sunbeams_morning_full.webp'),
-    SceneId.s05Stadtstrasse01 when dayPeriod == SceneDayPeriod.night =>
-      (scene.folderName, 'street_night_lamps_full.webp'),
+    SceneId.s03Wohnzimmer when hourOfDay >= 6 && hourOfDay < 18 => (
+      scene.folderName,
+      'sunbeams_day_full.webp',
+    ),
+    SceneId.s05Stadtstrasse01 when hourOfDay >= 6 && hourOfDay < 10 => (
+      scene.folderName,
+      'sunbeams_morning_full.webp',
+    ),
+    SceneId.s05Stadtstrasse01 when dayPeriod == SceneDayPeriod.night => (
+      scene.folderName,
+      'street_night_lamps_full.webp',
+    ),
     SceneId.s06Stadtstrasse02
         when dayPeriod == SceneDayPeriod.day && hourOfDay >= 12 =>
       (scene.folderName, 'sunbeams_afternoon_full.webp'),
-    SceneId.s06Stadtstrasse02 when dayPeriod == SceneDayPeriod.night =>
-      (scene.folderName, 'shopwindows_lamps_night_full.webp'),
-    SceneId.s08Stadtpark when dayPeriod == SceneDayPeriod.day =>
-      (scene.folderName, 'park_sunbeams_day_full.webp'),
-    SceneId.s08Stadtpark when dayPeriod != SceneDayPeriod.day =>
-      (scene.folderName, 'park_lamps_dusk_night_full.webp'),
+    SceneId.s06Stadtstrasse02 when dayPeriod == SceneDayPeriod.night => (
+      scene.folderName,
+      'shopwindows_lamps_night_full.webp',
+    ),
+    SceneId.s08Stadtpark when dayPeriod == SceneDayPeriod.day => (
+      scene.folderName,
+      'park_sunbeams_day_full.webp',
+    ),
+    SceneId.s08Stadtpark when dayPeriod != SceneDayPeriod.day => (
+      scene.folderName,
+      'park_lamps_dusk_night_full.webp',
+    ),
     _ => null,
   };
   if (selection == null) return null;
