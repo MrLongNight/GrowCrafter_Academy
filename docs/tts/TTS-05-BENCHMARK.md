@@ -10,7 +10,9 @@ Stand: 2026-12-18. Dieser Workstream ist P1 und nicht release-blockierend.
 | SebastianBodza/Kartoffelbox_Turbo | ResembleAI/Chatterbox-Turbo | CC-BY-4.0 | auto-gated | 350M-Basis; Model Card sagt ausdrücklich, dass Training nach Loss-Divergenz abgebrochen wurde und Paralinguistic Tags wahrscheinlich nicht unterstützt werden. | Kein MVP-Favorit; separate Lizenzprüfung und Hörtest nötig. |
 | ResembleAI/chatterbox (Multilingual) | offizielles Chatterbox Multilingual | MIT | nicht gated | 23 Sprachen inkl. Deutsch; V3 ist laut Model Card die neuere multilingual Basis. Upstream-Repository erklärt Chatterbox seit August 2026 ausdrücklich als eingestelltes Research-Projekt ohne Wartung/Support. | Technisch prüfbarer No-Gate-Kandidat, aber archiviert; DE-Qualität noch nicht auditiert. |
 
-Das offizielle Chatterbox-GitHub-Repository bestätigt MIT für den Code, erklärt das Projekt aber seit August 2026 als archiviertes Research-Projekt ohne Wartung, Support oder kostenpflichtigen TTS-Dienst. Daher ist es kein aktiver Anbieter-/Supportpfad.\n\nHF-Repository-Metadaten zuletzt live abgefragt: v0.1 gated=auto, license=mit, usedStorage≈7.50 GB; Turbo gated=auto, license=cc-by-4.0, usedStorage≈31.63 GB; offizielles Chatterbox gated=false, license=mit.
+Das offizielle Chatterbox-GitHub-Repository bestätigt MIT für den Code, erklärt das Projekt aber seit August 2026 als archiviertes Research-Projekt ohne Wartung, Support oder kostenpflichtigen TTS-Dienst. Daher ist es kein aktiver Anbieter-/Supportpfad.
+
+HF-Repository-Metadaten zuletzt live abgefragt: v0.1 gated=auto, license=mit, usedStorage≈7.50 GB; Turbo gated=auto, license=cc-by-4.0, usedStorage≈31.63 GB; offizielles Chatterbox gated=false, license=mit.
 
 **Reproduzierter Blocker:** GitHub Actions Run 50265203687 / Run #89, Job 155033395874, Step „Generate MP3 files“ scheitert mit huggingface_hub.errors.GatedRepoError: 403 Client Error; HF sagt, dass das Repository eingeschränkt ist und der Token nicht auf der autorisierten Liste steht. Eine erneute reine Metadaten-/Pfadprüfung mit dem aktuell verbundenen HF-Konto am 18.12.2026 ergab ebenfalls „access denied for this token“. Es wurde kein Gewicht heruntergeladen und kein unveränderter Generierungs-Retry gestartet.
 
@@ -70,7 +72,9 @@ python audio/voice_samples/tts_action_runner.py \
   --dry-run
 ```
 
-**Kosten-/Trigger-Schutz:** Der bisherige automatische Push-Trigger für die TTS-Action wurde entfernt. Die Action ist nur noch per workflow_dispatch verfügbar; der Boolean confirm_generation steht standardmäßig auf false und muss ausdrücklich aktiviert werden. In diesem Auftrag wurde die Action nicht gestartet.\n\nDer vorhandene generate_kartoffelbox.py bleibt als historisches Einzel-Batch-Skript erhalten. Der neue kartoffelbox_backend.py implementiert den per-Job-Vertrag und hält das Modell im persistenten Runner-Prozess geladen. Die Modell-API audio_prompt_path ist durch das Kartoffelbox-v0.1-README belegt; der echte Modelllauf ist weiterhin durch HF-Zugriff und Referenzstimmen blockiert.
+**Kosten-/Trigger-Schutz:** Der bisherige automatische Push-Trigger für die TTS-Action wurde entfernt. Die Action in `.github/workflows/tts-benchmark-manual.yml` ist nur noch per workflow_dispatch verfügbar; der Boolean confirm_generation steht standardmäßig auf false und muss ausdrücklich aktiviert werden. In diesem Auftrag wurde die Action nicht gestartet.
+
+Der vorhandene generate_kartoffelbox.py bleibt als historisches Einzel-Batch-Skript erhalten. Der neue kartoffelbox_backend.py implementiert den per-Job-Vertrag und hält das Modell im persistenten Runner-Prozess geladen. Die Modell-API audio_prompt_path ist durch das Kartoffelbox-v0.1-README belegt; der echte Modelllauf ist weiterhin durch HF-Zugriff und Referenzstimmen blockiert.
 
 ## Offene Nutzerentscheidungen
 1. HF-Zugriff auf Kartoffelbox v0.1 beantragen/freischalten und Secret HF_TOKEN aktualisieren.
