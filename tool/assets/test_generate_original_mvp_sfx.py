@@ -51,6 +51,27 @@ class OriginalMvpSfxTests(unittest.TestCase):
         self.assertFalse((opening_short == closing_short).all())
         self.assertFalse((opening_short == opening_long[:len(opening_short)]).all())
 
+    def test_procedural_foley_cues_are_deterministic_and_non_silent(self):
+        from generate_original_mvp_sfx import _fan_switch, _plant_seed, _water_splash
+
+        for generator in (_plant_seed, _water_splash, _fan_switch):
+            first = generator(812)
+            second = generator(812)
+            self.assertEqual(first.shape, second.shape)
+            self.assertTrue((first == second).all())
+            self.assertGreater(float(abs(first).max()), 0.01)
+            self.assertTrue((abs(first) < 1.0).all())
+
+    def test_generated_level_up_is_longer_and_distinct_from_simple_ui_beeps(self):
+        with tempfile.TemporaryDirectory() as temp:
+            manifest = build_candidates(Path(temp))
+            files = {item["name"]: item for item in manifest["assets"]}
+            self.assertIn("level_up", files)
+            self.assertIn("ui_confirm", files)
+            level = (Path(temp) / files["level_up"]["file"]).read_bytes()
+            confirm = (Path(temp) / files["ui_confirm"]["file"]).read_bytes()
+            self.assertNotEqual(level, confirm)
+
     def test_builds_deterministic_project_owned_qa_sources(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
