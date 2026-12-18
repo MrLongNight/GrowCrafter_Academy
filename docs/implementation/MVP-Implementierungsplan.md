@@ -1188,3 +1188,13 @@ Die Beschaffung der P0-SFX wird auf das offizielle Sonniss GDC 2026 Bundle als z
 - Generatorversion 2.3.0; Regressionstests decken deterministische Ausgabe, Nicht-Stille, Signalgrenzen und Cue-Unterscheidung ab.
 - Offizielle technische Grundlage: SciPy SOS-Filter für numerisch robuste Filterung und FFmpeg Loudness-/True-Peak-Werkzeuge nur passend zum jeweiligen Material; kurze Foley-One-Shots werden nicht pauschal auf Musik-LUFS normalisiert.
 - Hörfreigabe bleibt beim Nutzer. Alle Ausgaben bleiben QA-only; kein _OK und keine Runtime-Promotion.
+
+
+### S08 – Root Cause aus One-Scene-Lauf #105 (18.12.2026)
+
+- Aktueller Lauf: [#105](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/50254188685), Artifact `scene-S08_stadtpark-qa-105`.
+- Korrigierte Diagnose anhand des echten Drive-Logs und visueller Prüfung des QA-Snapshots: gdown lädt 27 Bilder + Manifest + Summary (29 Dateien). 18 Bilder tragen bereits die erwarteten Namen. Neun weitere Bilder sind in Drive vorhanden, heißen aber nur numerisch (`179756…jpg`) und wurden mangels expliziter Zuordnung nicht importiert.
+- Die neun numerischen Dateien wurden anhand ihres Bildinhalts und der Manifest-/Summary-Beschreibungen eindeutig den Asset-Positionen 20–28 zugeordnet. Die neun Zuordnungen sind in `game_assets/transfer_mapping.json` hinterlegt und durch einen Regressionstest abgesichert.
+- Nach diesen Zuordnungen bleibt in der 28er-Liste genau eine nicht im Snapshot vorhandene Quelle: `patrol_officer_inspect__loop4x2__l_NEW.png` (Manifest-Position 10). Diese Datei darf nicht durch `patrol_officer_walk` dupliziert oder aus einem anderen Asset synthetisiert werden.
+- Ein push-basierter S08-Verifikationslauf wurde eingerichtet, damit Mapping-Änderungen den One-Scene-Workflow automatisch starten. Lauf #106 prüft die korrigierten Zuordnungen. Ergebnis und nächster Blocker werden nach Abschluss dokumentiert.
+- Bis 28/28 Quellen vorhanden, Verarbeitung und QA bestanden sind, bleibt S08 nicht veröffentlicht und nicht runtime-freigegeben.
