@@ -1085,6 +1085,11 @@
     "description": "Localized label or message used by the Game-First comic interface."
   },
   "world_scene_disposal_station": "Entsorgungsstation",
+  "world_scene_residential_street": "Wohnstraße",
+  "world_scene_shopping_street": "Einkaufsstraße",
+  "world_scene_balcony": "Balkon",
+  "world_scene_city_park": "Stadtpark",
+  "city_map_scene_assets_pending": "Szenenassets sind noch nicht freigegeben.",
   "@world_scene_disposal_station": {
     "description": "Localized label or message used by the Game-First comic interface."
   },
