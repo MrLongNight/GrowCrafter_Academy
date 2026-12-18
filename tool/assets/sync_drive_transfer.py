@@ -585,7 +585,7 @@ def _manifest_summary_from_data(data: dict[str, Any], scene_id: str) -> str:
 
 
 def _ensure_scene_summary(download_dir: Path, scene_id: str) -> bool:
-    """Generate a clearly labelled inventory guide only for a unique manifest-only scene."""
+    """Normalize a native Drive summary, or generate a labelled inventory fallback."""
     manifests = sorted(
         path for path in download_dir.rglob("*.json")
         if path.is_file()
@@ -600,13 +600,45 @@ def _ensure_scene_summary(download_dir: Path, scene_id: str) -> bool:
     )
     if len(manifests) != 1 or guides:
         return False
+
     manifest_path = manifests[0]
+    # gdown exports native Google Docs using their Drive title without a suffix.
+    # The scene Summary is therefore present as Markdown text, but is otherwise
+    # mistaken for an unmapped media file by the transfer loop.
+    native_summaries = sorted(
+        path for path in download_dir.rglob("*")
+        if path.is_file()
+        and path.name.casefold() == f"{scene_id} summary".casefold()
+    )
+    if len(native_summaries) > 1:
+        raise RuntimeError(f"Ambiguous native Drive summaries for {scene_id}: {native_summaries}")
+    summary_path = manifest_path.parent / f"{scene_id}_summary.md"
+    if native_summaries:
+        native_summary = native_summaries[0]
+        try:
+            content = native_summary.read_text(encoding="utf-8-sig")
+        except (OSError, UnicodeError) as exc:
+            raise RuntimeError(f"Cannot read native Drive summary for {scene_id}: {exc}") from exc
+        if not content.lstrip().startswith("#"):
+            raise RuntimeError(
+                f"Native Drive summary for {scene_id} is not recognizable Markdown: "
+                f"{native_summary.relative_to(download_dir).as_posix()}"
+            )
+        if summary_path.exists():
+            raise RuntimeError(f"Refusing to overwrite existing scene summary: {summary_path}")
+        summary_path.write_text(content, encoding="utf-8")
+        native_summary.unlink()
+        print(
+            f"Normalized native Google Drive summary for {scene_id}: "
+            f"{native_summary.relative_to(download_dir).as_posix()} -> {summary_path.name}"
+        )
+        return True
+
     try:
         data = json.loads(manifest_path.read_text(encoding="utf-8-sig"))
         summary = _manifest_summary_from_data(data, scene_id)
     except (OSError, UnicodeError, json.JSONDecodeError, ValueError) as exc:
         raise RuntimeError(f"Cannot generate inventory guide for {scene_id}: {exc}") from exc
-    summary_path = manifest_path.parent / f"{scene_id}_summary.md"
     summary_path.write_text(summary, encoding="utf-8")
     print(
         f"::warning::Drive summary missing for {scene_id}; generated an inventory-only "
