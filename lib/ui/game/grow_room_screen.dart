@@ -9,6 +9,7 @@ import 'package:growcrafter_academy/app/audio_service.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
 import 'package:growcrafter_academy/core/automation/smart_monitor_capabilities.dart';
 import 'package:growcrafter_academy/core/economy/inventory.dart';
+import 'package:growcrafter_academy/core/economy/growshop_equipment_mapping.dart';
 import 'package:growcrafter_academy/core/economy/product_catalog.dart';
 import 'package:growcrafter_academy/core/economy/seedshop_strain_mapping.dart';
 import 'package:growcrafter_academy/core/journal/grow_journal.dart';
@@ -78,10 +79,12 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
   int? _lightOffHour;
   final Map<String, double> _lampHeights = {};
   final Map<String, double> _fanSpeeds = {};
+  late final Future<GrowshopEquipmentMapping> _equipmentMappingFuture;
 
   @override
   void initState() {
     super.initState();
+    _equipmentMappingFuture = _loadEquipmentMapping();
     if (widget.openGrowLinkOnEntry) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
@@ -89,6 +92,15 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
         if (game != null) unawaited(_openGrowLink(game));
       });
     }
+  }
+
+  Future<GrowshopEquipmentMapping> _loadEquipmentMapping() async {
+    final raw = jsonDecode(
+      await rootBundle.loadString(
+        'game_assets/runtime/data/growshop_equipment_mapping.json',
+      ),
+    ) as Map<String, Object?>;
+    return GrowshopEquipmentMapping.fromJson(raw);
   }
 
   Map<String, String> _equipmentProductIds(GameState? game) {
@@ -257,15 +269,26 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
             child: Center(
               child: Padding(
                 padding: const EdgeInsets.all(12),
-                child: TentInteriorStage(
-                  plantCount: plants.length,
-                  equipmentProductIds: _equipmentProductIds(game),
-                  onOpenTent: () =>
-                      widget.onPlayAudio?.call(AudioCue.tentZipOpen),
-                  onCloseTent: () =>
-                      widget.onPlayAudio?.call(AudioCue.tentZipClose),
-                  onZoneSelected: (zone) =>
-                      _onTentZoneSelected(zone, game, climate),
+                child: FutureBuilder<GrowshopEquipmentMapping>(
+                  future: _equipmentMappingFuture,
+                  builder: (context, snapshot) {
+                    final installed = _equipmentProductIds(game);
+                    final mappings = snapshot.data?.resolveInstalledProducts(
+                          installed,
+                        ) ??
+                        const <String, EquipmentMappingEntry>{};
+                    return TentInteriorStage(
+                      plantCount: plants.length,
+                      equipmentProductIds: installed,
+                      equipmentMappingsBySlot: mappings,
+                      onOpenTent: () =>
+                          widget.onPlayAudio?.call(AudioCue.tentZipOpen),
+                      onCloseTent: () =>
+                          widget.onPlayAudio?.call(AudioCue.tentZipClose),
+                      onZoneSelected: (zone) =>
+                          _onTentZoneSelected(zone, game, climate),
+                    );
+                  },
                 ),
               ),
             ),
