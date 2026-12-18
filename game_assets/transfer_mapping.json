@@ -1248,6 +1248,22 @@
       "repo_target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/hangout_prop_loops__loop4x2__s_NEW.png",
       "detected_content": "Bluetooth-Box- und Rucksack-Loops, 4x2-Frame-Sheet; visuell bestätigt.",
       "visual_review": "confirmed"
+    },
+    {
+      "source_filename": "1797585319817.jpg",
+      "repo_target_path": "game_assets/scenes/S08_stadtpark/l2_dynamic/patrol_officer_inspect__loop4x2__l_NEW.png",
+      "detected_content": "Seitliches 4x2-Spritesheet: Parkstreife prüft/notiert auf Clipboard/Tablet, geht und zeigt Stopp-/Kontrollgeste.",
+      "mode": "loop4x2",
+      "size_class": "l",
+      "layer": "l2_dynamic",
+      "visual_review": "confirmed"
+    }
+  ],
+  "ignored_sources": [
+    {
+      "scene_id": "S08_stadtpark",
+      "source_filename": "1797581753700.jpg",
+      "reason": "Visuell geprüfte Front-/Dreiviertel-Alternative für patrol_officer_inspect; nicht importieren, da 1797585319817.jpg die passende seitliche Variante für das S08-Sidescroller-Asset ist."
     }
   ]
 }
