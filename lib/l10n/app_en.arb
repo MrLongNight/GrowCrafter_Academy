@@ -1348,5 +1348,10 @@
   "ebook_portrait_hint": "The reading view switches the device to portrait. Leaving the reader returns the game to landscape.",
   "@ebook_portrait_hint": {
     "description": "Localized label or message used by the Game-First comic interface."
-  }
+  },
+  "dmi_growshop_remove_equipment": "Remove",
+  "@dmi_growshop_remove_equipment": { "description": "Removes the selected installed Growshop equipment from the grow room." },
+  "dmi_growshop_equipment_removed": "Equipment removed from the grow tent.",
+  "@dmi_growshop_equipment_removed": { "description": "Confirmation shown after installed equipment was removed." }
+
 }
