@@ -50,7 +50,6 @@ void main() {
       expect(player.advance(Duration.zero), C01Pose.neutral);
     });
 
-
     test('blends into an action and back to the persistent locomotion', () {
       final clip = C01AnimationClip(
         id: 'blend_test',
@@ -164,25 +163,33 @@ void main() {
       expect(player.playAction('water'), isTrue);
       player.cancelAction();
       expect(player.isActionPlaying, isFalse);
-      expect(player.advance(const Duration(milliseconds: 100)).leftLeg, isNot(0));
+      expect(
+        player.advance(const Duration(milliseconds: 100)).leftLeg,
+        isNot(0),
+      );
     });
 
-    test('immediate cancellation clears transitions without changing locomotion', () {
-      final player = C01AnimationPlayer(locomotion: C01Locomotion.walk);
-      expect(player.playAction('water'), isTrue);
-      player.cancelAction(immediate: true);
-      expect(player.isActionPlaying, isFalse);
-      final resumed = player.advance(Duration.zero);
-      expect(resumed.leftArm, 0);
-      expect(resumed.leftLeg, 0);
-    });
+    test(
+      'immediate cancellation clears transitions without changing locomotion',
+      () {
+        final player = C01AnimationPlayer(locomotion: C01Locomotion.walk);
+        expect(player.playAction('water'), isTrue);
+        player.cancelAction(immediate: true);
+        expect(player.isActionPlaying, isFalse);
+        final resumed = player.advance(Duration.zero);
+        expect(resumed.leftArm, 0);
+        expect(resumed.leftLeg, 0);
+      },
+    );
 
     test('unknown actions are safely rejected', () {
       expect(C01AnimationPlayer().playAction('not-a-clip'), isFalse);
     });
   });
 
-  testWidgets('modular C01 renderer exposes the shared action API', (tester) async {
+  testWidgets('modular C01 renderer exposes the shared action API', (
+    tester,
+  ) async {
     final characterKey = GlobalKey<C01CharacterSpriteState>();
     await tester.pumpWidget(
       MaterialApp(
@@ -230,8 +237,20 @@ void main() {
   test('MVP action library includes core gameplay interactions', () {
     expect(
       C01AnimationLibrary.clips.keys,
-      containsAll(['turn', 'face_target', 'interact_reach', 'inspect', 'use_tool',
-        'water', 'plant_seed', 'harvest', 'carry', 'place', 'celebrate', 'react']),
+      containsAll([
+        'turn',
+        'face_target',
+        'interact_reach',
+        'inspect',
+        'use_tool',
+        'water',
+        'plant_seed',
+        'harvest',
+        'carry',
+        'place',
+        'celebrate',
+        'react',
+      ]),
     );
   });
 }
