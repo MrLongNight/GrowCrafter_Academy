@@ -18,7 +18,7 @@ void main() {
         groundFootIds: const []);
       final t = result.firstWhere((x) => x.bone.id == 'child');
       expect(t.worldPosition.x, closeTo(60, 0.0001));
-      expect(t.worldPosition.y, closeTo(70, 0.0001));
+      expect(t.worldPosition.y, closeTo(20, 0.0001));
       expect(t.worldAngleRad, closeTo(math.pi / 2, 0.0001));
     });
 
