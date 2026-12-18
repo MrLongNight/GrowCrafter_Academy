@@ -7,11 +7,30 @@ from process_audio import (
     AUDIO_PROCESSOR_VERSION,
     _audio_needs_processing,
     _audio_params_hash,
+    _oneshot_gain_db,
     _select_audio_sources,
     parse_audio_source_name,
     process_file,
     process_root,
 )
+
+
+class OneShotGainTests(unittest.TestCase):
+    def test_gain_targets_consistent_rms_without_exceeding_peak_ceiling(self):
+        gain = _oneshot_gain_db(peak_dbfs=-12.0, mean_dbfs=-32.0)
+        self.assertAlmostEqual(gain, 9.0)
+
+    def test_transient_peak_limits_gain_even_when_rms_is_quiet(self):
+        gain = _oneshot_gain_db(peak_dbfs=-2.0, mean_dbfs=-30.0)
+        self.assertAlmostEqual(gain, -1.0)
+
+    def test_quiet_source_gain_is_bounded(self):
+        gain = _oneshot_gain_db(peak_dbfs=-40.0, mean_dbfs=-60.0)
+        self.assertAlmostEqual(gain, 18.0)
+
+    def test_silence_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "komplette Stille"):
+            _oneshot_gain_db(float("-inf"), float("-inf"))
 
 
 class AudioIncrementalTests(unittest.TestCase):
