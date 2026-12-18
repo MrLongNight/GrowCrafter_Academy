@@ -101,6 +101,14 @@ class _SceneTransitionScreenState extends State<SceneTransitionScreen>
                         ),
                       ),
                     ),
+                    Positioned.fill(
+                      child: IgnorePointer(
+                        child: WorldSceneForeground(
+                          registry: widget.registry,
+                          scene: widget.scene,
+                        ),
+                      ),
+                    ),
                     const Positioned(
                       left: 0,
                       right: 0,

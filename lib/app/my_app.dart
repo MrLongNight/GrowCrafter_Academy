@@ -634,19 +634,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
               _pushRoute(_AppRoute.cityMap);
             }
           },
-          onNavigate: (scene) {
-            switch (scene) {
-              case SceneId.s01Growshop:
-                _pushRoute(_AppRoute.shop);
-                break;
-              case SceneId.s02Seedshop:
-                _pushRoute(_AppRoute.seedshop);
-                break;
-              default:
-                setState(() => _activeWorldScene = scene);
-                break;
-            }
-          },
+          onNavigate: _beginSceneTransition,
           onOpenAcademy: () => _pushRoute(_AppRoute.academy),
           onOpenJournal: () => _pushRoute(_AppRoute.journal),
           onOpenBackpack: () => _pushRoute(_AppRoute.backpack),
@@ -707,18 +695,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
           onOpenWork: () => unawaited(_openGrowRoom()),
           settingsLabel: l10n.world_hud_settings,
           onOpenSettings: _openSettings,
-          onSelect: (scene) {
-            switch (scene) {
-              case SceneId.s01Growshop:
-                _pushRoute(_AppRoute.shop);
-                break;
-              case SceneId.s02Seedshop:
-                _pushRoute(_AppRoute.seedshop);
-                break;
-              default:
-                _beginSceneTransition(scene);
-            }
-          },
+          onSelect: _beginSceneTransition,
         );
       },
     ),
@@ -818,9 +795,19 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
     if (!mounted || _routes.isEmpty ||
         _routes.last != _AppRoute.sceneTransition) return;
     setState(() {
-      _activeWorldScene = _transitionTarget;
+      final target = _transitionTarget;
       _routes.removeLast();
-      if (_routes.isEmpty) _routes.add(_AppRoute.dashboard);
+      switch (target) {
+        case SceneId.s01Growshop:
+          _routes.add(_AppRoute.shop);
+          break;
+        case SceneId.s02Seedshop:
+          _routes.add(_AppRoute.seedshop);
+          break;
+        default:
+          _activeWorldScene = target;
+          if (_routes.isEmpty) _routes.add(_AppRoute.dashboard);
+      }
     });
   }
 
