@@ -67,13 +67,13 @@ final class CityMapScreen extends StatelessWidget {
                           context,
                           SceneId.s01Growshop,
                           left: mapConstraints.maxWidth * .67,
-                          top: mapConstraints.maxHeight * .42,
+                          top: mapConstraints.maxHeight * .38,
                           icon: Icons.storefront_outlined,
                         ),
                         _point(
                           context,
                           SceneId.s02Seedshop,
-                          left: mapConstraints.maxWidth * .79,
+                          left: mapConstraints.maxWidth * .76,
                           top: mapConstraints.maxHeight * .56,
                           icon: Icons.local_florist_outlined,
                         ),
@@ -118,8 +118,8 @@ final class CityMapScreen extends StatelessWidget {
                         _point(
                           context,
                           SceneId.s09JobLager,
-                          left: mapConstraints.maxWidth * .76,
-                          top: mapConstraints.maxHeight * .79,
+                          left: mapConstraints.maxWidth * .70,
+                          top: mapConstraints.maxHeight * .82,
                           icon: Icons.warehouse_outlined,
                           disabledReason:
                               disabledReasons[SceneId.s09JobLager],
@@ -128,7 +128,7 @@ final class CityMapScreen extends StatelessWidget {
                           context,
                           SceneId.s10Entsorgung,
                           left: mapConstraints.maxWidth * .43,
-                          top: mapConstraints.maxHeight * .79,
+                          top: mapConstraints.maxHeight * .82,
                           icon: Icons.recycling_outlined,
                           disabledReason:
                               disabledReasons[SceneId.s10Entsorgung],
@@ -212,7 +212,7 @@ final class CityMapScreen extends StatelessWidget {
                 constraints: const BoxConstraints(
                   minWidth: 52,
                   minHeight: 52,
-                  maxWidth: 164,
+                  maxWidth: 148,
                 ),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(
