@@ -830,3 +830,8 @@ Ein Update ist erforderlich, sobald ein Task begonnen, ein Arbeitspaket geliefer
 - **Abgrenzung:** GAMEPLAY & UI ändert diese AUDIO-eigene Testdatei nicht ohne Workstream-Abstimmung. `lib/app/my_app.dart`, Save-Schema und fremde Workstream-Dateien bleiben unangetastet.
 - **Gameplay-Auditstatus:** Der zuvor dokumentierte Audit bleibt gültig; keine neue Gameplay-Codeänderung wurde vorgenommen. Die P1-End-to-End-Abdeckung der vollständigen WorldStage-/Save-Sequenz und manuelle Geräte-/TalkBack-Prüfungen bleiben offen. Backpack-Drag-and-drop bleibt P2 und ist keine Voraussetzung für die vorhandenen Inventar-/Pflanzabläufe.
 - **Nächster Schritt:** AUDIO korrigiert den Testablauf (Zelt nach dem Schließen wieder öffnen, dann Lampenzone wählen) und lässt den fokussierten Test laufen. Danach muss AGY-G6 Quality Checks und APK auf demselben aktuellen integrierten HEAD erfolgreich nachweisen. Erst anschließend beginnt Gameplay-Geräte-QA; bis dahin keine Freigabe für Smartphone-Tests.
+
+
+### AUDIO – Status des automatischen Kenney-Footstep-Imports (18.12.2026)
+
+Der automatische Push-Run 50208748408 wurde gestartet, scheiterte jedoch beim Download des offiziellen Kenney-Impact-Sounds-Archivs mit HTTP 403. Der Importer, die Audioverarbeitung und die Importtests wurden nicht ausgeführt. Die Workflow-Downloadstufe wurde um Browser-User-Agent, offiziellen Kenney-Referer und Retry-Verhalten ergänzt. Der nächste Push-Lauf prüft diese Anpassung automatisch. Bis ein erfolgreicher Import mit Lizenzdatei, Hashes und 15 QA-Kandidaten nachgewiesen ist, bleibt der Import offen; es erfolgt keine Runtime-Übernahme und keine _OK-Freigabe. W3.3 bleibt IN_ARBEIT.
