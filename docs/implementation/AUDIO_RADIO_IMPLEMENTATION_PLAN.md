@@ -156,19 +156,16 @@ Wetter-One-Shots und weitere Oberflächen nur bei tatsächlichem Szenen-/Gamepla
 - Radio lässt sich unabhängig von SFX und Ambience stummschalten.
 - Smartphone-Lautsprecher und Kopfhörer geprüft; Hintergrundwechsel/Unterbrechungen getestet.
 
-## 8. Umsetzung in Phasen
+## 8. Umsetzung in Phasen – verbindliche Reihenfolge
 
 | Phase | Inhalt | Ergebnis / Gate |
 |---|---|---|
-| 0 – Audit & Standards | QA-Bestand anhören; Metadaten-/Dauerabweichungen klären; Loudness-Ziele festlegen; Szenen-Audio-Platzhalter bereinigen | Verlässliche Ausgangsbasis, keine ungeklärten Lizenz-/Formatfragen |
-| 1 – Audio-Core | AudioMixer, SFX-Voice-Pool, getrennte Busse, Lifecycle und Ducking | Überlappende Effekte und stabile Lautstärkeregelung |
-| 2 – Radio-MVP | Modelle, Senderkatalog, RadioService, Shuffle/No-Repeat, Crossfade, UI | Vier Sender technisch auswählbar |
-| 3 – Content | Bestehende fünf Tracks kuratieren; je Sender 5–6 Tracks produzieren/freigeben; Sonic-Logos erstellen | 20–24 freigegebene Radio-Tracks |
-| 4 – P0-Sounds | Zelt, beide Lüfterfamilien, Gießen, Controller und fehlende UI-/Schritt-Sounds | Kerninteraktionen vollständig vertont |
-| 5 – Szenen/P1 | Growshop, Zuhause, Growroom, Straße/Park und optionale Easter Eggs | Szenen-Audio ohne dauerhafte Lärmteppiche |
-| 6 – Release-QA | Geräteprüfung, Manifest, Asset-Bundle-Größe, Lizenzprüfung und Regressionstests | Freigabefähiger Audio-MVP |
-
-**Grobe Aufwandsplanung:** Phasen 0–2 zuerst als zusammenhängender Technik-MVP; Content-Produktion und P0-Sounds parallelisieren. Die genaue Dauer wird nach dem ersten Hörreview und der vorhandenen Testabdeckung festgelegt.
+| 0 – SFX-Audit | Vorhandene Quellen, Lizenzbelege, Metadaten, technische QA und tatsächliche Gameplay-Trigger prüfen | Jede SFX-Datei besitzt Provenienzstatus; ungeklärte Quellen bleiben gesperrt |
+| 1 – MVP-SFX-Bestand | Bestehende CC0-SFX nutzen, fehlende P0-One-Shots für Schritte, Zelt, Ernte, Wasser, Pflanzenpflege und Geräte beschaffen/aufnehmen | Vollständiges SFX-Kandidatenpaket mit Quellen- und Lizenznachweisen |
+| 2 – Runtime & Regression | Nur nach Nutzer-Hörfreigabe _QA → _OK; strikter Runtime-Sync, vier unabhängige Player, Round-Robin, Lifecycle und Gameplay-Cue-Tests | Freigegebene MVP-SFX im Runtime-Bundle, keine QA-/NEW-Dateien |
+| 3 – Nutzer-Hörprüfung | Paket auf Kopfhörern und Smartphone-Lautsprechern prüfen; Mix, Wiederholung, Transienten und Lautheit beurteilen | Explizite Nutzerentscheidung pro Paket; keine automatische Freigabe |
+| 4 – Voice Generation (danach) | Separater Folgeumfang für Charaktere, Hinweise und Tutorials; Lizenz-/Modellprüfung vor Beschaffung | Erst starten, wenn SFX-MVP integriert und freigegeben ist |
+| 5 – Musik & Radio (Post-MVP) | Musikproduktion, Sender, Jingles, RadioService, Rotation, Crossfade und optionale Downloads | Nicht Teil von Release 1.0; darf W3.3 nicht blockieren |
 
 ## 9. Prototyp-Testlauf vom 17.12.2026
 
