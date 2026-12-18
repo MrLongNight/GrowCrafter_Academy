@@ -121,9 +121,10 @@ class WorldSceneStages extends StatelessWidget {
       child: DecoratedBox(
         key: Key('world-stage-${scene.folderName}'),
         decoration: const BoxDecoration(color: Color(0xFFD4DBD7)),
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
+        child: LayoutBuilder(
+          builder: (context, constraints) => Stack(
+            fit: StackFit.expand,
+            children: [
             if (sky != null)
               Image.asset(
                 sky.file,
@@ -145,6 +146,10 @@ class WorldSceneStages extends StatelessWidget {
                 key: const Key('world-stage-cleanplate'),
                 errorBuilder: (_, _, _) => const SizedBox.shrink(),
               ),
+            for (final sprite in _sceneStaticSprites(registry, scene))
+              _positionedSprite(registry, scene, sprite, constraints),
+            for (final sprite in _sceneLoopSprites(registry, scene))
+              _positionedLoop(registry, scene, sprite, constraints),
             if (light != null)
               _ScreenBlend(
                 child: Image.asset(
@@ -156,11 +161,330 @@ class WorldSceneStages extends StatelessWidget {
               ),
             if (base == null)
               _FallbackScene(scene: scene, title: title, labels: labels),
-          ],
+            ],
+          ),
         ),
       ),
     );
   }
+}
+
+/// Foreground depth objects rendered above the player to preserve occlusion.
+class WorldSceneForeground extends StatelessWidget {
+  /// Creates the L3 foreground layer for [scene].
+  const WorldSceneForeground({
+    required this.registry,
+    required this.scene,
+    super.key,
+  });
+
+  /// Approved runtime asset lookup.
+  final AssetRegistry registry;
+
+  /// Active scene.
+  final SceneId scene;
+
+  @override
+  Widget build(BuildContext context) {
+    final sprites = _sceneForegroundSprites(registry, scene);
+    if (sprites.isEmpty) return const SizedBox.shrink();
+    return LayoutBuilder(
+      builder: (context, constraints) => Stack(
+        key: const Key('world-scene-l3-foreground'),
+        fit: StackFit.expand,
+        children: [
+          for (final sprite in sprites)
+            _positionedSprite(registry, scene, sprite, constraints),
+        ],
+      ),
+    );
+  }
+}
+
+class _SceneSpritePlacement {
+  const _SceneSpritePlacement({
+    required this.file,
+    required this.key,
+    required this.centerX,
+    required this.bottomY,
+    required this.width,
+    required this.height,
+  });
+
+  final String file;
+  final String key;
+  final double centerX;
+  final double bottomY;
+  final double width;
+  final double height;
+}
+
+class _SceneLoopPlacement {
+  const _SceneLoopPlacement({
+    required this.prefix,
+    required this.key,
+    required this.centerX,
+    required this.bottomY,
+    required this.width,
+    required this.height,
+    required this.fallbackFps,
+  });
+
+  final String prefix;
+  final String key;
+  final double centerX;
+  final double bottomY;
+  final double width;
+  final double height;
+  final double fallbackFps;
+}
+
+List<_SceneSpritePlacement> _sceneStaticSprites(
+  AssetRegistry registry,
+  SceneId scene,
+) {
+  final placements = switch (scene) {
+    SceneId.s05Stadtstrasse01 => const [
+      _SceneSpritePlacement(
+        file: 'parked_cars_01_trans.webp',
+        key: 'world-stage-l2-parked-car',
+        centerX: 0.30,
+        bottomY: 0.79,
+        width: 0.286,
+        height: 0.667,
+      ),
+    ],
+    SceneId.s06Stadtstrasse02 => const [
+      _SceneSpritePlacement(
+        file: 'cafe_street_furniture_01_trans.webp',
+        key: 'world-stage-l2-cafe-furniture',
+        centerX: 0.14,
+        bottomY: 0.86,
+        width: 0.219,
+        height: 0.296,
+      ),
+    ],
+    SceneId.s08Stadtpark => const [
+      _SceneSpritePlacement(
+        file: 'hangout_structures_xl_01_trans.webp',
+        key: 'world-stage-l2-hangout-structure',
+        centerX: 0.52,
+        bottomY: 0.84,
+        width: 0.286,
+        height: 0.667,
+      ),
+      _SceneSpritePlacement(
+        file: 'hangout_furniture_m_01_trans.webp',
+        key: 'world-stage-l2-hangout-furniture',
+        centerX: 0.76,
+        bottomY: 0.88,
+        width: 0.219,
+        height: 0.296,
+      ),
+    ],
+    _ => const <_SceneSpritePlacement>[],
+  };
+  return placements
+      .where(
+        (sprite) =>
+            registry.findSceneFile(scene.folderName, sprite.file) != null,
+      )
+      .toList(growable: false);
+}
+
+List<_SceneLoopPlacement> _sceneLoopSprites(
+  AssetRegistry registry,
+  SceneId scene,
+) {
+  final placements = switch (scene) {
+    SceneId.s05Stadtstrasse01 => const [
+      _SceneLoopPlacement(
+        prefix: 'pedestrian_jogger_trans_f',
+        key: 'world-stage-l2-pedestrian',
+        centerX: 0.70,
+        bottomY: 0.89,
+        width: 0.219,
+        height: 0.296,
+        fallbackFps: 8,
+      ),
+    ],
+    SceneId.s06Stadtstrasse02 => const [
+      _SceneLoopPlacement(
+        prefix: 'pedestrian_shopper_trans_f',
+        key: 'world-stage-l2-pedestrian',
+        centerX: 0.70,
+        bottomY: 0.89,
+        width: 0.219,
+        height: 0.296,
+        fallbackFps: 8,
+      ),
+    ],
+    SceneId.s08Stadtpark => const [
+      _SceneLoopPlacement(
+        prefix: 'patrol_officer_walk_trans_f',
+        key: 'world-stage-l2-patrol',
+        centerX: 0.28,
+        bottomY: 0.91,
+        width: 0.188,
+        height: 0.481,
+        fallbackFps: 8,
+      ),
+      _SceneLoopPlacement(
+        prefix: 'buddy_alex_idle_handover_trans_g01_f',
+        key: 'world-stage-l2-buddy-alex',
+        centerX: 0.70,
+        bottomY: 0.89,
+        width: 0.188,
+        height: 0.481,
+        fallbackFps: 6,
+      ),
+    ],
+    _ => const <_SceneLoopPlacement>[],
+  };
+  return placements
+      .where(
+        (sprite) => registry
+            .findAnimationFrames(scene.folderName, sprite.prefix)
+            .isNotEmpty,
+      )
+      .toList(growable: false);
+}
+
+List<_SceneSpritePlacement> _sceneForegroundSprites(
+  AssetRegistry registry,
+  SceneId scene,
+) {
+  final prefix = switch (scene) {
+    SceneId.s05Stadtstrasse01 => 'street_foreground_',
+    SceneId.s06Stadtstrasse02 => 'urban_foreground_',
+    SceneId.s08Stadtpark => 'park_cover_foreground_',
+    _ => null,
+  };
+  if (prefix == null) return const [];
+  final keyPrefix = switch (scene) {
+    SceneId.s05Stadtstrasse01 => 'street-foreground',
+    SceneId.s06Stadtstrasse02 => 'urban-foreground',
+    SceneId.s08Stadtpark => 'park-cover-foreground',
+    _ => 'foreground',
+  };
+  const positions = [0.14, 0.52, 0.90];
+  return [
+    for (var index = 0; index < positions.length; index++)
+      _SceneSpritePlacement(
+        file: '${prefix}${(index + 1).toString().padLeft(2, '0')}_trans.webp',
+        key: 'world-stage-l3-$keyPrefix-${index + 1}',
+        centerX: positions[index],
+        bottomY: 0.98,
+        width: 0.286,
+        height: 0.667,
+      ),
+  ]
+      .where(
+        (sprite) =>
+            registry.findSceneFile(scene.folderName, sprite.file) != null,
+      )
+      .toList(growable: false);
+}
+
+Positioned _positionedSprite(
+  AssetRegistry registry,
+  SceneId scene,
+  _SceneSpritePlacement sprite,
+  BoxConstraints constraints,
+) {
+  final entry = registry.findSceneFile(scene.folderName, sprite.file);
+  final width = constraints.maxWidth * sprite.width;
+  final height = constraints.maxHeight * sprite.height;
+  return Positioned(
+    left: constraints.maxWidth * sprite.centerX - width / 2,
+    bottom: constraints.maxHeight * (1 - sprite.bottomY),
+    width: width,
+    height: height,
+    child: Image.asset(
+      entry!.file,
+      key: Key(sprite.key),
+      fit: BoxFit.contain,
+      errorBuilder: (_, _, _) => const SizedBox.shrink(),
+    ),
+  );
+}
+
+Positioned _positionedLoop(
+  AssetRegistry registry,
+  SceneId scene,
+  _SceneLoopPlacement sprite,
+  BoxConstraints constraints,
+) {
+  final frames = registry.findAnimationFrames(scene.folderName, sprite.prefix);
+  final width = constraints.maxWidth * sprite.width;
+  final height = constraints.maxHeight * sprite.height;
+  return Positioned(
+    left: constraints.maxWidth * sprite.centerX - width / 2,
+    bottom: constraints.maxHeight * (1 - sprite.bottomY),
+    width: width,
+    height: height,
+    child: _SceneLoopSprite(
+      key: Key(sprite.key),
+      frames: frames,
+      fps: frames.first.fps ?? sprite.fallbackFps,
+    ),
+  );
+}
+
+class _SceneLoopSprite extends StatefulWidget {
+  const _SceneLoopSprite({
+    required this.frames,
+    required this.fps,
+    super.key,
+  });
+
+  final List<AssetManifestEntry> frames;
+  final double fps;
+
+  @override
+  State<_SceneLoopSprite> createState() => _SceneLoopSpriteState();
+}
+
+class _SceneLoopSpriteState extends State<_SceneLoopSprite>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    final frameRate = widget.fps.isFinite && widget.fps > 0
+        ? widget.fps
+        : 8.0;
+    _controller = AnimationController(
+      vsync: this,
+      duration: Duration(
+        microseconds: (widget.frames.length * 1000000 / frameRate).round(),
+      ),
+    )..repeat();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: _controller,
+    builder: (context, _) {
+      final index = (_controller.value * widget.frames.length)
+          .floor()
+          .clamp(0, widget.frames.length - 1);
+      final frame = widget.frames[index];
+      return Image.asset(
+        frame.file,
+        key: ValueKey<String>(frame.file),
+        fit: BoxFit.contain,
+        errorBuilder: (_, _, _) => const SizedBox.shrink(),
+      );
+    },
+  );
 }
 
 AssetManifestEntry? _sceneLight(
