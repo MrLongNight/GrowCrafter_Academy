@@ -188,6 +188,7 @@ void main() {
     await tester.tap(
       find.byKey(const ValueKey<String>('walker-hotspot-start-shift')),
     );
+    await tester.pump(const Duration(milliseconds: 30));
     await tester.pump(const Duration(milliseconds: 400));
     expect(blocked, isTrue);
     expect(actionCount, 0);
