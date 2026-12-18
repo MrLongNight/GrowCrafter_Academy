@@ -299,11 +299,15 @@ void main() {
   test('equipment artwork mappings validate exact approved manifest IDs', () {
     final manifest = _readJson('game_assets/runtime/manifest.json');
     final rawAssets = manifest['assets'] as List<Object?>;
-    final assetIds = rawAssets
+    final approvedAssetIds = rawAssets
+        .where(
+          (asset) =>
+              (asset as Map<String, Object?>)['status'] == 'approved',
+        )
         .map((asset) => (asset as Map<String, Object?>)['id'] as String)
         .toSet();
 
-    expect(equipMapping.validateRuntimeAssets(assetIds), isEmpty);
+    expect(equipMapping.validateRuntimeAssets(approvedAssetIds), isEmpty);
 
     final malformed = jsonDecode(
       jsonEncode(_readJson(
@@ -318,7 +322,7 @@ void main() {
     final invalidMapping = GrowshopEquipmentMapping.fromJson(malformed);
 
     expect(
-      invalidMapping.validateRuntimeAssets(assetIds),
+      invalidMapping.validateRuntimeAssets(approvedAssetIds),
       contains(
         contains('references unknown runtime asset:'),
       ),
