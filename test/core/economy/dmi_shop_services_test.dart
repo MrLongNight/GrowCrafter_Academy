@@ -274,6 +274,7 @@ void main() {
       expect(lamp.hasRuntimeAsset, isFalse);
 
       final consumable = equipMapping.entryFor('nut_t1_01')!;
+      expect(consumable.useCase, 'consumable_supply');
       expect(
         consumable.visualizationStatus,
         EquipmentVisualizationStatus.inventoryOnly,

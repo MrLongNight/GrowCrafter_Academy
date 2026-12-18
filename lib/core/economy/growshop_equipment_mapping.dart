@@ -360,6 +360,10 @@ String _defaultUseCase(
   if (slots.contains('timer')) return 'automation';
   if (slots.contains('security')) return 'security';
   if (slots.contains('pot')) return 'plant_container';
+  if (placementKind == EquipmentPlacementKind.consumable &&
+      slots.every((slot) => slot == 'utility')) {
+    return 'consumable_supply';
+  }
   if (slots.contains('utility')) return 'utility';
   return placementKind == EquipmentPlacementKind.nonInstallable
       ? 'inventory_only'

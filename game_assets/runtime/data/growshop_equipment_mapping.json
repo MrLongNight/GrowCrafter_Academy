@@ -838,7 +838,7 @@
       "consumable_units_per_pack": 50,
       "mvp_active": false,
       "notes": "Explizite Gebindegröße 50 L.",
-      "use_case": "utility",
+      "use_case": "consumable_supply",
       "runtime_asset_id": null,
       "visualization_status": "inventory_only"
     },
@@ -853,7 +853,7 @@
       "consumable_units_per_pack": 60,
       "mvp_active": false,
       "notes": "Explizite Gebindegröße 60 L.",
-      "use_case": "utility",
+      "use_case": "consumable_supply",
       "runtime_asset_id": null,
       "visualization_status": "inventory_only"
     },
@@ -944,7 +944,7 @@
       "consumable_units_per_pack": 1,
       "mvp_active": false,
       "notes": "Mehrkomponenten-Mix ohne Gesamtvolumen/-masse; keine Menge schätzen.",
-      "use_case": "utility",
+      "use_case": "consumable_supply",
       "runtime_asset_id": null,
       "visualization_status": "inventory_only"
     },
@@ -959,7 +959,7 @@
       "consumable_units_per_pack": 40,
       "mvp_active": false,
       "notes": "40 L Kompost-/Pflanzenkohle-Mix; Starter-Frass-Menge nicht ausgewiesen.",
-      "use_case": "utility",
+      "use_case": "consumable_supply",
       "runtime_asset_id": null,
       "visualization_status": "inventory_only"
     },
@@ -974,7 +974,7 @@
       "consumable_units_per_pack": 20,
       "mvp_active": false,
       "notes": "20 L Pflanzenkohle; Mineralmehl-Menge nicht ausgewiesen.",
-      "use_case": "utility",
+      "use_case": "consumable_supply",
       "runtime_asset_id": null,
       "visualization_status": "inventory_only"
     },
@@ -1019,7 +1019,7 @@
       "consumable_units_per_pack": 70,
       "mvp_active": false,
       "notes": "70 L Kokos; zwölf Steinwollewürfel zusätzlich, separat im Bundle-Parser behandeln.",
-      "use_case": "utility",
+      "use_case": "consumable_supply",
       "runtime_asset_id": null,
       "visualization_status": "inventory_only"
     },
@@ -1034,7 +1034,7 @@
       "consumable_units_per_pack": 50,
       "mvp_active": false,
       "notes": "50 L Kokos; Anzuchtwürfel zusätzlich, Stückzahl nicht ausgewiesen.",
-      "use_case": "utility",
+      "use_case": "consumable_supply",
       "runtime_asset_id": null,
       "visualization_status": "inventory_only"
     },
@@ -1065,7 +1065,7 @@
       "consumable_units_per_pack": 50,
       "mvp_active": false,
       "notes": "Explizite Gebindegröße 50 L.",
-      "use_case": "utility",
+      "use_case": "consumable_supply",
       "runtime_asset_id": null,
       "visualization_status": "inventory_only"
     },
@@ -1080,7 +1080,7 @@
       "consumable_units_per_pack": 6,
       "mvp_active": false,
       "notes": "Sechs Steinwolleblöcke; Zahl der Tropf-Spieße nicht ausgewiesen.",
-      "use_case": "utility",
+      "use_case": "consumable_supply",
       "runtime_asset_id": null,
       "visualization_status": "inventory_only"
     },
@@ -1216,7 +1216,7 @@
       "consumable_units_per_pack": 50,
       "mvp_active": false,
       "notes": "50 L Hybrid-Substrat; Filtervlies zusätzlich.",
-      "use_case": "utility",
+      "use_case": "consumable_supply",
       "runtime_asset_id": null,
       "visualization_status": "inventory_only"
     },
@@ -1396,7 +1396,7 @@
       "consumable_units_per_pack": 1000,
       "mvp_active": true,
       "notes": "2 × 500 ml = 1.000 ml Gesamtvolumen.",
-      "use_case": "utility",
+      "use_case": "consumable_supply",
       "runtime_asset_id": null,
       "visualization_status": "inventory_only"
     },
@@ -1411,7 +1411,7 @@
       "consumable_units_per_pack": 2000,
       "mvp_active": true,
       "notes": "2 × 1 L = 2.000 ml Gesamtvolumen.",
-      "use_case": "utility",
+      "use_case": "consumable_supply",
       "runtime_asset_id": null,
       "visualization_status": "inventory_only"
     },
@@ -1426,7 +1426,7 @@
       "consumable_units_per_pack": 1,
       "mvp_active": false,
       "notes": "Ein 2-kg-Pelletgebinde; Masse wird mangels Gramm-Einheit als ein Pack geführt.",
-      "use_case": "utility",
+      "use_case": "consumable_supply",
       "runtime_asset_id": null,
       "visualization_status": "inventory_only"
     },
@@ -1441,7 +1441,7 @@
       "consumable_units_per_pack": 1,
       "mvp_active": false,
       "notes": "Ein 3-kg-Trockengebinde; Masse wird mangels Gramm-Einheit als ein Pack geführt.",
-      "use_case": "utility",
+      "use_case": "consumable_supply",
       "runtime_asset_id": null,
       "visualization_status": "inventory_only"
     },
@@ -1456,7 +1456,7 @@
       "consumable_units_per_pack": 2000,
       "mvp_active": false,
       "notes": "2 × 1 L = 2.000 ml Gesamtvolumen.",
-      "use_case": "utility",
+      "use_case": "consumable_supply",
       "runtime_asset_id": null,
       "visualization_status": "inventory_only"
     },
@@ -1471,7 +1471,7 @@
       "consumable_units_per_pack": 2000,
       "mvp_active": false,
       "notes": "2 × 1 L = 2.000 ml Gesamtvolumen; Pipetten-Set zusätzlich.",
-      "use_case": "utility",
+      "use_case": "consumable_supply",
       "runtime_asset_id": null,
       "visualization_status": "inventory_only"
     },
@@ -1486,7 +1486,7 @@
       "consumable_units_per_pack": 1,
       "mvp_active": true,
       "notes": "Mehrkomponenten-Gebinde; Volumen/Masse nicht angegeben.",
-      "use_case": "utility",
+      "use_case": "consumable_supply",
       "runtime_asset_id": null,
       "visualization_status": "inventory_only"
     },
@@ -1501,7 +1501,7 @@
       "consumable_units_per_pack": 1,
       "mvp_active": true,
       "notes": "Mehrkomponenten-Gebinde; Volumen/Masse nicht angegeben.",
-      "use_case": "utility",
+      "use_case": "consumable_supply",
       "runtime_asset_id": null,
       "visualization_status": "inventory_only"
     },
@@ -1516,7 +1516,7 @@
       "consumable_units_per_pack": 1,
       "mvp_active": false,
       "notes": "Ein Produktgebinde; Volumen/Masse nicht angegeben.",
-      "use_case": "utility",
+      "use_case": "consumable_supply",
       "runtime_asset_id": null,
       "visualization_status": "inventory_only"
     },
@@ -1531,7 +1531,7 @@
       "consumable_units_per_pack": 1,
       "mvp_active": false,
       "notes": "Ein 2,5-kg-Gebinde; Masse wird mangels Gramm-Einheit als ein Pack geführt.",
-      "use_case": "utility",
+      "use_case": "consumable_supply",
       "runtime_asset_id": null,
       "visualization_status": "inventory_only"
     },
@@ -1546,7 +1546,7 @@
       "consumable_units_per_pack": 1,
       "mvp_active": false,
       "notes": "Mehrkomponenten-Gebinde; Gesamtvolumen/Masse nicht angegeben.",
-      "use_case": "utility",
+      "use_case": "consumable_supply",
       "runtime_asset_id": null,
       "visualization_status": "inventory_only"
     },
@@ -1561,7 +1561,7 @@
       "consumable_units_per_pack": 1,
       "mvp_active": false,
       "notes": "Ein biologisches Kit; Einzelmengen nicht angegeben.",
-      "use_case": "utility",
+      "use_case": "consumable_supply",
       "runtime_asset_id": null,
       "visualization_status": "inventory_only"
     },
@@ -1576,7 +1576,7 @@
       "consumable_units_per_pack": 1,
       "mvp_active": false,
       "notes": "Ein Produktgebinde; Volumen/Masse nicht angegeben.",
-      "use_case": "utility",
+      "use_case": "consumable_supply",
       "runtime_asset_id": null,
       "visualization_status": "inventory_only"
     },
@@ -1591,7 +1591,7 @@
       "consumable_units_per_pack": 1,
       "mvp_active": true,
       "notes": "Ein Salz-Koffer; Einzelmengen nicht angegeben.",
-      "use_case": "utility",
+      "use_case": "consumable_supply",
       "runtime_asset_id": null,
       "visualization_status": "inventory_only"
     },
@@ -1606,7 +1606,7 @@
       "consumable_units_per_pack": 1,
       "mvp_active": false,
       "notes": "Ein Produktgebinde; Volumen/Masse nicht angegeben.",
-      "use_case": "utility",
+      "use_case": "consumable_supply",
       "runtime_asset_id": null,
       "visualization_status": "inventory_only"
     },
@@ -1621,7 +1621,7 @@
       "consumable_units_per_pack": 1,
       "mvp_active": false,
       "notes": "Ein Konsortium-Kit; Einzelmengen nicht angegeben.",
-      "use_case": "utility",
+      "use_case": "consumable_supply",
       "runtime_asset_id": null,
       "visualization_status": "inventory_only"
     },
@@ -2208,7 +2208,7 @@
       "consumable_units_per_pack": 1,
       "mvp_active": false,
       "notes": "Ein Abo-/Hygiene-Kit; Laufzeit und Einzelmengen nicht angegeben.",
-      "use_case": "utility",
+      "use_case": "consumable_supply",
       "runtime_asset_id": null,
       "visualization_status": "inventory_only"
     },
