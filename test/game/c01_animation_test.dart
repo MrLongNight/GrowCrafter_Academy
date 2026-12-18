@@ -208,6 +208,14 @@ void main() {
       isTrue,
     );
     expect(
+      characterKey.currentState!.activeActionContext?.sceneId,
+      'S04_schlafzimmer_growzelt',
+    );
+    expect(
+      characterKey.currentState!.activeActionContext?.targetId,
+      'grow_pot_hotspot',
+    );
+    expect(
       characterKey.currentState!.activeActionContext?.objectId,
       'grow_pot_01',
     );
@@ -215,6 +223,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 1200));
     expect(find.byKey(const Key('c01-character-modular-rig')), findsOneWidget);
     expect(characterKey.currentState!.isActionPlaying, isFalse);
+    expect(characterKey.currentState!.activeActionContext, isNull);
     expect(characterKey.currentState!.playAction('unknown_action'), isFalse);
   });
 
