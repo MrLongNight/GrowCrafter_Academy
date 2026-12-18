@@ -172,6 +172,16 @@ class TtsActionRunnerTests(unittest.TestCase):
         with __import__("wave").open(str(self.root / "out" / "one.wav"), "rb") as audio:
             self.assertGreater(audio.getnframes(), 0)
 
+    def test_truncated_wav_is_rejected(self):
+        import wave
+        path = self.root / "truncated.wav"
+        with wave.open(str(path), "wb") as audio:
+            audio.setparams((1, 2, 24000, 100, "NONE", "not compressed"))
+            audio.writeframes(b"\\x00\\x00" * 100)
+        path.write_bytes(path.read_bytes()[:-40])
+        with self.assertRaisesRegex(ValueError, "abgeschnitten"):
+            RUNNER_MODULE.validate_audio(path, "wav")
+
     def test_backend_invalid_wav_is_rejected(self):
         self.write_matrix([self.job("bad_audio", "Hallo")])
         self.backend.write_text(
