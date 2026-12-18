@@ -671,3 +671,10 @@ Ein Update ist erforderlich, sobald ein Task begonnen, ein Arbeitspaket geliefer
 - Neuer Test `tool/assets/test_import_city_map.py` deckt vollständigen Import, Dry-Run, Chroma-Key, fehlende/mehrdeutige und unbekannte Quellen sowie falsches Master-Seitenverhältnis ab.
 - Workflow veröffentlicht ausschließlich `game_assets/world/city_map/`; `visual_review` und `runtime_approved` bleiben false.
 - Noch offen: erster echter Drive-Run, reale Quellmaße/Hashes, visuelle LOD-/Occlusion-/Pivot-QA und Runtime-Freigabe. Kein In-Game-Test angefordert.
+
+
+### MAP-01 Update – Manifest, Summary und neue Animationen (2026-12-18)
+- city_map_manifest.json um animation_overlays-Schema erweitert: Asset-IDs, Datei-/Hash-/Maßdaten, Grid/Frames/FPS/Loop, Pivot/Anchor, normalisierte Bounds, Layer/Sortierung und QA-Status.
+- IMPORT_SUMMARY.md als verbindlichen menschenlesbaren Import-/QA-Bericht neu strukturiert; Status, Paketumfang, Manifest-Vorgaben, Import- und Freigabe-Gates dokumentiert.
+- Prompt für zusätzliche Stadt-Animationen wird als separates Produktionsbriefing ergänzt.
+- Einschränkung: aktueller Importer akzeptiert exakt elf Basisdateien. Neue Animationen dürfen erst nach Implementierung eines dynamischen animation_overlays-Importzweigs in denselben Importordner gelegt werden.
