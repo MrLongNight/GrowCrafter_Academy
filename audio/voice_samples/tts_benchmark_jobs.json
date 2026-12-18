@@ -1,40 +1,340 @@
 {
   "schema_version": 1,
-  "description": "Template only. Reference files and model access must be approved before generation.",
+  "description": "Prepared comparison matrix only; reference files and model access must be approved before generation.",
   "jobs": [
     {
-      "id": "voice_a_neutral_welcome",
+      "id": "de_voice_a_welcome_neutral",
       "voiceId": "de_voice_a",
       "voiceReference": "references/de_voice_a.wav",
       "model": "Kartoffelbox-v0.1",
       "model_version": "v0.1",
       "text": "Willkommen zurück. Wir prüfen gemeinsam den nächsten Schritt und nehmen uns dafür die nötige Zeit.",
       "emotion": "neutral",
-      "emotionProfile": {"exaggeration": 0.5, "cfg_weight": 0.5, "temperature": 0.8},
+      "emotionProfile": {
+        "exaggeration": 0.5,
+        "cfg_weight": 0.5,
+        "temperature": 0.8
+      },
       "output_format": "wav",
       "seed": 42
     },
     {
-      "id": "voice_b_neutral_welcome",
+      "id": "de_voice_a_numbers_neutral",
+      "voiceId": "de_voice_a",
+      "voiceReference": "references/de_voice_a.wav",
+      "model": "Kartoffelbox-v0.1",
+      "model_version": "v0.1",
+      "text": "Die Temperatur liegt bei zweiundzwanzig Komma fünf Grad. Die Luftfeuchtigkeit beträgt fünfundfünfzig Prozent.",
+      "emotion": "neutral",
+      "emotionProfile": {
+        "exaggeration": 0.5,
+        "cfg_weight": 0.5,
+        "temperature": 0.8
+      },
+      "output_format": "wav",
+      "seed": 42
+    },
+    {
+      "id": "de_voice_a_warning_neutral",
+      "voiceId": "de_voice_a",
+      "voiceReference": "references/de_voice_a.wav",
+      "model": "Kartoffelbox-v0.1",
+      "model_version": "v0.1",
+      "text": "Achtung: Der Filter ist ausgefallen. Bitte prüfe die Abluft, bevor du weitermachst.",
+      "emotion": "neutral",
+      "emotionProfile": {
+        "exaggeration": 0.5,
+        "cfg_weight": 0.5,
+        "temperature": 0.8
+      },
+      "output_format": "wav",
+      "seed": 42
+    },
+    {
+      "id": "de_voice_b_welcome_neutral",
       "voiceId": "de_voice_b",
       "voiceReference": "references/de_voice_b.wav",
       "model": "Kartoffelbox-v0.1",
       "model_version": "v0.1",
       "text": "Willkommen zurück. Wir prüfen gemeinsam den nächsten Schritt und nehmen uns dafür die nötige Zeit.",
       "emotion": "neutral",
-      "emotionProfile": {"exaggeration": 0.5, "cfg_weight": 0.5, "temperature": 0.8},
+      "emotionProfile": {
+        "exaggeration": 0.5,
+        "cfg_weight": 0.5,
+        "temperature": 0.8
+      },
       "output_format": "wav",
       "seed": 42
     },
     {
-      "id": "voice_c_neutral_welcome",
+      "id": "de_voice_b_numbers_neutral",
+      "voiceId": "de_voice_b",
+      "voiceReference": "references/de_voice_b.wav",
+      "model": "Kartoffelbox-v0.1",
+      "model_version": "v0.1",
+      "text": "Die Temperatur liegt bei zweiundzwanzig Komma fünf Grad. Die Luftfeuchtigkeit beträgt fünfundfünfzig Prozent.",
+      "emotion": "neutral",
+      "emotionProfile": {
+        "exaggeration": 0.5,
+        "cfg_weight": 0.5,
+        "temperature": 0.8
+      },
+      "output_format": "wav",
+      "seed": 42
+    },
+    {
+      "id": "de_voice_b_warning_neutral",
+      "voiceId": "de_voice_b",
+      "voiceReference": "references/de_voice_b.wav",
+      "model": "Kartoffelbox-v0.1",
+      "model_version": "v0.1",
+      "text": "Achtung: Der Filter ist ausgefallen. Bitte prüfe die Abluft, bevor du weitermachst.",
+      "emotion": "neutral",
+      "emotionProfile": {
+        "exaggeration": 0.5,
+        "cfg_weight": 0.5,
+        "temperature": 0.8
+      },
+      "output_format": "wav",
+      "seed": 42
+    },
+    {
+      "id": "de_voice_c_welcome_neutral",
       "voiceId": "de_voice_c",
       "voiceReference": "references/de_voice_c.wav",
       "model": "Kartoffelbox-v0.1",
       "model_version": "v0.1",
       "text": "Willkommen zurück. Wir prüfen gemeinsam den nächsten Schritt und nehmen uns dafür die nötige Zeit.",
       "emotion": "neutral",
-      "emotionProfile": {"exaggeration": 0.5, "cfg_weight": 0.5, "temperature": 0.8},
+      "emotionProfile": {
+        "exaggeration": 0.5,
+        "cfg_weight": 0.5,
+        "temperature": 0.8
+      },
+      "output_format": "wav",
+      "seed": 42
+    },
+    {
+      "id": "de_voice_c_numbers_neutral",
+      "voiceId": "de_voice_c",
+      "voiceReference": "references/de_voice_c.wav",
+      "model": "Kartoffelbox-v0.1",
+      "model_version": "v0.1",
+      "text": "Die Temperatur liegt bei zweiundzwanzig Komma fünf Grad. Die Luftfeuchtigkeit beträgt fünfundfünfzig Prozent.",
+      "emotion": "neutral",
+      "emotionProfile": {
+        "exaggeration": 0.5,
+        "cfg_weight": 0.5,
+        "temperature": 0.8
+      },
+      "output_format": "wav",
+      "seed": 42
+    },
+    {
+      "id": "de_voice_c_warning_neutral",
+      "voiceId": "de_voice_c",
+      "voiceReference": "references/de_voice_c.wav",
+      "model": "Kartoffelbox-v0.1",
+      "model_version": "v0.1",
+      "text": "Achtung: Der Filter ist ausgefallen. Bitte prüfe die Abluft, bevor du weitermachst.",
+      "emotion": "neutral",
+      "emotionProfile": {
+        "exaggeration": 0.5,
+        "cfg_weight": 0.5,
+        "temperature": 0.8
+      },
+      "output_format": "wav",
+      "seed": 42
+    },
+    {
+      "id": "de_voice_a_warning_neutral",
+      "voiceId": "de_voice_a",
+      "voiceReference": "references/de_voice_a.wav",
+      "model": "Kartoffelbox-v0.1",
+      "model_version": "v0.1",
+      "text": "Achtung: Der Filter ist ausgefallen. Bitte prüfe die Abluft, bevor du weitermachst.",
+      "emotion": "neutral",
+      "emotionProfile": {
+        "exaggeration": 0.5,
+        "cfg_weight": 0.5,
+        "temperature": 0.8
+      },
+      "output_format": "wav",
+      "seed": 42
+    },
+    {
+      "id": "de_voice_a_warning_friendly_encouraging",
+      "voiceId": "de_voice_a",
+      "voiceReference": "references/de_voice_a.wav",
+      "model": "Kartoffelbox-v0.1",
+      "model_version": "v0.1",
+      "text": "Achtung: Der Filter ist ausgefallen. Bitte prüfe die Abluft, bevor du weitermachst.",
+      "emotion": "friendly_encouraging",
+      "emotionProfile": {
+        "exaggeration": 0.55,
+        "cfg_weight": 0.45,
+        "temperature": 0.8
+      },
+      "output_format": "wav",
+      "seed": 42
+    },
+    {
+      "id": "de_voice_a_warning_curious_surprised",
+      "voiceId": "de_voice_a",
+      "voiceReference": "references/de_voice_a.wav",
+      "model": "Kartoffelbox-v0.1",
+      "model_version": "v0.1",
+      "text": "Achtung: Der Filter ist ausgefallen. Bitte prüfe die Abluft, bevor du weitermachst.",
+      "emotion": "curious_surprised",
+      "emotionProfile": {
+        "exaggeration": 0.7,
+        "cfg_weight": 0.3,
+        "temperature": 0.8
+      },
+      "output_format": "wav",
+      "seed": 42
+    },
+    {
+      "id": "de_voice_a_warning_concerned_serious",
+      "voiceId": "de_voice_a",
+      "voiceReference": "references/de_voice_a.wav",
+      "model": "Kartoffelbox-v0.1",
+      "model_version": "v0.1",
+      "text": "Achtung: Der Filter ist ausgefallen. Bitte prüfe die Abluft, bevor du weitermachst.",
+      "emotion": "concerned_serious",
+      "emotionProfile": {
+        "exaggeration": 0.4,
+        "cfg_weight": 0.55,
+        "temperature": 0.8
+      },
+      "output_format": "wav",
+      "seed": 42
+    },
+    {
+      "id": "de_voice_a_warning_firm_angry",
+      "voiceId": "de_voice_a",
+      "voiceReference": "references/de_voice_a.wav",
+      "model": "Kartoffelbox-v0.1",
+      "model_version": "v0.1",
+      "text": "Achtung: Der Filter ist ausgefallen. Bitte prüfe die Abluft, bevor du weitermachst.",
+      "emotion": "firm_angry",
+      "emotionProfile": {
+        "exaggeration": 0.8,
+        "cfg_weight": 0.3,
+        "temperature": 0.8
+      },
+      "output_format": "wav",
+      "seed": 42
+    },
+    {
+      "id": "de_voice_a_tag_haha",
+      "voiceId": "de_voice_a",
+      "voiceReference": "references/de_voice_a.wav",
+      "model": "Kartoffelbox-v0.1",
+      "model_version": "v0.1",
+      "text": "Das war wirklich nicht zu fassen. <haha> Ich kann kaum glauben, dass das gerade passiert ist.",
+      "emotion": "tag_haha",
+      "emotionProfile": {
+        "exaggeration": 0.5,
+        "cfg_weight": 0.5,
+        "temperature": 0.8
+      },
+      "output_format": "wav",
+      "seed": 42
+    },
+    {
+      "id": "de_voice_a_tag_chuckle",
+      "voiceId": "de_voice_a",
+      "voiceReference": "references/de_voice_a.wav",
+      "model": "Kartoffelbox-v0.1",
+      "model_version": "v0.1",
+      "text": "Na, das ist ja eine interessante Lösung. <chuckle> Darauf wäre ich nicht gekommen.",
+      "emotion": "tag_chuckle",
+      "emotionProfile": {
+        "exaggeration": 0.5,
+        "cfg_weight": 0.5,
+        "temperature": 0.8
+      },
+      "output_format": "wav",
+      "seed": 42
+    },
+    {
+      "id": "de_voice_a_tag_wow",
+      "voiceId": "de_voice_a",
+      "voiceReference": "references/de_voice_a.wav",
+      "model": "Kartoffelbox-v0.1",
+      "model_version": "v0.1",
+      "text": "Warte mal ... <wow> Das sieht ja wirklich beeindruckend aus.",
+      "emotion": "tag_wow",
+      "emotionProfile": {
+        "exaggeration": 0.5,
+        "cfg_weight": 0.5,
+        "temperature": 0.8
+      },
+      "output_format": "wav",
+      "seed": 42
+    },
+    {
+      "id": "de_voice_a_tag_hmm_neugierig",
+      "voiceId": "de_voice_a",
+      "voiceReference": "references/de_voice_a.wav",
+      "model": "Kartoffelbox-v0.1",
+      "model_version": "v0.1",
+      "text": "Das ist ungewöhnlich. <hmm_neugierig> Was passiert wohl beim nächsten Schritt?",
+      "emotion": "tag_hmm_neugierig",
+      "emotionProfile": {
+        "exaggeration": 0.5,
+        "cfg_weight": 0.5,
+        "temperature": 0.8
+      },
+      "output_format": "wav",
+      "seed": 42
+    },
+    {
+      "id": "de_voice_a_tag_hmph",
+      "voiceId": "de_voice_a",
+      "voiceReference": "references/de_voice_a.wav",
+      "model": "Kartoffelbox-v0.1",
+      "model_version": "v0.1",
+      "text": "Ach, wirklich? <hmph> Das hätte nun wirklich nicht sein müssen.",
+      "emotion": "tag_hmph",
+      "emotionProfile": {
+        "exaggeration": 0.5,
+        "cfg_weight": 0.5,
+        "temperature": 0.8
+      },
+      "output_format": "wav",
+      "seed": 42
+    },
+    {
+      "id": "de_voice_a_tag_huh",
+      "voiceId": "de_voice_a",
+      "voiceReference": "references/de_voice_a.wav",
+      "model": "Kartoffelbox-v0.1",
+      "model_version": "v0.1",
+      "text": "Moment ... <huh> Habe ich das gerade richtig gesehen?",
+      "emotion": "tag_huh",
+      "emotionProfile": {
+        "exaggeration": 0.5,
+        "cfg_weight": 0.5,
+        "temperature": 0.8
+      },
+      "output_format": "wav",
+      "seed": 42
+    },
+    {
+      "id": "de_voice_a_tag_ohhh",
+      "voiceId": "de_voice_a",
+      "voiceReference": "references/de_voice_a.wav",
+      "model": "Kartoffelbox-v0.1",
+      "model_version": "v0.1",
+      "text": "Oh, jetzt verstehe ich es! <ohhh> So ergibt das Ganze endlich Sinn.",
+      "emotion": "tag_ohhh",
+      "emotionProfile": {
+        "exaggeration": 0.5,
+        "cfg_weight": 0.5,
+        "temperature": 0.8
+      },
       "output_format": "wav",
       "seed": 42
     }
