@@ -1,30 +1,34 @@
 #!/usr/bin/env python3
-"""Import and technically validate the global GrowCrafter city-map asset package."""
+"""Import and technically validate the 15-asset GrowCrafter city-map package."""
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
 import shutil
-import tempfile
 from pathlib import Path
 from typing import Any
 
 from PIL import Image
 
 DEFAULT_FOLDER_ID = "1I9XhoTxVGTqNCPG_-XgGsBpBolG0VXOH"
-ASSET_SPECS = {
-    "city_master": {"stem": "city_master_original", "kind": "master", "runtime": "city_master.webp"},
-    "city_nw": {"stem": "city_nw_original", "kind": "quadrant", "runtime": "city_nw.webp"},
-    "city_ne": {"stem": "city_ne_original", "kind": "quadrant", "runtime": "city_ne.webp"},
-    "city_sw": {"stem": "city_sw_original", "kind": "quadrant", "runtime": "city_sw.webp"},
-    "city_se": {"stem": "city_se_original", "kind": "quadrant", "runtime": "city_se.webp"},
-    "l2_traffic": {"stem": "l2_traffic_original", "kind": "keyed_sheet", "runtime": "l2_traffic.webp", "grid": (4, 2)},
-    "l2_special_vehicles": {"stem": "l2_special_vehicles_original", "kind": "keyed_sheet", "runtime": "l2_special_vehicles.webp", "grid": (3, 2)},
-    "l2_event_props": {"stem": "l2_event_props_original", "kind": "keyed_sheet", "runtime": "l2_event_props.webp", "grid": (4, 2)},
-    "l3_occlusion": {"stem": "l3_occlusion_original", "kind": "occlusion", "runtime": "l3_occlusion.png"},
-    "l4_fx_night": {"stem": "l4_fx_night_original", "kind": "screen_fx", "runtime": "l4_fx_night.webp"},
-    "l4_fx_rain": {"stem": "l4_fx_rain_original", "kind": "screen_fx", "runtime": "l4_fx_rain.webp"},
+CITY_MAP_REL = Path("scenes/city_map")
+ASSET_SPECS: dict[str, dict[str, Any]] = {
+    "city_master": {"source_filename":"city_master_original.jpeg","kind":"opaque","runtime":"l1_base/city_master.webp","grid":(1,1)},
+    "city_nw": {"source_filename":"city_nw_original.jpeg","kind":"opaque","runtime":"l1_base/city_nw.webp","grid":(1,1)},
+    "city_ne": {"source_filename":"city_ne_original.jpeg","kind":"opaque","runtime":"l1_base/city_ne.webp","grid":(1,1)},
+    "city_sw": {"source_filename":"city_sw_original.jpeg","kind":"opaque","runtime":"l1_base/city_sw.webp","grid":(1,1)},
+    "city_se": {"source_filename":"city_se_original.jpeg","kind":"opaque","runtime":"l1_base/city_se.webp","grid":(1,1)},
+    "l2_traffic": {"source_filename":"l2_traffic_original.jpeg","kind":"keyed_sheet","runtime":"l2_dynamic/l2_traffic.webp","grid":(4,2)},
+    "l2_special_vehicles": {"source_filename":"l2_special_vehicles_original.jpeg","kind":"keyed_sheet","runtime":"l2_dynamic/l2_special_vehicles.webp","grid":(3,2)},
+    "l2_event_props": {"source_filename":"l2_event_props_original.jpeg","kind":"keyed_sheet","runtime":"l2_dynamic/l2_event_props.webp","grid":(4,2)},
+    "l3_occlusion": {"source_filename":"l3_occlusion_original.jpeg","kind":"keyed_sheet","runtime":"l3_occlusion/l3_occlusion.webp","grid":(1,1)},
+    "l4_fx_night": {"source_filename":"l4_fx_night_original.jpeg","kind":"screen_fx","runtime":"l4_fx_light/l4_fx_night.webp","grid":(1,1)},
+    "l4_fx_rain": {"source_filename":"l4_fx_rain_original.jpeg","kind":"screen_fx","runtime":"l4_fx_light/l4_fx_rain.webp","grid":(1,1)},
+    "city_pedestrians_walk": {"source_filename":"city_pedestrians_walk_original.png","kind":"rgba_sheet","runtime":"l2_dynamic/city_pedestrians_walk.webp","grid":(4,2),"fps":9},
+    "city_cyclist_ride": {"source_filename":"city_cyclist_ride_original.png","kind":"rgba_sheet","runtime":"l2_dynamic/city_cyclist_ride.webp","grid":(4,2),"fps":11},
+    "city_fountain_loop": {"source_filename":"city_fountain_loop_original.png","kind":"rgba_sheet","runtime":"l2_dynamic/city_fountain_loop.webp","grid":(3,2),"fps":8},
+    "city_rooftop_steam": {"source_filename":"city_rooftop_steam_original.png","kind":"rgba_sheet","runtime":"l2_dynamic/city_rooftop_steam.webp","grid":(3,2),"fps":7},
 }
 IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp"}
 
@@ -41,9 +45,10 @@ def locate_assets(source: Path) -> dict[str, Path]:
     files = [p for p in source.rglob("*") if p.is_file() and p.suffix.lower() in IMAGE_EXTENSIONS]
     result: dict[str, Path] = {}
     for asset_id, spec in ASSET_SPECS.items():
-        matches = [p for p in files if p.stem.casefold() == spec["stem"].casefold()]
+        expected = spec["source_filename"]
+        matches = [p for p in files if p.name.casefold() == expected.casefold()]
         if len(matches) != 1:
-            raise ValueError(f"{asset_id}: expected exactly one file named {spec['stem']}.*; found {len(matches)}")
+            raise ValueError(f"{asset_id}: expected exactly one file named {expected}; found {len(matches)}")
         result[asset_id] = matches[0]
     recognized = {p.resolve() for p in result.values()}
     extras = [p for p in files if p.resolve() not in recognized]
@@ -64,37 +69,40 @@ def _key_magenta(image: Image.Image) -> Image.Image:
 
 
 def validate_and_import(source: Path, assets_root: Path, *, dry_run: bool = False) -> dict[str, Any]:
-    source = source.resolve()
-    assets_root = assets_root.resolve()
+    source, assets_root = source.resolve(), assets_root.resolve()
     mapping = locate_assets(source)
     master_size: tuple[int, int] | None = None
-    records = []
-    runtime_root = assets_root / "world" / "city_map" / "runtime"
-    source_root = assets_root / "world" / "city_map" / "source"
+    records: list[dict[str, Any]] = []
 
-    for asset_id in ASSET_SPECS:
-        path, spec = mapping[asset_id], ASSET_SPECS[asset_id]
+    for asset_id, spec in ASSET_SPECS.items():
+        path = mapping[asset_id]
         try:
             with Image.open(path) as opened:
                 opened.verify()
             with Image.open(path) as opened:
                 image = opened.copy()
-                width, height = image.size
                 image.load()
+                width, height = image.size
+                mode = image.mode
         except Exception as exc:
             raise ValueError(f"Cannot decode {asset_id} ({path.name}): {exc}") from exc
         if width <= 0 or height <= 0:
             raise ValueError(f"Invalid dimensions for {asset_id}: {width}x{height}")
-        if spec["kind"] == "master":
+        if asset_id == "city_master":
             if width * 9 != height * 16:
                 raise ValueError(f"city_master must be 16:9, got {width}x{height}")
             master_size = (width, height)
-        elif spec["kind"] in {"occlusion", "screen_fx"} and master_size and (width, height) != master_size:
-            raise ValueError(f"{asset_id} must match master dimensions {master_size}, got {(width, height)}")
-        if spec["kind"] == "keyed_sheet":
+        if spec["kind"] in {"keyed_sheet", "rgba_sheet"}:
             cols, rows = spec["grid"]
             if width % cols or height % rows:
                 raise ValueError(f"{asset_id} dimensions {width}x{height} are not divisible by {cols}x{rows} grid")
+        if asset_id in {"l3_occlusion", "l4_fx_night", "l4_fx_rain"} and master_size and (width, height) != master_size:
+            raise ValueError(f"{asset_id} must match master dimensions {master_size}, got {(width, height)}")
+        if spec["kind"] == "rgba_sheet" and mode not in {"RGBA", "LA"}:
+            raise ValueError(f"{asset_id} must contain true alpha; source mode is {mode}")
+        if spec["kind"] == "screen_fx" and image.convert("RGB").getpixel((0, 0)) != (0, 0, 0):
+            raise ValueError(f"{asset_id} must use a black background for Screen blending")
+        cols, rows = spec["grid"]
         records.append({
             "asset_id": asset_id,
             "source_filename": path.name,
@@ -103,57 +111,61 @@ def validate_and_import(source: Path, assets_root: Path, *, dry_run: bool = Fals
             "source_sha256": sha256(path),
             "source_width": width,
             "source_height": height,
-            "runtime_path": f"game_assets/world/city_map/runtime/{spec['runtime']}",
-            "runtime_format": Path(spec["runtime"]).suffix.lstrip("."),
+            "frame_width": width // cols,
+            "frame_height": height // rows,
+            "runtime_path": (Path("game_assets") / CITY_MAP_REL / spec["runtime"]).as_posix(),
+            "runtime_format": "webp",
             "runtime_sha256": None,
-            "alpha_mode": "preserved" if image.mode in ("RGBA", "LA") else "opaque_or_keyed",
-            "role": spec["kind"],
-            "status": "validated",
+            "alpha_mode": "rgba_preserved" if spec["kind"] == "rgba_sheet" else ("magenta_keyed" if spec["kind"] == "keyed_sheet" else ("screen_black" if spec["kind"] == "screen_fx" else "opaque")),
+            "grid": {"columns": cols, "rows": rows, "frame_count": cols * rows},
+            "fps": spec.get("fps"),
+            "status": "technically_validated",
         })
 
     if dry_run:
-        return {"status": "dry_run_validated", "assets": records, "asset_count": len(records), "dry_run": True}
+        return {"status": "dry_run_validated", "asset_count": len(records), "assets": records, "dry_run": True,
+                "destination": (Path("game_assets") / CITY_MAP_REL).as_posix()}
 
+    package_root = assets_root / CITY_MAP_REL
+    source_root = package_root / "source"
     source_root.mkdir(parents=True, exist_ok=True)
-    runtime_root.mkdir(parents=True, exist_ok=True)
     for asset_id, path in mapping.items():
         spec = ASSET_SPECS[asset_id]
         source_target = source_root / path.name
-        runtime_target = runtime_root / spec["runtime"]
         if source_target.exists() and sha256(source_target) != sha256(path):
             raise ValueError(f"Refusing to overwrite changed source file: {source_target}")
         if not source_target.exists():
             shutil.copy2(path, source_target)
         with Image.open(source_target) as opened:
             image = opened.copy()
-        if spec["kind"] in {"keyed_sheet", "occlusion"}:
+        if spec["kind"] in {"keyed_sheet"}:
             image = _key_magenta(image)
-        if spec["kind"] == "occlusion":
-            image.save(runtime_target, format="PNG", optimize=False)
-        elif spec["kind"] in {"keyed_sheet", "screen_fx"}:
-            image.save(runtime_target, format="WEBP", lossless=True, method=6)
-        else:
-            image.convert("RGB").save(runtime_target, format="WEBP", quality=92, method=6)
-        record = next(item for item in records if item["asset_id"] == asset_id)
-        record["runtime_sha256"] = sha256(runtime_target)
+        elif spec["kind"] == "rgba_sheet":
+            image = image.convert("RGBA")
+        elif spec["kind"] == "opaque":
+            image = image.convert("RGB")
+        runtime_target = package_root / spec["runtime"]
+        runtime_target.parent.mkdir(parents=True, exist_ok=True)
+        image.save(runtime_target, format="WEBP", lossless=True, method=6)
+        next(item for item in records if item["asset_id"] == asset_id)["runtime_sha256"] = sha256(runtime_target)
 
-    manifest_path = assets_root / "world" / "city_map" / "city_map_manifest.json"
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.is_file() else {
-        "schema_version": "1.0.0", "package_id": "growcrafter_city_map"
-    }
+    manifest_path = package_root / "city_map_manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.is_file() else {}
     manifest.update({
-        "status": "technically_validated_pending_visual_review",
-        "source_order": list(ASSET_SPECS),
-        "coordinate_space": {"master_reference_width": records[0]["source_width"],
-                             "master_reference_height": records[0]["source_height"],
-                             "aspect_ratio": "16:9", "dimensions_verified": True},
+        "schema_version": "1.0.0",
+        "package_id": "growcrafter_city_map",
+        "project": "GrowCrafter Academy",
+        "reference_resolution": "2560x1440",
+        "aspect_ratio": "16:9",
+        "target_runtime_format": "webp",
+        "package_status": {"technical_validation":"passed","visual_review":"pending","runtime_approval":"pending","repository_import_completed":True},
+        "drive_folder_id": DEFAULT_FOLDER_ID,
+        "total_assets": len(records),
         "assets": records,
-        "approvals": {"source_received": True, "imported": True, "technically_validated": True,
-                      "visual_review": False, "runtime_approved": False},
     })
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    return {"status": manifest["status"], "assets": records, "asset_count": len(records),
-            "manifest": str(manifest_path), "dry_run": False}
+    return {"status":"technically_validated_pending_visual_review","asset_count":len(records),"assets":records,
+            "manifest":str(manifest_path),"destination":str(package_root),"dry_run":False}
 
 
 def main() -> int:
@@ -165,9 +177,7 @@ def main() -> int:
     args = parser.parse_args()
     source = Path(args.source)
     if not source.is_dir():
-        if args.dry_run:
-            raise SystemExit(f"Source folder does not exist: {source}")
-        source.mkdir(parents=True, exist_ok=True)
+        raise SystemExit(f"Source folder does not exist: {source}")
     result = validate_and_import(source, Path(args.root), dry_run=args.dry_run)
     report = Path(args.report)
     report.parent.mkdir(parents=True, exist_ok=True)
