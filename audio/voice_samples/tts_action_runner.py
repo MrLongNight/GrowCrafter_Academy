@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Small, resumable TTS batch runner with a stdin/stdout backend contract."""
 from __future__ import annotations
-import argparse, hashlib, json, os, re, shutil, subprocess, sys, time
+import argparse, hashlib, json, os, re, shutil, subprocess, sys, time, select
 from pathlib import Path
 from typing import Any
 
@@ -14,6 +14,9 @@ def canonical_json(value: Any) -> str:
 
 def job_key(job: dict[str, Any]) -> str:
     stable = {key: value for key, value in job.items() if key not in {"id", "output_path"}}
+    reference = job.get("voiceReference")
+    if isinstance(reference, str) and Path(reference).is_file():
+        stable["voiceReference_sha256"] = sha256_file(Path(reference))
     stable["schema_version"] = SCHEMA_VERSION
     return hashlib.sha256(canonical_json(stable).encode("utf-8")).hexdigest()
 
@@ -103,6 +106,10 @@ def run(args: argparse.Namespace) -> int:
                         raise RuntimeError(f"Persistentes Backend wurde mit Exit-Code {persistent.returncode} beendet")
                     persistent.stdin.write(canonical_json(job) + "\n")
                     persistent.stdin.flush()
+                    ready, _, _ = select.select([persistent.stdout], [], [], args.timeout)
+                    if not ready:
+                        persistent.kill()
+                        raise TimeoutError(f"Backend-Timeout nach {args.timeout}s")
                     response_line = persistent.stdout.readline()
                     if not response_line:
                         raise RuntimeError("Persistentes Backend lieferte keine Antwort")
