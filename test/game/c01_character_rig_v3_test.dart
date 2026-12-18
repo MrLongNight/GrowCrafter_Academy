@@ -57,34 +57,35 @@ void main() {
   testWidgets(
     'C01 renderer uses calibrated wrist pivots without mirroring one limb',
     (tester) async {
-    await tester.pumpWidget(
-      MaterialApp(
-        home: SizedBox(
-          width: 240,
-          height: 480,
-          child: const C01CharacterRigV3Widget(phase: 0, idle: true),
+      await tester.pumpWidget(
+        MaterialApp(
+          home: SizedBox(
+            width: 240,
+            height: 480,
+            child: const C01CharacterRigV3Widget(phase: 0, idle: true),
+          ),
         ),
-      ),
-    );
-    await tester.pumpAndSettle();
+      );
+      await tester.pumpAndSettle();
 
-    expect(
-      find.byKey(const Key('c01-bone-flip-arm_back_forearm')),
-      findsNothing,
-    );
-    final handRotation = tester.widget<Transform>(
-      find.byKey(const Key('c01-bone-rotation-arm_back_hand')),
-    );
-    final alignment = handRotation.alignment! as Alignment;
-    expect(alignment.x, closeTo(-0.68, 0.001));
-    expect(alignment.y, closeTo(-0.8, 0.001));
-    expect(tester.takeException(), isNull);
-  });
+      expect(
+        find.byKey(const Key('c01-bone-flip-arm_back_forearm')),
+        findsNothing,
+      );
+      final handRotation = tester.widget<Transform>(
+        find.byKey(const Key('c01-bone-rotation-arm_back_hand')),
+      );
+      final alignment = handRotation.alignment! as Alignment;
+      expect(alignment.x, closeTo(-0.68, 0.001));
+      expect(alignment.y, closeTo(-0.8, 0.001));
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   testWidgets(
     'C01 rig fits the viewport and exports a visual proof',
     (tester) async {
-    const viewportKey = Key('c01-rig-visual-proof');
+      const viewportKey = Key('c01-rig-visual-proof');
     await tester.pumpWidget(
       MaterialApp(
         home: RepaintBoundary(
@@ -140,21 +141,19 @@ void main() {
   testWidgets(
     'C01 v3 renderer loads the calibrated sprite layers',
     (tester) async {
-    await tester.pumpWidget(
-      MaterialApp(
-        home: SizedBox(
-          width: 240,
-          height: 480,
-          child: const C01CharacterRigV3Widget(
-            phase: 0,
-            idle: true,
+      await tester.pumpWidget(
+        MaterialApp(
+          home: SizedBox(
+            width: 240,
+            height: 480,
+            child: const C01CharacterRigV3Widget(phase: 0, idle: true),
           ),
         ),
-      ),
-    );
-    await tester.pumpAndSettle();
+      );
+      await tester.pumpAndSettle();
 
-    expect(find.byKey(const Key('c01-character-modular-rig')), findsOneWidget);
-    expect(tester.takeException(), isNull);
-  });
+      expect(find.byKey(const Key('c01-character-modular-rig')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }
