@@ -112,10 +112,14 @@ void main() {
       const context = C01ActionContext(
         targetX: 0.72,
         targetY: 0.41,
+        sceneId: 'S04_schlafzimmer_growzelt',
+        targetId: 'grow_pot_hotspot',
         objectId: 'grow_pot_01',
       );
 
       expect(player.playAction('water', context: context), isTrue);
+      expect(player.activeContext?.sceneId, 'S04_schlafzimmer_growzelt');
+      expect(player.activeContext?.targetId, 'grow_pot_hotspot');
       expect(player.activeContext?.objectId, 'grow_pot_01');
       player.cancelAction();
       expect(player.activeContext, isNull);
@@ -196,6 +200,8 @@ void main() {
         context: const C01ActionContext(
           targetX: 0.6,
           targetY: 0.4,
+          sceneId: 'S04_schlafzimmer_growzelt',
+          targetId: 'grow_pot_hotspot',
           objectId: 'grow_pot_01',
         ),
       ),
