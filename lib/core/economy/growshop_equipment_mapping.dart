@@ -239,7 +239,8 @@ final class GrowshopEquipmentMapping {
     final errors = <String>[];
     for (final entry in _entriesById.values) {
       final assetId = entry.runtimeAssetId;
-      if (entry.visualizationStatus == EquipmentVisualizationStatus.assetReady &&
+      if (entry.visualizationStatus ==
+              EquipmentVisualizationStatus.assetReady &&
           assetId == null) {
         errors.add(
           'Product ${entry.productId} is asset_ready without runtime_asset_id.',
@@ -247,7 +248,8 @@ final class GrowshopEquipmentMapping {
         continue;
       }
       if (assetId == null) continue;
-      if (entry.visualizationStatus != EquipmentVisualizationStatus.assetReady) {
+      if (entry.visualizationStatus !=
+          EquipmentVisualizationStatus.assetReady) {
         errors.add(
           'Product ${entry.productId} assigns runtime_asset_id while '
           'visualization_status is ${entry.visualizationStatus.name}.',
