@@ -21,8 +21,7 @@ void main() {
     final config = jsonDecode(raw) as Map<String, dynamic>;
     final sprites = config['sprites'] as Map<String, dynamic>;
     final skeleton = config['skeleton'] as Map<String, dynamic>;
-    final bones =
-        skeleton['bones_topological_order'] as List<dynamic>;
+    final bones = skeleton['bones_topological_order'] as List<dynamic>;
 
     expect(config['schema_version'], '3.0.0');
     expect(sprites, hasLength(81));
@@ -55,9 +54,9 @@ void main() {
     expect(C01RigAssembly.mouthHorizontalNudge, 0.04);
   });
 
-  testWidgets('C01 renderer uses calibrated wrist pivots without mirroring one limb', (
-    tester,
-  ) async {
+  testWidgets(
+    'C01 renderer uses calibrated wrist pivots without mirroring one limb',
+    (tester) async {
     await tester.pumpWidget(
       MaterialApp(
         home: SizedBox(
@@ -82,9 +81,9 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('C01 rig fits the viewport and exports a visual proof', (
-    tester,
-  ) async {
+  testWidgets(
+    'C01 rig fits the viewport and exports a visual proof',
+    (tester) async {
     const viewportKey = Key('c01-rig-visual-proof');
     await tester.pumpWidget(
       MaterialApp(
@@ -138,9 +137,9 @@ void main() {
     rendered.dispose();
   });
 
-  testWidgets('C01 v3 renderer loads the calibrated sprite layers', (
-    tester,
-  ) async {
+  testWidgets(
+    'C01 v3 renderer loads the calibrated sprite layers',
+    (tester) async {
     await tester.pumpWidget(
       MaterialApp(
         home: SizedBox(
