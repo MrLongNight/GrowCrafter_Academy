@@ -165,7 +165,9 @@ class CharacterSelectionScreen extends StatelessWidget {
   );
 
   Widget _buildStage(String name, {required bool wide}) {
-    final spriteHeight = wide ? 430.0 : 290.0;
+    // The source is a tall 260:760 sprite. Keep its display size below the
+    // source's effective resolution so it stays crisp and clears the HUD.
+    final spriteHeight = wide ? 340.0 : 225.0;
     return SizedBox(
       key: const Key('c01-character-preview'),
       width: double.infinity,
@@ -234,7 +236,7 @@ class CharacterSelectionScreen extends StatelessWidget {
             bottom: 28,
             child: SizedBox(
               height: spriteHeight,
-              width: spriteHeight * 0.68,
+              width: spriteHeight * (260 / 760),
               child: const C01CharacterSprite(idleAnimation: true),
             ),
           ),
