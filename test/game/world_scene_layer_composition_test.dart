@@ -300,7 +300,6 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-
   testWidgets('S05 vehicle travels across the street while its frames loop', (
     tester,
   ) async {
@@ -335,9 +334,11 @@ void main() {
       const Key('world-stage-l2-vehicle-travel'),
     );
     expect(travelFinder, findsOneWidget);
-    final startX = tester.widget<Transform>(travelFinder).transform.getTranslation().x;
+    final startTransform = tester.widget<Transform>(travelFinder).transform;
+    final startX = startTransform.getTranslation().x;
     await tester.pump(const Duration(seconds: 2));
-    final movedX = tester.widget<Transform>(travelFinder).transform.getTranslation().x;
+    final movedTransform = tester.widget<Transform>(travelFinder).transform;
+    final movedX = movedTransform.getTranslation().x;
 
     expect(movedX, greaterThan(startX));
     expect(tester.takeException(), isNull);
