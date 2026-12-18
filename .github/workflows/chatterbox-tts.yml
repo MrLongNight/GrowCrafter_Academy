@@ -1,6 +1,10 @@
 name: "AUDIO · Voice Generation (Chatterbox / Kartoffelbox, Post-MVP)"
 
 on:
+  push:
+    paths:
+      - "audio/voice_samples/kartoffelbox_emotion_samples.txt"
+      - ".github/workflows/chatterbox-tts.yml"
   workflow_dispatch:
     inputs:
       text:
@@ -106,11 +110,11 @@ jobs:
 
       - name: Generate MP3 files with Kartoffelbox
         env:
-          MODEL_VARIANT: ${{ inputs.model }}
-          EXAGGERATION: ${{ inputs.exaggeration }}
-          CFG_WEIGHT: ${{ inputs.cfg_weight }}
-          TEMPERATURE: ${{ inputs.temperature }}
-          SEED: ${{ inputs.seed }}
+          MODEL_VARIANT: ${{ inputs.model || 'standard' }}
+          EXAGGERATION: ${{ inputs.exaggeration || 0.5 }}
+          CFG_WEIGHT: ${{ inputs.cfg_weight || 0.5 }}
+          TEMPERATURE: ${{ inputs.temperature || 0.8 }}
+          SEED: ${{ inputs.seed || 42 }}
         run: |
           python <<'PY'
           import hashlib
