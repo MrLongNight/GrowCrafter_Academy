@@ -163,6 +163,14 @@ void main() {
       expect(player.advance(const Duration(milliseconds: 100)).leftLeg, isNot(0));
     });
 
+    test('immediate cancellation clears transitions without changing locomotion', () {
+      final player = C01AnimationPlayer(locomotion: C01Locomotion.walk);
+      expect(player.playAction('water'), isTrue);
+      player.cancelAction(immediate: true);
+      expect(player.isActionPlaying, isFalse);
+      expect(player.advance(Duration.zero), C01Pose.neutral);
+    });
+
     test('unknown actions are safely rejected', () {
       expect(C01AnimationPlayer().playAction('not-a-clip'), isFalse);
     });
