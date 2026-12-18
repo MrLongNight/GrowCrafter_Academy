@@ -21,6 +21,12 @@ def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def normalize_license_bytes(raw: bytes) -> bytes:
+    """Normalize BOM, line endings and all trailing Unicode whitespace."""
+    text = raw.decode("utf-8-sig", errors="replace")
+    return ("\n".join(line.rstrip() for line in text.splitlines()).rstrip() + "\n").encode("utf-8")
+
+
 def _license_member(names: list[str]) -> str:
     matches = [name for name in names if Path(name).name.casefold() in {"license.txt", "licence.txt"}]
     if len(matches) != 1:
@@ -36,11 +42,12 @@ def import_archive(archive: Path, output_dir: Path) -> dict:
     with zipfile.ZipFile(archive) as pack:
         names = pack.namelist()
         license_name = _license_member(names)
-        license_bytes = pack.read(license_name)
-        license_text = license_bytes.decode("utf-8-sig", errors="replace")
+        original_license_bytes = pack.read(license_name)
+        license_text = original_license_bytes.decode("utf-8-sig", errors="replace")
         if not re.search(r"CC0|Creative Commons Zero", license_text, re.IGNORECASE):
             raise ValueError("Pack license file does not explicitly identify CC0")
 
+        license_bytes = normalize_license_bytes(original_license_bytes)
         license_output = output_dir / "KENNEY-IMPACT-SOUNDS-LICENSE.txt"
         license_output.write_bytes(license_bytes)
         assets = []
@@ -76,6 +83,7 @@ def import_archive(archive: Path, output_dir: Path) -> dict:
         "license_url": LICENSE_URL,
         "license_file": license_output.name,
         "license_sha256": sha256(license_bytes),
+        "original_license_sha256": sha256(original_license_bytes),
         "archive_sha256": archive_hash,
         "assets": assets,
         "approval": "QA_ONLY_WAITING_FOR_USER_LISTENING_APPROVAL",
@@ -109,7 +117,8 @@ def attach_provenance(output_dir: Path) -> int:
             "attribution_required": False,
             "evidence": (
                 f"Original pack license stored as {manifest['license_file']} "
-                f"(SHA-256 {manifest['license_sha256']}); archive SHA-256 "
+                f"(normalized SHA-256 {manifest['license_sha256']}; archive license "
+                f"SHA-256 {manifest['original_license_sha256']}); archive SHA-256 "
                 f"{manifest['archive_sha256']}; member {asset['source_member']} "
                 f"SHA-256 {asset['source_sha256']}. Imported as QA only; "
                 "technical processing does not grant listening approval."
