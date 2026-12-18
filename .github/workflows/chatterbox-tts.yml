@@ -1,4 +1,4 @@
-name: Chatterbox TTS – Kartoffelbox
+name: "AUDIO · Voice Generation (Chatterbox / Kartoffelbox, Post-MVP)"
 
 on:
   workflow_dispatch:
