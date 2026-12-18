@@ -56,11 +56,6 @@ void main() {
   ) async {
     SceneId? selected;
     var backed = false;
-    await tester.view.setPhysicalSize(const Size(1280, 720));
-    await tester.view.setDevicePixelRatio(1);
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-
     await tester.pumpWidget(
       MaterialApp(
         home: CityMapScreen(
