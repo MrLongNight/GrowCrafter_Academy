@@ -233,3 +233,12 @@ Die GitHub Actions sind in der Oberfläche einheitlich mit dem Präfix `AUDIO ·
 - GitHub Actions Quality Run #796 wurde durch den Push der Teständerung ausgelöst und war beim Dokumentationsupdate noch `pending`; kein lokaler Flutter-/Python-Testlauf aus diesem Chat behauptet.
 - Workflow-Dispatch ist über den verfügbaren GitHub-Connector nicht verfügbar; die bestehenden CC0-Import-Actions wurden daher nicht gestartet. Keine neuen Audio-Binaries importiert und keine `_OK`-Datei erzeugt.
 - Nächster Schritt: Quality #796 auswerten, danach die beiden bestehenden Import-Actions über GitHub Actions manuell starten und das erzeugte Paket erneut technisch prüfen.
+
+
+### Automatisierter Kenney-Importversuch (18.12.2026)
+
+- Workflow-Run [50208748408](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/50208748408) wurde durch Push automatisch gestartet.
+- Checkout war erfolgreich; der Download des offiziellen Impact-Sounds-Archivs scheiterte mit HTTP 403. Import, Verarbeitung, Tests, Artifact-Veröffentlichung und Commit wurden übersprungen.
+- Es wurden daher keine Kenney-Dateien importiert und keine Provenienz an bestehende Takes angehängt. Der Bestand bleibt unverändert: 40 SFX-QA-Dateien, davon 30 ungeklärte Quellen.
+- Der Workflow wurde mit Browser-User-Agent, Kenney-Referer und robusterem Retry-Verhalten angepasst. Der nächste automatische Lauf muss den Download erst nachweisen; ein erfolgreicher Import wird nicht vorweggenommen.
+- Alle Kandidaten bleiben QA-only; keine Hörfreigabe und keine Runtime-Übernahme.
