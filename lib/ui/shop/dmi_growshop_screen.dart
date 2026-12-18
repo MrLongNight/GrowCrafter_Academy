@@ -639,4 +639,3 @@ final class _DmiShopData {
   final Set<String> starterIds;
   final AssetRegistry registry;
 }
-

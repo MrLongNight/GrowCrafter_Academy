@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/animation.dart';
 import 'package:flutter/gestures.dart';
+import 'package:growcrafter_academy/game/c01_animation.dart';
 import 'package:growcrafter_academy/game/c01_character_sprite.dart';
 import 'package:growcrafter_academy/game/gameplay_interaction.dart';
 import 'package:material_ui/material_ui.dart';
@@ -110,6 +111,8 @@ class _WalkerCharacterState extends State<WalkerCharacter>
   bool _facingLeft = false;
   int _walkStepCount = 1;
   int _lastFootstepIndex = -1;
+  final GlobalKey<C01CharacterSpriteState> _characterKey =
+      GlobalKey<C01CharacterSpriteState>();
 
   @override
   void initState() {
@@ -161,11 +164,25 @@ class _WalkerCharacterState extends State<WalkerCharacter>
     _pendingAction = null;
     _pendingInteraction = null;
     setState(() => _speechBubble = null);
-    if (interaction != null &&
-        widget.onInteraction != null &&
-        !widget.onInteraction!(interaction)) {
-      widget.onInteractionBlocked?.call(interaction);
-      return;
+    if (interaction != null) {
+      final accepted =
+          interaction.isValid &&
+          (widget.onInteraction?.call(interaction) ?? true);
+      if (!accepted) {
+        widget.onInteractionBlocked?.call(interaction);
+        return;
+      }
+      final actionId = interaction.characterAnimationActionId;
+      if (actionId != null) {
+        _characterKey.currentState?.playAction(
+          actionId,
+          context: C01ActionContext(
+            sceneId: interaction.sceneId,
+            targetId: interaction.targetId,
+            objectId: interaction.targetId,
+          ),
+        );
+      }
     }
     action?.call();
   }
@@ -325,10 +342,13 @@ class _WalkerCharacterState extends State<WalkerCharacter>
                       scaleX: _facingLeft ? -1 : 1,
                       child:
                           widget.characterSprite ??
-                          C01CharacterSprite(
+                          KeyedSubtree(
                             key: const Key('c01-walker-character'),
-                            walkPhase: walkPhase,
-                            walking: _controller.isAnimating,
+                            child: C01CharacterSprite(
+                              key: _characterKey,
+                              walkPhase: walkPhase,
+                              walking: _controller.isAnimating,
+                            ),
                           ),
                     ),
                   ),
@@ -382,4 +402,3 @@ class _WalkerCharacterState extends State<WalkerCharacter>
     );
   }
 }
-

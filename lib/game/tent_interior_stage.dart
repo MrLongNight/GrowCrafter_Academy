@@ -70,10 +70,7 @@ class _TentInteriorStageState extends State<TentInteriorStage> {
                 key: Key(
                   'tent-asset-slot-${widget.equipmentProductIds['tent']}',
                 ),
-                style: const TextStyle(
-                  color: Color(0xFF3B2A20),
-                  fontSize: 11,
-                ),
+                style: const TextStyle(color: Color(0xFF3B2A20), fontSize: 11),
               ),
             ),
           if (!_isOpen) ...[
@@ -147,9 +144,10 @@ class _TentInteriorStageState extends State<TentInteriorStage> {
       TentZone.ceiling => const ['exhaust', 'carbon_filter'],
       TentZone.lamp => const ['lamp'],
       TentZone.poleWall => const ['measurement', 'circulation', 'security'],
-      TentZone.floorPots => widget.equipmentProductIds.keys
-          .where((key) => key.startsWith('pot_'))
-          .toList(),
+      TentZone.floorPots =>
+        widget.equipmentProductIds.keys
+            .where((key) => key.startsWith('pot_'))
+            .toList(),
       TentZone.floorUtility => const ['timer', 'utility'],
     };
     final productIds = <String>[];
@@ -306,4 +304,3 @@ class _TentRoomPainter extends CustomPainter {
   bool shouldRepaint(covariant _TentRoomPainter oldDelegate) =>
       oldDelegate.isOpen != isOpen;
 }
-

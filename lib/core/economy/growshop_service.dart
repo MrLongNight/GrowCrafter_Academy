@@ -267,4 +267,3 @@ Map<String, Object?> _numericAttributes(Map<String, Object?> raw) => {
     if (entry.value is num || entry.value is bool || entry.value is String)
       entry.key: entry.value,
 };
-

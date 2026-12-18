@@ -49,4 +49,3 @@ final class GameplayInteraction {
 
   static bool _hasText(String value) => value.trim().isNotEmpty;
 }
-

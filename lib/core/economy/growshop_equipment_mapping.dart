@@ -334,7 +334,6 @@ final class StarterSetupItem {
   final int priceCoins;
 }
 
-
 bool _isEquipable(
   EquipmentPlacementKind placementKind,
   List<String> equipmentSlots,
@@ -352,8 +351,10 @@ String _defaultUseCase(
   EquipmentPlacementKind placementKind,
   List<String> slots,
 ) {
-  if (slots.contains('exhaust') || slots.contains('carbon_filter') ||
-      slots.contains('circulation')) return 'air_management';
+  if (slots.contains('exhaust') ||
+      slots.contains('carbon_filter') ||
+      slots.contains('circulation'))
+    return 'air_management';
   if (slots.contains('tent')) return 'grow_space';
   if (slots.contains('lamp')) return 'lighting';
   if (slots.contains('measurement')) return 'climate_measurement';
@@ -394,4 +395,3 @@ String _requiredText(Map<String, Object?> json, String key) {
   }
   return value;
 }
-
