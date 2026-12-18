@@ -79,3 +79,5 @@ jobs:
           fi
           git commit -m "Import C01 character ZIP assets into game_assets"
           git push origin HEAD:main
+
+# Triggered once after installation so the ZIP import starts automatically.
