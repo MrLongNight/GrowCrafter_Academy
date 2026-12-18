@@ -356,17 +356,18 @@ void main() {
           ],
         );
 
+    final cues = <AudioCue>[];
     await tester.pumpWidget(
       UncontrolledProviderScope(
         container: container,
-        child: const MaterialApp(
+        child: MaterialApp(
           localizationsDelegates: [
             ...GlobalMaterialLocalizations.delegates,
             AppLocalizations.delegate,
           ],
           supportedLocales: AppLocalizations.supportedLocales,
           locale: Locale('de'),
-          home: GrowRoomScreen(),
+          home: GrowRoomScreen(onPlayAudio: cues.add),
         ),
       ),
     );
@@ -394,6 +395,7 @@ void main() {
     final updated = container.read(gameSessionProvider)!;
     expect(updated.plants, hasLength(1));
     expect(updated.plants.single.slotIndex, 0);
+    expect(cues, contains(AudioCue.plantSeed));
     expect(tester.takeException(), isNull);
   });
 
