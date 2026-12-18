@@ -39,7 +39,7 @@ class C01CharacterSprite extends StatefulWidget {
 }
 
 class C01CharacterSpriteState extends State<C01CharacterSprite>
-    with TickerProviderStateMixin {
+    with TickerProviderStateMixin, WidgetsBindingObserver {
   late final AnimationController _idleController;
   bool _reduceMotion = false;
   late final AnimationController _actionController;
@@ -50,6 +50,7 @@ class C01CharacterSpriteState extends State<C01CharacterSprite>
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _idleController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 2800),
@@ -69,9 +70,11 @@ class C01CharacterSpriteState extends State<C01CharacterSprite>
     _reduceMotion =
         MediaQuery.maybeOf(context)?.disableAnimations ?? false;
     _animationPlayer.reducedMotion = _reduceMotion;
-    if (_reduceMotion && _actionController.isAnimating) {
+    if (_reduceMotion) {
       _actionController.stop();
-      _actionPose = C01Pose.neutral;
+      _animationPlayer.advance(Duration.zero);
+      _actionPose = null;
+      _lastActionElapsed = Duration.zero;
     }
     _syncIdleController();
   }
@@ -123,6 +126,19 @@ class C01CharacterSpriteState extends State<C01CharacterSprite>
     if (mounted) setState(() {});
   }
 
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      _syncIdleController();
+      return;
+    }
+    _actionController.stop();
+    _animationPlayer.cancelAction();
+    _actionPose = null;
+    _lastActionElapsed = Duration.zero;
+    if (_idleController.isAnimating) _idleController.stop();
+  }
+
   void _syncIdleController() {
     final shouldAnimate = widget.idleAnimation &&
         !widget.walking &&
@@ -138,6 +154,7 @@ class C01CharacterSpriteState extends State<C01CharacterSprite>
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _actionController
       ..removeListener(_onActionTick)
       ..dispose();
