@@ -227,6 +227,40 @@ final class GrowshopEquipmentMapping {
     }
     return List<String>.unmodifiable(errors);
   }
+
+  /// Validates product-art references against the approved runtime manifest.
+  ///
+  /// Pending artwork deliberately has no asset ID. A mapping may claim
+  /// [EquipmentVisualizationStatus.assetReady] only when its exact ID exists
+  /// in the manifest; this keeps product artwork optional without allowing
+  /// guessed or stale asset references into the tent renderer.
+  List<String> validateRuntimeAssets(Iterable<String> manifestAssetIds) {
+    final knownAssetIds = manifestAssetIds.toSet();
+    final errors = <String>[];
+    for (final entry in _entriesById.values) {
+      final assetId = entry.runtimeAssetId;
+      if (entry.visualizationStatus == EquipmentVisualizationStatus.assetReady &&
+          assetId == null) {
+        errors.add(
+          'Product ${entry.productId} is asset_ready without runtime_asset_id.',
+        );
+        continue;
+      }
+      if (assetId == null) continue;
+      if (entry.visualizationStatus != EquipmentVisualizationStatus.assetReady) {
+        errors.add(
+          'Product ${entry.productId} assigns runtime_asset_id while '
+          'visualization_status is ${entry.visualizationStatus.name}.',
+        );
+      }
+      if (!knownAssetIds.contains(assetId)) {
+        errors.add(
+          'Product ${entry.productId} references unknown runtime asset: $assetId.',
+        );
+      }
+    }
+    return List<String>.unmodifiable(errors);
+  }
 }
 
 /// Explicit MVP Tier-1 starter setup configuration (`D-064`).
