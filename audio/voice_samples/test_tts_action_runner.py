@@ -1,3 +1,4 @@
+import importlib.util
 import json
 import subprocess
 import sys
@@ -6,6 +7,9 @@ import unittest
 from pathlib import Path
 
 RUNNER = Path(__file__).with_name("tts_action_runner.py")
+SPEC = importlib.util.spec_from_file_location("tts_action_runner", RUNNER)
+RUNNER_MODULE = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(RUNNER_MODULE)
 
 class TtsActionRunnerTests(unittest.TestCase):
     def setUp(self):
@@ -81,6 +85,16 @@ class TtsActionRunnerTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         summary = json.loads((self.root / "out" / "run_manifest.json").read_text())
         self.assertEqual(summary["jobs"][0]["status"], "planned")
+
+    def test_reference_audio_content_changes_cache_key(self):
+        reference = self.root / "voice.wav"
+        reference.write_bytes(b"voice-a")
+        job = self.job("one", "Hallo")
+        job["voiceReference"] = str(reference)
+        first = RUNNER_MODULE.job_key(job)
+        reference.write_bytes(b"voice-b")
+        second = RUNNER_MODULE.job_key(job)
+        self.assertNotEqual(first, second)
 
     def test_duplicate_job_ids_are_rejected(self):
         self.write_matrix([self.job("same", "A"), self.job("same", "B")])
