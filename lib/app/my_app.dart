@@ -43,6 +43,7 @@ import 'package:growcrafter_academy/ui/events/death_report_dialog.dart';
 import 'package:growcrafter_academy/ui/events/game_event_mapper.dart';
 import 'package:growcrafter_academy/ui/events/offline_summary_dialog.dart';
 import 'package:growcrafter_academy/ui/game/grow_room_screen.dart';
+import 'package:growcrafter_academy/ui/game/city_map_screen.dart';
 import 'package:growcrafter_academy/ui/game/world_stage_screen.dart';
 import 'package:growcrafter_academy/ui/harvest/harvest_screen.dart';
 import 'package:growcrafter_academy/ui/home/home_screen.dart';
@@ -101,6 +102,7 @@ class MyApp extends ConsumerStatefulWidget {
 
 enum _AppRoute {
   dashboard,
+  cityMap,
   settings,
   growRoom,
   growLink,
@@ -638,6 +640,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
             disposalStation: l10n.world_scene_disposal_station,
             assetFallback: l10n.world_hud_asset_fallback,
           ),
+          onOpenMap: () => _pushRoute(_AppRoute.cityMap),
           onNavigate: (scene) {
             switch (scene) {
               case SceneId.s01Growshop:
@@ -663,6 +666,39 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
           canDisposeSurplus:
               storedDryWeightFromSaveRecords(game?.harvests ?? const []) >
               maximumResidencePossessionGrams,
+        );
+      },
+    ),
+    _AppRoute.cityMap => Builder(
+      builder: (routeContext) {
+        final l10n = AppLocalizations.of(routeContext)!;
+        final sceneLabels = <SceneId, String>{
+          SceneId.s01Growshop: l10n.world_scene_growshop,
+          SceneId.s02Seedshop: l10n.world_scene_seedshop,
+          SceneId.s03Wohnzimmer: l10n.world_scene_living_room,
+          SceneId.s04SchlafzimmerGrowzelt: l10n.world_scene_bedroom,
+          SceneId.s09JobLager: l10n.world_scene_job_warehouse,
+          SceneId.s10Entsorgung: l10n.world_scene_disposal_station,
+        };
+        return CityMapScreen(
+          sceneLabels: sceneLabels,
+          currentScene: _activeWorldScene,
+          title: l10n.world_hud_navigation_title,
+          backLabel: l10n.age_gate_back,
+          onBack: () => _navigatorKey.currentState?.pop(),
+          onSelect: (scene) {
+            if (_routes.isNotEmpty && _routes.last == _AppRoute.cityMap) {
+              _routes.removeLast();
+            }
+            switch (scene) {
+              case SceneId.s01Growshop:
+                _pushRoute(_AppRoute.shop);
+              case SceneId.s02Seedshop:
+                _pushRoute(_AppRoute.seedshop);
+              default:
+                setState(() => _activeWorldScene = scene);
+            }
+          },
         );
       },
     ),
@@ -1170,6 +1206,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
                   MaterialPage<void>(
                     name: switch (_routes[index]) {
                       _AppRoute.dashboard => '/dashboard',
+                      _AppRoute.cityMap => '/city-map',
                       _AppRoute.settings => '/settings',
                       _AppRoute.growRoom => '/grow-room',
                       _AppRoute.growLink => '/grow-link',
