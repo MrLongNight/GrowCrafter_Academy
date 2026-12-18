@@ -14,7 +14,7 @@ class OriginalMvpSfxTests(unittest.TestCase):
             self.assertEqual(manifest["license"], "Project-owned original procedural synthesis; no third-party samples")
             self.assertGreaterEqual(len(manifest["assets"]), 35)
             for asset in manifest["assets"]:
-                source = root / asset["file"]
+                source = (root / asset["file"]) if asset.get("folder", "sfx") == "sfx" else (root.parent / asset["folder"] / asset["file"])
                 self.assertTrue(source.is_file())
                 self.assertEqual(len(asset["sha256"]), 64)
                 self.assertGreater(source.stat().st_size, 4000)

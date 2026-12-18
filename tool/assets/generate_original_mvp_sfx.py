@@ -203,9 +203,11 @@ def build_candidates(output_dir: Path) -> dict:
 
     assets = []
     for name, kind, data in specs:
-        source = output_dir / f"{name}__{kind}_NEW.wav"
+        folder = "equipment" if kind == "loop" else "sfx"
+        asset_dir = output_dir if folder == "sfx" else output_dir.parent / folder
+        source = asset_dir / f"{name}__{kind}_NEW.wav"
         digest = _write_wav(source, data)
-        assets.append({"name": name, "kind": kind, "file": source.name, "sha256": digest})
+        assets.append({"name": name, "kind": kind, "folder": folder, "file": source.name, "sha256": digest})
     manifest = {
         "generator": "tool/assets/generate_original_mvp_sfx.py",
         "generator_version": "1.0.0",
@@ -225,15 +227,22 @@ def build_candidates(output_dir: Path) -> dict:
 
 def attach_provenance(output_dir: Path) -> int:
     manifest = json.loads((output_dir / "original_mvp_sfx_sources.json").read_text(encoding="utf-8"))
-    metadata_path = output_dir / "assets_meta.json"
-    metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
-    records = {item.get("file"): item for item in metadata.get("audio", []) if isinstance(item, dict)}
+    metadata_by_folder = {}
+    paths_by_folder = {}
     attached = 0
     for asset in manifest["assets"]:
+        folder = asset.get("folder", "sfx")
+        asset_dir = output_dir if folder == "sfx" else output_dir.parent / folder
+        metadata_path = asset_dir / "assets_meta.json"
+        if folder not in metadata_by_folder:
+            metadata_by_folder[folder] = json.loads(metadata_path.read_text(encoding="utf-8"))
+            paths_by_folder[folder] = metadata_path
+        metadata = metadata_by_folder[folder]
+        records = {item.get("file"): item for item in metadata.get("audio", []) if isinstance(item, dict)}
         qa_file = f"{asset['name']}_{asset['kind']}_QA.ogg"
         record = records.get(qa_file)
         if record is None or record.get("status") != "QA":
-            raise ValueError(f"Missing QA metadata for {qa_file}")
+            raise ValueError(f"Missing QA metadata for {qa_file} in {folder}")
         if record.get("sha256") is None:
             raise ValueError(f"Missing processed hash for {qa_file}")
         record["provenance"] = {
@@ -252,7 +261,10 @@ def attach_provenance(output_dir: Path) -> int:
             ),
         }
         attached += 1
-    metadata_path.write_text(json.dumps(metadata, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    for folder, metadata in metadata_by_folder.items():
+        paths_by_folder[folder].write_text(
+            json.dumps(metadata, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
     return attached
 
 
