@@ -618,7 +618,8 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
             weather: l10n.world_hud_weather,
           ),
           isRaining: _isWorldRaining,
-          onToggleRain: () => setState(() => _isWorldRaining = !_isWorldRaining),
+          onToggleRain: () =>
+              setState(() => _isWorldRaining = !_isWorldRaining),
           onOpenMap: () {
             if (_routes.isEmpty || _routes.last != _AppRoute.cityMap) {
               _pushRoute(_AppRoute.cityMap);
