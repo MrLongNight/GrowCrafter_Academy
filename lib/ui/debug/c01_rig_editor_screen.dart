@@ -164,86 +164,75 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
         return Scaffold(
           appBar: AppBar(
             title: const Text('C01 Character Editor'),
-            actions: [
-              TextButton(
-                key: const Key('c01-editor-export'),
-                onPressed: () => _export(rig),
-                child: const Text('JSON EXPORT'),
-              ),
-            ],
+            actions: const [],
           ),
           body: SafeArea(
-            child: Column(
-              children: [
-                Expanded(
-                  child: Container(
-                    key: const Key('c01-editor-character-stage'),
-                    width: double.infinity,
-                    decoration: const BoxDecoration(
-                      gradient: RadialGradient(
-                        center: Alignment(0, 0.28),
-                        radius: 0.82,
-                        colors: [Color(0xFF354D3C), Color(0xFF14221D)],
-                      ),
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final stage = Container(
+                  key: const Key('c01-editor-character-stage'),
+                  width: double.infinity,
+                  decoration: const BoxDecoration(
+                    gradient: RadialGradient(
+                      center: Alignment(0, 0.28),
+                      radius: 0.82,
+                      colors: [Color(0xFF354D3C), Color(0xFF14221D)],
                     ),
-                    child: ClipRect(
-                      child: Center(
-                        child: AnimatedBuilder(
-                          animation: _runController,
-                          builder: (context, _) => Transform.scale(
-                            scale: _zoom,
-                            child: AspectRatio(
-                              aspectRatio: 260 / 760,
-                              child: C01CharacterSprite(
-                                key: _spriteKey,
-                                walking: _walking,
-                                idleAnimation: _idle,
-                                walkPhase: _runController.value * 6.28318,
-                                editorMode: _editorMode,
-                                editorOffsets: _offsets,
-                                editorLayers: _layers,
-                                onEditorSelect: _selectBone,
-                                onEditorDrag: (id, delta) {
-                                  setState(() {
-                                    _selectedBone = id;
-                                    _offsets[id] =
-                                        (_offsets[id] ?? Offset.zero) + delta;
-                                  });
-                                },
-                              ),
+                  ),
+                  child: ClipRect(
+                    child: Center(
+                      child: AnimatedBuilder(
+                        animation: _runController,
+                        builder: (context, _) => Transform.scale(
+                          scale: _zoom,
+                          child: AspectRatio(
+                            aspectRatio: 260 / 760,
+                            child: C01CharacterSprite(
+                              key: _spriteKey,
+                              walking: _walking,
+                              idleAnimation: _idle,
+                              walkPhase: _runController.value * 6.28318,
+                              editorMode: _editorMode,
+                              editorOffsets: _offsets,
+                              editorLayers: _layers,
+                              onEditorSelect: _selectBone,
+                              onEditorDrag: (id, delta) {
+                                setState(() {
+                                  _selectedBone = id;
+                                  _offsets[id] =
+                                      (_offsets[id] ?? Offset.zero) + delta;
+                                });
+                              },
                             ),
                           ),
                         ),
                       ),
                     ),
                   ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(12, 10, 12, 4),
+                );
+
+                final controls = SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(12, 8, 12, 10),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Row(
-                        children: [
-                          Expanded(
-                            child: FilledButton.tonalIcon(
-                              key: const Key('c01-editor-mode-toggle'),
-                              onPressed: () =>
-                                  setState(() => _editorMode = !_editorMode),
-                              icon: Icon(
-                                _editorMode ? Icons.edit_off : Icons.edit,
-                              ),
-                              label: Text(
-                                _editorMode
-                                    ? 'Editor-Modus aktiv'
-                                    : 'Editor-Modus aktivieren',
-                              ),
-                            ),
+                      SizedBox(
+                        width: double.infinity,
+                        child: FilledButton.tonalIcon(
+                          key: const Key('c01-editor-mode-toggle'),
+                          onPressed: () =>
+                              setState(() => _editorMode = !_editorMode),
+                          icon: Icon(
+                            _editorMode ? Icons.edit_off : Icons.edit,
                           ),
-                          const SizedBox(width: 8),
-                        ],
+                          label: Text(
+                            _editorMode
+                                ? 'Editor-Modus aktiv'
+                                : 'Editor-Modus aktivieren',
+                          ),
+                        ),
                       ),
-                      const SizedBox(height: 8),
+                      const SizedBox(height: 6),
                       Row(
                         children: [
                           Expanded(
@@ -274,7 +263,7 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
                           ),
                         ],
                       ),
-                      const SizedBox(height: 8),
+                      const SizedBox(height: 4),
                       Row(
                         children: [
                           const Icon(Icons.zoom_out, size: 18),
@@ -351,10 +340,53 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
                           style: Theme.of(context).textTheme.labelMedium,
                         ),
                       ),
+                      const SizedBox(height: 4),
+                      SizedBox(
+                        width: double.infinity,
+                        child: FilledButton.icon(
+                          key: const Key('c01-editor-export'),
+                          onPressed: () => _export(rig),
+                          icon: const Icon(Icons.data_object),
+                          label: const Text('JSON EXPORT'),
+                        ),
+                      ),
                     ],
                   ),
-                ),
-              ],
+                );
+
+                final controlPanel = Material(
+                  color: const Color(0xFF182720),
+                  child: controls,
+                );
+
+                if (constraints.maxWidth >= 700) {
+                  return Row(
+                    children: [
+                      Expanded(child: stage),
+                      SizedBox(
+                        width: 360,
+                        height: constraints.maxHeight,
+                        child: controlPanel,
+                      ),
+                    ],
+                  );
+                }
+
+                return Column(
+                  children: [
+                    Expanded(child: stage),
+                    ConstrainedBox(
+                      constraints: BoxConstraints(
+                        maxHeight: constraints.maxHeight * 0.58,
+                      ),
+                      child: SizedBox(
+                        width: double.infinity,
+                        child: controlPanel,
+                      ),
+                    ),
+                  ],
+                );
+              },
             ),
           ),
         );
