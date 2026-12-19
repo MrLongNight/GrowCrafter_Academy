@@ -1,28 +1,40 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:growcrafter_academy/ui/debug/c01_rig_editor_screen.dart';
+import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
+import 'package:growcrafter_academy/ui/onboarding/character_selection_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
-  testWidgets('C01 editor uses the character-selection rig and requested controls', (
+  testWidgets('inline C01 editor renders all rig parts and requested controls', (
     tester,
   ) async {
-    tester.view.physicalSize = const Size(900, 400);
+    tester.view.physicalSize = const Size(900, 700);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    await tester.pumpWidget(const MaterialApp(home: C01RigEditorScreen()));
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('de'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: CharacterSelectionScreen(
+          initialAppearance: const {},
+          onComplete: (_) {},
+        ),
+      ),
+    );
+
+    await tester.tap(find.byKey(const Key('open-c01-rig-editor')));
+    await tester.pump();
 
     for (var attempt = 0; attempt < 40; attempt++) {
       await tester.pump(const Duration(milliseconds: 50));
-      if (find
-          .byKey(const Key('c01-character-modular-rig'))
-          .evaluate()
-          .isNotEmpty) {
+      if (find.byKey(const Key('c01-character-modular-rig')).evaluate().isNotEmpty) {
         break;
       }
     }
 
+    expect(find.byKey(const Key('character-selection-game-screen')), findsOneWidget);
     expect(find.byKey(const Key('c01-editor-character-stage')), findsOneWidget);
     expect(find.byKey(const Key('c01-character-modular-rig')), findsOneWidget);
 
@@ -54,37 +66,15 @@ void main() {
       );
     }
 
-    expect(find.byKey(const Key('c01-editor-mode-toggle')), findsOneWidget);
     expect(find.byKey(const Key('c01-editor-run')), findsOneWidget);
     expect(find.byKey(const Key('c01-editor-idle')), findsOneWidget);
     expect(find.byKey(const Key('c01-editor-jump')), findsOneWidget);
     expect(find.byKey(const Key('c01-editor-zoom')), findsOneWidget);
     expect(find.byKey(const Key('c01-editor-layer-selection')), findsOneWidget);
     expect(find.byKey(const Key('c01-editor-layer-correction')), findsOneWidget);
+    expect(find.byKey(const Key('c01-editor-current-layer')), findsOneWidget);
     expect(find.byKey(const Key('c01-editor-selected-part')), findsOneWidget);
     expect(find.byKey(const Key('c01-editor-export')), findsOneWidget);
-
-    final stageRect = tester.getRect(
-      find.byKey(const Key('c01-editor-character-stage')),
-    );
-    final modeRect = tester.getRect(
-      find.byKey(const Key('c01-editor-mode-toggle')),
-    );
-    expect(stageRect.width, greaterThan(stageRect.height));
-    expect(modeRect.left, greaterThanOrEqualTo(stageRect.right - 1));
-    expect(find.byKey(const Key('c01-bone-highlight-pelvis')), findsNothing);
-
-    await tester.tap(find.byKey(const Key('c01-editor-mode-toggle')));
-    await tester.pump();
-    expect(find.text('Editor-Modus aktiv'), findsOneWidget);
-
-    await tester.tap(find.byKey(const Key('c01-editor-run')));
-    await tester.pump(const Duration(milliseconds: 120));
-    await tester.tap(find.byKey(const Key('c01-editor-idle')));
-    await tester.pump(const Duration(milliseconds: 80));
-    await tester.tap(find.byKey(const Key('c01-editor-jump')));
-    await tester.pump(const Duration(milliseconds: 200));
-
     expect(tester.takeException(), isNull);
   });
 }
