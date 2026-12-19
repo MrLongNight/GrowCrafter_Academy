@@ -1,4 +1,4 @@
-name: "AUDIO · Sonniss GDC 2026 Part Import"
+name: "AUDIO · Sonniss GDC 2024 Part Import"
 on:
   workflow_dispatch:
     inputs:
@@ -6,7 +6,7 @@ on:
         description: "ZIP part to process"
         required: true
         type: choice
-        options: ["1","2","3","4","5"]
+        options: ["1","2","3","4","5","6","7","8","9"]
         default: "1"
   push:
     paths:
@@ -23,25 +23,19 @@ jobs:
     steps:
       - name: Checkout project
         uses: actions/checkout@v4
-      - name: Download and verify Sonniss ZIP part
+      - name: Download and verify Sonniss GDC 2024 ZIP part
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p /tmp/sonniss game_assets/audio/sfx/sonniss_gdc2026/part${PART}
-          archive="/tmp/sonniss/Sonniss.com-GDC2026-GameAudioBundle${PART}of5.zip"
-          python -m pip install --quiet gdown
-          case "$PART" in
-            1) drive_id="1ndDWhCoq0NgkrJH6ku5MSA65zinEby9r" ;;
-            2) drive_id="1s9GAn7KBS4jr4NlF_ggTYDrXySCg6HXS" ;;
-            3) drive_id="16PX5T28pQaEs6S8j-m6ArR16JwQCQNNB" ;;
-            4) drive_id="1HqMHc0o9Uxv5SmR3KQzx2nHIyrn3sW6M" ;;
-            5) drive_id="1XL8zDflfC86Asd4D7G1T5N1DJ6hNLQVc" ;;
-          esac
-          python -m gdown "https://drive.google.com/uc?id=$drive_id" -O "$archive"
+          mkdir -p /tmp/sonniss game_assets/audio/sfx/sonniss_gdc2024/part${PART}
+          archive="/tmp/sonniss/Sonniss.com-GDC2024-GameAudioBundle${PART}of9.zip"
+          curl --fail --location --retry 4 --retry-all-errors --connect-timeout 30 \
+            "https://downloads.sonniss.com/Sonniss.com-GDC2024-GameAudioBundle${PART}of9.zip" \
+            --output "$archive"
           echo "Downloaded bytes: $(stat -c%s "$archive")"
           unzip -tq "$archive"
           echo "ARCHIVE=$archive" >> "$GITHUB_ENV"
-      - name: Extract only sound candidates matching game inventory gaps
+      - name: Extract sound candidates matching game inventory gaps
         shell: bash
         run: |
           set -euo pipefail
@@ -49,9 +43,8 @@ jobs:
           import os, re, zipfile, shutil, json
           from pathlib import Path
           archive=Path(os.environ["ARCHIVE"])
-          out=Path(f"game_assets/audio/sfx/sonniss_gdc2026/part{os.environ['PART']}")
-          # Candidate matching only; final acceptance requires listening and technical QA.
-          rx=re.compile(r"foot|step|zip|water|plant|soil|fan|motor|cricket|bird|dog|paper|coin|metal|switch|spray|ambient|ambience|bag|glass|trash|bin|phone|ping|ui|click|clink|rustle|splash|liquid|wind|electric|hum|book|page|luggage|sprink|hose|pump|soil|gravel|wood|concrete|laminate", re.I)
+          out=Path(f"game_assets/audio/sfx/sonniss_gdc2024/part{os.environ['PART']}")
+          rx=re.compile(r"foot|step|zip|water|plant|soil|fan|motor|cricket|bird|dog|paper|coin|metal|switch|spray|ambient|ambience|bag|glass|trash|bin|phone|ping|ui|click|clink|rustle|splash|liquid|wind|electric|hum|book|page|luggage|sprink|hose|pump|gravel|wood|concrete|laminate", re.I)
           manifest=[]
           with zipfile.ZipFile(archive) as z:
               for info in z.infolist():
@@ -77,7 +70,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          out="game_assets/audio/sfx/sonniss_gdc2026/part${PART}"
+          out="game_assets/audio/sfx/sonniss_gdc2024/part${PART}"
           mkdir -p "$out/_review"
           ffmpeg -hide_banner -loglevel error -y -f lavfi -i anullsrc=r=44100:cl=mono -t 0.8 /tmp/sonniss_pause.wav
           : > /tmp/concat.txt
@@ -86,17 +79,17 @@ jobs:
             i=$((i+1))
             converted="/tmp/sonniss_candidate_${i}.wav"
             ffmpeg -hide_banner -loglevel error -y -i "$f" -ac 1 -ar 44100 "$converted"
-            printf "file '%s'\n" "$converted" >> /tmp/concat.txt
-            printf "file '/tmp/sonniss_pause.wav'\n" >> /tmp/concat.txt
+            printf "file '%s'\\n" "$converted" >> /tmp/concat.txt
+            printf "file '/tmp/sonniss_pause.wav'\\n" >> /tmp/concat.txt
           done < <(find "$out" -maxdepth 1 -type f \( -iname '*.wav' -o -iname '*.aif' -o -iname '*.aiff' -o -iname '*.flac' -o -iname '*.ogg' -o -iname '*.mp3' \) -print0 | sort -z)
           if [ "$i" -gt 0 ]; then
-            ffmpeg -hide_banner -loglevel error -y -f concat -safe 0 -i /tmp/concat.txt -c:a libmp3lame -b:a 160k "$out/_review/SONNISS_PART${PART}_ALL_CANDIDATES_REVIEW.mp3"
+            ffmpeg -hide_banner -loglevel error -y -f concat -safe 0 -i /tmp/concat.txt -c:a libmp3lame -b:a 160k "$out/_review/SONNISS_2024_PART${PART}_ALL_CANDIDATES_REVIEW.mp3"
           fi
       - name: Upload private review package
         uses: actions/upload-artifact@v4
         with:
-          name: sonniss-gdc-2026-part${{ env.PART }}-candidate-review
-          path: game_assets/audio/sfx/sonniss_gdc2026/part${{ env.PART }}/
+          name: sonniss-gdc-2024-part${{ env.PART }}-candidate-review
+          path: game_assets/audio/sfx/sonniss_gdc2024/part${{ env.PART }}/
           if-no-files-found: error
           retention-days: 7
       - name: Remove temporary archive and extracted runner files
