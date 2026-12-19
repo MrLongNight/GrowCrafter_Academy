@@ -669,12 +669,8 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
                       if (isInstalled)
                         TextButton(
                           key: Key('dmi-unequip-${entry.itemId}'),
-                          onPressed: () => _unequip(
-                            context,
-                            service,
-                            game,
-                            entry.itemId,
-                          ),
+                          onPressed: () =>
+                              _unequip(context, service, game, entry.itemId),
                           child: Text(
                             AppLocalizations.of(context)!
                                 .dmi_growshop_remove_equipment,
@@ -695,7 +691,7 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
                     child: Text(
                       isInstalled
                           ? AppLocalizations.of(context)!
-                              .dmi_growshop_remove_equipment
+                                .dmi_growshop_remove_equipment
                           : AppLocalizations.of(context)!.dmi_growshop_install,
                     ),
                   ),
