@@ -19,7 +19,6 @@ class C01CharacterSprite extends StatefulWidget {
     this.editorOffsets = const {},
     this.editorAngles = const {},
     this.editorLayers = const {},
-    this.editorSelectedBone,
     this.onEditorSelect,
     this.onEditorDrag,
     super.key,
@@ -37,7 +36,6 @@ class C01CharacterSprite extends StatefulWidget {
   final Map<String, Offset> editorOffsets;
   final Map<String, double> editorAngles;
   final Map<String, int> editorLayers;
-  final String? editorSelectedBone;
   final ValueChanged<String>? onEditorSelect;
   final void Function(String, Offset)? onEditorDrag;
 
@@ -250,7 +248,6 @@ class C01CharacterSpriteState extends State<C01CharacterSprite>
       editorOffsets: widget.editorOffsets,
       editorAngles: widget.editorAngles,
       editorLayers: widget.editorLayers,
-      editorSelectedBone: widget.editorSelectedBone,
       onEditorSelect: widget.onEditorSelect,
       onEditorDrag: widget.onEditorDrag,
     );
