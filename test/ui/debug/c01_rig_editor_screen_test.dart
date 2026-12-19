@@ -17,7 +17,10 @@ void main() {
 
     for (var attempt = 0; attempt < 30; attempt++) {
       await tester.pump(const Duration(milliseconds: 50));
-      if (find.byKey(const Key('c01-character-modular-rig')).evaluate().isNotEmpty) {
+      if (find
+          .byKey(const Key('c01-character-modular-rig'))
+          .evaluate()
+          .isNotEmpty) {
         break;
       }
     }
