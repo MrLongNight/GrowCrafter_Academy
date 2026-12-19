@@ -1,4 +1,4 @@
-name: Qwen3-TTS German CPU-only voice auditions
+name: "TTS · German CPU Voice Benchmark"
 on:
   workflow_dispatch:
     inputs:
@@ -22,13 +22,13 @@ env:
   QWEN_TTS_SERVER_URL: "http://127.0.0.1:8080"
 jobs:
   safe-noop:
-    name: Safety gate status (never generates audio)
+    name: TTS · Safety Gate (No Audio Generation)
     runs-on: ubuntu-latest
     steps:
       - run: echo "CPU generation requires confirm_generation=true."
   generate:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.confirm_generation == true }}
-    name: Generate German speech with quantized CPU inference
+    name: TTS · Generate German Speech (Quantized CPU)
     runs-on: ubuntu-latest
     timeout-minutes: 360
     steps:
