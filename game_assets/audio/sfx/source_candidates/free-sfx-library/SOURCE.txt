@@ -1,0 +1,5 @@
+Source: https://github.com/Robj1925/free-sfx-library
+Catalog: https://github.com/Robj1925/free-sfx-library/blob/main/CATALOG.csv
+License notes: https://github.com/Robj1925/free-sfx-library/blob/main/LICENSE-NOTES.md
+Every imported source is identified in SOURCE_CATALOG.csv; original source license notices are in licenses/.
+Upstream states all audio files are CC0 1.0, public domain, or Unlicense and permits commercial use and redistribution.
