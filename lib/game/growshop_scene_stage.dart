@@ -346,7 +346,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
     ];
   }
 
-  List<Widget> _counterProps(Rect rect) => [
+  List<Widget> _counterProps(Rect rect) {
     const placements = <Rect>[
       Rect.fromLTWH(0.240, 0.535, 0.032, 0.085), // Tablet register.
       Rect.fromLTWH(0.274, 0.555, 0.021, 0.065), // Flyer/sticker stand.
@@ -391,7 +391,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
         sprite,
   ];
 
-  List<Widget> _floorProps(Rect rect) => [
+  List<Widget> _floorProps(Rect rect) {
     const placements = <Rect>[
       Rect.fromLTWH(0.180, 0.800, 0.130, 0.150), // Soil sacks on pallet.
       Rect.fromLTWH(0.800, 0.800, 0.120, 0.150), // Delivery boxes and dolly.
