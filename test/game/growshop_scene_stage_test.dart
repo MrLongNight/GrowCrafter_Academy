@@ -409,4 +409,47 @@ void main() {
     );
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('S01 interaction hotspots match counter, tent and door bounds', (
+    tester,
+  ) async {
+    final registry = await loadRegistry();
+    await tester.view.setPhysicalSize(const Size(1280, 720));
+    await tester.view.setDevicePixelRatio(1);
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: SizedBox(
+          width: 1280,
+          height: 720,
+          child: GrowshopSceneStage(
+            registry: registry,
+            hourOfDay: 12,
+            catalogueLabel: 'Katalog',
+            tentsLabel: 'Growzelte',
+            seedshopLabel: 'Seedshop',
+            animate: false,
+            onTapCatalogue: () {},
+            onTapTents: () {},
+            onTapSeedshop: () {},
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+
+    final counter = tester.getRect(
+      find.byKey(const Key('s01-hotspot-counter')),
+    );
+    final tent = tester.getRect(find.byKey(const Key('s01-hotspot-tents')));
+    final door = tester.getRect(find.byKey(const Key('s01-hotspot-seedshop')));
+
+    expect(counter.left, closeTo(0.24 * 1280, 0.5));
+    expect(counter.top, closeTo(0.66 * 720, 0.5));
+    expect(tent.left, closeTo(0.012 * 1280, 0.5));
+    expect(door.left, closeTo(0.82 * 1280, 0.5));
+    expect(door.top, closeTo(0.39 * 720, 0.5));
+    expect(tester.takeException(), isNull);
+  });
 }

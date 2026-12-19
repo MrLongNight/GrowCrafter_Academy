@@ -550,6 +550,7 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
               key: const Key('dmi-growshop-walker'),
               characterLabel: l10n.menu_subtitle,
               child: stage,
+              // Keep the player on the foreground floor, in front of the counter.
               walkablePolygon: const [
                 Offset(0.03, 0.78),
                 Offset(0.97, 0.78),
