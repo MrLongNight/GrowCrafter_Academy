@@ -150,13 +150,14 @@ class CharacterSelectionScreen extends StatelessWidget {
           ),
       ),
       const Spacer(),
-      TextButton(
-        key: const Key('open-c01-rig-editor'),
-        onPressed: () => Navigator.of(context).push(
-          MaterialPageRoute<void>(builder: (_) => const C01RigEditorScreen()),
+      if (wide)
+        TextButton(
+          key: const Key('open-c01-rig-editor'),
+          onPressed: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(builder: (_) => const C01RigEditorScreen()),
+          ),
+          child: const Text('RIG NOTFALL-EDITOR'),
         ),
-        child: const Text('RIG NOTFALL-EDITOR'),
-      ),
       if (wide)
         // l10n-ignore: fixed game progression label in the HUD.
         const Text(
@@ -168,7 +169,15 @@ class CharacterSelectionScreen extends StatelessWidget {
             letterSpacing: 1.2,
           ),
         ),
-      if (!wide) const Icon(Icons.more_horiz, color: Color(0xFFB7C4B5)),
+      if (!wide)
+        IconButton(
+          key: const Key('open-c01-rig-editor'),
+          tooltip: 'Rig Notfall-Editor',
+          onPressed: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(builder: (_) => const C01RigEditorScreen()),
+          ),
+          icon: const Icon(Icons.tune, color: Color(0xFFB7C4B5)),
+        ),
     ],
   );
 
