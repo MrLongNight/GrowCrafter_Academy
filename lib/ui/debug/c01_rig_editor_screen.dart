@@ -337,12 +337,12 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
                   child: controls,
                 );
 
-                if (constraints.maxWidth >= 700) {
+                if (constraints.maxWidth >= 520) {
                   return Row(
                     children: [
                       Expanded(child: stage),
                       SizedBox(
-                        width: 360,
+                        width: 300,
                         height: constraints.maxHeight,
                         child: controlPanel,
                       ),
