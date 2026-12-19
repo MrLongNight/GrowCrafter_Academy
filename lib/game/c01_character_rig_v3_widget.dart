@@ -21,7 +21,6 @@ class C01CharacterRigV3Widget extends StatefulWidget {
     this.editorOffsets = const {},
     this.editorAngles = const {},
     this.editorLayers = const {},
-    this.editorSelectedBone,
     this.onEditorSelect,
     this.onEditorDrag,
     super.key,
@@ -35,7 +34,6 @@ class C01CharacterRigV3Widget extends StatefulWidget {
   final Map<String, Offset> editorOffsets;
   final Map<String, double> editorAngles;
   final Map<String, int> editorLayers;
-  final String? editorSelectedBone;
   final ValueChanged<String>? onEditorSelect;
   final void Function(String, Offset)? onEditorDrag;
 
@@ -358,23 +356,7 @@ class _C01CharacterRigV3WidgetState extends State<C01CharacterRigV3Widget> {
                     bone.id,
                     Offset(details.delta.dx / scale, details.delta.dy / scale),
                   ),
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      image,
-                      if (widget.editorSelectedBone == bone.id)
-                        IgnorePointer(
-                          child: DecoratedBox(
-                            decoration: BoxDecoration(
-                              border: Border.all(
-                                color: const Color(0xFFFFD54F),
-                                width: 2,
-                              ),
-                            ),
-                          ),
-                        ),
-                    ],
-                  ),
+                  child: image,
                 )
               : image,
         ),
