@@ -17,6 +17,43 @@ void main() {
 
     expect(entries, hasLength(298));
     expect(
+      entries.where((entry) => entry.anchorSource == null),
+      isEmpty,
+      reason: 'Every S01 runtime frame must retain its source anchor.',
+    );
+    expect(
+      registry
+          .entriesForLayer('S01_growshop', 'l0_behind')
+          .where((entry) => entry.file.endsWith('_full.webp'))
+          .every((entry) => entry.placementAlignment == Alignment.topLeft),
+      isTrue,
+    );
+    for (final layer in ['l2_dynamic', 'l3_occlusion']) {
+      expect(
+        registry
+            .entriesForLayer('S01_growshop', layer)
+            .every(
+              (entry) => entry.placementAlignment == Alignment.bottomCenter,
+            ),
+        isTrue,
+        reason: 'S01/$layer must use manifest bottom_center anchors.',
+      );
+    }
+    for (final layer in ['l1_base', 'l4_fx_light']) {
+      expect(
+        registry
+            .entriesForLayer('S01_growshop', layer)
+            .every((entry) => entry.placementAlignment == Alignment.topLeft),
+        isTrue,
+        reason: 'S01/$layer must use manifest top_left anchors.',
+      );
+    }
+    expect(
+      entries.where((entry) => entry.anchorApplied != entry.anchorSource),
+      isNotEmpty,
+      reason: 'Processor anchor deviations must remain visible, not hidden.',
+    );
+    expect(
       <String, int>{
         for (final layer in [
           'l0_behind',
