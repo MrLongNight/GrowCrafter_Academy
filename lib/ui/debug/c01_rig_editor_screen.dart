@@ -67,6 +67,7 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
         });
         _spriteKey.currentState?.cancelAction(immediate: true);
         _runController.repeat();
+        break;
       case 'idle':
         setState(() {
           _walking = false;
@@ -75,6 +76,7 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
         _runController.stop();
         _runController.reset();
         _spriteKey.currentState?.cancelAction(immediate: true);
+        break;
       case 'jump':
         setState(() {
           _walking = false;
@@ -83,6 +85,7 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
         _runController.stop();
         _runController.reset();
         _spriteKey.currentState?.playAction('jump');
+        break;
     }
   }
 
