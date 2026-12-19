@@ -1,5 +1,5 @@
 import 'package:growcrafter_academy/game/c01_character_sprite.dart';
-import 'package:growcrafter_academy/ui/debug/c01_rig_editor_screen.dart';
+import 'package:growcrafter_academy/ui/onboarding/c01_rig_editor_panel.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -200,7 +200,7 @@ class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
         key: const Key('c01-character-preview'),
         width: double.infinity,
         height: wide ? 500 : 330,
-        child: const C01RigEditorScreen(),
+        child: const C01RigEditorPanel(),
       );
     }
     // The source is a tall 260:760 sprite. Keep its display size below the
