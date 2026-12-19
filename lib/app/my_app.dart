@@ -772,6 +772,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
       onAddCoins: _debugAddCoins,
       onUnlockMvpCore: _debugUnlockMvpCore,
       onAdvancePlantStage: _debugAdvancePlantStage,
+      onOpenCharacterEditor: _openCharacterSelectionEditor,
     ),
   };
 
