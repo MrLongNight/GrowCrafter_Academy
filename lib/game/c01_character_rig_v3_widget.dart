@@ -241,8 +241,8 @@ class _C01CharacterRigV3WidgetState extends State<C01CharacterRigV3Widget> {
               : null,
           localOffset: C01Vector2(
             (offsetJson[0] as num).toDouble() + (widget.editorOffsets[id]?.dx ?? 0),
-            (offsetJson[1] as num).toDouble() + (widget.editorOffsets[id]?.dy ?? 0) -
-                (id == 'pelvis' ? (pose?.bodyBob ?? 0) * 480 : 0) -
+            (offsetJson[1] as num).toDouble() +
+                (widget.editorOffsets[id]?.dy ?? 0) -
                 (id == 'arm_front_hand' ? (pose?.handReach ?? 0) * 12 : 0),
           ),
           localScale: localScale,
@@ -256,6 +256,9 @@ class _C01CharacterRigV3WidgetState extends State<C01CharacterRigV3Widget> {
       bonesInParentOrder: transforms,
       targetSizes: sizes,
     );
+    // Apply jump/celebration body motion after foot grounding so the solver
+    // does not cancel the vertical movement while keeping both feet planted.
+    final bodyLift = (pose?.bodyBob ?? 0) * 480;
 
     // Fit the actual transformed sprite bounds into the supplied viewport.
     // The calibrated 480px standing height is a reference, not a guarantee
@@ -279,7 +282,7 @@ class _C01CharacterRigV3WidgetState extends State<C01CharacterRigV3Widget> {
       ];
       for (final corner in corners) {
         final x = transform.worldPosition.x + corner.x * c - corner.y * s;
-        final y = transform.worldPosition.y + corner.x * s + corner.y * c;
+        final y = transform.worldPosition.y - bodyLift + corner.x * s + corner.y * c;
         minX = math.min(minX, x);
         minY = math.min(minY, y);
         maxX = math.max(maxX, x);
@@ -310,7 +313,8 @@ class _C01CharacterRigV3WidgetState extends State<C01CharacterRigV3Widget> {
       final left =
           offsetX + transform.worldPosition.x * scale - bone.pivot.x * w;
       final top =
-          offsetY + transform.worldPosition.y * scale - bone.pivot.y * h;
+          offsetY + (transform.worldPosition.y - bodyLift) * scale -
+          bone.pivot.y * h;
       Widget image = Image.asset(
         _spriteRoot + file,
         fit: BoxFit.fill,
