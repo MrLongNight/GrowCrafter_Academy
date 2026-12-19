@@ -53,6 +53,14 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
     setState(() => _selectedBone = id);
   }
 
+  void _nudgeSelected(double dx, double dy) {
+    final id = _selectedBone;
+    if (id == null) return;
+    setState(() {
+      _offsets[id] = (_offsets[id] ?? Offset.zero) + Offset(dx, dy);
+    });
+  }
+
   void _setLayer(double value) {
     final id = _selectedBone;
     if (id == null) return;
@@ -189,8 +197,15 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
                     ),
                   ),
                   child: ClipRect(
-                    child: Center(
-                      child: AnimatedBuilder(
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        const CustomPaint(
+                          key: Key('c01-editor-calibration-grid'),
+                          painter: _C01EditorCalibrationGridPainter(),
+                        ),
+                        Center(
+                          child: AnimatedBuilder(
                         animation: _runController,
                         builder: (context, _) => Transform.scale(
                           scale: _zoom,
@@ -215,7 +230,9 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
                             ),
                           ),
                         ),
-                      ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 );
@@ -261,6 +278,40 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
                         label: 'Springen testen',
                         selected: false,
                         onPressed: () => _setAnimation('jump'),
+                      ),
+                      const SizedBox(height: 4),
+                      const SizedBox(height: 8),
+                      const Text(
+                        'KÖRPERTEIL PIXELGENAU',
+                        style: TextStyle(
+                          color: Color(0xFFF2E8D0),
+                          fontSize: 10,
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: 0.6,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        'Δ ${(_offsets[selectedId]?.dx ?? 0).toStringAsFixed(0)} px / ${(_offsets[selectedId]?.dy ?? 0).toStringAsFixed(0)} px',
+                        key: const Key('c01-editor-offset-readout'),
+                        style: const TextStyle(
+                          color: Color(0xFFB9D18D),
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      _nudgeRow(
+                        up: () => _nudgeSelected(0, -1),
+                        left: () => _nudgeSelected(-1, 0),
+                        down: () => _nudgeSelected(0, 1),
+                        right: () => _nudgeSelected(1, 0),
+                      ),
+                      const Text(
+                        'Jeder Tastendruck = 1 Pixel',
+                        style: TextStyle(
+                          color: Color(0xFFD8E1D1),
+                          fontSize: 9,
+                        ),
                       ),
                       const SizedBox(height: 4),
                       Row(
@@ -383,6 +434,52 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
     );
   }
 
+
+  Widget _nudgeRow({
+    required VoidCallback up,
+    required VoidCallback left,
+    required VoidCallback down,
+    required VoidCallback right,
+  }) {
+    Widget control(String key, IconData icon, VoidCallback action) =>
+        SizedBox(
+          width: 34,
+          height: 32,
+          child: IconButton(
+            key: Key(key),
+            onPressed: action,
+            padding: EdgeInsets.zero,
+            visualDensity: VisualDensity.compact,
+            style: IconButton.styleFrom(
+              foregroundColor: const Color(0xFFF2E8D0),
+              backgroundColor: const Color(0xFF354D3C),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(5),
+                side: const BorderSide(color: Color(0xFFB9D18D)),
+              ),
+            ),
+            icon: Icon(icon, size: 19),
+          ),
+        );
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        control('c01-editor-nudge-left', Icons.chevron_left, left),
+        const SizedBox(width: 3),
+        Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            control('c01-editor-nudge-up', Icons.keyboard_arrow_up, up),
+            const SizedBox(height: 2),
+            control('c01-editor-nudge-down', Icons.keyboard_arrow_down, down),
+          ],
+        ),
+        const SizedBox(width: 3),
+        control('c01-editor-nudge-right', Icons.chevron_right, right),
+      ],
+    );
+  }
+
   Widget _animationButton({
     required Key key,
     required String label,
@@ -406,4 +503,39 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
       ),
     );
   }
+}
+
+
+class _C01EditorCalibrationGridPainter extends CustomPainter {
+  const _C01EditorCalibrationGridPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final minor = Paint()
+      ..color = const Color(0x337F9B83)
+      ..strokeWidth = 0.55;
+    final major = Paint()
+      ..color = const Color(0x668FAE91)
+      ..strokeWidth = 0.9;
+    final axis = Paint()
+      ..color = const Color(0x99D4DDAF)
+      ..strokeWidth = 1.1;
+
+    for (var x = 0.0; x <= size.width; x += 10) {
+      canvas.drawLine(Offset(x, 0), Offset(x, size.height),
+          x % 50 == 0 ? major : minor);
+    }
+    for (var y = 0.0; y <= size.height; y += 10) {
+      canvas.drawLine(Offset(0, y), Offset(size.width, y),
+          y % 50 == 0 ? major : minor);
+    }
+    canvas.drawLine(Offset(size.width / 2, 0),
+        Offset(size.width / 2, size.height), axis);
+    canvas.drawLine(Offset(0, size.height / 2),
+        Offset(size.width, size.height / 2), axis);
+  }
+
+  @override
+  bool shouldRepaint(covariant _C01EditorCalibrationGridPainter oldDelegate) =>
+      false;
 }
