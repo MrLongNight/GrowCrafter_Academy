@@ -1,1 +1,1 @@
-Trigger the temporary Sonniss GDC part-1 import workflow.
+Trigger official Google Drive mirror import for Sonniss GDC 2026 part 1.
