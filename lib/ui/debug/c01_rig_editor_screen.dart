@@ -29,6 +29,7 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
   final Map<String, Offset> _offsets = {};
   final Map<String, double> _angles = {};
   final Map<String, int> _layers = {};
+  final Map<String, int> _baseLayers = {};
   String? _selectedBone;
   bool _walking = false;
 
@@ -53,7 +54,7 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
     setState(() {
       _selectedBone = id;
       _angleController.text = (_angles[id] ?? 0).toStringAsFixed(1);
-      _layerController.text = (_layers[id] ?? 0).toString();
+      _layerController.text = (_layers[id] ?? _baseLayers[id] ?? 0).toString();
     });
   }
 
@@ -109,12 +110,13 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
         final ids = bones
             .map((bone) => (bone as Map<String, dynamic>)['id'] as String)
             .toList();
+        for (final item in bones) {
+          final bone = item as Map<String, dynamic>;
+          _baseLayers[bone['id'] as String] = (bone['z_index'] as num).toInt();
+        }
         if (_selectedBone == null && ids.isNotEmpty) {
           _selectedBone = ids.first;
-          _layerController.text =
-              ((bones.first as Map<String, dynamic>)['z_index'] as num)
-                  .toInt()
-                  .toString();
+          _layerController.text = _baseLayers[_selectedBone]!.toString();
         }
         return Scaffold(
           appBar: AppBar(
@@ -137,6 +139,7 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
                     builder: (context, _) => C01CharacterSprite(
                       key: _spriteKey,
                       walking: _walking,
+                      idleAnimation: !_walking,
                       walkPhase: _walkController.value * 6.28318,
                       editorMode: true,
                       editorOffsets: _offsets,
@@ -150,7 +153,7 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
                           _angleController.text =
                               (_angles[id] ?? 0).toStringAsFixed(1);
                           _layerController.text =
-                              (_layers[id] ?? 0).toString();
+                              (_layers[id] ?? _baseLayers[id] ?? 0).toString();
                         });
                       },
                     ),
