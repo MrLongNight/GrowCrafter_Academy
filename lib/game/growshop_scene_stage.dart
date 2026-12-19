@@ -168,7 +168,9 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
     required Key key,
   }) {
     final entry = _file(fileName);
-    return entry == null ? null : _place(entry, normalized, stageRect, key: key);
+    return entry == null
+        ? null
+        : _place(entry, normalized, stageRect, key: key);
   }
 
   Widget? _placeFrame(
@@ -227,9 +229,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
     final columns = leftRack ? 5 : 4;
     final row = local ~/ columns;
     final column = local % columns;
-    final left = leftRack
-        ? 0.18 + column * 0.033
-        : 0.35 + column * 0.041;
+    final left = leftRack ? 0.18 + column * 0.033 : 0.35 + column * 0.041;
     final width = leftRack ? 0.033 : 0.041;
     return Rect.fromLTWH(left, _shelfBottoms[row] - 0.055, width, 0.055);
   }
@@ -426,8 +426,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
       GrowshopShopkeeperMode.talk => 'shopkeeper_upper_talk_trans_f',
       GrowshopShopkeeperMode.explain => 'shopkeeper_upper_explain_trans_f',
       GrowshopShopkeeperMode.react => 'shopkeeper_upper_react_trans_f',
-      GrowshopShopkeeperMode.wave ||
-      GrowshopShopkeeperMode.clipboard => null,
+      GrowshopShopkeeperMode.wave || GrowshopShopkeeperMode.clipboard => null,
     };
     final body = _frame(bodyPrefix, reducedMotion: reducedMotion);
     final upper = upperPrefix == null
@@ -436,19 +435,9 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
     const bounds = Rect.fromLTWH(0.54, 0.49, 0.12, 0.35);
     return [
       if (body != null)
-        _place(
-          body,
-          bounds,
-          rect,
-          key: const Key('s01-l2-shopkeeper-body'),
-        ),
+        _place(body, bounds, rect, key: const Key('s01-l2-shopkeeper-body')),
       if (upper != null)
-        _place(
-          upper,
-          bounds,
-          rect,
-          key: const Key('s01-l2-shopkeeper-upper'),
-        ),
+        _place(upper, bounds, rect, key: const Key('s01-l2-shopkeeper-upper')),
     ];
   }
 
@@ -593,9 +582,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
           decoration: const BoxDecoration(color: Color(0xFF182520)),
           child: LayoutBuilder(
             builder: (context, constraints) {
-              final rect = SceneViewport.fitReferenceRect(
-                constraints.biggest,
-              );
+              final rect = SceneViewport.fitReferenceRect(constraints.biggest);
               return Stack(
                 fit: StackFit.expand,
                 children: [
@@ -660,7 +647,12 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
                   if (widget.onTapTents != null)
                     _hotspot(
                       stageRect: rect,
-                      normalized: const Rect.fromLTWH(0.012, 0.475, 0.165, 0.375),
+                      normalized: const Rect.fromLTWH(
+                        0.012,
+                        0.475,
+                        0.165,
+                        0.375,
+                      ),
                       key: const Key('s01-hotspot-tents'),
                       label: widget.tentsLabel,
                       onTap: widget.onTapTents!,
@@ -861,10 +853,7 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
       ];
       windowFx = rainFiles[reducedMotion ? 0 : (_elapsedMs ~/ 500) % 3];
     } else if (widget.weather == GrowshopSceneWeather.snow) {
-      const snowFiles = [
-        'window_snow_a_full.webp',
-        'window_snow_b_full.webp',
-      ];
+      const snowFiles = ['window_snow_a_full.webp', 'window_snow_b_full.webp'];
       windowFx = snowFiles[reducedMotion ? 0 : (_elapsedMs ~/ 700) % 2];
     } else if (period == SceneDayPeriod.day) {
       const sunFiles = [
@@ -914,16 +903,10 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
                 )
                 case final Widget bellLayer)
               bellLayer,
-            if (_screenFx(
-                  ceiling,
-                  key: const Key('s01-l4-ceiling-light'),
-                )
+            if (_screenFx(ceiling, key: const Key('s01-l4-ceiling-light'))
                 case final Widget ceilingLayer)
               ceilingLayer,
-            if (_screenFx(
-                  tent,
-                  key: const Key('s01-l4-tent-light'),
-                )
+            if (_screenFx(tent, key: const Key('s01-l4-tent-light'))
                 case final Widget tentLayer)
               tentLayer,
             if (windowFx != null)
