@@ -397,12 +397,12 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
 
   List<Widget> _floorProps(Rect rect) {
     const placements = <Rect>[
-      Rect.fromLTWH(0.180, 0.800, 0.130, 0.150), // Soil sacks on pallet.
-      Rect.fromLTWH(0.800, 0.800, 0.120, 0.150), // Delivery boxes and dolly.
-      Rect.fromLTWH(0.030, 0.820, 0.100, 0.130), // Fabric-pot crate.
+      Rect.fromLTWH(0.100, 0.800, 0.130, 0.150), // Soil sacks on pallet.
+      Rect.fromLTWH(0.820, 0.800, 0.110, 0.150), // Delivery boxes and dolly.
+      Rect.fromLTWH(0.020, 0.820, 0.080, 0.130), // Fabric-pot crate.
       Rect.fromLTWH(0.930, 0.780, 0.050, 0.170), // Umbrella stand by door.
       Rect.fromLTWH(0.530, 0.820, 0.100, 0.130), // Filter-roll stool.
-      Rect.fromLTWH(0.660, 0.820, 0.120, 0.130), // Flex-duct shipping carton.
+      Rect.fromLTWH(0.700, 0.820, 0.120, 0.130), // Flex-duct shipping carton.
     ];
     return [
       for (var index = 1; index <= placements.length; index++)
@@ -511,11 +511,14 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
       GrowshopCatMode.groomSettle => 'cat_groom_settle_trans_f',
     };
     final entry = _frame(prefix, reducedMotion: reducedMotion);
+    final bounds = widget.catMode == GrowshopCatMode.groomSettle
+        ? const Rect.fromLTWH(0.420, 0.820, 0.090, 0.110)
+        : const Rect.fromLTWH(0.420, 0.850, 0.090, 0.080);
     return entry == null
         ? null
         : _place(
             entry,
-            const Rect.fromLTWH(0.420, 0.850, 0.090, 0.080),
+            bounds,
             rect,
             key: const Key('s01-l2-cat'),
           );
@@ -693,7 +696,6 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
                     tent,
                   ..._shelfStock(rect),
                   ..._posters(rect),
-                  ..._floorProps(rect),
                   if (_customer(
                         'customer_hoodie_browse_trans_f',
                         'customers_a_',
@@ -715,6 +717,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
                       case final Widget customer)
                     customer,
                   ..._shopkeeper(rect, reducedMotion),
+                  ..._floorProps(rect),
                   ..._animatedProps(rect, reducedMotion),
                   if (_counterFrontOcclusion()
                       case final Widget counterOcclusion)
