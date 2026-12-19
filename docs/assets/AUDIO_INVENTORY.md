@@ -6,14 +6,34 @@
 
  > **Wichtig:** `QA` bedeutet technische Kandidatendatei – nicht angehört, nicht vom Nutzer freigegeben und nicht in Runtime. Zusätzlich existiert seit 19.12.2026 ein separater Quellenbestand mit 180 importierten WAV-Dateien. Diese sind Roh-/Quellenkandidaten, nicht automatisch geprüft, nicht Teil des 14-Dateien-QA-Registers und nicht in Runtime.
 
+## 0. Die zwei entscheidenden Zahlen
+
+**14 von 18 geplanten MVP-Audio-Dateien vorhanden · 4 fehlen noch.**
+
+| Kennzahl | Anzahl |
+|---|---:|
+| Benötigte QA-Dateien laut aktuellem MVP-Soll | **18** |
+| Bereits als passende QA-Dateien registriert | **14** |
+| **Noch fehlende QA-Dateien** | **4** |
+| Davon fehlend: Laminat-Footsteps | **2**** |
+| Davon fehlend: Kies-Footsteps | **2** |
+| Davon bereits vorhanden: projekt-eigene SFX | **10** |
+| Davon bereits vorhanden: Holz-/Beton-Footsteps | **4** |
+| Für Runtime freigegeben | **0** |
+
+**Rechenbasis:** 10 projekt-eigene SFX + 8 Footstep-Dateien (2 Takes je Material: Holz, Beton, Laminat, Kies) = 18. Vorhanden sind 10 + 4 = 14; es fehlen 2 Laminat- und 2 Kies-Takes. Die 180 importierten WAV-Rohdateien sind ungeprüfte Quellenkandidaten und werden nicht als passende Spielsounds mitgezählt.
+
+**Reichweite:** Diese Zahlen gelten für den ausdrücklich definierten MVP-Sollbestand aus `AUDIO_SPEC.md`. Zusätzlich in S05/S06/S08-Guides dokumentierte spätere Ereignisse sind darin nicht enthalten und werden separat geführt, bis ihre Runtime-Aktivierung und Audio-Bedarfe verbindlich sind.
+
 ## 1. Kurzüberblick
 
 | Kennzahl | Stand |
 |---|---:|
-| QA-Dateien im zentralen SFX-Register | **14** |
+| MVP-QA-Dateien im zentralen SFX-Register | **14 von 18** |
 | Davon projekt-eigene Synthese-SFX | 10 |
 | Davon Footsteps aus Kenney Impact Sounds (CC0-1.0) | 4 |
 | Nutzer-Hörfreigaben | **0** |
+| Noch fehlende MVP-QA-Dateien | **4** |
 | Freigegebene SFX in Runtime | **0** |
 | Im AudioService definierte Cue-Familien | 10 |
 | Zusätzliche Runtime-Feedback-Lücken mit vorhandenen Cue-Familien | siehe Abschnitt 4 |
@@ -192,7 +212,7 @@ Bei der statischen Prüfung von `tool/assets/process_audio.py` gegen Abschnitt 3
 | A01 – Bedarf und Bestandsabgleich | Überarbeitet; Nutzerprüfung erforderlich |
 | A02 – Quellen-/Runner-Benchmark | Wartet auf A01-Freigabe |
 | A03 – gezielte Produktion/Integration | Gesperrt bis separate Produktionsfreigabe |
-| Neue Downloads / neue Produktion / Runtime-Promotion | **Nicht erfolgt und weiterhin gesperrt** |
+| Weitere Downloads / neue Produktion / Runtime-Promotion | **Weitere Downloads und Produktion nicht erfolgt; Runtime-Promotion weiterhin gesperrt** |
 
 ---
 **Hinweis:** Diese Fassung trennt vorhandene Dateien, nachgewiesene Code-Events, konkrete Abdeckungslücken und spätere Szenen. Die in Abschnitt 4 markierten offenen Entscheidungen sind bewusst sichtbar, statt durch erfundene P0-Soundideen verdeckt zu werden.
