@@ -11,11 +11,6 @@ permissions:
   contents: read
 env:
   HF_HUB_DISABLE_TELEMETRY: "1"
-  OPENBLAS_NUM_THREADS: "2"
-  OMP_NUM_THREADS: "2"
-  OMP_DYNAMIC: "FALSE"
-  OMP_WAIT_POLICY: "PASSIVE"
-  GGML_BACKEND: "CPU"
   QWEN_TTS_SERVER_URL: "http://127.0.0.1:8080"
 jobs:
   safe-noop:
@@ -38,7 +33,7 @@ jobs:
       - name: Install CPU build and audio dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install --yes build-essential cmake git libopenblas-dev ffmpeg
+          sudo apt-get install --yes build-essential cmake git ffmpeg
       - name: Restore pinned Q4 model files
         uses: actions/cache@v4
         with:
@@ -55,7 +50,12 @@ jobs:
       - name: Build native CPU engine with OpenBLAS
         working-directory: .deps/qwentts.cpp
         run: |
-          ./buildcpu.sh
+          cmake -S . -B build \
+            -DGGML_BLAS=OFF \
+            -DGGML_NATIVE=ON \
+            -DGGML_CPU_REPACK=ON \
+            -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --config Release -j "$(nproc)"
           test -x build/qwen-tts
           test -x build/tts-server
       - name: Download pinned Qwen3-TTS 1.7B VoiceDesign Q4 weights
