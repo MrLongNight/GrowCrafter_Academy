@@ -16,6 +16,7 @@ import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/sim/actions/action_context.dart';
 import 'package:growcrafter_academy/core/sim/actions/action_result.dart';
 import 'package:growcrafter_academy/core/sim/actions/player_actions.dart';
+import 'package:growcrafter_academy/core/sim/equipment_setup.dart';
 import 'package:growcrafter_academy/core/sim/plant_state.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/data/save/save_repository.dart';
@@ -291,6 +292,42 @@ void main() {
       );
     },
   );
+
+  test('pot placement uses the first free slot instead of overwriting a gap', () {
+    final now = DateTime.utc(2026, 12, 16, 10);
+    final state = GameState.initial(nowUtc: now, rng: SeededRng(53)).copyWith(
+      inventory: [
+        InventoryEntry(itemId: 'soil_t1_01', quantity: 1).toJson(),
+      ],
+      room: GameState.initial(nowUtc: now, rng: SeededRng(53)).room.copyWith(
+        equipment: EquipmentSetup(items: {
+          'pot_1': EquipmentItemState(
+            id: 'pot_1',
+            type: 'fabric_pot',
+            tier: 'tier_1',
+            attributes: {'sourceProductId': 'soil_t1_01'},
+          ),
+          'pot_3': EquipmentItemState(
+            id: 'pot_3',
+            type: 'fabric_pot',
+            tier: 'tier_1',
+            attributes: {'sourceProductId': 'soil_t1_01'},
+          ),
+        }),
+      ),
+    );
+
+    final result = growshop.equipItem(state: state, productId: 'soil_t1_01');
+
+    expect(result.succeeded, isTrue);
+    expect(result.state.room.equipment.items.keys, containsAll(['pot_1', 'pot_2', 'pot_3']));
+    expect(result.state.room.equipment.items['pot_3']?.id, 'pot_3');
+    expect(
+      result.state.room.equipment.items['pot_3']?.attributes['sourceProductId'],
+      'soil_t1_01',
+    );
+    expect(result.state.room.equipment.items, hasLength(3));
+  });
 
   test('Seedshop enforces D-065 clone lock, seed packs and single-seed plant', () {
     final now = DateTime.utc(2026, 12, 16, 10);
