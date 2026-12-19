@@ -41,12 +41,14 @@ jobs:
             ("edited-photo.png","terminal_wall_trans_OK.webp","wall_terminal"),
             ("edited-photo (1).png","terminal_pov_trans_OK.webp","pov_terminal"),
           ]
-          outputs=[]
+          outputs=[]; stats={}
+          def magentaish(r,g,b):
+              return max(r,b)>35 and r>g*1.05 and b>g*1.05 and abs(r-b)<180
           for source,name,asset_id in jobs:
               im=Image.open(root/source).convert("RGBA")
               px=im.load(); w,h=im.size
-              # Remove the flat green canvas only when it is connected to the
-              # outer image edge; enclosed green terminal housing is preserved.
+              # Remove the flat green canvas from the JPEG bezel only when it
+              # is edge-connected; enclosed green housing remains untouched.
               if source.endswith(".jpg"):
                   rgb=im.convert("RGB"); rp=rgb.load()
                   seen=bytearray(w*h); q=deque()
@@ -55,30 +57,50 @@ jobs:
                       return g>r*1.12 and g>b*1.08 and g<220 and r<150
                   for x in range(w):
                       for y in (0,h-1):
-                          if outer_green(x,y):
-                              q.append((x,y)); seen[y*w+x]=1
+                          if outer_green(x,y): q.append((x,y)); seen[y*w+x]=1
                   for y in range(h):
                       for x in (0,w-1):
-                          if outer_green(x,y) and not seen[y*w+x]:
-                              q.append((x,y)); seen[y*w+x]=1
+                          if outer_green(x,y) and not seen[y*w+x]: q.append((x,y)); seen[y*w+x]=1
                   while q:
                       x,y=q.popleft()
                       r,g,b,a=px[x,y]; px[x,y]=(r,g,b,0)
                       for nx,ny in ((x-1,y),(x+1,y),(x,y-1),(x,y+1)):
                           if 0<=nx<w and 0<=ny<h and not seen[ny*w+nx] and outer_green(nx,ny):
                               seen[ny*w+nx]=1; q.append((nx,ny))
-              # Magenta is a chroma key, including JPEG/antialias colour spill.
-              keyed=0
+              # Key magenta/purple spill globally and flood-fill any matching
+              # background component connected to the canvas edge.
+              seen=bytearray(w*h); q=deque(); keyed=0
+              for x in range(w):
+                  for y in (0,h-1):
+                      if magentaish(*px[x,y][:3]): q.append((x,y)); seen[y*w+x]=1
+              for y in range(h):
+                  for x in (0,w-1):
+                      if magentaish(*px[x,y][:3]) and not seen[y*w+x]:
+                          q.append((x,y)); seen[y*w+x]=1
+              while q:
+                  x,y=q.popleft()
+                  r,g,b,a=px[x,y]
+                  if a: keyed+=1
+                  px[x,y]=(r,g,b,0)
+                  for nx,ny in ((x-1,y),(x+1,y),(x,y-1),(x,y+1)):
+                      if 0<=nx<w and 0<=ny<h and not seen[ny*w+nx] and magentaish(*px[nx,ny][:3]):
+                          seen[ny*w+nx]=1; q.append((nx,ny))
               for y in range(h):
                   for x in range(w):
                       r,g,b,a=px[x,y]
-                      if r>25 and b>25 and r>g*1.45 and b>g*1.45 and abs(r-b)<130:
-                          if a:
-                              keyed+=1
-                          px[x,y]=(r,g,b,0)
-              # Crop transparent canvas while retaining a small antialias margin.
-              alpha=im.getchannel("A")
-              bbox=alpha.getbbox()
+                      if a and magentaish(r,g,b):
+                          keyed+=1; px[x,y]=(r,g,b,0)
+              draw=ImageDraw.Draw(im)
+              # The wall-mounted unit gets a dark, opaque idle display.
+              if asset_id=="wall_terminal":
+                  draw.polygon([(500,555),(1485,555),(1515,925),(535,930)],fill=(12,20,16,255))
+              # POV and close-up bezel screens are transparent windows for the
+              # live Flutter equipment UI, not baked-in magenta placeholder pixels.
+              elif asset_id=="pov_terminal":
+                  draw.rectangle((285,575,2325,1040),fill=(0,0,0,0))
+              elif asset_id=="display_bezel":
+                  draw.rectangle((38,30,475,256),fill=(0,0,0,0))
+              bbox=im.getchannel("A").getbbox()
               if bbox:
                   l,t,r,b=bbox; pad=4
                   bbox=(max(0,l-pad),max(0,t-pad),min(w,r+pad),min(h,b+pad))
@@ -87,7 +109,11 @@ jobs:
               im.save(out,"WEBP",lossless=True,method=6)
               shutil.copy2(out,runtime/name)
               digest=hashlib.sha256(out.read_bytes()).hexdigest()
-              print(f"{source} -> {name}; output={im.size}; keyed_pixels={keyed}; alpha={im.getchannel('A').getextrema()}; sha256={digest}")
+              alpha=im.getchannel("A")
+              counts=alpha.getdata()
+              zero=sum(1 for value in counts if value==0)
+              stats[name]={"size":list(im.size),"alpha_extrema":list(alpha.getextrema()),"transparent_pixels":zero,"total_pixels":im.width*im.height,"keyed_pixels":keyed,"sha256":digest}
+              print(f"{source} -> {name}; {stats[name]}")
               outputs.append({
                 "id":asset_id,"file":f"game_assets/runtime/scenes/S01_growshop/l3_occlusion/{name}",
                 "status":"approved","managedBy":"terminal_asset_integration","source":"game_assets",
@@ -100,11 +126,10 @@ jobs:
           manifest=json.loads(manifest_path.read_text())
           by_file={item.get("file"):item for item in manifest["assets"]}
           for item in outputs:
-              if item["file"] in by_file:
-                  by_file[item["file"]].update(item)
-              else:
-                  manifest["assets"].append(item)
+              if item["file"] in by_file: by_file[item["file"]].update(item)
+              else: manifest["assets"].append(item)
           manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n")
+          (root/"terminal_alpha_stats.json").write_text(json.dumps(stats,indent=2)+"\n")
           PY
       - name: Publish generated terminal assets safely to main
         run: |
@@ -112,6 +137,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add game_assets/scenes/S01_growshop/l3_occlusion/terminal_*_OK.webp game_assets/runtime/scenes/S01_growshop/l3_occlusion/terminal_*_OK.webp game_assets/runtime/manifest.json
+          git add game_assets/scenes/S01_growshop/l3_occlusion/terminal_alpha_stats.json
           git add lib/game/growshop_scene_stage.dart lib/ui/shop/dmi_growshop_screen.dart test/ui/shop/dmi_shops_screen_test.dart
           git commit -m "Integrate S01 growshop ordering terminal assets [skip ci]"
           asset_commit="$(git rev-parse HEAD)"
