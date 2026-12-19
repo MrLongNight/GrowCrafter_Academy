@@ -1234,6 +1234,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
                   MaterialPage<void>(
                     name: switch (_routes[index]) {
                       _AppRoute.dashboard => '/world',
+                      _AppRoute.sceneTransition => '/scene-transition',
                       _AppRoute.cityMap => '/city-map',
                       _AppRoute.settings => '/settings',
                       _AppRoute.growRoom => '/grow-room',
