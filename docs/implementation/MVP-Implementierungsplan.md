@@ -1,5 +1,5 @@
 # MVP-Implementierungsplan (v6 – fünf ausführbare Fachstrategien)
-**Stand: 18.12.2026 · Verbindliche Chat-Erkennung, konkrete Fachstrategien und Übergaben**
+**Stand: 19.12.2026 · Verbindliche Chat-Erkennung, konkrete Fachstrategien und Übergaben**
 > **MVP-Ziel (Release 1.0): Ein begehbarer 2D-Adult-Comic-Life-Sim im 16:9-Querformat: MVP-Kerntracks (T1, T8, T9 aus skill_tree.json) abschließbar, ein vollständiger Indoor-Grow (Keimung bis Curing) direkt an Zelt/Pflanze inkl. Vollbild-S01_growshop und S02_seedshop (Saatgut) spielbar, hardwareabhängige Smart-Controller-Alarme, KCanG-Entsorgung in S10_entsorgung, Speichern/Laden/Offline.**
 
 ## 1. Verbindliche Architektur- & Prozessentscheidungen
@@ -211,3 +211,10 @@ Jeder Fach-Chat liefert nach einem sinnvollen Arbeitspaket einen kopierbaren Rep
 5. Zentrale Koordination prüft den Nachweis, aktualisiert die eigene Zeile in Abschnitt 4 und benennt den nächsten konkreten Schritt.
 
 Bei Scope-Konflikt, fehlender Berechtigung, unklarer Spezifikation oder notwendiger Nutzeraktion nicht improvisieren. Status auf `BLOCKIERT` oder `WARTET_AUF_NUTZER` setzen und die konkrete Ursache nennen.
+
+
+## 8. Koordinationsjournal — belegte Änderungen
+
+| Datum | Bereich | Änderung | Nachweis |
+| --- | --- | --- | --- |
+| 19.12.2026 | WORLD-03 / S01_growshop / l3_occlusion | Neu eingestelltes Terminal-Bezel-WebP nach dem vorhandenen Benennungsschema vereinheitlicht: `file_00000000fd108210a61401e8b0352190.webp` → `terminal_display_bezel_02_trans_OK.webp`. Die vorhandene Datei `terminal_display_bezel_trans_OK.webp` bleibt unverändert bestehen. | Commit `433e6bbdc9e6a63adce1eabe2d0a331bc0e342fa`; Zielpfad im Repository geprüft. |
