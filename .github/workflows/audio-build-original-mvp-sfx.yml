@@ -41,7 +41,8 @@ jobs:
             --only tent_zipper_open_short --only tent_zipper_open_long \
             --only tent_zipper_close_short --only tent_zipper_close_long \
             --only ui_confirm --only ui_error --only level_up \
-            --only plant_seed --only water_splash --only fan_switch \\\n            --only phone_ping --only flashlight_click --only paper_bag_rustle --only coin_clink
+            --only plant_seed --only water_splash --only fan_switch \\
+            --only phone_ping --only flashlight_click --only paper_bag_rustle --only coin_clink
       - name: Attach source and output hashes to QA metadata
         run: python tool/assets/generate_original_mvp_sfx.py --output-dir game_assets/audio/sfx --attach-provenance
       - name: Build one compact listening probe
@@ -63,6 +64,10 @@ jobs:
             game_assets/audio/sfx/plant_seed_oneshot_QA.ogg
             game_assets/audio/sfx/water_splash_oneshot_QA.ogg
             game_assets/audio/sfx/fan_switch_oneshot_QA.ogg
+            game_assets/audio/sfx/phone_ping_oneshot_QA.ogg
+            game_assets/audio/sfx/flashlight_click_oneshot_QA.ogg
+            game_assets/audio/sfx/paper_bag_rustle_oneshot_QA.ogg
+            game_assets/audio/sfx/coin_clink_oneshot_QA.ogg
           )
           : > "$probe/list.txt"
           for i in "${!files[@]}"; do
