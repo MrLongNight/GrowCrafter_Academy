@@ -232,7 +232,9 @@ void main() {
     );
   });
 
-  test('removing a replaced product cannot remove the newer slot owner', () {
+  test(
+    'removing a replaced product cannot remove the newer slot owner',
+    () {
     final now = DateTime.utc(2026, 12, 16, 10);
     var state = GameState.initial(nowUtc: now, rng: SeededRng(54));
     state = state.copyWith(
@@ -263,7 +265,9 @@ void main() {
     );
     expect(replacement.succeeded, isTrue);
     expect(
-      replacement.state.room.equipment.items['lamp']?.attributes['sourceProductId'],
+      replacement.state.room.equipment.items['lamp']?.attributes[
+        'sourceProductId'
+      ],
       'led_t1_02',
     );
 
@@ -274,7 +278,9 @@ void main() {
     expect(staleRemoval.succeeded, isFalse);
     expect(staleRemoval.failure, GrowshopFailure.notInstalled);
     expect(
-      staleRemoval.state.room.equipment.items['lamp']?.attributes['sourceProductId'],
+      staleRemoval.state.room.equipment.items['lamp']?.attributes[
+        'sourceProductId'
+      ],
       'led_t1_02',
     );
 
@@ -283,7 +289,10 @@ void main() {
       productId: 'led_t1_02',
     );
     expect(currentRemoval.succeeded, isTrue);
-    expect(currentRemoval.state.room.equipment.items.containsKey('lamp'), isFalse);
+    expect(
+      currentRemoval.state.room.equipment.items.containsKey('lamp'),
+      isFalse,
+    );
   });
 
   test(
