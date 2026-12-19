@@ -50,6 +50,17 @@ void main() {
       expect(player.advance(Duration.zero), C01Pose.neutral);
     });
 
+    test('jump preview lifts the body and returns to neutral', () {
+      final player = C01AnimationPlayer();
+
+      expect(player.playAction('jump'), isTrue);
+      final airborne = player.advance(const Duration(milliseconds: 450));
+      expect(airborne.bodyBob, greaterThan(0.1));
+      expect(airborne.leftArm, isNot(0));
+      player.advance(const Duration(seconds: 1));
+      expect(player.isActionPlaying, isFalse);
+    });
+
     test('blends into an action and back to the persistent locomotion', () {
       final clip = C01AnimationClip(
         id: 'blend_test',
@@ -249,6 +260,7 @@ void main() {
         'carry',
         'place',
         'celebrate',
+        'jump',
         'react',
       ]),
     );
