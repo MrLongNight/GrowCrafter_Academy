@@ -149,7 +149,8 @@ testWidgets('animates the C01 preview while character selection is open', (
 
     expect(find.byKey(const Key('c01-editor-mode-toggle')), findsNothing);
     await tester.tap(find.byKey(const Key('open-c01-rig-editor')));
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
 
     expect(find.byKey(const Key('character-selection-game-screen')), findsOneWidget);
     expect(find.byKey(const Key('c01-editor-run')), findsOneWidget);
@@ -161,7 +162,7 @@ testWidgets('animates the C01 preview while character selection is open', (
     expect(find.byKey(const Key('c01-editor-export')), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('open-c01-rig-editor')));
-    await tester.pumpAndSettle();
+    await tester.pump();
     expect(find.byKey(const Key('c01-editor-run')), findsNothing);
     expect(find.byKey(const Key('character-selection-continue')), findsOneWidget);
   });
