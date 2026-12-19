@@ -1,5 +1,5 @@
 # Build-only check: compiles the pinned native CPU engine; never downloads model weights or generates audio.
-name: Qwen3-TTS native CPU engine build
+name: "TTS · Native CPU Engine Build"
 
 on:
   push:
@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   cpu-engine-build:
-    name: Compile qwentts.cpp for native CPU inference
+    name: TTS · Compile Native CPU Inference Engine
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
