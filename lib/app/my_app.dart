@@ -113,6 +113,7 @@ enum _AppRoute {
   harvest,
   academy,
   journal,
+  debugMenu,
 }
 
 const _characterPresetIds = <String>{
