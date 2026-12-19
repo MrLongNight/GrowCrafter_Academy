@@ -1,0 +1,44 @@
+{
+  "terminal_display_bezel_trans_OK.webp": {
+    "size": [
+      2593,
+      1447
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "transparent_pixels": 2878650,
+    "total_pixels": 3752071,
+    "keyed_pixels": 2665076,
+    "sha256": "fd27d0ac746dd9c85d217088a772522744276929aca812032e1d3d52c4de315b"
+  },
+  "terminal_wall_trans_OK.webp": {
+    "size": [
+      1116,
+      1350
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "transparent_pixels": 499122,
+    "total_pixels": 1506600,
+    "keyed_pixels": 52970,
+    "sha256": "67b944ca5ec42006f777772f80522dde42f90faefa04548ab80bdd84dd53c896"
+  },
+  "terminal_pov_trans_OK.webp": {
+    "size": [
+      1500,
+      1474
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "transparent_pixels": 1026964,
+    "total_pixels": 2211000,
+    "keyed_pixels": 79579,
+    "sha256": "42a1efa397130571ae80f7a0a6e399402556c92cefd9e8756610a83a3607f60e"
+  }
+}
