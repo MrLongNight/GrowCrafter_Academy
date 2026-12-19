@@ -377,12 +377,10 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
             fit: StackFit.expand,
             children: [
               const ColoredBox(color: Color(0xFF10251C)),
-              Positioned(
-                left: 0.085,
-                top: 0.115,
-                right: 0.085,
-                bottom: 0.12,
-                child: const ColoredBox(color: Color(0xFF10251C)),
+              const FractionallySizedBox(
+                widthFactor: 0.83,
+                heightFactor: 0.765,
+                child: ColoredBox(color: Color(0xFF10251C)),
               ),
               Image.asset(
                 'game_assets/runtime/scenes/S01_growshop/l3_occlusion/terminal_display_bezel_trans_OK.webp',
