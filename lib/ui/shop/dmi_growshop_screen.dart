@@ -550,6 +550,11 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
               key: const Key('dmi-growshop-walker'),
               characterLabel: l10n.menu_subtitle,
               child: stage,
+              foreground: GrowshopSceneForeground(
+                registry: data.registry,
+                hourOfDay: hourOfDay,
+                animate: widget.animateScene,
+              ),
               onInteraction: (interaction) =>
                   widget.onGameplayInteraction?.call(interaction) ?? true,
               hotspots: hotspots,

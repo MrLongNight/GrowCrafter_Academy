@@ -125,10 +125,7 @@ void main() {
     tester,
   ) async {
     final registry = await loadRegistry();
-    for (final size in [
-      const Size(390, 844),
-      const Size(1024, 768),
-    ]) {
+    for (final size in [const Size(390, 844), const Size(1024, 768)]) {
       await tester.view.setPhysicalSize(size);
       await tester.view.setDevicePixelRatio(1);
       await tester.pumpWidget(
