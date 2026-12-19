@@ -251,6 +251,7 @@ void main() {
       expect(tester.takeException(), isNull);
     }
     tester.view.resetPhysicalSize();
+    tester.view.resetDevicePixelRatio();
   });
 
   testWidgets('S01 renders counter occlusion and L3/L4 above the player', (
