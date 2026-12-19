@@ -25,25 +25,21 @@ jobs:
           import csv,re
           from pathlib import Path
           rows=list(csv.DictReader(open('/tmp/free-sfx/CATALOG.csv',newline='',encoding='utf-8')))
-          # Keep practical foley, UI, object interactions, water, mechanisms and outdoor ambience.
-          rx=re.compile(r'foot|step|walk|shoe|zipper|zip\b|water|splash|pour|plant|soil|dirt|spray|hose|fan|motor|machine|switch|button|click|confirm|error|alert|ui|coin|paper|bag|book|page|glass|bottle|metal|bin|trash|dog|bark|bird|pigeon|cricket|park|forest|wind|rain|ambient|ambience|cloth|fabric|door|lock|key|pickup|rustle|leaf|gravel|wood|concrete|laminate|phone|notification|ping|whistle|comedy|impact',re.I)
-          exclude=re.compile(r'gun|weapon|shoot|rifle|pistol|sword|explosion|combat|music|song|loop.*beat',re.I)
-          chosen=[]
-          for r in rows:
-              p=r['path']
-              if not p.startswith('sounds/') or not rx.search(p) or exclude.search(p):
-                  continue
-              # Keep reasonable one-shots and loops; avoid huge recordings.
-              try: dur=float(r.get('duration_s') or 0)
-              except: dur=0
-              if dur>45: continue
-              chosen.append(r)
-          # Bound first import to a manageable but useful batch.
-          chosen=chosen[:180]
-          if not chosen: raise SystemExit('No matching catalog entries.')
-          Path('/tmp/free-sfx/selected_paths.txt').write_text('\n'.join(r['path'] for r in chosen)+'\n')
-          Path('/tmp/free-sfx/selected_sources.txt').write_text('\n'.join(sorted({r['source'] for r in chosen}))+'\n')
-          print(f"Catalog entries: {len(rows)}; selected: {len(chosen)}; sources: {', '.join(sorted({r['source'] for r in chosen}))}")
+          # Target the game-specific gaps found in AUDIO_INVENTORY: gravel/wood steps,
+          # seed planting, watering can, phone-style pings, coins and park wildlife.
+          patterns=[
+            re.compile(r'^sounds/plinkfx/footstep/step-(?:gravel|wood)-[1-4]\\.wav$',re.I),
+            re.compile(r'^sounds/plinkfx/farm/(?:plant-seed|watering-can)-[1-4]\\.wav$',re.I),
+            re.compile(r'^sounds/plinkfx/creature/dog-bark-[1-4]\\.wav$',re.I),
+            re.compile(r'^sounds/plinkfx/nature/(?:bird-chirp|leaf-rustle)-[1-4]\\.wav$',re.I),
+            re.compile(r'^sounds/plinkfx/pickup/coin-[1-4]\\.wav$',re.I),
+            re.compile(r'^sounds/plinkfx/alert/radar-ping-[1-4]\\.wav$',re.I),
+          ]
+          chosen=[r for r in rows if any(p.search(r['path']) for p in patterns)]
+          if not chosen: raise SystemExit('No targeted plinkfx candidates found.')
+          Path('/tmp/free-sfx/selected_paths.txt').write_text('\\n'.join(r['path'] for r in chosen)+'\\n')
+          Path('/tmp/free-sfx/selected_sources.txt').write_text('plinkfx\\n')
+          print(f"Catalog entries: {len(rows)}; targeted WAV candidates: {len(chosen)}")
           for r in chosen: print(f"{r['path']} | {r['duration_s']}s | {r['sample_rate']}Hz")
           PY
       - name: Fetch only selected source files and their license notices
