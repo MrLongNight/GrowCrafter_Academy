@@ -524,7 +524,7 @@ void main() {
     await tester.pump();
 
     final counter = tester.getRect(
-      find.byKey(const Key('s01-hotspot-counter')),
+      find.byKey(const Key('s01-hotspot-terminal')),
     );
     final tent = tester.getRect(find.byKey(const Key('s01-hotspot-tents')));
     final door = tester.getRect(find.byKey(const Key('s01-hotspot-seedshop')));
