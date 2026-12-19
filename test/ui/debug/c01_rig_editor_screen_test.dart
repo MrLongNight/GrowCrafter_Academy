@@ -6,7 +6,7 @@ void main() {
   testWidgets('C01 editor uses the character-selection rig and requested controls', (
     tester,
   ) async {
-    tester.view.physicalSize = const Size(900, 760);
+    tester.view.physicalSize = const Size(900, 400);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
@@ -60,6 +60,15 @@ void main() {
     expect(find.byKey(const Key('c01-editor-layer-correction')), findsOneWidget);
     expect(find.byKey(const Key('c01-editor-selected-part')), findsOneWidget);
     expect(find.byKey(const Key('c01-editor-export')), findsOneWidget);
+
+    final stageRect = tester.getRect(
+      find.byKey(const Key('c01-editor-character-stage')),
+    );
+    final modeRect = tester.getRect(
+      find.byKey(const Key('c01-editor-mode-toggle')),
+    );
+    expect(stageRect.width, greaterThan(stageRect.height));
+    expect(modeRect.left, greaterThanOrEqualTo(stageRect.right - 1));
     expect(find.byKey(const Key('c01-bone-highlight-pelvis')), findsNothing);
 
     await tester.tap(find.byKey(const Key('c01-editor-mode-toggle')));
