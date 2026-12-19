@@ -110,19 +110,12 @@ jobs:
           else
             echo "TTS_MANIFEST=audio/voice_samples/tts_benchmark_jobs.json" >> "$GITHUB_ENV"
           fi
-      - name: Restore successful per-job audio cache
-        uses: actions/cache@v4
-        with:
-          path: .tts-cache
-          key: qwen3-tts-cpu-q4-v1-${{ inputs.benchmark_scope }}-${{ hashFiles('audio/voice_samples/tts_benchmark_jobs.json', 'audio/voice_samples/tts_cpu_preflight.json') }}-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: |
-            qwen3-tts-cpu-q4-v1-${{ inputs.benchmark_scope }}-${{ hashFiles('audio/voice_samples/tts_benchmark_jobs.json', 'audio/voice_samples/tts_cpu_preflight.json') }}-
       - name: Generate selected matrix through persistent CPU backend
         run: |
           python audio/voice_samples/tts_action_runner.py \
             --manifest "$TTS_MANIFEST" \
             --backend python audio/voice_samples/qwentts_cpp_backend.py \
-            --backend-persistent --output-dir tts-output --cache-dir .tts-cache --logs-dir tts-logs
+            --backend-persistent --no-resume --output-dir tts-output --cache-dir .tts-cache --logs-dir tts-logs
       - name: Print measured CPU generation speed
         run: |
           python - <<'PY'
