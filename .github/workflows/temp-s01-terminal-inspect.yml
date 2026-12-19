@@ -1,4 +1,5 @@
 name: TEMP · Inspect S01 terminal source images
+# Triggered once the temporary workflow is present on main.
 on:
   push:
     branches: [main]
