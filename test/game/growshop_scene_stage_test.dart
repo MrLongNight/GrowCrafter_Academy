@@ -132,7 +132,9 @@ void main() {
     }
     for (var index = 1; index <= 12; index++) {
       expect(
-        find.byKey(Key('s01-l2-counter-prop-${index.toString().padLeft(2, '0')}')),
+        find.byKey(
+          Key('s01-l2-counter-prop-${index.toString().padLeft(2, '0')}'),
+        ),
         findsOneWidget,
       );
     }
@@ -146,7 +148,9 @@ void main() {
     }
     for (var index = 1; index <= 6; index++) {
       expect(
-        find.byKey(Key('s01-l2-floor-prop-${index.toString().padLeft(2, '0')}')),
+        find.byKey(
+          Key('s01-l2-floor-prop-${index.toString().padLeft(2, '0')}'),
+        ),
         findsOneWidget,
       );
     }
@@ -451,14 +455,13 @@ void main() {
     final shopkeeper = tester.widget<Image>(
       find.byKey(const Key('s01-l2-shopkeeper-body')),
     );
-    final drink = tester.widget<Image>(
-      find.byKey(const Key('s01-l2-mug-03')),
-    );
+    final drink = tester.widget<Image>(find.byKey(const Key('s01-l2-mug-03')));
 
     expect(
       (tent.image as AssetImage).assetName,
       contains('tent_demo_01_trans'),
     );
+    expect(find.byKey(const Key('s01-l2-animated-prop-dwc')), findsNothing);
     expect(
       (customer.image as AssetImage).assetName,
       contains('customers_a_03'),
@@ -529,4 +532,97 @@ void main() {
     expect(door.top, closeTo(0.39 * 720, 0.5));
     expect(tester.takeException(), isNull);
   });
+  testWidgets('S01 closed tent hides its DWC bucket and glow', (
+    tester,
+  ) async {
+    final registry = await loadRegistry();
+    await tester.view.setPhysicalSize(const Size(1280, 720));
+    await tester.view.setDevicePixelRatio(1);
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: SizedBox(
+          width: 1280,
+          height: 720,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              GrowshopSceneStage(
+                registry: registry,
+                hourOfDay: 12,
+                catalogueLabel: 'Katalog',
+                tentsLabel: 'Growzelte',
+                seedshopLabel: 'Seedshop',
+                tentDemoVariant: 1,
+                animate: false,
+              ),
+              GrowshopSceneForeground(
+                registry: registry,
+                hourOfDay: 12,
+                tentLightsOn: false,
+                animate: false,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+
+    expect(find.byKey(const Key('s01-l2-animated-prop-dwc')), findsNothing);
+    expect(find.byKey(const Key('s01-l4-tent-light')), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('S01 runtime fits smartphone and tablet viewports', (
+    tester,
+  ) async {
+    final registry = await loadRegistry();
+    const viewports = [Size(390, 844), Size(1024, 768)];
+    for (final viewport in viewports) {
+      await tester.view.setPhysicalSize(viewport);
+      await tester.view.setDevicePixelRatio(1);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: SizedBox(
+            width: viewport.width,
+            height: viewport.height,
+            child: WalkerCharacter(
+              characterSprite: const SizedBox.shrink(),
+              walkablePolygon: const [
+                Offset(0.03, 0.78),
+                Offset(0.97, 0.78),
+                Offset(1, 0.98),
+                Offset(0, 0.98),
+              ],
+              child: GrowshopSceneStage(
+                registry: registry,
+                hourOfDay: 15,
+                catalogueLabel: 'Katalog',
+                tentsLabel: 'Growzelte',
+                seedshopLabel: 'Seedshop',
+                animate: false,
+              ),
+              foreground: GrowshopSceneForeground(
+                registry: registry,
+                hourOfDay: 15,
+                animate: false,
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+
+      expect(find.byKey(const Key('s01-growshop-stage')), findsOneWidget);
+      expect(
+        find.byKey(const Key('s01-growshop-foreground')),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull);
+    }
+    await tester.view.resetPhysicalSize();
+  });
+
 }

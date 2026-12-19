@@ -539,16 +539,17 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
       ),
     ];
     return [
-      for (final item in placements)
-        if (_placeFrame(
-              item.$1,
-              item.$3,
-              rect,
-              key: Key('s01-l2-animated-prop-' + item.$2),
-              reducedMotion: reducedMotion,
-            )
-            case final Widget sprite)
-          sprite,
+      for (var index = 0; index < placements.length; index++)
+        if (index != 0 || widget.tentDemoVariant.clamp(1, 2).toInt() == 2)
+          if (_placeFrame(
+                placements[index].$1,
+                placements[index].$3,
+                rect,
+                key: Key('s01-l2-animated-prop-' + placements[index].$2),
+                reducedMotion: reducedMotion,
+              )
+              case final Widget sprite)
+            sprite,
     ];
   }
 
@@ -788,6 +789,7 @@ class GrowshopSceneForeground extends StatefulWidget {
     this.discoMode = false,
     this.doorOpen = false,
     this.fxVariant = 0,
+    this.tentLightsOn = true,
     super.key,
   });
 
@@ -811,6 +813,9 @@ class GrowshopSceneForeground extends StatefulWidget {
 
   /// Explicit selection among approved static FX variants.
   final int fxVariant;
+
+  /// Enables the tent glow only while the tent is active.
+  final bool tentLightsOn;
 
   @override
   State<GrowshopSceneForeground> createState() =>
@@ -934,7 +939,9 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
             'lights_ceiling_disco_b_full.webp',
           ][variant % 2]
         : 'lights_ceiling_on_full.webp';
-    final tent = widget.discoMode
+    final String? tent = !widget.tentLightsOn
+        ? null
+        : widget.discoMode
         ? [
             'tent_magenta_flare_a_full.webp',
             'tent_magenta_flare_b_full.webp',
@@ -995,9 +1002,10 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
             if (_screenFx(ceiling, key: const Key('s01-l4-ceiling-light'))
                 case final Widget ceilingLayer)
               ceilingLayer,
-            if (_screenFx(tent, key: const Key('s01-l4-tent-light'))
-                case final Widget tentLayer)
-              tentLayer,
+            if (tent != null)
+              if (_screenFx(tent, key: const Key('s01-l4-tent-light'))
+                  case final Widget tentLayer)
+                tentLayer,
             if (windowFx != null)
               if (_screenFx(
                     windowFx,
