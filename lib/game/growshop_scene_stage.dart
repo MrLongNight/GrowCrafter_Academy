@@ -347,26 +347,42 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
   }
 
   List<Widget> _counterProps(Rect rect) => [
-    for (var index = 1; index <= 12; index++)
-      if (_placeFile(
-            'counter_props_s_' + _twoDigits(index) + '_trans.webp',
-            Rect.fromLTWH(0.245 + (index - 1) * 0.021, 0.61, 0.021, 0.055),
-            rect,
-            key: Key('s01-l2-counter-prop-' + _twoDigits(index)),
-          )
-          case final Widget sprite)
-        sprite,
-  ];
+    const placements = <Rect>[
+      Rect.fromLTWH(0.240, 0.535, 0.032, 0.085), // Tablet register.
+      Rect.fromLTWH(0.274, 0.555, 0.021, 0.065), // Flyer/sticker stand.
+      Rect.fromLTWH(0.297, 0.565, 0.019, 0.055), // Tester jar.
+      Rect.fromLTWH(0.318, 0.575, 0.018, 0.045), // Card terminal.
+      Rect.fromLTWH(0.338, 0.535, 0.026, 0.085), // Demo clip fan.
+      Rect.fromLTWH(0.366, 0.565, 0.022, 0.055), // Digital scale.
+      Rect.fromLTWH(0.390, 0.565, 0.022, 0.055), // Plant-tie basket.
+      Rect.fromLTWH(0.414, 0.565, 0.022, 0.055), // Receipt printer.
+      Rect.fromLTWH(0.438, 0.555, 0.021, 0.065), // Paper bags.
+      Rect.fromLTWH(0.461, 0.555, 0.019, 0.065), // Pen holder.
+      Rect.fromLTWH(0.482, 0.565, 0.018, 0.055), // Sanitizer.
+      Rect.fromLTWH(0.430, 0.120, 0.070, 0.140), // Hanging lamp shade.
+    ];
+    return [
+      for (var index = 1; index <= placements.length; index++)
+        if (_placeFile(
+              'counter_props_s_' + _twoDigits(index) + '_trans.webp',
+              placements[index - 1],
+              rect,
+              key: Key('s01-l2-counter-prop-' + _twoDigits(index)),
+            )
+            case final Widget sprite)
+          sprite,
+    ];
+  }
 
   List<Widget> _smallProps(Rect rect) => [
     for (var index = 1; index <= 20; index++)
       if (_placeFile(
             'counter_small_props_' + _twoDigits(index) + '_trans.webp',
             Rect.fromLTWH(
-              0.245 + ((index - 1) % 10) * 0.026,
-              index <= 10 ? 0.625 : 0.585,
-              0.024,
-              0.035,
+              0.245 + ((index - 1) % 10) * 0.025,
+              (index - 1) ~/ 10 == 0 ? 0.625 : 0.645,
+              0.021,
+              0.018,
             ),
             rect,
             key: Key('s01-l2-counter-small-prop-' + _twoDigits(index)),
@@ -376,16 +392,26 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
   ];
 
   List<Widget> _floorProps(Rect rect) => [
-    for (var index = 1; index <= 6; index++)
-      if (_placeFile(
-            'floor_props_' + _twoDigits(index) + '_trans.webp',
-            Rect.fromLTWH(0.54 + (index - 1) * 0.073, 0.82, 0.07, 0.13),
-            rect,
-            key: Key('s01-l2-floor-prop-' + _twoDigits(index)),
-          )
-          case final Widget sprite)
-        sprite,
-  ];
+    const placements = <Rect>[
+      Rect.fromLTWH(0.180, 0.800, 0.130, 0.150), // Soil sacks on pallet.
+      Rect.fromLTWH(0.800, 0.800, 0.120, 0.150), // Delivery boxes and dolly.
+      Rect.fromLTWH(0.030, 0.820, 0.100, 0.130), // Fabric-pot crate.
+      Rect.fromLTWH(0.930, 0.780, 0.050, 0.170), // Umbrella stand by door.
+      Rect.fromLTWH(0.530, 0.820, 0.100, 0.130), // Filter-roll stool.
+      Rect.fromLTWH(0.660, 0.820, 0.120, 0.130), // Flex-duct shipping carton.
+    ];
+    return [
+      for (var index = 1; index <= placements.length; index++)
+        if (_placeFile(
+              'floor_props_' + _twoDigits(index) + '_trans.webp',
+              placements[index - 1],
+              rect,
+              key: Key('s01-l2-floor-prop-' + _twoDigits(index)),
+            )
+            case final Widget sprite)
+          sprite,
+    ];
+  }
 
   List<Widget> _posters(Rect rect) {
     final leftIndex = widget.posterLeftIndex.clamp(5, 8).toInt();
@@ -698,9 +724,9 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
                       case final Widget counterOcclusion)
                     counterOcclusion,
                   ..._counterProps(rect),
+                  ..._drinks(rect, reducedMotion),
                   ..._smallProps(rect),
                   if (_cat(rect, reducedMotion) case final Widget cat) cat,
-                  ..._drinks(rect, reducedMotion),
                   if (widget.onTapTents != null)
                     _hotspot(
                       stageRect: rect,
