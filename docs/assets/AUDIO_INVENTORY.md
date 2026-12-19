@@ -8,32 +8,27 @@
 
 ## 0. Die zwei entscheidenden Zahlen
 
-**14 von 18 geplanten MVP-Audio-Dateien vorhanden · 4 fehlen noch.**
+**Vollständiger Spiel-Audio-Mindestbedarf: 48 Dateien. 14 vorhanden, 34 fehlen.**
 
-| Kennzahl | Anzahl |
-|---|---:|
-| Benötigte QA-Dateien laut aktuellem MVP-Soll | **18** |
-| Bereits als passende QA-Dateien registriert | **14** |
-| **Noch fehlende QA-Dateien** | **4** |
-| Davon fehlend: Laminat-Footsteps | **2** |
-| Davon fehlend: Kies-Footsteps | **2** |
-| Davon bereits vorhanden: projekt-eigene SFX | **10** |
-| Davon bereits vorhanden: Holz-/Beton-Footsteps | **4** |
-| Für Runtime freigegeben | **0** |
+| Kennzahl | Soll | Ist als QA registriert | Fehlend |
+|---|---:|---:|---:|
+| One-Shot-Dateien | **39** | **14** | **25** |
+| Szenen-Ambiences (Loops) | **9** | **0** | **9** |
+| **Gesamter Datei-Sollbestand** | **48** | **14** | **34** |
 
-**Rechenbasis:** 10 projekt-eigene SFX + 8 Footstep-Dateien (2 Takes je Material: Holz, Beton, Laminat, Kies) = 18. Vorhanden sind 10 + 4 = 14; es fehlen 2 Laminat- und 2 Kies-Takes. Die 180 importierten WAV-Rohdateien sind ungeprüfte Quellenkandidaten und werden nicht als passende Spielsounds mitgezählt.
+Die vollständige, szenenübergreifende Liste mit IDs, Auslösern, Varianten, Ist-/Fehlbestand und Belegen steht in **[AUDIO_REQUIREMENTS_MASTER.md](AUDIO_REQUIREMENTS_MASTER.md)**. Diese Datei ist ab jetzt die führende Soll-Liste; diese Inventardatei bleibt das Bestands-/QA-Protokoll.
 
-**Reichweite:** Diese Zahlen gelten für den ausdrücklich definierten MVP-Sollbestand aus `AUDIO_SPEC.md`. Zusätzlich in S05/S06/S08-Guides dokumentierte spätere Ereignisse sind darin nicht enthalten und werden separat geführt, bis ihre Runtime-Aktivierung und Audio-Bedarfe verbindlich sind.
+**Wichtig:** Die 14 vorhandenen Dateien sind QA-Kandidaten, nicht hör- oder runtime-freigegeben. Runtime-Freigaben: **0**. Die 180 importierten WAV-Rohdateien sind ungeprüfte Quellenkandidaten und zählen bis zur Einzelprüfung nicht als erfüllter Sollbestand. Musik/Radio und Voice/TTS bleiben als separate Medienbestände mit eigener Track-/Dialogliste geführt.
 
 ## 1. Kurzüberblick
 
 | Kennzahl | Stand |
 |---|---:|
-| MVP-QA-Dateien im zentralen SFX-Register | **14 von 18** |
+| QA-Dateien im zentralen SFX-Register | **14 von 48 Soll-Dateien** |
 | Davon projekt-eigene Synthese-SFX | 10 |
 | Davon Footsteps aus Kenney Impact Sounds (CC0-1.0) | 4 |
 | Nutzer-Hörfreigaben | **0** |
-| Noch fehlende MVP-QA-Dateien | **4** |
+| Noch fehlende Dateien laut vollständiger Spiel-Soll-Liste | **34** |
 | Freigegebene SFX in Runtime | **0** |
 | Im AudioService definierte Cue-Familien | 10 |
 | Zusätzliche Runtime-Feedback-Lücken mit vorhandenen Cue-Familien | siehe Abschnitt 4 |
@@ -152,10 +147,10 @@ Diese Ereignisse sind nicht Teil der aktuell belegten aktiven AudioCue-Callsites
 
 Diese Liste ist bewusst keine Produktionsliste. Dokumentierte Requisiten oder denkbare Geräusche werden nicht automatisch zu benötigten Sounds.
 
-## 7. Nicht Bestandteil von AUDIO-02-A01
+## 7. Separate Medienbestände
 
-- Musik, Radio, Soundtrack, Jingles, TTS/Voice.
-- Ambience-Loops, Roomtones und dauerhafte Lüfter-/Gerätemotor-Loops (laut v6 außerhalb dieses Workstreams).
+- Musik/Radio und TTS/Voice werden nicht in den 48 SFX-/Ambience-Dateien mitgezählt. Sie benötigen eigene Track- und Dialog-Soll-Listen.
+- Dauerhafte Geräte-/Motor-Loops sind nicht als One-Shots zu zählen; relevante Szenen-Ambiences stehen bereits in AUDIO_REQUIREMENTS_MASTER.md.
 - Sounds für reine UI-Klicks, Tabs, Slider, passive Statuswechsel oder Simulations-Ticks.
 - Sounds für Szenen/Hotspots, die noch nicht aktiv sind und keinen bestätigten Interaktionsvertrag haben.
 - Ungeprüfte historische Dateien ohne eindeutigen Dateipfad, Hash und Lizenznachweis.
