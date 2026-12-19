@@ -222,8 +222,7 @@ class _C01CharacterRigV3WidgetState extends State<C01CharacterRigV3Widget> {
           spriteId: spriteId,
           zIndex:
               widget.editorLayers[id] ??
-              (bone['editor_z_index'] as num?)?.toInt() ??
-              C01RigAssembly.zIndexFor(id, (bone['z_index'] as num).toInt()),
+              (bone['z_index'] as num).toInt(),
           pivot: pivot,
           attachOnParent: attach,
           tint: tint,
@@ -334,7 +333,16 @@ class _C01CharacterRigV3WidgetState extends State<C01CharacterRigV3Widget> {
         _spriteRoot + file,
         fit: BoxFit.fill,
         filterQuality: FilterQuality.medium,
-        errorBuilder: (context, error, stackTrace) => const SizedBox.shrink(),
+        errorBuilder: (context, error, stackTrace) => ColoredBox(
+          color: const Color(0xFF8B2525),
+          child: Center(
+            child: Text(
+              'Sprite fehlt: ${file.split('/').last}',
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: Color(0xFFFFFFFF), fontSize: 8),
+            ),
+          ),
+        ),
       );
       if (bone.tint != null) {
         image = ColorFiltered(
