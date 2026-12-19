@@ -348,17 +348,17 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
 
   List<Widget> _counterProps(Rect rect) {
     const placements = <Rect>[
-      Rect.fromLTWH(0.240, 0.535, 0.032, 0.085), // Tablet register.
-      Rect.fromLTWH(0.274, 0.555, 0.021, 0.065), // Flyer/sticker stand.
-      Rect.fromLTWH(0.297, 0.565, 0.019, 0.055), // Tester jar.
-      Rect.fromLTWH(0.318, 0.575, 0.018, 0.045), // Card terminal.
-      Rect.fromLTWH(0.338, 0.535, 0.026, 0.085), // Demo clip fan.
-      Rect.fromLTWH(0.366, 0.565, 0.022, 0.055), // Digital scale.
-      Rect.fromLTWH(0.390, 0.565, 0.022, 0.055), // Plant-tie basket.
-      Rect.fromLTWH(0.414, 0.565, 0.022, 0.055), // Receipt printer.
-      Rect.fromLTWH(0.438, 0.555, 0.021, 0.065), // Paper bags.
-      Rect.fromLTWH(0.461, 0.555, 0.019, 0.065), // Pen holder.
-      Rect.fromLTWH(0.482, 0.565, 0.018, 0.055), // Sanitizer.
+      Rect.fromLTWH(0.240, 0.575, 0.032, 0.085), // Tablet register.
+      Rect.fromLTWH(0.274, 0.595, 0.021, 0.065), // Flyer/sticker stand.
+      Rect.fromLTWH(0.297, 0.605, 0.019, 0.055), // Tester jar.
+      Rect.fromLTWH(0.318, 0.615, 0.018, 0.045), // Card terminal.
+      Rect.fromLTWH(0.338, 0.575, 0.026, 0.085), // Demo clip fan.
+      Rect.fromLTWH(0.366, 0.605, 0.022, 0.055), // Digital scale.
+      Rect.fromLTWH(0.390, 0.605, 0.022, 0.055), // Plant-tie basket.
+      Rect.fromLTWH(0.414, 0.605, 0.022, 0.055), // Receipt printer.
+      Rect.fromLTWH(0.438, 0.595, 0.021, 0.065), // Paper bags.
+      Rect.fromLTWH(0.461, 0.595, 0.019, 0.065), // Pen holder.
+      Rect.fromLTWH(0.482, 0.605, 0.018, 0.055), // Sanitizer.
       Rect.fromLTWH(0.430, 0.120, 0.070, 0.140), // Hanging lamp shade.
     ];
     return [
