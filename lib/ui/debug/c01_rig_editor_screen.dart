@@ -339,7 +339,10 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
                       width: 70,
                       child: TextField(
                         controller: _offsetYController,
-                        keyboardType: const TextInputType.numberWithOptions(decimal: true, signed: true),
+                        keyboardType: const TextInputType.numberWithOptions(
+                          decimal: true,
+                          signed: true,
+                        ),
                         decoration: const InputDecoration(labelText: 'Y px'),
                         onChanged: _setOffsetY,
                       ),
