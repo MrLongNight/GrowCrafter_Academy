@@ -1,3 +1,4 @@
+# Build-only check: compiles the pinned native CPU engine; never downloads model weights or generates audio.
 name: Qwen3-TTS native CPU engine build
 
 on:
