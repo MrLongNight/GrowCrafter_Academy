@@ -268,6 +268,7 @@ void main() {
     Future<void> pumpForeground({
       GrowshopSceneWeather weather = GrowshopSceneWeather.clear,
       bool discoMode = false,
+      int fxVariant = 0,
     }) async {
       await tester.pumpWidget(
         MaterialApp(
@@ -280,6 +281,7 @@ void main() {
               animate: false,
               weather: weather,
               discoMode: discoMode,
+              fxVariant: fxVariant,
             ),
           ),
         ),
@@ -288,7 +290,7 @@ void main() {
     }
 
     await pumpForeground(weather: GrowshopSceneWeather.rain);
-    var rain = tester.widget<Image>(
+    final rain = tester.widget<Image>(
       find.byKey(const Key('s01-l4-window-weather-light')),
     );
     expect(
@@ -297,7 +299,7 @@ void main() {
     );
 
     await pumpForeground(weather: GrowshopSceneWeather.snow);
-    var snow = tester.widget<Image>(
+    final snow = tester.widget<Image>(
       find.byKey(const Key('s01-l4-window-weather-light')),
     );
     expect(
@@ -312,6 +314,98 @@ void main() {
     expect(
       (disco.image as AssetImage).assetName,
       contains('lights_ceiling_disco_a_full.webp'),
+    );
+
+    await pumpForeground(weather: GrowshopSceneWeather.rain, fxVariant: 2);
+    final rainVariant = tester.widget<Image>(
+      find.byKey(const Key('s01-l4-window-weather-light')),
+    );
+    expect(
+      (rainVariant.image as AssetImage).assetName,
+      contains('window_rain_streaks_c_full.webp'),
+    );
+
+    await pumpForeground(weather: GrowshopSceneWeather.snow, fxVariant: 1);
+    final snowVariant = tester.widget<Image>(
+      find.byKey(const Key('s01-l4-window-weather-light')),
+    );
+    expect(
+      (snowVariant.image as AssetImage).assetName,
+      contains('window_snow_b_full.webp'),
+    );
+
+    await pumpForeground(discoMode: true, fxVariant: 1);
+    final discoVariant = tester.widget<Image>(
+      find.byKey(const Key('s01-l4-ceiling-light')),
+    );
+    final flareVariant = tester.widget<Image>(
+      find.byKey(const Key('s01-l4-tent-light')),
+    );
+    expect(
+      (discoVariant.image as AssetImage).assetName,
+      contains('lights_ceiling_disco_b_full.webp'),
+    );
+    expect(
+      (flareVariant.image as AssetImage).assetName,
+      contains('tent_magenta_flare_b_full.webp'),
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('S01 selects explicit cat, customer, poster and tent states', (
+    tester,
+  ) async {
+    final registry = await loadRegistry();
+    await tester.view.setPhysicalSize(const Size(1280, 720));
+    await tester.view.setDevicePixelRatio(1);
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: SizedBox(
+          width: 1280,
+          height: 720,
+          child: GrowshopSceneStage(
+            registry: registry,
+            hourOfDay: 12,
+            catalogueLabel: 'Katalog',
+            tentsLabel: 'Growzelte',
+            seedshopLabel: 'Seedshop',
+            animate: false,
+            catMode: GrowshopCatMode.groomSettle,
+            customerMode: GrowshopCustomerMode.idle,
+            customerVariant: 2,
+            posterLeftIndex: 8,
+            posterRightIndex: 12,
+            tentDemoVariant: 1,
+            shopkeeperStaticState: 5,
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+
+    final tent = tester.widget<Image>(
+      find.byKey(const Key('s01-l2-tent-demo')),
+    );
+    final customer = tester.widget<Image>(
+      find.byKey(const Key('s01-l2-customer-hoodie')),
+    );
+    final cat = tester.widget<Image>(find.byKey(const Key('s01-l2-cat')));
+    final poster = tester.widget<Image>(
+      find.byKey(const Key('s01-l2-wall-poster-01')),
+    );
+    final shopkeeper = tester.widget<Image>(
+      find.byKey(const Key('s01-l2-shopkeeper-body')),
+    );
+
+    expect((tent.image as AssetImage).assetName, contains('tent_demo_01_trans'));
+    expect((customer.image as AssetImage).assetName, contains('customers_a_03'));
+    expect((cat.image as AssetImage).assetName, contains('cat_groom_settle_trans'));
+    expect((poster.image as AssetImage).assetName, contains('wall_posters_chalk_12'));
+    expect(
+      (shopkeeper.image as AssetImage).assetName,
+      contains('shopkeeper_states_b_03'),
     );
     expect(tester.takeException(), isNull);
   });
