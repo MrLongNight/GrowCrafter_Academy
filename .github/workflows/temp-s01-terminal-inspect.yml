@@ -103,15 +103,20 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add game_assets/scenes/S01_growshop/l3_occlusion/terminal_*_OK.webp game_assets/scenes/S01_growshop/l3_occlusion/terminal_processed_review.jpg game_assets/runtime/scenes/S01_growshop/l3_occlusion/terminal_*_OK.webp game_assets/runtime/manifest.json
+          git add game_assets/scenes/S01_growshop/l3_occlusion/terminal_*_OK.webp game_assets/runtime/scenes/S01_growshop/l3_occlusion/terminal_*_OK.webp game_assets/runtime/manifest.json
           git commit -m "Integrate S01 growshop ordering terminal assets [skip ci]"
+          asset_commit="$(git rev-parse HEAD)"
           for attempt in 1 2 3 4 5; do
             git fetch origin main
-            git rebase origin/main
-            if git push origin HEAD:main; then exit 0; fi
-            git rebase --abort || true
             git reset --hard origin/main
-            git cherry-pick $(git rev-parse --verify HEAD@{1}) || true
+            if ! git cherry-pick "$asset_commit"; then
+              echo "Asset integration conflicts with current main; refusing overwrite."
+              exit 1
+            fi
+            if git push origin HEAD:main; then
+              echo "Published terminal WebP assets and runtime manifest."
+              exit 0
+            fi
           done
           echo "Unable to publish terminal assets after concurrent main updates."
           exit 1
