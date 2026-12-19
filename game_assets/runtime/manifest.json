@@ -66057,6 +66057,57 @@
       "approval": "approved",
       "approvedAt": "2026-12-18T12:37:00+01:00",
       "supersedesOk": null
+    },
+    {
+      "id": "display_bezel",
+      "file": "game_assets/runtime/scenes/S01_growshop/l3_occlusion/terminal_display_bezel_trans_OK.webp",
+      "status": "approved",
+      "managedBy": "terminal_asset_integration",
+      "source": "game_assets",
+      "sourceFile": "game_assets/scenes/S01_growshop/l3_occlusion/terminal_display_bezel_trans_OK.webp",
+      "role": "scene",
+      "sha256": "2dd117163c55ec18ac8c521d835df5a1f778b0f54b982859755cf775955e9080",
+      "layer": "l3_occlusion",
+      "anchor": "bottom_center",
+      "anchorSource": "bottom_center",
+      "anchorApplied": "bottom_center",
+      "blendMode": "normal",
+      "background": "transparent",
+      "licenseVerified": false
+    },
+    {
+      "id": "wall_terminal",
+      "file": "game_assets/runtime/scenes/S01_growshop/l3_occlusion/terminal_wall_trans_OK.webp",
+      "status": "approved",
+      "managedBy": "terminal_asset_integration",
+      "source": "game_assets",
+      "sourceFile": "game_assets/scenes/S01_growshop/l3_occlusion/terminal_wall_trans_OK.webp",
+      "role": "scene",
+      "sha256": "a6991f35f37532547579eb4ef1072448b6ef8baaddddadd9c93e3a0d67e29619",
+      "layer": "l3_occlusion",
+      "anchor": "bottom_center",
+      "anchorSource": "bottom_center",
+      "anchorApplied": "bottom_center",
+      "blendMode": "normal",
+      "background": "transparent",
+      "licenseVerified": false
+    },
+    {
+      "id": "pov_terminal",
+      "file": "game_assets/runtime/scenes/S01_growshop/l3_occlusion/terminal_pov_trans_OK.webp",
+      "status": "approved",
+      "managedBy": "terminal_asset_integration",
+      "source": "game_assets",
+      "sourceFile": "game_assets/scenes/S01_growshop/l3_occlusion/terminal_pov_trans_OK.webp",
+      "role": "scene",
+      "sha256": "bca8530236ab48ff0a5e21b65ca88fae2e1627858a5b67a478ce5b71c85dd66e",
+      "layer": "l3_occlusion",
+      "anchor": "bottom_center",
+      "anchorSource": "bottom_center",
+      "anchorApplied": "bottom_center",
+      "blendMode": "normal",
+      "background": "transparent",
+      "licenseVerified": false
     }
   ]
 }
