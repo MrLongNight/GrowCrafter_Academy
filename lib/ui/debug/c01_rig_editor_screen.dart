@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:growcrafter_academy/game/c01_character_sprite.dart';
+import 'package:growcrafter_academy/game/c01_rig_geometry.dart';
 
 /// Compact editor for the exact C01 character shown in character selection.
 class C01RigEditorScreen extends StatefulWidget {
@@ -104,9 +105,8 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
         (baseOffset[1] as num).toDouble() + offset.dy,
       ];
       if (_layers.containsKey(id)) {
-        bone['z_index'] = _layers[id];
+        bone['editor_z_index'] = _layers[id];
       }
-      bone.remove('editor_z_index');
     }
     await Clipboard.setData(
       ClipboardData(text: const JsonEncoder.withIndent('  ').convert(output)),
@@ -143,7 +143,10 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
         for (final item in bones) {
           final bone = item as Map<String, dynamic>;
           final id = bone['id'] as String;
-          _baseLayers[id] = (bone['z_index'] as num).toInt();
+          _baseLayers[id] = C01RigAssembly.zIndexFor(
+            id,
+            (bone['z_index'] as num).toInt(),
+          );
         }
         if (_selectedBone == null && ids.isNotEmpty) {
           _selectedBone = ids.first;
@@ -182,27 +185,32 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
                         colors: [Color(0xFF354D3C), Color(0xFF14221D)],
                       ),
                     ),
-                    child: Center(
-                      child: Transform.scale(
-                        scale: _zoom,
-                        child: AspectRatio(
-                          aspectRatio: 260 / 760,
-                          child: C01CharacterSprite(
-                            key: _spriteKey,
-                            walking: _walking,
-                            idleAnimation: _idle,
-                            walkPhase: _runController.value * 6.28318,
-                            editorMode: _editorMode,
-                            editorOffsets: _offsets,
-                            editorLayers: _layers,
-                            onEditorSelect: _selectBone,
-                            onEditorDrag: (id, delta) {
-                              setState(() {
-                                _selectedBone = id;
-                                _offsets[id] =
-                                    (_offsets[id] ?? Offset.zero) + delta;
-                              });
-                            },
+                    child: ClipRect(
+                      child: Center(
+                        child: AnimatedBuilder(
+                          animation: _runController,
+                          builder: (context, _) => Transform.scale(
+                            scale: _zoom,
+                            child: AspectRatio(
+                              aspectRatio: 260 / 760,
+                              child: C01CharacterSprite(
+                                key: _spriteKey,
+                                walking: _walking,
+                                idleAnimation: _idle,
+                                walkPhase: _runController.value * 6.28318,
+                                editorMode: _editorMode,
+                                editorOffsets: _offsets,
+                                editorLayers: _layers,
+                                onEditorSelect: _selectBone,
+                                onEditorDrag: (id, delta) {
+                                  setState(() {
+                                    _selectedBone = id;
+                                    _offsets[id] =
+                                        (_offsets[id] ?? Offset.zero) + delta;
+                                  });
+                                },
+                              ),
+                            ),
                           ),
                         ),
                       ),
@@ -334,10 +342,10 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
                       ),
                       Slider(
                         key: const Key('c01-editor-layer-correction'),
-                        min: -10,
-                        max: 30,
-                        divisions: 40,
-                        value: currentLayer.clamp(-10, 30).toDouble(),
+                        min: -20,
+                        max: 100,
+                        divisions: 120,
+                        value: currentLayer.clamp(-20, 100).toDouble(),
                         label: 'Ebene $currentLayer',
                         onChanged: selectedId == null ? null : _setLayer,
                       ),
