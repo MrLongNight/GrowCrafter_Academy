@@ -3,7 +3,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from generate_original_mvp_sfx import (\n    _zipper, _phone_ping, _flashlight_click, _paper_bag_rustle, _coin_clink,\n    attach_provenance, build_candidates,\n)
+from generate_original_mvp_sfx import (
+    _zipper, _phone_ping, _flashlight_click, _paper_bag_rustle, _coin_clink,
+    attach_provenance, build_candidates,
+)
 
 
 class OriginalMvpSfxTests(unittest.TestCase):
@@ -72,7 +75,16 @@ class OriginalMvpSfxTests(unittest.TestCase):
             confirm = (Path(temp) / files["ui_confirm"]["file"]).read_bytes()
             self.assertNotEqual(level, confirm)
 
-    def test_new_scene_cues_are_deterministic_distinct_and_non_silent(self):\n        for generator in (_phone_ping, _flashlight_click, _paper_bag_rustle, _coin_clink):\n            first = generator(991)\n            second = generator(991)\n            self.assertEqual(first.shape, second.shape)\n            self.assertTrue((first == second).all())\n            self.assertGreater(float(abs(first).max()), 0.01)\n            self.assertTrue((abs(first) < 1.0).all())\n\n    def test_builds_deterministic_project_owned_qa_sources(self):
+    def test_new_scene_cues_are_deterministic_distinct_and_non_silent(self):
+        for generator in (_phone_ping, _flashlight_click, _paper_bag_rustle, _coin_clink):
+            first = generator(991)
+            second = generator(991)
+            self.assertEqual(first.shape, second.shape)
+            self.assertTrue((first == second).all())
+            self.assertGreater(float(abs(first).max()), 0.01)
+            self.assertTrue((abs(first) < 1.0).all())
+
+    def test_builds_deterministic_project_owned_qa_sources(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             manifest = build_candidates(root)
