@@ -14,7 +14,7 @@ final class SceneTransitionScreen extends StatefulWidget {
     required this.scene,
     required this.onComplete,
     super.key,
-  });
+  }) : assert(scene.isTransitionOnly, 'Only street cutaway scenes may be used for navigation transitions.');
 
   final AssetRegistry registry;
   final SceneId scene;
@@ -95,6 +95,7 @@ class _SceneTransitionScreenState extends State<SceneTransitionScreen>
                           heightFactor: 0.48,
                           widthFactor: 0.164,
                           child: C01CharacterSprite(
+                            key: const Key('scene-transition-walker'),
                             walking: true,
                             walkPhase: _controller.value * math.pi * 8,
                           ),
