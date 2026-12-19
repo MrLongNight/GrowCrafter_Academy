@@ -171,7 +171,21 @@ Für die Nutzerprüfung aller aktuell registrierten QA-SFX existiert ein reprodu
 
 **Bewertungsregel:** Der Mix ist eine Hörhilfe, keine Freigabe. Bis eine ausdrückliche Nutzerbewertung vorliegt, bleiben sämtliche 14 Quelldateien im Status `QA`; Nutzer-Hörfreigaben und Runtime-Freigaben bleiben bei 0.
 
-## 10. Freigabestatus
+## 10. Technischer QA-Befund – Pegelmessung und Silence-Trim
+
+Bei der statischen Prüfung von `tool/assets/process_audio.py` gegen Abschnitt 3 von `AUDIO_SPEC.md` wurde eine Abweichung festgestellt:
+
+- `process_file()` ruft vor der Verarbeitung `_volume_stats(source)` auf.
+- `_run_ffmpeg()` berechnet daraus den One-Shot-Gain.
+- Erst im anschließenden FFmpeg-Filter wird `silenceremove` ausgeführt.
+- Damit basiert die Gain-Berechnung auf dem ungetrimmten Quellmaterial, obwohl die Spezifikation den RMS-Zielwert ausdrücklich **nach Stille-Trim** festlegt.
+- `test_process_audio.py` prüft die Gain-Formel und ihre Peak-/Gain-Grenzen, aber keinen Integrationsfall mit führender/abschließender Stille, der die Reihenfolge absichert.
+
+**Auswirkung:** Bei Quellen mit relevanter Randstille kann die resultierende Datei nach dem Trim vom spezifizierten RMS-Ziel abweichen. Aus den vorhandenen Metadaten allein lässt sich nicht belastbar ableiten, welche der 14 bestehenden Dateien davon wie stark betroffen sind.
+
+**Status / Maßnahme:** Als offener technischer QA-Befund dokumentiert. Keine bestehenden Audiodateien neu erzeugt, keine Pegel geändert und keine Runtime-Dateien angefasst. Eine Korrektur muss zuerst mit einem gezielten Regressionstest abgesichert und anschließend als separate, ausdrücklich kontrollierte QA-Neuerzeugung geprüft werden. Der Hörfreigabe-Gate bleibt davon unabhängig.
+
+## 11. Freigabestatus
 
 | Gate | Status |
 |---|---|
