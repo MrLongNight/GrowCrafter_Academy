@@ -14,6 +14,14 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
+      - name: Set up Flutter for Dart formatting
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Format S01 terminal runtime and widget tests
+        run: |
+          dart format lib/game/growshop_scene_stage.dart lib/ui/shop/dmi_growshop_screen.dart test/ui/shop/dmi_shops_screen_test.dart
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -104,6 +112,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add game_assets/scenes/S01_growshop/l3_occlusion/terminal_*_OK.webp game_assets/runtime/scenes/S01_growshop/l3_occlusion/terminal_*_OK.webp game_assets/runtime/manifest.json
+          git add lib/game/growshop_scene_stage.dart lib/ui/shop/dmi_growshop_screen.dart test/ui/shop/dmi_shops_screen_test.dart
           git commit -m "Integrate S01 growshop ordering terminal assets [skip ci]"
           asset_commit="$(git rev-parse HEAD)"
           for attempt in 1 2 3 4 5; do

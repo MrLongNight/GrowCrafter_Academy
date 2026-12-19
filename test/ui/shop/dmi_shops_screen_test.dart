@@ -208,6 +208,7 @@ void main() {
     await pumpAfterAssets(tester);
 
     expect(find.byKey(const Key('s01-l3-ordering-terminal')), findsOneWidget);
+    expect(find.byType(DraggableScrollableSheet), findsNothing);
     await tester.tap(find.byKey(const ValueKey<String>(
       'walker-hotspot-growshop-ordering-terminal',
     )));

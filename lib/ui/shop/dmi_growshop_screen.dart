@@ -333,7 +333,7 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
                 return TabBarView(
                   controller: _tabs,
                   children: [
-                    _buildCatalogTab(context, data, game),
+                    _buildCatalogTab(context, data),
                     _buildInventoryTab(context, data, game),
                   ],
                 );
@@ -587,7 +587,6 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
   Widget _buildCatalogTab(
     BuildContext context,
     _DmiShopData data,
-    GameState game,
   ) {
     final l10n = AppLocalizations.of(context)!;
     final hourOfDay = ref.read(clockProvider).nowUtc().toLocal().hour;
