@@ -173,6 +173,68 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('Growshop allows installing multiple pots from one soil bundle', (
+    tester,
+  ) async {
+    final interactionEvents = <String>[];
+    final container = ProviderContainer(
+      overrides: [clockProvider.overrideWithValue(FakeClock(nowUtc))],
+    );
+    addTearDown(container.dispose);
+    container.read(gameSessionProvider.notifier).currentState =
+        buildFundedState(completedUnitIds: const {'T1_E04'});
+
+    await tester.pumpWidget(
+      wrapScreen(
+        container,
+        DmiGrowshopScreen(
+          onBack: () {},
+          animateScene: false,
+          onGameplayInteraction: (event) {
+            interactionEvents.add(event.actionId);
+            return true;
+          },
+        ),
+      ),
+    );
+    await pumpAfterAssets(tester);
+
+    final buySoil = find.byKey(const Key('dmi-growshop-buy-soil_t1_01'));
+    await tester.scrollUntilVisible(
+      buySoil,
+      300,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.tap(buySoil);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('dmi-shop-inventory-tab')));
+    await tester.pumpAndSettle();
+    final installSoil = find.byKey(const Key('dmi-equip-soil_t1_01'));
+    expect(installSoil, findsOneWidget);
+    await tester.tap(installSoil);
+    await tester.pumpAndSettle();
+
+    final afterFirstPot = container.read(gameSessionProvider)!;
+    expect(afterFirstPot.room.equipment.items.keys, contains('pot_1'));
+
+    // A placed pot must not hide the action to add another pot from the same
+    // purchased soil bundle; removal remains available independently.
+    final installAnotherPot = find.byKey(
+      const Key('dmi-equip-soil_t1_01'),
+    );
+    final removePots = find.byKey(const Key('dmi-unequip-soil_t1_01'));
+    expect(installAnotherPot, findsOneWidget);
+    expect(removePots, findsOneWidget);
+    await tester.tap(installAnotherPot);
+    await tester.pumpAndSettle();
+
+    final afterSecondPot = container.read(gameSessionProvider)!;
+    expect(afterSecondPot.room.equipment.items.keys, containsAll(['pot_1', 'pot_2']));
+    expect(interactionEvents.where((id) => id == 'shop.equip'), hasLength(2));
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('SeedshopScreen buys unlocked seeds and disables all clones', (
     tester,
   ) async {
