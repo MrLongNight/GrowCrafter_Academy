@@ -29,7 +29,6 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
   final Map<String, int> _layers = {};
   final Map<String, int> _baseLayers = {};
   String? _selectedBone;
-  bool _editorMode = false;
   bool _walking = false;
   bool _idle = true;
   double _zoom = 1;
@@ -125,7 +124,6 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
         final rig = snapshot.data;
         if (rig == null) {
           return Scaffold(
-            appBar: AppBar(title: const Text('C01 Character Editor')),
             body: Center(
               child: snapshot.hasError
                   ? Text(
@@ -162,10 +160,6 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
             : (_layers[selectedId] ?? baseLayer);
 
         return Scaffold(
-          appBar: AppBar(
-            title: const Text('C01 Character Editor'),
-            actions: const [],
-          ),
           body: SafeArea(
             child: LayoutBuilder(
               builder: (context, constraints) {
@@ -192,7 +186,7 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
                               walking: _walking,
                               idleAnimation: _idle,
                               walkPhase: _runController.value * 6.28318,
-                              editorMode: _editorMode,
+                              editorMode: true,
                               editorOffsets: _offsets,
                               editorLayers: _layers,
                               onEditorSelect: _selectBone,
@@ -216,23 +210,6 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      SizedBox(
-                        width: double.infinity,
-                        child: FilledButton.tonalIcon(
-                          key: const Key('c01-editor-mode-toggle'),
-                          onPressed: () =>
-                              setState(() => _editorMode = !_editorMode),
-                          icon: Icon(
-                            _editorMode ? Icons.edit_off : Icons.edit,
-                          ),
-                          label: Text(
-                            _editorMode
-                                ? 'Editor-Modus aktiv'
-                                : 'Editor-Modus aktivieren',
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 6),
                       Row(
                         children: [
                           Expanded(
