@@ -1,7 +1,8 @@
 # AUDIO_SPEC.md – Verbindlicher MVP-Audio-Umfang
 
 **Stand:** 18.12.2026  
-**Vollständige Spiel-Soll-Liste:** [AUDIO_REQUIREMENTS_MASTER.md](AUDIO_REQUIREMENTS_MASTER.md)  
+**Szenen-Bildsequenz-Audit:** [AUDIO_SCENE_SEQUENCE_AUDIT.md](AUDIO_SCENE_SEQUENCE_AUDIT.md)  
+**Vorläufige Cue-Liste:** [AUDIO_REQUIREMENTS_MASTER.md](AUDIO_REQUIREMENTS_MASTER.md)  
 **Dateigenauer QA-Bestand:** [AUDIO_INVENTORY.md](AUDIO_INVENTORY.md)
 
 ## 1. Audio-Bedarf
@@ -19,7 +20,7 @@ Laminat und Kies sind vorgemerkte Welt-Oberflächen und werden erst in die Runti
 - Saat pflanzen, Wasser-Splash und Lüfter-Schalter.
 - UI-Bestätigung, UI-Fehler und Level-up.
 
-Der aktuelle technische Bestand umfasst 10 projekt-eigene Original-SFX und 4 Kenney-CC0-Footsteps = 14 QA-Datensätze. Die frühere 18-Dateien-Zahl war nur eine Teilrechnung aus 10 Original-SFX und 8 Footstep-Dateien. Sie ist ausdrücklich **nicht** der vollständige Spiel-Audio-Sollbestand. Die vollständige Liste aller One-Shots und Szenen-Ambiences steht in `AUDIO_REQUIREMENTS_MASTER.md`.
+Der aktuelle technische Bestand umfasst 10 projekt-eigene Original-SFX und 4 Kenney-CC0-Footsteps = 14 QA-Datensätze. Die frühere 18-Dateien-Zahl war nur eine Teilrechnung aus 10 Original-SFX und 8 Footstep-Dateien. Sie ist ausdrücklich **nicht** der vollständige Spiel-Audio-Sollbestand. Die vollständige Liste wird aus den realen Szenen-Bildsequenzen abgeleitet. `AUDIO_SCENE_SEQUENCE_AUDIT.md` enthält die geprüften Sequenzen und die Zuordnung zu SFX, Loops, Voice/Media oder stumm. Die finale Dateizahl wird erst nach Zusammenführung gemeinsamer Cue-Familien und Take-Anzahlen festgeschrieben.
 
 ## 2. Erzeugungsprinzipien
 
