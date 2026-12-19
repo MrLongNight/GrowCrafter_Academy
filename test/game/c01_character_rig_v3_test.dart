@@ -147,21 +147,20 @@ void main() {
   testWidgets('C01 v3 renderer loads the calibrated sprite layers', (
     tester,
   ) async {
-      await tester.pumpWidget(
-        MaterialApp(
-          home: SizedBox(
-            width: 240,
-            height: 480,
-            child: const C01CharacterRigV3Widget(phase: 0, idle: true),
-          ),
+    await tester.pumpWidget(
+      MaterialApp(
+        home: SizedBox(
+          width: 240,
+          height: 480,
+          child: const C01CharacterRigV3Widget(phase: 0, idle: true),
         ),
-      );
-      await tester.pumpAndSettle();
+      ),
+    );
+    await tester.pumpAndSettle();
 
-      expect(find.byKey(const Key('c01-character-modular-rig')), findsOneWidget);
-      expect(tester.takeException(), isNull);
-    },
-  );
+    expect(find.byKey(const Key('c01-character-modular-rig')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }
 
 class _C01PreviewGridPainter extends CustomPainter {
