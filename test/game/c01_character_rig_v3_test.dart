@@ -139,9 +139,19 @@ void main() {
       ),
     );
     await _waitForRig(tester);
-    // Sprite assets include animated WebP layers. pumpAndSettle waits forever
-    // for their image streams; one bounded frame is enough for the still proof.
-    await tester.pump(const Duration(milliseconds: 100));
+    // Load every sprite through the real asset/image pipeline before asking
+    // the engine for a rasterized RepaintBoundary. Fake time alone does not
+    // advance asynchronous image decoding in widget tests.
+    final imageWidgets = tester.widgetList<Image>(find.byType(Image)).toList();
+    await tester.runAsync(() async {
+      await Future.wait(
+        imageWidgets.map((imageWidget) {
+          final context = tester.element(find.byWidget(imageWidget));
+          return precacheImage(imageWidget.image, context);
+        }),
+      );
+    });
+    await tester.pump();
 
     const boneIds = [
       'pelvis',
@@ -190,12 +200,17 @@ void main() {
     final boundary = tester.renderObject<RenderRepaintBoundary>(
       find.byKey(viewportKey),
     );
-    final rendered = await boundary.toImage(pixelRatio: 2);
-    final png = await rendered.toByteData(format: ui.ImageByteFormat.png);
-    final output = File('build/c01-character-preview.png');
-    await output.parent.create(recursive: true);
-    await output.writeAsBytes(png!.buffer.asUint8List());
-    rendered.dispose();
+    await tester.runAsync(() async {
+      final rendered = await boundary.toImage(pixelRatio: 2);
+      try {
+        final png = await rendered.toByteData(format: ui.ImageByteFormat.png);
+        final output = File('build/c01-character-preview.png');
+        await output.parent.create(recursive: true);
+        await output.writeAsBytes(png!.buffer.asUint8List());
+      } finally {
+        rendered.dispose();
+      }
+    });
   });
 
   testWidgets('C01 v3 renderer loads the calibrated sprite layers', (
