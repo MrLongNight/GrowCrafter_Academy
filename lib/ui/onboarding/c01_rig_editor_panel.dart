@@ -224,6 +224,7 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
                   padding: const EdgeInsets.fromLTRB(8, 8, 8, 10),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       SizedBox(
                         width: double.infinity,
@@ -367,6 +368,7 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
                   children: [
                     Expanded(child: stage),
                     SizedBox(
+                      key: const Key('c01-editor-control-panel'),
                       width: panelWidth,
                       height: constraints.maxHeight,
                       child: controlPanel,
@@ -387,16 +389,21 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
     required bool selected,
     required VoidCallback onPressed,
   }) {
-    return OutlinedButton(
+    return SizedBox(
+      width: double.infinity,
+      child: OutlinedButton(
       key: key,
       style: OutlinedButton.styleFrom(
+        foregroundColor: const Color(0xFFF2E8D0),
+        side: const BorderSide(color: Color(0xFFB9D18D)),
         backgroundColor: selected
             ? Theme.of(context).colorScheme.secondaryContainer
             : null,
         padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
       ),
       onPressed: onPressed,
-      child: Text(label),
+      child: Text(label, textAlign: TextAlign.center),
+      ),
     );
   }
 }
