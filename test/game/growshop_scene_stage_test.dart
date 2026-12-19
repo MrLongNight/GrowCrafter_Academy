@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/game/asset_registry.dart';
 import 'package:growcrafter_academy/game/growshop_scene_stage.dart';
+import 'package:growcrafter_academy/game/walker_character.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
@@ -79,7 +80,7 @@ void main() {
       expect(find.byKey(Key(key)), findsOneWidget, reason: 'Missing $key');
     }
 
-    expect(find.byType(Image), findsAtLeast(60));
+    expect(find.byType(Image), findsAtLeastNWidgets(60));
     expect(tester.takeException(), isNull);
   });
 
@@ -153,4 +154,129 @@ void main() {
     }
     await tester.view.resetPhysicalSize();
   });
+
+  testWidgets('S01 renders counter occlusion and L3/L4 above the player', (
+    tester,
+  ) async {
+    final registry = await loadRegistry();
+    await tester.view.setPhysicalSize(const Size(1280, 720));
+    await tester.view.setDevicePixelRatio(1);
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: SizedBox(
+          width: 1280,
+          height: 720,
+          child: WalkerCharacter(
+            characterSprite: const SizedBox.shrink(),
+            child: GrowshopSceneStage(
+              registry: registry,
+              hourOfDay: 12,
+              catalogueLabel: 'Katalog',
+              tentsLabel: 'Growzelte',
+              seedshopLabel: 'Seedshop',
+              animate: false,
+            ),
+            foreground: GrowshopSceneForeground(
+              registry: registry,
+              hourOfDay: 12,
+              animate: false,
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+
+    for (final key in [
+      's01-l2-counter-front-occlusion',
+      's01-l3-door',
+      's01-l3-security-camera',
+      's01-l3-door-sensor',
+      's01-l4-ceiling-light',
+      's01-l4-tent-light',
+      's01-l4-window-weather-light',
+    ]) {
+      expect(find.byKey(Key(key)), findsOneWidget, reason: 'Missing $key');
+    }
+    expect(find.byKey(const Key('s01-l3-door-bell')), findsNothing);
+    expect(
+      growshopS01ExcludedRetainedAssetIds,
+      equals(<String>{'door_states_bell'}),
+    );
+    expect(
+      registry.findAnimationFrames('S01_growshop', 'door_security_trans_g01_f'),
+      hasLength(4),
+    );
+    expect(
+      registry.findAnimationFrames('S01_growshop', 'door_security_trans_g02_f'),
+      hasLength(4),
+    );
+    expect(
+      registry.findAnimationFrames('S01_growshop', 'door_security_trans_g03_f'),
+      hasLength(4),
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('S01 weather and disco modes select their own approved FX', (
+    tester,
+  ) async {
+    final registry = await loadRegistry();
+    await tester.view.setPhysicalSize(const Size(1280, 720));
+    await tester.view.setDevicePixelRatio(1);
+    addTearDown(tester.view.resetPhysicalSize);
+
+    Future<void> pumpForeground({
+      GrowshopSceneWeather weather = GrowshopSceneWeather.clear,
+      bool discoMode = false,
+    }) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: SizedBox(
+            width: 1280,
+            height: 720,
+            child: GrowshopSceneForeground(
+              registry: registry,
+              hourOfDay: 12,
+              animate: false,
+              weather: weather,
+              discoMode: discoMode,
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+    }
+
+    await pumpForeground(weather: GrowshopSceneWeather.rain);
+    var rain = tester.widget<Image>(
+      find.byKey(const Key('s01-l4-window-weather-light')),
+    );
+    expect(
+      (rain.image as AssetImage).assetName,
+      contains('window_rain_streaks_full.webp'),
+    );
+
+    await pumpForeground(weather: GrowshopSceneWeather.snow);
+    var snow = tester.widget<Image>(
+      find.byKey(const Key('s01-l4-window-weather-light')),
+    );
+    expect(
+      (snow.image as AssetImage).assetName,
+      contains('window_snow_a_full.webp'),
+    );
+
+    await pumpForeground(discoMode: true);
+    final disco = tester.widget<Image>(
+      find.byKey(const Key('s01-l4-ceiling-light')),
+    );
+    expect(
+      (disco.image as AssetImage).assetName,
+      contains('lights_ceiling_disco_a_full.webp'),
+    );
+    expect(tester.takeException(), isNull);
+  });
+
 }
