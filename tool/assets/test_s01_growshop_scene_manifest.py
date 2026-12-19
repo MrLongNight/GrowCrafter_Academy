@@ -125,7 +125,7 @@ class S01GrowshopSceneManifestTests(unittest.TestCase):
             for candidate in group:
                 number = candidate.get("loop_frame")
                 if number is None:
-                    match = re.search(r"_f(\\d+)_OK\\.webp$", candidate["file"])
+                    match = re.search(r"_f(\d+)_OK\.webp$", candidate["file"])
                     self.assertIsNotNone(
                         match,
                         f"S01/{frame['integration']['id']}/{sequence_id}: "
