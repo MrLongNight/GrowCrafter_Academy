@@ -282,7 +282,8 @@ class _C01CharacterRigV3WidgetState extends State<C01CharacterRigV3Widget> {
       ];
       for (final corner in corners) {
         final x = transform.worldPosition.x + corner.x * c - corner.y * s;
-        final y = transform.worldPosition.y - bodyLift + corner.x * s + corner.y * c;
+        final y =
+            transform.worldPosition.y - bodyLift + corner.x * s + corner.y * c;
         minX = math.min(minX, x);
         minY = math.min(minY, y);
         maxX = math.max(maxX, x);
