@@ -462,7 +462,7 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
           ),
         );
     return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
+      mainAxisAlignment: MainAxisAlignment.end,
       children: [
         control('c01-editor-nudge-left', Icons.chevron_left, left),
         const SizedBox(width: 3),
@@ -529,10 +529,48 @@ class _C01EditorCalibrationGridPainter extends CustomPainter {
       canvas.drawLine(Offset(0, y), Offset(size.width, y),
           y % 50 == 0 ? major : minor);
     }
-    canvas.drawLine(Offset(size.width / 2, 0),
-        Offset(size.width / 2, size.height), axis);
-    canvas.drawLine(Offset(0, size.height / 2),
-        Offset(size.width, size.height / 2), axis);
+    final centerX = size.width / 2;
+    canvas.drawLine(Offset(centerX, 0), Offset(centerX, size.height), axis);
+    canvas.drawLine(
+      Offset(0, size.height / 2),
+      Offset(size.width, size.height / 2),
+      axis,
+    );
+
+    const labelStyle = TextStyle(
+      color: Color(0xFFD8E1D1),
+      fontSize: 8,
+      fontWeight: FontWeight.w700,
+      shadows: [Shadow(color: Color(0xCC101A17), blurRadius: 2)],
+    );
+    for (var x = 0.0; x <= size.width; x += 50) {
+      final label = TextPainter(
+        text: TextSpan(text: x.toInt().toString(), style: labelStyle),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      label.paint(canvas, Offset(x + 2, 2));
+    }
+    for (var y = 0.0; y <= size.height; y += 50) {
+      final label = TextPainter(
+        text: TextSpan(text: y.toInt().toString(), style: labelStyle),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      label.paint(canvas, Offset(2, y + 2));
+    }
+    final legend = TextPainter(
+      text: const TextSpan(
+        text: 'GRID 10 px  |  MAJOR 50 px',
+        style: TextStyle(
+          color: Color(0xFFE1E9D7),
+          fontSize: 8,
+          fontWeight: FontWeight.w900,
+          letterSpacing: 0.4,
+          shadows: [Shadow(color: Color(0xEE101A17), blurRadius: 3)],
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout(maxWidth: size.width - 8);
+    legend.paint(canvas, Offset(4, size.height - legend.height - 4));
   }
 
   @override
