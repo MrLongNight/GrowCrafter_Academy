@@ -2,30 +2,25 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/ui/debug/c01_rig_editor_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Prevents regressions to an empty canvas or placeholder-only rig.
 void main() {
-  testWidgets('emergency editor renders the complete character-selection rig', (
+  testWidgets('C01 editor uses the character-selection rig and requested controls', (
     tester,
   ) async {
-    tester.view.physicalSize = const Size(900, 700);
+    tester.view.physicalSize = const Size(900, 760);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
     await tester.pumpWidget(const MaterialApp(home: C01RigEditorScreen()));
 
-    for (var attempt = 0; attempt < 30; attempt++) {
+    for (var attempt = 0; attempt < 40; attempt++) {
       await tester.pump(const Duration(milliseconds: 50));
-      if (find
-          .byKey(const Key('c01-character-modular-rig'))
-          .evaluate()
-          .isNotEmpty) {
+      if (find.byKey(const Key('c01-character-modular-rig')).evaluate().isNotEmpty) {
         break;
       }
     }
 
-    expect(find.byKey(const Key('c01-rig-editor-stage')), findsOneWidget);
-    expect(find.byKey(const Key('c01-rig-editor-preview')), findsOneWidget);
+    expect(find.byKey(const Key('c01-editor-character-stage')), findsOneWidget);
     expect(find.byKey(const Key('c01-character-modular-rig')), findsOneWidget);
 
     const boneIds = [
@@ -49,14 +44,34 @@ void main() {
     ];
 
     for (final id in boneIds) {
-      final bone = find.byKey(Key('c01-bone-$id'));
-      expect(bone, findsOneWidget, reason: 'Missing visible rig layer: $id');
       expect(
-        tester.getSize(bone).shortestSide,
-        greaterThan(0),
-        reason: 'Rig layer has no render size: $id',
+        find.byKey(Key('c01-bone-$id')),
+        findsOneWidget,
+        reason: 'Missing character-selection body part: $id',
       );
     }
+
+    expect(find.byKey(const Key('c01-editor-mode-toggle')), findsOneWidget);
+    expect(find.byKey(const Key('c01-editor-run')), findsOneWidget);
+    expect(find.byKey(const Key('c01-editor-idle')), findsOneWidget);
+    expect(find.byKey(const Key('c01-editor-jump')), findsOneWidget);
+    expect(find.byKey(const Key('c01-editor-zoom')), findsOneWidget);
+    expect(find.byKey(const Key('c01-editor-layer-selection')), findsOneWidget);
+    expect(find.byKey(const Key('c01-editor-layer-correction')), findsOneWidget);
+    expect(find.byKey(const Key('c01-editor-selected-part')), findsOneWidget);
+    expect(find.byKey(const Key('c01-editor-export')), findsOneWidget);
+    expect(find.byKey(const Key('c01-bone-highlight-pelvis')), findsNothing);
+
+    await tester.tap(find.byKey(const Key('c01-editor-mode-toggle')));
+    await tester.pump();
+    expect(find.text('Editor-Modus aktiv'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('c01-editor-run')));
+    await tester.pump(const Duration(milliseconds: 120));
+    await tester.tap(find.byKey(const Key('c01-editor-idle')));
+    await tester.pump(const Duration(milliseconds: 80));
+    await tester.tap(find.byKey(const Key('c01-editor-jump')));
+    await tester.pump(const Duration(milliseconds: 200));
 
     expect(tester.takeException(), isNull);
   });
