@@ -2,11 +2,32 @@ import 'dart:math' as math;
 
 /// Runtime assembly corrections kept separate from the imported calibration.
 class C01RigAssembly {
-  // Preserve the imported flat render order: far arm 15/16/17 and far leg 12/11/10.
+  // Runtime-enforced flat render order. In particular, both segments of the
+  // character's right/far arm must remain behind the torso and shoulder.
+  static const _zOrder = <String, int>{
+    'leg_back_shoe': 10,
+    'leg_back_shin': 11,
+    'leg_back_thigh': 12,
+    'arm_back_upper': 15,
+    'arm_back_forearm': 16,
+    'arm_back_hand': 17,
+    'leg_front_shoe': 29,
+    'pelvis': 30,
+    'leg_front_shin': 31,
+    'leg_front_thigh': 32,
+    'torso': 40,
+    'head': 50,
+    'face_eyes': 51,
+    'face_mouth': 52,
+    'arm_front_upper': 60,
+    'arm_front_forearm': 61,
+    'arm_front_hand': 62,
+  };
+
   static const double mouthHorizontalNudge = 0.04;
 
   static int zIndexFor(String boneId, int calibratedZIndex) =>
-      calibratedZIndex;
+      _zOrder[boneId] ?? calibratedZIndex;
 
   // Facing changes mirror the complete rig, never an individual limb.
   static bool flipXFor(String boneId) => false;
