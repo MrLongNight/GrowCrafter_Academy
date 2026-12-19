@@ -15,6 +15,12 @@ class C01CharacterSprite extends StatefulWidget {
     this.walkPhase = 0,
     this.walking = false,
     this.idleAnimation = false,
+    this.editorMode = false,
+    this.editorOffsets = const {},
+    this.editorAngles = const {},
+    this.editorLayers = const {},
+    this.onEditorSelect,
+    this.onEditorDrag,
     super.key,
   });
 
@@ -26,6 +32,12 @@ class C01CharacterSprite extends StatefulWidget {
 
   /// Runs the same modular rig with a subtle idle motion in character select.
   final bool idleAnimation;
+  final bool editorMode;
+  final Map<String, Offset> editorOffsets;
+  final Map<String, double> editorAngles;
+  final Map<String, int> editorLayers;
+  final ValueChanged<String>? onEditorSelect;
+  final void Function(String, Offset)? onEditorDrag;
 
   static const String characterId = 'mvp_grower';
   static const String assetCharacterId = 'C01_character-male';
@@ -232,6 +244,12 @@ class C01CharacterSpriteState extends State<C01CharacterSprite>
       idle: idle,
       walking: widget.walking,
       actionPose: actionPose,
+      editorMode: widget.editorMode,
+      editorOffsets: widget.editorOffsets,
+      editorAngles: widget.editorAngles,
+      editorLayers: widget.editorLayers,
+      onEditorSelect: widget.onEditorSelect,
+      onEditorDrag: widget.onEditorDrag,
     );
   }
 }
