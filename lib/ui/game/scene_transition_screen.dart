@@ -14,10 +14,7 @@ final class SceneTransitionScreen extends StatefulWidget {
     required this.scene,
     required this.onComplete,
     super.key,
-  }) : assert(
-         scene.isTransitionOnly,
-         'Only street cutaway scenes may be used for navigation transitions.',
-       );
+  });
 
   final AssetRegistry registry;
   final SceneId scene;
