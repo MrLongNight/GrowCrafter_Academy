@@ -550,6 +550,12 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
               key: const Key('dmi-growshop-walker'),
               characterLabel: l10n.menu_subtitle,
               child: stage,
+              walkablePolygon: const [
+                Offset(0.03, 0.78),
+                Offset(0.97, 0.78),
+                Offset(1, 0.98),
+                Offset(0, 0.98),
+              ],
               foreground: GrowshopSceneForeground(
                 registry: data.registry,
                 hourOfDay: hourOfDay,
