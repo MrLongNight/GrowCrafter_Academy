@@ -32,7 +32,6 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
   final Map<String, double> _angles = {};
   final Map<String, int> _layers = {};
   final Map<String, int> _baseLayers = {};
-  final Map<String, Offset> _baseOffsets = {};
   String? _selectedBone;
   bool _walking = false;
 
@@ -137,10 +136,11 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
         final dx = (importedOffset[0] as num).toDouble() - (baseOffset[0] as num).toDouble();
         final dy = (importedOffset[1] as num).toDouble() - (baseOffset[1] as num).toDouble();
         if (dx != 0 || dy != 0) nextOffsets[id] = Offset(dx, dy);
-        final importedAngle = (candidate['rotation_offset_deg'] as num? ?? 0).toDouble();
-        if (importedAngle != 0) nextAngles[id] = importedAngle;
+        final baseAngle = (base['rotation_offset_deg'] as num? ?? 0).toDouble();
+        final importedAngle = (candidate['rotation_offset_deg'] as num? ?? baseAngle).toDouble();
+        if (importedAngle != baseAngle) nextAngles[id] = importedAngle - baseAngle;
         final baseLayer = (base['z_index'] as num).toInt();
-        final importedLayer = (candidate['z_index'] as num? ?? baseLayer).toInt();
+        final importedLayer = (candidate['editor_z_index'] as num? ?? baseLayer).toInt();
         if (importedLayer != baseLayer) nextLayers[id] = importedLayer;
       }
       setState(() {
@@ -170,7 +170,7 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
       final offset = _offsets[id] ?? Offset.zero;
       bone['base_offset_px'] = [(baseOffset[0] as num).toDouble() + offset.dx, (baseOffset[1] as num).toDouble() + offset.dy];
       bone['rotation_offset_deg'] = (bone['rotation_offset_deg'] as num? ?? 0).toDouble() + (_angles[id] ?? 0);
-      bone['z_index'] = _layers[id] ?? (bone['z_index'] as num).toInt();
+      if (_layers.containsKey(id)) bone['editor_z_index'] = _layers[id];
     }
     output.remove('editor_overrides');
     await Clipboard.setData(
@@ -207,8 +207,6 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
           final bone = item as Map<String, dynamic>;
           final id = bone['id'] as String;
           _baseLayers[id] = (bone['z_index'] as num).toInt();
-          final baseOffset = bone['base_offset_px'] as List<dynamic>? ?? const [0, 0];
-          _baseOffsets[id] = Offset((baseOffset[0] as num).toDouble(), (baseOffset[1] as num).toDouble());
         }
         if (_selectedBone == null && ids.isNotEmpty) {
           _selectedBone = ids.first;
