@@ -82,10 +82,10 @@ void main() {
     },
   );
 
-  testWidgets(
-    'C01 rig fits the viewport and exports a visual proof',
-    (tester) async {
-      const viewportKey = Key('c01-rig-visual-proof');
+  testWidgets('C01 rig fits the viewport and exports a visual proof', (
+    tester,
+  ) async {
+    const viewportKey = Key('c01-rig-visual-proof');
     await tester.pumpWidget(
       MaterialApp(
         home: RepaintBoundary(
@@ -145,8 +145,8 @@ void main() {
   });
 
   testWidgets(
-    'C01 v3 renderer loads the calibrated sprite layers',
-    (tester) async {
+  'C01 v3 renderer loads the calibrated sprite layers',
+  (tester) async {
       await tester.pumpWidget(
         MaterialApp(
           home: SizedBox(
@@ -164,7 +164,6 @@ void main() {
   );
 }
 
-
 class _C01PreviewGridPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
@@ -176,9 +175,7 @@ class _C01PreviewGridPainter extends CustomPainter {
     for (var x = 0.0; x <= size.width; x += 20) {
       final major = x % 100 == 0;
       final paint = Paint()
-        ..color = major
-            ? const Color(0xFFB8C2CC)
-            : const Color(0xFFE0E5EA)
+        ..color = major ? const Color(0xFFB8C2CC) : const Color(0xFFE0E5EA)
         ..strokeWidth = major ? 1.2 : 0.6;
       canvas.drawLine(Offset(x, 0), Offset(x, size.height), paint);
     }
