@@ -47,7 +47,7 @@ jobs:
           path: .deps/qwentts.cpp
           submodules: recursive
           persist-credentials: false
-      - name: Build native CPU engine with OpenBLAS
+      - name: Build native CPU engine with optimized GGML kernels
         working-directory: .deps/qwentts.cpp
         run: |
           cmake -S . -B build \
@@ -66,10 +66,14 @@ jobs:
           from huggingface_hub import hf_hub_download
           repo="Serveurperso/Qwen3-TTS-GGUF"
           revision="b7ee2e8c7459c3bea99da23e3d178125a7d1713c"
-          names=["qwen-talker-1.7b-voicedesign-Q4_K_M.gguf","qwen-tokenizer-12hz-Q4_K_M.gguf"]
-          for name in names:
+          files={
+              "qwen-talker-1.7b-voicedesign-Q4_K_M.gguf": 1182630816,
+              "qwen-tokenizer-12hz-Q4_K_M.gguf": 254974752,
+          }
+          for name,expected_size in files.items():
               path=Path(hf_hub_download(repo_id=repo,filename=name,revision=revision,local_dir=".tts-models"))
-              if not path.is_file() or path.stat().st_size<1024*1024: raise SystemExit(f"Modelldatei fehlt/zu klein: {path}")
+              if not path.is_file() or path.stat().st_size != expected_size:
+                  raise SystemExit(f"Modelldatei fehlt oder Prüfsumme/Größe stimmt nicht: {path}")
               print(f"Verified {path}: {path.stat().st_size:,} bytes")
           PY
       - name: Start persistent CPU-only Q4 inference server
