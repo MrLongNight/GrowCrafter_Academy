@@ -175,6 +175,23 @@ testWidgets('animates the C01 preview while character selection is open', (
     expect(find.byKey(const Key('c01-editor-layer-selection')), findsOneWidget);
     expect(find.byKey(const Key('c01-editor-selected-part')), findsOneWidget);
     expect(find.byKey(const Key('c01-editor-export')), findsOneWidget);
+    expect(find.byKey(const Key('c01-editor-calibration-grid')), findsOneWidget);
+    expect(find.byKey(const Key('c01-editor-nudge-up')), findsOneWidget);
+    expect(find.byKey(const Key('c01-editor-nudge-down')), findsOneWidget);
+    expect(find.byKey(const Key('c01-editor-nudge-left')), findsOneWidget);
+    expect(find.byKey(const Key('c01-editor-nudge-right')), findsOneWidget);
+    expect(find.byKey(const Key('c01-editor-offset-readout')), findsOneWidget);
+    final offsetBefore = tester.widget<Text>(
+      find.byKey(const Key('c01-editor-offset-readout')),
+    ).data;
+    await tester.tap(find.byKey(const Key('c01-editor-nudge-right')));
+    await tester.pump();
+    expect(
+      tester.widget<Text>(
+        find.byKey(const Key('c01-editor-offset-readout')),
+      ).data,
+      isNot(offsetBefore),
+    );
     expect(tester.widget<Slider>(find.byKey(const Key('c01-editor-zoom'))).max, 3.5);
     await tester.tap(find.byKey(const Key('c01-editor-animation-toggle')));
     await tester.pump();
