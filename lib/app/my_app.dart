@@ -1250,6 +1250,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
                       _AppRoute.academy => '/academy',
                       _AppRoute.journal => '/journal',
                       _AppRoute.debugMenu => '/debug',
+                      _AppRoute.c01RigEditor => '/c01-rig-editor',
                     },
                     key: ValueKey<String>('${_routes[index].name}-$index'),
                     child: _buildRoute(_routes[index]),
