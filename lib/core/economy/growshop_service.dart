@@ -219,7 +219,11 @@ final class GrowshopService {
             failure: GrowshopFailure.slotLimitReached,
           );
         }
-        final potKey = 'pot_${existingPots + 1}';
+        var potIndex = 1;
+        while (items.containsKey('pot_$potIndex')) {
+          potIndex++;
+        }
+        final potKey = 'pot_$potIndex';
         items[potKey] = EquipmentItemState(
           id: potKey,
           type: 'fabric_pot',
