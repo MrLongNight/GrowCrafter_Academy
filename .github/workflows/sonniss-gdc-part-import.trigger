@@ -1,1 +1,1 @@
-Start import from Sonniss GDC 2024 direct download endpoint, part 1 of 9.
+Retry Sonniss GDC 2024 part 1 with browser headers; no listening previews; source files only.
