@@ -220,14 +220,16 @@ class _C01CharacterRigV3WidgetState extends State<C01CharacterRigV3Widget> {
           id: id,
           parentId: bone['parent'] as String?,
           spriteId: spriteId,
-          zIndex: widget.editorLayers[id] ??
+          zIndex:
+              widget.editorLayers[id] ??
               (bone['editor_z_index'] as num?)?.toInt() ??
               C01RigAssembly.zIndexFor(id, (bone['z_index'] as num).toInt()),
           pivot: pivot,
           attachOnParent: attach,
           tint: tint,
           flipXInLocal: flipX,
-          localAngleRad: (angles[id] ?? 0) +
+          localAngleRad:
+              (angles[id] ?? 0) +
               _rad(widget.editorAngles[id] ?? 0) +
               _rad((bone['rotation_offset_deg'] as num? ?? 0).toDouble()),
           baseRotationRad: useWrist
@@ -240,7 +242,8 @@ class _C01CharacterRigV3WidgetState extends State<C01CharacterRigV3Widget> {
                 )
               : null,
           localOffset: C01Vector2(
-            (offsetJson[0] as num).toDouble() + (widget.editorOffsets[id]?.dx ?? 0),
+            (offsetJson[0] as num).toDouble() +
+                (widget.editorOffsets[id]?.dx ?? 0),
             (offsetJson[1] as num).toDouble() +
                 (widget.editorOffsets[id]?.dy ?? 0) -
                 (id == 'arm_front_hand' ? (pose?.handReach ?? 0) * 12 : 0),
@@ -276,9 +279,18 @@ class _C01CharacterRigV3WidgetState extends State<C01CharacterRigV3Widget> {
       final s = math.sin(transform.worldAngleRad);
       final corners = <C01Vector2>[
         C01Vector2(-bone.pivot.x * spriteWidth, -bone.pivot.y * spriteHeight),
-        C01Vector2((1 - bone.pivot.x) * spriteWidth, -bone.pivot.y * spriteHeight),
-        C01Vector2(-bone.pivot.x * spriteWidth, (1 - bone.pivot.y) * spriteHeight),
-        C01Vector2((1 - bone.pivot.x) * spriteWidth, (1 - bone.pivot.y) * spriteHeight),
+        C01Vector2(
+          (1 - bone.pivot.x) * spriteWidth,
+          -bone.pivot.y * spriteHeight,
+        ),
+        C01Vector2(
+          -bone.pivot.x * spriteWidth,
+          (1 - bone.pivot.y) * spriteHeight,
+        ),
+        C01Vector2(
+          (1 - bone.pivot.x) * spriteWidth,
+          (1 - bone.pivot.y) * spriteHeight,
+        ),
       ];
       for (final corner in corners) {
         final x = transform.worldPosition.x + corner.x * c - corner.y * s;
@@ -292,10 +304,12 @@ class _C01CharacterRigV3WidgetState extends State<C01CharacterRigV3Widget> {
     final boundsWidth = math.max(1.0, maxX - minX).toDouble();
     final boundsHeight = math.max(1.0, maxY - minY).toDouble();
     const viewportInset = 8.0;
-    final scale = math.min(
-      math.max(1.0, width - viewportInset * 2) / boundsWidth,
-      math.max(1.0, height - viewportInset * 2) / boundsHeight,
-    ).toDouble();
+    final scale = math
+        .min(
+          math.max(1.0, width - viewportInset * 2) / boundsWidth,
+          math.max(1.0, height - viewportInset * 2) / boundsHeight,
+        )
+        .toDouble();
     final offsetX = (width - boundsWidth * scale) / 2 - minX * scale;
     final offsetY = (height - boundsHeight * scale) / 2 - minY * scale;
 
@@ -313,7 +327,8 @@ class _C01CharacterRigV3WidgetState extends State<C01CharacterRigV3Widget> {
       final left =
           offsetX + transform.worldPosition.x * scale - bone.pivot.x * w;
       final top =
-          offsetY + (transform.worldPosition.y - bodyLift) * scale -
+          offsetY +
+          (transform.worldPosition.y - bodyLift) * scale -
           bone.pivot.y * h;
       Widget image = Image.asset(
         _spriteRoot + file,
