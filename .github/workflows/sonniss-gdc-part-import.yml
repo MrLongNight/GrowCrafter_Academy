@@ -29,9 +29,15 @@ jobs:
           set -euo pipefail
           mkdir -p /tmp/sonniss game_assets/audio/sfx/sonniss_gdc2026/part${PART}
           archive="/tmp/sonniss/Sonniss.com-GDC2026-GameAudioBundle${PART}of5.zip"
-          curl --fail --location --retry 5 --retry-all-errors --connect-timeout 30 \
-            "https://downloads.sonniss.com/Sonniss.com-GDC2026-GameAudioBundle${PART}of5.zip" \
-            --output "$archive"
+          python -m pip install --quiet gdown
+          case "$PART" in
+            1) drive_id="1ndDWhCoq0NgkrJH6ku5MSA65zinEby9r" ;;
+            2) drive_id="1s9GAn7KBS4jr4NlF_ggTYDrXySCg6HXS" ;;
+            3) drive_id="16PX5T28pQaEs6S8j-m6ArR16JwQCQNNB" ;;
+            4) drive_id="1HqMHc0o9Uxv5SmR3KQzx2nHIyrn3sW6M" ;;
+            5) drive_id="1XL8zDflfC86Asd4D7G1T5N1DJ6hNLQVc" ;;
+          esac
+          python -m gdown "https://drive.google.com/uc?id=$drive_id" -O "$archive"
           echo "Downloaded bytes: $(stat -c%s "$archive")"
           unzip -tq "$archive"
           echo "ARCHIVE=$archive" >> "$GITHUB_ENV"
