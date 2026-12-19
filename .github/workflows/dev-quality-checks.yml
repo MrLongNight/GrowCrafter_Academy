@@ -102,6 +102,12 @@ jobs:
             diff -u "$file" <(dart format --output=show "$file") || true
           done
 
+      # Render the modular C01 character before repository-wide analysis. This
+      # keeps the visual proof available even when unrelated analyzer errors
+      # prevent the full test suite from starting.
+      - name: Render C01 modular rig visual proof
+        run: flutter test --reporter expanded test/game/c01_character_rig_v3_test.dart
+
       - name: Analyze Flutter project
         run: flutter analyze --no-fatal-infos
 
