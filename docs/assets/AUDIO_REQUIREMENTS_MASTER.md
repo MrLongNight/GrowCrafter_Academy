@@ -8,13 +8,13 @@
 
 | Kennzahl | Soll | Ist als QA registriert | Fehlend |
 |---|---:|---:|---:|
-| One-Shot-Dateien | **40** | **14** | **26** |
+| One-Shot-Dateien | **39** | **14** | **25** |
 | Szenen-Ambiences (Loops) | **9** | **0** | **9** |
-| **Gesamter Datei-Sollbestand** | **49** | **14** | **35** |
+| **Gesamter Datei-Sollbestand** | **48** | **14** | **34** |
 
 **Wichtig:** 14 vorhandene Dateien sind technische QA-Kandidaten, keine Hör- oder Runtime-Freigaben. Runtime-Freigaben: **0**. Die 180 importierten WAVs sind ungeprüfte Rohkandidaten und zählen bis zur Einzelprüfung nicht als Ist-Bestand.
 
-Die 49 Dateien sind die konkrete, derzeit aus Spielumfang und vorhandenen Szenen-/Gameplay-Dokumenten abgeleitete Mindest-Soll-Liste. Musik/Radio und Voice/TTS werden als eigene Medienbestände geführt; sie sind nicht in den 49 SFX-/Ambience-Dateien versteckt. Die fünf Radio-Senderprofile sind keine fünf vorhandenen Tracks; die Track-Anzahl bleibt offen, bis Playlists und Track-IDs festgelegt sind.
+Die 48 Dateien sind die konkrete, derzeit aus Spielumfang und vorhandenen Szenen-/Gameplay-Dokumenten abgeleitete Mindest-Soll-Liste. Musik/Radio und Voice/TTS werden als eigene Medienbestände geführt; sie sind nicht in den 49 SFX-/Ambience-Dateien versteckt. Die fünf Radio-Senderprofile sind keine fünf vorhandenen Tracks; die Track-Anzahl bleibt offen, bis Playlists und Track-IDs festgelegt sind.
 
 ## 2. One-Shot-Soll-Liste (40 Dateien)
 
@@ -42,10 +42,9 @@ Status-Legende: **VORHANDEN-QA** = Datei im zentralen Register; **FEHLT** = noch
 | `comedy_dog_bark` | 1 | 0 | 1 | S05: Hund erschrickt/bellt | FEHLT – S05-Guide |
 | `comedy_pigeon_flutter` | 1 | 0 | 1 | S05: Taube fliegt bei Annäherung auf | FEHLT – S05-Guide |
 | `comedy_slip_recover` | 1 | 0 | 1 | S06: Passant rutscht aus und fängt sich | FEHLT – S06-Guide |
-| `comedy_bag_rustle` | 1 | 0 | 1 | S06: Papiertüte kippt bei Stolper-/Rempelmoment um | FEHLT – S06-Guide; mit S08-Tütenrascheln wiederverwendbar, siehe unten |
 | `comedy_items_scatter` | 1 | 0 | 1 | S06: Obst, Becher und Backwaren fallen/rollen auf den Boden | FEHLT – S06-Guide |
 | `phone_ping` | 1 | 0 | 1 | S08: Handy-Ping bei Nachricht/Signal | FEHLT – S08-Guide |
-| `paper_bag_rustle` | 1 | 0 | 1 | S08: Papiertüten-Übergabe; kann denselben Foley wie S06 nutzen | FEHLT – S08-Guide; eine gemeinsame Datei, nicht doppelt zählen |
+| `paper_bag_rustle` | 1 | 0 | 1 | S06: Papiertüte kippt bei Stolper-/Rempelmoment um; S08: Papiertüten-Übergabe | FEHLT – S06-/S08-Guides; eine gemeinsame Datei für beide Szenen |
 | `coin_clink` | 1 | 0 | 1 | S08: Münz-Übergabe | FEHLT – S08-Guide |
 | `stealth_suspicion` | 1 | 0 | 1 | S08: Verdachts-/Aufmerksamkeitsstufe | FEHLT – S08-Guide |
 | `stealth_alert` | 1 | 0 | 1 | S08: Alarm/Entdeckung durch Streife oder Zeugen | FEHLT – S08-Guide |
@@ -59,7 +58,7 @@ Status-Legende: **VORHANDEN-QA** = Datei im zentralen Register; **FEHLT** = noch
 | `harvest_plant_handling` | 1 | 0 | 1 | S04/Post-Harvest: sichtbares Aufnehmen/Ablegen der Ernte | FEHLT – MVP-Ziel/Animationsclips carry/place; nur bei tatsächlicher Animation |
 | `curing_jar_lid` | 1 | 0 | 1 | Post-Harvest: Glas öffnen/schließen bzw. Curing-Burp | FEHLT – optionale physische Verfeinerung; generisches UI-Feedback allein ist bereits vorhanden |
 
-**Zählhinweis:** Die Tabelle enthält 40 Dateien. Die gemeinsame Papiertüten-Datei deckt S06 und S08 ab; es wird kein zweites Tüten-Sample gezählt. Laminat und Kies sind zwei Takes je Material. Für die vier bereits vorhandenen Footsteps gilt weiterhin: keine weiteren Footstep-Varianten beschaffen, bevor der vorhandene Bestand konsolidiert und gehört wurde.
+**Zählhinweis:** Die Tabelle enthält 39 Dateien. Die gemeinsame Papiertüten-Datei deckt S06 und S08 ab; es wird kein zweites Tüten-Sample gezählt. Laminat und Kies sind zwei Takes je Material. Für die vier bereits vorhandenen Footsteps gilt weiterhin: keine weiteren Footstep-Varianten beschaffen, bevor der vorhandene Bestand konsolidiert und gehört wurde.
 
 ## 3. Szenen-Ambience-Soll (9 Loops)
 
