@@ -399,10 +399,22 @@ void main() {
       find.byKey(const Key('s01-l2-shopkeeper-body')),
     );
 
-    expect((tent.image as AssetImage).assetName, contains('tent_demo_01_trans'));
-    expect((customer.image as AssetImage).assetName, contains('customers_a_03'));
-    expect((cat.image as AssetImage).assetName, contains('cat_groom_settle_trans'));
-    expect((poster.image as AssetImage).assetName, contains('wall_posters_chalk_12'));
+    expect(
+      (tent.image as AssetImage).assetName,
+      contains('tent_demo_01_trans'),
+    );
+    expect(
+      (customer.image as AssetImage).assetName,
+      contains('customers_a_03'),
+    );
+    expect(
+      (cat.image as AssetImage).assetName,
+      contains('cat_groom_settle_trans'),
+    );
+    expect(
+      (poster.image as AssetImage).assetName,
+      contains('wall_posters_chalk_12'),
+    );
     expect(
       (shopkeeper.image as AssetImage).assetName,
       contains('shopkeeper_states_b_03'),
