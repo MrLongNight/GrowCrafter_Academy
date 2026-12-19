@@ -54,15 +54,17 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
     super.dispose();
   }
 
+  void _syncSelectedFields(String id) {
+    _selectedBone = id;
+    _angleController.text = (_angles[id] ?? 0).toStringAsFixed(1);
+    _layerController.text = (_layers[id] ?? _baseLayers[id] ?? 0).toString();
+    final offset = _offsets[id] ?? Offset.zero;
+    _offsetXController.text = offset.dx.toStringAsFixed(1);
+    _offsetYController.text = offset.dy.toStringAsFixed(1);
+  }
+
   void _selectBone(String id) {
-    setState(() {
-      _selectedBone = id;
-      _angleController.text = (_angles[id] ?? 0).toStringAsFixed(1);
-      _layerController.text = (_layers[id] ?? _baseLayers[id] ?? 0).toString();
-      final offset = _offsets[id] ?? Offset.zero;
-      _offsetXController.text = offset.dx.toStringAsFixed(1);
-      _offsetYController.text = offset.dy.toStringAsFixed(1);
-    });
+    setState(() => _syncSelectedFields(id));
   }
 
   void _setAngle(String value) {
@@ -98,7 +100,7 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
       _offsets.remove(id);
       _angles.remove(id);
       _layers.remove(id);
-      _selectBone(id);
+      _syncSelectedFields(id);
     });
   }
 
@@ -107,7 +109,7 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
       _offsets.clear();
       _angles.clear();
       _layers.clear();
-      if (_selectedBone != null) _selectBone(_selectedBone!);
+      if (_selectedBone != null) _syncSelectedFields(_selectedBone!);
     });
   }
 
@@ -147,7 +149,7 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
         _offsets..clear()..addAll(nextOffsets);
         _angles..clear()..addAll(nextAngles);
         _layers..clear()..addAll(nextLayers);
-        if (_selectedBone != null) _selectBone(_selectedBone!);
+        if (_selectedBone != null) _syncSelectedFields(_selectedBone!);
       });
       _showMessage('Rig-Korrekturen geladen.');
     } on Object catch (error) {
@@ -248,6 +250,7 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
                           editorOffsets: _offsets,
                           editorAngles: _angles,
                           editorLayers: _layers,
+                          editorSelectedBone: _selectedBone,
                           onEditorSelect: _selectBone,
                           onEditorDrag: (id, delta) {
                             setState(() {
