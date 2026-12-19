@@ -90,10 +90,16 @@ void main() {
       MaterialApp(
         home: RepaintBoundary(
           key: viewportKey,
-          child: const SizedBox(
+          child: SizedBox(
             width: 240,
             height: 480,
-            child: C01CharacterRigV3Widget(phase: 0, idle: true),
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                CustomPaint(painter: _C01PreviewGridPainter()),
+                const C01CharacterRigV3Widget(phase: 0, idle: true),
+              ],
+            ),
           ),
         ),
       ),
@@ -156,4 +162,38 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+}
+
+
+class _C01PreviewGridPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.drawRect(
+      Offset.zero & size,
+      Paint()..color = const Color(0xFFF7F8FA),
+    );
+
+    for (var x = 0.0; x <= size.width; x += 20) {
+      final major = x % 100 == 0;
+      final paint = Paint()
+        ..color = major
+            ? const Color(0xFFB8C2CC)
+            : const Color(0xFFE0E5EA)
+        ..strokeWidth = major ? 1.2 : 0.6;
+      canvas.drawLine(Offset(x, 0), Offset(x, size.height), paint);
+    }
+
+    for (var y = 0.0; y <= size.height; y += 20) {
+      final major = y % 100 == 0;
+      final paint = Paint()
+        ..color = major
+            ? const Color(0xFFB8C2CC)
+            : const Color(0xFFE0E5EA)
+        ..strokeWidth = major ? 1.2 : 0.6;
+      canvas.drawLine(Offset(0, y), Offset(size.width, y), paint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
