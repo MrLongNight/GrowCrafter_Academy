@@ -12,9 +12,7 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    await tester.pumpWidget(
-      const MaterialApp(home: C01RigEditorScreen()),
-    );
+    await tester.pumpWidget(const MaterialApp(home: C01RigEditorScreen()));
 
     for (var attempt = 0; attempt < 30; attempt++) {
       await tester.pump(const Duration(milliseconds: 50));
