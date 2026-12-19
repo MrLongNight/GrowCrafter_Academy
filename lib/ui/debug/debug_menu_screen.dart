@@ -19,6 +19,7 @@ class DebugMenuScreen extends StatefulWidget {
     this.onAddCoins,
     this.onUnlockMvpCore,
     this.onAdvancePlantStage,
+    this.onOpenCharacterEditor,
     this.readRecentLogs,
     super.key,
   });
@@ -40,6 +41,9 @@ class DebugMenuScreen extends StatefulWidget {
 
   /// Advances active plants to the next growth stage.
   final VoidCallback? onAdvancePlantStage;
+
+  /// Opens character selection so the C01 editor can be used in a saved game.
+  final VoidCallback? onOpenCharacterEditor;
 
   /// Reads recent diagnostic log lines for display.
   final List<String> Function()? readRecentLogs;
@@ -233,6 +237,11 @@ class _DebugMenuScreenState extends State<DebugMenuScreen> {
                 'debug-advance-plant-stage',
                 AppLocalizations.of(context)!.debug_menu_advance_plant_stage,
                 widget.onAdvancePlantStage,
+              ),
+              _actionBtn(
+                'debug-open-c01-editor',
+                'C01-CHARAKTEREDITOR',
+                widget.onOpenCharacterEditor,
               ),
             ],
           ),
