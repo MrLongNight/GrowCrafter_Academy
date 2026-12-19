@@ -9,6 +9,10 @@ import 'package:material_ui/material_ui.dart';
 /// Weather variants represented by the approved S01 sky and window overlays.
 enum GrowshopSceneWeather { clear, rain, snow }
 
+enum GrowshopCatMode { sleep, wakeGreet, groomSettle }
+
+enum GrowshopCustomerMode { browse, idle }
+
 /// Shopkeeper presentation states selected by the interaction layer.
 enum GrowshopShopkeeperMode { idle, talk, wave, clipboard, explain, react }
 
@@ -32,6 +36,12 @@ class GrowshopSceneStage extends StatefulWidget {
     this.weather = GrowshopSceneWeather.clear,
     this.shopkeeperMode = GrowshopShopkeeperMode.idle,
     this.shopkeeperStaticState,
+    this.catMode = GrowshopCatMode.sleep,
+    this.customerMode = GrowshopCustomerMode.browse,
+    this.customerVariant = 0,
+    this.posterLeftIndex = 5,
+    this.posterRightIndex = 1,
+    this.tentDemoVariant = 2,
     super.key,
   });
 
@@ -70,6 +80,24 @@ class GrowshopSceneStage extends StatefulWidget {
 
   /// Optional static state 0–5 from the two approved shopkeeper banks.
   final int? shopkeeperStaticState;
+
+  /// Explicit cat loop; no unlisted state transitions are invented.
+  final GrowshopCatMode catMode;
+
+  /// Explicit customer state; browse loops are the default.
+  final GrowshopCustomerMode customerMode;
+
+  /// Static customer pose index 0–2 when [customerMode] is idle.
+  final int customerVariant;
+
+  /// Selected landscape poster frame, valid range 5–8.
+  final int posterLeftIndex;
+
+  /// Selected portrait poster frame, valid values 1–4 or 9–12.
+  final int posterRightIndex;
+
+  /// Selected tent state, 1 = closed and 2 = open.
+  final int tentDemoVariant;
 
   @override
   State<GrowshopSceneStage> createState() => _GrowshopSceneStageState();
@@ -358,11 +386,12 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
         sprite,
   ];
 
-  List<Widget> _posters(Rect rect, bool reducedMotion) {
-    final elapsed = reducedMotion ? 0 : _elapsedMs;
-    final leftIndex = 5 + ((elapsed ~/ 6000) % 4);
+  List<Widget> _posters(Rect rect) {
+    final leftIndex = widget.posterLeftIndex.clamp(5, 8);
     const rightVariants = <int>[1, 2, 3, 4, 9, 10, 11, 12];
-    final rightIndex = rightVariants[(elapsed ~/ 6000) % rightVariants.length];
+    final rightIndex = rightVariants.contains(widget.posterRightIndex)
+        ? widget.posterRightIndex
+        : 1;
     final left = _placeFile(
       'wall_posters_chalk_' + _twoDigits(leftIndex) + '_trans.webp',
       const Rect.fromLTWH(0.235, 0.235, 0.165, 0.155),
@@ -385,29 +414,20 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
     Rect stageRect, {
     required Key key,
     required bool reducedMotion,
-    required int phaseOffsetMs,
   }) {
-    final elapsed = reducedMotion ? 0 : _elapsedMs + phaseOffsetMs;
-    final staticFrames = widget.registry.findAnimationFrames(
-      _sceneId,
-      staticPrefix,
-    );
-    final browseFrames = widget.registry.findAnimationFrames(
-      _sceneId,
-      browsePrefix,
-    );
-    if (staticFrames.isEmpty && browseFrames.isEmpty) return null;
-    AssetManifestEntry selected;
-    if (staticFrames.isNotEmpty && (reducedMotion || elapsed % 18000 < 6000)) {
-      final index = reducedMotion ? 0 : (elapsed ~/ 2000) % staticFrames.length;
-      selected = staticFrames[index];
-    } else if (browseFrames.isNotEmpty) {
-      final fps = browseFrames.first.fps?.round() ?? 3;
-      selected = browseFrames[(elapsed * fps ~/ 1000) % browseFrames.length];
-    } else {
-      selected = staticFrames.first;
+    if (widget.customerMode == GrowshopCustomerMode.browse) {
+      final entry = _frame(browsePrefix, reducedMotion: reducedMotion);
+      return entry == null
+          ? null
+          : _place(entry, normalized, stageRect, key: key);
     }
-    return _place(selected, normalized, stageRect, key: key);
+    final index = widget.customerVariant.clamp(0, 2) + 1;
+    return _placeFile(
+      staticPrefix + _twoDigits(index) + '_trans.webp',
+      normalized,
+      stageRect,
+      key: key,
+    );
   }
 
   List<Widget> _shopkeeper(Rect rect, bool reducedMotion) {
@@ -454,12 +474,11 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
   }
 
   Widget? _cat(Rect rect, bool reducedMotion) {
-    final elapsed = reducedMotion ? 0 : _elapsedMs % 40000;
-    final prefix = elapsed < 18000
-        ? 'cat_sleep_trans_f'
-        : elapsed < 28000
-        ? 'cat_wake_greet_trans_f'
-        : 'cat_groom_settle_trans_f';
+    final prefix = switch (widget.catMode) {
+      GrowshopCatMode.sleep => 'cat_sleep_trans_f',
+      GrowshopCatMode.wakeGreet => 'cat_wake_greet_trans_f',
+      GrowshopCatMode.groomSettle => 'cat_groom_settle_trans_f',
+    };
     final entry = _frame(prefix, reducedMotion: reducedMotion);
     return entry == null
         ? null
@@ -642,7 +661,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
                       case final Widget baseLayer)
                     baseLayer,
                   if (_placeFile(
-                        'tent_demo_02_trans.webp',
+                        'tent_demo_' + _twoDigits(widget.tentDemoVariant.clamp(1, 2)) + '_trans.webp',
                         const Rect.fromLTWH(0.012, 0.475, 0.165, 0.375),
                         rect,
                         key: const Key('s01-l2-tent-demo'),
@@ -650,7 +669,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
                       case final Widget tent)
                     tent,
                   ..._shelfStock(rect),
-                  ..._posters(rect, reducedMotion),
+                  ..._posters(rect),
                   ..._floorProps(rect),
                   if (_customer(
                         'customer_hoodie_browse_trans_f',
@@ -659,7 +678,6 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
                         rect,
                         key: const Key('s01-l2-customer-hoodie'),
                         reducedMotion: reducedMotion,
-                        phaseOffsetMs: 0,
                       )
                       case final Widget customer)
                     customer,
@@ -670,7 +688,6 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
                         rect,
                         key: const Key('s01-l2-customer-tote'),
                         reducedMotion: reducedMotion,
-                        phaseOffsetMs: 9000,
                       )
                       case final Widget customer)
                     customer,
@@ -751,6 +768,7 @@ class GrowshopSceneForeground extends StatefulWidget {
     this.weather = GrowshopSceneWeather.clear,
     this.discoMode = false,
     this.doorOpen = false,
+    this.fxVariant = 0,
     super.key,
   });
 
@@ -771,6 +789,9 @@ class GrowshopSceneForeground extends StatefulWidget {
 
   /// Selects the animated open-door sequence.
   final bool doorOpen;
+
+  /// Explicit selection among approved static FX variants.
+  final int fxVariant;
 
   @override
   State<GrowshopSceneForeground> createState() =>
@@ -887,15 +908,18 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
       'door_security_trans_g03_f',
       reducedMotion: reducedMotion,
     );
+    final variant = widget.fxVariant.clamp(0, 2);
     final ceiling = widget.discoMode
-        ? ((_elapsedMs ~/ 900).isEven
-              ? 'lights_ceiling_disco_a_full.webp'
-              : 'lights_ceiling_disco_b_full.webp')
+        ? [
+            'lights_ceiling_disco_a_full.webp',
+            'lights_ceiling_disco_b_full.webp',
+          ][variant % 2]
         : 'lights_ceiling_on_full.webp';
     final tent = widget.discoMode
-        ? ((_elapsedMs ~/ 1200).isEven
-              ? 'tent_magenta_flare_a_full.webp'
-              : 'tent_magenta_flare_b_full.webp')
+        ? [
+            'tent_magenta_flare_a_full.webp',
+            'tent_magenta_flare_b_full.webp',
+          ][variant % 2]
         : 'tent_magenta_glow_full.webp';
 
     String? windowFx;
@@ -905,17 +929,20 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
         'window_rain_streaks_b_full.webp',
         'window_rain_streaks_c_full.webp',
       ];
-      windowFx = rainFiles[reducedMotion ? 0 : (_elapsedMs ~/ 500) % 3];
+      windowFx = rainFiles[variant % rainFiles.length];
     } else if (widget.weather == GrowshopSceneWeather.snow) {
-      const snowFiles = ['window_snow_a_full.webp', 'window_snow_b_full.webp'];
-      windowFx = snowFiles[reducedMotion ? 0 : (_elapsedMs ~/ 700) % 2];
+      const snowFiles = [
+        'window_snow_a_full.webp',
+        'window_snow_b_full.webp',
+      ];
+      windowFx = snowFiles[variant % snowFiles.length];
     } else if (period == SceneDayPeriod.day) {
       const sunFiles = [
         'window_sunbeams_full.webp',
         'window_sunbeams_b_full.webp',
         'window_sunbeams_c_full.webp',
       ];
-      windowFx = sunFiles[reducedMotion ? 0 : (_elapsedMs ~/ 1600) % 3];
+      windowFx = sunFiles[variant % sunFiles.length];
     }
 
     return LayoutBuilder(
