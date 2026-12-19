@@ -120,13 +120,17 @@ void main() {
     expect(find.byType(Image), findsAtLeastNWidgets(60));
     for (var index = 1; index <= 9; index++) {
       expect(
-        find.byKey(Key('s01-l2-shelf-set-a-${index.toString().padLeft(2, '0')}')),
+        find.byKey(
+          Key('s01-l2-shelf-set-a-${index.toString().padLeft(2, '0')}'),
+        ),
         findsOneWidget,
       );
     }
     for (var index = 1; index <= 16; index++) {
       expect(
-        find.byKey(Key('s01-l2-shelf-set-b-${index.toString().padLeft(2, '0')}')),
+        find.byKey(
+          Key('s01-l2-shelf-set-b-${index.toString().padLeft(2, '0')}'),
+        ),
         findsOneWidget,
       );
     }
@@ -532,9 +536,7 @@ void main() {
     expect(door.top, closeTo(0.39 * 720, 0.5));
     expect(tester.takeException(), isNull);
   });
-  testWidgets('S01 closed tent hides its DWC bucket and glow', (
-    tester,
-  ) async {
+  testWidgets('S01 closed tent hides its DWC bucket and glow', (tester) async {
     final registry = await loadRegistry();
     await tester.view.setPhysicalSize(const Size(1280, 720));
     await tester.view.setDevicePixelRatio(1);
@@ -616,13 +618,9 @@ void main() {
       await tester.pump();
 
       expect(find.byKey(const Key('s01-growshop-stage')), findsOneWidget);
-      expect(
-        find.byKey(const Key('s01-growshop-foreground')),
-        findsOneWidget,
-      );
+      expect(find.byKey(const Key('s01-growshop-foreground')), findsOneWidget);
       expect(tester.takeException(), isNull);
     }
     await tester.view.resetPhysicalSize();
   });
-
 }
