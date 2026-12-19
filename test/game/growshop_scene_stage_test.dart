@@ -73,9 +73,10 @@ void main() {
       },
     );
 
-    await tester.view.setPhysicalSize(const Size(1280, 720));
-    await tester.view.setDevicePixelRatio(1);
+    tester.view.physicalSize = const Size(1280, 720);
+    tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
 
     await tester.pumpWidget(
       MaterialApp(
@@ -170,9 +171,10 @@ void main() {
     tester,
   ) async {
     final registry = await loadRegistry();
-    await tester.view.setPhysicalSize(const Size(1280, 720));
-    await tester.view.setDevicePixelRatio(1);
+    tester.view.physicalSize = const Size(1280, 720);
+    tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
 
     await tester.pumpWidget(
       MaterialApp(
@@ -209,8 +211,8 @@ void main() {
   ) async {
     final registry = await loadRegistry();
     for (final size in [const Size(390, 844), const Size(1024, 768)]) {
-      await tester.view.setPhysicalSize(size);
-      await tester.view.setDevicePixelRatio(1);
+      tester.view.physicalSize = size;
+      tester.view.devicePixelRatio = 1;
       await tester.pumpWidget(
         MaterialApp(
           home: Center(
@@ -248,16 +250,17 @@ void main() {
       expect(find.byKey(const Key('s01-growshop-stage')), findsOneWidget);
       expect(tester.takeException(), isNull);
     }
-    await tester.view.resetPhysicalSize();
+    tester.view.resetPhysicalSize();
   });
 
   testWidgets('S01 renders counter occlusion and L3/L4 above the player', (
     tester,
   ) async {
     final registry = await loadRegistry();
-    await tester.view.setPhysicalSize(const Size(1280, 720));
-    await tester.view.setDevicePixelRatio(1);
+    tester.view.physicalSize = const Size(1280, 720);
+    tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
 
     await tester.pumpWidget(
       MaterialApp(
@@ -321,9 +324,10 @@ void main() {
     tester,
   ) async {
     final registry = await loadRegistry();
-    await tester.view.setPhysicalSize(const Size(1280, 720));
-    await tester.view.setDevicePixelRatio(1);
+    tester.view.physicalSize = const Size(1280, 720);
+    tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
 
     Future<void> pumpForeground({
       GrowshopSceneWeather weather = GrowshopSceneWeather.clear,
@@ -416,9 +420,10 @@ void main() {
     tester,
   ) async {
     final registry = await loadRegistry();
-    await tester.view.setPhysicalSize(const Size(1280, 720));
-    await tester.view.setDevicePixelRatio(1);
+    tester.view.physicalSize = const Size(1280, 720);
+    tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
 
     await tester.pumpWidget(
       MaterialApp(
@@ -498,9 +503,10 @@ void main() {
     tester,
   ) async {
     final registry = await loadRegistry();
-    await tester.view.setPhysicalSize(const Size(1280, 720));
-    await tester.view.setDevicePixelRatio(1);
+    tester.view.physicalSize = const Size(1280, 720);
+    tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
 
     await tester.pumpWidget(
       MaterialApp(
@@ -538,9 +544,10 @@ void main() {
   });
   testWidgets('S01 closed tent hides its DWC bucket and glow', (tester) async {
     final registry = await loadRegistry();
-    await tester.view.setPhysicalSize(const Size(1280, 720));
-    await tester.view.setDevicePixelRatio(1);
+    tester.view.physicalSize = const Size(1280, 720);
+    tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
 
     await tester.pumpWidget(
       MaterialApp(
@@ -583,8 +590,8 @@ void main() {
     final registry = await loadRegistry();
     const viewports = [Size(390, 844), Size(1024, 768)];
     for (final viewport in viewports) {
-      await tester.view.setPhysicalSize(viewport);
-      await tester.view.setDevicePixelRatio(1);
+      tester.view.physicalSize = viewport;
+      tester.view.devicePixelRatio = 1;
       await tester.pumpWidget(
         MaterialApp(
           home: SizedBox(
@@ -621,6 +628,6 @@ void main() {
       expect(find.byKey(const Key('s01-growshop-foreground')), findsOneWidget);
       expect(tester.takeException(), isNull);
     }
-    await tester.view.resetPhysicalSize();
+    tester.view.resetPhysicalSize();
   });
 }
