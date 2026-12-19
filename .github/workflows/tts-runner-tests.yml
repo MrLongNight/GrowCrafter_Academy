@@ -1,5 +1,4 @@
 name: TTS action runner tests
-
 on:
   push:
     branches: [main]
@@ -10,45 +9,39 @@ on:
       - "audio/voice_samples/test_tts_listening_packs.py"
       - "audio/voice_samples/qwen3_tts_backend.py"
       - "audio/voice_samples/test_qwen3_tts_backend.py"
+      - "audio/voice_samples/qwentts_cpp_backend.py"
+      - "audio/voice_samples/test_qwentts_cpp_backend.py"
       - "audio/voice_samples/tts_benchmark_jobs.json"
       - ".github/workflows/tts-runner-tests.yml"
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
   runner-tests:
-    name: Python runner and audition-pack tests
+    name: Python runner and CPU backend adapter tests
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Compile runner, Qwen3 backend and listening pack builder
-        run: python -m py_compile audio/voice_samples/tts_action_runner.py audio/voice_samples/qwen3_tts_backend.py audio/voice_samples/tts_listening_packs.py
-      - name: Validate full benchmark manifest without model access
+      - name: Compile runner and both Qwen adapters
         run: |
-          python audio/voice_samples/tts_action_runner.py \
-            --manifest audio/voice_samples/tts_benchmark_jobs.json \
-            --backend python audio/voice_samples/qwen3_tts_backend.py \
-            --backend-persistent --dry-run --output-dir tts-plan
-      - name: Assert all benchmark jobs were planned without audio
+          python -m py_compile audio/voice_samples/tts_action_runner.py audio/voice_samples/qwen3_tts_backend.py audio/voice_samples/qwentts_cpp_backend.py audio/voice_samples/tts_listening_packs.py
+      - name: Validate benchmark manifest without model access
+        run: |
+          python audio/voice_samples/tts_action_runner.py --manifest audio/voice_samples/tts_benchmark_jobs.json --backend python audio/voice_samples/qwentts_cpp_backend.py --backend-persistent --dry-run --output-dir tts-plan
+      - name: Assert all benchmark jobs were planned
         run: |
           python - <<'PY'
           import json
           from pathlib import Path
-          manifest = json.loads(Path("tts-plan/run_manifest.json").read_text(encoding="utf-8"))
-          assert manifest["total_jobs"] == 13, manifest
-          assert manifest["completed_jobs"] == 13, manifest
-          assert manifest["failed_jobs"] == 0, manifest
-          assert all(job["status"] == "planned" for job in manifest["jobs"]), manifest
-          assert not list(Path("tts-plan").glob("*.wav")), "dry-run unexpectedly produced audio"
-          print("Validated 13 planned jobs; no audio generated.")
+          m=json.loads(Path("tts-plan/run_manifest.json").read_text())
+          assert (m["total_jobs"],m["completed_jobs"],m["failed_jobs"])==(13,13,0),m
+          assert all(j["status"]=="planned" for j in m["jobs"]),m
+          assert not list(Path("tts-plan").glob("*.wav"))
           PY
-      - name: Run isolated runner and listening-pack tests
-        run: python -m unittest audio/voice_samples/test_tts_action_runner.py audio/voice_samples/test_tts_listening_packs.py audio/voice_samples/test_qwen3_tts_backend.py -v
+      - name: Run runner, CPU adapter and listening-pack tests
+        run: |
+          python -m unittest audio/voice_samples/test_tts_action_runner.py audio/voice_samples/test_tts_listening_packs.py audio/voice_samples/test_qwen3_tts_backend.py audio/voice_samples/test_qwentts_cpp_backend.py -v

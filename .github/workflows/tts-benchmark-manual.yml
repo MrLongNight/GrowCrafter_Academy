@@ -1,99 +1,125 @@
-name: Qwen3-TTS German voice auditions
-
+name: Qwen3-TTS German CPU-only voice auditions
 on:
   workflow_dispatch:
     inputs:
       confirm_generation:
-        description: "Authorize public Qwen3-TTS model download and local TTS generation (creates audio artifacts)"
+        description: "Authorize public Q4 model download and CPU-only TTS generation (creates audio artifacts)"
         required: true
         type: boolean
         default: false
-
 permissions:
   contents: read
-
+env:
+  HF_HUB_DISABLE_TELEMETRY: "1"
+  OPENBLAS_NUM_THREADS: "2"
+  OMP_NUM_THREADS: "2"
+  OMP_DYNAMIC: "FALSE"
+  OMP_WAIT_POLICY: "PASSIVE"
+  GGML_BACKEND: "CPU"
+  QWEN_TTS_SERVER_URL: "http://127.0.0.1:8080"
 jobs:
   safe-noop:
     name: Safety gate status (never generates audio)
     runs-on: ubuntu-latest
     steps:
-      - name: Confirm generation guard
-        run: echo "Guardrail job only. Model access and TTS generation are restricted to the explicitly confirmed manual job."
-
+      - run: echo "CPU generation requires confirm_generation=true."
   generate:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.confirm_generation == true }}
-    name: Generate German speech benchmark
+    name: Generate German speech with quantized CPU inference
     runs-on: ubuntu-latest
     timeout-minutes: 360
-    env:
-      PYTHONUNBUFFERED: "1"
     steps:
-      - name: Checkout repository
+      - name: Checkout GrowCrafter Academy
         uses: actions/checkout@v4
-
-      - name: Validate explicit prerequisites
-        shell: bash
-        run: |
-          set -euo pipefail
-          python - <<'PY'
-          import json
-          from pathlib import Path
-          manifest = json.loads(Path("audio/voice_samples/tts_benchmark_jobs.json").read_text(encoding="utf-8"))
-          required = {"id", "voiceId", "text", "emotion", "voiceDescription", "emotionInstruction"}
-          invalid = [job.get("id", "?") for job in manifest["jobs"] if not required.issubset(job)]
-          if invalid:
-              raise SystemExit(f"Invalid Qwen3-TTS jobs: {invalid}")
-          if len(manifest["jobs"]) != 13:
-              raise SystemExit(f"Expected 13 benchmark jobs, got {len(manifest['jobs'])}")
-          print(f"Preflight passed: {len(manifest['jobs'])} Qwen3-TTS jobs; no HF_TOKEN or speaker reference files required.")
-          PY
-
-      - name: Set up Python 3.11
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-
-      - name: Install audio tools
+      - name: Install CPU build and audio dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install --yes ffmpeg
-
-      - name: Install Qwen3-TTS
+          sudo apt-get install --yes build-essential cmake git libopenblas-dev ffmpeg
+      - name: Restore pinned Q4 model files
+        uses: actions/cache@v4
+        with:
+          path: .tts-models
+          key: qwen3-tts-gguf-q4-b7ee2e8c7459c3bea99da23e3d178125a7d1713c
+      - name: Checkout qwentts.cpp at pinned revision
+        uses: actions/checkout@v4
+        with:
+          repository: ServeurpersoCom/qwentts.cpp
+          ref: f7e9ad57e01b2fb6a3f55785d683e09a19cc0153
+          path: .deps/qwentts.cpp
+          submodules: recursive
+          persist-credentials: false
+      - name: Build native CPU engine with OpenBLAS
+        working-directory: .deps/qwentts.cpp
         run: |
-          python -m pip install --upgrade pip
-          python -m pip install qwen-tts==0.1.1 numpy
-
+          ./buildcpu.sh
+          test -x build/qwen-tts
+          test -x build/tts-server
+      - name: Download pinned Qwen3-TTS 1.7B VoiceDesign Q4 weights
+        run: |
+          python -m pip install --upgrade huggingface_hub
+          python - <<'PY'
+          from pathlib import Path
+          from huggingface_hub import hf_hub_download
+          repo="Serveurperso/Qwen3-TTS-GGUF"
+          revision="b7ee2e8c7459c3bea99da23e3d178125a7d1713c"
+          names=["qwen-talker-1.7b-voicedesign-Q4_K_M.gguf","qwen-tokenizer-12hz-Q4_K_M.gguf"]
+          for name in names:
+              path=Path(hf_hub_download(repo_id=repo,filename=name,revision=revision,local_dir=".tts-models"))
+              if not path.is_file() or path.stat().st_size<1024*1024: raise SystemExit(f"Modelldatei fehlt/zu klein: {path}")
+              print(f"Verified {path}: {path.stat().st_size:,} bytes")
+          PY
+      - name: Start persistent CPU-only Q4 inference server
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p tts-logs
+          .deps/qwentts.cpp/build/tts-server \
+            --model .tts-models/qwen-talker-1.7b-voicedesign-Q4_K_M.gguf \
+            --codec .tts-models/qwen-tokenizer-12hz-Q4_K_M.gguf \
+            --device CPU --no-fa --host 127.0.0.1 --port 8080 --lang German \
+            > tts-logs/qwentts-cpp-server.log 2>&1 &
+          echo $! > tts-server.pid
+          for attempt in $(seq 1 120); do
+            if curl --silent --fail http://127.0.0.1:8080/health >/dev/null; then echo "CPU server ready."; exit 0; fi
+            if ! kill -0 "$(cat tts-server.pid)" 2>/dev/null; then cat tts-logs/qwentts-cpp-server.log; exit 1; fi
+            sleep 5
+          done
+          cat tts-logs/qwentts-cpp-server.log
+          echo "CPU server did not become ready in 10 minutes."
+          exit 1
       - name: Restore successful per-job audio cache
         uses: actions/cache@v4
         with:
           path: .tts-cache
-          key: qwen3-tts-v1-${{ hashFiles('audio/voice_samples/tts_benchmark_jobs.json') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: qwen3-tts-cpu-q4-v1-${{ hashFiles('audio/voice_samples/tts_benchmark_jobs.json') }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
-            qwen3-tts-v1-${{ hashFiles('audio/voice_samples/tts_benchmark_jobs.json') }}-
-
-      - name: Generate benchmark through resumable runner
+            qwen3-tts-cpu-q4-v1-${{ hashFiles('audio/voice_samples/tts_benchmark_jobs.json') }}-
+      - name: Generate benchmark through persistent CPU backend
         run: |
           python audio/voice_samples/tts_action_runner.py \
             --manifest audio/voice_samples/tts_benchmark_jobs.json \
-            --backend python audio/voice_samples/qwen3_tts_backend.py \
-            --backend-persistent \
-            --output-dir tts-output \
-            --cache-dir .tts-cache \
-            --logs-dir tts-logs
-
+            --backend python audio/voice_samples/qwentts_cpp_backend.py \
+            --backend-persistent --output-dir tts-output --cache-dir .tts-cache --logs-dir tts-logs
+      - name: Stop CPU inference server
+        if: always()
+        shell: bash
+        run: |
+          if [ -f tts-server.pid ]; then kill "$(cat tts-server.pid)" 2>/dev/null || true; fi
       - name: Build two compact listening files
         run: |
           python audio/voice_samples/tts_listening_packs.py \
             --run-manifest tts-output/run_manifest.json \
             --jobs-manifest audio/voice_samples/tts_benchmark_jobs.json \
-            --output-dir tts-output/listening-packs \
-            --pause-seconds 1.2
-
-      - name: Upload benchmark audio, listening files and diagnostics
+            --output-dir tts-output/listening-packs --pause-seconds 1.2
+      - name: Upload benchmark audio and CPU diagnostics
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: qwen3-tts-german-benchmark
+          name: qwen3-tts-german-cpu-q4-benchmark
           path: |
             tts-output/
             tts-logs/
