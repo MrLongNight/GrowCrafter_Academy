@@ -118,6 +118,43 @@ void main() {
     }
 
     expect(find.byType(Image), findsAtLeastNWidgets(60));
+    for (var index = 1; index <= 9; index++) {
+      expect(
+        find.byKey(Key('s01-l2-shelf-set-a-${index.toString().padLeft(2, '0')}')),
+        findsOneWidget,
+      );
+    }
+    for (var index = 1; index <= 16; index++) {
+      expect(
+        find.byKey(Key('s01-l2-shelf-set-b-${index.toString().padLeft(2, '0')}')),
+        findsOneWidget,
+      );
+    }
+    for (var index = 1; index <= 12; index++) {
+      expect(
+        find.byKey(Key('s01-l2-counter-prop-${index.toString().padLeft(2, '0')}')),
+        findsOneWidget,
+      );
+    }
+    for (var index = 1; index <= 20; index++) {
+      expect(
+        find.byKey(
+          Key('s01-l2-counter-small-prop-${index.toString().padLeft(2, '0')}'),
+        ),
+        findsOneWidget,
+      );
+    }
+    for (var index = 1; index <= 6; index++) {
+      expect(
+        find.byKey(Key('s01-l2-floor-prop-${index.toString().padLeft(2, '0')}')),
+        findsOneWidget,
+      );
+    }
+    expect(
+      tester.getRect(find.byKey(const Key('s01-l2-counter-prop-12'))).top,
+      lessThan(0.3 * 720),
+      reason: 'The hanging lamp shade must remain at ceiling height.',
+    );
     expect(tester.takeException(), isNull);
   });
 
