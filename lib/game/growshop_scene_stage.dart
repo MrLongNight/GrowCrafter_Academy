@@ -188,7 +188,9 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
       fallbackFps: fallbackFps,
       phaseOffsetMs: phaseOffsetMs,
     );
-    return entry == null ? null : _place(entry, normalized, stageRect, key: key);
+    return entry == null
+        ? null
+        : _place(entry, normalized, stageRect, key: key);
   }
 
   Widget? _movingFrame(
