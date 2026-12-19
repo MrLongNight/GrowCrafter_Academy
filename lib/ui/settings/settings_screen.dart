@@ -24,7 +24,6 @@ class SettingsScreen extends StatelessWidget {
     this.onPickImportJson,
     this.onExportLogs,
     this.onOpenDebugMenu,
-    this.onOpenRigEditor,
     this.debugMenuEnabled = false,
     this.musicVolume,
     this.sfxVolume,
@@ -99,9 +98,6 @@ class SettingsScreen extends StatelessWidget {
 
   /// Optional callback opening the debug menu in debug builds.
   final VoidCallback? onOpenDebugMenu;
-
-  /// Opens the C01 modular rig emergency editor.
-  final VoidCallback? onOpenRigEditor;
 
   /// Whether the debug menu entry is allowed (pass `kDebugMode`).
   final bool debugMenuEnabled;
