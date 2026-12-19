@@ -67,8 +67,7 @@ void main() {
         ),
       );
       await _waitForRig(tester);
-      await _waitForRig(tester);
-    await tester.pumpAndSettle();
+      await tester.pumpAndSettle();
 
       expect(
         find.byKey(const Key('c01-bone-flip-arm_back_forearm')),
