@@ -28,6 +28,7 @@ class DmiGrowshopScreen extends ConsumerStatefulWidget {
     this.initialTab = 0,
     this.onPlayAudio,
     this.onGameplayInteraction,
+    this.terminalMode = false,
     super.key,
   });
 
@@ -49,6 +50,9 @@ class DmiGrowshopScreen extends ConsumerStatefulWidget {
   /// Validates and forwards stable gameplay events to the host integration.
   /// A false result leaves the precomputed transaction unapplied.
   final bool Function(GameplayInteraction interaction)? onGameplayInteraction;
+
+  /// Opens the equipment catalogue as the full-screen ordering-terminal display.
+  final bool terminalMode;
 
   @override
   ConsumerState<DmiGrowshopScreen> createState() => _DmiGrowshopScreenState();
@@ -264,7 +268,7 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
     final l10n = AppLocalizations.of(context)!;
     final game = ref.watch(gameSessionProvider);
     return Scaffold(
-      appBar: AppBar(
+      appBar: widget.terminalMode ? null : AppBar(
         leading: IconButton(
           key: const Key('dmi-shop-back'),
           tooltip: MaterialLocalizations.of(context).backButtonTooltip,
@@ -326,6 +330,9 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
                   return const Center(child: CircularProgressIndicator());
                 }
                 final data = snapshot.data!;
+                if (widget.terminalMode) {
+                  return _buildTerminalDisplay(context, data, game);
+                }
                 return TabBarView(
                   controller: _tabs,
                   children: [
@@ -335,6 +342,184 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
                 );
               },
             ),
+    );
+  }
+
+  void _openOrderingTerminal() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        fullscreenDialog: true,
+        builder: (routeContext) => DmiGrowshopScreen(
+          terminalMode: true,
+          onBack: () => Navigator.of(routeContext).pop(),
+          onPlayAudio: widget.onPlayAudio,
+          onGameplayInteraction: widget.onGameplayInteraction,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildTerminalDisplay(
+    BuildContext context,
+    _DmiShopData data,
+    GameState game,
+  ) {
+    final l10n = AppLocalizations.of(context)!;
+    final products = data.service.mvpProducts;
+    final categories = {
+      for (final product in products)
+        if (product.category != null) product.category!,
+    }.toList()..sort();
+    final filtered = _selectedCategory == null
+        ? products
+        : products.where((product) => product.category == _selectedCategory).toList();
+
+    return ColoredBox(
+      color: const Color(0xFF07120E),
+      child: Center(
+        child: AspectRatio(
+          aspectRatio: 16 / 9,
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final width = constraints.maxWidth;
+              final height = constraints.maxHeight;
+              return Stack(
+                fit: StackFit.expand,
+                children: [
+                  Image.asset(
+                    'game_assets/runtime/scenes/S01_growshop/l3_occlusion/terminal_display_bezel_trans_OK.webp',
+                    fit: BoxFit.fill,
+                    errorBuilder: (_, _, _) => const ColoredBox(
+                      color: Color(0xFF17251F),
+                    ),
+                  ),
+                  Positioned(
+                    left: width * 0.085,
+                    top: height * 0.115,
+                    width: width * 0.83,
+                    height: height * 0.765,
+                    child: Material(
+                      color: const Color(0xFF10251C),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 6,
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Row(
+                              children: [
+                                const Expanded(
+                                  child: Text(
+                                    'GROW EQUIPMENT',
+                                    maxLines: 1,
+                                    style: TextStyle(
+                                      color: Color(0xFFE6F2E9),
+                                      fontWeight: FontWeight.w800,
+                                      letterSpacing: 1.1,
+                                    ),
+                                  ),
+                                ),
+                                Text(
+                                  l10n.academy_shell_coins(game.wallet.coins),
+                                  style: const TextStyle(
+                                    color: Color(0xFFE6F2E9),
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 4),
+                            SizedBox(
+                              height: 34,
+                              child: ListView(
+                                scrollDirection: Axis.horizontal,
+                                children: [
+                                  ChoiceChip(
+                                    label: Text(l10n.dmi_growshop_all_mvp(products.length)),
+                                    selected: _selectedCategory == null,
+                                    onSelected: (_) => setState(() => _selectedCategory = null),
+                                  ),
+                                  for (final category in categories)
+                                    Padding(
+                                      padding: const EdgeInsets.only(left: 6),
+                                      child: ChoiceChip(
+                                        label: Text(category),
+                                        selected: _selectedCategory == category,
+                                        onSelected: (_) => setState(() => _selectedCategory = category),
+                                      ),
+                                    ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(height: 3),
+                            Expanded(
+                              child: ListView.builder(
+                                padding: EdgeInsets.zero,
+                                itemCount: filtered.length,
+                                itemBuilder: (context, index) {
+                                  final product = filtered[index];
+                                  final failure = data.service.canBuy(product.id, game);
+                                  final unlocked = AcademyProgressService.isProductUnlocked(
+                                    product,
+                                    game.academyProgress,
+                                  );
+                                  return Card(
+                                    color: const Color(0xFF1B3A2D),
+                                    margin: const EdgeInsets.only(bottom: 3),
+                                    child: ListTile(
+                                      dense: true,
+                                      visualDensity: VisualDensity.compact,
+                                      title: Text(
+                                        product.name,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: const TextStyle(color: Colors.white),
+                                      ),
+                                      subtitle: Text(
+                                        unlocked
+                                            ? 'Tier ${product.tier} · ${product.category ?? ''}'
+                                            : l10n.dmi_growshop_locked_unlock(product.unlockAnyOf.join(', ')),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: const TextStyle(color: Color(0xFFB8D0BF)),
+                                      ),
+                                      trailing: SizedBox(
+                                        width: 82,
+                                        child: FilledButton.tonal(
+                                          onPressed: failure == null
+                                              ? () => _purchase(context, data.service, game, product)
+                                              : null,
+                                          child: Text(l10n.academy_shell_coins(product.priceCoins)),
+                                        ),
+                                      ),
+                                    ),
+                                  );
+                                },
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                  Positioned(
+                    top: height * 0.015,
+                    right: width * 0.035,
+                    child: IconButton(
+                      key: const Key('dmi-terminal-close'),
+                      tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+                      onPressed: widget.onBack,
+                      icon: const Icon(Icons.close, color: Colors.white),
+                    ),
+                  ),
+                ],
+              );
+            },
+          ),
+        ),
+      ),
     );
   }
 
@@ -469,6 +654,20 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
           setState(() => _selectedCategory = 'tents_structures');
           _expandCatalog();
         },
+      ),
+      WalkerHotspot(
+        id: 'growshop-ordering-terminal',
+        bounds: const Rect.fromLTWH(0.025, 0.17, 0.15, 0.34),
+        destination: const Offset(0.12, 0.87),
+        label: 'Growshop ordering terminal',
+        interaction: GameplayInteraction(
+          actionId: 'shop.open_terminal',
+          targetId: 'growshop-ordering-terminal',
+          sceneId: 'S01_growshop',
+          resultId: 'terminal.open',
+          characterAnimationActionId: 'inspect',
+        ),
+        onArrive: _openOrderingTerminal,
       ),
       if (widget.onOpenSeedshop != null)
         WalkerHotspot(

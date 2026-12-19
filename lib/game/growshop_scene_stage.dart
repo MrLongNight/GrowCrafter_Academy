@@ -718,6 +718,14 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
                   if (_counterFrontOcclusion()
                       case final Widget counterOcclusion)
                     counterOcclusion,
+                  if (_placeFile(
+                        'terminal_wall_trans_OK.webp',
+                        const Rect.fromLTWH(0.035, 0.205, 0.145, 0.355),
+                        rect,
+                        key: const Key('s01-l3-ordering-terminal'),
+                      )
+                      case final Widget orderingTerminal)
+                    orderingTerminal,
                   ..._counterProps(rect),
                   ..._drinks(rect, reducedMotion),
                   ..._smallProps(rect),
