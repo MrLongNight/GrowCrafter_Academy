@@ -818,6 +818,16 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
 
   void _openSettings() => _pushRoute(_AppRoute.settings);
 
+  void _openCharacterSelectionEditor() {
+    setState(() {
+      if (_routes.isNotEmpty && _routes.last == _AppRoute.debugMenu) {
+        _routes.removeLast();
+      }
+      _showCharacterSelection = true;
+      _showIntro = false;
+    });
+  }
+
   void _startNewGame(BuildContext _) {
     final now = ref.read(clockProvider).nowUtc();
     final session = ref.read(gameSessionProvider.notifier);
